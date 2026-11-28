@@ -1,6 +1,7 @@
 # CFA4-SETTINGS-HW-005 – Kamerák és kártyaolvasók, Rajztáblák, MIDI és vezérlőeszközök oldal
 
-**Állapot:** TERVEZET 0.1 – jóváhagyásra vár. Fejlesztés csak a tulajdonos jóváhagyása után indul
+**Állapot:** TERVEZET 0.2 – a D1–D6 döntéseket a tulajdonos 2026-11-28-án a javaslat szerint elfogadta;
+a terv véglegesítése (FINAL 1.0) és a fejlesztés a tulajdonos jóváhagyására vár
 ([`docs/coordination.md`](../coordination.md) §2.10).
 **Dátum:** 2026-11-28 · **Tulajdonos:** ubuntuokos
 **Projekt:** „CFA4 hardver beállítása”.
@@ -139,9 +140,9 @@ Nem része:
 - **Képernyőkép** a három oldalról, offscreen, a projekt `settings-menu/` mappájába.
 - **Valódi eszközökön** a kamera, a kártyaolvasó, a rajztábla és a MIDI-vezérlő ellenőrzése a deferred listába kerül ([`docs/development/deferred-physical-tests.md`](../development/deferred-physical-tests.md)), mert a felhős gépen nincs ilyen eszköz. A gépadatokat a [`reference-machine.md`](../development/reference-machine.md) szerint a gépről olvasom, nem kérdezem.
 
-## 10. Döntések (javaslattal)
+## 10. Döntések (eldöntve 2026-11-28, a javaslat szerint)
 
-| # | Kérdés | Javaslat |
+| # | Kérdés | Döntés |
 |---|---|---|
 | D1 | Mindhárom oldal ebben a tervben, három PR-ban (G, H, I)? | Igen; a Kamerák és kártyaolvasók megy először, mert a vágóprogramnak ez a leghasznosabb. |
 | D2 | Kerüljön-e be a „kártya csatlakoztatásakor” beállítás (R5)? | Igen, külön PR-ban (I), alapérték „értesítés”, automatikus import nélkül. |
