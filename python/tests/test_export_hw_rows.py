@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator
+from typing import Any
 
 import pytest
 
@@ -14,22 +16,22 @@ from cfa4_qt.panels.export_hw import HardwareTuningRows
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
-def make(app):
+def make(app: Any) -> tuple[Any, HardwareTuningRows]:
     host = QtWidgets.QWidget()
     form = QtWidgets.QFormLayout(host)
     return host, HardwareTuningRows(host, form)
 
 
-def shown(rows) -> tuple[bool, bool, bool]:
+def shown(rows: HardwareTuningRows) -> tuple[bool, bool, bool]:
     f = rows.form
     return (f.isRowVisible(rows.quality), f.isRowVisible(rows.lookahead), f.isRowVisible(rows.uni_b))
 
 
-def test_rows_are_hidden_without_caps_or_when_not_hevc_hardware(app):
+def test_rows_are_hidden_without_caps_or_when_not_hevc_hardware(app: Any) -> None:
     _host, rows = make(app)
     rows.sync(True)
     assert shown(rows) == (False, False, False)
@@ -40,7 +42,7 @@ def test_rows_are_hidden_without_caps_or_when_not_hevc_hardware(app):
     assert shown(rows) == (True, True, True)
 
 
-def test_only_the_offered_rows_show_and_lookahead_stops_at_the_maximum(app):
+def test_only_the_offered_rows_show_and_lookahead_stops_at_the_maximum(app: Any) -> None:
     _host, rows = make(app)
     rows.set_caps({"ultraHighQuality": False, "maxLookaheadLevel": 2, "uniDirectionalB": False})
     rows.sync(True)
@@ -51,7 +53,7 @@ def test_only_the_offered_rows_show_and_lookahead_stops_at_the_maximum(app):
     assert shown(rows) == (False, False, False)
 
 
-def test_untouched_rows_send_nothing_and_touched_ones_send_their_choice(app):
+def test_untouched_rows_send_nothing_and_touched_ones_send_their_choice(app: Any) -> None:
     _host, rows = make(app)
     rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
     rows.sync(True)
@@ -65,7 +67,7 @@ def test_untouched_rows_send_nothing_and_touched_ones_send_their_choice(app):
     assert rows.params({"hwTuning", "hwLookahead", "hwUniDirectionalB"}) == {}
 
 
-def test_changes_are_reported_by_key(app):
+def test_changes_are_reported_by_key(app: Any) -> None:
     _host, rows = make(app)
     rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 1, "uniDirectionalB": True})
     seen: list[str] = []
