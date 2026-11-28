@@ -15,6 +15,7 @@ pub mod long_job;
 pub mod server;
 
 pub use bridge::BridgeClient;
+pub use cfa4_ctx::MIN_BUDGET;
 pub use server::Cfa4Mcp;
 
 #[derive(Debug, thiserror::Error)]

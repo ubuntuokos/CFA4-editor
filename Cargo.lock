@@ -1124,6 +1124,7 @@ name = "cfa4-automation"
 version = "0.10.0"
 dependencies = [
  "base64 0.23.1",
+ "cfa4-ctx",
  "cfa4-engine",
  "cfa4-time",
  "image",
@@ -1428,6 +1429,14 @@ dependencies = [
  "serde",
  "serde_json",
  "toml",
+]
+
+[[package]]
+name = "cfa4-ctx"
+version = "0.10.0"
+dependencies = [
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

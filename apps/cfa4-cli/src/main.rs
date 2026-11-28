@@ -132,7 +132,9 @@ SUBCOMMANDS
   codecs                        what this machine decodes and encodes (software, hardware, GStreamer)
   codecs --markdown             the codec capability catalog as the table in docs/codec-parity.md
   media-backends                engine + FFmpeg / GStreamer backends, status, restricted codecs
-  mcp                           MCP server on stdio (headless, or --bridge to the live app)
+  mcp                           MCP server on stdio (headless, or --bridge to the live app);
+                                --budget BYTES replaces a larger tool result by a digest and a
+                                ctx:// reference (read back with the ctx_get tool; off by default)
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -168,6 +170,14 @@ fn write_diag(w: &mut dyn std::io::Write, msg: std::fmt::Arguments<'_>) {
 
 fn diag(msg: std::fmt::Arguments<'_>) {
     write_diag(&mut std::io::stderr(), msg);
+}
+
+/// `--budget BYTES` of `mcp`: a whole number of at least `cfa4_automation::MIN_BUDGET` bytes.
+fn parse_budget(v: &str) -> Result<usize, String> {
+    match v.parse::<usize>() {
+        Ok(n) if n >= cfa4_automation::MIN_BUDGET => Ok(n),
+        _ => Err(format!("--budget takes a number of bytes, at least {} (got `{v}`)", cfa4_automation::MIN_BUDGET)),
+    }
 }
 
 fn usage(msg: impl std::fmt::Display) -> ! {
@@ -652,15 +662,24 @@ async fn cli() {
             }
         }
         "mcp" => {
-            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir"]) {
+            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir", "--budget"]) {
                 usage(format!("unknown mcp option `{opt}`"));
             }
+            let budget = match a.opt("--budget").map(parse_budget) {
+                Some(Ok(n)) => Some(n),
+                Some(Err(e)) => usage(e),
+                None => None,
+            };
             let server = match a.opt("--bridge") {
                 Some(addr) => cfa4_automation::Cfa4Mcp::bridge(addr).unwrap_or_else(|e| usage(e)),
                 None => match Backend::open(&a) {
                     Backend::Local(s) => cfa4_automation::Cfa4Mcp::headless(*s),
                     Backend::Bridge(_) => usage("mcp: use --bridge ADDR to drive a running app"),
                 },
+            };
+            let server = match budget {
+                Some(n) => server.with_budget(n),
+                None => server,
             };
             if let Err(e) = server.serve_stdio().await {
                 fail(format!("mcp: {e}"));
@@ -757,6 +776,15 @@ fn set_custom_bounds(p: &mut Value, start: Option<&str>, end: Option<&str>) {
 
 #[cfg(test)]
 mod format_tests {
+    #[test]
+    fn mcp_budget_is_a_number_of_at_least_the_minimum() {
+        assert_eq!(super::parse_budget("16384"), Ok(16384));
+        assert_eq!(super::parse_budget("512"), Ok(512));
+        for bad in ["", "511", "0", "-1", "1e4", "abc", "99999999999999999999999"] {
+            assert!(super::parse_budget(bad).is_err(), "{bad}");
+        }
+    }
+
     #[test]
     fn render_reports_the_real_reason() {
         let mut s = cfa4_engine::Session::default();
