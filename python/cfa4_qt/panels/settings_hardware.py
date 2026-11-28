@@ -5,7 +5,8 @@
 carry: Hardware & Devices ▸ **Overview** first in its group (``settings_overview``), then
 **Accelerators (GPU / NPU)** (on the shared device page, ``device_page``), Hardware & Devices ▸
 **System Settings (root)**, last in it (``settings_system``, CFA4-SETTINGS-HW-003 R3), Displays and
-Storage Devices after Accelerators (``settings_devices``, HW-004; the engine's categories of the same
+Storage Devices and Cameras & Card Readers after Accelerators (``settings_devices``, HW-004;
+``settings_cameras``, HW-005; the engine's categories of the same
 ids when it sends them, so their keys reset and apply as usual), and Media &
 Playback ▸ **Decoding & Encoding**, after Media. An engine that sends no ``groups`` keeps the flat list.
 
@@ -41,6 +42,7 @@ from .. import theme
 from ..hardware_report import WORKLOAD_TITLES, Codecs, Device, Hardware, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .device_page import DeviceEntry, DevicePage
+from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE, SystemPage, open_link
@@ -48,7 +50,9 @@ from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE, SystemPage, open_link
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 REPORT_PAGES = frozenset({ACCELERATORS_PAGE, DECODING_PAGE})
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+# device pages drawn by Qt; an engine category of the same id brings their own keys (HW-004 R4, HW-005 R5)
+DEVICE_PAGES = ((DISPLAYS_PAGE, DISPLAYS_TITLE), (STORAGE_PAGE, STORAGE_TITLE), (CAMERAS_PAGE, CAMERAS_TITLE))
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -123,10 +127,10 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
         if g["id"] == "hardware":
             # Displays and Storage Devices: the engine's categories (their keys, HW-004 R4) when it
             # sends them, else the read-only Qt pages
-            own = {str(c["id"]): c for c in members if c.get("id") in (DISPLAYS_PAGE, STORAGE_PAGE)}
+            ids = {p for p, _t in DEVICE_PAGES}
+            own = {str(c["id"]): c for c in members if c.get("id") in ids}
             members = [c for c in members if c.get("id") not in own]
-            members[:0] = [_overview_page(), _accelerators_page(), own.get(DISPLAYS_PAGE) or _qt_page(DISPLAYS_PAGE, DISPLAYS_TITLE),
-                           own.get(STORAGE_PAGE) or _qt_page(STORAGE_PAGE, STORAGE_TITLE)]
+            members[:0] = [_overview_page(), _accelerators_page(), *(own.get(p) or _qt_page(p, t) for p, t in DEVICE_PAGES)]
             members.append(_system_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))

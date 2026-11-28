@@ -5125,3 +5125,27 @@ export.summary	Low	žema
 	Warn when free space falls below	Įspėti, kai laisvos vietos lieka mažiau nei
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatiškai: 10 GB arba 5 % disko, kuris didesnis.
 	{name} (not connected)	{name} (neprijungtas)
+	Back	Galinė
+	Camera clips (CLIP)	Kameros klipai (CLIP)
+	Camera folders	Fotoaparato aplankai
+	Cameras & Card Readers	Kameros ir kortelių skaitytuvai
+	Cameras & Card Readers…	Kameros ir kortelių skaitytuvai…
+	External or not known	Išorinė arba nežinoma
+	Front	Priekinė
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importuokite iš kortelės Medijos naršyklėje; CFA4 niekada neimportuoja pats.
+	No camera or camera card found.	Nerasta nei kameros, nei fotoaparato kortelės.
+	Open in the Media Browser	Atverti Medijos naršyklėje
+	Photo and video camera (DCIM)	Fotoaparatas ir vaizdo kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Tik skaityti: sistemos praneštos kameros ir įrašymo plokštės bei įdėtos fotoaparato kortelės. CFA4 čia neatveria jokios kameros.
+	Recording from a camera will be part of the Live Studio.	Įrašymas iš kameros bus Live Studio dalis.
+	The system reports no video formats for this device.	Sistema šiam įrenginiui nepraneša jokių vaizdo formatų.
+	{cameras} camera(s), {cards} camera card(s)	Kamerų: {cameras}, fotoaparato kortelių: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Aptikta kamerų: {cameras}, fotoaparato kortelių: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} kadr./s ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Klipų ar nuotraukų failų: {files}+, {size}

@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-28 · **Change:** minor (Displays and Storage Devices pages and their two settings, CFA4-SETTINGS-HW-004)
+> **Last updated:** 2026-11-28 · **Change:** minor (Cameras & Card Readers page, CFA4-SETTINGS-HW-005)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -91,6 +91,20 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
   `settings.storage.open.mediaCache`, `settings.displays.fullscreenPlayback`,
   `settings.storage.lowSpaceGb`.
 
+## Cameras & Card Readers (`cfa4-qt`, CFA4-SETTINGS-HW-005 R1)
+
+- Hardware & Devices ▸ **Cameras & Card Readers** (`settings_cameras.py`), on the device page and
+  read-only. Cameras and capture cards come from Qt (`QMediaDevices.videoInputs()`, redrawn on
+  `videoInputsChanged`); Capabilities lists each resolution with its frame rates and pixel formats.
+  Camera cards are the mounted volumes under `/media/<user>` or `/run/media/<user>` that hold a known
+  camera folder (`PRIVATE/M4ROOT` Sony XAVC, `PRIVATE/AVCHD`, `XDROOT`, `CONTENTS` P2, `BRAW`, `CLIP`,
+  `DCIM`); only folder names are checked, the Capabilities tab counts the clip and photo files (three
+  levels deep, at most 20 000). A card's Settings tab opens it in the Media Browser; CFA4 never
+  imports on its own and opens no camera here (recording belongs to the Live Studio plan). The
+  removable places are watched with `QFileSystemWatcher`, without polling. The Overview gets a row.
+- Object names: `settings.cameras.page` (with `.list`, `.tabs`, `.tab.<key>`),
+  `settings.cameras.status`, `settings.cameras.clips`, `settings.cameras.openMediaBrowser`.
+
 ## System Settings (root) (`cfa4-qt`, CFA4-SETTINGS-HW-003)
 
 - Hardware & Devices ▸ **System Settings (root)** is the group's last, Qt-only page
@@ -150,7 +164,7 @@ maximum hardware resolution, and the default GPU rendering of exports.
 ## Later phases
 
 Devices
-(cameras and card readers, drawing tablets, MIDI; displays and storage are done, HW-004), Local AI models, Publishing & providers, and the
+(drawing tablets, MIDI, PTP/MTP cameras: HW-005, HW-006; displays, storage, cameras and card readers are done), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.

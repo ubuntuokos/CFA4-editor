@@ -52,6 +52,7 @@ from .. import theme
 from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
+from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE, CamerasPage
 from .settings_devices import (
     DISPLAYS_PAGE,
     DISPLAYS_TITLE,
@@ -101,6 +102,7 @@ MENU = (
     # CFA4-SETTINGS-HW-004
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
+    (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     # CFA4-SETTINGS-HW-003 R3
     (SYSTEM_PAGE, N_("System Settings (root)…")),
@@ -375,7 +377,8 @@ class PreferencesDialog(QDialog):
 
     def __init__(self, parent: QWidget | None, engine: Any, page: str = "general",
                  devices: Callable[[], dict[str, Any]] | None = None, memory: Callable[[], int] | None = None,
-                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "") -> None:
+                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
+                 browse: Callable[[str], None] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -408,7 +411,12 @@ class PreferencesDialog(QDialog):
         self.storage = StoragePage(engine, lambda: self._hardware_changed(STORAGE_PAGE), self.select_page,
                                    lambda: number(get(self.values, LOW_SPACE_KEY), 0))
         self._device_rows: list[dict[str, Any]] = []
-        self.overview.extra = [(DISPLAYS_PAGE, DISPLAYS_TITLE, self.displays.summary), (STORAGE_PAGE, STORAGE_TITLE, self.storage.summary)]
+        # Cameras & Card Readers (HW-005 R1): Qt's video inputs and the camera cards; ``browse(path)``
+        # opens the Media Browser there
+        self.cameras = CamerasPage(lambda: self._hardware_changed(CAMERAS_PAGE), browse)
+        self.cameras.watch(self)
+        self.overview.extra = [(DISPLAYS_PAGE, DISPLAYS_TITLE, self.displays.summary), (STORAGE_PAGE, STORAGE_TITLE, self.storage.summary),
+                               (CAMERAS_PAGE, CAMERAS_TITLE, lambda: self.cameras.summary())]
         app = QGuiApplication.instance()
         if isinstance(app, QGuiApplication):
             # a display plugged in or out redraws the page (the dialog's own slot: disconnected with it)
@@ -662,7 +670,7 @@ class PreferencesDialog(QDialog):
         col.setSpacing(6)
         rows = [r for r in self.category().get("rows") or [] if isinstance(r, dict)]
         self._device_rows = []
-        if self.page in (DISPLAYS_PAGE, STORAGE_PAGE):
+        if self.page in (DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE):
             # the device page draws its own settings on its Settings tab
             self._device_rows = [r for r in rows if r.get("type") != "custom"]
             rows = [r for r in rows if r.get("type") == "custom"]
@@ -939,7 +947,7 @@ class PreferencesDialog(QDialog):
             return self.system.page(parent)
         if name == OVERVIEW_PAGE:
             return self.overview.page(parent)
-        if name in (DISPLAYS_PAGE, STORAGE_PAGE):
+        if name in (DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE):
             device_rows = list(self._device_rows)
 
             def rows(p: QWidget, v: QVBoxLayout) -> None:
@@ -955,7 +963,7 @@ class PreferencesDialog(QDialog):
                 for w, by in self._enablers:
                     w.setEnabled(get(self.values, by) is not False)
 
-            page = self.displays if name == DISPLAYS_PAGE else self.storage
+            page: DisplaysPage | StoragePage | CamerasPage = {DISPLAYS_PAGE: self.displays, STORAGE_PAGE: self.storage}.get(name, self.cameras)
             return page.page(parent, rows if device_rows else None)
         if name == "labelPresets":
             return self._label_presets(parent)

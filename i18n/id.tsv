@@ -5130,3 +5130,27 @@
 	Warn when free space falls below	Peringatkan bila ruang kosong di bawah
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = otomatis: 10 GB atau 5% disk, mana yang lebih besar.
 	{name} (not connected)	{name} (tidak tersambung)
+	Back	Belakang
+	Camera clips (CLIP)	Klip kamera (CLIP)
+	Camera folders	Folder kamera
+	Cameras & Card Readers	Kamera & Pembaca Kartu
+	Cameras & Card Readers…	Kamera & Pembaca Kartu…
+	External or not known	Eksternal atau tidak diketahui
+	Front	Depan
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Impor dari kartu di Peramban Media; CFA4 tidak pernah mengimpor sendiri.
+	No camera or camera card found.	Tidak ditemukan kamera atau kartu kamera.
+	Open in the Media Browser	Buka di Peramban Media
+	Photo and video camera (DCIM)	Kamera foto dan video (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Hanya baca: kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tercolok. CFA4 tidak membuka kamera apa pun di sini.
+	Recording from a camera will be part of the Live Studio.	Perekaman dari kamera akan menjadi bagian dari Live Studio.
+	The system reports no video formats for this device.	Sistem tidak melaporkan format video untuk perangkat ini.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kartu kamera
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Terdeteksi {cameras} kamera dan {cards} kartu kamera.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} berkas klip atau foto, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ berkas klip atau foto, {size}

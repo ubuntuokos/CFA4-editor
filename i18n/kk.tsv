@@ -5124,3 +5124,27 @@ export.summary	Low	төмен
 	Warn when free space falls below	Бос орын осыдан азайғанда ескерту
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = автоматты: 10 ГБ немесе дискінің 5%-ы, қайсысы үлкен болса.
 	{name} (not connected)	{name} (қосылмаған)
+	Back	Артқы
+	Camera clips (CLIP)	Камера клиптері (CLIP)
+	Camera folders	Камера қалталары
+	Cameras & Card Readers	Камералар және карта оқу құрылғылары
+	Cameras & Card Readers…	Камералар және карта оқу құрылғылары…
+	External or not known	Сыртқы немесе белгісіз
+	Front	Алдыңғы
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Картадан Медиа шолғышта импорттаңыз; CFA4 ешқашан өзі импорттамайды.
+	No camera or camera card found.	Камера немесе камера картасы табылмады.
+	Open in the Media Browser	Медиа шолғышта ашу
+	Photo and video camera (DCIM)	Фото және бейне камера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Тек оқу: жүйе хабарлайтын камералар мен түсіру карталары және салынған камера карталары. CFA4 мұнда ешбір камераны ашпайды.
+	Recording from a camera will be part of the Live Studio.	Камерадан жазу Live Studio бөлігі болады.
+	The system reports no video formats for this device.	Жүйе бұл құрылғы үшін бейне пішімдерін хабарламайды.
+	{cameras} camera(s), {cards} camera card(s)	Камералар: {cameras}, камера карталары: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Табылды: {cameras} камера, {cards} камера картасы.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} кадр/с ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Клип немесе фото файлдары: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Клип немесе фото файлдары: {files}+, {size}

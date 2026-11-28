@@ -5120,3 +5120,27 @@
 	Warn when free space falls below	可用空间低于此值时警告
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = 自动：10 GB 或磁盘的 5%，取较大者。
 	{name} (not connected)	{name}（未连接）
+	Back	后置
+	Camera clips (CLIP)	摄像机片段 (CLIP)
+	Camera folders	相机文件夹
+	Cameras & Card Readers	摄像头和读卡器
+	Cameras & Card Readers…	摄像头和读卡器…
+	External or not known	外接或未知
+	Front	前置
+	Import from the card in the Media Browser; CFA4 never imports on its own.	请在媒体浏览器中从存储卡导入；CFA4 从不自动导入。
+	No camera or camera card found.	未找到摄像头或相机存储卡。
+	Open in the Media Browser	在媒体浏览器中打开
+	Photo and video camera (DCIM)	照相机和摄像机 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	只读：系统报告的摄像头和采集卡，以及已插入的相机存储卡。CFA4 不会在此打开任何摄像头。
+	Recording from a camera will be part of the Live Studio.	从摄像头录制将成为 Live Studio 的一部分。
+	The system reports no video formats for this device.	系统未报告此设备的视频格式。
+	{cameras} camera(s), {cards} camera card(s)	{cameras} 个摄像头，{cards} 张相机存储卡
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} 检测到 {cameras} 个摄像头和 {cards} 张相机存储卡。
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}，{fps} fps（{formats}）
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} 个片段或照片文件，{size}
+	{files}+ clip or photo file(s), {size}	{files}+ 个片段或照片文件，{size}

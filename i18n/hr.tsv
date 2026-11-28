@@ -5124,3 +5124,27 @@ export.summary	Low	niska
 	Warn when free space falls below	Upozori kad slobodni prostor padne ispod
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatski: 10 GB ili 5 % diska, što je veće.
 	{name} (not connected)	{name} (nije povezan)
+	Back	Stražnja
+	Camera clips (CLIP)	Isječci kamere (CLIP)
+	Camera folders	Mape fotoaparata
+	Cameras & Card Readers	Kamere i čitači kartica
+	Cameras & Card Readers…	Kamere i čitači kartica…
+	External or not known	Vanjska ili nepoznata
+	Front	Prednja
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Uvezite s kartice u Pregledniku medija; CFA4 nikad ne uvozi sam.
+	No camera or camera card found.	Nije pronađena kamera ni kartica fotoaparata.
+	Open in the Media Browser	Otvori u Pregledniku medija
+	Photo and video camera (DCIM)	Fotoaparat i videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Samo za čitanje: kamere i kartice za snimanje koje javlja sustav te umetnute kartice fotoaparata. CFA4 ovdje ne otvara nijednu kameru.
+	Recording from a camera will be part of the Live Studio.	Snimanje s kamere bit će dio Live Studija.
+	The system reports no video formats for this device.	Sustav ne javlja video formate za ovaj uređaj.
+	{cameras} camera(s), {cards} camera card(s)	Kamere: {cameras}, kartice fotoaparata: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Prepoznato kamera: {cameras}, kartica fotoaparata: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} sl./s ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Datoteka isječaka ili fotografija: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Datoteka isječaka ili fotografija: {files}+, {size}

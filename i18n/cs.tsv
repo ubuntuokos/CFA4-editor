@@ -5122,3 +5122,27 @@ export.summary	Low	nízká
 	Warn when free space falls below	Upozornit, když volné místo klesne pod
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automaticky: 10 GB nebo 5 % disku, podle toho, co je větší.
 	{name} (not connected)	{name} (nepřipojeno)
+	Back	Zadní
+	Camera clips (CLIP)	Klipy z kamery (CLIP)
+	Camera folders	Složky fotoaparátu
+	Cameras & Card Readers	Kamery a čtečky karet
+	Cameras & Card Readers…	Kamery a čtečky karet…
+	External or not known	Externí nebo neznámá
+	Front	Přední
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importujte z karty v Prohlížeči médií; CFA4 nikdy neimportuje sám.
+	No camera or camera card found.	Nebyla nalezena žádná kamera ani karta fotoaparátu.
+	Open in the Media Browser	Otevřít v Prohlížeči médií
+	Photo and video camera (DCIM)	Fotoaparát a videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Jen pro čtení: kamery a záznamové karty, které hlásí systém, a vložené karty fotoaparátu. CFA4 zde neotevírá žádnou kameru.
+	Recording from a camera will be part of the Live Studio.	Záznam z kamery bude součástí Live Studia.
+	The system reports no video formats for this device.	Systém pro toto zařízení nehlásí žádné formáty videa.
+	{cameras} camera(s), {cards} camera card(s)	Kamery: {cameras}, karty fotoaparátu: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Rozpoznáno kamer: {cameras}, karet fotoaparátu: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} sn./s ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Souborů klipů nebo fotek: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Souborů klipů nebo fotek: {files}+, {size}

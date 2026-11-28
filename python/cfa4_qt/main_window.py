@@ -1367,6 +1367,13 @@ class MainWindow(QMainWindow):
         dock.raise_()
         self.effects.search.setFocus(Qt.FocusReason.OtherFocusReason)
 
+    def browse_media(self, path: str) -> None:
+        """The Media Browser panel, shown at ``path`` (Settings ▸ Cameras & Card Readers)."""
+        dock = self.docks["Media Browser"]
+        dock.show()
+        dock.raise_()
+        self.media_browser.navigate({"path": path})
+
     def toggle_full_screen(self) -> None:
         """The header's Full screen: the window full screen, or back. It goes full screen on the
         display chosen in Settings ▸ Displays, or where it is (Auto, or that display is not
@@ -1775,7 +1782,7 @@ class MainWindow(QMainWindow):
         object name on that page (Window ▸ MIDI Monitor, Window ▸ Learn Assignments)."""
         self.refresh_timecode_devices()  # for the next opening too: the reply comes after this one
         dialog = PreferencesDialog(self, self.engine, page, devices=self.audio_devices, memory=self.memory_usage,
-                                   commands=self.surface_commands, section=section)
+                                   commands=self.surface_commands, section=section, browse=self.browse_media)
         dialog.applied.connect(self._settings_applied)
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.settings_dialog = dialog

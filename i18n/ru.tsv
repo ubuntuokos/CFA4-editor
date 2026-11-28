@@ -5105,3 +5105,27 @@
 	Warn when free space falls below	Предупреждать, когда свободного места меньше
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = автоматически: 10 ГБ или 5% диска, что больше.
 	{name} (not connected)	{name} (не подключён)
+	Back	Задняя
+	Camera clips (CLIP)	Клипы камеры (CLIP)
+	Camera folders	Папки камеры
+	Cameras & Card Readers	Камеры и устройства чтения карт
+	Cameras & Card Readers…	Камеры и устройства чтения карт…
+	External or not known	Внешняя или неизвестно
+	Front	Передняя
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Импортируйте с карты в Медиабраузере; CFA4 никогда не импортирует сам.
+	No camera or camera card found.	Камеры и карты камеры не найдены.
+	Open in the Media Browser	Открыть в Медиабраузере
+	Photo and video camera (DCIM)	Фото- и видеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Только чтение: камеры и платы захвата, о которых сообщает система, и вставленные карты камер. CFA4 здесь не открывает ни одну камеру.
+	Recording from a camera will be part of the Live Studio.	Запись с камеры будет частью Live Studio.
+	The system reports no video formats for this device.	Система не сообщает видеоформаты для этого устройства.
+	{cameras} camera(s), {cards} camera card(s)	Камер: {cameras}, карт камеры: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Обнаружено камер: {cameras}, карт камеры: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} кадр/с ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Файлов клипов или фото: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Файлов клипов или фото: {files}+, {size}

@@ -5125,3 +5125,27 @@ export.summary	Low	ниско
 	Warn when free space falls below	Предупреждение, когато свободното място падне под
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = автоматично: 10 GB или 5% от диска, което е по-голямо.
 	{name} (not connected)	{name} (не е свързан)
+	Back	Задна
+	Camera clips (CLIP)	Клипове от камера (CLIP)
+	Camera folders	Папки на фотоапарата
+	Cameras & Card Readers	Камери и четци на карти
+	Cameras & Card Readers…	Камери и четци на карти…
+	External or not known	Външна или неизвестна
+	Front	Предна
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Импортирайте от картата в Браузъра на медия; CFA4 никога не импортира сам.
+	No camera or camera card found.	Не е намерена камера или карта на фотоапарат.
+	Open in the Media Browser	Отваряне в Браузъра на медия
+	Photo and video camera (DCIM)	Фотоапарат и видеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Само за четене: камерите и картите за заснемане, които системата отчита, и поставените карти на фотоапарата. CFA4 не отваря камера тук.
+	Recording from a camera will be part of the Live Studio.	Записът от камера ще бъде част от Live Studio.
+	The system reports no video formats for this device.	Системата не отчита видеоформати за това устройство.
+	{cameras} camera(s), {cards} camera card(s)	Камери: {cameras}, карти на фотоапарат: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Открити камери: {cameras}, карти на фотоапарат: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} кадъра/с ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	Файлове с клипове или снимки: {files}, {size}
+	{files}+ clip or photo file(s), {size}	Файлове с клипове или снимки: {files}+, {size}

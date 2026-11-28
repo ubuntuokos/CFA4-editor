@@ -5116,3 +5116,27 @@
 	Warn when free space falls below	여유 공간이 다음보다 적으면 경고
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = 자동: 10GB 또는 디스크의 5% 중 큰 값.
 	{name} (not connected)	{name}(연결 안 됨)
+	Back	후면
+	Camera clips (CLIP)	카메라 클립(CLIP)
+	Camera folders	카메라 폴더
+	Cameras & Card Readers	카메라 및 카드 리더
+	Cameras & Card Readers…	카메라 및 카드 리더…
+	External or not known	외장 또는 알 수 없음
+	Front	전면
+	Import from the card in the Media Browser; CFA4 never imports on its own.	카드에서 가져오기는 미디어 브라우저에서 하세요. CFA4는 스스로 가져오지 않습니다.
+	No camera or camera card found.	카메라나 카메라 카드를 찾을 수 없습니다.
+	Open in the Media Browser	미디어 브라우저에서 열기
+	Photo and video camera (DCIM)	사진 및 비디오 카메라(DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	읽기 전용: 시스템이 보고하는 카메라와 캡처 카드, 그리고 꽂혀 있는 카메라 카드입니다. CFA4는 여기서 카메라를 열지 않습니다.
+	Recording from a camera will be part of the Live Studio.	카메라 녹화는 Live Studio의 일부가 됩니다.
+	The system reports no video formats for this device.	시스템이 이 장치의 비디오 형식을 보고하지 않습니다.
+	{cameras} camera(s), {cards} camera card(s)	카메라 {cameras}대, 카메라 카드 {cards}개
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} 카메라 {cameras}대와 카메라 카드 {cards}개를 감지했습니다.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	클립 또는 사진 파일 {files}개, {size}
+	{files}+ clip or photo file(s), {size}	클립 또는 사진 파일 {files}+개, {size}

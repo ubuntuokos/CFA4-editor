@@ -5124,3 +5124,27 @@ export.summary	Low	తక్కువ
 	Warn when free space falls below	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = ఆటోమేటిక్: 10 GB లేదా డిస్క్‌లో 5%, ఏది పెద్దదైతే అది.
 	{name} (not connected)	{name} (కనెక్ట్ చేయలేదు)
+	Back	వెనుక
+	Camera clips (CLIP)	కెమెరా క్లిప్‌లు (CLIP)
+	Camera folders	కెమెరా ఫోల్డర్‌లు
+	Cameras & Card Readers	కెమెరాలు & కార్డ్ రీడర్‌లు
+	Cameras & Card Readers…	కెమెరాలు & కార్డ్ రీడర్‌లు…
+	External or not known	బాహ్యం లేదా తెలియదు
+	Front	ముందు
+	Import from the card in the Media Browser; CFA4 never imports on its own.	కార్డ్ నుండి మీడియా బ్రౌజర్‌లో దిగుమతి చేయండి; CFA4 తనంతట తాను ఎప్పుడూ దిగుమతి చేయదు.
+	No camera or camera card found.	కెమెరా లేదా కెమెరా కార్డ్ కనుగొనబడలేదు.
+	Open in the Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
+	Photo and video camera (DCIM)	ఫోటో మరియు వీడియో కెమెరా (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించే కెమెరాలు, క్యాప్చర్ కార్డ్‌లు మరియు ప్లగ్ చేసిన కెమెరా కార్డ్‌లు. CFA4 ఇక్కడ ఏ కెమెరానూ తెరవదు.
+	Recording from a camera will be part of the Live Studio.	కెమెరా నుండి రికార్డింగ్ Live Studioలో భాగం అవుతుంది.
+	The system reports no video formats for this device.	ఈ పరికరానికి సిస్టమ్ ఏ వీడియో ఫార్మాట్‌లనూ నివేదించదు.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు)
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} కెమెరా(లు) మరియు {cards} కెమెరా కార్డ్(లు) గుర్తించబడ్డాయి.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+	{files}+ clip or photo file(s), {size}	{files}+ క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}

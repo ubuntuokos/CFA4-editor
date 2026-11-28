@@ -5156,3 +5156,27 @@ export.summary	Low	alacsony
 	Warn when free space falls below	Figyelmeztetés, ha a szabad hely ez alá csökken
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatikus: 10 GB vagy a lemez 5%-a, amelyik nagyobb.
 	{name} (not connected)	{name} (nincs csatlakoztatva)
+	Back	Hátsó
+	Camera clips (CLIP)	Kamerafelvételek (CLIP)
+	Camera folders	Kameramappák
+	Cameras & Card Readers	Kamerák és kártyaolvasók
+	Cameras & Card Readers…	Kamerák és kártyaolvasók…
+	External or not known	Külső vagy nem ismert
+	Front	Elülső
+	Import from the card in the Media Browser; CFA4 never imports on its own.	A kártyáról a Médiaböngészőben lehet importálni; a CFA4 magától soha nem importál.
+	No camera or camera card found.	Nem található kamera vagy kamerakártya.
+	Open in the Media Browser	Megnyitás a Médiaböngészőben
+	Photo and video camera (DCIM)	Fénykép- és videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Csak olvasható: a rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerakártyák. A CFA4 itt egyetlen kamerát sem nyit meg.
+	Recording from a camera will be part of the Live Studio.	A kamerás rögzítés a Live Studio része lesz.
+	The system reports no video formats for this device.	A rendszer ehhez az eszközhöz nem jelent videoformátumot.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamerakártya
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} kamera és {cards} kamerakártya felismerve.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} klip- vagy fényképfájl, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ klip- vagy fényképfájl, {size}

@@ -5122,3 +5122,27 @@ export.summary	Low	laag
 	Warn when free space falls below	Waarschuwen als de vrije ruimte daalt onder
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatisch: 10 GB of 5% van de schijf, wat het grootst is.
 	{name} (not connected)	{name} (niet aangesloten)
+	Back	Achterkant
+	Camera clips (CLIP)	Cameraclips (CLIP)
+	Camera folders	Cameramappen
+	Cameras & Card Readers	Camera's en kaartlezers
+	Cameras & Card Readers…	Camera's en kaartlezers…
+	External or not known	Extern of onbekend
+	Front	Voorkant
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importeer van de kaart in de Mediabrowser; CFA4 importeert nooit uit zichzelf.
+	No camera or camera card found.	Geen camera of camerakaart gevonden.
+	Open in the Media Browser	Openen in de Mediabrowser
+	Photo and video camera (DCIM)	Foto- en videocamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Alleen-lezen: de camera's en opnamekaarten die het systeem meldt, en de geplaatste camerakaarten. CFA4 opent hier geen camera.
+	Recording from a camera will be part of the Live Studio.	Opnemen vanaf een camera wordt deel van de Live Studio.
+	The system reports no video formats for this device.	Het systeem meldt geen videoformaten voor dit apparaat.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} camera('s), {cards} camerakaart(en)
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} camera('s) en {cards} camerakaart(en) gevonden.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} clip- of fotobestand(en), {size}
+	{files}+ clip or photo file(s), {size}	{files}+ clip- of fotobestand(en), {size}

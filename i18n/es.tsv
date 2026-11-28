@@ -5129,3 +5129,27 @@
 	Warn when free space falls below	Avisar cuando el espacio libre baje de
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automático: 10 GB o el 5 % del disco, lo que sea mayor.
 	{name} (not connected)	{name} (no conectada)
+	Back	Trasera
+	Camera clips (CLIP)	Clips de cámara (CLIP)
+	Camera folders	Carpetas de cámara
+	Cameras & Card Readers	Cámaras y lectores de tarjetas
+	Cameras & Card Readers…	Cámaras y lectores de tarjetas…
+	External or not known	Externa o desconocida
+	Front	Frontal
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importe desde la tarjeta en el Navegador de medios; CFA4 nunca importa por su cuenta.
+	No camera or camera card found.	No se encontró ninguna cámara ni tarjeta de cámara.
+	Open in the Media Browser	Abrir en el Navegador de medios
+	Photo and video camera (DCIM)	Cámara de fotos y vídeo (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Solo lectura: las cámaras y tarjetas de captura que informa el sistema, y las tarjetas de cámara conectadas. CFA4 no abre ninguna cámara aquí.
+	Recording from a camera will be part of the Live Studio.	La grabación desde una cámara formará parte del Live Studio.
+	The system reports no video formats for this device.	El sistema no informa formatos de vídeo para este dispositivo.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} cámara(s), {cards} tarjeta(s) de cámara
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Se detectaron {cameras} cámara(s) y {cards} tarjeta(s) de cámara.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} archivo(s) de clip o foto, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ archivo(s) de clip o foto, {size}

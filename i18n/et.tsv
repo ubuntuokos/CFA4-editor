@@ -5124,3 +5124,27 @@ export.summary	Low	madal
 	Warn when free space falls below	Hoiata, kui vaba ruum langeb alla
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automaatne: 10 GB või 5% kettast, kumb on suurem.
 	{name} (not connected)	{name} (pole ühendatud)
+	Back	Tagumine
+	Camera clips (CLIP)	Kaameraklipid (CLIP)
+	Camera folders	Kaamerakaustad
+	Cameras & Card Readers	Kaamerad ja kaardilugejad
+	Cameras & Card Readers…	Kaamerad ja kaardilugejad…
+	External or not known	Väline või teadmata
+	Front	Eesmine
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Impordi kaardilt Meediabrauseris; CFA4 ei impordi kunagi ise.
+	No camera or camera card found.	Kaamerat ega kaamerakaarti ei leitud.
+	Open in the Media Browser	Ava Meediabrauseris
+	Photo and video camera (DCIM)	Foto- ja videokaamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Ainult lugemiseks: süsteemi teatatud kaamerad ja hõivekaardid ning sisestatud kaamerakaardid. CFA4 ei ava siin ühtegi kaamerat.
+	Recording from a camera will be part of the Live Studio.	Kaamerast salvestamine saab Live Studio osaks.
+	The system reports no video formats for this device.	Süsteem ei teata selle seadme videovorminguid.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kaamerat, {cards} kaamerakaarti
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Leiti {cameras} kaamerat ja {cards} kaamerakaarti.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} klipi- või fotofaili, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ klipi- või fotofaili, {size}

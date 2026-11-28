@@ -5124,3 +5124,27 @@ export.summary	Low	låg
 	Warn when free space falls below	Varna när ledigt utrymme understiger
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatiskt: 10 GB eller 5 % av disken, det som är störst.
 	{name} (not connected)	{name} (inte ansluten)
+	Back	Baksida
+	Camera clips (CLIP)	Kameraklipp (CLIP)
+	Camera folders	Kameramappar
+	Cameras & Card Readers	Kameror och kortläsare
+	Cameras & Card Readers…	Kameror och kortläsare…
+	External or not known	Extern eller okänd
+	Front	Framsida
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importera från kortet i Mediabläddraren; CFA4 importerar aldrig på egen hand.
+	No camera or camera card found.	Ingen kamera eller kamerakort hittades.
+	Open in the Media Browser	Öppna i Mediabläddraren
+	Photo and video camera (DCIM)	Foto- och videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Skrivskyddat: kamerorna och inspelningskorten som systemet rapporterar, och de isatta kamerakorten. CFA4 öppnar ingen kamera här.
+	Recording from a camera will be part of the Live Studio.	Inspelning från en kamera blir en del av Live Studio.
+	The system reports no video formats for this device.	Systemet rapporterar inga videoformat för den här enheten.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(or), {cards} kamerakort
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} kamera(or) och {cards} kamerakort hittades.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} klipp- eller fotofil(er), {size}
+	{files}+ clip or photo file(s), {size}	{files}+ klipp- eller fotofil(er), {size}

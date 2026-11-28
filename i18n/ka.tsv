@@ -5125,3 +5125,27 @@ export.summary	Low	დაბალი
 	Warn when free space falls below	გაფრთხილება, როცა თავისუფალი ადგილი ჩამოსცდება
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = ავტომატური: 10 GB ან დისკის 5%, რომელიც მეტია.
 	{name} (not connected)	{name} (არ არის მიერთებული)
+	Back	უკანა
+	Camera clips (CLIP)	კამერის კლიპები (CLIP)
+	Camera folders	კამერის საქაღალდეები
+	Cameras & Card Readers	კამერები და ბარათის წამკითხველები
+	Cameras & Card Readers…	კამერები და ბარათის წამკითხველები…
+	External or not known	გარე ან უცნობი
+	Front	წინა
+	Import from the card in the Media Browser; CFA4 never imports on its own.	ბარათიდან შემოიტანეთ მედიის ბრაუზერში; CFA4 თავისით არასოდეს შემოაქვს.
+	No camera or camera card found.	კამერა ან კამერის ბარათი ვერ მოიძებნა.
+	Open in the Media Browser	მედიის ბრაუზერში გახსნა
+	Photo and video camera (DCIM)	ფოტო- და ვიდეოკამერა (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	მხოლოდ წაკითხვა: სისტემის მიერ მოხსენებული კამერები და ჩაწერის ბარათები და ჩადებული კამერის ბარათები. CFA4 აქ არცერთ კამერას არ ხსნის.
+	Recording from a camera will be part of the Live Studio.	კამერიდან ჩაწერა Live Studio-ს ნაწილი იქნება.
+	The system reports no video formats for this device.	სისტემა ამ მოწყობილობისთვის ვიდეოფორმატებს არ აცნობებს.
+	{cameras} camera(s), {cards} camera card(s)	კამერები: {cameras}, კამერის ბარათები: {cards}
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} აღმოჩენილია კამერები: {cameras}, კამერის ბარათები: {cards}.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} კადრი/წმ ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {files}, {size}
+	{files}+ clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {files}+, {size}

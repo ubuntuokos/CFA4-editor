@@ -5122,3 +5122,27 @@ export.summary	Low	thấp
 	Warn when free space falls below	Cảnh báo khi dung lượng trống xuống dưới
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = tự động: 10 GB hoặc 5% ổ đĩa, lấy giá trị lớn hơn.
 	{name} (not connected)	{name} (không được kết nối)
+	Back	Mặt sau
+	Camera clips (CLIP)	Clip máy quay (CLIP)
+	Camera folders	Thư mục máy ảnh
+	Cameras & Card Readers	Máy ảnh và đầu đọc thẻ
+	Cameras & Card Readers…	Máy ảnh và đầu đọc thẻ…
+	External or not known	Gắn ngoài hoặc không rõ
+	Front	Mặt trước
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Nhập từ thẻ trong Trình duyệt phương tiện; CFA4 không bao giờ tự nhập.
+	No camera or camera card found.	Không tìm thấy máy ảnh hoặc thẻ máy ảnh.
+	Open in the Media Browser	Mở trong Trình duyệt phương tiện
+	Photo and video camera (DCIM)	Máy ảnh và máy quay (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Chỉ đọc: các máy ảnh và card ghi hình mà hệ thống báo, và các thẻ máy ảnh đang cắm. CFA4 không mở máy ảnh nào ở đây.
+	Recording from a camera will be part of the Live Studio.	Ghi hình từ máy ảnh sẽ là một phần của Live Studio.
+	The system reports no video formats for this device.	Hệ thống không báo định dạng video nào cho thiết bị này.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} máy ảnh, {cards} thẻ máy ảnh
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Phát hiện {cameras} máy ảnh và {cards} thẻ máy ảnh.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} tệp clip hoặc ảnh, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ tệp clip hoặc ảnh, {size}

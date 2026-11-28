@@ -5123,3 +5123,27 @@ export.summary	Low	düşük
 	Warn when free space falls below	Boş alan şunun altına düşünce uyar
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = otomatik: 10 GB veya diskin %5'i, hangisi büyükse.
 	{name} (not connected)	{name} (bağlı değil)
+	Back	Arka
+	Camera clips (CLIP)	Kamera klipleri (CLIP)
+	Camera folders	Kamera klasörleri
+	Cameras & Card Readers	Kameralar ve Kart Okuyucular
+	Cameras & Card Readers…	Kameralar ve Kart Okuyucular…
+	External or not known	Harici veya bilinmiyor
+	Front	Ön
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Karttan Medya Tarayıcısı'nda içe aktarın; CFA4 asla kendiliğinden içe aktarmaz.
+	No camera or camera card found.	Kamera veya kamera kartı bulunamadı.
+	Open in the Media Browser	Medya Tarayıcısı'nda aç
+	Photo and video camera (DCIM)	Fotoğraf ve video kamerası (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Salt okunur: sistemin bildirdiği kameralar ve yakalama kartları ile takılı kamera kartları. CFA4 burada hiçbir kamerayı açmaz.
+	Recording from a camera will be part of the Live Studio.	Kameradan kayıt, Live Studio'nun parçası olacak.
+	The system reports no video formats for this device.	Sistem bu aygıt için video biçimi bildirmiyor.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamera kartı
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} kamera ve {cards} kamera kartı algılandı.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} klip veya fotoğraf dosyası, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ klip veya fotoğraf dosyası, {size}

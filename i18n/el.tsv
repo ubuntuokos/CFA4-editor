@@ -5124,3 +5124,27 @@ export.summary	Low	χαμηλή
 	Warn when free space falls below	Προειδοποίηση όταν ο ελεύθερος χώρος πέσει κάτω από
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = αυτόματο: 10 GB ή 5% του δίσκου, όποιο είναι μεγαλύτερο.
 	{name} (not connected)	{name} (μη συνδεδεμένη)
+	Back	Πίσω
+	Camera clips (CLIP)	Κλιπ κάμερας (CLIP)
+	Camera folders	Φάκελοι κάμερας
+	Cameras & Card Readers	Κάμερες και αναγνώστες καρτών
+	Cameras & Card Readers…	Κάμερες και αναγνώστες καρτών…
+	External or not known	Εξωτερική ή άγνωστη
+	Front	Μπροστά
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Εισαγάγετε από την κάρτα στο Πρόγραμμα περιήγησης πολυμέσων· το CFA4 δεν κάνει ποτέ εισαγωγή μόνο του.
+	No camera or camera card found.	Δεν βρέθηκε κάμερα ή κάρτα κάμερας.
+	Open in the Media Browser	Άνοιγμα στο Πρόγραμμα περιήγησης πολυμέσων
+	Photo and video camera (DCIM)	Φωτογραφική και βιντεοκάμερα (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Μόνο ανάγνωση: οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα και οι τοποθετημένες κάρτες κάμερας. Το CFA4 δεν ανοίγει καμία κάμερα εδώ.
+	Recording from a camera will be part of the Live Studio.	Η εγγραφή από κάμερα θα είναι μέρος του Live Studio.
+	The system reports no video formats for this device.	Το σύστημα δεν αναφέρει μορφές βίντεο για αυτή τη συσκευή.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} κάμερα(ες), {cards} κάρτα(ες) κάμερας
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} Εντοπίστηκαν {cameras} κάμερα(ες) και {cards} κάρτα(ες) κάμερας.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} αρχείο(α) κλιπ ή φωτογραφιών, {size}
+	{files}+ clip or photo file(s), {size}	{files}+ αρχείο(α) κλιπ ή φωτογραφιών, {size}

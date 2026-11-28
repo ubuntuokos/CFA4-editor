@@ -5124,3 +5124,27 @@ export.summary	Low	lav
 	Warn when free space falls below	Advar, når ledig plads falder under
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = automatisk: 10 GB eller 5 % af disken, alt efter hvad der er størst.
 	{name} (not connected)	{name} (ikke tilsluttet)
+	Back	Bagside
+	Camera clips (CLIP)	Kameraklip (CLIP)
+	Camera folders	Kameramapper
+	Cameras & Card Readers	Kameraer og kortlæsere
+	Cameras & Card Readers…	Kameraer og kortlæsere…
+	External or not known	Ekstern eller ukendt
+	Front	Forside
+	Import from the card in the Media Browser; CFA4 never imports on its own.	Importér fra kortet i Mediebrowseren; CFA4 importerer aldrig af sig selv.
+	No camera or camera card found.	Intet kamera eller kamerakort fundet.
+	Open in the Media Browser	Åbn i Mediebrowseren
+	Photo and video camera (DCIM)	Foto- og videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	Skrivebeskyttet: de kameraer og optagekort, systemet oplyser, og de isatte kamerakort. CFA4 åbner intet kamera her.
+	Recording from a camera will be part of the Live Studio.	Optagelse fra et kamera bliver en del af Live Studio.
+	The system reports no video formats for this device.	Systemet oplyser ingen videoformater for denne enhed.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(er), {cards} kamerakort
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} {cameras} kamera(er) og {cards} kamerakort fundet.
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}, {fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	{files} klip- eller fotofil(er), {size}
+	{files}+ clip or photo file(s), {size}	{files}+ klip- eller fotofil(er), {size}

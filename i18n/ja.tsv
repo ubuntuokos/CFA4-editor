@@ -5131,3 +5131,27 @@
 	Warn when free space falls below	空き容量がこの値を下回ったら警告
 	0 = automatic: 10 GB or 5% of the disk, whichever is larger.	0 = 自動: 10 GB またはディスクの 5% のうち大きい方。
 	{name} (not connected)	{name} (未接続)
+	Back	背面
+	Camera clips (CLIP)	カメラのクリップ (CLIP)
+	Camera folders	カメラのフォルダー
+	Cameras & Card Readers	カメラとカードリーダー
+	Cameras & Card Readers…	カメラとカードリーダー…
+	External or not known	外部または不明
+	Front	前面
+	Import from the card in the Media Browser; CFA4 never imports on its own.	カードからの読み込みはメディアブラウザーで行います。CFA4 が自動で読み込むことはありません。
+	No camera or camera card found.	カメラまたはカメラカードが見つかりません。
+	Open in the Media Browser	メディアブラウザーで開く
+	Photo and video camera (DCIM)	写真・ビデオカメラ (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.	読み取り専用: システムが報告するカメラとキャプチャーカード、および挿入されたカメラカード。CFA4 はここでカメラを開きません。
+	Recording from a camera will be part of the Live Studio.	カメラからの収録は Live Studio の一部になります。
+	The system reports no video formats for this device.	このデバイスについて、システムはビデオ形式を報告していません。
+	{cameras} camera(s), {cards} camera card(s)	カメラ {cameras} 台、カメラカード {cards} 枚
+	{time} Detected {cameras} camera(s) and {cards} camera card(s).	{time} カメラ {cameras} 台とカメラカード {cards} 枚を検出しました。
+	{w} × {h}, {fps} fps ({formats})	{w} × {h}、{fps} fps ({formats})
+	AVCHD	AVCHD
+	Blackmagic RAW	Blackmagic RAW
+	Panasonic P2	Panasonic P2
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	{files} clip or photo file(s), {size}	クリップまたは写真ファイル {files} 個、{size}
+	{files}+ clip or photo file(s), {size}	クリップまたは写真ファイル {files}+ 個、{size}
