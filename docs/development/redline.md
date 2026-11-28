@@ -59,6 +59,14 @@ that sets `LD_LIBRARY_PATH`. `<dest>/VERSION` records the REDline build and R3D 
 A system-wide install by RED's installer also works: then `REDline` is on `PATH` and
 `CFA4_REDLINE` is not needed.
 
+## 3a. Commands
+
+The engine has three commands (`crates/engine/src/redline.rs`, crate `cfa4-redline`): `redline.status`
+(is REDline found, its build and R3D SDK), `redline.metadata {clip}` (the clip's `--printMeta` fields) and
+`redline.import {clip, output, format?, res?, start?, frames?, useLook?, cpuOnly?, timeoutSecs?, wait?}`, a
+background job (`jobs.list`, `jobs.cancel`) that writes an OpenEXR or DPX sequence into an empty folder with
+the reference settings of §4. Progress counts finished frame files. The sequence imports like any other.
+
 ## 4. Reference frames and metadata
 
 ```sh

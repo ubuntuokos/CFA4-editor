@@ -4040,6 +4040,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::kdm::commands());
     v.extend(crate::atrac_convert::commands());
     v.extend(crate::dcpomatic::commands());
+    v.extend(crate::redline::commands());
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());
     v.extend(crate::short_clips::commands());
