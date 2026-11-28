@@ -5154,3 +5154,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} berkas klip atau foto, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ berkas klip atau foto, {size}
+	Airbrush	Airbrush
+	All displays	Semua layar
+	Buttons	Tombol
+	Display	Layar
+	Drawing Tablets	Tablet Gambar
+	Drawing Tablets…	Tablet Gambar…
+	Hover	Melayang
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI & Perangkat Kontrol
+	MIDI & Control Devices…	MIDI & Perangkat Kontrol…
+	MIDI controller	Pengontrol MIDI
+	MIDI timecode input	Masukan timecode MIDI
+	MIDI timecode output	Keluaran timecode MIDI
+	No MIDI or control device found.	Tidak ada perangkat MIDI atau kontrol yang ditemukan.
+	No drawing tablet found.	Tidak ada tablet gambar yang ditemukan.
+	Open Control Surfaces	Buka Permukaan Kontrol
+	Open Timecode Sync	Buka Sinkronisasi Timecode
+	Pen	Pena
+	Pressure	Tekanan
+	Pressure-sensitive device	Perangkat peka tekanan
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (mouse tablet)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Hanya baca: pengontrol MIDI, perangkat jog/shuttle, dan port timecode MIDI yang ditemukan CFA4. Semuanya diatur di halaman Permukaan Kontrol dan Sinkronisasi Timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Hanya baca: pena, airbrush, dan puck tablet yang dilaporkan sistem. Di Wayland tablet mungkin baru muncul setelah pena menyentuhnya pertama kali.
+	Receives MIDI timecode	Menerima timecode MIDI
+	Seat	Tempat kerja (seat)
+	Sends MIDI timecode	Mengirim timecode MIDI
+	System ID	ID sistem
+	Tangential pressure	Tekanan tangensial
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Port timecode MIDI dipilih di halaman Sinkronisasi Timecode.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kurva tekanan dan tombol pena adalah pengaturan sistem. Belum ada fitur CFA4 yang memakai pena, jadi tidak ada yang perlu diatur di sini.
+	Tilt (X/Y)	Kemiringan (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Penggunaan, profil, dan penetapan diatur di halaman Permukaan Kontrol.
+	Vendor and product ID	ID vendor dan produk
+	{count} assignment(s)	{count} penetapan
+	{count} tablet device(s)	{count} perangkat tablet
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} perangkat kontrol, {ports} port timecode MIDI
+	{time} Detected {count} tablet device(s).	{time} Terdeteksi {count} perangkat tablet.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Terdeteksi {devices} perangkat kontrol dan {ports} port timecode MIDI.
+	{w} × {h} at {x}, {y}	{w} × {h} di {x}, {y}

@@ -5148,3 +5148,43 @@ export.summary	Low	niska
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Datoteka isječaka ili fotografija: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Datoteka isječaka ili fotografija: {files}+, {size}
+	Airbrush	Airbrush
+	All displays	Svi zasloni
+	Buttons	Tipke
+	Display	Zaslon
+	Drawing Tablets	Grafički tableti
+	Drawing Tablets…	Grafički tableti…
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI i upravljački uređaji
+	MIDI & Control Devices…	MIDI i upravljački uređaji…
+	MIDI controller	MIDI kontroler
+	MIDI timecode input	Ulaz MIDI vremenskog koda
+	MIDI timecode output	Izlaz MIDI vremenskog koda
+	No MIDI or control device found.	Nije pronađen MIDI ni upravljački uređaj.
+	No drawing tablet found.	Nije pronađen grafički tablet.
+	Open Control Surfaces	Otvori Kontrolne površine
+	Open Timecode Sync	Otvori Sinkronizaciju vremenskog koda
+	Pen	Olovka
+	Pressure	Pritisak
+	Pressure-sensitive device	Uređaj osjetljiv na pritisak
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (miš tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Samo za čitanje: MIDI kontroleri, jog/shuttle uređaji i priključci MIDI vremenskog koda koje CFA4 pronađe. Postavljaju se na stranicama Kontrolne površine i Sinkronizacija vremenskog koda.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Samo za čitanje: olovke, airbrushi i miševi tableta koje sustav prijavi. Pod Waylandom tablet se može pojaviti tek nakon što ga olovka prvi put dodirne.
+	Receives MIDI timecode	Prima MIDI vremenski kod
+	Seat	Radno mjesto (seat)
+	Sends MIDI timecode	Šalje MIDI vremenski kod
+	System ID	ID sustava
+	Tangential pressure	Tangencijalni pritisak
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Priključci MIDI vremenskog koda biraju se na stranici Sinkronizacija vremenskog koda.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krivulja pritiska i tipke olovke postavke su sustava. Nijedna funkcija CFA4 još ne koristi olovku, pa ovdje nema što postaviti.
+	Tilt (X/Y)	Nagib (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Upotreba, profil i dodjele postavljaju se na stranici Kontrolne površine.
+	Vendor and product ID	ID proizvođača i proizvoda
+	{count} assignment(s)	Dodjela: {count}
+	{count} tablet device(s)	Uređaja tableta: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Upravljačkih uređaja: {devices}, priključaka MIDI vremenskog koda: {ports}
+	{time} Detected {count} tablet device(s).	{time} Otkriveno uređaja tableta: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Otkriveno upravljačkih uređaja: {devices}, priključaka MIDI vremenskog koda: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} na {x}, {y}

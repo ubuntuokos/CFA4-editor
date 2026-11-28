@@ -5148,3 +5148,43 @@ export.summary	Low	madal
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} klipi- või fotofaili, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ klipi- või fotofaili, {size}
+	Airbrush	Aerograaf
+	All displays	Kõik kuvarid
+	Buttons	Nupud
+	Display	Kuvar
+	Drawing Tablets	Joonistustahvlid
+	Drawing Tablets…	Joonistustahvlid…
+	Hover	Hõljumine
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja juhtseadmed
+	MIDI & Control Devices…	MIDI- ja juhtseadmed…
+	MIDI controller	MIDI-kontroller
+	MIDI timecode input	MIDI-ajakoodi sisend
+	MIDI timecode output	MIDI-ajakoodi väljund
+	No MIDI or control device found.	MIDI- ega juhtseadet ei leitud.
+	No drawing tablet found.	Joonistustahvlit ei leitud.
+	Open Control Surfaces	Ava Juhtpaneelid
+	Open Timecode Sync	Ava Ajakoodi sünkroonimine
+	Pen	Pliiats
+	Pressure	Surve
+	Pressure-sensitive device	Survetundlik seade
+	Profile: {name}	Profiil: {name}
+	Puck (tablet mouse)	Puck (tahvlihiir)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Kirjutuskaitstud: CFA4 leitud MIDI-kontrollerid, jog/shuttle-seadmed ja MIDI-ajakoodi pordid. Neid seadistatakse lehtedel Juhtpaneelid ja Ajakoodi sünkroonimine.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Kirjutuskaitstud: süsteemi teatatud pliiatsid, aerograafid ja tahvlihiired. Waylandis võib tahvel ilmuda alles pärast seda, kui pliiats seda esimest korda puudutab.
+	Receives MIDI timecode	Võtab vastu MIDI-ajakoodi
+	Seat	Tööjaam (seat)
+	Sends MIDI timecode	Saadab MIDI-ajakoodi
+	System ID	Süsteemi ID
+	Tangential pressure	Tangentsiaalne surve
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI-ajakoodi pordid valitakse lehel Ajakoodi sünkroonimine.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Survekõver ja pliiatsi nupud on süsteemi seaded. Ükski CFA4 funktsioon ei kasuta veel pliiatsit, seega pole siin midagi seadistada.
+	Tilt (X/Y)	Kalle (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Kasutus, profiil ja määrangud seadistatakse lehel Juhtpaneelid.
+	Vendor and product ID	Tootja ja toote ID
+	{count} assignment(s)	{count} määrangut
+	{count} tablet device(s)	{count} tahvliseadet
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} juhtseadet, {ports} MIDI-ajakoodi porti
+	{time} Detected {count} tablet device(s).	{time} Leiti {count} tahvliseadet.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Leiti {devices} juhtseadet ja {ports} MIDI-ajakoodi porti.
+	{w} × {h} at {x}, {y}	{w} × {h} kohas {x}, {y}

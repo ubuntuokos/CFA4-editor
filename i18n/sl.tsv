@@ -5149,3 +5149,43 @@ export.summary	Low	nizka
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Datotek posnetkov ali fotografij: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Datotek posnetkov ali fotografij: {files}+, {size}
+	Airbrush	Airbrush
+	All displays	Vsi zasloni
+	Buttons	Gumbi
+	Display	Zaslon
+	Drawing Tablets	Grafične tablice
+	Drawing Tablets…	Grafične tablice…
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI in nadzorne naprave
+	MIDI & Control Devices…	MIDI in nadzorne naprave…
+	MIDI controller	Krmilnik MIDI
+	MIDI timecode input	Vhod časovne kode MIDI
+	MIDI timecode output	Izhod časovne kode MIDI
+	No MIDI or control device found.	Ni najdene naprave MIDI ali nadzorne naprave.
+	No drawing tablet found.	Ni najdene grafične tablice.
+	Open Control Surfaces	Odpri Nadzorne površine
+	Open Timecode Sync	Odpri Sinhronizacijo časovne kode
+	Pen	Pero
+	Pressure	Pritisk
+	Pressure-sensitive device	Naprava, občutljiva na pritisk
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (miška tablice)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Samo za branje: krmilniki MIDI, naprave jog/shuttle in vrata časovne kode MIDI, ki jih najde CFA4. Nastavijo se na straneh Nadzorne površine in Sinhronizacija časovne kode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Samo za branje: peresa, airbrushi in miške tablic, ki jih javi sistem. Pod Waylandom se tablica morda pokaže šele, ko se je pero prvič dotakne.
+	Receives MIDI timecode	Sprejema časovno kodo MIDI
+	Seat	Delovno mesto (seat)
+	Sends MIDI timecode	Pošilja časovno kodo MIDI
+	System ID	ID sistema
+	Tangential pressure	Tangencialni pritisk
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Vrata časovne kode MIDI se izberejo na strani Sinhronizacija časovne kode.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krivulja pritiska in gumbi peresa so sistemske nastavitve. Nobena funkcija CFA4 še ne uporablja peresa, zato tu ni ničesar za nastaviti.
+	Tilt (X/Y)	Nagib (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Uporaba, profil in dodelitve se nastavijo na strani Nadzorne površine.
+	Vendor and product ID	ID proizvajalca in izdelka
+	{count} assignment(s)	Dodelitev: {count}
+	{count} tablet device(s)	Naprav tablice: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Nadzornih naprav: {devices}, vrat časovne kode MIDI: {ports}
+	{time} Detected {count} tablet device(s).	{time} Zaznanih naprav tablice: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Zaznanih nadzornih naprav: {devices}, vrat časovne kode MIDI: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} na {x}, {y}

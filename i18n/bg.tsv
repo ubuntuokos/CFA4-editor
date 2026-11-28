@@ -5149,3 +5149,43 @@ export.summary	Low	ниско
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Файлове с клипове или снимки: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Файлове с клипове или снимки: {files}+, {size}
+	Airbrush	Аерограф
+	All displays	Всички екрани
+	Buttons	Бутони
+	Display	Екран
+	Drawing Tablets	Графични таблети
+	Drawing Tablets…	Графични таблети…
+	Hover	Задържане над повърхността
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и контролни устройства
+	MIDI & Control Devices…	MIDI и контролни устройства…
+	MIDI controller	MIDI контролер
+	MIDI timecode input	Вход за MIDI тайм код
+	MIDI timecode output	Изход за MIDI тайм код
+	No MIDI or control device found.	Не е намерено MIDI или контролно устройство.
+	No drawing tablet found.	Не е намерен графичен таблет.
+	Open Control Surfaces	Отвори Контролни повърхности
+	Open Timecode Sync	Отвори Синхронизация на тайм код
+	Pen	Писалка
+	Pressure	Натиск
+	Pressure-sensitive device	Чувствително на натиск устройство
+	Profile: {name}	Профил: {name}
+	Puck (tablet mouse)	Puck (мишка за таблет)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Само за четене: MIDI контролерите, jog/shuttle устройствата и портовете за MIDI тайм код, които CFA4 намира. Настройват се на страниците Контролни повърхности и Синхронизация на тайм код.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Само за четене: писалките, аерографите и мишките за таблет, които системата съобщава. Под Wayland таблетът може да се появи едва след първото докосване с писалката.
+	Receives MIDI timecode	Приема MIDI тайм код
+	Seat	Работно място (seat)
+	Sends MIDI timecode	Изпраща MIDI тайм код
+	System ID	Системен ID
+	Tangential pressure	Тангенциален натиск
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Портовете за MIDI тайм код се избират на страницата Синхронизация на тайм код.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривата на натиска и бутоните на писалката са системни настройки. Никоя функция на CFA4 още не използва писалка, така че тук няма какво да се настройва.
+	Tilt (X/Y)	Наклон (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Използването, профилът и присвояванията се настройват на страницата Контролни повърхности.
+	Vendor and product ID	ID на производител и продукт
+	{count} assignment(s)	Присвоявания: {count}
+	{count} tablet device(s)	Устройства на таблет: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Контролни устройства: {devices}, портове за MIDI тайм код: {ports}
+	{time} Detected {count} tablet device(s).	{time} Открити устройства на таблет: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Открити контролни устройства: {devices}, портове за MIDI тайм код: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} при {x}, {y}

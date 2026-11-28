@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-28 · **Change:** minor (Cameras & Card Readers page, CFA4-SETTINGS-HW-005)
+> **Last updated:** 2026-11-28 · **Change:** minor (Drawing Tablets and MIDI & Control Devices pages, CFA4-SETTINGS-HW-005)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -105,6 +105,30 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 - Object names: `settings.cameras.page` (with `.list`, `.tabs`, `.tab.<key>`),
   `settings.cameras.status`, `settings.cameras.clips`, `settings.cameras.openMediaBrowser`.
 
+## Drawing Tablets, MIDI & Control Devices (`cfa4-qt`, CFA4-SETTINGS-HW-005 R2–R4)
+
+- Hardware & Devices ▸ **Drawing Tablets** (`settings_tablets.py`), on the device page and
+  read-only: the pens, airbrushes and pucks of `QInputDevice.devices()`, plus any pointing device
+  that reports pressure. Details: type, buttons, system ID, seat and the display it maps to;
+  Capabilities: pressure, tilt, rotation, tangential pressure, hover (yes or no). Qt has no signal
+  for a new input device, so the list is read whenever the page or the Overview is drawn; on Wayland
+  a tablet may appear only after the pen first touched it. No setting of its own (D4): the pressure
+  curve and the pen buttons are system settings, and no CFA4 feature uses a pen yet. The Overview
+  gets a row.
+- Hardware & Devices ▸ **MIDI & Control Devices** (`settings_midi.py`), on the device page and
+  read-only: the controllers and jog/shuttle devices of `surface.devices` and the MIDI timecode ports
+  of `timecodeSync.devices`, each marked with its type and whether CFA4 uses it with the draft
+  settings. Capabilities shows a controller's profile and number of assignments, or whether a port
+  receives or sends MIDI timecode; Diagnostics carries the search problems and the profile warnings
+  (`surface.profile.warnings`). The Settings tab links to Control Surfaces or Timecode Sync, which
+  keep their settings and stay as they are (D5). The Overview's control surfaces row is renamed to
+  MIDI & Control Devices and opens this page (R4).
+- Object names: `settings.tablets.page` (with `.list`, `.tabs`, `.tab.<key>`),
+  `settings.tablets.status`, `settings.tablets.cap.<key>`; `settings.midi.page` (with `.list`,
+  `.tabs`, `.tab.<key>`), `settings.midi.status`, `settings.midi.profile`, `settings.midi.assignments`,
+  `settings.midi.mtc`, `settings.midi.warnings`, `settings.midi.open.controlSurfaces`,
+  `settings.midi.open.timecodeSync`.
+
 ## System Settings (root) (`cfa4-qt`, CFA4-SETTINGS-HW-003)
 
 - Hardware & Devices ▸ **System Settings (root)** is the group's last, Qt-only page
@@ -164,7 +188,7 @@ maximum hardware resolution, and the default GPU rendering of exports.
 ## Later phases
 
 Devices
-(drawing tablets, MIDI, PTP/MTP cameras: HW-005, HW-006; displays, storage, cameras and card readers are done), Local AI models, Publishing & providers, and the
+(PTP/MTP cameras: HW-006; displays, storage, cameras and card readers, drawing tablets and MIDI are done), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.

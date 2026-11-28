@@ -5148,3 +5148,43 @@ export.summary	Low	matala
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} leike- tai valokuvatiedostoa, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ leike- tai valokuvatiedostoa, {size}
+	Airbrush	Airbrush
+	All displays	Kaikki näytöt
+	Buttons	Painikkeet
+	Display	Näyttö
+	Drawing Tablets	Piirtopöydät
+	Drawing Tablets…	Piirtopöydät…
+	Hover	Leijunta
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja ohjainlaitteet
+	MIDI & Control Devices…	MIDI- ja ohjainlaitteet…
+	MIDI controller	MIDI-ohjain
+	MIDI timecode input	MIDI-aikakoodin tulo
+	MIDI timecode output	MIDI-aikakoodin lähtö
+	No MIDI or control device found.	MIDI- tai ohjainlaitetta ei löytynyt.
+	No drawing tablet found.	Piirtopöytää ei löytynyt.
+	Open Control Surfaces	Avaa Ohjainpinnat
+	Open Timecode Sync	Avaa Aikakoodin synkronointi
+	Pen	Kynä
+	Pressure	Paine
+	Pressure-sensitive device	Paineherkkä laite
+	Profile: {name}	Profiili: {name}
+	Puck (tablet mouse)	Puck (piirtopöydän hiiri)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Vain luku: CFA4:n löytämät MIDI-ohjaimet, jog/shuttle-laitteet ja MIDI-aikakoodiportit. Ne asetetaan Ohjainpinnat- ja Aikakoodin synkronointi -sivuilla.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Vain luku: järjestelmän ilmoittamat kynät, airbrushit ja piirtopöydän hiiret. Waylandissa piirtopöytä voi näkyä vasta, kun kynä on koskettanut sitä ensimmäisen kerran.
+	Receives MIDI timecode	Vastaanottaa MIDI-aikakoodia
+	Seat	Istunto (seat)
+	Sends MIDI timecode	Lähettää MIDI-aikakoodia
+	System ID	Järjestelmätunnus
+	Tangential pressure	Tangentiaalinen paine
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI-aikakoodiportit valitaan Aikakoodin synkronointi -sivulla.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Painekäyrä ja kynän painikkeet ovat järjestelmän asetuksia. Mikään CFA4:n toiminto ei vielä käytä kynää, joten tässä ei ole mitään asetettavaa.
+	Tilt (X/Y)	Kallistus (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Käyttö, profiili ja määritykset asetetaan Ohjainpinnat-sivulla.
+	Vendor and product ID	Valmistaja- ja tuotetunnus
+	{count} assignment(s)	{count} määritystä
+	{count} tablet device(s)	{count} piirtopöytälaitetta
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} ohjainlaitetta, {ports} MIDI-aikakoodiporttia
+	{time} Detected {count} tablet device(s).	{time} Havaittu {count} piirtopöytälaitetta.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Havaittu {devices} ohjainlaitetta ja {ports} MIDI-aikakoodiporttia.
+	{w} × {h} at {x}, {y}	{w} × {h} kohdassa {x}, {y}

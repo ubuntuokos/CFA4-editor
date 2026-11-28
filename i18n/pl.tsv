@@ -5146,3 +5146,43 @@ export.summary	Low	niska
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Pliki klipów lub zdjęć: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Pliki klipów lub zdjęć: {files}+, {size}
+	Airbrush	Aerograf
+	All displays	Wszystkie ekrany
+	Buttons	Przyciski
+	Display	Ekran
+	Drawing Tablets	Tablety graficzne
+	Drawing Tablets…	Tablety graficzne…
+	Hover	Unoszenie
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI i urządzenia sterujące
+	MIDI & Control Devices…	MIDI i urządzenia sterujące…
+	MIDI controller	Kontroler MIDI
+	MIDI timecode input	Wejście kodu czasowego MIDI
+	MIDI timecode output	Wyjście kodu czasowego MIDI
+	No MIDI or control device found.	Nie znaleziono urządzenia MIDI ani sterującego.
+	No drawing tablet found.	Nie znaleziono tabletu graficznego.
+	Open Control Surfaces	Otwórz Powierzchnie sterujące
+	Open Timecode Sync	Otwórz Synchronizację kodu czasowego
+	Pen	Pióro
+	Pressure	Nacisk
+	Pressure-sensitive device	Urządzenie czułe na nacisk
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (mysz tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Tylko do odczytu: kontrolery MIDI, urządzenia jog/shuttle i porty kodu czasowego MIDI znalezione przez CFA4. Ustawia się je na stronach Powierzchnie sterujące i Synchronizacja kodu czasowego.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Tylko do odczytu: pióra, aerografy i myszy tabletu zgłaszane przez system. W Wayland tablet może pojawić się dopiero po pierwszym dotknięciu piórem.
+	Receives MIDI timecode	Odbiera kod czasowy MIDI
+	Seat	Stanowisko (seat)
+	Sends MIDI timecode	Wysyła kod czasowy MIDI
+	System ID	Identyfikator systemowy
+	Tangential pressure	Nacisk styczny
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Porty kodu czasowego MIDI wybiera się na stronie Synchronizacja kodu czasowego.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krzywa nacisku i przyciski pióra to ustawienia systemu. Żadna funkcja CFA4 nie używa jeszcze pióra, więc nie ma tu nic do ustawienia.
+	Tilt (X/Y)	Pochylenie (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Użycie, profil i przypisania ustawia się na stronie Powierzchnie sterujące.
+	Vendor and product ID	Identyfikator producenta i produktu
+	{count} assignment(s)	Przypisania: {count}
+	{count} tablet device(s)	Urządzenia tabletu: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Urządzenia sterujące: {devices}, porty kodu czasowego MIDI: {ports}
+	{time} Detected {count} tablet device(s).	{time} Wykryto urządzenia tabletu: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Wykryto urządzenia sterujące: {devices} i porty kodu czasowego MIDI: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} w {x}, {y}

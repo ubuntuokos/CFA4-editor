@@ -5,8 +5,9 @@
 carry: Hardware & Devices ▸ **Overview** first in its group (``settings_overview``), then
 **Accelerators (GPU / NPU)** (on the shared device page, ``device_page``), Hardware & Devices ▸
 **System Settings (root)**, last in it (``settings_system``, CFA4-SETTINGS-HW-003 R3), Displays and
-Storage Devices and Cameras & Card Readers after Accelerators (``settings_devices``, HW-004;
-``settings_cameras``, HW-005; the engine's categories of the same
+Storage Devices, Cameras & Card Readers, Drawing Tablets and MIDI & Control Devices after
+Accelerators (``settings_devices``, HW-004; ``settings_cameras``, ``settings_tablets``,
+``settings_midi``, HW-005; the engine's categories of the same
 ids when it sends them, so their keys reset and apply as usual), and Media &
 Playback ▸ **Decoding & Encoding**, after Media. An engine that sends no ``groups`` keeps the flat list.
 
@@ -44,15 +45,19 @@ from ..i18n import N_, fmt, tr
 from .device_page import DeviceEntry, DevicePage
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
+from .settings_midi import MIDI_PAGE, MIDI_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE, SystemPage, open_link
+from .settings_tablets import TABLETS_PAGE, TABLETS_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 REPORT_PAGES = frozenset({ACCELERATORS_PAGE, DECODING_PAGE})
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE,
+                           DECODING_PAGE, SYSTEM_PAGE})
 # device pages drawn by Qt; an engine category of the same id brings their own keys (HW-004 R4, HW-005 R5)
-DEVICE_PAGES = ((DISPLAYS_PAGE, DISPLAYS_TITLE), (STORAGE_PAGE, STORAGE_TITLE), (CAMERAS_PAGE, CAMERAS_TITLE))
+DEVICE_PAGES = ((DISPLAYS_PAGE, DISPLAYS_TITLE), (STORAGE_PAGE, STORAGE_TITLE), (CAMERAS_PAGE, CAMERAS_TITLE),
+                (TABLETS_PAGE, TABLETS_TITLE), (MIDI_PAGE, MIDI_TITLE))
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")

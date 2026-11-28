@@ -5146,3 +5146,43 @@ export.summary	Low	thấp
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} tệp clip hoặc ảnh, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ tệp clip hoặc ảnh, {size}
+	Airbrush	Bút phun
+	All displays	Tất cả màn hình
+	Buttons	Nút
+	Display	Màn hình
+	Drawing Tablets	Bảng vẽ
+	Drawing Tablets…	Bảng vẽ…
+	Hover	Di lơ lửng
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI và thiết bị điều khiển
+	MIDI & Control Devices…	MIDI và thiết bị điều khiển…
+	MIDI controller	Bộ điều khiển MIDI
+	MIDI timecode input	Đầu vào timecode MIDI
+	MIDI timecode output	Đầu ra timecode MIDI
+	No MIDI or control device found.	Không tìm thấy thiết bị MIDI hoặc điều khiển nào.
+	No drawing tablet found.	Không tìm thấy bảng vẽ nào.
+	Open Control Surfaces	Mở Bề mặt điều khiển
+	Open Timecode Sync	Mở Đồng bộ timecode
+	Pen	Bút
+	Pressure	Lực nhấn
+	Pressure-sensitive device	Thiết bị cảm ứng lực nhấn
+	Profile: {name}	Hồ sơ: {name}
+	Puck (tablet mouse)	Puck (chuột bảng vẽ)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Chỉ đọc: các bộ điều khiển MIDI, thiết bị jog/shuttle và cổng timecode MIDI mà CFA4 tìm thấy. Chúng được đặt ở trang Bề mặt điều khiển và Đồng bộ timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Chỉ đọc: các bút, bút phun và chuột bảng vẽ mà hệ thống báo cáo. Trên Wayland, bảng vẽ có thể chỉ xuất hiện sau khi bút chạm vào lần đầu.
+	Receives MIDI timecode	Nhận timecode MIDI
+	Seat	Chỗ ngồi (seat)
+	Sends MIDI timecode	Gửi timecode MIDI
+	System ID	ID hệ thống
+	Tangential pressure	Lực nhấn tiếp tuyến
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Các cổng timecode MIDI được chọn ở trang Đồng bộ timecode.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Đường cong lực nhấn và các nút bút là cài đặt của hệ thống. Chưa có tính năng nào của CFA4 dùng bút, nên ở đây không có gì để đặt.
+	Tilt (X/Y)	Độ nghiêng (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Việc sử dụng, hồ sơ và gán phím được đặt ở trang Bề mặt điều khiển.
+	Vendor and product ID	ID nhà sản xuất và sản phẩm
+	{count} assignment(s)	{count} gán
+	{count} tablet device(s)	{count} thiết bị bảng vẽ
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} thiết bị điều khiển, {ports} cổng timecode MIDI
+	{time} Detected {count} tablet device(s).	{time} Đã phát hiện {count} thiết bị bảng vẽ.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Đã phát hiện {devices} thiết bị điều khiển và {ports} cổng timecode MIDI.
+	{w} × {h} at {x}, {y}	{w} × {h} tại {x}, {y}

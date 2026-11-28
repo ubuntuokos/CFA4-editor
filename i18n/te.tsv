@@ -5148,3 +5148,43 @@ export.summary	Low	తక్కువ
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
 	{files}+ clip or photo file(s), {size}	{files}+ క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+	Airbrush	ఎయిర్‌బ్రష్
+	All displays	అన్ని డిస్‌ప్లేలు
+	Buttons	బటన్‌లు
+	Display	డిస్‌ప్లే
+	Drawing Tablets	డ్రాయింగ్ టాబ్లెట్‌లు
+	Drawing Tablets…	డ్రాయింగ్ టాబ్లెట్‌లు…
+	Hover	హోవర్
+	Jog/shuttle (HID)	జాగ్/షటిల్ (HID)
+	MIDI & Control Devices	MIDI & కంట్రోల్ పరికరాలు
+	MIDI & Control Devices…	MIDI & కంట్రోల్ పరికరాలు…
+	MIDI controller	MIDI కంట్రోలర్
+	MIDI timecode input	MIDI టైమ్‌కోడ్ ఇన్‌పుట్
+	MIDI timecode output	MIDI టైమ్‌కోడ్ అవుట్‌పుట్
+	No MIDI or control device found.	MIDI లేదా కంట్రోల్ పరికరం కనబడలేదు.
+	No drawing tablet found.	డ్రాయింగ్ టాబ్లెట్ కనబడలేదు.
+	Open Control Surfaces	కంట్రోల్ సర్ఫేస్‌లు తెరువు
+	Open Timecode Sync	టైమ్‌కోడ్ సమకాలీకరణ తెరువు
+	Pen	పెన్
+	Pressure	ఒత్తిడి
+	Pressure-sensitive device	ఒత్తిడి-సున్నిత పరికరం
+	Profile: {name}	ప్రొఫైల్: {name}
+	Puck (tablet mouse)	పక్ (టాబ్లెట్ మౌస్)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	చదవడానికి మాత్రమే: CFA4 కనుగొన్న MIDI కంట్రోలర్‌లు, జాగ్/షటిల్ పరికరాలు మరియు MIDI టైమ్‌కోడ్ పోర్ట్‌లు. వీటిని కంట్రోల్ సర్ఫేస్‌లు మరియు టైమ్‌కోడ్ సమకాలీకరణ పేజీలలో సెట్ చేస్తారు.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించే పెన్‌లు, ఎయిర్‌బ్రష్‌లు మరియు టాబ్లెట్ పక్‌లు. Wayland‌లో పెన్ మొదటిసారి తాకిన తర్వాతే టాబ్లెట్ కనిపించవచ్చు.
+	Receives MIDI timecode	MIDI టైమ్‌కోడ్ స్వీకరిస్తుంది
+	Seat	సీట్ (seat)
+	Sends MIDI timecode	MIDI టైమ్‌కోడ్ పంపుతుంది
+	System ID	సిస్టమ్ ID
+	Tangential pressure	స్పర్శ ఒత్తిడి
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI టైమ్‌కోడ్ పోర్ట్‌లను టైమ్‌కోడ్ సమకాలీకరణ పేజీలో ఎంచుకుంటారు.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	ఒత్తిడి వక్రరేఖ మరియు పెన్ బటన్‌లు సిస్టమ్ సెట్టింగ్‌లు. ఇంకా ఏ CFA4 ఫీచర్ పెన్‌ను ఉపయోగించదు, కాబట్టి ఇక్కడ సెట్ చేయడానికి ఏమీ లేదు.
+	Tilt (X/Y)	వంపు (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	వినియోగం, ప్రొఫైల్ మరియు కేటాయింపులను కంట్రోల్ సర్ఫేస్‌లు పేజీలో సెట్ చేస్తారు.
+	Vendor and product ID	విక్రేత మరియు ఉత్పత్తి ID
+	{count} assignment(s)	{count} కేటాయింపు(లు)
+	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} కంట్రోల్ పరికరం(లు), {ports} MIDI టైమ్‌కోడ్ పోర్ట్(లు)
+	{time} Detected {count} tablet device(s).	{time} {count} టాబ్లెట్ పరికరం(లు) గుర్తించబడ్డాయి.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} కంట్రోల్ పరికరం(లు) మరియు {ports} MIDI టైమ్‌కోడ్ పోర్ట్(లు) గుర్తించబడ్డాయి.
+	{w} × {h} at {x}, {y}	{w} × {h}, స్థానం {x}, {y}

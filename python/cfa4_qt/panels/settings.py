@@ -53,6 +53,8 @@ from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE, CamerasPage
+from .settings_midi import MIDI_PAGE, MidiPage
+from .settings_tablets import TABLETS_PAGE, TABLETS_TITLE, TabletsPage
 from .settings_devices import (
     DISPLAYS_PAGE,
     DISPLAYS_TITLE,
@@ -103,6 +105,8 @@ MENU = (
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
     (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
+    (TABLETS_PAGE, N_("Drawing Tablets…")),
+    (MIDI_PAGE, N_("MIDI & Control Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     # CFA4-SETTINGS-HW-003 R3
     (SYSTEM_PAGE, N_("System Settings (root)…")),
@@ -415,8 +419,15 @@ class PreferencesDialog(QDialog):
         # opens the Media Browser there
         self.cameras = CamerasPage(lambda: self._hardware_changed(CAMERAS_PAGE), browse)
         self.cameras.watch(self)
+        # Drawing Tablets and MIDI & Control Devices (HW-005 R2, R3): read-only; MIDI links to
+        # Control Surfaces and Timecode Sync, which keep their settings
+        self.tablets = TabletsPage()
+        self.midi = MidiPage(engine, lambda: self._hardware_changed(MIDI_PAGE), lambda dev: self._surface_setting(dev),
+                             lambda: get(self.values, "timecodeSync") or {}, lambda p: any(c.get("id") == p for c in self.categories),
+                             self.select_page)
         self.overview.extra = [(DISPLAYS_PAGE, DISPLAYS_TITLE, self.displays.summary), (STORAGE_PAGE, STORAGE_TITLE, self.storage.summary),
-                               (CAMERAS_PAGE, CAMERAS_TITLE, lambda: self.cameras.summary())]
+                               (CAMERAS_PAGE, CAMERAS_TITLE, lambda: self.cameras.summary()),
+                               (TABLETS_PAGE, TABLETS_TITLE, lambda: self.tablets.summary())]
         app = QGuiApplication.instance()
         if isinstance(app, QGuiApplication):
             # a display plugged in or out redraws the page (the dialog's own slot: disconnected with it)
@@ -592,6 +603,8 @@ class PreferencesDialog(QDialog):
             self.storage.load()
         if page == OVERVIEW_PAGE:
             self.overview.load()
+        if page == MIDI_PAGE:
+            self.midi.load()
         self._build_page()
 
     def patch(self, p: Any) -> None:
@@ -965,6 +978,10 @@ class PreferencesDialog(QDialog):
 
             page: DisplaysPage | StoragePage | CamerasPage = {DISPLAYS_PAGE: self.displays, STORAGE_PAGE: self.storage}.get(name, self.cameras)
             return page.page(parent, rows if device_rows else None)
+        if name == TABLETS_PAGE:
+            return self.tablets.page(parent)
+        if name == MIDI_PAGE:
+            return self.midi.page(parent)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":

@@ -5148,3 +5148,43 @@ export.summary	Low	χαμηλή
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} αρχείο(α) κλιπ ή φωτογραφιών, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ αρχείο(α) κλιπ ή φωτογραφιών, {size}
+	Airbrush	Αερογράφος
+	All displays	Όλες οι οθόνες
+	Buttons	Κουμπιά
+	Display	Οθόνη
+	Drawing Tablets	Γραφίδες σχεδίασης
+	Drawing Tablets…	Γραφίδες σχεδίασης…
+	Hover	Αιώρηση
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI και συσκευές ελέγχου
+	MIDI & Control Devices…	MIDI και συσκευές ελέγχου…
+	MIDI controller	Ελεγκτής MIDI
+	MIDI timecode input	Είσοδος χρονοκώδικα MIDI
+	MIDI timecode output	Έξοδος χρονοκώδικα MIDI
+	No MIDI or control device found.	Δεν βρέθηκε συσκευή MIDI ή ελέγχου.
+	No drawing tablet found.	Δεν βρέθηκε ταμπλέτα σχεδίασης.
+	Open Control Surfaces	Άνοιγμα Επιφανειών ελέγχου
+	Open Timecode Sync	Άνοιγμα Συγχρονισμού χρονοκώδικα
+	Pen	Γραφίδα
+	Pressure	Πίεση
+	Pressure-sensitive device	Συσκευή ευαίσθητη στην πίεση
+	Profile: {name}	Προφίλ: {name}
+	Puck (tablet mouse)	Puck (ποντίκι ταμπλέτας)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Μόνο ανάγνωση: οι ελεγκτές MIDI, οι συσκευές jog/shuttle και οι θύρες χρονοκώδικα MIDI που βρίσκει το CFA4. Ρυθμίζονται στις σελίδες Επιφάνειες ελέγχου και Συγχρονισμός χρονοκώδικα.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Μόνο ανάγνωση: οι γραφίδες, οι αερογράφοι και τα ποντίκια ταμπλέτας που αναφέρει το σύστημα. Στο Wayland μια ταμπλέτα μπορεί να εμφανιστεί μόνο αφού την αγγίξει πρώτη φορά η γραφίδα.
+	Receives MIDI timecode	Λαμβάνει χρονοκώδικα MIDI
+	Seat	Θέση εργασίας (seat)
+	Sends MIDI timecode	Στέλνει χρονοκώδικα MIDI
+	System ID	Αναγνωριστικό συστήματος
+	Tangential pressure	Εφαπτομενική πίεση
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Οι θύρες χρονοκώδικα MIDI επιλέγονται στη σελίδα Συγχρονισμός χρονοκώδικα.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Η καμπύλη πίεσης και τα κουμπιά της γραφίδας είναι ρυθμίσεις του συστήματος. Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη γραφίδα, οπότε δεν υπάρχει τίποτα να ρυθμιστεί εδώ.
+	Tilt (X/Y)	Κλίση (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Η χρήση, το προφίλ και οι αντιστοιχίσεις ρυθμίζονται στη σελίδα Επιφάνειες ελέγχου.
+	Vendor and product ID	Αναγνωριστικό κατασκευαστή και προϊόντος
+	{count} assignment(s)	{count} αντιστοίχιση(εις)
+	{count} tablet device(s)	{count} συσκευή(ές) ταμπλέτας
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} συσκευή(ές) ελέγχου, {ports} θύρα(ες) χρονοκώδικα MIDI
+	{time} Detected {count} tablet device(s).	{time} Εντοπίστηκαν {count} συσκευή(ές) ταμπλέτας.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Εντοπίστηκαν {devices} συσκευή(ές) ελέγχου και {ports} θύρα(ες) χρονοκώδικα MIDI.
+	{w} × {h} at {x}, {y}	{w} × {h} στο {x}, {y}

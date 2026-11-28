@@ -5180,3 +5180,43 @@ export.summary	Low	alacsony
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} klip- vagy fényképfájl, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ klip- vagy fényképfájl, {size}
+	Airbrush	Airbrush
+	All displays	Minden kijelző
+	Buttons	Gombok
+	Display	Kijelző
+	Drawing Tablets	Rajztáblák
+	Drawing Tablets…	Rajztáblák…
+	Hover	Lebegés
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI és vezérlőeszközök
+	MIDI & Control Devices…	MIDI és vezérlőeszközök…
+	MIDI controller	MIDI-vezérlő
+	MIDI timecode input	MIDI-időkód bemenet
+	MIDI timecode output	MIDI-időkód kimenet
+	No MIDI or control device found.	Nincs MIDI- vagy vezérlőeszköz.
+	No drawing tablet found.	Nincs rajztábla.
+	Open Control Surfaces	Vezérlőfelületek megnyitása
+	Open Timecode Sync	Időkód-szinkron megnyitása
+	Pen	Toll
+	Pressure	Nyomás
+	Pressure-sensitive device	Nyomásérzékeny eszköz
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (táblaegér)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
+	Receives MIDI timecode	MIDI-időkódot fogad
+	Seat	Munkahely (seat)
+	Sends MIDI timecode	MIDI-időkódot küld
+	System ID	Rendszer-azonosító
+	Tangential pressure	Érintőnyomás
+	The MIDI timecode ports are chosen on the Timecode Sync page.	A MIDI-időkód portokat az Időkód-szinkron oldalon lehet kiválasztani.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A nyomásgörbe és a toll gombjai a rendszer beállításai. A CFA4-ben még nincs tollat használó funkció, ezért itt nincs mit beállítani.
+	Tilt (X/Y)	Dőlés (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	A használatot, a profilt és a hozzárendeléseket a Vezérlőfelületek oldalon lehet beállítani.
+	Vendor and product ID	Gyártó- és termékazonosító
+	{count} assignment(s)	{count} hozzárendelés
+	{count} tablet device(s)	{count} táblaeszköz
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} vezérlőeszköz, {ports} MIDI-időkód port
+	{time} Detected {count} tablet device(s).	{time} {count} táblaeszköz észlelve.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} vezérlőeszköz és {ports} MIDI-időkód port észlelve.
+	{w} × {h} at {x}, {y}	{w} × {h}, helye: {x}, {y}

@@ -5149,3 +5149,43 @@ export.summary	Low	žema
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Klipų ar nuotraukų failų: {files}+, {size}
+	Airbrush	Aerografas
+	All displays	Visi ekranai
+	Buttons	Mygtukai
+	Display	Ekranas
+	Drawing Tablets	Grafinės planšetės
+	Drawing Tablets…	Grafinės planšetės…
+	Hover	Kabojimas
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ir valdymo įrenginiai
+	MIDI & Control Devices…	MIDI ir valdymo įrenginiai…
+	MIDI controller	MIDI valdiklis
+	MIDI timecode input	MIDI laiko kodo įvestis
+	MIDI timecode output	MIDI laiko kodo išvestis
+	No MIDI or control device found.	MIDI ar valdymo įrenginių nerasta.
+	No drawing tablet found.	Grafinių planšečių nerasta.
+	Open Control Surfaces	Atverti Valdymo pultus
+	Open Timecode Sync	Atverti Laiko kodo sinchronizavimą
+	Pen	Rašiklis
+	Pressure	Spaudimas
+	Pressure-sensitive device	Spaudimui jautrus įrenginys
+	Profile: {name}	Profilis: {name}
+	Puck (tablet mouse)	Puck (planšetės pelė)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Tik skaityti: CFA4 rasti MIDI valdikliai, jog/shuttle įrenginiai ir MIDI laiko kodo prievadai. Jie nustatomi puslapiuose Valdymo pultai ir Laiko kodo sinchronizavimas.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Tik skaityti: sistemos praneštos rašiklės, aerografai ir planšetės pelės. Wayland aplinkoje planšetė gali atsirasti tik rašikliui pirmą kartą ją palietus.
+	Receives MIDI timecode	Priima MIDI laiko kodą
+	Seat	Darbo vieta (seat)
+	Sends MIDI timecode	Siunčia MIDI laiko kodą
+	System ID	Sistemos ID
+	Tangential pressure	Tangentinis spaudimas
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI laiko kodo prievadai pasirenkami puslapyje Laiko kodo sinchronizavimas.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Spaudimo kreivė ir rašiklio mygtukai yra sistemos nustatymai. Jokia CFA4 funkcija dar nenaudoja rašiklio, todėl čia nėra ką nustatyti.
+	Tilt (X/Y)	Pokrypis (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Naudojimas, profilis ir priskyrimai nustatomi puslapyje Valdymo pultai.
+	Vendor and product ID	Gamintojo ir produkto ID
+	{count} assignment(s)	Priskyrimų: {count}
+	{count} tablet device(s)	Planšetės įrenginių: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Valdymo įrenginių: {devices}, MIDI laiko kodo prievadų: {ports}
+	{time} Detected {count} tablet device(s).	{time} Aptikta planšetės įrenginių: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Aptikta valdymo įrenginių: {devices}, MIDI laiko kodo prievadų: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} ties {x}, {y}

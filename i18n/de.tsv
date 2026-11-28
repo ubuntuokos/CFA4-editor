@@ -5153,3 +5153,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} Clip- oder Fotodatei(en), {size}
 	{files}+ clip or photo file(s), {size}	{files}+ Clip- oder Fotodatei(en), {size}
+	Airbrush	Airbrush
+	All displays	Alle Bildschirme
+	Buttons	Tasten
+	Display	Bildschirm
+	Drawing Tablets	Grafiktabletts
+	Drawing Tablets…	Grafiktabletts…
+	Hover	Schweben
+	Jog/shuttle (HID)	Jog/Shuttle (HID)
+	MIDI & Control Devices	MIDI- & Steuergeräte
+	MIDI & Control Devices…	MIDI- & Steuergeräte…
+	MIDI controller	MIDI-Controller
+	MIDI timecode input	MIDI-Timecode-Eingang
+	MIDI timecode output	MIDI-Timecode-Ausgang
+	No MIDI or control device found.	Kein MIDI- oder Steuergerät gefunden.
+	No drawing tablet found.	Kein Grafiktablett gefunden.
+	Open Control Surfaces	Steueroberflächen öffnen
+	Open Timecode Sync	Timecode-Synchronisation öffnen
+	Pen	Stift
+	Pressure	Druck
+	Pressure-sensitive device	Druckempfindliches Gerät
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (Tablettmaus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Nur lesen: die MIDI-Controller, Jog/Shuttle-Geräte und MIDI-Timecode-Ports, die CFA4 findet. Eingestellt werden sie auf den Seiten Steueroberflächen und Timecode-Synchronisation.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Nur lesen: die Stifte, Airbrushes und Tablett-Pucks, die das System meldet. Unter Wayland erscheint ein Tablett eventuell erst, nachdem der Stift es zum ersten Mal berührt hat.
+	Receives MIDI timecode	Empfängt MIDI-Timecode
+	Seat	Sitz (Seat)
+	Sends MIDI timecode	Sendet MIDI-Timecode
+	System ID	System-ID
+	Tangential pressure	Tangentialdruck
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Die MIDI-Timecode-Ports werden auf der Seite Timecode-Synchronisation gewählt.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Druckkurve und Stifttasten sind Systemeinstellungen. Noch nutzt keine CFA4-Funktion einen Stift, daher gibt es hier nichts einzustellen.
+	Tilt (X/Y)	Neigung (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Verwendung, Profil und Zuweisungen werden auf der Seite Steueroberflächen eingestellt.
+	Vendor and product ID	Hersteller- und Produkt-ID
+	{count} assignment(s)	{count} Zuweisung(en)
+	{count} tablet device(s)	{count} Tablettgerät(e)
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} Steuergerät(e), {ports} MIDI-Timecode-Port(s)
+	{time} Detected {count} tablet device(s).	{time} {count} Tablettgerät(e) erkannt.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} Steuergerät(e) und {ports} MIDI-Timecode-Port(s) erkannt.
+	{w} × {h} at {x}, {y}	{w} × {h} bei {x}, {y}

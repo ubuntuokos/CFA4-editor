@@ -5140,3 +5140,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	클립 또는 사진 파일 {files}개, {size}
 	{files}+ clip or photo file(s), {size}	클립 또는 사진 파일 {files}+개, {size}
+	Airbrush	에어브러시
+	All displays	모든 디스플레이
+	Buttons	버튼
+	Display	디스플레이
+	Drawing Tablets	드로잉 태블릿
+	Drawing Tablets…	드로잉 태블릿…
+	Hover	호버
+	Jog/shuttle (HID)	조그/셔틀 (HID)
+	MIDI & Control Devices	MIDI 및 제어 장치
+	MIDI & Control Devices…	MIDI 및 제어 장치…
+	MIDI controller	MIDI 컨트롤러
+	MIDI timecode input	MIDI 타임코드 입력
+	MIDI timecode output	MIDI 타임코드 출력
+	No MIDI or control device found.	MIDI 또는 제어 장치를 찾지 못했습니다.
+	No drawing tablet found.	드로잉 태블릿을 찾지 못했습니다.
+	Open Control Surfaces	컨트롤 서피스 열기
+	Open Timecode Sync	타임코드 동기화 열기
+	Pen	펜
+	Pressure	압력
+	Pressure-sensitive device	압력 감지 장치
+	Profile: {name}	프로필: {name}
+	Puck (tablet mouse)	퍽 (태블릿 마우스)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	읽기 전용: CFA4가 찾은 MIDI 컨트롤러, 조그/셔틀 장치, MIDI 타임코드 포트입니다. 설정은 컨트롤 서피스와 타임코드 동기화 페이지에서 합니다.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	읽기 전용: 시스템이 보고하는 펜, 에어브러시, 태블릿 퍽입니다. Wayland에서는 펜이 처음 닿은 뒤에야 태블릿이 나타날 수 있습니다.
+	Receives MIDI timecode	MIDI 타임코드 수신
+	Seat	시트 (seat)
+	Sends MIDI timecode	MIDI 타임코드 송신
+	System ID	시스템 ID
+	Tangential pressure	접선 압력
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI 타임코드 포트는 타임코드 동기화 페이지에서 선택합니다.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	압력 곡선과 펜 버튼은 시스템 설정입니다. 아직 펜을 쓰는 CFA4 기능이 없으므로 여기서 설정할 항목은 없습니다.
+	Tilt (X/Y)	기울기 (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	사용, 프로필, 할당은 컨트롤 서피스 페이지에서 설정합니다.
+	Vendor and product ID	제조사 및 제품 ID
+	{count} assignment(s)	할당 {count}개
+	{count} tablet device(s)	태블릿 장치 {count}개
+	{devices} control device(s), {ports} MIDI timecode port(s)	제어 장치 {devices}개, MIDI 타임코드 포트 {ports}개
+	{time} Detected {count} tablet device(s).	{time} 태블릿 장치 {count}개를 감지했습니다.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 제어 장치 {devices}개와 MIDI 타임코드 포트 {ports}개를 감지했습니다.
+	{w} × {h} at {x}, {y}	{w} × {h}, 위치 {x}, {y}

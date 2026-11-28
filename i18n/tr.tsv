@@ -5147,3 +5147,43 @@ export.summary	Low	düşük
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} klip veya fotoğraf dosyası, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ klip veya fotoğraf dosyası, {size}
+	Airbrush	Hava fırçası
+	All displays	Tüm ekranlar
+	Buttons	Düğmeler
+	Display	Ekran
+	Drawing Tablets	Çizim Tabletleri
+	Drawing Tablets…	Çizim Tabletleri…
+	Hover	Havada tutma
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ve Kontrol Aygıtları
+	MIDI & Control Devices…	MIDI ve Kontrol Aygıtları…
+	MIDI controller	MIDI denetleyici
+	MIDI timecode input	MIDI zaman kodu girişi
+	MIDI timecode output	MIDI zaman kodu çıkışı
+	No MIDI or control device found.	MIDI veya kontrol aygıtı bulunamadı.
+	No drawing tablet found.	Çizim tableti bulunamadı.
+	Open Control Surfaces	Kontrol Yüzeylerini aç
+	Open Timecode Sync	Zaman Kodu Eşitlemeyi aç
+	Pen	Kalem
+	Pressure	Basınç
+	Pressure-sensitive device	Basınca duyarlı aygıt
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (tablet faresi)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Salt okunur: CFA4'ün bulduğu MIDI denetleyiciler, jog/shuttle aygıtları ve MIDI zaman kodu bağlantı noktaları. Kontrol Yüzeyleri ve Zaman Kodu Eşitleme sayfalarında ayarlanır.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Salt okunur: sistemin bildirdiği kalemler, hava fırçaları ve tablet fareleri. Wayland'de bir tablet ancak kalem ona ilk kez dokunduktan sonra görünebilir.
+	Receives MIDI timecode	MIDI zaman kodu alır
+	Seat	Oturma yeri (seat)
+	Sends MIDI timecode	MIDI zaman kodu gönderir
+	System ID	Sistem kimliği
+	Tangential pressure	Teğetsel basınç
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI zaman kodu bağlantı noktaları Zaman Kodu Eşitleme sayfasında seçilir.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Basınç eğrisi ve kalem düğmeleri sistem ayarlarıdır. Henüz hiçbir CFA4 özelliği kalem kullanmadığından burada ayarlanacak bir şey yok.
+	Tilt (X/Y)	Eğim (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Kullanım, profil ve atamalar Kontrol Yüzeyleri sayfasında ayarlanır.
+	Vendor and product ID	Üretici ve ürün kimliği
+	{count} assignment(s)	{count} atama
+	{count} tablet device(s)	{count} tablet aygıtı
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} kontrol aygıtı, {ports} MIDI zaman kodu bağlantı noktası
+	{time} Detected {count} tablet device(s).	{time} {count} tablet aygıtı algılandı.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} kontrol aygıtı ve {ports} MIDI zaman kodu bağlantı noktası algılandı.
+	{w} × {h} at {x}, {y}	{w} × {h}, konum {x}, {y}

@@ -5146,3 +5146,43 @@ export.summary	Low	nízká
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Souborů klipů nebo fotek: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Souborů klipů nebo fotek: {files}+, {size}
+	Airbrush	Airbrush
+	All displays	Všechny displeje
+	Buttons	Tlačítka
+	Display	Displej
+	Drawing Tablets	Grafické tablety
+	Drawing Tablets…	Grafické tablety…
+	Hover	Vznášení
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI a ovládací zařízení
+	MIDI & Control Devices…	MIDI a ovládací zařízení…
+	MIDI controller	MIDI ovladač
+	MIDI timecode input	Vstup časového kódu MIDI
+	MIDI timecode output	Výstup časového kódu MIDI
+	No MIDI or control device found.	Nenalezeno žádné MIDI ani ovládací zařízení.
+	No drawing tablet found.	Nenalezen žádný grafický tablet.
+	Open Control Surfaces	Otevřít Ovládací povrchy
+	Open Timecode Sync	Otevřít Synchronizaci časového kódu
+	Pen	Pero
+	Pressure	Přítlak
+	Pressure-sensitive device	Zařízení citlivé na přítlak
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (myš tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Jen pro čtení: MIDI ovladače, zařízení jog/shuttle a porty časového kódu MIDI, které CFA4 najde. Nastavují se na stránkách Ovládací povrchy a Synchronizace časového kódu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Jen pro čtení: pera, airbrushe a myši tabletu, které hlásí systém. Pod Waylandem se tablet může objevit až poté, co se ho pero poprvé dotkne.
+	Receives MIDI timecode	Přijímá časový kód MIDI
+	Seat	Pracoviště (seat)
+	Sends MIDI timecode	Odesílá časový kód MIDI
+	System ID	ID systému
+	Tangential pressure	Tangenciální přítlak
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Porty časového kódu MIDI se volí na stránce Synchronizace časového kódu.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Křivka přítlaku a tlačítka pera jsou nastavení systému. Žádná funkce CFA4 zatím pero nepoužívá, takže zde není co nastavit.
+	Tilt (X/Y)	Náklon (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Použití, profil a přiřazení se nastavují na stránce Ovládací povrchy.
+	Vendor and product ID	ID výrobce a produktu
+	{count} assignment(s)	Přiřazení: {count}
+	{count} tablet device(s)	Zařízení tabletu: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Ovládací zařízení: {devices}, porty časového kódu MIDI: {ports}
+	{time} Detected {count} tablet device(s).	{time} Zjištěna zařízení tabletu: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Zjištěna ovládací zařízení: {devices} a porty časového kódu MIDI: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} na {x}, {y}

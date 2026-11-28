@@ -5149,3 +5149,43 @@ export.summary	Low	დაბალი
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {files}, {size}
 	{files}+ clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {files}+, {size}
+	Airbrush	აეროგრაფი
+	All displays	ყველა ეკრანი
+	Buttons	ღილაკები
+	Display	ეკრანი
+	Drawing Tablets	გრაფიკული პლანშეტები
+	Drawing Tablets…	გრაფიკული პლანშეტები…
+	Hover	ჰაერში დაჭერა
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI და მართვის მოწყობილობები
+	MIDI & Control Devices…	MIDI და მართვის მოწყობილობები…
+	MIDI controller	MIDI კონტროლერი
+	MIDI timecode input	MIDI დროის კოდის შესასვლელი
+	MIDI timecode output	MIDI დროის კოდის გამოსასვლელი
+	No MIDI or control device found.	MIDI ან მართვის მოწყობილობა ვერ მოიძებნა.
+	No drawing tablet found.	გრაფიკული პლანშეტი ვერ მოიძებნა.
+	Open Control Surfaces	მართვის ზედაპირების გახსნა
+	Open Timecode Sync	დროის კოდის სინქრონიზაციის გახსნა
+	Pen	კალამი
+	Pressure	დაწოლა
+	Pressure-sensitive device	დაწოლაზე მგრძნობიარე მოწყობილობა
+	Profile: {name}	პროფილი: {name}
+	Puck (tablet mouse)	Puck (პლანშეტის მაუსი)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	მხოლოდ კითხვა: CFA4-ის მიერ ნაპოვნი MIDI კონტროლერები, jog/shuttle მოწყობილობები და MIDI დროის კოდის პორტები. ისინი მართვის ზედაპირების და დროის კოდის სინქრონიზაციის გვერდებზე დგინდება.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	მხოლოდ კითხვა: სისტემის მიერ მოხსენებული კალმები, აეროგრაფები და პლანშეტის მაუსები. Wayland-ში პლანშეტი შეიძლება მხოლოდ კალმის პირველი შეხების შემდეგ გამოჩნდეს.
+	Receives MIDI timecode	იღებს MIDI დროის კოდს
+	Seat	სამუშაო ადგილი (seat)
+	Sends MIDI timecode	აგზავნის MIDI დროის კოდს
+	System ID	სისტემის ID
+	Tangential pressure	ტანგენციალური დაწოლა
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI დროის კოდის პორტები დროის კოდის სინქრონიზაციის გვერდზე აირჩევა.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	დაწოლის მრუდი და კალმის ღილაკები სისტემის პარამეტრებია. CFA4-ის არცერთი ფუნქცია ჯერ კალამს არ იყენებს, ამიტომ აქ დასაყენებელი არაფერია.
+	Tilt (X/Y)	დახრა (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	გამოყენება, პროფილი და მინიჭებები მართვის ზედაპირების გვერდზე დგინდება.
+	Vendor and product ID	მწარმოებლისა და პროდუქტის ID
+	{count} assignment(s)	მინიჭებები: {count}
+	{count} tablet device(s)	პლანშეტის მოწყობილობები: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	მართვის მოწყობილობები: {devices}, MIDI დროის კოდის პორტები: {ports}
+	{time} Detected {count} tablet device(s).	{time} აღმოჩენილი პლანშეტის მოწყობილობები: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} აღმოჩენილი მართვის მოწყობილობები: {devices}, MIDI დროის კოდის პორტები: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h}, მდებარეობა {x}, {y}

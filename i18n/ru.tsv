@@ -5129,3 +5129,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Файлов клипов или фото: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Файлов клипов или фото: {files}+, {size}
+	Airbrush	Аэрограф
+	All displays	Все дисплеи
+	Buttons	Кнопки
+	Display	Дисплей
+	Drawing Tablets	Графические планшеты
+	Drawing Tablets…	Графические планшеты…
+	Hover	Наведение
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и устройства управления
+	MIDI & Control Devices…	MIDI и устройства управления…
+	MIDI controller	MIDI-контроллер
+	MIDI timecode input	Вход MIDI-тайм-кода
+	MIDI timecode output	Выход MIDI-тайм-кода
+	No MIDI or control device found.	MIDI-устройства и устройства управления не найдены.
+	No drawing tablet found.	Графический планшет не найден.
+	Open Control Surfaces	Открыть «Панели управления»
+	Open Timecode Sync	Открыть «Синхронизация тайм-кода»
+	Pen	Перо
+	Pressure	Нажим
+	Pressure-sensitive device	Устройство, чувствительное к нажиму
+	Profile: {name}	Профиль: {name}
+	Puck (tablet mouse)	Puck (мышь планшета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Только чтение: MIDI-контроллеры, устройства jog/shuttle и порты MIDI-тайм-кода, найденные CFA4. Они настраиваются на страницах «Панели управления» и «Синхронизация тайм-кода».
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Только чтение: перья, аэрографы и мыши планшета, о которых сообщает система. В Wayland планшет может появиться только после первого касания пером.
+	Receives MIDI timecode	Принимает MIDI-тайм-код
+	Seat	Рабочее место (seat)
+	Sends MIDI timecode	Отправляет MIDI-тайм-код
+	System ID	Системный ID
+	Tangential pressure	Тангенциальный нажим
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Порты MIDI-тайм-кода выбираются на странице «Синхронизация тайм-кода».
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривая нажима и кнопки пера — системные настройки. Ни одна функция CFA4 пока не использует перо, поэтому здесь нечего настраивать.
+	Tilt (X/Y)	Наклон (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Использование, профиль и назначения настраиваются на странице «Панели управления».
+	Vendor and product ID	ID производителя и продукта
+	{count} assignment(s)	Назначений: {count}
+	{count} tablet device(s)	Устройств планшета: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Устройств управления: {devices}, портов MIDI-тайм-кода: {ports}
+	{time} Detected {count} tablet device(s).	{time} Обнаружено устройств планшета: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Обнаружено устройств управления: {devices}, портов MIDI-тайм-кода: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h} в {x}, {y}

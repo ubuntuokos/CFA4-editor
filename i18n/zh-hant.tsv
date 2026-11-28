@@ -5145,3 +5145,43 @@ export.summary	Low	低
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} 個片段或照片檔案，{size}
 	{files}+ clip or photo file(s), {size}	{files}+ 個片段或照片檔案，{size}
+	Airbrush	噴槍
+	All displays	所有顯示器
+	Buttons	按鈕
+	Display	顯示器
+	Drawing Tablets	繪圖板
+	Drawing Tablets…	繪圖板…
+	Hover	懸停
+	Jog/shuttle (HID)	飛梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 與控制裝置
+	MIDI & Control Devices…	MIDI 與控制裝置…
+	MIDI controller	MIDI 控制器
+	MIDI timecode input	MIDI 時間碼輸入
+	MIDI timecode output	MIDI 時間碼輸出
+	No MIDI or control device found.	找不到 MIDI 或控制裝置。
+	No drawing tablet found.	找不到繪圖板。
+	Open Control Surfaces	開啟控制台
+	Open Timecode Sync	開啟時間碼同步
+	Pen	筆
+	Pressure	壓力
+	Pressure-sensitive device	感壓裝置
+	Profile: {name}	設定檔：{name}
+	Puck (tablet mouse)	定位器（繪圖板滑鼠）
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	唯讀：CFA4 找到的 MIDI 控制器、飛梭/穿梭裝置與 MIDI 時間碼連接埠。它們在「控制台」和「時間碼同步」頁面中設定。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	唯讀：系統回報的筆、噴槍與繪圖板定位器。在 Wayland 下，繪圖板可能要等筆第一次接觸後才會出現。
+	Receives MIDI timecode	接收 MIDI 時間碼
+	Seat	座位 (seat)
+	Sends MIDI timecode	傳送 MIDI 時間碼
+	System ID	系統 ID
+	Tangential pressure	切向壓力
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI 時間碼連接埠在「時間碼同步」頁面中選擇。
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	壓力曲線與筆的按鈕屬於系統設定。CFA4 尚無使用筆的功能，因此這裡沒有可設定的項目。
+	Tilt (X/Y)	傾斜 (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	使用、設定檔與指派在「控制台」頁面中設定。
+	Vendor and product ID	廠商與產品 ID
+	{count} assignment(s)	{count} 個指派
+	{count} tablet device(s)	{count} 個繪圖板裝置
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} 個控制裝置，{ports} 個 MIDI 時間碼連接埠
+	{time} Detected {count} tablet device(s).	{time} 偵測到 {count} 個繪圖板裝置。
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 偵測到 {devices} 個控制裝置與 {ports} 個 MIDI 時間碼連接埠。
+	{w} × {h} at {x}, {y}	{w} × {h}，位於 {x}, {y}

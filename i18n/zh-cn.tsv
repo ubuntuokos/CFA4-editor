@@ -5144,3 +5144,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} 个片段或照片文件，{size}
 	{files}+ clip or photo file(s), {size}	{files}+ 个片段或照片文件，{size}
+	Airbrush	喷枪
+	All displays	所有显示器
+	Buttons	按钮
+	Display	显示器
+	Drawing Tablets	数位板
+	Drawing Tablets…	数位板…
+	Hover	悬停
+	Jog/shuttle (HID)	飞梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 和控制设备
+	MIDI & Control Devices…	MIDI 和控制设备…
+	MIDI controller	MIDI 控制器
+	MIDI timecode input	MIDI 时间码输入
+	MIDI timecode output	MIDI 时间码输出
+	No MIDI or control device found.	未找到 MIDI 或控制设备。
+	No drawing tablet found.	未找到数位板。
+	Open Control Surfaces	打开控制台
+	Open Timecode Sync	打开时间码同步
+	Pen	笔
+	Pressure	压力
+	Pressure-sensitive device	压感设备
+	Profile: {name}	配置文件：{name}
+	Puck (tablet mouse)	定位器（数位板鼠标）
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	只读：CFA4 找到的 MIDI 控制器、飞梭/穿梭设备和 MIDI 时间码端口。它们在“控制台”和“时间码同步”页面中设置。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	只读：系统报告的笔、喷枪和数位板定位器。在 Wayland 下，数位板可能要等笔第一次接触后才会出现。
+	Receives MIDI timecode	接收 MIDI 时间码
+	Seat	座席 (seat)
+	Sends MIDI timecode	发送 MIDI 时间码
+	System ID	系统 ID
+	Tangential pressure	切向压力
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI 时间码端口在“时间码同步”页面中选择。
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	压力曲线和笔按钮属于系统设置。CFA4 还没有使用笔的功能，因此这里没有可设置的内容。
+	Tilt (X/Y)	倾斜 (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	使用、配置文件和分配在“控制台”页面中设置。
+	Vendor and product ID	厂商和产品 ID
+	{count} assignment(s)	{count} 个分配
+	{count} tablet device(s)	{count} 个数位板设备
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} 个控制设备，{ports} 个 MIDI 时间码端口
+	{time} Detected {count} tablet device(s).	{time} 检测到 {count} 个数位板设备。
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 检测到 {devices} 个控制设备和 {ports} 个 MIDI 时间码端口。
+	{w} × {h} at {x}, {y}	{w} × {h}，位于 {x}, {y}

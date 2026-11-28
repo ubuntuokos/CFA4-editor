@@ -5151,3 +5151,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} fichier(s) de clip ou de photo, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ fichier(s) de clip ou de photo, {size}
+	Airbrush	Aérographe
+	All displays	Tous les écrans
+	Buttons	Boutons
+	Display	Écran
+	Drawing Tablets	Tablettes graphiques
+	Drawing Tablets…	Tablettes graphiques…
+	Hover	Survol
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI et périphériques de contrôle
+	MIDI & Control Devices…	MIDI et périphériques de contrôle…
+	MIDI controller	Contrôleur MIDI
+	MIDI timecode input	Entrée timecode MIDI
+	MIDI timecode output	Sortie timecode MIDI
+	No MIDI or control device found.	Aucun périphérique MIDI ou de contrôle trouvé.
+	No drawing tablet found.	Aucune tablette graphique trouvée.
+	Open Control Surfaces	Ouvrir Surfaces de contrôle
+	Open Timecode Sync	Ouvrir Synchronisation du timecode
+	Pen	Stylet
+	Pressure	Pression
+	Pressure-sensitive device	Périphérique sensible à la pression
+	Profile: {name}	Profil : {name}
+	Puck (tablet mouse)	Puck (souris de tablette)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Lecture seule : les contrôleurs MIDI, périphériques jog/shuttle et ports timecode MIDI trouvés par CFA4. Ils se règlent sur les pages Surfaces de contrôle et Synchronisation du timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Lecture seule : les stylets, aérographes et pucks de tablette signalés par le système. Sous Wayland, une tablette peut n'apparaître qu'après le premier contact du stylet.
+	Receives MIDI timecode	Reçoit le timecode MIDI
+	Seat	Poste (seat)
+	Sends MIDI timecode	Envoie le timecode MIDI
+	System ID	ID système
+	Tangential pressure	Pression tangentielle
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Les ports timecode MIDI se choisissent sur la page Synchronisation du timecode.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La courbe de pression et les boutons du stylet sont des réglages du système. Aucune fonction de CFA4 n'utilise encore de stylet : il n'y a rien à régler ici.
+	Tilt (X/Y)	Inclinaison (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	L'utilisation, le profil et les affectations se règlent sur la page Surfaces de contrôle.
+	Vendor and product ID	ID du fabricant et du produit
+	{count} assignment(s)	{count} affectation(s)
+	{count} tablet device(s)	{count} périphérique(s) de tablette
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} périphérique(s) de contrôle, {ports} port(s) timecode MIDI
+	{time} Detected {count} tablet device(s).	{time} {count} périphérique(s) de tablette détecté(s).
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} périphérique(s) de contrôle et {ports} port(s) timecode MIDI détectés.
+	{w} × {h} at {x}, {y}	{w} × {h} à {x}, {y}

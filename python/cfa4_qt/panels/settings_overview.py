@@ -1,6 +1,7 @@
 """Hardware & Devices ▸ **Overview** (``docs/plans/CFA4-SETTINGS-HW-003.md`` R4): the group's first
 page. One read-only list of the accelerators, hardware decoding, the system components, the control
-surfaces, the audio devices, the memory, the displays and the storage, each with its warnings and a button to its own page.
+surfaces (as MIDI & Control Devices, HW-005 R4), the audio devices, the memory, the displays, the storage,
+the cameras and the drawing tablets, each with its warnings and a button to its own page.
 It asks nothing new of the engine: the data comes from ``hardware.inventory``,
 ``codecs.capabilities``, ``system.components``, ``surface.devices``, Qt's audio device list and the
 window's picture memory.
@@ -19,6 +20,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLay
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .settings_system import COMPONENT_TITLES, STATUS_TITLES, SystemPage, shown_status
+from .settings_midi import MIDI_PAGE, MIDI_TITLE
 
 OVERVIEW_PAGE = "hardwareOverview"
 OVERVIEW_TITLE = N_("Overview")
@@ -107,7 +109,8 @@ class OverviewPage:
             found = [d for d in self.surfaces.get("devices") or [] if isinstance(d, dict)]
             surf = fmt("{count} connected", count=len(found)) if found else tr("None connected")
             surf_warn = [str(p) for p in self.surfaces.get("problems") or [] if isinstance(p, str)]
-        out.append(("controlSurfaces", tr("Control Surfaces"), surf, surf_warn))
+        # HW-005 R4: the MIDI & Control Devices page lists the control surfaces and the timecode ports
+        out.append((MIDI_PAGE, tr(MIDI_TITLE), surf, surf_warn))
 
         audio = self.devices() or {}
         outputs: list[Any] = audio["outputs"] if isinstance(audio.get("outputs"), list) else []

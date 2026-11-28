@@ -5148,3 +5148,43 @@ export.summary	Low	төмен
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	Клип немесе фото файлдары: {files}, {size}
 	{files}+ clip or photo file(s), {size}	Клип немесе фото файлдары: {files}+, {size}
+	Airbrush	Аэрограф
+	All displays	Барлық дисплейлер
+	Buttons	Түймелер
+	Display	Дисплей
+	Drawing Tablets	Графикалық планшеттер
+	Drawing Tablets…	Графикалық планшеттер…
+	Hover	Үстінде ұстау
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI және басқару құрылғылары
+	MIDI & Control Devices…	MIDI және басқару құрылғылары…
+	MIDI controller	MIDI контроллері
+	MIDI timecode input	MIDI уақыт кодының кірісі
+	MIDI timecode output	MIDI уақыт кодының шығысы
+	No MIDI or control device found.	MIDI немесе басқару құрылғысы табылмады.
+	No drawing tablet found.	Графикалық планшет табылмады.
+	Open Control Surfaces	«Басқару беттерін» ашу
+	Open Timecode Sync	«Уақыт кодын синхрондауды» ашу
+	Pen	Қалам
+	Pressure	Басу күші
+	Pressure-sensitive device	Басу күшін сезетін құрылғы
+	Profile: {name}	Профиль: {name}
+	Puck (tablet mouse)	Puck (планшет тінтуірі)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Тек оқу: CFA4 тапқан MIDI контроллерлері, jog/shuttle құрылғылары және MIDI уақыт кодының порттары. Олар «Басқару беттері» және «Уақыт кодын синхрондау» беттерінде бапталады.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Тек оқу: жүйе хабарлаған қаламдар, аэрографтар және планшет тінтуірлері. Wayland жүйесінде планшет қалам оған алғаш тигеннен кейін ғана көрінуі мүмкін.
+	Receives MIDI timecode	MIDI уақыт кодын қабылдайды
+	Seat	Жұмыс орны (seat)
+	Sends MIDI timecode	MIDI уақыт кодын жібереді
+	System ID	Жүйелік ID
+	Tangential pressure	Жанама басу күші
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI уақыт кодының порттары «Уақыт кодын синхрондау» бетінде таңдалады.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Басу қисығы мен қалам түймелері — жүйе баптаулары. CFA4-тің ешбір функциясы әлі қаламды пайдаланбайды, сондықтан мұнда баптайтын ештеңе жоқ.
+	Tilt (X/Y)	Еңкею (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Пайдалану, профиль және тағайындаулар «Басқару беттері» бетінде бапталады.
+	Vendor and product ID	Өндіруші және өнім ID
+	{count} assignment(s)	Тағайындаулар: {count}
+	{count} tablet device(s)	Планшет құрылғылары: {count}
+	{devices} control device(s), {ports} MIDI timecode port(s)	Басқару құрылғылары: {devices}, MIDI уақыт коды порттары: {ports}
+	{time} Detected {count} tablet device(s).	{time} Табылған планшет құрылғылары: {count}.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Табылған басқару құрылғылары: {devices}, MIDI уақыт коды порттары: {ports}.
+	{w} × {h} at {x}, {y}	{w} × {h}, орны {x}, {y}

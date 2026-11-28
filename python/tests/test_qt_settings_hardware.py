@@ -170,7 +170,7 @@ def test_arrange_orders_the_groups_and_adds_the_qt_only_pages() -> None:
     assert [(g["id"] if g else None, [c["id"] for c in pages]) for g, pages in sections] == [
         ("general", ["general", "orphan"]),  # a page of an unknown group goes under General
         ("media", ["media", "decoding", "playback"]),
-        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "memory", "systemComponents"]),
+        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]),
     ]
     decoding = sections[1][1][1]
     keys = [r["field"]["key"] for r in decoding["rows"] if r["type"] == "field"]
@@ -211,7 +211,7 @@ def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
 
 def test_the_list_shows_group_headings_with_their_pages(app: Any) -> None:
     d = PreferencesDialog(None, StubEngine(), "general")
-    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "memory", "systemComponents"]
+    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]
     assert find(d, QtWidgets.QLabel, "settings.group.hardware").text() == "Hardware & Devices"
     # the reports are asked for only when their page opens
     assert not [m for m, _p in d.engine.sent if m in ("hardware.inventory", "codecs.capabilities")]
@@ -281,6 +281,7 @@ def test_menu_and_patch_reach_the_qt_only_pages(app: Any) -> None:
     assert ("systemComponents", "System Settings (root)…") in MENU
     assert ("displays", "Displays…") in MENU and ("storage", "Storage Devices…") in MENU
     assert ("cameras", "Cameras & Card Readers…") in MENU
+    assert ("tablets", "Drawing Tablets…") in MENU and ("midi", "MIDI & Control Devices…") in MENU
     d = PreferencesDialog(None, StubEngine(), "general")
     d.patch({"page": "decoding"})
     assert d.page == "decoding" and d.findChild(QtWidgets.QWidget, "settings.page.decoding") is not None
@@ -395,10 +396,11 @@ def test_overview_sums_up_every_hardware_page(app: Any) -> None:
     rows = {r[0]: r for r in type(d.overview)(engine, d.hardware, d.system, lambda: None, lambda: {"outputs": []}, lambda: 0,
                                                 lambda: 0, lambda _p: True, lambda _p: None).rows()}
     assert rows["audioHardware"][2] == "0 outputs, 0 inputs" and "silent" in rows["audioHardware"][3][0]
-    assert rows["controlSurfaces"][2] == "Checking…"
+    assert rows["midi"][2] == "Checking…"
     assert find(d, QtWidgets.QLabel, "settings.overview.memory.summary").text().startswith("Decoded pictures: 300 MB")
-    # the schema has no Control Surfaces page here, so the dialog shows no row for it
+    # the control surfaces row opens MIDI & Control Devices (HW-005 R4); the stub engine does not answer
     assert d.findChild(QtWidgets.QFrame, "settings.overview.controlSurfaces") is None
+    assert find(d, QtWidgets.QLabel, "settings.overview.midi.summary").text() == "Checking…"
     find(d, QtWidgets.QPushButton, "settings.overview.systemComponents.open").click()
     assert d.page == "systemComponents"
     d.close()
@@ -595,7 +597,7 @@ def test_fullscreen_display_choices_and_target() -> None:
 def test_arrange_uses_the_engines_display_and_storage_categories() -> None:
     sections = arrange(OWN_SCHEMA)
     hardware = sections[-1][1]
-    assert [c["id"] for c in hardware] == ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "memory", "systemComponents"]
+    assert [c["id"] for c in hardware] == ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]
     assert "qtOnly" not in hardware[2] and hardware[3]["defaults"] == {"lowSpaceGb": 0}
 
 

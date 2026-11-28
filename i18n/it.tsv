@@ -5146,3 +5146,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} file di clip o foto, {size}
 	{files}+ clip or photo file(s), {size}	{files}+ file di clip o foto, {size}
+	Airbrush	Aerografo
+	All displays	Tutti gli schermi
+	Buttons	Pulsanti
+	Display	Schermo
+	Drawing Tablets	Tavolette grafiche
+	Drawing Tablets…	Tavolette grafiche…
+	Hover	Sospensione
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI e dispositivi di controllo
+	MIDI & Control Devices…	MIDI e dispositivi di controllo…
+	MIDI controller	Controller MIDI
+	MIDI timecode input	Ingresso timecode MIDI
+	MIDI timecode output	Uscita timecode MIDI
+	No MIDI or control device found.	Nessun dispositivo MIDI o di controllo trovato.
+	No drawing tablet found.	Nessuna tavoletta grafica trovata.
+	Open Control Surfaces	Apri Superfici di controllo
+	Open Timecode Sync	Apri Sincronizzazione timecode
+	Pen	Penna
+	Pressure	Pressione
+	Pressure-sensitive device	Dispositivo sensibile alla pressione
+	Profile: {name}	Profilo: {name}
+	Puck (tablet mouse)	Puck (mouse da tavoletta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Sola lettura: i controller MIDI, i dispositivi jog/shuttle e le porte timecode MIDI trovati da CFA4. Si impostano nelle pagine Superfici di controllo e Sincronizzazione timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Sola lettura: le penne, gli aerografi e i puck da tavoletta segnalati dal sistema. Su Wayland una tavoletta può comparire solo dopo il primo tocco della penna.
+	Receives MIDI timecode	Riceve timecode MIDI
+	Seat	Postazione (seat)
+	Sends MIDI timecode	Invia timecode MIDI
+	System ID	ID di sistema
+	Tangential pressure	Pressione tangenziale
+	The MIDI timecode ports are chosen on the Timecode Sync page.	Le porte timecode MIDI si scelgono nella pagina Sincronizzazione timecode.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La curva di pressione e i pulsanti della penna sono impostazioni di sistema. Nessuna funzione di CFA4 usa ancora una penna, quindi qui non c'è nulla da impostare.
+	Tilt (X/Y)	Inclinazione (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Uso, profilo e assegnazioni si impostano nella pagina Superfici di controllo.
+	Vendor and product ID	ID produttore e prodotto
+	{count} assignment(s)	{count} assegnazione/i
+	{count} tablet device(s)	{count} dispositivo/i tavoletta
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} dispositivo/i di controllo, {ports} porta/e timecode MIDI
+	{time} Detected {count} tablet device(s).	{time} Rilevato/i {count} dispositivo/i tavoletta.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Rilevati {devices} dispositivo/i di controllo e {ports} porta/e timecode MIDI.
+	{w} × {h} at {x}, {y}	{w} × {h} in {x}, {y}

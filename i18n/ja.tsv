@@ -5155,3 +5155,43 @@
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	クリップまたは写真ファイル {files} 個、{size}
 	{files}+ clip or photo file(s), {size}	クリップまたは写真ファイル {files}+ 個、{size}
+	Airbrush	エアブラシ
+	All displays	すべてのディスプレイ
+	Buttons	ボタン
+	Display	ディスプレイ
+	Drawing Tablets	ペンタブレット
+	Drawing Tablets…	ペンタブレット…
+	Hover	ホバー
+	Jog/shuttle (HID)	ジョグ/シャトル (HID)
+	MIDI & Control Devices	MIDI と操作デバイス
+	MIDI & Control Devices…	MIDI と操作デバイス…
+	MIDI controller	MIDI コントローラー
+	MIDI timecode input	MIDI タイムコード入力
+	MIDI timecode output	MIDI タイムコード出力
+	No MIDI or control device found.	MIDI または操作デバイスが見つかりません。
+	No drawing tablet found.	ペンタブレットが見つかりません。
+	Open Control Surfaces	コントロールサーフェスを開く
+	Open Timecode Sync	タイムコード同期を開く
+	Pen	ペン
+	Pressure	筆圧
+	Pressure-sensitive device	筆圧対応デバイス
+	Profile: {name}	プロファイル: {name}
+	Puck (tablet mouse)	パック (タブレットマウス)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	読み取り専用: CFA4 が見つけた MIDI コントローラー、ジョグ/シャトルデバイス、MIDI タイムコードポートです。設定はコントロールサーフェスとタイムコード同期のページで行います。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	読み取り専用: システムが報告するペン、エアブラシ、タブレットパックです。Wayland では、ペンが最初に触れるまでタブレットが表示されないことがあります。
+	Receives MIDI timecode	MIDI タイムコードを受信
+	Seat	シート (seat)
+	Sends MIDI timecode	MIDI タイムコードを送信
+	System ID	システム ID
+	Tangential pressure	接線方向の筆圧
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI タイムコードポートはタイムコード同期のページで選択します。
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	筆圧カーブとペンのボタンはシステムの設定です。ペンを使う CFA4 の機能はまだないため、ここで設定する項目はありません。
+	Tilt (X/Y)	傾き (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	使用、プロファイル、割り当てはコントロールサーフェスのページで設定します。
+	Vendor and product ID	ベンダー ID と製品 ID
+	{count} assignment(s)	割り当て {count} 件
+	{count} tablet device(s)	タブレットデバイス {count} 台
+	{devices} control device(s), {ports} MIDI timecode port(s)	操作デバイス {devices} 台、MIDI タイムコードポート {ports} 個
+	{time} Detected {count} tablet device(s).	{time} タブレットデバイスを {count} 台検出しました。
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 操作デバイスを {devices} 台、MIDI タイムコードポートを {ports} 個検出しました。
+	{w} × {h} at {x}, {y}	{w} × {h}、位置 {x}, {y}

@@ -5148,3 +5148,43 @@ export.summary	Low	lav
 	Sony XDCAM	Sony XDCAM
 	{files} clip or photo file(s), {size}	{files} klip- eller fotofil(er), {size}
 	{files}+ clip or photo file(s), {size}	{files}+ klip- eller fotofil(er), {size}
+	Airbrush	Airbrush
+	All displays	Alle skærme
+	Buttons	Knapper
+	Display	Skærm
+	Drawing Tablets	Tegneplader
+	Drawing Tablets…	Tegneplader…
+	Hover	Svæv
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI og styreenheder
+	MIDI & Control Devices…	MIDI og styreenheder…
+	MIDI controller	MIDI-controller
+	MIDI timecode input	MIDI-tidskodeindgang
+	MIDI timecode output	MIDI-tidskodeudgang
+	No MIDI or control device found.	Ingen MIDI- eller styreenhed fundet.
+	No drawing tablet found.	Ingen tegneplade fundet.
+	Open Control Surfaces	Åbn Kontrolflader
+	Open Timecode Sync	Åbn Tidskodesynkronisering
+	Pen	Pen
+	Pressure	Tryk
+	Pressure-sensitive device	Trykfølsom enhed
+	Profile: {name}	Profil: {name}
+	Puck (tablet mouse)	Puck (tegnepladesmus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI timecode ports CFA4 finds. They are set on the Control Surfaces and Timecode Sync pages.	Skrivebeskyttet: de MIDI-controllere, jog/shuttle-enheder og MIDI-tidskodeporte, CFA4 finder. De indstilles på siderne Kontrolflader og Tidskodesynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet may appear only after the pen first touched it.	Skrivebeskyttet: de penne, airbrushes og tegnepladepucke, systemet melder. Under Wayland vises en tegneplade måske først, når pennen har rørt den første gang.
+	Receives MIDI timecode	Modtager MIDI-tidskode
+	Seat	Arbejdsplads (seat)
+	Sends MIDI timecode	Sender MIDI-tidskode
+	System ID	System-id
+	Tangential pressure	Tangentielt tryk
+	The MIDI timecode ports are chosen on the Timecode Sync page.	MIDI-tidskodeportene vælges på siden Tidskodesynkronisering.
+	The pressure curve and the pen buttons are set in the system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Trykkurven og pennens knapper er systemindstillinger. Ingen CFA4-funktion bruger endnu en pen, så der er intet at indstille her.
+	Tilt (X/Y)	Hældning (X/Y)
+	Use, profile and assignments are set on the Control Surfaces page.	Brug, profil og tildelinger indstilles på siden Kontrolflader.
+	Vendor and product ID	Producent- og produkt-id
+	{count} assignment(s)	{count} tildeling(er)
+	{count} tablet device(s)	{count} tegnepladeenhed(er)
+	{devices} control device(s), {ports} MIDI timecode port(s)	{devices} styreenhed(er), {ports} MIDI-tidskodeport(e)
+	{time} Detected {count} tablet device(s).	{time} {count} tegnepladeenhed(er) fundet.
+	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} styreenhed(er) og {ports} MIDI-tidskodeport(e) fundet.
+	{w} × {h} at {x}, {y}	{w} × {h} ved {x}, {y}
