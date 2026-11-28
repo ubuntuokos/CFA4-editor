@@ -1,9 +1,9 @@
 # CFA4-SETTINGS-HW-005 – Kamerák és kártyaolvasók, Rajztáblák, MIDI és vezérlőeszközök oldal
 
-**Állapot:** TERVEZET 0.2 – a D1–D6 döntéseket a tulajdonos 2026-11-28-án a javaslat szerint elfogadta;
-a terv véglegesítése (FINAL 1.0) és a fejlesztés a tulajdonos jóváhagyására vár
+**Állapot:** FINAL 1.0 – a tulajdonos 2026-11-28-án jóváhagyta; a D1–D6 a javaslat szerint. A terv minden
+további módosítása után a munka a tulajdonos újabb jóváhagyásáig áll
 ([`docs/coordination.md`](../coordination.md) §2.10).
-**Dátum:** 2026-11-28 · **Tulajdonos:** ubuntuokos
+**Dátum:** 2026-11-28 (véglegesítve 2026-11-28) · **Tulajdonos:** ubuntuokos
 **Projekt:** „CFA4 hardver beállítása”.
 **Előzmény:** [`CFA4-SETTINGS-HW-004.md`](CFA4-SETTINGS-HW-004.md) D1 („a Kamerák és kártyaolvasók,
 Rajztáblák, MIDI külön tervben, ebben a sorrendben”); menüterv:
