@@ -1,9 +1,9 @@
 # CFA4-SETTINGS-HW-006 – PTP/MTP-kamerák és telefonok felismerése
 
-**Állapot:** TERVEZET 0.2 – a D1–D5 döntéseket a tulajdonos 2026-11-28-án a javaslat szerint elfogadta;
-a terv véglegesítése (FINAL 1.0) és a fejlesztés a tulajdonos jóváhagyására vár
+**Állapot:** FINAL 1.0 – a tulajdonos 2026-11-28-án jóváhagyta; a D1–D5 a javaslat szerint. A terv minden
+további módosítása után a munka a tulajdonos újabb jóváhagyásáig áll
 ([`docs/coordination.md`](../coordination.md) §2.10).
-**Dátum:** 2026-11-28 · **Tulajdonos:** ubuntuokos
+**Dátum:** 2026-11-28 (véglegesítve 2026-11-28) · **Tulajdonos:** ubuntuokos
 **Projekt:** „CFA4 hardver beállítása”.
 **Előzmény:** a [`CFA4-SETTINGS-HW-005.md`](CFA4-SETTINGS-HW-005.md) D6 döntése („PTP/MTP-kamerák: nem
 most, később külön terv”). A tulajdonos 2026-11-28-án kérte ezt a tervet.
