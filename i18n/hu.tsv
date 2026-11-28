@@ -5051,3 +5051,23 @@ export.summary	Low	alacsony
 	not in this build	nincs benne ebben a buildben
 	switched off in the settings	a beállításokban kikapcsolva
 	vendor-locked backends are switched off	a gyártóhoz kötött hátterek ki vannak kapcsolva
+	System	Rendszer
+	External Programs	Külső programok
+	Locations	Helyek
+	Image Editor	Képszerkesztő
+	Audio Editor	Hangszerkesztő
+	Animation Editor	Animációszerkesztő
+	Blender	Blender
+	Open and Save dialogs start in	A Megnyitás és Mentés ablak itt indul
+	Fixed folder	Rögzített mappa
+	Import dialog starts in	Az Importálás ablak itt indul
+	Export to	Exportálás ide
+	Recordings	Felvételek
+	Temporary files	Ideiglenes fájlok
+	Last folder used	Legutóbb használt mappa
+	Next to the project	A projekt mellé
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Az Eredeti szerkesztése a fájl típusához választott programmal nyit meg. Üres = a rendszer alapértelmezett alkalmazása.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	A nem létező rögzített mappát a program figyelmen kívül hagyja: az ablak ilyenkor a saját mappájából indul.
+	System default application	A rendszer alapértelmezett alkalmazása
+	Find in PATH	Keresés a PATH-ban
+	{program} was not found; opening with the default application.	A(z) {program} nem található; megnyitás az alapértelmezett alkalmazással.

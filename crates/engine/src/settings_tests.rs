@@ -93,8 +93,10 @@ fn categories_follow_premiere_order() {
             "autoSave",
             "color",
             "controlSurfaces",
+            "externalPrograms",
             "graphics",
             "labels",
+            "locations",
             "media",
             "mediaBackends",
             "mediaAnalysis",
@@ -990,4 +992,67 @@ fn a_batch_applies_duration_units_before_their_values() {
 
 fn updated_category(s: &mut Session, id: &str) -> Value {
     s.execute("prefs.schema", json!({"category": id})).unwrap()["categories"][0].clone()
+}
+
+// CFA4-SETTINGS-PAGES-001 P1 (Locations) and P5 (External Programs)
+
+#[test]
+fn locations_and_external_programs_are_pages_with_validated_keys() {
+    let mut s = Session::default();
+    let r = s.execute("prefs.schema", json!({})).unwrap();
+    let cats = r["categories"].as_array().unwrap();
+    let group_of = |id: &str| cats.iter().find(|c| c["id"] == id).map(|c| c["group"].clone());
+    assert_eq!(group_of("locations"), Some(json!("general")));
+    assert_eq!(group_of("externalPrograms"), Some(json!("system")));
+    assert!(r["groups"].as_array().unwrap().iter().any(|g| g["id"] == "system"));
+    assert!(matches!(settings::field("externalPrograms.imageEditor").map(|f| f.kind), Some(Kind::Program)));
+    // defaults
+    assert_eq!(s.prefs.get("locations.exportMode"), Some(json!("nextToProject")));
+    assert_eq!(s.prefs.get("locations.importMode"), Some(json!("recent")));
+    // choices and paths are validated
+    assert!(s.execute("prefs.set", json!({"key": "locations.exportMode", "value": "cloud"})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "externalPrograms.imageEditor", "value": "gimp\n--batch"})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "locations.temp", "value": 5})).is_err());
+    set(&mut s, "externalPrograms.imageEditor", json!("/usr/bin/gimp"));
+    assert_eq!(s.prefs.external_programs.image_editor, "/usr/bin/gimp");
+}
+
+#[test]
+fn edit_original_picks_the_external_program_by_media_type() {
+    let prefs = settings::ExternalProgramPrefs {
+        image_editor: "gimp".into(),
+        audio_editor: " /opt/audacity/bin/audacity ".into(),
+        animation_editor: String::new(),
+        blender: "blender".into(),
+    };
+    assert_eq!(settings::external_program_for(&prefs, "/m/still.PNG").as_deref(), Some("gimp"));
+    assert_eq!(settings::external_program_for(&prefs, "/m/vo.wav").as_deref(), Some("/opt/audacity/bin/audacity"));
+    // an empty choice and video both mean the system's default application
+    assert_eq!(settings::external_program_for(&prefs, "/m/loop.gif"), None);
+    assert_eq!(settings::external_program_for(&prefs, "/m/take.mp4"), None);
+    assert_eq!(settings::external_program_for(&prefs, "/m/scene.blend").as_deref(), Some("blender"));
+}
+
+#[test]
+fn locations_drive_export_recording_and_temporary_folders() {
+    let dir = tmp_dir("locations");
+    let exports = dir.join("exports");
+    std::fs::create_dir_all(&exports).unwrap();
+    let mut s = Session { path: Some(dir.join("show/edit.fcproj").to_string_lossy().into_owned()), ..Session::default() };
+    // Next to the project (default)
+    assert_eq!(crate::export_tools::default_export_dir(&s), dir.join("show"));
+    // a fixed folder that exists wins; one that does not is ignored
+    set(&mut s, "locations.exportMode", json!("fixed"));
+    set(&mut s, "locations.export", json!(exports.to_string_lossy()));
+    assert_eq!(crate::export_tools::default_export_dir(&s), exports);
+    set(&mut s, "locations.export", json!(dir.join("missing").to_string_lossy()));
+    assert_eq!(crate::export_tools::default_export_dir(&s), dir.join("show"));
+    // recordings: Locations ▸ Recordings before "next to the project"
+    let rec = dir.join("rec").to_string_lossy().into_owned();
+    set(&mut s, "locations.capture", json!(rec));
+    assert_eq!(crate::voiceover::media_dir(&s, &json!({}), "Voice-over Recordings"), rec);
+    // temporary files
+    assert_eq!(s.temp_dir(), crate::temp_dir());
+    set(&mut s, "locations.temp", json!(exports.to_string_lossy()));
+    assert_eq!(s.temp_dir(), exports);
 }

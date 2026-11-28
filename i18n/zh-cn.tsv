@@ -5015,3 +5015,23 @@
 	not in this build	本版本未包含
 	switched off in the settings	已在设置中关闭
 	vendor-locked backends are switched off	绑定厂商的后端已关闭
+	System	系统
+	External Programs	外部程序
+	Locations	位置
+	Image Editor	图像编辑器
+	Audio Editor	音频编辑器
+	Animation Editor	动画编辑器
+	Blender	Blender
+	Open and Save dialogs start in	“打开”和“保存”对话框起始于
+	Fixed folder	固定文件夹
+	Import dialog starts in	“导入”对话框起始于
+	Export to	导出到
+	Recordings	录音
+	Temporary files	临时文件
+	Last folder used	上次使用的文件夹
+	Next to the project	项目旁边
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	“编辑原始文件”使用为该文件类型选择的程序打开文件。留空 = 系统默认应用。
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	不存在的固定文件夹将被忽略：对话框从其自身文件夹开始。
+	System default application	系统默认应用
+	Find in PATH	在 PATH 中查找
+	{program} was not found; opening with the default application.	未找到 {program}；使用默认应用打开。

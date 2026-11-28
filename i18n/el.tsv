@@ -5019,3 +5019,23 @@ export.summary	Low	χαμηλή
 	not in this build	δεν περιλαμβάνεται σε αυτή την έκδοση
 	switched off in the settings	απενεργοποιημένο στις ρυθμίσεις
 	vendor-locked backends are switched off	τα υποσυστήματα που δεσμεύονται σε κατασκευαστή είναι απενεργοποιημένα
+	System	Σύστημα
+	External Programs	Εξωτερικά προγράμματα
+	Locations	Τοποθεσίες
+	Image Editor	Επεξεργαστής εικόνας
+	Audio Editor	Επεξεργαστής ήχου
+	Animation Editor	Επεξεργαστής κινούμενων εικόνων
+	Blender	Blender
+	Open and Save dialogs start in	Τα παράθυρα Άνοιγμα και Αποθήκευση ξεκινούν σε
+	Fixed folder	Σταθερός φάκελος
+	Import dialog starts in	Το παράθυρο Εισαγωγή ξεκινά σε
+	Export to	Εξαγωγή σε
+	Recordings	Ηχογραφήσεις
+	Temporary files	Προσωρινά αρχεία
+	Last folder used	Τελευταίος φάκελος
+	Next to the project	Δίπλα στο έργο
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Η Επεξεργασία πρωτοτύπου ανοίγει ένα αρχείο με το πρόγραμμα που επιλέχθηκε για τον τύπο του. Κενό = η προεπιλεγμένη εφαρμογή του συστήματος.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Ένας σταθερός φάκελος που δεν υπάρχει αγνοείται: το παράθυρο ξεκινά στον δικό του φάκελο.
+	System default application	Προεπιλεγμένη εφαρμογή συστήματος
+	Find in PATH	Εύρεση στο PATH
+	{program} was not found; opening with the default application.	Το {program} δεν βρέθηκε· άνοιγμα με την προεπιλεγμένη εφαρμογή.

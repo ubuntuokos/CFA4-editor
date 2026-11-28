@@ -5020,3 +5020,23 @@ export.summary	Low	დაბალი
 	not in this build	ამ აწყობაში არ შედის
 	switched off in the settings	გამორთულია პარამეტრებში
 	vendor-locked backends are switched off	მწარმოებელზე მიბმული მოდულები გამორთულია
+	System	სისტემა
+	External Programs	გარე პროგრამები
+	Locations	მდებარეობები
+	Image Editor	გამოსახულების რედაქტორი
+	Audio Editor	აუდიო რედაქტორი
+	Animation Editor	ანიმაციის რედაქტორი
+	Blender	Blender
+	Open and Save dialogs start in	გახსნისა და შენახვის ფანჯრები იწყება
+	Fixed folder	ფიქსირებული საქაღალდე
+	Import dialog starts in	იმპორტის ფანჯარა იწყება
+	Export to	ექსპორტი
+	Recordings	ჩანაწერები
+	Temporary files	დროებითი ფაილები
+	Last folder used	ბოლოს გამოყენებული საქაღალდე
+	Next to the project	პროექტის გვერდით
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	„ორიგინალის რედაქტირება“ ფაილს ხსნის მისი ტიპისთვის არჩეული პროგრამით. ცარიელი = სისტემის ნაგულისხმევი აპლიკაცია.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	არარსებული ფიქსირებული საქაღალდე იგნორირდება: ფანჯარა საკუთარი საქაღალდიდან იწყება.
+	System default application	სისტემის ნაგულისხმევი აპლიკაცია
+	Find in PATH	PATH-ში მოძებნა
+	{program} was not found; opening with the default application.	{program} ვერ მოიძებნა; იხსნება ნაგულისხმევი აპლიკაციით.

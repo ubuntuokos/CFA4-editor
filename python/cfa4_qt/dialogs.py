@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import locations
 from .commands import Command, parse_value
 from .i18n import fmt, tr
 
@@ -89,12 +90,15 @@ def path_params(
     names = {p.name for p in command.param_specs}
     start = project_path or ""
     if cid == "file.open":
-        path, _ = QFileDialog.getOpenFileName(parent, tr("Open Project"), start, PROJECT_FILTER)
+        # Settings ▸ Locations ▸ Projects
+        path, _ = QFileDialog.getOpenFileName(parent, tr("Open Project"), locations.start_dir("projects", start), PROJECT_FILTER)
+        locations.remember("projects", path)
         return {"path": path} if path else {"__cancel__": True}
     if cid in ("file.saveAs", "file.saveCopy") or (cid == "file.save" and not project_path):
-        path, _ = QFileDialog.getSaveFileName(parent, tr(command.label), start, PROJECT_FILTER)
+        path, _ = QFileDialog.getSaveFileName(parent, tr(command.label), start or locations.start_dir("projects"), PROJECT_FILTER)
         if not path:
             return {"__cancel__": True}
+        locations.remember("projects", path)
         if not path.endswith(".fcproj"):
             # the dialog asked about the name typed, not this one: ask before replacing it
             path += ".fcproj"
@@ -133,10 +137,14 @@ def path_params(
         path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", filt)
         return {"path": path} if path else {"__cancel__": True}
     if cid.startswith("file.import") and "paths" in names:
-        paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), "", tr("All files") + " (*)")
+        # Settings ▸ Locations ▸ Import
+        paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import"), tr("All files") + " (*)")
+        if paths:
+            locations.remember("import", paths[0])
         return {"paths": paths} if paths else {"__cancel__": True}
     if cid.startswith("file.import") and "path" in names:
-        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", tr("All files") + " (*)")
+        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), locations.start_dir("import"), tr("All files") + " (*)")
+        locations.remember("import", path)
         return {"path": path} if path else {"__cancel__": True}
     return None
 

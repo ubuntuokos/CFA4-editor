@@ -5019,3 +5019,23 @@ export.summary	Low	madal
 	not in this build	pole selles järgus
 	switched off in the settings	seadetes välja lülitatud
 	vendor-locked backends are switched off	tootjaga seotud taustaprogrammid on välja lülitatud
+	System	Süsteem
+	External Programs	Välised programmid
+	Locations	Asukohad
+	Image Editor	Pildiredaktor
+	Audio Editor	Heliredaktor
+	Animation Editor	Animatsiooniredaktor
+	Blender	Blender
+	Open and Save dialogs start in	Avamis- ja salvestusaken algab kaustas
+	Fixed folder	Kindel kaust
+	Import dialog starts in	Importimisaken algab kaustas
+	Export to	Ekspordi asukohta
+	Recordings	Salvestised
+	Temporary files	Ajutised failid
+	Last folder used	Viimati kasutatud kaust
+	Next to the project	Projekti kõrvale
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Muuda originaali avab faili selle tüübi jaoks valitud programmiga. Tühi = süsteemi vaikerakendus.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Kindlat kausta, mida pole olemas, eiratakse: aken algab siis oma kaustas.
+	System default application	Süsteemi vaikerakendus
+	Find in PATH	Otsi PATH-ist
+	{program} was not found; opening with the default application.	Programmi {program} ei leitud; avatakse vaikerakendusega.

@@ -5027,3 +5027,23 @@
 	not in this build	não incluído nesta compilação
 	switched off in the settings	desativado nas configurações
 	vendor-locked backends are switched off	os back-ends vinculados a um fabricante estão desativados
+	System	Sistema
+	External Programs	Programas externos
+	Locations	Locais
+	Image Editor	Editor de imagens
+	Audio Editor	Editor de áudio
+	Animation Editor	Editor de animação
+	Blender	Blender
+	Open and Save dialogs start in	As janelas Abrir e Salvar começam em
+	Fixed folder	Pasta fixa
+	Import dialog starts in	A janela Importar começa em
+	Export to	Exportar para
+	Recordings	Gravações
+	Temporary files	Arquivos temporários
+	Last folder used	Última pasta usada
+	Next to the project	Ao lado do projeto
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Editar original abre um arquivo com o programa escolhido para o tipo dele. Vazio = aplicativo padrão do sistema.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Uma pasta fixa que não existe é ignorada: a janela começa na própria pasta.
+	System default application	Aplicativo padrão do sistema
+	Find in PATH	Procurar no PATH
+	{program} was not found; opening with the default application.	{program} não foi encontrado; abrindo com o aplicativo padrão.

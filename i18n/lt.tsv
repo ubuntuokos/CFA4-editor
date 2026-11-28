@@ -5020,3 +5020,23 @@ export.summary	Low	žema
 	not in this build	neįtraukta į šią versiją
 	switched off in the settings	išjungta nustatymuose
 	vendor-locked backends are switched off	su gamintoju susietos posistemės išjungtos
+	System	Sistema
+	External Programs	Išorinės programos
+	Locations	Vietos
+	Image Editor	Vaizdų redaktorius
+	Audio Editor	Garso redaktorius
+	Animation Editor	Animacijos redaktorius
+	Blender	Blender
+	Open and Save dialogs start in	Langai Atverti ir Įrašyti pradeda nuo
+	Fixed folder	Fiksuotas aplankas
+	Import dialog starts in	Importavimo langas pradeda nuo
+	Export to	Eksportuoti į
+	Recordings	Įrašai
+	Temporary files	Laikinieji failai
+	Last folder used	Paskutinis naudotas aplankas
+	Next to the project	Šalia projekto
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Redaguoti originalą atveria failą programa, pasirinkta jo tipui. Tuščia = numatytoji sistemos programa.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Neegzistuojantis fiksuotas aplankas nepaisomas: langas pradeda nuo savo aplanko.
+	System default application	Numatytoji sistemos programa
+	Find in PATH	Rasti PATH
+	{program} was not found; opening with the default application.	{program} nerasta; atveriama numatytąja programa.

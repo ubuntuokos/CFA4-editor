@@ -5020,3 +5020,23 @@ export.summary	Low	ниско
 	not in this build	не е част от тази компилация
 	switched off in the settings	изключено в настройките
 	vendor-locked backends are switched off	модулите, обвързани с производител, са изключени
+	System	Система
+	External Programs	Външни програми
+	Locations	Местоположения
+	Image Editor	Редактор на изображения
+	Audio Editor	Аудиоредактор
+	Animation Editor	Редактор на анимации
+	Blender	Blender
+	Open and Save dialogs start in	Прозорците Отваряне и Запис започват в
+	Fixed folder	Фиксирана папка
+	Import dialog starts in	Прозорецът Импортиране започва в
+	Export to	Експортиране в
+	Recordings	Записи
+	Temporary files	Временни файлове
+	Last folder used	Последно използвана папка
+	Next to the project	До проекта
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Редактиране на оригинала отваря файла с програмата, избрана за типа му. Празно = приложението по подразбиране на системата.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Несъществуваща фиксирана папка се пренебрегва: прозорецът започва в собствената си папка.
+	System default application	Приложение по подразбиране на системата
+	Find in PATH	Търсене в PATH
+	{program} was not found; opening with the default application.	{program} не е намерен; отваряне с приложението по подразбиране.

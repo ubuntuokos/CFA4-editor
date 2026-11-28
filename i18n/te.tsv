@@ -5019,3 +5019,23 @@ export.summary	Low	తక్కువ
 	not in this build	ఈ బిల్డ్‌లో భాగం కాదు
 	switched off in the settings	సెట్టింగ్‌లలో ఆపివేయబడింది
 	vendor-locked backends are switched off	తయారీదారుకు కట్టుబడిన బ్యాకెండ్‌లు ఆపివేయబడ్డాయి
+	System	సిస్టమ్
+	External Programs	బాహ్య ప్రోగ్రామ్‌లు
+	Locations	స్థానాలు
+	Image Editor	చిత్ర ఎడిటర్
+	Audio Editor	ఆడియో ఎడిటర్
+	Animation Editor	యానిమేషన్ ఎడిటర్
+	Blender	Blender
+	Open and Save dialogs start in	తెరువు మరియు సేవ్ డైలాగ్‌లు ఇక్కడ మొదలవుతాయి
+	Fixed folder	స్థిర ఫోల్డర్
+	Import dialog starts in	దిగుమతి డైలాగ్ ఇక్కడ మొదలవుతుంది
+	Export to	ఇక్కడికి ఎగుమతి
+	Recordings	రికార్డింగ్‌లు
+	Temporary files	తాత్కాలిక ఫైళ్లు
+	Last folder used	చివరిగా వాడిన ఫోల్డర్
+	Next to the project	ప్రాజెక్ట్ పక్కన
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	అసలును సవరించు ఫైల్‌ను దాని రకానికి ఎంచుకున్న ప్రోగ్రామ్‌తో తెరుస్తుంది. ఖాళీ = సిస్టమ్ డిఫాల్ట్ అప్లికేషన్.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	లేని స్థిర ఫోల్డర్ విస్మరించబడుతుంది: డైలాగ్ తన స్వంత ఫోల్డర్‌లో మొదలవుతుంది.
+	System default application	సిస్టమ్ డిఫాల్ట్ అప్లికేషన్
+	Find in PATH	PATH లో కనుగొను
+	{program} was not found; opening with the default application.	{program} కనబడలేదు; డిఫాల్ట్ అప్లికేషన్‌తో తెరుస్తోంది.

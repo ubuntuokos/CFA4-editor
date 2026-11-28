@@ -5011,3 +5011,23 @@
 	not in this build	이 빌드에 포함되지 않음
 	switched off in the settings	설정에서 꺼짐
 	vendor-locked backends are switched off	제조사 종속 백엔드가 꺼져 있음
+	System	시스템
+	External Programs	외부 프로그램
+	Locations	위치
+	Image Editor	이미지 편집기
+	Audio Editor	오디오 편집기
+	Animation Editor	애니메이션 편집기
+	Blender	Blender
+	Open and Save dialogs start in	열기 및 저장 대화 상자 시작 위치
+	Fixed folder	고정 폴더
+	Import dialog starts in	가져오기 대화 상자 시작 위치
+	Export to	내보낼 위치
+	Recordings	녹음
+	Temporary files	임시 파일
+	Last folder used	마지막으로 사용한 폴더
+	Next to the project	프로젝트 옆
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	원본 편집은 파일 형식별로 선택한 프로그램으로 파일을 엽니다. 비워 두면 시스템 기본 앱을 사용합니다.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	존재하지 않는 고정 폴더는 무시되며 대화 상자는 자체 폴더에서 시작합니다.
+	System default application	시스템 기본 앱
+	Find in PATH	PATH에서 찾기
+	{program} was not found; opening with the default application.	{program}을(를) 찾을 수 없어 기본 앱으로 엽니다.

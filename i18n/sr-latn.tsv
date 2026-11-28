@@ -5019,3 +5019,23 @@ export.summary	Low	nizak
 	not in this build	nije deo ove verzije
 	switched off in the settings	isključeno u podešavanjima
 	vendor-locked backends are switched off	pozadine vezane za proizvođača su isključene
+	System	Sistem
+	External Programs	Spoljni programi
+	Locations	Lokacije
+	Image Editor	Uređivač slika
+	Audio Editor	Uređivač zvuka
+	Animation Editor	Uređivač animacija
+	Blender	Blender
+	Open and Save dialogs start in	Prozori Otvori i Sačuvaj počinju u
+	Fixed folder	Stalna fascikla
+	Import dialog starts in	Prozor Uvoz počinje u
+	Export to	Izvezi u
+	Recordings	Snimci
+	Temporary files	Privremene datoteke
+	Last folder used	Poslednja korišćena fascikla
+	Next to the project	Pored projekta
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Uredi original otvara datoteku programom izabranim za njen tip. Prazno = podrazumevana aplikacija sistema.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Stalna fascikla koja ne postoji se zanemaruje: prozor tada počinje u sopstvenoj fascikli.
+	System default application	Podrazumevana aplikacija sistema
+	Find in PATH	Pronađi u PATH
+	{program} was not found; opening with the default application.	{program} nije pronađen; otvaranje podrazumevanom aplikacijom.

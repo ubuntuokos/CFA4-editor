@@ -48,7 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import theme
+from .. import external_programs, theme
 from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
@@ -751,6 +751,8 @@ class PreferencesDialog(QDialog):
 
                 b.clicked.connect(browse)
                 h.addWidget(b)
+        elif t == "program":
+            w = self._program(row, h, key, label, choice_text(cur))
         elif t == "color":
             h.addWidget(field_label(label, row, self.label_w))
             w = self._colour(row, key)
@@ -763,6 +765,60 @@ class PreferencesDialog(QDialog):
         if isinstance(by, str) and by:
             self._enablers.append((row, by))
         return row
+
+    def _program(self, row: QWidget, h: QHBoxLayout, key: str, label: str, current: str) -> QWidget:
+        """Settings ▸ External Programs: the program's path or name, Browse…, Find in PATH and
+        whether it is found (empty = the system's default application)."""
+        h.addWidget(field_label(label, row, self.label_w))
+        edit = QLineEdit(current, row)
+        edit.setObjectName(f"settings.{key}")
+        edit.setPlaceholderText(tr("System default application"))
+        edit.setMaximumWidth(260)
+        h.addWidget(edit)
+        status = QLabel(row)
+        status.setObjectName(f"settings.{key}.status")
+
+        def show(text: str) -> None:
+            found = external_programs.resolve(text)
+            status.setText("" if not text.strip() else found if found else tr("not found"))
+
+        def edited(text: str) -> None:
+            self.set_value(key, text)
+            show(text)
+
+        edit.textEdited.connect(edited)
+        browse = QPushButton(tr("Browse…"), row)
+        browse.setObjectName(f"settings.{key}.browse")
+        browse.setAutoDefault(False)
+
+        def pick(_c: bool = False) -> None:
+            path, _f = QFileDialog.getOpenFileName(self, tr(label), edit.text() or "/usr/bin")
+            if path:
+                edit.setText(path)
+                edited(path)
+
+        browse.clicked.connect(pick)
+        h.addWidget(browse)
+        find = QPushButton(tr("Find in PATH"), row)
+        find.setObjectName(f"settings.{key}.find")
+        find.setAutoDefault(False)
+        # the usual command of each program; Blender's is its own name
+        guess = {"imageEditor": "gimp", "audioEditor": "audacity", "animationEditor": "synfigstudio", "blender": "blender"}.get(key.rsplit(".", 1)[-1], "")
+
+        def find_in_path(_c: bool = False) -> None:
+            name = edit.text().strip() or guess
+            found = external_programs.resolve(name)
+            if found:
+                edit.setText(found)
+                edited(found)
+            else:
+                status.setText(tr("not found"))
+
+        find.clicked.connect(find_in_path)
+        h.addWidget(find)
+        h.addWidget(status)
+        show(current)
+        return edit
 
     def _spin(self, parent: QWidget, key: str, value: float, lo: float, hi: float, decimals: int, whole: bool) -> QWidget:
         if whole:

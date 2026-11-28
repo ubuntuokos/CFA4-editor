@@ -5018,3 +5018,23 @@ export.summary	Low	düşük
 	not in this build	bu derlemede yok
 	switched off in the settings	ayarlarda kapalı
 	vendor-locked backends are switched off	üreticiye bağlı arka uçlar kapalı
+	System	Sistem
+	External Programs	Harici programlar
+	Locations	Konumlar
+	Image Editor	Görüntü düzenleyici
+	Audio Editor	Ses düzenleyici
+	Animation Editor	Animasyon düzenleyici
+	Blender	Blender
+	Open and Save dialogs start in	Aç ve Kaydet pencereleri şurada başlar
+	Fixed folder	Sabit klasör
+	Import dialog starts in	İçe aktar penceresi şurada başlar
+	Export to	Şuraya dışa aktar
+	Recordings	Kayıtlar
+	Temporary files	Geçici dosyalar
+	Last folder used	Son kullanılan klasör
+	Next to the project	Projenin yanına
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Orijinali düzenle, dosyayı türü için seçilen programla açar. Boş = sistemin varsayılan uygulaması.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Var olmayan sabit klasör yok sayılır: pencere kendi klasöründe başlar.
+	System default application	Sistemin varsayılan uygulaması
+	Find in PATH	PATH içinde bul
+	{program} was not found; opening with the default application.	{program} bulunamadı; varsayılan uygulamayla açılıyor.

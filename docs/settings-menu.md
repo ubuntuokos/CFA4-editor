@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-27 · **Change:** minor (the groups and the Accelerators and Decoding & Encoding pages are in the Qt editor's Preferences dialog, `cfa4-qt`; the menu plan moved into the repo)
+> **Last updated:** 2026-11-28 · **Change:** minor (General ▸ Locations and the new System group with External Programs, [plans/CFA4-SETTINGS-PAGES-001.md](plans/CFA4-SETTINGS-PAGES-001.md) P1 and P5)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -55,12 +55,13 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 
 | Group | Pages |
 |---|---|
-| General | General, Auto Save, Plugins |
+| General | General, Auto Save, **Locations**, Plugins |
 | Appearance | Appearance, Labels |
 | Editing | Color, Graphics, Timeline, Trim |
 | Media & Playback | Audio, Media, **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
 | Hardware & Devices | **Accelerators (GPU / NPU)** (read-only, Qt only), Audio Hardware, Memory |
 | Local AI | Media Analysis & Transcription |
+| System | **External Programs** |
 
 Removed from the schema in phase 1 (keys still load from old files): `media.hardwareDecoding`
 (an unwired duplicate of `playback.hardwareDecoding`) and `media.proresHardwareEncoding`
@@ -87,6 +88,24 @@ Planned for this page once the engine acts on them: decode / encode / proxy thre
 per codec where several exist (own software, VA-API, NVDEC, GStreamer), decoder and encoder GPU,
 maximum hardware resolution, and the default GPU rendering of exports.
 
+## Locations and External Programs (CFA4-SETTINGS-PAGES-001 P1, P5)
+
+**Locations** (`locations.*`): where the Open / Save As (`projects`), Import (`import`) and Export
+(`export`) dialogs start, each "Last folder used" or "Fixed folder" (Export also "Next to the
+project", the default); the Recordings folder (voice-over and audio capture when the project names
+no Captured scratch disk) and the Temporary files folder. "Last folder used" is window state, kept
+in QSettings (`locations/last/<kind>`, `python/cfa4_qt/locations.py`); a fixed folder that does not
+exist is ignored. The engine uses `locations.export` / `exportMode` for the default export folder,
+`locations.capture` for recordings and `locations.temp` through `Session::temp_dir()`.
+
+**External Programs** (`externalPrograms.*`, new System group): the image, audio and animation
+editor and Blender. Edit Original (`edit.editOriginal`) returns the program per file
+(`programs`, null = the system's default application); the Qt GUI starts it with the path as its
+one argument, without a shell (`python/cfa4_qt/external_programs.py`), and falls back to the
+default application when the program is not found. The field type is `program` (Browse…, Find in
+PATH and the resolved path or "not found"). Blender has no effect yet: `.blend` files are not
+importable, so Edit Original never reaches it.
+
 ## Later phases
 
 Devices
@@ -105,7 +124,9 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.mediaBackends.status`, `settings.mediaBackends.list`, `settings.mediaBackends.refresh`,
 `settings.mediaBackends.restricted`, `settings.mediaBackends.restricted.list`,
 `settings.mediaBackends.restricted.install`, `settings.mediaBackends.restricted.copy`,
-`menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`.
+`settings.<key>.browse` (folder and program fields), `settings.externalPrograms.<id>.find`,
+`settings.externalPrograms.<id>.status`, `menu.edit.settings`, `menu.edit.mediaBackends`,
+`menu.help.restrictedCodecs`.
 
 ## Tests
 

@@ -5017,3 +5017,23 @@ export.summary	Low	niska
 	not in this build	nie wchodzi w skład tej kompilacji
 	switched off in the settings	wyłączone w ustawieniach
 	vendor-locked backends are switched off	zaplecza powiązane z producentem są wyłączone
+	System	System
+	External Programs	Programy zewnętrzne
+	Locations	Lokalizacje
+	Image Editor	Edytor obrazów
+	Audio Editor	Edytor dźwięku
+	Animation Editor	Edytor animacji
+	Blender	Blender
+	Open and Save dialogs start in	Okna Otwórz i Zapisz zaczynają w
+	Fixed folder	Stały folder
+	Import dialog starts in	Okno Importuj zaczyna w
+	Export to	Eksportuj do
+	Recordings	Nagrania
+	Temporary files	Pliki tymczasowe
+	Last folder used	Ostatnio używany folder
+	Next to the project	Obok projektu
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Edytuj oryginał otwiera plik programem wybranym dla jego typu. Puste = domyślna aplikacja systemu.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Nieistniejący stały folder jest pomijany: okno zaczyna wtedy we własnym folderze.
+	System default application	Domyślna aplikacja systemu
+	Find in PATH	Znajdź w PATH
+	{program} was not found; opening with the default application.	Nie znaleziono {program}; otwieranie domyślną aplikacją.

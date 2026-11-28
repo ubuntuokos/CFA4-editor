@@ -5019,3 +5019,23 @@ export.summary	Low	төмен
 	not in this build	бұл жинаққа кірмейді
 	switched off in the settings	баптауларда өшірілген
 	vendor-locked backends are switched off	өндірушіге байланған модульдер өшірілген
+	System	Жүйе
+	External Programs	Сыртқы бағдарламалар
+	Locations	Орындар
+	Image Editor	Сурет өңдегіші
+	Audio Editor	Дыбыс өңдегіші
+	Animation Editor	Анимация өңдегіші
+	Blender	Blender
+	Open and Save dialogs start in	«Ашу» және «Сақтау» терезелері мына жерден басталады
+	Fixed folder	Тұрақты бума
+	Import dialog starts in	Импорт терезесі мына жерден басталады
+	Export to	Экспорттау орны
+	Recordings	Жазбалар
+	Temporary files	Уақытша файлдар
+	Last folder used	Соңғы қолданылған бума
+	Next to the project	Жобаның жанына
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	«Түпнұсқаны өңдеу» файлды оның түріне таңдалған бағдарламамен ашады. Бос = жүйенің әдепкі қолданбасы.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Жоқ тұрақты бума ескерілмейді: терезе өз бумасынан басталады.
+	System default application	Жүйенің әдепкі қолданбасы
+	Find in PATH	PATH ішінен табу
+	{program} was not found; opening with the default application.	{program} табылмады; әдепкі қолданбамен ашылуда.

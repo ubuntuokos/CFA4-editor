@@ -5017,3 +5017,23 @@ export.summary	Low	laag
 	not in this build	niet in deze build
 	switched off in the settings	uitgeschakeld in de instellingen
 	vendor-locked backends are switched off	fabrikantgebonden backends zijn uitgeschakeld
+	System	Systeem
+	External Programs	Externe programma’s
+	Locations	Locaties
+	Image Editor	Afbeeldingseditor
+	Audio Editor	Audio-editor
+	Animation Editor	Animatie-editor
+	Blender	Blender
+	Open and Save dialogs start in	Openen- en Opslaan-vensters beginnen in
+	Fixed folder	Vaste map
+	Import dialog starts in	Importvenster begint in
+	Export to	Exporteren naar
+	Recordings	Opnamen
+	Temporary files	Tijdelijke bestanden
+	Last folder used	Laatst gebruikte map
+	Next to the project	Naast het project
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Origineel bewerken opent een bestand met het programma dat voor het type is gekozen. Leeg = de standaardtoepassing van het systeem.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Een vaste map die niet bestaat wordt genegeerd: het venster begint dan in zijn eigen map.
+	System default application	Standaardtoepassing van het systeem
+	Find in PATH	Zoeken in PATH
+	{program} was not found; opening with the default application.	{program} niet gevonden; openen met de standaardtoepassing.

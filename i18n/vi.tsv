@@ -5017,3 +5017,23 @@ export.summary	Low	thấp
 	not in this build	không có trong bản dựng này
 	switched off in the settings	đã tắt trong cài đặt
 	vendor-locked backends are switched off	các phần nền gắn với nhà sản xuất đã tắt
+	System	Hệ thống
+	External Programs	Chương trình bên ngoài
+	Locations	Vị trí
+	Image Editor	Trình chỉnh sửa ảnh
+	Audio Editor	Trình chỉnh sửa âm thanh
+	Animation Editor	Trình chỉnh sửa hoạt hình
+	Blender	Blender
+	Open and Save dialogs start in	Hộp thoại Mở và Lưu bắt đầu tại
+	Fixed folder	Thư mục cố định
+	Import dialog starts in	Hộp thoại Nhập bắt đầu tại
+	Export to	Xuất đến
+	Recordings	Bản ghi
+	Temporary files	Tệp tạm
+	Last folder used	Thư mục dùng gần nhất
+	Next to the project	Cạnh dự án
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Sửa bản gốc mở tệp bằng chương trình đã chọn cho loại của nó. Để trống = ứng dụng mặc định của hệ thống.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Thư mục cố định không tồn tại sẽ bị bỏ qua: hộp thoại bắt đầu tại thư mục riêng của nó.
+	System default application	Ứng dụng mặc định của hệ thống
+	Find in PATH	Tìm trong PATH
+	{program} was not found; opening with the default application.	Không tìm thấy {program}; mở bằng ứng dụng mặc định.

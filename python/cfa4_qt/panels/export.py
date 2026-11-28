@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import locations
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
@@ -193,13 +194,9 @@ def supports_alpha(fmt: str, prores_profile: str, cineform_profile: str, dpx_bit
 
 
 def default_output_dir(project_path: str | None) -> Path:
-    """Next to the project file, else ~/Videos (XDG), else the home directory."""
-    if project_path:
-        parent = Path(project_path).expanduser().parent
-        if parent.is_dir():
-            return parent
-    videos = Path(os.environ.get("XDG_VIDEOS_DIR") or Path.home() / "Videos").expanduser()
-    return videos if videos.is_dir() else Path.home()
+    """Settings ▸ Locations ▸ Export to: next to the project file (else ~/Videos (XDG), else the
+    home directory), the last export folder, or the fixed folder."""
+    return locations.export_dir(project_path)
 
 
 # export formats the engine writes as numbered files (`image_sequence_path` in crates/export)
@@ -1723,6 +1720,7 @@ class ExportDialog(QDialog):
         target = settings.get("path") if isinstance(settings, dict) else None
         out = Path(target if isinstance(target, str) and target else params["path"]).expanduser()
         fmt = str(settings.get("format") or "") if isinstance(settings, dict) else ""
+        locations.remember("export", str(out.parent))  # Settings ▸ Locations ▸ Export to ▸ Last folder used
         try:
             out.parent.mkdir(parents=True, exist_ok=True)
         except OSError as e:

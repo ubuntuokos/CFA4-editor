@@ -5019,3 +5019,23 @@ export.summary	Low	lav
 	not in this build	ikke i denne build
 	switched off in the settings	slået fra i indstillingerne
 	vendor-locked backends are switched off	producentbundne backends er slået fra
+	System	System
+	External Programs	Eksterne programmer
+	Locations	Placeringer
+	Image Editor	Billedredigering
+	Audio Editor	Lydredigering
+	Animation Editor	Animationsredigering
+	Blender	Blender
+	Open and Save dialogs start in	Dialogerne Åbn og Gem starter i
+	Fixed folder	Fast mappe
+	Import dialog starts in	Importdialogen starter i
+	Export to	Eksportér til
+	Recordings	Optagelser
+	Temporary files	Midlertidige filer
+	Last folder used	Senest brugte mappe
+	Next to the project	Ved siden af projektet
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Redigér original åbner en fil med det program, der er valgt til dens type. Tom = systemets standardprogram.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	En fast mappe, der ikke findes, ignoreres: dialogen starter så i sin egen mappe.
+	System default application	Systemets standardprogram
+	Find in PATH	Find i PATH
+	{program} was not found; opening with the default application.	{program} blev ikke fundet; åbner med standardprogrammet.

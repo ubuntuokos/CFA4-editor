@@ -534,9 +534,14 @@ pub(crate) fn range_with_warnings(
     Ok((Some(range), warnings))
 }
 
-/// Where exports go when no path is given: next to the saved project, else ~/Movies, else the
-/// home directory, else the temporary directory.
+/// Where exports go when no path is given: Settings ▸ Locations ▸ Export's fixed folder when it
+/// is chosen and exists, else next to the saved project, else ~/Movies, else the home directory,
+/// else the temporary directory.
 pub fn default_export_dir(s: &Session) -> PathBuf {
+    let loc = &s.prefs.locations;
+    if loc.export_mode == "fixed" && !loc.export.trim().is_empty() && Path::new(loc.export.trim()).is_dir() {
+        return PathBuf::from(loc.export.trim());
+    }
     if let Some(d) = s.path.as_deref().and_then(|p| Path::new(p).parent()).filter(|d| !d.as_os_str().is_empty()) {
         return d.to_path_buf();
     }
@@ -548,7 +553,7 @@ pub fn default_export_dir(s: &Session) -> PathBuf {
         let movies = Path::new(&h).join("Movies");
         return if movies.is_dir() { movies } else { PathBuf::from(h) };
     }
-    crate::temp_dir()
+    s.temp_dir()
 }
 
 /// Convert project-derived display text into exactly one safe output filename component.

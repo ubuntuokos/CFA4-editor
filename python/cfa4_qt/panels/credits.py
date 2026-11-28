@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import base64
 import re
-import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +40,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import locations
 from ..engine import EngineClient
 from ..i18n import N_, TR, tr
 from ..timecode import TICKS_PER_SECOND
@@ -524,7 +524,7 @@ class CreditsDialog(QDialog):
             self._loading = False
         if not self.path.text().strip():
             # beside the other temporary files: the template's own folder may be read only
-            folder = Path(tempfile.gettempdir()) / "cfa4-credits"
+            folder = locations.temp_dir() / "cfa4-credits"  # Settings ▸ Locations ▸ Temporary files
             folder.mkdir(parents=True, exist_ok=True)
             sample = folder / f"{Path(path).stem}.sample.csv"
             self.engine.execute(

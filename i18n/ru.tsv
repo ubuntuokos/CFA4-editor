@@ -5000,3 +5000,23 @@
 	not in this build	не входит в эту сборку
 	switched off in the settings	отключено в настройках
 	vendor-locked backends are switched off	модули, привязанные к производителю, отключены
+	System	Система
+	External Programs	Внешние программы
+	Locations	Расположения
+	Image Editor	Графический редактор
+	Audio Editor	Аудиоредактор
+	Animation Editor	Редактор анимации
+	Blender	Blender
+	Open and Save dialogs start in	Окна «Открыть» и «Сохранить» начинают с
+	Fixed folder	Фиксированная папка
+	Import dialog starts in	Окно импорта начинает с
+	Export to	Экспортировать в
+	Recordings	Записи
+	Temporary files	Временные файлы
+	Last folder used	Последняя использованная папка
+	Next to the project	Рядом с проектом
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	«Изменить оригинал» открывает файл программой, выбранной для его типа. Пусто = приложение системы по умолчанию.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Несуществующая фиксированная папка игнорируется: окно открывается в собственной папке.
+	System default application	Приложение системы по умолчанию
+	Find in PATH	Найти в PATH
+	{program} was not found; opening with the default application.	{program} не найден; открытие приложением по умолчанию.

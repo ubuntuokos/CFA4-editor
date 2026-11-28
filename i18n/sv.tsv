@@ -5019,3 +5019,23 @@ export.summary	Low	låg
 	not in this build	ingår inte i detta bygge
 	switched off in the settings	avstängd i inställningarna
 	vendor-locked backends are switched off	tillverkarbundna motorer är avstängda
+	System	System
+	External Programs	Externa program
+	Locations	Platser
+	Image Editor	Bildredigerare
+	Audio Editor	Ljudredigerare
+	Animation Editor	Animationsredigerare
+	Blender	Blender
+	Open and Save dialogs start in	Dialogerna Öppna och Spara börjar i
+	Fixed folder	Fast mapp
+	Import dialog starts in	Importdialogen börjar i
+	Export to	Exportera till
+	Recordings	Inspelningar
+	Temporary files	Temporära filer
+	Last folder used	Senast använda mapp
+	Next to the project	Bredvid projektet
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Redigera original öppnar en fil med programmet som valts för dess typ. Tomt = systemets standardprogram.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	En fast mapp som inte finns ignoreras: dialogen börjar då i sin egen mapp.
+	System default application	Systemets standardprogram
+	Find in PATH	Sök i PATH
+	{program} was not found; opening with the default application.	{program} hittades inte; öppnar med standardprogrammet.

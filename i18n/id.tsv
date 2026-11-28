@@ -5025,3 +5025,23 @@
 	not in this build	tidak termasuk dalam build ini
 	switched off in the settings	dimatikan di pengaturan
 	vendor-locked backends are switched off	backend yang terikat vendor dimatikan
+	System	Sistem
+	External Programs	Program eksternal
+	Locations	Lokasi
+	Image Editor	Editor gambar
+	Audio Editor	Editor audio
+	Animation Editor	Editor animasi
+	Blender	Blender
+	Open and Save dialogs start in	Dialog Buka dan Simpan dimulai di
+	Fixed folder	Folder tetap
+	Import dialog starts in	Dialog Impor dimulai di
+	Export to	Ekspor ke
+	Recordings	Rekaman
+	Temporary files	Berkas sementara
+	Last folder used	Folder terakhir digunakan
+	Next to the project	Di samping proyek
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Edit Asli membuka berkas dengan program yang dipilih untuk jenisnya. Kosong = aplikasi bawaan sistem.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Folder tetap yang tidak ada diabaikan: dialog dimulai di foldernya sendiri.
+	System default application	Aplikasi bawaan sistem
+	Find in PATH	Cari di PATH
+	{program} was not found; opening with the default application.	{program} tidak ditemukan; membuka dengan aplikasi bawaan.

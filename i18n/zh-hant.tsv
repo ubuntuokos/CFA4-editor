@@ -5016,3 +5016,23 @@ export.summary	Low	低
 	not in this build	此版本未包含
 	switched off in the settings	已在設定中關閉
 	vendor-locked backends are switched off	綁定廠商的後端已關閉
+	System	系統
+	External Programs	外部程式
+	Locations	位置
+	Image Editor	影像編輯器
+	Audio Editor	音訊編輯器
+	Animation Editor	動畫編輯器
+	Blender	Blender
+	Open and Save dialogs start in	「開啟」與「儲存」對話框起始於
+	Fixed folder	固定資料夾
+	Import dialog starts in	「匯入」對話框起始於
+	Export to	匯出至
+	Recordings	錄音
+	Temporary files	暫存檔案
+	Last folder used	上次使用的資料夾
+	Next to the project	專案旁邊
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	「編輯原始檔」會以為該檔案類型選擇的程式開啟檔案。留空 = 系統預設應用程式。
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	不存在的固定資料夾會被忽略：對話框從其自身資料夾開始。
+	System default application	系統預設應用程式
+	Find in PATH	在 PATH 中尋找
+	{program} was not found; opening with the default application.	找不到 {program}；改以預設應用程式開啟。

@@ -5017,3 +5017,23 @@ export.summary	Low	низак
 	not in this build	није део ове верзије
 	switched off in the settings	искључено у подешавањима
 	vendor-locked backends are switched off	позадине везане за произвођача су искључене
+	System	Систем
+	External Programs	Спољни програми
+	Locations	Локације
+	Image Editor	Уређивач слика
+	Audio Editor	Уређивач звука
+	Animation Editor	Уређивач анимација
+	Blender	Blender
+	Open and Save dialogs start in	Прозори Отвори и Сачувај почињу у
+	Fixed folder	Стална фасцикла
+	Import dialog starts in	Прозор Увоз почиње у
+	Export to	Извези у
+	Recordings	Снимци
+	Temporary files	Привремене датотеке
+	Last folder used	Последња коришћена фасцикла
+	Next to the project	Поред пројекта
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Уреди оригинал отвара датотеку програмом изабраним за њен тип. Празно = подразумевана апликација система.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Стална фасцикла која не постоји се занемарује: прозор тада почиње у сопственој фасцикли.
+	System default application	Подразумевана апликација система
+	Find in PATH	Пронађи у PATH
+	{program} was not found; opening with the default application.	{program} није пронађен; отварање подразумеваном апликацијом.

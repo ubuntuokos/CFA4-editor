@@ -5017,3 +5017,23 @@ export.summary	Low	nízká
 	not in this build	není součástí tohoto sestavení
 	switched off in the settings	vypnuto v nastavení
 	vendor-locked backends are switched off	podpůrné vrstvy vázané na výrobce jsou vypnuté
+	System	Systém
+	External Programs	Externí programy
+	Locations	Umístění
+	Image Editor	Editor obrázků
+	Audio Editor	Editor zvuku
+	Animation Editor	Editor animací
+	Blender	Blender
+	Open and Save dialogs start in	Okna Otevřít a Uložit začínají v
+	Fixed folder	Pevná složka
+	Import dialog starts in	Okno Importovat začíná v
+	Export to	Exportovat do
+	Recordings	Nahrávky
+	Temporary files	Dočasné soubory
+	Last folder used	Naposledy použitá složka
+	Next to the project	Vedle projektu
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Upravit originál otevře soubor programem zvoleným pro jeho typ. Prázdné = výchozí aplikace systému.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Neexistující pevná složka se ignoruje: okno pak začne ve své vlastní složce.
+	System default application	Výchozí aplikace systému
+	Find in PATH	Najít v PATH
+	{program} was not found; opening with the default application.	{program} nebyl nalezen; otevírá se výchozí aplikací.

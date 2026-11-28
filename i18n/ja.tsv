@@ -5026,3 +5026,23 @@
 	not in this build	このビルドには含まれていません
 	switched off in the settings	設定でオフ
 	vendor-locked backends are switched off	ベンダー固有のバックエンドはオフです
+	System	システム
+	External Programs	外部プログラム
+	Locations	保存場所
+	Image Editor	画像エディター
+	Audio Editor	オーディオエディター
+	Animation Editor	アニメーションエディター
+	Blender	Blender
+	Open and Save dialogs start in	「開く」「保存」ダイアログの開始フォルダー
+	Fixed folder	固定フォルダー
+	Import dialog starts in	「読み込み」ダイアログの開始フォルダー
+	Export to	書き出し先
+	Recordings	録音
+	Temporary files	一時ファイル
+	Last folder used	最後に使用したフォルダー
+	Next to the project	プロジェクトの隣
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	「オリジナルを編集」は、ファイルの種類ごとに選んだプログラムでファイルを開きます。空欄 = システムの既定のアプリ。
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	存在しない固定フォルダーは無視され、ダイアログは独自のフォルダーから開きます。
+	System default application	システムの既定のアプリ
+	Find in PATH	PATH から検索
+	{program} was not found; opening with the default application.	{program} が見つかりません。既定のアプリで開きます。

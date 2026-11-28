@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, theme
+from . import __version__, crash, dock_commands, external_programs, locations, theme
 from .gesture_hud import GestureLayer
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
@@ -286,6 +286,7 @@ class MainWindow(QMainWindow):
         self.setObjectName("cfa4.main")
         self.engine = engine
         self.settings = settings or QSettings("CFA4", "CFA4-Qt")
+        locations.use_settings(self.settings)  # Settings ▸ Locations ▸ Last folder used
         self.registry = CommandRegistry(self.run_command)
         # the engine's application-wide keys of the Qt-run commands (None: their defaults)
         self.local_keys: dict[str, list[str]] | None = None
@@ -1162,6 +1163,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
         self.load_audio_output()
@@ -1169,6 +1171,14 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_locations(self) -> None:
+        """Settings ▸ Locations for the file dialogs (:mod:`cfa4_qt.locations`)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            locations.update(result.get("value", result) if isinstance(result, dict) else None)
+
+        self.engine.execute("prefs.get", {"key": "locations"}, on_reply=got, on_error=lambda _m: None)
 
     # ----- appearance -----
     def load_appearance(self) -> None:
@@ -1547,9 +1557,18 @@ class MainWindow(QMainWindow):
 
         def got(r: Any, _b: bytes | None) -> None:
             paths = r.get("paths") if isinstance(r, dict) else None
-            for p in paths if isinstance(paths, list) else []:
-                if isinstance(p, str) and p:
-                    self.open_path(p, reveal=cid == "file.reveal")
+            programs = r.get("programs") if isinstance(r, dict) else None
+            programs = programs if isinstance(programs, list) else []
+            for i, p in enumerate(paths if isinstance(paths, list) else []):
+                if not isinstance(p, str) or not p:
+                    continue
+                program = programs[i] if i < len(programs) and isinstance(programs[i], str) else ""
+                # Settings ▸ External Programs; a program that is gone falls back to the default app
+                if cid == "edit.editOriginal" and program:
+                    if external_programs.launch(program, p):
+                        continue
+                    self.statusBar().showMessage(fmt("{program} was not found; opening with the default application.", program=program), 6000)
+                self.open_path(p, reveal=cid == "file.reveal")
 
         self.engine.execute(cid, params, on_reply=got, on_error=lambda m: self._command_failed(cid, m))
 
@@ -1775,6 +1794,7 @@ class MainWindow(QMainWindow):
 
     def _settings_applied(self, changes: dict[str, Any]) -> None:
         self.load_appearance()
+        self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
         if isinstance(lang, str):

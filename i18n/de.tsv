@@ -5024,3 +5024,23 @@
 	not in this build	nicht in diesem Build
 	switched off in the settings	in den Einstellungen ausgeschaltet
 	vendor-locked backends are switched off	herstellergebundene Backends sind ausgeschaltet
+	System	System
+	External Programs	Externe Programme
+	Locations	Speicherorte
+	Image Editor	Bildbearbeitung
+	Audio Editor	Audiobearbeitung
+	Animation Editor	Animationsprogramm
+	Blender	Blender
+	Open and Save dialogs start in	Öffnen- und Speichern-Dialoge starten in
+	Fixed folder	Fester Ordner
+	Import dialog starts in	Import-Dialog startet in
+	Export to	Exportieren nach
+	Recordings	Aufnahmen
+	Temporary files	Temporäre Dateien
+	Last folder used	Zuletzt verwendeter Ordner
+	Next to the project	Neben dem Projekt
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Original bearbeiten öffnet eine Datei mit dem für ihren Typ gewählten Programm. Leer = Standardanwendung des Systems.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Ein fester Ordner, der nicht existiert, wird ignoriert: Der Dialog startet dann in seinem eigenen Ordner.
+	System default application	Standardanwendung des Systems
+	Find in PATH	Im PATH suchen
+	{program} was not found; opening with the default application.	{program} wurde nicht gefunden; Öffnen mit der Standardanwendung.

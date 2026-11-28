@@ -674,6 +674,72 @@ impl Default for MediaAnalysisPrefs {
     }
 }
 
+/// Settings ▸ Locations (CFA4-SETTINGS-PAGES-001 P1): where the file dialogs start and where
+/// exports, recordings and temporary files go.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LocationPrefs {
+    /// `recent` | `fixed`: the project dialogs start in the last folder used, or in `projects`.
+    pub projects_mode: String,
+    /// Fixed project folder; empty = the XDG Videos folder.
+    pub projects: String,
+    /// `recent` | `fixed`: the Import dialog's start folder.
+    pub import_mode: String,
+    pub import: String,
+    /// `nextToProject` | `recent` | `fixed`: the default export folder.
+    pub export_mode: String,
+    pub export: String,
+    /// Recordings (voice-over, audio capture) when the project names no Captured scratch disk;
+    /// empty = next to the project.
+    pub capture: String,
+    /// Temporary files; empty = the system temporary folder.
+    pub temp: String,
+}
+
+impl Default for LocationPrefs {
+    fn default() -> Self {
+        Self {
+            projects_mode: "recent".into(),
+            projects: String::new(),
+            import_mode: "recent".into(),
+            import: String::new(),
+            export_mode: "nextToProject".into(),
+            export: String::new(),
+            capture: String::new(),
+            temp: String::new(),
+        }
+    }
+}
+
+/// Settings ▸ External Programs (CFA4-SETTINGS-PAGES-001 P5): what Edit Original opens a file
+/// with. Empty = the system's default application.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ExternalProgramPrefs {
+    pub image_editor: String,
+    pub audio_editor: String,
+    pub animation_editor: String,
+    pub blender: String,
+}
+
+/// The program Edit Original uses for `path`: Blender for `.blend`, the animation editor for
+/// animation files, the image editor for stills, the audio editor for audio; None = the system's
+/// default application.
+pub fn external_program_for(prefs: &ExternalProgramPrefs, path: &str) -> Option<String> {
+    let ext = Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).unwrap_or_default();
+    let program = match ext.as_str() {
+        "blend" => &prefs.blender,
+        "gif" | "apng" | "lottie" | "tgs" => &prefs.animation_editor,
+        "png" | "jpg" | "jpeg" | "tif" | "tiff" | "bmp" | "psd" | "exr" | "dpx" | "tga" | "jxl" | "avif" | "heic" | "webp" | "svg" | "xcf" | "ora" | "kra" => {
+            &prefs.image_editor
+        }
+        "wav" | "aif" | "aiff" | "flac" | "mp3" | "ogg" | "opus" | "m4a" | "aac" | "w64" | "bwf" => &prefs.audio_editor,
+        _ => return None,
+    };
+    let p = program.trim();
+    (!p.is_empty()).then(|| p.to_string())
+}
+
 /// Settings ▸ Media Cache.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -850,6 +916,9 @@ pub enum Kind {
     Text,
     /// A folder; empty = the default location.
     Path,
+    /// An executable program (absolute path or a name looked up in `PATH`); empty = the system's
+    /// default application.
+    Program,
     /// `#rrggbb`.
     Color,
     /// A font family name.
@@ -966,6 +1035,8 @@ const TIMEBASE: &[(&str, &str)] = &[
     ("59.94", "59.94 fps Non Drop-Frame"),
     ("60", "60 fps"),
 ];
+const RECENT_FIXED: &[(&str, &str)] = &[("recent", "Last folder used"), ("fixed", "Fixed folder")];
+const EXPORT_LOCATION: &[(&str, &str)] = &[("nextToProject", "Next to the project"), ("recent", "Last folder used"), ("fixed", "Fixed folder")];
 const TIMECODE: &[(&str, &str)] = &[("useMediaSource", "Use Media Source"), ("generate", "Generate Timecode")];
 const FRAME_COUNT: &[(&str, &str)] = &[("startAt0", "Start at 0"), ("startAt1", "Start at 1"), ("timecodeConversion", "Timecode Conversion")];
 const SCALING: &[(&str, &str)] = &[("none", "None"), ("scaleToFrameSize", "Scale to frame size"), ("setToFrameSize", "Set to frame size")];
@@ -1031,6 +1102,7 @@ static GROUPS: &[Group] = &[
     Group { id: "media", title: "Media & Playback" },
     Group { id: "hardware", title: "Hardware & Devices" },
     Group { id: "ai", title: "Local AI" },
+    Group { id: "system", title: "System" },
 ];
 
 static CATEGORIES: &[Category] = &[
@@ -1231,6 +1303,19 @@ static CATEGORIES: &[Category] = &[
         ],
     },
     Category {
+        id: "externalPrograms",
+        group: "system",
+        title: "External Programs",
+        rows: &[
+            Row::Note("Edit Original opens a file with the program chosen for its type. Empty = the system's default application."),
+            f("externalPrograms.imageEditor", "Image Editor", Kind::Program, true),
+            f("externalPrograms.audioEditor", "Audio Editor", Kind::Program, true),
+            f("externalPrograms.animationEditor", "Animation Editor", Kind::Program, true),
+            // `.blend` files are not importable yet, so Edit Original never reaches Blender
+            f("externalPrograms.blender", "Blender", Kind::Program, false),
+        ],
+    },
+    Category {
         id: "graphics",
         group: "editing",
         title: "Graphics",
@@ -1289,6 +1374,34 @@ static CATEGORIES: &[Category] = &[
                 ],
             ),
             Row::Custom("labelPresets"),
+        ],
+    },
+    Category {
+        id: "locations",
+        group: "general",
+        title: "Locations",
+        rows: &[
+            Row::Group(
+                "Projects",
+                &[
+                    f("locations.projectsMode", "Open and Save dialogs start in", Kind::Choice(RECENT_FIXED), true),
+                    f("locations.projects", "Fixed folder", Kind::Path, true),
+                ],
+            ),
+            Row::Group(
+                "Import",
+                &[
+                    f("locations.importMode", "Import dialog starts in", Kind::Choice(RECENT_FIXED), true),
+                    f("locations.import", "Fixed folder", Kind::Path, true),
+                ],
+            ),
+            Row::Group(
+                "Export",
+                &[f("locations.exportMode", "Export to", Kind::Choice(EXPORT_LOCATION), true), f("locations.export", "Fixed folder", Kind::Path, true)],
+            ),
+            f("locations.capture", "Recordings", Kind::Path, true),
+            f("locations.temp", "Temporary files", Kind::Path, true),
+            Row::Note("A fixed folder that does not exist is ignored: the dialog starts in its own folder instead."),
         ],
     },
     Category {
@@ -1572,6 +1685,10 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
             }
         }
         Kind::Color if v.as_str().and_then(parse_hex).is_none() => Err(format!("`{key}` must be a colour like \"#2f6bdf\"")),
+        Kind::Path | Kind::Program => match v.as_str() {
+            Some(t) if !t.chars().any(char::is_control) => Ok(()),
+            _ => Err(format!("`{key}` must be a path without control characters")),
+        },
         _ => Ok(()),
     }
 }
@@ -1959,6 +2076,16 @@ impl Session {
         enforce_policy(&dir, &self.prefs.media_cache, keep.as_deref(), std::time::SystemTime::now());
     }
 
+    /// Settings ▸ Locations ▸ Temporary files when it names an existing folder, else the system
+    /// temporary folder.
+    pub fn temp_dir(&self) -> PathBuf {
+        let chosen = self.prefs.locations.temp.trim();
+        if !chosen.is_empty() && Path::new(chosen).is_dir() {
+            return PathBuf::from(chosen);
+        }
+        crate::temp_dir()
+    }
+
     /// Note a project file as the most recent one (General ▸ At Startup ▸ Open Most Recent).
     pub fn note_recent_project(&mut self) {
         let Some(p) = self.path.clone() else { return };
@@ -1986,6 +2113,7 @@ fn kind_json(k: Kind) -> Value {
         Kind::Duration { unit_key } => json!({"type": "duration", "unitKey": unit_key}),
         Kind::Text => json!({"type": "text"}),
         Kind::Path => json!({"type": "path"}),
+        Kind::Program => json!({"type": "program"}),
         Kind::Color => json!({"type": "color"}),
         Kind::Font => json!({"type": "font"}),
         Kind::Device(d) => json!({"type": "device", "list": format!("{d:?}").to_ascii_lowercase()}),

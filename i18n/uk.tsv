@@ -5000,3 +5000,23 @@
 	not in this build	не входить до цієї збірки
 	switched off in the settings	вимкнено в налаштуваннях
 	vendor-locked backends are switched off	модулі, прив’язані до виробника, вимкнено
+	System	Система
+	External Programs	Зовнішні програми
+	Locations	Розташування
+	Image Editor	Графічний редактор
+	Audio Editor	Аудіоредактор
+	Animation Editor	Редактор анімації
+	Blender	Blender
+	Open and Save dialogs start in	Вікна «Відкрити» і «Зберегти» починають з
+	Fixed folder	Фіксована тека
+	Import dialog starts in	Вікно імпорту починає з
+	Export to	Експортувати до
+	Recordings	Записи
+	Temporary files	Тимчасові файли
+	Last folder used	Остання використана тека
+	Next to the project	Поруч із проєктом
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	«Редагувати оригінал» відкриває файл програмою, вибраною для його типу. Порожньо = типова програма системи.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Неіснуючу фіксовану теку буде проігноровано: вікно відкриється у власній теці.
+	System default application	Типова програма системи
+	Find in PATH	Знайти в PATH
+	{program} was not found; opening with the default application.	{program} не знайдено; відкриття типовою програмою.

@@ -1136,7 +1136,9 @@ fn edit_original(s: &mut Session, p: &Value) -> Result<Value> {
     for path in &paths {
         openable_original(path).map_err(|e| bad("edit.editOriginal", e))?;
     }
-    Ok(json!({"paths": paths}))
+    // Settings ▸ External Programs: the program per file (null = the system's default application)
+    let programs: Vec<Option<String>> = paths.iter().map(|p| crate::settings::external_program_for(&s.prefs.external_programs, p)).collect();
+    Ok(json!({"paths": paths, "programs": programs}))
 }
 
 /// Metadata fields of the Edit Offline dialog: (param, metadata key).
@@ -1418,7 +1420,7 @@ pub fn system_report() -> Value {
 
 /// Where Reveal Log Files points: `<data dir>/Logs` (the temp folder without a data directory).
 pub fn logs_dir(s: &Session) -> std::path::PathBuf {
-    s.prefs_path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Logs")).unwrap_or_else(|| crate::temp_dir().join("CFA4 Logs"))
+    s.prefs_path.as_ref().and_then(|p| p.parent()).map(|d| d.join("Logs")).unwrap_or_else(|| s.temp_dir().join("CFA4 Logs"))
 }
 
 /// Help ▸ Reveal Log Files: this session's log (the system report, then the last 2000 commands

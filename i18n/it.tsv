@@ -5017,3 +5017,23 @@
 	not in this build	non incluso in questa build
 	switched off in the settings	disattivato nelle impostazioni
 	vendor-locked backends are switched off	i backend legati a un produttore sono disattivati
+	System	Sistema
+	External Programs	Programmi esterni
+	Locations	Posizioni
+	Image Editor	Editor di immagini
+	Audio Editor	Editor audio
+	Animation Editor	Editor di animazione
+	Blender	Blender
+	Open and Save dialogs start in	Le finestre Apri e Salva iniziano in
+	Fixed folder	Cartella fissa
+	Import dialog starts in	La finestra Importa inizia in
+	Export to	Esporta in
+	Recordings	Registrazioni
+	Temporary files	File temporanei
+	Last folder used	Ultima cartella usata
+	Next to the project	Accanto al progetto
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Modifica originale apre un file con il programma scelto per il suo tipo. Vuoto = applicazione predefinita del sistema.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Una cartella fissa inesistente viene ignorata: la finestra inizia nella propria cartella.
+	System default application	Applicazione predefinita del sistema
+	Find in PATH	Cerca nel PATH
+	{program} was not found; opening with the default application.	{program} non trovato; apertura con l’applicazione predefinita.

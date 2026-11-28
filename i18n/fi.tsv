@@ -5019,3 +5019,23 @@ export.summary	Low	matala
 	not in this build	ei mukana tässä koostuksessa
 	switched off in the settings	poistettu käytöstä asetuksissa
 	vendor-locked backends are switched off	valmistajaan sidotut taustaosat on poistettu käytöstä
+	System	Järjestelmä
+	External Programs	Ulkoiset ohjelmat
+	Locations	Sijainnit
+	Image Editor	Kuvankäsittelyohjelma
+	Audio Editor	Äänieditori
+	Animation Editor	Animaatioeditori
+	Blender	Blender
+	Open and Save dialogs start in	Avaa- ja Tallenna-ikkunat alkavat kansiosta
+	Fixed folder	Kiinteä kansio
+	Import dialog starts in	Tuo-ikkuna alkaa kansiosta
+	Export to	Vie kohteeseen
+	Recordings	Tallenteet
+	Temporary files	Väliaikaiset tiedostot
+	Last folder used	Viimeksi käytetty kansio
+	Next to the project	Projektin viereen
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Muokkaa alkuperäistä avaa tiedoston sen tyypille valitulla ohjelmalla. Tyhjä = järjestelmän oletussovellus.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Kiinteä kansio, jota ei ole, ohitetaan: ikkuna alkaa silloin omasta kansiostaan.
+	System default application	Järjestelmän oletussovellus
+	Find in PATH	Etsi PATH-polusta
+	{program} was not found; opening with the default application.	Ohjelmaa {program} ei löytynyt; avataan oletussovelluksella.

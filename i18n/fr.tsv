@@ -5022,3 +5022,23 @@
 	not in this build	absent de cette version
 	switched off in the settings	désactivé dans les paramètres
 	vendor-locked backends are switched off	les moteurs liés à un fabricant sont désactivés
+	System	Système
+	External Programs	Programmes externes
+	Locations	Emplacements
+	Image Editor	Éditeur d’images
+	Audio Editor	Éditeur audio
+	Animation Editor	Éditeur d’animation
+	Blender	Blender
+	Open and Save dialogs start in	Les fenêtres Ouvrir et Enregistrer démarrent dans
+	Fixed folder	Dossier fixe
+	Import dialog starts in	La fenêtre Importer démarre dans
+	Export to	Exporter vers
+	Recordings	Enregistrements
+	Temporary files	Fichiers temporaires
+	Last folder used	Dernier dossier utilisé
+	Next to the project	À côté du projet
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Modifier l’original ouvre un fichier avec le programme choisi pour son type. Vide = l’application par défaut du système.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Un dossier fixe qui n’existe pas est ignoré : la fenêtre démarre alors dans son propre dossier.
+	System default application	Application par défaut du système
+	Find in PATH	Rechercher dans le PATH
+	{program} was not found; opening with the default application.	{program} est introuvable ; ouverture avec l’application par défaut.

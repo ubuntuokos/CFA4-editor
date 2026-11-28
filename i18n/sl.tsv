@@ -5020,3 +5020,23 @@ export.summary	Low	nizka
 	not in this build	ni del te izgradnje
 	switched off in the settings	izklopljeno v nastavitvah
 	vendor-locked backends are switched off	na proizvajalca vezana zaledja so izklopljena
+	System	Sistem
+	External Programs	Zunanji programi
+	Locations	Lokacije
+	Image Editor	Urejevalnik slik
+	Audio Editor	Urejevalnik zvoka
+	Animation Editor	Urejevalnik animacij
+	Blender	Blender
+	Open and Save dialogs start in	Okni Odpri in Shrani se začneta v
+	Fixed folder	Stalna mapa
+	Import dialog starts in	Okno Uvozi se začne v
+	Export to	Izvozi v
+	Recordings	Posnetki
+	Temporary files	Začasne datoteke
+	Last folder used	Nazadnje uporabljena mapa
+	Next to the project	Poleg projekta
+	Edit Original opens a file with the program chosen for its type. Empty = the system's default application.	Uredi izvirnik odpre datoteko s programom, izbranim za njeno vrsto. Prazno = privzeta aplikacija sistema.
+	A fixed folder that does not exist is ignored: the dialog starts in its own folder instead.	Stalna mapa, ki ne obstaja, se prezre: okno se tedaj začne v lastni mapi.
+	System default application	Privzeta aplikacija sistema
+	Find in PATH	Najdi v PATH
+	{program} was not found; opening with the default application.	{program} ni bil najden; odpiranje s privzeto aplikacijo.
