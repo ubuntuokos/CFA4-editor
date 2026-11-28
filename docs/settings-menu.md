@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-28 · **Change:** minor (General ▸ Locations and the new System group with External Programs, [plans/CFA4-SETTINGS-PAGES-001.md](plans/CFA4-SETTINGS-PAGES-001.md) P1 and P5)
+> **Last updated:** 2026-11-28 · **Change:** minor (General ▸ Locations, Editing ▸ Project Defaults and the new System group with External Programs, [plans/CFA4-SETTINGS-PAGES-001.md](plans/CFA4-SETTINGS-PAGES-001.md) P1, P2 and P5)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -57,7 +57,7 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 |---|---|
 | General | General, Auto Save, **Locations**, Plugins |
 | Appearance | Appearance, Labels |
-| Editing | Color, Graphics, Timeline, Trim |
+| Editing | Color, Graphics, **Project Defaults**, Timeline, Trim |
 | Media & Playback | Audio, Media, **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
 | Hardware & Devices | **Accelerators (GPU / NPU)** (read-only, Qt only), Audio Hardware, Memory |
 | Local AI | Media Analysis & Transcription |
@@ -105,6 +105,14 @@ one argument, without a shell (`python/cfa4_qt/external_programs.py`), and falls
 default application when the program is not found. The field type is `program` (Browse…, Find in
 PATH and the resolved path or "not found"). Blender is left out until `.blend` files are
 importable: Edit Original opens importable media only, so it would have no effect.
+
+## Project Defaults (CFA4-SETTINGS-PAGES-001 P2)
+
+`projectDefaults.*`: frame size, frame rate (the timebase list; a `df` rate is drop-frame), sample
+rate, audio master and the number of video and audio tracks. `file.newSequence` takes what it is
+not given from them (a sequence made from a clip still matches the clip), and the Qt New Sequence
+dialog opens with them (`draft_from_defaults`). Open sequences and saved projects do not change.
+The sequence's preview codec is left out: CFA4 does not render previews in another codec yet.
 
 ## Later phases
 

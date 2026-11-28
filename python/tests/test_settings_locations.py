@@ -73,3 +73,20 @@ def test_programs_resolve_by_path_or_name_without_a_shell(tmp_path: Path, monkey
     # a name with shell syntax is just a name that is not found
     assert external_programs.resolve("editor; rm -rf ~") == ""
     assert external_programs.launch("", "/tmp/x.png") is False
+
+
+def test_new_sequence_draft_follows_the_project_defaults() -> None:
+    """Settings ▸ Project Defaults fill File ▸ New ▸ Sequence (CFA4-SETTINGS-PAGES-001 P2)."""
+    from cfa4_qt.panels.sequence_settings import Draft, draft_from_defaults
+
+    d = draft_from_defaults(
+        {"resolution": "3840x2160", "frameRate": "29.97df", "sampleRate": 96000, "mix": "5.1", "videoTracks": 1, "audioTracks": 6},
+        "Sequence 02",
+    )
+    assert (d.width, d.height, d.fps, d.drop_frame) == (3840, 2160, (30_000, 1001), True)
+    assert (d.sample_rate, d.mix, d.video_tracks, d.audio_tracks, d.name, d.new_sequence) == (96000, "5.1", 1, 6, "Sequence 02", True)
+    # damaged values keep the built-in defaults
+    bad = draft_from_defaults({"resolution": "wide", "frameRate": "12", "sampleRate": True, "mix": "9.1", "videoTracks": 0}, "")
+    base = Draft()
+    assert (bad.width, bad.fps, bad.sample_rate, bad.mix, bad.video_tracks) == (base.width, base.fps, base.sample_rate, base.mix, base.video_tracks)
+    assert draft_from_defaults(None).width == base.width

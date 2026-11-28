@@ -7,7 +7,6 @@ from __future__ import annotations
 import math
 import time
 from collections.abc import Callable
-from dataclasses import replace
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -87,9 +86,9 @@ from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
 from .panels.remix import RemixPropertiesDialog
 from .panels.scopes import ScopesPanel
-from .panels.sequence_settings import Draft as SeqDraft
 from .panels.sequence_settings import SequenceSettingsDialog, count_sequences
 from .panels.sequence_settings import draft_from as seq_draft_from
+from .panels.sequence_settings import draft_from_defaults as seq_draft_from_defaults
 from .panels.settings import MENU as SETTINGS_MENU
 from .panels.settings import PreferencesDialog
 from .panels.shortcuts import ShortcutsDialog
@@ -1706,11 +1705,12 @@ class MainWindow(QMainWindow):
 
             self.engine.execute(cid, params, on_reply=lambda _r, _b: (self.schedule_refresh(), then(True)), on_error=failed)
 
-        def show(general: Any) -> None:
+        def show(general: Any, defaults: Any = None) -> None:
             samples = not (isinstance(general, dict) and general.get("audioDisplay") == "Milliseconds")
             if new:
                 n = count_sequences((self.project or {}).get("root")) + 1
-                draft = replace(SeqDraft(), new_sequence=True, name=f"Sequence {n:02}")
+                # Settings ▸ Project Defaults
+                draft = seq_draft_from_defaults(defaults, f"Sequence {n:02}")
                 cur_name = ""
             else:
                 seq = self.sequence or {}
@@ -1721,7 +1721,18 @@ class MainWindow(QMainWindow):
             self.last_dialog = dialog
             dialog.open()
 
-        self.engine.execute("file.projectSettings.general", {}, on_reply=lambda r, _b: show(r), on_error=lambda _m: show(None))
+        def general(defaults: Any = None) -> None:
+            self.engine.execute("file.projectSettings.general", {}, on_reply=lambda r, _b: show(r, defaults), on_error=lambda _m: show(None, defaults))
+
+        if new:
+            self.engine.execute(
+                "prefs.get",
+                {"key": "projectDefaults"},
+                on_reply=lambda r, _b: general(r.get("value", r) if isinstance(r, dict) else None),
+                on_error=lambda _m: general(),
+            )
+        else:
+            general()
 
     def open_remix_properties(self) -> None:
         """Remix Properties… of the selected remixed clip (egui's: the menu entry opens the

@@ -5035,3 +5035,13 @@
 	System default application	系统默认应用
 	Find in PATH	在 PATH 中查找
 	{program} was not found; opening with the default application.	未找到 {program}；使用默认应用打开。
+	Project Defaults	项目默认值
+	Audio Master	音频主输出
+	New sequences start with these settings unless they are made from a clip, which they match.	新序列以这些设置开始；若从剪辑创建，则与该剪辑一致。
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	竖屏 (1080 × 1920)
+	Square (1080 × 1080)	方形 (1080 × 1080)

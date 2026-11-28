@@ -184,6 +184,46 @@ def changes(d: Draft, cur: Draft, cur_name: str) -> dict[str, Any]:
     return p
 
 
+# Settings ▸ Project Defaults ▸ Frame Rate values (the engine's timebase list) as exact rates
+DEFAULT_RATES: dict[str, tuple[int, int]] = {
+    "23.976": (24_000, 1001),
+    "24": (24, 1),
+    "25": (25, 1),
+    "29.97": (30_000, 1001),
+    "29.97df": (30_000, 1001),
+    "30": (30, 1),
+    "50": (50, 1),
+    "59.94": (60_000, 1001),
+    "59.94df": (60_000, 1001),
+    "60": (60, 1),
+}
+MIXES = ("Stereo", "Mono", "5.1", "7.1", "7.1.2", "Adaptive")
+
+
+def draft_from_defaults(defaults: Any, name: str = "") -> Draft:
+    """A New Sequence draft from Settings ▸ Project Defaults (``prefs.get projectDefaults``);
+    damaged or missing values keep the built-in defaults."""
+    d = replace(Draft(), new_sequence=True, name=name)
+    v = defaults if isinstance(defaults, dict) else {}
+    size = str(v.get("resolution") or "")
+    w, _, h = size.partition("x")
+    if w.isdigit() and h.isdigit() and int(w) > 0 and int(h) > 0:
+        d = replace(d, width=int(w), height=int(h))
+    rate = str(v.get("frameRate") or "")
+    if rate in DEFAULT_RATES:
+        d = replace(d, fps=DEFAULT_RATES[rate], drop_frame=rate.endswith("df"))
+    sr = v.get("sampleRate")
+    if isinstance(sr, int) and not isinstance(sr, bool) and sr in (44_100, 48_000, 96_000):
+        d = replace(d, sample_rate=sr)
+    if v.get("mix") in MIXES:
+        d = replace(d, mix=str(v["mix"]))
+    for key, field in (("videoTracks", "video_tracks"), ("audioTracks", "audio_tracks")):
+        n = v.get(key)
+        if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= MAX_TRACKS:
+            d = replace(d, **{field: n})
+    return d
+
+
 def new_sequence_params(d: Draft) -> tuple[dict[str, Any], dict[str, Any]]:
     """``file.newSequence``'s parameters, and the ``sequence.settings`` that follow on the new
     sequence for what it has no parameter for (drop-frame, Maximum Render Quality)."""

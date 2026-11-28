@@ -5039,3 +5039,13 @@ export.summary	Low	madal
 	System default application	Süsteemi vaikerakendus
 	Find in PATH	Otsi PATH-ist
 	{program} was not found; opening with the default application.	Programmi {program} ei leitud; avatakse vaikerakendusega.
+	Project Defaults	Projekti vaikesätted
+	Audio Master	Peamine heliväljund
+	New sequences start with these settings unless they are made from a clip, which they match.	Uued jadad algavad nende sätetega, kui neid ei looda klipist: siis järgivad nad klippi.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Püstine (1080 × 1920)
+	Square (1080 × 1080)	Ruut (1080 × 1080)

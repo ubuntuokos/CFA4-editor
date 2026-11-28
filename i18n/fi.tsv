@@ -5039,3 +5039,13 @@ export.summary	Low	matala
 	System default application	Järjestelmän oletussovellus
 	Find in PATH	Etsi PATH-polusta
 	{program} was not found; opening with the default application.	Ohjelmaa {program} ei löytynyt; avataan oletussovelluksella.
+	Project Defaults	Projektin oletukset
+	Audio Master	Ääniväylän pääkanava
+	New sequences start with these settings unless they are made from a clip, which they match.	Uudet sekvenssit alkavat näillä asetuksilla, ellei niitä luoda leikkeestä: silloin ne mukautuvat leikkeeseen.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Pysty (1080 × 1920)
+	Square (1080 × 1080)	Neliö (1080 × 1080)

@@ -5042,3 +5042,13 @@
 	System default application	Application par défaut du système
 	Find in PATH	Rechercher dans le PATH
 	{program} was not found; opening with the default application.	{program} est introuvable ; ouverture avec l’application par défaut.
+	Project Defaults	Paramètres par défaut du projet
+	Audio Master	Master audio
+	New sequences start with these settings unless they are made from a clip, which they match.	Les nouvelles séquences démarrent avec ces réglages, sauf si elles sont créées à partir d’un clip : elles s’y adaptent alors.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Vertical (1080 × 1920)
+	Square (1080 × 1080)	Carré (1080 × 1080)

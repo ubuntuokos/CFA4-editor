@@ -5039,3 +5039,13 @@ export.summary	Low	төмен
 	System default application	Жүйенің әдепкі қолданбасы
 	Find in PATH	PATH ішінен табу
 	{program} was not found; opening with the default application.	{program} табылмады; әдепкі қолданбамен ашылуда.
+	Project Defaults	Жобаның әдепкі параметрлері
+	Audio Master	Негізгі дыбыс шығысы
+	New sequences start with these settings unless they are made from a clip, which they match.	Жаңа тізбектер осы параметрлермен басталады, егер клиптен жасалмаса: онда клипке сәйкестенеді.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Тік (1080 × 1920)
+	Square (1080 × 1080)	Шаршы (1080 × 1080)

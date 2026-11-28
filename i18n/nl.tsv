@@ -5037,3 +5037,13 @@ export.summary	Low	laag
 	System default application	Standaardtoepassing van het systeem
 	Find in PATH	Zoeken in PATH
 	{program} was not found; opening with the default application.	{program} niet gevonden; openen met de standaardtoepassing.
+	Project Defaults	Projectstandaarden
+	Audio Master	Audiomaster
+	New sequences start with these settings unless they are made from a clip, which they match.	Nieuwe sequenties beginnen met deze instellingen, tenzij ze van een clip worden gemaakt: dan volgen ze de clip.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Staand (1080 × 1920)
+	Square (1080 × 1080)	Vierkant (1080 × 1080)

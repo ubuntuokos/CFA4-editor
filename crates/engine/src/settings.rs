@@ -738,6 +738,49 @@ pub fn external_program_for(prefs: &ExternalProgramPrefs, path: &str) -> Option<
     (!p.is_empty()).then(|| p.to_string())
 }
 
+/// Settings ▸ Project Defaults (CFA4-SETTINGS-PAGES-001 P2): what File ▸ New ▸ Sequence starts
+/// from when it is given no frame size, rate, audio or track counts (and no clip to match).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProjectDefaultPrefs {
+    /// `<width>x<height>`, one of [`PROJECT_RESOLUTIONS`].
+    pub resolution: String,
+    /// One of the timebase values (`23.976`, `29.97df`, …).
+    pub frame_rate: String,
+    pub sample_rate: u32,
+    /// Master mix: `Stereo`, `Mono`, `5.1`, `7.1`, `7.1.2` or `Adaptive`.
+    pub mix: String,
+    pub video_tracks: u32,
+    pub audio_tracks: u32,
+}
+
+impl Default for ProjectDefaultPrefs {
+    fn default() -> Self {
+        Self { resolution: "1920x1080".into(), frame_rate: "23.976".into(), sample_rate: 48_000, mix: "Stereo".into(), video_tracks: 3, audio_tracks: 3 }
+    }
+}
+
+impl ProjectDefaultPrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.video_tracks = self.video_tracks.clamp(1, 256);
+        self.audio_tracks = self.audio_tracks.clamp(1, 256);
+    }
+
+    /// The frame size, or 1920 × 1080 for a value that is not `<w>x<h>`.
+    pub fn size(&self) -> (u32, u32) {
+        self.resolution
+            .split_once('x')
+            .and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)))
+            .filter(|&(w, h): &(u32, u32)| w > 0 && h > 0)
+            .unwrap_or((1920, 1080))
+    }
+
+    /// The frame rate and whether its timecode is drop-frame.
+    pub fn rate(&self) -> (FrameRate, bool) {
+        (timebase_rate(&self.frame_rate), self.frame_rate.ends_with("df"))
+    }
+}
+
 /// Settings ▸ Media Cache.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -1035,6 +1078,17 @@ const TIMEBASE: &[(&str, &str)] = &[
 ];
 const RECENT_FIXED: &[(&str, &str)] = &[("recent", "Last folder used"), ("fixed", "Fixed folder")];
 const EXPORT_LOCATION: &[(&str, &str)] = &[("nextToProject", "Next to the project"), ("recent", "Last folder used"), ("fixed", "Fixed folder")];
+pub const PROJECT_RESOLUTIONS: &[(&str, &str)] = &[
+    ("1280x720", "HD 720 (1280 × 720)"),
+    ("1920x1080", "Full HD (1920 × 1080)"),
+    ("2560x1440", "QHD (2560 × 1440)"),
+    ("3840x2160", "UHD 4K (3840 × 2160)"),
+    ("4096x2160", "DCI 4K (4096 × 2160)"),
+    ("1080x1920", "Vertical (1080 × 1920)"),
+    ("1080x1080", "Square (1080 × 1080)"),
+];
+const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100 Hz"), ("48000", "48000 Hz"), ("96000", "96000 Hz")];
+const PROJECT_MIX: &[(&str, &str)] = &[("Stereo", "Stereo"), ("Mono", "Mono"), ("5.1", "5.1"), ("7.1", "7.1"), ("7.1.2", "7.1.2"), ("Adaptive", "Adaptive")];
 const TIMECODE: &[(&str, &str)] = &[("useMediaSource", "Use Media Source"), ("generate", "Generate Timecode")];
 const FRAME_COUNT: &[(&str, &str)] = &[("startAt0", "Start at 0"), ("startAt1", "Start at 1"), ("timecodeConversion", "Timecode Conversion")];
 const SCALING: &[(&str, &str)] = &[("none", "None"), ("scaleToFrameSize", "Scale to frame size"), ("setToFrameSize", "Set to frame size")];
@@ -1528,6 +1582,20 @@ static CATEGORIES: &[Category] = &[
         rows: &[
             Row::Group("Plugins", &[b("plugins.developerMode", "Enable developer mode", false)]),
             Row::Note("No plugins are installed. Changes will take effect the next time you start CFA4."),
+        ],
+    },
+    Category {
+        id: "projectDefaults",
+        group: "editing",
+        title: "Project Defaults",
+        rows: &[
+            Row::Note("New sequences start with these settings unless they are made from a clip, which they match."),
+            f("projectDefaults.resolution", "Frame Size", Kind::Choice(PROJECT_RESOLUTIONS), true),
+            f("projectDefaults.frameRate", "Frame Rate", Kind::Choice(TIMEBASE), true),
+            f("projectDefaults.sampleRate", "Sample Rate", Kind::Choice(PROJECT_RATES), true),
+            f("projectDefaults.mix", "Audio Master", Kind::Choice(PROJECT_MIX), true),
+            f("projectDefaults.videoTracks", "Video Tracks", int(1.0, 256.0, ""), true),
+            f("projectDefaults.audioTracks", "Audio Tracks", int(1.0, 256.0, ""), true),
         ],
     },
     Category {

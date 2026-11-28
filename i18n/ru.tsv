@@ -5020,3 +5020,13 @@
 	System default application	Приложение системы по умолчанию
 	Find in PATH	Найти в PATH
 	{program} was not found; opening with the default application.	{program} не найден; открытие приложением по умолчанию.
+	Project Defaults	Параметры проекта по умолчанию
+	Audio Master	Основной аудиовыход
+	New sequences start with these settings unless they are made from a clip, which they match.	Новые секвенции начинаются с этих параметров, если только они не созданы из клипа: тогда они следуют клипу.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Вертикальный (1080 × 1920)
+	Square (1080 × 1080)	Квадрат (1080 × 1080)

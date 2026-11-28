@@ -5040,3 +5040,13 @@ export.summary	Low	žema
 	System default application	Numatytoji sistemos programa
 	Find in PATH	Rasti PATH
 	{program} was not found; opening with the default application.	{program} nerasta; atveriama numatytąja programa.
+	Project Defaults	Numatytieji projekto nustatymai
+	Audio Master	Pagrindinė garso išvestis
+	New sequences start with these settings unless they are made from a clip, which they match.	Naujos sekos pradedamos su šiais nustatymais, nebent kuriamos iš klipo: tada jos atitinka klipą.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Vertikalus (1080 × 1920)
+	Square (1080 × 1080)	Kvadratas (1080 × 1080)

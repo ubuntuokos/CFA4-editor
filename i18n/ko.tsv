@@ -5031,3 +5031,13 @@
 	System default application	시스템 기본 앱
 	Find in PATH	PATH에서 찾기
 	{program} was not found; opening with the default application.	{program}을(를) 찾을 수 없어 기본 앱으로 엽니다.
+	Project Defaults	프로젝트 기본값
+	Audio Master	오디오 마스터
+	New sequences start with these settings unless they are made from a clip, which they match.	새 시퀀스는 이 설정으로 시작합니다. 클립에서 만든 경우에는 클립에 맞춥니다.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	세로 (1080 × 1920)
+	Square (1080 × 1080)	정사각형 (1080 × 1080)

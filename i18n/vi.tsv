@@ -5037,3 +5037,13 @@ export.summary	Low	thấp
 	System default application	Ứng dụng mặc định của hệ thống
 	Find in PATH	Tìm trong PATH
 	{program} was not found; opening with the default application.	Không tìm thấy {program}; mở bằng ứng dụng mặc định.
+	Project Defaults	Mặc định dự án
+	Audio Master	Đầu ra âm thanh chính
+	New sequences start with these settings unless they are made from a clip, which they match.	Chuỗi mới bắt đầu với các thiết lập này, trừ khi được tạo từ một clip: khi đó sẽ khớp theo clip.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Dọc (1080 × 1920)
+	Square (1080 × 1080)	Vuông (1080 × 1080)

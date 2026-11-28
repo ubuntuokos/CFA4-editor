@@ -1384,7 +1384,13 @@ fn build() -> Vec<CommandSpec> {
                 if let Some(one) = item_p(p, "fromItem") {
                     from_ids.insert(0, one);
                 }
+                // Settings ▸ Project Defaults, unless the sequence matches a clip
+                let defaults = s.prefs.project_defaults.clone();
                 let mut st = SequenceSettings::default();
+                (st.width, st.height) = defaults.size();
+                (st.frame_rate, st.drop_frame) = defaults.rate();
+                st.sample_rate = defaults.sample_rate;
+                st.audio_master = crate::mixer::channels_from(&defaults.mix).unwrap_or(st.audio_master);
                 if let Some(from) = from_ids.first().and_then(|i| s.project.item(*i)).and_then(|i| i.as_media()) {
                     st = default_seq_settings_for(from);
                 }
@@ -1396,6 +1402,7 @@ fn build() -> Vec<CommandSpec> {
                 }
                 if let Some(fps) = fps_p(p, "file.newSequence")? {
                     st.frame_rate = fps;
+                    st.drop_frame = false; // a default's drop-frame does not carry to another rate
                 }
                 if let Some(sr) = checked_u32_p(p, "sampleRate", "file.newSequence")? {
                     st.sample_rate = sr;
@@ -1413,8 +1420,8 @@ fn build() -> Vec<CommandSpec> {
                 };
                 st.preset = format!("{}x{} {}", st.width, st.height, st.frame_rate.label());
                 st.validate().map_err(|e| bad("file.newSequence", e))?;
-                let nv = checked_u32_p(p, "video", "file.newSequence")?.unwrap_or(3);
-                let na = checked_u32_p(p, "audio", "file.newSequence")?.unwrap_or(3);
+                let nv = checked_u32_p(p, "video", "file.newSequence")?.unwrap_or(defaults.video_tracks);
+                let na = checked_u32_p(p, "audio", "file.newSequence")?.unwrap_or(defaults.audio_tracks);
                 if nv > 256 || na > 256 {
                     return Err(bad("file.newSequence", "at most 256 video and 256 audio tracks are supported"));
                 }

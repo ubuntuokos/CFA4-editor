@@ -5037,3 +5037,13 @@ export.summary	Low	nízká
 	System default application	Výchozí aplikace systému
 	Find in PATH	Najít v PATH
 	{program} was not found; opening with the default application.	{program} nebyl nalezen; otevírá se výchozí aplikací.
+	Project Defaults	Výchozí nastavení projektu
+	Audio Master	Hlavní zvukový výstup
+	New sequences start with these settings unless they are made from a clip, which they match.	Nové sekvence začínají s tímto nastavením, pokud nejsou vytvořeny z klipu; pak se mu přizpůsobí.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Na výšku (1080 × 1920)
+	Square (1080 × 1080)	Čtverec (1080 × 1080)

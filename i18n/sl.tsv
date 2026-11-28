@@ -5040,3 +5040,13 @@ export.summary	Low	nizka
 	System default application	Privzeta aplikacija sistema
 	Find in PATH	Najdi v PATH
 	{program} was not found; opening with the default application.	{program} ni bil najden; odpiranje s privzeto aplikacijo.
+	Project Defaults	Privzete nastavitve projekta
+	Audio Master	Glavni zvočni izhod
+	New sequences start with these settings unless they are made from a clip, which they match.	Nova zaporedja se začnejo s temi nastavitvami, razen če so ustvarjena iz posnetka: tedaj mu sledijo.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Pokončno (1080 × 1920)
+	Square (1080 × 1080)	Kvadrat (1080 × 1080)

@@ -104,6 +104,7 @@ fn categories_follow_premiere_order() {
             "memory",
             "playback",
             "plugins",
+            "projectDefaults",
             "timecodeSync",
             "timeline",
             "trim"
@@ -1051,4 +1052,37 @@ fn locations_drive_export_recording_and_temporary_folders() {
     assert_eq!(s.temp_dir(), crate::temp_dir());
     set(&mut s, "locations.temp", json!(exports.to_string_lossy()));
     assert_eq!(s.temp_dir(), exports);
+}
+
+// CFA4-SETTINGS-PAGES-001 P2 (Project Defaults)
+
+#[test]
+fn new_sequences_start_from_the_project_defaults() {
+    let mut s = Session::default();
+    s.execute("file.newProject", json!({"name": "Defaults"})).unwrap();
+    // the built-in defaults are today's: 1920 × 1080, 23.976, 48 kHz, stereo, 3 + 3 tracks
+    let id = s.execute("file.newSequence", json!({})).unwrap()["sequence"].as_u64().map(ItemId).unwrap();
+    let seq = s.project.sequence(id).unwrap();
+    assert_eq!((seq.settings.width, seq.settings.height, seq.settings.frame_rate), (1920, 1080, FrameRate::FPS_23_976));
+    assert_eq!((seq.video_tracks.len(), seq.audio_tracks.len()), (3, 3));
+    set(&mut s, "projectDefaults.resolution", json!("3840x2160"));
+    set(&mut s, "projectDefaults.frameRate", json!("29.97df"));
+    set(&mut s, "projectDefaults.sampleRate", json!("96000"));
+    set(&mut s, "projectDefaults.mix", json!("5.1"));
+    set(&mut s, "projectDefaults.videoTracks", json!(1));
+    set(&mut s, "projectDefaults.audioTracks", json!(6));
+    s.execute("file.newSequence", json!({"name": "UHD"})).unwrap();
+    let seq = s.project.sequence(s.state.active_sequence.unwrap()).unwrap();
+    let st = &seq.settings;
+    assert_eq!((st.width, st.height, st.frame_rate, st.drop_frame, st.sample_rate), (3840, 2160, FrameRate::FPS_29_97, true, 96_000));
+    assert_eq!(st.audio_master, cfa4_project::AudioChannels::Surround51);
+    assert_eq!((seq.video_tracks.len(), seq.audio_tracks.len()), (1, 6));
+    // parameters still win, and a given rate drops the default's drop-frame
+    s.execute("file.newSequence", json!({"name": "25", "fps": 25, "video": 2})).unwrap();
+    let seq = s.project.sequence(s.state.active_sequence.unwrap()).unwrap();
+    assert_eq!((seq.settings.frame_rate, seq.settings.drop_frame, seq.video_tracks.len()), (FrameRate::FPS_25, false, 2));
+    // ranges and choices are checked
+    assert!(s.execute("prefs.set", json!({"key": "projectDefaults.resolution", "value": "640x480"})).is_err());
+    set(&mut s, "projectDefaults.videoTracks", json!(9000));
+    assert_eq!(s.prefs.project_defaults.video_tracks, 256);
 }

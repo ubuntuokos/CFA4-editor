@@ -5039,3 +5039,13 @@ export.summary	Low	తక్కువ
 	System default application	సిస్టమ్ డిఫాల్ట్ అప్లికేషన్
 	Find in PATH	PATH లో కనుగొను
 	{program} was not found; opening with the default application.	{program} కనబడలేదు; డిఫాల్ట్ అప్లికేషన్‌తో తెరుస్తోంది.
+	Project Defaults	ప్రాజెక్ట్ డిఫాల్ట్‌లు
+	Audio Master	ఆడియో మాస్టర్
+	New sequences start with these settings unless they are made from a clip, which they match.	కొత్త సీక్వెన్స్‌లు ఈ సెట్టింగ్‌లతో మొదలవుతాయి, క్లిప్ నుండి చేసినప్పుడు తప్ప: అప్పుడు ఆ క్లిప్‌కు సరిపోతాయి.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	నిలువు (1080 × 1920)
+	Square (1080 × 1080)	చతురస్రం (1080 × 1080)

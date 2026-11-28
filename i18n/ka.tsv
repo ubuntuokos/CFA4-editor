@@ -5040,3 +5040,13 @@ export.summary	Low	დაბალი
 	System default application	სისტემის ნაგულისხმევი აპლიკაცია
 	Find in PATH	PATH-ში მოძებნა
 	{program} was not found; opening with the default application.	{program} ვერ მოიძებნა; იხსნება ნაგულისხმევი აპლიკაციით.
+	Project Defaults	პროექტის ნაგულისხმევი პარამეტრები
+	Audio Master	მთავარი აუდიო გამოსავალი
+	New sequences start with these settings unless they are made from a clip, which they match.	ახალი თანმიმდევრობები ამ პარამეტრებით იწყება, თუ კლიპიდან არ იქმნება: მაშინ კლიპს მიჰყვება.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	ვერტიკალური (1080 × 1920)
+	Square (1080 × 1080)	კვადრატი (1080 × 1080)

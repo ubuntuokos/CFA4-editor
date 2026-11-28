@@ -5046,3 +5046,13 @@
 	System default application	システムの既定のアプリ
 	Find in PATH	PATH から検索
 	{program} was not found; opening with the default application.	{program} が見つかりません。既定のアプリで開きます。
+	Project Defaults	プロジェクトの既定
+	Audio Master	オーディオマスター
+	New sequences start with these settings unless they are made from a clip, which they match.	新規シーケンスはこの設定で始まります。クリップから作成した場合はクリップに合わせます。
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	縦 (1080 × 1920)
+	Square (1080 × 1080)	正方形 (1080 × 1080)

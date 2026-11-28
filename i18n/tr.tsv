@@ -5038,3 +5038,13 @@ export.summary	Low	düşük
 	System default application	Sistemin varsayılan uygulaması
 	Find in PATH	PATH içinde bul
 	{program} was not found; opening with the default application.	{program} bulunamadı; varsayılan uygulamayla açılıyor.
+	Project Defaults	Proje varsayılanları
+	Audio Master	Ana ses çıkışı
+	New sequences start with these settings unless they are made from a clip, which they match.	Yeni sekanslar bu ayarlarla başlar; bir klipten oluşturulurlarsa klibe uyarlar.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Dikey (1080 × 1920)
+	Square (1080 × 1080)	Kare (1080 × 1080)

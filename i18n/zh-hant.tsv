@@ -5036,3 +5036,13 @@ export.summary	Low	低
 	System default application	系統預設應用程式
 	Find in PATH	在 PATH 中尋找
 	{program} was not found; opening with the default application.	找不到 {program}；改以預設應用程式開啟。
+	Project Defaults	專案預設值
+	Audio Master	音訊主輸出
+	New sequences start with these settings unless they are made from a clip, which they match.	新序列以這些設定開始；若從片段建立，則與該片段一致。
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	直式 (1080 × 1920)
+	Square (1080 × 1080)	方形 (1080 × 1080)

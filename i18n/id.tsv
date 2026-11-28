@@ -5045,3 +5045,13 @@
 	System default application	Aplikasi bawaan sistem
 	Find in PATH	Cari di PATH
 	{program} was not found; opening with the default application.	{program} tidak ditemukan; membuka dengan aplikasi bawaan.
+	Project Defaults	Bawaan proyek
+	Audio Master	Master audio
+	New sequences start with these settings unless they are made from a clip, which they match.	Sekuens baru dimulai dengan pengaturan ini, kecuali dibuat dari klip: maka mengikuti klip tersebut.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Vertikal (1080 × 1920)
+	Square (1080 × 1080)	Persegi (1080 × 1080)

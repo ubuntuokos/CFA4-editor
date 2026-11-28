@@ -5039,3 +5039,13 @@ export.summary	Low	lav
 	System default application	Systemets standardprogram
 	Find in PATH	Find i PATH
 	{program} was not found; opening with the default application.	{program} blev ikke fundet; åbner med standardprogrammet.
+	Project Defaults	Projektstandarder
+	Audio Master	Lydmaster
+	New sequences start with these settings unless they are made from a clip, which they match.	Nye sekvenser starter med disse indstillinger, medmindre de oprettes ud fra et klip: så følger de klippet.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Lodret (1080 × 1920)
+	Square (1080 × 1080)	Kvadrat (1080 × 1080)

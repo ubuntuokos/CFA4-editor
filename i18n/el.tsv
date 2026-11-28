@@ -5039,3 +5039,13 @@ export.summary	Low	χαμηλή
 	System default application	Προεπιλεγμένη εφαρμογή συστήματος
 	Find in PATH	Εύρεση στο PATH
 	{program} was not found; opening with the default application.	Το {program} δεν βρέθηκε· άνοιγμα με την προεπιλεγμένη εφαρμογή.
+	Project Defaults	Προεπιλογές έργου
+	Audio Master	Κύρια έξοδος ήχου
+	New sequences start with these settings unless they are made from a clip, which they match.	Οι νέες ακολουθίες ξεκινούν με αυτές τις ρυθμίσεις, εκτός αν δημιουργούνται από κλιπ: τότε ακολουθούν το κλιπ.
+	HD 720 (1280 × 720)	HD 720 (1280 × 720)
+	Full HD (1920 × 1080)	Full HD (1920 × 1080)
+	QHD (2560 × 1440)	QHD (2560 × 1440)
+	UHD 4K (3840 × 2160)	UHD 4K (3840 × 2160)
+	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
+	Vertical (1080 × 1920)	Κάθετο (1080 × 1920)
+	Square (1080 × 1080)	Τετράγωνο (1080 × 1080)
