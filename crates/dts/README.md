@@ -66,8 +66,14 @@ DTS has no other open implementation to build on. No FFmpeg library is linked or
 - DTS-HD Master Audio (XLL), lossless up to 7.1 (and 6.1 over a DTS-ES core) at 48 / 96 /
   192 kHz, also without a core.
 - DTS-HD High Resolution: the core plus its XXCH channels. XBR-only streams play their core.
-- DTS:X: the backward-compatible bed. The encoder has folded the heights and objects into it.
-  Placing them on their own loudspeakers is #130.
+- DTS:X: `cfa4::Decoder` gives the backward-compatible bed, in which the encoder has folded the
+  heights and objects. `objects::ObjectDecoder` (#130, binaural monitor plan B-06) takes it apart:
+  it reads the frame's private metadata, subtracts every waveform from the bed channels it is in
+  (stated folds exactly, unstated ones through `FoldRenderer` and `FoldEstimator`) and gives the
+  clean bed and the waveforms with their places (fixed heights, or objects with a direction).
+  A waveform whose fold nothing can state stays in the bed and is not played again. The headphone
+  monitor plays them from their own places; the loudspeaker path is unchanged. No listening
+  sign-off exists for the alternate profiles (see `spatial.rs`).
 - A frame that does not decode gives silence of its length, so timing holds.
 
 Not decoded: DTS Express (LBR), 14-bit and little-endian DTS (DTS-CD, DTS in WAV), and raw `.dts`

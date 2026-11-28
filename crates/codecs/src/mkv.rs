@@ -70,6 +70,8 @@ struct MkvAudio {
     preroll: i64,
     /// A Dolby TrueHD track's object decoding, for the headphone monitor.
     objects: Option<crate::truehd_objects::TrueHdObjects>,
+    /// A DTS track's DTS:X object decoding (`None` from the first block that is not DTS:X).
+    dts_objects: Option<crate::dts_objects::DtsObjects>,
 }
 
 pub struct MkvSource {
@@ -775,7 +777,8 @@ impl MkvSource {
                     real: None,
                 });
                 let objects = matches!(t.codec, Codec::TrueHd).then(crate::truehd_objects::TrueHdObjects::new);
-                Some(MkvAudio { track: i, state, starts, preroll, objects })
+                let dts_objects = matches!(t.codec, Codec::Dts).then(crate::dts_objects::DtsObjects::new);
+                Some(MkvAudio { track: i, state, starts, preroll, objects, dts_objects })
             })
             .collect();
         // WebM transparency: VP8 / VP9 alpha in each block's BlockAdditional (ID 1)
@@ -1036,9 +1039,13 @@ impl MediaSource for MkvSource {
 
     fn object_audio(&self, start: i64, frames: usize) -> Option<Result<cfa4_media::ObjectAudio, MediaError>> {
         let a = self.audios.first()?;
-        let objects = a.objects.as_ref()?;
         let rate = self.info.audio_streams.first()?.sample_rate;
-        objects.read(&a.starts, rate, a.preroll, start, frames, |i| self.read(a.track, i).map_err(|e| MediaError::Decode(e.to_string())))
+        let read = |i| self.read(a.track, i).map_err(|e| MediaError::Decode(e.to_string()));
+        if let Some(dts) = &a.dts_objects {
+            return dts.read(&a.starts, rate, crate::audio::DTS_PRE_ROLL_PACKETS, start, frames, read);
+        }
+        let objects = a.objects.as_ref()?;
+        objects.read(&a.starts, rate, a.preroll, start, frames, read)
     }
 
     fn audio_stream(&self, stream: usize, start: i64, frames: usize, sample_rate: u32) -> Result<AudioBuffer, MediaError> {

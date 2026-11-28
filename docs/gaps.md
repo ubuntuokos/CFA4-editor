@@ -208,7 +208,7 @@ distributions are not targets.
   working primaries with Bradford white adaptation (CFA4-PROCODEC-002 WP3).
   IAB immersive audio (SMPTE ST 2098-2) in DCP / IMF MXF (#82): PCM and DLC lossless assets,
   Beds, remaps and Objects, rendered to 7.1 for playback.
-- **Missing:** DTS:X heights / objects on their own speakers (#130), DTS Express, 14-bit DTS,
+- **Missing:** DTS:X heights / objects on their own loudspeakers (on headphones they play from their own places, #130), DTS Express, 14-bit DTS,
   DTS-ES XCh and raw `.dts` import (#132), E-AC-3 JOC Atmos (#126), Atmos on real streams / in the app / binaural (#124, #123,
   #125), free-format MPEG audio, E-AC-3 adaptive hybrid
   transform, enhanced coupling, AVI (#598; listed as an extension but no
