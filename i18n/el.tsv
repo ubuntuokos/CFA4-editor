@@ -5188,3 +5188,10 @@ export.summary	Low	χαμηλή
 	{time} Detected {count} tablet device(s).	{time} Εντοπίστηκαν {count} συσκευή(ές) ταμπλέτας.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Εντοπίστηκαν {devices} συσκευή(ές) ελέγχου και {ports} θύρα(ες) χρονοκώδικα MIDI.
 	{w} × {h} at {x}, {y}	{w} × {h} στο {x}, {y}
+	Camera card inserted: {name} ({kind})	Τοποθετήθηκε κάρτα κάμερας: {name} ({kind})
+	Open {path} in the Media Browser	Άνοιγμα του {path} στο Πρόγραμμα περιήγησης πολυμέσων
+	When a camera card is inserted	Όταν τοποθετείται κάρτα κάμερας
+	Do nothing	Καμία ενέργεια
+	Show a message	Εμφάνιση μηνύματος
+	Open it in the Media Browser	Άνοιγμα στο Πρόγραμμα περιήγησης πολυμέσων
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	Το CFA4 δεν εισάγει ποτέ μόνο του: η Εμφάνιση μηνύματος προτείνει το άνοιγμα της κάρτας στο Πρόγραμμα περιήγησης πολυμέσων.

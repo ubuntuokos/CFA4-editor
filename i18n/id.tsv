@@ -5194,3 +5194,10 @@
 	{time} Detected {count} tablet device(s).	{time} Terdeteksi {count} perangkat tablet.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Terdeteksi {devices} perangkat kontrol dan {ports} port timecode MIDI.
 	{w} × {h} at {x}, {y}	{w} × {h} di {x}, {y}
+	Camera card inserted: {name} ({kind})	Kartu kamera dimasukkan: {name} ({kind})
+	Open {path} in the Media Browser	Buka {path} di Peramban Media
+	When a camera card is inserted	Saat kartu kamera dimasukkan
+	Do nothing	Jangan lakukan apa pun
+	Show a message	Tampilkan pesan
+	Open it in the Media Browser	Buka di Peramban Media
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 tidak pernah mengimpor sendiri: Tampilkan pesan menawarkan untuk membuka kartu di Peramban Media.

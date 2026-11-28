@@ -5188,3 +5188,10 @@ export.summary	Low	төмен
 	{time} Detected {count} tablet device(s).	{time} Табылған планшет құрылғылары: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Табылған басқару құрылғылары: {devices}, MIDI уақыт коды порттары: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h}, орны {x}, {y}
+	Camera card inserted: {name} ({kind})	Камера картасы салынды: {name} ({kind})
+	Open {path} in the Media Browser	{path} медиа шолғышында ашу
+	When a camera card is inserted	Камера картасы салынғанда
+	Do nothing	Ештеңе жасамау
+	Show a message	Хабарлама көрсету
+	Open it in the Media Browser	Медиа шолғышында ашу
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ешқашан өздігінен импорттамайды: «Хабарлама көрсету» картаны медиа шолғышында ашуды ұсынады.

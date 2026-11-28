@@ -5189,3 +5189,10 @@ export.summary	Low	დაბალი
 	{time} Detected {count} tablet device(s).	{time} აღმოჩენილი პლანშეტის მოწყობილობები: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} აღმოჩენილი მართვის მოწყობილობები: {devices}, MIDI დროის კოდის პორტები: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h}, მდებარეობა {x}, {y}
+	Camera card inserted: {name} ({kind})	კამერის ბარათი ჩაიდო: {name} ({kind})
+	Open {path} in the Media Browser	{path}-ის გახსნა მედია ბრაუზერში
+	When a camera card is inserted	კამერის ბარათის ჩადებისას
+	Do nothing	არაფრის გაკეთება
+	Show a message	შეტყობინების ჩვენება
+	Open it in the Media Browser	მედია ბრაუზერში გახსნა
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 თავისით არასოდეს აიმპორტებს: შეტყობინების ჩვენება გთავაზობთ ბარათის მედია ბრაუზერში გახსნას.

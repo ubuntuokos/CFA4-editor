@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-28 · **Change:** minor (Drawing Tablets and MIDI & Control Devices pages, CFA4-SETTINGS-HW-005)
+> **Last updated:** 2026-11-28 · **Change:** minor (cameras.onCardInserted, CFA4-SETTINGS-HW-005 R5)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -102,8 +102,18 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
   levels deep, at most 20 000). A card's Settings tab opens it in the Media Browser; CFA4 never
   imports on its own and opens no camera here (recording belongs to the Live Studio plan). The
   removable places are watched with `QFileSystemWatcher`, without polling. The Overview gets a row.
+- **When a camera card is inserted** (`cameras.onCardInserted`, the engine's `cameras` category,
+  R5): Do nothing, Show a message (default) or Open it in the Media Browser; on the page's Settings
+  tab, whatever is selected. The editor watches the removable places for the whole session
+  (`CardInserted`: `QFileSystemWatcher` on `/media/<user>` and `/run/media/<user>`, or on their
+  parent until the first card makes them, and a second look 1.5 s later because the mount point
+  appears before the volume is mounted). Each new card is acted on once; the cards present at start
+  are not new. Show a message puts the text in the status bar for 15 s with an Open button
+  (`status.cardOpen`); CFA4 never imports on its own. An unknown value in the preferences file
+  falls back to Show a message.
 - Object names: `settings.cameras.page` (with `.list`, `.tabs`, `.tab.<key>`),
-  `settings.cameras.status`, `settings.cameras.clips`, `settings.cameras.openMediaBrowser`.
+  `settings.cameras.status`, `settings.cameras.clips`, `settings.cameras.openMediaBrowser`,
+  `settings.cameras.onCardInserted`, `status.cardOpen`.
 
 ## Drawing Tablets, MIDI & Control Devices (`cfa4-qt`, CFA4-SETTINGS-HW-005 R2–R4)
 

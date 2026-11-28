@@ -8,6 +8,10 @@ the Media Browser.
 
 Object names: ``settings.cameras.page`` (with the device page's ``.list``, ``.tabs``,
 ``.tab.<key>``), ``settings.cameras.status``, ``settings.cameras.openMediaBrowser``.
+
+:class:`CardInserted` is the editor's side of ``cameras.onCardInserted`` (R5): it watches the
+removable places for the whole session and, for each new camera card, does nothing, shows a message
+with an Open button, or opens the card in the Media Browser. It never imports.
 """
 
 from __future__ import annotations
@@ -18,7 +22,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from PySide6.QtCore import QFileSystemWatcher, QObject, Qt
+from PySide6.QtCore import QFileSystemWatcher, QObject, Qt, QTimer
 from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, fmt, tr
@@ -26,6 +30,10 @@ from .device_page import DeviceEntry, DevicePage
 from .settings_devices import LOG_LINES, SettingsRows, Volume, _gb, _label, _settings_tab, _stamp, volumes
 
 CAMERAS_PAGE = "cameras"
+CARD_INSERTED_KEY = "cameras.onCardInserted"
+CARD_ACTIONS = frozenset({"nothing", "notify", "openMediaBrowser"})
+# a mount point appears before the volume is mounted: look again after this long (ms)
+MOUNT_SETTLE_MS = 1500
 CAMERAS_TITLE = N_("Cameras & Card Readers")
 # (folder on the card, what it means); the first match names the card
 CARD_FOLDERS = (
@@ -308,11 +316,8 @@ class CamerasPage:
                     browse = self.browse
                     b.clicked.connect(lambda _c=False: browse(root))
                 return _settings_tab(p, tr("Import from the card in the Media Browser; CFA4 never imports on its own."), b, rows)
-            w = QWidget(p)
-            v = QVBoxLayout(w)
-            v.addWidget(_label(w, tr("Recording from a camera will be part of the Live Studio."), dim=True))
-            v.addStretch(1)
-            return w
+            # a camera, or nothing found: the page's own setting (what a new card does) is here too
+            return _settings_tab(p, tr("Recording from a camera will be part of the Live Studio."), None, rows)
 
         def diagnostics(p: QWidget, _e: DeviceEntry | None) -> QWidget:
             w = QWidget(p)
@@ -334,3 +339,73 @@ class CamerasPage:
         page.setMinimumHeight(380)
         col.addWidget(page, 0, Qt.AlignmentFlag.AlignTop)
         return box
+
+
+class CardInserted:
+    """``cameras.onCardInserted`` in the editor. ``browse(path)`` opens the Media Browser;
+    ``show(text, path)`` shows a message, with an Open button for ``path`` when it is not None. The
+    cards present at start are not new."""
+
+    def __init__(self, owner: QObject, browse: Callable[[str], None], show: Callable[[str, str | None], None],
+                 volume_source: Callable[[], list[Volume]] = volumes, roots: Callable[[], list[str]] = removable_roots) -> None:
+        self.browse = browse
+        self.show = show
+        self.volume_source = volume_source
+        self.roots = roots
+        self.action = "notify"
+        self.known = self._roots_now()
+        self._watcher = QFileSystemWatcher(owner)
+        self._watcher.directoryChanged.connect(self._changed)
+        self._owner = owner
+        self._arm()
+
+    def set_action(self, value: Any) -> None:
+        self.action = value if value in CARD_ACTIONS else "notify"
+
+    def _roots_now(self) -> set[str]:
+        try:
+            return {c.volume.root for c in cards(self.volume_source(), self.roots())}
+        except Exception:  # noqa: BLE001 - no volume list: nothing known
+            return set()
+
+    def _arm(self) -> None:
+        """Watch each removable place, or the folder it will be made in (``/media`` before the
+        first card makes ``/media/<user>``)."""
+        want = []
+        for r in self.roots():
+            if os.path.isdir(r):
+                want.append(r)
+            elif os.path.isdir(os.path.dirname(r)):
+                want.append(os.path.dirname(r))
+        have = set(self._watcher.directories())
+        for path in want:
+            if path not in have:
+                self._watcher.addPath(path)
+
+    def _changed(self, *_a: Any) -> None:
+        self._arm()
+        self.check()
+        QTimer.singleShot(MOUNT_SETTLE_MS, self._owner, self.check)
+
+    def check(self) -> list[Card]:
+        """The cards that appeared since the last look; each one is acted on once."""
+        try:
+            found = cards(self.volume_source(), self.roots())
+        except Exception:  # noqa: BLE001 - no volume list now: try at the next change
+            return []
+        new = [c for c in found if c.volume.root not in self.known]
+        self.known = {c.volume.root for c in found}
+        for card in new:
+            self.inserted(card)
+        return new
+
+    def inserted(self, card: Card) -> None:
+        if self.action == "nothing":
+            return
+        text = fmt("Camera card inserted: {name} ({kind})", name=card.volume.name or os.path.basename(card.volume.root) or card.volume.root,
+                   kind=card.kind)
+        if self.action == "openMediaBrowser":
+            self.browse(card.volume.root)
+            self.show(text, None)
+        else:
+            self.show(text, card.volume.root)

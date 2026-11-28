@@ -5188,3 +5188,10 @@ export.summary	Low	తక్కువ
 	{time} Detected {count} tablet device(s).	{time} {count} టాబ్లెట్ పరికరం(లు) గుర్తించబడ్డాయి.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} కంట్రోల్ పరికరం(లు) మరియు {ports} MIDI టైమ్‌కోడ్ పోర్ట్(లు) గుర్తించబడ్డాయి.
 	{w} × {h} at {x}, {y}	{w} × {h}, స్థానం {x}, {y}
+	Camera card inserted: {name} ({kind})	కెమెరా కార్డ్ చొప్పించబడింది: {name} ({kind})
+	Open {path} in the Media Browser	{path}ని మీడియా బ్రౌజర్‌లో తెరువు
+	When a camera card is inserted	కెమెరా కార్డ్ చొప్పించినప్పుడు
+	Do nothing	ఏమీ చేయవద్దు
+	Show a message	సందేశం చూపు
+	Open it in the Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ఎప్పుడూ తనంతట తాను దిగుమతి చేయదు: సందేశం చూపు కార్డ్‌ను మీడియా బ్రౌజర్‌లో తెరవమని సూచిస్తుంది.

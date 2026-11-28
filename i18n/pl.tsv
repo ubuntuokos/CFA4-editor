@@ -5186,3 +5186,10 @@ export.summary	Low	niska
 	{time} Detected {count} tablet device(s).	{time} Wykryto urządzenia tabletu: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Wykryto urządzenia sterujące: {devices} i porty kodu czasowego MIDI: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} w {x}, {y}
+	Camera card inserted: {name} ({kind})	Włożono kartę aparatu: {name} ({kind})
+	Open {path} in the Media Browser	Otwórz {path} w Przeglądarce multimediów
+	When a camera card is inserted	Po włożeniu karty aparatu
+	Do nothing	Nic nie rób
+	Show a message	Pokaż komunikat
+	Open it in the Media Browser	Otwórz ją w Przeglądarce multimediów
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 nigdy nie importuje samodzielnie: Pokaż komunikat proponuje otwarcie karty w Przeglądarce multimediów.

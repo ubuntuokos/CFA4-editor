@@ -5188,3 +5188,10 @@ export.summary	Low	matala
 	{time} Detected {count} tablet device(s).	{time} Havaittu {count} piirtopöytälaitetta.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Havaittu {devices} ohjainlaitetta ja {ports} MIDI-aikakoodiporttia.
 	{w} × {h} at {x}, {y}	{w} × {h} kohdassa {x}, {y}
+	Camera card inserted: {name} ({kind})	Kameran kortti asetettu: {name} ({kind})
+	Open {path} in the Media Browser	Avaa {path} Mediaselaimessa
+	When a camera card is inserted	Kun kameran kortti asetetaan
+	Do nothing	Älä tee mitään
+	Show a message	Näytä ilmoitus
+	Open it in the Media Browser	Avaa se Mediaselaimessa
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ei koskaan tuo itsestään: Näytä ilmoitus tarjoaa kortin avaamista Mediaselaimessa.

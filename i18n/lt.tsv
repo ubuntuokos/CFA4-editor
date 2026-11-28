@@ -5189,3 +5189,10 @@ export.summary	Low	žema
 	{time} Detected {count} tablet device(s).	{time} Aptikta planšetės įrenginių: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Aptikta valdymo įrenginių: {devices}, MIDI laiko kodo prievadų: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} ties {x}, {y}
+	Camera card inserted: {name} ({kind})	Įdėta kameros kortelė: {name} ({kind})
+	Open {path} in the Media Browser	Atverti {path} medijos naršyklėje
+	When a camera card is inserted	Įdėjus kameros kortelę
+	Do nothing	Nieko nedaryti
+	Show a message	Rodyti pranešimą
+	Open it in the Media Browser	Atverti medijos naršyklėje
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 niekada neimportuoja pati: Rodyti pranešimą pasiūlo atverti kortelę medijos naršyklėje.

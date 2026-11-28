@@ -5193,3 +5193,10 @@
 	{time} Detected {count} tablet device(s).	{time} Detectado(s) {count} dispositivo(s) de tableta.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Detectados {devices} dispositivo(s) de control y {ports} puerto(s) de timecode MIDI.
 	{w} × {h} at {x}, {y}	{w} × {h} en {x}, {y}
+	Camera card inserted: {name} ({kind})	Tarjeta de cámara insertada: {name} ({kind})
+	Open {path} in the Media Browser	Abrir {path} en el Explorador de medios
+	When a camera card is inserted	Al insertar una tarjeta de cámara
+	Do nothing	No hacer nada
+	Show a message	Mostrar un mensaje
+	Open it in the Media Browser	Abrirla en el Explorador de medios
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 nunca importa por sí solo: Mostrar un mensaje ofrece abrir la tarjeta en el Explorador de medios.

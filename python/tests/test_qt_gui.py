@@ -361,6 +361,31 @@ def test_transport_buttons_named_as_egui(app, fake_engine: Path, tmp_path: Path)
         win.close()
 
 
+def test_inserted_camera_card_message_and_open_button(app, fake_engine: Path, tmp_path: Path):
+    """Settings ▸ Cameras & Card Readers ▸ When a camera card is inserted (HW-005 R5): the status
+    bar message with Open for the card, Open showing the Media Browser there."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    win = MainWindow(EngineClient(fake_engine), settings)
+    try:
+        opened: list[str] = []
+        win.browse_media = opened.append  # type: ignore[method-assign]
+        button = win.findChild(QtWidgets.QPushButton, "status.cardOpen")
+        assert button is not None and button.isHidden()
+        win.show_card_message("Camera card inserted: SONY (Sony XAVC)", "/media/anna/SONY")
+        assert not button.isHidden() and win.statusBar().currentMessage().startswith("Camera card inserted")
+        button.click()
+        assert opened == ["/media/anna/SONY"] and button.isHidden()
+        win.show_card_message("Camera card inserted: EOS (DCIM)", None)  # opened already: no button
+        assert button.isHidden()
+        win.card_inserted.set_action("openMediaBrowser")
+        assert win.card_inserted.action == "openMediaBrowser"
+    finally:
+        win._quit_confirmed = True
+        win.close()
+
+
 def test_main_window_with_fake_engine(app, fake_engine: Path, tmp_path: Path):
     from cfa4_qt.main_window import MainWindow
 

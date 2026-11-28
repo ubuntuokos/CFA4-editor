@@ -174,6 +174,8 @@ pub struct Preferences {
     pub displays: settings::DisplayPrefs,
     /// Settings ▸ Storage Devices (CFA4-SETTINGS-HW-004).
     pub storage: settings::StoragePrefs,
+    /// Settings ▸ Cameras & Card Readers (CFA4-SETTINGS-HW-005).
+    pub cameras: settings::CameraPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
     pub timeline: settings::TimelinePrefs,
@@ -211,6 +213,7 @@ impl Default for Preferences {
             memory: Default::default(),
             displays: Default::default(),
             storage: Default::default(),
+            cameras: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
             timeline: Default::default(),
@@ -421,6 +424,7 @@ impl Preferences {
         self.labels.sanitize_labels();
         self.appearance.sync_color_theme();
         self.displays.sanitize();
+        self.cameras.sanitize();
         self.version = settings::PREFS_VERSION;
     }
 

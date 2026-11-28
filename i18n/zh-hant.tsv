@@ -5185,3 +5185,10 @@ export.summary	Low	低
 	{time} Detected {count} tablet device(s).	{time} 偵測到 {count} 個繪圖板裝置。
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 偵測到 {devices} 個控制裝置與 {ports} 個 MIDI 時間碼連接埠。
 	{w} × {h} at {x}, {y}	{w} × {h}，位於 {x}, {y}
+	Camera card inserted: {name} ({kind})	已插入相機記憶卡：{name}（{kind}）
+	Open {path} in the Media Browser	在媒體瀏覽器中開啟 {path}
+	When a camera card is inserted	插入相機記憶卡時
+	Do nothing	不執行任何動作
+	Show a message	顯示訊息
+	Open it in the Media Browser	在媒體瀏覽器中開啟
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 從不自動匯入：「顯示訊息」會提示在媒體瀏覽器中開啟記憶卡。

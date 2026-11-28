@@ -5189,3 +5189,10 @@ export.summary	Low	ниско
 	{time} Detected {count} tablet device(s).	{time} Открити устройства на таблет: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Открити контролни устройства: {devices}, портове за MIDI тайм код: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} при {x}, {y}
+	Camera card inserted: {name} ({kind})	Поставена карта на камера: {name} ({kind})
+	Open {path} in the Media Browser	Отвори {path} в Браузъра за медия
+	When a camera card is inserted	При поставяне на карта на камера
+	Do nothing	Не прави нищо
+	Show a message	Покажи съобщение
+	Open it in the Media Browser	Отвори я в Браузъра за медия
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 никога не импортира сам: Покажи съобщение предлага картата да се отвори в Браузъра за медия.

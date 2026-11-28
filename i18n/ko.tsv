@@ -5180,3 +5180,10 @@
 	{time} Detected {count} tablet device(s).	{time} 태블릿 장치 {count}개를 감지했습니다.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 제어 장치 {devices}개와 MIDI 타임코드 포트 {ports}개를 감지했습니다.
 	{w} × {h} at {x}, {y}	{w} × {h}, 위치 {x}, {y}
+	Camera card inserted: {name} ({kind})	카메라 카드가 삽입됨: {name} ({kind})
+	Open {path} in the Media Browser	미디어 브라우저에서 {path} 열기
+	When a camera card is inserted	카메라 카드를 삽입하면
+	Do nothing	아무것도 하지 않음
+	Show a message	메시지 표시
+	Open it in the Media Browser	미디어 브라우저에서 열기
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4는 스스로 가져오지 않습니다. 메시지 표시는 미디어 브라우저에서 카드를 열도록 제안합니다.

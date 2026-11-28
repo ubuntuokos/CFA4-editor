@@ -5186,3 +5186,10 @@ export.summary	Low	nízká
 	{time} Detected {count} tablet device(s).	{time} Zjištěna zařízení tabletu: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Zjištěna ovládací zařízení: {devices} a porty časového kódu MIDI: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} na {x}, {y}
+	Camera card inserted: {name} ({kind})	Vložena karta kamery: {name} ({kind})
+	Open {path} in the Media Browser	Otevřít {path} v Prohlížeči médií
+	When a camera card is inserted	Při vložení karty kamery
+	Do nothing	Nedělat nic
+	Show a message	Zobrazit zprávu
+	Open it in the Media Browser	Otevřít ji v Prohlížeči médií
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 nikdy neimportuje sám: Zobrazit zprávu nabídne otevření karty v Prohlížeči médií.

@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPlainTextEdit,
+    QPushButton,
     QTabBar,
     QTabWidget,
     QTextEdit,
@@ -88,6 +89,7 @@ from .panels.reference import ReferenceMonitor
 from .panels.remix import RemixPropertiesDialog
 from .panels.scopes import ScopesPanel
 from .panels.sequence_settings import Draft as SeqDraft
+from .panels.settings_cameras import CARD_INSERTED_KEY, CardInserted
 from .panels.settings_devices import FULLSCREEN_KEY, fullscreen_target, screens
 from .panels.sequence_settings import SequenceSettingsDialog, count_sequences
 from .panels.sequence_settings import draft_from as seq_draft_from
@@ -469,6 +471,16 @@ class MainWindow(QMainWindow):
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
         self._tc_devices: dict[str, Any] = {}
         self.statusBar().addPermanentWidget(self.status_engine)
+        # Settings ▸ Cameras & Card Readers ▸ When a camera card is inserted (HW-005 R5): the
+        # message's Open button, shown only while the message is
+        self.card_open = QPushButton(tr("Open"), self)
+        self.card_open.setObjectName("status.cardOpen")
+        self.card_open.setFlat(True)
+        self.card_open.hide()
+        self.card_open.clicked.connect(self._open_inserted_card)
+        self.statusBar().addPermanentWidget(self.card_open)
+        self._card_path = ""
+        self.card_inserted = CardInserted(self, self.browse_media, self.show_card_message)
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -1374,6 +1386,29 @@ class MainWindow(QMainWindow):
         dock.raise_()
         self.media_browser.navigate({"path": path})
 
+    CARD_MESSAGE_MS = 15000
+
+    def show_card_message(self, text: str, path: str | None) -> None:
+        """A camera card was inserted: the message, and an Open button for ``path`` while it shows."""
+        self.events.log(text)
+        self.statusBar().showMessage(text, self.CARD_MESSAGE_MS)
+        self._card_path = path or ""
+        self.card_open.setVisible(bool(path))
+        if path:
+            self.card_open.setToolTip(fmt("Open {path} in the Media Browser", path=path))
+            QTimer.singleShot(self.CARD_MESSAGE_MS, self, lambda p=path: self._hide_card_open(p))
+
+    def _hide_card_open(self, path: str) -> None:
+        if self._card_path == path:
+            self._card_path = ""
+            self.card_open.hide()
+
+    def _open_inserted_card(self) -> None:
+        if self._card_path:
+            self.browse_media(self._card_path)
+        self._hide_card_open(self._card_path)
+        self.statusBar().clearMessage()
+
     def toggle_full_screen(self) -> None:
         """The header's Full screen: the window full screen, or back. It goes full screen on the
         display chosen in Settings ▸ Displays, or where it is (Auto, or that display is not
@@ -1391,13 +1426,20 @@ class MainWindow(QMainWindow):
         self.showFullScreen()
 
     def load_display_settings(self) -> None:
-        """Take the full-screen display from the engine's Settings ▸ Displays."""
+        """Take the full-screen display from the engine's Settings ▸ Displays, and what a new
+        camera card does from Settings ▸ Cameras & Card Readers."""
 
         def got(result: Any, _data: bytes | None) -> None:
             value = result.get("value", result) if isinstance(result, dict) else result
             self.fullscreen_display = value if isinstance(value, str) and value else "auto"
 
         self.engine.execute("prefs.get", {"key": FULLSCREEN_KEY}, on_reply=got, on_error=lambda _m: None)
+
+        def card(result: Any, _data: bytes | None) -> None:
+            self.card_inserted.set_action(result.get("value", result) if isinstance(result, dict) else result)
+
+        # Settings ▸ Cameras & Card Readers (HW-005 R5); an engine without the key keeps "notify"
+        self.engine.execute("prefs.get", {"key": CARD_INSERTED_KEY}, on_reply=card, on_error=lambda _m: None)
 
     def _update_appearance_button(self) -> None:
         button = getattr(self, "appearance_button", None)

@@ -5188,3 +5188,10 @@ export.summary	Low	låg
 	{time} Detected {count} tablet device(s).	{time} {count} ritplatteenhet(er) hittades.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} styrenhet(er) och {ports} MIDI-tidskodsport(ar) hittades.
 	{w} × {h} at {x}, {y}	{w} × {h} vid {x}, {y}
+	Camera card inserted: {name} ({kind})	Kamerakort isatt: {name} ({kind})
+	Open {path} in the Media Browser	Öppna {path} i Mediewebbläsaren
+	When a camera card is inserted	När ett kamerakort sätts i
+	Do nothing	Gör ingenting
+	Show a message	Visa ett meddelande
+	Open it in the Media Browser	Öppna det i Mediewebbläsaren
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 importerar aldrig på egen hand: Visa ett meddelande erbjuder att öppna kortet i Mediewebbläsaren.

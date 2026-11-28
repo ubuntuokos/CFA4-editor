@@ -5186,3 +5186,10 @@ export.summary	Low	низак
 	{time} Detected {count} tablet device(s).	{time} Откривено уређаја таблета: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Откривено контролних уређаја: {devices}, портова MIDI временског кода: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} на {x}, {y}
+	Camera card inserted: {name} ({kind})	Убачена картица камере: {name} ({kind})
+	Open {path} in the Media Browser	Отвори {path} у Прегледачу медија
+	When a camera card is inserted	Када се убаци картица камере
+	Do nothing	Не ради ништа
+	Show a message	Прикажи поруку
+	Open it in the Media Browser	Отвори је у Прегледачу медија
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 никада не увози сам: Прикажи поруку нуди отварање картице у Прегледачу медија.

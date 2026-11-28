@@ -5220,3 +5220,10 @@ export.summary	Low	alacsony
 	{time} Detected {count} tablet device(s).	{time} {count} táblaeszköz észlelve.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} vezérlőeszköz és {ports} MIDI-időkód port észlelve.
 	{w} × {h} at {x}, {y}	{w} × {h}, helye: {x}, {y}
+	Camera card inserted: {name} ({kind})	Kamerakártya csatlakoztatva: {name} ({kind})
+	Open {path} in the Media Browser	{path} megnyitása a Médiaböngészőben
+	When a camera card is inserted	Kamerakártya csatlakoztatásakor
+	Do nothing	Ne történjen semmi
+	Show a message	Üzenet megjelenítése
+	Open it in the Media Browser	Megnyitás a Médiaböngészőben
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	A CFA4 magától soha nem importál: az Üzenet megjelenítése felajánlja a kártya megnyitását a Médiaböngészőben.

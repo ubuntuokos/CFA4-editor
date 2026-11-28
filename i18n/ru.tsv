@@ -5169,3 +5169,10 @@
 	{time} Detected {count} tablet device(s).	{time} Обнаружено устройств планшета: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Обнаружено устройств управления: {devices}, портов MIDI-тайм-кода: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} в {x}, {y}
+	Camera card inserted: {name} ({kind})	Вставлена карта камеры: {name} ({kind})
+	Open {path} in the Media Browser	Открыть {path} в обозревателе медиаданных
+	When a camera card is inserted	При вставке карты камеры
+	Do nothing	Ничего не делать
+	Show a message	Показать сообщение
+	Open it in the Media Browser	Открыть в обозревателе медиаданных
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 никогда не импортирует сам: «Показать сообщение» предлагает открыть карту в обозревателе медиаданных.

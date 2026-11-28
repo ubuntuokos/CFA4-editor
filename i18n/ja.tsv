@@ -5195,3 +5195,10 @@
 	{time} Detected {count} tablet device(s).	{time} タブレットデバイスを {count} 台検出しました。
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} 操作デバイスを {devices} 台、MIDI タイムコードポートを {ports} 個検出しました。
 	{w} × {h} at {x}, {y}	{w} × {h}、位置 {x}, {y}
+	Camera card inserted: {name} ({kind})	カメラカードが挿入されました: {name} ({kind})
+	Open {path} in the Media Browser	{path} をメディアブラウザーで開く
+	When a camera card is inserted	カメラカードが挿入されたとき
+	Do nothing	何もしない
+	Show a message	メッセージを表示
+	Open it in the Media Browser	メディアブラウザーで開く
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 が自動で読み込むことはありません。「メッセージを表示」では、カードをメディアブラウザーで開くよう提案します。

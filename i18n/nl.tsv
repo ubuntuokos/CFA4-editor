@@ -5186,3 +5186,10 @@ export.summary	Low	laag
 	{time} Detected {count} tablet device(s).	{time} {count} tabletapparaat/-apparaten gevonden.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} bedieningsapparaat/-apparaten en {ports} MIDI-timecodepoort(en) gevonden.
 	{w} × {h} at {x}, {y}	{w} × {h} op {x}, {y}
+	Camera card inserted: {name} ({kind})	Camerakaart geplaatst: {name} ({kind})
+	Open {path} in the Media Browser	{path} openen in de Mediabrowser
+	When a camera card is inserted	Als een camerakaart wordt geplaatst
+	Do nothing	Niets doen
+	Show a message	Een melding tonen
+	Open it in the Media Browser	Openen in de Mediabrowser
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 importeert nooit uit zichzelf: Een melding tonen biedt aan de kaart in de Mediabrowser te openen.

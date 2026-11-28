@@ -5187,3 +5187,10 @@ export.summary	Low	düşük
 	{time} Detected {count} tablet device(s).	{time} {count} tablet aygıtı algılandı.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} {devices} kontrol aygıtı ve {ports} MIDI zaman kodu bağlantı noktası algılandı.
 	{w} × {h} at {x}, {y}	{w} × {h}, konum {x}, {y}
+	Camera card inserted: {name} ({kind})	Kamera kartı takıldı: {name} ({kind})
+	Open {path} in the Media Browser	{path} konumunu Medya Tarayıcısında aç
+	When a camera card is inserted	Bir kamera kartı takıldığında
+	Do nothing	Hiçbir şey yapma
+	Show a message	Mesaj göster
+	Open it in the Media Browser	Medya Tarayıcısında aç
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 hiçbir zaman kendiliğinden içe aktarmaz: Mesaj göster, kartı Medya Tarayıcısında açmayı önerir.

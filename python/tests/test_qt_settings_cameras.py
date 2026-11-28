@@ -123,3 +123,71 @@ def test_real_camera_list_does_not_crash(app: Any) -> None:
     from cfa4_qt.panels.settings_cameras import cameras, removable_roots
 
     assert isinstance(cameras(), list) and all(r.startswith(("/media/", "/run/media/")) for r in removable_roots())
+
+
+# ----- HW-005 R5: cameras.onCardInserted -----
+def test_a_new_card_does_what_the_setting_says(app: Any, tmp_path: Path) -> None:
+    from cfa4_qt.panels.settings_cameras import CardInserted
+
+    root, vols = _media(tmp_path)
+    present = [vols[2]]  # the USB stick only: no card at start
+    shown: list[tuple[str, str | None]] = []
+    opened: list[str] = []
+    owner = QtWidgets.QWidget()
+    w = CardInserted(owner, opened.append, lambda text, path: shown.append((text, path)), lambda: list(present), lambda: [root])
+    assert w.action == "notify" and w.known == set() and w.check() == []
+    # notify: a message with an Open button for the card
+    present.append(vols[0])
+    assert [c.volume.root for c in w.check()] == [vols[0].root]
+    assert shown == [("Camera card inserted: SONY (Sony XAVC)", vols[0].root)] and opened == []
+    assert w.check() == [] and len(shown) == 1  # each card once
+    # open it in the Media Browser
+    w.set_action("openMediaBrowser")
+    present.append(vols[1])
+    w.check()
+    assert opened == [vols[1].root] and shown[-1] == ("Camera card inserted: EOS_DIGITAL (Photo and video camera (DCIM))", None)
+    # nothing; a card taken out and put back counts as new again
+    w.set_action("nothing")
+    present[:] = [vols[2]]
+    w.check()
+    present.append(vols[0])
+    assert len(w.check()) == 1 and len(shown) == 2
+    # an unknown setting is notify
+    w.set_action("import")
+    assert w.action == "notify"
+    owner.deleteLater()
+
+
+def test_the_card_setting_is_on_the_settings_tab(app: Any, tmp_path: Path) -> None:
+    from test_qt_settings_hardware import SCHEMA, field
+
+    schema = {**SCHEMA, "categories": [*SCHEMA["categories"], {
+        "id": "cameras", "title": "Cameras & Card Readers", "group": "hardware", "defaults": {"onCardInserted": "notify"},
+        "rows": [{"type": "custom", "id": "cameras"},
+                 field("cameras.onCardInserted", "When a camera card is inserted",
+                       {"type": "choice", "choices": [{"value": "nothing", "label": "Do nothing"}, {"value": "notify", "label": "Show a message"},
+                                                      {"value": "openMediaBrowser", "label": "Open it in the Media Browser"}]}, "notify"),
+                 {"type": "note", "text": "CFA4 never imports on its own: Show a message offers to open the card in the Media Browser."}]}]}
+
+    class CameraEngine(StubEngine):
+        def __init__(self) -> None:
+            super().__init__()
+            self.values = {**self.values, "cameras": {"onCardInserted": "notify"}}
+
+        def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+            if command == "prefs.schema":
+                self.sent.append((command, params or {}))
+                on_reply(schema, None)
+                return len(self.sent)
+            return super().execute(command, params, on_reply, on_error)
+
+    d = PreferencesDialog(None, CameraEngine(), "general")
+    d.cameras = CamerasPage(None, None, list, list, list)  # nothing found: the setting is still there
+    d.select_page("cameras")
+    assert d.reset_button.isEnabled()
+    combo = find(d, QtWidgets.QComboBox, "settings.cameras.onCardInserted")
+    assert combo.parent() is not None and combo.currentData() == "notify"
+    combo.setCurrentIndex(combo.findData("openMediaBrowser"))
+    combo.activated.emit(combo.currentIndex())
+    assert d.values["cameras"]["onCardInserted"] == "openMediaBrowser"
+    d.close()

@@ -102,6 +102,7 @@ fn categories_follow_premiere_order() {
             "memory",
             "displays",
             "storage",
+            "cameras",
             "playback",
             "plugins",
             "timecodeSync",
@@ -1031,4 +1032,26 @@ fn displays_and_storage_settings_round_trip_and_repair() {
     let cat = updated_category(&mut s, "storage");
     assert_eq!(cat["defaults"], json!({"lowSpaceGb": 0}));
     assert_eq!(updated_category(&mut s, "displays")["defaults"], json!({"fullscreenPlayback": "auto"}));
+}
+
+#[test]
+fn camera_card_setting_round_trips_and_repairs() {
+    // CFA4-SETTINGS-HW-005 R5: what the editor does when a camera card is inserted
+    let mut s = Session::default();
+    assert_eq!(s.prefs.get("cameras.onCardInserted"), Some(json!("notify")));
+    assert_eq!(settings::category("cameras").map(|c| c.group), Some("hardware"));
+    assert!(settings::field("cameras.onCardInserted").is_some_and(|f| f.wired));
+    for v in ["nothing", "openMediaBrowser", "notify"] {
+        set(&mut s, "cameras.onCardInserted", json!(v));
+        assert_eq!(s.prefs.get("cameras.onCardInserted"), Some(json!(v)));
+    }
+    assert!(s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": "import"})).is_err());
+    assert_eq!(s.prefs.get("cameras.onCardInserted"), Some(json!("notify")));
+
+    // an old file has no cameras category; a hand-edited one with an unknown choice is repaired
+    let old = Preferences::from_value(json!({"version": 2}));
+    assert_eq!(old.cameras.on_card_inserted, "notify");
+    let broken = Preferences::from_value(json!({"version": 2, "cameras": {"onCardInserted": "import"}}));
+    assert_eq!(broken.cameras.on_card_inserted, "notify");
+    assert_eq!(updated_category(&mut s, "cameras")["defaults"], json!({"onCardInserted": "notify"}));
 }

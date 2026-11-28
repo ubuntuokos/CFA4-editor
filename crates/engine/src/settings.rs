@@ -754,6 +754,33 @@ pub struct StoragePrefs {
     pub low_space_gb: u32,
 }
 
+/// Settings ▸ Hardware & Devices ▸ Cameras & Card Readers (CFA4-SETTINGS-HW-005 R5).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CameraPrefs {
+    /// What the Qt editor does when a camera card is mounted: one of [`CARD_INSERTED`]. It never
+    /// imports on its own.
+    pub on_card_inserted: String,
+}
+
+impl Default for CameraPrefs {
+    fn default() -> Self {
+        Self { on_card_inserted: "notify".into() }
+    }
+}
+
+impl CameraPrefs {
+    /// An unknown choice (an older or hand-edited file) falls back to `notify`.
+    pub fn sanitize(&mut self) {
+        if !CARD_INSERTED.iter().any(|(id, _)| *id == self.on_card_inserted) {
+            self.on_card_inserted = "notify".into();
+        }
+    }
+}
+
+/// `cameras.onCardInserted` choices.
+pub const CARD_INSERTED: &[(&str, &str)] = &[("nothing", "Do nothing"), ("notify", "Show a message"), ("openMediaBrowser", "Open it in the Media Browser")];
+
 /// Settings ▸ Timeline.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -1448,6 +1475,16 @@ static CATEGORIES: &[Category] = &[
             Row::Custom("storage"),
             f("storage.lowSpaceGb", "Warn when free space falls below", int(0.0, 100_000.0, "GB"), true),
             Row::Note("0 = automatic: 10 GB or 5% of the disk, whichever is larger."),
+        ],
+    },
+    Category {
+        id: "cameras",
+        group: "hardware",
+        title: "Cameras & Card Readers",
+        rows: &[
+            Row::Custom("cameras"),
+            f("cameras.onCardInserted", "When a camera card is inserted", Kind::Choice(CARD_INSERTED), true),
+            Row::Note("CFA4 never imports on its own: Show a message offers to open the card in the Media Browser."),
         ],
     },
     Category {

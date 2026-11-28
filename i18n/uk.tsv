@@ -5169,3 +5169,10 @@
 	{time} Detected {count} tablet device(s).	{time} Виявлено пристроїв планшета: {count}.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Виявлено пристроїв керування: {devices}, портів MIDI-тайм-коду: {ports}.
 	{w} × {h} at {x}, {y}	{w} × {h} у {x}, {y}
+	Camera card inserted: {name} ({kind})	Вставлено картку камери: {name} ({kind})
+	Open {path} in the Media Browser	Відкрити {path} в оглядачі медіа
+	When a camera card is inserted	Коли вставлено картку камери
+	Do nothing	Нічого не робити
+	Show a message	Показати повідомлення
+	Open it in the Media Browser	Відкрити в оглядачі медіа
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ніколи не імпортує сам: «Показати повідомлення» пропонує відкрити картку в оглядачі медіа.

@@ -5188,3 +5188,10 @@ export.summary	Low	madal
 	{time} Detected {count} tablet device(s).	{time} Leiti {count} tahvliseadet.
 	{time} Detected {devices} control device(s) and {ports} MIDI timecode port(s).	{time} Leiti {devices} juhtseadet ja {ports} MIDI-ajakoodi porti.
 	{w} × {h} at {x}, {y}	{w} × {h} kohas {x}, {y}
+	Camera card inserted: {name} ({kind})	Kaamera kaart sisestatud: {name} ({kind})
+	Open {path} in the Media Browser	Ava {path} meediabrauseris
+	When a camera card is inserted	Kui kaamera kaart sisestatakse
+	Do nothing	Ära tee midagi
+	Show a message	Näita teadet
+	Open it in the Media Browser	Ava see meediabrauseris
+	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ei impordi kunagi ise: Näita teadet pakub kaardi avamist meediabrauseris.
