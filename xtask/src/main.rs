@@ -146,6 +146,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("sandbox", 1),
     ("vdb", 1),
     ("tasks", 2),
+    ("skills", 2),
     ("store", 5),
     ("edit", 2),
     ("objtrack", 2),

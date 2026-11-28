@@ -1,0 +1,15 @@
+[package]
+name = "cfa4-skills"
+description = "CFA4 agent-skill management, facade layer (L2, CFA4-DEV-NVIDIA-SKILLEVALUATOR-001 P1): report and registry model, strict validation of untrusted skillqa output, read-only registry access, supervised runner for the Python skillqa entry point"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
