@@ -198,6 +198,13 @@ Notes:
   nearest frame.
 - `sequence.inspect` reports `durationFrames` as the number of frames export renders: a sequence
   that ends partway through a frame counts that frame.
+- `sequence.inspect` is large (about 2 KB per clip, 417 KB for 200 clips). Its views keep a reply small
+  and are described in `crates/engine/src/sequence_view.rs`: `track` (`"V1"`, `"A2"` or an id),
+  `range` (`{"start": tick?, "end": tick?}`, the clips that overlap it), `fields` (clip keys; `clip` is
+  always kept), `limit` (1..1000) with `offset`, and `summary` (counts only). A view adds
+  `page: {total, offset, limit, returned, next}` (`next` is the next `offset`, null on the last page)
+  and `itemCount` per track. Without these parameters the reply is the complete, unchanged one. Through
+  MCP, send them with `command_run {"id": "sequence.inspect", "params": {…}}`.
 - `engine.execute` also runs UI-only commands (`tool.razor`, `playback.toggle`,
   `window.workspace.color`, `window.panel.<name>`).
 - A command that works on the selection is disabled ("no clips selected", "select a clip in the

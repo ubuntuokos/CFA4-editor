@@ -82,6 +82,7 @@ pub mod scopes;
 pub mod security;
 pub mod sequence_extras;
 pub mod sequence_tools;
+pub mod sequence_view;
 pub mod settings;
 pub mod short_clips;
 pub mod shortcut_presets;
@@ -1540,6 +1541,8 @@ mod sequence_inspect_tests;
 mod sequence_tabs_tests;
 #[cfg(test)]
 mod sequence_tools_tests;
+#[cfg(test)]
+mod sequence_view_tests;
 #[cfg(test)]
 mod settings_tests;
 #[cfg(test)]

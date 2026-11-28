@@ -4000,11 +4000,17 @@ fn build() -> Vec<CommandSpec> {
             ))
         }),
         query!("project.inspect", "Inspect Project", "{}", |s, _| Ok(crate::commands::inspect_project(s))),
-        query!("sequence.inspect", "Inspect Sequence", r#"{"item":id?}"#, |s, p| {
-            let id = item_p(p, "item").or(s.state.active_sequence).ok_or(EngineError::NoSequence)?;
-            let q = s.project.sequence(id).ok_or(EngineError::NoSequence)?;
-            Ok(inspect_sequence(s, id, q))
-        }),
+        query!(
+            "sequence.inspect",
+            "Inspect Sequence",
+            r#"{"item":id?,"track":id|"V1"|"A2"?,"range":{"start":tick?,"end":tick?}?,"fields":[clip key]?,"limit":1..1000?,"offset":n?,"summary":bool?}"#,
+            |s, p| {
+                let id = item_p(p, "item").or(s.state.active_sequence).ok_or(EngineError::NoSequence)?;
+                let q = s.project.sequence(id).ok_or(EngineError::NoSequence)?;
+                let view = crate::sequence_view::InspectView::parse(q, p)?;
+                Ok(inspect_sequence_view(s, id, q, view.as_ref()))
+            }
+        ),
         query!("state.inspect", "Inspect Editor State", "{}", |s, _| Ok(serde_json::to_value(&s.state).unwrap_or_default())),
         query!(
             "effects.list",
@@ -5421,12 +5427,19 @@ pub fn inspect_project(s: &Session) -> Value {
 }
 
 pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> Value {
+    inspect_sequence_view(s, id, q, None)
+}
+
+/// [`inspect_sequence`] through a view (`crate::sequence_view`): the clips, fields and page it
+/// selects, and a `page` block. `None` is the complete, unchanged reply.
+pub fn inspect_sequence_view(s: &Session, id: ItemId, q: &cfa4_project::Sequence, view: Option<&crate::sequence_view::InspectView>) -> Value {
     let rate = q.settings.frame_rate;
+    let sel = view.map(|v| v.select(q));
     let tr = |t: &cfa4_project::Track| {
-        json!({
+        let mut out = json!({
             "id": t.id.0, "name": t.name, "locked": t.locked, "syncLock": t.sync_lock, "enabled": t.enabled, "muted": t.muted, "solo": t.solo,
             "label": t.label.map(|l| l.name()),
-            "items": t.items.iter().map(|i| (i, json!({
+            "items": t.items.iter().filter(|i| view.zip(sel.as_ref()).is_none_or(|(v, sl)| v.keeps(sl, i))).map(|i| (i, json!({
                 "clip": i.id.0, "item": i.item.0, "name": i.name, "start": i.start.0, "duration": i.duration.0,
                 "startFrame": rate.frame_at(i.start), "durationFrames": rate.frame_at(i.duration), "sourceIn": i.source_in.0, "speed": i.speed, "reverse": i.reverse, "frameHold": i.frame_hold.map(|t| t.0),
                 "end": i.end().0, "endFrame": rate.frame_at(i.end()), "sourceOut": i.source_out().0, "gainDb": i.gain_db, "audioStream": i.audio_stream,
@@ -5443,12 +5456,16 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
                 v["narration"] = json!(s.project.narrations.contains_key(&i.item));
                 v
             }).collect::<Vec<_>>(),
-            "transitions": t.transitions.iter().map(|x| json!({"id": x.id.0, "effect": x.effect.effect, "name": x.effect.def().map_or(x.effect.effect.as_str(), |d| d.name), "start": x.start.0, "duration": x.duration.0, "from": x.from.map(|c| c.0), "to": x.to.map(|c| c.0), "reverse": x.reverse, "align": cfa4_edit::transitions::bounds(t, x).map(|b| cfa4_edit::transitions::alignment(x, b.1, rate.frame_duration()).id()), "params": x.effect.params.iter().map(|(k, v)| (k.clone(), serde_json::to_value(&v.value).unwrap_or_default())).collect::<serde_json::Map<_, _>>()})).collect::<Vec<_>>(),
-        })
+            "transitions": t.transitions.iter().filter(|x| view.zip(sel.as_ref()).is_none_or(|(v, sl)| v.keeps_transition(sl, x.start, x.duration, x.from, x.to))).map(|x| json!({"id": x.id.0, "effect": x.effect.effect, "name": x.effect.def().map_or(x.effect.effect.as_str(), |d| d.name), "start": x.start.0, "duration": x.duration.0, "from": x.from.map(|c| c.0), "to": x.to.map(|c| c.0), "reverse": x.reverse, "align": cfa4_edit::transitions::bounds(t, x).map(|b| cfa4_edit::transitions::alignment(x, b.1, rate.frame_duration()).id()), "params": x.effect.params.iter().map(|(k, v)| (k.clone(), serde_json::to_value(&v.value).unwrap_or_default())).collect::<serde_json::Map<_, _>>()})).collect::<Vec<_>>(),
+        });
+        if let Some(v) = view {
+            apply_view(v, t, &mut out);
+        }
+        out
     };
     // the frames export renders, a partial last frame included
     let (f0, f1) = cfa4_export::frame_span(rate, TimeRange::new(Tick::ZERO, q.duration()));
-    json!({
+    let mut out = json!({
         "id": id.0,
         "name": s.project.item(id).map(|i| i.name.clone()),
         "settings": q.settings,
@@ -5461,11 +5478,13 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
         "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name()})).collect::<Vec<_>>(),
-        "video": q.video_tracks.iter().map(tr).collect::<Vec<_>>(),
+        "video": q.video_tracks.iter().filter(|t| view.is_none_or(|v| v.lists(t))).map(tr).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
-        "audio": q.audio_tracks.iter().map(|t| {
+        "audio": q.audio_tracks.iter().filter(|t| view.is_none_or(|v| v.lists(t))).map(|t| {
             let mut v = tr(t);
-            v["lanes"] = track_lanes(t);
+            if !view.is_some_and(|v| v.summary()) {
+                v["lanes"] = track_lanes(t);
+            }
             v
         }).collect::<Vec<_>>(),
         "selection": s.state.selection.iter().map(|c| c.0).collect::<Vec<_>>(),
@@ -5501,7 +5520,26 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         // the caption track rows above the video tracks and the selected captions
         "captionTracks": caption_tracks(q),
         "captionSelection": if s.state.active_sequence == Some(id) { s.state.caption_selection.iter().map(|c| c.0).collect::<Vec<_>>() } else { Vec::new() },
-    })
+    });
+    if let Some((v, sl)) = view.zip(sel.as_ref()) {
+        out["page"] = v.page(sl);
+    }
+    out
+}
+
+/// A view's changes to one track of the reply: its clip and transition counts (of the whole
+/// track, before paging), the asked-for clip `fields`, and for a `summary` no clips at all.
+fn apply_view(v: &crate::sequence_view::InspectView, t: &cfa4_project::Track, track: &mut Value) {
+    track["itemCount"] = json!(t.items.len());
+    if v.summary() {
+        track["transitionCount"] = json!(t.transitions.len());
+        if let Some(map) = track.as_object_mut() {
+            map.remove("items");
+            map.remove("transitions");
+        }
+    } else if let Some(items) = track.get_mut("items").and_then(Value::as_array_mut) {
+        items.iter_mut().for_each(|c| v.trim(c));
+    }
 }
 
 /// The caption tracks the Timeline draws above the video tracks (egui's `timeline_captions`):
