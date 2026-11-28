@@ -1,6 +1,7 @@
 # CFA4-SETTINGS-HW-006 – PTP/MTP-kamerák és telefonok felismerése
 
-**Állapot:** TERVEZET 0.1, jóváhagyásra vár. Fejlesztés csak a tulajdonos jóváhagyása után indul
+**Állapot:** TERVEZET 0.2 – a D1–D5 döntéseket a tulajdonos 2026-11-28-án a javaslat szerint elfogadta;
+a terv véglegesítése (FINAL 1.0) és a fejlesztés a tulajdonos jóváhagyására vár
 ([`docs/coordination.md`](../coordination.md) §2.10).
 **Dátum:** 2026-11-28 · **Tulajdonos:** ubuntuokos
 **Projekt:** „CFA4 hardver beállítása”.
@@ -88,9 +89,9 @@ A J és a K nem kockázatos a §2.9 szerint. Az L root-műveletet tartalmaz, ez�
   - az Áttekintés figyelmeztetése.
 - **Valódi eszközön** egy fényképezőgép és egy telefon ellenőrzése a deferred listába kerül ([`docs/development/deferred-physical-tests.md`](../development/deferred-physical-tests.md)). A felhős gépen nincs USB-eszköz; a gépadatokat a gépről olvasom, nem kérdezem.
 
-## 7. Döntések (javaslattal)
+## 7. Döntések (eldöntve 2026-11-28, a javaslat szerint)
 
-| # | Kérdés | Javaslat |
+| # | Kérdés | Döntés |
 |---|---|---|
 | D1 | A felismerés a sysfs-ből jöjjön, Rustban, új függőség nélkül? | Igen; minden asztalon működik, és nem nyitja meg az eszközt. |
 | D2 | Az elérés első körben a gvfs-csatoláson át legyen, ha van? | Igen; nem kell hozzá új függőség, és a meglévő Médiaböngésző kezeli. |
