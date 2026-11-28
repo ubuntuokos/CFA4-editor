@@ -83,3 +83,9 @@ képet, mint ma, és ahol az interop nem megy, minden a mai úton fut.
 | P5 | M4 beállítás, GUI, dokumentáció + M5 mérőszkript | igen |
 
 A mérés (M5) a tulajdonos referenciagépén fut; a jelentés után külön lépés dönt az alapértékről (G4).
+
+**Megvalósítás (2026-11-28).** P1 (M0): `crates/platform/src/interop/` (Vulkan: eszköz-UUID,
+exportálható wgpu-puffer; CUDA: import, eszköz → eszköz másolás), a `cfa4-cli gpu-interop-probe`
+alparancs és a `scripts/dev/probe-gpu-interop.sh` szkript a referenciagéphez. A próba a megosztott
+pufferben 256 bájtra igazított sorokat használ (a wgpu puffer → textúra másolásának feltétele), és a
+B1 mellett a B2 tömb-leképezését is kipróbálja. Az M0 jelentése után dől el, mehet-e az M1.

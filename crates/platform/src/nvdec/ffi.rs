@@ -277,3 +277,56 @@ pub type Array3DCreate = unsafe extern "C" fn(*mut *mut c_void, *const CUDA_ARRA
 pub type ArrayDestroy = unsafe extern "C" fn(*mut c_void) -> c_int;
 pub type ArrayGetPlane = unsafe extern "C" fn(*mut *mut c_void, *mut c_void, c_uint) -> c_int;
 pub type Memcpy2D = unsafe extern "C" fn(*const CUDA_MEMCPY2D) -> c_int;
+pub const CU_MEMORYTYPE_DEVICE: c_uint = 2;
+// CUDA external memory (CFA4-GPU-INTEROP-001; `dynlink_cuda.h`, CUDA Driver API "External Resource
+// Interoperability").
+pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD: c_uint = 1;
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct CUuuid {
+    pub bytes: [u8; 16],
+}
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct CudaExternalMemoryHandleWin32 {
+    pub handle: *mut c_void,
+    pub name: *const c_void,
+}
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub union CudaExternalMemoryHandle {
+    pub fd: c_int,
+    pub win32: CudaExternalMemoryHandleWin32,
+}
+#[repr(C)]
+pub struct CUDA_EXTERNAL_MEMORY_HANDLE_DESC {
+    pub type_: c_uint,
+    pub handle: CudaExternalMemoryHandle,
+    pub size: u64,
+    pub flags: c_uint,
+    pub reserved: [c_uint; 16],
+}
+#[repr(C)]
+pub struct CUDA_EXTERNAL_MEMORY_BUFFER_DESC {
+    pub offset: u64,
+    pub size: u64,
+    pub flags: c_uint,
+    pub reserved: [c_uint; 16],
+}
+#[repr(C)]
+pub struct CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC {
+    pub offset: u64,
+    pub arrayDesc: CUDA_ARRAY3D_DESCRIPTOR,
+    pub numLevels: c_uint,
+    pub reserved: [c_uint; 16],
+}
+pub type DeviceGetCount = unsafe extern "C" fn(*mut c_int) -> c_int;
+pub type DeviceGetName = unsafe extern "C" fn(*mut std::ffi::c_char, c_int, c_int) -> c_int;
+pub type DeviceGetUuid = unsafe extern "C" fn(*mut CUuuid, c_int) -> c_int;
+pub type ImportExternalMemory = unsafe extern "C" fn(*mut *mut c_void, *const CUDA_EXTERNAL_MEMORY_HANDLE_DESC) -> c_int;
+pub type ExternalMemoryGetMappedBuffer = unsafe extern "C" fn(*mut u64, *mut c_void, *const CUDA_EXTERNAL_MEMORY_BUFFER_DESC) -> c_int;
+pub type ExternalMemoryGetMappedMipmappedArray = unsafe extern "C" fn(*mut *mut c_void, *mut c_void, *const CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC) -> c_int;
+pub type MipmappedArrayDestroy = unsafe extern "C" fn(*mut c_void) -> c_int;
+pub type DestroyExternalMemory = unsafe extern "C" fn(*mut c_void) -> c_int;
+pub type MemFree = unsafe extern "C" fn(u64) -> c_int;
+pub type CtxSynchronize = unsafe extern "C" fn() -> c_int;
