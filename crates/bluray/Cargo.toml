@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-bluray"
+description = "Blu-ray Disc (BDMV) authoring: index.bdmv, MovieObject.bdmv, the PLAYLIST and CLIPINF files of a one-title disc folder around a BDAV .m2ts clip"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-mpegts = { workspace = true }

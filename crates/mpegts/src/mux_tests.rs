@@ -784,3 +784,29 @@ fn transport_stream_keeps_the_t_std_buffers() {
     let audio = tstd_check(&loose, 12_000_000 / 8, 0x101, 2_000_000, Some(3584), None);
     assert_eq!((audio.tb_overflows, audio.overflows), (0, 0), "audio is modelled whatever the video: {audio:?}");
 }
+
+/// The Blu-ray layout: BD PIDs, 192-byte packets, a whole number of 32-packet aligned units,
+/// null packets as padding, and the PMT on PID 0x0100.
+#[test]
+fn bluray_clips_use_bd_pids_and_aligned_units() {
+    let mut m = Muxer::new_bluray(Vec::new(), &[MuxCodec::Mpeg2Video, MuxCodec::Ac3, MuxCodec::Ac3], 60_000_000).unwrap();
+    assert_eq!([0, 1, 2].map(|k| m.stream_pid(k)), [Some(0x1011), Some(0x1100), Some(0x1101)]);
+    let pics = video(8);
+    for (k, p) in pics.iter().enumerate() {
+        m.write(0, p, k as i64 * FRAME, None, k % 5 == 0).unwrap();
+    }
+    for s in [1, 2] {
+        for a in 0..4 {
+            m.write(s, &ac3_frame(a), a as i64 * 2880, None, true).unwrap();
+        }
+    }
+    let out = m.finish().unwrap();
+    assert_eq!(out.len() % 6144, 0);
+    let pids: std::collections::BTreeSet<u16> = out.chunks(192).map(|p| u16::from(p[5] & 0x1F) << 8 | u16::from(p[6])).collect();
+    for pid in [0u16, 0x0100, 0x1011, 0x1100, 0x1101] {
+        assert!(pids.contains(&pid), "PID {pid:#x}");
+    }
+    assert!(pids.iter().all(|&p| matches!(p, 0 | 0x0100 | 0x1011 | 0x1100 | 0x1101 | 0x1FFF)), "{pids:x?}");
+    // a rate above 48 Mbit/s is capped, AAC and HEVC are not part of the subset
+    assert!(Muxer::new_bluray(Vec::new(), &[MuxCodec::Hevc], 1_000_000).is_err());
+}

@@ -105,6 +105,15 @@ const PACK_SIZE: usize = 2048;
 const PCR_GAP: i64 = 40 * 27_000;
 /// Most queued bytes before the oldest unit goes out regardless of the other streams.
 const MAX_QUEUED: usize = 64 << 20;
+/// Blu-ray: PMT PID, first video, first audio and first graphics PID, and the largest multiplex
+/// rate (48 Mbit/s).
+const BD_PMT_PID: u16 = 0x0100;
+const BD_VIDEO_PID: u16 = 0x1011;
+const BD_AUDIO_PID: u16 = 0x1100;
+const BD_GRAPHICS_PID: u16 = 0x1200;
+const BD_MAX_MUX_RATE: u64 = 48_000_000;
+/// Source packets of a BDAV aligned unit.
+const ALIGNED_UNIT: u64 = 32;
 
 /// One queued access unit.
 struct Unit {
@@ -174,6 +183,12 @@ pub struct Muxer<W: Write> {
     pending: Vec<VecDeque<Pending>>,
     /// `finish` was called: no unit will follow, so the muxer may idle to the end.
     finishing: bool,
+    /// Blu-ray (BDMV) layout, see [`Muxer::new_bluray`].
+    bluray: bool,
+    /// PID of the program map table.
+    pmt_pid: u16,
+    /// Source / transport packets written so far (BDAV: 192-byte source packets).
+    packets: u64,
 }
 
 impl<W: Write> Muxer<W> {
@@ -251,9 +266,49 @@ impl<W: Write> Muxer<W> {
             nav_has_video: false,
             pending: (0..streams.len()).map(|_| VecDeque::new()).collect(),
             finishing: false,
+            bluray: false,
+            pmt_pid: PMT_PID,
+            packets: 0,
         };
         m.build_pstd();
         Ok(m)
+    }
+
+    /// A Blu-ray Disc (BDMV) clip: 192-byte BDAV packets with the PID layout of the BD-ROM
+    /// application format (BDA white paper "2.B Audio Visual Application Format"): PAT 0, PMT
+    /// 0x0100, the video on 0x1011, audio on 0x1100, 0x1101 …, anything else (graphics) from
+    /// 0x1200; the PCR rides on the video PID. At [`Muxer::finish`] the clip is padded with null
+    /// packets to a whole number of aligned units (32 source packets, 6144 bytes = 3 sectors).
+    /// `streams` are H.264 or MPEG-2 video and AC-3 or MPEG audio; the multiplex rate is capped at
+    /// 48 Mbit/s.
+    pub fn new_bluray(out: W, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
+        if let Some(c) = streams.iter().find(|c| !matches!(c, MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Ac3 | MuxCodec::MpegAudio)) {
+            return Err(MuxError::Unsupported(format!(
+                "{c:?} is not in the Blu-ray application format subset written here (MPEG-2 or H.264 video, AC-3 or MPEG audio)"
+            )));
+        }
+        let mut m = Self::new(out, MuxFormat::M2ts, streams, mux_rate.min(BD_MAX_MUX_RATE))?;
+        m.bluray = true;
+        m.pmt_pid = BD_PMT_PID;
+        let (mut video, mut audio, mut other) = (0u16, 0u16, 0u16);
+        for s in &mut m.streams {
+            s.pid = if s.codec.is_video() {
+                video += 1;
+                BD_VIDEO_PID + video - 1
+            } else if matches!(s.codec, MuxCodec::Ac3 | MuxCodec::MpegAudio | MuxCodec::AacAdts) {
+                audio += 1;
+                BD_AUDIO_PID + audio - 1
+            } else {
+                other += 1;
+                BD_GRAPHICS_PID + other - 1
+            };
+        }
+        Ok(m)
+    }
+
+    /// The PID the `stream`-th stream is written to.
+    pub fn stream_pid(&self, stream: usize) -> Option<u16> {
+        self.streams.get(stream).map(|s| s.pid)
     }
 
     /// A DVD-Video VOB (program stream, 10.08 Mbit/s): every pack is exactly 2048 bytes (short
@@ -381,6 +436,14 @@ impl<W: Write> Muxer<W> {
     pub fn finish(mut self) -> MuxResult<W> {
         self.finishing = true;
         self.flush_until(i64::MAX, true)?;
+        if self.bluray {
+            // null packets up to a whole aligned unit
+            while !self.packets.is_multiple_of(ALIGNED_UNIT) {
+                let mut p = vec![0x47, 0x1F, 0xFF, 0x10];
+                p.resize(188, 0xFF);
+                self.packet(&p)?;
+            }
+        }
         if self.format == MuxFormat::Ps && !self.dvd {
             self.out.write_all(&[0, 0, 1, 0xB9])?;
         }
@@ -642,6 +705,7 @@ impl<W: Write> Muxer<W> {
             self.out.write_all(&ats.to_be_bytes())?;
         }
         self.out.write_all(p)?;
+        self.packets += 1;
         self.clock += self.ticks(if self.format == MuxFormat::M2ts { 192 } else { 188 });
         Ok(())
     }
@@ -649,7 +713,7 @@ impl<W: Write> Muxer<W> {
     fn write_psi(&mut self) -> MuxResult<()> {
         // PAT: program 1 → PMT_PID
         let mut pat = vec![0x00, 0, 0, 0x00, 0x01, 0xC1, 0, 0];
-        pat.extend_from_slice(&[0, 1, 0xE0 | (PMT_PID >> 8) as u8, PMT_PID as u8]);
+        pat.extend_from_slice(&[0, 1, 0xE0 | (self.pmt_pid >> 8) as u8, self.pmt_pid as u8]);
         let pcr_pid = self.pcr_pid().unwrap_or(0x1FFF);
         let mut pmt = vec![0x02, 0, 0, 0x00, 0x01, 0xC1, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
         for s in &self.streams {
@@ -672,7 +736,7 @@ impl<W: Write> Muxer<W> {
         // PAT and PMT both go out every time: one continuity count serves both PIDs
         let cc = self.psi_cc;
         self.psi_cc = (cc + 1) & 15;
-        for (pid, mut sec) in [(PAT_PID, pat), (PMT_PID, pmt)] {
+        for (pid, mut sec) in [(PAT_PID, pat), (self.pmt_pid, pmt)] {
             // section_length counts from after the field to the end of the CRC
             let len = sec.len() - 3 + 4;
             sec[1] = 0xB0 | (len >> 8) as u8 & 0x0F;
