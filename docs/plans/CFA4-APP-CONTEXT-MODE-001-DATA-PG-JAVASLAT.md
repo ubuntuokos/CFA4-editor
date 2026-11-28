@@ -1,8 +1,8 @@
 # CFA4-APP-CONTEXT-MODE-001 – javaslat a CFA4-DATA-PG-001 módosítására (C0)
 
-> **Állapot:** JAVASLAT a tulajdonosnak és a gazdának (`docs/coordination.md` §2.8, D9). **A `CFA4-DATA-PG-001` és a
-> `CFA4-MEDIA-INTELLIGENCE-001` szövegét ez a fájl nem módosítja.** A döntés után a gazda vezeti át, és sorban
-> beírja a `docs/coordination-log.md`-be. A `ctx` C2 fázisa addig nem indul.
+> **Állapot:** a tulajdonos (`ubuntuokos`) `.md` fájlban jóváhagyta, 2026-11-29; véglegesítve. A DATA-PG átvezetéséről a tulajdonos és a gazda még dönt.
+> A `CFA4-DATA-PG-001` és a `CFA4-MEDIA-INTELLIGENCE-001` szövegét ez a fájl nem módosítja. A tulajdonos és a gazda
+> együtt dönt (`docs/coordination.md` §2.8). **Már elfogadott, a javaslattól független:** a terv D4 döntése (30 napos megőrzés, a `ctx` kimarad a napi mentésből; 2026-11-28).
 > **Terv:** [`CFA4-APP-CONTEXT-MODE-001-1.0.md`](CFA4-APP-CONTEXT-MODE-001-1.0.md) · **ADR:** [ADR 0017](../adr/ADR-0017-context-budget.md)
 
 ## 1. Miért kell
@@ -34,6 +34,6 @@ három helyét érinti. A MI-vel nincs közös tábla, de a keresés elve közö
 
 | Kérdés | Ajánlás | Döntés |
 |---|---|---|
-| Felvehető-e a `ctx` séma a DATA-PG sématérképébe? | Igen, a fenti módosításokkal | _nyitott_ |
-| Marad-e a `ctx` a napi mentésen kívül? | Igen (alapból kimarad) | _nyitott_ (a tulajdonos 2026-11-28-án az ajánlást fogadta el, a gazda vezeti át) |
+| Felvehető-e a `ctx` séma a DATA-PG sématérképébe? | Igen, a fenti módosításokkal | a javaslatot a tulajdonos jóváhagyta (2026-11-29); a gazda döntése: _nyitott_ |
+| Marad-e a `ctx` a napi mentésen kívül? | Igen (alapból kimarad) | a tulajdonos a D4-ben 2026-11-28-án elfogadta; a DATA-PG-be vezetéséről: _nyitott_ |
 | Ki vezeti át a DATA-PG módosításait? | A gazda, külön PR-ban | _nyitott_ |
