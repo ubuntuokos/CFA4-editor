@@ -32,11 +32,13 @@ fn make(key: &str, rate: u32) -> std::result::Result<HrtfSet, String> {
         return HrtfSet::builtin(rate).map_err(|e| e.to_string());
     }
     let lower = key.to_ascii_lowercase();
-    if !lower.ends_with(".maudhrtf") {
-        return Err(format!("{key}: the HRTF set must be \"builtin\" or a .maudhrtf file"));
+    let sofa = lower.ends_with(".sofa");
+    if !sofa && !lower.ends_with(".maudhrtf") {
+        return Err(format!("{key}: the HRTF set must be \"builtin\", a .sofa or a .maudhrtf file"));
     }
     let bytes = std::fs::read(key).map_err(|e| format!("{key}: {e}"))?;
-    HrtfSet::from_maudhrtf(&bytes, Some(rate)).map_err(|e| format!("{key}: {e}"))
+    let set = if sofa { HrtfSet::from_sofa(&bytes, Some(rate)) } else { HrtfSet::from_maudhrtf(&bytes, Some(rate)) };
+    set.map_err(|e| format!("{key}: {e}"))
 }
 
 /// The set `hrtf` names, at `rate`.

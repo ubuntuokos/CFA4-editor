@@ -210,6 +210,20 @@ fn a_set_that_cannot_be_made_is_an_export_error() {
 }
 
 #[test]
+fn a_sofa_file_is_read_as_sofa_and_a_bad_one_names_itself() {
+    let (p, seq, m) = surround();
+    let dir = std::env::temp_dir().join(format!("cfa4-binaural-sofa-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let sofa = dir.join("Own Head.SOFA");
+    std::fs::write(&sofa, b"not an hdf5 file").unwrap();
+    let mut s = settings(Format::Wav, &out_path("badsofa.wav"));
+    s.audio.binaural = Some(BinauralAudio { hrtf: sofa.to_string_lossy().into(), ..BinauralAudio::default() });
+    let e = export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string();
+    assert!(e.contains("Own Head.SOFA") && !e.contains("must be"), "{e}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn binaural_settings_round_trip_and_stay_out_of_older_json() {
     let s = AudioSettings::default();
     assert!(!serde_json::to_string(&s).unwrap().contains("binaural"), "absent when off");
