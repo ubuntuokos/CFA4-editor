@@ -649,6 +649,9 @@ impl ExportSettings {
             // a DVD-Video GOP is 0.6 s at most: 15 pictures at 25 fps, 18 at 29.97
             if self.format == Format::Mpeg2 && crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Dvd {
                 (fps * 0.6).round().max(1.0) as u32
+            } else if self.format == Format::Mpeg2 && crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Bdmv {
+                // half a second: 12 pictures at 24 fps
+                (fps * 0.5).round().max(1.0) as u32
             } else {
                 (fps * 2.0).round().max(1.0) as u32
             }
@@ -692,7 +695,7 @@ impl ExportSettings {
             (Format::Opus | Format::WebM, _) => AudioCodec::Opus,
             (Format::Wav | Format::Aiff | Format::MxfOp1a | Format::MxfOpAtom, _) => AudioCodec::Pcm,
             (Format::Aac | Format::Hls, _) => AudioCodec::Aac,
-            (Format::Mpeg2, AudioCodec::Auto) if crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Dvd => AudioCodec::Ac3,
+            (Format::Mpeg2, AudioCodec::Auto) if matches!(crate::Mpeg2Container::of(self), crate::Mpeg2Container::Dvd | crate::Mpeg2Container::Bdmv) => AudioCodec::Ac3,
             (Format::Mpeg2, AudioCodec::Ac3) if crate::Mpeg2Container::of(self).has_audio() => AudioCodec::Ac3,
             (Format::Mpeg2, AudioCodec::Mp2) => AudioCodec::Mp2,
             (Format::Mpeg2, _) if crate::Mpeg2Container::of(self).is_transport() => AudioCodec::Aac,
@@ -1010,6 +1013,7 @@ impl ExportSettings {
                 crate::Mpeg2Container::M2ts => "BDAV Transport Stream",
                 crate::Mpeg2Container::Es => "Elementary Stream",
                 crate::Mpeg2Container::Dvd => "DVD-Video folder",
+                crate::Mpeg2Container::Bdmv => "Blu-ray folder",
             },
             Format::Dcp => match crate::DcpAspect::of(self) {
                 crate::DcpAspect::Flat => "SMPTE, Flat 1.85:1",

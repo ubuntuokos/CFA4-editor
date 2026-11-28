@@ -391,8 +391,8 @@ fn mpeg2_settings() {
     assert_eq!(Mpeg2Container::of(&settings("noext")), Mpeg2Container::Ps);
     for c in Mpeg2Container::ALL {
         assert_eq!(Mpeg2Container::from_name(c.id()), Some(c));
-        // a DVD-Video disc is a folder: no extension
-        assert_eq!(Mpeg2Container::from_name(c.extension()), (c != Mpeg2Container::Dvd).then_some(c));
+        // a DVD-Video or Blu-ray disc is a folder: no extension
+        assert_eq!(Mpeg2Container::from_name(c.extension()), (!matches!(c, Mpeg2Container::Dvd | Mpeg2Container::Bdmv)).then_some(c));
     }
     let sum = settings("x.ts").summary(1920, 1080, FrameRate::new(25, 1), 48_000, Tick(10 * TICKS_PER_SECOND));
     assert_eq!(sum.format, "MPEG-2 (Transport Stream)");
@@ -622,4 +622,93 @@ fn dvd_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.keyframe_distance = Some(30)).contains("at most 15"));
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
+}
+
+fn bluray_settings(path: &str) -> ExportSettings {
+    ExportSettings {
+        mpeg2_container: "bdmv".into(),
+        frame_size: Some((1280, 720)),
+        frame_rate: Some(FrameRate::new(24, 1)),
+        bitrate_kbps: 4000,
+        keyframe_distance: None,
+        ..settings(path)
+    }
+}
+
+#[test]
+fn a_blu_ray_folder_has_bdmv_files_that_libbluray_and_ffprobe_read() {
+    let (p, seq, m) = project();
+    // a chapter marker at 0.5 s
+    let mut pr = (*p).clone();
+    pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        id: cfa4_project::MarkerId(1),
+        start: Tick(TICKS_PER_SECOND / 2),
+        duration: Tick::ZERO,
+        name: "Part 2".into(),
+        comment: String::new(),
+        kind: cfa4_project::MarkerKind::Chapter,
+        color: Label::Iris,
+    });
+    let p = Arc::new(pr);
+    let dir = tmp("bdmv");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = bluray_settings(&dir);
+    assert_eq!(s.audio_codec(), settings::AudioCodec::Ac3);
+    assert_eq!(s.resolve(1280, 720, FrameRate::new(24, 1), 48_000).keyint, 12, "half a second");
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let bdmv = Path::new(&dir).join("BDMV");
+    for f in [
+        "index.bdmv",
+        "MovieObject.bdmv",
+        "PLAYLIST/00000.mpls",
+        "CLIPINF/00000.clpi",
+        "STREAM/00000.m2ts",
+        "BACKUP/index.bdmv",
+        "BACKUP/MovieObject.bdmv",
+        "BACKUP/PLAYLIST/00000.mpls",
+        "BACKUP/CLIPINF/00000.clpi",
+    ] {
+        assert!(bdmv.join(f).is_file(), "{f}");
+    }
+    assert!(Path::new(&dir).join("CERTIFICATE/id.bdmv").is_file());
+    let clip = std::fs::read(bdmv.join("STREAM/00000.m2ts")).unwrap();
+    assert_eq!(clip.len() % 6144, 0, "whole aligned units");
+    assert!(r.bytes >= clip.len() as u64);
+    // libbluray: one title of about a second, two chapters, one video and one audio stream
+    if let Ok(out) = Command::new("bd_list_titles").arg(&dir).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string() + &String::from_utf8_lossy(&out.stderr);
+        assert!(text.contains("Main title: 1") && text.contains("chapters:   2") && text.contains("V:1 A:1"), "{text}");
+    }
+    // ffprobe reads the clip's streams (its `bluray:` protocol skips titles under three minutes)
+    if let Ok(out) = Command::new("ffprobe")
+        .args(["-v", "error", "-show_entries", "stream=codec_name,width,height,channels", "-of", "csv=p=0", bdmv.join("STREAM/00000.m2ts").to_str().unwrap()])
+        .output()
+    {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(text.contains("mpeg2video,1280,720") && text.contains("ac3"), "{text}");
+    }
+}
+
+#[test]
+fn blu_ray_refuses_what_a_disc_cannot_play() {
+    let (p, seq, m) = project();
+    let dir = tmp("bdrefused");
+    let go = |f: &dyn Fn(&mut ExportSettings)| {
+        let mut s = bluray_settings(&dir);
+        f(&mut s);
+        export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string()
+    };
+    assert!(go(&|s| s.frame_rate = Some(FrameRate::new(25, 1))).contains("23.976, 24, 50 or 59.94"));
+    assert!(go(&|s| s.frame_size = Some((1920, 1088))).contains("1920x1080"));
+    assert!(go(&|s| {
+        s.frame_size = Some((1920, 1080));
+        s.frame_rate = Some(FrameRate::new(50, 1));
+    })
+    .contains("1920x1080"));
+    assert!(go(&|s| s.bitrate_kbps = 41_000).contains("40000"));
+    assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
+    assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
+    assert!(go(&|s| s.audio.codec = AudioCodec::Mp2).contains("AC-3"));
 }

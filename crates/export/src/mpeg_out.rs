@@ -25,10 +25,14 @@ pub enum Mpeg2Container {
     /// A DVD-Video disc folder: the output path is a directory that gets `VIDEO_TS/` with the
     /// IFO, BUP and VOB files (`cfa4-dvd`).
     Dvd,
+    /// A Blu-ray Disc folder: the output path is a directory that gets `BDMV/` with the index,
+    /// movie object, playlist, clip information and the BDAV clip (`cfa4-bluray`).
+    Bdmv,
 }
 
 impl Mpeg2Container {
-    pub const ALL: [Mpeg2Container; 5] = [Mpeg2Container::Ps, Mpeg2Container::Ts, Mpeg2Container::M2ts, Mpeg2Container::Es, Mpeg2Container::Dvd];
+    pub const ALL: [Mpeg2Container; 6] =
+        [Mpeg2Container::Ps, Mpeg2Container::Ts, Mpeg2Container::M2ts, Mpeg2Container::Es, Mpeg2Container::Dvd, Mpeg2Container::Bdmv];
 
     /// From an id (`ps`, `ts`, `m2ts`, `es`) or a file extension.
     pub fn from_name(s: &str) -> Option<Mpeg2Container> {
@@ -38,6 +42,7 @@ impl Mpeg2Container {
             "m2ts" | "mts" | "bdav" => Mpeg2Container::M2ts,
             "es" | "m2v" | "mpv" | "elementary" => Mpeg2Container::Es,
             "dvd" | "dvdvideo" | "dvd-video" | "video_ts" => Mpeg2Container::Dvd,
+            "bdmv" | "bluray" | "blu-ray" | "bd" | "bdrom" => Mpeg2Container::Bdmv,
             _ => return None,
         })
     }
@@ -49,6 +54,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "m2ts",
             Mpeg2Container::Es => "es",
             Mpeg2Container::Dvd => "dvd",
+            Mpeg2Container::Bdmv => "bdmv",
         }
     }
 
@@ -59,6 +65,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "BDAV Transport Stream (.m2ts)",
             Mpeg2Container::Es => "Elementary Stream (.m2v, no audio)",
             Mpeg2Container::Dvd => "DVD-Video folder (VIDEO_TS)",
+            Mpeg2Container::Bdmv => "Blu-ray folder (BDMV)",
         }
     }
 
@@ -69,7 +76,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "m2ts",
             Mpeg2Container::Es => "m2v",
             // the output is a folder
-            Mpeg2Container::Dvd => "",
+            Mpeg2Container::Dvd | Mpeg2Container::Bdmv => "",
         }
     }
 
@@ -192,6 +199,73 @@ pub(crate) fn dvd_spec(
     Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, chapters: starts })
 }
 
+/// The Blu-ray side of an export: the disc folder and its clip `BDMV/STREAM/00000.m2ts`.
+struct BdStage {
+    dir: std::path::PathBuf,
+    clip: std::path::PathBuf,
+    spec: cfa4_bluray::DiscSpec,
+}
+
+/// The picture format of a Blu-ray export written with the MPEG-2 encoder: progressive 1920 x 1080
+/// at 23.976 or 24 fps, or 1280 x 720 at 23.976, 24, 50 or 59.94 fps (the BD-ROM list of the BDA
+/// white paper; 1080i and the SD formats are interlaced and need interlaced coding).
+pub(crate) fn bd_picture(w: u32, h: u32, rate: FrameRate) -> Result<(cfa4_bluray::VideoFormat, cfa4_bluray::FrameRate)> {
+    use cfa4_bluray::{FrameRate as Fr, VideoFormat as Vf};
+    let code = match (rate.num, rate.den) {
+        (24000, 1001) => Fr::F23_976,
+        (24, 1) => Fr::F24,
+        (50, 1) => Fr::F50,
+        (60000, 1001) => Fr::F59_94,
+        _ => {
+            return Err(ExportError::Unsupported(format!(
+                "Blu-ray video runs at 23.976, 24, 50 or 59.94 fps (progressive), not {}: set the frame rate",
+                rate.label()
+            )));
+        }
+    };
+    match (w, h, code) {
+        (1920, 1080, Fr::F23_976 | Fr::F24) => Ok((Vf::P1080p, code)),
+        (1280, 720, _) => Ok((Vf::P720p, code)),
+        _ => Err(ExportError::Unsupported(format!(
+            "Blu-ray pictures are 1920x1080 at 23.976 / 24 fps or 1280x720 at 23.976 / 24 / 50 / 59.94 fps, not {w}x{h} at {}: set the frame size and rate",
+            rate.label()
+        ))),
+    }
+}
+
+/// The disc description of a Blu-ray export; `chapters` are 90 kHz offsets of the chapter markers.
+pub(crate) fn bd_spec(w: u32, h: u32, rate: FrameRate, audio: Option<&MpegAudio>, channels: usize, chapters: &[u64]) -> Result<cfa4_bluray::DiscSpec> {
+    let (format, rate) = bd_picture(w, h, rate)?;
+    let audio = match audio {
+        None => Vec::new(),
+        Some(MpegAudio::Ac3(enc)) => {
+            if enc.sample_rate() != 48_000 {
+                return Err(ExportError::Unsupported(format!("Blu-ray audio runs at 48 kHz, not {} Hz", enc.sample_rate())));
+            }
+            if !matches!(channels, 1 | 2 | 6) {
+                return Err(ExportError::Unsupported(format!("Blu-ray AC-3 audio is mono, stereo or 5.1, not {channels} channels")));
+            }
+            vec![cfa4_bluray::Audio { codec: cfa4_bluray::AudioCodec::Ac3, channels: u8::try_from(channels).unwrap_or(2), language: *b"und" }]
+        }
+        Some(_) => return Err(ExportError::Unsupported("Blu-ray export carries AC-3 audio (LPCM, DTS and TrueHD are not written yet)".into())),
+    };
+    let mut starts = vec![0u64];
+    starts.extend(chapters.iter().copied().filter(|c| *c > 0));
+    starts.sort_unstable();
+    starts.dedup();
+    Ok(cfa4_bluray::DiscSpec {
+        video: cfa4_bluray::Video { codec: cfa4_bluray::VideoCodec::Mpeg2, format, rate, widescreen: true },
+        audio,
+        chapters: starts,
+    })
+}
+
+/// The disc description handed to [`MpegMux::new`] for a disc folder.
+pub(crate) enum Disc {
+    Dvd(cfa4_dvd::TitleSetSpec),
+    Bluray(cfa4_bluray::DiscSpec),
+}
+
 enum Sink {
     Es(Out),
     Mux(Box<Muxer<Out>>),
@@ -240,6 +314,7 @@ pub(crate) struct MpegMux {
     /// (interleaved samples).
     pending: Vec<i32>,
     dvd: Option<DvdStage>,
+    bd: Option<BdStage>,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -257,20 +332,39 @@ fn to_90k(n: i64, num: i64, den: i64) -> i64 {
 }
 
 impl MpegMux {
-    /// `dvd` is the title set of a DVD-Video export ([`dvd_spec`]), required for
-    /// [`Mpeg2Container::Dvd`] and unused otherwise. `video` are the encoder's parameters: its VBV
+    /// `disc` is the title set of a DVD-Video export ([`dvd_spec`]) or the description of a Blu-ray
+    /// export ([`bd_spec`]), required for [`Mpeg2Container::Dvd`] / [`Mpeg2Container::Bdmv`] and
+    /// unused otherwise. `video` are the encoder's parameters: its VBV
     /// is the video buffer of the transport stream (T-STD) and of a program stream (P-STD).
     pub fn new(
         settings: &ExportSettings,
         rate: FrameRate,
         audio: Option<MpegAudio>,
         mux_rate: u64,
-        dvd: Option<cfa4_dvd::TitleSetSpec>,
+        disc: Option<Disc>,
         video: Option<crate::MpegVideoInfo>,
     ) -> Result<Self> {
         let container = Mpeg2Container::of(settings);
         let mut stage = None;
-        let out = if container == Mpeg2Container::Dvd {
+        let mut bd_stage = None;
+        let (dvd, bd) = match disc {
+            Some(Disc::Dvd(d)) => (Some(d), None),
+            Some(Disc::Bluray(b)) => (None, Some(b)),
+            None => (None, None),
+        };
+        let out = if container == Mpeg2Container::Bdmv {
+            let spec = bd.ok_or_else(|| ExportError::Encode("internal: a Blu-ray export needs its disc description".into()))?;
+            if settings.sink.is_some() || settings.output_file.is_some() {
+                return Err(ExportError::Unsupported("a Blu-ray folder is written to disk, not to a stream or a sink".into()));
+            }
+            let dir = std::path::PathBuf::from(&settings.path);
+            let stream = dir.join("BDMV").join("STREAM");
+            std::fs::create_dir_all(&stream).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
+            let clip = stream.join("00000.m2ts");
+            let out = Out::create_path(settings, &clip.to_string_lossy())?;
+            bd_stage = Some(BdStage { dir, clip, spec });
+            out
+        } else if container == Mpeg2Container::Dvd {
             let spec = dvd.ok_or_else(|| ExportError::Encode("internal: a DVD-Video export needs its title set".into()))?;
             if settings.sink.is_some() || settings.output_file.is_some() {
                 return Err(ExportError::Unsupported("a DVD-Video folder is written to disk, not to a stream or a sink".into()));
@@ -297,6 +391,17 @@ impl MpegMux {
                     _ => {}
                 }
                 Sink::Mux(Box::new(Muxer::new_dvd(out, &streams).map_err(mux_err)?))
+            }
+            Mpeg2Container::Bdmv => {
+                let mut streams = vec![MuxCodec::Mpeg2Video];
+                if matches!(audio, Some(MpegAudio::Ac3(_))) {
+                    streams.push(MuxCodec::Ac3);
+                }
+                let mut mux = Muxer::new_bluray(out, &streams, mux_rate).map_err(mux_err)?;
+                if let Some(b) = video.and_then(|v| VideoBuffers::mpeg2(v.profile_and_level, v.vbv_buffer_bits, v.bit_rate)) {
+                    mux.set_video_buffers(b);
+                }
+                Sink::Mux(Box::new(mux))
             }
             c => {
                 let mut streams = vec![MuxCodec::Mpeg2Video];
@@ -335,7 +440,7 @@ impl MpegMux {
             }
         };
         let audio = if container.has_audio() { audio } else { None };
-        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage })
+        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage, bd: bd_stage })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
@@ -456,6 +561,7 @@ impl MpegMux {
         const SEQUENCE_END: [u8; 4] = [0, 0, 1, 0xB7];
         let io = |e: std::io::Error| ExportError::Io(e.to_string());
         let stage = self.dvd.take();
+        let bd = self.bd.take();
         let out = match self.sink {
             Sink::Es(mut out) => {
                 out.write_all(&SEQUENCE_END).map_err(io)?;
@@ -479,6 +585,16 @@ impl MpegMux {
                 m.finish().map_err(mux_err)?
             }
         };
+        if let Some(bd) = bd {
+            let clip = bd.clip.to_string_lossy().into_owned();
+            out.publish(&clip)?;
+            let authored = cfa4_bluray::write_disc(&bd.dir, &bd.spec).map_err(|e| ExportError::Encode(format!("Blu-ray authoring: {e}")));
+            if authored.is_err() {
+                let _ = std::fs::remove_file(&bd.clip);
+            }
+            authored?;
+            return Ok(dir_bytes(&bd.dir));
+        }
         let Some(stage) = stage else { return out.finish(settings) };
         let vob = stage.vob.to_string_lossy().into_owned();
         out.publish(&vob)?;
@@ -493,6 +609,18 @@ impl MpegMux {
         }
         Ok(bytes)
     }
+}
+
+/// Bytes of all the files below `dir`.
+fn dir_bytes(dir: &std::path::Path) -> u64 {
+    let Ok(rd) = std::fs::read_dir(dir) else { return 0 };
+    rd.flatten()
+        .map(|e| match e.metadata() {
+            Ok(m) if m.is_dir() => dir_bytes(&e.path()),
+            Ok(m) => m.len(),
+            Err(_) => 0,
+        })
+        .sum()
 }
 
 /// Interleaved samples (`ch` channels, whole frames; 20 and 24 bits: an even number of them) as

@@ -1151,7 +1151,7 @@ impl ExportSettings {
                 return Err(ExportError::Unsupported("MPEG-2 export encodes to an average bitrate: choose CBR or VBR, 1 pass".into()));
             }
             if self.format == Format::Mpeg2 && !self.mpeg2_container.trim().is_empty() && Mpeg2Container::from_name(&self.mpeg2_container).is_none() {
-                return Err(ExportError::Unsupported(format!("unknown MPEG-2 container {:?}: choose ps, ts, m2ts, es or dvd", self.mpeg2_container)));
+                return Err(ExportError::Unsupported(format!("unknown MPEG-2 container {:?}: choose ps, ts, m2ts, es, dvd or bdmv", self.mpeg2_container)));
             }
             if self.format == Format::Mpeg2
                 && self.has_audio()
@@ -1909,6 +1909,8 @@ impl VideoEncoder for D10Encoder {
 /// Most kbit/s of DVD-Video video: the disc's 9.8 Mbit/s limit less room for the audio and the
 /// navigation packs in the 10.08 Mbit/s multiplex.
 const DVD_MAX_VIDEO_KBPS: u32 = 9_000;
+/// Blu-ray video peak: 40 Mbit/s (BD-ROM, BDA white paper).
+const BD_MAX_VIDEO_KBPS: u32 = 40_000;
 
 fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
     if format != Format::Mpeg2 {
@@ -1939,6 +1941,19 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
                 )));
             }
         }
+        let bd = Mpeg2Container::of(s) == Mpeg2Container::Bdmv;
+        if bd {
+            mpeg_out::bd_picture(w, h, rate)?;
+            if s.mpeg2_422 {
+                return Err(ExportError::Unsupported("Blu-ray video is MPEG-2 Main Profile 4:2:0".into()));
+            }
+            if s.mpeg2_quantizer.is_some() {
+                return Err(ExportError::Unsupported(format!("Blu-ray video needs a bit rate (at most {BD_MAX_VIDEO_KBPS} kbps), not a fixed quantiser")));
+            }
+            if s.bitrate_kbps > BD_MAX_VIDEO_KBPS || s.max_bitrate_kbps.is_some_and(|m| m > BD_MAX_VIDEO_KBPS) {
+                return Err(ExportError::Unsupported(format!("Blu-ray video is at most {BD_MAX_VIDEO_KBPS} kbps")));
+            }
+        }
         let mut cfg = cfa4_mpeg2v::encode::Config::new(w, h, rate.num as u32, rate.den as u32);
         cfg.rate = match s.mpeg2_quantizer {
             Some(q) => cfa4_mpeg2v::encode::Rate::Quantizer(q.clamp(1, 31)),
@@ -1950,7 +1965,7 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
                     BitrateMode::Cbr => cfa4_mpeg2v::encode::Rate::Cbr { bits_per_second: bps, buffer_bits: 0 },
                     _ => {
                         let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).map_or(bps * 3 / 2, |m| u64::from(m) * 1000);
-                        let max = if dvd { max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000) } else { max };
+                        let max = if dvd { max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000) } else if bd { max.min(u64::from(BD_MAX_VIDEO_KBPS) * 1000) } else { max };
                         cfa4_mpeg2v::encode::Rate::ConstrainedVbr { bits_per_second: bps, max_bits_per_second: max, buffer_bits: 0 }
                     }
                 }
@@ -3278,7 +3293,7 @@ fn av1_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
 /// [`MarkerKind::Chapter`]: cfa4_project::MarkerKind::Chapter
 pub fn export_chapters(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Vec<cfa4_isobmff::Chapter> {
     // a DVD-Video title always has its chapters
-    let dvd = settings.format == Format::Mpeg2 && Mpeg2Container::of(settings) == Mpeg2Container::Dvd;
+    let dvd = settings.format == Format::Mpeg2 && matches!(Mpeg2Container::of(settings), Mpeg2Container::Dvd | Mpeg2Container::Bdmv);
     let Some(q) = project.sequence(seq).filter(|_| settings.chapters || dvd) else { return Vec::new() };
     let end = range.start.0.saturating_add(range.duration.0);
     let mut marks: Vec<&cfa4_project::Marker> =
