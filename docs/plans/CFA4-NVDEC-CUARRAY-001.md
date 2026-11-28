@@ -88,4 +88,4 @@ Encoding a Qt6 GUI-ban, automation id `settings.playback.nvdecCudaArray`), a `pe
 `scripts/dev/measure-nvdec-cuarray.sh` szerint ([jelentés](../audit/nvdec-cuarray-measure-20261128T212118Z.md)):
 N3 – H.264 8 bit és HEVC Main 10, 1080p és 2160p: bitre azonos; N4 – a CUDA-tömbös kimenet a
 visszamásolással 5–14 %-kal lassabb és több CPU-időt használ. Az E2 szerint az alapérték **ki marad**;
-a GPU-interop (CUDA ↔ Vulkan) külön tervbe kerül.
+a GPU-interop (CUDA ↔ Vulkan) külön tervbe kerül: [CFA4-GPU-INTEROP-001](CFA4-GPU-INTEROP-001.md).
