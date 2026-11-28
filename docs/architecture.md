@@ -372,6 +372,12 @@ file ──► codecs (MP4/MOV, MKV, audio)        demux + decode, GOP-aware see
   encoder's own conversion, and produces the H.264 samples and `avcC` of an MP4 / MOV. It declines
   (the software encoder runs, counted in `export.hardware.declined`) two-pass VBR, HDR, MXF,
   interlaced output, sizes outside NVENC's limits, and systems without an NVIDIA GPU or driver.
+  API 13.1 quality options (`ExportSettings.hardwareTuning`, engine params `hwTuning`, `hwLookahead`,
+  `hwUniDirectionalB`; plan CFA4-NVENC-131-002 step a): ultra high quality tuning (HEVC, Turing or newer,
+  read from the CUDA compute capability), lookahead level and uni-directional B. The defaults write today's
+  stream. `export.hardwareCaps` says which of them this machine offers (the Qt6 rows `export.video.hw*`
+  show only those, for H.265 with hardware encoding on); chosen options the encoder cannot take are an
+  error naming the reason, never a silent fallback to the software encoder.
   A failure during an export ends it with an error: the software encoder cannot take over a hardware
   stream. The same NVENC session also encodes H.265 (HEVC Main 8-bit 4:2:0 SDR, or Main 10 HDR: PQ / HLG,
   BT.2020, limited range, from the float R'G'B' pictures through `rgbf_to_yuv420_10` into P010 input

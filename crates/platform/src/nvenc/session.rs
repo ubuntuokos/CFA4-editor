@@ -139,6 +139,81 @@ pub struct Caps {
     pub max_bframes: u32,
     pub min_size: (u32, u32),
     pub max_size: (u32, u32),
+    /// API 13.1 only (zero / false at 12.1): the highest lookahead level the encoder takes.
+    pub max_lookahead_level: u32,
+    /// API 13.1 only: uni-directional B-frames.
+    pub uni_directional_b: bool,
+    /// API 13.1, HEVC, and a Turing or newer GPU (CUDA compute capability 7.5 or higher): the
+    /// ultra high quality tuning. The header has no capability for it (plan CFA4-NVENC-131-002).
+    pub ultra_high_quality: bool,
+}
+
+/// The lookahead levels of API 13.1 (`NV_ENC_LOOKAHEAD_LEVEL`): 0 to 3, or the encoder's choice.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lookahead {
+    Level(u8),
+    Auto,
+}
+
+impl Lookahead {
+    fn code(self) -> u32 {
+        match self {
+            Lookahead::Level(l) => u32::from(l),
+            Lookahead::Auto => NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT,
+        }
+    }
+}
+
+/// The API 13.1 quality options (plan CFA4-NVENC-131-002, step a). The default touches nothing: the
+/// stream is the one the 12.1 settings make.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Tuning13 {
+    /// `NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY` instead of high quality (HEVC only).
+    pub ultra_high_quality: bool,
+    /// `NV_ENC_RC_PARAMS::lookaheadLevel`.
+    pub lookahead: Option<Lookahead>,
+    /// `enableUniDirectionalB`: B-frames whose two references are both in the past.
+    pub uni_directional_b: bool,
+}
+
+impl Tuning13 {
+    /// No option is set.
+    pub fn is_default(&self) -> bool {
+        *self == Tuning13::default()
+    }
+
+    /// Say why the encoder cannot take these options, or `Ok`.
+    pub fn check(&self, api: ApiLevel, codec: Codec, caps: &Caps) -> Result<(), String> {
+        if self.is_default() {
+            return Ok(());
+        }
+        if api < ApiLevel::V13_1 {
+            return Err("the NVENC quality options need API 13.1 (a driver of version 610 or newer)".into());
+        }
+        if self.ultra_high_quality && !caps.ultra_high_quality {
+            return Err(if codec == Codec::Hevc {
+                "ultra high quality tuning needs a Turing or newer GPU".into()
+            } else {
+                "ultra high quality tuning is for H.265 only".into()
+            });
+        }
+        if let Some(l) = self.lookahead {
+            let code = l.code();
+            if code != NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT && code > NV_ENC_LOOKAHEAD_LEVEL_3 {
+                return Err(format!("lookahead level {code} (0 to 3, or automatic)"));
+            }
+            if code > 0 && caps.max_lookahead_level == 0 {
+                return Err("this GPU's encoder has no lookahead levels".into());
+            }
+            if code != NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT && code > caps.max_lookahead_level {
+                return Err(format!("lookahead level {code} (this encoder takes up to {})", caps.max_lookahead_level));
+            }
+        }
+        if self.uni_directional_b && !caps.uni_directional_b {
+            return Err("this GPU's encoder has no uni-directional B-frames".into());
+        }
+        Ok(())
+    }
 }
 
 /// Encoder settings (already validated by the caller).
@@ -165,6 +240,8 @@ pub struct Params {
     pub sar: Option<(u32, u32)>,
     /// B-frames between references (0 or 1).
     pub bframes: u32,
+    /// API 13.1 quality options.
+    pub tuning: Tuning13,
 }
 
 /// An input buffer locked for writing: NV12 (or P010) rows go to `data` at `pitch` bytes per row, the
@@ -219,6 +296,8 @@ pub struct Session {
     hdr_cll: Option<Box<CONTENT_LIGHT_LEVEL>>,
     /// Pictures submitted, and the distance between IDR pictures (to know which pictures get the SEI).
     submitted: u64,
+    /// API 13.1 quality options are on: pictures then carry a frame index (`frameIdx`, 0, 1, 2, ...).
+    indexed: bool,
     gop: u64,
 }
 
@@ -289,6 +368,7 @@ impl Session {
             hdr_md: None,
             hdr_cll: None,
             submitted: 0,
+            indexed: false,
             gop: 1,
         })
     }
@@ -310,12 +390,17 @@ impl Session {
                 Ok(v.max(0) as u32)
             }
         };
+        let v13 = self.api.level >= ApiLevel::V13_1;
         Ok(Caps {
             // a failing query means no 10-bit encoder
             ten_bit: get(NV_ENC_CAPS_SUPPORT_10BIT_ENCODE).unwrap_or(0) != 0,
             max_bframes: get(NV_ENC_CAPS_NUM_MAX_BFRAMES)?,
             min_size: (get(NV_ENC_CAPS_WIDTH_MIN)?, get(NV_ENC_CAPS_HEIGHT_MIN)?),
             max_size: (get(NV_ENC_CAPS_WIDTH_MAX)?, get(NV_ENC_CAPS_HEIGHT_MAX)?),
+            // the 13.1 capabilities do not exist at 12.1 (a query for them would be refused)
+            max_lookahead_level: if v13 { get(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL).unwrap_or(0) } else { 0 },
+            uni_directional_b: v13 && get(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B).unwrap_or(0) != 0,
+            ultra_high_quality: v13 && codec == Codec::Hevc && self._device.compute_capability().is_ok_and(|cc| cc >= (7, 5)),
         })
     }
 
@@ -331,6 +416,11 @@ impl Session {
         if p.ten_bit && p.rgba_input {
             return Err("RGBA input is 8-bit only".into());
         }
+        if !p.tuning.is_default() {
+            let caps = self.caps(p.codec)?;
+            p.tuning.check(self.api.level, p.codec, &caps)?;
+        }
+        let tuning_info = if p.tuning.ultra_high_quality { NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY } else { NV_ENC_TUNING_INFO_HIGH_QUALITY };
         (self.fmt, self.bytes_per_sample) = match (p.ten_bit, p.rgba_input) {
             (true, _) => (NV_ENC_BUFFER_FORMAT_YUV420_10BIT, 2),
             (false, true) => (NV_ENC_BUFFER_FORMAT_ABGR, 4),
@@ -338,6 +428,7 @@ impl Session {
         };
         self.gop = u64::from(p.gop.max(1));
         self.submitted = 0;
+        self.indexed = p.tuning.ultra_high_quality || p.tuning.lookahead.is_some();
         // the SEI payloads: heap blocks that outlive every picture (see the field documentation)
         // at API 13.1 the encoder writes the HDR10 mastering display and content light level SEI itself
         let (md, cll, sei) = if self.api.level >= ApiLevel::V13_1 { native_hdr(&p.signal.sei) } else { (None, None, p.signal.sei.clone()) };
@@ -358,7 +449,7 @@ impl Session {
             let mut preset: Box<NV_ENC_PRESET_CONFIG> = Box::new(std::mem::zeroed());
             preset.version = self.api.ver.preset_config;
             preset.presetCfg.version = self.api.ver.config;
-            let s = preset_fn(self.enc, p.codec.guid(), NV_ENC_PRESET_P5_GUID, NV_ENC_TUNING_INFO_HIGH_QUALITY, &mut *preset);
+            let s = preset_fn(self.enc, p.codec.guid(), NV_ENC_PRESET_P5_GUID, tuning_info, &mut *preset);
             if s != NV_ENC_SUCCESS {
                 return Err(status("reading the encoder preset", s, self.enc, self.api));
             }
@@ -381,6 +472,9 @@ impl Session {
             // a one-second buffer, the usual for streaming-style rate control
             rc.vbvBufferSize = rc.maxBitRate;
             rc.vbvInitialDelay = rc.vbvBufferSize;
+            if let Some(l) = p.tuning.lookahead {
+                rc.set_lookahead_level(l.code());
+            }
             match p.codec {
                 Codec::H264 => {
                     let h = &mut cfg.encodeCodecConfig.h264Config;
@@ -463,7 +557,10 @@ impl Session {
             init.frameRateDen = p.fps.1;
             init.enablePTD = 1;
             init.encodeConfig = &mut *cfg;
-            init.tuningInfo = NV_ENC_TUNING_INFO_HIGH_QUALITY;
+            init.tuningInfo = tuning_info;
+            if p.tuning.uni_directional_b {
+                init.flags |= INIT_ENABLE_UNIDIRECTIONAL_B;
+            }
             init.bufferFormat = self.fmt;
             let s = init_fn(self.enc, &mut *init);
             if s != NV_ENC_SUCCESS {
@@ -580,6 +677,8 @@ impl Session {
         // IDR pictures (every `gop` pictures from the first, in submission = display order) carry the SEI messages
         let has_sei = !self.sei_array.is_empty() || self.hdr_md.is_some() || self.hdr_cll.is_some();
         let idr = has_sei && self.submitted.is_multiple_of(self.gop);
+        // lookahead and the UHQ tuning need the frame index, increasing from 0 (header: NV_ENC_PIC_PARAMS::frameIdx)
+        let frame_idx = if self.indexed { u32::try_from(self.submitted).unwrap_or(u32::MAX) } else { 0 };
         self.submitted = self.submitted.saturating_add(1);
         // SAFETY: a zeroed parameter block with its version; the buffers are this session's. The SEI
         // descriptor array and the payload bytes it points to are heap blocks owned by `self`, which
@@ -607,6 +706,7 @@ impl Session {
             e.bufferFmt = self.fmt;
             e.pictureStruct = NV_ENC_PIC_STRUCT_FRAME;
             e.inputTimeStamp = pts;
+            e.frameIdx = frame_idx;
             e.inputDuration = 1;
             encode(self.enc, &mut e)
         };
@@ -716,5 +816,56 @@ mod level_tests {
         // a malformed payload is left to the SEI array instead of being guessed at
         let (m, c, rest) = native_hdr(&[Sei { payload_type: 137, payload: vec![0; 5] }, Sei { payload_type: 144, payload: vec![0; 3] }]);
         assert!(m.is_none() && c.is_none() && rest.len() == 2);
+    }
+}
+
+#[cfg(test)]
+mod tuning_tests {
+    use super::*;
+
+    fn caps(max_lookahead_level: u32, uni_directional_b: bool, ultra_high_quality: bool) -> Caps {
+        Caps { ten_bit: true, max_bframes: 4, min_size: (128, 128), max_size: (8192, 8192), max_lookahead_level, uni_directional_b, ultra_high_quality }
+    }
+
+    #[test]
+    fn the_default_needs_nothing() {
+        assert!(Tuning13::default().is_default());
+        assert!(Tuning13::default().check(ApiLevel::V12_1, Codec::H264, &caps(0, false, false)).is_ok());
+    }
+
+    #[test]
+    fn the_options_need_api_13_1() {
+        let t = Tuning13 { uni_directional_b: true, ..Tuning13::default() };
+        let e = t.check(ApiLevel::V12_1, Codec::Hevc, &caps(3, true, true)).unwrap_err();
+        assert!(e.contains("13.1"), "{e}");
+        assert!(t.check(ApiLevel::V13_1, Codec::Hevc, &caps(3, true, true)).is_ok());
+    }
+
+    #[test]
+    fn ultra_high_quality_is_hevc_on_turing_or_newer() {
+        let t = Tuning13 { ultra_high_quality: true, ..Tuning13::default() };
+        assert!(t.check(ApiLevel::V13_1, Codec::Hevc, &caps(3, true, true)).is_ok());
+        let e = t.check(ApiLevel::V13_1, Codec::Hevc, &caps(3, true, false)).unwrap_err();
+        assert!(e.contains("Turing"), "{e}");
+        let e = t.check(ApiLevel::V13_1, Codec::H264, &caps(3, true, false)).unwrap_err();
+        assert!(e.contains("H.265"), "{e}");
+    }
+
+    #[test]
+    fn the_lookahead_level_stays_within_what_the_encoder_takes() {
+        let level = |l| Tuning13 { lookahead: Some(l), ..Tuning13::default() };
+        let c = caps(2, false, false);
+        assert!(level(Lookahead::Level(2)).check(ApiLevel::V13_1, Codec::Hevc, &c).is_ok());
+        assert!(level(Lookahead::Auto).check(ApiLevel::V13_1, Codec::Hevc, &c).is_ok());
+        assert!(level(Lookahead::Level(3)).check(ApiLevel::V13_1, Codec::Hevc, &c).is_err());
+        assert!(level(Lookahead::Level(9)).check(ApiLevel::V13_1, Codec::Hevc, &c).is_err());
+        assert!(level(Lookahead::Level(1)).check(ApiLevel::V13_1, Codec::Hevc, &caps(0, false, false)).is_err(), "no lookahead levels at all");
+        assert!(level(Lookahead::Level(0)).check(ApiLevel::V13_1, Codec::Hevc, &caps(0, false, false)).is_ok(), "level 0 is off");
+    }
+
+    #[test]
+    fn uni_directional_b_needs_its_capability() {
+        let t = Tuning13 { uni_directional_b: true, ..Tuning13::default() };
+        assert!(t.check(ApiLevel::V13_1, Codec::H264, &caps(3, false, false)).is_err());
     }
 }

@@ -13,13 +13,13 @@
 //! two write different streams.
 
 use cfa4_export::{
-    BitrateMode, ColorSignal, EncodedPacket, EncoderFrame, ExportError, ExportSettings, FieldOrder, Format, H264Pass, H264Profile, HardwareEncoding, Result,
-    VideoEncoder,
+    BitrateMode, ColorSignal, EncodedPacket, EncoderFrame, ExportError, ExportSettings, FieldOrder, Format, H264Pass, H264Profile, HardwareEncoding,
+    HardwareLookahead, HardwareQuality, HardwareTuning, Result, VideoEncoder,
 };
 use cfa4_isobmff::{AvcConfig, SampleEntry};
 use cfa4_time::FrameRate;
 
-use super::{Codec, Config, Nvenc, Profile, Sei, Signal};
+use super::{Codec, Config, Lookahead, Nvenc, Profile, Sei, Signal, Tuning13};
 
 /// The NVENC export encoder.
 struct NvencEncoder {
@@ -137,6 +137,32 @@ impl VideoEncoder for NvencEncoder {
     }
 }
 
+/// The API 13.1 options of the export settings as the encoder takes them.
+fn tuning_of(t: &HardwareTuning) -> Tuning13 {
+    Tuning13 {
+        ultra_high_quality: t.quality == HardwareQuality::UltraHighQuality,
+        lookahead: match t.lookahead {
+            HardwareLookahead::Default => None,
+            HardwareLookahead::Off => Some(Lookahead::Level(0)),
+            HardwareLookahead::Level1 => Some(Lookahead::Level(1)),
+            HardwareLookahead::Level2 => Some(Lookahead::Level(2)),
+            HardwareLookahead::Level3 => Some(Lookahead::Level(3)),
+            HardwareLookahead::Auto => Some(Lookahead::Auto),
+        },
+        uni_directional_b: t.uni_directional_b,
+    }
+}
+
+/// What a refused hardware request becomes. Normally the software encoder takes over (the reason is
+/// logged and counted); an export that chose quality options only the hardware encoder has gets an
+/// error naming the reason instead of a different encoder (plan CFA4-NVENC-131-002).
+fn refused(s: &ExportSettings, why: &str) -> Option<Result<Box<dyn VideoEncoder>>> {
+    if s.hardware_encoding == HardwareEncoding::Auto && !tuning_of(&s.hardware_tuning).is_default() {
+        return Some(Err(ExportError::Encode(format!("hardware encoding with the chosen quality options is not possible: {why}"))));
+    }
+    None
+}
+
 /// Why NVENC does not take this export (the software encoder does, for H.264), or the encoder's
 /// configuration.
 fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> std::result::Result<Config, String> {
@@ -198,6 +224,7 @@ fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -
         level: if hevc { None } else { s.h264_level },
         sar: s.pixel_aspect,
         bframes: true,
+        tuning: tuning_of(&s.hardware_tuning),
     })
 }
 
@@ -252,7 +279,7 @@ fn factory_with(
     let declined = |why: &str| {
         log::info!("hardware encoding declined: {why}");
         cfa4_export::note_hw_encode_declined();
-        None
+        refused(s, why)
     };
     let cfg = match config(format, w, h, rate, s) {
         Ok(c) => c,
@@ -273,7 +300,7 @@ fn hevc_factory(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<R
     let declined = |why: &str| {
         log::info!("hardware H.265 encoding declined: {why}");
         cfa4_export::note_hw_encode_declined();
-        None
+        refused(s, why)
     };
     let cfg = match config(Format::Hevc, w, h, rate, s) {
         Ok(c) => c,
@@ -287,7 +314,7 @@ fn hevc_factory(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<R
         // no HEVC encoder here at all: not a hardware attempt (the software encoder runs)
         Err(why) if !super::hevc_available() => {
             log::info!("no hardware H.265 encoder: {why}");
-            None
+            refused(s, &why)
         }
         Err(why) => declined(&why),
     }
@@ -296,6 +323,23 @@ fn hevc_factory(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<R
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tuning_options_map_to_the_encoder_and_never_fall_back_silently() {
+        assert!(tuning_of(&HardwareTuning::default()).is_default());
+        let t = tuning_of(&HardwareTuning { quality: HardwareQuality::UltraHighQuality, lookahead: HardwareLookahead::Level2, uni_directional_b: true });
+        assert!(t.ultra_high_quality && t.uni_directional_b);
+        assert_eq!(t.lookahead, Some(Lookahead::Level(2)));
+        assert_eq!(tuning_of(&HardwareTuning { lookahead: HardwareLookahead::Auto, ..Default::default() }).lookahead, Some(Lookahead::Auto));
+        // default tuning: a refused request goes to the software encoder; chosen options give an error
+        let mut s = ExportSettings { hardware_encoding: HardwareEncoding::Auto, ..Default::default() };
+        assert!(refused(&s, "no GPU").is_none());
+        s.hardware_tuning.uni_directional_b = true;
+        let e = refused(&s, "no GPU").expect("an error").err().expect("an error").to_string();
+        assert!(e.contains("no GPU"), "{e}");
+        s.hardware_encoding = HardwareEncoding::Off;
+        assert!(refused(&s, "no GPU").is_none());
+    }
 
     #[test]
     fn off_and_unsupported_settings_never_open_the_driver() {

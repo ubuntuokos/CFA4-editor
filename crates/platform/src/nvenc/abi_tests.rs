@@ -56,6 +56,9 @@ fn layouts_match_the_header() {
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, targetQuality), 88, "NV_ENC_RC_PARAMS.targetQuality");
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, targetQualityLSB), 89, "NV_ENC_RC_PARAMS.targetQualityLSB");
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, lookaheadDepth), 90, "NV_ENC_RC_PARAMS.lookaheadDepth");
+    // API 13.1 `lookaheadLevel` sits in the first word of `reserved` (header offset 112, struct size 128)
+    assert_eq!(offset_of!(NV_ENC_RC_PARAMS, reserved), 112, "NV_ENC_RC_PARAMS.lookaheadLevel");
+    assert_eq!(size_of::<NV_ENC_RC_PARAMS>(), 128, "NV_ENC_RC_PARAMS");
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, lowDelayKeyFrameScale), 92, "NV_ENC_RC_PARAMS.lowDelayKeyFrameScale");
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, yDcQPIndexOffset), 93, "NV_ENC_RC_PARAMS.yDcQPIndexOffset");
     assert_eq!(offset_of!(NV_ENC_RC_PARAMS, uDcQPIndexOffset), 94, "NV_ENC_RC_PARAMS.uDcQPIndexOffset");

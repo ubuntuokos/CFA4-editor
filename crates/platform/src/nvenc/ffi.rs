@@ -206,7 +206,10 @@ pub const NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY: u32 = 5;
 pub const NV_ENC_BIT_DEPTH_8: u32 = 8;
 pub const NV_ENC_BIT_DEPTH_10: u32 = 10;
 /// `NV_ENC_LOOKAHEAD_LEVEL` (API 13.1 `lookaheadLevel`).
+pub const NV_ENC_LOOKAHEAD_LEVEL_3: u32 = 3;
 pub const NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT: u32 = 15;
+/// `NV_ENC_INITIALIZE_PARAMS::enableUniDirectionalB` (API 13.1), a bit of `flags`.
+pub const INIT_ENABLE_UNIDIRECTIONAL_B: u32 = 1 << 12;
 pub const NV_ENC_PIC_STRUCT_FRAME: u32 = 1;
 pub const NV_ENC_PIC_TYPE_P: u32 = 0;
 pub const NV_ENC_PIC_TYPE_B: u32 = 1;
@@ -244,6 +247,10 @@ pub const NV_ENC_VUI_MATRIX_COEFFS_BT2020_NCL: u32 = 9;
 pub const NV_ENC_CAPS_NUM_MAX_BFRAMES: u32 = 0;
 pub const NV_ENC_CAPS_SUPPORTED_RATECONTROL_MODES: u32 = 1;
 pub const NV_ENC_CAPS_SUPPORT_10BIT_ENCODE: u32 = 39;
+/// API 13.1: the highest `NV_ENC_LOOKAHEAD_LEVEL` the encoder takes (0 = none).
+pub const NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL: u32 = 56;
+/// API 13.1: uni-directional B-frames (both references from the past).
+pub const NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B: u32 = 57;
 pub const NV_ENC_CAPS_WIDTH_MAX: u32 = 16;
 pub const NV_ENC_CAPS_HEIGHT_MAX: u32 = 17;
 pub const NV_ENC_CAPS_WIDTH_MIN: u32 = 45;
@@ -321,7 +328,16 @@ pub struct NV_ENC_RC_PARAMS {
     pub cbQPIndexOffset: i8,
     pub crQPIndexOffset: i8,
     pub reserved2: u16,
+    /// API 13.1: `reserved[0]` is `lookaheadLevel` (offset 112), the rest are the MV-HEVC view
+    /// bit-rate ratios and reserved words. Zero at 12.1.
     pub reserved: [u32; 4],
+}
+
+impl NV_ENC_RC_PARAMS {
+    /// Set the API 13.1 `lookaheadLevel` (`NV_ENC_LOOKAHEAD_LEVEL_0..=3` or `_AUTOSELECT`).
+    pub fn set_lookahead_level(&mut self, level: u32) {
+        self.reserved[0] = level;
+    }
 }
 
 pub const RC_ENABLE_AQ: u32 = 1 << 3;

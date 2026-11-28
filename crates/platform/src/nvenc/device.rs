@@ -15,6 +15,10 @@ mod cuda {
     type Push = unsafe extern "C" fn(*mut c_void) -> i32;
     type Pop = unsafe extern "C" fn(*mut *mut c_void) -> i32;
     type CopyToHost = unsafe extern "C" fn(*mut c_void, u64, usize) -> i32;
+    type Attribute = unsafe extern "C" fn(*mut i32, i32, i32) -> i32;
+    /// `CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR` / `_MINOR` of the CUDA driver API.
+    const COMPUTE_CAPABILITY_MAJOR: i32 = 75;
+    const COMPUTE_CAPABILITY_MINOR: i32 = 76;
 
     /// A thread-local context stack entry; it cannot move to another thread.
     pub struct Current<'a> {
@@ -66,6 +70,24 @@ mod cuda {
         }
         pub fn as_raw(&self) -> *mut c_void {
             self.context
+        }
+
+        /// The GPU's CUDA compute capability as `(major, minor)`: Turing is 7.5, Ampere 8.x.
+        pub fn compute_capability(&self) -> Result<(i32, i32), String> {
+            // SAFETY: `cuDeviceGetAttribute(int *pi, CUdevice_attribute attrib, CUdevice dev)` from the
+            // CUDA driver API reference; `pi` is a live local and the library outlives the call.
+            unsafe {
+                let attribute: libloading::Symbol<'_, Attribute> = self._library.get(b"cuDeviceGetAttribute\0").map_err(|e| e.to_string())?;
+                let read = |which: i32| -> Result<i32, String> {
+                    let mut v = 0i32;
+                    let st = attribute(&mut v, which, self.ordinal);
+                    if st != 0 {
+                        return Err(format!("cuDeviceGetAttribute failed ({st})"));
+                    }
+                    Ok(v)
+                };
+                Ok((read(COMPUTE_CAPABILITY_MAJOR)?, read(COMPUTE_CAPABILITY_MINOR)?))
+            }
         }
 
         pub fn push_current(&self) -> Result<Current<'_>, String> {

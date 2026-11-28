@@ -273,6 +273,20 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             other => serde_json::from_value(other.clone()).map_err(|_| bad(cmd, "hardwareEncoding: off | auto"))?,
         };
     }
+    if let Some(v) = p.get("hwTuning") {
+        settings.hardware_tuning.quality = serde_json::from_value(v.clone()).map_err(|_| bad(cmd, "hwTuning: highQuality | ultraHighQuality"))?;
+    }
+    if let Some(v) = p.get("hwLookahead") {
+        // a number 0..3 is understood too: 0 is off
+        let v = match v {
+            Value::Number(n) => Value::String(if n.as_u64() == Some(0) { "off".into() } else { n.to_string() }),
+            other => other.clone(),
+        };
+        settings.hardware_tuning.lookahead = serde_json::from_value(v).map_err(|_| bad(cmd, "hwLookahead: default | off | 1 | 2 | 3 | auto"))?;
+    }
+    if let Some(v) = p.get("hwUniDirectionalB") {
+        settings.hardware_tuning.uni_directional_b = v.as_bool().ok_or_else(|| bad(cmd, "hwUniDirectionalB: bool"))?;
+    }
     if let Some(v) = p.get("gpuRendering") {
         settings.gpu_rendering = match v {
             Value::Bool(on) => {
@@ -1619,6 +1633,13 @@ fn formats(_: &mut Session, _: &Value) -> Result<Value> {
     ))
 }
 
+/// Which API 13.1 hardware quality options this machine's encoder offers (plan CFA4-NVENC-131-002):
+/// `{ultraHighQuality, maxLookaheadLevel, uniDirectionalB}`, all off/0 without a hardware encoder.
+/// The panels ask once and show only the rows that are on.
+fn hardware_caps(_: &mut Session, _: &Value) -> Result<Value> {
+    serde_json::to_value(cfa4_export::hardware_caps()).map_err(|e| EngineError::Other(e.to_string()))
+}
+
 /// What an IAB source holds, for the DCP export's immersive audio (#343).
 fn iab_info(_: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.iabInfo";
@@ -1664,6 +1685,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.presets.import", "Import Export Presets", r#"{"path":str}"#, always, presets_import, true),
         spec("export.presets.export", "Export Export Presets", r#"{"path":str,"names":[str]?}"#, always, presets_export, false),
         spec("export.formats", "List Export Formats", "{}", always, formats, false),
+        spec("export.hardwareCaps", "Hardware Encoder Options", "{}", always, hardware_caps, false),
         spec("export.iabInfo", "Inspect IAB Source", r#"{"path":str}"#, always, iab_info, false),
         spec("export.resolve", "Resolve Export Settings", "{…settings params, \"path\":str?}", has_seq, resolve, false),
         spec(

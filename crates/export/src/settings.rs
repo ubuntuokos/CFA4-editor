@@ -78,6 +78,48 @@ pub enum HardwareEncoding {
     Auto,
 }
 
+/// Export ▸ Hardware encoding ▸ Quality tuning (NVENC API 13.1; plan CFA4-NVENC-131-002).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum HardwareQuality {
+    /// The tuning the hardware path always used.
+    #[default]
+    HighQuality,
+    /// Ultra high quality: slower, for latency-tolerant encoding; H.265 on a Turing or newer GPU.
+    UltraHighQuality,
+}
+
+/// Export ▸ Hardware encoding ▸ Lookahead level (NVENC API 13.1).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum HardwareLookahead {
+    /// Not touched: the encoder's own default.
+    #[default]
+    #[serde(rename = "default")]
+    Default,
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "1")]
+    Level1,
+    #[serde(rename = "2")]
+    Level2,
+    #[serde(rename = "3")]
+    Level3,
+    #[serde(rename = "auto")]
+    Auto,
+}
+
+/// The NVENC API 13.1 quality options of an export. The default changes nothing. Used only with
+/// [`HardwareEncoding::Auto`]; when the hardware encoder cannot take an option the export says so
+/// instead of silently using another encoder.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct HardwareTuning {
+    pub quality: HardwareQuality,
+    pub lookahead: HardwareLookahead,
+    /// B-frames whose two references are both in the past (better compression).
+    pub uni_directional_b: bool,
+}
+
 /// Whether the picture of an export may be composited on the GPU (`cfa4-gpu`'s off-screen
 /// compositor) instead of the CPU reference renderer. Auto = use the GPU when the app registered
 /// a GPU frame renderer and the machine has an adapter; the CPU result is the fallback either

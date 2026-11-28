@@ -42,7 +42,7 @@ use std::collections::VecDeque;
 
 use cfa4_isobmff::HevcConfig;
 
-pub use self::session::{Caps, Codec, Params, Sei, Signal};
+pub use self::session::{Caps, Codec, Lookahead, Params, Sei, Signal, Tuning13};
 use self::session::{Locked, Session, Submitted};
 
 /// H.264 profile (`profile_idc` 66 / 77 / 100), or HEVC Main (8-bit 4:2:0) / Main 10 (10-bit 4:2:0).
@@ -86,6 +86,8 @@ pub struct Config {
     pub sar: Option<(u32, u32)>,
     /// Allow one B-frame between references when the encoder and the profile support it.
     pub bframes: bool,
+    /// API 13.1 quality options; the default leaves the encoder as it is.
+    pub tuning: Tuning13,
 }
 
 /// One encoded picture in decoding order.
@@ -149,12 +151,35 @@ pub fn hevc_available() -> bool {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning13::default(),
         };
         let result = Nvenc::new(&probe);
         if let Err(why) = &result {
             log::info!("no hardware HEVC encoder: {why}");
         }
         result.is_ok()
+    })
+}
+
+/// The API 13.1 quality options this machine's encoder offers for HEVC, asked once (the answer is
+/// kept): a session is opened and its limits read. All off when HEVC encoding is not available.
+pub fn hardware_caps() -> cfa4_export::HardwareCaps {
+    static CAPS: std::sync::OnceLock<cfa4_export::HardwareCaps> = std::sync::OnceLock::new();
+    *CAPS.get_or_init(|| {
+        if !hevc_available() {
+            return Default::default();
+        }
+        match Session::open().and_then(|s| s.caps(Codec::Hevc)) {
+            Ok(c) => cfa4_export::HardwareCaps {
+                ultra_high_quality: c.ultra_high_quality,
+                max_lookahead_level: c.max_lookahead_level.min(3) as u8,
+                uni_directional_b: c.uni_directional_b,
+            },
+            Err(why) => {
+                log::info!("no hardware quality options: {why}");
+                Default::default()
+            }
+        }
     })
 }
 
@@ -202,6 +227,7 @@ pub fn hevc_hdr_available() -> bool {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning13::default(),
         };
         let result = Nvenc::with_signal(&probe, &Signal::default());
         if let Err(why) = &result {
@@ -299,6 +325,7 @@ impl Nvenc {
             level,
             sar: cfg.sar,
             bframes,
+            tuning: cfg.tuning,
         };
         session.initialize(&params, RING)?;
         let params = session.sequence_params()?;
@@ -737,8 +764,17 @@ mod tests {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning13::default(),
         };
-        let caps = |ten_bit| Caps { ten_bit, max_bframes: 2, min_size: (130, 128), max_size: (8192, 8192) };
+        let caps = |ten_bit| Caps {
+            ten_bit,
+            max_bframes: 2,
+            min_size: (130, 128),
+            max_size: (8192, 8192),
+            max_lookahead_level: 0,
+            uni_directional_b: false,
+            ultra_high_quality: false,
+        };
         assert!(check_caps(&caps(true), &cfg(Profile::HevcMain10)).is_ok());
         let e = check_caps(&caps(false), &cfg(Profile::HevcMain10)).unwrap_err();
         assert!(e.contains("10-bit"), "{e}");

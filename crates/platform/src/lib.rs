@@ -71,6 +71,7 @@ pub fn register() -> Availability {
         if routes::current().is_none_or(|r| r.hevc_encoder() == "nvenc") {
             cfa4_export::register_format_probe(cfa4_export::Format::Hevc, nvenc::hevc_available);
             cfa4_export::register_hdr_probe(cfa4_export::Format::Hevc, nvenc::hevc_hdr_available);
+            cfa4_export::register_hardware_caps_probe(nvenc::hardware_caps);
             log::info!("startup stage: scheduling NVENC HEVC probe");
             nvenc::warm_hevc_probe();
             log::info!("startup stage: NVENC HEVC probe scheduled");

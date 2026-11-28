@@ -52,6 +52,7 @@ from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
+from .export_hw import HardwareTuningRows
 from .export_rows import ExportRows
 from .preset_manager import PresetManager
 from .qc import QcDialog
@@ -684,6 +685,7 @@ class ExportDialog(QDialog):
         fv.addRow(tr("Quality"), self.quality)
         self.video_form = fv
         fv.addRow(self.hardware)
+        self.hw_rows = HardwareTuningRows(self, fv)
         audio = Section("audio", tr("Audio"), self)
         audio.setObjectName("export.audio")
         fa = QFormLayout(audio.body)
@@ -900,6 +902,8 @@ class ExportDialog(QDialog):
         for key, b in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
             b.toggled.connect(lambda _on, k=key: self._touch(k))
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
+        self.hardware.toggled.connect(lambda _on: self._sync_hardware_rows())
+        self.hw_rows.changed.connect(self._touch)
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
@@ -1023,6 +1027,7 @@ class ExportDialog(QDialog):
     def _load(self) -> None:
         self._loading = True
         self.engine.execute("export.formats", {}, on_reply=self._on_formats, on_error=self._error)
+        self.engine.execute("export.hardwareCaps", {}, on_reply=self._on_hardware_caps, on_error=lambda *_a: None)
         self.engine.execute("export.presets.list", {}, on_reply=self._on_presets, on_error=self._error)
 
     def _on_formats(self, result: Any, _b: bytes | None) -> None:
@@ -1044,6 +1049,15 @@ class ExportDialog(QDialog):
                 if isinstance(reason, str) and reason:
                     item.setToolTip(reason)
         self.format.blockSignals(False)
+
+    def _on_hardware_caps(self, result: Any, _b: bytes | None) -> None:
+        self.hw_rows.set_caps(result)
+        self._sync_hardware_rows()
+
+    def _sync_hardware_rows(self) -> None:
+        # only H.265 takes the API 13.1 options, and only with hardware encoding on
+        fmt = str(self.format.currentData() or "")
+        self.hw_rows.sync(fmt == "hevc" and self.hardware.isChecked())
 
     def _on_presets(self, result: Any, _b: bytes | None) -> None:
         data = result if isinstance(result, dict) else {}
@@ -1225,6 +1239,7 @@ class ExportDialog(QDialog):
 
     def _sync_format_rows(self) -> None:
         self._sync_mpeg2_rows()
+        self._sync_hardware_rows()
         widgets: dict[str, QWidget] = {
             **self.format_choices,
             "alpha": self.alpha,
@@ -1506,6 +1521,8 @@ class ExportDialog(QDialog):
             p["bitrateKbps"] = round(d10_mbps(self.bitrate.value()) * 1000)
         if "hardware" in self.touched:
             p["hardwareEncoding"] = "auto" if self.hardware.isChecked() else "off"
+        if self.hardware.isChecked():
+            p.update(self.hw_rows.params(self.touched))
         fmt = self.formats.get(str(self.format.currentData() or ""), {})
         if "captions" in self.touched and fmt.get("video", True):
             p.update(self.captions.params())

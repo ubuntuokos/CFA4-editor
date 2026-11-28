@@ -639,6 +639,9 @@ pub struct ExportSettings {
     /// byte-reproducible like the built-in encoder's (`determinism_tests`).
     #[serde(default)]
     pub hardware_encoding: HardwareEncoding,
+    /// NVENC API 13.1 quality options (Export ▸ Hardware encoding); the default changes nothing.
+    #[serde(default)]
+    pub hardware_tuning: HardwareTuning,
     /// Composite the exported frames on the GPU instead of the CPU reference renderer (Export ▸
     /// GPU rendering: Auto / Off, Off by default). Off = the CPU reference renderer exactly.
     #[serde(default)]
@@ -950,6 +953,7 @@ impl Default for ExportSettings {
             bitrate_mode: BitrateMode::default(),
             crf: DEFAULT_CRF,
             hardware_encoding: HardwareEncoding::default(),
+            hardware_tuning: HardwareTuning::default(),
             gpu_rendering: GpuRendering::Off,
             max_bitrate_kbps: None,
             adaptive_bitrate: None,
@@ -1620,6 +1624,38 @@ pub fn hdr_available(format: Format) -> bool {
     // the probes run outside the lock: one may take a while
     let probes: Vec<fn() -> bool> = hdr_probes().read().unwrap_or_else(|e| e.into_inner()).iter().filter(|(f, _)| *f == format).map(|(_, p)| *p).collect();
     probes.into_iter().any(|p| p())
+}
+
+/// Which of the API 13.1 hardware quality options ([`HardwareTuning`]) this machine's encoder offers
+/// for H.265 (plan CFA4-NVENC-131-002). All off without a hardware encoder or at API 12.1.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HardwareCaps {
+    /// Ultra high quality tuning (HEVC, API 13.1, Turing or newer).
+    pub ultra_high_quality: bool,
+    /// The deepest lookahead level the encoder takes (0 = no lookahead; at most 3).
+    pub max_lookahead_level: u8,
+    /// Uni-directional B-frames.
+    pub uni_directional_b: bool,
+}
+
+type CapsProbe = fn() -> HardwareCaps;
+
+fn caps_probe() -> &'static RwLock<Option<CapsProbe>> {
+    static P: OnceLock<RwLock<Option<CapsProbe>>> = OnceLock::new();
+    P.get_or_init(|| RwLock::new(None))
+}
+
+/// Say how to ask this machine's hardware encoder which quality options it offers: `probe` runs when
+/// [`hardware_caps`] asks (it should cache its answer). The last probe registered wins.
+pub fn register_hardware_caps_probe(probe: CapsProbe) {
+    *caps_probe().write().unwrap_or_else(|e| e.into_inner()) = Some(probe);
+}
+
+/// The quality options the hardware encoder offers here (none without a registered probe).
+pub fn hardware_caps() -> HardwareCaps {
+    let probe = *caps_probe().read().unwrap_or_else(|e| e.into_inner());
+    probe.map(|p| p()).unwrap_or_default()
 }
 
 /// Whether a format can currently be exported: it has a built-in encoder, or a registered probe

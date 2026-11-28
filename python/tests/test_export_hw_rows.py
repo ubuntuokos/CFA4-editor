@@ -1,0 +1,76 @@
+"""The Export window's hardware quality rows (plan CFA4-NVENC-131-002): shown only where the engine's
+``export.hardwareCaps`` offers them, sending nothing until touched."""
+
+from __future__ import annotations
+
+import os
+
+import pytest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+
+from cfa4_qt.panels.export_hw import HardwareTuningRows
+
+
+@pytest.fixture(scope="module")
+def app():
+    yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+
+
+def make(app):
+    host = QtWidgets.QWidget()
+    form = QtWidgets.QFormLayout(host)
+    return host, HardwareTuningRows(host, form)
+
+
+def shown(rows) -> tuple[bool, bool, bool]:
+    f = rows.form
+    return (f.isRowVisible(rows.quality), f.isRowVisible(rows.lookahead), f.isRowVisible(rows.uni_b))
+
+
+def test_rows_are_hidden_without_caps_or_when_not_hevc_hardware(app):
+    _host, rows = make(app)
+    rows.sync(True)
+    assert shown(rows) == (False, False, False)
+    rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
+    rows.sync(False)
+    assert shown(rows) == (False, False, False)
+    rows.sync(True)
+    assert shown(rows) == (True, True, True)
+
+
+def test_only_the_offered_rows_show_and_lookahead_stops_at_the_maximum(app):
+    _host, rows = make(app)
+    rows.set_caps({"ultraHighQuality": False, "maxLookaheadLevel": 2, "uniDirectionalB": False})
+    rows.sync(True)
+    assert shown(rows) == (False, True, False)
+    assert [rows.lookahead.itemData(i) for i in range(rows.lookahead.count())] == ["default", "off", "1", "2", "auto"]
+    rows.set_caps("not a dict")  # a reply that is not a map offers nothing
+    rows.sync(True)
+    assert shown(rows) == (False, False, False)
+
+
+def test_untouched_rows_send_nothing_and_touched_ones_send_their_choice(app):
+    _host, rows = make(app)
+    rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
+    rows.sync(True)
+    assert rows.params(set()) == {}
+    rows.quality.setCurrentIndex(rows.quality.findData("ultraHighQuality"))
+    rows.lookahead.setCurrentIndex(rows.lookahead.findData("3"))
+    rows.uni_b.setChecked(True)
+    assert rows.params({"hwTuning", "hwLookahead", "hwUniDirectionalB"}) == {"hwTuning": "ultraHighQuality", "hwLookahead": "3", "hwUniDirectionalB": True}
+    assert rows.params({"hwTuning"}) == {"hwTuning": "ultraHighQuality"}
+    rows.sync(False)  # not H.265 with hardware on: nothing is sent, whatever was touched
+    assert rows.params({"hwTuning", "hwLookahead", "hwUniDirectionalB"}) == {}
+
+
+def test_changes_are_reported_by_key(app):
+    _host, rows = make(app)
+    rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 1, "uniDirectionalB": True})
+    seen: list[str] = []
+    rows.changed.connect(seen.append)
+    rows.quality.setCurrentIndex(1)
+    rows.uni_b.setChecked(True)
+    rows.lookahead.setCurrentIndex(1)
+    assert seen == ["hwTuning", "hwUniDirectionalB", "hwLookahead"]
