@@ -89,3 +89,9 @@ exportálható wgpu-puffer; CUDA: import, eszköz → eszköz másolás), a `cfa
 alparancs és a `scripts/dev/probe-gpu-interop.sh` szkript a referenciagéphez. A próba a megosztott
 pufferben 256 bájtra igazított sorokat használ (a wgpu puffer → textúra másolásának feltétele), és a
 B1 mellett a B2 tömb-leképezését is kipróbálja. Az M0 jelentése után dől el, mehet-e az M1.
+
+P2 (M1): `cfa4_gpu::register_adapter_selector` / `shared_adapter`; a `cfa4-cli` a
+`cfa4_platform::nvdec_gpu_adapter`-t regisztrálja (a CUDA 0. eszközének UUID-jével egyező Vulkan-adapter),
+így a GPU-s kompozitor (az export és a Qt-monitorok Program-képe) azon a GPU-n fut, amelyiken az NVDEC
+dekódol; tartalék az eddigi alapértelmezett adapter. Az eszköz ott, ahol az adapter tudja, a
+`VULKAN_EXTERNAL_MEMORY_FD`-vel nyílik.

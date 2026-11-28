@@ -359,7 +359,14 @@ file ──► codecs (MP4/MOV, MKV, audio)        demux + decode, GOP-aware see
   that instance; it is logged and counted. A source already open keeps its decoder when the
   setting changes, until it is reopened. `perf.stats` `decode.hardware` reports hardware vs
   software frames, sessions, declines and fallbacks, and the registered `backend`. Zero-copy (the
-  surface straight to wgpu) is not done yet.
+  surface straight to wgpu) is not done yet (CFA4-GPU-INTEROP-001). Its first step is in place: the
+  off-screen compositor's shared device (`cfa4_gpu::ExportRenderer`, which also draws the Qt
+  monitors' Program frames) opens on the adapter an app-registered selector picks
+  (`cfa4_gpu::register_adapter_selector`); `cfa4-cli` registers `cfa4_platform::nvdec_gpu_adapter`,
+  the Vulkan adapter whose device UUID is CUDA device 0's (the GPU NVDEC decodes on), so on a
+  machine with two NVIDIA cards the compositor no longer depends on wgpu's default choice. A
+  selector that picks nothing, a software rasteriser or panics leaves the default adapter; the
+  device enables `VULKAN_EXTERNAL_MEMORY_FD` where the adapter has it.
   Decoders run slices on rayon, so an export worker waiting inside a decode can pick up another
   frame of the same source. A request that finds the shared decoder busy decodes with a private
   decoder.

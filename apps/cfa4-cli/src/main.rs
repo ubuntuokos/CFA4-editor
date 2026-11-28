@@ -317,6 +317,9 @@ impl cfa4_export::FrameRenderer for GpuFrameRenderer {
 }
 
 fn register_gpu_frame_renderer() {
+    // the compositor on the GPU NVDEC decodes on, where there is one (CFA4-GPU-INTEROP-001 M1)
+    #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+    cfa4_gpu::register_adapter_selector(cfa4_platform::nvdec_gpu_adapter);
     cfa4_export::register_frame_renderer(|| cfa4_gpu::ExportRenderer::new().map(|r| Box::new(GpuFrameRenderer(r)) as Box<dyn cfa4_export::FrameRenderer>));
 }
 /// Make GStreamer the fallback media backend (ADR 0002) when this build has the `gstreamer`
