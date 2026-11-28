@@ -158,7 +158,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   part of `full-validation-gate`) runs the ratchet against the base and `--ci`, and keeps the report as
   the `parity-report` artifact.
 - **Measured (committed references, 2026-11-25):** panels 24/28 present (1 stub, 23 unrated), menus
-  16/17 present (16 unrated), effects 161/161 and transitions 87/87 present (3 approximate, the rest
+  161/198 present (147 in the same menu place, 14 elsewhere), effects 161/161 and transitions 87/87 present (3 approximate, the rest
   unrated), commands 147/196 present (135 in the same menu place, 12 elsewhere); no item is rated exact yet.
 - **Missing:** the commands list is compiled from public documentation, not from the application: the owner verifies it against an installed copy; preferences and formats, and
   behaviour tests (G1): a tier is an annotation, not a behaviour test.
