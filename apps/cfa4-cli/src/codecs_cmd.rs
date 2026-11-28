@@ -201,6 +201,7 @@ const NOT_CODECS: &[&str] = &[
     "automation",
     "avi",
     "bitstream",
+    "bluray",
     "captions",
     "cfb",
     "cinema-acceptance",

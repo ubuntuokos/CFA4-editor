@@ -5016,3 +5016,9 @@
 	DNx Coding	DNx のエンコード
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg 互換 (FFmpeg ベースのツール向け)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	オフ: SMPTE ST 2019-1 に従ってエンコードします。オン: FFmpeg が DNx を書き出す方法でエンコードします (FFmpeg ベースのツール向け)。
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray Disc フォルダー（BDMV）：MPEG-2 1920×1080 プログレッシブ 24 fps、平均 25 Mbps（ピーク 35 Mbps）、GOP 12、AC-3 384 kbps、シーケンスのチャプターマーカーからチャプターを作成
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray Disc フォルダー（BDMV）：MPEG-2 1280×720 プログレッシブ 59.94 fps、平均 25 Mbps（ピーク 35 Mbps）、GOP 30、AC-3 384 kbps、シーケンスのチャプターマーカーからチャプターを作成
+	Blu-ray folder (BDMV)	Blu-ray フォルダー（BDMV）
+	Blu-ray folder	Blu-ray フォルダー

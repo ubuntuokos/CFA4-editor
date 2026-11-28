@@ -61,6 +61,7 @@ WHOLE = (
     N_("BDAV Transport Stream"),
     N_("Elementary Stream"),
     N_("DVD-Video folder"),
+    N_("Blu-ray folder"),
     N_("Image sequence"),
 )
 

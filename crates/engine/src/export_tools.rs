@@ -565,7 +565,8 @@ pub fn file_safe(n: &str) -> String {
 fn with_extension(path: &str, settings: &ExportSettings) -> String {
     // a DCP or IMF package and an AS-02 bundle are folders
     // and so are a DVD-Video and a Blu-ray disc
-    let dvd = settings.format == Format::Mpeg2 && matches!(cfa4_export::Mpeg2Container::of(settings), cfa4_export::Mpeg2Container::Dvd | cfa4_export::Mpeg2Container::Bdmv);
+    let dvd = settings.format == Format::Mpeg2
+        && matches!(cfa4_export::Mpeg2Container::of(settings), cfa4_export::Mpeg2Container::Dvd | cfa4_export::Mpeg2Container::Bdmv);
     if matches!(settings.format, Format::Dcp | Format::Imf) || settings.mxf_as02 || dvd {
         return path.to_string();
     }

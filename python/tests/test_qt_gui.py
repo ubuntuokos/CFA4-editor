@@ -3030,6 +3030,8 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("dvd"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "dvd"
+        dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
+        assert dlg._package() and dlg._extension() == "" and dlg.params()["mpeg2Container"] == "bdmv"
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)

@@ -430,6 +430,21 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
             }
             continue;
         }
+        if fmt == "mpeg2" && settings["mpeg2Container"] == "bdmv" {
+            // a folder: BDMV with the index, movie object, playlist, clip information and the clip
+            assert_eq!(out, path, "{name}: the folder keeps its name");
+            let bdmv = Path::new(&out).join("BDMV");
+            assert_eq!(files_in(&bdmv.join("STREAM")), ["00000.m2ts"], "{name}");
+            assert_eq!(files_in(&bdmv.join("PLAYLIST")), ["00000.mpls"], "{name}");
+            assert_eq!(files_in(&bdmv.join("CLIPINF")), ["00000.clpi"], "{name}");
+            if let Some(j) = probe(&bdmv.join("STREAM/00000.m2ts").to_string_lossy()) {
+                let v = stream(&j, "video").unwrap();
+                assert_eq!(v["codec_name"], "mpeg2video", "{name}");
+                assert_eq!((v["width"].as_u64().unwrap(), v["height"].as_u64().unwrap()), (w, h), "{name}");
+                assert_eq!(stream(&j, "audio").unwrap()["codec_name"], "ac3", "{name}");
+            }
+            continue;
+        }
         assert!(Path::new(&out).exists(), "{name}: {out}");
         let Some(j) = probe(&out) else { continue };
         let fmt_name = j["format"]["format_name"].as_str().unwrap();

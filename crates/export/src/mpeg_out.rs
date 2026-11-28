@@ -253,11 +253,7 @@ pub(crate) fn bd_spec(w: u32, h: u32, rate: FrameRate, audio: Option<&MpegAudio>
     starts.extend(chapters.iter().copied().filter(|c| *c > 0));
     starts.sort_unstable();
     starts.dedup();
-    Ok(cfa4_bluray::DiscSpec {
-        video: cfa4_bluray::Video { codec: cfa4_bluray::VideoCodec::Mpeg2, format, rate, widescreen: true },
-        audio,
-        chapters: starts,
-    })
+    Ok(cfa4_bluray::DiscSpec { video: cfa4_bluray::Video { codec: cfa4_bluray::VideoCodec::Mpeg2, format, rate, widescreen: true }, audio, chapters: starts })
 }
 
 /// The disc description handed to [`MpegMux::new`] for a disc folder.

@@ -5014,3 +5014,9 @@
 	DNx Coding	Codificación DNx
 	FFmpeg-compatible (for FFmpeg-based tools)	Compatible con FFmpeg (para herramientas basadas en FFmpeg)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Desactivado: codificado según SMPTE ST 2019-1. Activado: codificado como FFmpeg escribe DNx, para herramientas basadas en FFmpeg.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Carpeta Blu-ray Disc (BDMV): MPEG-2 1920×1080 progresivo a 24 fps, 25 Mbps de media (35 Mbps de pico), GOP 12, AC-3 a 384 kbps, capítulos a partir de los marcadores de capítulo de la secuencia
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Carpeta Blu-ray Disc (BDMV): MPEG-2 1280×720 progresivo a 59,94 fps, 25 Mbps de media (35 Mbps de pico), GOP 30, AC-3 a 384 kbps, capítulos a partir de los marcadores de capítulo de la secuencia
+	Blu-ray folder (BDMV)	Carpeta Blu-ray (BDMV)
+	Blu-ray folder	Carpeta Blu-ray

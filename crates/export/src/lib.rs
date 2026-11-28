@@ -1965,7 +1965,13 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
                     BitrateMode::Cbr => cfa4_mpeg2v::encode::Rate::Cbr { bits_per_second: bps, buffer_bits: 0 },
                     _ => {
                         let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).map_or(bps * 3 / 2, |m| u64::from(m) * 1000);
-                        let max = if dvd { max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000) } else if bd { max.min(u64::from(BD_MAX_VIDEO_KBPS) * 1000) } else { max };
+                        let max = if dvd {
+                            max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000)
+                        } else if bd {
+                            max.min(u64::from(BD_MAX_VIDEO_KBPS) * 1000)
+                        } else {
+                            max
+                        };
                         cfa4_mpeg2v::encode::Rate::ConstrainedVbr { bits_per_second: bps, max_bits_per_second: max, buffer_bits: 0 }
                     }
                 }

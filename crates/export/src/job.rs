@@ -635,12 +635,27 @@ impl Exporter {
                 crate::Mpeg2Container::Dvd => {
                     let chapters: Vec<u64> = self.chapters.iter().map(|c| c.start_100ns * 9 / 1000).collect();
                     let channels = self.audio.as_ref().map_or(0, |a| a.channels);
-                    Some(crate::mpeg_out::Disc::Dvd(crate::mpeg_out::dvd_spec(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate, audio.as_ref(), channels, &chapters)?))
+                    Some(crate::mpeg_out::Disc::Dvd(crate::mpeg_out::dvd_spec(
+                        &self.settings,
+                        self.pipe.w,
+                        self.pipe.h,
+                        self.pipe.rate,
+                        audio.as_ref(),
+                        channels,
+                        &chapters,
+                    )?))
                 }
                 crate::Mpeg2Container::Bdmv => {
                     let chapters: Vec<u64> = self.chapters.iter().map(|c| c.start_100ns * 9 / 1000).collect();
                     let channels = self.audio.as_ref().map_or(0, |a| a.channels);
-                    Some(crate::mpeg_out::Disc::Bluray(crate::mpeg_out::bd_spec(self.pipe.w, self.pipe.h, self.pipe.rate, audio.as_ref(), channels, &chapters)?))
+                    Some(crate::mpeg_out::Disc::Bluray(crate::mpeg_out::bd_spec(
+                        self.pipe.w,
+                        self.pipe.h,
+                        self.pipe.rate,
+                        audio.as_ref(),
+                        channels,
+                        &chapters,
+                    )?))
                 }
                 _ => None,
             };

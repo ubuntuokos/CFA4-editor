@@ -695,7 +695,9 @@ impl ExportSettings {
             (Format::Opus | Format::WebM, _) => AudioCodec::Opus,
             (Format::Wav | Format::Aiff | Format::MxfOp1a | Format::MxfOpAtom, _) => AudioCodec::Pcm,
             (Format::Aac | Format::Hls, _) => AudioCodec::Aac,
-            (Format::Mpeg2, AudioCodec::Auto) if matches!(crate::Mpeg2Container::of(self), crate::Mpeg2Container::Dvd | crate::Mpeg2Container::Bdmv) => AudioCodec::Ac3,
+            (Format::Mpeg2, AudioCodec::Auto) if matches!(crate::Mpeg2Container::of(self), crate::Mpeg2Container::Dvd | crate::Mpeg2Container::Bdmv) => {
+                AudioCodec::Ac3
+            }
             (Format::Mpeg2, AudioCodec::Ac3) if crate::Mpeg2Container::of(self).has_audio() => AudioCodec::Ac3,
             (Format::Mpeg2, AudioCodec::Mp2) => AudioCodec::Mp2,
             (Format::Mpeg2, _) if crate::Mpeg2Container::of(self).is_transport() => AudioCodec::Aac,

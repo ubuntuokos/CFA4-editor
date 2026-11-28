@@ -702,11 +702,13 @@ fn blu_ray_refuses_what_a_disc_cannot_play() {
     };
     assert!(go(&|s| s.frame_rate = Some(FrameRate::new(25, 1))).contains("23.976, 24, 50 or 59.94"));
     assert!(go(&|s| s.frame_size = Some((1920, 1088))).contains("1920x1080"));
-    assert!(go(&|s| {
-        s.frame_size = Some((1920, 1080));
-        s.frame_rate = Some(FrameRate::new(50, 1));
-    })
-    .contains("1920x1080"));
+    assert!(
+        go(&|s| {
+            s.frame_size = Some((1920, 1080));
+            s.frame_rate = Some(FrameRate::new(50, 1));
+        })
+        .contains("1920x1080")
+    );
     assert!(go(&|s| s.bitrate_kbps = 41_000).contains("40000"));
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));

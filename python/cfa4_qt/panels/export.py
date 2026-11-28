@@ -66,6 +66,7 @@ MPEG2_CONTAINERS = (
     ("m2ts", N_("BDAV Transport Stream (.m2ts, AAC audio)"), "m2ts"),
     ("es", N_("Elementary Stream (.m2v, no audio)"), "m2v"),
     ("dvd", N_("DVD-Video folder (VIDEO_TS)"), ""),
+    ("bdmv", N_("Blu-ray folder (BDMV)"), ""),
 )
 # DCP choices (`DcpResolution`, `DcpAspect`, `DCP_CONTENT_KINDS` in crates/export): id, label
 DCP_RESOLUTIONS = (("2k", N_("2K")), ("4k", N_("4K")))
@@ -1427,7 +1428,7 @@ class ExportDialog(QDialog):
 
     def _package(self) -> bool:
         """A DCP or an IMF package, or a DVD-Video disc folder: the output is a folder."""
-        return self.format.currentData() in ("dcp", "imf") or (self.container.isEnabled() and self.container.currentData() == "dvd")
+        return self.format.currentData() in ("dcp", "imf") or (self.container.isEnabled() and self.container.currentData() in ("dvd", "bdmv"))
 
     def _extension(self) -> str:
         """The output file's extension: the MPEG-2 container's, QuickTime's for H.264 / H.265 in
