@@ -1,5 +1,7 @@
 # CFA4-SETTINGS-MENU-001 – CFA4 Beállítások és Hardver menüterv
 
+**Állapot:** FINAL 1.0, a tulajdonos 2026-11-28-án jóváhagyta.
+
 > **Átvétel a repóba (2026-11-27, `docs/coordination.md` §2.11):** ez a terv 2026-10-26-án Claude-dokumentumként
 > készült (<https://claude.ai/artifact/7tCP6EREnCdZ43owCSJPBC>). A tartalma itt változatlan, csak Markdownra
 > alakítva; ettől kezdve ez a fájl az irányadó. Az 1. fázis (PR #122) és a 2. fázis (PR #169) a `main`-ben van; a
