@@ -719,16 +719,14 @@ pub struct ExternalProgramPrefs {
     pub image_editor: String,
     pub audio_editor: String,
     pub animation_editor: String,
-    pub blender: String,
 }
 
-/// The program Edit Original uses for `path`: Blender for `.blend`, the animation editor for
-/// animation files, the image editor for stills, the audio editor for audio; None = the system's
-/// default application.
+/// The program Edit Original uses for `path`: the animation editor for animated images, the image
+/// editor for stills, the audio editor for audio; None = the system's default application.
+/// (Blender comes with `.blend` import: Edit Original opens importable media only.)
 pub fn external_program_for(prefs: &ExternalProgramPrefs, path: &str) -> Option<String> {
     let ext = Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).unwrap_or_default();
     let program = match ext.as_str() {
-        "blend" => &prefs.blender,
         "gif" | "apng" | "lottie" | "tgs" => &prefs.animation_editor,
         "png" | "jpg" | "jpeg" | "tif" | "tiff" | "bmp" | "psd" | "exr" | "dpx" | "tga" | "jxl" | "avif" | "heic" | "webp" | "svg" | "xcf" | "ora" | "kra" => {
             &prefs.image_editor
@@ -1311,8 +1309,6 @@ static CATEGORIES: &[Category] = &[
             f("externalPrograms.imageEditor", "Image Editor", Kind::Program, true),
             f("externalPrograms.audioEditor", "Audio Editor", Kind::Program, true),
             f("externalPrograms.animationEditor", "Animation Editor", Kind::Program, true),
-            // `.blend` files are not importable yet, so Edit Original never reaches Blender
-            f("externalPrograms.blender", "Blender", Kind::Program, false),
         ],
     },
     Category {

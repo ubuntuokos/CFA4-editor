@@ -99,12 +99,12 @@ exist is ignored. The engine uses `locations.export` / `exportMode` for the defa
 `locations.capture` for recordings and `locations.temp` through `Session::temp_dir()`.
 
 **External Programs** (`externalPrograms.*`, new System group): the image, audio and animation
-editor and Blender. Edit Original (`edit.editOriginal`) returns the program per file
+editor. Edit Original (`edit.editOriginal`) returns the program per file
 (`programs`, null = the system's default application); the Qt GUI starts it with the path as its
 one argument, without a shell (`python/cfa4_qt/external_programs.py`), and falls back to the
 default application when the program is not found. The field type is `program` (Browse…, Find in
-PATH and the resolved path or "not found"). Blender has no effect yet: `.blend` files are not
-importable, so Edit Original never reaches it.
+PATH and the resolved path or "not found"). Blender is left out until `.blend` files are
+importable: Edit Original opens importable media only, so it would have no effect.
 
 ## Later phases
 

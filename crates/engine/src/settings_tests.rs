@@ -1019,18 +1019,14 @@ fn locations_and_external_programs_are_pages_with_validated_keys() {
 
 #[test]
 fn edit_original_picks_the_external_program_by_media_type() {
-    let prefs = settings::ExternalProgramPrefs {
-        image_editor: "gimp".into(),
-        audio_editor: " /opt/audacity/bin/audacity ".into(),
-        animation_editor: String::new(),
-        blender: "blender".into(),
-    };
+    let prefs =
+        settings::ExternalProgramPrefs { image_editor: "gimp".into(), audio_editor: " /opt/audacity/bin/audacity ".into(), animation_editor: String::new() };
     assert_eq!(settings::external_program_for(&prefs, "/m/still.PNG").as_deref(), Some("gimp"));
     assert_eq!(settings::external_program_for(&prefs, "/m/vo.wav").as_deref(), Some("/opt/audacity/bin/audacity"));
     // an empty choice and video both mean the system's default application
     assert_eq!(settings::external_program_for(&prefs, "/m/loop.gif"), None);
     assert_eq!(settings::external_program_for(&prefs, "/m/take.mp4"), None);
-    assert_eq!(settings::external_program_for(&prefs, "/m/scene.blend").as_deref(), Some("blender"));
+    assert_eq!(settings::external_program_for(&prefs, "/m/scene.blend"), None);
 }
 
 #[test]

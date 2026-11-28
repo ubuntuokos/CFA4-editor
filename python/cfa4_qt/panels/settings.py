@@ -773,14 +773,17 @@ class PreferencesDialog(QDialog):
         edit = QLineEdit(current, row)
         edit.setObjectName(f"settings.{key}")
         edit.setPlaceholderText(tr("System default application"))
-        edit.setMaximumWidth(260)
+        edit.setMinimumWidth(180)
+        edit.setMaximumWidth(200)
         h.addWidget(edit)
         status = QLabel(row)
         status.setObjectName(f"settings.{key}.status")
 
         def show(text: str) -> None:
             found = external_programs.resolve(text)
-            status.setText("" if not text.strip() else found if found else tr("not found"))
+            # the resolved path is the tooltip: a long path would push the buttons off the page
+            status.setText("" if not text.strip() else "✓" if found else tr("not found"))
+            status.setToolTip(found)
 
         def edited(text: str) -> None:
             self.set_value(key, text)
@@ -802,8 +805,8 @@ class PreferencesDialog(QDialog):
         find = QPushButton(tr("Find in PATH"), row)
         find.setObjectName(f"settings.{key}.find")
         find.setAutoDefault(False)
-        # the usual command of each program; Blender's is its own name
-        guess = {"imageEditor": "gimp", "audioEditor": "audacity", "animationEditor": "synfigstudio", "blender": "blender"}.get(key.rsplit(".", 1)[-1], "")
+        # the usual command of each program
+        guess = {"imageEditor": "gimp", "audioEditor": "audacity", "animationEditor": "synfigstudio"}.get(key.rsplit(".", 1)[-1], "")
 
         def find_in_path(_c: bool = False) -> None:
             name = edit.text().strip() or guess
