@@ -54,8 +54,10 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   `cuvidDecodePictureAsync`) and each picture is copied out of its array's two planes. It is used
   only on a driver of 610 or newer (`/proc/driver/nvidia/version`) whose decoder offers the opaque
   NV12 / P016 output for the stream, with at most 32 surfaces; otherwise, and on any failure while
-  setting it up, the pitch-linear surfaces are used. Off by default until the measurement on the
-  reference machine (`scripts/dev/measure-nvdec-cuarray.sh`) shows it is faster;
+  setting it up, the pitch-linear surfaces are used. Off by default: on the reference machine (RTX A4000, driver 615.71.09;
+  `scripts/dev/measure-nvdec-cuarray.sh`, `docs/audit/nvdec-cuarray-measure-20261128T212118Z.md`) its
+  samples are bit-identical to the pitch-linear path but, with the copy back to the host, it is 5–14 %
+  slower; it pays off only with GPU interop (a separate plan);
   `nvdec_cuda_array_output()` counts the pictures read out of CUDA arrays; `cfa4-cli bench-decode`
   prints the decoder counters of its run, and `--hash` the SHA-256 of the decoded samples.
   The factory goes in front of VA-API's: what NVDEC declines still reaches VA-API (another GPU),

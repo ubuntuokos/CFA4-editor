@@ -83,3 +83,9 @@ az a referenciagépen fut): beállítás `playback.nvdecCudaArray` (Settings ▸
 Encoding a Qt6 GUI-ban, automation id `settings.playback.nvdecCudaArray`), a `perf.stats`
 `decode.hardware.nvdecCudaArray` (`enabled`, `frames`), fordítások. Az alapérték a mérésig ki; a mérés
 (N3, N4) után külön lépés dönt az alapértékről (E2).
+
+**Mérés és döntés (2026-11-28).** A referenciagépen (RTX A4000, meghajtó 615.71.09) a
+`scripts/dev/measure-nvdec-cuarray.sh` szerint ([jelentés](../audit/nvdec-cuarray-measure-20261128T212118Z.md)):
+N3 – H.264 8 bit és HEVC Main 10, 1080p és 2160p: bitre azonos; N4 – a CUDA-tömbös kimenet a
+visszamásolással 5–14 %-kal lassabb és több CPU-időt használ. Az E2 szerint az alapérték **ki marad**;
+a GPU-interop (CUDA ↔ Vulkan) külön tervbe kerül.
