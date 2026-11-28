@@ -13,6 +13,9 @@ workspace = true
 serde = { workspace = true }
 thiserror = { workspace = true }
 toml = "1"
+# access(2) on a USB device node without opening it (usb_camera, CFA4-SETTINGS-HW-006); the same
+# rustix the lockfile already has, safe API only
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
 
 [dev-dependencies]
 serde_json = { workspace = true }

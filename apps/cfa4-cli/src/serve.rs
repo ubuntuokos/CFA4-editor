@@ -869,7 +869,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 // `surfaceMonitor` = `surface.monitor` and its `surfaceMonitor` events,
                 // `surfaceLearn` = `surface.learn` and the assignments' `surfaceAction` events
                 // `hardware` = `hardware.inventory` and `codecs.capabilities`
-                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "system"],
+                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "system", "usbCameras"],
             }),
         ),
         "engine.execute" => {
@@ -1043,6 +1043,13 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
         "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
+        // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP devices on USB, read from
+        // /sys each time (the page asks on opening and on Detect Again; CFA4-SETTINGS-HW-006 R1)
+        "devices.usbCameras" => Reply::ok(
+            id,
+            serde_json::to_value(cfa4_route::usb_camera::probe(std::path::Path::new("/"), cfa4_route::usb_camera::node_access))
+                .unwrap_or_else(|_| json!({"devices": [], "notes": []})),
+        ),
         // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR 0017)
         m if m.starts_with("system.") => match crate::serve_system::handle(id.clone(), m, &params) {
             Some(r) => r,
@@ -1217,6 +1224,15 @@ mod tests {
             assert_eq!(r.json["ok"], json!(true), "{method}: {}", r.json);
             assert!(r.json["result"].get(key).is_some(), "{method}: {}", r.json);
         }
+    }
+
+    #[test]
+    fn serve_answers_the_usb_camera_list() {
+        // CFA4-SETTINGS-HW-006 R1: whatever this machine has, the answer is a list and notes
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "devices.usbCameras", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["devices"].is_array() && r.json["result"]["notes"].is_array(), "{}", r.json);
     }
 
     #[test]
