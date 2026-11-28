@@ -124,6 +124,11 @@ material). It reads only the XML documents under the `cfa4-dcp` limits, opens no
 runs no program, so it answers at once and is not a job. Not in it yet: the certificate chain of the
 signatures (DCP-23 follows with the Qt tabs; the chain view needs its own step).
 
+Qt6 (DCP-23): after a check the window reads `dcp.package.info` and fills the **Package** (asset map, files with
+their state), **Composition** (reels, assets, markers) and **Security** (signed documents, encrypted assets by
+KeyId) tabs; double-clicking a finding that names a file shows it in the Package tree; **Save HTML…** writes the
+HTML report. The window only shows what the engine sends; it never reads the package itself.
+
 ## Snapshot, manifest and repair log (DCP-24)
 
 Every repair starts from an exact, traceable copy (owner decision 2026-11-25). `dcp.snapshot {root, dest, wait}` copies the
@@ -190,7 +195,7 @@ The plan's §12 list is covered elsewhere for: subtitle timing, fonts and PNG re
 (`tests/subtitles.rs`), signatures and certificate identity (`tests/signatures.rs`), audio channels and
 format (`src/tests.rs`), a cancelled run and bad paths (`src/tests.rs`), and a valid Interop package
 (`src/tests.rs`). **Not covered yet:** an encrypted DCP, a package with several composition or packing lists
-(a stray PKL and CPL the asset map does not list change nothing in the result; whether that should be a finding is open),
+(a stray PKL or CPL the asset map does not list is now a warning, `DCP.AM.007`, in `full-integrity` v2 and the cinema and preflight profiles v3; older versions stay as they were),
 a very large DCP, and the host-application, packaging and leak checks of the plan's
 second list.
 
