@@ -155,6 +155,8 @@ pub enum Lookahead {
     Auto,
 }
 
+const RC_ENABLE_LOOKAHEAD: u32 = 1 << 5;
+
 impl Lookahead {
     fn code(self) -> u32 {
         match self {
@@ -474,6 +476,10 @@ impl Session {
             rc.vbvInitialDelay = rc.vbvBufferSize;
             if let Some(l) = p.tuning.lookahead {
                 rc.set_lookahead_level(l.code());
+                if l == Lookahead::Level(0) {
+                    // an explicit Off also drops the preset's own lookahead (enableLookahead, bit 5)
+                    rc.flags &= !RC_ENABLE_LOOKAHEAD;
+                }
             }
             match p.codec {
                 Codec::H264 => {

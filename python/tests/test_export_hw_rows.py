@@ -76,3 +76,15 @@ def test_changes_are_reported_by_key(app: Any) -> None:
     rows.uni_b.setChecked(True)
     rows.lookahead.setCurrentIndex(1)
     assert seen == ["hwTuning", "hwUniDirectionalB", "hwLookahead"]
+
+
+def test_resolved_tuning_is_shown_in_untouched_rows_only(app: Any) -> None:
+    _host, rows = make(app)
+    rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
+    rows.sync(True)
+    rows.show({"quality": "ultraHighQuality", "lookahead": "2", "uniDirectionalB": True}, set())
+    assert (rows.quality.currentData(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == ("ultraHighQuality", "2", True)
+    # a preset without them clears the rows the user left alone, and keeps the one they changed
+    rows.show({}, {"hwLookahead"})
+    rows.show({"quality": "highQuality", "lookahead": "default", "uniDirectionalB": False}, {"hwLookahead"})
+    assert (rows.quality.currentData(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == ("highQuality", "2", False)

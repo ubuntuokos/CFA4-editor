@@ -89,3 +89,20 @@ class HardwareTuningRows(QObject):
         if "hwUniDirectionalB" in touched and self.visible("hwUniDirectionalB"):
             out["hwUniDirectionalB"] = self.uni_b.isChecked()
         return out
+
+    def show(self, tuning: Any, touched: set[str]) -> None:
+        """Show the resolved ``hardwareTuning`` in the rows the user has not changed."""
+        t = tuning if isinstance(tuning, dict) else {}
+        for key, w, value in (
+            ("hwTuning", self.quality, t.get("quality", "highQuality")),
+            ("hwLookahead", self.lookahead, t.get("lookahead", "default")),
+        ):
+            i = w.findData(value)
+            if key not in touched and i >= 0 and i != w.currentIndex():
+                w.blockSignals(True)
+                w.setCurrentIndex(i)
+                w.blockSignals(False)
+        if "hwUniDirectionalB" not in touched and isinstance(t.get("uniDirectionalB"), bool):
+            self.uni_b.blockSignals(True)
+            self.uni_b.setChecked(t["uniDirectionalB"])
+            self.uni_b.blockSignals(False)

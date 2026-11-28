@@ -224,7 +224,8 @@ fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -
         level: if hevc { None } else { s.h264_level },
         sar: s.pixel_aspect,
         bframes: true,
-        tuning: tuning_of(&s.hardware_tuning),
+        // the quality options belong to hardware encoding that was asked for (Auto)
+        tuning: if s.hardware_encoding == HardwareEncoding::Auto { tuning_of(&s.hardware_tuning) } else { Tuning13::default() },
     })
 }
 
@@ -243,6 +244,9 @@ pub fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
         && format == Format::H264
         && let Err(why) = crate::routes::nvenc_allowed()
     {
+        if let Some(r) = refused(s, &why) {
+            return Some(r);
+        }
         log::info!("hardware encoding declined: {why}");
         cfa4_export::note_hw_encode_declined();
         return None;
@@ -339,6 +343,15 @@ mod tests {
         assert!(e.contains("no GPU"), "{e}");
         s.hardware_encoding = HardwareEncoding::Off;
         assert!(refused(&s, "no GPU").is_none());
+    }
+
+    #[test]
+    fn tuning_only_reaches_the_encoder_when_hardware_encoding_was_asked_for() {
+        let mut s = ExportSettings { hardware_encoding: HardwareEncoding::Off, ..Default::default() };
+        s.hardware_tuning.quality = HardwareQuality::UltraHighQuality;
+        assert!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").tuning.is_default());
+        s.hardware_encoding = HardwareEncoding::Auto;
+        assert!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").tuning.ultra_high_quality);
     }
 
     #[test]

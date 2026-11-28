@@ -1256,6 +1256,7 @@ class ExportDialog(QDialog):
 
     def _show_settings(self, settings: dict[str, Any]) -> None:
         """Show the resolved settings in the per-format rows the user has not changed here."""
+        self.hw_rows.show(settings.get("hardwareTuning"), self.touched)
         for key, c in self.format_choices.items():
             i = c.findData(settings.get(key))
             i = i if i >= 0 else c.findData(FORMAT_DEFAULTS[key])  # "" = the engine's default

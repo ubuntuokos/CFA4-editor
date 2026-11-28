@@ -103,6 +103,15 @@ pub struct Packet {
 /// Pictures in flight: input / output buffer pairs.
 const RING: usize = 8;
 
+/// Slots with UHQ tuning or lookahead: the driver holds input until it has looked ahead (a depth of
+/// up to 32 frames) before the first picture comes out, so the ring must hold them all.
+const RING_LOOKAHEAD: usize = 40;
+
+/// The ring size for a tuning: the default writes today's stream with today's ring.
+fn ring_size(t: &Tuning13) -> usize {
+    if t.ultra_high_quality || t.lookahead.is_some_and(|l| l != Lookahead::Level(0)) { RING_LOOKAHEAD } else { RING }
+}
+
 /// An NVENC encoder (H.264, or HEVC when the profile is [`Profile::HevcMain`] or [`Profile::HevcMain10`]).
 pub struct Nvenc {
     session: Session,
@@ -327,7 +336,7 @@ impl Nvenc {
             bframes,
             tuning: cfg.tuning,
         };
-        session.initialize(&params, RING)?;
+        session.initialize(&params, ring_size(&cfg.tuning))?;
         let params = session.sequence_params()?;
         let (vps, sps, pps, hvcc) = match codec {
             Codec::H264 => {
@@ -668,6 +677,15 @@ pub fn split_hevc_parameter_sets(data: &[u8]) -> Result<(Vec<u8>, Vec<u8>, Vec<u
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lookahead_and_uhq_get_the_big_ring_and_the_default_keeps_today_s() {
+        assert_eq!(ring_size(&Tuning13::default()), RING);
+        assert_eq!(ring_size(&Tuning13 { uni_directional_b: true, ..Default::default() }), RING);
+        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Level(0)), ..Default::default() }), RING);
+        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Auto), ..Default::default() }), RING_LOOKAHEAD);
+        assert_eq!(ring_size(&Tuning13 { ultra_high_quality: true, ..Default::default() }), RING_LOOKAHEAD);
+    }
 
     #[test]
     fn splits_annex_b_with_both_start_code_forms() {
