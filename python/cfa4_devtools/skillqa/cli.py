@@ -9,12 +9,16 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from . import registry
-from .errors import SKILLQA_BAD_ARGUMENTS, SKILLQA_INTERNAL, SkillQaError
-from .intake import read_skill
+from .errors import SKILL_INVALID_ARCHIVE, SKILL_NOT_FOUND, SKILLQA_BAD_ARGUMENTS, SKILLQA_INTERNAL, SkillQaError
+import re
+
+from .intake import SkillFile, SkillSource, read_skill
+from .validate import MODES, validate
 
 ENVELOPE_SCHEMA = "cfa4.skillqa.result/1"
 
@@ -39,7 +43,33 @@ def _build_parser() -> _Parser:
     lst = verbs.add_parser("list", add_help=False)
     lst.add_argument("--registry", default=None)
     lst.add_argument("--json", action="store_true")
+    val = verbs.add_parser("validate", add_help=False)
+    val.add_argument("target")
+    val.add_argument("--mode", default="full", choices=MODES)
+    val.add_argument("--origin", default=None)
+    val.add_argument("--registry", default=None)
+    val.add_argument("--json", action="store_true")
     return parser
+
+
+def _load_target(target: str, root: Path, origin: str | None) -> tuple[SkillSource, str]:
+    """A directory is imported first (D1); a 64-hex id is read back from the registry."""
+    if Path(target).is_dir():
+        source = read_skill(target)
+        registry.import_skill(source, root, origin)
+        return source, source.input_sha256
+    if not re.fullmatch(r"[0-9a-f]{64}", target):
+        raise SkillQaError(SKILL_NOT_FOUND, "target is neither a directory nor a registry id")
+    directory = root / target
+    if not directory.is_dir():
+        raise SkillQaError(SKILL_NOT_FOUND, "no such registry entry")
+    source = read_skill(directory / "source")
+    if source.input_sha256 != target:
+        raise SkillQaError(SKILL_INVALID_ARCHIVE, "registry entry does not match its id")
+    manifest = registry.read_manifest(directory)
+    recorded = {f.get("path"): bool(f.get("executable_in_source")) for f in manifest.get("files", []) if isinstance(f, dict)}
+    files: list[SkillFile] = [replace(f, executable=recorded.get(f.path, False)) for f in source.files]
+    return replace(source, files=files), target
 
 
 def run(argv: list[str]) -> dict[str, Any]:
@@ -62,6 +92,9 @@ def run(argv: list[str]) -> dict[str, Any]:
                     "registry_path": str(directory),
                 },
             )
+        if args.verb == "validate":
+            source, sha = _load_target(args.target, root, args.origin)
+            return _envelope(True, validate(source, args.mode))
         return _envelope(True, {"skills": registry.list_skills(root)})
     except SkillQaError as exc:
         return _envelope(False, code=exc.code, detail=exc.detail)

@@ -119,6 +119,14 @@ def import_skill(source: SkillSource, root: Path, origin: str | None = None) -> 
     return target, False
 
 
+def read_manifest(directory: Path) -> dict[str, Any]:
+    try:
+        value = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
 def list_skills(root: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     try:
