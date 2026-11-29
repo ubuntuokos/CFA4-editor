@@ -272,6 +272,17 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
                     };
                     EsState { stream, split: Splitter::new(&codec) }
                 });
+                // DVD-Audio: every packet repeats the format; a change inside one stream is refused
+                // (its samples would be read with the wrong layout)
+                if let Some(first) = e.stream.aob
+                    && let Some(now) = aob_format(&payload[1.min(payload.len())..])
+                    && now != first
+                {
+                    return Err(Error::Invalid(format!(
+                        "DVD-Audio: the audio format of stream 0x{:x} changes inside the file ({first:?} → {now:?}); CFA4 cannot read such a stream yet",
+                        sub.unwrap_or(0)
+                    )));
+                }
                 e.stream.pes_packets += 1;
                 e.split.pes_start(h.pts.map(|t| unwrap.unwrap(t)), h.dts.map(|t| unwrap.unwrap(t)));
                 e.split.feed(pos, &payload[skip..]);
