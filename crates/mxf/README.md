@@ -344,12 +344,11 @@ essence): the material package's tracks with their clips (file package UMID, tra
 duration; fillers), each file package's network locator, and the breaches of sections 4.3.5 / 5.2
 / 5.4 in `problems`. `write_version` writes one (OP1b, material package plus a file package copy with
 a network locator per component, no essence, no Essence Container Data, no index); the file package
-copies carry a minimal file descriptor, not the component's full one. The engine imports a bundle
+copies carry the component's full file descriptor ([`as02_version::copy_descriptor`]). The engine imports a bundle
 (`file.import`). The exporter (`ExportSettings::mxf_as02`, MXF OP1a; `mxfAs02` in `file.exportMedia`)
 writes a simple bundle: the output path is the folder, the picture and each audio channel are mono
 OP1a files in `media/` with file packages of their own, then the version file and `manifest.xml`
-(checked with `check_simple` before it is written). Not written yet: `shim.xml`, media integrity
-checks and the component's full descriptor in the version file (#1477).
+(checked with `check_simple` before it is written), `shim.xml` and an MD5 media integrity check for every file. `mxfAs02Versions` (sequence ids) adds more sequences to the same bundle as further versions (`<bundle>_v2.mxf`, own components each; the manifest is then checked with the general rules). Versions that cut the same media the same way share component files (`mxfAs02Share`, on by default; #1719): every output frame gets a signature (media, exact source time, clip and track settings; frames with effects other than the intrinsic fixed ones, transitions, speed changes, titles, nested sequences, track effects or mixer automation have none), a later version points its timeline at the earlier version's files for frames with equal signatures and encodes only the rest, one numbered component file set per run (`<bundle>_v2_p2_V.mxf`). Sound is shared only at frame rates with a whole number of samples per frame. A version made only of shared frames has just its version file.
 
 ## AS-11 descriptive metadata
 
@@ -372,11 +371,15 @@ with timecodes or frame counts). Codec shims (AVC-Intra, XDCAM HD422, D-10) are 
 `as07::check_baseband` (and `baseband_problems`) checks a read file against Appendix J of AMWA AS-07
 (`specs/amwa/as-07-mxf-archive-and-preservation-spec.pdf`): OP1a, one picture track of JPEG 2000 or ST 384
 uncompressed pictures with 8, 10, 12 or 16 bit components, no clip wrapping, linear PCM sound at 48 kHz, 16 or
-24 bit. `as07_dms::Dms07` is the AS_07_Core_DMS metadata (appendices D and E): the framework items, the
+24 bit. The uncompressed OP1a exports (v210, UYVY with 24-bit PCM) keep the shim, so they are the AS-07
+master export (tested, #1366); there is no JPEG 2000 OP1a export yet. `MxfFile::dm_schemes` lists the preface's
+DMSchemes; a file that lists the AS-07 core scheme (`as07::CORE_SCHEME`, which every AS-07 file has) gets the
+breaches as `AS-07 Baseband Shim: …` warnings when it is opened, so an import logs them. `as07_dms::Dms07` is the AS_07_Core_DMS metadata (appendices D and E): the framework items, the
 identifier sets (at least one with the role `Main`) and the device sets, as text name / value pairs like the
 AS-11 frameworks; `WriterConfig::as07` writes it as a static DM track `AS_07_Core_DMS` of the material
 package in OP1a files and lists the scheme label in the preface, `MxfFile::as07` reads it. The audio track
-layout is a layout name of appendix E or a UL. The raster subset, several timecodes, captions and content integrity are not
+layout is a layout name of appendix E or a UL. The
+raster subset, several timecodes, captions and content integrity are not
 covered.
 
 `as03::file_problems` checks a read file: OP1a, a timecode, the DMS-AS-03 framework and the essence
@@ -411,6 +414,18 @@ named shim and with the general provisions (5 to 50 Mbit/s, 48 kHz PCM, up to 16
 unknown shim name is a shim of the user's own and keeps only the general provisions. The DMS-NGIS
 and DMS-PODS / PBCore schemes of the shims, the segmentation SOM / EOM track, the content integrity
 tracks, the OP1a full index table layout and the 1-minute partitions are not written.
+
+### AS-12 (MXF Commercials Delivery)
+
+`As11::as12` holds the AMWA AS-12 (2013) Ad-ID advertisement identification: a DMS_AS_12_Framework
+(`ShimName`, which is `Ad-ID Digital Identification` and filled in when not given) whose `Slate`
+strong reference points to the DMS_AS_12_AdID_Slate descriptive object with the eleven Ad-ID items
+of annex A, all required (`adid_prefix`, `adid_code`, `ad_title` up to 128 characters, `Brand`,
+`Advertiser` and `agency_office_location` up to 64, `Product` up to 32, `Length`, `Medium`,
+`sd_flag`, `Parent`): one static DM track in the material package and the DMS_AS_12 label in the
+Preface. AS-12 goes beside an AS-11 Core, AS-10 or AS-03 framework (5.1), and the writer refuses it
+alone. The AS-02 rule (every version file, no component file) is for the AS-02 export (#1477); other
+AS-12 shims than Ad-ID are not defined by the specification.
 
 ## Tests
 
