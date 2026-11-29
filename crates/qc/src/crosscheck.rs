@@ -33,7 +33,7 @@ pub struct RefStream {
 /// What the second engine says about a file.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ReferenceFacts {
-    /// Engine and version for the report (`FFmpeg 9.1`).
+    /// Engine and version for the report.
     pub version: String,
     pub streams: Vec<RefStream>,
     pub duration_ms: Option<f64>,
