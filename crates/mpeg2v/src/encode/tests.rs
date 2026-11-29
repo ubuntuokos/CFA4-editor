@@ -717,3 +717,55 @@ fn the_low_delay_flag_follows_the_configuration() {
     cfg.b_frames = 2;
     assert!(Encoder::new(cfg).is_err());
 }
+
+/// Soft pulldown: 24000/1001 progressive pictures with the 2-3-2-3 flag cadence of the display
+/// number, across GOP boundaries, with and without B pictures.
+#[test]
+fn soft_pulldown_flags_follow_the_display_number() {
+    assert_eq!((0..8).map(pulldown_flags).collect::<Vec<_>>(), [(true, true), (false, false), (false, true), (true, false)].repeat(2));
+    for b_frames in [0, 2] {
+        let mut cfg = Config::new(176, 144, 24000, 1001);
+        cfg.gop = 6;
+        cfg.b_frames = b_frames;
+        cfg.rate = Rate::Quantizer(3);
+        cfg.pulldown = true;
+        let mut enc = Encoder::new(cfg.clone()).unwrap();
+        let mut es = Vec::new();
+        for t in 0..14 {
+            let c = clip(176, 144, ChromaFormat::Yuv420, t);
+            es.extend(enc.encode(&input(&c)).unwrap().into_iter().flat_map(|p| p.data));
+        }
+        es.extend(enc.flush().unwrap().into_iter().flat_map(|p| p.data));
+        es.extend_from_slice(&enc.finish());
+        let pics = decode(&es);
+        assert_eq!(pics.len(), 14);
+        assert!(!pics[0].info.progressive_sequence);
+        // fields: the cadence over the whole clip (display order), 24 pictures give 60 fields
+        let mut fields = 0;
+        for (i, p) in pics.iter().enumerate() {
+            let (tff, rff) = pulldown_flags(i as u64);
+            assert!(p.progressive_frame, "picture {i}");
+            assert_eq!((p.top_field_first, p.repeat_first_field), (tff, rff), "M={} picture {i}", b_frames + 1);
+            fields += 2 + usize::from(rff);
+        }
+        assert_eq!(fields, 35, "14 pictures show 35 fields");
+    }
+}
+
+#[test]
+fn soft_pulldown_needs_progressive_pictures_at_23_976() {
+    let mut cfg = Config::new(176, 144, 25, 1);
+    cfg.pulldown = true;
+    assert!(Encoder::new(cfg).is_err());
+    let mut cfg = Config::new(176, 144, 24000, 1001);
+    cfg.pulldown = true;
+    cfg.interlaced = Some(FieldOrder::TopFirst);
+    assert!(Encoder::new(cfg).is_err());
+    // off: the flags stay as they were (no repeat, progressive sequence)
+    let mut enc = Encoder::new(Config::new(176, 144, 24000, 1001)).unwrap();
+    let c = clip(176, 144, ChromaFormat::Yuv420, 0);
+    let mut es: Vec<u8> = enc.encode(&input(&c)).unwrap().into_iter().flat_map(|p| p.data).collect();
+    es.extend(enc.flush().unwrap().into_iter().flat_map(|p| p.data));
+    let pics = decode(&es);
+    assert!(pics[0].info.progressive_sequence && !pics[0].repeat_first_field);
+}
