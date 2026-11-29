@@ -210,9 +210,19 @@ pub(crate) fn rate_from_timebase(timebase: i64, ntsc: bool) -> FrameRate {
     if ntsc { FrameRate::new(tb * 1000, 1001) } else { FrameRate::new(tb, 1) }
 }
 
-/// Snap a floating rate (OTIO) to an exact rate.
+/// The rates [`rate_from_f64`] takes as stated: 1 µHz up to 10 MHz (sample rates of 1-bit audio are
+/// in the MHz). Anything else is a mistake in the document (zero, negative, NaN, 1e308, 1e-300).
+pub(crate) const RATE_RANGE: std::ops::RangeInclusive<f64> = 1e-6..=1e7;
+
+/// Whether `r` is a rate [`rate_from_f64`] keeps (else it gives 24 fps).
+pub(crate) fn rate_usable(r: f64) -> bool {
+    r.is_finite() && RATE_RANGE.contains(&r)
+}
+
+/// Snap a floating rate (OTIO) to an exact rate. A rate outside [`RATE_RANGE`] is 24 fps; the result
+/// always has a positive numerator and denominator.
 pub(crate) fn rate_from_f64(r: f64) -> FrameRate {
-    if r <= 0.0 || !r.is_finite() {
+    if !rate_usable(r) {
         return FrameRate::FPS_24;
     }
     for c in FrameRate::COMMON {
@@ -227,7 +237,7 @@ pub(crate) fn rate_from_f64(r: f64) -> FrameRate {
     if (r - r.round()).abs() < 1e-9 {
         return FrameRate::new(r.round() as i64, 1);
     }
-    FrameRate::new((r * 1_000_000.0).round() as i64, 1_000_000)
+    FrameRate::new(((r * 1_000_000.0).round() as i64).max(1), 1_000_000)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -738,6 +748,14 @@ mod tests {
         assert_eq!(rate_from_f64(24000.0 / 1001.0), FrameRate::FPS_23_976);
         assert_eq!(rate_from_f64(23.976), FrameRate::FPS_23_976);
         assert_eq!(rate_from_f64(48000.0), FrameRate::new(48000, 1));
+        // outside the usable range: 24 fps, never a zero or overflowing rate
+        for bad in [0.0, -24.0, f64::NAN, f64::INFINITY, 1e-300, 1e-7, 1e8, 1e19, 1e308, f64::MAX, f64::MIN_POSITIVE] {
+            assert_eq!(rate_from_f64(bad), FrameRate::FPS_24, "{bad}");
+        }
+        for edge in [1e-6, 0.001, 1e7] {
+            let r = rate_from_f64(edge);
+            assert!(r.num > 0 && r.den > 0, "{edge}: {r:?}");
+        }
         assert_eq!(frames_round(FrameRate::FPS_24, FrameRate::FPS_24.tick_of(5) + Tick(10)), 5);
     }
 

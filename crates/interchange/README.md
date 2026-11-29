@@ -230,3 +230,18 @@ clip directly in a stack). Any other warning, or a missing expected one, fails t
 are 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps. An image sequence is checked by its first
 frame's path (as OTIO's `target_url_for_image_number(0)` gives it) and its media kind. Every clip
 also expects the keys of its references that are not active, which CFA4 keeps to write back. Relative media paths resolve under `/media`, the base the test passes.
+
+## Extreme values in OTIO documents
+
+A document may carry any number in `rate`, `value`, `time_scalar` or the image-sequence fields, and
+any nesting depth. The importer never panics on them (OTIO-3.2, H8; `tests/otio_edge.rs`, in debug
+with overflow checks and in release):
+
+| Input | Result |
+|---|---|
+| `rate` that is zero, negative, below 1 µHz, above 10 MHz, or that overflows (`1e308`, `1e-300`) | 24 fps; warning `rate … is not usable` for the timeline's rate |
+| `NaN`, `Infinity` (not JSON), `1e999` | the document is rejected as invalid JSON |
+| a time too large for ticks (`value` 1e18 at 24 fps) | limited to the largest tick; the clip warns `a time is beyond what CFA4 can represent` |
+| a time of the wrong type (string, `null`, array) | the time is missing: the clip or item is skipped or takes its other range |
+| stored `cfa4` sequence settings with a zero rate or size | ignored, with a warning |
+| nesting deeper than 128 JSON levels | rejected by the JSON reader (stack-safe) |

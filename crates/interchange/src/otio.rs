@@ -25,8 +25,8 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
 
 use crate::common::{
-    Builder, MediaSpec, base_item, empty_sequence, file_name, generator_of, item_media, path_to_file_url, rate_from_f64, relative_path, resolve_path,
-    settings_for, transition_effect, transition_name,
+    Builder, MediaSpec, base_item, empty_sequence, file_name, generator_of, item_media, path_to_file_url, rate_from_f64, rate_usable, relative_path,
+    resolve_path, settings_for, transition_effect, transition_name,
 };
 use crate::{Error, ExportOptions, Format, ImportOptions, Imported, Report, Result};
 
@@ -55,8 +55,8 @@ fn read_rt(v: &Value) -> Option<Tick> {
     Some(Tick((value * TICKS_PER_SECOND as f64 * r.den as f64 / r.num as f64).round() as i64))
 }
 
-fn read_rate(v: &Value) -> Option<FrameRate> {
-    v.get("rate").and_then(Value::as_f64).map(rate_from_f64)
+fn raw_rate(v: &Value) -> Option<f64> {
+    v.get("rate").and_then(Value::as_f64)
 }
 
 fn read_tr(v: &Value) -> Option<(Tick, Tick)> {
@@ -575,11 +575,20 @@ fn collect_timelines<'v>(v: &'v Value, out: &mut Vec<&'v Value>) {
     }
 }
 
-fn first_rate(v: &Value) -> Option<FrameRate> {
+fn first_raw_rate(v: &Value) -> Option<f64> {
     if let Some(sr) = v.get("source_range").filter(|s| !s.is_null()) {
-        return sr.get("duration").and_then(read_rate);
+        return sr.get("duration").and_then(raw_rate);
     }
-    v.get("children").and_then(Value::as_array).into_iter().flatten().find_map(first_rate)
+    v.get("children").and_then(Value::as_array).into_iter().flatten().find_map(first_raw_rate)
+}
+
+fn first_rate(v: &Value) -> Option<FrameRate> {
+    first_raw_rate(v).map(rate_from_f64)
+}
+
+/// A clip time `t` that [`read_rt`] had to clamp to what ticks can hold.
+fn saturated(t: Tick) -> bool {
+    t.0 == i64::MAX || t.0 == i64::MIN
 }
 
 impl Imp<'_, '_> {
@@ -643,7 +652,11 @@ impl Imp<'_, '_> {
             _ => tl,
         };
         let meta = fc(tl).or_else(|| fc(stack));
-        let rate = tl.get("global_start_time").and_then(read_rate).or_else(|| first_rate(stack)).unwrap_or_default();
+        let raw = tl.get("global_start_time").and_then(raw_rate).or_else(|| first_raw_rate(stack));
+        if let Some(r) = raw.filter(|r| !rate_usable(*r)) {
+            self.report.warn(format!("OTIO timeline \"{name}\": rate {r} is not usable; {} is used", FrameRate::FPS_24));
+        }
+        let rate = raw.map(rate_from_f64).unwrap_or_default();
         let id = self.sequence(stack, &name, meta, rate);
         // the Timeline's foreign metadata, over the top-level Stack's
         let kept = self.foreign(tl);
@@ -662,6 +675,13 @@ impl Imp<'_, '_> {
 
     fn sequence(&mut self, stack: &Value, name: &str, meta: Option<&Value>, rate: FrameRate) -> ItemId {
         let stated: Option<SequenceSettings> = meta.and_then(|m| m.get("settings")).and_then(|s| serde_json::from_value(s.clone()).ok());
+        let stated = stated.filter(|s| {
+            let ok = s.frame_rate.num > 0 && s.frame_rate.den > 0 && s.width > 0 && s.height > 0 && s.sample_rate > 0;
+            if !ok {
+                self.report.warn(format!("OTIO sequence \"{name}\": the stored sequence settings are not usable and were ignored"));
+            }
+            ok
+        });
         let sized = stated.is_some();
         // OTIO has no picture size: without CFA4's settings the sequence takes its first video clip's
         // once the host has opened the media (OTIO-2.5, H5)
@@ -906,6 +926,9 @@ impl Imp<'_, '_> {
         let (src_in, dur) = c.get("source_range").and_then(read_tr).or(avail)?;
         if dur <= Tick::ZERO {
             return None;
+        }
+        if saturated(dur) || saturated(src_in) {
+            self.report.warn(format!("OTIO clip \"{name}\": a time is beyond what CFA4 can represent and was limited"));
         }
         let item = self.media(&mref, &name, kind, avail)?;
         // Sources are media time: subtract the media's start time (available_range start).
