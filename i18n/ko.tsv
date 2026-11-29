@@ -3685,6 +3685,10 @@
 	Plan Smart Cut	스마트 컷 계획
 	Run Smart Cut	스마트 컷 실행
 	DASH Manifest	DASH 매니페스트
+	Variants	변형
+	Segment Length	세그먼트 길이
+	None ticked: one size, the output's. Sizes taller than the output are left out.	선택 안 함: 출력 크기 하나만 만듭니다. 출력보다 높은 크기는 제외됩니다.
+	Taller than the output: left out	출력보다 높음: 제외됨
 	Also write a DASH manifest (.mpd)	DASH 매니페스트(.mpd)도 기록
 
 # ---------------------------------------------------------------------------------------------

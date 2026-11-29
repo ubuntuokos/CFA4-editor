@@ -3744,6 +3744,10 @@
 	Plan Smart Cut	Suunnittele Smart Cut
 	Run Smart Cut	Suorita Smart Cut
 	DASH Manifest	DASH-manifesti
+	Variants	Versiot
+	Segment Length	Segmentin pituus
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Mitään ei valittu: yksi koko, ulostulon koko. Ulostuloa korkeammat koot jätetään pois.
+	Taller than the output: left out	Korkeampi kuin ulostulo: jätetään pois
 	Also write a DASH manifest (.mpd)	Kirjoita myös DASH-manifesti (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Sekvenssiä ei ole auki. Kaksoisnapsauta sekvenssiä Projekti-paneelissa.
 	English (US)	Englanti (Yhdysvallat)

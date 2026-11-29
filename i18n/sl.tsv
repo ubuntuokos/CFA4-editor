@@ -3976,6 +3976,10 @@
 	Plan Smart Cut	Načrtuj pametni rez
 	Run Smart Cut	Izvedi pametni rez
 	DASH Manifest	Manifest DASH
+	Variants	Različice
+	Segment Length	Dolžina segmenta
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Nič ni označeno: ena velikost, velikost izhoda. Velikosti, višje od izhoda, so izpuščene.
+	Taller than the output: left out	Višje od izhoda: izpuščeno
 	Also write a DASH manifest (.mpd)	Zapiši tudi manifest DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Nobena sekvenca ni odprta. Dvokliknite sekvenco na plošči Projekt.
 	English (US)	Angleščina (ZDA)

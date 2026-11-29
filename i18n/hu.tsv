@@ -4156,6 +4156,12 @@ export.summary	Low	alacsony
 	Plan Smart Cut	Smart Cut megtervezése
 	Run Smart Cut	Smart Cut futtatása
 	DASH Manifest	DASH-manifeszt
+	Variants	Változatok
+	Segment Length	Szegmenshossz
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Ha egyik sincs bejelölve, egy változat készül a kimenet méretében. A kimenetnél magasabb méretek kimaradnak.
+	Taller than the output: left out	Magasabb a kimenetnél, kimarad
+	HLS ABR Ladder	HLS ABR-létra
+	HTTP Live Streaming with several sizes: H.264 1080p 6 Mbps, 720p 3 Mbps, 480p 1.5 Mbps and 360p 0.8 Mbps (1.5 times above 30 fps; sizes above the sequence are left out), AAC 160 kbps, 6-second segments	HTTP Live Streaming több méretben: H.264 1080p 6 Mbps, 720p 3 Mbps, 480p 1,5 Mbps és 360p 0,8 Mbps (30 fps fölött másfélszeres; a szekvenciánál nagyobb méretek kimaradnak), AAC 160 kbps, 6 másodperces szegmensek
 	Also write a DASH manifest (.mpd)	DASH-manifeszt (.mpd) írása is
 	No sequence open. Double-click a sequence in the Project panel.	Nincs nyitott szekvencia. Kattintson duplán egy szekvenciára a Projekt panelen.
 

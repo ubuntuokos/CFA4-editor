@@ -3675,6 +3675,10 @@
 	Plan Smart Cut	规划智能剪切
 	Run Smart Cut	执行智能剪切
 	DASH Manifest	DASH 清单
+	Variants	变体
+	Segment Length	分段时长
+	None ticked: one size, the output's. Sizes taller than the output are left out.	未勾选任何项：仅输出一种尺寸，即输出尺寸。高于输出的尺寸将被忽略。
+	Taller than the output: left out	高于输出：已忽略
 	Also write a DASH manifest (.mpd)	同时写出 DASH 清单 (.mpd)
 
 # ---------------------------------------------------------------------------------------------

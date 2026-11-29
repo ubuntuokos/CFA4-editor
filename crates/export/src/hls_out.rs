@@ -110,6 +110,60 @@ pub fn hls_rungs(ladder: &[crate::HlsRung], out_w: u32, out_h: u32) -> Vec<HlsRe
     rungs
 }
 
+/// Heights of the "HLS ABR Ladder" preset's renditions (plan D1).
+pub const AUTO_LADDER_HEIGHTS: [u32; 4] = [1080, 720, 480, 360];
+
+/// Target bitrates in kbit/s at up to 30 fps for [`AUTO_LADDER_HEIGHTS`] (plan D1).
+const AUTO_LADDER_KBPS: [u32; 4] = [6000, 3000, 1500, 800];
+
+/// The "HLS ABR Ladder" preset's renditions, each with an automatic bitrate ([`hls_rung_kbps`]).
+pub fn hls_auto_ladder() -> Vec<crate::HlsRung> {
+    AUTO_LADDER_HEIGHTS.iter().map(|&height| crate::HlsRung { height, bitrate_kbps: 0 }).collect()
+}
+
+/// The automatic target bitrate of a `height`-line rendition at `rate`: the preset's value for
+/// its heights, otherwise the nearest one scaled by the line count squared; 1.5 times as much
+/// above 30 fps. Always between 100 and 500 000 kbit/s.
+pub fn hls_rung_kbps(height: u32, rate: FrameRate) -> u32 {
+    let (base_h, base_kbps) = AUTO_LADDER_HEIGHTS
+        .iter()
+        .zip(AUTO_LADDER_KBPS)
+        .min_by_key(|(h, _)| h.abs_diff(height))
+        .map(|(&h, k)| (u64::from(h), u64::from(k)))
+        .unwrap_or((1080, 6000));
+    let h = u64::from(height.max(1));
+    let mut kbps = base_kbps.saturating_mul(h).saturating_mul(h) / (base_h * base_h);
+    if rate.den > 0 && i128::from(rate.num) > 30 * i128::from(rate.den) {
+        kbps = kbps.saturating_mul(3) / 2;
+    }
+    kbps.clamp(100, 500_000) as u32
+}
+
+/// Parses an HLS ladder as the CLI and the control channel write it: `auto` (the preset's
+/// ladder), `off` or an empty text (one rendition), or comma-separated heights, each optionally
+/// with its bitrate in kbit/s (`1080,720:2500,480`); a missing bitrate is automatic.
+pub fn parse_hls_ladder(text: &str) -> std::result::Result<Vec<crate::HlsRung>, String> {
+    let text = text.trim();
+    match text.to_ascii_lowercase().as_str() {
+        "auto" => return Ok(hls_auto_ladder()),
+        "" | "off" | "none" => return Ok(Vec::new()),
+        _ => {}
+    }
+    text.split(',')
+        .map(|part| {
+            let part = part.trim();
+            let (h, k) = part.split_once(':').map_or((part, None), |(h, k)| (h, Some(k)));
+            let height =
+                h.trim().trim_end_matches(['p', 'P']).parse::<u32>().map_err(|_| format!("HLS ladder: \"{part}\" is not a height such as 720 or 720:3000"))?;
+            let bitrate_kbps = match k {
+                None => 0,
+                Some(k) => k.trim().parse::<u32>().map_err(|_| format!("HLS ladder: \"{part}\" has no bitrate in kbit/s after the colon"))?,
+            };
+            Ok(crate::HlsRung { height, bitrate_kbps })
+        })
+        .collect()
+}
+
 /// The file name of `path` (playlists refer to files next to them).
 fn file_name(path: &str) -> String {
     std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()
@@ -665,6 +719,33 @@ mod tests {
         skip[47].duration = 2;
         skip.remove(48);
         assert!(mux.write_video(1, skip).is_err());
+    }
+
+    #[test]
+    fn automatic_ladder_bitrates() {
+        let fps = |n| FrameRate { num: n, den: 1 };
+        let kbps: Vec<u32> = AUTO_LADDER_HEIGHTS.iter().map(|&h| hls_rung_kbps(h, fps(30))).collect();
+        assert_eq!(kbps, [6000, 3000, 1500, 800]);
+        let kbps: Vec<u32> = AUTO_LADDER_HEIGHTS.iter().map(|&h| hls_rung_kbps(h, fps(60))).collect();
+        assert_eq!(kbps, [9000, 4500, 2250, 1200], "1.5 times above 30 fps");
+        assert_eq!(hls_rung_kbps(1080, FrameRate { num: 30_000, den: 1001 }), 6000, "29.97 fps is not above 30");
+        assert_eq!(hls_rung_kbps(2160, fps(24)), 24_000, "scaled by the line count squared from 1080p");
+        assert_eq!(hls_rung_kbps(16, fps(24)), 100, "never below 100 kbit/s");
+        assert_eq!(hls_rung_kbps(u32::MAX, fps(1000)), 500_000, "never above 500 000 kbit/s");
+        assert_eq!(hls_rung_kbps(0, FrameRate { num: 0, den: 0 }), 100);
+    }
+
+    #[test]
+    fn ladders_as_text() {
+        let r = |height, bitrate_kbps| crate::HlsRung { height, bitrate_kbps };
+        assert_eq!(parse_hls_ladder("auto"), Ok(hls_auto_ladder()));
+        assert_eq!(parse_hls_ladder(" AUTO "), Ok(hls_auto_ladder()));
+        assert_eq!(parse_hls_ladder("off"), Ok(Vec::new()));
+        assert_eq!(parse_hls_ladder(""), Ok(Vec::new()));
+        assert_eq!(parse_hls_ladder("1080,720:2500, 480p"), Ok(vec![r(1080, 0), r(720, 2500), r(480, 0)]));
+        for bad in ["tall", "720:", "720:fast", "720,,480", "-720", "99999999999"] {
+            assert!(parse_hls_ladder(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]

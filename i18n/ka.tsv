@@ -3713,6 +3713,10 @@
 	Plan Smart Cut	ჭკვიანი ჭრის დაგეგმვა
 	Run Smart Cut	ჭკვიანი ჭრის გაშვება
 	DASH Manifest	DASH მანიფესტი
+	Variants	ვარიანტები
+	Segment Length	სეგმენტის ხანგრძლივობა
+	None ticked: one size, the output's. Sizes taller than the output are left out.	არაფერია მონიშნული: ერთი ზომა, გამოტანის ზომა. გამოტანაზე მაღალი ზომები გამოტოვებულია.
+	Taller than the output: left out	გამოტანაზე მაღალია: გამოტოვებულია
 	Also write a DASH manifest (.mpd)	ასევე ჩაიწეროს DASH მანიფესტი (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	მიმდევრობა არ არის გახსნილი. ორჯერ დააწკაპუნეთ მიმდევრობაზე პროექტის პანელში.
 	English (US)	ინგლისური (აშშ)

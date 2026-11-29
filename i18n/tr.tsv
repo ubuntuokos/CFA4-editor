@@ -3618,6 +3618,10 @@
 	Plan Smart Cut	Akıllı Kesimi Planla
 	Run Smart Cut	Akıllı Kesimi Çalıştır
 	DASH Manifest	DASH manifestosu
+	Variants	Varyantlar
+	Segment Length	Segment uzunluğu
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Hiçbiri işaretli değil: tek boyut, çıktının boyutu. Çıktıdan yüksek boyutlar atlanır.
+	Taller than the output: left out	Çıktıdan yüksek: atlanır
 	Also write a DASH manifest (.mpd)	Ayrıca bir DASH manifestosu (.mpd) yaz
 	No sequence open. Double-click a sequence in the Project panel.	Açık sekans yok. Proje panelinde bir sekansa çift tıklayın.
 	English (US)	English (US)

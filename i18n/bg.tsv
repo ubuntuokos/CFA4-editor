@@ -3669,6 +3669,10 @@
 	Plan Smart Cut	Планиране на интелигентен срез
 	Run Smart Cut	Изпълнение на интелигентен срез
 	DASH Manifest	Манифест DASH
+	Variants	Варианти
+	Segment Length	Дължина на сегмента
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Нищо отметнато: един размер, този на изхода. Размерите, по-високи от изхода, се пропускат.
+	Taller than the output: left out	По-висок от изхода: пропуска се
 	Also write a DASH manifest (.mpd)	Записване и на манифест DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Няма отворена последователност. Щракнете двукратно върху последователност в панела „Проект“.
 	English (US)	Английски (САЩ)

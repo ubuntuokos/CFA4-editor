@@ -2588,6 +2588,49 @@ def test_export_dash_manifest_switch_only_for_hls(app):
     dlg.deleteLater()
 
 
+def test_export_hls_ladder_and_segment_length(app):
+    """#230: HLS shows the ladder sizes and the segment length; both reach the engine once changed,
+    a bitrate the settings gave is kept, and sizes taller than the output are disabled."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    boxes = {h: dlg.findChild(QtWidgets.QCheckBox, f"export.video.hlsLadder.{h}") for h in (1080, 720, 480, 360)}
+    secs = dlg.findChild(QtWidgets.QSpinBox, "export.video.hlsSegmentSeconds")
+    assert all(b is dlg.hls_ladder[h] for h, b in boxes.items()) and secs is dlg.hls_segment_seconds
+    assert dlg.video_form.labelForField(dlg.hls_ladder_box).text() == "Variants"
+    assert dlg.video_form.labelForField(secs).text() == "Segment Length"
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not dlg.hls_ladder_box.isHidden() and not secs.isHidden()
+    # the preset's ladder and length are shown, and not sent while untouched
+    dlg._show_settings({"hlsLadder": [{"height": 1080, "bitrateKbps": 0}, {"height": 720, "bitrateKbps": 2500}], "hlsSegmentSeconds": 4})
+    assert [h for h, b in boxes.items() if b.isChecked()] == [1080, 720] and secs.value() == 4
+    assert "hlsLadder" not in dlg.params() and "hlsSegmentSeconds" not in dlg.params()
+    boxes[360].setChecked(True)
+    boxes[1080].setChecked(False)
+    secs.setValue(10)
+    p = dlg.params()
+    assert p["hlsLadder"] == [{"height": 720, "bitrateKbps": 2500}, {"height": 360, "bitrateKbps": 0}]
+    assert p["hlsSegmentSeconds"] == 10
+    dlg._show_settings({"hlsLadder": [], "hlsSegmentSeconds": None})  # touched: the user's choice is kept
+    assert [h for h, b in boxes.items() if b.isChecked()] == [720, 360] and secs.value() == 10
+    dlg._limit_hls_ladder(720)
+    assert not boxes[1080].isEnabled() and boxes[720].isEnabled() and boxes[1080].toolTip()
+    dlg._limit_hls_ladder(None)
+    assert boxes[1080].isEnabled()
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert dlg.hls_ladder_box.isHidden() and "hlsLadder" not in dlg.params() and "hlsSegmentSeconds" not in dlg.params()
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""

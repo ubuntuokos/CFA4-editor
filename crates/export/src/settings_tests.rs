@@ -2283,7 +2283,7 @@ fn hls_ladder_encodes_every_rendition_with_the_same_cuts() {
     let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 128, 72, Some(-6.0), 7);
     let dir = Scratch::new("hls-ladder");
     let path = dir.path("Demo.m3u8");
-    let ladder = vec![HlsRung { height: 36, bitrate_kbps: 150 }, HlsRung { height: 144, bitrate_kbps: 900 }, HlsRung { height: 72, bitrate_kbps: 400 }];
+    let ladder = vec![HlsRung { height: 36, bitrate_kbps: 0 }, HlsRung { height: 144, bitrate_kbps: 900 }, HlsRung { height: 72, bitrate_kbps: 400 }];
     let s =
         ExportSettings { format: Format::Hls, path: path.clone(), hls_segment_seconds: Some(2), hls_ladder: ladder, dash_manifest: true, ..Default::default() };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
@@ -2331,7 +2331,11 @@ fn hls_ladder_settings_are_checked() {
     assert!(s(vec![r(720, 3000), r(720, 800)], BitrateMode::Vbr1Pass).validate().is_err(), "the same height twice");
     assert!(s(vec![r(8, 3000)], BitrateMode::Vbr1Pass).validate().is_err(), "too short");
     assert!(s(vec![r(5000, 3000)], BitrateMode::Vbr1Pass).validate().is_err(), "too tall");
-    assert!(s(vec![r(720, 0)], BitrateMode::Vbr1Pass).validate().is_err(), "no bitrate");
+    assert!(s(vec![r(720, 0)], BitrateMode::Vbr1Pass).validate().is_ok(), "0 = an automatic bitrate");
+    assert!(s(vec![r(720, 50)], BitrateMode::Vbr1Pass).validate().is_err(), "too low a bitrate");
+    let preset = crate::presets::find_builtin("HLS ABR Ladder").unwrap().settings;
+    assert_eq!(preset.hls_ladder, crate::hls_auto_ladder());
+    assert!(ExportSettings { path: "x.m3u8".into(), ..preset }.validate().is_ok(), "the preset is valid");
     let two = s(vec![r(720, 3000)], BitrateMode::Vbr2Pass).validate().unwrap_err().to_string();
     assert!(two.contains("Two-pass VBR is not available with an HLS ladder"), "{two}");
     // without a ladder, two-pass HLS works as before

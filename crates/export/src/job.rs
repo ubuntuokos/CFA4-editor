@@ -340,7 +340,11 @@ impl Exporter {
         let ladder = match settings.format {
             Format::Hls => {
                 let r = settings.resolve(q.settings.width, q.settings.height, q.settings.frame_rate, q.settings.sample_rate);
-                crate::hls_out::hls_rungs(&settings.hls_ladder, r.width, r.height)
+                let mut ladder = crate::hls_out::hls_rungs(&settings.hls_ladder, r.width, r.height);
+                for rung in ladder.iter_mut().filter(|rung| rung.bitrate_kbps == 0) {
+                    rung.bitrate_kbps = crate::hls_out::hls_rung_kbps(rung.height, r.rate);
+                }
+                ladder
             }
             _ => Vec::new(),
         };

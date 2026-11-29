@@ -3719,6 +3719,10 @@
 	Plan Smart Cut	スマートカットを計画
 	Run Smart Cut	スマートカットを実行
 	DASH Manifest	DASH マニフェスト
+	Variants	バリアント
+	Segment Length	セグメントの長さ
+	None ticked: one size, the output's. Sizes taller than the output are left out.	チェックなし：出力と同じサイズを1つだけ書き出します。出力より大きいサイズは書き出されません。
+	Taller than the output: left out	出力より大きいため除外
 	Also write a DASH manifest (.mpd)	DASH マニフェスト (.mpd) も書き出す
 
 # ---------------------------------------------------------------------------------------------

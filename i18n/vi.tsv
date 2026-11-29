@@ -3556,6 +3556,10 @@
 	Plan Smart Cut	Lập kế hoạch cắt thông minh
 	Run Smart Cut	Thực hiện cắt thông minh
 	DASH Manifest	Tệp kê khai DASH
+	Variants	Biến thể
+	Segment Length	Độ dài phân đoạn
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Không chọn mục nào: một kích thước, bằng đầu ra. Các kích thước cao hơn đầu ra sẽ bị bỏ qua.
+	Taller than the output: left out	Cao hơn đầu ra: bị bỏ qua
 	Also write a DASH manifest (.mpd)	Ghi thêm tệp kê khai DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Chưa mở chuỗi nào. Hãy nhấp đúp vào một chuỗi trong bảng Dự án.
 	English (US)	Tiếng Anh (Mỹ)

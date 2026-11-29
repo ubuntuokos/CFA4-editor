@@ -3962,6 +3962,10 @@
 	Plan Smart Cut	Planuoti išmanųjį karpymą
 	Run Smart Cut	Vykdyti išmanųjį karpymą
 	DASH Manifest	DASH manifestas
+	Variants	Variantai
+	Segment Length	Segmento trukmė
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Nieko nepažymėta: vienas dydis, išvesties. Už išvestį aukštesni dydžiai praleidžiami.
+	Taller than the output: left out	Aukštesnis už išvestį: praleidžiamas
 	Also write a DASH manifest (.mpd)	Taip pat įrašyti DASH manifestą (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Neatidaryta jokia seka. Dukart spustelėkite seką projekto skydelyje.
 	English (US)	Anglų (JAV)

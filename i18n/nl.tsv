@@ -3614,6 +3614,10 @@
 	Plan Smart Cut	Slim knippen plannen
 	Run Smart Cut	Slim knippen uitvoeren
 	DASH Manifest	DASH-manifest
+	Variants	Varianten
+	Segment Length	Segmentlengte
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Niets aangevinkt: één formaat, dat van de uitvoer. Formaten hoger dan de uitvoer worden overgeslagen.
+	Taller than the output: left out	Hoger dan de uitvoer: overgeslagen
 	Also write a DASH manifest (.mpd)	Ook een DASH-manifest (.mpd) schrijven
 	No sequence open. Double-click a sequence in the Project panel.	Geen reeks open. Dubbelklik op een reeks in het projectpaneel.
 	English (US)	English (US)

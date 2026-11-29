@@ -3942,6 +3942,10 @@
 	Plan Smart Cut	Planeeri nutikas lõikamine
 	Run Smart Cut	Käivita nutikas lõikamine
 	DASH Manifest	DASH-manifest
+	Variants	Variandid
+	Segment Length	Segmendi pikkus
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Midagi pole märgitud: üks suurus, väljundi oma. Väljundist kõrgemad suurused jäetakse välja.
+	Taller than the output: left out	Väljundist kõrgem: jäetakse välja
 	Also write a DASH manifest (.mpd)	Kirjuta ka DASH-manifest (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Ükski jada pole avatud. Topeltklõpsa jada paneelil Projekt.
 	English (US)	Inglise keel (USA)

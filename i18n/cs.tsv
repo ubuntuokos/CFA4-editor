@@ -3551,6 +3551,10 @@
 	Plan Smart Cut	Naplánovat chytrý střih
 	Run Smart Cut	Spustit chytrý střih
 	DASH Manifest	Manifest DASH
+	Variants	Varianty
+	Segment Length	Délka segmentu
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Nic nezaškrtnuto: jedna velikost, velikost výstupu. Velikosti vyšší než výstup se vynechají.
+	Taller than the output: left out	Vyšší než výstup: vynechá se
 	Also write a DASH manifest (.mpd)	Zapsat také manifest DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Není otevřena žádná sekvence. Poklepejte na sekvenci v panelu Projekt.
 	English (US)	English (US)

@@ -3547,6 +3547,10 @@
 	Plan Smart Cut	Zaplanuj inteligentne cięcie
 	Run Smart Cut	Wykonaj inteligentne cięcie
 	DASH Manifest	Manifest DASH
+	Variants	Warianty
+	Segment Length	Długość segmentu
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Nic nie zaznaczono: jeden rozmiar, rozmiar wyjścia. Rozmiary wyższe niż wyjście są pomijane.
+	Taller than the output: left out	Wyższy niż wyjście: pomijany
 	Also write a DASH manifest (.mpd)	Zapisz także manifest DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Nie otwarto sekwencji. Kliknij dwukrotnie sekwencję w panelu Projekt.
 	English (US)	English (US)

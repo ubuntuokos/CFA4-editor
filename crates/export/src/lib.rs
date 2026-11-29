@@ -66,7 +66,10 @@ pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
     rgba_to_xyz12,
 };
-pub use hls_out::{HlsFiles, HlsRendition, MAX_SEGMENT_SECONDS as HLS_MAX_SEGMENT_SECONDS, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files, hls_rungs};
+pub use hls_out::{
+    HlsFiles, HlsRendition, MAX_SEGMENT_SECONDS as HLS_MAX_SEGMENT_SECONDS, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_auto_ladder, hls_files, hls_rung_kbps,
+    hls_rungs, parse_hls_ladder,
+};
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -421,7 +424,8 @@ pub enum H264Pass {
 pub struct HlsRung {
     /// Picture height in lines (the width follows the output's aspect ratio, rounded to even).
     pub height: u32,
-    /// Target video bitrate in kbit/s (the maximum is 1.5 times it, as for other exports).
+    /// Target video bitrate in kbit/s (the maximum is 1.5 times it, as for other exports); 0 picks
+    /// it from the height and frame rate ([`hls_rung_kbps`]).
     pub bitrate_kbps: u32,
 }
 
@@ -1037,7 +1041,7 @@ impl ExportSettings {
                 if r.height < 16 || r.height > HLS_MAX_RUNG_HEIGHT {
                     return Err(ExportError::Unsupported(format!("HLS ladder: {} lines is not between 16 and {HLS_MAX_RUNG_HEIGHT}", r.height)));
                 }
-                if !(100..=500_000).contains(&r.bitrate_kbps) {
+                if r.bitrate_kbps != 0 && !(100..=500_000).contains(&r.bitrate_kbps) {
                     return Err(ExportError::Unsupported(format!("HLS ladder: {} kbit/s for {}p is not between 100 and 500000", r.bitrate_kbps, r.height)));
                 }
                 if self.hls_ladder[..i].iter().any(|o| o.height == r.height) {

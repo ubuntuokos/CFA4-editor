@@ -3695,6 +3695,10 @@
 	Plan Smart Cut	Planera smart klippning
 	Run Smart Cut	Kör smart klippning
 	DASH Manifest	DASH-manifest
+	Variants	Varianter
+	Segment Length	Segmentlängd
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Inget markerat: en storlek, utdatans. Storlekar högre än utdatan utelämnas.
+	Taller than the output: left out	Högre än utdatan: utelämnas
 	Also write a DASH manifest (.mpd)	Skriv även ett DASH-manifest (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Ingen sekvens är öppen. Dubbelklicka på en sekvens i projektpanelen.
 	English (US)	Engelska (USA)

@@ -291,6 +291,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
+    if let Some(v) = p.get("hlsLadder").filter(|v| !v.is_null()) {
+        settings.hls_ladder = hls_ladder_p(v).map_err(|e| bad(cmd, format!("hlsLadder: {e}")))?;
+    }
     if let Some(v) = crate::commands::checked_u32_p(p, "hlsSegmentSeconds", cmd)? {
         if v == 0 || v > cfa4_export::HLS_MAX_SEGMENT_SECONDS {
             return Err(bad(cmd, format!("hlsSegmentSeconds: 1 to {}", cfa4_export::HLS_MAX_SEGMENT_SECONDS)));
@@ -1699,6 +1702,28 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.queue.clear", "Clear Finished Exports", r#"{"all":bool=false}"#, always, queue_clear, true),
         spec("export.quick", "Quick Export", r#"{"preset":str?,"path":str?,"wait":bool?, …settings params}"#, has_seq, quick, true),
     ]
+}
+
+/// The `hlsLadder` parameter: `"auto"`, `"off"`, a text such as `"1080,720:2500"`, or a list of
+/// heights and / or `{height, bitrateKbps}` objects (a missing or 0 bitrate is automatic).
+fn hls_ladder_p(v: &Value) -> std::result::Result<Vec<cfa4_export::HlsRung>, String> {
+    const HELP: &str = "\"auto\", \"off\", heights such as \"1080,720:2500\" or a list of {height, bitrateKbps}";
+    match v {
+        Value::String(text) => cfa4_export::parse_hls_ladder(text),
+        Value::Array(items) => items
+            .iter()
+            .map(|item| match item {
+                Value::Number(n) => n
+                    .as_u64()
+                    .and_then(|h| u32::try_from(h).ok())
+                    .map(|height| cfa4_export::HlsRung { height, bitrate_kbps: 0 })
+                    .ok_or_else(|| format!("{n} is not a height")),
+                Value::Object(_) => serde_json::from_value(item.clone()).map_err(|e| format!("{e}; expected {HELP}")),
+                _ => Err(format!("expected {HELP}")),
+            })
+            .collect(),
+        _ => Err(format!("expected {HELP}")),
+    }
 }
 
 #[cfg(test)]

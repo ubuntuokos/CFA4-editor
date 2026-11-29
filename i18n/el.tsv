@@ -3596,6 +3596,10 @@
 	Plan Smart Cut	Σχεδιασμός έξυπνης αποκοπής
 	Run Smart Cut	Εκτέλεση έξυπνης αποκοπής
 	DASH Manifest	Μανιφέστο DASH
+	Variants	Παραλλαγές
+	Segment Length	Διάρκεια τμήματος
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Τίποτα επιλεγμένο: ένα μέγεθος, αυτό της εξόδου. Τα μεγέθη που είναι ψηλότερα από την έξοδο παραλείπονται.
+	Taller than the output: left out	Ψηλότερο από την έξοδο: παραλείπεται
 	Also write a DASH manifest (.mpd)	Εγγραφή και μανιφέστου DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Δεν υπάρχει ανοιχτή ακολουθία. Κάντε διπλό κλικ σε μια ακολουθία στο πάνελ Έργου.
 	English (US)	Αγγλικά (ΗΠΑ)

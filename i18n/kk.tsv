@@ -3975,6 +3975,10 @@
 	Plan Smart Cut	Ақылды кесуді жоспарлау
 	Run Smart Cut	Ақылды кесуді орындау
 	DASH Manifest	DASH манифесі
+	Variants	Нұсқалар
+	Segment Length	Сегмент ұзақтығы
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Ештеңе белгіленбеген: бір өлшем, шығыстың өлшемі. Шығыстан биік өлшемдер өткізіліп жіберіледі.
+	Taller than the output: left out	Шығыстан биік: өткізіліп жіберіледі
 	Also write a DASH manifest (.mpd)	DASH манифесін (.mpd) де жазу
 	No sequence open. Double-click a sequence in the Project panel.	Ешбір тізбек ашылмаған. «Жоба» панеліндегі тізбекті екі рет басыңыз.
 	English (US)	Ағылшын (АҚШ)

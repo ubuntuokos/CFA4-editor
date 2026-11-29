@@ -141,6 +141,9 @@ FORMAT_CHOICES: tuple[tuple[str, str, str, tuple[tuple[str, str], ...]], ...] = 
 FORMAT_DEFAULTS = {"mxfVideoCodec": "dnxhr", "proresProfile": "hq", "dnxProfile": "hq", "apvProfile": "422-10", "cineformProfile": "422",
                    "cineformQuality": "filmscan1", "exrCompression": "none", "dpxBitDepth": "10"}
 MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
+# The sizes an HLS ABR ladder offers (the "HLS ABR Ladder" preset's renditions, plan D1).
+HLS_LADDER_HEIGHTS = (1080, 720, 480, 360)
+HLS_SEGMENT_SECONDS = 6  # the engine's default HLS segment length
 # the bitrates of D-10 / IMX (ST 356), Mbit/s
 D10_MBPS = (30.0, 40.0, 50.0)
 
@@ -570,6 +573,25 @@ class ExportDialog(QDialog):
         # egui's "DASH Manifest" row: an HLS export also writes a DASH manifest over the same segments
         self.dash_manifest = QCheckBox(tr("Also write a DASH manifest (.mpd)"), self)
         self.dash_manifest.setObjectName("export.video.dashManifest")
+        # HLS ABR ladder (#230): the sizes an HLS export encodes; those taller than the output are disabled
+        self.hls_ladder_box = QWidget(self)
+        self.hls_ladder_box.setObjectName("export.video.hlsLadder")
+        ladder_row = QHBoxLayout(self.hls_ladder_box)
+        ladder_row.setContentsMargins(0, 0, 0, 0)
+        self.hls_ladder: dict[int, QCheckBox] = {}
+        for height in HLS_LADDER_HEIGHTS:
+            box = QCheckBox(f"{height}p", self.hls_ladder_box)
+            box.setObjectName(f"export.video.hlsLadder.{height}")
+            ladder_row.addWidget(box)
+            self.hls_ladder[height] = box
+        ladder_row.addStretch(1)
+        self.hls_ladder_box.setToolTip(tr("None ticked: one size, the output's. Sizes taller than the output are left out."))
+        self.hls_ladder_kbps: dict[int, int] = {}  # the shown ladder's bitrates (0 = automatic)
+        self.hls_segment_seconds = QSpinBox(self)
+        self.hls_segment_seconds.setObjectName("export.video.hlsSegmentSeconds")
+        self.hls_segment_seconds.setRange(1, 30)
+        self.hls_segment_seconds.setValue(HLS_SEGMENT_SECONDS)
+        self.hls_segment_seconds.setSuffix(" s")
         # MXF OP1a: the caption track as closed captions in an ANC data track (ST 436-1, CEA-608/708)
         self.mxf_anc = QCheckBox(tr("Write the captions as ANC data (CEA-608/708)"), self)
         self.mxf_anc.setObjectName("export.video.mxfAncCaptions")
@@ -675,6 +697,8 @@ class ExportDialog(QDialog):
         QFormLayout(mux.body).addRow(tr("Multiplexer"), self.multiplexer)
         fv.addRow(tr("Alpha"), self.alpha)
         fv.addRow(tr("DASH Manifest"), self.dash_manifest)
+        fv.addRow(tr("Variants"), self.hls_ladder_box)
+        fv.addRow(tr("Segment Length"), self.hls_segment_seconds)
         fv.addRow(tr("DNx Coding"), self.dnx_ffmpeg)
         fv.addRow(tr("Closed Captions"), self.mxf_anc)
         fv.addRow(tr("AS-02"), self.mxf_as02)
@@ -900,6 +924,9 @@ class ExportDialog(QDialog):
         for key, b in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
             b.toggled.connect(lambda _on, k=key: self._touch(k))
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
+        for b in self.hls_ladder.values():
+            b.toggled.connect(lambda _on: self._touch("hlsLadder"))
+        self.hls_segment_seconds.valueChanged.connect(lambda _v: self._touch("hlsSegmentSeconds"))
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
@@ -1180,7 +1207,7 @@ class ExportDialog(QDialog):
         rows["mxfVideoCodec"] = fmt in MXF_FORMATS
         rows["alpha"] = supports_alpha(fmt, self._choice("proresProfile"), self._choice("cineformProfile"), self._choice("dpxBitDepth"))
         rows["quality"] = enc in QUALITY_FORMATS
-        rows["dashManifest"] = fmt == "hls"
+        rows["dashManifest"] = rows["hlsLadder"] = rows["hlsSegmentSeconds"] = fmt == "hls"
         rows["mxfAncCaptions"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") != "d10"
         rows["dnxFfmpegCompat"] = enc == "dnxhr"
         rows["mxfAs02"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") not in ("d10", "xdcamHd422")
@@ -1230,6 +1257,8 @@ class ExportDialog(QDialog):
             "alpha": self.alpha,
             "quality": self.quality,
             "dashManifest": self.dash_manifest,
+            "hlsLadder": self.hls_ladder_box,
+            "hlsSegmentSeconds": self.hls_segment_seconds,
             "mxfAncCaptions": self.mxf_anc,
             "dnxFfmpegCompat": self.dnx_ffmpeg,
             "mxfAs02": self.mxf_as02,
@@ -1238,6 +1267,39 @@ class ExportDialog(QDialog):
         }
         for key, shown in self._format_rows().items():
             self.video_form.setRowVisible(widgets[key], shown)
+
+    def _show_hls(self, settings: dict[str, Any]) -> None:
+        """The HLS ladder and segment length of the resolved settings, where not changed here."""
+        ladder = settings.get("hlsLadder")
+        if "hlsLadder" not in self.touched and isinstance(ladder, list):
+            kbps: dict[int, int] = {}
+            for rung in ladder:
+                if isinstance(rung, dict) and isinstance(rung.get("height"), int):
+                    rate = rung.get("bitrateKbps")
+                    kbps[rung["height"]] = rate if isinstance(rate, int) and not isinstance(rate, bool) else 0
+            self.hls_ladder_kbps = kbps
+            for height, box in self.hls_ladder.items():
+                box.blockSignals(True)
+                box.setChecked(height in kbps)
+                box.blockSignals(False)
+        if "hlsSegmentSeconds" not in self.touched and "hlsSegmentSeconds" in settings:
+            secs = settings["hlsSegmentSeconds"]
+            secs = secs if isinstance(secs, int) and not isinstance(secs, bool) and 1 <= secs <= 30 else HLS_SEGMENT_SECONDS
+            self.hls_segment_seconds.blockSignals(True)
+            self.hls_segment_seconds.setValue(secs)
+            self.hls_segment_seconds.blockSignals(False)
+
+    def _limit_hls_ladder(self, out_height: Any) -> None:
+        """Ladder sizes taller than the output are left out of the export, so they are disabled."""
+        tall = out_height if isinstance(out_height, int) and not isinstance(out_height, bool) and out_height > 0 else None
+        for height, box in self.hls_ladder.items():
+            fits = tall is None or height <= tall
+            box.setEnabled(fits)
+            box.setToolTip("" if fits else tr("Taller than the output: left out"))
+
+    def hls_ladder_params(self) -> list[dict[str, int]]:
+        """The ticked ladder sizes as the engine's ``hlsLadder`` (a bitrate the settings gave is kept)."""
+        return [{"height": h, "bitrateKbps": self.hls_ladder_kbps.get(h, 0)} for h, box in self.hls_ladder.items() if box.isChecked()]
 
     def _show_settings(self, settings: dict[str, Any]) -> None:
         """Show the resolved settings in the per-format rows the user has not changed here."""
@@ -1253,6 +1315,7 @@ class ExportDialog(QDialog):
                 box.blockSignals(True)
                 box.setChecked(settings[key])
                 box.blockSignals(False)
+        self._show_hls(settings)
         for key, t in self.as11_text.items():
             if key not in self.touched and isinstance(settings.get(key), str) and settings[key] != t.toPlainText():
                 t.blockSignals(True)
@@ -1536,6 +1599,10 @@ class ExportDialog(QDialog):
             p["alpha"] = self.alpha.isChecked()
         if rows["dashManifest"] and "dashManifest" in self.touched:
             p["dashManifest"] = self.dash_manifest.isChecked()
+        if rows["hlsLadder"] and "hlsLadder" in self.touched:
+            p["hlsLadder"] = self.hls_ladder_params()
+        if rows["hlsSegmentSeconds"] and "hlsSegmentSeconds" in self.touched:
+            p["hlsSegmentSeconds"] = self.hls_segment_seconds.value()
         if rows["mxfAncCaptions"] and "mxfAncCaptions" in self.touched:
             p["mxfAncCaptions"] = self.mxf_anc.isChecked()
         if rows["dnxFfmpegCompat"] and "dnxFfmpegCompat" in self.touched:
@@ -1634,6 +1701,7 @@ class ExportDialog(QDialog):
         path = (r.get("settings") or {}).get("path") if isinstance(r.get("settings"), dict) else None
         self.preview.show_resolved(r, str(path or self.path.text()), self.range.currentText(), "scaling" in self.touched)
         out = r.get("output") or {}
+        self._limit_hls_ladder(out.get("height"))
         rng = r.get("range") or {}
         parts = []
         if out.get("width") and out.get("height"):

@@ -3666,6 +3666,10 @@
 	Plan Smart Cut	Planejar Smart Cut
 	Run Smart Cut	Executar Smart Cut
 	DASH Manifest	Manifesto DASH
+	Variants	Variantes
+	Segment Length	Duração do segmento
+	None ticked: one size, the output's. Sizes taller than the output are left out.	Nada marcado: um tamanho, o da saída. Tamanhos mais altos que a saída são omitidos.
+	Taller than the output: left out	Mais alto que a saída: omitido
 	Also write a DASH manifest (.mpd)	Gravar também um manifesto DASH (.mpd)
 
 # ---------------------------------------------------------------------------------------------
