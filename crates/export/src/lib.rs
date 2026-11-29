@@ -60,7 +60,7 @@ pub mod timeline_audio;
 pub mod timeline_render;
 mod webm_out;
 pub use audio_out::LoudnessReport;
-pub use dash_out::{DashMedia, DashRepresentation, DashText, dash_files, dash_mpd, dash_mpd_with_text};
+pub use dash_out::{DashAdaptation, DashMedia, DashRepresentation, DashText, dash_files, dash_mpd, dash_mpd_with_text};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
@@ -429,6 +429,30 @@ pub struct HlsRung {
     pub bitrate_kbps: u32,
 }
 
+/// A further sound of an HLS export (#233): the mix of only some of the sequence's audio tracks,
+/// the others muted (plan D4), as another rendition in the `audio` group.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
+pub struct HlsAudioRendition {
+    /// `NAME` in the playlist ("Commentary", "English"…).
+    pub name: String,
+    /// BCP-47 language (`LANGUAGE`; left out when empty).
+    pub language: String,
+    /// The audio tracks it plays, with their own effects, submix routing and automation.
+    pub tracks: Vec<cfa4_project::TrackId>,
+    /// The player's default instead of the full mix.
+    pub default: bool,
+}
+
+/// Most further sounds an HLS export may have ([`ExportSettings::hls_audio_renditions`]).
+pub const HLS_MAX_AUDIO_RENDITIONS: usize = 8;
+
+/// Whether `tag` looks like a BCP-47 language tag (letters, digits and `-`, 2 to 35 characters,
+/// starting with a letter).
+pub(crate) fn language_tag_ok(tag: &str) -> bool {
+    (2..=35).contains(&tag.len()) && tag.starts_with(|c: char| c.is_ascii_alphabetic()) && tag.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+}
+
 /// Tallest HLS ladder rendition, in lines.
 pub const HLS_MAX_RUNG_HEIGHT: u32 = 4320;
 
@@ -698,6 +722,11 @@ pub struct ExportSettings {
     /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`), segmented at the picture's cuts; with
     /// [`Self::dash_manifest`] also a `text/vtt` AdaptationSet. On by default.
     pub hls_subtitles: bool,
+    /// HLS only: the language of the full mix (`LANGUAGE` of the main sound; empty = none).
+    pub hls_audio_language: String,
+    /// HLS only: further sounds, each a mix of some audio tracks ([`HlsAudioRendition`]); the
+    /// full mix stays the first rendition of the `audio` group.
+    pub hls_audio_renditions: Vec<HlsAudioRendition>,
     /// Key frames only every `keyframe_distance` frames, never at scene cuts: set by the exporter
     /// for an HLS ladder, so that every rendition is cut at the same frames.
     #[serde(skip)]
@@ -1000,6 +1029,8 @@ impl Default for ExportSettings {
             hls_segment_seconds: None,
             hls_ladder: Vec::new(),
             hls_subtitles: true,
+            hls_audio_language: String::new(),
+            hls_audio_renditions: Vec::new(),
             fixed_gop: false,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
@@ -1055,6 +1086,35 @@ impl ExportSettings {
             }
             if self.bitrate_mode == BitrateMode::Vbr2Pass {
                 return Err(ExportError::Unsupported("Two-pass VBR is not available with an HLS ladder yet: choose VBR 1-pass, CBR or CRF".into()));
+            }
+        }
+        if self.format == Format::Hls {
+            if !self.hls_audio_language.is_empty() && !language_tag_ok(&self.hls_audio_language) {
+                return Err(ExportError::Unsupported(format!("HLS audio language \"{}\" is not a language tag such as en or pt-BR", self.hls_audio_language)));
+            }
+            if !self.hls_audio_renditions.is_empty() && !self.has_audio() {
+                return Err(ExportError::Unsupported("HLS audio renditions need the export's audio on".into()));
+            }
+            if self.hls_audio_renditions.len() > HLS_MAX_AUDIO_RENDITIONS {
+                return Err(ExportError::Unsupported(format!("at most {HLS_MAX_AUDIO_RENDITIONS} HLS audio renditions")));
+            }
+            for (i, r) in self.hls_audio_renditions.iter().enumerate() {
+                let name = r.name.trim();
+                if name.is_empty() || name.chars().any(|c| matches!(c, '"' | '\r' | '\n')) || name.chars().count() > 64 {
+                    return Err(ExportError::Unsupported(format!("HLS audio rendition {}: a name of 1 to 64 characters without quotes or line breaks", i + 1)));
+                }
+                if self.hls_audio_renditions[..i].iter().any(|o| o.name.trim().eq_ignore_ascii_case(name)) || name.eq_ignore_ascii_case("Main") {
+                    return Err(ExportError::Unsupported(format!("HLS audio rendition \"{name}\": the names must differ (\"Main\" is the full mix)")));
+                }
+                if !r.language.is_empty() && !language_tag_ok(&r.language) {
+                    return Err(ExportError::Unsupported(format!(
+                        "HLS audio rendition \"{name}\": \"{}\" is not a language tag such as en or pt-BR",
+                        r.language
+                    )));
+                }
+                if r.tracks.is_empty() {
+                    return Err(ExportError::Unsupported(format!("HLS audio rendition \"{name}\" plays no audio track")));
+                }
             }
         }
         if self.hls_segment_seconds.is_some_and(|s| s == 0 || s > HLS_MAX_SEGMENT_SECONDS) {

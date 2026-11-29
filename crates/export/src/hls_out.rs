@@ -24,7 +24,7 @@ use std::fmt::Write as _;
 use cfa4_isobmff::{Brand, CodecConfig, FragmentedWriter, SampleEntry, TrackConfig, WriteSample, WriterOptions};
 use cfa4_time::FrameRate;
 
-use crate::dash_out::{DashMedia, DashRepresentation, DashText, dash_files, dash_mpd_with_text};
+use crate::dash_out::{DashAdaptation, DashMedia, DashRepresentation, DashText, dash_files, dash_mpd_with_text};
 use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 
 /// Default target segment length (Apple's HLS authoring guidance).
@@ -61,6 +61,19 @@ impl HlsFiles {
     }
     pub fn audio_segment(&self, n: usize) -> String {
         format!("{}{n:05}.m4s", self.audio_segment_prefix)
+    }
+    /// Further sound `n` (from 1, [`ExportSettings::hls_audio_renditions`]): its media playlist
+    /// `<stem>_audio_<n>.m3u8`.
+    pub fn audio_rendition_media(&self, n: usize) -> String {
+        format!("{}{n}.m3u8", self.audio_segment_prefix)
+    }
+    /// `<stem>_audio_<n>_init.mp4`.
+    pub fn audio_rendition_init(&self, n: usize) -> String {
+        format!("{}{n}_init.mp4", self.audio_segment_prefix)
+    }
+    /// `<stem>_audio_<n>_`: its segment `i` is `<prefix><i:05>.m4s`.
+    pub fn audio_rendition_prefix(&self, n: usize) -> String {
+        format!("{}{n}_", self.audio_segment_prefix)
     }
     pub fn subtitle_media(&self, track: usize) -> String {
         format!("{}{track}.m3u8", self.subtitle_prefix)
@@ -218,10 +231,26 @@ pub(crate) struct HlsSetup<'a> {
     pub videos: Vec<HlsVideo>,
     /// Chapters written to the init segments (`moov/udta/chpl`).
     pub chapters: Vec<cfa4_isobmff::Chapter>,
-    /// The audio sample entry, sample rate and encoder delay (priming) in samples.
-    pub audio: Option<(SampleEntry, u32, u32)>,
+    /// The sounds, the full mix first (none without sound). All share one sample rate.
+    pub audio: Vec<HlsAudio>,
     /// Subtitle tracks, timed from the first exported frame ([`ExportSettings::hls_subtitles`]).
     pub subtitles: Vec<HlsSubtitle>,
+}
+
+/// A sound of an HLS export: a rendition of the `audio` group.
+pub(crate) struct HlsAudio {
+    pub entry: SampleEntry,
+    pub sample_rate: u32,
+    /// Encoder delay (priming) in samples.
+    pub priming: u32,
+    /// `NAME`.
+    pub name: String,
+    /// `LANGUAGE` (left out when empty).
+    pub language: String,
+    /// `DEFAULT=YES` (exactly one sound has it).
+    pub default: bool,
+    /// The full mix (DASH `Role` main) or a mix of some tracks (alternate / commentary).
+    pub main: bool,
 }
 
 /// A subtitle track of an HLS export: a WebVTT rendition in the `subs` group.
@@ -243,7 +272,7 @@ struct Segment {
     bytes: u64,
 }
 
-/// The sound rendition: its own fragmented MP4 (CMAF: one track per file), cut at the same times
+/// A sound rendition: its own fragmented MP4 (CMAF: one track per file), cut at the same times
 /// as the picture.
 struct AudioRendition {
     frag: FragmentedWriter<Vec<u8>>,
@@ -253,6 +282,23 @@ struct AudioRendition {
     segments: Vec<Segment>,
     /// Decode time where the next sound segment starts.
     seg_start: u64,
+    /// AAC access units not in a segment yet: decode time, data, duration.
+    queue: VecDeque<(u64, Vec<u8>, u32)>,
+    /// Decode time after the last access unit received.
+    end: u64,
+    media: String,
+    init: String,
+    segment_prefix: String,
+    name: String,
+    language: String,
+    default: bool,
+    main: bool,
+}
+
+impl AudioRendition {
+    fn segment(&self, n: usize) -> String {
+        format!("{}{n:05}.m4s", self.segment_prefix)
+    }
 }
 
 /// A picture rendition: its own fragmented MP4, media playlist and segments.
@@ -284,12 +330,10 @@ struct VideoRendition {
 pub(crate) struct HlsMux {
     settings: ExportSettings,
     videos: Vec<VideoRendition>,
-    audio: Option<AudioRendition>,
+    /// The sounds, the full mix first.
+    audio: Vec<AudioRendition>,
     v_ts: u64,
     a_ts: u64,
-    /// AAC access units not in a segment yet: decode time, data, duration.
-    aq: VecDeque<(u64, Vec<u8>, u32)>,
-    a_end: u64,
     /// Every cut time so far (decode times of the first rendition's key frames that start a segment).
     cut_times: Vec<u64>,
     /// How many of `cut_times` have been written as segments.
@@ -345,28 +389,50 @@ impl HlsMux {
                 height: v.height,
             });
         }
-        let (audio, a_ts) = match s.audio {
-            Some((entry, sr, priming)) => {
-                let channels = entry.audio.as_ref().map_or(2, |a| a.channels);
-                let mut c = TrackConfig::new(entry, sr);
-                c.media_start = Some(i64::from(priming));
-                let mut frag = FragmentedWriter::new(Vec::new(), opts);
-                let track = frag.add_track(c).map_err(mux_err)?;
-                frag.write_init_segment().map_err(mux_err)?;
-                let init = std::mem::take(frag.get_mut());
-                bytes = bytes.saturating_add(write_output(s.settings, &videos[0].files.audio_init, init)?);
-                (Some(AudioRendition { frag, track, channels, sample_rate: sr, segments: Vec::new(), seg_start: 0 }), u64::from(sr.max(1)))
+        let a_ts = s.audio.first().map_or(1, |a| u64::from(a.sample_rate.max(1)));
+        let mut audio = Vec::with_capacity(s.audio.len());
+        for (n, a) in s.audio.into_iter().enumerate() {
+            if u64::from(a.sample_rate.max(1)) != a_ts {
+                return Err(ExportError::Encode("internal: HLS sounds must share one sample rate".into()));
             }
-            None => (None, 1),
-        };
+            let files = &videos[0].files;
+            let (media, init_path, segment_prefix) = if n == 0 {
+                (files.audio_media.clone(), files.audio_init.clone(), files.audio_segment_prefix.clone())
+            } else {
+                (files.audio_rendition_media(n), files.audio_rendition_init(n), files.audio_rendition_prefix(n))
+            };
+            let channels = a.entry.audio.as_ref().map_or(2, |e| e.channels);
+            let mut c = TrackConfig::new(a.entry, a.sample_rate);
+            c.media_start = Some(i64::from(a.priming));
+            let mut frag = FragmentedWriter::new(Vec::new(), opts.clone());
+            let track = frag.add_track(c).map_err(mux_err)?;
+            frag.write_init_segment().map_err(mux_err)?;
+            let init = std::mem::take(frag.get_mut());
+            bytes = bytes.saturating_add(write_output(s.settings, &init_path, init)?);
+            audio.push(AudioRendition {
+                frag,
+                track,
+                channels,
+                sample_rate: a.sample_rate,
+                segments: Vec::new(),
+                seg_start: 0,
+                queue: VecDeque::new(),
+                end: 0,
+                media,
+                init: init_path,
+                segment_prefix,
+                name: a.name,
+                language: a.language,
+                default: a.default,
+                main: a.main,
+            });
+        }
         Ok(HlsMux {
             settings: s.settings.clone(),
             videos,
             audio,
             v_ts: u64::from(v_timescale),
             a_ts,
-            aq: VecDeque::new(),
-            a_end: 0,
             cut_times: Vec::new(),
             cuts_done: 0,
             last_cut: 0,
@@ -411,18 +477,22 @@ impl HlsMux {
         self.pump()
     }
 
-    /// AAC access units with their durations (samples).
-    pub fn write_audio(&mut self, units: Vec<(Vec<u8>, u32)>) -> Result<()> {
+    /// AAC access units of sound `rendition` (an index into [`HlsSetup::audio`]) with their
+    /// durations (samples).
+    pub fn write_audio(&mut self, rendition: usize, units: Vec<(Vec<u8>, u32)>) -> Result<()> {
+        let Some(a) = self.audio.get_mut(rendition) else {
+            return Err(ExportError::Encode(format!("internal: no HLS sound {rendition}")));
+        };
         for (au, d) in units {
-            self.aq.push_back((self.a_end, au, d));
-            self.a_end = self.a_end.saturating_add(u64::from(d));
+            a.queue.push_back((a.end, au, d));
+            a.end = a.end.saturating_add(u64::from(d));
         }
         self.pump()
     }
 
-    /// Whether the sound has reached video time `t`.
+    /// Whether every sound has reached video time `t`.
     fn audio_reached(&self, t: u64) -> bool {
-        self.audio.is_none() || u128::from(self.a_end) * u128::from(self.v_ts) >= u128::from(t) * u128::from(self.a_ts)
+        self.audio.iter().all(|a| u128::from(a.end) * u128::from(self.v_ts) >= u128::from(t) * u128::from(self.a_ts))
     }
 
     /// Whether every picture rendition has received its packets up to video time `t`, and the
@@ -468,29 +538,29 @@ impl HlsMux {
         self.audio_segment(end)
     }
 
-    /// Write the sound before video time `end` as the next sound segment.
+    /// Write each sound before video time `end` as its next segment.
     fn audio_segment(&mut self, end: u64) -> Result<()> {
-        let Some(a) = self.audio.as_mut() else { return Ok(()) };
         let (v_ts, a_ts) = (u128::from(self.v_ts), u128::from(self.a_ts));
-        let mut last = a.seg_start;
-        while self.aq.front().is_some_and(|(dts, ..)| u128::from(*dts) * v_ts < u128::from(end) * a_ts) {
-            let Some((dts, au, d)) = self.aq.pop_front() else { break };
-            last = dts.saturating_add(u64::from(d));
-            a.frag.write_sample(a.track, WriteSample { data: &au, duration: d, composition_offset: 0, is_sync: true }).map_err(mux_err)?;
+        for a in &mut self.audio {
+            let mut last = a.seg_start;
+            while a.queue.front().is_some_and(|(dts, ..)| u128::from(*dts) * v_ts < u128::from(end) * a_ts) {
+                let Some((dts, au, d)) = a.queue.pop_front() else { break };
+                last = dts.saturating_add(u64::from(d));
+                a.frag.write_sample(a.track, WriteSample { data: &au, duration: d, composition_offset: 0, is_sync: true }).map_err(mux_err)?;
+            }
+            a.frag.flush_fragment().map_err(mux_err)?;
+            let data = std::mem::take(a.frag.get_mut());
+            if data.is_empty() {
+                continue;
+            }
+            let path = a.segment(a.segments.len());
+            let n = write_output(&self.settings, &path, data)?;
+            self.bytes = self.bytes.saturating_add(n);
+            let duration = last.saturating_sub(a.seg_start);
+            let seconds = duration as f64 / self.a_ts as f64;
+            a.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
+            a.seg_start = last;
         }
-        a.frag.flush_fragment().map_err(mux_err)?;
-        let data = std::mem::take(a.frag.get_mut());
-        if data.is_empty() {
-            return Ok(());
-        }
-        let files = &self.videos[0].files;
-        let path = files.audio_segment(a.segments.len());
-        let n = write_output(&self.settings, &path, data)?;
-        self.bytes = self.bytes.saturating_add(n);
-        let duration = last.saturating_sub(a.seg_start);
-        let seconds = duration as f64 / self.a_ts as f64;
-        a.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
-        a.seg_start = last;
         Ok(())
     }
 
@@ -510,11 +580,11 @@ impl HlsMux {
             extra.extend((0..v.segments.len()).map(|n| v.files.segment(n)));
         }
         let files = self.videos[0].files.clone();
-        if let Some(a) = &self.audio {
-            let media = media_playlist(&a.segments, &files.audio_init);
-            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.audio_media, media.into_bytes())?);
-            extra.extend([files.audio_media.clone(), files.audio_init.clone()]);
-            extra.extend((0..a.segments.len()).map(|n| files.audio_segment(n)));
+        for a in &self.audio {
+            let media = media_playlist(&a.segments, &a.init);
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &a.media, media.into_bytes())?);
+            extra.extend([a.media.clone(), a.init.clone()]);
+            extra.extend((0..a.segments.len()).map(|n| a.segment(n)));
         }
         let sub_bandwidth = self.write_subtitles(&mut extra)?;
         if self.settings.dash_manifest {
@@ -592,20 +662,28 @@ impl HlsMux {
                 segment_prefix: file_name(&v.files.segment_prefix),
                 start: 0,
                 segments: segments(&v.segments),
+                adaptation: DashAdaptation::default(),
             })
             .collect();
-        if let Some(a) = &self.audio {
-            let files = &self.videos[0].files;
+        // with further sounds (or a language) each sound gets its own AdaptationSet with its
+        // `lang` and `Role`; a lone sound without a language is written as before
+        let labelled = self.audio.len() > 1 || self.audio.iter().any(|a| !a.language.is_empty());
+        for (n, a) in self.audio.iter().enumerate() {
             reps.push(DashRepresentation {
-                id: "audio".into(),
+                id: if n == 0 { "audio".into() } else { format!("audio_{n}") },
                 media: DashMedia::Audio { sample_rate: a.sample_rate, channels: u16::try_from(a.channels).unwrap_or(2) },
                 codecs: AUDIO_CODECS.into(),
                 bandwidth: rates(&a.segments).0,
                 timescale: a.sample_rate.max(1),
-                init: file_name(&files.audio_init),
-                segment_prefix: file_name(&files.audio_segment_prefix),
+                init: file_name(&a.init),
+                segment_prefix: file_name(&a.segment_prefix),
                 start: 0,
                 segments: segments(&a.segments),
+                adaptation: if labelled {
+                    DashAdaptation { set: n, language: a.language.clone(), role: dash_role(a).into() }
+                } else {
+                    DashAdaptation::default()
+                },
             });
         }
         let files = &self.videos[0].files;
@@ -625,16 +703,16 @@ impl HlsMux {
     }
 
     fn multivariant_playlist(&self) -> String {
-        let (a_peak, a_avg) = self.audio.as_ref().map_or((0, 0), |a| rates(&a.segments));
+        // a variant's bandwidth counts the largest sound of the group (RFC 8216 §4.3.4.2)
+        let (a_peak, a_avg) = self.audio.iter().map(|a| rates(&a.segments)).fold((0, 0), |(p, v), (q, w)| (p.max(q), v.max(w)));
         let fps = self.rate.as_f64();
         let mut m = String::from("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-INDEPENDENT-SEGMENTS\n");
-        if let Some(a) = &self.audio {
-            let _ = writeln!(
-                m,
-                "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"{AUDIO_GROUP}\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"{}\",URI=\"{}\"",
-                a.channels,
-                file_name(&self.videos[0].files.audio_media)
-            );
+        for a in &self.audio {
+            let _ = write!(m, "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"{AUDIO_GROUP}\",NAME=\"{}\"", quoted(&a.name, "Audio"));
+            if !a.language.is_empty() {
+                let _ = write!(m, ",LANGUAGE=\"{}\"", quoted(&a.language, ""));
+            }
+            let _ = writeln!(m, ",DEFAULT={},AUTOSELECT=YES,CHANNELS=\"{}\",URI=\"{}\"", if a.default { "YES" } else { "NO" }, a.channels, file_name(&a.media));
         }
         for (i, s) in self.subtitles.iter().enumerate() {
             let _ = write!(m, "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"{SUBTITLE_GROUP}\",NAME=\"{}\"", quoted(&s.name, &format!("Subtitles {}", i + 1)));
@@ -659,12 +737,12 @@ impl HlsMux {
             let _ = write!(
                 m,
                 "#EXT-X-STREAM-INF:BANDWIDTH={peak},AVERAGE-BANDWIDTH={avg},CODECS=\"{}\",RESOLUTION={}x{},FRAME-RATE={:.3}",
-                if self.audio.is_some() { format!("{},{AUDIO_CODECS}", v.codecs) } else { v.codecs.clone() },
+                if self.audio.is_empty() { v.codecs.clone() } else { format!("{},{AUDIO_CODECS}", v.codecs) },
                 v.width,
                 v.height,
                 if fps.is_finite() { fps } else { 0.0 },
             );
-            if self.audio.is_some() {
+            if !self.audio.is_empty() {
                 let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
             }
             if !self.subtitles.is_empty() {
@@ -678,6 +756,18 @@ impl HlsMux {
 
 /// `GROUP-ID` of the sound rendition.
 const AUDIO_GROUP: &str = "audio";
+
+/// The DASH `Role` of a sound: `main` for the full mix, `commentary` when its name says so,
+/// otherwise `alternate`.
+fn dash_role(a: &AudioRendition) -> &'static str {
+    if a.main {
+        "main"
+    } else if a.name.to_lowercase().contains("comment") {
+        "commentary"
+    } else {
+        "alternate"
+    }
+}
 
 /// `GROUP-ID` of the subtitle renditions.
 const SUBTITLE_GROUP: &str = "subs";
@@ -776,7 +866,8 @@ mod tests {
                 }
             })
             .collect();
-        let mux = HlsMux::new(HlsSetup { settings: &settings, rate: FrameRate::FPS_24, videos, chapters: Vec::new(), audio: None, subtitles: Vec::new() });
+        let mux =
+            HlsMux::new(HlsSetup { settings: &settings, rate: FrameRate::FPS_24, videos, chapters: Vec::new(), audio: Vec::new(), subtitles: Vec::new() });
         (mux, files)
     }
 

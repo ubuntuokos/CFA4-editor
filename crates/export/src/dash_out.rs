@@ -22,6 +22,19 @@ pub enum DashMedia {
     Audio { sample_rate: u32, channels: u16 },
 }
 
+/// Which AdaptationSet an audio Representation goes into: those with equal values share one,
+/// with its `lang` and `Role` (both left out when empty). The default puts every audio
+/// Representation into one plain set.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct DashAdaptation {
+    /// Tells sets with the same language and role apart.
+    pub set: usize,
+    /// BCP-47 language (`AdaptationSet@lang`).
+    pub language: String,
+    /// `Role@value` in `urn:mpeg:dash:role:2011` (`main`, `alternate`, `commentary`).
+    pub role: String,
+}
+
 /// One Representation: a track's init segment and its numbered media segments.
 #[derive(Clone, Debug, PartialEq)]
 pub struct DashRepresentation {
@@ -42,6 +55,8 @@ pub struct DashRepresentation {
     pub start: u64,
     /// Segment durations in `timescale`, in order.
     pub segments: Vec<u64>,
+    /// Audio only: the AdaptationSet it goes into.
+    pub adaptation: DashAdaptation,
 }
 
 /// A subtitle track: one whole WebVTT file (plan D6), in its own `text/vtt` AdaptationSet.
@@ -79,9 +94,27 @@ pub fn dash_mpd_with_text(duration_seconds: f64, reps: &[DashRepresentation], te
     m += "  <Period id=\"0\" start=\"PT0S\">\n";
     let video: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Video { .. })).collect();
     let audio: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Audio { .. })).collect();
+    // audio Representations grouped by their AdaptationSet, in order of appearance
+    let mut groups: Vec<(&DashAdaptation, Vec<&DashRepresentation>)> = Vec::new();
+    for r in audio {
+        match groups.iter_mut().find(|(a, _)| **a == r.adaptation) {
+            Some((_, g)) => g.push(r),
+            None => groups.push((&r.adaptation, vec![r])),
+        }
+    }
+    let plain = DashAdaptation::default();
     let mut sets = 0usize;
-    for (kind, set) in [("video", video), ("audio", audio)].into_iter().filter(|(_, s)| !s.is_empty()) {
-        let _ = writeln!(m, "    <AdaptationSet id=\"{sets}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\" segmentAlignment=\"true\" startWithSAP=\"1\">");
+    for (kind, adaptation, set) in
+        std::iter::once(("video", &plain, video)).chain(groups.into_iter().map(|(a, g)| ("audio", a, g))).filter(|(_, _, s)| !s.is_empty())
+    {
+        let _ = write!(m, "    <AdaptationSet id=\"{sets}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\"");
+        if !adaptation.language.is_empty() {
+            let _ = write!(m, " lang=\"{}\"", xml(&adaptation.language));
+        }
+        m += " segmentAlignment=\"true\" startWithSAP=\"1\">\n";
+        if !adaptation.role.is_empty() {
+            let _ = writeln!(m, "      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"{}\"/>", xml(&adaptation.role));
+        }
         sets += 1;
         for r in set {
             representation(&mut m, r);
@@ -190,7 +223,44 @@ mod tests {
             segment_prefix: "Demo_720p_".into(),
             start: 0,
             segments,
+            adaptation: DashAdaptation::default(),
         }
+    }
+
+    #[test]
+    fn sounds_with_a_language_and_role_get_their_own_sets() {
+        let sound = |id: &str, set, language: &str, role: &str| DashRepresentation {
+            id: id.into(),
+            media: DashMedia::Audio { sample_rate: 48000, channels: 2 },
+            codecs: "mp4a.40.2".into(),
+            bandwidth: 160_000,
+            timescale: 48000,
+            init: format!("{id}_init.mp4"),
+            segment_prefix: format!("{id}_"),
+            start: 0,
+            segments: vec![96_000],
+            adaptation: DashAdaptation { set, language: language.into(), role: role.into() },
+        };
+        let m = dash_mpd(
+            2.0,
+            &[video(vec![48_000]), sound("audio", 0, "en", "main"), sound("audio_1", 1, "en", "commentary"), sound("audio_2", 2, "", "alternate")],
+        );
+        assert!(
+            m.contains(
+                "    <AdaptationSet id=\"1\" contentType=\"audio\" mimeType=\"audio/mp4\" lang=\"en\" segmentAlignment=\"true\" startWithSAP=\"1\">\n      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"main\"/>\n      <Representation id=\"audio\""
+            ),
+            "{m}"
+        );
+        assert!(
+            m.contains("<AdaptationSet id=\"2\" contentType=\"audio\" mimeType=\"audio/mp4\" lang=\"en\"")
+                && m.contains("value=\"commentary\"/>\n      <Representation id=\"audio_1\""),
+            "{m}"
+        );
+        assert!(
+            m.contains("<AdaptationSet id=\"3\" contentType=\"audio\" mimeType=\"audio/mp4\" segmentAlignment") && m.contains("value=\"alternate\""),
+            "{m}"
+        );
+        assert_eq!(m.matches("<AdaptationSet").count(), 4);
     }
 
     #[test]
@@ -226,6 +296,7 @@ mod tests {
             segment_prefix: "Demo_audio_".into(),
             start: 1024,
             segments: vec![288_000, 288_000, 48_000],
+            adaptation: DashAdaptation::default(),
         };
         let mpd = dash_mpd(13.0, &[a, video(vec![144_144, 144_144, 144_144, 24_024])]);
         let want = r#"<?xml version="1.0" encoding="UTF-8"?>

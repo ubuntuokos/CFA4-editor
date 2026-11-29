@@ -1152,6 +1152,13 @@
   {
    "class": "audio",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "HlsAudioRendition"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "AudioCodec"
@@ -3885,6 +3892,13 @@
    "kind": "struct",
    "module": "copy/mod.rs",
    "name": "Transformation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dash_out.rs",
+   "name": "DashAdaptation"
   },
   {
    "class": "other",
@@ -11411,6 +11425,11 @@
   },
   {
    "from": "cfa4-export/audio_out.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/audio_out.rs",
    "item": "SourceProvider",
    "to": "cfa4-render"
   },
@@ -11552,6 +11571,11 @@
   {
    "from": "cfa4-export/lib.rs",
    "item": "MarkerKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/lib.rs",
+   "item": "TrackId",
    "to": "cfa4-project"
   },
   {

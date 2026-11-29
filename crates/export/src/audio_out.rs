@@ -72,6 +72,24 @@ impl AudioOut {
         Ok(AudioOut { project, seq, sr, channels, gain: 1.0, limiter, latency, next_in: start, out: start, end, loudness: None })
     }
 
+    /// [`Self::new`] for a mix of only `tracks` (an HLS audio rendition, plan D4): the chosen
+    /// tracks are soloed and no other audio track is solo-safe, so every other track is silent,
+    /// sends included, while the chosen ones keep their own effects, submix routing and
+    /// automation. A track the sequence does not have is an error.
+    pub fn with_tracks(project: Arc<Project>, seq: ItemId, settings: &ExportSettings, range: TimeRange, tracks: &[cfa4_project::TrackId]) -> Result<Self> {
+        let mut out = Self::new(project, seq, settings, range)?;
+        if let Some(missing) = tracks.iter().find(|id| !out.seq.audio_tracks.iter().any(|t| t.id == **id)) {
+            return Err(ExportError::Unsupported(format!("the sequence has no audio track {}", missing.0)));
+        }
+        for t in &mut out.seq.audio_tracks {
+            t.solo = tracks.contains(&t.id);
+            if !t.solo {
+                t.mixer.solo_safe = false;
+            }
+        }
+        Ok(out)
+    }
+
     /// The loudness pass: measure the integrated loudness of the whole range and set the gain
     /// that brings it to the target. `cancel` is polled between chunks.
     pub fn measure(&mut self, settings: &ExportSettings, sources: &dyn SourceProvider, cancel: &dyn Fn() -> bool) -> Result<()> {

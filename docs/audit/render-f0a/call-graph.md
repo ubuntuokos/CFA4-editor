@@ -458,7 +458,7 @@ graph LR
 | `cfa4-export/as02_share.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/audio_copy.rs` | `cfa4-smart-edit` | `audio_index` |
 | `cfa4-export/audio_out.rs` | `cfa4-audio-dsp` | `AudioEffect`, `LoudnessMeter`, `channels`, `effects`, `normalize_gain_db` |
-| `cfa4-export/audio_out.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-export/audio_out.rs` | `cfa4-project` | `ItemId`, `TrackId` |
 | `cfa4-export/audio_out.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-export/audio_out.rs` | `cfa4-time` | `TimeRange` |
 | `cfa4-export/boundary_reencode.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan` |
@@ -475,7 +475,7 @@ graph LR
 | `cfa4-export/job.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/job.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/job.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-export/lib.rs` | `cfa4-project` | `ItemId`, `Marker`, `MarkerKind`, `validate_frame_size` |
+| `cfa4-export/lib.rs` | `cfa4-project` | `ItemId`, `Marker`, `MarkerKind`, `TrackId`, `validate_frame_size` |
 | `cfa4-export/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
 | `cfa4-export/lib.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
 | `cfa4-export/mkv_source.rs` | `cfa4-smart-edit` | `av1_index`, `capabilities`, `h264_index`, `hevc_index`, `media_index`, `mpeg2_index`, `timestamp` |
@@ -851,7 +851,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 674 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 675 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (33)
 
@@ -937,7 +937,7 @@ A többi 674 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (55)
+### Hang (56)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -964,6 +964,7 @@ A többi 674 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `audio_out.rs` | struct | `LoudnessReport` |
 | `cfa4-export` | `lib.rs` | trait | `AudioEncoder` |
 | `cfa4-export` | `lib.rs` | type | `AudioEncoderFactory` |
+| `cfa4-export` | `lib.rs` | struct | `HlsAudioRendition` |
 | `cfa4-export` | `settings.rs` | enum | `AudioCodec` |
 | `cfa4-export` | `settings.rs` | struct | `AudioSettings` |
 | `cfa4-export` | `settings.rs` | struct | `LoudnessNormalization` |

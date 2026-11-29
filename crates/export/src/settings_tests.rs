@@ -2447,3 +2447,153 @@ fn hls_writes_shown_caption_tracks_as_webvtt_subtitles() {
         assert!(back.cues.iter().any(|c| c.text == want.text && (c.start.0 - want.start.0).abs() <= frame), "{want:?} not in {:?}", back.cues);
     }
 }
+
+/// A matte with two audio tracks: A1 a 440 Hz tone, A2 a 1000 Hz tone.
+fn two_tones(secs: i64) -> (Arc<Project>, ItemId, SourceMap, [cfa4_project::TrackId; 2]) {
+    let mut p = Project::new("m");
+    let r = FrameRate::FPS_24;
+    let dur = Tick((secs + 1) * TICKS_PER_SECOND);
+    let mut m = SourceMap::default();
+    let mut add = |p: &mut Project, g: GeneratorSource| {
+        let info = g.info().clone();
+        let id = p.add_item(
+            &info.name.clone(),
+            Label::Iris,
+            ItemKind::Media(MediaClip {
+                media: MediaRef::Generator(g.generator.clone()),
+                info,
+                interpret: Default::default(),
+                mark_in: None,
+                mark_out: None,
+                markers: vec![],
+                offline: false,
+                proxy: None,
+                identity: None,
+            }),
+            None,
+        );
+        m.0.insert(id, Arc::new(g) as Arc<dyn MediaSource>);
+        id
+    };
+    let v = add(&mut p, GeneratorSource::new(Generator::ColorMatte { color: [0.2, 0.5, 0.8, 1.0] }, 64, 36, r, dur));
+    let low = add(&mut p, GeneratorSource::new(Generator::Tone { hz: 440.0, db: -12.0 }, 64, 36, r, dur));
+    let high = add(&mut p, GeneratorSource::new(Generator::Tone { hz: 1000.0, db: -12.0 }, 64, 36, r, dur));
+    let seq = p.new_sequence("s", SequenceSettings { width: 64, height: 36, frame_rate: r, ..Default::default() }, 1, 2, None);
+    let span = TimeRange::new(Tick::ZERO, r.tick_of(24 * secs));
+    let vi = p.make_track_item(v, TrackKind::Video, Tick::ZERO, span, r).unwrap();
+    let li = p.make_track_item(low, TrackKind::Audio, Tick::ZERO, span, r).unwrap();
+    let hi = p.make_track_item(high, TrackKind::Audio, Tick::ZERO, span, r).unwrap();
+    let q = p.sequence_mut(seq).unwrap();
+    q.video_tracks[0].items.push(vi);
+    q.audio_tracks[0].items.push(li);
+    q.audio_tracks[1].items.push(hi);
+    let ids = [q.audio_tracks[0].id, q.audio_tracks[1].id];
+    (Arc::new(p), seq, m, ids)
+}
+
+/// Power of `hz` in mono `samples` at `sr` (Goertzel), per sample.
+fn tone_power(samples: &[f32], sr: f64, hz: f64) -> f64 {
+    let w = 2.0 * std::f64::consts::PI * hz / sr;
+    let (mut s1, mut s2) = (0.0f64, 0.0f64);
+    for &x in samples {
+        let s = f64::from(x) + 2.0 * w.cos() * s1 - s2;
+        s2 = s1;
+        s1 = s;
+    }
+    (s1 * s1 + s2 * s2 - 2.0 * w.cos() * s1 * s2) / (samples.len().max(1) as f64).powi(2)
+}
+
+#[test]
+fn hls_audio_renditions_mix_only_their_tracks() {
+    use crate::HlsAudioRendition;
+    let (p, seq, m, [_, a2]) = two_tones(5);
+    let dir = Scratch::new("hls-audio-renditions");
+    let path = dir.path("Demo.m3u8");
+    let commentary = HlsAudioRendition { name: "Commentary".into(), language: "en".into(), tracks: vec![a2], default: false };
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        hls_segment_seconds: Some(2),
+        hls_audio_language: "en".into(),
+        hls_audio_renditions: vec![commentary.clone()],
+        dash_manifest: true,
+        ..Default::default()
+    };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let sounds: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=AUDIO")).collect();
+    assert_eq!(
+        sounds,
+        [
+            "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Main\",LANGUAGE=\"en\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"2\",URI=\"Demo_audio.m3u8\"",
+            "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Commentary\",LANGUAGE=\"en\",DEFAULT=NO,AUTOSELECT=YES,CHANNELS=\"2\",URI=\"Demo_audio_1.m3u8\"",
+        ],
+        "{m3u8}"
+    );
+    // cut at the same times as the full mix
+    let main = extinf(&std::fs::read_to_string(&files.audio_media).unwrap());
+    let alt = extinf(&std::fs::read_to_string(files.audio_rendition_media(1)).unwrap());
+    assert_eq!(main.len(), alt.len());
+    for (a, b) in main.iter().zip(&alt) {
+        assert!((a - b).abs() < 1e-3, "{main:?} vs {alt:?}");
+    }
+    assert!(r.extra_files.contains(&files.audio_rendition_init(1)) && r.extra_files.contains(&format!("{}00000.m4s", files.audio_rendition_prefix(1))));
+    // DASH: each sound in its own set with its language and role
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(
+        mpd.contains("value=\"main\"/>\n      <Representation id=\"audio\"") && mpd.contains("value=\"commentary\"/>\n      <Representation id=\"audio_1\""),
+        "{mpd}"
+    );
+    assert_eq!(mpd.matches("lang=\"en\"").count(), 2, "{mpd}");
+    // the commentary plays A2 (1000 Hz) only; the full mix plays both
+    let decode = |media: &str| -> Option<Vec<f32>> {
+        let out = std::process::Command::new("ffmpeg").args(["-v", "error", "-i", media, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]).output().ok()?;
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        Some(out.stdout.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect())
+    };
+    let (Some(full), Some(only)) = (decode(&files.audio_media), decode(&files.audio_rendition_media(1))) else { return };
+    let mid = |x: &[f32]| x[48_000.min(x.len())..(4 * 48_000).min(x.len())].to_vec();
+    let (full, only) = (mid(&full), mid(&only));
+    let (f440, f1k) = (tone_power(&full, 48_000.0, 440.0), tone_power(&full, 48_000.0, 1000.0));
+    let (o440, o1k) = (tone_power(&only, 48_000.0, 440.0), tone_power(&only, 48_000.0, 1000.0));
+    assert!(f440 > 1e-4 && f1k > 1e-4, "the full mix has both tones: {f440} {f1k}");
+    assert!(o1k > 1e-4, "the commentary has A2: {o1k}");
+    assert!(o440 < o1k / 1000.0, "the commentary has no A1: 440 Hz {o440} vs 1000 Hz {o1k}");
+}
+
+#[test]
+fn hls_audio_renditions_are_checked() {
+    use crate::HlsAudioRendition;
+    let (p, seq, m, [a1, _]) = two_tones(1);
+    let r = |name: &str, language: &str, tracks: Vec<cfa4_project::TrackId>| HlsAudioRendition {
+        name: name.into(),
+        language: language.into(),
+        tracks,
+        default: false,
+    };
+    let s = |alts: Vec<HlsAudioRendition>| ExportSettings { format: Format::Hls, path: "x.m3u8".into(), hls_audio_renditions: alts, ..Default::default() };
+    assert!(s(vec![r("Commentary", "en", vec![a1])]).validate().is_ok());
+    assert!(s(vec![r("  ", "", vec![a1])]).validate().is_err(), "no name");
+    assert!(s(vec![r("Say \"hi\"", "", vec![a1])]).validate().is_err(), "a quote in the name");
+    assert!(s(vec![r("Main", "", vec![a1])]).validate().is_err(), "the full mix's name");
+    assert!(s(vec![r("A", "", vec![a1]), r("a", "", vec![a1])]).validate().is_err(), "the same name twice");
+    assert!(s(vec![r("A", "english!", vec![a1])]).validate().is_err(), "not a language tag");
+    assert!(s(vec![r("A", "", vec![])]).validate().is_err(), "no track");
+    assert!(s((0..9).map(|i| r(&format!("S{i}"), "", vec![a1])).collect()).validate().is_err(), "too many");
+    assert!(ExportSettings { include_audio: false, ..s(vec![r("A", "", vec![a1])]) }.validate().is_err(), "no sound");
+    assert!(ExportSettings { hls_audio_language: "x y".into(), ..s(Vec::new()) }.validate().is_err());
+    // a track the sequence does not have stops the export with a message, not a panic
+    let dir = Scratch::new("hls-audio-missing");
+    let bad = ExportSettings { path: dir.path("Demo.m3u8"), ..s(vec![r("Ghost", "", vec![cfa4_project::TrackId(999_999)])]) };
+    let e = export(&p, seq, &bad, &m, &Progress::default()).unwrap_err().to_string();
+    assert!(e.contains("Ghost") && e.contains("999999"), "{e}");
+    // round trip through JSON; a misspelt field is refused
+    let back: ExportSettings =
+        serde_json::from_value(serde_json::json!({"format": "hls", "hlsAudioRenditions": [{"name": "C", "tracks": [5], "default": true}]})).unwrap();
+    assert_eq!(
+        back.hls_audio_renditions,
+        [HlsAudioRendition { name: "C".into(), language: String::new(), tracks: vec![cfa4_project::TrackId(5)], default: true }]
+    );
+    assert!(serde_json::from_value::<ExportSettings>(serde_json::json!({"hlsAudioRenditions": [{"nmae": "C"}]})).is_err());
+}
