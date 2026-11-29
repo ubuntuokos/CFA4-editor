@@ -1,10 +1,12 @@
 //! AMD AMF hardware decoding through the FFmpeg backend (FFmpeg upgrade plan, part F2e-1).
 //!
-//! No CI machine and no reference machine has an AMD GPU with AMD's AMF runtime, so this checks
-//! what must hold everywhere: when the AMF decoder is tried and cannot start, the source falls back
-//! to FFmpeg's software decoder and its pictures are the same bytes as without the attempt; the
-//! attempt is counted; Hardware decoding Off means no attempt. The real AMD test is listed in
-//! docs/development/deferred-physical-tests.md.
+//! On a machine without a working AMF decoder (every CI machine and the reference machine), this
+//! checks what must hold everywhere: when the AMF decoder is tried and cannot start, the source
+//! falls back to FFmpeg's software decoder and its pictures are the same bytes as without the
+//! attempt; the attempt is counted; Hardware decoding Off means no attempt. On an AMD GPU with
+//! AMD's AMF runtime the same test checks the real thing: an AMF session per clip and the same
+//! pictures as the software decoder (the deferred physical test in
+//! docs/development/deferred-physical-tests.md runs it there).
 //!
 //! One test function only: the AMF switches are process-wide.
 
@@ -61,38 +63,41 @@ fn frames(path: &Path) -> Vec<[Vec<u8>; 3]> {
 }
 
 #[test]
-fn a_failed_amf_attempt_gives_the_software_pictures() {
+fn amf_pictures_equal_the_software_pictures() {
     match cfa4_ffmpeg::probe() {
         Ok(s) if s.refusal().is_none() => {}
         Ok(s) => return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &s.refusal().unwrap_or_default()),
         Err(e) => return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &e.to_string()),
     }
     let status = cfa4_ffmpeg::amf::status();
-    if status.ready() {
-        // a machine with AMD's AMF runtime: this test is about the fallback, the real check is manual
-        return cfa4_testkit::oracle::skip("AMF fallback", "this machine can decode with AMF");
-    }
     assert!(!status.summary().is_empty());
-    let clips = [("h264.mp4", ["-c:v", "libx264"]), ("vp9.webm", ["-c:v", "libvpx-vp9"])];
-    for (name, args) in clips {
+    eprintln!("{}", status.summary());
+    let clips = [("h264.mp4", "h264_amf", ["-c:v", "libx264"]), ("vp9.webm", "vp9_amf", ["-c:v", "libvpx-vp9"])];
+    for (name, decoder, args) in clips {
         let Some(path) = fixture(name, &args) else { continue };
+        // the reference: FFmpeg's software decoder (Hardware decoding Off: no AMF attempt)
         cfa4_ffmpeg::amf::force_attempt(false);
+        cfa4_codecs::hw::set_hardware_decoding(false);
+        let before = cfa4_codecs::hw::hw_stats();
         let software = frames(&path);
+        let after = cfa4_codecs::hw::hw_stats();
+        assert_eq!((after.declined, after.sessions), (before.declined, before.sessions), "{name}: Hardware decoding Off: no AMF attempt");
 
-        cfa4_ffmpeg::amf::force_attempt(true);
+        // with Hardware decoding Auto (and the attempt forced where AMF is not ready)
         cfa4_codecs::hw::set_hardware_decoding(true);
+        cfa4_ffmpeg::amf::force_attempt(!status.ready());
         let before = cfa4_codecs::hw::hw_stats();
         let tried = frames(&path);
         let after = cfa4_codecs::hw::hw_stats();
-        assert!(after.declined > before.declined, "{name}: the AMF attempt is counted");
-        assert_eq!(after.sessions, before.sessions, "{name}: no AMF session without the runtime");
-        assert!(tried == software, "{name}: the software pictures after a failed AMF attempt");
-
-        cfa4_codecs::hw::set_hardware_decoding(false);
-        let before = cfa4_codecs::hw::hw_stats();
-        assert!(frames(&path) == software, "{name}");
-        assert_eq!(cfa4_codecs::hw::hw_stats().declined, before.declined, "{name}: Hardware decoding Off: no AMF attempt");
-        cfa4_codecs::hw::set_hardware_decoding(true);
+        assert!(tried == software, "{name}: the same pictures with and without the AMF attempt");
+        let opened = after.sessions > before.sessions;
+        if opened {
+            // this clip's AMF decoder started (an AMD machine): its pictures were counted
+            assert!(after.frames > before.frames, "{name}: AMF pictures are counted");
+        } else {
+            assert!(after.declined > before.declined, "{name}: the AMF attempt is counted");
+            assert!(!status.ready() || !status.decoders.contains(&decoder), "{name}: AMF is ready but {decoder} did not start");
+        }
         cfa4_ffmpeg::amf::force_attempt(false);
     }
 }

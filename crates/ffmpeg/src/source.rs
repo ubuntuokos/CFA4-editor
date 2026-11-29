@@ -302,12 +302,7 @@ impl MediaSource for FfSource {
             let hw = state.hw.is_some();
             let result = guarded(|| state.frame_at(target, meta));
             match result {
-                Ok(frame) => {
-                    if hw {
-                        cfa4_codecs::hw::note_hw_frames(1);
-                    }
-                    return Ok(frame);
-                }
+                Ok(frame) => return Ok(frame),
                 Err(e) => {
                     // a failed decoder is rebuilt rather than reused; a failed AMF decoder gives
                     // way to the software decoder for this source, at once
@@ -489,6 +484,10 @@ impl VideoState {
         };
         let pts = ts_to_tick(ts.saturating_sub(meta.origin), meta.tb);
         let color = if meta.output == Output::Rgba { ColorInfo::SRGB_FULL } else { meta.color };
+        // each picture the AMF decoder produces is counted once (cached returns are not)
+        if self.hw.is_some() {
+            cfa4_codecs::hw::note_hw_frames(1);
+        }
         Ok(Some((ts, Arc::new(VideoFrame { width: meta.width, height: meta.height, data: frame, color, par: meta.par, pts, layout: Default::default() }))))
     }
 }

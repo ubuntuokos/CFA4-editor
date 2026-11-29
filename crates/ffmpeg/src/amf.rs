@@ -63,6 +63,7 @@ impl AmfStatus {
 
 /// Judges the facts in order (separate from the probing so it can be tested): the build's
 /// decoders, an AMD GPU, then whether the AMF decoder starts.
+#[cfg(any(feature = "ffmpeg", test))]
 fn judge(decoders: Vec<&'static str>, gpu: Option<String>, starts: impl FnOnce() -> Result<(), String>) -> AmfStatus {
     let problem = if decoders.is_empty() {
         Some("this FFmpeg was built without AMF (configure --enable-amf)".to_string())
