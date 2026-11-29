@@ -5056,3 +5056,26 @@
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	縦 (1080 × 1920)
 	Square (1080 × 1080)	正方形 (1080 × 1080)
+	Proxies	プロキシ
+	Transcoding	トランスコード
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	プロキシは メディア ▸ プロキシを有効化（または 表示 ▸ プロキシの切り替え）がオンの間使われます。これらは新規プロジェクトと「プロキシを作成」の既定値です。既存プロジェクト自身のインジェスト設定は変わりません。
+	New projects create proxies on import	新規プロジェクトは読み込み時にプロキシを作成
+	Proxy preset	プロキシのプリセット
+	Create proxies on import only for clips wider than (0 = all)	読み込み時、次より幅の広いクリップのみプロキシを作成（0 = すべて）
+	Proxy folder of new projects (empty = Proxies next to the media)	新規プロジェクトのプロキシフォルダー（空 = メディアの横の Proxies）
+	Use the camera's own proxy files found on import	読み込み時に見つかったカメラ独自のプロキシファイルを使用
+	Transcode preset	トランスコードのプリセット
+	Offer to transcode files that only FFmpeg or GStreamer can open	FFmpeg または GStreamer でしか開けないファイルのトランスコードを提案
+	Use the transcoded file in the project (the original stays on disk)	トランスコードしたファイルをプロジェクトで使用（元のファイルはディスクに残ります）
+	Transcode recommended for {count} file(s)…	{count} 個のファイルのトランスコードを推奨…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	これらのファイルは FFmpeg または GStreamer でしか開けません。トランスコードすると編集がより滑らかになります。元のファイルはディスクに残ります。
+	Dismiss	閉じる
+	Transcode…	トランスコード…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ サイズ
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ サイズ
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ サイズ
+	H.264, ¼ size	H.264, ¼ サイズ
+	H.264, ½ size	H.264, ½ サイズ
+	ProRes 422 LT (full size)	ProRes 422 LT (フルサイズ)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (フルサイズ)
+	H.264 (full size)	H.264 (フルサイズ)

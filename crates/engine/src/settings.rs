@@ -781,6 +781,71 @@ impl ProjectDefaultPrefs {
     }
 }
 
+/// Settings ▸ Proxies (CFA4-SETTINGS-PAGES-001 P3): the defaults new projects' ingest and the
+/// proxy commands start from. A project's own Ingest Settings are never changed by these.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProxyPrefs {
+    /// New projects start with Ingest Settings on, creating proxies.
+    pub new_project_ingest: bool,
+    /// A proxy preset id of `proxies::PRESETS`.
+    pub preset: String,
+    /// Ingest makes proxies only of clips wider than this (pixels); 0 = every clip.
+    pub min_width: u32,
+    /// New projects' ingest folder; empty = `<media folder>/Proxies`.
+    pub destination: String,
+    /// Look for the camera's own proxy files on import (`media.findCameraProxies`).
+    pub find_camera_proxies: bool,
+}
+
+impl Default for ProxyPrefs {
+    fn default() -> Self {
+        Self {
+            new_project_ingest: false,
+            preset: crate::proxies::DEFAULT_PROXY_PRESET.into(),
+            min_width: 1920,
+            destination: String::new(),
+            find_camera_proxies: true,
+        }
+    }
+}
+
+impl ProxyPrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.min_width = self.min_width.min(8192);
+        if crate::proxies::preset(&self.preset).is_none_or(|p| !p.proxy) {
+            self.preset = crate::proxies::DEFAULT_PROXY_PRESET.into();
+        }
+    }
+}
+
+/// Settings ▸ Transcoding (CFA4-SETTINGS-PAGES-001 P4).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TranscodePrefs {
+    /// A preset id of `proxies::PRESETS` (`media.transcode`, ingest "Transcode").
+    pub preset: String,
+    /// Import lists the files only a supplementary backend (FFmpeg, GStreamer) opened, so the
+    /// Qt window can offer to transcode them. Nothing is transcoded without asking.
+    pub offer_for_backend_media: bool,
+    /// After a transcode the project uses the new file; the original is never deleted.
+    pub replace_in_project: bool,
+}
+
+impl Default for TranscodePrefs {
+    fn default() -> Self {
+        Self { preset: crate::proxies::DEFAULT_TRANSCODE_PRESET.into(), offer_for_backend_media: true, replace_in_project: true }
+    }
+}
+
+impl TranscodePrefs {
+    pub(crate) fn clamp(&mut self) {
+        if crate::proxies::preset(&self.preset).is_none() {
+            self.preset = crate::proxies::DEFAULT_TRANSCODE_PRESET.into();
+        }
+    }
+}
+
 /// Settings ▸ Media Cache.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -1089,6 +1154,25 @@ pub const PROJECT_RESOLUTIONS: &[(&str, &str)] = &[
 ];
 const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100 Hz"), ("48000", "48000 Hz"), ("96000", "96000 Hz")];
 const PROJECT_MIX: &[(&str, &str)] = &[("Stereo", "Stereo"), ("Mono", "Mono"), ("5.1", "5.1"), ("7.1", "7.1"), ("7.1.2", "7.1.2"), ("Adaptive", "Adaptive")];
+/// The proxy presets of `proxies::PRESETS` (a test keeps them in step).
+pub const PROXY_PRESETS: &[(&str, &str)] = &[
+    ("prores_proxy_quarter", "ProRes 422 Proxy, ¼ size"),
+    ("prores_proxy_half", "ProRes 422 Proxy, ½ size"),
+    ("prores_lt_half", "ProRes 422 LT, ½ size"),
+    ("h264_quarter", "H.264, ¼ size"),
+    ("h264_half", "H.264, ½ size"),
+];
+/// Every preset of `proxies::PRESETS`, full size first.
+pub const TRANSCODE_PRESETS: &[(&str, &str)] = &[
+    ("prores_lt", "ProRes 422 LT (full size)"),
+    ("prores_hq", "ProRes 422 HQ (full size)"),
+    ("h264", "H.264 (full size)"),
+    ("prores_proxy_quarter", "ProRes 422 Proxy, ¼ size"),
+    ("prores_proxy_half", "ProRes 422 Proxy, ½ size"),
+    ("prores_lt_half", "ProRes 422 LT, ½ size"),
+    ("h264_quarter", "H.264, ¼ size"),
+    ("h264_half", "H.264, ½ size"),
+];
 const TIMECODE: &[(&str, &str)] = &[("useMediaSource", "Use Media Source"), ("generate", "Generate Timecode")];
 const FRAME_COUNT: &[(&str, &str)] = &[("startAt0", "Start at 0"), ("startAt1", "Start at 1"), ("timecodeConversion", "Timecode Conversion")];
 const SCALING: &[(&str, &str)] = &[("none", "None"), ("scaleToFrameSize", "Scale to frame size"), ("setToFrameSize", "Set to frame size")];
@@ -1599,6 +1683,21 @@ static CATEGORIES: &[Category] = &[
         ],
     },
     Category {
+        id: "proxy",
+        group: "media",
+        title: "Proxies",
+        rows: &[
+            Row::Note(
+                "Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.",
+            ),
+            b("proxy.newProjectIngest", "New projects create proxies on import", true),
+            f("proxy.preset", "Proxy preset", Kind::Choice(PROXY_PRESETS), true),
+            f("proxy.minWidth", "Create proxies on import only for clips wider than (0 = all)", int(0.0, 8192.0, "px"), true),
+            f("proxy.destination", "Proxy folder of new projects (empty = Proxies next to the media)", Kind::Path, true),
+            b("proxy.findCameraProxies", "Use the camera's own proxy files found on import", true),
+        ],
+    },
+    Category {
         id: "timecodeSync",
         group: "hardware",
         title: "Timecode Sync",
@@ -1671,6 +1770,16 @@ static CATEGORIES: &[Category] = &[
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),
             b("timeline.addTracksAutomatically", "Add tracks automatically when editing source clips onto the Timeline", false),
             b("timeline.dropImportToTimeline", "Place files dropped onto the Timeline directly on the Timeline", true),
+        ],
+    },
+    Category {
+        id: "transcode",
+        group: "media",
+        title: "Transcoding",
+        rows: &[
+            f("transcode.preset", "Transcode preset", Kind::Choice(TRANSCODE_PRESETS), true),
+            b("transcode.offerForBackendMedia", "Offer to transcode files that only FFmpeg or GStreamer can open", true),
+            b("transcode.replaceInProject", "Use the transcoded file in the project (the original stays on disk)", true),
         ],
     },
     Category {

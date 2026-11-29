@@ -5049,3 +5049,26 @@ export.summary	Low	lav
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Lodret (1080 × 1920)
 	Square (1080 × 1080)	Kvadrat (1080 × 1080)
+	Proxies	Proxyer
+	Transcoding	Omkodning
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxyer bruges, mens Medier ▸ Aktivér proxyer (eller Vis ▸ Slå proxyer til/fra) er slået til. Disse indstillinger er standard for nye projekter og for Opret proxyer; et projekts egne indlæsningsindstillinger ændres ikke.
+	New projects create proxies on import	Nye projekter opretter proxyer ved import
+	Proxy preset	Proxy-forudindstilling
+	Create proxies on import only for clips wider than (0 = all)	Opret ved import kun proxyer for klip bredere end (0 = alle)
+	Proxy folder of new projects (empty = Proxies next to the media)	Proxymappe for nye projekter (tom = Proxies ved siden af mediet)
+	Use the camera's own proxy files found on import	Brug kameraets egne proxyfiler fundet ved import
+	Transcode preset	Omkodningsforudindstilling
+	Offer to transcode files that only FFmpeg or GStreamer can open	Tilbyd omkodning af filer, som kun FFmpeg eller GStreamer kan åbne
+	Use the transcoded file in the project (the original stays on disk)	Brug den omkodede fil i projektet (originalen bliver på disken)
+	Transcode recommended for {count} file(s)…	Omkodning anbefales for {count} fil(er)…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Kun FFmpeg eller GStreamer kan åbne disse filer. Omkodet kører redigeringen mere glat; originalerne bliver på disken.
+	Dismiss	Afvis
+	Transcode…	Omkod…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ størrelse
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ størrelse
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ størrelse
+	H.264, ¼ size	H.264, ¼ størrelse
+	H.264, ½ size	H.264, ½ størrelse
+	ProRes 422 LT (full size)	ProRes 422 LT (fuld størrelse)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (fuld størrelse)
+	H.264 (full size)	H.264 (fuld størrelse)

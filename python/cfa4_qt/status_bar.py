@@ -108,3 +108,59 @@ class JobStatus(QWidget):
     def _cancel(self) -> None:
         if self.job is not None and isinstance(self.job.get("id"), int):
             self.cancel.emit(int(self.job["id"]))
+
+
+def suggested_items(result: Any) -> list[int]:
+    """``file.import``'s ``transcodeSuggested``: the items only FFmpeg or GStreamer could open."""
+    ids = result.get("transcodeSuggested") if isinstance(result, dict) else None
+    if not isinstance(ids, list):
+        return []
+    return [i for i in ids if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 2**62]
+
+
+class TranscodeOffer(QWidget):
+    """Settings ▸ Transcoding ▸ the offer after an import (CFA4-SETTINGS-PAGES-001 P4): one
+    button starts ``media.transcode`` in the background; nothing is transcoded without a click."""
+
+    transcode = Signal(object)  # list of item ids
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("status.transcodeOffer")
+        self.items: list[int] = []
+        self.button = QToolButton(self)
+        self.button.setObjectName("status.transcodeOffer.start")
+        self.button.setAutoRaise(True)
+        self.button.setToolTip(tr("Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk."))
+        self.button.clicked.connect(self._start)
+        self.close_button = QToolButton(self)
+        self.close_button.setObjectName("status.transcodeOffer.dismiss")
+        self.close_button.setText("✕")
+        self.close_button.setAutoRaise(True)
+        self.close_button.setToolTip(tr("Dismiss"))
+        self.close_button.clicked.connect(self.dismiss)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(0, 0, 4, 0)
+        row.setSpacing(2)
+        row.addWidget(self.button)
+        row.addWidget(self.close_button)
+        self.hide()
+
+    def offer(self, items: list[int]) -> None:
+        """Add ``items`` to the offer (an import after another adds to it)."""
+        self.items += [i for i in items if i not in self.items]
+        if not self.items:
+            return
+        self.button.setText(fmt("Transcode recommended for {count} file(s)…", count=len(self.items)))
+        self.button.setAccessibleName(self.button.text())
+        self.show()
+
+    def dismiss(self) -> None:
+        self.items = []
+        self.hide()
+
+    def _start(self) -> None:
+        items = list(self.items)
+        self.dismiss()
+        if items:
+            self.transcode.emit(items)

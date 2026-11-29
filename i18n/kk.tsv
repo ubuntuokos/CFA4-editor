@@ -5049,3 +5049,26 @@ export.summary	Low	төмен
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Тік (1080 × 1920)
 	Square (1080 × 1080)	Шаршы (1080 × 1080)
+	Proxies	Прокси
+	Transcoding	Қайта кодтау
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Прокси Медиа ▸ Проксиді қосу (немесе Көрініс ▸ Проксиді ауыстыру) қосулы кезде қолданылады. Бұл параметрлер жаңа жобалар мен «Прокси жасау» үшін әдепкі; жобаның өз қабылдау параметрлері өзгермейді.
+	New projects create proxies on import	Жаңа жобалар импорттағанда прокси жасайды
+	Proxy preset	Прокси алдын ала параметрі
+	Create proxies on import only for clips wider than (0 = all)	Импорттағанда тек мынадан кең клиптерге прокси жасау (0 = барлығы)
+	Proxy folder of new projects (empty = Proxies next to the media)	Жаңа жобалардың прокси қалтасы (бос = медиа жанындағы Proxies)
+	Use the camera's own proxy files found on import	Импорттағанда табылған камераның өз прокси файлдарын қолдану
+	Transcode preset	Қайта кодтау алдын ала параметрі
+	Offer to transcode files that only FFmpeg or GStreamer can open	Тек FFmpeg немесе GStreamer аша алатын файлдарды қайта кодтауды ұсыну
+	Use the transcoded file in the project (the original stays on disk)	Жобада қайта кодталған файлды қолдану (түпнұсқа дискіде қалады)
+	Transcode recommended for {count} file(s)…	{count} файлды қайта кодтау ұсынылады…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Бұл файлдарды тек FFmpeg немесе GStreamer аша алады. Қайта кодталса, монтаж бірқалыпты жүреді; түпнұсқалар дискіде қалады.
+	Dismiss	Жабу
+	Transcode…	Қайта кодтау…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ өлшем
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ өлшем
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ өлшем
+	H.264, ¼ size	H.264, ¼ өлшем
+	H.264, ½ size	H.264, ½ өлшем
+	ProRes 422 LT (full size)	ProRes 422 LT (толық өлшем)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (толық өлшем)
+	H.264 (full size)	H.264 (толық өлшем)

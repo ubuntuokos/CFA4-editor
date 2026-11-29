@@ -5047,3 +5047,26 @@ export.summary	Low	laag
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Staand (1080 × 1920)
 	Square (1080 × 1080)	Vierkant (1080 × 1080)
+	Proxies	Proxy’s
+	Transcoding	Transcoderen
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxy’s worden gebruikt zolang Media ▸ Proxy’s inschakelen (of Weergave ▸ Proxy’s wisselen) aan staat. Deze instellingen zijn de standaard voor nieuwe projecten en voor Proxy’s maken; de eigen opname-instellingen van een project blijven ongewijzigd.
+	New projects create proxies on import	Nieuwe projecten maken proxy’s bij importeren
+	Proxy preset	Proxy-voorinstelling
+	Create proxies on import only for clips wider than (0 = all)	Bij importeren alleen proxy’s maken voor clips breder dan (0 = alle)
+	Proxy folder of new projects (empty = Proxies next to the media)	Proxymap van nieuwe projecten (leeg = Proxies naast de media)
+	Use the camera's own proxy files found on import	De eigen proxybestanden van de camera gebruiken die bij importeren worden gevonden
+	Transcode preset	Transcodeervoorinstelling
+	Offer to transcode files that only FFmpeg or GStreamer can open	Transcoderen aanbieden voor bestanden die alleen FFmpeg of GStreamer kan openen
+	Use the transcoded file in the project (the original stays on disk)	Het getranscodeerde bestand in het project gebruiken (het origineel blijft op schijf)
+	Transcode recommended for {count} file(s)…	Transcoderen aanbevolen voor {count} bestand(en)…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Alleen FFmpeg of GStreamer kan deze bestanden openen. Getranscodeerd monteert het soepeler; de originelen blijven op schijf.
+	Dismiss	Negeren
+	Transcode…	Transcoderen…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ grootte
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ grootte
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ grootte
+	H.264, ¼ size	H.264, ¼ grootte
+	H.264, ½ size	H.264, ½ grootte
+	ProRes 422 LT (full size)	ProRes 422 LT (volledige grootte)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (volledige grootte)
+	H.264 (full size)	H.264 (volledige grootte)

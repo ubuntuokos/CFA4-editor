@@ -5047,3 +5047,26 @@ export.summary	Low	nízká
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Na výšku (1080 × 1920)
 	Square (1080 × 1080)	Čtverec (1080 × 1080)
+	Proxies	Proxy
+	Transcoding	Překódování
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxy se používají, dokud je zapnuto Média ▸ Povolit proxy (nebo Zobrazení ▸ Přepnout proxy). Tato nastavení jsou výchozí pro nové projekty a příkaz Vytvořit proxy; vlastní nastavení ingestu projektu se nemění.
+	New projects create proxies on import	Nové projekty vytvářejí proxy při importu
+	Proxy preset	Předvolba proxy
+	Create proxies on import only for clips wider than (0 = all)	Při importu vytvářet proxy jen pro klipy širší než (0 = všechny)
+	Proxy folder of new projects (empty = Proxies next to the media)	Složka proxy nových projektů (prázdná = Proxies vedle médií)
+	Use the camera's own proxy files found on import	Používat vlastní proxy soubory kamery nalezené při importu
+	Transcode preset	Předvolba překódování
+	Offer to transcode files that only FFmpeg or GStreamer can open	Nabízet překódování souborů, které otevře jen FFmpeg nebo GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Používat překódovaný soubor v projektu (originál zůstane na disku)
+	Transcode recommended for {count} file(s)…	Doporučeno překódovat {count} soubor(y)…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Tyto soubory otevře jen FFmpeg nebo GStreamer. Po překódování je střih plynulejší; originály zůstanou na disku.
+	Dismiss	Zavřít
+	Transcode…	Překódovat…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ velikosti
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ velikosti
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ velikosti
+	H.264, ¼ size	H.264, ¼ velikosti
+	H.264, ½ size	H.264, ½ velikosti
+	ProRes 422 LT (full size)	ProRes 422 LT (plná velikost)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (plná velikost)
+	H.264 (full size)	H.264 (plná velikost)

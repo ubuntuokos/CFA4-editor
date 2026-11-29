@@ -5054,3 +5054,26 @@
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Vertical (1080 × 1920)
 	Square (1080 × 1080)	Cuadrado (1080 × 1080)
+	Proxies	Proxies
+	Transcoding	Transcodificación
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Los proxies se usan mientras Medios ▸ Activar proxies (o Ver ▸ Alternar proxies) está activado. Estos ajustes son los valores predeterminados de los proyectos nuevos y de Crear proxies; los ajustes de ingesta propios de un proyecto no cambian.
+	New projects create proxies on import	Los proyectos nuevos crean proxies al importar
+	Proxy preset	Ajuste preestablecido de proxy
+	Create proxies on import only for clips wider than (0 = all)	Al importar, crear proxies solo de clips más anchos que (0 = todos)
+	Proxy folder of new projects (empty = Proxies next to the media)	Carpeta de proxies de proyectos nuevos (vacía = Proxies junto a los medios)
+	Use the camera's own proxy files found on import	Usar los archivos proxy propios de la cámara encontrados al importar
+	Transcode preset	Ajuste preestablecido de transcodificación
+	Offer to transcode files that only FFmpeg or GStreamer can open	Ofrecer transcodificar archivos que solo FFmpeg o GStreamer pueden abrir
+	Use the transcoded file in the project (the original stays on disk)	Usar el archivo transcodificado en el proyecto (el original se queda en el disco)
+	Transcode recommended for {count} file(s)…	Se recomienda transcodificar {count} archivo(s)…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Solo FFmpeg o GStreamer pueden abrir estos archivos. Transcodificados, la edición es más fluida; los originales se quedan en el disco.
+	Dismiss	Descartar
+	Transcode…	Transcodificar…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ tamaño
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ tamaño
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ tamaño
+	H.264, ¼ size	H.264, ¼ tamaño
+	H.264, ½ size	H.264, ½ tamaño
+	ProRes 422 LT (full size)	ProRes 422 LT (tamaño completo)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (tamaño completo)
+	H.264 (full size)	H.264 (tamaño completo)

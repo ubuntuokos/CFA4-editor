@@ -5050,3 +5050,26 @@ export.summary	Low	ниско
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Вертикално (1080 × 1920)
 	Square (1080 × 1080)	Квадрат (1080 × 1080)
+	Proxies	Проксита
+	Transcoding	Прекодиране
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Проксита се използват, докато е включено Медия ▸ Разрешаване на проксита (или Изглед ▸ Превключване на проксита). Тези настройки са по подразбиране за нови проекти и за Създаване на проксита; собствените настройки за въвеждане на проекта не се променят.
+	New projects create proxies on import	Новите проекти създават проксита при импортиране
+	Proxy preset	Предварителна настройка на прокси
+	Create proxies on import only for clips wider than (0 = all)	При импортиране създавай проксита само за клипове, по-широки от (0 = всички)
+	Proxy folder of new projects (empty = Proxies next to the media)	Папка за проксита на нови проекти (празно = Proxies до медията)
+	Use the camera's own proxy files found on import	Използване на собствените прокси файлове на камерата, открити при импортиране
+	Transcode preset	Предварителна настройка за прекодиране
+	Offer to transcode files that only FFmpeg or GStreamer can open	Предлагане на прекодиране на файлове, които се отварят само с FFmpeg или GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Използване на прекодирания файл в проекта (оригиналът остава на диска)
+	Transcode recommended for {count} file(s)…	Препоръчва се прекодиране на {count} файла…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Само FFmpeg или GStreamer могат да отворят тези файлове. Прекодирани, монтажът е по-плавен; оригиналите остават на диска.
+	Dismiss	Затваряне
+	Transcode…	Прекодиране…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ размер
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ размер
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ размер
+	H.264, ¼ size	H.264, ¼ размер
+	H.264, ½ size	H.264, ½ размер
+	ProRes 422 LT (full size)	ProRes 422 LT (пълен размер)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (пълен размер)
+	H.264 (full size)	H.264 (пълен размер)

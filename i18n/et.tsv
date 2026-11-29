@@ -5049,3 +5049,26 @@ export.summary	Low	madal
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Püstine (1080 × 1920)
 	Square (1080 × 1080)	Ruut (1080 × 1080)
+	Proxies	Asendusfailid
+	Transcoding	Ümberkodeerimine
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Asendusfaile kasutatakse, kuni Meedia ▸ Luba asendusfailid (või Vaade ▸ Lülita asendusfailid) on sees. Need sätted on uute projektide ja käsu Loo asendusfailid vaikeväärtused; projekti enda sisselugemissätted ei muutu.
+	New projects create proxies on import	Uued projektid loovad importimisel asendusfailid
+	Proxy preset	Asendusfaili eelseadistus
+	Create proxies on import only for clips wider than (0 = all)	Loo importimisel asendusfailid ainult klippidele, mis on laiemad kui (0 = kõik)
+	Proxy folder of new projects (empty = Proxies next to the media)	Uute projektide asendusfailide kaust (tühi = Proxies meedia kõrval)
+	Use the camera's own proxy files found on import	Kasuta importimisel leitud kaamera enda asendusfaile
+	Transcode preset	Ümberkodeerimise eelseadistus
+	Offer to transcode files that only FFmpeg or GStreamer can open	Paku ümberkodeerimist failidele, mida avab ainult FFmpeg või GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Kasuta projektis ümberkodeeritud faili (originaal jääb kettale)
+	Transcode recommended for {count} file(s)…	Soovitatav on ümber kodeerida {count} faili…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Neid faile avab ainult FFmpeg või GStreamer. Ümberkodeerituna sujub montaaž paremini; originaalid jäävad kettale.
+	Dismiss	Loobu
+	Transcode…	Kodeeri ümber…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ suurus
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ suurus
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ suurus
+	H.264, ¼ size	H.264, ¼ suurus
+	H.264, ½ size	H.264, ½ suurus
+	ProRes 422 LT (full size)	ProRes 422 LT (täissuurus)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (täissuurus)
+	H.264 (full size)	H.264 (täissuurus)

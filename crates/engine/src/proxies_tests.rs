@@ -100,6 +100,7 @@ fn ingest_copies_and_creates_proxies_on_import() {
     make_movie(&a, DemoScene::Forest, W, H, 8);
     let dest = root.join("Ingest");
     let mut s = Session::default();
+    s.prefs.proxy.min_width = 0; // the fixture is small: proxy it anyway
     s.execute(
         "project.ingestSettings",
         json!({"enabled": true, "action": "copyAndCreateProxies", "destination": dest.to_string_lossy(), "preset": "h264_quarter"}),
@@ -148,6 +149,7 @@ fn check_ingest_collision(action: &str) {
     let existing_bytes = b"existing destination must survive ingest";
     std::fs::write(&existing, existing_bytes).unwrap();
     let mut s = Session::default();
+    s.prefs.proxy.min_width = 0;
     s.execute("project.ingestSettings", json!({"enabled": true, "action": action, "destination": dest.to_string_lossy(), "preset": "prores_proxy_half"}))
         .unwrap();
     let result = s.execute("file.import", json!({"paths": paths.iter().map(|p| p.to_string_lossy()).collect::<Vec<_>>()})).unwrap();
@@ -374,4 +376,94 @@ fn render_previews_ignore_proxies() {
     let q = psnr(&f.to_rgba8(), &full.2);
     assert!(q > 30.0, "preview rendered from full-resolution media, not the (different) proxy: {q:.1} dB");
     let _ = std::fs::remove_dir_all(&root);
+}
+
+fn wait_for(s: &mut Session, job: u64) {
+    for _ in 0..600 {
+        if s.jobs.iter().any(|j| j.id == job && j.progress.finished.load(std::sync::atomic::Ordering::Relaxed)) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    s.poll_persistence();
+}
+
+#[test]
+fn ingest_proxies_only_clips_wider_than_the_minimum_width() {
+    // Settings ▸ Proxies ▸ minimum width (CFA4-SETTINGS-PAGES-001 P3); the preset comes from
+    // Settings when the project names none
+    let root = tmp_dir("proxy-min-width");
+    let small = root.join("small.mov");
+    let wide = root.join("wide.mov");
+    make_movie(&small, DemoScene::Forest, 160, 96, 4);
+    make_movie(&wide, DemoScene::Forest, W, H, 4);
+    let mut s = Session::default();
+    s.prefs.proxy.min_width = 200;
+    s.prefs.proxy.preset = "h264_half".into();
+    s.execute("project.ingestSettings", json!({"enabled": true, "action": "createProxies"})).unwrap();
+    let r = s.execute("file.import", json!({"paths": [small.to_string_lossy(), wide.to_string_lossy()]})).unwrap();
+    assert_eq!(r["ingest"]["job"]["preset"], "h264_half", "{r}");
+    let outputs = r["ingest"]["job"]["outputs"].as_array().unwrap();
+    assert_eq!(outputs.len(), 1, "only the wide clip: {r}");
+    assert_eq!(outputs[0]["item"], r["items"][1], "{r}");
+    wait_for(&mut s, r["ingest"]["job"]["job"].as_u64().unwrap());
+    // the default 1920 leaves both small clips alone
+    let mut s = Session::default();
+    s.execute("project.ingestSettings", json!({"enabled": true, "action": "createProxies"})).unwrap();
+    let r = s.execute("file.import", json!({"paths": [small.to_string_lossy()]})).unwrap();
+    assert!(r["ingest"]["job"].is_null(), "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn new_projects_start_with_the_proxy_ingest_defaults() {
+    let mut s = Session::default();
+    s.execute("file.newProject", json!({"name": "plain"})).unwrap();
+    assert!(!s.project.settings.ingest.enabled, "off by default");
+    s.prefs.proxy.new_project_ingest = true;
+    s.prefs.proxy.preset = "prores_proxy_half".into();
+    s.prefs.proxy.destination = "/srv/proxies".into();
+    s.execute("file.newProject", json!({"name": "proxied"})).unwrap();
+    let ing = &s.project.settings.ingest;
+    assert!(ing.enabled);
+    assert_eq!(ing.action, cfa4_project::IngestAction::CreateProxies);
+    assert_eq!(ing.preset, "prores_proxy_half");
+    assert_eq!(ing.destination.as_deref(), Some("/srv/proxies"));
+}
+
+#[test]
+fn transcode_replaces_or_keeps_the_original_per_settings() {
+    // Settings ▸ Transcoding (CFA4-SETTINGS-PAGES-001 P4): the original file is never deleted
+    let root = tmp_dir("transcode-cmd");
+    let a = root.join("a.mov");
+    make_movie(&a, DemoScene::Aurora, 160, 96, 4);
+    let (mut s, items, _) = session_with(&[&a]);
+    s.prefs.transcode.preset = "h264".into();
+    s.prefs.transcode.replace_in_project = false;
+    let r = s.execute("media.transcode", json!({"items": [items[0].0], "wait": true})).unwrap();
+    assert_eq!(r["preset"], "h264", "{r}");
+    let out = r["outputs"][0]["path"].as_str().unwrap().to_string();
+    assert!(out.ends_with("a.mp4") && out.contains("Transcoded"), "{out}");
+    wait_for(&mut s, r["job"].as_u64().unwrap());
+    assert!(std::path::Path::new(&out).is_file(), "transcoded");
+    let path_of = |s: &Session| match &s.project.item(items[0]).unwrap().as_media().unwrap().media {
+        cfa4_project::MediaRef::File { path } => path.clone(),
+        other => panic!("{other:?}"),
+    };
+    assert_eq!(path_of(&s), a.to_string_lossy(), "kept when Use the transcoded file is off");
+    let r = s.execute("media.transcode", json!({"items": [items[0].0], "replace": true, "wait": true})).unwrap();
+    let out2 = r["outputs"][0]["path"].as_str().unwrap().to_string();
+    assert_ne!(out2, out, "a new name beside the earlier transcode");
+    wait_for(&mut s, r["job"].as_u64().unwrap());
+    assert_eq!(path_of(&s), out2, "the project uses the transcode");
+    assert!(a.is_file(), "the original stays on disk");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn backend_media_is_recognised_by_its_container() {
+    assert!(crate::proxies::backend_container("matroska,webm (FFmpeg)"));
+    assert!(crate::proxies::backend_container("Ogg (GStreamer)"));
+    assert!(!crate::proxies::backend_container("QuickTime"));
+    assert!(!crate::proxies::backend_container("FFmpeg"));
 }

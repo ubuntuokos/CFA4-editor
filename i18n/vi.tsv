@@ -5047,3 +5047,26 @@ export.summary	Low	thấp
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Dọc (1080 × 1920)
 	Square (1080 × 1080)	Vuông (1080 × 1080)
+	Proxies	Proxy
+	Transcoding	Chuyển mã
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxy được dùng khi bật Phương tiện ▸ Bật proxy (hoặc Xem ▸ Bật/tắt proxy). Các thiết lập này là mặc định của dự án mới và lệnh Tạo proxy; thiết lập nhập riêng của một dự án không thay đổi.
+	New projects create proxies on import	Dự án mới tạo proxy khi nhập
+	Proxy preset	Cài đặt sẵn proxy
+	Create proxies on import only for clips wider than (0 = all)	Khi nhập, chỉ tạo proxy cho clip rộng hơn (0 = tất cả)
+	Proxy folder of new projects (empty = Proxies next to the media)	Thư mục proxy của dự án mới (trống = Proxies cạnh phương tiện)
+	Use the camera's own proxy files found on import	Dùng tệp proxy riêng của máy quay tìm thấy khi nhập
+	Transcode preset	Cài đặt sẵn chuyển mã
+	Offer to transcode files that only FFmpeg or GStreamer can open	Đề nghị chuyển mã tệp mà chỉ FFmpeg hoặc GStreamer mở được
+	Use the transcoded file in the project (the original stays on disk)	Dùng tệp đã chuyển mã trong dự án (tệp gốc vẫn ở trên đĩa)
+	Transcode recommended for {count} file(s)…	Nên chuyển mã {count} tệp…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Chỉ FFmpeg hoặc GStreamer mở được các tệp này. Sau khi chuyển mã, dựng phim mượt hơn; tệp gốc vẫn ở trên đĩa.
+	Dismiss	Bỏ qua
+	Transcode…	Chuyển mã…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ kích thước
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ kích thước
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ kích thước
+	H.264, ¼ size	H.264, ¼ kích thước
+	H.264, ½ size	H.264, ½ kích thước
+	ProRes 422 LT (full size)	ProRes 422 LT (kích thước đầy đủ)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (kích thước đầy đủ)
+	H.264 (full size)	H.264 (kích thước đầy đủ)

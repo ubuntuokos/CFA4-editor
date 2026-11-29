@@ -5049,3 +5049,26 @@ export.summary	Low	låg
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Stående (1080 × 1920)
 	Square (1080 × 1080)	Kvadrat (1080 × 1080)
+	Proxies	Proxyer
+	Transcoding	Omkodning
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxyer används medan Media ▸ Aktivera proxyer (eller Visa ▸ Växla proxyer) är på. Dessa inställningar är standard för nya projekt och för Skapa proxyer; ett projekts egna inmatningsinställningar ändras inte.
+	New projects create proxies on import	Nya projekt skapar proxyer vid import
+	Proxy preset	Proxyförinställning
+	Create proxies on import only for clips wider than (0 = all)	Skapa vid import proxyer bara för klipp bredare än (0 = alla)
+	Proxy folder of new projects (empty = Proxies next to the media)	Proxymapp för nya projekt (tom = Proxies bredvid mediet)
+	Use the camera's own proxy files found on import	Använd kamerans egna proxyfiler som hittas vid import
+	Transcode preset	Omkodningsförinställning
+	Offer to transcode files that only FFmpeg or GStreamer can open	Erbjud omkodning av filer som bara FFmpeg eller GStreamer kan öppna
+	Use the transcoded file in the project (the original stays on disk)	Använd den omkodade filen i projektet (originalet ligger kvar på disken)
+	Transcode recommended for {count} file(s)…	Omkodning rekommenderas för {count} fil(er)…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Bara FFmpeg eller GStreamer kan öppna de här filerna. Omkodade går redigeringen smidigare; originalen ligger kvar på disken.
+	Dismiss	Stäng
+	Transcode…	Koda om…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ storlek
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ storlek
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ storlek
+	H.264, ¼ size	H.264, ¼ storlek
+	H.264, ½ size	H.264, ½ storlek
+	ProRes 422 LT (full size)	ProRes 422 LT (full storlek)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (full storlek)
+	H.264 (full size)	H.264 (full storlek)

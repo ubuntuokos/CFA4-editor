@@ -5045,3 +5045,26 @@
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	竖屏 (1080 × 1920)
 	Square (1080 × 1080)	方形 (1080 × 1080)
+	Proxies	代理
+	Transcoding	转码
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	在开启 媒体 ▸ 启用代理（或 视图 ▸ 切换代理）时使用代理。这些设置是新项目和“创建代理”的默认值；项目自身的采集设置保持不变。
+	New projects create proxies on import	新项目在导入时创建代理
+	Proxy preset	代理预设
+	Create proxies on import only for clips wider than (0 = all)	导入时仅为宽于此值的剪辑创建代理（0 = 全部）
+	Proxy folder of new projects (empty = Proxies next to the media)	新项目的代理文件夹（留空 = 媒体旁的 Proxies）
+	Use the camera's own proxy files found on import	使用导入时找到的相机自带代理文件
+	Transcode preset	转码预设
+	Offer to transcode files that only FFmpeg or GStreamer can open	为只能由 FFmpeg 或 GStreamer 打开的文件提供转码
+	Use the transcoded file in the project (the original stays on disk)	在项目中使用转码后的文件（原始文件保留在磁盘上）
+	Transcode recommended for {count} file(s)…	建议转码 {count} 个文件…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	只有 FFmpeg 或 GStreamer 能打开这些文件。转码后剪辑更流畅；原始文件保留在磁盘上。
+	Dismiss	关闭
+	Transcode…	转码…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 尺寸
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 尺寸
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 尺寸
+	H.264, ¼ size	H.264, ¼ 尺寸
+	H.264, ½ size	H.264, ½ 尺寸
+	ProRes 422 LT (full size)	ProRes 422 LT (完整尺寸)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (完整尺寸)
+	H.264 (full size)	H.264 (完整尺寸)

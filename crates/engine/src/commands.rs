@@ -1332,7 +1332,18 @@ fn build() -> Vec<CommandSpec> {
         // ================= File =================
         cmd!("file.newProject", "Project…", ["File", "New"], Some("Cmd+Alt+N"), r#"{"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").unwrap_or("Untitled").to_string();
-            s.project = std::sync::Arc::new(cfa4_project::Project::new(&name));
+            let mut project = cfa4_project::Project::new(&name);
+            // Settings ▸ Proxies ▸ New projects create proxies on import
+            let px = &s.prefs.proxy;
+            if px.new_project_ingest {
+                project.settings.ingest = cfa4_project::IngestSettings {
+                    enabled: true,
+                    action: cfa4_project::IngestAction::CreateProxies,
+                    destination: (!px.destination.is_empty()).then(|| px.destination.clone()),
+                    preset: px.preset.clone(),
+                };
+            }
+            s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
             s.history.limit = 200;
@@ -1670,6 +1681,25 @@ fn build() -> Vec<CommandSpec> {
                     }
                 }
             }
+            // Settings ▸ Proxies ▸ the camera's own proxy files (GoPro LRV, DJI, Sony, …) first:
+            // ingest makes proxies only of the clips still without one
+            let mut camera_proxies = Value::Null;
+            let mut item_ids = item_ids;
+            if s.prefs.proxy.find_camera_proxies && !item_ids.is_empty() {
+                let movies: Vec<u64> =
+                    item_ids.iter().filter(|i| s.project.item(**i).and_then(|x| x.as_media()).is_some_and(|m| m.info.video.is_some())).map(|i| i.0).collect();
+                if !movies.is_empty() {
+                    match crate::camera_proxies::find(s, &json!({"items": movies})) {
+                        Ok(r) if r["found"].as_array().is_some_and(|f| !f.is_empty()) => {
+                            let found: Vec<u64> = r["found"].as_array().into_iter().flatten().filter_map(|f| f["item"].as_u64()).collect();
+                            item_ids.retain(|i| !found.contains(&i.0));
+                            camera_proxies = r["found"].clone();
+                        }
+                        Ok(_) => {}
+                        Err(e) => errors.push(format!("camera proxies: {e}")),
+                    }
+                }
+            }
             let ingest = match crate::proxies::ingest(s, &item_ids) {
                 Ok(v) => v,
                 Err(e) => {
@@ -1686,6 +1716,22 @@ fn build() -> Vec<CommandSpec> {
             };
             if !image_sequences.is_empty() {
                 out["imageSequences"] = json!(image_sequences);
+            }
+            if !camera_proxies.is_null() {
+                out["cameraProxies"] = camera_proxies;
+            }
+            // Settings ▸ Transcoding ▸ offer to transcode what only FFmpeg / GStreamer opened
+            if s.prefs.transcode.offer_for_backend_media {
+                let suggested: Vec<u64> = ids
+                    .iter()
+                    .copied()
+                    .filter(|i| {
+                        s.project.item(ItemId(*i)).and_then(|x| x.as_media()).is_some_and(|m| m.info.video.is_some() && crate::proxies::opened_by_backend(m))
+                    })
+                    .collect();
+                if !suggested.is_empty() {
+                    out["transcodeSuggested"] = json!(suggested);
+                }
             }
             // Newly imported files may resolve paths the project already listed as offline
             // (issue #110): rebuild s.offline.missing so the "Media missing" badge clears, and drop

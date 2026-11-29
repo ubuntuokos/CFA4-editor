@@ -105,8 +105,10 @@ fn categories_follow_premiere_order() {
             "playback",
             "plugins",
             "projectDefaults",
+            "proxy",
             "timecodeSync",
             "timeline",
+            "transcode",
             "trim"
         ]
     );
@@ -1085,4 +1087,31 @@ fn new_sequences_start_from_the_project_defaults() {
     assert!(s.execute("prefs.set", json!({"key": "projectDefaults.resolution", "value": "640x480"})).is_err());
     set(&mut s, "projectDefaults.videoTracks", json!(9000));
     assert_eq!(s.prefs.project_defaults.video_tracks, 256);
+}
+
+#[test]
+fn proxy_and_transcode_presets_follow_the_engine_presets() {
+    // CFA4-SETTINGS-PAGES-001 P3/P4: the Settings choices are the presets the jobs know
+    use crate::proxies::PRESETS;
+    let proxies: Vec<(&str, &str)> = PRESETS.iter().filter(|p| p.proxy).map(|p| (p.id, p.label)).collect();
+    assert_eq!(settings::PROXY_PRESETS, proxies.as_slice());
+    let mut all: Vec<(&str, &str)> = PRESETS.iter().map(|p| (p.id, p.label)).collect();
+    let mut listed = settings::TRANSCODE_PRESETS.to_vec();
+    all.sort_unstable();
+    listed.sort_unstable();
+    assert_eq!(listed, all);
+    let p = Preferences::default();
+    assert_eq!(p.proxy.preset, crate::proxies::DEFAULT_PROXY_PRESET);
+    assert_eq!(p.proxy.min_width, 1920);
+    assert!(!p.proxy.new_project_ingest && p.proxy.find_camera_proxies);
+    assert_eq!(p.transcode.preset, crate::proxies::DEFAULT_TRANSCODE_PRESET);
+    assert!(p.transcode.offer_for_backend_media && p.transcode.replace_in_project);
+    // a hand-edited file: unknown or full-size proxy presets and huge widths are put right
+    let mut q = Preferences::default();
+    q.proxy.preset = "prores_hq".into();
+    q.proxy.min_width = 100_000;
+    q.transcode.preset = "nope".into();
+    q.proxy.clamp();
+    q.transcode.clamp();
+    assert_eq!((q.proxy.preset.as_str(), q.proxy.min_width, q.transcode.preset.as_str()), ("prores_proxy_quarter", 8192, "prores_lt"));
 }

@@ -5050,3 +5050,26 @@ export.summary	Low	žema
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Vertikalus (1080 × 1920)
 	Square (1080 × 1080)	Kvadratas (1080 × 1080)
+	Proxies	Tarpiniai failai
+	Transcoding	Perkodavimas
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Tarpiniai failai naudojami, kol įjungta Medija ▸ Įjungti tarpinius failus (arba Rodinys ▸ Perjungti tarpinius failus). Šie nustatymai yra numatytieji naujiems projektams ir komandai „Kurti tarpinius failus“; paties projekto įkėlimo nustatymai nesikeičia.
+	New projects create proxies on import	Nauji projektai importuojant kuria tarpinius failus
+	Proxy preset	Tarpinio failo išankstinė nuostata
+	Create proxies on import only for clips wider than (0 = all)	Importuojant kurti tarpinius failus tik klipams, platesniems nei (0 = visiems)
+	Proxy folder of new projects (empty = Proxies next to the media)	Naujų projektų tarpinių failų aplankas (tuščia = Proxies šalia medijos)
+	Use the camera's own proxy files found on import	Naudoti importuojant rastus pačios kameros tarpinius failus
+	Transcode preset	Perkodavimo išankstinė nuostata
+	Offer to transcode files that only FFmpeg or GStreamer can open	Siūlyti perkoduoti failus, kuriuos atidaro tik FFmpeg arba GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Projekte naudoti perkoduotą failą (originalas lieka diske)
+	Transcode recommended for {count} file(s)…	Rekomenduojama perkoduoti failų: {count}…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Šiuos failus atidaro tik FFmpeg arba GStreamer. Perkodavus montažas sklandesnis; originalai lieka diske.
+	Dismiss	Atmesti
+	Transcode…	Perkoduoti…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ dydžio
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ dydžio
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ dydžio
+	H.264, ¼ size	H.264, ¼ dydžio
+	H.264, ½ size	H.264, ½ dydžio
+	ProRes 422 LT (full size)	ProRes 422 LT (visas dydis)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (visas dydis)
+	H.264 (full size)	H.264 (visas dydis)

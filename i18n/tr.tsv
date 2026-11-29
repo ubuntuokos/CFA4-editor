@@ -5048,3 +5048,26 @@ export.summary	Low	düşük
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Dikey (1080 × 1920)
 	Square (1080 × 1080)	Kare (1080 × 1080)
+	Proxies	Proxy’ler
+	Transcoding	Kod dönüştürme
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proxy’ler, Medya ▸ Proxy’leri etkinleştir (veya Görünüm ▸ Proxy’leri aç/kapat) açıkken kullanılır. Bu ayarlar yeni projelerin ve Proxy oluştur komutunun varsayılanlarıdır; bir projenin kendi alma ayarları değişmez.
+	New projects create proxies on import	Yeni projeler içe aktarırken proxy oluşturur
+	Proxy preset	Proxy ön ayarı
+	Create proxies on import only for clips wider than (0 = all)	İçe aktarırken yalnızca şundan geniş kliplere proxy oluştur (0 = tümü)
+	Proxy folder of new projects (empty = Proxies next to the media)	Yeni projelerin proxy klasörü (boş = medyanın yanında Proxies)
+	Use the camera's own proxy files found on import	İçe aktarırken bulunan kameranın kendi proxy dosyalarını kullan
+	Transcode preset	Kod dönüştürme ön ayarı
+	Offer to transcode files that only FFmpeg or GStreamer can open	Yalnızca FFmpeg veya GStreamer’ın açabildiği dosyalar için kod dönüştürmeyi öner
+	Use the transcoded file in the project (the original stays on disk)	Projede dönüştürülmüş dosyayı kullan (orijinal diskte kalır)
+	Transcode recommended for {count} file(s)…	{count} dosya için kod dönüştürme önerilir…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Bu dosyaları yalnızca FFmpeg veya GStreamer açabilir. Dönüştürülünce kurgu daha akıcı olur; orijinaller diskte kalır.
+	Dismiss	Kapat
+	Transcode…	Kod dönüştür…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ boyut
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ boyut
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ boyut
+	H.264, ¼ size	H.264, ¼ boyut
+	H.264, ½ size	H.264, ½ boyut
+	ProRes 422 LT (full size)	ProRes 422 LT (tam boyut)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (tam boyut)
+	H.264 (full size)	H.264 (tam boyut)

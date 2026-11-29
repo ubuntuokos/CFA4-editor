@@ -5055,3 +5055,26 @@
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Vertikal (1080 × 1920)
 	Square (1080 × 1080)	Persegi (1080 × 1080)
+	Proxies	Proksi
+	Transcoding	Transkode
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Proksi digunakan selama Media ▸ Aktifkan proksi (atau Tampilan ▸ Alihkan proksi) menyala. Pengaturan ini adalah bawaan proyek baru dan Buat Proksi; pengaturan ingest milik proyek tidak berubah.
+	New projects create proxies on import	Proyek baru membuat proksi saat impor
+	Proxy preset	Preset proksi
+	Create proxies on import only for clips wider than (0 = all)	Saat impor, buat proksi hanya untuk klip yang lebih lebar dari (0 = semua)
+	Proxy folder of new projects (empty = Proxies next to the media)	Folder proksi proyek baru (kosong = Proxies di samping media)
+	Use the camera's own proxy files found on import	Gunakan file proksi bawaan kamera yang ditemukan saat impor
+	Transcode preset	Preset transkode
+	Offer to transcode files that only FFmpeg or GStreamer can open	Tawarkan transkode untuk file yang hanya bisa dibuka FFmpeg atau GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Gunakan file hasil transkode di proyek (file asli tetap di disk)
+	Transcode recommended for {count} file(s)…	Transkode disarankan untuk {count} file…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Hanya FFmpeg atau GStreamer yang bisa membuka file ini. Setelah ditranskode, penyuntingan lebih lancar; file asli tetap di disk.
+	Dismiss	Tutup
+	Transcode…	Transkode…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ ukuran
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ ukuran
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ ukuran
+	H.264, ¼ size	H.264, ¼ ukuran
+	H.264, ½ size	H.264, ½ ukuran
+	ProRes 422 LT (full size)	ProRes 422 LT (ukuran penuh)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (ukuran penuh)
+	H.264 (full size)	H.264 (ukuran penuh)

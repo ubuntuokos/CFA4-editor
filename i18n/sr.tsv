@@ -5047,3 +5047,26 @@ export.summary	Low	низак
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Усправно (1080 × 1920)
 	Square (1080 × 1080)	Квадрат (1080 × 1080)
+	Proxies	Проксији
+	Transcoding	Транскодирање
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Проксији се користе док је укључено Медији ▸ Омогући проксије (или Приказ ▸ Укључи/искључи проксије). Ова подешавања су подразумевана за нове пројекте и за Направи проксије; сопствена подешавања уноса пројекта остају иста.
+	New projects create proxies on import	Нови пројекти при увозу праве проксије
+	Proxy preset	Шаблон проксија
+	Create proxies on import only for clips wider than (0 = all)	При увозу направи проксије само за клипове шире од (0 = сви)
+	Proxy folder of new projects (empty = Proxies next to the media)	Фасцикла проксија нових пројеката (празно = Proxies поред медија)
+	Use the camera's own proxy files found on import	Користи сопствене прокси датотеке камере пронађене при увозу
+	Transcode preset	Шаблон транскодирања
+	Offer to transcode files that only FFmpeg or GStreamer can open	Понуди транскодирање датотека које отвара само FFmpeg или GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Користи транскодирану датотеку у пројекту (оригинал остаје на диску)
+	Transcode recommended for {count} file(s)…	Препоручено транскодирање {count} датотека…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Ове датотеке отвара само FFmpeg или GStreamer. Транскодиране омогућавају глаткију монтажу; оригинали остају на диску.
+	Dismiss	Одбаци
+	Transcode…	Транскодирај…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ величине
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ величине
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ величине
+	H.264, ¼ size	H.264, ¼ величине
+	H.264, ½ size	H.264, ½ величине
+	ProRes 422 LT (full size)	ProRes 422 LT (пуна величина)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (пуна величина)
+	H.264 (full size)	H.264 (пуна величина)

@@ -168,6 +168,8 @@ pub struct Preferences {
     pub locations: settings::LocationPrefs,
     pub external_programs: settings::ExternalProgramPrefs,
     pub project_defaults: settings::ProjectDefaultPrefs,
+    pub proxy: settings::ProxyPrefs,
+    pub transcode: settings::TranscodePrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
@@ -206,6 +208,8 @@ impl Default for Preferences {
             locations: Default::default(),
             external_programs: Default::default(),
             project_defaults: Default::default(),
+            proxy: Default::default(),
+            transcode: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
@@ -415,6 +419,8 @@ impl Preferences {
         self.control_surfaces.clamp();
         self.audio.clamp();
         self.project_defaults.clamp();
+        self.proxy.clamp();
+        self.transcode.clamp();
         let secs = |v: f64| if v.is_finite() { v.clamp(0.0, 60.0) } else { 0.0 };
         self.playback.preroll_seconds = secs(self.playback.preroll_seconds);
         self.playback.postroll_seconds = secs(self.playback.postroll_seconds);

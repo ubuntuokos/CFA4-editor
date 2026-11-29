@@ -99,7 +99,7 @@ from .panels.timeline import TimelinePanel, project_has_sequence
 from .panels.tools import ToolsPanel, tool_commands
 from .panels.tts import TextToSpeechPanel
 from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
-from .status_bar import JobStatus, tool_hint
+from .status_bar import JobStatus, TranscodeOffer, suggested_items, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
 from .tools_menu import build_tools_menu
@@ -461,6 +461,10 @@ class MainWindow(QMainWindow):
         self.job_status = JobStatus(self)
         self.job_status.cancel.connect(lambda jid: self.execute("jobs.cancel", {"job": jid}))
         self.statusBar().addPermanentWidget(self.job_status)
+        # Settings ▸ Transcoding ▸ the offer for files only FFmpeg / GStreamer could open
+        self.transcode_offer = TranscodeOffer(self)
+        self.transcode_offer.transcode.connect(lambda items: self.execute("media.transcode", {"items": items}))
+        self.statusBar().addPermanentWidget(self.transcode_offer)
         # external timecode sync: the Program monitor's transport out, locate/stop in
         self.timecode_sync = TimecodeSyncLink(engine, self.monitor, self)
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
@@ -2158,6 +2162,10 @@ class MainWindow(QMainWindow):
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
+        if command == "file.import":
+            self.transcode_offer.offer(suggested_items(result))
+        elif command in ("file.newProject", "file.open", "file.openDemoProject"):
+            self.transcode_offer.dismiss()
         if command == "graphics.checkLegibility" and isinstance(result, dict):
             # egui's status line for Graphics and Titles ▸ Check Text Legibility
             count = result.get("count")

@@ -5030,3 +5030,26 @@
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Вертикальний (1080 × 1920)
 	Square (1080 × 1080)	Квадрат (1080 × 1080)
+	Proxies	Проксі
+	Transcoding	Перекодування
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	Проксі використовуються, поки ввімкнено Медіа ▸ Увімкнути проксі (або Вигляд ▸ Перемкнути проксі). Ці параметри — типові для нових проєктів і команди «Створити проксі»; власні параметри приймання проєкту не змінюються.
+	New projects create proxies on import	Нові проєкти створюють проксі під час імпорту
+	Proxy preset	Набір налаштувань проксі
+	Create proxies on import only for clips wider than (0 = all)	Під час імпорту створювати проксі лише для кліпів, ширших за (0 = усі)
+	Proxy folder of new projects (empty = Proxies next to the media)	Тека проксі нових проєктів (порожньо = Proxies поруч із медіа)
+	Use the camera's own proxy files found on import	Використовувати знайдені під час імпорту власні проксі-файли камери
+	Transcode preset	Набір налаштувань перекодування
+	Offer to transcode files that only FFmpeg or GStreamer can open	Пропонувати перекодувати файли, які відкриває лише FFmpeg або GStreamer
+	Use the transcoded file in the project (the original stays on disk)	Використовувати в проєкті перекодований файл (оригінал залишається на диску)
+	Transcode recommended for {count} file(s)…	Рекомендовано перекодувати файлів: {count}…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Ці файли може відкрити лише FFmpeg або GStreamer. Після перекодування монтаж плавніший; оригінали залишаються на диску.
+	Dismiss	Сховати
+	Transcode…	Перекодувати…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ розміру
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ розміру
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ розміру
+	H.264, ¼ size	H.264, ¼ розміру
+	H.264, ½ size	H.264, ½ розміру
+	ProRes 422 LT (full size)	ProRes 422 LT (повний розмір)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (повний розмір)
+	H.264 (full size)	H.264 (повний розмір)

@@ -1,4 +1,4 @@
-"""Settings ▸ Locations and External Programs in the Qt GUI (CFA4-SETTINGS-PAGES-001 P1, P5)."""
+"""Settings ▸ Locations, External Programs and the transcode offer in the Qt GUI (CFA4-SETTINGS-PAGES-001 P1, P4, P5)."""
 
 from __future__ import annotations
 
@@ -90,3 +90,28 @@ def test_new_sequence_draft_follows_the_project_defaults() -> None:
     base = Draft()
     assert (bad.width, bad.fps, bad.sample_rate, bad.mix, bad.video_tracks) == (base.width, base.fps, base.sample_rate, base.mix, base.video_tracks)
     assert draft_from_defaults(None).width == base.width
+
+
+def test_transcode_offer_collects_backend_items_and_starts_on_click() -> None:
+    """Settings ▸ Transcoding (P4): the status-bar offer after an import."""
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.status_bar import TranscodeOffer, suggested_items
+
+    _app = QApplication.instance() or QApplication([])
+    assert suggested_items({"items": [1], "transcodeSuggested": [3, True, -1, "x", 4]}) == [3, 4]
+    assert suggested_items(None) == [] and suggested_items({"transcodeSuggested": "3"}) == []
+    offer = TranscodeOffer()
+    offer.offer([])
+    assert offer.isHidden()
+    offer.offer([3])
+    offer.offer([3, 4])
+    assert offer.items == [3, 4] and not offer.isHidden()
+    assert "2" in offer.button.text()
+    started: list[object] = []
+    offer.transcode.connect(started.append)
+    offer.button.click()
+    assert started == [[3, 4]] and offer.isHidden() and offer.items == []
+    offer.offer([5])
+    offer.close_button.click()
+    assert offer.isHidden() and started == [[3, 4]]

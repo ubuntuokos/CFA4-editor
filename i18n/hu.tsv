@@ -5081,3 +5081,26 @@ export.summary	Low	alacsony
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	Álló (1080 × 1920)
 	Square (1080 × 1080)	Négyzetes (1080 × 1080)
+	Proxies	Proxyk
+	Transcoding	Átkódolás
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	A proxykat a CFA4 akkor használja, ha a Média ▸ Proxyk engedélyezése (vagy Nézet ▸ Proxyk be/ki) be van kapcsolva. Ezek az új projektek és a Proxyk készítése alapértékei; a meglévő projektek saját Ingest-beállításai nem változnak.
+	New projects create proxies on import	Az új projektek importáláskor proxyt készítenek
+	Proxy preset	Proxy-előbeállítás
+	Create proxies on import only for clips wider than (0 = all)	Importáláskor csak az ennél szélesebb klipekhez készüljön proxy (0 = mindhez)
+	Proxy folder of new projects (empty = Proxies next to the media)	Az új projektek proxymappája (üres = Proxies a média mellett)
+	Use the camera's own proxy files found on import	Importáláskor a kamera saját proxyfájljainak használata
+	Transcode preset	Átkódoló-előbeállítás
+	Offer to transcode files that only FFmpeg or GStreamer can open	Átkódolás felajánlása, ha a fájlt csak az FFmpeg vagy a GStreamer tudja megnyitni
+	Use the transcoded file in the project (the original stays on disk)	Az átkódolt fájl használata a projektben (az eredeti a lemezen marad)
+	Transcode recommended for {count} file(s)…	{count} fájl átkódolása ajánlott…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	Ezeket a fájlokat csak az FFmpeg vagy a GStreamer tudja megnyitni. Átkódolva gördülékenyebb a vágás; az eredetik a lemezen maradnak.
+	Dismiss	Elvetés
+	Transcode…	Átkódolás…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ méret
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ méret
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ méret
+	H.264, ¼ size	H.264, ¼ méret
+	H.264, ½ size	H.264, ½ méret
+	ProRes 422 LT (full size)	ProRes 422 LT (teljes méret)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (teljes méret)
+	H.264 (full size)	H.264 (teljes méret)

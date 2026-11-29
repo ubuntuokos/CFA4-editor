@@ -5050,3 +5050,26 @@ export.summary	Low	დაბალი
 	DCI 4K (4096 × 2160)	DCI 4K (4096 × 2160)
 	Vertical (1080 × 1920)	ვერტიკალური (1080 × 1920)
 	Square (1080 × 1080)	კვადრატი (1080 × 1080)
+	Proxies	პროქსები
+	Transcoding	გადაკოდირება
+	Proxies are used while Media ▸ Enable proxies (or View ▸ Toggle Proxies) is on. These settings are the defaults of new projects and of Create Proxies; a project's own Ingest Settings stay as they are.	პროქსები გამოიყენება, სანამ ჩართულია მედია ▸ პროქსების ჩართვა (ან ხედი ▸ პროქსების გადართვა). ეს პარამეტრები ახალი პროექტებისა და „პროქსების შექმნის“ ნაგულისხმევია; პროექტის საკუთარი მიღების პარამეტრები არ იცვლება.
+	New projects create proxies on import	ახალი პროექტები იმპორტისას ქმნის პროქსებს
+	Proxy preset	პროქსის წინასწარი პარამეტრი
+	Create proxies on import only for clips wider than (0 = all)	იმპორტისას პროქსი მხოლოდ იმ კლიპებისთვის, რომლებიც უფრო ფართოა, ვიდრე (0 = ყველა)
+	Proxy folder of new projects (empty = Proxies next to the media)	ახალი პროექტების პროქსების საქაღალდე (ცარიელი = Proxies მედიის გვერდით)
+	Use the camera's own proxy files found on import	იმპორტისას ნაპოვნი კამერის საკუთარი პროქსი ფაილების გამოყენება
+	Transcode preset	გადაკოდირების წინასწარი პარამეტრი
+	Offer to transcode files that only FFmpeg or GStreamer can open	გადაკოდირების შეთავაზება ფაილებისთვის, რომლებსაც მხოლოდ FFmpeg ან GStreamer ხსნის
+	Use the transcoded file in the project (the original stays on disk)	გადაკოდირებული ფაილის გამოყენება პროექტში (ორიგინალი დისკზე რჩება)
+	Transcode recommended for {count} file(s)…	რეკომენდებულია {count} ფაილის გადაკოდირება…
+	Only FFmpeg or GStreamer can open these files. Transcoding makes editing smoother; the originals stay on disk.	ამ ფაილებს მხოლოდ FFmpeg ან GStreamer ხსნის. გადაკოდირების შემდეგ მონტაჟი უფრო გლუვია; ორიგინალები დისკზე რჩება.
+	Dismiss	დახურვა
+	Transcode…	გადაკოდირება…
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ ზომა
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ ზომა
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ ზომა
+	H.264, ¼ size	H.264, ¼ ზომა
+	H.264, ½ size	H.264, ½ ზომა
+	ProRes 422 LT (full size)	ProRes 422 LT (სრული ზომა)
+	ProRes 422 HQ (full size)	ProRes 422 HQ (სრული ზომა)
+	H.264 (full size)	H.264 (სრული ზომა)

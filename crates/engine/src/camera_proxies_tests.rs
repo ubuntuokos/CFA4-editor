@@ -50,3 +50,28 @@ fn wrong_length_and_missing_proxies_are_skipped() {
     assert_eq!(r["skipped"].as_array().unwrap().len(), 2, "{r}");
     assert!(s.project.item(items[0]).unwrap().as_media().unwrap().proxy.is_none());
 }
+
+#[test]
+fn import_attaches_camera_proxies_unless_switched_off() {
+    // Settings ▸ Proxies ▸ Use the camera's own proxy files found on import (CFA4-SETTINGS-PAGES-001 P3)
+    let root = tmp_dir("cam-proxy-import");
+    make_movie(&root.join("GX010002.mov"), DemoScene::OceanSunset, W, H, 12);
+    let mp4 = root.join("GX010002.MP4");
+    std::fs::rename(root.join("GX010002.mov"), &mp4).unwrap();
+    make_movie(&root.join("tmp-proxy.mov"), DemoScene::OceanSunset, W / 2, H / 2, 12);
+    std::fs::rename(root.join("tmp-proxy.mov"), root.join("GL010002.LRV")).unwrap();
+    let paths = json!({"paths": [mp4.to_string_lossy()]});
+
+    let mut s = crate::Session::default();
+    let r = s.execute("file.import", paths.clone()).unwrap();
+    assert_eq!(r["cameraProxies"][0]["camera"], "GoPro LRV", "{r}");
+    let item = cfa4_project::ItemId(r["items"][0].as_u64().unwrap());
+    assert!(s.project.item(item).unwrap().as_media().unwrap().proxy.is_some(), "attached on import");
+
+    let mut s = crate::Session::default();
+    s.prefs.proxy.find_camera_proxies = false;
+    let r = s.execute("file.import", paths).unwrap();
+    assert!(r.get("cameraProxies").is_none(), "{r}");
+    let item = cfa4_project::ItemId(r["items"][0].as_u64().unwrap());
+    assert!(s.project.item(item).unwrap().as_media().unwrap().proxy.is_none(), "left alone when the setting is off");
+}

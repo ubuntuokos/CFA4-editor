@@ -114,6 +114,27 @@ not given from them (a sequence made from a clip still matches the clip), and th
 dialog opens with them (`draft_from_defaults`). Open sequences and saved projects do not change.
 The sequence's preview codec is left out: CFA4 does not render previews in another codec yet.
 
+## Proxies and Transcoding (CFA4-SETTINGS-PAGES-001 P3, P4)
+
+Media & Playback ▸ **Proxies** (`proxy.*`): with *New projects create proxies on import* on,
+`file.newProject` starts the project's Ingest Settings on, creating proxies with the chosen preset
+and folder (a folder chosen here counts as chosen on this machine, so ingest trusts it). The preset is
+also *Create Proxies*' default. Ingest proxies only clips wider than the minimum width (default 1920
+px; 0 = every clip). With *Use the camera's own proxy files* on, import first looks for them
+(`media.findCameraProxies`: GoPro, DJI, Sony, Insta360, …), attaches what it finds and reports it as
+`cameraProxies`; ingest then skips those clips. A project's own Ingest Settings never change.
+*Enable proxies* stays on the Media page (its key is `media.enableProxies`, and a page's keys start
+with the page id); the Proxies page says where it is.
+
+Media & Playback ▸ **Transcoding** (`transcode.*`): the preset of the new `media.transcode` command
+(`{items?, preset?, destination?, replace?, wait?}`, whole clips in the background into
+`<media folder>/Transcoded`) and of ingest's Transcode action when the project names none. With
+*Offer to transcode* on, `file.import` lists the video items only FFmpeg or GStreamer opened (their
+container ends in `(FFmpeg)` / `(GStreamer)`) as `transcodeSuggested`, and the Qt status bar shows
+one button for them (`status.transcodeOffer.start`, `status.transcodeOffer.dismiss`): nothing is
+transcoded without that click. With *Use the transcoded file* on, the project then points at the new
+file; the original is never deleted.
+
 ## Later phases
 
 Devices
