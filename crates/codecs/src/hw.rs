@@ -50,6 +50,32 @@ pub fn nvdec_cuda_array() -> Option<bool> {
     }
 }
 
+/// Whether new NVDEC decoders try CUDA-array output: the switch ([`set_nvdec_cuda_array`], the
+/// setting), else `CFA4_NVDEC_CUDA_ARRAY=1` (for measurements), else off. The decoders' gate and
+/// what `perf.stats` reports.
+pub fn nvdec_cuda_array_wanted() -> bool {
+    nvdec_cuda_array().unwrap_or_else(|| std::env::var("CFA4_NVDEC_CUDA_ARRAY").is_ok_and(|v| v == "1"))
+}
+
+static NVDEC_ARRAY_DECODERS: AtomicU64 = AtomicU64::new(0);
+static NVDEC_PITCH_DECODERS: AtomicU64 = AtomicU64::new(0);
+
+/// A live NVDEC decoder started (`opened`) or stopped writing its pictures into CUDA arrays
+/// (`array`) or pitch-linear surfaces.
+pub fn note_nvdec_output(array: bool, opened: bool) {
+    let gauge = if array { &NVDEC_ARRAY_DECODERS } else { &NVDEC_PITCH_DECODERS };
+    if opened {
+        gauge.fetch_add(1, Ordering::Relaxed);
+    } else {
+        let _ = gauge.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_sub(1));
+    }
+}
+
+/// Live NVDEC decoders by the output they actually use: (CUDA arrays, pitch-linear surfaces).
+pub fn nvdec_outputs() -> (u64, u64) {
+    (NVDEC_ARRAY_DECODERS.load(Ordering::Relaxed), NVDEC_PITCH_DECODERS.load(Ordering::Relaxed))
+}
+
 /// An NVDEC decoder read a picture out of a CUDA array.
 pub fn note_nvdec_cuda_array_frame() {
     NVDEC_CUDA_ARRAY_FRAMES.fetch_add(1, Ordering::Relaxed);
@@ -424,6 +450,25 @@ impl NalStreamInfo {
 
 #[cfg(test)]
 mod tests {
+    /// The live-decoder gauges count up and down per output and never go below zero.
+    #[test]
+    fn nvdec_output_gauges_follow_live_decoders() {
+        let (a0, p0) = super::nvdec_outputs();
+        super::note_nvdec_output(true, true);
+        super::note_nvdec_output(false, true);
+        super::note_nvdec_output(false, true);
+        let (a1, p1) = super::nvdec_outputs();
+        assert_eq!((a1, p1), (a0 + 1, p0 + 2));
+        super::note_nvdec_output(true, false);
+        super::note_nvdec_output(false, false);
+        super::note_nvdec_output(false, false);
+        // closing more than was opened stops at zero instead of wrapping
+        for _ in 0..1000 {
+            super::note_nvdec_output(true, false);
+        }
+        assert!(super::nvdec_outputs().0 < 1000);
+    }
+
     use super::*;
 
     #[test]

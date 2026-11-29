@@ -28,7 +28,7 @@ pub fn set_enabled(on: bool) {
 /// Whether new decoders try CUDA-array output: the switch ([`set_enabled`], the setting), else
 /// `CFA4_NVDEC_CUDA_ARRAY=1` (for measurements), else off.
 pub fn enabled() -> bool {
-    cfa4_codecs::hw::nvdec_cuda_array().unwrap_or_else(|| std::env::var("CFA4_NVDEC_CUDA_ARRAY").is_ok_and(|v| v == "1"))
+    cfa4_codecs::hw::nvdec_cuda_array_wanted()
 }
 
 /// Pictures this process's decoders have read out of CUDA arrays.
