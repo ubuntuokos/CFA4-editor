@@ -196,7 +196,9 @@ lists the engine's presets (`export.presets.list`) and formats (`export.formats`
 cannot be exported here is greyed out with the engine's `reason` as its tooltip), shows what
 the current choice resolves to (`export.resolve`: size, rate, bitrate, sound, frames; whether the video is HDR, the encoder that writes it, the audio codec used and the sample sizes it can store) and sends
 the export to the engine's queue (`export.queue.add`), which the engine server encodes between
-requests; the queue table polls `export.queue.list` for status, progress and remaining time,
+requests (under "Use hardware encoding when available" a line from `export.hardwareEncoders` names the
+hardware encoder an export with it on would use, NVENC or AMF, or why none would; the checkbox tooltip
+lists each encoder's state); the queue table polls `export.queue.list` for status, progress and remaining time,
 with start/stop, cancel, retry, remove and clear. **Only the settings the user changed override
 the preset** — bitrate mode, audio codec, sound on/off, hardware encoding and caption burn-in
 are not sent until touched, so a preset's own choices are never silently replaced. Frame size

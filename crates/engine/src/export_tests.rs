@@ -317,6 +317,19 @@ fn export_formats_and_resolve_say_why() {
     assert!(e.contains("two-pass"), "{e}");
 }
 
+/// F2e-2 (D1): `export.hardwareEncoders` lists the registered hardware encoders in the order an
+/// export with Hardware encoding Auto tries them, and the line the Export window shows.
+#[test]
+fn export_hardware_encoders_say_which_would_run() {
+    let mut s = demo();
+    let v = s.execute("export.hardwareEncoders", json!({})).unwrap();
+    assert!(v["encoders"].is_array(), "{v}");
+    let summary = v["summary"].as_str().unwrap();
+    let reports = cfa4_export::hw_encoder_reports();
+    assert_eq!(summary, cfa4_export::hw_encoder_summary(&reports));
+    assert!(summary.contains("hardware encoder") || summary.starts_with("Hardware encoding uses"), "{summary}");
+}
+
 /// Every built-in preset: a quarter second of the demo sequence (seven frames at 23.976) exported
 /// with `file.exportMedia {preset}`; ffprobe checks container, codec, profile, frame size, frame
 /// rate and audio format, and the data rate where the codec fixes it.

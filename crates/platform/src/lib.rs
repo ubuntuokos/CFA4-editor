@@ -63,6 +63,8 @@ pub fn register() -> Availability {
         // (`routes::nvenc_allowed`) before it opens the driver, and an export with hardware
         // encoding Auto that the router sends to the software encoder counts as declined.
         cfa4_export::register_encoder(nvenc::export::factory);
+        // the Export window's Hardware encoding line (F2e-2, D1)
+        cfa4_export::register_hw_encoder_report(nvenc::export::report);
         // Linux uses the same CUDA NVENC HEVC implementation as H.264. A successful hardware
         // probe is required before the HEVC format is offered; the probe is only registered (and
         // warmed) where the router routes H.265 encoding (`video.encode.hevc`, its own task) to

@@ -17,7 +17,9 @@
 //!   before GStreamer; [`set_enabled`] switches it off and on at run time (Settings ▸ Media
 //!   Backends).
 //! - [`route_backend`]: the `ffmpeg` backend of the compute router (`cfa4-route`, ADR 0004);
-//!   [`amf_route_backend`]: its `ffmpeg-amf` route, AMD AMF hardware decoding ([`amf`]).
+//!   [`amf_route_backend`]: its `ffmpeg-amf` route, AMD AMF hardware decoding ([`amf`]) and
+//!   Export encoding ([`encode`]: H.264, H.265 and AV1 through FFmpeg's AMF encoders when Export ▸
+//!   Hardware encoding is Auto; the encoder factory is registered by [`register`]).
 //!
 //! The crate builds and its API exists without FFmpeg: the `ffmpeg` Cargo feature is off by
 //! default, and then every entry point returns [`Error::Unavailable`]. The crate contains no
@@ -36,6 +38,9 @@ use serde::Serialize;
 pub mod amf;
 #[cfg(feature = "ffmpeg")]
 mod backend;
+pub mod encode;
+#[cfg(feature = "ffmpeg")]
+mod encoder;
 mod route;
 #[cfg(feature = "ffmpeg")]
 mod source;
@@ -206,6 +211,8 @@ pub fn enabled() -> bool {
 /// it at startup whether or not [`register`] succeeds, so the panel can say why FFmpeg is not used.
 pub fn register_status() {
     cfa4_media::register_backend(cfa4_media::BackendEntry { id: ROUTE_ID, report });
+    // the Export window's Hardware encoding line names AMF and why it would not run (F2e-2, D1)
+    cfa4_export::register_hw_encoder_report(encode::report);
 }
 
 /// The report of [`register_status`].
@@ -228,6 +235,7 @@ pub fn report() -> cfa4_media::BackendReport {
             r.location = status.prefix;
             r.capabilities = status.hwaccels.iter().map(|h| format!("hwaccel: {h}")).collect();
             r.capabilities.push(amf::status().summary());
+            r.capabilities.push(encode::status().summary());
             r.restricted =
                 status.restricted.into_iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder, purpose: x.purpose, available: x.available }).collect();
         }
@@ -311,6 +319,9 @@ pub fn register() -> Result<Status, Error> {
         open: fallback_open,
     });
     REGISTERED.store(true, Ordering::Relaxed);
+    // AMF encoding in Export (F2e-2): the factory acts only with Hardware encoding Auto, AMF ready
+    // and the backend switched on
+    cfa4_export::register_encoder(encode::factory);
     log::info!("FFmpeg {} ({}) registered as a fallback media backend", status.version, status.license);
     Ok(status)
 }

@@ -65,8 +65,11 @@ impl Backend for AmfRoute {
     }
 
     fn accepts(&self, task: &Task, device: &Device) -> Result<(), String> {
+        if task.family == Family::CodecEncode {
+            return accepts_encode(task);
+        }
         if task.family != Family::CodecDecode {
-            return Err("AMF hardware encoding is not wired yet (FFmpeg upgrade plan F2e-2)".into());
+            return Err("AMF serves codec decoding and encoding only".into());
         }
         FfmpegRoute { id: self.id.clone() }.accepts(task, device)?;
         if !cfa4_codecs::hw::hardware_decoding() {
@@ -79,7 +82,30 @@ impl Backend for AmfRoute {
     }
 
     fn serves(&self, family: Family) -> bool {
-        family == Family::CodecDecode
+        matches!(family, Family::CodecDecode | Family::CodecEncode)
+    }
+}
+
+/// Export encoding through FFmpeg's AMF encoders ([`crate::encode`], F2e-2): H.264, H.265 and AV1,
+/// with the backend usable and AMF ready. The export's Hardware encoding setting (Off by default)
+/// still decides at run time, as for NVENC.
+fn accepts_encode(task: &Task) -> Result<(), String> {
+    let codec = task.id.as_str().strip_prefix("video.encode.").unwrap_or_default();
+    if !["h264", "hevc", "av1"].iter().any(|c| codec == *c || codec.starts_with(&format!("{c}."))) {
+        return Err(format!("AMF encodes H.264, H.265 and AV1 only, not {}", task.id.as_str()));
+    }
+    if !crate::compiled_in() {
+        return Err("this build of CFA4 was made without the FFmpeg backend".into());
+    }
+    if !crate::registered() {
+        return Err(format!("no usable FFmpeg (GPL-3 build, {} or later) was found", crate::min_version_text()));
+    }
+    if !crate::enabled() {
+        return Err("the FFmpeg backend is switched off in Settings ▸ Media Backends".into());
+    }
+    match crate::encode::status().problem {
+        None => Ok(()),
+        Some(why) => Err(why),
     }
 }
 
@@ -122,7 +148,7 @@ mod tests {
         assert_eq!(backend.id().as_str(), crate::amf::ROUTE_ID);
         let table = Table::builtin().unwrap_or_else(|e| panic!("{e}"));
         assert!(format!("{table:?}").contains("\"ffmpeg-amf\""), "routing.toml must name the ffmpeg-amf backend");
-        assert!(backend.serves(Family::CodecDecode) && !backend.serves(Family::CodecEncode));
+        assert!(backend.serves(Family::CodecDecode) && backend.serves(Family::CodecEncode));
         let gpu = |id: &str, vendor| Device {
             id: cfa4_route::DeviceId::new(id).unwrap_or_else(|e| panic!("{e}")),
             kind: DeviceKind::Gpu,
@@ -140,7 +166,10 @@ mod tests {
         let amd = gpu("renderd130", cfa4_route::Vendor::Amd);
         assert!(!backend.accepts(&decode, &amd).err().unwrap_or_default().is_empty());
         let encode = Task::new("video.encode.h264", Family::CodecEncode).unwrap_or_else(|e| panic!("{e}"));
-        assert!(backend.accepts(&encode, &amd).err().unwrap_or_default().contains("F2e-2"));
+        assert!(!backend.accepts(&encode, &amd).err().unwrap_or_default().is_empty());
+        // F2e-2: export encoding of H.264, H.265 and AV1 only
+        let prores = Task::new("video.encode.prores", Family::CodecEncode).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&prores, &amd).err().unwrap_or_default().contains("H.264, H.265 and AV1 only"));
     }
 
     #[test]

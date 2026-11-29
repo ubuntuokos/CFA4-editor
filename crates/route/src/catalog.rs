@@ -88,6 +88,15 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecDecode, "gstreamer-vulkan-video", Planned, &[G], None, "crates/gstreamer", "Vulkan Video decode queues through GStreamer (ADR 0002)"),
     entry(F::CodecEncode, "nvenc", Done, &[G], NVIDIA, "crates/platform/src/nvenc", "H.264 and HEVC; proprietary driver only"),
     entry(F::CodecEncode, "vaapi", Planned, &[G], None, "crates/platform/src/vaapi", "H.264 / HEVC on AMD and Intel (docs/gaps.md G5)"),
+    entry(
+        F::CodecEncode,
+        "ffmpeg-amf",
+        Done,
+        &[G],
+        AMD,
+        "crates/ffmpeg/src/encode.rs",
+        "H.264, HEVC, AV1 export through FFmpeg's AMF encoders (Hardware encoding Auto); AMD's proprietary AMF runtime only",
+    ),
     entry(F::CodecEncode, "software", Done, &[C], None, "crates/h264enc, crates/prores, crates/dnx, crates/apv", "built-in encoders"),
     entry(F::CodecEncode, "ffmpeg", Planned, &[G, C], None, "ADR 0005", "FFmpeg 9 supplementary backend"),
     entry(F::CodecEncode, "gstreamer-va", Planned, &[G], None, "crates/gstreamer", "VA encoders through GStreamer (ADR 0002)"),
@@ -200,9 +209,9 @@ mod tests {
         // FFmpeg and GStreamer decode on the CPU: not accelerators, so not in `open`
         assert_eq!(decode.planned_open, vec!["gstreamer-vulkan-video"]);
 
-        // hardware encoding is NVIDIA-only today: AMD and Intel encode on the CPU
+        // hardware encoding is vendor-locked today (NVENC, AMF): Intel encodes on the CPU
         let encode = get(Family::CodecEncode);
-        assert_eq!((encode.open.clone(), encode.locked.clone()), (vec![], vec!["nvenc"]));
+        assert_eq!((encode.open.clone(), encode.locked.clone()), (vec![], vec!["nvenc", "ffmpeg-amf"]));
         assert_eq!(encode.planned_open, vec!["vaapi", "ffmpeg", "gstreamer-va"]);
 
         // local AI runs on the CPU (candle) everywhere

@@ -76,7 +76,7 @@ fn judge(decoders: Vec<&'static str>, gpu: Option<String>, starts: impl FnOnce()
 }
 
 /// The AMD GPU of this machine's device inventory (`/sys/class/drm` render nodes), by name.
-fn amd_gpu() -> Option<String> {
+pub(crate) fn amd_gpu() -> Option<String> {
     let inventory = cfa4_route::probe::probe(std::path::Path::new("/"));
     inventory.gpus().find(|d| d.vendor == cfa4_route::Vendor::Amd).map(|d| d.name.clone())
 }

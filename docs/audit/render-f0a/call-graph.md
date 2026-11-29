@@ -45,6 +45,7 @@ graph LR
   cfa4_export --> cfa4_smart_edit
   cfa4_export --> cfa4_time
   cfa4_ffmpeg --> cfa4_color
+  cfa4_ffmpeg --> cfa4_export
   cfa4_ffmpeg --> cfa4_frame
   cfa4_ffmpeg --> cfa4_media
   cfa4_ffmpeg --> cfa4_route
@@ -249,7 +250,7 @@ graph LR
 | `cfa4-engine/essential_sound.rs` | `cfa4-project` | `ClipId`, `essential` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpImmersive`, `DcpResolution`, `Exporter`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `export`, `export_range`, `frame_span`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
+| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpImmersive`, `DcpResolution`, `Exporter`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `export`, `export_range`, `frame_span`, `hw_encoder_reports`, `hw_encoder_summary`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
 | `cfa4-engine/export_tools.rs` | `cfa4-project` | `ItemId`, `Sequence`, `legacy` |
 | `cfa4-engine/export_tools.rs` | `cfa4-qc` | `QcProfile` |
 | `cfa4-engine/export_tools.rs` | `cfa4-time` | `FrameRate` |
@@ -514,6 +515,10 @@ graph LR
 | `cfa4-export/webm_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-ffmpeg/amf.rs` | `cfa4-route` | `Vendor`, `probe` |
 | `cfa4-ffmpeg/backend.rs` | `cfa4-time` | `Tick` |
+| `cfa4-ffmpeg/encode.rs` | `cfa4-export` | `BitrateMode`, `HwEncoderReport`, `Result`, `VideoEncoder`, `note_hw_encode_declined`, `note_hw_encode_session` |
+| `cfa4-ffmpeg/encode.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-ffmpeg/encoder.rs` | `cfa4-export` | `EncodedPacket`, `Stage`, `note_hw_encode_frame`, `rgba_to_yuv420_8`, `timed` |
+| `cfa4-ffmpeg/lib.rs` | `cfa4-export` | `register_encoder`, `register_hw_encoder_report` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-media` | `BackendEntry`, `BackendReport`, `Fallback`, `MediaError`, `RestrictedItem`, `Result`, `SharedSource`, `backend_enabled`, `backend_reports`, `register_backend`, `register_fallback`, `set_backend_enabled` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-time` | `Tick` |
 | `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Preferences`, `Vendor` |
@@ -811,16 +816,22 @@ graph LR
 | `cfa4-export` | `lib.rs` | `frame_renderer_registered` |
 | `cfa4-export` | `lib.rs` | `gpu_render_stats` |
 | `cfa4-export` | `lib.rs` | `hw_encode_stats` |
+| `cfa4-export` | `lib.rs` | `hw_encoder_reports` |
+| `cfa4-export` | `lib.rs` | `hw_encoder_summary` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_declined` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_frame` |
 | `cfa4-export` | `lib.rs` | `note_hw_encode_session` |
 | `cfa4-export` | `lib.rs` | `register_audio_encoder` |
 | `cfa4-export` | `lib.rs` | `register_encoder` |
 | `cfa4-export` | `lib.rs` | `register_frame_renderer` |
+| `cfa4-export` | `lib.rs` | `register_hw_encoder_report` |
 | `cfa4-export` | `lib.rs` | `reset_export_lock_wait` |
 | `cfa4-export` | `pcm.rs` | `encode` |
 | `cfa4-export` | `still.rs` | `encode` |
 | `cfa4-export` | `timeline_audio.rs` | `encode_sequence_audio` |
+| `cfa4-ffmpeg` | `encode.rs` | `encoder_for` |
+| `cfa4-ffmpeg` | `encode.rs` | `encoder_starts` |
+| `cfa4-ffmpeg` | `encode.rs` | `force_encoder` |
 | `cfa4-media` | `generators.rs` | `render` |
 | `cfa4-media` | `still/heif.rs` | `encode_png` |
 | `cfa4-project` | `gtemplate.rs` | `base64_encode` |
@@ -851,7 +862,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 669 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 675 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (32)
 
@@ -902,7 +913,7 @@ A többi 669 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (30)
+### Job, sor, folyamat, megszakítás (31)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -922,6 +933,7 @@ A többi 669 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `job.rs` | enum | `Step` |
 | `cfa4-export` | `lib.rs` | struct | `Progress` |
 | `cfa4-ffmpeg` | `amf.rs` | struct | `AmfStatus` |
+| `cfa4-ffmpeg` | `encode.rs` | struct | `EncodeStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `RestrictedStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `Status` |
 | `cfa4-golden` | `validation.rs` | enum | `Status` |

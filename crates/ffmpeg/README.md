@@ -26,6 +26,18 @@ Decision and rules: [ADR 0005](../../docs/adr/ADR-0005-media-backends.md).
   or fails later gives way to the software decoder for that source, and `perf.stats` counts it
   (hardware declined / fallbacks). `amf::status()` says why AMF is not used; Settings ▸ Media
   Backends shows it. `amf_route_backend()` is the `ffmpeg-amf` route of the compute router.
+- `encode` / `encoder`: AMD AMF hardware encoding in Export (part F2e-2). With File ▸ Export ▸
+  Media ▸ "Use hardware encoding when available" on (Off by default), an H.264, H.265 or AV1 export
+  on an AMD GPU with the AMF runtime is written by `h264_amf`, `hevc_amf` or `av1_amf` through a
+  generic FFmpeg export encoder (rsmedia's safe API, B-frames off, BT.709 limited 4:2:0 from CFA4's
+  own conversion). Annex B / OBU packets become MP4 samples and the `avcC` / `hvcC` / `av1C`
+  records are built from the parameter sets here, in plain functions CFA4's parsers check. What
+  AMF cannot do as asked (HDR, interlaced, two-pass, CRF, CBR, a fixed H.264 level, Baseline,
+  non-square pixels) and an AMF encoder that does not start go to the software encoder, counted
+  as declined. No FFmpeg option dictionary is passed to the encoder: the vendored rsmpeg frees a
+  dictionary FFmpeg has already freed when the encoder then fails to open (seen with a missing AMF
+  runtime), so only context fields are set. The Export window's Hardware encoding line names the
+  hardware encoder an export would use (`cfa4_export::hw_encoder_reports`).
 
 ## Rules this crate keeps (measured in the rsmedia build trial, 2026-10-26)
 
@@ -76,5 +88,6 @@ reference machine: the trial container has no GPU.
 
 AMF decoding on a real AMD GPU: no CI or reference machine has one. The cloud tests check the
 fallback (a failed AMF attempt gives the software decoder's pictures byte for byte,
-`tests/amf.rs`); the AMD test is listed in
+`tests/amf.rs`; for encoding, a failed AMF attempt gives the software export byte for byte,
+`tests/amf_encode.rs`); the AMD tests are listed in
 [`docs/development/deferred-physical-tests.md`](../../docs/development/deferred-physical-tests.md).

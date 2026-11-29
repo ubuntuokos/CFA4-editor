@@ -2650,6 +2650,9 @@ def test_real_engine_export_through_the_dialog_and_reimport(app, tmp_path: Path)
         assert dlg.params()["hardwareEncoding"] == "auto"
         dlg.hardware.setChecked(False)
         assert dlg.params()["hardwareEncoding"] == "off"
+        # the line under it names the hardware encoder Auto would use, or why none (F2e-2, D1)
+        assert wait_until(app, lambda: dlg.hardware_status.text() != "", 30_000)
+        assert "hardware encoder" in dlg.hardware_status.text().lower() or "Hardware encoding uses" in dlg.hardware_status.text()
 
         dlg.range.setCurrentIndex(dlg.range.findData("custom"))
         dlg.start.setValue(0.0)

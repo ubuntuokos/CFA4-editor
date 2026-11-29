@@ -142,6 +142,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-frame"
   },
   {
@@ -415,6 +419,14 @@
   {
    "from": "cfa4-export",
    "to": "cfa4-testkit"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-ffmpeg",
@@ -773,6 +785,16 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "hw_encoder_reports",
+   "module": "lib.rs"
+  },
+  {
+   "crate": "cfa4-export",
+   "fn": "hw_encoder_summary",
+   "module": "lib.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "note_hw_encode_declined",
    "module": "lib.rs"
   },
@@ -803,6 +825,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "register_hw_encoder_report",
+   "module": "lib.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "reset_export_lock_wait",
    "module": "lib.rs"
   },
@@ -820,6 +847,21 @@
    "crate": "cfa4-export",
    "fn": "encode_sequence_audio",
    "module": "timeline_audio.rs"
+  },
+  {
+   "crate": "cfa4-ffmpeg",
+   "fn": "encoder_for",
+   "module": "encode.rs"
+  },
+  {
+   "crate": "cfa4-ffmpeg",
+   "fn": "encoder_starts",
+   "module": "encode.rs"
+  },
+  {
+   "crate": "cfa4-ffmpeg",
+   "fn": "force_encoder",
+   "module": "encode.rs"
   },
   {
    "crate": "cfa4-media",
@@ -1830,6 +1872,13 @@
    "kind": "struct",
    "module": "amf.rs",
    "name": "AmfStatus"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "encode.rs",
+   "name": "EncodeStatus"
   },
   {
    "class": "job",
@@ -3985,6 +4034,20 @@
    "crate": "cfa4-export",
    "kind": "struct",
    "module": "lib.rs",
+   "name": "HwEncoderReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "type",
+   "module": "lib.rs",
+   "name": "HwEncoderReportFn"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
    "name": "MpegVideoInfo"
   },
   {
@@ -4266,6 +4329,34 @@
    "kind": "struct",
    "module": "timeline_render.rs",
    "name": "TimelineReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "enum",
+   "module": "encode.rs",
+   "name": "Bitstream"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "encode.rs",
+   "name": "Config"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "encode.rs",
+   "name": "Obu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "encode.rs",
+   "name": "ParameterSets"
   },
   {
    "class": "other",
@@ -8927,6 +9018,16 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "hw_encoder_reports",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "hw_encoder_summary",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "imf_content_kind",
    "to": "cfa4-export"
   },
@@ -11919,6 +12020,76 @@
    "from": "cfa4-ffmpeg/backend.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "BitrateMode",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "HwEncoderReport",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "Result",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "VideoEncoder",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "note_hw_encode_declined",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "note_hw_encode_session",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encode.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-ffmpeg/encoder.rs",
+   "item": "EncodedPacket",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encoder.rs",
+   "item": "Stage",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encoder.rs",
+   "item": "note_hw_encode_frame",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encoder.rs",
+   "item": "rgba_to_yuv420_8",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/encoder.rs",
+   "item": "timed",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/lib.rs",
+   "item": "register_encoder",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/lib.rs",
+   "item": "register_hw_encoder_report",
+   "to": "cfa4-export"
   },
   {
    "from": "cfa4-ffmpeg/lib.rs",

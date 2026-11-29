@@ -1492,6 +1492,54 @@ pub fn timed<T>(stage: Stage, f: impl FnOnce() -> T) -> T {
     r
 }
 
+/// One hardware encoder as the Export window's Hardware encoding line names it (NVENC, AMF…):
+/// the formats it encodes here and, when it would not run, why.
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
+pub struct HwEncoderReport {
+    pub name: String,
+    /// Labels of the formats it encodes on this machine ("H.264", "H.265"…).
+    pub formats: Vec<String>,
+    /// Why it would not run; `None` when an export with Hardware encoding Auto would use it.
+    pub problem: Option<String>,
+}
+
+/// Says what one hardware encoder can do on this machine (`fn` so a probe runs only when asked).
+pub type HwEncoderReportFn = fn() -> HwEncoderReport;
+
+fn hw_encoder_reporters() -> &'static RwLock<Vec<HwEncoderReportFn>> {
+    static R: OnceLock<RwLock<Vec<HwEncoderReportFn>>> = OnceLock::new();
+    R.get_or_init(|| RwLock::new(Vec::new()))
+}
+
+/// Register a hardware encoder's report for the Export window (in the order its factory is tried:
+/// the last registered first, as [`register_encoder`] does). Registering the same one twice is harmless.
+pub fn register_hw_encoder_report(f: HwEncoderReportFn) {
+    let mut g = hw_encoder_reporters().write().unwrap_or_else(|e| e.into_inner());
+    if !g.iter().any(|x| std::ptr::fn_addr_eq(*x, f)) {
+        g.insert(0, f);
+    }
+}
+
+/// The registered hardware encoders' reports, in the order their factories are tried.
+pub fn hw_encoder_reports() -> Vec<HwEncoderReport> {
+    let reporters: Vec<HwEncoderReportFn> = hw_encoder_reporters().read().unwrap_or_else(|e| e.into_inner()).clone();
+    reporters.into_iter().map(|f| f()).collect()
+}
+
+/// The Export window's Hardware encoding line: which hardware encoder an export with Hardware
+/// encoding Auto would use, or that none would and why.
+pub fn hw_encoder_summary(reports: &[HwEncoderReport]) -> String {
+    let ready: Vec<String> = reports.iter().filter(|r| r.problem.is_none()).map(|r| format!("{} ({})", r.name, r.formats.join(", "))).collect();
+    if !ready.is_empty() {
+        return format!("Hardware encoding uses {}; anything it cannot do goes to the software encoder.", ready.join(", then "));
+    }
+    if reports.is_empty() {
+        return "No hardware encoder in this build: the software encoders run.".into();
+    }
+    let why: Vec<String> = reports.iter().map(|r| format!("{}: {}", r.name, r.problem.as_deref().unwrap_or_default())).collect();
+    format!("No hardware encoder available ({}): the software encoders run.", why.join("; "))
+}
+
 /// Register a video encoder factory (tried before the built-in ones and those registered earlier).
 /// Registering the same factory twice is harmless.
 pub fn register_encoder(f: EncoderFactory) {

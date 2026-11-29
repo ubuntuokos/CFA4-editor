@@ -608,6 +608,10 @@ class ExportDialog(QDialog):
         self.quality.setRange(1, 100)
         self.hardware = QCheckBox(tr("Use hardware encoding when available"), self)
         self.hardware.setObjectName("export.video.hardwareEncoding")
+        # which hardware encoder Auto would use (NVENC, AMF or none, and why): `export.hardwareEncoders`
+        self.hardware_status = QLabel(self)
+        self.hardware_status.setObjectName("export.video.hardwareStatus")
+        self.hardware_status.setWordWrap(True)
         self.captions = CaptionsSection(self)
         self.effects = EffectsSection(self)
         self.metadata = MetadataSection(self)
@@ -684,6 +688,7 @@ class ExportDialog(QDialog):
         fv.addRow(tr("Quality"), self.quality)
         self.video_form = fv
         fv.addRow(self.hardware)
+        fv.addRow(self.hardware_status)
         audio = Section("audio", tr("Audio"), self)
         audio.setObjectName("export.audio")
         fa = QFormLayout(audio.body)
@@ -1023,7 +1028,18 @@ class ExportDialog(QDialog):
     def _load(self) -> None:
         self._loading = True
         self.engine.execute("export.formats", {}, on_reply=self._on_formats, on_error=self._error)
+        self.engine.execute("export.hardwareEncoders", {}, on_reply=self._on_hardware_encoders, on_error=self._error)
         self.engine.execute("export.presets.list", {}, on_reply=self._on_presets, on_error=self._error)
+
+    def _on_hardware_encoders(self, result: Any, _b: bytes | None) -> None:
+        summary = result.get("summary") if isinstance(result, dict) else None
+        self.hardware_status.setText(str(summary) if summary else "")
+        lines = []
+        for e in result.get("encoders", []) if isinstance(result, dict) else []:
+            if isinstance(e, dict) and e.get("name"):
+                why = e.get("problem")
+                lines.append(f"{e['name']}: {why}" if why else f"{e['name']}: {', '.join(map(str, e.get('formats') or []))}")
+        self.hardware.setToolTip("\n".join(lines))
 
     def _on_formats(self, result: Any, _b: bytes | None) -> None:
         self.formats = {}

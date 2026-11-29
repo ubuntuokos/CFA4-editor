@@ -17,7 +17,7 @@
 //! - **Quick Export** (`export.quick`): the active sequence with a preset (the last one used,
 //!   initially Match Source – Adaptive High Bitrate) to a default path next to the project.
 //!
-//! Commands: `export.presets.{list,get,save,delete,favorite,import,export}`, `export.formats`,
+//! Commands: `export.presets.{list,get,save,delete,favorite,import,export}`, `export.formats`, `export.hardwareEncoders`,
 //! `export.resolve`, `export.queue.{add,list,start,stop,cancel,retry,remove,move,clear}`,
 //! `export.quick`; `file.exportMedia` uses the same settings builder.
 
@@ -1619,6 +1619,14 @@ fn formats(_: &mut Session, _: &Value) -> Result<Value> {
     ))
 }
 
+/// The hardware encoders an export with Hardware encoding Auto would try, in order, and the line
+/// the Export window shows under the checkbox (F2e-2, D1).
+fn hardware_encoders(_: &mut Session, _: &Value) -> Result<Value> {
+    let reports = cfa4_export::hw_encoder_reports();
+    let summary = cfa4_export::hw_encoder_summary(&reports);
+    Ok(json!({"encoders": reports, "summary": summary}))
+}
+
 /// What an IAB source holds, for the DCP export's immersive audio (#343).
 fn iab_info(_: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.iabInfo";
@@ -1664,6 +1672,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.presets.import", "Import Export Presets", r#"{"path":str}"#, always, presets_import, true),
         spec("export.presets.export", "Export Export Presets", r#"{"path":str,"names":[str]?}"#, always, presets_export, false),
         spec("export.formats", "List Export Formats", "{}", always, formats, false),
+        spec("export.hardwareEncoders", "List Hardware Encoders", "{} → {encoders: [{name, formats, problem}], summary}", always, hardware_encoders, false),
         spec("export.iabInfo", "Inspect IAB Source", r#"{"path":str}"#, always, iab_info, false),
         spec("export.resolve", "Resolve Export Settings", "{…settings params, \"path\":str?}", has_seq, resolve, false),
         spec(

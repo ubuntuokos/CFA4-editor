@@ -201,6 +201,23 @@ fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -
     })
 }
 
+/// What the Export window's Hardware encoding line says about NVENC
+/// (`cfa4_export::register_hw_encoder_report`). The driver is asked once per process.
+pub fn report() -> cfa4_export::HwEncoderReport {
+    static DRIVER: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let driver = *DRIVER.get_or_init(super::available);
+    let mut formats = vec![Format::H264.label().to_string()];
+    if driver && super::hevc_available() {
+        formats.push(Format::Hevc.label().to_string());
+    }
+    #[cfg(target_os = "linux")]
+    let routed = crate::routes::nvenc_allowed();
+    #[cfg(not(target_os = "linux"))]
+    let routed: std::result::Result<(), String> = Ok(());
+    let problem = if driver { routed.err() } else { Some("no NVIDIA GPU with an NVENC driver was found".into()) };
+    cfa4_export::HwEncoderReport { name: "NVENC".into(), formats: if driver { formats } else { Vec::new() }, problem }
+}
+
 /// The Export encoder factory (see the module documentation).
 pub fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
     if format == Format::Hevc {
