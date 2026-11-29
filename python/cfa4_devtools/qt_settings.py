@@ -657,7 +657,7 @@ class SettingsDialog(QDialog):
         table = QTableWidget(len(c.rows), 5)
         table.setObjectName("settings.codecs.table")
         table.setHorizontalHeaderLabels(["Codec", "Decode", "Hardware decode", "Encode", "Notes"])
-        words = {"software": "Software", "hardware": "Hardware only", "none": "—"}
+        words = {"software": "Software", "hardware": "Hardware only", "ffmpeg": "FFmpeg backend", "none": "—"}
         for row, r in enumerate(c.rows):
             cells = [r.codec, words.get(r.decode, r.decode), r.hardware_decode or "—", words.get(r.encode, r.encode),
                      r.decode_note]

@@ -335,6 +335,7 @@ CODECS = {
         {"codec": "H.264 / AVC", "kind": "video", "decode": "software", "decodeNote": "8-bit",
          "hardwareDecode": "VA-API", "encode": "software", "exportFormat": "H.264"},
         {"codec": "WMA", "kind": "audio", "decode": "none", "hardwareDecode": 3, "encode": "none"},
+        {"codec": "Rhetorex ADPCM", "kind": "audio", "decode": "ffmpeg", "decodeNote": "in WAV files", "encode": "none"},
         {"kind": "video"}, "junk",
     ],
 }
@@ -356,7 +357,8 @@ class DecodingPage(unittest.TestCase):
         from cfa4_devtools.settings_backend import Codecs
 
         c = Codecs.parse(CODECS)
-        self.assertEqual([r.codec for r in c.rows], ["H.264 / AVC", "WMA"])
+        self.assertEqual([r.codec for r in c.rows], ["H.264 / AVC", "WMA", "Rhetorex ADPCM"])
+        self.assertEqual(c.rows[2].decode, "ffmpeg")
         self.assertEqual(c.rows[0].hardware_decode, "VA-API")
         self.assertIsNone(c.rows[1].hardware_decode)
         self.assertEqual(c.hardware_decoder.name, "VA-API")
@@ -393,8 +395,10 @@ class QtDecodingPage(unittest.TestCase):
         dialog._codecs_loaded(Codecs.parse(CODECS))
         self.app.processEvents()
         table = child(dialog, QTableWidget, "settings.codecs.table")
-        self.assertEqual(table.rowCount(), 2)
+        self.assertEqual(table.rowCount(), 3)
         self.assertEqual(cell(table, 0, 2), "VA-API")
+        # a format only the FFmpeg backend opens says so
+        self.assertEqual(cell(table, 2, 1), "FFmpeg backend")
         gst = child(dialog, QLabel, "settings.codecs.gstreamer")
         self.assertIn("not available", gst.text())
         dialog._codecs_failed("boom")

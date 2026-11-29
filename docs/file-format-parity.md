@@ -41,6 +41,7 @@ only). "Tested" names the evidence.
 | HLS (RFC 8216) / MPEG-DASH | no (Adobe Media Encoder only) | no (#235) | HLS: H.264 and AAC in separate CMAF fMP4 segments (one track per file), a media playlist each, sound as an `EXT-X-MEDIA` audio group in the multivariant playlist (#100, CHAPTERS-DASH D1). DASH: with `dashManifest` (export panel, CLI `export --dash`) a static `isoff-live` MPD (`<stem>.mpd`, `SegmentTemplate` + `SegmentTimeline`) over the same segments (#234, CHAPTERS-DASH D2–D4). ABR ladder #230, TS segments #231, I-frame playlist #232, WebVTT / alternate audio #233 | ffprobe / ffmpeg (`hls` and `dash` demuxers) | 40% |
 | MPEG TS / PS (AVCHD `.mts`, `.m2ts`, `.ts`, `.mpg`, `.vob`, `.mod`) | read; write MPEG-2 / Blu-ray / DVD | yes | **no** | fixtures | 65% |
 | DVD-Audio object (`.aob`, LPCM) | no | yes: 16- and 24-bit LPCM in one or two channel groups (assignments 0-20, mixed sample sizes), 44.1-192 kHz; 20-bit groups and groups at different sample rates refused (the FFmpeg release CFA4 tests against decodes neither); MLP and AUDIO_TS navigation not read | no | sample-exact against FFmpeg's `pcm_dvda` on our own `.aob` files | 60% |
+| Infinity MVR (CCTV, `.mvr`) and rare ADPCM WAV files (Rhetorex 0x0100, IMA Citrix 0x0400) | no | through the FFmpeg backend only (codec backlog: FFmpeg only); with the backend off, the refusal names the format and Settings ▸ Media & Playback ▸ Media Backends. Rhetorex decodes like the ffmpeg CLI; FFmpeg's own decoder refuses Citrix in WAV | no | `crates/ffmpeg/tests/rare_formats.rs` (synthetic ADPCM WAV files) | 30% |
 | Matroska / WebM | read (limited) | yes (H.264, HEVC, VP9, AV1, ProRes, MJPEG, AVS1 `V_CAVS`, RealVideo `V_REAL/RV10`-`RV40`, JPEG 2000 `V_JPEG2000` and ffmpeg's VfW `mjp2` + AAC, Opus, FLAC, MP3, Vorbis, PCM, ALAC `A_ALAC`, RealAudio `A_REAL/*`, uncompressed video `V_UNCOMPRESSED` in YUY2 / UYVY / I420 / NV12 / Y800); WebM black report (#432), MKV multi-audio (#601) | WebM: VP9 (own encoder) + Opus, CodecDelay / DiscardPadding (#149) | fixtures; audio sample-aligned with the encoded signal (#790) | 75% |
 | **AVI** | read + write | **no** (extension listed, no demuxer, #598) | no | — | 0% |
 | WMV / ASF | read; write on Windows | no | no | — | 0% |
@@ -98,6 +99,7 @@ validation in Avid and Pro Tools, DVD / Blu-ray / DCP / broadcast MXF delivery.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-11-29 | minor | Infinity MVR and the Rhetorex / IMA Citrix ADPCM WAV files: through the FFmpeg backend only, refusals that name the format and the backend (FFmpeg upgrade plan, part F2i) |
 | 2026-11-29 | minor | DSD audio: DSF and DSDIFF import, DSD (DSF) export at DSD64 and DSD128 (`cfa4-dsd`, FFmpeg upgrade plan, part F2h-2) |
 | 2026-11-23 | minor | Matroska: uncompressed video (`V_UNCOMPRESSED`, `UncompressedFourCC` YUY2, UYVY, I420, NV12, Y800) decodes with the existing raw-video decoder; codec backlog CB-M.4 |
 | 2026-11-21 | minor | Matroska: `V_CAVS`, `V_REAL/RV10`-`RV40`, `V_JPEG2000` (and VfW `mjp2`), `A_ALAC` and `A_REAL/*` open through the decoders that existed outside Matroska |

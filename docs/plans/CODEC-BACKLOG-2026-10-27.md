@@ -163,6 +163,20 @@ leképezése a #721 terve; `V_QUICKTIME` és az AAC Main / LTP / SSR, DTS Expres
 ellenőrizni kell, és csak ha hiányzik, kerül tételbe. Az arXiv 2602.00483 (AVS-EEM) nem szabvány és
 nem codec ID, tétel nem lesz belőle.
 
+## Csak FFmpeg-háttér (döntés: 2026-11-29)
+
+Az FFmpeg-frissítési terv F2i része ([`CFA4-FFMPEG-9.1-001.md`](CFA4-FFMPEG-9.1-001.md)) négy ritka
+formátumot hozott. A tulajdonos döntése (C1): saját dekóder nem készül, a CFA4 az FFmpeg-háttéren át nyitja
+meg őket. Kikapcsolt háttérnél a beépített megnyitók megnevezik a formátumot és a beállítást
+(`crates/media/src/backend_only.rs`). A kodek-katalógusban „through the FFmpeg backend” sorként szerepelnek.
+
+| Formátum | Hordozó | Állapot |
+|---|---|---|
+| Rhetorex ADPCM | WAV, 0x0100 formátumkód | az FFmpeg-háttéren át mintára azonos az `ffmpeg` dekódolásával (`crates/ffmpeg/tests/rare_formats.rs`) |
+| ADPCM IMA Citrix | WAV, 0x0400 formátumkód | az FFmpeg dekódere a WAV-fájlt elutasítja („requires channel layout to be set”, a parancssori `ffmpeg` is), így ma semmi nem dekódolja; a háttér hibával, összeomlás nélkül áll le |
+| Infinity IMM6 | MVR | csak az elutasítás ellenőrzött: nincs nyilvános leírás, mintát nem gyártunk |
+| Infinity MVR (CCTV-konténer) | `.mvr` | mint fent; a `.mvr` az FFmpeg-háttér bekapcsolásával importálható |
+
 ## Nem kodek, nincs külön feladat
 
 - **ARIB STD-B32** (japán videó / audio / multiplex szabvány): a benne használt kodekek (MPEG-2,
@@ -173,6 +187,7 @@ nem codec ID, tétel nem lesz belőle.
 
 | Dátum | Változás | Összefoglaló |
 |---|---|---|
+| 2026-11-29 | minor | Új szakasz: csak FFmpeg-háttér (Rhetorex ADPCM, ADPCM IMA Citrix, Infinity IMM6, MVR), az F2i C1 döntése szerint |
 | 2026-11-21 | minor | Matroska-lefedettségi kiegészítés: CB-M.1 (hiányzó MKV-leképezések kész dekóderekre), új dekóderek nyílt specifikációból és FFmpeg-portból, 📄 tételek döntésre. Az ütemterv hetei nem változtak |
 | 2026-11-14 | minor | Tulajdonosi döntés: az OptimFROG, a Sony SR Codec és a Bink 2 kimarad (nincs nyilvános leírás és nyílt dekóder sem). A forráskeresésre váró tételek az ütemtervben (🔎) |
 | 2026-11-13 | minor | A szabályszöveg az AGENTS.md §2-höz igazítva: alapból nyilvános leírás, engedélyezett és nyilvántartott port megengedett. A döntési kapuk nem változtak |
