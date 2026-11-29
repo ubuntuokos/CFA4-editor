@@ -291,6 +291,12 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
+    if let Some(v) = crate::commands::checked_u32_p(p, "hlsSegmentSeconds", cmd)? {
+        if v == 0 || v > cfa4_export::HLS_MAX_SEGMENT_SECONDS {
+            return Err(bad(cmd, format!("hlsSegmentSeconds: 1 to {}", cfa4_export::HLS_MAX_SEGMENT_SECONDS)));
+        }
+        settings.hls_segment_seconds = Some(v);
+    }
     if let Some(v) = str_p(p, "proresProfile") {
         settings.prores_profile = v.to_string();
     }

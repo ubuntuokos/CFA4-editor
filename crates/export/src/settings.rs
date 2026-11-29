@@ -618,6 +618,12 @@ impl ExportSettings {
         self.format.is_image_sequence()
     }
 
+    /// HLS target segment length in seconds ([`ExportSettings::hls_segment_seconds`], clamped to
+    /// 1..=[`crate::HLS_MAX_SEGMENT_SECONDS`]).
+    pub fn segment_seconds(&self) -> u32 {
+        self.hls_segment_seconds.unwrap_or(crate::HLS_SEGMENT_SECONDS).clamp(1, crate::HLS_MAX_SEGMENT_SECONDS)
+    }
+
     /// Output size, rate, audio format and bitrate for a sequence of `seq_w`×`seq_h` at `seq_rate`.
     pub fn resolve(&self, seq_w: u32, seq_h: u32, seq_rate: FrameRate, seq_sr: u32) -> Resolved {
         if self.format == Format::Dcp && !crate::dcp_out::is_normalized(self) {
@@ -645,7 +651,7 @@ impl ExportSettings {
             BitrateMode::Cbr => target,
             _ => self.max_bitrate_kbps.filter(|m| *m >= target).unwrap_or_else(|| (u64::from(target) * 3 / 2).min(u64::from(u32::MAX)) as u32),
         };
-        let keyint = self.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| {
+        let mut keyint = self.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| {
             // a DVD-Video GOP is 0.6 s at most: 15 pictures at 25 fps, 18 at 29.97
             if self.format == Format::Mpeg2 && crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Dvd {
                 (fps * 0.6).round().max(1.0) as u32
@@ -653,6 +659,9 @@ impl ExportSettings {
                 (fps * 2.0).round().max(1.0) as u32
             }
         });
+        if self.format == Format::Hls {
+            keyint = hls_keyint(keyint, self.segment_seconds(), rate);
+        }
         // the Opus encoder codes 48 kHz mono or stereo only
         let opus = self.audio_codec() == AudioCodec::Opus;
         let channels = match self.audio.channels {
@@ -1046,4 +1055,14 @@ pub fn format_bytes(b: u64) -> String {
     } else {
         format!("{:.0} KB", (b / 1e3).max(1.0))
     }
+}
+
+/// The key frame distance of an HLS export: segments are cut at the first key frame once a segment
+/// holds `segment_seconds`, so the distance must divide the frames of a segment (rounded up, so a
+/// segment never falls short of the target). Otherwise it becomes a whole segment.
+pub(crate) fn hls_keyint(keyint: u32, segment_seconds: u32, rate: FrameRate) -> u32 {
+    let (num, den) = (i128::from(rate.num.max(1)), i128::from(rate.den.max(1)));
+    let frames = (i128::from(segment_seconds.max(1)) * num + den - 1) / den;
+    let frames = u32::try_from(frames.max(1)).unwrap_or(u32::MAX);
+    if keyint == 0 || keyint > frames || frames % keyint != 0 { frames } else { keyint }
 }

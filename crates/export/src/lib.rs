@@ -66,7 +66,7 @@ pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
     rgba_to_xyz12,
 };
-pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
+pub use hls_out::{HlsFiles, MAX_SEGMENT_SECONDS as HLS_MAX_SEGMENT_SECONDS, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -669,6 +669,10 @@ pub struct ExportSettings {
     /// HLS only: also write a DASH manifest (`<stem>.mpd`, see [`dash_files`]) over the same CMAF
     /// segments, so the export plays in DASH players too. Off by default.
     pub dash_manifest: bool,
+    /// HLS only: target segment length in seconds, 1 to [`HLS_MAX_SEGMENT_SECONDS`] (None =
+    /// [`HLS_SEGMENT_SECONDS`]). The key frame distance is capped to it so that every segment
+    /// starts at a key frame and lasts the target, the last one excepted ([`Self::resolve`]).
+    pub hls_segment_seconds: Option<u32>,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -964,6 +968,7 @@ impl Default for ExportSettings {
             metadata: ExportMetadata::default(),
             chapters: true,
             dash_manifest: false,
+            hls_segment_seconds: None,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1003,6 +1008,9 @@ impl ExportSettings {
                 || (i128::from(cfa4_time::TICKS_PER_SECOND) * i128::from(rate.den) / i128::from(rate.num.max(1))) > i128::from(Tick::MAX.0))
         {
             return Err(ExportError::Unsupported("output frame rate must be positive and at most 1000 fps".into()));
+        }
+        if self.hls_segment_seconds.is_some_and(|s| s == 0 || s > HLS_MAX_SEGMENT_SECONDS) {
+            return Err(ExportError::Unsupported(format!("HLS segment length must be 1 to {HLS_MAX_SEGMENT_SECONDS} seconds")));
         }
         if self.audio.sample_rate.is_some_and(|rate| rate == 0 || rate > 384_000) {
             return Err(ExportError::Unsupported("output sample rate must be between 1 and 384000 Hz".into()));

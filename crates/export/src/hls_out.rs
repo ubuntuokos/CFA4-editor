@@ -4,7 +4,8 @@
 //! for the sound ([`hls_files`]): one track per file, as CMAF and DASH expect, so the segments
 //! serve a DASH manifest too. The multivariant playlist declares the sound as an `EXT-X-MEDIA`
 //! audio group that the variant refers to. A segment starts at a video key frame once the
-//! previous one holds [`SEGMENT_SECONDS`], so every segment decodes on its own
+//! previous one holds the target length ([`ExportSettings::segment_seconds`], [`SEGMENT_SECONDS`]
+//! unless set), so every segment decodes on its own
 //! (`EXT-X-INDEPENDENT-SEGMENTS`). Sound segment `n` holds the AAC access units starting before
 //! the end of picture segment `n`; a segment is cut only once the sound has caught up with it.
 //! With [`ExportSettings::dash_manifest`] a DASH manifest (`<stem>.mpd`) over the same segments
@@ -19,8 +20,11 @@ use cfa4_time::FrameRate;
 use crate::dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 
-/// Target segment length (Apple's HLS authoring guidance).
-pub const SEGMENT_SECONDS: u64 = 6;
+/// Default target segment length (Apple's HLS authoring guidance).
+pub const SEGMENT_SECONDS: u32 = 6;
+
+/// Longest target segment length [`ExportSettings::hls_segment_seconds`] may ask for.
+pub const MAX_SEGMENT_SECONDS: u32 = 30;
 
 /// The files of an HLS export to `path` with a `height`-line rendition.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -154,6 +158,8 @@ pub(crate) struct HlsMux {
     width: u32,
     height: u32,
     rate: FrameRate,
+    /// Target segment length in the video timescale.
+    target: u64,
 }
 
 impl HlsMux {
@@ -204,11 +210,12 @@ impl HlsMux {
             width: s.width,
             height: s.height,
             rate: s.rate,
+            target: u64::from(s.settings.segment_seconds()).saturating_mul(u64::from(s.video_timescale.max(1))),
         })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
-        let target = SEGMENT_SECONDS.saturating_mul(self.v_ts);
+        let target = self.target;
         for p in packets {
             if p.key && self.v_end > self.last_cut && self.v_end - self.last_cut >= target {
                 self.cuts.push_back(self.v_end);

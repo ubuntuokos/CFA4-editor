@@ -2213,3 +2213,66 @@ fn mxf_op1a_mixes_eight_channels_when_asked() {
     settings.format = Format::H264;
     assert_eq!(audio_out::AudioOut::new(p, seq, &settings, range).unwrap().channels, 6, "other formats keep the 5.1 cap");
 }
+
+#[test]
+fn hls_key_frames_divide_the_segment() {
+    use crate::settings::hls_keyint;
+    let ntsc = FrameRate::new(30000, 1001);
+    let film = FrameRate::new(24000, 1001);
+    // the default 2 s distance divides a 6 s segment
+    assert_eq!(hls_keyint(60, 6, FrameRate::new(30, 1)), 60);
+    assert_eq!(hls_keyint(60, 6, ntsc), 60, "180 frames (rounded up) per segment");
+    // a distance that does not divide the segment, or is longer, becomes the segment
+    assert_eq!(hls_keyint(60, 5, FrameRate::new(30, 1)), 150);
+    assert_eq!(hls_keyint(48, 1, FrameRate::FPS_24), 24);
+    assert_eq!(hls_keyint(48, 6, film), 48, "143.86 frames round up to 144, which 48 divides");
+    assert_eq!(hls_keyint(50, 6, film), 144, "so a segment never falls short of 6 s");
+    // odd input does not panic
+    assert_eq!(hls_keyint(0, 0, FrameRate::new(0, 0)), 1);
+    assert!(hls_keyint(1, u32::MAX, FrameRate::new(i64::MAX, 1)) > 0);
+
+    let s = |secs| ExportSettings { format: Format::Hls, hls_segment_seconds: secs, ..Default::default() };
+    assert_eq!(s(None).resolve(64, 36, FrameRate::FPS_24, 48_000).keyint, 48, "6 s segments keep the 2 s distance");
+    assert_eq!(s(Some(4)).resolve(64, 36, FrameRate::FPS_24, 48_000).keyint, 48);
+    assert_eq!(s(Some(3)).resolve(64, 36, FrameRate::FPS_24, 48_000).keyint, 72);
+    // other formats keep the asked distance
+    let mp4 = ExportSettings { hls_segment_seconds: Some(1), ..Default::default() };
+    assert_eq!(mp4.resolve(64, 36, FrameRate::FPS_24, 48_000).keyint, 48);
+}
+
+#[test]
+fn hls_segment_length_is_checked() {
+    let s = |secs| ExportSettings { format: Format::Hls, path: "x.m3u8".into(), hls_segment_seconds: Some(secs), ..Default::default() };
+    assert!(s(0).validate().is_err());
+    assert!(s(31).validate().is_err());
+    assert!(s(u32::MAX).validate().is_err());
+    assert!(s(1).validate().is_ok() && s(30).validate().is_ok());
+    assert_eq!(s(1).segment_seconds(), 1);
+    assert_eq!(ExportSettings::default().segment_seconds(), HLS_SEGMENT_SECONDS);
+}
+
+#[test]
+fn hls_segments_follow_the_asked_length() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 7);
+    let dir = Scratch::new("hls-segment-seconds");
+    let path = dir.path("Demo.m3u8");
+    let s =
+        ExportSettings { format: Format::Hls, path: path.clone(), bitrate_kbps: 300, hls_segment_seconds: Some(2), dash_manifest: true, ..Default::default() };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    let video = std::fs::read_to_string(&files.media).unwrap();
+    assert!(video.contains("#EXT-X-TARGETDURATION:2\n"), "{video}");
+    let got = extinf(&video);
+    assert_eq!(got.len(), 4, "{video}");
+    for (d, want) in got.iter().zip([2.0, 2.0, 2.0, 1.0]) {
+        assert!((d - want).abs() < 1e-4, "{d} vs {want}\n{video}");
+    }
+    // the sound is cut at the same times; the DASH timeline agrees
+    let audio = extinf(&std::fs::read_to_string(&files.audio_media).unwrap());
+    assert_eq!(audio.len(), 4);
+    for (a, v) in audio.iter().zip(&got) {
+        assert!((a - v).abs() < 0.03, "{a} vs {v}");
+    }
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert_eq!(mpd_timelines(&mpd)[0].len(), 4, "{mpd}");
+}
