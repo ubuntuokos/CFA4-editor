@@ -213,6 +213,7 @@ mod background {
         assert_eq!(stills(&s), 0);
         assert!(s.drain_events().iter().any(|e| matches!(e, Event::Toast { message, error: true } if message.contains("worker failed"))));
     }
+}
 
 #[test]
 fn expr_run_preview_checks_parameters_before_any_worker() {
