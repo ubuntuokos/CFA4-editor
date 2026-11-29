@@ -1115,3 +1115,15 @@ fn proxy_and_transcode_presets_follow_the_engine_presets() {
     q.transcode.clamp();
     assert_eq!((q.proxy.preset.as_str(), q.proxy.min_width, q.transcode.preset.as_str()), ("prores_proxy_quarter", 8192, "prores_lt"));
 }
+
+#[test]
+fn interface_mode_defaults_to_full_and_takes_simple() {
+    // CFA4-SETTINGS-PAGES-001 P6: the Qt window reads it; menus and commands never change
+    let mut p = Preferences::default();
+    assert_eq!(p.general.interface_mode, "full");
+    assert_eq!(p.get("general.interfaceMode"), Some(serde_json::json!("full")));
+    p.set("general.interfaceMode", serde_json::json!("simple")).unwrap();
+    assert_eq!(p.general.interface_mode, "simple");
+    assert!(p.set("general.interfaceMode", serde_json::json!("expert")).is_err(), "only the listed modes");
+    assert_eq!(p.general.interface_mode, "simple");
+}

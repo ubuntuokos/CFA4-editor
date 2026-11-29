@@ -37,6 +37,10 @@ pub struct GeneralPrefs {
     /// `zh-cn`, `de`, `ru`, `fr`, `id`, `it`, or `system` (the default: the operating system's preferred language when the
     /// interface has it, otherwise English).
     pub interface_language: String,
+    /// Interface (CFA4-SETTINGS-PAGES-001 P6): `full` (default) | `simple`. Simple shows only the
+    /// Project panel, Source and Program monitors, Tools, Timeline and Audio Meters; every menu
+    /// and command stays, and Window ▸ opens any other panel.
+    pub interface_mode: String,
     /// "At Startup": `showHome` (CFA4: the demo project), `openMostRecent`, `emptyProject`.
     pub at_startup: String,
     /// "When Opening a Project": `showOpenDialog` | `showHome`.
@@ -64,6 +68,7 @@ impl Default for GeneralPrefs {
     fn default() -> Self {
         Self {
             interface_language: "system".into(),
+            interface_mode: "full".into(),
             at_startup: "showHome".into(),
             when_opening_project: "showOpenDialog".into(),
             bins_double_click: "openInPlace".into(),
@@ -1101,6 +1106,7 @@ const fn float(min: f64, max: f64, decimals: usize, unit: &'static str) -> Kind 
     Kind::Float { min, max, decimals, unit }
 }
 
+const INTERFACE_MODES: &[(&str, &str)] = &[("full", "Full"), ("simple", "Simple (fewer panels; every menu stays)")];
 const STARTUP: &[(&str, &str)] = &[("showHome", "Show Home"), ("openMostRecent", "Open Most Recent"), ("emptyProject", "Start with an Empty Project")];
 const OPENING: &[(&str, &str)] = &[("showOpenDialog", "Show Open Dialog"), ("showHome", "Show Home")];
 const BIN_OPEN: &[(&str, &str)] = &[("openInPlace", "Open in place"), ("openNewTab", "Open new tab"), ("openNewWindow", "Open in new window")];
@@ -1289,6 +1295,7 @@ static CATEGORIES: &[Category] = &[
                 ]),
                 true,
             ),
+            f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             f("general.atStartup", "At Startup", Kind::Choice(STARTUP), true),
             f("general.whenOpeningProject", "When Opening a Project", Kind::Choice(OPENING), false),
             Row::Group(

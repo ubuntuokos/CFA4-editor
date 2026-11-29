@@ -135,6 +135,15 @@ one button for them (`status.transcodeOffer.start`, `status.transcodeOffer.dismi
 transcoded without that click. With *Use the transcoded file* on, the project then points at the new
 file; the original is never deleted.
 
+## Simple and Full interface (CFA4-SETTINGS-PAGES-001 P6)
+
+General ▸ **Interface** (`general.interfaceMode`: `full` | `simple`). Simple keeps the current
+dock layout and shows the Simple workspace: Project panel and Source monitor beside the Program
+monitor, with Tools, Timeline and Audio Meters below. Every menu, command and automation id stays
+(D3), so Window ▸ opens any other panel. Full brings back the kept layout. Which mode the window
+shows is window state (`interface/simple`, `interface/fullState` in the Qt settings), so a restart
+does not switch layouts again.
+
 ## Later phases
 
 Devices

@@ -15808,3 +15808,35 @@ def test_export_mxf_as02_versions_list_by_name_only_with_as02_on(app):
     dlg.mxf_as02.setChecked(False)
     assert lst.isHidden() and "mxfAs02Versions" not in dlg.params()
     dlg.deleteLater()
+
+
+def test_simple_interface_keeps_and_restores_the_full_layout(app, fake_engine: Path, tmp_path: Path):
+    """Settings ▸ General ▸ Interface (CFA4-SETTINGS-PAGES-001 P6): Simple shows the Project
+    panel, the monitors, Tools, Timeline and Audio Meters; Full brings back the layout it had;
+    the menus are the same in both."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    win = MainWindow(EngineClient(fake_engine), settings)
+    win.resize(1400, 900)
+    win.show()
+    try:
+        wait_until(app, lambda: False, 200)
+        win.rebuild_window_menu()
+        menus = [a.text() for a in win.menuBar().actions()]
+        shown = {n for n, d in win.docks.items() if not d.isHidden()}
+        assert "Effect Controls" in shown and "Properties" in shown
+        win.apply_interface_mode("simple")
+        wait_until(app, lambda: False, 100)
+        simple = {n for n, d in win.docks.items() if not d.isHidden()}
+        assert simple == {"Source", "Project", "Tools", "Timeline", "Audio Meters"}, simple
+        assert [a.text() for a in win.menuBar().actions()] == menus
+        win.apply_interface_mode("simple")  # again: nothing changes
+        assert {n for n, d in win.docks.items() if not d.isHidden()} == simple
+        win.apply_interface_mode("full")
+        wait_until(app, lambda: False, 100)
+        assert {n for n, d in win.docks.items() if not d.isHidden()} == shown
+        assert settings.value("interface/fullState") is None
+    finally:
+        win._quit_confirmed = True
+        win.close()

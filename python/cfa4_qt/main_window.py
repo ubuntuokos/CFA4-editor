@@ -185,6 +185,7 @@ DOCK_PLAN = (
 # Program monitor (with the active tab), the column right of it; Tools, Timeline and Audio Meters
 # always run along the bottom
 PROJECT_GROUP = ["Project", "Media Browser", "Libraries", "Info", "Effects", "Markers", "History"]
+SIMPLE_WORKSPACE = "Simple"
 WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
     "Assembly": {
         "left": [(PROJECT_GROUP, 0), (["Source", "Effect Controls", "Audio Clip Mixer", "Metadata"], 0)],
@@ -211,6 +212,9 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "right": [(["Essential Graphics", "Properties"], 0)],
         "rightWidth": 330,
     },
+    # Settings ▸ General ▸ Interface ▸ Simple (CFA4-SETTINGS-PAGES-001 P6): Project panel and
+    # Source monitor beside the Program monitor; Tools, Timeline and Audio Meters below
+    SIMPLE_WORKSPACE: {"left": [(["Source"], 0), (["Project"], 0)], "right": []},
     "All Panels": {
         "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata", "Lumetri Scopes", "Text"], 0), (PROJECT_GROUP, 0)],
         "right": [(["Lumetri Color", "Essential Graphics", "Essential Sound", "Text to Speech", "Properties", "Audio Track Mixer"], 0)],
@@ -1167,6 +1171,7 @@ class MainWindow(QMainWindow):
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
         self.load_locations()
+        self.load_interface_mode()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
         self.load_audio_output()
@@ -1174,6 +1179,35 @@ class MainWindow(QMainWindow):
         recovery = hello.get("recovery")
         if isinstance(recovery, list) and any(isinstance(c, dict) for c in recovery):
             QTimer.singleShot(0, lambda c=list(recovery): self._offer_recovery(c))
+
+    def load_interface_mode(self) -> None:
+        """Settings ▸ General ▸ Interface (:func:`apply_interface_mode`)."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            value = result.get("value", result) if isinstance(result, dict) else result
+            self.apply_interface_mode(value if isinstance(value, str) else "full")
+
+        self.engine.execute("prefs.get", {"key": "general.interfaceMode"}, on_reply=got, on_error=lambda _m: None)
+
+    def apply_interface_mode(self, mode: str) -> None:
+        """Simple: keep the full layout and show the Simple workspace's few panels; Full: bring the
+        kept layout back. Menus and commands never change (D3): Window ▸ opens any panel. The mode
+        the window shows is window state (``interface/simple``), so a restart does not switch."""
+        simple = mode == "simple"
+        shown = self.settings.value("interface/simple") in (True, "true")
+        if simple == shown:
+            return
+        if simple:
+            self.settings.setValue("interface/fullState", self.saveState(LAYOUT_VERSION))
+            self.restore_layout(self.builtin_layout(SIMPLE_WORKSPACE))
+        else:
+            kept = self.settings.value("interface/fullState")
+            if isinstance(kept, QByteArray) and not kept.isEmpty():
+                self.restore_layout(kept)
+            else:
+                self.restore_layout(self.workspaces.saved_state(self.workspaces.current))
+            self.settings.remove("interface/fullState")
+        self.settings.setValue("interface/simple", simple)
 
     def load_locations(self) -> None:
         """Settings ▸ Locations for the file dialogs (:mod:`cfa4_qt.locations`)."""
@@ -1810,6 +1844,7 @@ class MainWindow(QMainWindow):
     def _settings_applied(self, changes: dict[str, Any]) -> None:
         self.load_appearance()
         self.load_locations()
+        self.load_interface_mode()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
         if isinstance(lang, str):
