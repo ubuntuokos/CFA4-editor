@@ -2411,7 +2411,7 @@ def test_export_sends_the_audio_bitrate(app):
 # here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
 # source is there, the test checks this list still matches it.
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
-    "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec", "export.audio.dsdRate",
+    "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
     "export.captions.format", "export.captions.mode", "export.destination.mediaFile", "export.effects.imageOverlay",
     "export.effects.imageOverlay.browse", "export.effects.imageOverlay.opacity", "export.effects.imageOverlay.path",
