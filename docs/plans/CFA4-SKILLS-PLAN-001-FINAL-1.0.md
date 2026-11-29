@@ -1,12 +1,14 @@
 # CFA4-SKILLS-PLAN-001 – A CFA4 skill-terveinek újraelemzése és új, összevont skill-terv
 
-**Állapot:** TERVEZET 0.1, **jóváhagyásra vár**. Amíg István nem hagyja jóvá, ez csak javaslat: meglévő
-tervet, döntést vagy szabályt nem módosít, fejlesztést nem indít (`docs/coordination.md` §2.10).
+**Állapot:** **FINAL 1.0, JÓVÁHAGYVA** (István, 2026-11-29 12:58, Europe/Budapest: „a javaslatait elfogadom,
+vezesd be a tervbe”). A 7. fejezet D1–D9 döntése a javaslatok szerint eldőlt. A további módosítás újabb
+jóváhagyást kér (`docs/coordination.md` §2.10). A szabályfájlokat (pl. a §2.11 kiegészítése) ez a terv nem
+írja át: azok külön PR-ban, a D1 alapján változnak.
 **Dátum:** 2026-11-29 · **Alap:** `main` @ `39beee18` · **Kérte:** István, a „CFA4 Skills” projektben
 („elemezd újra a CFA4 terveit és készítsd el az új tervet”, pontosítva: a skill-tervekről van szó) ·
 **Készítette:** Claude.
-**Benyújtás:** a felhasználó szabálya szerint md-fájlként, jóváhagyásra. A fájl a
-`claude/project-thread-ouh5qh` ágon van; PR csak a jóváhagyás után készül (lásd D1).
+**Benyújtás:** a felhasználó szabálya szerint md-fájlként ment jóváhagyásra (0.1); a jóváhagyás után
+PR-ben kerül a `main`-re (D1).
 
 **Hatókör.** „Skill” itt kétféle dolgot jelent, és a terv mindkettőt kezeli:
 
@@ -217,25 +219,25 @@ auditsorral történik, és legalább egy külső skill végigment a láncon.
 
 ---
 
-## 7. Döntési pontok Istvánnak
+## 7. Döntések (István, 2026-11-29: minden javaslat elfogadva)
 
-| # | Kérdés | Javaslat |
+| # | Kérdés | Döntés |
 |---|---|---|
-| D1 | A terv md-fájlban megy jóváhagyásra (az ágon és a projekt fájljai között), PR csak a jóváhagyás után; ez egy mondattal kerüljön be a `coordination.md` §2.11-be? | igen |
-| D2 | Elfogadod ezt a tervet a skill-munka összevont sorrendjének (S0 → S1 → S2 → S3)? | igen |
-| D3 | A P1 kód (#1993) a D5 sémája után olvadjon be, ne előtte? | igen |
-| D4 | A SkillSpector 2.13.7-re frissüljön a `cfa4-skill-review`-ban is, hogy egy verzió legyen? | igen, a D0 zárolt listájával |
-| D5 | A Superpowers-terv: lezárjuk „nem alkalmazott” jelöléssel? | igen, mert a validáció egy hónapja nem indult el |
-| D6 | A Spec Kit három hasznos eleme kerüljön be a `docs/agents.md`-be? | igen, a `cfa4-terv` skillel együtt |
-| D7 | Készüljön `docs/development/skills.md` nyilvántartás, és a négy CFA4-munkaskill ebben a sorrendben? | igen |
-| D8 | Az ffmpeg-skill legyen az első külső skill, amely végigmegy a SkillEvaluator láncán? | igen |
-| D9 | A repón kívüli anyagok (2.4 pont) átvitele most induljon? | igen, a SkillEvaluator FINAL 1.1-gyel kezdve |
+| D1 | A terv md-fájlban megy jóváhagyásra (az ágon és a projekt fájljai között), PR csak a jóváhagyás után; ez egy mondattal kerüljön be a `coordination.md` §2.11-be? | **elfogadva:** igen |
+| D2 | Elfogadod ezt a tervet a skill-munka összevont sorrendjének (S0 → S1 → S2 → S3)? | **elfogadva:** igen |
+| D3 | A P1 kód (#1993) a D5 sémája után olvadjon be, ne előtte? | **elfogadva:** igen |
+| D4 | A SkillSpector 2.13.7-re frissüljön a `cfa4-skill-review`-ban is, hogy egy verzió legyen? | **elfogadva:** igen, a D0 zárolt listájával |
+| D5 | A Superpowers-terv: lezárjuk „nem alkalmazott” jelöléssel? | **elfogadva:** igen, mert a validáció egy hónapja nem indult el |
+| D6 | A Spec Kit három hasznos eleme kerüljön be a `docs/agents.md`-be? | **elfogadva:** igen, a `cfa4-terv` skillel együtt |
+| D7 | Készüljön `docs/development/skills.md` nyilvántartás, és a négy CFA4-munkaskill ebben a sorrendben? | **elfogadva:** igen |
+| D8 | Az ffmpeg-skill legyen az első külső skill, amely végigmegy a SkillEvaluator láncán? | **elfogadva:** igen |
+| D9 | A repón kívüli anyagok (2.4 pont) átvitele most induljon? | **elfogadva:** igen, a SkillEvaluator FINAL 1.1-gyel kezdve |
 
 ---
 
-## 8. Ha jóváhagyod
+## 8. Következő lépések (a jóváhagyás után)
 
-1. Ez a fájl FINAL 1.0 lesz, a döntésekkel, és PR-ben a `main`-re kerül (D1).
+1. A terv FINAL 1.0, a döntésekkel, PR-ben a `main`-re kerül (D1).
 2. Az S0 lépései külön, kis PR-okban indulnak, a D9 szerinti sorrendben.
 3. A D3 és a D4 döntést a SkillEvaluator szálai kapják meg a koordinátoron át.
 
@@ -244,3 +246,4 @@ auditsorral történik, és legalább egy külső skill végigment a láncon.
 | Dátum | Változat | Változás |
 |---|---|---|
 | 2026-11-29 | 0.1 | Első tervezet: leltár, ütközések, hiányok, S0–S3, D1–D9 |
+| 2026-11-29 | FINAL 1.0 | István jóváhagyta; D1–D9 a javaslatok szerint; a fájlnév FINAL 1.0 |
