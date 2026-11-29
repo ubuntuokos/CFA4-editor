@@ -1,8 +1,9 @@
 # CFA4-SETTINGS-HW-007 – GPU Unlock adatlap (kártyánkénti státusz, figyelőlista)
 
-**Állapot:** TERVEZET 0.1 – jóváhagyásra vár. Fejlesztés csak a tulajdonos jóváhagyása után indul
+**Állapot:** FINAL 1.0 – a tulajdonos 2026-11-29-én jóváhagyta; a D1–D5 a javaslat szerint. A terv minden
+további módosítása után a munka a tulajdonos újabb jóváhagyásáig áll
 ([`docs/coordination.md`](../coordination.md) §2.10).
-**Dátum:** 2026-11-29 · **Tulajdonos:** ubuntuokos · **Projekt:** „CFA4 hardver beállítása”.
+**Dátum:** 2026-11-29 (véglegesítve 2026-11-29) · **Tulajdonos:** ubuntuokos · **Projekt:** „CFA4 hardver beállítása”.
 **Előzmény:** menüterv [`CFA4-SETTINGS-MENU-001.md`](CFA4-SETTINGS-MENU-001.md) „Ütemezés” 4. szakasz
 (GPU Unlock adatlap, figyelőlista, root nélkül); régi root-terv
 [`CFA4-SETTINGS-ROOT-001-2026-10-26.md`](CFA4-SETTINGS-ROOT-001-2026-10-26.md) „Komponensek és
