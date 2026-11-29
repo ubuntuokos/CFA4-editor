@@ -104,6 +104,10 @@ pub struct PlaybackPrefs {
     /// CUDA arrays (Video Codec SDK 13.1) where the NVIDIA driver (610 or newer) and the stream
     /// allow it, otherwise into the usual surfaces. Off by default until it is measured faster.
     pub nvdec_cuda_array: bool,
+    /// "Keep decoded pictures on the GPU" (CFA4-GPU-INTEROP-001): hardware decoders hand the GPU
+    /// compositor their pictures in GPU memory where it runs on the same NVIDIA card. Off by
+    /// default until it is measured on the reference machine.
+    pub gpu_interop: bool,
 }
 
 impl Default for PlaybackPrefs {
@@ -118,6 +122,7 @@ impl Default for PlaybackPrefs {
             draft_decode: false,
             hardware_decoding: "auto".into(),
             nvdec_cuda_array: false,
+            gpu_interop: false,
         }
     }
 }

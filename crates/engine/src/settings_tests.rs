@@ -685,6 +685,17 @@ fn hardware_decoding_setting_drives_the_decoder_switch() {
     set(&mut s, "playback.nvdecCudaArray", json!(false));
     assert_eq!(cfa4_codecs::hw::nvdec_cuda_array(), Some(false));
     assert!(settings::field("playback.nvdecCudaArray").is_some_and(|f| f.wired && matches!(f.kind, Kind::Bool)));
+    // decoded pictures kept on the GPU (CFA4-GPU-INTEROP-001): off by default, the setting is the
+    // switch the hardware decoders consult; perf.stats reports it
+    assert!(!s.prefs.playback.gpu_interop, "off by default");
+    assert!(!cfa4_codecs::hw::gpu_interop_wanted(), "the session applied the default");
+    set(&mut s, "playback.gpuInterop", json!(true));
+    assert!(cfa4_codecs::hw::gpu_interop_wanted());
+    assert_eq!(s.execute("perf.stats", json!({})).unwrap()["decode"]["hardware"]["gpuInterop"]["enabled"], true);
+    assert!(s.execute("prefs.set", json!({"key": "playback.gpuInterop", "value": 1})).is_err());
+    set(&mut s, "playback.gpuInterop", json!(false));
+    assert!(!cfa4_codecs::hw::gpu_interop_wanted());
+    assert!(settings::field("playback.gpuInterop").is_some_and(|f| f.wired && matches!(f.kind, Kind::Bool)));
 }
 
 /// Settings ▸ Timeline ▸ "Place files dropped onto the Timeline directly on the Timeline": on by default.
