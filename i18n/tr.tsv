@@ -5008,3 +5008,9 @@ export.summary	Low	düşük
 	DNx Coding	DNx kodlama
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg uyumlu (FFmpeg tabanlı araçlar için)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Kapalı: SMPTE ST 2019-1'e göre kodlanır. Açık: FFmpeg'in DNx yazdığı biçimde kodlanır, FFmpeg tabanlı araçlar için.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray klasörü (BDMV): MPEG-2 1920×1080, aşamalı, 24 fps, 25 Mbps (ortalama), 35 Mbps (tepe), GOP 12, AC-3 384 kbps, bölümler dizinin Bölüm işaretçilerinden
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray klasörü (BDMV): MPEG-2 1280×720, aşamalı, 59.94 fps, 25 Mbps (ortalama), 35 Mbps (tepe), GOP 30, AC-3 384 kbps, bölümler dizinin Bölüm işaretçilerinden
+	Blu-ray folder (BDMV)	Blu-ray klasörü (BDMV)
+	Blu-ray folder	Blu-ray klasörü

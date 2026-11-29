@@ -5009,3 +5009,9 @@ export.summary	Low	төмен
 	DNx Coding	DNx кодтау
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg-пен үйлесімді (FFmpeg негізіндегі құралдар үшін)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Өшірулі: SMPTE ST 2019-1 бойынша кодталады. Қосулы: FFmpeg DNx-ті қалай жазса, солай кодталады, FFmpeg негізіндегі құралдар үшін.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray қалтасы (BDMV): MPEG-2 1920×1080, прогрессивті, 24 fps, 25 Mbps (орташа), 35 Mbps (шың), GOP 12, AC-3 384 kbps, тараулар реттіліктің Тарау белгілерінен
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray қалтасы (BDMV): MPEG-2 1280×720, прогрессивті, 59.94 fps, 25 Mbps (орташа), 35 Mbps (шың), GOP 30, AC-3 384 kbps, тараулар реттіліктің Тарау белгілерінен
+	Blu-ray folder (BDMV)	Blu-ray қалтасы (BDMV)
+	Blu-ray folder	Blu-ray қалтасы

@@ -5007,3 +5007,9 @@ export.summary	Low	nízká
 	DNx Coding	Kódování DNx
 	FFmpeg-compatible (for FFmpeg-based tools)	Kompatibilní s FFmpeg (pro nástroje založené na FFmpeg)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Vypnuto: kódování podle SMPTE ST 2019-1. Zapnuto: kódování tak, jak DNx zapisuje FFmpeg, pro nástroje postavené na FFmpeg.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Složka Blu-ray (BDMV): MPEG-2 1920×1080, progresivní, 24 fps, 25 Mbps (průměr), 35 Mbps (špička), GOP 12, AC-3 384 kbps, kapitoly ze značek kapitol sekvence
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Složka Blu-ray (BDMV): MPEG-2 1280×720, progresivní, 59.94 fps, 25 Mbps (průměr), 35 Mbps (špička), GOP 30, AC-3 384 kbps, kapitoly ze značek kapitol sekvence
+	Blu-ray folder (BDMV)	Složka Blu-ray (BDMV)
+	Blu-ray folder	Složka Blu-ray

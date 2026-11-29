@@ -5010,3 +5010,9 @@ export.summary	Low	žema
 	DNx Coding	DNx kodavimas
 	FFmpeg-compatible (for FFmpeg-based tools)	Suderinama su FFmpeg (FFmpeg pagrįstiems įrankiams)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Išjungta: koduojama pagal SMPTE ST 2019-1. Įjungta: koduojama taip, kaip FFmpeg rašo DNx, FFmpeg pagrįstiems įrankiams.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray aplankas (BDMV): MPEG-2 1920×1080, progresyvus, 24 fps, 25 Mbps (vidurkis), 35 Mbps (pikas), GOP 12, AC-3 384 kbps, skyriai iš sekos skyrių žymeklių
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray aplankas (BDMV): MPEG-2 1280×720, progresyvus, 59.94 fps, 25 Mbps (vidurkis), 35 Mbps (pikas), GOP 30, AC-3 384 kbps, skyriai iš sekos skyrių žymeklių
+	Blu-ray folder (BDMV)	Blu-ray aplankas (BDMV)
+	Blu-ray folder	Blu-ray aplankas

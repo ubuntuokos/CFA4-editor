@@ -5009,3 +5009,9 @@ export.summary	Low	తక్కువ
 	DNx Coding	DNx ఎన్‌కోడింగ్
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg అనుకూలం (FFmpeg ఆధారిత సాధనాల కోసం)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	ఆఫ్: SMPTE ST 2019-1 ప్రకారం ఎన్‌కోడ్ అవుతుంది. ఆన్: FFmpeg DNx ను రాసే విధంగా ఎన్‌కోడ్ అవుతుంది, FFmpeg ఆధారిత సాధనాల కోసం.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray ఫోల్డర్ (BDMV): MPEG-2 1920×1080, ప్రోగ్రెసివ్, 24 fps, 25 Mbps (సగటు), 35 Mbps (గరిష్ఠ), GOP 12, AC-3 384 kbps, సీక్వెన్స్‌లోని చాప్టర్ మార్కర్ల నుండి చాప్టర్లు
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray ఫోల్డర్ (BDMV): MPEG-2 1280×720, ప్రోగ్రెసివ్, 59.94 fps, 25 Mbps (సగటు), 35 Mbps (గరిష్ఠ), GOP 30, AC-3 384 kbps, సీక్వెన్స్‌లోని చాప్టర్ మార్కర్ల నుండి చాప్టర్లు
+	Blu-ray folder (BDMV)	Blu-ray ఫోల్డర్ (BDMV)
+	Blu-ray folder	Blu-ray ఫోల్డర్

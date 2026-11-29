@@ -5007,3 +5007,9 @@ export.summary	Low	laag
 	DNx Coding	DNx-codering
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg-compatibel (voor op FFmpeg gebaseerde tools)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Uit: gecodeerd volgens SMPTE ST 2019-1. Aan: gecodeerd zoals FFmpeg DNx schrijft, voor tools die op FFmpeg zijn gebouwd.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-map (BDMV): MPEG-2 1920×1080, progressief, 24 fps, 25 Mbps (gemiddeld), 35 Mbps (piek), GOP 12, AC-3 384 kbps, hoofdstukken uit de hoofdstukmarkeringen van de sequentie
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-map (BDMV): MPEG-2 1280×720, progressief, 59.94 fps, 25 Mbps (gemiddeld), 35 Mbps (piek), GOP 30, AC-3 384 kbps, hoofdstukken uit de hoofdstukmarkeringen van de sequentie
+	Blu-ray folder (BDMV)	Blu-ray-map (BDMV)
+	Blu-ray folder	Blu-ray-map

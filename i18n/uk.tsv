@@ -4990,3 +4990,9 @@
 	DNx Coding	Кодування DNx
 	FFmpeg-compatible (for FFmpeg-based tools)	Сумісно з FFmpeg (для інструментів на основі FFmpeg)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Вимк.: кодування за SMPTE ST 2019-1. Увімк.: кодування так, як FFmpeg записує DNx, для інструментів на основі FFmpeg.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1920×1080, прогресивна, 24 fps, 25 Mbps (середній), 35 Mbps (піковий), GOP 12, AC-3 384 kbps, розділи з маркерів розділів послідовності
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1280×720, прогресивна, 59.94 fps, 25 Mbps (середній), 35 Mbps (піковий), GOP 30, AC-3 384 kbps, розділи з маркерів розділів послідовності
+	Blu-ray folder (BDMV)	Папка Blu-ray (BDMV)
+	Blu-ray folder	Папка Blu-ray

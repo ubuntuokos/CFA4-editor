@@ -5007,3 +5007,9 @@ export.summary	Low	низак
 	DNx Coding	DNx кодирање
 	FFmpeg-compatible (for FFmpeg-based tools)	Компатибилно са FFmpeg-ом (за алате засноване на FFmpeg-у)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Искључено: кодирано према SMPTE ST 2019-1. Укључено: кодирано онако како FFmpeg записује DNx, за алате засноване на FFmpeg-у.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray фасцикла (BDMV): MPEG-2 1920×1080, прогресивно, 24 fps, 25 Mbps (просек), 35 Mbps (врх), GOP 12, AC-3 384 kbps, поглавља из маркера поглавља секвенце
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray фасцикла (BDMV): MPEG-2 1280×720, прогресивно, 59.94 fps, 25 Mbps (просек), 35 Mbps (врх), GOP 30, AC-3 384 kbps, поглавља из маркера поглавља секвенце
+	Blu-ray folder (BDMV)	Blu-ray фасцикла (BDMV)
+	Blu-ray folder	Blu-ray фасцикла

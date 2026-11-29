@@ -5006,3 +5006,9 @@ export.summary	Low	低
 	DNx Coding	DNx 編碼
 	FFmpeg-compatible (for FFmpeg-based tools)	相容於 FFmpeg（供以 FFmpeg 為基礎的工具使用）
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	關：依 SMPTE ST 2019-1 編碼。開：依 FFmpeg 寫入 DNx 的方式編碼，供以 FFmpeg 為基礎的工具使用。
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 資料夾 (BDMV): MPEG-2 1920×1080, 逐行, 24 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 12, AC-3 384 kbps, 章節來自序列的章節標記
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 資料夾 (BDMV): MPEG-2 1280×720, 逐行, 59.94 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 30, AC-3 384 kbps, 章節來自序列的章節標記
+	Blu-ray folder (BDMV)	Blu-ray 資料夾 (BDMV)
+	Blu-ray folder	Blu-ray 資料夾

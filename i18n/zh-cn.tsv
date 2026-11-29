@@ -5005,3 +5005,9 @@
 	DNx Coding	DNx 编码
 	FFmpeg-compatible (for FFmpeg-based tools)	兼容 FFmpeg（用于基于 FFmpeg 的工具）
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	关：按 SMPTE ST 2019-1 编码。开：按 FFmpeg 写入 DNx 的方式编码，供基于 FFmpeg 的工具使用。
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1920×1080, 逐行, 24 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 12, AC-3 384 kbps, 章节来自序列的章节标记
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1280×720, 逐行, 59.94 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 30, AC-3 384 kbps, 章节来自序列的章节标记
+	Blu-ray folder (BDMV)	Blu-ray 文件夹 (BDMV)
+	Blu-ray folder	Blu-ray 文件夹

@@ -5009,3 +5009,9 @@ export.summary	Low	madal
 	DNx Coding	DNx-i kodeerimine
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpegiga ühilduv (FFmpegil põhinevatele tööriistadele)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Väljas: kodeeritud SMPTE ST 2019-1 järgi. Sees: kodeeritud nii, nagu FFmpeg DNx-i kirjutab, FFmpegil põhinevatele tööriistadele.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray kaust (BDMV): MPEG-2 1920×1080, progressiivne, 24 fps, 25 Mbps (keskmine), 35 Mbps (tipp), GOP 12, AC-3 384 kbps, peatükid järjestuse peatükimarkeritest
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray kaust (BDMV): MPEG-2 1280×720, progressiivne, 59.94 fps, 25 Mbps (keskmine), 35 Mbps (tipp), GOP 30, AC-3 384 kbps, peatükid järjestuse peatükimarkeritest
+	Blu-ray folder (BDMV)	Blu-ray kaust (BDMV)
+	Blu-ray folder	Blu-ray kaust

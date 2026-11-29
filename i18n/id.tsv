@@ -5015,3 +5015,9 @@
 	DNx Coding	Pengodean DNx
 	FFmpeg-compatible (for FFmpeg-based tools)	Kompatibel dengan FFmpeg (untuk alat berbasis FFmpeg)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Mati: dienkode menurut SMPTE ST 2019-1. Nyala: dienkode seperti FFmpeg menulis DNx, untuk alat yang dibangun di atas FFmpeg.
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 progressive at 24 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Folder Blu-ray (BDMV): MPEG-2 1920×1080, progresif, 24 fps, 25 Mbps (rata-rata), 35 Mbps (puncak), GOP 12, AC-3 384 kbps, bab dari penanda Chapter pada sequence
+	Blu-ray 720p59.94	Blu-ray 720p59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Folder Blu-ray (BDMV): MPEG-2 1280×720, progresif, 59.94 fps, 25 Mbps (rata-rata), 35 Mbps (puncak), GOP 30, AC-3 384 kbps, bab dari penanda Chapter pada sequence
+	Blu-ray folder (BDMV)	Folder Blu-ray (BDMV)
+	Blu-ray folder	Folder Blu-ray
