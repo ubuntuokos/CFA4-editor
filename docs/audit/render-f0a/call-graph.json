@@ -3525,6 +3525,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "skills.rs",
+   "name": "Config"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "social.rs",
    "name": "SafeZone"
