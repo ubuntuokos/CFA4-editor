@@ -1,6 +1,6 @@
 # CFA4-EXCLUSION-REGISTER-001 – A kizárt technológiák nyilvántartása
 
-**Állapot:** FINAL 1.1 – a tulajdonos jóváhagyta 2026-11-29-én („a tervet jóváhagyom véglegesítsd”); a 7. pont döntései a javaslat szerint (2026-11-28)
+**Állapot:** FINAL 1.2 – a tulajdonos jóváhagyta 2026-11-29-én („a tervet jóváhagyom véglegesítsd”); a 7. pont döntései a javaslat szerint (2026-11-28); az 5. pont (PR-bontás) a tulajdonos 2026-11-29-i döntésével módosítva (TC-02)
 **Dátum:** 2026-11-28 (FINAL: 2026-11-29)
 **Alap:** `main` @ `4e6f9b0`; az előzménye a CFA4-RULE-PERF-GATE-001 (#1919)
 **Kapcsolódó szabály:** `AGENTS.md` CFA4-szakasz, „Conditionally excluded technologies: the performance gate”
@@ -110,26 +110,32 @@ Ezek mintatételek, hogy a besorolás látható legyen. A teljes lista a K2 lép
 
 ## 5. Lépések és PR-bontás
 
-| Lépés | Tartalom | PR |
-|---|---|---|
-| **K0** | Ez a terv jóváhagyva a `docs/plans/` mappába | PR-1 (csak a terv) |
-| **K1** | `docs/excluded-technologies.md` váz: formátum, kategóriák, a 4. pont tételei | PR-2 |
-| **K2** | Teljes átvizsgálás, minden tétel felvétele forrással; a bizonytalan besorolások listája a tulajdonosnak | PR-2 (ugyanaz) |
-| **K3** | Ellenőrző szkript (formátum, egyedi `id`, létező forrásútvonal) a gyors, nem fordító CI-kapuba, blokkolóként (D4); az `AGENTS.md`-be egy hivatkozó mondat; a `docs/agents.md` §5-be a D3 szerinti sor | PR-3 |
+**Módosítás (tulajdonosi döntés, 2026-11-29):** a FINAL 1.1 eredetileg három PR-t írt elő, ez
+azonban ütközött a `docs/agents.md` §5 TC-02 szabályával (egy munkamenet, legfeljebb egy nyitott
+PR). A tulajdonos döntése: minden lépés **egyetlen PR-ba** kerül (#2010), egymást követő
+commitokkal.
 
-A PR-2 és a PR-3 független egymástól, de mindkettő a PR-1 után jön.
+| Lépés | Tartalom | Commit a #2010-ben |
+|---|---|---|
+| **K0** | Ez a terv jóváhagyva a `docs/plans/` mappába | 1. |
+| **K1** | `docs/excluded-technologies.md` váz: formátum, kategóriák, a 4. pont tételei | 2. |
+| **K2** | Teljes átvizsgálás, minden tétel felvétele forrással; a bizonytalan besorolások listája a tulajdonosnak | 2. (ugyanaz) |
+| **K3** | Ellenőrző szkript (formátum, egyedi `id`, létező forrásútvonal) a gyors, nem fordító ellenőrzésbe (`scripts/ci/check-linux-amd64.sh`), blokkolóként (D4); az `AGENTS.md`-be egy hivatkozó mondat; a `docs/agents.md` §5-be a D3 szerinti sor | 3. |
+
+A PR szabályfájlt (`AGENTS.md`, `docs/agents.md`) és CI-szkriptet érint, ezért CodeRabbit-review
+kell (`docs/coordination.md` §2.9).
 
 ## 6. Követelmények és ellenőrzés
 
 | Id | Követelmény | Ellenőrzés |
 |---|---|---|
-| R1 | Minden technológiai kizárás, amely a `main` szövegében szerepel, szerepel a nyilvántartásban | K2 átvizsgálási jegyzőkönyv a PR-2 leírásában: a 207+ találat mindegyike vagy tétel, vagy indokoltan kiszűrt (nem technológia) |
+| R1 | Minden technológiai kizárás, amely a `main` szövegében szerepel, szerepel a nyilvántartásban | K2 átvizsgálási jegyzőkönyv a nyilvántartás végén: a 207+ találat mindegyike vagy tétel, vagy indokoltan kiszűrt (nem technológia) |
 | R2 | Minden tételnek van ok-kategóriája és „Kapu alá eshet?” értéke | ellenőrző szkript (K3) |
 | R3 | Minden forráshivatkozás létező fájlra mutat | ellenőrző szkript (K3) |
 | R4 | Az `id` egyedi és nem használjuk újra | ellenőrző szkript (K3) |
 | R5 | Egy tétel sem kerül „feloldva” állapotba tulajdonosi döntés és hivatkozás nélkül | ellenőrző szkript: a `feloldva` sorban kötelező a dátum és a hivatkozás |
-| R6 | A szabály szövege nem ismétlődik; az `AGENTS.md` csak hivatkozik | kézi ellenőrzés a PR-3-ban |
-| R7 | A `docs/agents.md` §5 kimondja, hogy új terv a nyilvántartás `EX-NNN` azonosítójára hivatkozik és ugyanabban a PR-ban frissíti (D3) | kézi ellenőrzés a PR-3-ban |
+| R6 | A szabály szövege nem ismétlődik; az `AGENTS.md` csak hivatkozik | kézi ellenőrzés a PR-ban |
+| R7 | A `docs/agents.md` §5 kimondja, hogy új terv a nyilvántartás `EX-NNN` azonosítójára hivatkozik és ugyanabban a PR-ban frissíti (D3) | kézi ellenőrzés a PR-ban |
 
 ## 7. Tulajdonosi döntések (elfogadva a javaslat szerint, 2026-11-28)
 
@@ -152,6 +158,6 @@ A PR-2 és a PR-3 független egymástól, de mindkettő a PR-1 után jön.
   szóval szerepel. Kezelés: a K2 további kifejezéseket is keres („helyett”, „nem javasolt”,
   „never”, „must not”), és a tervek „Elvetett alternatívák” szakaszait külön átnézi.
 - **Hibás besorolás:** egy licencokú kizárás `TELJ`-ként kerülne be. Kezelés: a bizonytalan
-  tételek „tulajdonosi döntés kell” értéket kapnak, és a PR-2 leírásában listázva a tulajdonos elé
-  kerülnek.
+  tételek „tulajdonosi döntés kell” értéket kapnak, és a nyilvántartás külön szakaszában listázva a
+  tulajdonos elé kerülnek.
 - **Elavulás:** egy új terv új kizárást hoz, és a nyilvántartás lemarad. Kezelés: D3.
