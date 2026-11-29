@@ -254,11 +254,8 @@ mod tests {
         let _ = fs::remove_dir_all(&root);
         let dir = root.join(ID);
         fs::create_dir_all(dir.join("reports")).expect("dirs");
-        fs::write(
-            dir.join("state.json"),
-            json!({"schema": "cfa4.skillqa.state/1", "name": "demo", "transitions": [{"seq": 1, "to": "validated", "at": "2026-11-28T20:00:00Z"}]}).to_string(),
-        )
-        .expect("state");
+        fs::write(dir.join("state.jsonl"), format!("{}\n", json!({"seq": 1, "to": "validated", "at": "2026-11-28T20:00:00Z"}))).expect("state");
+        fs::write(dir.join("manifest.json"), json!({"name": "demo"}).to_string()).expect("manifest");
         let rep = json!({"schema": "cfa4.skillqa.report/1", "report_id": "r1", "input_sha256": ID, "origin": "local", "policy_version": "1", "scanner_version": "2.13.2", "coverage": "partial", "incomplete": true, "gate": "REVIEW", "state": "review", "created_at": "2026-11-28T20:00:00Z"});
         fs::write(dir.join("reports/r1.json"), rep.to_string()).expect("report");
         let c = cfg("exit 9", root.to_str().expect("utf8"));

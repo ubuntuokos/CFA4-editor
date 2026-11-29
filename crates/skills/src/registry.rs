@@ -1,7 +1,8 @@
 //! Read-only access to the file registry (plan, section 2.4):
-//! `<root>/<input_sha256>/{state.json, reports/<report_id>.json}`. Never written from here.
-//! Layout assumption pending D5 (the D thread decides): `state.json` is
-//! `{"schema":"cfa4.skillqa.state/1","name":str,"transitions":[{"seq","from","to","at","actor_kind","reason"}]}`.
+//! `<root>/<input_sha256>/{manifest.json, state.jsonl, reports/<report_id>.json}`. Never written from here.
+//! Layout per the approved P1 sheet (F2) and the D1 intake: `state.jsonl` is append-only, one JSON
+//! transition per line (`seq`, `from`, `to`, `at`, `actor_kind`, `reason`); a damaged line is skipped.
+//! The display name is the optional top-level `name` of `manifest.json`.
 
 use std::fs;
 use std::io::Read;
@@ -12,7 +13,6 @@ use serde::{Deserialize, Serialize};
 use crate::model::{Gate, Report, State};
 use crate::{Result, SkillError, is_skill_id};
 
-pub const STATE_SCHEMA: &str = "cfa4.skillqa.state/1";
 const MAX_FILE: u64 = 4 * 1024 * 1024;
 const MAX_SKILLS: usize = 10_000;
 const MAX_REPORTS: usize = 200;
@@ -29,14 +29,6 @@ pub struct Transition {
     pub actor_kind: String,
     #[serde(default)]
     pub reason: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-struct StateFile {
-    schema: String,
-    #[serde(default)]
-    name: String,
-    transitions: Vec<Transition>,
 }
 
 /// One row of the skill list.
@@ -97,13 +89,27 @@ impl Registry {
         if is_plain_dir(&d) { Ok(d) } else { Err(SkillError::SkillNotFound) }
     }
 
-    fn state(&self, dir: &Path) -> Result<(String, State)> {
-        let sf: StateFile = serde_json::from_slice(&read_small(&dir.join("state.json"))?).map_err(|e| bad(format!("state.json: {e}")))?;
-        if sf.schema != STATE_SCHEMA || sf.transitions.len() > MAX_TRANSITIONS {
-            return Err(bad("state.json has an unknown schema or too many transitions"));
+    /// The transitions of a skill from `state.jsonl`, oldest first; damaged lines are skipped.
+    fn transitions(dir: &Path) -> Result<Vec<Transition>> {
+        let bytes = read_small(&dir.join("state.jsonl"))?;
+        let text = String::from_utf8_lossy(&bytes);
+        let mut t: Vec<Transition> = text.lines().filter(|l| !l.trim().is_empty()).take(MAX_TRANSITIONS).filter_map(|l| serde_json::from_str(l).ok()).collect();
+        if t.is_empty() {
+            return Err(bad("state.jsonl has no valid transitions"));
         }
-        let last = sf.transitions.iter().max_by_key(|t| t.seq).ok_or_else(|| bad("state.json has no transitions"))?;
-        Ok((sf.name.chars().take(256).collect(), last.to))
+        t.sort_by_key(|x| x.seq);
+        Ok(t)
+    }
+
+    fn state(&self, dir: &Path) -> Result<(String, State)> {
+        let t = Self::transitions(dir)?;
+        let last = t.last().ok_or_else(|| bad("state.jsonl has no transitions"))?;
+        let name = read_small(&dir.join("manifest.json"))
+            .ok()
+            .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
+            .and_then(|v| v.get("name").and_then(|n| n.as_str()).map(|n| n.chars().filter(|c| !c.is_control()).take(256).collect::<String>()))
+            .unwrap_or_default();
+        Ok((name, last.to))
     }
 
     /// Every valid report of a skill, newest first.
@@ -182,14 +188,7 @@ impl Registry {
 
     /// The transitions of a skill, oldest first.
     pub fn history(&self, id: &str) -> Result<Vec<Transition>> {
-        let dir = self.skill_dir(id)?;
-        let sf: StateFile = serde_json::from_slice(&read_small(&dir.join("state.json"))?).map_err(|e| bad(format!("state.json: {e}")))?;
-        if sf.schema != STATE_SCHEMA || sf.transitions.len() > MAX_TRANSITIONS {
-            return Err(bad("state.json has an unknown schema or too many transitions"));
-        }
-        let mut t = sf.transitions;
-        t.sort_by_key(|x| x.seq);
-        Ok(t)
+        Self::transitions(&self.skill_dir(id)?)
     }
 }
 
@@ -212,10 +211,13 @@ pub(crate) mod tests {
     fn put(root: &Path, id: &str, name: &str, to: &str, gate: &str, at: &str) {
         let dir = root.join(id);
         fs::create_dir_all(dir.join("reports")).expect("dirs");
-        let st = json!({"schema": STATE_SCHEMA, "name": name, "transitions": [
-            {"seq": 1, "from": null, "to": "imported", "at": "2026-11-28T19:00:00Z"},
-            {"seq": 2, "from": "imported", "to": to, "at": "2026-11-28T19:05:00Z"}]});
-        fs::write(dir.join("state.json"), st.to_string()).expect("state");
+        let st = format!(
+            "{}\n{}\nnot a json line\n",
+            json!({"seq": 1, "from": null, "to": "imported", "at": "2026-11-28T19:00:00Z"}),
+            json!({"seq": 2, "from": "imported", "to": to, "at": "2026-11-28T19:05:00Z"})
+        );
+        fs::write(dir.join("state.jsonl"), st).expect("state");
+        fs::write(dir.join("manifest.json"), json!({"name": name}).to_string()).expect("manifest");
         let mut r = crate::model::tests::report_json();
         r["input_sha256"] = json!(id);
         r["gate"] = json!(gate);
@@ -252,7 +254,7 @@ pub(crate) mod tests {
         assert!(Registry::new(root.join("missing")).list(&Filter::default()).expect("empty").is_empty());
         let id = "c".repeat(64);
         fs::create_dir_all(root.join(&id)).expect("dir");
-        fs::write(root.join(&id).join("state.json"), b"not json").expect("state");
+        fs::write(root.join(&id).join("state.jsonl"), b"not json\n").expect("state");
         fs::create_dir_all(root.join("not-an-id")).expect("dir");
         let reg = Registry::new(&root);
         assert!(reg.list(&Filter::default()).expect("list").is_empty(), "a broken entry is left out");
