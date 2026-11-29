@@ -12,10 +12,13 @@ irányadó.
 
 **Új tervre vonatkozó szabály (D3):** minden új terv, amely technológiát kizár vagy bevon, erre a
 nyilvántartásra hivatkozik (`EX-NNN`), és a nyilvántartást ugyanabban a PR-ban frissíti. Az `id`
-sosem használható újra; feloldott tétel `feloldva (dátum, hivatkozás)` állapotot kap, nem törlődik.
+sosem használható újra, és tétel sosem törlődik: az azonosítók EX-001-től hézag nélkül, sorrendben
+követik egymást. A feloldott tétel állapota `feloldva (ÉÉÉÉ-HH-NN, hivatkozás)`, ahol a hivatkozás
+egy PR (`#NNNN`) vagy egy létező fájl backtickben (pl. egy ADR vagy terv).
 
 Gépi ellenőrzés: `python3 scripts/ci/check_excluded_technologies.py` (a gyors, nem fordító
-`scripts/ci/check-linux-amd64.sh` része, blokkoló).
+`scripts/ci/check-linux-amd64.sh` része, blokkoló). Ha az alapváltozat elérhető (`CFA4_EXCLUSION_BASE`,
+alapból `origin/main`), azt is ellenőrzi, hogy onnan egy azonosító sem tűnt el.
 
 ## Ok-kategóriák
 
