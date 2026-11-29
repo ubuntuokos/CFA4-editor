@@ -38,6 +38,15 @@ fn min_ffmpeg_version() -> String {
         .expect("CFA4_FFMPEG_MIN_VERSION in packaging/ffmpeg-version.env")
 }
 
+/// The `ffprobe -version` version string, if the tool runs and reports one.
+fn ffprobe_version(probe: &std::path::Path) -> Option<String> {
+    let out = Command::new(probe).arg("-version").stdin(Stdio::null()).output().ok()?;
+    let text = String::from_utf8_lossy(&out.stdout);
+    let rest = text.lines().next()?.strip_prefix("ffprobe version")?.trim_start();
+    let v: String = rest.chars().take_while(|c| !c.is_whitespace()).collect();
+    (!v.is_empty()).then_some(v)
+}
+
 /// ffmpeg and ffprobe at the pinned minimum or newer, with `lcevc_merge`, else `None` (skip).
 fn tools() -> Option<(PathBuf, PathBuf)> {
     let ff = cfa4_testkit::ffmpeg_or_skip(CONTEXT)?;
@@ -48,6 +57,12 @@ fn tools() -> Option<(PathBuf, PathBuf)> {
     if !cfa4_testkit::oracle::ffmpeg_at_least(&ff, major, minor) {
         let v = cfa4_testkit::oracle::ffmpeg_version(&ff).unwrap_or_default();
         cfa4_testkit::skip(CONTEXT, &format!("ffmpeg {v} predates the LCEVC MPEG-TS writer (needs {min}+)"));
+        return None;
+    }
+    // ffprobe too: `-show_stream_groups` and the LCEVC stream group need the same release
+    let probe_version = ffprobe_version(&probe).unwrap_or_default();
+    if !cfa4_testkit::oracle::version_at_least(&probe_version, major, minor) {
+        cfa4_testkit::skip(CONTEXT, &format!("ffprobe {probe_version} predates the LCEVC stream group (needs {min}+)"));
         return None;
     }
     let bsfs = Command::new(&ff).args(["-hide_banner", "-bsfs"]).stdin(Stdio::null()).output().expect("run ffmpeg -bsfs");
@@ -316,9 +331,10 @@ fn check_ffmpeg_view(ffprobe: &Path, file: &Path) {
     assert_eq!(got, want, "{name}: LCEVC NAL units");
 }
 
-fn luma(f: &cfa4_frame::VideoFrame) -> Vec<u8> {
+/// All three 8-bit Y'CbCr planes, so a chroma mismatch fails the bit-identity checks too.
+fn planes(f: &cfa4_frame::VideoFrame) -> Vec<u8> {
     match &f.data {
-        cfa4_frame::PixelData::Yuv8 { planes, .. } => planes[0].to_vec(),
+        cfa4_frame::PixelData::Yuv8 { planes, .. } => planes.iter().flat_map(|p| p.iter().copied()).collect(),
         _ => panic!("not 8-bit Y'CbCr"),
     }
 }
@@ -355,7 +371,7 @@ fn ffmpeg_pairs_the_dual_track_lcevc_and_cfa4_plays_the_base() {
     let src = cfa4_codecs::open_bytes("base_only.mp4", bytes(&plain)).unwrap();
     let label = src.info().video.as_ref().unwrap().codec.clone();
     assert!(!label.contains("LCEVC"), "base only: {label}");
-    let base: Vec<Vec<u8>> = (0..FRAMES).map(|i| luma(&src.video_frame(at(i)).unwrap())).collect();
+    let base: Vec<Vec<u8>> = (0..FRAMES).map(|i| planes(&src.video_frame(at(i)).unwrap())).collect();
 
     for f in &dual {
         check_ffmpeg_view(&ffprobe, f);
@@ -367,7 +383,7 @@ fn ffmpeg_pairs_the_dual_track_lcevc_and_cfa4_plays_the_base() {
         for (i, want) in base.iter().enumerate() {
             let fr = src.video_frame(at(i as u32)).unwrap();
             assert_eq!((fr.width, fr.height), (W, H), "{name} frame {i}");
-            assert!(luma(&fr) == *want, "{name} frame {i}: base picture differs from the base-only file");
+            assert!(planes(&fr) == *want, "{name} frame {i}: base picture differs from the base-only file");
         }
     }
 }
@@ -403,7 +419,7 @@ fn dual_track_lcevc_decodes_like_the_sei_carriage() {
     let sei = cfa4_codecs::open_bytes("sei.mp4", mp4(&with_sei(&packets), &avcc, false).into()).unwrap();
     let label = sei.info().video.as_ref().unwrap().codec.clone();
     assert!(label.ends_with(DECODED), "SEI carriage: {label}");
-    let want: Vec<Vec<u8>> = (0..FRAMES).map(|i| luma(&sei.video_frame(at(i)).unwrap())).collect();
+    let want: Vec<Vec<u8>> = (0..FRAMES).map(|i| planes(&sei.video_frame(at(i)).unwrap())).collect();
     for f in &dual {
         let name = f.file_name().unwrap().to_str().unwrap();
         let src = cfa4_codecs::open_bytes(name, bytes(f)).unwrap();
@@ -411,7 +427,7 @@ fn dual_track_lcevc_decodes_like_the_sei_carriage() {
         assert!(v.codec.ends_with(DECODED), "{name}: {}", v.codec);
         assert_eq!((v.width, v.height), (2 * W, 2 * H), "{name}");
         for (i, w) in want.iter().enumerate() {
-            assert!(luma(&src.video_frame(at(i as u32)).unwrap()) == *w, "{name} frame {i}");
+            assert!(planes(&src.video_frame(at(i as u32)).unwrap()) == *w, "{name} frame {i}");
         }
     }
 }
