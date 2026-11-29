@@ -240,3 +240,115 @@ fn twenty_bit_and_mixed_rates_are_refused_clearly() {
     let err = src.audio(0, 100, a.sample_rate).map(|_| ()).unwrap_err().to_string();
     assert!(err.contains("20-bit"), "{err}");
 }
+
+/// The offsets of every PES packet and its 0xA0 sub-stream payload (the byte after the PES
+/// header: the sub-stream id, then the AOB header whose format bytes are at +7, +8 and +10).
+fn payloads(aob: &[u8]) -> Vec<(usize, usize)> {
+    let mut at = Vec::new();
+    let mut i = 0;
+    while let Some(p) = aob[i..].windows(4).position(|w| w == [0, 0, 1, 0xBD]) {
+        let pes = i + p;
+        let sub = pes + 9 + aob[pes + 8] as usize;
+        at.push((pes, sub));
+        i = sub;
+    }
+    at
+}
+
+#[test]
+fn the_listing_and_the_media_info_match_the_decoder() {
+    let s = &specs()[4]; // 5.1, two groups
+    let (aob, _) = write(s, 4800);
+    let f = format(s);
+    let names: Vec<String> = cfa4_codecs::dvda::speakers(&f).iter().map(|s| s.name().to_string()).collect();
+    assert_eq!(names, ["L", "R", "C", "LFE", "Ls", "Rs"]);
+    let src = cfa4_codecs::open_bytes(s.name, aob.clone().into()).unwrap();
+    let a = src.info().audio().cloned().unwrap();
+    assert_eq!(a.speakers, names);
+    let list = cfa4_codecs::streams::stream_list_named(&cfa4_media::reader::MemReader(aob.into()), s.name).unwrap().unwrap();
+    let e = list.streams.iter().find(|e| e.codec.as_deref() == Some("pcm_dvda")).unwrap();
+    assert_eq!((e.channels, e.sample_rate), (Some(a.channels), Some(a.sample_rate)));
+}
+
+#[test]
+fn a_last_group_split_over_several_packets_is_whole() {
+    // packets of 7 bytes: a 36-byte 5.1 group of 24 bits runs over six packets
+    let s = Spec { per_packet: Some(7), ..specs().swap_remove(4) };
+    let frames = 96;
+    let (aob, samples) = write(&s, frames);
+    let (got, c, _) = ours(s.name, &aob);
+    assert_eq!(got.len(), frames * c);
+    let f = format(&s);
+    let order = cfa4_codecs::dvda::speakers(&f);
+    let (g1, g2) = cfa4_codecs::dvda::groups(&f);
+    let file_order: Vec<_> = g1.iter().chain(g2).collect();
+    for (n, frame) in samples.iter().enumerate() {
+        for (k, sp) in order.iter().enumerate() {
+            let fc = file_order.iter().position(|x| *x == sp).unwrap();
+            assert_eq!(got[n * c + k], frame[fc] as f32 / (1 << 23) as f32, "frame {n} channel {k}");
+        }
+    }
+}
+
+#[test]
+fn a_format_change_inside_the_stream_is_refused_clearly() {
+    let s = &specs()[2]; // stereo 24-bit 96 kHz
+    let (mut aob, _) = write(s, 4800);
+    let at = payloads(&aob);
+    // from the third packet on: 16 bit
+    for &(_, p) in &at[2..] {
+        aob[p + 7] = 0x0F;
+    }
+    let err = cfa4_codecs::open_bytes(s.name, aob.into()).map(|_| ()).unwrap_err().to_string();
+    assert!(err.contains("changes"), "{err}");
+}
+
+/// Truncations, bit flips and hostile size fields (PES length, AOB header size, the format
+/// bytes): opening, listing and decoding never panic.
+#[test]
+fn damaged_files_never_panic() {
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+    let try_all = |case: &str, b: Vec<u8>| {
+        let r = catch_unwind(AssertUnwindSafe(|| {
+            let _ = cfa4_codecs::streams::stream_list_named(&cfa4_media::reader::MemReader(b.clone().into()), "x.aob");
+            if let Ok(src) = cfa4_codecs::open_bytes("x.aob", b.into())
+                && let Some(a) = src.info().audio().cloned()
+            {
+                let frames = src.info().duration.to_units_floor(a.sample_rate.max(1) as i64).clamp(0, 20_000) as usize;
+                let _ = src.audio(0, frames, a.sample_rate);
+                let _ = src.audio(frames as i64 / 2, 500, a.sample_rate);
+            }
+        }));
+        assert!(r.is_ok(), "panicked on {case}");
+    };
+    for s in [&specs()[4], &specs()[5]] {
+        let (aob, _) = write(s, 2400);
+        for cut in (0..aob.len()).step_by(61) {
+            try_all(&format!("{}: cut at {cut}", s.name), aob[..cut].to_vec());
+        }
+        let mut x = 0x2545_F491u32;
+        for round in 0..64 {
+            let mut bad = aob.clone();
+            for _ in 0..8 {
+                x ^= x << 13;
+                x ^= x >> 17;
+                x ^= x << 5;
+                let i = x as usize % bad.len();
+                bad[i] ^= 1 << (x >> 29);
+            }
+            try_all(&format!("{}: flips {round}", s.name), bad);
+        }
+        let at = payloads(&aob);
+        for &(pes, p) in at.iter().take(3) {
+            // PES length, AOB header size (after the sub-stream id and counter), format bytes
+            for (field, width) in [(pes + 4, 2usize), (p + 2, 2), (p + 7, 1), (p + 8, 1), (p + 10, 1)] {
+                for v in [0u16, 1, 0x7F, 0xFF, 0x7FFF, 0xFFFF] {
+                    let mut bad = aob.clone();
+                    let bytes = v.to_be_bytes();
+                    bad[field..field + width].copy_from_slice(&bytes[2 - width..]);
+                    try_all(&format!("{}: field {field} = {v:#x}", s.name), bad);
+                }
+            }
+        }
+    }
+}

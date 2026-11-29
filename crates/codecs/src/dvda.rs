@@ -33,6 +33,21 @@ pub enum Speaker {
     RearCenter,
 }
 
+impl Speaker {
+    /// The loudspeaker's short name, as the media info lists it (`"L"`, `"LFE"`, `"Ls"` …).
+    pub fn name(self) -> &'static str {
+        match self {
+            Speaker::Left => "L",
+            Speaker::Right => "R",
+            Speaker::Center => "C",
+            Speaker::Lfe => "LFE",
+            Speaker::RearLeft => "Ls",
+            Speaker::RearRight => "Rs",
+            Speaker::RearCenter => "Cs",
+        }
+    }
+}
+
 use Speaker::{Center as C, Left as L, Lfe as LFE, RearCenter as RC, RearLeft as RL, RearRight as RR, Right as R};
 
 /// Group 1 loudspeakers by channel assignment (VLC `p_aob_group1`).
