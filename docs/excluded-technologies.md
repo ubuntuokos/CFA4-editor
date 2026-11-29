@@ -84,36 +84,34 @@ A „Kapu” oszlop értéke: `igen`, `nem` vagy `tulajdonosi döntés kell`. Ha
 | EX-039 | libdcp / DCP-o-matic linkelése a CFA4-folyamatba (FFI) | STAB | igen | DCP-mastering; külön folyamatként megengedett (ADR 0011) | `docs/adr/ADR-0011-dcpomatic-external-mastering.md`; `docs/plans/CFA4-DCPOMATIC-001-FINAL-1.0.md` | feltételesen kizárva |
 | EX-040 | Meilisearch (külön keresőmotor) | INTEG | igen | BacklotHub-keresés | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-07-SEARCH-2026-11-11.md` | kizárva |
 | EX-041 | Második adatbázismotor (pl. redb tartós jobtárként, SQLite a PostgreSQL mellett) | INTEG, TULAJ | nem | jobtár, BacklotHub, Media Intelligence (PostgreSQL a döntés) | `docs/adr/ADR-0016-backlothub-konfliktuskezeles.md`; `docs/plans/CFA4-TASKSTORE-PG-001.md`; `docs/plans/CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1.md` | kizárva |
-| EX-042 | SpiffWorkflow (BPMN-motor) | INTEG | tulajdonosi döntés kell | BacklotHub workflow-motor; az elvetés oka a forrásban nincs kifejtve | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-04-WORKFLOW-ENGINE-MAG-2026-11-11.md` | kizárva |
+| EX-042 | SpiffWorkflow (BPMN-motor) | INTEG | igen | BacklotHub workflow-motor; második motor lenne a saját mellett | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-04-WORKFLOW-ENGINE-MAG-2026-11-11.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 | EX-043 | OpenRV, xSTUDIO beágyazása | INTEG | igen | review és jóváhagyás (saját dekódert hozna a Rust-motor mellé); mintaként használható | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-13-REVIEW-APPROVAL-2026-11-21.md`; `docs/plans/backlothub/CFA4-BACKLOTHUB-G3-FUGGOSEG-ES-LICENCNYILVANTARTAS-2026-11-21.md` | kizárva |
 | EX-044 | PyAV (második libav ABI) | INTEG | igen | render-alrendszer | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A7, A11 | kizárva |
-| EX-045 | MoviePy, Manim, VidGear (8 bites csővezeték) | MIN | tulajdonosi döntés kell | render-alrendszer | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11 | kizárva |
-| EX-046 | Movis | MIN | tulajdonosi döntés kell | render-alrendszer (mozis láncba nem) | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11 | kizárva |
+| EX-045 | MoviePy, Manim, VidGear (8 bites csővezeték) | MIN | tulajdonosi döntés kell | mozis render-láncban nem; előnézetben vagy 8 bites forrás útvonalán csak külön tervvel, tételenként (D2); a render-terv csak az aktuális ciklusából zárta ki; | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
+| EX-046 | Movis | MIN | tulajdonosi döntés kell | mozis render-láncban nem; előnézetben vagy 8 bites forrás útvonalán csak külön tervvel, tételenként (D2); a render-terv csak az aktuális ciklusából zárta ki; (mozis láncba nem) | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 | EX-047 | Lumen / Lumiscia (kísérleti Vulkan GPU-benchmark) | ELÉR | igen | render-benchmark; csak ebből a ciklusból kizárva | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` | kizárva |
 | EX-048 | MLT a termékben (az FFmpeg 9 + MLT 7 motorjavaslat) | INTEG, TULAJ | nem | termék; MLT csak teszt-orákulumként | `docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md` | kizárva |
-| EX-049 | OxiMedia mint egész (a CIEDE2000/SSIM átírása megengedett) | INTEG | tulajdonosi döntés kell | média-alrendszer; az ok a forrásban nincs kifejtve, újraértékelés 2027 elején | `docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`; `docs/audit/RENDER-F0a-BASELINE-2026-11-14.md` | kizárva |
-| EX-050 | Natron kódja (`openfx-misc`) és a Natron mint kimenet-orákulum | PLAT, ELÉR | tulajdonosi döntés kell | OFX-effektek; régebbi Qt-re épül, a referenciagépen nem fut; új tulajdonosi döntés kell | `docs/adr/ADR-0003-aswf-and-conversion-sources.md` | kizárva |
+| EX-049 | OxiMedia mint egész (a CIEDE2000/SSIM átírása megengedett) | INTEG | igen | média-alrendszer; második médiamotor lenne, újraértékelés 2027 elején | `docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`; `docs/audit/RENDER-F0a-BASELINE-2026-11-14.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
+| EX-050 | Natron kódja (`openfx-misc`) és a Natron mint kimenet-orákulum | PLAT, ELÉR | nem | OFX-effektek; régebbi (Qt4) Qt-re épül, a referenciagépen nem fut; átvétel csak új tulajdonosi döntéssel (ADR 0003) | `docs/adr/ADR-0003-aswf-and-conversion-sources.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 | EX-051 | asdcplib libphdr (kísérleti PHDR) | ELÉR | igen | DCP; alaptelepítésből kizárva, későbbi kutatási döntés | `docs/plans/CFA4-CINECERT-001-v2.3.md` | kizárva |
 | EX-052 | DNEG OpenVDB- és USD-forkok, `dneg/openvdb_points_dev` (az upstream ASWF-projektek használandók) | ELÉR | igen | VFX, 3D | `docs/plans/CFA4-DNEG-TECHNOLOGY-ADAPTATION-001-AUDIT-D1-D9.md` | kizárva |
 | EX-053 | DNEG AAF SDK | INTEG | igen | interchange; a meglévő AAF-tervek fedik az igényt | `docs/plans/CFA4-DNEG-TECHNOLOGY-ADAPTATION-001-AUDIT-D1-D9.md` F4 | kizárva |
 | EX-054 | WPE WebKit (böngészőforrás) | ELÉR | igen | élő stúdió; nincs az Ubuntu 26.04-ben, a Qt WebEngine váltotta | `docs/plans/CFA4-LIVE-STUDIO-001.md` D3 | kizárva |
 | EX-055 | Ubuntu `libdav2d1` csomag (0.0.1) | ELÉR | igen | AV2-dekódolás; a dav2d rögzített commitról épül | `docs/adr/ADR-0010-av2-external-decoder.md` | kizárva |
 | EX-056 | AMF Video Quality Enhancer (`vf_vqe_amf`) és `frc_amf` | ELÉR | igen | FFmpeg-build; csak Windowson épül | `docs/plans/CFA4-FFMPEG-9.1-001.md` | kizárva |
-| EX-057 | Sony RAW X-OCN AMA Plugin (nablet) | ELÉR, LIC | tulajdonosi döntés kell | kamera-RAW; zárt, csak macOS-re és Windowsra, Linuxos SDK nincs | `docs/plans/CFA4-PROCODEC-002-2026-11-11.md` | kizárva |
-| EX-058 | Az upstream segédkönyvtár-gyűjtemény opcionális DWG-hídja (MPL-2.0, harmadik fél) | INTEG | tulajdonosi döntés kell | donor-átvétel; az ok a forrásban nincs kifejtve | `docs/plans/CFA4-VFX-001-VFX-0B-DONOR-LICENCE-AUDIT.md` | kizárva |
+| EX-057 | Sony RAW X-OCN AMA Plugin (nablet) | ELÉR, LIC | nem | kamera-RAW; zárt, csak macOS-re és Windowsra; Linuxos SDK esetén új tulajdonosi döntés a BRAW-kivétel mintájára | `docs/plans/CFA4-PROCODEC-002-2026-11-11.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
+| EX-058 | Az upstream segédkönyvtár-gyűjtemény opcionális DWG-hídja (MPL-2.0, harmadik fél) | INTEG | tulajdonosi döntés kell | donor-átvétel; előbb a mögöttes DWG-könyvtár licencvizsgálata, utána besorolás (nyílt: `INTEG`, Kapu: igen; zárt: `LIC`, Kapu: nem) | `docs/plans/CFA4-VFX-001-VFX-0B-DONOR-LICENCE-AUDIT.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 
-## Tulajdonosi döntésre váró besorolások
+## Tulajdonosi döntések a besorolásokról
 
-A `tulajdonosi döntés kell` tételeknél a forrás nem mondja ki egyértelműen az okot, vagy a forrás
-maga kér új tulajdonosi döntést. Ezeket a teljesítménykapu alá nem lehet automatikusan bevonni:
+A 2026-11-29-i döntések ([CFA4-EXCLUSION-REGISTER-001-DONTESEK](plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md),
+a javaslatok szerint elfogadva): EX-042 és EX-049 `INTEG`, Kapu: igen; EX-050 és EX-057 Kapu: nem.
 
-- **EX-042 SpiffWorkflow, EX-049 OxiMedia, EX-058 DWG-híd:** az elvetés oka nincs kifejtve; a
-  javasolt kategória (`INTEG`) feltételezés.
-- **EX-045, EX-046 (8 bites Python-videókönyvtárak):** `MIN` – a D2 szerint tételenként dönt a
-  tulajdonos.
-- **EX-050 Natron:** az ADR 0003 kifejezetten új tulajdonosi döntést kér az átvételhez.
-- **EX-057 Sony X-OCN:** ha Linuxos SDK jelenne meg, az zárt komponens lenne; a BRAW-kivétel
-  mintájára csak tulajdonosi döntéssel.
+Továbbra is tulajdonosi döntéshez kötött:
+
+- **EX-058 DWG-híd:** a mögöttes DWG-könyvtár licencvizsgálata után kap végleges besorolást.
+- **EX-045, EX-046 (8 bites Python-videókönyvtárak):** a mozis láncban nem használhatók; más
+  útvonalon tételenként dönt a tulajdonos (D2).
 
 ## Átvizsgálási jegyzőkönyv (R1)
 
