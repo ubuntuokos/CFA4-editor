@@ -3939,6 +3939,13 @@
    "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "hls_out.rs",
+   "name": "HlsRendition"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "EncodedPacket"
   },
@@ -3976,6 +3983,13 @@
    "kind": "enum",
    "module": "lib.rs",
    "name": "H264Pass"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "HlsRung"
   },
   {
    "class": "other",
