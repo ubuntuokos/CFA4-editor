@@ -125,6 +125,12 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
       a `docs/plans/` mappába, és ettől kezdve a repóbeli fájl az irányadó.
     - A tervek egymásra és a repó fájljaira repóbeli relatív hivatkozással mutatnak, nem külső
       dokumentumra.
+    - **Jóváhagyás előtt md-fájl, PR csak utána** (tulajdonosi döntés, 2026-11-29,
+      [`plans/CFA4-SKILLS-PLAN-001-FINAL-1.0.md`](plans/CFA4-SKILLS-PLAN-001-FINAL-1.0.md) D1). A terv
+      jóváhagyásra Markdown-fájlként megy a tulajdonosnak: a munkamenet saját ágán, a `docs/plans/`
+      alatt commitolva, és a projekt fájljai között csatolva, hogy a tulajdonos az alkalmazásban
+      olvashassa. A terv szövege nem a PR leírásában van. PR csak a jóváhagyás után nyílik; a
+      leírása a fájlra mutat. A jóváhagyott változat állapotsora és fájlneve FINAL lesz.
 
 12. **Átadás másik munkamenetnek** (tulajdonosi döntés, 2026-11-14). Ha a tulajdonos egy nyitott
     PR-t egy másik munkamenetre bíz (például egy új beszélgetésben: „jóváhagyom, vidd tovább”):
