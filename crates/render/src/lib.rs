@@ -636,11 +636,15 @@ fn plain_layer(frame: &Arc<VideoFrame>, n: usize, opacity: f32, blend: Blend) ->
             let (r, px) = frame.to_linear_f32_region(n, None, r);
             Layer::Region { image: Image { w: r.w, h: r.h, px }, x: r.x, y: r.y, opacity, blend }
         }
-        None if matches!(frame.data, PixelData::Yuv8 { alpha: None, .. }) => Layer::Frame { frame: Arc::clone(frame), n, opacity, blend },
+        None if matches!(frame.data, PixelData::Yuv8 { alpha: None, .. }) || matches!(&frame.data, PixelData::Gpu(g) if g.bits == 8) => {
+            Layer::Frame { frame: Arc::clone(frame), n, opacity, blend }
+        }
         None => {
             let (w, h, px) = frame.to_linear_f32_decimated(n);
-            let opaque =
-                matches!(frame.data, PixelData::Yuv8 { alpha: None, .. } | PixelData::Yuv16 { alpha: None, .. } | PixelData::Rgb16 { alpha: None, .. });
+            let opaque = matches!(
+                frame.data,
+                PixelData::Yuv8 { alpha: None, .. } | PixelData::Yuv16 { alpha: None, .. } | PixelData::Rgb16 { alpha: None, .. } | PixelData::Gpu(_)
+            );
             Layer::Full { image: Image { w, h, px }, opacity, blend, opaque }
         }
     }

@@ -1770,6 +1770,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-color",
  "cfa4-time",
+ "log",
  "rayon",
  "serde",
  "serde_json",

@@ -366,7 +366,11 @@ file ──► codecs (MP4/MOV, MKV, audio)        demux + decode, GOP-aware see
   the Vulkan adapter whose device UUID is CUDA device 0's (the GPU NVDEC decodes on), so on a
   machine with two NVIDIA cards the compositor no longer depends on wgpu's default choice. A
   selector that picks nothing, a software rasteriser or panics leaves the default adapter; the
-  device enables `VULKAN_EXTERNAL_MEMORY_FD` where the adapter has it.
+  device enables `VULKAN_EXTERNAL_MEMORY_FD` where the adapter has it. The frame side is in place
+  too: `PixelData::Gpu` (`cfa4_frame::gpu`) is a decoded picture that stays in GPU memory; the GPU
+  compositor unpacks a `cfa4_gpu::shared::SharedBiplanar` on its own device into the planar textures
+  a host upload would make (bit for bit), and every other consumer works on `VideoFrame::host()`,
+  the planar copy downloaded once through `cfa4_frame::biplanar` (the decoders' own conversion).
   Decoders run slices on rayon, so an export worker waiting inside a decode can pick up another
   frame of the same source. A request that finds the shared decoder busy decodes with a private
   decoder.

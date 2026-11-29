@@ -349,6 +349,8 @@ fn register_gstreamer() {
 fn hash_samples(hash: &mut sha2::Sha256, frame: &cfa4_frame::VideoFrame) {
     use cfa4_frame::PixelData;
     use sha2::Digest;
+    // a GPU picture hashes as its host copy (the same samples)
+    let frame = &*frame.host();
     hash.update(frame.width.to_le_bytes());
     hash.update(frame.height.to_le_bytes());
     let wide = |hash: &mut sha2::Sha256, plane: &[u16]| plane.iter().for_each(|s| hash.update(s.to_le_bytes()));
@@ -373,6 +375,7 @@ fn hash_samples(hash: &mut sha2::Sha256, frame: &cfa4_frame::VideoFrame) {
             hash.update(format!("rgb16 bits={bits} alpha={}", alpha.is_some()));
             planes.iter().chain(alpha).for_each(|p| wide(hash, p));
         }
+        PixelData::Gpu(_) => {}
     }
 }
 

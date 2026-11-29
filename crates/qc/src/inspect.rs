@@ -222,6 +222,8 @@ fn mp4_facts(file: &Mp4File) -> Mp4Facts {
 }
 
 fn frame_hash(f: &VideoFrame) -> u64 {
+    // a GPU picture hashes as its host copy
+    let f = &*f.host();
     let mut h = DefaultHasher::new();
     (f.width, f.height).hash(&mut h);
     match &f.data {
@@ -235,6 +237,7 @@ fn frame_hash(f: &VideoFrame) -> u64 {
             planes.iter().for_each(|p| p.hash(&mut h));
             alpha.hash(&mut h);
         }
+        PixelData::Gpu(_) => {}
     }
     h.finish()
 }

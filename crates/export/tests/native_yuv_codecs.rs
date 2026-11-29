@@ -60,6 +60,7 @@ fn other_label(d: &PixelData) -> &'static str {
         PixelData::Yuv8 { .. } => "8-bit Y'CbCr",
         PixelData::Yuv16 { .. } => "Y'CbCr of another layout",
         PixelData::Rgb16 { .. } => "RGB16",
+        PixelData::Gpu(_) => "GPU picture",
     }
 }
 

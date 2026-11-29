@@ -38,6 +38,9 @@ impl PixelFormat {
             PixelData::Yuv8 { .. } => PixelFormat::Yuv8,
             PixelData::Yuv16 { .. } => PixelFormat::Yuv16,
             PixelData::Rgb16 { .. } => PixelFormat::Rgb16,
+            // a GPU picture is the format of its host copy
+            PixelData::Gpu(g) if g.bits == 8 => PixelFormat::Yuv8,
+            PixelData::Gpu(_) => PixelFormat::Yuv16,
         }
     }
 }
@@ -99,6 +102,10 @@ pub fn plan(from: PixelFormat, to: PixelFormat) -> Result<Conversion, Unsupporte
 /// description of the result is that of the new constructors (`ColorInfo::SRGB_FULL`), which is
 /// what `to_rgba8` and `to_linear_f32` produce.
 pub fn convert(frame: &VideoFrame, to: PixelFormat) -> Result<VideoFrame, Unsupported> {
+    if let PixelData::Gpu(_) = &frame.data {
+        // a GPU picture converts as its host copy (a "shared" result must hold host samples)
+        return convert(&frame.host(), to);
+    }
     let c = plan(PixelFormat::of(&frame.data), to)?;
     if c.cost == Cost::Share {
         return Ok(frame.clone());
