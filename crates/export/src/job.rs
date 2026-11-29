@@ -646,6 +646,12 @@ impl Exporter {
                     )?))
                 }
                 crate::Mpeg2Container::Bdmv => {
+                    if u64::from(peak) * 1000 + audio_bps > 48_000_000 {
+                        return Err(ExportError::Unsupported(format!(
+                            "Blu-ray: the video peak ({peak} kbps) and the audio ({} kbps) exceed the 48 Mbps of the transport stream",
+                            audio_bps / 1000
+                        )));
+                    }
                     let chapters: Vec<u64> = self.chapters.iter().map(|c| c.start_100ns * 9 / 1000).collect();
                     let channels = self.audio.as_ref().map_or(0, |a| a.channels);
                     Some(crate::mpeg_out::Disc::Bluray(crate::mpeg_out::bd_spec(

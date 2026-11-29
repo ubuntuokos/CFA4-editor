@@ -62,11 +62,14 @@ fn aspect(v: &Video) -> u8 {
 pub(crate) fn build(spec: &DiscSpec, scan: ClipScan) -> Result<Authored> {
     // the audio streams of the clip must be the ones described
     let audio_pids: Vec<u16> = scan.others.iter().map(|&(pid, _)| pid).collect();
-    if let Some(&(pid, t)) = scan.others.iter().find(|&&(_, t)| t != 0x81) {
-        return Err(Error::Spec(format!("stream type 0x{t:02X} on PID 0x{pid:04X}: only AC-3 audio (0x81) is described")));
+    if let Some(&(pid, t)) = scan.others.iter().find(|&&(_, t)| !matches!(t, 0x80 | 0x81)) {
+        return Err(Error::Spec(format!("stream type 0x{t:02X} on PID 0x{pid:04X}: only LPCM (0x80) and AC-3 (0x81) audio are described")));
     }
     if audio_pids.len() != spec.audio.len() {
         return Err(Error::Spec(format!("the clip carries {} audio streams, the spec describes {}", audio_pids.len(), spec.audio.len())));
+    }
+    if let Some((a, &(pid, t))) = spec.audio.iter().zip(scan.others.iter()).find(|(a, (_, t))| a.codec.stream_type() != *t) {
+        return Err(Error::Spec(format!("PID 0x{pid:04X} carries stream type 0x{t:02X}, the spec describes 0x{:02X}", a.codec.stream_type())));
     }
     let in_time = u32::try_from(scan.first_pts / 2).map_err(|_| Error::Spec("the presentation start is beyond 2^32 ticks of 45 kHz".into()))?;
     let out_time = u32::try_from((scan.last_pts + u64::from(spec.video.frame_ticks())) / 2)

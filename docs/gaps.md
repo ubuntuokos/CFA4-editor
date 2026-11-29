@@ -292,7 +292,7 @@ distributions are not targets.
 
 ## G13. Delivery formats
 
-- **Missing:** AV1 hardware export (software AV1 export exists, 8-bit and 10-bit HDR, #95), Blu-ray with H.264, interlaced pictures, LPCM / TrueHD audio, graphics and menus (#245 B2-B5), MPEG-2
+- **Missing:** AV1 hardware export (software AV1 export exists, 8-bit and 10-bit HDR, #95), Blu-ray with H.264 (#2067), TrueHD audio, graphics and menus (#245 B3-B5); Blu-ray MPEG-2 in the interlaced SD / 1080i formats and with LPCM audio is written (#245 B2), MPEG-2
   field pictures / dual prime (#274), P-STD / T-STD buffer models in the multiplexer (#277), field-aware scaling and field-rate rendering for interlaced export (#275), MP2 audio (#267), JPEG 2000 MXF
   (the `cfa4-j2k` encoder with the DCI 2K / 4K and IMF profiles exists, #81, #931; SMPTE DCP export is done, #115; IMF App 2E package export, #1011, with IMSC1 subtitles, captions or forced narrative, #1234),
   AS-10 / AS-11, XDCAM HD MXF, P2, PXR24 / B44 / DWA OpenEXR compression, MP3 audio,

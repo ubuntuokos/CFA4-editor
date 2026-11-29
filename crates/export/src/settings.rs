@@ -699,6 +699,7 @@ impl ExportSettings {
                 AudioCodec::Ac3
             }
             (Format::Mpeg2, AudioCodec::Ac3) if crate::Mpeg2Container::of(self).has_audio() => AudioCodec::Ac3,
+            (Format::Mpeg2, AudioCodec::Pcm) if crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Bdmv => AudioCodec::Pcm,
             (Format::Mpeg2, AudioCodec::Mp2) => AudioCodec::Mp2,
             (Format::Mpeg2, _) if crate::Mpeg2Container::of(self).is_transport() => AudioCodec::Aac,
             (Format::Mpeg2, _) => AudioCodec::Pcm,

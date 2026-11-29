@@ -744,6 +744,53 @@ fn an_interlaced_blu_ray_folder_lists_the_field_rate_and_reads_back_interlaced()
 }
 
 #[test]
+fn a_blu_ray_folder_carries_lpcm_that_ffmpeg_decodes() {
+    let (p, seq, m) = project();
+    for (channels, bits, layout) in [(2u32, 16u16, "stereo"), (6, 24, "5.1")] {
+        let dir = tmp(&format!("bdmv_lpcm{channels}"));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut s = bluray_settings(&dir);
+        s.audio.codec = AudioCodec::Pcm;
+        s.audio.channels = channels;
+        s.audio.bits = bits;
+        assert_eq!(s.audio_codec(), settings::AudioCodec::Pcm);
+        s.validate().unwrap();
+        export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let clip = Path::new(&dir).join("BDMV/STREAM/00000.m2ts");
+        let bytes = std::fs::read(&clip).unwrap();
+        assert_eq!(bytes.len() % 6144, 0, "whole aligned units");
+        // the PMT lists stream type 0x80 on the first audio PID (0x1100)
+        let pmt = bytes.chunks_exact(192).find(|c| c[5] == 0x41 && c[6] == 0x00).expect("PMT packet");
+        assert!(pmt.windows(5).any(|w| w == [0x80, 0xF1, 0x00, 0xF0, 0x00]), "LPCM on PID 0x1100");
+        // the clip information describes LPCM (coding type 0x80) of the channel layout
+        let clpi = std::fs::read(Path::new(&dir).join("BDMV/CLIPINF/00000.clpi")).unwrap();
+        let code = if channels == 2 { 3u8 } else { 6 };
+        assert!(clpi.windows(3).any(|w| w == [0x0A, 0x80, code << 4 | 1]), "audio attributes of {layout}");
+        if let Ok(out) = Command::new("ffprobe")
+            .args([
+                "-v",
+                "error",
+                "-select_streams",
+                "a:0",
+                "-show_entries",
+                "stream=codec_name,channels,sample_rate,bits_per_raw_sample",
+                "-of",
+                "csv=p=0",
+                clip.to_str().unwrap(),
+            ])
+            .output()
+        {
+            let text = String::from_utf8_lossy(&out.stdout).to_string();
+            assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+            assert!(text.contains("pcm_bluray") && text.contains(&format!("{channels}")) && text.contains("48000"), "{text}");
+        }
+        if let Ok(out) = Command::new("ffmpeg").args(["-v", "error", "-i", clip.to_str().unwrap(), "-map", "0:a:0", "-f", "null", "-"]).output() {
+            assert!(out.status.success() && out.stderr.is_empty(), "{}", String::from_utf8_lossy(&out.stderr));
+        }
+    }
+}
+
+#[test]
 fn blu_ray_refuses_what_a_disc_cannot_play() {
     let (p, seq, m) = project();
     let dir = tmp("bdrefused");
@@ -764,5 +811,23 @@ fn blu_ray_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.bitrate_kbps = 41_000).contains("40000"));
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
-    assert!(go(&|s| s.audio.codec = AudioCodec::Mp2).contains("AC-3"));
+    assert!(go(&|s| s.audio.codec = AudioCodec::Mp2).contains("AC-3 or LPCM"));
+    assert!(
+        go(&|s| {
+            s.audio.codec = AudioCodec::Pcm;
+            s.audio.sample_rate = Some(44_100);
+        })
+        .contains("kHz")
+    );
+    assert!(
+        go(&|s| {
+            s.audio.codec = AudioCodec::Pcm;
+            s.audio.channels = 6;
+            s.audio.bits = 24;
+            s.audio.sample_rate = Some(96_000);
+            s.bitrate_kbps = 40_000;
+            s.max_bitrate_kbps = Some(40_000);
+        })
+        .contains("48 Mbps")
+    );
 }

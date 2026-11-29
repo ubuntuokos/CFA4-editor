@@ -264,7 +264,19 @@ pub(crate) fn bd_spec(
             }
             vec![cfa4_bluray::Audio { codec: cfa4_bluray::AudioCodec::Ac3, channels: u8::try_from(channels).unwrap_or(2), language: *b"und" }]
         }
-        Some(_) => return Err(ExportError::Unsupported("Blu-ray export carries AC-3 audio (LPCM, DTS and TrueHD are not written yet)".into())),
+        Some(MpegAudio::Lpcm { sample_rate, channels: c, bits }) => {
+            if !matches!(*sample_rate, 48_000 | 96_000) {
+                return Err(ExportError::Unsupported(format!("Blu-ray LPCM runs at 48 or 96 kHz, not {sample_rate} Hz")));
+            }
+            if !matches!(*c, 1 | 2 | 6) {
+                return Err(ExportError::Unsupported(format!("Blu-ray LPCM audio is mono, stereo or 5.1, not {c} channels")));
+            }
+            if !matches!(*bits, 16 | 24) {
+                return Err(ExportError::Unsupported(format!("Blu-ray LPCM is 16 or 24 bits, not {bits}")));
+            }
+            vec![cfa4_bluray::Audio { codec: cfa4_bluray::AudioCodec::Lpcm, channels: u8::try_from(channels).unwrap_or(2), language: *b"und" }]
+        }
+        Some(_) => return Err(ExportError::Unsupported("Blu-ray export carries AC-3 or LPCM audio (DTS, TrueHD and MPEG audio are not written)".into())),
     };
     let mut starts = vec![0u64];
     starts.extend(chapters.iter().copied().filter(|c| *c > 0));
@@ -407,8 +419,12 @@ impl MpegMux {
             }
             Mpeg2Container::Bdmv => {
                 let mut streams = vec![MuxCodec::Mpeg2Video];
-                if matches!(audio, Some(MpegAudio::Ac3(_))) {
-                    streams.push(MuxCodec::Ac3);
+                match &audio {
+                    Some(MpegAudio::Ac3(_)) => streams.push(MuxCodec::Ac3),
+                    Some(MpegAudio::Lpcm { sample_rate, channels, bits }) => {
+                        streams.push(MuxCodec::LpcmBd { sample_rate: *sample_rate, channels: *channels, bits: *bits })
+                    }
+                    _ => {}
                 }
                 let mut mux = Muxer::new_bluray(out, &streams, mux_rate).map_err(mux_err)?;
                 if let Some(b) = video.and_then(|v| VideoBuffers::mpeg2(v.profile_and_level, v.vbv_buffer_bits, v.bit_rate)) {
@@ -498,6 +514,27 @@ impl MpegMux {
             return Ok(());
         }
         let (ch, bits) = (*channels as usize, *bits);
+        if self.bd.is_some() {
+            // Blu-ray LPCM: big-endian samples interleaved by channel (the muxer adds the unit header), in
+            // units of 1200 sample frames (25 ms at 48 kHz) at most
+            let format = if bits == 24 { crate::SampleFormat::Int24 } else { crate::SampleFormat::Int16 };
+            let bytes = if bits == 24 { 3 } else { 2 };
+            let mut at = 0;
+            while at < n {
+                let take = (n - at).min(1200);
+                let mut data = Vec::with_capacity(take * ch * bytes);
+                for i in at..at + take {
+                    for c in 0..ch {
+                        let v = format.quantise(planar.get(c).and_then(|p| p.get(i)).copied().unwrap_or(0.0));
+                        data.extend_from_slice(&v.to_be_bytes()[4 - bytes..]);
+                    }
+                }
+                m.write(1, &data, to_90k(self.samples + at as i64, i64::from(*sample_rate), 1), None, true).map_err(mux_err)?;
+                at += take;
+            }
+            self.samples += n as i64;
+            return Ok(());
+        }
         // the samples quantised like a WAV export's, interleaved, after a frame held back last time
         let format = if bits == 24 { crate::SampleFormat::Int24 } else { crate::SampleFormat::Int16 };
         let held = self.pending.len() / ch.max(1);

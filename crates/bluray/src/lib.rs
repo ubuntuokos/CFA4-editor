@@ -140,12 +140,15 @@ impl Video {
 pub enum AudioCodec {
     /// Dolby Digital (stream type 0x81).
     Ac3,
+    /// Blu-ray LPCM (stream type 0x80).
+    Lpcm,
 }
 
 impl AudioCodec {
     fn stream_type(self) -> u8 {
         match self {
             AudioCodec::Ac3 => 0x81,
+            AudioCodec::Lpcm => 0x80,
         }
     }
 }

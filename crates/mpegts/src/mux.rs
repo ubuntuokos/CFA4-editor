@@ -57,6 +57,10 @@ pub enum MuxCodec {
     /// 20 or 24 bits. 16-bit samples are interleaved; 20- and 24-bit units are whole groups of two
     /// sample frames: the upper 16 bits of all the group's samples, then their low 4 / 8 bits.
     LpcmDvd { sample_rate: u32, channels: u32, bits: u32 },
+    /// Blu-ray LPCM (BDAV transport streams): stream type 0x80, 1, 2 or 6 channels at 48, 96 or 192
+    /// kHz, 16 or 24 bits, big-endian samples interleaved by channel. Every unit holds whole sample
+    /// frames; the muxer puts the 4-byte BD LPCM header in front of it.
+    LpcmBd { sample_rate: u32, channels: u32, bits: u32 },
     /// MPEG-1 / MPEG-2 audio frames (layers I-III): stream type 0x04, PES stream ids 0xC0….
     MpegAudio,
     /// AC-3 frames: stream type 0x81 with the `AC-3` registration in transport streams, DVD
@@ -216,6 +220,14 @@ impl<W: Write> Muxer<W> {
                 (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::LpcmDvd { .. }) => {
                     return Err(MuxError::Unsupported("DVD LPCM is written to program streams only".into()));
                 }
+                (MuxFormat::Ps, MuxCodec::LpcmBd { .. }) => {
+                    return Err(MuxError::Unsupported("Blu-ray LPCM is written to transport streams only".into()));
+                }
+                (_, MuxCodec::LpcmBd { sample_rate, channels, bits }) => {
+                    if bd_lpcm_rate_code(sample_rate).is_none() || !matches!(channels, 1 | 2 | 6) || !matches!(bits, 16 | 24) {
+                        return Err(MuxError::Unsupported(format!("Blu-ray LPCM has no {channels} channels of {bits} bits at {sample_rate} Hz")));
+                    }
+                }
                 (_, MuxCodec::LpcmDvd { sample_rate, channels, bits }) => {
                     if lpcm_rate_code(sample_rate).is_none() || !(1..=8).contains(&channels) || lpcm_quant_code(bits).is_none() {
                         return Err(MuxError::Unsupported(format!("DVD LPCM has no {channels} channels of {bits} bits at {sample_rate} Hz")));
@@ -282,9 +294,11 @@ impl<W: Write> Muxer<W> {
     /// `streams` are H.264 or MPEG-2 video and AC-3 or MPEG audio; the multiplex rate is capped at
     /// 48 Mbit/s.
     pub fn new_bluray(out: W, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
-        if let Some(c) = streams.iter().find(|c| !matches!(c, MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Ac3 | MuxCodec::MpegAudio)) {
+        if let Some(c) =
+            streams.iter().find(|c| !matches!(c, MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Ac3 | MuxCodec::MpegAudio | MuxCodec::LpcmBd { .. }))
+        {
             return Err(MuxError::Unsupported(format!(
-                "{c:?} is not in the Blu-ray application format subset written here (MPEG-2 or H.264 video, AC-3 or MPEG audio)"
+                "{c:?} is not in the Blu-ray application format subset written here (MPEG-2 or H.264 video, AC-3, LPCM or MPEG audio)"
             )));
         }
         let mut m = Self::new(out, MuxFormat::M2ts, streams, mux_rate.min(BD_MAX_MUX_RATE))?;
@@ -295,7 +309,7 @@ impl<W: Write> Muxer<W> {
             s.pid = if s.codec.is_video() {
                 video += 1;
                 BD_VIDEO_PID + video - 1
-            } else if matches!(s.codec, MuxCodec::Ac3 | MuxCodec::MpegAudio | MuxCodec::AacAdts) {
+            } else if matches!(s.codec, MuxCodec::Ac3 | MuxCodec::MpegAudio | MuxCodec::AacAdts | MuxCodec::LpcmBd { .. }) {
                 audio += 1;
                 BD_AUDIO_PID + audio - 1
             } else {
@@ -410,6 +424,17 @@ impl<W: Write> Muxer<W> {
                 st.codec
             )));
         }
+        let lpcm_header;
+        let data = if let MuxCodec::LpcmBd { sample_rate, channels, bits } = st.codec {
+            let frame = (channels * bits / 8) as usize;
+            if data.is_empty() || !data.len().is_multiple_of(frame) {
+                return Err(MuxError::Unsupported(format!("stream {stream}: a Blu-ray LPCM unit is whole sample frames ({frame} bytes each)")));
+            }
+            lpcm_header = bd_lpcm_unit(sample_rate, channels, bits, data);
+            &lpcm_header[..]
+        } else {
+            data
+        };
         let dts = dts.unwrap_or(pts);
         if !(-Self::DELAY..1 << 40).contains(&pts) || !(-Self::DELAY..=pts).contains(&dts) {
             return Err(MuxError::Unsupported(format!("timestamps out of range: pts {pts}, dts {dts}")));
@@ -716,13 +741,18 @@ impl<W: Write> Muxer<W> {
         pat.extend_from_slice(&[0, 1, 0xE0 | (self.pmt_pid >> 8) as u8, self.pmt_pid as u8]);
         let pcr_pid = self.pcr_pid().unwrap_or(0x1FFF);
         let mut pmt = vec![0x02, 0, 0, 0x00, 0x01, 0xC1, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
+        if self.bluray {
+            // program-level registration descriptor `HDMV`: how demuxers tell a Blu-ray stream (LPCM, type 0x80)
+            pmt[11] = 6;
+            pmt.extend_from_slice(&[0x05, 4, b'H', b'D', b'M', b'V']);
+        }
         for s in &self.streams {
             let st = match s.codec {
                 MuxCodec::Mpeg2Video => 0x02,
                 MuxCodec::H264 => 0x1B,
                 MuxCodec::Hevc => 0x24,
                 MuxCodec::AacAdts => 0x0F,
-                MuxCodec::LpcmDvd { .. } => 0x80,
+                MuxCodec::LpcmDvd { .. } | MuxCodec::LpcmBd { .. } => 0x80,
                 MuxCodec::MpegAudio => 0x04,
                 MuxCodec::Ac3 => 0x81,
             };
@@ -919,7 +949,7 @@ fn stream_id(codec: MuxCodec) -> u8 {
     match codec {
         MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Hevc => 0xE0,
         MuxCodec::AacAdts | MuxCodec::MpegAudio => 0xC0,
-        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 => 0xBD,
+        MuxCodec::LpcmDvd { .. } | MuxCodec::LpcmBd { .. } | MuxCodec::Ac3 => 0xBD,
     }
 }
 
@@ -976,6 +1006,32 @@ fn timestamp(prefix: u8, t: i64) -> [u8; 5] {
 
 /// A PES packet of `u` (its timestamps when `stamped`), `prefix` bytes before the payload. The
 /// length field is 0 (unbounded) for a video packet too long for it.
+/// The sampling frequency code of the BD LPCM header.
+fn bd_lpcm_rate_code(rate: u32) -> Option<u8> {
+    match rate {
+        48_000 => Some(1),
+        96_000 => Some(4),
+        192_000 => Some(5),
+        _ => None,
+    }
+}
+
+/// A BD LPCM unit: the 4-byte header (payload size, channel assignment, sampling frequency, bits per
+/// sample, start flag) and the samples. Channel assignment: 1 mono, 3 stereo, 9 5.1.
+fn bd_lpcm_unit(sample_rate: u32, channels: u32, bits: u32, samples: &[u8]) -> Vec<u8> {
+    let assignment: u32 = match channels {
+        1 => 1,
+        2 => 3,
+        _ => 9,
+    };
+    let quant: u32 = if bits == 16 { 1 } else { 3 };
+    let header = (samples.len() as u32) << 16 | assignment << 12 | u32::from(bd_lpcm_rate_code(sample_rate).unwrap_or(1)) << 8 | quant << 6;
+    let mut out = Vec::with_capacity(4 + samples.len());
+    out.extend_from_slice(&header.to_be_bytes());
+    out.extend_from_slice(samples);
+    out
+}
+
 fn pes_packet(id: u8, u: &Unit, stamped: bool, prefix: &[u8], stuffing: usize) -> Vec<u8> {
     let mut h = Vec::with_capacity(19);
     let both = stamped && u.dts != u.pts;
