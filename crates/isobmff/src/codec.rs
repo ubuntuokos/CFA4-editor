@@ -215,6 +215,8 @@ pub enum CodecConfig {
     Dts {
         ddts: Vec<u8>,
     },
+    /// DTS-UHD (`dtsx` Profile 2, `dtsy` Profile 3): the `udts` box (ETSI TS 103 491 Annex B).
+    DtsUhd(crate::dts_uhd::DtsUhdConfig),
     /// Dolby TrueHD (`mlpa`); `dmlp` payload.
     TrueHd {
         dmlp: Vec<u8>,
@@ -251,6 +253,7 @@ impl CodecConfig {
             CodecConfig::Ac3 { .. } => "ac3",
             CodecConfig::Eac3 { .. } => "eac3",
             CodecConfig::Dts { .. } => "dts",
+            CodecConfig::DtsUhd(_) => "dts-uhd",
             CodecConfig::TrueHd { .. } => "truehd",
             CodecConfig::Timecode(_) => "timecode",
             CodecConfig::Unknown { .. } => "unknown",
@@ -930,6 +933,8 @@ fn is_audio_fourcc(f: &[u8; 4]) -> bool {
             | b"dtsc"
             | b"dtsh"
             | b"dtsl"
+            | b"dtsx"
+            | b"dtsy"
             | b"mlpa"
             | b".mp3"
             | b".mp2"
@@ -1102,6 +1107,10 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
             b"ac-3" => CodecConfig::Ac3 { dac3: get(b"dac3").unwrap_or(&[]).to_vec() },
             b"ec-3" => CodecConfig::Eac3 { dec3: get(b"dec3").unwrap_or(&[]).to_vec() },
             b"dtsc" | b"dtsh" | b"dtsl" => CodecConfig::Dts { ddts: get(b"ddts").unwrap_or(&[]).to_vec() },
+            b"dtsx" | b"dtsy" => match get(b"udts") {
+                Some(p) => CodecConfig::DtsUhd(crate::dts_uhd::DtsUhdConfig::parse(p)?),
+                None => unknown(),
+            },
             b"mlpa" => CodecConfig::TrueHd { dmlp: get(b"dmlp").unwrap_or(&[]).to_vec() },
             b"lpcm" | b"sowt" | b"twos" | b"in24" | b"in32" | b"fl32" | b"fl64" | b"raw " | b"NONE" => CodecConfig::Pcm(qt_pcm(f, &a)),
             b"ipcm" | b"fpcm" => {
@@ -1398,6 +1407,12 @@ impl SampleEntry {
     pub fn aac(asc: Vec<u8>, channels: u32, sample_rate: u32) -> Self {
         Self::audio(FourCc(*b"mp4a"), CodecConfig::Aac(AacConfig::from_asc(asc)), channels, sample_rate as f64, 16)
     }
+    /// DTS-UHD entry (`dtsx` for Profile 2, `dtsy` for Profile 3) with its `udts` box.
+    pub fn dts_uhd(cfg: crate::dts_uhd::DtsUhdConfig) -> Self {
+        let fourcc = if cfg.decoder_profile >= 3 { *b"dtsy" } else { *b"dtsx" };
+        let (channels, rate) = (cfg.channel_mask.count_ones().max(2), f64::from(cfg.sample_rate()));
+        Self::audio(FourCc(fourcc), CodecConfig::DtsUhd(cfg), channels, rate, 16)
+    }
     /// FLAC entry (`fLaC` + `dfLa`) from the 34-byte STREAMINFO body: the only metadata block.
     pub fn flac(streaminfo: &[u8; 34]) -> Self {
         let mut blocks = vec![0x80, 0, 0, 34];
@@ -1631,6 +1646,7 @@ impl SampleEntry {
                 b.leaf(b"esds", &esds_payload(0xA9, &[], 0, 0, 0));
             }
             CodecConfig::Dts { ddts } if !ddts.is_empty() => b.leaf(b"ddts", ddts),
+            CodecConfig::DtsUhd(c) => b.leaf(b"udts", &c.udts),
             CodecConfig::TrueHd { dmlp } => b.leaf(b"dmlp", dmlp),
             CodecConfig::Pcm(p) if !qt => {
                 let m = b.start_full(b"pcmC", 0, 0);
