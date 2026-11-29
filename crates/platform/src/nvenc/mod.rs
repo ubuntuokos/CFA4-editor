@@ -317,7 +317,7 @@ impl Nvenc {
         }
         // NVENC wants a GOP longer than the B-frame pattern: HEVC with a keyframe every one or two
         // pictures is simply written without B-frames (H.264 keeps declining those, to the software encoder)
-        let room_for_bframes = codec == Codec::H264 || cfg.keyint > cfg.bframes + 1;
+        let room_for_bframes = codec == Codec::H264 || cfg.keyint > cfg.bframes.saturating_add(1);
         let bframes = if cfg.bframes <= 1 {
             u32::from(cfg.bframes == 1 && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes)
         } else if cfg.profile == Profile::Baseline {

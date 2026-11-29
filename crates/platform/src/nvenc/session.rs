@@ -190,7 +190,7 @@ pub struct Tuning13 {
 impl Tuning13 {
     /// Say why `bframes` B-frames between references do not suit these options, or `Ok`.
     pub fn check_pattern(&self, codec: Codec, bframes: u32) -> Result<(), String> {
-        if self.bframe_refs && (bframes == 0 || !(bframes + 1).is_power_of_two()) {
+        if self.bframe_refs && (bframes == 0 || !bframes.saturating_add(1).is_power_of_two()) {
             return Err(format!("hierarchical B-frame references need 1, 3 or 7 B-frames (the pattern a power of two long), not {bframes}"));
         }
         if self.temporal_filter && codec != Codec::Hevc {
@@ -931,7 +931,7 @@ mod tuning_tests {
         for ok in [1, 3, 7] {
             assert!(refs.check_pattern(Codec::Hevc, ok).is_ok(), "{ok}");
         }
-        for bad in [0, 2, 4, 5] {
+        for bad in [0, 2, 4, 5, u32::MAX] {
             assert!(refs.check_pattern(Codec::Hevc, bad).is_err(), "{bad}");
         }
         assert!(tf.check_pattern(Codec::Hevc, 3).unwrap_err().contains("at least 4"));
