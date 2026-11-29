@@ -415,6 +415,7 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, packet_size: usize, sync_off
                             language: language(desc),
                             units: Vec::new(),
                             lpcm: None,
+                            aob: None,
                             pes_packets: 0,
                             skipped_bytes: 0,
                         };

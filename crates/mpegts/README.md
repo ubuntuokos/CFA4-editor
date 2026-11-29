@@ -13,6 +13,7 @@ oracle.
 | ISO/IEC 11172-1 | 1993 | MPEG-1 system streams (pack header, PES header stuffing / STD buffer / timestamps) |
 | Blu-ray / AVCHD BDAV MPEG-2 TS layout (192-byte source packets with a 4-byte TP_extra_header; registration `HDMV`; stream types 0x80-0x92) | public descriptions | `.m2ts` / `.mts` |
 | DVD-Video private stream 1 sub-stream layout (AC-3 / DTS 0x80-0x8F with a 3-byte header, LPCM 0xA0-0xAF with a 6-byte header, sub-pictures 0x20-0x3F) | public descriptions | `.vob` |
+| DVD-Audio AOB LPCM header (private stream 1 sub-stream 0xA0: continuity counter, header size, first-unit pointer, per-group sample size and rate, channel assignment) | public descriptions (dvd-audio.sourceforge.net `spec/aob.shtml`) | `.aob` (`open_dvd_audio`) |
 | ETSI EN 300 468 (descriptors 0x56, 0x59, 0x6A, 0x7A, 0x7B), ATSC A/52 Annex A (AC-3 in TS) | — | identifying private PES streams |
 | ISO/IEC 11172-3, 13818-3 (frame headers), ISO/IEC 13818-7 (ADTS), 14496-3 (LOAS), ATSC A/52 (syncinfo, E-AC-3 frmsiz) | — | audio frame lengths for splitting |
 
@@ -36,7 +37,8 @@ let au: Vec<u8> = file.read_unit(&bytes, v, 0)?;      // the first access unit
   types for elementary stream ids), padding, private stream 2 (DVD navigation) skipped, private
   stream 1 split by sub-stream id. Garbage resynchronises on the next pack or PES start code.
 - **Streams**: MPEG-1/2 video, H.264, HEVC, MPEG audio, AAC (ADTS, LATM/LOAS), AC-3, E-AC-3,
-  DTS, TrueHD, Blu-ray LPCM, DVD LPCM (format from the sub-stream header), PGS / DVB / teletext
+  DTS, TrueHD, Blu-ray LPCM, DVD LPCM (format from the sub-stream header), DVD-Audio LPCM
+  (`open_dvd_audio`: the AOB header with both channel groups), PGS / DVB / teletext
   subtitles; ISO 639 language from the PMT.
 - **Access units**, found while the file is scanned (one pass, streaming; only a few bytes of
   each stream are buffered):
