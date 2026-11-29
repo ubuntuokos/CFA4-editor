@@ -180,3 +180,79 @@ fn streaming_encoder_and_block_writer_match_the_one_shot_forms() {
     assert_eq!(planes, whole.channels);
     assert_eq!(file, one_shot);
 }
+
+/// Every header field set to hostile values (sizes, offsets, sample and channel counts):
+/// the readers return an error or a file, never panic.
+#[test]
+fn hostile_header_fields_never_panic() {
+    let dsd = Dsd { rate: DSD64, samples: 8 * 3000, channels: vec![noise(3000, 21), noise(3000, 22)], container: Container::Dsf };
+    let values: [u64; 6] = [0, 1, 0x7FFF_FFFF, 0xFFFF_FFFF, u64::MAX / 2, u64::MAX];
+    // DSF: DSD chunk size, fmt size, format id, channel type, channels, rate, bits, samples,
+    // block size, data size.
+    let dsf = dsf::write(&dsd).unwrap();
+    let dsf_fields: [(usize, usize); 10] = [(4, 8), (32, 8), (44, 4), (48, 4), (52, 4), (56, 4), (60, 4), (64, 8), (72, 4), (84, 8)];
+    // DSDIFF: FRM8 size, then every 8-byte chunk size and the 2-byte CHNL count found in the file.
+    let dff = dff::write(&dsd).unwrap();
+    let mut dff_fields: Vec<(usize, usize)> = vec![(4, 8)];
+    for id in [b"FVER", b"PROP", b"FS  ", b"CHNL", b"CMPR", b"DSD "] {
+        for at in dff.windows(4).enumerate().filter(|(i, w)| *i > 12 && w == id).map(|(i, _)| i) {
+            dff_fields.push((at + 4, 8));
+            if id == b"CHNL" {
+                dff_fields.push((at + 12, 2));
+            }
+        }
+    }
+    for (file, fields, big_endian) in [(&dsf, &dsf_fields[..], false), (&dff, &dff_fields[..], true)] {
+        for &(at, width) in fields {
+            for v in values {
+                let mut bad = file.clone();
+                let bytes = if big_endian { v.to_be_bytes() } else { v.to_le_bytes() };
+                let field = if big_endian { &bytes[8 - width..] } else { &bytes[..width] };
+                bad[at..at + width].copy_from_slice(field);
+                let r = std::panic::catch_unwind(|| read(&bad));
+                assert!(r.is_ok(), "field at {at} = {v:#x} panicked");
+            }
+        }
+    }
+}
+
+#[test]
+fn dsdiff_multichannel_ids_follow_the_spec() {
+    let ids = |file: &[u8]| -> Vec<[u8; 4]> {
+        let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 12;
+        let n = usize::from(u16::from_be_bytes([file[at], file[at + 1]]));
+        (0..n).map(|i| file[at + 2 + 4 * i..at + 6 + 4 * i].try_into().unwrap()).collect()
+    };
+    let make = |n: usize| Dsd { rate: DSD64, samples: 800, channels: (0..n).map(|c| noise(100, 30 + c as u32)).collect(), container: Container::Dsdiff };
+    assert_eq!(ids(&dff::write(&make(2)).unwrap()), [*b"SLFT", *b"SRGT"]);
+    assert_eq!(ids(&dff::write(&make(5)).unwrap()), [*b"MLFT", *b"MRGT", *b"C   ", *b"LS  ", *b"RS  "]);
+    assert_eq!(ids(&dff::write(&make(6)).unwrap()), [*b"MLFT", *b"MRGT", *b"C   ", *b"LFE ", *b"LS  ", *b"RS  "]);
+    // A file in another channel order (MLFT/MRGT included) is read back in the WAV order.
+    let dsd = make(6);
+    let mut file = dff::write(&dsd).unwrap();
+    let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 14;
+    // Swap the ids of the first two channels and their data: RS first, MLFT last.
+    file[at..at + 4].copy_from_slice(b"RS  ");
+    file[at + 20..at + 24].copy_from_slice(b"MLFT");
+    let data = file.windows(4).rposition(|w| w == b"DSD ").unwrap() + 12;
+    for frame in file[data..].chunks_exact_mut(6) {
+        frame.swap(0, 5);
+    }
+    assert_eq!(read(&file).unwrap().channels, dsd.channels);
+}
+
+#[test]
+fn padding_bits_of_the_last_byte_are_not_audio() {
+    // The same audio with the 3 padding bits of the last byte set or clear decodes the same.
+    let mut ones = noise(2000, 41);
+    let mut zeros = ones.clone();
+    ones.truncate(1999);
+    zeros.truncate(1999);
+    let last = noise(1, 42)[0] & 0xF8;
+    ones.push(last | 0x07);
+    zeros.push(last);
+    let samples = 1998 * 8 + 5;
+    let a = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![ones], container: Container::Dsf }).unwrap();
+    let b = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![zeros], container: Container::Dsf }).unwrap();
+    assert_eq!(a, b);
+}

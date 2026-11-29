@@ -48,10 +48,12 @@ pub(crate) fn export(
     let mut out = Out::create(settings)?;
     out.write_all(&head).map_err(io)?;
     let mut blocks = dsf::BlockWriter::new(a.channels);
-    while let Some(planar) = a.pull(a.out.saturating_add(chunk), sources) {
+    loop {
+        progress.wait_while_paused();
         if cancelled() {
             return Err(ExportError::Cancelled);
         }
+        let Some(planar) = a.pull(a.out.saturating_add(chunk), sources) else { break };
         out.write_all(&blocks.push(&enc.push(&planar))).map_err(io)?;
         if !settings.part_of_batch {
             progress.done.fetch_add(1, Ordering::Relaxed);
