@@ -230,3 +230,22 @@ clip directly in a stack). Any other warning, or a missing expected one, fails t
 are 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps. An image sequence is checked by its first
 frame's path (as OTIO's `target_url_for_image_number(0)` gives it) and its media kind. Every clip
 also expects the keys of its references that are not active, which CFA4 keeps to write back. Relative media paths resolve under `/media`, the base the test passes.
+
+### Mutation fuzz test (OTIO-3.1)
+
+`tests/otio_mutation.rs` mutates OTIO documents 12 000 times (4 000 each of the exporter's own output
+and two streams over a hand-written foreign document with every media reference kind, nesting, effects,
+transitions and markers) and, when `CFA4_OTIO_SAMPLES_DIR` is set, 300 times each of the oracle samples.
+The generator is seeded, so a failure names the mutant that reproduces it. Byte-level mutants (bit
+flips, truncation, cuts, repeats, junk bytes, number tokens such as `NaN`, `Infinity` and `1e999`)
+test the lexer; JSON-level ones (hostile numbers, wrong types, removed keys, other or future schema
+names such as `Clip.99`, duplicated nodes, up to 100 levels of nesting) test the reader. Each mutant
+runs `detect` and `import` under `catch_unwind`; a mutant that still imports is exported and imported
+again. An error is a good outcome, a panic fails the test, and the test also fails when fewer than 2 %
+of the mutants import or fail (a mutator that stops exercising both paths). A panic found this way
+gets its own regression test (OTIO-3.2 covers the targeted edge values).
+
+```sh
+cargo test -p cfa4-interchange --release --test otio_mutation
+CFA4_OTIO_SAMPLES_DIR=target/fixtures/otio-samples cargo test -p cfa4-interchange --release --test otio_mutation
+```
