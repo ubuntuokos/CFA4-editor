@@ -43,6 +43,9 @@ python3 -m unittest discover -s scripts/ci -p 'test_cfa4_xdg.py' -v
 # CFA4-FFMPEG-9.1-001 R1: the pinned FFmpeg version is written only in packaging/ffmpeg-version.env.
 python3 -m unittest discover -s scripts/ci -p 'test_check_ffmpeg_version.py' -v
 python3 scripts/ci/check_ffmpeg_version.py
+# The excluded-technologies register (CFA4-EXCLUSION-REGISTER-001, R2-R5; blocking, D4).
+python3 -m unittest discover -s scripts/ci -p 'test_check_excluded_technologies.py' -v
+python3 scripts/ci/check_excluded_technologies.py
 python3 - <<'PY'
 from pathlib import Path
 import ast

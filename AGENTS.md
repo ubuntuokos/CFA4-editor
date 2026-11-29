@@ -263,6 +263,8 @@ Never commit large binary fixtures to this repo; fetch them pinned by commit and
 - [docs/testing.md](docs/testing.md): oracle tests, criteria, benchmarks
 - [docs/agents.md](docs/agents.md): driving CFA4 over MCP / the control channel, and the agent work loop
 - [docs/control-protocol.md](docs/control-protocol.md): control-channel method reference
+- [docs/excluded-technologies.md](docs/excluded-technologies.md): every excluded technology, why it is excluded and
+  whether the performance gate can open it (CFA4-EXCLUSION-REGISTER-001; checked by `scripts/ci/check_excluded_technologies.py`)
 - [ATTRIBUTION.md](ATTRIBUTION.md): asset index
 - [ROADMAP.md](ROADMAP.md), [docs/target-app-parity.md](docs/target-app-parity.md), [docs/gaps.md](docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
 
