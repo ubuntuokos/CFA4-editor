@@ -182,6 +182,36 @@ fn volume_effect_becomes_the_audio_clips_volume_level() {
     assert_eq!(warnings.matches("is not imported yet").count(), 1, "{warnings}");
 }
 
+/// KDN-1: Kdenlive's Intensity (`brightness`, animated gain `level`) becomes Brightness & Contrast.
+#[test]
+fn brightness_level_becomes_brightness_and_contrast() {
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1280" height="720"/>
+<producer id="c" in="0" out="249"><property name="mlt_service">avformat-novalidate</property><property name="resource">/m/a.mp4</property></producer>
+<producer id="black" in="0" out="9999"><property name="mlt_service">color</property><property name="resource">black</property></producer>
+<playlist id="pv">
+<entry producer="c" in="0" out="24"><filter><property name="mlt_service">brightness</property><property name="kdenlive_id">brightness</property><property name="level">0=1;00:00:00.400=3</property></filter></entry>
+<entry producer="c" in="25" out="49"><filter><property name="mlt_service">brightness</property><property name="kdenlive_id">brightness</property><property name="level">1.5</property></filter></entry>
+<entry producer="c" in="50" out="74"><filter><property name="mlt_service">brightness</property><property name="kdenlive_id">brightness</property><property name="level">oops</property></filter></entry>
+</playlist>
+<tractor id="tv"><property name="kdenlive:track_name">V1</property><track producer="pv"/></tractor>
+<tractor id="main"><track producer="black"/><track producer="tv"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).unwrap_or_else(|e| panic!("{e}"));
+    let v = &seq(&imp).video_tracks[0].items;
+    assert_eq!(v.len(), 3);
+    let r = FrameRate::new(25, 1);
+    let param = |i: usize, n: &str| v[i].effect("brightness_contrast").and_then(|e| e.param(n)).cloned().unwrap();
+    let keys: Vec<(i64, f64)> = param(0, "contrast").keyframes.iter().map(|k| (r.frame_at(k.time), k.value.as_f64().unwrap())).collect();
+    assert_eq!(keys, vec![(0, 0.0), (10, 100.0)], "gain 3 is limited to +100");
+    assert_eq!(param(0, "brightness").keyframes[1].value.as_f64(), Some(100.0));
+    assert_eq!(param(1, "contrast").value.as_f64(), Some(50.0));
+    assert_eq!(param(1, "brightness").value.as_f64(), Some(62.5));
+    // an unreadable level falls back to the table: the default effect, said so
+    assert_eq!(param(2, "contrast").value.as_f64(), Some(0.0));
+    let text = format!("{rep}");
+    assert!(text.contains("approximate"), "{text}");
+    assert!(text.contains("with default settings"), "{text}");
+}
+
 /// KDN-20: effects the table maps become CFA4 effects with default settings, reported as stand-ins;
 /// an effect the table lists as having no equivalent, or one it lacks, is reported as not imported.
 #[test]

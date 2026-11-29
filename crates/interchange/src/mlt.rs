@@ -543,7 +543,11 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 continue;
             }
             let service = prop(f, "kdenlive_id").or_else(|| prop(f, "shotcut:filter")).or_else(|| prop(f, "mlt_service")).unwrap_or("?");
-            if self.dialect == Dialect::Kdenlive && ((service == "volume" && self.volume(f, ti)) || self.table_effect(service, kind, ti)) {
+            if self.dialect == Dialect::Kdenlive
+                && ((service == "volume" && self.volume(f, ti))
+                    || (service == "brightness" && kind == TrackKind::Video && self.brightness(f, ti))
+                    || self.table_effect(service, kind, ti))
+            {
                 continue;
             }
             self.report.warn(format!("the effect {service:?} is not imported yet"));
@@ -576,6 +580,39 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             "the Kdenlive effect {service:?} was imported as CFA4's {:?}{approx} with default settings: its parameters are not imported yet",
             def.name
         ));
+        true
+    }
+
+    /// Kdenlive's Intensity (`kdenlive_id` `brightness`, animated `level`: a gain, 1 = unchanged,
+    /// `data/effects/brightness.xml`, CC0) as CFA4's Brightness & Contrast. The shader computes
+    /// `(x - 0.5) * co + 0.5 + br` with `co = 1 + contrast/100` and `br = brightness/100 * 0.4`, so a
+    /// gain `L` is `co = L` and `br = 0.5 * (L - 1)`, i.e. `contrast = 100 * (L - 1)` and
+    /// `brightness = 125 * (L - 1)`. That equals a plain gain only for mid grey and within CFA4's
+    /// -100..100 range (gains 0 to 2), so the import is reported as approximate. `false` when `level`
+    /// cannot be read (the caller reports it).
+    fn brightness(&mut self, f: Node<'a, 'd>, ti: &mut TrackItem) -> bool {
+        let Some(level) = prop(f, "level") else { return false };
+        let Some(def) = cfa4_project::effect::find_effect("brightness_contrast").filter(|d| !d.intrinsic) else { return false };
+        let Some(keys) = self.animation(level) else { return false };
+        ti.effects.push(def.instance());
+        let clamp = |v: f64| v.clamp(-100.0, 100.0);
+        for (name, scale) in [("brightness", 125.0), ("contrast", 100.0)] {
+            let value = |v: f64| ParamValue::Float(clamp((v - 1.0) * scale));
+            let first = keys.first().map(|k| k.1).unwrap_or(1.0);
+            let mut param = Param::new(value(first));
+            if keys.len() > 1 {
+                for (frame, v, interp) in &keys {
+                    let mut kf = Keyframe::new(self.rate.tick_of(*frame), value(*v));
+                    kf.interp = *interp;
+                    param.keyframes.push(kf);
+                }
+                param.keyframes.sort_by_key(|k| k.time);
+            }
+            crate::common::set_param(ti, "brightness_contrast", name, param);
+        }
+        self.report.warn(
+            "the Kdenlive effect \"brightness\" (a gain) was imported as CFA4's \"Brightness & Contrast\" (approximate: gains above 2 are limited, and the look differs from a pure gain)",
+        );
         true
     }
 
