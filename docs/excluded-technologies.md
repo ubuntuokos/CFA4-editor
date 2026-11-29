@@ -87,8 +87,8 @@ A „Kapu” oszlop értéke: `igen`, `nem` vagy `tulajdonosi döntés kell`. Ha
 | EX-042 | SpiffWorkflow (BPMN-motor) | INTEG | igen | BacklotHub workflow-motor; második motor lenne a saját mellett | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-04-WORKFLOW-ENGINE-MAG-2026-11-11.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 | EX-043 | OpenRV, xSTUDIO beágyazása | INTEG | igen | review és jóváhagyás (saját dekódert hozna a Rust-motor mellé); mintaként használható | `docs/plans/backlothub/CFA4-BACKLOTHUB-G2-13-REVIEW-APPROVAL-2026-11-21.md`; `docs/plans/backlothub/CFA4-BACKLOTHUB-G3-FUGGOSEG-ES-LICENCNYILVANTARTAS-2026-11-21.md` | kizárva |
 | EX-044 | PyAV (második libav ABI) | INTEG | igen | render-alrendszer | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A7, A11 | kizárva |
-| EX-045 | MoviePy, Manim, VidGear (8 bites csővezeték) | MIN | tulajdonosi döntés kell | mozis render-láncban nem; előnézetben vagy 8 bites forrás útvonalán csak külön tervvel, tételenként (D2); a render-terv csak az aktuális ciklusából zárta ki; | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
-| EX-046 | Movis | MIN | tulajdonosi döntés kell | mozis render-láncban nem; előnézetben vagy 8 bites forrás útvonalán csak külön tervvel, tételenként (D2); a render-terv csak az aktuális ciklusából zárta ki; (mozis láncba nem) | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
+| EX-045 | MoviePy, VidGear (8 bites csővezeték; a Manim 2026-11-29 óta az EX-059) | MIN, TULAJ | nem | minden útvonal; nincs olyan képességük, amely a CFA4-ben ne lenne meg, és második FFmpeg-et, illetve OpenCV-t hoznának | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK-2.md` (2026-11-29) | kizárva |
+| EX-046 | Movis | MIN, TULAJ | nem | minden útvonal; második kompozíciós motor lenne, mozis láncba nem | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK-2.md` (2026-11-29) | kizárva |
 | EX-047 | Lumen / Lumiscia (kísérleti Vulkan GPU-benchmark) | ELÉR | igen | render-benchmark; csak ebből a ciklusból kizárva | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` | kizárva |
 | EX-048 | MLT a termékben (az FFmpeg 9 + MLT 7 motorjavaslat) | INTEG, TULAJ | nem | termék; MLT csak teszt-orákulumként | `docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md` | kizárva |
 | EX-049 | OxiMedia mint egész (a CIEDE2000/SSIM átírása megengedett) | INTEG | igen | média-alrendszer; második médiamotor lenne, újraértékelés 2027 elején | `docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`; `docs/audit/RENDER-F0a-BASELINE-2026-11-14.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
@@ -101,6 +101,7 @@ A „Kapu” oszlop értéke: `igen`, `nem` vagy `tulajdonosi döntés kell`. Ha
 | EX-056 | AMF Video Quality Enhancer (`vf_vqe_amf`) és `frc_amf` | ELÉR | igen | FFmpeg-build; csak Windowson épül | `docs/plans/CFA4-FFMPEG-9.1-001.md` | kizárva |
 | EX-057 | Sony RAW X-OCN AMA Plugin (nablet) | ELÉR, LIC | nem | kamera-RAW; zárt, csak macOS-re és Windowsra; Linuxos SDK esetén új tulajdonosi döntés a BRAW-kivétel mintájára | `docs/plans/CFA4-PROCODEC-002-2026-11-11.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
 | EX-058 | Az upstream segédkönyvtár-gyűjtemény (`craft-libs`) opcionális DWG-hídja (`craft-dwg`) és a mögötte álló `acadrust` 0.6.6 crate | INTEG | igen | DWG↔DXF átalakítás; a licencvizsgálat (2026-11-29) szerint az `acadrust` tiszta Rust, MPL-2.0 (Exhibit B nélkül, GPL-3-kompatibilis), benne MIT licencű ACadSharp-eredetű kód; bevonás csak külön folyamatban (a híd saját gyermekfolyamat-workerrel jön), a regiszter sorával | `docs/plans/CFA4-VFX-001-VFX-0B-DONOR-LICENCE-AUDIT.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29, 3. pont) | kizárva |
+| EX-059 | Manim (közösségi változat; matematikai animáció, LaTeX-képletek) | MIN | tulajdonosi döntés kell | mozis render-láncban nem; egy későbbi terv javasolhatja választható, külön folyamatban futó grafikagenerátorként (kész klipet ad át), tételenként döntéssel (D2); 2026-11-29-ig az EX-045 része volt | `docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001.md` A11; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK-2.md` (2026-11-29) | kizárva |
 
 ## Tulajdonosi döntések a besorolásokról
 
@@ -110,10 +111,14 @@ a javaslatok szerint elfogadva): EX-042 és EX-049 `INTEG`, Kapu: igen; EX-050 �
 Az EX-058 (DWG-híd) a jóváhagyott 3/A pont szerinti licencvizsgálat után `INTEG`, Kapu: igen
 (2026-11-29; a mögöttes `acadrust` nyílt licencű).
 
+A 8 bites Python-videókönyvtárakról (2026-11-29, [DONTESEK-2](plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK-2.md),
+a javaslatok szerint elfogadva): a MoviePy, a VidGear (EX-045) és a Movis (EX-046) véglegesen kizárva;
+a Manim külön tétel lett (EX-059).
+
 Továbbra is tulajdonosi döntéshez kötött:
 
-- **EX-045, EX-046 (8 bites Python-videókönyvtárak):** a mozis láncban nem használhatók; más
-  útvonalon tételenként dönt a tulajdonos (D2).
+- **EX-059 Manim:** a mozis láncban nem használható; egy későbbi terv választható, külön folyamatban
+  futó grafikagenerátorként javasolhatja, tételenként döntéssel (D2).
 
 ## Átvizsgálási jegyzőkönyv (R1)
 
