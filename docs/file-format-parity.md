@@ -97,7 +97,7 @@ validation in Avid and Pro Tools, DVD / Blu-ray / DCP / broadcast MXF delivery.
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-11-29 | minor | DSD audio: DSF and DSDIFF import, DSD (DSF) export at DSD64 and DSD128 (`cfa4-dsd`, FFmpeg 9.1 part F2h-2) |
+| 2026-11-29 | minor | DSD audio: DSF and DSDIFF import, DSD (DSF) export at DSD64 and DSD128 (`cfa4-dsd`, FFmpeg upgrade plan, part F2h-2) |
 | 2026-11-23 | minor | Matroska: uncompressed video (`V_UNCOMPRESSED`, `UncompressedFourCC` YUY2, UYVY, I420, NV12, Y800) decodes with the existing raw-video decoder; codec backlog CB-M.4 |
 | 2026-11-21 | minor | Matroska: `V_CAVS`, `V_REAL/RV10`-`RV40`, `V_JPEG2000` (and VfW `mjp2`), `A_ALAC` and `A_REAL/*` open through the decoders that existed outside Matroska |
 | 2026-10-26 | minor | JPEG 2000 MXF import, DCP picture tracks included (#77) |

@@ -2,7 +2,7 @@
 
 Pure-Rust (no `unsafe`) **DSD** (Direct Stream Digital), the 1-bit format of SACD and hi-fi
 downloads: DSF and DSDIFF reading, DSF writing, a decimator (DSD → PCM) and a sigma-delta
-modulator (PCM → DSD). It is an L0 crate: it depends only on `thiserror`. FFmpeg 9.1 part F2h-2
+modulator (PCM → DSD). It is an L0 crate: it depends only on `thiserror`. FFmpeg upgrade plan, part F2h-2
 (plan `f2h-dvda-dsd-terv.md`, approved 2026-11-29).
 
 ## Sources and licences
