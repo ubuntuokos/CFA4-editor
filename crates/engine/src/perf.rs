@@ -10,6 +10,7 @@ use crate::Session;
 pub fn decode_json() -> Value {
     let g = cfa4_codecs::gop_stats();
     let hw = cfa4_codecs::hw::hw_stats();
+    let nvdec_outputs = cfa4_codecs::hw::nvdec_outputs();
     json!({
         "requests": g.hits + g.misses,
         "cacheHits": g.hits,
@@ -44,10 +45,13 @@ pub fn decode_json() -> Value {
             "sessions": hw.sessions,
             "declined": hw.declined,
             "fallbacks": hw.fallbacks,
-            // Settings ▸ Playback ▸ NVDEC output into CUDA arrays: the switch, and the pictures
-            // read out of CUDA arrays so far (CFA4-NVDEC-CUARRAY-001)
+            // NVDEC output into CUDA arrays (CFA4-NVDEC-CUARRAY-001): whether new decoders try it
+            // (the setting, else CFA4_NVDEC_CUDA_ARRAY=1), the live decoders by the output they
+            // actually use (the driver or the stream can keep a decoder on pitch-linear
+            // surfaces), and the pictures read out of CUDA arrays so far
             "nvdecCudaArray": {
-                "enabled": cfa4_codecs::hw::nvdec_cuda_array().unwrap_or(false),
+                "enabled": cfa4_codecs::hw::nvdec_cuda_array_wanted(),
+                "decoders": {"cudaArray": nvdec_outputs.0, "pitchLinear": nvdec_outputs.1},
                 "frames": cfa4_codecs::hw::nvdec_cuda_array_frames(),
             },
         },
@@ -124,6 +128,9 @@ mod tests {
         }
         assert!(v["decode"]["hardware"]["enabled"].is_boolean());
         assert!(v["decode"]["hardware"]["backend"].is_null() || v["decode"]["hardware"]["backend"].is_string());
+        let nv = &v["decode"]["hardware"]["nvdecCudaArray"];
+        assert!(nv["enabled"].is_boolean() && nv["frames"].is_number(), "{nv}");
+        assert!(nv["decoders"]["cudaArray"].is_number() && nv["decoders"]["pitchLinear"].is_number(), "{nv}");
         for k in ["frames", "sessions", "declined"] {
             assert!(v["export"]["hardware"][k].is_number(), "export.hardware.{k} in {v}");
         }

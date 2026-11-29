@@ -13,7 +13,9 @@ jóváhagyáshoz kötöttek, ezért készült ez a terv.
 
 Az NVDEC a dekódolt képet CUDA Array-be (átlátszatlan, „opaque” kimenet) is adhassa a mostani
 lineáris (pitch-elt) GPU-memória helyett. Ott, ahol a meghajtó tudja, ez a gyorsabb út; ahol nem,
-minden marad a régiben, **a régebbi meghajtókon semmi sem romlik el**.
+minden marad a régiben, **a régebbi meghajtókon semmi sem romlik el**. (Utólagos megjegyzés: a gyorsulást a mérés a mai,
+CPU-memóriába visszamásoló úton nem igazolta, 5–14 %-os lassulást mért; lásd a „Mérés és döntés”
+bekezdést.)
 
 ## II. Tények (2026-11-28)
 
@@ -82,7 +84,11 @@ zárja ki. A B később külön döntéssel jöhet, ha a mérés szerint az FFmp
 az a referenciagépen fut): beállítás `playback.nvdecCudaArray` (Settings ▸ Media & Playback ▸ Decoding &
 Encoding a Qt6 GUI-ban, automation id `settings.playback.nvdecCudaArray`), a `perf.stats`
 `decode.hardware.nvdecCudaArray` (`enabled`, `frames`), fordítások. Az alapérték a mérésig ki; a mérés
-(N3, N4) után külön lépés dönt az alapértékről (E2).
+(N3, N4) után külön lépés dönt az alapértékről (E2). Az N5 szerinti „melyik kimenet fut” a
+`perf.stats` `decode.hardware.nvdecCudaArray.decoders` mezője: az élő NVDEC-dekóderek száma a ténylegesen
+használt kimenet szerint (`cudaArray`, `pitchLinear`), mert a meghajtó vagy a stream bekapcsolt
+kapcsolónál is a pitch-elt felületen tarthat egy dekódert; az `enabled` a kapcsoló (beállítás vagy
+`CFA4_NVDEC_CUDA_ARRAY=1`).
 
 **Mérés és döntés (2026-11-28).** A referenciagépen (RTX A4000, meghajtó 615.71.09) a
 `scripts/dev/measure-nvdec-cuarray.sh` szerint ([jelentés](../audit/nvdec-cuarray-measure-20261128T212118Z.md)):

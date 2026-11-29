@@ -46,7 +46,7 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   in the parser's sequence callback, decodes in its picture callback, and reads each displayed
   picture back (NV12 / P016) through the CUDA driver into the same planes as the other backends.
   **CUDA-array output** (`nvdec/opaque.rs`, CFA4-NVDEC-CUARRAY-001): with
-  Settings ▸ Playback ▸ "NVDEC output into CUDA arrays" (`playback.nvdecCudaArray`, the engine
+  Settings ▸ Media & Playback ▸ Decoding & Encoding ▸ "NVDEC output into CUDA arrays" (`playback.nvdecCudaArray`, the engine
   sets `cfa4_codecs::hw::set_nvdec_cuda_array`), `set_nvdec_cuda_array_output(true)` (both also
   switch it off), or `CFA4_NVDEC_CUDA_ARRAY=1` where nothing set the switch (the CLI's
   `bench-decode`), a decoder writes into CUDA
@@ -58,7 +58,10 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   `scripts/dev/measure-nvdec-cuarray.sh`, `docs/audit/nvdec-cuarray-measure-20261128T212118Z.md`) its
   samples are bit-identical to the pitch-linear path but, with the copy back to the host, it is 5–14 %
   slower; it pays off only with GPU interop (a separate plan);
-  `nvdec_cuda_array_output()` counts the pictures read out of CUDA arrays; `cfa4-cli bench-decode`
+  `nvdec_cuda_array_output()` counts the pictures read out of CUDA arrays; `perf.stats`
+  `decode.hardware.nvdecCudaArray` has whether new decoders try it (`enabled`, the setting or the
+  environment variable), the live decoders by the output they actually use (`decoders.cudaArray`,
+  `decoders.pitchLinear`) and that count (`frames`); `cfa4-cli bench-decode`
   prints the decoder counters of its run, and `--hash` the SHA-256 of the decoded samples.
   The factory goes in front of VA-API's: what NVDEC declines still reaches VA-API (another GPU),
   then the software decoders. With both registered, `perf.stats` names NVDEC as the hardware
