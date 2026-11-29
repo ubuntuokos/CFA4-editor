@@ -224,6 +224,22 @@ fn mpeg2_b_pictures_are_a_parameter() {
 }
 
 #[test]
+fn the_dvd_menu_is_a_parameter_of_the_dvd_folder_export() {
+    let mut s = demo();
+    let dvd = |menu: Value| json!({"format":"mpeg2", "mpeg2Container":"dvd", "dvdMenu": menu});
+    let r = s.execute("export.resolve", dvd(json!({"title":"My disc", "chapterMenu":true}))).unwrap();
+    let m = &r["settings"]["dvdMenu"];
+    assert_eq!((m["title"].as_str(), m["chapterMenu"].as_bool(), m["playLabel"].as_str()), (Some("My disc"), Some(true), Some("Play")));
+    let r = s.execute("export.resolve", dvd(json!(null))).unwrap();
+    assert!(r["settings"]["dvdMenu"].is_null());
+    for bad in [json!("menu"), json!({"chapterMenu":"yes"}), json!({"title":"x".repeat(41)}), json!({"playLabel":"a\nb"})] {
+        assert!(s.execute("export.resolve", dvd(bad.clone())).is_err(), "{bad}");
+    }
+    // a menu without the DVD-Video container is refused
+    assert!(s.execute("export.resolve", json!({"format":"mpeg2", "dvdMenu": {}})).is_err());
+}
+
+#[test]
 fn interlaced_mpeg2_is_a_parameter() {
     let mut s = demo();
     let r = s.execute("export.resolve", json!({"format":"mpeg2", "fieldOrder":"upperFirst"})).unwrap();

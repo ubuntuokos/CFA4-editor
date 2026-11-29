@@ -50,6 +50,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
+from .export_dvd import DvdMenuRows
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows
@@ -374,6 +375,8 @@ class ExportDialog(QDialog):
         for key, label, _ext in MPEG2_CONTAINERS:
             self.container.addItem(tr(label), key)
         self.container.setEnabled(False)  # MPEG-2 only
+        self.dvd_menu = DvdMenuRows(self)  # DVD-Video only
+        self.dvd_menu.changed.connect(lambda: self._touch("dvdMenu"))
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -646,6 +649,7 @@ class ExportDialog(QDialog):
         f.addRow(tr("Preset"), preset_row)
         f.addRow(tr("Format"), self.format)
         f.addRow(tr("Container"), self.container)
+        self.dvd_menu.add_to(f)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Content kind"), self.dcp_kind)
@@ -1258,6 +1262,8 @@ class ExportDialog(QDialog):
                 t.blockSignals(True)
                 t.setPlainText(settings[key])
                 t.blockSignals(False)
+        if "dvdMenu" not in self.touched:
+            self.dvd_menu.load(settings)
         self.rows.show_settings(settings, self.touched)
         self._show_bitrate(settings)
         if "bitrateMode" not in self.touched and isinstance(settings.get("bitrateMode"), str):
@@ -1446,6 +1452,7 @@ class ExportDialog(QDialog):
             self.audio.setEnabled(has_audio)
             # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD; or AC-3 or MP2 in any
             self.audio_codec.setEnabled(has_audio)
+        self.dvd_menu.show(mpeg2 and self.container.currentData() == "dvd")
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1551,6 +1558,8 @@ class ExportDialog(QDialog):
             p["quality"] = self.quality.value()
         if self.container.isEnabled():
             p["mpeg2Container"] = self.container.currentData()
+            if self.container.currentData() == "dvd" and "dvdMenu" in self.touched:
+                p.update(self.dvd_menu.params())
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()

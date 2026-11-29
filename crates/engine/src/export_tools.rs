@@ -366,6 +366,19 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             _ => return Err(bad(cmd, "mpeg2Chroma: 420 | 422")),
         };
     }
+    // the DVD-Video menu: an object (every field optional), or null to leave it out
+    match p.get("dvdMenu") {
+        None => {}
+        Some(serde_json::Value::Null) => settings.dvd_menu = None,
+        Some(v) => {
+            let m: cfa4_export::dvd_menu::DvdMenu = serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?;
+            let texts = [&m.title, &m.play_label, &m.chapters_label, &m.chapter_label, &m.back_label];
+            if texts.iter().any(|t| t.chars().count() > 40 || t.chars().any(char::is_control)) {
+                return Err(bad(cmd, "dvdMenu: texts are at most 40 characters, one line"));
+            }
+            settings.dvd_menu = Some(m);
+        }
+    }
     if let Some(v) = str_p(p, "dcpResolution") {
         let r = cfa4_export::DcpResolution::from_name(v).ok_or_else(|| bad(cmd, "dcpResolution: 2k | 4k"))?;
         settings.dcp_resolution = r.id().to_string();

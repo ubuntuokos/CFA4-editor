@@ -3921,6 +3921,13 @@
    "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "dvd_menu.rs",
+   "name": "DvdMenu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "hls_out.rs",
    "name": "HlsFiles"
   },
@@ -8859,6 +8866,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "dcp_subtitle_language",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "dvd_menu",
    "to": "cfa4-export"
   },
   {

@@ -37,6 +37,7 @@ mod dcp_atmos;
 mod dcp_iab;
 mod dcp_out;
 mod deflate;
+pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -625,6 +626,9 @@ pub struct ExportSettings {
     pub scaling: Scaling,
     /// Pixel aspect ratio (None = square pixels). Signalled in the H.264 VUI.
     pub pixel_aspect: Option<(u32, u32)>,
+    /// DVD-Video menu (`dvdMenu`): a title menu, optionally with a chapter menu. None: the disc
+    /// has no menu and plays the title at once.
+    pub dvd_menu: Option<dvd_menu::DvdMenu>,
     pub field_order: FieldOrder,
     pub h264_profile: H264Profile,
     /// H.264 level × 10 (41 = 4.1); None = the lowest level that fits. A level below what the
@@ -944,6 +948,7 @@ impl Default for ExportSettings {
             frame_rate: None,
             scaling: Scaling::default(),
             pixel_aspect: None,
+            dvd_menu: None,
             field_order: FieldOrder::Progressive,
             h264_profile: H264Profile::High,
             h264_level: None,
@@ -989,6 +994,11 @@ impl ExportSettings {
         }
         if let Some((width, height)) = self.frame_size {
             cfa4_project::validate_frame_size(width, height).map_err(ExportError::Unsupported)?;
+        }
+        if self.dvd_menu.is_some() && !(self.format == Format::Mpeg2 && Mpeg2Container::of(self) == Mpeg2Container::Dvd) {
+            return Err(ExportError::Unsupported(
+                "a DVD menu belongs to the MPEG-2 DVD-Video folder export: choose that container or leave the menu out".into(),
+            ));
         }
         if self.format == Format::DpxSequence && !matches!(self.dpx_bit_depth, 10 | 12 | 16) {
             return Err(ExportError::Unsupported(format!("DPX has 10, 12 or 16 bits per component, not {}", self.dpx_bit_depth)));

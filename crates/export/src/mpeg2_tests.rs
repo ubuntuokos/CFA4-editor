@@ -607,6 +607,79 @@ fn a_dvd_video_folder_has_ifo_bup_and_vob_files_that_lsdvd_reads() {
     assert!(text.contains("Audio: 1, Language: ") && text.contains("Format: ac3"), "{text}");
 }
 
+fn chaptered_project() -> (Arc<Project>, ItemId, SourceMap) {
+    let (p, seq, m) = project();
+    let mut pr = (*p).clone();
+    pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        id: cfa4_project::MarkerId(1),
+        start: Tick(TICKS_PER_SECOND * 7 / 10),
+        duration: Tick::ZERO,
+        name: "Part 2".into(),
+        comment: String::new(),
+        kind: cfa4_project::MarkerKind::Chapter,
+        color: Label::Iris,
+    });
+    (Arc::new(pr), seq, m)
+}
+
+fn folder_files(dir: &str) -> std::collections::BTreeMap<String, Vec<u8>> {
+    let video_ts = Path::new(dir).join("VIDEO_TS");
+    std::fs::read_dir(&video_ts)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .map(|n| (std::fs::read(video_ts.join(&n)).unwrap(), n))
+        .map(|(d, n)| (n, d))
+        .collect()
+}
+
+#[test]
+fn a_dvd_menu_adds_the_menu_files_and_leaves_the_title_untouched() {
+    let (p, seq, m) = chaptered_project();
+    let (plain_dir, menu_dir) = (tmp("disc_plain"), tmp("disc_menu"));
+    for d in [&plain_dir, &menu_dir] {
+        let _ = std::fs::remove_dir_all(d);
+    }
+    export(&p, seq, &dvd_settings(&plain_dir), &m, &Progress::default()).unwrap();
+    let mut s = dvd_settings(&menu_dir);
+    s.dvd_menu = Some(crate::dvd_menu::DvdMenu { title: "Test disc".into(), chapter_menu: true, ..Default::default() });
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let (plain, menu) = (folder_files(&plain_dir), folder_files(&menu_dir));
+    let names: Vec<&str> = menu.keys().map(String::as_str).collect();
+    assert_eq!(names, ["VIDEO_TS.BUP", "VIDEO_TS.IFO", "VIDEO_TS.VOB", "VTS_01_0.BUP", "VTS_01_0.IFO", "VTS_01_0.VOB", "VTS_01_1.VOB"]);
+    // the title's video is the same bytes with or without the menu
+    assert_eq!(plain["VTS_01_1.VOB"], menu["VTS_01_1.VOB"]);
+    assert_ne!(plain["VIDEO_TS.IFO"], menu["VIDEO_TS.IFO"], "the first-play command shows the menu");
+    for v in ["VIDEO_TS.VOB", "VTS_01_0.VOB"] {
+        assert!(menu[v].len() >= 2048 && menu[v].len() % 2048 == 0, "{v}");
+    }
+    assert_eq!(r.bytes, menu.values().map(|d| d.len() as u64).sum::<u64>());
+    // without a menu the folder is what it was: the same export again gives the same bytes
+    let again = tmp("disc_plain2");
+    let _ = std::fs::remove_dir_all(&again);
+    export(&p, seq, &dvd_settings(&again), &m, &Progress::default()).unwrap();
+    assert_eq!(plain, folder_files(&again));
+    // lsdvd still reads the one title with its two chapters
+    if let Ok(out) = Command::new("lsdvd").args(["-x", &menu_dir]).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success() && text.contains("Chapters: 02"), "{text}");
+    }
+}
+
+#[test]
+fn a_dvd_menu_needs_a_language_and_room_for_its_chapters() {
+    let (p, seq, m) = chaptered_project();
+    let dir = tmp("disc_menu_bad");
+    let go = |menu: crate::dvd_menu::DvdMenu| {
+        let mut s = dvd_settings(&dir);
+        s.dvd_menu = Some(menu);
+        export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string()
+    };
+    assert!(go(crate::dvd_menu::DvdMenu { language: "english".into(), ..Default::default() }).contains("ISO 639-1"));
+    // the menu is built from the title set: more chapters than the menu lists is refused up front
+    let menus = crate::dvd_menu::build_menus(&crate::dvd_menu::DvdMenu { chapter_menu: true, ..Default::default() }, cfa4_dvd::Timing::Pal, false, 9);
+    assert!(menus.unwrap_err().to_string().contains("at most 8"));
+}
+
 #[test]
 fn dvd_video_refuses_what_a_disc_cannot_play() {
     let (p, seq, m) = project();
