@@ -108,3 +108,9 @@ Ez a szakasz írja le, hogyan viszi a csomagokat az SMPTE-hiánypótló projekt.
 5. **Sorrend:** SD-01 → SD-02 → SD-03 (P1), utána SD-04 + SD-06, SD-05, majd a P3-csomagok. Az SD-07 a DCPOMATIC D4 döntése szerint vár. Az SD-10 csak a mintafájlok licencének ellenőrzése után indul.
 6. **Szerzői jog:** SMPTE-szöveg, táblázat vagy XSD nem kerül a nyilvános repóba; a kód és a tesztek szakaszszámmal hivatkoznak. A szabványok a CFA4-private `standards/smpte/` mappájában maradnak.
 7. **M2-jelzés:** ha a munka során kiderül, hogy az M2 (titkosítatlan SMPTE DCP) kész, a D1 újradöntését azonnal jelzem neked.
+
+## Döntések a végrehajtás közben
+
+- **2026-11-29, István:** az SD-01, SD-02, SD-03 a DCP-VALIDATION projektnél marad (#2141).
+- **2026-11-29, István:** ez a projekt végzi az SD-04, SD-05 csomagot és az SD-06 3D-részét (ST 428-7:2014 névtér); az SD-06 Interop-felirat része a PROCODEC-002-nél marad (#2142).
+- **2026-11-29, István (tervmódosítás):** az átfedésről a tulajdonos döntése elég, a csomagok gazda-jóváhagyás nélkül indulhatnak; a Végrehajtás 2. pontjában a gazda rábólintása helyett a tulajdonos döntése szükséges. A „Gazda: …” issue továbbra is tájékoztat.
