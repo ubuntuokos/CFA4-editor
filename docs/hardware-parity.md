@@ -77,7 +77,7 @@ Measured: NVENC HEVC round trip 48.9 dB luma PSNR (8-bit), 71.1 dB (10-bit) on a
 ## Summary
 
 **Hardware dimension: ~45%, 100–170 h.** Ahead of Premiere: it runs on Linux at all, with
-hardware decode through VA-API and NVDEC. Behind, by user impact: zero-copy upload; GPU effects
+hardware decode through VA-API and NVDEC. Behind, by user impact: zero-copy upload (NVIDIA: CUDA-array output and decoded pictures kept on the GPU are in, both off by default until measured on the reference machine, CFA4-NVDEC-CUARRAY-001 and CFA4-GPU-INTEROP-001; VA-API/DMA-BUF is a separate plan); GPU effects
 beyond 34 (Lumetri curves / wheels / HSL, keys, masks, transitions); Intel and AMD encoders
 (VA-API encode); VP9 / AV1 hardware decode; 10-bit / 4:2:2 decode; HDR display; external video
 I/O and control surfaces (need hardware we don't own). Calibration: one decode backend ~3–5 h,

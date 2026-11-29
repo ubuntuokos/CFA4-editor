@@ -63,6 +63,9 @@ pub fn decode_json() -> Value {
                 "enabled": cfa4_codecs::hw::gpu_interop_wanted(),
                 "frames": interop_frames,
                 "fallbacks": interop_fallbacks,
+                // the CUDA device and the wgpu adapter the compositor follows it onto (same UUID),
+                // null until the compositor picked its adapter or where it did not follow NVDEC
+                "devices": cfa4_codecs::hw::gpu_interop_devices().map(|(cuda, adapter)| json!({"cuda": cuda, "adapter": adapter})),
             },
         },
     })
@@ -143,6 +146,7 @@ mod tests {
         assert!(nv["decoders"]["cudaArray"].is_number() && nv["decoders"]["pitchLinear"].is_number(), "{nv}");
         let gi = &v["decode"]["hardware"]["gpuInterop"];
         assert!(gi["enabled"].is_boolean() && gi["frames"].is_number() && gi["fallbacks"].is_number(), "{gi}");
+        assert!(gi["devices"].is_null() || gi["devices"]["cuda"].is_string(), "{gi}");
         for k in ["frames", "sessions", "declined"] {
             assert!(v["export"]["hardware"][k].is_number(), "export.hardware.{k} in {v}");
         }

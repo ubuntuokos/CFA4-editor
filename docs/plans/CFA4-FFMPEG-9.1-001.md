@@ -1,8 +1,9 @@
 # CFA4-FFMPEG-9.1-001 – Átállás a CFA4 saját FFmpeg-buildjében 9.0.2-ről 9.1-re
 
-**Verzió:** FINAL 1.4 (jóváhagyva 2026-11-24); kiegészítés 2026-11-24: D4 időpont, F1-es megállapítások, D10; 2026-11-28: D10 eldöntve
+**Verzió:** FINAL 1.5 (jóváhagyva 2026-11-29; az 1.4 jóváhagyva 2026-11-24); kiegészítés 2026-11-24: D4 időpont, F1-es megállapítások, D10; 2026-11-28: D10 eldöntve
 **Dátum:** 2026-11-24
 **Projekt:** CinemaFundArchitecture4 (CFA4)
+**Haladás (2026-11-29):** F0 és F1 kész (`main`). F2f: a CUDA-tömbös NVDEC-kimenet kész, a mérés szerint bitre azonos, de a mai, CPU-ba visszamásoló úton 5–14 %-kal lassabb, ezért alapból **ki**; a gyorsulást a GPU-n maradó kép adhatja ([CFA4-GPU-INTEROP-001](CFA4-GPU-INTEROP-001.md), M0–M4 kész a PR-veremben, M5 mérés hátra). R9 teljesítve (P3 kész).
 **Állapot:** a tulajdonos (`ubuntuokos`) 2026-11-24-én az irányt jóváhagyta („az irányt jóváhagyom”);
 ez a terv a részleteket rögzíti. A D1–D9 döntéseket a tulajdonos 2026-11-24-én meghozta (VI. fejezet), és a tervet 2026-11-24-én véglegesen
 jóváhagyta („A tervet jóváhagyom véglegesítsd”). A fejlesztés ennek alapján indulhat
@@ -68,7 +69,7 @@ Az FFmpeg továbbra is kiegészítő háttér a `cfa4-route` mögött.
 | R6 | Minden FFmpeg-orákulum és fuzz-seed a 9.1-gyel fut; a bitpontos összevetések nem romlanak. | `ci-linux.yml`, `cfa4-fuzz.yml`, `cfa4-av2-oracle.yml` zöld; ha egy orákulum eredménye 9.0.2-höz képest változik, az okát a PR rögzíti. |
 | R7 | A csomagok (.deb, tar.gz, AppImage, Flatpak, restricted extras) a 9.1-et szállítják, és a régi `/opt/cfa4/ffmpeg-9.0.2` telepítés frissítéskor nem marad árván. | `package.sh` négy formátuma; `cfa4-cli` a 9.1-et jelzi elérhetőnek; .deb frissítési próba 9.0.2-ről (a régi könyvtár eltávolítva vagy a csomagkezelő által kezelve). |
 | R8 | ADR 0005 és a doksik a 9.1-et írják, az i18n-szöveg „FFmpeg 9.1 vagy újabb” (D5). | Doksi-átnézés; az `i18n` kulcs minden nyelven frissítve. |
-| R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), az NVDEC CUDA Array hatása a referenciagépen (RTX A1000). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) listában (§2.14). |
+| R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), az NVDEC CUDA Array hatása a referenciagépen (RTX A4000, a számítási kártya). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) listában (§2.14). | *(Teljesítve 2026-11-28: [`nvdec-cuarray-measure-20261128T212118Z.md`](../audit/nvdec-cuarray-measure-20261128T212118Z.md).)*
 | R10 | Az F2 minden új képessége a `cfa4-route` mögött, kötelező CPU-tartalékkal (a 2026-10-25-i router-döntés szerint), és csak ott, ahol a saját motor még nem tudja. | Router-tesztek: GPU nélkül a CPU-út fut; a képesség-tábla (`available(format)`) helyesen jelez. |
 | R12 | A buildben a `glslc` a SPIR-V fordító (D9); hiányában a `build-ffmpeg` szkript hibával leáll. | A szkript függőség-ellenőrzése; a BUILDINFO rögzíti a `glslc` verzióját; `ffmpeg -encoders` listázza az `apv_vulkan` kódolót. |
 | R11 | A biztonsági terv érvényes marad: az FFmpeg hálózat nélkül, külön sandboxolt folyamatban fut; az új `libcurl` protokoll nincs bekapcsolva. | `ffmpeg -protocols` nem listáz `libcurl`-t; a `-buildconf` nem tartalmaz `--enable-libcurl`-t (build-szkript ellenőrzés). |
@@ -112,7 +113,7 @@ A fázisok csak a függőségeket rögzítik. A sorrendről és az időzítésr�
 | F2c | LCEVC payload-merge BSF, LCEVC az MPEG-TS muxerben | Tesztanyag-előállítás a `crates/lcevc` hátralékához (`lvc1` sáv és TS 0x36 hordozás, ma csak felismerve, 10–20 óra, [`codec-parity.md`](../codec-parity.md)); az `ffmpeg` CLI kétsávos LCEVC-kezelése a kétsávos minták előállításához. Csak orákulum; a dekódolás saját marad. | R6 |
 | F2d | Panasonic RW2 dekódolás | Az első kamera-RAW, amit a CFA4 megnyit (#345, #383), az FFmpeg-háttéren át. A saját dekóder kérdése D3. | R10 |
 | F2e | AMF-képességek AMD-n (az AMF VQE helyett, amely Linuxon nem épül, II/a) | H.264 / HEVC / AV1 hardveres kódolás és dekódolás (`*_amf`), `sr_amf` (felskálázás) és `vpp_amf` (skálázás, színtér) a routerben, CPU-tartalékkal; a VA-API és a Vulkan út egyenrangú marad (D2, D8). | R10 |
-| F2f | NVDEC CUDA Array | Dekódolási gyorsítás NVIDIA-n a meglévő NVDEC-útvonalon; a VA-API és a Vulkan útvonal egyenrangú marad. | R9, R10 |
+| F2f | NVDEC CUDA Array | Dekódolási gyorsítás NVIDIA-n a meglévő NVDEC-útvonalon; a VA-API és a Vulkan útvonal egyenrangú marad. | R9, R10 **Eredmény (2026-11-28):** a CUDA-tömbös kimenet visszamásolással nem gyorsabb (alapból ki); a nyereség a GPU-interopból jön: [CFA4-GPU-INTEROP-001](CFA4-GPU-INTEROP-001.md). |
 | F2g | gainmap szűrő, JPEG MPF muxer/demuxer | HDR gain map képek (Ultra HDR / MPF) be- és kivitele. | R10 |
 | F2h | DVD-Audio LPCM dekódolás, DSD kódolás | A hiányzó DVD- és hi-fi audioútvonal ([`target-app-parity.md`](../target-app-parity.md): MPEG-2 / DVD hiányzik). | R10 |
 | F2i | Rhetorex ADPCM, ADPCM IMA Citrix, Infinity IMM6, MVR demuxer | Ritka formátumok megnyitása az FFmpeg-háttéren át; bekerülnek a kodek-hátralékba ([`codec-parity.md`](../codec-parity.md)) a szokásos döntéshez (saját kód vagy csak FFmpeg). | R10 |
@@ -152,7 +153,7 @@ formátumok közül az, amelyről a tulajdonos saját kódot kér.
 | D7 | ASTC (F2j) bekerüljön-e most? | **Hátralékba** a 3D/animációs tervekhez. | a javaslat szerint: hátralékba (a tulajdonos pontosítása, 2026-11-24) |
 | D8 | Az F2e (AMF VQE) Linuxon nem épül. Mi kerüljön a helyére? | **AMF H.264 / HEVC / AV1 hardveres kódolás és dekódolás, plusz `sr_amf` és `vpp_amf`** a routerben, CPU-tartalékkal; így a D2 (AMF bekerül) Linuxon is hasznot hoz. | a javaslat szerint, jóváhagyva |
 | D9 | Melyik SPIR-V fordító kerüljön a CFA4-buildbe? | – | a tulajdonos döntése (2026-11-24): **a `glslc`**, kötelező build-eszközként |
-| D10 | Az F2f (NVDEC CUARRAY) a 610-es vagy újabb NVIDIA-meghajtót igénylő nv-codec-headers 13.1-et kívánja. Mikor kerüljön be? | **Később**: amikor a CFA4 támogatott NVIDIA-meghajtóinak minimuma eléri a 610-et (vagy két külön NVIDIA-build); addig az F1 az Ubuntu 12.1.14-es fejléceit használja. | **most** (tulajdonos, 2026-11-28: „d10 kell”); a megvalósítás: [CFA4-NVDEC-CUARRAY-001](CFA4-NVDEC-CUARRAY-001.md) (FINAL 1.0, E1 = A: a CFA4 saját NVDEC-je, futásidejű meghajtóvizsgálattal; az FFmpeg a 12.1.14-es fejléceken marad, így a 610 alatti meghajtókon semmi sem romlik) |
+| D10 | Az F2f (NVDEC CUARRAY) a 610-es vagy újabb NVIDIA-meghajtót igénylő nv-codec-headers 13.1-et kívánja. Mikor kerüljön be? | **Később**: amikor a CFA4 támogatott NVIDIA-meghajtóinak minimuma eléri a 610-et (vagy két külön NVIDIA-build); addig az F1 az Ubuntu 12.1.14-es fejléceit használja. | **most** (tulajdonos, 2026-11-28: „d10 kell”); a megvalósítás: [CFA4-NVDEC-CUARRAY-001](CFA4-NVDEC-CUARRAY-001.md) (FINAL 1.0, E1 = A: a CFA4 saját NVDEC-je, futásidejű meghajtóvizsgálattal; az FFmpeg a 12.1.14-es fejléceken marad, így a 610 alatti meghajtókon semmi sem romlik); a mérés (2026-11-28) az E2 szerint a GPU-interop külön tervét hozta ([CFA4-GPU-INTEROP-001](CFA4-GPU-INTEROP-001.md), FINAL 1.0) |
 
 ## VII. PR-bontás
 
@@ -161,7 +162,7 @@ formátumok közül az, amelyről a tulajdonos saját kódot kér.
 | P0 | Ez a terv | `docs/plans/CFA4-FFMPEG-9.1-001.md` | nem |
 | P1 | F0: egyetlen verzióforrás | `packaging/`, `scripts/dev/`, `scripts/ci/`, `scripts/release/`, `.github/workflows/` (köztük a `contents: write` jogú `cfa4-ffmpeg-prebuilt.yml`), `crates/ffmpeg/build.rs`, élő doksik | **igen** (kapu- és kiadás-workflow) |
 | P2 | F1: 9.1 forrás, build, prebuilt kiadás, kötések, cache, orákulumok, csomagolás, ADR 0005, i18n | a fenti fájlok verzióértéke, `crates/ffmpeg`, `docs/adr/ADR-0005-media-backends.md`, `i18n/*.tsv` (csak a saját sor) | **igen** (kodek/konténer, kiadás-workflow) |
-| P3 | F1 hardveres mérési jelentés (R9) | `docs/audit/` | nem |
+| P3 | F1 hardveres mérési jelentés (R9) | `docs/audit/` | nem (kész: #1984) | nem |
 | P4… | F2a–F2k, egy rész egy PR | a router és az érintett crate-ek | kodek/konténer részeknél igen |
 
 ## VIII. Követelmény → teszt → feladat
@@ -176,7 +177,7 @@ formátumok közül az, amelyről a tulajdonos saját kódot kér.
 | R6 | orákulum- és fuzz-workflowk | F1 / P2, F2b–c |
 | R7 | `package.sh` négy formátum, .deb frissítési próba | F1 / P2 |
 | R8 | doksi- és i18n-átnézés | F1 / P2 |
-| R9 | hwaccel audit, referenciagépes mérés | F1 / P3 |
+| R9 | hwaccel audit, referenciagépes mérés | F1 / P3 | *(Teljesítve 2026-11-28: [`nvdec-cuarray-measure-20261128T212118Z.md`](../audit/nvdec-cuarray-measure-20261128T212118Z.md).)*
 | R10 | router-tesztek CPU-tartalékkal | F2 / P4… |
 | R11 | `-protocols` / `-buildconf` ellenőrzés | F1 / P2 |
 | R12 | függőség-ellenőrzés, `-encoders` | F1 / P2 |

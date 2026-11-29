@@ -1,6 +1,6 @@
 # CFA4-GPU-INTEROP-001 – A dekódolt kép a GPU-n marad (NVDEC → wgpu/Vulkan)
 
-**Verzió:** FINAL 1.0 (jóváhagyva 2026-11-28: „A tervet jóváhagyom, véglegesítsd és utűnna kezd el a tervnek megfelelő fejlesztést”; a VI. döntései: „VI. Döntendő kérdések javaslatok elfogadva”)
+**Verzió:** FINAL 1.1 (jóváhagyva 2026-11-29: N2, N5, N7 igazítva a megvalósításhoz; a FINAL 1.0 jóváhagyva 2026-11-28: „A tervet jóváhagyom, véglegesítsd és utűnna kezd el a tervnek megfelelő fejlesztést”; a VI. döntései: „VI. Döntendő kérdések javaslatok elfogadva”)
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Előzmény:** [CFA4-NVDEC-CUARRAY-001](CFA4-NVDEC-CUARRAY-001.md) E2 (tulajdonos, 2026-11-28: „igen”) és
 annak mérése ([`nvdec-cuarray-measure-20261128T212118Z.md`](../audit/nvdec-cuarray-measure-20261128T212118Z.md)):
@@ -41,12 +41,12 @@ képet, mint ma, és ahol az interop nem megy, minden a mai úton fut.
 | # | Követelmény | Ellenőrzés |
 |---|-------------|------------|
 | N1 | **Soha nem omlik össze** (AGENTS.md §0): ha az interop bármely lépése nem megy (nincs `VULKAN_EXTERNAL_MEMORY_FD`, eltér a UUID, import-, foglalás- vagy szinkronhiba), a mai út fut, naplóbejegyzéssel; meghajtópánik a kompozitor indításakor továbbra is CPU-ra vált. | Egységtesztek a döntési logikára; hibainjektálás a hiányzó képességekre. |
-| N2 | **Ugyanaz a GPU:** az interop csak akkor indul, ha a wgpu adapter és a CUDA-eszköz UUID-je egyezik. Az adapterválasztás a CUDA-eszközhöz igazodik (a referenciagépen az A4000), ha az hardveres adapter. | Teszt UUID-egyeztetésre; a referenciagépen a `perf.stats` mutatja mindkét eszközt. |
+| N2 | **Ugyanaz a GPU:** az interop csak akkor indul, ha a wgpu adapter és a CUDA-eszköz UUID-je egyezik. Az adapterválasztás a CUDA-eszközhöz igazodik (a referenciagépen az A4000), ha az hardveres adapter. | Teszt UUID-egyeztetésre; a `perf.stats` `decode.hardware.gpuInterop.devices` mutatja a CUDA-eszköz és a wgpu-adapter UUID-jét és nevét (új, a kódban még hiányzik). |
 | N3 | **Bitazonos kép:** a `frame.render` (GPU-s kompozitor) kimenete az interop úton bájtra egyezik a mai GPU-s úttal ugyanarra a sorozatra és időre (H.264 8 bit, HEVC Main 10, 1080p és 2160p, effekttel és anélkül). A biplanáris (NV12 / P016) mintavételezés a shaderben ugyanazokat a kódértékeket adja, mint a mostani planáris textúrák. | Teszt a referenciagépen (CI-ben nincs NVIDIA GPU → halasztott fizikai teszt), és GPU-független egységteszt a mintavételezésre szoftveres adapteren (lavapipe) CPU-n előállított NV12-pufferrel. |
 | N4 | **A CPU-s fogyasztók változatlanok:** a GPU-n tartott kép CPU-memóriás változatot ad, amikor CPU-s fogyasztó kéri (export, CPU-renderer, scope-ok, bélyegképek, `alpha: true`), bitre ugyanazt, mint ma. | Meglévő tesztek változatlanul zöldek; új teszt a lusta letöltésre. |
-| N5 | **GPU-memóriakeret:** a GOP-gyorsítótárban tartott GPU-s képek külön bájtkeretet kapnak (beállítás, alapérték a mérés alapján); a keret felett a legrégebbiek letöltődnek vagy kiesnek. A dekóder felületeinek száma (≤ 32 a CUARRAY-001 szerint) nem változik. | Teszt a keretre; mérés a referenciagépen (A4000, 16 GB). |
+| N5 | **GPU-memóriakeret:** a GPU-n tartott képek memóriáját a `SlotPool` korlátozza: rögzített számú rés (2–64), dekóderenként legfeljebb 512 MiB; a gyorsítótárak a GPU-s képet a GPU-memóriájával terhelik (`VideoFrame::cache_bytes`). Betelt készletnél a dekóder a host-úton ad képet. Állítható keret a mérés (M5) után, ha kell. Az dekóderfelületek száma (≤ 32) nem változik. | Teszt a keretre; mérés a referenciagépen (A4000, 16 GB). |
 | N6 | **Mérés** a referenciagépen: `frame.render` képsebesség és késleltetés, CPU-idő, GPU-memória, a két úton (mai GPU-s út vs. interop), váltakozó sorrendben, 1080p és 2160p, H.264 és HEVC 10 bit; a lejátszás (Qt6 GUI) eldobott képei. Szkript a `measure-nvdec-cuarray.sh` mintájára. | Jelentés a `docs/audit/` alatt; ha kimarad, sor a `deferred-physical-tests.md`-ben. |
-| N7 | **Látható és vezérelhető:** beállítás (`playback.gpuInterop`, a Qt6 GUI Decoding & Encoding oldalán, automation id-val), `perf.stats` `decode.hardware.gpuInterop` (`enabled`, `active`, `frames`, `downloads`, `reason`), `bench`-kimenet; `CFA4_GPU_INTEROP=0/1` hibakereséshez. Fordítás mind a 32 kész nyelvre. | Parancs-, beállítás- és GUI-teszt. |
+| N7 | **Látható és vezérelhető:** beállítás (`playback.gpuInterop`, a Qt6 GUI Decoding & Encoding oldalán, automation id-val), `perf.stats` `decode.hardware.gpuInterop` (`enabled`, `frames`, `fallbacks`, és az N2 szerinti `devices`), `bench-decode`-kimenet (az interop-számlálókkal); `CFA4_GPU_INTEROP=0/1` hibakereséshez. Fordítás mind a 32 kész nyelvre. | Parancs-, beállítás- és GUI-teszt. |
 | N8 | **Rétegek és `unsafe`:** minden `unsafe` (CUDA külső memória, ash/wgpu-hal hívások) a `crates/platform`-ban; a `cfa4-gpu` biztonságos API-t kap (megosztott eszköz, „GPU-n lévő NV12/P016 forrás” réteg); a `cfa4-frame` csak egy wgpu-mentes, átlátszatlan változatot kap (trait object letöltő függvénnyel). `cargo xtask layers` zöld. | CI-kapuk. |
 | N9 | **Clean-room:** forrás az NVIDIA (CUDA Driver API, Video Codec SDK) és a Khronos (Vulkan) nyilvános dokumentációja, valamint a wgpu (MIT/Apache-2.0) API-ja; FFmpeg-kódot nem másolunk. | Átnézés a PR-ban. |
 
@@ -130,3 +130,6 @@ megjegyzéssel, fordítás mind a 32 kész nyelvre; `perf.stats` `decode.hardwar
 a beállítást alkalmazza. `scripts/dev/measure-gpu-interop.sh`: N3 (PNG-export bájtra azonos a két módban, a futás a
 várt úton) és N6 (H.264/NVENC export, váltakozó sorrend). A G4 döntés a jelentés után.
 
+
+
+**1.1 változás (2026-11-29, jóváhagyva).** Az N2, N5 és N7 a megvalósításhoz igazítva (a `perf.stats` mezői `enabled, frames, fallbacks`; fix 512 MiB-os rés-keret, beállítás nélkül). Kódban még teendő: a `devices` mező (N2), a `bench-decode` interop-sora, `crates/gpu` README, sor a `codec-parity.md`-be és az ADR 0003-ba (a CUARRAY-001 M3 szerint).

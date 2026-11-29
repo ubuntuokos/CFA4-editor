@@ -217,6 +217,11 @@ pub fn nvdec_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
     let (cuda, _library) = interop::cuda::Cuda::load().ok()?;
     let target = cuda.devices().ok()?.into_iter().next()?;
     let index = adapters.iter().position(|a| interop::vulkan::adapter_uuid(a) == Some(target.uuid))?;
+    let label = |name: &str, uuid: &[u8; 16]| {
+        let h: String = uuid.iter().map(|b| format!("{b:02x}")).collect();
+        format!("{name} (GPU-{}-{}-{}-{}-{})", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
+    };
+    cfa4_codecs::hw::set_gpu_interop_devices(label(&target.name, &target.uuid), label(&adapters[index].get_info().name, &target.uuid));
     log::info!("GPU compositor follows NVDEC onto CUDA device 0 ({})", target.name);
     Some(index)
 }

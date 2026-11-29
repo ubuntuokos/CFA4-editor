@@ -457,7 +457,8 @@ async fn cli() {
             let mut hash = a.flag("--hash").then(sha2::Sha256::default);
             let src = cfa4_codecs::open_bytes(path, read_file(path).await.unwrap_or_else(|e| fail(e)).into()).unwrap_or_else(|e| fail(e));
             let rate = src.info().frame_rate();
-            let (hw_before, (_, arrays_before)) = (cfa4_codecs::hw::hw_stats(), cfa4_platform::nvdec_cuda_array_output());
+            let (hw_before, (_, arrays_before), interop_before) =
+                (cfa4_codecs::hw::hw_stats(), cfa4_platform::nvdec_cuda_array_output(), cfa4_codecs::hw::gpu_interop_counts());
             let t0 = std::time::Instant::now();
             for f in 0..n {
                 let frame = src.video_frame(cfa4_media::FrameRequest::full(rate.tick_of(f))).unwrap_or_else(|e| fail(e));
@@ -479,6 +480,14 @@ async fn cli() {
                 hw.declined - hw_before.declined,
                 if on { "on" } else { "off" },
                 arrays - arrays_before
+            );
+            // CFA4-GPU-INTEROP-001: pictures kept on the GPU vs read back although that was wanted
+            let interop = cfa4_codecs::hw::gpu_interop_counts();
+            outln!(
+                "GPU interop: {} ({} pictures kept on the GPU, {} read back)",
+                if cfa4_codecs::hw::gpu_interop_wanted() { "on" } else { "off" },
+                interop.0 - interop_before.0,
+                interop.1 - interop_before.1
             );
             if let Some(h) = hash {
                 use sha2::Digest;

@@ -113,6 +113,19 @@ pub fn note_gpu_interop(stayed: bool) {
     (if stayed { &GPU_INTEROP_FRAMES } else { &GPU_INTEROP_FALLBACKS }).fetch_add(1, Ordering::Relaxed);
 }
 
+static GPU_INTEROP_DEVICES: std::sync::Mutex<Option<(String, String)>> = std::sync::Mutex::new(None);
+
+/// Record the GPU the compositor follows NVDEC onto: the CUDA device and the wgpu adapter, each as
+/// "name (UUID)", for `perf.stats` (CFA4-GPU-INTEROP-001 N2).
+pub fn set_gpu_interop_devices(cuda: String, adapter: String) {
+    *GPU_INTEROP_DEVICES.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some((cuda, adapter));
+}
+
+/// The devices recorded by [`set_gpu_interop_devices`] (`None` until the compositor picked its adapter).
+pub fn gpu_interop_devices() -> Option<(String, String)> {
+    GPU_INTEROP_DEVICES.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone()
+}
+
 /// Pictures handed out in GPU memory, and pictures read back although that was wanted, so far.
 pub fn gpu_interop_counts() -> (u64, u64) {
     (GPU_INTEROP_FRAMES.load(Ordering::Relaxed), GPU_INTEROP_FALLBACKS.load(Ordering::Relaxed))
