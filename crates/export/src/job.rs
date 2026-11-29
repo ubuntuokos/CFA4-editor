@@ -71,7 +71,7 @@ use rayon::prelude::*;
 
 use crate::audio_out::AudioOut;
 use crate::dcp_out::{DcpMux, DcpSetup};
-use crate::hls_out::{HlsMux, HlsSetup, HlsVideo};
+use crate::hls_out::{HlsMux, HlsSetup, HlsSubtitle, HlsVideo};
 use crate::imf_out::{ImfMux, ImfSetup};
 use crate::mpeg_out::{MpegAudio, MpegMux};
 use crate::mxf_out::{MxfMux, MxfSetup};
@@ -207,6 +207,29 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     Some(doc)
 }
 
+/// The shown (eye on) caption tracks of `seq` inside `range` as HLS subtitle renditions, timed
+/// from the first exported frame (`ExportSettings::hls_subtitles`); tracks without a cue in the
+/// range are left out.
+fn export_subtitles(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Vec<HlsSubtitle> {
+    if settings.format != Format::Hls || !settings.hls_subtitles {
+        return Vec::new();
+    }
+    let Some(sequence) = project.sequence(seq) else { return Vec::new() };
+    sequence
+        .caption_tracks
+        .iter()
+        .filter(|t| t.enabled)
+        .filter_map(|t| {
+            let mut doc = cfa4_captions::document_from_track(t, range.start);
+            doc.cues.retain_mut(|cue| {
+                cue.end = cue.end.min(range.duration);
+                cue.start < cue.end
+            });
+            (!doc.cues.is_empty()).then(|| HlsSubtitle { name: t.name.clone(), language: t.language.clone(), doc })
+        })
+        .collect()
+}
+
 pub struct Exporter {
     pipe: Arc<Pipeline>,
     settings: ExportSettings,
@@ -252,6 +275,8 @@ pub struct Exporter {
     project: Arc<Project>,
     /// Chapters of MP4, MOV, HLS and WebM output ([`export_chapters`]).
     chapters: Vec<cfa4_isobmff::Chapter>,
+    /// Subtitle renditions of an HLS export ([`export_subtitles`]), handed to the muxer.
+    subtitles: Vec<HlsSubtitle>,
     /// MXF OP1a closed captions (ANC data) or DCP subtitles, timed from the first exported frame.
     captions: Option<cfa4_captions::Document>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
@@ -431,6 +456,7 @@ impl Exporter {
             seq,
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
+            subtitles: export_subtitles(&project, seq, &settings, range),
             captions,
             as11_parts,
             vt: 0,
@@ -667,6 +693,7 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                subtitles: std::mem::take(&mut self.subtitles),
             })?);
             return Ok(());
         }

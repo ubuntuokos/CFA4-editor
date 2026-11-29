@@ -3903,6 +3903,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dash_out.rs",
+   "name": "DashText"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "dcp_iab.rs",
    "name": "DcpImmersive"
@@ -11490,6 +11497,16 @@
   {
    "from": "cfa4-export/hls_out.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_out.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_out.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {

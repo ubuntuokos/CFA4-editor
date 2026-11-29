@@ -60,7 +60,7 @@ pub mod timeline_audio;
 pub mod timeline_render;
 mod webm_out;
 pub use audio_out::LoudnessReport;
-pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
+pub use dash_out::{DashMedia, DashRepresentation, DashText, dash_files, dash_mpd, dash_mpd_with_text};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
@@ -694,6 +694,10 @@ pub struct ExportSettings {
     /// size). Renditions taller than the output size are left out (no upscaling); the tallest
     /// left is rendered and the others are downscaled from it ([`crate::hls_out::hls_rungs`]).
     pub hls_ladder: Vec<HlsRung>,
+    /// HLS only: every shown (eye on) caption track of the sequence as a WebVTT subtitle
+    /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`), segmented at the picture's cuts; with
+    /// [`Self::dash_manifest`] also a `text/vtt` AdaptationSet. On by default.
+    pub hls_subtitles: bool,
     /// Key frames only every `keyframe_distance` frames, never at scene cuts: set by the exporter
     /// for an HLS ladder, so that every rendition is cut at the same frames.
     #[serde(skip)]
@@ -995,6 +999,7 @@ impl Default for ExportSettings {
             dash_manifest: false,
             hls_segment_seconds: None,
             hls_ladder: Vec::new(),
+            hls_subtitles: true,
             fixed_gop: false,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),

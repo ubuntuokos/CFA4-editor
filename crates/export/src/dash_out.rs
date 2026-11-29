@@ -44,10 +44,28 @@ pub struct DashRepresentation {
     pub segments: Vec<u64>,
 }
 
+/// A subtitle track: one whole WebVTT file (plan D6), in its own `text/vtt` AdaptationSet.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DashText {
+    /// `Representation@id` (unique in the manifest).
+    pub id: String,
+    /// BCP-47 language (`AdaptationSet@lang`), left out when empty.
+    pub language: String,
+    /// The WebVTT file's name (`BaseURL`).
+    pub file: String,
+    /// Bits per second over the presentation.
+    pub bandwidth: u64,
+}
+
 /// The MPD for `reps`, lasting `duration_seconds`. Video and audio Representations go into separate
 /// AdaptationSets (video first). File names are XML-escaped, and `$` (the template marker) is
 /// doubled as the template syntax requires.
 pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
+    dash_mpd_with_text(duration_seconds, reps, &[])
+}
+
+/// [`dash_mpd`] plus one `text/vtt` AdaptationSet per subtitle track, after the video and audio.
+pub fn dash_mpd_with_text(duration_seconds: f64, reps: &[DashRepresentation], texts: &[DashText]) -> String {
     let secs = if duration_seconds.is_finite() { duration_seconds.max(0.0) } else { 0.0 };
     let min_buffer = reps.iter().flat_map(|r| r.segments.iter().map(move |&d| d as f64 / f64::from(r.timescale.max(1)))).fold(0.0, f64::max).ceil().max(1.0);
     let mut m = String::new();
@@ -61,12 +79,25 @@ pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
     m += "  <Period id=\"0\" start=\"PT0S\">\n";
     let video: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Video { .. })).collect();
     let audio: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Audio { .. })).collect();
-    for (id, (kind, set)) in [("video", video), ("audio", audio)].into_iter().filter(|(_, s)| !s.is_empty()).enumerate() {
-        let _ = writeln!(m, "    <AdaptationSet id=\"{id}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\" segmentAlignment=\"true\" startWithSAP=\"1\">");
+    let mut sets = 0usize;
+    for (kind, set) in [("video", video), ("audio", audio)].into_iter().filter(|(_, s)| !s.is_empty()) {
+        let _ = writeln!(m, "    <AdaptationSet id=\"{sets}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\" segmentAlignment=\"true\" startWithSAP=\"1\">");
+        sets += 1;
         for r in set {
             representation(&mut m, r);
         }
         m += "    </AdaptationSet>\n";
+    }
+    for t in texts {
+        let _ = write!(m, "    <AdaptationSet id=\"{sets}\" contentType=\"text\" mimeType=\"text/vtt\"");
+        sets += 1;
+        if !t.language.is_empty() {
+            let _ = write!(m, " lang=\"{}\"", xml(&t.language));
+        }
+        m += ">\n      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"subtitle\"/>\n";
+        let _ = writeln!(m, "      <Representation id=\"{}\" bandwidth=\"{}\">", xml(&t.id), t.bandwidth.max(1));
+        let _ = writeln!(m, "        <BaseURL>{}</BaseURL>", xml(&t.file));
+        m += "      </Representation>\n    </AdaptationSet>\n";
     }
     m += "  </Period>\n</MPD>\n";
     m
@@ -160,6 +191,27 @@ mod tests {
             start: 0,
             segments,
         }
+    }
+
+    #[test]
+    fn subtitle_tracks_are_whole_webvtt_files() {
+        let texts = [
+            DashText { id: "sub_1".into(), language: "en".into(), file: "Demo_sub_1.vtt".into(), bandwidth: 120 },
+            DashText { id: "sub_2".into(), language: String::new(), file: "A&B.vtt".into(), bandwidth: 0 },
+        ];
+        let m = dash_mpd_with_text(4.0, &[video(vec![48_000, 48_000])], &texts);
+        assert!(m.contains("    <AdaptationSet id=\"0\" contentType=\"video\""), "{m}");
+        assert!(
+            m.contains(
+                "    <AdaptationSet id=\"1\" contentType=\"text\" mimeType=\"text/vtt\" lang=\"en\">\n      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"subtitle\"/>\n      <Representation id=\"sub_1\" bandwidth=\"120\">\n        <BaseURL>Demo_sub_1.vtt</BaseURL>\n      </Representation>\n    </AdaptationSet>\n"
+            ),
+            "{m}"
+        );
+        // no language: no lang attribute; names are escaped; the bandwidth is at least 1
+        assert!(m.contains("<AdaptationSet id=\"2\" contentType=\"text\" mimeType=\"text/vtt\">") && m.contains("<BaseURL>A&amp;B.vtt</BaseURL>"), "{m}");
+        assert!(m.contains("id=\"sub_2\" bandwidth=\"1\""), "{m}");
+        // without subtitles the manifest is the one dash_mpd writes
+        assert_eq!(dash_mpd_with_text(4.0, &[video(vec![48_000])], &[]), dash_mpd(4.0, &[video(vec![48_000])]));
     }
 
     #[test]

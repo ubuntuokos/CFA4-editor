@@ -13,6 +13,10 @@
 //! the end of picture segment `n`; a segment is cut only once the sound has caught up with it.
 //! With [`ExportSettings::dash_manifest`] a DASH manifest (`<stem>.mpd`) over the same segments
 //! goes next to the playlists.
+//! With [`ExportSettings::hls_subtitles`] each subtitle track becomes a WebVTT rendition in the
+//! `subs` group: segment `i` (`<stem>_sub_<n>_<i:05>.vtt`) spans picture segment `i` and holds
+//! every cue showing then, after an `X-TIMESTAMP-MAP` header; the DASH manifest gets each track as
+//! one whole `<stem>_sub_<n>.vtt` (plan D6).
 
 use std::collections::VecDeque;
 use std::fmt::Write as _;
@@ -20,7 +24,7 @@ use std::fmt::Write as _;
 use cfa4_isobmff::{Brand, CodecConfig, FragmentedWriter, SampleEntry, TrackConfig, WriteSample, WriterOptions};
 use cfa4_time::FrameRate;
 
-use crate::dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
+use crate::dash_out::{DashMedia, DashRepresentation, DashText, dash_files, dash_mpd_with_text};
 use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 
 /// Default target segment length (Apple's HLS authoring guidance).
@@ -46,6 +50,9 @@ pub struct HlsFiles {
     pub audio_init: String,
     /// `<stem>_audio_`: sound segment `n` is `<prefix><n:05>.m4s`.
     pub audio_segment_prefix: String,
+    /// `<stem>_sub_`: subtitle track `t` (from 1) has the playlist `<prefix><t>.m3u8`, segment
+    /// `n` `<prefix><t>_<n:05>.vtt` and, for DASH, the whole file `<prefix><t>.vtt`.
+    pub subtitle_prefix: String,
 }
 
 impl HlsFiles {
@@ -54,6 +61,15 @@ impl HlsFiles {
     }
     pub fn audio_segment(&self, n: usize) -> String {
         format!("{}{n:05}.m4s", self.audio_segment_prefix)
+    }
+    pub fn subtitle_media(&self, track: usize) -> String {
+        format!("{}{track}.m3u8", self.subtitle_prefix)
+    }
+    pub fn subtitle_segment(&self, track: usize, n: usize) -> String {
+        format!("{}{track}_{n:05}.vtt", self.subtitle_prefix)
+    }
+    pub fn subtitle_file(&self, track: usize) -> String {
+        format!("{}{track}.vtt", self.subtitle_prefix)
     }
 }
 
@@ -73,6 +89,7 @@ pub fn hls_files(path: &str, height: u32) -> HlsFiles {
         audio_media: at(format!("{stem}_audio.m3u8")),
         audio_init: at(format!("{stem}_audio_init.mp4")),
         audio_segment_prefix: at(format!("{stem}_audio_")),
+        subtitle_prefix: at(format!("{stem}_sub_")),
     }
 }
 
@@ -203,6 +220,18 @@ pub(crate) struct HlsSetup<'a> {
     pub chapters: Vec<cfa4_isobmff::Chapter>,
     /// The audio sample entry, sample rate and encoder delay (priming) in samples.
     pub audio: Option<(SampleEntry, u32, u32)>,
+    /// Subtitle tracks, timed from the first exported frame ([`ExportSettings::hls_subtitles`]).
+    pub subtitles: Vec<HlsSubtitle>,
+}
+
+/// A subtitle track of an HLS export: a WebVTT rendition in the `subs` group.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(crate) struct HlsSubtitle {
+    /// `NAME` (the caption track's name).
+    pub name: String,
+    /// `LANGUAGE` (BCP-47; left out when empty).
+    pub language: String,
+    pub doc: cfa4_captions::Document,
 }
 
 /// One written segment.
@@ -271,6 +300,7 @@ pub(crate) struct HlsMux {
     rate: FrameRate,
     /// Target segment length in the video timescale.
     target: u64,
+    subtitles: Vec<HlsSubtitle>,
 }
 
 impl HlsMux {
@@ -343,6 +373,7 @@ impl HlsMux {
             bytes,
             rate: s.rate,
             target: u64::from(s.settings.segment_seconds()).saturating_mul(u64::from(v_timescale)),
+            subtitles: s.subtitles,
         })
     }
 
@@ -485,8 +516,9 @@ impl HlsMux {
             extra.extend([files.audio_media.clone(), files.audio_init.clone()]);
             extra.extend((0..a.segments.len()).map(|n| files.audio_segment(n)));
         }
+        let sub_bandwidth = self.write_subtitles(&mut extra)?;
         if self.settings.dash_manifest {
-            let mpd = self.dash_manifest();
+            let mpd = self.dash_manifest(&sub_bandwidth);
             let path = dash_files(&files.multivariant);
             self.bytes = self.bytes.saturating_add(write_output(&self.settings, &path, mpd.into_bytes())?);
             extra.push(path);
@@ -496,8 +528,55 @@ impl HlsMux {
         Ok((self.bytes, extra))
     }
 
+    /// Every subtitle track's segments and media playlist (and, for DASH, its whole file), cut at
+    /// the picture's segment edges; returns each track's bits per second.
+    fn write_subtitles(&mut self, extra: &mut Vec<String>) -> Result<Vec<u64>> {
+        let files = self.videos[0].files.clone();
+        let edges = self.segment_edges();
+        let total: f64 = self.videos[0].segments.iter().map(|s| s.seconds).sum();
+        let mut bandwidth = Vec::with_capacity(self.subtitles.len());
+        for (i, sub) in self.subtitles.iter().enumerate() {
+            let track = i + 1;
+            let mut segments = Vec::with_capacity(self.videos[0].segments.len());
+            for (n, v) in self.videos[0].segments.iter().enumerate() {
+                let (from, to) = (edges[n], edges.get(n + 1).copied().filter(|_| n + 2 < edges.len()).unwrap_or(cfa4_time::Tick::MAX));
+                let text = cfa4_captions::vtt::write_segment(&sub.doc, from, to, 0);
+                let path = files.subtitle_segment(track, n);
+                let bytes = write_output(&self.settings, &path, text.into_bytes())?;
+                self.bytes = self.bytes.saturating_add(bytes);
+                segments.push(Segment { name: file_name(&path), seconds: v.seconds, duration: v.duration, bytes });
+                extra.push(path);
+            }
+            let media = subtitle_playlist(&segments);
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.subtitle_media(track), media.into_bytes())?);
+            extra.push(files.subtitle_media(track));
+            let mut bytes: u64 = segments.iter().map(|s| s.bytes).sum();
+            if self.settings.dash_manifest {
+                let whole = cfa4_captions::vtt::write(&sub.doc).into_bytes();
+                bytes = whole.len() as u64;
+                self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.subtitle_file(track), whole)?);
+                extra.push(files.subtitle_file(track));
+            }
+            bandwidth.push(if total > 0.0 { (bytes as f64 * 8.0 / total).ceil() as u64 } else { 0 });
+        }
+        Ok(bandwidth)
+    }
+
+    /// The times where the first rendition's segments start, then where the last one ends.
+    fn segment_edges(&self) -> Vec<cfa4_time::Tick> {
+        let ts = u128::from(self.v_ts.max(1));
+        let mut at = 0u64;
+        let mut edges = vec![cfa4_time::Tick::ZERO];
+        for s in &self.videos[0].segments {
+            at = at.saturating_add(s.duration);
+            let t = u128::from(at) * u128::from(cfa4_time::TICKS_PER_SECOND.unsigned_abs()) / ts;
+            edges.push(cfa4_time::Tick(i64::try_from(t).unwrap_or(i64::MAX)));
+        }
+        edges
+    }
+
     /// The DASH manifest over the same init and media segments as the playlists.
-    fn dash_manifest(&self) -> String {
+    fn dash_manifest(&self, sub_bandwidth: &[u64]) -> String {
         let segments = |s: &[Segment]| s.iter().map(|s| s.duration).collect::<Vec<u64>>();
         let single = self.videos.len() == 1;
         let mut reps: Vec<DashRepresentation> = self
@@ -529,8 +608,20 @@ impl HlsMux {
                 segments: segments(&a.segments),
             });
         }
+        let files = &self.videos[0].files;
+        let texts: Vec<DashText> = self
+            .subtitles
+            .iter()
+            .enumerate()
+            .map(|(i, s)| DashText {
+                id: format!("sub_{}", i + 1),
+                language: s.language.clone(),
+                file: file_name(&files.subtitle_file(i + 1)),
+                bandwidth: sub_bandwidth.get(i).copied().unwrap_or(0),
+            })
+            .collect();
         let seconds: f64 = self.videos[0].segments.iter().map(|s| s.seconds).sum();
-        dash_mpd(seconds, &reps)
+        dash_mpd_with_text(seconds, &reps, &texts)
     }
 
     fn multivariant_playlist(&self) -> String {
@@ -544,6 +635,14 @@ impl HlsMux {
                 a.channels,
                 file_name(&self.videos[0].files.audio_media)
             );
+        }
+        for (i, s) in self.subtitles.iter().enumerate() {
+            let _ = write!(m, "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"{SUBTITLE_GROUP}\",NAME=\"{}\"", quoted(&s.name, &format!("Subtitles {}", i + 1)));
+            if !s.language.trim().is_empty() {
+                let _ = write!(m, ",LANGUAGE=\"{}\"", quoted(&s.language, ""));
+            }
+            let _ =
+                writeln!(m, ",DEFAULT={},AUTOSELECT=YES,URI=\"{}\"", if i == 0 { "YES" } else { "NO" }, file_name(&self.videos[0].files.subtitle_media(i + 1)));
         }
         // the variants by falling bandwidth (plan D7); each covers the picture plus the sound it
         // plays with (RFC 8216 §4.3.4.2)
@@ -568,6 +667,9 @@ impl HlsMux {
             if self.audio.is_some() {
                 let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
             }
+            if !self.subtitles.is_empty() {
+                let _ = write!(m, ",SUBTITLES=\"{SUBTITLE_GROUP}\"");
+            }
             let _ = writeln!(m, "\n{}", file_name(&v.files.media));
         }
         m
@@ -576,6 +678,28 @@ impl HlsMux {
 
 /// `GROUP-ID` of the sound rendition.
 const AUDIO_GROUP: &str = "audio";
+
+/// `GROUP-ID` of the subtitle renditions.
+const SUBTITLE_GROUP: &str = "subs";
+
+/// A quoted-string attribute value (RFC 8216 §4.2): no double quote, CR or LF; `fallback` when
+/// nothing is left.
+fn quoted(text: &str, fallback: &str) -> String {
+    let s: String = text.chars().filter(|c| !matches!(c, '"' | '\r' | '\n')).collect();
+    let s = s.trim();
+    if s.is_empty() { fallback.to_string() } else { s.to_string() }
+}
+
+/// A VOD media playlist of WebVTT segments (no init segment).
+fn subtitle_playlist(segments: &[Segment]) -> String {
+    let target = segments.iter().map(|s| s.seconds.round() as u64).max().unwrap_or(0).max(1);
+    let mut m = format!("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:{target}\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-PLAYLIST-TYPE:VOD\n");
+    for s in segments {
+        let _ = write!(m, "#EXTINF:{:.5},\n{}\n", s.seconds, s.name);
+    }
+    m += "#EXT-X-ENDLIST\n";
+    m
+}
 
 /// RFC 6381 codecs entry of the sound (AAC-LC).
 const AUDIO_CODECS: &str = "mp4a.40.2";
@@ -619,6 +743,9 @@ mod tests {
         assert_eq!((f.audio_media.as_str(), f.audio_init.as_str()), ("/out/Demo_audio.m3u8", "/out/Demo_audio_init.mp4"));
         assert_eq!(f.audio_segment(3), "/out/Demo_audio_00003.m4s");
         assert_eq!(hls_files("Demo.m3u8", 1080).media, "Demo_1080p.m3u8");
+        assert_eq!(f.subtitle_media(2), "/out/Demo_sub_2.m3u8");
+        assert_eq!(f.subtitle_segment(2, 7), "/out/Demo_sub_2_00007.vtt");
+        assert_eq!(f.subtitle_file(1), "/out/Demo_sub_1.vtt");
     }
 
     /// An in-memory HLS export of `heights` (no sound): returns the mux and the written files.
@@ -649,7 +776,7 @@ mod tests {
                 }
             })
             .collect();
-        let mux = HlsMux::new(HlsSetup { settings: &settings, rate: FrameRate::FPS_24, videos, chapters: Vec::new(), audio: None });
+        let mux = HlsMux::new(HlsSetup { settings: &settings, rate: FrameRate::FPS_24, videos, chapters: Vec::new(), audio: None, subtitles: Vec::new() });
         (mux, files)
     }
 

@@ -2346,3 +2346,104 @@ fn hls_ladder_settings_are_checked() {
     assert_eq!(back.hls_ladder, [r(720, 3000)]);
     assert!(serde_json::from_value::<ExportSettings>(serde_json::json!({"hlsLadder": [{"heigth": 720}]})).is_err());
 }
+
+/// The project of `matte_secs` with caption tracks: `(name, language, shown, cues as (from ms, to ms, text))`.
+fn with_captions(p: Arc<Project>, seq: ItemId, tracks: &[(&str, &str, bool, &[(i64, i64, &str)])]) -> Arc<Project> {
+    let mut p = Arc::unwrap_or_clone(p);
+    let ms = |n: i64| Tick(n * TICKS_PER_SECOND / 1000);
+    for (name, language, shown, cues) in tracks {
+        let tid = cfa4_project::TrackId(p.alloc_id());
+        let mut ct = cfa4_project::CaptionTrack::new(tid, (*name).into(), cfa4_project::CaptionFormat::Subtitle);
+        ct.language = (*language).into();
+        ct.enabled = *shown;
+        for &(from, to, text) in *cues {
+            let id = cfa4_project::ClipId(p.alloc_id());
+            ct.captions.push(cfa4_project::Caption {
+                id,
+                start: ms(from),
+                duration: ms(to - from),
+                text: text.into(),
+                speaker: None,
+                cue_id: None,
+                settings: String::new(),
+            });
+        }
+        p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    }
+    Arc::new(p)
+}
+
+#[test]
+fn hls_writes_shown_caption_tracks_as_webvtt_subtitles() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 7);
+    let p = with_captions(
+        p,
+        seq,
+        &[
+            ("English", "en", true, &[(500, 1500, "one"), (1800, 2500, "two \"crosses\""), (6000, 6900, "last")]),
+            ("Hidden", "de", false, &[(500, 1500, "eins")]),
+            ("Empty", "fr", true, &[]),
+            ("Magyar \"HU\"", "hu", true, &[(3000, 4000, "három")]),
+        ],
+    );
+    let dir = Scratch::new("hls-subtitles");
+    let path = dir.path("Demo.m3u8");
+    let s = ExportSettings { format: Format::Hls, path: path.clone(), hls_segment_seconds: Some(2), dash_manifest: true, ..Default::default() };
+    assert!(s.hls_subtitles, "on by default");
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    // two usable tracks (the hidden one and the one without cues are left out)
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let subs: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=SUBTITLES")).collect();
+    assert_eq!(
+        subs,
+        [
+            "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",DEFAULT=YES,AUTOSELECT=YES,URI=\"Demo_sub_1.m3u8\"",
+            "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Magyar HU\",LANGUAGE=\"hu\",DEFAULT=NO,AUTOSELECT=YES,URI=\"Demo_sub_2.m3u8\"",
+        ],
+        "{m3u8}"
+    );
+    assert!(m3u8.lines().filter(|l| l.starts_with("#EXT-X-STREAM-INF")).all(|l| l.ends_with(",SUBTITLES=\"subs\"")), "{m3u8}");
+    // the subtitle segments follow the picture's
+    let video = extinf(&std::fs::read_to_string(&files.media).unwrap());
+    let sub = std::fs::read_to_string(files.subtitle_media(1)).unwrap();
+    assert_eq!(extinf(&sub), video, "{sub}");
+    assert!(!sub.contains("EXT-X-MAP"), "{sub}");
+    let seg = |n| std::fs::read_to_string(files.subtitle_segment(1, n)).unwrap();
+    for n in 0..video.len() {
+        assert!(seg(n).starts_with("WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000\n"), "{}", seg(n));
+        assert!(r.extra_files.contains(&files.subtitle_segment(1, n)));
+    }
+    assert!(seg(0).contains("00:00:00.500 --> 00:00:01.500\none") && seg(0).contains("00:00:01.800 --> 00:00:02.500"));
+    assert!(seg(1).contains("00:00:01.800 --> 00:00:02.500") && !seg(1).contains("one"), "a cue over an edge is in both: {}", seg(1));
+    assert!(!seg(2).contains("-->"), "a segment without cues: {}", seg(2));
+    assert!(seg(3).contains("00:00:06.000 --> 00:00:06.900\nlast"), "{}", seg(3));
+    // DASH: each track as one whole file in a text AdaptationSet
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("contentType=\"text\" mimeType=\"text/vtt\" lang=\"en\"") && mpd.contains("<BaseURL>Demo_sub_1.vtt</BaseURL>"), "{mpd}");
+    assert!(mpd.contains("lang=\"hu\"") && mpd.contains("<BaseURL>Demo_sub_2.vtt</BaseURL>"), "{mpd}");
+    let whole = cfa4_captions::vtt::parse(&std::fs::read_to_string(files.subtitle_file(1)).unwrap()).unwrap();
+    assert_eq!(whole.cues.len(), 3);
+    // off: no subtitle group
+    let off = dir.path("Off.m3u8");
+    export(&p, seq, &ExportSettings { path: off.clone(), hls_subtitles: false, ..s.clone() }, &m, &Progress::default()).unwrap();
+    let m3u8 = std::fs::read_to_string(&off).unwrap();
+    assert!(!m3u8.contains("SUBTITLES"), "{m3u8}");
+    // ffmpeg reads the cues back from the subtitle playlist at the sequence times (its HLS demuxer
+    // skips SUBTITLES renditions of a multivariant playlist up to 6.1, and lets `.vtt` segments in
+    // only with `-allowed_extensions`)
+    let media = files.subtitle_media(1);
+    let Ok(out) =
+        std::process::Command::new("ffmpeg").args(["-v", "error", "-allowed_extensions", "ALL", "-i", &media, "-map", "0:s:0", "-f", "webvtt", "-"]).output()
+    else {
+        return;
+    };
+    if !out.status.success() {
+        panic!("ffmpeg could not read the subtitles: {}", String::from_utf8_lossy(&out.stderr));
+    }
+    let back = cfa4_captions::vtt::parse(&String::from_utf8_lossy(&out.stdout)).unwrap();
+    let frame = TICKS_PER_SECOND / 24;
+    for want in &whole.cues {
+        assert!(back.cues.iter().any(|c| c.text == want.text && (c.start.0 - want.start.0).abs() <= frame), "{want:?} not in {:?}", back.cues);
+    }
+}

@@ -16,6 +16,8 @@
 //! signature is tolerated. Timestamps may omit hours.
 
 use crate::srt::parse_timing_line;
+use cfa4_time::Tick;
+
 use crate::{Cue, Document, Error, Result, format_clock};
 
 /// Split a leading `<v Name>` / `<v.class Name>` voice span off cue text.
@@ -145,10 +147,49 @@ pub fn write(doc: &Document) -> String {
     out
 }
 
+/// One segment of a segmented WebVTT stream (HLS, RFC 8216 §3.5): the cues showing at any time in
+/// `from..to`, with their times unchanged, after the STYLE / REGION / NOTE blocks and an
+/// `X-TIMESTAMP-MAP` header that maps WebVTT time 0 to `mpegts` (90 kHz units). A cue crossing a
+/// segment edge goes into both segments; a segment without cues is just the header.
+pub fn write_segment(doc: &Document, from: Tick, to: Tick, mpegts: u64) -> String {
+    let part = Document {
+        cues: doc.cues.iter().filter(|c| c.start < to && c.end > from && c.start < c.end).cloned().collect(),
+        blocks: doc.blocks.clone(),
+        warnings: Vec::new(),
+    };
+    let body = write(&part);
+    let rest = body.strip_prefix("WEBVTT\n").unwrap_or(&body);
+    format!("WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:{mpegts},LOCAL:00:00:00.000\n{rest}")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::TICKS_PER_MS;
+
+    #[test]
+    fn segments_of_a_document() {
+        let ms = |n: i64| Tick(n * TICKS_PER_MS);
+        let cue = |a, b, t: &str| Cue { start: ms(a), end: ms(b), text: t.into(), speaker: None, id: None, settings: String::new() };
+        let doc = Document {
+            cues: vec![cue(500, 1500, "one"), cue(1800, 2500, "two"), cue(4000, 4000, "empty")],
+            blocks: vec!["STYLE\n::cue { color: lime }".into()],
+            warnings: Vec::new(),
+        };
+        let first = write_segment(&doc, ms(0), ms(2000), 0);
+        assert_eq!(
+            first,
+            "WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000\n\nSTYLE\n::cue { color: lime }\n\n00:00:00.500 --> 00:00:01.500\none\n\n00:00:01.800 --> 00:00:02.500\ntwo\n\n"
+        );
+        // "two" crosses the edge: it is in both segments, with the same times
+        let second = write_segment(&doc, ms(2000), ms(4000), 900_000);
+        assert!(second.starts_with("WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:900000,LOCAL:00:00:00.000\n\nSTYLE"), "{second}");
+        assert!(second.contains("00:00:01.800 --> 00:00:02.500\ntwo") && !second.contains("one"));
+        // a segment without cues keeps the header and the blocks; a zero-length cue is never written
+        let empty = write_segment(&doc, ms(3000), Tick::MAX, 0);
+        assert_eq!(empty, "WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000\n\nSTYLE\n::cue { color: lime }\n\n");
+        assert_eq!(parse(&first).unwrap().cues, doc.cues[..2]);
+    }
 
     const SAMPLE: &str = "WEBVTT - with header\nKind: captions\n\nSTYLE\n::cue { color: yellow }\n\nNOTE a comment\nspanning lines\n\nintro\n00:01.000 --> 00:00:03.500 line:90% align:start\n<v.loud Ann Smith>Hello there\nsecond line\n\n00:00:04.000 --> 00:00:05.000\n<i>plain</i> &amp; tags\n";
 
