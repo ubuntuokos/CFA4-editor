@@ -476,6 +476,7 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::TrueHd => "truehd",
             Codec::LpcmBluray => "pcm_bluray",
             Codec::LpcmDvd => "pcm_dvd",
+            Codec::LpcmDvdAudio => "pcm_dvda",
             Codec::Subtitle("DVB subtitles") => "dvb_subtitle",
             Codec::Subtitle("Teletext") => "dvb_teletext",
             Codec::Subtitle("PGS subtitles") => "hdmv_pgs_subtitle",

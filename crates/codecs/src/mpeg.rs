@@ -74,6 +74,19 @@ enum ACodec {
     TrueHd,
     LpcmBluray,
     LpcmDvd(cfa4_mpegts::LpcmFormat),
+    LpcmDvdAudio(cfa4_mpegts::AobFormat),
+}
+
+impl ACodec {
+    /// DVD LPCM byte streams: the bytes of one unit of two sample frames (units may straddle PES
+    /// packets).
+    fn pcm_group_bytes(self) -> Option<u64> {
+        match self {
+            ACodec::LpcmDvd(f) => Some(crate::audio::dvd_lpcm_group_bytes(f.channels as usize, f.bits) as u64),
+            ACodec::LpcmDvdAudio(f) => Some(crate::dvda::unit_bytes(&f) as u64),
+            _ => None,
+        }
+    }
 }
 
 struct AudioState {
@@ -126,7 +139,19 @@ fn vkind(c: &Codec) -> Option<VKind> {
 }
 
 fn audio_supported(c: &Codec) -> bool {
-    matches!(c, Codec::MpegAudio | Codec::AacAdts | Codec::AacLatm | Codec::LpcmBluray | Codec::LpcmDvd | Codec::Ac3 | Codec::Eac3 | Codec::Dts | Codec::TrueHd)
+    matches!(
+        c,
+        Codec::MpegAudio
+            | Codec::AacAdts
+            | Codec::AacLatm
+            | Codec::LpcmBluray
+            | Codec::LpcmDvd
+            | Codec::LpcmDvdAudio
+            | Codec::Ac3
+            | Codec::Eac3
+            | Codec::Dts
+            | Codec::TrueHd
+    )
 }
 
 /// The coded rate unless the timestamps say otherwise (3:2 pulldown, field-rate coding). Never
@@ -199,7 +224,10 @@ impl MpegSource {
         if is_video_es(&head) {
             return Self::open_es(name, bytes);
         }
-        let file = cfa4_mpegts::open(&bytes).map_err(|e| match e {
+        // a DVD-Audio object: private stream 1 sub-stream 0xA0 is DVD-Audio LPCM
+        let dvd_audio = std::path::Path::new(name).extension().is_some_and(|e| e.eq_ignore_ascii_case("aob"));
+        let opened = if dvd_audio { cfa4_mpegts::open_dvd_audio(&bytes) } else { cfa4_mpegts::open(&bytes) };
+        let file = opened.map_err(|e| match e {
             cfa4_mpegts::Error::NotMpeg => CodecError::Unsupported("not an MPEG stream".into()),
             other => CodecError::Container(other.to_string()),
         })?;
@@ -606,6 +634,17 @@ impl MpegSource {
                     return self.audio_unsupported(&codec_name, "DVD LPCM: no format header".into());
                 }
             },
+            Codec::LpcmDvdAudio => match st.aob {
+                Some(f) => {
+                    if let Some(why) = crate::dvda::unsupported(&f) {
+                        return self.audio_unsupported(&codec_name, why);
+                    }
+                    (ACodec::LpcmDvdAudio(f), f.sample_rate[0], crate::dvda::speakers(&f).len(), None, Some(f.bits[0].max(f.bits[1])))
+                }
+                None => {
+                    return self.audio_unsupported(&codec_name, "DVD-Audio LPCM: no format header".into());
+                }
+            },
             _ => return self.audio_unsupported(&codec_name, format!("{codec_name} audio")),
         };
         if codec_is_ac3_unsupported(codec) {
@@ -613,7 +652,7 @@ impl MpegSource {
         }
         // DVD LPCM packets split sample groups: units own the groups that start in them
         let mut byte_starts = Vec::new();
-        if let ACodec::LpcmDvd(_) = codec {
+        if codec.pcm_group_bytes().is_some() {
             let mut acc = 0u64;
             for u in &st.units {
                 byte_starts.push(acc);
@@ -621,7 +660,6 @@ impl MpegSource {
             }
             byte_starts.push(acc);
         }
-        let group = |f: cfa4_mpegts::LpcmFormat| crate::audio::dvd_lpcm_group_bytes(f.channels as usize, f.bits) as u64;
         // samples per unit
         let lens: Vec<u32> = st
             .units
@@ -634,8 +672,8 @@ impl MpegSource {
                     let bps = if bits == Some(16) { 2 } else { 3 };
                     (u.size.saturating_sub(4) as usize / (coded * bps)) as u32
                 }
-                (ACodec::LpcmDvd(f), _) => {
-                    let g = group(f);
+                (c, _) if c.pcm_group_bytes().is_some() => {
+                    let g = c.pcm_group_bytes().unwrap_or(1).max(1);
                     // groups whose first byte is in this unit (and that end before the stream does)
                     let total = byte_starts[st.units.len()] / g;
                     let (g0, g1) = (byte_starts[k].div_ceil(g).min(total), byte_starts[k + 1].div_ceil(g).min(total));
@@ -648,7 +686,7 @@ impl MpegSource {
         // byte streams are always contiguous)
         let origin = origin.or_else(|| st.units.iter().find_map(|u| u.pts)).unwrap_or(0);
         let to_samples = |pts: i64| ((pts - origin) as i128 * rate as i128).div_euclid(90_000) as i64;
-        let contiguous = matches!(codec, ACodec::LpcmDvd(_));
+        let contiguous = codec.pcm_group_bytes().is_some();
         let mut starts = Vec::with_capacity(lens.len());
         let mut next: Option<i64> = None;
         for (u, &n) in st.units.iter().zip(&lens) {
@@ -715,9 +753,9 @@ impl MpegSource {
             }
         }
         let data = match a.codec {
-            ACodec::LpcmDvd(f) if i + 1 < a.byte_starts.len() => {
+            c if i + 1 < a.byte_starts.len() && c.pcm_group_bytes().is_some() => {
                 // the sample groups starting in this unit (the last may continue in the next)
-                let g = crate::audio::dvd_lpcm_group_bytes(f.channels as usize, f.bits) as u64;
+                let g = c.pcm_group_bytes().unwrap_or(1).max(1);
                 let (b0, b1) = (a.byte_starts[i], a.byte_starts[i + 1]);
                 let lo = b0.div_ceil(g) * g;
                 let hi = b1.div_ceil(g) * g;
@@ -805,7 +843,7 @@ impl AudioDecoder {
             ACodec::Ac3 => AudioDecoder::Packet { dec: PacketDecoder::ac3()?, codec, latm: None },
             ACodec::Dts => AudioDecoder::Packet { dec: PacketDecoder::dts(), codec, latm: None },
             ACodec::TrueHd => AudioDecoder::Packet { dec: PacketDecoder::truehd(), codec, latm: None },
-            ACodec::LpcmBluray | ACodec::LpcmDvd(_) => AudioDecoder::Pcm { codec, channels },
+            ACodec::LpcmBluray | ACodec::LpcmDvd(_) | ACodec::LpcmDvdAudio(_) => AudioDecoder::Pcm { codec, channels },
         })
     }
     fn reset(&mut self) {
@@ -837,6 +875,7 @@ impl AudioDecoder {
                 crate::audio::decode_bluray_lpcm(data).ok_or_else(|| CodecError::Decode("bad LPCM packet".into()))
             }
             AudioDecoder::Pcm { codec: ACodec::LpcmDvd(f), channels } => Ok(crate::audio::decode_dvd_lpcm(data, *channels, f.bits)),
+            AudioDecoder::Pcm { codec: ACodec::LpcmDvdAudio(f), .. } => Ok(crate::dvda::decode(data, f)),
             AudioDecoder::Pcm { .. } => Err(CodecError::Unsupported("PCM format".into())),
         }
     }

@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use crate::es::Splitter;
 use crate::pes;
-use crate::{ByteSource, Codec, Error, File, Format, LpcmFormat, Result, Stream, StreamId, Unit, Unwrap, read_some};
+use crate::{AobFormat, ByteSource, Codec, Error, File, Format, LpcmFormat, Result, Stream, StreamId, Unit, Unwrap, read_some};
 
 /// Sequential reader with a refillable window.
 struct Win<'a, S: ByteSource + ?Sized> {
@@ -60,7 +60,22 @@ fn sub_header(sub: u8) -> usize {
     }
 }
 
-fn codec_for(stream_id: u8, sub: Option<u8>, psm: &HashMap<u8, u8>, mpeg1: bool) -> Codec {
+/// [`sub_header`] for a private stream 1 `payload` (starting with the sub-stream id). DVD-Audio
+/// LPCM (`dvd_audio`, sub-stream 0xA0) has a variable header: the sub-stream id, a continuity
+/// counter and a 16-bit header size, then that many bytes.
+fn sub_skip(payload: &[u8], dvd_audio: bool) -> usize {
+    match payload.first() {
+        Some(0xA0) if dvd_audio => match payload.get(2..4) {
+            Some(b) => 4 + u16::from_be_bytes([b[0], b[1]]) as usize,
+            None => payload.len(),
+        },
+        Some(&s) => sub_header(s),
+        None => 0,
+    }
+    .min(payload.len())
+}
+
+fn codec_for(stream_id: u8, sub: Option<u8>, psm: &HashMap<u8, u8>, mpeg1: bool, dvd_audio: bool) -> Codec {
     if let Some(&t) = psm.get(&stream_id) {
         let c = crate::ts::codec_of(t, &[], false);
         if !matches!(c, Codec::Unknown(_)) {
@@ -78,6 +93,9 @@ fn codec_for(stream_id: u8, sub: Option<u8>, psm: &HashMap<u8, u8>, mpeg1: bool)
         (0xC0..=0xDF, _) => Codec::MpegAudio,
         (0xBD, Some(0x80..=0x87)) => Codec::Ac3,
         (0xBD, Some(0x88..=0x8F)) => Codec::Dts,
+        // DVD-Audio: 0xA0 is LPCM, 0xA1 MLP (not decoded)
+        (0xBD, Some(0xA0)) if dvd_audio => Codec::LpcmDvdAudio,
+        (0xBD, Some(0xA1..=0xAF)) if dvd_audio => Codec::Unknown(0xBD),
         (0xBD, Some(0xA0..=0xAF)) => Codec::LpcmDvd,
         (0xBD, Some(0x20..=0x3F)) => Codec::Subtitle("DVD sub-pictures"),
         (id, _) => Codec::Unknown(id),
@@ -91,6 +109,35 @@ fn lpcm_format(h: &[u8]) -> Option<LpcmFormat> {
     let sample_rate = [48_000, 96_000, 44_100, 32_000][((b >> 4) & 3) as usize];
     let channels = (b & 7) as u32 + 1;
     (bits > 0).then_some(LpcmFormat { sample_rate, channels, bits })
+}
+
+/// DVD-Audio LPCM header bytes after the sub-stream id: continuity counter, header size (2),
+/// first access unit pointer (2), unknown, sample sizes (group 1 / group 2 nibbles: 0 = 16,
+/// 1 = 20, 2 = 24 bits, 0xF = unused), sample rates (nibbles: bit 3 selects the 44.1 kHz family,
+/// bits 0-2 a doubling count; 0xF = unused), unknown, channel assignment, unknown.
+fn aob_format(h: &[u8]) -> Option<AobFormat> {
+    if h.len() < 11 || (u16::from_be_bytes([h[1], h[2]]) as usize) < 8 {
+        return None;
+    }
+    let bits = |n: u8| match n {
+        0..=2 => Some(16 + 4 * n as u32),
+        0xF => Some(0),
+        _ => None,
+    };
+    let rate = |n: u8| match n {
+        0xF => Some(0),
+        _ if n & 7 <= 2 => Some(if n & 8 != 0 { 44_100 } else { 48_000 } << (n & 7)),
+        _ => None,
+    };
+    let (b1, b2) = (bits(h[6] >> 4)?, bits(h[6] & 15)?);
+    let (r1, r2) = (rate(h[7] >> 4)?, rate(h[7] & 15)?);
+    let assignment = h[9];
+    if b1 == 0 || r1 == 0 || assignment > 20 {
+        return None;
+    }
+    // a group 2 needs both its size and its rate
+    let (b2, r2) = if b2 == 0 || r2 == 0 { (0, 0) } else { (b2, r2) };
+    Some(AobFormat { bits: [b1, b2], sample_rate: [r1, r2], assignment })
 }
 
 struct EsState {
@@ -130,7 +177,7 @@ fn packet_len(b: &[u8]) -> Option<usize> {
     }
 }
 
-pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool) -> Result<File> {
+pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool) -> Result<File> {
     let len = src.len();
     let mut win = Win::new(src);
     let mut pos = 0u64;
@@ -205,18 +252,12 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool) -> Result<File>
             }
             if let Some(h) = pes::parse(pkt) {
                 let payload = &pkt[h.header_len.min(plen)..];
-                let (sub, skip) = if id == 0xBD {
-                    match payload.first() {
-                        Some(&s) => (Some(s), sub_header(s).min(payload.len())),
-                        None => (None, 0),
-                    }
-                } else {
-                    (None, 0)
-                };
+                let (sub, skip) = if id == 0xBD { (payload.first().copied(), sub_skip(payload, dvd_audio)) } else { (None, 0) };
                 let key = (id, sub);
                 let e = streams.entry(key).or_insert_with(|| {
-                    let codec = codec_for(id, sub, &psm, mpeg1);
+                    let codec = codec_for(id, sub, &psm, mpeg1, dvd_audio);
                     let lpcm = if codec == Codec::LpcmDvd { lpcm_format(&payload[1.min(payload.len())..]) } else { None };
+                    let aob = if codec == Codec::LpcmDvdAudio { aob_format(&payload[1.min(payload.len())..]) } else { None };
                     order.push(key);
                     let stream = Stream {
                         id: StreamId::Ps { stream_id: id, sub_id: sub },
@@ -225,6 +266,7 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool) -> Result<File>
                         language: None,
                         units: Vec::new(),
                         lpcm,
+                        aob,
                         pes_packets: 0,
                         skipped_bytes: 0,
                     };
@@ -275,7 +317,7 @@ pub(crate) fn read<S: ByteSource + ?Sized>(src: &S, st: &Stream, u: &Unit, out: 
                 let payload = &pkt[h.header_len.min(pkt.len())..];
                 let matches = stream_id != 0xBD || payload.first().copied() == sub_id;
                 if matches {
-                    let s0 = if stream_id == 0xBD { sub_id.map_or(0, sub_header).min(payload.len()) } else { 0 };
+                    let s0 = if stream_id == 0xBD { sub_skip(payload, st.codec == Codec::LpcmDvdAudio) } else { 0 };
                     let mut bytes = &payload[s0..];
                     if skip > 0 {
                         let s = skip.min(bytes.len());
@@ -324,6 +366,30 @@ mod tests {
 
     fn data(len: usize) -> Vec<u8> {
         (0..len).map(|i| (i * 31 + i / 7) as u8).collect()
+    }
+
+    #[test]
+    fn dvd_audio_header() {
+        // counter, header size 8, pointer, unknown, sizes 24 / 16, rates 96 kHz / 96 kHz, unknown, assignment 12, unknown
+        let h = [0, 0, 8, 0, 0, 0, 0x20, 0x11, 0, 12, 0];
+        assert_eq!(aob_format(&h), Some(AobFormat { bits: [24, 16], sample_rate: [96_000, 96_000], assignment: 12 }));
+        // group 2 unused; 88.2 kHz
+        let h = [0, 0, 8, 0, 0, 0, 0x0F, 0x9F, 0, 1, 0];
+        assert_eq!(aob_format(&h), Some(AobFormat { bits: [16, 0], sample_rate: [88_200, 0], assignment: 1 }));
+        // bad sizes, rates, assignment, header size
+        for bad in
+            [[0, 0, 8, 0, 0, 0, 0x30, 0, 0, 1, 0], [0, 0, 8, 0, 0, 0, 0, 0x30, 0, 1, 0], [0, 0, 8, 0, 0, 0, 0, 0, 0, 21, 0], [0, 0, 7, 0, 0, 0, 0, 0, 0, 1, 0]]
+        {
+            assert_eq!(aob_format(&bad), None, "{bad:?}");
+        }
+        assert_eq!(aob_format(&[0; 10]), None);
+        // the header size says where the audio starts; DVD-Video LPCM keeps its fixed header
+        let p = [0xA0, 0, 0, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0xAA];
+        assert_eq!(sub_skip(&p, true), 14);
+        assert_eq!(sub_skip(&p, false), 7);
+        assert_eq!(sub_skip(&p[..3], true), 3);
+        assert_eq!(sub_skip(&[0xA0, 0, 0xFF, 0xFF], true), 4);
+        assert_eq!(sub_skip(&[0x80, 1, 2, 3, 4], true), 4);
     }
 
     #[test]

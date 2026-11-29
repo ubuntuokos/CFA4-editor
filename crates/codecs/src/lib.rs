@@ -54,6 +54,7 @@ pub mod cinepak;
 mod ckpt;
 pub mod dif;
 pub mod dirac;
+pub mod dvda;
 pub mod evc;
 pub mod ffv1;
 pub mod flic;
