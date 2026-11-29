@@ -22,8 +22,30 @@ fn chunks(b: &[u8]) -> impl Iterator<Item = ([u8; 4], &[u8])> + '_ {
     })
 }
 
-/// DSDIFF channel ids in CFA4's WAV order.
+/// DSDIFF channel ids in CFA4's WAV order (the multichannel left and right, `MLFT` / `MRGT`,
+/// are read as `SLFT` / `SRGT`).
 const ORDER: [&[u8; 4]; 6] = [b"SLFT", b"SRGT", b"C   ", b"LFE ", b"LS  ", b"RS  "];
+
+/// The stereo id for the multichannel left and right ids; every other id as it is.
+fn normalise(id: [u8; 4]) -> [u8; 4] {
+    match &id {
+        b"MLFT" => *b"SLFT",
+        b"MRGT" => *b"SRGT",
+        _ => id,
+    }
+}
+
+/// The channel ids the writer gives `n` channels in CFA4's WAV order (the DSF layouts).
+fn ids_for(n: usize) -> &'static [&'static [u8; 4]] {
+    match n {
+        1 => &[b"C   "],
+        2 => &[b"SLFT", b"SRGT"],
+        3 => &[b"MLFT", b"MRGT", b"C   "],
+        4 => &[b"MLFT", b"MRGT", b"LS  ", b"RS  "],
+        5 => &[b"MLFT", b"MRGT", b"C   ", b"LS  ", b"RS  "],
+        _ => &[b"MLFT", b"MRGT", b"C   ", b"LFE ", b"LS  ", b"RS  "],
+    }
+}
 
 /// Reads a DSDIFF file.
 pub fn read(b: &[u8]) -> Result<Dsd> {
@@ -52,7 +74,7 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
                                 return Err(Error::Unsupported("channel count"));
                             }
                             ids = (0..n)
-                                .map(|i| p.get(2 + 4 * i..6 + 4 * i).map(|s| [s[0], s[1], s[2], s[3]]).ok_or(Error::Invalid("CHNL chunk")))
+                                .map(|i| p.get(2 + 4 * i..6 + 4 * i).map(|s| normalise([s[0], s[1], s[2], s[3]])).ok_or(Error::Invalid("CHNL chunk")))
                                 .collect::<Result<_>>()?;
                         }
                         b"CMPR" => match p.get(..4) {
@@ -105,11 +127,7 @@ pub fn write(dsd: &Dsd) -> Result<Vec<u8>> {
     if dsd.channels.iter().any(|c| c.len() < bytes) {
         return Err(Error::Invalid("a channel is shorter than the sample count"));
     }
-    let ids: &[&[u8; 4]] = match n {
-        1 => &[b"C   "],
-        2 => &[b"SLFT", b"SRGT"],
-        _ => &ORDER[..n],
-    };
+    let ids = ids_for(n);
     let chunk = |id: &[u8; 4], body: &[u8], out: &mut Vec<u8>| {
         out.extend_from_slice(id);
         out.extend_from_slice(&(body.len() as u64).to_be_bytes());
