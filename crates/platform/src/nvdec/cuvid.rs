@@ -255,8 +255,21 @@ struct State {
     /// The decoder's registered CUDA arrays while it decodes into them.
     arrays: Option<Arrays>,
     tap: Option<DeviceTap>,
+    /// The output the live decoder uses (`Some(true)`: CUDA arrays), counted in
+    /// `cfa4_codecs::hw::nvdec_outputs` while it lives.
+    output: Option<bool>,
 }
 impl State {
+    /// Record the live decoder's output (`None`: no decoder) in the process-wide gauges.
+    fn set_output(&mut self, output: Option<bool>) {
+        if let Some(old) = self.output.take() {
+            cfa4_codecs::hw::note_nvdec_output(old, false);
+        }
+        if let Some(new) = output {
+            cfa4_codecs::hw::note_nvdec_output(new, true);
+        }
+        self.output = output;
+    }
     fn sequence(&mut self, format: &CUVIDEOFORMAT) -> Result<i32, String> {
         // The driver rounds the coded size up to its own block size (HEVC 640x360 comes back as
         // 640x368): take its size, which is the mapped surface's, when it holds the stream's.
@@ -288,6 +301,7 @@ impl State {
             match self.create_into_arrays(api, surfaces) {
                 Ok(()) => {
                     self.surfaces = surfaces;
+                    self.set_output(Some(true));
                     return i32::try_from(surfaces).map_err(|_| "NVDEC surface count overflows".into());
                 }
                 Err(e) => {
@@ -304,6 +318,7 @@ impl State {
             return Err("NVDEC returned a null decoder".into());
         }
         self.surfaces = surfaces;
+        self.set_output(Some(false));
         i32::try_from(surfaces).map_err(|_| "NVDEC surface count overflows".into())
     }
     /// A decoder that writes into registered CUDA arrays (opaque output, SDK 13.1). On any failure
@@ -618,6 +633,7 @@ impl Session {
             opaque,
             arrays: None,
             tap: None,
+            output: None,
         })))
         .ok_or("NVDEC state allocation is null")?;
         // From here on `Drop` frees the state, also when creating the parser fails.
@@ -731,6 +747,7 @@ impl Session {
                     state.mapped.set(None);
                     // the decoder is gone: its CUDA arrays are freed (context current)
                     state.arrays = None;
+                    state.set_output(None);
                 }
                 Err(e) => {
                     // the driver may still use the arrays: leak them rather than free them
@@ -775,6 +792,8 @@ impl Drop for Session {
         if let Err(e) = self.destroy(false) {
             log::warn!("NVDEC cleanup failed: {e}");
         }
+        // the session is gone, whatever happened to its decoder
+        self.state().set_output(None);
         // A parser that failed to be destroyed is leaked rather than left pointing at freed state.
         if self.parser.is_null() {
             // SAFETY: the pointer came from `Box::into_raw` in `new`, is freed only here, and no parser
@@ -924,6 +943,7 @@ mod tests {
             opaque: None,
             arrays: None,
             tap: None,
+            output: None,
         }
     }
     #[test]
