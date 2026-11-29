@@ -641,6 +641,16 @@ fn write_sidecar(s: &Session, project: &Project, seq: ItemId, settings: &ExportS
     Ok(Some(path))
 }
 
+/// How old a staged `.cfa4-export-*` temp file must be before an export start may remove it: a
+/// live writer keeps touching its file, so a day is far beyond any running export.
+const STAGED_ORPHAN_MIN_AGE: std::time::Duration = std::time::Duration::from_secs(24 * 60 * 60);
+
+/// C0 (AC-08): remove the staged temp files a killed export left in `dir`, before a new one starts.
+/// Best effort: a directory that cannot be read is not an export error.
+pub(crate) fn sweep_staged_orphans(dir: &Path) -> Vec<std::path::PathBuf> {
+    cfa4_export::atomic::sweep_orphans(dir, STAGED_ORPHAN_MIN_AGE).unwrap_or_default()
+}
+
 /// Run an export of `seq` in `project` as a background job (or now, with `wait`); returns the job id.
 pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut settings: ExportSettings, label: String, wait: bool) -> Result<u64> {
     let format = settings.format;
@@ -653,6 +663,7 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     }
     if let Some(dir) = Path::new(&settings.path).parent().filter(|d| !d.as_os_str().is_empty() && !s.services.export_in_memory()) {
         let _ = std::fs::create_dir_all(dir);
+        sweep_staged_orphans(dir);
     }
     write_sidecar(s, &project, seq, &settings)?;
     let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
@@ -1709,5 +1720,28 @@ mod guard_tests {
         assert!(progress.finished.load(Ordering::Relaxed));
         assert!(progress.error.lock().unwrap().is_some());
         assert!(matches!(&*result.lock().unwrap(), Some(Err(_))));
+    }
+}
+
+#[cfg(test)]
+mod sweep_call_tests {
+    use super::*;
+
+    #[test]
+    fn an_export_start_sweeps_old_staged_files_only() {
+        let d = std::env::temp_dir().join(format!("cfa4-sweep-call-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let old = d.join(format!("{}old", cfa4_export::atomic::STAGED_PREFIX));
+        let fresh = d.join(format!("{}fresh", cfa4_export::atomic::STAGED_PREFIX));
+        let other = d.join("keep.mov");
+        for f in [&old, &fresh, &other] {
+            std::fs::write(f, b"x").unwrap();
+        }
+        let two_days_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(48 * 3600);
+        std::fs::File::options().write(true).open(&old).unwrap().set_modified(two_days_ago).unwrap();
+        let removed = sweep_staged_orphans(&d);
+        assert_eq!(removed, vec![old.clone()]);
+        assert!(!old.exists() && fresh.exists() && other.exists());
+        let _ = std::fs::remove_dir_all(&d);
     }
 }
