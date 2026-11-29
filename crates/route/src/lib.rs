@@ -29,6 +29,8 @@
 //! registered by the crates that own them (`crates/platform`, `crates/gpu`, `crates/speech`,
 //! `crates/tts`, `crates/gstreamer`), and [`probe`] reads only what Linux shows in `/sys`, as does
 //! [`usb_camera`] for the PTP/MTP cameras and phones on USB (Settings ▸ Cameras & Card Readers).
+//! [`gpu_unlock`] holds the pinned GPU Unlock card table that the Settings pages show per NVIDIA GPU
+//! (information only; CFA4 never installs it).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -37,6 +39,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 pub mod catalog;
+pub mod gpu_unlock;
 pub mod probe;
 pub mod report;
 mod router;

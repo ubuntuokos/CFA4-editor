@@ -12,6 +12,7 @@ use std::sync::Arc;
 use cfa4_engine::Session;
 use cfa4_engine::autosave::Preferences;
 use cfa4_route::catalog::{self, Entry, Maturity};
+use cfa4_route::gpu_unlock;
 use cfa4_route::{Backend, BackendId, Device, DeviceKind, Family, Inventory, Reason, Router, Table, Task, Vendor};
 use serde_json::{Value, json};
 
@@ -119,7 +120,17 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
         .devices()
         .iter()
         .filter(|d| d.kind != DeviceKind::Cpu)
-        .map(|d| json!({ "kind": d.kind, "vendor": d.vendor, "pci_vendor": pci_vendor(d), "name": d.name, "driver": d.driver, "pci_device": d.pci_device, "node": d.id }))
+        .map(|d| {
+            let mut v = json!({ "kind": d.kind, "vendor": d.vendor, "pci_vendor": pci_vendor(d), "name": d.name, "driver": d.driver, "pci_device": d.pci_device, "node": d.id });
+            // GPU Unlock (CFA4-SETTINGS-HW-007): NVIDIA GPUs only, information from the pinned snapshot
+            if d.kind == DeviceKind::Gpu
+                && let (Some(vendor), Some(device)) = (pci_vendor(d), d.pci_device)
+                && let Some(verdict) = gpu_unlock::lookup(vendor, device)
+            {
+                v["gpuUnlock"] = serde_json::to_value(verdict).unwrap_or(Value::Null);
+            }
+            v
+        })
         .collect();
     let mut notes: Vec<String> = inventory.notes().to_vec();
     let plans = match table {
@@ -137,7 +148,8 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
         }
     };
     let inventory_json = json!({ "devices": devices, "notes": notes });
-    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage() })
+    let gpu_unlock = serde_json::to_value(gpu_unlock::snapshot()).unwrap_or(Value::Null);
+    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage(), "gpuUnlock": gpu_unlock })
 }
 
 /// The PCI vendor id of a device (for the PCI ID column and the pci.ids model lookup), from the
@@ -307,5 +319,27 @@ mod tests {
         assert_eq!(v["inventory"]["devices"][0]["driver"], "amdgpu");
         assert_eq!(v["inventory"]["devices"][0]["pci_vendor"], 0x1002);
         assert_eq!(v["inventory"]["devices"][0]["pci_device"], 0x73bf);
+        assert!(v["inventory"]["devices"][0].get("gpuUnlock").is_none(), "no GPU Unlock row for AMD");
+    }
+
+    #[test]
+    fn hardware_reports_gpu_unlock_for_nvidia_gpus() {
+        let gpu = |node: &str, dev: u16| Device {
+            id: cfa4_route::DeviceId::new(node).unwrap(),
+            kind: DeviceKind::Gpu,
+            vendor: Vendor::Nvidia,
+            name: "NVIDIA GPU".into(),
+            driver: Some("nvidia".into()),
+            pci_device: Some(dev),
+            free_memory_mb: None,
+        };
+        let v = hardware_from(Inventory::new([gpu("gpu:renderd128", 0x25b0), gpu("gpu:renderd129", 0x2705)]), Table::builtin().map(|t| (t, None)));
+        let devices = v["inventory"]["devices"].as_array().unwrap();
+        // the reference machine's RTX A1000
+        assert_eq!(devices[0]["gpuUnlock"]["status"], "unsupported");
+        assert_eq!(devices[1]["gpuUnlock"]["status"], "experimental");
+        assert_eq!(devices[1]["gpuUnlock"]["card"]["opt_in"], "ad103_experimental");
+        assert_eq!(v["gpuUnlock"]["sources"].as_array().unwrap().len(), 2);
+        assert_eq!(v["gpuUnlock"]["watchlist"].as_array().unwrap().len(), 2);
     }
 }

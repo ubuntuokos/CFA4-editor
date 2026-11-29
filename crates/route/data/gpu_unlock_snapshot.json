@@ -1,0 +1,647 @@
+{
+  "snapshot_date": "2026-11-29",
+  "sources": [
+    {
+      "key": "zagitta",
+      "project": "Zagitta/gpu-unlock",
+      "url": "https://github.com/Zagitta/gpu-unlock",
+      "commit": "7eb51bccae0a0b7e599e084d971170e9a1e82d0c",
+      "date": "2026-10-28",
+      "version": "2.0.0",
+      "licence": "GPL-2.0-only"
+    },
+    {
+      "key": "ada-fork",
+      "project": "JustAResearcher/gpu-unlock-ada",
+      "url": "https://github.com/JustAResearcher/gpu-unlock-ada",
+      "commit": "d28c485418c3d9d034cd4bac19200bc33dd3453b",
+      "date": "2026-10-25",
+      "version": "1.1.1",
+      "licence": "GPL-2.0-only"
+    }
+  ],
+  "pci_ids": {
+    "project": "pciutils/pciids",
+    "url": "https://github.com/pciutils/pciids",
+    "commit": "7b6197832f81cf2a4ce0709b6dca304e1473b83c"
+  },
+  "zagitta": {
+    "cards": [
+      {
+        "device": "1e03",
+        "chip": "TU102"
+      },
+      {
+        "device": "1e04",
+        "chip": "TU102"
+      },
+      {
+        "device": "1e07",
+        "chip": "TU102"
+      },
+      {
+        "device": "1e2d",
+        "chip": "TU102"
+      },
+      {
+        "device": "1e2e",
+        "chip": "TU102"
+      },
+      {
+        "device": "1e81",
+        "chip": "TU104"
+      },
+      {
+        "device": "1e82",
+        "chip": "TU104"
+      },
+      {
+        "device": "1e84",
+        "chip": "TU104"
+      },
+      {
+        "device": "1e87",
+        "chip": "TU104"
+      },
+      {
+        "device": "1e89",
+        "chip": "TU104"
+      },
+      {
+        "device": "1ec2",
+        "chip": "TU104"
+      },
+      {
+        "device": "1ec7",
+        "chip": "TU104"
+      },
+      {
+        "device": "1f02",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f03",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f06",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f07",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f08",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f42",
+        "chip": "TU106"
+      },
+      {
+        "device": "1f47",
+        "chip": "TU106"
+      },
+      {
+        "device": "2684",
+        "chip": "AD102"
+      },
+      {
+        "device": "2685",
+        "chip": "AD102"
+      },
+      {
+        "device": "2689",
+        "chip": "AD102"
+      },
+      {
+        "device": "2702",
+        "chip": "AD103"
+      },
+      {
+        "device": "2704",
+        "chip": "AD103"
+      },
+      {
+        "device": "2705",
+        "chip": "AD103"
+      },
+      {
+        "device": "2709",
+        "chip": "AD103"
+      },
+      {
+        "device": "2757",
+        "chip": "AD103"
+      },
+      {
+        "device": "2782",
+        "chip": "AD104"
+      },
+      {
+        "device": "2783",
+        "chip": "AD104"
+      },
+      {
+        "device": "2786",
+        "chip": "AD104"
+      },
+      {
+        "device": "2803",
+        "chip": "AD106"
+      },
+      {
+        "device": "2805",
+        "chip": "AD106"
+      },
+      {
+        "device": "2882",
+        "chip": "AD107"
+      },
+      {
+        "device": "28a0",
+        "chip": "AD107"
+      },
+      {
+        "device": "28e0",
+        "chip": "AD107"
+      },
+      {
+        "device": "28e1",
+        "chip": "AD107"
+      },
+      {
+        "device": "2200",
+        "chip": "GA102"
+      },
+      {
+        "device": "2203",
+        "chip": "GA102"
+      },
+      {
+        "device": "2204",
+        "chip": "GA102"
+      },
+      {
+        "device": "2205",
+        "chip": "GA102"
+      },
+      {
+        "device": "2206",
+        "chip": "GA102"
+      },
+      {
+        "device": "2207",
+        "chip": "GA102"
+      },
+      {
+        "device": "2208",
+        "chip": "GA102"
+      },
+      {
+        "device": "220a",
+        "chip": "GA102"
+      },
+      {
+        "device": "220d",
+        "chip": "GA102"
+      },
+      {
+        "device": "2216",
+        "chip": "GA102"
+      },
+      {
+        "device": "222b",
+        "chip": "GA102"
+      },
+      {
+        "device": "222f",
+        "chip": "GA102"
+      },
+      {
+        "device": "2414",
+        "chip": "GA103"
+      },
+      {
+        "device": "2480",
+        "chip": "GA104"
+      },
+      {
+        "device": "2482",
+        "chip": "GA104"
+      },
+      {
+        "device": "2483",
+        "chip": "GA104"
+      },
+      {
+        "device": "2484",
+        "chip": "GA104"
+      },
+      {
+        "device": "2486",
+        "chip": "GA104"
+      },
+      {
+        "device": "2487",
+        "chip": "GA104"
+      },
+      {
+        "device": "2488",
+        "chip": "GA104"
+      },
+      {
+        "device": "2489",
+        "chip": "GA104"
+      },
+      {
+        "device": "248a",
+        "chip": "GA104"
+      },
+      {
+        "device": "248c",
+        "chip": "GA104"
+      },
+      {
+        "device": "248d",
+        "chip": "GA104"
+      },
+      {
+        "device": "248e",
+        "chip": "GA104"
+      },
+      {
+        "device": "249c",
+        "chip": "GA104"
+      },
+      {
+        "device": "249d",
+        "chip": "GA104"
+      },
+      {
+        "device": "249f",
+        "chip": "GA104"
+      },
+      {
+        "device": "24a0",
+        "chip": "GA104"
+      },
+      {
+        "device": "24a4",
+        "chip": "GA104"
+      },
+      {
+        "device": "24ac",
+        "chip": "GA104"
+      },
+      {
+        "device": "24ad",
+        "chip": "GA104"
+      },
+      {
+        "device": "24af",
+        "chip": "GA104"
+      },
+      {
+        "device": "24bf",
+        "chip": "GA104"
+      },
+      {
+        "device": "24c0",
+        "chip": "GA104"
+      },
+      {
+        "device": "24c7",
+        "chip": "GA104"
+      },
+      {
+        "device": "24c8",
+        "chip": "GA104"
+      },
+      {
+        "device": "24c9",
+        "chip": "GA104"
+      },
+      {
+        "device": "24dc",
+        "chip": "GA104"
+      },
+      {
+        "device": "24dd",
+        "chip": "GA104"
+      },
+      {
+        "device": "24df",
+        "chip": "GA104"
+      },
+      {
+        "device": "24e0",
+        "chip": "GA104"
+      },
+      {
+        "device": "2501",
+        "chip": "GA106"
+      },
+      {
+        "device": "2503",
+        "chip": "GA106"
+      },
+      {
+        "device": "2504",
+        "chip": "GA106"
+      },
+      {
+        "device": "2505",
+        "chip": "GA106"
+      },
+      {
+        "device": "2507",
+        "chip": "GA106"
+      },
+      {
+        "device": "2508",
+        "chip": "GA106"
+      },
+      {
+        "device": "2509",
+        "chip": "GA106"
+      },
+      {
+        "device": "252f",
+        "chip": "GA106"
+      },
+      {
+        "device": "2544",
+        "chip": "GA106"
+      }
+    ],
+    "stable_ampere_models": [
+      "3050",
+      "3060",
+      "3060 Ti",
+      "3070",
+      "3070 Ti",
+      "3080",
+      "3080 Ti",
+      "3090",
+      "3090 Ti",
+      "3070 Laptop",
+      "3080 Laptop"
+    ]
+  },
+  "ada_fork": {
+    "supported": [
+      "2684",
+      "2200",
+      "2203",
+      "2204",
+      "2205",
+      "2206",
+      "2207",
+      "2208",
+      "220a",
+      "220d",
+      "2216",
+      "222b",
+      "222f",
+      "2480",
+      "2482",
+      "2483",
+      "2484",
+      "2486",
+      "2487",
+      "2488",
+      "2489",
+      "248a",
+      "248c",
+      "248d",
+      "248e",
+      "249c",
+      "249d",
+      "249f",
+      "24a0",
+      "24a4",
+      "24ac",
+      "24ad",
+      "24af",
+      "24bf",
+      "24c0",
+      "24c7",
+      "24c8",
+      "24c9",
+      "24dc",
+      "24dd",
+      "24df",
+      "24e0",
+      "2414",
+      "2501",
+      "2503",
+      "2504",
+      "2505",
+      "2507",
+      "2508",
+      "2509",
+      "252f",
+      "2544",
+      "2584"
+    ],
+    "experimental": [
+      {
+        "device": "2685",
+        "flag": "rtx4090d_experimental",
+        "exact": false
+      },
+      {
+        "device": "2689",
+        "flag": "rtx4070tis_ad102_experimental",
+        "exact": true
+      },
+      {
+        "device": "2702",
+        "flag": "ad103_experimental",
+        "exact": true
+      },
+      {
+        "device": "2704",
+        "flag": "rtx4080_experimental",
+        "exact": true
+      },
+      {
+        "device": "2705",
+        "flag": "ad103_experimental",
+        "exact": true
+      },
+      {
+        "device": "2709",
+        "flag": "ad103_experimental",
+        "exact": true
+      },
+      {
+        "device": "2757",
+        "flag": "ad103m_experimental",
+        "exact": true
+      },
+      {
+        "device": "2782",
+        "flag": "ad104_experimental",
+        "exact": true
+      },
+      {
+        "device": "2783",
+        "flag": "ad104_experimental",
+        "exact": true
+      },
+      {
+        "device": "2786",
+        "flag": "ad104_experimental",
+        "exact": true
+      },
+      {
+        "device": "2803",
+        "flag": "ad106_experimental",
+        "exact": true
+      },
+      {
+        "device": "2805",
+        "flag": "ad106_experimental",
+        "exact": true
+      },
+      {
+        "device": "2882",
+        "flag": "ad107_experimental",
+        "exact": true
+      },
+      {
+        "device": "28a0",
+        "flag": "ad107_experimental",
+        "exact": true
+      },
+      {
+        "device": "28e0",
+        "flag": "ad107_experimental",
+        "exact": true
+      },
+      {
+        "device": "28e1",
+        "flag": "ad107_experimental",
+        "exact": true
+      }
+    ]
+  },
+  "pci_names": {
+    "1e03": "TU102 [GeForce RTX 2080 Ti 12GB]",
+    "1e04": "TU102 [GeForce RTX 2080 Ti]",
+    "1e07": "TU102 [GeForce RTX 2080 Ti Rev. A]",
+    "1e2d": "TU102 [GeForce RTX 2080 Ti Engineering Sample]",
+    "1e2e": "TU102 [GeForce RTX 2080 Ti 12GB Engineering Sample]",
+    "1e81": "TU104 [GeForce RTX 2080 SUPER]",
+    "1e82": "TU104 [GeForce RTX 2080]",
+    "1e84": "TU104 [GeForce RTX 2070 SUPER]",
+    "1e87": "TU104 [GeForce RTX 2080 Rev. A]",
+    "1e89": "TU104 [GeForce RTX 2060]",
+    "1ec2": "TU104 [GeForce RTX 2070 SUPER]",
+    "1ec7": "TU104 [GeForce RTX 2070 SUPER]",
+    "1f02": "TU106 [GeForce RTX 2070]",
+    "1f03": "TU106 [GeForce RTX 2060 12GB]",
+    "1f06": "TU106 [GeForce RTX 2060 SUPER]",
+    "1f07": "TU106 [GeForce RTX 2070 Rev. A]",
+    "1f08": "TU106 [GeForce RTX 2060 Rev. A]",
+    "1f42": "TU106 [GeForce RTX 2060 SUPER]",
+    "1f47": "TU106 [GeForce RTX 2060 SUPER]",
+    "2200": "GA102",
+    "2203": "GA102 [GeForce RTX 3090 Ti]",
+    "2204": "GA102 [GeForce RTX 3090]",
+    "2205": "GA102 [GeForce RTX 3080 Ti 20GB]",
+    "2206": "GA102 [GeForce RTX 3080]",
+    "2207": "GA102 [GeForce RTX 3070 Ti]",
+    "2208": "GA102 [GeForce RTX 3080 Ti]",
+    "220a": "GA102 [GeForce RTX 3080 12GB]",
+    "220d": "GA102 [CMP 90HX]",
+    "2216": "GA102 [GeForce RTX 3080 Lite Hash Rate]",
+    "222b": "GA102 [GeForce RTX 3090 Engineering Sample]",
+    "222f": "GA102 [GeForce RTX 3080 11GB / 12GB Engineering Sample]",
+    "2414": "GA103 [GeForce RTX 3060 Ti]",
+    "2480": "GA104 [Reserved Dev ID A]",
+    "2482": "GA104 [GeForce RTX 3070 Ti]",
+    "2483": "GA104",
+    "2484": "GA104 [GeForce RTX 3070]",
+    "2486": "GA104 [GeForce RTX 3060 Ti]",
+    "2487": "GA104 [GeForce RTX 3060]",
+    "2488": "GA104 [GeForce RTX 3070 Lite Hash Rate]",
+    "2489": "GA104 [GeForce RTX 3060 Ti Lite Hash Rate]",
+    "248a": "GA104 [CMP 70HX]",
+    "248c": "GA104 [GeForce RTX 3070 Ti]",
+    "248d": "GA104 [GeForce RTX 3070]",
+    "248e": "GA104 [GeForce RTX 3060 Ti]",
+    "249c": "GA104M [GeForce RTX 3080 Mobile / Max-Q 8GB/16GB]",
+    "249d": "GA104M [GeForce RTX 3070 Mobile / Max-Q]",
+    "249f": "GA104M",
+    "24a0": "GA104 [Geforce RTX 3070 Ti Laptop GPU]",
+    "24a4": "GA104M",
+    "24ac": "GA104 [GeForce RTX 30x0 Engineering Sample]",
+    "24ad": "GA104 [GeForce RTX 3060 Engineering Sample]",
+    "24af": "GA104 [GeForce RTX 3070 Engineering Sample]",
+    "24b0": "GA104GL [RTX A4000]",
+    "24bf": "GA104 [GeForce RTX 3070 Engineering Sample]",
+    "24c0": "GA104 [Initial Dev ID B]",
+    "24c7": "GA104 [GeForce RTX 3060 8GB]",
+    "24c8": "GA104 [GeForce RTX 3070 GDDR6X]",
+    "24c9": "GA104 [GeForce RTX 3060 Ti GDDR6X]",
+    "24dc": "GA104M [GeForce RTX 3080 Mobile / Max-Q 8GB/16GB]",
+    "24dd": "GA104M [GeForce RTX 3070 Mobile / Max-Q]",
+    "24df": "GA104M",
+    "24e0": "GA104M [Geforce RTX 3070 Ti Laptop GPU]",
+    "2501": "GA106 [GeForce RTX 3060]",
+    "2503": "GA106 [GeForce RTX 3060]",
+    "2504": "GA106 [GeForce RTX 3060 Lite Hash Rate]",
+    "2505": "GA106",
+    "2507": "GA106 [Geforce RTX 3050]",
+    "2508": "GA106 [GeForce RTX 3050 OEM]",
+    "2509": "GA106 [GeForce RTX 3060 12GB Rev. 2]",
+    "252f": "GA106 [GeForce RTX 3060 Engineering Sample]",
+    "2544": "GA106 [GeForce RTX 3060]",
+    "2584": "GA107 [GeForce RTX 3050 6GB]",
+    "25b0": "GA107GL [RTX A1000]",
+    "2684": "AD102 [GeForce RTX 4090]",
+    "2685": "AD102 [GeForce RTX 4090 D]",
+    "2689": "AD102 [GeForce RTX 4070 Ti SUPER]",
+    "2702": "AD103 [GeForce RTX 4080 SUPER]",
+    "2704": "AD103 [GeForce RTX 4080]",
+    "2705": "AD103 [GeForce RTX 4070 Ti SUPER]",
+    "2709": "AD103 [GeForce RTX 4070]",
+    "2757": "AD103M / GN21-X11 [GeForce RTX 4090 Laptop GPU]",
+    "2782": "AD104 [GeForce RTX 4070 Ti]",
+    "2783": "AD104 [GeForce RTX 4070 SUPER]",
+    "2786": "AD104 [GeForce RTX 4070]",
+    "2803": "AD106 [GeForce RTX 4060 Ti]",
+    "2805": "AD106 [GeForce RTX 4060 Ti 16GB]",
+    "2882": "AD107 [GeForce RTX 4060]",
+    "28a0": "AD107M [GeForce RTX 4060 Max-Q / Mobile]",
+    "28e0": "AD107M [GeForce RTX 4060 Max-Q / Mobile]",
+    "28e1": "AD107M [GeForce RTX 4050 Max-Q / Mobile]",
+    "2b85": "GB202 [GeForce RTX 5090]"
+  },
+  "watchlist": [
+    {
+      "project": "bird/vgpu-unlock-blackwell",
+      "url": "https://github.com/bird/vgpu-unlock-blackwell",
+      "commit": "22d2b112e20981565d543b74745c8c02bf4e8960",
+      "date": "2026-03-31",
+      "licence": "MIT",
+      "device": "2b85",
+      "status": "hardware_blocked",
+      "note": "vGPU on the RTX 5090: the GSP firmware stops at fused-off VF PRIV registers."
+    },
+    {
+      "project": "olealgoritme/blackwell-vgpu-unlock",
+      "url": "https://github.com/olealgoritme/blackwell-vgpu-unlock",
+      "commit": "984ade9f53623721c5850f0ce96331351e1040d3",
+      "date": "2026-07-18",
+      "licence": "MIT",
+      "device": "2b85",
+      "status": "partly_working",
+      "note": "RTX 5090 shown as RTX PRO 6000: CUDA in one Linux guest; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence."
+    }
+  ]
+}

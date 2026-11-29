@@ -1820,6 +1820,20 @@
   {
    "class": "job",
    "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Status"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "WatchStatus"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-route",
    "kind": "struct",
    "module": "lib.rs",
    "name": "Task"
@@ -5944,6 +5958,34 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Card"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Snapshot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "WatchItem"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "Device"
   },
@@ -6831,6 +6873,13 @@
   },
   {
    "class": "render",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Source"
+  },
+  {
+   "class": "render",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "capabilities.rs",
@@ -7567,6 +7616,11 @@
   {
    "from": "cfa4-cli/settings_cmd.rs",
    "item": "coverage",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "gpu_unlock",
    "to": "cfa4-route"
   },
   {
