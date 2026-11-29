@@ -64,8 +64,9 @@ fn write(s: &Sample) -> PathBuf {
     let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("cfa4-ffmpeg-rare");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join(s.name);
-    // the tests run in parallel and write the same files: write aside, then rename into place
-    let tmp = dir.join(format!("{}.{:?}.part", s.name, std::thread::current().id()).replace(['(', ')'], ""));
+    // tests (threads, and test processes) write the same bytes to the same files: write aside
+    // under a name unique to this process and thread, then rename into place (atomic)
+    let tmp = dir.join(format!("{}.{}.{:?}.part", s.name, std::process::id(), std::thread::current().id()).replace(['(', ')'], ""));
     std::fs::write(&tmp, wav(s.tag, s.channels, s.rate, s.block_align, 4, &noise(8 * 1024, 0x9E37_79B9 ^ u32::from(s.tag)))).unwrap();
     std::fs::rename(&tmp, &path).unwrap();
     path
