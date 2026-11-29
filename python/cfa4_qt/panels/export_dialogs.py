@@ -86,8 +86,11 @@ class ExportSettingsDialog(ClipDialog):
         p = self.params
         self.name_edit = self.text("name", N_("Name:"), 300)
         self.name_edit.textChanged.connect(lambda _t: self._update_ok())
-        formats = [f for f in self.info.get("formats") or [] if isinstance(f, list) and len(f) == 3 and isinstance(f[0], str)]
+        # [id, label, 16-bit, extension]; the extension is the id when it is missing (JPEG + gain map
+        # shares .jpg with JPEG, so the engine names formats by id)
+        formats = [f for f in self.info.get("formats") or [] if isinstance(f, list) and len(f) in (3, 4) and isinstance(f[0], str)]
         self.formats = {f[0]: (str(f[1]), f[2] is True) for f in formats} or {"png": ("PNG", True)}
+        self.extensions = {f[0]: str(f[3]) if len(f) == 4 and isinstance(f[3], str) else f[0] for f in formats}
         row = self._row(N_("Format:"))
         self.format_box = QComboBox(self)
         self.format_box.setObjectName("exportFrame.format")
@@ -190,7 +193,8 @@ class ExportSettingsDialog(ClipDialog):
 
     def _export(self, replace: bool = False) -> None:
         p = self.params
-        path = frame_path(self.folder_edit.text(), self.name_edit.text(), str(p.get("format") or "png"))
+        fmt_id = str(p.get("format") or "png")
+        path = frame_path(self.folder_edit.text(), self.name_edit.text(), self.extensions.get(fmt_id, fmt_id))
         if Path(path).exists() and not (replace and self.replace_path == path):
             self._set_replace(path)
             return

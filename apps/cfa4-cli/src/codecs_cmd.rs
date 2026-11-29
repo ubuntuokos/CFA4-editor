@@ -32,6 +32,8 @@ enum Encode {
     /// An audio codec the export writes as a track inside other formats (the export's audio
     /// codec setting), with where it goes.
     AudioTrack(&'static str),
+    /// A still image format of File ▸ Export ▸ Frame, with its label.
+    Still(&'static str),
     /// Not encoded (yet).
     None,
 }
@@ -79,6 +81,10 @@ const fn video(codec: &'static str, crates: &'static [&'static str], origin: Ori
 
 const fn image(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode) -> Row {
     Row { codec, kind: "image", crates, origin, decode, hardware_decode: false, encode: Encode::None }
+}
+
+const fn image_still(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode, still: &'static str) -> Row {
+    Row { codec, kind: "image", crates, origin, decode, hardware_decode: false, encode: Encode::Still(still) }
 }
 
 const fn audio(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode, encode: Encode) -> Row {
@@ -148,7 +154,13 @@ static ROWS: &[Row] = &[
     video("Camera RAW (R3D, ARRIRAW, BRAW…)", &[], Missing, No, false, NoEnc),
     image("JPEG XL", &["jxl"], Ported, Sw("")),
     image("HEIF / HEIC", &["heif"], Own, Sw("HEVC image items")),
-    image("JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO", &["media"], Ported, Sw("HDR rendition as linear float; .mpo: first picture")),
+    image_still(
+        "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO",
+        &["media"],
+        Ported,
+        Sw("HDR rendition as linear float; .mpo: first picture"),
+        "Export Frame, JPEG + gain map (Ultra HDR)",
+    ),
     audio("PCM (WAV, AIFF, BWF)", &[], Own, Sw(""), Fmt(Format::Wav)),
     audio("AAC", &["aac"], Ported, Sw("LC, HE core, LATM, USAC"), Fmt(Format::Aac)),
     audio("AC-3 / E-AC-3", &["ac3"], Own, Sw(""), AudioTrack("AC-3 audio in video exports")),
@@ -288,11 +300,12 @@ fn report(hardware: Value, gstreamer: Value, builtin: impl Fn(Format) -> bool, a
                 Decode::Detect(note) => ("none", "detect", note),
                 Decode::None => ("none", "none", ""),
             };
-            let (encode, export_format, audio_track) = match r.encode {
-                Encode::Format(f) if builtin(f) => ("software", Some(f.label()), None),
-                Encode::Format(f) if available(f) => ("hardware", Some(f.label()), None),
-                Encode::Format(_) | Encode::None => ("none", None, None),
-                Encode::AudioTrack(place) => ("software", None, Some(place)),
+            let (encode, export_format, audio_track, still) = match r.encode {
+                Encode::Format(f) if builtin(f) => ("software", Some(f.label()), None, None),
+                Encode::Format(f) if available(f) => ("hardware", Some(f.label()), None, None),
+                Encode::Format(_) | Encode::None => ("none", None, None, None),
+                Encode::AudioTrack(place) => ("software", None, Some(place), None),
+                Encode::Still(place) => ("software", None, None, Some(place)),
             };
             json!({
                 "codec": r.codec,
@@ -306,6 +319,7 @@ fn report(hardware: Value, gstreamer: Value, builtin: impl Fn(Format) -> bool, a
                 "encode": encode,
                 "exportFormat": export_format,
                 "exportAudioTrack": audio_track,
+                "exportStill": still,
             })
         })
         .collect();
@@ -336,7 +350,7 @@ pub fn markdown() -> String {
         };
         let encode = match r.encode {
             Encode::Format(f) => format!("yes: {}", f.label()),
-            Encode::AudioTrack(place) => format!("yes: {place}"),
+            Encode::AudioTrack(place) | Encode::Still(place) => format!("yes: {place}"),
             Encode::None => "no".to_string(),
         };
         s.push_str(&format!("| {} | {} | {} | {} | {} | {} |\n", r.codec, r.kind, crates, r.origin.label(), decode, encode));
@@ -405,6 +419,8 @@ mod tests {
         assert_eq!(row(&v, "DV / DVCPRO")["crates"], json!(["crates/dv"]));
         assert_eq!(row(&v, "DV / DVCPRO")["origin"], "ported");
         assert_eq!(row(&v, "MP3")["origin"], "dependency");
+        let uhdr = row(&v, "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO");
+        assert_eq!((uhdr["encode"].as_str(), uhdr["exportStill"].as_str()), (Some("software"), Some("Export Frame, JPEG + gain map (Ultra HDR)")));
     }
 
     #[test]

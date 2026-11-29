@@ -343,7 +343,8 @@ fn dialog_defaults_capture_the_export_frame_and_interchange_settings() {
     assert_eq!((p["format"].as_str(), p["depth"].as_u64(), p["import"].as_bool()), (Some("png"), Some(8), Some(false)));
     assert!(!p["name"].as_str().unwrap().is_empty() && !p["name"].as_str().unwrap().contains('/'));
     assert_eq!(d["info"]["timecode"], "00:00:00:23");
-    assert_eq!(d["info"]["formats"][0], json!(["png", "PNG", true]));
+    assert_eq!(d["info"]["formats"][0], json!(["png", "PNG", true, "png"]));
+    assert_eq!(d["info"]["formats"][6], json!(["ultrahdr", "JPEG + gain map (Ultra HDR)", false, "jpg"]));
     assert!(d["info"]["width"].as_u64().unwrap() > 0);
     // a damaged target is the command's own error
     assert!(s.execute("dialog.defaults", json!({"command": "file.exportFrame", "target": "nowhere"})).is_err());

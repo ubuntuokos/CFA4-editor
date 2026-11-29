@@ -230,7 +230,8 @@ fn frame_export_defaults(s: &Session, p: &Value) -> Result<(Value, Value)> {
     let stem = if t.source { std::path::Path::new(&t.name).file_stem().and_then(|x| x.to_str()).unwrap_or(&t.name) } else { &t.name };
     let name: String = stem.trim().chars().map(|c| if matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') { '_' } else { c }).collect();
     let folder = s.path.as_deref().and_then(|x| std::path::Path::new(x).parent()).map(|x| x.to_string_lossy().into_owned()).unwrap_or_else(|| ".".into());
-    let formats: Vec<Value> = crate::keyboard::StillFormat::ALL.iter().map(|f| json!([f.extension(), f.label(), f.supports_16()])).collect();
+    // [id, label, 16-bit, extension]: Ultra HDR shares `.jpg` with JPEG, so the id names the format
+    let formats: Vec<Value> = crate::keyboard::StillFormat::ALL.iter().map(|f| json!([f.id(), f.label(), f.supports_16(), f.extension()])).collect();
     let mut params = json!({"name": name, "format": "png", "depth": 8, "folder": folder, "import": false,
                             "target": if t.source { "source" } else { "program" }, "time": t.time.0});
     params[if t.source { "item" } else { "sequence" }] = json!(t.item.0);
