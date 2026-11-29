@@ -35,6 +35,7 @@
 use std::collections::VecDeque;
 use std::io::Write;
 
+use crate::si::{self, TsParams};
 use crate::ts::crc32_mpeg;
 
 mod tstd;
@@ -93,16 +94,68 @@ pub enum MuxError {
 
 pub type MuxResult<T> = std::result::Result<T, MuxError>;
 
+/// How a transport stream is timed and filled (see [`Muxer::set_ts_timing`]). The default is what
+/// [`Muxer::new`] writes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TsTiming {
+    /// The longest the PCR PID may go without a PCR (1-100 ms, H.222.0 §2.7.2 allows 100). Data
+    /// units carry one at their start and after three quarters of the period.
+    pub pcr_period_ms: u32,
+    /// The longest between two PAT + PMT pairs (also at every video random-access point).
+    pub psi_period_ms: u32,
+    /// The longest between two SDTs (only when [`TsParams::sdt`] is set).
+    pub sdt_period_ms: u32,
+    /// Constant rate: the multiplex rate is exact, and gaps are filled with null packets
+    /// (PID 0x1FFF). A stream that does not fit the rate is an error.
+    pub cbr: bool,
+    /// Keep the caller's timestamps instead of adding [`Muxer::DELAY`] to them. They must be at
+    /// least [`Muxer::DELAY`] then, so the PCR (which runs that much ahead) is not negative.
+    pub preserve: bool,
+    /// Keep the table periods exactly: the PAT + PMT and the SDT also go out inside a long unit
+    /// and in the idle stretches of a variable-rate stream. Off (the default), the tables are
+    /// checked when a unit starts, as [`Muxer::new`] always did, so its bytes stay the same; a
+    /// constant rate stream always keeps them exactly.
+    pub exact_periods: bool,
+}
+
+impl Default for TsTiming {
+    fn default() -> Self {
+        TsTiming { pcr_period_ms: 40, psi_period_ms: 100, sdt_period_ms: 1000, cbr: false, preserve: false, exact_periods: false }
+    }
+}
+
+impl TsTiming {
+    fn validate(&self) -> MuxResult<()> {
+        let bad = |what: &str, v: u32, max: u32| MuxError::Unsupported(format!("{what} of {v} ms is outside 1-{max} ms"));
+        if !(1..=100).contains(&self.pcr_period_ms) {
+            return Err(bad("the PCR period", self.pcr_period_ms, 100));
+        }
+        if !(1..=10_000).contains(&self.psi_period_ms) {
+            return Err(bad("the PSI period", self.psi_period_ms, 10_000));
+        }
+        if !(1..=10_000).contains(&self.sdt_period_ms) {
+            return Err(bad("the SDT period", self.sdt_period_ms, 10_000));
+        }
+        Ok(())
+    }
+}
+
+/// Where the PCR goes.
+#[derive(Clone, Copy)]
+enum PcrTarget {
+    /// On the PID of this stream.
+    Stream(usize),
+    /// On a PID of its own, which carries nothing else.
+    Dedicated(u16),
+}
+
 const PAT_PID: u16 = 0;
-const PMT_PID: u16 = 0x1000;
-const FIRST_ES_PID: u16 = 0x100;
 /// 27 MHz system clock ticks per 90 kHz tick.
 const SYS_PER_90K: i64 = 300;
 /// Largest program stream pack.
 const PACK_SIZE: usize = 2048;
-/// The longest the PCR PID may go without a PCR when the muxer waits (27 MHz: 40 ms; H.222.0
-/// allows 100 ms).
-const PCR_GAP: i64 = 40 * 27_000;
+/// 27 MHz ticks per millisecond.
+const SYS_PER_MS: i64 = 27_000;
 /// Most queued bytes before the oldest unit goes out regardless of the other streams.
 const MAX_QUEUED: usize = 64 << 20;
 
@@ -174,6 +227,18 @@ pub struct Muxer<W: Write> {
     pending: Vec<VecDeque<Pending>>,
     /// `finish` was called: no unit will follow, so the muxer may idle to the end.
     finishing: bool,
+    /// Transport streams: identifiers, PIDs and the service description.
+    ts: TsParams,
+    timing: TsTiming,
+    sdt_cc: u8,
+    last_sdt: Option<i64>,
+    /// A transport packet has been written (a constant rate stream starts its clock at the first
+    /// unit, not at zero).
+    started: bool,
+    /// Transport streams: an `HEVC` registration descriptor goes in the PMT.
+    hevc_registration: bool,
+    /// Transport streams: the ISO 639 language of a stream, if set.
+    languages: Vec<Option<[u8; 3]>>,
 }
 
 impl<W: Write> Muxer<W> {
@@ -188,6 +253,53 @@ impl<W: Write> Muxer<W> {
     /// Start a stream with `streams` (in PID / stream-id order) at `mux_rate` bits per second, the
     /// peak rate of everything together (transport or pack overhead included).
     pub fn new(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
+        Self::build(out, format, streams, mux_rate, TsParams::default())
+    }
+
+    /// Start a transport stream (`Ts` or `M2ts`) with the identifiers, PIDs, table version and
+    /// service description of `params`. With `TsParams::default()` the bytes are those of
+    /// [`Muxer::new`]; an SDT is written when `params.sdt` is set, and an `HEVC` stream gets its
+    /// registration descriptor. Timing and constant rate: [`Muxer::set_ts_timing`].
+    pub fn with_params(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64, params: &TsParams) -> MuxResult<Self> {
+        if format == MuxFormat::Ps {
+            return Err(MuxError::Unsupported("transport stream parameters do not apply to a program stream".into()));
+        }
+        params.validate(streams.len()).map_err(|e| MuxError::Unsupported(e.to_string()))?;
+        let mut m = Self::build(out, format, streams, mux_rate, params.clone())?;
+        m.hevc_registration = true;
+        Ok(m)
+    }
+
+    /// Periods, constant rate and timestamp mode of a transport stream. Call before the first
+    /// `write`.
+    pub fn set_ts_timing(&mut self, timing: TsTiming) -> MuxResult<()> {
+        if self.format == MuxFormat::Ps {
+            return Err(MuxError::Unsupported("timing options apply to transport streams only".into()));
+        }
+        if self.streams.iter().any(|s| s.last_dts.is_some()) {
+            return Err(MuxError::Unsupported("the timing must be set before the first unit".into()));
+        }
+        timing.validate()?;
+        self.timing = timing;
+        Ok(())
+    }
+
+    /// The ISO 639 language (three lowercase letters, e.g. `eng`) of a transport stream's
+    /// elementary stream, written as a language descriptor in the PMT. Call before the first
+    /// `write`.
+    pub fn set_language(&mut self, stream: usize, language: &str) -> MuxResult<()> {
+        let code = match language.as_bytes() {
+            &[a, b, c] if [a, b, c].iter().all(u8::is_ascii_lowercase) => [a, b, c],
+            _ => return Err(MuxError::Unsupported(format!("{language:?} is not an ISO 639 language code of three lowercase letters"))),
+        };
+        match self.languages.get_mut(stream) {
+            Some(l) => *l = Some(code),
+            None => return Err(MuxError::Unsupported(format!("no stream {stream}"))),
+        }
+        Ok(())
+    }
+
+    fn build(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64, ts: TsParams) -> MuxResult<Self> {
         if streams.is_empty() || streams.len() > 16 {
             return Err(MuxError::Unsupported(format!("{} streams: 1 to 16 are supported", streams.len())));
         }
@@ -226,7 +338,7 @@ impl<W: Write> Muxer<W> {
                 // video joins the model with `set_video_buffers`
                 _ => tstd::Model::free(),
             };
-            states.push(StreamState { codec, pid: FIRST_ES_PID + k as u16, cc: 0, last_dts: None, pstd, model });
+            states.push(StreamState { codec, pid: ts.first_es_pid.saturating_add(k as u16), cc: 0, last_dts: None, pstd, model });
         }
         if video > 16 || lpcm > 8 || mpa > 16 || ac3 > 8 {
             return Err(MuxError::Unsupported("too many streams of one kind".into()));
@@ -251,6 +363,13 @@ impl<W: Write> Muxer<W> {
             nav_has_video: false,
             pending: (0..streams.len()).map(|_| VecDeque::new()).collect(),
             finishing: false,
+            ts,
+            timing: TsTiming::default(),
+            sdt_cc: 0,
+            last_sdt: None,
+            started: false,
+            hevc_registration: false,
+            languages: vec![None; streams.len()],
         };
         m.build_pstd();
         Ok(m)
@@ -356,10 +475,18 @@ impl<W: Write> Muxer<W> {
             )));
         }
         let dts = dts.unwrap_or(pts);
-        if !(-Self::DELAY..1 << 40).contains(&pts) || !(-Self::DELAY..=pts).contains(&dts) {
-            return Err(MuxError::Unsupported(format!("timestamps out of range: pts {pts}, dts {dts}")));
+        // Shift: the muxer adds the delay. Preserve: the timestamps stay, and must leave room
+        // for the PCR to run `DELAY` ahead of them.
+        let (lowest, shift) = if self.timing.preserve { (Self::DELAY, 0) } else { (-Self::DELAY, Self::DELAY) };
+        if !(lowest..1 << 40).contains(&pts) || !(lowest..=pts).contains(&dts) {
+            let hint = if self.timing.preserve {
+                " (kept timestamps must be at least 63000, 0.7 s: use the shifting mode for a source that starts at zero)"
+            } else {
+                ""
+            };
+            return Err(MuxError::Unsupported(format!("timestamps out of range: pts {pts}, dts {dts}{hint}")));
         }
-        let (pts, dts) = (pts + Self::DELAY, dts + Self::DELAY);
+        let (pts, dts) = (pts + shift, dts + shift);
         if st.last_dts.is_some_and(|d| dts < d) {
             return Err(MuxError::Unsupported(format!("stream {stream}: decode times go backwards")));
         }
@@ -502,16 +629,30 @@ impl<W: Write> Muxer<W> {
         let Some(st) = self.streams.get(i) else { return Ok(()) };
         let (pid, video) = (st.pid, st.codec.is_video());
         let pcr_pid = self.pcr_pid();
-        if first && (self.last_psi.is_none_or(|t| self.clock - t >= 100 * 27_000) || (video && key)) {
-            self.write_psi()?;
+        if first || self.exact() {
+            self.write_tables(first && video && key)?;
+        }
+        if let Some(PcrTarget::Dedicated(_)) = self.pcr_target()
+            && self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_gap() * 3 / 4)
+        {
+            self.send_pcr_packet(wire_ticks)?;
         }
         let (Some(p), Some(st)) = (self.pending.get(i).and_then(|q| q.front()), self.streams.get(i)) else { return Ok(()) };
         let (at, removal, release) = (p.at, p.removal, p.release);
         let payload_max = (p.pes.len() - at).min(184);
         // the PSI and PCR packets only delayed this one
         let plan = st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal);
+        if self.timing.cbr {
+            self.fill_to(plan.start, wire_ticks)?;
+        }
         self.clock = self.clock.max(plan.start);
-        let pcr = (Some(pid) == pcr_pid && (first || self.last_pcr.is_none_or(|t| self.clock - t >= 30 * 27_000))).then_some(self.clock);
+        if self.timing.cbr && self.clock + wire_ticks > removal {
+            return Err(MuxError::Unsupported(format!(
+                "the content does not fit a constant rate of {} bit/s: a unit of stream {i} would arrive after its decode time",
+                self.rate * 8
+            )));
+        }
+        let pcr = (Some(pid) == pcr_pid && (first || self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_gap() * 3 / 4))).then_some(self.clock);
         let random = first && key;
         // adaptation field: length byte + flags (+ PCR)
         let mut af = Vec::new();
@@ -571,56 +712,154 @@ impl<W: Write> Muxer<W> {
         Ok(())
     }
 
-    /// Move the clock to `start`. A wait longer than [`PCR_GAP`] is broken up by PCR-only packets
-    /// (a stream held back by its buffers would leave the PCR PID silent).
+    /// The longest the PCR PID may go without a PCR (27 MHz).
+    fn pcr_gap(&self) -> i64 {
+        i64::from(self.timing.pcr_period_ms) * SYS_PER_MS
+    }
+
+    /// Move the clock to `start`. A wait longer than the PCR period is broken up by PCR-only
+    /// packets (a stream held back by its buffers would leave the PCR PID silent), and the
+    /// tables keep their periods. A constant rate stream is filled with null packets instead.
     fn advance_to(&mut self, start: i64, wire_ticks: i64) -> MuxResult<()> {
-        let Some(k) = self.pcr_pid().and_then(|pid| self.streams.iter().position(|s| s.pid == pid)) else {
+        if self.timing.cbr {
+            return self.fill_to(start, wire_ticks);
+        }
+        if self.pcr_target().is_none() {
             self.clock = self.clock.max(start);
             return Ok(());
-        };
+        }
         // an idle stretch is bracketed by PCRs, so the PCRs' interpolation over the packets
         // between them stays exact: the packets before it end at a PCR, those after start at one
         let idle = start - self.clock > 2 * wire_ticks;
         if idle && self.last_pcr.is_some() {
-            self.send_pcr_packet(k, wire_ticks)?;
+            self.send_pcr_packet(wire_ticks)?;
         }
-        while let Some(last) = self.last_pcr
-            && start - last > PCR_GAP
+        // Every deadline inside the stretch (the next PCR, PAT + PMT or SDT) gets a step: the
+        // clock jumps to it, a PCR goes out first (nothing lies between it and the one before the
+        // jump) and then the tables.
+        while let Some(next) = self.next_deadline()
+            && start > next
         {
-            self.clock = self.clock.max(last + PCR_GAP);
-            self.send_pcr_packet(k, wire_ticks)?;
+            self.clock = self.clock.max(next);
+            self.send_pcr_packet(wire_ticks)?;
+            if self.exact() {
+                self.write_tables(false)?;
+            }
         }
         if idle && self.last_pcr.is_some() {
             // the PCR that opens the packets after the stretch ends exactly at `start`
             self.clock = self.clock.max(start - wire_ticks);
-            self.send_pcr_packet(k, wire_ticks)?;
+            self.send_pcr_packet(wire_ticks)?;
         }
         self.clock = self.clock.max(start);
         Ok(())
     }
 
-    /// A transport packet that only carries a PCR on stream `k`'s PID (an adaptation field, no
-    /// payload: the continuity counter stays).
-    fn send_pcr_packet(&mut self, k: usize, wire_ticks: i64) -> MuxResult<()> {
-        let Some(st) = self.streams.get(k) else { return Ok(()) };
-        let pid = st.pid;
-        let plan = st.model.plan(self.clock, wire_ticks, 0, i64::MAX);
-        self.clock = self.clock.max(plan.start);
-        let cc = st.cc.wrapping_sub(1) & 15;
+    /// Constant rate: write null packets (and the PCRs and tables that fall due) until the clock
+    /// reaches `start`. The clock never jumps, so it stays the byte count at the rate; the first
+    /// unit starts it.
+    fn fill_to(&mut self, start: i64, wire_ticks: i64) -> MuxResult<()> {
+        if !self.started {
+            self.clock = self.clock.max(start);
+            return Ok(());
+        }
+        while self.clock < start {
+            self.write_tables(false)?;
+            let pcr_due = self.pcr_target().is_some() && self.last_pcr.is_some_and(|t| self.clock - t >= self.pcr_gap() * 3 / 4);
+            let pcr_ok = match self.pcr_target() {
+                Some(PcrTarget::Stream(k)) => self.streams.get(k).is_some_and(|st| st.model.plan(self.clock, wire_ticks, 0, i64::MAX).start <= self.clock),
+                Some(PcrTarget::Dedicated(_)) => true,
+                None => false,
+            };
+            if pcr_due && pcr_ok {
+                self.send_pcr_packet(wire_ticks)?;
+            } else {
+                let mut pk = [0xFFu8; 188];
+                pk[..4].copy_from_slice(&[0x47, 0x1F, 0xFF, 0x10]);
+                self.packet(&pk)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// A transport packet that only carries a PCR (an adaptation field, no payload: the
+    /// continuity counter stays), on the PCR PID.
+    fn send_pcr_packet(&mut self, wire_ticks: i64) -> MuxResult<()> {
+        let (pid, k) = match self.pcr_target() {
+            Some(PcrTarget::Stream(k)) => (self.streams.get(k).map(|s| s.pid), Some(k)),
+            Some(PcrTarget::Dedicated(pid)) => (Some(pid), None),
+            None => (None, None),
+        };
+        let Some(pid) = pid else { return Ok(()) };
+        let mut plan = None;
+        let mut cc = 0;
+        if let Some(st) = k.and_then(|k| self.streams.get(k)) {
+            let pl = st.model.plan(self.clock, wire_ticks, 0, i64::MAX);
+            if !self.timing.cbr {
+                self.clock = self.clock.max(pl.start);
+            }
+            cc = st.cc.wrapping_sub(1) & 15;
+            plan = Some(pl);
+        }
         let mut pk = vec![0x47, (pid >> 8) as u8 & 0x1F, pid as u8, 0x20 | cc, 183, 0x10];
         pk.extend_from_slice(&pcr_field(self.clock));
         pk.resize(188, 0xFF);
         self.last_pcr = Some(self.clock);
-        if let Some(st) = self.streams.get_mut(k) {
-            st.model.commit(&plan, 0, i64::MAX);
+        if let (Some(pl), Some(st)) = (plan, k.and_then(|k| self.streams.get_mut(k))) {
+            st.model.commit(&pl, 0, i64::MAX);
         }
         self.packet(&pk)
     }
 
-    /// The PCR goes on the first video stream (its large random-access units would otherwise hold
-    /// the PCR PID silent for too long), or on the first stream without video.
+    /// The PCR PID: the profile's, else the first video stream's (its large random-access units
+    /// would otherwise hold the PCR PID silent for too long), else the first stream's.
     fn pcr_pid(&self) -> Option<u16> {
-        self.streams.iter().find(|s| s.codec.is_video()).or(self.streams.first()).map(|s| s.pid)
+        self.ts.pcr_pid.or_else(|| self.streams.iter().find(|s| s.codec.is_video()).or(self.streams.first()).map(|s| s.pid))
+    }
+
+    fn pcr_target(&self) -> Option<PcrTarget> {
+        let pid = self.pcr_pid()?;
+        match self.streams.iter().position(|s| s.pid == pid) {
+            Some(k) => Some(PcrTarget::Stream(k)),
+            None => Some(PcrTarget::Dedicated(pid)),
+        }
+    }
+
+    /// The table periods are kept exactly (see [`TsTiming::exact_periods`]).
+    fn exact(&self) -> bool {
+        self.timing.exact_periods || self.timing.cbr
+    }
+
+    /// When the PCR, the PAT + PMT or the SDT is due next, once the PCR has begun.
+    fn next_deadline(&self) -> Option<i64> {
+        let period = |ms: u32| i64::from(ms) * SYS_PER_MS;
+        let pcr = self.last_pcr? + self.pcr_gap();
+        if !self.exact() {
+            return Some(pcr);
+        }
+        let psi = self.last_psi.map_or(i64::MAX, |t| t + period(self.timing.psi_period_ms));
+        let sdt = if self.ts.sdt { self.last_sdt.map_or(i64::MAX, |t| t + period(self.timing.sdt_period_ms)) } else { i64::MAX };
+        Some(pcr.min(psi).min(sdt))
+    }
+
+    /// PAT + PMT (and the SDT) when their period is up, or `now` (a video random-access point).
+    fn write_tables(&mut self, now: bool) -> MuxResult<()> {
+        let period = |ms: u32| i64::from(ms) * SYS_PER_MS;
+        if now || self.last_psi.is_none_or(|t| self.clock - t >= period(self.timing.psi_period_ms)) {
+            self.write_psi()?;
+        }
+        if self.ts.sdt && self.last_sdt.is_none_or(|t| self.clock - t >= period(self.timing.sdt_period_ms)) {
+            self.write_sdt()?;
+        }
+        Ok(())
+    }
+
+    fn write_sdt(&mut self) -> MuxResult<()> {
+        for p in si::sdt_packets(&self.ts, self.streams.len(), &mut self.sdt_cc).map_err(|e| MuxError::Unsupported(e.to_string()))? {
+            self.packet(&p)?;
+        }
+        self.last_sdt = Some(self.clock);
+        Ok(())
     }
 
     fn next_cc(&mut self, stream: usize) -> u8 {
@@ -636,6 +875,7 @@ impl<W: Write> Muxer<W> {
 
     /// One transport packet (with its arrival timestamp for BDAV), advancing the clock.
     fn packet(&mut self, p: &[u8]) -> MuxResult<()> {
+        self.started = true;
         if self.format == MuxFormat::M2ts {
             // copy_permission_indicator 0, 30-bit arrival time stamp
             let ats = (self.clock & 0x3FFF_FFFF) as u32;
@@ -647,12 +887,14 @@ impl<W: Write> Muxer<W> {
     }
 
     fn write_psi(&mut self) -> MuxResult<()> {
-        // PAT: program 1 → PMT_PID
-        let mut pat = vec![0x00, 0, 0, 0x00, 0x01, 0xC1, 0, 0];
-        pat.extend_from_slice(&[0, 1, 0xE0 | (PMT_PID >> 8) as u8, PMT_PID as u8]);
+        let ver = 0xC1 | (self.ts.tables_version & 0x1F) << 1;
+        let (tsid, prog, pmt_pid) = (self.ts.transport_stream_id, self.ts.program_number, self.ts.pmt_pid);
+        // PAT: the program → the PMT PID
+        let mut pat = vec![0x00, 0, 0, (tsid >> 8) as u8, tsid as u8, ver, 0, 0];
+        pat.extend_from_slice(&[(prog >> 8) as u8, prog as u8, 0xE0 | (pmt_pid >> 8) as u8, pmt_pid as u8]);
         let pcr_pid = self.pcr_pid().unwrap_or(0x1FFF);
-        let mut pmt = vec![0x02, 0, 0, 0x00, 0x01, 0xC1, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
-        for s in &self.streams {
+        let mut pmt = vec![0x02, 0, 0, (prog >> 8) as u8, prog as u8, ver, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
+        for (k, s) in self.streams.iter().enumerate() {
             let st = match s.codec {
                 MuxCodec::Mpeg2Video => 0x02,
                 MuxCodec::H264 => 0x1B,
@@ -662,19 +904,29 @@ impl<W: Write> Muxer<W> {
                 MuxCodec::MpegAudio => 0x04,
                 MuxCodec::Ac3 => 0x81,
             };
-            if s.codec == MuxCodec::Ac3 {
-                // registration descriptor: format_identifier `AC-3`
-                pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, 6, 0x05, 4, b'A', b'C', b'-', b'3']);
-            } else {
-                pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, 0]);
+            // ES_info: registration (AC-3, HEVC), then the language
+            let mut info = Vec::new();
+            match s.codec {
+                MuxCodec::Ac3 => info.extend_from_slice(&[0x05, 4, b'A', b'C', b'-', b'3']),
+                MuxCodec::Hevc if self.hevc_registration => info.extend_from_slice(&[0x05, 4, b'H', b'E', b'V', b'C']),
+                _ => {}
             }
+            if let Some(Some(l)) = self.languages.get(k) {
+                // ISO_639_language_descriptor: audio_type 0 (undefined)
+                info.extend_from_slice(&[0x0A, 4, l[0], l[1], l[2], 0]);
+            }
+            pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0 | (info.len() >> 8) as u8 & 0x0F, info.len() as u8]);
+            pmt.extend_from_slice(&info);
         }
         // PAT and PMT both go out every time: one continuity count serves both PIDs
         let cc = self.psi_cc;
         self.psi_cc = (cc + 1) & 15;
-        for (pid, mut sec) in [(PAT_PID, pat), (PMT_PID, pmt)] {
+        for (pid, mut sec) in [(PAT_PID, pat), (pmt_pid, pmt)] {
             // section_length counts from after the field to the end of the CRC
             let len = sec.len() - 3 + 4;
+            if len > 1021 || sec.len() + 4 > 183 {
+                return Err(MuxError::Unsupported("the program map does not fit one transport packet".into()));
+            }
             sec[1] = 0xB0 | (len >> 8) as u8 & 0x0F;
             sec[2] = len as u8;
             sec.extend_from_slice(&crc32_mpeg(&sec).to_be_bytes());

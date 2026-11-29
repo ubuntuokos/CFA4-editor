@@ -7,11 +7,12 @@
 //! profiles keep loading. [`MpegTsProfile::to_params`] turns it into the muxer's
 //! [`cfa4_mpegts::TsParams`].
 //!
-//! The muxer takes the profile in the second slice of P2a (after the T-STD scheduler, #1857).
-//! Until then CBR and the `Preserve` timestamp mode validate but are refused with
-//! [`ProfileError::NotYetSupported`] rather than silently ignored.
+//! [`MpegTsProfile::muxer`] opens a [`cfa4_mpegts::Muxer`] with all of it: the ids and PIDs, the
+//! SDT, the PCR / PSI / SDT periods (kept exactly), constant rate with null packets and the
+//! timestamp mode (P2a.2). The existing exports still call `Muxer::new` until the Qt6 export
+//! dialog (P7) hands them a profile.
 
-use cfa4_mpegts::{ServiceType, SiError, TsParams};
+use cfa4_mpegts::{MuxCodec, MuxError, MuxFormat, Muxer, ServiceType, SiError, TsParams, TsTiming};
 use serde::{Deserialize, Serialize};
 
 /// The profile format this CFA4 writes.
@@ -131,8 +132,8 @@ pub enum ProfileError {
     OutOfRange { field: &'static str, value: u64, min: u64, max: u64 },
     #[error("{0}")]
     Params(#[from] SiError),
-    #[error("{0} is not supported by the transport stream muxer yet")]
-    NotYetSupported(&'static str),
+    #[error("{0}")]
+    Mux(String),
 }
 
 fn in_range(field: &'static str, value: u64, (min, max): (u64, u64)) -> Result<(), ProfileError> {
@@ -175,17 +176,44 @@ impl MpegTsProfile {
         Ok(())
     }
 
-    /// The muxer parameters, once the profile is valid and everything it asks for is supported.
-    /// `has_video` picks the SDT service type.
+    /// The muxer parameters, once the profile is valid. `has_video` picks the SDT service type.
     pub fn to_params(&self, streams: usize, has_video: bool) -> Result<TsParams, ProfileError> {
         self.validate(streams)?;
-        if matches!(self.mux, TsMuxMode::Cbr { .. }) {
-            return Err(ProfileError::NotYetSupported("CBR (null packet filling)"));
-        }
-        if self.timestamps == TsTimestamps::Preserve {
-            return Err(ProfileError::NotYetSupported("keeping the source timestamps"));
-        }
         Ok(self.params(if has_video { ServiceType::DigitalTelevision } else { ServiceType::DigitalRadio }))
+    }
+
+    /// The periods, rate mode and timestamp mode for [`cfa4_mpegts::Muxer::set_ts_timing`]. The
+    /// periods are kept exactly.
+    pub fn to_timing(&self) -> TsTiming {
+        TsTiming {
+            pcr_period_ms: self.pcr_period_ms,
+            psi_period_ms: self.psi_period_ms,
+            sdt_period_ms: self.sdt_period_ms,
+            cbr: matches!(self.mux, TsMuxMode::Cbr { .. }),
+            preserve: self.timestamps == TsTimestamps::Preserve,
+            exact_periods: true,
+        }
+    }
+
+    /// A muxer writing this profile to `out`. A variable-rate stream runs at `peak_rate` bits per
+    /// second (the most the multiplex may send); a constant-rate one at the profile's rate.
+    pub fn muxer<W: std::io::Write>(&self, out: W, streams: &[MuxCodec], peak_rate: u64) -> Result<Muxer<W>, ProfileError> {
+        let has_video = streams.iter().any(|c| c.is_video());
+        let params = self.to_params(streams.len(), has_video)?;
+        let (format, rate) = (
+            match self.output {
+                TsOutput::Ts188 => MuxFormat::Ts,
+                TsOutput::M2ts192 => MuxFormat::M2ts,
+            },
+            match self.mux {
+                TsMuxMode::Cbr { mux_rate } => mux_rate,
+                TsMuxMode::Vbr => peak_rate,
+            },
+        );
+        let mux_err = |e: MuxError| ProfileError::Mux(e.to_string());
+        let mut m = Muxer::with_params(out, format, streams, rate, &params).map_err(mux_err)?;
+        m.set_ts_timing(self.to_timing()).map_err(mux_err)?;
+        Ok(m)
     }
 
     fn params(&self, service_type: ServiceType) -> TsParams {

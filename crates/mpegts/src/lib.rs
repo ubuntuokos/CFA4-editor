@@ -24,7 +24,7 @@ mod es;
 pub use es::{FrameInfo, frame_bytes, frame_info};
 mod mux;
 mod pes;
-pub use mux::{MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
+pub use mux::{MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, TsTiming, VideoBuffers, lpcm_unit_bytes};
 mod ps;
 pub mod si;
 pub use si::{ServiceType, SiError, TsParams};
@@ -360,6 +360,8 @@ impl Unwrap {
 
 #[cfg(test)]
 mod mux_tests;
+#[cfg(test)]
+mod mux_ts_tests;
 #[cfg(test)]
 mod si_tests;
 #[cfg(test)]

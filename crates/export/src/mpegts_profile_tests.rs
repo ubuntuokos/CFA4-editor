@@ -89,13 +89,85 @@ fn out_of_range_values_are_refused() {
     assert_eq!(msg, "pcrPeriodMs is 5; allowed: 20-100");
 }
 
+/// 30 pictures of 8 KB (Annex B, access unit delimiter first) at 25 fps from `first` (90 kHz).
+fn write_h264(m: &mut cfa4_mpegts::Muxer<Vec<u8>>, first: i64) -> cfa4_mpegts::MuxResult<()> {
+    for k in 0..30i64 {
+        let mut au = vec![0, 0, 0, 1, 0x09, 0xF0, 0, 0, 1, if k % 10 == 0 { 0x65 } else { 0x41 }];
+        au.extend((0..8000).map(|i| (i % 200) as u8 + 1));
+        m.write(0, &au, first + k * 3600, None, k % 10 == 0)?;
+    }
+    Ok(())
+}
+
+fn packets_of(data: &[u8], size: usize) -> Vec<(u16, bool)> {
+    data.chunks(size).map(|c| (u16::from(c[size - 187] & 0x1F) << 8 | u16::from(c[size - 186]), c[size - 187] & 0x40 != 0)).collect()
+}
+
 #[test]
-fn cbr_and_kept_timestamps_are_refused_until_the_muxer_has_them() {
-    let cbr = MpegTsProfile { mux: TsMuxMode::Cbr { mux_rate: 10_000_000 }, ..MpegTsProfile::default() };
-    assert_eq!(cbr.validate(1), Ok(()));
-    assert!(matches!(cbr.to_params(1, true), Err(ProfileError::NotYetSupported(_))));
+fn the_profile_reaches_the_muxer() {
+    let h264 = [cfa4_mpegts::MuxCodec::H264];
+    // default: DVB with an SDT, 188-byte packets, no null packets
+    let mut m = MpegTsProfile::default().muxer(Vec::new(), &h264, 8_000_000).unwrap();
+    write_h264(&mut m, 0).unwrap();
+    let data = m.finish().unwrap();
+    let p = packets_of(&data, 188);
+    assert!(p.iter().any(|&(pid, _)| pid == 0x11) && !p.iter().any(|&(pid, _)| pid == 0x1FFF));
+    // ATSC: no SDT; M2TS packets; the PMT PID of the profile
+    let atsc = MpegTsProfile { system: TsSystem::SystemB, output: TsOutput::M2ts192, pmt_pid: 0x0200, ..MpegTsProfile::default() };
+    let mut m = atsc.muxer(Vec::new(), &h264, 8_000_000).unwrap();
+    write_h264(&mut m, 0).unwrap();
+    let data = m.finish().unwrap();
+    let p = packets_of(&data, 192);
+    assert!(!p.iter().any(|&(pid, _)| pid == 0x11) && p.iter().any(|&(pid, _)| pid == 0x200));
+    // CBR: null packets, the rate by the arrival times (the profile's, not the peak rate)
+    let cbr = MpegTsProfile { mux: TsMuxMode::Cbr { mux_rate: 12_000_000 }, output: TsOutput::M2ts192, ..MpegTsProfile::default() };
+    let mut m = cbr.muxer(Vec::new(), &h264, 1).unwrap();
+    write_h264(&mut m, 0).unwrap();
+    let data = m.finish().unwrap();
+    let p = packets_of(&data, 192);
+    assert!(p.iter().any(|&(pid, _)| pid == 0x1FFF));
+    let ats = |i: usize| f64::from(u32::from_be_bytes([data[i * 192], data[i * 192 + 1], data[i * 192 + 2], data[i * 192 + 3]]));
+    let rate = ((p.len() - 1) * 192 * 8) as f64 / ((ats(p.len() - 1) - ats(0)) / 27e6);
+    assert!((rate - 12e6).abs() / 12e6 < 0.005, "{rate}");
+    // kept timestamps: the demuxer reads the source's PTS back
     let keep = MpegTsProfile { timestamps: TsTimestamps::Preserve, ..MpegTsProfile::default() };
-    assert!(matches!(keep.to_params(1, true), Err(ProfileError::NotYetSupported(_))));
+    let mut m = keep.muxer(Vec::new(), &h264, 8_000_000).unwrap();
+    write_h264(&mut m, 450_000).unwrap();
+    let data = m.finish().unwrap();
+    let f = cfa4_mpegts::open(&data).unwrap();
+    assert_eq!(f.streams[0].units[0].pts, Some(450_000));
+    assert_eq!(f.streams[0].units[29].pts, Some(450_000 + 29 * 3600));
+    // an invalid profile and an impossible stream list stay errors
+    assert!(matches!(MpegTsProfile { pcr_period_ms: 5, ..MpegTsProfile::default() }.muxer(Vec::new(), &h264, 1_000_000), Err(ProfileError::OutOfRange { .. })));
+    assert!(MpegTsProfile::default().muxer(Vec::new(), &[], 1_000_000).is_err());
+    // a 100 ms PCR period and a 25 ms table period are kept as asked
+    let slow = MpegTsProfile { pcr_period_ms: 100, psi_period_ms: 25, output: TsOutput::M2ts192, ..MpegTsProfile::default() };
+    let mut m = slow.muxer(Vec::new(), &h264, 4_000_000).unwrap();
+    write_h264(&mut m, 0).unwrap();
+    let data = m.finish().unwrap();
+    let t: Vec<f64> =
+        data.chunks(192).filter(|c| c[5] & 0x1F == 0 && c[6] == 0).map(|c| f64::from(u32::from_be_bytes([c[0], c[1], c[2], c[3]])) / 27_000.0).collect();
+    assert!(t.windows(2).all(|w| w[1] - w[0] <= 25.0 + 3.0), "{:?}", t.windows(2).map(|w| w[1] - w[0]).fold(0.0, f64::max));
+}
+
+#[test]
+fn ffprobe_reads_the_profile_service_from_the_file() {
+    let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("mpegts profile service") else { return };
+    let profile = MpegTsProfile {
+        service_name: "Reel 7".into(),
+        service_provider: "CFA4 Archive".into(),
+        mux: TsMuxMode::Cbr { mux_rate: 10_000_000 },
+        ..MpegTsProfile::default()
+    };
+    let mut m = profile.muxer(Vec::new(), &[cfa4_mpegts::MuxCodec::H264], 1).unwrap();
+    write_h264(&mut m, 0).unwrap();
+    let data = m.finish().unwrap();
+    let path = std::env::temp_dir().join(format!("cfa4-profile-{}.ts", std::process::id()));
+    std::fs::write(&path, &data).unwrap();
+    let out = std::process::Command::new(ffprobe).args(["-v", "error", "-show_programs", "-of", "json"]).arg(&path).output().unwrap();
+    let _ = std::fs::remove_file(&path);
+    let json = String::from_utf8_lossy(&out.stdout);
+    assert!(json.contains("\"service_name\": \"Reel 7\"") && json.contains("\"service_provider\": \"CFA4 Archive\""), "{json}");
 }
 
 #[test]

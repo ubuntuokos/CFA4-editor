@@ -4,14 +4,14 @@ use super::*;
 /// 25 fps pictures (I then P), 90 kHz apart.
 const FRAME: i64 = 3600;
 
-fn video(n: u16) -> Vec<Vec<u8>> {
+pub(super) fn video(n: u16) -> Vec<Vec<u8>> {
     (0..n).map(|k| mpeg2_frame(if k % 5 == 0 { 1 } else { 2 }, k % 5, false, 300 + 997 * usize::from(k))).collect()
 }
 
 /// A transport stream of `pics` pictures and 1024-sample ADTS frames at 48 kHz, the audio of each
 /// group of four pictures queued after their video (as the exporter does), starting 1920 ticks
 /// early (encoder priming).
-fn ts(format: MuxFormat, pics: &[Vec<u8>]) -> (Vec<u8>, Vec<Vec<u8>>) {
+pub(super) fn ts(format: MuxFormat, pics: &[Vec<u8>]) -> (Vec<u8>, Vec<Vec<u8>>) {
     let mut m = Muxer::new(Vec::new(), format, &[MuxCodec::Mpeg2Video, MuxCodec::AacAdts], 20_000_000).unwrap();
     let mut audio = Vec::new();
     let mut a = 0i64;
@@ -741,7 +741,7 @@ fn tstd_check(data: &[u8], rate: u64, pid: u16, rx: u64, audio: Option<usize>, v
 
 /// 100 pictures of about 24 KB (I pictures 60 KB, ≈ 5 Mbit/s) and AAC beside them, in a BDAV
 /// stream whose decoder has the Main Level buffers.
-fn t_std_stream(video_buffers: Option<VideoBuffers>) -> Vec<u8> {
+pub(super) fn t_std_stream(video_buffers: Option<VideoBuffers>) -> Vec<u8> {
     let mut m = Muxer::new(Vec::new(), MuxFormat::M2ts, &[MuxCodec::Mpeg2Video, MuxCodec::AacAdts], 12_000_000).unwrap();
     if let Some(b) = video_buffers {
         m.set_video_buffers(b);
