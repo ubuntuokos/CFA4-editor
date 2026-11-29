@@ -184,6 +184,11 @@ impl FfmpegEncoder {
         if !out.is_empty() && !self.params.complete(self.cfg.bitstream) {
             return Err(self.err("the encoder wrote no parameter sets"));
         }
+        // parameter sets that do not make a sample entry (a truncated SPS, an unsupported HEVC
+        // profile) fail the export here, before `sample_entry` is asked for them
+        if !out.is_empty() {
+            self.params.sample_entry(self.cfg.bitstream, self.cfg.width, self.cfg.height).map_err(|e| self.err(e))?;
+        }
         Ok(out)
     }
 
@@ -198,8 +203,8 @@ impl FfmpegEncoder {
 
 impl VideoEncoder for FfmpegEncoder {
     fn sample_entry(&self) -> SampleEntry {
-        // `open` and the first keyframe fill the parameter sets; an encoder that wrote none leaves a
-        // record no reader accepts, and `encode` has already failed the export
+        // `open` and the first keyframe fill the parameter sets, and `samples` has already failed the
+        // export when they are missing or do not make a sample entry
         self.params.sample_entry(self.cfg.bitstream, self.cfg.width, self.cfg.height).unwrap_or_else(|e| {
             log::error!("{}: {e}", self.name);
             SampleEntry::avc(cfa4_isobmff::AvcConfig::new(Vec::new(), Vec::new(), 4), 0, 0)

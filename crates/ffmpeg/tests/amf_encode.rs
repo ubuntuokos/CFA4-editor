@@ -108,6 +108,12 @@ fn amf_without_its_runtime_falls_back_to_the_same_software_bytes() {
         encode::force_attempt(false);
         r.unwrap();
         let after = hw_encode_stats();
+        // with AMF ready (an AMD machine with the runtime) the AMF encoder must take the export: a
+        // declined attempt there is a failure, not a fallback
+        assert!(!status.ready() || after.sessions > before.sessions, "{name}: AMF is ready but its encoder did not take the export");
+        if std::env::var_os("CFA4_EXPECT_AMF").is_some() {
+            assert!(status.ready(), "CFA4_EXPECT_AMF is set but AMF is not ready: {}", status.summary());
+        }
         if after.sessions > before.sessions {
             // an AMD machine with the runtime: the AMF export decodes to the software export's pictures
             assert!(status.ready(), "{name}: a session without AMF ready");

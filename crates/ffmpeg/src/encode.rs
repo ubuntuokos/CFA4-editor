@@ -29,8 +29,55 @@ use cfa4_isobmff::{Av1Config, AvcConfig, HevcConfig, HevcNalArray, SampleEntry};
 use cfa4_time::FrameRate;
 use serde::Serialize;
 
-/// The router id of the AMF encoding route.
-pub const ROUTE_ID: &str = "ffmpeg-amf-encode";
+/// The router id of the AMF encoding route, as `routing.toml` names it (the same backend as the
+/// AMF decoding route, in the `codec_encode` family).
+pub const ROUTE_ID: &str = crate::amf::ROUTE_ID;
+
+/// The router task of an AMF export, by bitstream.
+pub fn route_task(b: Bitstream) -> &'static str {
+    match b {
+        Bitstream::H264 => "video.encode.h264",
+        Bitstream::Hevc => "video.encode.hevc",
+        Bitstream::Av1 => "video.encode.av1",
+    }
+}
+
+/// Whether a routing order lets AMF encode: `ffmpeg-amf` is in it, ahead of CFA4's `software`
+/// encoder when that is listed too.
+pub fn amf_ahead_of_software(order: &[cfa4_route::BackendId]) -> bool {
+    let at = |id: &str| order.iter().position(|b| b.as_str() == id);
+    match (at(ROUTE_ID), at("software")) {
+        (Some(amf), Some(sw)) => amf < sw,
+        (Some(_), None) => true,
+        (None, _) => false,
+    }
+}
+
+/// The routing table this process uses (the shipped one with the user's file on top), read once.
+fn routing_table() -> Option<&'static cfa4_route::Table> {
+    static TABLE: OnceLock<Option<cfa4_route::Table>> = OnceLock::new();
+    TABLE
+        .get_or_init(|| {
+            let table = match cfa4_route::Table::user_file_path() {
+                Some(path) => cfa4_route::Table::builtin_with_user_file(&path).map(|(t, warning)| {
+                    if let Some(w) = warning {
+                        log::warn!("routing table: {w}; using the shipped table");
+                    }
+                    t
+                }),
+                None => cfa4_route::Table::builtin(),
+            };
+            table.map_err(|e| log::warn!("routing table: {e}")).ok()
+        })
+        .as_ref()
+}
+
+/// Whether the routing table sends this export's encode task to AMF before the software encoder.
+fn routed(b: Bitstream) -> bool {
+    let Some(table) = routing_table() else { return false };
+    let Ok(task) = cfa4_route::TaskId::new(route_task(b)) else { return false };
+    amf_ahead_of_software(table.order(&task, cfa4_route::Family::CodecEncode))
+}
 
 /// Export formats and the AMF encoder FFmpeg has for each.
 pub const ENCODERS: &[(Format, &str)] = &[(Format::H264, "h264_amf"), (Format::Hevc, "hevc_amf"), (Format::Av1, "av1_amf")];
@@ -216,8 +263,11 @@ pub fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetting
     if s.h264_level.is_some() && bitstream == Bitstream::H264 {
         return Err("a fixed H.264 level (the encoder chooses the level)".into());
     }
-    if s.h264_profile == H264Profile::Baseline && bitstream == Bitstream::H264 {
-        return Err("the Baseline profile (the encoder writes Main or High)".into());
+    if s.h264_profile != H264Profile::High && bitstream == Bitstream::H264 {
+        return Err(format!("the {} profile (the encoder chooses Main or High, so only High is guaranteed)", s.h264_profile.label()));
+    }
+    if s.max_bitrate_kbps.is_some() {
+        return Err("a maximum bitrate (this path sets a target bitrate only)".into());
     }
     if s.pixel_aspect.is_some_and(|(n, d)| n != d) {
         return Err("non-square pixels".into());
@@ -258,6 +308,11 @@ pub fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
     // a machine without AMF, or with the backend off, is not a hardware attempt: the NVENC factory
     // or the software encoder runs, and nothing is counted
     if forced.is_none() && !FORCE_AMF.load(Ordering::Relaxed) && (!status().ready() || !crate::registered() || !crate::enabled()) {
+        return None;
+    }
+    // the routing table decides whether AMF comes before CFA4's software encoder (ADR 0004); a
+    // table that puts `software` first, or leaves `ffmpeg-amf` out, keeps AMF closed
+    if forced.is_none() && !Bitstream::of(format).is_some_and(routed) {
         return None;
     }
     let declined = |why: &str| {

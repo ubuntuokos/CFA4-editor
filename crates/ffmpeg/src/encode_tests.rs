@@ -175,6 +175,9 @@ fn what_amf_declines_goes_to_the_software_encoder() {
     assert!(declined(&ExportSettings { bitrate_mode: BitrateMode::Cbr, ..ok.clone() }, 640, 360).contains("constant bitrate"));
     assert!(declined(&ExportSettings { h264_level: Some(41), ..ok.clone() }, 640, 360).contains("level"));
     assert!(declined(&ExportSettings { h264_profile: H264Profile::Baseline, ..ok.clone() }, 640, 360).contains("Baseline"));
+    assert!(declined(&ExportSettings { h264_profile: H264Profile::Main, ..ok.clone() }, 640, 360).contains("Main"));
+    assert!(declined(&ExportSettings { max_bitrate_kbps: Some(20_000), ..ok.clone() }, 640, 360).contains("maximum bitrate"));
+    assert!(config(Format::Hevc, 640, 360, rate, &ExportSettings { max_bitrate_kbps: Some(20_000), ..ok.clone() }).is_err());
     // H.265 and AV1 have no H.264 level or profile
     assert!(config(Format::Hevc, 640, 360, rate, &ExportSettings { h264_level: Some(41), ..ok.clone() }).is_ok());
 }
@@ -198,4 +201,26 @@ fn the_summary_names_the_encoder_that_would_run_or_why_none() {
     let s = hw_encoder_summary(&[nvenc, amf(Some("no AMD GPU was found"))]);
     assert!(s.contains("NVENC: no NVIDIA GPU") && s.contains("AMF: no AMD GPU was found"), "{s}");
     assert!(hw_encoder_summary(&[]).contains("No hardware encoder"));
+}
+
+#[test]
+fn the_routing_order_decides_whether_amf_may_encode() {
+    let ids = |names: &[&str]| names.iter().map(|n| cfa4_route::BackendId::new(*n).unwrap()).collect::<Vec<_>>();
+    assert!(amf_ahead_of_software(&ids(&["nvenc", "vaapi", "ffmpeg-amf", "software", "ffmpeg"])), "the shipped order");
+    assert!(!amf_ahead_of_software(&ids(&["nvenc", "software", "ffmpeg-amf"])), "software first");
+    assert!(!amf_ahead_of_software(&ids(&["nvenc", "software"])), "AMF left out");
+    assert!(amf_ahead_of_software(&ids(&["ffmpeg-amf"])), "AMF alone");
+    assert!(!amf_ahead_of_software(&[]));
+    // the shipped table puts AMF ahead of software for all three export tasks
+    let table = cfa4_route::Table::builtin().unwrap();
+    for b in [Bitstream::H264, Bitstream::Hevc, Bitstream::Av1] {
+        let task = cfa4_route::TaskId::new(route_task(b)).unwrap();
+        assert!(amf_ahead_of_software(table.order(&task, cfa4_route::Family::CodecEncode)), "{b:?}");
+    }
+    // a user table that puts software first keeps AMF closed
+    let user = cfa4_route::Table::parse("[compute.default]\ncodec_encode = [\"nvenc\", \"software\", \"ffmpeg-amf\"]\n").unwrap();
+    let merged = table.merged(user);
+    let task = cfa4_route::TaskId::new(route_task(Bitstream::H264)).unwrap();
+    assert!(!amf_ahead_of_software(merged.order(&task, cfa4_route::Family::CodecEncode)));
+    assert_eq!(ROUTE_ID, "ffmpeg-amf", "the id routing.toml names");
 }
