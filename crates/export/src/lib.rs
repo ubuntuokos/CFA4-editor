@@ -66,7 +66,7 @@ pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
     rgba_to_xyz12,
 };
-pub use hls_out::{HlsFiles, MAX_SEGMENT_SECONDS as HLS_MAX_SEGMENT_SECONDS, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
+pub use hls_out::{HlsFiles, HlsRendition, MAX_SEGMENT_SECONDS as HLS_MAX_SEGMENT_SECONDS, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files, hls_rungs};
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -415,6 +415,19 @@ pub enum H264Pass {
     Second(cfa4_h264enc::PassStats),
 }
 
+/// One picture rendition of an HLS ABR ladder ([`ExportSettings::hls_ladder`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
+pub struct HlsRung {
+    /// Picture height in lines (the width follows the output's aspect ratio, rounded to even).
+    pub height: u32,
+    /// Target video bitrate in kbit/s (the maximum is 1.5 times it, as for other exports).
+    pub bitrate_kbps: u32,
+}
+
+/// Tallest HLS ladder rendition, in lines.
+pub const HLS_MAX_RUNG_HEIGHT: u32 = 4320;
+
 /// Every Export-mode setting. Serialized in camelCase; every field is optional on input.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -673,6 +686,14 @@ pub struct ExportSettings {
     /// [`HLS_SEGMENT_SECONDS`]). The key frame distance is capped to it so that every segment
     /// starts at a key frame and lasts the target, the last one excepted ([`Self::resolve`]).
     pub hls_segment_seconds: Option<u32>,
+    /// HLS only: the picture renditions of an ABR ladder (empty = one rendition at the output
+    /// size). Renditions taller than the output size are left out (no upscaling); the tallest
+    /// left is rendered and the others are downscaled from it ([`crate::hls_out::hls_rungs`]).
+    pub hls_ladder: Vec<HlsRung>,
+    /// Key frames only every `keyframe_distance` frames, never at scene cuts: set by the exporter
+    /// for an HLS ladder, so that every rendition is cut at the same frames.
+    #[serde(skip)]
+    pub fixed_gop: bool,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -969,6 +990,8 @@ impl Default for ExportSettings {
             chapters: true,
             dash_manifest: false,
             hls_segment_seconds: None,
+            hls_ladder: Vec::new(),
+            fixed_gop: false,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1008,6 +1031,22 @@ impl ExportSettings {
                 || (i128::from(cfa4_time::TICKS_PER_SECOND) * i128::from(rate.den) / i128::from(rate.num.max(1))) > i128::from(Tick::MAX.0))
         {
             return Err(ExportError::Unsupported("output frame rate must be positive and at most 1000 fps".into()));
+        }
+        if self.format == Format::Hls && !self.hls_ladder.is_empty() {
+            for (i, r) in self.hls_ladder.iter().enumerate() {
+                if r.height < 16 || r.height > HLS_MAX_RUNG_HEIGHT {
+                    return Err(ExportError::Unsupported(format!("HLS ladder: {} lines is not between 16 and {HLS_MAX_RUNG_HEIGHT}", r.height)));
+                }
+                if !(100..=500_000).contains(&r.bitrate_kbps) {
+                    return Err(ExportError::Unsupported(format!("HLS ladder: {} kbit/s for {}p is not between 100 and 500000", r.bitrate_kbps, r.height)));
+                }
+                if self.hls_ladder[..i].iter().any(|o| o.height == r.height) {
+                    return Err(ExportError::Unsupported(format!("the HLS ladder lists {}p twice", r.height)));
+                }
+            }
+            if self.bitrate_mode == BitrateMode::Vbr2Pass {
+                return Err(ExportError::Unsupported("Two-pass VBR is not available with an HLS ladder yet: choose VBR 1-pass, CBR or CRF".into()));
+            }
         }
         if self.hls_segment_seconds.is_some_and(|s| s == 0 || s > HLS_MAX_SEGMENT_SECONDS) {
             return Err(ExportError::Unsupported(format!("HLS segment length must be 1 to {HLS_MAX_SEGMENT_SECONDS} seconds")));
@@ -2983,6 +3022,9 @@ fn h264_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetti
     cfg.aud = s.format.is_mxf();
     cfg.keyint = s.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| (rate.num as f64 / rate.den as f64 * 2.0).round().max(1.0) as u32);
     cfg.slices = h264_slices(h);
+    if s.fixed_gop {
+        cfg.scenecut = false;
+    }
     let kbps = s.bitrate_kbps.max(100);
     let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).unwrap_or_else(|| (u64::from(kbps) * 3 / 2).min(u64::from(u32::MAX)) as u32);
     cfg.rate = match s.bitrate_mode {

@@ -153,6 +153,9 @@ pub struct Pipeline {
     /// An SDR export to a coder deeper than 8 bits ([`Pipeline::with_deep_sdr`]): each frame
     /// also comes as R'G'B' floats, so 10 / 12-bit sources are not cut to 8 bits on the way.
     pub deep_sdr: bool,
+    /// Further output sizes of every frame ([`Pipeline::with_rungs`], the smaller pictures of an
+    /// HLS ladder), downscaled from the full picture before it is encoded for output.
+    pub rungs: Vec<(u32, u32)>,
     /// Keep straight alpha in the RGBA8 output instead of flattening over black.
     alpha: bool,
     out_tf: Option<cfa4_color::OutputTransform>,
@@ -258,6 +261,7 @@ impl Pipeline {
             opts,
             hdr_out,
             deep_sdr: false,
+            rungs: Vec::new(),
             alpha: settings.keeps_alpha(),
             out_tf,
             effects,
@@ -269,6 +273,13 @@ impl Pipeline {
     /// (CFA4-PROCODEC-002 1b): for coders deeper than 8 bits.
     pub fn with_deep_sdr(mut self, on: bool) -> Self {
         self.deep_sdr = on && !self.hdr_out;
+        self
+    }
+
+    /// Also give each frame at these sizes ([`Pipeline::frames`]): the smaller pictures of an HLS
+    /// ladder, each downscaled from the full picture (after placement and overlays).
+    pub fn with_rungs(mut self, rungs: Vec<(u32, u32)>) -> Self {
+        self.rungs = rungs.into_iter().map(|(w, h)| (w.max(2), h.max(2))).collect();
         self
     }
 
@@ -289,6 +300,24 @@ impl Pipeline {
     /// R'G'B' floats (3 per pixel). A deep SDR export ([`Pipeline::with_deep_sdr`]) gets both:
     /// the RGBA8 (for alpha and 8-bit paths) and the same sRGB-encoded R'G'B' unrounded.
     pub fn frame(&self, f: i64, sources: &dyn SourceProvider) -> (Vec<u8>, Vec<f32>) {
+        let img = self.picture(f, sources);
+        self.output(img)
+    }
+
+    /// Output frame `f` like [`Pipeline::frame`], then at each of [`Pipeline::rungs`]' sizes, in
+    /// that order.
+    pub(crate) fn frames(&self, f: i64, sources: &dyn SourceProvider) -> Vec<(Vec<u8>, Vec<f32>)> {
+        let img = self.picture(f, sources);
+        let rungs: Vec<(Vec<u8>, Vec<f32>)> = self.rungs.iter().map(|&(w, h)| self.output(resample(&img, w as usize, h as usize))).collect();
+        let mut out = Vec::with_capacity(1 + rungs.len());
+        out.push(self.output(img));
+        out.extend(rungs);
+        out
+    }
+
+    /// The premultiplied linear picture of output frame `f`: rendered, placed in the output frame,
+    /// with the overlays.
+    fn picture(&self, f: i64, sources: &dyn SourceProvider) -> Image {
         let t = self.rate.tick_of(f);
         // The registered GPU renderer goes first; `None` (no adapter, a plan the GPU cannot
         // draw, any internal error) falls back to the CPU reference renderer below. A frame the
@@ -321,6 +350,11 @@ impl Pipeline {
         };
         let mut img = self.place(img);
         self.overlays(&mut img, t);
+        img
+    }
+
+    /// The output encoding of a picture: RGBA8 (and the deep SDR floats), or the HDR floats.
+    fn output(&self, img: Image) -> (Vec<u8>, Vec<f32>) {
         let lim = &self.effects.video_limiter;
         if let Some(tf) = self.out_tf.as_ref().filter(|_| self.hdr_out) {
             let mut out = vec![0f32; img.w * img.h * 3];

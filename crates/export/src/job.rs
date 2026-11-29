@@ -93,7 +93,12 @@ pub const INTERLEAVE: i64 = 16;
 pub const IN_FLIGHT_BUDGET: u64 = 1 << 29;
 
 /// One rendered picture: straight RGBA8, or for HDR exports the encoded R'G'B' floats.
-type Frame = (Vec<u8>, Vec<f32>);
+/// One output picture: straight sRGB RGBA8 and/or R'G'B' floats ([`Pipeline::frame`]).
+type Picture = (Vec<u8>, Vec<f32>);
+
+/// One rendered frame: the picture at the output size, then at each HLS ladder rung's size
+/// ([`Pipeline::frames`]; only the first for every other export).
+type Frame = Vec<Picture>;
 
 /// Bytes of one [`Frame`] of a `w` x `h` export (RGBA8, or three f32 per pixel for HDR).
 /// Bytes of one rendered frame: RGBA8, HDR floats (`hdr`), or both for a deep SDR export (`deep`).
@@ -121,6 +126,14 @@ pub(crate) fn overlap_batch(batch: i64, frame_bytes: u64, budget: u64) -> i64 {
     i64::try_from(fit.min(want)).unwrap_or(1).max(1)
 }
 
+/// A smaller picture of an HLS ladder: its size, encoder and packets not muxed yet.
+struct Rung {
+    w: u32,
+    h: u32,
+    venc: Box<dyn VideoEncoder>,
+    queued: Vec<EncodedPacket>,
+}
+
 /// A batch rendered while the previous one was being encoded.
 struct Ahead {
     /// First frame.
@@ -138,13 +151,15 @@ fn render_batch(pipe: &Pipeline, f: i64, end: i64, sources: &dyn SourceProvider,
     let frames: Vec<Frame> = (f..end)
         .into_par_iter()
         .map(|fi| {
-            let frame = pipe.frame(fi, sources);
+            let frame = pipe.frames(fi, sources);
             if cfa4_media::pending::take() {
                 pending.store(true, Ordering::Relaxed);
             }
             if let Some(prepare) = prepare {
                 let index = u64::try_from(fi - f0).unwrap_or(u64::MAX);
-                prepare(&EncoderFrame { width: pipe.w, height: pipe.h, rgba: &frame.0, hdr: pipe.float_out().then_some(frame.1.as_slice()), index });
+                if let Some((rgba, hdr)) = frame.first() {
+                    prepare(&EncoderFrame { width: pipe.w, height: pipe.h, rgba, hdr: pipe.float_out().then_some(hdr.as_slice()), index });
+                }
             }
             frame
         })
@@ -210,6 +225,8 @@ pub struct Exporter {
     overlapped_steps: u64,
     brand: Brand,
     venc: Box<dyn VideoEncoder>,
+    /// The smaller pictures of an HLS ladder, each with its own encoder ([`Pipeline::rungs`]).
+    rungs: Vec<Rung>,
     aenc: Option<Box<dyn AudioEncoder>>,
     audio: Option<AudioOut>,
     /// The loudness pass ran (or is not needed).
@@ -319,6 +336,21 @@ impl Exporter {
             (true, _) => ColorSignal::HLG,
             _ => ColorSignal::default(),
         };
+        // an HLS ladder renders its tallest rung and downscales the others from it
+        let ladder = match settings.format {
+            Format::Hls => {
+                let r = settings.resolve(q.settings.width, q.settings.height, q.settings.frame_rate, q.settings.sample_rate);
+                crate::hls_out::hls_rungs(&settings.hls_ladder, r.width, r.height)
+            }
+            _ => Vec::new(),
+        };
+        if let Some(top) = ladder.first() {
+            settings.frame_size = Some((top.width, top.height));
+            settings.bitrate_kbps = top.bitrate_kbps;
+            settings.max_bitrate_kbps = None;
+            settings.adaptive_bitrate = None;
+            settings.fixed_gop = true;
+        }
         // bake the derived bitrate / keyframe values in for the encoder factories
         let r = settings.resolve(q.settings.width, q.settings.height, q.settings.frame_rate, q.settings.sample_rate);
         settings.bitrate_kbps = r.target_kbps;
@@ -328,7 +360,11 @@ impl Exporter {
         let two_pass = settings.video_format() == Format::H264 && settings.bitrate_mode == BitrateMode::Vbr2Pass;
         settings.h264_pass = if two_pass { H264Pass::First } else { H264Pass::Single };
         let range = export_range(&project, seq, &settings)?;
-        let pipe = Arc::new(Pipeline::new(project.clone(), seq, &settings, hdr_out)?.with_deep_sdr(deep_sdr_output(settings.video_format())));
+        let pipe = Arc::new(
+            Pipeline::new(project.clone(), seq, &settings, hdr_out)?
+                .with_deep_sdr(deep_sdr_output(settings.video_format()))
+                .with_rungs(ladder.iter().skip(1).map(|r| (r.width, r.height)).collect()),
+        );
         let (f0, f1) = frame_span(pipe.rate, range);
         let nframes = (f1 - f0) as u64;
         if !settings.part_of_batch {
@@ -336,6 +372,15 @@ impl Exporter {
             progress.set_status(format!("Exporting {} frames ({})", nframes, settings.format.label()));
         }
         let venc = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        let rungs = ladder
+            .iter()
+            .skip(1)
+            .zip(&pipe.rungs)
+            .map(|(r, &(w, h))| {
+                let rs = ExportSettings { bitrate_kbps: r.bitrate_kbps, max_bitrate_kbps: None, ..settings.clone() };
+                Ok(Rung { w, h, venc: make_venc(&rs, w, h, pipe.rate)?, queued: Vec::new() })
+            })
+            .collect::<Result<Vec<Rung>>>()?;
         let brand = if settings.format.is_mp4_with(settings.multiplexer) { Brand::Mp4 } else { Brand::Mov };
         let audio = if settings.has_audio() { Some(AudioOut::new(project.clone(), seq, &settings, range)?) } else { None };
         let aenc: Option<Box<dyn AudioEncoder>> = match (&audio, settings.audio_codec()) {
@@ -366,6 +411,7 @@ impl Exporter {
             overlapped_steps: 0,
             brand,
             venc,
+            rungs,
             aenc,
             audio,
             measured,
@@ -435,7 +481,9 @@ impl Exporter {
     /// Frames in the next batch, bounded before Rayon can steal nested frame tasks.
     fn batch_len(&self) -> i64 {
         let batch = self.pipe.render_batch_limit(self.batch);
-        if self.overlapping() { overlap_batch(batch, frame_bytes(self.pipe.w, self.pipe.h, self.pipe.hdr_out, self.pipe.deep_sdr), self.budget) } else { batch }
+        let (hdr, deep) = (self.pipe.hdr_out, self.pipe.deep_sdr);
+        let bytes = self.pipe.rungs.iter().fold(frame_bytes(self.pipe.w, self.pipe.h, hdr, deep), |b, &(w, h)| b.saturating_add(frame_bytes(w, h, hdr, deep)));
+        if self.overlapping() { overlap_batch(batch, bytes, self.budget) } else { batch }
     }
 
     fn sample_at_frame(&self, f: i64, sr: u32) -> i64 {
@@ -525,7 +573,12 @@ impl Exporter {
             return m.write_video(packets);
         }
         if let Some(m) = self.hls.as_mut() {
-            return m.write_video(0, packets);
+            // the full picture first: its key frames decide the cuts the rungs are checked against
+            m.write_video(0, packets)?;
+            for (i, r) in self.rungs.iter_mut().enumerate() {
+                m.write_video(i + 1, std::mem::take(&mut r.queued))?;
+            }
+            return Ok(());
         }
         if let Some(m) = self.mpeg.as_mut() {
             return m.write_video(packets);
@@ -590,13 +643,21 @@ impl Exporter {
             self.hls = Some(HlsMux::new(HlsSetup {
                 settings: &self.settings,
                 rate: self.pipe.rate,
-                videos: vec![HlsVideo {
+                videos: std::iter::once(HlsVideo {
                     width: self.pipe.w,
                     height: self.pipe.h,
                     entry: self.venc.sample_entry(),
                     timescale: self.venc.timescale(),
                     delay: self.venc.media_start().unwrap_or(0),
-                }],
+                })
+                .chain(self.rungs.iter().map(|r| HlsVideo {
+                    width: r.w,
+                    height: r.h,
+                    entry: r.venc.sample_entry(),
+                    timescale: r.venc.timescale(),
+                    delay: r.venc.media_start().unwrap_or(0),
+                }))
+                .collect(),
                 chapters: self.chapters.clone(),
                 audio: match (&self.audio, &self.aenc) {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
@@ -748,6 +809,10 @@ impl Exporter {
         }
         let mut tail = std::mem::take(&mut self.queued);
         tail.extend(self.venc.flush()?);
+        for r in &mut self.rungs {
+            let rest = r.venc.flush()?;
+            r.queued.extend(rest);
+        }
         self.write_video(tail)?;
         self.write_audio(mixed)?;
         if let (Some(m), Some(a)) = (self.hls.as_mut(), self.aenc.as_mut()) {
@@ -873,7 +938,7 @@ impl Exporter {
     fn encode_batch(&mut self, f: i64, frames: Vec<Frame>, sources: &dyn SourceProvider) -> Result<Encoded> {
         if self.first_pass {
             for (k, frame) in frames.into_iter().enumerate() {
-                timed(Stage::Encode, || self.encode(std::slice::from_ref(&frame), f + k as i64))?;
+                timed(Stage::Encode, || self.encode(&frame, f + k as i64))?;
             }
             return Ok(Encoded::Done);
         }
@@ -898,7 +963,7 @@ impl Exporter {
         let mut mixed = mixed.into_iter();
         for (k, frame) in frames.into_iter().enumerate() {
             let fi = f + k as i64;
-            let packets = timed(Stage::Encode, || self.encode(std::slice::from_ref(&frame), fi))?;
+            let packets = timed(Stage::Encode, || self.encode(&frame, fi))?;
             self.queued.extend(packets);
             if cuts.contains(&(fi + 1)) {
                 timed(Stage::Mux, || -> Result<()> {
@@ -915,19 +980,27 @@ impl Exporter {
         Ok(Encoded::Done)
     }
 
-    fn encode(&mut self, frames: &[(Vec<u8>, Vec<f32>)], f: i64) -> Result<Vec<EncodedPacket>> {
-        let mut packets = Vec::new();
-        for (k, (rgba, hdr)) in frames.iter().enumerate() {
-            let fr = EncoderFrame {
-                width: self.pipe.w,
-                height: self.pipe.h,
-                rgba,
-                hdr: self.pipe.float_out().then_some(hdr.as_slice()),
-                index: (f - self.f0) as u64 + k as u64,
-            };
-            packets.extend(self.venc.encode(&fr)?);
-        }
-        Ok(packets)
+    /// Encode frame `f`: its full picture (whose packets are returned) and, at the same time, its
+    /// ladder rungs' pictures with their own encoders (queued in each [`Rung`]).
+    fn encode(&mut self, frame: &[Picture], f: i64) -> Result<Vec<EncodedPacket>> {
+        let index = u64::try_from(f - self.f0).unwrap_or(0);
+        let float = self.pipe.float_out();
+        let (w, h) = (self.pipe.w, self.pipe.h);
+        let Some(((rgba, hdr), rest)) = frame.split_first() else { return Ok(Vec::new()) };
+        let venc = &mut self.venc;
+        let rungs = &mut self.rungs;
+        let (main, others) = rayon::join(
+            || venc.encode(&EncoderFrame { width: w, height: h, rgba, hdr: float.then_some(hdr.as_slice()), index }),
+            || {
+                rungs.par_iter_mut().zip(rest).try_for_each(|(r, (rgba, hdr))| -> Result<()> {
+                    let packets = r.venc.encode(&EncoderFrame { width: r.w, height: r.h, rgba, hdr: float.then_some(hdr.as_slice()), index })?;
+                    r.queued.extend(packets);
+                    Ok(())
+                })
+            },
+        );
+        others?;
+        main
     }
 }
 

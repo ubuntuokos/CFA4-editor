@@ -2276,3 +2276,69 @@ fn hls_segments_follow_the_asked_length() {
     let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
     assert_eq!(mpd_timelines(&mpd)[0].len(), 4, "{mpd}");
 }
+
+#[test]
+fn hls_ladder_encodes_every_rendition_with_the_same_cuts() {
+    use crate::HlsRung;
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 128, 72, Some(-6.0), 7);
+    let dir = Scratch::new("hls-ladder");
+    let path = dir.path("Demo.m3u8");
+    let ladder = vec![HlsRung { height: 36, bitrate_kbps: 150 }, HlsRung { height: 144, bitrate_kbps: 900 }, HlsRung { height: 72, bitrate_kbps: 400 }];
+    let s =
+        ExportSettings { format: Format::Hls, path: path.clone(), hls_segment_seconds: Some(2), hls_ladder: ladder, dash_manifest: true, ..Default::default() };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    // 144p is taller than the sequence: left out
+    assert!(!Path::new(&hls_files(&path, 144).media).exists());
+    let mut cuts = Vec::new();
+    for h in [72, 36] {
+        let f = hls_files(&path, h);
+        let durations = extinf(&std::fs::read_to_string(&f.media).unwrap());
+        assert_eq!(durations.len(), 4, "{h}p: {durations:?}");
+        cuts.push(durations);
+        assert!(r.extra_files.contains(&f.init) && r.extra_files.contains(&f.segment(3)));
+    }
+    assert_eq!(cuts[0], cuts[1], "the renditions are cut at the same times");
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let variants: Vec<&str> = m3u8.lines().filter(|l| !l.starts_with('#')).collect();
+    assert_eq!(variants, ["Demo_72p.m3u8", "Demo_36p.m3u8"], "{m3u8}");
+    assert!(m3u8.contains("RESOLUTION=128x72") && m3u8.contains("RESOLUTION=64x36"), "{m3u8}");
+    assert_eq!(m3u8.matches("AUDIO=\"audio\"").count(), 2, "both share the sound: {m3u8}");
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("id=\"video_72p\"") && mpd.contains("id=\"video_36p\""), "{mpd}");
+    // every rendition decodes at its size, with key frames at the segment starts
+    for (h, w) in [(72, 128), (36, 64)] {
+        let f = hls_files(&path, h);
+        if let Some(j) = ffprobe_json(&["-show_streams", "-select_streams", "v"], &f.media) {
+            let st = &j["streams"][0];
+            assert_eq!((st["width"].as_u64(), st["height"].as_u64()), (Some(w), Some(u64::from(h))), "{j}");
+            assert_eq!(st["codec_name"], "h264", "{j}");
+        }
+    }
+}
+
+#[test]
+fn hls_ladder_settings_are_checked() {
+    use crate::HlsRung;
+    let s = |ladder: Vec<HlsRung>, mode| ExportSettings {
+        format: Format::Hls,
+        path: "x.m3u8".into(),
+        hls_ladder: ladder,
+        bitrate_mode: mode,
+        ..Default::default()
+    };
+    let r = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+    assert!(s(vec![r(720, 3000), r(360, 800)], BitrateMode::Vbr1Pass).validate().is_ok());
+    assert!(s(vec![r(720, 3000), r(720, 800)], BitrateMode::Vbr1Pass).validate().is_err(), "the same height twice");
+    assert!(s(vec![r(8, 3000)], BitrateMode::Vbr1Pass).validate().is_err(), "too short");
+    assert!(s(vec![r(5000, 3000)], BitrateMode::Vbr1Pass).validate().is_err(), "too tall");
+    assert!(s(vec![r(720, 0)], BitrateMode::Vbr1Pass).validate().is_err(), "no bitrate");
+    let two = s(vec![r(720, 3000)], BitrateMode::Vbr2Pass).validate().unwrap_err().to_string();
+    assert!(two.contains("Two-pass VBR is not available with an HLS ladder"), "{two}");
+    // without a ladder, two-pass HLS works as before
+    assert!(s(Vec::new(), BitrateMode::Vbr2Pass).validate().is_ok());
+    // the ladder round-trips through JSON, and a misspelt field is refused
+    let json = serde_json::json!({"format": "hls", "hlsLadder": [{"height": 720, "bitrateKbps": 3000}]});
+    let back: ExportSettings = serde_json::from_value(json).unwrap();
+    assert_eq!(back.hls_ladder, [r(720, 3000)]);
+    assert!(serde_json::from_value::<ExportSettings>(serde_json::json!({"hlsLadder": [{"heigth": 720}]})).is_err());
+}

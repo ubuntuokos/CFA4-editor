@@ -76,6 +76,40 @@ pub fn hls_files(path: &str, height: u32) -> HlsFiles {
     }
 }
 
+/// One picture rendition an HLS export encodes ([`hls_rungs`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct HlsRendition {
+    pub width: u32,
+    pub height: u32,
+    /// Target video bitrate in kbit/s.
+    pub bitrate_kbps: u32,
+}
+
+/// The picture renditions of an HLS ladder for an output of `out_w`×`out_h`, the tallest first.
+/// Rungs taller than the output are left out (no upscaling); when that leaves none, the tallest
+/// rung is encoded at the output size. Sizes are even, the width keeps the output's aspect ratio.
+/// An empty ladder gives no renditions (the export then writes one at the output size).
+pub fn hls_rungs(ladder: &[crate::HlsRung], out_w: u32, out_h: u32) -> Vec<HlsRendition> {
+    let (out_w, out_h) = (out_w.max(2), out_h.max(2));
+    let mut rungs: Vec<HlsRendition> = Vec::new();
+    let mut fitting: Vec<&crate::HlsRung> = ladder.iter().filter(|r| r.height > 0 && r.height <= out_h).collect();
+    fitting.sort_by_key(|r| std::cmp::Reverse(r.height));
+    for r in fitting {
+        let height = (r.height & !1).max(2);
+        let width = ((u64::from(out_w) * u64::from(height) + u64::from(out_h) / 2) / u64::from(out_h)) as u32 & !1;
+        if rungs.iter().any(|o| o.height == height) {
+            continue;
+        }
+        rungs.push(HlsRendition { width: width.max(2), height, bitrate_kbps: r.bitrate_kbps });
+    }
+    if rungs.is_empty()
+        && let Some(top) = ladder.iter().max_by_key(|r| r.height)
+    {
+        rungs.push(HlsRendition { width: out_w & !1, height: out_h & !1, bitrate_kbps: top.bitrate_kbps });
+    }
+    rungs
+}
+
 /// The file name of `path` (playlists refer to files next to them).
 fn file_name(path: &str) -> String {
     std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()
@@ -631,6 +665,28 @@ mod tests {
         skip[47].duration = 2;
         skip.remove(48);
         assert!(mux.write_video(1, skip).is_err());
+    }
+
+    #[test]
+    fn rungs_of_a_ladder() {
+        use crate::HlsRung;
+        let r = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+        let ladder = [r(480, 1500), r(1080, 6000), r(360, 800), r(720, 3000)];
+        let size = |v: &[HlsRendition]| v.iter().map(|r| (r.width, r.height, r.bitrate_kbps)).collect::<Vec<_>>();
+        // the tallest first; 854.6 lines wide at 480 rounds to an even 852
+        assert_eq!(size(&hls_rungs(&ladder, 1920, 1080)), [(1920, 1080, 6000), (1280, 720, 3000), (852, 480, 1500), (640, 360, 800)]);
+        // no upscaling: a 720p sequence drops 1080p
+        assert_eq!(size(&hls_rungs(&ladder, 1280, 720)), [(1280, 720, 3000), (852, 480, 1500), (640, 360, 800)]);
+        // other aspect ratios keep theirs (4:3, and 2.39:1 with an odd width rounded to even)
+        assert_eq!(size(&hls_rungs(&[r(480, 1500)], 1440, 1080)), [(640, 480, 1500)]);
+        assert_eq!(size(&hls_rungs(&[r(720, 3000)], 1920, 804)), [(1718, 720, 3000)]);
+        // a sequence smaller than every rung: the tallest rung at the output size
+        assert_eq!(size(&hls_rungs(&ladder, 320, 180)), [(320, 180, 6000)]);
+        // nothing asked, nothing given; odd input does not panic
+        assert!(hls_rungs(&[], 1920, 1080).is_empty());
+        assert_eq!(size(&hls_rungs(&[r(0, 100), r(361, 900), r(360, 800)], 0, 0)), [(2, 2, 900)]);
+        assert_eq!(size(&hls_rungs(&[r(361, 900), r(360, 800)], 1920, 1080)), [(640, 360, 900)], "361 rounds to 360, which is then taken");
+        assert!(!hls_rungs(&[r(u32::MAX, 1)], u32::MAX, u32::MAX).is_empty());
     }
 
     #[test]
