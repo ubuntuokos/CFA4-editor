@@ -71,7 +71,7 @@ use rayon::prelude::*;
 
 use crate::audio_out::AudioOut;
 use crate::dcp_out::{DcpMux, DcpSetup};
-use crate::hls_out::{HlsMux, HlsSetup};
+use crate::hls_out::{HlsMux, HlsSetup, HlsVideo};
 use crate::imf_out::{ImfMux, ImfSetup};
 use crate::mpeg_out::{MpegAudio, MpegMux};
 use crate::mxf_out::{MxfMux, MxfSetup};
@@ -525,7 +525,7 @@ impl Exporter {
             return m.write_video(packets);
         }
         if let Some(m) = self.hls.as_mut() {
-            return m.write_video(packets);
+            return m.write_video(0, packets);
         }
         if let Some(m) = self.mpeg.as_mut() {
             return m.write_video(packets);
@@ -589,12 +589,14 @@ impl Exporter {
         if self.settings.format == Format::Hls {
             self.hls = Some(HlsMux::new(HlsSetup {
                 settings: &self.settings,
-                width: self.pipe.w,
-                height: self.pipe.h,
                 rate: self.pipe.rate,
-                video: self.venc.sample_entry(),
-                video_timescale: self.venc.timescale(),
-                video_delay: self.venc.media_start().unwrap_or(0),
+                videos: vec![HlsVideo {
+                    width: self.pipe.w,
+                    height: self.pipe.h,
+                    entry: self.venc.sample_entry(),
+                    timescale: self.venc.timescale(),
+                    delay: self.venc.media_start().unwrap_or(0),
+                }],
                 chapters: self.chapters.clone(),
                 audio: match (&self.audio, &self.aenc) {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
