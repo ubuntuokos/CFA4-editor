@@ -88,6 +88,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("mobiclip", 0),
     ("nstream", 0),
     ("shorten", 0),
+    ("dsd", 0),
     ("adx", 0),
     ("hca", 0),
     ("tak", 0),

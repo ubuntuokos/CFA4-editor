@@ -2411,7 +2411,7 @@ def test_export_sends_the_audio_bitrate(app):
 # here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
 # source is there, the test checks this list still matches it.
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
-    "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
+    "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec", "export.audio.dsdRate",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
     "export.captions.format", "export.captions.mode", "export.destination.mediaFile", "export.effects.imageOverlay",
     "export.effects.imageOverlay.browse", "export.effects.imageOverlay.opacity", "export.effects.imageOverlay.path",
@@ -9096,7 +9096,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
             combo.setCurrentIndex(i)
 
         def shown(w) -> bool:
-            form = rows.audio_form if w in (rows.sample_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
+            form = rows.audio_form if w in (rows.sample_rate, rows.dsd_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
             return bool(form.isRowVisible(rows.fps_row if w is rows.fps else w))
 
         pick(dlg.format, "h264")
@@ -9172,6 +9172,13 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert shown(rows.flac_level) and not shown(rows.profile) and not shown(rows.fps)
         rows.flac_level.setValue(8)
         assert resolved()["audio"]["flac_level"] == 8
+        # DSD (DSF): the DSD rate replaces the sample rate, no sample size
+        pick(dlg.format, "dsf")
+        assert shown(rows.dsd_rate) and not shown(rows.sample_rate) and not shown(rows.bits) and not shown(rows.flac_level)
+        assert rows.audio_form.labelForField(rows.dsd_rate).text() == "Sample Rate"
+        pick(rows.dsd_rate, 128)
+        a = resolved()["audio"]
+        assert a["dsd"] == 128, a
         # another preset: the rows show its values again
         dlg.preset.setCurrentIndex((dlg.preset.currentIndex() + 1) % dlg.preset.count())
         assert not dlg.touched
