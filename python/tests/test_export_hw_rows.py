@@ -99,14 +99,14 @@ def test_the_b_pyramid_row_needs_seven_b_frames_and_hierarchical_references(app:
     rows.sync(True)
     assert rows.form.isRowVisible(rows.pyramid)
     assert rows.params(set()) == {}
-    rows.pyramid.setChecked(True)
+    rows.pyramid.setCurrentIndex(1)
     assert rows.params({"hwBPyramid"}) == {"hwBFrames": 7, "hwBFrameRefs": True, "hwTemporalFilter": True}
     rows.set_caps({"bFrameRefs": True, "maxBFrames": 7, "temporalFilter": False})
     rows.sync(True)
     assert rows.params({"hwBPyramid"})["hwTemporalFilter"] is False
-    rows.pyramid.setChecked(False)
+    rows.pyramid.setCurrentIndex(0)
     assert rows.params({"hwBPyramid"}) == {"hwBFrames": 0, "hwBFrameRefs": False, "hwTemporalFilter": False}
     rows.show({"bFrames": 7, "bFrameRefs": True}, set())
-    assert rows.pyramid.isChecked()
+    assert rows.pyramid.currentData() == "pyramid"
     rows.show({"bFrames": 0, "bFrameRefs": False}, set())
-    assert not rows.pyramid.isChecked()
+    assert rows.pyramid.currentData() == "default"

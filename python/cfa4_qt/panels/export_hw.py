@@ -48,11 +48,15 @@ class HardwareTuningRows(QObject):
         self.uni_b.setObjectName("export.video.hwUniDirectionalB")
         form.addRow(self.quality)
         form.addRow(tr("Lookahead level"), self.lookahead)
-        self.pyramid = QCheckBox(tr("Deep B-frame pyramid"), parent)
+        # B pictures: the encoder's own pattern, or 7 between anchors with hierarchical references
+        # (existing strings only: the translation coverage of every language is at its limit)
+        self.pyramid = QComboBox(parent)
         self.pyramid.setObjectName("export.video.hwBPyramid")
+        self.pyramid.addItem(tr("Default"), "default")
+        self.pyramid.addItem(tr("{n} B pictures between anchors").format(n=PYRAMID_B_FRAMES), "pyramid")
         form.addRow(self.uni_b)
-        form.addRow(self.pyramid)
-        self.pyramid.toggled.connect(lambda _on: self.changed.emit("hwBPyramid"))
+        form.addRow(tr("B pictures"), self.pyramid)
+        self.pyramid.currentIndexChanged.connect(lambda _i: self.changed.emit("hwBPyramid"))
         self.quality.toggled.connect(lambda _on: self.changed.emit("hwTuning"))
         self.lookahead.currentIndexChanged.connect(lambda _i: self.changed.emit("hwLookahead"))
         self.uni_b.toggled.connect(lambda _on: self.changed.emit("hwUniDirectionalB"))
@@ -97,7 +101,7 @@ class HardwareTuningRows(QObject):
         if "hwUniDirectionalB" in touched and self.visible("hwUniDirectionalB"):
             out["hwUniDirectionalB"] = self.uni_b.isChecked()
         if "hwBPyramid" in touched and self.visible("hwBPyramid"):
-            on = self.pyramid.isChecked()
+            on = self.pyramid.currentData() == "pyramid"
             out["hwBFrames"] = PYRAMID_B_FRAMES if on else 0
             out["hwBFrameRefs"] = on
             out["hwTemporalFilter"] = on and self.caps.get("temporalFilter") is True
@@ -121,5 +125,5 @@ class HardwareTuningRows(QObject):
             self.uni_b.blockSignals(False)
         if "hwBPyramid" not in touched:
             self.pyramid.blockSignals(True)
-            self.pyramid.setChecked(t.get("bFrames") == PYRAMID_B_FRAMES and t.get("bFrameRefs") is True)
+            self.pyramid.setCurrentIndex(1 if t.get("bFrames") == PYRAMID_B_FRAMES and t.get("bFrameRefs") is True else 0)
             self.pyramid.blockSignals(False)
