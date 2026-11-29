@@ -51,4 +51,16 @@ mod tests {
         assert!(camera(b"II*\0\xff\xff\xff\x7f").is_err());
         assert!(camera(b"").is_err());
     }
+
+    /// Truncation, bit flips and corrupt counts and offsets at every byte: never a panic.
+    #[test]
+    fn mutated_exif_never_panics() {
+        let good = write_tiff(
+            &[(tags::MAKE, Value::Ascii("Panasonic".into())), (tags::MODEL, Value::Ascii("DC-GH6".into())), (tags::ORIENTATION, Value::Short(vec![6]))],
+            false,
+        );
+        crate::mutation::each_mutation(&good, |b| {
+            assert!(std::panic::catch_unwind(|| camera(b)).is_ok(), "{} bytes", b.len());
+        });
+    }
 }

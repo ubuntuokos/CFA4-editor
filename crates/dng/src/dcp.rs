@@ -43,6 +43,10 @@ impl Reader<'_> {
 
     fn matrix(&self, tag: u16) -> Result<Option<M3>> {
         let Some(e) = self.entry(tag) else { return Ok(None) };
+        // checked before the values are read, so a huge count never allocates
+        if e.count != 9 {
+            return Err(Error::Malformed("profile matrix is not 3 × 3"));
+        }
         let v = self.tiff.floats(e)?;
         let Ok(v) = <[f64; 9]>::try_from(v.as_slice()) else { return Err(Error::Malformed("profile matrix is not 3 × 3")) };
         Ok(Some([[v[0], v[1], v[2]], [v[3], v[4], v[5]], [v[6], v[7], v[8]]]))
@@ -134,5 +138,22 @@ mod tests {
         let mut b = profile(&[(tags::COLOR_MATRIX_1, Value::srationals(&CM))], false);
         b.truncate(b.len() - 20);
         assert!(parse(&b).is_err());
+    }
+
+    /// Truncation, bit flips and corrupt counts and offsets at every byte of a valid profile:
+    /// errors or profiles, never a panic.
+    #[test]
+    fn mutated_profiles_never_panic() {
+        let good = profile(
+            &[
+                (tags::UNIQUE_CAMERA_MODEL, Value::Ascii("Panasonic DC-TEST".into())),
+                (tags::COLOR_MATRIX_1, Value::srationals(&CM)),
+                (tags::PROFILE_NAME, Value::Ascii("Adobe Standard".into())),
+            ],
+            false,
+        );
+        crate::mutation::each_mutation(&good, |b| {
+            assert!(std::panic::catch_unwind(|| parse(b)).is_ok(), "{} bytes", b.len());
+        });
     }
 }

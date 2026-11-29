@@ -26,6 +26,8 @@ const MAX_PROFILE_BYTES: u64 = 16 << 20;
 /// Files looked at per directory tree, and how deep.
 const MAX_PROFILE_FILES: usize = 4096;
 const MAX_PROFILE_DEPTH: usize = 4;
+/// Most directory entries looked at per profile directory (files of any kind and subdirectories).
+const MAX_PROFILE_ENTRIES: usize = 4 * MAX_PROFILE_FILES;
 
 /// The CFA pattern of an FFmpeg Bayer pixel format name (`bayer_rggb16le`…).
 pub(crate) fn pattern_for(pix_fmt: &str) -> Option<Pattern> {
@@ -85,12 +87,16 @@ pub(crate) fn profile_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-fn dcp_files(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) {
-    if depth > MAX_PROFILE_DEPTH || out.len() >= MAX_PROFILE_FILES {
+/// Collects `.dcp` files under `dir`. `budget` bounds the directory entries looked at across the
+/// whole walk (every entry counts, not only profiles), so a huge tree costs at most that much.
+fn dcp_files(dir: &Path, depth: usize, budget: &mut usize, out: &mut Vec<PathBuf>) {
+    if depth > MAX_PROFILE_DEPTH || out.len() >= MAX_PROFILE_FILES || *budget == 0 {
         return;
     }
     let Ok(rd) = std::fs::read_dir(dir) else { return };
-    let mut entries: Vec<PathBuf> = rd.filter_map(|e| e.ok().map(|e| e.path())).collect();
+    let take = *budget;
+    let mut entries: Vec<PathBuf> = rd.take(take).filter_map(|e| e.ok().map(|e| e.path())).collect();
+    *budget = budget.saturating_sub(entries.len());
     entries.sort();
     for p in entries {
         if out.len() >= MAX_PROFILE_FILES {
@@ -99,7 +105,7 @@ fn dcp_files(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) {
         // symlinks are not followed (no loops, no escaping the directory)
         let Ok(meta) = std::fs::symlink_metadata(&p) else { continue };
         if meta.is_dir() {
-            dcp_files(&p, depth + 1, out);
+            dcp_files(&p, depth + 1, budget, out);
         } else if meta.is_file() && meta.len() <= MAX_PROFILE_BYTES && p.extension().is_some_and(|e| e.eq_ignore_ascii_case("dcp")) {
             out.push(p);
         }
@@ -112,7 +118,8 @@ pub(crate) fn find_profile(model: &str, dirs: &[PathBuf]) -> Option<(PathBuf, Pr
     let mut found: Option<(PathBuf, Profile)> = None;
     for dir in dirs {
         let mut files = Vec::new();
-        dcp_files(dir, 0, &mut files);
+        let mut budget = MAX_PROFILE_ENTRIES;
+        dcp_files(dir, 0, &mut budget, &mut files);
         for f in files {
             let Ok(bytes) = std::fs::read(&f) else { continue };
             let p = match cfa4_dng::dcp::parse(&bytes) {
@@ -179,6 +186,9 @@ mod decode {
 
     use super::*;
     use crate::Error;
+
+    /// Largest RW2 picture decoded, in pixels (2^28: 16384 × 16384), checked before FFmpeg decodes it.
+    const MAX_PIXELS: u64 = 1 << 28;
     use crate::backend;
 
     /// The container name FFmpeg gives RW2 files.
@@ -230,6 +240,10 @@ mod decode {
             return Err(Error::Media(format!("{name}: not an RW2 file")));
         }
         let s = probed.streams.iter().find(|s| s.media_type == MediaType::VIDEO).ok_or_else(|| Error::Media(format!("{name}: RW2 without a picture")))?;
+        let pixels = u64::try_from(s.width).ok().zip(u64::try_from(s.height).ok()).and_then(|(w, h)| (w > 0 && h > 0).then(|| w.checked_mul(h)).flatten());
+        if !pixels.is_some_and(|p| p <= MAX_PIXELS) {
+            return Err(Error::Media(format!("{name}: RW2 picture of {}×{} pixels", s.width, s.height)));
+        }
         let native = backend::pixel_format_name(s);
         let (Some(pattern), Some(pix_fmt)) = (pattern_for(&native).filter(|_| native.ends_with("16le")), s.format.into_pixel()) else {
             return Err(Error::Media(format!(
@@ -385,6 +399,12 @@ mod tests {
         assert_eq!(p.name.as_deref(), Some("Adobe Standard"));
         assert!(path.ends_with("b standard.DCP"));
         assert_eq!(find_profile("Panasonic DC-S5M2", &dirs).unwrap().1.camera_model.as_deref(), Some("Panasonic DC-S5M2"));
+        // the walk looks at a bounded number of entries, whatever they are
+        let mut budget = 2;
+        let mut files = Vec::new();
+        dcp_files(&dir, 0, &mut budget, &mut files);
+        assert_eq!(budget, 0);
+        assert!(files.len() <= 2, "{files:?}");
         assert!(find_profile("Panasonic DC-G9M2", &dirs).is_none());
         // only the vivid one: it is used
         std::fs::remove_file(dir.join("Panasonic DC-GH6/b standard.DCP")).unwrap();

@@ -19,6 +19,8 @@ pub mod dcp;
 pub mod demosaic;
 pub mod exif;
 pub mod ljpeg;
+#[cfg(test)]
+mod mutation;
 pub mod process;
 pub mod raw;
 pub mod tiff;
@@ -392,7 +394,11 @@ pub fn develop_mosaic(m: &Mosaic<'_>, neutral: V3, profile: Option<&Calibration>
     if m.data.len() != pixels {
         return Err(Error::Malformed("mosaic size does not match its samples"));
     }
-    if !(1..=16).contains(&m.bits) || m.pattern.rows == 0 || m.pattern.cols == 0 || m.pattern.colors.len() < m.pattern.rows * m.pattern.cols {
+    if !(1..=16).contains(&m.bits)
+        || !(1..=8).contains(&m.pattern.rows)
+        || !(1..=8).contains(&m.pattern.cols)
+        || m.pattern.colors.len() < m.pattern.rows * m.pattern.cols
+    {
         return Err(Error::Malformed("mosaic layout"));
     }
     if !(m.black.is_finite() && m.white.is_finite() && m.white > m.black) {
