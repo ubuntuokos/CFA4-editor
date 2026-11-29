@@ -5209,3 +5209,28 @@ export.summary	Low	matala
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Järjestelmä ei liittänyt sitä tiedostoina; GNOME-pohjaisilla työpöydillä tiedostonhallinnan avaaminen liittää sen.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Tämä käyttäjä ei voi avata laitetta: käyttöoikeuden antava udev-sääntö puuttuu. Sen tuo jakelun libgphoto2-paketti (kamerat) tai libmtp-paketti (puhelimet).
 	USB camera or phone (PTP/MTP)	USB-kamera tai -puhelin (PTP/MTP)
+	Upstream measurement	Upstream-mittaus
+	Reported	Raportoitu
+	Experimental	Kokeellinen
+	Untested	Testaamaton
+	Not supported	Ei tuettu
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Upstream mittasi juuri tämän kortin ennen avausta ja sen jälkeen (ei CFA4:n mittaus).
+	Based on user reports for this model.	Perustuu tämän mallin käyttäjäraportteihin.
+	The module accepts this card, but there is no measurement or report.	Moduuli hyväksyy tämän kortin, mutta mittausta tai raporttia ei ole.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Ei millään upstream-listalla. Ammattilaiskäyttöön tarkoitetut RTX A -sarjan kortit laskevat tensorit jo täydellä nopeudella.
+	Hardware-blocked	Laitteiston estämä
+	Partly working, not installable	Toimii osittain, ei asennettavissa
+	Upstream allows it only with its experimental switch {flag}.	Upstream sallii sen vain kokeellisella valitsimella {flag}.
+	The card must also be named by its exact PCI address.	Kortti on myös nimettävä sen tarkalla PCI-osoitteella.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Kannettavan GPU: avaus menetetään, kun kannettava sammuttaa GPU:n joutokäynnillä.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlockin tiedot: Järjestelmäasetukset (root)…
+	GPU Unlock (information)	GPU Unlock (tiedoksi)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 ei asenna tätä. Se on vain NVIDIAlle tarkoitettu GPL-2.0-only-ydinmoduuli, joka muuttaa järjestelmän käynnistystä.
+	No NVIDIA GPU found.	NVIDIA-GPU:ta ei löytynyt.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Lähde: {project} {version}, commit {commit} ({date}), lisenssi {licence}. Asennusohje: upstream-sivu.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Korttilista {date} tilanteen mukaan, kiinteistä upstream-commiteista; CFA4 ei lataa mitään.
+	Watch list (not installable)	Seurantalista (ei asennettavissa)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU RTX 5090:llä: GPU:n laiteohjelmisto pysähtyy rekistereihin, jotka on GeForce-korteissa poltettu pois käytöstä.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 näytetään RTX PRO 6000:na: CUDA yhdessä Linux-virtuaalikoneessa; ei grafiikkaa, yksi vGPU, ei Windows-vierasta. Vaatii NVIDIAn vGPU-ajurin ja -lisenssin.
+	Licence: {licence}.	Lisenssi: {licence}.

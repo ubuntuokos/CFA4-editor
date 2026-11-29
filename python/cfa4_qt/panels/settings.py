@@ -405,6 +405,7 @@ class PreferencesDialog(QDialog):
         # System Settings (root): system.* (cfa4-system-helper, ADR 0017)
         self.system = SystemPage(engine, lambda: self._hardware_changed(SYSTEM_PAGE))
         self.hardware = HardwarePages(engine, self._hardware_changed, self.system, self.select_page)
+        self.system.hardware_source = lambda: self.hardware.hardware
         # Hardware & Devices ▸ Overview (HW-003 R4): reads what the other pages load
         self.overview = OverviewPage(engine, self.hardware, self.system, lambda: self._hardware_changed(OVERVIEW_PAGE),
                                      lambda: self.devices(), lambda: self.memory(),
@@ -578,7 +579,8 @@ class PreferencesDialog(QDialog):
     def _hardware_changed(self, page: str) -> None:
         """A report for ``page`` arrived (or failed): redraw it if it is the one shown. The
         system report also decides the links on the two report pages."""
-        shown = self.page == page or self.page == OVERVIEW_PAGE or (page == SYSTEM_PAGE and self.page in (ACCELERATORS_PAGE, DECODING_PAGE))
+        shown = (self.page == page or self.page == OVERVIEW_PAGE or (page == SYSTEM_PAGE and self.page in (ACCELERATORS_PAGE, DECODING_PAGE))
+                 or (page == ACCELERATORS_PAGE and self.page == SYSTEM_PAGE))  # the GPU Unlock section (HW-007)
         if shown and self.ready:
             self._build_page()
 
@@ -599,6 +601,7 @@ class PreferencesDialog(QDialog):
         self.hardware.load(page)
         if page == SYSTEM_PAGE:
             self.system.load()
+            self.hardware.load(ACCELERATORS_PAGE)  # the GPU Unlock section reads the Accelerators report
         if page in (OVERVIEW_PAGE, STORAGE_PAGE):
             self.storage.load()
         if page == OVERVIEW_PAGE:

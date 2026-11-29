@@ -5207,3 +5207,28 @@ export.summary	Low	laag
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde bureaubladen koppelt het openen van het bestandsbeheer het aan.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Deze gebruiker kan het apparaat niet openen: de udev-regel die toegang geeft ontbreekt. Die komt met het libgphoto2-pakket (camera's) of libmtp-pakket (telefoons) van de distributie.
 	USB camera or phone (PTP/MTP)	USB-camera of -telefoon (PTP/MTP)
+	Upstream measurement	Upstream-meting
+	Reported	Gemeld
+	Experimental	Experimenteel
+	Untested	Niet getest
+	Not supported	Niet ondersteund
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Upstream heeft precies deze kaart vóór en na het ontgrendelen gemeten (geen CFA4-meting).
+	Based on user reports for this model.	Op basis van gebruikersmeldingen voor dit model.
+	The module accepts this card, but there is no measurement or report.	De module accepteert deze kaart, maar er is geen meting of melding.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Op geen enkele upstream-lijst. Professionele kaarten uit de RTX A-serie rekenen tensors al op volle snelheid.
+	Hardware-blocked	Door hardware geblokkeerd
+	Partly working, not installable	Werkt deels, niet installeerbaar
+	Upstream allows it only with its experimental switch {flag}.	Upstream staat dit alleen toe met de experimentele schakelaar {flag}.
+	The card must also be named by its exact PCI address.	De kaart moet ook met haar exacte PCI-adres worden opgegeven.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Laptop-GPU: de ontgrendeling gaat verloren als de laptop de GPU bij inactiviteit uitschakelt.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock-details: Systeeminstellingen (root)…
+	GPU Unlock (information)	GPU Unlock (informatie)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 installeert dit niet. Het is een kernelmodule alleen voor NVIDIA, onder GPL-2.0-only, die het opstarten van het systeem wijzigt.
+	No NVIDIA GPU found.	Geen NVIDIA-GPU gevonden.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Bron: {project} {version}, commit {commit} ({date}), licentie {licence}. Installatiehandleiding: upstream-pagina.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Kaartenlijst per {date}, uit vaste upstream-commits; CFA4 downloadt niets.
+	Watch list (not installable)	Volglijst (niet installeerbaar)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU op de RTX 5090: de firmware van de GPU stopt bij registers die op GeForce-kaarten zijn uitgeschakeld.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	De RTX 5090 als RTX PRO 6000 voorgedaan: CUDA in één Linux-VM; geen graphics, één vGPU, geen Windows-gast. Vereist NVIDIA's vGPU-stuurprogramma en -licentie.
+	Licence: {licence}.	Licentie: {licence}.

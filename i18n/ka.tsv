@@ -5210,3 +5210,28 @@ export.summary	Low	დაბალი
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემამ ის ფაილებად არ მიამაგრა; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე ფაილების მენეჯერის გახსნა ამაგრებს მას.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	ამ მომხმარებელს მოწყობილობის გახსნა არ შეუძლია: აკლია წვდომის მიმცემი udev წესი. მას დისტრიბუციის libgphoto2 (კამერები) ან libmtp (ტელეფონები) პაკეტი მოაქვს.
 	USB camera or phone (PTP/MTP)	USB კამერა ან ტელეფონი (PTP/MTP)
+	Upstream measurement	upstream-ის გაზომვა
+	Reported	მოხსენებული
+	Experimental	ექსპერიმენტული
+	Untested	გამოუცდელი
+	Not supported	არ არის მხარდაჭერილი
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	upstream-მა სწორედ ეს ბარათი გაზომა განბლოკვამდე და მის შემდეგ (ეს CFA4-ის გაზომვა არ არის).
+	Based on user reports for this model.	ამ მოდელზე მომხმარებელთა მოხსენებების საფუძველზე.
+	The module accepts this card, but there is no measurement or report.	მოდული ამ ბარათს იღებს, მაგრამ გაზომვა ან მოხსენება არ არსებობს.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	არ არის არცერთ upstream სიაში. პროფესიული RTX A სერიის ბარათები ტენზორულ გამოთვლებს უკვე სრული სიჩქარით ასრულებენ.
+	Hardware-blocked	აპარატურით დაბლოკილი
+	Partly working, not installable	ნაწილობრივ მუშაობს, ვერ დაინსტალირდება
+	Upstream allows it only with its experimental switch {flag}.	upstream ამას მხოლოდ თავისი ექსპერიმენტული გადამრთველით {flag} უშვებს.
+	The card must also be named by its exact PCI address.	ბარათი ასევე ზუსტი PCI მისამართით უნდა მიეთითოს.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	ლეპტოპის GPU: განბლოკვა იკარგება, როცა ლეპტოპი უქმობისას GPU-ს თიშავს.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock-ის დეტალები: სისტემის პარამეტრები (root)…
+	GPU Unlock (information)	GPU Unlock (ინფორმაცია)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 ამას არ აინსტალირებს. ეს მხოლოდ NVIDIA-სთვის განკუთვნილი GPL-2.0-only ბირთვის მოდულია, რომელიც სისტემის ჩატვირთვას ცვლის.
+	No NVIDIA GPU found.	NVIDIA GPU ვერ მოიძებნა.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	წყარო: {project} {version}, commit {commit} ({date}), ლიცენზია {licence}. ინსტალაციის სახელმძღვანელო: upstream-ის გვერდი.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	ბარათების სია {date}-ის მდგომარეობით, ფიქსირებული upstream commit-ებიდან; CFA4 არაფერს ჩამოტვირთავს.
+	Watch list (not installable)	სადამკვირვებლო სია (ვერ დაინსტალირდება)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU RTX 5090-ზე: GPU-ს ჩაშენებული პროგრამა ჩერდება რეგისტრებთან, რომლებიც GeForce ბარათებზე გათიშულია.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 წარმოდგენილი როგორც RTX PRO 6000: CUDA ერთ Linux ვირტუალურ მანქანაში; გრაფიკის გარეშე, ერთი vGPU, Windows სტუმრის გარეშე. საჭიროა NVIDIA-ს vGPU დრაივერი და ლიცენზია.
+	Licence: {licence}.	ლიცენზია: {licence}.

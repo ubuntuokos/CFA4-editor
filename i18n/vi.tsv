@@ -5207,3 +5207,28 @@ export.summary	Low	thấp
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Người dùng này không thể mở thiết bị: thiếu quy tắc udev cấp quyền truy cập. Quy tắc này đi kèm gói libgphoto2 (máy ảnh) hoặc libmtp (điện thoại) của bản phân phối.
 	USB camera or phone (PTP/MTP)	Máy ảnh hoặc điện thoại USB (PTP/MTP)
+	Upstream measurement	Đo lường của upstream
+	Reported	Đã báo cáo
+	Experimental	Thử nghiệm
+	Untested	Chưa kiểm thử
+	Not supported	Không hỗ trợ
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Upstream đã đo chính card này trước và sau khi mở khóa (không phải phép đo của CFA4).
+	Based on user reports for this model.	Dựa trên báo cáo của người dùng về mẫu này.
+	The module accepts this card, but there is no measurement or report.	Mô-đun chấp nhận card này, nhưng chưa có phép đo hay báo cáo.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Không có trong danh sách upstream nào. Card chuyên nghiệp dòng RTX A vốn đã tính tensor ở tốc độ tối đa.
+	Hardware-blocked	Bị chặn bởi phần cứng
+	Partly working, not installable	Chạy được một phần, không cài đặt được
+	Upstream allows it only with its experimental switch {flag}.	Upstream chỉ cho phép với công tắc thử nghiệm {flag}.
+	The card must also be named by its exact PCI address.	Card cũng phải được chỉ định bằng địa chỉ PCI chính xác.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU laptop: việc mở khóa bị mất khi laptop tắt GPU lúc rảnh.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	Chi tiết GPU Unlock: Cài đặt hệ thống (root)…
+	GPU Unlock (information)	GPU Unlock (thông tin)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 không cài đặt mục này. Đây là mô-đun nhân chỉ dành cho NVIDIA, giấy phép GPL-2.0-only, làm thay đổi cách hệ thống khởi động.
+	No NVIDIA GPU found.	Không tìm thấy GPU NVIDIA.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Nguồn: {project} {version}, commit {commit} ({date}), giấy phép {licence}. Hướng dẫn cài đặt: trang upstream.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Danh sách card tính đến {date}, từ các commit upstream cố định; CFA4 không tải xuống gì.
+	Watch list (not installable)	Danh sách theo dõi (không cài đặt được)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU trên RTX 5090: firmware của GPU dừng ở các thanh ghi đã bị vô hiệu hóa vĩnh viễn trên card GeForce.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 được giả làm RTX PRO 6000: CUDA trong một máy ảo Linux; không có đồ họa, một vGPU, không có máy khách Windows. Cần trình điều khiển vGPU và giấy phép của NVIDIA.
+	Licence: {licence}.	Giấy phép: {licence}.

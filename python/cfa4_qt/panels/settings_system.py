@@ -33,7 +33,9 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..hardware_report import Hardware
 from ..i18n import N_, fmt, tr
+from .settings_gpu_unlock import section as gpu_unlock_section
 
 SYSTEM_PAGE = "systemComponents"
 SYSTEM_TITLE = N_("System Settings (root)")
@@ -150,6 +152,8 @@ class SystemPage:
         self.busy = ""
         self.log: list[str] = []
         self._asked = False
+        # the Accelerators report, for the GPU Unlock section (set by the dialog)
+        self.hardware_source: Callable[[], Hardware | None] | None = None
 
     def _log(self, text: str) -> None:
         self.log.append(f"{time.strftime('%H:%M:%S')}  {text}")
@@ -278,6 +282,7 @@ class SystemPage:
             status = QLabel(text, box)
             status.setObjectName("settings.system.availability")
             col.addWidget(status)
+            self._gpu_unlock(box, col)
             col.addStretch(1)
             return box
         can_change = r.installed and r.pkexec
@@ -290,8 +295,15 @@ class SystemPage:
             col.addWidget(note)
         for c in r.components:
             col.addWidget(self._component(box, c, can_change, r.has_helper))
+        self._gpu_unlock(box, col)
         col.addStretch(1)
         return box
+
+    def _gpu_unlock(self, box: QWidget, col: QVBoxLayout) -> None:
+        """The read-only GPU Unlock section (CFA4-SETTINGS-HW-007), from the Accelerators report."""
+        sec = gpu_unlock_section(box, self.hardware_source() if self.hardware_source is not None else None)
+        if sec is not None:
+            col.addWidget(sec)
 
     def _component(self, parent: QWidget, c: Component, can_change: bool, has_helper: bool) -> QWidget:
         frame = QFrame(parent)

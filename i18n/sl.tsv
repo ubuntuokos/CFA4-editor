@@ -5210,3 +5210,28 @@ export.summary	Low	nizka
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem je ni priklopil kot datoteke; na namizjih, ki temeljijo na GNOME, jo priklopi odpiranje upravitelja datotek.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Ta uporabnik ne more odpreti naprave: manjka pravilo udev, ki daje dostop. Prinese ga paket libgphoto2 (fotoaparati) ali libmtp (telefoni) distribucije.
 	USB camera or phone (PTP/MTP)	Fotoaparat ali telefon USB (PTP/MTP)
+	Upstream measurement	Meritev izvornega projekta
+	Reported	Poročano
+	Experimental	Preizkusno
+	Untested	Nepreizkušeno
+	Not supported	Ni podprto
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Izvorni projekt je izmeril prav to kartico pred odklepom in po njem (ni meritev CFA4).
+	Based on user reports for this model.	Na podlagi poročil uporabnikov za ta model.
+	The module accepts this card, but there is no measurement or report.	Modul sprejme to kartico, vendar ni meritve ali poročila.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Ni na nobenem seznamu izvornega projekta. Profesionalne kartice serije RTX A že računajo tenzorje s polno hitrostjo.
+	Hardware-blocked	Blokirano s strojno opremo
+	Partly working, not installable	Delno deluje, ni mogoče namestiti
+	Upstream allows it only with its experimental switch {flag}.	Izvorni projekt to dovoli le s svojim preizkusnim stikalom {flag}.
+	The card must also be named by its exact PCI address.	Kartico je treba navesti tudi z natančnim naslovom PCI.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU prenosnika: odklep se izgubi, ko prenosnik v mirovanju izklopi GPU.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	Podrobnosti GPU Unlock: Sistemske nastavitve (root)…
+	GPU Unlock (information)	GPU Unlock (informacije)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 tega ne namesti. Gre za jedrni modul samo za NVIDIA pod licenco GPL-2.0-only, ki spremeni zagon sistema.
+	No NVIDIA GPU found.	Ni najdenega GPU-ja NVIDIA.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Vir: {project} {version}, commit {commit} ({date}), licenca {licence}. Navodila za namestitev: stran izvornega projekta.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Seznam kartic na dan {date}, iz fiksnih commitov izvornega projekta; CFA4 ničesar ne prenese.
+	Watch list (not installable)	Seznam spremljanja (ni mogoče namestiti)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU na RTX 5090: vdelana programska oprema GPU se ustavi pri registrih, ki so na karticah GeForce izklopljeni.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090, prikazana kot RTX PRO 6000: CUDA v enem navideznem računalniku Linux; brez grafike, en vGPU, brez gosta Windows. Potrebna sta gonilnik vGPU in licenca NVIDIA.
+	Licence: {licence}.	Licenca: {licence}.

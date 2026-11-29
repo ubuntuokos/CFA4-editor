@@ -5212,3 +5212,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Le système ne l'a pas monté en tant que fichiers ; sur les bureaux basés sur GNOME, ouvrir le gestionnaire de fichiers le monte.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Cet utilisateur ne peut pas ouvrir le périphérique : la règle udev qui donne l'accès manque. Elle est fournie par le paquet libgphoto2 (appareils photo) ou libmtp (téléphones) de la distribution.
 	USB camera or phone (PTP/MTP)	Appareil photo ou téléphone USB (PTP/MTP)
+	Upstream measurement	Mesure en amont
+	Reported	Signalée
+	Experimental	Expérimentale
+	Untested	Non testée
+	Not supported	Non prise en charge
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Le projet amont a mesuré exactement cette carte avant et après déverrouillage (pas une mesure CFA4).
+	Based on user reports for this model.	D’après les rapports d’utilisateurs pour ce modèle.
+	The module accepts this card, but there is no measurement or report.	Le module accepte cette carte, mais il n’existe ni mesure ni rapport.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Absente de toute liste amont. Les cartes professionnelles RTX série A calculent déjà les tenseurs à plein débit.
+	Hardware-blocked	Bloqué par le matériel
+	Partly working, not installable	Fonctionne en partie, non installable
+	Upstream allows it only with its experimental switch {flag}.	Le projet amont ne l’autorise qu’avec son option expérimentale {flag}.
+	The card must also be named by its exact PCI address.	La carte doit aussi être désignée par son adresse PCI exacte.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU de portable : le déverrouillage est perdu quand le portable éteint le GPU au repos.
+	GPU Unlock: {status}	GPU Unlock : {status}
+	GPU Unlock details: System Settings (root)…	Détails GPU Unlock : Paramètres système (root)…
+	GPU Unlock (information)	GPU Unlock (information)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 ne l’installe pas. C’est un module noyau réservé à NVIDIA, sous GPL-2.0-only, qui modifie le démarrage du système.
+	No NVIDIA GPU found.	Aucun GPU NVIDIA trouvé.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Source : {project} {version}, commit {commit} ({date}), licence {licence}. Guide d’installation : page du projet amont.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Liste des cartes au {date}, issue de commits amont fixes ; CFA4 ne télécharge rien.
+	Watch list (not installable)	Liste de surveillance (non installable)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU sur la RTX 5090 : le firmware du GPU s’arrête sur des registres désactivés par fusible sur les cartes GeForce.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	La RTX 5090 présentée comme une RTX PRO 6000 : CUDA dans une machine virtuelle Linux ; pas de graphisme, un seul vGPU, pas d’invité Windows. Nécessite le pilote vGPU et la licence de NVIDIA.
+	Licence: {licence}.	Licence : {licence}.

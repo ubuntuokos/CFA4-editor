@@ -5215,3 +5215,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem tidak mengaitkannya sebagai berkas; di desktop berbasis GNOME, membuka pengelola berkas akan mengaitkannya.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Pengguna ini tidak dapat membuka perangkat: aturan udev yang memberi akses tidak ada. Aturan ini disertakan paket libgphoto2 (kamera) atau libmtp (ponsel) dari distribusi.
 	USB camera or phone (PTP/MTP)	Kamera atau ponsel USB (PTP/MTP)
+	Upstream measurement	Pengukuran upstream
+	Reported	Dilaporkan
+	Experimental	Eksperimental
+	Untested	Belum diuji
+	Not supported	Tidak didukung
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Upstream mengukur kartu persis ini sebelum dan sesudah dibuka (bukan pengukuran CFA4).
+	Based on user reports for this model.	Berdasarkan laporan pengguna untuk model ini.
+	The module accepts this card, but there is no measurement or report.	Modul menerima kartu ini, tetapi tidak ada pengukuran atau laporan.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Tidak ada di daftar upstream mana pun. Kartu profesional seri RTX A sudah menghitung tensor dengan kecepatan penuh.
+	Hardware-blocked	Diblokir perangkat keras
+	Partly working, not installable	Berfungsi sebagian, tidak dapat dipasang
+	Upstream allows it only with its experimental switch {flag}.	Upstream hanya mengizinkannya dengan sakelar eksperimental {flag}.
+	The card must also be named by its exact PCI address.	Kartu juga harus disebut dengan alamat PCI-nya yang tepat.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU laptop: pembukaan hilang saat laptop mematikan GPU ketika diam.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	Detail GPU Unlock: Pengaturan Sistem (root)…
+	GPU Unlock (information)	GPU Unlock (informasi)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 tidak memasang ini. Ini modul kernel khusus NVIDIA berlisensi GPL-2.0-only yang mengubah cara sistem melakukan boot.
+	No NVIDIA GPU found.	Tidak ditemukan GPU NVIDIA.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Sumber: {project} {version}, commit {commit} ({date}), lisensi {licence}. Panduan pemasangan: halaman upstream.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Daftar kartu per {date}, dari commit upstream yang tetap; CFA4 tidak mengunduh apa pun.
+	Watch list (not installable)	Daftar pantauan (tidak dapat dipasang)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU pada RTX 5090: firmware GPU berhenti pada register yang dimatikan secara permanen pada kartu GeForce.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 ditampilkan sebagai RTX PRO 6000: CUDA di satu mesin virtual Linux; tanpa grafis, satu vGPU, tanpa tamu Windows. Memerlukan driver vGPU dan lisensi NVIDIA.
+	Licence: {licence}.	Lisensi: {licence}.

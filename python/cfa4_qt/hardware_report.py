@@ -56,6 +56,78 @@ def _ident(value: Any) -> int:
 
 
 @dataclass(frozen=True)
+class UnlockSource:
+    """A pinned GPU Unlock upstream (CFA4-SETTINGS-HW-007)."""
+
+    project: str
+    url: str
+    commit: str
+    date: str
+    version: str
+    licence: str
+
+    @staticmethod
+    def parse(raw: Any) -> UnlockSource | None:
+        s = _obj(raw)
+        if not isinstance(s.get("project"), str):
+            return None
+        return UnlockSource(s["project"], _str(s.get("url")), _str(s.get("commit")), _str(s.get("date")), _str(s.get("version")),
+                            _str(s.get("licence")))
+
+
+@dataclass(frozen=True)
+class GpuUnlock:
+    """What the pinned GPU Unlock snapshot says about one NVIDIA GPU (``gpuUnlock`` of a device)."""
+
+    status: str
+    chip: str = ""
+    opt_in: str = ""
+    exact_address: bool = False
+    laptop: bool = False
+    source: UnlockSource | None = None
+    watchlist: tuple[str, ...] = ()
+
+    @staticmethod
+    def parse(raw: Any) -> GpuUnlock | None:
+        if not isinstance(raw, dict) or not isinstance(raw.get("status"), str):
+            return None
+        card = _obj(raw.get("card"))
+        return GpuUnlock(raw["status"], _str(card.get("chip")), _str(card.get("opt_in")), card.get("exact_address") is True,
+                         card.get("laptop") is True, UnlockSource.parse(raw.get("source")),
+                         tuple(_str(w.get("project")) for w in raw.get("watchlist") or [] if isinstance(w, dict)))
+
+
+@dataclass(frozen=True)
+class WatchItem:
+    project: str
+    url: str
+    status: str
+    licence: str
+    note: str
+    date: str
+
+
+@dataclass(frozen=True)
+class UnlockSnapshot:
+    """The snapshot as a whole (``gpuUnlock`` at the top of the hardware report)."""
+
+    date: str
+    sources: tuple[UnlockSource, ...]
+    watchlist: tuple[WatchItem, ...]
+
+    @staticmethod
+    def parse(raw: Any) -> UnlockSnapshot | None:
+        if not isinstance(raw, dict) or not isinstance(raw.get("snapshot_date"), str):
+            return None
+        sources = tuple(s for s in (UnlockSource.parse(r) for r in raw.get("sources") or []) if s is not None)
+        watch = tuple(
+            WatchItem(w["project"], _str(w.get("url")), _str(w.get("status")), _str(w.get("licence")), _str(w.get("note")), _str(w.get("date")))
+            for w in raw.get("watchlist") or [] if isinstance(w, dict) and isinstance(w.get("project"), str)
+        )
+        return UnlockSnapshot(raw["snapshot_date"], sources, watch)
+
+
+@dataclass(frozen=True)
 class Device:
     kind: str
     vendor: str
@@ -64,6 +136,7 @@ class Device:
     driver: str
     node: str
     name: str = ""
+    gpu_unlock: GpuUnlock | None = None
 
     @property
     def pci_id(self) -> str:
@@ -82,6 +155,7 @@ class Hardware:
     devices: tuple[Device, ...]
     plans: tuple[Plan, ...]
     notes: tuple[str, ...] = field(default_factory=tuple)
+    gpu_unlock: UnlockSnapshot | None = None
 
     @staticmethod
     def parse(raw: Any) -> Hardware:
@@ -90,7 +164,8 @@ class Hardware:
         inv = raw["inventory"]
         devices = tuple(
             Device(_str(d.get("kind"), "gpu"), _str(d.get("vendor"), "other"), _ident(d.get("pci_vendor")),
-                   _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")))
+                   _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")),
+                   GpuUnlock.parse(d.get("gpuUnlock")))
             for d in inv.get("devices") or [] if isinstance(d, dict)
         )
         plans = []
@@ -105,7 +180,7 @@ class Hardware:
             )
             plans.append(Plan(p["workload"], chain, skipped))
         notes = tuple(n for n in inv.get("notes") or [] if isinstance(n, str))
-        return Hardware(devices, tuple(plans), notes)
+        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")))
 
 
 @dataclass(frozen=True)

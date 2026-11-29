@@ -43,6 +43,7 @@ from .. import theme
 from ..hardware_report import WORKLOAD_TITLES, Codecs, Device, Hardware, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .device_page import DeviceEntry, DevicePage
+from .settings_gpu_unlock import device_rows as gpu_unlock_rows
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_midi import MIDI_PAGE, MIDI_TITLE
@@ -289,6 +290,7 @@ class HardwarePages:
                 for title, value in ((tr("Type"), d.kind.upper()), (tr("Device"), e.title if e else ""), (tr("PCI ID"), d.pci_id),
                                      (tr("Vendor"), d.vendor), (tr("Node"), f"{d.node} ({self.dev_path(d.node)})")):
                     v.addWidget(_label(w, f"{title}: {value}"))
+                gpu_unlock_rows(w, v, d, self.open_page, SYSTEM_PAGE)
             v.addStretch(1)
             return w
 

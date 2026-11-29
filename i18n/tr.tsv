@@ -5208,3 +5208,28 @@ export.summary	Low	düşük
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem onu dosya olarak bağlamadı; GNOME tabanlı masaüstlerinde dosya yöneticisini açmak onu bağlar.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Bu kullanıcı aygıtı açamaz: erişim veren udev kuralı eksik. Dağıtımın libgphoto2 (kameralar) veya libmtp (telefonlar) paketiyle gelir.
 	USB camera or phone (PTP/MTP)	USB kamera veya telefon (PTP/MTP)
+	Upstream measurement	Upstream ölçümü
+	Reported	Bildirildi
+	Experimental	Deneysel
+	Untested	Test edilmedi
+	Not supported	Desteklenmiyor
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Upstream tam olarak bu kartı kilit açmadan önce ve sonra ölçtü (CFA4 ölçümü değildir).
+	Based on user reports for this model.	Bu model için kullanıcı raporlarına dayanır.
+	The module accepts this card, but there is no measurement or report.	Modül bu kartı kabul ediyor, ancak ölçüm veya rapor yok.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Hiçbir upstream listesinde yok. Profesyonel RTX A serisi kartlar tensör hesaplarını zaten tam hızda yapar.
+	Hardware-blocked	Donanım tarafından engellendi
+	Partly working, not installable	Kısmen çalışıyor, kurulamaz
+	Upstream allows it only with its experimental switch {flag}.	Upstream buna yalnızca {flag} deneysel anahtarıyla izin verir.
+	The card must also be named by its exact PCI address.	Kart ayrıca tam PCI adresiyle belirtilmelidir.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Dizüstü GPU'su: dizüstü boştayken GPU'yu kapattığında kilit açma kaybolur.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock ayrıntıları: Sistem Ayarları (root)…
+	GPU Unlock (information)	GPU Unlock (bilgi)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 bunu kurmaz. Yalnızca NVIDIA için, GPL-2.0-only lisanslı, sistemin açılışını değiştiren bir çekirdek modülüdür.
+	No NVIDIA GPU found.	NVIDIA GPU bulunamadı.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Kaynak: {project} {version}, commit {commit} ({date}), lisans {licence}. Kurulum kılavuzu: upstream sayfası.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	{date} itibarıyla kart listesi, sabit upstream commit'lerinden; CFA4 hiçbir şey indirmez.
+	Watch list (not installable)	İzleme listesi (kurulamaz)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	RTX 5090'da vGPU: GPU'nun yazılımı GeForce kartlarda devre dışı bırakılmış yazmaçlarda durur.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090, RTX PRO 6000 olarak gösterilir: tek bir Linux sanal makinesinde CUDA; grafik yok, tek vGPU, Windows konuk yok. NVIDIA'nın vGPU sürücüsü ve lisansı gerekir.
+	Licence: {licence}.	Lisans: {licence}.

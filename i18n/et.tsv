@@ -5209,3 +5209,28 @@ export.summary	Low	madal
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem ei ühendanud seda failidena; GNOME-põhistel töölaudadel ühendab selle failihalduri avamine.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	See kasutaja ei saa seadet avada: juurdepääsu andev udev-reegel on puudu. Selle annab distributsiooni libgphoto2 (kaamerad) või libmtp (telefonid) pakett.
 	USB camera or phone (PTP/MTP)	USB-kaamera või -telefon (PTP/MTP)
+	Upstream measurement	Ülesvoolu mõõtmine
+	Reported	Teatatud
+	Experimental	Katseline
+	Untested	Testimata
+	Not supported	Ei toetata
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Ülesvoolu projekt mõõtis just seda kaarti enne ja pärast avamist (pole CFA4 mõõtmine).
+	Based on user reports for this model.	Selle mudeli kasutajate teadete põhjal.
+	The module accepts this card, but there is no measurement or report.	Moodul aktsepteerib seda kaarti, kuid mõõtmist ega teadet pole.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Ei ole ühelgi ülesvoolu loendil. Professionaalsed RTX A-seeria kaardid arvutavad tensoreid juba täiskiirusel.
+	Hardware-blocked	Riistvara poolt blokeeritud
+	Partly working, not installable	Töötab osaliselt, ei ole paigaldatav
+	Upstream allows it only with its experimental switch {flag}.	Ülesvoolu projekt lubab seda ainult katselise lülitiga {flag}.
+	The card must also be named by its exact PCI address.	Kaart tuleb nimetada ka täpse PCI-aadressiga.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Sülearvuti GPU: avamine kaob, kui sülearvuti GPU jõudeolekus välja lülitab.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlocki üksikasjad: Süsteemi sätted (root)…
+	GPU Unlock (information)	GPU Unlock (teave)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 seda ei paigalda. See on ainult NVIDIA jaoks mõeldud GPL-2.0-only tuumamoodul, mis muudab süsteemi käivitamist.
+	No NVIDIA GPU found.	NVIDIA GPU-d ei leitud.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Allikas: {project} {version}, commit {commit} ({date}), litsents {licence}. Paigaldusjuhend: ülesvoolu leht.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Kaartide loend seisuga {date}, fikseeritud ülesvoolu commitidest; CFA4 ei laadi midagi alla.
+	Watch list (not installable)	Jälgimisloend (ei ole paigaldatav)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU RTX 5090-l: GPU püsivara peatub registritel, mis on GeForce-kaartidel välja põletatud.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 esitatud kui RTX PRO 6000: CUDA ühes Linuxi virtuaalmasinas; graafikat pole, üks vGPU, Windowsi külalist pole. Vajab NVIDIA vGPU draiverit ja litsentsi.
+	Licence: {licence}.	Litsents: {licence}.

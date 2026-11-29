@@ -5216,3 +5216,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	システムはファイルとしてマウントしていません。GNOME 系のデスクトップでは、ファイルマネージャーを開くとマウントされます。
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	このユーザーはデバイスを開けません: アクセスを許可する udev ルールがありません。ディストリビューションの libgphoto2 (カメラ) または libmtp (スマートフォン) パッケージに含まれています。
 	USB camera or phone (PTP/MTP)	USB カメラ/スマートフォン (PTP/MTP)
+	Upstream measurement	上流の計測
+	Reported	報告あり
+	Experimental	実験的
+	Untested	未テスト
+	Not supported	非対応
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	上流がまさにこのカードを解除前後で計測しました（CFA4 の計測ではありません）。
+	Based on user reports for this model.	このモデルに関するユーザー報告に基づきます。
+	The module accepts this card, but there is no measurement or report.	モジュールはこのカードを受け付けますが、計測も報告もありません。
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	どの上流リストにもありません。プロ向け RTX A シリーズはもともとテンソル演算をフルレートで行います。
+	Hardware-blocked	ハードウェアでブロック
+	Partly working, not installable	一部動作、インストール不可
+	Upstream allows it only with its experimental switch {flag}.	上流は実験的スイッチ {flag} を使う場合にのみ許可しています。
+	The card must also be named by its exact PCI address.	カードは正確な PCI アドレスでも指定する必要があります。
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	ノート PC の GPU：アイドル時に GPU の電源が切られると解除は失われます。
+	GPU Unlock: {status}	GPU Unlock：{status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock の詳細：システム設定 (root)…
+	GPU Unlock (information)	GPU Unlock（情報）
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 はこれをインストールしません。NVIDIA 専用、GPL-2.0-only のカーネルモジュールで、システムの起動方法を変更します。
+	No NVIDIA GPU found.	NVIDIA GPU が見つかりません。
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	出典：{project} {version}、コミット {commit}（{date}）、ライセンス {licence}。インストール手順：上流のページ。
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	{date} 時点のカード一覧（固定された上流コミットから）。CFA4 は何もダウンロードしません。
+	Watch list (not installable)	ウォッチリスト（インストール不可）
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	RTX 5090 の vGPU：GPU のファームウェアが、GeForce では無効化されているレジスタで停止します。
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 を RTX PRO 6000 として認識させる方式：Linux 仮想マシン 1 台で CUDA が動作。グラフィックスなし、vGPU は 1 つ、Windows ゲストは不可。NVIDIA の vGPU ドライバーとライセンスが必要です。
+	Licence: {licence}.	ライセンス：{licence}。

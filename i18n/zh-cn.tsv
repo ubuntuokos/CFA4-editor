@@ -5205,3 +5205,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	系统未将其挂载为文件；在基于 GNOME 的桌面上，打开文件管理器即可挂载。
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	此用户无法打开设备：缺少授予访问权限的 udev 规则。它随发行版的 libgphoto2（相机）或 libmtp（手机）软件包提供。
 	USB camera or phone (PTP/MTP)	USB 相机或手机 (PTP/MTP)
+	Upstream measurement	上游实测
+	Reported	有报告
+	Experimental	实验性
+	Untested	未测试
+	Not supported	不支持
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	上游在解锁前后实测了这张卡（不是 CFA4 的测量）。
+	Based on user reports for this model.	基于该型号的用户报告。
+	The module accepts this card, but there is no measurement or report.	模块接受这张卡，但没有测量或报告。
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	不在任何上游列表中。专业版 RTX A 系列显卡本来就以全速进行张量运算。
+	Hardware-blocked	被硬件阻止
+	Partly working, not installable	部分可用，不可安装
+	Upstream allows it only with its experimental switch {flag}.	上游仅在使用其实验开关 {flag} 时才允许。
+	The card must also be named by its exact PCI address.	还必须用确切的 PCI 地址指定这张卡。
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	笔记本 GPU：笔记本在空闲时关闭 GPU 后，解锁会失效。
+	GPU Unlock: {status}	GPU Unlock：{status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock 详情：系统设置 (root)…
+	GPU Unlock (information)	GPU Unlock（信息）
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 不会安装它。这是一个仅限 NVIDIA、采用 GPL-2.0-only 许可的内核模块，会改变系统的启动方式。
+	No NVIDIA GPU found.	未找到 NVIDIA GPU。
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	来源：{project} {version}，提交 {commit}（{date}），许可证 {licence}。安装指南：上游页面。
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	截至 {date} 的显卡列表，来自固定的上游提交；CFA4 不下载任何内容。
+	Watch list (not installable)	观察列表（不可安装）
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	RTX 5090 上的 vGPU：GPU 固件会在 GeForce 卡上被熔断禁用的寄存器处停止。
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	将 RTX 5090 伪装成 RTX PRO 6000：可在一台 Linux 虚拟机中运行 CUDA；无图形，仅一个 vGPU，不支持 Windows 客户机。需要 NVIDIA 的 vGPU 驱动和许可证。
+	Licence: {licence}.	许可证：{licence}。

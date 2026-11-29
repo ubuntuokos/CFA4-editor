@@ -171,6 +171,29 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 - Tests: `python/tests/test_qt_settings_hardware.py`, `cargo test -p cfa4-system-helper`,
   `cargo test -p cfa4-cli --bin cfa4-cli serve_system::`.
 
+## GPU Unlock information (`cfa4-qt`, CFA4-SETTINGS-HW-007)
+
+- [GPU Unlock](plans/CFA4-SETTINGS-HW-007.md) is an optional, NVIDIA-only, GPL-2.0-only kernel module
+  that lifts the half-rate cap on the FP16/BF16/TF32 tensor math of GeForce cards. **CFA4 does not
+  install it** and ships no upstream code ([ADR 0017](adr/ADR-0017-rendszerszintu-komponensek.md) items
+  6–7); the pages only say what a pinned upstream snapshot states about each NVIDIA GPU.
+- Data: `cfa4_route::gpu_unlock` (88 PCI ids of Zagitta/gpu-unlock and JustAResearcher/gpu-unlock-ada at
+  fixed commits, the Blackwell vGPU watch list). Statuses: *Upstream measurement*, *Reported*,
+  *Experimental* (the upstream switch, and whether the exact PCI address is needed), *Untested*,
+  *Not supported* (everything else, the reference machine's RTX A1000 and RTX A4000 included); laptop
+  GPUs carry a warning. `hardware.inventory` / `cfa4-cli hardware` add `gpuUnlock` to every NVIDIA GPU
+  and the snapshot (date, sources, watch list) at the top. Nothing is downloaded at run time.
+- Accelerators ▸ Details: one line per NVIDIA GPU (`settings.accelerators.gpuUnlock.<node>`) and a
+  link to System Settings (root) (`….open`). System Settings (root): a read-only section with the
+  cards, the source, commit and licence, the snapshot date and the watch list
+  (`settings.system.gpuUnlock`, `settings.system.gpuUnlock.watchlist`); no buttons.
+- Updating the snapshot: change the pinned commits in `python/cfa4_devtools/gpu_unlock_snapshot.py`,
+  run `python -m cfa4_devtools.gpu_unlock_snapshot fetch` and `render`, and send the result as its own
+  PR. `render --check` (in `python/tests/test_gpu_unlock_snapshot.py`) keeps the Rust table in step
+  with the facts in `crates/route/data/gpu_unlock_snapshot.json`.
+- Tests: `cargo test -p cfa4-route gpu_unlock`, `cargo test -p cfa4-cli --bin cfa4-cli hardware`,
+  `python/tests/test_gpu_unlock_snapshot.py`, `python/tests/test_qt_settings_gpu_unlock.py`.
+
 ## Groups (phase 1)
 
 | Group | Pages |

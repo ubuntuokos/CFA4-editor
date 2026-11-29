@@ -5209,3 +5209,28 @@ export.summary	Low	తక్కువ
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైల్‌లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్ తెరిస్తే మౌంట్ అవుతుంది.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	ఈ వినియోగదారు పరికరాన్ని తెరవలేరు: యాక్సెస్ ఇచ్చే udev నియమం లేదు. ఇది పంపిణీ యొక్క libgphoto2 (కెమెరాలు) లేదా libmtp (ఫోన్‌లు) ప్యాకేజీతో వస్తుంది.
 	USB camera or phone (PTP/MTP)	USB కెమెరా లేదా ఫోన్ (PTP/MTP)
+	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
+	Reported	నివేదించబడింది
+	Experimental	ప్రయోగాత్మకం
+	Untested	పరీక్షించలేదు
+	Not supported	మద్దతు లేదు
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	అప్‌స్ట్రీమ్ ఖచ్చితంగా ఈ కార్డును అన్‌లాక్ చేయడానికి ముందు, తర్వాత కొలిచింది (ఇది CFA4 కొలత కాదు).
+	Based on user reports for this model.	ఈ మోడల్‌పై వినియోగదారుల నివేదికల ఆధారంగా.
+	The module accepts this card, but there is no measurement or report.	మాడ్యూల్ ఈ కార్డును అంగీకరిస్తుంది, కానీ కొలత లేదా నివేదిక లేదు.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	ఏ అప్‌స్ట్రీమ్ జాబితాలోనూ లేదు. ప్రొఫెషనల్ RTX A సిరీస్ కార్డులు ఇప్పటికే టెన్సర్ గణనను పూర్తి వేగంతో చేస్తాయి.
+	Hardware-blocked	హార్డ్‌వేర్ అడ్డుకుంది
+	Partly working, not installable	పాక్షికంగా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయలేరు
+	Upstream allows it only with its experimental switch {flag}.	అప్‌స్ట్రీమ్ దీన్ని తన ప్రయోగాత్మక స్విచ్ {flag} తో మాత్రమే అనుమతిస్తుంది.
+	The card must also be named by its exact PCI address.	కార్డును దాని ఖచ్చితమైన PCI చిరునామాతో కూడా పేర్కొనాలి.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	ల్యాప్‌టాప్ GPU: ల్యాప్‌టాప్ ఖాళీగా ఉన్నప్పుడు GPUను ఆపివేస్తే అన్‌లాక్ పోతుంది.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock వివరాలు: సిస్టమ్ సెట్టింగ్‌లు (root)…
+	GPU Unlock (information)	GPU Unlock (సమాచారం)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 దీన్ని ఇన్‌స్టాల్ చేయదు. ఇది NVIDIA కోసం మాత్రమే, GPL-2.0-only లైసెన్స్ ఉన్న, సిస్టమ్ బూట్ విధానాన్ని మార్చే కెర్నల్ మాడ్యూల్.
+	No NVIDIA GPU found.	NVIDIA GPU కనబడలేదు.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	మూలం: {project} {version}, commit {commit} ({date}), లైసెన్స్ {licence}. ఇన్‌స్టాలేషన్ గైడ్: అప్‌స్ట్రీమ్ పేజీ.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	{date} నాటి కార్డుల జాబితా, స్థిర అప్‌స్ట్రీమ్ commitల నుండి; CFA4 ఏదీ డౌన్‌లోడ్ చేయదు.
+	Watch list (not installable)	పరిశీలన జాబితా (ఇన్‌స్టాల్ చేయలేరు)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	RTX 5090 పై vGPU: GeForce కార్డులలో నిలిపివేయబడిన రిజిస్టర్ల వద్ద GPU ఫర్మ్‌వేర్ ఆగిపోతుంది.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090ను RTX PRO 6000గా చూపడం: ఒక Linux వర్చువల్ మెషీన్‌లో CUDA; గ్రాఫిక్స్ లేదు, ఒకే vGPU, Windows అతిథి లేదు. NVIDIA vGPU డ్రైవర్ మరియు లైసెన్స్ అవసరం.
+	Licence: {licence}.	లైసెన్స్: {licence}.

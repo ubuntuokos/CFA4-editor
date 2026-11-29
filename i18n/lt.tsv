@@ -5210,3 +5210,28 @@ export.summary	Low	žema
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia atvėrus failų tvarkytuvę.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Šis naudotojas negali atverti įrenginio: trūksta prieigą suteikiančios udev taisyklės. Ją pateikia distribucijos libgphoto2 (fotoaparatai) arba libmtp (telefonai) paketas.
 	USB camera or phone (PTP/MTP)	USB fotoaparatas ar telefonas (PTP/MTP)
+	Upstream measurement	Pirminio projekto matavimas
+	Reported	Pranešta
+	Experimental	Eksperimentinė
+	Untested	Neišbandyta
+	Not supported	Nepalaikoma
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Pirminis projektas išmatavo būtent šią plokštę prieš atrakinimą ir po jo (tai ne CFA4 matavimas).
+	Based on user reports for this model.	Remiantis naudotojų pranešimais apie šį modelį.
+	The module accepts this card, but there is no measurement or report.	Modulis priima šią plokštę, bet nėra nei matavimo, nei pranešimo.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Nėra jokiame pirminio projekto sąraše. Profesionalios RTX A serijos plokštės jau skaičiuoja tenzorius visu greičiu.
+	Hardware-blocked	Užblokuota aparatinės įrangos
+	Partly working, not installable	Veikia iš dalies, neįdiegiama
+	Upstream allows it only with its experimental switch {flag}.	Pirminis projektas tai leidžia tik su savo eksperimentiniu jungikliu {flag}.
+	The card must also be named by its exact PCI address.	Plokštę taip pat reikia nurodyti tikslų PCI adresą.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Nešiojamojo kompiuterio GPU: atrakinimas prarandamas, kai kompiuteris neveikos metu išjungia GPU.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock informacija: Sistemos nustatymai (root)…
+	GPU Unlock (information)	GPU Unlock (informacija)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 to neįdiegia. Tai tik NVIDIA skirtas GPL-2.0-only branduolio modulis, keičiantis sistemos paleidimą.
+	No NVIDIA GPU found.	NVIDIA GPU nerasta.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Šaltinis: {project} {version}, commit {commit} ({date}), licencija {licence}. Diegimo vadovas: pirminio projekto puslapis.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Plokščių sąrašas {date} dienai, iš fiksuotų pirminio projekto commitų; CFA4 nieko neatsisiunčia.
+	Watch list (not installable)	Stebėjimo sąrašas (neįdiegiama)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU RTX 5090 plokštėje: GPU programinė įranga sustoja ties registrais, kurie GeForce plokštėse išjungti.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 pateikta kaip RTX PRO 6000: CUDA vienoje Linux virtualioje mašinoje; be grafikos, vienas vGPU, be Windows svečio. Reikia NVIDIA vGPU tvarkyklės ir licencijos.
+	Licence: {licence}.	Licencija: {licence}.

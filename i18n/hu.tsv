@@ -5241,3 +5241,28 @@ export.summary	Low	alacsony
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Ez a felhasználó nem nyithatja meg az eszközt: hiányzik a hozzáférést adó udev-szabály. A terjesztés libgphoto2 (fényképezőgépek) vagy libmtp (telefonok) csomagja adja.
 	USB camera or phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
+	Upstream measurement	Upstream mérés
+	Reported	Jelentett
+	Experimental	Kísérleti
+	Untested	Teszteletlen
+	Not supported	Nem támogatott
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Az upstream pontosan ezt a kártyát mérte feloldás előtt és után (nem CFA4-es mérés).
+	Based on user reports for this model.	E típusra vonatkozó felhasználói jelentések alapján.
+	The module accepts this card, but there is no measurement or report.	A modul elfogadja ezt a kártyát, de nincs rá mérés vagy jelentés.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Egyik upstream listán sem szerepel. A professzionális RTX A-sorozatú kártyák gyárilag teljes sebességgel végzik a tensorszámítást.
+	Hardware-blocked	Hardveresen blokkolt
+	Partly working, not installable	Részben működik, nem telepíthető
+	Upstream allows it only with its experimental switch {flag}.	Az upstream csak a(z) {flag} kísérleti kapcsolóval engedi.
+	The card must also be named by its exact PCI address.	A kártyát a pontos PCI-címével is meg kell adni.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	Laptop-GPU: a feloldás elvész, ha a laptop üresjáratban kikapcsolja a GPU-t.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock részletei: Rendszerbeállítások (root)…
+	GPU Unlock (information)	GPU Unlock (tájékoztatás)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	A CFA4 ezt nem telepíti. Csak NVIDIA-s, GPL-2.0-only kernelmodul, amely a rendszerindítást módosítja.
+	No NVIDIA GPU found.	Nem található NVIDIA GPU.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Forrás: {project} {version}, commit {commit} ({date}), licenc: {licence}. Telepítési útmutató: az upstream oldala.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Kártyalista {date} állapot szerint, rögzített upstream commitokból; a CFA4 semmit nem tölt le.
+	Watch list (not installable)	Figyelőlista (nem telepíthető)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU az RTX 5090-en: a GPU firmware-e leáll azoknál a regisztereknél, amelyek a GeForce kártyákon ki vannak égetve.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	Az RTX 5090 RTX PRO 6000-nek álcázva: CUDA egy linuxos virtuális gépben; grafika nincs, egy vGPU, Windows-vendég nincs. Az NVIDIA vGPU-meghajtója és -licence kell hozzá.
+	Licence: {licence}.	Licenc: {licence}.

@@ -5201,3 +5201,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	시스템이 파일로 마운트하지 않았습니다. GNOME 기반 데스크톱에서는 파일 관리자를 열면 마운트됩니다.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	이 사용자는 장치를 열 수 없습니다: 액세스를 허용하는 udev 규칙이 없습니다. 배포판의 libgphoto2(카메라) 또는 libmtp(휴대폰) 패키지에 포함되어 있습니다.
 	USB camera or phone (PTP/MTP)	USB 카메라 또는 휴대폰 (PTP/MTP)
+	Upstream measurement	업스트림 측정
+	Reported	보고됨
+	Experimental	실험적
+	Untested	테스트 안 됨
+	Not supported	지원 안 함
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	업스트림이 바로 이 카드를 잠금 해제 전후로 측정했습니다(CFA4 측정이 아님).
+	Based on user reports for this model.	이 모델에 대한 사용자 보고를 바탕으로 합니다.
+	The module accepts this card, but there is no measurement or report.	모듈은 이 카드를 받아들이지만 측정이나 보고가 없습니다.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	어떤 업스트림 목록에도 없습니다. 전문가용 RTX A 시리즈 카드는 이미 텐서 연산을 최대 속도로 수행합니다.
+	Hardware-blocked	하드웨어로 차단됨
+	Partly working, not installable	일부 작동, 설치 불가
+	Upstream allows it only with its experimental switch {flag}.	업스트림은 실험적 스위치 {flag}가 있을 때만 허용합니다.
+	The card must also be named by its exact PCI address.	카드를 정확한 PCI 주소로도 지정해야 합니다.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	노트북 GPU: 노트북이 유휴 시 GPU를 끄면 잠금 해제가 사라집니다.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	GPU Unlock 세부 정보: 시스템 설정 (root)…
+	GPU Unlock (information)	GPU Unlock (정보)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4는 이것을 설치하지 않습니다. 시스템 부팅 방식을 바꾸는 NVIDIA 전용 GPL-2.0-only 커널 모듈입니다.
+	No NVIDIA GPU found.	NVIDIA GPU를 찾지 못했습니다.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	출처: {project} {version}, 커밋 {commit} ({date}), 라이선스 {licence}. 설치 안내: 업스트림 페이지.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	{date} 기준 카드 목록(고정된 업스트림 커밋 기준). CFA4는 아무것도 내려받지 않습니다.
+	Watch list (not installable)	관찰 목록(설치 불가)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	RTX 5090의 vGPU: GPU 펌웨어가 GeForce 카드에서 비활성화된 레지스터에서 멈춥니다.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090을 RTX PRO 6000으로 인식시킴: Linux 가상 머신 하나에서 CUDA 작동, 그래픽 없음, vGPU 하나, Windows 게스트 불가. NVIDIA vGPU 드라이버와 라이선스가 필요합니다.
+	Licence: {licence}.	라이선스: {licence}.

@@ -5209,3 +5209,28 @@ export.summary	Low	χαμηλή
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν την προσάρτησε ως αρχεία· σε περιβάλλοντα βασισμένα στο GNOME, το άνοιγμα της διαχείρισης αρχείων την προσαρτά.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Αυτός ο χρήστης δεν μπορεί να ανοίξει τη συσκευή: λείπει ο κανόνας udev που δίνει πρόσβαση. Τον παρέχει το πακέτο libgphoto2 (κάμερες) ή libmtp (τηλέφωνα) της διανομής.
 	USB camera or phone (PTP/MTP)	Κάμερα ή τηλέφωνο USB (PTP/MTP)
+	Upstream measurement	Μέτρηση upstream
+	Reported	Αναφερθείσα
+	Experimental	Πειραματική
+	Untested	Μη δοκιμασμένη
+	Not supported	Δεν υποστηρίζεται
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Το upstream μέτρησε ακριβώς αυτή την κάρτα πριν και μετά το ξεκλείδωμα (όχι μέτρηση του CFA4).
+	Based on user reports for this model.	Με βάση αναφορές χρηστών για αυτό το μοντέλο.
+	The module accepts this card, but there is no measurement or report.	Η μονάδα δέχεται αυτή την κάρτα, αλλά δεν υπάρχει μέτρηση ή αναφορά.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Δεν υπάρχει σε καμία λίστα upstream. Οι επαγγελματικές κάρτες της σειράς RTX A ήδη υπολογίζουν τανυστές σε πλήρη ταχύτητα.
+	Hardware-blocked	Αποκλεισμένο από το υλικό
+	Partly working, not installable	Λειτουργεί εν μέρει, δεν εγκαθίσταται
+	Upstream allows it only with its experimental switch {flag}.	Το upstream το επιτρέπει μόνο με τον πειραματικό διακόπτη {flag}.
+	The card must also be named by its exact PCI address.	Η κάρτα πρέπει επίσης να δηλωθεί με την ακριβή διεύθυνση PCI της.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU φορητού: το ξεκλείδωμα χάνεται όταν ο φορητός σβήνει τη GPU σε αδράνεια.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	Λεπτομέρειες GPU Unlock: Ρυθμίσεις συστήματος (root)…
+	GPU Unlock (information)	GPU Unlock (πληροφορίες)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	Το CFA4 δεν το εγκαθιστά. Είναι μονάδα πυρήνα μόνο για NVIDIA, με άδεια GPL-2.0-only, που αλλάζει την εκκίνηση του συστήματος.
+	No NVIDIA GPU found.	Δεν βρέθηκε GPU NVIDIA.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Πηγή: {project} {version}, commit {commit} ({date}), άδεια {licence}. Οδηγός εγκατάστασης: σελίδα του upstream.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Λίστα καρτών στις {date}, από σταθερά upstream commits· το CFA4 δεν κατεβάζει τίποτα.
+	Watch list (not installable)	Λίστα παρακολούθησης (δεν εγκαθίσταται)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU στην RTX 5090: το υλικολογισμικό της GPU σταματά σε καταχωρητές που είναι απενεργοποιημένοι στις κάρτες GeForce.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	Η RTX 5090 εμφανίζεται ως RTX PRO 6000: CUDA σε μία εικονική μηχανή Linux· χωρίς γραφικά, ένα vGPU, χωρίς φιλοξενούμενο Windows. Απαιτεί το πρόγραμμα οδήγησης vGPU και την άδεια της NVIDIA.
+	Licence: {licence}.	Άδεια: {licence}.

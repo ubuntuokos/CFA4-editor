@@ -5190,3 +5190,28 @@
 	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Система не смонтировала его как файлы; в средах на основе GNOME его монтирует открытие файлового менеджера.
 	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Этот пользователь не может открыть устройство: отсутствует правило udev, дающее доступ. Оно входит в пакет libgphoto2 (камеры) или libmtp (телефоны) дистрибутива.
 	USB camera or phone (PTP/MTP)	USB-камера или телефон (PTP/MTP)
+	Upstream measurement	Измерение апстрима
+	Reported	Сообщено
+	Experimental	Экспериментально
+	Untested	Не проверено
+	Not supported	Не поддерживается
+	Upstream measured this exact card before and after unlocking (not a CFA4 measurement).	Апстрим измерил именно эту карту до и после разблокировки (это не измерение CFA4).
+	Based on user reports for this model.	По отчётам пользователей об этой модели.
+	The module accepts this card, but there is no measurement or report.	Модуль принимает эту карту, но измерений и отчётов нет.
+	On no upstream list. Professional RTX A-series cards already run tensor math at full rate.	Нет ни в одном списке апстрима. Профессиональные карты серии RTX A уже выполняют тензорные вычисления на полной скорости.
+	Hardware-blocked	Заблокировано аппаратно
+	Partly working, not installable	Работает частично, установка невозможна
+	Upstream allows it only with its experimental switch {flag}.	Апстрим допускает её только с экспериментальным переключателем {flag}.
+	The card must also be named by its exact PCI address.	Карту также нужно указать её точным PCI-адресом.
+	Laptop GPU: the unlock is lost when the laptop switches the GPU off while idle.	GPU ноутбука: разблокировка теряется, когда ноутбук отключает GPU при простое.
+	GPU Unlock: {status}	GPU Unlock: {status}
+	GPU Unlock details: System Settings (root)…	Подробнее о GPU Unlock: Системные настройки (root)…
+	GPU Unlock (information)	GPU Unlock (информация)
+	CFA4 does not install this. It is an NVIDIA-only, GPL-2.0-only kernel module that changes how the system boots.	CFA4 это не устанавливает. Это модуль ядра только для NVIDIA под лицензией GPL-2.0-only, который меняет загрузку системы.
+	No NVIDIA GPU found.	GPU NVIDIA не найден.
+	Source: {project} {version}, commit {commit} ({date}), licence {licence}. Installation guide: upstream page.	Источник: {project} {version}, коммит {commit} ({date}), лицензия {licence}. Инструкция по установке: страница апстрима.
+	Card list as of {date}, from fixed upstream commits; CFA4 downloads nothing.	Список карт на {date}, из фиксированных коммитов апстрима; CFA4 ничего не загружает.
+	Watch list (not installable)	Список наблюдения (установка невозможна)
+	vGPU on the RTX 5090: the GPU's firmware stops at registers that are fused off on GeForce cards.	vGPU на RTX 5090: прошивка GPU останавливается на регистрах, отключённых на картах GeForce.
+	The RTX 5090 shown as an RTX PRO 6000: CUDA in one Linux virtual machine; no graphics, one vGPU, no Windows guest. Needs NVIDIA's vGPU driver and licence.	RTX 5090 выдаётся за RTX PRO 6000: CUDA в одной виртуальной машине Linux; без графики, один vGPU, без гостевой Windows. Нужны драйвер vGPU и лицензия NVIDIA.
+	Licence: {licence}.	Лицензия: {licence}.
