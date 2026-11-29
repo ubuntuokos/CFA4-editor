@@ -512,10 +512,11 @@ graph LR
 | `cfa4-export/timeline_render.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan`, `smart_render`, `timestamp` |
 | `cfa4-export/timeline_render.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-export/webm_out.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-ffmpeg/amf.rs` | `cfa4-route` | `Vendor`, `probe` |
 | `cfa4-ffmpeg/backend.rs` | `cfa4-time` | `Tick` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-media` | `BackendEntry`, `BackendReport`, `Fallback`, `MediaError`, `RestrictedItem`, `Result`, `SharedSource`, `backend_enabled`, `backend_reports`, `register_backend`, `register_fallback`, `set_backend_enabled` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-time` | `Tick` |
-| `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `Preferences` |
+| `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Preferences`, `Vendor` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-media` | `AudioStreamInfo`, `Result` |
@@ -901,7 +902,7 @@ A többi 669 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (29)
+### Job, sor, folyamat, megszakítás (30)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -920,6 +921,7 @@ A többi 669 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `job.rs` | struct | `Exporter` |
 | `cfa4-export` | `job.rs` | enum | `Step` |
 | `cfa4-export` | `lib.rs` | struct | `Progress` |
+| `cfa4-ffmpeg` | `amf.rs` | struct | `AmfStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `RestrictedStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `Status` |
 | `cfa4-golden` | `validation.rs` | enum | `Status` |

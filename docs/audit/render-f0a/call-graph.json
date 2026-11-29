@@ -1828,6 +1828,13 @@
    "class": "job",
    "crate": "cfa4-ffmpeg",
    "kind": "struct",
+   "module": "amf.rs",
+   "name": "AmfStatus"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "RestrictedStatus"
   },
@@ -11899,6 +11906,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-ffmpeg/amf.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/amf.rs",
+   "item": "probe",
+   "to": "cfa4-route"
+  },
+  {
    "from": "cfa4-ffmpeg/backend.rs",
    "item": "Tick",
    "to": "cfa4-time"
@@ -11975,7 +11992,17 @@
   },
   {
    "from": "cfa4-ffmpeg/route.rs",
+   "item": "DeviceId",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
    "item": "Preferences",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
+   "item": "Vendor",
    "to": "cfa4-route"
   },
   {
