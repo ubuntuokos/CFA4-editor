@@ -11,6 +11,7 @@
 //! Every failure is a `MediaError`; every call into rsmedia runs under `catch_unwind`.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use cfa4_color::{ColorInfo, Matrix, Primaries, Range, Transfer};
@@ -154,6 +155,8 @@ struct VideoMeta {
     par: (u32, u32),
     /// One frame in the stream's time base (at least 1).
     frame_ts: i64,
+    /// The codec for the hardware decoder tables (`h264`, `hevc`, `av1`, `vp9`), if it is one.
+    hw_codec: Option<&'static str>,
 }
 
 #[derive(Clone)]
@@ -172,6 +175,8 @@ pub(crate) struct FfSource {
     ameta: Option<AudioMeta>,
     video: Mutex<Option<VideoState>>,
     audio: Mutex<Option<AudioState>>,
+    /// The AMF decoder failed on this source: it uses the software decoder from now on.
+    amf_failed: AtomicBool,
 }
 
 impl FfSource {
@@ -220,7 +225,18 @@ impl FfSource {
                 bitrate: u64::try_from(s.bit_rate).ok().filter(|b| *b > 0),
                 hdr: None,
             });
-            vmeta = Some(VideoMeta { tb, origin: us_to_ts(probed.start_us, tb), output, pix_fmt, width: w, height: h, color, par, frame_ts });
+            vmeta = Some(VideoMeta {
+                tb,
+                origin: us_to_ts(probed.start_us, tb),
+                output,
+                pix_fmt,
+                width: w,
+                height: h,
+                color,
+                par,
+                frame_ts,
+                hw_codec: backend::hw_codec(s),
+            });
         }
 
         let mut audio_streams = Vec::new();
@@ -262,7 +278,7 @@ impl FfSource {
             start_timecode: None,
             file_size: std::fs::metadata(path).ok().map(|m| m.len()),
         };
-        Ok(Self { info, path: path.to_path_buf(), vmeta, ameta, video: Mutex::new(None), audio: Mutex::new(None) })
+        Ok(Self { info, path: path.to_path_buf(), vmeta, ameta, video: Mutex::new(None), audio: Mutex::new(None), amf_failed: AtomicBool::new(false) })
     }
 }
 
@@ -277,16 +293,35 @@ impl MediaSource for FfSource {
         let last_start = self.info.duration.0.saturating_sub(ts_to_tick(meta.frame_ts, meta.tb).0).max(0);
         let target = meta.origin.saturating_add(tick_to_ts(Tick(req.time.0.clamp(0, last_start)), meta.tb));
         let mut guard = self.video.lock().unwrap_or_else(PoisonError::into_inner);
-        if guard.is_none() {
-            *guard = Some(guarded(|| VideoState::new(&self.path, meta))?);
+        for _ in 0..2 {
+            if guard.is_none() {
+                let amf = !self.amf_failed.load(Ordering::Relaxed);
+                *guard = Some(guarded(|| VideoState::new(&self.path, meta, amf))?);
+            }
+            let Some(state) = guard.as_mut() else { return Err(MediaError::Decode("FFmpeg video decoder missing".into())) };
+            let hw = state.hw.is_some();
+            let result = guarded(|| state.frame_at(target, meta));
+            match result {
+                Ok(frame) => {
+                    if hw {
+                        cfa4_codecs::hw::note_hw_frames(1);
+                    }
+                    return Ok(frame);
+                }
+                Err(e) => {
+                    // a failed decoder is rebuilt rather than reused; a failed AMF decoder gives
+                    // way to the software decoder for this source, at once
+                    *guard = None;
+                    if !hw {
+                        return Err(e);
+                    }
+                    log::warn!("{}: the AMF decoder failed ({e}); FFmpeg's software decoder takes over", self.info.name);
+                    self.amf_failed.store(true, Ordering::Relaxed);
+                    cfa4_codecs::hw::note_hw_fallback();
+                }
+            }
         }
-        let Some(state) = guard.as_mut() else { return Err(MediaError::Decode("FFmpeg video decoder missing".into())) };
-        let result = guarded(|| state.frame_at(target, meta));
-        if result.is_err() {
-            // a failed decoder is rebuilt on the next request rather than reused
-            *guard = None;
-        }
-        result
+        Err(MediaError::Decode("FFmpeg video decoder failed".into()))
     }
 
     fn audio(&self, start: i64, frames: usize, sample_rate: u32) -> cfa4_media::Result<AudioBuffer> {
@@ -317,6 +352,8 @@ impl MediaSource for FfSource {
 struct VideoState {
     reader: StreamReader,
     decoder: Decoder,
+    /// The hardware decoder in use (`h264_amf`…), `None` for FFmpeg's software decoder.
+    hw: Option<&'static str>,
     /// The newest frame at or before the last target, with its timestamp.
     last: Option<(i64, Arc<VideoFrame>)>,
     /// A decoded frame after the last target, kept for the next request.
@@ -326,10 +363,25 @@ struct VideoState {
 }
 
 impl VideoState {
-    fn new(path: &Path, meta: &VideoMeta) -> cfa4_media::Result<Self> {
+    /// A decoder for the stream; with `amf`, the AMF decoder when [`crate::amf`] allows it and it
+    /// starts, else FFmpeg's software decoder.
+    fn new(path: &Path, meta: &VideoMeta, amf: bool) -> cfa4_media::Result<Self> {
         let reader = backend::open_reader(path).map_err(media_err)?;
+        if let Some(name) = meta.hw_codec.filter(|_| amf).and_then(crate::amf::decoder_to_try) {
+            match DecoderBuilder::new(MediaType::VIDEO).with_codec_name(Some(name.to_string())).with_pix_fmt(meta.pix_fmt).build_from_reader(&reader) {
+                Ok(decoder) => {
+                    cfa4_codecs::hw::note_hw_session();
+                    log::debug!("FFmpeg decodes with {name}");
+                    return Ok(Self { reader, decoder, hw: Some(name), last: None, pending: None, ended: false });
+                }
+                Err(e) => {
+                    log::info!("{name} did not start ({e}); FFmpeg's software decoder is used");
+                    cfa4_codecs::hw::note_hw_declined();
+                }
+            }
+        }
         let decoder = DecoderBuilder::new(MediaType::VIDEO).with_pix_fmt(meta.pix_fmt).build_from_reader(&reader).map_err(|e| rs_err("video decoder", e))?;
-        Ok(Self { reader, decoder, last: None, pending: None, ended: false })
+        Ok(Self { reader, decoder, hw: None, last: None, pending: None, ended: false })
     }
 
     fn frame_at(&mut self, target: i64, meta: &VideoMeta) -> cfa4_media::Result<Arc<VideoFrame>> {

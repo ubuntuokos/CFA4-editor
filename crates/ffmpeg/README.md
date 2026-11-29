@@ -19,6 +19,13 @@ Decision and rules: [ADR 0005](../../docs/adr/ADR-0005-media-backends.md).
 - `register_status()` / `report()`: the entry of Settings ▸ Media & Playback ▸ Media Backends
   (`media.backends`, `cfa4-cli media-backends`).
 - `route_backend()`: the `ffmpeg` backend of the compute router (`cfa4-route`, ADR 0004).
+- `amf`: AMD AMF hardware decoding (FFmpeg upgrade plan, part F2e-1). On an AMD GPU with AMD's
+  AMF runtime (`libamfrt64.so.1`, from AMD's proprietary driver), H.264, HEVC, AV1 and VP9 are
+  decoded with `h264_amf`, `hevc_amf`, `av1_amf` and `vp9_amf` instead of FFmpeg's software
+  decoders, when Settings ▸ Playback ▸ Hardware decoding is Auto. A decoder that does not start
+  or fails later gives way to the software decoder for that source, and `perf.stats` counts it
+  (hardware declined / fallbacks). `amf::status()` says why AMF is not used; Settings ▸ Media
+  Backends shows it. `amf_route_backend()` is the `ffmpeg-amf` route of the compute router.
 
 ## Rules this crate keeps (measured in the rsmedia build trial, 2026-10-26)
 
@@ -66,3 +73,8 @@ scripts/dev/build-ffmpeg.sh --restricted   # → /opt/cfa4/ffmpeg-$CFA4_FFMPEG_V
 
 VA-API and Vulkan Video encoding on a non-NVIDIA GPU, and NVENC / NVDEC on the RTX A1000
 reference machine: the trial container has no GPU.
+
+AMF decoding on a real AMD GPU: no CI or reference machine has one. The cloud tests check the
+fallback (a failed AMF attempt gives the software decoder's pictures byte for byte,
+`tests/amf.rs`); the AMD test is listed in
+[`docs/development/deferred-physical-tests.md`](../../docs/development/deferred-physical-tests.md).

@@ -18,6 +18,7 @@ default = []
 ffmpeg = ["dep:rsmedia", "dep:rsmpeg"]
 
 [dependencies]
+cfa4-codecs = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-media = { workspace = true }

@@ -14,7 +14,7 @@
 
 [compute.default]
 display = ["wgpu", "cpu-compositor"]
-codec_decode = ["nvdec", "vaapi", "software", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
+codec_decode = ["nvdec", "vaapi", "software", "ffmpeg-amf", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
 codec_encode = ["nvenc", "vaapi", "software", "ffmpeg", "gstreamer-va"]
 ai = ["openvino-npu", "burn-cuda", "burn-vulkan", "candle-cpu"]
 compute = ["wgpu-compute", "cpu"]
