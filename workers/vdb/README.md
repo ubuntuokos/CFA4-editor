@@ -34,8 +34,8 @@ Without the worker the real-worker tests return early and the engine works as be
 | N2-1 quality levels, no silent reduction | done: three levels; the level that was asked for is the level that runs (tested twice in a row); the engine never lowers it |
 | N2-2 determinism | done: every pixel is independent, so two runs and one thread against many give **byte-identical** PNGs (no tolerance needed; tested) |
 | N2-3 plain clip, no new render path | done: the PNG is imported with `file.import` and placed with `timeline.place` (tested). Note: N1 added `Volume` arms to three exhaustive `match`es in `crates/render` (no new path, but the literal "git diff of crates/render is 0" does not hold) |
-| N2-4 cancel, time limit, OOM → error | done at the host: `Worker::render` kills the worker on cancel (<5 s) and on the time limit; the worker's address-space cap turns an out-of-memory render into an error (tested). The `vdb.render` command runs synchronously and has no cancel from the GUI yet |
-| N2-5 background, GUI responsive | **open**: needs the engine's background-job queue (ACS-6, PR #1471, not on `main`); `vdb.render` currently blocks the engine command loop for the length of the render |
+| N2-4 cancel, time limit, OOM → error | done at the host: `Worker::render` kills the worker on cancel (<5 s) and on the time limit; the worker's address-space cap turns an out-of-memory render into an error (tested). Cancel from the GUI is `jobs.cancel` (N2-5) |
+| N2-5 background, GUI responsive | done: `vdb.render` is a background job through the task queue (ACS-6, `cfa4-vdb-render`, 1 GiB / 2 CPUs): it returns `{job, png}` at once, the picture is imported when the job finishes, `jobs.cancel` kills the worker and imports nothing, `wait: true` keeps the old synchronous form. Tested without a worker (finished, running, cancelled and failed jobs) and, with a built worker, end to end |
 
 ## X2: the CFX bridge (plan CFA4-AX-INTERPRETER-001)
 `export-tiles <in> <grid> <out.tiles>` writes one float or `vec3s` grid as leaf tiles (active tiles become leaves first);
@@ -55,5 +55,5 @@ with `render: true`, renders a preview of the written grid through `vdb.render`.
 | hostile tile files | done: unit tests with truncation, every header byte mutated, absurd leaf count (no allocation before the size check) |
 
 Not yet: integer and bool grids, points context, grids with a rotation or translation (a voxel's world position is
-`ijk * voxelSize`), partial (incremental) re-evaluation, a GUI cancel (the command is synchronous, like `vdb.render`; N2-5/ACS-6).
+`ijk * voxelSize`), partial (incremental) re-evaluation, a background job and GUI cancel for `expr.run_preview` (it is synchronous; `vdb.render` itself already is a job since N2-5, and the command renders with `wait: true`).
 Attributes that are both read and written start from the existing value, so a path that does not assign leaves it as it was.

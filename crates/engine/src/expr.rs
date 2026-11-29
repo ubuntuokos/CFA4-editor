@@ -103,7 +103,8 @@ fn run_preview(s: &mut Session, p: &Value) -> Result<Value> {
         },
     });
     if p.get("render").and_then(Value::as_bool) == Some(true) {
-        let mut rp = json!({"item": new_item, "quality": str_p(p, "quality").unwrap_or("preview")});
+        // the preview is part of this command, so it renders now (`wait`), not as a separate background job
+        let mut rp = json!({"item": new_item, "quality": str_p(p, "quality").unwrap_or("preview"), "wait": true});
         for k in ["width", "height", "azimuth", "elevation"] {
             if let Some(v) = p.get(k) {
                 rp[k] = v.clone();

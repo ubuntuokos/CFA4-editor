@@ -16,14 +16,19 @@ mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
+pub mod camera_proxies;
 pub mod captions;
+pub mod captions_titles;
 pub mod clip_ops;
 pub mod color;
 pub mod commands;
+pub mod contact_sheet;
 pub mod control_surfaces;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
+pub mod dcp_package;
+pub mod dcp_repair;
 pub mod dcp_validation;
 mod dcpomatic;
 pub mod delivery_check;
@@ -35,6 +40,8 @@ pub mod export_tools;
 pub mod expr;
 mod eyedropper;
 mod fx_editor;
+pub mod gesture_runtime;
+pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod interchange;
@@ -45,6 +52,7 @@ pub mod legibility;
 pub mod live;
 pub mod ltc_read;
 mod marker_export;
+pub mod marker_exports;
 pub mod masks;
 pub mod media_browser;
 pub mod media_pool;
@@ -61,6 +69,7 @@ pub mod perf;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
+pub mod project_archive;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -68,12 +77,14 @@ pub mod proxies;
 pub mod qc;
 pub mod relink;
 pub mod remix;
+pub mod render_job;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
 pub mod sequence_extras;
 pub mod sequence_tools;
 pub mod settings;
+pub mod short_clips;
 pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod silence;
@@ -535,6 +546,8 @@ pub struct Session {
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
+    /// VDB preview renders whose pictures are imported when they finish.
+    pub vdb_jobs: Vec<vdb::PendingVdb>,
     /// Effect presets (built-in + the user's, persisted in the data directory).
     pub presets: presets::PresetLibrary,
     /// Export presets (built-in + the user's, persisted in the data directory) and favourites.
@@ -550,6 +563,8 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
+    pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
     pub stepped: Vec<SteppedJob>,
     /// Speech recogniser for `transcript.generate` (None = the Whisper model named by the command,
@@ -651,6 +666,7 @@ impl Session {
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
+            vdb_jobs: Vec::new(),
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
@@ -658,6 +674,7 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
             log: Default::default(),
@@ -756,6 +773,7 @@ impl Session {
         masks::poll(self);
         objects_track::poll(self);
         scene_detect::poll(self);
+        vdb::poll(self);
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
@@ -1204,6 +1222,13 @@ impl Session {
         self.events.push(Event::Toast { message, error: false });
     }
 
+    /// A warning for the user (a toast, and a warning entry in the Events panel from `source`).
+    pub fn warn_toast(&mut self, source: &str, msg: impl Into<String>) {
+        let message = msg.into();
+        self.log.push(panels::Level::Warning, source, message.clone());
+        self.events.push(Event::Toast { message, error: false });
+    }
+
     /// An error message for the user (a toast, and an Events panel entry from `source`).
     pub fn error_toast(&mut self, source: &str, msg: impl Into<String>) {
         let message = msg.into();
@@ -1405,11 +1430,19 @@ mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
 #[cfg(test)]
+mod camera_proxies_tests;
+#[cfg(test)]
+mod captions_titles_tests;
+#[cfg(test)]
 mod clip_ops_tests;
 #[cfg(test)]
 mod color_tests;
 #[cfg(test)]
+mod contact_sheet_tests;
+#[cfg(test)]
 mod dcp_import_tests;
+#[cfg(test)]
+mod dnx_conventions_tests;
 #[cfg(test)]
 mod effect_toggle_tests;
 #[cfg(test)]
@@ -1443,6 +1476,8 @@ mod linked_trim_tests;
 #[cfg(test)]
 mod locked_clip_edits_tests;
 #[cfg(test)]
+mod marker_exports_tests;
+#[cfg(test)]
 pub(crate) mod masks_tests;
 #[cfg(test)]
 mod media_browser_tests;
@@ -1452,6 +1487,8 @@ mod media_test_util;
 mod media_watch_tests;
 #[cfg(test)]
 mod mixer_tests;
+#[cfg(test)]
+mod mlt_import_tests;
 #[cfg(test)]
 mod multicam_tests;
 #[cfg(test)]
@@ -1481,6 +1518,8 @@ mod presets_tests;
 #[cfg(test)]
 mod previews_tests;
 #[cfg(test)]
+mod project_archive_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -1508,6 +1547,8 @@ mod sequence_tabs_tests;
 mod sequence_tools_tests;
 #[cfg(test)]
 mod settings_tests;
+#[cfg(test)]
+mod short_clips_tests;
 #[cfg(test)]
 mod shortcuts_tests;
 #[cfg(test)]
