@@ -315,20 +315,7 @@ impl Nvenc {
         if w < caps.min_size.0 || h < caps.min_size.1 || w > caps.max_size.0 || h > caps.max_size.1 {
             return Err(format!("{w}x{h} is outside NVENC's {}x{} - {}x{}", caps.min_size.0, caps.min_size.1, caps.max_size.0, caps.max_size.1));
         }
-        // NVENC wants a GOP longer than the B-frame pattern: HEVC with a keyframe every one or two
-        // pictures is simply written without B-frames (H.264 keeps declining those, to the software encoder)
-        let room_for_bframes = codec == Codec::H264 || cfg.keyint > cfg.bframes.saturating_add(1);
-        let bframes = if cfg.bframes <= 1 {
-            u32::from(cfg.bframes == 1 && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes)
-        } else if cfg.profile == Profile::Baseline {
-            return Err(format!("{} B-frames are not possible in the Baseline profile", cfg.bframes));
-        } else if cfg.bframes > caps.max_bframes {
-            return Err(format!("{} B-frames (this encoder takes up to {})", cfg.bframes, caps.max_bframes));
-        } else if !room_for_bframes {
-            return Err(format!("a keyframe distance of {} is too short for {} B-frames", cfg.keyint, cfg.bframes));
-        } else {
-            cfg.bframes
-        };
+        let bframes = plan_bframes(codec, cfg, &caps)?;
         cfg.tuning.check_pattern(codec, bframes)?;
         let ten_bit = cfg.profile == Profile::HevcMain10;
         let params = Params {
@@ -591,6 +578,24 @@ fn fill_p010(l: Locked<'_>, y: &[u16], u: &[u16], v: &[u16], w: usize, h: usize)
     }
 }
 
+/// How many B-frames to code: what the request, the profile, the GOP length and the encoder allow.
+/// NVENC wants a GOP longer than the B-frame pattern: HEVC with a keyframe every one or two
+/// pictures is simply written without B-frames (H.264 keeps declining those, to the software encoder).
+fn plan_bframes(codec: Codec, cfg: &Config, caps: &Caps) -> Result<u32, String> {
+    let room_for_bframes = codec == Codec::H264 || cfg.keyint > cfg.bframes.saturating_add(1);
+    Ok(if cfg.bframes <= 1 {
+        u32::from(cfg.bframes == 1 && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes)
+    } else if cfg.profile == Profile::Baseline {
+        return Err(format!("{} B-frames are not possible in the Baseline profile", cfg.bframes));
+    } else if cfg.bframes > caps.max_bframes {
+        return Err(format!("{} B-frames (this encoder takes up to {})", cfg.bframes, caps.max_bframes));
+    } else if !room_for_bframes {
+        return Err(format!("a keyframe distance of {} is too short for {} B-frames", cfg.keyint, cfg.bframes));
+    } else {
+        cfg.bframes
+    })
+}
+
 /// Why this GPU's encoder cannot take `cfg` (beyond its size limits), or `Ok`: Main 10 needs 10-bit support.
 fn check_caps(caps: &Caps, cfg: &Config) -> Result<(), String> {
     if cfg.profile == Profile::HevcMain10 && !caps.ten_bit {
@@ -705,6 +710,45 @@ mod tests {
         // a longer B-frame pattern and the temporal filter hold pictures back as well
         assert_eq!(ring_size(&Tuning13::default(), 3), RING_LOOKAHEAD);
         assert_eq!(ring_size(&Tuning13 { temporal_filter: true, ..Default::default() }, 4), RING_LOOKAHEAD);
+    }
+
+    #[test]
+    fn a_hostile_bframe_count_is_an_error_not_an_overflow() {
+        let caps = Caps {
+            ten_bit: true,
+            max_bframes: 7,
+            min_size: (128, 128),
+            max_size: (8192, 8192),
+            max_lookahead_level: 0,
+            uni_directional_b: false,
+            bframe_refs: false,
+            temporal_filter: false,
+            ultra_high_quality: false,
+        };
+        let cfg = |codec_profile, keyint, bframes| Config {
+            width: 1920,
+            height: 1080,
+            fps: (24, 1),
+            bitrate_kbps: 6000,
+            max_bitrate_kbps: 9000,
+            cbr: false,
+            keyint,
+            profile: codec_profile,
+            level: None,
+            sar: None,
+            bframes,
+            tuning: Default::default(),
+        };
+        for codec in [Codec::Hevc, Codec::H264] {
+            let profile = if codec == Codec::Hevc { Profile::HevcMain } else { Profile::High };
+            for hostile in [u32::MAX, u32::MAX - 1, 8] {
+                assert!(plan_bframes(codec, &cfg(profile, u32::MAX, hostile), &caps).is_err(), "{codec:?} {hostile}");
+            }
+            assert_eq!(plan_bframes(codec, &cfg(profile, 48, 3), &caps), Ok(3));
+        }
+        // a keyframe every picture or two still means no B-frames for HEVC, not an error
+        assert_eq!(plan_bframes(Codec::Hevc, &cfg(Profile::HevcMain, 2, 1), &caps), Ok(0));
+        assert!(plan_bframes(Codec::Hevc, &cfg(Profile::HevcMain, 3, 3), &caps).is_err());
     }
 
     #[test]
