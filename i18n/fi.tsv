@@ -3748,6 +3748,14 @@
 	Segment Length	Segmentin pituus
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Mitään ei valittu: yksi koko, ulostulon koko. Ulostuloa korkeammat koot jätetään pois.
 	Taller than the output: left out	Korkeampi kuin ulostulo: jätetään pois
+	Write the shown caption tracks as WebVTT subtitles	Kirjoita näkyvät tekstitysraidat WebVTT-tekstityksinä
+	e.g. en	esim. fi
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Jokainen rivi on lisä-ääni, joka miksaa vain luetellut ääniraidat, esimerkiksi A2,A3.
+	Add Sound	Lisää ääni
+	Remove Sound	Poista ääni
+	Audio Language	Äänen kieli
+	Sounds	Äänet
+	Sound {n}	Ääni {n}
 	Also write a DASH manifest (.mpd)	Kirjoita myös DASH-manifesti (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Sekvenssiä ei ole auki. Kaksoisnapsauta sekvenssiä Projekti-paneelissa.
 	English (US)	Englanti (Yhdysvallat)

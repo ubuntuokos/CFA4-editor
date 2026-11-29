@@ -3930,6 +3930,14 @@
 	Segment Length	సెగ్మెంట్ పొడవు
 	None ticked: one size, the output's. Sizes taller than the output are left out.	ఏదీ ఎంచుకోలేదు: ఒకే పరిమాణం, అవుట్‌పుట్ పరిమాణం. అవుట్‌పుట్ కంటే ఎత్తైన పరిమాణాలు వదిలివేయబడతాయి.
 	Taller than the output: left out	అవుట్‌పుట్ కంటే ఎత్తైనది: వదిలివేయబడుతుంది
+	Write the shown caption tracks as WebVTT subtitles	కనిపించే శీర్షిక ట్రాక్‌లను WebVTT ఉపశీర్షికలుగా రాయండి
+	e.g. en	ఉదా. te
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	ప్రతి వరుస జాబితా చేసిన ఆడియో ట్రాక్‌లను మాత్రమే కలిపే అదనపు ధ్వని, ఉదా. A2,A3.
+	Add Sound	ధ్వనిని జోడించు
+	Remove Sound	ధ్వనిని తీసివేయి
+	Audio Language	ఆడియో భాష
+	Sounds	ధ్వనులు
+	Sound {n}	ధ్వని {n}
 	Also write a DASH manifest (.mpd)	DASH మ్యానిఫెస్ట్ (.mpd) కూడా రాయండి
 	No sequence open. Double-click a sequence in the Project panel.	సీక్వెన్స్ ఏదీ తెరవబడలేదు. ప్రాజెక్ట్ ప్యానెల్‌లోని సీక్వెన్స్‌పై రెండుసార్లు క్లిక్ చేయండి.
 	English (US)	ఇంగ్లీష్ (US)

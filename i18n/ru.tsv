@@ -3716,6 +3716,14 @@
 	Segment Length	Длина сегмента
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Ничего не отмечено: один размер, размер вывода. Размеры выше вывода пропускаются.
 	Taller than the output: left out	Выше вывода: пропускается
+	Write the shown caption tracks as WebVTT subtitles	Записать видимые дорожки субтитров как субтитры WebVTT
+	e.g. en	напр. ru
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Каждая строка — дополнительный звук, в котором смешаны только перечисленные аудиодорожки, например A2,A3.
+	Add Sound	Добавить звук
+	Remove Sound	Удалить звук
+	Audio Language	Язык звука
+	Sounds	Звуки
+	Sound {n}	Звук {n}
 	Also write a DASH manifest (.mpd)	Также записать манифест DASH (.mpd)
 	#	#
 	'{name}' already exists. Replace it?	«{name}» уже существует. Заменить?

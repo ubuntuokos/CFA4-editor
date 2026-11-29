@@ -3696,6 +3696,14 @@
 	Segment Length	Segmentlänge
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Nichts angehakt: eine Größe, die der Ausgabe. Größen, die höher als die Ausgabe sind, werden ausgelassen.
 	Taller than the output: left out	Höher als die Ausgabe: wird ausgelassen
+	Write the shown caption tracks as WebVTT subtitles	Sichtbare Untertitelspuren als WebVTT-Untertitel schreiben
+	e.g. en	z. B. de
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Jede Zeile ist ein weiterer Ton, der nur die genannten Audiospuren mischt, etwa A2,A3.
+	Add Sound	Ton hinzufügen
+	Remove Sound	Ton entfernen
+	Audio Language	Tonsprache
+	Sounds	Töne
+	Sound {n}	Ton {n}
 	Also write a DASH manifest (.mpd)	Zusätzlich ein DASH-Manifest (.mpd) schreiben
 
 # ---------------------------------------------------------------------------------------------

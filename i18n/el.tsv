@@ -3600,6 +3600,14 @@
 	Segment Length	Διάρκεια τμήματος
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Τίποτα επιλεγμένο: ένα μέγεθος, αυτό της εξόδου. Τα μεγέθη που είναι ψηλότερα από την έξοδο παραλείπονται.
 	Taller than the output: left out	Ψηλότερο από την έξοδο: παραλείπεται
+	Write the shown caption tracks as WebVTT subtitles	Εγγραφή των ορατών κομματιών λεζάντων ως υπότιτλοι WebVTT
+	e.g. en	π.χ. el
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Κάθε γραμμή είναι ένας επιπλέον ήχος που μιξάρει μόνο τα αναφερόμενα κομμάτια ήχου, π.χ. A2,A3.
+	Add Sound	Προσθήκη ήχου
+	Remove Sound	Αφαίρεση ήχου
+	Audio Language	Γλώσσα ήχου
+	Sounds	Ήχοι
+	Sound {n}	Ήχος {n}
 	Also write a DASH manifest (.mpd)	Εγγραφή και μανιφέστου DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Δεν υπάρχει ανοιχτή ακολουθία. Κάντε διπλό κλικ σε μια ακολουθία στο πάνελ Έργου.
 	English (US)	Αγγλικά (ΗΠΑ)

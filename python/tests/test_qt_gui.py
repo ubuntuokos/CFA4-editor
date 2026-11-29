@@ -2631,6 +2631,58 @@ def test_export_hls_ladder_and_segment_length(app):
     dlg.deleteLater()
 
 
+def test_export_hls_subtitles_and_sounds(app):
+    """#233: HLS shows the subtitle switch, the full mix's language and a table of further sounds;
+    each reaches the engine once changed, and the sounds' tracks show as A1, A2…"""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.sequence = {"id": 1, "audio": [{"id": 40}, {"id": 41}, {"id": 42}]}
+    subs = dlg.findChild(QtWidgets.QCheckBox, "export.video.hlsSubtitles")
+    lang = dlg.findChild(QtWidgets.QLineEdit, "export.video.hlsAudioLanguage")
+    table = dlg.findChild(QtWidgets.QTableWidget, "export.video.hlsAudioRenditions")
+    add = dlg.findChild(QtWidgets.QPushButton, "export.video.hlsAudioRenditions.add")
+    remove = dlg.findChild(QtWidgets.QPushButton, "export.video.hlsAudioRenditions.remove")
+    assert subs is dlg.hls_subtitles and lang is dlg.hls_audio_language and table is dlg.hls_audio and add and remove
+    assert subs.isChecked(), "on by default"
+    assert dlg.video_form.labelForField(subs).text() == "Subtitles"
+    assert dlg.video_form.labelForField(dlg.hls_audio_box).text() == "Sounds"
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not subs.isHidden() and not lang.isHidden() and not dlg.hls_audio_box.isHidden()
+    # the resolved settings are shown (track ids as timeline names) and not sent while untouched
+    dlg._show_settings({"hlsSubtitles": False, "hlsAudioLanguage": "en", "hlsAudioRenditions": [{"name": "Commentary", "language": "en", "tracks": [41, 42], "default": False}]})
+    assert not subs.isChecked() and lang.text() == "en"
+    assert [table.item(0, c).text() for c in range(3)] == ["Commentary", "en", "A2,A3"]
+    p = dlg.params()
+    assert "hlsSubtitles" not in p and "hlsAudioLanguage" not in p and "hlsAudioRenditions" not in p
+    subs.setChecked(True)
+    lang.setText("hu")
+    lang.textEdited.emit("hu")
+    add.click()
+    assert table.rowCount() == 2 and table.item(1, 0).text() == "Sound 2"
+    table.item(1, 2).setText("A1, 42")
+    p = dlg.params()
+    assert p["hlsSubtitles"] is True and p["hlsAudioLanguage"] == "hu"
+    assert p["hlsAudioRenditions"] == [{"name": "Commentary", "language": "en", "tracks": ["A2", "A3"]}, {"name": "Sound 2", "language": "", "tracks": ["A1", 42]}]
+    table.setCurrentCell(0, 0)
+    remove.click()
+    assert [r["name"] for r in dlg.params()["hlsAudioRenditions"]] == ["Sound 2"]
+    dlg._show_settings({"hlsAudioRenditions": []})  # touched: the user's rows are kept
+    assert table.rowCount() == 1
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert subs.isHidden() and "hlsAudioRenditions" not in dlg.params() and "hlsSubtitles" not in dlg.params()
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""

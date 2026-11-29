@@ -3673,6 +3673,14 @@
 	Segment Length	Дължина на сегмента
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Нищо отметнато: един размер, този на изхода. Размерите, по-високи от изхода, се пропускат.
 	Taller than the output: left out	По-висок от изхода: пропуска се
+	Write the shown caption tracks as WebVTT subtitles	Записване на видимите писти за надписи като субтитри WebVTT
+	e.g. en	напр. bg
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Всеки ред е допълнителен звук, който смесва само изброените аудиописти, например A2,A3.
+	Add Sound	Добавяне на звук
+	Remove Sound	Премахване на звук
+	Audio Language	Език на звука
+	Sounds	Звуци
+	Sound {n}	Звук {n}
 	Also write a DASH manifest (.mpd)	Записване и на манифест DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Няма отворена последователност. Щракнете двукратно върху последователност в панела „Проект“.
 	English (US)	Английски (САЩ)

@@ -3555,6 +3555,14 @@
 	Segment Length	Délka segmentu
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Nic nezaškrtnuto: jedna velikost, velikost výstupu. Velikosti vyšší než výstup se vynechají.
 	Taller than the output: left out	Vyšší než výstup: vynechá se
+	Write the shown caption tracks as WebVTT subtitles	Zapsat viditelné stopy titulků jako titulky WebVTT
+	e.g. en	např. cs
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Každý řádek je další zvuk, který mísí jen uvedené zvukové stopy, například A2,A3.
+	Add Sound	Přidat zvuk
+	Remove Sound	Odebrat zvuk
+	Audio Language	Jazyk zvuku
+	Sounds	Zvuky
+	Sound {n}	Zvuk {n}
 	Also write a DASH manifest (.mpd)	Zapsat také manifest DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Není otevřena žádná sekvence. Poklepejte na sekvenci v panelu Projekt.
 	English (US)	English (US)

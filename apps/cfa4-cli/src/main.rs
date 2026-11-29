@@ -98,7 +98,8 @@ SUBCOMMANDS
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
          [--scale f] [--quality 0-100] [--no-audio] [--dash] [--segment-seconds n] [--queue]
-         [--hls-ladder auto|1080,720:2500,...] [--allow-offline]
+         [--hls-ladder auto|1080,720:2500,...] [--hls-audio 'Name:lang:A2,A3;...']
+         [--hls-audio-language lang] [--no-subtitles] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -110,7 +111,11 @@ SUBCOMMANDS
                                 next to an HLS export; --segment-seconds 1-30 sets the HLS segment
                                 length (6 by default); --hls-ladder writes several HLS sizes
                                 (auto = 1080p, 720p, 480p and 360p; heights, each optionally
-                                with :kbit/s; sizes above the sequence are left out); --queue
+                                with :kbit/s; sizes above the sequence are left out);
+                                --hls-audio adds HLS sounds that mix only some audio tracks
+                                (name:language:tracks, ';' between sounds, '*' before the default
+                                one); --hls-audio-language sets the full mix's language;
+                                --no-subtitles leaves the HLS WebVTT subtitles out; --queue
                                 adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
@@ -570,6 +575,15 @@ async fn cli() {
             }
             if let Some(v) = a.opt("--segment-seconds") {
                 p["hlsSegmentSeconds"] = parse_value(v); // 1-30 (validated by the export command)
+            }
+            if let Some(v) = a.opt("--hls-audio") {
+                p["hlsAudioRenditions"] = json!(v); // Name:lang:A2,A3;… (validated by the export command)
+            }
+            if let Some(v) = a.opt("--hls-audio-language") {
+                p["hlsAudioLanguage"] = json!(v);
+            }
+            if a.flag("--no-subtitles") {
+                p["hlsSubtitles"] = json!(false);
             }
             if let Some(v) = a.opt("--hls-ladder") {
                 p["hlsLadder"] = json!(v); // auto | off | 1080,720:2500 (validated by the export command)

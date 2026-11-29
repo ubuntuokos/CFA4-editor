@@ -25,6 +25,8 @@ const VALUED: &[&str] = &[
     "--gpu-rendering",
     "--segment-seconds",
     "--hls-ladder",
+    "--hls-audio",
+    "--hls-audio-language",
     "--profile",
     "--expect",
     "--contact-sheet",

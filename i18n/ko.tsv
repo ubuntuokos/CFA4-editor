@@ -3689,6 +3689,14 @@
 	Segment Length	세그먼트 길이
 	None ticked: one size, the output's. Sizes taller than the output are left out.	선택 안 함: 출력 크기 하나만 만듭니다. 출력보다 높은 크기는 제외됩니다.
 	Taller than the output: left out	출력보다 높음: 제외됨
+	Write the shown caption tracks as WebVTT subtitles	표시된 자막 트랙을 WebVTT 자막으로 쓰기
+	e.g. en	예: ko
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	각 행은 나열한 오디오 트랙만 믹스하는 추가 사운드입니다(예: A2,A3).
+	Add Sound	사운드 추가
+	Remove Sound	사운드 제거
+	Audio Language	오디오 언어
+	Sounds	사운드
+	Sound {n}	사운드 {n}
 	Also write a DASH manifest (.mpd)	DASH 매니페스트(.mpd)도 기록
 
 # ---------------------------------------------------------------------------------------------

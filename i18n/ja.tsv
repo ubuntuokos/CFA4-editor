@@ -3723,6 +3723,14 @@
 	Segment Length	セグメントの長さ
 	None ticked: one size, the output's. Sizes taller than the output are left out.	チェックなし：出力と同じサイズを1つだけ書き出します。出力より大きいサイズは書き出されません。
 	Taller than the output: left out	出力より大きいため除外
+	Write the shown caption tracks as WebVTT subtitles	表示中の字幕トラックを WebVTT 字幕として書き出す
+	e.g. en	例: ja
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	各行は、指定したオーディオトラックだけをミックスした追加の音声です（例: A2,A3）。
+	Add Sound	音声を追加
+	Remove Sound	音声を削除
+	Audio Language	音声の言語
+	Sounds	音声
+	Sound {n}	音声 {n}
 	Also write a DASH manifest (.mpd)	DASH マニフェスト (.mpd) も書き出す
 
 # ---------------------------------------------------------------------------------------------

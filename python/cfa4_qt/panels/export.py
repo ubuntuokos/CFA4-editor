@@ -592,6 +592,34 @@ class ExportDialog(QDialog):
         self.hls_segment_seconds.setRange(1, 30)
         self.hls_segment_seconds.setValue(HLS_SEGMENT_SECONDS)
         self.hls_segment_seconds.setSuffix(" s")
+        # #233: the caption tracks as WebVTT subtitles, and further sounds mixing some audio tracks
+        self.hls_subtitles = QCheckBox(tr("Write the shown caption tracks as WebVTT subtitles"), self)
+        self.hls_subtitles.setObjectName("export.video.hlsSubtitles")
+        self.hls_subtitles.setChecked(True)
+        self.hls_audio_language = QLineEdit(self)
+        self.hls_audio_language.setObjectName("export.video.hlsAudioLanguage")
+        self.hls_audio_language.setPlaceholderText(tr("e.g. en"))
+        self.hls_audio_box = QWidget(self)
+        self.hls_audio_box.setObjectName("export.video.hlsAudioRenditionsBox")
+        audio_col = QVBoxLayout(self.hls_audio_box)
+        audio_col.setContentsMargins(0, 0, 0, 0)
+        self.hls_audio = QTableWidget(0, 3, self.hls_audio_box)
+        self.hls_audio.setObjectName("export.video.hlsAudioRenditions")
+        self.hls_audio.setHorizontalHeaderLabels([tr("Name"), tr("Language"), tr("Audio Tracks")])
+        self.hls_audio.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.hls_audio.verticalHeader().setVisible(False)
+        self.hls_audio.setToolTip(tr("Each row is a further sound that mixes only the listed audio tracks, such as A2,A3."))
+        self.hls_audio.setMaximumHeight(120)
+        audio_col.addWidget(self.hls_audio)
+        audio_buttons = QHBoxLayout()
+        self.hls_audio_add = QPushButton(tr("Add Sound"), self.hls_audio_box)
+        self.hls_audio_add.setObjectName("export.video.hlsAudioRenditions.add")
+        self.hls_audio_remove = QPushButton(tr("Remove Sound"), self.hls_audio_box)
+        self.hls_audio_remove.setObjectName("export.video.hlsAudioRenditions.remove")
+        audio_buttons.addWidget(self.hls_audio_add)
+        audio_buttons.addWidget(self.hls_audio_remove)
+        audio_buttons.addStretch(1)
+        audio_col.addLayout(audio_buttons)
         # MXF OP1a: the caption track as closed captions in an ANC data track (ST 436-1, CEA-608/708)
         self.mxf_anc = QCheckBox(tr("Write the captions as ANC data (CEA-608/708)"), self)
         self.mxf_anc.setObjectName("export.video.mxfAncCaptions")
@@ -699,6 +727,9 @@ class ExportDialog(QDialog):
         fv.addRow(tr("DASH Manifest"), self.dash_manifest)
         fv.addRow(tr("Variants"), self.hls_ladder_box)
         fv.addRow(tr("Segment Length"), self.hls_segment_seconds)
+        fv.addRow(tr("Subtitles"), self.hls_subtitles)
+        fv.addRow(tr("Audio Language"), self.hls_audio_language)
+        fv.addRow(tr("Sounds"), self.hls_audio_box)
         fv.addRow(tr("DNx Coding"), self.dnx_ffmpeg)
         fv.addRow(tr("Closed Captions"), self.mxf_anc)
         fv.addRow(tr("AS-02"), self.mxf_as02)
@@ -927,6 +958,11 @@ class ExportDialog(QDialog):
         for b in self.hls_ladder.values():
             b.toggled.connect(lambda _on: self._touch("hlsLadder"))
         self.hls_segment_seconds.valueChanged.connect(lambda _v: self._touch("hlsSegmentSeconds"))
+        self.hls_subtitles.toggled.connect(lambda _on: self._touch("hlsSubtitles"))
+        self.hls_audio_language.textEdited.connect(lambda _t: self._touch("hlsAudioLanguage"))
+        self.hls_audio.itemChanged.connect(lambda _i: self._touch("hlsAudioRenditions"))
+        self.hls_audio_add.clicked.connect(self._add_hls_sound)
+        self.hls_audio_remove.clicked.connect(self._remove_hls_sound)
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
@@ -1207,7 +1243,8 @@ class ExportDialog(QDialog):
         rows["mxfVideoCodec"] = fmt in MXF_FORMATS
         rows["alpha"] = supports_alpha(fmt, self._choice("proresProfile"), self._choice("cineformProfile"), self._choice("dpxBitDepth"))
         rows["quality"] = enc in QUALITY_FORMATS
-        rows["dashManifest"] = rows["hlsLadder"] = rows["hlsSegmentSeconds"] = fmt == "hls"
+        for key in ("dashManifest", "hlsLadder", "hlsSegmentSeconds", "hlsSubtitles", "hlsAudioLanguage", "hlsAudioRenditions"):
+            rows[key] = fmt == "hls"
         rows["mxfAncCaptions"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") != "d10"
         rows["dnxFfmpegCompat"] = enc == "dnxhr"
         rows["mxfAs02"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") not in ("d10", "xdcamHd422")
@@ -1259,6 +1296,9 @@ class ExportDialog(QDialog):
             "dashManifest": self.dash_manifest,
             "hlsLadder": self.hls_ladder_box,
             "hlsSegmentSeconds": self.hls_segment_seconds,
+            "hlsSubtitles": self.hls_subtitles,
+            "hlsAudioLanguage": self.hls_audio_language,
+            "hlsAudioRenditions": self.hls_audio_box,
             "mxfAncCaptions": self.mxf_anc,
             "dnxFfmpegCompat": self.dnx_ffmpeg,
             "mxfAs02": self.mxf_as02,
@@ -1289,6 +1329,64 @@ class ExportDialog(QDialog):
             self.hls_segment_seconds.setValue(secs)
             self.hls_segment_seconds.blockSignals(False)
 
+    def _audio_track_names(self) -> dict[int, str]:
+        """The open sequence's audio track ids and their timeline names (A1, A2…)."""
+        tracks = (self.sequence or {}).get("audio")
+        out: dict[int, str] = {}
+        for i, t in enumerate(tracks if isinstance(tracks, list) else []):
+            if isinstance(t, dict) and isinstance(t.get("id"), int):
+                out[t["id"]] = f"A{i + 1}"
+        return out
+
+    def _show_hls_sounds(self, settings: dict[str, Any]) -> None:
+        """The subtitle switch, the full mix's language and the further sounds, where not changed here."""
+        if "hlsSubtitles" not in self.touched and isinstance(settings.get("hlsSubtitles"), bool):
+            self.hls_subtitles.blockSignals(True)
+            self.hls_subtitles.setChecked(settings["hlsSubtitles"])
+            self.hls_subtitles.blockSignals(False)
+        if "hlsAudioLanguage" not in self.touched and isinstance(settings.get("hlsAudioLanguage"), str):
+            self.hls_audio_language.setText(settings["hlsAudioLanguage"])
+        sounds = settings.get("hlsAudioRenditions")
+        if "hlsAudioRenditions" not in self.touched and isinstance(sounds, list):
+            names = self._audio_track_names()
+            self.hls_audio.blockSignals(True)
+            self.hls_audio.setRowCount(0)
+            for r in sounds:
+                if not isinstance(r, dict):
+                    continue
+                tracks = r.get("tracks") if isinstance(r.get("tracks"), list) else []
+                row = self.hls_audio.rowCount()
+                self.hls_audio.insertRow(row)
+                cells = (str(r.get("name") or ""), str(r.get("language") or ""), ",".join(names.get(t, str(t)) for t in tracks if isinstance(t, int)))
+                for col, text in enumerate(cells):
+                    self.hls_audio.setItem(row, col, QTableWidgetItem(text))
+            self.hls_audio.blockSignals(False)
+
+    def _add_hls_sound(self) -> None:
+        row = self.hls_audio.rowCount()
+        self.hls_audio.blockSignals(True)
+        self.hls_audio.insertRow(row)
+        for col, text in enumerate((fmt("Sound {n}", n=row + 1), "", "")):
+            self.hls_audio.setItem(row, col, QTableWidgetItem(text))
+        self.hls_audio.blockSignals(False)
+        self.hls_audio.setCurrentCell(row, 2)
+        self._touch("hlsAudioRenditions")
+
+    def _remove_hls_sound(self) -> None:
+        row = self.hls_audio.currentRow()
+        if 0 <= row < self.hls_audio.rowCount():
+            self.hls_audio.removeRow(row)
+            self._touch("hlsAudioRenditions")
+
+    def hls_audio_params(self) -> list[dict[str, Any]]:
+        """The further sounds as the engine's ``hlsAudioRenditions`` (tracks as A1, A2… or ids)."""
+        out: list[dict[str, Any]] = []
+        for row in range(self.hls_audio.rowCount()):
+            cell = [(self.hls_audio.item(row, col).text() if self.hls_audio.item(row, col) else "").strip() for col in range(3)]
+            tracks: list[Any] = [int(t) if t.isdigit() else t for t in (x.strip() for x in cell[2].split(",")) if t]
+            out.append({"name": cell[0], "language": cell[1], "tracks": tracks})
+        return out
+
     def _limit_hls_ladder(self, out_height: Any) -> None:
         """Ladder sizes taller than the output are left out of the export, so they are disabled."""
         tall = out_height if isinstance(out_height, int) and not isinstance(out_height, bool) and out_height > 0 else None
@@ -1316,6 +1414,7 @@ class ExportDialog(QDialog):
                 box.setChecked(settings[key])
                 box.blockSignals(False)
         self._show_hls(settings)
+        self._show_hls_sounds(settings)
         for key, t in self.as11_text.items():
             if key not in self.touched and isinstance(settings.get(key), str) and settings[key] != t.toPlainText():
                 t.blockSignals(True)
@@ -1603,6 +1702,12 @@ class ExportDialog(QDialog):
             p["hlsLadder"] = self.hls_ladder_params()
         if rows["hlsSegmentSeconds"] and "hlsSegmentSeconds" in self.touched:
             p["hlsSegmentSeconds"] = self.hls_segment_seconds.value()
+        if rows["hlsSubtitles"] and "hlsSubtitles" in self.touched:
+            p["hlsSubtitles"] = self.hls_subtitles.isChecked()
+        if rows["hlsAudioLanguage"] and "hlsAudioLanguage" in self.touched:
+            p["hlsAudioLanguage"] = self.hls_audio_language.text().strip()
+        if rows["hlsAudioRenditions"] and "hlsAudioRenditions" in self.touched:
+            p["hlsAudioRenditions"] = self.hls_audio_params()
         if rows["mxfAncCaptions"] and "mxfAncCaptions" in self.touched:
             p["mxfAncCaptions"] = self.mxf_anc.isChecked()
         if rows["dnxFfmpegCompat"] and "dnxFfmpegCompat" in self.touched:

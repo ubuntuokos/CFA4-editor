@@ -3668,6 +3668,14 @@
 	Segment Length	Panjang segmen
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Tidak ada yang dicentang: satu ukuran, ukuran output. Ukuran yang lebih tinggi dari output dilewati.
 	Taller than the output: left out	Lebih tinggi dari output: dilewati
+	Write the shown caption tracks as WebVTT subtitles	Tulis trek teks yang ditampilkan sebagai subtitel WebVTT
+	e.g. en	mis. id
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Setiap baris adalah suara tambahan yang hanya memadukan trek audio yang tercantum, misalnya A2,A3.
+	Add Sound	Tambah suara
+	Remove Sound	Hapus suara
+	Audio Language	Bahasa audio
+	Sounds	Suara
+	Sound {n}	Suara {n}
 	Also write a DASH manifest (.mpd)	Tulis juga manifes DASH (.mpd)
 
 # ---------------------------------------------------------------------------------------------

@@ -3600,6 +3600,14 @@
 	Segment Length	分段長度
 	None ticked: one size, the output's. Sizes taller than the output are left out.	未勾選任何項目：僅輸出一種尺寸，即輸出尺寸。高於輸出的尺寸將略過。
 	Taller than the output: left out	高於輸出：略過
+	Write the shown caption tracks as WebVTT subtitles	將顯示的字幕軌寫成 WebVTT 字幕
+	e.g. en	例如 zh
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	每一列是一個額外的聲音，只混合所列的音訊軌，例如 A2,A3。
+	Add Sound	新增聲音
+	Remove Sound	移除聲音
+	Audio Language	音訊語言
+	Sounds	聲音
+	Sound {n}	聲音 {n}
 	Also write a DASH manifest (.mpd)	同時寫入 DASH 清單 (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	沒有開啟的序列。請在「專案」面板中按兩下一個序列。
 	English (US)	English (US)

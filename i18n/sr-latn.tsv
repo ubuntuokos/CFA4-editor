@@ -3641,6 +3641,14 @@
 	Segment Length	Dužina segmenta
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Ništa nije označeno: jedna veličina, ona izlaza. Veličine više od izlaza se izostavljaju.
 	Taller than the output: left out	Viša od izlaza: izostavlja se
+	Write the shown caption tracks as WebVTT subtitles	Upiši vidljive trake titlova kao WebVTT titlove
+	e.g. en	npr. sr
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Svaki red je dodatni zvuk koji meša samo navedene audio trake, npr. A2,A3.
+	Add Sound	Dodaj zvuk
+	Remove Sound	Ukloni zvuk
+	Audio Language	Jezik zvuka
+	Sounds	Zvukovi
+	Sound {n}	Zvuk {n}
 	Also write a DASH manifest (.mpd)	Upiši i DASH manifest (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Nijedna sekvenca nije otvorena. Dvaput kliknite sekvencu na panelu Projekat.
 	English (US)	Engleski (SAD)

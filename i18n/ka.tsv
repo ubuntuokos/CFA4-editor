@@ -3717,6 +3717,14 @@
 	Segment Length	სეგმენტის ხანგრძლივობა
 	None ticked: one size, the output's. Sizes taller than the output are left out.	არაფერია მონიშნული: ერთი ზომა, გამოტანის ზომა. გამოტანაზე მაღალი ზომები გამოტოვებულია.
 	Taller than the output: left out	გამოტანაზე მაღალია: გამოტოვებულია
+	Write the shown caption tracks as WebVTT subtitles	ხილული სუბტიტრების ტრეკების ჩაწერა WebVTT სუბტიტრებად
+	e.g. en	მაგ. ka
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	თითოეული სტრიქონი დამატებითი ხმაა, რომელიც მხოლოდ ჩამოთვლილ აუდიოტრეკებს ურევს, მაგ. A2,A3.
+	Add Sound	ხმის დამატება
+	Remove Sound	ხმის წაშლა
+	Audio Language	ხმის ენა
+	Sounds	ხმები
+	Sound {n}	ხმა {n}
 	Also write a DASH manifest (.mpd)	ასევე ჩაიწეროს DASH მანიფესტი (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	მიმდევრობა არ არის გახსნილი. ორჯერ დააწკაპუნეთ მიმდევრობაზე პროექტის პანელში.
 	English (US)	ინგლისური (აშშ)

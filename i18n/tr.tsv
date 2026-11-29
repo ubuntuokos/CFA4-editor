@@ -3622,6 +3622,14 @@
 	Segment Length	Segment uzunluğu
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Hiçbiri işaretli değil: tek boyut, çıktının boyutu. Çıktıdan yüksek boyutlar atlanır.
 	Taller than the output: left out	Çıktıdan yüksek: atlanır
+	Write the shown caption tracks as WebVTT subtitles	Görünen altyazı izlerini WebVTT altyazısı olarak yaz
+	e.g. en	ör. tr
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Her satır yalnızca listelenen ses izlerini karıştıran ek bir sestir, örneğin A2,A3.
+	Add Sound	Ses ekle
+	Remove Sound	Sesi kaldır
+	Audio Language	Ses dili
+	Sounds	Sesler
+	Sound {n}	Ses {n}
 	Also write a DASH manifest (.mpd)	Ayrıca bir DASH manifestosu (.mpd) yaz
 	No sequence open. Double-click a sequence in the Project panel.	Açık sekans yok. Proje panelinde bir sekansa çift tıklayın.
 	English (US)	English (US)

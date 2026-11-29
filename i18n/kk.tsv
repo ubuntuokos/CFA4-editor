@@ -3979,6 +3979,14 @@
 	Segment Length	Сегмент ұзақтығы
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Ештеңе белгіленбеген: бір өлшем, шығыстың өлшемі. Шығыстан биік өлшемдер өткізіліп жіберіледі.
 	Taller than the output: left out	Шығыстан биік: өткізіліп жіберіледі
+	Write the shown caption tracks as WebVTT subtitles	Көрінетін субтитр жолдарын WebVTT субтитрлері ретінде жазу
+	e.g. en	мыс. kk
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Әр жол тек аталған аудиожолдарды араластыратын қосымша дыбыс, мысалы A2,A3.
+	Add Sound	Дыбыс қосу
+	Remove Sound	Дыбысты жою
+	Audio Language	Дыбыс тілі
+	Sounds	Дыбыстар
+	Sound {n}	Дыбыс {n}
 	Also write a DASH manifest (.mpd)	DASH манифесін (.mpd) де жазу
 	No sequence open. Double-click a sequence in the Project panel.	Ешбір тізбек ашылмаған. «Жоба» панеліндегі тізбекті екі рет басыңыз.
 	English (US)	Ағылшын (АҚШ)

@@ -3618,6 +3618,14 @@
 	Segment Length	Segmentlengte
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Niets aangevinkt: één formaat, dat van de uitvoer. Formaten hoger dan de uitvoer worden overgeslagen.
 	Taller than the output: left out	Hoger dan de uitvoer: overgeslagen
+	Write the shown caption tracks as WebVTT subtitles	Zichtbare ondertitelsporen als WebVTT-ondertitels schrijven
+	e.g. en	bijv. nl
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Elke rij is een extra geluid dat alleen de genoemde audiosporen mengt, bijvoorbeeld A2,A3.
+	Add Sound	Geluid toevoegen
+	Remove Sound	Geluid verwijderen
+	Audio Language	Taal van het geluid
+	Sounds	Geluiden
+	Sound {n}	Geluid {n}
 	Also write a DASH manifest (.mpd)	Ook een DASH-manifest (.mpd) schrijven
 	No sequence open. Double-click a sequence in the Project panel.	Geen reeks open. Dubbelklik op een reeks in het projectpaneel.
 	English (US)	English (US)

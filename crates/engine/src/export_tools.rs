@@ -294,6 +294,17 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = p.get("hlsLadder").filter(|v| !v.is_null()) {
         settings.hls_ladder = hls_ladder_p(v).map_err(|e| bad(cmd, format!("hlsLadder: {e}")))?;
     }
+    if let Some(v) = bool_p(p, "hlsSubtitles") {
+        settings.hls_subtitles = v;
+    }
+    if let Some(v) = p.get("hlsAudioLanguage").filter(|v| !v.is_null()) {
+        settings.hls_audio_language = v.as_str().ok_or_else(|| bad(cmd, "hlsAudioLanguage: a language tag such as en"))?.trim().to_string();
+    }
+    if let Some(v) = p.get("hlsAudioRenditions").filter(|v| !v.is_null()) {
+        let seq = sequence_param(s, p, cmd).ok().and_then(|id| s.project.sequence(id));
+        let audio_tracks: Vec<cfa4_project::TrackId> = seq.map(|q| q.audio_tracks.iter().map(|t| t.id).collect()).unwrap_or_default();
+        settings.hls_audio_renditions = hls_audio_p(v, &audio_tracks).map_err(|e| bad(cmd, format!("hlsAudioRenditions: {e}")))?;
+    }
     if let Some(v) = crate::commands::checked_u32_p(p, "hlsSegmentSeconds", cmd)? {
         if v == 0 || v > cfa4_export::HLS_MAX_SEGMENT_SECONDS {
             return Err(bad(cmd, format!("hlsSegmentSeconds: 1 to {}", cfa4_export::HLS_MAX_SEGMENT_SECONDS)));
@@ -1702,6 +1713,79 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.queue.clear", "Clear Finished Exports", r#"{"all":bool=false}"#, always, queue_clear, true),
         spec("export.quick", "Quick Export", r#"{"preset":str?,"path":str?,"wait":bool?, …settings params}"#, has_seq, quick, true),
     ]
+}
+
+/// An audio track named the way the CLI and the Qt GUI show it, `A3` (the third audio track),
+/// or by its id (a number).
+fn audio_track_ref(v: &Value, audio_tracks: &[cfa4_project::TrackId]) -> std::result::Result<cfa4_project::TrackId, String> {
+    match v {
+        Value::Number(n) => n.as_u64().map(cfa4_project::TrackId).ok_or_else(|| format!("{n} is not a track id")),
+        Value::String(text) => {
+            let t = text.trim();
+            let n = t.strip_prefix(['A', 'a']).and_then(|n| n.parse::<usize>().ok()).ok_or_else(|| format!("\"{t}\" is not an audio track such as A2"))?;
+            n.checked_sub(1).and_then(|i| audio_tracks.get(i)).copied().ok_or_else(|| format!("the sequence has no audio track {t}"))
+        }
+        _ => Err("an audio track is A2 or a track id".into()),
+    }
+}
+
+/// The `hlsAudioRenditions` parameter: a text such as `"Commentary:en:A3,A4; Music::A5"` (name,
+/// language, audio tracks; renditions separated by `;`, a leading `*` makes one the default), or
+/// a list of `{name, language, tracks, default}` whose tracks are `A3` or track ids.
+fn hls_audio_p(v: &Value, audio_tracks: &[cfa4_project::TrackId]) -> std::result::Result<Vec<cfa4_export::HlsAudioRendition>, String> {
+    match v {
+        Value::String(text) => text
+            .split(';')
+            .map(str::trim)
+            .filter(|part| !part.is_empty())
+            .map(|part| {
+                let mut fields = part.splitn(3, ':');
+                let (name, language, tracks) = (fields.next().unwrap_or(""), fields.next(), fields.next());
+                let (Some(language), Some(tracks)) = (language, tracks) else {
+                    return Err(format!("\"{part}\" is not Name:language:A1,A2"));
+                };
+                let (default, name) = match name.trim().strip_prefix('*') {
+                    Some(rest) => (true, rest.trim()),
+                    None => (false, name.trim()),
+                };
+                let tracks = tracks
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|t| !t.is_empty())
+                    .map(|t| audio_track_ref(&Value::String(t.into()), audio_tracks))
+                    .collect::<std::result::Result<Vec<_>, String>>()?;
+                Ok(cfa4_export::HlsAudioRendition { name: name.to_string(), language: language.trim().to_string(), tracks, default })
+            })
+            .collect(),
+        Value::Array(items) => items
+            .iter()
+            .map(|item| {
+                let Value::Object(o) = item else { return Err("expected {name, language, tracks, default}".to_string()) };
+                if let Some(k) = o.keys().find(|k| !matches!(k.as_str(), "name" | "language" | "tracks" | "default")) {
+                    return Err(format!("unknown field `{k}`"));
+                }
+                let text = |k: &str| -> std::result::Result<String, String> {
+                    match o.get(k) {
+                        None | Some(Value::Null) => Ok(String::new()),
+                        Some(Value::String(s)) => Ok(s.trim().to_string()),
+                        Some(_) => Err(format!("`{k}` is text")),
+                    }
+                };
+                let tracks = match o.get("tracks") {
+                    Some(Value::Array(t)) => t.iter().map(|t| audio_track_ref(t, audio_tracks)).collect::<std::result::Result<Vec<_>, String>>()?,
+                    None | Some(Value::Null) => Vec::new(),
+                    Some(_) => return Err("`tracks` is a list such as [\"A2\"]".into()),
+                };
+                let default = match o.get("default") {
+                    None | Some(Value::Null) => false,
+                    Some(Value::Bool(b)) => *b,
+                    Some(_) => return Err("`default` is true or false".into()),
+                };
+                Ok(cfa4_export::HlsAudioRendition { name: text("name")?, language: text("language")?, tracks, default })
+            })
+            .collect(),
+        _ => Err("\"Name:language:A1,A2; …\" or a list of {name, language, tracks, default}".into()),
+    }
 }
 
 /// The `hlsLadder` parameter: `"auto"`, `"off"`, a text such as `"1080,720:2500"`, or a list of

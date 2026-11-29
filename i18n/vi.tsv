@@ -3560,6 +3560,14 @@
 	Segment Length	Độ dài phân đoạn
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Không chọn mục nào: một kích thước, bằng đầu ra. Các kích thước cao hơn đầu ra sẽ bị bỏ qua.
 	Taller than the output: left out	Cao hơn đầu ra: bị bỏ qua
+	Write the shown caption tracks as WebVTT subtitles	Ghi các rãnh phụ đề đang hiện thành phụ đề WebVTT
+	e.g. en	vd: vi
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Mỗi hàng là một âm thanh bổ sung chỉ trộn các rãnh âm thanh được liệt kê, ví dụ A2,A3.
+	Add Sound	Thêm âm thanh
+	Remove Sound	Xóa âm thanh
+	Audio Language	Ngôn ngữ âm thanh
+	Sounds	Âm thanh
+	Sound {n}	Âm thanh {n}
 	Also write a DASH manifest (.mpd)	Ghi thêm tệp kê khai DASH (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Chưa mở chuỗi nào. Hãy nhấp đúp vào một chuỗi trong bảng Dự án.
 	English (US)	Tiếng Anh (Mỹ)

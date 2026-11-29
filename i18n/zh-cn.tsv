@@ -3679,6 +3679,14 @@
 	Segment Length	分段时长
 	None ticked: one size, the output's. Sizes taller than the output are left out.	未勾选任何项：仅输出一种尺寸，即输出尺寸。高于输出的尺寸将被忽略。
 	Taller than the output: left out	高于输出：已忽略
+	Write the shown caption tracks as WebVTT subtitles	将显示的字幕轨道写为 WebVTT 字幕
+	e.g. en	例如 zh
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	每一行是一个额外的声音，只混合所列的音频轨道，例如 A2,A3。
+	Add Sound	添加声音
+	Remove Sound	移除声音
+	Audio Language	音频语言
+	Sounds	声音
+	Sound {n}	声音 {n}
 	Also write a DASH manifest (.mpd)	同时写出 DASH 清单 (.mpd)
 
 # ---------------------------------------------------------------------------------------------

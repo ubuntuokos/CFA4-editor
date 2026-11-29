@@ -3966,6 +3966,14 @@
 	Segment Length	Segmento trukmė
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Nieko nepažymėta: vienas dydis, išvesties. Už išvestį aukštesni dydžiai praleidžiami.
 	Taller than the output: left out	Aukštesnis už išvestį: praleidžiamas
+	Write the shown caption tracks as WebVTT subtitles	Įrašyti matomus subtitrų takelius kaip WebVTT subtitrus
+	e.g. en	pvz., lt
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Kiekviena eilutė – papildomas garsas, maišantis tik nurodytus garso takelius, pvz., A2,A3.
+	Add Sound	Pridėti garsą
+	Remove Sound	Šalinti garsą
+	Audio Language	Garso kalba
+	Sounds	Garsai
+	Sound {n}	Garsas {n}
 	Also write a DASH manifest (.mpd)	Taip pat įrašyti DASH manifestą (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Neatidaryta jokia seka. Dukart spustelėkite seką projekto skydelyje.
 	English (US)	Anglų (JAV)

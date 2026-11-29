@@ -1490,6 +1490,33 @@ fn hls_ladder_is_a_parameter() {
     }
 }
 
+#[test]
+fn hls_subtitles_and_audio_renditions_are_parameters() {
+    let mut s = demo();
+    let seq = s.state.active_sequence.unwrap();
+    let ids: Vec<u64> = s.project.sequence(seq).unwrap().audio_tracks.iter().map(|t| t.id.0).collect();
+    assert!(ids.len() >= 2, "the demo has two audio tracks");
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert_eq!(r["settings"]["hlsSubtitles"], true, "on by default");
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([]));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsSubtitles":false, "hlsAudioLanguage":" en "})).unwrap();
+    assert_eq!((r["settings"]["hlsSubtitles"].clone(), r["settings"]["hlsAudioLanguage"].clone()), (json!(false), json!("en")));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":"Commentary:en:A2; *Music::A1,a2"})).unwrap();
+    assert_eq!(
+        r["settings"]["hlsAudioRenditions"],
+        json!([
+            {"name":"Commentary", "language":"en", "tracks":[ids[1]], "default":false},
+            {"name":"Music", "language":"", "tracks":[ids[0], ids[1]], "default":true}
+        ])
+    );
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":[{"name":"C", "tracks":["A1", ids[1]]}]})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"][0]["tracks"], json!([ids[0], ids[1]]));
+    for bad in [json!("Commentary"), json!("C:en:A99"), json!("C:en:B1"), json!(5), json!([{"name":"C", "speed":1}]), json!([{"name":"C", "tracks":"A1"}])] {
+        assert!(s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":bad})).is_err(), "{bad} is refused");
+    }
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsAudioLanguage":3})).is_err());
+}
+
 /// #1004: MXF OP1a with `mxfAncCaptions` carries the caption track as ST 436-1 ANC data (one CDP
 /// per frame on VANC line 9): our reader gives the cues back, ffprobe sees the data stream next
 /// to the picture, the other ST 334-2 rates (#1065) work too, and other rates, OP-Atom and D-10 are

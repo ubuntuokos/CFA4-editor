@@ -3772,6 +3772,14 @@
 	Segment Length	Segmentlængde
 	None ticked: one size, the output's. Sizes taller than the output are left out.	Intet markeret: én størrelse, outputtets. Størrelser højere end outputtet udelades.
 	Taller than the output: left out	Højere end outputtet: udelades
+	Write the shown caption tracks as WebVTT subtitles	Skriv de viste undertekstspor som WebVTT-undertekster
+	e.g. en	f.eks. da
+	Each row is a further sound that mixes only the listed audio tracks, such as A2,A3.	Hver række er en ekstra lyd, der kun mikser de angivne lydspor, f.eks. A2,A3.
+	Add Sound	Tilføj lyd
+	Remove Sound	Fjern lyd
+	Audio Language	Lydsprog
+	Sounds	Lyde
+	Sound {n}	Lyd {n}
 	Also write a DASH manifest (.mpd)	Skriv også et DASH-manifest (.mpd)
 	No sequence open. Double-click a sequence in the Project panel.	Ingen sekvens er åben. Dobbeltklik på en sekvens i projektpanelet.
 	English (US)	Engelsk (USA)
