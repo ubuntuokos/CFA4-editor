@@ -121,6 +121,7 @@ szabadalommal védett formátumot.
 | Apple MACE 3:1 és 6:1 | dekódolás | `crates/mace` (az FFmpeg portja) | alap | függőben | | |
 | DSP Group TrueSpeech | dekódolás | `crates/truespeech` (az FFmpeg portja) | alap | függőben | | |
 | iLBC | dekódolás; `.lbc` fájlok olvasása | `crates/ilbc` (a WebRTC libilbc portja) | alap | függőben | | |
+| QCELP (QCELP-13K) | dekódolás; `.qcp` fájlok olvasása | `crates/qcelp` (az FFmpeg portja) | alap | függőben | | |
 | TTA (True Audio) | dekódolás; `.tta` és Matroska olvasása | `crates/tta` (a libtta portja) | alap | függőben | | |
 | NTT TwinVQ (VQF) | dekódolás; `.vqf`, `.vql`, `.vqe` fájlok olvasása | `crates/twinvq` (az FFmpeg vqf-demuxerének és TwinVQ-dekóderének portja) | alap | függőben | | |
 | Voxware MetaSound | dekódolás; WAV (0x0075) fájlok olvasása | `crates/twinvq` (az FFmpeg MetaSound-dekóderének portja) | alap | függőben | | |
@@ -162,5 +163,5 @@ szabadalommal védett formátumot.
 
 | Formátum | Irány | Komponens | Csomag | Eredmény | Dátum | Vizsgáló / forrás |
 |---|---|---|---|---|---|---|
-| FFmpeg-háttér: a fenti sorok „FFmpeg-háttér” bejegyzései és a csak FFmpeg-gel megnyitható formátumok | dekódolás (tartalékút a saját motor mögött, ADR 0005) | `crates/ffmpeg` (FFmpeg 9.0.2 alap-build); x264 / x265: `--restricted` build | alap; `--restricted` build: kiegészítő | függőben | | |
+| FFmpeg-háttér: a fenti sorok „FFmpeg-háttér” bejegyzései és a csak FFmpeg-gel megnyitható formátumok | dekódolás (tartalékút a saját motor mögött, ADR 0005) | `crates/ffmpeg` (a CFA4 FFmpeg alap-buildje); x264 / x265: `--restricted` build | alap; `--restricted` build: kiegészítő | függőben | | |
 | Smart Cut / Smart Render: H.264, HEVC, AV1, MPEG-2 videó | bitfolyam-elemzés (GOP-index), csomagmásolás, határ-újrakódolás (`crates/h264enc`) | `crates/smart-edit` | alap | függőben | | |

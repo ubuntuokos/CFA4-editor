@@ -9,9 +9,11 @@
 #[rustfmt::skip]
 pub mod cdf_default;
 #[rustfmt::skip]
+pub mod block_flags;
 pub mod block_tables;
 pub mod cdf_set;
 pub mod frame;
+pub mod intra_mode;
 pub mod obu;
 pub mod partition;
 pub mod seq;

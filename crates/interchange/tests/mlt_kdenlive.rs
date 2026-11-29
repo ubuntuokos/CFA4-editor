@@ -146,3 +146,104 @@ fn guides_become_sequence_markers() {
     let m: Vec<(String, i64)> = s.markers.iter().map(|m| (m.name.clone(), FrameRate::new(25, 1).frame_at(m.start))).collect();
     assert_eq!(m, vec![("Intro".to_string(), 50), ("Outro".to_string(), 250)]);
 }
+
+#[test]
+fn volume_effect_becomes_the_audio_clips_volume_level() {
+    // Kdenlive's Volume effect (`level` in dB, animated; data/effects/volume.xml): the first clip
+    // has keyframes (a linear, a smooth and a hold one, the last above CFA4's +15 dB limit), the
+    // second a plain number, the third a position counted from the end, which is not mapped
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1280" height="720"/>
+<producer id="c" in="0" out="249"><property name="mlt_service">avformat-novalidate</property><property name="resource">/m/a.mp4</property></producer>
+<producer id="black" in="0" out="9999"><property name="mlt_service">color</property><property name="resource">black</property></producer>
+<playlist id="pa">
+<entry producer="c" in="0" out="99"><filter><property name="mlt_service">volume</property><property name="kdenlive_id">volume</property><property name="level">0=-6;00:00:01.000~=0;50|=20</property></filter></entry>
+<entry producer="c" in="100" out="149"><filter><property name="mlt_service">volume</property><property name="kdenlive_id">volume</property><property name="level">-12</property></filter></entry>
+<entry producer="c" in="150" out="199"><filter><property name="mlt_service">volume</property><property name="kdenlive_id">volume</property><property name="level">0=0;-1=-20</property></filter></entry>
+</playlist>
+<tractor id="ta"><property name="kdenlive:audio_track">1</property><track producer="pa"/></tractor>
+<tractor id="main"><track producer="black"/><track producer="ta"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).unwrap();
+    let a = &seq(&imp).audio_tracks[0].items;
+    assert_eq!(a.len(), 3);
+    let r = FrameRate::new(25, 1);
+    let level = |i: usize| a[i].effect("volume").and_then(|e| e.param("level")).cloned().unwrap();
+    let first = level(0);
+    let keys: Vec<(i64, f64)> = first.keyframes.iter().map(|k| (r.frame_at(k.time), k.value.as_f64().unwrap())).collect();
+    assert_eq!(keys, vec![(0, -6.0), (25, 0.0), (50, 15.0)], "{first:?}");
+    assert_eq!(first.keyframes[1].interp, cfa4_project::Interpolation::AutoBezier);
+    assert_eq!(first.keyframes[2].interp, cfa4_project::Interpolation::Hold);
+    let second = level(1);
+    assert!(second.keyframes.is_empty());
+    assert_eq!(second.value.as_f64(), Some(-12.0));
+    // the third is left at the default and reported
+    assert!(level(2).keyframes.is_empty() && level(2).value.as_f64() == Some(0.0));
+    let warnings = format!("{rep:?}");
+    assert!(warnings.contains("+15 dB"), "{warnings}");
+    assert_eq!(warnings.matches("is not imported yet").count(), 1, "{warnings}");
+}
+
+/// KDN-20: effects the table maps become CFA4 effects with default settings, reported as stand-ins;
+/// an effect the table lists as having no equivalent, or one it lacks, is reported as not imported.
+#[test]
+fn table_effects_become_default_cfa4_effects() {
+    let filter = |id: &str| format!(r#"<filter><property name="mlt_service">{id}</property><property name="kdenlive_id">{id}</property></filter>"#);
+    let doc = format!(
+        r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1280" height="720"/>
+<producer id="c" in="0" out="249"><property name="mlt_service">avformat-novalidate</property><property name="resource">/m/a.mp4</property></producer>
+<producer id="black" in="0" out="9999"><property name="mlt_service">color</property><property name="resource">black</property></producer>
+<playlist id="pv">
+<entry producer="c" in="0" out="24">{invert}</entry>
+<entry producer="c" in="25" out="49">{boxblur}</entry>
+<entry producer="c" in="50" out="74">{shape}{nothing}</entry>
+<entry producer="c" in="75" out="99">{highpass}</entry>
+</playlist>
+<playlist id="pa"><entry producer="c" in="0" out="24">{highpass}</entry></playlist>
+<tractor id="ta"><property name="kdenlive:audio_track">1</property><track producer="pa"/></tractor>
+<tractor id="tv"><track producer="pv"/></tractor>
+<tractor id="main"><track producer="black"/><track producer="ta"/><track producer="tv"/></tractor></mlt>"#,
+        invert = filter("invert"),
+        boxblur = filter("boxblur"),
+        shape = filter("shape"),
+        nothing = filter("no-such-effect"),
+        highpass = filter("avfilter.highpass"),
+    );
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).unwrap_or_else(|e| panic!("{e}"));
+    let s = seq(&imp);
+    let v = &s.video_tracks[0].items;
+    assert_eq!(v.len(), 4);
+    assert!(v[0].effect("invert").is_some_and(|e| e.enabled), "{:?}", v[0].effects);
+    assert!(v[1].effect("gaussian_blur").is_some());
+    assert!(v[2].effects.iter().all(|e| e.effect != "gaussian_blur" && e.effect != "invert"));
+    // an audio effect on a video clip is not attached; on the audio clip it is
+    assert!(v[3].effect("highpass").is_none());
+    assert!(s.audio_tracks[0].items[0].effect("highpass").is_some());
+    let text = format!("{rep}");
+    assert!(text.contains("\"invert\" was imported as CFA4's"), "{text}");
+    assert!(text.contains("a similar effect"), "{text}");
+    assert!(text.contains("\"shape\" has no CFA4 equivalent"), "{text}");
+    assert!(text.contains("\"no-such-effect\" is not imported yet"), "{text}");
+    assert!(text.contains("\"avfilter.highpass\" is not imported yet"), "{text}");
+}
+
+/// KDN-46: a network resource is never opened or joined to the project folder; it is kept verbatim
+/// (the clip stays offline) and reported once, even when two clips use it.
+#[test]
+fn network_resource_is_reported_once_and_kept_verbatim() {
+    let doc = r#"<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" version="7.0.0" producer="main_bin">
+ <profile description="HD 1080p 25 fps" width="1920" height="1080" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="25" frame_rate_den="1" colorspace="709"/>
+ <producer id="remote" in="0" out="49"><property name="resource">https://example.com/clips/a.mp4</property><property name="mlt_service">avformat</property></producer>
+ <producer id="local" in="0" out="49"><property name="resource">b.mp4</property><property name="mlt_service">avformat</property></producer>
+ <playlist id="v1"><entry producer="remote" in="0" out="49"/><entry producer="remote" in="0" out="24"/><entry producer="local" in="0" out="49"/></playlist>
+ <tractor id="seq"><track producer="v1"/></tractor>
+</mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).unwrap_or_else(|e| panic!("{e}"));
+    let s = seq(&imp);
+    let keys: Vec<String> = non_empty(&s.video_tracks).iter().flat_map(|t| t.items.iter().map(|i| media_key(&imp.project, i.item))).collect();
+    assert_eq!(keys.len(), 3, "{rep}");
+    assert!(keys.iter().any(|k| k.contains("https://example.com/clips/a.mp4")), "{keys:?}");
+    assert!(!keys.iter().any(|k| k.contains("/proj/https")), "the URL was joined to the project folder: {keys:?}");
+    assert!(keys.iter().any(|k| k.ends_with("/proj/b.mp4")), "{keys:?}");
+    assert!(rep.mentions("network resource"), "{rep}");
+    assert_eq!(format!("{rep}").matches("network resource").count(), 1, "reported once: {rep}");
+}
