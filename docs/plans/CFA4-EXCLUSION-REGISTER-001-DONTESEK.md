@@ -49,6 +49,15 @@ után javasolhatja a bevonást, és arról is külön döntesz.
   - **C:** `LIC`, Kapu: nem, ellenőrzés nélkül, óvatosságból.
 - **Javaslat: A.** Az ellenőrzés egy licencvizsgálat, kód nem kell hozzá. Amíg nincs eredmény, a
   sor nem kerülhet a kapu alá.
+- **A licencvizsgálat eredménye (2026-11-29, az elfogadott A szerint):** az EC-donor
+  (`CFA4_effectcraft` @ `171e92b0`) `Cargo.lock`-ja a `storytold/craft-libs` gyűjteményre mutat; ott a
+  `crates/dwg` (`craft-dwg`) az `acadrust` 0.6.6 crate-et használja változatlanul. Az `acadrust`
+  (crates.io, `hakanaktt/acadrust`) tiszta Rust, licence MPL-2.0, „Incompatible With Secondary
+  Licenses” (Exhibit B) jelölés nélkül, tehát GPL-3-kompatibilis; a DWG-olvasó részei a MIT licencű
+  ACadSharpból származnak (`THIRD_PARTY_NOTICES.md`). Zárt vagy GPL-2.0-only komponens nincs benne.
+  **Besorolás: `INTEG`, Kapu: igen.** Bevonás csak külön terv, mérés és jóváhagyás után, külön
+  folyamatban (a híd ehhez saját gyermekfolyamat-workert ad), MPL-2.0 sorral a `docs/licensing.md`
+  §5 regiszterében.
 
 ## 4. EX-045 – MoviePy, Manim, VidGear (8 bites csővezeték)
 
@@ -105,7 +114,7 @@ után javasolhatja a bevonást, és arról is külön döntesz.
 |---|---|---|---|
 | EX-042 SpiffWorkflow | INTEG | igen | |
 | EX-049 OxiMedia | INTEG | igen | újraértékelés 2027 elején |
-| EX-058 DWG-híd | – | tulajdonosi döntés kell | előbb a mögöttes DWG-könyvtár licencvizsgálata |
+| EX-058 DWG-híd | INTEG | igen | a licencvizsgálat után (2026-11-29): `acadrust`, MPL-2.0, nyílt |
 | EX-045 MoviePy, Manim, VidGear | MIN | tulajdonosi döntés kell | mozis láncban nem; más útvonalon tételenként (D2) |
 | EX-046 Movis | MIN | tulajdonosi döntés kell | mint fent |
 | EX-050 Natron | PLAT, ELÉR | nem | új döntés kell az átvételhez (ADR 0003) |

@@ -100,16 +100,18 @@ A „Kapu” oszlop értéke: `igen`, `nem` vagy `tulajdonosi döntés kell`. Ha
 | EX-055 | Ubuntu `libdav2d1` csomag (0.0.1) | ELÉR | igen | AV2-dekódolás; a dav2d rögzített commitról épül | `docs/adr/ADR-0010-av2-external-decoder.md` | kizárva |
 | EX-056 | AMF Video Quality Enhancer (`vf_vqe_amf`) és `frc_amf` | ELÉR | igen | FFmpeg-build; csak Windowson épül | `docs/plans/CFA4-FFMPEG-9.1-001.md` | kizárva |
 | EX-057 | Sony RAW X-OCN AMA Plugin (nablet) | ELÉR, LIC | nem | kamera-RAW; zárt, csak macOS-re és Windowsra; Linuxos SDK esetén új tulajdonosi döntés a BRAW-kivétel mintájára | `docs/plans/CFA4-PROCODEC-002-2026-11-11.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
-| EX-058 | Az upstream segédkönyvtár-gyűjtemény opcionális DWG-hídja (MPL-2.0, harmadik fél) | INTEG | tulajdonosi döntés kell | donor-átvétel; előbb a mögöttes DWG-könyvtár licencvizsgálata, utána besorolás (nyílt: `INTEG`, Kapu: igen; zárt: `LIC`, Kapu: nem) | `docs/plans/CFA4-VFX-001-VFX-0B-DONOR-LICENCE-AUDIT.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29) | kizárva |
+| EX-058 | Az upstream segédkönyvtár-gyűjtemény (`craft-libs`) opcionális DWG-hídja (`craft-dwg`) és a mögötte álló `acadrust` 0.6.6 crate | INTEG | igen | DWG↔DXF átalakítás; a licencvizsgálat (2026-11-29) szerint az `acadrust` tiszta Rust, MPL-2.0 (Exhibit B nélkül, GPL-3-kompatibilis), benne MIT licencű ACadSharp-eredetű kód; bevonás csak külön folyamatban (a híd saját gyermekfolyamat-workerrel jön), a regiszter sorával | `docs/plans/CFA4-VFX-001-VFX-0B-DONOR-LICENCE-AUDIT.md`; `docs/plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md` (2026-11-29, 3. pont) | kizárva |
 
 ## Tulajdonosi döntések a besorolásokról
 
 A 2026-11-29-i döntések ([CFA4-EXCLUSION-REGISTER-001-DONTESEK](plans/CFA4-EXCLUSION-REGISTER-001-DONTESEK.md),
-a javaslatok szerint elfogadva): EX-042 és EX-049 `INTEG`, Kapu: igen; EX-050 és EX-057 Kapu: nem.
+a javaslatok szerint elfogadva): EX-042 és EX-049 `INTEG`, Kapu: igen; EX-050 és EX-057 Kapu: nem; EX-058 a licencvizsgálat után `INTEG`, Kapu: igen.
+
+Az EX-058 (DWG-híd) a jóváhagyott 3/A pont szerinti licencvizsgálat után `INTEG`, Kapu: igen
+(2026-11-29; a mögöttes `acadrust` nyílt licencű).
 
 Továbbra is tulajdonosi döntéshez kötött:
 
-- **EX-058 DWG-híd:** a mögöttes DWG-könyvtár licencvizsgálata után kap végleges besorolást.
 - **EX-045, EX-046 (8 bites Python-videókönyvtárak):** a mozis láncban nem használhatók; más
   útvonalon tételenként dönt a tulajdonos (D2).
 
