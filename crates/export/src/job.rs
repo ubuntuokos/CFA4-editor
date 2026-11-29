@@ -652,6 +652,7 @@ impl Exporter {
                         self.pipe.w,
                         self.pipe.h,
                         self.pipe.rate,
+                        self.settings.field_order != crate::FieldOrder::Progressive,
                         audio.as_ref(),
                         channels,
                         &chapters,

@@ -5,7 +5,7 @@
 use cfa4_time::FrameRate;
 use serde::{Deserialize, Serialize};
 
-use crate::settings::{AudioCodec, AudioSettings, BitrateMode, MxfVideoCodec, Scaling};
+use crate::settings::{AudioCodec, AudioSettings, BitrateMode, FieldOrder, MxfVideoCodec, Scaling};
 use crate::{ExportSettings, Format};
 
 /// A named set of export settings (`path` and `range` are left empty).
@@ -115,6 +115,15 @@ fn bluray(size: (u32, u32), rate: FrameRate) -> ExportSettings {
     s.max_bitrate_kbps = Some(35_000);
     s.keyframe_distance = Some(((f64::from(rate.num as u32) / f64::from(rate.den as u32)) * 0.5).round() as u32);
     s.audio.bitrate_kbps = 384;
+    s
+}
+
+/// An interlaced Blu-ray Disc folder: like [`bluray`], top field first, `rate` the frame rate (half of
+/// the field rate the disc lists).
+fn bluray_interlaced(size: (u32, u32), rate: FrameRate) -> ExportSettings {
+    let mut s = bluray(size, rate);
+    s.field_order = FieldOrder::UpperFirst;
+    s.keyframe_distance = Some(if rate.num == 25 { 12 } else { 15 });
     s
 }
 
@@ -343,6 +352,18 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
             bc,
             "Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers",
             bluray((1280, 720), FrameRate::new(60000, 1001)),
+        ),
+        p(
+            "Blu-ray 1080i50",
+            bc,
+            "Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 25 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers",
+            bluray_interlaced((1920, 1080), FrameRate::new(25, 1)),
+        ),
+        p(
+            "Blu-ray 1080i59.94",
+            bc,
+            "Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 29.97 fps, 25 Mbps average (35 Mbps peak), GOP 15, AC-3 384 kbps, chapters from the sequence's Chapter markers",
+            bluray_interlaced((1920, 1080), FrameRate::new(30000, 1001)),
         ),
         p("MPEG-2 Transport Stream HD 1080", bc, "MPEG-2 video 1920×1080, 18 Mbps average, AAC 192 kbps, .ts", mpeg2("ts", Some((1920, 1080)), 18_000, 192)),
         p("DCP 2K Flat", "Digital Cinema", "SMPTE DCP folder: JPEG 2000 1998×1080 (1.85:1), 5.1 24-bit 48 kHz PCM", dcp("2k", "flat")),

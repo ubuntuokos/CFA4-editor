@@ -1943,7 +1943,7 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
         }
         let bd = Mpeg2Container::of(s) == Mpeg2Container::Bdmv;
         if bd {
-            mpeg_out::bd_picture(w, h, rate)?;
+            mpeg_out::bd_picture(w, h, rate, s.field_order != FieldOrder::Progressive)?;
             if s.mpeg2_422 {
                 return Err(ExportError::Unsupported("Blu-ray video is MPEG-2 Main Profile 4:2:0".into()));
             }

@@ -206,36 +206,53 @@ struct BdStage {
     spec: cfa4_bluray::DiscSpec,
 }
 
-/// The picture format of a Blu-ray export written with the MPEG-2 encoder: progressive 1920 x 1080
-/// at 23.976 or 24 fps, or 1280 x 720 at 23.976, 24, 50 or 59.94 fps (the BD-ROM list of the BDA
-/// white paper; 1080i and the SD formats are interlaced and need interlaced coding).
-pub(crate) fn bd_picture(w: u32, h: u32, rate: FrameRate) -> Result<(cfa4_bluray::VideoFormat, cfa4_bluray::FrameRate)> {
+/// The picture format of a Blu-ray export written with the MPEG-2 encoder (the BD-ROM list of the BDA
+/// white paper): progressive 1920 x 1080 at 23.976 / 24 fps, 1280 x 720 at 23.976 / 24 / 50 / 59.94 fps,
+/// interlaced 1920 x 1080 at 25 / 29.97 frames (50 / 59.94 fields), and the SD formats 720 x 576 at 25 and
+/// 720 x 480 at 29.97 frames, interlaced. The returned rate code of an interlaced format is the field rate.
+pub(crate) fn bd_picture(w: u32, h: u32, rate: FrameRate, interlaced: bool) -> Result<(cfa4_bluray::VideoFormat, cfa4_bluray::FrameRate)> {
     use cfa4_bluray::{FrameRate as Fr, VideoFormat as Vf};
+    let bad = |what: &str| {
+        Err(ExportError::Unsupported(format!(
+            "Blu-ray pictures are {what}, not {w}x{h} at {} ({}): set the frame size, rate and field order",
+            rate.label(),
+            if interlaced { "interlaced" } else { "progressive" }
+        )))
+    };
+    if interlaced {
+        return match (w, h, rate.num, rate.den) {
+            (1920, 1080, 25, 1) => Ok((Vf::P1080i, Fr::F50)),
+            (1920, 1080, 30000, 1001) => Ok((Vf::P1080i, Fr::F59_94)),
+            (720, 576, 25, 1) => Ok((Vf::P576i, Fr::F50)),
+            (720, 480, 30000, 1001) => Ok((Vf::P480i, Fr::F59_94)),
+            _ => bad("interlaced 1920x1080 at 25 / 29.97 fps, 720x576 at 25 fps or 720x480 at 29.97 fps"),
+        };
+    }
     let code = match (rate.num, rate.den) {
         (24000, 1001) => Fr::F23_976,
         (24, 1) => Fr::F24,
         (50, 1) => Fr::F50,
         (60000, 1001) => Fr::F59_94,
-        _ => {
-            return Err(ExportError::Unsupported(format!(
-                "Blu-ray video runs at 23.976, 24, 50 or 59.94 fps (progressive), not {}: set the frame rate",
-                rate.label()
-            )));
-        }
+        _ => return bad("progressive at 23.976, 24, 50 or 59.94 fps (1080p: 23.976 / 24 fps only)"),
     };
     match (w, h, code) {
         (1920, 1080, Fr::F23_976 | Fr::F24) => Ok((Vf::P1080p, code)),
         (1280, 720, _) => Ok((Vf::P720p, code)),
-        _ => Err(ExportError::Unsupported(format!(
-            "Blu-ray pictures are 1920x1080 at 23.976 / 24 fps or 1280x720 at 23.976 / 24 / 50 / 59.94 fps, not {w}x{h} at {}: set the frame size and rate",
-            rate.label()
-        ))),
+        _ => bad("progressive 1920x1080 at 23.976 / 24 fps or 1280x720 at 23.976 / 24 / 50 / 59.94 fps"),
     }
 }
 
 /// The disc description of a Blu-ray export; `chapters` are 90 kHz offsets of the chapter markers.
-pub(crate) fn bd_spec(w: u32, h: u32, rate: FrameRate, audio: Option<&MpegAudio>, channels: usize, chapters: &[u64]) -> Result<cfa4_bluray::DiscSpec> {
-    let (format, rate) = bd_picture(w, h, rate)?;
+pub(crate) fn bd_spec(
+    w: u32,
+    h: u32,
+    rate: FrameRate,
+    interlaced: bool,
+    audio: Option<&MpegAudio>,
+    channels: usize,
+    chapters: &[u64],
+) -> Result<cfa4_bluray::DiscSpec> {
+    let (format, rate) = bd_picture(w, h, rate, interlaced)?;
     let audio = match audio {
         None => Vec::new(),
         Some(MpegAudio::Ac3(enc)) => {

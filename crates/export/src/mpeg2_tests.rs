@@ -692,6 +692,58 @@ fn a_blu_ray_folder_has_bdmv_files_that_libbluray_and_ffprobe_read() {
 }
 
 #[test]
+fn an_interlaced_blu_ray_folder_lists_the_field_rate_and_reads_back_interlaced() {
+    let (p, seq, m) = project();
+    let dir = tmp("bdmv_i");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        frame_size: Some((720, 576)),
+        frame_rate: Some(FrameRate::new(25, 1)),
+        field_order: crate::FieldOrder::UpperFirst,
+        ..bluray_settings(&dir)
+    };
+    s.validate().unwrap();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let bdmv = Path::new(&dir).join("BDMV");
+    // the clip information lists 576i and the field rate code (50), not the frame rate
+    let clpi = std::fs::read(bdmv.join("CLIPINF/00000.clpi")).unwrap();
+    let hay = |needle: &[u8]| clpi.windows(needle.len()).any(|w| w == needle);
+    assert!(hay(&[0x02, 0x26]), "MPEG-2, 576i, 50 fields");
+    if let Ok(out) = Command::new("ffprobe")
+        .args([
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=codec_name,width,height,field_order",
+            "-of",
+            "csv=p=0",
+            bdmv.join("STREAM/00000.m2ts").to_str().unwrap(),
+        ])
+        .output()
+    {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(text.contains("mpeg2video,720,576") && (text.contains(",tt") || text.contains(",tb")), "{text}");
+    }
+    // interlaced 720p is not a disc format
+    let go = |f: &dyn Fn(&mut ExportSettings)| {
+        let mut s = bluray_settings(&dir);
+        f(&mut s);
+        export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string()
+    };
+    assert!(
+        go(&|s| {
+            s.field_order = crate::FieldOrder::UpperFirst;
+            s.frame_size = Some((1280, 720));
+            s.frame_rate = Some(FrameRate::new(50, 1));
+        })
+        .contains("interlaced")
+    );
+}
+
+#[test]
 fn blu_ray_refuses_what_a_disc_cannot_play() {
     let (p, seq, m) = project();
     let dir = tmp("bdrefused");

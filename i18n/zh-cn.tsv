@@ -5011,3 +5011,7 @@
 	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1280×720, 逐行, 59.94 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 30, AC-3 384 kbps, 章节来自序列的章节标记
 	Blu-ray folder (BDMV)	Blu-ray 文件夹 (BDMV)
 	Blu-ray folder	Blu-ray 文件夹
+	Blu-ray 1080i50	Blu-ray 1080i50
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 25 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1920×1080, 隔行, 25 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 12, AC-3 384 kbps, 章节来自序列的章节标记
+	Blu-ray 1080i59.94	Blu-ray 1080i59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 29.97 fps, 25 Mbps average (35 Mbps peak), GOP 15, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1920×1080, 隔行, 29.97 fps, 25 Mbps (平均), 35 Mbps (峰值), GOP 15, AC-3 384 kbps, 章节来自序列的章节标记

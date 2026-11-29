@@ -98,7 +98,8 @@ pub enum FrameRate {
 }
 
 impl FrameRate {
-    /// One frame (or, for interlaced video, one frame of two fields) in 90 kHz ticks.
+    /// One picture period of the rate code in 90 kHz ticks (for interlaced formats the code is the field
+    /// rate: use [`Video::frame_ticks`] for a frame).
     pub fn frame_ticks(self) -> u32 {
         match self {
             FrameRate::F23_976 => 3754,
@@ -111,6 +112,13 @@ impl FrameRate {
     }
 }
 
+impl VideoFormat {
+    /// Whether the format codes interlaced pictures (480i, 576i, 1080i): its rate code is the field rate.
+    pub fn interlaced(self) -> bool {
+        matches!(self, VideoFormat::P480i | VideoFormat::P576i | VideoFormat::P1080i)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Video {
     pub codec: VideoCodec,
@@ -118,6 +126,13 @@ pub struct Video {
     pub rate: FrameRate,
     /// 16:9 (else 4:3).
     pub widescreen: bool,
+}
+
+impl Video {
+    /// One frame (two fields for interlaced video) in 90 kHz ticks.
+    pub fn frame_ticks(&self) -> u32 {
+        self.rate.frame_ticks() * if self.format.interlaced() { 2 } else { 1 }
+    }
 }
 
 /// Audio coding of one stream.

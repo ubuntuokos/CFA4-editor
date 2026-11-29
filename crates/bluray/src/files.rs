@@ -69,7 +69,7 @@ pub(crate) fn build(spec: &DiscSpec, scan: ClipScan) -> Result<Authored> {
         return Err(Error::Spec(format!("the clip carries {} audio streams, the spec describes {}", audio_pids.len(), spec.audio.len())));
     }
     let in_time = u32::try_from(scan.first_pts / 2).map_err(|_| Error::Spec("the presentation start is beyond 2^32 ticks of 45 kHz".into()))?;
-    let out_time = u32::try_from((scan.last_pts + u64::from(spec.video.rate.frame_ticks())) / 2)
+    let out_time = u32::try_from((scan.last_pts + u64::from(spec.video.frame_ticks())) / 2)
         .map_err(|_| Error::Spec("the presentation end is beyond 2^32 ticks of 45 kHz".into()))?;
     let marks = chapter_marks(spec, in_time, out_time);
     let playlist = mpls(spec, &scan, in_time, out_time, &marks)?;

@@ -5007,3 +5007,7 @@
 	Blu-ray Disc folder (BDMV): MPEG-2 1280×720 progressive at 59.94 fps, 25 Mbps average (35 Mbps peak), GOP 30, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1280×720, 프로그레시브, 59.94 fps, 25 Mbps (평균), 35 Mbps (최대), GOP 30, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
 	Blu-ray folder (BDMV)	Blu-ray 폴더 (BDMV)
 	Blu-ray folder	Blu-ray 폴더
+	Blu-ray 1080i50	Blu-ray 1080i50
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 25 fps, 25 Mbps average (35 Mbps peak), GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1920×1080, 인터레이스, 25 fps, 25 Mbps (평균), 35 Mbps (최대), GOP 12, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
+	Blu-ray 1080i59.94	Blu-ray 1080i59.94
+	Blu-ray Disc folder (BDMV): MPEG-2 1920×1080 interlaced at 29.97 fps, 25 Mbps average (35 Mbps peak), GOP 15, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1920×1080, 인터레이스, 29.97 fps, 25 Mbps (평균), 35 Mbps (최대), GOP 15, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
