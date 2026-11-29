@@ -17,7 +17,7 @@ from ..i18n import N_, tr
 
 # Lookahead: (label, engine value, the level it needs); "default" leaves the encoder's own choice
 LOOKAHEAD: tuple[tuple[str, str, int], ...] = (
-    (N_("Encoder default"), "default", 0),
+    (N_("Default"), "default", 0),
     (N_("Off"), "off", 1),
     ("1", "1", 1),
     ("2", "2", 2),
@@ -35,18 +35,16 @@ class HardwareTuningRows(QObject):
         super().__init__(parent)
         self.form = form
         self.caps: dict[str, Any] = {}
-        self.quality = QComboBox(parent)
+        self.quality = QCheckBox(tr("Ultra high quality"), parent)
         self.quality.setObjectName("export.video.hwTuning")
-        self.quality.addItem(tr("High quality"), "highQuality")
-        self.quality.addItem(tr("Ultra high quality"), "ultraHighQuality")
         self.lookahead = QComboBox(parent)
         self.lookahead.setObjectName("export.video.hwLookahead")
         self.uni_b = QCheckBox(tr("Uni-directional B pictures"), parent)
         self.uni_b.setObjectName("export.video.hwUniDirectionalB")
-        form.addRow(tr("Quality tuning"), self.quality)
+        form.addRow(self.quality)
         form.addRow(tr("Lookahead level"), self.lookahead)
         form.addRow(self.uni_b)
-        self.quality.currentIndexChanged.connect(lambda _i: self.changed.emit("hwTuning"))
+        self.quality.toggled.connect(lambda _on: self.changed.emit("hwTuning"))
         self.lookahead.currentIndexChanged.connect(lambda _i: self.changed.emit("hwLookahead"))
         self.uni_b.toggled.connect(lambda _on: self.changed.emit("hwUniDirectionalB"))
         self.sync(False)
@@ -83,7 +81,7 @@ class HardwareTuningRows(QObject):
         """Engine parameters of the rows the user changed (only the rows that are showing)."""
         out: dict[str, Any] = {}
         if "hwTuning" in touched and self.visible("hwTuning"):
-            out["hwTuning"] = self.quality.currentData()
+            out["hwTuning"] = "ultraHighQuality" if self.quality.isChecked() else "highQuality"
         if "hwLookahead" in touched and self.visible("hwLookahead") and self.lookahead.currentData() is not None:
             out["hwLookahead"] = self.lookahead.currentData()
         if "hwUniDirectionalB" in touched and self.visible("hwUniDirectionalB"):
@@ -93,15 +91,15 @@ class HardwareTuningRows(QObject):
     def show(self, tuning: Any, touched: set[str]) -> None:
         """Show the resolved ``hardwareTuning`` in the rows the user has not changed."""
         t = tuning if isinstance(tuning, dict) else {}
-        for key, w, value in (
-            ("hwTuning", self.quality, t.get("quality", "highQuality")),
-            ("hwLookahead", self.lookahead, t.get("lookahead", "default")),
-        ):
-            i = w.findData(value)
-            if key not in touched and i >= 0 and i != w.currentIndex():
-                w.blockSignals(True)
-                w.setCurrentIndex(i)
-                w.blockSignals(False)
+        if "hwTuning" not in touched:
+            self.quality.blockSignals(True)
+            self.quality.setChecked(t.get("quality") == "ultraHighQuality")
+            self.quality.blockSignals(False)
+        i = self.lookahead.findData(t.get("lookahead", "default"))
+        if "hwLookahead" not in touched and i >= 0 and i != self.lookahead.currentIndex():
+            self.lookahead.blockSignals(True)
+            self.lookahead.setCurrentIndex(i)
+            self.lookahead.blockSignals(False)
         if "hwUniDirectionalB" not in touched and isinstance(t.get("uniDirectionalB"), bool):
             self.uni_b.blockSignals(True)
             self.uni_b.setChecked(t["uniDirectionalB"])

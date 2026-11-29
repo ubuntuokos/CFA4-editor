@@ -58,7 +58,7 @@ def test_untouched_rows_send_nothing_and_touched_ones_send_their_choice(app: Any
     rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
     rows.sync(True)
     assert rows.params(set()) == {}
-    rows.quality.setCurrentIndex(rows.quality.findData("ultraHighQuality"))
+    rows.quality.setChecked(True)
     rows.lookahead.setCurrentIndex(rows.lookahead.findData("3"))
     rows.uni_b.setChecked(True)
     assert rows.params({"hwTuning", "hwLookahead", "hwUniDirectionalB"}) == {"hwTuning": "ultraHighQuality", "hwLookahead": "3", "hwUniDirectionalB": True}
@@ -72,7 +72,7 @@ def test_changes_are_reported_by_key(app: Any) -> None:
     rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 1, "uniDirectionalB": True})
     seen: list[str] = []
     rows.changed.connect(seen.append)
-    rows.quality.setCurrentIndex(1)
+    rows.quality.setChecked(True)
     rows.uni_b.setChecked(True)
     rows.lookahead.setCurrentIndex(1)
     assert seen == ["hwTuning", "hwUniDirectionalB", "hwLookahead"]
@@ -83,8 +83,8 @@ def test_resolved_tuning_is_shown_in_untouched_rows_only(app: Any) -> None:
     rows.set_caps({"ultraHighQuality": True, "maxLookaheadLevel": 3, "uniDirectionalB": True})
     rows.sync(True)
     rows.show({"quality": "ultraHighQuality", "lookahead": "2", "uniDirectionalB": True}, set())
-    assert (rows.quality.currentData(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == ("ultraHighQuality", "2", True)
+    assert (rows.quality.isChecked(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == (True, "2", True)
     # a preset without them clears the rows the user left alone, and keeps the one they changed
     rows.show({}, {"hwLookahead"})
     rows.show({"quality": "highQuality", "lookahead": "default", "uniDirectionalB": False}, {"hwLookahead"})
-    assert (rows.quality.currentData(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == ("highQuality", "2", False)
+    assert (rows.quality.isChecked(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == (False, "2", False)

@@ -3971,6 +3971,13 @@
    "crate": "cfa4-export",
    "kind": "struct",
    "module": "lib.rs",
+   "name": "HardwareCaps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
    "name": "HwEncodeStats"
   },
   {
@@ -4105,6 +4112,27 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "HardwareEncoding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareLookahead"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareQuality"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "HardwareTuning"
   },
   {
    "class": "other",
@@ -8874,6 +8902,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "frame_span",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "hardware_caps",
    "to": "cfa4-export"
   },
   {
