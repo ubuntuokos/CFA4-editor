@@ -4116,6 +4116,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "DvdPulldown"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "struct",
    "module": "settings.rs",
    "name": "ExportMetadata"

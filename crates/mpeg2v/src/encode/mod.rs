@@ -782,7 +782,8 @@ impl Encoder {
         w.put((self.cfg.intra_dc_precision - 8) as u32, 2);
         let progressive = self.cfg.interlaced.is_none();
         w.put(3, 2); // picture_structure: frame
-        let (tff, rff) = if self.cfg.pulldown { pulldown_flags(self.gop_first + u64::from(tref)) } else { (self.cfg.interlaced == Some(FieldOrder::TopFirst), false) };
+        let (tff, rff) =
+            if self.cfg.pulldown { pulldown_flags(self.gop_first + u64::from(tref)) } else { (self.cfg.interlaced == Some(FieldOrder::TopFirst), false) };
         w.put(tff as u32, 1); // top_field_first
         w.put(progressive as u32, 1); // frame_pred_frame_dct
         w.put(0, 1); // concealment_motion_vectors

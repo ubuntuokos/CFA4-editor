@@ -55,6 +55,7 @@ fn audio_attr(a: &Audio) -> [u8; 8] {
         AudioKind::Ac3 => 0,
         AudioKind::Mpeg => 2,
         AudioKind::Lpcm => 4,
+        AudioKind::Dts => 6,
     };
     let channels = a.channels.clamp(1, 8) - 1;
     b[0] = mode << 5 | u8::from(a.language.is_some()) << 2;
@@ -67,7 +68,7 @@ fn audio_attr(a: &Audio) -> [u8; 8] {
             }) << 6
                 | u8::from(a.lpcm_rate == 96_000) << 4
         }
-        AudioKind::Ac3 => 0xC0,
+        AudioKind::Ac3 | AudioKind::Dts => 0xC0,
         AudioKind::Mpeg => 0,
     } | channels;
     if let Some(l) = a.language {
@@ -95,6 +96,11 @@ fn playback_time(spec: &TitleSetSpec, ticks: u32) -> u32 {
     spec.timing.timecode(ticks)
 }
 
+/// The title's time codes: drop-frame for a soft-pulldown stream (one that has repeated fields).
+fn title_time(spec: &TitleSetSpec, vobus: &[Vobu], ticks: u32) -> u32 {
+    if vobus.iter().any(|v| v.repeated_fields > 0) { spec.timing.timecode_drop(ticks) } else { spec.timing.timecode(ticks) }
+}
+
 /// A program chain with one program per cell: no menu, no subpictures, `Exit` after the last cell.
 fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id: u16, with_commands: Option<&[[u8; 8]]>) -> Vec<u8> {
     let n = cells.len();
@@ -102,7 +108,7 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     let total = scan_vobus.last().map_or(0, |v| v.e_ptm).wrapping_sub(scan_vobus.first().map_or(0, |v| v.s_ptm));
     p[2] = n as u8;
     p[3] = n as u8;
-    put32(&mut p, 4, playback_time(spec, total));
+    put32(&mut p, 4, title_time(spec, scan_vobus, total));
     for (i, _) in spec.audio.iter().take(8).enumerate() {
         // stream available, sub-stream (or stream) number
         p[0x0C + 2 * i] = 0x80 | i as u8;
@@ -136,7 +142,13 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     for cell in cells {
         let (Some(first), Some(last)) = (scan_vobus.get(cell.start), scan_vobus.get(cell.end.wrapping_sub(1))) else { continue };
         let mut e = [0u8; 24];
-        put_timecode(&mut e, 4, playback_time(spec, last.e_ptm.wrapping_sub(first.s_ptm)));
+        // the cell category's STC discontinuity bit (bit 1 of the first byte): this cell does not
+        // continue the time of the one before
+        let before = cell.start.checked_sub(1).and_then(|i| scan_vobus.get(i));
+        if before.is_some_and(|prev| stc_break(prev, first, spec.timing.frame_ticks())) {
+            e[0] |= 0x02;
+        }
+        put_timecode(&mut e, 4, title_time(spec, scan_vobus, last.e_ptm.wrapping_sub(first.s_ptm)));
         e[8..12].copy_from_slice(&first.first.to_be_bytes());
         e[12..16].copy_from_slice(&(first.first + first.sectors.saturating_sub(1)).to_be_bytes());
         e[16..20].copy_from_slice(&last.first.to_be_bytes());
@@ -155,6 +167,13 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     put16(&mut p, 0xE8, cp as u16);
     put16(&mut p, 0xEA, pos as u16);
     p
+}
+
+/// Whether `next` starts a new system time clock: its first picture is not within two pictures of
+/// where `prev` ended.
+fn stc_break(prev: &Vobu, next: &Vobu, frame: u32) -> bool {
+    let gap = i64::from(next.s_ptm.wrapping_sub(prev.e_ptm) as i32);
+    gap.unsigned_abs() > 2 * u64::from(frame)
 }
 
 fn put_timecode(b: &mut [u8], at: usize, v: u32) {
@@ -460,4 +479,39 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
         ifo.extend_from_slice(t);
     }
     ifo
+}
+
+#[cfg(test)]
+mod d4_tests {
+    use super::*;
+    use crate::Timing;
+
+    fn vobu(s: u32, e: u32) -> Vobu {
+        let mut v = Vobu::default();
+        (v.s_ptm, v.e_ptm) = (s, e);
+        v
+    }
+
+    #[test]
+    fn a_cell_that_does_not_continue_the_time_is_an_stc_discontinuity() {
+        let f = Timing::Ntsc.frame_ticks();
+        // continuous, with a rounding step: no break
+        assert!(!stc_break(&vobu(0, 45_045), &vobu(45_045, 90_000), f));
+        assert!(!stc_break(&vobu(0, 45_045), &vobu(45_045 + f, 90_000), f));
+        // a jump forward or back (a new clock after a cut) is one
+        assert!(stc_break(&vobu(0, 45_045), &vobu(1_000_000, 1_045_045), f));
+        assert!(stc_break(&vobu(1_000_000, 1_045_045), &vobu(0, 45_045), f));
+        // across the 32-bit wrap of the PTS the time still continues
+        assert!(!stc_break(&vobu(u32::MAX - 100_000, u32::MAX - 10), &vobu(u32::MAX - 10, 40_000), f));
+    }
+
+    #[test]
+    fn dts_and_mpeg_audio_have_their_own_attribute_modes() {
+        let a = |kind, channels| audio_attr(&Audio { kind, channels, language: Some(*b"hu"), lpcm_bits: 0, lpcm_rate: 0 });
+        // the coding mode is the top three bits: 0 AC-3, 2 MPEG-1, 4 LPCM, 6 DTS
+        assert_eq!([a(AudioKind::Ac3, 6)[0] >> 5, a(AudioKind::Mpeg, 2)[0] >> 5, a(AudioKind::Dts, 6)[0] >> 5], [0, 2, 6]);
+        let dts = a(AudioKind::Dts, 6);
+        assert_eq!((dts[1] & 7, dts[2], dts[3]), (5, b'h', b'u'), "six channels are 5, then the language");
+        assert_eq!(dts[1] >> 6, 3, "48 kHz, no dynamic range control");
+    }
 }

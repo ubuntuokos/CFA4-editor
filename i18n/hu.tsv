@@ -2014,6 +2014,8 @@
 # MPEG-2 export settings
 	Constant quantiser	Állandó kvantáló
 	Container	Konténer
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps)	Soft (23,976 kép/s)
 # menu long tail, frontend side (4.8)
 	 (unavailable)	 (nem érhető el)
 	Avid Log Exchange	Avid Log Exchange

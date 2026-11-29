@@ -13,9 +13,12 @@
 //! program chain whose chapters are its programs and cells; no interleaving or angles. Menus
 //! ([`DiscMenus`], [`write_disc_with_menus`]): a title menu in `VIDEO_TS.VOB` and an optional
 //! chapter menu in `VTS_01_0.VOB`, each a still picture with a sub-picture and buttons whose
-//! actions are VM commands. Subtitles (D2), several titles and angles (D3) and pulldown (D4) are
+//! actions are VM commands. Subtitles (D2) and several titles and angles (D3) are
 //! later phases of the plan.
-//! The picture duration of a VOBU ignores repeat_first_field (3:2 pulldown).
+//! The duration of a VOBU counts the fields its pictures show: a frame picture with
+//! `repeat_first_field` (soft pulldown, D4) shows three. Where a cell starts a new system time
+//! clock (its first VOBU does not continue the last one's time), the cell is marked as an STC
+//! discontinuity.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -77,6 +80,22 @@ impl Timing {
     }
 }
 
+impl Timing {
+    /// Like [`Timing::timecode`], with drop-frame counting for 29.97 fps (frame numbers 0 and 1 are
+    /// skipped at every minute that is not a multiple of ten), so the hours, minutes and seconds
+    /// follow the wall clock; the 25 fps time code has no such thing. Used for soft pulldown.
+    pub fn timecode_drop(self, ticks: u32) -> u32 {
+        if self == Timing::Pal {
+            return self.timecode(ticks);
+        }
+        let n = (u64::from(ticks) + u64::from(self.frame_ticks()) / 2) / u64::from(self.frame_ticks());
+        let (d, m) = (n / 17_982, n % 17_982);
+        let total = n + 18 * d + if m < 2 { 0 } else { 2 * ((m - 2) / 1_798) };
+        let bcd = |v: u64| (((v / 10) << 4) | (v % 10)) as u32;
+        bcd(total / 108_000 % 100) << 24 | bcd(total / 1_800 % 60) << 16 | bcd(total / 30 % 60) << 8 | (bcd(total % 30) | 0xC0)
+    }
+}
+
 /// How an audio stream is carried.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AudioKind {
@@ -86,6 +105,8 @@ pub enum AudioKind {
     Lpcm = 1,
     /// MPEG-1 audio in stream 0xC0 + n.
     Mpeg = 2,
+    /// DTS in private stream 1, sub-stream 0x88 + n.
+    Dts = 3,
 }
 
 /// One audio stream, in the order the muxer was given them (the n-th of its kind is sub-stream n).

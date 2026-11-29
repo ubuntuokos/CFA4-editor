@@ -126,10 +126,16 @@ pub(crate) fn dvd_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v
 
 /// The DVD-Video timing and picture size of an export: 25 fps 720/704/352 x 576 (or 352 x 288),
 /// or 29.97 fps 720/704/352 x 480 (or 352 x 240).
-pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate) -> Result<cfa4_dvd::Timing> {
+pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate, pulldown: crate::DvdPulldown) -> Result<cfa4_dvd::Timing> {
+    let soft = pulldown == crate::DvdPulldown::Soft;
     let timing = match (rate.num, rate.den) {
-        (25, 1) => cfa4_dvd::Timing::Pal,
-        (30000, 1001) => cfa4_dvd::Timing::Ntsc,
+        (25, 1) if !soft => cfa4_dvd::Timing::Pal,
+        (30000, 1001) if !soft => cfa4_dvd::Timing::Ntsc,
+        // soft pulldown: 23.976 fps pictures on the NTSC disc
+        (24000, 1001) if soft => cfa4_dvd::Timing::Ntsc,
+        _ if soft => {
+            return Err(ExportError::Unsupported(format!("DVD-Video soft pulldown needs a 23.976 fps source, not {}: set the frame rate", rate.label())));
+        }
         _ => {
             return Err(ExportError::Unsupported(format!("DVD-Video runs at 25 fps (PAL) or 29.97 fps (NTSC), not {}: set the frame rate", rate.label())));
         }
@@ -153,7 +159,7 @@ pub(crate) fn dvd_spec(
     channels: usize,
     chapters: &[u64],
 ) -> Result<cfa4_dvd::TitleSetSpec> {
-    let timing = dvd_picture(w, h, rate)?;
+    let timing = dvd_picture(w, h, rate, settings.dvd_pulldown)?;
     let widescreen = dvd_aspect(w, h, settings.pixel_aspect) == cfa4_mpeg2v::encode::AspectRatio::Dar16x9;
     let bad_rate = |r: u32| ExportError::Unsupported(format!("DVD-Video audio runs at 48 kHz (LPCM also 96 kHz), not {r} Hz"));
     let audio = match audio {
@@ -240,6 +246,9 @@ pub(crate) struct MpegMux {
     /// (interleaved samples).
     pending: Vec<i32>,
     dvd: Option<DvdStage>,
+    /// Soft pulldown: the timestamps follow the fields the pictures show (2-3-2-3), not the
+    /// 23.976 fps picture rate.
+    pulldown: bool,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -254,6 +263,14 @@ fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
 fn to_90k(n: i64, num: i64, den: i64) -> i64 {
     let t = (i128::from(n) * 90_000 * i128::from(den)).div_euclid(i128::from(num.max(1)));
     i64::try_from(t).unwrap_or(i64::MAX)
+}
+
+/// The 90 kHz time of picture `n` (display order) of a soft-pulldown stream: the fields shown
+/// before it, two each and one more for every repeat_first_field (pictures 0, 2, 4 … of the
+/// 2-3-2-3 cadence), at 1/59.94 s a field. Four pictures last exactly 15015 ticks, as at 23.976 fps.
+pub(crate) fn pulldown_90k(n: i64) -> i64 {
+    let fields = 2 * n + n.div_euclid(2) + n.rem_euclid(2);
+    (fields * 3003 + 1).div_euclid(2)
 }
 
 impl MpegMux {
@@ -335,7 +352,17 @@ impl MpegMux {
             }
         };
         let audio = if container.has_audio() { audio } else { None };
-        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage })
+        Ok(MpegMux {
+            sink,
+            rate,
+            audio,
+            pictures: 0,
+            samples: 0,
+            dts_base: 0,
+            pending: Vec::new(),
+            dvd: stage,
+            pulldown: container == Mpeg2Container::Dvd && settings.dvd_pulldown == crate::DvdPulldown::Soft,
+        })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
@@ -351,7 +378,9 @@ impl MpegMux {
                     }
                     let dts = self.pictures + self.dts_base;
                     let (num, den) = (self.rate.num, self.rate.den);
-                    m.write(0, &p.data, to_90k(dts + offset, num, den), Some(to_90k(dts, num, den)), p.key).map_err(mux_err)?;
+                    let (pts90, dts90) =
+                        if self.pulldown { (pulldown_90k(dts + offset), pulldown_90k(dts)) } else { (to_90k(dts + offset, num, den), to_90k(dts, num, den)) };
+                    m.write(0, &p.data, pts90, Some(dts90), p.key).map_err(mux_err)?;
                 }
             }
             self.pictures += 1;

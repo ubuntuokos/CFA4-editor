@@ -30,6 +30,8 @@ pub(crate) struct Vobu {
     /// Audio packets: (stream, sector relative to `first`, PTS if it starts an access unit).
     audio_packets: Vec<(usize, u32, Option<u32>)>,
     pub pictures: u32,
+    /// Frame pictures with `repeat_first_field` set (soft pulldown): each shows one more field.
+    pub repeated_fields: u32,
 }
 
 /// What a VOB scan found.
@@ -60,15 +62,36 @@ struct PictureFinder {
     /// Bytes still to read after a picture start code (temporal reference, coding type).
     pending: u8,
     before: u32,
+    /// Between a picture header and its first slice, where the picture coding extension is.
+    in_header: bool,
+    /// Bytes of the picture coding extension still to read (it is read up to the byte with
+    /// `repeat_first_field`), and what was read.
+    ext_left: u8,
+    ext: [u8; 4],
 }
 
 impl PictureFinder {
-    /// `on_picture(sector of the byte before the start code, coding type)` for every picture.
-    fn feed(&mut self, data: &[u8], sector: u32, mut on_picture: impl FnMut(u32, u8)) {
+    /// `on_picture(sector of the byte before the start code, coding type)` for every picture, and
+    /// `on_repeat()` for a frame picture whose coding extension sets `repeat_first_field`.
+    fn feed(&mut self, data: &[u8], sector: u32, mut on_picture: impl FnMut(u32, u8), mut on_repeat: impl FnMut()) {
         for &b in data {
             self.ring.rotate_left(1);
             if let Some(last) = self.ring.last_mut() {
                 *last = sector;
+            }
+            if self.ext_left > 0 {
+                self.ext[4 - usize::from(self.ext_left)] = b;
+                self.ext_left -= 1;
+                if self.ext_left == 0 {
+                    // id(4) f_codes(16) intra_dc(2) picture_structure(2) | top_field_first,
+                    // frame_pred_frame_dct, concealment, q_scale_type, intra_vlc, alternate_scan,
+                    // repeat_first_field, chroma_420_type
+                    let frame = self.ext[2] & 3 == 3;
+                    if self.ext[0] >> 4 == 8 && frame && self.ext[3] & 2 != 0 {
+                        on_repeat();
+                    }
+                }
+                continue;
             }
             if self.pending > 0 {
                 self.pending -= 1;
@@ -85,6 +108,11 @@ impl PictureFinder {
                 if b == 0 {
                     self.before = self.ring.first().copied().unwrap_or(sector);
                     self.pending = 2;
+                    self.in_header = true;
+                } else if b == 0xB5 && self.in_header {
+                    self.ext_left = 4;
+                } else if (1..=0xAF).contains(&b) {
+                    self.in_header = false;
                 }
                 continue;
             }
@@ -114,7 +142,7 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
     let mut finder = PictureFinder::default();
     // (kind, index within kind) → stream number
     let slot = |kind: AudioKind, idx: u8| -> Option<usize> {
-        let mut n = [0u8; 3];
+        let mut n = [0u8; 4];
         for (i, k) in audio.iter().enumerate() {
             let c = &mut n[*k as usize];
             if *k == kind && *c == idx {
@@ -185,7 +213,9 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                     }
                     let payload = body.get(3 + hdl..).unwrap_or(&[]);
                     v.last_video = n;
-                    finder.feed(payload, n, |before, kind| v.pics.push((before, kind)));
+                    let mut repeats = 0;
+                    finder.feed(payload, n, |before, kind| v.pics.push((before, kind)), || repeats += 1);
+                    v.repeated_fields += repeats;
                     v.pictures = v.pics.len() as u32;
                 }
                 0xBD if body.len() >= 4 => {
@@ -193,6 +223,7 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                     let sub = body.get(3 + hdl).copied().unwrap_or(0);
                     let found = match sub {
                         0x80..=0x87 => slot(AudioKind::Ac3, sub & 7),
+                        0x88..=0x8F => slot(AudioKind::Dts, sub & 7),
                         0xA0..=0xA7 => slot(AudioKind::Lpcm, sub & 7),
                         _ => None,
                     };
@@ -213,6 +244,14 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
     }
     if let Some(v) = out.vobus.last_mut() {
         v.sectors = total - v.first;
+    }
+    // soft pulldown: a VOBU lasts as long as the fields its pictures show (two each, and one
+    // more for every repeat_first_field); without a repeated field the PTS decide, as always
+    if out.vobus.iter().any(|v| v.repeated_fields > 0) {
+        for v in out.vobus.iter_mut().filter(|v| v.s_ptm != u32::MAX) {
+            let fields = u64::from(v.pictures) * 2 + u64::from(v.repeated_fields);
+            v.e_ptm = v.s_ptm.wrapping_add(((fields * u64::from(frame)).div_ceil(2)) as u32);
+        }
     }
     for v in &mut out.vobus {
         for s in 0..8 {
@@ -280,6 +319,7 @@ pub(crate) fn fill<W: Read + Write + Seek>(
         return Err(Error::Vob("no VOBU".into()));
     };
     let (vob_s, vob_e) = (first.s_ptm, last.e_ptm);
+    let drop_frame = scan.vobus.iter().any(|v| v.repeated_fields > 0);
     let mut sector = vec![0u8; SECTOR];
     for (c, cell) in cells.iter().enumerate() {
         let Some(cell_first) = scan.vobus.get(cell.start) else { continue };
@@ -289,7 +329,8 @@ pub(crate) fn fill<W: Read + Write + Seek>(
             let v = &scan.vobus[i];
             dst.seek(SeekFrom::Start(u64::from(v.first) * SECTOR as u64))?;
             dst.read_exact(&mut sector)?;
-            let eltm = timing.timecode(v.s_ptm.wrapping_sub(cell_first.s_ptm));
+            let eltm =
+                if drop_frame { timing.timecode_drop(v.s_ptm.wrapping_sub(cell_first.s_ptm)) } else { timing.timecode(v.s_ptm.wrapping_sub(cell_first.s_ptm)) };
             // PCI
             put32(&mut sector, 0x2D, v.first);
             put32(&mut sector, 0x39, v.s_ptm);
@@ -361,4 +402,36 @@ pub(crate) fn fill<W: Read + Write + Seek>(
 /// Index of the last VOBU in `times` (ascending start times) that starts at or before `t`.
 fn containing(times: &[u32], t: u64) -> usize {
     times.partition_point(|&s| u64::from(s) <= t).saturating_sub(1)
+}
+
+#[cfg(test)]
+mod finder_tests {
+    use super::*;
+
+    /// A picture header and its coding extension (frame picture) with the given flags, a slice.
+    fn picture(kind: u8, frame: bool, rff: bool) -> Vec<u8> {
+        let mut v = vec![0, 0, 1, 0x00, 0x00, kind << 3, 0xFF, 0xF8];
+        // extension: id 8, f_codes 15, intra_dc 0, picture_structure, then the flag byte
+        v.extend([0, 0, 1, 0xB5, 0x8F, 0xFF, 0xF0 | if frame { 3 } else { 1 }, 0x80 | (u8::from(rff) << 1), 0x40]);
+        v.extend([0, 0, 1, 0x01, 0xAA, 0xBB]);
+        v
+    }
+
+    fn find(data: &[u8]) -> (Vec<u8>, u32) {
+        let mut f = PictureFinder::default();
+        let (mut kinds, mut repeats) = (Vec::new(), 0);
+        // in two pieces, in the middle of a start code
+        let (a, b) = data.split_at(data.len() / 2 + 1);
+        for part in [a, b] {
+            f.feed(part, 0, |_, k| kinds.push(k), || repeats += 1);
+        }
+        (kinds, repeats)
+    }
+
+    #[test]
+    fn repeat_first_field_is_read_from_the_coding_extension_of_frame_pictures() {
+        let data: Vec<u8> = [picture(1, true, true), picture(3, true, false), picture(3, true, true), picture(2, false, true)].concat();
+        assert_eq!(find(&data), (vec![1, 3, 3, 2], 2), "field pictures do not repeat");
+        assert_eq!(find(&picture(1, true, false)).1, 0);
+    }
 }

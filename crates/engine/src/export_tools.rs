@@ -430,6 +430,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "fieldOrder") {
         settings.field_order = serde_json::from_value(json!(v)).map_err(|_| bad(cmd, "fieldOrder: progressive | upperFirst | lowerFirst"))?;
     }
+    if let Some(v) = p.get("dvdPulldown") {
+        settings.dvd_pulldown = serde_json::from_value(v.clone()).map_err(|_| bad(cmd, "dvdPulldown: off | soft"))?;
+    }
     if let Some(v) = crate::commands::checked_u32_p(p, "mpeg2BFrames", cmd)? {
         settings.mpeg2_b_frames = Some(u8::try_from(v).ok().filter(|b| *b <= 7).ok_or_else(|| bad(cmd, "mpeg2BFrames: 0 to 7"))?);
     }

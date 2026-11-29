@@ -547,6 +547,9 @@ pub struct ExportSettings {
     /// MPEG-2 B pictures between anchor pictures, 0-7 (`None`: 2, the usual IBBP).
     #[serde(default)]
     pub mpeg2_b_frames: Option<u8>,
+    /// DVD-Video: soft pulldown of a 23.976 fps source (the default `off` keeps the disc at 25 or 29.97 fps).
+    #[serde(default)]
+    pub dvd_pulldown: DvdPulldown,
     /// DCP resolution: `2k` or `4k` (empty = 2K).
     #[serde(default)]
     pub dcp_resolution: String,
@@ -924,6 +927,7 @@ impl Default for ExportSettings {
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
+            dvd_pulldown: DvdPulldown::Off,
             dcp_resolution: String::new(),
             dcp_aspect: String::new(),
             dcp_content_kind: String::new(),
@@ -1144,6 +1148,9 @@ impl ExportSettings {
         if self.video_format() == Format::Mpeg2 {
             if self.mpeg2_quantizer.is_some_and(|q| !(1..=31).contains(&q)) {
                 return Err(ExportError::Unsupported("MPEG-2 quantiser must be between 1 and 31".into()));
+            }
+            if self.dvd_pulldown == DvdPulldown::Soft && Mpeg2Container::of(self) != Mpeg2Container::Dvd {
+                return Err(ExportError::Unsupported("soft pulldown is for the DVD-Video container".into()));
             }
             if self.mpeg2_b_frames.is_some_and(|b| b > 7) {
                 return Err(ExportError::Unsupported("MPEG-2 takes 0 to 7 B pictures between anchors".into()));
@@ -1927,7 +1934,7 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
         };
         let dvd = Mpeg2Container::of(s) == Mpeg2Container::Dvd;
         if dvd {
-            mpeg_out::dvd_picture(w, h, rate)?;
+            mpeg_out::dvd_picture(w, h, rate, s.dvd_pulldown)?;
             if s.mpeg2_422 {
                 return Err(ExportError::Unsupported("DVD-Video is MPEG-2 Main Profile 4:2:0".into()));
             }
@@ -1964,7 +1971,15 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
         }
         cfg.gop = if dvd {
             // a GOP is at most 0.6 s on a DVD (15 PAL, 18 NTSC pictures): a VOBU holds one
-            let max = if rate.num == 25 { 15 } else { 18 };
+            // (with pulldown a picture shows 2.5 fields on average: 14 pictures are 35 fields, and a
+            // GOP is at most 36 fields)
+            let max = if s.dvd_pulldown == DvdPulldown::Soft {
+                14
+            } else if rate.num == 25 {
+                15
+            } else {
+                18
+            };
             let gop = s.keyframe_distance.filter(|k| *k > 0).unwrap_or(max);
             if gop > max {
                 return Err(ExportError::Unsupported(format!("DVD-Video GOPs are at most {max} pictures at this frame rate, not {gop}")));
@@ -1979,6 +1994,7 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
             FieldOrder::UpperFirst => Some(cfa4_mpeg2v::FieldOrder::TopFirst),
             FieldOrder::LowerFirst => Some(cfa4_mpeg2v::FieldOrder::BottomFirst),
         };
+        cfg.pulldown = dvd && s.dvd_pulldown == DvdPulldown::Soft;
         cfg.aspect = if dvd { mpeg_out::dvd_aspect(w, h, s.pixel_aspect) } else { mpeg2_aspect(w, h, s.pixel_aspect) };
         // BT.709 primaries, transfer and matrix, as `rgba_to_yuv420_8` converts
         cfg.colour = Some((1, 1, 1));

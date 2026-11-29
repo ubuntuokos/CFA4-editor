@@ -36,6 +36,19 @@ fn timecodes_are_bcd_with_the_frame_rate() {
     assert_eq!(Timing::Ntsc.timecode(3003 * 31), 0x0000_01C1);
 }
 
+#[test]
+fn drop_frame_time_codes_follow_the_wall_clock() {
+    // 30000/1001 fps: ten minutes are 17982 frames, and read 00:10:00;00 in drop-frame counting
+    let ten_min = 17_982 * 3003;
+    assert_eq!(Timing::Ntsc.timecode_drop(ten_min), 0x0010_00C0);
+    // one minute is 1800 frames, the label skips ;00 and ;01: frame 1800 is 00:01:00;02
+    assert_eq!(Timing::Ntsc.timecode_drop(1800 * 3003), 0x0001_00C2);
+    // the first minute counts like plain 30 fps, and non-drop would read 9:59 for ten minutes
+    assert_eq!(Timing::Ntsc.timecode_drop(31 * 3003), Timing::Ntsc.timecode(31 * 3003));
+    assert_eq!(Timing::Ntsc.timecode(ten_min), 0x0009_59D2);
+    assert_eq!(Timing::Pal.timecode_drop(25 * 3600), Timing::Pal.timecode(25 * 3600));
+}
+
 /// A PAL VOB that ffmpeg's DVD muxer wrote: 8 s of video and AC-3 with a GOP of 15.
 fn ffmpeg_vob(d: &std::path::Path) -> Option<PathBuf> {
     let out = d.join("in.vob");

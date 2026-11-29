@@ -64,6 +64,18 @@ impl H264Profile {
     }
 }
 
+/// DVD-Video export: how a 23.976 fps source reaches the 29.97 fps disc (plan CFA4-DVD-PULLDOWN-004).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DvdPulldown {
+    /// The disc runs at 25 or 29.97 fps, as before.
+    #[default]
+    Off,
+    /// Soft pulldown (3:2): 23.976 fps pictures with `repeat_first_field` / `top_field_first`
+    /// flags; the player shows 59.94 fields per second. NTSC only.
+    Soft,
+}
+
 /// Export ▸ Hardware encoding: whether H.264 may be encoded by the system's hardware video encoder
 /// (NVENC on NVIDIA GPUs) instead of CFA4's own encoder. Off
 /// by default: hardware encoders make different streams, and exports are otherwise byte-identical

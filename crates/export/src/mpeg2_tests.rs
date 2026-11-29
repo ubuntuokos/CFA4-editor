@@ -623,3 +623,89 @@ fn dvd_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
 }
+
+fn pulldown_settings(path: &str) -> ExportSettings {
+    ExportSettings {
+        frame_size: Some((720, 480)),
+        frame_rate: Some(FrameRate::new(24000, 1001)),
+        pixel_aspect: Some((32, 27)),
+        dvd_pulldown: DvdPulldown::Soft,
+        ..dvd_settings(path)
+    }
+}
+
+#[test]
+fn soft_pulldown_timestamps_follow_the_shown_fields() {
+    use crate::mpeg_out::pulldown_90k;
+    // four pictures last exactly as long as at 23.976 fps, the steps are 3 / 2 fields in turn
+    assert_eq!(pulldown_90k(4) - pulldown_90k(0), 15015);
+    let steps: Vec<i64> = (0..8).map(|n| pulldown_90k(n + 1) - pulldown_90k(n)).collect();
+    assert_eq!(steps, [4505, 3003, 4504, 3003, 4505, 3003, 4504, 3003]);
+    assert!(pulldown_90k(-2) < pulldown_90k(-1) && pulldown_90k(-1) < pulldown_90k(0));
+}
+
+#[test]
+fn a_soft_pulldown_dvd_shows_23_976_fps_pictures_on_the_ntsc_disc() {
+    let (p, seq, m) = project();
+    let dir = tmp("disc_pulldown");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = pulldown_settings(&dir);
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert!((23..=25).contains(&r.frames), "{} pictures", r.frames);
+    let video_ts = Path::new(&dir).join("VIDEO_TS");
+    let vob = std::fs::read(video_ts.join("VTS_01_1.VOB")).unwrap();
+    // the navigation packs: each VOBU starts where the last one ended, and lasts as long as the
+    // fields its pictures show (the repeated ones included): 35 fields for 14 pictures, so the
+    // 2-3-2-3 cadence is in the times too
+    let mut times = Vec::new();
+    for sec in vob.chunks(2048) {
+        if sec[0x26..0x2C] == [0, 0, 1, 0xBF, 3, 0xD4] {
+            let be32 = |at: usize| u32::from_be_bytes([sec[at], sec[at + 1], sec[at + 2], sec[at + 3]]);
+            times.push((be32(0x39), be32(0x3D)));
+        }
+    }
+    assert!(!times.is_empty());
+    for w in times.windows(2) {
+        assert_eq!(w[0].1, w[1].0, "a VOBU ends where the next one starts");
+    }
+    let total: u64 = times.iter().map(|(s, e)| u64::from(e - s)).sum();
+    let fields = (total * 2 + 1501) / 3003;
+    assert!(fields == (r.frames * 5).div_ceil(2) || fields == (r.frames * 5) / 2, "{fields} fields for {} pictures", r.frames);
+    // ffprobe sees the repeat flags of the 2-3-2-3 cadence
+    if let Ok(o) = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "frame=repeat_pict,interlaced_frame", "-of", "csv=p=0"])
+        .arg(video_ts.join("VTS_01_1.VOB"))
+        .output()
+        && o.status.success()
+    {
+        let text = String::from_utf8_lossy(&o.stdout).to_string();
+        // (ffprobe prints interlaced_frame, then repeat_pict)
+        let (interlaced, repeats): (Vec<&str>, Vec<&str>) = text.lines().take(8).map(|l| l.trim_end_matches(',').split_once(',').unwrap_or(("?", "?"))).unzip();
+        assert_eq!(repeats, ["1", "0", "1", "0", "1", "0", "1", "0"], "{text}");
+        assert!(interlaced.iter().all(|i| *i == "0"), "progressive pictures: {text}");
+    }
+    // lsdvd (libdvdread) reads an NTSC title of about a second
+    if let Ok(out) = Command::new("lsdvd").args(["-x", &dir]).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(text.contains("Format: NTSC") && text.contains("Length: 00:00:01"), "{text}");
+    }
+}
+
+#[test]
+fn soft_pulldown_is_for_a_23_976_fps_dvd_only() {
+    let (p, seq, m) = project();
+    let dir = tmp("pulldown_refused");
+    let go = |f: &dyn Fn(&mut ExportSettings)| {
+        let mut s = pulldown_settings(&dir);
+        f(&mut s);
+        export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string()
+    };
+    assert!(go(&|s| s.frame_rate = Some(FrameRate::new(25, 1))).contains("23.976"));
+    assert!(go(&|s| s.frame_rate = Some(FrameRate::new(30000, 1001))).contains("23.976"));
+    assert!(go(&|s| s.frame_size = Some((720, 576))).contains("x 480"));
+    assert!(go(&|s| s.mpeg2_container = "ps".into()).contains("DVD-Video container"));
+    // off: the old message, a 23.976 fps disc stays refused
+    assert!(go(&|s| s.dvd_pulldown = DvdPulldown::Off).contains("25 fps (PAL) or 29.97 fps"));
+}

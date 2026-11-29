@@ -224,6 +224,21 @@ fn mpeg2_b_pictures_are_a_parameter() {
 }
 
 #[test]
+fn dvd_soft_pulldown_is_a_parameter() {
+    let mut s = demo();
+    let dvd = |v: Value| json!({"format":"mpeg2", "mpeg2Container":"dvd", "dvdPulldown": v});
+    let r = s.execute("export.resolve", dvd(json!("soft"))).unwrap();
+    assert_eq!(r["settings"]["dvdPulldown"], "soft");
+    let r = s.execute("export.resolve", json!({"format":"mpeg2", "mpeg2Container":"dvd"})).unwrap();
+    assert_eq!(r["settings"]["dvdPulldown"], "off", "off is the default");
+    for bad in [json!("hard"), json!(true), json!(1)] {
+        assert!(s.execute("export.resolve", dvd(bad.clone())).is_err(), "{bad}");
+    }
+    // soft pulldown without the DVD-Video container is refused
+    assert!(s.execute("export.resolve", json!({"format":"mpeg2", "dvdPulldown":"soft"})).is_err());
+}
+
+#[test]
 fn interlaced_mpeg2_is_a_parameter() {
     let mut s = demo();
     let r = s.execute("export.resolve", json!({"format":"mpeg2", "fieldOrder":"upperFirst"})).unwrap();

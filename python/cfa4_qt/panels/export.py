@@ -374,6 +374,11 @@ class ExportDialog(QDialog):
         for key, label, _ext in MPEG2_CONTAINERS:
             self.container.addItem(tr(label), key)
         self.container.setEnabled(False)  # MPEG-2 only
+        # DVD-Video only: soft pulldown (3:2) of a 23.976 fps source (the engine's dvdPulldown)
+        self.dvd_pulldown = QComboBox(self)
+        self.dvd_pulldown.setObjectName("export.dvdPulldown")
+        self.dvd_pulldown.addItem(tr("Off"), "off")
+        self.dvd_pulldown.addItem(tr("Soft (23.976 fps)"), "soft")
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -634,6 +639,7 @@ class ExportDialog(QDialog):
 
         out = QGroupBox(tr("Media File"), self)
         f = QFormLayout(out)
+        self.settings_form = f
         f.addRow(tr("Sequence"), self.sequence_label)
         f.addRow(tr("File Name"), self.path.file_name)
         f.addRow(tr("Location"), path_row)
@@ -646,6 +652,8 @@ class ExportDialog(QDialog):
         f.addRow(tr("Preset"), preset_row)
         f.addRow(tr("Format"), self.format)
         f.addRow(tr("Container"), self.container)
+        f.addRow(tr("Pulldown (3:2)"), self.dvd_pulldown)
+        f.setRowVisible(self.dvd_pulldown, False)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Content kind"), self.dcp_kind)
@@ -875,6 +883,7 @@ class ExportDialog(QDialog):
         self.preset.currentIndexChanged.connect(self._preset_changed)
         self.format.currentIndexChanged.connect(self._format_changed)
         self.container.currentIndexChanged.connect(self._container_changed)
+        self.dvd_pulldown.currentIndexChanged.connect(lambda _i: self._touch("dvdPulldown"))
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -1098,6 +1107,9 @@ class ExportDialog(QDialog):
         self.chroma.setCurrentIndex(0)
         index = self.container.findData(preset.get("mpeg2Container") or "ps")
         self.container.setCurrentIndex(max(0, index))
+        self.dvd_pulldown.blockSignals(True)
+        self.dvd_pulldown.setCurrentIndex(0)
+        self.dvd_pulldown.blockSignals(False)
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_kind.setCurrentIndex(0)
@@ -1446,6 +1458,7 @@ class ExportDialog(QDialog):
             self.audio.setEnabled(has_audio)
             # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD; or AC-3 or MP2 in any
             self.audio_codec.setEnabled(has_audio)
+        self.settings_form.setRowVisible(self.dvd_pulldown, mpeg2 and self.container.currentData() == "dvd")
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1551,6 +1564,8 @@ class ExportDialog(QDialog):
             p["quality"] = self.quality.value()
         if self.container.isEnabled():
             p["mpeg2Container"] = self.container.currentData()
+            if self.container.currentData() == "dvd" and "dvdPulldown" in self.touched:
+                p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()
