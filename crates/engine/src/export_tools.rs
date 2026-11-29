@@ -287,6 +287,16 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = p.get("hwUniDirectionalB") {
         settings.hardware_tuning.uni_directional_b = v.as_bool().ok_or_else(|| bad(cmd, "hwUniDirectionalB: bool"))?;
     }
+    if let Some(v) = p.get("hwBFrames") {
+        let n = v.as_u64().filter(|n| *n <= 7).ok_or_else(|| bad(cmd, "hwBFrames: 0..7 (0 = one B-frame as always)"))?;
+        settings.hardware_tuning.b_frames = n as u8;
+    }
+    if let Some(v) = p.get("hwBFrameRefs") {
+        settings.hardware_tuning.b_frame_refs = v.as_bool().ok_or_else(|| bad(cmd, "hwBFrameRefs: bool"))?;
+    }
+    if let Some(v) = p.get("hwTemporalFilter") {
+        settings.hardware_tuning.temporal_filter = v.as_bool().ok_or_else(|| bad(cmd, "hwTemporalFilter: bool"))?;
+    }
     if let Some(v) = p.get("gpuRendering") {
         settings.gpu_rendering = match v {
             Value::Bool(on) => {

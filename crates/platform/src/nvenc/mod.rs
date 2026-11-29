@@ -84,8 +84,10 @@ pub struct Config {
     pub level: Option<u8>,
     /// Sample aspect ratio.
     pub sar: Option<(u32, u32)>,
-    /// Allow one B-frame between references when the encoder and the profile support it.
-    pub bframes: bool,
+    /// B-frames between references: 0, 1 (what exports use by default), or more with the plan's
+    /// step (b) options (hierarchical references want 3 or 7, the temporal filter at least 4). One
+    /// B-frame is dropped quietly where the encoder or the profile cannot take it; more are an error.
+    pub bframes: u32,
     /// API 13.1 quality options; the default leaves the encoder as it is.
     pub tuning: Tuning13,
 }
@@ -108,8 +110,9 @@ const RING: usize = 8;
 const RING_LOOKAHEAD: usize = 40;
 
 /// The ring size for a tuning: the default writes today's stream with today's ring.
-fn ring_size(t: &Tuning13) -> usize {
-    if t.ultra_high_quality || t.lookahead.is_some_and(|l| l != Lookahead::Level(0)) { RING_LOOKAHEAD } else { RING }
+fn ring_size(t: &Tuning13, bframes: u32) -> usize {
+    // a longer B-frame pattern holds more pictures back, the temporal filter looks ahead as well
+    if t.ultra_high_quality || t.temporal_filter || bframes > 1 || t.lookahead.is_some_and(|l| l != Lookahead::Level(0)) { RING_LOOKAHEAD } else { RING }
 }
 
 /// An NVENC encoder (H.264, or HEVC when the profile is [`Profile::HevcMain`] or [`Profile::HevcMain10`]).
@@ -122,7 +125,7 @@ pub struct Nvenc {
     pps: Vec<u8>,
     /// The `hvcC` record (HEVC only), built from the parameter sets the encoder wrote.
     hvcc: Option<HevcConfig>,
-    /// Frames the output is delayed by reordering (0 or 1).
+    /// Frames the output is delayed by reordering: the B-frames between references.
     delay: u32,
     free: Vec<usize>,
     /// Slots submitted and not read yet, in submission order, and how many of them are ready.
@@ -159,7 +162,7 @@ pub fn hevc_available() -> bool {
             profile: Profile::HevcMain,
             level: None,
             sar: None,
-            bframes: false,
+            bframes: 0,
             tuning: Tuning13::default(),
         };
         let result = Nvenc::new(&probe);
@@ -183,6 +186,9 @@ pub fn hardware_caps() -> cfa4_export::HardwareCaps {
                 ultra_high_quality: c.ultra_high_quality,
                 max_lookahead_level: c.max_lookahead_level.min(3) as u8,
                 uni_directional_b: c.uni_directional_b,
+                max_b_frames: c.max_bframes.min(7) as u8,
+                b_frame_refs: c.bframe_refs,
+                temporal_filter: c.temporal_filter,
             },
             Err(why) => {
                 log::info!("no hardware quality options: {why}");
@@ -235,7 +241,7 @@ pub fn hevc_hdr_available() -> bool {
             profile: Profile::HevcMain10,
             level: None,
             sar: None,
-            bframes: false,
+            bframes: 0,
             tuning: Tuning13::default(),
         };
         let result = Nvenc::with_signal(&probe, &Signal::default());
@@ -311,8 +317,19 @@ impl Nvenc {
         }
         // NVENC wants a GOP longer than the B-frame pattern: HEVC with a keyframe every one or two
         // pictures is simply written without B-frames (H.264 keeps declining those, to the software encoder)
-        let room_for_bframes = codec == Codec::H264 || cfg.keyint > 2;
-        let bframes = u32::from(cfg.bframes && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes);
+        let room_for_bframes = codec == Codec::H264 || cfg.keyint > cfg.bframes + 1;
+        let bframes = if cfg.bframes <= 1 {
+            u32::from(cfg.bframes == 1 && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes)
+        } else if cfg.profile == Profile::Baseline {
+            return Err(format!("{} B-frames are not possible in the Baseline profile", cfg.bframes));
+        } else if cfg.bframes > caps.max_bframes {
+            return Err(format!("{} B-frames (this encoder takes up to {})", cfg.bframes, caps.max_bframes));
+        } else if !room_for_bframes {
+            return Err(format!("a keyframe distance of {} is too short for {} B-frames", cfg.keyint, cfg.bframes));
+        } else {
+            cfg.bframes
+        };
+        cfg.tuning.check_pattern(codec, bframes)?;
         let ten_bit = cfg.profile == Profile::HevcMain10;
         let params = Params {
             codec,
@@ -336,7 +353,7 @@ impl Nvenc {
             bframes,
             tuning: cfg.tuning,
         };
-        session.initialize(&params, ring_size(&cfg.tuning))?;
+        session.initialize(&params, ring_size(&cfg.tuning, bframes))?;
         let params = session.sequence_params()?;
         let (vps, sps, pps, hvcc) = match codec {
             Codec::H264 => {
@@ -680,11 +697,14 @@ mod tests {
 
     #[test]
     fn lookahead_and_uhq_get_the_big_ring_and_the_default_keeps_today_s() {
-        assert_eq!(ring_size(&Tuning13::default()), RING);
-        assert_eq!(ring_size(&Tuning13 { uni_directional_b: true, ..Default::default() }), RING);
-        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Level(0)), ..Default::default() }), RING);
-        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Auto), ..Default::default() }), RING_LOOKAHEAD);
-        assert_eq!(ring_size(&Tuning13 { ultra_high_quality: true, ..Default::default() }), RING_LOOKAHEAD);
+        assert_eq!(ring_size(&Tuning13::default(), 1), RING);
+        assert_eq!(ring_size(&Tuning13 { uni_directional_b: true, ..Default::default() }, 1), RING);
+        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Level(0)), ..Default::default() }, 1), RING);
+        assert_eq!(ring_size(&Tuning13 { lookahead: Some(Lookahead::Auto), ..Default::default() }, 1), RING_LOOKAHEAD);
+        assert_eq!(ring_size(&Tuning13 { ultra_high_quality: true, ..Default::default() }, 1), RING_LOOKAHEAD);
+        // a longer B-frame pattern and the temporal filter hold pictures back as well
+        assert_eq!(ring_size(&Tuning13::default(), 3), RING_LOOKAHEAD);
+        assert_eq!(ring_size(&Tuning13 { temporal_filter: true, ..Default::default() }, 4), RING_LOOKAHEAD);
     }
 
     #[test]
@@ -781,7 +801,7 @@ mod tests {
             profile,
             level: None,
             sar: None,
-            bframes: false,
+            bframes: 0,
             tuning: Tuning13::default(),
         };
         let caps = |ten_bit| Caps {
@@ -791,6 +811,8 @@ mod tests {
             max_size: (8192, 8192),
             max_lookahead_level: 0,
             uni_directional_b: false,
+            bframe_refs: false,
+            temporal_filter: false,
             ultra_high_quality: false,
         };
         assert!(check_caps(&caps(true), &cfg(Profile::HevcMain10)).is_ok());

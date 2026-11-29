@@ -5018,4 +5018,5 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	オフ: SMPTE ST 2019-1 に従ってエンコードします。オン: FFmpeg が DNx を書き出す方法でエンコードします (FFmpeg ベースのツール向け)。
 	Ultra high quality	超高品質
 	Uni-directional B pictures	単方向Bピクチャ
+	Deep B-frame pyramid	深いBフレームピラミッド
 	Lookahead level	先読みレベル

@@ -1,5 +1,6 @@
 """The Export window's hardware quality rows (NVENC API 13.1, plan CFA4-NVENC-131-002 step a):
-Quality tuning (ultra high quality), Lookahead level and Uni-directional B.
+Quality tuning (ultra high quality), Lookahead level, Uni-directional B and (step b) a deep B-frame
+pyramid: 7 B-frames with hierarchical references, plus the temporal filter where the encoder has it.
 
 The rows exist only for H.265 with hardware encoding turned on, and each one only where the engine's
 ``export.hardwareCaps`` says this machine offers it. A row the user did not touch sends nothing, so
@@ -26,6 +27,10 @@ LOOKAHEAD: tuple[tuple[str, str, int], ...] = (
 )
 
 
+# the pyramid: 7 B-frames between references (a power of two minus one, and at least 4 for the filter)
+PYRAMID_B_FRAMES = 7
+
+
 class HardwareTuningRows(QObject):
     """Three rows; ``changed(key)`` when the user changes one."""
 
@@ -43,7 +48,11 @@ class HardwareTuningRows(QObject):
         self.uni_b.setObjectName("export.video.hwUniDirectionalB")
         form.addRow(self.quality)
         form.addRow(tr("Lookahead level"), self.lookahead)
+        self.pyramid = QCheckBox(tr("Deep B-frame pyramid"), parent)
+        self.pyramid.setObjectName("export.video.hwBPyramid")
         form.addRow(self.uni_b)
+        form.addRow(self.pyramid)
+        self.pyramid.toggled.connect(lambda _on: self.changed.emit("hwBPyramid"))
         self.quality.toggled.connect(lambda _on: self.changed.emit("hwTuning"))
         self.lookahead.currentIndexChanged.connect(lambda _i: self.changed.emit("hwLookahead"))
         self.uni_b.toggled.connect(lambda _on: self.changed.emit("hwUniDirectionalB"))
@@ -66,15 +75,16 @@ class HardwareTuningRows(QObject):
             "hwTuning": self.caps.get("ultraHighQuality") is True,
             "hwLookahead": self.lookahead.count() > 0,
             "hwUniDirectionalB": self.caps.get("uniDirectionalB") is True,
+            "hwBPyramid": self.caps.get("bFrameRefs") is True and self.caps.get("maxBFrames", 0) == PYRAMID_B_FRAMES,
         }
 
     def sync(self, shown: bool) -> None:
         """Show the rows this machine offers when ``shown`` (H.265 with hardware encoding on)."""
-        for key, w in (("hwTuning", self.quality), ("hwLookahead", self.lookahead), ("hwUniDirectionalB", self.uni_b)):
+        for key, w in (("hwTuning", self.quality), ("hwLookahead", self.lookahead), ("hwUniDirectionalB", self.uni_b), ("hwBPyramid", self.pyramid)):
             self.form.setRowVisible(w, shown and self.offered()[key])
 
     def visible(self, key: str) -> bool:
-        w = {"hwTuning": self.quality, "hwLookahead": self.lookahead, "hwUniDirectionalB": self.uni_b}[key]
+        w = {"hwTuning": self.quality, "hwLookahead": self.lookahead, "hwUniDirectionalB": self.uni_b, "hwBPyramid": self.pyramid}[key]
         return self.form.isRowVisible(w)
 
     def params(self, touched: set[str]) -> dict[str, Any]:
@@ -86,6 +96,11 @@ class HardwareTuningRows(QObject):
             out["hwLookahead"] = self.lookahead.currentData()
         if "hwUniDirectionalB" in touched and self.visible("hwUniDirectionalB"):
             out["hwUniDirectionalB"] = self.uni_b.isChecked()
+        if "hwBPyramid" in touched and self.visible("hwBPyramid"):
+            on = self.pyramid.isChecked()
+            out["hwBFrames"] = PYRAMID_B_FRAMES if on else 0
+            out["hwBFrameRefs"] = on
+            out["hwTemporalFilter"] = on and self.caps.get("temporalFilter") is True
         return out
 
     def show(self, tuning: Any, touched: set[str]) -> None:
@@ -104,3 +119,7 @@ class HardwareTuningRows(QObject):
             self.uni_b.blockSignals(True)
             self.uni_b.setChecked(t["uniDirectionalB"])
             self.uni_b.blockSignals(False)
+        if "hwBPyramid" not in touched:
+            self.pyramid.blockSignals(True)
+            self.pyramid.setChecked(t.get("bFrames") == PYRAMID_B_FRAMES and t.get("bFrameRefs") is True)
+            self.pyramid.blockSignals(False)

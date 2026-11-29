@@ -88,3 +88,25 @@ def test_resolved_tuning_is_shown_in_untouched_rows_only(app: Any) -> None:
     rows.show({}, {"hwLookahead"})
     rows.show({"quality": "highQuality", "lookahead": "default", "uniDirectionalB": False}, {"hwLookahead"})
     assert (rows.quality.isChecked(), rows.lookahead.currentData(), rows.uni_b.isChecked()) == (False, "2", False)
+
+
+def test_the_b_pyramid_row_needs_seven_b_frames_and_hierarchical_references(app: Any) -> None:
+    _host, rows = make(app)
+    rows.set_caps({"bFrameRefs": True, "maxBFrames": 4, "temporalFilter": True})
+    rows.sync(True)
+    assert not rows.form.isRowVisible(rows.pyramid)
+    rows.set_caps({"bFrameRefs": True, "maxBFrames": 7, "temporalFilter": True})
+    rows.sync(True)
+    assert rows.form.isRowVisible(rows.pyramid)
+    assert rows.params(set()) == {}
+    rows.pyramid.setChecked(True)
+    assert rows.params({"hwBPyramid"}) == {"hwBFrames": 7, "hwBFrameRefs": True, "hwTemporalFilter": True}
+    rows.set_caps({"bFrameRefs": True, "maxBFrames": 7, "temporalFilter": False})
+    rows.sync(True)
+    assert rows.params({"hwBPyramid"})["hwTemporalFilter"] is False
+    rows.pyramid.setChecked(False)
+    assert rows.params({"hwBPyramid"}) == {"hwBFrames": 0, "hwBFrameRefs": False, "hwTemporalFilter": False}
+    rows.show({"bFrames": 7, "bFrameRefs": True}, set())
+    assert rows.pyramid.isChecked()
+    rows.show({"bFrames": 0, "bFrameRefs": False}, set())
+    assert not rows.pyramid.isChecked()

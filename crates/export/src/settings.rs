@@ -118,6 +118,20 @@ pub struct HardwareTuning {
     pub lookahead: HardwareLookahead,
     /// B-frames whose two references are both in the past (better compression).
     pub uni_directional_b: bool,
+    /// B-frames between references: 0 = not touched (the one B-frame exports have always had),
+    /// 1 to 7 otherwise (hierarchical references want 3 or 7, the temporal filter at least 4).
+    pub b_frames: u8,
+    /// Hierarchical B-frame references (`b_frames` 3 or 7).
+    pub b_frame_refs: bool,
+    /// Temporal filtering of the source (H.265, `b_frames` 4 or more).
+    pub temporal_filter: bool,
+}
+
+impl HardwareTuning {
+    /// No option is touched: the stream is the one exports have always made.
+    pub fn is_default(&self) -> bool {
+        *self == HardwareTuning::default()
+    }
 }
 
 /// Whether the picture of an export may be composited on the GPU (`cfa4-gpu`'s off-screen

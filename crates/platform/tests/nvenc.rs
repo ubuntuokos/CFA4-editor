@@ -36,7 +36,7 @@ fn config(w: u32, h: u32) -> Config {
         profile: Profile::High,
         level: None,
         sar: None,
-        bframes: true,
+        bframes: 1,
         tuning: Default::default(),
     }
 }

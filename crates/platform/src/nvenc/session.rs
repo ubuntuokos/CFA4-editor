@@ -143,6 +143,10 @@ pub struct Caps {
     pub max_lookahead_level: u32,
     /// API 13.1 only: uni-directional B-frames.
     pub uni_directional_b: bool,
+    /// Hierarchical B-frame references (`NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE` has the 4 bit).
+    pub bframe_refs: bool,
+    /// API 13.1 only: temporal filtering.
+    pub temporal_filter: bool,
     /// API 13.1, HEVC, and a Turing or newer GPU (CUDA compute capability 7.5 or higher): the
     /// ultra high quality tuning. The header has no capability for it (plan CFA4-NVENC-131-002).
     pub ultra_high_quality: bool,
@@ -176,9 +180,28 @@ pub struct Tuning13 {
     pub lookahead: Option<Lookahead>,
     /// `enableUniDirectionalB`: B-frames whose two references are both in the past.
     pub uni_directional_b: bool,
+    /// Plan step (b): hierarchical B-frame references (`useBFramesAsRef`); the picture pattern
+    /// must be a power of two long (1, 3 or 7 B-frames).
+    pub bframe_refs: bool,
+    /// Plan step (b): temporal filtering (`tfLevel`, HEVC), which needs at least 4 B-frames.
+    pub temporal_filter: bool,
 }
 
 impl Tuning13 {
+    /// Say why `bframes` B-frames between references do not suit these options, or `Ok`.
+    pub fn check_pattern(&self, codec: Codec, bframes: u32) -> Result<(), String> {
+        if self.bframe_refs && (bframes == 0 || !(bframes + 1).is_power_of_two()) {
+            return Err(format!("hierarchical B-frame references need 1, 3 or 7 B-frames (the pattern a power of two long), not {bframes}"));
+        }
+        if self.temporal_filter && codec != Codec::Hevc {
+            return Err("the temporal filter is for H.265 only".into());
+        }
+        if self.temporal_filter && bframes < 4 {
+            return Err(format!("the temporal filter needs at least 4 B-frames, not {bframes}"));
+        }
+        Ok(())
+    }
+
     /// No option is set.
     pub fn is_default(&self) -> bool {
         *self == Tuning13::default()
@@ -214,6 +237,12 @@ impl Tuning13 {
         if self.uni_directional_b && !caps.uni_directional_b {
             return Err("this GPU's encoder has no uni-directional B-frames".into());
         }
+        if self.bframe_refs && !caps.bframe_refs {
+            return Err("this GPU's encoder has no hierarchical B-frame references".into());
+        }
+        if self.temporal_filter && !caps.temporal_filter {
+            return Err("this GPU's encoder has no temporal filter".into());
+        }
         Ok(())
     }
 }
@@ -240,7 +269,7 @@ pub struct Params {
     /// The codec's own level code: `level × 10` for H.264, `level × 30` for HEVC.
     pub level: Option<u8>,
     pub sar: Option<(u32, u32)>,
-    /// B-frames between references (0 or 1).
+    /// B-frames between references (`frameIntervalP - 1`).
     pub bframes: u32,
     /// API 13.1 quality options.
     pub tuning: Tuning13,
@@ -402,6 +431,8 @@ impl Session {
             // the 13.1 capabilities do not exist at 12.1 (a query for them would be refused)
             max_lookahead_level: if v13 { get(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL).unwrap_or(0) } else { 0 },
             uni_directional_b: v13 && get(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B).unwrap_or(0) != 0,
+            bframe_refs: v13 && get(NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE).unwrap_or(0) & NV_ENC_BFRAME_REF_MODE_HIERARCHICAL != 0,
+            temporal_filter: v13 && get(NV_ENC_CAPS_SUPPORT_TEMPORAL_FILTER).unwrap_or(0) != 0,
             ultra_high_quality: v13 && codec == Codec::Hevc && self._device.compute_capability().is_ok_and(|cc| cc >= (7, 5)),
         })
     }
@@ -489,6 +520,9 @@ impl Session {
                     h.flags &= !(H264_OUTPUT_AUD | H264_REPEAT_SPSPPS);
                     h.entropyCodingMode = if p.profile == 0 { 2 } else { NV_ENC_H264_ENTROPY_CODING_MODE_CABAC };
                     h.maxNumRefFrames = 0;
+                    if p.tuning.bframe_refs {
+                        h.useBFramesAsRef = NV_ENC_BFRAME_REF_MODE_HIERARCHICAL;
+                    }
                     // BT.709 limited range, like our own encoder's default signalling
                     let vui = &mut h.h264VUIParameters;
                     vui.videoSignalTypePresentFlag = 1;
@@ -532,6 +566,12 @@ impl Session {
                         h.flags |= 2 << HEVC_PIXEL_BIT_DEPTH_SHIFT;
                     }
                     h.maxNumRefFramesInDPB = 0;
+                    if p.tuning.bframe_refs {
+                        h.useBFramesAsRef = NV_ENC_BFRAME_REF_MODE_HIERARCHICAL;
+                    }
+                    if p.tuning.temporal_filter && self.api.level >= ApiLevel::V13_1 {
+                        h.tfLevel = NV_ENC_TEMPORAL_FILTER_LEVEL_4;
+                    }
                     // the stream's colour description (BT.709 unless the signal says otherwise), limited
                     // range; an HEVC VUI counts frames, not fields: frame rate = time_scale / num_units_in_tick
                     let vui = &mut h.hevcVUIParameters;
@@ -830,7 +870,17 @@ mod tuning_tests {
     use super::*;
 
     fn caps(max_lookahead_level: u32, uni_directional_b: bool, ultra_high_quality: bool) -> Caps {
-        Caps { ten_bit: true, max_bframes: 4, min_size: (128, 128), max_size: (8192, 8192), max_lookahead_level, uni_directional_b, ultra_high_quality }
+        Caps {
+            ten_bit: true,
+            max_bframes: 7,
+            min_size: (128, 128),
+            max_size: (8192, 8192),
+            max_lookahead_level,
+            uni_directional_b,
+            bframe_refs: true,
+            temporal_filter: true,
+            ultra_high_quality,
+        }
     }
 
     #[test]
@@ -867,6 +917,27 @@ mod tuning_tests {
         assert!(level(Lookahead::Level(9)).check(ApiLevel::V13_1, Codec::Hevc, &c).is_err());
         assert!(level(Lookahead::Level(1)).check(ApiLevel::V13_1, Codec::Hevc, &caps(0, false, false)).is_err(), "no lookahead levels at all");
         assert!(level(Lookahead::Level(0)).check(ApiLevel::V13_1, Codec::Hevc, &caps(0, false, false)).is_ok(), "level 0 is off");
+    }
+
+    #[test]
+    fn hierarchical_references_and_the_temporal_filter_need_their_capabilities_and_pattern() {
+        let refs = Tuning13 { bframe_refs: true, ..Tuning13::default() };
+        let tf = Tuning13 { temporal_filter: true, ..Tuning13::default() };
+        let c = caps(0, false, false);
+        assert!(refs.check(ApiLevel::V13_1, Codec::Hevc, &c).is_ok() && tf.check(ApiLevel::V13_1, Codec::Hevc, &c).is_ok());
+        assert!(refs.check(ApiLevel::V12_1, Codec::Hevc, &c).unwrap_err().contains("13.1"));
+        assert!(refs.check(ApiLevel::V13_1, Codec::Hevc, &Caps { bframe_refs: false, ..c }).unwrap_err().contains("hierarchical"));
+        assert!(tf.check(ApiLevel::V13_1, Codec::Hevc, &Caps { temporal_filter: false, ..c }).unwrap_err().contains("temporal"));
+        for ok in [1, 3, 7] {
+            assert!(refs.check_pattern(Codec::Hevc, ok).is_ok(), "{ok}");
+        }
+        for bad in [0, 2, 4, 5] {
+            assert!(refs.check_pattern(Codec::Hevc, bad).is_err(), "{bad}");
+        }
+        assert!(tf.check_pattern(Codec::Hevc, 3).unwrap_err().contains("at least 4"));
+        assert!(tf.check_pattern(Codec::Hevc, 4).is_ok() && tf.check_pattern(Codec::Hevc, 7).is_ok());
+        assert!(tf.check_pattern(Codec::H264, 7).unwrap_err().contains("H.265"));
+        assert!(Tuning13::default().check_pattern(Codec::H264, 0).is_ok());
     }
 
     #[test]

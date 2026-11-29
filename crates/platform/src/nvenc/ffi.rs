@@ -251,6 +251,14 @@ pub const NV_ENC_CAPS_SUPPORT_10BIT_ENCODE: u32 = 39;
 pub const NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL: u32 = 56;
 /// API 13.1: uni-directional B-frames (both references from the past).
 pub const NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B: u32 = 57;
+/// A bit mask of the `NV_ENC_BFRAME_REF_MODE` values the encoder takes (1 each, 2 middle, 4 hierarchical).
+pub const NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE: u32 = 43;
+/// API 13.1: temporal filtering.
+pub const NV_ENC_CAPS_SUPPORT_TEMPORAL_FILTER: u32 = 55;
+/// `NV_ENC_BFRAME_REF_MODE_HIERARCHICAL`: a tree of B-frames, all but the leaves used as references.
+pub const NV_ENC_BFRAME_REF_MODE_HIERARCHICAL: u32 = 4;
+/// `NV_ENC_TEMPORAL_FILTER_LEVEL_4`.
+pub const NV_ENC_TEMPORAL_FILTER_LEVEL_4: u32 = 4;
 pub const NV_ENC_CAPS_WIDTH_MAX: u32 = 16;
 pub const NV_ENC_CAPS_HEIGHT_MAX: u32 = 17;
 pub const NV_ENC_CAPS_WIDTH_MIN: u32 = 45;

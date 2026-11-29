@@ -1641,6 +1641,12 @@ pub struct HardwareCaps {
     pub max_lookahead_level: u8,
     /// Uni-directional B-frames.
     pub uni_directional_b: bool,
+    /// The most B-frames between references the encoder takes (at most 7; 0 = none known).
+    pub max_b_frames: u8,
+    /// Hierarchical B-frame references.
+    pub b_frame_refs: bool,
+    /// Temporal filtering (API 13.1).
+    pub temporal_filter: bool,
 }
 
 type CapsProbe = fn() -> HardwareCaps;

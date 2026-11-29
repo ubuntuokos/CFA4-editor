@@ -1022,12 +1022,20 @@ fn hardware_tuning_defaults_to_todays_stream() {
     assert_eq!((d.quality, d.lookahead, d.uni_directional_b), (Q::HighQuality, L::Default, false));
     let t = tuning(json!({"path": "x.mp4", "hwTuning": "ultraHighQuality", "hwLookahead": "3", "hwUniDirectionalB": true})).unwrap();
     assert_eq!((t.quality, t.lookahead, t.uni_directional_b), (Q::UltraHighQuality, L::Level3, true));
+    assert_eq!((d.b_frames, d.b_frame_refs, d.temporal_filter), (0, false, false));
+    let t = tuning(json!({"path": "x.mp4", "hwBFrames": 7, "hwBFrameRefs": true, "hwTemporalFilter": true})).unwrap();
+    assert_eq!((t.b_frames, t.b_frame_refs, t.temporal_filter), (7, true, true));
     assert_eq!(tuning(json!({"path": "x.mp4", "hwLookahead": 0})).unwrap().lookahead, L::Off);
     assert_eq!(tuning(json!({"path": "x.mp4", "hwLookahead": 2})).unwrap().lookahead, L::Level2);
     assert_eq!(tuning(json!({"path": "x.mp4", "hwLookahead": "auto"})).unwrap().lookahead, L::Auto);
-    for (k, v, hint) in
-        [("hwTuning", json!("x"), "highQuality | ultraHighQuality"), ("hwLookahead", json!("9"), "default | off"), ("hwUniDirectionalB", json!("yes"), "bool")]
-    {
+    for (k, v, hint) in [
+        ("hwTuning", json!("x"), "highQuality | ultraHighQuality"),
+        ("hwLookahead", json!("9"), "default | off"),
+        ("hwUniDirectionalB", json!("yes"), "bool"),
+        ("hwBFrames", json!(8), "0..7"),
+        ("hwBFrameRefs", json!(1), "bool"),
+        ("hwTemporalFilter", json!("on"), "bool"),
+    ] {
         let e = tuning(json!({"path": "x.mp4", k: v})).unwrap_err().to_string();
         assert!(e.contains(hint), "{e}");
     }
@@ -1040,7 +1048,10 @@ fn hardware_tuning_defaults_to_todays_stream() {
 fn hardware_caps_are_all_off_without_an_encoder() {
     let mut s = demo();
     let caps = s.execute("export.hardwareCaps", json!({})).unwrap();
-    assert_eq!(caps, json!({"ultraHighQuality": false, "maxLookaheadLevel": 0, "uniDirectionalB": false}));
+    assert_eq!(
+        caps,
+        json!({"ultraHighQuality": false, "maxLookaheadLevel": 0, "uniDirectionalB": false, "maxBFrames": 0, "bFrameRefs": false, "temporalFilter": false})
+    );
 }
 
 #[test]

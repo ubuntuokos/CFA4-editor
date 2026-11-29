@@ -150,6 +150,8 @@ fn tuning_of(t: &HardwareTuning) -> Tuning13 {
             HardwareLookahead::Auto => Some(Lookahead::Auto),
         },
         uni_directional_b: t.uni_directional_b,
+        bframe_refs: t.b_frame_refs,
+        temporal_filter: t.temporal_filter,
     }
 }
 
@@ -157,7 +159,7 @@ fn tuning_of(t: &HardwareTuning) -> Tuning13 {
 /// logged and counted); an export that chose quality options only the hardware encoder has gets an
 /// error naming the reason instead of a different encoder (plan CFA4-NVENC-131-002).
 fn refused(s: &ExportSettings, why: &str) -> Option<Result<Box<dyn VideoEncoder>>> {
-    if s.hardware_encoding == HardwareEncoding::Auto && !tuning_of(&s.hardware_tuning).is_default() {
+    if s.hardware_encoding == HardwareEncoding::Auto && !s.hardware_tuning.is_default() {
         return Some(Err(ExportError::Encode(format!("hardware encoding with the chosen quality options is not possible: {why}"))));
     }
     None
@@ -223,7 +225,8 @@ fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -
         // the H.264 level setting means nothing for H.265: the encoder picks the level
         level: if hevc { None } else { s.h264_level },
         sar: s.pixel_aspect,
-        bframes: true,
+        // one B-frame as always, unless the hardware options (asked for with Auto) say otherwise
+        bframes: if s.hardware_encoding == HardwareEncoding::Auto && s.hardware_tuning.b_frames > 0 { u32::from(s.hardware_tuning.b_frames) } else { 1 },
         // the quality options belong to hardware encoding that was asked for (Auto)
         tuning: if s.hardware_encoding == HardwareEncoding::Auto { tuning_of(&s.hardware_tuning) } else { Tuning13::default() },
     })
@@ -331,10 +334,17 @@ mod tests {
     #[test]
     fn tuning_options_map_to_the_encoder_and_never_fall_back_silently() {
         assert!(tuning_of(&HardwareTuning::default()).is_default());
-        let t = tuning_of(&HardwareTuning { quality: HardwareQuality::UltraHighQuality, lookahead: HardwareLookahead::Level2, uni_directional_b: true });
+        let t = tuning_of(&HardwareTuning {
+            quality: HardwareQuality::UltraHighQuality,
+            lookahead: HardwareLookahead::Level2,
+            uni_directional_b: true,
+            ..Default::default()
+        });
         assert!(t.ultra_high_quality && t.uni_directional_b);
         assert_eq!(t.lookahead, Some(Lookahead::Level(2)));
         assert_eq!(tuning_of(&HardwareTuning { lookahead: HardwareLookahead::Auto, ..Default::default() }).lookahead, Some(Lookahead::Auto));
+        let t = tuning_of(&HardwareTuning { b_frames: 7, b_frame_refs: true, temporal_filter: true, ..Default::default() });
+        assert!(t.bframe_refs && t.temporal_filter && !t.ultra_high_quality);
         // default tuning: a refused request goes to the software encoder; chosen options give an error
         let mut s = ExportSettings { hardware_encoding: HardwareEncoding::Auto, ..Default::default() };
         assert!(refused(&s, "no GPU").is_none());
@@ -350,6 +360,12 @@ mod tests {
         let mut s = ExportSettings { hardware_encoding: HardwareEncoding::Off, ..Default::default() };
         s.hardware_tuning.quality = HardwareQuality::UltraHighQuality;
         assert!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").tuning.is_default());
+        // the B-frame count: one as always, more only when asked for with hardware encoding Auto
+        assert_eq!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").bframes, 1);
+        s.hardware_tuning.b_frames = 7;
+        assert_eq!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").bframes, 1);
+        s.hardware_encoding = HardwareEncoding::Auto;
+        assert_eq!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").bframes, 7);
         s.hardware_encoding = HardwareEncoding::Auto;
         assert!(config(Format::Hevc, 640, 360, FrameRate::FPS_24, &s).expect("a config").tuning.ultra_high_quality);
     }
