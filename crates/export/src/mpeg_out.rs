@@ -114,6 +114,9 @@ struct DvdStage {
     menus: Option<cfa4_dvd::DiscMenus>,
 }
 
+/// A DVD subtitle is given to the multiplexer this long (90 kHz ticks) before its start.
+const SUBTITLE_LEAD: i64 = 45_000;
+
 /// Name of the VOB written first and authored into `VTS_01_n.VOB` when the export ends.
 const DVD_STAGE: &str = ".cfa4-dvd-stage.vob";
 
@@ -191,7 +194,13 @@ pub(crate) fn dvd_spec(
     starts.extend(chapters.iter().copied().filter(|c| *c > 0));
     starts.sort_unstable();
     starts.dedup();
-    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, chapters: starts })
+    let subpictures = if settings.dvd_subtitles {
+        let l = settings.dvd_subtitle_language.as_bytes();
+        vec![cfa4_dvd::SubpictureStream { language: Some([*l.first().unwrap_or(&b'e'), *l.get(1).unwrap_or(&b'n')]) }]
+    } else {
+        Vec::new()
+    };
+    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, chapters: starts, subpictures })
 }
 
 enum Sink {
@@ -242,6 +251,9 @@ pub(crate) struct MpegMux {
     /// (interleaved samples).
     pending: Vec<i32>,
     dvd: Option<DvdStage>,
+    /// DVD subtitles not yet handed to the multiplexer, and the stream they go to.
+    subs: std::collections::VecDeque<crate::dvd_subtitles::Unit>,
+    sub_stream: Option<usize>,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -287,6 +299,7 @@ impl MpegMux {
         } else {
             Out::create(settings)?
         };
+        let mut sub_stream = None;
         let sink = match container {
             Mpeg2Container::Es => Sink::Es(out),
             Mpeg2Container::Dvd => {
@@ -298,6 +311,10 @@ impl MpegMux {
                     Some(MpegAudio::Ac3(_)) => streams.push(MuxCodec::Ac3),
                     Some(MpegAudio::Mp2 { .. }) => streams.push(MuxCodec::MpegAudio),
                     _ => {}
+                }
+                if settings.dvd_subtitles {
+                    sub_stream = Some(streams.len());
+                    streams.push(MuxCodec::SubpictureDvd);
                 }
                 Sink::Mux(Box::new(Muxer::new_dvd(out, &streams).map_err(mux_err)?))
             }
@@ -338,7 +355,7 @@ impl MpegMux {
             }
         };
         let audio = if container.has_audio() { audio } else { None };
-        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage })
+        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage, subs: Default::default(), sub_stream })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
@@ -354,10 +371,29 @@ impl MpegMux {
                     }
                     let dts = self.pictures + self.dts_base;
                     let (num, den) = (self.rate.num, self.rate.den);
-                    m.write(0, &p.data, to_90k(dts + offset, num, den), Some(to_90k(dts, num, den)), p.key).map_err(mux_err)?;
+                    let shown = to_90k(dts + offset, num, den);
+                    m.write(0, &p.data, shown, Some(to_90k(dts, num, den)), p.key).map_err(mux_err)?;
+                    // a subtitle goes in half a second before the picture it starts on
+                    Self::feed_subs(m, self.sub_stream, &mut self.subs, shown.saturating_add(SUBTITLE_LEAD))?;
                 }
             }
             self.pictures += 1;
+        }
+        Ok(())
+    }
+
+    /// The DVD subtitles of the title, in time order (see [`crate::dvd_subtitles`]).
+    pub(crate) fn set_subtitles(&mut self, units: Vec<crate::dvd_subtitles::Unit>) {
+        self.subs = units.into();
+    }
+
+    /// Hand the subtitles starting at or before `up_to` (90 kHz) to the multiplexer.
+    fn feed_subs(m: &mut Muxer<Out>, stream: Option<usize>, subs: &mut std::collections::VecDeque<crate::dvd_subtitles::Unit>, up_to: i64) -> Result<()> {
+        let Some(stream) = stream else { return Ok(()) };
+        while subs.front().is_some_and(|u| u.pts <= up_to) {
+            if let Some(u) = subs.pop_front() {
+                m.write(stream, &u.data, u.pts, None, true).map_err(mux_err)?;
+            }
         }
         Ok(())
     }
@@ -465,6 +501,7 @@ impl MpegMux {
                 out
             }
             Sink::Mux(mut m) => {
+                Self::feed_subs(&mut m, self.sub_stream, &mut self.subs, i64::MAX)?;
                 // a 20- / 24-bit group still missing its second frame: completed with silence
                 if let Some(MpegAudio::Lpcm { sample_rate, channels, bits }) = &self.audio
                     && !self.pending.is_empty()

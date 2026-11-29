@@ -625,6 +625,62 @@ fn dvd_vob_has_whole_sectors_and_a_navigation_pack_per_gop() {
     assert!(Muxer::new_dvd(Vec::new(), &[MuxCodec::Mpeg2Video, MuxCodec::AacAdts]).is_err());
 }
 
+#[test]
+fn dvd_vob_carries_subpicture_units_in_private_stream_1() {
+    let mut m = Muxer::new_dvd(Vec::new(), &[MuxCodec::Mpeg2Video, MuxCodec::Ac3, MuxCodec::SubpictureDvd, MuxCodec::SubpictureDvd]).unwrap();
+    let mut a = 0i64;
+    // two units: one of a few hundred bytes, one of several packets, on two sub-streams
+    let small = vec![0x5A; 300];
+    let big: Vec<u8> = (0..5000u32).map(|i| (i % 251) as u8).collect();
+    for k in 0..30i64 {
+        m.write(0, &mpeg2_frame(if k % 15 == 0 { 1 } else { 2 }, (k % 5) as u16, false, 1_000 + 37 * k as usize), k * FRAME, None, k % 15 == 0).unwrap();
+        while a * 2880 < (k + 1) * FRAME {
+            m.write(1, &ac3_frame(a as u8), a * 2880, None, true).unwrap();
+            a += 1;
+        }
+        if k == 3 {
+            m.write(2, &small, k * FRAME, None, true).unwrap();
+        }
+        if k == 6 {
+            m.write(3, &big, k * FRAME, None, true).unwrap();
+        }
+    }
+    let data = m.finish().unwrap();
+    dvd_sectors(&data);
+    // collect each sub-stream's payload (sub-stream id byte stripped) and the first packet's PTS
+    let mut got: [Vec<u8>; 2] = [Vec::new(), Vec::new()];
+    let mut ptses = [None; 2];
+    for sector in data.chunks(2048) {
+        let mut at = 14;
+        if sector[at..at + 4] == [0, 0, 1, 0xBB] {
+            at += 24;
+        }
+        while at < 2048 {
+            let len = usize::from(sector[at + 4]) << 8 | usize::from(sector[at + 5]);
+            if sector[at + 3] == 0xBD {
+                let body = &sector[at + 6..at + 6 + len];
+                let hdl = usize::from(body[2]);
+                let sub = body[3 + hdl];
+                if (0x20..0x22).contains(&sub) {
+                    let i = usize::from(sub - 0x20);
+                    if body[1] & 0x80 != 0 {
+                        assert!(ptses[i].is_none(), "only the first packet of a unit has a PTS");
+                        ptses[i] = Some(1);
+                    }
+                    got[i].extend_from_slice(&body[4 + hdl..]);
+                }
+            }
+            at += 6 + len;
+        }
+    }
+    assert_eq!(got[0], small);
+    assert_eq!(got[1], big);
+    assert_eq!(ptses, [Some(1), Some(1)]);
+    let r = pstd_check(&data, 10_080_000 / 8, pstd_sizes);
+    assert_eq!((r.overflows, r.underflows), (0, 0));
+    assert!(Muxer::new(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video, MuxCodec::SubpictureDvd], 10_000_000).is_err());
+}
+
 /// What a T-STD check found in a BDAV transport stream.
 #[derive(Debug, Default)]
 struct TstdReport {

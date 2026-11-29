@@ -56,3 +56,13 @@ def test_the_rows_show_the_resolved_setting_and_hide_off_dvd() -> None:
     assert seen == [1]
     assert MAX_MENU_CHAPTERS == 8
     host.deleteLater()
+
+
+def test_the_subtitle_switch_makes_the_dvd_subtitles_parameter() -> None:
+    host, rows = _rows()
+    assert rows.subtitle_params() == {"dvdSubtitles": False}
+    rows.subtitles.setChecked(True)
+    assert rows.subtitle_params() == {"dvdSubtitles": True}
+    rows.load({"dvdSubtitles": False})
+    assert not rows.subtitles.isChecked()
+    host.deleteLater()

@@ -379,6 +379,15 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             settings.dvd_menu = Some(m);
         }
     }
+    if let Some(v) = p.get("dvdSubtitles") {
+        settings.dvd_subtitles = v.as_bool().ok_or_else(|| bad(cmd, "dvdSubtitles: true | false"))?;
+    }
+    if let Some(v) = str_p(p, "dvdSubtitleLanguage") {
+        if !matches!(v.as_bytes(), [a, b] if a.is_ascii_lowercase() && b.is_ascii_lowercase()) {
+            return Err(bad(cmd, "dvdSubtitleLanguage: two lower-case letters (ISO 639-1), e.g. hu"));
+        }
+        settings.dvd_subtitle_language = v.to_string();
+    }
     if let Some(v) = str_p(p, "dcpResolution") {
         let r = cfa4_export::DcpResolution::from_name(v).ok_or_else(|| bad(cmd, "dcpResolution: 2k | 4k"))?;
         settings.dcp_resolution = r.id().to_string();

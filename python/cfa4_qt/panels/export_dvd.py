@@ -4,7 +4,8 @@ texts are the engine's ``dvdMenu`` defaults; the engine parameter takes others).
 no menu and plays the title at once.
 
 Automation ids: ``export.video.dvdMenu`` (switch), ``export.video.dvdMenuTitle``,
-``export.video.dvdChapterMenu``.
+``export.video.dvdChapterMenu``, ``export.video.dvdSubtitles`` (the first caption track as a
+selectable DVD subtitle stream; the engine parameter ``dvdSubtitleLanguage`` sets its language).
 """
 
 from __future__ import annotations
@@ -35,12 +36,14 @@ class DvdMenuRows(QObject):
         self.title.setMaxLength(MAX_TEXT)
         self.chapters = QCheckBox(tr("Chapter menu"), parent)
         self.chapters.setObjectName("export.video.dvdChapterMenu")
+        self.subtitles = QCheckBox(tr("DVD subtitles"), parent)
+        self.subtitles.setObjectName("export.video.dvdSubtitles")
         self.enabled.toggled.connect(self._sync)
-        for w in (self.enabled, self.chapters):
+        for w in (self.enabled, self.chapters, self.subtitles):
             w.toggled.connect(lambda _c: self.changed.emit())
         self.title.textEdited.connect(lambda _t: self.changed.emit())
         self._form: QFormLayout | None = None
-        self._rows: list[QWidget] = [self.enabled, self.title, self.chapters]
+        self._rows: list[QWidget] = [self.enabled, self.title, self.chapters, self.subtitles]
         self._sync()
 
     def add_to(self, form: QFormLayout) -> None:
@@ -49,6 +52,7 @@ class DvdMenuRows(QObject):
         form.addRow("", self.enabled)
         form.addRow(tr("Title"), self.title)
         form.addRow("", self.chapters)
+        form.addRow("", self.subtitles)
         self.show(False)
 
     def show(self, dvd: bool) -> None:
@@ -71,13 +75,14 @@ class DvdMenuRows(QObject):
     def load(self, settings: dict[str, Any]) -> None:
         """Show the resolved ``dvdMenu`` setting (null: no menu)."""
         menu = settings.get("dvdMenu")
-        for w in (self.enabled, self.chapters, self.title):
+        for w in (self.enabled, self.chapters, self.title, self.subtitles):
             w.blockSignals(True)
+        self.subtitles.setChecked(bool(settings.get("dvdSubtitles")))
         self.enabled.setChecked(isinstance(menu, dict))
         if isinstance(menu, dict):
             self.title.setText(str(menu.get("title") or ""))
             self.chapters.setChecked(bool(menu.get("chapterMenu")))
-        for w in (self.enabled, self.chapters, self.title):
+        for w in (self.enabled, self.chapters, self.title, self.subtitles):
             w.blockSignals(False)
         self._sync()
 
@@ -86,3 +91,7 @@ class DvdMenuRows(QObject):
         if not self.enabled.isChecked():
             return {"dvdMenu": None}
         return {"dvdMenu": {"title": self.title.text(), "chapterMenu": self.chapters.isChecked()}}
+
+    def subtitle_params(self) -> dict[str, Any]:
+        """The ``dvdSubtitles`` parameter."""
+        return {"dvdSubtitles": self.subtitles.isChecked()}

@@ -240,6 +240,23 @@ fn the_dvd_menu_is_a_parameter_of_the_dvd_folder_export() {
 }
 
 #[test]
+fn dvd_subtitles_are_a_parameter_of_the_dvd_folder_export() {
+    let mut s = demo();
+    let dvd = |extra: Value| {
+        let mut p = json!({"format":"mpeg2", "mpeg2Container":"dvd"});
+        p.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+        p
+    };
+    let r = s.execute("export.resolve", dvd(json!({"dvdSubtitles":true, "dvdSubtitleLanguage":"hu"}))).unwrap();
+    assert_eq!((r["settings"]["dvdSubtitles"].as_bool(), r["settings"]["dvdSubtitleLanguage"].as_str()), (Some(true), Some("hu")));
+    for bad in [json!({"dvdSubtitles":"yes"}), json!({"dvdSubtitleLanguage":"HU"}), json!({"dvdSubtitleLanguage":"hun"})] {
+        assert!(s.execute("export.resolve", dvd(bad.clone())).is_err(), "{bad}");
+    }
+    // subtitles without the DVD-Video container are refused
+    assert!(s.execute("export.resolve", json!({"format":"mpeg2", "dvdSubtitles": true})).is_err());
+}
+
+#[test]
 fn interlaced_mpeg2_is_a_parameter() {
     let mut s = demo();
     let r = s.execute("export.resolve", json!({"format":"mpeg2", "fieldOrder":"upperFirst"})).unwrap();

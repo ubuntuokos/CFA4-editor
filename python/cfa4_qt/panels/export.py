@@ -377,6 +377,7 @@ class ExportDialog(QDialog):
         self.container.setEnabled(False)  # MPEG-2 only
         self.dvd_menu = DvdMenuRows(self)  # DVD-Video only
         self.dvd_menu.changed.connect(lambda: self._touch("dvdMenu"))
+        self.dvd_menu.subtitles.toggled.connect(lambda _c: self._touch("dvdSubtitles"))
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -1262,7 +1263,7 @@ class ExportDialog(QDialog):
                 t.blockSignals(True)
                 t.setPlainText(settings[key])
                 t.blockSignals(False)
-        if "dvdMenu" not in self.touched:
+        if "dvdMenu" not in self.touched and "dvdSubtitles" not in self.touched:
             self.dvd_menu.load(settings)
         self.rows.show_settings(settings, self.touched)
         self._show_bitrate(settings)
@@ -1560,6 +1561,8 @@ class ExportDialog(QDialog):
             p["mpeg2Container"] = self.container.currentData()
             if self.container.currentData() == "dvd" and "dvdMenu" in self.touched:
                 p.update(self.dvd_menu.params())
+            if self.container.currentData() == "dvd" and "dvdSubtitles" in self.touched:
+                p.update(self.dvd_menu.subtitle_params())
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()

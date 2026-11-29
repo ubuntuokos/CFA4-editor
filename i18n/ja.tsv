@@ -5018,3 +5018,4 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	オフ: SMPTE ST 2019-1 に従ってエンコードします。オン: FFmpeg が DNx を書き出す方法でエンコードします (FFmpeg ベースのツール向け)。
 	DVD menu	DVD メニュー
 	Chapter menu	チャプターメニュー
+	DVD subtitles	DVD字幕

@@ -21,6 +21,7 @@ fn spec(chapters: Vec<u64>) -> TitleSetSpec {
         width: 720,
         audio: vec![Audio { kind: AudioKind::Ac3, channels: 2, language: Some(*b"en"), lpcm_bits: 0, lpcm_rate: 0 }],
         chapters,
+        subpictures: Vec::new(),
     }
 }
 

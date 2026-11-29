@@ -38,6 +38,7 @@ mod dcp_iab;
 mod dcp_out;
 mod deflate;
 pub mod dvd_menu;
+mod dvd_subtitles;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -630,6 +631,11 @@ pub struct ExportSettings {
     /// DVD-Video menu (`dvdMenu`): a title menu, optionally with a chapter menu. None: the disc
     /// has no menu and plays the title at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video: write the sequence's first caption track as a sub-picture (subtitle) stream
+    /// (`dvdSubtitles`), one 2-bit SPU per cue.
+    pub dvd_subtitles: bool,
+    /// ISO 639-1 language of that stream (two lower-case letters).
+    pub dvd_subtitle_language: String,
     pub field_order: FieldOrder,
     pub h264_profile: H264Profile,
     /// H.264 level × 10 (41 = 4.1); None = the lowest level that fits. A level below what the
@@ -950,6 +956,8 @@ impl Default for ExportSettings {
             scaling: Scaling::default(),
             pixel_aspect: None,
             dvd_menu: None,
+            dvd_subtitles: false,
+            dvd_subtitle_language: "en".into(),
             field_order: FieldOrder::Progressive,
             h264_profile: H264Profile::High,
             h264_level: None,
@@ -996,7 +1004,14 @@ impl ExportSettings {
         if let Some((width, height)) = self.frame_size {
             cfa4_project::validate_frame_size(width, height).map_err(ExportError::Unsupported)?;
         }
-        if self.dvd_menu.is_some() && !(self.format == Format::Mpeg2 && Mpeg2Container::of(self) == Mpeg2Container::Dvd) {
+        let dvd = self.format == Format::Mpeg2 && Mpeg2Container::of(self) == Mpeg2Container::Dvd;
+        if self.dvd_subtitles && !dvd {
+            return Err(ExportError::Unsupported("DVD subtitles belong to the MPEG-2 DVD-Video folder export: choose that container or turn them off".into()));
+        }
+        if self.dvd_subtitles && !matches!(self.dvd_subtitle_language.as_bytes(), [a, b] if a.is_ascii_lowercase() && b.is_ascii_lowercase()) {
+            return Err(ExportError::Unsupported(format!("DVD subtitle language \"{}\": use two lower-case letters (ISO 639-1)", self.dvd_subtitle_language)));
+        }
+        if self.dvd_menu.is_some() && !dvd {
             return Err(ExportError::Unsupported(
                 "a DVD menu belongs to the MPEG-2 DVD-Video folder export: choose that container or leave the menu out".into(),
             ));

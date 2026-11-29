@@ -75,7 +75,7 @@ fn color_set(base: u8, alpha: u8) -> ColorSet {
 
 /// Coverage (0..1) of `text` at `px` pixels, drawn with its ink box's centre at `(cx, cy)` of a
 /// `w` x `h` canvas.
-fn text_coverage(text: &str, px: f32, cx: f32, cy: f32, w: usize, h: usize) -> Vec<f32> {
+pub(crate) fn text_coverage(text: &str, px: f32, cx: f32, cy: f32, w: usize, h: usize) -> Vec<f32> {
     let mut out = vec![0f32; w * h];
     if text.is_empty() {
         return out;

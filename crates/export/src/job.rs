@@ -178,6 +178,7 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     let wanted = match settings.format {
         Format::MxfOp1a => settings.mxf_anc_captions,
         Format::Dcp | Format::Imf => settings.dcp_subtitles,
+        Format::Mpeg2 => settings.dvd_subtitles,
         _ => false,
     };
     if !wanted {
@@ -353,6 +354,9 @@ impl Exporter {
         if matches!(settings.format, Format::Dcp | Format::Imf) && settings.dcp_subtitles && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
             return Err(ExportError::Unsupported(format!("{what} subtitles: the sequence has no caption track")));
+        }
+        if settings.format == Format::Mpeg2 && settings.dvd_subtitles && captions.is_none() {
+            return Err(ExportError::Unsupported("DVD subtitles: the sequence has no caption track".into()));
         }
         Ok(Self {
             pipe,
@@ -638,7 +642,15 @@ impl Exporter {
             } else {
                 None
             };
-            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, crate::mpeg_out::mux_rate(peak, audio_bps), dvd, self.venc.mpeg_video())?);
+            let subtitles = match (&dvd, &self.captions) {
+                (Some(spec), Some(doc)) if self.settings.dvd_subtitles => Some(crate::dvd_subtitles::units(doc, spec.timing)?),
+                _ => None,
+            };
+            let mut mux = MpegMux::new(&self.settings, self.pipe.rate, audio, crate::mpeg_out::mux_rate(peak, audio_bps), dvd, self.venc.mpeg_video())?;
+            if let Some(units) = subtitles {
+                mux.set_subtitles(units);
+            }
+            self.mpeg = Some(mux);
             return Ok(());
         }
         if self.settings.format.is_mxf() {

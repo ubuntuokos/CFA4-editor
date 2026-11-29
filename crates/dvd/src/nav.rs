@@ -29,6 +29,9 @@ pub(crate) struct Vobu {
     pub audio: [Option<u32>; 8],
     /// Audio packets: (stream, sector relative to `first`, PTS if it starts an access unit).
     audio_packets: Vec<(usize, u32, Option<u32>)>,
+    /// Sector (relative to `first`) of the first sub-picture packet of stream `n` that starts a
+    /// unit (has a PTS).
+    pub subp: [Option<u32>; 32],
     pub pictures: u32,
 }
 
@@ -191,6 +194,10 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                 0xBD if body.len() >= 4 => {
                     let hdl = usize::from(*body.get(2).unwrap_or(&0));
                     let sub = body.get(3 + hdl).copied().unwrap_or(0);
+                    if (0x20..0x40).contains(&sub) && body.get(1).is_some_and(|f| f & 0x80 != 0) {
+                        let k = usize::from(sub - 0x20);
+                        v.subp[k].get_or_insert(n - v.first);
+                    }
                     let found = match sub {
                         0x80..=0x87 => slot(AudioKind::Ac3, sub & 7),
                         0xA0..=0xA7 => slot(AudioKind::Lpcm, sub & 7),
@@ -274,6 +281,7 @@ pub(crate) fn fill<W: Read + Write + Seek>(
     cells: &[std::ops::Range<usize>],
     vob_id: u16,
     audio_streams: usize,
+    subp_streams: usize,
     timing: Timing,
 ) -> Result<()> {
     let (Some(first), Some(last)) = (scan.vobus.first(), scan.vobus.last()) else {
@@ -350,6 +358,11 @@ pub(crate) fn fill<W: Read + Write + Seek>(
             for s in 0..8usize {
                 let w = if s >= audio_streams { 0 } else { v.audio.get(s).copied().flatten().map_or(0x3FFF, |o| o.min(0x3FFE) as u16) };
                 put16(&mut sector, 0x599 + 2 * s, w);
+            }
+            // sub-picture synchronisation: the first packet that starts a unit, 0x3FFFFFFF if none
+            for s in 0..32usize {
+                let w = if s >= subp_streams { 0 } else { v.subp.get(s).copied().flatten().map_or(0x3FFF_FFFF, |o| o.min(0x3FFF_FFFE)) };
+                put32(&mut sector, 0x5A9 + 4 * s, w);
             }
             dst.seek(SeekFrom::Start(u64::from(v.first) * SECTOR as u64))?;
             dst.write_all(&sector)?;

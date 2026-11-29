@@ -138,6 +138,78 @@ pub(crate) fn encode_menu(s: &Spu<'_>) -> Result<Vec<u8>> {
     Ok(out)
 }
 
+/// A subtitle: the bitmap of one cue (`w * h` values 0..=3, row by row; 0 is the transparent
+/// surround) at (`x`, `y`) of the 720-wide picture, how long it is shown and its colours.
+#[derive(Clone, Debug)]
+pub struct SubtitleSpu {
+    pub bitmap: Vec<u8>,
+    pub w: usize,
+    pub h: usize,
+    pub x: u16,
+    pub y: u16,
+    /// Palette index (0..15, into the PGC colour table) of colours 0..3.
+    pub color: [u8; 4],
+    /// Contrast (0 transparent .. 15 opaque) of colours 0..3.
+    pub alpha: [u8; 4],
+    /// Display time in 90 kHz ticks (the stop-display command is at that date, in units of 1024
+    /// / 90000 s: at most 65535 of them, 745 s).
+    pub duration: u64,
+}
+
+/// Build a subtitle SPU: start display at date 0 (colours, contrast, area, bitmap) and stop
+/// display after `duration`. Its PTS in the VOB is the time the cue starts.
+pub fn encode_subtitle(s: &SubtitleSpu) -> Result<Vec<u8>> {
+    if s.w == 0 || s.h < 2 || s.w > MAX_W || s.w.checked_mul(s.h) != Some(s.bitmap.len()) {
+        return Err(Error::Vob("subtitle: bad bitmap size".into()));
+    }
+    let date = s.duration.div_ceil(1024);
+    if date == 0 || date > 0xFFFF {
+        return Err(Error::Vob(format!("subtitle: display time of {} ticks is outside 1 ms .. 745 s", s.duration)));
+    }
+    let top = field(&s.bitmap, s.w, s.h, 0);
+    let bottom = field(&s.bitmap, s.w, s.h, 1);
+    let (x1, x2) = (usize::from(s.x), usize::from(s.x) + s.w - 1);
+    let (y1, y2) = (usize::from(s.y), usize::from(s.y) + s.h - 1);
+    if x2 > 0xFFF || y2 > 0xFFF {
+        return Err(Error::Vob("subtitle: outside the picture".into()));
+    }
+    let cmd_at = 4 + top.len() + bottom.len();
+    // first sequence: date 0, then the second sequence's offset (patched below)
+    let mut cmds = vec![0u8; 4];
+    cmds.push(0x01); // start display
+    cmds.push(0x03);
+    cmds.push(s.color[3] << 4 | s.color[2] & 0xF);
+    cmds.push(s.color[1] << 4 | s.color[0] & 0xF);
+    cmds.push(0x04);
+    cmds.push(s.alpha[3] << 4 | s.alpha[2] & 0xF);
+    cmds.push(s.alpha[1] << 4 | s.alpha[0] & 0xF);
+    cmds.push(0x05);
+    cmds.extend_from_slice(&[(x1 >> 4) as u8, ((x1 & 0xF) << 4 | x2 >> 8) as u8, x2 as u8]);
+    cmds.extend_from_slice(&[(y1 >> 4) as u8, ((y1 & 0xF) << 4 | y2 >> 8) as u8, y2 as u8]);
+    cmds.push(0x06);
+    cmds.extend_from_slice(&4u16.to_be_bytes());
+    cmds.extend_from_slice(&((4 + top.len()) as u16).to_be_bytes());
+    cmds.push(0xFF);
+    // second sequence: at `date`, pointing to itself, stop display
+    let second = cmd_at + cmds.len();
+    cmds.extend_from_slice(&(date as u16).to_be_bytes());
+    cmds.extend_from_slice(&(second as u16).to_be_bytes());
+    cmds.push(0x02);
+    cmds.push(0xFF);
+    let total = cmd_at + cmds.len();
+    if total > 0xFFFF {
+        return Err(Error::Vob("subtitle too large".into()));
+    }
+    cmds[2..4].copy_from_slice(&(second as u16).to_be_bytes());
+    let mut out = Vec::with_capacity(total);
+    out.extend_from_slice(&(total as u16).to_be_bytes());
+    out.extend_from_slice(&(cmd_at as u16).to_be_bytes());
+    out.extend_from_slice(&top);
+    out.extend_from_slice(&bottom);
+    out.extend_from_slice(&cmds);
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -251,5 +323,29 @@ mod tests {
         let b = [0u8; 4];
         assert!(encode_menu(&Spu { bitmap: &b, w: 4, h: 1, x: 0, y: 0, color: [0; 4], alpha: [0; 4] }).is_err());
         assert!(encode_menu(&Spu { bitmap: &b, w: 3, h: 2, x: 0, y: 0, color: [0; 4], alpha: [0; 4] }).is_err());
+    }
+
+    #[test]
+    fn a_subtitle_starts_at_date_zero_and_stops_after_its_duration() {
+        let (w, h) = (6usize, 4usize);
+        let bitmap: Vec<u8> = (0..w * h).map(|i| (i % 4) as u8).collect();
+        let sub = SubtitleSpu { bitmap: bitmap.clone(), w, h, x: 50, y: 400, color: [0, 0, 8, 15], alpha: [0, 15, 15, 15], duration: 90_000 * 3 };
+        let spu = encode_subtitle(&sub).expect("encode");
+        let (bm, dw, dh) = decode(&spu);
+        assert_eq!((dw, dh, bm), (w, h, bitmap));
+        let be16 = |at: usize| usize::from(u16::from_be_bytes([spu[at], spu[at + 1]]));
+        assert_eq!(be16(0), spu.len());
+        // first sequence: date 0, next sequence offset, `start display`, ... 0xFF
+        let first = be16(2);
+        assert_eq!(be16(first), 0);
+        let second = be16(first + 2);
+        assert_eq!(spu[first + 4], 0x01, "start display");
+        assert_eq!(spu[second - 1], 0xFF, "the first sequence ends before the second");
+        // second sequence: 3 s in 1024/90000 s units, points to itself, stop display
+        assert_eq!(be16(second), (270_000usize).div_ceil(1024));
+        assert_eq!(be16(second + 2), second);
+        assert_eq!(&spu[second + 4..], &[0x02, 0xFF]);
+        assert!(encode_subtitle(&SubtitleSpu { duration: 0, ..sub.clone() }).is_err());
+        assert!(encode_subtitle(&SubtitleSpu { duration: 90_000 * 800, ..sub }).is_err());
     }
 }

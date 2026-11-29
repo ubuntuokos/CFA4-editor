@@ -665,6 +665,104 @@ fn a_dvd_menu_adds_the_menu_files_and_leaves_the_title_untouched() {
     }
 }
 
+fn project_with_caption_track() -> (Arc<Project>, ItemId, SourceMap) {
+    let (p, seq, m) = chaptered_project();
+    let mut p = Arc::unwrap_or_clone(p);
+    let r = FrameRate::new(25, 1);
+    let tid = cfa4_project::TrackId(p.alloc_id());
+    let mut ct = cfa4_project::CaptionTrack::new(tid, "Feliratok".into(), cfa4_project::CaptionFormat::Subtitle);
+    for (from, to, text) in [(5, 20, "Első <i>felirat</i>"), (25, 40, "Második\nkétsoros felirat")] {
+        let id = cfa4_project::ClipId(p.alloc_id());
+        ct.captions.push(cfa4_project::Caption {
+            id,
+            start: r.tick_of(from),
+            duration: r.tick_of(to - from),
+            text: text.into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+        });
+    }
+    p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    (Arc::new(p), seq, m)
+}
+
+#[test]
+fn dvd_subtitles_are_a_sub_picture_stream_with_one_spu_per_cue() {
+    let (p, seq, m) = project_with_caption_track();
+    let dir = tmp("disc_subs");
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut s = dvd_settings(&dir);
+    s.dvd_subtitles = true;
+    s.dvd_subtitle_language = "hu".into();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = folder_files(&dir);
+    // the IFO: one sub-picture stream (0x254), 2-bit RLE with the language code "hu" (0x256)
+    let ifo = &files["VTS_01_0.IFO"];
+    assert_eq!(u16::from_be_bytes([ifo[0x254], ifo[0x255]]), 1);
+    assert_eq!(&ifo[0x256..0x25C], &[1, 0, b'h', b'u', 0, 1]);
+    // the VOB: the sub-stream 0x20 units, the first stamped at 0.2 s, every unit complete
+    let vob = &files["VTS_01_1.VOB"];
+    let (mut units, mut cur): (Vec<Vec<u8>>, Vec<u8>) = (Vec::new(), Vec::new());
+    let mut first_pts = Vec::new();
+    for sector in vob.chunks(2048) {
+        let mut at = 14;
+        if sector[at..at + 4] == [0, 0, 1, 0xBB] {
+            at += 24;
+        }
+        while at < 2048 {
+            let len = usize::from(sector[at + 4]) << 8 | usize::from(sector[at + 5]);
+            if sector[at + 3] == 0xBD && sector[at + 6 + 3 + usize::from(sector[at + 8])] == 0x20 {
+                let b = &sector[at + 6..at + 6 + len];
+                let hdl = usize::from(b[2]);
+                if b[1] & 0x80 != 0 {
+                    assert!(cur.is_empty(), "a unit started before the previous one was complete");
+                    let t = &b[3..8];
+                    first_pts.push(
+                        u64::from(t[0] >> 1 & 7) << 30 | u64::from(t[1]) << 22 | u64::from(t[2] >> 1) << 15 | u64::from(t[3]) << 7 | u64::from(t[4] >> 1),
+                    );
+                }
+                cur.extend_from_slice(&b[4 + hdl..]);
+                let size = usize::from(cur[0]) << 8 | usize::from(cur[1]);
+                if cur.len() >= size {
+                    units.push(std::mem::take(&mut cur));
+                }
+            }
+            at += 6 + len;
+        }
+    }
+    assert_eq!(units.len(), 2);
+    assert!(cur.is_empty());
+    // the muxer shifts every time by its decode delay (0.7 s)
+    let delay = 63_000u64;
+    assert_eq!(first_pts, [delay + 5 * 3600, delay + 25 * 3600]);
+    for u in &units {
+        assert_eq!(usize::from(u[0]) << 8 | usize::from(u[1]), u.len());
+    }
+    // the navigation packs list the first unit of the stream (sp_synca)
+    assert!(
+        vob.chunks(2048)
+            .any(|sec| sec[0x26..0x2D] == [0, 0, 1, 0xBF, 3, 0xD4, 0] && u32::from_be_bytes([sec[0x5A9], sec[0x5AA], sec[0x5AB], sec[0x5AC]]) != 0x3FFF_FFFF)
+    );
+    if let Ok(out) = Command::new("lsdvd").args(["-x", &dir]).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(text.contains("Subtitle: 01, Language: hu"), "{text}");
+    }
+}
+
+#[test]
+fn dvd_subtitles_need_the_dvd_container_and_a_caption_track() {
+    let (p, seq, m) = chaptered_project();
+    let mut s = dvd_settings(&tmp("disc_subs_none"));
+    s.dvd_subtitles = true;
+    let e = export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string();
+    assert!(e.contains("no caption track"), "{e}");
+    s.mpeg2_container = "ps".into();
+    s.frame_size = None;
+    s.pixel_aspect = None;
+    assert!(s.validate().unwrap_err().to_string().contains("DVD-Video"));
+}
+
 #[test]
 fn a_dvd_menu_needs_a_language_and_room_for_its_chapters() {
     let (p, seq, m) = chaptered_project();

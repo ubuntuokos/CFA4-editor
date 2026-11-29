@@ -87,6 +87,13 @@ fn vts_attributes(spec: &TitleSetSpec) -> Vec<u8> {
     for (i, a) in spec.audio.iter().take(8).enumerate() {
         b[0x104 + 8 * i..0x10C + 8 * i].copy_from_slice(&audio_attr(a));
     }
+    // 0x254: number of sub-picture streams; 0x256: their attributes (6 bytes each): 2-bit RLE
+    // coding, language code present, the two language letters, extension 1 (normal captions)
+    put16(&mut b, 0x154, spec.subpictures.len().min(32) as u16);
+    for (i, sp) in spec.subpictures.iter().take(32).enumerate() {
+        let (code, lang) = sp.language.map_or((0u8, [0u8; 2]), |l| (1, l));
+        b[0x156 + 6 * i..0x15C + 6 * i].copy_from_slice(&[code, 0, lang[0], lang[1], 0, 1]);
+    }
     b
 }
 
@@ -106,6 +113,10 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     for (i, _) in spec.audio.iter().take(8).enumerate() {
         // stream available, sub-stream (or stream) number
         p[0x0C + 2 * i] = 0x80 | i as u8;
+    }
+    // sub-picture control (0x1C): stream i is available as sub-stream i in every display mode
+    for (i, _) in spec.subpictures.iter().take(32).enumerate() {
+        p[0x1C + 4 * i..0x20 + 4 * i].copy_from_slice(&[0x80 | i as u8, i as u8, i as u8, i as u8]);
     }
     // palette: 16 greys (0, Y, Cr, Cb)
     for i in 0..16usize {

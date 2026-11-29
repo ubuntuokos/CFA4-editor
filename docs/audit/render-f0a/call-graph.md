@@ -465,6 +465,7 @@ graph LR
 | `cfa4-export/dcp_out.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-export/dcp_out.rs` | `cfa4-project` | `gtemplate` |
 | `cfa4-export/dcp_out.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-export/dvd_subtitles.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/imf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/job.rs` | `cfa4-color` | `WorkingSpace` |

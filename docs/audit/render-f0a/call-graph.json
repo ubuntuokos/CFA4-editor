@@ -11431,6 +11431,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/dvd_subtitles.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitles.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/hls_out.rs",
    "item": "FrameRate",
    "to": "cfa4-time"

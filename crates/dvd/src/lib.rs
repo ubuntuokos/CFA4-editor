@@ -28,6 +28,7 @@ mod spu;
 mod vm;
 
 pub use hli::ColorSet;
+pub use spu::{SubtitleSpu, encode_subtitle};
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::Path;
@@ -101,6 +102,13 @@ pub struct Audio {
     pub lpcm_rate: u32,
 }
 
+/// One sub-picture (subtitle) stream, the n-th is sub-stream 0x20 + n of private stream 1.
+#[derive(Clone, Debug, Default)]
+pub struct SubpictureStream {
+    /// ISO 639-1 language, for example `*b"hu"`.
+    pub language: Option<[u8; 2]>,
+}
+
 /// What `VTS_01_0.IFO` says about the title.
 #[derive(Clone, Debug)]
 pub struct TitleSetSpec {
@@ -112,6 +120,8 @@ pub struct TitleSetSpec {
     /// Chapter starts as 90 kHz offsets from the first picture; chapter 1 starts at 0. A chapter
     /// begins at the first VOBU that starts at or after its time.
     pub chapters: Vec<u64>,
+    /// Sub-picture streams in the VOB (at most 32); none: no subtitles.
+    pub subpictures: Vec<SubpictureStream>,
 }
 
 /// The IFO files built for a VOB.
@@ -134,7 +144,7 @@ fn author_parts<F: Read + Write + Seek>(vob: &mut F, spec: &TitleSetSpec) -> Res
         return Err(Error::Vob("a VOBU without a video picture".into()));
     }
     let cells = nav::cells(&scan.vobus, &spec.chapters);
-    nav::fill(vob, &scan, &cells, 1, spec.audio.len().min(8), spec.timing)?;
+    nav::fill(vob, &scan, &cells, 1, spec.audio.len().min(8), spec.subpictures.len().min(32), spec.timing)?;
     Ok((scan, cells))
 }
 
