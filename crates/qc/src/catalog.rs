@@ -21,7 +21,7 @@ pub enum Measure {
 #[serde(rename_all = "camelCase")]
 pub struct CheckInfo {
     pub id: &'static str,
-    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture).
+    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture, crosscheck).
     pub group: &'static str,
     pub title: &'static str,
     pub measure: Measure,
@@ -65,6 +65,11 @@ pub const CHECKS: &[CheckInfo] = &[
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),
+    // second opinion: another decoding engine reads the same file
+    findings("crosscheck.streams", "crosscheck", "Streams the second engine finds against QC's own (kind, codec, size, channels, rate)"),
+    value("crosscheck.duration", "crosscheck", "Second engine's duration minus QC's", "ms"),
+    value("crosscheck.frameCount", "crosscheck", "Pictures the second engine decodes minus QC's", "frames"),
+    value("crosscheck.loudness", "crosscheck", "Second engine's decoded loudness minus QC's", "LU"),
 ];
 
 /// The check with this id.

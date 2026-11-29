@@ -10,7 +10,7 @@ use crate::report::{FileRef, Links, Parts, QcReport, RenderOutcome, RunInfo, Too
 use crate::{Error, checks, hash, inspect};
 
 /// Checks measured on the full decode: a cancelled run reports them NOT_RUN.
-const DECODED: &[&str] = &["integrity.", "audio.", "video."];
+const DECODED: &[&str] = &["integrity.", "audio.", "video.", "crosscheck."];
 
 /// What the caller knows about the run besides the file.
 #[derive(Debug, Clone)]
@@ -23,11 +23,16 @@ pub struct Options {
     /// Start time, duration, executable, CPU/GPU: filled in by the caller (this crate reads no
     /// clock, so it runs the same everywhere).
     pub run: RunInfo,
+    /// The second decoding engine for the `crosscheck.*` checks; `None`: the registered one
+    /// ([`crate::crosscheck::register`]).
+    pub crosscheck: Option<std::sync::Arc<dyn crate::crosscheck::CrossCheck>>,
+    /// The file on disk the second engine reads ([`check_file`] sets it).
+    pub crosscheck_path: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default() }
+        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default(), crosscheck: None, crosscheck_path: None }
     }
 }
 
@@ -66,6 +71,10 @@ pub fn check_with_outputs(
     } else {
         inspect::inspect(&name, reader, opts.decode, cancel)
     };
+    let mut facts = facts;
+    if !facts.cancelled && !cancel.load(Ordering::Relaxed) && profile.checks.keys().any(|k| k.starts_with("crosscheck.")) {
+        facts.crosscheck = crate::crosscheck::run(opts.crosscheck.clone(), opts.crosscheck_path.as_deref(), opts.decode, cancel);
+    }
     let mut results = checks::evaluate(profile, &facts, expect);
     let cancelled = facts.cancelled || cancel.load(Ordering::Relaxed);
     if cancelled {
@@ -84,7 +93,11 @@ pub fn check_with_outputs(
     let output = FileRef { path: path.to_string(), sha256, bytes };
     let mut run = opts.run;
     run.cancelled = cancelled;
-    let parts = Parts { input: opts.input, links: opts.links, render: opts.render, tools: Tools::default(), run, checks: results, human: None };
+    let mut tools = Tools::default();
+    if let crate::crosscheck::Crosscheck::Done(r) = &facts.crosscheck {
+        tools.ffmpeg = Some(r.version.clone());
+    }
+    let parts = Parts { input: opts.input, links: opts.links, render: opts.render, tools, run, checks: results, human: None };
     Ok(Checked { report: QcReport::assemble(profile, output, parts)?, contact_sheet })
 }
 
@@ -100,9 +113,10 @@ pub fn check_file_with_outputs(
     path: &std::path::Path,
     profile: &QcProfile,
     expect: &Expectation,
-    opts: Options,
+    mut opts: Options,
     cancel: &AtomicBool,
 ) -> Result<Checked, Error> {
     let reader = cfa4_media::reader::FileReader::open(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
+    opts.crosscheck_path.get_or_insert_with(|| path.to_path_buf());
     check_with_outputs(&path.to_string_lossy(), std::sync::Arc::new(reader), profile, expect, opts, cancel)
 }

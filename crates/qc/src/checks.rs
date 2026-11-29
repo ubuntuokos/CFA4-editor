@@ -750,6 +750,113 @@ fn video_contact_sheet(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
 }
 
 /// A result for every check the profile lists.
+/// The second engine's facts, or why there are none.
+fn reference<'a>(c: &'a Ctx<'_>) -> Result<&'a crate::crosscheck::ReferenceFacts, String> {
+    match &c.facts.crosscheck {
+        crate::crosscheck::Crosscheck::Done(r) => Ok(r),
+        crate::crosscheck::Crosscheck::Unavailable(why) => Err(why.clone()),
+    }
+}
+
+fn crosscheck_streams(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    use crate::crosscheck::{RefStreamKind, codec_family};
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let (r, info) = match (reference(c), &c.facts.info) {
+        (Ok(r), Some(i)) => (r, i),
+        (Err(why), _) => return CheckResult::not_run(id, spec, &why),
+        (_, None) => return CheckResult::not_run(id, spec, "no media information"),
+    };
+    let mut ev = Vec::new();
+    let mut differ = |what: String, ours: &str, theirs: &str| ev.push(finding(format!("{what}: QC reads {ours}, {} reads {theirs}", r.version)));
+    let ref_video: Vec<_> = r.streams.iter().filter(|s| matches!(s.kind, RefStreamKind::Video { .. })).collect();
+    let ref_audio: Vec<_> = r.streams.iter().filter(|s| matches!(s.kind, RefStreamKind::Audio { .. })).collect();
+    let our_video = usize::from(info.video.is_some());
+    if our_video != ref_video.len() {
+        differ("video streams".into(), &our_video.to_string(), &ref_video.len().to_string());
+    }
+    if info.audio_streams.len() != ref_audio.len() {
+        differ("audio streams".into(), &info.audio_streams.len().to_string(), &ref_audio.len().to_string());
+    }
+    if let (Some(v), Some(rv)) = (&info.video, ref_video.first()) {
+        if let RefStreamKind::Video { width, height } = rv.kind
+            && (v.width, v.height) != (width, height)
+        {
+            differ("picture size".into(), &format!("{}x{}", v.width, v.height), &format!("{width}x{height}"));
+        }
+        if let (Some(a), Some(b)) = (codec_family(&v.codec), codec_family(&rv.codec))
+            && a != b
+        {
+            differ("video codec".into(), &v.codec, &rv.codec);
+        }
+    }
+    for (i, (a, ra)) in info.audio_streams.iter().zip(&ref_audio).enumerate() {
+        if let RefStreamKind::Audio { channels, sample_rate } = ra.kind
+            && (a.channels, a.sample_rate) != (channels, sample_rate)
+        {
+            differ(format!("audio stream {i}"), &format!("{} ch {} Hz", a.channels, a.sample_rate), &format!("{channels} ch {sample_rate} Hz"));
+        }
+        if let (Some(x), Some(y)) = (codec_family(&a.codec), codec_family(&ra.codec))
+            && x != y
+        {
+            differ(format!("audio codec of stream {i}"), &a.codec, &ra.codec);
+        }
+    }
+    let mut res = CheckResult::findings(id, spec, Status::Fail, ev);
+    res.detail.insert("engine".into(), json!(r.version));
+    res.detail.insert("referenceStreams".into(), json!(r.streams.len()));
+    res
+}
+
+fn crosscheck_duration(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let r = match reference(c) {
+        Ok(r) => r,
+        Err(why) => return CheckResult::not_run(id, spec, &why),
+    };
+    let (Some(info), Some(theirs)) = (&c.facts.info, r.duration_ms) else { return CheckResult::not_run(id, spec, "a duration is missing on one side") };
+    let ours = info.duration.seconds() * 1000.0;
+    let mut res = CheckResult::measured(id, spec, theirs - ours);
+    res.detail.insert("qcMs".into(), json!(ours));
+    res.detail.insert("engineMs".into(), json!(theirs));
+    res
+}
+
+fn crosscheck_frame_count(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let r = match reference(c) {
+        Ok(r) => r,
+        Err(why) => return CheckResult::not_run(id, spec, &why),
+    };
+    if let Some(why) = c.no_decode() {
+        return CheckResult::not_run(id, spec, &why);
+    }
+    let ours = c.facts.decode.as_ref().and_then(|d| d.video.as_ref()).filter(|v| v.unsupported.is_none()).map(|v| v.decoded);
+    let (Some(ours), Some(theirs)) = (ours, r.video_frames) else { return CheckResult::not_run(id, spec, "a decoded picture count is missing on one side") };
+    let mut res = CheckResult::measured(id, spec, theirs as f64 - ours as f64);
+    res.detail.insert("qcFrames".into(), json!(ours));
+    res.detail.insert("engineFrames".into(), json!(theirs));
+    res
+}
+
+fn crosscheck_loudness(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let r = match reference(c) {
+        Ok(r) => r,
+        Err(why) => return CheckResult::not_run(id, spec, &why),
+    };
+    let ours = match c.audio() {
+        Ok(t) => t.first().map(|a| a.integrated_lufs),
+        Err(why) => return CheckResult::not_run(id, spec, &why),
+    };
+    let (Some(ours), Some(theirs)) = (ours, r.audio_lufs) else { return CheckResult::not_run(id, spec, "a decoded loudness is missing on one side") };
+    if !ours.is_finite() || !theirs.is_finite() {
+        return CheckResult::not_run(id, spec, "a loudness is not a finite number (no signal above the gate, or samples that are not finite)");
+    }
+    let mut res = CheckResult::measured(id, spec, theirs - ours);
+    res.detail.insert("qcLufs".into(), json!(ours));
+    res.detail.insert("engineLufs".into(), json!(theirs));
+    res
+}
+
 pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec<CheckResult> {
     let rate = facts.info.as_ref().and_then(|i| i.video.as_ref()).map(|v| v.frame_rate);
     let c = Ctx { facts, expect, rate };
@@ -779,6 +886,10 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),
+            "crosscheck.streams" => crosscheck_streams(&c, id, spec),
+            "crosscheck.duration" => crosscheck_duration(&c, id, spec),
+            "crosscheck.frameCount" => crosscheck_frame_count(&c, id, spec),
+            "crosscheck.loudness" => crosscheck_loudness(&c, id, spec),
             _ => CheckResult::not_run(id, spec, "unknown check"),
         })
         .collect()

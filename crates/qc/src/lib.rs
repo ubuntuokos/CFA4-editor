@@ -19,13 +19,16 @@
 //!
 //! QC only reads media and writes its own report: it never changes a project, a timeline or
 //! render settings, and it has no cloud service. Measurements use CFA4's own decoders; an
-//! FFmpeg cross-check stays NOT_RUN until the `cfa4-ffmpeg` backend exists (ADR 0005).
+//! The `crosscheck.*` checks ask a registered second engine ([`crosscheck`]); with none
+//! registered they are NOT_RUN. `cfa4-ffmpeg` provides it in a later stage
+//! (`docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md`, ADR 0005).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod audio;
 pub mod catalog;
 pub mod checks;
+pub mod crosscheck;
 pub mod expect;
 pub mod hash;
 pub mod inspect;

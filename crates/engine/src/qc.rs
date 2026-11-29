@@ -207,6 +207,9 @@ fn spawn(
             render,
             input: None,
             run: RunInfo { started_unix_ms: started, tool_path, compute: ComputeMode::Cpu, ..RunInfo::default() },
+            // the second engine is wired in by the FFmpeg backend (plan X2), not here
+            crosscheck: None,
+            crosscheck_path: None,
         };
         let r = cfa4_qc::check_with_outputs(&media_path, reader, &profile, &expect, opts, &prog.cancel).map_err(|e| e.to_string()).and_then(|mut c| {
             let sheet = match c.contact_sheet.take() {

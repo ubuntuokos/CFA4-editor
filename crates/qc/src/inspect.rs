@@ -136,6 +136,8 @@ pub struct Facts {
     /// The file looks like MP4 / MOV but its index could not be read.
     pub mp4_error: Option<String>,
     pub decode: Option<DecodeFacts>,
+    /// The second decoding engine's view of the file (`crosscheck.*` checks).
+    pub crosscheck: crate::crosscheck::Crosscheck,
     pub cancelled: bool,
 }
 

@@ -5,8 +5,8 @@ L3). Plan and owner decisions: [plans/MEDIA-QC-2026-10-27.md](plans/MEDIA-QC-202
 
 QC reads media and writes its own report. It never changes a project, a timeline or render
 settings, needs no cloud service, and runs on the CPU (a GPU path is optional). Measurements
-use CFA4's own demuxers and decoders; an FFmpeg cross-check stays `NOT_RUN` until the
-`cfa4-ffmpeg` backend exists ([ADR 0005](adr/ADR-0005-media-backends.md)).
+use CFA4's own demuxers and decoders; a second engine's cross-check (`crosscheck.*`) is `NOT_RUN`
+until `cfa4-ffmpeg` registers as that engine ([ADR 0005](adr/ADR-0005-media-backends.md)).
 
 Status: stages B–E (report schema, profiles, input, integrity, audio and picture checks,
 `cfa4-cli qc`, the engine's `qc.*` commands, the export queue's QC state and the Qt 6 Quality
@@ -119,9 +119,28 @@ or time code). Ids are part of the report format and are never renamed.
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
 | picture | `video.contactSheet`, `video.black`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+| crosscheck | `crosscheck.streams`, `crosscheck.duration` (ms), `crosscheck.frameCount` (frames), `crosscheck.loudness` (LU) |
 
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).
+
+## Second engine (`crosscheck.*`)
+
+A second decoding engine reads the same file and QC compares its facts with its own. `cfa4-qc`
+knows no engine by name: it defines the `CrossCheck` trait (`crosscheck.rs`) and a registration
+point; an upper layer registers the engine (FFmpeg through `cfa4-ffmpeg`, a later stage of
+[the plan](plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md)). The measuring stays CFA4's own:
+the engine only supplies facts and decoded samples.
+
+| Check | Compares | Judged |
+|---|---|---|
+| `crosscheck.streams` | stream counts, picture size, audio channels and rate, codec family (only when both names are known) | any difference FAILs |
+| `crosscheck.duration` | the engine's duration minus QC's, ms | the profile's bounds |
+| `crosscheck.frameCount` | pictures the engine decodes minus QC's | the profile's bounds |
+| `crosscheck.loudness` | the engine's decoded loudness (measured by CFA4's meter) minus QC's, LU | the profile's bounds |
+
+No engine registered, one that refuses the file or crashes: every `crosscheck.*` check is
+`NOT_RUN` with the reason, never `PASS`. The built-in profiles do not list these checks yet.
 
 ## Profiles (`cfa4-qc-profile/1`)
 
