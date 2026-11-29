@@ -710,12 +710,17 @@ impl MpegSource {
                 self.info.kind = MediaKind::AudioOnly;
             }
         }
+        // DVD-Audio knows its loudspeakers (output order)
+        let speakers = match codec {
+            ACodec::LpcmDvdAudio(f) => crate::dvda::speakers(&f).iter().map(|s| s.name().to_string()).collect(),
+            _ => Vec::new(),
+        };
         self.info.audio_streams.push(AudioStreamInfo {
             sample_rate: rate.max(1),
             channels: channels.max(1) as u32,
             codec: codec_name,
             bits_per_sample: bits,
-            speakers: Vec::new(),
+            speakers,
         });
         Some(AudioTrack {
             stream: ai,
@@ -760,10 +765,15 @@ impl MpegSource {
                 let lo = b0.div_ceil(g) * g;
                 let hi = b1.div_ceil(g) * g;
                 let mut d = read(i)?;
-                if hi > b1
-                    && let Ok(next) = read(i + 1)
+                // the last group may run over several following units; a unit that cannot be
+                // read ends the gathering
+                let mut k = i + 1;
+                while (d.len() as u64) < hi - b0
+                    && k + 1 < a.byte_starts.len()
+                    && let Ok(next) = read(k)
                 {
                     d.extend_from_slice(&next);
+                    k += 1;
                 }
                 let e = ((hi - b0) as usize).min(d.len());
                 d[((lo - b0) as usize).min(e)..e].to_vec()
