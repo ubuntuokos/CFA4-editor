@@ -5011,3 +5011,4 @@ export.summary	Low	төмен
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Өшірулі: SMPTE ST 2019-1 бойынша кодталады. Қосулы: FFmpeg DNx-ті қалай жазса, солай кодталады, FFmpeg негізіндегі құралдар үшін.
 	Render VDB Preview	VDB алдын ала қарауын рендерлеу
 	Vdb	VDB
+	Check Project…	Жобаны тексеру…

@@ -5003,3 +5003,4 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	끔: SMPTE ST 2019-1에 따라 인코딩합니다. 켬: FFmpeg가 DNx를 쓰는 방식으로 인코딩합니다(FFmpeg 기반 도구용).
 	Render VDB Preview	VDB 미리보기 렌더링
 	Vdb	VDB
+	Check Project…	프로젝트 검사…

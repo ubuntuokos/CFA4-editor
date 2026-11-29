@@ -5012,3 +5012,4 @@ export.summary	Low	nizka
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Izklopljeno: kodirano po SMPTE ST 2019-1. Vklopljeno: kodirano tako, kot FFmpeg zapisuje DNx, za orodja na osnovi FFmpeg.
 	Render VDB Preview	Upodobi predogled VDB
 	Vdb	VDB
+	Check Project…	Preveri projekt…

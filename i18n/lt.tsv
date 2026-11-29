@@ -5012,3 +5012,4 @@ export.summary	Low	žema
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Išjungta: koduojama pagal SMPTE ST 2019-1. Įjungta: koduojama taip, kaip FFmpeg rašo DNx, FFmpeg pagrįstiems įrankiams.
 	Render VDB Preview	Atvaizduoti VDB peržiūrą
 	Vdb	VDB
+	Check Project…	Patikrinti projektą…
