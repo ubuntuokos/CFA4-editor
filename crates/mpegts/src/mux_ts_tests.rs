@@ -481,3 +481,20 @@ fn a_pcr_on_a_late_starting_stream_does_not_wait_for_it() {
         assert!(open(&data).unwrap().warnings.is_empty());
     }
 }
+
+#[test]
+fn a_program_map_that_does_not_fit_is_refused_up_front() {
+    // 16 streams with a language descriptor each: 12 + 16 x 11 + 4 bytes of section plus pointer
+    let codecs = [MuxCodec::AacAdts; 16];
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &codecs, 8_000_000, &TsParams::default()).unwrap();
+    let mut refused = false;
+    for k in 0..16 {
+        if m.set_language(k, "eng").is_err() {
+            refused = true;
+            break;
+        }
+    }
+    assert!(refused, "all 16 languages fit?");
+    // nothing was written
+    assert!(m.finish().unwrap().is_empty());
+}

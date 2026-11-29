@@ -105,8 +105,9 @@ pub struct TsTiming {
     pub psi_period_ms: u32,
     /// The longest between two SDTs (only when [`TsParams::sdt`] is set).
     pub sdt_period_ms: u32,
-    /// Constant rate: the multiplex rate is exact, and gaps are filled with null packets
-    /// (PID 0x1FFF). A stream that does not fit the rate is an error.
+    /// Constant rate: the multiplex rate holds (within 0.03%, the rounding of a packet's
+    /// duration in 27 MHz ticks), and gaps are filled with null packets (PID 0x1FFF). A stream
+    /// that does not fit the rate is an error.
     pub cbr: bool,
     /// Keep the caller's timestamps instead of adding [`Muxer::DELAY`] to them. They must be at
     /// least [`Muxer::DELAY`] then, so the PCR (which runs that much ahead) is not negative.
@@ -258,8 +259,8 @@ impl<W: Write> Muxer<W> {
 
     /// Start a transport stream (`Ts` or `M2ts`) with the identifiers, PIDs, table version and
     /// service description of `params`. With `TsParams::default()` the bytes are those of
-    /// [`Muxer::new`]; an SDT is written when `params.sdt` is set, and an `HEVC` stream gets its
-    /// registration descriptor. Timing and constant rate: [`Muxer::set_ts_timing`].
+    /// [`Muxer::new`], except that an `HEVC` stream gets its registration descriptor; an SDT is
+    /// written when `params.sdt` is set. Timing and constant rate: [`Muxer::set_ts_timing`].
     pub fn with_params(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64, params: &TsParams) -> MuxResult<Self> {
         if format == MuxFormat::Ps {
             return Err(MuxError::Unsupported("transport stream parameters do not apply to a program stream".into()));
@@ -267,6 +268,7 @@ impl<W: Write> Muxer<W> {
         params.validate(streams.len()).map_err(|e| MuxError::Unsupported(e.to_string()))?;
         let mut m = Self::build(out, format, streams, mux_rate, params.clone())?;
         m.hevc_registration = true;
+        m.check_pmt_size()?;
         Ok(m)
     }
 
@@ -292,9 +294,33 @@ impl<W: Write> Muxer<W> {
             &[a, b, c] if [a, b, c].iter().all(u8::is_ascii_lowercase) => [a, b, c],
             _ => return Err(MuxError::Unsupported(format!("{language:?} is not an ISO 639 language code of three lowercase letters"))),
         };
-        match self.languages.get_mut(stream) {
-            Some(l) => *l = Some(code),
-            None => return Err(MuxError::Unsupported(format!("no stream {stream}"))),
+        let Some(slot) = self.languages.get_mut(stream) else {
+            return Err(MuxError::Unsupported(format!("no stream {stream}")));
+        };
+        let before = slot.replace(code);
+        if let Err(e) = self.check_pmt_size() {
+            if let Some(slot) = self.languages.get_mut(stream) {
+                *slot = before;
+            }
+            return Err(e);
+        }
+        Ok(())
+    }
+
+    /// The program map must fit one transport packet (pointer field, the section and its CRC).
+    fn check_pmt_size(&self) -> MuxResult<()> {
+        let mut len = 12 + 4 + 1;
+        for (k, s) in self.streams.iter().enumerate() {
+            len += 5;
+            len += match s.codec {
+                MuxCodec::Ac3 => 6,
+                MuxCodec::Hevc if self.hevc_registration => 6,
+                _ => 0,
+            };
+            len += if self.languages.get(k).is_some_and(Option::is_some) { 6 } else { 0 };
+        }
+        if len > 188 - 4 {
+            return Err(MuxError::Unsupported(format!("the program map of these streams is {len} bytes and does not fit one transport packet")));
         }
         Ok(())
     }
@@ -649,15 +675,20 @@ impl<W: Write> Muxer<W> {
         let plan = st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal);
         // null packets and PCR packets of a constant rate stream may have changed this stream's
         // buffers (the PCR rides on it): plan again from the state they left
-        let plan = if self.timing.cbr {
-            self.fill_to(plan.start, wire_ticks)?;
-            match self.streams.get(i) {
-                Some(st) => st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal),
-                None => plan,
+        let mut plan = plan;
+        if self.timing.cbr {
+            // a PCR packet on this very stream can push its next start later: fill that gap too,
+            // so the clock never jumps over bytes that were not written (each round moves the
+            // clock on; the model settles within a few)
+            for _ in 0..8 {
+                self.fill_to(plan.start, wire_ticks)?;
+                let Some(st) = self.streams.get(i) else { break };
+                plan = st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal);
+                if plan.start <= self.clock {
+                    break;
+                }
             }
-        } else {
-            plan
-        };
+        }
         self.clock = self.clock.max(plan.start);
         if self.timing.cbr && self.clock + wire_ticks > removal {
             return Err(MuxError::Unsupported(format!(
@@ -818,6 +849,11 @@ impl<W: Write> Muxer<W> {
         let mut cc = 0;
         if let Some(st) = k.and_then(|k| self.streams.get(k)) {
             let pl = st.model.plan(self.clock, wire_ticks, 0, i64::MAX);
+            if self.timing.cbr && pl.start > self.clock {
+                // the stream's buffers are not ready: the clock cannot wait in a constant rate
+                // stream, the PCR comes with the next packet that can go
+                return Ok(());
+            }
             if !self.timing.cbr {
                 self.clock = self.clock.max(pl.start);
             }
