@@ -632,9 +632,14 @@ impl<W: Write> Muxer<W> {
         if first || self.exact() {
             self.write_tables(first && video && key)?;
         }
-        if let Some(PcrTarget::Dedicated(_)) = self.pcr_target()
-            && self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_gap() * 3 / 4)
-        {
+        // a PCR PID of its own, or one the profile put on another stream, which may start later
+        // than this one: the PCR must not wait for that stream's first unit
+        let elsewhere = match self.pcr_target() {
+            Some(PcrTarget::Dedicated(_)) => true,
+            Some(PcrTarget::Stream(k)) => self.ts.pcr_pid.is_some() && k != i,
+            None => false,
+        };
+        if elsewhere && self.pcr_due() {
             self.send_pcr_packet(wire_ticks)?;
         }
         let (Some(p), Some(st)) = (self.pending.get(i).and_then(|q| q.front()), self.streams.get(i)) else { return Ok(()) };
@@ -642,9 +647,17 @@ impl<W: Write> Muxer<W> {
         let payload_max = (p.pes.len() - at).min(184);
         // the PSI and PCR packets only delayed this one
         let plan = st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal);
-        if self.timing.cbr {
+        // null packets and PCR packets of a constant rate stream may have changed this stream's
+        // buffers (the PCR rides on it): plan again from the state they left
+        let plan = if self.timing.cbr {
             self.fill_to(plan.start, wire_ticks)?;
-        }
+            match self.streams.get(i) {
+                Some(st) => st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal),
+                None => plan,
+            }
+        } else {
+            plan
+        };
         self.clock = self.clock.max(plan.start);
         if self.timing.cbr && self.clock + wire_ticks > removal {
             return Err(MuxError::Unsupported(format!(
@@ -712,6 +725,16 @@ impl<W: Write> Muxer<W> {
         Ok(())
     }
 
+    /// A PCR packet is due: three quarters of the period passed since the last one. Before the
+    /// first, only where the PCR PID is the profile's or the rate is constant (the legacy
+    /// choice of PID starts with its stream's own first unit, as it always did).
+    fn pcr_due(&self) -> bool {
+        match self.last_pcr {
+            Some(t) => self.clock - t >= self.pcr_gap() * 3 / 4,
+            None => self.timing.cbr || self.ts.pcr_pid.is_some(),
+        }
+    }
+
     /// The longest the PCR PID may go without a PCR (27 MHz).
     fn pcr_gap(&self) -> i64 {
         i64::from(self.timing.pcr_period_ms) * SYS_PER_MS
@@ -765,7 +788,7 @@ impl<W: Write> Muxer<W> {
         }
         while self.clock < start {
             self.write_tables(false)?;
-            let pcr_due = self.pcr_target().is_some() && self.last_pcr.is_some_and(|t| self.clock - t >= self.pcr_gap() * 3 / 4);
+            let pcr_due = self.pcr_target().is_some() && self.pcr_due();
             let pcr_ok = match self.pcr_target() {
                 Some(PcrTarget::Stream(k)) => self.streams.get(k).is_some_and(|st| st.model.plan(self.clock, wire_ticks, 0, i64::MAX).start <= self.clock),
                 Some(PcrTarget::Dedicated(_)) => true,

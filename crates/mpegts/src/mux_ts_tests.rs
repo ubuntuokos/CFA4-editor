@@ -455,3 +455,29 @@ fn new_still_writes_the_bytes_it_wrote_before_the_parameters() {
     assert_eq!(fnv(&t_std_stream(Some(vb))), 0x3d63_8507_cc77_9d27);
     assert_eq!(fnv(&t_std_stream(None)), 0x0c08_c300_09ae_f8fd);
 }
+
+#[test]
+fn a_pcr_on_a_late_starting_stream_does_not_wait_for_it() {
+    // the PCR rides on the audio (PID 0x101), which starts a second after the video
+    let params = TsParams { pcr_pid: Some(0x101), ..TsParams::default() };
+    for cbr in [false, true] {
+        let timing = TsTiming { cbr, exact_periods: true, ..TsTiming::default() };
+        let mut m = Muxer::with_params(Vec::new(), MuxFormat::M2ts, &CODECS, 8_000_000, &params).unwrap();
+        m.set_ts_timing(timing).unwrap();
+        for k in 0..50i64 {
+            let key = k % 5 == 0;
+            m.write(0, &mpeg2_frame(if key { 1 } else { 2 }, (k % 5) as u16, false, 3000), k * FRAME, None, key).unwrap();
+        }
+        for a in 0..100i64 {
+            m.write(1, &adts_frame(a as u8), 90_000 + a * 1920, None, true).unwrap();
+        }
+        let data = m.finish().unwrap();
+        let pk = packets(&data, 192);
+        let pcrs: Vec<f64> = pk.iter().filter(|p| p.pid == 0x101 && p.pcr.is_some()).map(ms).collect();
+        assert!(pcrs[0] < 5.0, "cbr {cbr}: first PCR at {} ms", pcrs[0]);
+        // none of the video (which carries no PCR) goes out far from a PCR
+        let worst = pcrs.windows(2).map(|w| w[1] - w[0]).fold(0.0, f64::max);
+        assert!(worst <= 40.0 + 3.0, "cbr {cbr}: PCR every {worst} ms");
+        assert!(open(&data).unwrap().warnings.is_empty());
+    }
+}
