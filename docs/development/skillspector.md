@@ -13,7 +13,7 @@ A skill nem telepíti és nem futtatja a célkódot, nem írja át a célkönyvt
 - **A felhős Claude Code-munkamenetek** (tulajdonosi döntés, 2026-10-30): a SkillSpector ott fut, a fejlesztő gépére nem kell telepíteni. A munkakörnyezet jelenleg Ubuntu 24.04.5, x86_64.
 - Minden új felhős munkamenetben egyszer telepíteni kell (a venv nem marad meg a munkamenetek között); ehhez GitHub- és PyPI-elérés kell.
 - Python 3.12, 3.13 vagy 3.14, saját virtuális környezetben.
-- SkillSpector 2.13.2, rögzített Python-csomagverzió.
+- SkillSpector 2.13.7, rögzített commit, a függőségek hash-zárolt listával (2026-11-29 óta; korábban 2.13.2).
 - Claude Code projekt-skill útvonala: `.claude/skills/cfa4-skill-review/SKILL.md`.
 
 A SkillSpector nem CFA4 futásidejű vagy kiadási függőség. Nincs telepítve rendszer-Pythonba, nem kerül a CFA4 .deb/Flatpak/AppImage/tar csomagokba, és nem változtatja meg a CFA4 vagy az upstream szülőprojekt telepítéseit.
@@ -24,13 +24,13 @@ A telepítés csak akkor történik meg, ha a fejlesztő külön elindítja a te
 
     bash scripts/dev/install-skillspector.sh
 
-A SkillSpector **nincs fent a PyPI-n**. A szkript a GitHubon közzétett v2.13.2 címke commitját (`abd82935b67f765a9541013c0866c6349251dcdf`) telepíti egy elkülönített venv-be (`pip install "skillspector @ git+https://github.com/NVIDIA/SkillSpector.git@<commit>"`); ehhez `git` kell. Ha a telepítés nem fejeződik be, a szkript csak az általa ebben a futásban létrehozott venv-et törli. Alapértelmezett helye:
+A SkillSpector **nincs fent a PyPI-n**. A szkript előbb a függőségeket telepíti a SkillEvaluator D0 jelentés hash-zárolt listájából (`docs/development/skillevaluator/skillspector-2.13.7.lock`, `pip install --require-hashes -r`), majd a GitHubon közzétett v2.13.7 címke commitját (`c323ad4c43e3c8f2de051572cc25b2711d11e648`) függőségek nélkül (`pip install --no-deps "skillspector @ git+https://github.com/NVIDIA/SkillSpector.git@<commit>"`), egy elkülönített venv-be; ehhez `git` kell. Ha a telepítés nem fejeződik be, a szkript csak az általa ebben a futásban létrehozott venv-et törli. Alapértelmezett helye:
 
-    ${XDG_DATA_HOME:-~/.local/share}/cfa4/tools/skillspector/2.13.2/venv
+    ${XDG_DATA_HOME:-~/.local/share}/cfa4/tools/skillspector/2.13.7/venv
 
 A CFA4_SKILLSPECTOR_HOME változóval a cfa4/tools gyökérkönyvtár külön megadható. A szkript nem használ sudo-t, nem aktiválja a venv-et a shellben, nem frissít meglévő telepítést, és a célkönyvtáron kívül nem ír.
 
-A SkillSpector commitra rögzített, de a PyPI-ről telepített tranzitív Python-függőségei nem mind verzió- és hash-rögzítettek ebben az első változatban. Ezért ez fejlesztői, egyedi használatú eszköz; nem szabad a CFA4 kiadási csomagjába vagy általános CI-kapujába tenni. Telepítés után a pip check lefut, majd a CLI verziója megjelenik.
+A 2.13.7 óta a tranzitív függőségek verzió- és hash-rögzítettek (76 csomag). Ettől még fejlesztői, egyedi használatú eszköz marad; nem kerül a CFA4 kiadási csomagjába vagy általános CI-kapujába. Python 3.14 alatt a `yara-python` forrásból fordulhat (C fordító kell), lásd a D0 jelentés 3. pontját. Telepítés után a pip check lefut, majd a CLI verziója megjelenik.
 
 ## Kézi CLI-használat
 
@@ -60,7 +60,19 @@ A jelentést egyedi, védett ideiglenes fájlba kell írni, a felülvizsgálat v
 
 A verzióváltás külön felülvizsgálatot igényel: ellenőrizni kell az új kiadást, Python-tartományt, licencet és függőségeket; módosítani kell a verziózott telepítési útvonalat, a tesztet és ezt a dokumentumot; majd egy felhős Claude Code-munkamenetben validálni kell. Nincs automatikus frissítés.
 
-## Validációs feljegyzés (2026-10-30)
+## Validációs feljegyzés (2026-11-29, 2.13.7)
+
+A verzióváltás oka: a SkillEvaluator legalább 2.13.7-et kér, és a két út egy verzión adjon összevethető eredményt (CFA4-SKILLS-PLAN-001 FINAL 1.0, D4). Kiadás, licenc (Apache-2.0), Python-tartomány és függőségek: a [D0 jelentés](skillevaluator/D0-report.md) szerint. Környezet: felhős Claude Code-munkamenet, Python 3.13.18, x86_64.
+
+| Ellenőrzés | Eredmény |
+|---|---|
+| Telepítés a hash-zárolt listából és a rögzített commitról | OK: `SkillSpector v2.13.7`, `pip check`: nincs hiba |
+| `scan .agents/skills/cfa4-elephant --no-llm --fail-on-incomplete` | kilépési kód 0; score 0, LOW, ajánlás `SAFE`; `analysis_completeness`: lefedettség 100%, `is_complete: true`, státusz `complete_with_caveats` (a repóra mutató hivatkozás `reference_missing` kivétel); találat nincs |
+| `scan .claude/skills/cfa4-skill-review --no-llm --fail-on-incomplete` | kilépési kód 0; score 8, LOW, `SAFE`; `complete_with_caveats`, 100%; 1 MEDIUM (AS3), ugyanaz, mint 2.13.2 alatt |
+
+**Változás a 2.13.2-höz képest:** ugyanazokra a skillekre a 2.13.2 `CAUTION`/`partial`, a 2.13.7 `SAFE`/`complete_with_caveats` ítéletet ad. A `SAFE` ajánlás önmagában nem APPROVE: a `cfa4-skill-review` a lefedettségi mezőkből (`analysis_completeness.*`) és a kivétellistából (`ledger_exceptions`) dönt; `complete_with_caveats` és nem üres kivétellista mellett a kivételeket egyenként kell értékelni.
+
+## Validációs feljegyzés (2026-10-30, 2.13.2, történeti)
 
 Környezet: **felhős Claude Code-munkamenet** (a célkörnyezet), Ubuntu 24.04.5, Python 3.13.18, x86_64.
 
@@ -78,4 +90,4 @@ A `partial` státusz és a CAUTION a tervezett, biztonságos viselkedés: hiány
 
 ## Forrás és licenc
 
-A CLI a NVIDIA SkillSpector v2.13.2 kiadását rögzíti (tag commit: abd82935b67f765a9541013c0866c6349251dcdf). A CFA4-skill a projekt Skill Inspector útmutatójának magyar, CFA4-specifikus adaptációja a 54921c8c7c23008c8af2328d5ab492a904b6ece4 revízióból. Az upstream licenc Apache-2.0; a CFA4-ben található licencszöveg a LICENSE-APACHE fájlban, az átvétel nyilvántartása a docs/licensing.md fájlban van.
+A CLI a NVIDIA SkillSpector v2.13.7 kiadását rögzíti (tag commit: c323ad4c43e3c8f2de051572cc25b2711d11e648; 2026-11-29 előtt v2.13.2, abd82935b67f765a9541013c0866c6349251dcdf). A CFA4-skill a projekt Skill Inspector útmutatójának magyar, CFA4-specifikus adaptációja a 54921c8c7c23008c8af2328d5ab492a904b6ece4 revízióból. Az upstream licenc Apache-2.0; a CFA4-ben található licencszöveg a LICENSE-APACHE fájlban, az átvétel nyilvántartása a docs/licensing.md fájlban van.
