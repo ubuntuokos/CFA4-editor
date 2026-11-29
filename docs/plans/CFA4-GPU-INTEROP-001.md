@@ -88,7 +88,12 @@ A mérés (M5) a tulajdonos referenciagépén fut; a jelentés után külön lé
 exportálható wgpu-puffer; CUDA: import, eszköz → eszköz másolás), a `cfa4-cli gpu-interop-probe`
 alparancs és a `scripts/dev/probe-gpu-interop.sh` szkript a referenciagéphez. A próba a megosztott
 pufferben 256 bájtra igazított sorokat használ (a wgpu puffer → textúra másolásának feltétele), és a
-B1 mellett a B2 tömb-leképezését is kipróbálja. Az M0 jelentése után dől el, mehet-e az M1.
+B1 mellett a B2 tömb-leképezését is kipróbálja.
+
+**M0 eredménye (2026-11-29,** [jelentés](../audit/gpu-interop-probe-20261129T060351Z.md)**):** a referenciagépen
+(A4000, meghajtó 615.71.09) a B1 mind a négy fájlon működik, 8/8 kép bitre azonos; a GPU-n belüli
+másolás képenként 0,03–0,13 ms a mai visszaolvasás 1,2–8,0 ms-ával szemben. A B2 tömb-leképezését a
+meghajtó elfogadja. A munka folytatódik.
 
 P2 (M1): `cfa4_gpu::register_adapter_selector` / `shared_adapter`; a `cfa4-cli` a
 `cfa4_platform::nvdec_gpu_adapter`-t regisztrálja (a CUDA 0. eszközének UUID-jével egyező Vulkan-adapter),
