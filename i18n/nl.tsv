@@ -5193,3 +5193,17 @@ export.summary	Low	laag
 	Show a message	Een melding tonen
 	Open it in the Media Browser	Openen in de Mediabrowser
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 importeert nooit uit zichzelf: Een melding tonen biedt aan de kaart in de Mediabrowser te openen.
+	Access for this user	Toegang voor deze gebruiker
+	Available as files	Beschikbaar als bestanden
+	Bus and device	Bus en apparaat
+	Device node	Apparaatknooppunt
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Importeer vanaf het apparaat in de Mediabrowser; CFA4 importeert nooit uit zichzelf.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Fabrikant
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Geen toegang tot {name}: er ontbreekt een udev-regel (van libgphoto2 of libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Product
+	Protocol	Protocol
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde bureaubladen koppelt het openen van het bestandsbeheer het aan.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Deze gebruiker kan het apparaat niet openen: de udev-regel die toegang geeft ontbreekt. Die komt met het libgphoto2-pakket (camera's) of libmtp-pakket (telefoons) van de distributie.
+	USB camera or phone (PTP/MTP)	USB-camera of -telefoon (PTP/MTP)

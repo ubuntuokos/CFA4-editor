@@ -191,3 +191,99 @@ def test_the_card_setting_is_on_the_settings_tab(app: Any, tmp_path: Path) -> No
     combo.activated.emit(combo.currentIndex())
     assert d.values["cameras"]["onCardInserted"] == "openMediaBrowser"
     d.close()
+
+
+# ----- HW-006: PTP / MTP devices on USB -----
+USB = {"devices": [
+    {"protocol": "ptp", "port": "1-2", "vendorId": 0x04A9, "productId": 0x32B4, "manufacturer": "Canon Inc.",
+     "product": "Canon EOS R6", "serial": "ABC123", "bus": 1, "device": 7, "node": "/dev/bus/usb/001/007", "access": "yes"},
+    {"protocol": "mtp", "port": "3-1.4", "vendorId": 0x18D1, "productId": 0x4EE1, "manufacturer": "Google",
+     "product": "Pixel 8", "serial": "XYZ", "bus": 3, "device": 12, "node": "/dev/bus/usb/003/012", "access": "no"},
+    {"protocol": "zip", "port": "9-9"}, "junk",
+], "notes": ["1-5: could not read idVendor"]}
+
+
+class UsbEngine(StubEngine):
+    def __init__(self, answer: Any = USB, fail: bool = False) -> None:
+        super().__init__()
+        self.answer, self.failing = answer, fail
+
+    def call(self, method: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+        if method == "devices.usbCameras":
+            self.sent.append((method, params or {}))
+            if self.failing:
+                on_error("unknown method `devices.usbCameras`")
+            else:
+                on_reply(self.answer, None)
+            return len(self.sent)
+        return super().call(method, params, on_reply, on_error)
+
+
+def test_usb_devices_and_gvfs_matching(tmp_path: Path) -> None:
+    from cfa4_qt.panels.settings_cameras import gvfs_path, usb_devices
+
+    devs, notes = usb_devices(USB)
+    assert [d.port for d in devs] == ["1-2", "3-1.4"] and notes == ["1-5: could not read idVendor"]
+    assert devs[0].title == "Canon EOS R6" and devs[1].access == "no"
+    assert usb_devices(None) == ([], []) and usb_devices({"devices": [{"protocol": "ptp", "port": 3}]}) == ([], [])
+    gvfs = tmp_path / "gvfs"
+    gvfs.mkdir()
+    assert gvfs_path(devs[0], str(gvfs)) is None
+    # gphoto2 names the bus and device (URL-encoded), mtp the maker, product and serial
+    (gvfs / "gphoto2:host=%5Busb%3A001%2C007%5D").mkdir()
+    (gvfs / "mtp:host=Google_Pixel_8_XYZ").mkdir()
+    (gvfs / "smb-share:server=nas,share=media").mkdir()
+    assert gvfs_path(devs[0], str(gvfs)) == str(gvfs / "gphoto2:host=%5Busb%3A001%2C007%5D")
+    assert gvfs_path(devs[1], str(gvfs)) == str(gvfs / "mtp:host=Google_Pixel_8_XYZ")
+    # two that fit: no guess
+    (gvfs / "gphoto2:host=Canon_Inc._Canon_EOS_R6_ABC123").mkdir()
+    assert gvfs_path(devs[0], str(gvfs)) is None
+    assert gvfs_path(devs[0], str(tmp_path / "missing")) is None
+
+
+def test_cameras_page_lists_usb_devices(app: Any, tmp_path: Path) -> None:
+    gvfs = tmp_path / "gvfs"
+    (gvfs / "mtp:host=Google_Pixel_8_XYZ").mkdir(parents=True)
+    engine = UsbEngine()
+    opened: list[str] = []
+    d = PreferencesDialog(None, engine, "general", browse=opened.append)
+    d.cameras = CamerasPage(lambda: d._hardware_changed("cameras"), opened.append, list, list, list, engine=engine, gvfs=lambda: str(gvfs))
+    d.select_page("cameras")
+    assert [m for m, _p in engine.sent].count("devices.usbCameras") == 1
+    items = find(d, QtWidgets.QListWidget, "settings.cameras.page.list")
+    texts = [items.item(i).text() for i in range(items.count())]
+    assert texts == ["Canon EOS R6\nUSB PTP", "Pixel 8\nUSB MTP · No access"]
+    details = find(d, QtWidgets.QWidget, "settings.cameras.page.tab.details")
+    lines = [w.text() for w in details.findChildren(QtWidgets.QLabel)]
+    assert "Vendor and product ID: 04a9:32b4" in lines and "Type: USB camera or phone (PTP/MTP)" in lines
+    assert find(d, QtWidgets.QLabel, "settings.cameras.gvfs").text() == "Available as files: No"
+    # the camera is not mounted: the note instead of the button
+    settings = find(d, QtWidgets.QWidget, "settings.cameras.page.tab.settings")
+    assert any("did not mount it as files" in w.text() for w in settings.findChildren(QtWidgets.QLabel))
+    # the phone: no access (the udev rule), mounted by gvfs: Open in the Media Browser
+    items.setCurrentRow(1)
+    d.select_page("cameras")
+    assert find(d, QtWidgets.QLabel, "settings.cameras.access").text() == "Access for this user: No"
+    assert "libmtp" in find(d, QtWidgets.QLabel, "settings.cameras.accessHelp").text()
+    find(d, QtWidgets.QPushButton, "settings.cameras.openMediaBrowser").click()
+    assert opened == [str(gvfs / "mtp:host=Google_Pixel_8_XYZ")]
+    assert find(d, QtWidgets.QLabel, "settings.cameras.note").text() == "1-5: could not read idVendor"
+    # Detect Again asks once more; the Overview counts them and warns about the access
+    find(d, QtWidgets.QPushButton, "settings.cameras.refresh").click()
+    assert [m for m, _p in engine.sent].count("devices.usbCameras") == 2
+    d.overview.extra = [("cameras", "Cameras & Card Readers", d.cameras.summary)]
+    d.select_page("hardwareOverview")
+    assert find(d, QtWidgets.QLabel, "settings.overview.cameras.summary").text() == "2 camera(s), 0 camera card(s)"
+    row = find(d, QtWidgets.QFrame, "settings.overview.cameras")
+    assert any("No access to Pixel 8" in w.text() for w in row.findChildren(QtWidgets.QLabel))
+    d.close()
+
+
+def test_an_engine_without_usb_cameras_is_a_note(app: Any) -> None:
+    engine = UsbEngine(fail=True)
+    d = PreferencesDialog(None, engine, "general")
+    d.cameras = CamerasPage(None, None, list, list, list, engine=engine)
+    d.select_page("cameras")
+    assert d.cameras.usb == [] and "unknown method" in d.cameras.usb_notes[0]
+    assert find(d, QtWidgets.QLabel, "settings.cameras.status").text() == "No camera or camera card found."
+    d.close()

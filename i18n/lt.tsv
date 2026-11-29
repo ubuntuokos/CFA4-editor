@@ -5196,3 +5196,17 @@ export.summary	Low	žema
 	Show a message	Rodyti pranešimą
 	Open it in the Media Browser	Atverti medijos naršyklėje
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 niekada neimportuoja pati: Rodyti pranešimą pasiūlo atverti kortelę medijos naršyklėje.
+	Access for this user	Šio naudotojo prieiga
+	Available as files	Pasiekiama kaip failai
+	Bus and device	Magistralė ir įrenginys
+	Device node	Įrenginio mazgas
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Importuokite iš įrenginio medijos naršyklėje; CFA4 niekada neimportuoja pati.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Gamintojas
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Nėra prieigos prie {name}: trūksta udev taisyklės (iš libgphoto2 arba libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Produktas
+	Protocol	Protokolas
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia atvėrus failų tvarkytuvę.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Šis naudotojas negali atverti įrenginio: trūksta prieigą suteikiančios udev taisyklės. Ją pateikia distribucijos libgphoto2 (fotoaparatai) arba libmtp (telefonai) paketas.
+	USB camera or phone (PTP/MTP)	USB fotoaparatas ar telefonas (PTP/MTP)

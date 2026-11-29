@@ -5191,3 +5191,17 @@
 	Show a message	显示消息
 	Open it in the Media Browser	在媒体浏览器中打开
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 从不自动导入：“显示消息”会提示在媒体浏览器中打开存储卡。
+	Access for this user	此用户的访问权限
+	Available as files	可作为文件访问
+	Bus and device	总线和设备
+	Device node	设备节点
+	Import from the device in the Media Browser; CFA4 never imports on its own.	在媒体浏览器中从设备导入；CFA4 从不自动导入。
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	制造商
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	无法访问 {name}：缺少 udev 规则（来自 libgphoto2 或 libmtp）。
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	产品
+	Protocol	协议
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	系统未将其挂载为文件；在基于 GNOME 的桌面上，打开文件管理器即可挂载。
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	此用户无法打开设备：缺少授予访问权限的 udev 规则。它随发行版的 libgphoto2（相机）或 libmtp（手机）软件包提供。
+	USB camera or phone (PTP/MTP)	USB 相机或手机 (PTP/MTP)

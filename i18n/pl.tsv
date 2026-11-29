@@ -5193,3 +5193,17 @@ export.summary	Low	niska
 	Show a message	Pokaż komunikat
 	Open it in the Media Browser	Otwórz ją w Przeglądarce multimediów
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 nigdy nie importuje samodzielnie: Pokaż komunikat proponuje otwarcie karty w Przeglądarce multimediów.
+	Access for this user	Dostęp dla tego użytkownika
+	Available as files	Dostępne jako pliki
+	Bus and device	Magistrala i urządzenie
+	Device node	Węzeł urządzenia
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Importuj z urządzenia w Przeglądarce multimediów; CFA4 nigdy nie importuje samodzielnie.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Producent
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Brak dostępu do {name}: brakuje reguły udev (z libgphoto2 lub libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Produkt
+	Protocol	Protokół
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	System nie zamontował go jako plików; na pulpitach opartych na GNOME otwarcie menedżera plików go montuje.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Ten użytkownik nie może otworzyć urządzenia: brakuje reguły udev dającej dostęp. Dostarcza ją pakiet libgphoto2 (aparaty) lub libmtp (telefony) dystrybucji.
+	USB camera or phone (PTP/MTP)	Aparat lub telefon USB (PTP/MTP)

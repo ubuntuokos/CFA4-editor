@@ -5195,3 +5195,17 @@ export.summary	Low	తక్కువ
 	Show a message	సందేశం చూపు
 	Open it in the Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ఎప్పుడూ తనంతట తాను దిగుమతి చేయదు: సందేశం చూపు కార్డ్‌ను మీడియా బ్రౌజర్‌లో తెరవమని సూచిస్తుంది.
+	Access for this user	ఈ వినియోగదారు యాక్సెస్
+	Available as files	ఫైల్‌లుగా అందుబాటులో ఉంది
+	Bus and device	బస్ మరియు పరికరం
+	Device node	పరికర నోడ్
+	Import from the device in the Media Browser; CFA4 never imports on its own.	మీడియా బ్రౌజర్‌లో పరికరం నుండి దిగుమతి చేయండి; CFA4 ఎప్పుడూ తనంతట తాను దిగుమతి చేయదు.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	తయారీదారు
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	{name}కి యాక్సెస్ లేదు: udev నియమం లేదు (libgphoto2 లేదా libmtp నుండి).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	ఉత్పత్తి
+	Protocol	ప్రోటోకాల్
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైల్‌లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్ తెరిస్తే మౌంట్ అవుతుంది.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	ఈ వినియోగదారు పరికరాన్ని తెరవలేరు: యాక్సెస్ ఇచ్చే udev నియమం లేదు. ఇది పంపిణీ యొక్క libgphoto2 (కెమెరాలు) లేదా libmtp (ఫోన్‌లు) ప్యాకేజీతో వస్తుంది.
+	USB camera or phone (PTP/MTP)	USB కెమెరా లేదా ఫోన్ (PTP/MTP)

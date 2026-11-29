@@ -1,6 +1,6 @@
 # Settings and Hardware menu (Qt 6)
 
-> **Last updated:** 2026-11-28 · **Change:** minor (cameras.onCardInserted, CFA4-SETTINGS-HW-005 R5)
+> **Last updated:** 2026-11-29 · **Change:** minor (PTP/MTP cameras and phones on the Cameras page, CFA4-SETTINGS-HW-006)
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
@@ -102,6 +102,18 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
   levels deep, at most 20 000). A card's Settings tab opens it in the Media Browser; CFA4 never
   imports on its own and opens no camera here (recording belongs to the Live Studio plan). The
   removable places are watched with `QFileSystemWatcher`, without polling. The Overview gets a row.
+- **PTP/MTP cameras and phones on USB** (CFA4-SETTINGS-HW-006) are the page's third kind: the
+  engine's `devices.usbCameras` (sysfs, `cfa4_route::usb_camera`), asked when the page or the
+  Overview opens and on Detect Again (`settings.cameras.refresh`), never on a timer. Details:
+  maker, product, ids, serial, port, bus and device, device node; Capabilities: protocol, whether
+  gvfs mounted it as files (`settings.cameras.gvfs`; the `gphoto2:host=` / `mtp:host=` folder under
+  `/run/user/<uid>/gvfs` whose host names its `usb:BBB,DDD` or `<maker>_<product>_<serial>`, only
+  when exactly one fits), and access for this user (`settings.cameras.access`). Without access the
+  page names the missing udev rule and its packages, libgphoto2 and libmtp
+  (`settings.cameras.accessHelp`); the Overview's camera row counts these devices and warns. The
+  Settings tab opens the gvfs folder in the Media Browser, or says the system did not mount it
+  (KDE, no gvfs). CFA4 mounts nothing and has no libgphoto2 or libmtp. Engine notes are on the
+  Diagnostics tab (`settings.cameras.note`).
 - **When a camera card is inserted** (`cameras.onCardInserted`, the engine's `cameras` category,
   R5): Do nothing, Show a message (default) or Open it in the Media Browser; on the page's Settings
   tab, whatever is selected. The editor watches the removable places for the whole session
@@ -198,7 +210,7 @@ maximum hardware resolution, and the default GPU rendering of exports.
 ## Later phases
 
 Devices
-(PTP/MTP cameras: HW-006; displays, storage, cameras and card readers, drawing tablets and MIDI are done), Local AI models, Publishing & providers, and the
+(displays, storage, cameras and card readers with PTP/MTP devices, drawing tablets and MIDI are done), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.

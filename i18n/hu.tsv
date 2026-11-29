@@ -5227,3 +5227,17 @@ export.summary	Low	alacsony
 	Show a message	Üzenet megjelenítése
 	Open it in the Media Browser	Megnyitás a Médiaböngészőben
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	A CFA4 magától soha nem importál: az Üzenet megjelenítése felajánlja a kártya megnyitását a Médiaböngészőben.
+	Access for this user	Hozzáférés ennek a felhasználónak
+	Available as files	Elérhető fájlként
+	Bus and device	Busz és eszköz
+	Device node	Eszközcsomópont
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Importálás az eszközről a Médiaböngészőben; a CFA4 magától soha nem importál.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Gyártó
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Nincs hozzáférés: {name}; hiányzik egy udev-szabály (a libgphoto2-ből vagy a libmtp-ből).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Termék
+	Protocol	Protokoll
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Ez a felhasználó nem nyithatja meg az eszközt: hiányzik a hozzáférést adó udev-szabály. A terjesztés libgphoto2 (fényképezőgépek) vagy libmtp (telefonok) csomagja adja.
+	USB camera or phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)

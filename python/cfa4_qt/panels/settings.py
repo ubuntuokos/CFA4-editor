@@ -417,7 +417,7 @@ class PreferencesDialog(QDialog):
         self._device_rows: list[dict[str, Any]] = []
         # Cameras & Card Readers (HW-005 R1): Qt's video inputs and the camera cards; ``browse(path)``
         # opens the Media Browser there
-        self.cameras = CamerasPage(lambda: self._hardware_changed(CAMERAS_PAGE), browse)
+        self.cameras = CamerasPage(lambda: self._hardware_changed(CAMERAS_PAGE), browse, engine=engine)
         self.cameras.watch(self)
         # Drawing Tablets and MIDI & Control Devices (HW-005 R2, R3): read-only; MIDI links to
         # Control Surfaces and Timecode Sync, which keep their settings
@@ -605,6 +605,8 @@ class PreferencesDialog(QDialog):
             self.overview.load()
         if page == MIDI_PAGE:
             self.midi.load()
+        if page in (OVERVIEW_PAGE, CAMERAS_PAGE):
+            self.cameras.load()
         self._build_page()
 
     def patch(self, p: Any) -> None:

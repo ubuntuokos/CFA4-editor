@@ -6,6 +6,12 @@ names are looked at; the Capabilities tab counts the clip files (at most three l
 opens no camera here; recording belongs to the Live Studio plan. A card's Settings tab opens it in
 the Media Browser.
 
+Cameras and phones on a USB cable that speak PTP or MTP (``docs/plans/CFA4-SETTINGS-HW-006.md``)
+come from the engine (``devices.usbCameras``, read from sysfs when the page opens and on Detect
+Again). Where gvfs mounted one as files (``/run/user/<uid>/gvfs/gphoto2:host=…`` or
+``mtp:host=…``), its Settings tab opens that folder in the Media Browser; CFA4 itself mounts
+nothing. Without access to the device node the page names the missing udev rule.
+
 Object names: ``settings.cameras.page`` (with the device page's ``.list``, ``.tabs``,
 ``.tab.<key>``), ``settings.cameras.status``, ``settings.cameras.openMediaBrowser``.
 
@@ -18,6 +24,8 @@ from __future__ import annotations
 
 import getpass
 import os
+import re
+import urllib.parse
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
@@ -48,6 +56,8 @@ CARD_FOLDERS = (
 CLIP_EXTENSIONS = frozenset({".mp4", ".mov", ".mxf", ".mts", ".m2ts", ".avi", ".mkv", ".braw", ".r3d", ".crm", ".mp3", ".wav",
                              ".jpg", ".jpeg", ".heic", ".heif", ".dng", ".cr2", ".cr3", ".nef", ".arw", ".raf", ".orf", ".rw2"})
 CLIP_DEPTH = 3
+NOT_MOUNTED = N_("The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.")
+MISSING_ACCESS = N_("This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).")
 # a card with more files than this is counted as "at least"
 CLIP_LIMIT = 20_000
 
@@ -104,6 +114,83 @@ def format_lines(formats: tuple[CameraFormat, ...]) -> list[str]:
         fps = f"{hi:g}" if abs(hi - lo) < 0.01 else f"{lo:g}–{hi:g}"
         out.append(fmt("{w} × {h}, {fps} fps ({formats})", w=w, h=h, fps=fps, formats=", ".join(sorted(pix))))
     return out
+
+
+# ----- PTP / MTP devices on USB (HW-006) -----
+PROTOCOL_TITLES = {"ptp": N_("PTP (Picture Transfer Protocol)"), "mtp": N_("MTP (Media Transfer Protocol)")}
+GVFS_PREFIXES = ("gphoto2:host=", "mtp:host=")
+
+
+@dataclass(frozen=True)
+class UsbDevice:
+    """A camera or phone on USB as ``devices.usbCameras`` reports it."""
+
+    port: str
+    protocol: str
+    vendor_id: int = 0
+    product_id: int = 0
+    manufacturer: str = ""
+    product: str = ""
+    serial: str = ""
+    bus: int = 0
+    device: int = 0
+    node: str = ""
+    access: str = "unknown"
+
+    @property
+    def title(self) -> str:
+        return self.product or self.manufacturer or f"{self.vendor_id:04x}:{self.product_id:04x}"
+
+
+def usb_devices(reply: Any) -> tuple[list[UsbDevice], list[str]]:
+    """The devices and notes of a ``devices.usbCameras`` answer; anything malformed is left out."""
+    if not isinstance(reply, dict):
+        return [], []
+
+    def num(v: Any) -> int:
+        return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 0xFFFF else 0
+
+    def text(v: Any) -> str:
+        return v[:200] if isinstance(v, str) else ""
+
+    out = []
+    for d in reply.get("devices") or []:
+        if not isinstance(d, dict) or d.get("protocol") not in PROTOCOL_TITLES or not isinstance(d.get("port"), str):
+            continue
+        access = d.get("access") if d.get("access") in ("yes", "no") else "unknown"
+        out.append(UsbDevice(port=text(d["port"]), protocol=str(d["protocol"]), vendor_id=num(d.get("vendorId")),
+                             product_id=num(d.get("productId")), manufacturer=text(d.get("manufacturer")),
+                             product=text(d.get("product")), serial=text(d.get("serial")), bus=num(d.get("bus")),
+                             device=num(d.get("device")), node=text(d.get("node")), access=str(access)))
+    notes = [text(n) for n in reply.get("notes") or [] if isinstance(n, str)]
+    return out, notes
+
+
+def gvfs_root() -> str:
+    """Where gvfs mounts this user's devices."""
+    return f"/run/user/{os.getuid()}/gvfs"
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "_", text.lower()).strip("_")
+
+
+def gvfs_path(dev: UsbDevice, root: str) -> str | None:
+    """The gvfs folder of ``dev`` under ``root``: the ``gphoto2:host=`` / ``mtp:host=`` entry whose
+    host names its USB bus and device (``usb:BBB,DDD``) or its ``<maker>_<product>_<serial>``. None
+    when there is none, or more than one fits."""
+    try:
+        names = [n for n in os.listdir(root) if n.startswith(GVFS_PREFIXES)]
+    except OSError:
+        return None
+    by_port = f"usb:{dev.bus:03d},{dev.device:03d}" if dev.bus and dev.device else ""
+    by_name = _plain(f"{dev.manufacturer}_{dev.product}_{dev.serial}") if dev.serial else ""
+    fits = []
+    for n in names:
+        host = urllib.parse.unquote(n.split("host=", 1)[1]).strip("[]")
+        if (by_port and host.lower() == by_port) or (by_name and _plain(host) == by_name):
+            fits.append(os.path.join(root, n))
+    return fits[0] if len(fits) == 1 else None
 
 
 # ----- camera cards -----
@@ -190,8 +277,14 @@ class CamerasPage:
 
     def __init__(self, changed: Callable[[], None] | None = None, browse: Callable[[str], None] | None = None,
                  camera_source: Callable[[], list[Camera]] = cameras, volume_source: Callable[[], list[Volume]] = volumes,
-                 roots: Callable[[], list[str]] = removable_roots) -> None:
+                 roots: Callable[[], list[str]] = removable_roots, engine: Any = None,
+                 gvfs: Callable[[], str] = gvfs_root) -> None:
         self.changed = changed
+        self.engine = engine
+        self.gvfs = gvfs
+        # devices.usbCameras: None until it answered (or without an engine that has it)
+        self.usb: list[UsbDevice] | None = None
+        self.usb_notes: list[str] = []
         self.browse = browse
         self.camera_source = camera_source
         self.volume_source = volume_source
@@ -227,21 +320,41 @@ class CamerasPage:
         if self.changed is not None:
             self.changed()
 
+    def load(self, refresh: bool = False) -> None:
+        """Asks the engine for the PTP/MTP devices (on opening the page, and on Detect Again)."""
+        call = getattr(self.engine, "call", None)
+        if call is None or (self.usb is not None and not refresh):
+            return
+
+        def got(r: Any, _b: Any = None) -> None:
+            self.usb, self.usb_notes = usb_devices(r)
+            if self.changed is not None:
+                self.changed()
+
+        def failed(m: str) -> None:
+            got({"devices": [], "notes": [str(m)]})
+
+        call("devices.usbCameras", {}, on_reply=got, on_error=failed)
+
     def found(self) -> tuple[list[Camera], list[Card]]:
         cams = self.camera_source()
         found_cards = cards(self.volume_source(), self.roots())
-        keys = tuple([c.key for c in cams] + [c.volume.root for c in found_cards])
+        usb = self.usb or []
+        keys = tuple([c.key for c in cams] + [d.port for d in usb] + [c.volume.root for c in found_cards])
         if keys != self._last:
             self._last = keys
             self.log = (self.log + [fmt("{time} Detected {cameras} camera(s) and {cards} camera card(s).", time=_stamp(),
-                                        cameras=len(cams), cards=len(found_cards))])[-LOG_LINES:]
+                                        cameras=len(cams) + len(usb), cards=len(found_cards))])[-LOG_LINES:]
         return cams, found_cards
 
     def summary(self) -> tuple[str, list[str]]:
         cams, found_cards = self.found()
-        if not cams and not found_cards:
+        usb = self.usb or []
+        warnings = [fmt("No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).", name=d.title)
+                    for d in usb if d.access == "no"]
+        if not cams and not found_cards and not usb:
             return tr("No camera or camera card found."), []
-        return fmt("{cameras} camera(s), {cards} camera card(s)", cameras=len(cams), cards=len(found_cards)), []
+        return fmt("{cameras} camera(s), {cards} camera card(s)", cameras=len(cams) + len(usb), cards=len(found_cards)), warnings
 
     def clips(self, card: Card) -> tuple[int, int, bool]:
         root = card.volume.root
@@ -258,12 +371,22 @@ class CamerasPage:
         intro = N_("Read-only: the cameras and capture cards the system reports, and the camera cards that are plugged in. CFA4 opens no camera here.")
         col.addWidget(_label(box, tr(intro), dim=True))
         cams, found_cards = self.found()
-        any_found = bool(cams or found_cards)
+        usb = self.usb or []
+        any_found = bool(cams or found_cards or usb)
         col.addWidget(_label(box, tr("Cameras & Card Readers") if any_found else tr("No camera or camera card found."),
                              "settings.cameras.status", bold=any_found))
-        by_key: dict[str, Camera | Card] = {f"camera:{c.key}": c for c in cams}
+        if self.engine is not None:
+            refresh = QPushButton(tr("Detect Again"), box)
+            refresh.setObjectName("settings.cameras.refresh")
+            refresh.setAutoDefault(False)
+            refresh.clicked.connect(lambda _c=False: self.load(refresh=True))
+            col.addWidget(refresh, 0, Qt.AlignmentFlag.AlignLeft)
+        by_key: dict[str, Camera | Card | UsbDevice] = {f"camera:{c.key}": c for c in cams}
+        by_key.update({f"usb:{d.port}": d for d in usb})
         by_key.update({f"card:{c.volume.root}": c for c in found_cards})
         entries = [DeviceEntry(f"camera:{c.key}", c.name or tr("Unknown device"), tr("Default") if c.default else "") for c in cams]
+        entries += [DeviceEntry(f"usb:{d.port}", d.title, " · ".join([f"USB {d.protocol.upper()}"] + ([tr("No access")] if d.access == "no" else [])))
+                    for d in usb]
         entries += [DeviceEntry(f"card:{c.volume.root}", c.title, " · ".join([c.kind, fmt("{free} free", free=_gb(c.volume.free))]))
                     for c in found_cards]
 
@@ -274,6 +397,13 @@ class CamerasPage:
             if isinstance(d, Camera):
                 for title, value in ((tr("Name"), d.name or "—"), (tr("Device"), d.key or "—"),
                                      (tr("Position"), tr(d.position) if d.position else tr("External or not known"))):
+                    v.addWidget(_label(w, f"{title}: {value}"))
+            elif isinstance(d, UsbDevice):
+                for title, value in ((tr("Type"), tr("USB camera or phone (PTP/MTP)")), (tr("Manufacturer"), d.manufacturer or "—"), (tr("Product"), d.product or "—"),
+                                     (tr("Vendor and product ID"), f"{d.vendor_id:04x}:{d.product_id:04x}"),
+                                     (tr("Serial number"), d.serial or "—"), (tr("Port"), d.port),
+                                     (tr("Bus and device"), f"{d.bus:03d}/{d.device:03d}" if d.bus else "—"),
+                                     (tr("Device node"), d.node or "—")):
                     v.addWidget(_label(w, f"{title}: {value}"))
             elif isinstance(d, Card):
                 vol = d.volume
@@ -296,6 +426,14 @@ class CamerasPage:
                     v.addWidget(_label(w, tr("The system reports no video formats for this device.")))
                 for line in lines:
                     v.addWidget(_label(w, line))
+            elif isinstance(d, UsbDevice):
+                path = gvfs_path(d, self.gvfs())
+                access = {"yes": tr("Yes"), "no": tr("No")}.get(d.access, tr("not known"))
+                v.addWidget(_label(w, f"{tr('Protocol')}: {tr(PROTOCOL_TITLES[d.protocol])}"))
+                v.addWidget(_label(w, f"{tr('Available as files')}: {path or tr('No')}", "settings.cameras.gvfs"))
+                v.addWidget(_label(w, f"{tr('Access for this user')}: {access}", "settings.cameras.access"))
+                if d.access == "no":
+                    v.addWidget(_label(w, tr(MISSING_ACCESS), "settings.cameras.accessHelp"))
             elif isinstance(d, Card):
                 files, size, cut = self.clips(d)
                 v.addWidget(_label(w, tr(dict(CARD_FOLDERS)[d.kinds[0]])))
@@ -306,6 +444,18 @@ class CamerasPage:
 
         def settings(p: QWidget, e: DeviceEntry | None) -> QWidget:
             d = by_key.get(e.key) if e else None
+            if isinstance(d, UsbDevice):
+                path = gvfs_path(d, self.gvfs())
+                if path is None:
+                    return _settings_tab(p, tr(NOT_MOUNTED), None, rows)
+                b = QPushButton(tr("Open in the Media Browser"), p)
+                b.setObjectName("settings.cameras.openMediaBrowser")
+                b.setAutoDefault(False)
+                b.setEnabled(self.browse is not None)
+                if self.browse is not None:
+                    browse_usb = self.browse
+                    b.clicked.connect(lambda _c=False: browse_usb(path))
+                return _settings_tab(p, tr("Import from the device in the Media Browser; CFA4 never imports on its own."), b, rows)
             if isinstance(d, Card):
                 b = QPushButton(tr("Open in the Media Browser"), p)
                 b.setObjectName("settings.cameras.openMediaBrowser")
@@ -322,6 +472,8 @@ class CamerasPage:
         def diagnostics(p: QWidget, _e: DeviceEntry | None) -> QWidget:
             w = QWidget(p)
             v = QVBoxLayout(w)
+            for line in self.usb_notes:
+                v.addWidget(_label(w, line, "settings.cameras.note"))
             for line in self.log:
                 v.addWidget(_label(w, line, dim=True))
             v.addStretch(1)

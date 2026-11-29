@@ -5193,3 +5193,17 @@
 	Show a message	Mostra un messaggio
 	Open it in the Media Browser	Aprila nel Browser multimediale
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 non importa mai da solo: Mostra un messaggio propone di aprire la scheda nel Browser multimediale.
+	Access for this user	Accesso per questo utente
+	Available as files	Disponibile come file
+	Bus and device	Bus e dispositivo
+	Device node	Nodo del dispositivo
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Importa dal dispositivo nel Browser multimediale; CFA4 non importa mai da solo.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Produttore
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Nessun accesso a {name}: manca una regola udev (da libgphoto2 o libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Prodotto
+	Protocol	Protocollo
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Il sistema non l'ha montato come file; sui desktop basati su GNOME aprire il gestore file lo monta.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Questo utente non può aprire il dispositivo: manca la regola udev che concede l'accesso. È fornita dal pacchetto libgphoto2 (fotocamere) o libmtp (telefoni) della distribuzione.
+	USB camera or phone (PTP/MTP)	Fotocamera o telefono USB (PTP/MTP)

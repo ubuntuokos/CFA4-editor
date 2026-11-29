@@ -5195,3 +5195,17 @@ export.summary	Low	madal
 	Show a message	Näita teadet
 	Open it in the Media Browser	Ava see meediabrauseris
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 ei impordi kunagi ise: Näita teadet pakub kaardi avamist meediabrauseris.
+	Access for this user	Selle kasutaja juurdepääs
+	Available as files	Saadaval failidena
+	Bus and device	Siin ja seade
+	Device node	Seadmesõlm
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Impordi seadmest meediabrauseris; CFA4 ei impordi kunagi ise.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Tootja
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Juurdepääs puudub: {name}; udev-reegel on puudu (libgphoto2-st või libmtp-st).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Toode
+	Protocol	Protokoll
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem ei ühendanud seda failidena; GNOME-põhistel töölaudadel ühendab selle failihalduri avamine.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	See kasutaja ei saa seadet avada: juurdepääsu andev udev-reegel on puudu. Selle annab distributsiooni libgphoto2 (kaamerad) või libmtp (telefonid) pakett.
+	USB camera or phone (PTP/MTP)	USB-kaamera või -telefon (PTP/MTP)

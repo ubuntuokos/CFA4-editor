@@ -5195,3 +5195,17 @@ export.summary	Low	χαμηλή
 	Show a message	Εμφάνιση μηνύματος
 	Open it in the Media Browser	Άνοιγμα στο Πρόγραμμα περιήγησης πολυμέσων
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	Το CFA4 δεν εισάγει ποτέ μόνο του: η Εμφάνιση μηνύματος προτείνει το άνοιγμα της κάρτας στο Πρόγραμμα περιήγησης πολυμέσων.
+	Access for this user	Πρόσβαση για αυτόν τον χρήστη
+	Available as files	Διαθέσιμο ως αρχεία
+	Bus and device	Δίαυλος και συσκευή
+	Device node	Κόμβος συσκευής
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Εισαγάγετε από τη συσκευή στο Πρόγραμμα περιήγησης πολυμέσων· το CFA4 δεν εισάγει ποτέ μόνο του.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Κατασκευαστής
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Καμία πρόσβαση σε {name}: λείπει ένας κανόνας udev (από libgphoto2 ή libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Προϊόν
+	Protocol	Πρωτόκολλο
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν την προσάρτησε ως αρχεία· σε περιβάλλοντα βασισμένα στο GNOME, το άνοιγμα της διαχείρισης αρχείων την προσαρτά.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Αυτός ο χρήστης δεν μπορεί να ανοίξει τη συσκευή: λείπει ο κανόνας udev που δίνει πρόσβαση. Τον παρέχει το πακέτο libgphoto2 (κάμερες) ή libmtp (τηλέφωνα) της διανομής.
+	USB camera or phone (PTP/MTP)	Κάμερα ή τηλέφωνο USB (PTP/MTP)

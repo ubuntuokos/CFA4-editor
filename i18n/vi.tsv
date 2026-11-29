@@ -5193,3 +5193,17 @@ export.summary	Low	thấp
 	Show a message	Hiển thị thông báo
 	Open it in the Media Browser	Mở trong Trình duyệt phương tiện
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 không bao giờ tự nhập: Hiển thị thông báo sẽ đề nghị mở thẻ trong Trình duyệt phương tiện.
+	Access for this user	Quyền truy cập của người dùng này
+	Available as files	Có sẵn dưới dạng tệp
+	Bus and device	Bus và thiết bị
+	Device node	Nút thiết bị
+	Import from the device in the Media Browser; CFA4 never imports on its own.	Nhập từ thiết bị trong Trình duyệt phương tiện; CFA4 không bao giờ tự nhập.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	Nhà sản xuất
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	Không có quyền truy cập {name}: thiếu quy tắc udev (từ libgphoto2 hoặc libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	Sản phẩm
+	Protocol	Giao thức
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	Người dùng này không thể mở thiết bị: thiếu quy tắc udev cấp quyền truy cập. Quy tắc này đi kèm gói libgphoto2 (máy ảnh) hoặc libmtp (điện thoại) của bản phân phối.
+	USB camera or phone (PTP/MTP)	Máy ảnh hoặc điện thoại USB (PTP/MTP)

@@ -5187,3 +5187,17 @@
 	Show a message	메시지 표시
 	Open it in the Media Browser	미디어 브라우저에서 열기
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4는 스스로 가져오지 않습니다. 메시지 표시는 미디어 브라우저에서 카드를 열도록 제안합니다.
+	Access for this user	이 사용자의 액세스
+	Available as files	파일로 사용 가능
+	Bus and device	버스 및 장치
+	Device node	장치 노드
+	Import from the device in the Media Browser; CFA4 never imports on its own.	미디어 브라우저에서 장치에서 가져옵니다. CFA4는 스스로 가져오지 않습니다.
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	제조사
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	{name}에 액세스할 수 없음: udev 규칙이 없습니다(libgphoto2 또는 libmtp).
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	제품
+	Protocol	프로토콜
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	시스템이 파일로 마운트하지 않았습니다. GNOME 기반 데스크톱에서는 파일 관리자를 열면 마운트됩니다.
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	이 사용자는 장치를 열 수 없습니다: 액세스를 허용하는 udev 규칙이 없습니다. 배포판의 libgphoto2(카메라) 또는 libmtp(휴대폰) 패키지에 포함되어 있습니다.
+	USB camera or phone (PTP/MTP)	USB 카메라 또는 휴대폰 (PTP/MTP)

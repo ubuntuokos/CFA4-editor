@@ -5192,3 +5192,17 @@ export.summary	Low	低
 	Show a message	顯示訊息
 	Open it in the Media Browser	在媒體瀏覽器中開啟
 	CFA4 never imports on its own: Show a message offers to open the card in the Media Browser.	CFA4 從不自動匯入：「顯示訊息」會提示在媒體瀏覽器中開啟記憶卡。
+	Access for this user	此使用者的存取權限
+	Available as files	可作為檔案存取
+	Bus and device	匯流排與裝置
+	Device node	裝置節點
+	Import from the device in the Media Browser; CFA4 never imports on its own.	在媒體瀏覽器中從裝置匯入；CFA4 從不自動匯入。
+	MTP (Media Transfer Protocol)	MTP (Media Transfer Protocol)
+	Manufacturer	製造商
+	No access to {name}: a udev rule is missing (from libgphoto2 or libmtp).	無法存取 {name}：缺少 udev 規則（來自 libgphoto2 或 libmtp）。
+	PTP (Picture Transfer Protocol)	PTP (Picture Transfer Protocol)
+	Product	產品
+	Protocol	協定
+	The system did not mount it as files; on GNOME-based desktops opening the file manager mounts it.	系統未將其掛載為檔案；在以 GNOME 為基礎的桌面上，開啟檔案管理員即可掛載。
+	This user cannot open the device: the udev rule that grants access is missing. It comes with the distribution's libgphoto2 package (cameras) or libmtp package (phones).	此使用者無法開啟裝置：缺少授予存取權限的 udev 規則。它隨發行版的 libgphoto2（相機）或 libmtp（手機）套件提供。
+	USB camera or phone (PTP/MTP)	USB 相機或手機 (PTP/MTP)
