@@ -241,9 +241,25 @@ auditsorral történik, és legalább egy külső skill végigment a láncon.
 2. Az S0 lépései külön, kis PR-okban indulnak, a D9 szerinti sorrendben.
 3. A D3 és a D4 döntést a SkillEvaluator szálai kapják meg a koordinátoron át.
 
+## 9. Végrehajtási napló: az ütközések rendezése (2026-11-29)
+
+István kérésére („az ütközéseit és ellentmondásait rendezd”) a 3. fejezet öt pontja, mind ebben a PR-ban
+(István döntése: egy PR, külön commitokban):
+
+| # | Ütközés | Rendezés | Állapot |
+|---|---|---|---|
+| 1 | A tervek helye: a felhasználó szabálya és a §2.11 | `docs/coordination.md` §2.11 új pontja: jóváhagyás előtt md-fájl, PR csak utána (D1) | **rendezve** (commit `SKILLS-D1`; szabályfájl, ezért CodeRabbit kell) |
+| 2 | ADR 0017 kétszer (#1932, #1997) | Más munkamenetek PR-jai, ezekhez nem nyúlunk (§2.4); jelezve a gazdának a #2117 issue-ban, javaslattal (#1932 = 0017, #1997 → 0018) | **a gazdára és a tulajdonosra vár** (§2.8) |
+| 3 | P1 (#1993) a D5 előtt | D3 rögzítve a #2117 Gazda issue-ban: a #1993 csak a D5 beolvadása után | **jelezve**; a sorrendet a gazda tartja be |
+| 4 | SkillSpector 2.13.2 és 2.13.7 | A telepítő, a futtató, a teszt, a `skillspector.md` és a `cfa4-skill-review` 2.13.7-re állt, hash-zárolt függőségekkel; felhős munkamenetben validálva (D4) | **rendezve** (commit `SKILLS-D4`) |
+| 5 | A Spec Kit három eleme | **Helyesbítés:** a 0.1 tévesen nyitottnak írta. A három elem 2026-11-14 óta a `docs/agents.md` 5. fejezet 2. pontjában van (tulajdonosi döntés, D13 nyomán). A D6 ezzel teljesült, további teendő nincs. | **már rendezett volt** |
+
+Ezen felül a D5: a `CFA4-SUPERPOWERS-COST-001` „LEZÁRVA – NEM ALKALMAZOTT” (commit `SKILLS-D5`).
+
 ## Változásnapló
 
 | Dátum | Változat | Változás |
 |---|---|---|
 | 2026-11-29 | 0.1 | Első tervezet: leltár, ütközések, hiányok, S0–S3, D1–D9 |
 | 2026-11-29 | FINAL 1.0 | István jóváhagyta; D1–D9 a javaslatok szerint; a fájlnév FINAL 1.0 |
+| 2026-11-29 | FINAL 1.0 | 9. fejezet: az ütközések rendezésének naplója; a Spec Kit-pont helyesbítése (már rendezett volt) |
