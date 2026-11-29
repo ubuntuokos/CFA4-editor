@@ -16,11 +16,14 @@ use crate::{Container, Dsd, Error, MAX_CHANNELS, Result, check_rate};
 pub const BLOCK: usize = 4096;
 
 fn u32_at(b: &[u8], at: usize) -> Result<u32> {
-    b.get(at..at + 4).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]])).ok_or(Error::Invalid("truncated header"))
+    at.checked_add(4).and_then(|end| b.get(at..end)).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]])).ok_or(Error::Invalid("truncated header"))
 }
 
 fn u64_at(b: &[u8], at: usize) -> Result<u64> {
-    b.get(at..at + 8).map(|s| u64::from_le_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]])).ok_or(Error::Invalid("truncated header"))
+    at.checked_add(8)
+        .and_then(|end| b.get(at..end))
+        .map(|s| u64::from_le_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]]))
+        .ok_or(Error::Invalid("truncated header"))
 }
 
 /// DSF channel type → channel count (spec table): 1 mono, 2 stereo, 3 three channels (L R C),
@@ -60,6 +63,9 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
         return Err(Error::Invalid("DSD chunk size"));
     }
     let fmt = usize::try_from(dsd_size).map_err(|_| Error::Invalid("DSD chunk size"))?;
+    if fmt.checked_add(4).is_none_or(|end| end > b.len()) {
+        return Err(Error::Invalid("no fmt chunk"));
+    }
     if b.get(fmt..fmt + 4) != Some(b"fmt ") {
         return Err(Error::Invalid("no fmt chunk"));
     }
@@ -92,6 +98,9 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
         return Err(Error::Invalid("block size"));
     }
     let data = fmt.checked_add(usize::try_from(fmt_size).map_err(|_| Error::Invalid("fmt chunk size"))?).ok_or(Error::Invalid("fmt chunk size"))?;
+    if data.checked_add(12).is_none_or(|end| end > b.len()) {
+        return Err(Error::Invalid("no data chunk"));
+    }
     if b.get(data..data + 4) != Some(b"data") {
         return Err(Error::Invalid("no data chunk"));
     }

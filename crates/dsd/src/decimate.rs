@@ -60,6 +60,8 @@ pub struct Decimator {
     step: usize,
     /// One table of 256 partial sums per byte of the filter.
     tables: Vec<[f32; 256]>,
+    /// The taps themselves, for a final byte that is only partly audio.
+    taps: Vec<f32>,
 }
 
 impl Decimator {
@@ -83,7 +85,7 @@ impl Decimator {
                 t
             })
             .collect();
-        Ok(Self { step: factor / 8, tables })
+        Ok(Self { step: factor / 8, tables, taps: h.iter().map(|&v| v as f32).collect() })
     }
 
     /// Decimates one channel of packed bits (most significant bit first) holding `samples` bits.
@@ -91,7 +93,11 @@ impl Decimator {
         let factor = (self.step * 8) as u64;
         let out_len = samples.div_ceil(factor) as usize;
         let half = self.tables.len() as isize / 2;
-        let len = bits.len() as isize;
+        // Only the first `samples` bits are audio: the padding of a final partial byte (and any
+        // bytes after it) contributes nothing.
+        let whole = (samples / 8).min(bits.len() as u64) as usize;
+        let partial = if whole < bits.len() { (samples % 8) as usize } else { 0 };
+        let len = whole as isize;
         let mut out = Vec::with_capacity(out_len);
         for m in 0..out_len {
             // Centre the filter on the output instant: no delay to compensate later.
@@ -107,6 +113,9 @@ impl Decimator {
                     let i = start + j as isize;
                     if (0..len).contains(&i) {
                         acc += t[usize::from(bits[i as usize])];
+                    } else if i == len && partial > 0 {
+                        let b = bits[whole];
+                        acc += self.taps[j * 8..j * 8 + partial].iter().enumerate().map(|(k, &v)| if b & (0x80 >> k) != 0 { v } else { -v }).sum::<f32>();
                     }
                 }
             }

@@ -966,17 +966,8 @@ fn audio_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
             s.audio.codec = [AudioCodec::Aac, AudioCodec::Pcm, AudioCodec::Flac][i.min(2)];
         }
     });
-    // DSD: the modulator takes 88.2 kHz; the rate is the DSD rate instead
+    // DSD: no PCM sample rate (the rate is chosen in the Qt6 GUI; the egui frontend is frozen)
     let dsd = s.audio_codec() == AudioCodec::Dsd;
-    if dsd {
-        row(ui, t, tl!("Sample Rate"), |ui| {
-            let names = ["DSD64 (2.8224 MHz)", "DSD128 (5.6448 MHz)"];
-            let cur = if cfa4_export::dsd_multiple(s.audio.dsd) == 128 { names[1] } else { names[0] };
-            if let Some(i) = combo(ui, reg, "export.audio.dsdRate", cur, &opts(&names), 180.0) {
-                s.audio.dsd = [64, 128][i.min(1)];
-            }
-        });
-    }
     if !dsd {
         row(ui, t, tl!("Sample Rate"), |ui| {
             let rates: [Option<u32>; 5] = [None, Some(32_000), Some(44_100), Some(48_000), Some(96_000)];
