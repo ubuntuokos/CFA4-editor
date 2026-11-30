@@ -223,6 +223,14 @@ fidelity and the remaining work.
 | QDesign Music 2 | not checked | own decoder ([`cfa4-qdm2`](../crates/qdm2/README.md), backlog CB-36.2, ported from FFmpeg n7.1.1): mono and stereo, FFT sizes 128 / 256 / 512; QuickTime and MP4 `QDM2` tracks, read from the middle after one packet of pre-roll | none | sample for sample the FATE reference PCM (`qdm2/subpacket12.mov`, mono, 8 blocks), also through the media source; damaged blocks without a panic; no encoder exists, so stereo and the other FFT sizes have no oracle | — | — |
 | Musepack SV7, SV8 | not checked | own decoder (`cfa4-musepack`, CB-10.2), ported from libmpcdec r475 (float build): SV7 and SV8 streams, mid/side, noise substitution, gapless length, ID3v2-tagged files (`.mpc`) | none | exactly libmpcdec's float samples (reference r475 built from source in CI) on SV8 streams from the reference encoder (qualities 0–10, 32–48 kHz, mono and stereo) and on the 2 FATE samples (SV7 and SV8, local); within 1 LSB of ffmpeg (fixed-point) at 16 bits on the FATE samples; through the media source also from the middle; 2000 damaged files without a panic | — | — |
 
+## Bitmap subtitles
+
+| Format | Decode | Notes | Tests |
+|---|---|---|---|
+| DVB subtitles (ETSI EN 300 743, `S_DVBSUB`, MPEG-TS PES) | own decoder ([`cfa4-dvbsub`](../crates/dvbsub/README.md), backlog CB-M.6) | page / region / CLUT / object / display definition segments, 2, 4 and 8-bit pixel codes, RGBA output; text objects, alternative CLUTs and disparity signalling are not decoded | bit-exact vs ffmpeg on a FATE sample, also remuxed to Matroska |
+| VobSub (DVD sub-pictures, `S_VOBSUB`, `.idx` / `.sub`) | own decoder ([`cfa4-vobsub`](../crates/vobsub/README.md), backlog CB-M.6) | sub-picture units, `.idx` text, `.sub` program-stream reader, zlib blocks | bit-exact vs ffmpeg on a FATE sample (Matroska); `.sub` reader synthetic only |
+| PGS (`S_HDMV/PGS`) | separate backlog item | | |
+
 ## Summary
 
 - **Ahead of Premiere:** VP9, Opus, APV decode / encode; bit-exact software decoders everywhere,
@@ -257,6 +265,7 @@ fidelity and the remaining work.
 | 2026-11-22 | minor | QDesign Music 2 decode in QuickTime / MP4 (`cfa4-qdm2`, codec backlog CB-36.2) |
 | 2026-11-21 | minor | id RoQ video and DPCM sound decode (`cfa4-roq`, codec backlog CB-25.1) |
 | 2026-11-21 | minor | Interplay ACM decode (`cfa4-acm`, codec backlog CB-25.2) |
+| 2026-11-30 | minor | DVB subtitle and VobSub bitmap subtitle decode (`cfa4-dvbsub`, `cfa4-vobsub`, codec backlog CB-M.6) |
 | 2026-11-22 | minor | Sorenson Video 1 decode (`cfa4-svq1`, codec backlog CB-34.1) |
 | 2026-11-22 | minor | Indeo 4 and 5 decode (`cfa4-indeo45`, codec backlog CB-33.2) |
 | 2026-11-22 | minor | Indeo 3 decode (`cfa4-indeo3`, codec backlog CB-33.1) |
