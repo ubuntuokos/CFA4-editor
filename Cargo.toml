@@ -67,6 +67,7 @@ cfa4-utvideo = { path = "crates/utvideo" }
 cfa4-lagarith = { path = "crates/lagarith" }
 cfa4-svq3 = { path = "crates/svq3" }
 cfa4-svq1 = { path = "crates/svq1" }
+cfa4-pgs = { path = "crates/pgs" }
 cfa4-indeo45 = { path = "crates/indeo45" }
 cfa4-indeo3 = { path = "crates/indeo3" }
 cfa4-flic = { path = "crates/flic" }

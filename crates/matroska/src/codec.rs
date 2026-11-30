@@ -63,6 +63,8 @@ pub enum Codec {
     Ass { header: Vec<u8>, ssa: bool },
     /// `S_TEXT/USF` (Universal Subtitle Format); `header` is the USF XML header from `CodecPrivate`.
     Usf { header: Vec<u8> },
+    /// `S_HDMV/PGS` (Blu-ray Presentation Graphic Stream bitmap subtitles, decoded by `cfa4-pgs`).
+    Pgs,
     /// Any other CodecID (kept verbatim along with `Track::codec_private`).
     Other(String),
 }
@@ -106,6 +108,7 @@ impl Codec {
             Codec::WebVtt => "webvtt".into(),
             Codec::Ass { ssa, .. } => if *ssa { "ssa" } else { "ass" }.into(),
             Codec::Usf { .. } => "usf".into(),
+            Codec::Pgs => "hdmv_pgs_subtitle".into(),
             Codec::Other(id) => id.clone(),
         }
     }
@@ -226,6 +229,7 @@ pub(crate) fn map_codec(id: &str, private: &[u8], audio: Option<&crate::AudioInf
         "S_TEXT/ASS" | "S_ASS" => Codec::Ass { header: p, ssa: false },
         "S_TEXT/SSA" | "S_SSA" => Codec::Ass { header: p, ssa: true },
         "S_TEXT/USF" => Codec::Usf { header: p },
+        "S_HDMV/PGS" => Codec::Pgs,
         _ if id.starts_with("A_AAC/") => {
             if !private.is_empty() {
                 return Codec::Aac { asc: p };
@@ -271,6 +275,7 @@ mod tests {
         assert_eq!(map_codec("S_TEXT/ASCII", &[], None), Codec::SubRip);
         assert_eq!(map_codec("S_TEXT/USF", b"<USFSubtitles/>", None), Codec::Usf { header: b"<USFSubtitles/>".to_vec() });
         assert_eq!(map_codec("S_TEXT/USF", &[], None).name(), "usf");
+        assert_eq!(map_codec("S_HDMV/PGS", &[], None), Codec::Pgs);
         assert_eq!(map_codec("X_WHATEVER", &[], None), Codec::Other("X_WHATEVER".into()));
     }
 
