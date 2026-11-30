@@ -683,6 +683,12 @@ pub fn svq1(data: &[u8]) {
     let _ = d.decode(data);
     let _ = d.decode(data);
 }
+pub fn msmpeg4(data: &[u8]) {
+    if let Ok(mut d) = cfa4_msmpeg4::Decoder::new(32, 32) {
+        let _ = d.decode(data);
+        let _ = d.decode(data);
+    }
+}
 pub fn indeo45(data: &[u8]) {
     for codec in [cfa4_indeo45::Codec::Indeo4, cfa4_indeo45::Codec::Indeo5] {
         let mut d = cfa4_indeo45::Decoder::new(codec);
@@ -1139,6 +1145,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
     ("svq1", "cfa4-svq1", svq1),
+    ("msmpeg4", "cfa4-msmpeg4", msmpeg4),
     ("indeo45", "cfa4-indeo45", indeo45),
     ("indeo3", "cfa4-indeo3", indeo3),
     ("bink", "cfa4-bink", bink),
