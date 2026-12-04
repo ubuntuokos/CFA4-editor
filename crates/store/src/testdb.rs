@@ -113,6 +113,27 @@ impl TestDb {
     pub fn stop(&self) {
         let _ = self.command("pg_ctl").arg("-D").arg(self.dir.join("data")).args(["-m", "fast", "stop"]).output();
     }
+
+    /// Stop the server with a `pg_ctl` shutdown mode: `fast` is a clean stop, `immediate` skips the
+    /// shutdown checkpoint like a crash would, so the next start replays the WAL.
+    pub fn stop_with(&self, mode: &str) {
+        let _ = self.command("pg_ctl").arg("-D").arg(self.dir.join("data")).args(["-m", mode, "stop"]).output();
+    }
+
+    /// Start the server again on the same data directory and socket; `true` when it accepts
+    /// connections (`pg_ctl -w`).
+    pub fn start_again(&self) -> bool {
+        let opts = format!("-k {} -c listen_addresses='' -c fsync=off -c full_page_writes=off", self.dir.display());
+        self.command("pg_ctl")
+            .arg("-D")
+            .arg(self.dir.join("data"))
+            .args(["-w", "-o", &opts, "-l"])
+            .arg(self.dir.join("log"))
+            .arg("start")
+            .output()
+            .ok()
+            .is_some_and(|o| o.status.success())
+    }
 }
 
 fn server_major(bin: &Path) -> Result<u32, String> {
@@ -169,6 +190,12 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_app_cache') THEN
     CREATE ROLE cfa4_app_cache NOLOGIN;
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_owner_mi') THEN
+    CREATE ROLE cfa4_owner_mi NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_app_mi') THEN
+    CREATE ROLE cfa4_app_mi NOLOGIN;
+  END IF;
 END $$;
 GRANT cfa4_owner_tasks TO cfa4_login;
 GRANT cfa4_app_tasks TO cfa4_login;
@@ -182,6 +209,9 @@ GRANT CREATE ON DATABASE postgres TO cfa4_owner_ai;
 GRANT cfa4_owner_cache TO cfa4_login;
 GRANT cfa4_app_cache TO cfa4_login;
 GRANT CREATE ON DATABASE postgres TO cfa4_owner_cache;
+GRANT cfa4_owner_mi TO cfa4_login;
+GRANT cfa4_app_mi TO cfa4_login;
+GRANT CREATE ON DATABASE postgres TO cfa4_owner_mi;
 ";
 
 pub(crate) fn skip_or_fail(reason: impl std::fmt::Display) -> Option<(TestDb, Store)> {

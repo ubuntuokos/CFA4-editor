@@ -5,9 +5,10 @@
 //! - `wasm`: `cargo check --target wasm32-unknown-unknown` for every crate in L0–L4 and the egui
 //!   UI.
 //! - `assets`: every asset file (image, icon, font, LUT, audio, video…) has a complete
-//!   `<file>.attribution` sidecar and an entry in `ATTRIBUTION.md` (AGENTS.md §1).
+//!   `<file>.attribution` sidecar and an entry in `ATTRIBUTION.md` (docs/rules/assets.md §1).
 //! - `fixtures [crate…]`: pre-generate the ffmpeg fixture matrix of the oracle tests (runs each
-//!   crate's ignored `generate_fixtures` test, i.e. the same generators the tests use) and print
+//!   crate's ignored `generate_fixtures` test, i.e. the same generators the tests use; the `qc`
+//!   patterns need no ffmpeg) and print
 //!   what was made, reused or skipped.
 //! - `parity [--area menus|commands|panels|effects|transitions|menus-egui|all] [--reference FILE|--committed] [--out FILE] [--min PERCENT] [--min-exact COUNT]`:
 //!   measured parity of the Qt 6 GUI menu bar or panels (the frozen egui menu bar as
@@ -81,6 +82,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("mace", 0),
     ("truespeech", 0),
     ("ilbc", 0),
+    ("qcelp", 0),
     ("tta", 0),
     ("twinvq", 0),
     ("yamaha-oki", 0),
@@ -89,6 +91,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("nstream", 0),
     ("shorten", 0),
     ("adx", 0),
+    ("cfx", 0),
     ("hca", 0),
     ("tak", 0),
     ("smacker", 0),
@@ -140,11 +143,14 @@ const LAYERS: &[(&str, u8)] = &[
     ("surface-catalog", 1),
     ("tcsync-io", 5),
     ("surface", 5),
+    ("surface-adapters", 5),
     ("metrics", 1),
     ("cinema-pkg", 1),
     ("live", 1),
     ("sandbox", 1),
+    ("expr", 1),
     ("vdb", 1),
+    ("usd-probe", 1),
     ("tasks", 2),
     ("store", 5),
     ("edit", 2),
@@ -160,6 +166,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("tts", 2),
     ("tts-text", 2),
     ("interchange", 2),
+    ("rawadapter", 2),
     ("render", 3),
     ("render-contracts", 3),
     ("gpu", 3),
@@ -196,6 +203,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("hrtf", "audio-dsp"),
     ("dcp-inspect", "dcp-validate"),
     ("vdb", "sandbox"),
+    ("usd-probe", "sandbox"),
     ("media", "frame"),
     ("io-core", "frame"),
     ("project", "media"),
@@ -286,7 +294,7 @@ fn layers() -> Result<(), String> {
     }
 }
 
-/// File extensions that count as assets (AGENTS.md §1).
+/// File extensions that count as assets (docs/rules/assets.md §1).
 const ASSET_EXT: &[&str] = &[
     "png", "jpg", "jpeg", "gif", "webp", "svg", "ico", "icns", "bmp", "tif", "tiff", "heic", "avif", "exr", "ttf", "otf", "ttc", "woff", "woff2", "cube",
     "3dl", "lut", "look", "wav", "mp3", "aac", "flac", "ogg", "opus", "m4a", "aif", "aiff", "mp4", "mov", "m4v", "mkv", "webm", "avi", "mxf", "psd", "ai",
@@ -317,7 +325,7 @@ fn assets() -> Result<(), String> {
         n += 1;
         let lower = f.to_ascii_lowercase();
         if lower.contains("adobe") || lower.contains("premiere") {
-            errors.push(format!("{f}: asset paths must not reference Adobe/Premiere (AGENTS.md §1)"));
+            errors.push(format!("{f}: asset paths must not reference Adobe/Premiere (docs/rules/assets.md §1)"));
         }
         let side = format!("{f}.attribution");
         match std::fs::read_to_string(&side) {
@@ -405,7 +413,11 @@ const FIXTURE_GENERATORS: &[(&str, &str)] = &[
     ("mpa", "oracle"),
     ("codecs", "ogg_oracle"),
     ("codecs", "dv_oracle"),
+    ("qc", "patterns"),
 ];
+
+/// Generators that need no ffmpeg (the patterns are written by CFA4 code).
+const NO_FFMPEG: &[&str] = &["qc"];
 
 fn fixtures(only: &[String]) -> Result<(), String> {
     let unknown: Vec<&String> = only.iter().filter(|o| !FIXTURE_GENERATORS.iter().any(|(c, _)| *c == short(o))).collect();
@@ -413,10 +425,13 @@ fn fixtures(only: &[String]) -> Result<(), String> {
         let known: Vec<&str> = FIXTURE_GENERATORS.iter().map(|(c, _)| *c).collect();
         return Err(format!("no fixture generator for {unknown:?} (known: {})", known.join(", ")));
     }
-    let Some(ff) = cfa4_testkit::ffmpeg() else {
-        return Err("ffmpeg not found: set CFA4_FFMPEG=/path/to/ffmpeg or put ffmpeg on PATH".into());
-    };
-    println!("ffmpeg:   {}", ff.display());
+    let selected = |c: &str| only.is_empty() || only.iter().any(|o| short(o) == c);
+    if FIXTURE_GENERATORS.iter().any(|(c, _)| selected(c) && !NO_FFMPEG.contains(c)) {
+        let Some(ff) = cfa4_testkit::ffmpeg() else {
+            return Err("ffmpeg not found: set CFA4_FFMPEG=/path/to/ffmpeg or put ffmpeg on PATH".into());
+        };
+        println!("ffmpeg:   {}", ff.display());
+    }
     println!("fixtures: {}", cfa4_testkit::fixtures::fixtures_root().display());
     let (mut made, mut cached, mut skipped) = (0, 0, 0);
     let mut failed = Vec::new();

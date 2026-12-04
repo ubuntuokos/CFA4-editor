@@ -64,6 +64,7 @@ from .panels.info import InfoPanel, MarkersPanel, MetadataPanel, NotesPanel
 from .panels.dcp_validation import DcpValidationDialog
 from .panels.kdm_dialog import KdmDialog
 from .panels.live import LiveDialog
+from .panels.live_studio_workspace import StudioWorkspace
 from .panels.lumetri import LumetriColorPanel
 from .panels.media_browser import MediaBrowserPanel
 from .panels.media_dialogs import (
@@ -88,6 +89,7 @@ from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
 from .panels.remix import RemixPropertiesDialog
 from .panels.scopes import ScopesPanel
+from .panels.sequence_profiles import SequenceProfiles
 from .panels.sequence_settings import Draft as SeqDraft
 from .panels.sequence_settings import SequenceSettingsDialog, count_sequences
 from .panels.sequence_settings import draft_from as seq_draft_from
@@ -304,6 +306,7 @@ class MainWindow(QMainWindow):
         self.mode = "Edit"
         self.credits_dialog: CreditsDialog | None = None
         self.live_dialog: LiveDialog | None = None
+        self.live_studio: StudioWorkspace | None = None
         self.credits_refresh: CreditsRefreshDialog | None = None
         self.credits_fit: CreditsFitDialog | None = None
         # the monitor that keyboard commands with a `target` act on (the focused panel, as egui)
@@ -990,6 +993,7 @@ class MainWindow(QMainWindow):
             ("view.dynamicAudioWaveforms", N_("Dynamic Audio Waveforms"), ["View"], ""),
             ("help.revealLogFiles", N_("Reveal Log Files…"), ["Help"], ""),
             ("help.systemCompatibilityReport", N_("System Compatibility Report…"), ["Help"], ""),
+            ("sequence.profilesDialog", N_("Sequence Profiles…"), ["Sequence"], ""),
             *((cid, dock_commands.LABELS[cid], [], "") for cid in dock_commands.COMMANDS),
             *((cid, label, ["View"], "") for cid, label in GUIDE_COMMANDS.items()),
             ("view.compare.setReference", N_("Set Comparison Reference"), [], ""),
@@ -1689,7 +1693,7 @@ class MainWindow(QMainWindow):
 
             self.engine.execute(cid, params, on_reply=lambda _r, _b: (self.schedule_refresh(), then(True)), on_error=failed)
 
-        def show(general: Any) -> None:
+        def show(general: Any, profiles: Any = None) -> None:
             samples = not (isinstance(general, dict) and general.get("audioDisplay") == "Milliseconds")
             if new:
                 n = count_sequences((self.project or {}).get("root")) + 1
@@ -1699,12 +1703,30 @@ class MainWindow(QMainWindow):
                 seq = self.sequence or {}
                 cur_name = str(seq.get("name") or "")
                 draft = seq_draft_from(seq.get("settings"), cur_name)
-            dialog = SequenceSettingsDialog(self, draft, run, cur_name, samples)
+            dialog = SequenceSettingsDialog(self, draft, run, cur_name, samples, profiles)
             dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
             self.last_dialog = dialog
             dialog.open()
 
-        self.engine.execute("file.projectSettings.general", {}, on_reply=lambda r, _b: show(r), on_error=lambda _m: show(None))
+        def with_profiles(general: Any) -> None:
+            if not new:
+                show(general)
+                return
+            listed = lambda r, _b: show(general, r.get("profiles") if isinstance(r, dict) else None)  # noqa: E731
+            self.engine.execute("sequenceProfiles.list", {}, on_reply=listed, on_error=lambda _m: show(general))
+
+        self.engine.execute(
+            "file.projectSettings.general", {}, on_reply=lambda r, _b: with_profiles(r), on_error=lambda _m: with_profiles(None)
+        )
+
+    def open_sequence_profiles(self) -> None:
+        """Sequence ▸ Sequence Profiles… (``panels/sequence_profiles.py``)."""
+        dialog = SequenceProfiles(
+            self, self.engine, lambda text: self.statusBar().showMessage(text, 6000), self.schedule_refresh, self.sequence is not None
+        )
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
 
     def open_remix_properties(self) -> None:
         """Remix Properties… of the selected remixed clip (egui's: the menu entry opens the
@@ -2174,6 +2196,10 @@ class MainWindow(QMainWindow):
             # Graphics and Titles ▸ Live Graphics…: the Live window
             self.open_live()
             return True
+        if cid == "live.studio.window" and not params:
+            # Graphics and Titles ▸ Live Studio…: the Live Studio workspace (scenes, sources, program)
+            self.open_live_studio()
+            return True
         if cid == "graphics.credits.import" and not params:
             # from the menu or a key, the Credits window; an agent's parameters import directly
             self.open_credits()
@@ -2255,6 +2281,8 @@ class MainWindow(QMainWindow):
             self.dynamic_waveforms_action.setChecked(on if isinstance(on, bool) else not self.dynamic_waveforms_action.isChecked())
         elif cid == "help.systemCompatibilityReport":
             self.open_system_report()
+        elif cid == "sequence.profilesDialog":
+            self.open_sequence_profiles()
         elif cid == "help.revealLogFiles":
             self.reveal_log_files()
         elif cid in ("edit.editOriginal", "file.reveal"):
@@ -3239,6 +3267,17 @@ class MainWindow(QMainWindow):
         if self.live_dialog is None:
             self.live_dialog = LiveDialog(self.engine, self, selected_clips=lambda: [c for c in (self.sequence or {}).get("selection") or [] if isinstance(c, int)])
         self.live_dialog.open_window()
+
+    def open_live_studio(self) -> None:
+        """Graphics and Titles ▸ Live Studio…: scenes, sources and the program picture of the live
+        studio (CFA4-LIVE-STUDIO-001 S1c), in a window of its own."""
+        if self.live_studio is None:
+            self.live_studio = StudioWorkspace(self.engine, self)
+            self.live_studio.setWindowFlag(Qt.WindowType.Window, True)
+            self.live_studio.resize(1100, 720)
+        self.live_studio.show()
+        self.live_studio.raise_()
+        self.live_studio.activateWindow()
 
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
