@@ -349,5 +349,7 @@ fn version_from(row: &Row) -> Result<VersionRow, StoreError> {
     })
 }
 
+// not `plan/tests.rs`: the repository's `.gitignore` ignores every directory named `plan`
 #[cfg(test)]
+#[path = "plan_tests.rs"]
 mod tests;
