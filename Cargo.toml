@@ -19,7 +19,7 @@ version = "0.10.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 rust-version = "1.97"
-repository = "https://github.com/ubuntuokos/CinemaFundArchitecture4"
+repository = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4"
 
 [workspace.dependencies]
 # internal
@@ -47,6 +47,7 @@ cfa4-dts = { path = "crates/dts" }
 cfa4-auro = { path = "crates/auro" }
 cfa4-truehd = { path = "crates/truehd" }
 cfa4-tcsync = { path = "crates/tcsync" }
+cfa4-surface-adapters = { path = "crates/surface-adapters" }
 cfa4-surface-catalog = { path = "crates/surface-catalog" }
 cfa4-tcsync-io = { path = "crates/tcsync-io" }
 cfa4-surface-model = { path = "crates/surface-model" }
@@ -94,12 +95,14 @@ cfa4-dcp = { path = "crates/dcp" }
 cfa4-dcp-validate = { path = "crates/dcp-validate" }
 cfa4-dcp-inspect = { path = "crates/dcp-inspect" }
 cfa4-dcpomatic = { path = "crates/dcpomatic" }
+cfa4-rawadapter = { path = "crates/rawadapter" }
 cfa4-apv = { path = "crates/apv" }
 cfa4-dng = { path = "crates/dng" }
 cfa4-g729 = { path = "crates/g729" }
 cfa4-mace = { path = "crates/mace" }
 cfa4-truespeech = { path = "crates/truespeech" }
 cfa4-ilbc = { path = "crates/ilbc" }
+cfa4-qcelp = { path = "crates/qcelp" }
 cfa4-thp = { path = "crates/thp" }
 cfa4-mobiclip = { path = "crates/mobiclip" }
 cfa4-tta = { path = "crates/tta" }
@@ -166,6 +169,7 @@ rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
 cfa4-vdb = { path = "crates/vdb" }
+cfa4-usd-probe = { path = "crates/usd-probe" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 
 # foundation
@@ -233,6 +237,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-mobiclip]
+opt-level = 3
+
+[profile.dev.package.cfa4-qcelp]
 opt-level = 3
 
 [profile.dev.package.cfa4-tta]

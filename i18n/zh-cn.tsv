@@ -3016,6 +3016,8 @@
 	CBR	CBR
 	Cancel Dynamic Trim	取消动态修剪
 	Cancel Queued Export	取消排队的导出
+	Pause Queued Export	暂停排队的导出
+	Resume Queued Export	继续排队的导出
 	Center Left	中心左侧
 	Center Right	中心右侧
 	Center align text	居中对齐文本
@@ -4140,6 +4142,32 @@
 	None (RFC 5646 tag, e.g. en-US)	无（RFC 5646 标签，例如 zh-CN）
 	ISDCF name	ISDCF 名称
 	Name the DCP folder by the Digital Cinema Naming Convention	按 Digital Cinema Naming Convention 命名 DCP 文件夹
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	360° 球面视频
+	A profile is already called “{name}”.	已有名为“{name}”的配置文件。
+	Applied sequence profile “{name}”	已应用序列配置文件“{name}”
+	Apply to Sequence	应用到序列
+	Built-in profiles are kept: this is saved as a new profile.	内置配置文件保持不变：将另存为新的配置文件。
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4 序列为逐行扫描：应用配置文件时保留其尺寸和帧速率
+	Deleted sequence profile “{name}”	已删除序列配置文件“{name}”
+	Display Aspect Ratio:	显示宽高比：
+	Edit Sequence Profile	编辑序列配置文件
+	Enter a description.	请输入描述。
+	Interlaced	隔行扫描
+	New Sequence Profile	新建序列配置文件
+	New…	新建…
+	Saved sequence profile “{name}”	已保存序列配置文件“{name}”
+	Sequence Profiles	序列配置文件
+	Sequence Profiles…	序列配置文件…
+	The description must be at most {n} characters.	描述最多 {n} 个字符。
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	显示宽高比与帧尺寸和像素宽高比不匹配。
+	The frame is too large.	帧太大。
+	The frame rate must be at most 1000 fps.	帧速率最高为 1000 fps。
+	The pixel aspect ratio must be at most 8:1 either way.	像素宽高比在任一方向上都不能超过 8:1。
+	not supported by CFA4 sequences yet: {what}	CFA4 序列尚不支持：{what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}，显示 {dn}:{dd}，像素 {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	视频工具
 	Audio Tools	音频工具
@@ -4597,6 +4625,12 @@
 	software backend: {reason}	软件后端：{reason}
 	Start studio	启动演播室
 	Stop studio	停止演播室
+	Live Studio	直播工作室
+	Live Studio…	直播工作室…
+	Scenes	场景
+	Sources	来源
+	Visible	可见
+	Add a scene, then a source to it.	先添加场景，再向其中添加来源。
 	Add Studio Scene	添加演播室场景
 	Live	直播
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5001,3 +5035,131 @@
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC 输出到 CUDA 数组：NVIDIA 解码器将每幅图像直接写入 CUDA 数组。仅在驱动（610 或更新版本）和码流允许时使用；否则，或在设置失败时，NVDEC 按原方式工作。
 	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	将解码后的画面保留在 GPU 上（NVIDIA，GPU 渲染）
 	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	将解码后的画面保留在 GPU 上：当 GPU 渲染运行在负责解码的同一块 NVIDIA 显卡上时，每个硬件解码的画面都在 GPU 显存中交给渲染器，而不经过系统内存。无法做到时（其他 GPU、没有空闲显存、出错），解码照常进行。
+	Average	平均
+	Preserve Luminance	保留亮度
+	Spill Suppress	溢色抑制
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	按任务加速
+	Accelerators (GPU / NPU)	加速器 (GPU / NPU)
+	Accelerators (GPU / NPU)…	加速器 (GPU / NPU)…
+	Codec	编解码器
+	Decode	解码
+	Decoding & Encoding	解码与编码
+	Decoding & Encoding…	解码与编码…
+	Detect Again	重新检测
+	Detecting…	正在检测…
+	Detection failed: {error}	检测失败：{error}
+	Driver	驱动程序
+	Encode	编码
+	Export ▸ {format}	导出 ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer 后端：不可用（{reason}）
+	GStreamer backend: not part of this build	GStreamer 后端：本版本未包含
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer 后端：{version}（用于 CFA4 自身无法打开的文件的后备方案）
+	General compute	通用计算
+	Hardware & Devices	硬件与设备
+	Hardware decode	硬件解码
+	Hardware decoder: {name}	硬件解码器：{name}
+	Hardware only	仅硬件
+	Local AI	本地 AI
+	Local AI (speech, voices)	本地 AI（语音识别、语音合成）
+	Media & Playback	媒体与播放
+	No GPU or NPU found: everything runs on the CPU.	未找到 GPU 或 NPU：全部在 CPU 上运行。
+	Node	节点
+	Not used	未使用
+	Notes	备注
+	On this machine	本机
+	PCI ID	PCI ID
+	Preview, compositing and effects	预览、合成与效果
+	Software	软件
+	Tried in this order	尝试顺序
+	Unknown device	未知设备
+	Vendor	厂商
+	Video decoding	视频解码
+	Video encoding	视频编码
+	failed while running	运行时失败
+	left out by the preference	已按偏好排除
+	no answer	无响应
+	no suitable device	没有合适的设备
+	not found	未找到
+	not implemented yet	尚未实现
+	not in this build	本版本未包含
+	switched off in the settings	已在设置中关闭
+	vendor-locked backends are switched off	绑定厂商的后端已关闭
+	Bi Linear X	双线性 X
+	Bi Linear Y	双线性 Y
+	Burst	迸发
+	Checkerboard Small	小棋盘
+	Clock	时钟
+	Cloud	云
+	Curtain	幕布
+	Diagonal (built in)	对角线（内置）
+	Horizontal Blinds	水平百叶窗
+	Linear X	线性 X
+	Linear Y	线性 Y
+	Luma Mask	亮度蒙版
+	Radial Bars	径向条
+	Spiral	螺旋
+	Spiral2	螺旋 2
+	Square2	方形 2
+	Square2 Bars	方形 2 条
+	Symmetric Clock	对称时钟
+	Check Project…	检查项目…
+	Repair…	修复…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	首先会把此软件包的精确副本连同哈希清单和修复日志保存到 {snapshot}。然后当前项目将重新导出为 {package}。软件包及其报告不会被更改。继续吗?
+	Repair started: {package} (exact copy: {snapshot})	修复已开始:{package}(精确副本:{snapshot})
+	Repair failed: {error}	修复失败:{error}
+	the engine sent no plan	引擎没有发送计划
+	Accept the licence first.	请先接受许可协议。
+	Analysis cancelled.	分析已取消。
+	Analysis failed.	分析失败。
+	Analyzing…	正在分析…
+	Automatic threshold	自动阈值
+	Clear silence markers	清除静音标记
+	DVD-Video folder	DVD-Video 文件夹
+	Detector:	检测器:
+	Download the speech model	下载语音模型
+	Downloading the speech model…	正在下载语音模型…
+	Energy (level)	能量(电平)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	硬件解码器:无({reason})。请安装 GPU 厂商的驱动程序(NVIDIA:专有驱动;AMD / Intel:VA-API 驱动),以硬件解码 H.264 和 HEVC。
+	I have read the model's licence and accept it	我已阅读模型的许可协议并接受
+	Mark only	仅标记
+	Marked only: nothing was deleted.	仅标记:未删除任何内容。
+	Minimum silence:	最短静音:
+	Mode:	模式:
+	No region is checked.	未勾选任何区域。
+	No silence found with these settings.	按这些设置未找到静音。
+	Padding:	余量:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	只读:CFA4 列出系统报告的 GPU 和 NPU,此处不做任何更改。当没有加速器能接手时,每个任务也会在 CPU 上运行。
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	只读:CFA4 在此解码和编码的内容。其自带的软件编解码器始终可用;开启硬件解码时,硬件解码器接管其支持的流,出错时交还给软件。
+	Remove Silence…	移除静音…
+	Remove selected	移除所选
+	Ripple (close the gaps)	波纹(闭合空隙)
+	Scope:	范围:
+	Select a finding first.	请先选择一个结果。
+	Select all	全选
+	Select an event first.	请先选择一个事件。
+	Select an event or a finding and press Show Frame.	选择一个事件或结果,然后按“显示帧”。
+	Select none	全不选
+	Selected clips	所选剪辑
+	Sequence Profile	序列配置文件
+	Sequence Profile:	序列配置文件:
+	Show Frame	显示帧
+	Silence markers cleared.	静音标记已清除。
+	Silent regions (checked ones are removed):	静音区域(勾选的将被移除):
+	Speech model (Silero VAD)	语音模型(Silero VAD)
+	The file's length is unknown.	文件长度未知。
+	The picture is unavailable.	图像不可用。
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	语音模型({mb} MB,{licence})尚未下载:请阅读许可协议,接受后下载。
+	The speech model is installed.	语音模型已安装。
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	语音模型尚未下载:请接受其许可协议后下载,或使用能量检测器。
+	The speech model was downloaded.	语音模型已下载。
+	The time code is not a time in this file (HH:MM:SS:FF).	该时间码不是此文件中的时间(HH:MM:SS:FF)。
+	This build has no speech-model detector.	此版本没有语音模型检测器。
+	This entry has no time code to show.	此条目没有可显示的时间码。
+	Threshold:	阈值:
+	Time code {tc}	时间码 {tc}
+	Track of the selected clips	所选剪辑的轨道
+	Whole sequence	整个序列
+	{n} regions removed	已移除 {n} 个区域
+	{n} silent regions, {s} s in all	{n} 个静音区域,共 {s} 秒
+	{n}: {start} s, {dur} s long	{n}:{start} 秒,时长 {dur} 秒

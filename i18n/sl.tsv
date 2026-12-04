@@ -3534,6 +3534,8 @@
 	Broadcast	Oddajanje
 	Cancel Dynamic Trim	Prekliči dinamično obrezovanje
 	Cancel Queued Export	Prekliči izvoz v čakalni vrsti
+	Pause Queued Export	Začasno ustavi izvoz v čakalni vrsti
+	Resume Queued Export	Nadaljuj izvoz v čakalni vrsti
 	Center align text	Poravnaj besedilo na sredino
 	Change Mask	Spremeni masko
 	Clear All Events	Počisti vse dogodke
@@ -4145,6 +4147,32 @@ export.summary	Low	nizka
 	Star	Zvezda
 	Width	Širina
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	Sferični video 360°
+	A profile is already called “{name}”.	Profil z imenom »{name}« že obstaja.
+	Applied sequence profile “{name}”	Uporabljen profil sekvence »{name}«
+	Apply to Sequence	Uporabi za sekvenco
+	Built-in profiles are kept: this is saved as a new profile.	Vgrajeni profili ostanejo nespremenjeni: to se shrani kot nov profil.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	Sekvence CFA4 so progresivne: z uporabo profila se ohranita velikost in hitrost
+	Deleted sequence profile “{name}”	Izbrisan profil sekvence »{name}«
+	Display Aspect Ratio:	Razmerje stranic prikaza:
+	Edit Sequence Profile	Uredi profil sekvence
+	Enter a description.	Vnesite opis.
+	Interlaced	Prepleteno
+	New Sequence Profile	Nov profil sekvence
+	New…	Novo…
+	Saved sequence profile “{name}”	Shranjen profil sekvence »{name}«
+	Sequence Profiles	Profili sekvenc
+	Sequence Profiles…	Profili sekvenc…
+	The description must be at most {n} characters.	Opis je lahko dolg največ {n} znakov.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Razmerje stranic prikaza se ne ujema z velikostjo sličice in razmerjem stranic slikovne pike.
+	The frame is too large.	Sličica je prevelika.
+	The frame rate must be at most 1000 fps.	Hitrost sličic je lahko največ 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Razmerje stranic slikovne pike v nobeni smeri ne sme preseči 8:1.
+	not supported by CFA4 sequences yet: {what}	sekvence CFA4 še ne podpirajo: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, prikaz {dn}:{dd}, slikovne pike {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Video orodja
 	Audio Tools	Zvočna orodja
@@ -4602,6 +4630,12 @@ export.summary	Low	nizka
 	software backend: {reason}	programsko zaledje: {reason}
 	Start studio	Zaženi studio
 	Stop studio	Ustavi studio
+	Live Studio	Studio v živo
+	Live Studio…	Studio v živo…
+	Scenes	Prizori
+	Sources	Viri
+	Visible	Vidno
+	Add a scene, then a source to it.	Dodajte prizor in nato vir.
 	Add Studio Scene	Dodaj studijsko sceno
 	Live	V živo
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5006,3 +5040,131 @@ export.summary	Low	nizka
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Izhod NVDEC v polja CUDA: dekodirnik NVIDIA vsako sliko zapiše neposredno v polje CUDA. Uporablja se le, kjer to dopuščata gonilnik (610 ali novejši) in tok; sicer, in če nastavitev ne uspe, NVDEC deluje kot prej.
 	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Ohrani dekodirane slike na GPE (NVIDIA, upodabljanje z GPE)
 	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Ohrani dekodirane slike na GPE: ko upodabljanje z GPE teče na kartici NVIDIA, ki dekodira, vsaka strojno dekodirana slika pride do upodabljalnika v pomnilniku GPE namesto prek sistemskega pomnilnika. Kjer to ni mogoče (druga GPE, ni prostega pomnilnika GPE, napaka), dekodiranje deluje kot prej.
+	Average	Povprečje
+	Preserve Luminance	Ohrani svetlost
+	Spill Suppress	Zatiranje prelivanja
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Pospeševanje po opravilih
+	Accelerators (GPU / NPU)	Pospeševalniki (GPU / NPU)
+	Accelerators (GPU / NPU)…	Pospeševalniki (GPU / NPU)…
+	Codec	Kodek
+	Decode	Dekodiranje
+	Decoding & Encoding	Dekodiranje in kodiranje
+	Decoding & Encoding…	Dekodiranje in kodiranje…
+	Detect Again	Ponovno zaznaj
+	Detecting…	Zaznavanje…
+	Detection failed: {error}	Zaznavanje ni uspelo: {error}
+	Driver	Gonilnik
+	Encode	Kodiranje
+	Export ▸ {format}	Izvoz ▸ {format}
+	GStreamer backend: not available ({reason})	Zaledje GStreamer: ni na voljo ({reason})
+	GStreamer backend: not part of this build	Zaledje GStreamer: ni del te izgradnje
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	Zaledje GStreamer: {version} (nadomestek za datoteke, ki jih CFA4 ne odpre sam)
+	General compute	Splošno računanje
+	Hardware & Devices	Strojna oprema in naprave
+	Hardware decode	Strojno dekodiranje
+	Hardware decoder: {name}	Strojni dekodirnik: {name}
+	Hardware only	Samo strojno
+	Local AI	Lokalna UI
+	Local AI (speech, voices)	Lokalna UI (govor, glasovi)
+	Media & Playback	Mediji in predvajanje
+	No GPU or NPU found: everything runs on the CPU.	Ni najdenega GPU-ja ali NPU-ja: vse teče na procesorju.
+	Node	Vozlišče
+	Not used	Ni uporabljeno
+	Notes	Opombe
+	On this machine	Na tem računalniku
+	PCI ID	PCI ID
+	Preview, compositing and effects	Predogled, sestavljanje in učinki
+	Software	Programska oprema
+	Tried in this order	Preizkušeno v tem vrstnem redu
+	Unknown device	Neznana naprava
+	Vendor	Proizvajalec
+	Video decoding	Dekodiranje videa
+	Video encoding	Kodiranje videa
+	failed while running	spodletelo med izvajanjem
+	left out by the preference	izpuščeno zaradi nastavitve
+	no answer	ni odgovora
+	no suitable device	ni ustrezne naprave
+	not found	ni najdeno
+	not implemented yet	še ni izvedeno
+	not in this build	ni del te izgradnje
+	switched off in the settings	izklopljeno v nastavitvah
+	vendor-locked backends are switched off	na proizvajalca vezana zaledja so izklopljena
+	Bi Linear X	Bilinearno X
+	Bi Linear Y	Bilinearno Y
+	Burst	Izbruh
+	Checkerboard Small	Majhna šahovnica
+	Clock	Ura
+	Cloud	Oblak
+	Curtain	Zavesa
+	Diagonal (built in)	Diagonala (vgrajena)
+	Horizontal Blinds	Vodoravne žaluzije
+	Linear X	Linearno X
+	Linear Y	Linearno Y
+	Luma Mask	Maska svetlosti
+	Radial Bars	Radialni trakovi
+	Spiral	Spirala
+	Spiral2	Spirala 2
+	Square2	Kvadrat 2
+	Square2 Bars	Kvadrat 2 trakovi
+	Symmetric Clock	Simetrična ura
+	Check Project…	Preveri projekt…
+	Repair…	Popravi…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Najprej se natančna kopija tega paketa shrani v {snapshot} z manifestom zgoščenk in dnevnikom popravkov. Nato se trenutni projekt znova izvozi kot {package}. Paket in njegovo poročilo se ne spremenita. Nadaljujem?
+	Repair started: {package} (exact copy: {snapshot})	Popravilo se je začelo: {package} (natančna kopija: {snapshot})
+	Repair failed: {error}	Popravilo ni uspelo: {error}
+	the engine sent no plan	pogon ni poslal načrta
+	Accept the licence first.	Najprej sprejmite licenco.
+	Analysis cancelled.	Analiza je bila preklicana.
+	Analysis failed.	Analiza ni uspela.
+	Analyzing…	Analiziranje …
+	Automatic threshold	Samodejni prag
+	Clear silence markers	Počisti oznake tišine
+	DVD-Video folder	Mapa DVD-Video
+	Detector:	Detektor:
+	Download the speech model	Prenesi govorni model
+	Downloading the speech model…	Prenašanje govornega modela …
+	Energy (level)	Energija (raven)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Strojni dekodirnik: ni ({reason}). Namestite gonilnik proizvajalca svoje grafične kartice (NVIDIA: lastniški gonilnik; AMD / Intel: gonilnik VA-API), da boste H.264 in HEVC dekodirali strojno.
+	I have read the model's licence and accept it	Prebral sem licenco modela in jo sprejemam
+	Mark only	Samo označi
+	Marked only: nothing was deleted.	Samo označeno: nič ni bilo izbrisano.
+	Minimum silence:	Najkrajša tišina:
+	Mode:	Način:
+	No region is checked.	Nobeno območje ni obkljukano.
+	No silence found with these settings.	S temi nastavitvami ni bilo najdene tišine.
+	Padding:	Rob:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Samo za branje: CFA4 našteje grafične in nevronske procesorje, ki jih sporoča sistem, in tu nič ne spreminja. Vsako opravilo teče tudi na procesorju, če ga noben pospeševalnik ne more prevzeti.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Samo za branje: kaj CFA4 tu dekodira in kodira. Njegovi lastni programski kodeki vedno delujejo; strojni dekodirnik prevzame tokove, ki jih podpira, dokler je strojno dekodiranje vklopljeno, in ob vsaki napaki vrne delo programski opremi.
+	Remove Silence…	Odstrani tišino …
+	Remove selected	Odstrani izbrano
+	Ripple (close the gaps)	Ripple (zapri vrzeli)
+	Scope:	Obseg:
+	Select a finding first.	Najprej izberite najdbo.
+	Select all	Izberi vse
+	Select an event first.	Najprej izberite dogodek.
+	Select an event or a finding and press Show Frame.	Izberite dogodek ali najdbo in pritisnite Prikaži sličico.
+	Select none	Prekliči izbiro
+	Selected clips	Izbrani posnetki
+	Sequence Profile	Profil zaporedja
+	Sequence Profile:	Profil zaporedja:
+	Show Frame	Prikaži sličico
+	Silence markers cleared.	Oznake tišine so počiščene.
+	Silent regions (checked ones are removed):	Tiha območja (obkljukana bodo odstranjena):
+	Speech model (Silero VAD)	Govorni model (Silero VAD)
+	The file's length is unknown.	Dolžina datoteke ni znana.
+	The picture is unavailable.	Slika ni na voljo.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Govorni model ({mb} MB, {licence}) ni prenesen: preberite licenco, jo sprejmite in prenesite.
+	The speech model is installed.	Govorni model je nameščen.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Govorni model ni prenesen: sprejmite njegovo licenco in ga prenesite ali uporabite detektor energije.
+	The speech model was downloaded.	Govorni model je bil prenesen.
+	The time code is not a time in this file (HH:MM:SS:FF).	Časovna koda ni čas v tej datoteki (HH:MM:SS:FF).
+	This build has no speech-model detector.	Ta različica nima detektorja z govornim modelom.
+	This entry has no time code to show.	Ta vnos nima časovne kode za prikaz.
+	Threshold:	Prag:
+	Time code {tc}	Časovna koda {tc}
+	Track of the selected clips	Sled izbranih posnetkov
+	Whole sequence	Celotno zaporedje
+	{n} regions removed	Odstranjenih območij: {n}
+	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
+	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s

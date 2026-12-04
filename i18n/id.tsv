@@ -3033,6 +3033,8 @@
 	CBR	CBR
 	Cancel Dynamic Trim	Batalkan Pangkas Dinamis
 	Cancel Queued Export	Batalkan Ekspor dalam Antrean
+	Pause Queued Export	Jeda Ekspor dalam Antrean
+	Resume Queued Export	Lanjutkan Ekspor dalam Antrean
 	Center Left	Kiri Tengah
 	Center Right	Kanan Tengah
 	Center align text	Rata tengah teks
@@ -4150,6 +4152,32 @@
 	None (RFC 5646 tag, e.g. en-US)	Tidak ada (tag RFC 5646, mis. id-ID)
 	ISDCF name	Nama ISDCF
 	Name the DCP folder by the Digital Cinema Naming Convention	Namai folder DCP menurut Digital Cinema Naming Convention
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	Video sferis 360°
+	A profile is already called “{name}”.	Sudah ada profil bernama “{name}”.
+	Applied sequence profile “{name}”	Profil sekuens “{name}” diterapkan
+	Apply to Sequence	Terapkan ke Sekuens
+	Built-in profiles are kept: this is saved as a new profile.	Profil bawaan tetap dipertahankan: ini disimpan sebagai profil baru.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	Sekuens CFA4 bersifat progresif: menerapkan profil mempertahankan ukuran dan lajunya
+	Deleted sequence profile “{name}”	Profil sekuens “{name}” dihapus
+	Display Aspect Ratio:	Rasio Aspek Tampilan:
+	Edit Sequence Profile	Edit Profil Sekuens
+	Enter a description.	Masukkan deskripsi.
+	Interlaced	Interlaced
+	New Sequence Profile	Profil Sekuens Baru
+	New…	Baru…
+	Saved sequence profile “{name}”	Profil sekuens “{name}” disimpan
+	Sequence Profiles	Profil Sekuens
+	Sequence Profiles…	Profil Sekuens…
+	The description must be at most {n} characters.	Deskripsi paling banyak {n} karakter.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Rasio aspek tampilan tidak cocok dengan ukuran frame dan rasio aspek piksel.
+	The frame is too large.	Frame terlalu besar.
+	The frame rate must be at most 1000 fps.	Laju frame paling tinggi 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Rasio aspek piksel paling tinggi 8:1 ke arah mana pun.
+	not supported by CFA4 sequences yet: {what}	belum didukung oleh sekuens CFA4: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, tampilan {dn}:{dd}, piksel {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Alat video
 	Audio Tools	Alat audio
@@ -4607,6 +4635,12 @@
 	software backend: {reason}	backend perangkat lunak: {reason}
 	Start studio	Mulai studio
 	Stop studio	Hentikan studio
+	Live Studio	Studio Langsung
+	Live Studio…	Studio Langsung…
+	Scenes	Adegan
+	Sources	Sumber
+	Visible	Terlihat
+	Add a scene, then a source to it.	Tambahkan adegan, lalu sumber ke dalamnya.
 	Add Studio Scene	Tambah Adegan Studio
 	Live	Langsung
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5011,3 +5045,131 @@
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Keluaran NVDEC ke larik CUDA: dekoder NVIDIA menulis setiap gambar langsung ke larik CUDA. Hanya digunakan jika driver (610 atau lebih baru) dan aliran mengizinkannya; jika tidak, dan jika penyiapannya gagal, NVDEC bekerja seperti sebelumnya.
 	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Pertahankan gambar terdekode di GPU (NVIDIA, rendering GPU)
 	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Pertahankan gambar terdekode di GPU: saat rendering GPU berjalan pada kartu NVIDIA yang mendekode, setiap gambar yang didekode perangkat keras sampai ke perender di memori GPU, bukan melalui memori sistem. Jika tidak memungkinkan (GPU lain, tidak ada memori GPU yang bebas, galat), dekode bekerja seperti sebelumnya.
+	Average	Rata-rata
+	Preserve Luminance	Pertahankan luminans
+	Spill Suppress	Penekan limpahan warna
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Akselerasi per tugas
+	Accelerators (GPU / NPU)	Akselerator (GPU / NPU)
+	Accelerators (GPU / NPU)…	Akselerator (GPU / NPU)…
+	Codec	Codec
+	Decode	Dekode
+	Decoding & Encoding	Dekode dan enkode
+	Decoding & Encoding…	Dekode dan enkode…
+	Detect Again	Deteksi lagi
+	Detecting…	Mendeteksi…
+	Detection failed: {error}	Deteksi gagal: {error}
+	Driver	Driver
+	Encode	Enkode
+	Export ▸ {format}	Ekspor ▸ {format}
+	GStreamer backend: not available ({reason})	Backend GStreamer: tidak tersedia ({reason})
+	GStreamer backend: not part of this build	Backend GStreamer: tidak termasuk dalam build ini
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	Backend GStreamer: {version} (cadangan untuk berkas yang tidak dibuka sendiri oleh CFA4)
+	General compute	Komputasi umum
+	Hardware & Devices	Perangkat keras dan perangkat
+	Hardware decode	Dekode perangkat keras
+	Hardware decoder: {name}	Dekoder perangkat keras: {name}
+	Hardware only	Hanya perangkat keras
+	Local AI	AI lokal
+	Local AI (speech, voices)	AI lokal (ucapan, suara)
+	Media & Playback	Media dan pemutaran
+	No GPU or NPU found: everything runs on the CPU.	Tidak ada GPU atau NPU: semuanya berjalan di CPU.
+	Node	Node
+	Not used	Tidak digunakan
+	Notes	Catatan
+	On this machine	Di komputer ini
+	PCI ID	ID PCI
+	Preview, compositing and effects	Pratinjau, komposisi, dan efek
+	Software	Perangkat lunak
+	Tried in this order	Dicoba dengan urutan ini
+	Unknown device	Perangkat tidak dikenal
+	Vendor	Vendor
+	Video decoding	Dekode video
+	Video encoding	Enkode video
+	failed while running	gagal saat berjalan
+	left out by the preference	dikecualikan oleh preferensi
+	no answer	tidak ada jawaban
+	no suitable device	tidak ada perangkat yang sesuai
+	not found	tidak ditemukan
+	not implemented yet	belum diimplementasikan
+	not in this build	tidak termasuk dalam build ini
+	switched off in the settings	dimatikan di pengaturan
+	vendor-locked backends are switched off	backend yang terikat vendor dimatikan
+	Bi Linear X	Bilinear X
+	Bi Linear Y	Bilinear Y
+	Burst	Ledakan
+	Checkerboard Small	Papan catur kecil
+	Clock	Jam
+	Cloud	Awan
+	Curtain	Tirai
+	Diagonal (built in)	Diagonal (bawaan)
+	Horizontal Blinds	Kerai horizontal
+	Linear X	Linear X
+	Linear Y	Linear Y
+	Luma Mask	Masker luma
+	Radial Bars	Batang radial
+	Spiral	Spiral
+	Spiral2	Spiral 2
+	Square2	Persegi 2
+	Square2 Bars	Persegi 2 batang
+	Symmetric Clock	Jam simetris
+	Check Project…	Periksa Proyek…
+	Repair…	Perbaiki…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Pertama, salinan persis paket ini disimpan di {snapshot}, dengan manifes hash dan log perbaikan. Lalu proyek saat ini diekspor ulang sebagai {package}. Paket dan laporannya tidak diubah. Lanjutkan?
+	Repair started: {package} (exact copy: {snapshot})	Perbaikan dimulai: {package} (salinan persis: {snapshot})
+	Repair failed: {error}	Perbaikan gagal: {error}
+	the engine sent no plan	mesin tidak mengirim rencana
+	Accept the licence first.	Terima lisensi terlebih dahulu.
+	Analysis cancelled.	Analisis dibatalkan.
+	Analysis failed.	Analisis gagal.
+	Analyzing…	Menganalisis…
+	Automatic threshold	Ambang otomatis
+	Clear silence markers	Hapus penanda hening
+	DVD-Video folder	Folder DVD-Video
+	Detector:	Detektor:
+	Download the speech model	Unduh model ucapan
+	Downloading the speech model…	Mengunduh model ucapan…
+	Energy (level)	Energi (level)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Dekoder perangkat keras: tidak ada ({reason}). Pasang driver dari produsen GPU Anda (NVIDIA: driver proprietari; AMD / Intel: driver VA-API) untuk mendekode H.264 dan HEVC dengan perangkat keras.
+	I have read the model's licence and accept it	Saya telah membaca lisensi model dan menyetujuinya
+	Mark only	Tandai saja
+	Marked only: nothing was deleted.	Hanya ditandai: tidak ada yang dihapus.
+	Minimum silence:	Hening minimum:
+	Mode:	Mode:
+	No region is checked.	Tidak ada wilayah yang dicentang.
+	No silence found with these settings.	Tidak ada hening yang ditemukan dengan pengaturan ini.
+	Padding:	Bantalan:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Hanya baca: CFA4 mendaftar GPU dan NPU yang dilaporkan sistem dan tidak mengubah apa pun di sini. Setiap pekerjaan juga berjalan di CPU bila tidak ada akselerator yang dapat mengambilnya.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Hanya baca: apa yang didekode dan dienkode CFA4 di sini. Kodek perangkat lunaknya sendiri selalu berfungsi; dekoder perangkat keras mengambil aliran yang didukungnya selama dekode perangkat keras aktif, dan menyerahkan kembali ke perangkat lunak saat terjadi galat.
+	Remove Silence…	Hapus Hening…
+	Remove selected	Hapus yang dipilih
+	Ripple (close the gaps)	Ripple (tutup celah)
+	Scope:	Cakupan:
+	Select a finding first.	Pilih temuan terlebih dahulu.
+	Select all	Pilih semua
+	Select an event first.	Pilih peristiwa terlebih dahulu.
+	Select an event or a finding and press Show Frame.	Pilih peristiwa atau temuan lalu tekan Tampilkan Bingkai.
+	Select none	Pilih tidak ada
+	Selected clips	Klip terpilih
+	Sequence Profile	Profil Sekuens
+	Sequence Profile:	Profil Sekuens:
+	Show Frame	Tampilkan Bingkai
+	Silence markers cleared.	Penanda hening dihapus.
+	Silent regions (checked ones are removed):	Wilayah hening (yang dicentang akan dihapus):
+	Speech model (Silero VAD)	Model ucapan (Silero VAD)
+	The file's length is unknown.	Panjang berkas tidak diketahui.
+	The picture is unavailable.	Gambar tidak tersedia.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Model ucapan ({mb} MB, {licence}) belum diunduh: baca lisensinya, setujui, lalu unduh.
+	The speech model is installed.	Model ucapan sudah terpasang.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Model ucapan belum diunduh: setujui lisensinya dan unduh, atau gunakan detektor energi.
+	The speech model was downloaded.	Model ucapan telah diunduh.
+	The time code is not a time in this file (HH:MM:SS:FF).	Kode waktu bukan waktu dalam berkas ini (HH:MM:SS:FF).
+	This build has no speech-model detector.	Versi ini tidak memiliki detektor model ucapan.
+	This entry has no time code to show.	Entri ini tidak memiliki kode waktu untuk ditampilkan.
+	Threshold:	Ambang:
+	Time code {tc}	Kode waktu {tc}
+	Track of the selected clips	Trek dari klip terpilih
+	Whole sequence	Seluruh sekuens
+	{n} regions removed	{n} wilayah dihapus
+	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
+	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
