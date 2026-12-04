@@ -219,6 +219,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("gpu", "render"),
     ("cli", "cfa4"),
     ("tts", "tts-text"),
+    // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)
+    ("automation", "store"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).

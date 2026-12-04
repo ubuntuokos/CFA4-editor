@@ -5144,3 +5144,29 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	Tip	Tipp
+	Important	Fontos
+	Caution	Vigyázat
+	HTML (shown as text, not run):	HTML (szövegként látható, nem fut le):
+	Draft	Piszkozat
+	In review	Átnézés alatt
+	Changes requested	Módosítást kért
+	Approved	Jóváhagyva
+	Execution authorized	Végrehajtás engedélyezve
+	Executing	Végrehajtás folyamatban
+	Completed	Befejezve
+	Goal	Cél
+	Exclusions	Kizárások
+	Dependencies	Függőségek
+	Risks	Kockázatok
+	Acceptance criteria	Átvételi feltételek
+	Expected output	Elvárt kimenet
+	Agent	Ügynök
+	Session	Munkamenet
+	Plan Review	Terv-átnézés
+	No plans yet.	Még nincs terv.
+	Plans are not available: {why}	A tervek nem érhetők el: {why}
+	{n} plans	{n} terv
+	(start of the plan)	(a terv eleje)
+	Content hash: {hash}	Tartalom kivonata: {hash}
+	Plan scope	A terv hatóköre
