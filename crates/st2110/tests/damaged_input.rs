@@ -1,4 +1,4 @@
-//! Damaged-input fuzzing: network data is untrusted (AGENTS.md §0). Truncated, bit-flipped and
+//! Damaged-input fuzzing: network data is untrusted (docs/rules/never-crash.md §0). Truncated, bit-flipped and
 //! random datagrams and SDP texts must give errors, never panics, and never an image larger
 //! than the format allows.
 
@@ -105,6 +105,7 @@ fn mangled_sdp_never_panics() {
                 let _ = m.rtpmap(96);
                 let _ = m.ts_refclk();
                 let _ = m.mediaclk();
+                let _ = cfa4_st2110::validate::check(&s);
                 if let Some(f) = m.fmtp(96) {
                     let _ = VideoFormat::from_fmtp(&f);
                 }

@@ -3327,6 +3327,8 @@
 	Broadcast	Broadcast
 	Cancel Dynamic Trim	Annuller dynamisk trim
 	Cancel Queued Export	Annuller eksport i kø
+	Pause Queued Export	Sæt eksport i kø på pause
+	Resume Queued Export	Genoptag eksport i kø
 	Center align text	Centrer tekst
 	Change Mask	Skift maske
 	Clear All Events	Ryd alle hændelser
@@ -4144,6 +4146,32 @@ export.summary	Low	lav
 	Stop	Stop
 	Accent Color	Accentfarve
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	Sfærisk 360°-video
+	A profile is already called “{name}”.	Der findes allerede en profil med navnet »{name}«.
+	Applied sequence profile “{name}”	Sekvensprofilen »{name}« er anvendt
+	Apply to Sequence	Anvend på sekvens
+	Built-in profiles are kept: this is saved as a new profile.	Indbyggede profiler bevares: dette gemmes som en ny profil.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4-sekvenser er progressive: når profilen anvendes, bevares størrelse og billedhastighed
+	Deleted sequence profile “{name}”	Sekvensprofilen »{name}« er slettet
+	Display Aspect Ratio:	Visningsformat:
+	Edit Sequence Profile	Rediger sekvensprofil
+	Enter a description.	Indtast en beskrivelse.
+	Interlaced	Interlaced
+	New Sequence Profile	Ny sekvensprofil
+	New…	Ny…
+	Saved sequence profile “{name}”	Sekvensprofilen »{name}« er gemt
+	Sequence Profiles	Sekvensprofiler
+	Sequence Profiles…	Sekvensprofiler…
+	The description must be at most {n} characters.	Beskrivelsen må højst være på {n} tegn.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Visningsformatet passer ikke til billedstørrelsen og pixelformatet.
+	The frame is too large.	Billedet er for stort.
+	The frame rate must be at most 1000 fps.	Billedhastigheden må højst være 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Pixelformatet må ikke overstige 8:1 i nogen retning.
+	not supported by CFA4 sequences yet: {what}	understøttes endnu ikke af CFA4-sekvenser: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, visning {dn}:{dd}, pixels {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Videoværktøjer
 	Audio Tools	Lydværktøjer
@@ -4601,6 +4629,12 @@ export.summary	Low	lav
 	software backend: {reason}	software-backend: {reason}
 	Start studio	Start studie
 	Stop studio	Stop studie
+	Live Studio	Livestudie
+	Live Studio…	Livestudie…
+	Scenes	Scener
+	Sources	Kilder
+	Visible	Synlig
+	Add a scene, then a source to it.	Tilføj en scene og derefter en kilde til den.
 	Add Studio Scene	Tilføj studiescene
 	Live	Live
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5003,3 +5037,131 @@ export.summary	Low	lav
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Fra: kodet efter SMPTE ST 2019-1. Til: kodet, som FFmpeg skriver DNx, til værktøjer bygget på FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-output i CUDA-arrays (NVIDIA-driver 610 eller nyere)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-output i CUDA-arrays: NVIDIAs dekoder skriver hvert billede direkte ind i et CUDA-array. Det bruges kun, hvor driveren (610 eller nyere) og streamen tillader det; ellers, og hvis opsætningen mislykkes, arbejder NVDEC som før.
+	Average	Gennemsnit
+	Preserve Luminance	Bevar luminans
+	Spill Suppress	Spill-undertrykkelse
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Acceleration pr. opgave
+	Accelerators (GPU / NPU)	Acceleratorer (GPU / NPU)
+	Accelerators (GPU / NPU)…	Acceleratorer (GPU / NPU)…
+	Codec	Codec
+	Decode	Afkod
+	Decoding & Encoding	Afkodning og kodning
+	Decoding & Encoding…	Afkodning og kodning…
+	Detect Again	Registrer igen
+	Detecting…	Registrerer…
+	Detection failed: {error}	Registreringen mislykkedes: {error}
+	Driver	Driver
+	Encode	Kod
+	Export ▸ {format}	Eksportér ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer-backend: ikke tilgængelig ({reason})
+	GStreamer backend: not part of this build	GStreamer-backend: ikke en del af denne build
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer-backend: {version} (reserve til filer, som CFA4 ikke selv åbner)
+	General compute	Generel beregning
+	Hardware & Devices	Hardware og enheder
+	Hardware decode	Hardwareafkodning
+	Hardware decoder: {name}	Hardwareafkoder: {name}
+	Hardware only	Kun hardware
+	Local AI	Lokal AI
+	Local AI (speech, voices)	Lokal AI (tale, stemmer)
+	Media & Playback	Medier og afspilning
+	No GPU or NPU found: everything runs on the CPU.	Ingen GPU eller NPU fundet: alt kører på processoren.
+	Node	Node
+	Not used	Ikke brugt
+	Notes	Noter
+	On this machine	På denne computer
+	PCI ID	PCI-id
+	Preview, compositing and effects	Forhåndsvisning, sammensætning og effekter
+	Software	Software
+	Tried in this order	Prøvet i denne rækkefølge
+	Unknown device	Ukendt enhed
+	Vendor	Producent
+	Video decoding	Videoafkodning
+	Video encoding	Videokodning
+	failed while running	mislykkedes under kørsel
+	left out by the preference	udeladt af indstillingen
+	no answer	intet svar
+	no suitable device	ingen egnet enhed
+	not found	ikke fundet
+	not implemented yet	endnu ikke implementeret
+	not in this build	ikke i denne build
+	switched off in the settings	slået fra i indstillingerne
+	vendor-locked backends are switched off	producentbundne backends er slået fra
+	Bi Linear X	Bilineær X
+	Bi Linear Y	Bilineær Y
+	Burst	Udbrud
+	Checkerboard Small	Lille skakternet
+	Clock	Ur
+	Cloud	Sky
+	Curtain	Gardin
+	Diagonal (built in)	Diagonal (indbygget)
+	Horizontal Blinds	Vandrette jalousier
+	Linear X	Lineær X
+	Linear Y	Lineær Y
+	Luma Mask	Lumamaske
+	Radial Bars	Radiale striber
+	Spiral	Spiral
+	Spiral2	Spiral 2
+	Square2	Firkant 2
+	Square2 Bars	Firkant 2 striber
+	Symmetric Clock	Symmetrisk ur
+	Check Project…	Kontrollér projekt…
+	Repair…	Reparer…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Først gemmes en nøjagtig kopi af pakken i {snapshot} med et hash-manifest og en reparationslog. Det aktuelle projekt eksporteres derefter igen som {package}. Pakken og dens rapport ændres ikke. Fortsæt?
+	Repair started: {package} (exact copy: {snapshot})	Reparation startet: {package} (nøjagtig kopi: {snapshot})
+	Repair failed: {error}	Reparationen mislykkedes: {error}
+	the engine sent no plan	motoren sendte ingen plan
+	Accept the licence first.	Accepter licensen først.
+	Analysis cancelled.	Analysen blev annulleret.
+	Analysis failed.	Analysen mislykkedes.
+	Analyzing…	Analyserer…
+	Automatic threshold	Automatisk tærskel
+	Clear silence markers	Ryd stilhedsmarkører
+	DVD-Video folder	DVD-Video-mappe
+	Detector:	Detektor:
+	Download the speech model	Download talemodellen
+	Downloading the speech model…	Downloader talemodellen…
+	Energy (level)	Energi (niveau)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Hardwaredekoder: ingen ({reason}). Installer driveren fra din GPU-producent (NVIDIA: den proprietære driver; AMD / Intel: VA-API-driveren) for at dekode H.264 og HEVC i hardware.
+	I have read the model's licence and accept it	Jeg har læst modellens licens og accepterer den
+	Mark only	Kun markér
+	Marked only: nothing was deleted.	Kun markeret: intet blev slettet.
+	Minimum silence:	Mindste stilhed:
+	Mode:	Tilstand:
+	No region is checked.	Ingen region er afkrydset.
+	No silence found with these settings.	Der blev ikke fundet stilhed med disse indstillinger.
+	Padding:	Margin:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Skrivebeskyttet: CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet her. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Skrivebeskyttet: hvad CFA4 dekoder og koder her. Egne softwarekodeker virker altid; en hardwaredekoder tager de strømme, den understøtter, mens hardwaredekodning er slået til, og giver tilbage til softwaren ved enhver fejl.
+	Remove Silence…	Fjern stilhed…
+	Remove selected	Fjern valgte
+	Ripple (close the gaps)	Ripple (luk hullerne)
+	Scope:	Omfang:
+	Select a finding first.	Vælg først et fund.
+	Select all	Vælg alle
+	Select an event first.	Vælg først en hændelse.
+	Select an event or a finding and press Show Frame.	Vælg en hændelse eller et fund, og tryk på Vis billede.
+	Select none	Fravælg alle
+	Selected clips	Valgte klip
+	Sequence Profile	Sekvensprofil
+	Sequence Profile:	Sekvensprofil:
+	Show Frame	Vis billede
+	Silence markers cleared.	Stilhedsmarkører ryddet.
+	Silent regions (checked ones are removed):	Stille områder (afkrydsede fjernes):
+	Speech model (Silero VAD)	Talemodel (Silero VAD)
+	The file's length is unknown.	Filens længde er ukendt.
+	The picture is unavailable.	Billedet er ikke tilgængeligt.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Talemodellen ({mb} MB, {licence}) er ikke downloadet: læs licensen, accepter den og download.
+	The speech model is installed.	Talemodellen er installeret.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Talemodellen er ikke downloadet: accepter dens licens og download den, eller brug energidetektoren.
+	The speech model was downloaded.	Talemodellen blev downloadet.
+	The time code is not a time in this file (HH:MM:SS:FF).	Tidskoden er ikke et tidspunkt i denne fil (HH:MM:SS:FF).
+	This build has no speech-model detector.	Denne version har ingen talemodeldetektor.
+	This entry has no time code to show.	Denne post har ingen tidskode at vise.
+	Threshold:	Tærskel:
+	Time code {tc}	Tidskode {tc}
+	Track of the selected clips	Spor for de valgte klip
+	Whole sequence	Hele sekvensen
+	{n} regions removed	{n} områder fjernet
+	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
+	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang

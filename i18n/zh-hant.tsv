@@ -3156,6 +3156,8 @@
 	Broadcast	廣播電視
 	Cancel Dynamic Trim	取消動態修剪
 	Cancel Queued Export	取消排隊的匯出
+	Pause Queued Export	暫停排隊的匯出
+	Resume Queued Export	繼續排隊的匯出
 	Center align text	置中對齊文字
 	Change Mask	更改遮罩
 	Clear All Events	清除所有事件
@@ -4141,6 +4143,32 @@ export.summary	Low	低
 	Contains	包含
 	Navigation	導覽
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	360° 球面影片
+	A profile is already called “{name}”.	已有名為「{name}」的設定檔。
+	Applied sequence profile “{name}”	已套用序列設定檔「{name}」
+	Apply to Sequence	套用至序列
+	Built-in profiles are kept: this is saved as a new profile.	內建設定檔保持不變：將另存為新的設定檔。
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4 序列為逐行掃描：套用設定檔時會保留其尺寸與影格速率
+	Deleted sequence profile “{name}”	已刪除序列設定檔「{name}」
+	Display Aspect Ratio:	顯示長寬比：
+	Edit Sequence Profile	編輯序列設定檔
+	Enter a description.	請輸入描述。
+	Interlaced	交錯式
+	New Sequence Profile	新增序列設定檔
+	New…	新增…
+	Saved sequence profile “{name}”	已儲存序列設定檔「{name}」
+	Sequence Profiles	序列設定檔
+	Sequence Profiles…	序列設定檔…
+	The description must be at most {n} characters.	描述最多 {n} 個字元。
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	顯示長寬比與影格尺寸及像素長寬比不符。
+	The frame is too large.	影格太大。
+	The frame rate must be at most 1000 fps.	影格速率最高為 1000 fps。
+	The pixel aspect ratio must be at most 8:1 either way.	像素長寬比在任一方向都不能超過 8:1。
+	not supported by CFA4 sequences yet: {what}	CFA4 序列尚不支援：{what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}，顯示 {dn}:{dd}，像素 {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	視訊工具
 	Audio Tools	音訊工具
@@ -4598,6 +4626,12 @@ export.summary	Low	低
 	software backend: {reason}	軟體後端：{reason}
 	Start studio	啟動攝影棚
 	Stop studio	停止攝影棚
+	Live Studio	直播工作室
+	Live Studio…	直播工作室…
+	Scenes	場景
+	Sources	來源
+	Visible	可見
+	Add a scene, then a source to it.	先新增場景，再向其中新增來源。
 	Add Studio Scene	新增攝影棚場景
 	Live	直播
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5000,3 +5034,131 @@ export.summary	Low	低
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	關：依 SMPTE ST 2019-1 編碼。開：依 FFmpeg 寫入 DNx 的方式編碼，供以 FFmpeg 為基礎的工具使用。
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC 輸出至 CUDA 陣列（NVIDIA 驅動程式 610 或更新版本）
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC 輸出至 CUDA 陣列：NVIDIA 解碼器將每張影像直接寫入 CUDA 陣列。僅在驅動程式（610 或更新版本）與串流允許時使用；否則，或設定失敗時，NVDEC 照舊運作。
+	Average	平均
+	Preserve Luminance	保留亮度
+	Spill Suppress	溢色抑制
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	依工作加速
+	Accelerators (GPU / NPU)	加速器 (GPU / NPU)
+	Accelerators (GPU / NPU)…	加速器 (GPU / NPU)…
+	Codec	編解碼器
+	Decode	解碼
+	Decoding & Encoding	解碼與編碼
+	Decoding & Encoding…	解碼與編碼…
+	Detect Again	重新偵測
+	Detecting…	正在偵測…
+	Detection failed: {error}	偵測失敗：{error}
+	Driver	驅動程式
+	Encode	編碼
+	Export ▸ {format}	匯出 ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer 後端：無法使用（{reason}）
+	GStreamer backend: not part of this build	GStreamer 後端：此版本未包含
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer 後端：{version}（供 CFA4 本身無法開啟的檔案使用的備援方案）
+	General compute	一般運算
+	Hardware & Devices	硬體與裝置
+	Hardware decode	硬體解碼
+	Hardware decoder: {name}	硬體解碼器：{name}
+	Hardware only	僅硬體
+	Local AI	本機 AI
+	Local AI (speech, voices)	本機 AI（語音辨識、語音合成）
+	Media & Playback	媒體與播放
+	No GPU or NPU found: everything runs on the CPU.	找不到 GPU 或 NPU：全部在 CPU 上執行。
+	Node	節點
+	Not used	未使用
+	Notes	備註
+	On this machine	本機
+	PCI ID	PCI ID
+	Preview, compositing and effects	預覽、合成與效果
+	Software	軟體
+	Tried in this order	嘗試順序
+	Unknown device	未知裝置
+	Vendor	廠商
+	Video decoding	視訊解碼
+	Video encoding	視訊編碼
+	failed while running	執行時失敗
+	left out by the preference	已依偏好排除
+	no answer	沒有回應
+	no suitable device	沒有合適的裝置
+	not found	找不到
+	not implemented yet	尚未實作
+	not in this build	此版本未包含
+	switched off in the settings	已在設定中關閉
+	vendor-locked backends are switched off	綁定廠商的後端已關閉
+	Bi Linear X	雙線性 X
+	Bi Linear Y	雙線性 Y
+	Burst	迸發
+	Checkerboard Small	小棋盤
+	Clock	時鐘
+	Cloud	雲
+	Curtain	簾幕
+	Diagonal (built in)	對角線（內建）
+	Horizontal Blinds	水平百葉窗
+	Linear X	線性 X
+	Linear Y	線性 Y
+	Luma Mask	亮度遮罩
+	Radial Bars	放射條
+	Spiral	螺旋
+	Spiral2	螺旋 2
+	Square2	方形 2
+	Square2 Bars	方形 2 條
+	Symmetric Clock	對稱時鐘
+	Check Project…	檢查專案…
+	Repair…	修復…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	首先會將此套件的精確副本連同雜湊清單與修復記錄儲存到 {snapshot}。接著目前的專案會重新匯出為 {package}。套件及其報告不會被更改。要繼續嗎?
+	Repair started: {package} (exact copy: {snapshot})	修復已開始:{package}(精確副本:{snapshot})
+	Repair failed: {error}	修復失敗:{error}
+	the engine sent no plan	引擎沒有傳送計畫
+	Accept the licence first.	請先接受授權條款。
+	Analysis cancelled.	分析已取消。
+	Analysis failed.	分析失敗。
+	Analyzing…	正在分析…
+	Automatic threshold	自動臨界值
+	Clear silence markers	清除靜音標記
+	DVD-Video folder	DVD-Video 資料夾
+	Detector:	偵測器:
+	Download the speech model	下載語音模型
+	Downloading the speech model…	正在下載語音模型…
+	Energy (level)	能量(音量)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	硬體解碼器:無({reason})。請安裝 GPU 廠商的驅動程式(NVIDIA:專有驅動程式;AMD / Intel:VA-API 驅動程式),以硬體解碼 H.264 和 HEVC。
+	I have read the model's licence and accept it	我已閱讀模型的授權條款並接受
+	Mark only	僅標記
+	Marked only: nothing was deleted.	僅標記:未刪除任何內容。
+	Minimum silence:	最短靜音:
+	Mode:	模式:
+	No region is checked.	未勾選任何區域。
+	No silence found with these settings.	依這些設定找不到靜音。
+	Padding:	邊距:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	唯讀:CFA4 列出系統回報的 GPU 和 NPU,此處不做任何變更。當沒有加速器能接手時,每項工作也會在 CPU 上執行。
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	唯讀:CFA4 在此解碼和編碼的內容。其內建的軟體編解碼器一律可用;開啟硬體解碼時,硬體解碼器接手其支援的串流,發生錯誤時交還給軟體。
+	Remove Silence…	移除靜音…
+	Remove selected	移除所選
+	Ripple (close the gaps)	波紋(閉合空隙)
+	Scope:	範圍:
+	Select a finding first.	請先選擇一個結果。
+	Select all	全選
+	Select an event first.	請先選擇一個事件。
+	Select an event or a finding and press Show Frame.	選擇一個事件或結果,然後按「顯示畫格」。
+	Select none	全不選
+	Selected clips	所選剪輯
+	Sequence Profile	序列設定檔
+	Sequence Profile:	序列設定檔:
+	Show Frame	顯示畫格
+	Silence markers cleared.	靜音標記已清除。
+	Silent regions (checked ones are removed):	靜音區域(勾選的將被移除):
+	Speech model (Silero VAD)	語音模型(Silero VAD)
+	The file's length is unknown.	檔案長度未知。
+	The picture is unavailable.	影像無法使用。
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	語音模型({mb} MB,{licence})尚未下載:請閱讀授權條款,接受後下載。
+	The speech model is installed.	語音模型已安裝。
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	語音模型尚未下載:請接受其授權條款後下載,或使用能量偵測器。
+	The speech model was downloaded.	語音模型已下載。
+	The time code is not a time in this file (HH:MM:SS:FF).	此時間碼不是此檔案中的時間(HH:MM:SS:FF)。
+	This build has no speech-model detector.	此版本沒有語音模型偵測器。
+	This entry has no time code to show.	此項目沒有可顯示的時間碼。
+	Threshold:	臨界值:
+	Time code {tc}	時間碼 {tc}
+	Track of the selected clips	所選剪輯的軌道
+	Whole sequence	整個序列
+	{n} regions removed	已移除 {n} 個區域
+	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
+	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
