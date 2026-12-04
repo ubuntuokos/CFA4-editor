@@ -167,6 +167,7 @@ static ROWS: &[Row] = &[
     audio("ALAC, Vorbis", &[], Dependency, Sw(""), NoEnc),
     audio("AMR-NB / AMR-WB", &["amr"], Ported, Sw(""), NoEnc),
     audio("QDesign Music 2", &["qdm2"], Ported, Sw("in QuickTime .mov and MP4 files (`QDM2`)"), NoEnc),
+    audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),

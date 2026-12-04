@@ -1546,6 +1546,7 @@ dependencies = [
  "cfa4-prores",
  "cfa4-qcelp",
  "cfa4-qdm2",
+ "cfa4-qdmc",
  "cfa4-realaudio",
  "cfa4-realmedia",
  "cfa4-realvideo",
@@ -2487,6 +2488,14 @@ dependencies = [
 
 [[package]]
 name = "cfa4-qdm2"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-qdmc"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
