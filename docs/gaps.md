@@ -73,7 +73,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 - **Have:** our H.264 decoder does 4:2:0, 4:2:2 and 4:4:4 at 8 to 14 bits (High 10, High 4:2:2 and
   High 4:4:4 Predictive bit-exact with ffmpeg, #161).
 - **Missing:** H.264 interlaced field / MBAFF (#162), lossless (#163)
-  (`crates/h264/README.md`); HEVC now decodes 4:2:2 / 4:4:4 up to 12-bit (#93); its RExt coding tools are #167. Most mirrorless and
+  (`crates/h264/README.md`); HEVC now decodes 4:2:2 / 4:4:4 up to 16-bit with all range-extension coding tools (#93, #167). Most mirrorless and
   cinema cameras record exactly these (Sony XAVC S-I / XAVC HS 4:2:2 10-bit, Panasonic, Canon
   XF-AVC, Fujifilm).
 - **Evidence:** #626 (Panasonic Lumix 4K 10-bit 4:2:2 MOV). VA-API and NVDEC decline 10-bit
@@ -82,7 +82,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   (and in hardware on Intel and NVIDIA Blackwell).
 - **Impact:** interlaced and lossless H.264 camera originals do not open.
 - **Estimate:** H.264 interlaced (#162) 20–30 h, lossless (#163) 4–8 h; HEVC RExt tools (#167)
-  10–20 h. Doc: [codec-parity.md](codec-parity.md).
+  done. Doc: [codec-parity.md](codec-parity.md).
 
 ## G4. Crashes at start-up, and no test CI on pull requests
 
@@ -149,21 +149,21 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   summary table first, every failure listed). Fidelity tiers (exact, approximate, stub, unrated; an
   item with no annotation is *unrated*, `exact` needs evidence) come from `xtask/parity/fidelity.json`
   and automatic panel stubs. Committed, text-only references (schema 1, every item names the
-  `docs/**/*.md` it comes from; `--check-reference` is part of `cargo xtask ci`) exist for **panels and
-  menus**. `xtask/parity/thresholds.json` holds the least present and exact *counts* per area;
+  `docs/**/*.md` it comes from; `--check-reference` is part of `cargo xtask ci`) exist for **panels, menus, effects and
+  transitions** (the Effects-panel names are in [target-effects-reference.md](target-effects-reference.md), owner decision 2026-11-25). `xtask/parity/thresholds.json` holds the least present and exact *counts* per area;
   `cargo xtask parity --ci` fails below them and hints when one can be raised;
   `--check-ratchet --base REF` fails when a count is lowered or removed; `docs/parity-checklist.md` is
   generated from the committed references (`--write-checklist`; `--check-checklist` is part of
   `cargo xtask ci`). The `parity` job in `ci-linux.yml` (full validation: label, merge queue or manual run;
   part of `full-validation-gate`) runs the ratchet against the base and `--ci`, and keeps the report as
   the `parity-report` artifact.
-- **Measured (committed references, 2026-11-23):** panels 24/28 present (1 stub, 23 unrated), menus
-  16/17 present (16 unrated); no item is rated exact yet.
-- **Missing:** committed references for **commands, effects and transitions** (they stay "not
-  measured" under `--committed` / `--ci`: the committed docs do not hold the full lists, so the owner
-  decides whether to add the names to docs or commit names-only lists), preferences and formats, and
+- **Measured (committed references, 2026-11-25):** panels 24/28 present (1 stub, 23 unrated), menus
+  16/17 present (16 unrated), effects 161/161 and transitions 87/87 present (3 approximate, the rest
+  unrated); no item is rated exact yet.
+- **Missing:** a committed reference for **commands** (no source list of the target's command names is
+  committed, so `--area commands` stays "not measured" under `--ci`), preferences and formats, and
   behaviour tests (G1): a tier is an annotation, not a behaviour test.
-- **Estimate:** 3–6 h left (references for the other areas).
+- **Estimate:** 2–4 h left (a commands reference).
 
 ## G8. UI fidelity: monitor handles, Effect Controls, docking
 
@@ -235,7 +235,7 @@ distributions are not targets.
 - **Missing:** VST3 / Audio Units, OpenFX, Premiere / After Effects plug-in APIs, UXP panels
   (#325).
 - **Impact:** many professional editors depend on third-party effects and audio plug-ins.
-- **Needs:** an owner decision (FFI under the `unsafe` rule, AGENTS.md §0.3). **200–400 h.**
+- **Needs:** an owner decision (FFI under the `unsafe` rule, docs/rules/never-crash.md §0.3). **200–400 h.**
 - **CFA4 decision (2026-10-24, ADR 0003 §4):** no closed plug-ins are loaded and there is no GPL
   plug-in exception; the capabilities of useful, indispensable closed plug-ins are implemented in
   our own code. Hosts load only GPL-3-compatible plug-ins.
@@ -297,7 +297,7 @@ distributions are not targets.
   (the `cfa4-j2k` encoder with the DCI 2K / 4K and IMF profiles exists, #81, #931; SMPTE DCP export is done, #115; IMF App 2E package export, #1011, with IMSC1 subtitles, captions or forced narrative, #1234),
   AS-10 / AS-11, XDCAM HD MXF, P2, PXR24 / B44 / DWA OpenEXR compression, MP3 audio,
   AC-3 / E-AC-3 audio (the `cfa4-ac3` encoder exists, #86; export wiring #119),
-  interlaced encoding other than MPEG-2, smart render; HEVC B pictures, SAO, 2-pass and 4:2:2 / 4:4:4 encoding
+  interlaced encoding other than MPEG-2, smart render; HEVC B pictures in the export (the encoder codes them since #171, `bframes`; the export setting is open), SAO, 2-pass and 4:2:2 / 4:4:4 encoding
   (#171–#180).
 - **Have:** MPEG-2 export (#243: program stream with DVD LPCM, transport stream / BDAV `.m2ts`
   with AAC, `.m2v` elementary stream; IBBP with closed GOPs by default, #240; interlaced upper / lower field first with
