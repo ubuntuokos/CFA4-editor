@@ -5037,6 +5037,8 @@ export.summary	Low	తక్కువ
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	ఆఫ్: SMPTE ST 2019-1 ప్రకారం ఎన్‌కోడ్ అవుతుంది. ఆన్: FFmpeg DNx ను రాసే విధంగా ఎన్‌కోడ్ అవుతుంది, FFmpeg ఆధారిత సాధనాల కోసం.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్ (NVIDIA డ్రైవర్ 610 లేదా కొత్తది)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్: NVIDIA డీకోడర్ ప్రతి చిత్రాన్ని నేరుగా CUDA శ్రేణిలోకి రాస్తుంది. డ్రైవర్ (610 లేదా కొత్తది) మరియు స్ట్రీమ్ అనుమతించిన చోట మాత్రమే ఇది ఉపయోగించబడుతుంది; లేకపోతే, సెటప్ విఫలమైనా, NVDEC మునుపటిలాగే పనిచేస్తుంది.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	డీకోడ్ చేసిన చిత్రాలను GPUలోనే ఉంచు (NVIDIA, GPU రెండరింగ్)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	డీకోడ్ చేసిన చిత్రాలను GPUలోనే ఉంచు: డీకోడ్ చేస్తున్న NVIDIA కార్డ్‌పైనే GPU రెండరింగ్ నడుస్తున్నప్పుడు, హార్డ్‌వేర్ డీకోడ్ చేసిన ప్రతి చిత్రం సిస్టమ్ మెమరీ ద్వారా కాకుండా GPU మెమరీలోనే రెండరర్‌కు చేరుతుంది. అది సాధ్యం కాని చోట (వేరే GPU, ఖాళీ GPU మెమరీ లేదు, లోపం), డీకోడింగ్ ఇంతకుముందులాగే పనిచేస్తుంది.
 	Average	సగటు
 	Preserve Luminance	ప్రకాశాన్ని కాపాడు
 	Spill Suppress	స్పిల్ అణచివేత
