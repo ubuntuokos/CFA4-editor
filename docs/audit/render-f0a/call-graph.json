@@ -481,6 +481,10 @@
    "to": "cfa4-testkit"
   },
   {
+   "from": "cfa4-qc",
+   "to": "cfa4-testkit"
+  },
+  {
    "from": "cfa4-smart-edit",
    "to": "cfa4-testkit"
   }
@@ -1177,6 +1181,20 @@
    "class": "audio",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "smart_cut_mkv.rs",
+   "name": "MkvAudio"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "smart_cut_mkv.rs",
+   "name": "MkvAudioCopy"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "smart_cut_mpeg.rs",
    "name": "MpegAudioDrop"
   },
@@ -1662,6 +1680,13 @@
    "kind": "struct",
    "module": "psnr.rs",
    "name": "PlaneDiff"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-qc",
+   "kind": "type",
+   "module": "patterns.rs",
+   "name": "Planes"
   },
   {
    "class": "frame",
@@ -3143,6 +3168,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "project_archive.rs",
+   "name": "Format"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "project_panel.rs",
    "name": "Card"
@@ -3300,6 +3332,13 @@
    "kind": "struct",
    "module": "sequence_extras.rs",
    "name": "SimplifyOptions"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "sequence_profiles.rs",
+   "name": "SequenceProfile"
   },
   {
    "class": "other",
@@ -4004,9 +4043,58 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "mkv_source.rs",
+   "name": "MkvVideo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "mpeg_out.rs",
    "name": "Mpeg2Container"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "mpegts_profile.rs",
+   "name": "MpegTsProfile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mpegts_profile.rs",
+   "name": "ProfileError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mpegts_profile.rs",
+   "name": "TsMuxMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mpegts_profile.rs",
+   "name": "TsOutput"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mpegts_profile.rs",
+   "name": "TsSystem"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mpegts_profile.rs",
+   "name": "TsTimestamps"
   },
   {
    "class": "other",
@@ -4147,6 +4235,20 @@
    "kind": "enum",
    "module": "smart_cut.rs",
    "name": "SmartCutError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "smart_cut_cross.rs",
+   "name": "CrossReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "smart_cut_mkv.rs",
+   "name": "MkvCopyReport"
   },
   {
    "class": "other",
@@ -5524,6 +5626,20 @@
    "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
+   "module": "patterns.rs",
+   "name": "Picture"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "patterns.rs",
+   "name": "RgbPicture"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
    "module": "picture.rs",
    "name": "BlackRun"
   },
@@ -5792,6 +5908,13 @@
    "kind": "enum",
    "module": "key_synth.rs",
    "name": "Scene"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "lumas.rs",
+   "name": "Luma"
   },
   {
    "class": "other",
@@ -6629,6 +6752,13 @@
   {
    "class": "render",
    "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "mkv_source.rs",
+   "name": "MkvSourceError"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-export",
    "kind": "struct",
    "module": "settings.rs",
    "name": "ExportEffects"
@@ -6646,6 +6776,13 @@
    "kind": "struct",
    "module": "smart_cut.rs",
    "name": "Mp4CopySource"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "smart_cut_mkv.rs",
+   "name": "MkvCopySource"
   },
   {
    "class": "render",
@@ -10221,6 +10358,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/project_check.rs",
+   "item": "MediaKind",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/project_check.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/project_manager.rs",
    "item": "Format",
    "to": "cfa4-export"
@@ -10511,6 +10658,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/render_events.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/render_job.rs",
    "item": "ExportError",
    "to": "cfa4-export"
@@ -10603,6 +10755,16 @@
   {
    "from": "cfa4-engine/sequence_extras.rs",
    "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/sequence_profiles.rs",
+   "item": "checked_par",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_profiles.rs",
+   "item": "FrameRate",
    "to": "cfa4-time"
   },
   {
@@ -11411,6 +11573,41 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "av1_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "capabilities",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "h264_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "hevc_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "media_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "mpeg2_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/mkv_source.rs",
+   "item": "timestamp",
+   "to": "cfa4-smart-edit"
+  },
+  {
    "from": "cfa4-export/mpeg_out.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
@@ -11607,6 +11804,61 @@
   },
   {
    "from": "cfa4-export/smart_cut.rs",
+   "item": "timestamp",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_cross.rs",
+   "item": "audio_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_cross.rs",
+   "item": "av1_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_cross.rs",
+   "item": "capabilities",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_cross.rs",
+   "item": "media_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_cross.rs",
+   "item": "plan",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
+   "item": "audio_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
+   "item": "av1_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
+   "item": "capabilities",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
+   "item": "media_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
+   "item": "plan",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/smart_cut_mkv.rs",
    "item": "timestamp",
    "to": "cfa4-smart-edit"
   },
@@ -12606,6 +12858,11 @@
    "to": "cfa4-media"
   },
   {
+   "from": "cfa4-qc/patterns.rs",
+   "item": "loudness",
+   "to": "cfa4-audio-dsp"
+  },
+  {
    "from": "cfa4-qc/picture.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
@@ -13114,6 +13371,11 @@
    "from": "cfa4-render/lib.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/lumas.rs",
+   "item": "vtransition",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/lumetri_presets.rs",
