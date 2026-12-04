@@ -994,6 +994,10 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
         },
+        m if cfa4_store::plan_api::owns(m) => match cfa4_store::plan_api::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
         "tts.previewAudio" => match crate::serve_tts::preview_audio(s, &params) {
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
