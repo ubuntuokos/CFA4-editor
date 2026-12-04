@@ -114,3 +114,12 @@ kompozitor eszközén lévő wgpu-pufferben, `lease`-szel a dekóder oldali erő
 gyorsítótárak egy GPU-s képet a GPU-memóriájával terhelnek (`VideoFrame::cache_bytes`, a letöltéstől függetlenül
 állandó); a GPU-memória külön felső korlátja az M3 pufferkészlete (rögzített számú rés, betelve a dekóder a host-úton ad képet).
 
+P4 (M3): `cfa4_platform::interop::pool::SlotPool` – a kompozitor megosztott eszközén (`cfa4_gpu::shared_device`,
+csak hardveres adapter és a CUDA 0. eszközének UUID-je) rögzített számú exportált puffer, mindegyik egyszer
+importálva a CUDA-ba; dekóderenként legfeljebb 512 MiB (2–64 rés). Bekapcsolt állapotban
+(`cfa4_codecs::hw::gpu_interop_wanted`: kapcsoló, különben `CFA4_GPU_INTEROP=1`; alapból ki) az NVDEC a leképezett
+képet eszköz → eszköz egy szabad résbe másolja, `cuCtxSynchronize` után `SharedBiplanar` keretként adja ki; a
+visszaadott rés csak a kompozitor olvasásai utáni sor-beküldés után íródik újra. Ha nincs szabad rés, más a GPU,
+CUDA-tömbös kimenet fut, vagy hiba van, a kép a mai úton jön (`gpu_interop_counts`). A kompozitor eszközének
+megnyitása előtt nem dől el semmi, később újra próbálja.
+

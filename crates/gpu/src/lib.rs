@@ -44,7 +44,7 @@ pub mod lut;
 pub mod mask;
 pub mod shared;
 mod transition;
-pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter};
+pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter, shared_device};
 pub use lut::GpuLut;
 pub use mask::GpuMask;
 
