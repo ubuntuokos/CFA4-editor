@@ -58,6 +58,7 @@ pub fn planes(f: &VideoFrame) -> Vec<Vec<u16>> {
         PixelData::Yuv16 { planes, .. } | PixelData::Rgb16 { planes, .. } => planes.iter().map(|p| p.to_vec()).collect(),
         PixelData::Rgba8(px) => (0..3).map(|c| px.chunks(4).map(|p| u16::from(p[c])).collect()).collect(),
         PixelData::RgbaF32(_) => panic!("expected an integer frame"),
+        PixelData::Gpu(_) => planes(&f.host()),
     }
 }
 

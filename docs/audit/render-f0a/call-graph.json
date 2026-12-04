@@ -1579,6 +1579,13 @@
   {
    "class": "frame",
    "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "gpu.rs",
+   "name": "GpuFrame"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-frame",
    "kind": "enum",
    "module": "lib.rs",
    "name": "Chroma"
@@ -1638,6 +1645,20 @@
    "kind": "struct",
    "module": "validation.rs",
    "name": "FrameCapture"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "Planes"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "SharedLayout"
   },
   {
    "class": "frame",
@@ -4317,6 +4338,20 @@
    "class": "other",
    "crate": "cfa4-frame",
    "kind": "struct",
+   "module": "biplanar.rs",
+   "name": "Biplanar"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "biplanar.rs",
+   "name": "Geometry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
    "module": "convert.rs",
    "name": "Conversion"
   },
@@ -4333,6 +4368,13 @@
    "kind": "struct",
    "module": "convert.rs",
    "name": "Unsupported"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "trait",
+   "module": "gpu.rs",
+   "name": "GpuPicture"
   },
   {
    "class": "other",
@@ -4470,6 +4512,13 @@
   {
    "class": "other",
    "crate": "cfa4-gpu",
+   "kind": "type",
+   "module": "export_renderer.rs",
+   "name": "AdapterSelector"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "lib.rs",
    "name": "Prepared"
@@ -4480,6 +4529,20 @@
    "kind": "struct",
    "module": "mask.rs",
    "name": "GpuMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "SharedBiplanar"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "Unpacker"
   },
   {
    "class": "other",
@@ -7230,6 +7293,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "ExportRenderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "register_adapter_selector",
    "to": "cfa4-gpu"
   },
   {
@@ -12068,9 +12136,29 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-frame/biplanar.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/biplanar.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-frame/convert.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/gpu.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/gpu.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-frame/lib.rs",
@@ -12239,6 +12327,11 @@
   },
   {
    "from": "cfa4-gpu/lib.rs",
+   "item": "gpu",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/lib.rs",
    "item": "pool",
    "to": "cfa4-frame"
   },
@@ -12266,6 +12359,31 @@
    "from": "cfa4-gpu/mask.rs",
    "item": "mask",
    "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "Chroma",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "biplanar",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "gpu",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-gpu/transition.rs",

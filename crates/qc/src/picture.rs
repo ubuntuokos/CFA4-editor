@@ -110,6 +110,9 @@ pub fn limits(bits: u32, full: bool) -> ((u32, u32), (f64, f64)) {
 }
 
 fn luma(f: &VideoFrame) -> (Luma, bool, u32) {
+    if let PixelData::Gpu(_) = &f.data {
+        return luma(&f.host());
+    }
     let n = (f.width as usize).saturating_mul(f.height as usize);
     let full = f.color.range == Range::Full;
     match &f.data {
@@ -122,7 +125,7 @@ fn luma(f: &VideoFrame) -> (Luma, bool, u32) {
             let (nominal, clip) = limits(bits, full);
             (count(planes[0].as_slice(), n, nominal, clip), full, bits)
         }
-        PixelData::Rgba8(_) | PixelData::RgbaF32(_) | PixelData::Rgb16 { .. } => {
+        PixelData::Rgba8(_) | PixelData::RgbaF32(_) | PixelData::Rgb16 { .. } | PixelData::Gpu(_) => {
             let (nominal, clip) = limits(8, true);
             (count(&f.luma8(), n, nominal, clip), true, 8)
         }
