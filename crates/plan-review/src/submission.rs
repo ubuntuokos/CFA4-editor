@@ -116,6 +116,8 @@ pub struct ValidatedPlan {
     pub content: String,
     /// Lower-case hex SHA-256 of [`Self::content`].
     pub content_sha256: String,
+    /// Lower-case hex SHA-256 of the scope fields ([`scope_sha256`]).
+    pub scope_sha256: String,
     /// The structured fields in [`FIELDS`] order.
     pub fields: BTreeMap<String, Field>,
     /// The block model of the content.
@@ -144,6 +146,37 @@ fn metadata_pairs(model: &BlockModel) -> BTreeMap<String, String> {
         }
     }
     out
+}
+
+/// The fields that define what the plan promises; identity, time and title are not part of the scope.
+pub const SCOPE_FIELDS: &[&str] = &["goal", "scope", "exclusions", "dependencies", "risks", "acceptance_criteria", "expected_output"];
+
+/// Lower-case hex SHA-256 of the scope fields in canonical form: a JSON object with sorted keys,
+/// `Not Provided` for a missing field, hashed under the domain `cfa4-plan-review/scope/v1`.
+pub fn scope_sha256(fields: &BTreeMap<String, Field>) -> String {
+    use sha2::{Digest, Sha256};
+    let mut obj = serde_json::Map::new();
+    for name in SCOPE_FIELDS {
+        let v = fields.get(*name).and_then(Field::value).unwrap_or("Not Provided");
+        obj.insert((*name).to_owned(), serde_json::Value::String(v.to_owned()));
+    }
+    let mut keys: Vec<&String> = obj.keys().collect();
+    keys.sort();
+    let mut text = String::from("{");
+    for (i, k) in keys.iter().enumerate() {
+        if i > 0 {
+            text.push(',');
+        }
+        text.push_str(&serde_json::Value::String((*k).clone()).to_string());
+        text.push(':');
+        text.push_str(&obj[*k].to_string());
+    }
+    text.push('}');
+    let mut h = Sha256::new();
+    h.update(b"cfa4-plan-review/scope/v1");
+    h.update([0u8]);
+    h.update(text.as_bytes());
+    h.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// Check a submission and build the validated plan.
@@ -190,7 +223,7 @@ pub fn validate_submission(sub: &PlanSubmission) -> Result<ValidatedPlan, Intake
     if fields.get("title") == Some(&Field::NotProvided) {
         return Err(IntakeError::TitleMissing);
     }
-    Ok(ValidatedPlan { content_sha256: content_sha256(&content), content, fields, model })
+    Ok(ValidatedPlan { content_sha256: content_sha256(&content), scope_sha256: scope_sha256(&fields), content, fields, model })
 }
 
 #[cfg(test)]
@@ -237,6 +270,15 @@ mod tests {
         let mut s = sub("# t\n");
         s.fields.insert("bogus".into(), "v".into());
         assert_eq!(validate_submission(&s).unwrap_err().code(), "PLAN_FIELD_UNKNOWN");
+    }
+
+    #[test]
+    fn scope_hash_ignores_title_but_not_goal() {
+        let a = validate_submission(&sub("# A\n\n## Goal\n\nx\n")).unwrap();
+        let b = validate_submission(&sub("# B\n\n## Goal\n\nx\n")).unwrap();
+        let c = validate_submission(&sub("# A\n\n## Goal\n\ny\n")).unwrap();
+        assert_eq!(a.scope_sha256, b.scope_sha256);
+        assert_ne!(a.scope_sha256, c.scope_sha256);
     }
 
     #[test]

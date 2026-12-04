@@ -30,6 +30,7 @@ pub mod mi;
 pub mod migrate;
 pub mod mirror;
 pub mod outbox;
+pub mod plan;
 pub(crate) mod role;
 pub mod setup;
 pub mod tasks;
@@ -388,6 +389,11 @@ impl Store {
     /// The AI job store, model registry and licence acceptances in the `ai` schema.
     pub fn ai(&self) -> ai::AiStore {
         ai::AiStore::new(self.clone())
+    }
+
+    /// Plan Review in the `plan` schema.
+    pub fn plan(&self) -> plan::PlanStore {
+        plan::PlanStore::new(self.clone())
     }
 
     /// The Media Intelligence index in the `mi` schema.
