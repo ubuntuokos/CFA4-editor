@@ -33,9 +33,11 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+pub mod backend;
 pub mod budget;
 pub mod class;
 pub mod gpumem;
+pub mod index;
 pub mod journal;
 pub mod manager;
 pub mod monitor;
@@ -46,8 +48,10 @@ pub mod resources;
 pub mod schedule;
 mod system;
 
+pub use backend::QueueBackend;
 pub use budget::{Budget, BudgetSettings, GpuBudget, GpuExcluded};
 pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, ram_profile};
+pub use index::{IndexJob, IndexStage};
 pub use journal::TaskJournal;
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};

@@ -3303,6 +3303,8 @@
 	Broadcast	Lähetys
 	Cancel Dynamic Trim	Peruuta dynaaminen trimmaus
 	Cancel Queued Export	Peruuta jonossa oleva vienti
+	Pause Queued Export	Keskeytä jonossa oleva vienti
+	Resume Queued Export	Jatka jonossa olevaa vientiä
 	Center align text	Keskitä teksti
 	Change Mask	Vaihda maski
 	Clear All Events	Tyhjennä kaikki tapahtumat
@@ -4144,6 +4146,32 @@ export.summary	Low	matala
 	Baseline	Perusviiva
 	Accent Color	Korostusväri
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	360° pallovideo
+	A profile is already called “{name}”.	Profiili nimeltä ”{name}” on jo olemassa.
+	Applied sequence profile “{name}”	Jakson profiili ”{name}” otettu käyttöön
+	Apply to Sequence	Käytä jaksoon
+	Built-in profiles are kept: this is saved as a new profile.	Sisäiset profiilit säilyvät: tämä tallennetaan uutena profiilina.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4:n jaksot ovat progressiivisia: profiilin käyttö säilyttää koon ja kuvanopeuden
+	Deleted sequence profile “{name}”	Jakson profiili ”{name}” poistettu
+	Display Aspect Ratio:	Näytön kuvasuhde:
+	Edit Sequence Profile	Muokkaa jakson profiilia
+	Enter a description.	Kirjoita kuvaus.
+	Interlaced	Lomitettu
+	New Sequence Profile	Uusi jakson profiili
+	New…	Uusi…
+	Saved sequence profile “{name}”	Jakson profiili ”{name}” tallennettu
+	Sequence Profiles	Jakson profiilit
+	Sequence Profiles…	Jakson profiilit…
+	The description must be at most {n} characters.	Kuvaus saa olla enintään {n} merkkiä.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Näytön kuvasuhde ei vastaa kuvan kokoa ja pikselisuhdetta.
+	The frame is too large.	Kuva on liian suuri.
+	The frame rate must be at most 1000 fps.	Kuvanopeus saa olla enintään 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Pikselisuhde saa olla enintään 8:1 kumpaankin suuntaan.
+	not supported by CFA4 sequences yet: {what}	CFA4:n jaksot eivät vielä tue: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, näyttö {dn}:{dd}, pikselit {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Videotyökalut
 	Audio Tools	Äänityökalut
@@ -4601,6 +4629,12 @@ export.summary	Low	matala
 	software backend: {reason}	ohjelmistotaustaosa: {reason}
 	Start studio	Käynnistä studio
 	Stop studio	Pysäytä studio
+	Live Studio	Live-studio
+	Live Studio…	Live-studio…
+	Scenes	Kohtaukset
+	Sources	Lähteet
+	Visible	Näkyvissä
+	Add a scene, then a source to it.	Lisää kohtaus ja sitten lähde siihen.
 	Add Studio Scene	Lisää studiokohtaus
 	Live	Suora
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5001,3 +5035,131 @@ export.summary	Low	matala
 	DNx Coding	DNx-koodaus
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpeg-yhteensopiva (FFmpeg-pohjaisille työkaluille)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Pois: koodattu SMPTE ST 2019-1:n mukaan. Päällä: koodattu niin kuin FFmpeg kirjoittaa DNx:n, FFmpegiin perustuville työkaluille.
+	Average	Keskiarvo
+	Preserve Luminance	Säilytä luminanssi
+	Spill Suppress	Värivuodon vaimennus
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Kiihdytys tehtävittäin
+	Accelerators (GPU / NPU)	Kiihdyttimet (GPU / NPU)
+	Accelerators (GPU / NPU)…	Kiihdyttimet (GPU / NPU)…
+	Codec	Koodekki
+	Decode	Purku
+	Decoding & Encoding	Purku ja koodaus
+	Decoding & Encoding…	Purku ja koodaus…
+	Detect Again	Tunnista uudelleen
+	Detecting…	Tunnistetaan…
+	Detection failed: {error}	Tunnistus epäonnistui: {error}
+	Driver	Ajuri
+	Encode	Koodaus
+	Export ▸ {format}	Vienti ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer-taustaosa: ei käytettävissä ({reason})
+	GStreamer backend: not part of this build	GStreamer-taustaosa: ei mukana tässä koostuksessa
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer-taustaosa: {version} (varakeino tiedostoille, joita CFA4 ei itse avaa)
+	General compute	Yleinen laskenta
+	Hardware & Devices	Laitteisto ja laitteet
+	Hardware decode	Laitteistopurku
+	Hardware decoder: {name}	Laitteistopurkain: {name}
+	Hardware only	Vain laitteisto
+	Local AI	Paikallinen tekoäly
+	Local AI (speech, voices)	Paikallinen tekoäly (puhe, äänet)
+	Media & Playback	Media ja toisto
+	No GPU or NPU found: everything runs on the CPU.	GPU:ta tai NPU:ta ei löytynyt: kaikki ajetaan suorittimella.
+	Node	Solmu
+	Not used	Ei käytössä
+	Notes	Huomautukset
+	On this machine	Tällä koneella
+	PCI ID	PCI-tunnus
+	Preview, compositing and effects	Esikatselu, koostaminen ja tehosteet
+	Software	Ohjelmisto
+	Tried in this order	Kokeiltu tässä järjestyksessä
+	Unknown device	Tuntematon laite
+	Vendor	Valmistaja
+	Video decoding	Videon purku
+	Video encoding	Videon koodaus
+	failed while running	epäonnistui ajon aikana
+	left out by the preference	jätetty pois asetuksen vuoksi
+	no answer	ei vastausta
+	no suitable device	ei sopivaa laitetta
+	not found	ei löytynyt
+	not implemented yet	ei vielä toteutettu
+	not in this build	ei mukana tässä koostuksessa
+	switched off in the settings	poistettu käytöstä asetuksissa
+	vendor-locked backends are switched off	valmistajaan sidotut taustaosat on poistettu käytöstä
+	Bi Linear X	Bilineaarinen X
+	Bi Linear Y	Bilineaarinen Y
+	Burst	Purkaus
+	Checkerboard Small	Pieni shakkilauta
+	Clock	Kello
+	Cloud	Pilvi
+	Curtain	Verho
+	Diagonal (built in)	Viisto (sisäänrakennettu)
+	Horizontal Blinds	Vaakalamellit
+	Linear X	Lineaarinen X
+	Linear Y	Lineaarinen Y
+	Luma Mask	Luminanssimaski
+	Radial Bars	Säteittäiset palkit
+	Spiral	Spiraali
+	Spiral2	Spiraali 2
+	Square2	Neliö 2
+	Square2 Bars	Neliö 2 palkit
+	Symmetric Clock	Symmetrinen kello
+	Check Project…	Tarkista projekti…
+	Repair…	Korjaa…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Ensin tästä paketista tallennetaan tarkka kopio kohteeseen {snapshot} tiivistemanifestin ja korjausloki kanssa. Sen jälkeen nykyinen projekti viedään uudelleen nimellä {package}. Pakettia ja sen raporttia ei muuteta. Jatketaanko?
+	Repair started: {package} (exact copy: {snapshot})	Korjaus alkoi: {package} (tarkka kopio: {snapshot})
+	Repair failed: {error}	Korjaus epäonnistui: {error}
+	the engine sent no plan	moottori ei lähettänyt suunnitelmaa
+	Accept the licence first.	Hyväksy ensin lisenssi.
+	Analysis cancelled.	Analyysi peruttiin.
+	Analysis failed.	Analyysi epäonnistui.
+	Analyzing…	Analysoidaan…
+	Automatic threshold	Automaattinen kynnys
+	Clear silence markers	Tyhjennä hiljaisuusmerkit
+	DVD-Video folder	DVD-Video-kansio
+	Detector:	Tunnistin:
+	Download the speech model	Lataa puhemalli
+	Downloading the speech model…	Ladataan puhemallia…
+	Energy (level)	Energia (taso)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Laitteistodekooderi: ei yhtään ({reason}). Asenna näytönohjaimesi valmistajan ajuri (NVIDIA: suljettu ajuri; AMD / Intel: VA-API-ajuri), jotta H.264 ja HEVC voidaan dekoodata laitteistolla.
+	I have read the model's licence and accept it	Olen lukenut mallin lisenssin ja hyväksyn sen
+	Mark only	Vain merkitse
+	Marked only: nothing was deleted.	Vain merkitty: mitään ei poistettu.
+	Minimum silence:	Vähimmäishiljaisuus:
+	Mode:	Tila:
+	No region is checked.	Yhtään aluetta ei ole valittu.
+	No silence found with these settings.	Näillä asetuksilla ei löytynyt hiljaisuutta.
+	Padding:	Täyte:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Vain luku: CFA4 listaa järjestelmän ilmoittamat GPU:t ja NPU:t eikä muuta tässä mitään. Jokainen työ ajetaan myös suorittimella, kun mikään kiihdytin ei voi ottaa sitä.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Vain luku: mitä CFA4 dekoodaa ja koodaa täällä. Sen omat ohjelmistokodekit toimivat aina; laitteistodekooderi ottaa tukemansa virrat, kun laitteistodekoodaus on päällä, ja palauttaa ohjelmistolle virheen sattuessa.
+	Remove Silence…	Poista hiljaisuus…
+	Remove selected	Poista valitut
+	Ripple (close the gaps)	Ripple (sulje aukot)
+	Scope:	Laajuus:
+	Select a finding first.	Valitse ensin löydös.
+	Select all	Valitse kaikki
+	Select an event first.	Valitse ensin tapahtuma.
+	Select an event or a finding and press Show Frame.	Valitse tapahtuma tai löydös ja paina Näytä ruutu.
+	Select none	Poista valinta
+	Selected clips	Valitut leikkeet
+	Sequence Profile	Sekvenssiprofiili
+	Sequence Profile:	Sekvenssiprofiili:
+	Show Frame	Näytä ruutu
+	Silence markers cleared.	Hiljaisuusmerkit tyhjennetty.
+	Silent regions (checked ones are removed):	Hiljaiset alueet (valitut poistetaan):
+	Speech model (Silero VAD)	Puhemalli (Silero VAD)
+	The file's length is unknown.	Tiedoston pituus on tuntematon.
+	The picture is unavailable.	Kuva ei ole käytettävissä.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Puhemallia ({mb} Mt, {licence}) ei ole ladattu: lue lisenssi, hyväksy se ja lataa.
+	The speech model is installed.	Puhemalli on asennettu.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Puhemallia ei ole ladattu: hyväksy sen lisenssi ja lataa se tai käytä energiatunnistinta.
+	The speech model was downloaded.	Puhemalli ladattiin.
+	The time code is not a time in this file (HH:MM:SS:FF).	Aikakoodi ei ole aika tässä tiedostossa (HH:MM:SS:FF).
+	This build has no speech-model detector.	Tässä koontiversiossa ei ole puhemallitunnistinta.
+	This entry has no time code to show.	Tällä kohdalla ei ole näytettävää aikakoodia.
+	Threshold:	Kynnys:
+	Time code {tc}	Aikakoodi {tc}
+	Track of the selected clips	Valittujen leikkeiden raita
+	Whole sequence	Koko sekvenssi
+	{n} regions removed	{n} aluetta poistettu
+	{n} silent regions, {s} s in all	{n} hiljaista aluetta, yhteensä {s} s
+	{n}: {start} s, {dur} s long	{n}: {start} s, pituus {dur} s

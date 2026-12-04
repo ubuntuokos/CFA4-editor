@@ -4042,6 +4042,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcpomatic::commands());
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());
+    v.extend(crate::raw_adapter::commands());
     v.extend(crate::short_clips::commands());
     v.extend(crate::marker_exports::commands());
     v.extend(crate::captions_titles::commands());
@@ -4053,6 +4054,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::eyedropper::commands());
     v.extend(crate::fx_editor::commands());
     v.extend(crate::presets::commands());
+    v.extend(crate::sequence_profiles::commands());
     v.extend(crate::export_tools::commands());
     v.extend(crate::smart_cut::commands());
     v.extend(crate::qc::commands());
@@ -4069,6 +4071,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::silence::commands());
     v.extend(crate::social::commands());
     v.extend(crate::delivery_check::commands());
+    v.extend(crate::project_check::commands());
     v.extend(crate::variants::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
@@ -5389,7 +5392,17 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
     } else {
         cut - dur
     };
-    let tr = Transition { id: TransitionId(0), effect: instance, start: rate.snap(start), duration: dur, from, to, align: Default::default(), reverse };
+    let tr = Transition {
+        id: TransitionId(0),
+        effect: instance,
+        start: rate.snap(start),
+        duration: dur,
+        from,
+        to,
+        align: Default::default(),
+        reverse,
+        interchange: Default::default(),
+    };
     Ok((track, tr))
 }
 

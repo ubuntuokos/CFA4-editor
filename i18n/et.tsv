@@ -3502,6 +3502,8 @@
 	Broadcast	Ringhääling
 	Cancel Dynamic Trim	Tühista dünaamiline kärpimine
 	Cancel Queued Export	Tühista järjekorras eksport
+	Pause Queued Export	Peata järjekorras eksport
+	Resume Queued Export	Jätka järjekorras eksporti
 	Center align text	Joonda tekst keskele
 	Change Mask	Muuda maski
 	Clear All Events	Tühjenda kõik sündmused
@@ -4144,6 +4146,32 @@ export.summary	Low	madal
 	Contains	Sisaldab
 	Navigation	Navigeerimine
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	360° sfääriline video
+	A profile is already called “{name}”.	Profiil nimega „{name}” on juba olemas.
+	Applied sequence profile “{name}”	Rakendati jada profiil „{name}”
+	Apply to Sequence	Rakenda jadale
+	Built-in profiles are kept: this is saved as a new profile.	Sisseehitatud profiilid jäävad alles: see salvestatakse uue profiilina.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4 jadad on progressiivsed: profiili rakendamisel säilivad nende suurus ja kaadrisagedus
+	Deleted sequence profile “{name}”	Kustutati jada profiil „{name}”
+	Display Aspect Ratio:	Kuva kuvasuhe:
+	Edit Sequence Profile	Muuda jada profiili
+	Enter a description.	Sisestage kirjeldus.
+	Interlaced	Põimitud
+	New Sequence Profile	Uus jada profiil
+	New…	Uus…
+	Saved sequence profile “{name}”	Salvestati jada profiil „{name}”
+	Sequence Profiles	Jada profiilid
+	Sequence Profiles…	Jada profiilid…
+	The description must be at most {n} characters.	Kirjeldus võib olla kuni {n} märki.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Kuva kuvasuhe ei sobi kaadri suuruse ja piksli kuvasuhtega.
+	The frame is too large.	Kaader on liiga suur.
+	The frame rate must be at most 1000 fps.	Kaadrisagedus võib olla kuni 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Piksli kuvasuhe ei tohi kummaski suunas ületada 8:1.
+	not supported by CFA4 sequences yet: {what}	CFA4 jadad ei toeta veel: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, kuva {dn}:{dd}, pikslid {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Videotööriistad
 	Audio Tools	Helitööriistad
@@ -4601,6 +4629,12 @@ export.summary	Low	madal
 	software backend: {reason}	tarkvaraline taustasüsteem: {reason}
 	Start studio	Käivita stuudio
 	Stop studio	Peata stuudio
+	Live Studio	Otsestuudio
+	Live Studio…	Otsestuudio…
+	Scenes	Stseenid
+	Sources	Allikad
+	Visible	Nähtav
+	Add a scene, then a source to it.	Lisa stseen ja seejärel allikas.
 	Add Studio Scene	Lisa stuudiostseen
 	Live	Otse
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5001,3 +5035,131 @@ export.summary	Low	madal
 	DNx Coding	DNx-i kodeerimine
 	FFmpeg-compatible (for FFmpeg-based tools)	FFmpegiga ühilduv (FFmpegil põhinevatele tööriistadele)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Väljas: kodeeritud SMPTE ST 2019-1 järgi. Sees: kodeeritud nii, nagu FFmpeg DNx-i kirjutab, FFmpegil põhinevatele tööriistadele.
+	Average	Keskmine
+	Preserve Luminance	Säilita heledus
+	Spill Suppress	Värvileke summutus
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Kiirendus ülesannete kaupa
+	Accelerators (GPU / NPU)	Kiirendid (GPU / NPU)
+	Accelerators (GPU / NPU)…	Kiirendid (GPU / NPU)…
+	Codec	Koodek
+	Decode	Dekodeerimine
+	Decoding & Encoding	Dekodeerimine ja kodeerimine
+	Decoding & Encoding…	Dekodeerimine ja kodeerimine…
+	Detect Again	Tuvasta uuesti
+	Detecting…	Tuvastamine…
+	Detection failed: {error}	Tuvastamine nurjus: {error}
+	Driver	Draiver
+	Encode	Kodeerimine
+	Export ▸ {format}	Eksport ▸ {format}
+	GStreamer backend: not available ({reason})	GStreameri taustaprogramm: pole saadaval ({reason})
+	GStreamer backend: not part of this build	GStreameri taustaprogramm: pole selles järgus
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreameri taustaprogramm: {version} (varuvariant failidele, mida CFA4 ise ei ava)
+	General compute	Üldarvutused
+	Hardware & Devices	Riistvara ja seadmed
+	Hardware decode	Riistvaraline dekodeerimine
+	Hardware decoder: {name}	Riistvaraline dekooder: {name}
+	Hardware only	Ainult riistvaraliselt
+	Local AI	Kohalik tehisaru
+	Local AI (speech, voices)	Kohalik tehisaru (kõne, hääled)
+	Media & Playback	Meedia ja taasesitus
+	No GPU or NPU found: everything runs on the CPU.	GPU-d ega NPU-d ei leitud: kõik töötab protsessoril.
+	Node	Sõlm
+	Not used	Pole kasutusel
+	Notes	Märkused
+	On this machine	Selles arvutis
+	PCI ID	PCI ID
+	Preview, compositing and effects	Eelvaade, komposiit ja efektid
+	Software	Tarkvara
+	Tried in this order	Prooviti selles järjekorras
+	Unknown device	Tundmatu seade
+	Vendor	Tootja
+	Video decoding	Video dekodeerimine
+	Video encoding	Video kodeerimine
+	failed while running	nurjus töö ajal
+	left out by the preference	jäeti eelistuse tõttu välja
+	no answer	vastus puudub
+	no suitable device	sobiv seade puudub
+	not found	ei leitud
+	not implemented yet	pole veel teostatud
+	not in this build	pole selles järgus
+	switched off in the settings	seadetes välja lülitatud
+	vendor-locked backends are switched off	tootjaga seotud taustaprogrammid on välja lülitatud
+	Bi Linear X	Bilineaarne X
+	Bi Linear Y	Bilineaarne Y
+	Burst	Purse
+	Checkerboard Small	Väike malelaud
+	Clock	Kell
+	Cloud	Pilv
+	Curtain	Eesriie
+	Diagonal (built in)	Diagonaal (sisseehitatud)
+	Horizontal Blinds	Horisontaalsed ribakardinad
+	Linear X	Lineaarne X
+	Linear Y	Lineaarne Y
+	Luma Mask	Heleduse mask
+	Radial Bars	Radiaalribad
+	Spiral	Spiraal
+	Spiral2	Spiraal 2
+	Square2	Ruut 2
+	Square2 Bars	Ruut 2 ribad
+	Symmetric Clock	Sümmeetriline kell
+	Check Project…	Kontrolli projekti…
+	Repair…	Paranda…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Esmalt salvestatakse selle paketi täpne koopia kausta {snapshot}, koos räsimanifesti ja paranduslogiga. Seejärel eksporditakse praegune projekt uuesti nimega {package}. Pakett ja selle aruanne ei muutu. Kas jätkata?
+	Repair started: {package} (exact copy: {snapshot})	Parandus algas: {package} (täpne koopia: {snapshot})
+	Repair failed: {error}	Parandus ebaõnnestus: {error}
+	the engine sent no plan	mootor ei saatnud plaani
+	Accept the licence first.	Kõigepealt nõustu litsentsiga.
+	Analysis cancelled.	Analüüs katkestati.
+	Analysis failed.	Analüüs ebaõnnestus.
+	Analyzing…	Analüüsin…
+	Automatic threshold	Automaatne lävi
+	Clear silence markers	Tühjenda vaikuse markerid
+	DVD-Video folder	DVD-Video kaust
+	Detector:	Detektor:
+	Download the speech model	Laadi alla kõnemudel
+	Downloading the speech model…	Kõnemudelit laaditakse alla…
+	Energy (level)	Energia (tase)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Riistvaradekooder: puudub ({reason}). Paigalda oma GPU tootja draiver (NVIDIA: omandidraiver; AMD / Intel: VA-API draiver), et dekodeerida H.264 ja HEVC riistvaraliselt.
+	I have read the model's licence and accept it	Olen mudeli litsentsi läbi lugenud ja nõustun sellega
+	Mark only	Ainult märgi
+	Marked only: nothing was deleted.	Ainult märgitud: midagi ei kustutatud.
+	Minimum silence:	Minimaalne vaikus:
+	Mode:	Režiim:
+	No region is checked.	Ühtegi piirkonda pole märgitud.
+	No silence found with these settings.	Nende seadetega ei leitud vaikust.
+	Padding:	Varu:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Kirjutuskaitstud: CFA4 loetleb süsteemi teatatud GPU-d ja NPU-d ega muuda siin midagi. Iga töö jookseb ka protsessoril, kui ükski kiirendi seda üle ei võta.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Kirjutuskaitstud: mida CFA4 siin dekodeerib ja kodeerib. Tema oma tarkvarakodekid töötavad alati; riistvaradekooder võtab toetatud voogusid, kuni riistvaraline dekodeerimine on sees, ja annab vea korral tarkvarale tagasi.
+	Remove Silence…	Eemalda vaikus…
+	Remove selected	Eemalda valitud
+	Ripple (close the gaps)	Ripple (sulge lüngad)
+	Scope:	Ulatus:
+	Select a finding first.	Vali kõigepealt leid.
+	Select all	Vali kõik
+	Select an event first.	Vali kõigepealt sündmus.
+	Select an event or a finding and press Show Frame.	Vali sündmus või leid ja vajuta Näita kaadrit.
+	Select none	Tühista valik
+	Selected clips	Valitud klipid
+	Sequence Profile	Järjestuse profiil
+	Sequence Profile:	Järjestuse profiil:
+	Show Frame	Näita kaadrit
+	Silence markers cleared.	Vaikuse markerid tühjendatud.
+	Silent regions (checked ones are removed):	Vaiksed piirkonnad (märgitud eemaldatakse):
+	Speech model (Silero VAD)	Kõnemudel (Silero VAD)
+	The file's length is unknown.	Faili pikkus on teadmata.
+	The picture is unavailable.	Pilt pole saadaval.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Kõnemudelit ({mb} MB, {licence}) pole alla laaditud: loe litsentsi, nõustu sellega ja laadi alla.
+	The speech model is installed.	Kõnemudel on paigaldatud.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Kõnemudelit pole alla laaditud: nõustu selle litsentsiga ja laadi alla või kasuta energiadetektorit.
+	The speech model was downloaded.	Kõnemudel laaditi alla.
+	The time code is not a time in this file (HH:MM:SS:FF).	Ajakood ei ole aeg selles failis (HH:MM:SS:FF).
+	This build has no speech-model detector.	Selles järgus pole kõnemudeli detektorit.
+	This entry has no time code to show.	Sellel kirjel pole kuvatavat ajakoodi.
+	Threshold:	Lävi:
+	Time code {tc}	Ajakood {tc}
+	Track of the selected clips	Valitud klippide rada
+	Whole sequence	Kogu järjestus
+	{n} regions removed	{n} piirkonda eemaldatud
+	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
+	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s

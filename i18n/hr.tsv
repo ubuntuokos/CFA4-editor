@@ -3528,6 +3528,8 @@
 	Broadcast	Emitiranje
 	Cancel Dynamic Trim	Odustani od dinamičkog skraćivanja
 	Cancel Queued Export	Otkaži izvoz u redu
+	Pause Queued Export	Pauziraj izvoz u redu
+	Resume Queued Export	Nastavi izvoz u redu
 	Center align text	Centriraj tekst
 	Change Mask	Promijeni masku
 	Clear All Events	Očisti sve događaje
@@ -4144,6 +4146,32 @@ export.summary	Low	niska
 	Triangle	Trokut
 	Stop	Zaustavi
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	Sferni video od 360°
+	A profile is already called “{name}”.	Profil s nazivom „{name}” već postoji.
+	Applied sequence profile “{name}”	Primijenjen profil sekvence „{name}”
+	Apply to Sequence	Primijeni na sekvencu
+	Built-in profiles are kept: this is saved as a new profile.	Ugrađeni profili ostaju nepromijenjeni: ovo se sprema kao novi profil.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	Sekvence u CFA4 su progresivne: primjenom profila zadržavaju se veličina i brzina
+	Deleted sequence profile “{name}”	Izbrisan profil sekvence „{name}”
+	Display Aspect Ratio:	Omjer stranica prikaza:
+	Edit Sequence Profile	Uredi profil sekvence
+	Enter a description.	Unesite opis.
+	Interlaced	Isprepleteno
+	New Sequence Profile	Novi profil sekvence
+	New…	Novo…
+	Saved sequence profile “{name}”	Spremljen profil sekvence „{name}”
+	Sequence Profiles	Profili sekvenci
+	Sequence Profiles…	Profili sekvenci…
+	The description must be at most {n} characters.	Opis može imati najviše {n} znakova.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Omjer stranica prikaza ne odgovara veličini kadra i omjeru stranica piksela.
+	The frame is too large.	Kadar je prevelik.
+	The frame rate must be at most 1000 fps.	Brzina kadrova može biti najviše 1000 fps.
+	The pixel aspect ratio must be at most 8:1 either way.	Omjer stranica piksela ne smije biti veći od 8:1 ni u jednom smjeru.
+	not supported by CFA4 sequences yet: {what}	sekvence u CFA4 još ne podržavaju: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, prikaz {dn}:{dd}, pikseli {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Video alati
 	Audio Tools	Audio alati
@@ -4601,6 +4629,12 @@ export.summary	Low	niska
 	software backend: {reason}	softverska pozadina: {reason}
 	Start studio	Pokreni studio
 	Stop studio	Zaustavi studio
+	Live Studio	Studio uživo
+	Live Studio…	Studio uživo…
+	Scenes	Scene
+	Sources	Izvori
+	Visible	Vidljivo
+	Add a scene, then a source to it.	Dodajte scenu, a zatim izvor u nju.
 	Add Studio Scene	Dodaj scenu studija
 	Live	Uživo
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5001,3 +5035,131 @@ export.summary	Low	niska
 	DNx Coding	DNx kodiranje
 	FFmpeg-compatible (for FFmpeg-based tools)	Kompatibilno s FFmpegom (za alate temeljene na FFmpegu)
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Isključeno: kodirano prema SMPTE ST 2019-1. Uključeno: kodirano kako FFmpeg zapisuje DNx, za alate izgrađene na FFmpegu.
+	Average	Prosjek
+	Preserve Luminance	Sačuvaj osvjetljenje
+	Spill Suppress	Potiskivanje prelijevanja
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Ubrzanje po zadatku
+	Accelerators (GPU / NPU)	Akceleratori (GPU / NPU)
+	Accelerators (GPU / NPU)…	Akceleratori (GPU / NPU)…
+	Codec	Kodek
+	Decode	Dekodiranje
+	Decoding & Encoding	Dekodiranje i kodiranje
+	Decoding & Encoding…	Dekodiranje i kodiranje…
+	Detect Again	Ponovno otkrij
+	Detecting…	Otkrivanje…
+	Detection failed: {error}	Otkrivanje nije uspjelo: {error}
+	Driver	Upravljački program
+	Encode	Kodiranje
+	Export ▸ {format}	Izvoz ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer pozadina: nije dostupna ({reason})
+	GStreamer backend: not part of this build	GStreamer pozadina: nije dio ove verzije
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer pozadina: {version} (zamjena za datoteke koje CFA4 ne otvara sam)
+	General compute	Opće računanje
+	Hardware & Devices	Hardver i uređaji
+	Hardware decode	Hardversko dekodiranje
+	Hardware decoder: {name}	Hardverski dekoder: {name}
+	Hardware only	Samo hardverski
+	Local AI	Lokalna UI
+	Local AI (speech, voices)	Lokalna UI (govor, glasovi)
+	Media & Playback	Mediji i reprodukcija
+	No GPU or NPU found: everything runs on the CPU.	Nije pronađen GPU ni NPU: sve radi na procesoru.
+	Node	Čvor
+	Not used	Nije korišteno
+	Notes	Napomene
+	On this machine	Na ovom računalu
+	PCI ID	PCI ID
+	Preview, compositing and effects	Pregled, kompozicija i efekti
+	Software	Softver
+	Tried in this order	Isprobano ovim redoslijedom
+	Unknown device	Nepoznat uređaj
+	Vendor	Proizvođač
+	Video decoding	Dekodiranje videa
+	Video encoding	Kodiranje videa
+	failed while running	nije uspjelo tijekom rada
+	left out by the preference	izostavljeno zbog postavke
+	no answer	nema odgovora
+	no suitable device	nema prikladnog uređaja
+	not found	nije pronađeno
+	not implemented yet	još nije implementirano
+	not in this build	nije dio ove verzije
+	switched off in the settings	isključeno u postavkama
+	vendor-locked backends are switched off	pozadine vezane uz proizvođača su isključene
+	Bi Linear X	Bilinearno X
+	Bi Linear Y	Bilinearno Y
+	Burst	Prasak
+	Checkerboard Small	Mala šahovnica
+	Clock	Sat
+	Cloud	Oblak
+	Curtain	Zavjesa
+	Diagonal (built in)	Dijagonala (ugrađena)
+	Horizontal Blinds	Vodoravne žaluzine
+	Linear X	Linearno X
+	Linear Y	Linearno Y
+	Luma Mask	Maska luminancije
+	Radial Bars	Radijalne trake
+	Spiral	Spirala
+	Spiral2	Spirala 2
+	Square2	Kvadrat 2
+	Square2 Bars	Kvadrat 2 trake
+	Symmetric Clock	Simetrični sat
+	Check Project…	Provjeri projekt…
+	Repair…	Popravi…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Prvo se čuva točna kopija ovog paketa u {snapshot}, s manifestom sažetaka i zapisnikom popravaka. Zatim se trenutni projekt ponovno izvozi kao {package}. Paket i njegovo izvješće ne mijenjaju se. Nastaviti?
+	Repair started: {package} (exact copy: {snapshot})	Popravak je pokrenut: {package} (točna kopija: {snapshot})
+	Repair failed: {error}	Popravak nije uspio: {error}
+	the engine sent no plan	mehanizam nije poslao plan
+	Accept the licence first.	Najprije prihvatite licencu.
+	Analysis cancelled.	Analiza je otkazana.
+	Analysis failed.	Analiza nije uspjela.
+	Analyzing…	Analiziranje…
+	Automatic threshold	Automatski prag
+	Clear silence markers	Očisti oznake tišine
+	DVD-Video folder	Mapa DVD-Video
+	Detector:	Detektor:
+	Download the speech model	Preuzmi model govora
+	Downloading the speech model…	Preuzimanje modela govora…
+	Energy (level)	Energija (razina)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Hardverski dekoder: nema ({reason}). Instalirajte upravljački program proizvođača svoje GPU-a (NVIDIA: vlasnički upravljački program; AMD / Intel: VA-API upravljački program) kako biste H.264 i HEVC dekodirali hardverski.
+	I have read the model's licence and accept it	Pročitao sam licencu modela i prihvaćam je
+	Mark only	Samo označi
+	Marked only: nothing was deleted.	Samo označeno: ništa nije izbrisano.
+	Minimum silence:	Najmanja tišina:
+	Mode:	Način:
+	No region is checked.	Nijedno područje nije označeno.
+	No silence found with these settings.	S ovim postavkama nije pronađena tišina.
+	Padding:	Margina:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Samo za čitanje: CFA4 popisuje GPU-ove i NPU-ove koje sustav prijavljuje i ovdje ništa ne mijenja. Svaki se posao izvodi i na CPU-u kada ga nijedan akcelerator ne može preuzeti.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Samo za čitanje: što CFA4 ovdje dekodira i kodira. Njegovi vlastiti softverski kodeci uvijek rade; hardverski dekoder preuzima tokove koje podržava dok je hardversko dekodiranje uključeno i pri svakoj pogrešci ih vraća softveru.
+	Remove Silence…	Ukloni tišinu…
+	Remove selected	Ukloni odabrano
+	Ripple (close the gaps)	Ripple (zatvori praznine)
+	Scope:	Opseg:
+	Select a finding first.	Najprije odaberite nalaz.
+	Select all	Odaberi sve
+	Select an event first.	Najprije odaberite događaj.
+	Select an event or a finding and press Show Frame.	Odaberite događaj ili nalaz i pritisnite Prikaži sličicu.
+	Select none	Poništi odabir
+	Selected clips	Odabrani klipovi
+	Sequence Profile	Profil sekvence
+	Sequence Profile:	Profil sekvence:
+	Show Frame	Prikaži sličicu
+	Silence markers cleared.	Oznake tišine očišćene.
+	Silent regions (checked ones are removed):	Tiha područja (označena se uklanjaju):
+	Speech model (Silero VAD)	Model govora (Silero VAD)
+	The file's length is unknown.	Duljina datoteke nije poznata.
+	The picture is unavailable.	Slika nije dostupna.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Model govora ({mb} MB, {licence}) nije preuzet: pročitajte licencu, prihvatite je i preuzmite.
+	The speech model is installed.	Model govora je instaliran.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Model govora nije preuzet: prihvatite njegovu licencu i preuzmite ga ili upotrijebite detektor energije.
+	The speech model was downloaded.	Model govora je preuzet.
+	The time code is not a time in this file (HH:MM:SS:FF).	Vremenski kod nije vrijeme u ovoj datoteci (HH:MM:SS:FF).
+	This build has no speech-model detector.	Ova inačica nema detektor s modelom govora.
+	This entry has no time code to show.	Ovaj unos nema vremenski kod za prikaz.
+	Threshold:	Prag:
+	Time code {tc}	Vremenski kod {tc}
+	Track of the selected clips	Staza odabranih klipova
+	Whole sequence	Cijela sekvenca
+	{n} regions removed	Uklonjeno područja: {n}
+	{n} silent regions, {s} s in all	Tihih područja: {n}, ukupno {s} s
+	{n}: {start} s, {dur} s long	{n}: {start} s, duljina {dur} s
