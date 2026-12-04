@@ -3484,6 +3484,8 @@
 	Broadcast	ప్రసారం
 	Cancel Dynamic Trim	డైనమిక్ ట్రిమ్‌ను రద్దు చేయి
 	Cancel Queued Export	క్యూలోని ఎగుమతిని రద్దు చేయి
+	Pause Queued Export	క్యూలోని ఎగుమతిని పాజ్ చేయి
+	Resume Queued Export	క్యూలోని ఎగుమతిని కొనసాగించు
 	Center align text	టెక్స్ట్‌ను మధ్యకు సమలేఖనం చేయి
 	Change Mask	మాస్క్‌ను మార్చు
 	Clear All Events	అన్ని ఈవెంట్‌లను తొలగించు
@@ -4148,6 +4150,32 @@ export.summary	Low	తక్కువ
 	Width	వెడల్పు
 	Application	అప్లికేషన్
 # Qt GUI strings from main, 2026-11-11 (MPEG-2 field order)
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	360° గోళాకార వీడియో
+	A profile is already called “{name}”.	“{name}” అనే ప్రొఫైల్ ఇప్పటికే ఉంది.
+	Applied sequence profile “{name}”	సీక్వెన్స్ ప్రొఫైల్ “{name}” వర్తింపజేయబడింది
+	Apply to Sequence	సీక్వెన్స్‌కు వర్తింపజేయి
+	Built-in profiles are kept: this is saved as a new profile.	అంతర్నిర్మిత ప్రొఫైల్‌లు మారవు: ఇది కొత్త ప్రొఫైల్‌గా సేవ్ అవుతుంది.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	CFA4 సీక్వెన్స్‌లు ప్రోగ్రెసివ్: ప్రొఫైల్‌ను వర్తింపజేసినా వాటి పరిమాణం, రేటు మారవు
+	Deleted sequence profile “{name}”	సీక్వెన్స్ ప్రొఫైల్ “{name}” తొలగించబడింది
+	Display Aspect Ratio:	ప్రదర్శన కారక నిష్పత్తి:
+	Edit Sequence Profile	సీక్వెన్స్ ప్రొఫైల్‌ను సవరించు
+	Enter a description.	వివరణను నమోదు చేయండి.
+	Interlaced	ఇంటర్‌లేస్డ్
+	New Sequence Profile	కొత్త సీక్వెన్స్ ప్రొఫైల్
+	New…	కొత్తది…
+	Saved sequence profile “{name}”	సీక్వెన్స్ ప్రొఫైల్ “{name}” సేవ్ చేయబడింది
+	Sequence Profiles	సీక్వెన్స్ ప్రొఫైల్‌లు
+	Sequence Profiles…	సీక్వెన్స్ ప్రొఫైల్‌లు…
+	The description must be at most {n} characters.	వివరణ గరిష్ఠంగా {n} అక్షరాలు ఉండాలి.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	ప్రదర్శన కారక నిష్పత్తి ఫ్రేమ్ పరిమాణం, పిక్సెల్ కారక నిష్పత్తితో సరిపోలడం లేదు.
+	The frame is too large.	ఫ్రేమ్ చాలా పెద్దదిగా ఉంది.
+	The frame rate must be at most 1000 fps.	ఫ్రేమ్ రేటు గరిష్ఠంగా 1000 fps ఉండాలి.
+	The pixel aspect ratio must be at most 8:1 either way.	పిక్సెల్ కారక నిష్పత్తి ఏ దిశలోనైనా 8:1 మించకూడదు.
+	not supported by CFA4 sequences yet: {what}	CFA4 సీక్వెన్స్‌లలో ఇంకా మద్దతు లేదు: {what}
+	{rate} fps	{rate} fps
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, ప్రదర్శన {dn}:{dd}, పిక్సెల్‌లు {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	వీడియో సాధనాలు
 	Audio Tools	ఆడియో సాధనాలు
@@ -4605,6 +4633,12 @@ export.summary	Low	తక్కువ
 	software backend: {reason}	సాఫ్ట్‌వేర్ బ్యాకెండ్: {reason}
 	Start studio	స్టూడియోను ప్రారంభించు
 	Stop studio	స్టూడియోను ఆపు
+	Live Studio	లైవ్ స్టూడియో
+	Live Studio…	లైవ్ స్టూడియో…
+	Scenes	సన్నివేశాలు
+	Sources	మూలాలు
+	Visible	కనిపిస్తుంది
+	Add a scene, then a source to it.	ఒక సన్నివేశాన్ని, ఆపై దానికి ఒక మూలాన్ని జోడించండి.
 	Add Studio Scene	స్టూడియో దృశ్యాన్ని జోడించు
 	Live	ప్రత్యక్షం
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5003,3 +5037,133 @@ export.summary	Low	తక్కువ
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	ఆఫ్: SMPTE ST 2019-1 ప్రకారం ఎన్‌కోడ్ అవుతుంది. ఆన్: FFmpeg DNx ను రాసే విధంగా ఎన్‌కోడ్ అవుతుంది, FFmpeg ఆధారిత సాధనాల కోసం.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్ (NVIDIA డ్రైవర్ 610 లేదా కొత్తది)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్: NVIDIA డీకోడర్ ప్రతి చిత్రాన్ని నేరుగా CUDA శ్రేణిలోకి రాస్తుంది. డ్రైవర్ (610 లేదా కొత్తది) మరియు స్ట్రీమ్ అనుమతించిన చోట మాత్రమే ఇది ఉపయోగించబడుతుంది; లేకపోతే, సెటప్ విఫలమైనా, NVDEC మునుపటిలాగే పనిచేస్తుంది.
+	Average	సగటు
+	Preserve Luminance	ప్రకాశాన్ని కాపాడు
+	Spill Suppress	స్పిల్ అణచివేత
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	పని వారీగా వేగవర్ధనం
+	Accelerators (GPU / NPU)	వేగవర్ధకాలు (GPU / NPU)
+	Accelerators (GPU / NPU)…	వేగవర్ధకాలు (GPU / NPU)…
+	Codec	కోడెక్
+	Decode	డీకోడ్
+	Decoding & Encoding	డీకోడింగ్ మరియు ఎన్‌కోడింగ్
+	Decoding & Encoding…	డీకోడింగ్ మరియు ఎన్‌కోడింగ్…
+	Detect Again	మళ్లీ గుర్తించు
+	Detecting…	గుర్తిస్తోంది…
+	Detection failed: {error}	గుర్తింపు విఫలమైంది: {error}
+	Driver	డ్రైవర్
+	Encode	ఎన్‌కోడ్
+	Export ▸ {format}	ఎగుమతి ▸ {format}
+	GStreamer backend: not available ({reason})	GStreamer బ్యాకెండ్: అందుబాటులో లేదు ({reason})
+	GStreamer backend: not part of this build	GStreamer బ్యాకెండ్: ఈ బిల్డ్‌లో భాగం కాదు
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	GStreamer బ్యాకెండ్: {version} (CFA4 స్వయంగా తెరవని ఫైళ్ల కోసం ప్రత్యామ్నాయం)
+	General compute	సాధారణ గణన
+	Hardware & Devices	హార్డ్‌వేర్ మరియు పరికరాలు
+	Hardware decode	హార్డ్‌వేర్ డీకోడ్
+	Hardware decoder: {name}	హార్డ్‌వేర్ డీకోడర్: {name}
+	Hardware only	హార్డ్‌వేర్ మాత్రమే
+	Local AI	స్థానిక AI
+	Local AI (speech, voices)	స్థానిక AI (ప్రసంగం, స్వరాలు)
+	Media & Playback	మీడియా మరియు ప్లేబ్యాక్
+	No GPU or NPU found: everything runs on the CPU.	GPU లేదా NPU కనబడలేదు: అన్నీ CPU పై నడుస్తాయి.
+	Node	నోడ్
+	Not used	ఉపయోగంలో లేదు
+	Notes	గమనికలు
+	On this machine	ఈ యంత్రంలో
+	PCI ID	PCI ID
+	Preview, compositing and effects	ప్రివ్యూ, కంపోజిటింగ్ మరియు ఎఫెక్ట్‌లు
+	Software	సాఫ్ట్‌వేర్
+	Tried in this order	ఈ క్రమంలో ప్రయత్నించబడింది
+	Unknown device	తెలియని పరికరం
+	Vendor	తయారీదారు
+	Video decoding	వీడియో డీకోడింగ్
+	Video encoding	వీడియో ఎన్‌కోడింగ్
+	failed while running	నడుస్తున్నప్పుడు విఫలమైంది
+	left out by the preference	ప్రాధాన్యత వల్ల వదిలివేయబడింది
+	no answer	జవాబు లేదు
+	no suitable device	తగిన పరికరం లేదు
+	not found	కనబడలేదు
+	not implemented yet	ఇంకా అమలు చేయలేదు
+	not in this build	ఈ బిల్డ్‌లో భాగం కాదు
+	switched off in the settings	సెట్టింగ్‌లలో ఆపివేయబడింది
+	vendor-locked backends are switched off	తయారీదారుకు కట్టుబడిన బ్యాకెండ్‌లు ఆపివేయబడ్డాయి
+	Bi Linear X	ద్విరేఖీయ X
+	Bi Linear Y	ద్విరేఖీయ Y
+	Burst	విస్ఫోటనం
+	Checkerboard Small	చిన్న చదరంగం బోర్డు
+	Clock	గడియారం
+	Cloud	మేఘం
+	Curtain	తెర
+	Diagonal (built in)	వికర్ణం (అంతర్నిర్మిత)
+	Horizontal Blinds	క్షితిజ సమాంతర బ్లైండ్లు
+	Linear X	రేఖీయ X
+	Linear Y	రేఖీయ Y
+	Luma Mask	లూమా మాస్క్
+	Radial Bars	వృత్తాకార పట్టీలు
+	Spiral	సర్పిలం
+	Spiral2	సర్పిలం 2
+	Square2	చతురస్రం 2
+	Square2 Bars	చతురస్రం 2 పట్టీలు
+	Symmetric Clock	సౌష్టవ గడియారం
+	Check Project…	ప్రాజెక్ట్‌ను తనిఖీ చేయండి…
+	Repair…	మరమ్మతు…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	ముందుగా ఈ ప్యాకేజీ యొక్క ఖచ్చితమైన కాపీని హ్యాష్ మానిఫెస్ట్ మరియు మరమ్మతు లాగ్‌తో {snapshot}లో భద్రపరుస్తారు. ఆ తర్వాత ప్రస్తుత ప్రాజెక్ట్‌ను {package}గా మళ్లీ ఎగుమతి చేస్తారు. ప్యాకేజీ మరియు దాని నివేదిక మారవు. కొనసాగించాలా?
+	Repair started: {package} (exact copy: {snapshot})	మరమ్మతు ప్రారంభమైంది: {package} (ఖచ్చితమైన కాపీ: {snapshot})
+	Repair failed: {error}	మరమ్మతు విఫలమైంది: {error}
+	the engine sent no plan	ఇంజిన్ ప్రణాళికను పంపలేదు
+	Accept the licence first.	ముందుగా లైసెన్స్‌ను అంగీకరించండి.
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. 	ఈ ప్యాకేజీ యొక్క ఖచ్చితమైన కాపీ ముందుగా {snapshot}లో హాష్ మానిఫెస్ట్ మరియు మరమ్మతు లాగ్‌తో భద్రపరచబడుతుంది. 
+	Analysis cancelled.	విశ్లేషణ రద్దు చేయబడింది.
+	Analysis failed.	విశ్లేషణ విఫలమైంది.
+	Analyzing…	విశ్లేషిస్తోంది…
+	Automatic threshold	స్వయంచాలక థ్రెషోల్డ్
+	Clear silence markers	నిశ్శబ్ద మార్కర్లను తొలగించు
+	DVD-Video folder	DVD-వీడియో ఫోల్డర్
+	Detector:	డిటెక్టర్:
+	Download the speech model	స్పీచ్ మోడల్‌ను డౌన్‌లోడ్ చేయి
+	Downloading the speech model…	స్పీచ్ మోడల్‌ను డౌన్‌లోడ్ చేస్తోంది…
+	Energy (level)	శక్తి (స్థాయి)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	హార్డ్‌వేర్ డీకోడర్: ఏదీ లేదు ({reason}). H.264 మరియు HEVCని హార్డ్‌వేర్‌లో డీకోడ్ చేయడానికి మీ GPU విక్రేత డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి (NVIDIA: ప్రొప్రైటరీ డ్రైవర్; AMD / Intel: VA-API డ్రైవర్).
+	I have read the model's licence and accept it	నేను మోడల్ లైసెన్స్‌ను చదివి అంగీకరిస్తున్నాను
+	Mark only	మార్క్ చేయడం మాత్రమే
+	Marked only: nothing was deleted.	మార్క్ చేయబడింది మాత్రమే: ఏదీ తొలగించబడలేదు.
+	Minimum silence:	కనీస నిశ్శబ్దం:
+	Mode:	మోడ్:
+	No region is checked.	ఏ ప్రాంతమూ ఎంచుకోబడలేదు.
+	No silence found with these settings.	ఈ సెట్టింగ్‌లతో నిశ్శబ్దం కనుగొనబడలేదు.
+	Padding:	ప్యాడింగ్:
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించే GPUలు మరియు NPUలను CFA4 జాబితా చేస్తుంది, ఇక్కడ ఏమీ మార్చదు. ఏ యాక్సిలరేటర్ తీసుకోలేనప్పుడు ప్రతి జాబ్ CPUలో కూడా నడుస్తుంది.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	చదవడానికి మాత్రమే: CFA4 ఇక్కడ ఏమి డీకోడ్ మరియు ఎన్‌కోడ్ చేస్తుంది. దాని స్వంత సాఫ్ట్‌వేర్ కోడెక్‌లు ఎల్లప్పుడూ పనిచేస్తాయి; హార్డ్‌వేర్ డీకోడింగ్ ఆన్‌లో ఉన్నప్పుడు హార్డ్‌వేర్ డీకోడర్ అది మద్దతిచ్చే స్ట్రీమ్‌లను తీసుకుంటుంది, ఏదైనా లోపం వస్తే సాఫ్ట్‌వేర్‌కు తిరిగి అప్పగిస్తుంది.
+	Remove Silence	నిశ్శబ్దాన్ని తొలగించు
+	Remove Silence…	నిశ్శబ్దాన్ని తొలగించు…
+	Remove selected	ఎంచుకున్నవాటిని తొలగించు
+	Ripple (close the gaps)	రిపుల్ (ఖాళీలను మూసివేయి)
+	Scope:	పరిధి:
+	Select a finding first.	ముందుగా ఒక ఫలితాన్ని ఎంచుకోండి.
+	Select all	అన్నీ ఎంచుకో
+	Select an event first.	ముందుగా ఒక ఈవెంట్‌ను ఎంచుకోండి.
+	Select an event or a finding and press Show Frame.	ఒక ఈవెంట్ లేదా ఫలితాన్ని ఎంచుకుని ఫ్రేమ్ చూపించు నొక్కండి.
+	Select none	ఏదీ ఎంచుకోవద్దు
+	Selected clips	ఎంచుకున్న క్లిప్‌లు
+	Show Frame	ఫ్రేమ్ చూపించు
+	Silence markers cleared.	నిశ్శబ్ద మార్కర్లు తొలగించబడ్డాయి.
+	Silent regions (checked ones are removed):	నిశ్శబ్ద ప్రాంతాలు (టిక్ చేసినవి తొలగించబడతాయి):
+	Speech model (Silero VAD)	స్పీచ్ మోడల్ (Silero VAD)
+	The file's length is unknown.	ఫైల్ నిడివి తెలియదు.
+	The picture is unavailable.	చిత్రం అందుబాటులో లేదు.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	స్పీచ్ మోడల్ ({mb} MB, {licence}) డౌన్‌లోడ్ కాలేదు: లైసెన్స్ చదివి, అంగీకరించి, డౌన్‌లోడ్ చేయండి.
+	The speech model is installed.	స్పీచ్ మోడల్ ఇన్‌స్టాల్ చేయబడింది.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	స్పీచ్ మోడల్ డౌన్‌లోడ్ కాలేదు: దాని లైసెన్స్‌ను అంగీకరించి డౌన్‌లోడ్ చేయండి, లేదా శక్తి డిటెక్టర్‌ను ఉపయోగించండి.
+	The speech model was downloaded.	స్పీచ్ మోడల్ డౌన్‌లోడ్ చేయబడింది.
+	The time code is not a time in this file (HH:MM:SS:FF).	ఈ టైమ్ కోడ్ ఈ ఫైల్‌లోని సమయం కాదు (HH:MM:SS:FF).
+	This build has no speech-model detector.	ఈ బిల్డ్‌లో స్పీచ్-మోడల్ డిటెక్టర్ లేదు.
+	This entry has no time code to show.	ఈ ఎంట్రీకి చూపించడానికి టైమ్ కోడ్ లేదు.
+	Threshold:	థ్రెషోల్డ్:
+	Time code {tc}	టైమ్ కోడ్ {tc}
+	Track of the selected clips	ఎంచుకున్న క్లిప్‌ల ట్రాక్
+	Whole sequence	మొత్తం సీక్వెన్స్
+	{n} regions removed	{n} ప్రాంతాలు తొలగించబడ్డాయి
+	{n} silent regions, {s} s in all	{n} నిశ్శబ్ద ప్రాంతాలు, మొత్తం {s} సె
+	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
+	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
+	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
