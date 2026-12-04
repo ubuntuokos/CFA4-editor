@@ -62,7 +62,7 @@ pub fn surface_format(bits: u32) -> c_int {
     if bits == 10 { cudaVideoSurfaceFormat_P016_Opaque } else { cudaVideoSurfaceFormat_NV12_Opaque }
 }
 
-pub(super) fn array_format(bits: u32) -> c_uint {
+pub(crate) fn array_format(bits: u32) -> c_uint {
     if bits == 10 { CU_AD_FORMAT_P016 } else { CU_AD_FORMAT_NV12 }
 }
 

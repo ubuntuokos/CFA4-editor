@@ -65,6 +65,11 @@ impl NvDecoder {
     pub fn fail_after(&mut self, n: u64) {
         self.fail_after = Some(n);
     }
+
+    /// See [`cuvid::Session::set_device_tap`] (the GPU-interop probe).
+    pub(crate) fn set_device_tap(&mut self, tap: Option<cuvid::DeviceTap>) {
+        self.session.set_device_tap(tap);
+    }
 }
 
 fn frames(out: Vec<(i64, cfa4_frame::VideoFrame)>) -> Vec<DecodedFrame> {

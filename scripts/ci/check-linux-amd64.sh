@@ -18,6 +18,7 @@ for script in \
   scripts/dev/audit-gpu-hardware.sh \
   scripts/dev/audit-ffmpeg-hwaccel.sh \
   scripts/dev/measure-nvdec-cuarray.sh \
+  scripts/dev/probe-gpu-interop.sh \
   scripts/dev/recheck-libplacebo.sh \
   scripts/dev/audit-native-media-e2e.sh \
   scripts/dev/setup-dcp-inspect.sh \
@@ -117,6 +118,13 @@ for marker in ("CFA4_NVDEC_CUDA_ARRAY=1", "env -u CFA4_NVDEC_CUDA_ARRAY", "/proc
                "bench-decode", "CFA4_FFMPEG_VERSION", "target/fixtures/nvdec-cuarray"):
     assert marker in nvdec_measure, f"NVDEC CUDA-array measurement missing {marker}"
 assert not re.search(r"^\s*(cargo|apt-get|sudo)\b", nvdec_measure.split("set -euo pipefail", 1)[1], re.M), "the measurement builds and installs nothing"
+# CFA4-GPU-INTEROP-001 M0: the GPU-interop probe runs on the reference machine only.
+interop_probe = (root / "scripts/dev/probe-gpu-interop.sh").read_text()
+assert "probe-gpu-interop.sh" not in workflow, "do not run the physical GPU-interop probe on hosted CI"
+for marker in ("gpu-interop-probe", "/proc/driver/nvidia/version", "A4000", "CUDA_VISIBLE_DEVICES",
+               "CFA4_FFMPEG_VERSION", "target/fixtures/nvdec-cuarray"):
+    assert marker in interop_probe, f"GPU-interop probe missing {marker}"
+assert not re.search(r"^\s*(cargo|apt-get|sudo)\b", interop_probe.split("set -euo pipefail", 1)[1], re.M), "the probe builds and installs nothing"
 native = (root / "python/cfa4_devtools/native_media_e2e.py").read_text()
 nvenc = (root / "crates/platform/src/nvenc/export.rs").read_text()
 platform = (root / "crates/platform/src/lib.rs").read_text()
