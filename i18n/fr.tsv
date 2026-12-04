@@ -3028,6 +3028,8 @@
 	CBR	CBR
 	Cancel Dynamic Trim	Annuler le rognage dynamique
 	Cancel Queued Export	Annuler l'exportation en file d'attente
+	Pause Queued Export	Suspendre l'exportation en file d'attente
+	Resume Queued Export	Reprendre l'exportation en file d'attente
 	Center Left	Centre gauche
 	Center Right	Centre droit
 	Center align text	Centrer le texte
@@ -4147,6 +4149,32 @@
 	None (RFC 5646 tag, e.g. en-US)	Aucune (balise RFC 5646, p. ex. fr-FR)
 	ISDCF name	Nom ISDCF
 	Name the DCP folder by the Digital Cinema Naming Convention	Nommer le dossier DCP selon la Digital Cinema Naming Convention
+
+# Qt GUI: sequence profiles (#886, port of #529). Same clean-room rule.
+	360° spherical video	Vidéo sphérique 360°
+	A profile is already called “{name}”.	Un profil s’appelle déjà « {name} ».
+	Applied sequence profile “{name}”	Profil de séquence « {name} » appliqué
+	Apply to Sequence	Appliquer à la séquence
+	Built-in profiles are kept: this is saved as a new profile.	Les profils intégrés sont conservés : celui-ci est enregistré comme nouveau profil.
+	CFA4 sequences are progressive: applying the profile keeps its size and rate	Les séquences CFA4 sont progressives : l’application du profil conserve leur taille et leur fréquence
+	Deleted sequence profile “{name}”	Profil de séquence « {name} » supprimé
+	Display Aspect Ratio:	Rapport d’affichage :
+	Edit Sequence Profile	Modifier le profil de séquence
+	Enter a description.	Saisissez une description.
+	Interlaced	Entrelacé
+	New Sequence Profile	Nouveau profil de séquence
+	New…	Nouveau…
+	Saved sequence profile “{name}”	Profil de séquence « {name} » enregistré
+	Sequence Profiles	Profils de séquence
+	Sequence Profiles…	Profils de séquence…
+	The description must be at most {n} characters.	La description ne doit pas dépasser {n} caractères.
+	The display aspect ratio does not match the frame size and pixel aspect ratio.	Le rapport d’affichage ne correspond pas à la taille d’image ni au format des pixels.
+	The frame is too large.	L’image est trop grande.
+	The frame rate must be at most 1000 fps.	La fréquence d’images ne doit pas dépasser 1000 i/s.
+	The pixel aspect ratio must be at most 8:1 either way.	Le format des pixels ne doit pas dépasser 8:1 dans un sens ou dans l’autre.
+	not supported by CFA4 sequences yet: {what}	pas encore pris en charge par les séquences CFA4 : {what}
+	{rate} fps	{rate} i/s
+	{w} × {h}, display {dn}:{dd}, pixels {pn}:{pd}	{w} × {h}, affichage {dn}:{dd}, pixels {pn}:{pd}
 # Qt GUI: Tools menu (#868)
 	Video Tools	Outils vidéo
 	Audio Tools	Outils audio
@@ -4604,6 +4632,12 @@
 	software backend: {reason}	moteur logiciel : {reason}
 	Start studio	Démarrer le studio
 	Stop studio	Arrêter le studio
+	Live Studio	Studio en direct
+	Live Studio…	Studio en direct…
+	Scenes	Scènes
+	Sources	Sources
+	Visible	Visible
+	Add a scene, then a source to it.	Ajoutez une scène, puis une source.
 	Add Studio Scene	Ajouter une scène de studio
 	Live	En direct
 # Credits: title, opening, chapter and lower-third pages filled from a graphics template (F10-C16)
@@ -5006,3 +5040,131 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Désactivé : codé selon SMPTE ST 2019-1. Activé : codé comme FFmpeg écrit le DNx, pour les outils fondés sur FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Sortie NVDEC dans des tableaux CUDA (pilote NVIDIA 610 ou plus récent)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Sortie NVDEC dans des tableaux CUDA : le décodeur NVIDIA écrit chaque image directement dans un tableau CUDA. Elle n'est utilisée que là où le pilote (610 ou plus récent) et le flux le permettent ; sinon, et si sa mise en place échoue, NVDEC fonctionne comme avant.
+	Average	Moyenne
+	Preserve Luminance	Conserver la luminance
+	Spill Suppress	Suppression des reflets
+# CFA4-SETTINGS-HW-002: Settings groups, Accelerators and Decoding & Encoding in the Qt editor
+	Acceleration per job	Accélération par tâche
+	Accelerators (GPU / NPU)	Accélérateurs (GPU / NPU)
+	Accelerators (GPU / NPU)…	Accélérateurs (GPU / NPU)…
+	Codec	Codec
+	Decode	Décodage
+	Decoding & Encoding	Décodage et encodage
+	Decoding & Encoding…	Décodage et encodage…
+	Detect Again	Détecter à nouveau
+	Detecting…	Détection…
+	Detection failed: {error}	Échec de la détection : {error}
+	Driver	Pilote
+	Encode	Encodage
+	Export ▸ {format}	Exportation ▸ {format}
+	GStreamer backend: not available ({reason})	Moteur GStreamer : indisponible ({reason})
+	GStreamer backend: not part of this build	Moteur GStreamer : absent de cette version
+	GStreamer backend: {version} (fallback for files CFA4 does not open itself)	Moteur GStreamer : {version} (solution de repli pour les fichiers que CFA4 n’ouvre pas lui-même)
+	General compute	Calcul général
+	Hardware & Devices	Matériel et périphériques
+	Hardware decode	Décodage matériel
+	Hardware decoder: {name}	Décodeur matériel : {name}
+	Hardware only	Matériel uniquement
+	Local AI	IA locale
+	Local AI (speech, voices)	IA locale (parole, voix)
+	Media & Playback	Médias et lecture
+	No GPU or NPU found: everything runs on the CPU.	Aucun GPU ni NPU trouvé : tout s’exécute sur le processeur.
+	Node	Nœud
+	Not used	Non utilisé
+	Notes	Remarques
+	On this machine	Sur cette machine
+	PCI ID	ID PCI
+	Preview, compositing and effects	Aperçu, composition et effets
+	Software	Logiciel
+	Tried in this order	Essayés dans cet ordre
+	Unknown device	Périphérique inconnu
+	Vendor	Fabricant
+	Video decoding	Décodage vidéo
+	Video encoding	Encodage vidéo
+	failed while running	échec pendant l’exécution
+	left out by the preference	écarté par la préférence
+	no answer	aucune réponse
+	no suitable device	aucun périphérique adapté
+	not found	introuvable
+	not implemented yet	pas encore implémenté
+	not in this build	absent de cette version
+	switched off in the settings	désactivé dans les paramètres
+	vendor-locked backends are switched off	les moteurs liés à un fabricant sont désactivés
+	Bi Linear X	Bilinéaire X
+	Bi Linear Y	Bilinéaire Y
+	Burst	Éclatement
+	Checkerboard Small	Petit damier
+	Clock	Horloge
+	Cloud	Nuage
+	Curtain	Rideau
+	Diagonal (built in)	Diagonale (intégrée)
+	Horizontal Blinds	Stores horizontaux
+	Linear X	Linéaire X
+	Linear Y	Linéaire Y
+	Luma Mask	Masque de luma
+	Radial Bars	Barres radiales
+	Spiral	Spirale
+	Spiral2	Spirale 2
+	Square2	Carré 2
+	Square2 Bars	Carré 2 barres
+	Symmetric Clock	Horloge symétrique
+	Check Project…	Vérifier le projet…
+	Repair…	Réparer…
+	An exact copy of this package is kept first, in {snapshot}, with a hash manifest and a repair log. The current project is then exported again as {package}. The package and its report are not changed. Continue?	Une copie exacte de ce paquet est d’abord conservée dans {snapshot}, avec un manifeste de hachages et un journal de réparation. Le projet actuel est ensuite exporté de nouveau sous le nom {package}. Le paquet et son rapport ne sont pas modifiés. Continuer ?
+	Repair started: {package} (exact copy: {snapshot})	Réparation lancée : {package} (copie exacte : {snapshot})
+	Repair failed: {error}	Échec de la réparation : {error}
+	the engine sent no plan	le moteur n’a envoyé aucun plan
+	Accept the licence first.	Acceptez d'abord la licence.
+	Analysis cancelled.	Analyse annulée.
+	Analysis failed.	Échec de l'analyse.
+	Analyzing…	Analyse en cours…
+	Automatic threshold	Seuil automatique
+	Clear silence markers	Effacer les marqueurs de silence
+	DVD-Video folder	Dossier DVD-Vidéo
+	Detector:	Détecteur :
+	Download the speech model	Télécharger le modèle vocal
+	Downloading the speech model…	Téléchargement du modèle vocal…
+	Energy (level)	Énergie (niveau)
+	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Décodeur matériel : aucun ({reason}). Installez le pilote du fabricant de votre GPU (NVIDIA : le pilote propriétaire ; AMD / Intel : le pilote VA-API) pour décoder H.264 et HEVC en matériel.
+	I have read the model's licence and accept it	J'ai lu la licence du modèle et je l'accepte
+	Mark only	Marquer seulement
+	Marked only: nothing was deleted.	Marqué seulement : rien n'a été supprimé.
+	Minimum silence:	Silence minimal :
+	Mode:	Mode :
+	No region is checked.	Aucune région n'est cochée.
+	No silence found with these settings.	Aucun silence trouvé avec ces réglages.
+	Padding:	Marge :
+	Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it.	Lecture seule : CFA4 liste les GPU et NPU signalés par le système et ne change rien ici. Chaque tâche s'exécute aussi sur le CPU lorsqu'aucun accélérateur ne peut la prendre.
+	Read-only: what CFA4 decodes and encodes here. Its own software codecs always work; a hardware decoder takes the streams it supports while Hardware decoding is on, and hands back to software on any error.	Lecture seule : ce que CFA4 décode et encode ici. Ses propres codecs logiciels fonctionnent toujours ; un décodeur matériel prend les flux qu'il gère tant que le décodage matériel est activé, et repasse au logiciel à la moindre erreur.
+	Remove Silence…	Supprimer les silences…
+	Remove selected	Supprimer la sélection
+	Ripple (close the gaps)	Ripple (refermer les vides)
+	Scope:	Portée :
+	Select a finding first.	Sélectionnez d'abord un résultat.
+	Select all	Tout sélectionner
+	Select an event first.	Sélectionnez d'abord un événement.
+	Select an event or a finding and press Show Frame.	Sélectionnez un événement ou un résultat, puis cliquez sur Afficher l'image.
+	Select none	Ne rien sélectionner
+	Selected clips	Clips sélectionnés
+	Sequence Profile	Profil de séquence
+	Sequence Profile:	Profil de séquence :
+	Show Frame	Afficher l'image
+	Silence markers cleared.	Marqueurs de silence effacés.
+	Silent regions (checked ones are removed):	Régions silencieuses (les régions cochées sont supprimées) :
+	Speech model (Silero VAD)	Modèle vocal (Silero VAD)
+	The file's length is unknown.	La durée du fichier est inconnue.
+	The picture is unavailable.	L'image n'est pas disponible.
+	The speech model ({mb} MB, {licence}) is not downloaded: read the licence, accept it, download it.	Le modèle vocal ({mb} Mo, {licence}) n'est pas téléchargé : lisez la licence, acceptez-la, téléchargez-le.
+	The speech model is installed.	Le modèle vocal est installé.
+	The speech model is not downloaded: accept its licence and download it, or use the energy detector.	Le modèle vocal n'est pas téléchargé : acceptez sa licence et téléchargez-le, ou utilisez le détecteur d'énergie.
+	The speech model was downloaded.	Le modèle vocal a été téléchargé.
+	The time code is not a time in this file (HH:MM:SS:FF).	Ce timecode n'est pas un temps de ce fichier (HH:MM:SS:FF).
+	This build has no speech-model detector.	Cette version n'a pas de détecteur à modèle vocal.
+	This entry has no time code to show.	Cette entrée n'a pas de timecode à afficher.
+	Threshold:	Seuil :
+	Time code {tc}	Timecode {tc}
+	Track of the selected clips	Piste des clips sélectionnés
+	Whole sequence	Séquence entière
+	{n} regions removed	{n} régions supprimées
+	{n} silent regions, {s} s in all	{n} régions silencieuses, {s} s au total
+	{n}: {start} s, {dur} s long	{n} : {start} s, {dur} s de long

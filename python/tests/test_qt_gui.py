@@ -1465,7 +1465,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 19  # every category of prefs.schema, Control Surfaces (ADR-0012) included
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 21  # every category of prefs.schema (Control Surfaces, ADR-0012, included) and the two Qt-only pages (CFA4-SETTINGS-HW-002)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -15284,6 +15284,43 @@ def test_real_engine_live_window(app, tmp_path: Path):
         engine.stop()
 
 
+@pytest.mark.skipif(
+    REAL is None or not (os.environ.get("CFA4_STUDIO_HOST") or (REAL.parent / "cfa4-studio-host").exists()),
+    reason="needs cfa4-cli and cfa4-studio-host (cargo build -p cfa4-cli -p cfa4-studio-host)",
+)
+def test_real_engine_live_studio_workspace(app, tmp_path: Path):
+    """S1c: Graphics and Titles ▸ Live Studio… opens the workspace; a scene and a source made there
+    are engine commands (undoable from the main window) and the program picture shows them."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and "live.studio.window" in win.registry.commands, 60_000)
+        win.invoke("live.studio.window")
+        ws = win.live_studio
+        assert ws is not None and ws.isVisible() and ws.isWindow()
+        ws.auto_start = False
+        ws.preview.backend.setCurrentIndex(ws.preview.backend.findData("software"))
+        ws.add_scene("Main")
+        assert wait_until(app, lambda: ws.scene_list.count() == 1, 30_000)
+        ws.add_source("color", {"color": "#ff0000"})
+        assert wait_until(app, lambda: ws.source_list.count() == 1 and ws.selected_source is not None, 30_000), ws.message.text()
+        ws.preview.start_button.click()
+        assert wait_until(app, lambda: ws.preview._frame is not None, 30_000), ws.preview.status.text()
+        assert wait_until(app, lambda: ws.preview._frame is not None and ws.preview._frame.pixelColor(10, 10).red() == 255, 30_000)
+        # the main window's Undo takes the source away; the workspace follows the project
+        win.invoke("edit.undo")
+        assert wait_until(app, lambda: ws.source_list.count() == 0, 30_000)
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
 def tr_(text: str) -> str:
     from cfa4_qt.i18n import tr
 
@@ -15927,6 +15964,70 @@ def test_dcp_validation_window_shows_package_structure(app):
         assert engine.sent[-1][:2] == ("dcp.validate.save", {"root": "/dcp/a", "path": "/tmp/r.html", "format": "html"})
     finally:
         dlg.close()
+
+def test_dcp_validation_window_repair_asks_first_and_writes_nothing_itself(app):
+    """DCP-26: Repair… is offered only when the report has a failure or a warning; it asks the engine for
+    the places (``plan``), shows them, and only after a yes sends the real run with the same copy place."""
+    from cfa4_qt.panels.dcp_validation import DcpValidationDialog
+
+    class Engine:
+        running = True
+
+        def __init__(self):
+            self.sent = []
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            self.sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    engine = Engine()
+    dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+    asked: list[str] = []
+    answer = {"yes": False}
+
+    def confirm(text: str) -> bool:
+        asked.append(text)
+        return answer["yes"]
+
+    dlg._confirm_repair = confirm  # type: ignore[method-assign]
+    try:
+        assert dlg.repair_button.objectName() == "dcpval.repair" and not dlg.repair_button.isEnabled()
+        dlg.root = "/dcp/a"
+
+        def report(findings):
+            dlg._on_report({"report": {"verdict": "PASS", "profile": {"id": "p", "version": 1}, "findings": findings}, "markdown": ""}, None)
+
+        report([{"rule": "R", "status": "PASS", "message": "ok"}])
+        assert not dlg.repair_button.isEnabled()
+        report([{"rule": "R", "status": "WARNING", "message": "w"}])
+        assert dlg.repair_button.isEnabled()
+
+        plan = {"plan": True, "snapshot": "/dcp/a.cfa4repair-1", "newPackage": "/dcp/a_r2"}
+        dlg.repair()
+        assert engine.sent[-1][:2] == ("dcp.repair.reexport", {"root": "/dcp/a", "plan": True})
+        assert not dlg.repair_button.isEnabled()
+        count = len(engine.sent)
+        # a no: the places were shown, nothing else is sent
+        engine.sent[-1][2](plan, None)
+        assert "/dcp/a.cfa4repair-1" in asked[-1] and "/dcp/a_r2" in asked[-1]
+        assert len(engine.sent) == count and dlg.repair_button.isEnabled()
+        # a yes: the real run keeps the copy place that was shown
+        answer["yes"] = True
+        dlg.repair()
+        engine.sent[-1][2](plan, None)
+        command, params, ok, _err = engine.sent[-1]
+        assert (command, params) == ("dcp.repair.reexport", {"root": "/dcp/a", "dest": "/dcp/a.cfa4repair-1", "start": True})
+        ok({"snapshot": "/dcp/a.cfa4repair-1", "newPackage": "/dcp/a_r2"}, None)
+        assert "/dcp/a_r2" in dlg.message.text() and dlg.repair_button.isEnabled()
+
+        # an engine error only says so (no project open, folder not a package, ...)
+        dlg._repair_failed("no project is open")
+        assert "no project is open" in dlg.message.text() and dlg.repair_button.isEnabled()
+        dlg._on_repair_plan({}, None)
+        assert dlg.repair_button.isEnabled()
+    finally:
+        dlg.close()
+
 
 def test_export_mxf_as02_switch_only_for_op1a_without_interleaved_codecs(app):
     """#1477: the AS-02 bundle switch shows for MXF OP1a (not D-10, XDCAM HD422 or OP-Atom) and is
