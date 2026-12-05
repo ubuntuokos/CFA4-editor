@@ -51,6 +51,22 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(build)
 }
 
+/// Commands that enforce a human decision (ADR 0017, R5.11): approval, execution authorization and their
+/// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+pub const HUMAN_ONLY: &[&str] = &[];
+
+/// Whether `id` is a `human_only` command.
+pub fn is_human_only(id: &str) -> bool {
+    HUMAN_ONLY.contains(&id) || (cfg!(test) && id == TEST_HUMAN_ONLY)
+}
+
+/// A made-up id that only the unit tests treat as `human_only`.
+#[cfg(test)]
+pub(crate) const TEST_HUMAN_ONLY: &str = "test.human_only";
+#[cfg(not(test))]
+const TEST_HUMAN_ONLY: &str = "";
+
 pub fn find(id: &str) -> Option<&'static CommandSpec> {
     command_specs().iter().find(|c| c.id == id)
 }
@@ -3994,7 +4010,7 @@ fn build() -> Vec<CommandSpec> {
                         // bindings that only apply with one panel focused (History ▸ Left = Undo):
                         // a frontend without panel-scoped dispatch must not bind them window-wide
                         let panel: Vec<Value> = bindings.iter().filter_map(|b| b.panel.as_ref().map(|p| json!({"keys": b.keys, "panel": p}))).collect();
-                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
+                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "params": c.params, "enabled": (c.enabled)(s).is_ok()})
                     })
                     .collect(),
             ))
