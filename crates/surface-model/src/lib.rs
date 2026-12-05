@@ -45,7 +45,8 @@ impl DeviceId {
     ///
     /// The `eventN` number is never part of it. The anchor keeps ASCII letters, digits and
     /// `.`, `_`, `-`, `:`; every other byte is written as `%XX`, so two different keys never give
-    /// the same id (the role has no `:`, so the id reads back from the right).
+    /// the same id (the role has no `:`, so the id reads back from the right). Owner decision
+    /// t146u, plan 9.2.
     pub fn evdev(key: &DeviceKey) -> Self {
         let (kind, anchor) = match &key.anchor {
             KeyAnchor::Serial(s) => ('s', s),

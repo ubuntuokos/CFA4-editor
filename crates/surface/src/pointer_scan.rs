@@ -27,7 +27,10 @@
 //!   the USB port from `phys`, the interface number from `phys`, and the role from the name's
 //!   HID suffix; the event number is never part of it. Two nodes with the same id: the second one
 //!   gets `#2` (R5). [`rematch_offer`] is the R3 offer for a device without a serial number in
-//!   another port; nothing is taken over automatically.
+//!   another port; nothing is taken over automatically. A `phys` that is not a USB path keeps the
+//!   fallback even with a serial number (owner decision t146u, plan 9.2).
+//! - **Listing**: a keyboard-like node is listed only when it is a mouse candidate itself or on the
+//!   same USB device as a listed mouse (owner decision t146u, plan 3.5).
 
 use cfa4_surface_model::{DeviceId, DeviceKey, KeyAnchor};
 use std::fs::File;
@@ -258,6 +261,7 @@ pub fn scan_in(sys_class_input: &Path, dev_input: &Path) -> Result<PointerScan, 
     }
     // a keyboard-like node is listed only as a mouse candidate itself or next to one on the same
     // USB device (a gamer mouse's keyboard interface), never a plain keyboard of the machine
+    // (owner decision t146u, plan 3.5)
     let mice: Vec<DeviceKey> = found.iter().filter(|n| n.kind == PointerKind::Mouse).map(|n| n.key.clone()).collect();
     found.retain(|n| n.mouse_candidate || mice.iter().any(|m| same_device(m, &n.key)));
     let mut seen: Vec<(DeviceId, u32)> = Vec::new();
