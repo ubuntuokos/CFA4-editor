@@ -40,6 +40,32 @@ impl DeviceId {
         DeviceId(format!("net:{}:{}", protocol.as_str(), addr.trim()))
     }
 
+    /// The id of a generic evdev pointer node (CFA4-CONTROL-SURFACE-GESTURE-001 MG7, plan 9.2,
+    /// decisions 6/5 and 6/18): `evdev:<bus>:<vid>:<pid>:<s|p|x>:<anchor>:i<interface>:<role>`.
+    ///
+    /// The `eventN` number is never part of it. The anchor keeps ASCII letters, digits and
+    /// `.`, `_`, `-`, `:`; every other byte is written as `%XX`, so two different keys never give
+    /// the same id (the role has no `:`, so the id reads back from the right). Owner decision
+    /// t146u, plan 9.2.
+    pub fn evdev(key: &DeviceKey) -> Self {
+        let (kind, anchor) = match &key.anchor {
+            KeyAnchor::Serial(s) => ('s', s),
+            KeyAnchor::Port(p) => ('p', p),
+            KeyAnchor::Phys(p) => ('x', p),
+        };
+        let mut id = format!("evdev:{:04x}:{:04x}:{:04x}:{kind}:", key.bus, key.vendor, key.product);
+        for b in anchor.bytes() {
+            if b.is_ascii_alphanumeric() || b".-_:".contains(&b) {
+                id.push(char::from(b));
+            } else {
+                id.push_str(&format!("%{b:02X}"));
+            }
+        }
+        id.push_str(&format!(":i{}:", key.interface));
+        id.extend(key.role.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-'));
+        DeviceId(id)
+    }
+
     /// A version of the id that is safe as a file name (`active-<device>.json`).
     pub fn file_stem(&self) -> String {
         self.0.chars().map(|c| if c.is_ascii_alphanumeric() || "-_.".contains(c) { c } else { '_' }).collect()
@@ -50,6 +76,42 @@ impl fmt::Display for DeviceId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
     }
+}
+
+/// What tells one evdev pointer node from another (MG7 plan 9.2, decision 6/18): the USB ids,
+/// the serial number or the port, the interface number and the role from the node's name. The
+/// I/O crate fills it from sysfs; `version`, `name`, `phys` and `uniq` are shown, not keys.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeviceKey {
+    pub bus: u16,
+    pub vendor: u16,
+    pub product: u16,
+    pub anchor: KeyAnchor,
+    /// The `/input<N>` number at the end of a USB `phys` (0 otherwise).
+    pub interface: u32,
+    /// `mouse`, `keyboard`, `consumer-control`, …, or the cleaned name.
+    pub role: String,
+}
+
+impl DeviceKey {
+    /// The same device as `other` apart from where it is plugged in: bus, vendor, product,
+    /// interface and role agree (the R3 offer of plan 9.2).
+    pub fn same_model(&self, other: &DeviceKey) -> bool {
+        (self.bus, self.vendor, self.product, self.interface, &self.role) == (other.bus, other.vendor, other.product, other.interface, &other.role)
+    }
+}
+
+/// The part of a [`DeviceKey`] that tells two devices of the same model apart.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", tag = "kind", content = "value")]
+pub enum KeyAnchor {
+    /// The USB serial number (`uniq`), when there is one: the id survives another port.
+    Serial(String),
+    /// The USB port path from `phys` (`0000:00:14.0-2.1`), for a device without a serial number.
+    Port(String),
+    /// A `phys` that is not a USB path (Bluetooth, PS/2, virtual), or none: a fallback only.
+    Phys(String),
 }
 
 /// A monotonic timestamp in nanoseconds, taken by the I/O crate when the input was read.
@@ -433,6 +495,51 @@ mod tests {
         let d = DeviceId::hid(0x0b33, 0x0030, "usb-0000:00:14.0-3/input0");
         assert_eq!(d.0, "hid:0b33:0030:usb-0000:00:14.0-3/input0");
         assert_eq!(d.file_stem(), "hid_0b33_0030_usb-0000_00_14.0-3_input0");
+    }
+
+    fn evdev_key(anchor: KeyAnchor, interface: u32, role: &str) -> DeviceKey {
+        DeviceKey { bus: 3, vendor: 0x046d, product: 0xc08b, anchor, interface, role: role.into() }
+    }
+
+    /// MG7 plan 9.2: the id format, with the event number nowhere in it.
+    #[test]
+    fn evdev_device_ids() {
+        let port = DeviceId::evdev(&evdev_key(KeyAnchor::Port("0000:00:14.0-2.1".into()), 1, "keyboard"));
+        assert_eq!(port.0, "evdev:0003:046d:c08b:p:0000:00:14.0-2.1:i1:keyboard");
+        let serial = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("1A2B3C".into()), 0, "mouse"));
+        assert_eq!(serial.0, "evdev:0003:046d:c08b:s:1A2B3C:i0:mouse");
+        let phys = DeviceId::evdev(&evdev_key(KeyAnchor::Phys("".into()), 0, "mouse"));
+        assert_eq!(phys.0, "evdev:0003:046d:c08b:x::i0:mouse");
+        assert_eq!(port.file_stem(), "evdev_0003_046d_c08b_p_0000_00_14.0-2.1_i1_keyboard");
+    }
+
+    /// Hostile serial numbers and roles cannot make two keys share an id.
+    #[test]
+    fn evdev_ids_do_not_collide() {
+        let a = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("a:i1:keyboard".into()), 0, "mouse"));
+        let b = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("a".into()), 1, "keyboard:i0:mouse"));
+        assert_ne!(a, b);
+        assert!(!b.0.ends_with("keyboard:i0:mouse"), "the role loses its colons: {b}");
+        let c = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("x y/%".into()), 0, "mouse"));
+        assert_eq!(c.0, "evdev:0003:046d:c08b:s:x%20y%2F%25:i0:mouse");
+        let d = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("x%20y/%".into()), 0, "mouse"));
+        assert_ne!(c, d, "a literal %20 is encoded too");
+        let e = DeviceId::evdev(&evdev_key(KeyAnchor::Serial("é".into()), 0, "mouse"));
+        assert_eq!(e.0, "evdev:0003:046d:c08b:s:%C3%A9:i0:mouse");
+        assert_ne!(
+            DeviceId::evdev(&evdev_key(KeyAnchor::Serial("1".into()), 0, "mouse")),
+            DeviceId::evdev(&evdev_key(KeyAnchor::Port("1".into()), 0, "mouse"))
+        );
+    }
+
+    #[test]
+    fn evdev_same_model_ignores_the_anchor_only() {
+        let a = evdev_key(KeyAnchor::Port("1-2".into()), 0, "mouse");
+        assert!(a.same_model(&evdev_key(KeyAnchor::Port("1-3".into()), 0, "mouse")));
+        assert!(!a.same_model(&evdev_key(KeyAnchor::Port("1-2".into()), 1, "mouse")));
+        assert!(!a.same_model(&evdev_key(KeyAnchor::Port("1-2".into()), 0, "keyboard")));
+        let json = serde_json::to_string(&a).unwrap_or_default();
+        assert_eq!(serde_json::from_str::<DeviceKey>(&json).ok(), Some(a));
     }
 
     /// READY-V4.5: network sources get an id, and its file stem is a safe file name.
