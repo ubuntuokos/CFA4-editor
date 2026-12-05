@@ -8,8 +8,9 @@
 //!   the events. `PermissionDenied` is the [`AccessState::NoPermission`] state with guidance, not
 //!   an error loop.
 //! - **Thread**: `poll` with a 100 ms tick (the stop flag), `read`, then [`ReadClocks::now`] and
-//!   the [`PointerDecoder`]; the whole loop runs under `catch_unwind` (R2.5). The inputs go to a
-//!   bounded lane with `raw` empty (D9).
+//!   the [`PointerDecoder`]; the whole loop runs under `catch_unwind` (R2.5). The button changes go
+//!   to a bounded queue of their own message kind, [`PointerButton`] (decision 6/7): never the
+//!   parent's lane, and no raw bytes (D9).
 //! - **Code gate** ([`CodeFilter`]): a keyboard-like node passes only learned codes (plan 3.2);
 //!   during Learn the caller opens the gate with [`CodeFilter::All`]. A release always passes for
 //!   a press that passed, so a gate change cannot leave a button stuck.
@@ -20,12 +21,11 @@
 
 use crate::hid_in::INPUT_EVENT_SIZE;
 use crate::hid_watch::DevWatch;
-use crate::lane::{self, LaneOut, Queued};
 use crate::pointer_in::{DecodeStats, PointerDecoder, PointerEvent, ReadClocks};
 use crate::pointer_scan::PointerKind;
-use cfa4_surface_model::{ControlId, DeviceId, SurfaceInput};
+use cfa4_surface_model::{ControlId, DeviceId, MonoNs, SurfaceInput};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, VecDeque};
 use std::fs::File;
 use std::io::Read;
 use std::path::Path;
@@ -35,6 +35,22 @@ use std::thread::JoinHandle;
 
 /// Records read at most per `read()`.
 const RECORDS_PER_READ: usize = 64;
+
+/// Presses waiting at most (R2.4); a release of a passed press is always kept.
+pub const QUEUE_PRESSES: usize = 256;
+
+/// One evdev button change: the lane message kind of plan 3.6 (`Pointer { device, code, down,
+/// at }`, decision 6/7). It goes to the gesture engine's own function, not to `rt.handle`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PointerButton {
+    pub device: DeviceId,
+    pub code: u16,
+    pub down: bool,
+    /// Absolute `CLOCK_MONOTONIC` time (plan 3.4, 9.5).
+    pub at: MonoNs,
+    /// The kernel-to-read lag, when the estimate is valid (9.5, S2).
+    pub read_lag_ns: Option<u64>,
+}
 
 /// Which codes of a node are passed on.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -132,11 +148,20 @@ pub struct ReaderStats {
     pub gated: u64,
     /// The last valid kernel-to-read lag (plan 9.5, S2), in nanoseconds.
     pub last_read_lag_ns: Option<u64>,
+    /// Presses dropped because the queue was full.
+    pub overflow: u64,
 }
 
 struct Shared {
     filter: Mutex<CodeFilter>,
     stats: Mutex<ReaderStats>,
+    queue: Mutex<VecDeque<PointerButton>>,
+}
+
+impl Shared {
+    fn new(filter: CodeFilter) -> Self {
+        Self { filter: Mutex::new(filter), stats: Mutex::new(ReaderStats::default()), queue: Mutex::new(VecDeque::new()) }
+    }
 }
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -145,7 +170,6 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 
 /// The reading thread of one evdev pointer node and its lane.
 pub struct PointerReader {
-    lane: LaneOut,
     stop: Arc<AtomicBool>,
     shared: Arc<Shared>,
     thread: Option<JoinHandle<()>>,
@@ -161,19 +185,18 @@ impl PointerReader {
                 StartError::Open(format!("{device}: cannot open {}: {e}", node.display()))
             }
         })?;
-        let (tx, lane) = lane::lane();
         let stop = Arc::new(AtomicBool::new(false));
-        let shared = Arc::new(Shared { filter: Mutex::new(filter), stats: Mutex::new(ReaderStats::default()) });
+        let shared = Arc::new(Shared::new(filter));
         let thread = std::thread::Builder::new()
             .name("cfa4-surface-pointer".into())
             .spawn({
                 let (stop, shared) = (stop.clone(), shared.clone());
                 move || {
-                    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(file, &device, &tx, &stop, &shared)));
+                    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(file, &device, &stop, &shared)));
                 }
             })
             .map_err(|e| StartError::Thread(format!("evdev: cannot start the reading thread ({e})")))?;
-        Ok(Self { lane, stop, shared, thread: Some(thread) })
+        Ok(Self { stop, shared, thread: Some(thread) })
     }
 
     /// Changes the code gate (Learn opens it, its end closes it to the learned codes).
@@ -181,9 +204,9 @@ impl PointerReader {
         *lock(&self.shared.filter) = filter;
     }
 
-    /// Waiting inputs, oldest first.
-    pub fn drain(&self) -> Vec<Queued> {
-        self.lane.drain()
+    /// Waiting button changes, oldest first.
+    pub fn drain(&self) -> Vec<PointerButton> {
+        lock(&self.shared.queue).drain(..).collect()
     }
 
     /// What the reader saw so far.
@@ -206,16 +229,22 @@ impl Drop for PointerReader {
     }
 }
 
-/// Passes the decoded events through the gate into the lane. `passed` holds the codes whose press
-/// went out, so their release always follows.
-fn forward(events: Vec<PointerEvent>, device: &DeviceId, tx: &lane::LaneIn, shared: &Shared, passed: &mut BTreeSet<u16>) {
+/// Passes the decoded events through the gate into the queue. `passed` holds the codes whose
+/// press went out, so their release always follows.
+fn forward(events: Vec<PointerEvent>, device: &DeviceId, shared: &Shared, passed: &mut BTreeSet<u16>) {
     for e in events {
         let SurfaceInput::Button { control: ControlId::Evdev { code, .. }, pressed } = &e.input else { continue };
-        let (code, pressed) = (*code, *pressed);
-        if pressed {
+        let (code, down) = (*code, *pressed);
+        let mut queue = lock(&shared.queue);
+        if down {
             if !lock(&shared.filter).passes(code) {
                 let mut stats = lock(&shared.stats);
                 stats.gated = stats.gated.saturating_add(1);
+                continue;
+            }
+            if queue.iter().filter(|b| b.down).count() >= QUEUE_PRESSES {
+                let mut stats = lock(&shared.stats);
+                stats.overflow = stats.overflow.saturating_add(1);
                 continue;
             }
             passed.insert(code);
@@ -225,17 +254,17 @@ fn forward(events: Vec<PointerEvent>, device: &DeviceId, tx: &lane::LaneIn, shar
         if e.read_lag_ns.is_some() {
             lock(&shared.stats).last_read_lag_ns = e.read_lag_ns;
         }
-        tx.push(device.clone(), e.at, e.input, Vec::new());
+        queue.push_back(PointerButton { device: device.clone(), code, down, at: e.at, read_lag_ns: e.read_lag_ns });
     }
 }
 
-fn run(mut file: File, device: &DeviceId, tx: &lane::LaneIn, stop: &AtomicBool, shared: &Shared) {
+fn run(mut file: File, device: &DeviceId, stop: &AtomicBool, shared: &Shared) {
     let mut decoder = PointerDecoder::new();
     let mut passed = BTreeSet::new();
     let mut buf = [0u8; INPUT_EVENT_SIZE * RECORDS_PER_READ];
     let tick = Timespec { tv_sec: 0, tv_nsec: 100_000_000 };
     let finish = |decoder: &mut PointerDecoder, passed: &mut BTreeSet<u16>| {
-        forward(decoder.release_all(ReadClocks::now()), device, tx, shared, passed);
+        forward(decoder.release_all(ReadClocks::now()), device, shared, passed);
         lock(&shared.stats).decode = decoder.stats();
     };
     loop {
@@ -258,7 +287,7 @@ fn run(mut file: File, device: &DeviceId, tx: &lane::LaneIn, stop: &AtomicBool, 
         };
         let clocks = ReadClocks::now();
         let events = decoder.decode(buf.get(..n).unwrap_or_default(), clocks);
-        forward(events, device, tx, shared, &mut passed);
+        forward(events, device, shared, &mut passed);
         lock(&shared.stats).decode = decoder.stats();
     }
 }
@@ -302,7 +331,7 @@ mod tests {
     }
 
     /// A regular file stands in for the node: its end ends the reader like an unplug.
-    fn read_all(path: &Path, filter: CodeFilter) -> (Vec<Queued>, ReaderStats) {
+    fn read_all(path: &Path, filter: CodeFilter) -> (Vec<PointerButton>, ReaderStats) {
         let r = match PointerReader::start(DeviceId("evdev:test".into()), path, filter) {
             Ok(r) => r,
             Err(e) => panic!("{e:?}"),
@@ -315,13 +344,8 @@ mod tests {
         (r.drain(), r.stats())
     }
 
-    fn buttons(q: &[Queued]) -> Vec<(u16, bool)> {
-        q.iter()
-            .map(|q| match &q.input {
-                SurfaceInput::Button { control: ControlId::Evdev { code, .. }, pressed } => (*code, *pressed),
-                other => panic!("{other:?}"),
-            })
-            .collect()
+    fn buttons(q: &[PointerButton]) -> Vec<(u16, bool)> {
+        q.iter().map(|b| (b.code, b.down)).collect()
     }
 
     /// AC-14: a button still down when the node goes away is released; `raw` is empty (D9, AC-16).
@@ -330,8 +354,9 @@ mod tests {
         let path = file_with("unplug", &[key(BTN_LEFT, 1), syn(), key(BTN_LEFT, 0), syn(), key(BTN_SIDE, 1), syn()]);
         let (q, stats) = read_all(&path, CodeFilter::All);
         assert_eq!(buttons(&q), vec![(BTN_LEFT, true), (BTN_LEFT, false), (BTN_SIDE, true), (BTN_SIDE, false)]);
-        assert!(q.iter().all(|q| q.raw.is_empty()), "no raw bytes leave the reader");
-        assert!(q.iter().all(|q| q.device.0 == "evdev:test"));
+        assert!(q.iter().all(|b| b.device.0 == "evdev:test"), "the message has no raw bytes at all (D9)");
+        assert!(q[..3].iter().all(|b| b.read_lag_ns.is_some()), "read records carry their lag");
+        assert_eq!(q[3].read_lag_ns, None, "the unplug release has no record, so no lag");
         assert_eq!(stats.decode.records, 6);
         assert!(stats.last_read_lag_ns.is_some(), "records stamped now give a valid lag");
         let _ = std::fs::remove_file(&path);
@@ -353,17 +378,36 @@ mod tests {
     /// A release follows a passed press even after the gate closed, so no button sticks.
     #[test]
     fn a_closed_gate_still_releases_a_passed_press() {
-        let shared = Shared { filter: Mutex::new(CodeFilter::All), stats: Mutex::new(ReaderStats::default()) };
-        let (tx, out) = lane::lane();
+        let shared = Shared::new(CodeFilter::All);
         let mut passed = BTreeSet::new();
         let device = DeviceId("evdev:test".into());
         let mut d = PointerDecoder::new();
         let clocks = ReadClocks::now();
-        forward(d.decode(&[key(KEY_A, 1), syn()].concat(), clocks), &device, &tx, &shared, &mut passed);
+        forward(d.decode(&[key(KEY_A, 1), syn()].concat(), clocks), &device, &shared, &mut passed);
         *lock(&shared.filter) = CodeFilter::Only(BTreeSet::new());
-        forward(d.decode(&[key(KEY_A, 0), syn(), key(KEY_B, 1), syn()].concat(), clocks), &device, &tx, &shared, &mut passed);
-        forward(d.release_all(clocks), &device, &tx, &shared, &mut passed);
-        assert_eq!(buttons(&out.drain()), vec![(KEY_A, true), (KEY_A, false)], "KEY_B is gated, and so is its release");
+        forward(d.decode(&[key(KEY_A, 0), syn(), key(KEY_B, 1), syn()].concat(), clocks), &device, &shared, &mut passed);
+        forward(d.release_all(clocks), &device, &shared, &mut passed);
+        let out: Vec<PointerButton> = lock(&shared.queue).drain(..).collect();
+        assert_eq!(buttons(&out), vec![(KEY_A, true), (KEY_A, false)], "KEY_B is gated, and so is its release");
+        assert!(passed.is_empty());
+    }
+
+    /// R2.4: at most QUEUE_PRESSES presses wait; their releases still pass.
+    #[test]
+    fn the_queue_is_bounded_and_keeps_releases() {
+        let shared = Shared::new(CodeFilter::All);
+        let mut passed = BTreeSet::new();
+        let device = DeviceId("evdev:test".into());
+        let mut d = PointerDecoder::new();
+        let clocks = ReadClocks::now();
+        for round in 0..QUEUE_PRESSES + 10 {
+            let code = 0x100 + u16::try_from(round % 0x100).unwrap_or(0);
+            forward(d.decode(&[key(code, 1), syn(), key(code, 0), syn()].concat(), clocks), &device, &shared, &mut passed);
+        }
+        let out: Vec<PointerButton> = lock(&shared.queue).drain(..).collect();
+        assert_eq!(out.iter().filter(|b| b.down).count(), QUEUE_PRESSES);
+        assert_eq!(out.iter().filter(|b| !b.down).count(), QUEUE_PRESSES, "every passed press is released");
+        assert_eq!(lock(&shared.stats).overflow, 10);
         assert!(passed.is_empty());
     }
 

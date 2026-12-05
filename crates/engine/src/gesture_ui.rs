@@ -28,6 +28,7 @@ use web_time::Instant;
 
 use crate::commands::{CommandSpec, always};
 use crate::control_surfaces::{Binding, ControlSurfacePrefs, DeviceSetting, StoredGesture, gesture_command_allowed, gesture_context_key, gesture_id_ok};
+use crate::gesture_evdev::{self, Dedup, EvdevDevice, QtPress};
 use crate::gesture_runtime::{ButtonView, GestureRuntime, LogicalRole, Motion};
 use crate::{EngineError, Result, Session};
 
@@ -199,6 +200,81 @@ struct UiState {
     clock: u64,
     status: String,
     loaded: bool,
+    /// MG7 E4 (plan 3.6, decision 6/6): the CFA4 window is active. False until `activate`
+    /// (fail-closed); `focus` makes it false. Only then can an evdev button reach the recogniser.
+    window_active: bool,
+    /// MG7: evdev pointer devices by `DeviceId` (switch, learned codes, pairs, window).
+    evdev: std::collections::BTreeMap<String, EvdevDevice>,
+    /// MG7 (9.4 M1): the time-correlated duplicate rule.
+    dedup: Dedup<HeldSample>,
+    /// MG7: the Qt Wayland fallback table applies (plan 3.6/3; the session is Wayland).
+    wayland: bool,
+    /// MG7: evdev presses that reached the recogniser, as `(device, code) → Qt code`.
+    evdev_down: std::collections::BTreeMap<(String, u16), u32>,
+    /// MG7 Learn: an evdev press waiting for its Qt copy, and the last Qt press.
+    learn_ev: Option<(String, u16, u64)>,
+    learn_qt: Option<(u32, u64)>,
+    /// MG7: the last pointer position, widget and modifiers from Qt (D6: the position is Qt's).
+    last_pos: (i32, i32),
+    last_widget: String,
+    last_modifiers: u8,
+    /// MG7: the Button Test fields of the last evdev-related button (6/9).
+    evdev_mark: Option<Value>,
+    /// MG7: evdev presses dropped because the window was not active (V-10).
+    evdev_dropped: u64,
+}
+
+/// A Qt sample the duplicate rule holds (9.4 M1), owned.
+#[derive(Clone, Debug, PartialEq)]
+struct HeldSample {
+    op: String,
+    code: Option<u32>,
+    x: i32,
+    y: i32,
+    modifiers: u8,
+    t_ns: u64,
+    conflict: bool,
+    widget: String,
+    explicit: Option<String>,
+    target: Value,
+    claimed: bool,
+}
+
+impl HeldSample {
+    fn of(sample: &PointerSampleIn<'_>) -> Self {
+        Self {
+            op: sample.op.to_string(),
+            code: sample.code,
+            x: sample.x,
+            y: sample.y,
+            modifiers: sample.modifiers,
+            t_ns: sample.t_ns,
+            conflict: sample.conflict,
+            widget: sample.widget.to_string(),
+            explicit: sample.explicit.map(str::to_string),
+            target: sample.target.clone(),
+            claimed: sample.claimed,
+        }
+    }
+
+    fn sample(&self) -> PointerSampleIn<'_> {
+        PointerSampleIn {
+            op: &self.op,
+            code: self.code,
+            x: self.x,
+            y: self.y,
+            dx: 0,
+            dy: 0,
+            modifiers: self.modifiers,
+            t_ns: self.t_ns,
+            conflict: self.conflict,
+            widget: &self.widget,
+            explicit: self.explicit.as_deref(),
+            target: &self.target,
+            probe: false,
+            claimed: self.claimed,
+        }
+    }
 }
 
 impl Default for UiState {
@@ -235,6 +311,18 @@ impl Default for UiState {
             clock: 1_000_000_000,
             status: "idle".into(),
             loaded: false,
+            window_active: false,
+            evdev: std::collections::BTreeMap::new(),
+            dedup: Dedup::default(),
+            wayland: false,
+            evdev_down: std::collections::BTreeMap::new(),
+            learn_ev: None,
+            learn_qt: None,
+            last_pos: (0, 0),
+            last_widget: String::new(),
+            last_modifiers: 0,
+            evdev_mark: None,
+            evdev_dropped: 0,
         }
     }
 }
@@ -278,7 +366,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec(
             "surface.gesture.sample",
             "Mouse Gesture Sample",
-            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}}"#,
+            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}}"#,
             sample,
         ),
         spec(
@@ -393,6 +481,15 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
     let prefs = s.prefs.control_surfaces.clone();
     let reply = with_ui(|ui| {
         ui.runtime.set_enabled(pointer_enabled(&prefs));
+        // MG7 E4 (6/6): the window-active signal does not depend on `armed`.
+        if op == "activate" {
+            ui.window_active = true;
+            return Ok(view(ui, &prefs));
+        }
+        if op == "focus" {
+            ui.window_active = false;
+            evdev_reset(ui);
+        }
         if from == "window" && !ui.armed {
             ui.status = "idle".into();
             return Ok(view(ui, &prefs));
@@ -412,7 +509,7 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let sample =
             PointerSampleIn { op, code, x, y, dx, dy, modifiers, t_ns, conflict, widget, explicit: context.as_deref(), target: &target, probe, claimed };
-        feed(ui, &prefs, &sample)
+        feed_qt(ui, &prefs, &sample)
     })?;
     Ok(reply)
 }
@@ -881,8 +978,341 @@ fn feed(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<
             finish_flags(ui);
             Ok(view_with_button(ui, prefs, &button, Some((delivered, ui.runtime.hold_count()))))
         }
-        _ => Err(bad("op is press, move, release, cancel, focus, tick or wheel")),
+        _ => Err(bad("op is press, move, release, cancel, focus, activate, tick or wheel")),
     }
+}
+
+/// MG7 E4: a Qt sample through the duplicate rule (9.4 M1), then [`feed`].
+fn feed_qt(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<'_>) -> Result<Value> {
+    ui.last_pos = (sample.x, sample.y);
+    if !sample.widget.is_empty() {
+        ui.last_widget = sample.widget.to_string();
+    }
+    ui.last_modifiers = sample.modifiers;
+    run_due(ui, prefs, sample.t_ns)?;
+    if sample.probe {
+        return feed(ui, prefs, sample);
+    }
+    if ui.mode == Mode::ButtonLearn {
+        if sample.op == "press"
+            && let Some(q) = sample.code
+        {
+            learn_qt_press(ui, q, sample.t_ns);
+        }
+        return feed(ui, prefs, sample);
+    }
+    match (sample.op, sample.code) {
+        ("press", Some(q)) => match ui.dedup.qt_press(q, sample.t_ns, paired_window(ui, q), HeldSample::of(sample)) {
+            QtPress::Plain => feed(ui, prefs, sample),
+            QtPress::Absorbed { delta_ns } => {
+                if let Some(mark) = ui.evdev_mark.as_mut().and_then(Value::as_object_mut) {
+                    mark.insert("duplicate".into(), json!("absorbed"));
+                    mark.insert("deltaMs".into(), json!(ns_ms(delta_ns)));
+                }
+                note_delta(ui, q, delta_ns);
+                absorbed(ui, prefs, sample)
+            }
+            QtPress::Held => {
+                let mut body = view(ui, prefs);
+                if let Some(obj) = body.as_object_mut() {
+                    obj.insert("held".into(), json!(true));
+                }
+                Ok(body)
+            }
+        },
+        ("release", Some(q)) if ui.dedup.qt_release(q, HeldSample::of(sample)) => absorbed(ui, prefs, sample),
+        _ => feed(ui, prefs, sample),
+    }
+}
+
+/// A Qt copy of an evdev button: only the position and the widget count (3.6/1).
+fn absorbed(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<'_>) -> Result<Value> {
+    let moved = PointerSampleIn { op: "move", code: None, ..*sample };
+    let mut body = feed(ui, prefs, &moved)?;
+    if let Some(obj) = body.as_object_mut() {
+        obj.insert("duplicate".into(), json!("absorbed"));
+        if let Some(mark) = ui.evdev_mark.clone() {
+            obj.insert("evdevButton".into(), mark);
+        }
+    }
+    Ok(body)
+}
+
+/// Held Qt samples whose window ended go the Qt way with their own time; an evdev press that
+/// waited in Learn for its Qt copy becomes an evdev-only button.
+fn run_due(ui: &mut UiState, prefs: &ControlSurfacePrefs, now: u64) -> Result<()> {
+    for held in ui.dedup.expire(now) {
+        let _ = feed(ui, prefs, &held.press.sample())?;
+        if let Some(release) = held.release {
+            let _ = feed(ui, prefs, &release.sample())?;
+        }
+    }
+    if let Some((device, code, t_ev)) = ui.learn_ev.clone() {
+        let w = ui.evdev.get(&device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns());
+        if now.saturating_sub(t_ev) > w {
+            ui.learn_ev = None;
+            if let Some(d) = ui.evdev.get_mut(&device) {
+                d.learn(code, None);
+            }
+            let pseudo = gesture_evdev::evdev_only_code(code);
+            let _ = ui.runtime.press(pseudo, t_ev);
+            let _ = ui.runtime.release(pseudo, t_ev, &[]);
+        }
+    }
+    Ok(())
+}
+
+/// The largest window among switched-on, connected devices pairing a code with `q` (the GUI's
+/// own left, right and middle buttons are never paired: D8).
+fn paired_window(ui: &UiState, q: u32) -> Option<u64> {
+    if GUI_BUTTONS.iter().any(|(gui, _)| *gui == q) {
+        return None;
+    }
+    ui.evdev
+        .values()
+        .filter(|d| d.enabled && d.connected)
+        .filter(|d| d.learned.iter().any(|c| d.qt_code(*c, ui.wayland) == q))
+        .map(|d| d.window.window_ns())
+        .max()
+}
+
+fn note_delta(ui: &mut UiState, q: u32, delta_ns: i64) {
+    let wayland = ui.wayland;
+    for d in ui.evdev.values_mut().filter(|d| d.enabled && d.connected) {
+        if d.learned.iter().any(|c| d.qt_code(*c, wayland) == q) {
+            d.window.add(delta_ns);
+        }
+    }
+}
+
+fn learn_qt_press(ui: &mut UiState, q: u32, t_qt: u64) {
+    if GUI_BUTTONS.iter().any(|(gui, _)| *gui == q) {
+        return;
+    }
+    if let Some((device, code, t_ev)) = ui.learn_ev.clone()
+        && let Some(d) = ui.evdev.get_mut(&device)
+        && t_qt.abs_diff(t_ev) <= d.window.window_ns()
+    {
+        d.learn(code, Some((q, signed_ns(t_qt, t_ev))));
+        ui.learn_ev = None;
+        ui.learn_qt = None;
+        return;
+    }
+    ui.learn_qt = Some((q, t_qt));
+}
+
+fn signed_ns(a: u64, b: u64) -> i64 {
+    if a >= b { i64::try_from(a - b).unwrap_or(i64::MAX) } else { -i64::try_from(b - a).unwrap_or(i64::MAX) }
+}
+
+fn ns_ms(ns: i64) -> f64 {
+    #[allow(clippy::cast_precision_loss)]
+    let ms = (ns / 1_000) as f64 / 1_000.0;
+    ms
+}
+
+/// Focus lost or reset: the duplicate rule and the evdev buttons start over; held buttons are
+/// released without a command (the `focus` rule).
+fn evdev_reset(ui: &mut UiState) {
+    ui.dedup.clear();
+    ui.learn_ev = None;
+    ui.learn_qt = None;
+    if !ui.evdev_down.is_empty() {
+        ui.evdev_down.clear();
+        let _ = ui.runtime.release_stuck();
+    }
+}
+
+fn evdev_mark(ui: &UiState, device: &str, d: &EvdevDevice, code: u16, delta: Option<i64>, read_lag_ns: Option<u64>) -> Value {
+    let paired = d.pairs.get(&code).copied().or_else(|| if ui.wayland { gesture_evdev::wayland_fallback(code) } else { None });
+    let duplicate = match (paired, delta) {
+        (None, _) => "unpaired",
+        (Some(_), Some(_)) => "absorbed",
+        (Some(_), None) => "none",
+    };
+    json!({
+        "path": "evdev",
+        "device": device,
+        "evdevCode": code,
+        "evdevName": gesture_evdev::evdev_name(code),
+        "pairedQt": paired,
+        "duplicate": duplicate,
+        "deltaMs": delta.or(d.window.last()).map(ns_ms),
+        "readLagMs": read_lag_ns.map(|n| ns_ms(i64::try_from(n).unwrap_or(i64::MAX))),
+    })
+}
+
+fn with_mark(mut body: Value, mark: &Value) -> Value {
+    if let Some(button) = body.get_mut("button").and_then(Value::as_object_mut)
+        && let Some(fields) = mark.as_object()
+    {
+        button.extend(fields.clone());
+    }
+    if let Some(obj) = body.as_object_mut() {
+        obj.insert("evdevButton".into(), mark.clone());
+    }
+    body
+}
+
+/// MG7 E4 (plan 3.6, decision 6/7): one evdev button change from the L5 reader, on its own path,
+/// never through the parent's `rt.handle` or MIDI Learn. `at_ns` is `CLOCK_MONOTONIC`, the clock
+/// of the Qt samples' `tNs`. Dropped (`null`): a device not switched on, `BTN_LEFT/RIGHT/MIDDLE`
+/// outside the calibrating Learn (D8, E5), an unlearned code of a keyboard-like node, and any
+/// press while the window is not active (V-10).
+pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64, read_lag_ns: Option<u64>) -> Result<Value> {
+    ensure_loaded(s);
+    let prefs = s.prefs.control_surfaces.clone();
+    with_ui(|ui| {
+        ui.runtime.set_enabled(pointer_enabled(&prefs));
+        run_due(ui, &prefs, at_ns)?;
+        let Some(d) = ui.evdev.get(device).filter(|d| d.enabled).cloned() else { return Ok(Value::Null) };
+        let key = (device.to_string(), code);
+        let (x, y) = ui.last_pos;
+        let widget = ui.last_widget.clone();
+        let t = at_ns.max(ui.clock);
+        if !down {
+            let Some(q) = ui.evdev_down.remove(&key) else { return Ok(Value::Null) };
+            ui.clock = t;
+            let sample = PointerSampleIn {
+                op: "release",
+                code: Some(q),
+                x,
+                y,
+                dx: 0,
+                dy: 0,
+                modifiers: ui.last_modifiers,
+                t_ns: t,
+                conflict: false,
+                widget: &widget,
+                explicit: None,
+                target: &Value::Null,
+                probe: false,
+                claimed: false,
+            };
+            let body = feed(ui, &prefs, &sample)?;
+            let mark = evdev_mark(ui, device, &d, code, None, read_lag_ns);
+            return Ok(with_mark(body, &mark));
+        }
+        if matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT | gesture_evdev::BTN_MIDDLE) {
+            return Ok(Value::Null);
+        }
+        if ui.mode == Mode::ButtonLearn {
+            match ui.learn_qt {
+                Some((q, t_qt)) if t_qt.abs_diff(at_ns) <= d.window.window_ns() => {
+                    if let Some(dev) = ui.evdev.get_mut(device) {
+                        dev.learn(code, Some((q, signed_ns(t_qt, at_ns))));
+                    }
+                    ui.learn_qt = None;
+                }
+                _ => ui.learn_ev = Some((device.to_string(), code, at_ns)),
+            }
+            ui.evdev_mark = Some(evdev_mark(ui, device, &d, code, None, read_lag_ns));
+            return Ok(view(ui, &prefs));
+        }
+        if d.keyboard_like && !d.learned.contains(&code) {
+            return Ok(Value::Null);
+        }
+        if !ui.window_active || !(ui.armed || ui.mode == Mode::ButtonTest) {
+            ui.evdev_dropped = ui.evdev_dropped.saturating_add(1);
+            return Ok(Value::Null);
+        }
+        if ui.evdev_down.contains_key(&key) {
+            return Ok(Value::Null);
+        }
+        let q = d.qt_code(code, ui.wayland);
+        let delta = ui.dedup.evdev_press(q, at_ns, d.window.window_ns());
+        if let Some(delta) = delta {
+            note_delta(ui, q, delta);
+        }
+        ui.evdev_down.insert(key, q);
+        ui.clock = t;
+        let target = Value::Null;
+        let sample = PointerSampleIn {
+            op: "press",
+            code: Some(q),
+            x,
+            y,
+            dx: 0,
+            dy: 0,
+            modifiers: ui.last_modifiers,
+            t_ns: t,
+            conflict: false,
+            widget: &widget,
+            explicit: None,
+            target: &target,
+            probe: false,
+            claimed: false,
+        };
+        let body = feed(ui, &prefs, &sample)?;
+        let mark = evdev_mark(ui, device, &d, code, delta, read_lag_ns);
+        ui.evdev_mark = Some(mark.clone());
+        Ok(with_mark(body, &mark))
+    })
+}
+
+/// MG7 E4: held Qt samples and Learn waits whose window ended by `now_ns` (`CLOCK_MONOTONIC`).
+pub fn evdev_tick(s: &Session, now_ns: u64) -> Result<()> {
+    ensure_loaded(s);
+    let prefs = s.prefs.control_surfaces.clone();
+    with_ui(|ui| run_due(ui, &prefs, now_ns))
+}
+
+/// MG7 E4: switch an evdev device on or off (bounded). The GUI command and the stored form come
+/// with E6/E7; switching off forgets nothing learned.
+pub fn evdev_set_device(device: &str, enabled: bool) -> bool {
+    with_ui(|ui| {
+        if !ui.evdev.contains_key(device) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+            return false;
+        }
+        let d = ui.evdev.entry(device.to_string()).or_default();
+        d.enabled = enabled;
+        if !enabled {
+            ui.evdev_down.retain(|(id, _), _| id != device);
+        }
+        true
+    })
+}
+
+/// MG7 E4: the devices present at the last scan, with whether each is keyboard-like.
+pub fn evdev_present(present: &[(String, bool)]) {
+    with_ui(|ui| {
+        for (id, d) in &mut ui.evdev {
+            match present.iter().find(|(p, _)| p == id) {
+                Some((_, keyboard_like)) => {
+                    d.connected = true;
+                    d.keyboard_like = *keyboard_like;
+                }
+                None => d.connected = false,
+            }
+        }
+    });
+}
+
+/// MG7 E4: the switched-on devices (only their nodes may be opened, V-10).
+pub fn evdev_wanted() -> Vec<String> {
+    with_ui(|ui| ui.evdev.iter().filter(|(_, d)| d.enabled).map(|(id, _)| id.clone()).collect())
+}
+
+/// MG7 E4: the reader's code gate for `device`: every code during button Learn, else the learned
+/// codes (`None` when the device is unknown).
+pub fn evdev_gate(device: &str) -> Option<(bool, std::collections::BTreeSet<u16>)> {
+    with_ui(|ui| ui.evdev.get(device).map(|d| (ui.mode == Mode::ButtonLearn, d.learned.clone())))
+}
+
+/// MG7 E4: whether the Qt Wayland fallback table applies (the session is Wayland).
+pub fn evdev_set_wayland(wayland: bool) {
+    with_ui(|ui| ui.wayland = wayland);
+}
+
+fn evdev_json(ui: &UiState) -> Value {
+    json!({
+        "windowActive": ui.window_active,
+        "wayland": ui.wayland,
+        "devices": ui.evdev.iter().map(|(id, d)| d.to_json(id)).collect::<Vec<_>>(),
+        "dropped": ui.evdev_dropped,
+        "held": ui.dedup.held_count(),
+        "last": ui.evdev_mark.clone().unwrap_or(Value::Null),
+    })
 }
 
 fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<SurfaceInput>, capturing: bool) -> Result<Option<Value>> {
@@ -1013,6 +1443,7 @@ fn view(ui: &UiState, prefs: &ControlSurfacePrefs) -> Value {
         "outcome": outcome,
         "warning": if ui.evdev_requested { "evdev is stored and is not opened; the Qt path stays" } else { "" },
         "state": state_blob(ui, &device, pointer_enabled(prefs)),
+        "evdevPath": evdev_json(ui),
     })
 }
 
@@ -3530,5 +3961,226 @@ mod tests {
             assert_eq!(reply["injected"]["feedback"]["command"], "playback.toggle", "origin ({ox}, {oy})");
         }
         assert_eq!(taken_commands(), ["playback.toggle", "playback.toggle", "playback.toggle"]);
+    }
+}
+
+/// MG7 E4 (plan 3.6, 3.7, 3.9, 9.3, 9.4): the evdev path into the recogniser.
+#[cfg(test)]
+mod mg7_tests {
+    use super::*;
+
+    const DEV: &str = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+    const SIDE: u16 = 0x113;
+    const T0: u64 = 50_000_000_000;
+
+    fn s_new() -> Session {
+        crate::surface_runtime::reset();
+        reset();
+        Session::default()
+    }
+
+    fn q(s: &mut Session, body: Value) -> Value {
+        s.execute("surface.gesture.sample", body).unwrap()
+    }
+
+    fn ev(s: &Session, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, DEV, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    fn actions() -> Vec<String> {
+        crate::surface_runtime::with(|rt| rt.take_events())
+            .iter()
+            .filter(|e| e["event"] == "surfaceAction")
+            .filter_map(|e| e["command"].as_str().map(str::to_string))
+            .collect()
+    }
+
+    /// Learn pairs BTN_SIDE with Qt 8 (Qt first, evdev 3 ms later), maps a stroke and arms.
+    fn paired() -> Session {
+        let mut s = s_new();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        q(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        q(&mut s, json!({"op": "release", "code": 8, "tNs": 1_100_000_000u64}));
+        ev(&s, SIDE, false, 1_100_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playback.toggle", "context": "Timeline"})).unwrap();
+        let _ = actions();
+        s
+    }
+
+    fn moves(s: &mut Session, t: u64) {
+        for step in 1..=8u64 {
+            q(s, json!({"op": "move", "x": 15 * step, "y": 0, "tNs": t + 20_000_000 * step, "from": "window", "widget": "timeline.canvas"}));
+        }
+    }
+
+    #[test]
+    fn learn_pairs_the_evdev_button_with_its_qt_copy_and_dispatches_nothing() {
+        let s = paired();
+        let view = with_ui(|ui| evdev_json(ui));
+        let dev = &view["devices"][0];
+        assert_eq!(dev["device"], DEV);
+        assert_eq!(dev["learned"], json!([SIDE]));
+        assert_eq!(dev["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(dev["pairSamples"], json!([-3.0]), "d = t_qt − t_ev");
+        assert_eq!(evdev_gate(DEV), Some((false, [SIDE].into())));
+        drop(s);
+    }
+
+    /// AC-09: an evdev button with no Qt copy becomes an evdev-only learned button; Learn runs
+    /// nothing.
+    #[test]
+    fn ac09_an_unpaired_evdev_button_is_learned_and_nothing_runs() {
+        let mut s = s_new();
+        evdev_set_device(DEV, true);
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true, "armed": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        assert_eq!(evdev_gate(DEV), Some((true, Default::default())), "Learn opens the gate");
+        ev(&s, 0x118, true, T0);
+        evdev_tick(&s, T0 + 60_000_000).unwrap();
+        let learned = with_ui(|ui| ui.runtime.learned_table());
+        assert!(learned.contains(&(gesture_evdev::evdev_only_code(0x118), 0)), "{learned:?}");
+        let view = with_ui(|ui| evdev_json(ui));
+        assert_eq!(view["devices"][0]["pairs"], json!([]));
+        assert_eq!(view["last"]["duplicate"], "unpaired");
+        assert!(actions().is_empty());
+    }
+
+    /// AC-04 / V-10 (decision 6/6): fail-closed until `activate`; `focus` closes again.
+    #[test]
+    fn ac04_v10_evdev_counts_only_while_the_window_is_active() {
+        let mut s = paired();
+        assert_eq!(ev(&s, SIDE, true, T0), Value::Null, "no activate yet");
+        assert_eq!(ev(&s, SIDE, false, T0 + 1), Value::Null);
+        assert_eq!(with_ui(|ui| ui.evdev_dropped), 1);
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        let press = ev(&s, SIDE, true, T0 + 1_000_000);
+        assert_eq!(press["button"]["path"], "evdev");
+        assert_eq!(press["button"]["evdevName"], "BTN_SIDE");
+        assert_eq!(press["button"]["pairedQt"], 8);
+        assert_eq!(press["button"]["readLagMs"], json!(2.0));
+        moves(&mut s, T0 + 1_000_000);
+        let release = ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(release["injected"]["feedback"]["command"], "playback.toggle");
+        assert_eq!(actions(), ["playback.toggle"]);
+        q(&mut s, json!({"op": "focus", "from": "window"}));
+        assert_eq!(ev(&s, SIDE, true, T0 + 1_000_000_000), Value::Null, "focus lost: closed again");
+        assert!(actions().is_empty());
+    }
+
+    /// V-11 (6/8, 6/20): one button, one source. Evdev first: the Qt copy only moves.
+    #[test]
+    fn v11_the_qt_copy_of_an_evdev_press_is_absorbed() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, true, T0 + 1_000_000);
+        let copy = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0 + 4_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(copy["duplicate"], "absorbed");
+        assert_eq!(copy["evdevButton"]["deltaMs"], json!(3.0));
+        moves(&mut s, T0 + 4_000_000);
+        let qt_up = q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(qt_up["duplicate"], "absorbed");
+        ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(actions(), ["playback.toggle"], "one command, not two");
+        assert_eq!(with_ui(|ui| ui.evdev["evdev:3:046d:c08b:s:ABC:i0:mouse"].window.len()), 2, "the copy added a sample");
+    }
+
+    /// 9.4 M1: Qt first, then evdev within w: the held Qt press is the copy.
+    #[test]
+    fn a_qt_press_that_comes_first_waits_and_is_absorbed() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let held = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(held["held"], true);
+        let press = ev(&s, SIDE, true, T0 + 5_000_000);
+        assert_eq!(press["button"]["duplicate"], "absorbed");
+        assert_eq!(press["button"]["deltaMs"], json!(-5.0));
+        moves(&mut s, T0 + 5_000_000);
+        q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(actions(), ["playback.toggle"]);
+    }
+
+    /// 9.4 M1: no evdev press (another mouse, or KWin): the Qt press goes the Qt way after at
+    /// most w, with its own time stamp, not lost.
+    #[test]
+    fn a_qt_press_without_an_evdev_press_goes_the_qt_way_after_the_window() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        assert_eq!(q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}))["held"], true);
+        evdev_tick(&s, T0 + 49_000_000).unwrap();
+        assert!(with_ui(|ui| !ui.runtime.is_pressed(8)), "not before w (50 ms)");
+        evdev_tick(&s, T0 + 50_000_000).unwrap();
+        assert!(with_ui(|ui| ui.runtime.is_pressed(8)), "after w: the Qt path");
+        moves(&mut s, T0);
+        let up = q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 200_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert!(up.get("duplicate").is_none());
+        assert_eq!(actions(), ["playback.toggle"]);
+    }
+
+    /// D8 and plan 3.2: evdev left/right/middle and unlearned keyboard-node codes do nothing;
+    /// a switched-off device is not read; a device that is not connected absorbs nothing.
+    #[test]
+    fn evdev_gives_only_learned_extra_buttons() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        assert_eq!(ev(&s, gesture_evdev::BTN_LEFT, true, T0), Value::Null);
+        assert_eq!(ev(&s, gesture_evdev::BTN_RIGHT, true, T0), Value::Null);
+        evdev_present(&[(DEV.to_string(), true)]);
+        assert_eq!(ev(&s, 0x1e, true, T0), Value::Null, "keyboard-like node: KEY_A was not learned");
+        evdev_set_device(DEV, false);
+        assert_eq!(evdev_wanted(), Vec::<String>::new());
+        assert_eq!(ev(&s, SIDE, true, T0), Value::Null);
+        evdev_set_device(DEV, true);
+        evdev_present(&[]);
+        let plain = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window"}));
+        assert!(plain.get("held").is_none(), "an unplugged device holds no Qt press");
+        assert!(actions().is_empty());
+        assert!(!evdev_set_device("evdev:other", true) || with_ui(|ui| ui.evdev.len()) <= gesture_evdev::MAX_DEVICES);
+    }
+
+    /// Focus lost with an evdev button down: released with no command, nothing stays held.
+    #[test]
+    fn focus_loss_releases_evdev_buttons() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        ev(&s, SIDE, true, T0);
+        assert!(with_ui(|ui| ui.runtime.is_pressed(8)));
+        q(&mut s, json!({"op": "focus", "from": "window"}));
+        assert!(with_ui(|ui| !ui.runtime.is_pressed(8) && ui.evdev_down.is_empty()));
+        assert_eq!(ev(&s, SIDE, false, T0 + 1), Value::Null, "its late release is ignored");
+        assert!(actions().is_empty());
+    }
+
+    /// AC-05 S1 (3.9, decision 6/11): evdev release → `surfaceAction`, p95 ≤ 10 ms on the box
+    /// (synthetic; the reference machine runs the same test, P11).
+    #[test]
+    fn mg7_evdev_release_to_surface_action_p95_stays_within_the_bound() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let mut micros: Vec<u128> = Vec::new();
+        for round in 0..400u64 {
+            let t = 100_000_000_000 + round * 1_000_000_000;
+            q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+            ev(&s, SIDE, true, t + 1_000_000);
+            moves(&mut s, t + 1_000_000);
+            let start = Instant::now();
+            let reply = ev(&s, SIDE, false, t + 200_000_000);
+            micros.push(start.elapsed().as_micros());
+            assert_eq!(reply["injected"]["feedback"]["command"], "playback.toggle");
+        }
+        assert_eq!(actions().len(), 400);
+        micros.sort_unstable();
+        let p95 = micros[micros.len() * 95 / 100 - 1];
+        eprintln!("MG7 engine evdev release→surfaceAction: median {} µs, p95 {} µs, max {} µs (n=400)", micros[200], p95, micros[399]);
+        assert!(p95 <= 10_000, "p95 {p95} µs");
     }
 }

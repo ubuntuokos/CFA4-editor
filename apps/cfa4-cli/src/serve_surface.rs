@@ -4,6 +4,11 @@
 //! thread and asks the engine (`surface_runtime`) to map them. `surface.inject` uses that same
 //! mapping. The MIDI Monitor is display only: clock, active sensing and MTC are left out unless
 //! the filter asks (F0 spec §5).
+//!
+//! MG7 E4 (CFA4-CONTROL-SURFACE-GESTURE-001, plan 3.6/3.7, decisions 6/7, D13): evdev pointer
+//! nodes are read only for devices the gesture engine has switched on. Their button changes go to
+//! `gesture_ui::evdev_button`, an additive path beside the MIDI/HID one: never `rt.handle`, never
+//! MIDI Learn.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -12,11 +17,13 @@ use std::time::{Duration, Instant};
 
 use cfa4_engine::Session;
 use cfa4_engine::control_surfaces::{ControlSurfacePrefs, PROFILES};
-use cfa4_engine::surface_runtime;
+use cfa4_engine::{gesture_ui, surface_runtime};
 use cfa4_surface::hid_in::HidReader;
 use cfa4_surface::hid_watch::DevWatch;
 use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
+use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
+use cfa4_surface::pointer_scan::PointerKind;
 use cfa4_surface_model::midi::{self, Chatter};
 use serde_json::{Value, json};
 
@@ -195,6 +202,13 @@ struct State {
     hid_present: Vec<String>,
     last_error: Option<(String, Instant)>,
     disabled_reported: bool,
+    /// MG7: evdev pointer readers of switched-on devices, with the node's kind.
+    pointers: HashMap<String, (PointerReader, PointerKind)>,
+    pointer_scanned: Option<Instant>,
+    input_watch: Option<DevWatch>,
+    /// MG7 (9.1, 6/17): the global access state, and per device the last start failure.
+    pointer_access: Option<AccessState>,
+    pointer_errors: HashMap<String, AccessState>,
 }
 
 impl State {
@@ -238,6 +252,77 @@ impl State {
             }
         }
         leftover
+    }
+
+    /// MG7 E4: keeps a reader for every switched-on, present evdev pointer device and returns
+    /// their button changes. Nothing is scanned or opened while no device is switched on (V-10).
+    fn keep_pointers(&mut self, now: Instant) -> Vec<PointerButton> {
+        let wanted = gesture_ui::evdev_wanted();
+        let mut out: Vec<PointerButton> = Vec::new();
+        let gone: Vec<String> = self.pointers.iter().filter(|(id, (r, _))| !r.running() || !wanted.contains(id)).map(|(id, _)| id.clone()).collect();
+        for id in gone {
+            if let Some((reader, _)) = self.pointers.remove(&id) {
+                drop_reader(reader, &mut out);
+            }
+        }
+        if wanted.is_empty() {
+            self.input_watch = None;
+            self.pointer_scanned = None;
+            return out;
+        }
+        if self.input_watch.is_none() {
+            self.input_watch = pointer_reader::watch_dev_input(Path::new("/dev/input")).ok();
+        }
+        let woke = self.input_watch.as_ref().is_some_and(|w| w.changed());
+        let due = self.pointer_scanned.is_none_or(|t| now.saturating_duration_since(t) >= HID_SCAN);
+        if woke || due {
+            self.pointer_scanned = Some(now);
+            self.scan_pointers(&wanted);
+        }
+        for (id, (reader, kind)) in &self.pointers {
+            if let Some((learning, learned)) = gesture_ui::evdev_gate(id) {
+                reader.set_filter(if learning { CodeFilter::All } else { CodeFilter::for_kind(*kind, &learned) });
+            }
+            out.extend(reader.drain());
+        }
+        out
+    }
+
+    fn scan_pointers(&mut self, wanted: &[String]) {
+        let access = pointer_reader::global_access(Path::new("/"));
+        self.pointer_access = Some(access);
+        if access != AccessState::Ok {
+            gesture_ui::evdev_present(&[]);
+            return;
+        }
+        let Ok(found) = cfa4_surface::pointer_scan::scan() else { return };
+        let present: Vec<(String, bool)> = found.nodes.iter().map(|n| (n.device.0.clone(), n.kind == PointerKind::KeyboardInterface)).collect();
+        gesture_ui::evdev_present(&present);
+        gesture_ui::evdev_set_wayland(wayland_session());
+        for node in found.nodes {
+            let id = node.device.0.clone();
+            if !wanted.contains(&id) || self.pointers.contains_key(&id) {
+                continue;
+            }
+            let filter = match gesture_ui::evdev_gate(&id) {
+                Some((true, _)) => CodeFilter::All,
+                Some((false, learned)) => CodeFilter::for_kind(node.kind, &learned),
+                None => continue,
+            };
+            match PointerReader::start(node.device.clone(), &node.node, filter) {
+                Ok(reader) => {
+                    self.pointer_errors.remove(&id);
+                    self.pointers.insert(id, (reader, node.kind));
+                }
+                Err(StartError::NoPermission(_)) => {
+                    // AC-16: a state with guidance (E7 shows it), not an error loop
+                    self.pointer_errors.insert(id, AccessState::NoPermission);
+                }
+                Err(_) => {
+                    self.pointer_errors.remove(&id);
+                }
+            }
+        }
     }
 
     fn ensure_reader(&mut self) -> Result<(), SurfaceError> {
@@ -368,9 +453,36 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let leftover = st.keep_hid(prefs, now);
         let inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
+        let pointers = st.keep_pointers(now);
+        drop(st);
+        route_pointers(s, pointers);
         out.extend(surface_runtime::take_pending());
         out
     })
+}
+
+/// A reader that stopped (unplugged) or was switched off: its last changes (the releases of
+/// held buttons, AC-14) still go out.
+fn drop_reader(reader: PointerReader, out: &mut Vec<PointerButton>) {
+    out.extend(reader.drain());
+    drop(reader);
+}
+
+/// The Qt Wayland fallback table applies on a Wayland session (plan 3.6/3).
+fn wayland_session() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t == "wayland")
+}
+
+/// MG7 E4 (6/7): evdev button changes to the gesture engine's own function, then the windows of
+/// held Qt presses. Nothing here touches the MIDI/HID mapping.
+fn route_pointers(s: &Session, pointers: Vec<PointerButton>) {
+    if pointers.is_empty() && gesture_ui::evdev_wanted().is_empty() {
+        return;
+    }
+    for b in pointers {
+        let _ = gesture_ui::evdev_button(s, &b.device.0, b.code, b.down, b.at.0, b.read_lag_ns);
+    }
+    let _ = gesture_ui::evdev_tick(s, cfa4_surface::pointer_in::ReadClocks::now().monotonic_ns);
 }
 
 fn map_inputs(router: &mut Router, prefs: &ControlSurfacePrefs, inputs: Vec<Queued>, now: Instant) -> Vec<Value> {
@@ -783,5 +895,34 @@ mod tests {
         let v = enable(&mut s, &json!({"device": "midi:k:p", "enabled": true})).unwrap_or_default();
         assert_eq!(v["enabled"], true);
         assert!(!surface_runtime::with(|rt| rt.disabled("alsa")));
+    }
+
+    /// MG7 E4 (6/7, V-10): with no evdev device switched on nothing is watched or opened; a
+    /// switched-on device's button goes to the gesture engine (dropped here: the window is not
+    /// active), never to the parent mapping or MIDI Learn.
+    #[test]
+    fn mg7_pointer_buttons_take_their_own_path() {
+        let s = Session::default();
+        surface_runtime::reset();
+        gesture_ui::reset();
+        let mut st = State::default();
+        assert!(st.keep_pointers(Instant::now()).is_empty());
+        assert!(st.input_watch.is_none() && st.pointer_scanned.is_none(), "nothing switched on: no scan");
+        let dev = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+        assert!(gesture_ui::evdev_set_device(dev, true));
+        gesture_ui::evdev_present(&[(dev.to_string(), false)]);
+        let b = |down| PointerButton {
+            device: cfa4_surface_model::DeviceId(dev.into()),
+            code: 0x113,
+            down,
+            at: cfa4_surface_model::MonoNs(1_000),
+            read_lag_ns: None,
+        };
+        route_pointers(&s, vec![b(true), b(false)]);
+        assert!(surface_runtime::with(|rt| rt.take_events()).is_empty());
+        assert!(!surface_runtime::learning());
+        let view = gesture_ui::evdev_gate(dev);
+        assert_eq!(view, Some((false, Default::default())));
+        gesture_ui::reset();
     }
 }
