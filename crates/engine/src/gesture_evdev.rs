@@ -13,6 +13,13 @@
 //!   when the evdev press of that pair came within the window; a Qt press that comes first waits
 //!   at most the window, then goes the Qt way with its own time stamp.
 //! - [`wayland_fallback`]: the Qt Wayland button table for codes that have no learned pair.
+//! - MG7 E5 (plan chapter 4; D11, 6/14, 6/15, 6/23; parent plan 8.4, V-30, V-33, V-34):
+//!   [`Hand`] resolves whether the system swaps `BTN_LEFT`/`BTN_RIGHT` for a device, in the
+//!   order (a) the user's setting, (b) the Learn calibration ([`calibrate`]), (c) the desktop's
+//!   setting ([`DesktopInfo`]); a change applies only with no button of the device held (V-34).
+//!   [`evdev_role`] / [`qt_role`] give the logical role on each path: the Qt path is already
+//!   logical, the evdev path maps through the resolved swap, side buttons are never swapped.
+//!   [`MiddleEmulation`] keeps the three V-14 levels (sysfs, desktop, [`LrProbe`] in Learn).
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -42,6 +49,23 @@ pub const BTN_LEFT: u16 = 0x110;
 pub const BTN_RIGHT: u16 = 0x111;
 pub const BTN_MIDDLE: u16 = 0x112;
 const BTN_MOUSE_LAST: u16 = 0x11f;
+
+/// MG7 E5: the outer limit of the V-14 probe's time range and of a calibration pair (the pair
+/// limit of 9.3).
+pub const CALIBRATE_MAX_NS: u64 = PAIR_SAMPLE_MAX_NS;
+/// MG7 E5: libinput's middle emulation delays a single left or right press by up to this
+/// (`evdev-middle-button.c` `MIDDLEBUTTON_TIMEOUT`, 50 ms).
+pub const EMULATION_DELAY_NS: u64 = 50_000_000;
+
+/// MG7 E5: how far apart an evdev `BTN_LEFT/RIGHT` press and its Qt press may be in the
+/// calibrating Learn: the device's pairing window plus the emulation delay, at most
+/// [`CALIBRATE_MAX_NS`].
+pub fn calibrate_tolerance(window_ns: u64) -> u64 {
+    window_ns.saturating_add(EMULATION_DELAY_NS).min(CALIBRATE_MAX_NS)
+}
+/// MG7 E5: the V-14 probe's "together": both evdev presses within this time, below libinput's
+/// 50 ms middle-emulation timeout (design value, P8 checks it).
+pub const PROBE_TOGETHER_NS: u64 = 40_000_000;
 
 /// The recogniser's code for an evdev button that has no Qt pair and no fallback ("evdev only").
 /// Qt `MouseButton` flags end at `0x0800_0000`, so these never collide with a Qt code.
@@ -178,9 +202,42 @@ pub struct EvdevDevice {
     /// `evdev code → Qt code` pairs from Learn.
     pub pairs: BTreeMap<u16, u32>,
     pub window: PairWindow,
+    /// MG7 E5: the left/right swap of this device (8.4 (a)–(c), V-34).
+    pub hand: Hand,
+    /// MG7 E5: the V-14 middle-button emulation levels.
+    pub middle: MiddleEmulation,
+    /// MG7 E5: codes physically held now (every code, also `BTN_LEFT/RIGHT/MIDDLE`), for V-34.
+    pub held: BTreeSet<u16>,
 }
 
 impl EvdevDevice {
+    /// MG7 E5: a button change of the node; a pending swap applies once nothing is held (V-34).
+    pub fn note_held(&mut self, code: u16, down: bool) {
+        if down {
+            if self.held.len() < MAX_CODES || self.held.contains(&code) {
+                self.held.insert(code);
+            }
+        } else {
+            self.held.remove(&code);
+        }
+        self.hand.settle(self.held.is_empty());
+    }
+
+    /// MG7 E5: the logical role of `code` on this device's evdev path, with the applied swap.
+    pub fn role(&self, code: u16) -> Role {
+        evdev_role(code, self.hand.applied)
+    }
+
+    /// MG7 E5: the desktop's values from the last scan (6/14 levels 1–2, 8.4 (c)).
+    pub fn set_desktop(&mut self, info: &DesktopInfo) {
+        self.hand.desktop = info.left_handed;
+        self.hand.desktop_origin.clone_from(&info.hand_origin);
+        self.middle.forced = info.middle_forced;
+        self.middle.desktop = info.middle_emulation;
+        self.middle.desktop_origin.clone_from(&info.middle_origin);
+        self.hand.settle(self.held.is_empty());
+    }
+
     /// The recogniser code of `code` (pair, then the Wayland table, then evdev-only).
     pub fn qt_code(&self, code: u16, wayland: bool) -> u32 {
         self.pairs.get(&code).copied().or_else(|| if wayland { wayland_fallback(code) } else { None }).unwrap_or_else(|| evdev_only_code(code))
@@ -207,11 +264,268 @@ impl EvdevDevice {
             "keyboardLike": self.keyboard_like,
             "learned": self.learned.iter().collect::<Vec<_>>(),
             "pairs": self.pairs.iter().map(|(c, q)| json!({"evdevCode": c, "qt": q})).collect::<Vec<_>>(),
+            "hand": self.hand.to_json(),
+            "middleEmulation": self.middle.to_json(),
         });
         if let (Some(obj), Value::Object(w)) = (v.as_object_mut(), self.window.to_json()) {
             obj.extend(w);
         }
         v
+    }
+}
+
+/// MG7 E5: a button's logical role (parent plan 8.4/2, GDR-21).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Role {
+    Primary,
+    Secondary,
+    Middle,
+    /// Any other button: its learned role (side buttons are never swapped, V-33).
+    Learned,
+    /// `BTN_LEFT`/`BTN_RIGHT` while the swap is not known (8.4/4: the GUI asks).
+    Unknown,
+}
+
+impl Role {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Role::Primary => "primary",
+            Role::Secondary => "secondary",
+            Role::Middle => "middle",
+            Role::Learned => "learned",
+            Role::Unknown => "unknown",
+        }
+    }
+}
+
+/// MG7 E5 (8.4/4, V-30): the role of an evdev code. `swap` is whether the system swaps left and
+/// right (libinput left-handed); the kernel code is the physical button, so it maps through it.
+/// libinput swaps only left and right (`evdev.h` 661–670): middle and side buttons never move.
+pub fn evdev_role(code: u16, swap: Option<bool>) -> Role {
+    match (code, swap) {
+        (BTN_LEFT, Some(false)) | (BTN_RIGHT, Some(true)) => Role::Primary,
+        (BTN_LEFT, Some(true)) | (BTN_RIGHT, Some(false)) => Role::Secondary,
+        (BTN_LEFT | BTN_RIGHT, None) => Role::Unknown,
+        (BTN_MIDDLE, _) => Role::Middle,
+        _ => Role::Learned,
+    }
+}
+
+/// MG7 E5 (8.4/3): the Qt path already has the compositor's swap: `Left` is primary, `Right`
+/// secondary, with no second swap.
+pub fn qt_role(q: u32) -> Role {
+    match q {
+        0x1 => Role::Primary,
+        0x2 => Role::Secondary,
+        0x4 => Role::Middle,
+        _ => Role::Learned,
+    }
+}
+
+/// MG7 E5 (8.4/4 (b)): one calibrating press seen on both paths gives the swap: `BTN_LEFT` with
+/// Qt `Left` is no swap, with Qt `Right` a swap; the same for `BTN_RIGHT`. Anything else: `None`.
+pub fn calibrate(code: u16, q: u32) -> Option<bool> {
+    match (code, q) {
+        (BTN_LEFT, 0x1) | (BTN_RIGHT, 0x2) => Some(false),
+        (BTN_LEFT, 0x2) | (BTN_RIGHT, 0x1) => Some(true),
+        _ => None,
+    }
+}
+
+/// MG7 E5: where the device's swap came from.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum HandSource {
+    #[default]
+    Unknown,
+    /// (a) the user's setting for the device.
+    Manual,
+    /// (b) the calibrating Learn.
+    Calibration,
+    /// (c) the desktop's setting (KDE `kcminputrc`, GNOME `gsettings`).
+    Desktop,
+}
+
+impl HandSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            HandSource::Unknown => "unknown",
+            HandSource::Manual => "manual",
+            HandSource::Calibration => "calibration",
+            HandSource::Desktop => "desktop",
+        }
+    }
+}
+
+/// MG7 E5: the left/right swap of one device (8.4/4 (a)–(c)); `true` = the system swaps.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Hand {
+    pub manual: Option<bool>,
+    pub calibrated: Option<bool>,
+    pub desktop: Option<bool>,
+    /// `kde-device`, `kde-defaults`, `libinput-default`, `gnome` or `unknown`.
+    pub desktop_origin: String,
+    /// The swap in use (changes only with nothing held, V-34).
+    pub applied: Option<bool>,
+    pub applied_source: HandSource,
+}
+
+impl Hand {
+    /// (a), then (b), then (c).
+    pub fn resolved(&self) -> (Option<bool>, HandSource) {
+        if let Some(v) = self.manual {
+            (Some(v), HandSource::Manual)
+        } else if let Some(v) = self.calibrated {
+            (Some(v), HandSource::Calibration)
+        } else if let Some(v) = self.desktop {
+            (Some(v), HandSource::Desktop)
+        } else {
+            (None, HandSource::Unknown)
+        }
+    }
+
+    /// Applies the resolved swap when `idle` (no button held, V-34); the same value with another
+    /// source applies at once. `true` while a change waits.
+    pub fn settle(&mut self, idle: bool) -> bool {
+        let (value, source) = self.resolved();
+        if value == self.applied || idle {
+            self.applied = value;
+            self.applied_source = source;
+            return false;
+        }
+        true
+    }
+
+    pub fn pending(&self) -> bool {
+        self.resolved().0 != self.applied
+    }
+
+    /// Two levels that both know the swap disagree (Button Test, V-30: "the two paths would give
+    /// different roles").
+    pub fn conflict(&self) -> bool {
+        let known: Vec<bool> = [self.manual, self.calibrated, self.desktop].into_iter().flatten().collect();
+        known.windows(2).any(|w| w.first() != w.get(1))
+    }
+
+    /// `hand: "follow"` (8.4/6): the hand the system's swap implies.
+    pub fn follow(&self) -> Option<&'static str> {
+        self.applied.map(|swap| if swap { "left" } else { "right" })
+    }
+
+    pub fn to_json(&self) -> Value {
+        json!({
+            "swap": self.applied,
+            "source": self.applied_source.as_str(),
+            "manual": self.manual,
+            "calibrated": self.calibrated,
+            "desktop": self.desktop,
+            "desktopOrigin": if self.desktop_origin.is_empty() { "unknown" } else { self.desktop_origin.as_str() },
+            "pending": self.pending(),
+            "conflict": self.conflict(),
+            "follow": self.follow(),
+        })
+    }
+}
+
+/// MG7 E5 (6/14): the three V-14 levels of one device.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MiddleEmulation {
+    /// (1) sysfs: left and right but no `BTN_MIDDLE` → on, not switchable.
+    pub forced: bool,
+    /// (2) the desktop's `MiddleButtonEmulation`.
+    pub desktop: Option<bool>,
+    pub desktop_origin: String,
+    /// (3) the Learn probe: both buttons together, one Qt `Middle`.
+    pub probe: Option<bool>,
+}
+
+impl MiddleEmulation {
+    /// On when any level says on (a warning is not a refusal, so the safe side is to warn); off
+    /// when a level says off and none says on; else unknown.
+    pub fn active(&self) -> Option<bool> {
+        if self.forced || self.desktop == Some(true) || self.probe == Some(true) {
+            Some(true)
+        } else if self.desktop == Some(false) || self.probe == Some(false) {
+            Some(false)
+        } else {
+            None
+        }
+    }
+
+    pub fn to_json(&self) -> Value {
+        json!({
+            "active": self.active(),
+            "forced": self.forced,
+            "desktop": self.desktop,
+            "desktopOrigin": if self.desktop_origin.is_empty() { "unknown" } else { self.desktop_origin.as_str() },
+            "probe": self.probe,
+        })
+    }
+}
+
+/// MG7 E5: the desktop's values for one device from the L5 reader (`cfa4-surface`
+/// `pointer_desktop`), as plain data.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct DesktopInfo {
+    pub device: String,
+    pub left_handed: Option<bool>,
+    pub hand_origin: String,
+    pub middle_emulation: Option<bool>,
+    pub middle_origin: String,
+    pub middle_forced: bool,
+}
+
+/// MG7 E5 (6/14 level 3): the "press left and right together" probe of one device in Learn.
+/// With libinput's middle emulation the evdev path sees both buttons and the Qt path one
+/// `Middle`; without it the Qt path sees `Left` and `Right`.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct LrProbe {
+    down: BTreeSet<u16>,
+    first: Option<u64>,
+    both: Option<u64>,
+    ev_middle: Option<u64>,
+}
+
+impl LrProbe {
+    /// An evdev change of `BTN_LEFT/RIGHT/MIDDLE`. A press with neither left nor right held
+    /// starts a new try, unless the last one is still waiting for its Qt presses.
+    pub fn evdev(&mut self, code: u16, down: bool, t: u64) {
+        match (code, down) {
+            (BTN_LEFT | BTN_RIGHT, true) => {
+                let fresh = !self.down.contains(&BTN_LEFT) && !self.down.contains(&BTN_RIGHT);
+                if fresh && self.both.is_none_or(|b| t.saturating_sub(b) > CALIBRATE_MAX_NS) {
+                    *self = LrProbe::default();
+                }
+                self.down.insert(code);
+                self.first.get_or_insert(t);
+                if self.both.is_none() && self.down.contains(&BTN_LEFT) && self.down.contains(&BTN_RIGHT) {
+                    self.both = Some(t);
+                }
+            }
+            (BTN_MIDDLE, true) => self.ev_middle = Some(t),
+            (_, false) => {
+                self.down.remove(&code);
+            }
+            _ => {}
+        }
+    }
+
+    /// Both buttons were held together in this try.
+    pub fn both(&self) -> bool {
+        self.both.is_some()
+    }
+
+    /// The verdict from the Qt presses seen in Learn (`(code, t)`): `Some(true)` for one Qt
+    /// `Middle` and no evdev `BTN_MIDDLE`, `Some(false)` for Qt `Left` and `Right` when the two
+    /// evdev presses came within [`PROBE_TOGETHER_NS`]; else not yet.
+    pub fn verdict(&self, qt: &[(u32, u64)]) -> Option<bool> {
+        let (first, both) = (self.first?, self.both?);
+        let lo = first.saturating_sub(CALIBRATE_MAX_NS);
+        let hi = both.saturating_add(CALIBRATE_MAX_NS);
+        let seen = |code: u32| qt.iter().any(|(q, t)| *q == code && (lo..=hi).contains(t));
+        if seen(0x4) && self.ev_middle.is_none_or(|m| !(lo..=hi).contains(&m)) {
+            return Some(true);
+        }
+        (seen(0x1) && seen(0x2) && !seen(0x4) && both.saturating_sub(first) <= PROBE_TOGETHER_NS).then_some(false)
     }
 }
 
@@ -419,6 +733,132 @@ mod tests {
         assert_eq!(d.held_count(), 0);
     }
 
+    /// AC-18 (1), V-30, V-36: system swap off/on × path Qt/evdev. The physical left and right
+    /// buttons get the same logical role on both paths in all four cases; no double or missing
+    /// swap. The evdev swap comes from the calibration of the same press.
+    #[test]
+    fn ac18_1_both_paths_give_the_same_role_in_all_four_cases() {
+        let mut checked = 0;
+        for system_swaps in [false, true] {
+            // what each path reports for a physical button
+            let qt_of = |physical: u16| match (physical, system_swaps) {
+                (BTN_LEFT, false) | (BTN_RIGHT, true) => 0x1,
+                _ => 0x2,
+            };
+            let mut dev = EvdevDevice::default();
+            dev.hand.calibrated = calibrate(BTN_LEFT, qt_of(BTN_LEFT));
+            dev.hand.settle(true);
+            assert_eq!(dev.hand.applied, Some(system_swaps));
+            for physical in [BTN_LEFT, BTN_RIGHT] {
+                let qt = qt_role(qt_of(physical));
+                let evdev = dev.role(physical);
+                assert_eq!(qt, evdev, "swap {system_swaps}, button {physical:#x}");
+                assert_ne!(evdev, Role::Unknown);
+                checked += 1;
+            }
+            let expected_left = if system_swaps { Role::Secondary } else { Role::Primary };
+            assert_eq!(dev.role(BTN_LEFT), expected_left, "a left-handed system: BTN_LEFT is secondary");
+        }
+        assert_eq!(checked, 4);
+        assert_eq!(calibrate(BTN_RIGHT, 0x1), Some(true));
+        assert_eq!(calibrate(BTN_MIDDLE, 0x4), None, "the middle button tells nothing");
+        assert_eq!(calibrate(BTN_LEFT, 0x8), None);
+    }
+
+    /// V-33: side and extra buttons are never swapped; middle stays middle.
+    #[test]
+    fn side_buttons_and_middle_are_never_swapped() {
+        for swap in [None, Some(false), Some(true)] {
+            assert_eq!(evdev_role(BTN_MIDDLE, swap), Role::Middle);
+            for side in [0x113u16, 0x114, 0x115, 0x116, 0x118, 0x2c0] {
+                assert_eq!(evdev_role(side, swap), Role::Learned);
+            }
+        }
+        assert_eq!(evdev_role(BTN_LEFT, None), Role::Unknown, "8.4/4: unknown until a level says");
+        assert_eq!(qt_role(0x8), Role::Learned);
+    }
+
+    /// 8.4/4: (a) the user's setting, then (b) the calibration, then (c) the desktop; a conflict
+    /// is shown, never resolved silently.
+    #[test]
+    fn hand_levels_resolve_in_order() {
+        let mut h = Hand { desktop: Some(true), desktop_origin: "kde-device".into(), ..Hand::default() };
+        assert_eq!(h.resolved(), (Some(true), HandSource::Desktop));
+        h.calibrated = Some(false);
+        assert_eq!(h.resolved(), (Some(false), HandSource::Calibration));
+        assert!(h.conflict());
+        h.manual = Some(true);
+        assert_eq!(h.resolved(), (Some(true), HandSource::Manual));
+        assert_eq!(Hand::default().resolved(), (None, HandSource::Unknown));
+        h.settle(true);
+        assert_eq!(h.follow(), Some("left"));
+        assert_eq!(h.to_json()["source"], json!("manual"));
+    }
+
+    /// V-34: a swap change waits until no button of the device is held.
+    #[test]
+    fn v34_a_swap_change_waits_for_all_buttons_released() {
+        let mut dev = EvdevDevice::default();
+        dev.hand.desktop = Some(false);
+        dev.hand.settle(true);
+        dev.note_held(0x113, true);
+        dev.note_held(BTN_LEFT, true);
+        dev.set_desktop(&DesktopInfo { left_handed: Some(true), hand_origin: "kde-device".into(), ..DesktopInfo::default() });
+        assert_eq!((dev.hand.applied, dev.hand.pending()), (Some(false), true), "held: the old mapping stays");
+        assert_eq!(dev.role(BTN_LEFT), Role::Primary);
+        dev.note_held(BTN_LEFT, false);
+        assert!(dev.hand.pending(), "one button still held");
+        dev.note_held(0x113, false);
+        assert_eq!((dev.hand.applied, dev.hand.pending()), (Some(true), false));
+        assert_eq!(dev.role(BTN_LEFT), Role::Secondary);
+        let json = dev.to_json("d");
+        assert_eq!((json["hand"]["swap"].clone(), json["hand"]["desktopOrigin"].clone()), (json!(true), json!("kde-device")));
+    }
+
+    const T0: u64 = 5_000_000_000;
+
+    /// 6/14 level 3: with emulation the Qt path gets one Middle; without it Left and Right.
+    #[test]
+    fn the_lr_probe_tells_emulation_from_two_buttons() {
+        let mut p = LrProbe::default();
+        p.evdev(BTN_LEFT, true, T0);
+        p.evdev(BTN_RIGHT, true, T0 + 15 * 1_000_000);
+        assert!(p.both());
+        assert_eq!(p.verdict(&[]), None, "no Qt press yet");
+        assert_eq!(p.verdict(&[(0x4, T0 + 16 * 1_000_000)]), Some(true), "one Middle: emulation active");
+        assert_eq!(p.verdict(&[(0x1, T0 + 1_000_000), (0x2, T0 + 16 * 1_000_000)]), Some(false), "Left and Right: inactive");
+        // a real middle button pressed in the same try is not emulation
+        let mut m = p.clone();
+        m.evdev(BTN_MIDDLE, true, T0 + 16 * 1_000_000);
+        assert_eq!(m.verdict(&[(0x4, T0 + 17 * 1_000_000)]), None);
+        // presses too far apart: libinput would not emulate anyway, so Left+Right says nothing
+        let mut slow = LrProbe::default();
+        slow.evdev(BTN_LEFT, true, T0);
+        slow.evdev(BTN_RIGHT, true, T0 + 80 * 1_000_000);
+        assert_eq!(slow.verdict(&[(0x1, T0), (0x2, T0 + 80 * 1_000_000)]), None);
+        // a single press is no try
+        let mut single = LrProbe::default();
+        single.evdev(BTN_LEFT, true, T0);
+        single.evdev(BTN_LEFT, false, T0 + 1);
+        assert!(!single.both());
+        assert_eq!(single.verdict(&[(0x4, T0)]), None);
+        // a later fresh press starts a new try
+        p.evdev(BTN_LEFT, false, T0 + 100 * 1_000_000);
+        p.evdev(BTN_RIGHT, false, T0 + 100 * 1_000_000);
+        p.evdev(BTN_LEFT, true, T0 + 2_000_000_000);
+        assert!(!p.both());
+    }
+
+    /// 6/14: any level saying "on" warns; the sysfs level cannot be switched off.
+    #[test]
+    fn middle_emulation_levels() {
+        assert_eq!(MiddleEmulation::default().active(), None);
+        assert_eq!(MiddleEmulation { forced: true, desktop: Some(false), ..MiddleEmulation::default() }.active(), Some(true));
+        assert_eq!(MiddleEmulation { desktop: Some(false), probe: Some(true), ..MiddleEmulation::default() }.active(), Some(true));
+        assert_eq!(MiddleEmulation { desktop: Some(false), ..MiddleEmulation::default() }.active(), Some(false));
+        assert_eq!(MiddleEmulation { probe: Some(false), ..MiddleEmulation::default() }.to_json()["active"], json!(false));
+    }
+
     #[test]
     fn dedup_is_bounded() {
         let mut d: Dedup<u8> = Dedup::default();
@@ -432,5 +872,9 @@ mod tests {
             dev.learn(c, Some((1, 0)));
         }
         assert_eq!((dev.learned.len(), dev.pairs.len()), (MAX_CODES, MAX_CODES));
+        for c in 0..200u16 {
+            dev.note_held(c, true);
+        }
+        assert_eq!(dev.held.len(), MAX_CODES);
     }
 }

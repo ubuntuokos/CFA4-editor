@@ -17,11 +17,12 @@ use std::time::{Duration, Instant};
 
 use cfa4_engine::Session;
 use cfa4_engine::control_surfaces::{ControlSurfacePrefs, PROFILES};
-use cfa4_engine::{gesture_ui, surface_runtime};
+use cfa4_engine::{gesture_evdev, gesture_ui, surface_runtime};
 use cfa4_surface::hid_in::HidReader;
 use cfa4_surface::hid_watch::DevWatch;
 use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
+use cfa4_surface::pointer_desktop::{DesktopReader, NodeDesktop};
 use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
 use cfa4_surface::pointer_scan::PointerKind;
 use cfa4_surface_model::midi::{self, Chatter};
@@ -209,6 +210,9 @@ struct State {
     /// MG7 (9.1, 6/17): the global access state, and per device the last start failure.
     pointer_access: Option<AccessState>,
     pointer_errors: HashMap<String, AccessState>,
+    /// MG7 E5 (plan 4 (c), 9.6): the desktop's left-handed and middle-emulation settings,
+    /// read at every pointer scan (made on the first one).
+    pointer_desktop: Option<DesktopReader>,
 }
 
 impl State {
@@ -299,6 +303,9 @@ impl State {
         let present: Vec<(String, bool)> = found.nodes.iter().map(|n| (n.device.0.clone(), n.kind == PointerKind::KeyboardInterface)).collect();
         gesture_ui::evdev_present(&present);
         gesture_ui::evdev_set_wayland(wayland_session());
+        // E5: the desktop's values; the swap applies in the engine once nothing is held (V-34)
+        let desktop = self.pointer_desktop.get_or_insert_with(|| DesktopReader::from_env(Path::new("/"))).read_all(&found.nodes, Instant::now());
+        gesture_ui::evdev_desktop(&desktop_infos(&desktop));
         for node in found.nodes {
             let id = node.device.0.clone();
             if !wanted.contains(&id) || self.pointers.contains_key(&id) {
@@ -469,6 +476,21 @@ fn drop_reader(reader: PointerReader, out: &mut Vec<PointerButton>) {
 }
 
 /// The Qt Wayland fallback table applies on a Wayland session (plan 3.6/3).
+/// MG7 E5: the L5 reader's values as the engine's plain data.
+fn desktop_infos(nodes: &[NodeDesktop]) -> Vec<gesture_evdev::DesktopInfo> {
+    nodes
+        .iter()
+        .map(|n| gesture_evdev::DesktopInfo {
+            device: n.device.0.clone(),
+            left_handed: n.settings.left_handed.value,
+            hand_origin: n.settings.left_handed.origin.as_str().to_string(),
+            middle_emulation: n.settings.middle_emulation.value,
+            middle_origin: n.settings.middle_emulation.origin.as_str().to_string(),
+            middle_forced: n.middle_forced,
+        })
+        .collect()
+}
+
 fn wayland_session() -> bool {
     std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t == "wayland")
 }
@@ -923,6 +945,36 @@ mod tests {
         assert!(!surface_runtime::learning());
         let view = gesture_ui::evdev_gate(dev);
         assert_eq!(view, Some((false, Default::default())));
+        gesture_ui::reset();
+    }
+
+    /// MG7 E5: the desktop values reach the engine as they were read, origin included.
+    #[test]
+    fn mg7_desktop_values_reach_the_engine() {
+        use cfa4_surface::pointer_desktop::{DesktopPointer, DesktopSetting, Origin};
+        gesture_ui::reset();
+        let dev = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+        let nodes = [NodeDesktop {
+            device: cfa4_surface_model::DeviceId(dev.into()),
+            settings: DesktopPointer {
+                left_handed: DesktopSetting { value: Some(true), origin: Origin::KdeDevice },
+                middle_emulation: DesktopSetting { value: Some(false), origin: Origin::KdeDefaults },
+            },
+            middle_forced: false,
+        }];
+        let infos = desktop_infos(&nodes);
+        assert_eq!(infos.len(), 1);
+        assert_eq!(
+            infos.first().map(|i| (i.left_handed, i.hand_origin.as_str(), i.middle_emulation, i.middle_origin.as_str())),
+            Some((Some(true), "kde-device", Some(false), "kde-defaults"))
+        );
+        assert!(gesture_ui::evdev_set_device(dev, true));
+        gesture_ui::evdev_desktop(&infos);
+        let mut s = Session::default();
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap_or_default();
+        let hand = &view["evdevPath"]["devices"][0]["hand"];
+        assert_eq!((hand["swap"].clone(), hand["source"].clone(), hand["desktopOrigin"].clone()), (json!(true), json!("desktop"), json!("kde-device")));
+        assert_eq!(view["evdevPath"]["devices"][0]["middleEmulation"]["active"], json!(false));
         gesture_ui::reset();
     }
 }
