@@ -173,6 +173,8 @@ Jelölés: **K** = kötelező szabály ellenében (dönteni kell), **E** = elté
 | Produkciókezelés, script breakdown, review | BacklotHub (G2-13, G2-22) | S-8 határvonal |
 | Vezérlőfelület | `crates/engine`, `cfa4-cli serve`, MCP | Minden képesség parancs |
 
+**Kódszintű leltár-pontosítás (F0, 2026-12-05; változás: 15. szakasz).** A fenti sorok „meglévő” jelzése nem jelent mindenhol kész kódot. A `ubuntuokos/CFA4-editor` `main` (`5502b57`) leltára szerint: **kód van** a PG-meghajtóhoz és a `tasks`/`ai`/`cache`/`mi` sémákhoz (`crates/store`, `crates/tasks`, `crates/mi`), a `cfa4_audit`-hoz és az MCP-felülethez; **az Event Fabricből csak a kimenő doboz** (`tasks.outbox`) van meg, busz-kliens (JetStream/Valkey) nincs; **Agent Runtime nincs**; a skill-regiszter csak a SkillEvaluator QA-oldala (`skillqa`), nem futásidejű ügynök-regiszter; az **E1 terv-alapú atomikus alkalmazás kódja nincs igazolva** (csak a revíziószámláló és a `ProjectChanged` esemény). Részletek: F0 jelentés 1. rész.
+
 ---
 
 ## 5. Egységes architektúra
@@ -250,7 +252,7 @@ F0 ─► F1 ─► F2 ─► F3 ─► F4 ─► F5 ─┬─► F6a/b/c (átme
   (f) a Story E2E-01…07 és AC-01…18 megfeleltetése a fázisokhoz;
   (g) **a 14. szakasz halasztott-tétel nyilvántartásának átvétele és az átfedési jegyek (H-4, H-6…H-8) tényleges kiadása**: az F0 nem zárható, amíg minden jegy ki nincs adva és a nyilvántartás minden sorának van gazdája és feltétele.
 - **Kimenet:** Donor Audit Report, Inventory-k, License Matrix, Capability Gap Matrix, Compatibility Report, Contract Pack (S1–S5).
-- **Átvétel:** minden donor-elem nyilvántartott; ismeretlen licencű elem kizárva; a szerződések összhangban a meglévő interfészekkel; minden „meglévő”-ként feltételezett függőség státusza igazolt.
+- **Átvétel:** minden donor-elem nyilvántartott (a donor-számok, pl. 152 recept / 209 stílus / SFX 149/16, „nem igazolt” státuszban nyilvántartva, mert a donor-repók nem elérhetők; István 2026-12-05-én ezt az F0 lezárását nem akadályozó állapotként elfogadta); ismeretlen licencű elem kizárva; a szerződések összhangban a meglévő interfészekkel; minden „meglévő”-ként feltételezett függőség státusza igazolt.
 
 ### F1 – Recept-séma, registry, parser, validator (A; Rust, UI nélkül)
 Deklaratív séma, verziózás (S3 `VersionedArtifact`), keresőindex, duplikátum-felismerés, hibaosztályokkal parser/validator, méret- és mélységkorlát, path-traversal/symlink védelem. **Átvétel:** érvényes recept importálható, hibás elutasítva, a motor UI nélkül fut, fuzz-teszt a parserre, hiba nem sérti a registryt.
@@ -524,5 +526,13 @@ A WeftCut **A/B Roll nézete** (A-roll főanyag, B-roll vágóképek hanggal, fe
 | **H-15** | Az Event Fabric, Agent Runtime, Skill Registry, AI-réteg, `tasks`, PG-meghajtó kódszintű státusza | C-9, C-10, S-5, S-7 | F0 | capability audit; ha hiányzik, az F9 vár | F0, F9 | **ELDÖNTVE** (István, 2026-12-05). Nem döntés, F0-feladat; hiányzó függőségnél az F9 vár. |
 | **H-16** | E-sorozat átfedési jegyek (E1, E2, E5, E6, E15) | D-27, O-16 | `open-editors-parity` gazdája | az F0-ban kiadott jegy; az F4 az E1-re vár | F0 (jegy), F4 | **ELDÖNTVE** (István, 2026-12-05). Nem döntés, F0-feladat: jegy kiadása; az F4 az E1-re vár. |
 | **H-17** | WeftCut-küszöbértékek igazolása (cím, felirat, klip hossza stb.) | W-3, D-22 | F8, F13 felelőse | a CFA4 saját mérése vagy tulajdonosi elfogadás; addig nem kötelezők | F8, F13 | **ELDÖNTVE** (István, 2026-12-05). A küszöbök OBSERVE módban indulnak, ENFORCE csak a CFA4 saját mérése után (az F8 szabálya szerint). |
-| **H-18** | A C-18, C-19, C-20 és a D-21…D-27 nyitott döntések | 3.1, 10.2 | István | eldöntésük a terv jóváhagyása előtt | a terv jóváhagyása | **ELDÖNTVE** (István, 2026-12-05, a terv jóváhagyásával). A C-18, C-19, C-20 és D-21…D-27 javaslatai (3.1, 10.2) elfogadásra várnak. |
+| **H-18** | A C-18, C-19, C-20 és a D-21…D-27 nyitott döntések | 3.1, 10.2 | István | eldöntésük a terv jóváhagyása előtt | a terv jóváhagyása | **ELDÖNTVE** (István, 2026-12-05, a terv jóváhagyásával). A C-18, C-19, C-20 és D-21…D-27 javaslatai (3.1, 10.2) a terv jóváhagyásával elfogadva. |
 
+---
+
+## 15. Változásnapló
+
+| Dátum | Változás | Ki hagyta jóvá |
+|---|---|---|
+| 2026-12-05 | A terv FINAL jóváhagyása. | István |
+| 2026-12-05 | **Tervmódosítás (F0 leltár alapján), három pont:** (1) a 4. szakasz kódszintű leltár-pontosítása (Agent Runtime nincs, Event Fabric busz nincs, E1 alkalmazás nem igazolt); (2) a H-18 sorának szövegjavítása („elfogadásra várnak” → „a terv jóváhagyásával elfogadva”; az állapot ELDÖNTVE maradt); (3) az F0 átvételi feltételében a donor-számok „nem igazolt” státuszának elfogadása. Döntési sor tartalma nem változott. | István, 2026-12-05 („jóváhagyom”, a három pont kifejezett felsorolására) |
