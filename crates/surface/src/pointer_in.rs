@@ -15,7 +15,8 @@
 //!   `SYN_REPORT` arrives. After a `SYN_DROPPED` (the kernel's client buffer overflowed) the frame
 //!   is thrown away, every held button is released, and records are ignored up to and including
 //!   the next `SYN_REPORT`: the key state cannot be read back without an ioctl, so a stuck button
-//!   is avoided by releasing (as an unplug does, F0 spec §9.6).
+//!   is avoided by releasing (as an unplug does, F0 spec §9.6). Owner decision, 2026-12-05 (t145u;
+//!   plan 3.4, `[DÖNTÉS, t145u]`).
 //! - **Autorepeat** (`value == 2`) is dropped, as the Contour [`crate::hid_in::EvdevDecoder`]
 //!   does. A value other than 0, 1 or 2 is dropped too. A press of a button that is already down
 //!   (or a release of one that is up) gives nothing.
