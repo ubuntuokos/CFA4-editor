@@ -1,0 +1,97 @@
+
+name: autofix.ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autofix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  autofix:
+    name: CFA4 Safe Auto-Fix
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v7
+
+      # --------------------------------------------------
+      # RUST - Formatting only
+      # --------------------------------------------------
+      - name: Rust formatting
+        run: |
+          if find . -path './.git' -prune -o -name '*.rs' -print -quit | grep -q .; then
+            rustup component add rustfmt
+            cargo fmt --all
+          fi
+
+      # --------------------------------------------------
+      # PYTHON - Ruff
+      # --------------------------------------------------
+      - name: Python formatting
+        run: |
+          if find . \
+            -path './.git' -prune -o \
+            -path './vendor' -prune -o \
+            -path './third_party' -prune -o \
+            -name '*.py' -print -quit | grep -q .; then
+            python3 -m pip install --user ruff==0.14.10
+            ruff check --fix \
+              --exclude vendor \
+              --exclude third_party \
+              .
+            ruff format \
+              --exclude vendor \
+              --exclude third_party \
+              .
+          fi
+
+      # --------------------------------------------------
+      # C / C++ / Qt6 - clang-format
+      # --------------------------------------------------
+      - name: C and C++ formatting
+        run: |
+          if find . \
+            -path './.git' -prune -o \
+            -path './vendor' -prune -o \
+            -path './third_party' -prune -o \
+            \( -name '*.c' -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp' -o -name '*.cc' -o -name '*.hh' \) \
+            -print -quit | grep -q .; then
+            sudo apt-get update
+            sudo apt-get install -y clang-format
+            find . \
+              -path './.git' -prune -o \
+              -path './vendor' -prune -o \
+              -path './third_party' -prune -o \
+              \( -name '*.c' -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp' -o -name '*.cc' -o -name '*.hh' \) \
+              -type f -exec clang-format -i {} +
+          fi
+
+      # --------------------------------------------------
+      # JAVASCRIPT / TYPESCRIPT - Prettier
+      # --------------------------------------------------
+      - name: JavaScript and TypeScript formatting
+        run: |
+          if find . \
+            -path './.git' -prune -o \
+            -path './vendor' -prune -o \
+            -path './third_party' -prune -o \
+            \( -name '*.js' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) \
+            -print -quit | grep -q .; then
+            npx --yes prettier@3.6.2 --write \
+              "**/*.js" "**/*.jsx" "**/*.ts" "**/*.tsx" \
+              --ignore-path .gitignore \
+              --ignore-pattern "**/vendor/**" \
+              --ignore-pattern "**/third_party/**"
+          fi
+
+      # --------------------------------------------------
+      # AUTOFIX.CI - MUST BE LAST
+      # --------------------------------------------------
+      - name: Submit fixes to pull request
+        uses: autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a
