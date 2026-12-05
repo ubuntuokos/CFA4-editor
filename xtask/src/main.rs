@@ -223,6 +223,10 @@ const SAME_LAYER: &[(&str, &str)] = &[
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).
 const UI_ONLY: &[&str] = &["cfa4-ui", "egui", "eframe", "egui-wgpu", "winit", "rfd", "cpal", "muda"];
 
+/// Device I/O crates: only L5 (`surface`, `tcsync-io`) may depend on them (ADR 0012,
+/// Consequences; CFA4-CONTROL-SURFACE-GESTURE-001 MG7, decision D5).
+const L5_ONLY: &[&str] = &["alsa", "alsa-sys", "evdev", "udev", "inotify", "libudev-sys"];
+
 fn short(name: &str) -> &str {
     name.strip_prefix("cfa4-").or_else(|| name.strip_prefix("cfa4-")).unwrap_or(name)
 }
@@ -262,21 +266,35 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
 
 fn layers() -> Result<(), String> {
     let md = metadata()?;
+    let errors = layer_errors(&workspace_crates(&md));
+    if errors.is_empty() {
+        println!("layers: ok");
+        Ok(())
+    } else {
+        Err(errors.join("\n"))
+    }
+}
+
+/// The layer rule violations of `crates` (name, direct dependencies).
+fn layer_errors(crates: &[(String, Vec<String>)]) -> Vec<String> {
     let mut errors = Vec::new();
-    for (name, deps) in workspace_crates(&md) {
-        let Some(l) = layer_of(&name) else {
+    for (name, deps) in crates {
+        let Some(l) = layer_of(name) else {
             errors.push(format!("{name}: not assigned a layer (add it to xtask LAYERS and docs/architecture.md §1)"));
             continue;
         };
-        for d in &deps {
+        for d in deps {
             if l < 5 && UI_ONLY.contains(&d.as_str()) {
                 errors.push(format!("{name} (L{l}) depends on UI/OS crate `{d}`"));
+            }
+            if l < 5 && L5_ONLY.contains(&d.as_str()) {
+                errors.push(format!("{name} (L{l}) depends on device I/O crate `{d}` (L5 only)"));
             }
             if !d.starts_with("cfa4-") && !d.starts_with("cfa4-") {
                 continue;
             }
             let Some(dl) = layer_of(d) else { continue };
-            let (a, b) = (short(&name), short(d));
+            let (a, b) = (short(name), short(d));
             if l == 0 && !L0_FOUNDATION.contains(&a) && b != "bitstream" {
                 errors.push(format!("{a} (L0 codec/container) may depend only on bitstream, found {b}"));
             } else if dl > l {
@@ -286,12 +304,7 @@ fn layers() -> Result<(), String> {
             }
         }
     }
-    if errors.is_empty() {
-        println!("layers: ok");
-        Ok(())
-    } else {
-        Err(errors.join("\n"))
-    }
+    errors
 }
 
 /// File extensions that count as assets (docs/rules/assets.md §1).
@@ -594,5 +607,34 @@ fn main() -> ExitCode {
             eprintln!("{e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn krate(name: &str, deps: &[&str]) -> (String, Vec<String>) {
+        (name.to_string(), deps.iter().map(|d| d.to_string()).collect())
+    }
+
+    /// ADR 0012 / MG7 D5: a device I/O crate below L5 is an error, in L5 it is not.
+    #[test]
+    fn device_io_crates_are_l5_only() {
+        for dep in L5_ONLY {
+            let errors = layer_errors(&[krate("cfa4-engine", &[*dep])]);
+            assert_eq!(errors.len(), 1, "{dep}: {errors:?}");
+            assert!(errors[0].contains("device I/O crate") && errors[0].contains(dep), "{errors:?}");
+            assert!(layer_errors(&[krate("cfa4-surface-model", &[*dep])]).iter().any(|e| e.contains("L1")), "{dep}");
+        }
+        assert!(layer_errors(&[krate("cfa4-surface", &["alsa", "rustix"]), krate("cfa4-tcsync-io", &["alsa"])]).is_empty());
+    }
+
+    /// The UI rule still holds next to the new one.
+    #[test]
+    fn ui_crates_stay_forbidden_below_l5() {
+        let errors = layer_errors(&[krate("cfa4-engine", &["egui"])]);
+        assert_eq!(errors.len(), 1, "{errors:?}");
+        assert!(errors[0].contains("UI/OS crate"));
     }
 }
