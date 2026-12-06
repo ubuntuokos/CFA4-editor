@@ -1475,6 +1475,7 @@ dependencies = [
  "cfa4-tts",
  "log",
  "serde_json",
+ "sha2 0.11.1",
  "tokio",
  "wgpu",
 ]
@@ -2408,6 +2409,7 @@ dependencies = [
 name = "cfa4-platform"
 version = "0.10.0"
 dependencies = [
+ "ash",
  "cfa4-bitstream",
  "cfa4-codecs",
  "cfa4-color",
@@ -2424,6 +2426,8 @@ dependencies = [
  "cfa4-time",
  "libloading 0.9.1",
  "log",
+ "pollster 0.4.0",
+ "wgpu",
 ]
 
 [[package]]
