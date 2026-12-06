@@ -5223,3 +5223,53 @@
 	{gpus} GPU, {npus} NPU	GPU {gpus}개, NPU {npus}개
 	{outputs} output(s), {inputs} input(s)	출력 {outputs}개, 입력 {inputs}개
 	no driver	드라이버 없음
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	모니터 1픽셀 = 디스플레이 {n}픽셀
+	Auto-save	자동 저장
+	CFA4 keeps none of its files here.	CFA4는 여기에 파일을 저장하지 않습니다.
+	CFA4 warns below {size} free.	여유 공간이 {size} 미만이면 CFA4가 경고합니다.
+	CFA4's own display settings are on the Color page.	CFA4 자체 디스플레이 설정은 색상 페이지에 있습니다.
+	Color management	색상 관리
+	Display {n}	디스플레이 {n}
+	Displays	디스플레이
+	Displays…	디스플레이…
+	File system	파일 시스템
+	Free	여유
+	Full-screen playback	전체 화면 재생
+	Low on space: {free} free on {root}.	공간 부족: {root}의 여유 공간 {free}.
+	Manufacturer	제조사
+	Media cache	미디어 캐시
+	Media cache database	미디어 캐시 데이터베이스
+	Monitor pixels	모니터 픽셀
+	Mount point	마운트 지점
+	No file system found.	파일 시스템을 찾을 수 없습니다.
+	Not known	알 수 없음
+	Open project	열린 프로젝트
+	Physical size	물리적 크기
+	Pixel density	픽셀 밀도
+	Primary	기본
+	Read-only	읽기 전용
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	읽기 전용: 시스템이 보고한 디스플레이입니다. CFA4는 여기서 디스플레이 설정을 변경하지 않습니다.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	읽기 전용: 마운트된 파일 시스템과 CFA4가 파일을 두는 위치입니다. CFA4는 여기서 디스크를 변경하지 않습니다.
+	Reading the displays failed: {error}	디스플레이를 읽지 못했습니다: {error}
+	Reading the mounted file systems failed: {error}	마운트된 파일 시스템을 읽지 못했습니다: {error}
+	Refresh rate	주사율
+	Resolution	해상도
+	Serial number	일련번호
+	Smaller than {w} × {h}	{w} × {h}보다 작음
+	Storage Devices	저장 장치
+	Storage Devices…	저장 장치…
+	Suitable	적합
+	The display is gone.	디스플레이가 더 이상 연결되어 있지 않습니다.
+	The file system is gone.	파일 시스템이 더 이상 마운트되어 있지 않습니다.
+	The media cache disk is read-only.	미디어 캐시 디스크가 읽기 전용입니다.
+	The system reports no display.	시스템이 디스플레이를 보고하지 않습니다.
+	This file system is read-only: CFA4 cannot write its files here.	이 파일 시스템은 읽기 전용입니다: CFA4가 여기에 파일을 쓸 수 없습니다.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	미디어 캐시의 위치와 최대 크기는 미디어 캐시 페이지에서 설정합니다.
+	read-only	읽기 전용
+	{count} display(s) found	디스플레이 {count}개 발견
+	{count} display(s), primary: {name}	디스플레이 {count}개, 기본: {name}
+	{count} file system(s)	파일 시스템 {count}개
+	{count} file system(s) found	파일 시스템 {count}개 발견
+	{free} free on the media cache disk	미디어 캐시 디스크 여유 공간 {free}
+	{size} free	여유 {size}

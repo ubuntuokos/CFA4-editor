@@ -5231,3 +5231,53 @@ export.summary	Low	lav
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} udgang(e), {inputs} indgang(e)
 	no driver	ingen driver
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} skærmpixel(er)
+	Auto-save	Automatisk gemning
+	CFA4 keeps none of its files here.	CFA4 gemmer ingen af sine filer her.
+	CFA4 warns below {size} free.	CFA4 advarer under {size} ledig plads.
+	CFA4's own display settings are on the Color page.	CFA4's egne skærmindstillinger findes på siden Farve.
+	Color management	Farvestyring
+	Display {n}	Skærm {n}
+	Displays	Skærme
+	Displays…	Skærme…
+	File system	Filsystem
+	Free	Ledig
+	Full-screen playback	Afspilning i fuld skærm
+	Low on space: {free} free on {root}.	Lidt plads: {free} ledig på {root}.
+	Manufacturer	Producent
+	Media cache	Mediecache
+	Media cache database	Mediecachens database
+	Monitor pixels	Monitorpixels
+	Mount point	Monteringspunkt
+	No file system found.	Intet filsystem fundet.
+	Not known	Ukendt
+	Open project	Åbent projekt
+	Physical size	Fysisk størrelse
+	Pixel density	Pixeltæthed
+	Primary	Primær
+	Read-only	Skrivebeskyttet
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Skrivebeskyttet: de skærme, systemet rapporterer. CFA4 ændrer ingen skærmindstillinger her.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Skrivebeskyttet: de monterede filsystemer, og hvor CFA4 gemmer sine filer. CFA4 ændrer intet på diskene her.
+	Reading the displays failed: {error}	Kunne ikke læse skærmene: {error}
+	Reading the mounted file systems failed: {error}	Kunne ikke læse de monterede filsystemer: {error}
+	Refresh rate	Opdateringshastighed
+	Resolution	Opløsning
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Mindre end {w} × {h}
+	Storage Devices	Lagerenheder
+	Storage Devices…	Lagerenheder…
+	Suitable	Egnet
+	The display is gone.	Skærmen er ikke længere tilsluttet.
+	The file system is gone.	Filsystemet er ikke længere monteret.
+	The media cache disk is read-only.	Mediecachens disk er skrivebeskyttet.
+	The system reports no display.	Systemet rapporterer ingen skærm.
+	This file system is read-only: CFA4 cannot write its files here.	Dette filsystem er skrivebeskyttet: CFA4 kan ikke skrive sine filer her.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hvor mediecachen ligger, og hvor stor den må blive, indstilles på siden Mediecache.
+	read-only	skrivebeskyttet
+	{count} display(s) found	{count} skærm(e) fundet
+	{count} display(s), primary: {name}	{count} skærm(e), primær: {name}
+	{count} file system(s)	{count} filsystem(er)
+	{count} file system(s) found	{count} filsystem(er) fundet
+	{free} free on the media cache disk	{free} ledig på mediecachens disk
+	{size} free	{size} ledig

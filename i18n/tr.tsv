@@ -5230,3 +5230,53 @@ export.summary	Low	düşük
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} çıkış, {inputs} giriş
 	no driver	sürücü yok
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitör pikseli = {n} ekran pikseli
+	Auto-save	Otomatik kaydetme
+	CFA4 keeps none of its files here.	CFA4 burada hiçbir dosyasını tutmuyor.
+	CFA4 warns below {size} free.	CFA4, {size} boş alanın altında uyarır.
+	CFA4's own display settings are on the Color page.	CFA4'ün kendi ekran ayarları Renk sayfasındadır.
+	Color management	Renk yönetimi
+	Display {n}	Ekran {n}
+	Displays	Ekranlar
+	Displays…	Ekranlar…
+	File system	Dosya sistemi
+	Free	Boş
+	Full-screen playback	Tam ekran oynatma
+	Low on space: {free} free on {root}.	Az yer kaldı: {root} üzerinde {free} boş.
+	Manufacturer	Üretici
+	Media cache	Medya önbelleği
+	Media cache database	Medya önbelleği veritabanı
+	Monitor pixels	Monitör pikselleri
+	Mount point	Bağlama noktası
+	No file system found.	Dosya sistemi bulunamadı.
+	Not known	Bilinmiyor
+	Open project	Açık proje
+	Physical size	Fiziksel boyut
+	Pixel density	Piksel yoğunluğu
+	Primary	Birincil
+	Read-only	Salt okunur
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Salt okunur: sistemin bildirdiği ekranlar. CFA4 burada hiçbir ekran ayarını değiştirmez.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Salt okunur: bağlı dosya sistemleri ve CFA4'ün dosyalarını nerede tuttuğu. CFA4 burada disklerde hiçbir şeyi değiştirmez.
+	Reading the displays failed: {error}	Ekranlar okunamadı: {error}
+	Reading the mounted file systems failed: {error}	Bağlı dosya sistemleri okunamadı: {error}
+	Refresh rate	Yenileme hızı
+	Resolution	Çözünürlük
+	Serial number	Seri numarası
+	Smaller than {w} × {h}	{w} × {h} boyutundan küçük
+	Storage Devices	Depolama aygıtları
+	Storage Devices…	Depolama aygıtları…
+	Suitable	Uygun
+	The display is gone.	Ekran artık bağlı değil.
+	The file system is gone.	Dosya sistemi artık bağlı değil.
+	The media cache disk is read-only.	Medya önbelleği diski salt okunur.
+	The system reports no display.	Sistem hiçbir ekran bildirmiyor.
+	This file system is read-only: CFA4 cannot write its files here.	Bu dosya sistemi salt okunur: CFA4 dosyalarını buraya yazamaz.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Medya önbelleğinin konumu ve ne kadar büyüyebileceği Medya önbelleği sayfasında ayarlanır.
+	read-only	salt okunur
+	{count} display(s) found	{count} ekran bulundu
+	{count} display(s), primary: {name}	{count} ekran, birincil: {name}
+	{count} file system(s)	{count} dosya sistemi
+	{count} file system(s) found	{count} dosya sistemi bulundu
+	{free} free on the media cache disk	Medya önbelleği diskinde {free} boş
+	{size} free	{size} boş
