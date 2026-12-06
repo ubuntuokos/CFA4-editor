@@ -126,10 +126,15 @@ pub(crate) fn dvd_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v
 
 /// The DVD-Video timing and picture size of an export: 25 fps 720/704/352 x 576 (or 352 x 288),
 /// or 29.97 fps 720/704/352 x 480 (or 352 x 240).
-pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate) -> Result<cfa4_dvd::Timing> {
+pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate, soft_pulldown: bool) -> Result<cfa4_dvd::Timing> {
+    if soft_pulldown && (rate.num, rate.den) != (24000, 1001) {
+        return Err(ExportError::Unsupported(format!("DVD-Video soft pulldown codes 23.976 fps film, not {}: set the frame rate to 23.976", rate.label())));
+    }
     let timing = match (rate.num, rate.den) {
         (25, 1) => cfa4_dvd::Timing::Pal,
         (30000, 1001) => cfa4_dvd::Timing::Ntsc,
+        // soft pulldown: the disc is NTSC, the pictures are 23.976 fps film
+        (24000, 1001) if soft_pulldown => cfa4_dvd::Timing::Ntsc,
         _ => {
             return Err(ExportError::Unsupported(format!("DVD-Video runs at 25 fps (PAL) or 29.97 fps (NTSC), not {}: set the frame rate", rate.label())));
         }
@@ -153,7 +158,7 @@ pub(crate) fn dvd_spec(
     channels: usize,
     chapters: &[u64],
 ) -> Result<cfa4_dvd::TitleSetSpec> {
-    let timing = dvd_picture(w, h, rate)?;
+    let timing = dvd_picture(w, h, rate, settings.dvd_soft_pulldown())?;
     let widescreen = dvd_aspect(w, h, settings.pixel_aspect) == cfa4_mpeg2v::encode::AspectRatio::Dar16x9;
     let bad_rate = |r: u32| ExportError::Unsupported(format!("DVD-Video audio runs at 48 kHz (LPCM also 96 kHz), not {r} Hz"));
     let audio = match audio {
@@ -240,6 +245,8 @@ pub(crate) struct MpegMux {
     /// (interleaved samples).
     pending: Vec<i32>,
     dvd: Option<DvdStage>,
+    /// Soft 3:2 pulldown: picture times follow the field cadence, not the picture number.
+    pulldown: bool,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -247,6 +254,14 @@ fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
         cfa4_mpegts::MuxError::Io(e) => ExportError::Io(e.to_string()),
         cfa4_mpegts::MuxError::Unsupported(m) => ExportError::Unsupported(m),
     }
+}
+
+/// The time in 90 kHz ticks at which film picture `n` of a soft-pulldown stream is shown: the
+/// pictures last 3, 2, 3, 2 fields of 1501.5 ticks (see `cfa4_mpeg2v::encode::pulldown_flags`),
+/// so four pictures take 15015 ticks and every picture starts on a field.
+pub(crate) fn pulldown_ticks(n: i64) -> i64 {
+    let fields = 10 * n.div_euclid(4) + [0, 3, 5, 8][n.rem_euclid(4) as usize];
+    (fields * 3003 + 1).div_euclid(2)
 }
 
 /// `n` ticks of a `num / den` clock in 90 kHz units, rounded down (also before 0, so that units
@@ -335,7 +350,17 @@ impl MpegMux {
             }
         };
         let audio = if container.has_audio() { audio } else { None };
-        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage })
+        Ok(MpegMux {
+            sink,
+            rate,
+            audio,
+            pictures: 0,
+            samples: 0,
+            dts_base: 0,
+            pending: Vec::new(),
+            dvd: stage,
+            pulldown: container == Mpeg2Container::Dvd && settings.dvd_soft_pulldown(),
+        })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
@@ -351,7 +376,8 @@ impl MpegMux {
                     }
                     let dts = self.pictures + self.dts_base;
                     let (num, den) = (self.rate.num, self.rate.den);
-                    m.write(0, &p.data, to_90k(dts + offset, num, den), Some(to_90k(dts, num, den)), p.key).map_err(mux_err)?;
+                    let time = |n: i64| if self.pulldown { pulldown_ticks(n) } else { to_90k(n, num, den) };
+                    m.write(0, &p.data, time(dts + offset), Some(time(dts)), p.key).map_err(mux_err)?;
                 }
             }
             self.pictures += 1;

@@ -5163,3 +5163,5 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Miękki (film 23,976 kl./s)

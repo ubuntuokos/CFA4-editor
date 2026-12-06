@@ -5163,3 +5163,5 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Měkký (film 23,976 sn/s)

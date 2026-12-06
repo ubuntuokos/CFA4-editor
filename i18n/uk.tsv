@@ -5146,3 +5146,5 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	Pulldown (3:2)	Пулдаун (3:2)
+	Soft (23.976 fps film)	М'який (плівка 23,976 кадр/с)

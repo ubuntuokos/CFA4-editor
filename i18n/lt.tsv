@@ -5166,3 +5166,5 @@ export.summary	Low	žema
 	{n} regions removed	Pašalinta sričių: {n}
 	{n} silent regions, {s} s in all	Tylos sričių: {n}, iš viso {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Minkštas (23,976 kadro/s filmas)

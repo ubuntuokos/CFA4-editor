@@ -5166,3 +5166,5 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	Pulldown (3:2)	პულდაუნი (3:2)
+	Soft (23.976 fps film)	რბილი (23,976 კ/წმ ფილმი)
