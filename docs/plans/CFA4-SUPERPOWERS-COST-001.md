@@ -6,7 +6,7 @@
 **Cél:** CinemaFundArchitecture4, Ubuntu 26.04 LTS / amd64.  
 **Hivatkozás:** obra/superpowers v7.0.1, commit 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b.
 
-## Kötelező döntés
+## Kötelező döntés (történeti: a lezárás miatt nem érvényes, lásd az állapotsort)
 
 A Superpowers **nem** új AI-orkesztrátor, hanem a már jóváhagyott
 ThinkRail Pi + Claude Code CLI + EGM rendszer szelektív, alárendelt
