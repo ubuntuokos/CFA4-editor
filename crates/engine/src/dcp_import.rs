@@ -155,7 +155,7 @@ fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<
         return Err(EngineError::Other(format!("{root}: the package has no composition playlist")));
     }
     let root_name = Path::new(root).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "DCP".into());
-    s.edit_group(&format!("Import DCP {root_name}"), |s| {
+    s.edit_group_isolated(&format!("Import DCP {root_name}"), |s| {
         let mut sequences = Vec::new();
         let mut items: HashMap<String, ItemId> = HashMap::new();
         for (cpl_path, cpl) in &compositions {
