@@ -13,9 +13,13 @@
 //! program chain whose chapters are its programs and cells; no interleaving or angles. Menus
 //! ([`DiscMenus`], [`write_disc_with_menus`]): a title menu in `VIDEO_TS.VOB` and an optional
 //! chapter menu in `VTS_01_0.VOB`, each a still picture with a sub-picture and buttons whose
-//! actions are VM commands. Subtitles (D2), several titles and angles (D3) and pulldown (D4) are
-//! later phases of the plan.
-//! The picture duration of a VOBU ignores repeat_first_field (3:2 pulldown).
+//! actions are VM commands. Subtitles (D2) and several titles and angles (D3) are later phases of
+//! the plan.
+//! Soft 3:2 pulldown (D4): the scan reads `repeat_first_field` of every picture, so the VOBU, cell
+//! and title times count the displayed fields (a repeated one adds half a frame time); a cell that
+//! does not continue the system clock of the one before it is marked in its category, and DTS
+//! (sub-stream 0x88 + n) has its audio attributes like AC-3 and LPCM. The audio gap of the DSI
+//! (`vob_a_stp_ptm`) is not written.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -86,6 +90,8 @@ pub enum AudioKind {
     Lpcm = 1,
     /// MPEG-1 audio in stream 0xC0 + n.
     Mpeg = 2,
+    /// DTS in private stream 1, sub-stream 0x88 + n.
+    Dts = 3,
 }
 
 /// One audio stream, in the order the muxer was given them (the n-th of its kind is sub-stream n).
