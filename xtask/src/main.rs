@@ -153,6 +153,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("vdb", 1),
     ("usd-probe", 1),
     ("tasks", 2),
+    ("preview", 2),
     ("store", 5),
     ("edit", 2),
     ("motion", 2),
