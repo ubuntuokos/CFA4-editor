@@ -60,8 +60,7 @@ fidelity and the remaining work.
 | Ut Video | video | `crates/utvideo` | own | yes | no |
 | Lagarith | video | `crates/lagarith` | ported | yes | no |
 | Sorenson Video 1 | video | `crates/svq1` | ported | yes | no |
-| PGS (HDMV Presentation Graphic Stream) | subtitle (bitmap) | `crates/pgs` | own | yes: `.sup` and Matroska (`S_HDMV/PGS`) | no |
-| Microsoft MPEG-4 v3 | video | `crates/msmpeg4` | ported | yes | no |
+| Microsoft MPEG-4 v3 | video | `crates/msmpeg4` | ported | yes: DIV3 / MP43 in AVI, V_MPEG4/MS/V3 in Matroska | no |
 | Indeo 4 / 5 | video | `crates/indeo45` | ported | yes | no |
 | Indeo 3 | video | `crates/indeo3` | ported | yes | no |
 | Autodesk FLIC | video | `crates/flic` | ported | yes: 8-bit FLI / FLC files | no |
