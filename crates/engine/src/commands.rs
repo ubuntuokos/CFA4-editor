@@ -2961,6 +2961,9 @@ fn build() -> Vec<CommandSpec> {
         // Up / Down: edit points on the targeted tracks (Shift+Up / Shift+Down: any track)
         cmd!("playhead.nextEdit", "Go to Next Edit Point", [], Some("Down"), "{}", has_seq, |s, _| crate::keyboard::go_to_edit(s, true, false)),
         cmd!("playhead.prevEdit", "Go to Previous Edit Point", [], Some("Up"), "{}", has_seq, |s, _| crate::keyboard::go_to_edit(s, false, false)),
+        // CFA4-CONTROL-SURFACE-GESTURE-001 MG8 [DÖNTÉS 7, t155u]: no default key, no undo step
+        cmd!("playhead.nextKeyframe", "Go to Next Keyframe", ["Sequence"], None, r#"{"clip":id?}"#, has_seq, |s, p| go_to_keyframe(s, p, true)),
+        cmd!("playhead.prevKeyframe", "Go to Previous Keyframe", ["Sequence"], None, r#"{"clip":id?}"#, has_seq, |s, p| go_to_keyframe(s, p, false)),
         cmd!("playhead.start", "Go to Sequence Start", [], Some("Home"), "{}", has_seq, |s, _| {
             s.set_playhead(Tick::ZERO);
             Ok(Value::Null)
@@ -4686,6 +4689,43 @@ fn interpolation_id(i: cfa4_project::Interpolation) -> &'static str {
         I::Elastic => "elastic",
         I::Bounce => "bounce",
     }
+}
+
+/// `playhead.nextKeyframe` / `playhead.prevKeyframe` (MG8 [DÖNTÉS 7, t155u]): the playhead goes to
+/// the nearest keyframe after (before) it on `clip`, else on the selected clips: every animated
+/// effect and mask parameter, Volume included, at the timeline time the clip shows it (speed,
+/// reverse; a frame hold shows none). Only keys inside the clip count, compared by frame so a key
+/// inside the playhead's frame is not "next". The playhead stays when there is none. Not an edit.
+fn go_to_keyframe(s: &mut Session, p: &Value, forward: bool) -> Result<Value> {
+    let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    let rate = q.settings.frame_rate;
+    let clips: Vec<ClipId> = match p.get("clip") {
+        Some(v) => vec![ClipId(v.as_u64().ok_or_else(|| bad("playhead.nextKeyframe", "`clip` is a clip id"))?)],
+        None => s.state.selection.clone(),
+    };
+    let here = s.playhead();
+    let mut best: Option<Tick> = None;
+    for c in clips {
+        let Some((_, it)) = q.find_item(c) else { continue };
+        let last = (it.end() - Tick(1)).max(it.start);
+        for e in &it.effects {
+            let params = e.params.values().chain(e.masks.iter().flat_map(|m| cfa4_project::mask::MASK_PARAMS.iter().filter_map(|id| m.param(id))));
+            for prm in params.filter(|prm| prm.is_animated()) {
+                for k in &prm.keyframes {
+                    let Some(t) = timeline_time_of(it, k.time).filter(|t| (it.start..=last).contains(t)) else { continue };
+                    let t = rate.snap(t);
+                    let better = if forward { t > here && best.is_none_or(|b| t < b) } else { t < here && best.is_none_or(|b| t > b) };
+                    if better {
+                        best = Some(t);
+                    }
+                }
+            }
+        }
+    }
+    if let Some(t) = best {
+        s.set_playhead(t);
+    }
+    Ok(json!({"time": s.playhead().0, "moved": best.is_some()}))
 }
 
 /// Timeline time at which `it` shows media time `m` (the inverse of `moving_source_time_at`),
