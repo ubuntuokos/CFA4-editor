@@ -639,6 +639,102 @@ impl Default for MediaBackendPrefs {
     }
 }
 
+/// Settings ▸ General ▸ Locations (CFA4-SETTINGS-PAGES-001 P1): where the file dialogs start and
+/// where the engine puts the files it makes. An empty folder means the default for that kind.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LocationsPrefs {
+    /// Project dialogs (New, Open, Save As): `recent` | `pinned`.
+    pub projects_mode: String,
+    pub projects: String,
+    /// The Import dialog: `recent` | `pinned`.
+    pub import_mode: String,
+    pub import: String,
+    /// The Export dialog: `recent` | `pinned` | `besideProject`.
+    pub export_mode: String,
+    pub export: String,
+    /// Audio and screen capture, Voice-over; empty = next to the project.
+    pub capture: String,
+    /// The engine's temporary files; empty = `$XDG_CACHE_HOME/cfa4/tmp`.
+    pub temp: String,
+}
+
+impl Default for LocationsPrefs {
+    fn default() -> Self {
+        Self {
+            projects_mode: "recent".into(),
+            projects: String::new(),
+            import_mode: "recent".into(),
+            import: String::new(),
+            export_mode: "besideProject".into(),
+            export: String::new(),
+            capture: String::new(),
+            temp: String::new(),
+        }
+    }
+}
+
+impl LocationsPrefs {
+    /// The folder for the engine's temporary files: the chosen one, else `$XDG_CACHE_HOME/cfa4/tmp`
+    /// (`~/.cache/cfa4/tmp`); `None` when neither can be named (the OS temp folder stays).
+    pub fn temp_folder(&self) -> Option<PathBuf> {
+        let chosen = self.temp.trim();
+        if !chosen.is_empty() {
+            return Some(PathBuf::from(chosen));
+        }
+        let cache = std::env::var_os("XDG_CACHE_HOME")
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?;
+        cache.is_absolute().then(|| cache.join("cfa4").join("tmp"))
+    }
+}
+
+/// Settings ▸ System ▸ External Programs (CFA4-SETTINGS-PAGES-001 P5): the programs Edit Original
+/// opens a file with, by media type. An empty path means the system's default program.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ExternalProgramsPrefs {
+    pub image_editor: String,
+    pub audio_editor: String,
+    pub animation_editor: String,
+    /// Empty = `blender` from the `PATH`, when there is one.
+    pub blender: String,
+}
+
+impl ExternalProgramsPrefs {
+    /// The program Edit Original opens `path` with, or `None` for the system's default: a still
+    /// image goes to the image editor, audio to the audio editor, GIF / APNG to the animation
+    /// editor and `.blend` to Blender. The caller starts it without a shell with the file as the
+    /// one argument.
+    pub fn program_for(&self, path: &str) -> Option<String> {
+        let ext = Path::new(path).extension()?.to_str()?.to_ascii_lowercase();
+        let (chosen, fallback): (&str, Option<&str>) = match ext.as_str() {
+            "png" | "jpg" | "jpeg" | "tif" | "tiff" | "bmp" | "webp" | "tga" | "exr" | "dpx" | "psd" | "heic" | "avif" => (&self.image_editor, None),
+            "gif" | "apng" => (&self.animation_editor, None),
+            "wav" | "mp3" | "flac" | "ogg" | "oga" | "opus" | "m4a" | "aac" | "aif" | "aiff" | "wma" | "ac3" | "eac3" => (&self.audio_editor, None),
+            "blend" => (&self.blender, Some("blender")),
+            _ => return None,
+        };
+        let chosen = chosen.trim();
+        if !chosen.is_empty() {
+            return Some(chosen.to_string());
+        }
+        fallback.filter(|name| find_in_path(name).is_some()).map(str::to_string)
+    }
+}
+
+/// The first executable called `name` in the `PATH`.
+pub fn find_in_path(name: &str) -> Option<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    if name.is_empty() || name.contains('/') {
+        return None;
+    }
+    std::env::split_paths(&std::env::var_os("PATH")?)
+        .map(|d| d.join(name))
+        .find(|p| p.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0))
+}
+
 /// Settings ▸ Media Analysis & Transcription.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -850,6 +946,8 @@ pub enum Kind {
     Text,
     /// A folder; empty = the default location.
     Path,
+    /// A program (an executable file); empty = the system's default.
+    Program,
     /// `#rrggbb`.
     Color,
     /// A font family name.
@@ -998,6 +1096,8 @@ const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll",
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
+const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
+const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
 pub const DURATION_UNITS: &[(&str, &str)] = &[("frames", "Frames"), ("seconds", "Seconds")];
 
 /// The Settings categories in Premiere's order (Adobe-cloud-only ones are left out; Plugins is a
@@ -1031,6 +1131,7 @@ static GROUPS: &[Group] = &[
     Group { id: "media", title: "Media & Playback" },
     Group { id: "hardware", title: "Hardware & Devices" },
     Group { id: "ai", title: "Local AI" },
+    Group { id: "system", title: "System" },
 ];
 
 static CATEGORIES: &[Category] = &[
@@ -1106,6 +1207,22 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+        ],
+    },
+    Category {
+        id: "locations",
+        group: "general",
+        title: "Locations",
+        rows: &[
+            f("locations.projectsMode", "Projects start in", Kind::Choice(START_RECENT), true),
+            f("locations.projects", "Projects folder", Kind::Path, true),
+            f("locations.importMode", "Import starts in", Kind::Choice(START_RECENT), true),
+            f("locations.import", "Import folder", Kind::Path, true),
+            f("locations.exportMode", "Export starts in", Kind::Choice(START_EXPORT), true),
+            f("locations.export", "Export folder", Kind::Path, true),
+            f("locations.capture", "Capture folder", Kind::Path, true),
+            f("locations.temp", "Temporary files folder", Kind::Path, true),
+            Row::Note("An empty folder means the default: next to the project for captures, the cache folder for temporary files."),
         ],
     },
     Category {
@@ -1515,6 +1632,18 @@ static CATEGORIES: &[Category] = &[
             b("trim.dynamicRippleUpdates", "Update timeline dynamically during ripple edits.", false),
         ],
     },
+    Category {
+        id: "externalPrograms",
+        group: "system",
+        title: "External Programs",
+        rows: &[
+            f("externalPrograms.imageEditor", "Image editor", Kind::Program, true),
+            f("externalPrograms.audioEditor", "Audio editor", Kind::Program, true),
+            f("externalPrograms.animationEditor", "Animation editor", Kind::Program, true),
+            f("externalPrograms.blender", "Blender", Kind::Program, true),
+            Row::Note("Edit Original opens a file with the program for its type. An empty path means the system's default program."),
+        ],
+    },
 ];
 
 /// Every field of every category (groups flattened), in dialog order.
@@ -1576,8 +1705,19 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
             }
         }
         Kind::Color if v.as_str().and_then(parse_hex).is_none() => Err(format!("`{key}` must be a colour like \"#2f6bdf\"")),
+        Kind::Path | Kind::Program if !v.as_str().is_some_and(valid_location) => {
+            Err(format!("`{key}` must be a path of at most {MAX_LOCATION_LEN} characters"))
+        }
         _ => Ok(()),
     }
+}
+
+/// The longest folder or program path a preference holds.
+const MAX_LOCATION_LEN: usize = 4096;
+
+/// A folder or program path is text without control characters (a NUL cannot reach the OS).
+fn valid_location(s: &str) -> bool {
+    s.chars().count() <= MAX_LOCATION_LEN && !s.chars().any(char::is_control)
 }
 
 /// Whether `key` is the unit (`frames` / `seconds`) of a duration field.
@@ -1614,7 +1754,7 @@ pub fn sanitize(v: &mut Value, defaults: &Value) {
         let Some(slot) = path.iter().try_fold(&mut *v, |v, k| v.get_mut(*k)) else { continue };
         let def = path.iter().try_fold(defaults, |v, k| v.get(*k)).cloned().unwrap_or(Value::Null);
         match f.kind {
-            Kind::Choice(_) | Kind::Color if validate(f.key, slot).is_err() => {
+            Kind::Choice(_) | Kind::Color | Kind::Path | Kind::Program if validate(f.key, slot).is_err() => {
                 *slot = def;
             }
             Kind::Int { min, max, .. } => match slot.as_f64().filter(|x| x.is_finite()) {
@@ -1685,6 +1825,7 @@ impl crate::autosave::Preferences {
             self.apply_media_backends();
             return;
         }
+        crate::set_temp_dir(self.locations.temp_folder());
         cfa4_codecs::hw::set_hardware_decoding(self.playback.hardware_decoding != "off");
         cfa4_codecs::hw::set_nvdec_cuda_array(self.playback.nvdec_cuda_array);
         self.apply_media_backends();
@@ -1991,6 +2132,7 @@ fn kind_json(k: Kind) -> Value {
         Kind::Duration { unit_key } => json!({"type": "duration", "unitKey": unit_key}),
         Kind::Text => json!({"type": "text"}),
         Kind::Path => json!({"type": "path"}),
+        Kind::Program => json!({"type": "program"}),
         Kind::Color => json!({"type": "color"}),
         Kind::Font => json!({"type": "font"}),
         Kind::Device(d) => json!({"type": "device", "list": format!("{d:?}").to_ascii_lowercase()}),

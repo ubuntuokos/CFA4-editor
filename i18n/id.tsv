@@ -5171,3 +5171,29 @@
 	{n} regions removed	{n} wilayah dihapus
 	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
 	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
+	System	Sistem
+	Locations	Lokasi
+	External Programs	Program Eksternal
+	Projects start in	Proyek dibuka di
+	Projects folder	Folder proyek
+	Import starts in	Impor dimulai di
+	Import folder	Folder impor
+	Export starts in	Ekspor dimulai di
+	Export folder	Folder ekspor
+	Capture folder	Folder perekaman
+	Temporary files folder	Folder file sementara
+	Last used folder	Folder terakhir digunakan
+	Pinned folder	Folder yang disematkan
+	Next to the project	Di samping proyek
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Folder kosong berarti bawaan: di samping proyek untuk rekaman, folder cache untuk file sementara.
+	Image editor	Editor gambar
+	Audio editor	Editor audio
+	Animation editor	Editor animasi
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Edit Asli membuka file dengan program untuk jenisnya. Jalur kosong berarti program bawaan sistem.
+	System default	Bawaan sistem
+	Find in PATH	Cari di PATH
+	Choose a program	Pilih program
+	Not found	Tidak ditemukan
+	Found	Ditemukan
+	This folder does not exist; the dialog starts in its own folder.	Folder ini tidak ada; dialog dimulai di foldernya sendiri.

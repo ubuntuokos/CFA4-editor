@@ -5166,3 +5166,29 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+	System	Sistem
+	Locations	Lokacije
+	External Programs	Zunanji programi
+	Projects start in	Projekti se odprejo v
+	Projects folder	Mapa projektov
+	Import starts in	Uvoz se začne v
+	Import folder	Mapa uvoza
+	Export starts in	Izvoz se začne v
+	Export folder	Mapa izvoza
+	Capture folder	Mapa snemanja
+	Temporary files folder	Mapa začasnih datotek
+	Last used folder	Nazadnje uporabljena mapa
+	Pinned folder	Pripeta mapa
+	Next to the project	Ob projektu
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Prazna mapa pomeni privzeto: ob projektu za posnetke, mapa predpomnilnika za začasne datoteke.
+	Image editor	Urejevalnik slik
+	Audio editor	Urejevalnik zvoka
+	Animation editor	Urejevalnik animacij
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Uredi izvirnik odpre datoteko s programom za njeno vrsto. Prazna pot pomeni privzeti program sistema.
+	System default	Privzeto v sistemu
+	Find in PATH	Poišči v PATH
+	Choose a program	Izberi program
+	Not found	Ni najdeno
+	Found	Najdeno
+	This folder does not exist; the dialog starts in its own folder.	Te mape ni; pogovorno okno se začne v svoji mapi.

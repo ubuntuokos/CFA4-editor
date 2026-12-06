@@ -5164,3 +5164,29 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	System	Sistem
+	Locations	Konumlar
+	External Programs	Harici Programlar
+	Projects start in	Projeler şurada açılır
+	Projects folder	Proje klasörü
+	Import starts in	İçe aktarma şurada başlar
+	Import folder	İçe aktarma klasörü
+	Export starts in	Dışa aktarma şurada başlar
+	Export folder	Dışa aktarma klasörü
+	Capture folder	Kayıt klasörü
+	Temporary files folder	Geçici dosyalar klasörü
+	Last used folder	Son kullanılan klasör
+	Pinned folder	Sabitlenmiş klasör
+	Next to the project	Projenin yanında
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Boş klasör varsayılan anlamına gelir: kayıtlar için projenin yanı, geçici dosyalar için önbellek klasörü.
+	Image editor	Görüntü düzenleyici
+	Audio editor	Ses düzenleyici
+	Animation editor	Animasyon düzenleyici
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Orijinali Düzenle, dosyayı türüne uygun programla açar. Boş yol, sistemin varsayılan programı anlamına gelir.
+	System default	Sistem varsayılanı
+	Find in PATH	PATH içinde ara
+	Choose a program	Program seç
+	Not found	Bulunamadı
+	Found	Bulundu
+	This folder does not exist; the dialog starts in its own folder.	Bu klasör yok; iletişim kutusu kendi klasöründe başlar.

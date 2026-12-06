@@ -12,7 +12,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QByteArray, QElapsedTimer, QEvent, QPoint, QRect, QSettings, Qt, QTimer, QUrl
+from PySide6.QtCore import QByteArray, QElapsedTimer, QEvent, QPoint, QProcess, QRect, QSettings, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QCursor, QDesktopServices, QKeyEvent, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, crash, dock_commands, theme
+from . import __version__, crash, dock_commands, locations, theme
 from .gesture_hud import GestureLayer
 from .commands import Command, CommandRegistry, qt_shortcut
 from .dialogs import ErrorDialog, InterpretFootageDialog, ParamDialog, path_params
@@ -977,6 +977,7 @@ class MainWindow(QMainWindow):
         self.opened: list[str] = []  # paths handed to the file manager (egui's extras.opened)
         self.frame_folder = ""  # Export Frame's last folder (egui's frame-export-folder)
         self.open_path_hook: Callable[[str, bool], None] | None = None  # tests: instead of the OS
+        self.opened_with: list[tuple[str, str | None]] = []  # (path, External Programs program) of each open_path
         self.shortcuts_action = QAction(tr("Keyboard Shortcuts…"), self)
         self.shortcuts_action.setObjectName("app.keyboardShortcuts")
         self.shortcuts_action.triggered.connect(lambda _c=False: self.open_shortcuts())
@@ -1279,6 +1280,7 @@ class MainWindow(QMainWindow):
         self.engine.call("engine.commands", on_reply=self._on_commands)
         self.engine.execute("effects.list", {}, on_reply=self._on_effects_list)
         self.load_appearance()
+        self.load_locations()
         self.refresh_timecode_devices()
         self.timecode_sync.report()  # a restarted engine knows nothing of the player
         self.load_audio_output()
@@ -1631,14 +1633,29 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.dynamic_waveforms = on
         self.timeline.canvas.update()
 
-    def open_path(self, path: str, reveal: bool = False) -> None:
-        """Hand a file to the OS: open it, or (``reveal``) show its folder in the file manager."""
+    def open_path(self, path: str, reveal: bool = False, program: str | None = None) -> None:
+        """Hand a file to the OS: open it, or (``reveal``) show its folder in the file manager.
+        ``program`` (Settings ▸ External Programs) opens it with that program instead: started
+        without a shell, with the path as its one argument; one that cannot start falls back to the
+        system's default."""
         self.opened = [*self.opened, path][-50:]
+        self.opened_with = [*self.opened_with, (path, program)][-50:]
         if self.open_path_hook is not None:
             self.open_path_hook(path, reveal)
             return
+        if program and not reveal and QProcess.startDetached(program, [path]):
+            return
         target = str(Path(path).parent) if reveal else path
         QDesktopServices.openUrl(QUrl.fromLocalFile(target))
+
+    def load_locations(self) -> None:
+        """Take Settings ▸ Locations from the engine, for the file dialogs' start folders."""
+
+        def got(result: Any, _data: bytes | None) -> None:
+            if isinstance(result, dict):
+                locations.set_prefs(result.get("value", result))
+
+        self.engine.execute("prefs.get", {"key": "locations"}, on_reply=got)
 
     def open_system_report(self) -> None:
         def got(report: Any, _b: bytes | None) -> None:
@@ -1664,9 +1681,11 @@ class MainWindow(QMainWindow):
 
         def got(r: Any, _b: bytes | None) -> None:
             paths = r.get("paths") if isinstance(r, dict) else None
-            for p in paths if isinstance(paths, list) else []:
+            programs = r.get("programs") if isinstance(r, dict) else None
+            for i, p in enumerate(paths if isinstance(paths, list) else []):
                 if isinstance(p, str) and p:
-                    self.open_path(p, reveal=cid == "file.reveal")
+                    program = programs[i] if isinstance(programs, list) and i < len(programs) else None
+                    self.open_path(p, reveal=cid == "file.reveal", program=program if isinstance(program, str) else None)
 
         self.engine.execute(cid, params, on_reply=got, on_error=lambda m: self._command_failed(cid, m))
 
@@ -1703,7 +1722,9 @@ class MainWindow(QMainWindow):
             else:  # timelines are named after the sequence (egui's)
                 seq = str((self.sequence or {}).get("name") or "").strip() or name
                 start = "".join("-" if c in "/\\" or not c.isprintable() else c for c in seq) + ext
-            path, _f = QFileDialog.getSaveFileName(self, tr(cmd.label if cmd is not None else cid), start, filt)
+            path, _f = QFileDialog.getSaveFileName(self, tr(cmd.label if cmd is not None else cid), locations.start_path("export", start), filt)
+            if path:
+                locations.remember("export", path)
             if path and not path.endswith(ext):
                 path += ext
         if not path:
@@ -1916,6 +1937,7 @@ class MainWindow(QMainWindow):
 
     def _settings_applied(self, changes: dict[str, Any]) -> None:
         self.load_appearance()
+        self.load_locations()
         self.load_audio_output()
         lang = changes.get("general.interfaceLanguage")
         if isinstance(lang, str):

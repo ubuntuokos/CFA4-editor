@@ -507,6 +507,11 @@ pub(crate) fn media_dir(s: &Session, p: &Value, fallback: &str) -> String {
     {
         return d.to_string_lossy().into_owned();
     }
+    // Settings ▸ Locations ▸ Capture folder (the project's own Scratch Disks setting wins)
+    let capture = s.prefs.locations.capture.trim();
+    if !capture.is_empty() {
+        return capture.to_string();
+    }
     if let Some(d) = s.path.as_deref().and_then(|x| std::path::Path::new(x).parent()).filter(|d| !d.as_os_str().is_empty()) {
         return d.to_string_lossy().into_owned();
     }

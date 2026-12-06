@@ -5162,3 +5162,29 @@ export.summary	Low	低
 	{n} regions removed	已移除 {n} 個區域
 	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
+	System	系統
+	Locations	位置
+	External Programs	外部程式
+	Projects start in	專案起始位置
+	Projects folder	專案資料夾
+	Import starts in	匯入起始位置
+	Import folder	匯入資料夾
+	Export starts in	匯出起始位置
+	Export folder	匯出資料夾
+	Capture folder	擷取資料夾
+	Temporary files folder	暫存檔資料夾
+	Last used folder	上次使用的資料夾
+	Pinned folder	固定的資料夾
+	Next to the project	專案旁邊
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	資料夾為空表示使用預設位置：擷取內容放在專案旁邊，暫存檔放在快取資料夾。
+	Image editor	影像編輯器
+	Audio editor	音訊編輯器
+	Animation editor	動畫編輯器
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「編輯原始檔」會以對應檔案類型的程式開啟。路徑為空表示使用系統預設程式。
+	System default	系統預設
+	Find in PATH	在 PATH 中尋找
+	Choose a program	選擇程式
+	Not found	找不到
+	Found	已找到
+	This folder does not exist; the dialog starts in its own folder.	此資料夾不存在；對話方塊會從自己的資料夾開始。

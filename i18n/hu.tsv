@@ -5168,3 +5168,29 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	System	Rendszer
+	Locations	Helyek
+	External Programs	Külső programok
+	Projects start in	A projektek indulása innen
+	Projects folder	Projektek mappája
+	Import starts in	Az importálás indulása innen
+	Import folder	Importálási mappa
+	Export starts in	Az exportálás indulása innen
+	Export folder	Exportálási mappa
+	Capture folder	Felvételi mappa
+	Temporary files folder	Ideiglenes fájlok mappája
+	Last used folder	Legutóbb használt mappa
+	Pinned folder	Rögzített mappa
+	Next to the project	A projekt mellett
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Az üres mappa az alapértelmezést jelenti: a felvételeknél a projekt mellett, az ideiglenes fájloknál a gyorsítótár mappa.
+	Image editor	Képszerkesztő
+	Audio editor	Hangszerkesztő
+	Animation editor	Animációszerkesztő
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Az Eredeti szerkesztése a fájlt a típusának megfelelő programmal nyitja meg. Az üres útvonal a rendszer alapértelmezett programját jelenti.
+	System default	Rendszer-alapértelmezés
+	Find in PATH	Keresés a PATH-ban
+	Choose a program	Program kiválasztása
+	Not found	Nem található
+	Found	Megtalálva
+	This folder does not exist; the dialog starts in its own folder.	Ez a mappa nem létezik; a párbeszédablak a saját mappájából indul.
