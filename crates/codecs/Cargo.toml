@@ -81,6 +81,7 @@ cfa4-huffyuv = { workspace = true }
 cfa4-lagarith = { workspace = true }
 cfa4-svq3 = { workspace = true }
 cfa4-svq1 = { workspace = true }
+cfa4-msmpeg4 = { workspace = true }
 cfa4-indeo45 = { workspace = true }
 cfa4-indeo3 = { workspace = true }
 cfa4-flic = { workspace = true }
