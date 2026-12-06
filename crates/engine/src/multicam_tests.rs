@@ -944,7 +944,7 @@ fn audio_sync_against_a_long_stereo_clip() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("long stereo sync") else { return };
     let dir = cfa4_testkit::fixtures_dir("multicam");
     // fixtures made earlier are used as they are; only making them needs the encoder
-    let cached = ["long_stereo.mp4", "long_stereo_excerpt.mp4"].iter().all(|n| dir.join(n).is_file());
+    let cached = ["long_stereo.mp4", "long_stereo_excerpt.mp4"].iter().all(|n| cfa4_testkit::fixtures::is_cached(&dir.join(n)));
     if !cached && !cfa4_testkit::encoders_or_skip("long stereo sync", &ffmpeg, &["libx264", "aac"]) {
         return;
     }

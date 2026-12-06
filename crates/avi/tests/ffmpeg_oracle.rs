@@ -13,7 +13,7 @@ use cfa4_avi::{IndexSource, OpenOptions, StreamKind, open, open_with};
 fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
     let ffmpeg = cfa4_testkit::ffmpeg_or_skip("avi oracle")?;
     let out = cfa4_testkit::fixtures_dir("avi").join(name);
-    if !out.is_file() && !cfa4_testkit::fixture_encoders_or_skip(name, &ffmpeg, args) {
+    if !cfa4_testkit::fixtures::is_cached(&out) && !cfa4_testkit::fixture_encoders_or_skip(name, &ffmpeg, args) {
         return None;
     }
     let made = cfa4_testkit::fixtures::generate(&out, |tmp: &Path| {

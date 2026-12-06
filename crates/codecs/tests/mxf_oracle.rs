@@ -169,7 +169,7 @@ fn dci2k_codestreams(ff: &Path) -> Option<()> {
 /// never has (patent-restricted, `cfa4_testkit::RESTRICTED_ENCODERS`). A fixture made earlier is
 /// used as it is; only making it needs the encoders.
 fn make(ff: &Path, name: &str) -> Option<PathBuf> {
-    if !dir().join(name).is_file() && !cfa4_testkit::fixture_encoders_or_skip(name, ff, &spec(name)) {
+    if !cfa4_testkit::fixtures::is_cached(&dir().join(name)) && !cfa4_testkit::fixture_encoders_or_skip(name, ff, &spec(name)) {
         return None;
     }
     if name == "mxf_j2k_dci2k.mxf" {
