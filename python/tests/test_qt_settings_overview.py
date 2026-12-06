@@ -86,11 +86,11 @@ def test_the_overview_summarises_every_page_and_opens_it(app: Any) -> None:
     assert "GPU access: Missing" in summary("systemComponents")
     assert summary("memory") == "Decoded frames: 512.0 MB"
     assert summary("audioHardware") == "1 output(s), 0 input(s)"
-    assert summary("controlSurfaces") == "1 device(s) connected"
+    assert summary("midi") == "1 device(s) connected"
     frames = [w.objectName() for w in d.findChildren(QtWidgets.QFrame)
               if w.objectName().startswith("settings.overview.") and w.objectName().count(".") == 2]
-    assert frames == ["settings.overview.accelerators", "settings.overview.displays", "settings.overview.storage", "settings.overview.cameras", "settings.overview.decoding", "settings.overview.systemComponents",
-                      "settings.overview.memory", "settings.overview.audioHardware", "settings.overview.controlSurfaces"]
+    assert frames == ["settings.overview.accelerators", "settings.overview.displays", "settings.overview.storage", "settings.overview.cameras", "settings.overview.tablets", "settings.overview.decoding", "settings.overview.systemComponents",
+                      "settings.overview.memory", "settings.overview.audioHardware", "settings.overview.midi"]
     find(d, QtWidgets.QPushButton, "settings.overview.memory.open").click()
     assert d.page == "memory"
     d.close()
@@ -99,7 +99,7 @@ def test_the_overview_summarises_every_page_and_opens_it(app: Any) -> None:
 def test_the_overview_warns_about_silence(app: Any) -> None:
     d = PreferencesDialog(None, StubEngine({"devices": []}), "hardwareOverview", devices=lambda: {"outputs": [], "inputs": []})
     assert "silent" in find(d, QtWidgets.QLabel, "settings.overview.audioHardware.warning").text()
-    assert find(d, QtWidgets.QLabel, "settings.overview.controlSurfaces.summary").text() == "No control surface connected."
+    assert find(d, QtWidgets.QLabel, "settings.overview.midi.summary").text() == "No control surface connected."
     d.close()
 
 

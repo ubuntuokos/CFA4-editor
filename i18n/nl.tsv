@@ -5311,3 +5311,37 @@ export.summary	Low	laag
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} camera('s), {cards} camerakaart(en) gevonden
 	{cards} camera card(s) found	{cards} camerakaart(en) gevonden
 	{count} clip or photo file(s), {size}	{count} clip- of fotobestand(en), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knoppen
+	Drawing Tablets	Tekentabletten
+	Drawing Tablets…	Tekentabletten…
+	Eraser	Gum
+	Hover	Zweven
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- en bedieningsapparaten
+	MIDI & Control Devices…	MIDI- en bedieningsapparaten…
+	MIDI Timecode input	MIDI-tijdcode-ingang
+	MIDI Timecode output	MIDI-tijdcode-uitgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Geen MIDI- of bedieningsapparaat gevonden.
+	No drawing tablet found.	Geen tekentablet gevonden.
+	Pen	Pen
+	Pressure	Druk
+	Puck (tablet mouse)	Puck (tabletmuis)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Alleen-lezen: de MIDI-controllers, jog/shuttle-apparaten en MIDI-tijdcodepoorten die CFA4 vond. Ze worden ingesteld op de pagina's Bedieningsoppervlakken en Tijdcodesynchronisatie.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Alleen-lezen: de pennen, airbrushes en tabletpucks die het systeem meldt. Onder Wayland verschijnt een tablet soms pas nadat de pen het voor het eerst aanraakt.
+	Reading the input devices failed: {error}	Lezen van de invoerapparaten mislukt: {error}
+	Receives	Ontvangt
+	Seat	Seat
+	Sends	Verzendt
+	System ID	Systeem-ID
+	Tangential pressure	Tangentiële druk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	De drukcurve en de penknoppen zijn systeeminstellingen. Nog geen enkele CFA4-functie gebruikt een pen, dus hier valt niets in te stellen.
+	This device is set up on its own page.	Dit apparaat wordt op zijn eigen pagina ingesteld.
+	Tilt (X/Y)	Kanteling (X/Y)
+	Timecode Sync…	Tijdcodesynchronisatie…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} bedieningsapparaat/-apparaten gevonden
+	{count} tablet device(s)	{count} tabletapparaat/-apparaten
+	{count} tablet device(s) found	{count} tabletapparaat/-apparaten gevonden

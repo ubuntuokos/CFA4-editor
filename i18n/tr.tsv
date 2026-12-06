@@ -5312,3 +5312,37 @@ export.summary	Low	düşük
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamera kartı bulundu
 	{cards} camera card(s) found	{cards} kamera kartı bulundu
 	{count} clip or photo file(s), {size}	{count} klip veya fotoğraf dosyası, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Hava fırçası
+	Buttons	Düğmeler
+	Drawing Tablets	Çizim tabletleri
+	Drawing Tablets…	Çizim tabletleri…
+	Eraser	Silgi
+	Hover	Havada tutma
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ve kontrol aygıtları
+	MIDI & Control Devices…	MIDI ve kontrol aygıtları…
+	MIDI Timecode input	MIDI zaman kodu girişi
+	MIDI Timecode output	MIDI zaman kodu çıkışı
+	MIDI controller	MIDI denetleyici
+	No MIDI or control device found.	MIDI veya kontrol aygıtı bulunamadı.
+	No drawing tablet found.	Çizim tableti bulunamadı.
+	Pen	Kalem
+	Pressure	Basınç
+	Puck (tablet mouse)	Puck (tablet faresi)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Salt okunur: CFA4'ün bulduğu MIDI denetleyiciler, jog/shuttle aygıtları ve MIDI zaman kodu bağlantı noktaları. Bunlar Kontrol yüzeyleri ve Zaman kodu eşitleme sayfalarında ayarlanır.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Salt okunur: sistemin bildirdiği kalemler, hava fırçaları ve tablet fareleri. Wayland'de tablet bazen ancak kalem ona ilk kez dokunduktan sonra görünür.
+	Reading the input devices failed: {error}	Giriş aygıtları okunamadı: {error}
+	Receives	Alır
+	Seat	Oturak
+	Sends	Gönderir
+	System ID	Sistem kimliği
+	Tangential pressure	Teğetsel basınç
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Basınç eğrisi ve kalem düğmeleri sistem ayarlarıdır. Henüz hiçbir CFA4 özelliği kalem kullanmadığından burada ayarlanacak bir şey yok.
+	This device is set up on its own page.	Bu aygıt kendi sayfasında ayarlanır.
+	Tilt (X/Y)	Eğim (X/Y)
+	Timecode Sync…	Zaman kodu eşitleme…
+	USB ID	USB kimliği
+	{count} control device(s) found	{count} kontrol aygıtı bulundu
+	{count} tablet device(s)	{count} tablet aygıtı
+	{count} tablet device(s) found	{count} tablet aygıtı bulundu

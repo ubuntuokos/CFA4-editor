@@ -5316,3 +5316,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} caméra(s), {cards} carte(s) de caméra trouvée(s)
 	{cards} camera card(s) found	{cards} carte(s) de caméra trouvée(s)
 	{count} clip or photo file(s), {size}	{count} fichier(s) de clip ou de photo, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aérographe
+	Buttons	Boutons
+	Drawing Tablets	Tablettes graphiques
+	Drawing Tablets…	Tablettes graphiques…
+	Eraser	Gomme
+	Hover	Survol
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Périphériques MIDI et de contrôle
+	MIDI & Control Devices…	Périphériques MIDI et de contrôle…
+	MIDI Timecode input	Entrée timecode MIDI
+	MIDI Timecode output	Sortie timecode MIDI
+	MIDI controller	Contrôleur MIDI
+	No MIDI or control device found.	Aucun périphérique MIDI ou de contrôle trouvé.
+	No drawing tablet found.	Aucune tablette graphique trouvée.
+	Pen	Stylet
+	Pressure	Pression
+	Puck (tablet mouse)	Puck (souris de tablette)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Lecture seule : les contrôleurs MIDI, périphériques jog/shuttle et ports timecode MIDI trouvés par CFA4. Ils se configurent sur les pages Surfaces de contrôle et Synchronisation du timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Lecture seule : les stylets, aérographes et pucks signalés par le système. Sous Wayland, une tablette n'apparaît parfois qu'après le premier contact du stylet.
+	Reading the input devices failed: {error}	Échec de la lecture des périphériques d'entrée : {error}
+	Receives	Reçoit
+	Seat	Siège
+	Sends	Envoie
+	System ID	ID système
+	Tangential pressure	Pression tangentielle
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La courbe de pression et les boutons du stylet sont des réglages système. Aucune fonction de CFA4 n'utilise encore de stylet : il n'y a rien à régler ici.
+	This device is set up on its own page.	Ce périphérique se configure sur sa propre page.
+	Tilt (X/Y)	Inclinaison (X/Y)
+	Timecode Sync…	Synchronisation du timecode…
+	USB ID	ID USB
+	{count} control device(s) found	{count} périphérique(s) de contrôle trouvé(s)
+	{count} tablet device(s)	{count} périphérique(s) de tablette
+	{count} tablet device(s) found	{count} périphérique(s) de tablette trouvé(s)

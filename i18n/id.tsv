@@ -5319,3 +5319,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kartu kamera ditemukan
 	{cards} camera card(s) found	{cards} kartu kamera ditemukan
 	{count} clip or photo file(s), {size}	{count} berkas klip atau foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tombol
+	Drawing Tablets	Tablet gambar
+	Drawing Tablets…	Tablet gambar…
+	Eraser	Penghapus
+	Hover	Melayang
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Perangkat MIDI dan kontrol
+	MIDI & Control Devices…	Perangkat MIDI dan kontrol…
+	MIDI Timecode input	Masukan kode waktu MIDI
+	MIDI Timecode output	Keluaran kode waktu MIDI
+	MIDI controller	Pengontrol MIDI
+	No MIDI or control device found.	Tidak ada perangkat MIDI atau kontrol yang ditemukan.
+	No drawing tablet found.	Tidak ada tablet gambar yang ditemukan.
+	Pen	Pena
+	Pressure	Tekanan
+	Puck (tablet mouse)	Puck (tetikus tablet)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Hanya-baca: pengontrol MIDI, perangkat jog/shuttle, dan port kode waktu MIDI yang ditemukan CFA4. Semuanya diatur di halaman Permukaan Kontrol dan Sinkronisasi Kode Waktu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Hanya-baca: pena, airbrush, dan puck tablet yang dilaporkan sistem. Di Wayland, tablet kadang baru muncul setelah pena pertama kali menyentuhnya.
+	Reading the input devices failed: {error}	Gagal membaca perangkat masukan: {error}
+	Receives	Menerima
+	Seat	Seat
+	Sends	Mengirim
+	System ID	ID sistem
+	Tangential pressure	Tekanan tangensial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kurva tekanan dan tombol pena adalah pengaturan sistem. Belum ada fitur CFA4 yang memakai pena, jadi tidak ada yang perlu diatur di sini.
+	This device is set up on its own page.	Perangkat ini diatur di halamannya sendiri.
+	Tilt (X/Y)	Kemiringan (X/Y)
+	Timecode Sync…	Sinkronisasi Kode Waktu…
+	USB ID	ID USB
+	{count} control device(s) found	{count} perangkat kontrol ditemukan
+	{count} tablet device(s)	{count} perangkat tablet
+	{count} tablet device(s) found	{count} perangkat tablet ditemukan

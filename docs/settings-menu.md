@@ -127,6 +127,19 @@ resolution, a note that recording belongs to Live Studio). Camera cards are moun
 file count three levels deep, and **Open in Media Browser** on the card's root. The removable
 places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
 
+## Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+
+**Drawing Tablets** lists Qt's `QInputDevice.devices()` that are pens, erasers, airbrushes or pucks
+or report pressure: Details (name, type, buttons, system id, seat), Capabilities (pressure, tilt,
+rotation, tangential pressure, hover) and a Settings note: the pressure curve and the buttons are
+system settings, and no CFA4 feature uses a pen yet. **MIDI & Control Devices** detects nothing
+new: it shows `surface.devices` (MIDI controllers, jog/shuttle HID) and the MIDI Timecode ports of
+`timecodeSync.devices` on one page, each marked by type and whether CFA4 uses it (Capabilities:
+profile and number of assignments, or whether the port receives or sends MTC); Diagnostics shows the
+discovery problems and the profile warnings; the Settings tab links to Control Surfaces or Timecode
+Sync, which stay as they are. The Overview gets a Drawing Tablets row, and its Control Surfaces row
+becomes MIDI & Control Devices and opens that page.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -145,7 +158,7 @@ Accelerators and Decoding & Encoding link here when a group or a driver is missi
 ## Later phases
 
 Devices
-(drawing tablets, MIDI), Local AI models, Publishing & providers, and the
+Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -169,7 +182,11 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
 `settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
 `settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
-`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log`.
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log`,
+`settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
+`settings.tablets.status|refresh|details|capabilities|log`,
+`settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,
+`settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`.
 
 ## Tests
 

@@ -5316,3 +5316,37 @@ export.summary	Low	alacsony
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamerakártya található
 	{cards} camera card(s) found	{cards} kamerakártya található
 	{count} clip or photo file(s), {size}	{count} klip- vagy fényképfájl, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Gombok
+	Drawing Tablets	Rajztáblák
+	Drawing Tablets…	Rajztáblák…
+	Eraser	Radír
+	Hover	Lebegés
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI és vezérlőeszközök
+	MIDI & Control Devices…	MIDI és vezérlőeszközök…
+	MIDI Timecode input	MIDI-időkód bemenet
+	MIDI Timecode output	MIDI-időkód kimenet
+	MIDI controller	MIDI-vezérlő
+	No MIDI or control device found.	Nem található MIDI- vagy vezérlőeszköz.
+	No drawing tablet found.	Nem található rajztábla.
+	Pen	Toll
+	Pressure	Nyomás
+	Puck (tablet mouse)	Puck (táblaegér)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
+	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
+	Receives	Fogad
+	Seat	Munkahely (seat)
+	Sends	Küld
+	System ID	Rendszer-azonosító
+	Tangential pressure	Érintőnyomás
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A nyomásgörbe és a toll gombjai rendszerbeállítások. A CFA4-ben még nincs tollat használó funkció, ezért itt nincs mit beállítani.
+	This device is set up on its own page.	Ez az eszköz a saját oldalán állítható be.
+	Tilt (X/Y)	Dőlés (X/Y)
+	Timecode Sync…	Időkód-szinkron…
+	USB ID	USB-azonosító
+	{count} control device(s) found	{count} vezérlőeszköz található
+	{count} tablet device(s)	{count} táblaeszköz
+	{count} tablet device(s) found	{count} táblaeszköz található

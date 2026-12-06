@@ -36,13 +36,14 @@ from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pc
 from ..i18n import N_, fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
+from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -116,9 +117,10 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
         members = [c for c in cats if group_of(c) == g["id"]]
         if g["id"] == "hardware":
             # Overview, then Accelerators first; System Settings (root) last (CFA4-SETTINGS-HW-003 R3, R4);
-            # Displays and Storage Devices after Accelerators (CFA4-SETTINGS-HW-004), then Cameras (HW-005)
+            # Displays and Storage Devices after Accelerators (CFA4-SETTINGS-HW-004), then Cameras, Drawing Tablets, MIDI (HW-005)
             members[0:0] = [_overview_page(), _accelerators_page(), _device_page(DISPLAYS_PAGE, DISPLAYS_TITLE),
-                            _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE)]
+                            _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE),
+                            _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE)]
             members.append(_system_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))

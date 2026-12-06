@@ -5313,3 +5313,37 @@ export.summary	Low	madal
 	{cameras} camera(s), {cards} camera card(s) found	Leitud kaameraid: {cameras}, kaamerakaarte: {cards}
 	{cards} camera card(s) found	Leitud kaamerakaarte: {cards}
 	{count} clip or photo file(s), {size}	Klipi- või fotofaile: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograaf
+	Buttons	Nupud
+	Drawing Tablets	Joonistustahvlid
+	Drawing Tablets…	Joonistustahvlid…
+	Eraser	Kustutuskumm
+	Hover	Hõljumine
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja juhtseadmed
+	MIDI & Control Devices…	MIDI- ja juhtseadmed…
+	MIDI Timecode input	MIDI-ajakoodi sisend
+	MIDI Timecode output	MIDI-ajakoodi väljund
+	MIDI controller	MIDI-kontroller
+	No MIDI or control device found.	MIDI- ega juhtseadet ei leitud.
+	No drawing tablet found.	Joonistustahvlit ei leitud.
+	Pen	Pliiats
+	Pressure	Surve
+	Puck (tablet mouse)	Puck (tahvlihiir)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Ainult lugemiseks: CFA4 leitud MIDI-kontrollerid, jog/shuttle-seadmed ja MIDI-ajakoodi pordid. Need seadistatakse lehtedel Juhtpinnad ja Ajakoodi sünkroonimine.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Ainult lugemiseks: süsteemi teatatud pliiatsid, aerograafid ja tahvlihiired. Waylandis ilmub tahvel mõnikord alles pärast seda, kui pliiats seda esimest korda puudutab.
+	Reading the input devices failed: {error}	Sisendseadmete lugemine nurjus: {error}
+	Receives	Võtab vastu
+	Seat	Iste
+	Sends	Saadab
+	System ID	Süsteemi ID
+	Tangential pressure	Tangentsiaalne surve
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Survekõver ja pliiatsi nupud on süsteemi seaded. Ükski CFA4 funktsioon ei kasuta veel pliiatsit, seega pole siin midagi seadistada.
+	This device is set up on its own page.	Seda seadet seadistatakse selle oma lehel.
+	Tilt (X/Y)	Kalle (X/Y)
+	Timecode Sync…	Ajakoodi sünkroonimine…
+	USB ID	USB ID
+	{count} control device(s) found	Leitud juhtseadmeid: {count}
+	{count} tablet device(s)	Tahvliseadmeid: {count}
+	{count} tablet device(s) found	Leitud tahvliseadmeid: {count}

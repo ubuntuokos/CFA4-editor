@@ -5318,3 +5318,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} Kamera(s), {cards} Kamerakarte(n) gefunden
 	{cards} camera card(s) found	{cards} Kamerakarte(n) gefunden
 	{count} clip or photo file(s), {size}	{count} Clip- oder Fotodatei(en), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tasten
+	Drawing Tablets	Grafiktabletts
+	Drawing Tablets…	Grafiktabletts…
+	Eraser	Radierer
+	Hover	Schweben
+	Jog/shuttle (HID)	Jog/Shuttle (HID)
+	MIDI & Control Devices	MIDI- und Steuergeräte
+	MIDI & Control Devices…	MIDI- und Steuergeräte…
+	MIDI Timecode input	MIDI-Timecode-Eingang
+	MIDI Timecode output	MIDI-Timecode-Ausgang
+	MIDI controller	MIDI-Controller
+	No MIDI or control device found.	Kein MIDI- oder Steuergerät gefunden.
+	No drawing tablet found.	Kein Grafiktablett gefunden.
+	Pen	Stift
+	Pressure	Druck
+	Puck (tablet mouse)	Puck (Tablettmaus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Nur lesend: die von CFA4 gefundenen MIDI-Controller, Jog/Shuttle-Geräte und MIDI-Timecode-Ports. Sie werden auf den Seiten Steueroberflächen und Timecode-Synchronisation eingerichtet.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Nur lesend: die vom System gemeldeten Stifte, Airbrushes und Tablett-Pucks. Unter Wayland erscheint ein Tablett manchmal erst, nachdem der Stift es zum ersten Mal berührt hat.
+	Reading the input devices failed: {error}	Lesen der Eingabegeräte fehlgeschlagen: {error}
+	Receives	Empfängt
+	Seat	Seat
+	Sends	Sendet
+	System ID	System-ID
+	Tangential pressure	Tangentialdruck
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Druckkurve und Stifttasten sind Systemeinstellungen. Noch keine CFA4-Funktion nutzt einen Stift, daher gibt es hier nichts einzustellen.
+	This device is set up on its own page.	Dieses Gerät wird auf seiner eigenen Seite eingerichtet.
+	Tilt (X/Y)	Neigung (X/Y)
+	Timecode Sync…	Timecode-Synchronisation…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} Steuergerät(e) gefunden
+	{count} tablet device(s)	{count} Tablett-Gerät(e)
+	{count} tablet device(s) found	{count} Tablett-Gerät(e) gefunden

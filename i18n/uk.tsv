@@ -5294,3 +5294,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	Знайдено камер: {cameras}, карток камер: {cards}
 	{cards} camera card(s) found	Знайдено карток камер: {cards}
 	{count} clip or photo file(s), {size}	Файлів кліпів або фото: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Кнопки
+	Drawing Tablets	Графічні планшети
+	Drawing Tablets…	Графічні планшети…
+	Eraser	Гумка
+	Hover	Наведення
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI та пристрої керування
+	MIDI & Control Devices…	MIDI та пристрої керування…
+	MIDI Timecode input	Вхід MIDI-таймкоду
+	MIDI Timecode output	Вихід MIDI-таймкоду
+	MIDI controller	MIDI-контролер
+	No MIDI or control device found.	MIDI-пристроїв і пристроїв керування не знайдено.
+	No drawing tablet found.	Графічних планшетів не знайдено.
+	Pen	Перо
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (миша планшета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Лише читання: знайдені CFA4 MIDI-контролери, пристрої jog/shuttle і порти MIDI-таймкоду. Вони налаштовуються на сторінках «Поверхні керування» і «Синхронізація таймкоду».
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Лише читання: пера, аерографи та миші планшета, про які повідомляє система. У Wayland планшет іноді з'являється лише після першого дотику пера.
+	Reading the input devices failed: {error}	Не вдалося прочитати пристрої введення: {error}
+	Receives	Приймає
+	Seat	Робоче місце
+	Sends	Надсилає
+	System ID	Системний ID
+	Tangential pressure	Тангенційний натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Крива натиску та кнопки пера — системні налаштування. Жодна функція CFA4 ще не використовує перо, тож тут нічого налаштовувати.
+	This device is set up on its own page.	Цей пристрій налаштовується на власній сторінці.
+	Tilt (X/Y)	Нахил (X/Y)
+	Timecode Sync…	Синхронізація таймкоду…
+	USB ID	USB ID
+	{count} control device(s) found	Знайдено пристроїв керування: {count}
+	{count} tablet device(s)	Пристроїв планшета: {count}
+	{count} tablet device(s) found	Знайдено пристроїв планшета: {count}
