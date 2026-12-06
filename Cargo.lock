@@ -2527,6 +2527,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-recipe"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-render"
 version = "0.10.0"
 dependencies = [

@@ -449,6 +449,7 @@ dependencies = [
  "cfa4-realaudio",
  "cfa4-realmedia",
  "cfa4-realvideo",
+ "cfa4-recipe",
  "cfa4-roq",
  "cfa4-shorten",
  "cfa4-smacker",
@@ -786,6 +787,17 @@ dependencies = [
 name = "cfa4-realvideo"
 version = "0.10.0"
 dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-recipe"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror",
 ]
 
