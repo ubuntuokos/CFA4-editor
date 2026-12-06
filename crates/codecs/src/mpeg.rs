@@ -766,13 +766,10 @@ impl MpegSource {
                 let hi = b1.div_ceil(g) * g;
                 let mut d = read(i)?;
                 // the last group may run over several following units; a unit that cannot be
-                // read ends the gathering
+                // read is an error (a silently shortened group would decode as wrong samples)
                 let mut k = i + 1;
-                while (d.len() as u64) < hi - b0
-                    && k + 1 < a.byte_starts.len()
-                    && let Ok(next) = read(k)
-                {
-                    d.extend_from_slice(&next);
+                while (d.len() as u64) < hi - b0 && k + 1 < a.byte_starts.len() {
+                    d.extend_from_slice(&read(k)?);
                     k += 1;
                 }
                 let e = ((hi - b0) as usize).min(d.len());

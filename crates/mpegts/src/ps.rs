@@ -135,8 +135,12 @@ fn aob_format(h: &[u8]) -> Option<AobFormat> {
     if b1 == 0 || r1 == 0 || assignment > 20 {
         return None;
     }
-    // a group 2 needs both its size and its rate
-    let (b2, r2) = if b2 == 0 || r2 == 0 { (0, 0) } else { (b2, r2) };
+    // a group 2 with a sample size but no rate is a damaged header; a group 2 whose size says
+    // "unused" is unused, whatever its rate nibble holds
+    if b2 != 0 && r2 == 0 {
+        return None;
+    }
+    let r2 = if b2 == 0 { 0 } else { r2 };
     Some(AobFormat { bits: [b1, b2], sample_rate: [r1, r2], assignment })
 }
 
@@ -274,14 +278,22 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
                 });
                 // DVD-Audio: every packet repeats the format; a change inside one stream is refused
                 // (its samples would be read with the wrong layout)
-                if let Some(first) = e.stream.aob
-                    && let Some(now) = aob_format(&payload[1.min(payload.len())..])
-                    && now != first
-                {
-                    return Err(Error::Invalid(format!(
-                        "DVD-Audio: the audio format of stream 0x{:x} changes inside the file ({first:?} → {now:?}); CFA4 cannot read such a stream yet",
-                        sub.unwrap_or(0)
-                    )));
+                if let Some(first) = e.stream.aob {
+                    match aob_format(&payload[1.min(payload.len())..]) {
+                        Some(now) if now == first => {}
+                        Some(now) => {
+                            return Err(Error::Invalid(format!(
+                                "DVD-Audio: the audio format of stream 0x{:x} changes inside the file ({first:?} → {now:?}); CFA4 cannot read such a stream yet",
+                                sub.unwrap_or(0)
+                            )));
+                        }
+                        None => {
+                            return Err(Error::Invalid(format!(
+                                "DVD-Audio: a packet of stream 0x{:x} at byte {pos} has a damaged audio format header",
+                                sub.unwrap_or(0)
+                            )));
+                        }
+                    }
                 }
                 e.stream.pes_packets += 1;
                 e.split.pes_start(h.pts.map(|t| unwrap.unwrap(t)), h.dts.map(|t| unwrap.unwrap(t)));
@@ -394,6 +406,9 @@ mod tests {
             assert_eq!(aob_format(&bad), None, "{bad:?}");
         }
         assert_eq!(aob_format(&[0; 10]), None);
+        // a group 2 with a size but no rate is a damaged header; one unused by its size is unused
+        assert_eq!(aob_format(&[0, 0, 8, 0, 0, 0, 0x20, 0x1F, 0, 12, 0]), None);
+        assert_eq!(aob_format(&[0, 0, 8, 0, 0, 0, 0x2F, 0x11, 0, 1, 0]), Some(AobFormat { bits: [24, 0], sample_rate: [96_000, 0], assignment: 1 }));
         // the header size says where the audio starts; DVD-Video LPCM keeps its fixed header
         let p = [0xA0, 0, 0, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0xAA];
         assert_eq!(sub_skip(&p, true), 14);

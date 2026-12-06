@@ -198,7 +198,7 @@ fn matches_ffmpeg_pcm_dvda() {
     // pcm_dvda is new in the FFmpeg release of packaging/ffmpeg-version.env; an older ffmpeg reads sub-stream 0xA0 of an .aob as MLP
     let decoders = std::process::Command::new(&ff).args(["-hide_banner", "-decoders"]).output().map(|o| o.stdout).unwrap_or_default();
     if !String::from_utf8_lossy(&decoders).split_whitespace().any(|w| w == "pcm_dvda") {
-        eprintln!("SKIP: this ffmpeg has no pcm_dvda decoder (see packaging/ffmpeg-version.env); set CFA4_FFMPEG");
+        cfa4_testkit::skip(concat!(module_path!(), ":", line!()), "this ffmpeg has no pcm_dvda decoder (see packaging/ffmpeg-version.env); set CFA4_FFMPEG");
         return;
     }
     let dir: PathBuf = dir().join("dvda");
@@ -206,7 +206,11 @@ fn matches_ffmpeg_pcm_dvda() {
     for s in specs() {
         let (aob, _) = write(&s, 9600);
         let path = dir.join(s.name);
-        std::fs::write(&path, &aob).unwrap();
+        // written under a private name and renamed into place: a parallel run never lets ffmpeg
+        // read a half-written file
+        let tmp = cfa4_testkit::temp_path(&path);
+        std::fs::write(&tmp, &aob).unwrap();
+        std::fs::rename(&tmp, &path).unwrap();
     }
     for s in specs() {
         let (aob, _) = write(&s, 9600);
@@ -301,6 +305,18 @@ fn a_format_change_inside_the_stream_is_refused_clearly() {
     }
     let err = cfa4_codecs::open_bytes(s.name, aob.into()).map(|_| ()).unwrap_err().to_string();
     assert!(err.contains("changes"), "{err}");
+}
+
+#[test]
+fn a_damaged_later_format_header_is_refused_clearly() {
+    let s = &specs()[2]; // stereo 24-bit 96 kHz
+    let (mut aob, _) = write(s, 4800);
+    let at = payloads(&aob);
+    // the third packet's sample size nibble of group 1 is not a valid code
+    let p = at[2].1;
+    aob[p + 7] = 0x3F;
+    let err = cfa4_codecs::open_bytes(s.name, aob.into()).map(|_| ()).unwrap_err().to_string();
+    assert!(err.contains("damaged"), "{err}");
 }
 
 /// Truncations, bit flips and hostile size fields (PES length, AOB header size, the format
