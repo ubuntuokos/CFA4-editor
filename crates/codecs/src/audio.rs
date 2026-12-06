@@ -1214,13 +1214,17 @@ impl AudioFileSource {
         }
         if ext == "dsf" || ext == "dff" {
             // DSD: decimated to 88.2 kHz float PCM (SACD level convention, cfa4-dsd README).
-            // Every DSD byte is 8 bits; DSD64 (the lowest rate) gives one PCM sample per 32 bits,
-            // so bytes / 4 bounds the decoded samples of all channels, and bytes / 2 still does
-            // when a four-channel L R C LFE file becomes 5.1. Checked before anything is read.
-            if bytes.len() / 2 > MAX_ADTS_SAMPLES {
-                return Err(CodecError::Decode(format!("{name}: DSD file too long to decode into memory (at most {MAX_ADTS_SAMPLES} samples)")));
+            // The file size is capped first (the import path refuses larger files before reading
+            // them, `dsd_reader_guard`); the decoded size is checked exactly once the channel
+            // layout is known, because a layout the reader expands to 5.1 has more output
+            // channels than the file has planes.
+            if bytes.len() as u64 > MAX_DSD_FILE_BYTES {
+                return Err(CodecError::Decode(format!("{name}: DSD file larger than {MAX_DSD_FILE_BYTES} bytes")));
             }
             let dsd = cfa4_dsd::read(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            if dsd_pcm_samples(&dsd) > MAX_ADTS_SAMPLES as u128 {
+                return Err(CodecError::Decode(format!("{name}: DSD file too long to decode into memory (at most {MAX_ADTS_SAMPLES} samples)")));
+            }
             if dsd.truncated {
                 log::warn!("{name}: the DSD file ends before all its audio; importing the {:.1} s that are there", dsd.seconds());
             }
@@ -1504,6 +1508,26 @@ pub const AURO_CX_UNSUPPORTED: &str = "Auro-CX audio (a3ds): there is no public 
 /// 4 GiB of f32, about three hours of 48 kHz stereo. Longer files are refused rather than
 /// allocated.
 const MAX_ADTS_SAMPLES: usize = 1 << 30;
+
+/// The largest DSF/DSDIFF file imported: about 80 minutes of DSD64 stereo (an SACD layer) fits.
+const MAX_DSD_FILE_BYTES: u64 = 4 << 30;
+
+/// The PCM samples (all channels) that decimating `dsd` gives, before anything is allocated.
+fn dsd_pcm_samples(dsd: &cfa4_dsd::Dsd) -> u128 {
+    let per_channel = u128::from(dsd.samples) * u128::from(cfa4_dsd::decimate::OUT_RATE) / u128::from(dsd.rate.max(1));
+    per_channel * dsd.channels.len() as u128
+}
+
+/// [`cfa4_media::ReaderOpener`] that refuses a DSF/DSDIFF file larger than
+/// [`MAX_DSD_FILE_BYTES`] before the import path reads it whole; smaller files are left to the
+/// byte opener.
+pub fn dsd_reader_guard(name: &str, head: &[u8], reader: &cfa4_media::SharedReader) -> Option<std::result::Result<SharedSource, MediaError>> {
+    let dsd = head.starts_with(b"DSD ") || (head.starts_with(b"FRM8") && head.get(12..16) == Some(b"DSD ".as_slice()));
+    if !dsd || reader.len() <= MAX_DSD_FILE_BYTES {
+        return None;
+    }
+    Some(Err(MediaError::Unsupported(format!("{name}: DSD file larger than {MAX_DSD_FILE_BYTES} bytes"))))
+}
 
 /// The length of the ADTS frame starting `b` (ISO/IEC 13818-7 §6.2: 12-bit sync word, layer `00`,
 /// 13-bit `frame_length` including the header), when it starts with a header and fits in `b`.
@@ -2094,5 +2118,26 @@ mod pre_roll_tests {
     fn dts_primes_more_than_one_packet() {
         assert_eq!(PacketDecoder::dts().pre_roll_packets(), DTS_PRE_ROLL_PACKETS);
         assert_eq!(PacketDecoder::lazy_aac().pre_roll_packets(), 1);
+    }
+}
+
+#[cfg(test)]
+mod dsd_size_tests {
+    use super::*;
+
+    #[test]
+    fn decoded_dsd_size_counts_the_output_channels() {
+        let dsd = |samples: u64, ch: usize| cfa4_dsd::Dsd {
+            rate: cfa4_dsd::DSD64,
+            samples,
+            channels: vec![Vec::new(); ch],
+            container: cfa4_dsd::Container::Dsdiff,
+            truncated: false,
+        };
+        // DSD64 is 32 DSD bits per 88.2 kHz sample.
+        assert_eq!(dsd_pcm_samples(&dsd(32 * 1000, 1)), 1000);
+        // A mono layout expanded to 5.1 decodes to six channels.
+        assert_eq!(dsd_pcm_samples(&dsd(32 * 1000, 6)), 6000);
+        assert!(dsd_pcm_samples(&dsd(32 << 30, 6)) > MAX_ADTS_SAMPLES as u128);
     }
 }

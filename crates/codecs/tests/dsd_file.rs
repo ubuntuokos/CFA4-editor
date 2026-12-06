@@ -29,3 +29,29 @@ fn damaged_dsd_is_an_error_not_a_panic() {
     assert!(cfa4_codecs::open_bytes("bad.dsf", b"DSD \x1c\0\0\0".to_vec().into()).is_err());
     assert!(cfa4_codecs::open_bytes("bad.dff", b"FRM8".to_vec().into()).is_err());
 }
+
+/// A reader that claims a huge file and counts the bytes asked of it.
+struct Huge(std::sync::atomic::AtomicU64, &'static [u8]);
+
+impl cfa4_media::ByteReader for Huge {
+    fn len(&self) -> u64 {
+        64 << 30
+    }
+    fn read_at(&self, offset: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        self.0.fetch_add(buf.len() as u64, std::sync::atomic::Ordering::Relaxed);
+        for (i, b) in buf.iter_mut().enumerate() {
+            *b = usize::try_from(offset).ok().and_then(|o| self.1.get(o + i)).copied().unwrap_or(0);
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn an_oversized_dsd_file_is_refused_before_it_is_read() {
+    for head in [b"DSD \x1c\0\0\0".as_slice(), b"FRM8\0\0\0\0\0\0\0\0DSD ".as_slice()] {
+        let r = std::sync::Arc::new(Huge(std::sync::atomic::AtomicU64::new(0), head));
+        let shared: cfa4_media::SharedReader = r.clone();
+        assert!(cfa4_media::reader::open_reader("big.dsf", shared, &cfa4_codecs::reader_openers(), &[]).is_err());
+        assert!(r.0.load(std::sync::atomic::Ordering::Relaxed) <= cfa4_media::reader::HEAD_LEN as u64);
+    }
+}
