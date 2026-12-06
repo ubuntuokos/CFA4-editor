@@ -377,7 +377,8 @@ mod tests {
     fn the_same_provider_id_and_revision_is_kept_once() {
         let mut second = record("oembed:example", Some("abc"), 1);
         second.licence = Some("second".into());
-        let (kept, dropped) = run(vec![record("oembed:example", Some("abc"), 1), second, record("oembed:example", Some("abc"), 2), record("oembed:example", Some("other"), 1)]);
+        let (kept, dropped) =
+            run(vec![record("oembed:example", Some("abc"), 1), second, record("oembed:example", Some("abc"), 2), record("oembed:example", Some("other"), 1)]);
         assert_eq!(dropped, 1);
         assert_eq!(kept.len(), 3);
         assert_eq!(kept[0].licence, None, "the first one stays");

@@ -163,14 +163,22 @@ fn check_host(field: &str, host: &str) -> Result<(), DescriptorError> {
     if host.parse::<IpAddr>().is_ok() {
         return Err(DescriptorError::IpLiteral(field.into()));
     }
-    let label_ok = |l: &str| !l.is_empty() && l.len() <= 63 && !l.starts_with('-') && !l.ends_with('-') && l.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+    let label_ok = |l: &str| {
+        !l.is_empty()
+            && l.len() <= 63
+            && !l.starts_with('-')
+            && !l.ends_with('-')
+            && l.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+    };
     let ok = host.len() <= 253 && host.contains('.') && host.split('.').all(label_ok);
     if ok { Ok(()) } else { Err(DescriptorError::BadHost(field.into())) }
 }
 
 fn valid_id(id: &str) -> bool {
     let Some((kind, name)) = id.split_once(':') else { return false };
-    KINDS.contains(&kind) && (1..=48).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'_' | b'-'))
+    KINDS.contains(&kind)
+        && (1..=48).contains(&name.len())
+        && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'_' | b'-'))
 }
 
 fn required<'a>(value: &'a Option<String>, name: &'static str, errors: &mut Vec<DescriptorError>) -> Option<&'a str> {
@@ -226,7 +234,8 @@ pub fn validate_descriptor(text: &str) -> Result<ProviderDescriptor, Vec<Descrip
         errors.push(DescriptorError::ListTooLong);
         return Err(errors);
     }
-    let texts = [Some(d.name.as_str()), d.tos_quote.as_deref(), d.licence_note.as_deref(), d.tos_source.as_deref(), d.legal_gate.as_deref(), d.endpoint.as_deref()];
+    let texts =
+        [Some(d.name.as_str()), d.tos_quote.as_deref(), d.licence_note.as_deref(), d.tos_source.as_deref(), d.legal_gate.as_deref(), d.endpoint.as_deref()];
     if texts.iter().flatten().any(|t| t.chars().count() > MAX_TEXT_CHARS) || d.url_schemes.iter().any(|u| u.chars().count() > MAX_TEXT_CHARS) {
         errors.push(DescriptorError::TextTooLong);
         return Err(errors);
@@ -341,8 +350,16 @@ licence_note = "A tartalom a feltöltőé; a CFA4 csak a metaadatot tárolja."
         assert!(refused(&with("https://www.pelda.hu/oembed", "https://192.168.0.1/oembed")).contains(&DescriptorError::IpLiteral("endpoint".into())));
         assert!(refused(&with("https://www.pelda.hu/oembed", "https://[::1]/oembed")).contains(&DescriptorError::IpLiteral("endpoint".into())));
         assert!(refused(&with("https://www.pelda.hu/oembed", "https://*.pelda.hu/oembed")).contains(&DescriptorError::Wildcard("endpoint".into())));
-        assert!(refused(&with("https://www.pelda.hu/oembed", "https://other.hu/oembed")).iter().any(|e| matches!(e, DescriptorError::HostNotAllowed { field, host } if field == "endpoint" && host == "other.hu")));
-        assert!(refused(&with("https://www.pelda.hu/video/*", "https://other.hu/video/*")).iter().any(|e| matches!(e, DescriptorError::HostNotAllowed { field, .. } if field == "url_schemes")));
+        assert!(
+            refused(&with("https://www.pelda.hu/oembed", "https://other.hu/oembed"))
+                .iter()
+                .any(|e| matches!(e, DescriptorError::HostNotAllowed { field, host } if field == "endpoint" && host == "other.hu"))
+        );
+        assert!(
+            refused(&with("https://www.pelda.hu/video/*", "https://other.hu/video/*"))
+                .iter()
+                .any(|e| matches!(e, DescriptorError::HostNotAllowed { field, .. } if field == "url_schemes"))
+        );
         // an explicit :443 is the same port and stays fine; a star in the path is the oEmbed scheme form
         assert!(validate_descriptor(&with("https://www.pelda.hu/oembed", "https://www.pelda.hu:443/oembed")).is_ok());
     }
@@ -401,7 +418,10 @@ licence_note = "A tartalom a feltöltőé; a CFA4 csak a metaadatot tárolja."
         assert_eq!(refused(&" ".repeat(MAX_DESCRIPTOR_BYTES + 1)), vec![DescriptorError::TooLarge]);
         let many = format!("[{}]", vec!["\"a.hu\""; MAX_LIST_ENTRIES + 1].join(","));
         assert!(refused(&with("allowed_hosts = [\"www.pelda.hu\"]", &format!("allowed_hosts = {many}"))).contains(&DescriptorError::ListTooLong));
-        assert!(refused(&with("tos_quote = \"A metaadat lekérése megengedett.\"", &format!("tos_quote = \"{}\"", "q".repeat(MAX_TEXT_CHARS + 1)))).contains(&DescriptorError::TextTooLong));
+        assert!(
+            refused(&with("tos_quote = \"A metaadat lekérése megengedett.\"", &format!("tos_quote = \"{}\"", "q".repeat(MAX_TEXT_CHARS + 1))))
+                .contains(&DescriptorError::TextTooLong)
+        );
     }
 
     #[test]
