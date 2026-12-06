@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-dvbsub"
+description = "Pure-Rust DVB subtitle (ETSI EN 300 743) bitmap decoder: segments, regions, CLUTs, 2/4/8-bit pixel codes"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later AND LGPL-2.1-or-later"
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-testkit = { workspace = true }
+cfa4-matroska = { workspace = true }

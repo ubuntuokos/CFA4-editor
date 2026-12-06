@@ -61,8 +61,14 @@ pub enum Codec {
     WebVtt,
     /// `S_TEXT/ASS` / `S_TEXT/SSA`; `header` is the script header from `CodecPrivate`.
     Ass { header: Vec<u8>, ssa: bool },
+    /// `S_DVBSUB` (DVB subtitles, ETSI EN 300 743); `private` is the 4-byte `CodecPrivate` (composition and ancillary page id).
+    DvbSub { private: Vec<u8> },
+    /// `S_VOBSUB` (DVD sub-pictures); `idx` is the `CodecPrivate`, the `.idx` text (size, palette).
+    VobSub { idx: Vec<u8> },
     /// `S_TEXT/USF` (Universal Subtitle Format); `header` is the USF XML header from `CodecPrivate`.
     Usf { header: Vec<u8> },
+    /// `S_HDMV/PGS` (Blu-ray Presentation Graphic Stream bitmap subtitles, decoded by `cfa4-pgs`).
+    Pgs,
     /// Any other CodecID (kept verbatim along with `Track::codec_private`).
     Other(String),
 }
@@ -105,7 +111,10 @@ impl Codec {
             Codec::SubRip => "subrip".into(),
             Codec::WebVtt => "webvtt".into(),
             Codec::Ass { ssa, .. } => if *ssa { "ssa" } else { "ass" }.into(),
+            Codec::DvbSub { .. } => "dvb_subtitle".into(),
+            Codec::VobSub { .. } => "dvd_subtitle".into(),
             Codec::Usf { .. } => "usf".into(),
+            Codec::Pgs => "hdmv_pgs_subtitle".into(),
             Codec::Other(id) => id.clone(),
         }
     }
@@ -225,7 +234,10 @@ pub(crate) fn map_codec(id: &str, private: &[u8], audio: Option<&crate::AudioInf
         "S_TEXT/WEBVTT" | "D_WEBVTT/SUBTITLES" | "D_WEBVTT/CAPTIONS" | "D_WEBVTT/DESCRIPTIONS" | "D_WEBVTT/METADATA" => Codec::WebVtt,
         "S_TEXT/ASS" | "S_ASS" => Codec::Ass { header: p, ssa: false },
         "S_TEXT/SSA" | "S_SSA" => Codec::Ass { header: p, ssa: true },
+        "S_DVBSUB" => Codec::DvbSub { private: p },
+        "S_VOBSUB" => Codec::VobSub { idx: p },
         "S_TEXT/USF" => Codec::Usf { header: p },
+        "S_HDMV/PGS" => Codec::Pgs,
         _ if id.starts_with("A_AAC/") => {
             if !private.is_empty() {
                 return Codec::Aac { asc: p };
@@ -271,6 +283,11 @@ mod tests {
         assert_eq!(map_codec("S_TEXT/ASCII", &[], None), Codec::SubRip);
         assert_eq!(map_codec("S_TEXT/USF", b"<USFSubtitles/>", None), Codec::Usf { header: b"<USFSubtitles/>".to_vec() });
         assert_eq!(map_codec("S_TEXT/USF", &[], None).name(), "usf");
+        assert_eq!(map_codec("S_HDMV/PGS", &[], None), Codec::Pgs);
+        assert_eq!(map_codec("S_DVBSUB", &[0, 1, 0, 2], None), Codec::DvbSub { private: vec![0, 1, 0, 2] });
+        assert_eq!(map_codec("S_DVBSUB", &[], None).name(), "dvb_subtitle");
+        assert_eq!(map_codec("S_VOBSUB", b"size: 720x480", None), Codec::VobSub { idx: b"size: 720x480".to_vec() });
+        assert_eq!(map_codec("S_VOBSUB", &[], None).name(), "dvd_subtitle");
         assert_eq!(map_codec("X_WHATEVER", &[], None), Codec::Other("X_WHATEVER".into()));
     }
 

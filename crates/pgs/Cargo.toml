@@ -1,0 +1,13 @@
+[package]
+name = "cfa4-pgs"
+description = "Pure-Rust PGS (Blu-ray Presentation Graphic Stream) bitmap subtitle decoder: .sup files and Matroska S_HDMV/PGS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }

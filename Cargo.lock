@@ -1547,6 +1547,7 @@ dependencies = [
  "cfa4-mpa",
  "cfa4-mpeg2v",
  "cfa4-mpegts",
+ "cfa4-msmpeg4",
  "cfa4-msvideo",
  "cfa4-musepack",
  "cfa4-mve",
@@ -1557,6 +1558,7 @@ dependencies = [
  "cfa4-prores",
  "cfa4-qcelp",
  "cfa4-qdm2",
+ "cfa4-qdmc",
  "cfa4-realaudio",
  "cfa4-realmedia",
  "cfa4-realvideo",
@@ -1727,6 +1729,15 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-dvbsub"
+version = "0.10.0"
+dependencies = [
+ "cfa4-matroska",
+ "cfa4-testkit",
  "thiserror 2.0.21",
 ]
 
@@ -2281,6 +2292,7 @@ dependencies = [
  "cfa4-heif",
  "cfa4-hevc",
  "cfa4-jxl",
+ "cfa4-metrics",
  "cfa4-realaudio",
  "cfa4-testkit",
  "cfa4-time",
@@ -2292,6 +2304,7 @@ dependencies = [
  "log",
  "png",
  "rayon",
+ "roxmltree",
  "serde",
  "thiserror 2.0.21",
 ]
@@ -2352,6 +2365,14 @@ dependencies = [
 
 [[package]]
 name = "cfa4-mpegts"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-msmpeg4"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
@@ -2436,6 +2457,13 @@ version = "0.10.0"
 dependencies = [
  "cfa4-ogg",
  "cfa4-testkit",
+]
+
+[[package]]
+name = "cfa4-pgs"
+version = "0.10.0"
+dependencies = [
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -2530,6 +2558,14 @@ dependencies = [
 
 [[package]]
 name = "cfa4-qdm2"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-qdmc"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
@@ -3025,6 +3061,16 @@ dependencies = [
  "cfa4-sandbox",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-vobsub"
+version = "0.10.0"
+dependencies = [
+ "cfa4-matroska",
+ "cfa4-testkit",
+ "miniz_oxide 0.8.9",
  "thiserror 2.0.21",
 ]
 

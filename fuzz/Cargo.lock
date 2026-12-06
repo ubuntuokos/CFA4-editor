@@ -436,6 +436,7 @@ dependencies = [
  "cfa4-mpa",
  "cfa4-mpeg2v",
  "cfa4-mpegts",
+ "cfa4-msmpeg4",
  "cfa4-msvideo",
  "cfa4-musepack",
  "cfa4-mve",
@@ -443,9 +444,11 @@ dependencies = [
  "cfa4-nstream",
  "cfa4-ogg",
  "cfa4-opus",
+ "cfa4-pgs",
  "cfa4-project",
  "cfa4-prores",
  "cfa4-qdm2",
+ "cfa4-qdmc",
  "cfa4-realaudio",
  "cfa4-realmedia",
  "cfa4-realvideo",
@@ -692,6 +695,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-msmpeg4"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-msvideo"
 version = "0.10.0"
 dependencies = [
@@ -739,6 +749,13 @@ name = "cfa4-opus"
 version = "0.10.0"
 
 [[package]]
+name = "cfa4-pgs"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-project"
 version = "0.10.0"
 dependencies = [
@@ -763,6 +780,13 @@ dependencies = [
 
 [[package]]
 name = "cfa4-qdm2"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-qdmc"
 version = "0.10.0"
 dependencies = [
  "thiserror",
