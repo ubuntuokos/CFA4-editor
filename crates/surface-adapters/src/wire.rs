@@ -9,8 +9,12 @@ use serde::{Deserialize, Serialize};
 
 /// The protocol name in [`Event::Hello`].
 pub const PROTOCOL: &str = "cfa4-surface-adapter";
-/// The protocol version in [`Event::Hello`].
-pub const PROTOCOL_VERSION: u32 = 1;
+/// The protocol version this crate speaks, sent in [`Event::Hello`] (version 2 adds `family`
+/// and `kind`; READY-V4.4).
+pub const PROTOCOL_VERSION: u32 = 2;
+/// The oldest adapter protocol version the supervisor still accepts (version 1 has no `family`
+/// or `kind`; it is a surface adapter).
+pub const MIN_PROTOCOL_VERSION: u32 = 1;
 /// Largest key image a command may carry, per side, in pixels.
 pub const MAX_IMAGE_SIDE: u32 = 1024;
 
@@ -59,6 +63,56 @@ pub struct ControlGroup {
     pub image: Option<(u32, u32)>,
 }
 
+/// What an adapter child process is for (`hello.kind`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AdapterKind {
+    /// A control surface (the default, and what every version 1 adapter is).
+    #[default]
+    Surface,
+    /// A capture or playout device host (DeckLink, CFA4-DECKLINK-001).
+    Io,
+    /// A kind this supervisor does not know; refused by [`check_hello`].
+    #[serde(other)]
+    Unknown,
+}
+
+/// What a supervisor learns from an accepted hello.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HelloInfo {
+    pub version: u32,
+    pub family: String,
+    pub kind: AdapterKind,
+}
+
+/// A hello the supervisor refuses; the child is stopped and the rest keeps running.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HelloRefused {
+    /// Always [`ErrorCode::ProtocolMismatch`].
+    pub code: ErrorCode,
+    pub message: String,
+}
+
+/// Checks the first line of a child: protocol name, version range and kind. Never panics; a
+/// refused hello is a value the supervisor reports (READY-V4.4).
+pub fn check_hello(event: &Event) -> Result<HelloInfo, HelloRefused> {
+    let refuse = |message: String| HelloRefused { code: ErrorCode::ProtocolMismatch, message };
+    let Event::Hello { protocol, version, adapter, family, kind, .. } = event else {
+        return Err(refuse("the first line of an adapter must be hello".into()));
+    };
+    if protocol != PROTOCOL {
+        return Err(refuse(format!("unknown protocol {protocol:?}")));
+    }
+    if !(MIN_PROTOCOL_VERSION..=PROTOCOL_VERSION).contains(version) {
+        return Err(refuse(format!("protocol version {version} is not supported (supported: {MIN_PROTOCOL_VERSION} to {PROTOCOL_VERSION})")));
+    }
+    if *kind == AdapterKind::Unknown {
+        return Err(refuse("unknown adapter kind".into()));
+    }
+    let family = if family.is_empty() { adapter.clone() } else { family.clone() };
+    Ok(HelloInfo { version: *version, family, kind: *kind })
+}
+
 /// Child → supervisor.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
@@ -66,10 +120,18 @@ pub enum Event {
     #[serde(rename_all = "camelCase")]
     Hello {
         protocol: String,
+        /// `protocolVersion` on the wire; a version 1 child writes `version`.
+        #[serde(rename = "protocolVersion", alias = "version")]
         version: u32,
         adapter: String,
         adapter_version: String,
         models: Vec<String>,
+        /// The adapter family; empty (absent in version 1) means `adapter`.
+        #[serde(default)]
+        family: String,
+        /// Absent in version 1: a surface.
+        #[serde(default)]
+        kind: AdapterKind,
     },
     #[serde(rename_all = "camelCase")]
     Connected {
