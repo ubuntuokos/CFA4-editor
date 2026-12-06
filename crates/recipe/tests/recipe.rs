@@ -374,3 +374,21 @@ fn relative_paths_are_checked() {
         assert_eq!(check_relative_path(bad).unwrap_err().code, code, "{bad:?}");
     }
 }
+
+#[test]
+fn public_import_validates_and_normalises_a_hand_built_recipe() {
+    let mut r = parse_recipe(&bytes(&recipe_json("a.b"))).expect("valid");
+    // Built by hand, not parsed: unsorted tags with a duplicate must hash like the sorted form.
+    r.tags = vec!["zoom".into(), "fade".into(), "zoom".into()];
+    let mut reg = Registry::new();
+    let out = reg.import(r.clone()).expect("import");
+    assert!(matches!(out, ImportOutcome::Added(_)));
+    r.tags = vec!["fade".into(), "zoom".into()];
+    assert!(matches!(reg.import(r.clone()).expect("again"), ImportOutcome::Unchanged(_)));
+    // An invalid recipe is refused on the public entry point too.
+    r.id = "other.id".into();
+    r.name.clear();
+    let before = reg.len();
+    assert!(reg.import(r).is_err());
+    assert_eq!(reg.len(), before);
+}

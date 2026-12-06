@@ -4,6 +4,7 @@
 
 use std::fs;
 use std::io::Read;
+use std::os::unix::fs::MetadataExt;
 use std::path::{Component, Path, PathBuf};
 
 use crate::error::{ErrorClass, RecipeError};
@@ -61,6 +62,12 @@ fn read_plain_file(path: &Path, shown: &str) -> Result<Vec<u8>, RecipeError> {
         );
     }
     let file = fs::File::open(path).map_err(|e| RecipeError::new(ErrorClass::Path, "RECIPE_PATH_UNREADABLE", e.to_string()).at(shown))?;
+    // The path may have been swapped for a symlink between the check and the open: the opened file
+    // must be the very file that was checked.
+    let opened = file.metadata().map_err(|e| RecipeError::new(ErrorClass::Path, "RECIPE_PATH_UNREADABLE", e.to_string()).at(shown))?;
+    if !opened.is_file() || opened.dev() != meta.dev() || opened.ino() != meta.ino() {
+        return Err(path_err("RECIPE_PATH_SYMLINK", "the file changed while it was being opened", shown));
+    }
     // The file may have grown since the check: read at most one byte over the limit.
     let mut buf = Vec::new();
     file.take(MAX_RECIPE_BYTES as u64 + 1)
@@ -72,7 +79,28 @@ fn read_plain_file(path: &Path, shown: &str) -> Result<Vec<u8>, RecipeError> {
 struct Walk<'a> {
     reg: &'a mut Registry,
     report: LoadReport,
+    /// Every entry looked at (files, folders, rejected names): one budget for the whole walk.
     seen: usize,
+    exhausted: bool,
+}
+
+impl Walk<'_> {
+    /// Counts one entry; once the budget is spent the walk stops and says so once.
+    fn spend(&mut self, shown: &str) -> bool {
+        if self.exhausted {
+            return false;
+        }
+        self.seen += 1;
+        if self.seen > MAX_FILES {
+            self.exhausted = true;
+            self.report.rejected.push((
+                shown.to_string(),
+                RecipeError::new(ErrorClass::TooLarge, "RECIPE_TOO_MANY_FILES", format!("more than {MAX_FILES} entries; the rest was not loaded")).at(shown),
+            ));
+            return false;
+        }
+        true
+    }
 }
 
 impl Walk<'_> {
@@ -87,19 +115,39 @@ impl Walk<'_> {
         };
         let mut names: Vec<(String, PathBuf)> = Vec::new();
         for e in entries {
-            let Ok(e) = e else { continue };
+            let e = match e {
+                Ok(e) => e,
+                Err(err) => {
+                    let shown = if rel.is_empty() { ".".to_string() } else { rel.to_string() };
+                    self.report.rejected.push((shown.clone(), RecipeError::new(ErrorClass::Path, "RECIPE_PATH_UNREADABLE", err.to_string()).at(shown)));
+                    continue;
+                }
+            };
             let Some(name) = e.file_name().to_str().map(str::to_string) else {
                 self.report.rejected.push((format!("{rel}<non-utf8>"), path_err("RECIPE_PATH_INVALID", "the file name is not valid UTF-8", rel)));
                 continue;
             };
             names.push((name, e.path()));
             if names.len() > MAX_FILES {
+                self.exhausted = true;
+                self.report.rejected.push((
+                    if rel.is_empty() { ".".to_string() } else { rel.to_string() },
+                    RecipeError::new(
+                        ErrorClass::TooLarge,
+                        "RECIPE_TOO_MANY_FILES",
+                        format!("more than {MAX_FILES} entries in one folder; the rest was not loaded"),
+                    )
+                    .at(rel),
+                ));
                 break;
             }
         }
         names.sort();
         for (name, path) in names {
             let shown = if rel.is_empty() { name.clone() } else { format!("{rel}/{name}") };
+            if !self.spend(&shown) {
+                return;
+            }
             let Ok(meta) = fs::symlink_metadata(&path) else {
                 self.report.rejected.push((shown.clone(), path_err("RECIPE_PATH_UNREADABLE", "cannot read file information", &shown)));
                 continue;
@@ -113,14 +161,6 @@ impl Walk<'_> {
                     self.dir(&path, &shown, depth + 1);
                 }
             } else if name.ends_with(".json") {
-                self.seen += 1;
-                if self.seen > MAX_FILES {
-                    self.report.rejected.push((
-                        shown.clone(),
-                        RecipeError::new(ErrorClass::TooLarge, "RECIPE_TOO_MANY_FILES", format!("more than {MAX_FILES} files")).at(&shown),
-                    ));
-                    return;
-                }
                 let result = read_plain_file(&path, &shown).and_then(|bytes| self.reg.import_bytes(&bytes).map_err(|e| e.at(&shown)));
                 match result {
                     Ok(o) => self.report.accepted.push((shown, o)),
@@ -144,7 +184,7 @@ pub fn load_dir(root: &Path, registry: &mut Registry) -> Result<LoadReport, Reci
     if root.components().any(|c| matches!(c, Component::ParentDir)) {
         return Err(path_err("RECIPE_PATH_TRAVERSAL", "the root path contains '..'", &shown));
     }
-    let mut w = Walk { reg: registry, report: LoadReport::default(), seen: 0 };
+    let mut w = Walk { reg: registry, report: LoadReport::default(), seen: 0, exhausted: false };
     w.dir(root, "", 0);
     Ok(w.report)
 }

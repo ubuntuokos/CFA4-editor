@@ -9,9 +9,10 @@ use std::collections::BTreeMap;
 use crate::artifact::{ApprovalStatus, ArtifactMeta};
 use crate::error::{ErrorClass, RecipeError};
 use crate::limits::*;
-use crate::parse::{content_hash, parse_recipe};
+use crate::parse::{content_hash, normalize, parse_recipe};
 use crate::schema::Recipe;
 use crate::search::{Hit, SearchIndex};
+use crate::validate::validate;
 
 /// A stored version.
 #[derive(Clone, Debug, PartialEq)]
@@ -60,7 +61,9 @@ impl Registry {
         self.import(recipe)
     }
 
-    pub fn import(&mut self, recipe: Recipe) -> Result<ImportOutcome, RecipeError> {
+    pub fn import(&mut self, mut recipe: Recipe) -> Result<ImportOutcome, RecipeError> {
+        normalize(&mut recipe);
+        validate(&recipe)?;
         let hash = content_hash(&recipe)?;
         if let Some((other, ver)) = self.by_hash.get(&hash) {
             let same_id = *other == recipe.id;

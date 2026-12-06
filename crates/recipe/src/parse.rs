@@ -51,10 +51,15 @@ pub fn parse_recipe(bytes: &[u8]) -> Result<Recipe, RecipeError> {
         serde_json::error::Category::Data => RecipeError::new(ErrorClass::Schema, "RECIPE_SCHEMA", e.to_string()),
         _ => RecipeError::new(ErrorClass::Syntax, "RECIPE_SYNTAX", e.to_string()),
     })?;
-    recipe.tags.sort();
-    recipe.tags.dedup();
+    normalize(&mut recipe);
     validate(&recipe)?;
     Ok(recipe)
+}
+
+/// Puts a recipe into its canonical form (sorted, unique tags) so equal content hashes equally.
+pub fn normalize(recipe: &mut Recipe) {
+    recipe.tags.sort();
+    recipe.tags.dedup();
 }
 
 /// SHA-256 of the canonical serialisation **without the id**, lowercase hex: the identity of the
