@@ -5204,3 +5204,31 @@ export.summary	Low	nizka
 	Nothing to do.	Ni kaj narediti.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPE ali NPE potrebuje skupino ali gonilnik: odpri Sistemske nastavitve (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Namestite gonilnik VA-API ali popravite dostop do GPE: Sistemske nastavitve (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPE ali NPE ni mogoče odpreti: manjka članstvo v skupini (Sistemske nastavitve (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne namešča gonilnikov proizvajalcev GPE. Članstvo v skupinah in gonilnik VA-API se popravita v Sistemskih nastavitvah (root).
+	CPU	CPE
+	Decoded frames: {budget}	Dekodirane sličice: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Gonilniki
+	Every job runs here	Vsako opravilo teče tukaj
+	Hardware Overview…	Pregled strojne opreme…
+	Kernel driver: {driver}	Gonilnik jedra: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se in znova prijavite, da skupina GPE začne veljati.
+	No GPU or NPU: everything runs on the CPU.	Ni GPE ali NPE: vse teče na CPE.
+	No audio output: playback is silent.	Ni zvočnega izhoda: predvajanje je brez zvoka.
+	No component.	Ni komponente.
+	No control surface connected.	Ni priklopljene nadzorne površine.
+	No device found.	Ni najdene naprave.
+	No hardware decoder ({reason}).	Ni strojnega dekodirnika ({reason}).
+	No kernel driver is bound to this device.	Tej napravi ni dodeljen noben gonilnik jedra.
+	Nothing to report.	Ni česa poročati.
+	Open…	Odpri…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za branje: stanje strojne opreme tega računalnika na prvi pogled. Vsaka vrstica odpre svojo stran.
+	Software decoding only	Samo programsko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Priklopljenih naprav: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPE, {npus} NPE
+	{outputs} output(s), {inputs} input(s)	Izhodov: {outputs}, vhodov: {inputs}
+	no driver	brez gonilnika

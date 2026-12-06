@@ -5203,3 +5203,31 @@ export.summary	Low	låg
 	Nothing to do.	Inget att göra.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU behöver en grupp eller drivrutin: öppna Systeminställningar (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Installera VA-API-drivrutinen eller åtgärda GPU-åtkomsten: Systeminställningar (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	En GPU eller NPU kan inte öppnas: ett gruppmedlemskap saknas (Systeminställningar (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installerar inga drivrutiner från GPU-tillverkare. Gruppmedlemskap och VA-API-drivrutinen åtgärdas under Systeminställningar (root).
+	CPU	CPU
+	Decoded frames: {budget}	Avkodade bildrutor: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Drivrutiner
+	Every job runs here	Alla jobb körs här
+	Hardware Overview…	Hårdvaruöversikt…
+	Kernel driver: {driver}	Kärndrivrutin: {driver}
+	Log out and in again for the GPU group to take effect.	Logga ut och in igen för att GPU-gruppen ska gälla.
+	No GPU or NPU: everything runs on the CPU.	Ingen GPU eller NPU: allt körs på CPU:n.
+	No audio output: playback is silent.	Ingen ljudutgång: uppspelningen är tyst.
+	No component.	Ingen komponent.
+	No control surface connected.	Ingen kontrollyta ansluten.
+	No device found.	Ingen enhet hittades.
+	No hardware decoder ({reason}).	Ingen hårdvaruavkodare ({reason}).
+	No kernel driver is bound to this device.	Ingen kärndrivrutin är bunden till den här enheten.
+	Nothing to report.	Inget att rapportera.
+	Open…	Öppna…
+	Overview	Översikt
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Skrivskyddat: maskinens hårdvarutillstånd i en överblick. Varje rad öppnar sin egen sida.
+	Software decoding only	Endast programvaruavkodning
+	The processor	Processorn
+	{count} device(s) connected	{count} enhet(er) anslutna
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} utgång(ar), {inputs} ingång(ar)
+	no driver	ingen drivrutin

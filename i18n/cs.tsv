@@ -5201,3 +5201,31 @@ export.summary	Low	nízká
 	Nothing to do.	Není co dělat.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU nebo NPU potřebuje skupinu nebo ovladač: otevřít Systémová nastavení (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Nainstalujte ovladač VA-API nebo opravte přístup ke GPU: Systémová nastavení (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU nebo NPU nelze otevřít: chybí členství ve skupině (Systémová nastavení (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 neinstaluje ovladače výrobců GPU. Členství ve skupinách a ovladač VA-API se opravují v Systémových nastaveních (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekódované snímky: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Ovladače
+	Every job runs here	Každá úloha běží zde
+	Hardware Overview…	Přehled hardwaru…
+	Kernel driver: {driver}	Ovladač jádra: {driver}
+	Log out and in again for the GPU group to take effect.	Odhlaste se a znovu přihlaste, aby skupina GPU začala platit.
+	No GPU or NPU: everything runs on the CPU.	Žádné GPU ani NPU: vše běží na CPU.
+	No audio output: playback is silent.	Žádný zvukový výstup: přehrávání je němé.
+	No component.	Žádná součást.
+	No control surface connected.	Není připojen žádný ovládací povrch.
+	No device found.	Nenalezeno žádné zařízení.
+	No hardware decoder ({reason}).	Žádný hardwarový dekodér ({reason}).
+	No kernel driver is bound to this device.	K tomuto zařízení není přiřazen žádný ovladač jádra.
+	Nothing to report.	Nic k hlášení.
+	Open…	Otevřít…
+	Overview	Přehled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Jen ke čtení: stav hardwaru tohoto počítače na jeden pohled. Každý řádek otevře svou stránku.
+	Software decoding only	Pouze softwarové dekódování
+	The processor	Procesor
+	{count} device(s) connected	Připojená zařízení: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Výstupy: {outputs}, vstupy: {inputs}
+	no driver	bez ovladače

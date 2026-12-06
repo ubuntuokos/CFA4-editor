@@ -5203,3 +5203,31 @@ export.summary	Low	nizak
 	Nothing to do.	Nema šta da se uradi.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ili NPU traži grupu ili drajver: otvori Sistemska podešavanja (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Instalirajte VA-API drajver ili popravite pristup GPU-u: Sistemska podešavanja (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU ili NPU ne može da se otvori: nedostaje članstvo u grupi (Sistemska podešavanja (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne instalira drajvere proizvođača GPU-a. Članstvo u grupama i VA-API drajver ispravljaju se u Sistemskim podešavanjima (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekodirani kadrovi: {budget}
+	Diagnostics	Dijagnostika
+	Drivers	Drajveri
+	Every job runs here	Svaki posao se izvršava ovde
+	Hardware Overview…	Pregled hardvera…
+	Kernel driver: {driver}	Drajver jezgra: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se i ponovo prijavite da bi GPU grupa delovala.
+	No GPU or NPU: everything runs on the CPU.	Nema GPU-a ni NPU-a: sve se izvršava na CPU-u.
+	No audio output: playback is silent.	Nema audio izlaza: reprodukcija je bez zvuka.
+	No component.	Nema komponenti.
+	No control surface connected.	Nije povezana nijedna kontrolna površina.
+	No device found.	Nije pronađen nijedan uređaj.
+	No hardware decoder ({reason}).	Nema hardverskog dekodera ({reason}).
+	No kernel driver is bound to this device.	Za ovaj uređaj nije vezan nijedan drajver jezgra.
+	Nothing to report.	Nema šta da se prijavi.
+	Open…	Otvori…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za čitanje: stanje hardvera ovog računara na prvi pogled. Svaki red otvara svoju stranicu.
+	Software decoding only	Samo softversko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Povezano uređaja: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Izlaza: {outputs}, ulaza: {inputs}
+	no driver	bez drajvera

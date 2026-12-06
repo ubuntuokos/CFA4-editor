@@ -5209,3 +5209,31 @@
 	Nothing to do.	Tidak ada yang perlu dilakukan.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU atau NPU membutuhkan grup atau driver: buka Pengaturan Sistem (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Pasang driver VA-API atau perbaiki akses GPU: Pengaturan Sistem (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU atau NPU tidak dapat dibuka: keanggotaan grup kurang (Pengaturan Sistem (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 tidak memasang driver vendor GPU. Keanggotaan grup dan driver VA-API diperbaiki di Pengaturan Sistem (root).
+	CPU	CPU
+	Decoded frames: {budget}	Bingkai terdekode: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Driver
+	Every job runs here	Setiap pekerjaan berjalan di sini
+	Hardware Overview…	Ikhtisar Perangkat Keras…
+	Kernel driver: {driver}	Driver kernel: {driver}
+	Log out and in again for the GPU group to take effect.	Keluar lalu masuk lagi agar grup GPU berlaku.
+	No GPU or NPU: everything runs on the CPU.	Tidak ada GPU atau NPU: semua berjalan di CPU.
+	No audio output: playback is silent.	Tidak ada keluaran audio: pemutaran tanpa suara.
+	No component.	Tidak ada komponen.
+	No control surface connected.	Tidak ada permukaan kontrol yang terhubung.
+	No device found.	Tidak ada perangkat ditemukan.
+	No hardware decoder ({reason}).	Tidak ada dekoder perangkat keras ({reason}).
+	No kernel driver is bound to this device.	Tidak ada driver kernel yang terikat ke perangkat ini.
+	Nothing to report.	Tidak ada yang dilaporkan.
+	Open…	Buka…
+	Overview	Ikhtisar
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Hanya baca: keadaan perangkat keras mesin ini sekilas. Setiap baris membuka halamannya sendiri.
+	Software decoding only	Hanya dekode perangkat lunak
+	The processor	Prosesor
+	{count} device(s) connected	{count} perangkat terhubung
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} keluaran, {inputs} masukan
+	no driver	tanpa driver

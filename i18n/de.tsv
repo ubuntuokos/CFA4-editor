@@ -5208,3 +5208,31 @@
 	Nothing to do.	Nichts zu tun.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Eine GPU oder NPU braucht eine Gruppe oder einen Treiber: Systemeinstellungen (root) öffnen…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API-Treiber installieren oder GPU-Zugriff beheben: Systemeinstellungen (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Eine GPU oder NPU lässt sich nicht öffnen: eine Gruppenmitgliedschaft fehlt (Systemeinstellungen (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installiert keine GPU-Herstellertreiber. Gruppenmitgliedschaft und VA-API-Treiber werden unter Systemeinstellungen (root) behoben.
+	CPU	CPU
+	Decoded frames: {budget}	Dekodierte Bilder: {budget}
+	Diagnostics	Diagnose
+	Drivers	Treiber
+	Every job runs here	Jede Aufgabe läuft hier
+	Hardware Overview…	Hardware-Übersicht…
+	Kernel driver: {driver}	Kerneltreiber: {driver}
+	Log out and in again for the GPU group to take effect.	Ab- und wieder anmelden, damit die GPU-Gruppe wirksam wird.
+	No GPU or NPU: everything runs on the CPU.	Keine GPU oder NPU: alles läuft auf der CPU.
+	No audio output: playback is silent.	Kein Audioausgang: die Wiedergabe ist stumm.
+	No component.	Keine Komponente.
+	No control surface connected.	Keine Steuerfläche verbunden.
+	No device found.	Kein Gerät gefunden.
+	No hardware decoder ({reason}).	Kein Hardware-Decoder ({reason}).
+	No kernel driver is bound to this device.	An dieses Gerät ist kein Kerneltreiber gebunden.
+	Nothing to report.	Nichts zu melden.
+	Open…	Öffnen…
+	Overview	Übersicht
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Nur lesen: der Zustand der Hardware dieses Rechners auf einen Blick. Jede Zeile öffnet ihre eigene Seite.
+	Software decoding only	Nur Software-Dekodierung
+	The processor	Der Prozessor
+	{count} device(s) connected	{count} Gerät(e) verbunden
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} Ausgang/Ausgänge, {inputs} Eingang/Eingänge
+	no driver	kein Treiber

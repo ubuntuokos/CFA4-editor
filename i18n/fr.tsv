@@ -5206,3 +5206,31 @@
 	Nothing to do.	Rien à faire.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Un GPU ou NPU a besoin d'un groupe ou d'un pilote : ouvrir Paramètres système (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Installer le pilote VA-API ou corriger l'accès au GPU : Paramètres système (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Un GPU ou NPU ne peut pas être ouvert : il manque une appartenance à un groupe (Paramètres système (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 n'installe pas de pilotes de fabricants de GPU. L'appartenance aux groupes et le pilote VA-API se corrigent dans Paramètres système (root).
+	CPU	CPU
+	Decoded frames: {budget}	Images décodées : {budget}
+	Diagnostics	Diagnostic
+	Drivers	Pilotes
+	Every job runs here	Toutes les tâches s'exécutent ici
+	Hardware Overview…	Vue d'ensemble du matériel…
+	Kernel driver: {driver}	Pilote du noyau : {driver}
+	Log out and in again for the GPU group to take effect.	Déconnectez-vous puis reconnectez-vous pour que le groupe du GPU prenne effet.
+	No GPU or NPU: everything runs on the CPU.	Ni GPU ni NPU : tout s'exécute sur le CPU.
+	No audio output: playback is silent.	Aucune sortie audio : la lecture est muette.
+	No component.	Aucun composant.
+	No control surface connected.	Aucune surface de contrôle connectée.
+	No device found.	Aucun périphérique trouvé.
+	No hardware decoder ({reason}).	Pas de décodeur matériel ({reason}).
+	No kernel driver is bound to this device.	Aucun pilote du noyau n'est lié à ce périphérique.
+	Nothing to report.	Rien à signaler.
+	Open…	Ouvrir…
+	Overview	Vue d'ensemble
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Lecture seule : l'état du matériel de cette machine en un coup d'œil. Chaque ligne ouvre sa propre page.
+	Software decoding only	Décodage logiciel uniquement
+	The processor	Le processeur
+	{count} device(s) connected	{count} périphérique(s) connecté(s)
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} sortie(s), {inputs} entrée(s)
+	no driver	aucun pilote

@@ -5200,3 +5200,31 @@ export.summary	Low	低
 	Nothing to do.	無需操作。
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	某個 GPU 或 NPU 需要群組或驅動程式：開啟系統設定（root）…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	安裝 VA-API 驅動程式或修正 GPU 存取：系統設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	無法開啟某個 GPU 或 NPU：缺少群組成員資格（系統設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 不安裝 GPU 廠商驅動程式。群組成員資格與 VA-API 驅動程式在系統設定（root）中修正。
+	CPU	CPU
+	Decoded frames: {budget}	已解碼影格：{budget}
+	Diagnostics	診斷
+	Drivers	驅動程式
+	Every job runs here	所有工作都在這裡執行
+	Hardware Overview…	硬體概覽…
+	Kernel driver: {driver}	核心驅動程式：{driver}
+	Log out and in again for the GPU group to take effect.	請登出再登入以使 GPU 群組生效。
+	No GPU or NPU: everything runs on the CPU.	沒有 GPU 或 NPU：一切都在 CPU 上執行。
+	No audio output: playback is silent.	沒有音訊輸出：播放無聲。
+	No component.	沒有元件。
+	No control surface connected.	未連接控制台面。
+	No device found.	找不到裝置。
+	No hardware decoder ({reason}).	沒有硬體解碼器（{reason}）。
+	No kernel driver is bound to this device.	此裝置未綁定核心驅動程式。
+	Nothing to report.	無可回報內容。
+	Open…	開啟…
+	Overview	概覽
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	唯讀：一眼查看本機硬體狀態。每一列都會開啟對應的頁面。
+	Software decoding only	僅軟體解碼
+	The processor	處理器
+	{count} device(s) connected	已連接 {count} 個裝置
+	{gpus} GPU, {npus} NPU	{gpus} 個 GPU，{npus} 個 NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} 個輸出，{inputs} 個輸入
+	no driver	無驅動程式

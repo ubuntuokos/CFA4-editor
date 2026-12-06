@@ -5203,3 +5203,31 @@ export.summary	Low	niska
 	Nothing to do.	Nema se što učiniti.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ili NPU treba grupu ili upravljački program: otvori Postavke sustava (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Instalirajte VA-API upravljački program ili popravite pristup GPU-u: Postavke sustava (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU ili NPU ne može se otvoriti: nedostaje članstvo u grupi (Postavke sustava (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne instalira upravljačke programe proizvođača GPU-a. Članstvo u grupama i VA-API upravljački program popravljaju se u Postavkama sustava (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekodirani okviri: {budget}
+	Diagnostics	Dijagnostika
+	Drivers	Upravljački programi
+	Every job runs here	Svaki posao izvodi se ovdje
+	Hardware Overview…	Pregled hardvera…
+	Kernel driver: {driver}	Upravljački program jezgre: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se i ponovno prijavite da bi GPU grupa počela djelovati.
+	No GPU or NPU: everything runs on the CPU.	Nema GPU-a ni NPU-a: sve se izvodi na CPU-u.
+	No audio output: playback is silent.	Nema audioizlaza: reprodukcija je bez zvuka.
+	No component.	Nema komponente.
+	No control surface connected.	Nije spojena nijedna kontrolna površina.
+	No device found.	Nije pronađen nijedan uređaj.
+	No hardware decoder ({reason}).	Nema hardverskog dekodera ({reason}).
+	No kernel driver is bound to this device.	Ovom uređaju nije pridružen upravljački program jezgre.
+	Nothing to report.	Nema ništa za prijaviti.
+	Open…	Otvori…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za čitanje: stanje hardvera ovog računala na prvi pogled. Svaki redak otvara svoju stranicu.
+	Software decoding only	Samo softversko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Spojeno uređaja: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Izlaza: {outputs}, ulaza: {inputs}
+	no driver	bez upravljačkog programa

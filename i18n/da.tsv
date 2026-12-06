@@ -5203,3 +5203,31 @@ export.summary	Low	lav
 	Nothing to do.	Intet at gøre.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU mangler en gruppe eller driver: åbn Systemindstillinger (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Installér VA-API-driveren eller ret GPU-adgangen: Systemindstillinger (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	En GPU eller NPU kan ikke åbnes: et gruppemedlemskab mangler (Systemindstillinger (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installerer ikke drivere fra GPU-producenter. Gruppemedlemskab og VA-API-driveren rettes under Systemindstillinger (root).
+	CPU	CPU
+	Decoded frames: {budget}	Afkodede billeder: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Drivere
+	Every job runs here	Alle job kører her
+	Hardware Overview…	Hardwareoversigt…
+	Kernel driver: {driver}	Kernedriver: {driver}
+	Log out and in again for the GPU group to take effect.	Log ud og ind igen, for at GPU-gruppen træder i kraft.
+	No GPU or NPU: everything runs on the CPU.	Ingen GPU eller NPU: alt kører på CPU'en.
+	No audio output: playback is silent.	Ingen lydudgang: afspilningen er lydløs.
+	No component.	Ingen komponent.
+	No control surface connected.	Ingen kontrolflade tilsluttet.
+	No device found.	Ingen enhed fundet.
+	No hardware decoder ({reason}).	Ingen hardwaredekoder ({reason}).
+	No kernel driver is bound to this device.	Ingen kernedriver er bundet til denne enhed.
+	Nothing to report.	Intet at rapportere.
+	Open…	Åbn…
+	Overview	Oversigt
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Skrivebeskyttet: maskinens hardwaretilstand med ét blik. Hver række åbner sin egen side.
+	Software decoding only	Kun softwareafkodning
+	The processor	Processoren
+	{count} device(s) connected	{count} enhed(er) tilsluttet
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} udgang(e), {inputs} indgang(e)
+	no driver	ingen driver

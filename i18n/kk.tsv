@@ -5203,3 +5203,31 @@ export.summary	Low	төмен
 	Nothing to do.	Істейтін ештеңе жоқ.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU не NPU-ға топ не драйвер керек: Жүйе баптауларын (root) ашу…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API драйверін орнатыңыз немесе GPU-ға қол жеткізуді түзетіңіз: Жүйе баптаулары (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU не NPU ашылмайды: топқа мүшелік жетіспейді (Жүйе баптаулары (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU өндірушілерінің драйверлерін орнатпайды. Топқа мүшелік пен VA-API драйвері Жүйе баптауларында (root) түзетіледі.
+	CPU	CPU
+	Decoded frames: {budget}	Декодталған кадрлар: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйверлер
+	Every job runs here	Әр жұмыс осында орындалады
+	Hardware Overview…	Жабдыққа шолу…
+	Kernel driver: {driver}	Ядро драйвері: {driver}
+	Log out and in again for the GPU group to take effect.	GPU тобы күшіне енуі үшін жүйеден шығып, қайта кіріңіз.
+	No GPU or NPU: everything runs on the CPU.	GPU да, NPU да жоқ: бәрі CPU-да орындалады.
+	No audio output: playback is silent.	Дыбыс шығысы жоқ: ойнату дыбыссыз.
+	No component.	Құрамдас бөлік жоқ.
+	No control surface connected.	Басқару беті қосылмаған.
+	No device found.	Құрылғы табылмады.
+	No hardware decoder ({reason}).	Аппараттық декодер жоқ ({reason}).
+	No kernel driver is bound to this device.	Бұл құрылғыға ядро драйвері байланыстырылмаған.
+	Nothing to report.	Хабарлайтын ештеңе жоқ.
+	Open…	Ашу…
+	Overview	Шолу
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Тек оқу: осы компьютер жабдығының күйі бір қарағанда. Әр жол өз бетін ашады.
+	Software decoding only	Тек бағдарламалық декодтау
+	The processor	Процессор
+	{count} device(s) connected	Қосылған құрылғылар: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Шығыстар: {outputs}, кірістер: {inputs}
+	no driver	драйвер жоқ
