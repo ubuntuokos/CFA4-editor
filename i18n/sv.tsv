@@ -5367,3 +5367,28 @@ export.summary	Low	låg
 	User access	Användaråtkomst
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ingen åtkomst till {node}. Udev-regeln som ger den följer med distributionens paket {package}; koppla ur enheten och anslut den igen efter installationen.
 	{count} USB camera(s) or phone(s) found	{count} USB-kamera/-or eller telefon/-er hittades
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baserat på användarrapporter, inte på en mätning av exakt detta kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerar inte detta. Det är en kärnmodul som ändrar systemstarten, endast för NVIDIA, under GPL-2.0-only.
+	Experimental	Experimentell
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad för GPU Unlock under Systeminställningar (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blockerad av hårdvaran
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bärbar GPU: upplåsningen kan försvinna när datorn stänger av GPU:n vid inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU hittades.
+	Not supported	Stöds inte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Finns inte på någon uppströmslista. Professionella kort (RTX A-serien, datacenter) körs redan med full tensorhastighet: det finns inget att låsa upp.
+	Partly works, not installable	Fungerar delvis, kan inte installeras
+	Reported	Rapporterad
+	Snapshot of {date}: {sources}	Ögonblicksbild från {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Källa: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulen accepterar kortet, men det finns ingen mätning eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Uppströms tillåter det bara med en egen växel ({switch}) och kortets exakta PCI-adress.
+	The upstream measured this exact card, stock and unlocked.	Uppströms har mätt exakt detta kort, i originalskick och upplåst.
+	Untested	Otestad
+	Upstream installation guides:	Installationsguider från uppströms:
+	Upstream measurement	Uppströmsmätning
+	Watch list (not installable):	Bevakningslista (kan inte installeras):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -55,6 +55,74 @@ def _ident(value: Any) -> int:
     return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 0xFFFFF else 0
 
 
+GPU_UNLOCK_STATUSES = ("measured", "reported", "experimental", "untested", "unsupported")
+
+
+@dataclass(frozen=True)
+class UnlockSource:
+    """A pinned GPU Unlock upstream (CFA4-SETTINGS-HW-007)."""
+
+    project: str
+    url: str
+    commit: str
+    version: str = ""
+    license: str = ""
+    date: str = ""
+
+
+@dataclass(frozen=True)
+class UnlockWatch:
+    project: str
+    url: str
+    device: int
+    state: str  # "hardware_blocked" | "partly_works"
+    license: str = ""
+
+
+@dataclass(frozen=True)
+class GpuUnlock:
+    """``gpuUnlock`` of one NVIDIA GPU in ``hardware.inventory`` (CFA4-SETTINGS-HW-007)."""
+
+    status: str
+    source: UnlockSource | None = None
+    switch: str = ""
+    laptop: bool = False
+    watchlist: tuple[UnlockWatch, ...] = ()
+
+    @staticmethod
+    def parse(raw: Any) -> GpuUnlock | None:
+        if not isinstance(raw, dict) or raw.get("status") not in GPU_UNLOCK_STATUSES:
+            return None
+        return GpuUnlock(raw["status"], _source(raw.get("source")), _str(raw.get("switch")), raw.get("laptop") is True, _watchlist(raw.get("watchlist")))
+
+
+@dataclass(frozen=True)
+class UnlockSnapshot:
+    """The top-level ``gpuUnlock`` of ``hardware.inventory``: the snapshot date, its sources and the watch list."""
+
+    date: str
+    sources: tuple[UnlockSource, ...]
+    watchlist: tuple[UnlockWatch, ...]
+
+    @staticmethod
+    def parse(raw: Any) -> UnlockSnapshot | None:
+        if not isinstance(raw, dict) or not isinstance(raw.get("date"), str):
+            return None
+        sources = tuple(s for s in (_source(x) for x in raw.get("sources") or [] if isinstance(raw.get("sources"), list)) if s is not None)
+        return UnlockSnapshot(raw["date"], sources, _watchlist(raw.get("watchlist")))
+
+
+def _source(raw: Any) -> UnlockSource | None:
+    if not isinstance(raw, dict) or not isinstance(raw.get("project"), str):
+        return None
+    return UnlockSource(raw["project"], _str(raw.get("url")), _str(raw.get("commit")), _str(raw.get("version")), _str(raw.get("license")), _str(raw.get("date")))
+
+
+def _watchlist(raw: Any) -> tuple[UnlockWatch, ...]:
+    return tuple(UnlockWatch(w["project"], _str(w.get("url")), _ident(w.get("device")), _str(w.get("state")), _str(w.get("license")))
+                 for w in raw if isinstance(w, dict) and isinstance(w.get("project"), str)) if isinstance(raw, list) else ()
+
+
 @dataclass(frozen=True)
 class Device:
     kind: str
@@ -64,6 +132,7 @@ class Device:
     driver: str
     node: str
     name: str = ""
+    gpu_unlock: GpuUnlock | None = None  # NVIDIA GPUs of an engine with the datasheet (CFA4-SETTINGS-HW-007)
 
     @property
     def pci_id(self) -> str:
@@ -82,6 +151,7 @@ class Hardware:
     devices: tuple[Device, ...]
     plans: tuple[Plan, ...]
     notes: tuple[str, ...] = field(default_factory=tuple)
+    gpu_unlock: UnlockSnapshot | None = None
 
     @staticmethod
     def parse(raw: Any) -> Hardware:
@@ -90,7 +160,8 @@ class Hardware:
         inv = raw["inventory"]
         devices = tuple(
             Device(_str(d.get("kind"), "gpu"), _str(d.get("vendor"), "other"), _ident(d.get("pci_vendor")),
-                   _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")))
+                   _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")),
+                   GpuUnlock.parse(d.get("gpuUnlock")))
             for d in inv.get("devices") or [] if isinstance(d, dict)
         )
         plans = []
@@ -105,7 +176,7 @@ class Hardware:
             )
             plans.append(Plan(p["workload"], chain, skipped))
         notes = tuple(n for n in inv.get("notes") or [] if isinstance(n, str))
-        return Hardware(devices, tuple(plans), notes)
+        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")))
 
 
 @dataclass(frozen=True)

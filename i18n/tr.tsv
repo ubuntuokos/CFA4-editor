@@ -5366,3 +5366,28 @@ export.summary	Low	düşük
 	User access	Kullanıcı erişimi
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} için erişiminiz yok. Bu erişimi veren udev kuralı dağıtımın {package} paketiyle gelir; kurduktan sonra aygıtı çıkarıp yeniden takın.
 	{count} USB camera(s) or phone(s) found	{count} USB kamera veya telefon bulundu
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kullanıcı raporlarına dayanır, tam olarak bu kartın ölçümüne değil.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 bunu kurmaz. Sistem açılışını değiştiren, yalnızca NVIDIA için, GPL-2.0-only lisanslı bir çekirdek modülüdür.
+	Experimental	Deneysel
+	GPU Unlock (information)	GPU Unlock (bilgi)
+	GPU Unlock datasheet on System Settings (root)…	Sistem Ayarları (root) içinde GPU Unlock bilgi sayfası…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Donanım tarafından engelli
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Dizüstü GPU: makine boştayken GPU'yu kapattığında kilit açma kaybolabilir.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU bulunamadı.
+	Not supported	Desteklenmiyor
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Hiçbir üst proje listesinde yok. Profesyonel kartlar (RTX A serisi, veri merkezi) zaten tam tensör hızında çalışır: açılacak bir şey yok.
+	Partly works, not installable	Kısmen çalışıyor, kurulamaz
+	Reported	Bildirilmiş
+	Snapshot of {date}: {sources}	{date} tarihli anlık görüntü: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kaynak: {project} {version}, commit {commit}, lisans {license}
+	The module accepts this card, but there is no measurement or report.	Modül bu kartı kabul ediyor, ancak ölçüm veya rapor yok.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Üst proje buna yalnızca kendi anahtarıyla ({switch}) ve kartın tam PCI adresiyle izin verir.
+	The upstream measured this exact card, stock and unlocked.	Üst proje tam olarak bu kartı fabrika ayarında ve kilidi açılmış olarak ölçtü.
+	Untested	Test edilmemiş
+	Upstream installation guides:	Üst proje kurulum kılavuzları:
+	Upstream measurement	Üst proje ölçümü
+	Watch list (not installable):	İzleme listesi (kurulamaz):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

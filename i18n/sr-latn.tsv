@@ -5367,3 +5367,28 @@ export.summary	Low	nizak
 	User access	Korisnički pristup
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nemate pristup uređaju {node}. Udev pravilo koje ga daje dolazi sa paketom distribucije {package}; posle instalacije isključite uređaj i ponovo ga uključite.
 	{count} USB camera(s) or phone(s) found	Pronađeno USB kamera ili telefona: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na osnovu prijava korisnika, a ne merenja baš ove kartice.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ovo ne instalira. To je modul jezgra GPL-2.0-only samo za NVIDIA koji menja pokretanje sistema.
+	Experimental	Eksperimentalno
+	GPU Unlock (information)	GPU Unlock (informacije)
+	GPU Unlock datasheet on System Settings (root)…	Tehnički list za GPU Unlock u Sistemskim podešavanjima (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokirano hardverom
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptopa: otključavanje može da se izgubi kada računar u mirovanju isključi GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nije pronađen NVIDIA GPU.
+	Not supported	Nije podržano
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nije ni na jednom spisku izvornog projekta. Profesionalne kartice (serija RTX A, centri podataka) već rade punom tenzorskom brzinom: nema šta da se otključa.
+	Partly works, not installable	Delimično radi, ne može da se instalira
+	Reported	Prijavljeno
+	Snapshot of {date}: {sources}	Snimak od {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Izvor: {project} {version}, commit {commit}, licenca {license}
+	The module accepts this card, but there is no measurement or report.	Modul prihvata ovu karticu, ali nema merenja ni prijave.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Izvorni projekat to dozvoljava samo sopstvenim prekidačem ({switch}) i tačnom PCI adresom kartice.
+	The upstream measured this exact card, stock and unlocked.	Izvorni projekat je izmerio baš ovu karticu, fabričku i otključanu.
+	Untested	Neprovereno
+	Upstream installation guides:	Uputstva za instalaciju izvornog projekta:
+	Upstream measurement	Merenje izvornog projekta
+	Watch list (not installable):	Spisak praćenja (ne može da se instalira):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

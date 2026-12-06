@@ -5367,3 +5367,28 @@ export.summary	Low	төмен
 	User access	Пайдаланушы қатынауы
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} құрылғысына қатынауыңыз жоқ. Оны беретін udev ережесі дистрибутивтің {package} бумасымен келеді; орнатқаннан кейін құрылғыны ажыратып, қайта қосыңыз.
 	{count} USB camera(s) or phone(s) found	Табылған USB камералар немесе телефондар: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Пайдаланушы есептері негізінде, дәл осы картаны өлшеу бойынша емес.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 мұны орнатпайды. Бұл жүйе жүктелуін өзгертетін, тек NVIDIA-ға арналған GPL-2.0-only ядро модулі.
+	Experimental	Эксперименттік
+	GPU Unlock (information)	GPU Unlock (ақпарат)
+	GPU Unlock datasheet on System Settings (root)…	Жүйе баптаулары (root) ішіндегі GPU Unlock деректер парағы…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Жабдық бұғаттаған
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Ноутбук GPU: компьютер бос тұрғанда GPU-ді өшірсе, құлыптан шығару жоғалуы мүмкін.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU табылмады.
+	Not supported	Қолдау көрсетілмейді
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Бастапқы жобаның ешбір тізімінде жоқ. Кәсіби карталар (RTX A сериясы, деректер орталықтары) толық тензорлық жылдамдықпен жұмыс істейді: құлыптан шығаратын ештеңе жоқ.
+	Partly works, not installable	Ішінара жұмыс істейді, орнатылмайды
+	Reported	Хабарланған
+	Snapshot of {date}: {sources}	{date} суреті: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Көзі: {project} {version}, коммит {commit}, лицензия {license}
+	The module accepts this card, but there is no measurement or report.	Модуль бұл картаны қабылдайды, бірақ өлшеу де, есеп те жоқ.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Бастапқы жоба мұны тек өз қосқышымен ({switch}) және картаның нақты PCI мекенжайымен рұқсат етеді.
+	The upstream measured this exact card, stock and unlocked.	Бастапқы жоба дәл осы картаны зауыттық және құлпы ашылған күйде өлшеді.
+	Untested	Тексерілмеген
+	Upstream installation guides:	Бастапқы жобаның орнату нұсқаулары:
+	Upstream measurement	Бастапқы жобаның өлшеуі
+	Watch list (not installable):	Бақылау тізімі (орнатылмайды):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

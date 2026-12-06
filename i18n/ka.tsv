@@ -5368,3 +5368,28 @@ export.summary	Low	დაბალი
 	User access	მომხმარებლის წვდომა
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node}-ზე წვდომა არ გაქვთ. მის მიმცემ udev წესს დისტრიბუტივის {package} პაკეტი მოიცავს; დაყენების შემდეგ გამოაერთეთ მოწყობილობა და ხელახლა შეაერთეთ.
 	{count} USB camera(s) or phone(s) found	ნაპოვნია USB კამერები ან ტელეფონები: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	მომხმარებელთა მოხსენებების საფუძველზე, და არა ზუსტად ამ ბარათის გაზომვით.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ამას არ აყენებს. ეს არის სისტემის ჩატვირთვის შემცვლელი, მხოლოდ NVIDIA-სთვის განკუთვნილი GPL-2.0-only ბირთვის მოდული.
+	Experimental	ექსპერიმენტული
+	GPU Unlock (information)	GPU Unlock (ინფორმაცია)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-ის მონაცემთა ფურცელი სისტემის პარამეტრებში (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	დაბლოკილია აპარატურით
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ლეპტოპის GPU: განბლოკვა შეიძლება დაიკარგოს, როცა კომპიუტერი უმოქმედობისას GPU-ს გამორთავს.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU ვერ მოიძებნა.
+	Not supported	არ არის მხარდაჭერილი
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	არ არის საწყისი პროექტის არცერთ სიაში. პროფესიული ბარათები (RTX A სერია, მონაცემთა ცენტრები) უკვე სრული ტენზორული სიჩქარით მუშაობს: განსაბლოკი არაფერია.
+	Partly works, not installable	ნაწილობრივ მუშაობს, ვერ დაყენდება
+	Reported	მოხსენებული
+	Snapshot of {date}: {sources}	სურათი {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	წყარო: {project} {version}, commit {commit}, ლიცენზია {license}
+	The module accepts this card, but there is no measurement or report.	მოდული ამ ბარათს იღებს, მაგრამ გაზომვა ან მოხსენება არ არსებობს.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	საწყისი პროექტი ამას მხოლოდ საკუთარი გადამრთველით ({switch}) და ბარათის ზუსტი PCI მისამართით უშვებს.
+	The upstream measured this exact card, stock and unlocked.	საწყისმა პროექტმა ზუსტად ეს ბარათი გაზომა, ქარხნულ და განბლოკილ მდგომარეობაში.
+	Untested	შეუმოწმებელი
+	Upstream installation guides:	საწყისი პროექტის დაყენების ინსტრუქციები:
+	Upstream measurement	საწყისი პროექტის გაზომვა
+	Watch list (not installable):	სათვალთვალო სია (ვერ დაყენდება):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

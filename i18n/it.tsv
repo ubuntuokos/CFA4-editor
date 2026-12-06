@@ -5365,3 +5365,28 @@
 	User access	Accesso dell’utente
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Non hai accesso a {node}. La regola udev che lo concede è fornita dal pacchetto {package} della distribuzione; dopo averlo installato, scollega il dispositivo e ricollegalo.
 	{count} USB camera(s) or phone(s) found	{count} fotocamera/e o telefono/i USB trovati
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Basato su segnalazioni degli utenti, non su una misura di questa scheda.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 non lo installa. È un modulo del kernel GPL-2.0-only, solo NVIDIA, che modifica l’avvio.
+	Experimental	Sperimentale
+	GPU Unlock (information)	GPU Unlock (informazioni)
+	GPU Unlock datasheet on System Settings (root)…	Scheda GPU Unlock in Impostazioni di sistema (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bloccato dall’hardware
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU per portatile: lo sblocco può andare perso se il computer spegne la GPU quando è inattiva.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nessuna GPU NVIDIA trovata.
+	Not supported	Non supportata
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Non è in nessun elenco upstream. Le schede professionali (serie RTX A, data center) funzionano già alla piena velocità tensoriale: non c’è nulla da sbloccare.
+	Partly works, not installable	Funziona in parte, non installabile
+	Reported	Segnalata
+	Snapshot of {date}: {sources}	Istantanea del {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Fonte: {project} {version}, commit {commit}, licenza {license}
+	The module accepts this card, but there is no measurement or report.	Il modulo accetta questa scheda, ma non ci sono misure né segnalazioni.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	L’upstream lo consente solo con il proprio interruttore ({switch}) e l’indirizzo PCI esatto della scheda.
+	The upstream measured this exact card, stock and unlocked.	L’upstream ha misurato proprio questa scheda, di serie e sbloccata.
+	Untested	Non testata
+	Upstream installation guides:	Guide di installazione upstream:
+	Upstream measurement	Misura upstream
+	Watch list (not installable):	Elenco di osservazione (non installabile):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
