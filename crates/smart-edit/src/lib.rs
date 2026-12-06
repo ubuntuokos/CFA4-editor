@@ -29,6 +29,7 @@ pub mod audio_index;
 pub mod av1_index;
 pub mod capabilities;
 pub mod copy_planner;
+pub mod dts_uhd;
 pub mod edit_decision;
 pub mod h264_index;
 pub mod hevc_index;
