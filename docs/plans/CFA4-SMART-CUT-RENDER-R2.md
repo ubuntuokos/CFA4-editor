@@ -117,6 +117,6 @@ Becslés: 8 PR (R2-00…R2-07), mindegyik a saját „Gazda: …” issue-jával
 
 ## 6. Kockázatok
 
-- A TrueHD és a DTS:X belső szerkezete nincs nyilvánosan specifikálva. Csak keret- és szinkronszintű elemzést végzünk, a payloadot nem módosítjuk. A licencelt portok (`cfa4-truehd` Apache-2.0, `cfa4-dts` LGPL-2.1+) csak olvasásra kellenek.
+- A TrueHD és a DTS:X belső szerkezete nincs nyilvánosan specifikálva. A **DTS-UHD** bitfolyamát az ETSI TS 103 491 leírja; felismerése és átengedése B szinten tervezett (DTS-UHD-1…3), dekódolása döntésre vár. Csak keret- és szinkronszintű elemzést végzünk, a payloadot nem módosítjuk. A licencelt portok (`cfa4-truehd` Apache-2.0, `cfa4-dts` LGPL-2.1+) csak olvasásra kellenek.
 - 4K HEVC határ-újrakódolás hosszú GOP-nál lassú lehet. Ezt mérjük, és az előnézet előre jelzi.
 - Az MKV H.264/HEVC demux ma Experimental. Az R2-03 orákulumtesztje nélkül nem kapcsoljuk Supported-re.
