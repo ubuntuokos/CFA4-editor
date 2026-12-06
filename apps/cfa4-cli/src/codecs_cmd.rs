@@ -240,6 +240,7 @@ const NOT_CODECS: &[&str] = &[
     "edit",
     "engine",
     "export",
+    "external",
     "fetch-client",
     "ffmpeg",
     "format",

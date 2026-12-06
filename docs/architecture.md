@@ -29,7 +29,7 @@ Design principles:
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client
- L2  tasks (cfa4-tasks) · edit · objtrack · mi · codecs · interchange · captions · credits · speech · tts · tts-text
+ L2  tasks (cfa4-tasks) · edit · objtrack · mi · codecs · interchange · captions · external · credits · speech · tts · tts-text
  L1  frame · io-core · media · project · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · tcsync · surface-model · metrics · live · sandbox · usd-probe · surface-catalog
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
