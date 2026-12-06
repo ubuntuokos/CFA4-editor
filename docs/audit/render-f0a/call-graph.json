@@ -707,6 +707,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "dcp_export_rate",
+   "module": "dcp_out.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "encode_png",
    "module": "lib.rs"
   },
@@ -3938,6 +3943,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "dcp_out.rs",
+   "name": "DcpStereo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "struct",
    "module": "hls_out.rs",
    "name": "HlsFiles"
@@ -4466,6 +4478,13 @@
    "kind": "enum",
    "module": "validation.rs",
    "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "type",
+   "module": "export_renderer.rs",
+   "name": "AdapterSelector"
   },
   {
    "class": "other",
@@ -7219,7 +7238,22 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "ExportRenderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "register_adapter_selector",
    "to": "cfa4-gpu"
   },
   {
@@ -8614,7 +8648,12 @@
   },
   {
    "from": "cfa4-engine/dcp_export.rs",
-   "item": "dcp_rate",
+   "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcp_export.rs",
+   "item": "dcp_export_rate",
    "to": "cfa4-export"
   },
   {
@@ -8865,6 +8904,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "DcpResolution",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "DcpStereo",
    "to": "cfa4-export"
   },
   {

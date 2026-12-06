@@ -5,7 +5,7 @@
 > Ha egy terv, PR vagy audit ellentmond ennek a dokumentumnak, ez a dokumentum az irányadó,
 > és az ellentmondást jelezni kell a tulajdonosnak (`ubuntuokos`), nem csendben feloldani.
 
-**Utolsó módosítás:** 2026-11-28 · **Tulajdonos:** ubuntuokos
+**Utolsó módosítás:** 2026-12-05 · **Tulajdonos:** ubuntuokos
 
 ## 1. Mi a CFA4?
 
@@ -37,7 +37,7 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    nem tudja ugyanazt, amit az egui (lista és bizonyítékok: `docs/qt-parity.md`). Addig az egui
    befagyasztva: csak hibajavítás kerülhet bele, új funkció csak a Qt6-os felületbe
    (tulajdonosi döntés, 2026-10-24). Törölni csak a tulajdonos kifejezett jóváhagyásával lehet.
-   A **saját Rust-motor az alap**. Mellette kiegészítő háttérmotorok: az **FFmpeg** (legalább a `packaging/ffmpeg-version.env` `CFA4_FFMPEG_MIN_VERSION` értéke)
+   A **saját Rust-motor az alap**. Mellette kiegészítő háttérmotorok: az **FFmpeg** (legalább a `packaging/ffmpeg-version.env` `CFA4_FFMPEG_MIN_VERSION` értéke; az előre fordított csomag helye: [`docs/ffmpeg.md`](docs/ffmpeg.md))
    és a **GStreamer** (hardveres kódolás nem NVIDIA GPU-n, VP9/AV1 hardveres dekódolás,
    Qt6-előnézet, felvétel, egyéb formátumok), később további motorok is. Alapértelmezés az Ubuntu
    tárolóiból telepített rendszer-GStreamer; elkülönített, CFA4 saját futtatókörnyezete csak akkor
@@ -185,3 +185,4 @@ A dokumentumok és a hozzájuk tartozó kód a `main`-ben vannak (#35, 2026-10-2
 - Mely videómegosztókra lehessen publikálni.
 - Mennyi MI-modell kerüljön a csomagba, és melyik legyen külön letölthető (a felhasználó jóváhagyásával).
 - Az „alapvetően helyi” MI mellett megengedett-e kivételesen, kifejezett felhasználói engedéllyel felhős szolgáltatás.
+  - Külső videóforrás (erre a területre eldöntve, tulajdonosi döntés V-5, 2026-11-15; [CFA4-VIDEO-EXTERNAL-SOURCES-001](docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md)): oEmbed-metaadat és ÁSZF-engedélyes letöltés kapcsolhatóan, külön folyamatban (`cfa4-fetch`), alapból kikapcsolva, kérésenkénti jóváhagyással és naplózással. A felhős MI kérdése más területekre nyitott marad.

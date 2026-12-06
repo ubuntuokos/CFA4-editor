@@ -41,6 +41,11 @@ log = { workspace = true }
 # wgpu), so building needs no libva headers and a system without libva simply decodes in software.
 [target.'cfg(target_os = "linux")'.dependencies]
 libloading = "0.9"
+# CUDA ↔ Vulkan interop (CFA4-GPU-INTEROP-001): wgpu's Vulkan backend and its raw `ash` handles
+# (same versions as cfa4-gpu / wgpu-hal), to share decoded pictures with the GPU compositor.
+wgpu = { version = "30", default-features = false, features = ["vulkan"] }
+ash = { version = "0.38", default-features = false, features = ["std"] }
+pollster = "0.4"
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }

@@ -1,6 +1,7 @@
 # CFA4 Superpowers — szelektív integráció (2026-10-29)
 
 **Jóváhagyás:** CFA4-SUPERPOWERS-COST-001 FINAL 1.0.
+**Állapot:** **LEZÁRVA – NEM ALKALMAZOTT** (tulajdonosi döntés, 2026-11-29, CFA4-SKILLS-PLAN-001 D5). Ez a leírás csak történeti; a Superpowers nem része a CFA4 munkafolyamatának, az alapból kikapcsolt előellenőrző változatlan.
 **Forrás:** obra/superpowers v7.0.1, commit
 `2ce8aa15d05bd57213e6f746f953aafb7ded7a8b` (MIT).
 Nincs upstream kódmásolás vagy plugintelepítés. Az itteni ellenőrző eszköz

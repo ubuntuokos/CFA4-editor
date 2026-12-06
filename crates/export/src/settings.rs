@@ -1047,7 +1047,8 @@ impl ExportSettings {
             f if f.is_image_sequence() => "Image sequence",
             _ => "",
         };
-        let format = if container.is_empty() { self.format.label().to_string() } else { format!("{} ({container})", self.format.label()) };
+        let stereo = if crate::DcpStereo::of(self).is_3d() { ", 3D (ST 429-10)" } else { "" };
+        let format = if container.is_empty() { self.format.label().to_string() } else { format!("{} ({container}{stereo})", self.format.label()) };
         let estimated_bytes = self.estimate_bytes(seq_w, seq_h, seq_rate, seq_sr, duration);
         Summary { format, video, audio, estimated_bytes, estimated_size: format_bytes(estimated_bytes) }
     }

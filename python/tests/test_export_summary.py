@@ -80,6 +80,7 @@ FORMAT = [
     ("HLS (HTTP Live Streaming) (fragmented MP4 segments)", "HLS (élő HTTP-közvetítés) (fragmentált MP4-szegmensek)"),
     ("OpenEXR (Image sequence)", "OpenEXR (képsorozat)"),
     ("DCP (Digital Cinema Package) (SMPTE, Scope 2.39:1)", "DCP (digitális moziformátum) (SMPTE, Scope 2,39:1)"),
+    ("DCP (Digital Cinema Package) (SMPTE, Flat 1.85:1, 3D (ST 429-10))", "DCP (digitális moziformátum) (SMPTE, Flat 1,85:1, sztereoszkópikus 3D (ST 429-10))"),
     ("MXF OP1a (Avid DNxHR)", "MXF OP1a (Avid DNxHR)"),
     ("Animated GIF", "Animált GIF"),
     ("Waveform Audio", "Waveform hang"),
