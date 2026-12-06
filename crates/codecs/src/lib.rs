@@ -153,7 +153,7 @@ impl From<CodecError> for cfa4_media::MediaError {
 }
 
 /// Our own (pure-Rust) decoders, in the order they are tried.
-const BUILTIN_FACTORIES: [VideoDecoderFactory; 33] = [
+const BUILTIN_FACTORIES: [VideoDecoderFactory; 35] = [
     video::h264_factory,
     video::hevc_factory,
     video::vp8_factory,
@@ -185,6 +185,8 @@ const BUILTIN_FACTORIES: [VideoDecoderFactory; 33] = [
     magicyuv::magicyuv_factory,
     evc::evc_factory,
     cavs::cavs_factory,
+    avs2::avs2_factory,
+    avs3::avs3_factory,
     j2k::j2k_factory,
     realmedia::realvideo_factory,
 ];
