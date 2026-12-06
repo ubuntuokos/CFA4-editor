@@ -13,6 +13,8 @@ workspace = true
 serde = { workspace = true }
 thiserror = { workspace = true }
 toml = "1"
+# `fs` is access(2) on /dev/bus/usb (CFA4-SETTINGS-HW-006 R1); the same rustix is already in the lockfile.
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
 
 [dev-dependencies]
 serde_json = { workspace = true }

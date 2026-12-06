@@ -71,6 +71,11 @@ pub fn hardware() -> Value {
     hardware_from(cfa4_route::probe::probe(Path::new("/")), table)
 }
 
+/// The PTP/MTP cameras and phones on USB (`devices.usbCameras`, CFA4-SETTINGS-HW-006 R1).
+pub fn usb_cameras() -> Value {
+    serde_json::to_value(cfa4_route::usb::usb_cameras(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
+}
+
 /// A backend as the catalogue describes it: it runs on every device of the kinds it lists (on the
 /// proprietary driver for NVDEC / NVENC / CUDA, on a VA-API driver for VA-API) and takes every
 /// task. No driver is opened: the Settings page shows what the table and the devices allow, the
