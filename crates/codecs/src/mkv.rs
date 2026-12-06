@@ -623,6 +623,7 @@ fn codec_label(c: &Codec) -> String {
         Codec::Other(id) if id == "V_JPEG2000" => "JPEG 2000".into(),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"mjp2") => "JPEG 2000".into(),
         Codec::Other(id) if id == "A_TTA1" => "TTA".into(),
+        Codec::Other(id) if id == "A_WAVPACK4" => "WavPack".into(),
         Codec::Other(id) if id == "A_ATRAC/AT1" => "ATRAC1".into(),
         Codec::Other(id) if id == "A_ALAC" => "ALAC".into(),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"FFV1") => "FFV1".into(),
@@ -828,6 +829,9 @@ impl MkvSource {
         if matches!(&t.codec, Codec::Other(id) if id == "A_TTA1") {
             let bits = ainfo.bits_per_sample.unwrap_or(16);
             return PacketDecoder::tta(u16::try_from(ainfo.channels).unwrap_or(0), u16::try_from(bits).unwrap_or(0), rate);
+        }
+        if matches!(&t.codec, Codec::Other(id) if id == "A_WAVPACK4") {
+            return PacketDecoder::wavpack(&t.codec_private, usize::try_from(ainfo.channels).unwrap_or(0));
         }
         if matches!(&t.codec, Codec::Other(id) if id == "A_ATRAC/AT1") {
             return PacketDecoder::atrac1(usize::try_from(ainfo.channels).unwrap_or(0));
