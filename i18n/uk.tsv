@@ -5184,3 +5184,31 @@
 	Nothing to do.	Нічого робити.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU або NPU потрібна група чи драйвер: відкрити Системні налаштування (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Встановіть драйвер VA-API або виправте доступ до GPU: Системні налаштування (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Не вдається відкрити GPU або NPU: бракує членства в групі (Системні налаштування (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не встановлює драйвери виробників GPU. Членство в групах і драйвер VA-API виправляються в Системних налаштуваннях (root).
+	CPU	ЦП
+	Decoded frames: {budget}	Декодовані кадри: {budget}
+	Diagnostics	Діагностика
+	Drivers	Драйвери
+	Every job runs here	Усі завдання виконуються тут
+	Hardware Overview…	Огляд обладнання…
+	Kernel driver: {driver}	Драйвер ядра: {driver}
+	Log out and in again for the GPU group to take effect.	Вийдіть із сеансу й увійдіть знову, щоб група GPU набула чинності.
+	No GPU or NPU: everything runs on the CPU.	Немає GPU чи NPU: усе виконується на ЦП.
+	No audio output: playback is silent.	Немає аудіовиходу: відтворення без звуку.
+	No component.	Немає компонентів.
+	No control surface connected.	Немає під'єднаних поверхонь керування.
+	No device found.	Пристроїв не знайдено.
+	No hardware decoder ({reason}).	Немає апаратного декодера ({reason}).
+	No kernel driver is bound to this device.	До цього пристрою не прив'язано драйвер ядра.
+	Nothing to report.	Нічого повідомити.
+	Open…	Відкрити…
+	Overview	Огляд
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Лише читання: стан обладнання цього комп'ютера одним поглядом. Кожен рядок відкриває свою сторінку.
+	Software decoding only	Лише програмне декодування
+	The processor	Процесор
+	{count} device(s) connected	Під'єднано пристроїв: {count}
+	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
+	{outputs} output(s), {inputs} input(s)	Виходів: {outputs}, входів: {inputs}
+	no driver	немає драйвера

@@ -5201,3 +5201,31 @@ export.summary	Low	thấp
 	Nothing to do.	Không có gì để làm.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Một GPU hoặc NPU cần nhóm hoặc trình điều khiển: mở Cài đặt hệ thống (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Cài trình điều khiển VA-API hoặc sửa quyền truy cập GPU: Cài đặt hệ thống (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Không mở được GPU hoặc NPU: thiếu tư cách thành viên nhóm (Cài đặt hệ thống (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 không cài trình điều khiển của hãng GPU. Tư cách thành viên nhóm và trình điều khiển VA-API được sửa ở Cài đặt hệ thống (root).
+	CPU	CPU
+	Decoded frames: {budget}	Khung hình đã giải mã: {budget}
+	Diagnostics	Chẩn đoán
+	Drivers	Trình điều khiển
+	Every job runs here	Mọi công việc chạy ở đây
+	Hardware Overview…	Tổng quan phần cứng…
+	Kernel driver: {driver}	Trình điều khiển nhân: {driver}
+	Log out and in again for the GPU group to take effect.	Hãy đăng xuất và đăng nhập lại để nhóm GPU có hiệu lực.
+	No GPU or NPU: everything runs on the CPU.	Không có GPU hay NPU: mọi thứ chạy trên CPU.
+	No audio output: playback is silent.	Không có đầu ra âm thanh: phát lại sẽ im lặng.
+	No component.	Không có thành phần.
+	No control surface connected.	Không có bề mặt điều khiển nào được kết nối.
+	No device found.	Không tìm thấy thiết bị.
+	No hardware decoder ({reason}).	Không có bộ giải mã phần cứng ({reason}).
+	No kernel driver is bound to this device.	Không có trình điều khiển nhân nào gắn với thiết bị này.
+	Nothing to report.	Không có gì để báo cáo.
+	Open…	Mở…
+	Overview	Tổng quan
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Chỉ đọc: trạng thái phần cứng của máy này trong nháy mắt. Mỗi hàng mở trang riêng của nó.
+	Software decoding only	Chỉ giải mã bằng phần mềm
+	The processor	Bộ xử lý
+	{count} device(s) connected	{count} thiết bị đã kết nối
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} đầu ra, {inputs} đầu vào
+	no driver	không có trình điều khiển

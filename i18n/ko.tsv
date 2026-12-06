@@ -5195,3 +5195,31 @@
 	Nothing to do.	할 일이 없습니다.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU 또는 NPU에 그룹이나 드라이버가 필요합니다: 시스템 설정(root) 열기…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API 드라이버를 설치하거나 GPU 접근을 고치십시오: 시스템 설정(root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU 또는 NPU를 열 수 없습니다: 그룹 멤버십이 없습니다(시스템 설정(root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4는 GPU 제조사 드라이버를 설치하지 않습니다. 그룹 멤버십과 VA-API 드라이버는 시스템 설정(root)에서 고칩니다.
+	CPU	CPU
+	Decoded frames: {budget}	디코딩된 프레임: {budget}
+	Diagnostics	진단
+	Drivers	드라이버
+	Every job runs here	모든 작업이 여기서 실행됨
+	Hardware Overview…	하드웨어 개요…
+	Kernel driver: {driver}	커널 드라이버: {driver}
+	Log out and in again for the GPU group to take effect.	GPU 그룹을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	No GPU or NPU: everything runs on the CPU.	GPU나 NPU가 없습니다: 모든 작업이 CPU에서 실행됩니다.
+	No audio output: playback is silent.	오디오 출력이 없습니다: 재생 시 소리가 나지 않습니다.
+	No component.	구성 요소가 없습니다.
+	No control surface connected.	연결된 컨트롤 서피스가 없습니다.
+	No device found.	장치를 찾지 못했습니다.
+	No hardware decoder ({reason}).	하드웨어 디코더가 없습니다({reason}).
+	No kernel driver is bound to this device.	이 장치에 연결된 커널 드라이버가 없습니다.
+	Nothing to report.	보고할 내용이 없습니다.
+	Open…	열기…
+	Overview	개요
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	읽기 전용: 이 컴퓨터의 하드웨어 상태를 한눈에 보여 줍니다. 각 행은 해당 페이지를 엽니다.
+	Software decoding only	소프트웨어 디코딩만
+	The processor	프로세서
+	{count} device(s) connected	장치 {count}개 연결됨
+	{gpus} GPU, {npus} NPU	GPU {gpus}개, NPU {npus}개
+	{outputs} output(s), {inputs} input(s)	출력 {outputs}개, 입력 {inputs}개
+	no driver	드라이버 없음

@@ -5205,3 +5205,31 @@ export.summary	Low	తక్కువ
 	Nothing to do.	చేయవలసింది ఏమీ లేదు.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU లేదా NPUకి గ్రూప్ లేదా డ్రైవర్ కావాలి: సిస్టమ్ సెట్టింగ్‌లు (root) తెరవండి…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API డ్రైవర్ ఇన్‌స్టాల్ చేయండి లేదా GPU యాక్సెస్ సరిచేయండి: సిస్టమ్ సెట్టింగ్‌లు (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU లేదా NPUని తెరవలేము: గ్రూప్ సభ్యత్వం లేదు (సిస్టమ్ సెట్టింగ్‌లు (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU తయారీదారుల డ్రైవర్లను ఇన్‌స్టాల్ చేయదు. గ్రూప్ సభ్యత్వం, VA-API డ్రైవర్ సిస్టమ్ సెట్టింగ్‌లు (root)లో సరిచేయబడతాయి.
+	CPU	CPU
+	Decoded frames: {budget}	డీకోడ్ చేసిన ఫ్రేమ్‌లు: {budget}
+	Diagnostics	డయాగ్నస్టిక్స్
+	Drivers	డ్రైవర్లు
+	Every job runs here	ప్రతి పని ఇక్కడే నడుస్తుంది
+	Hardware Overview…	హార్డ్‌వేర్ అవలోకనం…
+	Kernel driver: {driver}	కెర్నల్ డ్రైవర్: {driver}
+	Log out and in again for the GPU group to take effect.	GPU గ్రూప్ అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	No GPU or NPU: everything runs on the CPU.	GPU లేదా NPU లేదు: అంతా CPUపై నడుస్తుంది.
+	No audio output: playback is silent.	ఆడియో అవుట్‌పుట్ లేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంటుంది.
+	No component.	భాగం లేదు.
+	No control surface connected.	కంట్రోల్ సర్ఫేస్ ఏదీ కనెక్ట్ కాలేదు.
+	No device found.	పరికరం కనబడలేదు.
+	No hardware decoder ({reason}).	హార్డ్‌వేర్ డీకోడర్ లేదు ({reason}).
+	No kernel driver is bound to this device.	ఈ పరికరానికి కెర్నల్ డ్రైవర్ కట్టుబడి లేదు.
+	Nothing to report.	నివేదించడానికి ఏమీ లేదు.
+	Open…	తెరువు…
+	Overview	అవలోకనం
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	చదవడానికి మాత్రమే: ఈ మెషీన్ హార్డ్‌వేర్ స్థితి ఒక్క చూపులో. ప్రతి వరుస దాని స్వంత పేజీని తెరుస్తుంది.
+	Software decoding only	సాఫ్ట్‌వేర్ డీకోడింగ్ మాత్రమే
+	The processor	ప్రాసెసర్
+	{count} device(s) connected	{count} పరికరాలు కనెక్ట్ అయ్యాయి
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు
+	no driver	డ్రైవర్ లేదు

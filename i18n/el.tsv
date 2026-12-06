@@ -5203,3 +5203,31 @@ export.summary	Low	χαμηλή
 	Nothing to do.	Τίποτα για να γίνει.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Μια GPU ή NPU χρειάζεται ομάδα ή οδηγό: άνοιγμα Ρυθμίσεων συστήματος (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Εγκαταστήστε τον οδηγό VA-API ή διορθώστε την πρόσβαση στη GPU: Ρυθμίσεις συστήματος (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Μια GPU ή NPU δεν ανοίγει: λείπει συμμετοχή σε ομάδα (Ρυθμίσεις συστήματος (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	Το CFA4 δεν εγκαθιστά οδηγούς κατασκευαστών GPU. Η συμμετοχή σε ομάδες και ο οδηγός VA-API διορθώνονται στις Ρυθμίσεις συστήματος (root).
+	CPU	CPU
+	Decoded frames: {budget}	Αποκωδικοποιημένα καρέ: {budget}
+	Diagnostics	Διαγνωστικά
+	Drivers	Οδηγοί
+	Every job runs here	Κάθε εργασία εκτελείται εδώ
+	Hardware Overview…	Επισκόπηση υλικού…
+	Kernel driver: {driver}	Οδηγός πυρήνα: {driver}
+	Log out and in again for the GPU group to take effect.	Αποσυνδεθείτε και συνδεθείτε ξανά για να ισχύσει η ομάδα της GPU.
+	No GPU or NPU: everything runs on the CPU.	Καμία GPU ή NPU: όλα εκτελούνται στη CPU.
+	No audio output: playback is silent.	Καμία έξοδος ήχου: η αναπαραγωγή είναι βουβή.
+	No component.	Κανένα στοιχείο.
+	No control surface connected.	Δεν έχει συνδεθεί επιφάνεια ελέγχου.
+	No device found.	Δεν βρέθηκε συσκευή.
+	No hardware decoder ({reason}).	Κανένας αποκωδικοποιητής υλικού ({reason}).
+	No kernel driver is bound to this device.	Κανένας οδηγός πυρήνα δεν είναι δεμένος σε αυτή τη συσκευή.
+	Nothing to report.	Τίποτα για αναφορά.
+	Open…	Άνοιγμα…
+	Overview	Επισκόπηση
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Μόνο ανάγνωση: η κατάσταση του υλικού αυτού του υπολογιστή με μια ματιά. Κάθε γραμμή ανοίγει τη δική της σελίδα.
+	Software decoding only	Μόνο αποκωδικοποίηση λογισμικού
+	The processor	Ο επεξεργαστής
+	{count} device(s) connected	{count} συνδεδεμένες συσκευές
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} έξοδοι, {inputs} είσοδοι
+	no driver	χωρίς οδηγό

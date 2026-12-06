@@ -5184,3 +5184,31 @@
 	Nothing to do.	Делать нечего.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU нужна группа или драйвер: открыть Системные настройки (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Установите драйвер VA-API или исправьте доступ к GPU: Системные настройки (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Не удаётся открыть GPU или NPU: не хватает членства в группе (Системные настройки (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не устанавливает драйверы производителей GPU. Членство в группах и драйвер VA-API исправляются в Системных настройках (root).
+	CPU	ЦП
+	Decoded frames: {budget}	Декодированные кадры: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйверы
+	Every job runs here	Все задачи выполняются здесь
+	Hardware Overview…	Обзор оборудования…
+	Kernel driver: {driver}	Драйвер ядра: {driver}
+	Log out and in again for the GPU group to take effect.	Выйдите из сеанса и войдите снова, чтобы группа GPU вступила в силу.
+	No GPU or NPU: everything runs on the CPU.	Нет GPU или NPU: всё выполняется на ЦП.
+	No audio output: playback is silent.	Нет аудиовыхода: воспроизведение без звука.
+	No component.	Нет компонентов.
+	No control surface connected.	Нет подключённых поверхностей управления.
+	No device found.	Устройства не найдены.
+	No hardware decoder ({reason}).	Нет аппаратного декодера ({reason}).
+	No kernel driver is bound to this device.	К этому устройству не привязан драйвер ядра.
+	Nothing to report.	Нечего сообщить.
+	Open…	Открыть…
+	Overview	Обзор
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Только чтение: состояние оборудования этого компьютера одним взглядом. Каждая строка открывает свою страницу.
+	Software decoding only	Только программное декодирование
+	The processor	Процессор
+	{count} device(s) connected	Подключено устройств: {count}
+	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
+	{outputs} output(s), {inputs} input(s)	Выходов: {outputs}, входов: {inputs}
+	no driver	нет драйвера
