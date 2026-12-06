@@ -250,7 +250,7 @@ class SmartCutDialog(QDialog):
 
     # ----- segments -----
     def segments_mode(self) -> bool:
-        return self.source.currentData() == "segments"
+        return bool(self.source.currentData() == "segments")
 
     def _source_changed(self) -> None:
         segments = self.segments_mode()
