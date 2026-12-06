@@ -69,6 +69,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("svq3", 0),
     ("svq1", 0),
     ("pgs", 0),
+    ("msmpeg4", 0),
     ("indeo45", 0),
     ("indeo3", 0),
     ("flic", 0),

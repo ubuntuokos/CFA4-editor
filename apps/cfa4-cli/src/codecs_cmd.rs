@@ -132,6 +132,7 @@ static ROWS: &[Row] = &[
     video("Ut Video", &["utvideo"], Own, Sw(""), false, NoEnc),
     video("Lagarith", &["lagarith"], Ported, Sw(""), false, NoEnc),
     video("Sorenson Video 1", &["svq1"], Ported, Sw(""), false, NoEnc),
+    video("Microsoft MPEG-4 v3", &["msmpeg4"], Ported, Sw("DIV3 / MP43 in AVI, V_MPEG4/MS/V3 in Matroska"), false, NoEnc),
     video("Indeo 4 / 5", &["indeo45"], Ported, Sw(""), false, NoEnc),
     video("Indeo 3", &["indeo3"], Ported, Sw(""), false, NoEnc),
     video("Autodesk FLIC", &["flic"], Ported, Sw("8-bit FLI / FLC files"), false, NoEnc),
