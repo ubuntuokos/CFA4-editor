@@ -1,6 +1,6 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 – előzmények jegyzéke
 
-> **Állapot:** JÓVÁHAGYVA – végleges (1.0). István 2026-12-06-án (Europe/Budapest, 00:24) jóváhagyta. Az R1.14a szerint jóváhagyás után került változatlan tartalommal a `docs/plans/` mappába. Csak tényeket rögzít, döntést nem hoz.
+> **Állapot:** JÓVÁHAGYVA – végleges (1.1; 2026-12-06-án István jóváhagyta az átköltözésre vonatkozó pontosítást). István 2026-12-06-án (Europe/Budapest, 00:24) jóváhagyta. Az R1.14a szerint jóváhagyás után került változatlan tartalommal a `docs/plans/` mappába. Csak tényeket rögzít, döntést nem hoz.
 > **Cél:** a projekt minden előzménye a repóban legyen, amiből a munka készül (István kérése, 2026-12-06).
 > **Idő:** Europe/Budapest, ha nincs más jelölés. **Forrás** oszlop: honnan tudom; ami nem ellenőrizhető a repóból, azt jelöltem.
 
@@ -17,7 +17,7 @@
 | 2026-11-29, 18:39 | István jóváhagyja az F1 megvalósítási tervet (FINAL 1.0), csak az F1-re. | F1 terv |
 | 2026-11-30 és 12-05 | Az F1 kód nem indult el a jóváhagyás után: az E-3 szerint az F1 az F0 beolvasztása után indul, a kérdést István kártyán döntötte el (2026-12-05). Helyi, nem commitolt kódvázlat nem került be sehova. | ez a szál |
 | 2026-12-05, 23:10 | István döntése: az F0 előbb, külön PR-ban kerül a `cfa4-editor` tárolóba. | ez a szál |
-| 2026-12-05 | A munkatároló az `ubuntuokos/cfa4-editor`. A korábbi tárolóban tévedésből nyílt #2183 (F1 terv) és #2184 (Gazda) lezárva; a tároló Istvánnak már nem érhető el. | ez a szál |
+| 2026-12-05 | A projekt átköltözött az új tárolóba (a REPO-SLUG-001 PR, #4, az „új tárolóra” hivatkozik, a PR-ok a régi tárolóból átvitt ágak). A munkatároló az `ubuntuokos/cfa4-editor`. A korábbi tárolóban tévedésből nyílt #2183 (F1 terv) és #2184 (Gazda) lezárva; a tároló Istvánnak már nem érhető el. | ez a szál |
 | 2026-12-05 | `cfa4-editor`: zár #34, F1 terv #35 (Gazda #36), F0 #37 (Gazda #38). | ez a szál |
 
 ## 2. Döntések összefoglalva
@@ -31,5 +31,5 @@
 | Hiányzó anyag | Állapot |
 |---|---|
 | A CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001 v2.0 és teljes elemzése (2026-11-15) | Nincs a `docs/` mappában, és nincs meg ennek a munkamenetnek. A terv 0. fejezete és 6. fejezete hivatkozik rá. Pótlás: István átadja, jóváhagyás után kerül `docs/plans/` alá. |
-| A korábbi #2088 (F0) diffje | A korábbi tároló nem érhető el. Az F0 a terv 8. fejezetéből készült újra (#37). |
+| A korábbi #2088 (F0) diffje | A korábbi, átköltözés előtti tároló nem érhető el. Az F0 a terv 8. fejezetéből készült újra (#37). |
 | A terv donor-tárára és az AI_modules tárra (`fc8b7335`, `25f6cb31`) mutató hivatkozások | Más tárak, a tervben rögzített állapotra; a repóba másolásuk nem része ennek a jegyzéknek. |
