@@ -231,6 +231,11 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         if let Some(path) = unknown_key(&known, patch, "") {
             return Err(bad(cmd, format!("settings: unknown key `{path}` (see export.presets.get for the settings' keys)")));
         }
+        // the nested `settings` path takes the value as written: store the canonical 3D layout id
+        // (`sbs` → `side-by-side`); an unknown name stays and is refused by the export's validation
+        if let Some(st) = cfa4_export::DcpStereo::from_name(&settings.dcp_stereo) {
+            settings.dcp_stereo = st.id().to_string();
+        }
     }
     // flat overrides (the original file.exportMedia parameters and a few common ones)
     if let Some(f) = str_p(p, "format") {

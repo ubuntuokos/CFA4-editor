@@ -1380,6 +1380,9 @@ fn dcp_stereo_param() {
     assert_eq!(st.dcp_stereo, "side-by-side");
     let e = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "anaglyph"})).unwrap_err().to_string();
     assert!(e.contains("dcpStereo"), "{e}");
+    // the nested `settings` path (export.presets.save) stores the canonical id too, not the alias
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "settings": {"dcpStereo": "sbs"}})).unwrap();
+    assert_eq!(st.dcp_stereo, "side-by-side");
     let mut s = s;
     let r = s.execute("export.resolve", json!({"format": "dcp", "dcpLanguage": "en-US", "dcpStereo": "over-under"})).unwrap();
     assert!(r["dcpName"].as_str().unwrap().contains("_FTR-1-3D_F_EN-XX_"), "{}", r["dcpName"]);

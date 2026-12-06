@@ -513,7 +513,9 @@ fn stereo_rate(r: Rational) -> Option<Rational> {
         return None;
     }
     let g = i32::try_from(gcd(r.num.unsigned_abs(), r.den.unsigned_abs())).ok()?.max(1);
-    Some(Rational::new((r.num / g).checked_mul(2)?, r.den / g))
+    let (num, den) = (r.num / g, r.den / g);
+    // an even denominator halves instead of doubling the numerator, which cannot overflow
+    if den % 2 == 0 { Some(Rational::new(num, den / 2)) } else { Some(Rational::new(num.checked_mul(2)?, den)) }
 }
 
 fn gcd(a: u32, b: u32) -> u32 {

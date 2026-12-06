@@ -437,6 +437,15 @@ fn stereoscopic_rate_is_doubled_in_lowest_terms() {
     let f = w.finish().unwrap().into_inner();
     let sr48: Vec<u8> = [48i32.to_be_bytes(), 1i32.to_be_bytes()].concat();
     assert!(f.windows(8).any(|w| w == sr48.as_slice()), "sample rate 48/1");
+    // an odd numerator near the limit with an even denominator is still representable (halve the denominator)
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(1_500_000_001, 62_500_000), ids.clone());
+    cfg.picture = Some(pd.clone());
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+    w.push_picture(&j2k_like(1), FrameInfo::intra()).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let big: Vec<u8> = [1_500_000_001i32.to_be_bytes(), 31_250_000i32.to_be_bytes()].concat();
+    assert!(f.windows(8).any(|w| w == big.as_slice()), "sample rate 1500000001/31250000");
     // a rate that cannot be doubled is refused, not written wrong
     let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(i32::MAX, 1), ids);
     cfg.picture = Some(pd);
