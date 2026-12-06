@@ -105,6 +105,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   else
     (cd "$ROOT" && cargo build --release --locked -p cfa4-cli --features "$features")
   fi
+  # the root helper of the Settings root page (ADR-0018)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -165,6 +167,10 @@ copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+# the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
+install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
+install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 if command -v desktop-file-validate >/dev/null; then
