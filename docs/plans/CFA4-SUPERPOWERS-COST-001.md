@@ -36,7 +36,7 @@ E célok teljesülése méréstől függ, nem garantálható és nem állíthat�
 előre. A költségbe beletartozik a provider, cache, alügynök,
 újrapróbálkozás, CI és a helyi compute energia- és időráfordítása.
 
-## Engedélyezett munkamód
+## Engedélyezett munkamód (történeti: a lezárás miatt nem érvényes, lásd az állapotsort)
 
 Az alapértelmezett végrehajtás egymenetes (`executing-plans`).
 Szelektíven használható: `writing-plans`,
