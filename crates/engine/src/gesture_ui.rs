@@ -228,6 +228,9 @@ struct UiState {
     calib_qt: std::collections::VecDeque<(u32, u64, bool)>,
     calib_ev: Option<(String, u16, u64)>,
     lr_probe: Option<(String, LrProbe)>,
+    /// MG7 E6 (3.8, decision 6/10): the device whose profile the open gesture uses, set when
+    /// the first evdev button of a sequence goes down; empty = `pointer:seat` (Qt-only buttons).
+    active_device: String,
 }
 
 /// A Qt sample the duplicate rule holds (9.4 M1), owned.
@@ -332,6 +335,7 @@ impl Default for UiState {
             calib_qt: std::collections::VecDeque::new(),
             calib_ev: None,
             lr_probe: None,
+            active_device: String::new(),
         }
     }
 }
@@ -385,7 +389,12 @@ pub fn commands() -> Vec<CommandSpec> {
             learn,
         ),
         spec("surface.gesture.template", "Mouse Gesture Template", r#"{"op":"set"|"remove","id":str,"points?":[[int,int]],"spatial?":bool}"#, template),
-        spec("surface.gesture.map", "Map Mouse Gesture", r#"{"op":"set"|"remove","id":str,"command?":str,"context?":str,"params?":object}"#, map_gesture),
+        spec(
+            "surface.gesture.map",
+            "Map Mouse Gesture",
+            r#"{"op":"set"|"remove","id":str,"command?":str,"context?":str,"params?":object,"device?":str}"#,
+            map_gesture,
+        ),
         spec(
             "surface.gesture.combo",
             "Mouse Gesture Combination",
@@ -394,6 +403,8 @@ pub fn commands() -> Vec<CommandSpec> {
         ),
         spec("surface.gesture.profile", "Mouse Gesture Profile", r#"{"op":"export"|"import"|"save"|"load"|"delete","document?":object}"#, profile),
         spec("surface.gesture.restore", "Restore Mouse Gestures", r#"{"state":object}"#, restore),
+        // MG7 E6 (3.8, t149u): the per-device switch beside the read-only single-device fields
+        spec("surface.gesture.evdevDevice", "Mouse Gesture evdev Device", r#"{"device":str,"enabled?":bool,"swap?":"auto"|"swaps"|"keeps"}"#, evdev_device_cmd),
     ]
 }
 
@@ -430,15 +441,9 @@ fn configure(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(hud) = p.get("hud") {
         ui.hud = read_hud(&ui.hud, hud)?;
     }
-    if let Some(flag) = p.get("evdevRequested").and_then(Value::as_bool) {
-        ui.evdev_requested = flag;
-    }
-    if let Some(device) = p.get("evdevDevice").and_then(Value::as_str) {
-        if device.chars().any(|c| c.is_control()) || device.len() > 128 {
-            return Err(bad("evdev device name is not usable"));
-        }
-        ui.evdev_device = device.to_string();
-    }
+    // MG7 E6 [DÖNTÉS, t149u]: the single-device fields are read-only now; a sent value is not
+    // an error (old clients keep working), it is ignored and named in `readOnly`
+    let read_only: Vec<&str> = ["evdevRequested", "evdevDevice"].into_iter().filter(|key| p.get(*key).is_some()).collect();
     if p.get("buttonCode").is_some() || p.get("buttonName").is_some() {
         let code = u32_field(p, "buttonCode")?;
         let name = p.get("buttonName").and_then(Value::as_str).unwrap_or("").trim();
@@ -458,7 +463,47 @@ fn configure(s: &mut Session, p: &Value) -> Result<Value> {
     apply_config(s, &ui, mirror)?;
     persist(s)?;
     let prefs = s.prefs.control_surfaces.clone();
-    Ok(with_ui(|live| view(live, &prefs)))
+    let mut out = with_ui(|live| view(live, &prefs));
+    if !read_only.is_empty()
+        && let Some(obj) = out.as_object_mut()
+    {
+        obj.insert("readOnly".into(), json!(read_only));
+    }
+    Ok(out)
+}
+
+/// MG7 E6 (3.8, t149u): switch one evdev device on or off, or set its manual left/right swap
+/// (8.4/4 (a); `auto` clears it). Switching off forgets nothing learned (9.2 R6). Saved at once.
+fn evdev_device_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    ensure_loaded(s);
+    let device = p.get("device").and_then(Value::as_str).unwrap_or("").trim().to_string();
+    if !gesture_evdev::valid_id(&device) {
+        return Err(bad("device is an evdev device id"));
+    }
+    let enabled = p.get("enabled").and_then(Value::as_bool);
+    let swap = match p.get("swap").and_then(Value::as_str) {
+        None => None,
+        Some("auto") => Some(None),
+        Some("swaps") => Some(Some(true)),
+        Some("keeps") => Some(Some(false)),
+        Some(_) => return Err(bad("swap is auto, swaps or keeps")),
+    };
+    if enabled.is_none() && swap.is_none() {
+        return Err(bad("enabled or swap is required"));
+    }
+    if let Some(enabled) = enabled
+        && !evdev_set_device(&device, enabled)
+    {
+        return Err(bad("too many evdev devices"));
+    }
+    if let Some(swap) = swap
+        && !evdev_set_swap(&device, swap)
+    {
+        return Err(bad("unknown evdev device"));
+    }
+    persist(s)?;
+    let prefs = s.prefs.control_surfaces.clone();
+    Ok(with_ui(|ui| view(ui, &prefs)))
 }
 
 fn sample(s: &mut Session, p: &Value) -> Result<Value> {
@@ -533,6 +578,9 @@ fn learn(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(template) = saved {
         store_template(s, template)?;
         persist(s)?;
+    } else if mode == "button" && phase == "end" && with_ui(|ui| !ui.evdev.is_empty()) {
+        // MG7 E6 (9.3): the evdev codes, pairs and samples learned now are kept
+        persist(s)?;
     }
     let prefs = s.prefs.control_surfaces.clone();
     Ok(with_ui(|ui| view(ui, &prefs)))
@@ -564,6 +612,18 @@ fn map_gesture(s: &mut Session, p: &Value) -> Result<Value> {
     let op = p.get("op").and_then(Value::as_str).unwrap_or("");
     let id = required_id(p)?;
     let context = take_context(p.get("context").and_then(Value::as_str).unwrap_or("global"))?;
+    // MG7 E6 (3.8, AC-11, GDR-18): `device` maps on one evdev device's own profile
+    match p.get("device").and_then(Value::as_str).map(str::trim) {
+        None | Some("") => {}
+        Some(device) if device == gesture::POINTER_SEAT => {}
+        Some(device) if gesture_evdev::valid_id(device) => {
+            map_on_device(device, op, &id, &context, p)?;
+            persist(s)?;
+            let prefs = s.prefs.control_surfaces.clone();
+            return Ok(with_ui(|ui| view(ui, &prefs)));
+        }
+        Some(_) => return Err(bad("device is pointer:seat or an evdev device id")),
+    }
     let device = pointer_mut(&mut s.prefs.control_surfaces);
     match op {
         "remove" => {
@@ -589,6 +649,40 @@ fn map_gesture(s: &mut Session, p: &Value) -> Result<Value> {
     persist(s)?;
     let prefs = s.prefs.control_surfaces.clone();
     Ok(with_ui(|ui| view(ui, &prefs)))
+}
+
+/// MG7 E6 (3.8): one binding on an evdev device's own profile. The device entry is created
+/// (switched off) when unknown, within `MAX_DEVICES`; the seat's suppressions are not touched.
+fn map_on_device(device: &str, op: &str, id: &str, context: &str, p: &Value) -> Result<()> {
+    let binding = match op {
+        "remove" => None,
+        "set" => {
+            let command = p.get("command").and_then(Value::as_str).unwrap_or("").trim().to_string();
+            if !gesture_command_allowed(&command) {
+                return Err(bad(crate::control_surfaces::GESTURE_COMMAND_REFUSAL));
+            }
+            let params = p.get("params").cloned().unwrap_or(Value::Null);
+            Some(Binding { control: ControlId::Gesture { id: id.to_string() }, command, params, context: context.to_string() })
+        }
+        _ => return Err(bad("op is set or remove")),
+    };
+    with_ui(|ui| {
+        if !ui.evdev.contains_key(device) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+            return Err(bad("too many evdev devices"));
+        }
+        let d = ui.evdev.entry(device.to_string()).or_default();
+        let mut own = d.profile.take().unwrap_or_else(|| DeviceSetting { device: device.to_string(), enabled: true, ..DeviceSetting::default() });
+        own.bindings.retain(|binding| !gesture_key_is(binding, id, context));
+        if let Some(binding) = binding {
+            if own.bindings.len() >= gesture_evdev::MAX_PROFILE_BINDINGS {
+                d.profile = Some(own);
+                return Err(bad("too many bindings on this device"));
+            }
+            own.bindings.push(binding);
+        }
+        d.profile = gesture_evdev::clean_profile(device, own);
+        Ok(())
+    })
 }
 
 fn combo(s: &mut Session, p: &Value) -> Result<Value> {
@@ -1129,6 +1223,7 @@ fn evdev_reset(ui: &mut UiState) {
     ui.dedup.clear();
     ui.learn_ev = None;
     ui.learn_qt = None;
+    ui.active_device.clear();
     if !ui.evdev_down.is_empty() {
         ui.evdev_down.clear();
         let _ = ui.runtime.release_stuck();
@@ -1295,6 +1390,7 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
         if !down {
             let Some(q) = ui.evdev_down.remove(&key) else { return Ok(Value::Null) };
             ui.clock = t;
+            let used = device_prefs(&prefs, ui);
             let sample = PointerSampleIn {
                 op: "release",
                 code: Some(q),
@@ -1311,7 +1407,10 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
                 probe: false,
                 claimed: false,
             };
-            let body = feed(ui, &prefs, &sample)?;
+            let body = feed(ui, &used, &sample)?;
+            if ui.evdev_down.is_empty() {
+                ui.active_device.clear();
+            }
             let mark = evdev_mark(ui, device, &d, code, None, read_lag_ns);
             return Ok(with_mark(body, &mark));
         }
@@ -1343,8 +1442,12 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
         if let Some(delta) = delta {
             note_delta(ui, q, delta);
         }
+        if ui.evdev_down.is_empty() {
+            ui.active_device = device.to_string();
+        }
         ui.evdev_down.insert(key, q);
         ui.clock = t;
+        let used = device_prefs(&prefs, ui);
         let target = Value::Null;
         let sample = PointerSampleIn {
             op: "press",
@@ -1362,7 +1465,7 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
             probe: false,
             claimed: false,
         };
-        let body = feed(ui, &prefs, &sample)?;
+        let body = feed(ui, &used, &sample)?;
         let mark = evdev_mark(ui, device, &d, code, delta, read_lag_ns);
         ui.evdev_mark = Some(mark.clone());
         Ok(with_mark(body, &mark))
@@ -1376,8 +1479,8 @@ pub fn evdev_tick(s: &Session, now_ns: u64) -> Result<()> {
     with_ui(|ui| run_due(ui, &prefs, now_ns))
 }
 
-/// MG7 E4: switch an evdev device on or off (bounded). The GUI command and the stored form come
-/// with E6/E7; switching off forgets nothing learned.
+/// MG7 E4: switch an evdev device on or off (bounded); switching off forgets nothing learned.
+/// E6: `surface.gesture.evdevDevice` calls it and the `evdevDevices` sidecar entry keeps it.
 pub fn evdev_set_device(device: &str, enabled: bool) -> bool {
     with_ui(|ui| {
         if !ui.evdev.contains_key(device) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
@@ -1387,9 +1490,20 @@ pub fn evdev_set_device(device: &str, enabled: bool) -> bool {
         d.enabled = enabled;
         if !enabled {
             ui.evdev_down.retain(|(id, _), _| id != device);
+            if ui.active_device == device {
+                ui.active_device.clear();
+            }
         }
         true
     })
+}
+
+/// MG7 E6 (3.8, 9.3): reads the gesture sidecar once, so the stored `evdevDevices` switches
+/// apply before the first gesture command (the lane calls it; later calls read nothing).
+pub fn evdev_load(s: &Session) {
+    if !with_ui(|ui| ui.loaded) {
+        ensure_loaded(s);
+    }
 }
 
 /// MG7 E4: the devices present at the last scan, with whether each is keyboard-like.
@@ -1563,6 +1677,8 @@ fn view(ui: &UiState, prefs: &ControlSurfacePrefs) -> Value {
         "path": "qt",
         "evdevRequested": ui.evdev_requested,
         "evdevDevice": ui.evdev_device,
+        // MG7 E6 [DÖNTÉS, t149u]: shown as stored, never written by `configure`
+        "evdevLegacyReadOnly": true,
         "evdev": "not-opened",
         "mode": mode_name(ui.mode),
         "status": ui.status,
@@ -1647,6 +1763,8 @@ fn sidecar_of(ui: &UiState) -> Value {
         "context": ui.context,
         "evdevRequested": ui.evdev_requested,
         "evdevDevice": ui.evdev_device,
+        // MG7 E6 (3.8, 9.3, t149u): additive; files without it still load
+        "evdevDevices": ui.evdev.iter().map(|(id, d)| d.to_stored(id)).collect::<Vec<_>>(),
         "buttonNames": names,
         // MG6 D1: additive; files without it still load
         "learnedButtons": ui.runtime.learned_table().iter().map(|(code, n)| json!({"code": code, "role": n.saturating_add(3)})).collect::<Vec<_>>(),
@@ -1795,7 +1913,31 @@ fn apply_sidecar_to(ui: &mut UiState, document: &Value) -> Result<()> {
     if let Some(rows) = document.get("learnedButtons").and_then(Value::as_array) {
         restore_learned_rows(ui, rows);
     }
+    if let Some(rows) = document.get("evdevDevices").and_then(Value::as_array) {
+        restore_evdev_rows(ui, rows);
+    }
     Ok(())
+}
+
+/// MG7 E6 (3.8, 9.2 R6, 9.3): the stored evdev devices replace the known ones; what the scan
+/// knows (node, keyboard-likeness, desktop) stays. A document without `evdevDevices` changes
+/// nothing. Bounded by `MAX_DEVICES`.
+fn restore_evdev_rows(ui: &mut UiState, rows: &[Value]) {
+    let mut next = std::collections::BTreeMap::new();
+    for (id, mut d) in rows.iter().filter_map(EvdevDevice::from_stored) {
+        if next.len() >= gesture_evdev::MAX_DEVICES || next.contains_key(&id) {
+            continue;
+        }
+        if let Some(old) = ui.evdev.get(&id) {
+            d.keep_runtime(old);
+        }
+        next.insert(id, d);
+    }
+    ui.evdev_down.retain(|(id, _), _| next.get(id).is_some_and(|d| d.enabled));
+    if !ui.active_device.is_empty() && !next.contains_key(&ui.active_device) {
+        ui.active_device.clear();
+    }
+    ui.evdev = next;
 }
 
 /// MG6 D1: put a stored learned table back. Only called when the file has the field, so an
@@ -1843,6 +1985,28 @@ fn persist(s: &Session) -> Result<()> {
 
 fn profile_dir(s: &Session) -> Option<PathBuf> {
     s.prefs_path.as_ref().and_then(|path| path.parent()).map(crate::surface_profile::dir_for)
+}
+
+/// MG7 E6 (3.8, decision 6/10; AC-11, GDR-18): the prefs a gesture begun on `device` uses.
+/// One recogniser; for the dispatch the `pointer:seat` entry carries the active device's own
+/// gesture bindings, templates and mirror (the stored profile; the preferences do not change). A device without an own gesture binding or template uses the
+/// seat's profile (the E5 behaviour), and so does a Qt-only button (`device` empty).
+fn device_prefs(prefs: &ControlSurfacePrefs, ui: &UiState) -> ControlSurfacePrefs {
+    let mut out = prefs.clone();
+    let Some(own) = ui.evdev.get(&ui.active_device).and_then(|d| d.profile.as_ref()) else { return out };
+    let own_bindings: Vec<Binding> = own.bindings.iter().filter(|b| matches!(b.control, ControlId::Gesture { .. })).cloned().collect();
+    if own_bindings.is_empty() && own.gestures.is_empty() {
+        return out;
+    }
+    if let Some(seat) = out.devices.iter_mut().find(|d| d.device == gesture::POINTER_SEAT) {
+        seat.bindings.retain(|b| !matches!(b.control, ControlId::Gesture { .. }));
+        seat.bindings.extend(own_bindings);
+        if !own.gestures.is_empty() {
+            seat.gestures.clone_from(&own.gestures);
+        }
+        seat.mirror_ergonomic = own.mirror_ergonomic;
+    }
+    out
 }
 
 fn pointer_mut(prefs: &mut ControlSurfacePrefs) -> &mut DeviceSetting {
@@ -3173,8 +3337,12 @@ mod tests {
         assert_eq!(view["hud"]["reduced"], true);
         assert_eq!(view["path"], "qt");
         assert_eq!(view["evdev"], "not-opened");
-        assert_eq!(view["evdevRequested"], true);
-        assert!(view["warning"].as_str().unwrap().contains("not opened"));
+        // MG7 E6 [DÖNTÉS, t149u]: the single-device fields are read-only; the rest still applies
+        assert_eq!(view["evdevRequested"], false);
+        assert_eq!(view["evdevDevice"], "");
+        assert_eq!(view["readOnly"], json!(["evdevRequested", "evdevDevice"]));
+        assert_eq!(view["evdevLegacyReadOnly"], true);
+        assert_eq!(view["warning"], "");
         assert_eq!(view["hand"], "left");
         assert_eq!(view["mirror"], true);
         s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
@@ -4505,5 +4673,246 @@ mod mg7_tests {
         evdev_present(&[]);
         let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
         assert_eq!(view["comboWarnings"].as_array().unwrap().len(), 1, "an unplugged mouse does not warn");
+    }
+
+    // ---- MG7 E6: per-device profile (3.8, AC-11, GDR-18), evdevDevices, t149u ----
+
+    const DEV2: &str = "evdev:3:1532:0084:s:XYZ:i0:mouse";
+
+    fn ev_on(s: &Session, device: &str, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, device, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    /// Two synthetic mice, both with BTN_SIDE paired to Qt 8; the seat maps
+    /// `direction.right` → `playback.toggle`, the first mouse's own profile → `playhead.start`.
+    fn two_mice() -> Session {
+        let mut s = s_new();
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true})).unwrap();
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV2, "enabled": true})).unwrap();
+        evdev_present(&[(DEV.to_string(), false), (DEV2.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        for (i, device) in [DEV, DEV2].into_iter().enumerate() {
+            let t = 1_000_000_000 + 500_000_000 * i as u64;
+            q(&mut s, json!({"op": "press", "code": 8, "tNs": t}));
+            ev_on(&s, device, SIDE, true, t + 3_000_000);
+            q(&mut s, json!({"op": "release", "code": 8, "tNs": t + 100_000_000}));
+            ev_on(&s, device, SIDE, false, t + 100_000_000);
+        }
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playback.toggle", "context": "Timeline"})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playhead.start", "context": "Timeline", "device": DEV}))
+            .unwrap();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let _ = actions();
+        s
+    }
+
+    fn stroke_on(s: &mut Session, device: &str, t: u64) -> Vec<String> {
+        q(s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+        ev_on(s, device, SIDE, true, t + 1_000_000);
+        moves(s, t + 1_000_000);
+        ev_on(s, device, SIDE, false, t + 200_000_000);
+        evdev_tick(s, t + 400_000_000).unwrap();
+        actions()
+    }
+
+    /// AC-11 / GDR-18 (3.8, decision 6/10): two synthetic devices, separate profiles; the
+    /// device of the first evdev press chooses the profile until the gesture ends.
+    #[test]
+    fn ac11_two_synthetic_devices_use_their_own_profiles() {
+        let mut s = two_mice();
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playhead.start"], "the first mouse's own profile");
+        assert_eq!(stroke_on(&mut s, DEV2, T0 + 1_000_000_000), ["playback.toggle"], "no own profile: the seat's");
+        assert_eq!(stroke_on(&mut s, DEV, T0 + 2_000_000_000), ["playhead.start"]);
+        assert_eq!(with_ui(|ui| ui.active_device.clone()), "", "cleared once nothing is held");
+        // the preferences are not changed: the seat keeps its own binding, no evdev entry appears
+        let prefs = &s.prefs.control_surfaces;
+        assert_eq!(prefs.gesture_binding(gesture::POINTER_SEAT, "direction.right", "Timeline").map(|b| b.command.as_str()), Some("playback.toggle"));
+        assert!(prefs.devices.iter().all(|d| !d.device.starts_with("evdev:")));
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["ownProfile"], true);
+        assert_eq!(dev["driver"], "evdev-pointer");
+        assert_eq!(dev["profileBindings"], json!([{"id": "direction.right", "context": "Timeline", "command": "playhead.start"}]));
+    }
+
+    /// GDR-18: the device-specific profile exists only on the evdev path; the Qt path (no
+    /// device) always uses `pointer:seat`, also right after an evdev gesture.
+    #[test]
+    fn gdr18_the_qt_path_keeps_the_seat_profile() {
+        let mut s = two_mice();
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playhead.start"]);
+        let prefs = s.prefs.control_surfaces.clone();
+        let used = with_ui(|ui| {
+            assert!(ui.active_device.is_empty());
+            device_prefs(&prefs, ui)
+        });
+        assert_eq!(used, prefs, "no active device: the seat's profile, unchanged");
+        with_ui(|ui| ui.active_device = DEV.to_string());
+        let used = with_ui(|ui| device_prefs(&prefs, ui));
+        assert_eq!(used.gesture_binding(gesture::POINTER_SEAT, "direction.right", "Timeline").map(|b| b.command.as_str()), Some("playhead.start"));
+        with_ui(|ui| ui.active_device.clear());
+    }
+
+    /// A per-device remove only touches that device; the seat's built-in suppressions stay.
+    #[test]
+    fn a_device_mapping_never_changes_the_seat() {
+        let mut s = two_mice();
+        let err = s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.left", "command": "playback.stop", "device": "event5"}));
+        assert!(err.is_err(), "only an evdev device id");
+        let err = s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.left", "command": "edit.delete", "device": DEV}));
+        assert!(err.is_err(), "the gesture command rule holds on a device too");
+        s.execute("surface.gesture.map", json!({"op": "remove", "id": "direction.up", "device": DEV})).unwrap();
+        assert!(with_ui(|ui| ui.suppressed.is_empty()), "no seat suppression from a device remove");
+        s.execute("surface.gesture.map", json!({"op": "remove", "id": "direction.right", "context": "Timeline", "device": DEV})).unwrap();
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].profile.clone()), None, "an empty profile falls back to the seat");
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playback.toggle"]);
+    }
+
+    /// t149u (1): the per-device command; switching off forgets nothing (9.2 R6); the manual
+    /// swap is the 8.4/4 (a) level.
+    #[test]
+    fn t149u_the_per_device_command_switches_and_sets_the_swap() {
+        let mut s = two_mice();
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": "pointer:seat", "enabled": true})).is_err());
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": DEV})).is_err(), "nothing to change");
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "swap": "maybe"})).is_err());
+        let view = s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": false})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["enabled"], false);
+        assert_eq!(dev["learned"], json!([SIDE]), "switching off forgets nothing");
+        assert_eq!(dev["ownProfile"], true);
+        assert!(stroke_on(&mut s, DEV, T0).is_empty(), "a switched-off device runs nothing");
+        let view = s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true, "swap": "swaps"})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["hand"]["manual"], true);
+        assert_eq!(dev["hand"]["source"], "manual");
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "swap": "auto"})).unwrap();
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].hand.manual), None);
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": "evdev:3:0000:0000:s:NEW:i0:mouse", "swap": "keeps"})).is_err(), "unknown device");
+    }
+
+    /// t149u (1): `evdevRequested`/`evdevDevice` are read-only: `configure` ignores them and
+    /// says so, an old sidecar still loads them, and the save writes them back unchanged.
+    #[test]
+    fn t149u_the_old_single_device_fields_are_read_only() {
+        let mut s = s_new();
+        let old = json!({"format": "cfa4-gesture-ui", "version": 1, "evdevRequested": true, "evdevDevice": "event5"});
+        with_ui(|ui| apply_sidecar_to(ui, &old)).unwrap();
+        let view = s.execute("surface.gesture.configure", json!({"evdevRequested": false, "evdevDevice": "event9"})).unwrap();
+        assert_eq!(view["evdevRequested"], true);
+        assert_eq!(view["evdevDevice"], "event5");
+        assert_eq!(view["readOnly"], json!(["evdevRequested", "evdevDevice"]));
+        assert!(view["warning"].as_str().unwrap().contains("not opened"));
+        let plain = s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        assert!(plain.get("readOnly").is_none());
+        let saved = with_ui(|ui| sidecar_of(ui));
+        assert_eq!(saved["evdevRequested"], true);
+        assert_eq!(saved["evdevDevice"], "event5");
+        assert_eq!(saved["evdevDevices"], json!([]));
+    }
+
+    /// 3.8 / 9.3: `evdevDevices` is stored at Learn end and read back by a new process; what the
+    /// scan knows is not stored; a sidecar without the field changes nothing.
+    #[test]
+    fn evdev_devices_are_stored_and_read_back() {
+        let dir = crate::media_test_util::tmp_dir("gesture-mg7-e6-sidecar");
+        let prefs_path = dir.join("preferences.json");
+        crate::surface_runtime::reset();
+        reset();
+        let mut s = Session { prefs_path: Some(prefs_path.clone()), ..Session::default() };
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true, "swap": "keeps"})).unwrap();
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        q(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "end"})).unwrap();
+        let sidecar = crate::surface_profile::dir_for(&dir).join(SIDECAR);
+        let saved: Value = serde_json::from_slice(&std::fs::read(&sidecar).unwrap()).unwrap();
+        let row = &saved["evdevDevices"][0];
+        assert_eq!(row["device"], DEV);
+        assert_eq!(row["enabled"], true);
+        assert_eq!(row["learned"], json!([SIDE]));
+        assert_eq!(row["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(row["pairSamples"], json!([-3.0]));
+        assert_eq!(row["pairWindowMs"], json!(50.0));
+        assert_eq!(row["manualSwap"], false);
+        assert_eq!(row["driver"], "evdev-pointer");
+        assert!(row.get("connected").is_none() && row.get("keyboardLike").is_none(), "the scan's values are not stored");
+
+        crate::surface_runtime::reset();
+        reset();
+        let mut again = Session { prefs_path: Some(prefs_path), ..Session::default() };
+        assert!(evdev_wanted().is_empty());
+        evdev_load(&again);
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()], "the lane's first scan already wants it");
+        let view = again.execute("surface.gesture.inspect", json!({})).unwrap();
+        let dev = &view["evdevPath"]["devices"][0];
+        assert_eq!(dev["device"], DEV);
+        assert_eq!(dev["enabled"], true);
+        assert_eq!(dev["connected"], false, "until the next scan");
+        assert_eq!(dev["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(dev["hand"]["manual"], false);
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()]);
+
+        // a file without the field (an older build) leaves the known devices alone
+        let mut old = saved.clone();
+        old.as_object_mut().unwrap().remove("evdevDevices");
+        with_ui(|ui| apply_sidecar_to(ui, &old)).unwrap();
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()]);
+    }
+
+    /// Hostile `evdevDevices` rows: bad ids, codes and pairs are skipped, lists stay bounded,
+    /// a profile keeps only allowed gesture bindings; the scan's values survive a reload.
+    #[test]
+    fn hostile_evdev_devices_rows_are_bounded() {
+        let _s = s_new();
+        evdev_set_device(DEV, true);
+        evdev_present(&[(DEV.to_string(), true)]);
+        let many: Vec<u64> = (0x100..0x100 + 100).collect();
+        let binding = |id: &str, command: &str| Binding {
+            control: ControlId::Gesture { id: id.into() },
+            command: command.into(),
+            params: Value::Null,
+            context: "global".into(),
+        };
+        let profile = serde_json::to_value(DeviceSetting {
+            device: "pointer:seat".into(),
+            enabled: false,
+            bindings: vec![binding("direction.right", "playback.toggle"), binding("direction.left", "edit.delete")],
+            ..DeviceSetting::default()
+        })
+        .unwrap();
+        let mut rows = vec![
+            json!({"device": "event5", "enabled": true}),
+            json!({"device": "evdev:", "enabled": true}),
+            json!({"device": format!("evdev:{}", "a".repeat(300)), "enabled": true}),
+            json!({"device": "evdev:bad\nid", "enabled": true}),
+            json!({"device": DEV, "enabled": true, "learned": many, "pairs": [{"evdevCode": 0x113, "qt": 0}, {"evdevCode": 0x400, "qt": 8}, {"evdevCode": 0x114, "qt": 16}],
+                   "pairSamples": [1.0, "x", 1e9], "manualSwap": "yes",
+                   "profile": profile}),
+            json!({"device": DEV, "enabled": false}),
+        ];
+        for i in 0..40 {
+            rows.push(json!({"device": format!("evdev:3:0000:{i:04x}:s:N:i0:mouse"), "enabled": false}));
+        }
+        with_ui(|ui| apply_sidecar_to(ui, &json!({"evdevDevices": rows}))).unwrap();
+        with_ui(|ui| {
+            assert_eq!(ui.evdev.len(), gesture_evdev::MAX_DEVICES);
+            let d = &ui.evdev[DEV];
+            assert!(d.enabled, "the first row of an id wins");
+            assert!(d.connected && d.keyboard_like, "the scan's values stay");
+            assert_eq!(d.learned.len(), gesture_evdev::MAX_CODES);
+            assert_eq!(d.pairs, [(0x114, 16)].into());
+            assert_eq!(d.window.len(), 1);
+            assert_eq!(d.hand.manual, None);
+            let own = d.profile.as_ref().expect("the allowed binding stays");
+            assert_eq!(own.device, DEV);
+            assert_eq!(own.bindings.len(), 1);
+            assert_eq!(own.bindings[0].command, "playback.toggle");
+        });
     }
 }
