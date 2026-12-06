@@ -4470,6 +4470,13 @@
   {
    "class": "other",
    "crate": "cfa4-gpu",
+   "kind": "type",
+   "module": "export_renderer.rs",
+   "name": "AdapterSelector"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "lib.rs",
    "name": "Prepared"
@@ -7230,6 +7237,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "ExportRenderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "register_adapter_selector",
    "to": "cfa4-gpu"
   },
   {
