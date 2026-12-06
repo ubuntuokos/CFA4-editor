@@ -1370,6 +1370,25 @@ fn dcp_language_param_and_isdcf_name() {
     assert!(s.execute("export.resolve", json!({"format": "h264"})).unwrap()["dcpName"].is_null());
 }
 
+/// SD-04: the `dcpStereo` param (ST 429-10 3D DCP): the layout names, the DCNC `3D` and the
+/// 4K refusal.
+#[test]
+fn dcp_stereo_param() {
+    let s = demo();
+    let setting = |s: &Session, p: Value| crate::export_tools::settings_from_params(s, &p, "file.exportMedia").map(|(_, st)| st);
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "SBS"})).unwrap();
+    assert_eq!(st.dcp_stereo, "side-by-side");
+    let e = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "anaglyph"})).unwrap_err().to_string();
+    assert!(e.contains("dcpStereo"), "{e}");
+    // the nested `settings` path (export.presets.save) stores the canonical id too, not the alias
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "settings": {"dcpStereo": "sbs"}})).unwrap();
+    assert_eq!(st.dcp_stereo, "side-by-side");
+    let mut s = s;
+    let r = s.execute("export.resolve", json!({"format": "dcp", "dcpLanguage": "en-US", "dcpStereo": "over-under"})).unwrap();
+    assert!(r["dcpName"].as_str().unwrap().contains("_FTR-1-3D_F_EN-XX_"), "{}", r["dcpName"]);
+    assert_eq!(r["settings"]["dcpStereo"], "over-under");
+}
+
 /// #938: the DCP subtitle params: on/off, the language (checked; empty = the package's) and the
 /// font file; `export.resolve` names the subtitle language in the ISDCF name.
 #[test]

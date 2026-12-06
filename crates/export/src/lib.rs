@@ -63,8 +63,8 @@ pub use audio_out::LoudnessReport;
 pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::{
-    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
-    rgba_to_xyz12,
+    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
+    dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use imf_out::{
@@ -556,6 +556,13 @@ pub struct ExportSettings {
     /// DCP content kind ([`DCP_CONTENT_KINDS`], empty = `feature`).
     #[serde(default)]
     pub dcp_content_kind: String,
+    /// Stereoscopic 3D DCP ([`DcpStereo`], SMPTE ST 429-10): `off` (also empty), `side-by-side`
+    /// or `over-under`, how the sequence frame holds the two eyes (left eye on the left or on
+    /// top, as the Stereoscopic 3D effects take them). Each eye is fitted into the DCI container
+    /// and the picture track file holds left and right frames alternately; 2K only, 24, 25 or 30
+    /// frames per second per eye.
+    #[serde(default)]
+    pub dcp_stereo: String,
     /// DCP immersive audio ([`DcpImmersive`]): `off` (also empty), `bed` (the 5.1 mix as a 7.1 DS
     /// IAB bed) or `file` (the IAB of [`ExportSettings::dcp_iab_source`]).
     #[serde(default)]
@@ -927,6 +934,7 @@ impl Default for ExportSettings {
             dcp_resolution: String::new(),
             dcp_aspect: String::new(),
             dcp_content_kind: String::new(),
+            dcp_stereo: String::new(),
             dcp_immersive: String::new(),
             dcp_iab_source: String::new(),
             dcp_iab_fallback: String::new(),

@@ -160,8 +160,10 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 - **Measured (committed references, 2026-11-25):** panels 24/28 present (1 stub, 23 unrated), menus
   16/17 present (16 unrated), effects 161/161 and transitions 87/87 present (3 approximate, the rest
   unrated); no item is rated exact yet.
-- **Missing:** a committed reference for **commands** (no source list of the target's command names is
-  committed, so `--area commands` stays "not measured" under `--ci`), preferences and formats, and
+- **Commands (G7.12):** a small committed reference, `xtask/parity/reference/commands.json`: only the 10 command names that
+  `docs/keyboard.md` spells out one by one (4 present). It is not a full command list; no complete list of the target's
+  command names is committed, so the area grows only when more names are written into `docs/`.
+- **Missing:** a full commands reference, preferences and formats, and
   behaviour tests (G1): a tier is an annotation, not a behaviour test.
 - **Estimate:** 2–4 h left (a commands reference).
 
