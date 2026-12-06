@@ -1768,6 +1768,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
+ "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
  "cfa4-sandbox",
@@ -2523,6 +2524,14 @@ version = "0.10.0"
 dependencies = [
  "cfa4-realmedia",
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-redline"
+version = "0.10.0"
+dependencies = [
+ "rustix 1.1.6",
  "thiserror 2.0.21",
 ]
 
