@@ -25,6 +25,10 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use serde_json::{Value, json};
 
+use cfa4_surface_model::ControlId;
+
+use crate::control_surfaces::{ControlSurfacePrefs, DeviceSetting};
+
 /// `PAIR_WINDOW` before 8 samples (9.3).
 pub const PAIR_DEFAULT_NS: u64 = 50_000_000;
 /// The learned window's bounds (9.3; design values, P7 checks them).
@@ -208,6 +212,10 @@ pub struct EvdevDevice {
     pub middle: MiddleEmulation,
     /// MG7 E5: codes physically held now (every code, also `BTN_LEFT/RIGHT/MIDDLE`), for V-34.
     pub held: BTreeSet<u16>,
+    /// MG7 E6 (3.8, decision 6/10): this device's own gesture profile (gesture `bindings`,
+    /// `gestures`, `mirror_ergonomic`); `None` = the `pointer:seat` profile. Kept in the gesture
+    /// sidecar, not in the parent preferences or `active-*.json` files (D13).
+    pub profile: Option<DeviceSetting>,
 }
 
 impl EvdevDevice {
@@ -266,11 +274,114 @@ impl EvdevDevice {
             "pairs": self.pairs.iter().map(|(c, q)| json!({"evdevCode": c, "qt": q})).collect::<Vec<_>>(),
             "hand": self.hand.to_json(),
             "middleEmulation": self.middle.to_json(),
+            // MG7 E6 (3.8): the own profile (empty list = the `pointer:seat` profile is used)
+            "ownProfile": self.profile.is_some(),
+            "profileBindings": self.profile.iter().flat_map(|p| p.bindings.iter()).map(|b| match &b.control {
+                ControlId::Gesture { id } => json!({"id": id, "context": b.context, "command": b.command}),
+                _ => Value::Null,
+            }).collect::<Vec<_>>(),
+            "driver": DRIVER,
         });
         if let (Some(obj), Value::Object(w)) = (v.as_object_mut(), self.window.to_json()) {
             obj.extend(w);
         }
         v
+    }
+}
+
+/// MG7 E6 (3.8): the `driver` value of an evdev device's stored entry.
+pub const DRIVER: &str = "evdev-pointer";
+
+/// MG7 E6: a stored device profile, bounded and checked as the preferences are (`clamp`): only
+/// gesture bindings with an allowed command stay; an empty profile is `None`.
+pub fn clean_profile(id: &str, mut p: DeviceSetting) -> Option<DeviceSetting> {
+    p.device = id.to_string();
+    p.enabled = true;
+    p.profile.clear();
+    p.unsupported.clear();
+    p.bindings.retain(|b| matches!(b.control, ControlId::Gesture { .. }) && crate::control_surfaces::gesture_command_allowed(&b.command));
+    p.bindings.truncate(MAX_PROFILE_BINDINGS);
+    let mut one = ControlSurfacePrefs { devices: vec![p], ..ControlSurfacePrefs::default() };
+    one.clamp();
+    let p = one.devices.pop()?;
+    (!p.bindings.is_empty() || !p.gestures.is_empty() || p.mirror_ergonomic).then_some(p)
+}
+
+/// MG7 E6: at most this many gesture bindings in one device profile.
+pub const MAX_PROFILE_BINDINGS: usize = 512;
+
+/// MG7 E6 (3.8, t149u): the longest stored device id; `DeviceId` strings are far shorter.
+pub const MAX_ID_LEN: usize = 256;
+
+/// MG7 E6: a usable stored evdev device id (`evdev:` prefix, bounded, no control characters).
+pub fn valid_id(id: &str) -> bool {
+    id.starts_with("evdev:") && id.len() > "evdev:".len() && id.len() <= MAX_ID_LEN && !id.chars().any(char::is_control)
+}
+
+impl EvdevDevice {
+    /// MG7 E6 (3.8, 9.3, t149u): the `evdevDevices` sidecar entry. Only what the user chose or
+    /// learned is stored; `connected`, `keyboardLike` and the desktop's values come from the scan.
+    pub fn to_stored(&self, id: &str) -> Value {
+        let mut v = json!({
+            "device": id,
+            "enabled": self.enabled,
+            "learned": self.learned.iter().collect::<Vec<_>>(),
+            "pairs": self.pairs.iter().map(|(c, q)| json!({"evdevCode": c, "qt": q})).collect::<Vec<_>>(),
+            "manualSwap": self.hand.manual,
+            "calibratedSwap": self.hand.calibrated,
+            "middleProbe": self.middle.probe,
+            "driver": DRIVER,
+            "profile": self.profile.as_ref().and_then(|p| serde_json::to_value(p).ok()).unwrap_or(Value::Null),
+        });
+        if let (Some(obj), Value::Object(w)) = (v.as_object_mut(), self.window.to_json()) {
+            obj.extend(w);
+        }
+        v
+    }
+
+    /// Reads one stored entry back; an unusable id gives `None`, unusable codes are skipped and
+    /// every list stays bounded (64 codes, 64 samples).
+    pub fn from_stored(value: &Value) -> Option<(String, EvdevDevice)> {
+        let id = value.get("device").and_then(Value::as_str).filter(|id| valid_id(id))?.to_string();
+        let code = |v: &Value| v.as_u64().and_then(|n| u16::try_from(n).ok()).filter(|c| *c <= cfa4_surface_model::gesture::KEY_MAX);
+        let mut d = EvdevDevice { enabled: value.get("enabled").and_then(Value::as_bool).unwrap_or(false), ..EvdevDevice::default() };
+        for c in value.get("learned").and_then(Value::as_array).into_iter().flatten().filter_map(code) {
+            if d.learned.len() < MAX_CODES {
+                d.learned.insert(c);
+            }
+        }
+        for row in value.get("pairs").and_then(Value::as_array).into_iter().flatten() {
+            let Some(c) = row.get("evdevCode").and_then(code) else { continue };
+            let Some(q) = row.get("qt").and_then(Value::as_u64).and_then(|n| u32::try_from(n).ok()).filter(|q| *q != 0) else { continue };
+            if d.pairs.len() < MAX_CODES || d.pairs.contains_key(&c) {
+                d.pairs.insert(c, q);
+            }
+        }
+        d.window = PairWindow::from_json(value);
+        d.hand.manual = value.get("manualSwap").and_then(Value::as_bool);
+        d.hand.calibrated = value.get("calibratedSwap").and_then(Value::as_bool);
+        d.hand.settle(true);
+        d.middle.probe = value.get("middleProbe").and_then(Value::as_bool);
+        d.profile = value
+            .get("profile")
+            .filter(|p| p.is_object())
+            .and_then(|p| serde_json::from_value::<DeviceSetting>(p.clone()).ok())
+            .and_then(|p| clean_profile(&id, p));
+        Some((id, d))
+    }
+
+    /// Takes over what the scan knows (node, keyboard-likeness, desktop, held codes) from the
+    /// entry this stored one replaces.
+    pub fn keep_runtime(&mut self, old: &EvdevDevice) {
+        self.connected = old.connected;
+        self.keyboard_like = old.keyboard_like;
+        self.held.clone_from(&old.held);
+        self.hand.desktop = old.hand.desktop;
+        self.hand.desktop_origin.clone_from(&old.hand.desktop_origin);
+        self.middle.forced = old.middle.forced;
+        self.middle.desktop = old.middle.desktop;
+        self.middle.desktop_origin.clone_from(&old.middle.desktop_origin);
+        self.hand.settle(self.held.is_empty());
     }
 }
 
