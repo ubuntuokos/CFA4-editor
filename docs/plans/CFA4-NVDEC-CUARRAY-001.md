@@ -13,7 +13,9 @@ jóváhagyáshoz kötöttek, ezért készült ez a terv.
 
 Az NVDEC a dekódolt képet CUDA Array-be (átlátszatlan, „opaque” kimenet) is adhassa a mostani
 lineáris (pitch-elt) GPU-memória helyett. Ott, ahol a meghajtó tudja, ez a gyorsabb út; ahol nem,
-minden marad a régiben, **a régebbi meghajtókon semmi sem romlik el**.
+minden marad a régiben, **a régebbi meghajtókon semmi sem romlik el**. (Utólagos megjegyzés: a gyorsulást a mérés a mai,
+CPU-memóriába visszamásoló úton nem igazolta, 5–14 %-os lassulást mért; lásd a „Mérés és döntés”
+bekezdést.)
 
 ## II. Tények (2026-11-28)
 
@@ -77,3 +79,19 @@ zárja ki. A B később külön döntéssel jöhet, ha a mérés szerint az FFmp
 | P0 | Ez a terv, és a CFA4-FFMPEG-9.1-001 D10 sorának frissítése | nem |
 | P1 | M0 + M1 | igen (platform/FFI) |
 | P2 | M2 jelentés + M3 | igen |
+
+**Megvalósítás (2026-11-28).** P1: M0 + M1 (#1956). P2 előre az M3-mal (a mérési jelentés nélkül, mert
+az a referenciagépen fut): beállítás `playback.nvdecCudaArray` (Settings ▸ Media & Playback ▸ Decoding &
+Encoding a Qt6 GUI-ban, automation id `settings.playback.nvdecCudaArray`), a `perf.stats`
+`decode.hardware.nvdecCudaArray` (`enabled`, `frames`), fordítások. Az alapérték a mérésig ki; a mérés
+(N3, N4) után külön lépés dönt az alapértékről (E2). Az N5 szerinti „melyik kimenet fut” a
+`perf.stats` `decode.hardware.nvdecCudaArray.decoders` mezője: az élő NVDEC-dekóderek száma a ténylegesen
+használt kimenet szerint (`cudaArray`, `pitchLinear`), mert a meghajtó vagy a stream bekapcsolt
+kapcsolónál is a pitch-elt felületen tarthat egy dekódert; az `enabled` a kapcsoló (beállítás vagy
+`CFA4_NVDEC_CUDA_ARRAY=1`).
+
+**Mérés és döntés (2026-11-28).** A referenciagépen (RTX A4000, meghajtó 615.71.09) a
+`scripts/dev/measure-nvdec-cuarray.sh` szerint ([jelentés](../audit/nvdec-cuarray-measure-20261128T212118Z.md)):
+N3 – H.264 8 bit és HEVC Main 10, 1080p és 2160p: bitre azonos; N4 – a CUDA-tömbös kimenet a
+visszamásolással 5–14 %-kal lassabb és több CPU-időt használ. Az E2 szerint az alapérték **ki marad**;
+a GPU-interop (CUDA ↔ Vulkan) külön tervbe kerül: [CFA4-GPU-INTEROP-001](CFA4-GPU-INTEROP-001.md).

@@ -567,6 +567,112 @@ fn foreign_effects_are_mapped_or_kept() {
     check(&export(&again.project, only_seq(&again)));
 }
 
+/// OTIO-3.1: mutation fuzz of the import. 10 000 deterministic mutations of a valid document (byte
+/// flips, truncations, JSON values replaced by hostile ones) must end in `Ok` or `Err`, never a panic.
+#[test]
+fn mutated_documents_never_panic() {
+    use serde_json::{Value, json};
+    struct Rng(u64);
+    impl Rng {
+        fn next(&mut self) -> u64 {
+            self.0 ^= self.0 << 13;
+            self.0 ^= self.0 >> 7;
+            self.0 ^= self.0 << 17;
+            self.0
+        }
+        fn below(&mut self, n: usize) -> usize {
+            (self.next() % n.max(1) as u64) as usize
+        }
+    }
+    fn paths(v: &Value, here: &mut Vec<String>, out: &mut Vec<Vec<String>>) {
+        out.push(here.clone());
+        match v {
+            Value::Object(m) => {
+                for (k, c) in m {
+                    here.push(k.clone());
+                    paths(c, here, out);
+                    here.pop();
+                }
+            }
+            Value::Array(a) => {
+                for (i, c) in a.iter().enumerate() {
+                    here.push(i.to_string());
+                    paths(c, here, out);
+                    here.pop();
+                }
+            }
+            _ => {}
+        }
+    }
+    fn at<'a>(v: &'a mut Value, path: &[String]) -> Option<&'a mut Value> {
+        let mut cur = v;
+        for k in path {
+            cur = match cur {
+                Value::Object(m) => m.get_mut(k)?,
+                Value::Array(a) => a.get_mut(k.parse::<usize>().ok()?)?,
+                _ => return None,
+            };
+        }
+        Some(cur)
+    }
+    let original = doc();
+    let base: Value = serde_json::from_str(&original).unwrap();
+    let mut all = Vec::new();
+    paths(&base, &mut Vec::new(), &mut all);
+    let hostile = [
+        json!(null),
+        json!(-1),
+        json!(0),
+        json!(1e308),
+        json!(-1e308),
+        json!(9_007_199_254_740_993_i64),
+        json!(i64::MIN),
+        json!(u64::MAX),
+        json!(0.5),
+        json!(""),
+        json!("\u{0}"),
+        json!([]),
+        json!({}),
+        json!([[[[[[]]]]]]),
+        json!({"OTIO_SCHEMA": "Stack.1", "children": []}),
+        json!({"OTIO_SCHEMA": "RationalTime.1", "rate": 0, "value": 5}),
+        json!({"OTIO_SCHEMA": "TimeRange.1", "start_time": null, "duration": null}),
+    ];
+    let mut rng = Rng(0x9E37_79B9_7F4A_7C15);
+    for round in 0..10_000 {
+        let bytes: Vec<u8> = match round % 3 {
+            0 => {
+                let mut b = original.clone().into_bytes();
+                for _ in 0..=rng.below(4) {
+                    let i = rng.below(b.len());
+                    if let Some(x) = b.get_mut(i) {
+                        *x ^= 1 << rng.below(8);
+                    }
+                }
+                b
+            }
+            1 => {
+                let mut b = original.clone().into_bytes();
+                b.truncate(rng.below(b.len()));
+                b
+            }
+            _ => {
+                let mut v = base.clone();
+                for _ in 0..=rng.below(3) {
+                    let Some(p) = all.get(rng.below(all.len())) else { continue };
+                    let new = hostile.get(rng.below(hostile.len())).cloned().unwrap_or(Value::Null);
+                    if let Some(slot) = at(&mut v, p) {
+                        *slot = new;
+                    }
+                }
+                serde_json::to_vec(&v).unwrap_or_default()
+            }
+        };
+        // Ok or Err are both fine; a panic fails the test.
+        let _ = import(&bytes, Format::Otio, None);
+    }
+}
+
 /// OTIO-2.6 (H7): a transition another program wrote that CFA4 has no match for keeps its name,
 /// type and foreign metadata, also after a second trip through CFA4.
 #[test]

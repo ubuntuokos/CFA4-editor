@@ -70,6 +70,7 @@ Boxes with 64-bit sizes and with size 0 (runs to the end of the file) are suppor
 | `Opus` + `dOps` | `Opus(OpusConfig)` |
 | `fLaC` + `dfLa` | `Flac(FlacConfig)` (STREAMINFO decoded) |
 | `ac-3`/`ec-3` | `Ac3 { dac3 }` / `Eac3 { dec3 }` |
+| `dtsx`/`dtsy` + `udts` (DTS-UHD, ETSI TS 103 491 Annex B) | `DtsUhd(DtsUhdConfig)`: box parsed, audio left opaque |
 | `tmcd` | `Timecode(TimecodeConfig)`: flags (drop frame), timescale, frame duration, fps, start frame, reel name; `format_frame()` |
 | anything else | `Unknown { fourcc, raw }` |
 
