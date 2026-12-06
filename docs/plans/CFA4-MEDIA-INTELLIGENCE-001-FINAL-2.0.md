@@ -112,7 +112,7 @@ A CFA3 Document Manager / Document Fabric / Source Manager / Knowledge Fabric te
 
 **Futtatók:** Rust-first. Nem Rust (pl. Python) komponens akkor maradhat, ha nem lassítja a CFA4-et; külön folyamatban fut, és később lépésenként Rustra portolható (docs/rules/platform.md). Ahol a CFA4-ben már van képesség (`cfa4-speech`, `scene_detect`, `cfa4-objtrack`), az az alap, és a külső jelölt csak mért előnnyel váltja le.
 
-**Modellek és licenc (2026-11-08 óta nincs fizetős rész):** a modelleket az ADR 0008 modellkezelője kezeli, a kapuk (AI-F3–F6) szerint. A CFA4 modellt nem szállít: a felhasználó tölti le, egyszeri licencelfogadással. A súly és a tanítóadat licence a felhasználó felelőssége, de rögzíteni és megjeleníteni kell (a jegyzék négy licencmezője: `code`, `dependencies`, `weights`, `dataset`). Nem kereskedelmi súly ezért nem kizáró ok. Nem kereskedelmi vagy AGPL-es *kód* csak külön letöltött, külön folyamatban futó, választható workerként jöhet, a felület jelzésével. Nem kereskedelmi kódnál ehhez tételenként tulajdonosi döntés is kell (ADR 0008 §8). Automatikus licencfeltételezés tilos. A konkrét modellverziók F0 során választandók ki.
+**Modellek és licenc (2026-11-08 óta nincs fizetős rész):** a modelleket az AI_modules ADR 0008 modellkezelője kezeli, a kapuk (AI-F3–F6) szerint. A CFA4 modellt nem szállít: a felhasználó tölti le, egyszeri licencelfogadással. A súly és a tanítóadat licence a felhasználó felelőssége, de rögzíteni és megjeleníteni kell (a jegyzék négy licencmezője: `code`, `dependencies`, `weights`, `dataset`). Nem kereskedelmi súly ezért nem kizáró ok. Nem kereskedelmi vagy AGPL-es *kód* csak külön letöltött, külön folyamatban futó, választható workerként jöhet, a felület jelzésével. Nem kereskedelmi kódnál ehhez tételenként tulajdonosi döntés is kell (AI_modules ADR 0008 §8). Automatikus licencfeltételezés tilos. A konkrét modellverziók F0 során választandók ki.
 
 ## 6. Adatséma és azonosítók
 
@@ -144,7 +144,7 @@ Dokkolható Media Intelligence panel, Media Bin/Timeline kontextuális keresés,
 
 **Platform:** Ubuntu 26.04 LTS (minimumkövetelmény) és variánsok, amd64, Qt6, elsőként KDE Plasma Wayland- és X11-munkamenetben (CFA4-QT6-FINISH-001 D3), Rust, Python pip+venv (conda/mamba nélkül), PostgreSQL/pgvector. Csomagformák: DEB, Flatpak, AppImage, tar.gz. FFmpeg ≥ 9.0.2 kiegészítő háttérként (ADR 0005); a rögzített FFmpeg 9.0.2 CLI tesztorákulum marad.
 
-**Erőforrás:** kötelező CPU-only tartalék minden funkcióhoz; GPU/NPU opcionális és gyártófüggetlen (NVIDIA, AMD, Intel; Intel NPU elsőként), a `cfa4-route` útválasztón át. Csak CUDA-n futó választható worker megengedett, ha van gyártófüggetlen párja (ADR 0008 §8). Az AI-funkciók alsó határa 12 GB VRAM / 16 GB RAM (ADR 0008, AI-MODEL-TRAINING D1); a 8 GB-os profil megszűnt. Referenciagép: RTX A1000 (`docs/development/reference-machine.md`). Interaktív videószerkesztés prioritása háttérindex előtt (a közös feladatsor R és P1 osztálya a P2-es indexelés előtt); a VRAM- és RAM-kereteket az ACS-erőforráskezelő adja; szüneteltetés, checkpoint, folytatás, degradált üzemmód. Nagy modellek korlátlan párhuzamos futtatása tilos.
+**Erőforrás:** kötelező CPU-only tartalék minden funkcióhoz; GPU/NPU opcionális és gyártófüggetlen (NVIDIA, AMD, Intel; Intel NPU elsőként), a `cfa4-route` útválasztón át. Csak CUDA-n futó választható worker megengedett, ha van gyártófüggetlen párja (AI_modules ADR 0008 §8). Az AI-funkciók alsó határa 12 GB VRAM / 16 GB RAM (AI_modules ADR 0008, AI-MODEL-TRAINING D1); a 8 GB-os profil megszűnt. Referenciagép: RTX A1000 (`docs/development/reference-machine.md`). Interaktív videószerkesztés prioritása háttérindex előtt (a közös feladatsor R és P1 osztálya a P2-es indexelés előtt); a VRAM- és RAM-kereteket az ACS-erőforráskezelő adja; szüneteltetés, checkpoint, folytatás, degradált üzemmód. Nagy modellek korlátlan párhuzamos futtatása tilos.
 
 **Indexszintek:** L0 metaadat/importált felirat; L1 jelenet és beszéd; L2 vizuális, hang és tudásgráf. Részlegesen elkészült indexeken is kereshető, jól látható lefedettségjelzéssel.
 
@@ -255,12 +255,12 @@ A tulajdonos 2026-11-22-én adta át az eredeti szöveget, és azt kérte, hogy 
 | 4 | — | Indexelés a `cfa4-tasks` sorban, workerek homokozóban | CFA4-TASKSTORE-PG-001; CFA4-SECURITY-001 |
 | 5 | Python-jelöltek elsődlegesen | Meglévő Rust képességek az alap; nem Rust komponens csak akkor maradhat, ha nem lassít | docs/rules/platform.md (2026-11-03, 2026-11-07) |
 | 5 | YOLO-család jelölt | Apache/MIT detektor az alap; AGPL-es YOLO külön folyamatban futó, választható workerként | AGPL-feloldás: tulajdonos, 2026-11-22 (külön szabály-PR) |
-| 5 | Kerülendő a nem kereskedelmi súlyok alapcsomagba foglalása | Modellt a CFA4 nem szállít; súly- és adatlicenc a felhasználó felelőssége, rögzítve és megjelenítve; nem kereskedelmi kód tételenkénti döntéssel | „Nincs fizetős rész”: tulajdonos, 2026-11-08; ADR 0008 §8 |
+| 5 | Kerülendő a nem kereskedelmi súlyok alapcsomagba foglalása | Modellt a CFA4 nem szállít; súly- és adatlicenc a felhasználó felelőssége, rögzítve és megjelenítve; nem kereskedelmi kód tételenkénti döntéssel | „Nincs fizetős rész”: tulajdonos, 2026-11-08; AI_modules ADR 0008 §8 |
 | 5 | PostgreSQL + pgvector | PostgreSQL 18, `cfa4` klaszter, `cfa4-store` | ADR 0006; CFA4-DATA-PG-001 |
 | 6 | Sémacsoportok | Logikai csoportok; fizikai séma a `mi` és a `tasks` séma, bővítés a DATA-PG projekttel egyeztetve | CFA4-TASKSTORE-PG-001 §4; CFA4-DATA-PG-001 §4.5 |
 | 6 | Időalap: eredeti PTS / racionális timebase | Tárolás `cfa4_time::Tick`-ben, pontos átváltással; a PTS forrásadat marad | AGENTS.md / CLAUDE.md (Exact time) |
 | 10 | KDE Plasma/Wayland elsődleges | Elsőként KDE Plasma, Wayland és X11 | CFA4-QT6-FINISH-001 D3 |
 | 10 | DEB, Flatpak, AppImage | + tar.gz | docs/releasing.md |
-| 10 | 8 GB VRAM-os kártya | Alsó határ 12 GB VRAM / 16 GB RAM; ACS-keretek | ADR 0008; CFA4-AI-MODEL-TRAINING-001 D1 |
+| 10 | 8 GB VRAM-os kártya | Alsó határ 12 GB VRAM / 16 GB RAM; ACS-keretek | AI_modules ADR 0008; CFA4-AI-MODEL-TRAINING-001 D1 |
 | 11 | Tenant-/projektizoláció | Projektizoláció; a többfelhasználós jogosultság **[nyitott]** (BacklotHub); homokozó, pickle nélküli modellek, arcadat hozzájárulással | CFA4-SECURITY-001; CFA4-DATA-PG-001 4.1 |
 | 15 | Szerződés nélküli licencelt modell beépítése tilos | Modell szállítása tilos; licenc rögzítése és elfogadás nélküli modell tilos; zárt kód és fizetős rész tilos | docs/licensing.md 4. pont |

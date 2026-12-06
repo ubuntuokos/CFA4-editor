@@ -472,6 +472,7 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::Ac3 => "ac3",
             Codec::Eac3 => "eac3",
             Codec::Dts => "dts",
+            Codec::DtsUhd => "dts_uhd",
             Codec::TrueHd => "truehd",
             Codec::LpcmBluray => "pcm_bluray",
             Codec::LpcmDvd => "pcm_dvd",

@@ -7,10 +7,18 @@ input.
 
 ## Specification
 
-SMPTE ST 2098-2, *Immersive Audio — Bitstream Specification*, from the public committee draft of
-its 2026 revision ([github.com/SMPTE/st2098-2](https://github.com/SMPTE/st2098-2)). The code was
-written from the draft's syntax tables and Annex B pseudocode; none of its text is copied here.
-No other IAB implementation was consulted.
+SMPTE ST 2098-2, *Immersive Audio — Bitstream Specification*. The decoder follows the syntax of the
+public committee draft of its 2026 revision ([github.com/SMPTE/st2098-2](https://github.com/SMPTE/st2098-2)),
+checked against the published editions. Edition used for checks and comments: **ST 2098-2:2022**
+(published), with **ST 2098-1:2018** (the metadata vocabulary) and **ST 2098-5:2018** (channel and
+soundfield group names). The 2019 edition added 24000/1001 and the BS.2051 UseCases and channels; the
+2022 edition changes no bit. The standards' texts are copyrighted and stay outside the repository;
+this crate cites them by number only. No other IAB implementation was consulted.
+
+Where the draft goes beyond the published standard, the crate still reads and writes it, but
+`conformance` reports it for DCP and IMF output: the 30000/1001 and 60000/1001 frame rates and the
+FrameSequence element (0x800). Table numbers in older comments follow the draft (for example the
+ElementID table is 15 in the draft and 14 in ST 2098-2:2022).
 
 - Clauses 5, 7-10: Plex coding, the IABitstream frame (preamble and IAFrame segments), the
   element tree (IAFrame, BedDefinition, BedRemap, ObjectDefinition, ObjectZoneDefinition19,
@@ -49,10 +57,31 @@ simply:
 - Objects are panned by distance with constant power (weights 1 / (d² + ε)², far loudspeakers
   under 5 % dropped), spread widens the source, snap sends it to the nearest loudspeaker within
   the tolerance, and the nine zone gains of Table 25 scale their loudspeakers.
-- Gains ramp linearly across each sub-block. Decorrelation is not applied and the 19 zones of
-  ObjectZoneDefinition19 are not used.
+- Gains ramp linearly across each sub-block. Decorrelation is not applied. The 19 zones of
+  ObjectZoneDefinition19 (Table 28) replace the nine zones when an Object carries them; which
+  loudspeaker is in which zone follows its ChannelID (`zone19`), the renderer's own choice.
 
-Layouts: 2.0, 5.1, 7.1 (L R C LFE Lrs Rrs Lss Rss) and 7.1.4, in WAV / SMPTE channel order.
+Layouts (`Layout::all()`), in WAV / SMPTE channel order, with the UseCase codes they activate:
+2.0 (0x30), 5.1 (0x01), 7.1 (0x02), 7.1.4 (0x32), 9.1OH (0x06), 9.1HT, 11.1HT (0x04), 13.1HT (0x05),
+15.1HT and BS.2051 system D 4+5+0 (0x31). 9.1HT and 15.1HT have no UseCase code in Table 1, so only
+unconditional and Always Use elements play there. The loudspeaker names and groups are those of
+ST 2098-5; the positions are this crate's choice.
+
+## Conformance
+
+`check(frame, Profile)` returns the broken rules of one decoded frame, each with a stable id;
+`check_sequence` does the same between the frames of a track.
+
+| Profile | Source | Rules |
+|---|---|---|
+| `Bitstream` | ST 2098-2 Annex C, 10.2.5 | `ANNEXC.*`: MaxRendered ≤ 128 (48 kHz) / 64 (96 kHz) and ≥ what the frame can render, description text ≤ 64 bytes with its terminator, no Bed in a Bed child or Object in an Object child, remaps and child Beds that cannot be Activated together; `BED.CHANNELID` |
+| `Dcp` | ST 429-18 clause 7.2 | `PROFILE.*`: DLC only, 24 bit, published frame rates only, no UserData, no UseCase 0x30 to 0xFE, no ChannelID above 0x7F, frame size per Table 1 (`check_dcp_frame_size`) |
+| `DcpProfile1` | ISDCF Doc 15 clause 5 on top of `Dcp` | `P1.*`: 48 kHz, 24 to 60 fps, one Bed of at most 10 channels from the Doc 15 list, at most 118 Objects with MetaID ≤ 118, no gains, decorrelation, remaps, children, snap tolerance, nineteen zones or authoring info, 1D spread, zone gains from the 11 sets of 5.5 |
+| `Imf` | ST 2067-201 clause 5.6 | `PROFILE.*`: PCM only, 24 bit, no BedRemap, no child elements, conditional elements only with UseCase 0xFF |
+
+The DCP and IMF profiles are opposites (DLC against PCM), so repackaging a track from one to the other
+always re-encodes. Checking the container (MXF descriptors, CPL, `IAB Profile` metadata) is outside
+this crate.
 
 ## Writer
 
@@ -64,7 +93,10 @@ layer is a smoothed, eight-sample-aligned decimation; any base layer keeps the c
 
 ## Tests
 
-`src/tests.rs` and `src/dlc.rs`: Plex examples of 5.2, PCM and DLC frames at 48 and 96 kHz and
+`src/tests.rs` and `src/dlc.rs`: the five Annex A organisations of ST 2098-2 (two simultaneous Beds,
+conditional Beds, Bed remap, Bed with Object, replacement Object) as synthetic frames that must write,
+parse, count MaxRendered and render as the annex says; every conformance rule; the layouts and the
+nineteen zones. Besides these: Plex examples of 5.2, PCM and DLC frames at 48 and 96 kHz and
 several rates round-trip exactly, the 1001 cadences sum to the right sample counts, conditional
 Beds and BedRemap follow the UseCase, Objects pan by position with snap, zones and gain ramps,
 hostile DLC codes and mutated or truncated frames are errors, never panics. `cfa4-mxf` and
