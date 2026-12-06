@@ -85,6 +85,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("qcelp", 0),
     ("tta", 0),
     ("wavpack", 0),
+    ("ape", 0),
     ("twinvq", 0),
     ("yamaha-oki", 0),
     ("thp", 0),

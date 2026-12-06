@@ -107,6 +107,7 @@ cfa4-thp = { path = "crates/thp" }
 cfa4-mobiclip = { path = "crates/mobiclip" }
 cfa4-tta = { path = "crates/tta" }
 cfa4-wavpack = { path = "crates/wavpack" }
+cfa4-ape = { path = "crates/ape" }
 cfa4-twinvq = { path = "crates/twinvq" }
 cfa4-yamaha-oki = { path = "crates/yamaha-oki" }
 cfa4-nstream = { path = "crates/nstream" }
@@ -247,6 +248,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-wavpack]
+opt-level = 3
+
+[profile.dev.package.cfa4-ape]
 opt-level = 3
 
 [profile.dev.package.cfa4-twinvq]
