@@ -6,6 +6,9 @@ The overlay sits inside the CFA4 window and does not take mouse events. It draws
 MG5: the layer reports wheel steps while a gesture button is held, the object under the
 pointer when a stroke starts (a Media Browser file or a Timeline clip), and applies an area
 selection the engine hands back to the Media Browser's own selection model.
+
+MG8: the object under the pointer can be a keyframe (Effect Controls lane, a track automation
+key, a clip's Volume key); the engine works out its time.
 """
 
 from __future__ import annotations
@@ -171,8 +174,60 @@ def _area_view(watched: QObject) -> QAbstractItemView | None:
     return None
 
 
+def _ident(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def _time(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and abs(value) < 2**62 else None
+
+
+def _lane_key(lane: QWidget, pos: QPoint) -> dict[str, Any] | None:
+    """MG8: the Effect Controls keyframe under ``pos`` as a ``keyframe`` target (the lane's own hit test)."""
+    key_at = getattr(lane, "key_at", None)
+    found = key_at(QPointF(pos)) if callable(key_at) else None
+    ref = found.get("ref") if isinstance(found, dict) else None
+    if not isinstance(ref, tuple) or len(ref) != 5:
+        return None
+    clip, effect, param, mask, media = ref
+    if _ident(clip) is None or _ident(effect) is None or not isinstance(param, str) or _time(media) is None:
+        return None
+    target: dict[str, Any] = {"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media}
+    if mask is not None:
+        if _ident(mask) is None:
+            return None
+        target["mask"] = mask
+    return target
+
+
+def _timeline_key(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG8 [DÖNTÉS 5, t155u]: a track automation key first, then a clip's Volume key. The flag
+    tells a track key was hit: one with an unusable reference names nothing, not the clip under it."""
+    lane_key_at = getattr(canvas, "lane_key_at", None)
+    found = lane_key_at(pos) if callable(lane_key_at) else None
+    if isinstance(found, tuple) and len(found) >= 3:
+        row, lane, time = found[0], found[1], found[2]
+        strip = getattr(row, "short", "")
+        key = lane.get("key") if isinstance(lane, dict) else None
+        if isinstance(strip, str) and strip and isinstance(key, str) and key and _time(time) is not None:
+            return True, {"kind": "trackKeyframe", "strip": strip, "lane": key, "time": time}
+        return True, None
+    volume_key_at = getattr(canvas, "volume_key_at", None)
+    found = volume_key_at(pos) if callable(volume_key_at) else None
+    if isinstance(found, tuple) and len(found) >= 5:
+        clip, media = found[1], found[4]
+        ident = _ident(clip.get("clip")) if isinstance(clip, dict) else None
+        if ident is not None and _time(media) is not None:
+            # the Timeline knows the Volume effect by its id; the engine finds the key (MG8 F1)
+            return True, {"kind": "keyframe", "clip": ident, "effect": "volume", "param": "level", "mediaTime": media}
+        return True, None
+    return False, None
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
-    """The object under the pointer (plan §12): a Media Browser file or a Timeline clip."""
+    """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
+    a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Only ids go
+    to the engine; it finds the key's time in the project (GDR-24)."""
     view = _area_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -183,12 +238,18 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
             return {"kind": "mediaAsset", "path": path}
         return None
     for widget in _views(watched):
+        if widget.objectName() == "effectControls.lane":
+            return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)
         if widget.objectName() == "timeline.canvas" and callable(hit):
-            found = hit(widget.mapFromGlobal(global_pos))
+            pos = widget.mapFromGlobal(global_pos)
+            on_key, key = _timeline_key(widget, pos)
+            if on_key:
+                return key
+            found = hit(pos)
             clip = found[1] if isinstance(found, tuple) and len(found) > 1 else None
-            ident = clip.get("clip") if isinstance(clip, dict) else None
-            if isinstance(ident, int) and not isinstance(ident, bool) and ident >= 0:
+            ident = _ident(clip.get("clip")) if isinstance(clip, dict) else None
+            if ident is not None:
                 return {"kind": "timelineClip", "clip": ident}
             return None
     return None
