@@ -1,6 +1,6 @@
 # Jóváhagyásra: a Cinepedia „References” oldal és a projektfájlok összevetése
 
-> **Állapot: ELDÖNTÖTT, jóváhagyva** (István, 2026-12-06: „javaslatok elfogadva, írd be eldöntöttként”). A tartalom változatlan; az alábbi „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
+> **Állapot: a benne lévő javaslatok eldöntve (István, 2026-12-06: „javaslatok elfogadva”); a terv (md-fájl) jóváhagyása függőben.** A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a korábbi állapotot írják le.
 
 Ez nem kerül PR-ba. Forrás: https://cinepedia.com/references/ (mkpe consulting, oldal beolvasva 2026-11-29-én; a hivatkozott szabványok szövegét az oldal nem tartalmazza, csak IEEE Xplore / SMPTE / ISDCF linkeket). Nincs fejlesztés, amíg ezt nem hagyod jóvá.
 

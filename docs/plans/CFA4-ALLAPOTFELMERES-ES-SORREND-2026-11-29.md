@@ -1,6 +1,6 @@
 # Tervek állapotfelmérése, hiánylista és függőségi sorrend (jóváhagyásra)
 
-> **Állapot: ELDÖNTÖTT, jóváhagyva** (István, 2026-12-06: „javaslatok elfogadva, írd be eldöntöttként”). A tartalom változatlan; az alábbi „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
+> **Állapot: a benne lévő javaslatok eldöntve (István, 2026-12-06: „javaslatok elfogadva”); a terv (md-fájl) jóváhagyása függőben.** A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a korábbi állapotot írják le.
 
 Ez nem kerül PR-ba. Állapot: **TERVEZET, István jóváhagyására vár** (2026-11-29). A jóváhagyás után a koordinátor az 7. rész alapján osztja ki a szálakat; a fejlesztés (kód, PR) addig nem indul (docs/coordination.md §2.10).
 Alap: `main` @ `dfe36032` (2026-11-29 17:44 UTC), nyitott PR-ok és issue-k a GitHubról (2026-11-29 20:30 UTC), a projektfájlok `plan-proposals/` mappája és a `docs/plans/CFA4-PROCODEC-002-2026-11-11.md`.

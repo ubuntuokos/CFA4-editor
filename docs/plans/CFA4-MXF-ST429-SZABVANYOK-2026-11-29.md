@@ -1,6 +1,6 @@
 # Jóváhagyásra: az ST 377 / 429 család feltöltött anyagainak hasznosítása
 
-> **Állapot: ELDÖNTÖTT, jóváhagyva** (István, 2026-12-06: „javaslatok elfogadva, írd be eldöntöttként”). A tartalom változatlan; az alábbi „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
+> **Állapot: a benne lévő javaslatok eldöntve (István, 2026-12-06: „javaslatok elfogadva”); a terv (md-fájl) jóváhagyása függőben.** A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a korábbi állapotot írják le.
 
 Ez nem kerül PR-ba. A tételek a DCP, az IMF és a kodek-terveket érintik; ahol más projekt kódját érintik, ott csak jelzés, a döntés a tulajdonosé (docs/coordination.md §2.8). Forrás: a 2026-11-29-én feltöltött ST 377-1/-2/-4/-41/-42, 378, 380, 382 és ST 429-2…-20 (gyökér és `smpte/mxf/`).
 

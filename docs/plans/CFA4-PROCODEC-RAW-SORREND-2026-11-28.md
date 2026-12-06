@@ -1,6 +1,6 @@
 # Jóváhagyásra: a RAW-adapter sorrend és az átviteli mód változása
 
-> **Állapot: ELDÖNTÖTT, jóváhagyva** (István, 2026-12-06: „javaslatok elfogadva, írd be eldöntöttként”). A tartalom változatlan; az alábbi „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
+> **Állapot: a benne lévő javaslatok eldöntve (István, 2026-12-06: „javaslatok elfogadva”); a terv (md-fájl) jóváhagyása függőben.** A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a korábbi állapotot írják le.
 
 Ez nem kerül PR-ba. Ha István jóváhagyja, utána kerül be a docs/camera-raw.md-be és a CFA4-PROCODEC-002 tervbe.
 

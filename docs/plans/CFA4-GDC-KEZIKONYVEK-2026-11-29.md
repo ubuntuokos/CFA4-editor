@@ -1,6 +1,6 @@
 # GDC kézikönyvek áttekintése (jóváhagyásra, 2026-11-29)
 
-> **Állapot: ELDÖNTÖTT, jóváhagyva** (István, 2026-12-06: „javaslatok elfogadva, írd be eldöntöttként”). A tartalom változatlan; az alábbi „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
+> **Állapot: a benne lévő javaslatok eldöntve (István, 2026-12-06: „javaslatok elfogadva”); a terv (md-fájl) jóváhagyása függőben.** A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a korábbi állapotot írják le.
 
 Forrás: https://www.gdc-tech.com/support/manuals/ (letöltve 2026-11-29). Állapot: **javaslat, nem terv**, jóváhagyásra. Jelölés: **[T]** = tény a kézikönyvből, **[K]** = következtetés / javaslat.
 
