@@ -39,14 +39,14 @@ Ez a nyilvántartás **ember által olvasott** lista a repó saját skilljeiről
 6a.5, a SkillEvaluator-terv FINAL 1.2) az **importált** skillek gépi nyoma. A kettő nem helyettesíti egymást; az importált, engedélyezett
 skill ide is bekerül egy sorral, a registry-bejegyzés azonosítójával.
 
-Első külső jelölt a lánchoz: az ffmpeg-skill (S3.3, D8), a CFA4 FFmpeg Skill terv 1.1 szerint .
+Első külső jelölt a lánchoz: az ffmpeg-skill (S3.3, D8), a CFA4 FFmpeg Skill terv 1.1 szerint ([`CFA4-FFMPEG-SKILL-PLAN-001.md`](../plans/CFA4-FFMPEG-SKILL-PLAN-001.md)).
 
-A fejlesztői skillek (a repóban) és az importált skillek (felhasználói gyökér: `$CFA4_SKILLS_HOME`, alapból `~/.local/share/cfa4/skills`) két külön hely; a `skillqa` registry (`python/cfa4_devtools/skillqa/`) az utóbbit kezeli.
+A fejlesztői skillek (a repóban) és az importált skillek (felhasználói gyökér: `$CFA4_SKILLS_HOME`, alapból `${XDG_DATA_HOME:-~/.local/share}/cfa4/skills`) két külön hely; a `skillqa` registry (`python/cfa4_devtools/skillqa/`) az utóbbit kezeli.
 
 ## Kontextus-többlet (S2.3, mérve 2026-11-29)
 
-Munkamenetenként csak a skillek `description` sora kerül a kontextusba, a törzs csak híváskor (és mind kézi
-indítású, `disable-model-invocation: true`). A négy új skill leírása együtt 451 bájt (kb. 110–150 token); a törzsek
+Munkamenetenként legfeljebb a skillek `description` sora kerül a kontextusba, a törzs csak híváskor. A négy új skill mind kézi
+indítású (`disable-model-invocation: true`), a Claude Code leírása szerint ezek leírása nem is kerül be, tehát az alábbi szám felső korlát. A négy új skill leírása együtt 451 bájt (kb. 110–150 token); a törzsek
 együtt 5 789 bájt, de csak a meghívott skillé töltődik be. A mérés bájtszámláló, nem tokenmérés a modellen:
 a tokenes mérés (Spec Kit AC-SK-15 módszer) a referenciagépes munkamenetre marad.
 
