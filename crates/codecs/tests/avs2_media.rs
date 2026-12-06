@@ -156,8 +156,23 @@ fn matroska_v_avs2_track() {
     t.video_size = Some((w as u32, h as u32));
     t.default_duration_ns = Some(40_000_000);
     let mut m = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![t], MuxOptions::default()).unwrap();
-    for (i, p) in cfa4_avs2::split_packets(&data).into_iter().enumerate() {
-        m.write_frame(0, i as i64 * 40_000_000, p.get(3) == Some(&0xB3), p, None).unwrap();
+    // A Matroska block is one access unit: `split_packets` cuts a sequence header (and the sequence
+    // end code) into packets of their own, so those join the picture that follows (or precedes) them.
+    let mut units: Vec<Vec<u8>> = Vec::new();
+    let mut pending: Vec<u8> = Vec::new();
+    for p in cfa4_avs2::split_packets(&data) {
+        pending.extend_from_slice(p);
+        if p.get(3).is_some_and(|c| cfa4_avs2::is_picture_start(*c)) {
+            units.push(std::mem::take(&mut pending));
+        }
+    }
+    if let Some(last) = units.last_mut() {
+        last.extend_from_slice(&pending);
+    }
+    assert_eq!(units.len(), frames, "access units");
+    for (i, u) in units.into_iter().enumerate() {
+        let key = cfa4_avs2::split_packets(&u).iter().any(|p| p.get(3) == Some(&0xB3));
+        m.write_frame(0, i as i64 * 40_000_000, key, &u, None).unwrap();
     }
     let src = open("ld.mkv", m.finish().unwrap().into_inner());
     check("mkv_ld", &src, &want);
