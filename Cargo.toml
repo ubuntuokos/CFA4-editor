@@ -134,6 +134,7 @@ cfa4-h264enc = { path = "crates/h264enc" }
 cfa4-audio-dsp = { path = "crates/audio-dsp" }
 cfa4-frame = { path = "crates/frame" }
 cfa4-media = { path = "crates/media" }
+cfa4-approval = { path = "crates/approval" }
 cfa4-codecs = { path = "crates/codecs" }
 cfa4-project = { path = "crates/project" }
 cfa4-edit = { path = "crates/edit" }
