@@ -109,6 +109,10 @@ contents:
   - src: ${STAGE}/usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     dst: /usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     file_info: { mode: 0644 }
+  # the root helper of the Settings root page (ADR-0018); its polkit action is in usr/share
+  - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper
+    dst: /usr/libexec/cfa4/cfa4-system-helper
+    file_info: { mode: 0755 }
 
 scripts:
   postinstall: packaging/linux/postinst.sh
