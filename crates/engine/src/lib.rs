@@ -84,6 +84,7 @@ pub mod scene_detect;
 pub mod scopes;
 pub mod security;
 pub mod segment_detect;
+mod segment_io;
 mod segments;
 pub mod sequence_extras;
 pub mod sequence_profiles;
@@ -1561,6 +1562,8 @@ mod roll_linked_tests;
 mod scopes_tests;
 #[cfg(test)]
 mod segment_detect_tests;
+#[cfg(test)]
+mod segment_io_tests;
 #[cfg(test)]
 mod segments_tests;
 #[cfg(test)]
