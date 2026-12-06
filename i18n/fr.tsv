@@ -5168,3 +5168,29 @@
 	{n} regions removed	{n} régions supprimées
 	{n} silent regions, {s} s in all	{n} régions silencieuses, {s} s au total
 	{n}: {start} s, {dur} s long	{n} : {start} s, {dur} s de long
+	System	Système
+	Locations	Emplacements
+	External Programs	Programmes externes
+	Projects start in	Les projets s’ouvrent dans
+	Projects folder	Dossier des projets
+	Import starts in	L’importation commence dans
+	Import folder	Dossier d’importation
+	Export starts in	L’exportation commence dans
+	Export folder	Dossier d’exportation
+	Capture folder	Dossier de capture
+	Temporary files folder	Dossier des fichiers temporaires
+	Last used folder	Dernier dossier utilisé
+	Pinned folder	Dossier épinglé
+	Next to the project	À côté du projet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Un dossier vide signifie la valeur par défaut : à côté du projet pour les captures, le dossier de cache pour les fichiers temporaires.
+	Image editor	Éditeur d’images
+	Audio editor	Éditeur audio
+	Animation editor	Éditeur d’animation
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Modifier l’original ouvre un fichier avec le programme de son type. Un chemin vide signifie le programme par défaut du système.
+	System default	Par défaut du système
+	Find in PATH	Chercher dans le PATH
+	Choose a program	Choisir un programme
+	Not found	Introuvable
+	Found	Trouvé
+	This folder does not exist; the dialog starts in its own folder.	Ce dossier n’existe pas ; la boîte de dialogue s’ouvre dans son propre dossier.

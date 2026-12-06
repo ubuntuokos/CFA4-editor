@@ -5165,3 +5165,29 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	System	Σύστημα
+	Locations	Τοποθεσίες
+	External Programs	Εξωτερικά προγράμματα
+	Projects start in	Τα έργα ανοίγουν στο
+	Projects folder	Φάκελος έργων
+	Import starts in	Η εισαγωγή ξεκινά στο
+	Import folder	Φάκελος εισαγωγής
+	Export starts in	Η εξαγωγή ξεκινά στο
+	Export folder	Φάκελος εξαγωγής
+	Capture folder	Φάκελος καταγραφής
+	Temporary files folder	Φάκελος προσωρινών αρχείων
+	Last used folder	Τελευταίος φάκελος που χρησιμοποιήθηκε
+	Pinned folder	Καρφιτσωμένος φάκελος
+	Next to the project	Δίπλα στο έργο
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Ένας κενός φάκελος σημαίνει την προεπιλογή: δίπλα στο έργο για τις καταγραφές, ο φάκελος προσωρινής μνήμης για τα προσωρινά αρχεία.
+	Image editor	Επεξεργαστής εικόνας
+	Audio editor	Επεξεργαστής ήχου
+	Animation editor	Επεξεργαστής κινούμενων εικόνων
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Το «Επεξεργασία πρωτότυπου» ανοίγει ένα αρχείο με το πρόγραμμα του τύπου του. Μια κενή διαδρομή σημαίνει το προεπιλεγμένο πρόγραμμα του συστήματος.
+	System default	Προεπιλογή συστήματος
+	Find in PATH	Αναζήτηση στο PATH
+	Choose a program	Επιλογή προγράμματος
+	Not found	Δεν βρέθηκε
+	Found	Βρέθηκε
+	This folder does not exist; the dialog starts in its own folder.	Αυτός ο φάκελος δεν υπάρχει· το παράθυρο διαλόγου ξεκινά στον δικό του φάκελο.

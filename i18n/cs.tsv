@@ -5163,3 +5163,29 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	System	Systém
+	Locations	Umístění
+	External Programs	Externí programy
+	Projects start in	Projekty se otevírají v
+	Projects folder	Složka projektů
+	Import starts in	Import začíná v
+	Import folder	Složka importu
+	Export starts in	Export začíná v
+	Export folder	Složka exportu
+	Capture folder	Složka záznamu
+	Temporary files folder	Složka dočasných souborů
+	Last used folder	Naposledy použitá složka
+	Pinned folder	Připnutá složka
+	Next to the project	Vedle projektu
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Prázdná složka znamená výchozí: vedle projektu pro záznamy, složka mezipaměti pro dočasné soubory.
+	Image editor	Editor obrázků
+	Audio editor	Editor zvuku
+	Animation editor	Editor animací
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Upravit originál otevře soubor v programu pro jeho typ. Prázdná cesta znamená výchozí program systému.
+	System default	Výchozí v systému
+	Find in PATH	Hledat v PATH
+	Choose a program	Vybrat program
+	Not found	Nenalezeno
+	Found	Nalezeno
+	This folder does not exist; the dialog starts in its own folder.	Tato složka neexistuje; dialog začíná ve vlastní složce.

@@ -5167,3 +5167,29 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+	System	సిస్టమ్
+	Locations	స్థానాలు
+	External Programs	బాహ్య ప్రోగ్రామ్‌లు
+	Projects start in	ప్రాజెక్టులు ఇక్కడ తెరుచుకుంటాయి
+	Projects folder	ప్రాజెక్ట్ ఫోల్డర్
+	Import starts in	దిగుమతి ఇక్కడ మొదలవుతుంది
+	Import folder	దిగుమతి ఫోల్డర్
+	Export starts in	ఎగుమతి ఇక్కడ మొదలవుతుంది
+	Export folder	ఎగుమతి ఫోల్డర్
+	Capture folder	క్యాప్చర్ ఫోల్డర్
+	Temporary files folder	తాత్కాలిక ఫైళ్ల ఫోల్డర్
+	Last used folder	చివరిగా ఉపయోగించిన ఫోల్డర్
+	Pinned folder	పిన్ చేసిన ఫోల్డర్
+	Next to the project	ప్రాజెక్ట్ పక్కన
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	ఖాళీ ఫోల్డర్ అంటే డిఫాల్ట్: క్యాప్చర్‌లకు ప్రాజెక్ట్ పక్కన, తాత్కాలిక ఫైళ్లకు కాష్ ఫోల్డర్.
+	Image editor	చిత్ర ఎడిటర్
+	Audio editor	ఆడియో ఎడిటర్
+	Animation editor	యానిమేషన్ ఎడిటర్
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	“అసలును సవరించు” ఫైల్‌ను దాని రకానికి తగిన ప్రోగ్రామ్‌తో తెరుస్తుంది. ఖాళీ మార్గం అంటే సిస్టమ్ డిఫాల్ట్ ప్రోగ్రామ్.
+	System default	సిస్టమ్ డిఫాల్ట్
+	Find in PATH	PATHలో వెతకండి
+	Choose a program	ప్రోగ్రామ్‌ను ఎంచుకోండి
+	Not found	కనుగొనబడలేదు
+	Found	కనుగొనబడింది
+	This folder does not exist; the dialog starts in its own folder.	ఈ ఫోల్డర్ లేదు; డైలాగ్ దాని స్వంత ఫోల్డర్‌లో మొదలవుతుంది.

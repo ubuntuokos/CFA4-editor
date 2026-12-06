@@ -5163,3 +5163,29 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	System	Hệ thống
+	Locations	Vị trí
+	External Programs	Chương trình bên ngoài
+	Projects start in	Dự án mở tại
+	Projects folder	Thư mục dự án
+	Import starts in	Nhập bắt đầu tại
+	Import folder	Thư mục nhập
+	Export starts in	Xuất bắt đầu tại
+	Export folder	Thư mục xuất
+	Capture folder	Thư mục ghi
+	Temporary files folder	Thư mục tệp tạm
+	Last used folder	Thư mục dùng gần nhất
+	Pinned folder	Thư mục đã ghim
+	Next to the project	Bên cạnh dự án
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Thư mục trống nghĩa là mặc định: bên cạnh dự án cho bản ghi, thư mục bộ nhớ đệm cho tệp tạm.
+	Image editor	Trình chỉnh sửa ảnh
+	Audio editor	Trình chỉnh sửa âm thanh
+	Animation editor	Trình chỉnh sửa hoạt ảnh
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Sửa bản gốc mở tệp bằng chương trình phù hợp với loại của nó. Đường dẫn trống nghĩa là chương trình mặc định của hệ thống.
+	System default	Mặc định của hệ thống
+	Find in PATH	Tìm trong PATH
+	Choose a program	Chọn chương trình
+	Not found	Không tìm thấy
+	Found	Đã tìm thấy
+	This folder does not exist; the dialog starts in its own folder.	Thư mục này không tồn tại; hộp thoại bắt đầu ở thư mục riêng của nó.

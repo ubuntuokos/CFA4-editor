@@ -5146,3 +5146,29 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	System	Система
+	Locations	Розташування
+	External Programs	Зовнішні програми
+	Projects start in	Проєкти відкриваються в
+	Projects folder	Тека проєктів
+	Import starts in	Імпорт починається в
+	Import folder	Тека імпорту
+	Export starts in	Експорт починається в
+	Export folder	Тека експорту
+	Capture folder	Тека запису
+	Temporary files folder	Тека тимчасових файлів
+	Last used folder	Остання використана тека
+	Pinned folder	Закріплена тека
+	Next to the project	Поруч із проєктом
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Порожня тека означає типове значення: поруч із проєктом для записів, тека кешу для тимчасових файлів.
+	Image editor	Редактор зображень
+	Audio editor	Редактор звуку
+	Animation editor	Редактор анімації
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Редагувати оригінал» відкриває файл у програмі для його типу. Порожній шлях означає типову програму системи.
+	System default	Типова в системі
+	Find in PATH	Знайти в PATH
+	Choose a program	Вибрати програму
+	Not found	Не знайдено
+	Found	Знайдено
+	This folder does not exist; the dialog starts in its own folder.	Цієї теки немає; діалог починається у власній теці.

@@ -5165,3 +5165,29 @@ export.summary	Low	madal
 	{n} regions removed	{n} piirkonda eemaldatud
 	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s
+	System	Süsteem
+	Locations	Asukohad
+	External Programs	Välised programmid
+	Projects start in	Projektid avanevad kaustas
+	Projects folder	Projektikaust
+	Import starts in	Import algab kaustast
+	Import folder	Impordikaust
+	Export starts in	Eksport algab kaustast
+	Export folder	Ekspordikaust
+	Capture folder	Salvestuskaust
+	Temporary files folder	Ajutiste failide kaust
+	Last used folder	Viimati kasutatud kaust
+	Pinned folder	Kinnitatud kaust
+	Next to the project	Projekti kõrval
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tühi kaust tähendab vaikeväärtust: salvestistel projekti kõrval, ajutistel failidel vahemälukaust.
+	Image editor	Pildiredaktor
+	Audio editor	Heliredaktor
+	Animation editor	Animatsiooniredaktor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Muuda originaali avab faili selle tüübi programmiga. Tühi tee tähendab süsteemi vaikeprogrammi.
+	System default	Süsteemi vaikeväärtus
+	Find in PATH	Otsi PATH-ist
+	Choose a program	Vali programm
+	Not found	Ei leitud
+	Found	Leitud
+	This folder does not exist; the dialog starts in its own folder.	Seda kausta pole; dialoog algab oma kaustast.

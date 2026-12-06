@@ -5173,3 +5173,29 @@
 	{n} regions removed	{n} regiões removidas
 	{n} silent regions, {s} s in all	{n} regiões silenciosas, {s} s no total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duração
+	System	Sistema
+	Locations	Locais
+	External Programs	Programas externos
+	Projects start in	Os projetos começam em
+	Projects folder	Pasta de projetos
+	Import starts in	A importação começa em
+	Import folder	Pasta de importação
+	Export starts in	A exportação começa em
+	Export folder	Pasta de exportação
+	Capture folder	Pasta de captura
+	Temporary files folder	Pasta de arquivos temporários
+	Last used folder	Última pasta usada
+	Pinned folder	Pasta fixada
+	Next to the project	Ao lado do projeto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Uma pasta vazia significa o padrão: ao lado do projeto para capturas, a pasta de cache para arquivos temporários.
+	Image editor	Editor de imagens
+	Audio editor	Editor de áudio
+	Animation editor	Editor de animação
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Editar original abre um arquivo com o programa do seu tipo. Um caminho vazio significa o programa padrão do sistema.
+	System default	Padrão do sistema
+	Find in PATH	Procurar no PATH
+	Choose a program	Escolher um programa
+	Not found	Não encontrado
+	Found	Encontrado
+	This folder does not exist; the dialog starts in its own folder.	Esta pasta não existe; a caixa de diálogo começa na própria pasta.

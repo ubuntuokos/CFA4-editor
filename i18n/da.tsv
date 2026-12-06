@@ -5165,3 +5165,29 @@ export.summary	Low	lav
 	{n} regions removed	{n} områder fjernet
 	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	System	System
+	Locations	Placeringer
+	External Programs	Eksterne programmer
+	Projects start in	Projekter starter i
+	Projects folder	Projektmappe
+	Import starts in	Import starter i
+	Import folder	Importmappe
+	Export starts in	Eksport starter i
+	Export folder	Eksportmappe
+	Capture folder	Optagelsesmappe
+	Temporary files folder	Mappe til midlertidige filer
+	Last used folder	Senest brugte mappe
+	Pinned folder	Fastgjort mappe
+	Next to the project	Ved siden af projektet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	En tom mappe betyder standard: ved siden af projektet til optagelser, cachemappen til midlertidige filer.
+	Image editor	Billededitor
+	Audio editor	Lydeditor
+	Animation editor	Animationseditor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Rediger original åbner en fil med programmet til dens type. En tom sti betyder systemets standardprogram.
+	System default	Systemstandard
+	Find in PATH	Søg i PATH
+	Choose a program	Vælg et program
+	Not found	Ikke fundet
+	Found	Fundet
+	This folder does not exist; the dialog starts in its own folder.	Denne mappe findes ikke; dialogen starter i sin egen mappe.

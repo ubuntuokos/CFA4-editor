@@ -5166,3 +5166,29 @@ export.summary	Low	ниско
 	{n} regions removed	Премахнати области: {n}
 	{n} silent regions, {s} s in all	Тихи области: {n}, общо {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дължина {dur} s
+	System	Система
+	Locations	Местоположения
+	External Programs	Външни програми
+	Projects start in	Проектите се отварят в
+	Projects folder	Папка за проекти
+	Import starts in	Импортирането започва в
+	Import folder	Папка за импортиране
+	Export starts in	Експортирането започва в
+	Export folder	Папка за експортиране
+	Capture folder	Папка за записи
+	Temporary files folder	Папка за временни файлове
+	Last used folder	Последно използвана папка
+	Pinned folder	Закрепена папка
+	Next to the project	До проекта
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Празна папка означава по подразбиране: до проекта за записите, папката на кеша за временните файлове.
+	Image editor	Редактор на изображения
+	Audio editor	Аудиоредактор
+	Animation editor	Редактор на анимации
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„Редактиране на оригинала“ отваря файла с програмата за неговия тип. Празен път означава програмата по подразбиране на системата.
+	System default	По подразбиране в системата
+	Find in PATH	Търсене в PATH
+	Choose a program	Избор на програма
+	Not found	Не е намерена
+	Found	Намерена
+	This folder does not exist; the dialog starts in its own folder.	Тази папка не съществува; диалогът започва в собствената си папка.

@@ -5170,3 +5170,29 @@
 	{n} regions removed	{n} regiones quitadas
 	{n} silent regions, {s} s in all	{n} regiones silenciosas, {s} s en total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duración
+	System	Sistema
+	Locations	Ubicaciones
+	External Programs	Programas externos
+	Projects start in	Los proyectos empiezan en
+	Projects folder	Carpeta de proyectos
+	Import starts in	La importación empieza en
+	Import folder	Carpeta de importación
+	Export starts in	La exportación empieza en
+	Export folder	Carpeta de exportación
+	Capture folder	Carpeta de captura
+	Temporary files folder	Carpeta de archivos temporales
+	Last used folder	Última carpeta usada
+	Pinned folder	Carpeta fijada
+	Next to the project	Junto al proyecto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Una carpeta vacía significa la predeterminada: junto al proyecto para las capturas, la carpeta de caché para los archivos temporales.
+	Image editor	Editor de imágenes
+	Audio editor	Editor de audio
+	Animation editor	Editor de animación
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Editar original abre un archivo con el programa de su tipo. Una ruta vacía significa el programa predeterminado del sistema.
+	System default	Predeterminado del sistema
+	Find in PATH	Buscar en PATH
+	Choose a program	Elegir un programa
+	Not found	No encontrado
+	Found	Encontrado
+	This folder does not exist; the dialog starts in its own folder.	Esta carpeta no existe; el cuadro de diálogo empieza en su propia carpeta.
