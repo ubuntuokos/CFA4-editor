@@ -5352,3 +5352,17 @@ export.summary	Low	düşük
 	Notify	Bildir
 	Open the Media Browser	Medya Tarayıcısını aç
 	When a camera card is inserted:	Bir kamera kartı takıldığında:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dosya olarak erişilebilir
+	No access	Erişim yok
+	No access to {name}	{name} için erişim yok
+	Product	Ürün
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	USB aygıtları okunamadı: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem bunu dosya olarak bağlamadı; GNOME tabanlı masaüstlerinde dosya yöneticisini açmak bağlar.
+	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
+	USB device {id}	USB aygıtı {id}
+	USB ids	USB kimlikleri
+	User access	Kullanıcı erişimi
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} için erişiminiz yok. Bu erişimi veren udev kuralı dağıtımın {package} paketiyle gelir; kurduktan sonra aygıtı çıkarıp yeniden takın.
+	{count} USB camera(s) or phone(s) found	{count} USB kamera veya telefon bulundu

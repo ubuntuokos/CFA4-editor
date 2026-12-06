@@ -5353,3 +5353,17 @@ export.summary	Low	төмен
 	Notify	Хабарлау
 	Open the Media Browser	Медиа шолғышын ашу
 	When a camera card is inserted:	Камера картасы салынғанда:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Файлдар ретінде қолжетімді
+	No access	Қатынау жоқ
+	No access to {name}	{name} құрылғысына қатынау жоқ
+	Product	Өнім
+	Protocol	Хаттама
+	Reading the USB devices failed: {error}	USB құрылғыларын оқу сәтсіз аяқталды: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Жүйе оны файлдар ретінде тіркемеген; GNOME негізіндегі жұмыс үстелдерінде файл менеджерін ашу оны тіркейді.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB құрылғысы {id}
+	USB ids	USB идентификаторлары
+	User access	Пайдаланушы қатынауы
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} құрылғысына қатынауыңыз жоқ. Оны беретін udev ережесі дистрибутивтің {package} бумасымен келеді; орнатқаннан кейін құрылғыны ажыратып, қайта қосыңыз.
+	{count} USB camera(s) or phone(s) found	Табылған USB камералар немесе телефондар: {count}

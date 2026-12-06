@@ -5354,3 +5354,17 @@ export.summary	Low	nizka
 	Notify	Obvesti
 	Open the Media Browser	Odpri brskalnik medijev
 	When a camera card is inserted:	Ko je vstavljena kartica kamere:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Na voljo kot datoteke
+	No access	Ni dostopa
+	No access to {name}	Ni dostopa do {name}
+	Product	Izdelek
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Branje naprav USB ni uspelo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem je ni priklopil kot datoteke; na namizjih, ki temeljijo na GNOME, jo priklopi odprtje upravljalnika datotek.
+	USB camera / phone (PTP/MTP)	Kamera / telefon USB (PTP/MTP)
+	USB device {id}	Naprava USB {id}
+	USB ids	ID-ji USB
+	User access	Uporabniški dostop
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nimate dostopa do {node}. Pravilo udev, ki ga dodeli, prinese paket distribucije {package}; po namestitvi napravo izklopite in jo znova priklopite.
+	{count} USB camera(s) or phone(s) found	Najdene kamere ali telefoni USB: {count}

@@ -5351,3 +5351,17 @@
 	Notify	Notifica
 	Open the Media Browser	Apri il browser dei media
 	When a camera card is inserted:	Quando viene inserita una scheda della fotocamera:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Disponibile come file
+	No access	Nessun accesso
+	No access to {name}	Nessun accesso a {name}
+	Product	Prodotto
+	Protocol	Protocollo
+	Reading the USB devices failed: {error}	Lettura dei dispositivi USB non riuscita: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Il sistema non lo ha montato come file; sui desktop basati su GNOME, aprire il file manager lo monta.
+	USB camera / phone (PTP/MTP)	Fotocamera / telefono USB (PTP/MTP)
+	USB device {id}	Dispositivo USB {id}
+	USB ids	ID USB
+	User access	Accesso dell’utente
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Non hai accesso a {node}. La regola udev che lo concede è fornita dal pacchetto {package} della distribuzione; dopo averlo installato, scollega il dispositivo e ricollegalo.
+	{count} USB camera(s) or phone(s) found	{count} fotocamera/e o telefono/i USB trovati

@@ -5353,3 +5353,17 @@ export.summary	Low	låg
 	Notify	Meddela
 	Open the Media Browser	Öppna mediebläddraren
 	When a camera card is inserted:	När ett kamerakort sätts i:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tillgänglig som filer
+	No access	Ingen åtkomst
+	No access to {name}	Ingen åtkomst till {name}
+	Product	Produkt
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Det gick inte att läsa USB-enheterna: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har inte monterat den som filer; på GNOME-baserade skrivbord monteras den när filhanteraren öppnas.
+	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
+	USB device {id}	USB-enhet {id}
+	USB ids	USB-id
+	User access	Användaråtkomst
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ingen åtkomst till {node}. Udev-regeln som ger den följer med distributionens paket {package}; koppla ur enheten och anslut den igen efter installationen.
+	{count} USB camera(s) or phone(s) found	{count} USB-kamera/-or eller telefon/-er hittades

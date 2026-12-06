@@ -5358,3 +5358,17 @@
 	Notify	Benachrichtigen
 	Open the Media Browser	Medienbrowser öffnen
 	When a camera card is inserted:	Wenn eine Kamerakarte eingelegt wird:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Als Dateien verfügbar
+	No access	Kein Zugriff
+	No access to {name}	Kein Zugriff auf {name}
+	Product	Produkt
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Lesen der USB-Geräte fehlgeschlagen: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Das System hat es nicht als Dateien eingebunden; auf GNOME-basierten Desktops bindet das Öffnen des Dateimanagers es ein.
+	USB camera / phone (PTP/MTP)	USB-Kamera / Telefon (PTP/MTP)
+	USB device {id}	USB-Gerät {id}
+	USB ids	USB-IDs
+	User access	Benutzerzugriff
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sie haben keinen Zugriff auf {node}. Die udev-Regel, die ihn gewährt, kommt mit dem Paket {package} der Distribution; ziehen Sie das Gerät nach der Installation ab und schließen Sie es erneut an.
+	{count} USB camera(s) or phone(s) found	{count} USB-Kamera(s) oder Telefon(e) gefunden
