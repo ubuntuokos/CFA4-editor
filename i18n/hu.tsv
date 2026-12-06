@@ -5284,3 +5284,9 @@ export.summary	Low	alacsony
 	{count} file system(s) found	{count} fájlrendszer található
 	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
 	{size} free	{size} szabad
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Automatikus: az a kijelző, amelyen az ablak van. A nem csatlakoztatott kijelző Automatikusnak számít.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Automatikus: {gb} GB vagy a lemez {percent}%-a, amelyik nagyobb.
+	Full-screen playback display:	Teljes képernyős lejátszás kijelzője:
+	Warn when free space is below:	Figyelmeztetés, ha a szabad hely kevesebb, mint:
+	{name} (not connected)	{name} (nincs csatlakoztatva)

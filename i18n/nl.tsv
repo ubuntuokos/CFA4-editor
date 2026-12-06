@@ -5279,3 +5279,9 @@ export.summary	Low	laag
 	{count} file system(s) found	{count} bestandssyste(e)m(en) gevonden
 	{free} free on the media cache disk	{free} vrij op de schijf van de mediacache
 	{size} free	{size} vrij
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: het scherm waarop het venster staat. Een niet-aangesloten scherm telt als Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB of {percent} % van de schijf, wat groter is.
+	Full-screen playback display:	Scherm voor afspelen op volledig scherm:
+	Warn when free space is below:	Waarschuwen als de vrije ruimte kleiner is dan:
+	{name} (not connected)	{name} (niet aangesloten)

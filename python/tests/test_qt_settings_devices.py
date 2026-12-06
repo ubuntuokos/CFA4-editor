@@ -33,9 +33,15 @@ VOLUMES = [
 
 
 class Engine(StubEngine):
+    values: dict[str, Any] = {"memory": {"frameCacheMb": 512}, "displays": {"fullscreenPlayback": "auto"}, "storage": {"lowSpaceGb": 0}}
+
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         answers = {"mediaCache.info": {"location": "/media/work/cache"}, "file.autoSaveStatus": {"autoSaveDir": "/home/u/.local/share/cfa4/auto"},
                    "project.inspect": {"path": "/media/work/film/film.fcproj"}}
+        if command == "prefs.get" and on_reply:
+            self.sent.append((command, params or {}))
+            on_reply({"values": self.values}, None)
+            return len(self.sent)
         if command in answers:
             self.sent.append((command, params or {}))
             on_reply(answers[command], None)
@@ -151,3 +157,27 @@ def test_schema_has_the_pages() -> None:
 
     groups = dict((g["id"], [c["id"] for c in pages]) for g, pages in arrange(SCHEMA) if g is not None)
     assert groups["hardware"][:4] == ["hardwareOverview", "accelerators", "displays", "storage"]
+
+
+def test_fullscreen_display_and_threshold_settings(app: Any) -> None:
+    """CFA4-SETTINGS-HW-004 R4: the two Qt-only preferences are drafts on the Settings tabs."""
+    eng = Engine()
+    eng.values = {"displays": {"fullscreenPlayback": "DP-9"}, "storage": {"lowSpaceGb": 0}}
+    d = PreferencesDialog(None, eng, "displays", displays=lambda: list(DISPLAYS), mounts=lambda: list(VOLUMES))
+    combo = find(d, QtWidgets.QComboBox, "settings.displays.fullscreenPlayback")
+    assert [combo.itemText(i) for i in range(combo.count())] == ["Auto", "Eizo CS2740 (DP-1)", "Dell U2720Q (HDMI-1)", "DP-9 (not connected)"]
+    assert combo.currentIndex() == 3
+    combo.setCurrentIndex(2)
+    assert d.values["displays"]["fullscreenPlayback"] == "HDMI-1"
+    d.select_page("storage")
+    find(d, QtWidgets.QWidget, "settings.storage.page").select("/")
+    spin = find(d, QtWidgets.QSpinBox, "settings.storage.lowSpaceGb")
+    assert spin.value() == 0 and spin.specialValueText() == "Auto" and spin.maximum() == 100_000
+    spin.setValue(200)
+    assert d.values["storage"]["lowSpaceGb"] == 200
+    d.select_page("general")
+    d.select_page("storage")
+    lst = find(d, QtWidgets.QListWidget, "settings.storage.page.list")
+    assert lst.item(0).text().startswith("System (/)\n⚠ 120.0 GB free")  # under the 200 GB threshold now
+    assert find(d, QtWidgets.QLabel, "settings.storage.threshold").text() == "CFA4 warns below 200.0 GB free."
+    d.close()

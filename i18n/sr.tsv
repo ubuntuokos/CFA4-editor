@@ -5279,3 +5279,9 @@ export.summary	Low	низак
 	{count} file system(s) found	Пронађени системи датотека: {count}
 	{free} free on the media cache disk	{free} слободно на диску кеша медија
 	{size} free	{size} слободно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Ауто: екран на коме је прозор. Неповезан екран рачуна се као Ауто.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Ауто: {gb} GB или {percent} % диска, шта је веће.
+	Full-screen playback display:	Екран за репродукцију преко целог екрана:
+	Warn when free space is below:	Упозори када је слободног простора мање од:
+	{name} (not connected)	{name} (није повезан)

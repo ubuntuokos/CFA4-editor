@@ -5288,3 +5288,9 @@
 	{count} file system(s) found	{count} 個のファイルシステムが見つかりました
 	{free} free on the media cache disk	メディアキャッシュのディスクの空き: {free}
 	{size} free	空き {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動: ウィンドウがあるディスプレイ。接続されていないディスプレイは自動として扱います。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動: {gb} GB またはディスクの {percent}% のうち大きい方。
+	Full-screen playback display:	フルスクリーン再生のディスプレイ:
+	Warn when free space is below:	空き容量がこれを下回ると警告:
+	{name} (not connected)	{name} (未接続)

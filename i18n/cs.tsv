@@ -5279,3 +5279,9 @@ export.summary	Low	nízká
 	{count} file system(s) found	Nalezené souborové systémy: {count}
 	{free} free on the media cache disk	{free} volných na disku mezipaměti médií
 	{size} free	{size} volných
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: displej, na kterém je okno. Nepřipojený displej se počítá jako Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB nebo {percent} % disku, podle toho, co je víc.
+	Full-screen playback display:	Displej pro přehrávání na celou obrazovku:
+	Warn when free space is below:	Upozornit, když je volného místa méně než:
+	{name} (not connected)	{name} (nepřipojen)

@@ -5279,3 +5279,9 @@ export.summary	Low	thấp
 	{count} file system(s) found	Tìm thấy {count} hệ thống tệp
 	{free} free on the media cache disk	Còn trống {free} trên đĩa bộ nhớ đệm phương tiện
 	{size} free	Còn trống {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Tự động: màn hình đang chứa cửa sổ. Màn hình không kết nối được coi là Tự động.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Tự động: {gb} GB hoặc {percent}% dung lượng đĩa, lấy giá trị lớn hơn.
+	Full-screen playback display:	Màn hình phát toàn màn hình:
+	Warn when free space is below:	Cảnh báo khi dung lượng trống dưới:
+	{name} (not connected)	{name} (không kết nối)

@@ -5262,3 +5262,9 @@
 	{count} file system(s) found	Найдено файловых систем: {count}
 	{free} free on the media cache disk	{free} свободно на диске кэша медиа
 	{size} free	{size} свободно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: экран, на котором находится окно. Неподключённый экран считается «Авто».
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ или {percent} % диска, смотря что больше.
+	Full-screen playback display:	Экран для полноэкранного воспроизведения:
+	Warn when free space is below:	Предупреждать, когда свободно меньше:
+	{name} (not connected)	{name} (не подключён)
