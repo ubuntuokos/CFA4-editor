@@ -5,17 +5,23 @@
 //! (decisions D11, 6/14, 6/15, 6/23). Only reading; the engine decides what the values mean
 //! (manual setting, then the Learn calibration, then these).
 //!
-//! - **KDE** ([`kcminputrc_path`], [`parse_kconfig`], [`kde_lookup`]): `kcminputrc`, group
-//!   `[Libinput][<vendor dec>][<product dec>][<name>]`, keys `LeftHanded` and
-//!   `MiddleButtonEmulation`. A key missing there comes from `[Libinput][Defaults][Pointer]`
-//!   (or `[Libinput][Defaults]` when it has no `Pointer` group), as KWin's
-//!   `Connection::applyDeviceConfig` and `Device::defaultValue` do (kwin v6.6.7
+//! - **KDE** ([`kcminputrc_path`], [`kcminputrc_system_paths`], [`parse_kconfig`], [`merge_kconfig`],
+//!   [`kde_lookup`]): `kcminputrc`, group `[Libinput][<vendor dec>][<product dec>][<name>]`, keys
+//!   `LeftHanded` and `MiddleButtonEmulation`. A key missing there comes from
+//!   `[Libinput][Defaults][Pointer]` (or `[Libinput][Defaults]` when it has no `Pointer` group), as
+//!   KWin's `Connection::applyDeviceConfig` and `Device::defaultValue` do (kwin v6.6.7
 //!   `connection.cpp` 701–716, `device.h` 361–367), then libinput's default: not left-handed
-//!   (`evdev_left_handed_get_default`, libinput `src/evdev.c` 732), and middle emulation off
-//!   when the node has `BTN_MIDDLE` (`evdev-fallback.c` 1884–1899). In Flatpak the host file is
-//!   `$HOST_XDG_CONFIG_HOME/kcminputrc`, else `$HOME/.config/kcminputrc`; the sandbox's own
-//!   `XDG_CONFIG_HOME` is never used for it (6/23). A missing, unreadable, too large or binary
-//!   file is "unknown", not an error.
+//!   (`evdev_left_handed_get_default`, libinput `src/evdev.c` 732), and middle emulation off when
+//!   the node has `BTN_MIDDLE` (`evdev-fallback.c` 1884–1899). The user file follows 6/23
+//!   ([`kcminputrc_path`]). Under it, KConfig also cascades `$XDG_CONFIG_DIRS/kcminputrc` (default
+//!   `/etc/xdg`; in Flatpak `$HOST_XDG_CONFIG_DIRS` when set, else `$XDG_CONFIG_DIRS`, else
+//!   `/etc/xdg` if that file is already visible — no new Flatpak permission). The user file wins
+//!   per key, except a lower-layer `[$i]` (group, key, or file-level empty header) which KConfig
+//!   treats as immutable (`kconfigini.cpp` 132–162, 198–205; `kconfigdata.cpp` 96–114;
+//!   `kconfig.cpp` 987–1021, 1058–1082; KDE/kconfig `7667f34a`). Group names, keys and values use
+//!   KConfig's escapes (`\\`, `\s`, `\t`, `\n`, `\r`, `\xNN`, and the `\\;` / `\\,`
+//!   keep-as-is forms) as `printableToString` / `charFromHex` do (`kconfigini.cpp` 718–809). A
+//!   missing, unreadable, too large or binary file is skipped ("unknown" when no layer remains).
 //! - **GNOME** ([`GnomeProbe`], best effort, 6/15): `/usr/bin/gsettings get
 //!   org.gnome.desktop.peripherals.mouse left-handed` outside Flatpak only, in a background
 //!   thread with a time limit, at most every [`GNOME_REFRESH`]; in Flatpak "unknown" (no dconf
@@ -72,25 +78,77 @@ pub fn desktop_from(xdg_current_desktop: Option<&str>) -> Desktop {
     Desktop::Other
 }
 
-/// The host's `kcminputrc` (plan 9.6, decision 6/23): in Flatpak `$HOST_XDG_CONFIG_HOME` when
-/// set, outside it `$XDG_CONFIG_HOME`, else `$HOME/.config`. Only absolute values count (the XDG
-/// base directory rule); `None` without a usable `HOME`.
+/// The host's user-level `kcminputrc` (plan 9.6, decision 6/23): in Flatpak `$HOST_XDG_CONFIG_HOME`
+/// when set, outside it `$XDG_CONFIG_HOME`, else `$HOME/.config`. Only absolute values count (the
+/// XDG base directory rule); `None` without a usable `HOME`.
 pub fn kcminputrc_path(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let absolute = |name: &str| env(name).filter(|v| v.starts_with('/')).map(PathBuf::from);
     let base = if in_flatpak { absolute("HOST_XDG_CONFIG_HOME") } else { absolute("XDG_CONFIG_HOME") };
     base.or_else(|| absolute("HOME").map(|home| home.join(".config"))).map(|dir| dir.join("kcminputrc"))
 }
 
+/// System-level `kcminputrc` paths in XDG preference order (first is higher priority), as
+/// `QStandardPaths::locateAll(GenericConfigLocation, "kcminputrc")` lists them after the user file
+/// (`kconfig.cpp` 996–1004). `$XDG_CONFIG_DIRS` is a colon-separated list of absolute directories;
+/// when unset the default is `/etc/xdg`. In Flatpak `$HOST_XDG_CONFIG_DIRS` is preferred when set
+/// (same pattern as 6/23's `HOST_XDG_CONFIG_HOME`); otherwise the sandbox's `$XDG_CONFIG_DIRS`, then
+/// `/etc/xdg`. A path is only *used* when the file is readable — no new Flatpak permission is
+/// requested. Duplicates are dropped, first occurrence kept.
+pub fn kcminputrc_system_paths(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
+    let raw = if in_flatpak { env("HOST_XDG_CONFIG_DIRS").or_else(|| env("XDG_CONFIG_DIRS")) } else { env("XDG_CONFIG_DIRS") };
+    let list = raw.unwrap_or_else(|| "/etc/xdg".into());
+    let mut out = Vec::new();
+    for dir in list.split(':') {
+        if !dir.starts_with('/') {
+            continue;
+        }
+        let path = PathBuf::from(dir).join("kcminputrc");
+        if !out.contains(&path) {
+            out.push(path);
+        }
+    }
+    out
+}
+
+/// Absolute `kcminputrc` layers, lowest priority first (system dirs reversed, then the 6/23 user
+/// file), ready for [`merge_kconfig`]. The user path is last even when it also appears in the
+/// system list.
+pub fn kcminputrc_layers(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
+    let mut paths: Vec<PathBuf> = kcminputrc_system_paths(in_flatpak, env).into_iter().rev().collect();
+    if let Some(user) = kcminputrc_path(in_flatpak, env) {
+        paths.retain(|p| p != &user);
+        paths.push(user);
+    }
+    paths
+}
+
+/// One KConfig entry and whether a `[$i]` flag made it immutable.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct KEntry {
+    value: String,
+    immutable: bool,
+}
+
+/// Entries of one group path, and whether `[Group][$i]` made the group immutable.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct KGroup {
+    entries: BTreeMap<String, KEntry>,
+    immutable: bool,
+}
+
 /// A KConfig file: entries by group path (`["Libinput", "1133", "49271", "name"]`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct KConfig {
-    groups: BTreeMap<Vec<String>, BTreeMap<String, String>>,
+    groups: BTreeMap<Vec<String>, KGroup>,
+    /// Set when the file contains a `[$i]` header with no group name (`kconfigini.cpp` 132–138,
+    /// 295): later, higher-priority files must not be applied (`kconfig.cpp` 1017–1020, 1060–1062).
+    file_immutable: bool,
 }
 
 impl KConfig {
     pub fn get(&self, group: &[&str], key: &str) -> Option<&str> {
         let path: Vec<String> = group.iter().map(|s| (*s).to_string()).collect();
-        self.groups.get(&path).and_then(|entries| entries.get(key)).map(String::as_str)
+        self.groups.get(&path).and_then(|g| g.entries.get(key)).map(|e| e.value.as_str())
     }
 
     /// KConfig's `hasGroup`: the group or one of its subgroups has an entry.
@@ -99,65 +157,161 @@ impl KConfig {
     }
 }
 
-/// KConfig's escapes in group names and values: `\\`, `\s`, `\t`, `\n`, `\r`, `\xNN`.
-fn unescape(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut chars = text.chars();
-    while let Some(c) = chars.next() {
-        if c != '\\' {
-            out.push(c);
+/// Overlays `higher` onto `lower` the way `KEntryMap::setEntry` does when KConfig reads the next
+/// file (`kconfigdata.cpp` 96–114): an already immutable key or group is left unchanged; a
+/// `[$i]` group or file in `higher` then locks the result against any file after this one.
+pub fn merge_kconfig(mut lower: KConfig, higher: KConfig) -> KConfig {
+    if lower.file_immutable {
+        return lower;
+    }
+    for (path, group) in higher.groups {
+        let dest = lower.groups.entry(path).or_default();
+        if dest.immutable {
             continue;
         }
-        match chars.next() {
-            Some('\\') => out.push('\\'),
-            Some('s') => out.push(' '),
-            Some('t') => out.push('\t'),
-            Some('n') => out.push('\n'),
-            Some('r') => out.push('\r'),
-            Some('x') => {
-                let hex: String = chars.by_ref().take(2).collect();
-                match u8::from_str_radix(&hex, 16) {
-                    Ok(b) if b.is_ascii() => out.push(char::from(b)),
-                    _ => {
-                        out.push_str("\\x");
-                        out.push_str(&hex);
-                    }
+        for (key, entry) in group.entries {
+            match dest.entries.get(&key) {
+                Some(prev) if prev.immutable => {}
+                _ => {
+                    dest.entries.insert(key, entry);
                 }
             }
-            Some(other) => {
-                out.push('\\');
-                out.push(other);
-            }
-            None => out.push('\\'),
+        }
+        if group.immutable {
+            dest.immutable = true;
         }
     }
-    out
+    lower.file_immutable = higher.file_immutable;
+    lower
 }
 
-/// `[A][B][C]` → `["A", "B", "C"]`; a trailing `[$i]` (immutable) is dropped. `None` when the
-/// header is not well formed.
-fn parse_header(line: &str) -> Option<Vec<String>> {
+/// Reads the layers in order (lowest priority first) and merges them. Missing, unreadable, too
+/// large or binary files are skipped. `None` when no layer could be read. A file-level `[$i]`
+/// stops later (higher-priority) files, as `parseSystemConfigFiles` / `parseUserConfigFiles` do.
+pub fn read_kconfig_layers(paths_low_to_high: &[PathBuf]) -> Option<KConfig> {
+    let mut acc: Option<KConfig> = None;
+    for path in paths_low_to_high {
+        let Some(next) = read_kconfig(path) else { continue };
+        acc = Some(match acc.take() {
+            None => next,
+            Some(lower) => merge_kconfig(lower, next),
+        });
+        if acc.as_ref().is_some_and(|cfg| cfg.file_immutable) {
+            break;
+        }
+    }
+    acc
+}
+
+/// KConfig's `printableToString` / `charFromHex` (`kconfigini.cpp` 718–809, KDE/kconfig `7667f34a`).
+/// Works on bytes, then interprets the result as UTF-8 (KConfig uses `QString::fromUtf8` for group
+/// names). Known escapes: `\\`, `\s`, `\t`, `\n`, `\r`, `\xNN` (any byte, invalid hex → `x`,
+/// a truncated `\x` → `x`). `\\;` and `\\,` are kept as-is (the `.desktop` forms at 779–790).
+/// An unknown escape keeps the backslash and the following byte, and the rest of the string is
+/// still decoded (KConfig warns and, for values, increments an error count but still stores the
+/// line; we do not abort the file).
+fn unescape(text: &str) -> String {
+    let src = text.as_bytes();
+    let mut out = Vec::with_capacity(src.len());
+    let mut i = 0;
+    while i < src.len() {
+        if src[i] != b'\\' {
+            out.push(src[i]);
+            i += 1;
+            continue;
+        }
+        i += 1;
+        if i >= src.len() {
+            out.push(b'\\');
+            break;
+        }
+        match src[i] {
+            b's' => out.push(b' '),
+            b't' => out.push(b'\t'),
+            b'n' => out.push(b'\n'),
+            b'r' => out.push(b'\r'),
+            b'\\' => out.push(b'\\'),
+            b';' => {
+                out.push(b'\\');
+                out.push(b';');
+            }
+            b',' => {
+                out.push(b'\\');
+                out.push(b',');
+            }
+            b'x' => {
+                if i + 2 < src.len() {
+                    let hex = [src[i + 1], src[i + 2]];
+                    i += 2;
+                    match u8::from_str_radix(std::str::from_utf8(&hex).unwrap_or(""), 16) {
+                        Ok(b) => out.push(b),
+                        Err(_) => out.push(b'x'),
+                    }
+                } else {
+                    out.push(b'x');
+                    break;
+                }
+            }
+            other => {
+                out.push(b'\\');
+                out.push(other);
+            }
+        }
+        i += 1;
+    }
+    match String::from_utf8(out) {
+        Ok(s) => s,
+        Err(err) => String::from_utf8_lossy(err.as_bytes()).into_owned(),
+    }
+}
+
+/// A well-formed `[A][B]` header. A trailing `[$i]` (exactly `$i`, last bracket, as
+/// `kconfigini.cpp` 132–140) is a flag, not a path component: with no group name it marks the
+/// whole file immutable, otherwise the group.
+struct Header {
+    path: Vec<String>,
+    group_immutable: bool,
+    file_immutable: bool,
+}
+
+/// `[A][B][C]` → `["A", "B", "C"]`. `None` when the header is not well formed.
+fn parse_header(line: &str) -> Option<Header> {
     let mut rest = line;
     let mut path = Vec::new();
+    let mut group_immutable = false;
+    let mut file_immutable = false;
     while !rest.is_empty() {
         let inner = rest.strip_prefix('[')?;
         let end = inner.find(']')?;
-        path.push(unescape(inner.get(..end)?));
-        rest = inner.get(end + 1..)?.trim_end();
+        let part = inner.get(..end)?;
+        let after = inner.get(end + 1..)?.trim_end();
+        let last = after.is_empty();
+        if last && part == "$i" {
+            if path.is_empty() {
+                file_immutable = true;
+            } else {
+                group_immutable = true;
+            }
+        } else {
+            path.push(unescape(part));
+        }
+        rest = after;
     }
-    if path.last().is_some_and(|last| last.starts_with('$')) {
-        path.pop();
+    if path.is_empty() && !file_immutable {
+        return None;
     }
-    (!path.is_empty()).then_some(path)
+    Some(Header { path, group_immutable, file_immutable })
 }
 
 /// Parses KConfig text like KConfig does for these files: `#` comments, `[A][B]` group
 /// headers, `key=value` entries. Badly formed lines are skipped (KConfig warns and goes on);
 /// after a bad header the entries are skipped until the next good one. Localised (`key[de]`)
-/// and deleted (`key[$d]`) entries are skipped; other `[$x]` flags are dropped.
+/// and deleted (`key[$d]`) entries are skipped; a `[$i]` flag is kept as immutable (`kconfigini.cpp`
+/// 198–205). Keys and values are unescaped (`printableToString`, 218, 242, 268).
 pub fn parse_kconfig(text: &str) -> KConfig {
     let mut cfg = KConfig::default();
     let mut group: Option<Vec<String>> = Some(Vec::new());
+    let mut group_immutable = false;
     let mut count = 0usize;
     for raw in text.lines() {
         let line = raw.trim_start();
@@ -165,7 +319,29 @@ pub fn parse_kconfig(text: &str) -> KConfig {
             continue;
         }
         if line.starts_with('[') {
-            group = parse_header(line.trim_end());
+            match parse_header(line.trim_end()) {
+                Some(header) => {
+                    if header.file_immutable && header.path.is_empty() {
+                        cfg.file_immutable = true;
+                        group_immutable = true;
+                        // a bare `[$i]` does not change the current group (KConfig would set
+                        // fileOptionImmutable and leave currentGroup as the empty-name buffer).
+                        continue;
+                    }
+                    if header.file_immutable {
+                        cfg.file_immutable = true;
+                    }
+                    // Keys after `[Group][$i]` get EntryImmutable immediately (`kconfigini.cpp`
+                    // 113, 138–139, 186–187). The group marker is still applied so a later file
+                    // cannot add keys either (`immutableGroups`, 158–162, 290–293).
+                    group_immutable = cfg.file_immutable || header.group_immutable;
+                    if header.group_immutable {
+                        cfg.groups.entry(header.path.clone()).or_default().immutable = true;
+                    }
+                    group = Some(header.path);
+                }
+                None => group = None,
+            }
             continue;
         }
         let (Some(path), Some((key, value))) = (group.as_ref(), line.split_once('=')) else { continue };
@@ -174,12 +350,23 @@ pub fn parse_kconfig(text: &str) -> KConfig {
             Some(i) => (key.get(..i).unwrap_or(""), key.get(i..).unwrap_or("")),
             None => (key, ""),
         };
-        let skip = flags.split('[').filter_map(|f| f.strip_suffix(']')).any(|f| !f.starts_with('$') || f.contains('d'));
+        let flag_parts: Vec<&str> = flags.split('[').filter_map(|f| f.strip_suffix(']')).collect();
+        let skip = flag_parts.iter().any(|f| !f.starts_with('$') || f.contains('d'));
         if name.is_empty() || skip || count >= MAX_ENTRIES {
             continue;
         }
+        let immutable = group_immutable || flag_parts.iter().any(|f| f.starts_with('$') && f.contains('i'));
         count += 1;
-        cfg.groups.entry(path.clone()).or_default().insert(name.to_string(), unescape(value.trim()));
+        let dest = cfg.groups.entry(path.clone()).or_default();
+        dest.entries.insert(unescape(name), KEntry { value: unescape(value.trim()), immutable });
+    }
+    if cfg.file_immutable {
+        for group in cfg.groups.values_mut() {
+            group.immutable = true;
+            for entry in group.entries.values_mut() {
+                entry.immutable = true;
+            }
+        }
     }
     cfg
 }
@@ -364,17 +551,27 @@ pub struct NodeDesktop {
     pub middle_forced: bool,
 }
 
-/// Reads the desktop settings of the scanned nodes (one `kcminputrc` read per call).
+/// Reads the desktop settings of the scanned nodes (the KConfig layers once per call).
 pub struct DesktopReader {
     desktop: Desktop,
     in_flatpak: bool,
+    /// The 6/23 user file (highest priority).
     kcminputrc: Option<PathBuf>,
+    /// `$XDG_CONFIG_DIRS` files in preference order (first is higher priority).
+    kcminputrc_system: Vec<PathBuf>,
     gnome: GnomeProbe,
 }
 
 impl DesktopReader {
     pub fn new(desktop: Desktop, in_flatpak: bool, kcminputrc: Option<PathBuf>, gnome: GnomeProbe) -> Self {
-        DesktopReader { desktop, in_flatpak, kcminputrc, gnome }
+        DesktopReader { desktop, in_flatpak, kcminputrc, kcminputrc_system: Vec::new(), gnome }
+    }
+
+    /// System-level `kcminputrc` paths in preference order (first is higher priority). Additive;
+    /// the existing constructor still reads only the user file, so earlier tests stay as they are.
+    pub fn with_system_paths(mut self, paths: Vec<PathBuf>) -> Self {
+        self.kcminputrc_system = paths;
+        self
     }
 
     /// From this process's environment; Flatpak when `root/.flatpak-info` exists (as
@@ -384,6 +581,7 @@ impl DesktopReader {
         let env = |name: &str| std::env::var(name).ok();
         let desktop = desktop_from(env("XDG_CURRENT_DESKTOP").as_deref());
         DesktopReader::new(desktop, in_flatpak, kcminputrc_path(in_flatpak, &env), GnomeProbe::new(PathBuf::from(GSETTINGS), GNOME_TIMEOUT, GNOME_REFRESH))
+            .with_system_paths(kcminputrc_system_paths(in_flatpak, &env))
     }
 
     pub fn desktop(&self) -> Desktop {
@@ -392,7 +590,14 @@ impl DesktopReader {
 
     pub fn read_all(&mut self, nodes: &[PointerNode], now: Instant) -> Vec<NodeDesktop> {
         let kde = match self.desktop {
-            Desktop::Kde => self.kcminputrc.as_deref().and_then(read_kconfig),
+            Desktop::Kde => {
+                let mut paths: Vec<PathBuf> = self.kcminputrc_system.iter().rev().cloned().collect();
+                if let Some(user) = &self.kcminputrc {
+                    paths.retain(|p| p != user);
+                    paths.push(user.clone());
+                }
+                read_kconfig_layers(&paths)
+            }
             _ => None,
         };
         let gnome = match self.desktop {
@@ -449,6 +654,35 @@ mod tests {
     }
 
     #[test]
+    fn kcminputrc_system_paths_follow_xdg_config_dirs() {
+        let host = env_of(&[("XDG_CONFIG_DIRS", "/etc/xdg:/usr/share/xdg"), ("XDG_CONFIG_HOME", "/home/u/.xdg"), ("HOME", "/home/u")]);
+        assert_eq!(kcminputrc_system_paths(false, &host), vec![PathBuf::from("/etc/xdg/kcminputrc"), PathBuf::from("/usr/share/xdg/kcminputrc")]);
+        assert_eq!(
+            kcminputrc_layers(false, &host),
+            vec![PathBuf::from("/usr/share/xdg/kcminputrc"), PathBuf::from("/etc/xdg/kcminputrc"), PathBuf::from("/home/u/.xdg/kcminputrc")],
+            "lowest system dir first, user last"
+        );
+        let unset = env_of(&[("HOME", "/home/u")]);
+        assert_eq!(kcminputrc_system_paths(false, &unset), vec![PathBuf::from("/etc/xdg/kcminputrc")], "default /etc/xdg");
+        let relative = env_of(&[("XDG_CONFIG_DIRS", "relative:/etc/xdg:relative")]);
+        assert_eq!(kcminputrc_system_paths(false, &relative), vec![PathBuf::from("/etc/xdg/kcminputrc")], "relative entries dropped");
+        let flatpak_host = env_of(&[("HOST_XDG_CONFIG_DIRS", "/host/etc/xdg:/host/opt/xdg"), ("XDG_CONFIG_DIRS", "/sandbox/etc/xdg"), ("HOME", "/home/u")]);
+        assert_eq!(
+            kcminputrc_system_paths(true, &flatpak_host),
+            vec![PathBuf::from("/host/etc/xdg/kcminputrc"), PathBuf::from("/host/opt/xdg/kcminputrc")],
+            "Flatpak: HOST_XDG_CONFIG_DIRS wins"
+        );
+        let flatpak_sandbox = env_of(&[("XDG_CONFIG_DIRS", "/sandbox/etc/xdg"), ("HOME", "/home/u")]);
+        assert_eq!(kcminputrc_system_paths(true, &flatpak_sandbox), vec![PathBuf::from("/sandbox/etc/xdg/kcminputrc")]);
+        let flatpak_default = env_of(&[("HOME", "/home/u")]);
+        assert_eq!(
+            kcminputrc_system_paths(true, &flatpak_default),
+            vec![PathBuf::from("/etc/xdg/kcminputrc")],
+            "Flatpak with no DIRS set: /etc/xdg only if later visible"
+        );
+    }
+
+    #[test]
     fn the_desktop_comes_from_xdg_current_desktop() {
         assert_eq!(desktop_from(Some("KDE")), Desktop::Kde);
         assert_eq!(desktop_from(Some("ubuntu:GNOME")), Desktop::Gnome);
@@ -487,6 +721,118 @@ LeftHanded[de]=true
         let empty = kde_lookup(&parse_kconfig(""), 1, 2, "x", false);
         assert_eq!(empty.left_handed, DesktopSetting { value: Some(false), origin: Origin::LibinputDefault });
         assert_eq!(empty.middle_emulation.value, Some(true), "no BTN_MIDDLE: libinput emulates");
+    }
+
+    /// KConfig `printableToString` / `charFromHex` (`kconfigini.cpp` 718–809): group names, keys
+    /// and values all go through the same decoder, so a device name with `]` or a space matches.
+    #[test]
+    fn kconfig_escapes_in_group_names_keys_and_values() {
+        assert_eq!(unescape(r"Razer Naga\x5dPro"), "Razer Naga]Pro");
+        assert_eq!(unescape(r"Foo\sBar"), "Foo Bar");
+        assert_eq!(unescape(r"a\tb\nc\rd\\e"), "a\tb\nc\rd\\e");
+        assert_eq!(unescape(r"keep\;and\,please"), r"keep\;and\,please");
+        assert_eq!(unescape(r"\x"), "x", "truncated \\x becomes x");
+        assert_eq!(unescape(r"\xZZ"), "x", "invalid hex becomes x");
+        assert_eq!(unescape("end\\"), "end\\");
+        // \xC3\xA9 is UTF-8 é; a lone non-UTF-8 byte is replaced (fromUtf8).
+        assert_eq!(unescape(r"caf\xC3\xA9"), "café");
+        let cfg = parse_kconfig("[Libinput][1][2][Foo\\sBar]\nLeft\\x48anded=true\nMiddleButtonEmulation=off\\n\n");
+        assert_eq!(cfg.get(&["Libinput", "1", "2", "Foo Bar"], "LeftHanded"), Some("true"), "key \\x48 is H; group \\s is a space");
+        assert_eq!(cfg.get(&["Libinput", "1", "2", "Foo Bar"], "MiddleButtonEmulation"), Some("off\n"));
+        assert_eq!(kde_lookup(&cfg, 1, 2, "Foo Bar", true).left_handed, DesktopSetting { value: Some(true), origin: Origin::KdeDevice });
+    }
+
+    /// KConfig cascade (`kconfig.cpp` 987–1021, 1058–1082; `kconfigdata.cpp` 96–114): the user
+    /// file wins per key; a lower-layer `[$i]` (key, group, or file) is not overridden.
+    #[test]
+    fn kcminputrc_layers_give_the_user_file_precedence_except_immutable() {
+        let d = dir("layers");
+        let sys_lo = d.join("lo");
+        let sys_hi = d.join("hi");
+        let user = d.join("user");
+        assert!(std::fs::create_dir_all(&sys_lo).is_ok() && std::fs::create_dir_all(&sys_hi).is_ok() && std::fs::create_dir_all(&user).is_ok());
+        // lowest: Defaults and a locked key / locked group / ordinary device
+        assert!(
+            std::fs::write(
+                sys_lo.join("kcminputrc"),
+                "[Libinput][Defaults][Pointer]
+LeftHanded=true
+MiddleButtonEmulation=true
+
+[Libinput][1][2][LockedKey]
+LeftHanded[$i]=true
+
+[Libinput][1][2][LockedGroup][$i]
+LeftHanded=true
+
+[Libinput][1][2][Ordinary]
+LeftHanded=true
+MiddleButtonEmulation=true
+",
+            )
+            .is_ok()
+        );
+        // mid-priority system dir: would change Ordinary's middle emulation and Defaults
+        assert!(
+            std::fs::write(
+                sys_hi.join("kcminputrc"),
+                "[Libinput][Defaults][Pointer]
+LeftHanded=false
+
+[Libinput][1][2][Ordinary]
+MiddleButtonEmulation=false
+",
+            )
+            .is_ok()
+        );
+        // user: wins on Ordinary.LeftHanded; must not win on LockedKey / LockedGroup
+        assert!(
+            std::fs::write(
+                user.join("kcminputrc"),
+                "[Libinput][1][2][Ordinary]
+LeftHanded=false
+
+[Libinput][1][2][LockedKey]
+LeftHanded=false
+
+[Libinput][1][2][LockedGroup]
+LeftHanded=false
+MiddleButtonEmulation=false
+",
+            )
+            .is_ok()
+        );
+        let cfg = read_kconfig_layers(&[sys_lo.join("kcminputrc"), sys_hi.join("kcminputrc"), user.join("kcminputrc")]).expect("layers");
+        let ordinary = kde_lookup(&cfg, 1, 2, "Ordinary", true);
+        assert_eq!(ordinary.left_handed, DesktopSetting { value: Some(false), origin: Origin::KdeDevice }, "user wins per key");
+        assert_eq!(ordinary.middle_emulation, DesktopSetting { value: Some(false), origin: Origin::KdeDevice }, "higher system dir wins over lower");
+        let locked_key = kde_lookup(&cfg, 1, 2, "LockedKey", true);
+        assert_eq!(locked_key.left_handed, DesktopSetting { value: Some(true), origin: Origin::KdeDevice }, "[$i] key is not overridden");
+        let locked_group = kde_lookup(&cfg, 1, 2, "LockedGroup", true);
+        assert_eq!(locked_group.left_handed, DesktopSetting { value: Some(true), origin: Origin::KdeDevice }, "[$i] group is not overridden");
+        assert_eq!(
+            locked_group.middle_emulation,
+            DesktopSetting { value: Some(true), origin: Origin::KdeDefaults },
+            "no new key in an immutable group; Defaults from higher system"
+        );
+        // missing user file: the system layers still apply
+        let sys_only = read_kconfig_layers(&[sys_lo.join("kcminputrc"), sys_hi.join("kcminputrc"), user.join("missing")]).expect("system only");
+        assert_eq!(kde_lookup(&sys_only, 1, 2, "Ordinary", true).left_handed.value, Some(true));
+        // file-level [$i] on the lowest layer: later files must not apply (`kconfig.cpp` 1018–1020)
+        assert!(std::fs::write(sys_lo.join("file-i"), "[$i]\n[Libinput][1][2][Ordinary]\nLeftHanded=true\n").is_ok());
+        let locked_file = read_kconfig_layers(&[sys_lo.join("file-i"), sys_hi.join("kcminputrc"), user.join("kcminputrc")]).expect("file [$i]");
+        assert_eq!(kde_lookup(&locked_file, 1, 2, "Ordinary", true).left_handed.value, Some(true), "file-level [$i] stops later layers");
+        assert_eq!(kde_lookup(&locked_file, 1, 2, "Ordinary", true).middle_emulation.origin, Origin::LibinputDefault);
+        // the reader uses the same cascade
+        let gnome = || GnomeProbe::new(d.join("none"), Duration::from_millis(100), GNOME_REFRESH);
+        let mut reader = DesktopReader::new(Desktop::Kde, false, Some(user.join("kcminputrc")), gnome())
+            .with_system_paths(vec![sys_hi.join("kcminputrc"), sys_lo.join("kcminputrc")]);
+        let mut ordinary_node = node("a", "Ordinary", &[0x110, 0x111, 0x112]);
+        ordinary_node.key = crate::pointer_scan::device_key(3, 1, 2, "Ordinary", &ordinary_node.phys, "");
+        let got = reader.read_all(&[ordinary_node], Instant::now());
+        assert_eq!(got.first().map(|n| n.settings.left_handed.value), Some(Some(false)));
+        assert_eq!(got.first().map(|n| n.settings.middle_emulation.value), Some(Some(false)));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     /// Plan 9.6 tests (E5): a badly formed file. Bad lines are skipped; after a bad header its
