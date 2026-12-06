@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QTextCursor, QTextDocument
 from PySide6.QtWidgets import (
     QLabel,
@@ -65,6 +65,9 @@ def context_text(version: dict[str, Any]) -> str:
 
 class PlanReviewPanel(QWidget):
     """Plans list, outline, document and agent context. Read only."""
+
+    # Never emitted (the panel has no commands); the main window connects every panel's `command`.
+    command = Signal(str, dict)
 
     def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
         super().__init__(parent)
