@@ -31,7 +31,7 @@ from .commands import Command, parse_value
 from .i18n import fmt, tr
 
 PROJECT_FILTER = "CFA4 project (*.fcproj);;All files (*)"
-FRAME_FILTER = "PNG (*.png);;JPEG (*.jpg *.jpeg);;TIFF (*.tif *.tiff);;BMP (*.bmp)"
+FRAME_FILTER = "PNG (*.png);;JPEG (*.jpg *.jpeg);;TIFF (*.tif *.tiff);;BMP (*.bmp);;WebP (*.webp)"
 
 
 class ParamDialog(QDialog):
@@ -106,10 +106,10 @@ def path_params(
         if not path:
             return {"__cancel__": True}
         ext = Path(path).suffix.lower().lstrip(".")
-        fmt = {"jpg": "jpeg", "jpeg": "jpeg", "tif": "tiff", "tiff": "tiff", "bmp": "bmp", "png": "png"}.get(ext)
+        fmt = {"jpg": "jpeg", "jpeg": "jpeg", "tif": "tiff", "tiff": "tiff", "bmp": "bmp", "webp": "webp", "png": "png"}.get(ext)
         if fmt is None:
-            fmt = next((f for f in ("jpeg", "tiff", "bmp") if f.upper() in chosen.upper()), "png")
-            path += {"png": ".png", "jpeg": ".jpg", "tiff": ".tif", "bmp": ".bmp"}[fmt]
+            fmt = next((f for f in ("jpeg", "tiff", "bmp", "webp") if f.upper() in chosen.upper()), "png")
+            path += {"png": ".png", "jpeg": ".jpg", "tiff": ".tif", "bmp": ".bmp", "webp": ".webp"}[fmt]
             if Path(path).exists() and not confirm_replace(parent, tr("Export Frame"), path):
                 return {"__cancel__": True}
         return {"path": path, "format": fmt}

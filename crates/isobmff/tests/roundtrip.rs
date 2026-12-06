@@ -322,3 +322,51 @@ proptest! {
         prop_assert!(f.metadata.chapters.len() <= count);
     }
 }
+
+/// K14 of CFA4-LOSSLESS-MEDIA-TOOLS-001: the chapters of a finished file are replaced, nothing else moves.
+#[test]
+fn replace_chapters_changes_only_the_chpl_box() {
+    let build = |chapters: Vec<Chapter>, fast: bool| {
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.metadata = vec![("©nam".into(), "Title".into())];
+        opts.chapters = chapters;
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), opts).unwrap();
+        w.add_track(TrackConfig::new(entry(0), 1000)).unwrap();
+        for i in 0..3u8 {
+            w.write_sample(0, WriteSample { data: &[i, 1, 2, 3], duration: 40, composition_offset: 0, is_sync: i == 0 }).unwrap();
+        }
+        if fast { w.finish_faststart() } else { w.finish() }.unwrap().into_inner()
+    };
+    let old = vec![Chapter { start_100ns: 0, title: "old".into() }];
+    let new = vec![Chapter { start_100ns: 0, title: "Első".into() }, Chapter { start_100ns: 10_000_000, title: "Második".into() }];
+    let file = build(old, false);
+    let changed = replace_chapters(&file, &new).unwrap();
+    let a = open(file.as_slice()).unwrap();
+    let b = open(changed.as_slice()).unwrap();
+    assert_eq!(b.metadata.chapters, new);
+    // the title tag and every sample are untouched
+    assert_eq!(b.metadata.get("©nam"), a.metadata.get("©nam"));
+    assert_eq!(b.tracks[0].samples.len(), 3);
+    for i in 0..3 {
+        assert_eq!(b.read_sample(&changed.as_slice(), 0, i).unwrap(), a.read_sample(&file.as_slice(), 0, i).unwrap());
+    }
+    // the bytes before moov are the same file
+    let mdat_end = file.windows(4).position(|w| w == b"moov").unwrap() - 4;
+    assert_eq!(&changed[..mdat_end], &file[..mdat_end]);
+    // none: the chapters go, the title stays
+    let none = replace_chapters(&changed, &[]).unwrap();
+    let c = open(none.as_slice()).unwrap();
+    assert!(c.metadata.chapters.is_empty());
+    assert_eq!(c.metadata.get("©nam"), a.metadata.get("©nam"));
+    // a file without a udta gets one; a faststart file (moov first) is refused; garbage is an error
+    let plain = {
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+        w.add_track(TrackConfig::new(entry(0), 1000)).unwrap();
+        w.write_sample(0, WriteSample { data: &[9], duration: 40, composition_offset: 0, is_sync: true }).unwrap();
+        w.finish().unwrap().into_inner()
+    };
+    assert_eq!(open(replace_chapters(&plain, &new).unwrap().as_slice()).unwrap().metadata.chapters, new);
+    assert!(replace_chapters(&build(vec![], true), &new).is_err());
+    assert!(replace_chapters(b"not a file", &new).is_err());
+    assert!(replace_chapters(&[], &new).is_err());
+}

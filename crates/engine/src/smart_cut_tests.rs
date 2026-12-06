@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use crate::Session;
 
 #[derive(Default)]
-struct MemoryFiles(Mutex<BTreeMap<String, Vec<u8>>>);
+pub(crate) struct MemoryFiles(pub(crate) Mutex<BTreeMap<String, Vec<u8>>>);
 
 impl crate::Services for MemoryFiles {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
@@ -25,7 +25,7 @@ impl crate::Services for MemoryFiles {
 }
 
 /// 40 pictures of H.264 at 25 fps, an IDR every 10, no B-frames (PTS = picture number).
-fn source_mp4() -> Vec<u8> {
+pub(crate) fn source_mp4() -> Vec<u8> {
     source_mp4_of(40)
 }
 
@@ -57,13 +57,13 @@ fn source_mp4_of(n: usize) -> Vec<u8> {
     mux.finish().unwrap().into_inner()
 }
 
-fn session() -> (Session, Arc<MemoryFiles>) {
+pub(crate) fn session() -> (Session, Arc<MemoryFiles>) {
     let files = Arc::new(MemoryFiles::default());
     files.0.lock().unwrap().insert("clip.mp4".into(), source_mp4());
     (Session::new(files.clone()), files)
 }
 
-fn frame(n: i64) -> Value {
+pub(crate) fn frame(n: i64) -> Value {
     json!({"frame": n})
 }
 
@@ -379,4 +379,46 @@ fn repeated_exports_of_one_source_are_identical_and_follow_a_changed_source() {
     assert_eq!(a["frames"], 20);
     let err = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "late.mp4"})).unwrap_err().to_string();
     assert!(!files.0.lock().unwrap().contains_key("late.mp4"), "nothing is written for a range past the new end: {err}");
+}
+
+/// K14 of CFA4-LOSSLESS-MEDIA-TOOLS-001: the chapters inside the cut, shifted to its start, are in
+/// the cut file (read back by the demuxer, and by ffprobe when it is installed).
+#[test]
+fn the_cut_carries_the_chapters_that_start_inside_it_shifted() {
+    let (mut s, files) = session();
+    // a chapter every second: 0, 1, 2 s = frames 0, 25, 50 (40 pictures = 1.6 s, so 0 and 1 s exist)
+    let chapters = vec![
+        cfa4_isobmff::Chapter { start_100ns: 0, title: "Intro".into() },
+        cfa4_isobmff::Chapter { start_100ns: 4_000_000, title: "Early, 0.4 s".into() },
+        cfa4_isobmff::Chapter { start_100ns: 12_000_000, title: "Later, 1.2 s".into() },
+    ];
+    let with = cfa4_isobmff::replace_chapters(&source_mp4(), &chapters).unwrap();
+    files.0.lock().unwrap().insert("clip.mp4".into(), with);
+    // frames 10..30 = 0.4 s .. 1.2 s: "Early" (at 0.4 s) starts the cut, "Later" (1.2 s) is the exclusive end
+    let r = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "cut.mp4"})).unwrap();
+    assert_eq!(r["chapters"], 1);
+    let bytes = files.0.lock().unwrap().get("cut.mp4").cloned().unwrap();
+    let f = cfa4_isobmff::open(bytes.as_slice()).unwrap();
+    assert_eq!(f.metadata.chapters, vec![cfa4_isobmff::Chapter { start_100ns: 0, title: "Early, 0.4 s".into() }]);
+    // the cut is still the verified file it was
+    assert_eq!(f.tracks[0].samples.len(), 20);
+    // a wider cut keeps two, 0.2 s apart in the output where they were 0.8 s apart in the source
+    let r = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(0), "out": frame(40), "output": "all.mp4"})).unwrap();
+    assert_eq!(r["chapters"], 3);
+    let bytes = files.0.lock().unwrap().get("all.mp4").cloned().unwrap();
+    let got: Vec<(u64, String)> = cfa4_isobmff::open(bytes.as_slice()).unwrap().metadata.chapters.into_iter().map(|c| (c.start_100ns, c.title)).collect();
+    assert_eq!(got, chapters.iter().map(|c| (c.start_100ns, c.title.clone())).collect::<Vec<_>>());
+    // ffprobe, the external oracle, reads the same chapters from the cut file
+    if let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("smart cut chapters") {
+        let dir = std::env::temp_dir().join(format!("fc-cut-chapters-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cut.mp4");
+        std::fs::write(&path, files.0.lock().unwrap().get("cut.mp4").cloned().unwrap()).unwrap();
+        let out = std::process::Command::new(ffprobe).args(["-v", "error", "-of", "json", "-show_chapters"]).arg(&path).output().unwrap();
+        let v: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(v["chapters"].as_array().unwrap().len(), 1, "{v}");
+        assert_eq!(v["chapters"][0]["tags"]["title"], "Early, 0.4 s");
+        assert_eq!(v["chapters"][0]["start_time"], "0.000000");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
