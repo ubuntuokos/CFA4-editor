@@ -67,7 +67,7 @@ clip's `interchange` under the `cfa4` entry (no other program's key) and written
 under their own keys, with the same active key; that entry never goes into `metadata`. They count
 against the same 16 MB budget. A clip with only its default reference keeps nothing.
 
-Not kept yet: metadata on markers, transitions, effects and the active media reference. CFA4's own work has
+Not kept yet: metadata on markers, effects and the active media reference. CFA4's own work has
 no such keys, and an empty field is not written to the project file.
 
 ## Effects and transitions (OTIO-2.6)
@@ -80,7 +80,7 @@ no such keys, and an empty field is not written to the project file.
 | any other effect (any schema) | kept whole in the clip's `interchange` under `cfa4.effects`, named in the report, counted in the 16 MB budget | written back unchanged, once, also after a second trip through CFA4 |
 | `Transition` `SMPTE_Dissolve` | cross dissolve (audio: constant power) | `SMPTE_Dissolve` for the dissolves, else `Custom_Transition` |
 | `Transition` by name (`Dissolve`, `Cross Fade (0dB)`, `Wipe`, `Dip to Color Dissolve`, a CFA4 transition's name) | the matching CFA4 transition | its display name, with `metadata.cfa4.effect` |
-| any other transition | a dissolve, with a report entry | not kept yet: a transition has no `interchange` field in the project model |
+| any other transition | a dissolve, with a report entry | under its own `name` and `transition_type` (kept in the transition's `interchange` under `cfa4.transition`), with the other programs' `metadata` keys, also after a second trip through CFA4 |
 
 The intrinsic effects every item carries (motion, opacity, time remapping, volume, channel volume,
 panner) are not written as OTIO effects. Effects on tracks are not mapped.

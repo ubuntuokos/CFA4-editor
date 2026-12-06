@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "area": "commands",
+  "outOfScope": [],
+  "items": [
+    {
+      "path": "Begin Text Editing",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Export Frame",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Open Search",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Play from Playhead to Out Point",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Reveal Nested Sequence",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Select Clip at Playhead",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Select Find Box",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Show Program Transcript",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Toggle Audio During Scrubbing",
+      "source": "docs/keyboard.md"
+    },
+    {
+      "path": "Toggle Full Screen",
+      "source": "docs/keyboard.md"
+    }
+  ]
+}
