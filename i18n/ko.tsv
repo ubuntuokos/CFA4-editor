@@ -5279,3 +5279,29 @@
 	Full-screen playback display:	전체 화면 재생 디스플레이:
 	Warn when free space is below:	여유 공간이 다음보다 적으면 경고:
 	{name} (not connected)	{name} (연결 안 됨)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	후면
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4는 아직 카메라에서 녹화하지 않습니다. 녹화는 Live Studio와 함께 제공됩니다.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4는 스스로 아무것도 가져오지 않습니다. 미디어 브라우저에서 클립을 선택하세요.
+	Camera clips (CLIP)	카메라 클립 (CLIP)
+	Camera folders	카메라 폴더
+	Cameras & Card Readers	카메라 및 카드 리더
+	Cameras & Card Readers…	카메라 및 카드 리더…
+	External	외장
+	Front	전면
+	No camera, capture card or camera card found.	카메라, 캡처 카드 또는 카메라 카드를 찾을 수 없습니다.
+	Open in Media Browser	미디어 브라우저에서 열기
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	사진 및 비디오 카메라 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	읽기 전용: 시스템이 보고한 카메라와 캡처 카드, 연결된 카메라 카드입니다. CFA4는 여기서 카메라를 열지 않습니다.
+	Reading the cameras failed: {error}	카메라를 읽지 못했습니다: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	장치가 더 이상 연결되어 있지 않습니다.
+	The system reports no format.	시스템이 형식을 보고하지 않습니다.
+	{cameras} camera(s), {cards} camera card(s)	카메라 {cameras}대, 카메라 카드 {cards}개
+	{cameras} camera(s), {cards} camera card(s) found	카메라 {cameras}대, 카메라 카드 {cards}개 발견
+	{cards} camera card(s) found	카메라 카드 {cards}개 발견
+	{count} clip or photo file(s), {size}	클립 또는 사진 파일 {count}개, {size}

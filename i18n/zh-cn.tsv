@@ -5283,3 +5283,29 @@
 	Full-screen playback display:	全屏播放显示器：
 	Warn when free space is below:	可用空间低于此值时警告：
 	{name} (not connected)	{name}（未连接）
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	后置
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 尚不能从摄像机录制：录制功能将随 Live Studio 提供。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 不会自行导入任何内容：请在媒体浏览器中选择剪辑。
+	Camera clips (CLIP)	摄像机剪辑 (CLIP)
+	Camera folders	摄像机文件夹
+	Cameras & Card Readers	摄像机和读卡器
+	Cameras & Card Readers…	摄像机和读卡器…
+	External	外置
+	Front	前置
+	No camera, capture card or camera card found.	未找到摄像机、采集卡或摄像机存储卡。
+	Open in Media Browser	在媒体浏览器中打开
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	照相机和摄像机 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	只读：系统报告的摄像机和采集卡，以及已连接的摄像机存储卡。CFA4 不会在此打开任何摄像机。
+	Reading the cameras failed: {error}	读取摄像机失败：{error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	设备已断开连接。
+	The system reports no format.	系统未报告任何格式。
+	{cameras} camera(s), {cards} camera card(s)	{cameras} 台摄像机，{cards} 张摄像机存储卡
+	{cameras} camera(s), {cards} camera card(s) found	找到 {cameras} 台摄像机，{cards} 张摄像机存储卡
+	{cards} camera card(s) found	找到 {cards} 张摄像机存储卡
+	{count} clip or photo file(s), {size}	{count} 个剪辑或照片文件，{size}

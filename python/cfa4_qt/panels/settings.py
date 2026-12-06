@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
+from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
 from .settings_overview import OVERVIEW_PAGE, overview
@@ -90,6 +91,7 @@ MENU = (
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
+    (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
@@ -364,7 +366,9 @@ class PreferencesDialog(QDialog):
     def __init__(self, parent: QWidget | None, engine: Any, page: str = "general",
                  devices: Callable[[], dict[str, Any]] | None = None, memory: Callable[[], int] | None = None,
                  commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
-                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None) -> None:
+                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
+                 video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
+                 browse: Callable[[str], None] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -392,6 +396,9 @@ class PreferencesDialog(QDialog):
         self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
         self.local.open_page = self.select_page
         self.local.set_value = lambda k, v: self.set_value(k, v)
+        # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
+        self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots)
+        self.cameras.browse = browse
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
@@ -548,6 +555,7 @@ class PreferencesDialog(QDialog):
         self.hardware.load(ACCELERATORS_PAGE)
         self.local.load(DISPLAYS_PAGE)
         self.local.load(STORAGE_PAGE)
+        self.cameras.load(CAMERAS_PAGE)
         self.hardware.load(DECODING_PAGE)
         self.system.load()
         if self.overview_surfaces is not None or self._overview_asked:
@@ -574,6 +582,7 @@ class PreferencesDialog(QDialog):
         self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
         self.hardware.load(page)
         self.local.load(page)
+        self.cameras.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
         if page == OVERVIEW_PAGE:
@@ -926,6 +935,8 @@ class PreferencesDialog(QDialog):
             return self.local.displays_page(parent, _label)
         if name == STORAGE_PAGE:
             return self.local.storage_page(parent, _label)
+        if name == CAMERAS_PAGE:
+            return self.cameras.page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":

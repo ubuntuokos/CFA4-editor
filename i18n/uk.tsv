@@ -5268,3 +5268,29 @@
 	Full-screen playback display:	Екран для повноекранного відтворення:
 	Warn when free space is below:	Попереджати, коли вільно менше ніж:
 	{name} (not connected)	{name} (не під'єднано)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Задня
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 поки не записує з камер: запис з'явиться в Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 нічого не імпортує сам: виберіть кліпи в браузері медіа.
+	Camera clips (CLIP)	Кліпи камери (CLIP)
+	Camera folders	Теки камери
+	Cameras & Card Readers	Камери та кардрідери
+	Cameras & Card Readers…	Камери та кардрідери…
+	External	Зовнішня
+	Front	Передня
+	No camera, capture card or camera card found.	Не знайдено жодної камери, плати захоплення чи картки камери.
+	Open in Media Browser	Відкрити в браузері медіа
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото- і відеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Лише читання: камери та плати захоплення, про які повідомляє система, і під'єднані картки камер. CFA4 не відкриває тут жодної камери.
+	Reading the cameras failed: {error}	Не вдалося прочитати камери: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Пристрій більше не під'єднано.
+	The system reports no format.	Система не повідомляє жодного формату.
+	{cameras} camera(s), {cards} camera card(s)	Камер: {cameras}, карток камер: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Знайдено камер: {cameras}, карток камер: {cards}
+	{cards} camera card(s) found	Знайдено карток камер: {cards}
+	{count} clip or photo file(s), {size}	Файлів кліпів або фото: {count}, {size}
