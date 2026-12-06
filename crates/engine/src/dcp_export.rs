@@ -123,22 +123,30 @@ pub fn preflight(s: &Session, seq: cfa4_project::ItemId, settings: &ExportSettin
     }
     let res = DcpResolution::of(settings);
     let want = settings.frame_rate.unwrap_or(q.settings.frame_rate);
-    let got = cfa4_export::dcp_rate(res, want);
+    let got = cfa4_export::dcp_export_rate(settings, want);
     if (want.sane().as_f64() - got.as_f64()).abs() > 1e-6 {
         out.push(finding(
             "DCP.PRE.004",
             Severity::Warning,
-            format!("the frame rate {} is not a {} DCP rate; the package is written at {}", want.label(), res.id(), got.label()),
+            format!(
+                "the frame rate {} is not a {}{} DCP rate; the package is written at {}",
+                want.label(),
+                res.id(),
+                if cfa4_export::DcpStereo::of(settings).is_3d() { " 3D" } else { "" },
+                got.label()
+            ),
             Some("set the sequence to a DCI frame rate to avoid the conversion"),
         ));
     }
     let (cw, ch) = DcpAspect::of(settings).size(res);
-    let (w, h) = (f64::from(q.settings.width.max(1)), f64::from(q.settings.height.max(1)));
+    // a 3D DCP: one eye of the side-by-side or over/under frame fills the container
+    let (ew, eh) = cfa4_export::DcpStereo::of(settings).eye_size(q.settings.width, q.settings.height);
+    let (w, h) = (f64::from(ew.max(1)), f64::from(eh.max(1)));
     if ((w / h) / (f64::from(cw) / f64::from(ch)) - 1.0).abs() > 0.02 {
         out.push(finding(
             "DCP.PRE.005",
             Severity::Info,
-            format!("the {}x{} picture is scaled to fit the {cw}x{ch} container with black bars", q.settings.width, q.settings.height),
+            format!("the {ew}x{eh} picture is scaled to fit the {cw}x{ch} container with black bars"),
             Some("choose the container (flat, scope, full) that matches the picture"),
         ));
     }

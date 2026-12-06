@@ -55,6 +55,7 @@ WHOLE = (
     N_("Dolby Digital (AC-3)"),
     N_("HLS (HTTP Live Streaming)"),
     N_("DCP (Digital Cinema Package)"),
+    N_("3D (ST 429-10)"),
     N_("fragmented MP4 segments"),
     N_("Program Stream"),
     N_("Transport Stream"),

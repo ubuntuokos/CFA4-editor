@@ -438,6 +438,11 @@ pub struct PictureDesc {
     /// holding both field pictures). `None`: progressive frames. Type D-10 is always separate
     /// fields, field 1 first unless this says 2.
     pub field_dominance: Option<u8>,
+    /// [`Pattern::DCinema`] JPEG 2000 only: a stereoscopic picture track file (ST 429-10). Each
+    /// edit unit holds a left and a right frame, pushed in that order, with no fill between them
+    /// (clause 5); the descriptor's sample rate is twice the edit rate and it references the
+    /// Stereoscopic Picture Sub-Descriptor (Annex A).
+    pub stereo: bool,
 }
 
 impl PictureDesc {
@@ -468,6 +473,7 @@ impl PictureDesc {
             rgb: false,
             full_range: false,
             field_dominance: None,
+            stereo: false,
         }
     }
 
@@ -1175,6 +1181,11 @@ impl<W: Write + Seek> MxfWriter<W> {
             }
         }
         let n_essence = cfg.picture.is_some() as usize + cfg.sound.len() + cfg.iab.is_some() as usize;
+        if let Some(p) = cfg.picture.as_ref().filter(|p| p.stereo)
+            && (cfg.pattern != Pattern::DCinema || !matches!(p.coding, PictureCoding::J2k { .. }) || p.color != ColorSpace::DcdmXyz)
+        {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "stereoscopic pictures are only written as a D-Cinema JPEG 2000 track file (ST 429-10)"));
+        }
         if cfg.iab.is_some() && cfg.pattern != Pattern::DCinema {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "immersive audio data is only written as a D-Cinema track file"));
         }
@@ -1618,6 +1629,11 @@ impl<W: Write + Seek> MxfWriter<W> {
         self.cfg.picture.is_some() || self.cfg.iab.is_some()
     }
 
+    /// A stereoscopic picture track file (ST 429-10).
+    fn stereo(&self) -> bool {
+        self.cfg.picture.as_ref().is_some_and(|p| p.stereo)
+    }
+
     /// Push interleaved little-endian PCM of sound track `track` (whole sample frames).
     pub fn push_sound(&mut self, track: usize, pcm: &[u8]) -> io::Result<()> {
         let Some(sd) = self.cfg.sound.get(track).copied() else {
@@ -1651,9 +1667,14 @@ impl<W: Write + Seek> MxfWriter<W> {
             return self.emit_rdd9(l, flush);
         }
         let has_pic = self.framed();
+        // ST 429-10: a left and a right frame make one edit unit
+        let per_unit = if self.stereo() { 2 } else { 1 };
         loop {
             let i = self.entries.len() as u64;
-            if has_pic && self.pending.is_empty() {
+            if has_pic && self.pending.len() < per_unit {
+                if flush && !self.pending.is_empty() {
+                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "stereoscopic track file: a left frame without its right frame"));
+                }
                 return Ok(());
             }
             let need: Vec<usize> = (0..self.cfg.sound.len()).map(|k| self.unit_samples(k, i) as usize * self.cfg.sound[k].block_align() as usize).collect();
@@ -1669,6 +1690,12 @@ impl<W: Write + Seek> MxfWriter<W> {
             let mut slices = Vec::new();
             if let Some((data, _)) = &pic {
                 klv(&mut cp, &self.tracks[0].element_key, data);
+            }
+            if per_unit == 2
+                && let Some((right, _)) = self.pending.pop_front()
+            {
+                // right after the left frame, no KLV fill between them (ST 429-10 clause 5)
+                klv(&mut cp, &self.tracks[0].element_key, &right);
             }
             let first_sound = has_pic as usize;
             for (k, n) in need.iter().enumerate() {
@@ -2236,8 +2263,12 @@ impl<W: Write + Seek> MxfWriter<W> {
     /// JPEG 2000 picture sub-descriptor (ST 422 Table 7).
     fn rgba_descriptor(&self, out: &mut Vec<u8>, uid: [u8; 16], t: &TrackW, p: &PictureDesc, d: Durations) {
         let sub_uid = self.uid(3100);
+        let stereo_uid = self.uid(3101);
         let mut s = Set::new(0x29, uid);
-        s.u32(0x3006, t.id).rat(0x3001, self.cfg.edit_rate);
+        // ST 429-10 clause 5: the sample rate is the frame rate, twice the edit rate of the pairs
+        let r = self.cfg.edit_rate;
+        let sample_rate = if p.stereo { Rational::new(r.num.saturating_mul(2), r.den) } else { r };
+        s.u32(0x3006, t.id).rat(0x3001, sample_rate);
         if d.essence >= 0 {
             s.i64(0x3002, d.essence);
         }
@@ -2254,12 +2285,24 @@ impl<W: Write + Seek> MxfWriter<W> {
             .u32(0x3407, 0)
             // X', Y', Z' (D8h, D9h, DAh) of `depth` bits each; RGBALayout is always 8 pairs (ST 377-1)
             .p(0x3401, &[0xD8, p.depth as u8, 0xD9, p.depth as u8, 0xDA, p.depth as u8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        let mut subs = Vec::new();
         if p.j2k.is_some() {
-            s.refs(TAG_SUB_DESCRIPTORS, &[sub_uid]);
+            subs.push(sub_uid);
+        }
+        if p.stereo {
+            subs.push(stereo_uid);
+        }
+        if !subs.is_empty() {
+            s.refs(TAG_SUB_DESCRIPTORS, &subs);
         }
         s.write(out);
         if let Some(j) = &p.j2k {
             j2k_sub_descriptor(out, sub_uid, j, None);
+        }
+        if p.stereo {
+            // the Stereoscopic Picture Sub-Descriptor (ST 429-10 Annex A, Table A.3: set kind 63h)
+            // has no property but its instance id
+            Set::new(0x63, stereo_uid).write(out);
         }
     }
 
