@@ -104,7 +104,6 @@ Ezek többségéhez nincs nyilvános specifikáció, ezért mindegyikhez külön
 | HuffYUV MT | régi videó |
 | QDesign Music 2, Voxware MetaSound, TrueSpeech, Apple MACE 3 / 6, QCELP | régi audio |
 | AVS2 3D / Multiview, AVS3 panoráma / immerszív profilok, AVS3 RTC Speech | kínai speciális |
-| DVD-Audio LPCM: 20 bites csoportok és eltérő mintavételű csoportok (a 16 / 24 bites, azonos mintavételű `.aob` kész, F2h-1; tulajdonosi döntés H1, 2026-11-29: elutasítjuk, amíg nincs nyilvános leírás vagy ellenőrizhető minta, az FFmpeg `pcm_dvda` sem dekódolja) | DVD audio |
 
 ## K4 – legutolsó: AVS-kapcsolódó technológiák
 
@@ -174,7 +173,6 @@ nem codec ID, tétel nem lesz belőle.
 
 | Dátum | Változás | Összefoglaló |
 |---|---|---|
-| 2026-11-29 | minor | K3: a 20 bites és az eltérő mintavételű DVD-Audio LPCM a hátralékba került (F2h, H1 döntés) |
 | 2026-11-21 | minor | Matroska-lefedettségi kiegészítés: CB-M.1 (hiányzó MKV-leképezések kész dekóderekre), új dekóderek nyílt specifikációból és FFmpeg-portból, 📄 tételek döntésre. Az ütemterv hetei nem változtak |
 | 2026-11-14 | minor | Tulajdonosi döntés: az OptimFROG, a Sony SR Codec és a Bink 2 kimarad (nincs nyilvános leírás és nyílt dekóder sem). A forráskeresésre váró tételek az ütemtervben (🔎) |
 | 2026-11-13 | minor | A szabályszöveg az docs/rules/assets.md §2-höz igazítva: alapból nyilvános leírás, engedélyezett és nyilvántartott port megengedett. A döntési kapuk nem változtak |
