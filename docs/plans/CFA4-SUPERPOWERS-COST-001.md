@@ -1,7 +1,8 @@
 # CFA4-SUPERPOWERS-COST-001 — FINAL 1.0
 
 **Jóváhagyás:** 2026-10-29, projektgazda.  
-**Állapot:** Végleges kivitelezési terv; végrehajtási validáció folyamatban.  
+**Állapot:** **LEZÁRVA – NEM ALKALMAZOTT** (tulajdonosi döntés, 2026-11-29, [CFA4-SKILLS-PLAN-001 FINAL 1.0](CFA4-SKILLS-PLAN-001-FINAL-1.0.md) D5): a végrehajtási validáció 2026-10-29 óta nem indult el, mérési jelentés nincs. A Superpowers nem kerül a CFA4 fejlesztési munkafolyamatába. A már a `main`-en lévő, alapból kikapcsolt költség-előellenőrző (`docs/development/superpowers-policy.md`, `python/tests/test_superpowers_cost.py`) változatlan marad; eltávolítása külön döntés. Újraindítás csak új, jóváhagyott tervvel.  
+**Korábbi állapot:** Végleges kivitelezési terv; végrehajtási validáció folyamatban.  
 **Cél:** CinemaFundArchitecture4, Ubuntu 26.04 LTS / amd64.  
 **Hivatkozás:** obra/superpowers v7.0.1, commit 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b.
 
