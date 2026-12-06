@@ -5163,3 +5163,11 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	Project Defaults	Výchozí nastavení projektu
+	New sequence preset	Předvolba nové sekvence
+	Audio sample rate (Hz)	Vzorkovací frekvence zvuku (Hz)
+	Master channels	Hlavní kanály
+	Video tracks	Video stopy
+	Audio tracks	Zvukové stopy
+	Preview codec	Kodek náhledu
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nová sekvence začíná s těmito hodnotami. Existující sekvence a otevřené soubory projektů se nemění.

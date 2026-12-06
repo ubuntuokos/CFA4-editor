@@ -5167,3 +5167,11 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+	Project Defaults	ప్రాజెక్ట్ డిఫాల్ట్‌లు
+	New sequence preset	కొత్త సీక్వెన్స్ ప్రీసెట్
+	Audio sample rate (Hz)	ఆడియో శాంపిల్ రేట్ (Hz)
+	Master channels	మాస్టర్ ఛానెల్‌లు
+	Video tracks	వీడియో ట్రాక్‌లు
+	Audio tracks	ఆడియో ట్రాక్‌లు
+	Preview codec	ప్రివ్యూ కోడెక్
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	కొత్త సీక్వెన్స్ ఈ విలువలతో ప్రారంభమవుతుంది. ఇప్పటికే ఉన్న సీక్వెన్స్‌లు మరియు తెరిచిన ప్రాజెక్ట్ ఫైళ్లు మారవు.

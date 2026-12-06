@@ -5168,3 +5168,11 @@
 	{n} regions removed	{n} régions supprimées
 	{n} silent regions, {s} s in all	{n} régions silencieuses, {s} s au total
 	{n}: {start} s, {dur} s long	{n} : {start} s, {dur} s de long
+	Project Defaults	Valeurs par défaut du projet
+	New sequence preset	Préréglage de la nouvelle séquence
+	Audio sample rate (Hz)	Fréquence d’échantillonnage audio (Hz)
+	Master channels	Canaux maîtres
+	Video tracks	Pistes vidéo
+	Audio tracks	Pistes audio
+	Preview codec	Codec de prévisualisation
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Une nouvelle séquence démarre avec ces valeurs. Les séquences existantes et les fichiers de projet que vous ouvrez ne changent pas.

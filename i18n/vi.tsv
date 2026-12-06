@@ -5163,3 +5163,11 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	Project Defaults	Mặc định của dự án
+	New sequence preset	Cài đặt sẵn cho chuỗi mới
+	Audio sample rate (Hz)	Tần số lấy mẫu âm thanh (Hz)
+	Master channels	Kênh chính
+	Video tracks	Track video
+	Audio tracks	Track âm thanh
+	Preview codec	Codec xem trước
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Chuỗi mới bắt đầu với các giá trị này. Các chuỗi hiện có và tệp dự án đang mở không thay đổi.

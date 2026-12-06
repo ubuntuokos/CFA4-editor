@@ -5161,3 +5161,11 @@
 	{n} regions removed	已移除 {n} 个区域
 	{n} silent regions, {s} s in all	{n} 个静音区域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,时长 {dur} 秒
+	Project Defaults	项目默认值
+	New sequence preset	新序列预设
+	Audio sample rate (Hz)	音频采样率 (Hz)
+	Master channels	主声道
+	Video tracks	视频轨道
+	Audio tracks	音频轨道
+	Preview codec	预览编解码器
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新序列以这些值开始。已有的序列和打开的项目文件不会改变。

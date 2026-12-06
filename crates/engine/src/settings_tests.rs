@@ -102,6 +102,7 @@ fn categories_follow_premiere_order() {
             "memory",
             "playback",
             "plugins",
+            "projectDefaults",
             "timecodeSync",
             "timeline",
             "trim"
@@ -1001,4 +1002,53 @@ fn a_batch_applies_duration_units_before_their_values() {
 
 fn updated_category(s: &mut Session, id: &str) -> Value {
     s.execute("prefs.schema", json!({"category": id})).unwrap()["categories"][0].clone()
+}
+
+#[test]
+fn project_preset_choices_are_the_progressive_builtin_profiles() {
+    let built: Vec<String> =
+        crate::sequence_profiles::builtin_profiles().into_iter().filter(|p| !p.interlaced && !p.spherical).map(|p| p.description).collect();
+    let listed: Vec<&str> = settings::PROJECT_PRESETS.iter().map(|o| o.0).collect();
+    assert_eq!(listed, built.iter().map(String::as_str).collect::<Vec<_>>());
+}
+
+#[test]
+fn a_new_sequence_starts_from_the_project_defaults() {
+    let mut s = Session::default();
+    // the factory defaults are what a new sequence always had
+    let id = s.execute("file.newSequence", json!({})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height, q.audio_tracks.len(), q.video_tracks.len()), (1920, 1080, 3, 3));
+
+    s.execute("prefs.set", json!({"key": "projectDefaults.preset", "value": "UHD 2160p 25 fps"})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.sampleRate", "value": 96000})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.audioMaster", "value": "5.1"})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.videoTracks", "value": 5})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.audioTracks", "value": 1})).unwrap();
+    let id = s.execute("file.newSequence", json!({})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height), (3840, 2160));
+    assert_eq!(q.settings.frame_rate.label(), "25");
+    assert_eq!(q.settings.sample_rate, 96_000);
+    assert_eq!((q.video_tracks.len(), q.audio_tracks.len()), (5, 1));
+
+    // what the command is told wins over the defaults
+    let id = s.execute("file.newSequence", json!({"width": 640, "height": 360, "video": 1, "audio": 2})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height, q.video_tracks.len(), q.audio_tracks.len()), (640, 360, 1, 2));
+    // the sequence made before is untouched
+    assert!(s.project.sequences().filter_map(|i| i.as_sequence()).any(|q| q.settings.width == 1920));
+}
+
+#[test]
+fn hostile_project_defaults_fall_back() {
+    let mut s = Session::default();
+    assert!(s.execute("prefs.set", json!({"key": "projectDefaults.preset", "value": "nope"})).is_err());
+    // a number out of range is held to the range, so a new sequence never gets more than 256 tracks
+    s.execute("prefs.set", json!({"key": "projectDefaults.videoTracks", "value": 100000})).unwrap();
+    assert_eq!(s.prefs.project_defaults.video_tracks, 256);
+    let d = settings::ProjectDefaultsPrefs { preset: "nope".into(), audio_master: "??".into(), preview_codec: "  ".into(), ..Default::default() };
+    let st = d.sequence_settings();
+    assert_eq!((st.width, st.height), (1920, 1080));
+    assert_eq!(st.preview_codec, "ProRes 422");
 }

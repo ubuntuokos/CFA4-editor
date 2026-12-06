@@ -5165,3 +5165,11 @@ export.summary	Low	nizak
 	{n} regions removed	Uklonjeno oblasti: {n}
 	{n} silent regions, {s} s in all	Tihih oblasti: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dužina {dur} s
+	Project Defaults	Podrazumevane postavke projekta
+	New sequence preset	Šablon nove sekvence
+	Audio sample rate (Hz)	Frekvencija uzorkovanja zvuka (Hz)
+	Master channels	Glavni kanali
+	Video tracks	Video staze
+	Audio tracks	Audio staze
+	Preview codec	Kodek pregleda
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nova sekvenca počinje ovim vrednostima. Postojeće sekvence i otvorene datoteke projekta se ne menjaju.

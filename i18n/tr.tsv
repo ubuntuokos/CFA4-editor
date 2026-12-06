@@ -5164,3 +5164,11 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	Project Defaults	Proje varsayılanları
+	New sequence preset	Yeni dizi ön ayarı
+	Audio sample rate (Hz)	Ses örnekleme hızı (Hz)
+	Master channels	Ana kanallar
+	Video tracks	Video izleri
+	Audio tracks	Ses izleri
+	Preview codec	Önizleme codec’i
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Yeni bir dizi bu değerlerle başlar. Mevcut diziler ve açılan proje dosyaları değişmez.

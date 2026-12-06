@@ -5166,3 +5166,11 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	Project Defaults	პროექტის ნაგულისხმევი პარამეტრები
+	New sequence preset	ახალი თანმიმდევრობის პრესეტი
+	Audio sample rate (Hz)	აუდიოს სემპლირების სიხშირე (Hz)
+	Master channels	მთავარი არხები
+	Video tracks	ვიდეო ტრეკები
+	Audio tracks	აუდიო ტრეკები
+	Preview codec	გადახედვის კოდეკი
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	ახალი თანმიმდევრობა ამ მნიშვნელობებით იწყება. არსებული თანმიმდევრობები და გახსნილი პროექტის ფაილები არ იცვლება.
