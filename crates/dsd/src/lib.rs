@@ -43,6 +43,8 @@ pub enum Error {
     Dst,
     #[error("no audio in the DSD file")]
     Empty,
+    #[error("the DSD file decodes to more than {0} PCM samples")]
+    TooLong(u64),
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
@@ -93,11 +95,29 @@ impl Dsd {
 
 /// Reads a DSF or DSDIFF file.
 pub fn read(bytes: &[u8]) -> Result<Dsd> {
+    read_within(bytes, u64::MAX)
+}
+
+/// [`read`], refusing ([`Error::TooLong`]) a file whose decimated PCM ([`decimate::to_pcm`]),
+/// counted over the channels after the layout is normalised, would exceed `max_pcm_samples`.
+/// Checked before the layout adds any channel.
+pub fn read_within(bytes: &[u8], max_pcm_samples: u64) -> Result<Dsd> {
     match bytes.get(..4) {
-        Some(b"DSD ") => dsf::read(bytes),
-        Some(b"FRM8") => dff::read(bytes),
+        Some(b"DSD ") => dsf::read_within(bytes, max_pcm_samples),
+        Some(b"FRM8") => dff::read_within(bytes, max_pcm_samples),
         _ => Err(Error::NotDsd),
     }
+}
+
+/// The PCM samples (all channels) [`decimate::to_pcm`] gives for `channels` channels of
+/// `samples` bits at `rate`.
+pub fn pcm_samples(channels: usize, samples: u64, rate: u32) -> u128 {
+    u128::from(samples) * u128::from(decimate::OUT_RATE) / u128::from(rate.max(1)) * channels as u128
+}
+
+/// Refuses a stream whose decimated PCM would exceed `max_pcm_samples`.
+pub(crate) fn check_pcm_size(channels: usize, samples: u64, rate: u32, max_pcm_samples: u64) -> Result<()> {
+    if pcm_samples(channels, samples, rate) > u128::from(max_pcm_samples) { Err(Error::TooLong(max_pcm_samples)) } else { Ok(()) }
 }
 
 /// Bit rates we read: DSD64, DSD128, DSD256 and DSD512.
@@ -132,9 +152,7 @@ pub(crate) fn standard_layout(n: usize) -> Option<&'static [usize]> {
 /// the layout their count stands for become six-channel 5.1, the missing speakers silent, so
 /// no speaker is mistaken for another (L R C LFE would otherwise play as quad).
 pub(crate) fn to_known_layout(planes: Vec<Vec<u8>>, positions: &[usize]) -> Vec<Vec<u8>> {
-    let mut sorted = positions.to_vec();
-    sorted.sort_unstable();
-    if standard_layout(planes.len()) == Some(sorted.as_slice()) && positions.windows(2).all(|w| w[0] < w[1]) {
+    if known_layout_channels(planes.len(), positions) == planes.len() {
         return planes;
     }
     let len = planes.iter().map(Vec::len).min().unwrap_or(0);
@@ -147,6 +165,14 @@ pub(crate) fn to_known_layout(planes: Vec<Vec<u8>>, positions: &[usize]) -> Vec<
         }
     }
     out
+}
+
+/// The channel count [`to_known_layout`] gives `n` planes at `positions`: `n` for the layout
+/// that count stands for, six otherwise.
+pub(crate) fn known_layout_channels(n: usize, positions: &[usize]) -> usize {
+    let mut sorted = positions.to_vec();
+    sorted.sort_unstable();
+    if standard_layout(n) == Some(sorted.as_slice()) && positions.windows(2).all(|w| w[0] < w[1]) { n } else { 6 }
 }
 
 /// At most this many channels (DSF and SACD allow six).

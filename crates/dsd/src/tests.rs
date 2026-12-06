@@ -357,3 +357,18 @@ fn nan_input_is_silence() {
     let peak = out[0][1000..7800].iter().fold(0f32, |m, v| m.max(v.abs()));
     assert!(peak < 1e-4, "{peak}");
 }
+
+#[test]
+fn the_pcm_limit_counts_the_channels_a_layout_adds() {
+    // one centre plane with an LFE id: four 88.2 kHz samples per plane, six planes after 5.1
+    let dsd = Dsd { rate: DSD64, samples: 8 * 16, channels: vec![noise(16, 90)], container: Container::Dsdiff, truncated: false };
+    let mut file = dff::write(&dsd).unwrap();
+    let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 14;
+    file[at..at + 4].copy_from_slice(b"LFE ");
+    assert_eq!(crate::read_within(&file, 24).unwrap().channels.len(), 6);
+    assert_eq!(crate::read_within(&file, 23), Err(Error::TooLong(23)));
+    let dsf = dsf::write(&Dsd { container: Container::Dsf, ..dsd.clone() }).unwrap();
+    assert_eq!(crate::read_within(&dsf, 4).unwrap().channels.len(), 1);
+    assert_eq!(crate::read_within(&dsf, 3), Err(Error::TooLong(3)));
+    assert_eq!(crate::pcm_samples(6, 32 * 1000, DSD64), 6000);
+}

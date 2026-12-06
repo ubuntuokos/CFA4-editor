@@ -6,7 +6,7 @@
 //! and the sound data: `DSD ` (bytes interleaved channel by channel, most significant bit first)
 //! or `DST ` (compressed frames). Chunks are padded to an even size.
 
-use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_rate, to_known_layout};
+use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_pcm_size, check_rate, known_layout_channels, to_known_layout};
 
 /// The chunks in `b`, with whether each was cut short by the end of `b`.
 fn chunks(b: &[u8]) -> impl Iterator<Item = ([u8; 4], &[u8], bool)> + '_ {
@@ -54,6 +54,11 @@ fn ids_for(n: usize) -> &'static [&'static [u8; 4]] {
 
 /// Reads a DSDIFF file.
 pub fn read(b: &[u8]) -> Result<Dsd> {
+    read_within(b, u64::MAX)
+}
+
+/// [`read`] with a limit on the decimated PCM ([`crate::read_within`]).
+pub fn read_within(b: &[u8], max_pcm_samples: u64) -> Result<Dsd> {
     if b.get(..4) != Some(b"FRM8") || b.get(12..16) != Some(b"DSD ") {
         return Err(Error::NotDsd);
     }
@@ -132,7 +137,10 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
         let mut pairs: Vec<(usize, Vec<u8>)> = positions.into_iter().zip(planes).collect();
         pairs.sort_by_key(|(at, _)| *at);
         let (positions, sorted): (Vec<usize>, Vec<Vec<u8>>) = pairs.into_iter().unzip();
+        check_pcm_size(known_layout_channels(sorted.len(), &positions), per_channel as u64 * 8, rate, max_pcm_samples)?;
         planes = to_known_layout(sorted, &positions);
+    } else {
+        check_pcm_size(planes.len(), per_channel as u64 * 8, rate, max_pcm_samples)?;
     }
     Ok(Dsd { rate, samples: per_channel as u64 * 8, channels: planes, container: Container::Dsdiff, truncated })
 }

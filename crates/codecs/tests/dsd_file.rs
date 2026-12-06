@@ -48,10 +48,16 @@ impl cfa4_media::ByteReader for Huge {
 
 #[test]
 fn an_oversized_dsd_file_is_refused_before_it_is_read() {
-    for head in [b"DSD \x1c\0\0\0".as_slice(), b"FRM8\0\0\0\0\0\0\0\0DSD ".as_slice()] {
+    // by header, and by name when the header is damaged
+    for (name, head) in [
+        ("big.bin", b"DSD \x1c\0\0\0".as_slice()),
+        ("big.bin", b"FRM8\0\0\0\0\0\0\0\0DSD ".as_slice()),
+        ("big.DSF", b"XXXX".as_slice()),
+        ("big.dff", b"".as_slice()),
+    ] {
         let r = std::sync::Arc::new(Huge(std::sync::atomic::AtomicU64::new(0), head));
         let shared: cfa4_media::SharedReader = r.clone();
-        assert!(cfa4_media::reader::open_reader("big.dsf", shared, &cfa4_codecs::reader_openers(), &[]).is_err());
+        assert!(cfa4_media::reader::open_reader(name, shared, &cfa4_codecs::reader_openers(), &[]).is_err());
         assert!(r.0.load(std::sync::atomic::Ordering::Relaxed) <= cfa4_media::reader::HEAD_LEN as u64);
     }
 }

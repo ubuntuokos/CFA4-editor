@@ -10,7 +10,7 @@
 //! - `data` chunk: chunk size (u64, 12 + data), then blocks of `block size` bytes, one block
 //!   per channel in turn; the last block of each channel is padded with zeros.
 
-use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_rate, to_known_layout};
+use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_pcm_size, check_rate, known_layout_channels, to_known_layout};
 
 /// The block size per channel every DSF writer uses.
 pub const BLOCK: usize = 4096;
@@ -69,6 +69,11 @@ pub fn channel_type(channels: usize) -> Option<u32> {
 
 /// Reads a DSF file.
 pub fn read(b: &[u8]) -> Result<Dsd> {
+    read_within(b, u64::MAX)
+}
+
+/// [`read`] with a limit on the decimated PCM ([`crate::read_within`]).
+pub fn read_within(b: &[u8], max_pcm_samples: u64) -> Result<Dsd> {
     if b.get(..4) != Some(b"DSD ") {
         return Err(Error::NotDsd);
     }
@@ -152,7 +157,9 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
     let truncated = (got as u64) < samples.div_ceil(8);
     let samples = samples.min(got as u64 * 8);
     // L R C LFE (type 5) has the count of quad: it becomes 5.1 with silent surrounds
-    let out = match positions_of_type(channel_type) {
+    let layout = positions_of_type(channel_type);
+    check_pcm_size(layout.map_or(out.len(), |p| known_layout_channels(out.len(), p)), samples, rate, max_pcm_samples)?;
+    let out = match layout {
         Some(positions) => to_known_layout(out, positions),
         None => out,
     };
