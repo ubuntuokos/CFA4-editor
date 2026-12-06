@@ -86,6 +86,38 @@ pub fn nvdec_cuda_array_frames() -> u64 {
     NVDEC_CUDA_ARRAY_FRAMES.load(Ordering::Relaxed)
 }
 
+/// 0: not set (`CFA4_GPU_INTEROP` decides), 1: off, 2: on.
+static GPU_INTEROP: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+static GPU_INTEROP_FRAMES: AtomicU64 = AtomicU64::new(0);
+static GPU_INTEROP_FALLBACKS: AtomicU64 = AtomicU64::new(0);
+
+/// Settings ▸ decoded pictures stay on the GPU (CFA4-GPU-INTEROP-001): hardware decoders hand
+/// the GPU compositor its pictures in GPU memory, where it runs on the same GPU.
+pub fn set_gpu_interop(on: bool) {
+    GPU_INTEROP.store(if on { 2 } else { 1 }, Ordering::Relaxed);
+}
+
+/// Whether hardware decoders try to keep their pictures on the GPU: the switch
+/// ([`set_gpu_interop`]), else `CFA4_GPU_INTEROP=1`, else off.
+pub fn gpu_interop_wanted() -> bool {
+    match GPU_INTEROP.load(Ordering::Relaxed) {
+        1 => false,
+        2 => true,
+        _ => std::env::var("CFA4_GPU_INTEROP").is_ok_and(|v| v == "1"),
+    }
+}
+
+/// A hardware decoder handed out a picture in GPU memory (`true`) or, wanting to, read it back to
+/// the host instead (no free slot, another GPU, an error).
+pub fn note_gpu_interop(stayed: bool) {
+    (if stayed { &GPU_INTEROP_FRAMES } else { &GPU_INTEROP_FALLBACKS }).fetch_add(1, Ordering::Relaxed);
+}
+
+/// Pictures handed out in GPU memory, and pictures read back although that was wanted, so far.
+pub fn gpu_interop_counts() -> (u64, u64) {
+    (GPU_INTEROP_FRAMES.load(Ordering::Relaxed), GPU_INTEROP_FALLBACKS.load(Ordering::Relaxed))
+}
+
 static BACKEND: std::sync::Mutex<Option<&'static str>> = std::sync::Mutex::new(None);
 
 /// Record the OS decoder backend `cfa4_platform::register` put in front of our decoders

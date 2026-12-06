@@ -46,6 +46,7 @@ libloading = "0.9"
 wgpu = { version = "30", default-features = false, features = ["vulkan"] }
 ash = { version = "0.38", default-features = false, features = ["std"] }
 pollster = "0.4"
+cfa4-gpu = { workspace = true }
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
