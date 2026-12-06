@@ -1860,6 +1860,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-external"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "thiserror 2.0.21",
+ "toml",
+]
+
+[[package]]
 name = "cfa4-fetch"
 version = "0.10.0"
 dependencies = [
