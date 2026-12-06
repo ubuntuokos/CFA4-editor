@@ -18,12 +18,10 @@ concurrency:
 
 # PRs and main pushes run only the fast, non-compiling platform/static gate.
 # Expensive Rust/Qt/FFmpeg jobs run ONLY on workflow_dispatch, an explicit
-# PR `cfa4-full-validation` label event (not on ordinary commits), or in the
-# main branch's merge queue (`merge_group`, #719): there the queued PR is
-# validated once on top of the current main, so a merge no longer invalidates
-# the other PRs' runs. Full validation must pass before merging or releasing;
-# the required `full-validation-gate` job enforces this in the merge queue (and
-# on labeled pull requests, as an early check).
+# PR `cfa4-full-validation` label event (not on ordinary commits), or `merge_group`
+# (kept for a possible future merge queue; this repository has none, §3b).
+# Full validation must pass before merging or releasing; the required
+# `full-validation-gate` job enforces this: without the label run it is red.
 jobs:
   platform-scope:
     name: Linux AMD64 policy and static checks (no builds)
@@ -634,8 +632,9 @@ jobs:
 
   # Required status check for main (owner decision 2026-10-31, docs/coordination.md §3.4):
   # green only if every blocking full-validation job really ran and succeeded on this head.
-  # A skipped job on merge_group / workflow_dispatch / the labeled early check fails the gate;
-  # on an ordinary pull_request event the gate passes and the merge queue does the validation.
+  # A skipped job fails the gate (no merge queue on this repository, docs/coordination.md §3b):
+  # a pull request is mergeable only after a full validation run on its current head
+  # (the `cfa4-full-validation` label, or workflow_dispatch), with strict up-to-date branches.
   # Not run on pushes to main, which only carry the fast static gate.
   full-validation-gate:
     if: always() && github.event_name != 'push'
@@ -666,16 +665,6 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, sys
-          # Merge queue (docs/coordination.md §3b): on an ordinary pull_request
-          # event (no label) full validation is deferred to the merge_group run, which validates
-          # the PR on top of main once. The gate stays strict on merge_group, workflow_dispatch
-          # and on the labeled early check.
-          if os.environ["EVENT"] == "pull_request" and not (
-              os.environ["ACTION"] == "labeled" and os.environ["LABEL"] == "cfa4-full-validation"
-          ):
-              print("Full validation is deferred to the merge queue (merge_group); "
-                    "add the 'cfa4-full-validation' label for an early run.")
-              sys.exit(0)
           needs = json.loads(os.environ["RESULTS"])
           bad = {job: info.get("result") for job, info in needs.items() if info.get("result") != "success"}
           for job, info in sorted(needs.items()):
