@@ -138,3 +138,27 @@ fn avs1_streams_stay_with_the_avs1_decoder() {
         }
     }
 }
+
+/// A low-delay stream muxed into Matroska as `V_AVS2` (no `CodecPrivate`: the first picture's
+/// packet carries the sequence header) decodes to the pictures the decoder gives directly.
+#[test]
+fn matroska_v_avs2_track() {
+    use cfa4_matroska::{MkvWriter, MuxOptions, TrackKind, TrackSpec};
+    let (w, h, frames) = (176usize, 144usize, 12usize);
+    let args = ["--preset=3", "--bframes=0", "--FFRAMEEnable=1", "--IntraPeriodMax=5", "--IntraPeriodMin=5"];
+    let Some(data) = encode("mkv_ld", w, h, frames, &args) else {
+        eprintln!("SKIPPED (AVS2 in Matroska): xavs2 is not installed (scripts/ci/install-avs2-oracle.sh)");
+        return;
+    };
+    let want = reference(&data);
+    assert_eq!(want.len(), frames);
+    let mut t = TrackSpec::new(TrackKind::Video, "V_AVS2");
+    t.video_size = Some((w as u32, h as u32));
+    t.default_duration_ns = Some(40_000_000);
+    let mut m = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![t], MuxOptions::default()).unwrap();
+    for (i, p) in cfa4_avs2::split_packets(&data).into_iter().enumerate() {
+        m.write_frame(0, i as i64 * 40_000_000, p.get(3) == Some(&0xB3), p, None).unwrap();
+    }
+    let src = open("ld.mkv", m.finish().unwrap().into_inner());
+    check("mkv_ld", &src, &want);
+}
