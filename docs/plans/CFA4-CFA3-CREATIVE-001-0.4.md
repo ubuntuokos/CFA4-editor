@@ -1,7 +1,7 @@
 # CFA4-CFA3-CREATIVE-001 – 0.4: Quick Clip, végrehajtási terv F1–F5 (3. és utolsó kiegészítés)
 
 **Állapot:** 0.4 – JÓVÁHAGYVA (István, 2026-12-06). A szöveg a jóváhagyott md változatlan tartalma, csak ez az állapotsor változott (R1.14a).
-**Indítási feltétel (István, 2026-12-06):** „a fejlesztés csak akkor kezd(ődik) meg, ha a nyitott PR-ek elérik a 60 db-ot”. Addig az F1 sem indul.
+**Indítási feltétel (István, 2026-12-06):** „a fejlesztés csak akkor kezd(ődik) meg, ha a nyitott PR-ek elérik a 60 db-ot”. Mivel a jóváhagyáskor 88 nyitott PR volt, ez azt jelenti: a fejlesztés akkor indul, amikor a `CFA4-editor` nyitott PR-jainak száma 60-ra (vagy alá) csökken. Addig az F1 sem indul.
 **Tulajdonosi szabály (István, 2026-12-06):** egy alkalmazás = egy terv + legfeljebb 3 kiegészítés. A Quick Clip terve a 0.1 (#184); kiegészítései a 0.2 (#186), a 0.3 (#189) és ez a 0.4. **Több kiegészítés nem készül;** a fejlesztés ebből a négy fájlból megy, fázisonként nincs külön terv.
 **Felülírja:** a 0.3 §5 „mindegyik külön terv-md és külön jóváhagyás” mondatát, és a 0.3 §6/1 kérdését (az F1 részletes terve ez a fájl). A többi 0.1–0.3 döntés (Q-1…Q-8) érvényes.
 **Forrás:** `origin/main` 2026-12-06: `crates/engine/src` parancsregiszter, `python/cfa4_qt/`, `packaging/linux/`, `docs/marketing-tools.md`, `docs/gaps.md`, `docs/qt-gui.md`.
