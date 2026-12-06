@@ -294,6 +294,7 @@ fn reader_registry() -> &'static RwLock<Vec<cfa4_media::ReaderOpener>> {
             avi::reader_opener,
             dif::reader_opener,
             av2::reader_opener,
+            audio::dsd_reader_guard,
         ])
     })
 }

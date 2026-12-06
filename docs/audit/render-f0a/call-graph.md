@@ -471,6 +471,9 @@ graph LR
 | `cfa4-export/dcp_out.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-export/dcp_out.rs` | `cfa4-project` | `gtemplate` |
 | `cfa4-export/dcp_out.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-export/dsd_out.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-export/dsd_out.rs` | `cfa4-render` | `SourceProvider` |
+| `cfa4-export/dsd_out.rs` | `cfa4-time` | `TimeRange` |
 | `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/imf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/job.rs` | `cfa4-color` | `WorkingSpace` |

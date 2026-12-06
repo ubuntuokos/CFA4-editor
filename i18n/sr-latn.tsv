@@ -5165,3 +5165,6 @@ export.summary	Low	nizak
 	{n} regions removed	Uklonjeno oblasti: {n}
 	{n} silent regions, {s} s in all	Tihih oblasti: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dužina {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitni DSD na 2,8224 MHz (SACD frekvencija)

@@ -5163,3 +5163,6 @@ export.summary	Low	laag
 	{n} regions removed	{n} gebieden verwijderd
 	{n} silent regions, {s} s in all	{n} stille gebieden, {s} s in totaal
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bit DSD op 2,8224 MHz (SACD-frequentie)

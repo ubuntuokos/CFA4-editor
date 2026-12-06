@@ -127,6 +127,7 @@ szabadalommal védett formátumot.
 | Voxware MetaSound | dekódolás; WAV (0x0075) fájlok olvasása | `crates/twinvq` (az FFmpeg MetaSound-dekóderének portja) | alap | függőben | | |
 | Yamaha ADPCM, Dialogic OKI ADPCM | dekódolás; WAV (0x0020, 0x0010) olvasása | `crates/yamaha-oki` (az FFmpeg adpcm.c portja) | alap | függőben | | |
 | Nintendo BRSTM / BFSTM / BCSTM (PCM, DSP ADPCM) | dekódolás; `.brstm`, `.bfstm`, `.bcstm` fájlok olvasása | `crates/nstream` (az FFmpeg brstm/bfstm-demuxerének és ADPCM-dekóderének portja) | alap | függőben | | |
+| DSD (DSF, DSDIFF) | dekódolás és kódolás; olvasás és DSF-írás; `.dsf`, `.dff` fájlok, DSD64 és DSD128 kivitel | `crates/dsd` (saját kód a Sony DSF 1.01 és a Philips DSDIFF 1.5 nyilvános specifikációja alapján) | alap | függőben | | |
 | Shorten | dekódolás; `.shn` fájlok olvasása | `crates/shorten` (az FFmpeg Shorten-dekódolójának portja) | alap | függőben | | |
 | CRI ADX | dekódolás; `.adx` fájlok olvasása | `crates/adx` (az FFmpeg ADX-dekódolójának portja) | alap | függőben | | |
 | CRI HCA | dekódolás (kulcsos titkosítással is); `.hca` fájlok olvasása | `crates/hca` (az FFmpeg HCA-dekódolójának portja) | alap | függőben | | |

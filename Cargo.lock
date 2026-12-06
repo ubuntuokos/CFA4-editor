@@ -1507,6 +1507,7 @@ dependencies = [
  "cfa4-color",
  "cfa4-dirac",
  "cfa4-dnx",
+ "cfa4-dsd",
  "cfa4-dts",
  "cfa4-dv",
  "cfa4-evc",
@@ -1694,6 +1695,14 @@ name = "cfa4-docpath"
 version = "0.1.0"
 
 [[package]]
+name = "cfa4-dsd"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-dts"
 version = "0.10.0"
 dependencies = [
@@ -1815,6 +1824,7 @@ dependencies = [
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-dnx",
+ "cfa4-dsd",
  "cfa4-dvd",
  "cfa4-flac",
  "cfa4-frame",
