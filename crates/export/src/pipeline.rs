@@ -163,6 +163,10 @@ pub struct Pipeline {
     /// Free the pool's float images when the export ends: a standalone export, not one part of a
     /// batch (`ExportSettings::part_of_batch`).
     trim_pool: bool,
+    /// A stereoscopic DCP (ST 429-10): the sequence frame holds both eyes; each is fitted into
+    /// the output frame on its own, and [`Pipeline::frame`] gives the left picture then the right
+    /// one in the same buffers.
+    pub stereo: crate::dcp_out::DcpStereo,
 }
 
 impl Drop for Pipeline {
@@ -208,7 +212,10 @@ impl Pipeline {
         settings.validate()?;
         let r = settings.resolve(q.settings.width, q.settings.height, q.settings.frame_rate, q.settings.sample_rate);
         cfa4_project::validate_frame_size(r.width, r.height).map_err(ExportError::Unsupported)?;
-        let geom = Geometry::new(settings, q.settings.width, q.settings.height, r.width, r.height);
+        // 3D: one eye is fitted into the frame; the render scale applies to the whole sequence frame
+        let stereo = crate::dcp_out::DcpStereo::of(settings);
+        let (gw, gh) = stereo.eye_size(q.settings.width, q.settings.height);
+        let geom = Geometry::new(settings, gw, gh, r.width, r.height);
         if let Some((w, h)) = geom.content {
             let w = u32::try_from(w).map_err(|_| ExportError::Unsupported("scaled picture width is too large".into()))?;
             let h = u32::try_from(h).map_err(|_| ExportError::Unsupported("scaled picture height is too large".into()))?;
@@ -262,7 +269,13 @@ impl Pipeline {
             out_tf,
             effects,
             overlay,
+            stereo,
         })
+    }
+
+    /// Pictures per output frame: 2 for a stereoscopic DCP (left, right), else 1.
+    pub fn pictures_per_frame(&self) -> usize {
+        if self.stereo.is_3d() { 2 } else { 1 }
     }
 
     /// With `on` (and not HDR), [`Pipeline::frame`] also gives each SDR frame as R'G'B' floats
@@ -288,6 +301,8 @@ impl Pipeline {
     /// Output frame `f` as straight sRGB RGBA8 at the output size, or for HDR exports the encoded
     /// R'G'B' floats (3 per pixel). A deep SDR export ([`Pipeline::with_deep_sdr`]) gets both:
     /// the RGBA8 (for alpha and 8-bit paths) and the same sRGB-encoded R'G'B' unrounded.
+    /// A stereoscopic DCP ([`Pipeline::stereo`]) gets the left eye's picture followed by the
+    /// right eye's in each buffer ([`Pipeline::pictures_per_frame`] pictures).
     pub fn frame(&self, f: i64, sources: &dyn SourceProvider) -> (Vec<u8>, Vec<f32>) {
         let t = self.rate.tick_of(f);
         // The registered GPU renderer goes first; `None` (no adapter, a plan the GPU cannot
@@ -319,6 +334,29 @@ impl Pipeline {
                 cfa4_render::render_sequence(&self.project, self.seq, t, self.opts, sources)
             }
         };
+        if !self.stereo.is_3d() {
+            return self.output(img, t);
+        }
+        // the left eye's picture, then the right eye's, one after the other in each buffer
+        let (lw, lh) = self.stereo.eye_size(u32::try_from(img.w).unwrap_or(u32::MAX), u32::try_from(img.h).unwrap_or(u32::MAX));
+        let (lw, lh) = (lw as usize, lh as usize);
+        let (rx, ry) = match self.stereo {
+            crate::dcp_out::DcpStereo::OverUnder => (0, lh),
+            _ => (lw, 0),
+        };
+        let left = crop(&img, 0, 0, lw, lh);
+        let right = crop(&img, rx, ry, lw, lh);
+        cfa4_frame::pool::recycle_f32(img.px);
+        let (mut rgba, mut float) = self.output(left, t);
+        let (r_rgba, r_float) = self.output(right, t);
+        rgba.extend_from_slice(&r_rgba);
+        float.extend_from_slice(&r_float);
+        (rgba, float)
+    }
+
+    /// The rendered picture `img` at time `t` as the encoder takes it: fitted into the output
+    /// frame, the Export effects applied, converted (see [`Pipeline::frame`]).
+    fn output(&self, img: Image, t: cfa4_time::Tick) -> (Vec<u8>, Vec<f32>) {
         let mut img = self.place(img);
         self.overlays(&mut img, t);
         let lim = &self.effects.video_limiter;
@@ -414,6 +452,27 @@ impl Pipeline {
         cfa4_render::graphics::burn_text(&mut layer, text, family, centre, px, 0.6);
         composite(img, &layer, 0, 0, op);
     }
+}
+
+/// The `w` x `h` part of `img` at (`x`, `y`), clipped to the picture (transparent outside it).
+fn crop(img: &Image, x: usize, y: usize, w: usize, h: usize) -> Image {
+    let mut out = Image::new(w.max(1), h.max(1));
+    let cols = img.w.saturating_sub(x).min(out.w);
+    if cols == 0 {
+        return out;
+    }
+    let ow = out.w;
+    out.px.par_chunks_mut(ow * 4).enumerate().for_each(|(row, dst)| {
+        let sy = y + row;
+        if sy >= img.h {
+            return;
+        }
+        let start = (sy * img.w + x) * 4;
+        if let (Some(src), Some(d)) = (img.px.get(start..start + cols * 4), dst.get_mut(..cols * 4)) {
+            d.copy_from_slice(src);
+        }
+    });
+    out
 }
 
 /// Top-left of a `bw`×`bh` box placed in a `w`×`h` frame (3 % margin) plus `offset`.

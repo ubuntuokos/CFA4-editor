@@ -3129,6 +3129,12 @@ def test_real_engine_dcp_export_writes_a_package_folder(app, tmp_path: Path):
         dlg.dcp_isdcf.click()
         assert Path(dlg.path.text()) == parent / dlg._dcp_name
         assert dlg._dcp_name.endswith("_SMPTE_OV")
+        # SD-04: a 3D DCP (ST 429-10) from a side-by-side sequence; the DCNC name says 3D
+        assert dlg.dcp_stereo.isEnabled() and dlg.params()["dcpStereo"] == "off"
+        dlg.dcp_stereo.setCurrentIndex(dlg.dcp_stereo.findData("side-by-side"))
+        assert dlg.params()["dcpStereo"] == "side-by-side"
+        assert wait_until(app, lambda: "_TLR-1-3D_S_HU-XX_" in dlg._dcp_name, 10_000), dlg._dcp_name
+        dlg.dcp_stereo.setCurrentIndex(dlg.dcp_stereo.findData("off"))
         # a malformed language tag is the engine's error, shown in the summary
         dlg.dcp_language.setCurrentText("Hungarian")
         assert wait_until(app, lambda: "RFC 5646" in dlg.summary.text(), 10_000), dlg.summary.text()
