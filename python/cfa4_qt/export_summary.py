@@ -141,8 +141,20 @@ def format_line(text: str) -> str:
         return text
     if text in WHOLE:
         return _word(text)
-    cut = text.rfind(" (")
-    if cut <= 0 or not text.endswith(")"):
+    if not text.endswith(")"):
+        return text
+    # the opening bracket that matches the final one, so a nested ``3D (ST 429-10)`` stays inside
+    depth = 0
+    cut = -1
+    for i in range(len(text) - 1, -1, -1):
+        if text[i] == ")":
+            depth += 1
+        elif text[i] == "(":
+            depth -= 1
+            if depth == 0:
+                cut = i - 1 if i > 0 and text[i - 1] == " " else -1
+                break
+    if cut <= 0:
         return text
     label, container = text[:cut], text[cut + 2 : -1]
     return f"{_word(label) if label in WHOLE else label} ({line(container)})"

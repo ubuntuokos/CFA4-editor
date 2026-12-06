@@ -421,6 +421,28 @@ fn dcinema_picture_track_file() {
     }
 }
 
+/// SD-04: the stereoscopic sample rate is twice the edit rate, reduced first.
+#[test]
+fn stereoscopic_rate_is_doubled_in_lowest_terms() {
+    let mut ids = PackageIds::from_seed("dcp-3d-rate", "Reel 1");
+    ids.file = Umid::dcinema([0x14; 16]);
+    let mut pd = PictureDesc::dcinema(3, 1998, 1080);
+    pd.stereo = true;
+    // an unreduced 24 fps edit rate must still give 48/1, not a saturated value
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(1_200_000_000, 50_000_000), ids.clone());
+    cfg.picture = Some(pd.clone());
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+    w.push_picture(&j2k_like(1), FrameInfo::intra()).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let sr48: Vec<u8> = [48i32.to_be_bytes(), 1i32.to_be_bytes()].concat();
+    assert!(f.windows(8).any(|w| w == sr48.as_slice()), "sample rate 48/1");
+    // a rate that cannot be doubled is refused, not written wrong
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(i32::MAX, 1), ids);
+    cfg.picture = Some(pd);
+    assert!(MxfWriter::new(Cursor::new(Vec::new()), cfg).is_err());
+}
+
 /// SD-04: a stereoscopic picture track file (ST 429-10): left and right frames alternate, a pair
 /// per edit unit with no fill between them; the descriptor's sample rate is twice the edit rate
 /// and it references the Stereoscopic Picture Sub-Descriptor (set kind 63h).

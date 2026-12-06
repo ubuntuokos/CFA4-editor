@@ -147,6 +147,26 @@ MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
 D10_MBPS = (30.0, 40.0, 50.0)
 
 
+_STEREO_ALIASES = {
+    "": "off",
+    "off": "off",
+    "2d": "off",
+    "none": "off",
+    "sidebyside": "side-by-side",
+    "sbs": "side-by-side",
+    "overunder": "over-under",
+    "ou": "over-under",
+    "topbottom": "over-under",
+    "tab": "over-under",
+}
+
+
+def _stereo_id(value: object) -> str:
+    """The canonical 3D layout id of a preset's ``dcpStereo``, which may be an alias (``sbs``)."""
+    key = "".join(c for c in str(value or "").lower() if c.isalnum())
+    return _STEREO_ALIASES.get(key, "off")
+
+
 def d10_mbps(v: float) -> float:
     """The D-10 bitrate nearest to `v` Mbit/s."""
     return min(D10_MBPS, key=lambda m: abs(m - v))
@@ -1148,7 +1168,7 @@ class ExportDialog(QDialog):
         self.container.setCurrentIndex(max(0, index))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
-        self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(preset.get("dcpStereo") or "off")))
+        self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
         self.dcp_kind.setCurrentIndex(0)
         self.dcp_immersive.setCurrentIndex(max(0, self.dcp_immersive.findData(preset.get("dcpImmersive") or "off")))
         self.dcp_iab_source.setText(str(preset.get("dcpIabSource") or ""))

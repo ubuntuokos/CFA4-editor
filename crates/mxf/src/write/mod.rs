@@ -506,6 +506,16 @@ fn imf_j2k_label(rsiz: u16) -> Option<[u8; 16]> {
     Some([0x06, 0x0E, 0x2B, 0x34, 0x04, 0x01, 0x01, 0x0D, 0x04, 0x01, 0x02, 0x02, 0x03, 0x01, profile - 2, level])
 }
 
+/// Twice the edit rate, in lowest terms (`1200000000/50000000` is 24 fps, so 48/1), or `None`
+/// when the edit rate is not positive or the doubled value does not fit.
+fn stereo_rate(r: Rational) -> Option<Rational> {
+    if !r.is_valid() {
+        return None;
+    }
+    let g = i32::try_from(gcd(r.num.unsigned_abs(), r.den.unsigned_abs())).ok()?.max(1);
+    Some(Rational::new((r.num / g).checked_mul(2)?, r.den / g))
+}
+
 fn gcd(a: u32, b: u32) -> u32 {
     if b == 0 { a } else { gcd(b, a % b) }
 }
@@ -1185,6 +1195,9 @@ impl<W: Write + Seek> MxfWriter<W> {
             && (cfg.pattern != Pattern::DCinema || !matches!(p.coding, PictureCoding::J2k { .. }) || p.color != ColorSpace::DcdmXyz)
         {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "stereoscopic pictures are only written as a D-Cinema JPEG 2000 track file (ST 429-10)"));
+        }
+        if cfg.picture.as_ref().is_some_and(|p| p.stereo) && stereo_rate(cfg.edit_rate).is_none() {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "the stereoscopic frame rate (twice the edit rate) is not representable"));
         }
         if cfg.iab.is_some() && cfg.pattern != Pattern::DCinema {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "immersive audio data is only written as a D-Cinema track file"));
@@ -2267,7 +2280,7 @@ impl<W: Write + Seek> MxfWriter<W> {
         let mut s = Set::new(0x29, uid);
         // ST 429-10 clause 5: the sample rate is the frame rate, twice the edit rate of the pairs
         let r = self.cfg.edit_rate;
-        let sample_rate = if p.stereo { Rational::new(r.num.saturating_mul(2), r.den) } else { r };
+        let sample_rate = if p.stereo { stereo_rate(r).unwrap_or(r) } else { r };
         s.u32(0x3006, t.id).rat(0x3001, sample_rate);
         if d.essence >= 0 {
             s.i64(0x3002, d.essence);
