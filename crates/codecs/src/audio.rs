@@ -118,6 +118,8 @@ enum Inner {
     Tta(cfa4_tta::Decoder),
     /// ATRAC1 (`cfa4-realaudio`): each packet is one 212-byte sound unit per channel.
     Atrac1(Box<cfa4_realaudio::atrac1::Decoder>),
+    /// RealAudio Lossless (`cfa4-realaudio`): one packet is one frame (or the first half of one).
+    Ralf(Box<cfa4_realaudio::ralf::Decoder>),
     /// DSP Group TrueSpeech (`cfa4-truespeech`): packets hold whole 32-byte frames.
     TrueSpeech(Box<cfa4_truespeech::Decoder>),
     /// QDesign Music 2 (`cfa4-qdm2`): one packet is one superblock; `extra` rebuilds the decoder
@@ -321,6 +323,8 @@ impl PacketDecoder {
     pub fn pre_roll_packets(&self) -> usize {
         match &self.inner {
             Inner::Dts(_) => DTS_PRE_ROLL_PACKETS,
+            // a frame split over two packets needs its first half
+            Inner::Ralf(_) => 2,
             Inner::Adpcm(d) if *d.codec() == cfa4_adpcm::Codec::G722 => G722_PRE_ROLL_PACKETS,
             _ => 1,
         }
@@ -374,6 +378,12 @@ impl PacketDecoder {
         let d = cfa4_realaudio::atrac1::Decoder::new(channels, cfa4_realaudio::atrac1::SU_SIZE.saturating_mul(channels))
             .map_err(|e| CodecError::Unsupported(format!("ATRAC1: {e}")))?;
         Ok(Self { inner: Inner::Atrac1(Box::new(d)), channels })
+    }
+    /// RealAudio Lossless (Matroska `A_REAL/RALF`): `extra` is the `LSD:` codec data.
+    pub fn ralf(extra: &[u8]) -> Result<Self> {
+        let d = cfa4_realaudio::ralf::Decoder::new(extra).map_err(|e| CodecError::Unsupported(format!("RALF: {e}")))?;
+        let channels = d.channels();
+        Ok(Self { inner: Inner::Ralf(Box::new(d)), channels })
     }
     /// Whether this decodes Opus (which needs [`OPUS_PRE_ROLL`] of pre-roll after a seek).
     pub fn is_opus(&self) -> bool {
@@ -480,6 +490,13 @@ impl PacketDecoder {
                 return Ok(planes.into_iter().map(|p| p.into_iter().map(|v| info.to_f32(v)).collect()).collect());
             }
             Inner::Atrac1(d) => return d.decode(data).map_err(|e| CodecError::Decode(format!("ATRAC1: {e}"))),
+            Inner::Ralf(d) => {
+                let planes = d.decode(data).map_err(|e| CodecError::Decode(format!("RALF: {e}")))?;
+                return Ok(match planes {
+                    Some(p) => p.into_iter().map(|c| c.into_iter().map(|s| f32::from(s) / 32768.0).collect()).collect(),
+                    None => vec![Vec::new(); self.channels.max(1)],
+                });
+            }
             Inner::TrueSpeech(d) => {
                 let pcm = d.decode(data).map_err(|e| CodecError::Decode(e.to_string()))?;
                 self.channels = 1;
@@ -571,6 +588,7 @@ impl PacketDecoder {
                 }
             }
             Inner::Atrac1(d) => d.reset(),
+            Inner::Ralf(d) => d.flush(),
             Inner::AacPending | Inner::MpegPending(_) | Inner::Tta(_) => {}
         }
     }
