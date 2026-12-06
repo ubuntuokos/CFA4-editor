@@ -298,13 +298,21 @@ impl Exp<'_, '_> {
 
     fn transition_json(&mut self, x: &Transition, cut: Tick, rate: FrameRate) -> Value {
         let dissolve = matches!(x.effect.effect.as_str(), "cross_dissolve" | "constant_power" | "constant_gain" | "film_dissolve");
+        // A transition another program wrote that CFA4 has no match for (OTIO-2.6, H7) is written
+        // back under its own name and type.
+        let kept = x.interchange.get(OWN).and_then(|o| o.get("transition"));
+        let kept_str = |k: &str| kept.and_then(|t| t.get(k)).and_then(Value::as_str).map(str::to_string);
+        let mut own = json!({"effect": x.effect, "align": x.align, "reverse": x.reverse});
+        if let (Some(t), Some(o)) = (kept, own.as_object_mut()) {
+            o.insert("transition".into(), t.clone());
+        }
         json!({
             "OTIO_SCHEMA": "Transition.1",
-            "name": transition_name(&x.effect),
-            "transition_type": if dissolve { "SMPTE_Dissolve" } else { "Custom_Transition" },
+            "name": kept_str("name").unwrap_or_else(|| transition_name(&x.effect)),
+            "transition_type": kept_str("transition_type").unwrap_or_else(|| (if dissolve { "SMPTE_Dissolve" } else { "Custom_Transition" }).to_string()),
             "in_offset": rt(cut - x.start, rate),
             "out_offset": rt(x.end() - cut, rate),
-            "metadata": {"cfa4": {"effect": x.effect, "align": x.align, "reverse": x.reverse}},
+            "metadata": metadata(own, &x.interchange),
         })
     }
 
@@ -772,6 +780,13 @@ impl Imp<'_, '_> {
             let inn = c.get("in_offset").and_then(read_rt).unwrap_or(Tick::ZERO);
             let out = c.get("out_offset").and_then(read_rt).unwrap_or(Tick::ZERO);
             let meta = fc(c);
+            let mut interchange = self.foreign(c);
+            // a CFA4 file's own record of a transition it kept for another program
+            if let Some(t) = meta.and_then(|m| m.get("transition")).filter(|t| t.is_object())
+                && self.within_budget("transition", t, "OTIO transitions from other programs")
+            {
+                interchange.insert(OWN.to_string(), json!({"transition": t}));
+            }
             let effect: EffectInstance = match meta.and_then(|m| m.get("effect")).and_then(|e| effects_from(Some(&json!([e])))).and_then(|mut v| v.pop()) {
                 Some(e) => e,
                 None => {
@@ -784,7 +799,12 @@ impl Imp<'_, '_> {
                     let named = (!n.is_empty()).then(|| transition_effect(&n, audio, &mut probe));
                     match named {
                         Some(e) if probe.entries.is_empty() => e,
-                        _ => transition_effect(ty, audio, self.report),
+                        _ => {
+                            let e = transition_effect(ty, audio, self.report);
+                            // not a transition CFA4 knows: keep its name and type to write them back
+                            interchange.insert(OWN.to_string(), json!({"transition": {"name": n, "transition_type": ty}}));
+                            e
+                        }
                     }
                 }
             };
@@ -805,7 +825,7 @@ impl Imp<'_, '_> {
                 to,
                 align,
                 reverse,
-                interchange: Default::default(),
+                interchange,
             });
         }
         track.sort();
