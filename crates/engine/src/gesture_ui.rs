@@ -404,7 +404,12 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("surface.gesture.profile", "Mouse Gesture Profile", r#"{"op":"export"|"import"|"save"|"load"|"delete","document?":object}"#, profile),
         spec("surface.gesture.restore", "Restore Mouse Gestures", r#"{"state":object}"#, restore),
         // MG7 E6 (3.8, t149u): the per-device switch beside the read-only single-device fields
-        spec("surface.gesture.evdevDevice", "Mouse Gesture evdev Device", r#"{"device":str,"enabled?":bool,"swap?":"auto"|"swaps"|"keeps"}"#, evdev_device_cmd),
+        spec(
+            "surface.gesture.evdevDevice",
+            "Mouse Gesture evdev Device",
+            r#"{"device":str,"enabled?":bool,"swap?":"auto"|"swaps"|"keeps","takeOver?":str}"#,
+            evdev_device_cmd,
+        ),
     ]
 }
 
@@ -488,8 +493,16 @@ fn evdev_device_cmd(s: &mut Session, p: &Value) -> Result<Value> {
         Some("keeps") => Some(Some(false)),
         Some(_) => return Err(bad("swap is auto, swaps or keeps")),
     };
-    if enabled.is_none() && swap.is_none() {
-        return Err(bad("enabled or swap is required"));
+    let take_over = p.get("takeOver").and_then(Value::as_str).map(str::trim).map(str::to_string);
+    if enabled.is_none() && swap.is_none() && take_over.is_none() {
+        return Err(bad("enabled, swap or takeOver is required"));
+    }
+    if let Some(old) = take_over {
+        // E7, plan 9.2 R3: the user took the offer "the same device in another port"
+        if !gesture_evdev::valid_id(&old) || old == device {
+            return Err(bad("takeOver is another evdev device id"));
+        }
+        with_ui(|ui| evdev_take_over(ui, &old, &device))?;
     }
     if let Some(enabled) = enabled
         && !evdev_set_device(&device, enabled)
@@ -1917,6 +1930,34 @@ fn apply_sidecar_to(ui: &mut UiState, document: &Value) -> Result<()> {
         restore_evdev_rows(ui, rows);
     }
     Ok(())
+}
+
+/// MG7 E7 (9.2 R3): moves what the user set and learned on `old` (unplugged) to `new`; what the
+/// scan knows about `new` stays. Never automatic: only the GUI's take-over sends it.
+fn evdev_take_over(ui: &mut UiState, old: &str, new: &str) -> Result<()> {
+    let Some(from) = ui.evdev.get(old).cloned() else { return Err(bad("unknown evdev device")) };
+    if from.connected {
+        return Err(bad("the old device is still plugged in"));
+    }
+    if !ui.evdev.contains_key(new) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+        return Err(bad("too many evdev devices"));
+    }
+    let mut moved = EvdevDevice::from_stored(&from.to_stored(new)).map(|(_, d)| d).unwrap_or_default();
+    if let Some(current) = ui.evdev.get(new) {
+        moved.keep_runtime(current);
+    }
+    ui.evdev.remove(old);
+    ui.evdev_down.retain(|(id, _), _| id != old && id != new);
+    if ui.active_device == old || ui.active_device == new {
+        ui.active_device.clear();
+    }
+    ui.evdev.insert(new.to_string(), moved);
+    Ok(())
+}
+
+/// MG7 E7: every known evdev device as `(id, enabled, connected)`, for the device list.
+pub fn evdev_known() -> Vec<(String, bool, bool)> {
+    with_ui(|ui| ui.evdev.iter().map(|(id, d)| (id.clone(), d.enabled, d.connected)).collect())
 }
 
 /// MG7 E6 (3.8, 9.2 R6, 9.3): the stored evdev devices replace the known ones; what the scan
@@ -4914,5 +4955,27 @@ mod mg7_tests {
             assert_eq!(own.bindings.len(), 1);
             assert_eq!(own.bindings[0].command, "playback.toggle");
         });
+    }
+
+    /// E7, plan 9.2 R3: the take-over moves the settings to the new id; never while the old
+    /// device is plugged in.
+    #[test]
+    fn r3_take_over_moves_the_settings_to_the_new_port() {
+        let mut s = two_mice();
+        let new = "evdev:3:046d:c08b:p:0000%3A00%3A14.0-3:i0:mouse";
+        let err = s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV}));
+        assert!(err.is_err(), "the old one is still plugged in");
+        evdev_present(&[(DEV2.to_string(), false), (new.to_string(), false)]);
+        s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV})).unwrap();
+        let known = evdev_known();
+        assert!(known.iter().all(|(id, _, _)| id != DEV), "{known:?}");
+        with_ui(|ui| {
+            let d = &ui.evdev[new];
+            assert!(d.enabled);
+            assert_eq!(d.pairs, [(SIDE, 8)].into());
+            assert!(d.profile.is_some(), "the own profile moves too");
+        });
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": new})).is_err());
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV})).is_err(), "nothing left to take");
     }
 }

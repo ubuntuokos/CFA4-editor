@@ -24,8 +24,9 @@ use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
 use cfa4_surface::pointer_desktop::{DesktopReader, NodeDesktop};
 use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
-use cfa4_surface::pointer_scan::PointerKind;
+use cfa4_surface::pointer_scan::{PointerKind, PointerScan, SavedDevice};
 use cfa4_surface_model::midi::{self, Chatter};
+use cfa4_surface_model::{DeviceId, DeviceKey, KeyAnchor};
 use serde_json::{Value, json};
 
 /// Most messages in one `surfaceMonitor` event.
@@ -605,7 +606,75 @@ pub fn shutdown() {
 
 /// The reply of `surface.devices`.
 pub fn devices(s: &Session) -> Value {
-    with_settings(s, cfa4_surface::discover())
+    let mut out = with_settings(s, cfa4_surface::discover());
+    // MG7 E7 (t146u (4)): the evdev pointer nodes for the Preferences list, additive; only
+    // sysfs is read, no node is opened (3.5, AC-16)
+    gesture_ui::evdev_load(s);
+    let access = pointer_reader::global_access(Path::new("/"));
+    let found = if access == AccessState::NoSysfs { PointerScan::default() } else { cfa4_surface::pointer_scan::scan().unwrap_or_default() };
+    let errors = STATE.with(|st| st.borrow().pointer_errors.clone());
+    if let Some(obj) = out.as_object_mut() {
+        obj.insert("pointers".into(), json!(pointer_rows(&found, access, &errors, &gesture_ui::evdev_known())));
+        obj.insert("pointerAccess".into(), json!(access.as_str()));
+    }
+    out
+}
+
+/// MG7 E7 (3.5, 9.1, 9.2 R3, 6/2): one row per listed evdev pointer node: the id, name, kind,
+/// the vendor and product (for the 6/2 rule), the access state (the node's last start failure,
+/// else the global one), whether the user switched it on, and the R3 offer (an unplugged saved
+/// device of the same model in another port; never taken over here).
+fn pointer_rows(found: &PointerScan, access: AccessState, errors: &HashMap<String, AccessState>, known: &[(String, bool, bool)]) -> Vec<Value> {
+    let saved: Vec<SavedDevice> = known
+        .iter()
+        .filter_map(|(id, _, connected)| saved_key(id).map(|key| SavedDevice { device: DeviceId(id.clone()), key, connected: *connected }))
+        .collect();
+    found
+        .nodes
+        .iter()
+        .map(|node| {
+            let id = &node.device.0;
+            let state = errors.get(id).copied().unwrap_or(access);
+            let enabled = known.iter().any(|(k, on, _)| k == id && *on);
+            let offer = cfa4_surface::pointer_scan::rematch_offer(node, &saved).map(|d| d.0);
+            json!({
+                "device": id,
+                "name": node.name,
+                "event": node.event,
+                "kind": if node.kind == PointerKind::KeyboardInterface { "keyboardInterface" } else { "mouse" },
+                "duplicate": node.duplicate,
+                "buttons": node.buttons.len(),
+                "vendor": format!("{:04x}", node.key.vendor),
+                "product": format!("{:04x}", node.key.product),
+                "access": state.as_str(),
+                "enabled": enabled,
+                "offer": offer,
+            })
+        })
+        .collect()
+}
+
+/// MG7 E7 (9.2 R3): the key fields of a stored id (`evdev:<bus>:<vid>:<pid>:<s|p|x>:<anchor>:i<n>:<role>`,
+/// `DeviceId::evdev`); the anchor stays encoded (R3 compares only the model and the anchor kind).
+fn saved_key(id: &str) -> Option<DeviceKey> {
+    let id = id.split('#').next()?;
+    let rest = id.strip_prefix("evdev:")?;
+    let mut head = rest.splitn(5, ':');
+    let bus = u16::from_str_radix(head.next()?, 16).ok()?;
+    let vendor = u16::from_str_radix(head.next()?, 16).ok()?;
+    let product = u16::from_str_radix(head.next()?, 16).ok()?;
+    let kind = head.next()?;
+    let tail = head.next()?;
+    let (tail, role) = tail.rsplit_once(':')?;
+    let (anchor, interface) = tail.rsplit_once(':')?;
+    let interface = interface.strip_prefix('i')?.parse().ok()?;
+    let anchor = match kind {
+        "s" => KeyAnchor::Serial(anchor.to_string()),
+        "p" => KeyAnchor::Port(anchor.to_string()),
+        "x" => KeyAnchor::Phys(anchor.to_string()),
+        _ => return None,
+    };
+    Some(DeviceKey { bus, vendor, product, anchor, interface, role: role.to_string() })
 }
 
 fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
@@ -978,5 +1047,56 @@ mod tests {
         assert_eq!((hand["swap"].clone(), hand["source"].clone(), hand["desktopOrigin"].clone()), (json!(true), json!("desktop"), json!("kde-device")));
         assert_eq!(view["evdevPath"]["devices"][0]["middleEmulation"]["active"], json!(false));
         gesture_ui::reset();
+    }
+
+    /// MG7 E7 (t146u (4), 9.1, 9.2 R3, 6/2): the Preferences rows of the evdev nodes; the stored
+    /// id reads back; an unplugged same-model device without a serial number is offered.
+    #[test]
+    fn mg7_pointer_rows_list_access_switch_and_the_r3_offer() {
+        use cfa4_surface::pointer_scan::{PointerNode, device_key};
+        let port_key = device_key(3, 0x046d, 0xc077, "Logitech USB Optical Mouse", "usb-0000:00:14.0-3/input0", "");
+        let node = |key: DeviceKey, kind: PointerKind| PointerNode {
+            device: DeviceId::evdev(&key),
+            key,
+            node: std::path::PathBuf::from("/dev/input/event7"),
+            event: "event7".into(),
+            kind,
+            mouse_candidate: true,
+            buttons: vec![0x110, 0x111, 0x112, 0x113],
+            duplicate: false,
+            name: "Logitech USB Optical Mouse".into(),
+            phys: "usb-0000:00:14.0-3/input0".into(),
+            uniq: String::new(),
+            version: 0x111,
+        };
+        let new = node(port_key.clone(), PointerKind::Mouse);
+        let old_key = device_key(3, 0x046d, 0xc077, "Logitech USB Optical Mouse", "usb-0000:00:14.0-1/input0", "");
+        let old_id = DeviceId::evdev(&old_key).0;
+        assert_eq!(saved_key(&old_id), Some(old_key.clone()), "the id reads back: {old_id}");
+        assert_eq!(saved_key(&format!("{old_id}#2")), Some(old_key));
+        assert_eq!(saved_key("evdev:zz:1:2:s:a:i0:mouse"), None);
+        assert_eq!(saved_key("midi:a:b"), None);
+        let kb = node(device_key(3, 0x1532, 0x008f, "Razer Naga Pro Keyboard", "usb-0000:00:14.0-4/input2", "SN1"), PointerKind::KeyboardInterface);
+        let found = PointerScan { nodes: vec![new.clone(), kb.clone()], ..PointerScan::default() };
+        let mut errors = HashMap::new();
+        errors.insert(kb.device.0.clone(), AccessState::NoPermission);
+        let known = vec![(old_id.clone(), true, false), (kb.device.0.clone(), true, true)];
+        let rows = pointer_rows(&found, AccessState::Ok, &errors, &known);
+        assert_eq!(rows[0]["device"], new.device.0);
+        assert_eq!(rows[0]["kind"], "mouse");
+        assert_eq!(rows[0]["enabled"], false);
+        assert_eq!(rows[0]["access"], "ok");
+        assert_eq!(rows[0]["buttons"], 4);
+        assert_eq!(rows[0]["offer"], old_id, "R3: the same model, unplugged, in another port");
+        assert_eq!(rows[1]["kind"], "keyboardInterface");
+        assert_eq!(rows[1]["vendor"], "1532");
+        assert_eq!(rows[1]["product"], "008f");
+        assert_eq!(rows[1]["access"], "noPermission");
+        assert_eq!(rows[1]["enabled"], true);
+        assert_eq!(rows[1]["offer"], Value::Null, "a serial number never gets an offer");
+        let flat = pointer_rows(&found, AccessState::FlatpakNoInput, &HashMap::new(), &[]);
+        assert_eq!(flat[0]["access"], "flatpakNoInput");
+        let plugged = vec![(old_id, true, true)];
+        assert_eq!(pointer_rows(&found, AccessState::Ok, &errors, &plugged)[0]["offer"], Value::Null, "the old one is plugged in");
     }
 }
