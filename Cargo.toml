@@ -110,6 +110,7 @@ cfa4-twinvq = { path = "crates/twinvq" }
 cfa4-yamaha-oki = { path = "crates/yamaha-oki" }
 cfa4-nstream = { path = "crates/nstream" }
 cfa4-shorten = { path = "crates/shorten" }
+cfa4-dsd = { path = "crates/dsd" }
 cfa4-adx = { path = "crates/adx" }
 cfa4-hca = { path = "crates/hca" }
 cfa4-tak = { path = "crates/tak" }
@@ -251,6 +252,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-shorten]
+opt-level = 3
+
+[profile.dev.package.cfa4-dsd]
 opt-level = 3
 
 [profile.dev.package.cfa4-adx]

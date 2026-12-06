@@ -5161,3 +5161,6 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1bitové DSD při 2,8224 MHz (frekvence SACD)

@@ -5164,3 +5164,6 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, სტერეო 1-ბიტიანი DSD 2,8224 MHz-ზე (SACD სიხშირე)

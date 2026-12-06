@@ -5169,3 +5169,6 @@
 	{n} regions removed	{n} wilayah dihapus
 	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
 	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1-bit stereo pada 2,8224 MHz (laju SACD)

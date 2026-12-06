@@ -1212,6 +1212,29 @@ impl AudioFileSource {
             };
             return Ok(Self { info, rate, samples });
         }
+        if ext == "dsf" || ext == "dff" {
+            // DSD: decimated to 88.2 kHz float PCM (SACD level convention, cfa4-dsd README).
+            let dsd = cfa4_dsd::read(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            let (rate, samples) = cfa4_dsd::decimate::to_pcm(&dsd).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            let frames = samples.first().map_or(0, Vec::len);
+            let info = MediaInfo {
+                name: name.to_string(),
+                kind: MediaKind::AudioOnly,
+                duration: Tick::from_units(frames as i64, i64::from(rate)),
+                video: None,
+                audio_streams: vec![AudioStreamInfo {
+                    sample_rate: rate,
+                    channels: samples.len() as u32,
+                    codec: dsd.rate_label(),
+                    bits_per_sample: Some(1),
+                    ..AudioStreamInfo::default()
+                }],
+                container: dsd.container.label().into(),
+                start_timecode: None,
+                file_size: Some(bytes.len() as u64),
+            };
+            return Ok(Self { info, rate, samples });
+        }
         if ext == "acm" {
             let (acm, pcm) = cfa4_acm::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
             let ch = acm.channels as usize;
@@ -1708,6 +1731,8 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<std::result::Result<Shared
             | "qcp"
             | "mpc"
             | "shn"
+            | "dsf"
+            | "dff"
             | "adx"
             | "hca"
     ) {
