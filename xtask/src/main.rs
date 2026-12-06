@@ -68,6 +68,8 @@ const LAYERS: &[(&str, u8)] = &[
     ("lagarith", 0),
     ("svq3", 0),
     ("svq1", 0),
+    ("dvbsub", 0),
+    ("vobsub", 0),
     ("indeo45", 0),
     ("indeo3", 0),
     ("flic", 0),

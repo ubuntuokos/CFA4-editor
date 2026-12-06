@@ -1712,6 +1712,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-dvbsub"
+version = "0.10.0"
+dependencies = [
+ "cfa4-matroska",
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-dvd"
 version = "0.10.0"
 dependencies = [
@@ -2982,6 +2991,16 @@ dependencies = [
  "cfa4-sandbox",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-vobsub"
+version = "0.10.0"
+dependencies = [
+ "cfa4-matroska",
+ "cfa4-testkit",
+ "miniz_oxide 0.8.9",
  "thiserror 2.0.21",
 ]
 
