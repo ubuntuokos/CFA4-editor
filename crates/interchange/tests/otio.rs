@@ -567,6 +567,46 @@ fn foreign_effects_are_mapped_or_kept() {
     check(&export(&again.project, only_seq(&again)));
 }
 
+/// OTIO-2.6 (H7): a transition another program wrote that CFA4 has no match for keeps its name,
+/// type and foreign metadata, also after a second trip through CFA4.
+#[test]
+fn foreign_transitions_are_kept() {
+    let rt = |v: i64| format!(r#"{{"OTIO_SCHEMA": "RationalTime.1", "rate": 25, "value": {v}}}"#);
+    let tr = |s: i64, d: i64| format!(r#"{{"OTIO_SCHEMA": "TimeRange.1", "start_time": {}, "duration": {}}}"#, rt(s), rt(d));
+    let clip = |n: &str| {
+        format!(
+            r#"{{"OTIO_SCHEMA": "Clip.2", "name": "{n}", "source_range": {}, "media_references": {{"DEFAULT_MEDIA": {{"OTIO_SCHEMA": "ExternalReference.1", "target_url": "/m/{n}.mov", "available_range": {}}}}}, "active_media_reference_key": "DEFAULT_MEDIA"}}"#,
+            tr(0, 50),
+            tr(0, 500)
+        )
+    };
+    let doc = format!(
+        r#"{{"OTIO_SCHEMA": "Timeline.1", "name": "Tr", "tracks": {{"OTIO_SCHEMA": "Stack.1", "children": [
+            {{"OTIO_SCHEMA": "Track.1", "kind": "Video", "name": "V1", "children": [{}, {{"OTIO_SCHEMA": "Transition.1", "name": "Vendor Swirl", "transition_type": "Vendor_Swirl", "in_offset": {}, "out_offset": {}, "metadata": {{"vendor": {{"turns": 3}}}}}}, {}]}}]}}}}"#,
+        clip("a"),
+        rt(5),
+        rt(5),
+        clip("b"),
+    );
+    let check = |text: &str| {
+        let out: serde_json::Value = serde_json::from_str(text).unwrap();
+        let kids = out["tracks"]["children"][0]["children"].as_array().unwrap();
+        let t: Vec<_> = kids.iter().filter(|c| c["OTIO_SCHEMA"] == "Transition.1").collect();
+        assert_eq!(t.len(), 1, "{kids:?}");
+        assert_eq!(t[0]["name"], "Vendor Swirl");
+        assert_eq!(t[0]["transition_type"], "Vendor_Swirl");
+        assert_eq!(t[0]["metadata"]["vendor"]["turns"], 3);
+    };
+    let (imp, rep) = import(doc.as_bytes(), Format::Otio, None).unwrap();
+    assert!(rep.has_warnings(), "the substituted transition is reported: {rep}");
+    let sid = only_seq(&imp);
+    let export = |p: &Project, s| String::from_utf8(cfa4_interchange::export(p, s, Format::Otio, &ExportOptions::default()).unwrap().0).unwrap();
+    let text = export(&imp.project, sid);
+    check(&text);
+    let (again, _) = import(text.as_bytes(), Format::Otio, None).unwrap();
+    check(&export(&again.project, only_seq(&again)));
+}
+
 /// OTIO-2.1: foreign metadata is kept only up to a per-import budget, so a file with a huge foreign
 /// value is not cloned whole into the project; small keys next to it are still kept, with a warning.
 #[test]
