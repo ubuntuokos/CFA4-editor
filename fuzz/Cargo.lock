@@ -443,6 +443,7 @@ dependencies = [
  "cfa4-nstream",
  "cfa4-ogg",
  "cfa4-opus",
+ "cfa4-pgs",
  "cfa4-project",
  "cfa4-prores",
  "cfa4-qdm2",
@@ -737,6 +738,13 @@ version = "0.10.0"
 [[package]]
 name = "cfa4-opus"
 version = "0.10.0"
+
+[[package]]
+name = "cfa4-pgs"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
 
 [[package]]
 name = "cfa4-project"

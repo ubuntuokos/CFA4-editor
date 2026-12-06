@@ -60,6 +60,7 @@ fidelity and the remaining work.
 | Ut Video | video | `crates/utvideo` | own | yes | no |
 | Lagarith | video | `crates/lagarith` | ported | yes | no |
 | Sorenson Video 1 | video | `crates/svq1` | ported | yes | no |
+| PGS (HDMV Presentation Graphic Stream) | subtitle (bitmap) | `crates/pgs` | own | yes: `.sup` and Matroska (`S_HDMV/PGS`) | no |
 | Indeo 4 / 5 | video | `crates/indeo45` | ported | yes | no |
 | Indeo 3 | video | `crates/indeo3` | ported | yes | no |
 | Autodesk FLIC | video | `crates/flic` | ported | yes: 8-bit FLI / FLC files | no |
@@ -264,6 +265,7 @@ fidelity and the remaining work.
 | 2026-11-21 | minor | id RoQ video and DPCM sound decode (`cfa4-roq`, codec backlog CB-25.1) |
 | 2026-11-21 | minor | Interplay ACM decode (`cfa4-acm`, codec backlog CB-25.2) |
 | 2026-11-22 | minor | Sorenson Video 1 decode (`cfa4-svq1`, codec backlog CB-34.1) |
+| 2026-11-30 | minor | PGS bitmap subtitle decode (`cfa4-pgs`, codec backlog CB-M.5) |
 | 2026-11-22 | minor | Indeo 4 and 5 decode (`cfa4-indeo45`, codec backlog CB-33.2) |
 | 2026-11-22 | minor | Indeo 3 decode (`cfa4-indeo3`, codec backlog CB-33.1) |
 | 2026-11-14 | minor | Lagarith decode (`cfa4-lagarith`, codec backlog CB-3.1) |

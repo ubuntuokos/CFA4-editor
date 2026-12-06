@@ -678,6 +678,10 @@ pub fn svq3(data: &[u8]) {
         let _ = d.flush();
     }
 }
+pub fn pgs(data: &[u8]) {
+    let _ = cfa4_pgs::parse_sup(data);
+    let _ = cfa4_pgs::Decoder::new().feed_block(0, data);
+}
 pub fn svq1(data: &[u8]) {
     let mut d = cfa4_svq1::Decoder::new(16, 16, false);
     let _ = d.decode(data);
@@ -1139,6 +1143,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
     ("svq1", "cfa4-svq1", svq1),
+    ("pgs", "cfa4-pgs", pgs),
     ("indeo45", "cfa4-indeo45", indeo45),
     ("indeo3", "cfa4-indeo3", indeo3),
     ("bink", "cfa4-bink", bink),
