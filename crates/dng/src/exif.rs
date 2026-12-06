@@ -52,6 +52,23 @@ mod tests {
         assert!(camera(b"").is_err());
     }
 
+    /// A many-valued Orientation (here 64 KiB of BYTEs) reads only its first value: the scalar
+    /// read does not collect the whole list first.
+    #[test]
+    fn many_valued_orientation_reads_the_first_value_only() {
+        for be in [false, true] {
+            let mut v = vec![0u8; 65_536];
+            v[0] = 3;
+            let b = write_tiff(&[(tags::ORIENTATION, Value::Byte(v))], be);
+            let (t, first) = Tiff::new(&b).unwrap();
+            let (ifd, _) = t.read_ifd(first, 0).unwrap();
+            let e = ifd.get(tags::ORIENTATION).unwrap();
+            assert_eq!(t.uint(e).unwrap(), 3);
+            assert_eq!(t.first_float(e).unwrap(), 3.0);
+            assert_eq!(camera(&b).unwrap().orientation, Some(3));
+        }
+    }
+
     /// Truncation, bit flips and corrupt counts and offsets at every byte: never a panic.
     #[test]
     fn mutated_exif_never_panics() {

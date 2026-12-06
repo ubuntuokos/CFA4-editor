@@ -103,10 +103,27 @@ fn hostile_mosaics_are_errors() {
         Mosaic { white: f64::NAN, pattern: pat(), ..ok },
         Mosaic { pattern: Pattern { rows: 2, cols: 2, colors: vec![0] }, ..ok },
         Mosaic { pattern: Pattern { rows: 0, cols: 2, colors: vec![] }, ..ok },
+        // colour ids past blue would develop to a silent black picture
+        Mosaic { pattern: Pattern { rows: 2, cols: 2, colors: vec![3, 3, 3, 3] }, ..ok },
+        Mosaic { pattern: Pattern { rows: 2, cols: 2, colors: vec![0, 1, 1, 7] }, ..ok },
     ];
     for m in &bad {
         assert!(develop_mosaic(m, [1.0; 3], None).is_err());
     }
     assert!(matches!(develop_mosaic(&ok, [0.0, 1.0, 1.0], None), Err(Error::Malformed(_))));
     assert!(develop_mosaic(&ok, [f64::NAN, 1.0, 1.0], None).is_err());
+}
+
+/// Colours past the declared 2 × 2 period are ignored: the same Bayer demosaic runs as for the
+/// four-entry pattern.
+#[test]
+fn colours_past_the_period_do_not_change_the_picture() {
+    let (w, h) = (5, 5);
+    let mut data = vec![0u16; w * h];
+    data[2 * w + 2] = 4000;
+    let develop = |colors: Vec<u8>| {
+        let m = Mosaic { width: w, height: h, data: &data, bits: 12, pattern: Pattern { rows: 2, cols: 2, colors }, black: 0.0, white: 4095.0 };
+        develop_mosaic(&m, [1.0; 3], None).unwrap().rgba
+    };
+    assert_eq!(develop(vec![0, 1, 1, 2, 0]), develop(vec![0, 1, 1, 2]));
 }

@@ -76,7 +76,7 @@ pub fn parse(bytes: &[u8]) -> Result<Profile> {
         analog_balance: None,
         as_shot_neutral: None,
         as_shot_white_xy: None,
-        baseline_exposure: r.entry(tags::BASELINE_EXPOSURE_OFFSET).map(|e| r.tiff.floats(e)).transpose()?.and_then(|v| v.first().copied()).unwrap_or(0.0),
+        baseline_exposure: r.entry(tags::BASELINE_EXPOSURE_OFFSET).map(|e| r.tiff.first_float(e)).transpose()?.unwrap_or(0.0),
     };
     if calibration.color_matrix[0].is_none() {
         return Err(Error::Malformed("camera profile without ColorMatrix1"));

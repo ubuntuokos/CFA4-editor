@@ -284,9 +284,32 @@ impl<'a> Tiff<'a> {
             .collect())
     }
 
-    /// The first value of an unsigned integer entry.
+    /// The first value of an unsigned integer entry. Reads only that value, so a corrupt huge
+    /// count never allocates.
     pub fn uint(&self, e: &Entry) -> Result<u64> {
-        self.uints(e)?.first().copied().ok_or(Error::Malformed("empty field"))
+        if !matches!(e.ty, Type::Byte | Type::Undefined | Type::Short | Type::Long | Type::Ifd) {
+            return Err(Error::Malformed("expected an unsigned integer field"));
+        }
+        let b = self.value_bytes(e)?;
+        Ok(match (e.ty.size(), b) {
+            (1, [v, ..]) => u64::from(*v),
+            (2, [a, c, ..]) => u64::from(self.u16_of([*a, *c])),
+            (4, [a, c, d, f, ..]) => u64::from(self.u32_of([*a, *c, *d, *f])),
+            _ => return Err(Error::Malformed("empty field")),
+        })
+    }
+
+    /// The first value of a numeric entry as f64, without reading the rest. Non-finite is an error.
+    pub fn first_float(&self, e: &Entry) -> Result<f64> {
+        if e.count == 0 {
+            return Err(Error::Malformed("empty field"));
+        }
+        let b = self.value_bytes(e)?;
+        let v = self.number(e, b, 0)?;
+        if !v.is_finite() {
+            return Err(Error::Malformed("non-finite number"));
+        }
+        Ok(v)
     }
 
     /// An ASCII entry up to its first NUL, lossily decoded.

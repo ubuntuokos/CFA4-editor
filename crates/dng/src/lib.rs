@@ -398,6 +398,7 @@ pub fn develop_mosaic(m: &Mosaic<'_>, neutral: V3, profile: Option<&Calibration>
         || !(1..=8).contains(&m.pattern.rows)
         || !(1..=8).contains(&m.pattern.cols)
         || m.pattern.colors.len() < m.pattern.rows * m.pattern.cols
+        || m.pattern.colors.iter().take(m.pattern.rows * m.pattern.cols).any(|&c| c > 2)
     {
         return Err(Error::Malformed("mosaic layout"));
     }
@@ -405,7 +406,10 @@ pub fn develop_mosaic(m: &Mosaic<'_>, neutral: V3, profile: Option<&Calibration>
         return Err(Error::Malformed("mosaic black and white points"));
     }
     let raw = RawImage { width: m.width, height: m.height, samples_per_pixel: 1, bits: m.bits, data: m.data.to_vec() };
-    let params = Params { black: vec![m.black], white: vec![m.white], cfa: Some(m.pattern.clone()), ..Params::default() };
+    // only the declared period: a longer colour list must not change which demosaic runs
+    let mut pattern = m.pattern.clone();
+    pattern.colors.truncate(pattern.rows * pattern.cols);
+    let params = Params { black: vec![m.black], white: vec![m.white], cfa: Some(pattern), ..Params::default() };
     let mut calibration = profile.cloned().unwrap_or_default();
     calibration.as_shot_neutral = Some(neutral);
     calibration.as_shot_white_xy = None;

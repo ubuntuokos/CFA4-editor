@@ -112,16 +112,26 @@ fn dcp_files(dir: &Path, depth: usize, budget: &mut usize, out: &mut Vec<PathBuf
     }
 }
 
+/// A profile file's bytes, read with the size cap applied to the read itself (the file may have
+/// grown since the directory walk). `None` when unreadable or over [`MAX_PROFILE_BYTES`].
+fn read_profile_file(path: &Path) -> Option<Vec<u8>> {
+    use std::io::Read;
+    let mut bytes = Vec::new();
+    std::fs::File::open(path).ok()?.take(MAX_PROFILE_BYTES + 1).read_to_end(&mut bytes).ok()?;
+    (bytes.len() as u64 <= MAX_PROFILE_BYTES).then_some(bytes)
+}
+
 /// The camera profile for `model` in `dirs`: an "Adobe Standard" one when there is one, else the
-/// first match (by path). Unreadable or malformed files are skipped.
-pub(crate) fn find_profile(model: &str, dirs: &[PathBuf]) -> Option<(PathBuf, Profile)> {
+/// first match (by path). Unreadable or malformed files, and profiles whose calibration does not
+/// solve for the camera `neutral` (a singular matrix, say), are skipped.
+pub(crate) fn find_profile(model: &str, neutral: [f64; 3], dirs: &[PathBuf]) -> Option<(PathBuf, Profile)> {
     let mut found: Option<(PathBuf, Profile)> = None;
     for dir in dirs {
         let mut files = Vec::new();
         let mut budget = MAX_PROFILE_ENTRIES;
         dcp_files(dir, 0, &mut budget, &mut files);
         for f in files {
-            let Ok(bytes) = std::fs::read(&f) else { continue };
+            let Some(bytes) = read_profile_file(&f) else { continue };
             let p = match cfa4_dng::dcp::parse(&bytes) {
                 Ok(p) => p,
                 Err(e) => {
@@ -130,6 +140,13 @@ pub(crate) fn find_profile(model: &str, dirs: &[PathBuf]) -> Option<(PathBuf, Pr
                 }
             };
             if !p.camera_model.as_deref().is_some_and(|m| m.trim().eq_ignore_ascii_case(model.trim())) {
+                continue;
+            }
+            let mut check = p.calibration.clone();
+            check.as_shot_neutral = Some(neutral);
+            check.as_shot_white_xy = None;
+            if let Err(e) = check.solve() {
+                log::debug!("{}: camera profile unusable for this picture: {e}", f.display());
                 continue;
             }
             let standard = p.name.as_deref().is_some_and(|n| n.eq_ignore_ascii_case("Adobe Standard"));
@@ -281,7 +298,7 @@ mod decode {
             ColorParams { black: 0.0, white: 65_535.0, neutral: [1.0; 3] }
         });
         let model = camera.unique_model();
-        let profile = model.as_deref().and_then(|m| find_profile(m, &profile_dirs()));
+        let profile = model.as_deref().and_then(|m| find_profile(m, params.neutral, &profile_dirs()));
         let colours = match &profile {
             Some((file, p)) => {
                 log::info!("{name}: camera profile {}", file.display());
@@ -377,6 +394,7 @@ mod tests {
 
     #[test]
     fn profiles_are_found_by_camera_model() {
+        const N: [f64; 3] = [0.5, 1.0, 0.6];
         use cfa4_dng::tiff::tags;
         use cfa4_dng::writer::{Value, write_profile};
         let dir = std::env::temp_dir().join(format!("cfa4-rw2-profiles-{}", std::process::id()));
@@ -395,20 +413,38 @@ mod tests {
         write("other.dcp", "Panasonic DC-S5M2", "Adobe Standard");
         std::fs::write(dir.join("broken.dcp"), b"IIRC\xff\xff").unwrap();
         let dirs = [dir.clone(), dir.join("missing")];
-        let (path, p) = find_profile("panasonic dc-gh6", &dirs).unwrap();
+        let (path, p) = find_profile("panasonic dc-gh6", N, &dirs).unwrap();
         assert_eq!(p.name.as_deref(), Some("Adobe Standard"));
         assert!(path.ends_with("b standard.DCP"));
-        assert_eq!(find_profile("Panasonic DC-S5M2", &dirs).unwrap().1.camera_model.as_deref(), Some("Panasonic DC-S5M2"));
+        assert_eq!(find_profile("Panasonic DC-S5M2", N, &dirs).unwrap().1.camera_model.as_deref(), Some("Panasonic DC-S5M2"));
         // the walk looks at a bounded number of entries, whatever they are
         let mut budget = 2;
         let mut files = Vec::new();
         dcp_files(&dir, 0, &mut budget, &mut files);
         assert_eq!(budget, 0);
         assert!(files.len() <= 2, "{files:?}");
-        assert!(find_profile("Panasonic DC-G9M2", &dirs).is_none());
+        assert!(find_profile("Panasonic DC-G9M2", N, &dirs).is_none());
         // only the vivid one: it is used
         std::fs::remove_file(dir.join("Panasonic DC-GH6/b standard.DCP")).unwrap();
-        assert_eq!(find_profile("Panasonic DC-GH6", &dirs).unwrap().1.name.as_deref(), Some("Camera Vivid"));
+        assert_eq!(find_profile("Panasonic DC-GH6", N, &dirs).unwrap().1.name.as_deref(), Some("Camera Vivid"));
+        // a "standard" profile with an all-zero matrix parses but does not solve: skipped, the
+        // usable one is taken
+        let zero = write_profile(
+            &[
+                (tags::UNIQUE_CAMERA_MODEL, Value::Ascii("Panasonic DC-GH6".into())),
+                (tags::PROFILE_NAME, Value::Ascii("Adobe Standard".into())),
+                (tags::COLOR_MATRIX_1, Value::srationals(&[0.0; 9])),
+            ],
+            false,
+        );
+        std::fs::write(dir.join("Panasonic DC-GH6/0 zero.dcp"), zero).unwrap();
+        assert_eq!(find_profile("Panasonic DC-GH6", N, &dirs).unwrap().1.name.as_deref(), Some("Camera Vivid"));
+        // only the unusable one: no profile at all
+        std::fs::remove_file(dir.join("Panasonic DC-GH6/a vivid.dcp")).unwrap();
+        assert!(find_profile("Panasonic DC-GH6", N, &dirs).is_none());
+        // the capped read: a profile is read, a missing file is not
+        assert!(read_profile_file(&dir.join("other.dcp")).is_some());
+        assert!(read_profile_file(&dir.join("missing.dcp")).is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
