@@ -5167,3 +5167,41 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
+	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…
+	GPU access	GPU యాక్సెస్
+	VA-API drivers	VA-API డ్రైవర్లు
+	NPU driver	NPU డ్రైవర్
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	ప్రతి GPU, NPU పరికర నోడ్‌ను మీరు తెరవగలరా. సరిచేయడం మిమ్మల్ని లేని గ్రూప్‌లో (render, video) చేరుస్తుంది; ఆ తర్వాత లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel, AMD GPUల హార్డ్‌వేర్ వీడియో డీకోడింగ్ డ్రైవర్ (Ubuntu ప్యాకేజీలు). NVDECతో డీకోడ్ చేసే NVIDIAకి అవసరం లేదు.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU కెర్నల్ మాడ్యూల్, ఫర్మ్‌వేర్ ఉన్నాయా. తనిఖీ మాత్రమే: ఏమి ఇన్‌స్టాల్ చేయాలో CFA4 చూపిస్తుంది.
+	Not needed	అవసరం లేదు
+	Waiting for logout	లాగ్ అవుట్ కోసం వేచి ఉంది
+	Undo: {command}	రద్దు చేయి: {command}
+	The engine sent no plan.	ఇంజిన్ ప్రణాళిక పంపలేదు.
+	Plan failed: {error}	ప్రణాళిక విఫలమైంది: {error}
+	Waiting for the administrator password…	నిర్వాహకుడి పాస్‌వర్డ్ కోసం వేచి ఉంది…
+	Done.	పూర్తయింది.
+	Log out and in again for the change to take effect.	మార్పు అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	Cancelled: nothing was changed.	రద్దు చేయబడింది: ఏమీ మారలేదు.
+	Failed: {error}	విఫలమైంది: {error}
+	Rolled back: {steps}	వెనక్కి తీసుకోబడింది: {steps}
+	unknown error	తెలియని లోపం
+	The actions here ask for an administrator password and change the system outside CFA4.	ఇక్కడి చర్యలు నిర్వాహకుడి పాస్‌వర్డ్ అడుగుతాయి, CFA4 బయట సిస్టమ్‌ను మారుస్తాయి.
+	Check All	అన్నీ తనిఖీ చేయి
+	Check failed: {error}	తనిఖీ విఫలమైంది: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ఈ బిల్డ్ మార్పులు చేయలేదు (లేనివి: {missing}). తనిఖీలు నడుస్తాయి.
+	Components	భాగాలు
+	Log	లాగ్
+	No system change was made by CFA4 yet.	CFA4 ఇంకా సిస్టమ్‌ను మార్చలేదు.
+	State: {state}	స్థితి: {state}
+	Plan…	ప్రణాళిక…
+	Run Undo…	రద్దు అమలు చేయి…
+	Apply…	వర్తింపజేయి…
+	Undo…	రద్దు చేయి…
+	Undo plan	రద్దు ప్రణాళిక
+	Plan	ప్రణాళిక
+	Nothing to do.	చేయవలసింది ఏమీ లేదు.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU లేదా NPUకి గ్రూప్ లేదా డ్రైవర్ కావాలి: సిస్టమ్ సెట్టింగ్‌లు (root) తెరవండి…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API డ్రైవర్ ఇన్‌స్టాల్ చేయండి లేదా GPU యాక్సెస్ సరిచేయండి: సిస్టమ్ సెట్టింగ్‌లు (root)…

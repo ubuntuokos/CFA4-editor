@@ -5163,3 +5163,41 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Cài đặt hệ thống (root)
+	System Settings (root)…	Cài đặt hệ thống (root)…
+	GPU access	Truy cập GPU
+	VA-API drivers	Trình điều khiển VA-API
+	NPU driver	Trình điều khiển NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Bạn có mở được mọi nút thiết bị GPU và NPU không. Bản sửa thêm bạn vào nhóm còn thiếu (render, video); sau đó hãy đăng xuất và đăng nhập lại.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Trình điều khiển giải mã video phần cứng của GPU Intel và AMD (gói Ubuntu). Không cần trên NVIDIA, vốn giải mã bằng NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Mô-đun nhân và firmware của NPU có hay không. Chỉ kiểm tra: CFA4 cho biết cần cài gì.
+	Not needed	Không cần
+	Waiting for logout	Đang chờ đăng xuất
+	Undo: {command}	Hoàn tác: {command}
+	The engine sent no plan.	Bộ máy không gửi kế hoạch nào.
+	Plan failed: {error}	Lập kế hoạch thất bại: {error}
+	Waiting for the administrator password…	Đang chờ mật khẩu quản trị…
+	Done.	Xong.
+	Log out and in again for the change to take effect.	Hãy đăng xuất và đăng nhập lại để thay đổi có hiệu lực.
+	Cancelled: nothing was changed.	Đã hủy: không có gì thay đổi.
+	Failed: {error}	Thất bại: {error}
+	Rolled back: {steps}	Đã khôi phục: {steps}
+	unknown error	lỗi không xác định
+	The actions here ask for an administrator password and change the system outside CFA4.	Các thao tác ở đây yêu cầu mật khẩu quản trị và thay đổi hệ thống bên ngoài CFA4.
+	Check All	Kiểm tra tất cả
+	Check failed: {error}	Kiểm tra thất bại: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Bản dựng này không thể thay đổi (thiếu: {missing}). Việc kiểm tra vẫn chạy.
+	Components	Thành phần
+	Log	Nhật ký
+	No system change was made by CFA4 yet.	CFA4 chưa thay đổi hệ thống.
+	State: {state}	Trạng thái: {state}
+	Plan…	Kế hoạch…
+	Run Undo…	Chạy hoàn tác…
+	Apply…	Áp dụng…
+	Undo…	Hoàn tác…
+	Undo plan	Kế hoạch hoàn tác
+	Plan	Kế hoạch
+	Nothing to do.	Không có gì để làm.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Một GPU hoặc NPU cần nhóm hoặc trình điều khiển: mở Cài đặt hệ thống (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Cài trình điều khiển VA-API hoặc sửa quyền truy cập GPU: Cài đặt hệ thống (root)…

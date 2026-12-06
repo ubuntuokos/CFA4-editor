@@ -5163,3 +5163,41 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systémová nastavení (root)
+	System Settings (root)…	Systémová nastavení (root)…
+	GPU access	Přístup ke GPU
+	VA-API drivers	Ovladače VA-API
+	NPU driver	Ovladač NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Zda můžete otevřít každý uzel zařízení GPU a NPU. Oprava vás přidá do chybějící skupiny (render, video); potom se odhlaste a znovu přihlaste.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Ovladač hardwarového dekódování videa pro GPU Intel a AMD (balíčky Ubuntu). Na NVIDIA není potřeba, ta dekóduje přes NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Zda je k dispozici modul jádra a firmware NPU. Jen kontrola: CFA4 ukáže, co nainstalovat.
+	Not needed	Není potřeba
+	Waiting for logout	Čeká na odhlášení
+	Undo: {command}	Zpět: {command}
+	The engine sent no plan.	Jádro neposlalo žádný plán.
+	Plan failed: {error}	Plán selhal: {error}
+	Waiting for the administrator password…	Čeká se na heslo správce…
+	Done.	Hotovo.
+	Log out and in again for the change to take effect.	Odhlaste se a znovu přihlaste, aby se změna projevila.
+	Cancelled: nothing was changed.	Zrušeno: nic se nezměnilo.
+	Failed: {error}	Selhalo: {error}
+	Rolled back: {steps}	Vráceno zpět: {steps}
+	unknown error	neznámá chyba
+	The actions here ask for an administrator password and change the system outside CFA4.	Zdejší akce vyžadují heslo správce a mění systém mimo CFA4.
+	Check All	Zkontrolovat vše
+	Check failed: {error}	Kontrola selhala: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Toto sestavení nemůže provádět změny (chybí: {missing}). Kontroly přesto běží.
+	Components	Součásti
+	Log	Protokol
+	No system change was made by CFA4 yet.	CFA4 zatím systém nezměnil.
+	State: {state}	Stav: {state}
+	Plan…	Plán…
+	Run Undo…	Provést vrácení…
+	Apply…	Použít…
+	Undo…	Vrátit…
+	Undo plan	Plán vrácení
+	Plan	Plán
+	Nothing to do.	Není co dělat.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU nebo NPU potřebuje skupinu nebo ovladač: otevřít Systémová nastavení (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Nainstalujte ovladač VA-API nebo opravte přístup ke GPU: Systémová nastavení (root)…

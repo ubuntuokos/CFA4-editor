@@ -5163,3 +5163,41 @@
 	{n} regions removed	{n} regioni rimosse
 	{n} silent regions, {s} s in all	{n} regioni silenziose, {s} s in tutto
 	{n}: {start} s, {dur} s long	{n}: {start} s, durata {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Impostazioni di sistema (root)
+	System Settings (root)…	Impostazioni di sistema (root)…
+	GPU access	Accesso alla GPU
+	VA-API drivers	Driver VA-API
+	NPU driver	Driver della NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Se può aprire ogni nodo dispositivo di GPU e NPU. La correzione la aggiunge al gruppo mancante (render, video); poi esca e rientri nella sessione.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Il driver di decodifica video hardware delle GPU Intel e AMD (pacchetti Ubuntu). Non serve su NVIDIA, che decodifica con NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Se il modulo del kernel e il firmware della NPU sono presenti. Solo verifica: CFA4 mostra cosa installare.
+	Not needed	Non serve
+	Waiting for logout	In attesa di disconnessione
+	Undo: {command}	Annulla: {command}
+	The engine sent no plan.	Il motore non ha inviato alcun piano.
+	Plan failed: {error}	Piano non riuscito: {error}
+	Waiting for the administrator password…	In attesa della password di amministratore…
+	Done.	Fatto.
+	Log out and in again for the change to take effect.	Esca e rientri nella sessione perché la modifica abbia effetto.
+	Cancelled: nothing was changed.	Annullato: non è stato modificato nulla.
+	Failed: {error}	Non riuscito: {error}
+	Rolled back: {steps}	Ripristinato: {steps}
+	unknown error	errore sconosciuto
+	The actions here ask for an administrator password and change the system outside CFA4.	Le azioni qui chiedono una password di amministratore e modificano il sistema al di fuori di CFA4.
+	Check All	Verifica tutto
+	Check failed: {error}	Verifica non riuscita: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Questa build non può apportare modifiche (manca: {missing}). Le verifiche funzionano comunque.
+	Components	Componenti
+	Log	Registro
+	No system change was made by CFA4 yet.	CFA4 non ha ancora modificato il sistema.
+	State: {state}	Stato: {state}
+	Plan…	Piano…
+	Run Undo…	Esegui annullamento…
+	Apply…	Applica…
+	Undo…	Annulla…
+	Undo plan	Piano di annullamento
+	Plan	Piano
+	Nothing to do.	Niente da fare.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Una GPU o NPU richiede un gruppo o un driver: apri Impostazioni di sistema (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installa il driver VA-API o correggi l'accesso alla GPU: Impostazioni di sistema (root)…

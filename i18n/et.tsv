@@ -5165,3 +5165,41 @@ export.summary	Low	madal
 	{n} regions removed	{n} piirkonda eemaldatud
 	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Süsteemi sätted (root)
+	System Settings (root)…	Süsteemi sätted (root)…
+	GPU access	GPU juurdepääs
+	VA-API drivers	VA-API draiverid
+	NPU driver	NPU draiver
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Kas saate avada iga GPU ja NPU seadmesõlme. Parandus lisab teid puuduvasse rühma (render, video); seejärel logige välja ja uuesti sisse.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ja AMD GPU-de riistvaralise videodekodeerimise draiver (Ubuntu paketid). NVIDIA puhul pole vaja, see dekodeerib NVDEC-iga.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Kas NPU kerneli moodul ja püsivara on olemas. Ainult kontroll: CFA4 näitab, mida paigaldada.
+	Not needed	Pole vaja
+	Waiting for logout	Ootab väljalogimist
+	Undo: {command}	Võta tagasi: {command}
+	The engine sent no plan.	Mootor ei saatnud plaani.
+	Plan failed: {error}	Plaan nurjus: {error}
+	Waiting for the administrator password…	Ootan administraatori parooli…
+	Done.	Valmis.
+	Log out and in again for the change to take effect.	Logige välja ja uuesti sisse, et muudatus jõustuks.
+	Cancelled: nothing was changed.	Katkestatud: midagi ei muudetud.
+	Failed: {error}	Nurjus: {error}
+	Rolled back: {steps}	Tagasi pööratud: {steps}
+	unknown error	tundmatu viga
+	The actions here ask for an administrator password and change the system outside CFA4.	Siinsed toimingud küsivad administraatori parooli ja muudavad süsteemi väljaspool CFA4-t.
+	Check All	Kontrolli kõiki
+	Check failed: {error}	Kontroll nurjus: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	See versioon ei saa muudatusi teha (puudub: {missing}). Kontrollid töötavad ikkagi.
+	Components	Komponendid
+	Log	Logi
+	No system change was made by CFA4 yet.	CFA4 pole süsteemi veel muutnud.
+	State: {state}	Olek: {state}
+	Plan…	Plaan…
+	Run Undo…	Käivita tagasivõtmine…
+	Apply…	Rakenda…
+	Undo…	Võta tagasi…
+	Undo plan	Tagasivõtmise plaan
+	Plan	Plaan
+	Nothing to do.	Pole midagi teha.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU või NPU vajab rühma või draiverit: ava Süsteemi sätted (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Paigaldage VA-API draiver või parandage GPU juurdepääs: Süsteemi sätted (root)…

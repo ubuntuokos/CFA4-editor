@@ -5166,3 +5166,41 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemske nastavitve (root)
+	System Settings (root)…	Sistemske nastavitve (root)…
+	GPU access	Dostop do GPE
+	VA-API drivers	Gonilniki VA-API
+	NPU driver	Gonilnik NPE
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Ali lahko odprete vsako vozlišče naprave GPE in NPE. Popravek vas doda v manjkajočo skupino (render, video); nato se odjavite in znova prijavite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Gonilnik za strojno dekodiranje videa za GPE Intel in AMD (paketi Ubuntu). Na NVIDIA ni potreben, ta dekodira z NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ali sta modul jedra in strojna programska oprema NPE prisotna. Samo preverjanje: CFA4 pokaže, kaj namestiti.
+	Not needed	Ni potrebno
+	Waiting for logout	Čaka na odjavo
+	Undo: {command}	Razveljavi: {command}
+	The engine sent no plan.	Pogon ni poslal načrta.
+	Plan failed: {error}	Načrt ni uspel: {error}
+	Waiting for the administrator password…	Čakanje na skrbniško geslo…
+	Done.	Končano.
+	Log out and in again for the change to take effect.	Odjavite se in znova prijavite, da sprememba začne veljati.
+	Cancelled: nothing was changed.	Preklicano: nič ni bilo spremenjeno.
+	Failed: {error}	Ni uspelo: {error}
+	Rolled back: {steps}	Povrnjeno: {steps}
+	unknown error	neznana napaka
+	The actions here ask for an administrator password and change the system outside CFA4.	Dejanja tukaj zahtevajo skrbniško geslo in spreminjajo sistem zunaj CFA4.
+	Check All	Preveri vse
+	Check failed: {error}	Preverjanje ni uspelo: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ta različica ne more delati sprememb (manjka: {missing}). Preverjanja še vedno delujejo.
+	Components	Komponente
+	Log	Dnevnik
+	No system change was made by CFA4 yet.	CFA4 še ni spremenil sistema.
+	State: {state}	Stanje: {state}
+	Plan…	Načrt…
+	Run Undo…	Izvedi razveljavitev…
+	Apply…	Uporabi…
+	Undo…	Razveljavi…
+	Undo plan	Načrt razveljavitve
+	Plan	Načrt
+	Nothing to do.	Ni kaj narediti.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPE ali NPE potrebuje skupino ali gonilnik: odpri Sistemske nastavitve (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Namestite gonilnik VA-API ali popravite dostop do GPE: Sistemske nastavitve (root)…
