@@ -49,7 +49,7 @@ impl<K: Eq + Hash + Clone> FrameCache<K> {
     }
 
     pub fn insert(&self, k: K, frame: Arc<VideoFrame>) {
-        let bytes = frame.byte_size();
+        let bytes = frame.cache_bytes();
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         g.clock += 1;
         let stamp = g.clock;

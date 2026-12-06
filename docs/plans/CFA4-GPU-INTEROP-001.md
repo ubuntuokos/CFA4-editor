@@ -100,3 +100,17 @@ P2 (M1): `cfa4_gpu::register_adapter_selector` / `shared_adapter`; a `cfa4-cli` 
 így a GPU-s kompozitor (az export és a Qt-monitorok Program-képe) azon a GPU-n fut, amelyiken az NVDEC
 dekódol; tartalék az eddigi alapértelmezett adapter. Az eszköz ott, ahol az adapter tudja, a
 `VULKAN_EXTERNAL_MEMORY_FD`-vel nyílik.
+
+P3 (M2): `cfa4_frame::PixelData::Gpu` (`cfa4_frame::gpu`: a `GpuPicture` trait, `GpuFrame` a host-másolattal,
+amely első használatkor egyszer töltődik le) és `VideoFrame::host()`, amely soha nem ad GPU-s képet (sikertelen
+letöltésnél fekete, naplózva). Minden CPU-s fogyasztó a host-másolaton dolgozik; ahol a fordító nem kényszerítette
+(joker-ágak, `matches!`), a helyeket átnéztem: LCEVC-alap, MPEG-TS-próba, színkezelés, CPU-renderer. A
+`cfa4_frame::biplanar` (a dekóderek NV12/P010 → planáris átalakítása) a `cfa4-platform`-ból a `cfa4-frame`-be
+költözött, hogy a letöltés ugyanazt az átalakítást használja. `cfa4_gpu::shared`: `SharedBiplanar` (a kép a
+kompozitor eszközén lévő wgpu-pufferben, `lease`-szel a dekóder oldali erőforrásokhoz), letöltés wgpu-visszaolvasással,
+és `Unpacker`: puffer → átmeneti textúra másolás, majd egy menet, amely a krómát szétválasztja és a 10 bites kódokat
+`kód / 2^bit` félpontos értékké alakítja – így a textúrák bitre azonosak a host-másolat planáris feltöltésével
+(teszt lavapipe-on 8 és 10 biten, nagyított, eltolt rétegen; a tiszta-apertúra vágás is a GPU-n marad). N5: a
+gyorsítótárak egy GPU-s képet a GPU-memóriájával terhelnek (`VideoFrame::cache_bytes`, a letöltéstől függetlenül
+állandó); a GPU-memória külön felső korlátja az M3 pufferkészlete (rögzített számú rés, betelve a dekóder a host-úton ad képet).
+
