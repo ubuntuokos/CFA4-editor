@@ -33,6 +33,19 @@ fn hostile_export_ranges_are_rejected_without_panicking() {
     }
 }
 
+/// CFA4-DVD-PULLDOWN-004: `dvdPulldown` is `off` or `soft`; anything else is refused by name.
+#[test]
+fn the_dvd_pulldown_parameter_is_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(&s, &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdPulldown": v}), "file.exportMedia")
+            .map(|(_, set)| set.dvd_pulldown)
+    };
+    assert_eq!(run(json!("soft")).unwrap(), "soft");
+    assert_eq!(run(json!("off")).unwrap(), "");
+    assert!(run(json!("hard")).unwrap_err().to_string().contains("dvdPulldown"));
+}
+
 /// #1544: an export started without `wait` says where it can be followed: `jobs.list` (not
 /// `export.queue.list`, which lists the Export Queue only) and `jobs.cancel` to stop it.
 #[test]

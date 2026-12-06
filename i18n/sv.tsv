@@ -5165,3 +5165,5 @@ export.summary	Low	låg
 	{n} regions removed	{n} regioner borttagna
 	{n} silent regions, {s} s in all	{n} tysta regioner, totalt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lång
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)

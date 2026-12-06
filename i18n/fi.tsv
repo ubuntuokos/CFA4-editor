@@ -5165,3 +5165,5 @@ export.summary	Low	matala
 	{n} regions removed	{n} aluetta poistettu
 	{n} silent regions, {s} s in all	{n} hiljaista aluetta, yhteensä {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pituus {dur} s
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Pehmeä (elokuva 23,976 kuvaa/s)

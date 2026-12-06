@@ -5165,3 +5165,5 @@ export.summary	Low	nizak
 	{n} regions removed	Uklonjeno oblasti: {n}
 	{n} silent regions, {s} s in all	Tihih oblasti: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dužina {dur} s
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Meki (film 23,976 sl/s)

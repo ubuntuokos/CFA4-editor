@@ -5146,3 +5146,5 @@
 	{n} regions removed	Удалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тишины: {n}, всего {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, длительность {dur} с
+	Pulldown (3:2)	Пулдаун (3:2)
+	Soft (23.976 fps film)	Мягкий (плёнка 23,976 кадр/с)

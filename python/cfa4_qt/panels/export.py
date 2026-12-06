@@ -374,6 +374,12 @@ class ExportDialog(QDialog):
         for key, label, _ext in MPEG2_CONTAINERS:
             self.container.addItem(tr(label), key)
         self.container.setEnabled(False)  # MPEG-2 only
+        # DVD-Video only: soft 3:2 pulldown for 23.976 fps film
+        self.dvd_pulldown = QComboBox(self)
+        self.dvd_pulldown.setObjectName("export.dvdPulldown")
+        self.dvd_pulldown.addItem(tr("Off"), "off")
+        self.dvd_pulldown.addItem(tr("Soft (23.976 fps film)"), "soft")
+        self.dvd_pulldown.setEnabled(False)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -646,6 +652,7 @@ class ExportDialog(QDialog):
         f.addRow(tr("Preset"), preset_row)
         f.addRow(tr("Format"), self.format)
         f.addRow(tr("Container"), self.container)
+        f.addRow(tr("Pulldown (3:2)"), self.dvd_pulldown)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Content kind"), self.dcp_kind)
@@ -882,6 +889,7 @@ class ExportDialog(QDialog):
         self.preset.currentIndexChanged.connect(self._preset_changed)
         self.format.currentIndexChanged.connect(self._format_changed)
         self.container.currentIndexChanged.connect(self._container_changed)
+        self.dvd_pulldown.currentIndexChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -1139,6 +1147,7 @@ class ExportDialog(QDialog):
         self.chroma.setCurrentIndex(0)
         index = self.container.findData(preset.get("mpeg2Container") or "ps")
         self.container.setCurrentIndex(max(0, index))
+        self.dvd_pulldown.setCurrentIndex(max(0, self.dvd_pulldown.findData(preset.get("dvdPulldown") or "off")))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_kind.setCurrentIndex(0)
@@ -1237,6 +1246,7 @@ class ExportDialog(QDialog):
         mxf_codec = self._choice("mxfVideoCodec")
         video = encoder_format(fmt, mxf_codec) == "mpeg2" and not (fmt in MXF_FORMATS and mxf_codec == "d10")
         self.container.setEnabled(fmt == "mpeg2")
+        self.dvd_pulldown.setEnabled(fmt == "mpeg2" and self.container.currentData() == "dvd")
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1487,6 +1497,7 @@ class ExportDialog(QDialog):
             self.audio.setEnabled(has_audio)
             # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD; or AC-3 or MP2 in any
             self.audio_codec.setEnabled(has_audio)
+        self.dvd_pulldown.setEnabled(mpeg2 and self.container.currentData() == "dvd")
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1592,6 +1603,8 @@ class ExportDialog(QDialog):
             p["quality"] = self.quality.value()
         if self.container.isEnabled():
             p["mpeg2Container"] = self.container.currentData()
+        if self.dvd_pulldown.isEnabled():
+            p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()

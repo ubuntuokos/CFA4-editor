@@ -5157,3 +5157,5 @@
 	{n} regions removed	{n}개 구간을 제거했습니다
 	{n} silent regions, {s} s in all	무음 구간 {n}개, 총 {s}초
 	{n}: {start} s, {dur} s long	{n}: {start}초, 길이 {dur}초
+	Pulldown (3:2)	풀다운 (3:2)
+	Soft (23.976 fps film)	소프트 (23.976 fps 필름)

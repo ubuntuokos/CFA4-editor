@@ -30,6 +30,8 @@ pub(crate) struct Vobu {
     /// Audio packets: (stream, sector relative to `first`, PTS if it starts an access unit).
     audio_packets: Vec<(usize, u32, Option<u32>)>,
     pub pictures: u32,
+    /// Pictures with `repeat_first_field` set: each shows one field more (3:2 pulldown).
+    pub repeated_fields: u32,
 }
 
 /// What a VOB scan found.
@@ -60,11 +62,17 @@ struct PictureFinder {
     /// Bytes still to read after a picture start code (temporal reference, coding type).
     pending: u8,
     before: u32,
+    /// A picture header was just read: its picture coding extension may follow.
+    want_ext: bool,
+    /// Bytes of the picture coding extension still to read (it is read up to the byte that holds
+    /// `repeat_first_field`), and how many were read.
+    ext_left: u8,
 }
 
 impl PictureFinder {
-    /// `on_picture(sector of the byte before the start code, coding type)` for every picture.
-    fn feed(&mut self, data: &[u8], sector: u32, mut on_picture: impl FnMut(u32, u8)) {
+    /// `on_picture(sector of the byte before the start code, coding type)` for every picture and
+    /// `on_repeat(repeat_first_field)` for the picture coding extension that follows it.
+    fn feed(&mut self, data: &[u8], sector: u32, mut on_picture: impl FnMut(u32, u8), mut on_repeat: impl FnMut(bool)) {
         for &b in data {
             self.ring.rotate_left(1);
             if let Some(last) = self.ring.last_mut() {
@@ -76,6 +84,17 @@ impl PictureFinder {
                     // the second byte holds the last two bits of the temporal reference, then
                     // picture_coding_type
                     on_picture(self.before, b >> 3 & 7);
+                    self.want_ext = true;
+                }
+                continue;
+            }
+            if self.ext_left > 0 {
+                self.ext_left -= 1;
+                // byte 3 of the extension: top_field_first, frame_pred_frame_dct,
+                // concealment_motion_vectors, q_scale_type, intra_vlc_format, alternate_scan,
+                // repeat_first_field, chroma_420_type
+                if self.ext_left == 0 {
+                    on_repeat(b & 0x02 != 0);
                 }
                 continue;
             }
@@ -85,6 +104,12 @@ impl PictureFinder {
                 if b == 0 {
                     self.before = self.ring.first().copied().unwrap_or(sector);
                     self.pending = 2;
+                    self.want_ext = false;
+                } else if b == 0xB5 && self.want_ext {
+                    self.want_ext = false;
+                    self.ext_left = 4; // the id and f_codes, intra_dc and picture_structure, the flags
+                } else {
+                    self.want_ext = false;
                 }
                 continue;
             }
@@ -114,7 +139,7 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
     let mut finder = PictureFinder::default();
     // (kind, index within kind) → stream number
     let slot = |kind: AudioKind, idx: u8| -> Option<usize> {
-        let mut n = [0u8; 3];
+        let mut n = [0u8; 4];
         for (i, k) in audio.iter().enumerate() {
             let c = &mut n[*k as usize];
             if *k == kind && *c == idx {
@@ -185,7 +210,9 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                     }
                     let payload = body.get(3 + hdl..).unwrap_or(&[]);
                     v.last_video = n;
-                    finder.feed(payload, n, |before, kind| v.pics.push((before, kind)));
+                    let repeated = &mut v.repeated_fields;
+                    let pics = &mut v.pics;
+                    finder.feed(payload, n, |before, kind| pics.push((before, kind)), |rff| *repeated += u32::from(rff));
                     v.pictures = v.pics.len() as u32;
                 }
                 0xBD if body.len() >= 4 => {
@@ -193,6 +220,7 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                     let sub = body.get(3 + hdl).copied().unwrap_or(0);
                     let found = match sub {
                         0x80..=0x87 => slot(AudioKind::Ac3, sub & 7),
+                        0x88..=0x8F => slot(AudioKind::Dts, sub & 7),
                         0xA0..=0xA7 => slot(AudioKind::Lpcm, sub & 7),
                         _ => None,
                     };
@@ -215,6 +243,13 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
         v.sectors = total - v.first;
     }
     for v in &mut out.vobus {
+        if v.repeated_fields > 0 {
+            // 3:2 pulldown: the VOBU shows two fields per picture and one more for each repeat; a
+            // field lasts half a frame time
+            let fields = u64::from(v.pictures) * 2 + u64::from(v.repeated_fields);
+            let shown = (fields * u64::from(frame)).div_ceil(2);
+            v.e_ptm = v.s_ptm.wrapping_add(u32::try_from(shown).unwrap_or(u32::MAX));
+        }
         for s in 0..8 {
             let mut packets = v.audio_packets.iter().filter(|p| p.0 == s);
             let first = packets.clone().next().map(|p| p.1);
@@ -229,6 +264,14 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
         }
     }
     Ok(out)
+}
+
+/// The system clock jumps between two consecutive VOBUs: the next one does not start where the
+/// previous one ended (more than one frame off) or its pack clock runs backwards. Such a cell
+/// starts a new STC, which the cell category must say.
+pub(crate) fn clock_jumps(prev: &Vobu, next: &Vobu) -> bool {
+    let gap = i64::from(next.s_ptm) - i64::from(prev.e_ptm);
+    gap.unsigned_abs() > 3600 || next.scr < prev.scr
 }
 
 /// Cells of a scan: a chapter starts at the VOBU that contains its time (90 kHz from the first
@@ -361,4 +404,57 @@ pub(crate) fn fill<W: Read + Write + Seek>(
 /// Index of the last VOBU in `times` (ascending start times) that starts at or before `t`.
 fn containing(times: &[u32], t: u64) -> usize {
     times.partition_point(|&s| u64::from(s) <= t).saturating_sub(1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Feeds `stream` in pieces of `step` bytes; returns the coding types and the repeat flags.
+    fn find(stream: &[u8], step: usize) -> (Vec<u8>, Vec<bool>) {
+        let (mut kinds, mut repeats) = (Vec::new(), Vec::new());
+        let mut f = PictureFinder::default();
+        for chunk in stream.chunks(step) {
+            f.feed(chunk, 0, |_, k| kinds.push(k), |r| repeats.push(r));
+        }
+        (kinds, repeats)
+    }
+
+    /// A picture header (type `t`, temporal reference 0) and its coding extension with `rff`.
+    fn picture(t: u8, rff: bool) -> Vec<u8> {
+        let mut v = vec![0, 0, 1, 0, 0, t << 3, 0xFF, 0xF8];
+        // extension: id 8 + f_code, f_code pair, f_code + dc + structure, flags (rff is bit 1)
+        v.extend_from_slice(&[0, 0, 1, 0xB5, 0x8F, 0xFF, 0xF3, if rff { 0x02 } else { 0x00 }, 0x80]);
+        // a slice start code and some data
+        v.extend_from_slice(&[0, 0, 1, 1, 0x12, 0x34]);
+        v
+    }
+
+    #[test]
+    fn the_picture_finder_reads_repeat_first_field_in_whatever_pieces_the_stream_comes() {
+        let stream: Vec<u8> = [picture(1, true), picture(2, false), picture(3, true)].concat();
+        for step in [1, 2, 3, 7, 4096] {
+            assert_eq!(find(&stream, step), (vec![1, 2, 3], vec![true, false, true]), "pieces of {step}");
+        }
+    }
+
+    #[test]
+    fn a_header_without_its_extension_does_not_misread_a_later_one() {
+        // a picture without a coding extension (MPEG-1 style), then a slice with 00 00 01 B5-like bytes
+        let stream = [vec![0, 0, 1, 0, 0, 1 << 3, 0xFF, 0xF8, 0, 0, 1, 1, 0x80, 0x80], vec![0, 0, 1, 0xB5, 0x8F, 0xFF, 0xF3, 0x02]].concat();
+        assert_eq!(find(&stream, 5), (vec![1], vec![]));
+    }
+
+    fn vobu(scr: u64, s: u32, e: u32) -> Vobu {
+        Vobu { scr, s_ptm: s, e_ptm: e, ..Vobu::default() }
+    }
+
+    #[test]
+    fn the_clock_jumps_when_a_vobu_does_not_start_where_the_last_one_ended() {
+        let a = vobu(1000, 90_000, 135_000);
+        assert!(!clock_jumps(&a, &vobu(2000, 135_000, 180_000)), "continuous");
+        assert!(!clock_jumps(&a, &vobu(2000, 135_002, 180_000)), "a rounding tick");
+        assert!(clock_jumps(&a, &vobu(2000, 400_000, 450_000)), "a gap in the presentation times");
+        assert!(clock_jumps(&a, &vobu(500, 135_000, 180_000)), "the pack clock runs backwards");
+    }
 }

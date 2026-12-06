@@ -359,6 +359,13 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let c = cfa4_export::Mpeg2Container::from_name(v).ok_or_else(|| bad(cmd, "mpeg2Container: ps | ts | m2ts | es | dvd"))?;
         settings.mpeg2_container = c.id().to_string();
     }
+    if let Some(v) = str_p(p, "dvdPulldown") {
+        settings.dvd_pulldown = match v {
+            "off" | "" => String::new(),
+            "soft" => "soft".into(),
+            _ => return Err(bad(cmd, "dvdPulldown: off | soft")),
+        };
+    }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
             "420" | "4:2:0" => false,
@@ -1443,6 +1450,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "extension": pr.settings.extension(),
         "frameSize": pr.settings.frame_size,
         "mpeg2Container": pr.settings.mpeg2_container,
+        "dvdPulldown": pr.settings.dvd_pulldown,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpImmersive": pr.settings.dcp_immersive,

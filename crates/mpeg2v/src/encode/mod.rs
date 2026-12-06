@@ -138,6 +138,12 @@ pub struct Config {
     /// spliced into a stream that has them (a decoder then keeps its usual one-picture delay).
     /// `Some(true)` with B pictures is refused.
     pub low_delay: Option<bool>,
+    /// Soft 3:2 pulldown (DVD-Video film): progressive 23.976 fps pictures that carry the
+    /// `top_field_first` / `repeat_first_field` flags of the 2-3-2-3 cadence, so that a player shows
+    /// them as 59.94 fields per second. The macroblocks stay progressive, the sequence is flagged
+    /// `progressive_sequence = 0`. Needs 24000/1001 (or 24) fps and no `interlaced`. The cadence
+    /// counts from picture 0 of the stream and runs on across GOPs.
+    pub pulldown: bool,
 }
 
 impl Config {
@@ -162,6 +168,7 @@ impl Config {
             threads: true,
             scene_cut: true,
             low_delay: None,
+            pulldown: false,
         }
     }
 }
@@ -223,6 +230,18 @@ const LEVELS_422: [Level; 2] = [
     Level { pli: 0x85, w: 720, h: 608, samples: 11_059_200, rate: 50_000_000, vbv: 9_437_184 },
     Level { pli: 0x82, w: 1920, h: 1088, samples: 62_668_800, rate: 300_000_000, vbv: 47_185_920 },
 ];
+
+/// The (`top_field_first`, `repeat_first_field`) of display picture `index` in the 2-3-2-3 soft
+/// pulldown cadence: three fields (top, bottom, top), two (bottom, top), three (bottom, top,
+/// bottom), two (top, bottom); four film frames make ten fields.
+pub fn pulldown_flags(index: u64) -> (bool, bool) {
+    match index % 4 {
+        0 => (true, true),
+        1 => (false, false),
+        2 => (false, true),
+        _ => (true, false),
+    }
+}
 
 /// frame_rate_code for an exact MPEG-2 frame rate.
 fn frame_rate_code(num: u32, den: u32) -> Option<u8> {
@@ -292,6 +311,14 @@ impl Encoder {
         let (w, h) = (cfg.width, cfg.height);
         if w == 0 || h == 0 || w > 16383 || h > 16383 || w % 4096 == 0 || h % 4096 == 0 {
             return Err(Error::Unsupported(format!("MPEG-2 picture size {w}x{h}")));
+        }
+        if cfg.pulldown {
+            if cfg.interlaced.is_some() {
+                return Err(Error::Unsupported("3:2 pulldown codes progressive pictures: not with interlaced coding".into()));
+            }
+            if !matches!((cfg.fps_num, cfg.fps_den), (24_000, 1_001) | (24, 1)) {
+                return Err(Error::Unsupported(format!("3:2 pulldown needs 24000/1001 or 24 fps film, not {}/{}", cfg.fps_num, cfg.fps_den)));
+            }
         }
         let frc = frame_rate_code(cfg.fps_num, cfg.fps_den).ok_or_else(|| {
             Error::Unsupported(format!("MPEG-2 frame rate {}/{} (24000/1001, 24, 25, 30000/1001, 30, 50, 60000/1001 or 60)", cfg.fps_num, cfg.fps_den))
@@ -533,7 +560,7 @@ impl Encoder {
         }
         // the bits up to the end of the picture start code arrive before the vbv_delay starts
         let delay = self.vbv.as_ref().map_or(0xFFFF, |v| v.delay(w.bits().div_ceil(8) * 8 + 32));
-        self.picture_header(&mut w, tref, ptype, delay);
+        self.picture_header(&mut w, tref, index, ptype, delay);
         let avg_act = plans.iter().flatten().map(|p| p.act as f64).sum::<f64>() / (self.mb_width * self.mb_height).max(1) as f64;
         // slices
         let start = w.bits();
@@ -684,7 +711,7 @@ impl Encoder {
         w.start(crate::headers::EXTENSION);
         w.put(1, 4);
         w.put(self.pli as u32, 8);
-        w.put(self.cfg.interlaced.is_none() as u32, 1); // progressive_sequence
+        w.put((self.cfg.interlaced.is_none() && !self.cfg.pulldown) as u32, 1); // progressive_sequence (pulldown: 0)
         w.put(if self.cmbh == 8 { 1 } else { 2 }, 2);
         w.put(c.width >> 12, 2);
         w.put(c.height >> 12, 2);
@@ -723,7 +750,7 @@ impl Encoder {
         w.put(0, 1); // broken_link
     }
 
-    fn picture_header(&self, w: &mut BitWriter, tref: u32, ptype: PictureType, vbv_delay: u16) {
+    fn picture_header(&self, w: &mut BitWriter, tref: u32, index: u64, ptype: PictureType, vbv_delay: u16) {
         w.start(crate::headers::PICTURE_START);
         w.put(tref & 1023, 10);
         w.put(
@@ -755,13 +782,14 @@ impl Encoder {
         w.put((self.cfg.intra_dc_precision - 8) as u32, 2);
         let progressive = self.cfg.interlaced.is_none();
         w.put(3, 2); // picture_structure: frame
-        w.put((self.cfg.interlaced == Some(FieldOrder::TopFirst)) as u32, 1); // top_field_first
+        let (tff, rff) = if self.cfg.pulldown { pulldown_flags(index) } else { (self.cfg.interlaced == Some(FieldOrder::TopFirst), false) };
+        w.put(tff as u32, 1); // top_field_first
         w.put(progressive as u32, 1); // frame_pred_frame_dct
         w.put(0, 1); // concealment_motion_vectors
         w.put(1, 1); // q_scale_type: non-linear
         w.put(self.intra_vlc as u32, 1); // intra_vlc_format
         w.put(!progressive as u32, 1); // alternate_scan
-        w.put(0, 1); // repeat_first_field
+        w.put(rff as u32, 1); // repeat_first_field
         w.put((self.cmbh == 8 && progressive) as u32, 1); // chroma_420_type = progressive_frame for 4:2:0
         w.put(progressive as u32, 1); // progressive_frame
         w.put(0, 1); // composite_display_flag
