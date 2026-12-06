@@ -1076,6 +1076,9 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
         "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
+        // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
+        // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
+        "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
         // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR-0018)
         "system.components" => Reply::ok(id, crate::serve_system::components(&params)),
         "system.plan" => match crate::serve_system::plan(&params) {
@@ -1251,6 +1254,15 @@ mod tests {
             assert_eq!(r.json["ok"], json!(true), "{method}: {}", r.json);
             assert!(r.json["result"].get(key).is_some(), "{method}: {}", r.json);
         }
+    }
+
+    #[test]
+    fn serve_answers_the_usb_cameras() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "devices.usbCameras", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
     }
 
     #[test]

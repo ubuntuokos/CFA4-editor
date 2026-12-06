@@ -44,6 +44,11 @@ let decision = router.choose(&Task::new("video.decode.hevc", Family::CodecDecode
   not register as `not_registered`.
 - **Coverage** (`coverage()`): per family, the implemented accelerators that run on any vendor's
   hardware, the vendor-locked ones, and the planned ones that close the gap.
+- **USB cameras** (`usb::usb_cameras`, CFA4-SETTINGS-HW-006 R1): the PTP cameras (an interface of
+  class `06`) and MTP phones and cameras (an interface named `MTP`) in `/sys/bus/usb/devices`, with
+  ids, strings, bus and device number and whether the user may use `/dev/bus/usb/BBB/DDD`
+  (`access(2)`, never opened). Hubs and other devices are left out; damaged entries become notes.
+  `cfa4-cli serve` answers it as `devices.usbCameras` for Settings ▸ Cameras & Card Readers.
 
 ## Guarantees
 
