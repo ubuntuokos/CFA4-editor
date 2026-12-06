@@ -95,6 +95,48 @@ pub fn is_software_rasterizer(name: &str, device_type: wgpu::DeviceType) -> bool
     device_type == wgpu::DeviceType::Cpu || ["llvmpipe", "swiftshader", "softpipe"].iter().any(|s| name.contains(s))
 }
 
+/// Picks the shared device's adapter from the instance's adapters (an index), or `None` for the
+/// default choice. Registered by the app before the first [`ExportRenderer::new`]: CFA4's NVDEC
+/// path registers one that picks the GPU the hardware decoder runs on (CFA4-GPU-INTEROP-001 M1),
+/// so decoded pictures and the compositor share a device.
+pub type AdapterSelector = fn(&[wgpu::Adapter]) -> Option<usize>;
+
+static SELECTOR: std::sync::OnceLock<AdapterSelector> = std::sync::OnceLock::new();
+static ADAPTER: std::sync::OnceLock<wgpu::AdapterInfo> = std::sync::OnceLock::new();
+
+/// Register the adapter selector (once, before the shared device opens); `false` when one is
+/// already registered or the device is already open (then it has no effect).
+pub fn register_adapter_selector(selector: AdapterSelector) -> bool {
+    ADAPTER.get().is_none() && SELECTOR.set(selector).is_ok()
+}
+
+/// The shared device's adapter, once it is open.
+pub fn shared_adapter() -> Option<&'static wgpu::AdapterInfo> {
+    ADAPTER.get()
+}
+
+/// The registered selector's hardware adapter, else the default adapter. A selector that panics,
+/// picks nothing, an index out of range or a software rasteriser leaves the default choice.
+fn choose_adapter(instance: &wgpu::Instance) -> Option<wgpu::Adapter> {
+    choose_adapter_with(instance, SELECTOR.get().copied())
+}
+
+fn choose_adapter_with(instance: &wgpu::Instance, selector: Option<AdapterSelector>) -> Option<wgpu::Adapter> {
+    if let Some(selector) = selector {
+        let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::all()));
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| selector(&adapters))) {
+            Ok(Some(i)) => match adapters.into_iter().nth(i) {
+                Some(a) if !is_software_rasterizer(&a.get_info().name, a.get_info().device_type) => return Some(a),
+                Some(_) => log::info!("the GPU adapter selector picked a software rasteriser; using the default adapter"),
+                None => log::warn!("the GPU adapter selector picked adapter {i}, which does not exist; using the default adapter"),
+            },
+            Ok(None) => {}
+            Err(_) => log::error!("the GPU adapter selector panicked; using the default adapter"),
+        }
+    }
+    pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default())).ok()
+}
+
 pub struct ExportRenderer {
     _instance: wgpu::Instance,
     #[expect(dead_code, reason = "kept for future frame-accuracy flows (readback fences)")]
@@ -120,10 +162,16 @@ impl ExportRenderer {
                     return None;
                 }
                 let instance = wgpu::Instance::default();
-                let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default())).ok()?;
+                let adapter = choose_adapter(&instance)?;
                 let info = adapter.get_info();
                 let software = is_software_rasterizer(&info.name, info.device_type);
-                let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor::default())).ok()?;
+                // exportable memory where the adapter has it: decoded pictures can then be shared
+                // with the hardware decoder's API (CFA4-GPU-INTEROP-001)
+                let required_features = adapter.features() & wgpu::Features::VULKAN_EXTERNAL_MEMORY_FD;
+                let descriptor = wgpu::DeviceDescriptor { required_features, ..Default::default() };
+                let (device, queue) = pollster::block_on(adapter.request_device(&descriptor)).ok()?;
+                log::info!("GPU compositor on {} ({:?}, {:?})", info.name, info.backend, info.device_type);
+                let _ = ADAPTER.set(info);
                 // wgpu's default handler panics on a validation or out-of-memory error; log it and
                 // send the remaining frames to the CPU instead.
                 device.on_uncaptured_error(std::sync::Arc::new(|e: wgpu::Error| mark_device_failed(&format!("GPU error: {e}"))));
@@ -223,6 +271,29 @@ mod tests {
         assert!(is_software_rasterizer("softpipe", D::Other));
         assert!(!is_software_rasterizer("AMD Radeon RX 7900 XTX (RADV NAVI31)", D::DiscreteGpu));
         assert!(!is_software_rasterizer("Intel(R) Arc(tm) Graphics (MTL)", D::IntegratedGpu));
+    }
+
+    /// A selector that picks nothing, an adapter that does not exist, a software rasteriser or
+    /// panics leaves the default adapter (CFA4-GPU-INTEROP-001 M1). Skips without any adapter.
+    #[test]
+    fn adapter_selectors_never_lose_the_default_adapter() {
+        if wgpu::Instance::enabled_backend_features().is_empty() {
+            return;
+        }
+        let instance = wgpu::Instance::default();
+        let Some(default) = choose_adapter_with(&instance, None) else {
+            eprintln!("SKIPPED: no adapter");
+            return;
+        };
+        let name = default.get_info().name;
+        for selector in [(|_: &[wgpu::Adapter]| None) as AdapterSelector, |a: &[wgpu::Adapter]| Some(a.len() + 3), |_: &[wgpu::Adapter]| panic!("selector bug")]
+        {
+            let chosen = choose_adapter_with(&instance, Some(selector)).expect("the default adapter");
+            assert_eq!(chosen.get_info().name, name);
+        }
+        // a software rasteriser is never taken from a selector, a hardware adapter is
+        let picked = choose_adapter_with(&instance, Some(|a: &[wgpu::Adapter]| a.iter().position(|a| a.get_info().device_type == wgpu::DeviceType::Cpu)));
+        assert!(picked.is_some());
     }
 
     /// A solid colour generator at 320×180 plus a tone generator (mirrors the export tests'

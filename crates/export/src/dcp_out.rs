@@ -17,6 +17,12 @@
 //! as its ancillary resource), the CPL's `MainSubtitle` and the ST 429-16
 //! `MainSubtitleLanguageList`.
 //!
+//! With [`DcpStereo`] (SD-04) the package is stereoscopic (ST 429-10): the side-by-side or
+//! over/under sequence frame is split into the eyes ([`crate::pipeline::Pipeline::frame`]), each
+//! fitted into the container on its own; the picture track file alternates left and right frames
+//! (a pair per edit unit) and the CPL has a `MainStereoscopicPicture` instead of `MainPicture`.
+//! 2K only, 24, 25 or 30 frames per second per eye (ST 429-2).
+//!
 //! Unencrypted and unsigned (no KDM, no XML signature): a DCP that servers ingest as an OV.
 //! The composition edit rate is the DCI rate nearest the export's (24, 25, 30, 48, 50 or 60; 4K
 //! 24, 25 or 30).
@@ -114,6 +120,72 @@ impl DcpAspect {
     }
 }
 
+/// A stereoscopic 3D DCP (SMPTE ST 429-10): how the sequence frame holds the two eyes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DcpStereo {
+    /// A 2D DCP.
+    Off,
+    /// Left eye in the left half, right eye in the right half.
+    SideBySide,
+    /// Left eye in the top half, right eye in the bottom half.
+    OverUnder,
+}
+
+impl DcpStereo {
+    pub const ALL: [DcpStereo; 3] = [DcpStereo::Off, DcpStereo::SideBySide, DcpStereo::OverUnder];
+
+    /// `off` (also empty, `2d`), `side-by-side` (`sbs`) or `over-under` (`ou`, `top-bottom`).
+    pub fn from_name(s: &str) -> Option<Self> {
+        match s.trim().to_ascii_lowercase().replace([' ', '_', '-', '/'], "").as_str() {
+            "" | "off" | "2d" | "none" => Some(DcpStereo::Off),
+            "sidebyside" | "sbs" => Some(DcpStereo::SideBySide),
+            "overunder" | "ou" | "topbottom" | "tab" => Some(DcpStereo::OverUnder),
+            _ => None,
+        }
+    }
+    pub fn id(self) -> &'static str {
+        match self {
+            DcpStereo::Off => "off",
+            DcpStereo::SideBySide => "side-by-side",
+            DcpStereo::OverUnder => "over-under",
+        }
+    }
+    /// What an export asks for (2D unless set).
+    pub fn of(s: &ExportSettings) -> Self {
+        if s.format != Format::Dcp {
+            return DcpStereo::Off;
+        }
+        DcpStereo::from_name(&s.dcp_stereo).unwrap_or(DcpStereo::Off)
+    }
+    pub fn is_3d(self) -> bool {
+        self != DcpStereo::Off
+    }
+    /// The size of one eye in a `w` x `h` frame that holds both.
+    pub fn eye_size(self, w: u32, h: u32) -> (u32, u32) {
+        match self {
+            DcpStereo::Off => (w, h),
+            DcpStereo::SideBySide => ((w / 2).max(1), h),
+            DcpStereo::OverUnder => (w, (h / 2).max(1)),
+        }
+    }
+}
+
+/// Frame rates per eye of a stereoscopic DCP: 2K at 48, 50 or 60 images per second (ST 429-2).
+const STEREO_RATES: [i64; 3] = [24, 25, 30];
+
+/// The frame rates (per eye for 3D) an export with `s` may have.
+fn allowed_rates(s: &ExportSettings) -> &'static [i64] {
+    if DcpStereo::of(s).is_3d() { &STEREO_RATES } else { DcpResolution::of(s).rates() }
+}
+
+/// The DCP rate of an export with `s` nearest `want` (the lower one on a tie): [`dcp_rate`], per
+/// eye 24, 25 or 30 for a stereoscopic DCP.
+pub fn dcp_export_rate(s: &ExportSettings, want: FrameRate) -> FrameRate {
+    let fps = want.sane().as_f64();
+    let best = allowed_rates(s).iter().copied().min_by(|a, b| (*a as f64 - fps).abs().total_cmp(&(*b as f64 - fps).abs()).then(a.cmp(b))).unwrap_or(24);
+    FrameRate::new(best, 1)
+}
+
 /// Content kinds of a composition playlist (ST 429-7).
 pub const DCP_CONTENT_KINDS: [&str; 10] = ["feature", "trailer", "teaser", "short", "advertisement", "test", "transitional", "rating", "policy", "psa"];
 
@@ -142,7 +214,7 @@ pub(crate) fn normalize(s: &ExportSettings, seq_rate: FrameRate) -> ExportSettin
     s.scale = 1.0;
     s.scaling = Scaling::ScaleToFit;
     s.pixel_aspect = None;
-    s.frame_rate = Some(dcp_rate(res, s.frame_rate.unwrap_or(seq_rate)));
+    s.frame_rate = Some(dcp_export_rate(&s, s.frame_rate.unwrap_or(seq_rate)));
     s.audio.sample_rate = Some(48_000);
     s.audio.channels = 6;
     s.audio.codec = AudioCodec::Pcm;
@@ -156,7 +228,7 @@ pub(crate) fn normalize(s: &ExportSettings, seq_rate: FrameRate) -> ExportSettin
 pub(crate) fn is_normalized(s: &ExportSettings) -> bool {
     let res = DcpResolution::of(s);
     s.frame_size == Some(DcpAspect::of(s).size(res))
-        && s.frame_rate.is_some_and(|r| r.den == 1 && res.rates().contains(&r.num))
+        && s.frame_rate.is_some_and(|r| r.den == 1 && allowed_rates(s).contains(&r.num))
         && s.audio.sample_rate == Some(48_000)
         && s.audio.channels == 6
         && s.audio.sample_format() == SampleFormat::Int24
@@ -171,6 +243,18 @@ pub(crate) fn validate(s: &ExportSettings) -> Result<()> {
     }
     if DcpAspect::from_name(&s.dcp_aspect).is_none() {
         return Err(ExportError::Unsupported(format!("unknown DCP container {:?}: choose flat, scope or full", s.dcp_aspect)));
+    }
+    match DcpStereo::from_name(&s.dcp_stereo) {
+        None => return Err(ExportError::Unsupported(format!("unknown DCP 3D layout {:?}: choose off, side-by-side or over-under", s.dcp_stereo))),
+        Some(st) if st.is_3d() && DcpResolution::of(s) == DcpResolution::FourK => {
+            return Err(ExportError::Unsupported("a stereoscopic (3D) DCP is 2K: ST 429-2 defines no 4K 3D".into()));
+        }
+        Some(st) if st.is_3d() && s.burn_captions => {
+            return Err(ExportError::Unsupported(
+                "burned-in captions are not supported in a stereoscopic (3D) DCP: they would be drawn on the packed frame before it is split into eyes".into(),
+            ));
+        }
+        _ => {}
     }
     if dcp_content_kind(s).is_none() {
         return Err(ExportError::Unsupported(format!("unknown DCP content kind {:?}: choose one of {}", s.dcp_content_kind, DCP_CONTENT_KINDS.join(", "))));
@@ -258,6 +342,8 @@ pub fn dcp_isdcf_name(s: &ExportSettings, title: &str, date: &str) -> String {
     let short: String = short.chars().take(14).collect();
     let short = if short.is_empty() { "Untitled".to_string() } else { short };
     let kind = isdcf_kind(dcp_content_kind(s).unwrap_or("feature"));
+    // a stereoscopic picture: `3D` after the version (DCNC content type field)
+    let kind = if DcpStereo::of(s).is_3d() { format!("{kind}-1-3D") } else { format!("{kind}-1") };
     let aspect = match DcpAspect::of(s) {
         DcpAspect::Flat => "F",
         DcpAspect::Scope => "S",
@@ -273,7 +359,7 @@ pub fn dcp_isdcf_name(s: &ExportSettings, title: &str, date: &str) -> String {
     let audio = if DcpImmersive::of(s) == DcpImmersive::Off { "51" } else { "IAB" };
     let res = if DcpResolution::of(s) == DcpResolution::FourK { "4K" } else { "2K" };
     let date: String = date.chars().filter(char::is_ascii_digit).take(8).collect();
-    format!("{short}_{kind}-1_{aspect}_{lang}-{subs}_{audio}_{res}_{date}_SMPTE_OV")
+    format!("{short}_{kind}_{aspect}_{lang}-{subs}_{audio}_{res}_{date}_SMPTE_OV")
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -400,10 +486,11 @@ pub(crate) fn dcp_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &E
         return None;
     }
     let res = DcpResolution::of(s);
-    Some(if (w, h) != DcpAspect::of(s).size(res) || rate.den != 1 || !res.rates().contains(&rate.num) {
+    Some(if (w, h) != DcpAspect::of(s).size(res) || rate.den != 1 || !allowed_rates(s).contains(&rate.num) {
         Err(ExportError::Unsupported(format!("a DCP has no {w}x{h} pictures at {} fps", rate.label())))
     } else {
-        let fps = u32::try_from(rate.num).unwrap_or(24);
+        // the DCI caps (250 Mbit/s) are per image: both eyes of a 3D DCP count (ST 429-10)
+        let fps = u32::try_from(rate.num).unwrap_or(24) * if DcpStereo::of(s).is_3d() { 2 } else { 1 };
         let opts = match res {
             DcpResolution::TwoK => cfa4_j2k::EncodeOptions::cinema_2k(fps),
             DcpResolution::FourK => cfa4_j2k::EncodeOptions::cinema_4k(fps),
@@ -646,6 +733,11 @@ pub(crate) struct DcpMux {
     /// The main sound's MCA labels and their sub-descriptor instance ids (the CPL repeats them).
     mca: Vec<(cfa4_mxf::McaLabel, [u8; 16])>,
     subtitles: Option<Subtitles>,
+    /// A stereoscopic DCP (ST 429-10): the pictures come left, right, left, … and `frames`
+    /// counts the pairs.
+    stereo: bool,
+    /// Pictures pushed (both eyes).
+    pictures: u64,
     frames: u64,
 }
 
@@ -690,7 +782,10 @@ impl DcpMux {
         let pic_id = uuid(&format!("{seed}|picture"));
         let mut pc = config("picture", pic_id);
         let rsiz = if res == DcpResolution::FourK { 4 } else { 3 };
-        pc.picture = Some(PictureDesc::dcinema(rsiz, s.width, s.height));
+        let stereo = DcpStereo::of(settings).is_3d();
+        let mut pd = PictureDesc::dcinema(rsiz, s.width, s.height);
+        pd.stereo = stereo;
+        pc.picture = Some(pd);
         let pic_name = format!("j2c_{}.mxf", uuid_text(&pic_id));
         let picture = Some((pic_id, pic_name.clone(), MxfWriter::new(Out::create_path(settings, &join(&dir, &pic_name))?, pc).map_err(io)?));
         let immersive = DcpImmersive::of(settings) != DcpImmersive::Off;
@@ -752,6 +847,8 @@ impl DcpMux {
             fallback,
             mca,
             subtitles,
+            stereo,
+            pictures: 0,
             frames: 0,
         })
     }
@@ -766,8 +863,9 @@ impl DcpMux {
         let (_, _, w) = self.picture.as_mut().ok_or_else(|| ExportError::Encode("internal: the DCP picture file is closed".into()))?;
         for p in packets {
             w.push_picture(&p.data, FrameInfo::intra()).map_err(io)?;
-            self.frames += 1;
+            self.pictures += 1;
         }
+        self.frames = if self.stereo { self.pictures / 2 } else { self.pictures };
         Ok(())
     }
 
@@ -933,11 +1031,18 @@ impl DcpMux {
             ));
         }
         x.push_str("          </MarkerList>\n        </MainMarkers>\n");
-        x.push_str("        <MainPicture>\n");
-        track(&mut x, picture);
-        x.push_str(&format!("          <FrameRate>{rate}</FrameRate>\n"));
-        x.push_str(&format!("          <ScreenAspectRatio>{} {}</ScreenAspectRatio>\n", self.size.0, self.size.1));
-        x.push_str("        </MainPicture>\n");
+        let picture_asset = |x: &mut String, frame_rate: String| {
+            track(x, picture);
+            x.push_str(&format!("          <FrameRate>{frame_rate}</FrameRate>\n"));
+            x.push_str(&format!("          <ScreenAspectRatio>{} {}</ScreenAspectRatio>\n", self.size.0, self.size.1));
+        };
+        // a stereoscopic DCP has no MainPicture (ST 429-10 7.1); its MainStereoscopicPicture is an
+        // extension element, after MainSubtitle (ST 429-7 AssetList)
+        if !self.stereo {
+            x.push_str("        <MainPicture>\n");
+            picture_asset(&mut x, rate.clone());
+            x.push_str("        </MainPicture>\n");
+        }
         if let Some(a) = sound {
             x.push_str("        <MainSound>\n");
             track(&mut x, a);
@@ -948,6 +1053,12 @@ impl DcpMux {
             track(&mut x, a);
             x.push_str(&format!("          <Language>{}</Language>\n", xml_text(&sub.language)));
             x.push_str("        </MainSubtitle>\n");
+        }
+        if self.stereo {
+            // FrameRate: the track file's sample rate, both eyes (ST 429-10 7.2.2)
+            x.push_str("        <msp-cpl:MainStereoscopicPicture xmlns:msp-cpl=\"http://www.smpte-ra.org/schemas/429-10/2008/Main-Stereo-Picture-CPL\">\n");
+            picture_asset(&mut x, format!("{} {}", self.rate.num.saturating_mul(2), self.rate.den));
+            x.push_str("        </msp-cpl:MainStereoscopicPicture>\n");
         }
         self.composition_metadata(&mut x, sound.is_some());
         if let Some(a) = aux {

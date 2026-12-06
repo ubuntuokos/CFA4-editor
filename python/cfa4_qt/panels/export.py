@@ -70,6 +70,8 @@ MPEG2_CONTAINERS = (
 # DCP choices (`DcpResolution`, `DcpAspect`, `DCP_CONTENT_KINDS` in crates/export): id, label
 DCP_RESOLUTIONS = (("2k", N_("2K")), ("4k", N_("4K")))
 DCP_ASPECTS = (("flat", N_("Flat (1.85:1)")), ("scope", N_("Scope (2.39:1)")), ("full", N_("Full container (1.90:1)")))
+# SMPTE ST 429-10 3D DCP: how the sequence frame holds the two eyes (as the Stereoscopic 3D effects)
+DCP_STEREO = (("off", N_("Off")), ("side-by-side", N_("Side by Side")), ("over-under", N_("Over/Under")))
 DCP_KINDS = (
     ("feature", N_("Feature")),
     ("trailer", N_("Trailer")),
@@ -143,6 +145,26 @@ FORMAT_DEFAULTS = {"mxfVideoCodec": "dnxhr", "proresProfile": "hq", "dnxProfile"
 MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
 # the bitrates of D-10 / IMX (ST 356), Mbit/s
 D10_MBPS = (30.0, 40.0, 50.0)
+
+
+_STEREO_ALIASES = {
+    "": "off",
+    "off": "off",
+    "2d": "off",
+    "none": "off",
+    "sidebyside": "side-by-side",
+    "sbs": "side-by-side",
+    "overunder": "over-under",
+    "ou": "over-under",
+    "topbottom": "over-under",
+    "tab": "over-under",
+}
+
+
+def _stereo_id(value: object) -> str:
+    """The canonical 3D layout id of a preset's ``dcpStereo``, which may be an alias (``sbs``)."""
+    key = "".join(c for c in str(value or "").lower() if c.isalnum())
+    return _STEREO_ALIASES.get(key, "off")
 
 
 def d10_mbps(v: float) -> float:
@@ -389,6 +411,10 @@ class ExportDialog(QDialog):
         self.dcp_aspect.setObjectName("export.dcpAspect")
         for key, label in DCP_ASPECTS:
             self.dcp_aspect.addItem(tr(label), key)
+        self.dcp_stereo = QComboBox(self)
+        self.dcp_stereo.setObjectName("export.dcpStereo")
+        for key, label in DCP_STEREO:
+            self.dcp_stereo.addItem(tr(label), key)
         self.dcp_kind = QComboBox(self)
         self.dcp_kind.setObjectName("export.dcpContentKind")
         for key, label in DCP_KINDS:
@@ -405,7 +431,7 @@ class ExportDialog(QDialog):
         line = self.dcp_language.lineEdit()
         if line is not None:
             line.setPlaceholderText(tr("None (RFC 5646 tag, e.g. en-US)"))
-        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_kind, self.dcp_language):
+        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind, self.dcp_language):
             w.setEnabled(False)
         # DCP only: immersive audio, an IAB track file beside the 16-channel main sound (#343)
         self.dcp_immersive = QComboBox(self)
@@ -655,6 +681,7 @@ class ExportDialog(QDialog):
         f.addRow(tr("Pulldown (3:2)"), self.dvd_pulldown)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
+        f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
         f.addRow(tr("Content kind"), self.dcp_kind)
         f.addRow(tr("Package language"), self.dcp_language)
         f.addRow("", self.dcp_subtitles)
@@ -898,7 +925,7 @@ class ExportDialog(QDialog):
         self.match_size.toggled.connect(self._match_size_toggled)
         for w in (self.width_spin, self.height_spin):
             w.valueChanged.connect(lambda _v: self._sync_size_shown())
-        for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_kind):
+        for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind):
             c.currentIndexChanged.connect(self._changed)
         self.dcp_immersive.currentIndexChanged.connect(self._immersive_changed)
         self.dcp_iab_source.editingFinished.connect(self._probe_iab)
@@ -1150,6 +1177,7 @@ class ExportDialog(QDialog):
         self.dvd_pulldown.setCurrentIndex(max(0, self.dvd_pulldown.findData(preset.get("dvdPulldown") or "off")))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
+        self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
         self.dcp_kind.setCurrentIndex(0)
         self.dcp_immersive.setCurrentIndex(max(0, self.dcp_immersive.findData(preset.get("dcpImmersive") or "off")))
         self.dcp_iab_source.setText(str(preset.get("dcpIabSource") or ""))
@@ -1183,7 +1211,7 @@ class ExportDialog(QDialog):
         dcp = self._dcp()
         imf = self.format.currentData() == "imf"
         self._fill_kinds(IMF_KINDS if imf else DCP_KINDS)
-        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_immersive):
+        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_immersive):
             w.setEnabled(dcp)
         for w in (self.dcp_kind, self.dcp_language):
             w.setEnabled(dcp or imf)
@@ -1617,6 +1645,7 @@ class ExportDialog(QDialog):
         if self.dcp_resolution.isEnabled():
             p["dcpResolution"] = self.dcp_resolution.currentData()
             p["dcpAspect"] = self.dcp_aspect.currentData()
+            p["dcpStereo"] = self.dcp_stereo.currentData()
             p["dcpContentKind"] = self.dcp_kind.currentData()
             mode = self.dcp_immersive.currentData()
             p["dcpImmersive"] = mode
