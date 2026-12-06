@@ -345,7 +345,11 @@ fn at(i: u32) -> FrameRequest {
 
 /// The three dual-track files (ours, FFmpeg's MP4, FFmpeg's TS) and the base-only MP4.
 fn files(ff: &Path) -> (PathBuf, Vec<PathBuf>) {
-    let d = dir().join("lcevc_dual");
+    // A directory of its own per call (process id and counter), so concurrent test runs that
+    // share the fixtures root never overwrite one another's inputs or outputs.
+    static CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let d = dir().join(format!("lcevc_dual-{}-{n}", std::process::id()));
     std::fs::create_dir_all(&d).unwrap();
     let (packets, avcc) = base();
     let plain = d.join("base_only.mp4");
