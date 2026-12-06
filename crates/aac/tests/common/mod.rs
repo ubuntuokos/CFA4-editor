@@ -10,8 +10,42 @@ pub fn ffmpeg() -> Option<PathBuf> {
     cfa4_testkit::ffmpeg_or_skip("aac oracle")
 }
 
+/// `target/fixtures/aac/run-<process id>/`: a directory of its own per test run, so concurrent
+/// runs that share the fixtures root never overwrite one another's files.
 pub fn fixtures() -> PathBuf {
-    cfa4_testkit::fixtures_dir("aac")
+    cfa4_testkit::fixtures_dir(&format!("aac/run-{}", std::process::id()))
+}
+
+/// `CFA4_FFMPEG_MIN_VERSION` from `packaging/ffmpeg-version.env`.
+pub fn min_ffmpeg_version() -> String {
+    let env = std::fs::read_to_string(cfa4_testkit::workspace_root().join("packaging/ffmpeg-version.env")).expect("read packaging/ffmpeg-version.env");
+    env.lines()
+        .find_map(|l| l.trim().strip_prefix("CFA4_FFMPEG_MIN_VERSION="))
+        .map(|v| v.trim().trim_matches('"').to_owned())
+        .expect("CFA4_FFMPEG_MIN_VERSION in packaging/ffmpeg-version.env")
+}
+
+/// ffmpeg whose AAC encoder is the pinned one, else `None` after a skip. The version must be at
+/// least `CFA4_FFMPEG_MIN_VERSION`, and the encoder must offer the options the tests use
+/// (`-aac_rc`, `-aac_nmr_speed`): a build without a release number (a git build) passes the
+/// version check, so the options decide.
+pub fn pinned_ffmpeg(context: &str) -> Option<PathBuf> {
+    let ff = cfa4_testkit::ffmpeg_or_skip(context)?;
+    let v = min_ffmpeg_version();
+    let mut p = v.split('.').map(|x| x.parse::<u32>().unwrap_or(0));
+    let (major, minor) = (p.next().unwrap_or(0), p.next().unwrap_or(0));
+    let have = cfa4_testkit::oracle::ffmpeg_version(&ff).unwrap_or_else(|| "(unknown version)".to_owned());
+    if !cfa4_testkit::oracle::ffmpeg_at_least(&ff, major, minor) {
+        cfa4_testkit::skip(context, &format!("ffmpeg {have} predates the pinned AAC encoder (needs {v}+)"));
+        return None;
+    }
+    let help =
+        Command::new(&ff).args(["-hide_banner", "-h", "encoder=aac"]).output().map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
+    if let Some(missing) = ["aac_rc", "aac_nmr_speed"].into_iter().find(|o| !help.contains(o)) {
+        cfa4_testkit::skip(context, &format!("the AAC encoder of ffmpeg {have} has no -{missing} option (needs the pinned encoder, {v}+)"));
+        return None;
+    }
+    Some(ff)
 }
 
 pub struct Rng(pub u64);

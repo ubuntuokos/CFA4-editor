@@ -14,24 +14,6 @@ use common::*;
 
 const CONTEXT: &str = "aac encoder comparison";
 
-/// ffmpeg at `CFA4_FFMPEG_MIN_VERSION` (`packaging/ffmpeg-version.env`) or newer, else a skip.
-fn pinned_ffmpeg() -> Option<std::path::PathBuf> {
-    let ff = cfa4_testkit::ffmpeg_or_skip(CONTEXT)?;
-    let env = std::fs::read_to_string(cfa4_testkit::workspace_root().join("packaging/ffmpeg-version.env")).expect("read packaging/ffmpeg-version.env");
-    let v = env
-        .lines()
-        .find_map(|l| l.trim().strip_prefix("CFA4_FFMPEG_MIN_VERSION="))
-        .map(|v| v.trim().trim_matches('"').to_owned())
-        .expect("CFA4_FFMPEG_MIN_VERSION in packaging/ffmpeg-version.env");
-    let mut p = v.split('.').map(|x| x.parse::<u32>().unwrap_or(0));
-    if !cfa4_testkit::oracle::ffmpeg_at_least(&ff, p.next().unwrap_or(0), p.next().unwrap_or(0)) {
-        let have = cfa4_testkit::oracle::ffmpeg_version(&ff).unwrap_or_default();
-        cfa4_testkit::skip(CONTEXT, &format!("ffmpeg {have} predates the pinned AAC encoder (needs {v}+)"));
-        return None;
-    }
-    Some(ff)
-}
-
 struct Signal {
     name: &'static str,
     make: fn(u32, usize) -> Vec<Vec<f32>>,
@@ -80,7 +62,7 @@ fn measure(ff: &std::path::Path, adts: &[u8], path: &std::path::Path, input: &[V
 
 #[test]
 fn our_encoder_next_to_the_pinned_ffmpeg_encoder() {
-    let Some(ff) = pinned_ffmpeg() else { return };
+    let Some(ff) = pinned_ffmpeg(CONTEXT) else { return };
     println!(
         "{:<8} {:>6} {:>7}  {:>22}  {:>22}  {:>22}",
         "signal", "rate", "target", "CFA4  kb/s SNR bw seg", "ffmpeg kb/s SNR bw seg", "ffmpeg-noPNS kb/s SNR bw seg"

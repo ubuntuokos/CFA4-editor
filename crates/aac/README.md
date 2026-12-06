@@ -107,7 +107,7 @@ checked: malformed access units return `Err`, never panic.
 ## Test results
 
 All produced by `cargo test -p cfa4-aac -- --nocapture` (ffmpeg as oracle, found by
-`cfa4-testkit`; tests skip when it is absent). Fixtures go to `target/fixtures/aac/`.
+`cfa4-testkit`; tests skip when it is absent). Fixtures go to `target/fixtures/aac/run-<process id>/`.
 
 ### Encoder quality / bitrate (2 s synthetic signals, decoded by ffmpeg)
 
@@ -163,10 +163,14 @@ total energy within 0.15 dB of ffmpeg; per-frame energy within 0.8 dB (random ve
 noise bands flagged `ms_used` we produce identical L/R noise as the standard specifies; ffmpeg
 produces independent noise there.
 
-**The pinned FFmpeg's encoder** (`CFA4_FFMPEG_MIN_VERSION` in `packaging/ffmpeg-version.env`; NMR
-coder by default, `-aac_rc cbr|abr`, `-aac_nmr_speed`; CFA4-FFMPEG-9.1-001 F2n). These cases skip on
-an older ffmpeg. Without PNS, sample by sample: NMR, two-loop, ABR, speed 4, intensity stereo + M/S at
-32 kHz 40k, mono 16 kHz ABR, 5.1 and 7.1 ABR, all ≤1.7e-7. With its defaults (PNS on) the noise bands
+**The pinned FFmpeg's encoder** (NMR coder by default, `-aac_rc cbr|abr`, `-aac_nmr_speed`;
+CFA4-FFMPEG-9.1-001 F2n). The gate is a minimum, not an exact pin: these cases run on ffmpeg at
+`CFA4_FFMPEG_MIN_VERSION` (`packaging/ffmpeg-version.env`) or newer whose AAC encoder offers
+`-aac_rc` and `-aac_nmr_speed` (a git build without a release number is judged by those options
+alone), and skip otherwise; with `CFA4_REQUIRE_ORACLES=1` the skip is a test failure instead. The
+figures below come from the pinned version. Without PNS, sample by sample: NMR, two-loop, ABR, speed
+4, intensity stereo + M/S at 32 kHz 40k, mono 16 kHz ABR, 5.1 (default rate control) and 7.1 ABR,
+all ≤1.7e-7. With its defaults (PNS on) the noise bands
 are random, so the decoders are compared by power per third-octave band (where a band is within 60
 dB of the loudest): stereo 44.1k 48k, stereo 48k 64k ABR, mono 32k 24k, mono 44.1k 32k two-loop,
 stereo 44.1k 64k fast, at most 0.81 dB apart (test limit 1 dB).

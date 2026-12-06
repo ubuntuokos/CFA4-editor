@@ -175,32 +175,6 @@ fn pns_matches_ffmpeg() {
     }
 }
 
-/// `CFA4_FFMPEG_MIN_VERSION` from `packaging/ffmpeg-version.env` as (major, minor).
-fn min_ffmpeg_version() -> (String, u32, u32) {
-    let env = std::fs::read_to_string(cfa4_testkit::workspace_root().join("packaging/ffmpeg-version.env")).expect("read packaging/ffmpeg-version.env");
-    let v = env
-        .lines()
-        .find_map(|l| l.trim().strip_prefix("CFA4_FFMPEG_MIN_VERSION="))
-        .map(|v| v.trim().trim_matches('"').to_owned())
-        .expect("CFA4_FFMPEG_MIN_VERSION in packaging/ffmpeg-version.env");
-    let mut p = v.split('.').map(|x| x.parse::<u32>().unwrap_or(0));
-    let (major, minor) = (p.next().unwrap_or(0), p.next().unwrap_or(0));
-    (v, major, minor)
-}
-
-/// ffmpeg at the pinned minimum or newer (its AAC encoder has the NMR coder, `-aac_rc` and
-/// `-aac_nmr_speed`), else `None` after a skip.
-fn pinned_ffmpeg(context: &str) -> Option<std::path::PathBuf> {
-    let ff = cfa4_testkit::ffmpeg_or_skip(context)?;
-    let (v, major, minor) = min_ffmpeg_version();
-    if !cfa4_testkit::oracle::ffmpeg_at_least(&ff, major, minor) {
-        let have = cfa4_testkit::oracle::ffmpeg_version(&ff).unwrap_or_default();
-        cfa4_testkit::skip(context, &format!("ffmpeg {have} predates the pinned AAC encoder (needs {v}+)"));
-        return None;
-    }
-    Some(ff)
-}
-
 /// The pinned FFmpeg's AAC encoder modes, without PNS: our decoder must match ffmpeg's sample
 /// by sample, like the cases above.
 #[test]
