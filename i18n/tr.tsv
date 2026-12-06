@@ -5186,3 +5186,5 @@ export.summary	Low	düşük
 	keyboard interface	klavye arabirimi
 	mouse	fare
 	unplugged	takılı değil
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	İşaretçinin altında anahtar kare yok

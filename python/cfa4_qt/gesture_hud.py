@@ -29,7 +29,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .i18n import tr
+from .i18n import N_, tr
+
+# Errors the engine names in the HUD frame (English source; shown translated).
+# MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
+HUD_ERRORS = (N_("No keyframe under the pointer"),)
 
 
 def qt_int(value: object) -> int:
@@ -226,7 +230,7 @@ def _lines(frame: dict[str, Any]) -> list[str]:
         lines.append(hint)
     error = frame.get("error")
     if isinstance(error, str) and error:
-        lines.append(error)
+        lines.append(tr(error))
     return lines
 
 

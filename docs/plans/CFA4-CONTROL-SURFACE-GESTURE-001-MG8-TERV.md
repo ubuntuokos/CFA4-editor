@@ -11,6 +11,7 @@
 - 2026-12-06 — első változat (F0). Előző változat nem volt (`MG8-TERV.md` nem létezett).
 - 2026-12-06 19:28 — t155u, szó szerint: „Mind a 13 javaslatod elfogadom”. A 13 nyitott pont a helyén [DÖNTÉS n, t155u] döntés (mentve előtte: `MG8-TERV.v2-before-dontesek.md`). Technikai tartalom a döntött viselkedésre cserélve, új fejezet a dokumentum végére nem került. A terv jóváhagyása továbbra is nyitott.
 - 2026-12-06 19:32 — t156u, szó szerint: „A tervet jóváhagyom véglegesítsd kezdheted a megvalósítást”. A terv jóváhagyva és véglegesítve (mentve előtte: `MG8-TERV.v3-before-jovahagyas.md`); csak az állapotsor, ez a napló és a jóváhagyásra utaló állapotszövegek (6. fejezet bevezetője, 9. fejezet bevezetője, [DÖNTÉS 12, t155u] utolsó mondata) változtak, technikai tartalom nem. Az F0 indul.
+- 2026-12-06 — F0 pusholva: `cursor/gesture-mg8-f0` @ `711bd949a` (alap: `cursor/gesture-mg7-evdev-hianyok` `9ff6f8b0a`), PR #161 (Ready for review, `tulajdonosi-commit`), mentve: `mg8-f0.bundle` (verify: okay). Gazda-issue: #162 („Gazda: #161 (… MG8 F0–F4 …)”); a #29 egy hivatkozó megjegyzést kapott ([DÖNTÉS 11, t155u]). Részletrend: a `control-protocol.md` sora az F0-ban a mai `target` alakokat írja le, a kulcskocka-alakok az F1-ben kerülnek bele (nem dokumentálunk még meg nem írt viselkedést); a `qt-parity.md` 6.23 sora az F3-ban vált a megvalósított állapotra.
 
 ---
 

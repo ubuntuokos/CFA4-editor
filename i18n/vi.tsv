@@ -5185,3 +5185,5 @@ export.summary	Low	thấp
 	keyboard interface	giao diện bàn phím
 	mouse	chuột
 	unplugged	đã rút
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Không có khung hình chính dưới con trỏ

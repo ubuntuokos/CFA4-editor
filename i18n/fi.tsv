@@ -5187,3 +5187,5 @@ export.summary	Low	matala
 	keyboard interface	näppäimistöliitäntä
 	mouse	hiiri
 	unplugged	irrotettu
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Osoittimen alla ei ole avainkehystä

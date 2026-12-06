@@ -5184,3 +5184,5 @@ export.summary	Low	低
 	keyboard interface	鍵盤介面
 	mouse	滑鼠
 	unplugged	已拔除
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	指標下沒有關鍵影格
