@@ -5347,3 +5347,9 @@ export.summary	Low	matala
 	{count} control device(s) found	Ohjauslaitteita löytyi: {count}
 	{count} tablet device(s)	Piirtopöytälaitteita: {count}
 	{count} tablet device(s) found	Piirtopöytälaitteita löytyi: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakortti asetettu: {name}
+	Nothing	Ei mitään
+	Notify	Ilmoita
+	Open the Media Browser	Avaa mediaselain
+	When a camera card is inserted:	Kun kamerakortti asetetaan:

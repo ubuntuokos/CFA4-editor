@@ -5348,3 +5348,9 @@ export.summary	Low	ниско
 	{count} control device(s) found	Намерени управляващи устройства: {count}
 	{count} tablet device(s)	Устройства на таблет: {count}
 	{count} tablet device(s) found	Намерени устройства на таблет: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Поставена карта на камера: {name}
+	Nothing	Нищо
+	Notify	Известяване
+	Open the Media Browser	Отваряне на медийния браузър
+	When a camera card is inserted:	При поставяне на карта на камера:

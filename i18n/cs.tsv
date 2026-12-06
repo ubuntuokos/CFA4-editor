@@ -5345,3 +5345,9 @@ export.summary	Low	nízká
 	{count} control device(s) found	Nalezená ovládací zařízení: {count}
 	{count} tablet device(s)	Zařízení tabletu: {count}
 	{count} tablet device(s) found	Nalezená zařízení tabletu: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Vložena karta kamery: {name}
+	Nothing	Nic
+	Notify	Upozornit
+	Open the Media Browser	Otevřít prohlížeč médií
+	When a camera card is inserted:	Po vložení karty kamery:

@@ -5346,3 +5346,9 @@ export.summary	Low	düşük
 	{count} control device(s) found	{count} kontrol aygıtı bulundu
 	{count} tablet device(s)	{count} tablet aygıtı
 	{count} tablet device(s) found	{count} tablet aygıtı bulundu
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamera kartı takıldı: {name}
+	Nothing	Hiçbir şey
+	Notify	Bildir
+	Open the Media Browser	Medya Tarayıcısını aç
+	When a camera card is inserted:	Bir kamera kartı takıldığında:

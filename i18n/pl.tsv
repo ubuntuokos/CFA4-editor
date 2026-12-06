@@ -5345,3 +5345,9 @@ export.summary	Low	niska
 	{count} control device(s) found	Znalezione urządzenia sterujące: {count}
 	{count} tablet device(s)	Urządzenia tabletu: {count}
 	{count} tablet device(s) found	Znalezione urządzenia tabletu: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Włożono kartę aparatu: {name}
+	Nothing	Nic
+	Notify	Powiadom
+	Open the Media Browser	Otwórz przeglądarkę multimediów
+	When a camera card is inserted:	Po włożeniu karty aparatu:

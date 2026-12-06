@@ -5347,3 +5347,9 @@ export.summary	Low	låg
 	{count} control device(s) found	{count} styrenhet(er) hittades
 	{count} tablet device(s)	{count} plattenhet(er)
 	{count} tablet device(s) found	{count} plattenhet(er) hittades
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort isatt: {name}
+	Nothing	Ingenting
+	Notify	Meddela
+	Open the Media Browser	Öppna mediebläddraren
+	When a camera card is inserted:	När ett kamerakort sätts i:
