@@ -372,3 +372,15 @@ fn the_pcm_limit_counts_the_channels_a_layout_adds() {
     assert_eq!(crate::read_within(&dsf, 3), Err(Error::TooLong(3)));
     assert_eq!(crate::pcm_samples(6, 32 * 1000, DSD64), 6000);
 }
+
+#[test]
+fn the_limit_also_bounds_the_dsd_planes_a_layout_adds() {
+    // DSD512: 64 bytes a plane decimate to only two PCM samples, so the PCM count alone would
+    // let six 64-byte planes through a 50-sample limit; their 384 bytes exceed its 4 × 50.
+    let dsd = Dsd { rate: 8 * DSD64, samples: 8 * 64, channels: vec![noise(64, 91)], container: Container::Dsdiff, truncated: false };
+    let mut file = dff::write(&dsd).unwrap();
+    let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 14;
+    file[at..at + 4].copy_from_slice(b"LFE ");
+    assert_eq!(crate::read_within(&file, 50), Err(Error::TooLong(50)));
+    assert_eq!(crate::read_within(&file, 96).unwrap().channels.len(), 6);
+}

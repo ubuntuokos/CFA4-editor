@@ -99,8 +99,10 @@ pub fn read(bytes: &[u8]) -> Result<Dsd> {
 }
 
 /// [`read`], refusing ([`Error::TooLong`]) a file whose decimated PCM ([`decimate::to_pcm`]),
-/// counted over the channels after the layout is normalised, would exceed `max_pcm_samples`.
-/// Checked before the layout adds any channel.
+/// counted over the channels after the layout is normalised, would exceed `max_pcm_samples`, or
+/// whose DSD planes after the layout is normalised would take more bytes than that PCM may
+/// (`4 × max_pcm_samples`, one `f32` each; at DSD512 a plane is larger than its PCM). Checked
+/// before the layout adds any channel.
 pub fn read_within(bytes: &[u8], max_pcm_samples: u64) -> Result<Dsd> {
     match bytes.get(..4) {
         Some(b"DSD ") => dsf::read_within(bytes, max_pcm_samples),
@@ -115,9 +117,15 @@ pub fn pcm_samples(channels: usize, samples: u64, rate: u32) -> u128 {
     u128::from(samples) * u128::from(decimate::OUT_RATE) / u128::from(rate.max(1)) * channels as u128
 }
 
-/// Refuses a stream whose decimated PCM would exceed `max_pcm_samples`.
+/// Refuses `channels` planes of `samples` bits at `rate` whose decimated PCM would exceed
+/// `max_pcm_samples`, or whose DSD bytes would exceed `4 × max_pcm_samples` ([`read_within`]).
 pub(crate) fn check_pcm_size(channels: usize, samples: u64, rate: u32, max_pcm_samples: u64) -> Result<()> {
-    if pcm_samples(channels, samples, rate) > u128::from(max_pcm_samples) { Err(Error::TooLong(max_pcm_samples)) } else { Ok(()) }
+    let dsd_bytes = u128::from(samples.div_ceil(8)) * channels as u128;
+    if pcm_samples(channels, samples, rate) > u128::from(max_pcm_samples) || dsd_bytes > u128::from(max_pcm_samples) * 4 {
+        Err(Error::TooLong(max_pcm_samples))
+    } else {
+        Ok(())
+    }
 }
 
 /// Bit rates we read: DSD64, DSD128, DSD256 and DSD512.
