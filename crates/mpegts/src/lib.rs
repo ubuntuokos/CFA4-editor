@@ -20,6 +20,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod dts_uhd;
 mod es;
 pub use es::{FrameInfo, frame_bytes, frame_info};
 mod mux;
@@ -27,6 +28,7 @@ mod pes;
 pub use mux::{MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
 mod ps;
 pub mod si;
+pub use dts_uhd::{DtsUhdDescriptor, find_descriptor as find_dts_uhd_descriptor};
 pub use si::{ServiceType, SiError, TsParams};
 mod ts;
 
@@ -150,6 +152,9 @@ pub enum Codec {
     Ac3,
     Eac3,
     Dts,
+    /// DTS-UHD (ETSI TS 103 491): private stream 0x06 with the DTS-UHD descriptor. Recognised
+    /// only; its access units are not split.
+    DtsUhd,
     TrueHd,
     /// Blu-ray / AVCHD LPCM (a 4-byte header per PES packet, big-endian samples).
     LpcmBluray,
@@ -173,6 +178,7 @@ impl Codec {
             Codec::Ac3 => "AC-3".into(),
             Codec::Eac3 => "E-AC-3".into(),
             Codec::Dts => "DTS".into(),
+            Codec::DtsUhd => "DTS-UHD".into(),
             Codec::TrueHd => "Dolby TrueHD".into(),
             Codec::LpcmBluray => "LPCM (Blu-ray)".into(),
             Codec::LpcmDvd => "LPCM (DVD)".into(),
@@ -183,9 +189,16 @@ impl Codec {
     pub fn kind(&self) -> Kind {
         match self {
             Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc => Kind::Video,
-            Codec::MpegAudio | Codec::AacAdts | Codec::AacLatm | Codec::Ac3 | Codec::Eac3 | Codec::Dts | Codec::TrueHd | Codec::LpcmBluray | Codec::LpcmDvd => {
-                Kind::Audio
-            }
+            Codec::MpegAudio
+            | Codec::AacAdts
+            | Codec::AacLatm
+            | Codec::Ac3
+            | Codec::Eac3
+            | Codec::Dts
+            | Codec::DtsUhd
+            | Codec::TrueHd
+            | Codec::LpcmBluray
+            | Codec::LpcmDvd => Kind::Audio,
             Codec::Subtitle(_) => Kind::Subtitle,
             Codec::Unknown(_) => Kind::Other,
         }
