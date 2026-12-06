@@ -34,6 +34,9 @@ pub(crate) fn export(
     let unsupported = |e: cfa4_dsd::Error| ExportError::Unsupported(format!("DSD: {e}"));
     let mut enc = modulate::Encoder::new(a.channels, a.sr, rate).map_err(unsupported)?;
     let frames = a.remaining();
+    if frames == 0 {
+        return Err(ExportError::Unsupported("DSD: the export range is shorter than one audio sample".into()));
+    }
     let bits = frames.saturating_mul(u64::from(rate / a.sr));
     let head = dsf::header(a.channels, rate, bits).map_err(unsupported)?;
     let chunk = i64::from(a.sr);

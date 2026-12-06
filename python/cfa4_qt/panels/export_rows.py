@@ -41,6 +41,14 @@ SAMPLE_RATES: tuple[tuple[str, Any], ...] = ((N_("Match Source"), None),) + tupl
 # DSD (DSF): the DSD rate as a multiple of 44.1 kHz (egui's export.audio.dsdRate)
 DSD_RATES: tuple[tuple[str, Any], ...] = (("DSD64 (2.8224 MHz)", 64), ("DSD128 (5.6448 MHz)", 128))
 CHANNELS = ((N_("Mono"), 1), (N_("Stereo"), 2), ("5.1", 6))
+
+
+def dsd_multiple(value: Any) -> Any:
+    """The DSD rate the engine exports for a stored ``audio.dsd`` (its ``dsd_multiple``: 96 and
+    up is DSD128, else DSD64), so the dialog shows what is written. Non-numbers are kept."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return value
+    return 128 if value >= 96 else 64
 # Sample Size: (label, (bits, float))
 SAMPLE_SIZES: tuple[tuple[str, Any], ...] = ((N_("16 bit"), "16"), (N_("24 bit"), "24"), (N_("32 bit"), "32"), (N_("32 bit float"), "32f"))
 MP4_VIDEO = {"h264", "hevc", "av1"}
@@ -195,7 +203,8 @@ class ExportRows(QObject):
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
             combo_row("sampleRate", self.sample_rate, ("audio", "sample_rate")),
-            combo_row("dsdRate", self.dsd_rate, ("audio", "dsd")),
+            Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
+                lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
             combo_row("channels", self.channels, ("audio", "channels")),
             spin_row("flacLevel", self.flac_level, ("audio", "flac_level")),
         ):

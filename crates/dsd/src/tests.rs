@@ -22,7 +22,7 @@ fn sine(freq: f64, rate: u32, seconds: f64, amp: f64) -> Vec<f32> {
 fn dsf_round_trips_with_a_partial_last_block() {
     let samples = (dsf::BLOCK as u64 * 8) * 2 + 8 * 1000 + 3;
     let bytes = samples.div_ceil(8) as usize;
-    let dsd = Dsd { rate: DSD64, samples, channels: vec![noise(bytes, 1), noise(bytes, 2)], container: Container::Dsf };
+    let dsd = Dsd { rate: DSD64, samples, channels: vec![noise(bytes, 1), noise(bytes, 2)], container: Container::Dsf, truncated: false };
     let file = dsf::write(&dsd).unwrap();
     assert_eq!(&file[..4], b"DSD ");
     assert_eq!(file.len(), 28 + 52 + 12 + 3 * dsf::BLOCK * 2);
@@ -38,7 +38,7 @@ fn dsf_round_trips_with_a_partial_last_block() {
 
 #[test]
 fn dsf_msb_first_files_are_read_as_stored() {
-    let dsd = Dsd { rate: DSD128, samples: 8 * 5000, channels: vec![noise(5000, 7)], container: Container::Dsf };
+    let dsd = Dsd { rate: DSD128, samples: 8 * 5000, channels: vec![noise(5000, 7)], container: Container::Dsf, truncated: false };
     let mut file = dsf::write(&dsd).unwrap();
     // Rewrite as "bits per sample 8" (MSB first) with the data un-reversed.
     file[28 + 32..28 + 36].copy_from_slice(&8u32.to_le_bytes());
@@ -53,7 +53,7 @@ fn dsf_msb_first_files_are_read_as_stored() {
 fn dsdiff_round_trips_and_keeps_the_wav_order() {
     let n = 6000;
     let planes: Vec<Vec<u8>> = (0..6).map(|c| noise(n, 10 + c)).collect();
-    let dsd = Dsd { rate: DSD64, samples: n as u64 * 8, channels: planes.clone(), container: Container::Dsdiff };
+    let dsd = Dsd { rate: DSD64, samples: n as u64 * 8, channels: planes.clone(), container: Container::Dsdiff, truncated: false };
     let file = dff::write(&dsd).unwrap();
     let back = read(&file).unwrap();
     assert_eq!(back.container, Container::Dsdiff);
@@ -63,7 +63,7 @@ fn dsdiff_round_trips_and_keeps_the_wav_order() {
 
 #[test]
 fn dst_compressed_dsdiff_is_refused_clearly() {
-    let dsd = Dsd { rate: DSD64, samples: 800, channels: vec![noise(100, 3), noise(100, 4)], container: Container::Dsdiff };
+    let dsd = Dsd { rate: DSD64, samples: 800, channels: vec![noise(100, 3), noise(100, 4)], container: Container::Dsdiff, truncated: false };
     let mut file = dff::write(&dsd).unwrap();
     let at = file.windows(8).position(|w| w == b"CMPRDSD " || &w[..4] == b"CMPR").unwrap();
     // The compression type follows the chunk id and its 8-byte size.
@@ -73,7 +73,7 @@ fn dst_compressed_dsdiff_is_refused_clearly() {
 
 #[test]
 fn damaged_files_never_panic() {
-    let dsd = Dsd { rate: DSD64, samples: 8 * 9000, channels: vec![noise(9000, 5), noise(9000, 6)], container: Container::Dsf };
+    let dsd = Dsd { rate: DSD64, samples: 8 * 9000, channels: vec![noise(9000, 5), noise(9000, 6)], container: Container::Dsf, truncated: false };
     for file in [dsf::write(&dsd).unwrap(), dff::write(&dsd).unwrap()] {
         for cut in (0..file.len()).step_by(97).chain([1, 3, 11, 27, 79, 91, 92]) {
             let _ = read(&file[..cut.min(file.len())]);
@@ -185,7 +185,7 @@ fn streaming_encoder_and_block_writer_match_the_one_shot_forms() {
 /// the readers return an error or a file, never panic.
 #[test]
 fn hostile_header_fields_never_panic() {
-    let dsd = Dsd { rate: DSD64, samples: 8 * 3000, channels: vec![noise(3000, 21), noise(3000, 22)], container: Container::Dsf };
+    let dsd = Dsd { rate: DSD64, samples: 8 * 3000, channels: vec![noise(3000, 21), noise(3000, 22)], container: Container::Dsf, truncated: false };
     let values: [u64; 6] = [0, 1, 0x7FFF_FFFF, 0xFFFF_FFFF, u64::MAX / 2, u64::MAX];
     // DSF: DSD chunk size, fmt size, format id, channel type, channels, rate, bits, samples,
     // block size, data size.
@@ -223,7 +223,13 @@ fn dsdiff_multichannel_ids_follow_the_spec() {
         let n = usize::from(u16::from_be_bytes([file[at], file[at + 1]]));
         (0..n).map(|i| file[at + 2 + 4 * i..at + 6 + 4 * i].try_into().unwrap()).collect()
     };
-    let make = |n: usize| Dsd { rate: DSD64, samples: 800, channels: (0..n).map(|c| noise(100, 30 + c as u32)).collect(), container: Container::Dsdiff };
+    let make = |n: usize| Dsd {
+        rate: DSD64,
+        samples: 800,
+        channels: (0..n).map(|c| noise(100, 30 + c as u32)).collect(),
+        container: Container::Dsdiff,
+        truncated: false,
+    };
     assert_eq!(ids(&dff::write(&make(2)).unwrap()), [*b"SLFT", *b"SRGT"]);
     assert_eq!(ids(&dff::write(&make(5)).unwrap()), [*b"MLFT", *b"MRGT", *b"C   ", *b"LS  ", *b"RS  "]);
     assert_eq!(ids(&dff::write(&make(6)).unwrap()), [*b"MLFT", *b"MRGT", *b"C   ", *b"LFE ", *b"LS  ", *b"RS  "]);
@@ -251,8 +257,103 @@ fn padding_bits_of_the_last_byte_are_not_audio() {
     let last = noise(1, 42)[0] & 0xF8;
     ones.push(last | 0x07);
     zeros.push(last);
-    let samples = 1998 * 8 + 5;
-    let a = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![ones], container: Container::Dsf }).unwrap();
-    let b = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![zeros], container: Container::Dsf }).unwrap();
+    // the last audio byte is index 1999: 5 audio bits, 3 padding bits
+    let samples = 1999 * 8 + 5;
+    let a = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![ones], container: Container::Dsf, truncated: false }).unwrap();
+    let b = decimate::to_pcm(&Dsd { rate: DSD64, samples, channels: vec![zeros], container: Container::Dsf, truncated: false }).unwrap();
     assert_eq!(a, b);
+}
+
+#[test]
+fn only_the_named_dsd_rates_are_read() {
+    let dsd = |rate| Dsd { rate, samples: 800, channels: vec![noise(100, 50)], container: Container::Dsf, truncated: false };
+    for rate in [DSD64, DSD128, DSD256, 8 * DSD64] {
+        assert_eq!(read(&dsf::write(&dsd(rate)).unwrap()).unwrap().rate, rate);
+    }
+    // DSD192 is a multiple of DSD64 but not one of the rates the error message names
+    for rate in [3 * DSD64, 5 * DSD64, 16 * DSD64] {
+        assert!(dsf::write(&dsd(rate)).is_err(), "{rate}");
+    }
+}
+
+#[test]
+fn dsf_l_r_c_lfe_becomes_5_1_and_quad_stays_quad() {
+    let planes: Vec<Vec<u8>> = (0..4).map(|c| noise(100, 60 + c)).collect();
+    let dsd = Dsd { rate: DSD64, samples: 800, channels: planes.clone(), container: Container::Dsf, truncated: false };
+    let mut file = dsf::write(&dsd).unwrap();
+    // the writer labels four channels quad (type 4): read back as they are
+    assert_eq!(read(&file).unwrap().channels, planes);
+    // channel type 5 (L R C LFE): C and LFE keep their places, the surrounds are silent
+    file[48..52].copy_from_slice(&5u32.to_le_bytes());
+    let back = read(&file).unwrap();
+    assert_eq!(back.channels.len(), 6);
+    assert_eq!(back.channels[..4], planes[..]);
+    assert!(back.channels[4..].iter().all(|p| p.iter().all(|&v| v == 0x69)));
+}
+
+#[test]
+fn dsdiff_c_and_lfe_without_surrounds_become_5_1() {
+    let planes: Vec<Vec<u8>> = (0..4).map(|c| noise(100, 70 + c)).collect();
+    let dsd = Dsd { rate: DSD64, samples: 800, channels: planes.clone(), container: Container::Dsdiff, truncated: false };
+    let mut file = dff::write(&dsd).unwrap();
+    // quad ids (MLFT MRGT LS RS) → C and LFE
+    let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 14;
+    file[at + 8..at + 12].copy_from_slice(b"C   ");
+    file[at + 12..at + 16].copy_from_slice(b"LFE ");
+    let back = read(&file).unwrap();
+    assert_eq!(back.channels.len(), 6);
+    assert_eq!(back.channels[..4], planes[..]);
+    assert!(back.channels[4..].iter().all(|p| p.iter().all(|&v| v == 0x69)));
+}
+
+#[test]
+fn dsdiff_content_after_the_form_is_ignored() {
+    let dsd = Dsd { rate: DSD64, samples: 8 * 100, channels: vec![noise(100, 80)], container: Container::Dsdiff, truncated: false };
+    let mut file = dff::write(&dsd).unwrap();
+    // a stray second sound chunk after the FRM8 end must not replace the audio
+    file.extend_from_slice(b"DSD ");
+    file.extend_from_slice(&2u64.to_be_bytes());
+    file.extend_from_slice(&[0xFF, 0xFF]);
+    let back = read(&file).unwrap();
+    assert_eq!(back.channels, dsd.channels);
+    assert_eq!(back.samples, 800);
+    assert!(!back.truncated);
+}
+
+#[test]
+fn dsdiff_writer_refuses_a_partial_last_byte() {
+    let dsd = Dsd { rate: DSD64, samples: 9, channels: vec![noise(2, 90)], container: Container::Dsdiff, truncated: false };
+    assert!(matches!(dff::write(&dsd), Err(Error::Unsupported(_))));
+    assert!(dff::write(&Dsd { samples: 16, ..dsd }).is_ok());
+}
+
+#[test]
+fn cut_off_files_play_what_is_there_and_say_so() {
+    let samples = 8 * 3 * dsf::BLOCK as u64;
+    let bytes = samples.div_ceil(8) as usize;
+    let dsd = Dsd { rate: DSD64, samples, channels: vec![noise(bytes, 91), noise(bytes, 92)], container: Container::Dsf, truncated: false };
+    let dsf = dsf::write(&dsd).unwrap();
+    assert!(!read(&dsf).unwrap().truncated);
+    // only the first round of blocks is left
+    let cut = read(&dsf[..92 + 2 * dsf::BLOCK]).unwrap();
+    assert!(cut.truncated);
+    assert_eq!(cut.samples, 8 * dsf::BLOCK as u64);
+    let dff = dff::write(&Dsd { container: Container::Dsdiff, ..dsd }).unwrap();
+    assert!(!read(&dff).unwrap().truncated);
+    let cut = read(&dff[..dff.len() - 1000]).unwrap();
+    assert!(cut.truncated);
+    assert!(cut.samples < samples);
+}
+
+#[test]
+fn nan_input_is_silence() {
+    let mut pcm = vec![vec![0.0f32; 8820]];
+    for v in pcm[0].iter_mut().step_by(7) {
+        *v = f32::NAN;
+    }
+    let (dsd, stats) = modulate::encode(&pcm, 88_200, DSD64).unwrap();
+    assert_eq!(stats.resets, 0);
+    let (_, out) = decimate::to_pcm(&dsd).unwrap();
+    let peak = out[0][1000..7800].iter().fold(0f32, |m, v| m.max(v.abs()));
+    assert!(peak < 1e-4, "{peak}");
 }

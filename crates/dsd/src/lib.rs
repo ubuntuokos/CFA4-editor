@@ -74,6 +74,9 @@ pub struct Dsd {
     /// One packed bit stream per channel, `ceil(samples / 8)` bytes each.
     pub channels: Vec<Vec<u8>>,
     pub container: Container,
+    /// The file ended before all the audio its header announces: `samples` counts only what is
+    /// there. The reader keeps what it got (a cut-off download still plays) and says so here.
+    pub truncated: bool,
 }
 
 impl Dsd {
@@ -97,13 +100,53 @@ pub fn read(bytes: &[u8]) -> Result<Dsd> {
     }
 }
 
-/// Bit rates we read: multiples of 44.1 kHz × 64 up to DSD512.
+/// Bit rates we read: DSD64, DSD128, DSD256 and DSD512.
 pub(crate) fn check_rate(rate: u32) -> Result<()> {
-    if rate >= DSD64 && rate.is_multiple_of(DSD64) && rate <= 8 * DSD64 {
-        Ok(())
-    } else {
-        Err(Error::Unsupported("DSD rate (only DSD64, DSD128, DSD256 and DSD512)"))
+    if [DSD64, DSD128, DSD256, 8 * DSD64].contains(&rate) { Ok(()) } else { Err(Error::Unsupported("DSD rate (only DSD64, DSD128, DSD256 and DSD512)")) }
+}
+
+/// Where the channels of a DSF or DSDIFF layout go in the six-channel WAV order (L, R, C, LFE,
+/// Ls, Rs).
+pub(crate) const L: usize = 0;
+pub(crate) const R: usize = 1;
+pub(crate) const C: usize = 2;
+pub(crate) const LFE: usize = 3;
+pub(crate) const LS: usize = 4;
+pub(crate) const RS: usize = 5;
+
+/// The layouts a channel count alone stands for in CFA4 (WAV order): mono, stereo, L R C,
+/// quad, 5.0 and 5.1.
+pub(crate) fn standard_layout(n: usize) -> Option<&'static [usize]> {
+    match n {
+        1 => Some(&[C]),
+        2 => Some(&[L, R]),
+        3 => Some(&[L, R, C]),
+        4 => Some(&[L, R, LS, RS]),
+        5 => Some(&[L, R, C, LS, RS]),
+        6 => Some(&[L, R, C, LFE, LS, RS]),
+        _ => None,
     }
+}
+
+/// Planes whose speaker positions (`positions[i]` for `planes[i]`, in the WAV order) are not
+/// the layout their count stands for become six-channel 5.1, the missing speakers silent, so
+/// no speaker is mistaken for another (L R C LFE would otherwise play as quad).
+pub(crate) fn to_known_layout(planes: Vec<Vec<u8>>, positions: &[usize]) -> Vec<Vec<u8>> {
+    let mut sorted = positions.to_vec();
+    sorted.sort_unstable();
+    if standard_layout(planes.len()) == Some(sorted.as_slice()) && positions.windows(2).all(|w| w[0] < w[1]) {
+        return planes;
+    }
+    let len = planes.iter().map(Vec::len).min().unwrap_or(0);
+    // DSD silence is the alternating 0110 1001 pattern (zero modulation), not all zeros
+    let mut out = vec![vec![0x69u8; len]; 6];
+    for (plane, &at) in planes.into_iter().zip(positions) {
+        if let Some(slot) = out.get_mut(at) {
+            *slot = plane;
+            slot.truncate(len);
+        }
+    }
+    out
 }
 
 /// At most this many channels (DSF and SACD allow six).

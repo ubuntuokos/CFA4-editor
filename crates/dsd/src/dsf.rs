@@ -10,7 +10,7 @@
 //! - `data` chunk: chunk size (u64, 12 + data), then blocks of `block size` bytes, one block
 //!   per channel in turn; the last block of each channel is padded with zeros.
 
-use crate::{Container, Dsd, Error, MAX_CHANNELS, Result, check_rate};
+use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_rate, to_known_layout};
 
 /// The block size per channel every DSF writer uses.
 pub const BLOCK: usize = 4096;
@@ -36,6 +36,20 @@ fn channels_of_type(t: u32) -> Option<usize> {
         4 | 5 => Some(4),
         6 => Some(5),
         7 => Some(6),
+        _ => None,
+    }
+}
+
+/// Speaker positions (WAV order) of a DSF channel type's channels, in file order.
+fn positions_of_type(t: u32) -> Option<&'static [usize]> {
+    match t {
+        1 => Some(&[C]),
+        2 => Some(&[L, R]),
+        3 => Some(&[L, R, C]),
+        4 => Some(&[L, R, LS, RS]),
+        5 => Some(&[L, R, C, LFE]),
+        6 => Some(&[L, R, C, LS, RS]),
+        7 => Some(&[L, R, C, LFE, LS, RS]),
         _ => None,
     }
 }
@@ -135,8 +149,14 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
             }
         }
     }
+    let truncated = (got as u64) < samples.div_ceil(8);
     let samples = samples.min(got as u64 * 8);
-    Ok(Dsd { rate, samples, channels: out, container: Container::Dsf })
+    // L R C LFE (type 5) has the count of quad: it becomes 5.1 with silent surrounds
+    let out = match positions_of_type(channel_type) {
+        Some(positions) => to_known_layout(out, positions),
+        None => out,
+    };
+    Ok(Dsd { rate, samples, channels: out, container: Container::Dsf, truncated })
 }
 
 /// The 92 header bytes (`DSD `, `fmt ` and the `data` chunk header) of a DSF file holding

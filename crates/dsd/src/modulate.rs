@@ -247,7 +247,8 @@ impl Encoder {
         let n = pcm.iter().take(self.channels.len()).map(Vec::len).min().unwrap_or(0);
         let n = if pcm.len() < self.channels.len() { 0 } else { n };
         for (c, plane) in self.channels.iter_mut().zip(pcm) {
-            c.input.extend(plane[..n].iter().map(|&v| f64::from(v.clamp(-1.0, 1.0)) * 0.5));
+            // NaN (from a broken float source) is silence; infinities clamp like any overload
+            c.input.extend(plane[..n].iter().map(|&v| if v.is_nan() { 0.0 } else { f64::from(v.clamp(-1.0, 1.0)) * 0.5 }));
         }
         self.received += n;
         // Index `next` needs input up to `next + DELAY`.
@@ -335,5 +336,5 @@ pub fn encode(pcm: &[Vec<f32>], pcm_rate: u32, dsd_rate: u32) -> Result<(Dsd, St
         all.extend(tail);
     }
     let samples = frames as u64 * u64::from(dsd_rate / pcm_rate);
-    Ok((Dsd { rate: dsd_rate, samples, channels, container: Container::Dsf }, enc.stats()))
+    Ok((Dsd { rate: dsd_rate, samples, channels, container: Container::Dsf, truncated: false }, enc.stats()))
 }

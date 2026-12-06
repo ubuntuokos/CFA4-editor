@@ -50,7 +50,8 @@ fn ffmpeg_reads_our_dsf_and_dsdiff_files() {
         assert_eq!(stats.resets, 0);
         let (_, ours) = decimate::to_pcm(&dsd).expect("decimate");
         for (ext, codec, bytes) in [("dsf", "dsd_lsbf_planar", dsf::write(&dsd)), ("dff", "dsd_msbf", dff::write(&dsd))] {
-            let file = dir.join(format!("sine_{}.{ext}", rate / 44_100));
+            // a per-run path: parallel runs never read a file another one is writing
+            let file = fixtures::temp_path(&dir.join(format!("sine_{}.{ext}", rate / 44_100)));
             std::fs::write(&file, bytes.expect("write")).expect("save fixture");
             let (name, ff_rate, channels) = probe(&ffprobe, &file);
             assert_eq!((name.as_str(), ff_rate, channels), (codec, rate / 8, 2), "{}", file.display());
@@ -65,6 +66,7 @@ fn ffmpeg_reads_our_dsf_and_dsdiff_files() {
                 assert!(snr_ours > 90.0, "our decode SNR {snr_ours}");
                 assert!((ratio - 2.0).abs() < 0.01, "level ratio {ratio}");
             }
+            let _ = std::fs::remove_file(&file);
         }
     }
 }

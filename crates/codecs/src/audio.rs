@@ -1214,7 +1214,16 @@ impl AudioFileSource {
         }
         if ext == "dsf" || ext == "dff" {
             // DSD: decimated to 88.2 kHz float PCM (SACD level convention, cfa4-dsd README).
+            // Every DSD byte is 8 bits; DSD64 (the lowest rate) gives one PCM sample per 32 bits,
+            // so bytes / 4 bounds the decoded samples of all channels, and bytes / 2 still does
+            // when a four-channel L R C LFE file becomes 5.1. Checked before anything is read.
+            if bytes.len() / 2 > MAX_ADTS_SAMPLES {
+                return Err(CodecError::Decode(format!("{name}: DSD file too long to decode into memory (at most {MAX_ADTS_SAMPLES} samples)")));
+            }
             let dsd = cfa4_dsd::read(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            if dsd.truncated {
+                log::warn!("{name}: the DSD file ends before all its audio; importing the {:.1} s that are there", dsd.seconds());
+            }
             let (rate, samples) = cfa4_dsd::decimate::to_pcm(&dsd).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
             let frames = samples.first().map_or(0, Vec::len);
             let info = MediaInfo {
@@ -1225,7 +1234,7 @@ impl AudioFileSource {
                 audio_streams: vec![AudioStreamInfo {
                     sample_rate: rate,
                     channels: samples.len() as u32,
-                    codec: dsd.rate_label(),
+                    codec: if dsd.truncated { format!("{} (truncated)", dsd.rate_label()) } else { dsd.rate_label() },
                     bits_per_sample: Some(1),
                     ..AudioStreamInfo::default()
                 }],
@@ -1491,8 +1500,9 @@ fn id3v2_len(bytes: &[u8]) -> usize {
 /// open decoder.
 pub const AURO_CX_UNSUPPORTED: &str = "Auro-CX audio (a3ds): there is no public specification or open decoder, so CFA4 cannot decode it";
 
-/// Most samples (all channels together) a standalone ADTS or DTS file decodes into memory: 4 GiB of f32,
-/// about three hours of 48 kHz stereo. Longer files are refused rather than allocated.
+/// Most samples (all channels together) a standalone ADTS, DTS or DSD file decodes into memory:
+/// 4 GiB of f32, about three hours of 48 kHz stereo. Longer files are refused rather than
+/// allocated.
 const MAX_ADTS_SAMPLES: usize = 1 << 30;
 
 /// The length of the ADTS frame starting `b` (ISO/IEC 13818-7 §6.2: 12-bit sync word, layer `00`,

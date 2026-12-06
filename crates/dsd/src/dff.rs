@@ -6,25 +6,30 @@
 //! and the sound data: `DSD ` (bytes interleaved channel by channel, most significant bit first)
 //! or `DST ` (compressed frames). Chunks are padded to an even size.
 
-use crate::{Container, Dsd, Error, MAX_CHANNELS, Result, check_rate};
+use crate::{C, Container, Dsd, Error, L, LFE, LS, MAX_CHANNELS, R, RS, Result, check_rate, to_known_layout};
 
-fn chunks(b: &[u8]) -> impl Iterator<Item = ([u8; 4], &[u8])> + '_ {
+/// The chunks in `b`, with whether each was cut short by the end of `b`.
+fn chunks(b: &[u8]) -> impl Iterator<Item = ([u8; 4], &[u8], bool)> + '_ {
     let mut at = 0usize;
     std::iter::from_fn(move || {
-        let head = b.get(at..at + 12)?;
+        let head = b.get(at..at.checked_add(12)?)?;
         let id = [head[0], head[1], head[2], head[3]];
         let size = u64::from_be_bytes([head[4], head[5], head[6], head[7], head[8], head[9], head[10], head[11]]);
         let start = at + 12;
-        // A size past the end is cut to what is there (truncated downloads still play).
-        let end = usize::try_from(size).ok().and_then(|s| start.checked_add(s)).map_or(b.len(), |e| e.min(b.len()));
+        // A size past the end is cut to what is there (truncated downloads still play) and
+        // reported, so the reader can mark the stream truncated.
+        let declared = usize::try_from(size).ok().and_then(|s| start.checked_add(s));
+        let end = declared.map_or(b.len(), |e| e.min(b.len()));
+        let cut = declared.is_none_or(|e| e > b.len());
         at = end + (end - start) % 2;
-        Some((id, &b[start..end]))
+        Some((id, &b[start..end], cut))
     })
 }
 
 /// DSDIFF channel ids in CFA4's WAV order (the multichannel left and right, `MLFT` / `MRGT`,
 /// are read as `SLFT` / `SRGT`).
 const ORDER: [&[u8; 4]; 6] = [b"SLFT", b"SRGT", b"C   ", b"LFE ", b"LS  ", b"RS  "];
+const _: () = assert!(L == 0 && R == 1 && C == 2 && LFE == 3 && LS == 4 && RS == 5);
 
 /// The stereo id for the multichannel left and right ids; every other id as it is.
 fn normalise(id: [u8; 4]) -> [u8; 4] {
@@ -52,17 +57,22 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
     if b.get(..4) != Some(b"FRM8") || b.get(12..16) != Some(b"DSD ") {
         return Err(Error::NotDsd);
     }
-    let body = b.get(16..).ok_or(Error::Invalid("truncated FRM8"))?;
+    // Only what the FRM8 size covers is the form's content; anything after it is not ours
+    let form = u64::from_be_bytes([b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11]]);
+    let declared_end = usize::try_from(form).ok().and_then(|s| s.checked_add(12));
+    let mut truncated = declared_end.is_none_or(|e| e > b.len());
+    let end = declared_end.map_or(b.len(), |e| e.min(b.len()));
+    let body = b.get(16..end).ok_or(Error::Invalid("truncated FRM8"))?;
     let mut rate = 0u32;
     let mut ids: Vec<[u8; 4]> = Vec::new();
     let mut data: Option<&[u8]> = None;
-    for (id, payload) in chunks(body) {
+    for (id, payload, cut) in chunks(body) {
         match &id {
             b"PROP" => {
                 if payload.get(..4) != Some(b"SND ") {
                     continue;
                 }
-                for (sub, p) in chunks(&payload[4..]) {
+                for (sub, p, _) in chunks(&payload[4..]) {
                     match &sub {
                         b"FS  " => {
                             let s = p.get(..4).ok_or(Error::Invalid("FS chunk"))?;
@@ -86,7 +96,10 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
                     }
                 }
             }
-            b"DSD " => data = Some(payload),
+            b"DSD " if data.is_none() => {
+                data = Some(payload);
+                truncated |= cut;
+            }
             b"DST " => return Err(Error::Dst),
             _ => {}
         }
@@ -101,19 +114,27 @@ pub fn read(b: &[u8]) -> Result<Dsd> {
     if per_channel == 0 {
         return Err(Error::Empty);
     }
+    // a partial last frame: the file was cut inside it
+    truncated |= !data.len().is_multiple_of(n);
     let mut planes = vec![Vec::with_capacity(per_channel); n];
     for frame in data.chunks_exact(n) {
         for (plane, &v) in planes.iter_mut().zip(frame) {
             plane.push(v);
         }
     }
-    // Known ids go to the WAV order; anything else keeps the file's order.
-    if ids.iter().all(|id| ORDER.contains(&id)) {
-        let mut pairs: Vec<([u8; 4], Vec<u8>)> = ids.into_iter().zip(planes).collect();
-        pairs.sort_by_key(|(id, _)| ORDER.iter().position(|o| *o == id));
-        planes = pairs.into_iter().map(|(_, p)| p).collect();
+    // Known ids go to the WAV order, as the layout their count stands for or else as 5.1 with
+    // the missing speakers silent; anything else keeps the file's order.
+    let positions: Option<Vec<usize>> = ids.iter().map(|id| ORDER.iter().position(|o| *o == id)).collect();
+    let mut unique = positions.clone().unwrap_or_default();
+    unique.sort_unstable();
+    unique.dedup();
+    if let Some(positions) = positions.filter(|p| unique.len() == p.len()) {
+        let mut pairs: Vec<(usize, Vec<u8>)> = positions.into_iter().zip(planes).collect();
+        pairs.sort_by_key(|(at, _)| *at);
+        let (positions, sorted): (Vec<usize>, Vec<Vec<u8>>) = pairs.into_iter().unzip();
+        planes = to_known_layout(sorted, &positions);
     }
-    Ok(Dsd { rate, samples: per_channel as u64 * 8, channels: planes, container: Container::Dsdiff })
+    Ok(Dsd { rate, samples: per_channel as u64 * 8, channels: planes, container: Container::Dsdiff, truncated })
 }
 
 /// Writes a minimal DSDIFF file (tests: the FFmpeg `iff` demuxer reads it back).
@@ -123,6 +144,10 @@ pub fn write(dsd: &Dsd) -> Result<Vec<u8>> {
         return Err(Error::Unsupported("channel count"));
     }
     check_rate(dsd.rate)?;
+    // DSDIFF stores whole bytes per channel: a partial last byte cannot be kept exactly
+    if !dsd.samples.is_multiple_of(8) {
+        return Err(Error::Unsupported("DSDIFF holds whole bytes per channel: the sample count must be a multiple of 8"));
+    }
     let bytes = usize::try_from(dsd.samples / 8).map_err(|_| Error::Invalid("sample count"))?;
     if dsd.channels.iter().any(|c| c.len() < bytes) {
         return Err(Error::Invalid("a channel is shorter than the sample count"));
