@@ -5285,3 +5285,29 @@ export.summary	Low	laag
 	Full-screen playback display:	Scherm voor afspelen op volledig scherm:
 	Warn when free space is below:	Waarschuwen als de vrije ruimte kleiner is dan:
 	{name} (not connected)	{name} (niet aangesloten)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Achter
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 neemt nog niet op van camera's: opnemen komt met Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importeert niets uit zichzelf: kies de clips in de Mediabrowser.
+	Camera clips (CLIP)	Cameraclips (CLIP)
+	Camera folders	Cameramappen
+	Cameras & Card Readers	Camera's en kaartlezers
+	Cameras & Card Readers…	Camera's en kaartlezers…
+	External	Extern
+	Front	Voor
+	No camera, capture card or camera card found.	Geen camera, capturekaart of camerakaart gevonden.
+	Open in Media Browser	Openen in de Mediabrowser
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- en videocamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Alleen-lezen: de camera's en capturekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 opent hier geen camera.
+	Reading the cameras failed: {error}	Lezen van de camera's mislukt: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Het apparaat is niet meer aangesloten.
+	The system reports no format.	Het systeem meldt geen formaat.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} camera('s), {cards} camerakaart(en)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} camera('s), {cards} camerakaart(en) gevonden
+	{cards} camera card(s) found	{cards} camerakaart(en) gevonden
+	{count} clip or photo file(s), {size}	{count} clip- of fotobestand(en), {size}

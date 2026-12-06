@@ -5288,3 +5288,29 @@ export.summary	Low	nizka
 	Full-screen playback display:	Zaslon za celozaslonsko predvajanje:
 	Warn when free space is below:	Opozori, ko je prostega prostora manj kot:
 	{name} (not connected)	{name} (ni priključen)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Zadnja
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 še ne snema s kamer: snemanje bo prišlo z Live Studiem.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 sam ničesar ne uvozi: posnetke izberite v brskalniku medijev.
+	Camera clips (CLIP)	Posnetki kamere (CLIP)
+	Camera folders	Mape kamere
+	Cameras & Card Readers	Kamere in bralniki kartic
+	Cameras & Card Readers…	Kamere in bralniki kartic…
+	External	Zunanja
+	Front	Sprednja
+	No camera, capture card or camera card found.	Ni najdene kamere, zajemne kartice ali kartice kamere.
+	Open in Media Browser	Odpri v brskalniku medijev
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- in videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Samo za branje: kamere in zajemne kartice, ki jih sporoča sistem, ter priključene kartice kamer. CFA4 tukaj ne odpre nobene kamere.
+	Reading the cameras failed: {error}	Branje kamer ni uspelo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Naprava ni več priključena.
+	The system reports no format.	Sistem ne sporoča nobene oblike.
+	{cameras} camera(s), {cards} camera card(s)	Kamere: {cameras}, kartice kamer: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Najdene kamere: {cameras}, kartice kamer: {cards}
+	{cards} camera card(s) found	Najdene kartice kamer: {cards}
+	{count} clip or photo file(s), {size}	Datoteke posnetkov ali fotografij: {count}, {size}

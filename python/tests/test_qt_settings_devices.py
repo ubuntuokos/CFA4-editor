@@ -156,7 +156,7 @@ def test_schema_has_the_pages() -> None:
     from cfa4_qt.panels.settings_hardware import arrange
 
     groups = dict((g["id"], [c["id"] for c in pages]) for g, pages in arrange(SCHEMA) if g is not None)
-    assert groups["hardware"][:4] == ["hardwareOverview", "accelerators", "displays", "storage"]
+    assert groups["hardware"][:5] == ["hardwareOverview", "accelerators", "displays", "storage", "cameras"]
 
 
 def test_fullscreen_display_and_threshold_settings(app: Any) -> None:

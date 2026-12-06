@@ -117,6 +117,16 @@ without a category of their own, so the egui window does not list them):
 that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the warning
 threshold in GB, 0 = the automatic 10 GB / 5 %).
 
+## Cameras & Card Readers (CFA4-SETTINGS-HW-005 R1)
+
+A read-only device page after Storage Devices. Cameras and capture cards come from
+`QMediaDevices.videoInputs()` (V4L2, PipeWire; Details, Capabilities with the formats per
+resolution, a note that recording belongs to Live Studio). Camera cards are mounted volumes under
+`/media/<user>` or `/run/media/<user>` with a known camera folder (`DCIM`, `PRIVATE/AVCHD`,
+`PRIVATE/M4ROOT` = Sony XAVC, `XDROOT`, `CONTENTS` = P2, `CLIP`, `BRAW`): folder names only, a
+file count three levels deep, and **Open in Media Browser** on the card's root. The removable
+places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -135,7 +145,7 @@ Accelerators and Decoding & Encoding link here when a group or a driver is missi
 ## Later phases
 
 Devices
-(cameras, drawing tablets), Local AI models, Publishing & providers, and the
+(drawing tablets, MIDI), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -157,7 +167,9 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.displays.refresh|details|capabilities|log|colorLink`,
 `settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
 `settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
-`settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`.
+`settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
+`settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log`.
 
 ## Tests
 

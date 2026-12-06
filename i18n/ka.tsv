@@ -5288,3 +5288,29 @@ export.summary	Low	დაბალი
 	Full-screen playback display:	სრულეკრანიანი დაკვრის ეკრანი:
 	Warn when free space is below:	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია:
 	{name} (not connected)	{name} (არ არის დაკავშირებული)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	უკანა
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ჯერ კამერებიდან არ იწერს: ჩაწერა Live Studio-სთან ერთად მოვა.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 თავისით არაფერს აიმპორტებს: კლიპები მედიის ბრაუზერში აირჩიეთ.
+	Camera clips (CLIP)	კამერის კლიპები (CLIP)
+	Camera folders	კამერის საქაღალდეები
+	Cameras & Card Readers	კამერები და ბარათის წამკითხველები
+	Cameras & Card Readers…	კამერები და ბარათის წამკითხველები…
+	External	გარე
+	Front	წინა
+	No camera, capture card or camera card found.	კამერა, ჩამწერი დაფა ან კამერის ბარათი ვერ მოიძებნა.
+	Open in Media Browser	მედიის ბრაუზერში გახსნა
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ფოტო- და ვიდეოკამერა (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კამერები და ჩამწერი დაფები და დაკავშირებული კამერის ბარათები. CFA4 აქ არცერთ კამერას არ ხსნის.
+	Reading the cameras failed: {error}	კამერების წაკითხვა ვერ მოხერხდა: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	მოწყობილობა აღარ არის დაკავშირებული.
+	The system reports no format.	სისტემა არცერთ ფორმატს არ აცნობებს.
+	{cameras} camera(s), {cards} camera card(s)	კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	ნაპოვნია კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cards} camera card(s) found	ნაპოვნია კამერის ბარათები: {cards}
+	{count} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {count}, {size}

@@ -5290,3 +5290,29 @@
 	Full-screen playback display:	Écran de lecture plein écran :
 	Warn when free space is below:	Avertir quand l'espace libre est inférieur à :
 	{name} (not connected)	{name} (non connecté)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Arrière
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 n'enregistre pas encore depuis les caméras : l'enregistrement arrivera avec Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 n'importe rien de lui-même : choisissez les clips dans le navigateur de médias.
+	Camera clips (CLIP)	Clips de caméra (CLIP)
+	Camera folders	Dossiers de caméra
+	Cameras & Card Readers	Caméras et lecteurs de cartes
+	Cameras & Card Readers…	Caméras et lecteurs de cartes…
+	External	Externe
+	Front	Avant
+	No camera, capture card or camera card found.	Aucune caméra, carte d'acquisition ou carte de caméra trouvée.
+	Open in Media Browser	Ouvrir dans le navigateur de médias
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Appareil photo et caméra (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Lecture seule : les caméras et cartes d'acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n'ouvre aucune caméra ici.
+	Reading the cameras failed: {error}	Échec de la lecture des caméras : {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Le périphérique n'est plus connecté.
+	The system reports no format.	Le système ne signale aucun format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} caméra(s), {cards} carte(s) de caméra
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} caméra(s), {cards} carte(s) de caméra trouvée(s)
+	{cards} camera card(s) found	{cards} carte(s) de caméra trouvée(s)
+	{count} clip or photo file(s), {size}	{count} fichier(s) de clip ou de photo, {size}
