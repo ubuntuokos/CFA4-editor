@@ -75,6 +75,13 @@ fn sub_skip(payload: &[u8], dvd_audio: bool) -> usize {
     .min(payload.len())
 }
 
+/// The private stream 1 header skip for a stream whose codec is already resolved (a program
+/// stream map may override the sub-stream id). `scan` and `read` both use it, so the indexed
+/// offsets and the bytes read back always agree.
+fn private_skip(payload: &[u8], codec: &Codec) -> usize {
+    sub_skip(payload, *codec == Codec::LpcmDvdAudio)
+}
+
 fn codec_for(stream_id: u8, sub: Option<u8>, psm: &HashMap<u8, u8>, mpeg1: bool, dvd_audio: bool) -> Codec {
     if let Some(&t) = psm.get(&stream_id) {
         let c = crate::ts::codec_of(t, &[], false);
@@ -259,14 +266,14 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
             }
             if let Some(h) = pes::parse(pkt) {
                 let payload = &pkt[h.header_len.min(plen)..];
-                let (sub, skip) = if id == 0xBD { (payload.first().copied(), sub_skip(payload, dvd_audio)) } else { (None, 0) };
+                let sub = if id == 0xBD { payload.first().copied() } else { None };
                 let key = (id, sub);
+                // the header skip follows the stream's resolved codec (a PSM may override the
+                // sub-stream id), the same rule `read` uses, so indexing and reading agree
+                let codec_now = streams.get(&key).map(|e| e.stream.codec.clone()).unwrap_or_else(|| codec_for(id, sub, &psm, mpeg1, dvd_audio));
+                let skip = if id == 0xBD { private_skip(payload, &codec_now) } else { 0 };
                 // DVD-Audio: the first packet's format header must be whole, like every later one
-                if dvd_audio
-                    && !streams.contains_key(&key)
-                    && codec_for(id, sub, &psm, mpeg1, dvd_audio) == Codec::LpcmDvdAudio
-                    && aob_format(&payload[1.min(payload.len())..]).is_none()
-                {
+                if !streams.contains_key(&key) && codec_now == Codec::LpcmDvdAudio && aob_format(&payload[1.min(payload.len())..]).is_none() {
                     return Err(Error::Invalid(format!(
                         "DVD-Audio: the first packet of stream 0x{:x} at byte {pos} has a damaged audio format header",
                         sub.unwrap_or(0)
@@ -354,7 +361,7 @@ pub(crate) fn read<S: ByteSource + ?Sized>(src: &S, st: &Stream, u: &Unit, out: 
                 let payload = &pkt[h.header_len.min(pkt.len())..];
                 let matches = stream_id != 0xBD || payload.first().copied() == sub_id;
                 if matches {
-                    let s0 = if stream_id == 0xBD { sub_skip(payload, st.codec == Codec::LpcmDvdAudio) } else { 0 };
+                    let s0 = if stream_id == 0xBD { private_skip(payload, &st.codec) } else { 0 };
                     let mut bytes = &payload[s0..];
                     if skip > 0 {
                         let s = skip.min(bytes.len());
@@ -432,6 +439,14 @@ mod tests {
         assert_eq!(sub_skip(&p[..3], true), 3);
         assert_eq!(sub_skip(&[0xA0, 0, 0xFF, 0xFF], true), 4);
         assert_eq!(sub_skip(&[0x80, 1, 2, 3, 4], true), 4);
+        // a program stream map that types private stream 1 as AC-3 overrides sub-stream 0xA0 in
+        // a DVD-Audio file: the resolved codec decides, so the fixed header is skipped
+        let mut psm = HashMap::new();
+        psm.insert(0xBD, 0x81);
+        let c = codec_for(0xBD, Some(0xA0), &psm, false, true);
+        assert_eq!(c, Codec::Ac3);
+        assert_eq!(private_skip(&p, &c), 7);
+        assert_eq!(private_skip(&p, &Codec::LpcmDvdAudio), 14);
     }
 
     #[test]
