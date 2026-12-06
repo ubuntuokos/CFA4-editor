@@ -96,7 +96,7 @@ impl SearchIndex {
     }
 
     /// Ids matching every token of `query` (as a prefix of an indexed token), best first, then by id.
-    /// An empty query returns nothing. `limit` is capped at [`MAX_HITS`].
+    /// An empty query returns nothing. `limit` is capped at [`MAX_RECIPES`] (the most ids the index can hold).
     pub fn query(&self, query: &str, limit: usize) -> Vec<Hit> {
         let query: String = query.chars().take(MAX_QUERY_CHARS).collect();
         let qt = tokenize(&query, MAX_QUERY_TOKENS);
@@ -131,7 +131,7 @@ impl SearchIndex {
         }
         let mut hits: Vec<Hit> = result.unwrap_or_default().into_iter().map(|(id, score)| Hit { id, score }).collect();
         hits.sort_by(|a, b| b.score.cmp(&a.score).then_with(|| a.id.cmp(&b.id)));
-        hits.truncate(limit.min(MAX_HITS));
+        hits.truncate(limit.min(MAX_RECIPES));
         hits
     }
 }

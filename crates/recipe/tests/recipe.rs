@@ -392,3 +392,23 @@ fn public_import_validates_and_normalises_a_hand_built_recipe() {
     assert!(reg.import(r).is_err());
     assert_eq!(reg.len(), before);
 }
+
+#[test]
+fn unusable_recipes_do_not_crowd_out_usable_hits() {
+    let mut reg = Registry::new();
+    let n = MAX_HITS + 5;
+    for i in 0..n {
+        let mut v = recipe_json(&format!("q.a{i:04}"));
+        v["name"] = json!("title");
+        v["summary"] = json!(format!("variant {i}"));
+        reg.import_bytes(&bytes(&v)).expect("import");
+        reg.set_approval(&format!("q.a{i:04}"), 1, ApprovalStatus::Quarantined).expect("quarantine");
+    }
+    let mut ok = recipe_json("q.zusable");
+    ok["name"] = json!("title");
+    ok["summary"] = json!("the only usable one");
+    reg.import_bytes(&bytes(&ok)).expect("import");
+    let hits = reg.search("title", 1);
+    assert_eq!(hits.len(), 1);
+    assert_eq!(hits[0].id, "q.zusable");
+}

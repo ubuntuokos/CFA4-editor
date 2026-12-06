@@ -140,7 +140,7 @@ impl Registry {
     /// or quarantined).
     pub fn search(&self, query: &str, limit: usize) -> Vec<Hit> {
         self.index
-            .query(query, MAX_HITS)
+            .query(query, MAX_RECIPES)
             .into_iter()
             .filter(|h| self.latest(&h.id).is_some_and(|e| e.meta.approval.usable()))
             .take(limit.min(MAX_HITS))
