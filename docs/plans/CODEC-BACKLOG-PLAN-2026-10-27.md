@@ -9,6 +9,13 @@ legalább 2 tétel elkészül** (a tulajdonos döntése, 2026-10-27). Így a bac
 Az ütemterv a meglévő kodekmunkával (M9, B3) **párhuzamosan, alacsony prioritással** fut. Ha a
 backlognak meg kell várnia az M9 és a B3 lezárását, minden dátum ugyanannyi héttel tolódik.
 
+> **Állapotfelmérés, 2026-12-06 (jóváhagyásra, CFA4-editor `main` 00922291 alapján):** István 2026-11-30-i döntése szerint
+> **nincs határidő, minden azonnal**: a „Kezdete” oszlop dátumai, a heti 2 tétel és a 📄/⚖️ határidők érvénytelenek, csak a sorrend
+> marad. A ✅ jelölések a `crates/` tényleges tartalmához igazítva (a WavPack és a Monkey's Audio ✅ jelölése korábban téves
+> volt, nem volt kód; PR: CB-5.1, CB-5.2). Hátralévő tételek: EVS, AVS Audio / AVS2 Audio / AVS3 Audio, Audio Vivid, DRA,
+> EVC Main profil, MPEG-H és AC-4 (⚖️ döntés), Sofdec, HVQM, PSP PMF, Voxware, AVS-speciális profilok, K4, és a Matroska-kiegészítés
+> (CB-M.1 és társai).
+
 ## Mikor „kész” egy tétel
 
 1. Saját pure-Rust dekóder `unsafe` nélkül, nyilvános leírásból, vagy engedélyezett licencű megvalósítás nyilvántartott portjaként ([licensing.md](../licensing.md) §3, §5) ([`docs/rules/assets.md`](../../docs/rules/assets.md) §2) ([`docs/rules/never-crash.md`](../../docs/rules/never-crash.md) §0, §3), új L0 crate-ben vagy a meglévőben. Az FFmpeg-tartalékon át működés nem elég (tulajdonosi döntés, 2026-11-08).
@@ -52,46 +59,46 @@ Sávok: K1 az 1–6. hét, K2 a 7–22. hét, K3 a 23–40. hét, K4 a 40–41. 
 | Hét | Kezdete | Sáv | 1. tétel | 2. tétel |
 |---|---|---|---|---|
 | 1 | 2026-11-02 | K1 | ✅ FFV1 | ✅ Huffyuv |
-| 2 | 2026-11-09 | K1 | ✅ Ut Video | MagicYUV (port, következő tétel) |
-| 3 | 2026-11-16 | K1 | Lagarith 📄 | ✅ HAP |
+| 2 | 2026-11-09 | K1 | ✅ Ut Video | ✅ MagicYUV (port, következő tétel) |
+| 3 | 2026-11-16 | K1 | ✅ Lagarith 📄 | ✅ HAP |
 | 4 | 2026-11-23 | K1 | ✅ G.711 / G.722 | ✅ ADPCM (IMA, Microsoft) |
 | 5 | 2026-11-30 | K1 | ✅ WavPack | ✅ Monkey's Audio (APE) |
 | 6 | 2026-12-07 | K1 | ✅ Speex | ✅ AMR-NB / AMR-WB |
 | 7 | 2026-12-14 | K2 | ✅ Matrox MPEG-2 I-frame (ellenőrzés + teszt) | ✅ VC-2 |
 | 8 | 2026-12-21 | K2 | ✅ Dirac | ✅ Canopus HQ / HQX |
-| 9 | 2026-12-28 | K2 | ✅ TTA | Shorten (port) |
-| 10 | 2027-01-04 | K2 | TAK 📄 | ✅ Musepack SV7 / SV8 |
+| 9 | 2026-12-28 | K2 | ✅ TTA | ✅ Shorten (port) |
+| 10 | 2027-01-04 | K2 | ✅ TAK 📄 | ✅ Musepack SV7 / SV8 |
 | 11 | 2027-01-11 | K2 | ~~OptimFROG~~ kimarad (2026-11-14) | ✅ G.729 |
 | 12 | 2027-01-18 | K2 | ✅ iLBC | EVS |
-| 13 | 2027-01-25 | K2 | RealVideo RV10 / RV20 📄 | RealVideo RV30 / RV40 📄 |
-| 14 | 2027-02-01 | K2 | RealAudio Cook 📄 | RealAudio SIPR, 14.4 / 28.8 📄 |
-| 15 | 2027-02-08 | K2 | ATRAC3 📄 | ATRAC3plus 📄 |
-| 16 | 2027-02-15 | K2 | ATRAC9 📄 | ~~Sony SR Codec~~ kimarad (2026-11-14) |
-| 17 | 2027-02-22 | K2 | MPEG-5 EVC | LCEVC |
-| 18 | 2027-03-01 | K2 | AVS1 / AVS+ | AVS2 |
-| 19 | 2027-03-08 | K2 | AVS3 | AVS Audio |
-| 20 | 2027-03-15 | K2 | AVS2 Audio | AVS3 Audio |
+| 13 | 2027-01-25 | K2 | ✅ RealVideo RV10 / RV20 📄 | ✅ RealVideo RV30 / RV40 📄 |
+| 14 | 2027-02-01 | K2 | ✅ RealAudio Cook 📄 | ✅ RealAudio SIPR, 14.4 / 28.8 📄 |
+| 15 | 2027-02-08 | K2 | ✅ ATRAC3 📄 | ✅ ATRAC3plus 📄 |
+| 16 | 2027-02-15 | K2 | ✅ ATRAC9 📄 | ~~Sony SR Codec~~ kimarad (2026-11-14) |
+| 17 | 2027-02-22 | K2 | ✅ MPEG-5 EVC | ✅ LCEVC |
+| 18 | 2027-03-01 | K2 | ✅ AVS1 / AVS+ | ✅ AVS2 |
+| 19 | 2027-03-08 | K2 | ✅ AVS3 | AVS Audio |
+| 20 | 2027-03-15 | K2 | ✅ AVS2 Audio | ✅ AVS3 Audio |
 | 21 | 2027-03-22 | K2 | Audio Vivid | DRA |
 | 22 | 2027-03-29 | K2 | MPEG-H 3D Audio ⚖️ | AC-4 ⚖️ |
-| 23 | 2027-04-05 | K3 | Bink Video 📄 | ~~Bink 2~~ kimarad (2026-11-14) |
-| 24 | 2027-04-12 | K3 | Bink Audio 📄 | Smacker + Smacker Audio 📄 |
-| 25 | 2027-04-19 | K3 | id RoQ 📄 | Interplay MVE + ACM 📄 |
+| 23 | 2027-04-05 | K3 | ✅ Bink Video 📄 | ~~Bink 2~~ kimarad (2026-11-14) |
+| 24 | 2027-04-12 | K3 | ✅ Bink Audio 📄 | ✅ Smacker + Smacker Audio 📄 |
+| 25 | 2027-04-19 | K3 | ✅ id RoQ 📄 | ✅ Interplay MVE + ACM 📄 |
 | 26 | 2027-04-26 | K3 | ✅ CRI ADX | ✅ CRI HCA |
 | 27 | 2027-05-03 | K3 | Sofdec.Prime 📄🔎 | Sofdec2 (konténer) 📄 |
-| 28 | 2027-05-10 | K3 | Nintendo THP 📄 | Nintendo Mobiclip 📄 |
-| 29 | 2027-05-17 | K3 | Nintendo HVQM / HVQM4 📄🔎 | Nintendo DSP ADPCM + BRSTM 📄 |
-| 30 | 2027-05-24 | K3 | BFSTM (port) + BCSTM 📄🔎 | PSP MPEG-4 AVC (PMF) 📄🔎 |
-| 31 | 2027-05-31 | K3 | Yamaha + OKI ADPCM 📄 | NTT TwinVQ 📄 |
-| 32 | 2027-06-07 | K3 | AMV Video 📄 | ✅ Cinepak |
-| 33 | 2027-06-14 | K3 | Intel Indeo 2 / 3 📄 | Intel Indeo 4 / 5 📄 |
-| 34 | 2027-06-21 | K3 | Sorenson Video 1 📄 | Sorenson Video 3 📄 |
-| 35 | 2027-06-28 | K3 | Microsoft RLE + Video 1 📄 | Autodesk FLIC / FLC |
-| 36 | 2027-07-05 | K3 | HuffYUV MT | QDesign Music 2 📄 |
-| 37 | 2027-07-12 | K3 | Voxware MetaSound 📄 | TrueSpeech 📄 |
-| 38 | 2027-07-19 | K3 | Apple MACE 3 / 6 📄 | QCELP |
-| 39 | 2027-07-26 | K3 | AVS2 3D / Multiview | AVS3 panoráma / immerszív profilok |
-| 40 | 2027-08-02 | K3 / K4 | AVS3 RTC Speech | TPG |
-| 41 | 2027-08-09 | K4 | SMT (Smart Media Transport) | AVS3 Immersive Media |
+| 28 | 2027-05-10 | K3 | ✅ Nintendo THP 📄 | ✅ Nintendo Mobiclip 📄 |
+| 29 | 2027-05-17 | K3 | Nintendo HVQM / HVQM4 📄🔎 | ✅ Nintendo DSP ADPCM + BRSTM 📄 |
+| 30 | 2027-05-24 | K3 | ✅ BFSTM (port) + BCSTM 📄🔎 | PSP MPEG-4 AVC (PMF) 📄🔎 |
+| 31 | 2027-05-31 | K3 | ✅ Yamaha + OKI ADPCM 📄 | ✅ NTT TwinVQ 📄 |
+| 32 | 2027-06-07 | K3 | ✅ AMV Video 📄 | ✅ Cinepak |
+| 33 | 2027-06-14 | K3 | ✅ Intel Indeo 2 / 3 📄 | ✅ Intel Indeo 4 / 5 📄 |
+| 34 | 2027-06-21 | K3 | ✅ Sorenson Video 1 📄 | ✅ Sorenson Video 3 📄 |
+| 35 | 2027-06-28 | K3 | ✅ Microsoft RLE + Video 1 📄 | ✅ Autodesk FLIC / FLC |
+| 36 | 2027-07-05 | K3 | ✅ HuffYUV MT | ✅ QDesign Music 2 📄 |
+| 37 | 2027-07-12 | K3 | Voxware MetaSound 📄 | ✅ TrueSpeech 📄 |
+| 38 | 2027-07-19 | K3 | ✅ Apple MACE 3 / 6 📄 | ✅ QCELP |
+| 39 | 2027-07-26 | K3 | ✅ AVS2 3D / Multiview | ✅ AVS3 panoráma / immerszív profilok |
+| 40 | 2027-08-02 | K3 / K4 | ✅ AVS3 RTC Speech | TPG |
+| 41 | 2027-08-09 | K4 | SMT (Smart Media Transport) | ✅ AVS3 Immersive Media |
 
 ## Kiegészítő tételek (Matroska-lefedettség, 2026-11-21)
 

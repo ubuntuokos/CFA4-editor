@@ -46,6 +46,10 @@ Ami a listán volt, és már máshol tervben van (ott kell követni, nem itt):
 | MP3 és MPEG-2 enkóder | [G13](../gaps.md#g13-delivery-formats), [codec-parity.md](../codec-parity.md) |
 | H.266 / VVC | CFA4-VVC-PLAN-001 (#721, jóváhagyva 2026-11-07) |
 
+> **Állapotfelmérés, 2026-12-06 (jóváhagyásra):** nincs határidő (István, 2026-11-30). Ami a `crates/` alatt már megvan, az innen
+> kikerül a jóváhagyás után (K1: FFV1, HAP, Huffyuv-családok, ADPCM, G.711/G.722, AMR, Speex, WavPack, APE; K2/K3: a legtöbb tétel,
+> lásd az ütemterv felmérését). Új sor: **MPEG-5 EVC Main profil** (a crate csak a Baseline-t tudja).
+
 ## K1 – elterjedt vagy professzionális (a backlogon belül először)
 
 | Kodek / formátum | Típus | Megjegyzés |
