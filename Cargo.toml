@@ -122,6 +122,7 @@ cfa4-roq = { path = "crates/roq" }
 cfa4-amv = { path = "crates/amv" }
 cfa4-mve = { path = "crates/mve" }
 cfa4-qdm2 = { path = "crates/qdm2" }
+cfa4-qdmc = { path = "crates/qdmc" }
 cfa4-realvideo = { path = "crates/realvideo" }
 cfa4-realmedia = { path = "crates/realmedia" }
 cfa4-bink = { path = "crates/bink" }
@@ -283,6 +284,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-mve]
+opt-level = 3
+
+[profile.dev.package.cfa4-qdmc]
 opt-level = 3
 
 [profile.dev.package.cfa4-qdm2]

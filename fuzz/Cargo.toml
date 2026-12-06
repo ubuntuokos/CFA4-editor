@@ -55,6 +55,7 @@ cfa4-st2110 = { path = "../crates/st2110" }
 cfa4-tta = { path = "../crates/tta" }
 cfa4-twinvq = { path = "../crates/twinvq" }
 cfa4-qdm2 = { path = "../crates/qdm2" }
+cfa4-qdmc = { path = "../crates/qdmc" }
 cfa4-amr = { path = "../crates/amr" }
 cfa4-amv = { path = "../crates/amv" }
 cfa4-av2 = { path = "../crates/av2" }
@@ -709,6 +710,13 @@ bench = false
 [[bin]]
 name = "yamaha_oki"
 path = "fuzz_targets/yamaha_oki.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "qdmc"
+path = "fuzz_targets/qdmc.rs"
 test = false
 doc = false
 bench = false

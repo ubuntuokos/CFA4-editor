@@ -834,6 +834,26 @@ pub fn mobiclip(data: &[u8]) {
         }
     }
 }
+pub fn qdmc(data: &[u8]) {
+    // a configuration, and blocks decoded with a valid one built from the first bytes
+    let _ = cfa4_qdmc::Decoder::new(data);
+    let [ch, fft, rest @ ..] = data else { return };
+    let mut e = Vec::new();
+    e.extend_from_slice(&12u32.to_be_bytes());
+    e.extend_from_slice(b"frmaQDMC");
+    e.extend_from_slice(&36u32.to_be_bytes());
+    e.extend_from_slice(b"QDCA");
+    let fft = 64u32 << (fft % 3);
+    for v in [1, u32::from(ch % 2) + 1, 11025u32 << (fft.trailing_zeros() - 6), 48000, fft * 16, fft, 700] {
+        e.extend_from_slice(&v.to_be_bytes());
+    }
+    e.extend_from_slice(&[0; 8]);
+    if let Ok(mut d) = cfa4_qdmc::Decoder::new(&e) {
+        for packet in rest.chunks(700).take(4) {
+            let _ = d.decode(packet);
+        }
+    }
+}
 pub fn qdm2(data: &[u8]) {
     // a configuration, and blocks decoded with a valid one built from the first bytes
     let _ = cfa4_qdm2::Decoder::new(data);
@@ -1180,6 +1200,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("nstream", "cfa4-nstream", nstream),
     ("amv", "cfa4-amv", amv),
     ("qdm2", "cfa4-qdm2", qdm2),
+    ("qdmc", "cfa4-qdmc", qdmc),
     ("hca", "cfa4-hca", hca),
     ("tak", "cfa4-tak", tak),
     ("smacker", "cfa4-smacker", smacker),
