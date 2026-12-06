@@ -5163,3 +5163,11 @@ export.summary	Low	низак
 	{n} regions removed	Уклоњено области: {n}
 	{n} silent regions, {s} s in all	Тихих области: {n}, укупно {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дужина {dur} s
+	Project Defaults	Подразумеване поставке пројекта
+	New sequence preset	Шаблон нове секвенце
+	Audio sample rate (Hz)	Фреквенција узорковања звука (Hz)
+	Master channels	Главни канали
+	Video tracks	Видео стазе
+	Audio tracks	Аудио стазе
+	Preview codec	Кодек прегледа
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова секвенца почиње овим вредностима. Постојеће секвенце и отворене датотеке пројекта се не мењају.

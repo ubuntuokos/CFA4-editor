@@ -5172,3 +5172,11 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	Project Defaults	プロジェクトの初期設定
+	New sequence preset	新規シーケンスのプリセット
+	Audio sample rate (Hz)	オーディオのサンプルレート (Hz)
+	Master channels	マスターチャンネル
+	Video tracks	ビデオトラック
+	Audio tracks	オーディオトラック
+	Preview codec	プレビューコーデック
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新しいシーケンスはこれらの値で始まります。既存のシーケンスと開いているプロジェクトファイルは変わりません。

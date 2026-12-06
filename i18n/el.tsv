@@ -5165,3 +5165,11 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	Project Defaults	Προεπιλογές έργου
+	New sequence preset	Προρύθμιση νέας ακολουθίας
+	Audio sample rate (Hz)	Συχνότητα δειγματοληψίας ήχου (Hz)
+	Master channels	Κύρια κανάλια
+	Video tracks	Κομμάτια βίντεο
+	Audio tracks	Κομμάτια ήχου
+	Preview codec	Κωδικοποιητής προεπισκόπησης
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Μια νέα ακολουθία ξεκινά με αυτές τις τιμές. Οι υπάρχουσες ακολουθίες και τα ανοιγμένα αρχεία έργων δεν αλλάζουν.

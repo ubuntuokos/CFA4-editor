@@ -5146,3 +5146,11 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	Project Defaults	Типові параметри проєкту
+	New sequence preset	Пресет нової послідовності
+	Audio sample rate (Hz)	Частота дискретизації звуку (Гц)
+	Master channels	Головні канали
+	Video tracks	Відеодоріжки
+	Audio tracks	Аудіодоріжки
+	Preview codec	Кодек попереднього перегляду
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова послідовність починається з цих значень. Наявні послідовності та відкриті файли проєктів не змінюються.

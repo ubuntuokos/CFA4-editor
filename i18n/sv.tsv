@@ -5165,3 +5165,11 @@ export.summary	Low	låg
 	{n} regions removed	{n} regioner borttagna
 	{n} silent regions, {s} s in all	{n} tysta regioner, totalt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lång
+	Project Defaults	Projektstandarder
+	New sequence preset	Förinställning för ny sekvens
+	Audio sample rate (Hz)	Ljudets samplingsfrekvens (Hz)
+	Master channels	Masterkanaler
+	Video tracks	Videospår
+	Audio tracks	Ljudspår
+	Preview codec	Förhandsgranskningskodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	En ny sekvens börjar med dessa värden. Befintliga sekvenser och öppnade projektfiler ändras inte.

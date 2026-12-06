@@ -5170,3 +5170,11 @@
 	{n} regions removed	{n} Bereiche entfernt
 	{n} silent regions, {s} s in all	{n} stille Bereiche, insgesamt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Project Defaults	Projektvorgaben
+	New sequence preset	Vorgabe für neue Sequenzen
+	Audio sample rate (Hz)	Audio-Abtastrate (Hz)
+	Master channels	Master-Kanäle
+	Video tracks	Videospuren
+	Audio tracks	Audiospuren
+	Preview codec	Vorschau-Codec
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Eine neue Sequenz beginnt mit diesen Werten. Vorhandene Sequenzen und geöffnete Projektdateien ändern sich nicht.

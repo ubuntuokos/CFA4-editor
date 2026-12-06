@@ -5171,3 +5171,11 @@
 	{n} regions removed	{n} wilayah dihapus
 	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
 	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
+	Project Defaults	Default proyek
+	New sequence preset	Preset urutan baru
+	Audio sample rate (Hz)	Laju sampel audio (Hz)
+	Master channels	Kanal master
+	Video tracks	Trek video
+	Audio tracks	Trek audio
+	Preview codec	Codec pratinjau
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Urutan baru dimulai dengan nilai ini. Urutan yang ada dan berkas proyek yang dibuka tidak berubah.

@@ -5166,3 +5166,11 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+	Project Defaults	Privzete nastavitve projekta
+	New sequence preset	Prednastavitev novega zaporedja
+	Audio sample rate (Hz)	Vzorčna frekvenca zvoka (Hz)
+	Master channels	Glavni kanali
+	Video tracks	Video sledi
+	Audio tracks	Zvočne sledi
+	Preview codec	Kodek predogleda
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Novo zaporedje se začne s temi vrednostmi. Obstoječa zaporedja in odprte projektne datoteke se ne spremenijo.

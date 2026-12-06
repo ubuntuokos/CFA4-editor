@@ -5168,3 +5168,11 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	Project Defaults	Projekt-alapértelmezések
+	New sequence preset	Új szekvencia előbeállítása
+	Audio sample rate (Hz)	Hang mintavételi frekvenciája (Hz)
+	Master channels	Fő csatornák
+	Video tracks	Videósávok
+	Audio tracks	Hangsávok
+	Preview codec	Előnézeti kodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Az új szekvencia ezekkel az értékekkel indul. A meglévő szekvenciák és a megnyitott projektfájlok nem változnak.

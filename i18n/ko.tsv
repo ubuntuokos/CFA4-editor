@@ -5157,3 +5157,11 @@
 	{n} regions removed	{n}개 구간을 제거했습니다
 	{n} silent regions, {s} s in all	무음 구간 {n}개, 총 {s}초
 	{n}: {start} s, {dur} s long	{n}: {start}초, 길이 {dur}초
+	Project Defaults	프로젝트 기본값
+	New sequence preset	새 시퀀스 프리셋
+	Audio sample rate (Hz)	오디오 샘플링 레이트 (Hz)
+	Master channels	마스터 채널
+	Video tracks	비디오 트랙
+	Audio tracks	오디오 트랙
+	Preview codec	미리보기 코덱
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	새 시퀀스는 이 값으로 시작합니다. 기존 시퀀스와 열려 있는 프로젝트 파일은 바뀌지 않습니다.
