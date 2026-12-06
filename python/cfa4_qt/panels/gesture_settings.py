@@ -9,7 +9,7 @@ from __future__ import annotations
 import copy
 from typing import Any
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtGui import QMouseEvent, QWheelEvent
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QPushButton,
     QSpinBox,
     QVBoxLayout,
@@ -124,6 +125,29 @@ class GesturePage(QGroupBox):
         if rejected is not None:
             rejected.connect(self._revert)
         self._ask("surface.gesture.inspect", {}, self._filled)
+        self._top: QWidget | None = None
+
+    def showEvent(self, event: Any) -> None:
+        # MG7 E7 (plan 3.6, decision 6/6): Preferences is a CFA4 window too; Button Test and the
+        # calibrating Learn read the evdev path only while it is active. The page is in its
+        # dialog only once shown.
+        super().showEvent(event)
+        top = self.window()
+        if top is not self._top:
+            if self._top is not None:
+                self._top.removeEventFilter(self)
+            self._top = top
+            top.installEventFilter(self)
+            if top.isActiveWindow():
+                self.sample_body({"op": "activate", "from": "window"})
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is getattr(self, "_top", None):
+            if event.type() == QEvent.Type.WindowActivate:
+                self.sample_body({"op": "activate", "from": "window"})
+            elif event.type() == QEvent.Type.WindowDeactivate:
+                self.sample_body({"op": "focus", "from": "window"})
+        return False
 
     def sample(self, op: str, code: int, event: QMouseEvent) -> None:
         pos = event.position()
@@ -228,6 +252,11 @@ class GesturePage(QGroupBox):
         self._test_status = QLabel(tr("Idle"), test)
         self._test_status.setObjectName("settings.controlSurfaces.gesture.testStatus")
         test_layout.addWidget(self._test_status)
+        # MG7 E7 (decision 6/9): the evdev fields of the last evdev-related button
+        self._test_evdev = QLabel("", test)
+        self._test_evdev.setObjectName("settings.controlSurfaces.gesture.testEvdev")
+        self._test_evdev.setWordWrap(True)
+        test_layout.addWidget(self._test_evdev)
         self._test_pad = StrokePad("settings.controlSurfaces.gesture.testCanvas", self)
         test_layout.addWidget(self._test_pad)
         test_layout.addWidget(self._button(test, "settings.controlSurfaces.gesture.testStart", tr("Test"), lambda: self._learn("test", "begin")))
@@ -323,8 +352,13 @@ class GesturePage(QGroupBox):
         self._map_context.setPlaceholderText(tr("Context"))
         self._map_context.setText("global")
         self._map_command = self._commands(box, "settings.controlSurfaces.gesture.mapCommand")
+        # MG7 E7 (plan 3.8, AC-11, GDR-18): a mapping for every mouse, or one evdev mouse's own
+        self._map_device = QComboBox(box)
+        self._map_device.setObjectName("settings.controlSurfaces.gesture.mapDevice")
+        self._map_device.addItem(tr("All mice"), "")
         row.addWidget(self._map_id)
         row.addWidget(self._map_context)
+        row.addWidget(self._map_device)
         row.addWidget(self._map_command, 1)
         row.addWidget(self._button(box, "settings.controlSurfaces.gesture.mapAdd", tr("Add mapping"), self._add_map))
         row.addWidget(self._button(box, "settings.controlSurfaces.gesture.mapRemove", tr("Remove"), self._remove_map))
@@ -385,18 +419,172 @@ class GesturePage(QGroupBox):
         self._qt_path = QLabel(tr("Qt pointer (this application)"), box)
         self._qt_path.setObjectName("settings.controlSurfaces.gesture.input.qt")
         layout.addWidget(self._qt_path)
-        self._evdev = self._check(box, "settings.controlSurfaces.gesture.input.evdev", tr("Evdev device"), self._toggle_evdev)
-        layout.addWidget(self._evdev)
-        self._evdev_name = QLineEdit(box)
-        self._evdev_name.setObjectName("settings.controlSurfaces.gesture.input.device")
-        self._evdev_name.setPlaceholderText(tr("Evdev device"))
-        self._evdev_name.editingFinished.connect(self._evdev_device)
-        layout.addWidget(self._evdev_name)
-        self._warning = self._note(box, tr("Evdev reads the selected device only, and only after a later phase turns it on. This version keeps the Qt path."))
+        # MG7 E7 (plan 3.5, 3.8, t146u (4), t149u): one row per evdev pointer, switched one by one
+        layout.addWidget(QLabel(tr("Evdev devices"), box))
+        self._devices = QListWidget(box)
+        self._devices.setObjectName("settings.controlSurfaces.gesture.input.evdev")
+        self._devices.itemChanged.connect(self._device_switched)
+        self._devices.currentRowChanged.connect(lambda _row: self._device_selected())
+        layout.addWidget(self._devices)
+        self._device_access = self._note(box, "")
+        self._device_access.setObjectName("settings.controlSurfaces.gesture.input.access")
+        layout.addWidget(self._device_access)
+        self._keyboard_note = self._note(box, tr("This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device."))
+        self._keyboard_note.setObjectName("settings.controlSurfaces.gesture.input.keyboardWarning")
+        layout.addWidget(self._keyboard_note)
+        self._rule = QLineEdit(box)
+        self._rule.setObjectName("settings.controlSurfaces.gesture.input.rule")
+        self._rule.setReadOnly(True)
+        layout.addWidget(self._rule)
+        offer = QHBoxLayout()
+        self._offer = self._note(box, "")
+        self._offer.setObjectName("settings.controlSurfaces.gesture.input.offer")
+        offer.addWidget(self._offer, 1)
+        self._take_over = self._button(box, "settings.controlSurfaces.gesture.input.takeOver", tr("Take over"), self._take_over_device)
+        offer.addWidget(self._take_over)
+        layout.addLayout(offer)
+        row = QHBoxLayout()
+        self._swap = QComboBox(box)
+        self._swap.setObjectName("settings.controlSurfaces.gesture.input.swap")
+        for value, label in (("auto", tr("Automatic")), ("swaps", tr("Swapped")), ("keeps", tr("Not swapped"))):
+            self._swap.addItem(label, value)
+        self._swap.activated.connect(lambda _i: self._device_swap())
+        row.addWidget(QLabel(tr("Left/right swap"), box))
+        row.addWidget(self._swap, 1)
+        row.addWidget(self._button(box, "settings.controlSurfaces.gesture.input.calibrate", tr("Calibrate left/right"), self._calibrate))
+        row.addWidget(self._button(box, "settings.controlSurfaces.gesture.input.refresh", tr("Refresh devices"), self._refresh_devices))
+        layout.addLayout(row)
+        layout.addWidget(self._note(box, tr("Calibration: press the left button, then the right button, on the selected mouse, then Stop.")))
+        self._device_info = self._note(box, "")
+        self._device_info.setObjectName("settings.controlSurfaces.gesture.input.deviceInfo")
+        layout.addWidget(self._device_info)
+        self._pair_warning = self._note(box, "")
+        self._pair_warning.setObjectName("settings.controlSurfaces.gesture.input.pairWarning")
+        layout.addWidget(self._pair_warning)
+        # t149u (1): the old single-device fields are shown, never written
+        self._legacy = self._note(box, "")
+        self._legacy.setObjectName("settings.controlSurfaces.gesture.input.legacy")
+        layout.addWidget(self._legacy)
+        self._warning = self._note(box, tr("Evdev reads only the devices switched on here, and only while a CFA4 window is active."))
         self._warning.setObjectName("settings.controlSurfaces.gesture.input.warning")
         layout.addWidget(self._warning)
         layout.addWidget(self._note(box, tr("Gestures stay off until you turn them on. Turning them on does not block the panel menu.")))
         return box
+
+    def _device_rows(self) -> list[dict[str, Any]]:
+        """The listed nodes (``surface.devices`` ▸ ``pointers``), then the stored devices that are
+        not plugged in (plan 9.2 R6: they stay listed with their settings)."""
+        surfaces = getattr(self._dialog, "surfaces", None)
+        listed = [dict(row) for row in (surfaces.get("pointers") if isinstance(surfaces, dict) else None) or [] if isinstance(row, dict)]
+        engine = {str(row.get("device")): row for row in (self._state.get("evdevPath") or {}).get("devices") or [] if isinstance(row, dict)}
+        rows: list[dict[str, Any]] = []
+        for row in listed:
+            known = engine.get(str(row.get("device")))
+            if known is not None:
+                row["enabled"] = bool(known.get("enabled"))
+                row["engine"] = known
+            rows.append(row)
+        seen = {str(row.get("device")) for row in rows}
+        for ident, known in engine.items():
+            if ident not in seen:
+                rows.append({"device": ident, "name": ident, "enabled": bool(known.get("enabled")), "unplugged": not known.get("connected"), "engine": known})
+        return rows
+
+    def _fill_devices(self) -> None:
+        rows = self._device_rows()
+        current = self._selected_device()
+        self._devices.blockSignals(True)
+        self._devices.clear()
+        for row in rows:
+            kind = tr("keyboard interface") if row.get("kind") == "keyboardInterface" else tr("mouse")
+            where = tr("unplugged") if row.get("unplugged") else f"{row.get('event') or ''}, {kind}"
+            item = QListWidgetItem(f"{row.get('name') or row.get('device')} ({where})")
+            item.setData(Qt.ItemDataRole.UserRole, str(row.get("device") or ""))
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(Qt.CheckState.Checked if row.get("enabled") else Qt.CheckState.Unchecked)
+            self._devices.addItem(item)
+            if row.get("device") == current:
+                self._devices.setCurrentItem(item)
+        self._devices.blockSignals(False)
+        self._rows = rows
+        chosen = self._map_device.currentData()
+        self._map_device.blockSignals(True)
+        self._map_device.clear()
+        self._map_device.addItem(tr("All mice"), "")
+        for row in rows:
+            self._map_device.addItem(str(row.get("name") or row.get("device")), str(row.get("device") or ""))
+        index = self._map_device.findData(chosen)
+        self._map_device.setCurrentIndex(max(index, 0))
+        self._map_device.blockSignals(False)
+        surfaces = getattr(self._dialog, "surfaces", None)
+        access = str(surfaces.get("pointerAccess") or "ok") if isinstance(surfaces, dict) else "ok"
+        self._device_access.setText(_access_text(access))
+        self._device_access.setVisible(access != "ok")
+        self._pair_warning.setText(_pair_warning([row.get("engine") or {} for row in rows]))
+        self._device_selected()
+
+    def _selected_device(self) -> str:
+        item = self._devices.currentItem()
+        return str(item.data(Qt.ItemDataRole.UserRole) or "") if item is not None else ""
+
+    def _selected_row(self) -> dict[str, Any]:
+        ident = self._selected_device()
+        return next((row for row in getattr(self, "_rows", []) if row.get("device") == ident), {})
+
+    def _device_selected(self) -> None:
+        row = self._selected_row()
+        keyboard = row.get("kind") == "keyboardInterface"
+        self._keyboard_note.setVisible(keyboard)
+        self._rule.setVisible(keyboard)
+        if keyboard:
+            vid, pid = row.get("vendor") or "", row.get("product") or ""
+            self._rule.setText(
+                f'SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{{idVendor}}=="{vid}", ATTRS{{idProduct}}=="{pid}", ENV{{ID_INPUT_KEYBOARD}}=="1", TAG+="uaccess"'
+            )
+        offer = row.get("offer")
+        self._offer.setText(tr("The same device in another port? It was {device}.").format(device=offer) if offer else "")
+        self._offer.setVisible(bool(offer))
+        self._take_over.setVisible(bool(offer))
+        state = str(row.get("access") or "ok")
+        if state == "noPermission":
+            self._device_access.setText(_access_text(state))
+            self._device_access.setVisible(True)
+        engine = row.get("engine") or {}
+        hand = engine.get("hand") or {}
+        manual = hand.get("manual")
+        index = self._swap.findData("auto" if manual is None else ("swaps" if manual else "keeps"))
+        if index >= 0:
+            self._swap.setCurrentIndex(index)
+        notes = []
+        if hand.get("conflict"):
+            notes.append(tr("The two paths would give different roles."))
+        if (engine.get("middleEmulation") or {}).get("active"):
+            notes.append(tr("Middle-button emulation is on for this mouse."))
+        self._device_info.setText(" ".join(notes))
+
+    def _device_switched(self, item: QListWidgetItem) -> None:
+        ident = str(item.data(Qt.ItemDataRole.UserRole) or "")
+        if ident:
+            self._ask("surface.gesture.evdevDevice", {"device": ident, "enabled": item.checkState() == Qt.CheckState.Checked}, self._edited)
+
+    def _device_swap(self) -> None:
+        ident = self._selected_device()
+        if ident:
+            self._ask("surface.gesture.evdevDevice", {"device": ident, "swap": str(self._swap.currentData() or "auto")}, self._edited)
+
+    def _take_over_device(self) -> None:
+        row = self._selected_row()
+        if row.get("offer"):
+            self._ask("surface.gesture.evdevDevice", {"device": row.get("device"), "takeOver": row.get("offer")}, self._edited)
+
+    def _calibrate(self) -> None:
+        # plan 4 (b), 8.4/4: the calibrating Learn is Button Learn with the left and right button
+        self._learn("button", "begin")
+
+    def _refresh_devices(self) -> None:
+        refresh = getattr(self._dialog, "_refresh_surfaces", None)
+        if callable(refresh):
+            refresh()
 
     def _filled(self, state: Any, _binary: Any) -> None:
         if not isinstance(state, dict):
@@ -427,9 +615,13 @@ class GesturePage(QGroupBox):
             hand = self._hand.findData(state.get("hand") or "follow")
             if hand >= 0:
                 self._hand.setCurrentIndex(hand)
-            self._evdev.setChecked(bool(state.get("evdevRequested")))
-            self._evdev_name.setText(str(state.get("evdevDevice") or ""))
-            self._warning.setVisible(bool(state.get("evdevRequested")))
+            legacy = str(state.get("evdevDevice") or "")
+            requested = bool(state.get("evdevRequested"))
+            self._legacy.setText(
+                tr("Old single-device setting (read-only): {device}").format(device=legacy or "—") + ("" if requested else " " + tr("(off)"))
+            )
+            self._legacy.setVisible(requested or bool(legacy))
+            self._fill_devices()
             raw_thresholds = state.get("thresholds")
             thresholds: dict[str, Any] = raw_thresholds if isinstance(raw_thresholds, dict) else {}
             for key, spin in self._spins.items():
@@ -452,6 +644,13 @@ class GesturePage(QGroupBox):
                     context = str(mapping.get("context") or "global")
                     seen.add((ident, context))
                     self._maps.addItem(f"{ident} → {mapping.get('command')} [{context}]")
+            for device in (state.get("evdevPath") or {}).get("devices") or []:
+                if not isinstance(device, dict):
+                    continue
+                for mapping in device.get("profileBindings") or []:
+                    if isinstance(mapping, dict):
+                        context = str(mapping.get("context") or "global")
+                        self._maps.addItem(f"{mapping.get('id')} → {mapping.get('command')} @{device.get('device')} [{context}]")
             for profile in state.get("profiles") or []:
                 if not isinstance(profile, dict):
                     continue
@@ -479,6 +678,8 @@ class GesturePage(QGroupBox):
             status = str(state.get("status") or "idle")
             words = {"idle": tr("Idle"), "learning": tr("Learning"), "press": tr("Press"), "release": tr("Release"), "cancelled": tr("Cancelled"), "test": tr("Test")}
             self._test_status.setText(words.get(status, status))
+            mark = state.get("evdevButton")
+            self._test_evdev.setText(_evdev_mark_text(mark) if isinstance(mark, dict) else "")
             warning = state.get("warning")
             self._status.setText(str(warning or ""))
         finally:
@@ -522,12 +723,6 @@ class GesturePage(QGroupBox):
     def _toggle_mirror(self, on: bool) -> None:
         self._configure({"mirror": bool(on)})
 
-    def _toggle_evdev(self, on: bool) -> None:
-        self._configure({"evdevRequested": bool(on), "evdevDevice": self._evdev_name.text().strip()})
-
-    def _evdev_device(self) -> None:
-        self._configure({"evdevRequested": self._evdev.isChecked(), "evdevDevice": self._evdev_name.text().strip()})
-
     def _hud_changed(self, _key: str) -> None:
         if self._filling:
             return
@@ -561,11 +756,16 @@ class GesturePage(QGroupBox):
             self._ask("surface.gesture.template", {"op": "remove", "id": ident}, self._edited)
 
     def _add_map(self) -> None:
-        self._ask(
-            "surface.gesture.map",
-            {"op": "set", "id": self._map_id.text().strip(), "command": str(self._map_command.currentData() or ""), "context": self._map_context.text().strip() or "global"},
-            self._edited,
-        )
+        body: dict[str, Any] = {
+            "op": "set",
+            "id": self._map_id.text().strip(),
+            "command": str(self._map_command.currentData() or ""),
+            "context": self._map_context.text().strip() or "global",
+        }
+        device = str(self._map_device.currentData() or "")
+        if device:
+            body["device"] = device
+        self._ask("surface.gesture.map", body, self._edited)
 
     def _remove_map(self) -> None:
         text = self._maps.currentItem().text() if self._maps.currentItem() is not None else ""
@@ -573,8 +773,11 @@ class GesturePage(QGroupBox):
         context = "global"
         if "[" in text and text.endswith("]"):
             context = text[text.rfind("[") + 1 : -1] or "global"
+        body: dict[str, Any] = {"op": "remove", "id": ident, "context": context}
+        if " @" in text:
+            body["device"] = text.split(" @", 1)[1].split(" ", 1)[0]
         if ident:
-            self._ask("surface.gesture.map", {"op": "remove", "id": ident, "context": context}, self._edited)
+            self._ask("surface.gesture.map", body, self._edited)
 
     def _add_combo(self) -> None:
         roles: list[int] = []
@@ -726,6 +929,39 @@ def _combo_suffix(combo: dict[str, Any]) -> str:
     if trigger == "area":
         return f" · {tr('area')} {combo.get('area')}"
     return ""
+
+
+def _access_text(state: str) -> str:
+    """MG7 E7 (plan 9.1, decision 6/17): the guidance for an access state."""
+    if state == "flatpakNoInput":
+        return tr("Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).")
+    if state == "noSysfs":
+        return tr("The device list is not available.")
+    if state == "noPermission":
+        return tr("No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.")
+    return ""
+
+
+def _pair_warning(devices: list[dict[str, Any]]) -> str:
+    """MG7 E7 (plan 9.4 M3): two connected, switched-on mice that pair the same Qt button."""
+    owners: dict[int, int] = {}
+    for device in devices:
+        if not device.get("connected") or not device.get("enabled"):
+            continue
+        for qt in {pair.get("qt") for pair in device.get("pairs") or [] if isinstance(pair, dict) and isinstance(pair.get("qt"), int)}:
+            owners[qt] = owners.get(qt, 0) + 1
+    shared = sorted(code for code, count in owners.items() if count > 1)
+    return tr("Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.").format(code=", ".join(str(c) for c in shared)) if shared else ""
+
+
+def _evdev_mark_text(mark: dict[str, Any]) -> str:
+    """MG7 E7 (decision 6/9, V-30): the Button Test line of an evdev-related button."""
+    text = f"evdev {mark.get('evdevName')} → Qt {mark.get('pairedQt') if mark.get('pairedQt') is not None else '—'} · {mark.get('logicalRole')} · {mark.get('handSource')}"
+    if mark.get("duplicate") == "absorbed":
+        text += f" · Δ {mark.get('deltaMs')} ms"
+    if mark.get("handConflict"):
+        text += " · " + tr("The two paths would give different roles.")
+    return text
 
 
 def _rule_allows(rules: dict[str, Any], command: str) -> bool:

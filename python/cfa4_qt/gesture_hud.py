@@ -266,6 +266,8 @@ class GestureLayer(QObject):
         if app is not None:
             app.installEventFilter(self)
         self.refresh()
+        if window.isActiveWindow():
+            self._window_state("activate")
 
     @property
     def hud(self) -> GestureHud:
@@ -290,6 +292,13 @@ class GestureLayer(QObject):
             # MG6: arming and new combinations made while the window was inactive (Preferences)
             # reach the layer when it is active again, not only at start
             self.refresh()
+            # MG7 E7 (plan 3.6, decision 6/6): the evdev path counts only while a CFA4 window is
+            # active; the engine is fail-closed until this arrives, armed or not
+            self._window_state("activate")
+            return False
+        if watched is window and event.type() == QEvent.Type.WindowDeactivate and not self._armed:
+            # MG7 E7: the armed path below sends ``focus`` as before; unarmed only the signal
+            self._window_state("focus")
             return False
         if not self._armed or self._synthetic:
             return False
@@ -561,6 +570,15 @@ class GestureLayer(QObject):
             "surface.gesture.sample",
             body,
             on_reply=lambda state, binary: self._sampled(state, binary, name),
+            on_error=lambda _m: None,
+        )
+
+    def _window_state(self, op: str) -> None:
+        """MG7 E7: ``activate`` or ``focus`` for the window-active gate of the evdev path."""
+        self._engine.execute(
+            "surface.gesture.sample",
+            {"op": op, "from": "window", "tNs": time.monotonic_ns()},
+            on_reply=None,
             on_error=lambda _m: None,
         )
 
