@@ -623,3 +623,108 @@ fn dvd_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
 }
+
+fn bd_settings(path: &str) -> ExportSettings {
+    ExportSettings {
+        mpeg2_container: "bdmv".into(),
+        frame_size: Some((1280, 720)),
+        frame_rate: Some(FrameRate::new(24, 1)),
+        bitrate_kbps: 6000,
+        keyframe_distance: None,
+        ..settings(path)
+    }
+}
+
+#[test]
+fn a_blu_ray_folder_has_the_bdmv_tables_and_a_clip_that_ffprobe_reads() {
+    let (p, seq, m) = project();
+    let mut pr = (*p).clone();
+    pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        id: cfa4_project::MarkerId(1),
+        start: Tick(TICKS_PER_SECOND / 2),
+        duration: Tick::ZERO,
+        name: "Part 2".into(),
+        comment: String::new(),
+        kind: cfa4_project::MarkerKind::Chapter,
+        color: Label::Iris,
+    });
+    let p = Arc::new(pr);
+    let dir = tmp("bd");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = bd_settings(&dir);
+    assert_eq!(s.audio_codec(), settings::AudioCodec::Ac3);
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert!(r.frames >= 24, "{}", r.frames);
+    let bdmv = Path::new(&dir).join("BDMV");
+    for f in
+        ["index.bdmv", "MovieObject.bdmv", "PLAYLIST/00000.mpls", "CLIPINF/00000.clpi", "STREAM/00000.m2ts", "BACKUP/index.bdmv", "BACKUP/CLIPINF/00000.clpi"]
+    {
+        assert!(bdmv.join(f).is_file(), "{f}");
+    }
+    assert!(!Path::new(&dir).join(".cfa4-bd-stage.m2ts").exists());
+    let clip = std::fs::read(bdmv.join("STREAM/00000.m2ts")).unwrap();
+    assert_eq!(clip.len() % 6144, 0);
+    assert_eq!(
+        r.bytes,
+        [
+            "index.bdmv",
+            "MovieObject.bdmv",
+            "PLAYLIST/00000.mpls",
+            "CLIPINF/00000.clpi",
+            "STREAM/00000.m2ts",
+            "BACKUP/index.bdmv",
+            "BACKUP/MovieObject.bdmv",
+            "BACKUP/PLAYLIST/00000.mpls",
+            "BACKUP/CLIPINF/00000.clpi"
+        ]
+        .iter()
+        .map(|f| std::fs::metadata(bdmv.join(f)).unwrap().len())
+        .sum::<u64>()
+    );
+    // two chapter marks: the start and 0.5 s
+    let mpls = std::fs::read(bdmv.join("PLAYLIST/00000.mpls")).unwrap();
+    let marks = u32::from_be_bytes(mpls[12..16].try_into().unwrap()) as usize;
+    assert_eq!(u16::from_be_bytes(mpls[marks + 4..marks + 6].try_into().unwrap()), 2);
+    // our demuxer: 720p MPEG-2 and AC-3
+    let f = cfa4_mpegts::open(&clip).unwrap();
+    assert!(f.find(cfa4_mpegts::Kind::Video, |c| *c == cfa4_mpegts::Codec::Mpeg2Video).is_some());
+    assert!(f.find(cfa4_mpegts::Kind::Audio, |c| *c == cfa4_mpegts::Codec::Ac3).is_some());
+    // ffprobe: the BD PIDs, 1280x720 24 fps
+    let out = Command::new("ffprobe")
+        .args(["-v", "error", "-show_entries", "stream=codec_name,width,height,id,r_frame_rate", "-of", "csv=p=0"])
+        .arg(bdmv.join("STREAM/00000.m2ts"))
+        .output();
+    let Ok(out) = out else { return };
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+    assert!(text.contains("mpeg2video,1280,720,0x1011,24/1"), "{text}");
+    assert!(text.contains("ac3,0x1100"), "{text}");
+}
+
+#[test]
+fn blu_ray_video_refuses_what_a_disc_cannot_play() {
+    let (p, seq, m) = project();
+    let dir = tmp("bd-refused");
+    let go = |f: &dyn Fn(&mut ExportSettings)| {
+        let mut s = bd_settings(&dir);
+        f(&mut s);
+        match export(&p, seq, &s, &m, &Progress::default()) {
+            Err(e) => e.to_string(),
+            Ok(_) => "exported".into(),
+        }
+    };
+    assert!(go(&|s| s.frame_rate = Some(FrameRate::new(30, 1))).contains("23.976, 24, 25"));
+    assert!(
+        go(&|s| {
+            s.frame_size = Some((1920, 1080));
+            s.frame_rate = Some(FrameRate::new(25, 1));
+        })
+        .contains("no 1920x1080 progressive at 25 fps")
+    );
+    assert!(go(&|s| s.frame_size = Some((1600, 900))).contains("no 1600x900"));
+    assert!(go(&|s| s.field_order = FieldOrder::UpperFirst).contains("no 1280x720 interlaced"));
+    assert!(go(&|s| s.bitrate_kbps = 41_000).contains("40000"));
+    assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
+    assert!(go(&|s| s.audio.codec = settings::AudioCodec::Aac).contains("AC-3"));
+}

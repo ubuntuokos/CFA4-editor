@@ -692,7 +692,9 @@ impl ExportSettings {
             (Format::Opus | Format::WebM, _) => AudioCodec::Opus,
             (Format::Wav | Format::Aiff | Format::MxfOp1a | Format::MxfOpAtom, _) => AudioCodec::Pcm,
             (Format::Aac | Format::Hls, _) => AudioCodec::Aac,
-            (Format::Mpeg2, AudioCodec::Auto) if crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Dvd => AudioCodec::Ac3,
+            (Format::Mpeg2, AudioCodec::Auto) if matches!(crate::Mpeg2Container::of(self), crate::Mpeg2Container::Dvd | crate::Mpeg2Container::Bdmv) => {
+                AudioCodec::Ac3
+            }
             (Format::Mpeg2, AudioCodec::Ac3) if crate::Mpeg2Container::of(self).has_audio() => AudioCodec::Ac3,
             (Format::Mpeg2, AudioCodec::Mp2) => AudioCodec::Mp2,
             (Format::Mpeg2, _) if crate::Mpeg2Container::of(self).is_transport() => AudioCodec::Aac,
@@ -1010,6 +1012,7 @@ impl ExportSettings {
                 crate::Mpeg2Container::M2ts => "BDAV Transport Stream",
                 crate::Mpeg2Container::Es => "Elementary Stream",
                 crate::Mpeg2Container::Dvd => "DVD-Video folder",
+                crate::Mpeg2Container::Bdmv => "Blu-ray Disc folder",
             },
             Format::Dcp => match crate::DcpAspect::of(self) {
                 crate::DcpAspect::Flat => "SMPTE, Flat 1.85:1",

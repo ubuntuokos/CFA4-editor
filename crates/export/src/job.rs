@@ -638,7 +638,16 @@ impl Exporter {
             } else {
                 None
             };
-            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, crate::mpeg_out::mux_rate(peak, audio_bps), dvd, self.venc.mpeg_video())?);
+            let bd = if crate::Mpeg2Container::of(&self.settings) == crate::Mpeg2Container::Bdmv {
+                let chapters: Vec<u64> = self.chapters.iter().map(|c| c.start_100ns * 9 / 1000).collect();
+                let channels = self.audio.as_ref().map_or(0, |a| a.channels);
+                Some(crate::mpeg_out::bd_spec(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate, audio.as_ref(), channels, &chapters)?)
+            } else {
+                None
+            };
+            // the multiplex: the video peak and a tenth more (a Blu-ray clip stays within 48 Mbit/s)
+            let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
+            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?);
             return Ok(());
         }
         if self.settings.format.is_mxf() {
