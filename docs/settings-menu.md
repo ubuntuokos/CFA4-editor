@@ -88,6 +88,21 @@ Planned for this page once the engine acts on them: decode / encode / proxy thre
 per codec where several exist (own software, VA-API, NVDEC, GStreamer), decoder and encoder GPU,
 maximum hardware resolution, and the default GPU rendering of exports.
 
+## System Settings (root) (CFA4-SETTINGS-HW-003)
+
+The last page of *Hardware & Devices* in the editor. It lists the components of
+`cfa4-system-helper` ([ADR-0018](adr/ADR-0018-system-components.md)): **GPU access** (membership of
+the group that opens `/dev/dri/renderD*` / `/dev/accel/accel*`), **VA-API drivers** (Intel:
+`intel-media-va-driver`, AMD: `mesa-va-drivers`; not needed on NVIDIA) and **NPU driver** (kernel
+module and firmware; check only). Per component: state, findings, **Check**, **Plan…** (the exact
+commands and their undo), **Apply…** (runs only the plan on screen, by its SHA-256, through
+`pkexec`; the password is asked every time), **Undo…** (takes back only what the helper did). The
+**Log** tab lists the helper's state file entries. Engine methods (`cfa4-cli serve`):
+`system.components`, `system.plan`, `system.apply` / `system.disable` / `system.uninstall` (answer
+`{started, job}` at once; the result arrives as the `systemHelperDone` event). A build without
+pkexec, the installed helper or its polkit action checks but does not apply, and says so.
+Accelerators and Decoding & Encoding link here when a group or a driver is missing.
+
 ## Later phases
 
 Devices
@@ -106,7 +121,10 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.mediaBackends.status`, `settings.mediaBackends.list`, `settings.mediaBackends.refresh`,
 `settings.mediaBackends.restricted`, `settings.mediaBackends.restricted.list`,
 `settings.mediaBackends.restricted.install`, `settings.mediaBackends.restricted.copy`,
-`menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`.
+`menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`,
+`settings.system.components`, `settings.system.install`, `settings.system.refresh`,
+`settings.system.tabs`, `settings.system.<id>`, `settings.system.<id>.state|details|check|plan|apply|undo|planText|message`,
+`settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`.
 
 ## Tests
 

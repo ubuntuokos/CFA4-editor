@@ -51,7 +51,8 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
-from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
+from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
+from .settings_system import SYSTEM_PAGE, SystemPage
 
 LIST_W = 216
 LABEL_W = 250
@@ -85,6 +86,7 @@ MENU = (
     # the Qt-only pages (CFA4-SETTINGS-HW-002)
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
+    (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
 # prefs.schema's group titles (crates/engine/src/settings.rs groups()), translated in the list
 GROUP_TITLES = (N_("General"), N_("Appearance"), N_("Editing"), N_("Media & Playback"), N_("Hardware & Devices"), N_("Local AI"))
@@ -377,6 +379,10 @@ class PreferencesDialog(QDialog):
         self.surfaces: dict[str, Any] | None = None  # surface.devices
         # Accelerators and Decoding & Encoding: hardware.inventory, codecs.capabilities
         self.hardware = HardwarePages(engine, self._hardware_changed)
+        # System Settings (root): system.components, system.plan, system.apply (CFA4-SETTINGS-HW-003)
+        self.system = SystemPage(engine, lambda: self._hardware_changed(self.page) if self.page in (SYSTEM_PAGE, ACCELERATORS_PAGE) else None)
+        self.hardware.open_page = self.select_page
+        self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
         self.surface_profiles: list[dict[str, Any]] | None = None  # controlSurfaces.profiles
         self._surfaces_pending = self._surfaces_building = False
         self.monitor_lines: list[str] = []  # the MIDI Monitor's lines, kept across page rebuilds
@@ -535,6 +541,8 @@ class PreferencesDialog(QDialog):
         # the Qt-only pages' keys belong to other categories (Playback), which reset them
         self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
         self.hardware.load(page)
+        if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
+            self.system.load()
         self._build_page()
 
     def patch(self, p: Any) -> None:
@@ -875,6 +883,8 @@ class PreferencesDialog(QDialog):
             return self.hardware.accelerators(parent)
         if name == "codecs":
             return self.hardware.codecs_section(parent)
+        if name == "system":
+            return self.system.page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":
@@ -1796,6 +1806,9 @@ class PreferencesDialog(QDialog):
         if not isinstance(message, dict):
             return
         kind = message.get("event")
+        if kind == "systemHelperDone":
+            self.system.event(message)
+            return
         if kind == "surfaceLearn":
             self._learned(message)
             return
