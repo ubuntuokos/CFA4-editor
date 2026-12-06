@@ -11,6 +11,7 @@
 #[allow(unsafe_code)]
 pub mod cuvid;
 pub mod ffi;
+pub mod opaque;
 
 #[cfg(test)]
 mod abi_tests;
@@ -63,6 +64,11 @@ impl NvDecoder {
     /// Test hook: fail every decode call after the first `n` (a GPU lost mid-stream).
     pub fn fail_after(&mut self, n: u64) {
         self.fail_after = Some(n);
+    }
+
+    /// See [`cuvid::Session::set_device_tap`] (the GPU-interop probe).
+    pub(crate) fn set_device_tap(&mut self, tap: Option<cuvid::DeviceTap>) {
+        self.session.set_device_tap(tap);
     }
 }
 
