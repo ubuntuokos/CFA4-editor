@@ -508,12 +508,12 @@ pub fn realmedia(data: &[u8]) {
     let _ = demux.seek(0);
 }
 
-/// RealAudio: the first byte picks the codec (Cook, ATRAC3, ATRAC3plus, ATRAC9, 14.4, 28.8, SIPR),
+/// RealAudio: the first byte picks the codec (Cook, ATRAC3, ATRAC3plus, ATRAC9, 14.4, 28.8, RALF, SIPR),
 /// the next bytes the stream parameters, the rest is fed as frames of the block size.
 pub fn realaudio(data: &[u8]) {
-    use cfa4_realaudio::{atrac3, atrac3p, atrac9, cook, ra144, ra288, sipr};
+    use cfa4_realaudio::{atrac3, atrac3p, atrac9, cook, ra144, ra288, ralf, sipr};
     let mut i = Input::new(data);
-    let pick = i.byte() % 7;
+    let pick = i.byte() % 8;
     let channels = 1 + u16::from(i.byte() % 8);
     let block_align = 1 + usize::from(i.u16() % 4096);
     let extra_len = usize::from(i.byte() % 32);
@@ -560,6 +560,21 @@ pub fn realaudio(data: &[u8]) {
             let mut d = ra288::Decoder::new();
             for f in frames() {
                 let _ = d.decode(f);
+            }
+        }
+        6 => {
+            // RealAudio Lossless: a valid `LSD:` header, the packets are frames of up to 16 KiB
+            let mut e = [0u8; 24];
+            e[..4].copy_from_slice(b"LSD:");
+            e[4] = 1;
+            e[5] = 3;
+            e[9] = 1 + u8::from(channels % 2 == 0);
+            e[12..16].copy_from_slice(&44_100u32.to_be_bytes());
+            e[16..20].copy_from_slice(&44_100u32.to_be_bytes());
+            if let Ok(mut d) = ralf::Decoder::new(&e) {
+                for f in i.rest().chunks(block_align.saturating_mul(4)).take(64) {
+                    let _ = d.decode(f);
+                }
             }
         }
         _ => {

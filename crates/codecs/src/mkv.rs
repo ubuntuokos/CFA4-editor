@@ -56,7 +56,7 @@ const REAL_CHECKPOINT_GROUPS: usize = 32;
 
 /// The RealAudio decoder of an `A_REAL/*` track (`None` for any other track).
 fn real_audio(t: &cfa4_matroska::Track) -> Option<std::result::Result<crate::realmedia::MkvRealAudio, String>> {
-    matches!(&t.codec, Codec::Other(id) if id.starts_with("A_REAL/")).then(|| crate::realmedia::MkvRealAudio::new(&t.codec_private))
+    matches!(&t.codec, Codec::Other(id) if id.starts_with("A_REAL/") && id != "A_REAL/RALF").then(|| crate::realmedia::MkvRealAudio::new(&t.codec_private))
 }
 
 /// One playable audio track with its own decoder state and timing tables.
@@ -119,6 +119,23 @@ fn audio_starts(file: &MkvFile, bytes: &crate::Src, ti: usize, rate: i64) -> Vec
                 }
                 let start = base + acc;
                 acc += i64::try_from(r.group_samples(usize::try_from(t.sample_size(i).unwrap_or(0)).unwrap_or(0))).unwrap_or(0);
+                start
+            })
+            .collect();
+    }
+    if matches!(&t.codec, Codec::Other(id) if id == "A_REAL/RALF")
+        && let Ok(mut d) = cfa4_realaudio::ralf::Decoder::new(&t.codec_private)
+    {
+        // RALF frames have no fixed length (and one may span two packets): count the samples of
+        // every packet by decoding, so the packets run on without gaps or overlaps
+        let base = t.samples.first().map_or(0, |s| at(s.pts));
+        let mut acc = 0i64;
+        return (0..t.samples.len())
+            .map(|i| {
+                let start = base + acc;
+                if let Ok(Some(p)) = file.read_sample(bytes, ti, i).map_err(|_| ()).and_then(|data| d.decode(&data).map_err(|_| ())) {
+                    acc += i64::try_from(p.first().map_or(0, Vec::len)).unwrap_or(0);
+                }
                 start
             })
             .collect();
@@ -628,6 +645,7 @@ fn codec_label(c: &Codec) -> String {
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"mjp2") => "JPEG 2000".into(),
         Codec::Other(id) if id == "A_TTA1" => "TTA".into(),
         Codec::Other(id) if id == "A_ATRAC/AT1" => "ATRAC1".into(),
+        Codec::Other(id) if id == "A_REAL/RALF" => "RealAudio Lossless".into(),
         Codec::Other(id) if id == "A_ALAC" => "ALAC".into(),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"FFV1") => "FFV1".into(),
         other => other.name().to_string(),
@@ -841,6 +859,9 @@ impl MkvSource {
             let bits = ainfo.bits_per_sample.unwrap_or(16);
             return PacketDecoder::tta(u16::try_from(ainfo.channels).unwrap_or(0), u16::try_from(bits).unwrap_or(0), rate);
         }
+        if matches!(&t.codec, Codec::Other(id) if id == "A_REAL/RALF") {
+            return PacketDecoder::ralf(&t.codec_private);
+        }
         if matches!(&t.codec, Codec::Other(id) if id == "A_ATRAC/AT1") {
             return PacketDecoder::atrac1(usize::try_from(ainfo.channels).unwrap_or(0));
         }
@@ -932,7 +953,7 @@ impl MkvSource {
                 };
                 decode_pcm(&data, &cfg)
             }
-            Codec::Other(id) if id.starts_with("A_REAL/") => self.real_audio_packet(ti, track, st, i)?,
+            Codec::Other(id) if id.starts_with("A_REAL/") && id != "A_REAL/RALF" => self.real_audio_packet(ti, track, st, i)?,
             _ => {
                 if st.decoder.is_none() {
                     st.decoder = Some(self.audio_decoder(track, ainfo)?);

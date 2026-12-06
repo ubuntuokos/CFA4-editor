@@ -181,11 +181,11 @@ static ROWS: &[Row] = &[
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
-        "RealAudio Cook / SIPR / 1.0 (14.4) / 2.0 (28.8), ATRAC1, ATRAC3, ATRAC3plus, ATRAC9",
+        "RealAudio Cook / SIPR / 1.0 (14.4) / 2.0 (28.8), RealAudio Lossless, ATRAC1, ATRAC3, ATRAC3plus, ATRAC9",
         &["realaudio", "atracenc"],
         Ported,
         Sw(
-            "in RealMedia (.rm, .rmvb); ATRAC1 in MiniDisc (.aea) and Matroska, ATRAC3 also in WAV (.wav, .at3), ATRAC3plus in WAV and OpenMG (.at3, .oma, .aa3), ATRAC9 in WAV (.at9)",
+            "in RealMedia (.rm, .rmvb), RealAudio Lossless also in Matroska; ATRAC1 in MiniDisc (.aea) and Matroska, ATRAC3 also in WAV (.wav, .at3), ATRAC3plus in WAV and OpenMG (.at3, .oma, .aa3), ATRAC9 in WAV (.at9)",
         ),
         AudioTrack("ATRAC3 (.at3) in Tools ▸ Audio Tools ▸ AT9/AT3 Converter"),
     ),
