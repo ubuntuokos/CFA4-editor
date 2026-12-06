@@ -4058,6 +4058,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::export_tools::commands());
     v.extend(crate::smart_cut::commands());
     v.extend(crate::segments::commands());
+    v.extend(crate::segment_detect::commands());
     v.extend(crate::qc::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::dcp_package::commands());
