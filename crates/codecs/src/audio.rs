@@ -126,6 +126,12 @@ enum Inner {
         dec: Box<cfa4_qdm2::Decoder>,
         extra: Vec<u8>,
     },
+    /// QDesign Music 1 (`cfa4-qdmc`): one packet is one block; `extra` rebuilds the decoder on a
+    /// reset.
+    Qdmc {
+        dec: Box<cfa4_qdmc::Decoder>,
+        extra: Vec<u8>,
+    },
 }
 
 /// Packets between two saved decoder states (see [`Checkpoints`]).
@@ -359,6 +365,12 @@ impl PacketDecoder {
         let channels = d.channels;
         Ok(Self { inner: Inner::Qdm2 { dec: Box::new(d), extra: extra.to_vec() }, channels })
     }
+    /// QDesign Music 1 from the QuickTime sample description (it holds the `QDCA` configuration).
+    pub fn qdmc(extra: &[u8]) -> Result<Self> {
+        let d = cfa4_qdmc::Decoder::new(extra).map_err(|e| CodecError::Unsupported(format!("QDMC: {e}")))?;
+        let channels = d.channels;
+        Ok(Self { inner: Inner::Qdmc { dec: Box::new(d), extra: extra.to_vec() }, channels })
+    }
     /// AMR wideband (`wide`) or narrowband, mono.
     pub fn amr(wide: bool) -> Self {
         Self { inner: Inner::Amr(cfa4_amr::Decoder::new(wide)), channels: 1 }
@@ -392,6 +404,7 @@ impl PacketDecoder {
             C::Flac(f) => Self::new(CODEC_ID_FLAC, rate, f.metadata_blocks.get(4..38).map(<[u8]>::to_vec)),
             C::Opus(o) => Self::opus(cfa4_opus::OpusHead::from_dops(&o.to_bytes()).map_err(|e| CodecError::Unsupported(format!("Opus: {e}")))?),
             C::Unknown { fourcc, raw } if fourcc.0 == *b"QDM2" => Self::qdm2(raw),
+            C::Unknown { fourcc, raw } if fourcc.0 == *b"QDMC" => Self::qdmc(raw),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"samr" => Ok(Self::amr(false)),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"sawb" => Ok(Self::amr(true)),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"a3ds" => Err(CodecError::Unsupported(AURO_CX_UNSUPPORTED.into())),
@@ -495,6 +508,16 @@ impl PacketDecoder {
                 }
                 return Ok(out);
             }
+            Inner::Qdmc { dec, .. } => {
+                let pcm = dec.decode(data).map_err(|e| CodecError::Decode(format!("QDMC: {e}")))?;
+                let ch = dec.channels.max(1);
+                self.channels = ch;
+                let mut out = vec![Vec::with_capacity(pcm.len() / ch); ch];
+                for (i, v) in pcm.into_iter().enumerate() {
+                    out[i % ch].push(f32::from(v) / 32768.0);
+                }
+                return Ok(out);
+            }
             Inner::Amr(d) => {
                 let mut pcm = Vec::new();
                 d.decode_packet(data, &mut pcm).map_err(|e| CodecError::Decode(format!("AMR: {e}")))?;
@@ -567,6 +590,11 @@ impl PacketDecoder {
             Inner::TrueSpeech(d) => d.reset(),
             Inner::Qdm2 { dec, extra } => {
                 if let Ok(fresh) = cfa4_qdm2::Decoder::new(extra) {
+                    **dec = fresh;
+                }
+            }
+            Inner::Qdmc { dec, extra } => {
+                if let Ok(fresh) = cfa4_qdmc::Decoder::new(extra) {
                     **dec = fresh;
                 }
             }
