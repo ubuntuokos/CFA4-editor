@@ -116,7 +116,10 @@ fn lpcm_format(h: &[u8]) -> Option<LpcmFormat> {
 /// 1 = 20, 2 = 24 bits, 0xF = unused), sample rates (nibbles: bit 3 selects the 44.1 kHz family,
 /// bits 0-2 a doubling count; 0xF = unused), unknown, channel assignment, unknown.
 fn aob_format(h: &[u8]) -> Option<AobFormat> {
-    if h.len() < 11 || (u16::from_be_bytes([h[1], h[2]]) as usize) < 8 {
+    // the declared header size must be at least the fields read below and fit in the packet
+    let b = h.get(1..3)?;
+    let size = u16::from_be_bytes([b[0], b[1]]) as usize;
+    if h.len() < 11 || size < 8 || h.len() < 3 + size {
         return None;
     }
     let bits = |n: u8| match n {
@@ -258,6 +261,17 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
                 let payload = &pkt[h.header_len.min(plen)..];
                 let (sub, skip) = if id == 0xBD { (payload.first().copied(), sub_skip(payload, dvd_audio)) } else { (None, 0) };
                 let key = (id, sub);
+                // DVD-Audio: the first packet's format header must be whole, like every later one
+                if dvd_audio
+                    && !streams.contains_key(&key)
+                    && codec_for(id, sub, &psm, mpeg1, dvd_audio) == Codec::LpcmDvdAudio
+                    && aob_format(&payload[1.min(payload.len())..]).is_none()
+                {
+                    return Err(Error::Invalid(format!(
+                        "DVD-Audio: the first packet of stream 0x{:x} at byte {pos} has a damaged audio format header",
+                        sub.unwrap_or(0)
+                    )));
+                }
                 let e = streams.entry(key).or_insert_with(|| {
                     let codec = codec_for(id, sub, &psm, mpeg1, dvd_audio);
                     let lpcm = if codec == Codec::LpcmDvd { lpcm_format(&payload[1.min(payload.len())..]) } else { None };
@@ -406,6 +420,8 @@ mod tests {
             assert_eq!(aob_format(&bad), None, "{bad:?}");
         }
         assert_eq!(aob_format(&[0; 10]), None);
+        // a header size that runs past the packet
+        assert_eq!(aob_format(&[0, 0, 9, 0, 0, 0, 0x20, 0x11, 0, 12, 0]), None);
         // a group 2 with a size but no rate is a damaged header; one unused by its size is unused
         assert_eq!(aob_format(&[0, 0, 8, 0, 0, 0, 0x20, 0x1F, 0, 12, 0]), None);
         assert_eq!(aob_format(&[0, 0, 8, 0, 0, 0, 0x2F, 0x11, 0, 1, 0]), Some(AobFormat { bits: [24, 0], sample_rate: [96_000, 0], assignment: 1 }));

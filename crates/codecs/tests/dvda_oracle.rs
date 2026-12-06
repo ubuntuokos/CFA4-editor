@@ -319,6 +319,33 @@ fn a_damaged_later_format_header_is_refused_clearly() {
     assert!(err.contains("damaged"), "{err}");
 }
 
+#[test]
+fn a_damaged_first_format_header_is_refused_clearly() {
+    let s = &specs()[2]; // stereo 24-bit 96 kHz
+    let (mut aob, _) = write(s, 4800);
+    let p = payloads(&aob)[0].1;
+    aob[p + 7] = 0x3F;
+    let err = cfa4_codecs::open_bytes(s.name, aob.clone().into()).map(|_| ()).unwrap_err().to_string();
+    assert!(err.contains("damaged"), "{err}");
+    let list = cfa4_codecs::streams::stream_list_named(&cfa4_media::reader::MemReader(aob.into()), s.name);
+    assert!(matches!(list, Some(Err(_))), "a damaged first header must be an error in the listing too");
+}
+
+#[test]
+fn a_header_size_past_the_packet_is_refused_clearly() {
+    let s = &specs()[2]; // stereo 24-bit 96 kHz
+    let (mut aob, _) = write(s, 4800);
+    let (pes, p) = payloads(&aob)[1];
+    // the PES length says where the packet ends; the AOB header size points past it
+    let pes_len = u16::from_be_bytes([aob[pes + 4], aob[pes + 5]]) as usize;
+    let room = pes + 6 + pes_len - (p + 4);
+    let size = u16::try_from(room + 1).unwrap().to_be_bytes();
+    aob[p + 2] = size[0];
+    aob[p + 3] = size[1];
+    let err = cfa4_codecs::open_bytes(s.name, aob.into()).map(|_| ()).unwrap_err().to_string();
+    assert!(err.contains("damaged"), "{err}");
+}
+
 /// Truncations, bit flips and hostile size fields (PES length, AOB header size, the format
 /// bytes): opening, listing and decoding never panic.
 #[test]
