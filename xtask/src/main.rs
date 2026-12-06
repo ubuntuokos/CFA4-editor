@@ -155,6 +155,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("tasks", 2),
     ("store", 5),
     ("edit", 2),
+    ("motion", 2),
     ("objtrack", 2),
     ("mi", 2),
     ("codecs", 2),

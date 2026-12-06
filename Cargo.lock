@@ -2314,6 +2314,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-motion"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-project",
+ "cfa4-time",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-mpa"
 version = "0.10.0"
 dependencies = [
