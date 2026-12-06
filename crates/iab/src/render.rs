@@ -14,9 +14,19 @@
 //!   to constant power. Spread widens ε; snap sends the object to its nearest loudspeaker within
 //!   the tolerance.
 //! - Gains change per sub-block with a linear ramp across the sub-block. Decorrelation is not
-//!   applied, and ObjectZoneDefinition19 zones are not used (the nine zones of Table 25 are).
+//!   applied. An Object's nineteen zones (ObjectZoneDefinition19, ST 2098-2 Table 28) replace its
+//!   nine zones when present, as clause 10.6 requires; which zone a loudspeaker is in follows its
+//!   ChannelID ([`zone19`]), and the nine zones its position.
 
 use crate::{Bed, Frame, Object, Pan, Result, Snap, ZoneGain};
+
+/// The zone gains an Object's sub-block applies.
+#[derive(Clone, Copy)]
+enum Zones<'a> {
+    Off,
+    Nine(&'a [ZoneGain; 9]),
+    Nineteen(&'a [ZoneGain; 19]),
+}
 
 /// One loudspeaker of a [`Layout`].
 #[derive(Clone, Debug, PartialEq)]
@@ -112,6 +122,125 @@ impl Layout {
         l.use_cases = vec![crate::use_case::ITU_J];
         l
     }
+    /// L R C LFE Lss Rss Lrs Rrs Lts Rts: the 9.1OH soundfield group of ST 2098-5 (UseCase 0x06).
+    pub fn overhead_9_1() -> Layout {
+        Layout {
+            name: "9.1OH",
+            speakers: speakers(&[
+                (0x00, "L"),
+                (0x04, "R"),
+                (0x02, "C"),
+                (0x0D, "LFE"),
+                (0x05, "Lss"),
+                (0x09, "Rss"),
+                (0x07, "Lrs"),
+                (0x08, "Rrs"),
+                (0x0B, "Lts"),
+                (0x0C, "Rts"),
+            ]),
+            use_cases: vec![crate::use_case::OH_9_1],
+        }
+    }
+    /// L R C LFE Ls Rs Lh Rh Lsh Rsh: 9.1HT. ST 2098-2 Table 1 has no UseCase code for it, so
+    /// only unconditional and Always Use elements activate.
+    pub fn height_9_1() -> Layout {
+        Layout {
+            name: "9.1HT",
+            speakers: speakers(&[
+                (0x00, "L"),
+                (0x04, "R"),
+                (0x02, "C"),
+                (0x0D, "LFE"),
+                (0x06, "Ls"),
+                (0x0A, "Rs"),
+                (0x0E, "Lh"),
+                (0x0F, "Rh"),
+                (0x11, "Lsh"),
+                (0x12, "Rsh"),
+            ]),
+            use_cases: Vec::new(),
+        }
+    }
+    /// L R C LFE Ls Rs Lh Rh Ch Lsh Rsh Ts: 11.1HT (UseCase 0x04).
+    pub fn height_11_1() -> Layout {
+        let mut l = Layout::height_9_1();
+        l.name = "11.1HT";
+        l.speakers.extend(speakers(&[(0x10, "Ch"), (0x17, "Ts")]));
+        l.use_cases = vec![crate::use_case::HT_11_1];
+        l
+    }
+    /// L R C LFE Lss Rss Lrs Rrs Lh Rh Ch Lsh Rsh Ts: 13.1HT (UseCase 0x05).
+    pub fn height_13_1() -> Layout {
+        Layout {
+            name: "13.1HT",
+            speakers: speakers(&[
+                (0x00, "L"),
+                (0x04, "R"),
+                (0x02, "C"),
+                (0x0D, "LFE"),
+                (0x05, "Lss"),
+                (0x09, "Rss"),
+                (0x07, "Lrs"),
+                (0x08, "Rrs"),
+                (0x0E, "Lh"),
+                (0x0F, "Rh"),
+                (0x10, "Ch"),
+                (0x11, "Lsh"),
+                (0x12, "Rsh"),
+                (0x17, "Ts"),
+            ]),
+            use_cases: vec![crate::use_case::HT_13_1],
+        }
+    }
+    /// L R C LFE Lss Rss Lrs Rrs Lh Rh Ch Lssh Rssh Lrsh Rrsh Ts: 15.1HT (no UseCase code).
+    pub fn height_15_1() -> Layout {
+        Layout {
+            name: "15.1HT",
+            speakers: speakers(&[
+                (0x00, "L"),
+                (0x04, "R"),
+                (0x02, "C"),
+                (0x0D, "LFE"),
+                (0x05, "Lss"),
+                (0x09, "Rss"),
+                (0x07, "Lrs"),
+                (0x08, "Rrs"),
+                (0x0E, "Lh"),
+                (0x0F, "Rh"),
+                (0x10, "Ch"),
+                (0x13, "Lssh"),
+                (0x14, "Rssh"),
+                (0x15, "Lrsh"),
+                (0x16, "Rrsh"),
+                (0x17, "Ts"),
+            ]),
+            use_cases: Vec::new(),
+        }
+    }
+    /// 5.1 and four top loudspeakers: ITU-R BS.2051 sound system D (4+5+0), UseCase 0x31. The
+    /// surrounds sit where Ls and Rs do; the top loudspeakers are 0x80 to 0x83.
+    pub fn itu_d() -> Layout {
+        let mut l = Layout::surround_5_1();
+        l.name = "4+5+0";
+        l.speakers.extend(speakers(&[(0x80, "Ltf"), (0x81, "Rtf"), (0x82, "Ltb"), (0x83, "Rtb")]));
+        l.use_cases = vec![crate::use_case::ITU_D];
+        l
+    }
+    /// Every layout of this crate.
+    pub fn all() -> Vec<Layout> {
+        vec![
+            Layout::stereo(),
+            Layout::surround_5_1(),
+            Layout::surround_7_1(),
+            Layout::surround_7_1_4(),
+            Layout::overhead_9_1(),
+            Layout::height_9_1(),
+            Layout::height_11_1(),
+            Layout::height_13_1(),
+            Layout::height_15_1(),
+            Layout::itu_d(),
+        ]
+    }
     pub fn channels(&self) -> usize {
         self.speakers.len()
     }
@@ -143,9 +272,44 @@ fn zone9(p: [f32; 3]) -> usize {
     }
 }
 
+/// Zone (0 to 18, the order of ST 2098-2 Table 28) a loudspeaker is in, from its ChannelID;
+/// `None` for an LFE loudspeaker and for a ChannelID without a zone. Which loudspeaker belongs
+/// to which zone is this renderer's own choice (ST 2098-1 leaves the mapping to the cinema's
+/// configuration): the left and right of the same wall pair up, centre-less rear walls use the
+/// outer zones, and height arrays take the height zone of the wall they stand on.
+pub fn zone19(s: &Speaker) -> Option<usize> {
+    if s.lfe {
+        return None;
+    }
+    Some(match s.id {
+        0x00 | 0x01 | 0x88 => 0,
+        0x02 => 1,
+        0x03 | 0x04 | 0x89 => 2,
+        0x0E => 3,
+        0x10 => 4,
+        0x0F => 5,
+        0x07 => 6,
+        0x08 => 8,
+        0x15 => 9,
+        0x16 => 11,
+        0x05 | 0x06 => 12,
+        0x11 | 0x13 => 13,
+        0x09 | 0x0A => 14,
+        0x12 | 0x14 => 15,
+        0x0B | 0x80 | 0x82 | 0x84 => 16,
+        0x17 => 17,
+        0x0C | 0x81 | 0x83 | 0x85 => 18,
+        _ => return None,
+    })
+}
+
 /// Constant-power distance panning of a point at `p` (see the module notes).
-fn pan_point(layout: &Layout, p: [f32; 3], spread: [f32; 3], zones: Option<&[ZoneGain; 9]>, snap: Snap) -> Vec<f32> {
-    let zone = |s: &Speaker| zones.map_or(1.0, |z| z.get(zone9(s.position)).map_or(1.0, |g| g.linear()));
+fn pan_point(layout: &Layout, p: [f32; 3], spread: [f32; 3], zones: Zones<'_>, snap: Snap) -> Vec<f32> {
+    let zone = |s: &Speaker| match zones {
+        Zones::Off => 1.0,
+        Zones::Nine(z) => z.get(zone9(s.position)).map_or(1.0, |g| g.linear()),
+        Zones::Nineteen(z) => zone19(s).and_then(|i| z.get(i)).map_or(1.0, |g| g.linear()),
+    };
     let mut g = vec![0.0; layout.speakers.len()];
     if let Snap::On(tol) = snap {
         let tol = tol.map_or(1.0, |t| f32::from(t.min(4095)) / 4095.0);
@@ -206,7 +370,7 @@ fn route(layout: &Layout, id: u32) -> Vec<f32> {
             }
             g
         }
-        Some((p, false)) => pan_point(layout, p, [0.0; 3], None, Snap::Off),
+        Some((p, false)) => pan_point(layout, p, [0.0; 3], Zones::Off, Snap::Off),
         None => g,
     }
 }
@@ -267,13 +431,25 @@ pub fn render(frame: &Frame, layout: &Layout) -> Result<Vec<Vec<f32>>> {
     for o in rendered_objects_of(frame, layout) {
         let Some(a) = frame.audio_data(o.audio_id) else { continue };
         let mut cur: Option<&Pan> = None;
+        let mut cur19: Option<&[ZoneGain; 19]> = None;
         let mut gains = Vec::with_capacity(sizes.len());
         for sb in 0..sizes.len() {
             if let Some(Some(p)) = o.pan.get(sb) {
                 cur = Some(p);
             }
+            if let Some(Some(z)) = o.zones19.as_ref().and_then(|z| z.blocks.get(sb)) {
+                cur19 = Some(z);
+            }
             let g = match cur {
-                Some(p) => scaled(pan_point(layout, p.position(), p.spread.extent(), p.zones.as_ref(), p.snap), p.gain.linear()),
+                Some(p) => {
+                    // the nineteen zones replace the nine when the Object carries them (10.6)
+                    let zones = match (&o.zones19, cur19, &p.zones) {
+                        (Some(_), Some(z), _) => Zones::Nineteen(z),
+                        (_, _, Some(z)) => Zones::Nine(z),
+                        _ => Zones::Off,
+                    };
+                    scaled(pan_point(layout, p.position(), p.spread.extent(), zones, p.snap), p.gain.linear())
+                }
                 None => vec![0.0; ns],
             };
             gains.push(g);
