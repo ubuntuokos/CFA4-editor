@@ -5313,3 +5313,37 @@ export.summary	Low	matala
 	{cameras} camera(s), {cards} camera card(s) found	Kameroita löytyi: {cameras}, kamerakortteja: {cards}
 	{cards} camera card(s) found	Kamerakortteja löytyi: {cards}
 	{count} clip or photo file(s), {size}	Leike- tai kuvatiedostoja: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Painikkeet
+	Drawing Tablets	Piirtopöydät
+	Drawing Tablets…	Piirtopöydät…
+	Eraser	Pyyhekumi
+	Hover	Leijunta
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja ohjauslaitteet
+	MIDI & Control Devices…	MIDI- ja ohjauslaitteet…
+	MIDI Timecode input	MIDI-aikakoodin tulo
+	MIDI Timecode output	MIDI-aikakoodin lähtö
+	MIDI controller	MIDI-ohjain
+	No MIDI or control device found.	MIDI- tai ohjauslaitetta ei löytynyt.
+	No drawing tablet found.	Piirtopöytää ei löytynyt.
+	Pen	Kynä
+	Pressure	Paine
+	Puck (tablet mouse)	Puck (piirtopöydän hiiri)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Vain luku: CFA4:n löytämät MIDI-ohjaimet, jog/shuttle-laitteet ja MIDI-aikakoodiportit. Ne asetetaan Ohjauspinnat- ja Aikakoodin synkronointi -sivuilla.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Vain luku: järjestelmän ilmoittamat kynät, airbrushit ja pöytähiiret. Waylandissa piirtopöytä näkyy joskus vasta, kun kynä koskettaa sitä ensimmäisen kerran.
+	Reading the input devices failed: {error}	Syötelaitteiden lukeminen epäonnistui: {error}
+	Receives	Vastaanottaa
+	Seat	Istuin
+	Sends	Lähettää
+	System ID	Järjestelmätunniste
+	Tangential pressure	Tangentiaalinen paine
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Painekäyrä ja kynän painikkeet ovat järjestelmän asetuksia. Mikään CFA4-toiminto ei vielä käytä kynää, joten täällä ei ole mitään asetettavaa.
+	This device is set up on its own page.	Tämä laite asetetaan sen omalla sivulla.
+	Tilt (X/Y)	Kallistus (X/Y)
+	Timecode Sync…	Aikakoodin synkronointi…
+	USB ID	USB-tunniste
+	{count} control device(s) found	Ohjauslaitteita löytyi: {count}
+	{count} tablet device(s)	Piirtopöytälaitteita: {count}
+	{count} tablet device(s) found	Piirtopöytälaitteita löytyi: {count}

@@ -97,13 +97,16 @@ def _audio(d: Any) -> Row:
 
 
 def _surfaces(d: Any) -> Row | None:
+    # HW-005 R4: the row is MIDI & Control Devices and opens that page where the dialog has it
+    pages = {str(c.get("id")) for c in d.categories}
+    page, title = ("midi", tr("MIDI & Control Devices")) if "midi" in pages else ("controlSurfaces", tr("Control Surfaces"))
     s = d.overview_surfaces
     if s is None:
-        return Row("controlSurfaces", tr("Control Surfaces"), tr("Detecting…"))
+        return Row(page, title, tr("Detecting…"))
     devices = [x for x in s.get("devices") or [] if isinstance(x, dict)]
     problems = tuple(str(p) for p in s.get("problems") or [] if isinstance(p, str))
     summary = fmt("{count} device(s) connected", count=len(devices)) if devices else tr("No control surface connected.")
-    return Row("controlSurfaces", tr("Control Surfaces"), summary, problems[:2])
+    return Row(page, title, summary, problems[:2])
 
 
 def rows(d: Any) -> list[Row]:

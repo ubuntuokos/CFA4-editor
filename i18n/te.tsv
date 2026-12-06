@@ -5315,3 +5315,37 @@ export.summary	Low	తక్కువ
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
 	{cards} camera card(s) found	{cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
 	{count} clip or photo file(s), {size}	{count} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	ఎయిర్‌బ్రష్
+	Buttons	బటన్‌లు
+	Drawing Tablets	డ్రాయింగ్ టాబ్లెట్‌లు
+	Drawing Tablets…	డ్రాయింగ్ టాబ్లెట్‌లు…
+	Eraser	ఎరేజర్
+	Hover	హోవర్
+	Jog/shuttle (HID)	జాగ్/షటిల్ (HID)
+	MIDI & Control Devices	MIDI మరియు నియంత్రణ పరికరాలు
+	MIDI & Control Devices…	MIDI మరియు నియంత్రణ పరికరాలు…
+	MIDI Timecode input	MIDI టైమ్‌కోడ్ ఇన్‌పుట్
+	MIDI Timecode output	MIDI టైమ్‌కోడ్ అవుట్‌పుట్
+	MIDI controller	MIDI కంట్రోలర్
+	No MIDI or control device found.	MIDI లేదా నియంత్రణ పరికరం కనుగొనబడలేదు.
+	No drawing tablet found.	డ్రాయింగ్ టాబ్లెట్ కనుగొనబడలేదు.
+	Pen	పెన్
+	Pressure	ఒత్తిడి
+	Puck (tablet mouse)	పక్ (టాబ్లెట్ మౌస్)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	చదవడానికి మాత్రమే: CFA4 కనుగొన్న MIDI కంట్రోలర్‌లు, జాగ్/షటిల్ పరికరాలు, MIDI టైమ్‌కోడ్ పోర్ట్‌లు. వీటిని కంట్రోల్ సర్ఫేసెస్, టైమ్‌కోడ్ సింక్ పేజీలలో సెట్ చేస్తారు.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన పెన్నులు, ఎయిర్‌బ్రష్‌లు, టాబ్లెట్ పక్‌లు. Waylandలో పెన్ మొదటిసారి తాకిన తర్వాతే టాబ్లెట్ కొన్నిసార్లు కనిపిస్తుంది.
+	Reading the input devices failed: {error}	ఇన్‌పుట్ పరికరాలను చదవడం విఫలమైంది: {error}
+	Receives	స్వీకరిస్తుంది
+	Seat	సీట్
+	Sends	పంపుతుంది
+	System ID	సిస్టమ్ ID
+	Tangential pressure	టాంజెన్షియల్ ఒత్తిడి
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	ఒత్తిడి వక్రరేఖ, పెన్ బటన్‌లు సిస్టమ్ సెట్టింగ్‌లు. ఏ CFA4 ఫీచర్ ఇంకా పెన్ వాడదు, కాబట్టి ఇక్కడ సెట్ చేయడానికి ఏమీ లేదు.
+	This device is set up on its own page.	ఈ పరికరం దాని సొంత పేజీలో సెట్ చేయబడుతుంది.
+	Tilt (X/Y)	వంపు (X/Y)
+	Timecode Sync…	టైమ్‌కోడ్ సింక్…
+	USB ID	USB ID
+	{count} control device(s) found	{count} నియంత్రణ పరికరం(లు) కనుగొనబడ్డాయి
+	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
+	{count} tablet device(s) found	{count} టాబ్లెట్ పరికరం(లు) కనుగొనబడ్డాయి

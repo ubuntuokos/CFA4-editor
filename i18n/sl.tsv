@@ -5314,3 +5314,37 @@ export.summary	Low	nizka
 	{cameras} camera(s), {cards} camera card(s) found	Najdene kamere: {cameras}, kartice kamer: {cards}
 	{cards} camera card(s) found	Najdene kartice kamer: {cards}
 	{count} clip or photo file(s), {size}	Datoteke posnetkov ali fotografij: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Zračni čopič
+	Buttons	Gumbi
+	Drawing Tablets	Grafične tablice
+	Drawing Tablets…	Grafične tablice…
+	Eraser	Radirka
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Naprave MIDI in krmilne naprave
+	MIDI & Control Devices…	Naprave MIDI in krmilne naprave…
+	MIDI Timecode input	Vhod časovne kode MIDI
+	MIDI Timecode output	Izhod časovne kode MIDI
+	MIDI controller	Krmilnik MIDI
+	No MIDI or control device found.	Ni najdene naprave MIDI ali krmilne naprave.
+	No drawing tablet found.	Ni najdene grafične tablice.
+	Pen	Pisalo
+	Pressure	Pritisk
+	Puck (tablet mouse)	Puck (miška tablice)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Samo za branje: krmilniki MIDI, naprave jog/shuttle in vrata časovne kode MIDI, ki jih je našel CFA4. Nastavijo se na straneh Krmilne površine in Sinhronizacija časovne kode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Samo za branje: pisala, zračni čopiči in miške tablic, ki jih sporoča sistem. V Waylandu se tablica včasih pojavi šele, ko se je pisalo prvič dotakne.
+	Reading the input devices failed: {error}	Branje vhodnih naprav ni uspelo: {error}
+	Receives	Sprejema
+	Seat	Sedež
+	Sends	Pošilja
+	System ID	Sistemski ID
+	Tangential pressure	Tangencialni pritisk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krivulja pritiska in gumbi pisala so sistemske nastavitve. Nobena funkcija CFA4 še ne uporablja pisala, zato tu ni ničesar za nastaviti.
+	This device is set up on its own page.	Ta naprava se nastavi na svoji strani.
+	Tilt (X/Y)	Nagib (X/Y)
+	Timecode Sync…	Sinhronizacija časovne kode…
+	USB ID	ID USB
+	{count} control device(s) found	Najdene krmilne naprave: {count}
+	{count} tablet device(s)	Naprave tablice: {count}
+	{count} tablet device(s) found	Najdene naprave tablice: {count}

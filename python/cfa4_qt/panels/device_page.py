@@ -149,7 +149,13 @@ class DevicePage(QWidget):
         if self.tabs is None or not 0 <= i < len(self.devices):
             return
         keep = self.tabs.currentIndex()
+        # QTabWidget.clear() keeps the old pages as children: delete them, so the widgets (and their
+        # object names) of the device shown before go away
+        old = [self.tabs.widget(n) for n in range(self.tabs.count())]
         self.tabs.clear()
+        for w in old:
+            if w is not None:
+                w.deleteLater()
         device = self.devices[i]
         for key, title in self.tab_keys:
             scroll = QScrollArea(self.tabs)

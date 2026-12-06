@@ -5311,3 +5311,37 @@ export.summary	Low	niska
 	{cameras} camera(s), {cards} camera card(s) found	Znaleziono kamery: {cameras}, karty z kamer: {cards}
 	{cards} camera card(s) found	Znalezione karty z kamer: {cards}
 	{count} clip or photo file(s), {size}	Pliki klipów lub zdjęć: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograf
+	Buttons	Przyciski
+	Drawing Tablets	Tablety graficzne
+	Drawing Tablets…	Tablety graficzne…
+	Eraser	Gumka
+	Hover	Zawis
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Urządzenia MIDI i sterujące
+	MIDI & Control Devices…	Urządzenia MIDI i sterujące…
+	MIDI Timecode input	Wejście kodu czasowego MIDI
+	MIDI Timecode output	Wyjście kodu czasowego MIDI
+	MIDI controller	Kontroler MIDI
+	No MIDI or control device found.	Nie znaleziono urządzenia MIDI ani sterującego.
+	No drawing tablet found.	Nie znaleziono tabletu graficznego.
+	Pen	Pióro
+	Pressure	Nacisk
+	Puck (tablet mouse)	Puck (mysz tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Tylko do odczytu: kontrolery MIDI, urządzenia jog/shuttle i porty kodu czasowego MIDI znalezione przez CFA4. Konfiguruje się je na stronach Powierzchnie sterujące i Synchronizacja kodu czasowego.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Tylko do odczytu: pióra, aerografy i pucki zgłaszane przez system. W Waylandzie tablet czasem pojawia się dopiero po pierwszym dotknięciu piórem.
+	Reading the input devices failed: {error}	Nie udało się odczytać urządzeń wejściowych: {error}
+	Receives	Odbiera
+	Seat	Stanowisko
+	Sends	Wysyła
+	System ID	Identyfikator systemowy
+	Tangential pressure	Nacisk styczny
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krzywa nacisku i przyciski pióra to ustawienia systemowe. Żadna funkcja CFA4 nie używa jeszcze pióra, więc nie ma tu nic do ustawienia.
+	This device is set up on its own page.	To urządzenie konfiguruje się na jego własnej stronie.
+	Tilt (X/Y)	Nachylenie (X/Y)
+	Timecode Sync…	Synchronizacja kodu czasowego…
+	USB ID	Identyfikator USB
+	{count} control device(s) found	Znalezione urządzenia sterujące: {count}
+	{count} tablet device(s)	Urządzenia tabletu: {count}
+	{count} tablet device(s) found	Znalezione urządzenia tabletu: {count}

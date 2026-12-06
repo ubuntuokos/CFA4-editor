@@ -5313,3 +5313,37 @@ export.summary	Low	lav
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(er), {cards} kamerakort fundet
 	{cards} camera card(s) found	{cards} kamerakort fundet
 	{count} clip or photo file(s), {size}	{count} klip- eller fotofil(er), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knapper
+	Drawing Tablets	Tegneplader
+	Drawing Tablets…	Tegneplader…
+	Eraser	Viskelæder
+	Hover	Svæv
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- og styreenheder
+	MIDI & Control Devices…	MIDI- og styreenheder…
+	MIDI Timecode input	MIDI-tidskodeindgang
+	MIDI Timecode output	MIDI-tidskodeudgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Ingen MIDI- eller styreenhed fundet.
+	No drawing tablet found.	Ingen tegneplade fundet.
+	Pen	Pen
+	Pressure	Tryk
+	Puck (tablet mouse)	Puck (pladens mus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Skrivebeskyttet: de MIDI-controllere, jog/shuttle-enheder og MIDI-tidskodeporte, CFA4 fandt. De indstilles på siderne Kontroloverflader og Tidskodesynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Skrivebeskyttet: de penne, airbrushes og plade-pucks, systemet rapporterer. Under Wayland vises en plade nogle gange først, når pennen rører den første gang.
+	Reading the input devices failed: {error}	Kunne ikke læse inputenhederne: {error}
+	Receives	Modtager
+	Seat	Sæde
+	Sends	Sender
+	System ID	System-id
+	Tangential pressure	Tangentielt tryk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Trykkurven og penneknapperne er systemindstillinger. Ingen CFA4-funktion bruger endnu en pen, så der er intet at indstille her.
+	This device is set up on its own page.	Denne enhed indstilles på sin egen side.
+	Tilt (X/Y)	Hældning (X/Y)
+	Timecode Sync…	Tidskodesynkronisering…
+	USB ID	USB-id
+	{count} control device(s) found	{count} styreenhed(er) fundet
+	{count} tablet device(s)	{count} pladeenhed(er)
+	{count} tablet device(s) found	{count} pladeenhed(er) fundet

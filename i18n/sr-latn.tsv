@@ -5313,3 +5313,37 @@ export.summary	Low	nizak
 	{cameras} camera(s), {cards} camera card(s) found	Pronađene kamere: {cameras}, kartice kamera: {cards}
 	{cards} camera card(s) found	Pronađene kartice kamera: {cards}
 	{count} clip or photo file(s), {size}	Datoteke klipova ili fotografija: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograf
+	Buttons	Tasteri
+	Drawing Tablets	Grafički tableti
+	Drawing Tablets…	Grafički tableti…
+	Eraser	Gumica
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI i upravljački uređaji
+	MIDI & Control Devices…	MIDI i upravljački uređaji…
+	MIDI Timecode input	Ulaz MIDI vremenskog koda
+	MIDI Timecode output	Izlaz MIDI vremenskog koda
+	MIDI controller	MIDI kontroler
+	No MIDI or control device found.	Nije pronađen MIDI ni upravljački uređaj.
+	No drawing tablet found.	Nije pronađen grafički tablet.
+	Pen	Olovka
+	Pressure	Pritisak
+	Puck (tablet mouse)	Puck (miš tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Samo za čitanje: MIDI kontroleri, jog/shuttle uređaji i priključci MIDI vremenskog koda koje je CFA4 pronašao. Podešavaju se na stranicama Upravljačke površine i Sinhronizacija vremenskog koda.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Samo za čitanje: olovke, aerografi i miševi tableta koje sistem prijavljuje. Na Wayland-u se tablet ponekad pojavi tek posle prvog dodira olovke.
+	Reading the input devices failed: {error}	Čitanje ulaznih uređaja nije uspelo: {error}
+	Receives	Prima
+	Seat	Sedište
+	Sends	Šalje
+	System ID	ID sistema
+	Tangential pressure	Tangencijalni pritisak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kriva pritiska i tasteri olovke su podešavanja sistema. Nijedna funkcija CFA4 još ne koristi olovku, pa ovde nema šta da se podesi.
+	This device is set up on its own page.	Ovaj uređaj se podešava na sopstvenoj stranici.
+	Tilt (X/Y)	Nagib (X/Y)
+	Timecode Sync…	Sinhronizacija vremenskog koda…
+	USB ID	USB ID
+	{count} control device(s) found	Pronađeni upravljački uređaji: {count}
+	{count} tablet device(s)	Uređaji tableta: {count}
+	{count} tablet device(s) found	Pronađeni uređaji tableta: {count}

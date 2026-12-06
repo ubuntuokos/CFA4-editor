@@ -5313,3 +5313,37 @@ export.summary	Low	төмен
 	{cameras} camera(s), {cards} camera card(s) found	Табылған камералар: {cameras}, камера карталары: {cards}
 	{cards} camera card(s) found	Табылған камера карталары: {cards}
 	{count} clip or photo file(s), {size}	Клип немесе фото файлдары: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аэрограф
+	Buttons	Түймелер
+	Drawing Tablets	Сызу планшеттері
+	Drawing Tablets…	Сызу планшеттері…
+	Eraser	Өшіргіш
+	Hover	Үстінде ұстау
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI және басқару құрылғылары
+	MIDI & Control Devices…	MIDI және басқару құрылғылары…
+	MIDI Timecode input	MIDI уақыт кодының кірісі
+	MIDI Timecode output	MIDI уақыт кодының шығысы
+	MIDI controller	MIDI контроллері
+	No MIDI or control device found.	MIDI немесе басқару құрылғысы табылмады.
+	No drawing tablet found.	Сызу планшеті табылмады.
+	Pen	Қалам
+	Pressure	Қысым
+	Puck (tablet mouse)	Puck (планшет тінтуірі)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Тек оқу үшін: CFA4 тапқан MIDI контроллерлері, jog/shuttle құрылғылары және MIDI уақыт кодының порттары. Олар «Басқару беттері» және «Уақыт кодын синхрондау» беттерінде бапталады.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Тек оқу үшін: жүйе хабарлаған қаламдар, аэрографтар және планшет тінтуірлері. Wayland-та планшет кейде қалам оған алғаш тигеннен кейін ғана пайда болады.
+	Reading the input devices failed: {error}	Енгізу құрылғыларын оқу сәтсіз аяқталды: {error}
+	Receives	Қабылдайды
+	Seat	Орын
+	Sends	Жібереді
+	System ID	Жүйелік ID
+	Tangential pressure	Жанама қысым
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Қысым қисығы мен қалам түймелері — жүйе баптаулары. CFA4-тің ешбір мүмкіндігі әлі қаламды пайдаланбайды, сондықтан мұнда баптайтын ештеңе жоқ.
+	This device is set up on its own page.	Бұл құрылғы өз бетінде бапталады.
+	Tilt (X/Y)	Еңкею (X/Y)
+	Timecode Sync…	Уақыт кодын синхрондау…
+	USB ID	USB ID
+	{count} control device(s) found	Табылған басқару құрылғылары: {count}
+	{count} tablet device(s)	Планшет құрылғылары: {count}
+	{count} tablet device(s) found	Табылған планшет құрылғылары: {count}

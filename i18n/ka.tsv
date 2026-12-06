@@ -5314,3 +5314,37 @@ export.summary	Low	დაბალი
 	{cameras} camera(s), {cards} camera card(s) found	ნაპოვნია კამერები: {cameras}, კამერის ბარათები: {cards}
 	{cards} camera card(s) found	ნაპოვნია კამერის ბარათები: {cards}
 	{count} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	აეროგრაფი
+	Buttons	ღილაკები
+	Drawing Tablets	სახატავი პლანშეტები
+	Drawing Tablets…	სახატავი პლანშეტები…
+	Eraser	საშლელი
+	Hover	ზემოთ შეჩერება
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI და სამართავი მოწყობილობები
+	MIDI & Control Devices…	MIDI და სამართავი მოწყობილობები…
+	MIDI Timecode input	MIDI დროის კოდის შესასვლელი
+	MIDI Timecode output	MIDI დროის კოდის გამოსასვლელი
+	MIDI controller	MIDI კონტროლერი
+	No MIDI or control device found.	MIDI ან სამართავი მოწყობილობა ვერ მოიძებნა.
+	No drawing tablet found.	სახატავი პლანშეტი ვერ მოიძებნა.
+	Pen	კალამი
+	Pressure	წნევა
+	Puck (tablet mouse)	Puck (პლანშეტის თაგვი)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	მხოლოდ წაკითხვადი: CFA4-ის მიერ ნაპოვნი MIDI კონტროლერები, jog/shuttle მოწყობილობები და MIDI დროის კოდის პორტები. ისინი „სამართავი ზედაპირების“ და „დროის კოდის სინქრონიზაციის“ გვერდებზე დგინდება.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კალმები, აეროგრაფები და პლანშეტის თაგვები. Wayland-ში პლანშეტი ზოგჯერ მხოლოდ კალმის პირველი შეხების შემდეგ ჩნდება.
+	Reading the input devices failed: {error}	შეყვანის მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	Receives	იღებს
+	Seat	ადგილი
+	Sends	აგზავნის
+	System ID	სისტემის ID
+	Tangential pressure	ტანგენციალური წნევა
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	წნევის მრუდი და კალმის ღილაკები სისტემის პარამეტრებია. CFA4-ის არცერთი ფუნქცია ჯერ კალამს არ იყენებს, ამიტომ აქ დასაყენებელი არაფერია.
+	This device is set up on its own page.	ეს მოწყობილობა საკუთარ გვერდზე დგინდება.
+	Tilt (X/Y)	დახრა (X/Y)
+	Timecode Sync…	დროის კოდის სინქრონიზაცია…
+	USB ID	USB ID
+	{count} control device(s) found	ნაპოვნია სამართავი მოწყობილობები: {count}
+	{count} tablet device(s)	პლანშეტის მოწყობილობები: {count}
+	{count} tablet device(s) found	ნაპოვნია პლანშეტის მოწყობილობები: {count}

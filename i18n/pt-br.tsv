@@ -5321,3 +5321,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} câmera(s), {cards} cartão(ões) de câmera encontrado(s)
 	{cards} camera card(s) found	{cards} cartão(ões) de câmera encontrado(s)
 	{count} clip or photo file(s), {size}	{count} arquivo(s) de clipe ou foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerógrafo
+	Buttons	Botões
+	Drawing Tablets	Mesas digitalizadoras
+	Drawing Tablets…	Mesas digitalizadoras…
+	Eraser	Borracha
+	Hover	Flutuação
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivos MIDI e de controle
+	MIDI & Control Devices…	Dispositivos MIDI e de controle…
+	MIDI Timecode input	Entrada de timecode MIDI
+	MIDI Timecode output	Saída de timecode MIDI
+	MIDI controller	Controlador MIDI
+	No MIDI or control device found.	Nenhum dispositivo MIDI ou de controle encontrado.
+	No drawing tablet found.	Nenhuma mesa digitalizadora encontrada.
+	Pen	Caneta
+	Pressure	Pressão
+	Puck (tablet mouse)	Puck (mouse da mesa)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Somente leitura: os controladores MIDI, dispositivos jog/shuttle e portas de timecode MIDI encontrados pelo CFA4. Eles são configurados nas páginas Superfícies de controle e Sincronização de timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Somente leitura: as canetas, aerógrafos e pucks informados pelo sistema. No Wayland, às vezes uma mesa só aparece depois que a caneta a toca pela primeira vez.
+	Reading the input devices failed: {error}	Falha ao ler os dispositivos de entrada: {error}
+	Receives	Recebe
+	Seat	Assento
+	Sends	Envia
+	System ID	ID do sistema
+	Tangential pressure	Pressão tangencial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A curva de pressão e os botões da caneta são configurações do sistema. Nenhum recurso do CFA4 usa caneta ainda, então não há nada a configurar aqui.
+	This device is set up on its own page.	Este dispositivo é configurado na própria página.
+	Tilt (X/Y)	Inclinação (X/Y)
+	Timecode Sync…	Sincronização de timecode…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo(s) de controle encontrado(s)
+	{count} tablet device(s)	{count} dispositivo(s) de mesa
+	{count} tablet device(s) found	{count} dispositivo(s) de mesa encontrado(s)

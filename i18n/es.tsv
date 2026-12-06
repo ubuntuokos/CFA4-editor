@@ -5318,3 +5318,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} cámara(s), {cards} tarjeta(s) de cámara encontrada(s)
 	{cards} camera card(s) found	{cards} tarjeta(s) de cámara encontrada(s)
 	{count} clip or photo file(s), {size}	{count} archivo(s) de clip o foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerógrafo
+	Buttons	Botones
+	Drawing Tablets	Tabletas gráficas
+	Drawing Tablets…	Tabletas gráficas…
+	Eraser	Borrador
+	Hover	Desplazamiento sin contacto
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivos MIDI y de control
+	MIDI & Control Devices…	Dispositivos MIDI y de control…
+	MIDI Timecode input	Entrada de código de tiempo MIDI
+	MIDI Timecode output	Salida de código de tiempo MIDI
+	MIDI controller	Controlador MIDI
+	No MIDI or control device found.	No se encontró ningún dispositivo MIDI ni de control.
+	No drawing tablet found.	No se encontró ninguna tableta gráfica.
+	Pen	Lápiz
+	Pressure	Presión
+	Puck (tablet mouse)	Puck (ratón de tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Solo lectura: los controladores MIDI, dispositivos jog/shuttle y puertos de código de tiempo MIDI que encontró CFA4. Se configuran en las páginas Superficies de control y Sincronización de código de tiempo.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Solo lectura: los lápices, aerógrafos y pucks que informa el sistema. En Wayland una tableta a veces aparece solo después de que el lápiz la toque por primera vez.
+	Reading the input devices failed: {error}	No se pudieron leer los dispositivos de entrada: {error}
+	Receives	Recibe
+	Seat	Puesto
+	Sends	Envía
+	System ID	ID del sistema
+	Tangential pressure	Presión tangencial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La curva de presión y los botones del lápiz son ajustes del sistema. Ninguna función de CFA4 usa aún un lápiz, así que aquí no hay nada que ajustar.
+	This device is set up on its own page.	Este dispositivo se configura en su propia página.
+	Tilt (X/Y)	Inclinación (X/Y)
+	Timecode Sync…	Sincronización de código de tiempo…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo(s) de control encontrado(s)
+	{count} tablet device(s)	{count} dispositivo(s) de tableta
+	{count} tablet device(s) found	{count} dispositivo(s) de tableta encontrado(s)

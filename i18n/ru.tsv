@@ -5294,3 +5294,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	Найдено камер: {cameras}, карт камер: {cards}
 	{cards} camera card(s) found	Найдено карт камер: {cards}
 	{count} clip or photo file(s), {size}	Файлов клипов или фото: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аэрограф
+	Buttons	Кнопки
+	Drawing Tablets	Графические планшеты
+	Drawing Tablets…	Графические планшеты…
+	Eraser	Ластик
+	Hover	Наведение
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и устройства управления
+	MIDI & Control Devices…	MIDI и устройства управления…
+	MIDI Timecode input	Вход MIDI-таймкода
+	MIDI Timecode output	Выход MIDI-таймкода
+	MIDI controller	MIDI-контроллер
+	No MIDI or control device found.	MIDI-устройства и устройства управления не найдены.
+	No drawing tablet found.	Графические планшеты не найдены.
+	Pen	Перо
+	Pressure	Нажим
+	Puck (tablet mouse)	Puck (мышь планшета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Только чтение: найденные CFA4 MIDI-контроллеры, устройства jog/shuttle и порты MIDI-таймкода. Они настраиваются на страницах «Поверхности управления» и «Синхронизация таймкода».
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Только чтение: перья, аэрографы и мыши планшета, о которых сообщает система. В Wayland планшет иногда появляется только после первого касания пером.
+	Reading the input devices failed: {error}	Не удалось прочитать устройства ввода: {error}
+	Receives	Принимает
+	Seat	Рабочее место
+	Sends	Отправляет
+	System ID	Системный ID
+	Tangential pressure	Тангенциальный нажим
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривая нажима и кнопки пера — системные настройки. Ни одна функция CFA4 пока не использует перо, поэтому здесь нечего настраивать.
+	This device is set up on its own page.	Это устройство настраивается на своей странице.
+	Tilt (X/Y)	Наклон (X/Y)
+	Timecode Sync…	Синхронизация таймкода…
+	USB ID	USB ID
+	{count} control device(s) found	Найдено устройств управления: {count}
+	{count} tablet device(s)	Устройств планшета: {count}
+	{count} tablet device(s) found	Найдено устройств планшета: {count}
