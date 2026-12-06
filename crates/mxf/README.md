@@ -33,6 +33,7 @@ Implemented from the SMPTE documents (editions used):
 | SMPTE RP 224 / RP 210 | registers | labels: data definitions, picture coding, essence containers, operational patterns; property labels of the primer pack (writer) |
 | SMPTE ST 330 | 2011 | basic UMIDs of the written packages |
 | SMPTE ST 429-3 / 429-4 | 2023 | D-Cinema track files (writer): OP-Atom frame wrapping, header metadata only in the header partition, UUID-based package UMIDs, channel assignment; JPEG 2000 picture mapping |
+| SMPTE ST 429-10 | 2008 | Stereoscopic picture track files (writer): left and right frames alternating, a pair per edit unit with no fill between them, the descriptor's sample rate twice the edit rate, the Stereoscopic Picture Sub-Descriptor (set 63h) |
 | SMPTE ST 429-18 | 2023 | Immersive audio track files (writer and reader): data element key, essence container, IAB data essence descriptor and sub-descriptor |
 | SMPTE ST 429-5 | 2023 | Timed text track files (reader and D-Cinema writer): TimedTextDescriptor (set 0x64) and TimedTextResourceSubDescriptor (set 0x65) with their dynamic properties, the clip-wrapped timed text element (item type 0x17), the timed text essence container label; also the IMF timed text track files of ST 2067-2 |
 | SMPTE ST 436-1 | 2013 (revision of 436M-2006) | ANC packets (reader): the ANC packet essence container (mapping 0Eh), frame-wrapped ANC elements (item 17h, element type 02h) and VI elements (element type 01h, VBI line essence container 0Dh, VBI Data Descriptor 5Bh, 1/8/10-bit sample codings), ANC structures with 8-bit and 10-bit payload codings and every Annex B padding scheme, the ANC Data Descriptor (set 5Ch) sample rate; writer: the ANC data track with 8-bit coded packets |
@@ -256,7 +257,11 @@ w.finish()?;
   the file package UMID from the asset UUID (`Umid::dcinema`). Pictures: JPEG 2000
   (`PictureCoding::J2k`, ST 422 container `02 0C 01`, the DCI 2K / 4K coding labels from Rsiz) in an
   RGBA descriptor (12-bit X'Y'Z', `PictureDesc::dcinema`, ST 428-1 transfer label) with a JPEG 2000
-  sub-descriptor (`J2kSubDescriptor`: SIZ and component sizing). Sound: Broadcast Wave with the
+  sub-descriptor (`J2kSubDescriptor`: SIZ and component sizing); `PictureDesc::stereo` makes it a
+  stereoscopic track file (ST 429-10, SD-04): pictures pushed left, right, left, …, two frame
+  elements per edit unit and index entry, sample rate twice the edit rate, the Stereoscopic
+  Picture Sub-Descriptor beside the JPEG 2000 one; a left frame without its right one fails
+  `finish`. Sound: Broadcast Wave with the
   ST 429-2 channel assignment label (`WriterConfig::channel_assignment`). Immersive audio
   (`WriterConfig::iab`, `MxfWriter::push_data`, ST 429-18, #343): one IABitstream frame per data
   element under the class 14 key `0E 09 06 01`, a data track, the IAB data essence descriptor

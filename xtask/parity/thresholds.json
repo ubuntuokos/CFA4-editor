@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "areas": {
+    "commands": { "present": 4, "exact": 0 },
     "effects": { "present": 161, "exact": 0 },
     "menus": { "present": 16, "exact": 0 },
     "panels": { "present": 24, "exact": 0 },

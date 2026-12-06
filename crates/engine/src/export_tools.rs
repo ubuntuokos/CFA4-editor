@@ -120,7 +120,7 @@ pub(crate) fn parse_file_for_tests(bytes: &[u8]) -> std::result::Result<(), Stri
 }
 
 fn parse_file(bytes: &[u8]) -> std::result::Result<PresetFile, String> {
-    let f: PresetFile = serde_json::from_slice(bytes).map_err(|e| format!("not an export preset file: {e}"))?;
+    let mut f: PresetFile = serde_json::from_slice(bytes).map_err(|e| format!("not an export preset file: {e}"))?;
     if !cfa4_project::legacy::format_matches(&f.format, FILE_FORMAT) {
         return Err(format!("not an export preset file (format `{}`)", f.format));
     }
@@ -129,6 +129,12 @@ fn parse_file(bytes: &[u8]) -> std::result::Result<PresetFile, String> {
     }
     if let Some(p) = f.presets.iter().find(|p| p.name.trim().is_empty()) {
         return Err(format!("a preset has no name ({:?})", p.category));
+    }
+    // Store the canonical 3D layout id, so an alias (`sbs`, `2d`) reads back the same everywhere.
+    for p in &mut f.presets {
+        if let Some(st) = cfa4_export::DcpStereo::from_name(&p.settings.dcp_stereo) {
+            p.settings.dcp_stereo = st.id().to_string();
+        }
     }
     Ok(f)
 }
@@ -224,6 +230,11 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let known = serde_json::to_value(&settings).map_err(|e| EngineError::Other(e.to_string()))?;
         if let Some(path) = unknown_key(&known, patch, "") {
             return Err(bad(cmd, format!("settings: unknown key `{path}` (see export.presets.get for the settings' keys)")));
+        }
+        // the nested `settings` path takes the value as written: store the canonical 3D layout id
+        // (`sbs` → `side-by-side`); an unknown name stays and is refused by the export's validation
+        if let Some(st) = cfa4_export::DcpStereo::from_name(&settings.dcp_stereo) {
+            settings.dcp_stereo = st.id().to_string();
         }
     }
     // flat overrides (the original file.exportMedia parameters and a few common ones)
@@ -373,6 +384,10 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "dcpAspect") {
         let a = cfa4_export::DcpAspect::from_name(v).ok_or_else(|| bad(cmd, "dcpAspect: flat | scope | full"))?;
         settings.dcp_aspect = a.id().to_string();
+    }
+    if let Some(v) = str_p(p, "dcpStereo") {
+        let st = cfa4_export::DcpStereo::from_name(v).ok_or_else(|| bad(cmd, "dcpStereo: off | side-by-side | over-under"))?;
+        settings.dcp_stereo = st.id().to_string();
     }
     if let Some(v) = str_p(p, "dcpContentKind") {
         let probe = ExportSettings { dcp_content_kind: v.to_string(), ..Default::default() };
@@ -1445,6 +1460,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
+        "dcpStereo": pr.settings.dcp_stereo,
         "dcpImmersive": pr.settings.dcp_immersive,
         "dcpIabSource": pr.settings.dcp_iab_source,
         "dcpIabFallback": pr.settings.dcp_iab_fallback,

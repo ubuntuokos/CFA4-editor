@@ -103,6 +103,135 @@ fn rates_containers_and_names() {
     assert!(sum.estimated_bytes > 200_000_000, "{}", sum.estimated_bytes);
 }
 
+/// SD-04: the 3D settings (ST 429-10): names, 2K only, 24/25/30 per eye, the summary and the
+/// DCNC `3D` content type.
+#[test]
+fn stereoscopic_settings() {
+    for st in DcpStereo::ALL {
+        assert_eq!(DcpStereo::from_name(st.id()), Some(st));
+    }
+    assert_eq!(DcpStereo::from_name("SBS"), Some(DcpStereo::SideBySide));
+    assert_eq!(DcpStereo::from_name("Over/Under"), Some(DcpStereo::OverUnder));
+    assert_eq!(DcpStereo::from_name(""), Some(DcpStereo::Off));
+    assert_eq!(DcpStereo::SideBySide.eye_size(3840, 1080), (1920, 1080));
+    assert_eq!(DcpStereo::OverUnder.eye_size(1920, 2160), (1920, 1080));
+    let r = |n, d| FrameRate::new(n, d);
+    let mut s = ExportSettings { format: Format::Dcp, dcp_stereo: "side-by-side".into(), ..Default::default() };
+    assert!(s.validate().is_ok());
+    assert_eq!(crate::dcp_out::dcp_export_rate(&s, r(48, 1)), r(30, 1), "48 per eye is not a 3D rate; 30 is the nearest");
+    assert_eq!(crate::dcp_out::dcp_export_rate(&s, r(24000, 1001)), r(24, 1));
+    let sum = s.summary(3840, 1080, r(24, 1), 48_000, Tick(TICKS_PER_SECOND));
+    assert!(sum.format.contains("3D"), "{}", sum.format);
+    assert!(sum.video.starts_with("1998x1080 (1.0), 24 fps"), "{}", sum.video);
+    assert!(crate::dcp_isdcf_name(&s, "Film", "20261129").starts_with("Film_FTR-1-3D_F_"));
+    s.dcp_resolution = "4k".into();
+    assert!(s.validate().is_err(), "no 4K 3D");
+    s.dcp_resolution.clear();
+    s.burn_captions = true;
+    assert!(s.validate().is_err(), "burned captions would sit on the packed frame");
+    s.burn_captions = false;
+    s.dcp_stereo = "anaglyph".into();
+    assert!(s.validate().is_err());
+    // not a DCP: the setting does nothing
+    let other = ExportSettings { format: Format::Imf, dcp_stereo: "side-by-side".into(), ..Default::default() };
+    assert_eq!(DcpStereo::of(&other), DcpStereo::Off);
+}
+
+/// A white 320×180 matte centred in a `w`×`h` sequence at 24 fps (its own size, black around).
+fn stereo_project(w: u32, h: u32) -> (Arc<Project>, ItemId, SourceMap) {
+    let mut p = Project::new("dcp-3d");
+    let r = FrameRate::new(24, 1);
+    let white = GeneratorSource::new(Generator::ColorMatte { color: [1.0, 1.0, 1.0, 1.0] }, 320, 180, r, Tick(2 * TICKS_PER_SECOND));
+    let info = white.info().clone();
+    let v = p.add_item(
+        &info.name.clone(),
+        Label::Iris,
+        ItemKind::Media(MediaClip {
+            media: MediaRef::Generator(white.generator.clone()),
+            info,
+            interpret: Default::default(),
+            mark_in: None,
+            mark_out: None,
+            markers: vec![],
+            offline: false,
+            proxy: None,
+            identity: None,
+        }),
+        None,
+    );
+    let seq = p.new_sequence("Stereo", SequenceSettings { width: w, height: h, frame_rate: r, ..Default::default() }, 1, 1, None);
+    let vi = p.make_track_item(v, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(48)), r).unwrap();
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(vi);
+    let mut m = SourceMap::default();
+    m.0.insert(v, Arc::new(white));
+    (Arc::new(p), seq, m)
+}
+
+/// SD-04: a side-by-side and an over/under sequence become stereoscopic DCPs (ST 429-10): the
+/// picture track file alternates left and right frames, each eye fitted into the container on
+/// its own, and the CPL has a MainStereoscopicPicture (FrameRate twice the edit rate) and no
+/// MainPicture.
+#[test]
+fn stereoscopic_packages() {
+    // the matte is centred: in a side-by-side frame it covers the inner half of each eye, in an
+    // over/under frame the bottom of the left (top) eye and the top of the right (bottom) eye
+    for (layout, (w, h)) in [("side-by-side", (640u32, 180u32)), ("over-under", (320, 360))] {
+        let (p, seq, m) = stereo_project(w, h);
+        let dir = tmp(&format!("3d-{layout}"));
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(24, 1).tick_of(3))),
+            dcp_content_kind: "test".into(),
+            dcp_stereo: layout.into(),
+            ..Default::default()
+        };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(r.frames, 3, "{layout}");
+        let pic = std::fs::read(file(&dir, "j2c_")).unwrap();
+        let mxf = cfa4_mxf::open(&pic).unwrap();
+        assert!(mxf.warnings.is_empty(), "{:?}", mxf.warnings);
+        let t = &mxf.tracks[0];
+        assert_eq!(t.edit_rate, cfa4_mxf::Rational::new(24, 1));
+        assert_eq!(t.duration, Some(3), "{layout}: three left/right pairs");
+        assert_eq!(t.samples.len(), 6, "{layout}");
+        for (k, frame) in (0..6).map(|i| (i, mxf.read_sample(&pic, 0, i).unwrap())) {
+            // the DCI cap counts both eyes: 250 Mbit/s over 48 images
+            assert!(frame.len() <= 250_000_000 / 8 / 48, "{layout} frame {k}: {}", frame.len());
+        }
+        let decode = |i: usize| cfa4_j2k::decode(&mxf.read_sample(&pic, 0, i).unwrap()).unwrap();
+        let (left, right) = (decode(2), decode(3));
+        assert_eq!((left.width, left.height), (1998, 1080));
+        let y = |img: &cfa4_j2k::Image, x: usize, row: usize| img.components[1].data[row * 1998 + x];
+        let white = 3960;
+        let near = |v: i32, want: i32| (v - want).abs() <= 8;
+        match layout {
+            "side-by-side" => {
+                // each 320×180 eye fitted into 1998×1080: 1920×1080 from x = 39; the matte is
+                // on the right half of the left eye and the left half of the right eye
+                assert!(near(y(&left, 1500, 540), white) && near(y(&left, 400, 540), 0), "{layout} left: {} {}", y(&left, 1500, 540), y(&left, 400, 540));
+                assert!(near(y(&right, 400, 540), white) && near(y(&right, 1500, 540), 0), "{layout} right: {} {}", y(&right, 400, 540), y(&right, 1500, 540));
+            }
+            _ => {
+                assert!(near(y(&left, 999, 900), white) && near(y(&left, 999, 200), 0), "{layout} left: {} {}", y(&left, 999, 900), y(&left, 999, 200));
+                assert!(near(y(&right, 999, 200), white) && near(y(&right, 999, 900), 0), "{layout} right: {} {}", y(&right, 999, 200), y(&right, 999, 900));
+            }
+        }
+        // the pillarbox bars of each eye stay black: the eyes are fitted one by one
+        assert!(near(y(&left, 10, 540), 0) && near(y(&right, 1990, 540), 0), "{layout} bars");
+        let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+        assert!(!cpl.contains("<MainPicture>"), "{layout}: ST 429-10 7.1");
+        let stereo = block(&cpl, "msp-cpl:MainStereoscopicPicture").expect("MainStereoscopicPicture");
+        assert!(cpl.contains("xmlns:msp-cpl=\"http://www.smpte-ra.org/schemas/429-10/2008/Main-Stereo-Picture-CPL\""));
+        assert_eq!(element(stereo, "EditRate"), Some("24 1"));
+        assert_eq!(element(stereo, "FrameRate"), Some("48 1"), "{layout}: the sample rate, both eyes");
+        assert_eq!(element(stereo, "Duration"), Some("3"));
+        // an extension element: after the standard assets (ST 429-7 AssetList)
+        assert!(cpl.find("<MainMarkers>") < cpl.find("<msp-cpl:MainStereoscopicPicture"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// 320×180 at 25 fps: a white matte over V1, a 440 Hz tone on A1.
 /// #309: the spoken language tag and the ISDCF (DCNC) package name.
 #[test]

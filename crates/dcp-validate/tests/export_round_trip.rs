@@ -150,6 +150,56 @@ fn cfa4_dcp_export_with_subtitles_passes() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// SD-04: a stereoscopic DCP (ST 429-10) from a side-by-side sequence: the native checks pass,
+/// the picture track file has two frames per edit unit, the CPL frame rate is twice the edit
+/// rate and the DCNC name says 3D.
+#[test]
+fn cfa4_stereoscopic_dcp_export_passes() {
+    let (p, seq, m) = project();
+    let mut p = Arc::unwrap_or_clone(p);
+    // the 320×180 sequence becomes a 640×180 side-by-side frame at 24 fps
+    {
+        let q = p.sequence_mut(seq).unwrap();
+        q.settings.width = 640;
+        q.settings.frame_rate = FrameRate::new(24, 1);
+    }
+    let p = Arc::new(p);
+    let dir = std::env::temp_dir().join(format!("cfa4-dcp-validate-3d-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: dir.to_string_lossy().into_owned(),
+        range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(24, 1).tick_of(4))),
+        dcp_content_kind: "test".into(),
+        dcp_stereo: "side-by-side".into(),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    // the package folder's DCNC name (what the export dialog proposes)
+    let name = cfa4_export::dcp_isdcf_name(&s, "Round Trip", "20261129");
+    assert!(name.contains("_TST-1-3D_"), "{name}");
+    let run = |profile: &str| NativeValidator.validate(&ValidationRequest::new(&dir, Profile::builtin(profile).unwrap()), &ValidationControl::new()).unwrap();
+    let quick = run("quick-scan");
+    assert_eq!(quick.verdict, Verdict::Pass, "{:?}", outcome(&quick));
+    let full = run("full-integrity");
+    assert_eq!(full.verdict, Verdict::Pass, "{:?}", outcome(&full));
+    let smpte = run("smpte-cinema");
+    let status = |rule: &str| smpte.findings.iter().filter(|f| f.rule == rule).map(|f| f.status).collect::<Vec<_>>();
+    assert_eq!(status(MXF_TRACK_FILES), [Status::Pass], "{:?}", outcome(&smpte));
+    assert_eq!(status(AUD_PCM), [Status::Pass], "{:?}", outcome(&smpte));
+    let fails: Vec<&str> = smpte.findings.iter().filter(|f| f.status == Status::Fail).map(|f| f.message.as_str()).collect();
+    assert!(fails.is_empty(), "{fails:?}");
+    // the CPL itself says stereoscopic (a mono CPL would also pass the rules above)
+    let cpl = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| std::fs::read_to_string(e.ok()?.path()).ok())
+        .find(|t| t.contains("CompositionPlaylist"))
+        .expect("a CPL in the package");
+    assert!(cpl.contains("MainStereoscopicPicture"), "CPL is not stereoscopic");
+    assert!(cpl.contains("429-10/2008/Main-Stereo-Picture-CPL"), "stereoscopic CPL namespace");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Rule and status of every finding, for assertion messages. The report text is not printed: it
 /// holds the package's ids, and test logs are not the place for them.
 fn outcome(r: &ValidationReport) -> Vec<(&str, Status)> {
