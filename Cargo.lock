@@ -1240,6 +1240,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-approval"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-apv"
 version = "0.10.0"
 dependencies = [
@@ -1507,6 +1516,7 @@ dependencies = [
  "cfa4-color",
  "cfa4-dirac",
  "cfa4-dnx",
+ "cfa4-dsd",
  "cfa4-dts",
  "cfa4-dv",
  "cfa4-evc",
@@ -1515,6 +1525,7 @@ dependencies = [
  "cfa4-frame",
  "cfa4-g729",
  "cfa4-h264",
+ "cfa4-h264enc",
  "cfa4-hap",
  "cfa4-hca",
  "cfa4-hevc",
@@ -1694,6 +1705,14 @@ name = "cfa4-docpath"
 version = "0.1.0"
 
 [[package]]
+name = "cfa4-dsd"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-dts"
 version = "0.10.0"
 dependencies = [
@@ -1815,6 +1834,7 @@ dependencies = [
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-dnx",
+ "cfa4-dsd",
  "cfa4-dvd",
  "cfa4-flac",
  "cfa4-frame",
@@ -1897,8 +1917,10 @@ name = "cfa4-ffmpeg"
 version = "0.10.0"
 dependencies = [
  "cfa4-color",
+ "cfa4-dng",
  "cfa4-frame",
  "cfa4-media",
+ "cfa4-metrics",
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",
@@ -1957,6 +1979,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-color",
  "cfa4-time",
+ "log",
  "rayon",
  "serde",
  "serde_json",
@@ -2310,6 +2333,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-motion"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-project",
+ "cfa4-time",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-mpa"
 version = "0.10.0"
 dependencies = [
@@ -2425,6 +2458,7 @@ dependencies = [
  "cfa4-color",
  "cfa4-export",
  "cfa4-frame",
+ "cfa4-gpu",
  "cfa4-h264",
  "cfa4-hevc",
  "cfa4-isobmff",
@@ -2438,6 +2472,15 @@ dependencies = [
  "log",
  "pollster 0.4.0",
  "wgpu",
+]
+
+[[package]]
+name = "cfa4-preview"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

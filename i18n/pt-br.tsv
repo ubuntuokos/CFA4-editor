@@ -5045,6 +5045,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Desligado: codificado conforme SMPTE ST 2019-1. Ligado: codificado como o FFmpeg grava DNx, para ferramentas baseadas em FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Saída do NVDEC em matrizes CUDA (driver NVIDIA 610 ou mais recente)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Saída do NVDEC em matrizes CUDA: o decodificador da NVIDIA grava cada imagem diretamente em uma matriz CUDA. Só é usada onde o driver (610 ou mais recente) e o fluxo permitem; caso contrário, e se a configuração falhar, o NVDEC funciona como antes.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Manter as imagens decodificadas na GPU (NVIDIA, renderização por GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Manter as imagens decodificadas na GPU: quando a renderização por GPU roda na placa NVIDIA que decodifica, cada imagem decodificada por hardware chega ao renderizador na memória da GPU em vez de passar pela memória do sistema. Onde isso não é possível (outra GPU, sem memória de GPU livre, um erro), a decodificação funciona como antes.
 	Average	Média
 	Preserve Luminance	Preservar luminância
 	Spill Suppress	Supressão de vazamento
@@ -5173,3 +5175,6 @@
 	{n} regions removed	{n} regiões removidas
 	{n} silent regions, {s} s in all	{n} regiões silenciosas, {s} s no total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duração
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (taxa do SACD)
