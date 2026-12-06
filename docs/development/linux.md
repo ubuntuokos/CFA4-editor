@@ -196,7 +196,7 @@ machine with network access:
 ```bash
 python3 -m pip download --no-deps --only-binary=:all: --platform manylinux_2_34_x86_64 \
   --python-version 3.13 --implementation cp -d /path/to/wheels \
-  pyside6-essentials==6.12.0 pyside6-addons==6.12.0 shiboken6==6.12.0
+  pyside6-essentials==6.12.1 pyside6-addons==6.12.1 shiboken6==6.12.1
 export CFA4_PYSIDE6_WHEELS=/path/to/wheels
 ```
 
