@@ -41,6 +41,12 @@ const IMPLEMENTED: &[&str] = &[
     MARK_MARKERS,
     SUB_DOCUMENTS,
     NAME_ISDCF,
+    RDD52_PICTURE,
+    RDD52_TLM,
+    RDD52_SOUND,
+    RDD52_COMPOSITION,
+    RDD52_PACKING_LIST,
+    RDD52_ENCRYPTION,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -182,6 +188,12 @@ impl Run<'_> {
             MARK_MARKERS,
             SUB_DOCUMENTS,
             NAME_ISDCF,
+            RDD52_PICTURE,
+            RDD52_TLM,
+            RDD52_SOUND,
+            RDD52_COMPOSITION,
+            RDD52_PACKING_LIST,
+            RDD52_ENCRYPTION,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -303,12 +315,16 @@ impl Run<'_> {
     /// parsing IAB every frame, so each runs only when the profile asks for it.
     fn audio(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK].iter().any(|r| profile.contains(r)) {
+        if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND].iter().any(|r| profile.contains(r)) {
             return;
         }
-        let Some(a) = crate::audio::check(cpls, files, profile.contains(AUD_LOUDNESS), profile.contains(IAB_TRACK), self.control) else { return };
+        let Some(a) =
+            crate::audio::check(cpls, files, profile.contains(AUD_LOUDNESS), profile.contains(IAB_TRACK), profile.contains(RDD52_SOUND), self.control)
+        else {
+            return;
+        };
         if cpls.is_empty() {
-            for r in [AUD_PCM, AUD_LOUDNESS, IAB_TRACK] {
+            for r in [AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND] {
                 self.findings.push(Finding::new(r, Status::Unchecked, "no composition playlist was read"));
             }
         }
@@ -319,16 +335,20 @@ impl Run<'_> {
         if let Some(i) = a.iab {
             self.rule(IAB_TRACK, i);
         }
+        if let Some(r) = a.rdd52 {
+            self.rule(RDD52_SOUND, r);
+        }
     }
 
     /// DCP-06: the track files and picture codestreams. Only a profile with one of its rules reads
     /// the track files, and only one with `DCP.J2K.001` reads every frame.
     fn media(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT].iter().any(|r| profile.contains(r)) {
+        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM].iter().any(|r| profile.contains(r)) {
             return;
         }
-        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), self.control) else { return };
+        let rdd52 = (profile.contains(RDD52_PICTURE), profile.contains(RDD52_TLM));
+        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, self.control) else { return };
         if cpls.is_empty() {
             for r in [MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT] {
                 self.findings.push(Finding::new(r, Status::Unchecked, "no composition playlist was read"));
@@ -339,6 +359,12 @@ impl Run<'_> {
             self.rule(J2K_CODESTREAM, j);
         }
         self.rule(PIC_FORMAT, m.pic);
+        if let Some(r) = m.rdd52_pic {
+            self.rule(RDD52_PICTURE, r);
+        }
+        if let Some(r) = m.rdd52_tlm {
+            self.rule(RDD52_TLM, r);
+        }
     }
 
     /// Records a pure rule's result: its findings, and its pass message when it has none.
@@ -401,6 +427,16 @@ impl Run<'_> {
         self.rule(CPL_DURATIONS, integrity::durations(cpls));
         self.rule(CPL_REEL_SYNC, integrity::reel_sync(cpls));
         self.rule(MARK_MARKERS, integrity::markers(cpls));
+        // ISDCF-01: the RDD 52 document rules (only the rdd52-bv21 profile has them)
+        if self.request.profile.contains(RDD52_COMPOSITION) {
+            self.rule(RDD52_COMPOSITION, crate::rdd52::compositions(cpls));
+        }
+        if self.request.profile.contains(RDD52_PACKING_LIST) {
+            self.rule(RDD52_PACKING_LIST, crate::rdd52::packing_lists(pkls, cpls));
+        }
+        if self.request.profile.contains(RDD52_ENCRYPTION) {
+            self.rule(RDD52_ENCRYPTION, crate::rdd52::encryption(cpls));
+        }
     }
 
     /// Compositions among the asset map's XML files that no packing list names.

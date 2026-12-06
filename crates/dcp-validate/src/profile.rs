@@ -29,8 +29,17 @@ pub struct Profile {
 }
 
 /// The ids of the built-in profiles.
-pub const BUILTIN: &[&str] =
-    &["quick-scan", "full-integrity", "smpte-cinema", "interop-cinema", "subtitle-accessibility", "audio-quality", "security", "delivery-preflight"];
+pub const BUILTIN: &[&str] = &[
+    "quick-scan",
+    "full-integrity",
+    "smpte-cinema",
+    "interop-cinema",
+    "subtitle-accessibility",
+    "audio-quality",
+    "security",
+    "delivery-preflight",
+    "rdd52-bv21",
+];
 
 const QUICK: &[&str] = &[AM_PRESENT, AM_DOCUMENT, AM_PATH_SAFE, AM_FILE_EXISTS, PKL_DOCUMENT, CPL_DOCUMENT];
 const INTEGRITY: &[&str] =
@@ -56,6 +65,11 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("delivery-preflight", 1, "first version (DCP-03)"),
     ("delivery-preflight", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("delivery-preflight", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
+    (
+        "rdd52-bv21",
+        1,
+        "first version (ISDCF-01): the SMPTE cinema rules plus RDD 52 picture formats, TLM, 48 kHz sound, composition, packing list and encryption rules",
+    ),
 ];
 
 /// The profile file format.
@@ -114,9 +128,16 @@ impl Profile {
             return None;
         }
         // version 1 of the cinema profiles had no DCP.PIC.001
-        let cinema: Vec<&str> = CINEMA.iter().copied().filter(|r| version >= 2 || *r != PIC_FORMAT).collect();
+        let newer = id == "rdd52-bv21"; // born with every rule of the other profiles' latest version
+        let cinema: Vec<&str> = CINEMA.iter().copied().filter(|r| newer || version >= 2 || *r != PIC_FORMAT).collect();
         // DCP.AM.007 came with full-integrity v2 and with v3 of the profiles that also had DCP.PIC.001
-        let unlisted_from = if id == "full-integrity" { 2 } else { 3 };
+        let unlisted_from = if newer {
+            1
+        } else if id == "full-integrity" {
+            2
+        } else {
+            3
+        };
         let integrity: Vec<&str> = INTEGRITY.iter().copied().filter(|r| version >= unlisted_from || *r != AM_UNLISTED).collect();
         let (title, standard, required, optional): (&str, Option<Standard>, Vec<&str>, Vec<&str>) = match id {
             "quick-scan" => ("Quick Scan", None, QUICK.to_vec(), vec![]),
@@ -131,6 +152,12 @@ impl Profile {
                 None,
                 [QUICK, &integrity, &cinema].concat(),
                 vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES],
+            ),
+            "rdd52-bv21" => (
+                "SMPTE RDD 52 (Bv2.1)",
+                Some(Standard::Smpte),
+                [QUICK, &integrity, &cinema, &[RDD52_PICTURE, RDD52_TLM, RDD52_SOUND, RDD52_COMPOSITION, RDD52_PACKING_LIST, RDD52_ENCRYPTION]].concat(),
+                vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF],
             ),
             _ => return None,
         };
