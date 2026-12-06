@@ -286,7 +286,7 @@ pub type SharedSource = Arc<dyn MediaSource>;
 
 /// File extensions we recognise at import (the media browser filters on these).
 pub const STILL_EXTENSIONS: &[&str] =
-    &["png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2"];
+    &["png", "jpg", "jpeg", "mpo", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2"];
 /// Stills that only an optional backend decodes (RW2 through FFmpeg): imported one by one, never
 /// as image-sequence frames, which the built-in raster decoder reads.
 pub const BACKEND_STILL_EXTENSIONS: &[&str] = &["rw2"];

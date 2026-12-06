@@ -163,6 +163,7 @@ static ROWS: &[Row] = &[
             "stills, through the optional FFmpeg backend (the mosaic), developed by `crates/dng` with a user-installed DNG camera profile; not the RawFormat 4 of older bodies",
         ),
     ),
+    image("JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO", &["media"], Ported, Sw("HDR rendition as linear float; .mpo: first picture")),
     audio("PCM (WAV, AIFF, BWF)", &[], Own, Sw(""), Fmt(Format::Wav)),
     audio("AAC", &["aac"], Ported, Sw("LC, HE core, LATM, USAC"), Fmt(Format::Aac)),
     audio("AC-3 / E-AC-3", &["ac3"], Own, Sw(""), AudioTrack("AC-3 audio in video exports")),
