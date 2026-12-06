@@ -381,6 +381,6 @@ fn the_limit_also_bounds_the_dsd_planes_a_layout_adds() {
     let mut file = dff::write(&dsd).unwrap();
     let at = file.windows(4).position(|w| w == b"CHNL").unwrap() + 14;
     file[at..at + 4].copy_from_slice(b"LFE ");
-    assert_eq!(crate::read_within(&file, 50), Err(Error::TooLong(50)));
+    assert_eq!(crate::read_within(&file, 50), Err(Error::TooLarge(200)));
     assert_eq!(crate::read_within(&file, 96).unwrap().channels.len(), 6);
 }

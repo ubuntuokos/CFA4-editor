@@ -45,6 +45,8 @@ pub enum Error {
     Empty,
     #[error("the DSD file decodes to more than {0} PCM samples")]
     TooLong(u64),
+    #[error("the DSD file's channels would take more than {0} bytes in memory")]
+    TooLarge(u128),
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
@@ -98,10 +100,11 @@ pub fn read(bytes: &[u8]) -> Result<Dsd> {
     read_within(bytes, u64::MAX)
 }
 
-/// [`read`], refusing ([`Error::TooLong`]) a file whose decimated PCM ([`decimate::to_pcm`]),
-/// counted over the channels after the layout is normalised, would exceed `max_pcm_samples`, or
+/// [`read`], refusing a file whose decimated PCM ([`decimate::to_pcm`]),
+/// counted over the channels after the layout is normalised, would exceed `max_pcm_samples` ([`Error::TooLong`]), or
 /// whose DSD planes after the layout is normalised would take more bytes than that PCM may
-/// (`4 × max_pcm_samples`, one `f32` each; at DSD512 a plane is larger than its PCM). Checked
+/// (`4 × max_pcm_samples`, one `f32` each; at DSD512 a plane is larger than its PCM;
+/// [`Error::TooLarge`]). Checked
 /// before the layout adds any channel.
 pub fn read_within(bytes: &[u8], max_pcm_samples: u64) -> Result<Dsd> {
     match bytes.get(..4) {
@@ -120,9 +123,11 @@ pub fn pcm_samples(channels: usize, samples: u64, rate: u32) -> u128 {
 /// Refuses `channels` planes of `samples` bits at `rate` whose decimated PCM would exceed
 /// `max_pcm_samples`, or whose DSD bytes would exceed `4 × max_pcm_samples` ([`read_within`]).
 pub(crate) fn check_pcm_size(channels: usize, samples: u64, rate: u32, max_pcm_samples: u64) -> Result<()> {
-    let dsd_bytes = u128::from(samples.div_ceil(8)) * channels as u128;
-    if pcm_samples(channels, samples, rate) > u128::from(max_pcm_samples) || dsd_bytes > u128::from(max_pcm_samples) * 4 {
+    let max_dsd_bytes = u128::from(max_pcm_samples) * 4;
+    if pcm_samples(channels, samples, rate) > u128::from(max_pcm_samples) {
         Err(Error::TooLong(max_pcm_samples))
+    } else if u128::from(samples.div_ceil(8)) * channels as u128 > max_dsd_bytes {
+        Err(Error::TooLarge(max_dsd_bytes))
     } else {
         Ok(())
     }
