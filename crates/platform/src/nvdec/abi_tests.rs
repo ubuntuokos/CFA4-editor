@@ -176,3 +176,26 @@ fn cuda_array_layouts_match_the_header() {
     assert_eq!((CU_MEMORYTYPE_HOST, CU_MEMORYTYPE_ARRAY), (1, 3));
     assert_eq!(MAX_NUM_REGISTERED_DECODE_SURFACES, 32);
 }
+
+/// CUDA external memory (CFA4-GPU-INTEROP-001), generated with GCC from nv-codec-headers
+/// `n13.1.15.0` `dynlink_cuda.h` (Linux LP64).
+#[test]
+fn external_memory_layouts_match_the_header() {
+    assert_eq!((size_of::<CUDA_EXTERNAL_MEMORY_HANDLE_DESC>(), align_of::<CUDA_EXTERNAL_MEMORY_HANDLE_DESC>()), (104, 8));
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_HANDLE_DESC, type_), 0);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_HANDLE_DESC, handle), 8);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_HANDLE_DESC, size), 24);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_HANDLE_DESC, flags), 32);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_HANDLE_DESC, reserved), 36);
+    assert_eq!((size_of::<CUDA_EXTERNAL_MEMORY_BUFFER_DESC>(), align_of::<CUDA_EXTERNAL_MEMORY_BUFFER_DESC>()), (88, 8));
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_BUFFER_DESC, size), 8);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_BUFFER_DESC, flags), 16);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_BUFFER_DESC, reserved), 20);
+    assert_eq!((size_of::<CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC>(), align_of::<CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC>()), (120, 8));
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC, arrayDesc), 8);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC, numLevels), 48);
+    assert_eq!(offset_of!(CUDA_EXTERNAL_MEMORY_MIPMAPPED_ARRAY_DESC, reserved), 52);
+    assert_eq!((size_of::<CUuuid>(), align_of::<CUuuid>()), (16, 1));
+    assert_eq!(CU_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD, 1);
+    assert_eq!(CU_MEMORYTYPE_DEVICE, 2);
+}

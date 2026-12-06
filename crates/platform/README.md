@@ -46,16 +46,31 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   in the parser's sequence callback, decodes in its picture callback, and reads each displayed
   picture back (NV12 / P016) through the CUDA driver into the same planes as the other backends.
   **CUDA-array output** (`nvdec/opaque.rs`, CFA4-NVDEC-CUARRAY-001): with
-  `set_nvdec_cuda_array_output(true)` (which also overrides it off) or `CFA4_NVDEC_CUDA_ARRAY=1`
-  when the setter was not called, a decoder writes into CUDA
+  Settings ▸ Media & Playback ▸ Decoding & Encoding ▸ "NVDEC output into CUDA arrays" (`playback.nvdecCudaArray`, the engine
+  sets `cfa4_codecs::hw::set_nvdec_cuda_array`), `set_nvdec_cuda_array_output(true)` (both also
+  switch it off), or `CFA4_NVDEC_CUDA_ARRAY=1` where nothing set the switch (the CLI's
+  `bench-decode`), a decoder writes into CUDA
   arrays it registered (Video Codec SDK 13.1 opaque output: `cuvidRegisterDecodeSurfaces`,
   `cuvidDecodePictureAsync`) and each picture is copied out of its array's two planes. It is used
   only on a driver of 610 or newer (`/proc/driver/nvidia/version`) whose decoder offers the opaque
   NV12 / P016 output for the stream, with at most 32 surfaces; otherwise, and on any failure while
-  setting it up, the pitch-linear surfaces are used. Off by default until the measurement on the
-  reference machine (`scripts/dev/measure-nvdec-cuarray.sh`) shows it is faster;
-  `nvdec_cuda_array_output()` counts the pictures read out of CUDA arrays; `cfa4-cli bench-decode`
+  setting it up, the pitch-linear surfaces are used. Off by default: on the reference machine (RTX A4000, driver 615.71.09;
+  `scripts/dev/measure-nvdec-cuarray.sh`, `docs/audit/nvdec-cuarray-measure-20261128T212118Z.md`) its
+  samples are bit-identical to the pitch-linear path but, with the copy back to the host, it is 5–14 %
+  slower; it pays off only with GPU interop (a separate plan);
+  `nvdec_cuda_array_output()` counts the pictures read out of CUDA arrays; `perf.stats`
+  `decode.hardware.nvdecCudaArray` has whether new decoders try it (`enabled`, the setting or the
+  environment variable), the live decoders by the output they actually use (`decoders.cudaArray`,
+  `decoders.pitchLinear`) and that count (`frames`); `cfa4-cli bench-decode`
   prints the decoder counters of its run, and `--hash` the SHA-256 of the decoded samples.
+  **CUDA ↔ Vulkan interop** (`interop/`, CFA4-GPU-INTEROP-001; M0 so far): `interop::vulkan` finds a
+  wgpu adapter's Vulkan device UUID (the same bytes as CUDA's `cuDeviceGetUuid`) and allocates a wgpu
+  buffer on memory exported as an opaque file descriptor (wgpu's `VULKAN_EXTERNAL_MEMORY_FD`);
+  `interop::cuda` imports it (`cuImportExternalMemory`, mapped buffer) and copies device to device.
+  `interop::probe` (`cfa4-cli gpu-interop-probe`, `scripts/dev/probe-gpu-interop.sh` on the reference
+  machine) checks that a decoded NVDEC picture reaches the wgpu buffer bit for bit through that copy
+  (B1), with rows padded to 256 bytes so a later buffer → texture copy takes them, and whether the
+  driver maps imported memory as a decoder CUDA array (B2). Nothing in playback uses it yet.
   The factory goes in front of VA-API's: what NVDEC declines still reaches VA-API (another GPU),
   then the software decoders. With both registered, `perf.stats` names NVDEC as the hardware
   backend, also for the streams VA-API decodes. The callback state is a `Box::into_raw` allocation
