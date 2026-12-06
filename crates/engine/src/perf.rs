@@ -11,6 +11,7 @@ pub fn decode_json() -> Value {
     let g = cfa4_codecs::gop_stats();
     let hw = cfa4_codecs::hw::hw_stats();
     let nvdec_outputs = cfa4_codecs::hw::nvdec_outputs();
+    let (interop_frames, interop_fallbacks) = cfa4_codecs::hw::gpu_interop_counts();
     json!({
         "requests": g.hits + g.misses,
         "cacheHits": g.hits,
@@ -53,6 +54,15 @@ pub fn decode_json() -> Value {
                 "enabled": cfa4_codecs::hw::nvdec_cuda_array_wanted(),
                 "decoders": {"cudaArray": nvdec_outputs.0, "pitchLinear": nvdec_outputs.1},
                 "frames": cfa4_codecs::hw::nvdec_cuda_array_frames(),
+            },
+            // decoded pictures kept on the GPU (CFA4-GPU-INTEROP-001): whether hardware decoders
+            // try it (the setting, else CFA4_GPU_INTEROP=1), the pictures handed to the GPU
+            // compositor in GPU memory, and those read back to the host although that was wanted
+            // (another GPU, every slot taken, an error)
+            "gpuInterop": {
+                "enabled": cfa4_codecs::hw::gpu_interop_wanted(),
+                "frames": interop_frames,
+                "fallbacks": interop_fallbacks,
             },
         },
     })
@@ -131,6 +141,8 @@ mod tests {
         let nv = &v["decode"]["hardware"]["nvdecCudaArray"];
         assert!(nv["enabled"].is_boolean() && nv["frames"].is_number(), "{nv}");
         assert!(nv["decoders"]["cudaArray"].is_number() && nv["decoders"]["pitchLinear"].is_number(), "{nv}");
+        let gi = &v["decode"]["hardware"]["gpuInterop"];
+        assert!(gi["enabled"].is_boolean() && gi["frames"].is_number() && gi["fallbacks"].is_number(), "{gi}");
         for k in ["frames", "sessions", "declined"] {
             assert!(v["export"]["hardware"][k].is_number(), "export.hardware.{k} in {v}");
         }

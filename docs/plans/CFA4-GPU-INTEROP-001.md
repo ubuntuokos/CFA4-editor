@@ -123,3 +123,10 @@ visszaadott rés csak a kompozitor olvasásai utáni sor-beküldés után íród
 CUDA-tömbös kimenet fut, vagy hiba van, a kép a mai úton jön (`gpu_interop_counts`). A kompozitor eszközének
 megnyitása előtt nem dől el semmi, később újra próbálja.
 
+P5 (M4, M5): beállítás `playback.gpuInterop` („Keep decoded pictures on the GPU (NVIDIA, GPU rendering)”, a Qt6 GUI
+Media & Playback ▸ Decoding & Encoding oldalán, automation id `settings.playback.gpuInterop`, alapból ki) magyarázó
+megjegyzéssel, fordítás mind a 32 kész nyelvre; `perf.stats` `decode.hardware.gpuInterop` (`enabled`, `frames`,
+`fallbacks`). A `CFA4_GPU_INTEROP=1` csak beállítást nem alkalmazó folyamatokban (pl. `bench-decode`) dönt; a munkamenet
+a beállítást alkalmazza. `scripts/dev/measure-gpu-interop.sh`: N3 (PNG-export bájtra azonos a két módban, a futás a
+várt úton) és N6 (H.264/NVENC export, váltakozó sorrend). A G4 döntés a jelentés után.
+

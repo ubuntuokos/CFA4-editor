@@ -353,6 +353,7 @@ engine behaviour without a window.
 | Export to H.264 + AAC on the CPU (1080p clip through `file.exportMedia`, wall time per run, `--keep out.mp4` to compare files) | `cargo run --release -p cfa4-engine --example bench_export -- --runs 7` |
 | Decode a real file through the media stack | `cargo run --release -p cfa4-cli -- bench-decode file.mp4 --frames 120` (`--hash`: SHA-256 of the decoded samples, to compare decoders bit for bit) |
 | CUDA ↔ Vulkan interop feasibility (NVIDIA; CFA4-GPU-INTEROP-001 M0) | `cargo run --release -p cfa4-cli -- gpu-interop-probe file.mp4 --frames 8` (one file); on the reference machine `bash scripts/dev/probe-gpu-interop.sh` writes `docs/audit/gpu-interop-probe-<time>.md` |
+| Decoded pictures kept on the GPU vs through the host (NVIDIA; CFA4-GPU-INTEROP-001 N3/N6) | on the reference machine `bash scripts/dev/measure-gpu-interop.sh [--identity-only]` writes `docs/audit/gpu-interop-{identity,measure}-<time>.md`; by hand: `cfa4-cli run` with `prefs.set` `playback.gpuInterop`, `file.import`, `file.newSequenceFromClip`, `file.exportMedia` (`"settings":{"gpuRendering":"auto"}`), `perf.stats` (`decode.hardware.gpuInterop`) |
 | Coding-tool coverage of the fixtures | `cargo test --release -p cfa4-h264 --test conformance coverage_report -- --ignored --nocapture` (same for `hevc`) |
 | **Whole-app suite**: decode fps per codec, playback, scrubbing, timeline UI, export, project save/open, peak RSS | `cargo xtask bench` ([performance.md](performance.md)) |
 

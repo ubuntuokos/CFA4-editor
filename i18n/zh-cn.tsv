@@ -5033,6 +5033,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	关：按 SMPTE ST 2019-1 编码。开：按 FFmpeg 写入 DNx 的方式编码，供基于 FFmpeg 的工具使用。
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC 输出到 CUDA 数组（NVIDIA 驱动 610 或更新版本）
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC 输出到 CUDA 数组：NVIDIA 解码器将每幅图像直接写入 CUDA 数组。仅在驱动（610 或更新版本）和码流允许时使用；否则，或在设置失败时，NVDEC 按原方式工作。
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	将解码后的画面保留在 GPU 上（NVIDIA，GPU 渲染）
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	将解码后的画面保留在 GPU 上：当 GPU 渲染运行在负责解码的同一块 NVIDIA 显卡上时，每个硬件解码的画面都在 GPU 显存中交给渲染器，而不经过系统内存。无法做到时（其他 GPU、没有空闲显存、出错），解码照常进行。
 	Average	平均
 	Preserve Luminance	保留亮度
 	Spill Suppress	溢色抑制
