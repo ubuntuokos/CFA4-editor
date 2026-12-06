@@ -140,6 +140,8 @@ szabadalommal védett formátumot.
 | QDesign Music 2 (QDM2) | dekódolás; QuickTime-fájlok olvasása | `crates/qdm2` (az FFmpeg QDM2-dekódolójának portja) | alap | függőben | | |
 | AMR-NB, AMR-WB | dekódolás | `crates/amr` (az opencore-amr portja) | alap | függőben | | |
 | Musepack SV7, SV8 | dekódolás; `.mpc` fájlok olvasása | `crates/musepack` (a libmpcdec portja) | alap | függőben | | |
+| WavPack | dekódolás; `.wv` és Matroska (`A_WAVPACK4`) olvasása | `crates/wavpack` (az FFmpeg portja) | alap | függőben | | |
+| Monkey's Audio (APE) | dekódolás; `.ape` fájlok olvasása | `crates/ape` (az FFmpeg portja) | alap | függőben | | |
 
 ## Konténerek
 
