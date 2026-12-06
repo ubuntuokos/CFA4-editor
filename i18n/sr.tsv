@@ -5035,6 +5035,8 @@ export.summary	Low	низак
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Искључено: кодирано према SMPTE ST 2019-1. Укључено: кодирано онако како FFmpeg записује DNx, за алате засноване на FFmpeg-у.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Излаз NVDEC-а у CUDA низове (NVIDIA управљачки програм 610 или новији)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Излаз NVDEC-а у CUDA низове: NVIDIA декодер сваку слику уписује директно у CUDA низ. Користи се само тамо где то дозвољавају управљачки програм (610 или новији) и ток; иначе, и ако подешавање не успе, NVDEC ради као раније.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Задржи декодиране слике на GPU-у (NVIDIA, рендеровање на GPU-у)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Задржи декодиране слике на GPU-у: када рендеровање на GPU-у ради на NVIDIA картици која декодира, свака хардверски декодирана слика стиже до рендерера у меморији GPU-а уместо преко системске меморије. Где то није могуће (други GPU, нема слободне меморије GPU-а, грешка), декодирање ради као раније.
 	Average	Просек
 	Preserve Luminance	Сачувај осветљеност
 	Spill Suppress	Потискивање преливања
@@ -5163,3 +5165,6 @@ export.summary	Low	низак
 	{n} regions removed	Уклоњено области: {n}
 	{n} silent regions, {s} s in all	Тихих области: {n}, укупно {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дужина {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битни DSD на 2,8224 MHz (SACD фреквенција)

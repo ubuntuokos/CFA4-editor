@@ -200,6 +200,8 @@ fn to_picture(f: &VideoFrame) -> Option<Picture> {
     let (planes, chroma, bit_depth) = match &f.data {
         PixelData::Yuv8 { planes, chroma, .. } => (planes.iter().map(|p| p.iter().map(|&v| u16::from(v)).collect()).collect(), *chroma, 8),
         PixelData::Yuv16 { planes, chroma, bits, .. } => (planes.iter().map(|p| p.to_vec()).collect(), *chroma, *bits),
+        // a hardware-decoded base on the GPU: enhanced from its host copy
+        PixelData::Gpu(_) => return to_picture(&f.host()),
         _ => return None,
     };
     Some(Picture { width: f.width, height: f.height, bit_depth, chroma: lcevc_chroma(chroma), planes })

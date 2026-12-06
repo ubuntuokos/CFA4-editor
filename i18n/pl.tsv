@@ -5035,6 +5035,8 @@ export.summary	Low	niska
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Wyłączone: kodowanie zgodnie z SMPTE ST 2019-1. Włączone: kodowanie tak, jak FFmpeg zapisuje DNx, dla narzędzi opartych na FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Wyjście NVDEC do tablic CUDA (sterownik NVIDIA 610 lub nowszy)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Wyjście NVDEC do tablic CUDA: dekoder NVIDIA zapisuje każdy obraz bezpośrednio do tablicy CUDA. Jest używane tylko tam, gdzie pozwalają na to sterownik (610 lub nowszy) i strumień; w przeciwnym razie, a także gdy konfiguracja się nie powiedzie, NVDEC działa jak dotąd.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Zachowuj zdekodowane obrazy na GPU (NVIDIA, renderowanie GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Zachowuj zdekodowane obrazy na GPU: gdy renderowanie GPU działa na karcie NVIDIA, która dekoduje, każdy obraz zdekodowany sprzętowo trafia do renderera w pamięci GPU zamiast przez pamięć systemową. Gdy to niemożliwe (inny GPU, brak wolnej pamięci GPU, błąd), dekodowanie działa jak dotąd.
 	Average	Średnia
 	Preserve Luminance	Zachowaj luminancję
 	Spill Suppress	Tłumienie rozlewu
@@ -5163,3 +5165,6 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitowe DSD przy 2,8224 MHz (częstotliwość SACD)

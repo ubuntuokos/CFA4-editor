@@ -137,6 +137,18 @@ fn choose_adapter_with(instance: &wgpu::Instance, selector: Option<AdapterSelect
     pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default())).ok()
 }
 
+/// The shared off-screen device: instance, device, queue, and whether it is a software rasteriser.
+type Shared = (wgpu::Instance, wgpu::Device, wgpu::Queue, bool);
+// `None` is kept too: a machine without an adapter does not search again on every export
+static SHARED: std::sync::OnceLock<Option<Shared>> = std::sync::OnceLock::new();
+
+/// The shared off-screen device and its queue, once something opened it (an export, the Qt
+/// monitors' renderer) and when it is a hardware adapter: the device hardware decoders write
+/// their pictures into (CFA4-GPU-INTEROP-001). Never opens the device itself.
+pub fn shared_device() -> Option<(wgpu::Device, wgpu::Queue)> {
+    SHARED.get()?.as_ref().filter(|s| !s.3).map(|s| (s.1.clone(), s.2.clone()))
+}
+
 pub struct ExportRenderer {
     _instance: wgpu::Instance,
     #[expect(dead_code, reason = "kept for future frame-accuracy flows (readback fences)")]
@@ -151,8 +163,6 @@ impl ExportRenderer {
     /// The off-screen device, or `None` when this host has no usable adapter or this build no
     /// wgpu backend.
     pub fn new() -> Option<Self> {
-        // `None` is kept too: a machine without an adapter does not search again on every export
-        static SHARED: std::sync::OnceLock<Option<(wgpu::Instance, wgpu::Device, wgpu::Queue, bool)>> = std::sync::OnceLock::new();
         let (instance, device, queue, software) = SHARED
             .get_or_init(|| {
                 // A build without a wgpu backend for this platform (`cargo build -p cfa4-cli`

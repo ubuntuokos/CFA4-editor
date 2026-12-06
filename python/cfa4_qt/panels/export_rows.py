@@ -2,8 +2,8 @@
 sections): Frame Rate, Field Order, Aspect, the H.264 Profile and Level (H.265 and AV1: the
 profile and the encoder, as text), Quality (CRF), Maximum Bitrate (Mbps), Key Frame Distance (off,
 or every so many frames), GPU Rendering, Render at Maximum Depth, Use Maximum Render Quality;
-Sample Rate, Channels, Sample Size (the sizes the codec and container cannot store greyed out,
-saying why) and the FLAC Compression Level.
+Sample Rate (DSD (DSF): the DSD rate instead), Channels, Sample Size (the sizes the codec and
+container cannot store greyed out, saying why) and the FLAC Compression Level.
 
 Each row shows the resolved setting (``export.resolve``'s camelCase ``settings``; ``audio`` keeps
 its snake_case keys) until the user changes it, and only a changed row goes into the
@@ -38,7 +38,17 @@ PARS: tuple[tuple[str, Any], ...] = (
 H264_PROFILES = (("Baseline", "baseline"), ("Main", "main"), ("High", "high"))
 H264_LEVELS: tuple[tuple[str, Any], ...] = ((N_("Auto"), None),) + tuple((f"{lv // 10}.{lv % 10}", lv) for lv in (30, 31, 32, 40, 41, 42, 50, 51, 52, 60, 61, 62))
 SAMPLE_RATES: tuple[tuple[str, Any], ...] = ((N_("Match Source"), None),) + tuple((f"{r} Hz", r) for r in (32_000, 44_100, 48_000, 96_000))
+# DSD (DSF): the DSD rate as a multiple of 44.1 kHz (egui's export.audio.dsdRate)
+DSD_RATES: tuple[tuple[str, Any], ...] = (("DSD64 (2.8224 MHz)", 64), ("DSD128 (5.6448 MHz)", 128))
 CHANNELS = ((N_("Mono"), 1), (N_("Stereo"), 2), ("5.1", 6))
+
+
+def dsd_multiple(value: Any) -> Any:
+    """The DSD rate the engine exports for a stored ``audio.dsd`` (its ``dsd_multiple``: 96 and
+    up is DSD128, else DSD64), so the dialog shows what is written. Non-numbers are kept."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return value
+    return 128 if value >= 96 else 64
 # Sample Size: (label, (bits, float))
 SAMPLE_SIZES: tuple[tuple[str, Any], ...] = ((N_("16 bit"), "16"), (N_("24 bit"), "24"), (N_("32 bit"), "32"), (N_("32 bit float"), "32f"))
 MP4_VIDEO = {"h264", "hevc", "av1"}
@@ -154,6 +164,7 @@ class ExportRows(QObject):
         self.max_quality = QCheckBox(tr("Use Maximum Render Quality"), parent)
         self.max_quality.setObjectName("export.video.maxQuality")
         self.sample_rate = _combo(parent, "export.audio.sampleRate", SAMPLE_RATES)
+        self.dsd_rate = _combo(parent, "export.audio.dsdRate", DSD_RATES, translate=False)
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
         self.flac_level = QSpinBox(parent)
@@ -192,6 +203,8 @@ class ExportRows(QObject):
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
             combo_row("sampleRate", self.sample_rate, ("audio", "sample_rate")),
+            Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
+                lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
             combo_row("channels", self.channels, ("audio", "channels")),
             spin_row("flacLevel", self.flac_level, ("audio", "flac_level")),
         ):
@@ -214,6 +227,7 @@ class ExportRows(QObject):
         video.addRow(self.max_depth)
         video.addRow(self.max_quality)
         audio.addRow(tr("Sample Rate"), self.sample_rate)
+        audio.addRow(tr("Sample Rate"), self.dsd_rate)
         audio.addRow(tr("Channels"), self.channels)
         audio.addRow(tr("Sample Size"), self.bits)
         audio.addRow(tr("Compression Level"), self.flac_level)
@@ -303,8 +317,9 @@ class ExportRows(QObject):
     def visible_rows(self, fmt: str, enc: str, has_video: bool, has_audio: bool, bitrate_mode: str, audio_codec: str) -> dict[str, bool]:
         """Which rows the format shows (egui's rules)."""
         mp4_video = enc in MP4_VIDEO
-        pcm_or_flac = audio_codec in ("pcm", "flac") or fmt in AUDIO_ONLY_PCM | {"flac"} or fmt.startswith("mxf")
-        flac = audio_codec == "flac" or fmt == "flac"
+        dsd = fmt == "dsf"  # 1-bit DSD: the DSD rate replaces the sample rate, no sample size
+        pcm_or_flac = not dsd and (audio_codec in ("pcm", "flac") or fmt in AUDIO_ONLY_PCM | {"flac"} or fmt.startswith("mxf"))
+        flac = not dsd and (audio_codec == "flac" or fmt == "flac")
         return {
             "fps": has_video, "fieldOrder": has_video, "aspect": has_video,
             "h264Profile": enc == "h264", "h264Level": enc == "h264",
@@ -313,7 +328,7 @@ class ExportRows(QObject):
             "maxBitrate": mp4_video and bitrate_mode not in ("cbr", "crf"),
             "keyframe": mp4_video,
             "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
-            "sampleRate": has_audio, "channels": has_audio,
+            "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,
         }
 

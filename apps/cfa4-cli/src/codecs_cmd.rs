@@ -155,6 +155,14 @@ static ROWS: &[Row] = &[
     video("Camera RAW (R3D, ARRIRAW, BRAW…)", &[], Missing, No, false, NoEnc),
     image("JPEG XL", &["jxl"], Ported, Sw("")),
     image("HEIF / HEIC", &["heif"], Own, Sw("HEVC image items")),
+    image(
+        "Panasonic RW2 camera raw",
+        &[],
+        Dependency,
+        Sw(
+            "stills, through the optional FFmpeg backend (the mosaic), developed by `crates/dng` with a user-installed DNG camera profile; not the RawFormat 4 of older bodies",
+        ),
+    ),
     audio("PCM (WAV, AIFF, BWF)", &[], Own, Sw(""), Fmt(Format::Wav)),
     audio("AAC", &["aac"], Ported, Sw("LC, HE core, LATM, USAC"), Fmt(Format::Aac)),
     audio("AC-3 / E-AC-3", &["ac3"], Own, Sw(""), AudioTrack("AC-3 audio in video exports")),
@@ -181,6 +189,7 @@ static ROWS: &[Row] = &[
         AudioTrack("ATRAC3 (.at3) in Tools ▸ Audio Tools ▸ AT9/AT3 Converter"),
     ),
     audio("Shorten", &["shorten"], Ported, Sw(""), NoEnc),
+    audio("DSD (DSF, DSDIFF)", &["dsd"], Own, Sw("DSD64-DSD512, decimated to 88.2 kHz; DST refused"), Fmt(Format::Dsf)),
     audio("CRI ADX", &["adx"], Ported, Sw(""), NoEnc),
     audio("CRI HCA", &["hca"], Ported, Sw("unencrypted streams; keyed streams through the library API"), NoEnc),
     audio("TAK", &["tak"], Ported, Sw(""), NoEnc),
@@ -203,6 +212,9 @@ static ROWS: &[Row] = &[
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
     "usd-probe",
+    "approval",
+    "motion",
+    "preview",
     "rawadapter",
     "vdb",
     "expr",

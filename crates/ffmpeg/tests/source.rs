@@ -97,7 +97,7 @@ fn bytes_of(data: &PixelData) -> Vec<u8> {
         PixelData::Yuv8 { planes, .. } => planes.iter().flat_map(|p| p.iter().copied()).collect(),
         PixelData::Yuv16 { planes, .. } | PixelData::Rgb16 { planes, .. } => planes.iter().flat_map(|p| p.iter().flat_map(|s| s.to_le_bytes())).collect(),
         PixelData::Rgba8(d) => d.to_vec(),
-        PixelData::RgbaF32(_) => Vec::new(),
+        PixelData::RgbaF32(_) | PixelData::Gpu(_) => Vec::new(),
     }
 }
 

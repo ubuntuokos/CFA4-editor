@@ -835,6 +835,31 @@ fn flac_audio_in_mp4_and_mov() {
 }
 
 #[test]
+fn dsd_audio_writes_a_dsf_file() {
+    let (p, seq, m) = matte([0.0, 0.0, 0.0, 1.0], 64, 36, Some(-6.0));
+    let dir = Scratch::new("dsd-audio");
+    let range = Some(TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND)));
+    for (dsd, rate) in [(64, cfa4_dsd::DSD64), (128, cfa4_dsd::DSD128)] {
+        let path = dir.path(&format!("a{dsd}.dsf"));
+        let mut s = ExportSettings { format: Format::Dsf, path: path.clone(), range, ..Default::default() };
+        s.audio = AudioSettings { sample_rate: Some(48_000), channels: 2, dsd, ..Default::default() };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(r.frames, 88_200, "one second at the modulator's 88.2 kHz");
+        let file = cfa4_dsd::read(&std::fs::read(&path).unwrap()).unwrap();
+        assert_eq!((file.rate, file.samples, file.channels.len()), (rate, u64::from(rate), 2));
+        let (_, pcm) = cfa4_dsd::decimate::to_pcm(&file).unwrap();
+        // the same level as the PCM exports (SACD convention), the modulator never overloaded
+        assert!((0.2..0.5).contains(&rms(&pcm)), "rms {}", rms(&pcm));
+        if let Some(j) = ffprobe_json(&["-show_streams", "-show_format"], &path) {
+            let st = &j["streams"][0];
+            assert_eq!(st["codec_name"], "dsd_lsbf_planar");
+            assert_eq!(st["sample_rate"], (rate / 8).to_string());
+            assert_eq!(st["channels"], 2);
+        }
+    }
+}
+
+#[test]
 fn opus_audio_writes_ogg_opus() {
     let (p, seq, m) = matte([0.0, 0.0, 0.0, 1.0], 64, 36, Some(-6.0));
     let dir = Scratch::new("opus-audio");
@@ -1031,6 +1056,31 @@ fn opus_settings_round_trip_and_summary() {
     assert_eq!(mp4.audio_codec(), AudioCodec::Pcm);
     let preset = crate::presets::find_builtin("Opus Audio 48 kHz 160 kbps").unwrap();
     assert_eq!((preset.settings.format, preset.settings.audio.bitrate_kbps), (Format::Opus, 160));
+}
+
+#[test]
+fn dsd_settings_round_trip_and_summary() {
+    let s: ExportSettings = serde_json::from_value(serde_json::json!({"format": "dsf", "audio": {"dsd": 128, "sample_rate": 48000}})).unwrap();
+    assert_eq!((s.format, s.audio_codec(), s.has_video()), (Format::Dsf, AudioCodec::Dsd, false));
+    assert_eq!(
+        (s.extension(), Format::from_name("DSD (DSF)"), Format::from_name("dsd"), Format::Dsf.id(), Format::Dsf.label()),
+        ("dsf", Some(Format::Dsf), Some(Format::Dsf), "dsf", "DSD (DSF)")
+    );
+    assert!(Format::ALL.contains(&Format::Dsf) && Format::Dsf.is_audio_only() && Format::Dsf.has_builtin_encoder());
+    // the modulator takes 88.2 kHz whatever the sample rate asked for
+    let sum = s.summary(64, 36, FrameRate::FPS_24, 48_000, Tick(TICKS_PER_SECOND));
+    assert_eq!((sum.audio.as_str(), sum.video.as_str()), ("DSD128, 1-bit, 5.6448 MHz, Stereo", "No video"));
+    assert_eq!(s.estimate_bytes(64, 36, FrameRate::FPS_24, 48_000, Tick(TICKS_PER_SECOND)), 5_644_800 * 2 / 8);
+    assert!(SampleFormat::ALL.iter().all(|&f| !s.supports_sample_format(f)));
+    // settings saved before DSD read DSD64; odd values round to the nearer rate
+    let old: AudioSettings = serde_json::from_value(serde_json::json!({"bits": 24})).unwrap();
+    assert_eq!((old.dsd, dsd_multiple(old.dsd), dsd_multiple(256), dsd_multiple(0)), (64, 64, 128, 64));
+    // DSD asked for another format falls back to that format's default
+    let mut wav = ExportSettings { format: Format::Wav, ..Default::default() };
+    wav.audio.codec = AudioCodec::Dsd;
+    assert_eq!(wav.audio_codec(), AudioCodec::Pcm);
+    let preset = crate::presets::find_builtin("DSD64 (DSF)").unwrap();
+    assert_eq!((preset.settings.format, preset.settings.audio.dsd), (Format::Dsf, 64));
 }
 
 #[test]
@@ -1452,7 +1502,7 @@ fn h265_is_a_format_with_a_built_in_encoder() {
     }
     assert_eq!(Format::from_name(Format::Hevc.id()), Some(Format::Hevc));
     assert_eq!((Format::Hevc.extension(), Format::Hevc.label()), ("mp4", "H.265 (HEVC)"));
-    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 28);
+    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 29);
     let s: ExportSettings = serde_json::from_value(serde_json::json!({"format": "hevc"})).unwrap();
     assert_eq!(s.format, Format::Hevc);
     assert_eq!(serde_json::to_value(&s).unwrap()["format"], "hevc");

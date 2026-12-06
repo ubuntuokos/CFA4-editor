@@ -138,6 +138,8 @@ pub fn recycle(frame: Arc<VideoFrame>) {
         PixelData::RgbaF32(_) => {}
         PixelData::Yuv8 { planes, alpha, .. } => planes.into_iter().chain(alpha).for_each(|p| give(&U8, p)),
         PixelData::Yuv16 { planes, alpha, .. } | PixelData::Rgb16 { planes, alpha, .. } => planes.into_iter().chain(alpha).for_each(|p| give(&U16, p)),
+        // GPU memory belongs to its backend; a downloaded host copy is shared, not pooled
+        PixelData::Gpu(_) => {}
     }
 }
 

@@ -9102,7 +9102,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
             combo.setCurrentIndex(i)
 
         def shown(w) -> bool:
-            form = rows.audio_form if w in (rows.sample_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
+            form = rows.audio_form if w in (rows.sample_rate, rows.dsd_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
             return bool(form.isRowVisible(rows.fps_row if w is rows.fps else w))
 
         pick(dlg.format, "h264")
@@ -9178,6 +9178,19 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert shown(rows.flac_level) and not shown(rows.profile) and not shown(rows.fps)
         rows.flac_level.setValue(8)
         assert resolved()["audio"]["flac_level"] == 8
+        # DSD (DSF): the DSD rate replaces the sample rate, no sample size
+        pick(dlg.format, "dsf")
+        assert shown(rows.dsd_rate) and not shown(rows.sample_rate) and not shown(rows.bits) and not shown(rows.flac_level)
+        assert rows.audio_form.labelForField(rows.dsd_rate).text() == "Sample Rate"
+        pick(rows.dsd_rate, 128)
+        a = resolved()["audio"]
+        assert a["dsd"] == 128, a
+        # a stored rate the engine rounds (DSD256 → DSD128) shows as what is written
+        rows.rows["dsdRate"].show(256)
+        assert rows.dsd_rate.currentData() == 128
+        rows.rows["dsdRate"].show(48)
+        assert rows.dsd_rate.currentData() == 64
+        pick(rows.dsd_rate, 128)
         # another preset: the rows show its values again
         dlg.preset.setCurrentIndex((dlg.preset.currentIndex() + 1) % dlg.preset.count())
         assert not dlg.touched

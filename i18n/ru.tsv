@@ -5018,6 +5018,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Выкл.: кодирование по SMPTE ST 2019-1. Вкл.: кодирование так, как FFmpeg записывает DNx, для инструментов на основе FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Вывод NVDEC в массивы CUDA (драйвер NVIDIA 610 или новее)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Вывод NVDEC в массивы CUDA: декодер NVIDIA записывает каждый кадр прямо в массив CUDA. Используется только там, где это позволяют драйвер (610 или новее) и поток; в остальных случаях, а также при ошибке настройки NVDEC работает как прежде.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Оставлять декодированные кадры на GPU (NVIDIA, рендеринг на GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Оставлять декодированные кадры на GPU: когда рендеринг на GPU выполняется на той карте NVIDIA, которая декодирует, каждый аппаратно декодированный кадр попадает в рендерер в памяти GPU, а не через системную память. Где это невозможно (другой GPU, нет свободной памяти GPU, ошибка), декодирование работает как прежде.
 	Average	Среднее
 	Preserve Luminance	Сохранить яркость
 	Spill Suppress	Подавление цветовой засветки
@@ -5146,3 +5148,6 @@
 	{n} regions removed	Удалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тишины: {n}, всего {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, длительность {dur} с
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битный DSD на 2,8224 МГц (частота SACD)

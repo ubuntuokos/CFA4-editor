@@ -5044,6 +5044,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	オフ: SMPTE ST 2019-1 に従ってエンコードします。オン: FFmpeg が DNx を書き出す方法でエンコードします (FFmpeg ベースのツール向け)。
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC の出力を CUDA 配列へ (NVIDIA ドライバー 610 以降)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC の出力を CUDA 配列へ: NVIDIA のデコーダーが各ピクチャを直接 CUDA 配列に書き込みます。ドライバー (610 以降) とストリームが対応している場合にのみ使用され、それ以外の場合や設定に失敗した場合は NVDEC は従来どおり動作します。
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	デコードした画像を GPU 上に保持（NVIDIA、GPU レンダリング）
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	デコードした画像を GPU 上に保持：GPU レンダリングがデコードしている NVIDIA カードで動作しているとき、ハードウェアでデコードした各画像はシステムメモリーを経由せず、GPU メモリーのままレンダラーに渡ります。それができない場合（別の GPU、空き GPU メモリーなし、エラー）は、これまでどおりデコードします。
 	Average	平均
 	Preserve Luminance	輝度を保持
 	Spill Suppress	スピル抑制
@@ -5172,3 +5174,6 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)

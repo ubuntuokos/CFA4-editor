@@ -3,6 +3,7 @@ use std::cell::Cell;
 use std::ffi::{c_uint, c_void};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::ptr;
+use std::sync::Arc;
 
 use cfa4_codecs::hw::NalCodec;
 use cfa4_frame::VideoFrame;
@@ -10,6 +11,7 @@ use cfa4_frame::VideoFrame;
 use super::ffi::*;
 use super::opaque;
 use crate::biplanar::{Biplanar, Geometry, to_frame};
+use crate::interop::pool::SlotPool;
 use crate::nvenc::device::Device;
 
 const MAX_SURFACES: u32 = 64;
@@ -258,6 +260,26 @@ struct State {
     /// The output the live decoder uses (`Some(true)`: CUDA arrays), counted in
     /// `cfa4_codecs::hw::nvdec_outputs` while it lives.
     output: Option<bool>,
+    /// Picture slots shared with the GPU compositor (CFA4-GPU-INTEROP-001), made on the first
+    /// picture that wants them; `gpu_tried` keeps a failed attempt from repeating.
+    gpu: Option<Arc<SlotPool>>,
+    gpu_tried: bool,
+}
+
+/// GPU memory one decoder's shared picture slots may take (CFA4-GPU-INTEROP-001 N5).
+const GPU_SLOT_BUDGET: u64 = 512 << 20;
+
+/// The decoder's shared slot pool, made on first use; `None` where interop cannot work (logged once).
+fn slot_pool(pool: &mut Option<Arc<SlotPool>>, tried: &mut bool, coded: (u32, u32), bits: u32) -> Option<Arc<SlotPool>> {
+    // before the compositor's device is open there is nothing to share yet: ask again later
+    if pool.is_none() && !*tried && cfa4_gpu::shared_device().is_some() {
+        *tried = true;
+        match SlotPool::new(coded, bits, GPU_SLOT_BUDGET) {
+            Ok(p) => *pool = Some(p),
+            Err(e) => log::info!("NVDEC pictures stay on the host: {e}"),
+        }
+    }
+    pool.as_ref().filter(|p| p.fits(coded, bits)).cloned()
 }
 impl State {
     /// Record the live decoder's output (`None`: no decoder) in the process-wide gauges.
@@ -414,6 +436,23 @@ impl State {
         let mapped = Mapped { api: self.api, decoder: self.decoder, address, outstanding: &self.mapped, active: true };
         if let Some(tap) = self.tap.as_mut() {
             tap(address, pitch, self.coded, self.geometry.bits)?;
+        }
+        // the picture stays on the GPU when the compositor runs there (CFA4-GPU-INTEROP-001)
+        if cfa4_codecs::hw::gpu_interop_wanted() {
+            let gpu = match slot_pool(&mut self.gpu, &mut self.gpu_tried, self.coded, self.geometry.bits) {
+                Some(pool) => pool.picture(address, pitch, &self.geometry).unwrap_or_else(|e| {
+                    log::warn!("NVDEC picture could not stay on the GPU: {e}");
+                    None
+                }),
+                None => None,
+            };
+            cfa4_codecs::hw::note_gpu_interop(gpu.is_some());
+            if let Some(frame) = gpu {
+                mapped.unmap()?;
+                self.ready.try_reserve(1).map_err(|e| format!("NVDEC output allocation failed: {e}"))?;
+                self.ready.push((info.timestamp, frame));
+                return Ok(());
+            }
         }
         let frame = self.readback(address, pitch);
         mapped.unmap()?;
@@ -634,6 +673,8 @@ impl Session {
             arrays: None,
             tap: None,
             output: None,
+            gpu: None,
+            gpu_tried: false,
         })))
         .ok_or("NVDEC state allocation is null")?;
         // From here on `Drop` frees the state, also when creating the parser fails.
@@ -944,6 +985,8 @@ mod tests {
             arrays: None,
             tap: None,
             output: None,
+            gpu: None,
+            gpu_tried: false,
         }
     }
     #[test]

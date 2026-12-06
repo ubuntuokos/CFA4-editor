@@ -460,6 +460,18 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
                 assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
                 continue;
             }
+            "dsf" => {
+                // DSD (DSF): FFmpeg's dsf demuxer, 1-bit DSD64 read as 352.8 kHz planar
+                assert_eq!(fmt_name, "dsf", "{name}");
+                let a = stream(&j, "audio").unwrap();
+                assert_eq!(
+                    (a["codec_name"].as_str(), a["sample_rate"].as_str(), a["channels"].as_u64()),
+                    (Some("dsd_lsbf_planar"), Some("352800"), Some(2)),
+                    "{name}"
+                );
+                assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
+                continue;
+            }
             "opus" => {
                 // Opus Audio: an Ogg file, sound only
                 assert!(fmt_name.contains("ogg"), "{name}: {fmt_name}");

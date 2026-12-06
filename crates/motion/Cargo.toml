@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-motion"
+description = "CFA4 motion primitives that the editor lacks (layer L2): curved motion path with constant speed, baked into native position keyframes, and text stagger timing; pure logic, no UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-geom = { workspace = true }
+cfa4-time = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cfa4-project = { workspace = true }
