@@ -30,6 +30,6 @@
 
 | Hiányzó anyag | Állapot |
 |---|---|
-| A CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001 v2.0 és teljes elemzése (2026-11-15) | Nincs a `docs/` mappában, és nincs meg ennek a munkamenetnek. A terv 0. fejezete és 6. fejezete hivatkozik rá. Pótlás: István átadja, jóváhagyás után kerül `docs/plans/` alá. |
+| A CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001 v2.0 és teljes elemzése (2026-11-15) | Nincs a `docs/` mappában, és nincs meg ennek a munkamenetnek. A terv 0. fejezete és 6. fejezete hivatkozik rá. Az eredeti elveszett (István, 2026-12-06). Helyette a jóváhagyott, „nem az eredeti” jelölésű [rekonstrukció](CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001-2.0-REKONSTRUKCIO.md) van a `docs/plans/` alatt; az eredeti szöveg csak a donor- és AI_modules-tár elérésével írható újra. |
 | A korábbi #2088 (F0) diffje | A korábbi, átköltözés előtti tároló nem érhető el. Az F0 a terv 8. fejezetéből készült újra (#37). |
 | A terv donor-tárára és az AI_modules tárra (`fc8b7335`, `25f6cb31`) mutató hivatkozások | Más tárak, a tervben rögzített állapotra; a repóba másolásuk nem része ennek a jegyzéknek. |
