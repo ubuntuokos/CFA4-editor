@@ -37,6 +37,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 pub mod catalog;
+pub mod gpu_unlock;
 pub mod probe;
 pub mod report;
 mod router;
