@@ -19,10 +19,10 @@ pub(crate) struct CtxState {
 impl CtxState {
     pub(crate) fn new(bytes: usize) -> Result<Self, CtxError> {
         let budget = Budget::new(bytes)?;
-        // A per-run nonce: a reference from an earlier run never resolves to this run's output.
+        // A per-run tag (not a security value, only a mismatch guard): a reference from an earlier run never resolves to this run's output.
         let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64);
-        let nonce = nanos ^ (u64::from(std::process::id()) << 32);
-        Ok(Self { budget, store: Mutex::new(HandleStore::new(nonce, STORE_BYTES)) })
+        let run_tag = nanos ^ (u64::from(std::process::id()) << 32);
+        Ok(Self { budget, store: Mutex::new(HandleStore::new(run_tag, STORE_BYTES)) })
     }
 
     /// The summary text for `text` when it is over the budget; `None` = send it unchanged. Any

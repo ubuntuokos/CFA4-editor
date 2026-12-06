@@ -8,17 +8,17 @@ use crate::error::CtxError;
 /// The most a single page returns (bytes). A larger `limit` is cut to this.
 pub const MAX_PAGE: usize = 1 << 20;
 
-/// A reference to a kept output: `ctx://<nonce>-<n>`. The nonce is per store (per process run), so a
+/// A reference to a kept output: `ctx://<run_tag>-<n>`. The tag is per store (per process run), so a
 /// reference from an earlier run is `NotFound`, never somebody else's output.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CtxRef {
-    nonce: u64,
+    run_tag: u64,
     n: u64,
 }
 
 impl fmt::Display for CtxRef {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ctx://{:08x}-{}", self.nonce & 0xffff_ffff, self.n)
+        write!(f, "ctx://{:08x}-{}", self.run_tag & 0xffff_ffff, self.n)
     }
 }
 
@@ -74,7 +74,7 @@ struct Entry {
 
 /// Bounded store: least-recently-used entries are dropped when the byte cap is exceeded.
 pub struct HandleStore {
-    nonce: u64,
+    run_tag: u64,
     next: u64,
     cap_bytes: usize,
     used: usize,
@@ -83,9 +83,9 @@ pub struct HandleStore {
 }
 
 impl HandleStore {
-    /// `nonce` should differ between process runs (a time or pid mix); `cap_bytes` bounds the memory.
-    pub fn new(nonce: u64, cap_bytes: usize) -> Self {
-        Self { nonce, next: 1, cap_bytes, used: 0, entries: HashMap::new(), order: VecDeque::new() }
+    /// `run_tag` should differ between process runs (a time or pid mix); `cap_bytes` bounds the memory.
+    pub fn new(run_tag: u64, cap_bytes: usize) -> Self {
+        Self { run_tag, next: 1, cap_bytes, used: 0, entries: HashMap::new(), order: VecDeque::new() }
     }
 
     pub fn len(&self) -> usize {
@@ -117,20 +117,20 @@ impl HandleStore {
         self.used = self.used.saturating_add(text.len());
         self.entries.insert(n, Entry { text });
         self.order.push_back(n);
-        Ok(CtxRef { nonce: self.nonce, n })
+        Ok(CtxRef { run_tag: self.run_tag, n })
     }
 
     fn key(&self, id: &str) -> Result<u64, CtxError> {
         let nf = || CtxError::NotFound(id.to_string());
-        let (nonce, n) = id.split_once('-').ok_or_else(nf)?;
-        let nonce = u64::from_str_radix(nonce, 16).map_err(|_| nf())?;
-        if nonce != self.nonce & 0xffff_ffff {
+        let (run_tag, n) = id.split_once('-').ok_or_else(nf)?;
+        let run_tag = u64::from_str_radix(run_tag, 16).map_err(|_| nf())?;
+        if run_tag != self.run_tag & 0xffff_ffff {
             return Err(nf());
         }
         n.parse().map_err(|_| nf())
     }
 
-    /// Read a page by id (`<nonce>-<n>`), `limit` bytes from `offset`. Offsets inside a multi-byte
+    /// Read a page by id (`<run_tag>-<n>`), `limit` bytes from `offset`. Offsets inside a multi-byte
     /// character move forward to the next boundary; a page never splits a character. A read counts as
     /// use for the eviction order.
     pub fn read(&mut self, id: &str, offset: usize, limit: usize) -> Result<Page, CtxError> {
