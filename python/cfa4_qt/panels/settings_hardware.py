@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pci_name
 from ..i18n import N_, fmt, tr
+from .settings_gpu_unlock import accelerator_line
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
@@ -267,9 +268,22 @@ class HardwarePages:
         if key == "details":
             if d is None:
                 return rows_widget(parent, [(tr("Type"), "CPU"), (tr("Device"), tr("The processor"))], "settings.accelerators.details")
-            return rows_widget(parent, [(tr("Type"), d.kind.upper()), (tr("Device"), dev.title), (tr("PCI ID"), d.pci_id),
+            rows = rows_widget(parent, [(tr("Type"), d.kind.upper()), (tr("Device"), dev.title), (tr("PCI ID"), d.pci_id),
                                         (tr("Vendor"), d.vendor), (tr("Driver"), d.driver), (tr("Node"), d.node)],
                                "settings.accelerators.details")
+            # GPU Unlock datasheet line on NVIDIA GPUs (CFA4-SETTINGS-HW-007 L2)
+            line = accelerator_line(parent, d, self.system_link)
+            if line is None:
+                return rows
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            rows.setParent(box)
+            col.addWidget(rows)
+            line.setParent(box)
+            col.addWidget(line)
+            col.addStretch(1)
+            return box
         if key == "capabilities":
             box = QWidget(parent)
             col = QVBoxLayout(box)

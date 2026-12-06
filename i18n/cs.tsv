@@ -5365,3 +5365,28 @@ export.summary	Low	nízká
 	User access	Přístup uživatele
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	K {node} nemáte přístup. Pravidlo udev, které jej uděluje, přináší balíček distribuce {package}; po jeho instalaci zařízení odpojte a znovu připojte.
 	{count} USB camera(s) or phone(s) found	Nalezené USB fotoaparáty nebo telefony: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na základě hlášení uživatelů, ne měření právě této karty.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 toto neinstaluje. Jde o modul jádra GPL-2.0-only pouze pro NVIDIA, který mění spouštění systému.
+	Experimental	Experimentální
+	GPU Unlock (information)	GPU Unlock (informace)
+	GPU Unlock datasheet on System Settings (root)…	Datový list GPU Unlock v Nastavení systému (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokováno hardwarem
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU notebooku: odemknutí se může ztratit, když počítač v nečinnosti vypne GPU.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nebyla nalezena žádná GPU NVIDIA.
+	Not supported	Nepodporováno
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Není na žádném seznamu upstreamu. Profesionální karty (řada RTX A, datová centra) již běží s plným tenzorovým výkonem: není co odemykat.
+	Partly works, not installable	Funguje částečně, nelze nainstalovat
+	Reported	Hlášeno
+	Snapshot of {date}: {sources}	Snímek z {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Zdroj: {project} {version}, commit {commit}, licence {license}
+	The module accepts this card, but there is no measurement or report.	Modul tuto kartu přijímá, ale neexistuje žádné měření ani hlášení.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream to povoluje jen s vlastním přepínačem ({switch}) a přesnou PCI adresou karty.
+	The upstream measured this exact card, stock and unlocked.	Upstream změřil přesně tuto kartu, továrně i odemčenou.
+	Untested	Netestováno
+	Upstream installation guides:	Návody k instalaci od upstreamu:
+	Upstream measurement	Měření upstreamu
+	Watch list (not installable):	Sledovaný seznam (nelze nainstalovat):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

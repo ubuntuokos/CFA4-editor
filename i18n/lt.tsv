@@ -5368,3 +5368,28 @@ export.summary	Low	žema
 	User access	Naudotojo prieiga
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Neturite prieigos prie {node}. Ją suteikiančią udev taisyklę pateikia distribucijos paketas {package}; jį įdiegę atjunkite įrenginį ir vėl prijunkite.
 	{count} USB camera(s) or phone(s) found	Rasta USB fotoaparatų ar telefonų: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Remiantis naudotojų pranešimais, o ne būtent šios kortos matavimu.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 to neįdiegia. Tai sistemos paleidimą keičiantis, tik NVIDIA skirtas GPL-2.0-only branduolio modulis.
+	Experimental	Eksperimentinis
+	GPU Unlock (information)	GPU Unlock (informacija)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock duomenų lapas Sistemos nuostatose (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Užblokuota aparatinės įrangos
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Nešiojamojo kompiuterio GPU: atrakinimas gali dingti, kai kompiuteris neveiklos metu išjungia GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU nerasta.
+	Not supported	Nepalaikoma
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nėra jokiame pirminio projekto sąraše. Profesionalios kortos (RTX A serija, duomenų centrai) jau veikia visu tenzoriniu greičiu: nėra ką atrakinti.
+	Partly works, not installable	Veikia iš dalies, neįdiegiama
+	Reported	Pranešta
+	Snapshot of {date}: {sources}	Momentinė kopija, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Šaltinis: {project} {version}, commit {commit}, licencija {license}
+	The module accepts this card, but there is no measurement or report.	Modulis priima šią kortą, bet nėra nei matavimo, nei pranešimo.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Pirminis projektas tai leidžia tik su savo jungikliu ({switch}) ir tikslu kortos PCI adresu.
+	The upstream measured this exact card, stock and unlocked.	Pirminis projektas išmatavo būtent šią kortą, gamyklinę ir atrakintą.
+	Untested	Neišbandyta
+	Upstream installation guides:	Pirminio projekto diegimo vadovai:
+	Upstream measurement	Pirminio projekto matavimas
+	Watch list (not installable):	Stebimų sąrašas (neįdiegiama):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

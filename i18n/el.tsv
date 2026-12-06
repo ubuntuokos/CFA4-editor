@@ -5367,3 +5367,28 @@ export.summary	Low	χαμηλή
 	User access	Πρόσβαση χρήστη
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Δεν έχετε πρόσβαση στο {node}. Ο κανόνας udev που τη δίνει έρχεται με το πακέτο {package} της διανομής· μετά την εγκατάσταση, αποσυνδέστε τη συσκευή και συνδέστε την ξανά.
 	{count} USB camera(s) or phone(s) found	Βρέθηκαν κάμερες ή τηλέφωνα USB: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Με βάση αναφορές χρηστών, όχι μέτρηση αυτής ακριβώς της κάρτας.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	Το CFA4 δεν το εγκαθιστά. Είναι λειτουργική μονάδα πυρήνα GPL-2.0-only μόνο για NVIDIA, που αλλάζει την εκκίνηση.
+	Experimental	Πειραματικό
+	GPU Unlock (information)	GPU Unlock (πληροφορίες)
+	GPU Unlock datasheet on System Settings (root)…	Φύλλο δεδομένων GPU Unlock στις Ρυθμίσεις συστήματος (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Αποκλεισμένο από το υλικό
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU φορητού: το ξεκλείδωμα μπορεί να χαθεί όταν ο υπολογιστής απενεργοποιεί τη GPU σε αδράνεια.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Δεν βρέθηκε GPU NVIDIA.
+	Not supported	Δεν υποστηρίζεται
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Δεν υπάρχει σε καμία λίστα του αρχικού έργου. Οι επαγγελματικές κάρτες (σειρά RTX A, κέντρα δεδομένων) λειτουργούν ήδη με πλήρη ταχύτητα τανυστών: δεν υπάρχει κάτι να ξεκλειδωθεί.
+	Partly works, not installable	Λειτουργεί εν μέρει, δεν εγκαθίσταται
+	Reported	Αναφερθέν
+	Snapshot of {date}: {sources}	Στιγμιότυπο της {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Πηγή: {project} {version}, commit {commit}, άδεια {license}
+	The module accepts this card, but there is no measurement or report.	Η λειτουργική μονάδα δέχεται αυτήν την κάρτα, αλλά δεν υπάρχει μέτρηση ή αναφορά.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Το αρχικό έργο το επιτρέπει μόνο με δικό του διακόπτη ({switch}) και την ακριβή διεύθυνση PCI της κάρτας.
+	The upstream measured this exact card, stock and unlocked.	Το αρχικό έργο μέτρησε αυτήν ακριβώς την κάρτα, εργοστασιακή και ξεκλειδωμένη.
+	Untested	Μη δοκιμασμένο
+	Upstream installation guides:	Οδηγοί εγκατάστασης του αρχικού έργου:
+	Upstream measurement	Μέτρηση του αρχικού έργου
+	Watch list (not installable):	Λίστα παρακολούθησης (δεν εγκαθίσταται):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
