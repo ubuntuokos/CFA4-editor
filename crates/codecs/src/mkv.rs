@@ -463,6 +463,8 @@ fn sample_entry(c: &Codec, private: &[u8], v: Option<&cfa4_matroska::VideoInfo>,
         Codec::Other(id) if id == "V_DIRAC" => crate::dirac::sample_entry(w, h),
         Codec::Theora { private } => crate::theora::sample_entry(private, w, h),
         Codec::Other(id) if id == "V_CAVS" => crate::cavs::sample_entry(private, w, h),
+        Codec::Other(id) if id == "V_AVS2" => crate::avs2::sample_entry(private, w, h),
+        Codec::Other(id) if id == "V_AVS3" => crate::avs3::sample_entry(private, w, h),
         // Matroska uncompressed video: the `UncompressedFourCC` names the layout
         Codec::Other(id) if id == "V_UNCOMPRESSED" => {
             let fourcc = v?.colour_space?;
@@ -619,6 +621,8 @@ fn codec_label(c: &Codec) -> String {
         Codec::Other(id) if id == "V_DIRAC" => "VC-2 / Dirac".into(),
         Codec::Theora { .. } => "Theora".into(),
         Codec::Other(id) if id == "V_CAVS" => crate::cavs::NAME.into(),
+        Codec::Other(id) if id == "V_AVS2" => crate::avs2::NAME.into(),
+        Codec::Other(id) if id == "V_AVS3" => crate::avs3::NAME.into(),
         Codec::Other(id) if id == "V_UNCOMPRESSED" => "Uncompressed video".into(),
         Codec::Other(id) if id == "V_JPEG2000" => "JPEG 2000".into(),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"mjp2") => "JPEG 2000".into(),
@@ -703,7 +707,15 @@ impl MkvSource {
                 }
                 _ => None,
             };
-            let private = avs1_seq.as_deref().unwrap_or(&t.codec_private);
+            // AVS2 / AVS3 may likewise carry the sequence header only in the first picture
+            let avs_seq = match &t.codec {
+                Codec::Other(id) if (id == "V_AVS2" || id == "V_AVS3") && t.codec_private.is_empty() && !t.samples.is_empty() => {
+                    let first = file.read_sample(&bytes, i, 0).ok();
+                    first.and_then(|s| if id == "V_AVS2" { crate::avs2::first_sequence_header(&s) } else { crate::avs3::first_sequence_header(&s) })
+                }
+                _ => None,
+            };
+            let private = avs1_seq.as_deref().or(avs_seq.as_deref()).unwrap_or(&t.codec_private);
             ventry = sample_entry(&t.codec, private, t.video.as_ref(), w as u16, h as u16);
             let (color, explicit) = color_of(&v, w, h, ventry.as_ref().and_then(|e| crate::stream_color::from_codec_config(&e.codec)));
             if explicit {

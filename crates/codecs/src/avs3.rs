@@ -13,6 +13,7 @@ use std::sync::Arc;
 
 use cfa4_avs3::SequenceHeader;
 use cfa4_frame::{AudioBuffer, Chroma, PixelData, VideoFrame};
+use cfa4_isobmff::{CodecConfig, FourCc, SampleEntry};
 use cfa4_media::{FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
 use cfa4_time::{FrameRate, Tick};
 
@@ -71,6 +72,36 @@ fn decode_error(e: cfa4_avs3::Error) -> CodecError {
 
 fn is_intra_packet(sample: &[u8]) -> bool {
     sample.windows(4).find(|w| w[0] == 0 && w[1] == 0 && w[2] == 1 && cfa4_avs3::is_picture_start(w[3])).is_some_and(|w| w[3] == 0xB3)
+}
+
+/// The sample entry FourCC of AVS3 video tracks (Matroska `V_AVS3`).
+pub const AVS3_FOURCC: FourCc = FourCc(*b"avs3");
+
+/// A sample entry for a Matroska `V_AVS3` track; `private` is the `CodecPrivate`, a sequence header.
+pub fn sample_entry(private: &[u8], w: u16, h: u16) -> SampleEntry {
+    SampleEntry::video(AVS3_FOURCC, CodecConfig::Unknown { fourcc: AVS3_FOURCC, raw: private.to_vec() }, w, h)
+}
+
+/// The first sequence header (start code `B0`, up to the next start code) in `data`.
+pub fn first_sequence_header(data: &[u8]) -> Option<Vec<u8>> {
+    let at = data.windows(4).position(|w| w == [0, 0, 1, 0xb0])?;
+    let mut seq = data[at..data.len().min(at + SEQ_LEN as usize)].to_vec();
+    if let Some(end) = seq.windows(3).skip(4).position(|w| w == [0, 0, 1]) {
+        seq.truncate(end + 4);
+    }
+    Some(seq)
+}
+
+/// The decoder for AVS3 sample entries.
+pub fn avs3_factory(e: &SampleEntry) -> Option<Result<Box<dyn VideoDecoder>>> {
+    if e.format != AVS3_FOURCC {
+        return None;
+    }
+    let seq = match &e.codec {
+        CodecConfig::Unknown { raw, .. } => first_sequence_header(raw).unwrap_or_default(),
+        _ => Vec::new(),
+    };
+    Some(Ok(Box::new(Avs3Decoder::new(seq, (1, 1)))))
 }
 
 /// An AVS3 decoder primed with the stream's first sequence header. Samples are packets as
