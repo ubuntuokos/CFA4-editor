@@ -763,6 +763,32 @@ impl StoragePrefs {
     }
 }
 
+/// Hardware & Devices ▸ Cameras & Card Readers (Qt editor only, CFA4-SETTINGS-HW-005 R5).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CameraPrefs {
+    /// What the editor does when a camera card is connected: `nothing`, `notify` (a status bar
+    /// message with Open) or `openMediaBrowser`. CFA4 never imports by itself.
+    pub on_card_inserted: String,
+}
+
+impl Default for CameraPrefs {
+    fn default() -> Self {
+        Self { on_card_inserted: "notify".into() }
+    }
+}
+
+/// The values of [`CameraPrefs::on_card_inserted`].
+pub const CARD_INSERTED: &[&str] = &["nothing", "notify", "openMediaBrowser"];
+
+impl CameraPrefs {
+    pub(crate) fn clamp(&mut self) {
+        if !CARD_INSERTED.contains(&self.on_card_inserted.as_str()) {
+            self.on_card_inserted = "notify".into();
+        }
+    }
+}
+
 /// Settings ▸ Timeline.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]

@@ -12,7 +12,12 @@
 Object names: ``settings.cameras.page`` (``.list``, ``.tabs``, ``.tab.<key>``, ``.empty``),
 ``settings.cameras.status``, ``settings.cameras.refresh``, ``settings.cameras.details``,
 ``settings.cameras.formats``, ``settings.cameras.clips``, ``settings.cameras.openMediaBrowser``,
-``settings.cameras.log``.
+``settings.cameras.log``, ``settings.cameras.onCardInserted`` (the card Settings tab's combo box).
+
+``cameras.onCardInserted`` (CFA4-SETTINGS-HW-005 R5): what the editor does when a camera card is
+inserted: ``nothing``, ``notify`` (the default: a status-bar message with an Open button) or
+``openMediaBrowser`` (the Media Browser opens on the card's root). Nothing is imported by itself.
+``CardWatcher`` notices the new card with the same removable-place watch as the page.
 """
 
 from __future__ import annotations
@@ -24,8 +29,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from PySide6.QtCore import QObject, Qt
-from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
+from PySide6.QtWidgets import QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
@@ -44,6 +49,14 @@ CARD_FOLDERS: tuple[tuple[str, str], ...] = (
     ("CLIP", N_("Camera clips (CLIP)")),
     ("DCIM", N_("Photo and video camera (DCIM)")),
 )
+# cameras.onCardInserted: (value, label); the engine repairs anything else to "notify"
+CARD_ACTIONS: tuple[tuple[str, str], ...] = (
+    ("nothing", N_("Nothing")),
+    ("notify", N_("Notify")),
+    ("openMediaBrowser", N_("Open the Media Browser")),
+)
+CARD_ACTION_DEFAULT = "notify"
+CARD_SETTLE_MS = 1500  # a card mounts its partitions one after another
 CLIP_DEPTH = 3
 CLIP_LIMIT = 100_000  # files counted at most per card
 
@@ -174,6 +187,8 @@ class CameraPages(QObject):
         self.log: list[str] = []
         self.selected = ""
         self.browse: Callable[[str], None] | None = None
+        self.set_value: Callable[[str, Any], None] | None = None
+        self.value: Callable[[str], Any] = lambda _k: None
         self._watcher: Any = None
         self._watching_cameras = False
 
@@ -290,8 +305,89 @@ class CameraPages(QObject):
         b.setEnabled(self.browse is not None)
         b.clicked.connect(lambda _c=False, r=v.root: self.browse(r) if self.browse is not None else None)
         col.addWidget(b, 0, Qt.AlignmentFlag.AlignLeft)
+        form = QFormLayout()
+        combo = QComboBox(box)
+        combo.setObjectName("settings.cameras.onCardInserted")
+        for value, text in CARD_ACTIONS:
+            combo.addItem(tr(text), value)
+        combo.setCurrentIndex(max(0, combo.findData(card_action(self.value("cameras.onCardInserted")))))
+        combo.currentIndexChanged.connect(lambda n: self._set("cameras.onCardInserted", str(combo.itemData(n) or CARD_ACTION_DEFAULT)))
+        form.addRow(tr("When a camera card is inserted:"), combo)
+        col.addLayout(form)
         col.addWidget(label(box, tr("CFA4 imports nothing by itself: choose the clips in the Media Browser."), dim=True))
         return box
+
+    def _set(self, key: str, value: Any) -> None:
+        if self.set_value is not None:
+            self.set_value(key, value)
+
+
+def card_action(value: Any) -> str:
+    """``cameras.onCardInserted`` as one of ``CARD_ACTIONS``; anything else is the default."""
+    return value if isinstance(value, str) and any(value == v for v, _t in CARD_ACTIONS) else CARD_ACTION_DEFAULT
+
+
+class CardWatcher(QObject):
+    """Notices a newly inserted camera card for the editor (CFA4-SETTINGS-HW-005 R5).
+
+    The removable places (and, while they do not exist yet, their parents) are watched with
+    ``QFileSystemWatcher``; a change is read again ``CARD_SETTLE_MS`` later. The cards present at
+    ``start()`` are remembered and not announced. ``inserted(root, title)`` runs once per new card;
+    only folder names are looked at, no clip is counted."""
+
+    inserted = Signal(str, str)
+
+    def __init__(self, parent: QObject | None, volumes_fn: Callable[[], list[Volume]] = volumes,
+                 roots_fn: Callable[[], list[str]] = removable_roots, settle_ms: int = CARD_SETTLE_MS) -> None:
+        super().__init__(parent)
+        self.volumes_fn = volumes_fn
+        self.roots_fn = roots_fn
+        self.known: set[str] = set()
+        self._watcher: Any = None
+        self._timer = QTimer(self)
+        self._timer.setSingleShot(True)
+        self._timer.setInterval(max(0, settle_ms))
+        self._timer.timeout.connect(self.scan)
+
+    def start(self) -> None:
+        from PySide6.QtCore import QFileSystemWatcher
+
+        self.known = {root for root, _t in self._cards()}
+        self._watcher = QFileSystemWatcher(self)
+        self._watcher.directoryChanged.connect(lambda _p: self._timer.start())
+        self._watch()
+
+    def _cards(self) -> list[tuple[str, str]]:
+        try:
+            roots = self.roots_fn()
+            vols = self.volumes_fn()
+        except Exception:  # noqa: BLE001 - a broken mount table must not take the editor down
+            return []
+        return [(v.root, v.title) for v in vols
+                if any(v.root.startswith(r.rstrip("/") + "/") for r in roots) and card_folders(v.root)]
+
+    def _watch(self) -> None:
+        if self._watcher is None:
+            return
+        want: list[str] = []
+        for r in self.roots_fn():
+            # /media/<user> appears with the first mount: watch its parent until then
+            d = r if os.path.isdir(r) else os.path.dirname(r.rstrip("/"))
+            if d and os.path.isdir(d) and d not in want:
+                want.append(d)
+        have = set(self._watcher.directories())
+        missing = [d for d in want if d not in have]
+        if missing:
+            self._watcher.addPaths(missing)
+
+    def scan(self) -> None:
+        cards = self._cards()
+        now = {root for root, _t in cards}
+        for root, title in cards:
+            if root not in self.known:
+                self.inserted.emit(root, title)
+        self.known = now
+        self._watch()
 
 
 def format_lines(formats: tuple[CameraFormat, ...]) -> list[str]:

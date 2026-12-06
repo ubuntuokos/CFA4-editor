@@ -5328,3 +5328,9 @@
 	{count} control device(s) found	Найдено устройств управления: {count}
 	{count} tablet device(s)	Устройств планшета: {count}
 	{count} tablet device(s) found	Найдено устройств планшета: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Вставлена карта камеры: {name}
+	Nothing	Ничего
+	Notify	Уведомить
+	Open the Media Browser	Открыть обозреватель медиа
+	When a camera card is inserted:	При вставке карты камеры:

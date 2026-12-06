@@ -5347,3 +5347,9 @@ export.summary	Low	madal
 	{count} control device(s) found	Leitud juhtseadmeid: {count}
 	{count} tablet device(s)	Tahvliseadmeid: {count}
 	{count} tablet device(s) found	Leitud tahvliseadmeid: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kaamerakaart sisestatud: {name}
+	Nothing	Mitte midagi
+	Notify	Teavita
+	Open the Media Browser	Ava meediabrauser
+	When a camera card is inserted:	Kaamerakaardi sisestamisel:

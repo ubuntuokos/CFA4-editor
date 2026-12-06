@@ -5348,3 +5348,9 @@ export.summary	Low	žema
 	{count} control device(s) found	Rasta valdymo įrenginių: {count}
 	{count} tablet device(s)	Planšetės įrenginių: {count}
 	{count} tablet device(s) found	Rasta planšetės įrenginių: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Įdėta kameros kortelė: {name}
+	Nothing	Nieko
+	Notify	Pranešti
+	Open the Media Browser	Atverti medijos naršyklę
+	When a camera card is inserted:	Įdėjus kameros kortelę:

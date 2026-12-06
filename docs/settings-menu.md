@@ -127,6 +127,13 @@ resolution, a note that recording belongs to Live Studio). Camera cards are moun
 file count three levels deep, and **Open in Media Browser** on the card's root. The removable
 places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
 
+**When a camera card is inserted** (R5, `cameras.onCardInserted`, the card's Settings tab): Nothing,
+Notify (the default: the editor's status bar says so with an **Open** button, `status.cardOpen`) or
+Open the Media Browser (on the card's root). The editor's `CardWatcher` watches the same removable
+places (or their parent until the first mount creates them), reads them again 1.5 s after a change
+and announces each new card once; the cards present at start are not announced. Like `displays` and
+`storage`, the engine keeps `cameras` without a schema category, so egui shows no field for it.
+
 ## Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
 
 **Drawing Tablets** lists Qt's `QInputDevice.devices()` that are pens, erasers, airbrushes or pucks
@@ -182,7 +189,7 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
 `settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
 `settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
-`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log`,
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log|onCardInserted`, `status.cardOpen`,
 `settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
 `settings.tablets.status|refresh|details|capabilities|log`,
 `settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,

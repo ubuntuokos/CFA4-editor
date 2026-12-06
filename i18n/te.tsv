@@ -5349,3 +5349,9 @@ export.summary	Low	తక్కువ
 	{count} control device(s) found	{count} నియంత్రణ పరికరం(లు) కనుగొనబడ్డాయి
 	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
 	{count} tablet device(s) found	{count} టాబ్లెట్ పరికరం(లు) కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	కెమెరా కార్డ్ చొప్పించబడింది: {name}
+	Nothing	ఏమీ చేయవద్దు
+	Notify	తెలియజేయి
+	Open the Media Browser	మీడియా బ్రౌజర్‌ను తెరువు
+	When a camera card is inserted:	కెమెరా కార్డ్ చొప్పించినప్పుడు:
