@@ -5163,3 +5163,41 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ustawienia systemowe (root)
+	System Settings (root)…	Ustawienia systemowe (root)…
+	GPU access	Dostęp do GPU
+	VA-API drivers	Sterowniki VA-API
+	NPU driver	Sterownik NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Czy możesz otworzyć każdy węzeł urządzenia GPU i NPU. Naprawa dodaje cię do brakującej grupy (render, video); potem wyloguj się i zaloguj ponownie.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Sterownik sprzętowego dekodowania wideo dla GPU Intel i AMD (pakiety Ubuntu). Niepotrzebny na NVIDIA, która dekoduje przez NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Czy moduł jądra i firmware NPU są obecne. Tylko sprawdzenie: CFA4 pokazuje, co zainstalować.
+	Not needed	Niepotrzebne
+	Waiting for logout	Czeka na wylogowanie
+	Undo: {command}	Cofnij: {command}
+	The engine sent no plan.	Silnik nie przesłał planu.
+	Plan failed: {error}	Plan nie powiódł się: {error}
+	Waiting for the administrator password…	Oczekiwanie na hasło administratora…
+	Done.	Gotowe.
+	Log out and in again for the change to take effect.	Wyloguj się i zaloguj ponownie, aby zmiana zadziałała.
+	Cancelled: nothing was changed.	Anulowano: nic nie zmieniono.
+	Failed: {error}	Niepowodzenie: {error}
+	Rolled back: {steps}	Wycofano: {steps}
+	unknown error	nieznany błąd
+	The actions here ask for an administrator password and change the system outside CFA4.	Działania tutaj wymagają hasła administratora i zmieniają system poza CFA4.
+	Check All	Sprawdź wszystko
+	Check failed: {error}	Sprawdzenie nie powiodło się: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ta kompilacja nie może wprowadzać zmian (brak: {missing}). Sprawdzenia nadal działają.
+	Components	Komponenty
+	Log	Dziennik
+	No system change was made by CFA4 yet.	CFA4 nie zmienił jeszcze systemu.
+	State: {state}	Stan: {state}
+	Plan…	Plan…
+	Run Undo…	Wykonaj cofnięcie…
+	Apply…	Zastosuj…
+	Undo…	Cofnij…
+	Undo plan	Plan cofnięcia
+	Plan	Plan
+	Nothing to do.	Nic do zrobienia.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU lub NPU potrzebuje grupy lub sterownika: otwórz Ustawienia systemowe (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Zainstaluj sterownik VA-API lub napraw dostęp do GPU: Ustawienia systemowe (root)…

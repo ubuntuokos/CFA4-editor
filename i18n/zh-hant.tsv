@@ -5162,3 +5162,41 @@ export.summary	Low	低
 	{n} regions removed	已移除 {n} 個區域
 	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	系統設定（root）
+	System Settings (root)…	系統設定（root）…
+	GPU access	GPU 存取
+	VA-API drivers	VA-API 驅動程式
+	NPU driver	NPU 驅動程式
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	您能否開啟每個 GPU 與 NPU 裝置節點。修正會把您加入缺少的群組（render、video）；之後請登出再登入。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 與 AMD GPU 的硬體視訊解碼驅動程式（Ubuntu 套件）。NVIDIA 以 NVDEC 解碼，不需要。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU 的核心模組與韌體是否存在。僅檢查：CFA4 會顯示需要安裝什麼。
+	Not needed	不需要
+	Waiting for logout	等待登出
+	Undo: {command}	復原：{command}
+	The engine sent no plan.	引擎沒有傳送計畫。
+	Plan failed: {error}	計畫失敗：{error}
+	Waiting for the administrator password…	正在等待管理員密碼…
+	Done.	完成。
+	Log out and in again for the change to take effect.	請登出再登入以使變更生效。
+	Cancelled: nothing was changed.	已取消：沒有任何變更。
+	Failed: {error}	失敗：{error}
+	Rolled back: {steps}	已回復：{steps}
+	unknown error	未知錯誤
+	The actions here ask for an administrator password and change the system outside CFA4.	此處的操作會要求管理員密碼，並在 CFA4 之外變更系統。
+	Check All	全部檢查
+	Check failed: {error}	檢查失敗：{error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	此組建無法進行變更（缺少：{missing}）。檢查仍會執行。
+	Components	元件
+	Log	記錄
+	No system change was made by CFA4 yet.	CFA4 尚未變更系統。
+	State: {state}	狀態：{state}
+	Plan…	計畫…
+	Run Undo…	執行復原…
+	Apply…	套用…
+	Undo…	復原…
+	Undo plan	復原計畫
+	Plan	計畫
+	Nothing to do.	無需操作。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	某個 GPU 或 NPU 需要群組或驅動程式：開啟系統設定（root）…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	安裝 VA-API 驅動程式或修正 GPU 存取：系統設定（root）…

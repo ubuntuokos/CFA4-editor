@@ -5166,3 +5166,41 @@ export.summary	Low	žema
 	{n} regions removed	Pašalinta sričių: {n}
 	{n} silent regions, {s} s in all	Tylos sričių: {n}, iš viso {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemos nustatymai (root)
+	System Settings (root)…	Sistemos nustatymai (root)…
+	GPU access	GPU prieiga
+	VA-API drivers	VA-API tvarkyklės
+	NPU driver	NPU tvarkyklė
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Ar galite atverti kiekvieną GPU ir NPU įrenginio mazgą. Pataisa įtraukia jus į trūkstamą grupę (render, video); po to atsijunkite ir vėl prisijunkite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ir AMD GPU aparatinio vaizdo dekodavimo tvarkyklė (Ubuntu paketai). NVIDIA nereikia, ji dekoduoja su NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ar yra NPU branduolio modulis ir programinė aparatinė įranga. Tik patikra: CFA4 parodo, ką įdiegti.
+	Not needed	Nereikia
+	Waiting for logout	Laukiama atsijungimo
+	Undo: {command}	Atšaukti: {command}
+	The engine sent no plan.	Variklis neatsiuntė plano.
+	Plan failed: {error}	Planas nepavyko: {error}
+	Waiting for the administrator password…	Laukiama administratoriaus slaptažodžio…
+	Done.	Atlikta.
+	Log out and in again for the change to take effect.	Atsijunkite ir vėl prisijunkite, kad pakeitimas įsigaliotų.
+	Cancelled: nothing was changed.	Atšaukta: niekas nepakeista.
+	Failed: {error}	Nepavyko: {error}
+	Rolled back: {steps}	Grąžinta: {steps}
+	unknown error	nežinoma klaida
+	The actions here ask for an administrator password and change the system outside CFA4.	Čia esantys veiksmai prašo administratoriaus slaptažodžio ir keičia sistemą už CFA4 ribų.
+	Check All	Patikrinti viską
+	Check failed: {error}	Patikra nepavyko: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ši versija negali atlikti pakeitimų (trūksta: {missing}). Patikros vis tiek veikia.
+	Components	Komponentai
+	Log	Žurnalas
+	No system change was made by CFA4 yet.	CFA4 dar nekeitė sistemos.
+	State: {state}	Būsena: {state}
+	Plan…	Planas…
+	Run Undo…	Vykdyti atšaukimą…
+	Apply…	Taikyti…
+	Undo…	Atšaukti…
+	Undo plan	Atšaukimo planas
+	Plan	Planas
+	Nothing to do.	Nėra ką daryti.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ar NPU reikia grupės ar tvarkyklės: atverti Sistemos nustatymus (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Įdiekite VA-API tvarkyklę arba pataisykite GPU prieigą: Sistemos nustatymai (root)…
