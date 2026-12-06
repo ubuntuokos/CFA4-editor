@@ -242,15 +242,15 @@ pub fn validate_descriptor(text: &str) -> Result<ProviderDescriptor, Vec<Descrip
     }
 
     // the terms of service: all four fields, and what `kinds` uses must be what the terms permit
-    if let Some(source) = required(&d.tos_source, "tos_source", &mut errors) {
-        if let Err(e) = https_host("tos_source", source) {
-            errors.push(e);
-        }
+    if let Some(source) = required(&d.tos_source, "tos_source", &mut errors)
+        && let Err(e) = https_host("tos_source", source)
+    {
+        errors.push(e);
     }
-    if let Some(date) = required(&d.tos_date, "tos_date", &mut errors) {
-        if NaiveDate::parse_from_str(date, "%Y-%m-%d").is_err() || date.len() != 10 {
-            errors.push(DescriptorError::BadDate);
-        }
+    if let Some(date) = required(&d.tos_date, "tos_date", &mut errors)
+        && (NaiveDate::parse_from_str(date, "%Y-%m-%d").is_err() || date.len() != 10)
+    {
+        errors.push(DescriptorError::BadDate);
     }
     required(&d.tos_quote, "tos_quote", &mut errors);
     required(&d.legal_gate, "legal_gate", &mut errors);
