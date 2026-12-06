@@ -1,10 +1,9 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 – F1 megvalósítási terv (FINAL 1.0)
 
-> **Állapot:** JÓVÁHAGYVA – végleges (FINAL 1.0). Horváth István 2026-11-29-én 18:39-kor (Europe/Budapest) jóváhagyta: „ezt a változatot jóváhagyom, véglegesítsd, és utána mehet a fejlesztés”. Az E-1–E-3, N-1 és N-2 döntéseket 18:36-kor fogadta el. A jóváhagyás **csak az F1-re** szól; az F2–F6 mindegyikéhez külön engedély kell. Az F0 (#2088) beolvasztása előtt az F1 ága nem indul (E-3). A fájl 2026-12-05-től a `docs/plans/` mappában van (R1.14a: jóváhagyás után, változatlan tartalommal, csak dokumentum-PR, kód nélkül), és onnantól a repóbeli fájl az irányadó.
+> **Állapot:** JÓVÁHAGYVA – végleges (FINAL 1.1; 2026-12-06-án István jóváhagyta az F0 azonosítójának (#37) és a tároló átköltözésének átvezetését, lásd az ELTERESEK-2026-12-06 jegyzéket). Horváth István 2026-11-29-én 18:39-kor (Europe/Budapest) jóváhagyta: „ezt a változatot jóváhagyom, véglegesítsd, és utána mehet a fejlesztés”. Az E-1–E-3, N-1 és N-2 döntéseket 18:36-kor fogadta el. A jóváhagyás **csak az F1-re** szól; az F2–F6 mindegyikéhez külön engedély kell. Az F0 (#37) beolvasztása előtt az F1 ága nem indul (E-3). A fájl 2026-12-05-től a `docs/plans/` mappában van (R1.14a: jóváhagyás után, változatlan tartalommal, csak dokumentum-PR, kód nélkül), és onnantól a repóbeli fájl az irányadó.
 > **Tulajdonos:** ez a munkamenet, átvétel 2026-11-29, zár: [#34](https://github.com/ubuntuokos/cfa4-editor/issues/34).
 > **Alap:** `docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md` (jóváhagyva, FINAL-1.0), 8. fejezet F1 sora és 4.1–4.5, 7. fejezet. `main` @ `a9c7a522`.
 
-> **Megjegyzés (2026-12-05):** a `#2088` (F0) és `#2089` hivatkozás a korábbi, `CFA4-video-editor/CinemaFundArchitecture4` tárolóra vonatkozik; ebben a tárolóban az F0 még nincs meg.
 
 ## 0. Eltérések a jóváhagyott tervtől (beépítve, 0.2)
 
@@ -14,7 +13,7 @@ A terv 2026-11-15-i állapotra készült. A `main`-en azóta változott három d
 |---|---|---|---|
 | E-1 | `.fcproj` **v17**, `v16_to_v17` (4.2) | A v17 foglalt: `v16_to_v17` az OM-A1b-é (`Project::objects`, `crates/format/src/lib.rs:408`), `SCHEMA_VERSION == 17`. | Az `external` mező **v18**, `v17_to_v18` no-op lépés. Minden „v17” a tervben és az AC-10-ben „v18”-ra olvasandó. A fixture a v17-es, a teszt `SCHEMA_VERSION == 18`. |
 | E-2 | `cfa4-fetch` új program, a speech `ureq`-letöltése a motorban (3.2, 8. F3) | `apps/cfa4-fetch` és `crates/fetch-client` (L3) már létezik, a speech letöltése azon megy; a motor crate-jeiben nincs `ureq`. | Az F1-et nem érinti. Az F3 tervét külön, az F3 előtt, a valós állapotra írom újra. |
-| E-3 | Az F0 a belépési kapu | #2088 még nincs beolvasztva (Ready for review, Gazda: #2089). | Az F1 ága csak az F0 beolvasztása után indul (friss `main`-ből, §2.1); a terv-áttekintés közben nem várunk rá. |
+| E-3 | Az F0 a belépési kapu | #37 még nincs beolvasztva (Ready for review, Gazda: #38; a korábbi tárolóban #2088/#2089). | Az F1 ága csak az F0 beolvasztása után indul (friss `main`-ből, §2.1); a terv-áttekintés közben nem várunk rá. |
 
 Más eltérés nincs: az `ExternalRecord`, a repair-szabályok és a validátor a 4. fejezet szerint készül.
 
@@ -72,7 +71,7 @@ A `Cargo.toml`/`Cargo.lock` közös fájl (§2.5): csak a saját sort adjuk hozz
 
 - **N-1 (beépítve):** az `ExternalProvider`/`LocalImporter` trait és a `FetchPlan` típusok az **F3-ban** készülnek; az F1 csak adatmodell és validátor. Az 1. fejezet 4. pontja ennek megfelelően: az F1-ben nincsenek trait- és IPC-típusok.
 - **N-2 (beépítve):** a v18 sorszámot az F1 nem várakoztatja; az F1.4 előtt újra ellenőrzöm, hogy nyitott PR nem emeli-e a sémát.
-- **E-1–E-3 (beépítve):** v18 a v17 helyett; az F3 újraírása az F3 előtt; az F1 az F0 (#2088) beolvasztása után indul.
+- **E-1–E-3 (beépítve):** v18 a v17 helyett; az F3 újraírása az F3 előtt; az F1 az F0 (#37) beolvasztása után indul.
 
 ## 7. Jóváhagyás
 
