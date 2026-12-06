@@ -1,6 +1,6 @@
 # CFA4-FINAL-PLAN – a négy videó-AI specifikáció egységes, végső terve
 
-> **Állapot:** **VÉGLEGES (FINAL), JÓVÁHAGYVA: István, 2026-12-05.** A terv összes döntési sora (D-1…D-27, C-1…C-20, S-1…S-12, H-1…H-18) ELDÖNTVE. **A jóváhagyás magára a tervre vonatkozik; az F0 indítása külön „F0 mehet” utasítást kér, addig fejlesztés nem indul.** Nem PR, nincs ág, nincs issue, nincs implementáció.
+> **Állapot:** **VÉGLEGES (FINAL), JÓVÁHAGYVA: István, 2026-12-05.** A terv összes döntési sora (D-1…D-27, C-1…C-20, S-1…S-12, H-1…H-22, G-1…G-13) ELDÖNTVE. **A jóváhagyás magára a tervre vonatkozik; az F0 indítása külön „F0 mehet” utasítást kér, addig fejlesztés nem indul.** Nem PR, nincs ág, nincs issue, nincs implementáció.
 > **Dátum:** 2026-12-04 · **Nyelv:** magyar · **Szerző:** Claude (projekt-szál)
 > **Egyesíti a négy specifikációt:**
 > 1. `CFA4-DEV-AWESOME-AGENT-VIDEO-SKILLS-001` FINAL 1.0 (AVS-01…12, ügynök-képességréteg)
@@ -252,10 +252,11 @@ F0 ─► F1 ─► F2 ─► F3 ─► F4 ─► F5 ─┬─► F6a/b/c (átme
   (f) a Story E2E-01…07 és AC-01…18 megfeleltetése a fázisokhoz;
   (g) **a 14. szakasz halasztott-tétel nyilvántartásának átvétele és az átfedési jegyek (H-4, H-6…H-8) tényleges kiadása**: az F0 nem zárható, amíg minden jegy ki nincs adva és a nyilvántartás minden sorának van gazdája és feltétele.
 - **Kimenet:** Donor Audit Report, Inventory-k, License Matrix, Capability Gap Matrix, Compatibility Report, Contract Pack (S1–S5).
-- **Átvétel:** minden donor-elem nyilvántartott (a donor-számok, pl. 152 recept / 209 stílus / SFX 149/16, „nem igazolt” státuszban nyilvántartva, mert a donor-repók nem elérhetők; István 2026-12-05-én ezt az F0 lezárását nem akadályozó állapotként elfogadta); ismeretlen licencű elem kizárva; a szerződések összhangban a meglévő interfészekkel; minden „meglévő”-ként feltételezett függőség státusza igazolt.
+- **Átvétel:** minden donor-elem nyilvántartott (az AVS P1-donorok leltára és licenc-kapuja: F0 4. rész, H-19; a donor-számok, pl. 152 recept / 209 stílus / SFX 149/16, „nem igazolt” státuszban nyilvántartva, mert a donor-repók nem elérhetők; István 2026-12-05-én ezt az F0 lezárását nem akadályozó állapotként elfogadta); ismeretlen licencű elem kizárva; a szerződések összhangban a meglévő interfészekkel; minden „meglévő”-ként feltételezett függőség státusza igazolt.
 
 ### F1 – Recept-séma, registry, parser, validator (A; Rust, UI nélkül)
 Deklaratív séma, verziózás (S3 `VersionedArtifact`), keresőindex, duplikátum-felismerés, hibaosztályokkal parser/validator, méret- és mélységkorlát, path-traversal/symlink védelem. **Átvétel:** érvényes recept importálható, hibás elutasítva, a motor UI nélkül fut, fuzz-teszt a parserre, hiba nem sérti a registryt.
+**Kiegészítés (16. szakasz, H-21):** G-8 determinizmus-lint (a recept-validátor ellenőrzi, hogy minden kocka a `Tick`-időből újraszámolható); G-5 `UserRecipe` paraméterezhető, szerkesztési munkafolyamatból menthető.
 
 ### F2 – Motion primitívek leképezése a meglévő rendszerre (A)
 Pozíció, skála, forgatás, opacitás, horgony, útvonal, maszk, réteg, 2.5D mélység, easing, motion blur, szövegmozgás; csak a hiányzó primitív készül (C-6). **Opcionális elem (MoviePy-elv):** automatikus ismétlődés- és hurokpont-felismerés a hurkolt receptekhez, saját Rust-megvalósítással (képkocka-hasonlóság háromszög-egyenlőtlenséges kizárással, hang-energiaburkoló autokorrelációja); külön jóváhagyás után, a recept-séma `loop` paraméterének bemeneteként. **Átvétel:** natív formában leírható, dokumentált mapping, golden-képes teszt az easingre és az útvonalra, a donor runtime-ra semmi nem támaszkodik.
@@ -267,18 +268,22 @@ Draft/Standard/HQ/Frame, A/B-összevetés, adaptív minőség, becsült idő, de
 - **S1:** az **E1** (`plan.prepare/commit/discard`, revízióhoz kötött, egy visszavonási lépés) megvalósítására épül; ha az E1 még nem kész, az F4 előfeltétele (nem építjük újra). Ehhez adjuk: `ApprovalRecord` és a hat jóváhagyási állapot, jóváhagyott verzió nem írható felül, kritikus változás felhasználói jóváhagyást kér; **review-alap és Tack** (13. szakasz, W-1), **munkamenet-szerződés** (W-2).
 - **S4:** egy deklarált Timeline Adapter interfész (új klip, klipverzió-összehasonlítás, előnézet, jóváhagyott beillesztés, hivatkozás visszakeresése); alkalmazási módok: csere, hozzáfűzés, keverés, új réteg, beágyazott csoport; védett kulcskockák.
 - **Átvétel:** natív szerkeszthető objektumok, undo/redo egy lépésben, projektmentés és újratöltés (régi projektek változatlanul nyílnak, additív sémaverzió), forrásmédia változatlan (hash-teszt), a Timeline soha nem kap jóváhagyatlan eredményt.
+**Kiegészítés (16. szakasz, H-21):** G-2 jóváhagyási kapu kontaktlappal: jelenetenként felvételek, prompt, költség, minőségi pont (a kapu-mag adatmezői).
 
 ### F5 – Qt6 Recipe Browser (A)
 Kereső, szűrők, előnézeti panel, paraméter-inspektor, Apply; i18n (`i18n/*.tsv`, R5.8); automation id; `--smoke --screenshot` ellenőrzés. **Átvétel:** keresés–előnézet–alkalmazás a felületről, UI-hiba nem okoz motorösszeomlást.
+**Kiegészítés (16. szakasz, H-21):** G-11 recept-forrás nézet élő előnézettel (a recept-séma a nyelv; új nyelv nincs).
 
 ### F6a/b/c – Átmenet, tipográfia, stílus (külön jóváhagyás mindhárom)
 F6a átmenet; F6b tipográfia (TITLE-CREDITS C-fázisai után, `CFA4_FONTS_DIR`, nincs új betűfájl); F6c stílus (209 stílus az inventory alapján; a stílus-csomag formátuma a WeftCut ADR 0126 mintájára, 13. szakasz W-5).
+**Kiegészítés (16. szakasz, H-21):** G-9 adatvezérelt diagram-/térkép-receptek és előadó-módos diasor (a VFX-001 gazdájával egyeztetve, R1.4); G-10 stílus-leírás kinyerése referenciából (F6c).
 
 ### F7 – SFX integráció
 Licenc-audit után, a meglévő Audio Tools használatával; csak licencelt hang érhető el; nincs commitolt hang (R6.4).
 
 ### F8 – Production Gate Engine (B) + Production Workspace
 Motion Video Skill állapotgép és hét szakasz (REF → STORY → CHARACTER → KEYFRAMES → CLIPS → AUDIO → EDIT/FINAL), BLOCK→FIX→RECHECK, artefaktum-érvénytelenítés revízió+hash alapján, beat grid mint metaadat (opcionális bemenet: a hang ismétlődési periódusa az F2 hang-autokorrelációs felismeréséből), FINAL emberi review nélkül nem lehet teljes PASS, új szabályok OBSERVE módban indulnak. A gate-eredmény az S1 `ApprovalRecord` bemenete; a QA az S5 keretrendszer első plugin-készlete. **WeftCut-elemek (13. szakasz):** a szakaszok zárt szókincse és megfigyelt jelzései, három kör után Tack (W-4), valamint a „csak helyes válasszal rendelkező szabályok” audittáblája (W-3). Provider nélkül is fut (`WAITING_FOR_MEDIA`, nem hamis PASS). **Átvétel:** Motion Video Skill AC-01…AC-22, különösen AC-14, AC-19, AC-22.
+**Kiegészítés (16. szakasz, H-21, H-22):** a Production Workspace nézet neve **Production Board**; G-2 kontaktlap-kapu; G-7 minőségi ellenőrzések (tempó-eloszlás, „diavetítés-kockázat”, ismétlődő variáns, forrásmédia-felülvizsgálat) OBSERVE módban (H-17).
 
 ### F9 – Ágens-platform (S2) – az AI-rétegek közös alapja
 - Capability-regiszter (Skill Registry kiterjesztése, nem új tár) a Story-modell mezőivel; donor-intake csak a kész SkillEvaluator-szinteken át.
@@ -288,6 +293,7 @@ Motion Video Skill állapotgép és hét szakasz (REF → STORY → CHARACTER �
 - **Előfeltétel:** AI-réteg és modellkezelés kód szinten, `tasks` (DATA-PG PG-2), Event Fabric vagy kimenőtár, PG-meghajtó döntés (S-7). Ha bármelyik nincs, az F9 vár.
 - **WeftCut-elemek (13. szakasz, D-25):** egy CFA4-ügynökskill (verzió = alkalmazásverzió, MCP-n is kiszolgálva), MCP-konvenciók (nincs néma kimenet, az időalap a névben, egy ige egy erőforráson, az átnevezés törés), a skill neveit az MCP-katalógussal összevető teszt, a projektmappa mint ügynöki munkakönyvtár (W-6, W-8, W-11); az E6 (kis MCP-felület) mellé.
 - **Átvétel:** egy ügynök sem lát más projektet, nem módosít jóváhagyott állapotot, korlát elérésekor leáll és értesít; minden futás visszakövethető.
+**Kiegészítés (16. szakasz, H-21):** G-6 `PipelineTemplate` adat (gyártási típusok mint `TaskGraph`-sablonok).
 
 ### F10 – Story-állapotréteg (D, adat és követők)
 Story State Engine (állapotátmenet, esemény, érvényességi intervallum, ütközés-detektálás, visszatérés korábbi állapotra, öröklés), Character Identity + Appearance State, Prop State, Scene/Location State, **Reference Version Manager** (S3-ra: hash, szülő, jóváhagyás, diff, jóváhagyott referencia nem írható felül, korábbi jelenet újragenerálása a történeti időben érvényes referenciával), Timeline State Binding (Tick-alapú idők), PG `story` séma, `cfa4_audit`. A kötelező invariánsok (Story §3.5) tesztelve.
@@ -299,15 +305,19 @@ Provider Adapter az AI-rétegen át (helyi providerek; felhős kikapcsolva, D-12
 
 ### F12 – Szerkesztői intelligencia (C)
 AVS-01 (tervező, Director-feladatokkal), AVS-04 + ShotCraft AI Shot Planner + Story Shot Planner (**egy** Shot Planner ügynök), AVS-05 (ritmus, narratíva), AVS-08 (script→videó a Voice Studio/Audio Tools/felirat használatával; BacklotHub-határ S-8), AVS-10 (B-roll; Media Intelligence elsődleges), AVS-06/07 (RecipePlan; csak a Recipe Engine-t használja, előnézetet ad, az Apply a felhasználóé). **Átvétel:** brief → plan → scene → shot → recipe → előnézet → jóváhagyás → idővonal; AI nélkül az A/B réteg teljes.
+**Kiegészítés (16. szakasz, H-21):** G-1 `ReferenceAnalysis` → `EditorialPlan` és **költség-/időbecslés-kapu generálás előtt**; G-4 beszéd-nyers vágás javaslat (töltelékszó, akadozás, ismétlés; alkalmazás S1-en át); G-10 stílus kinyerése.
 
 ### F13 – Szerkesztő ügynök, variánsok, QA, kompozíció (C)
 AVS-03 (vágási javaslatok, igazítás beszédhez, redundancia; a redundancia-felismerés opcionálisan használhatja az F2 ismétlődés-keresését), AVS-09 (variánsok ágként, az eredeti idővonal megőrzése), AVS-11 (editorial QA az S5-ön, javítás csak engedéllyel; az audit a W-3 szerinti szabálytáblával, a lejátszófej-környezet a W-7 szerint), AVS-12 (kompatibilitás, függőségek, redundáns skillek párhuzamos futásának tiltása). **Átvétel:** AVS AC-11…AC-13, AC-20; az ügynök a projektet jóváhagyás nélkül soha nem módosítja.
+**Kiegészítés (16. szakasz, H-21):** G-5 szerkesztési munkafolyamat mentése újrafelhasználható sablonként (média cseréje, tömeges gyártás); G-6 gyártási típus sablonok; G-7 ellenőrzések.
 
 ### F14 – Többügynökös koordinátor és Story Continuity Studio (D + Qt6)
 Koordinátor az `TaskGraph` fölött (Director → Story/Shot Planner → Asset Agent → Generation Agent → Review Agent → Repair Agent), Qt6-panelek: Story Overview, Story State Editor, Character/Prop/Scene Continuity, Reference Manager, Agents, Clip Review, Repair Queue, Approval Center, Scheduler nézet (a `tasks` sorra), Timeline Inspector (külön inspector panel, a Timeline nem túlterhelt). **Átvétel:** Story AC-08, AC-09, AC-13, AC-14, AC-17; E2E-01, E2E-07; UI-tesztek.
+**Kiegészítés (16. szakasz, H-21):** G-3 futás-visszajátszás az audit- és átmenetnaplóból (Production Board).
 
 ### F15 – Minőség-, teljesítmény-, biztonság- és licenckapu
 Unit/integrációs/UI/E2E tesztek (Story §19), PG-integritás, biztonsági tesztek (ügynök-izoláció, prompt injection, hitelesítő adat, karantén), teljesítmény (draft/standard/HQ, VRAM-szűk, CPU-only A/B), stabilitás (hibás recept, hiányzó asset, provider-hiba, cache-sérülés, DB-kiesés), License Gate (source és binary), Ubuntu 26.04 amd64 validáció, Final Acceptance Report. **A halasztott-tétel nyilvántartás (14. szakasz) minden sora lezárt vagy indokolt, jóváhagyott kivétel; nyitott sorral a Final Acceptance Report nem adható ki.** Az ügynöki képességeket a szkriptelt ügynök-tesztsor mérje (E5; WeftCut bench-minta, W-10). Bizonyíték: szűretlen naplók (R6.3), `cargo xtask ci`, `cargo test --workspace --exclude cfa4-ui --release`, `ruff`, `mypy`, `pytest`, `cfa4-doctor --strict`. Kihagyott fizikai teszt: sor a `deferred-physical-tests.md`-be (R1.15).
+**Kiegészítés (16. szakasz, H-19):** licenckapu: OpenMontage (AGPL) és Hypit (korlátozó licenc) kódja nem szerepelhet a CFA4 fájljaiban; az átvett-kód nyilvántartás (R3.1) ezekre üres.
 
 ### Régi → új fázis megfeleltetés
 
@@ -527,6 +537,10 @@ A WeftCut **A/B Roll nézete** (A-roll főanyag, B-roll vágóképek hanggal, fe
 | **H-16** | E-sorozat átfedési jegyek (E1, E2, E5, E6, E15) | D-27, O-16 | `open-editors-parity` gazdája | az F0-ban kiadott jegy; az F4 az E1-re vár | F0 (jegy), F4 | **ELDÖNTVE** (István, 2026-12-05). Nem döntés, F0-feladat: jegy kiadása; az F4 az E1-re vár. |
 | **H-17** | WeftCut-küszöbértékek igazolása (cím, felirat, klip hossza stb.) | W-3, D-22 | F8, F13 felelőse | a CFA4 saját mérése vagy tulajdonosi elfogadás; addig nem kötelezők | F8, F13 | **ELDÖNTVE** (István, 2026-12-05). A küszöbök OBSERVE módban indulnak, ENFORCE csak a CFA4 saját mérése után (az F8 szabálya szerint). |
 | **H-18** | A C-18, C-19, C-20 és a D-21…D-27 nyitott döntések | 3.1, 10.2 | István | eldöntésük a terv jóváhagyása előtt | a terv jóváhagyása | **ELDÖNTVE** (István, 2026-12-05, a terv jóváhagyásával). A C-18, C-19, C-20 és D-21…D-27 javaslatai (3.1, 10.2) a terv jóváhagyásával elfogadva. |
+| **H-19** | Az AVS P1-donorok (OpenStoryline, HyperFrames, OpenMontage, Hypit) leltára és licenc-kapuja | F0 4. rész | István | F0 (kész): Apache-2.0 (OpenStoryline, HyperFrames), AGPL-3.0 (OpenMontage), korlátozó (Hypit) | F0, F15 | **ELDÖNTVE** (István, 2026-12-06). Kód egyik donorból sem kerül át; OpenMontage és Hypit ötleteit **saját kóddal, tiszta szobában** valósítjuk meg; a HyperFrames Apache-2.0 (a H-3 licenc-kérdése teljesült), a Studio app és a felhős render kizárva. |
+| **H-20** | A leltárban nem olvasott részek | F0 4. rész | F0 | HyperFrames dokumentációs oldal és közösségi skillek, OpenStoryline `docs/` | F0 | **ELDÖNTVE** (István, 2026-12-06). Az OpenMontage és a Hypit kódja **tiltott olvasmány** (tiszta szoba), nem nyitott feladat; a többi nem olvasott rész F0-feladat, ha egy konkrét képesség igényli. |
+| **H-21** | A G-1…G-11 hiányzó képességek átvétele fázisonként | 16. szakasz | István | a megnevezett fázis átvételi feltétele | lásd 16. szakasz | **ELDÖNTVE** (István, 2026-12-06). A javaslatok elfogadva; a G-12 (Figma/PR-/docs-to-video import, Remotion-portolás) és G-13 (felhős AI-átmenet, felhős videómodellek) kimarad. |
+| **H-22** | A „Backlot” név ütközése a BacklotHub-bal | G-2 | Qt6-felület gazdája | névkonvenció a Production Workspace nézetre | F8, F14 | **ELDÖNTVE** (István, 2026-12-06). A nézet neve **Production Board**; a „Backlot” nevet nem vesszük át. |
 
 ---
 
@@ -536,3 +550,27 @@ A WeftCut **A/B Roll nézete** (A-roll főanyag, B-roll vágóképek hanggal, fe
 |---|---|---|
 | 2026-12-05 | A terv FINAL jóváhagyása. | István |
 | 2026-12-05 | **Tervmódosítás (F0 leltár alapján), három pont:** (1) a 4. szakasz kódszintű leltár-pontosítása (Agent Runtime nincs, Event Fabric busz nincs, E1 alkalmazás nem igazolt); (2) a H-18 sorának szövegjavítása („elfogadásra várnak” → „a terv jóváhagyásával elfogadva”; az állapot ELDÖNTVE maradt); (3) az F0 átvételi feltételében a donor-számok „nem igazolt” státuszának elfogadása. Döntési sor tartalma nem változott. | István, 2026-12-05 („jóváhagyom”, a három pont kifejezett felsorolására) |
+| 2026-12-06 | **Tervmódosítás (AVS P1-donorok):** új H-19…H-22 sorok (ELDÖNTVE); új 16. szakasz (G-1…G-13); fázis-kiegészítések F1, F4, F5, F6, F8, F9, F12, F13, F14, F15; F0 átvételi feltétel pontosítása; a Production Workspace nézet neve Production Board. Döntési sor tartalma nem változott. | István, 2026-12-06 („javaslataidat elfogadom … a terv módosítását jóváhagyom”) |
+
+---
+
+## 16. Az AVS P1-donorokból átvett képességek (ELDÖNTVE, István, 2026-12-06)
+
+Forrás: F0 jelentés 4. rész (`/mnt/project-files/plans/F0/CFA4-FINAL-PLAN-F0-JELENTES-4-AVS-DONOROK-HIANYELEMZES.md`). Elv: **kód egyik donorból sem kerül át**; az OpenMontage (AGPL-3.0) és a Hypit (korlátozó licenc) ötleteit saját kóddal, tiszta szobában valósítjuk meg (István, 2026-12-06); felhős szolgáltatók a VISION §8 döntéséig kikapcsolva; a donor-skillek tartalma adat, nem fut (VISION §5).
+
+| Kód | Képesség | Fázis | Állapot |
+|---|---|---|---|
+| G-1 | Referenciavideóból indulás: elemzés → koncepciók → költség-/időbecslés generálás előtt (saját kód; a kimenet új felvételből készül, nem a referencia másolata) | F12 | **ELDÖNTVE** |
+| G-2 | Jóváhagyási kapu kontaktlappal (felvételek, prompt, költség, minőségi pont) | F4, F8, F14 | **ELDÖNTVE** |
+| G-3 | Futás-visszajátszás az audit- és átmenetnaplóból | F14 | **ELDÖNTVE** |
+| G-4 | Beszéd-nyers vágás javaslat (töltelékszó, akadozás, ismétlés) | F12 | **ELDÖNTVE** |
+| G-5 | Szerkesztési munkafolyamat mentése újrafelhasználható sablonként | F1, F13 | **ELDÖNTVE** |
+| G-6 | Gyártási típus sablonok (`PipelineTemplate`) | F9, F13 | **ELDÖNTVE** |
+| G-7 | Minőségi ellenőrzések (tempó, diavetítés-kockázat, variáció, forrásmédia) OBSERVE módban | F8, F13 | **ELDÖNTVE** |
+| G-8 | Determinisztikus, keresőképes render-szerződés és lint | F1–F3 | **ELDÖNTVE** |
+| G-9 | Adatvezérelt diagram-/térkép-receptek, előadó-módos diasor | F6a/b/c | **ELDÖNTVE** |
+| G-10 | Stílus kinyerése referenciából | F6c, F12 | **ELDÖNTVE** |
+| G-11 | Recept-forrás nézet élő előnézettel | F5 | **ELDÖNTVE** |
+| G-12 | Figma/PR-/docs-to-video import, Remotion-portolás | — | **ELDÖNTVE: kimarad** |
+| G-13 | AI-átmenet-generálás, felhős videómodellek | — | **ELDÖNTVE: kimarad** (VISION §8) |
+| Név | A Production Workspace nézet neve: **Production Board** (nem „Backlot”) | F8, F14 | **ELDÖNTVE** (H-22) |
