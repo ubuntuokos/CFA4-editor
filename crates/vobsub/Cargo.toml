@@ -1,0 +1,19 @@
+[package]
+name = "cfa4-vobsub"
+description = "Pure-Rust VobSub (DVD sub-picture) reader: .idx files, .sub MPEG-PS packets and sub-picture unit decoding"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later AND LGPL-2.1-or-later"
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+# zlib inflate for Matroska `ContentCompression` (mkvmerge compresses S_VOBSUB blocks by default)
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+
+[dev-dependencies]
+cfa4-testkit = { workspace = true }
+cfa4-matroska = { workspace = true }

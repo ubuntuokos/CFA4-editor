@@ -708,6 +708,17 @@ pub fn msmpeg4(data: &[u8]) {
         let _ = d.decode(data);
     }
 }
+pub fn dvbsub(data: &[u8]) {
+    let mut d = cfa4_dvbsub::Decoder::accept_all();
+    let _ = d.decode(data);
+    let _ = d.decode(data);
+}
+pub fn vobsub(data: &[u8]) {
+    let _ = cfa4_vobsub::decode_spu(data);
+    let _ = cfa4_vobsub::split_sub(data, None);
+    let _ = cfa4_vobsub::Idx::parse(data);
+    let _ = cfa4_vobsub::inflate_block(data);
+}
 pub fn indeo45(data: &[u8]) {
     for codec in [cfa4_indeo45::Codec::Indeo4, cfa4_indeo45::Codec::Indeo5] {
         let mut d = cfa4_indeo45::Decoder::new(codec);
@@ -1186,6 +1197,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("svq1", "cfa4-svq1", svq1),
     ("pgs", "cfa4-pgs", pgs),
     ("msmpeg4", "cfa4-msmpeg4", msmpeg4),
+    ("dvbsub", "cfa4-dvbsub", dvbsub),
+    ("vobsub", "cfa4-vobsub", vobsub),
     ("indeo45", "cfa4-indeo45", indeo45),
     ("indeo3", "cfa4-indeo3", indeo3),
     ("bink", "cfa4-bink", bink),

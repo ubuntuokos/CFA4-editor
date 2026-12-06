@@ -72,6 +72,8 @@ szabadalommal védett formátumot.
 | Huffyuv (HFYU) | dekódolás | `crates/huffyuv` | alap | függőben | | |
 | Ut Video | dekódolás | `crates/utvideo` | alap | függőben | | |
 | Lagarith | dekódolás | `crates/lagarith` (az FFmpeg Lagarith-dekódolójának portja) | alap | függőben | | |
+| DVB-felirat (EN 300 743) | dekódolás | `crates/dvbsub` | alap | függőben | | |
+| VobSub (DVD sub-picture) | dekódolás | `crates/vobsub` | alap | függőben | | |
 | Sorenson Video 1 (SVQ1) | dekódolás | `crates/svq1` (az FFmpeg SVQ1-dekódolójának portja) | alap | függőben | | |
 | PGS (Blu-ray Presentation Graphic Stream) bitmap-felirat | dekódolás; `.sup` és Matroska (`S_HDMV/PGS`) olvasása | `crates/pgs` (saját, a nyilvános formátumleírásból) | alap | függőben | | |
 | Microsoft MPEG-4 v3 (MS-MPEG4 v3, DIV3) | dekódolás | `crates/msmpeg4` (az FFmpeg MS-MPEG4-dekódolójának portja) | alap | függőben | | |

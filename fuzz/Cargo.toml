@@ -83,6 +83,8 @@ cfa4-svq3 = { path = "../crates/svq3" }
 cfa4-svq1 = { path = "../crates/svq1" }
 cfa4-pgs = { path = "../crates/pgs" }
 cfa4-msmpeg4 = { path = "../crates/msmpeg4" }
+cfa4-dvbsub = { path = "../crates/dvbsub" }
+cfa4-vobsub = { path = "../crates/vobsub" }
 cfa4-indeo45 = { path = "../crates/indeo45" }
 cfa4-indeo3 = { path = "../crates/indeo3" }
 cfa4-magicyuv = { path = "../crates/magicyuv" }
@@ -536,6 +538,20 @@ bench = false
 [[bin]]
 name = "msmpeg4"
 path = "fuzz_targets/msmpeg4.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dvbsub"
+path = "fuzz_targets/dvbsub.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vobsub"
+path = "fuzz_targets/vobsub.rs"
 test = false
 doc = false
 bench = false
