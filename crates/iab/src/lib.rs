@@ -22,16 +22,20 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod conformance;
 mod dlc;
 mod frame;
 mod render;
 mod write;
 
+pub use conformance::{
+    P1_CHANNELS, P1_ZONE_SETS, Profile, Violation, check, check_dcp_frame_size, check_sequence, dcp_max_frame_size, is_published_rate, required_max_rendered,
+};
 pub use frame::{
     AudioData, Bed, BedChannel, Coding, Decorrelation, Description, Frame, FrameRate, Gain, Object, ObjectZones19, Pan, Remap, RemapBlock, Snap, Spread,
     UserData, ZoneGain, frame_size, parse, split,
 };
-pub use render::{Layout, Speaker, channel_position, render, render_beds, rendered_objects_of};
+pub use render::{Layout, Speaker, channel_position, render, render_beds, rendered_objects_of, zone19};
 pub use write::write;
 
 /// Errors. Malformed input gives an error, never a panic.
