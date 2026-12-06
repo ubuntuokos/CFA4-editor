@@ -5281,3 +5281,9 @@ export.summary	Low	χαμηλή
 	{count} file system(s) found	Βρέθηκαν συστήματα αρχείων: {count}
 	{free} free on the media cache disk	{free} ελεύθερα στον δίσκο της κρυφής μνήμης πολυμέσων
 	{size} free	{size} ελεύθερα
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Αυτόματα: η οθόνη όπου βρίσκεται το παράθυρο. Μια μη συνδεδεμένη οθόνη μετρά ως Αυτόματα.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Αυτόματα: {gb} GB ή {percent} % του δίσκου, όποιο είναι μεγαλύτερο.
+	Full-screen playback display:	Οθόνη αναπαραγωγής σε πλήρη οθόνη:
+	Warn when free space is below:	Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από:
+	{name} (not connected)	{name} (μη συνδεδεμένη)

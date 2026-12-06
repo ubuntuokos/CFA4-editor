@@ -5281,3 +5281,9 @@ export.summary	Low	låg
 	{count} file system(s) found	{count} filsystem hittades
 	{free} free on the media cache disk	{free} ledigt på mediecachens disk
 	{size} free	{size} ledigt
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: skärmen som fönstret ligger på. En skärm som inte är ansluten räknas som Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB eller {percent} % av disken, det som är störst.
+	Full-screen playback display:	Skärm för uppspelning i helskärm:
+	Warn when free space is below:	Varna när ledigt utrymme är under:
+	{name} (not connected)	{name} (inte ansluten)

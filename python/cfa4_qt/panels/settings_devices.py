@@ -15,6 +15,11 @@ Object names (``<p>`` is ``settings.displays.page`` or ``settings.storage.page``
 ``settings.displays.capabilities``, ``settings.displays.log``, ``settings.displays.colorLink``,
 ``settings.storage.details``, ``settings.storage.places``, ``settings.storage.warning``,
 ``settings.storage.threshold``, ``settings.storage.log``, ``settings.storage.cacheLink``.
+
+The Settings tabs carry the two Qt-only preferences of R4 (``displays.fullscreenPlayback``:
+``auto`` or a display's system name, used by the editor's full-screen view; ``storage.lowSpaceGb``:
+the warning threshold, 0 = automatic): ``settings.displays.fullscreenPlayback`` (a combo box) and
+``settings.storage.lowSpaceGb`` (a spin box). They are drafts like every other field; OK applies them.
 """
 
 from __future__ import annotations
@@ -27,7 +32,7 @@ from pathlib import PurePosixPath
 from typing import Any
 
 from PySide6.QtCore import QObject, Qt
-from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QFormLayout, QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
 from .. import theme
 from ..i18n import N_, fmt, tr
@@ -42,6 +47,7 @@ GB = 1 << 30
 # the warning threshold without a setting of its own: 10 GB or 5 % of the disk, whichever is more
 LOW_GB = 10
 LOW_PERCENT = 5
+LOW_SPACE_GB_MAX = 100_000  # crates/engine/src/settings.rs LOW_SPACE_GB_MAX
 # smallest display CFA4 plays full screen on without scaling the monitor down
 FULLSCREEN_MIN = (1280, 720)
 # file systems that hold no user files
@@ -204,6 +210,8 @@ class DevicePages(QObject):
         self.log: dict[str, list[str]] = {DISPLAYS_PAGE: [], STORAGE_PAGE: []}
         self.selected: dict[str, str] = {}
         self.open_page: Callable[[str], None] | None = None
+        # set by the dialog: write a draft value (OK applies it with the rest)
+        self.set_value: Callable[[str, Any], None] | None = None
         self._watching = False
 
     # ----- reading -----
@@ -354,9 +362,30 @@ class DevicePages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
+        form = QFormLayout()
+        combo = QComboBox(box)
+        combo.setObjectName("settings.displays.fullscreenPlayback")
+        combo.addItem(tr("Auto"), "auto")
+        for x in self.displays or []:
+            combo.addItem(x.title, x.id)
+        current = str(self.value("displays.fullscreenPlayback") or "auto")
+        i = combo.findData(current)
+        if i < 0:
+            # remembered, but not connected now: it counts as Auto until it is back
+            combo.addItem(fmt("{name} (not connected)", name=current), current)
+            i = combo.count() - 1
+        combo.setCurrentIndex(i)
+        combo.currentIndexChanged.connect(lambda n: self._set("displays.fullscreenPlayback", str(combo.itemData(n) or "auto")))
+        form.addRow(tr("Full-screen playback display:"), combo)
+        col.addLayout(form)
+        col.addWidget(label(box, tr("Auto: the display the window is on. A display that is not connected counts as Auto."), dim=True))
         col.addWidget(label(box, tr("CFA4's own display settings are on the Color page."), dim=True))
         col.addWidget(_link(box, "settings.displays.colorLink", tr("Color…"), lambda: self._go("color")), 0, Qt.AlignmentFlag.AlignLeft)
         return box
+
+    def _set(self, key: str, value: Any) -> None:
+        if self.set_value is not None:
+            self.set_value(key, value)
 
     def storage_page(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
         box = QWidget(parent)
@@ -416,6 +445,17 @@ class DevicePages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
+        form = QFormLayout()
+        spin = QSpinBox(box)
+        spin.setObjectName("settings.storage.lowSpaceGb")
+        spin.setRange(0, LOW_SPACE_GB_MAX)
+        spin.setSuffix(" GB")
+        spin.setSpecialValueText(tr("Auto"))
+        spin.setValue(int(self.low_gb()))
+        spin.valueChanged.connect(lambda v: self._set("storage.lowSpaceGb", int(v)))
+        form.addRow(tr("Warn when free space is below:"), spin)
+        col.addLayout(form)
+        col.addWidget(label(box, fmt("Auto: {gb} GB or {percent} % of the disk, whichever is more.", gb=LOW_GB, percent=LOW_PERCENT), dim=True))
         col.addWidget(label(box, tr("Where the media cache lives and how large it may grow is set on the Media Cache page."), dim=True))
         col.addWidget(_link(box, "settings.storage.cacheLink", tr("Media Cache…"), lambda: self._go("mediaCache")), 0, Qt.AlignmentFlag.AlignLeft)
         return box

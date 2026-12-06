@@ -5282,3 +5282,9 @@ export.summary	Low	დაბალი
 	{count} file system(s) found	ნაპოვნია ფაილური სისტემები: {count}
 	{free} free on the media cache disk	მედიის ქეშის დისკზე თავისუფალია {free}
 	{size} free	თავისუფალია {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	ავტო: ეკრანი, რომელზეც ფანჯარაა. დაუკავშირებელი ეკრანი ავტოდ ითვლება.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	ავტო: {gb} GB ან დისკის {percent} %, რომელიც მეტია.
+	Full-screen playback display:	სრულეკრანიანი დაკვრის ეკრანი:
+	Warn when free space is below:	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია:
+	{name} (not connected)	{name} (არ არის დაკავშირებული)

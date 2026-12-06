@@ -5281,3 +5281,9 @@ export.summary	Low	madal
 	{count} file system(s) found	Leitud failisüsteeme: {count}
 	{free} free on the media cache disk	{free} vaba meediavahemälu kettal
 	{size} free	{size} vaba
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekraan, millel aken on. Ühendamata ekraan loetakse Autoks.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB või {percent}% kettast, olenevalt sellest, kumb on suurem.
+	Full-screen playback display:	Täisekraanil esituse ekraan:
+	Warn when free space is below:	Hoiata, kui vaba ruumi on alla:
+	{name} (not connected)	{name} (pole ühendatud)

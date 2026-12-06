@@ -5281,3 +5281,9 @@ export.summary	Low	төмен
 	{count} file system(s) found	Табылған файлдық жүйелер: {count}
 	{free} free on the media cache disk	Медиа кэші дискісінде {free} бос
 	{size} free	{size} бос
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: терезе тұрған экран. Қосылмаған экран Авто деп саналады.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ немесе дискінің {percent} %, қайсысы үлкен болса.
+	Full-screen playback display:	Толық экранда ойнату экраны:
+	Warn when free space is below:	Бос орын мынадан аз болса, ескерту:
+	{name} (not connected)	{name} (қосылмаған)
