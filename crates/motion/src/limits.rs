@@ -1,0 +1,12 @@
+//! Hard limits: every size that comes from a recipe or a project is checked against these.
+
+/// Most waypoints of one path.
+pub const MAX_WAYPOINTS: usize = 256;
+/// Most keyframes one bake may produce.
+pub const MAX_BAKE_KEYS: usize = 1025;
+/// Coordinates beyond this are rejected (pixels; far outside any frame).
+pub const MAX_COORD: f64 = 1_000_000.0;
+/// Subdivisions of one cubic segment for the arc-length table.
+pub const SEGMENT_STEPS: usize = 32;
+/// Most units (characters, words) one stagger run may time.
+pub const MAX_UNITS: usize = 100_000;
