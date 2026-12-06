@@ -46,6 +46,10 @@ Ami a listán volt, és már máshol tervben van (ott kell követni, nem itt):
 | MP3 és MPEG-2 enkóder | [G13](../gaps.md#g13-delivery-formats), [codec-parity.md](../codec-parity.md) |
 | H.266 / VVC | CFA4-VVC-PLAN-001 (#721, jóváhagyva 2026-11-07) |
 
+> **Állapotfelmérés, 2026-12-06, a `main` 13:37-i állapota szerint (újraírva, jóváhagyásra):** nincs határidő (István, 2026-11-30). Ami a `crates/` alatt már megvan, az innen
+> kikerül a jóváhagyás után (K1: FFV1, HAP, Huffyuv-családok, ADPCM, G.711/G.722, AMR, Speex, WavPack, APE; K2/K3: a legtöbb tétel,
+> lásd az ütemterv felmérését). Új sor: **MPEG-5 EVC Main profil** (a crate csak a Baseline-t tudja).
+
 ## K1 – elterjedt vagy professzionális (a backlogon belül először)
 
 | Kodek / formátum | Típus | Megjegyzés |
@@ -134,14 +138,15 @@ kb. 1–2 nap): a `map_codec` ismeretlen azonosítót `Codec::Other`-ként ad á
 | `V_JPEG2000` | `crates/j2k` | előbb ellenőrizni, hogy hiányzik-e |
 | `A_ALAC` | ALAC-dekóder | előbb ellenőrizni, hogy hiányzik-e |
 | `V_MS/VFW/FOURCC` | Ut Video, HAP, DV | FourCC-ellenőrzés és teszt |
-| `V_AVS2`, `V_AVS3`, `A_WAVPACK4` | a PR-ok után | csak a leképezés; a dekóder a K2-es / K1-es tétel |
+| `V_AVS2`, `V_AVS3` | ✅ kész, PR #104 (beolvasztásra vár) | csak a leképezés |
+| `A_WAVPACK4` | ✅ kész, PR #90 (WavPack dekóderrel együtt) | |
 
 **Új dekóder, nyílt specifikáció** (K1 és K2 közötti, alacsony prioritású; a feliratok bitmap-részéhez
 feliratréteg kell, ezért az nem kodek-dekóder a szó szoros értelmében):
 
 | Kodek / formátum | Típus | Megjegyzés |
 |---|---|---|
-| Theora (`V_THEORA`) | videó | nyílt Xiph-specifikáció; az Ogg ma csak a fejlécet ismeri fel |
+| Theora (`V_THEORA`) | videó | ✅ kész: a `theora` crate és az MKV-leképezés a `main`-ben van |
 | Tömörítetlen videó (`V_UNCOMPRESSED`) | videó | Matroska-RFC |
 | VobSub (`S_VOBSUB`), PGS (`S_HDMV/PGS`), DVB-felirat (`S_DVBSUB`) | felirat (bitmap) | nyílt, vagy jól dokumentált leírás |
 | USF (`S_TEXT/USF`), `S_TEXT/ASCII` | felirat (szöveg) | az ASCII triviális (UTF-8-ként olvasható) |
