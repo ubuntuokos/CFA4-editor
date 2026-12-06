@@ -173,7 +173,7 @@ graph LR
 | `cfa4-cli/serve_tts.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-engine` | `Session`, `autosave` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-media` | `set_backend_enabled` |
-| `cfa4-cli/settings_cmd.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Error`, `Preferences`, `catalog`, `coverage`, `probe`, `usb` |
+| `cfa4-cli/settings_cmd.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Error`, `Preferences`, `catalog`, `coverage`, `gpu_unlock`, `probe`, `usb` |
 | `cfa4-cli/studio_feeds.rs` | `cfa4-media` | `FrameRequest`, `MediaSource` |
 | `cfa4-cli/studio_feeds.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-export` | `ExportSettings`, `Format`, `OutputSink`, `export` |
@@ -855,7 +855,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 679 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 685 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (33)
 
@@ -907,7 +907,7 @@ A többi 679 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (29)
+### Job, sor, folyamat, megszakítás (30)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -936,6 +936,7 @@ A többi 679 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `cftrack.rs` | struct | `CorrStep` |
 | `cfa4-render` | `plan.rs` | enum | `PlanStep` |
 | `cfa4-render` | `track.rs` | struct | `Step` |
+| `cfa4-route` | `gpu_unlock.rs` | enum | `Status` |
 | `cfa4-route` | `lib.rs` | struct | `Task` |
 | `cfa4-route` | `table.rs` | struct | `TaskRule` |
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
@@ -1024,7 +1025,7 @@ A többi 679 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 
-### Render, kompozíció, előnézet, proxy (66)
+### Render, kompozíció, előnézet, proxy (67)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1082,6 +1083,7 @@ A többi 679 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `lib.rs` | trait | `SourceProvider` |
 | `cfa4-render` | `plan.rs` | struct | `PlanLayer` |
 | `cfa4-render` | `transitions/mosh.rs` | struct | `MoshSource` |
+| `cfa4-route` | `gpu_unlock.rs` | enum | `Source` |
 | `cfa4-smart-edit` | `capabilities.rs` | struct | `CompositeDecision` |
 | `cfa4-smart-edit` | `copy_planner.rs` | enum | `PlanRefusal` |
 | `cfa4-smart-edit` | `copy_planner.rs` | struct | `SmartCutPlan` |
