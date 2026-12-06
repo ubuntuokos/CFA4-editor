@@ -63,6 +63,14 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   environment variable), the live decoders by the output they actually use (`decoders.cudaArray`,
   `decoders.pitchLinear`) and that count (`frames`); `cfa4-cli bench-decode`
   prints the decoder counters of its run, and `--hash` the SHA-256 of the decoded samples.
+  **CUDA ↔ Vulkan interop** (`interop/`, CFA4-GPU-INTEROP-001; M0 so far): `interop::vulkan` finds a
+  wgpu adapter's Vulkan device UUID (the same bytes as CUDA's `cuDeviceGetUuid`) and allocates a wgpu
+  buffer on memory exported as an opaque file descriptor (wgpu's `VULKAN_EXTERNAL_MEMORY_FD`);
+  `interop::cuda` imports it (`cuImportExternalMemory`, mapped buffer) and copies device to device.
+  `interop::probe` (`cfa4-cli gpu-interop-probe`, `scripts/dev/probe-gpu-interop.sh` on the reference
+  machine) checks that a decoded NVDEC picture reaches the wgpu buffer bit for bit through that copy
+  (B1), with rows padded to 256 bytes so a later buffer → texture copy takes them, and whether the
+  driver maps imported memory as a decoder CUDA array (B2). Nothing in playback uses it yet.
   The factory goes in front of VA-API's: what NVDEC declines still reaches VA-API (another GPU),
   then the software decoders. With both registered, `perf.stats` names NVDEC as the hardware
   backend, also for the streams VA-API decodes. The callback state is a `Box::into_raw` allocation

@@ -124,6 +124,12 @@ SUBCOMMANDS
                                 it with --out; --contact-sheet writes the frame overview PNG.
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   bench-decode <media> [--frames N] [--hash]
+  gpu-interop-probe <media.mp4> [--frames N]
+                                CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
+                                reach a wgpu (Vulkan) buffer through a GPU-internal copy, bit for
+                                bit (B1), and can imported Vulkan memory be a decoder CUDA array
+                                (B2)? Prints a Markdown report; N pictures (1-16, default 8).
+                                Exit code 0 when B1 works, 1 otherwise
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -510,6 +516,19 @@ async fn cli() {
             let f = src.video_frame(cfa4_media::FrameRequest::full(rate.tick_of(n / 2))).unwrap_or_else(|e| fail(e));
             let (w, h, _) = f.to_linear_f32_decimated(2);
             outln!("½-res linear conversion {w}x{h}: {:.1} ms", t1.elapsed().as_secs_f64() * 1000.0);
+        }
+        "gpu-interop-probe" => {
+            let path = a.pos(1).unwrap_or_else(|| usage("gpu-interop-probe <media.mp4> [--frames N]"));
+            let n: usize = a.opt("--frames").and_then(|v| v.parse().ok()).unwrap_or(8);
+            match cfa4_platform::gpu_interop_probe(std::path::Path::new(path), n) {
+                Ok((report, b1)) => {
+                    outln!("{report}");
+                    if !b1 {
+                        std::process::exit(1);
+                    }
+                }
+                Err(e) => fail(e),
+            }
         }
         "commands" | "describe" => {
             let mut b = Backend::open(&a);

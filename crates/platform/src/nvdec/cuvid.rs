@@ -230,6 +230,11 @@ impl Drop for Arrays {
 /// Slices per picture the driver's offset list is read for.
 const MAX_SLICES: u32 = 8192;
 
+/// Called with each displayed picture's mapped surface (device address, pitch, coded size, bits)
+/// while it is mapped and the context is current, before the host copy (the GPU-interop probe,
+/// CFA4-GPU-INTEROP-001 M0). The address is valid only during the call.
+pub(crate) type DeviceTap = Box<dyn FnMut(u64, u32, (u32, u32), u32) -> Result<(), String> + Send>;
+
 struct State {
     api: Api,
     // Points to Session's separately boxed, immutable Device (stable across moves).
@@ -249,6 +254,7 @@ struct State {
     opaque: Option<OpaqueApi>,
     /// The decoder's registered CUDA arrays while it decodes into them.
     arrays: Option<Arrays>,
+    tap: Option<DeviceTap>,
     /// The output the live decoder uses (`Some(true)`: CUDA arrays), counted in
     /// `cfa4_codecs::hw::nvdec_outputs` while it lives.
     output: Option<bool>,
@@ -406,6 +412,9 @@ impl State {
         status(unsafe { (self.api.map)(self.decoder, info.picture_index, &mut address, &mut pitch, &mut proc) }, "cuvidMapVideoFrame64")?;
         self.mapped.set(Some(address));
         let mapped = Mapped { api: self.api, decoder: self.decoder, address, outstanding: &self.mapped, active: true };
+        if let Some(tap) = self.tap.as_mut() {
+            tap(address, pitch, self.coded, self.geometry.bits)?;
+        }
         let frame = self.readback(address, pitch);
         mapped.unmap()?;
         let frame = frame?;
@@ -623,6 +632,7 @@ impl Session {
             error: None,
             opaque,
             arrays: None,
+            tap: None,
             output: None,
         })))
         .ok_or("NVDEC state allocation is null")?;
@@ -818,6 +828,11 @@ fn cuda_array_output(nvcuvid: &libloading::Library, output_mask: u16, bits: u32)
     }
 }
 impl Session {
+    /// Hand each displayed picture's mapped surface to `tap` (pitch-linear output only; a decoder
+    /// writing into CUDA arrays does not map its pictures).
+    pub(crate) fn set_device_tap(&mut self, tap: Option<DeviceTap>) {
+        self.state().tap = tap;
+    }
     /// Whether the decoder writes into CUDA arrays (opaque output) rather than pitch-linear
     /// surfaces. Known once the first sequence header has been decoded.
     pub fn cuda_array_output(&mut self) -> bool {
@@ -927,6 +942,7 @@ mod tests {
             error: None,
             opaque: None,
             arrays: None,
+            tap: None,
             output: None,
         }
     }
