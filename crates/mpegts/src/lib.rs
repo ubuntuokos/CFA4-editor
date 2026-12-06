@@ -189,9 +189,16 @@ impl Codec {
     pub fn kind(&self) -> Kind {
         match self {
             Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc => Kind::Video,
-            Codec::MpegAudio | Codec::AacAdts | Codec::AacLatm | Codec::Ac3 | Codec::Eac3 | Codec::Dts | Codec::DtsUhd | Codec::TrueHd | Codec::LpcmBluray | Codec::LpcmDvd => {
-                Kind::Audio
-            }
+            Codec::MpegAudio
+            | Codec::AacAdts
+            | Codec::AacLatm
+            | Codec::Ac3
+            | Codec::Eac3
+            | Codec::Dts
+            | Codec::DtsUhd
+            | Codec::TrueHd
+            | Codec::LpcmBluray
+            | Codec::LpcmDvd => Kind::Audio,
             Codec::Subtitle(_) => Kind::Subtitle,
             Codec::Unknown(_) => Kind::Other,
         }
