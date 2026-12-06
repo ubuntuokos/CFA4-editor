@@ -703,6 +703,27 @@ fn video_black(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// Frozen pictures: runs of identical pictures at least `FREEZE_MIN_SECONDS` long WARN with start
+/// and end. Short holds are normal and only counted in the detail.
+fn video_frozen(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let p = match picture_ready(c, id, spec) {
+        Ok(p) => p,
+        Err(r) => return *r,
+    };
+    let min_frames = match c.rate.filter(|r| r.num > 0 && r.den > 0) {
+        Some(r) => ((picture::FREEZE_MIN_SECONDS * r.num as f64 / r.den as f64).ceil() as u64).max(2),
+        None => 50,
+    };
+    let long: Vec<_> = p.freeze_runs.iter().filter(|r| r.frames >= min_frames).copied().collect();
+    let (ev, dropped) = events(&picture::freeze_findings(&long), c.rate, true, "");
+    let more = p.freeze_runs_total.saturating_sub(p.freeze_runs.len() as u64);
+    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(more));
+    r.detail.insert("minFrames".into(), json!(min_frames));
+    r.detail.insert("runsTotal".into(), json!(p.freeze_runs_total));
+    r.detail.insert("meanDifferenceLevels".into(), json!(picture::FREEZE_DIFF));
+    r
+}
+
 fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -776,6 +797,7 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "audio.layout" => audio_layout(&c, id, spec),
             "video.contactSheet" => video_contact_sheet(&c, id, spec),
             "video.black" => video_black(&c, id, spec),
+            "video.frozen" => video_frozen(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),

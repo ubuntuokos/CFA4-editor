@@ -99,6 +99,7 @@ every track.
 | `audio.silence` | stretches of 2 s or more below −60 dBFS (WARN, with start and end); a whole track below −60 dBFS (FAIL) |
 | `audio.layout` | decoded channel count against the plan (FAIL); a channel below −60 dBFS while another carries signal (WARN). Per-channel peaks and dual mono are in the detail |
 | `video.black` | black pictures: 98 % of the luma at most 10 % above black (as `ffmpeg blackdetect`). Runs inside the programme WARN with start and end; black at the very start or end (fades, slates) is counted in the detail only; an all-black file FAILs |
+| `video.frozen` | runs of identical pictures (mean absolute difference of a 32×32 luma signature at most 0.5 of 8 bits; black pictures excluded, they have `video.black`) of 2 s or more WARN with start and end; shorter holds are counted in the detail only (TV-F1, TV-02) |
 | `video.clipBlack`, `video.clipWhite` | share of luma samples beyond the EBU R 103 limits, −1 % and 103 % (8-bit limited range: below 13.8, above 241.6; full range: the first and last code), %. The worst picture is an event |
 | `video.contactSheet` | 12 evenly spaced pictures in a 4-column PNG for the human review; the detail lists their frames and time codes and the PNG's SHA-256 (`--contact-sheet` writes it, and the path goes in the detail) |
 | `video.referenceSsim` | NOT_RUN: needs the preview reference frames the engine supplies (stage E) |
@@ -119,7 +120,7 @@ or time code). Ids are part of the report format and are never renamed.
 | input | `probe.open`, `probe.video`, `probe.color`, `probe.audio`, `probe.consistency` |
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
-| picture | `video.contactSheet`, `video.black`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+| picture | `video.contactSheet`, `video.black`, `video.frozen`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
 
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).

@@ -34,6 +34,24 @@ pub struct BlackRun {
     pub end_ms: Option<f64>,
 }
 
+/// A run of identical (frozen) pictures, in presentation order. `frames` counts the first picture
+/// of the run too.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FreezeRun {
+    pub first: u64,
+    pub frames: u64,
+    pub start_ms: Option<f64>,
+    pub end_ms: Option<f64>,
+}
+
+/// Two pictures are the same when the mean absolute difference of their luma signatures is at most
+/// this many 8-bit levels (sensor noise and lossy coding stay above it, a held frame stays below).
+pub const FREEZE_DIFF: f64 = 0.5;
+/// Frozen runs shorter than this many seconds are not reported (holds and stills are normal).
+pub const FREEZE_MIN_SECONDS: f64 = 2.0;
+/// Side of the sampling grid of a picture signature.
+const SIG: usize = 32;
+
 /// The contact sheet: a PNG and the frames on it, in reading order.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ContactSheet {
@@ -60,6 +78,10 @@ pub struct PictureFacts {
     /// Runs of black pictures (at most [`crate::inspect::MAX_KEPT`]; `black_runs_total` counts all).
     pub black_runs: Vec<BlackRun>,
     pub black_runs_total: u64,
+    /// Runs of frozen pictures of two or more pictures (at most [`crate::inspect::MAX_KEPT`];
+    /// `freeze_runs_total` counts all). Black pictures are never frozen (they have `video.black`).
+    pub freeze_runs: Vec<FreezeRun>,
+    pub freeze_runs_total: u64,
     pub full_range: bool,
     pub bits: u32,
     pub sheet: Option<ContactSheet>,
@@ -127,6 +149,59 @@ fn luma(f: &VideoFrame) -> (Luma, bool, u32) {
             (count(&f.luma8(), n, nominal, clip), true, 8)
         }
     }
+}
+
+/// A small luma signature of a picture: a `SIG`×`SIG` grid of 8-bit samples (nearest neighbour).
+/// Empty for a picture without readable luma, which never compares equal to anything.
+fn signature(f: &VideoFrame) -> Vec<u8> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    if w == 0 || h == 0 {
+        return Vec::new();
+    }
+    let owned;
+    let (plane, shift): (&[u8], u32) = match &f.data {
+        PixelData::Yuv8 { planes, .. } => (planes[0].as_slice(), 0),
+        _ => match catch_unwind(AssertUnwindSafe(|| f.luma8())) {
+            Ok(v) => {
+                owned = v;
+                (owned.as_slice(), 0)
+            }
+            Err(_) => return Vec::new(),
+        },
+    };
+    let sixteen = if let PixelData::Yuv16 { planes, bits, .. } = &f.data { Some((planes[0].as_slice(), (*bits).clamp(8, 16) - 8)) } else { None };
+    let mut out = Vec::with_capacity(SIG * SIG);
+    for gy in 0..SIG {
+        for gx in 0..SIG {
+            let i = (gy * h / SIG).saturating_mul(w).saturating_add(gx * w / SIG);
+            let v = match sixteen {
+                Some((p16, sh)) => p16.get(i).map(|v| (*v >> sh).min(255) as u8),
+                None => plane.get(i).map(|v| *v >> shift),
+            };
+            match v {
+                Some(v) => out.push(v),
+                None => return Vec::new(),
+            }
+        }
+    }
+    out
+}
+
+fn same_picture(a: &[u8], b: &[u8]) -> bool {
+    if a.is_empty() || a.len() != b.len() {
+        return false;
+    }
+    let sum: u64 = a.iter().zip(b).map(|(x, y)| u64::from(x.abs_diff(*y))).sum();
+    sum as f64 / a.len() as f64 <= FREEZE_DIFF
+}
+
+/// Frozen runs as findings.
+pub fn freeze_findings(runs: &[FreezeRun]) -> Findings {
+    let mut f = Findings::default();
+    for r in runs {
+        f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} identical picture(s) in a row", r.frames) });
+    }
+    f
 }
 
 /// A thumbnail: RGBA, at most [`THUMB`] on its longer side (nearest neighbour).
@@ -207,6 +282,8 @@ pub(crate) struct PictureAnalyzer {
     pick: Vec<u64>,
     thumbs: Vec<(u64, Option<f64>, Vec<u8>, usize, usize)>,
     run: Option<BlackRun>,
+    freeze: Option<FreezeRun>,
+    prev_sig: Option<Vec<u8>>,
     last_ms: Option<f64>,
 }
 
@@ -216,7 +293,7 @@ impl PictureAnalyzer {
         let n = expected as u64;
         let k = SHEET_FRAMES as u64;
         let pick = if n <= k { (0..n).collect() } else { (0..k).map(|i| i * (n - 1) / (k - 1)).collect() };
-        PictureAnalyzer { facts: PictureFacts::default(), pick, thumbs: Vec::new(), run: None, last_ms: None }
+        PictureAnalyzer { facts: PictureFacts::default(), pick, thumbs: Vec::new(), run: None, freeze: None, prev_sig: None, last_ms: None }
     }
 
     /// Analyse picture `index` (presentation order), shown at `ms`.
@@ -247,6 +324,21 @@ impl PictureAnalyzer {
         } else {
             self.close_run(ms);
         }
+        let sig = signature(f);
+        let same = !black && self.prev_sig.as_ref().is_some_and(|p| same_picture(p, &sig));
+        if same {
+            match self.freeze.as_mut() {
+                Some(r) => r.frames = r.frames.saturating_add(1),
+                None => {
+                    // the run began at the previous picture
+                    let start = index.saturating_sub(1);
+                    self.freeze = Some(FreezeRun { first: start, frames: 2, start_ms: self.last_ms, end_ms: None });
+                }
+            }
+        } else {
+            self.close_freeze(ms);
+        }
+        self.prev_sig = Some(sig);
         self.last_ms = ms;
         if self.pick.binary_search(&index).is_ok()
             && let Some((rgba, w, h)) = thumbnail(f)
@@ -265,9 +357,20 @@ impl PictureAnalyzer {
         }
     }
 
+    fn close_freeze(&mut self, end_ms: Option<f64>) {
+        if let Some(mut r) = self.freeze.take() {
+            r.end_ms = end_ms;
+            self.facts.freeze_runs_total = self.facts.freeze_runs_total.saturating_add(1);
+            if self.facts.freeze_runs.len() < crate::inspect::MAX_KEPT {
+                self.facts.freeze_runs.push(r);
+            }
+        }
+    }
+
     /// `end_ms`: when the last picture ends (the stream's presented end).
     pub(crate) fn finish(mut self, end_ms: Option<f64>) -> PictureFacts {
         self.close_run(end_ms.or(self.last_ms));
+        self.close_freeze(end_ms.or(self.last_ms));
         if self.thumbs.is_empty() {
             self.facts.sheet_error = Some("no picture could be turned into a thumbnail".into());
         } else {
@@ -346,5 +449,24 @@ mod tests {
         let r = a.finish(None);
         assert_eq!(r.luma_samples, 10);
         assert!(r.sheet.is_none() && r.sheet_error.is_some());
+    }
+
+    #[test]
+    fn frozen_runs_are_found_and_black_is_not_frozen() {
+        let mut a = PictureAnalyzer::new(30);
+        for i in 0..30u64 {
+            // 0..4 distinct, 5..14 the same picture, 15..19 distinct, 20..24 black, 25.. distinct
+            let y = match i {
+                0..=4 => 30 + 20 * i as u8,
+                5..=14 => 200,
+                15..=19 => 40 + 7 * i as u8,
+                20..=24 => 16,
+                _ => 60 + 5 * i as u8,
+            };
+            a.take(&frame(y, 32, 18), i, Some(i as f64 * 40.0));
+        }
+        let f = a.finish(Some(1200.0));
+        assert_eq!(f.freeze_runs, vec![FreezeRun { first: 5, frames: 10, start_ms: Some(200.0), end_ms: Some(600.0) }]);
+        assert_eq!(f.freeze_runs_total, 1);
     }
 }
