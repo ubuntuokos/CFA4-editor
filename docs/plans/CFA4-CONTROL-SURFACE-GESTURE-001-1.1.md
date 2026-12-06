@@ -470,8 +470,8 @@ Támogatandó CFA4 objektumok:
 - Subtitle
 - Audio Asset
 - Project Object
-- Keyframe – későbbi fázis
-- VFX Object – későbbi fázis
+- Keyframe – későbbi fázis (MG8: `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, jóváhagyva 2026-12-06)
+- VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak)
 
 Lehetséges műveletek:
 
