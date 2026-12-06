@@ -515,6 +515,12 @@ fn sample_size_lists_every_size_and_greys_out_what_the_format_cannot_store() {
     d.click("export.audio.bits.option.1");
     assert_eq!(d.app().ui.export.settings.audio.sample_format(), SampleFormat::Int24);
 
+    // DSD (DSF): no sample size and no PCM sample rate
+    d.app().ui.export.settings = ExportSettings { format: Format::Dsf, ..Default::default() };
+    d.frames(4);
+    assert_eq!(d.app().ui.export.settings.audio_codec(), AudioCodec::Dsd);
+    assert!(!d.has("export.audio.bits") && !d.has("export.audio.sampleRate"));
+
     // MXF: integer PCM only
     d.app().ui.export.settings = ExportSettings { format: Format::MxfOp1a, ..Default::default() };
     d.frames(4);

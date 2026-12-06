@@ -37,6 +37,7 @@ mod dcp_atmos;
 mod dcp_iab;
 mod dcp_out;
 mod deflate;
+mod dsd_out;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -181,6 +182,10 @@ pub enum Format {
     /// Opus Audio (RFC 6716 in Ogg, RFC 7845): lossy compressed audio at 48 kHz, mono or stereo.
     #[serde(rename = "opus", alias = "Opus")]
     Opus,
+    /// DSD (Direct Stream Digital) in a DSF file (Sony DSF 1.01): the mix through CFA4's
+    /// sigma-delta modulator at DSD64 or DSD128 ([`AudioSettings::dsd`]).
+    #[serde(rename = "dsf", alias = "Dsf")]
+    Dsf,
     /// MXF OP1a (SMPTE ST 378): frame-wrapped DNxHR, ProRes or H.264 ([`MxfVideoCodec`]) + PCM.
     #[serde(rename = "mxf-op1a", alias = "MxfOp1a")]
     MxfOp1a,
@@ -233,6 +238,7 @@ impl Format {
             "aac" | "aacaudio" | "m4a" | "adts" => Format::Aac,
             "flac" | "fla" => Format::Flac,
             "opus" | "opusaudio" | "ogg" | "oggopus" => Format::Opus,
+            "dsf" | "dsd" | "dsddsf" | "dsd(dsf)" | "directstreamdigital" => Format::Dsf,
             "mpeg2" | "mpeg2video" | "h262" | "mpg" | "mpeg" | "m2v" | "m2p" | "ts" | "m2ts" | "mts" | "mpegts" | "mpegps" => Format::Mpeg2,
             "dcp" | "digitalcinema" | "digitalcinemapackage" | "smptedcp" => Format::Dcp,
             "imf" | "imp" | "imfapp2e" | "app2e" | "interoperablemasterformat" | "interoperablemasterpackage" => Format::Imf,
@@ -265,6 +271,7 @@ impl Format {
             Format::Aac => "aac",
             Format::Flac => "flac",
             Format::Opus => "opus",
+            Format::Dsf => "dsf",
             Format::MxfOp1a => "mxf-op1a",
             Format::MxfOpAtom => "mxf-opatom",
             Format::Mpeg2 => "mpeg2",
@@ -291,6 +298,7 @@ impl Format {
             Format::Aac => "m4a",
             Format::Flac => "flac",
             Format::Opus => "opus",
+            Format::Dsf => "dsf",
             Format::MxfOp1a | Format::MxfOpAtom => "mxf",
             Format::Mpeg2 => "mpg",
             // a folder
@@ -322,6 +330,7 @@ impl Format {
             Format::Aac => "AAC Audio",
             Format::Flac => "FLAC",
             Format::Opus => "Opus Audio",
+            Format::Dsf => "DSD (DSF)",
             Format::MxfOp1a => "MXF OP1a",
             Format::MxfOpAtom => "MXF OP-Atom",
             Format::Mpeg2 => "MPEG-2",
@@ -358,9 +367,9 @@ impl Format {
         let _ = self;
         true
     }
-    /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC and Opus Audio.
+    /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC, Opus Audio and DSD (DSF).
     pub fn is_audio_only(self) -> bool {
-        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Flac | Format::Opus)
+        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Flac | Format::Opus | Format::Dsf)
     }
     /// H.264 or H.265: MPEG-4 (or QuickTime) with AAC audio, set up with the same bitrate controls.
     pub fn is_h26x(self) -> bool {
@@ -374,7 +383,7 @@ impl Format {
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
         self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 28] = [
+    pub const ALL: [Format; 29] = [
         Format::H264,
         Format::Hevc,
         Format::Av1,
@@ -398,6 +407,7 @@ impl Format {
         Format::Aac,
         Format::Flac,
         Format::Opus,
+        Format::Dsf,
         Format::MxfOp1a,
         Format::MxfOpAtom,
         Format::Mpeg2,
@@ -1032,7 +1042,7 @@ impl ExportSettings {
         }
         let sample_format = self.audio.sample_format();
         if (self.has_audio() || self.format.is_audio_only())
-            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2)
+            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 | AudioCodec::Dsd)
             && !self.supports_sample_format(sample_format)
         {
             if self.format == Format::Mpeg2 {
@@ -3603,6 +3613,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
     let (bytes, nframes) = match settings.format {
         Format::Aac => aac_out::export(project, seq, settings, range, sources, progress)?,
         Format::Opus => opus_out::export(project, seq, settings, range, sources, progress)?,
+        Format::Dsf => dsd_out::export(project, seq, settings, range, sources, progress)?,
         Format::Wav | Format::Aiff | Format::Flac => {
             let mut a = audio_out::AudioOut::new(project.clone(), seq, settings, range)?;
             let (ch, sr, fmt) = (a.channels as u16, a.sr, settings.audio.sample_format());

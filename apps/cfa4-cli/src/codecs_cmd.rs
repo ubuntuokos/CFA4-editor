@@ -189,6 +189,7 @@ static ROWS: &[Row] = &[
         AudioTrack("ATRAC3 (.at3) in Tools ▸ Audio Tools ▸ AT9/AT3 Converter"),
     ),
     audio("Shorten", &["shorten"], Ported, Sw(""), NoEnc),
+    audio("DSD (DSF, DSDIFF)", &["dsd"], Own, Sw("DSD64-DSD512, decimated to 88.2 kHz; DST refused"), Fmt(Format::Dsf)),
     audio("CRI ADX", &["adx"], Ported, Sw(""), NoEnc),
     audio("CRI HCA", &["hca"], Ported, Sw("unencrypted streams; keyed streams through the library API"), NoEnc),
     audio("TAK", &["tak"], Ported, Sw(""), NoEnc),

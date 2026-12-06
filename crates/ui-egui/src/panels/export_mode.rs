@@ -951,6 +951,7 @@ fn audio_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
         let cur = match s.audio_codec() {
             AudioCodec::Aac => "AAC",
             AudioCodec::Flac => tl!("FLAC (lossless)"),
+            AudioCodec::Dsd => "DSD",
             _ => tl!("Uncompressed (PCM)"),
         };
         // MP4 takes AAC or FLAC; QuickTime any of the three
@@ -965,14 +966,18 @@ fn audio_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
             s.audio.codec = [AudioCodec::Aac, AudioCodec::Pcm, AudioCodec::Flac][i.min(2)];
         }
     });
-    row(ui, t, tl!("Sample Rate"), |ui| {
-        let rates: [Option<u32>; 5] = [None, Some(32_000), Some(44_100), Some(48_000), Some(96_000)];
-        let lab = |r: &Option<u32>| r.map(|r| format!("{r} Hz")).unwrap_or_else(|| tlf!("Match Source ({seq_sr} Hz)", seq_sr));
-        let labels: Vec<(String, bool)> = rates.iter().map(|r| (lab(r), true)).collect();
-        if let Some(i) = combo(ui, reg, "export.audio.sampleRate", &lab(&s.audio.sample_rate), &labels, 180.0) {
-            s.audio.sample_rate = rates[i];
-        }
-    });
+    // DSD: no PCM sample rate (the rate is chosen in the Qt6 GUI; the egui frontend is frozen)
+    let dsd = s.audio_codec() == AudioCodec::Dsd;
+    if !dsd {
+        row(ui, t, tl!("Sample Rate"), |ui| {
+            let rates: [Option<u32>; 5] = [None, Some(32_000), Some(44_100), Some(48_000), Some(96_000)];
+            let lab = |r: &Option<u32>| r.map(|r| format!("{r} Hz")).unwrap_or_else(|| tlf!("Match Source ({seq_sr} Hz)", seq_sr));
+            let labels: Vec<(String, bool)> = rates.iter().map(|r| (lab(r), true)).collect();
+            if let Some(i) = combo(ui, reg, "export.audio.sampleRate", &lab(&s.audio.sample_rate), &labels, 180.0) {
+                s.audio.sample_rate = rates[i];
+            }
+        });
+    }
     row(ui, t, tl!("Channels"), |ui| {
         let names = [tl!("Mono"), tl!("Stereo"), "5.1"];
         let cur = match s.audio.channels {
@@ -992,7 +997,7 @@ fn audio_section(ui: &mut egui::Ui, reg: &mut Reg, s: &mut ExportSettings, t: &T
                 s.audio.bitrate_kbps = rates[i];
             }
         });
-    } else {
+    } else if !dsd {
         row(ui, t, tl!("Sample Size"), |ui| {
             // every size, the ones this codec and container cannot store greyed out; a size the
             // audio format no longer takes (float after switching to FLAC) becomes 32-bit integer

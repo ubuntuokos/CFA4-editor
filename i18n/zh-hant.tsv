@@ -5164,3 +5164,6 @@ export.summary	Low	低
 	{n} regions removed	已移除 {n} 個區域
 	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF，立體聲 1 位元 DSD，2.8224 MHz（SACD 取樣率）
