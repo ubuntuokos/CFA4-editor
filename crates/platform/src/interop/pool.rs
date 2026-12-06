@@ -83,7 +83,7 @@ impl SlotPool {
         let (cuda, library) = Cuda::load()?;
         let target = cuda.devices()?.into_iter().next().ok_or("no CUDA device")?;
         if vulkan::device_uuid(&device) != Some(target.uuid) {
-            return Err(format!("the GPU compositor is not on CUDA device 0 ({})", target.name));
+            return Err("the GPU compositor is not on CUDA device 0".into());
         }
         if !matches!(bits, 8 | 10) || !coded.1.is_multiple_of(2) {
             return Err("only 8- and 10-bit 4:2:0 pictures of even height share GPU memory".into());
