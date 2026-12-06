@@ -5397,3 +5397,37 @@
 	Upstream measurement	Medición del proyecto original
 	Watch list (not installable):	Lista de seguimiento (no instalable):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Configuración de canales
+	Default Input {name} is not connected: recording from the system default.	La entrada predeterminada {name} no está conectada: se graba desde la predeterminada del sistema.
+	Input	Entrada
+	Input level: peak {peak}, RMS {rms}	Nivel de entrada: pico {peak}, RMS {rms}
+	Last detected: {time}	Última detección: {time}
+	Measuring {name} for 3 seconds…	Midiendo {name} durante 3 segundos…
+	More than two output channels	Más de dos canales de salida
+	No audio device found: playback is silent.	No se encontró ningún dispositivo de audio: la reproducción está en silencio.
+	No connected device to test.	No hay ningún dispositivo conectado para probar.
+	None found	No se encontró ninguno
+	Not connected now. The setting is kept; the system default plays until it is back.	No conectado ahora. El ajuste se conserva; suena la predeterminada del sistema hasta que vuelva.
+	Playback at 48 kHz, stereo, float	Reproducción a 48 kHz, estéreo, coma flotante
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	La reproducción va a la frecuencia de muestreo del medio; el búfer sigue al servidor de sonido.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tono de 1 kHz a −18 dBFS en {name}: izquierdo en la salida {l}, luego derecho en la salida {r}.
+	Preferred format	Formato preferido
+	PulseAudio fallback (PipeWire cannot start here)	Alternativa PulseAudio (PipeWire no puede iniciarse aquí)
+	Reading the audio devices failed: {error}	Error al leer los dispositivos de audio: {error}
+	Recording	Grabación
+	Sample formats	Formatos de muestra
+	Sample rate	Frecuencia de muestreo
+	Sound server: {server}	Servidor de sonido: {server}
+	Stop playback to test a device.	Detenga la reproducción para probar un dispositivo.
+	Test Audio Device	Probar dispositivo de audio
+	The device could not be opened.	No se pudo abrir el dispositivo.
+	The device does not record float samples.	El dispositivo no graba muestras en coma flotante.
+	The device does not take 48 kHz float.	El dispositivo no admite 48 kHz en coma flotante.
+	The test failed: {error}	La prueba falló: {error}
+	offline	desconectado
+	system default	predeterminado del sistema
+	used by CFA4	usado por CFA4
+	{name} is not connected: the system default is used.	{name} no está conectado: se usa la predeterminada del sistema.
+	{outputs} output(s), {inputs} input(s) found	{outputs} salida(s), {inputs} entrada(s) encontradas

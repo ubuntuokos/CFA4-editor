@@ -5373,3 +5373,37 @@
 	Upstream measurement	Вимірювання вихідного проєкту
 	Watch list (not installable):	Список спостереження (не встановлюється):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 кГц
+	Channel configuration	Конфігурація каналів
+	Default Input {name} is not connected: recording from the system default.	Типовий вхід {name} не під’єднано: запис іде з типового входу системи.
+	Input	Вхід
+	Input level: peak {peak}, RMS {rms}	Рівень входу: пік {peak}, RMS {rms}
+	Last detected: {time}	Востаннє виявлено: {time}
+	Measuring {name} for 3 seconds…	Вимірювання {name} протягом 3 секунд…
+	More than two output channels	Понад два вихідні канали
+	No audio device found: playback is silent.	Аудіопристрій не знайдено: відтворення беззвучне.
+	No connected device to test.	Немає під’єднаного пристрою для перевірки.
+	None found	Не знайдено
+	Not connected now. The setting is kept; the system default plays until it is back.	Зараз не під’єднано. Налаштування зберігається; поки пристрій не повернеться, грає типовий пристрій системи.
+	Playback at 48 kHz, stereo, float	Відтворення 48 кГц, стерео, з рухомою комою
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Відтворення йде з частотою дискретизації медіа; буфер слідує за звуковим сервером.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 кГц при −18 dBFS на {name}: лівий на виході {l}, потім правий на виході {r}.
+	Preferred format	Бажаний формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервний PulseAudio (PipeWire тут не запускається)
+	Reading the audio devices failed: {error}	Не вдалося прочитати аудіопристрої: {error}
+	Recording	Запис
+	Sample formats	Формати семплів
+	Sample rate	Частота дискретизації
+	Sound server: {server}	Звуковий сервер: {server}
+	Stop playback to test a device.	Зупиніть відтворення, щоб перевірити пристрій.
+	Test Audio Device	Перевірити аудіопристрій
+	The device could not be opened.	Не вдалося відкрити пристрій.
+	The device does not record float samples.	Пристрій не записує семпли з рухомою комою.
+	The device does not take 48 kHz float.	Пристрій не приймає 48 кГц з рухомою комою.
+	The test failed: {error}	Перевірка не вдалася: {error}
+	offline	не під’єднано
+	system default	типовий системи
+	used by CFA4	використовує CFA4
+	{name} is not connected: the system default is used.	{name} не під’єднано: використовується типовий пристрій системи.
+	{outputs} output(s), {inputs} input(s) found	Знайдено виходів: {outputs}, входів: {inputs}

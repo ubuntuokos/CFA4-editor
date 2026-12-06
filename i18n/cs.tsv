@@ -5390,3 +5390,37 @@ export.summary	Low	nízká
 	Upstream measurement	Měření upstreamu
 	Watch list (not installable):	Sledovaný seznam (nelze nainstalovat):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfigurace kanálů
+	Default Input {name} is not connected: recording from the system default.	Výchozí vstup {name} není připojen: nahrává se z výchozího vstupu systému.
+	Input	Vstup
+	Input level: peak {peak}, RMS {rms}	Vstupní úroveň: špička {peak}, RMS {rms}
+	Last detected: {time}	Naposledy zjištěno: {time}
+	Measuring {name} for 3 seconds…	Měření {name} po dobu 3 sekund…
+	More than two output channels	Více než dva výstupní kanály
+	No audio device found: playback is silent.	Nenalezeno žádné zvukové zařízení: přehrávání je bez zvuku.
+	No connected device to test.	Žádné připojené zařízení k otestování.
+	None found	Nic nenalezeno
+	Not connected now. The setting is kept; the system default plays until it is back.	Nyní nepřipojeno. Nastavení zůstává; než se vrátí, hraje výchozí zařízení systému.
+	Playback at 48 kHz, stereo, float	Přehrávání v 48 kHz, stereo, s plovoucí čárkou
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Přehrávání běží ve vzorkovací frekvenci média; vyrovnávací paměť se řídí zvukovým serverem.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tón 1 kHz při −18 dBFS na {name}: levý na výstupu {l}, pak pravý na výstupu {r}.
+	Preferred format	Upřednostňovaný formát
+	PulseAudio fallback (PipeWire cannot start here)	Záložní PulseAudio (PipeWire se zde nemůže spustit)
+	Reading the audio devices failed: {error}	Čtení zvukových zařízení selhalo: {error}
+	Recording	Nahrávání
+	Sample formats	Formáty vzorků
+	Sample rate	Vzorkovací frekvence
+	Sound server: {server}	Zvukový server: {server}
+	Stop playback to test a device.	Pro test zařízení zastavte přehrávání.
+	Test Audio Device	Otestovat zvukové zařízení
+	The device could not be opened.	Zařízení nelze otevřít.
+	The device does not record float samples.	Zařízení nenahrává vzorky s plovoucí čárkou.
+	The device does not take 48 kHz float.	Zařízení nepřijímá 48 kHz s plovoucí čárkou.
+	The test failed: {error}	Test selhal: {error}
+	offline	nepřipojeno
+	system default	výchozí systému
+	used by CFA4	používá CFA4
+	{name} is not connected: the system default is used.	{name} není připojeno: použije se výchozí zařízení systému.
+	{outputs} output(s), {inputs} input(s) found	Nalezeno výstupů: {outputs}, vstupů: {inputs}

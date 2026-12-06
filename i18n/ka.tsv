@@ -5393,3 +5393,37 @@ export.summary	Low	დაბალი
 	Upstream measurement	საწყისი პროექტის გაზომვა
 	Watch list (not installable):	სათვალთვალო სია (ვერ დაყენდება):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	არხების კონფიგურაცია
+	Default Input {name} is not connected: recording from the system default.	ნაგულისხმევი შესასვლელი {name} არ არის მიერთებული: ჩაწერა მიმდინარეობს სისტემის ნაგულისხმევიდან.
+	Input	შესასვლელი
+	Input level: peak {peak}, RMS {rms}	შესასვლელის დონე: პიკი {peak}, RMS {rms}
+	Last detected: {time}	ბოლოს აღმოჩენილი: {time}
+	Measuring {name} for 3 seconds…	{name}-ის გაზომვა 3 წამის განმავლობაში…
+	More than two output channels	ორზე მეტი გამოსასვლელი არხი
+	No audio device found: playback is silent.	აუდიო მოწყობილობა ვერ მოიძებნა: დაკვრა უხმოა.
+	No connected device to test.	სატესტოდ მიერთებული მოწყობილობა არ არის.
+	None found	ვერ მოიძებნა
+	Not connected now. The setting is kept; the system default plays until it is back.	ახლა არ არის მიერთებული. პარამეტრი შენარჩუნდება; დაბრუნებამდე უკრავს სისტემის ნაგულისხმევი.
+	Playback at 48 kHz, stereo, float	დაკვრა 48 kHz-ზე, სტერეო, მცურავი წერტილით
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	დაკვრა მედიის დისკრეტიზაციის სიხშირით მიმდინარეობს; ბუფერი ხმის სერვერს მიჰყვება.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz ტონი −18 dBFS-ზე {name}-ზე: მარცხენა გამოსასვლელ {l}-ზე, შემდეგ მარჯვენა გამოსასვლელ {r}-ზე.
+	Preferred format	სასურველი ფორმატი
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio სარეზერვო (PipeWire აქ ვერ ეშვება)
+	Reading the audio devices failed: {error}	აუდიო მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	Recording	ჩაწერა
+	Sample formats	ნიმუშის ფორმატები
+	Sample rate	დისკრეტიზაციის სიხშირე
+	Sound server: {server}	ხმის სერვერი: {server}
+	Stop playback to test a device.	მოწყობილობის შესამოწმებლად შეაჩერეთ დაკვრა.
+	Test Audio Device	აუდიო მოწყობილობის შემოწმება
+	The device could not be opened.	მოწყობილობის გახსნა ვერ მოხერხდა.
+	The device does not record float samples.	მოწყობილობა არ იწერს მცურავი წერტილის ნიმუშებს.
+	The device does not take 48 kHz float.	მოწყობილობა არ იღებს 48 kHz მცურავ წერტილს.
+	The test failed: {error}	შემოწმება ვერ მოხერხდა: {error}
+	offline	არ არის მიერთებული
+	system default	სისტემის ნაგულისხმევი
+	used by CFA4	იყენებს CFA4
+	{name} is not connected: the system default is used.	{name} არ არის მიერთებული: გამოიყენება სისტემის ნაგულისხმევი.
+	{outputs} output(s), {inputs} input(s) found	ნაპოვნია {outputs} გამოსასვლელი, {inputs} შესასვლელი

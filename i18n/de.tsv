@@ -5397,3 +5397,37 @@
 	Upstream measurement	Upstream-Messung
 	Watch list (not installable):	Beobachtungsliste (nicht installierbar):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardeingang {name} ist nicht verbunden: Aufnahme vom Systemstandard.
+	Input	Eingang
+	Input level: peak {peak}, RMS {rms}	Eingangspegel: Spitze {peak}, RMS {rms}
+	Last detected: {time}	Zuletzt erkannt: {time}
+	Measuring {name} for 3 seconds…	{name} wird 3 Sekunden lang gemessen…
+	More than two output channels	Mehr als zwei Ausgangskanäle
+	No audio device found: playback is silent.	Kein Audiogerät gefunden: Die Wiedergabe ist stumm.
+	No connected device to test.	Kein verbundenes Gerät zum Testen.
+	None found	Keine gefunden
+	Not connected now. The setting is kept; the system default plays until it is back.	Derzeit nicht verbunden. Die Einstellung bleibt erhalten; bis das Gerät zurück ist, spielt der Systemstandard.
+	Playback at 48 kHz, stereo, float	Wiedergabe mit 48 kHz, Stereo, Gleitkomma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Die Wiedergabe läuft mit der Abtastrate des Mediums; der Puffer folgt dem Soundserver.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1-kHz-Ton mit −18 dBFS auf {name}: links auf Ausgang {l}, dann rechts auf Ausgang {r}.
+	Preferred format	Bevorzugtes Format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-Ersatz (PipeWire kann hier nicht starten)
+	Reading the audio devices failed: {error}	Lesen der Audiogeräte fehlgeschlagen: {error}
+	Recording	Aufnahme
+	Sample formats	Sampleformate
+	Sample rate	Abtastrate
+	Sound server: {server}	Soundserver: {server}
+	Stop playback to test a device.	Beenden Sie die Wiedergabe, um ein Gerät zu testen.
+	Test Audio Device	Audiogerät testen
+	The device could not be opened.	Das Gerät konnte nicht geöffnet werden.
+	The device does not record float samples.	Das Gerät nimmt keine Gleitkomma-Samples auf.
+	The device does not take 48 kHz float.	Das Gerät akzeptiert kein 48 kHz Gleitkomma.
+	The test failed: {error}	Der Test ist fehlgeschlagen: {error}
+	offline	nicht verbunden
+	system default	Systemstandard
+	used by CFA4	von CFA4 verwendet
+	{name} is not connected: the system default is used.	{name} ist nicht verbunden: Der Systemstandard wird verwendet.
+	{outputs} output(s), {inputs} input(s) found	{outputs} Ausgang/Ausgänge, {inputs} Eingang/Eingänge gefunden

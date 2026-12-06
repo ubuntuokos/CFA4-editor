@@ -5393,3 +5393,37 @@ export.summary	Low	nizka
 	Upstream measurement	Meritev izvornega projekta
 	Watch list (not installable):	Seznam spremljanja (ni mogoče namestiti):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfiguracija kanalov
+	Default Input {name} is not connected: recording from the system default.	Privzeti vhod {name} ni povezan: snemanje s sistemskega privzetega.
+	Input	Vhod
+	Input level: peak {peak}, RMS {rms}	Raven vhoda: vrh {peak}, RMS {rms}
+	Last detected: {time}	Nazadnje zaznano: {time}
+	Measuring {name} for 3 seconds…	Merjenje {name} 3 sekunde…
+	More than two output channels	Več kot dva izhodna kanala
+	No audio device found: playback is silent.	Ni najdene zvočne naprave: predvajanje je tiho.
+	No connected device to test.	Ni povezane naprave za preizkus.
+	None found	Ni najdeno
+	Not connected now. The setting is kept; the system default plays until it is back.	Trenutno ni povezano. Nastavitev ostane; dokler se ne vrne, igra sistemska privzeta.
+	Playback at 48 kHz, stereo, float	Predvajanje pri 48 kHz, stereo, s plavajočo vejico
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Predvajanje teče pri frekvenci vzorčenja medija; medpomnilnik sledi zvočnemu strežniku.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Ton 1 kHz pri −18 dBFS na {name}: levo na izhodu {l}, nato desno na izhodu {r}.
+	Preferred format	Prednostna oblika
+	PulseAudio fallback (PipeWire cannot start here)	Nadomestni PulseAudio (PipeWire se tu ne more zagnati)
+	Reading the audio devices failed: {error}	Branje zvočnih naprav ni uspelo: {error}
+	Recording	Snemanje
+	Sample formats	Oblike vzorcev
+	Sample rate	Frekvenca vzorčenja
+	Sound server: {server}	Zvočni strežnik: {server}
+	Stop playback to test a device.	Za preizkus naprave ustavite predvajanje.
+	Test Audio Device	Preizkusi zvočno napravo
+	The device could not be opened.	Naprave ni bilo mogoče odpreti.
+	The device does not record float samples.	Naprava ne snema vzorcev s plavajočo vejico.
+	The device does not take 48 kHz float.	Naprava ne sprejema 48 kHz s plavajočo vejico.
+	The test failed: {error}	Preizkus ni uspel: {error}
+	offline	ni povezano
+	system default	sistemska privzeta
+	used by CFA4	uporablja CFA4
+	{name} is not connected: the system default is used.	{name} ni povezano: uporabljena je sistemska privzeta.
+	{outputs} output(s), {inputs} input(s) found	Najdenih izhodov: {outputs}, vhodov: {inputs}

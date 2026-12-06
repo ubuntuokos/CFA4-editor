@@ -5393,3 +5393,37 @@ export.summary	Low	ниско
 	Upstream measurement	Измерване от изходния проект
 	Watch list (not installable):	Списък за наблюдение (не може да се инсталира):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Конфигурация на каналите
+	Default Input {name} is not connected: recording from the system default.	Входът по подразбиране {name} не е свързан: записва се от системния по подразбиране.
+	Input	Вход
+	Input level: peak {peak}, RMS {rms}	Ниво на входа: пик {peak}, RMS {rms}
+	Last detected: {time}	Последно открито: {time}
+	Measuring {name} for 3 seconds…	Измерване на {name} за 3 секунди…
+	More than two output channels	Повече от два изходни канала
+	No audio device found: playback is silent.	Не е намерено аудиоустройство: възпроизвеждането е без звук.
+	No connected device to test.	Няма свързано устройство за тест.
+	None found	Няма намерени
+	Not connected now. The setting is kept; the system default plays until it is back.	В момента не е свързано. Настройката се запазва; докато се върне, свири системното по подразбиране.
+	Playback at 48 kHz, stereo, float	Възпроизвеждане при 48 kHz, стерео, с плаваща запетая
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Възпроизвеждането следва честотата на дискретизация на медията; буферът следва звуковия сървър.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 kHz при −18 dBFS на {name}: ляв на изход {l}, след това десен на изход {r}.
+	Preferred format	Предпочитан формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервен PulseAudio (PipeWire не може да стартира тук)
+	Reading the audio devices failed: {error}	Четенето на аудиоустройствата не успя: {error}
+	Recording	Запис
+	Sample formats	Формати на семплите
+	Sample rate	Честота на дискретизация
+	Sound server: {server}	Звуков сървър: {server}
+	Stop playback to test a device.	Спрете възпроизвеждането, за да тествате устройство.
+	Test Audio Device	Тест на аудиоустройство
+	The device could not be opened.	Устройството не може да бъде отворено.
+	The device does not record float samples.	Устройството не записва семпли с плаваща запетая.
+	The device does not take 48 kHz float.	Устройството не приема 48 kHz с плаваща запетая.
+	The test failed: {error}	Тестът е неуспешен: {error}
+	offline	не е свързано
+	system default	системно по подразбиране
+	used by CFA4	използва се от CFA4
+	{name} is not connected: the system default is used.	{name} не е свързано: използва се системното по подразбиране.
+	{outputs} output(s), {inputs} input(s) found	Намерени изходи: {outputs}, входове: {inputs}

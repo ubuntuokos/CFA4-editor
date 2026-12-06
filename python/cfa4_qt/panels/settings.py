@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .gesture_settings import gesture_page
+from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
 from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
 from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
@@ -360,6 +361,19 @@ def control_label(control: Any) -> str:
     return str(control)
 
 
+def _without_keys(rows: list[dict[str, Any]], keys: frozenset[str]) -> list[dict[str, Any]]:
+    """``rows`` without the fields named in ``keys`` (also inside groups)."""
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        f = r.get("field")
+        if r.get("type") == "field" and isinstance(f, dict) and f.get("key") in keys:
+            continue
+        if r.get("type") == "group":
+            r = {**r, "rows": _without_keys([x for x in r.get("rows") or [] if isinstance(x, dict)], keys)}
+        out.append(r)
+    return out
+
+
 class PreferencesDialog(QDialog):
     """``engine`` answers ``prefs.schema`` / ``prefs.get`` and runs edits; ``applied(changes)``
     after OK applied them. ``devices()`` gives the audio devices ``{"hosts", "inputs", "outputs",
@@ -373,7 +387,8 @@ class PreferencesDialog(QDialog):
                  displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
                  video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
                  gvfs: Callable[[], list[str]] | None = None,
-                 browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None) -> None:
+                 browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None,
+                 audio: Callable[[], list[AudioDevice]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -411,6 +426,9 @@ class PreferencesDialog(QDialog):
         self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
         self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
         self.midi.open_page = self.select_page
+        # Audio Hardware on the device page pattern (CFA4-SETTINGS-HW-008 M)
+        self.audio = AudioPages(self, self._hardware_changed, audio or audio_devices, lambda: self.values)
+        self._audio_rows: list[dict[str, Any]] = []
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
@@ -569,6 +587,7 @@ class PreferencesDialog(QDialog):
         self.local.load(STORAGE_PAGE)
         self.cameras.load(CAMERAS_PAGE)
         self.tablets.load(TABLETS_PAGE)
+        self.audio.load(AUDIO_PAGE)
         self.hardware.load(DECODING_PAGE)
         self.system.load()
         if self.overview_surfaces is not None or self._overview_asked:
@@ -598,6 +617,7 @@ class PreferencesDialog(QDialog):
         self.cameras.load(page)
         self.tablets.load(page)
         self.midi.load(page)
+        self.audio.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
         if page == SYSTEM_PAGE:
@@ -680,7 +700,12 @@ class PreferencesDialog(QDialog):
         col = QVBoxLayout(page)
         col.setContentsMargins(0, 0, 8, 0)
         col.setSpacing(6)
-        self._rows(page, col, [r for r in self.category().get("rows") or [] if isinstance(r, dict)])
+        rows = [r for r in self.category().get("rows") or [] if isinstance(r, dict)]
+        if self.page == AUDIO_PAGE:
+            # the device page; the fields that take effect in the Qt GUI go on its Settings tab (D2)
+            self._audio_rows = _without_keys(rows, HIDDEN_KEYS)
+            rows = [{"type": "custom", "id": "audioDevices"}]
+        self._rows(page, col, rows)
         if self.message:
             col.addWidget(self._note(page, self.message, "settings.message"))
         col.addStretch(1)
@@ -1004,6 +1029,23 @@ class PreferencesDialog(QDialog):
             return label
         if name == "controlSurfaces":
             return self._control_surfaces(parent)
+        if name == "audioDevices":
+            def settings_tab(tab_parent: QWidget) -> QWidget:
+                box = QWidget(tab_parent)
+                inner = QVBoxLayout(box)
+                inner.setContentsMargins(0, 0, 0, 0)
+                inner.setSpacing(6)
+                self.label_w = 150  # the tab sits beside the device list: a narrower label column
+                self._rows(box, inner, self._audio_rows)
+                self.label_w = LABEL_W
+                for combo in box.findChildren(QComboBox):
+                    combo.setMinimumContentsLength(16)  # device names fit; no sideways scrolling
+                for w, by in self._enablers:
+                    w.setEnabled(get(self.values, by) is not False)
+                inner.addStretch(1)
+                return box
+
+            return self.audio.page(parent, _label, settings_tab)
         if name == "outputMapping":
             label = self._note(parent, "", "settings.outputMapping")
 

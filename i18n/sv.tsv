@@ -5392,3 +5392,37 @@ export.summary	Low	låg
 	Upstream measurement	Uppströmsmätning
 	Watch list (not installable):	Bevakningslista (kan inte installeras):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardingången {name} är inte ansluten: inspelning från systemets standard.
+	Input	Ingång
+	Input level: peak {peak}, RMS {rms}	Ingångsnivå: topp {peak}, RMS {rms}
+	Last detected: {time}	Senast identifierad: {time}
+	Measuring {name} for 3 seconds…	Mäter {name} i 3 sekunder…
+	More than two output channels	Fler än två utgångskanaler
+	No audio device found: playback is silent.	Ingen ljudenhet hittades: uppspelningen är tyst.
+	No connected device to test.	Ingen ansluten enhet att testa.
+	None found	Inga hittades
+	Not connected now. The setting is kept; the system default plays until it is back.	Inte ansluten nu. Inställningen behålls; systemets standard spelar tills enheten är tillbaka.
+	Playback at 48 kHz, stereo, float	Uppspelning i 48 kHz, stereo, flyttal
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Uppspelningen följer mediets samplingsfrekvens; bufferten följer ljudservern.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-ton på −18 dBFS på {name}: vänster på utgång {l}, sedan höger på utgång {r}.
+	Preferred format	Föredraget format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-reserv (PipeWire kan inte starta här)
+	Reading the audio devices failed: {error}	Det gick inte att läsa ljudenheterna: {error}
+	Recording	Inspelning
+	Sample formats	Sampelformat
+	Sample rate	Samplingsfrekvens
+	Sound server: {server}	Ljudserver: {server}
+	Stop playback to test a device.	Stoppa uppspelningen för att testa en enhet.
+	Test Audio Device	Testa ljudenhet
+	The device could not be opened.	Enheten kunde inte öppnas.
+	The device does not record float samples.	Enheten spelar inte in flyttalssampel.
+	The device does not take 48 kHz float.	Enheten tar inte emot 48 kHz flyttal.
+	The test failed: {error}	Testet misslyckades: {error}
+	offline	inte ansluten
+	system default	systemets standard
+	used by CFA4	används av CFA4
+	{name} is not connected: the system default is used.	{name} är inte ansluten: systemets standard används.
+	{outputs} output(s), {inputs} input(s) found	{outputs} utgång(ar), {inputs} ingång(ar) hittades

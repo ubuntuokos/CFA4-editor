@@ -5392,3 +5392,37 @@ export.summary	Low	matala
 	Upstream measurement	Upstream-mittaus
 	Watch list (not installable):	Seurantalista (ei asennettavissa):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanavakokoonpano
+	Default Input {name} is not connected: recording from the system default.	Oletussisääntulo {name} ei ole kytketty: tallennetaan järjestelmän oletuksesta.
+	Input	Sisääntulo
+	Input level: peak {peak}, RMS {rms}	Sisääntulon taso: huippu {peak}, RMS {rms}
+	Last detected: {time}	Viimeksi havaittu: {time}
+	Measuring {name} for 3 seconds…	Mitataan laitetta {name} 3 sekuntia…
+	More than two output channels	Yli kaksi ulostulokanavaa
+	No audio device found: playback is silent.	Äänilaitetta ei löytynyt: toisto on äänetön.
+	No connected device to test.	Ei kytkettyä laitetta testattavaksi.
+	None found	Ei löytynyt
+	Not connected now. The setting is kept; the system default plays until it is back.	Ei nyt kytketty. Asetus säilyy; järjestelmän oletus soi, kunnes laite palaa.
+	Playback at 48 kHz, stereo, float	Toisto 48 kHz, stereo, liukuluku
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Toisto noudattaa median näytteenottotaajuutta; puskuri noudattaa äänipalvelinta.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz:n ääni −18 dBFS:llä laitteessa {name}: vasen ulostulossa {l}, sitten oikea ulostulossa {r}.
+	Preferred format	Ensisijainen muoto
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-varajärjestelmä (PipeWire ei käynnisty tässä)
+	Reading the audio devices failed: {error}	Äänilaitteiden lukeminen epäonnistui: {error}
+	Recording	Tallennus
+	Sample formats	Näytemuodot
+	Sample rate	Näytteenottotaajuus
+	Sound server: {server}	Äänipalvelin: {server}
+	Stop playback to test a device.	Pysäytä toisto testataksesi laitetta.
+	Test Audio Device	Testaa äänilaite
+	The device could not be opened.	Laitetta ei voitu avata.
+	The device does not record float samples.	Laite ei tallenna liukulukunäytteitä.
+	The device does not take 48 kHz float.	Laite ei hyväksy 48 kHz:n liukulukua.
+	The test failed: {error}	Testi epäonnistui: {error}
+	offline	ei kytketty
+	system default	järjestelmän oletus
+	used by CFA4	CFA4 käyttää
+	{name} is not connected: the system default is used.	{name} ei ole kytketty: käytetään järjestelmän oletusta.
+	{outputs} output(s), {inputs} input(s) found	Löytyi {outputs} ulostuloa, {inputs} sisääntuloa

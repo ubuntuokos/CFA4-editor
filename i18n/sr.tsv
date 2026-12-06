@@ -5390,3 +5390,37 @@ export.summary	Low	низак
 	Upstream measurement	Мерење изворног пројекта
 	Watch list (not installable):	Списак праћења (не може да се инсталира):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Конфигурација канала
+	Default Input {name} is not connected: recording from the system default.	Подразумевани улаз {name} није повезан: снима се са подразумеваног улаза система.
+	Input	Улаз
+	Input level: peak {peak}, RMS {rms}	Ниво улаза: врх {peak}, RMS {rms}
+	Last detected: {time}	Последње откривено: {time}
+	Measuring {name} for 3 seconds…	Мерење {name} 3 секунде…
+	More than two output channels	Више од два излазна канала
+	No audio device found: playback is silent.	Није пронађен аудио уређај: репродукција је без звука.
+	No connected device to test.	Нема повезаног уређаја за тестирање.
+	None found	Није пронађено
+	Not connected now. The setting is kept; the system default plays until it is back.	Тренутно није повезано. Подешавање остаје; док се не врати, свира подразумевани уређај система.
+	Playback at 48 kHz, stereo, float	Репродукција на 48 kHz, стерео, са покретним зарезом
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Репродукција прати фреквенцију узорковања медија; бафер прати звучни сервер.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон од 1 kHz на −18 dBFS на {name}: лево на излазу {l}, затим десно на излазу {r}.
+	Preferred format	Жељени формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервни PulseAudio (PipeWire овде не може да се покрене)
+	Reading the audio devices failed: {error}	Читање аудио уређаја није успело: {error}
+	Recording	Снимање
+	Sample formats	Формати узорака
+	Sample rate	Фреквенција узорковања
+	Sound server: {server}	Звучни сервер: {server}
+	Stop playback to test a device.	Зауставите репродукцију да бисте тестирали уређај.
+	Test Audio Device	Тестирај аудио уређај
+	The device could not be opened.	Уређај није могуће отворити.
+	The device does not record float samples.	Уређај не снима узорке са покретним зарезом.
+	The device does not take 48 kHz float.	Уређај не прима 48 kHz са покретним зарезом.
+	The test failed: {error}	Тест није успео: {error}
+	offline	није повезано
+	system default	подразумевано у систему
+	used by CFA4	користи CFA4
+	{name} is not connected: the system default is used.	{name} није повезан: користи се подразумевани уређај система.
+	{outputs} output(s), {inputs} input(s) found	Пронађено излаза: {outputs}, улаза: {inputs}

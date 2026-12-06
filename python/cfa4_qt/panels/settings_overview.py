@@ -88,6 +88,14 @@ def _memory(d: Any) -> Row:
 
 
 def _audio(d: Any) -> Row:
+    pages = getattr(d, "audio", None)
+    if pages is not None and pages.devices is not None:
+        # the device page's own list (CFA4-SETTINGS-HW-008 M): offline settings are warned about
+        outs_n = sum(1 for x in pages.devices if x.output)
+        warns = [] if outs_n else [tr("No audio output: playback is silent.")]
+        warns += [fmt("{name} is not connected: the system default is used.", name=x.name) for x in pages.rows() if not x.online]
+        return Row("audioHardware", tr("Audio Hardware"), fmt("{outputs} output(s), {inputs} input(s)", outputs=outs_n, inputs=len(pages.devices) - outs_n),
+                   tuple(warns))
     dev = d.devices() if callable(d.devices) else {}
     dev = dev if isinstance(dev, dict) else {}
     outs = [x for x in dev.get("outputs") or [] if isinstance(x, str)]

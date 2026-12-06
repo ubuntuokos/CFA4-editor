@@ -5391,3 +5391,37 @@ export.summary	Low	düşük
 	Upstream measurement	Üst proje ölçümü
 	Watch list (not installable):	İzleme listesi (kurulamaz):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanal yapılandırması
+	Default Input {name} is not connected: recording from the system default.	Varsayılan giriş {name} bağlı değil: sistem varsayılanından kaydediliyor.
+	Input	Giriş
+	Input level: peak {peak}, RMS {rms}	Giriş seviyesi: tepe {peak}, RMS {rms}
+	Last detected: {time}	Son algılama: {time}
+	Measuring {name} for 3 seconds…	{name} 3 saniye ölçülüyor…
+	More than two output channels	İkiden fazla çıkış kanalı
+	No audio device found: playback is silent.	Ses aygıtı bulunamadı: oynatma sessiz.
+	No connected device to test.	Test edilecek bağlı aygıt yok.
+	None found	Bulunamadı
+	Not connected now. The setting is kept; the system default plays until it is back.	Şu anda bağlı değil. Ayar korunur; geri gelene kadar sistem varsayılanı çalar.
+	Playback at 48 kHz, stereo, float	48 kHz, stereo, kayan noktalı oynatma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Oynatma medyanın örnekleme hızında çalışır; arabellek ses sunucusunu izler.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} üzerinde −18 dBFS seviyesinde 1 kHz ton: sol {l}. çıkışta, ardından sağ {r}. çıkışta.
+	Preferred format	Tercih edilen biçim
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio yedeği (PipeWire burada başlayamıyor)
+	Reading the audio devices failed: {error}	Ses aygıtları okunamadı: {error}
+	Recording	Kayıt
+	Sample formats	Örnek biçimleri
+	Sample rate	Örnekleme hızı
+	Sound server: {server}	Ses sunucusu: {server}
+	Stop playback to test a device.	Bir aygıtı test etmek için oynatmayı durdurun.
+	Test Audio Device	Ses aygıtını test et
+	The device could not be opened.	Aygıt açılamadı.
+	The device does not record float samples.	Aygıt kayan noktalı örnek kaydetmiyor.
+	The device does not take 48 kHz float.	Aygıt 48 kHz kayan noktayı kabul etmiyor.
+	The test failed: {error}	Test başarısız oldu: {error}
+	offline	bağlı değil
+	system default	sistem varsayılanı
+	used by CFA4	CFA4 kullanıyor
+	{name} is not connected: the system default is used.	{name} bağlı değil: sistem varsayılanı kullanılıyor.
+	{outputs} output(s), {inputs} input(s) found	{outputs} çıkış, {inputs} giriş bulundu
