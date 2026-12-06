@@ -5354,3 +5354,17 @@ export.summary	Low	ниско
 	Notify	Известяване
 	Open the Media Browser	Отваряне на медийния браузър
 	When a camera card is inserted:	При поставяне на карта на камера:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Достъпно като файлове
+	No access	Няма достъп
+	No access to {name}	Няма достъп до {name}
+	Product	Продукт
+	Protocol	Протокол
+	Reading the USB devices failed: {error}	Четенето на USB устройствата не бе успешно: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Системата не го е монтирала като файлове; в средите, базирани на GNOME, отварянето на файловия мениджър го монтира.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB устройство {id}
+	USB ids	USB идентификатори
+	User access	Потребителски достъп
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Нямате достъп до {node}. Правилото на udev, което го дава, идва с пакета {package} на дистрибуцията; след инсталирането му извадете устройството и го включете отново.
+	{count} USB camera(s) or phone(s) found	Намерени USB камери или телефони: {count}

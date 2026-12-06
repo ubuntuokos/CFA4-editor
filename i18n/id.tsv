@@ -5359,3 +5359,17 @@
 	Notify	Beri tahu
 	Open the Media Browser	Buka Peramban Media
 	When a camera card is inserted:	Saat kartu kamera dimasukkan:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tersedia sebagai berkas
+	No access	Tidak ada akses
+	No access to {name}	Tidak ada akses ke {name}
+	Product	Produk
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Gagal membaca perangkat USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem belum mengaitnya sebagai berkas; di desktop berbasis GNOME, membuka pengelola berkas akan mengaitnya.
+	USB camera / phone (PTP/MTP)	Kamera / ponsel USB (PTP/MTP)
+	USB device {id}	Perangkat USB {id}
+	USB ids	ID USB
+	User access	Akses pengguna
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Anda tidak memiliki akses ke {node}. Aturan udev yang memberikannya disertakan dalam paket {package} distribusi; setelah memasangnya, cabut perangkat lalu colokkan kembali.
+	{count} USB camera(s) or phone(s) found	{count} kamera atau ponsel USB ditemukan

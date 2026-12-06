@@ -5354,3 +5354,17 @@ export.summary	Low	žema
 	Notify	Pranešti
 	Open the Media Browser	Atverti medijos naršyklę
 	When a camera card is inserted:	Įdėjus kameros kortelę:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Pasiekiama kaip failai
+	No access	Nėra prieigos
+	No access to {name}	Nėra prieigos prie {name}
+	Product	Produktas
+	Protocol	Protokolas
+	Reading the USB devices failed: {error}	Nepavyko nuskaityti USB įrenginių: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia failų tvarkytuvės atvėrimas.
+	USB camera / phone (PTP/MTP)	USB fotoaparatas / telefonas (PTP/MTP)
+	USB device {id}	USB įrenginys {id}
+	USB ids	USB identifikatoriai
+	User access	Naudotojo prieiga
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Neturite prieigos prie {node}. Ją suteikiančią udev taisyklę pateikia distribucijos paketas {package}; jį įdiegę atjunkite įrenginį ir vėl prijunkite.
+	{count} USB camera(s) or phone(s) found	Rasta USB fotoaparatų ar telefonų: {count}

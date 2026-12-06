@@ -5354,3 +5354,17 @@ export.summary	Low	დაბალი
 	Notify	შეტყობინება
 	Open the Media Browser	მედიის ბრაუზერის გახსნა
 	When a camera card is inserted:	კამერის ბარათის ჩადებისას:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ხელმისაწვდომია ფაილებად
+	No access	წვდომა არ არის
+	No access to {name}	წვდომა არ არის: {name}
+	Product	პროდუქტი
+	Protocol	პროტოკოლი
+	Reading the USB devices failed: {error}	USB მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე მას ფაილების მმართველის გახსნა მიამაგრებს.
+	USB camera / phone (PTP/MTP)	USB კამერა / ტელეფონი (PTP/MTP)
+	USB device {id}	USB მოწყობილობა {id}
+	USB ids	USB იდენტიფიკატორები
+	User access	მომხმარებლის წვდომა
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node}-ზე წვდომა არ გაქვთ. მის მიმცემ udev წესს დისტრიბუტივის {package} პაკეტი მოიცავს; დაყენების შემდეგ გამოაერთეთ მოწყობილობა და ხელახლა შეაერთეთ.
+	{count} USB camera(s) or phone(s) found	ნაპოვნია USB კამერები ან ტელეფონები: {count}

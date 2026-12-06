@@ -127,6 +127,17 @@ resolution, a note that recording belongs to Live Studio). Camera cards are moun
 file count three levels deep, and **Open in Media Browser** on the card's root. The removable
 places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
 
+**USB cameras and phones** (CFA4-SETTINGS-HW-006): the engine's `devices.usbCameras` lists the PTP
+cameras and MTP phones in `/sys/bus/usb/devices` (`cfa4_route::usb`; asked on opening and on Detect
+Again, never polled) as a third kind on the same page: Details (manufacturer, product, USB ids,
+serial number, `/dev/bus/usb/BBB/DDD`), Capabilities (protocol, available as files, user access),
+Settings (**Open in Media Browser** on the gvfs folder `/run/user/<uid>/gvfs/gphoto2:host=…` or
+`mtp:host=…`, matched by bus and device number or by name and only when unique; without one a note
+says that GNOME-based desktops mount it when the file manager opens it) and Diagnostics. Without
+access to the device node the page names the udev rule's package (libgphoto2 for PTP, libmtp for
+MTP), and the Overview's camera row, which counts these devices too, warns. CFA4 mounts nothing and
+has no PTP/MTP code of its own.
+
 **When a camera card is inserted** (R5, `cameras.onCardInserted`, the card's Settings tab): Nothing,
 Notify (the default: the editor's status bar says so with an **Open** button, `status.cardOpen`) or
 Open the Media Browser (on the card's root). The editor's `CardWatcher` watches the same removable
@@ -189,7 +200,8 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
 `settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
 `settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
-`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log|onCardInserted`, `status.cardOpen`,
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log|onCardInserted`,
+`settings.cameras.usb.details|capabilities|access|gvfsNote`, `status.cardOpen`,
 `settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
 `settings.tablets.status|refresh|details|capabilities|log`,
 `settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,

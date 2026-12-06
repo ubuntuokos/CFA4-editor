@@ -5360,3 +5360,17 @@
 	Notify	通知する
 	Open the Media Browser	メディアブラウザーを開く
 	When a camera card is inserted:	カメラカードが挿入されたとき:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ファイルとして利用可能
+	No access	アクセス権なし
+	No access to {name}	{name} へのアクセス権がありません
+	Product	製品
+	Protocol	プロトコル
+	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
+	USB device {id}	USB デバイス {id}
+	USB ids	USB ID
+	User access	ユーザーのアクセス権
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} へのアクセス権がありません。アクセス権を与える udev ルールはディストリビューションの {package} パッケージに含まれています。インストール後、デバイスを抜いて挿し直してください。
+	{count} USB camera(s) or phone(s) found	USB カメラまたは電話が {count} 台見つかりました

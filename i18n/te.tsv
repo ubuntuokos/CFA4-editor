@@ -5355,3 +5355,17 @@ export.summary	Low	తక్కువ
 	Notify	తెలియజేయి
 	Open the Media Browser	మీడియా బ్రౌజర్‌ను తెరువు
 	When a camera card is inserted:	కెమెరా కార్డ్ చొప్పించినప్పుడు:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ఫైళ్లుగా అందుబాటులో ఉంది
+	No access	యాక్సెస్ లేదు
+	No access to {name}	{name}కి యాక్సెస్ లేదు
+	Product	ఉత్పత్తి
+	Protocol	ప్రోటోకాల్
+	Reading the USB devices failed: {error}	USB పరికరాలను చదవడం విఫలమైంది: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైళ్లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్‌ను తెరిస్తే అది మౌంట్ అవుతుంది.
+	USB camera / phone (PTP/MTP)	USB కెమెరా / ఫోన్ (PTP/MTP)
+	USB device {id}	USB పరికరం {id}
+	USB ids	USB IDలు
+	User access	వినియోగదారు యాక్సెస్
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	మీకు {node}కి యాక్సెస్ లేదు. దాన్ని ఇచ్చే udev నియమం డిస్ట్రిబ్యూషన్ యొక్క {package} ప్యాకేజీతో వస్తుంది; దాన్ని ఇన్‌స్టాల్ చేసిన తర్వాత పరికరాన్ని తీసి మళ్లీ పెట్టండి.
+	{count} USB camera(s) or phone(s) found	{count} USB కెమెరాలు లేదా ఫోన్‌లు కనుగొనబడ్డాయి

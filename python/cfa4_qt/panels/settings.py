@@ -371,6 +371,7 @@ class PreferencesDialog(QDialog):
                  commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
                  displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
                  video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
+                 gvfs: Callable[[], list[str]] | None = None,
                  browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
@@ -400,7 +401,8 @@ class PreferencesDialog(QDialog):
         self.local.open_page = self.select_page
         self.local.set_value = lambda k, v: self.set_value(k, v)
         # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
-        self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots)
+        self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots, engine,
+                                   **({"gvfs_fn": gvfs} if gvfs is not None else {}))
         self.cameras.browse = browse
         self.cameras.set_value = lambda k, v: self.set_value(k, v)
         self.cameras.value = self.local.value
