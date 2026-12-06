@@ -274,7 +274,9 @@ fn clips_on<'a>(seq: &'a Value, kind: &str, track: usize) -> &'a Vec<Value> {
 fn phone_vfr_clip_extract_gain_title_to_h264_mp4() {
     let (ffmpeg, ffprobe) = cfa4_testkit::require_oracles!();
     // libx264 is patent-restricted and never in CFA4's FFmpeg (cfa4_testkit::RESTRICTED_ENCODERS)
-    if !cfa4_testkit::encoders_or_skip("phone workflow", &ffmpeg, &["libx264"]) {
+    // a fixture made earlier is used as it is; only making it needs the encoder
+    let cached = cfa4_testkit::fixtures_dir("cli/workflows").join("phone_vfr_h264_aac.mp4").is_file();
+    if !cached && !cfa4_testkit::encoders_or_skip("phone workflow", &ffmpeg, &["libx264"]) {
         return;
     }
     let Some(src) = phone_vfr_mp4(&ffmpeg) else {
@@ -386,7 +388,9 @@ fn phone_vfr_clip_extract_gain_title_to_h264_mp4() {
 fn camera_long_gop_two_audio_tracks_trim_dissolve_to_prores() {
     let (ffmpeg, ffprobe) = cfa4_testkit::require_oracles!();
     // libx264 is patent-restricted and never in CFA4's FFmpeg (cfa4_testkit::RESTRICTED_ENCODERS)
-    if !cfa4_testkit::encoders_or_skip("camera workflow", &ffmpeg, &["libx264"]) {
+    // a fixture made earlier is used as it is; only making it needs the encoder
+    let cached = cfa4_testkit::fixtures_dir("cli/workflows").join("camera_long_gop_2audio.mkv").is_file();
+    if !cached && !cfa4_testkit::encoders_or_skip("camera workflow", &ffmpeg, &["libx264"]) {
         return;
     }
     let Some(src) = camera_long_gop_mkv(&ffmpeg) else {

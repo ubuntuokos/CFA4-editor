@@ -170,15 +170,21 @@ fn reported_missing_encoder<'a>(missing: &[&'a str]) -> Option<&'a str> {
     missing.iter().copied().find(|enc| !RESTRICTED_ENCODERS.contains(enc)).or_else(|| missing.first().copied())
 }
 
-/// [`encoders_or_skip`] for the restricted encoders named in the ffmpeg arguments `args`.
+/// [`encoders_or_skip`] for every encoder the ffmpeg arguments `args` name: a missing encoder
+/// that is not [restricted](RESTRICTED_ENCODERS) is reported (a failure with
+/// `CFA4_REQUIRE_ORACLES=1`) even when a restricted one is missing too.
 pub fn fixture_encoders_or_skip<S: AsRef<str>>(context: &str, ffmpeg: &Path, args: &[S]) -> bool {
-    match missing_fixture_encoder(ffmpeg, args) {
-        None => true,
-        Some(enc) => {
-            skip_missing_encoder(context, enc);
-            false
-        }
-    }
+    encoders_or_skip(context, ffmpeg, &encoder_names(args))
+}
+
+/// The encoders the ffmpeg arguments `args` name (`-c`, `-codec`, `-c:v`, `-codec:a`, `-vcodec`,
+/// `-acodec`, `-scodec`, …), without `copy`.
+fn encoder_names<S: AsRef<str>>(args: &[S]) -> Vec<&str> {
+    let is_codec_flag =
+        |f: &str| matches!(f, "-c" | "-codec" | "-vcodec" | "-acodec" | "-scodec" | "-dcodec") || f.starts_with("-c:") || f.starts_with("-codec:");
+    let mut names: Vec<&str> = args.windows(2).filter(|w| is_codec_flag(w[0].as_ref())).map(|w| w[1].as_ref()).filter(|n| *n != "copy").collect();
+    names.dedup();
+    names
 }
 
 /// Pure function of the `ffmpeg -encoders` output: whether `encoder` is one of the listed names.
@@ -263,6 +269,14 @@ pub fn ffmpeg_with_format_or_skip(context: &str, format_name: &str, min_version:
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn encoder_names_cover_every_codec_flag() {
+        let args =
+            ["-f", "lavfi", "-i", "x", "-c:v", "libx264", "-c:a:0", "pcm_bluray", "-acodec", "aac", "-c:s", "copy", "-vcodec", "mpeg2video", "-preset", "fast"];
+        assert_eq!(encoder_names(&args), ["libx264", "pcm_bluray", "aac", "mpeg2video"]);
+        assert!(encoder_names(&["-i", "in.mkv", "-c", "copy"]).is_empty());
+    }
 
     #[test]
     fn release_versions_compare() {
