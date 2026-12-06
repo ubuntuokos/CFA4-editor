@@ -16,7 +16,7 @@ supported**.
 | Format (cameras) | Public specification | Linux vendor software | CFA4 route | Status today | Target status |
 | --- | --- | --- | --- | --- | --- |
 | CinemaDNG (DJI, Blackmagic older models, others) | yes (Adobe DNG / CinemaDNG) | — | own decoder, `crates/dng` | native | native |
-| Apple ProRes RAW (Atomos and other recorders, DJI, Kinefinity, Panasonic, Nikon via recorder) | no Apple specification; FFmpeg 8.0 ships an LGPL decoder (`libavcodec/prores_raw.c`) | — | port of the FFmpeg decoder (LGPL-2.1-or-later is allowed by `licensing.md` §3; the port goes into the reused-code register), FFmpeg ≥ 8.0 as the test oracle | not supported | native (11.4) |
+| Apple ProRes RAW (Atomos and other recorders, DJI, Kinefinity, Panasonic, Nikon via recorder) | no Apple specification; FFmpeg 8.0 ships an LGPL decoder (`libavcodec/prores_raw.c`) | — | port of the FFmpeg decoder (LGPL-2.1-or-later is allowed by `licensing.md` §3; the port goes into the reused-code register), FFmpeg ≥ 8.0 as the test oracle | not supported | metadata / proxy only; native decoder skipped (no public specification, clean-room rule) |
 | Blackmagic RAW (`.braw`) | no | Blackmagic RAW SDK 6.0 (x86_64 `.so`) | GPL-3.0-or-later adapter with a GPL-3 §7 permission to link the SDK, separate process; the user installs the SDK (owner decision 2026-10-31, recorded in `licensing.md` §4) | not supported | SDK adapter (11.2) |
 | RED R3D, R3D NE | no | REDline (free command-line renderer) | REDline as an external process: transcode to EXR / DPX / ProRes, metadata from `--printMeta`; developer tools in [`development/redline.md`](development/redline.md) | not supported | external tool (11.2) |
 | ARRIRAW, ARRIRAW HDE, ARRICORE (ALEXA 35, Mini LF, LF, 65) | no | ARRI Reference Tool CMD (`art-cmd`), minimum 1.1.1 | `art-cmd` as an external process: linear EXR, WAV and JSON metadata; real-time playback would need an ARRI Image SDK partner licence | not supported | external tool (11.2) |
@@ -57,13 +57,16 @@ Whatever the route, each format must keep:
 
 ## Order
 
-1. **ProRes RAW native decoder** (11.4): the only format with a licence-compatible open implementation, so it
-   needs no vendor software and covers the recorders of several camera makers. Estimate 30–50 h.
-2. **External-tool imports** for R3D (REDline) and ARRI (`art-cmd`), sharing one import job with progress,
-   cancel and a version check (11.2). Estimate 10–20 h for REDline, 8–15 h for `art-cmd`.
-3. **Sony and Canon metadata / proxy** (11.2). Estimate 10–20 h for Sony.
-4. **BRAW SDK adapter** after the adapter protocol (11.1). Estimate 25–45 h for the protocol, 20–60 h for the
-   adapter.
+1. **RAW adapter protocol and mock adapter** (11.1): done; every adapter needs it.
+2. **External-tool imports** for R3D (REDline, 11.2) and ARRI (`art-cmd`), sharing one import job with progress,
+   cancel and a version check. Estimate 10–20 h for REDline, 8–15 h for `art-cmd`.
+3. **BRAW SDK adapter** after the adapter protocol (11.1), once the SDK headers are available. Estimate 20–60 h.
+4. **Sony and Canon metadata / proxy** (11.2). Estimate 10–20 h for Sony.
+
+The ProRes RAW native decoder (11.4) is skipped: there is no public specification, and the only implementation
+(FFmpeg) cannot be read or ported under the clean-room rule. Metadata, proxy and external-tool import remain.
+Frames travel over pipes (stdin/stdout), not shared memory, because shared memory would need `unsafe` outside
+`crates/platform` (ADR 0001); `GetFrame.proxy` reduces the copy cost.
 
 ## Open questions for vendors
 

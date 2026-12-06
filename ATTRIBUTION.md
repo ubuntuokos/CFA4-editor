@@ -79,6 +79,34 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `assets/fonts/Inter-Italic.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/NotoSerif-Regular.ttf` | The Noto Project Authors | https://github.com/notofonts/latin-greek-cyrillic | OFL-1.1 (`assets/fonts/OFL-NotoSerif.txt`) |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono | OFL-1.1 (`assets/fonts/OFL-JetBrainsMono.txt`) |
+| `docs/plans/settings-menu/settings-accelerators-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-accelerators.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-audioHardware-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-audioHardware-settings-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-cameras-card-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-cameras-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-cameras-usb-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-decoding-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-decoding.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-displays-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-displays-settings-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-gpuUnlock-accelerators-hu-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-gpuUnlock-system-hu-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-hardwareOverview-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-memory-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-memory-settings-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-midi-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-externalPrograms.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-general.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-locations.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-projectDefaults.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-proxy.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-pages-transcode.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-storage-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-storage-settings-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-system-root-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-tablets-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
+| `docs/plans/settings-menu/settings-timeline.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
 
 ## Golden test images
 
