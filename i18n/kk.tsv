@@ -5165,3 +5165,5 @@ export.summary	Low	төмен
 	{n} regions removed	Жойылған аймақтар: {n}
 	{n} silent regions, {s} s in all	Үнсіз аймақтар: {n}, барлығы {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, ұзақтығы {dur} с
+	Difference Matte	Айырма маскасы
+	Clean Plate	Таза фон

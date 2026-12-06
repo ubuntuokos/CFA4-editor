@@ -5169,3 +5169,5 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	Difference Matte	Különbségi matte
+	Clean Plate	Tiszta háttér

@@ -5165,3 +5165,5 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	Difference Matte	Μάσκα διαφοράς
+	Clean Plate	Καθαρό υπόβαθρο

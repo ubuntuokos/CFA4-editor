@@ -283,6 +283,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "spill_suppress",
+    "difference_matte",
     "six_point_pin",
     "film_gate",
     "particles",
@@ -881,6 +882,17 @@ fn build_effects() -> Vec<EffectDef> {
                 ch("method", "Method", &["Average", "Maximum"], 0),
                 f("amount", "Amount", 100.0, 0.0, 100.0, "%"),
                 f("luma", "Preserve Luminance", 0.0, 0.0, 100.0, "%"),
+            ],
+        ),
+        video(
+            "difference_matte",
+            "Difference Matte",
+            KEYING,
+            vec![
+                ch("plate", "Clean Plate", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                f("tolerance", "Tolerance", 10.0, 0.0, 100.0, "%"),
+                f("softness", "Softness", 10.0, 0.0, 100.0, "%"),
+                ch("output", "Output", &["Composite", "Alpha Channel"], 0),
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),

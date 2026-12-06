@@ -5166,3 +5166,5 @@ export.summary	Low	ниско
 	{n} regions removed	Премахнати области: {n}
 	{n} silent regions, {s} s in all	Тихи области: {n}, общо {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дължина {dur} s
+	Difference Matte	Матрица по разлика
+	Clean Plate	Чиста плоча

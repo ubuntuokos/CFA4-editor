@@ -5170,3 +5170,5 @@
 	{n} regions removed	{n} Bereiche entfernt
 	{n} silent regions, {s} s in all	{n} stille Bereiche, insgesamt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Difference Matte	Differenzmaske
+	Clean Plate	Referenzhintergrund
