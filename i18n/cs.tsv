@@ -5424,3 +5424,19 @@ export.summary	Low	nízká
 	used by CFA4	používá CFA4
 	{name} is not connected: the system default is used.	{name} není připojeno: použije se výchozí zařízení systému.
 	{outputs} output(s), {inputs} input(s) found	Nalezeno výstupů: {outputs}, vstupů: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Dostupné
+	Compressed RAM (zram)	Komprimovaná RAM (zram)
+	Could not be read	Nelze přečíst
+	Decoded frames held by CFA4	Dekódované snímky držené CFA4
+	Memory limit (control group)	Limit paměti (řídicí skupina)
+	Reading the memory failed: {error}	Čtení paměti selhalo: {error}
+	System memory	Systémová paměť
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Mezipaměť snímků ({budget}) je větší než limit paměti řídicí skupiny CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Mezipaměť snímků ({budget}) je více než polovina dostupné paměti ({available}).
+	Total	Celkem
+	{free} free of {total}	{free} volných z {total}
+	{stored} stored	{stored} uloženo
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostupné; mezipaměť snímků {budget}
+	{used} of {budget}	{used} z {budget}

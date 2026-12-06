@@ -5427,3 +5427,19 @@ export.summary	Low	nizka
 	used by CFA4	uporablja CFA4
 	{name} is not connected: the system default is used.	{name} ni povezano: uporabljena je sistemska privzeta.
 	{outputs} output(s), {inputs} input(s) found	Najdenih izhodov: {outputs}, vhodov: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Na voljo
+	Compressed RAM (zram)	Stisnjen RAM (zram)
+	Could not be read	Ni bilo mogoče prebrati
+	Decoded frames held by CFA4	Dekodirane sličice, ki jih hrani CFA4
+	Memory limit (control group)	Omejitev pomnilnika (nadzorna skupina)
+	Reading the memory failed: {error}	Branje pomnilnika ni uspelo: {error}
+	System memory	Sistemski pomnilnik
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Predpomnilnik sličic ({budget}) je večji od omejitve pomnilnika nadzorne skupine CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Predpomnilnik sličic ({budget}) je več kot polovica razpoložljivega pomnilnika ({available}).
+	Total	Skupaj
+	{free} free of {total}	{free} prostega od {total}
+	{stored} stored	{stored} shranjeno
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} na voljo; predpomnilnik sličic {budget}
+	{used} of {budget}	{used} od {budget}

@@ -28,7 +28,8 @@
 //! This crate only decides. It loads no driver and contains no `unsafe` code: backends are
 //! registered by the crates that own them (`crates/platform`, `crates/gpu`, `crates/speech`,
 //! `crates/tts`, `crates/gstreamer`), and [`probe`] reads only what Linux shows in `/sys`. [`usb`]
-//! lists the PTP/MTP cameras and phones the same way, for the Settings page (`devices.usbCameras`).
+//! lists the PTP/MTP cameras and phones the same way, for the Settings page (`devices.usbCameras`),
+//! and [`memory`] the machine's memory, swap, zram and cgroup limit (`hardware.memory`).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -38,6 +39,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod catalog;
 pub mod gpu_unlock;
+pub mod memory;
 pub mod probe;
 pub mod report;
 mod router;

@@ -5427,3 +5427,19 @@ export.summary	Low	žema
 	used by CFA4	naudoja CFA4
 	{name} is not connected: the system default is used.	{name} neprijungtas: naudojamas sistemos numatytasis.
 	{outputs} output(s), {inputs} input(s) found	Rasta išvesčių: {outputs}, įvesčių: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Laisva
+	Compressed RAM (zram)	Suspausta RAM (zram)
+	Could not be read	Nepavyko nuskaityti
+	Decoded frames held by CFA4	CFA4 laikomi iškoduoti kadrai
+	Memory limit (control group)	Atminties riba (valdymo grupė)
+	Reading the memory failed: {error}	Nepavyko nuskaityti atminties: {error}
+	System memory	Sistemos atmintis
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kadrų talpykla ({budget}) viršija CFA4 valdymo grupės atminties ribą ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kadrų talpykla ({budget}) viršija pusę laisvos atminties ({available}).
+	Total	Iš viso
+	{free} free of {total}	{free} laisva iš {total}
+	{stored} stored	{stored} saugoma
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} laisva; kadrų talpykla {budget}
+	{used} of {budget}	{used} iš {budget}

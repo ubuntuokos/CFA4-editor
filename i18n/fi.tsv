@@ -5426,3 +5426,19 @@ export.summary	Low	matala
 	used by CFA4	CFA4 käyttää
 	{name} is not connected: the system default is used.	{name} ei ole kytketty: käytetään järjestelmän oletusta.
 	{outputs} output(s), {inputs} input(s) found	Löytyi {outputs} ulostuloa, {inputs} sisääntuloa
+# CFA4-SETTINGS-HW-008 N
+	Available	Käytettävissä
+	Compressed RAM (zram)	Pakattu RAM (zram)
+	Could not be read	Ei voitu lukea
+	Decoded frames held by CFA4	CFA4:n pitämät puretut kuvat
+	Memory limit (control group)	Muistiraja (ohjausryhmä)
+	Reading the memory failed: {error}	Muistin lukeminen epäonnistui: {error}
+	System memory	Järjestelmämuisti
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kuvavälimuisti ({budget}) on suurempi kuin CFA4:n ohjausryhmän muistiraja ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kuvavälimuisti ({budget}) on yli puolet käytettävissä olevasta muistista ({available}).
+	Total	Yhteensä
+	{free} free of {total}	{free} vapaana / {total}
+	{stored} stored	{stored} tallennettu
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} käytettävissä; kuvavälimuisti {budget}
+	{used} of {budget}	{used} / {budget}

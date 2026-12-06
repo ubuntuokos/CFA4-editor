@@ -5424,3 +5424,19 @@ export.summary	Low	laag
 	used by CFA4	gebruikt door CFA4
 	{name} is not connected: the system default is used.	{name} is niet verbonden: de systeemstandaard wordt gebruikt.
 	{outputs} output(s), {inputs} input(s) found	{outputs} uitgang(en), {inputs} ingang(en) gevonden
+# CFA4-SETTINGS-HW-008 N
+	Available	Beschikbaar
+	Compressed RAM (zram)	Gecomprimeerd RAM (zram)
+	Could not be read	Kon niet worden gelezen
+	Decoded frames held by CFA4	Gedecodeerde beelden die CFA4 vasthoudt
+	Memory limit (control group)	Geheugenlimiet (controlegroep)
+	Reading the memory failed: {error}	Lezen van het geheugen mislukt: {error}
+	System memory	Systeemgeheugen
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	De beeldcache ({budget}) is groter dan de geheugenlimiet van de controlegroep van CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	De beeldcache ({budget}) is meer dan de helft van het beschikbare geheugen ({available}).
+	Total	Totaal
+	{free} free of {total}	{free} vrij van {total}
+	{stored} stored	{stored} opgeslagen
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} beschikbaar; beeldcache {budget}
+	{used} of {budget}	{used} van {budget}

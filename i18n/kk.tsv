@@ -5426,3 +5426,19 @@ export.summary	Low	төмен
 	used by CFA4	CFA4 пайдаланады
 	{name} is not connected: the system default is used.	{name} қосылмаған: жүйенің әдепкісі пайдаланылады.
 	{outputs} output(s), {inputs} input(s) found	{outputs} шығыс, {inputs} кіріс табылды
+# CFA4-SETTINGS-HW-008 N
+	Available	Қолжетімді
+	Compressed RAM (zram)	Сығылған RAM (zram)
+	Could not be read	Оқу мүмкін болмады
+	Decoded frames held by CFA4	CFA4 сақтаған декодталған кадрлар
+	Memory limit (control group)	Жад шегі (басқару тобы)
+	Reading the memory failed: {error}	Жадты оқу сәтсіз аяқталды: {error}
+	System memory	Жүйе жады
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кадр кэші ({budget}) CFA4 басқару тобының жад шегінен ({limit}) үлкен.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кадр кэші ({budget}) қолжетімді жадтың ({available}) жартысынан көп.
+	Total	Барлығы
+	{free} free of {total}	{total} ішінен {free} бос
+	{stored} stored	{stored} сақталған
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} қолжетімді; кадр кэші {budget}
+	{used} of {budget}	{used} / {budget}

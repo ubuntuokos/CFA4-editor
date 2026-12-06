@@ -5427,3 +5427,19 @@ export.summary	Low	დაბალი
 	used by CFA4	იყენებს CFA4
 	{name} is not connected: the system default is used.	{name} არ არის მიერთებული: გამოიყენება სისტემის ნაგულისხმევი.
 	{outputs} output(s), {inputs} input(s) found	ნაპოვნია {outputs} გამოსასვლელი, {inputs} შესასვლელი
+# CFA4-SETTINGS-HW-008 N
+	Available	ხელმისაწვდომი
+	Compressed RAM (zram)	შეკუმშული RAM (zram)
+	Could not be read	წაკითხვა ვერ მოხერხდა
+	Decoded frames held by CFA4	CFA4-ის მიერ შენახული დეკოდირებული კადრები
+	Memory limit (control group)	მეხსიერების ლიმიტი (საკონტროლო ჯგუფი)
+	Reading the memory failed: {error}	მეხსიერების წაკითხვა ვერ მოხერხდა: {error}
+	System memory	სისტემური მეხსიერება
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	კადრების ქეში ({budget}) აღემატება CFA4-ის საკონტროლო ჯგუფის მეხსიერების ლიმიტს ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	კადრების ქეში ({budget}) ხელმისაწვდომი მეხსიერების ({available}) ნახევარზე მეტია.
+	Total	სულ
+	{free} free of {total}	{free} თავისუფალი {total}-დან
+	{stored} stored	{stored} შენახული
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} ხელმისაწვდომი; კადრების ქეში {budget}
+	{used} of {budget}	{used} / {budget}

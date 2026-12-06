@@ -184,6 +184,20 @@ right on the mapped ones (the others are silent); a two-channel device keeps the
 channel past the device's count falls back to 1–2. The Overview's Audio Hardware row counts the
 outputs and inputs and warns about a configured device that is not connected.
 
+## Memory (CFA4-SETTINGS-HW-008 N)
+
+*Hardware & Devices ▸ Memory* is a device page with one device, the system memory. The engine's
+`hardware.memory` (`cfa4_route::memory`; asked when the page or the Overview opens and on Detect
+Again, never polled) reads `/proc/meminfo` (total, available, swap), the zram devices
+(`/sys/block/zram*`: size, stored data and compression ratio) and the smallest `memory.max` of
+CFA4's own cgroup v2 and its parents; a missing or damaged value is "not known". Tabs: Details
+(those values and the decoded frames CFA4 holds against the frame cache budget), Settings
+(`memory.frameCacheMb`; `memory.ramReservedGb` acts nowhere and is left out, D7) and Diagnostics (the
+engine's notes). When the frame cache budget is more than half of the available memory or larger
+than the cgroup limit, the page and the Overview's Memory row (total and available memory, the
+budget) say so; nothing is changed automatically. An engine without `hardware.memory` shows "Could
+not be read" and the Overview keeps its old summary. VRAM is on the Accelerators page.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -244,7 +258,9 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,
 `settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`,
 `settings.audio.devices`, `settings.audio.devices.list|tabs|empty`, `settings.audio.devices.tab.<key>`,
-`settings.audio.refresh|test|backend|detected|details|capabilities|result|log`.
+`settings.audio.refresh|test|backend|detected|details|capabilities|result|log`,
+`settings.memory.devices`, `settings.memory.devices.list|tabs`, `settings.memory.devices.tab.<key>`,
+`settings.memory.refresh|detected|warning|details|log`.
 
 ## Tests
 

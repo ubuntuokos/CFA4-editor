@@ -5424,3 +5424,19 @@ export.summary	Low	низак
 	used by CFA4	користи CFA4
 	{name} is not connected: the system default is used.	{name} није повезан: користи се подразумевани уређај система.
 	{outputs} output(s), {inputs} input(s) found	Пронађено излаза: {outputs}, улаза: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Доступно
+	Compressed RAM (zram)	Компримовани RAM (zram)
+	Could not be read	Није могуће прочитати
+	Decoded frames held by CFA4	Декодирани кадрови које чува CFA4
+	Memory limit (control group)	Ограничење меморије (контролна група)
+	Reading the memory failed: {error}	Читање меморије није успело: {error}
+	System memory	Системска меморија
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кеш кадрова ({budget}) већи је од ограничења меморије контролне групе CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кеш кадрова ({budget}) већи је од половине доступне меморије ({available}).
+	Total	Укупно
+	{free} free of {total}	{free} слободно од {total}
+	{stored} stored	{stored} сачувано
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} доступно; кеш кадрова {budget}
+	{used} of {budget}	{used} од {budget}

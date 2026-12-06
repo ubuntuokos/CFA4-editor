@@ -1079,6 +1079,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
         "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
+        "hardware.memory" => Reply::ok(id, crate::settings_cmd::memory()),
         // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR-0018)
         "system.components" => Reply::ok(id, crate::serve_system::components(&params)),
         "system.plan" => match crate::serve_system::plan(&params) {
@@ -1263,6 +1264,16 @@ mod tests {
         assert_eq!(r.json["ok"], json!(true), "{}", r.json);
         assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
         assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+    }
+
+    #[test]
+    fn serve_answers_the_memory() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "hardware.memory", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["zram"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+        assert!(r.json["result"].get("totalBytes").is_some(), "{}", r.json);
     }
 
     #[test]

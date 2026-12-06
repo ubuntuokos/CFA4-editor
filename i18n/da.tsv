@@ -5426,3 +5426,19 @@ export.summary	Low	lav
 	used by CFA4	bruges af CFA4
 	{name} is not connected: the system default is used.	{name} er ikke tilsluttet: systemets standard bruges.
 	{outputs} output(s), {inputs} input(s) found	{outputs} udgang(e), {inputs} indgang(e) fundet
+# CFA4-SETTINGS-HW-008 N
+	Available	Tilgængelig
+	Compressed RAM (zram)	Komprimeret RAM (zram)
+	Could not be read	Kunne ikke læses
+	Decoded frames held by CFA4	Afkodede billeder, som CFA4 holder
+	Memory limit (control group)	Hukommelsesgrænse (kontrolgruppe)
+	Reading the memory failed: {error}	Læsning af hukommelsen mislykkedes: {error}
+	System memory	Systemhukommelse
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Billedcachen ({budget}) er større end hukommelsesgrænsen for CFA4's kontrolgruppe ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Billedcachen ({budget}) er mere end halvdelen af den tilgængelige hukommelse ({available}).
+	Total	I alt
+	{free} free of {total}	{free} ledig af {total}
+	{stored} stored	{stored} lagret
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tilgængelig; billedcache {budget}
+	{used} of {budget}	{used} af {budget}

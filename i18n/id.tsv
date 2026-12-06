@@ -5432,3 +5432,19 @@
 	used by CFA4	dipakai CFA4
 	{name} is not connected: the system default is used.	{name} tidak terhubung: bawaan sistem yang digunakan.
 	{outputs} output(s), {inputs} input(s) found	Ditemukan {outputs} output, {inputs} input
+# CFA4-SETTINGS-HW-008 N
+	Available	Tersedia
+	Compressed RAM (zram)	RAM terkompresi (zram)
+	Could not be read	Tidak dapat dibaca
+	Decoded frames held by CFA4	Bingkai terdekode yang disimpan CFA4
+	Memory limit (control group)	Batas memori (control group)
+	Reading the memory failed: {error}	Gagal membaca memori: {error}
+	System memory	Memori sistem
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Cache bingkai ({budget}) lebih besar dari batas memori control group CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Cache bingkai ({budget}) lebih dari separuh memori yang tersedia ({available}).
+	Total	Total
+	{free} free of {total}	{free} bebas dari {total}
+	{stored} stored	{stored} tersimpan
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tersedia; cache bingkai {budget}
+	{used} of {budget}	{used} dari {budget}

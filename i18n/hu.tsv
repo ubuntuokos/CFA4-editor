@@ -5429,3 +5429,19 @@ export.summary	Low	alacsony
 	used by CFA4	a CFA4 ezt használja
 	{name} is not connected: the system default is used.	{name} nincs csatlakoztatva: a rendszer alapértelmezettje szól.
 	{outputs} output(s), {inputs} input(s) found	{outputs} kimenet, {inputs} bemenet található
+# CFA4-SETTINGS-HW-008 N
+	Available	Elérhető
+	Compressed RAM (zram)	Tömörített RAM (zram)
+	Could not be read	Nem olvasható
+	Decoded frames held by CFA4	A CFA4 által tárolt dekódolt képkockák
+	Memory limit (control group)	Memóriakorlát (vezérlőcsoport)
+	Reading the memory failed: {error}	A memória beolvasása nem sikerült: {error}
+	System memory	Rendszermemória
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	A képkocka-gyorsítótár ({budget}) nagyobb a CFA4 vezérlőcsoportjának memóriakorlátjánál ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	A képkocka-gyorsítótár ({budget}) több, mint az elérhető memória ({available}) fele.
+	Total	Összesen
+	{free} free of {total}	{free} szabad / {total}
+	{stored} stored	{stored} tárolva
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} elérhető; képkocka-gyorsítótár {budget}
+	{used} of {budget}	{used} / {budget}

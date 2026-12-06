@@ -5433,3 +5433,19 @@
 	used by CFA4	CFA4 が使用中
 	{name} is not connected: the system default is used.	{name} が接続されていません: システム既定を使用します。
 	{outputs} output(s), {inputs} input(s) found	出力 {outputs} 個、入力 {inputs} 個が見つかりました
+# CFA4-SETTINGS-HW-008 N
+	Available	使用可能
+	Compressed RAM (zram)	圧縮 RAM (zram)
+	Could not be read	読み取れません
+	Decoded frames held by CFA4	CFA4 が保持するデコード済みフレーム
+	Memory limit (control group)	メモリ上限 (コントロールグループ)
+	Reading the memory failed: {error}	メモリの読み取りに失敗しました: {error}
+	System memory	システムメモリ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	フレームキャッシュ ({budget}) が CFA4 のコントロールグループのメモリ上限 ({limit}) を超えています。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	フレームキャッシュ ({budget}) が使用可能なメモリ ({available}) の半分を超えています。
+	Total	合計
+	{free} free of {total}	{total} 中 {free} 空き
+	{stored} stored	{stored} 保存済み
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
+	{used} of {budget}	{used} / {budget}

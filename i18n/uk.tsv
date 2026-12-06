@@ -5407,3 +5407,19 @@
 	used by CFA4	використовує CFA4
 	{name} is not connected: the system default is used.	{name} не під’єднано: використовується типовий пристрій системи.
 	{outputs} output(s), {inputs} input(s) found	Знайдено виходів: {outputs}, входів: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Доступно
+	Compressed RAM (zram)	Стиснена ОЗП (zram)
+	Could not be read	Не вдалося прочитати
+	Decoded frames held by CFA4	Декодовані кадри, які зберігає CFA4
+	Memory limit (control group)	Ліміт пам’яті (контрольна група)
+	Reading the memory failed: {error}	Не вдалося прочитати пам’ять: {error}
+	System memory	Системна пам’ять
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кеш кадрів ({budget}) більший за ліміт пам’яті контрольної групи CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кеш кадрів ({budget}) більший за половину доступної пам’яті ({available}).
+	Total	Усього
+	{free} free of {total}	{free} вільно з {total}
+	{stored} stored	{stored} збережено
+	{total} RAM	{total} ОЗП
+	{total} RAM, {available} available; frame cache {budget}	{total} ОЗП, {available} доступно; кеш кадрів {budget}
+	{used} of {budget}	{used} з {budget}

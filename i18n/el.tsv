@@ -5426,3 +5426,19 @@ export.summary	Low	χαμηλή
 	used by CFA4	χρησιμοποιείται από το CFA4
 	{name} is not connected: the system default is used.	Το {name} δεν είναι συνδεδεμένο: χρησιμοποιείται η προεπιλογή του συστήματος.
 	{outputs} output(s), {inputs} input(s) found	Βρέθηκαν {outputs} έξοδοι, {inputs} είσοδοι
+# CFA4-SETTINGS-HW-008 N
+	Available	Διαθέσιμη
+	Compressed RAM (zram)	Συμπιεσμένη RAM (zram)
+	Could not be read	Δεν ήταν δυνατή η ανάγνωση
+	Decoded frames held by CFA4	Αποκωδικοποιημένα καρέ που κρατά το CFA4
+	Memory limit (control group)	Όριο μνήμης (ομάδα ελέγχου)
+	Reading the memory failed: {error}	Η ανάγνωση της μνήμης απέτυχε: {error}
+	System memory	Μνήμη συστήματος
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Η κρυφή μνήμη καρέ ({budget}) είναι μεγαλύτερη από το όριο μνήμης της ομάδας ελέγχου του CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Η κρυφή μνήμη καρέ ({budget}) είναι πάνω από το μισό της διαθέσιμης μνήμης ({available}).
+	Total	Σύνολο
+	{free} free of {total}	{free} ελεύθερα από {total}
+	{stored} stored	{stored} αποθηκευμένα
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} διαθέσιμα· κρυφή μνήμη καρέ {budget}
+	{used} of {budget}	{used} από {budget}
