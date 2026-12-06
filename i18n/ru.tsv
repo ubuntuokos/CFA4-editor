@@ -5144,3 +5144,6 @@
 	{n} regions removed	Удалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тишины: {n}, всего {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, длительность {dur} с
+	DVD menu	Меню DVD
+	Menu title	Название меню
+	Chapter menu	Меню глав

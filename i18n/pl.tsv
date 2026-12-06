@@ -5161,3 +5161,6 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	DVD menu	Menu DVD
+	Menu title	Tytuł menu
+	Chapter menu	Menu rozdziałów

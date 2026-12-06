@@ -5166,3 +5166,6 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	DVD menu	DVD-menü
+	Menu title	Menü címe
+	Chapter menu	Fejezetmenü

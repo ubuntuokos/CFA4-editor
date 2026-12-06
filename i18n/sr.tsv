@@ -5161,3 +5161,6 @@ export.summary	Low	низак
 	{n} regions removed	Уклоњено области: {n}
 	{n} silent regions, {s} s in all	Тихих области: {n}, укупно {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дужина {dur} s
+	DVD menu	DVD мени
+	Menu title	Наслов менија
+	Chapter menu	Мени поглавља
