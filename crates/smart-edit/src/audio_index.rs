@@ -29,6 +29,8 @@ pub enum AudioCodec {
     Ac3,
     Eac3,
     Dts,
+    /// DTS-UHD (ETSI TS 103 491): one packet is one frame; only a sync frame is an entry point.
+    DtsUhd,
     TrueHd,
 }
 
@@ -38,6 +40,7 @@ impl AudioCodec {
             AudioCodec::Ac3 => "ac3",
             AudioCodec::Eac3 => "eac3",
             AudioCodec::Dts => "dts",
+            AudioCodec::DtsUhd => "dts-uhd",
             AudioCodec::TrueHd => "truehd",
         }
     }
@@ -46,7 +49,10 @@ impl AudioCodec {
     pub fn pre_roll(self) -> u8 {
         match self {
             AudioCodec::Ac3 | AudioCodec::Eac3 | AudioCodec::Dts => 1,
-            AudioCodec::TrueHd => 0,
+            // a sync frame needs nothing from other frames (TS 103 491 4.2.3), and the first
+            // sample of a track or fragment has to be a sync frame (Annex B.3.2): a pre-roll
+            // packet before it could be a non-sync frame
+            AudioCodec::DtsUhd | AudioCodec::TrueHd => 0,
         }
     }
 }
@@ -97,6 +103,8 @@ pub enum AudioIndexError {
     /// A TrueHD stream whose first packet has no major sync: nothing before the first restart
     /// point can be decoded, and the configuration is unknown.
     NoMajorSync,
+    /// A DTS-UHD stream whose first packet is not a sync frame.
+    NoSyncFrame,
     TooManyPackets,
 }
 
@@ -105,6 +113,7 @@ impl std::fmt::Display for AudioIndexError {
         match self {
             AudioIndexError::BadFrame { packet, detail } => write!(f, "audio packet {packet}: {detail}"),
             AudioIndexError::NoMajorSync => write!(f, "the TrueHD stream does not start with a major sync"),
+            AudioIndexError::NoSyncFrame => write!(f, "the DTS-UHD stream does not start with a sync frame"),
             AudioIndexError::TooManyPackets => write!(f, "more than {MAX_PACKETS} audio packets"),
         }
     }
@@ -144,6 +153,7 @@ impl AudioIndex {
 pub fn index_audio<'a>(codec: AudioCodec, packets: impl IntoIterator<Item = &'a [u8]>) -> Result<AudioIndex, AudioIndexError> {
     let mut index = AudioIndex { codec, units: Vec::new(), configs: Vec::new() };
     let mut current: Option<u32> = None;
+    let mut uhd_samples = 0u32;
     for (n, data) in packets.into_iter().enumerate() {
         if n >= MAX_PACKETS {
             return Err(AudioIndexError::TooManyPackets);
@@ -154,6 +164,7 @@ pub fn index_audio<'a>(codec: AudioCodec, packets: impl IntoIterator<Item = &'a 
         let parsed = match codec {
             AudioCodec::Ac3 | AudioCodec::Eac3 => dolby_packet(codec, data).map_err(bad)?,
             AudioCodec::Dts => dts_packet(data).map_err(bad)?,
+            AudioCodec::DtsUhd => dts_uhd_packet(data).map_err(bad)?,
             AudioCodec::TrueHd => truehd_packet(data).map_err(bad)?,
         };
         let config = match parsed.config {
@@ -169,9 +180,15 @@ pub fn index_audio<'a>(codec: AudioCodec, packets: impl IntoIterator<Item = &'a 
                 current = Some(id);
                 id
             }
-            None => current.ok_or(AudioIndexError::NoMajorSync)?,
+            None => current.ok_or(if codec == AudioCodec::DtsUhd { AudioIndexError::NoSyncFrame } else { AudioIndexError::NoMajorSync })?,
         };
-        let samples = if codec == AudioCodec::TrueHd {
+        let samples = if codec == AudioCodec::DtsUhd {
+            // a non-sync frame lasts as long as the sync frame before it
+            if parsed.samples > 0 {
+                uhd_samples = parsed.samples;
+            }
+            uhd_samples
+        } else if codec == AudioCodec::TrueHd {
             // 40 samples per access unit at 48 / 44.1 kHz, scaled with the rate
             let rate = index.configs.get(config as usize).map_or(0, |c| c.sample_rate);
             let scale = if rate.is_multiple_of(48_000) { rate / 48_000 } else { rate / 44_100 };
@@ -217,6 +234,9 @@ pub fn split_elementary(codec: AudioCodec, mut data: &[u8]) -> Vec<&[u8]> {
                     None => break,
                 }
             }
+            // the frame length needs the chunk navigation table behind the FTOC, which the index
+            // does not read: DTS-UHD arrives in packets (MP4, Matroska), not as a raw stream
+            AudioCodec::DtsUhd => break,
             AudioCodec::TrueHd => match truehd_unit_size(data) {
                 Ok(n) => n,
                 Err(_) => break,
@@ -242,6 +262,24 @@ struct Parsed {
 fn be32(d: &[u8], at: usize) -> Option<u32> {
     let b = d.get(at..at.checked_add(4)?)?;
     Some(u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+}
+
+// ---------------------------------------------------------------------------------------------
+// DTS-UHD
+
+fn dts_uhd_packet(d: &[u8]) -> Result<Parsed, &'static str> {
+    let ftoc = crate::dts_uhd::Ftoc::parse(d)?;
+    match ftoc.params {
+        Some(p) => Ok(Parsed {
+            entry: true,
+            samples: p.samples,
+            config: Some(AudioConfig {
+                sample_rate: p.sample_rate,
+                layout: u64::from(p.full_channel_mix) | u64::from(p.major) << 1 | u64::from(p.minor) << 9 | u64::from(p.clock_rate / 100) << 17,
+            }),
+        }),
+        None => Ok(Parsed { entry: false, samples: 0, config: None }),
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
