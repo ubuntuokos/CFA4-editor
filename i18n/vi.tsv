@@ -5163,3 +5163,6 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	DVD menu	Menu DVD
+	Menu title	Tiêu đề menu
+	Chapter menu	Menu chương

@@ -5162,3 +5162,6 @@ export.summary	Low	低
 	{n} regions removed	已移除 {n} 個區域
 	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
+	DVD menu	DVD 選單
+	Menu title	選單標題
+	Chapter menu	章節選單

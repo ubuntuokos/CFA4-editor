@@ -5166,3 +5166,6 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+	DVD menu	Meni DVD
+	Menu title	Naslov menija
+	Chapter menu	Meni poglavij

@@ -5165,3 +5165,6 @@ export.summary	Low	niska
 	{n} regions removed	Uklonjeno područja: {n}
 	{n} silent regions, {s} s in all	Tihih područja: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, duljina {dur} s
+	DVD menu	DVD izbornik
+	Menu title	Naslov izbornika
+	Chapter menu	Izbornik poglavlja

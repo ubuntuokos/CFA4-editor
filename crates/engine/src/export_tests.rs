@@ -33,6 +33,21 @@ fn hostile_export_ranges_are_rejected_without_panicking() {
     }
 }
 
+/// CFA4-DVD-MENU-001 D1 3.5: `dvdMenu` is read as an object (or null); a misspelt field or a
+/// value of the wrong type is refused with the parameter's name, never silently dropped.
+#[test]
+fn the_dvd_menu_parameter_is_checked() {
+    let s = demo();
+    let ok = |p: Value| crate::export_tools::settings_from_params(&s, &p, "file.exportMedia").map(|(_, set)| set.dvd_menu);
+    let m = ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": {"title": "Film", "chapterMenu": false}})).unwrap().unwrap();
+    assert_eq!((m.title.as_str(), m.chapter_menu, m.play_label.as_str()), ("Film", false, "Play"));
+    assert!(ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": null})).unwrap().is_none());
+    for bad in [json!({"tittle": "x"}), json!("menu"), json!({"chapterMenu": "yes"})] {
+        let e = ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": bad})).unwrap_err().to_string();
+        assert!(e.contains("dvdMenu"), "{e}");
+    }
+}
+
 /// #1544: an export started without `wait` says where it can be followed: `jobs.list` (not
 /// `export.queue.list`, which lists the Export Queue only) and `jobs.cancel` to stop it.
 #[test]

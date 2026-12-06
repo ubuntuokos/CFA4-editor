@@ -374,6 +374,17 @@ class ExportDialog(QDialog):
         for key, label, _ext in MPEG2_CONTAINERS:
             self.container.addItem(tr(label), key)
         self.container.setEnabled(False)  # MPEG-2 only
+        # DVD-Video only: a title menu (and a chapter menu for several chapters)
+        self.dvd_menu = QCheckBox(tr("DVD menu"), self)
+        self.dvd_menu.setObjectName("export.dvdMenu")
+        self.dvd_menu_title = QLineEdit(self)
+        self.dvd_menu_title.setObjectName("export.dvdMenuTitle")
+        self.dvd_menu_title.setPlaceholderText(tr("Menu title"))
+        self.dvd_menu_chapters = QCheckBox(tr("Chapter menu"), self)
+        self.dvd_menu_chapters.setObjectName("export.dvdMenuChapters")
+        self.dvd_menu_chapters.setChecked(True)
+        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters):
+            w.setEnabled(False)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -646,6 +657,9 @@ class ExportDialog(QDialog):
         f.addRow(tr("Preset"), preset_row)
         f.addRow(tr("Format"), self.format)
         f.addRow(tr("Container"), self.container)
+        f.addRow("", self.dvd_menu)
+        f.addRow("", self.dvd_menu_title)
+        f.addRow("", self.dvd_menu_chapters)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Content kind"), self.dcp_kind)
@@ -882,6 +896,9 @@ class ExportDialog(QDialog):
         self.preset.currentIndexChanged.connect(self._preset_changed)
         self.format.currentIndexChanged.connect(self._format_changed)
         self.container.currentIndexChanged.connect(self._container_changed)
+        self.dvd_menu.toggled.connect(self._container_changed)
+        self.dvd_menu_title.textChanged.connect(self._changed)
+        self.dvd_menu_chapters.toggled.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -1139,6 +1156,11 @@ class ExportDialog(QDialog):
         self.chroma.setCurrentIndex(0)
         index = self.container.findData(preset.get("mpeg2Container") or "ps")
         self.container.setCurrentIndex(max(0, index))
+        menu = preset.get("dvdMenu")
+        self.dvd_menu.setChecked(isinstance(menu, dict))
+        menu = menu if isinstance(menu, dict) else {}
+        self.dvd_menu_title.setText(str(menu.get("title") or ""))
+        self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_kind.setCurrentIndex(0)
@@ -1237,6 +1259,10 @@ class ExportDialog(QDialog):
         mxf_codec = self._choice("mxfVideoCodec")
         video = encoder_format(fmt, mxf_codec) == "mpeg2" and not (fmt in MXF_FORMATS and mxf_codec == "d10")
         self.container.setEnabled(fmt == "mpeg2")
+        dvd = fmt == "mpeg2" and self.container.currentData() == "dvd"
+        self.dvd_menu.setEnabled(dvd)
+        self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1487,6 +1513,10 @@ class ExportDialog(QDialog):
             self.audio.setEnabled(has_audio)
             # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD; or AC-3 or MP2 in any
             self.audio_codec.setEnabled(has_audio)
+        dvd = mpeg2 and self.container.currentData() == "dvd"
+        self.dvd_menu.setEnabled(dvd)
+        self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1592,6 +1622,8 @@ class ExportDialog(QDialog):
             p["quality"] = self.quality.value()
         if self.container.isEnabled():
             p["mpeg2Container"] = self.container.currentData()
+        if self.dvd_menu.isEnabled():
+            p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()

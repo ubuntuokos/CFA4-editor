@@ -5166,3 +5166,6 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	DVD menu	DVD მენიუ
+	Menu title	მენიუს სათაური
+	Chapter menu	თავების მენიუ

@@ -5157,3 +5157,6 @@
 	{n} regions removed	{n}개 구간을 제거했습니다
 	{n} silent regions, {s} s in all	무음 구간 {n}개, 총 {s}초
 	{n}: {start} s, {dur} s long	{n}: {start}초, 길이 {dur}초
+	DVD menu	DVD 메뉴
+	Menu title	메뉴 제목
+	Chapter menu	챕터 메뉴

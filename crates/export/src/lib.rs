@@ -37,6 +37,7 @@ mod dcp_atmos;
 mod dcp_iab;
 mod dcp_out;
 mod deflate;
+pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -538,6 +539,10 @@ pub struct ExportSettings {
     /// extension, a program stream unless it is `.ts`, `.m2ts` / `.mts` or `.m2v`).
     #[serde(default)]
     pub mpeg2_container: String,
+    /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
+    /// for several chapters). `None`: no menu, the title plays at once.
+    #[serde(default)]
+    pub dvd_menu: Option<dvd_menu::DvdMenu>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -921,6 +926,7 @@ impl Default for ExportSettings {
             as02_more_runs: false,
             mxf_as12: String::new(),
             mpeg2_container: String::new(),
+            dvd_menu: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1147,6 +1153,9 @@ impl ExportSettings {
             }
             if self.mpeg2_b_frames.is_some_and(|b| b > 7) {
                 return Err(ExportError::Unsupported("MPEG-2 takes 0 to 7 B pictures between anchors".into()));
+            }
+            if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
             }
             if matches!(self.bitrate_mode, BitrateMode::Vbr2Pass | BitrateMode::Crf) {
                 return Err(ExportError::Unsupported("MPEG-2 export encodes to an average bitrate: choose CBR or VBR, 1 pass".into()));

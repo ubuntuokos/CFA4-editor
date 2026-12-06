@@ -5163,3 +5163,6 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	DVD menu	DVD menu
+	Menu title	Název menu
+	Chapter menu	Menu kapitol
