@@ -5232,3 +5232,53 @@ export.summary	Low	ниско
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Изходи: {outputs}, входове: {inputs}
 	no driver	без драйвер
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 пиксел на монитора = {n} пиксела на екрана
+	Auto-save	Автоматично запазване
+	CFA4 keeps none of its files here.	CFA4 не съхранява тук свои файлове.
+	CFA4 warns below {size} free.	CFA4 предупреждава под {size} свободно място.
+	CFA4's own display settings are on the Color page.	Собствените настройки на показване на CFA4 са на страницата „Цвят“.
+	Color management	Управление на цветовете
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Свободно
+	Full-screen playback	Възпроизвеждане на цял екран
+	Low on space: {free} free on {root}.	Малко място: {free} свободно на {root}.
+	Manufacturer	Производител
+	Media cache	Медиен кеш
+	Media cache database	База данни на медийния кеш
+	Monitor pixels	Пиксели на монитора
+	Mount point	Точка на монтиране
+	No file system found.	Не е намерена файлова система.
+	Not known	Неизвестно
+	Open project	Отворен проект
+	Physical size	Физически размер
+	Pixel density	Плътност на пикселите
+	Primary	Основен
+	Read-only	Само за четене
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Само за четене: екраните, които системата съобщава. CFA4 не променя тук никакви настройки на показването.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Само за четене: монтираните файлови системи и къде CFA4 държи файловете си. CFA4 не променя нищо по дисковете тук.
+	Reading the displays failed: {error}	Неуспешно четене на екраните: {error}
+	Reading the mounted file systems failed: {error}	Неуспешно четене на монтираните файлови системи: {error}
+	Refresh rate	Честота на опресняване
+	Resolution	Резолюция
+	Serial number	Сериен номер
+	Smaller than {w} × {h}	По-малък от {w} × {h}
+	Storage Devices	Устройства за съхранение
+	Storage Devices…	Устройства за съхранение…
+	Suitable	Подходящ
+	The display is gone.	Екранът вече не е свързан.
+	The file system is gone.	Файловата система вече не е монтирана.
+	The media cache disk is read-only.	Дискът на медийния кеш е само за четене.
+	The system reports no display.	Системата не съобщава за екран.
+	This file system is read-only: CFA4 cannot write its files here.	Тази файлова система е само за четене: CFA4 не може да записва файловете си тук.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Къде е медийният кеш и колко може да нарасне се задава на страницата „Медиен кеш“.
+	read-only	само за четене
+	{count} display(s) found	Намерени екрани: {count}
+	{count} display(s), primary: {name}	Екрани: {count}, основен: {name}
+	{count} file system(s)	Файлови системи: {count}
+	{count} file system(s) found	Намерени файлови системи: {count}
+	{free} free on the media cache disk	{free} свободно на диска на медийния кеш
+	{size} free	{size} свободно

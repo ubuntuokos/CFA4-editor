@@ -5231,3 +5231,53 @@ export.summary	Low	madal
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Väljundeid: {outputs}, sisendeid: {inputs}
 	no driver	draiverita
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitori piksel = {n} ekraanipikslit
+	Auto-save	Automaatsalvestus
+	CFA4 keeps none of its files here.	CFA4 ei hoia siin ühtegi oma faili.
+	CFA4 warns below {size} free.	CFA4 hoiatab, kui vaba ruumi on alla {size}.
+	CFA4's own display settings are on the Color page.	CFA4 enda kuvaseaded on lehel Värv.
+	Color management	Värvihaldus
+	Display {n}	Ekraan {n}
+	Displays	Ekraanid
+	Displays…	Ekraanid…
+	File system	Failisüsteem
+	Free	Vaba
+	Full-screen playback	Täisekraanil esitus
+	Low on space: {free} free on {root}.	Ruumi on vähe: {free} vaba asukohas {root}.
+	Manufacturer	Tootja
+	Media cache	Meediavahemälu
+	Media cache database	Meediavahemälu andmebaas
+	Monitor pixels	Monitori pikslid
+	Mount point	Haakepunkt
+	No file system found.	Failisüsteemi ei leitud.
+	Not known	Teadmata
+	Open project	Avatud projekt
+	Physical size	Füüsiline suurus
+	Pixel density	Pikslitihedus
+	Primary	Peamine
+	Read-only	Ainult lugemiseks
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Ainult lugemiseks: süsteemi teatatud ekraanid. CFA4 ei muuda siin ühtegi kuvaseadet.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Ainult lugemiseks: haagitud failisüsteemid ja kus CFA4 oma faile hoiab. CFA4 ei muuda siin ketastel midagi.
+	Reading the displays failed: {error}	Ekraanide lugemine nurjus: {error}
+	Reading the mounted file systems failed: {error}	Haagitud failisüsteemide lugemine nurjus: {error}
+	Refresh rate	Värskendussagedus
+	Resolution	Eraldusvõime
+	Serial number	Seerianumber
+	Smaller than {w} × {h}	Väiksem kui {w} × {h}
+	Storage Devices	Salvestusseadmed
+	Storage Devices…	Salvestusseadmed…
+	Suitable	Sobiv
+	The display is gone.	Ekraan pole enam ühendatud.
+	The file system is gone.	Failisüsteem pole enam haagitud.
+	The media cache disk is read-only.	Meediavahemälu ketas on ainult lugemiseks.
+	The system reports no display.	Süsteem ei teata ühtegi ekraani.
+	This file system is read-only: CFA4 cannot write its files here.	See failisüsteem on ainult lugemiseks: CFA4 ei saa siia oma faile kirjutada.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Meediavahemälu asukoht ja suurim lubatud suurus määratakse lehel Meediavahemälu.
+	read-only	ainult lugemiseks
+	{count} display(s) found	Leitud ekraane: {count}
+	{count} display(s), primary: {name}	Ekraane: {count}, peamine: {name}
+	{count} file system(s)	Failisüsteeme: {count}
+	{count} file system(s) found	Leitud failisüsteeme: {count}
+	{free} free on the media cache disk	{free} vaba meediavahemälu kettal
+	{size} free	{size} vaba

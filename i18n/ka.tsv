@@ -5232,3 +5232,53 @@ export.summary	Low	დაბალი
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} გამოსავალი, {inputs} შესავალი
 	no driver	დრაივერის გარეშე
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	მონიტორის 1 პიქსელი = ეკრანის {n} პიქსელი
+	Auto-save	ავტომატური შენახვა
+	CFA4 keeps none of its files here.	CFA4 აქ არცერთ თავის ფაილს არ ინახავს.
+	CFA4 warns below {size} free.	CFA4 გაფრთხილებს, როცა თავისუფალი ადგილი {size}-ზე ნაკლებია.
+	CFA4's own display settings are on the Color page.	CFA4-ის საკუთარი ეკრანის პარამეტრები „ფერის“ გვერდზეა.
+	Color management	ფერების მართვა
+	Display {n}	ეკრანი {n}
+	Displays	ეკრანები
+	Displays…	ეკრანები…
+	File system	ფაილური სისტემა
+	Free	თავისუფალი
+	Full-screen playback	სრულეკრანიანი დაკვრა
+	Low on space: {free} free on {root}.	ადგილი ცოტაა: {root}-ზე თავისუფალია {free}.
+	Manufacturer	მწარმოებელი
+	Media cache	მედიის ქეში
+	Media cache database	მედიის ქეშის მონაცემთა ბაზა
+	Monitor pixels	მონიტორის პიქსელები
+	Mount point	მიმაგრების წერტილი
+	No file system found.	ფაილური სისტემა ვერ მოიძებნა.
+	Not known	უცნობია
+	Open project	გახსნილი პროექტი
+	Physical size	ფიზიკური ზომა
+	Pixel density	პიქსელების სიმკვრივე
+	Primary	მთავარი
+	Read-only	მხოლოდ წაკითხვადი
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული ეკრანები. CFA4 აქ ეკრანის არცერთ პარამეტრს არ ცვლის.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	მხოლოდ წაკითხვადი: მიმაგრებული ფაილური სისტემები და სად ინახავს CFA4 თავის ფაილებს. CFA4 აქ დისკებზე არაფერს ცვლის.
+	Reading the displays failed: {error}	ეკრანების წაკითხვა ვერ მოხერხდა: {error}
+	Reading the mounted file systems failed: {error}	მიმაგრებული ფაილური სისტემების წაკითხვა ვერ მოხერხდა: {error}
+	Refresh rate	განახლების სიხშირე
+	Resolution	გარჩევადობა
+	Serial number	სერიული ნომერი
+	Smaller than {w} × {h}	{w} × {h}-ზე ნაკლები
+	Storage Devices	შენახვის მოწყობილობები
+	Storage Devices…	შენახვის მოწყობილობები…
+	Suitable	შესაფერისი
+	The display is gone.	ეკრანი აღარ არის დაკავშირებული.
+	The file system is gone.	ფაილური სისტემა აღარ არის მიმაგრებული.
+	The media cache disk is read-only.	მედიის ქეშის დისკი მხოლოდ წაკითხვადია.
+	The system reports no display.	სისტემა არცერთ ეკრანს არ აცნობებს.
+	This file system is read-only: CFA4 cannot write its files here.	ეს ფაილური სისტემა მხოლოდ წაკითხვადია: CFA4 აქ თავის ფაილებს ვერ ჩაწერს.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	სად არის მედიის ქეში და რამდენად შეიძლება გაიზარდოს, „მედიის ქეშის“ გვერდზე დგინდება.
+	read-only	მხოლოდ წაკითხვადი
+	{count} display(s) found	ნაპოვნია ეკრანები: {count}
+	{count} display(s), primary: {name}	ეკრანები: {count}, მთავარი: {name}
+	{count} file system(s)	ფაილური სისტემები: {count}
+	{count} file system(s) found	ნაპოვნია ფაილური სისტემები: {count}
+	{free} free on the media cache disk	მედიის ქეშის დისკზე თავისუფალია {free}
+	{size} free	თავისუფალია {size}

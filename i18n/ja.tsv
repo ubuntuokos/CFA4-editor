@@ -5238,3 +5238,53 @@
 	{gpus} GPU, {npus} NPU	GPU {gpus} 基、NPU {npus} 基
 	{outputs} output(s), {inputs} input(s)	出力 {outputs}、入力 {inputs}
 	no driver	ドライバーなし
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	モニターの 1 ピクセル = ディスプレイの {n} ピクセル
+	Auto-save	自動保存
+	CFA4 keeps none of its files here.	CFA4 はここにファイルを保存していません。
+	CFA4 warns below {size} free.	空き容量が {size} を下回ると CFA4 が警告します。
+	CFA4's own display settings are on the Color page.	CFA4 独自の表示設定は「カラー」ページにあります。
+	Color management	カラーマネジメント
+	Display {n}	ディスプレイ {n}
+	Displays	ディスプレイ
+	Displays…	ディスプレイ…
+	File system	ファイルシステム
+	Free	空き
+	Full-screen playback	フルスクリーン再生
+	Low on space: {free} free on {root}.	空き容量不足: {root} の空きは {free} です。
+	Manufacturer	メーカー
+	Media cache	メディアキャッシュ
+	Media cache database	メディアキャッシュデータベース
+	Monitor pixels	モニターのピクセル
+	Mount point	マウントポイント
+	No file system found.	ファイルシステムが見つかりません。
+	Not known	不明
+	Open project	開いているプロジェクト
+	Physical size	物理サイズ
+	Pixel density	ピクセル密度
+	Primary	プライマリ
+	Read-only	読み取り専用
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	読み取り専用: システムが報告するディスプレイです。CFA4 はここで表示設定を変更しません。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	読み取り専用: マウントされたファイルシステムと、CFA4 がファイルを置いている場所です。CFA4 はここでディスクを変更しません。
+	Reading the displays failed: {error}	ディスプレイを読み取れませんでした: {error}
+	Reading the mounted file systems failed: {error}	マウントされたファイルシステムを読み取れませんでした: {error}
+	Refresh rate	リフレッシュレート
+	Resolution	解像度
+	Serial number	シリアル番号
+	Smaller than {w} × {h}	{w} × {h} より小さい
+	Storage Devices	ストレージデバイス
+	Storage Devices…	ストレージデバイス…
+	Suitable	対応
+	The display is gone.	ディスプレイはもう接続されていません。
+	The file system is gone.	ファイルシステムはもうマウントされていません。
+	The media cache disk is read-only.	メディアキャッシュのディスクは読み取り専用です。
+	The system reports no display.	システムはディスプレイを報告していません。
+	This file system is read-only: CFA4 cannot write its files here.	このファイルシステムは読み取り専用です: CFA4 はここにファイルを書き込めません。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	メディアキャッシュの場所と最大サイズは「メディアキャッシュ」ページで設定します。
+	read-only	読み取り専用
+	{count} display(s) found	{count} 台のディスプレイが見つかりました
+	{count} display(s), primary: {name}	ディスプレイ {count} 台、プライマリ: {name}
+	{count} file system(s)	ファイルシステム {count} 個
+	{count} file system(s) found	{count} 個のファイルシステムが見つかりました
+	{free} free on the media cache disk	メディアキャッシュのディスクの空き: {free}
+	{size} free	空き {size}

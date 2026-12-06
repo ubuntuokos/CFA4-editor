@@ -5227,3 +5227,53 @@
 	{gpus} GPU, {npus} NPU	{gpus} 个 GPU，{npus} 个 NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} 个输出，{inputs} 个输入
 	no driver	无驱动
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	监视器 1 像素 = 显示器 {n} 像素
+	Auto-save	自动保存
+	CFA4 keeps none of its files here.	CFA4 未在此处保存任何文件。
+	CFA4 warns below {size} free.	可用空间低于 {size} 时 CFA4 会发出警告。
+	CFA4's own display settings are on the Color page.	CFA4 自身的显示设置位于“颜色”页面。
+	Color management	色彩管理
+	Display {n}	显示器 {n}
+	Displays	显示器
+	Displays…	显示器…
+	File system	文件系统
+	Free	可用
+	Full-screen playback	全屏播放
+	Low on space: {free} free on {root}.	空间不足：{root} 上可用 {free}。
+	Manufacturer	制造商
+	Media cache	媒体缓存
+	Media cache database	媒体缓存数据库
+	Monitor pixels	监视器像素
+	Mount point	挂载点
+	No file system found.	未找到文件系统。
+	Not known	未知
+	Open project	已打开的项目
+	Physical size	物理尺寸
+	Pixel density	像素密度
+	Primary	主显示器
+	Read-only	只读
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	只读：系统报告的显示器。CFA4 不会在此更改任何显示设置。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	只读：已挂载的文件系统以及 CFA4 存放文件的位置。CFA4 不会在此更改磁盘上的任何内容。
+	Reading the displays failed: {error}	读取显示器失败：{error}
+	Reading the mounted file systems failed: {error}	读取已挂载的文件系统失败：{error}
+	Refresh rate	刷新率
+	Resolution	分辨率
+	Serial number	序列号
+	Smaller than {w} × {h}	小于 {w} × {h}
+	Storage Devices	存储设备
+	Storage Devices…	存储设备…
+	Suitable	适合
+	The display is gone.	显示器已断开连接。
+	The file system is gone.	文件系统已不再挂载。
+	The media cache disk is read-only.	媒体缓存所在磁盘为只读。
+	The system reports no display.	系统未报告任何显示器。
+	This file system is read-only: CFA4 cannot write its files here.	此文件系统为只读：CFA4 无法在此写入文件。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	媒体缓存的位置及其最大大小在“媒体缓存”页面中设置。
+	read-only	只读
+	{count} display(s) found	找到 {count} 个显示器
+	{count} display(s), primary: {name}	{count} 个显示器，主显示器：{name}
+	{count} file system(s)	{count} 个文件系统
+	{count} file system(s) found	找到 {count} 个文件系统
+	{free} free on the media cache disk	媒体缓存磁盘可用 {free}
+	{size} free	可用 {size}

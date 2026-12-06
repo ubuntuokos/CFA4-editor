@@ -5237,3 +5237,53 @@
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} keluaran, {inputs} masukan
 	no driver	tanpa driver
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitor = {n} piksel layar
+	Auto-save	Simpan otomatis
+	CFA4 keeps none of its files here.	CFA4 tidak menyimpan berkasnya di sini.
+	CFA4 warns below {size} free.	CFA4 memperingatkan di bawah {size} ruang kosong.
+	CFA4's own display settings are on the Color page.	Pengaturan tampilan milik CFA4 ada di halaman Warna.
+	Color management	Manajemen warna
+	Display {n}	Layar {n}
+	Displays	Layar
+	Displays…	Layar…
+	File system	Sistem berkas
+	Free	Kosong
+	Full-screen playback	Pemutaran layar penuh
+	Low on space: {free} free on {root}.	Ruang hampir habis: {free} kosong di {root}.
+	Manufacturer	Produsen
+	Media cache	Cache media
+	Media cache database	Basis data cache media
+	Monitor pixels	Piksel monitor
+	Mount point	Titik kait
+	No file system found.	Tidak ada sistem berkas yang ditemukan.
+	Not known	Tidak diketahui
+	Open project	Proyek terbuka
+	Physical size	Ukuran fisik
+	Pixel density	Kepadatan piksel
+	Primary	Utama
+	Read-only	Hanya-baca
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Hanya-baca: layar yang dilaporkan sistem. CFA4 tidak mengubah pengaturan tampilan apa pun di sini.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Hanya-baca: sistem berkas yang terkait dan tempat CFA4 menyimpan berkasnya. CFA4 tidak mengubah apa pun pada disk di sini.
+	Reading the displays failed: {error}	Gagal membaca layar: {error}
+	Reading the mounted file systems failed: {error}	Gagal membaca sistem berkas yang terkait: {error}
+	Refresh rate	Laju penyegaran
+	Resolution	Resolusi
+	Serial number	Nomor seri
+	Smaller than {w} × {h}	Lebih kecil dari {w} × {h}
+	Storage Devices	Perangkat penyimpanan
+	Storage Devices…	Perangkat penyimpanan…
+	Suitable	Cocok
+	The display is gone.	Layar tidak lagi tersambung.
+	The file system is gone.	Sistem berkas tidak lagi terkait.
+	The media cache disk is read-only.	Disk cache media hanya-baca.
+	The system reports no display.	Sistem tidak melaporkan layar apa pun.
+	This file system is read-only: CFA4 cannot write its files here.	Sistem berkas ini hanya-baca: CFA4 tidak dapat menulis berkasnya di sini.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Lokasi cache media dan seberapa besar boleh tumbuh diatur di halaman Cache media.
+	read-only	hanya-baca
+	{count} display(s) found	{count} layar ditemukan
+	{count} display(s), primary: {name}	{count} layar, utama: {name}
+	{count} file system(s)	{count} sistem berkas
+	{count} file system(s) found	{count} sistem berkas ditemukan
+	{free} free on the media cache disk	{free} kosong di disk cache media
+	{size} free	{size} kosong
