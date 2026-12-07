@@ -149,6 +149,8 @@ fn options() -> ReelOptions {
         edit_rate: (24, 1),
         font: Some(("font1".into(), "urn:uuid:3dec6dc0-39d0-498d-97d0-928d2eb78391".into())),
         size: DEFAULT_SIZE,
+        edition: Edition::V2010,
+        depth: None,
     }
 }
 
@@ -198,4 +200,52 @@ fn written_reels_read_back() {
     let x = write_reel(&doc, &ReelOptions { edit_rate: (24000, 1001), ..options() });
     let r = parse_reel(&x).unwrap();
     assert!((r.document.cues[0].start.0 - secs(5, 0).0).abs() <= Tick::from_rational(1, 1001, 24000).0);
+}
+
+fn two_cues() -> Document {
+    let cue = |s: Tick, e: Tick, t: &str| Cue { start: s, end: e, text: t.into(), ..Cue::default() };
+    Document { cues: vec![cue(secs(1, 0), secs(3, 0), "egy\nkettő"), cue(secs(4, 0), secs(5, 0), "három")], ..Document::default() }
+}
+
+/// SD-06 (ST 428-7:2014 §3, §6.2.5, §6.3.6): the 2014 namespace carries a fixed `Zposition` on
+/// every Text; the 2010 edition has none, whatever depth is asked for.
+#[test]
+fn fixed_depth_is_written_only_in_the_2014_namespace() {
+    let o = ReelOptions { edition: Edition::V2014, depth: Some(Depth::Fixed(-1.5)), ..options() };
+    let x = write_reel(&two_cues(), &o);
+    assert!(x.contains(&format!("xmlns=\"{NAMESPACE_2014}\"")), "{x}");
+    assert_eq!(x.matches("Zposition=\"-1.5\"").count(), 3, "one per Text line: {x}");
+    assert!(!x.contains("LoadVariableZ") && !x.contains("VariableZ="), "{x}");
+    assert!(roxmltree::Document::parse(&x).is_ok(), "{x}");
+    // our own reader still reads the reel
+    let r = parse_reel(&x).unwrap();
+    assert_eq!(r.document.cues.len(), 2);
+    assert_eq!(r.document.cues[0].text, "egy\nkettő");
+    // 2010 namespace: no depth attributes
+    let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2010, depth: Some(Depth::Fixed(2.0)), ..options() });
+    assert!(x.contains(NAMESPACE_2010) && !x.contains("Zposition") && !x.contains(NAMESPACE_2014), "{x}");
+    // no depth: no attribute either
+    let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2014, ..options() });
+    assert!(x.contains(NAMESPACE_2014) && !x.contains("Zposition"), "{x}");
+}
+
+/// SD-06 (§6.12, §6.3.7): `LoadVariableZ` once per subtitle with a distinct ID, `VariableZ` on
+/// every Text and the most forward value as `Zposition`.
+#[test]
+fn variable_depth_writes_load_variable_z() {
+    let v = vec![(-0.7, 10), (0.1, 14), (0.2, 1), (0.3, 7)];
+    let o = ReelOptions { edition: Edition::V2014, depth: Some(Depth::Variable(v)), ..options() };
+    let x = write_reel(&two_cues(), &o);
+    assert!(x.contains("<LoadVariableZ ID=\"Zvector1\">-0.7:10 0.1:14 0.2 0.3:7</LoadVariableZ>"), "{x}");
+    assert!(x.contains("<LoadVariableZ ID=\"Zvector2\">"), "{x}");
+    assert_eq!(x.matches("Zposition=\"-0.7\" VariableZ=\"Zvector1\"").count(), 2, "{x}");
+    assert_eq!(x.matches("VariableZ=\"Zvector2\"").count(), 1, "{x}");
+    assert!(roxmltree::Document::parse(&x).is_ok(), "{x}");
+    // an empty vector is no depth; hostile numbers are bounded
+    let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2014, depth: Some(Depth::Variable(vec![])), ..options() });
+    assert!(!x.contains("Zposition") && !x.contains("LoadVariableZ"), "{x}");
+    let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2014, depth: Some(Depth::Fixed(f64::NAN)), ..options() });
+    assert!(x.contains("Zposition=\"0\""), "{x}");
+    let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2014, depth: Some(Depth::Fixed(1e300)), ..options() });
+    assert!(x.contains("Zposition=\"100\""), "{x}");
 }
