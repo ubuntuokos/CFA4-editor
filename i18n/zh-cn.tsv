@@ -5171,3 +5171,29 @@
 	DVD menu	DVD 菜单
 	Menu title	菜单标题
 	Chapter menu	章节菜单
+	System	系统
+	Locations	位置
+	External Programs	外部程序
+	Projects start in	项目起始位置
+	Projects folder	项目文件夹
+	Import starts in	导入起始位置
+	Import folder	导入文件夹
+	Export starts in	导出起始位置
+	Export folder	导出文件夹
+	Capture folder	采集文件夹
+	Temporary files folder	临时文件文件夹
+	Last used folder	上次使用的文件夹
+	Pinned folder	固定的文件夹
+	Next to the project	项目旁边
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	文件夹为空表示使用默认位置：采集内容放在项目旁边，临时文件放在缓存文件夹。
+	Image editor	图像编辑器
+	Audio editor	音频编辑器
+	Animation editor	动画编辑器
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	“编辑原始文件”会用与文件类型对应的程序打开它。路径为空表示使用系统默认程序。
+	System default	系统默认
+	Find in PATH	在 PATH 中查找
+	Choose a program	选择程序
+	Not found	未找到
+	Found	已找到
+	This folder does not exist; the dialog starts in its own folder.	此文件夹不存在；对话框将从自身的文件夹开始。

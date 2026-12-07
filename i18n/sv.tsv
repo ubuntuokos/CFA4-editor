@@ -5175,3 +5175,29 @@ export.summary	Low	låg
 	DVD menu	DVD-meny
 	Menu title	Menytitel
 	Chapter menu	Kapitelmeny
+	System	System
+	Locations	Platser
+	External Programs	Externa program
+	Projects start in	Projekt öppnas i
+	Projects folder	Projektmapp
+	Import starts in	Import börjar i
+	Import folder	Importmapp
+	Export starts in	Export börjar i
+	Export folder	Exportmapp
+	Capture folder	Inspelningsmapp
+	Temporary files folder	Mapp för tillfälliga filer
+	Last used folder	Senast använda mapp
+	Pinned folder	Fäst mapp
+	Next to the project	Bredvid projektet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	En tom mapp betyder standard: bredvid projektet för inspelningar, cachemappen för tillfälliga filer.
+	Image editor	Bildredigerare
+	Audio editor	Ljudredigerare
+	Animation editor	Animationsredigerare
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Redigera original öppnar en fil med programmet för dess typ. En tom sökväg betyder systemets standardprogram.
+	System default	Systemstandard
+	Find in PATH	Sök i PATH
+	Choose a program	Välj ett program
+	Not found	Hittades inte
+	Found	Hittad
+	This folder does not exist; the dialog starts in its own folder.	Mappen finns inte; dialogrutan börjar i sin egen mapp.

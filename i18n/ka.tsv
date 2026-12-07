@@ -5176,3 +5176,29 @@ export.summary	Low	დაბალი
 	DVD menu	DVD მენიუ
 	Menu title	მენიუს სათაური
 	Chapter menu	თავების მენიუ
+	System	სისტემა
+	Locations	მდებარეობები
+	External Programs	გარე პროგრამები
+	Projects start in	პროექტები იხსნება აქ
+	Projects folder	პროექტების საქაღალდე
+	Import starts in	იმპორტი იწყება აქ
+	Import folder	იმპორტის საქაღალდე
+	Export starts in	ექსპორტი იწყება აქ
+	Export folder	ექსპორტის საქაღალდე
+	Capture folder	ჩაწერის საქაღალდე
+	Temporary files folder	დროებითი ფაილების საქაღალდე
+	Last used folder	ბოლოს გამოყენებული საქაღალდე
+	Pinned folder	მიმაგრებული საქაღალდე
+	Next to the project	პროექტის გვერდით
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	ცარიელი საქაღალდე ნიშნავს ნაგულისხმევს: ჩანაწერებისთვის პროექტის გვერდით, დროებითი ფაილებისთვის ქეშის საქაღალდე.
+	Image editor	გამოსახულების რედაქტორი
+	Audio editor	აუდიორედაქტორი
+	Animation editor	ანიმაციის რედაქტორი
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„ორიგინალის რედაქტირება“ ფაილს მისი ტიპის პროგრამით ხსნის. ცარიელი გზა ნიშნავს სისტემის ნაგულისხმევ პროგრამას.
+	System default	სისტემის ნაგულისხმევი
+	Find in PATH	ძიება PATH-ში
+	Choose a program	პროგრამის არჩევა
+	Not found	ვერ მოიძებნა
+	Found	ნაპოვნია
+	This folder does not exist; the dialog starts in its own folder.	ეს საქაღალდე არ არსებობს; დიალოგი თავის საქაღალდეში იწყება.

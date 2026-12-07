@@ -87,6 +87,7 @@ fn categories_follow_premiere_order() {
         ids,
         [
             "general",
+            "locations",
             "appearance",
             "audio",
             "audioHardware",
@@ -104,7 +105,8 @@ fn categories_follow_premiere_order() {
             "plugins",
             "timecodeSync",
             "timeline",
-            "trim"
+            "trim",
+            "externalPrograms"
         ]
     );
 }
@@ -1012,4 +1014,105 @@ fn a_batch_applies_duration_units_before_their_values() {
 
 fn updated_category(s: &mut Session, id: &str) -> Value {
     s.execute("prefs.schema", json!({"category": id})).unwrap()["categories"][0].clone()
+}
+
+/// CFA4-SETTINGS-PAGES-001 P1 and P5: the Locations and External Programs pages exist, hold the
+/// plan's defaults, and refuse hostile values.
+#[test]
+fn locations_and_external_programs_pages() {
+    let p = Preferences::default();
+    assert_eq!(p.get("locations.projectsMode"), Some(json!("recent")));
+    assert_eq!(p.get("locations.importMode"), Some(json!("recent")));
+    assert_eq!(p.get("locations.exportMode"), Some(json!("besideProject")));
+    for key in [
+        "locations.projects",
+        "locations.import",
+        "locations.export",
+        "locations.capture",
+        "locations.temp",
+        "externalPrograms.imageEditor",
+        "externalPrograms.audioEditor",
+        "externalPrograms.animationEditor",
+        "externalPrograms.blender",
+    ] {
+        assert_eq!(p.get(key), Some(json!("")), "{key}");
+        let f = settings::field(key).unwrap_or_else(|| panic!("{key}"));
+        assert!(f.wired, "{key} is wired");
+    }
+    assert_eq!(settings::category("externalPrograms").map(|c| c.group), Some("system"));
+    assert!(settings::groups().iter().any(|g| g.id == "system"));
+    let mut p = p;
+    assert!(p.set("locations.exportMode", json!("pinned")).is_ok());
+    assert!(p.set("locations.exportMode", json!("elsewhere")).is_err());
+    assert!(p.set("externalPrograms.imageEditor", json!("/usr/bin/gimp")).is_ok());
+    assert!(p.set("externalPrograms.imageEditor", json!("gimp\u{0}x")).is_err(), "no control characters");
+    assert!(p.set("locations.temp", json!("x".repeat(5000))).is_err(), "bounded length");
+    assert!(p.set("locations.temp", json!(7)).is_err());
+}
+
+#[test]
+fn external_programs_are_chosen_by_media_type() {
+    let prefs = settings::ExternalProgramsPrefs {
+        image_editor: "/opt/img".into(),
+        audio_editor: " /opt/aud ".into(),
+        animation_editor: "/opt/anim".into(),
+        blender: "/opt/blender".into(),
+    };
+    assert_eq!(prefs.program_for("/m/a.PNG").as_deref(), Some("/opt/img"));
+    assert_eq!(prefs.program_for("/m/a.wav").as_deref(), Some("/opt/aud"));
+    assert_eq!(prefs.program_for("/m/a.gif").as_deref(), Some("/opt/anim"));
+    assert_eq!(prefs.program_for("/m/scene.blend").as_deref(), Some("/opt/blender"));
+    assert_eq!(prefs.program_for("/m/a.mp4"), None, "video has no program of its own");
+    assert_eq!(prefs.program_for("/m/noext"), None);
+    // nothing chosen: the system's default (null), and only Blender looks in the PATH
+    let none = settings::ExternalProgramsPrefs::default();
+    assert_eq!(none.program_for("/m/a.png"), None);
+    assert_eq!(none.program_for("/m/a.wav"), None);
+}
+
+#[test]
+fn temp_folder_is_chosen_or_the_cache_folder() {
+    let chosen = settings::LocationsPrefs { temp: " /var/tmp/cfa4-x ".into(), ..Default::default() };
+    assert_eq!(chosen.temp_folder(), Some(std::path::PathBuf::from("/var/tmp/cfa4-x")));
+    // the default ends in cfa4/tmp under the cache folder, and is never relative
+    if let Some(d) = settings::LocationsPrefs::default().temp_folder() {
+        assert!(d.is_absolute() && d.ends_with("cfa4/tmp"), "{}", d.display());
+    }
+}
+
+#[test]
+fn export_dir_follows_the_pinned_folder() {
+    let dir = tmp_dir("export-pinned");
+    let mut s = Session::default();
+    let mut p = s.prefs.clone();
+    p.locations.export_mode = "pinned".into();
+    p.locations.export = dir.to_string_lossy().into_owned();
+    s.prefs = p;
+    assert_eq!(crate::export_tools::default_export_dir(&s), dir);
+    // a folder that is gone falls back to the usual place instead of failing
+    s.prefs.locations.export = dir.join("gone").to_string_lossy().into_owned();
+    assert_ne!(crate::export_tools::default_export_dir(&s), dir.join("gone"));
+    s.prefs.locations.export = dir.to_string_lossy().into_owned();
+    s.prefs.locations.export_mode = "besideProject".into();
+    assert_ne!(crate::export_tools::default_export_dir(&s), dir);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn capture_folder_is_used_without_a_project_scratch_disk() {
+    let mut s = Session::default();
+    s.prefs.locations.capture = "/srv/capture".into();
+    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured"), "/srv/capture");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured"), "/x", "an explicit folder wins");
+}
+
+#[test]
+fn a_temp_folder_is_created_or_refused() {
+    // (the process-wide switch itself is not moved here: other tests read `temp_dir()` in parallel)
+    let dir = tmp_dir("temp-override").join("inner");
+    assert_eq!(crate::usable_temp_dir(Some(dir.clone())), Some(dir.clone()), "created on demand");
+    assert!(dir.is_dir());
+    assert_eq!(crate::usable_temp_dir(Some(std::path::PathBuf::from("/proc/cfa4/nope"))), None, "a folder that cannot be made leaves the OS one");
+    assert_eq!(crate::usable_temp_dir(None), None);
+    std::fs::remove_dir_all(dir.parent().unwrap()).unwrap();
 }

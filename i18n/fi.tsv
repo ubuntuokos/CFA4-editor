@@ -5175,3 +5175,29 @@ export.summary	Low	matala
 	DVD menu	DVD-valikko
 	Menu title	Valikon otsikko
 	Chapter menu	Lukuvalikko
+	System	Järjestelmä
+	Locations	Sijainnit
+	External Programs	Ulkoiset ohjelmat
+	Projects start in	Projektit avautuvat kansiossa
+	Projects folder	Projektikansio
+	Import starts in	Tuonti alkaa kansiosta
+	Import folder	Tuontikansio
+	Export starts in	Vienti alkaa kansiosta
+	Export folder	Vientikansio
+	Capture folder	Tallennuskansio
+	Temporary files folder	Väliaikaisten tiedostojen kansio
+	Last used folder	Viimeksi käytetty kansio
+	Pinned folder	Kiinnitetty kansio
+	Next to the project	Projektin vieressä
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tyhjä kansio tarkoittaa oletusta: projektin vieressä tallenteille, välimuistikansio väliaikaisille tiedostoille.
+	Image editor	Kuvaeditori
+	Audio editor	Äänieditori
+	Animation editor	Animaatioeditori
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Muokkaa alkuperäistä avaa tiedoston sen tyypin ohjelmalla. Tyhjä polku tarkoittaa järjestelmän oletusohjelmaa.
+	System default	Järjestelmän oletus
+	Find in PATH	Etsi PATH:sta
+	Choose a program	Valitse ohjelma
+	Not found	Ei löytynyt
+	Found	Löytyi
+	This folder does not exist; the dialog starts in its own folder.	Kansiota ei ole; valintaikkuna alkaa omasta kansiostaan.

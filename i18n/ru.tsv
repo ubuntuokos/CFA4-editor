@@ -5156,3 +5156,29 @@
 	DVD menu	Меню DVD
 	Menu title	Название меню
 	Chapter menu	Меню глав
+	System	Система
+	Locations	Расположения
+	External Programs	Внешние программы
+	Projects start in	Проекты открываются в
+	Projects folder	Папка проектов
+	Import starts in	Импорт начинается в
+	Import folder	Папка импорта
+	Export starts in	Экспорт начинается в
+	Export folder	Папка экспорта
+	Capture folder	Папка записи
+	Temporary files folder	Папка временных файлов
+	Last used folder	Последняя использованная папка
+	Pinned folder	Закреплённая папка
+	Next to the project	Рядом с проектом
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Пустая папка означает значение по умолчанию: рядом с проектом для записей, папка кэша для временных файлов.
+	Image editor	Редактор изображений
+	Audio editor	Редактор звука
+	Animation editor	Редактор анимации
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Редактировать оригинал» открывает файл в программе для его типа. Пустой путь означает программу системы по умолчанию.
+	System default	Системная по умолчанию
+	Find in PATH	Найти в PATH
+	Choose a program	Выбрать программу
+	Not found	Не найдено
+	Found	Найдено
+	This folder does not exist; the dialog starts in its own folder.	Этой папки нет; диалог начинается в своей папке.

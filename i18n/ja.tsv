@@ -5182,3 +5182,29 @@
 	DVD menu	DVDメニュー
 	Menu title	メニューのタイトル
 	Chapter menu	チャプターメニュー
+	System	システム
+	Locations	場所
+	External Programs	外部プログラム
+	Projects start in	プロジェクトの開始場所
+	Projects folder	プロジェクトフォルダー
+	Import starts in	読み込みの開始場所
+	Import folder	読み込みフォルダー
+	Export starts in	書き出しの開始場所
+	Export folder	書き出しフォルダー
+	Capture folder	キャプチャフォルダー
+	Temporary files folder	一時ファイルのフォルダー
+	Last used folder	前回使用したフォルダー
+	Pinned folder	固定したフォルダー
+	Next to the project	プロジェクトの隣
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	フォルダーが空の場合は既定の場所です。キャプチャはプロジェクトの隣、一時ファイルはキャッシュフォルダーになります。
+	Image editor	画像エディター
+	Audio editor	オーディオエディター
+	Animation editor	アニメーションエディター
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「オリジナルを編集」は、ファイルの種類に合ったプログラムで開きます。パスが空の場合はシステムの既定のプログラムを使います。
+	System default	システムの既定
+	Find in PATH	PATH から検索
+	Choose a program	プログラムを選択
+	Not found	見つかりません
+	Found	見つかりました
+	This folder does not exist; the dialog starts in its own folder.	このフォルダーは存在しません。ダイアログは自身のフォルダーから開始します。

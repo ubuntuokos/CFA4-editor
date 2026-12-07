@@ -5175,3 +5175,29 @@ export.summary	Low	niska
 	DVD menu	DVD izbornik
 	Menu title	Naslov izbornika
 	Chapter menu	Izbornik poglavlja
+	System	Sustav
+	Locations	Lokacije
+	External Programs	Vanjski programi
+	Projects start in	Projekti se otvaraju u
+	Projects folder	Mapa projekata
+	Import starts in	Uvoz počinje u
+	Import folder	Mapa uvoza
+	Export starts in	Izvoz počinje u
+	Export folder	Mapa izvoza
+	Capture folder	Mapa snimanja
+	Temporary files folder	Mapa privremenih datoteka
+	Last used folder	Zadnje korištena mapa
+	Pinned folder	Prikvačena mapa
+	Next to the project	Pokraj projekta
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Prazna mapa znači zadano: pokraj projekta za snimke, mapa predmemorije za privremene datoteke.
+	Image editor	Uređivač slika
+	Audio editor	Uređivač zvuka
+	Animation editor	Uređivač animacije
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Uredi izvornik otvara datoteku programom za njezinu vrstu. Prazna putanja znači zadani program sustava.
+	System default	Zadano u sustavu
+	Find in PATH	Traži u PATH-u
+	Choose a program	Odaberi program
+	Not found	Nije pronađeno
+	Found	Pronađeno
+	This folder does not exist; the dialog starts in its own folder.	Ova mapa ne postoji; dijalog počinje u vlastitoj mapi.

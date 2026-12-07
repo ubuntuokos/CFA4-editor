@@ -565,6 +565,11 @@ pub(crate) fn range_with_warnings(
 /// Where exports go when no path is given: next to the saved project, else ~/Movies, else the
 /// home directory, else the temporary directory.
 pub fn default_export_dir(s: &Session) -> PathBuf {
+    // Settings ▸ Locations ▸ Export starts in ▸ Pinned folder (a missing folder falls through)
+    let loc = &s.prefs.locations;
+    if loc.export_mode == "pinned" && !loc.export.trim().is_empty() && Path::new(loc.export.trim()).is_dir() {
+        return PathBuf::from(loc.export.trim());
+    }
     if let Some(d) = s.path.as_deref().and_then(|p| Path::new(p).parent()).filter(|d| !d.as_os_str().is_empty()) {
         return d.to_path_buf();
     }

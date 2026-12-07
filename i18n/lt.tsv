@@ -5176,3 +5176,29 @@ export.summary	Low	žema
 	DVD menu	DVD meniu
 	Menu title	Meniu pavadinimas
 	Chapter menu	Skyrių meniu
+	System	Sistema
+	Locations	Vietos
+	External Programs	Išorinės programos
+	Projects start in	Projektai atidaromi
+	Projects folder	Projektų aplankas
+	Import starts in	Importavimas prasideda
+	Import folder	Importavimo aplankas
+	Export starts in	Eksportavimas prasideda
+	Export folder	Eksportavimo aplankas
+	Capture folder	Įrašymo aplankas
+	Temporary files folder	Laikinųjų failų aplankas
+	Last used folder	Paskutinį kartą naudotas aplankas
+	Pinned folder	Prisegtas aplankas
+	Next to the project	Šalia projekto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tuščias aplankas reiškia numatytąjį: šalia projekto įrašams, talpyklos aplankas laikiniesiems failams.
+	Image editor	Vaizdų redaktorius
+	Audio editor	Garso redaktorius
+	Animation editor	Animacijos redaktorius
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„Redaguoti originalą“ atidaro failą jo tipo programa. Tuščias kelias reiškia numatytąją sistemos programą.
+	System default	Sistemos numatytoji
+	Find in PATH	Ieškoti PATH
+	Choose a program	Pasirinkti programą
+	Not found	Nerasta
+	Found	Rasta
+	This folder does not exist; the dialog starts in its own folder.	Šio aplanko nėra; dialogo langas prasideda savo aplanke.

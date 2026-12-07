@@ -5180,3 +5180,29 @@
 	DVD menu	DVD-Menü
 	Menu title	Menütitel
 	Chapter menu	Kapitelmenü
+	System	System
+	Locations	Orte
+	External Programs	Externe Programme
+	Projects start in	Projekte starten in
+	Projects folder	Projektordner
+	Import starts in	Import startet in
+	Import folder	Importordner
+	Export starts in	Export startet in
+	Export folder	Exportordner
+	Capture folder	Aufnahmeordner
+	Temporary files folder	Ordner für temporäre Dateien
+	Last used folder	Zuletzt verwendeter Ordner
+	Pinned folder	Festgelegter Ordner
+	Next to the project	Neben dem Projekt
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Ein leerer Ordner bedeutet die Vorgabe: neben dem Projekt für Aufnahmen, der Cache-Ordner für temporäre Dateien.
+	Image editor	Bildeditor
+	Audio editor	Audioeditor
+	Animation editor	Animationseditor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Original bearbeiten öffnet eine Datei mit dem Programm für ihren Typ. Ein leerer Pfad bedeutet das Standardprogramm des Systems.
+	System default	Systemstandard
+	Find in PATH	Im PATH suchen
+	Choose a program	Programm auswählen
+	Not found	Nicht gefunden
+	Found	Gefunden
+	This folder does not exist; the dialog starts in its own folder.	Dieser Ordner existiert nicht; der Dialog startet in seinem eigenen Ordner.

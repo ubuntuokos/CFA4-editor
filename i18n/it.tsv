@@ -5173,3 +5173,29 @@
 	DVD menu	Menu DVD
 	Menu title	Titolo del menu
 	Chapter menu	Menu dei capitoli
+	System	Sistema
+	Locations	Posizioni
+	External Programs	Programmi esterni
+	Projects start in	I progetti iniziano in
+	Projects folder	Cartella dei progetti
+	Import starts in	L’importazione inizia in
+	Import folder	Cartella di importazione
+	Export starts in	L’esportazione inizia in
+	Export folder	Cartella di esportazione
+	Capture folder	Cartella di acquisizione
+	Temporary files folder	Cartella dei file temporanei
+	Last used folder	Ultima cartella usata
+	Pinned folder	Cartella fissata
+	Next to the project	Accanto al progetto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Una cartella vuota indica quella predefinita: accanto al progetto per le acquisizioni, la cartella della cache per i file temporanei.
+	Image editor	Editor di immagini
+	Audio editor	Editor audio
+	Animation editor	Editor di animazioni
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Modifica originale apre un file con il programma del suo tipo. Un percorso vuoto indica il programma predefinito del sistema.
+	System default	Predefinito del sistema
+	Find in PATH	Cerca nel PATH
+	Choose a program	Scegli un programma
+	Not found	Non trovato
+	Found	Trovato
+	This folder does not exist; the dialog starts in its own folder.	Questa cartella non esiste; la finestra di dialogo parte dalla propria cartella.

@@ -5173,3 +5173,29 @@ export.summary	Low	laag
 	DVD menu	Dvd-menu
 	Menu title	Menutitel
 	Chapter menu	Hoofdstukkenmenu
+	System	Systeem
+	Locations	Locaties
+	External Programs	Externe programma’s
+	Projects start in	Projecten starten in
+	Projects folder	Projectmap
+	Import starts in	Importeren start in
+	Import folder	Importmap
+	Export starts in	Exporteren start in
+	Export folder	Exportmap
+	Capture folder	Opnamemap
+	Temporary files folder	Map voor tijdelijke bestanden
+	Last used folder	Laatst gebruikte map
+	Pinned folder	Vastgezette map
+	Next to the project	Naast het project
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Een lege map betekent de standaard: naast het project voor opnamen, de cachemap voor tijdelijke bestanden.
+	Image editor	Afbeeldingseditor
+	Audio editor	Audio-editor
+	Animation editor	Animatie-editor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Origineel bewerken opent een bestand met het programma voor het type. Een leeg pad betekent het standaardprogramma van het systeem.
+	System default	Systeemstandaard
+	Find in PATH	Zoeken in PATH
+	Choose a program	Een programma kiezen
+	Not found	Niet gevonden
+	Found	Gevonden
+	This folder does not exist; the dialog starts in its own folder.	Deze map bestaat niet; het dialoogvenster start in zijn eigen map.

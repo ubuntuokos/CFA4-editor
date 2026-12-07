@@ -5175,3 +5175,29 @@ export.summary	Low	nizak
 	DVD menu	DVD meni
 	Menu title	Naslov menija
 	Chapter menu	Meni poglavlja
+	System	Sistem
+	Locations	Lokacije
+	External Programs	Spoljni programi
+	Projects start in	Projekti se otvaraju u
+	Projects folder	Fascikla projekata
+	Import starts in	Uvoz počinje u
+	Import folder	Fascikla uvoza
+	Export starts in	Izvoz počinje u
+	Export folder	Fascikla izvoza
+	Capture folder	Fascikla snimanja
+	Temporary files folder	Fascikla privremenih datoteka
+	Last used folder	Poslednje korišćena fascikla
+	Pinned folder	Zakačena fascikla
+	Next to the project	Pored projekta
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Prazna fascikla znači podrazumevanu: pored projekta za snimke, fascikla keša za privremene datoteke.
+	Image editor	Uređivač slika
+	Audio editor	Uređivač zvuka
+	Animation editor	Uređivač animacije
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Uredi original otvara datoteku programom za njenu vrstu. Prazna putanja znači podrazumevani program sistema.
+	System default	Podrazumevano u sistemu
+	Find in PATH	Traži u PATH-u
+	Choose a program	Izaberi program
+	Not found	Nije pronađeno
+	Found	Pronađeno
+	This folder does not exist; the dialog starts in its own folder.	Ova fascikla ne postoji; dijalog počinje u sopstvenoj fascikli.

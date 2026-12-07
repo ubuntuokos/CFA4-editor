@@ -5175,3 +5175,29 @@ export.summary	Low	төмен
 	DVD menu	DVD мәзірі
 	Menu title	Мәзір атауы
 	Chapter menu	Тараулар мәзірі
+	System	Жүйе
+	Locations	Орындар
+	External Programs	Сыртқы бағдарламалар
+	Projects start in	Жобалар мына жерде ашылады
+	Projects folder	Жобалар қалтасы
+	Import starts in	Импорт мына жерден басталады
+	Import folder	Импорт қалтасы
+	Export starts in	Экспорт мына жерден басталады
+	Export folder	Экспорт қалтасы
+	Capture folder	Жазу қалтасы
+	Temporary files folder	Уақытша файлдар қалтасы
+	Last used folder	Соңғы пайдаланылған қалта
+	Pinned folder	Бекітілген қалта
+	Next to the project	Жобаның жанында
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Бос қалта әдепкіні білдіреді: жазбалар үшін жобаның жанында, уақытша файлдар үшін кэш қалтасы.
+	Image editor	Сурет редакторы
+	Audio editor	Дыбыс редакторы
+	Animation editor	Анимация редакторы
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Төлнұсқаны өңдеу» файлды оның түріне арналған бағдарламамен ашады. Бос жол жүйенің әдепкі бағдарламасын білдіреді.
+	System default	Жүйенің әдепкісі
+	Find in PATH	PATH ішінде іздеу
+	Choose a program	Бағдарламаны таңдау
+	Not found	Табылмады
+	Found	Табылды
+	This folder does not exist; the dialog starts in its own folder.	Бұл қалта жоқ; диалог өз қалтасынан басталады.
