@@ -377,6 +377,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             _ => return Err(bad(cmd, "dvdPulldown: off | soft")),
         };
     }
+    if let Some(v) = p.get("dvdMenu") {
+        settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
+    }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
             "420" | "4:2:0" => false,
@@ -1466,6 +1469,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "frameSize": pr.settings.frame_size,
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
+        "dvdMenu": pr.settings.dvd_menu,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,

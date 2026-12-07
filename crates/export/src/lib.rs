@@ -38,6 +38,7 @@ mod dcp_iab;
 mod dcp_out;
 mod deflate;
 mod dsd_out;
+pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -553,6 +554,9 @@ pub struct ExportSettings {
     /// show 59.94 fields per second).
     #[serde(default)]
     pub dvd_pulldown: String,
+    /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
+    /// for several chapters). `None`: no menu, the title plays at once.
+    pub dvd_menu: Option<dvd_menu::DvdMenu>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -944,6 +948,7 @@ impl Default for ExportSettings {
             mxf_as12: String::new(),
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
+            dvd_menu: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1188,6 +1193,9 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
             }
             if matches!(self.bitrate_mode, BitrateMode::Vbr2Pass | BitrateMode::Crf) {
                 return Err(ExportError::Unsupported("MPEG-2 export encodes to an average bitrate: choose CBR or VBR, 1 pass".into()));

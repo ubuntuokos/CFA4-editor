@@ -668,6 +668,53 @@ fn soft_pulldown_is_refused_where_it_makes_no_sense() {
 }
 
 #[test]
+fn a_dvd_video_export_with_a_menu_writes_the_menu_vobs() {
+    let (p, seq, m) = project();
+    let mut pr = (*p).clone();
+    pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        id: cfa4_project::MarkerId(1),
+        start: Tick(TICKS_PER_SECOND * 7 / 10),
+        duration: Tick::ZERO,
+        name: "Part 2".into(),
+        comment: String::new(),
+        kind: cfa4_project::MarkerKind::Chapter,
+        color: Label::Iris,
+    });
+    let p = Arc::new(pr);
+    let dir = tmp("disc-menu");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings { dvd_menu: Some(crate::dvd_menu::DvdMenu { title: "Test".into(), ..Default::default() }), ..dvd_settings(&dir) };
+    s.validate().unwrap();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let video_ts = Path::new(&dir).join("VIDEO_TS");
+    let mut names: Vec<String> = std::fs::read_dir(&video_ts).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    assert_eq!(names, ["VIDEO_TS.BUP", "VIDEO_TS.IFO", "VIDEO_TS.VOB", "VTS_01_0.BUP", "VTS_01_0.IFO", "VTS_01_0.VOB", "VTS_01_1.VOB"]);
+    for n in ["VIDEO_TS.VOB", "VTS_01_0.VOB"] {
+        let len = std::fs::metadata(video_ts.join(n)).unwrap().len();
+        assert!(len > 0 && len.is_multiple_of(2048), "{n}: {len}");
+    }
+    if let Ok(out) = Command::new("lsdvd").args(["-x", &dir]).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(text.contains("Chapters: 02"), "{text}");
+    }
+}
+
+#[test]
+fn a_dvd_menu_needs_the_dvd_container_and_a_valid_description() {
+    let menu = Some(crate::dvd_menu::DvdMenu::default());
+    let s = ExportSettings { dvd_menu: menu.clone(), mpeg2_container: "ps".into(), ..dvd_settings("x") };
+    assert!(s.validate().unwrap_err().to_string().contains("DVD-Video container"));
+    // a bad description is refused before any picture is coded
+    let (p, seq, m) = project();
+    let dir = tmp("disc-bad-menu");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings { dvd_menu: Some(crate::dvd_menu::DvdMenu { background: "blue".into(), ..Default::default() }), ..dvd_settings(&dir) };
+    assert!(export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string().contains("#rrggbb"));
+}
+
+#[test]
 fn dvd_video_refuses_what_a_disc_cannot_play() {
     let (p, seq, m) = project();
     let dir = tmp("refused");

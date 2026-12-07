@@ -110,6 +110,8 @@ struct DvdStage {
     dir: std::path::PathBuf,
     vob: std::path::PathBuf,
     spec: cfa4_dvd::TitleSetSpec,
+    /// The disc menus ([`crate::dvd_menu`]), or none.
+    menus: Option<cfa4_dvd::DiscMenus>,
 }
 
 /// Name of the VOB written first and authored into `VTS_01_n.VOB` when the export ends.
@@ -294,7 +296,8 @@ impl MpegMux {
             std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
             let vob = dir.join(DVD_STAGE);
             let out = Out::create_path(settings, &vob.to_string_lossy())?;
-            stage = Some(DvdStage { dir, vob, spec });
+            let menus = settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()?;
+            stage = Some(DvdStage { dir, vob, spec, menus });
             out
         } else {
             Out::create(settings)?
@@ -508,7 +511,11 @@ impl MpegMux {
         let Some(stage) = stage else { return out.finish(settings) };
         let vob = stage.vob.to_string_lossy().into_owned();
         out.publish(&vob)?;
-        let authored = cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map_err(|e| ExportError::Encode(format!("DVD-Video authoring: {e}")));
+        let authored = match &stage.menus {
+            Some(menus) => cfa4_dvd::write_disc_with_menus(&stage.dir, &stage.vob, &stage.spec, menus).map(drop),
+            None => cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map(drop),
+        }
+        .map_err(|e| ExportError::Encode(format!("DVD-Video authoring: {e}")));
         // the staged VOB is gone whether or not authoring worked
         let removed = std::fs::remove_file(&stage.vob);
         authored?;
