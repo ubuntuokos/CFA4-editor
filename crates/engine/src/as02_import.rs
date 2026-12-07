@@ -97,7 +97,7 @@ fn import_root(s: &mut Session, root: &str, bin: Option<BinId>) -> Result<Value>
     } else {
         manifest.bundle_name.clone()
     };
-    s.edit_group(&format!("Import AS-02 {bundle_name}"), |s| {
+    s.edit_group_isolated(&format!("Import AS-02 {bundle_name}"), |s| {
         let bundle_bin = s.edit(&format!("New Bin {bundle_name}"), |p, _| Ok(p.add_bin(&bundle_name, bin)))?;
         let mut items: HashMap<String, ItemId> = HashMap::new();
         let mut sequences = Vec::new();
