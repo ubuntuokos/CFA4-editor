@@ -5250,6 +5250,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receitas
+	Opening	Abertura
+	Outro	Encerramento
+	Transition	Transição
+	Typography	Tipografia
+	Camera	Câmera
+	Rhythm	Ritmo
+	Interaction	Interação
+	UI entrance	Entrada da interface
+	Data	Dados
+	Position X	Posição X
+	Position Y	Posição Y
+	Scale width	Largura da escala
+	Scale height	Altura da escala
+	Draft	Rascunho
+	In review	Em revisão
+	Approved	Aprovado
+	Nothing to preview	Nada para pré-visualizar
+	No recipe folder	Nenhuma pasta de receitas
+	Open folder…	Abrir pasta…
+	Search recipes	Pesquisar receitas
+	Apply to selected clips	Aplicar aos clipes selecionados
+	{n} recipes loaded.	{n} receitas carregadas.
+	{n} files were refused (first: {file}: {code}).	{n} arquivos foram recusados (primeiro: {file}: {code}).
+	All categories	Todas as categorias
+	All tags	Todas as etiquetas
+	{shown} of {total} recipes	{shown} de {total} receitas
+	Select a recipe	Selecione uma receita
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Esta receita anima {n} clipes nesta ordem: {names}. Selecione essa quantidade de clipes.
+	The source text is valid; this is its preview. Apply uses the library recipe.	O texto-fonte é válido; esta é a sua pré-visualização. Aplicar usa a receita da biblioteca.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Configurações do sistema (root)
 	System Settings (root)…	Configurações do sistema (root)…
@@ -5550,3 +5580,97 @@
 	Foreground Recovery	Recuperação do primeiro plano
 	Spill Compensation	Compensação de vazamento
 	Translucent Screen Key	Chave de tela translúcida
+	Proxy and Preview	Proxy e pré-visualização
+	Transcoding	Transcodificação
+	New projects start with proxy creation on import	Novos projetos criam proxies ao importar
+	Proxy preset	Predefinição de proxy
+	Make proxies only of clips wider than	Criar proxies só de clipes mais largos que
+	Proxy folder	Pasta de proxies
+	Look for the proxies a camera wrote when importing	Procurar os proxies gravados pela câmera ao importar
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Uma pasta vazia significa a pasta Proxies ao lado da mídia. A chave que liga os proxies fica na página Mídia. Projetos existentes mantêm suas configurações de ingestão.
+	Transcode preset	Predefinição de transcodificação
+	Offer a transcode for files only a supplementary backend opens	Oferecer transcodificação para arquivos que só um backend complementar abre
+	Use the transcoded file in the project (the original stays on disk)	Usar o arquivo transcodificado no projeto (o original continua no disco)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	O CFA4 nunca transcodifica sozinho: uma oferta é uma linha que você pode ignorar.
+	Transcode…	Transcodificar…
+	Interface	Interface
+	Simple	Simples
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Simples mostra só o painel Projeto, os monitores e a linha do tempo; os outros painéis ficam no menu Janela, e todos os menus e comandos funcionam como em Completa.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: o arquivo acima é o olho esquerdo; o olho direito é um segundo arquivo
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Canais de áudio
+	Choose the film folder, the projector certificate and the KDM folder.	Escolha a pasta do filme, o certificado do projetor e a pasta de KDM.
+	Choose the location and the film name.	Escolha o local e o nome do filme.
+	Choose the right-eye file.	Escolha o arquivo do olho direito.
+	Choose the video file.	Escolha o arquivo de vídeo.
+	Cinema	Cinema
+	Create KDM	Criar KDM
+	Create KDM…	Criar KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Mecanismo DCP
+	DCP made: {path}	DCP criado: {path}
+	DCP standard	Padrão DCP
+	DCP with DCP-o-matic	DCP com DCP-o-matic
+	DCP with DCP-o-matic…	DCP com DCP-o-matic…
+	DCP-o-matic film folder	Pasta de filme do DCP-o-matic
+	DCP-o-matic status is not known yet.	O estado do DCP-o-matic ainda não é conhecido.
+	Disk space needed: about {size} (intermediate master and DCP)	Espaço em disco necessário: cerca de {size} (master intermediário e DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Criptografar o DCP (são necessários KDMs para reproduzi-lo)
+	Film name	Nome do filme
+	Formulation	Formulação
+	Frame rate	Taxa de quadros
+	From the content	Do conteúdo
+	Interop is the older packaging some cinema servers still need	Interop é a embalagem mais antiga de que alguns servidores de cinema ainda precisam
+	KDM folder	Pasta de KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Mantenha a pasta de filme do DCP-o-matic: as chaves de conteúdo estão somente nela, e todo KDM é criado a partir dela.
+	Looked in: {dir}	Pesquisado em: {dir}
+	Make DCP	Criar DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Não há espaço em disco suficiente para o master intermediário e o DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Opcional: .srt, .ssa, .ass ou legendas DCP em .xml
+	Optional: certificate files, separated by ;	Opcional: arquivos de certificado, separados por ;
+	Projector certificate	Certificado do projetor
+	Publish	Publicar
+	Right eye	Olho direito
+	Starting DCP-o-matic…	Iniciando o DCP-o-matic…
+	The DCP is made by DCP-o-matic	O DCP é criado pelo DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	O DCP-o-matic que acompanha o CFA4 não tem ferramenta de KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	O DCP-o-matic que acompanha o CFA4 está ausente ou danificado.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	As chaves de conteúdo ficam na pasta do filme; o CFA4 nunca as copia nem as mostra.
+	The engine did not start a job.	O mecanismo não iniciou um trabalho.
+	The film name; the DCP folder gets its ISDCF name	O nome do filme; a pasta do DCP recebe o nome ISDCF
+	This engine has no DCP-o-matic support.	Este mecanismo não oferece suporte ao DCP-o-matic.
+	Trusted devices	Dispositivos confiáveis
+	Turn off forensic marking of the picture	Desativar a marcação forense da imagem
+	Turn off forensic marking of the sound	Desativar a marcação forense do som
+	Valid for	Válido por
+	Valid from	Válido a partir de
+	Valid from now	Válido a partir de agora
+	Video bit rate	Taxa de bits do vídeo
+	Video file	Arquivo de vídeo
+	Video files	Arquivos de vídeo
+	hours	horas
+	not enough	insuficiente
+	weeks	semanas
+	years	anos
+	{count} KDMs made	{count} KDMs criados
+	Cinema screen	Sala de cinema
+	The 3D asset was relinked.	O ativo 3D foi revinculado.
+	All files are as imported.	Todos os arquivos estão como foram importados.
+	Some files changed or are missing.	Alguns arquivos mudaram ou estão ausentes.
+	Files the asset needs:	Arquivos de que o ativo precisa:
+	Not carried over from the file:	Não trazido do arquivo:
+	A: external EXR exchange	A: troca externa de EXR
+	B: native import	B: importação nativa
+	H.264 (full size)	H.264 (tamanho total)
+	H.264, ¼ size	H.264, tamanho ¼
+	H.264, ½ size	H.264, tamanho ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (tamanho total)
+	ProRes 422 LT (full size)	ProRes 422 LT (tamanho total)
+	ProRes 422 LT, ½ size	ProRes 422 LT, tamanho ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, tamanho ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, tamanho ½

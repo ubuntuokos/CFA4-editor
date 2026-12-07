@@ -54,6 +54,7 @@ from .panels.credits_fit import CreditsFitDialog
 from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
+from .panels.recipes import RecipeBrowserPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
 from .panels.events import EventsPanel
@@ -108,8 +109,9 @@ from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
+from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
 from .tools_menu import build_tools_menu
-from .window_menu import Workspaces, bind_free, build_window_menu, window_commands
+from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
 
 # egui's EXPORT_SAVE_DIALOGS: exports that ask where to save (filter label, extension)
 EXPORT_SAVES = {
@@ -165,7 +167,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 22  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review
+LAYOUT_VERSION = 23  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -193,6 +195,7 @@ DOCK_PLAN = (
     ("Lumetri Scopes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Progress", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -235,6 +238,12 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "left": [(["Text", "Source", "Effect Controls"], 0), (["Project", "Media Browser", "Libraries"], 0)],
         "right": [(["Essential Graphics", "Properties"], 0)],
         "rightWidth": 330,
+    },
+    # Settings ▸ General ▸ Interface ▸ Simple: the Project panel, the Source and Program monitors
+    # and the Timeline (Export is the header's button); the other panels stay on the Window menu
+    "Simple": {
+        "left": [(["Project"], 0), (["Source"], 0)],
+        "right": [],
     },
     "All Panels": {
         "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata", "Lumetri Scopes", "Text"], 0), (PROJECT_GROUP, 0)],
@@ -382,6 +391,8 @@ class MainWindow(QMainWindow):
         self.progress.poll.timeout.connect(self.update_jobs)
         self.task_manager = TaskManagerPanel(engine, self)
         self.task_manager.attach_settings(self.settings)
+        self.recipes = RecipeBrowserPanel(engine, self)
+        self.recipes.attach_settings(self.settings)
         self.plan_review = PlanReviewPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
@@ -456,6 +467,7 @@ class MainWindow(QMainWindow):
             "Timecode": self.timecode_panel,
             "Progress": self.progress,
             "Task Manager": self.task_manager,
+            "Recipes": self.recipes,
             "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
@@ -516,6 +528,7 @@ class MainWindow(QMainWindow):
             self.notes,
             self.progress,
             self.task_manager,
+            self.recipes,
             self.plan_review,
             self.mixer,
             self.clip_mixer,
@@ -591,6 +604,7 @@ class MainWindow(QMainWindow):
         self.docks["Timecode"].visibilityChanged.connect(lambda shown: shown and self.update_timecode())
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
+        self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
@@ -654,7 +668,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Timecode"], d["Progress"])
         win.tabifyDockWidget(d["Progress"], d["Task Manager"])
         win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -934,6 +949,9 @@ class MainWindow(QMainWindow):
         self.restricted_codecs_action.triggered.connect(self.open_restricted_codecs)
         # encrypted DCPs (#933, #1029): Qt-only File menu items over dcp.loadKdm / dcp.clearKeys
         self.kdm_dialog: KdmDialog | None = None
+        # DCPOM-4: Publish ▸ DCP with DCP-o-matic… and Create KDM… (dcpomatic_menu.py)
+        self.dcpomatic_publish: QDialog | None = None
+        self.dcpomatic_kdm: QDialog | None = None
         self.load_kdm_action = QAction(tr("Load KDM…"), self)
         self.load_kdm_action.setObjectName("qt.file.loadKdm")
         self.load_kdm_action.triggered.connect(self.open_kdm)
@@ -1155,6 +1173,8 @@ class MainWindow(QMainWindow):
             self._tools_menu.deleteLater()
         tools_menu = self._tools_menu = QMenu(tr("Tools"), self.menuBar())
         build_tools_menu(self, tools_menu)
+        # DCPOM-4: File ▸ Export ▸ DCP with DCP-o-matic… / Create KDM…
+        add_dcpomatic_export_items(self)
         help_action = menus.get("menu.Help")
         if help_action is not None:
             self.menuBar().insertMenu(help_action, tools_menu)
@@ -2042,7 +2062,26 @@ class MainWindow(QMainWindow):
         when the dialog closes, also where closing it does not reactivate the window."""
         self.gestures.refresh()
 
+    def set_interface_mode(self, mode: str) -> None:
+        """Settings ▸ General ▸ Interface: ``simple`` switches to the Simple workspace and keeps the
+        workspace it leaves; ``full`` goes back to that one. The current layout is saved first, so
+        nothing the user arranged is lost. Menus and commands do not change."""
+        current = self.workspaces.current
+        if mode == "simple" and current != SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            self.settings.setValue("interface/previous_workspace", current)
+            self.workspaces.switch(SIMPLE_WORKSPACE, self.restore_layout)
+        elif mode == "full" and current == SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            back = str(self.settings.value("interface/previous_workspace") or "")
+            if back not in self.workspaces.all_names():
+                back = DEFAULT_WORKSPACE
+            self.workspaces.switch(back, self.restore_layout)
+
     def _settings_applied(self, changes: dict[str, Any]) -> None:
+        mode = changes.get("general.interfaceMode")
+        if isinstance(mode, str):
+            self.set_interface_mode(mode)
         self.load_appearance()
         self.load_locations()
         self.load_audio_output()

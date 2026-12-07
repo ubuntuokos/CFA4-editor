@@ -5242,6 +5242,36 @@ export.summary	Low	låg
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recept
+	Opening	Öppning
+	Outro	Avslutning
+	Transition	Övergång
+	Typography	Typografi
+	Camera	Kamera
+	Rhythm	Rytm
+	Interaction	Interaktion
+	UI entrance	Gränssnittsinträde
+	Data	Data
+	Position X	Position X
+	Position Y	Position Y
+	Scale width	Skalbredd
+	Scale height	Skalhöjd
+	Draft	Utkast
+	In review	Under granskning
+	Approved	Godkänd
+	Nothing to preview	Inget att förhandsgranska
+	No recipe folder	Ingen receptmapp
+	Open folder…	Öppna mapp…
+	Search recipes	Sök recept
+	Apply to selected clips	Tillämpa på markerade klipp
+	{n} recipes loaded.	{n} recept lästes in.
+	{n} files were refused (first: {file}: {code}).	{n} filer avvisades (första: {file}: {code}).
+	All categories	Alla kategorier
+	All tags	Alla taggar
+	{shown} of {total} recipes	{shown} av {total} recept
+	Select a recipe	Välj ett recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Det här receptet animerar {n} klipp i denna ordning: {names}. Markera lika många klipp.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Källtexten är giltig; det här är förhandsvisningen. Tillämpa använder receptet från biblioteket.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Systeminställningar (root)
 	System Settings (root)…	Systeminställningar (root)…
@@ -5542,3 +5572,97 @@ export.summary	Low	låg
 	Foreground Recovery	Förgrundsåterställning
 	Spill Compensation	Spillkompensation
 	Translucent Screen Key	Genomskinlig skärmnyckel
+	Proxy and Preview	Proxy och förhandsvisning
+	Transcoding	Omkodning
+	New projects start with proxy creation on import	Nya projekt skapar proxyer vid import
+	Proxy preset	Proxyförinställning
+	Make proxies only of clips wider than	Skapa proxyer bara för klipp bredare än
+	Proxy folder	Proxymapp
+	Look for the proxies a camera wrote when importing	Leta efter kamerans proxyer vid import
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	En tom mapp betyder mappen Proxies bredvid mediet. Reglaget som slår på proxyer finns på sidan Media. Befintliga projekt behåller sina ingest-inställningar.
+	Transcode preset	Omkodningsförinställning
+	Offer a transcode for files only a supplementary backend opens	Erbjud omkodning för filer som bara en kompletterande backend öppnar
+	Use the transcoded file in the project (the original stays on disk)	Använd den omkodade filen i projektet (originalet finns kvar på disken)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 omkodar aldrig av sig självt: ett erbjudande är en rad du kan ignorera.
+	Transcode…	Omkoda…
+	Interface	Gränssnitt
+	Simple	Enkelt
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Enkelt visar bara Projektpanelen, monitorerna och tidslinjen; alla andra paneler finns kvar i menyn Fönster, och varje meny och kommando fungerar som i Fullt.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: filen ovan är vänster öga, höger öga är en andra fil
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Ljudkanaler
+	Choose the film folder, the projector certificate and the KDM folder.	Välj filmmappen, projektorcertifikatet och KDM-mappen.
+	Choose the location and the film name.	Välj plats och filmnamn.
+	Choose the right-eye file.	Välj filen för höger öga.
+	Choose the video file.	Välj videofilen.
+	Cinema	Biograf
+	Create KDM	Skapa KDM
+	Create KDM…	Skapa KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-motor
+	DCP made: {path}	DCP skapad: {path}
+	DCP standard	DCP-standard
+	DCP with DCP-o-matic	DCP med DCP-o-matic
+	DCP with DCP-o-matic…	DCP med DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic-filmmapp
+	DCP-o-matic status is not known yet.	Statusen för DCP-o-matic är ännu inte känd.
+	Disk space needed: about {size} (intermediate master and DCP)	Diskutrymme som behövs: cirka {size} (mellanmaster och DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Kryptera DCP:n (KDM:er behövs för att spela upp den)
+	Film name	Filmnamn
+	Formulation	Formulering
+	Frame rate	Bildfrekvens
+	From the content	Från innehållet
+	Interop is the older packaging some cinema servers still need	Interop är den äldre förpackningen som vissa biografservrar fortfarande behöver
+	KDM folder	KDM-mapp
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Behåll DCP-o-matic-filmmappen: innehållsnycklarna finns bara där, och varje KDM skapas från den.
+	Looked in: {dir}	Sökte i: {dir}
+	Make DCP	Skapa DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Inte tillräckligt med diskutrymme för mellanmastern och DCP:n.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valfritt: .srt, .ssa, .ass eller DCP-undertexter som .xml
+	Optional: certificate files, separated by ;	Valfritt: certifikatfiler, åtskilda med ;
+	Projector certificate	Projektorcertifikat
+	Publish	Publicera
+	Right eye	Höger öga
+	Starting DCP-o-matic…	Startar DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP:n skapas av DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic som följer med CFA4 har inget KDM-verktyg.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic som följer med CFA4 saknas eller är skadat.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Innehållsnycklarna stannar i filmmappen; CFA4 kopierar eller visar dem aldrig.
+	The engine did not start a job.	Motorn startade inget jobb.
+	The film name; the DCP folder gets its ISDCF name	Filmnamnet; DCP-mappen får sitt ISDCF-namn
+	This engine has no DCP-o-matic support.	Den här motorn saknar stöd för DCP-o-matic.
+	Trusted devices	Betrodda enheter
+	Turn off forensic marking of the picture	Stäng av forensisk märkning av bilden
+	Turn off forensic marking of the sound	Stäng av forensisk märkning av ljudet
+	Valid for	Giltig i
+	Valid from	Giltig från
+	Valid from now	Giltig från nu
+	Video bit rate	Videobitrate
+	Video file	Videofil
+	Video files	Videofiler
+	hours	timmar
+	not enough	inte tillräckligt
+	weeks	veckor
+	years	år
+	{count} KDMs made	{count} KDM:er skapade
+	Cinema screen	Biosalong
+	The 3D asset was relinked.	3D-tillgången länkades om.
+	All files are as imported.	Alla filer är som vid importen.
+	Some files changed or are missing.	Vissa filer har ändrats eller saknas.
+	Files the asset needs:	Filer som tillgången behöver:
+	Not carried over from the file:	Inte överfört från filen:
+	A: external EXR exchange	A: extern EXR-utväxling
+	B: native import	B: inbyggd import
+	H.264 (full size)	H.264 (full storlek)
+	H.264, ¼ size	H.264, ¼ storlek
+	H.264, ½ size	H.264, ½ storlek
+	ProRes 422 HQ (full size)	ProRes 422 HQ (full storlek)
+	ProRes 422 LT (full size)	ProRes 422 LT (full storlek)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ storlek
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ storlek
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ storlek

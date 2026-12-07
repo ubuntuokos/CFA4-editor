@@ -432,6 +432,13 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "dcpSubtitleFont") {
         settings.dcp_subtitle_font = v.trim().to_string();
     }
+    if let Some(v) = p.get("dcpSubtitleDepth") {
+        // a number from -100 to 100 (percent of the picture width), or null for none
+        settings.dcp_subtitle_depth = match v {
+            serde_json::Value::Null => None,
+            v => Some(v.as_f64().filter(|z| z.is_finite() && z.abs() <= 100.0).ok_or_else(|| bad(cmd, "dcpSubtitleDepth: a number from -100 to 100 or null"))?),
+        };
+    }
     if let Some(v) = str_p(p, "imfContentKind") {
         let probe = ExportSettings { imf_content_kind: v.to_string(), ..Default::default() };
         let kind = cfa4_export::imf_content_kind(&probe).ok_or_else(|| bad(cmd, format!("imfContentKind: {}", cfa4_export::IMF_CONTENT_KINDS.join(" | "))))?;
@@ -826,6 +833,10 @@ pub struct QueueItem {
     /// The project items the finished file became (empty until then, or when it was not imported).
     #[serde(skip)]
     pub imported: Vec<u64>,
+    /// `dcpEngine: "dcpomatic"` (plan CFA4-DCPOMATIC-001 phase 4): DCP-o-matic makes the DCP from
+    /// an intermediate master of the sequence ([`crate::dcpomatic_export`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dcpomatic: Option<crate::dcpomatic_export::QueueDcpomatic>,
 }
 
 /// The export queue (session state).
@@ -931,6 +942,8 @@ fn item_json(s: &Session, it: &QueueItem) -> Value {
         "paused": job.is_some_and(|j| j.progress.pause.load(Ordering::Relaxed)) && it.status == QueueStatus::Encoding,
         "import": it.import_when_done,
         "imported": it.imported,
+        "dcpEngine": if it.dcpomatic.is_some() { "dcpomatic" } else if it.settings.format == Format::Dcp { "cfa4" } else { "" },
+        "dcpomatic": it.dcpomatic,
     })
 }
 
@@ -1061,7 +1074,11 @@ pub fn pump_queue(s: &mut Session, wait: bool) {
         };
         s.export_queue.items[i].waiting_for.clear();
         let label = format!("Queue: {} → {}", it.sequence_name, file_name(&it.settings.path));
-        match spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait) {
+        let spawned = match it.dcpomatic.clone() {
+            Some(o) => crate::dcpomatic_export::spawn(s, it.project.clone(), it.sequence, it.settings.clone(), o, label, wait),
+            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait),
+        };
+        match spawned {
             Ok(job) => {
                 let x = &mut s.export_queue.items[i];
                 x.status = QueueStatus::Encoding;
@@ -1159,6 +1176,19 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
             items.push((seq, st));
         }
     }
+    // DCP-o-matic (plan CFA4-DCPOMATIC-001 phase 4): checked before anything is queued
+    let dcpomatic = crate::dcpomatic_export::param(cmd, p, &settings)?;
+    if dcpomatic.is_some() {
+        cfa4_dcpomatic::Dcpomatic::locate().and_then(|d| d.version()).map_err(|e| bad(cmd, format!("DCP-o-matic: {e}")))?;
+        if p.get("dcpValidate").is_some_and(|v| !v.is_null() && v != &Value::Bool(false)) {
+            return Err(bad(cmd, "dcpValidate: the DCP-validation postflight is for CFA4's own DCP export"));
+        }
+        for (seq, st) in &items {
+            if let Some(o) = &dcpomatic {
+                crate::dcpomatic_export::check(cmd, s, &project, *seq, st, o)?;
+            }
+        }
+    }
     // DCP preflight (DCP-13): a blocking finding refuses the whole add before anything is queued
     let dcp_profile = crate::dcp_export::profile_param(p, settings.format, cmd)?;
     let import_when_done = match p.get("import") {
@@ -1167,7 +1197,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let mut dcp_preflight = Vec::new();
     for (seq, st) in &items {
-        if st.format == Format::Dcp {
+        if st.format == Format::Dcp && dcpomatic.is_none() {
             let findings = crate::dcp_export::preflight(s, *seq, st);
             if let Some(why) = crate::dcp_export::blocking(&findings) {
                 return Err(bad(cmd, format!("DCP preflight: {why}")));
@@ -1195,6 +1225,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
             waiting_for: Vec::new(),
             import_when_done,
             imported: Vec::new(),
+            dcpomatic: dcpomatic.clone(),
         });
         ids.push(id);
     }
@@ -1443,7 +1474,13 @@ fn resolve(s: &mut Session, p: &Value) -> Result<Value> {
     // settings the encoders cannot honour (egui's red `export.problem` line): said before Export is
     // pressed, and the Export / Send to Queue buttons stay off while it is set
     let problem = settings.validate().err().map(|e| e.to_string());
+    // DCP-o-matic (plan CFA4-DCPOMATIC-001 phase 4): whether it is there, and the disk space
+    let dcpomatic = match crate::dcpomatic_export::param(cmd, p, &settings)? {
+        Some(o) => crate::dcpomatic_export::resolve_json(s, &project, seq, &settings, &o)?,
+        None => Value::Null,
+    };
     Ok(json!({
+        "dcpomatic": dcpomatic,
         "dcpName": dcp_name,
         "problem": problem,
         "preset": preset.map(|x| x.name),
@@ -1485,6 +1522,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dcpLanguage": pr.settings.dcp_language,
         "dcpSubtitles": pr.settings.dcp_subtitles,
         "dcpSubtitleLanguage": pr.settings.dcp_subtitle_language,
+        "dcpSubtitleDepth": pr.settings.dcp_subtitle_depth,
         "imfTimedTextKind": pr.settings.imf_timed_text_kind,
     });
     if full {
@@ -1699,11 +1737,18 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.presets.export", "Export Export Presets", r#"{"path":str,"names":[str]?}"#, always, presets_export, false),
         spec("export.formats", "List Export Formats", "{}", always, formats, false),
         spec("export.iabInfo", "Inspect IAB Source", r#"{"path":str}"#, always, iab_info, false),
-        spec("export.resolve", "Resolve Export Settings", "{…settings params, \"path\":str?}", has_seq, resolve, false),
+        spec(
+            "export.resolve",
+            "Resolve Export Settings",
+            "{…settings params, \"path\":str?, \"dcpEngine\":\"cfa4|dcpomatic\"?, \"dcpomatic\":{…}?}",
+            has_seq,
+            resolve,
+            false,
+        ),
         spec(
             "export.queue.add",
             "Send to Export Queue",
-            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"import":bool=false (put the finished file into the Project panel),"start":bool?,"wait":bool?}"#,
+            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"dcpEngine":"cfa4|dcpomatic"=cfa4,"dcpomatic":{"standard":"smpte|interop"=smpte,"encrypt":bool=false,"audioChannels":u32?,"videoBitRateMbps":u32?}?,"import":bool=false (put the finished file into the Project panel),"start":bool?,"wait":bool?}"#,
             has_seq,
             queue_add,
             true,

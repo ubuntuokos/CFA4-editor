@@ -5219,6 +5219,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Початок
+	Outro	Завершення
+	Transition	Перехід
+	Typography	Типографіка
+	Camera	Камера
+	Rhythm	Ритм
+	Interaction	Взаємодія
+	UI entrance	Поява інтерфейсу
+	Data	Дані
+	Position X	Позиція X
+	Position Y	Позиція Y
+	Scale width	Ширина масштабу
+	Scale height	Висота масштабу
+	Draft	Чернетка
+	In review	На перевірці
+	Approved	Затверджено
+	Nothing to preview	Немає що переглядати
+	No recipe folder	Немає теки з рецептами
+	Open folder…	Відкрити теку…
+	Search recipes	Пошук рецептів
+	Apply to selected clips	Застосувати до вибраних кліпів
+	{n} recipes loaded.	Завантажено рецептів: {n}.
+	{n} files were refused (first: {file}: {code}).	Відхилено файлів: {n} (перший: {file}: {code}).
+	All categories	Усі категорії
+	All tags	Усі теги
+	{shown} of {total} recipes	{shown} із {total} рецептів
+	Select a recipe	Виберіть рецепт
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Цей рецепт анімує кліпи ({n}) у такому порядку: {names}. Виберіть стільки кліпів.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Вихідний текст дійсний; це його попередній перегляд. «Застосувати» використовує рецепт із бібліотеки.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Системні налаштування (root)
 	System Settings (root)…	Системні налаштування (root)…
@@ -5523,3 +5553,97 @@
 	Inner Matte	Внутрішня маска
 	Outer Matte	Зовнішня маска
 	Sample Radius	Радіус вибірки
+	Proxy and Preview	Проксі та попередній перегляд
+	Transcoding	Перекодування
+	New projects start with proxy creation on import	Нові проєкти створюють проксі під час імпорту
+	Proxy preset	Пресет проксі
+	Make proxies only of clips wider than	Створювати проксі лише для кліпів ширших за
+	Proxy folder	Тека проксі
+	Look for the proxies a camera wrote when importing	Під час імпорту шукати проксі, записані камерою
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Порожня тека означає теку Proxies поруч із медіа. Перемикач, що вмикає проксі, на сторінці «Медіа». Наявні проєкти зберігають свої налаштування приймання.
+	Transcode preset	Пресет перекодування
+	Offer a transcode for files only a supplementary backend opens	Пропонувати перекодування файлів, які відкриває лише додатковий бекенд
+	Use the transcoded file in the project (the original stays on disk)	Використовувати в проєкті перекодований файл (оригінал залишається на диску)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ніколи не перекодовує сам: пропозиція — це рядок, який можна ігнорувати.
+	Transcode…	Перекодувати…
+	Interface	Інтерфейс
+	Simple	Простий
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Простий режим показує лише панель «Проєкт», монітори й таймлайн; решта панелей лишається в меню «Вікно», а всі меню й команди працюють як у повному режимі.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: файл вище — ліве око, праве око — другий файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудіоканали
+	Choose the film folder, the projector certificate and the KDM folder.	Виберіть теку фільму, сертифікат проєктора та теку KDM.
+	Choose the location and the film name.	Виберіть розташування та назву фільму.
+	Choose the right-eye file.	Виберіть файл правого ока.
+	Choose the video file.	Виберіть відеофайл.
+	Cinema	Кінотеатр
+	Create KDM	Створити KDM
+	Create KDM…	Створити KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Рушій DCP
+	DCP made: {path}	DCP створено: {path}
+	DCP standard	Стандарт DCP
+	DCP with DCP-o-matic	DCP через DCP-o-matic
+	DCP with DCP-o-matic…	DCP через DCP-o-matic…
+	DCP-o-matic film folder	Тека фільму DCP-o-matic
+	DCP-o-matic status is not known yet.	Стан DCP-o-matic поки невідомий.
+	Disk space needed: about {size} (intermediate master and DCP)	Потрібно місця на диску: близько {size} (проміжний майстер і DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Зашифрувати DCP (для відтворення потрібні KDM)
+	Film name	Назва фільму
+	Formulation	Формулювання
+	Frame rate	Частота кадрів
+	From the content	Із вмісту
+	Interop is the older packaging some cinema servers still need	Interop — старіше пакування, яке досі потрібне деяким кіносерверам
+	KDM folder	Тека KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Збережіть теку фільму DCP-o-matic: ключі вмісту є лише там, і кожен KDM створюється з неї.
+	Looked in: {dir}	Шукали в: {dir}
+	Make DCP	Створити DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Недостатньо місця на диску для проміжного майстра і DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Необов’язково: .srt, .ssa, .ass або субтитри DCP у форматі .xml
+	Optional: certificate files, separated by ;	Необов’язково: файли сертифікатів, розділені знаком ;
+	Projector certificate	Сертифікат проєктора
+	Publish	Опублікувати
+	Right eye	Праве око
+	Starting DCP-o-matic…	Запуск DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP створює DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	У DCP-o-matic, що постачається з CFA4, немає засобу KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, що постачається з CFA4, відсутній або пошкоджений.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ключі вмісту залишаються в теці фільму; CFA4 ніколи не копіює і не показує їх.
+	The engine did not start a job.	Рушій не запустив завдання.
+	The film name; the DCP folder gets its ISDCF name	Назва фільму; тека DCP отримає своє ім’я за ISDCF
+	This engine has no DCP-o-matic support.	Цей рушій не підтримує DCP-o-matic.
+	Trusted devices	Довірені пристрої
+	Turn off forensic marking of the picture	Вимкнути криміналістичне маркування зображення
+	Turn off forensic marking of the sound	Вимкнути криміналістичне маркування звуку
+	Valid for	Дійсний протягом
+	Valid from	Дійсний з
+	Valid from now	Дійсний із цього моменту
+	Video bit rate	Бітрейт відео
+	Video file	Відеофайл
+	Video files	Відеофайли
+	hours	годин
+	not enough	недостатньо
+	weeks	тижнів
+	years	років
+	{count} KDMs made	Створено KDM: {count}
+	Cinema screen	Кінозал
+	The 3D asset was relinked.	3D-ресурс пов’язано заново.
+	All files are as imported.	Усі файли такі, як під час імпорту.
+	Some files changed or are missing.	Деякі файли змінено або відсутні.
+	Files the asset needs:	Файли, потрібні ресурсу:
+	Not carried over from the file:	Не перенесено з файлу:
+	A: external EXR exchange	A: зовнішній обмін EXR
+	B: native import	B: нативний імпорт
+	H.264 (full size)	H.264 (повний розмір)
+	H.264, ¼ size	H.264, ¼ розміру
+	H.264, ½ size	H.264, ½ розміру
+	ProRes 422 HQ (full size)	ProRes 422 HQ (повний розмір)
+	ProRes 422 LT (full size)	ProRes 422 LT (повний розмір)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ розміру
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ розміру
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ розміру

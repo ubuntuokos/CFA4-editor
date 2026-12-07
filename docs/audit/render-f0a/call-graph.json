@@ -1811,6 +1811,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "dcpomatic_export.rs",
+   "name": "QueueDcpomatic"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportQueue"
   },
@@ -3577,6 +3584,13 @@
    "kind": "struct",
    "module": "settings.rs",
    "name": "TimelinePrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "TranscodePrefs"
   },
   {
    "class": "other",
@@ -7110,6 +7124,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "settings.rs",
+   "name": "ProxyPrefs"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "task_host.rs",
    "name": "Preview"
   },
@@ -8685,6 +8706,16 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "IngestAction",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "IngestSettings",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "Interpolation",
    "to": "cfa4-project"
   },
@@ -9102,6 +9133,66 @@
    "from": "cfa4-engine/dcpomatic.rs",
    "item": "Report",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpAspect",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpImmersive",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpResolution",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "dcp_content_kind",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export_range",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "format_bytes",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/delivery_check.rs",
@@ -10970,6 +11061,11 @@
   },
   {
    "from": "cfa4-engine/proxies.rs",
+   "item": "opened_by_fallback",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/proxies.rs",
    "item": "IngestAction",
    "to": "cfa4-project"
   },
@@ -11027,6 +11123,41 @@
    "from": "cfa4-engine/qc.rs",
    "item": "report",
    "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TrackKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/redline.rs",

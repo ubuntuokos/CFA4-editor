@@ -12,6 +12,8 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 mod deps;
+mod export;
+mod geometry;
 mod gltf;
 mod obj;
 mod stl;
@@ -20,6 +22,8 @@ mod stl;
 mod tests;
 
 pub use deps::{hash_file, resolve_dependencies};
+pub use export::{ExportFormat, ExportOptions, ExportPlan, LossItem, plan_export, write_export};
+pub use geometry::{MeshGeometry, SceneGeometry, parse_geometry, read_geometry_file};
 
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -149,6 +153,9 @@ pub struct Scene3d {
     pub materials: usize,
     pub dependencies: Vec<Dependency>,
     pub unsupported: Vec<Unsupported>,
+    /// The source's copyright text (glTF `asset.copyright`), kept on export.
+    #[serde(default)]
+    pub copyright: Option<String>,
 }
 
 impl Scene3d {
@@ -162,6 +169,7 @@ impl Scene3d {
             materials: 0,
             dependencies: Vec::new(),
             unsupported: Vec::new(),
+            copyright: None,
         }
     }
 
@@ -183,9 +191,9 @@ pub fn parse(bytes: &[u8], format: Format, limits: &Limits) -> Result<Scene3d, E
         return Err(Error::TooLarge { what: "file", limit: limits.max_bytes });
     }
     match format {
-        Format::Gltf | Format::Glb => gltf::parse(bytes, format, limits),
-        Format::Obj => obj::parse(bytes, limits),
-        Format::Stl => stl::parse(bytes, limits),
+        Format::Gltf | Format::Glb => gltf::parse(bytes, format, limits, None).map(|r| r.0),
+        Format::Obj => obj::parse(bytes, limits, false).map(|r| r.0),
+        Format::Stl => stl::parse(bytes, limits, false).map(|r| r.0),
     }
 }
 

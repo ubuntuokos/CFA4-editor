@@ -5242,6 +5242,36 @@ export.summary	Low	nizak
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepti
+	Opening	Uvod
+	Outro	Završetak
+	Transition	Prelaz
+	Typography	Tipografija
+	Camera	Kamera
+	Rhythm	Ritam
+	Interaction	Interakcija
+	UI entrance	Ulaz interfejsa
+	Data	Podaci
+	Position X	Položaj X
+	Position Y	Položaj Y
+	Scale width	Širina razmere
+	Scale height	Visina razmere
+	Draft	Nacrt
+	In review	Na pregledu
+	Approved	Odobreno
+	Nothing to preview	Nema šta da se pregleda
+	No recipe folder	Nema fascikle sa receptima
+	Open folder…	Otvori fasciklu…
+	Search recipes	Pretraži recepte
+	Apply to selected clips	Primeni na izabrane klipove
+	{n} recipes loaded.	Učitano recepata: {n}.
+	{n} files were refused (first: {file}: {code}).	Odbijeno datoteka: {n} (prva: {file}: {code}).
+	All categories	Sve kategorije
+	All tags	Sve oznake
+	{shown} of {total} recipes	{shown} od {total} recepata
+	Select a recipe	Izaberite recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ovaj recept animira {n} klipova ovim redosledom: {names}. Izaberite toliko klipova.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Izvorni tekst je ispravan; ovo je njegov pregled. Primena koristi recept iz biblioteke.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Sistemska podešavanja (root)
 	System Settings (root)…	Sistemska podešavanja (root)…
@@ -5542,3 +5572,97 @@ export.summary	Low	nizak
 	Foreground Recovery	Obnova prednjeg plana
 	Spill Compensation	Kompenzacija prelivanja
 	Translucent Screen Key	Providni ključ ekrana
+	Proxy and Preview	Proxy i pregled
+	Transcoding	Transkodiranje
+	New projects start with proxy creation on import	Novi projekti prave proxy pri uvozu
+	Proxy preset	Šablon za proxy
+	Make proxies only of clips wider than	Pravi proxy samo za klipove šire od
+	Proxy folder	Fascikla za proxy
+	Look for the proxies a camera wrote when importing	Pri uvozu traži proxy koje je zapisala kamera
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Prazna fascikla znači fasciklu Proxies pored medija. Prekidač koji uključuje proxy je na stranici Mediji. Postojeći projekti zadržavaju svoja podešavanja unosa.
+	Transcode preset	Šablon za transkodiranje
+	Offer a transcode for files only a supplementary backend opens	Ponudi transkodiranje datoteka koje otvara samo dodatni backend
+	Use the transcoded file in the project (the original stays on disk)	Koristi transkodiranu datoteku u projektu (original ostaje na disku)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 nikad ne transkodira sam: ponuda je red koji možete da zanemarite.
+	Transcode…	Transkodiraj…
+	Interface	Interfejs
+	Simple	Jednostavan
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Jednostavan prikazuje samo ploču Projekat, monitore i vremensku liniju; ostale ploče ostaju u meniju Prozor, a svaki meni i komanda rade kao u punom interfejsu.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: gornja datoteka je levo oko, desno oko je druga datoteka
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Audio kanali
+	Choose the film folder, the projector certificate and the KDM folder.	Izaberite fasciklu filma, sertifikat projektora i fasciklu za KDM.
+	Choose the location and the film name.	Izaberite lokaciju i naziv filma.
+	Choose the right-eye file.	Izaberite datoteku desnog oka.
+	Choose the video file.	Izaberite video datoteku.
+	Cinema	Bioskop
+	Create KDM	Napravi KDM
+	Create KDM…	Napravi KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP mehanizam
+	DCP made: {path}	DCP je napravljen: {path}
+	DCP standard	DCP standard
+	DCP with DCP-o-matic	DCP pomoću DCP-o-matic-a
+	DCP with DCP-o-matic…	DCP pomoću DCP-o-matic-a…
+	DCP-o-matic film folder	Fascikla filma DCP-o-matic-a
+	DCP-o-matic status is not known yet.	Stanje DCP-o-matic-a još nije poznato.
+	Disk space needed: about {size} (intermediate master and DCP)	Potreban prostor na disku: oko {size} (međumaster i DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Šifruj DCP (za reprodukciju su potrebni KDM-ovi)
+	Film name	Naziv filma
+	Formulation	Formulacija
+	Frame rate	Brzina kadrova
+	From the content	Iz sadržaja
+	Interop is the older packaging some cinema servers still need	Interop je starije pakovanje koje neki bioskopski serveri još uvek zahtevaju
+	KDM folder	Fascikla za KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Sačuvajte fasciklu filma DCP-o-matic-a: ključevi sadržaja nalaze se samo tu i svaki KDM se pravi iz nje.
+	Looked in: {dir}	Pretraženo u: {dir}
+	Make DCP	Napravi DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Nema dovoljno prostora na disku za međumaster i DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Neobavezno: .srt, .ssa, .ass ili DCP titlovi u .xml formatu
+	Optional: certificate files, separated by ;	Neobavezno: datoteke sertifikata, razdvojene znakom ;
+	Projector certificate	Sertifikat projektora
+	Publish	Objavi
+	Right eye	Desno oko
+	Starting DCP-o-matic…	Pokretanje DCP-o-matic-a…
+	The DCP is made by DCP-o-matic	DCP pravi DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic koji se isporučuje uz CFA4 nema alatku za KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic koji se isporučuje uz CFA4 nedostaje ili je oštećen.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ključevi sadržaja ostaju u fascikli filma; CFA4 ih nikada ne kopira niti prikazuje.
+	The engine did not start a job.	Mehanizam nije pokrenuo zadatak.
+	The film name; the DCP folder gets its ISDCF name	Naziv filma; fascikla DCP-a dobija svoj ISDCF naziv
+	This engine has no DCP-o-matic support.	Ovaj mehanizam ne podržava DCP-o-matic.
+	Trusted devices	Pouzdani uređaji
+	Turn off forensic marking of the picture	Isključi forenzičko označavanje slike
+	Turn off forensic marking of the sound	Isključi forenzičko označavanje zvuka
+	Valid for	Važi
+	Valid from	Važi od
+	Valid from now	Važi od sada
+	Video bit rate	Bitrejt videa
+	Video file	Video datoteka
+	Video files	Video datoteke
+	hours	sati
+	not enough	nije dovoljno
+	weeks	nedelja
+	years	godina
+	{count} KDMs made	Napravljeno KDM-ova: {count}
+	Cinema screen	Bioskopska sala
+	The 3D asset was relinked.	3D resurs je ponovo povezan.
+	All files are as imported.	Sve datoteke su kao pri uvozu.
+	Some files changed or are missing.	Neke datoteke su promenjene ili nedostaju.
+	Files the asset needs:	Datoteke koje resurs zahteva:
+	Not carried over from the file:	Nije preneto iz datoteke:
+	A: external EXR exchange	A: spoljna razmena EXR-a
+	B: native import	B: izvorni uvoz
+	H.264 (full size)	H.264 (puna veličina)
+	H.264, ¼ size	H.264, ¼ veličine
+	H.264, ½ size	H.264, ½ veličine
+	ProRes 422 HQ (full size)	ProRes 422 HQ (puna veličina)
+	ProRes 422 LT (full size)	ProRes 422 LT (puna veličina)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ veličine
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ veličine
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ veličine

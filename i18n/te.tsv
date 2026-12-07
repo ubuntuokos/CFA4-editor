@@ -5244,6 +5244,36 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	రెసిపీలు
+	Opening	ప్రారంభం
+	Outro	ముగింపు
+	Transition	పరివర్తన
+	Typography	టైపోగ్రఫీ
+	Camera	కెమెరా
+	Rhythm	లయ
+	Interaction	పరస్పర చర్య
+	UI entrance	ఇంటర్‌ఫేస్ ప్రవేశం
+	Data	డేటా
+	Position X	స్థానం X
+	Position Y	స్థానం Y
+	Scale width	స్కేల్ వెడల్పు
+	Scale height	స్కేల్ ఎత్తు
+	Draft	డ్రాఫ్ట్
+	In review	సమీక్షలో ఉంది
+	Approved	ఆమోదించబడింది
+	Nothing to preview	ప్రివ్యూ చేయడానికి ఏమీ లేదు
+	No recipe folder	రెసిపీ ఫోల్డర్ లేదు
+	Open folder…	ఫోల్డర్ తెరవండి…
+	Search recipes	రెసిపీలను వెతకండి
+	Apply to selected clips	ఎంచుకున్న క్లిప్‌లకు వర్తింపజేయండి
+	{n} recipes loaded.	{n} రెసిపీలు లోడ్ అయ్యాయి.
+	{n} files were refused (first: {file}: {code}).	{n} ఫైళ్లు తిరస్కరించబడ్డాయి (మొదటిది: {file}: {code}).
+	All categories	అన్ని వర్గాలు
+	All tags	అన్ని ట్యాగ్‌లు
+	{shown} of {total} recipes	{total} రెసిపీలలో {shown}
+	Select a recipe	ఒక రెసిపీని ఎంచుకోండి
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	ఈ రెసిపీ {n} క్లిప్‌లను ఈ క్రమంలో యానిమేట్ చేస్తుంది: {names}. అన్ని క్లిప్‌లను ఎంచుకోండి.
+	The source text is valid; this is its preview. Apply uses the library recipe.	మూల వచనం చెల్లుబాటు అవుతుంది; ఇది దాని ప్రివ్యూ. వర్తింపజేయడం లైబ్రరీలోని రెసిపీని ఉపయోగిస్తుంది.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
 	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…
@@ -5544,3 +5574,97 @@ export.summary	Low	తక్కువ
 	Foreground Recovery	ముందుభాగ పునరుద్ధరణ
 	Spill Compensation	స్పిల్ భర్తీ
 	Translucent Screen Key	అపారదర్శక స్క్రీన్ కీ
+	Proxy and Preview	ప్రాక్సీ మరియు ప్రివ్యూ
+	Transcoding	ట్రాన్స్‌కోడింగ్
+	New projects start with proxy creation on import	కొత్త ప్రాజెక్ట్‌లు దిగుమతి సమయంలో ప్రాక్సీలను సృష్టిస్తాయి
+	Proxy preset	ప్రాక్సీ ప్రీసెట్
+	Make proxies only of clips wider than	ఈ వెడల్పు కంటే ఎక్కువ వెడల్పున్న క్లిప్‌లకు మాత్రమే ప్రాక్సీలు సృష్టించండి
+	Proxy folder	ప్రాక్సీ ఫోల్డర్
+	Look for the proxies a camera wrote when importing	దిగుమతి సమయంలో కెమెరా రాసిన ప్రాక్సీలను వెతకండి
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	ఖాళీ ఫోల్డర్ అంటే మీడియా పక్కన ఉన్న Proxies ఫోల్డర్. ప్రాక్సీలను ఆన్ చేసే స్విచ్ మీడియా పేజీలో ఉంది. ఇప్పటికే ఉన్న ప్రాజెక్ట్‌లు తమ ఇంజెస్ట్ సెట్టింగ్‌లను ఉంచుకుంటాయి.
+	Transcode preset	ట్రాన్స్‌కోడ్ ప్రీసెట్
+	Offer a transcode for files only a supplementary backend opens	అదనపు బ్యాకెండ్ మాత్రమే తెరిచే ఫైళ్లకు ట్రాన్స్‌కోడ్‌ను సూచించండి
+	Use the transcoded file in the project (the original stays on disk)	ప్రాజెక్ట్‌లో ట్రాన్స్‌కోడ్ చేసిన ఫైల్‌ను ఉపయోగించండి (అసలు ఫైల్ డిస్క్‌లోనే ఉంటుంది)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ఎప్పుడూ తనంతట తానే ట్రాన్స్‌కోడ్ చేయదు: సూచన అనేది మీరు విస్మరించగల ఒక పంక్తి.
+	Transcode…	ట్రాన్స్‌కోడ్…
+	Interface	ఇంటర్‌ఫేస్
+	Simple	సరళ
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	సరళ మోడ్ ప్రాజెక్ట్ ప్యానెల్, మానిటర్లు మరియు టైమ్‌లైన్‌ను మాత్రమే చూపుతుంది; ఇతర ప్యానెల్‌లు విండో మెనూలో ఉంటాయి, ప్రతి మెనూ మరియు కమాండ్ పూర్తి మోడ్‌లో లాగే పనిచేస్తాయి.
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: పై ఫైల్ ఎడమ కన్ను, కుడి కన్ను రెండవ ఫైల్
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	ఆడియో ఛానెల్‌లు
+	Choose the film folder, the projector certificate and the KDM folder.	సినిమా ఫోల్డర్, ప్రొజెక్టర్ సర్టిఫికేట్, KDM ఫోల్డర్‌ను ఎంచుకోండి.
+	Choose the location and the film name.	స్థానాన్ని, సినిమా పేరును ఎంచుకోండి.
+	Choose the right-eye file.	కుడి కన్ను ఫైల్‌ను ఎంచుకోండి.
+	Choose the video file.	వీడియో ఫైల్‌ను ఎంచుకోండి.
+	Cinema	సినిమా థియేటర్
+	Create KDM	KDM సృష్టించండి
+	Create KDM…	KDM సృష్టించండి…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP ఇంజిన్
+	DCP made: {path}	DCP తయారైంది: {path}
+	DCP standard	DCP ప్రమాణం
+	DCP with DCP-o-matic	DCP-o-maticతో DCP
+	DCP with DCP-o-matic…	DCP-o-maticతో DCP…
+	DCP-o-matic film folder	DCP-o-matic సినిమా ఫోల్డర్
+	DCP-o-matic status is not known yet.	DCP-o-matic స్థితి ఇంకా తెలియదు.
+	Disk space needed: about {size} (intermediate master and DCP)	అవసరమైన డిస్క్ స్థలం: సుమారు {size} (మధ్యంతర మాస్టర్ మరియు DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCPని ఎన్‌క్రిప్ట్ చేయండి (ప్లే చేయడానికి KDMలు అవసరం)
+	Film name	సినిమా పేరు
+	Formulation	సూత్రీకరణ
+	Frame rate	ఫ్రేమ్ రేటు
+	From the content	కంటెంట్ నుండి
+	Interop is the older packaging some cinema servers still need	Interop అనేది కొన్ని సినిమా సర్వర్‌లకు ఇంకా అవసరమైన పాత ప్యాకేజింగ్
+	KDM folder	KDM ఫోల్డర్
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic సినిమా ఫోల్డర్‌ను భద్రపరచండి: కంటెంట్ కీలు అక్కడ మాత్రమే ఉంటాయి, ప్రతి KDM దాని నుండే తయారవుతుంది.
+	Looked in: {dir}	వెతికిన చోటు: {dir}
+	Make DCP	DCP తయారు చేయండి
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	మధ్యంతర మాస్టర్ మరియు DCP కోసం తగినంత డిస్క్ స్థలం లేదు.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	ఐచ్ఛికం: .srt, .ssa, .ass లేదా DCP సబ్‌టైటిల్ .xml
+	Optional: certificate files, separated by ;	ఐచ్ఛికం: సర్టిఫికేట్ ఫైళ్లు, ; తో వేరు చేయబడ్డాయి
+	Projector certificate	ప్రొజెక్టర్ సర్టిఫికేట్
+	Publish	ప్రచురించండి
+	Right eye	కుడి కన్ను
+	Starting DCP-o-matic…	DCP-o-matic ప్రారంభమవుతోంది…
+	The DCP is made by DCP-o-matic	DCPని DCP-o-matic తయారు చేస్తుంది
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4తో వచ్చే DCP-o-maticలో KDM సాధనం లేదు.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4తో వచ్చే DCP-o-matic లేదు లేదా పాడైంది.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	కంటెంట్ కీలు సినిమా ఫోల్డర్‌లోనే ఉంటాయి; CFA4 వాటిని ఎప్పుడూ కాపీ చేయదు, చూపదు.
+	The engine did not start a job.	ఇంజిన్ ఏ పనినీ ప్రారంభించలేదు.
+	The film name; the DCP folder gets its ISDCF name	సినిమా పేరు; DCP ఫోల్డర్‌కు దాని ISDCF పేరు వస్తుంది
+	This engine has no DCP-o-matic support.	ఈ ఇంజిన్ DCP-o-maticకి మద్దతు ఇవ్వదు.
+	Trusted devices	విశ్వసనీయ పరికరాలు
+	Turn off forensic marking of the picture	చిత్రం యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Turn off forensic marking of the sound	ధ్వని యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Valid for	చెల్లుబాటు కాలం
+	Valid from	చెల్లుబాటు ప్రారంభం
+	Valid from now	ఇప్పటి నుండి చెల్లుబాటు
+	Video bit rate	వీడియో బిట్ రేటు
+	Video file	వీడియో ఫైల్
+	Video files	వీడియో ఫైళ్లు
+	hours	గంటలు
+	not enough	సరిపోదు
+	weeks	వారాలు
+	years	సంవత్సరాలు
+	{count} KDMs made	{count} KDMలు తయారయ్యాయి
+	Cinema screen	సినిమా తెర
+	The 3D asset was relinked.	3D ఆస్తి మళ్లీ లింక్ చేయబడింది.
+	All files are as imported.	అన్ని ఫైళ్లు దిగుమతి చేసినట్లే ఉన్నాయి.
+	Some files changed or are missing.	కొన్ని ఫైళ్లు మారాయి లేదా లేవు.
+	Files the asset needs:	ఆస్తికి అవసరమైన ఫైళ్లు:
+	Not carried over from the file:	ఫైల్ నుండి తీసుకురాలేదు:
+	A: external EXR exchange	A: బాహ్య EXR మార్పిడి
+	B: native import	B: స్థానిక దిగుమతి
+	H.264 (full size)	H.264 (పూర్తి పరిమాణం)
+	H.264, ¼ size	H.264, ¼ పరిమాణం
+	H.264, ½ size	H.264, ½ పరిమాణం
+	ProRes 422 HQ (full size)	ProRes 422 HQ (పూర్తి పరిమాణం)
+	ProRes 422 LT (full size)	ProRes 422 LT (పూర్తి పరిమాణం)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ పరిమాణం
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ పరిమాణం
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ పరిమాణం

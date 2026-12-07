@@ -1,7 +1,9 @@
 # CFA4-PY-TYPING-001 – A Python-kód típusellenőrzése (mypy strict) blokkoló CI-kapuvá
 
-**Verzió:** 1.0 (jóváhagyva)
-**Dátum:** 2026-11-12
+**Verzió:** 1.1 (jóváhagyva: a tulajdonos 2026-12-07-én; az 1.0 2026-11-12-én jóváhagyva)
+**Dátum:** 2026-12-07 (1.1-javaslat: 2026-12-06; 1.0: 2026-11-12)
+**Tároló:** `ubuntuokos/CFA4-editor` (az 1.0 a megszűnt `ubuntuokos/CinemaFundArchitecture4`
+tárolóban készült; az ott kiadott PR-számok, pl. #1106, az új tárolóban nem élő hivatkozások, lásd 0.2)
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Állapot:** a tulajdonos (`ubuntuokos`) 2026-11-12-én kérte a tervet, miután a #1106 (a #1090
 javított változata) a `mypy`-t felvette a `dev` csoportba és a lockfájlba, de CI-kapuvá nem
@@ -14,6 +16,57 @@ munkát külön munkamenet végzi (D5); a T0 a #1106 beolvasztása után indulha
 GUI-tesztek), [`CFA4-QT6-FINISH-001`](CFA4-QT6-FINISH-001.md) (a Qt6 GUI befejezése),
 [`docs/development/linux.md`](../development/linux.md) (`.venv`, `--require-hashes`),
 `pyproject.toml` `[tool.mypy]` (#1106), `requirements/linux-amd64.txt`
+
+---
+
+## 0. Változások az 1.0-hoz képest (1.1)
+
+Az 1.1 nem változtat a célon, az elveken és a fázisok tartalmán. Csak rögzíti azt, ami az 1.0
+óta történt, és amit eddig csak a beszélgetések és a projektmemória őriztek, mert a korábbi
+tároló megszűnt. A II–IX. fejezet az 1.0 szövege; a változott sorok mellett „(1.1)” jelölés áll.
+
+### 0.1 Állapot (ellenőrizve a `CFA4-editor` `main` ágán, `f57c0347`, 2026-12-06)
+
+| Fázis | Állapot | Bizonyíték a `main`-en |
+|---|---|---|
+| T0 | **kész** | `.github/workflows/cfa4-gate.yml` „Python typing (mypy)” feladat; `scripts/ci/check-mypy-ratchet.py`; `python/tests/test_mypy_ratchet.py` (5 teszt zöld); `CLAUDE.md` Python / Qt sor |
+| T0b | **kész** | `docs/audit/CFA4-PY-TYPING-001-T0b-2026-11-12.md` (312 gyanús hely, K1–K7; az `docs/audit/README.md` ezt indexeli) |
+| K1 (a T0b-ből, D6) | **kész** | `edge_time()` a `python/cfa4_qt/panels/timeline.py`-ban; regressziós teszt: `python/tests/test_qt_timeline_edges.py` |
+| T1 | **kész** | a `cfa4_devtools` egyik modulja sincs a kivétellistán, a mypy strict hibátlan |
+| T2 | nem indult (D8, D9) | – |
+| T3 | nem indult (D8) | – |
+| T4a | **kész** | a 12 nem-Qt tesztmodul lekerült a kivétellistáról (`867eb6ec`) |
+| T4b | **kész** | 3 `cfa4_devtools`-teszt strict-tiszta (`e0187b00`), a lista 89 → 86 |
+| T4 maradéka | nem indult (D8) | a listán maradt tesztek mind Qt-t importálnak |
+| T5 | nem indult (D8) | – |
+| T6, T7 | nem indult | – |
+
+**Mérés (2026-12-06):** `mypy python` (strict, `pyproject.toml`) → `Success: no issues found in 259
+source files`. A kivétellistán **86 modul** van: 67 `cfa4_qt.*` modul és 19 teszt
+(köztük a `test_qt_gui`). Nyitott PR vagy ág ehhez a tervhez a `CFA4-editor`-ban nincs.
+
+### 0.2 Az 1.0-ban és a commitokban szereplő PR-számok
+
+Ezek a megszűnt tároló számai. A munka a teljes git-történettel átkerült, a commitüzenetekben
+megtalálhatók: #1106 (mypy-konfiguráció, lockfájl), #1121 (T0b), #1122 (T1), #1137 (T0),
+#1182 (K1), #1183 (T4a), #1218 (a K1 és a T4a kötege), #1302 (T4b, csak a projektmemóriából;
+a commit `e0187b00` megvan, a PR-szám a gitben nem). Az új tárolóban a `#` hivatkozások más PR-okra
+mutatnak, ezért a tervben ezek csak történeti azonosítók.
+
+### 0.3 Új döntések: D9, D10 (a tulajdonos 2026-11-15-i döntéskártyája)
+
+A T2 (a `cfa4_qt` nem-panel fájljai) is csak a Qt6 GUI tesztelése után indul. A T4 részekre
+vált (T4a, T4b, és a maradék T4c), mert minden fázis és részfázis külön ágon, külön PR-ban készül (D10). Lásd VII. D9, D10.
+
+### 0.4 Rendezendő: két T0b-jelentés
+
+A `docs/audit/` mappában két T0b-jelentés van:
+- `CFA4-PY-TYPING-001-T0b-2026-11-12.md` (280 sor; 312 hely, K1–K7; indexelve, a #1121 tartalma);
+- `CFA4-PY-TYPING-001-T0B-2026-11-13.md` (96 sor; 735 hiba, 205 átnézett hely, „2 rejtett
+  kockázat”; nincs indexelve, a tároló-áthozatali commitban jelent meg, a forrása bizonytalan).
+
+Döntés (D11, a tulajdonos 2026-12-07-én a javaslatot jóváhagyta): a 2026-11-12-es marad az érvényes
+T0b-jelentés; a 2026-11-13-as egy párhuzamos változat, amelyet egy külön, egytémás PR töröl.
 
 ---
 
@@ -158,6 +211,9 @@ tükrözi, nem ütemezést.
 | **T2** | `cfa4_qt/*.py` (nem panel): 14 fájl, köztük `main_window.py` (62), `control.py` (31) | 124 | T0 |
 | **T3** | `cfa4_qt/panels/`: 52 fájl. A Qt-metódus-elfedések átnevezése (II.3), a `_FrameViewBase`-hez hasonló alaposztályok deklarálása (II.4), a `None`-ellenőrzések. Fájlcsoportonként külön PR. | 568 | T0, T2 (közös típusok); ütközés a Qt6-munkával (VIII) |
 | **T4** | `python/tests/` a `test_qt_gui.py` nélkül: 33 fájl | 448 | T0; részben T1–T3 (a tesztelt kód típusai) |
+| T4a (1.1) | a 12 Qt-független tesztfájl (kész) | – | T0 |
+| T4b (1.1) | a 3 `cfa4_devtools`-teszt (kész) | – | T0, T1 |
+| T4c (1.1) | a maradék 18 Qt-t importáló teszt (a `test_qt_gui.py` nélkül) | – | T0; T2–T3; D8 |
 | **T5** | `python/tests/test_qt_gui.py` | 2281 | T3; a Qt GUI-tesztek blokkoló állapota (coordination.md §3.4) |
 | **T6** | Lezárás: a kivétellista törlése, a mypy-kapu a teljes `python/`-ra strict. | 0 | T1–T5 |
 | **T7** | Karbantartás: a `mypy` és a PySide6 frissítése (Dependabot `pip` csoport) a kapuval együtt; frissítéskor az új hibák javítása vagy indokolt elnémítása ugyanabban a PR-ban. Opcionálisan a ruff `ANN` szabályai az annotációk meglétére (gyorsabb visszajelzés, mint a mypy). | – | T0 |
@@ -177,6 +233,8 @@ kell. Ezért:
 - a T1 (`cfa4_devtools`, Qt-független) ütközés nélkül bármikor mehet; az indításáról a tulajdonos
   dönt;
 - a tesztelés közben talált valódi összeomlásokat a Qt6-munkamenet javítja (D6).
+- (1.1) **D9, 2026-11-15:** a T2 is a Qt6 tesztelése után indul; addig új T-lépés nem indul.
+  (1.1) A Qt6 tesztelésének lezárását a tulajdonos jelzi, és ez indítja a T2-t.
 
 Amit a terv a döntéshez jelezett:
 - A **T0** önállóan, kis kockázattal elvégezhető, és azonnal megvédi a már hibátlan fájlokat.
@@ -186,7 +244,7 @@ Amit a terv a döntéshez jelezett:
 - A nyitott PR-ok száma ma 30 fölött van (coordination.md §2.6); új PR-t a tulajdonos kérésére
   nyit a munkamenet.
 
-## VII. Döntések (2026-11-12, mind eldöntve)
+## VII. Döntések (1.0: 2026-11-12; 1.1: D9–D11)
 
 | # | Kérdés | Döntés (a tulajdonos 2026-11-12-én a javaslatokat jóváhagyta) |
 |---|---|---|
@@ -198,6 +256,9 @@ Amit a terv a döntéshez jelezett:
 | D6 | A IV.4 szerinti valódi hibák javítása megvárja-e a fázist? | **Nem kell megvárnia**: a never crash szabály miatt a talált összeomlási hibák külön, előre bekerülhetnek. |
 | D7 | A T0 kapuja a Qt6 tesztelése alatt blokkoló legyen, vagy csak jelentést adjon (és a teszt után váljon blokkolóvá)? | **Blokkoló.** A ma hibás fájlok a kivétellistán vannak, így a Qt6-javításokat nem akadályozza; csak az új fájloknak kell hibátlannak lenniük. |
 | D8 | Mikor javítsunk: most vagy a Qt6 tesztelése után? | **Eldöntve (tulajdonos, 2026-11-12):** most T0 és T0b, a T2–T5 a Qt6 tesztelése után (VI). |
+| D9 (1.1) | A T2 (Qt-kód, de nem panel) indulhat-e a Qt6 tesztelése előtt? | **Eldöntve (tulajdonos, 2026-11-15, döntéskártya):** nem, a T2 is a Qt6 tesztelése után. |
+| D10 (1.1) | Hogyan bontjuk a munkát PR-okra? | **Eldöntve (tulajdonos, 2026-11-12):** minden fázis és részfázis külön ágon, külön PR-ban; a kész PR-t a gazda olvasztja be. |
+| D11 (1.1) | Melyik T0b-jelentés az érvényes (0.4)? | **Eldöntve (tulajdonos, 2026-12-07, a javaslat szerint):** a 2026-11-12-es; a 2026-11-13-as egy külön PR-ban törlődik. |
 
 ## VIII. Kockázatok
 

@@ -337,6 +337,7 @@ badge (`project.item.<id>.proxy`).
 | Command | Menu | |
 |---|---|---|
 | `media.createProxies {items?, preset?, destination?, attach?=true, wait?}` | Clip ▸ Proxy ▸ Create Proxies… | background job; attaches when done |
+| `media.transcode {items?, preset?, destination?, replace?, wait?}` | Clip ▸ Proxy | A background transcode with the CFA4 encoders (preset `prores_lt` / `prores_hq` / `h264`, from Settings ▸ Transcoding); output in `<media folder>/Transcoded` unless `destination`; the original stays on disk; with `replace` (default Settings ▸ Transcoding ▸ replace in project) the clip points at the transcode afterwards. `file.import` answers `transcodeOffer: [item]` for clips only a supplementary backend opened, when the setting asks for an offer. |
 | `media.attachProxies {item, path}` / `{items, paths}` | Attach Proxies… | duration within one frame and the same frame rate are required; size and aspect may differ |
 | `media.detachProxies {items?}` | Detach Proxies | |
 | `media.reconnectFullRes {item, path}` | Reconnect Full Resolution Media… | link the full-resolution file of a clip that has a proxy |

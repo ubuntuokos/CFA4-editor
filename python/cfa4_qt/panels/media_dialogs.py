@@ -456,6 +456,13 @@ class CreateProxiesDialog(_Dialog):
         row.addWidget(self.button("proxies.ok", N_("OK"), self.ok, accent=True))
         row.addStretch(1)
         self.lay.addLayout(row)
+        # Settings ▸ Proxy and Preview ▸ Proxy preset is the preset the dialog starts with
+        self.run("prefs.get", {"key": "proxy.preset"}, self._start_preset, lambda _m: self._start_preset(None))
+
+    def _start_preset(self, value: Any) -> None:
+        value = value.get("value", value) if isinstance(value, dict) else value
+        if isinstance(value, str) and value:
+            self.preset = value
         self.run("media.proxyPresets", {}, self._set_presets)
 
     def _set_presets(self, presets: Any) -> None:

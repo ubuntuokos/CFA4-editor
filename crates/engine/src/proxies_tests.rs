@@ -100,6 +100,8 @@ fn ingest_copies_and_creates_proxies_on_import() {
     make_movie(&a, DemoScene::Forest, W, H, 8);
     let dest = root.join("Ingest");
     let mut s = Session::default();
+    // these clips are narrower than the default Settings ▸ Proxy and Preview width
+    s.prefs.proxy.min_width = 0;
     s.execute(
         "project.ingestSettings",
         json!({"enabled": true, "action": "copyAndCreateProxies", "destination": dest.to_string_lossy(), "preset": "h264_quarter"}),
@@ -148,6 +150,7 @@ fn check_ingest_collision(action: &str) {
     let existing_bytes = b"existing destination must survive ingest";
     std::fs::write(&existing, existing_bytes).unwrap();
     let mut s = Session::default();
+    s.prefs.proxy.min_width = 0;
     s.execute("project.ingestSettings", json!({"enabled": true, "action": action, "destination": dest.to_string_lossy(), "preset": "prores_proxy_half"}))
         .unwrap();
     let result = s.execute("file.import", json!({"paths": paths.iter().map(|p| p.to_string_lossy()).collect::<Vec<_>>()})).unwrap();
@@ -373,5 +376,52 @@ fn render_previews_ignore_proxies() {
     let f = s.previews.frame(&s.media, &s.project, seq, 4, 1.0).expect("frame 4 has a preview");
     let q = psnr(&f.to_rgba8(), &full.2);
     assert!(q > 30.0, "preview rendered from full-resolution media, not the (different) proxy: {q:.1} dB");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// Ingest makes proxies only of clips wider than Settings ▸ Proxy and Preview ▸ minimum width.
+#[test]
+fn ingest_proxies_only_clips_wider_than_the_minimum_width() {
+    let root = tmp_dir("proxy-ingest-minwidth");
+    let a = root.join("A001.mov");
+    make_movie(&a, DemoScene::Forest, W, H, 6);
+    let mut s = Session::default();
+    s.execute("project.ingestSettings", json!({"enabled": true, "action": "createProxies", "preset": "h264_quarter"})).unwrap();
+    assert_eq!(s.prefs.proxy.min_width, 1920);
+    let r = s.execute("file.import", json!({"paths": [a.to_string_lossy()]})).unwrap();
+    assert!(r["ingest"]["job"].is_null(), "a {W}-pixel clip is under the default minimum width: {r}");
+    // a minimum just under the clip's width makes its proxy
+    s.execute("prefs.set", json!({"key": "proxy.minWidth", "value": W - 1})).unwrap();
+    let b = root.join("A002.mov");
+    make_movie(&b, DemoScene::Aurora, W, H, 6);
+    let r = s.execute("file.import", json!({"paths": [b.to_string_lossy()]})).unwrap();
+    assert!(r["ingest"]["job"]["job"].as_u64().is_some(), "{r}");
+    // the width itself is not wider than the minimum
+    s.execute("prefs.set", json!({"key": "proxy.minWidth", "value": W})).unwrap();
+    let c = root.join("A003.mov");
+    make_movie(&c, DemoScene::Plasma, W, H, 6);
+    let r = s.execute("file.import", json!({"paths": [c.to_string_lossy()]})).unwrap();
+    assert!(r["ingest"]["job"].is_null(), "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// `media.transcode` takes the preset from Settings ▸ Transcoding and keeps the original file;
+/// with `replace` off the project keeps pointing at it.
+#[test]
+fn transcode_uses_the_settings_preset_and_keeps_the_original() {
+    let root = tmp_dir("transcode-cmd");
+    let a = root.join("a.mov");
+    make_movie(&a, DemoScene::Aurora, W, H, 6);
+    let (mut s, items, _) = session_with(&[&a]);
+    s.execute("prefs.set", json!({"values": {"transcode.preset": "h264", "transcode.replaceInProject": false}})).unwrap();
+    assert!(s.execute("media.transcode", json!({"items": [items[0].0], "preset": "h264_half"})).is_err(), "a proxy preset is not a transcode preset");
+    let r = s.execute("media.transcode", json!({"items": [items[0].0], "wait": true})).unwrap();
+    assert_eq!(r["preset"], "h264");
+    let out = r["outputs"][0]["path"].as_str().unwrap().to_string();
+    assert!(out.ends_with("a.mp4") && out.contains("Transcoded"), "{out}");
+    s.poll_persistence();
+    assert!(a.exists() && std::path::Path::new(&out).exists());
+    let m = s.project.item(items[0]).unwrap().as_media().unwrap();
+    assert_eq!(m.media, cfa4_project::MediaRef::File { path: a.to_string_lossy().into_owned() }, "replaceInProject is off");
     let _ = std::fs::remove_dir_all(&root);
 }

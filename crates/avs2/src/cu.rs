@@ -2520,7 +2520,8 @@ fn read_block_coeffs(
                         if l != 0 {
                             break;
                         }
-                        level += 1 << golomb;
+                        // a damaged stream can add up to 2^31 here: saturate instead of overflowing
+                        level = level.saturating_add(1 << golomb);
                         golomb += 1;
                     }
                     let mut bin = 0i32;
@@ -2545,10 +2546,10 @@ fn read_block_coeffs(
                     if n >= 6 {
                         break;
                     }
-                    abs5 += runlevel[k].0.abs();
+                    abs5 = abs5.saturating_add(runlevel[k].0.saturating_abs());
                     n += 1;
                 }
-                abs5 = (abs5 + level) >> 1;
+                abs5 = abs5.saturating_add(level) >> 1;
                 let run_ctx = ctx.run + abs5.clamp(0, 2) as usize * 11;
                 let run = if pos > 0 { read_run(aec, run_ctx, pos, one_cg, first_cg, luma, dc_diag) } else { 0 };
                 if aec.bit_error {

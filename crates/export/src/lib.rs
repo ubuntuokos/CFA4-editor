@@ -613,6 +613,13 @@ pub struct ExportSettings {
     /// (empty = the bundled Inter Regular, SIL OFL 1.1).
     #[serde(default)]
     pub dcp_subtitle_font: String,
+    /// Depth of the subtitles of a stereoscopic 3D DCP (SMPTE ST 428-7:2014 `Zposition`, ST 429-10
+    /// package): the distance between the eyes' text as a percentage of the picture width, from
+    /// -100 to 100; positive is behind the screen, negative in front. `None`: no depth, the
+    /// reel is written in the 2010 namespace; with a value the reel uses the 2014 namespace.
+    /// Needs `dcp_subtitles` and `dcp_stereo`.
+    #[serde(default)]
+    pub dcp_subtitle_depth: Option<f64>,
     /// IMF: reversible (lossless) JPEG 2000 instead of the lossy IMF profile.
     #[serde(default)]
     pub imf_lossless: bool,
@@ -963,6 +970,7 @@ impl Default for ExportSettings {
             dcp_subtitles: false,
             dcp_subtitle_language: String::new(),
             dcp_subtitle_font: String::new(),
+            dcp_subtitle_depth: None,
             imf_lossless: false,
             imf_content_kind: String::new(),
             imf_timed_text_kind: String::new(),

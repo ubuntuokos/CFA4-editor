@@ -31,6 +31,7 @@ pub mod dcp_package;
 pub mod dcp_repair;
 pub mod dcp_validation;
 mod dcpomatic;
+mod dcpomatic_export;
 pub mod delivery_check;
 pub mod demo;
 pub mod dialog_defaults;
@@ -77,6 +78,7 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 mod raw_adapter;
+pub mod recipes;
 mod redline;
 pub mod relink;
 pub mod remix;
@@ -573,6 +575,8 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// The recipe library the panel searches (`recipe.*` commands; F5).
+    pub recipes: cfa4_recipe::Registry,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
@@ -699,6 +703,7 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            recipes: Default::default(),
             trim_play: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
@@ -1684,6 +1689,8 @@ mod project_panel_tests;
 mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
+#[cfg(test)]
+mod recipes_tests;
 #[cfg(test)]
 mod relink_tests;
 #[cfg(test)]

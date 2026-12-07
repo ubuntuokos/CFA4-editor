@@ -56,6 +56,10 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
+    /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
+    /// and menus are the same in both; the Qt GUI changes the workspace.
+    pub interface_mode: String,
     /// Most recently opened / saved projects (newest first; not shown in the dialog).
     pub recent_projects: Vec<String>,
 }
@@ -79,6 +83,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
     }
@@ -787,6 +792,54 @@ impl ProjectDefaultsPrefs {
     }
 }
 
+/// Settings ▸ Media & Playback ▸ Proxy and Preview (CFA4-SETTINGS-PAGES-001 P3): the defaults of
+/// new projects' Ingest Settings and of the proxy commands. `media.enableProxies` stays on the
+/// Media page. Existing projects do not change.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProxyPrefs {
+    /// A new project starts with ingest on and the action "create proxies".
+    pub new_project_ingest: bool,
+    /// A proxy preset id ([`crate::proxies::PRESETS`]).
+    pub preset: String,
+    /// Ingest makes proxies only of clips wider than this many pixels; 0 = every clip.
+    pub min_width: u32,
+    /// The new project's ingest destination; empty = `<media folder>/Proxies`.
+    pub destination: String,
+    /// Importing looks for the proxies a camera wrote next to its clips (`media.findCameraProxies`).
+    pub find_camera_proxies: bool,
+}
+
+impl Default for ProxyPrefs {
+    fn default() -> Self {
+        Self {
+            new_project_ingest: false,
+            preset: crate::proxies::DEFAULT_PROXY_PRESET.into(),
+            min_width: 1920,
+            destination: String::new(),
+            find_camera_proxies: true,
+        }
+    }
+}
+
+/// Settings ▸ Media & Playback ▸ Transcoding (CFA4-SETTINGS-PAGES-001 P4).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TranscodePrefs {
+    /// A transcode preset id ([`crate::proxies::PRESETS`], the full-size ones).
+    pub preset: String,
+    /// Importing a file only a supplementary backend opens offers a transcode (never starts one).
+    pub offer_for_backend_media: bool,
+    /// A finished transcode replaces the clip's file in the project; the original stays on disk.
+    pub replace_in_project: bool,
+}
+
+impl Default for TranscodePrefs {
+    fn default() -> Self {
+        Self { preset: crate::proxies::DEFAULT_TRANSCODE_PRESET.into(), offer_for_backend_media: true, replace_in_project: true }
+    }
+}
+
 /// Settings ▸ Media Analysis & Transcription.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -1219,6 +1272,7 @@ const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll",
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
+const INTERFACE_MODES: &[(&str, &str)] = &[("full", "Full"), ("simple", "Simple")];
 const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
 const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
 /// The built-in progressive sequence profiles a new project can start with (the descriptions of
@@ -1250,6 +1304,15 @@ pub const PROJECT_PRESETS: &[(&str, &str)] = &[
     ("Vertical HD 1080x1920 30 fps", "Vertical HD 1080x1920 30 fps"),
     ("Square 1080x1080 30 fps", "Square 1080x1080 30 fps"),
 ];
+pub const PROXY_PRESETS: &[(&str, &str)] = &[
+    ("prores_proxy_quarter", "ProRes 422 Proxy, ¼ size"),
+    ("prores_proxy_half", "ProRes 422 Proxy, ½ size"),
+    ("prores_lt_half", "ProRes 422 LT, ½ size"),
+    ("h264_quarter", "H.264, ¼ size"),
+    ("h264_half", "H.264, ½ size"),
+];
+pub const TRANSCODE_PRESETS: &[(&str, &str)] =
+    &[("prores_lt", "ProRes 422 LT (full size)"), ("prores_hq", "ProRes 422 HQ (full size)"), ("h264", "H.264 (full size)")];
 const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("96000", "96000")];
 const PROJECT_MASTER: &[(&str, &str)] = &[("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1")];
 const PROJECT_PREVIEW: &[(&str, &str)] = &[("ProRes 422", "Apple ProRes 422")];
@@ -1362,6 +1425,10 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
+            Row::Note(
+                "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
+            ),
         ],
     },
     Category {
@@ -1713,6 +1780,32 @@ static CATEGORIES: &[Category] = &[
             f("projectDefaults.audioTracks", "Audio tracks", int(0.0, 256.0, ""), true),
             f("projectDefaults.previewCodec", "Preview codec", Kind::Choice(PROJECT_PREVIEW), true),
             Row::Note("A new sequence starts with these values. Sequences that exist, and project files you open, do not change."),
+        ],
+    },
+    Category {
+        id: "proxy",
+        group: "media",
+        title: "Proxy and Preview",
+        rows: &[
+            b("proxy.newProjectIngest", "New projects start with proxy creation on import", true),
+            f("proxy.preset", "Proxy preset", Kind::Choice(PROXY_PRESETS), true),
+            f("proxy.minWidth", "Make proxies only of clips wider than", int(0.0, 8192.0, "px"), true),
+            f("proxy.destination", "Proxy folder", Kind::Path, true),
+            b("proxy.findCameraProxies", "Look for the proxies a camera wrote when importing", true),
+            Row::Note(
+                "An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.",
+            ),
+        ],
+    },
+    Category {
+        id: "transcode",
+        group: "media",
+        title: "Transcoding",
+        rows: &[
+            f("transcode.preset", "Transcode preset", Kind::Choice(TRANSCODE_PRESETS), true),
+            b("transcode.offerForBackendMedia", "Offer a transcode for files only a supplementary backend opens", true),
+            b("transcode.replaceInProject", "Use the transcoded file in the project (the original stays on disk)", true),
+            Row::Note("CFA4 never transcodes by itself: an offer is a line you can ignore."),
         ],
     },
     Category {

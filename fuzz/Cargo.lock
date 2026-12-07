@@ -321,6 +321,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-dsd"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-dts"
 version = "0.10.0"
 dependencies = [
@@ -413,6 +420,7 @@ dependencies = [
  "cfa4-dirac",
  "cfa4-dng",
  "cfa4-dnx",
+ "cfa4-dsd",
  "cfa4-dts",
  "cfa4-dv",
  "cfa4-dvbsub",
@@ -457,6 +465,7 @@ dependencies = [
  "cfa4-pgs",
  "cfa4-project",
  "cfa4-prores",
+ "cfa4-qcelp",
  "cfa4-qdm2",
  "cfa4-qdmc",
  "cfa4-realaudio",
@@ -798,6 +807,13 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "rayon",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-qcelp"
+version = "0.10.0"
+dependencies = [
  "thiserror",
 ]
 

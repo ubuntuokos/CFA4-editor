@@ -5249,6 +5249,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	レシピ
+	Opening	オープニング
+	Outro	アウトロ
+	Transition	トランジション
+	Typography	タイポグラフィ
+	Camera	カメラ
+	Rhythm	リズム
+	Interaction	インタラクション
+	UI entrance	UI の登場
+	Data	データ
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	スケール幅
+	Scale height	スケール高さ
+	Draft	下書き
+	In review	レビュー中
+	Approved	承認済み
+	Nothing to preview	プレビューするものがありません
+	No recipe folder	レシピフォルダーがありません
+	Open folder…	フォルダーを開く…
+	Search recipes	レシピを検索
+	Apply to selected clips	選択したクリップに適用
+	{n} recipes loaded.	{n} 件のレシピを読み込みました。
+	{n} files were refused (first: {file}: {code}).	{n} 個のファイルが拒否されました（最初: {file}: {code}）。
+	All categories	すべてのカテゴリ
+	All tags	すべてのタグ
+	{shown} of {total} recipes	{total} 件中 {shown} 件のレシピ
+	Select a recipe	レシピを選択してください
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	このレシピは {n} 個のクリップを次の順にアニメーションさせます: {names}。その数のクリップを選択してください。
+	The source text is valid; this is its preview. Apply uses the library recipe.	ソーステキストは有効です。これはそのプレビューです。適用にはライブラリのレシピが使われます。
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	システム設定（root）
 	System Settings (root)…	システム設定（root）…
@@ -5549,3 +5579,97 @@
 	Foreground Recovery	前景の復元
 	Spill Compensation	スピル補正
 	Translucent Screen Key	半透明スクリーンキー
+	Proxy and Preview	プロキシとプレビュー
+	Transcoding	トランスコード
+	New projects start with proxy creation on import	新規プロジェクトは読み込み時にプロキシを作成する
+	Proxy preset	プロキシのプリセット
+	Make proxies only of clips wider than	次の幅より広いクリップのみプロキシを作成
+	Proxy folder	プロキシのフォルダー
+	Look for the proxies a camera wrote when importing	読み込み時にカメラが書き出したプロキシを探す
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空のフォルダーはメディアの隣の Proxies フォルダーを意味します。プロキシを有効にするスイッチは「メディア」ページにあります。既存のプロジェクトは取り込み設定を維持します。
+	Transcode preset	トランスコードのプリセット
+	Offer a transcode for files only a supplementary backend opens	補助バックエンドでのみ開けるファイルにトランスコードを提案する
+	Use the transcoded file in the project (the original stays on disk)	プロジェクトでトランスコード後のファイルを使う (元のファイルはディスクに残ります)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 が自動でトランスコードすることはありません。提案は無視できる一行です。
+	Transcode…	トランスコード…
+	Interface	インターフェース
+	Simple	シンプル
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	シンプルでは、プロジェクトパネル、モニター、タイムラインだけを表示します。他のパネルは「ウィンドウ」メニューに残り、すべてのメニューとコマンドはフルと同じように動作します。
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: 上のファイルが左目で、右目は2つ目のファイルです
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	オーディオチャンネル
+	Choose the film folder, the projector certificate and the KDM folder.	映画フォルダー、プロジェクターの証明書、KDM フォルダーを選択してください。
+	Choose the location and the film name.	場所と映画の名前を選択してください。
+	Choose the right-eye file.	右目のファイルを選択してください。
+	Choose the video file.	ビデオファイルを選択してください。
+	Cinema	映画館
+	Create KDM	KDM を作成
+	Create KDM…	KDM を作成…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP エンジン
+	DCP made: {path}	DCP を作成しました: {path}
+	DCP standard	DCP 規格
+	DCP with DCP-o-matic	DCP-o-matic で DCP を作成
+	DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	DCP-o-matic film folder	DCP-o-matic の映画フォルダー
+	DCP-o-matic status is not known yet.	DCP-o-matic の状態はまだ分かっていません。
+	Disk space needed: about {size} (intermediate master and DCP)	必要なディスク容量: 約 {size}（中間マスターと DCP）
+	Encrypt the DCP (KDMs are needed to play it)	DCP を暗号化する（再生には KDM が必要です）
+	Film name	映画名
+	Formulation	定式化
+	Frame rate	フレームレート
+	From the content	コンテンツから
+	Interop is the older packaging some cinema servers still need	Interop は、一部の映画館サーバーがいまだに必要とする旧式のパッケージ形式です
+	KDM folder	KDM フォルダー
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic の映画フォルダーを保管してください。コンテンツキーはそこにしかなく、すべての KDM はそこから作られます。
+	Looked in: {dir}	検索場所: {dir}
+	Make DCP	DCP を作成
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	中間マスターと DCP に必要なディスク容量が足りません。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	任意: .srt、.ssa、.ass、または DCP 字幕の .xml
+	Optional: certificate files, separated by ;	任意: 証明書ファイル（; で区切る）
+	Projector certificate	プロジェクターの証明書
+	Publish	公開
+	Right eye	右目
+	Starting DCP-o-matic…	DCP-o-matic を起動しています…
+	The DCP is made by DCP-o-matic	DCP は DCP-o-matic によって作成されます
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 に付属の DCP-o-matic には KDM ツールがありません。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 に付属の DCP-o-matic が見つからないか、破損しています。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	コンテンツキーは映画フォルダーに残り、CFA4 がコピーしたり表示したりすることはありません。
+	The engine did not start a job.	エンジンがジョブを開始しませんでした。
+	The film name; the DCP folder gets its ISDCF name	映画の名前。DCP フォルダーには ISDCF 名が付きます
+	This engine has no DCP-o-matic support.	このエンジンは DCP-o-matic に対応していません。
+	Trusted devices	信頼済みデバイス
+	Turn off forensic marking of the picture	映像のフォレンジックマーキングをオフにする
+	Turn off forensic marking of the sound	音声のフォレンジックマーキングをオフにする
+	Valid for	有効期間
+	Valid from	有効開始
+	Valid from now	今から有効
+	Video bit rate	ビデオビットレート
+	Video file	ビデオファイル
+	Video files	ビデオファイル
+	hours	時間
+	not enough	不足
+	weeks	週間
+	years	年
+	{count} KDMs made	KDM を {count} 件作成しました
+	Cinema screen	上映室
+	The 3D asset was relinked.	3Dアセットを再リンクしました。
+	All files are as imported.	すべてのファイルは読み込み時のままです。
+	Some files changed or are missing.	変更または欠落しているファイルがあります。
+	Files the asset needs:	アセットに必要なファイル:
+	Not carried over from the file:	ファイルから引き継がれなかった項目:
+	A: external EXR exchange	A: 外部EXR交換
+	B: native import	B: ネイティブ読み込み
+	H.264 (full size)	H.264（フルサイズ）
+	H.264, ¼ size	H.264、¼サイズ
+	H.264, ½ size	H.264、½サイズ
+	ProRes 422 HQ (full size)	ProRes 422 HQ（フルサイズ）
+	ProRes 422 LT (full size)	ProRes 422 LT（フルサイズ）
+	ProRes 422 LT, ½ size	ProRes 422 LT、½サイズ
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy、¼サイズ
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy、½サイズ

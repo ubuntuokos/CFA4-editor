@@ -69,6 +69,7 @@ PANELS = (
     PanelEntry(N_("Progress")),
     PanelEntry(N_("Task Manager")),
     PanelEntry(N_("Plan Review")),
+    PanelEntry(N_("Recipes")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),
@@ -85,7 +86,9 @@ EGUI_WORKSPACES = (
     (N_("Captions and Graphics"), "Alt+Shift+6"),
 )
 ALL_PANELS = N_("All Panels")
-BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS])
+# Settings ▸ General ▸ Interface ▸ Simple: its own built-in workspace, not on the Window menu
+SIMPLE_WORKSPACE = N_("Simple")
+BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, SIMPLE_WORKSPACE])
 NOT_YET = N_("Not yet in the Qt GUI (see docs/qt-parity.md)")
 
 

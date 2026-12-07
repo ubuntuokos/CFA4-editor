@@ -5243,6 +5243,36 @@ export.summary	Low	ниско
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Начало
+	Outro	Край
+	Transition	Преход
+	Typography	Типография
+	Camera	Камера
+	Rhythm	Ритъм
+	Interaction	Взаимодействие
+	UI entrance	Поява на интерфейса
+	Data	Данни
+	Position X	Позиция X
+	Position Y	Позиция Y
+	Scale width	Ширина на мащаба
+	Scale height	Височина на мащаба
+	Draft	Чернова
+	In review	За преглед
+	Approved	Одобрен
+	Nothing to preview	Няма какво да се прегледа
+	No recipe folder	Няма папка с рецепти
+	Open folder…	Отваряне на папка…
+	Search recipes	Търсене на рецепти
+	Apply to selected clips	Прилагане към избраните клипове
+	{n} recipes loaded.	Заредени рецепти: {n}.
+	{n} files were refused (first: {file}: {code}).	Отказани файлове: {n} (първият: {file}: {code}).
+	All categories	Всички категории
+	All tags	Всички етикети
+	{shown} of {total} recipes	{shown} от {total} рецепти
+	Select a recipe	Изберете рецепта
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Тази рецепта анимира {n} клипа в този ред: {names}. Изберете толкова клипове.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Изходният текст е валиден; това е неговият преглед. Прилагането използва рецептата от библиотеката.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Системни настройки (root)
 	System Settings (root)…	Системни настройки (root)…
@@ -5543,3 +5573,97 @@ export.summary	Low	ниско
 	Foreground Recovery	Възстановяване на преден план
 	Spill Compensation	Компенсация на разливане
 	Translucent Screen Key	Прозрачен ключ на екран
+	Proxy and Preview	Прокси и преглед
+	Transcoding	Прекодиране
+	New projects start with proxy creation on import	Новите проекти създават прокси при импортиране
+	Proxy preset	Предварителна настройка за прокси
+	Make proxies only of clips wider than	Създавай прокси само за клипове по-широки от
+	Proxy folder	Папка за прокси
+	Look for the proxies a camera wrote when importing	При импортиране търси проксита, записани от камерата
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Празна папка означава папката Proxies до медията. Превключвателят, който включва проксита, е на страницата „Медия“. Съществуващите проекти запазват настройките си за приемане.
+	Transcode preset	Предварителна настройка за прекодиране
+	Offer a transcode for files only a supplementary backend opens	Предлагай прекодиране за файлове, които отваря само допълнителен бекенд
+	Use the transcoded file in the project (the original stays on disk)	Използвай прекодирания файл в проекта (оригиналът остава на диска)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никога не прекодира сам: предложението е ред, който можете да пренебрегнете.
+	Transcode…	Прекодиране…
+	Interface	Интерфейс
+	Simple	Прост
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Простият режим показва само панела „Проект“, мониторите и времевата линия; останалите панели остават в менюто „Прозорец“, а всяко меню и команда работи както в пълния режим.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: файлът по-горе е левото око, а дясното око е втори файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудиоканали
+	Choose the film folder, the projector certificate and the KDM folder.	Изберете папката на филма, сертификата на проектора и папката за KDM.
+	Choose the location and the film name.	Изберете местоположението и името на филма.
+	Choose the right-eye file.	Изберете файла за дясното око.
+	Choose the video file.	Изберете видеофайла.
+	Cinema	Кино
+	Create KDM	Създаване на KDM
+	Create KDM…	Създаване на KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP механизъм
+	DCP made: {path}	DCP е създаден: {path}
+	DCP standard	DCP стандарт
+	DCP with DCP-o-matic	DCP с DCP-o-matic
+	DCP with DCP-o-matic…	DCP с DCP-o-matic…
+	DCP-o-matic film folder	Папка на филма на DCP-o-matic
+	DCP-o-matic status is not known yet.	Състоянието на DCP-o-matic още не е известно.
+	Disk space needed: about {size} (intermediate master and DCP)	Нужно дисково пространство: около {size} (междинен мастер и DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Криптиране на DCP (за възпроизвеждане са нужни KDM)
+	Film name	Име на филма
+	Formulation	Формулировка
+	Frame rate	Кадрова честота
+	From the content	От съдържанието
+	Interop is the older packaging some cinema servers still need	Interop е по-старото опаковане, от което някои кино сървъри още имат нужда
+	KDM folder	Папка за KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Запазете папката на филма на DCP-o-matic: ключовете за съдържанието са само там и всеки KDM се създава от нея.
+	Looked in: {dir}	Търсено в: {dir}
+	Make DCP	Създаване на DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Няма достатъчно дисково пространство за междинния мастер и DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	По избор: .srt, .ssa, .ass или субтитри за DCP във формат .xml
+	Optional: certificate files, separated by ;	По избор: файлове със сертификати, разделени с ;
+	Projector certificate	Сертификат на проектора
+	Publish	Публикуване
+	Right eye	Дясно око
+	Starting DCP-o-matic…	DCP-o-matic се стартира…
+	The DCP is made by DCP-o-matic	DCP се създава от DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic, който се доставя с CFA4, няма инструмент за KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, който се доставя с CFA4, липсва или е повреден.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ключовете за съдържанието остават в папката на филма; CFA4 никога не ги копира и не ги показва.
+	The engine did not start a job.	Механизмът не стартира задача.
+	The film name; the DCP folder gets its ISDCF name	Името на филма; папката на DCP получава своето ISDCF име
+	This engine has no DCP-o-matic support.	Този механизъм не поддържа DCP-o-matic.
+	Trusted devices	Доверени устройства
+	Turn off forensic marking of the picture	Изключване на форензичното маркиране на картината
+	Turn off forensic marking of the sound	Изключване на форензичното маркиране на звука
+	Valid for	Валидност
+	Valid from	Валиден от
+	Valid from now	Валиден от сега
+	Video bit rate	Битрейт на видеото
+	Video file	Видеофайл
+	Video files	Видеофайлове
+	hours	часа
+	not enough	не достатъчно
+	weeks	седмици
+	years	години
+	{count} KDMs made	Създадени KDM: {count}
+	Cinema screen	Киносалон
+	The 3D asset was relinked.	3D ресурсът е свързан отново.
+	All files are as imported.	Всички файлове са както при импортирането.
+	Some files changed or are missing.	Някои файлове са променени или липсват.
+	Files the asset needs:	Файлове, нужни на ресурса:
+	Not carried over from the file:	Не е пренесено от файла:
+	A: external EXR exchange	A: външен обмен на EXR
+	B: native import	B: роден импорт
+	H.264 (full size)	H.264 (пълен размер)
+	H.264, ¼ size	H.264, ¼ размер
+	H.264, ½ size	H.264, ½ размер
+	ProRes 422 HQ (full size)	ProRes 422 HQ (пълен размер)
+	ProRes 422 LT (full size)	ProRes 422 LT (пълен размер)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ размер
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ размер
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ размер

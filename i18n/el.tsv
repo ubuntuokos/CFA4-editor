@@ -5242,6 +5242,36 @@ export.summary	Low	χαμηλή
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Συνταγές
+	Opening	Εισαγωγή
+	Outro	Κλείσιμο
+	Transition	Μετάβαση
+	Typography	Τυπογραφία
+	Camera	Κάμερα
+	Rhythm	Ρυθμός
+	Interaction	Αλληλεπίδραση
+	UI entrance	Είσοδος διεπαφής
+	Data	Δεδομένα
+	Position X	Θέση X
+	Position Y	Θέση Y
+	Scale width	Πλάτος κλίμακας
+	Scale height	Ύψος κλίμακας
+	Draft	Πρόχειρο
+	In review	Υπό αναθεώρηση
+	Approved	Εγκεκριμένο
+	Nothing to preview	Δεν υπάρχει τίποτα για προεπισκόπηση
+	No recipe folder	Δεν υπάρχει φάκελος συνταγών
+	Open folder…	Άνοιγμα φακέλου…
+	Search recipes	Αναζήτηση συνταγών
+	Apply to selected clips	Εφαρμογή στα επιλεγμένα κλιπ
+	{n} recipes loaded.	Φορτώθηκαν {n} συνταγές.
+	{n} files were refused (first: {file}: {code}).	Απορρίφθηκαν {n} αρχεία (πρώτο: {file}: {code}).
+	All categories	Όλες οι κατηγορίες
+	All tags	Όλες οι ετικέτες
+	{shown} of {total} recipes	{shown} από {total} συνταγές
+	Select a recipe	Επιλέξτε μια συνταγή
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Αυτή η συνταγή κινεί {n} κλιπ με αυτή τη σειρά: {names}. Επιλέξτε τόσα κλιπ.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Το πηγαίο κείμενο είναι έγκυρο· αυτή είναι η προεπισκόπησή του. Η εφαρμογή χρησιμοποιεί τη συνταγή της βιβλιοθήκης.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Ρυθμίσεις συστήματος (root)
 	System Settings (root)…	Ρυθμίσεις συστήματος (root)…
@@ -5542,3 +5572,97 @@ export.summary	Low	χαμηλή
 	Foreground Recovery	Ανάκτηση προσκηνίου
 	Spill Compensation	Αντιστάθμιση διαρροής
 	Translucent Screen Key	Ημιδιαφανές κλειδί οθόνης
+	Proxy and Preview	Proxy και προεπισκόπηση
+	Transcoding	Μετακωδικοποίηση
+	New projects start with proxy creation on import	Τα νέα έργα δημιουργούν proxy κατά την εισαγωγή
+	Proxy preset	Προρύθμιση proxy
+	Make proxies only of clips wider than	Δημιουργία proxy μόνο για κλιπ πλατύτερα από
+	Proxy folder	Φάκελος proxy
+	Look for the proxies a camera wrote when importing	Αναζήτηση των proxy της κάμερας κατά την εισαγωγή
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Ένας κενός φάκελος σημαίνει τον φάκελο Proxies δίπλα στα μέσα. Ο διακόπτης που ενεργοποιεί τα proxy βρίσκεται στη σελίδα Μέσα. Τα υπάρχοντα έργα κρατούν τις ρυθμίσεις εισαγωγής τους.
+	Transcode preset	Προρύθμιση μετακωδικοποίησης
+	Offer a transcode for files only a supplementary backend opens	Πρόταση μετακωδικοποίησης για αρχεία που ανοίγει μόνο ένα συμπληρωματικό backend
+	Use the transcoded file in the project (the original stays on disk)	Χρήση του μετακωδικοποιημένου αρχείου στο έργο (το πρωτότυπο μένει στον δίσκο)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	Το CFA4 δεν μετακωδικοποιεί ποτέ μόνο του: μια πρόταση είναι μια γραμμή που μπορείτε να αγνοήσετε.
+	Transcode…	Μετακωδικοποίηση…
+	Interface	Διεπαφή
+	Simple	Απλή
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Η Απλή εμφανίζει μόνο τον πίνακα Έργου, τις οθόνες και το χρονολόγιο· οι άλλοι πίνακες μένουν στο μενού Παράθυρο και κάθε μενού και εντολή λειτουργεί όπως στην Πλήρη.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: το παραπάνω αρχείο είναι το αριστερό μάτι, το δεξί μάτι είναι δεύτερο αρχείο
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Κανάλια ήχου
+	Choose the film folder, the projector certificate and the KDM folder.	Επιλέξτε τον φάκελο της ταινίας, το πιστοποιητικό του προβολέα και τον φάκελο KDM.
+	Choose the location and the film name.	Επιλέξτε τη θέση και το όνομα της ταινίας.
+	Choose the right-eye file.	Επιλέξτε το αρχείο του δεξιού ματιού.
+	Choose the video file.	Επιλέξτε το αρχείο βίντεο.
+	Cinema	Κινηματογράφος
+	Create KDM	Δημιουργία KDM
+	Create KDM…	Δημιουργία KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Μηχανή DCP
+	DCP made: {path}	Το DCP δημιουργήθηκε: {path}
+	DCP standard	Πρότυπο DCP
+	DCP with DCP-o-matic	DCP με το DCP-o-matic
+	DCP with DCP-o-matic…	DCP με το DCP-o-matic…
+	DCP-o-matic film folder	Φάκελος ταινίας του DCP-o-matic
+	DCP-o-matic status is not known yet.	Η κατάσταση του DCP-o-matic δεν είναι ακόμη γνωστή.
+	Disk space needed: about {size} (intermediate master and DCP)	Απαιτούμενος χώρος στον δίσκο: περίπου {size} (ενδιάμεσο master και DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Κρυπτογράφηση του DCP (απαιτούνται KDM για την αναπαραγωγή)
+	Film name	Όνομα ταινίας
+	Formulation	Διατύπωση
+	Frame rate	Ρυθμός καρέ
+	From the content	Από το περιεχόμενο
+	Interop is the older packaging some cinema servers still need	Το Interop είναι η παλαιότερη συσκευασία που χρειάζονται ακόμη ορισμένοι διακομιστές κινηματογράφου
+	KDM folder	Φάκελος KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Κρατήστε τον φάκελο ταινίας του DCP-o-matic: τα κλειδιά περιεχομένου βρίσκονται μόνο εκεί και κάθε KDM δημιουργείται από αυτόν.
+	Looked in: {dir}	Αναζήτηση σε: {dir}
+	Make DCP	Δημιουργία DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Δεν υπάρχει αρκετός χώρος στον δίσκο για το ενδιάμεσο master και το DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Προαιρετικό: .srt, .ssa, .ass ή υπότιτλοι DCP .xml
+	Optional: certificate files, separated by ;	Προαιρετικό: αρχεία πιστοποιητικών, χωρισμένα με ;
+	Projector certificate	Πιστοποιητικό προβολέα
+	Publish	Δημοσίευση
+	Right eye	Δεξί μάτι
+	Starting DCP-o-matic…	Εκκίνηση του DCP-o-matic…
+	The DCP is made by DCP-o-matic	Το DCP δημιουργείται από το DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	Το DCP-o-matic που συνοδεύει το CFA4 δεν διαθέτει εργαλείο KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	Το DCP-o-matic που συνοδεύει το CFA4 λείπει ή είναι κατεστραμμένο.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Τα κλειδιά περιεχομένου μένουν στον φάκελο της ταινίας· το CFA4 δεν τα αντιγράφει ούτε τα εμφανίζει ποτέ.
+	The engine did not start a job.	Η μηχανή δεν ξεκίνησε εργασία.
+	The film name; the DCP folder gets its ISDCF name	Το όνομα της ταινίας· ο φάκελος DCP παίρνει το όνομά του κατά ISDCF
+	This engine has no DCP-o-matic support.	Αυτή η μηχανή δεν υποστηρίζει το DCP-o-matic.
+	Trusted devices	Αξιόπιστες συσκευές
+	Turn off forensic marking of the picture	Απενεργοποίηση της ψηφιακής σήμανσης της εικόνας
+	Turn off forensic marking of the sound	Απενεργοποίηση της ψηφιακής σήμανσης του ήχου
+	Valid for	Ισχύει για
+	Valid from	Ισχύει από
+	Valid from now	Ισχύει από τώρα
+	Video bit rate	Ρυθμός bit βίντεο
+	Video file	Αρχείο βίντεο
+	Video files	Αρχεία βίντεο
+	hours	ώρες
+	not enough	δεν επαρκεί
+	weeks	εβδομάδες
+	years	έτη
+	{count} KDMs made	Δημιουργήθηκαν {count} KDM
+	Cinema screen	Αίθουσα προβολής
+	The 3D asset was relinked.	Το στοιχείο 3D επανασυνδέθηκε.
+	All files are as imported.	Όλα τα αρχεία είναι όπως κατά την εισαγωγή.
+	Some files changed or are missing.	Ορισμένα αρχεία άλλαξαν ή λείπουν.
+	Files the asset needs:	Αρχεία που χρειάζεται το στοιχείο:
+	Not carried over from the file:	Δεν μεταφέρθηκε από το αρχείο:
+	A: external EXR exchange	A: εξωτερική ανταλλαγή EXR
+	B: native import	B: εγγενής εισαγωγή
+	H.264 (full size)	H.264 (πλήρες μέγεθος)
+	H.264, ¼ size	H.264, ¼ μέγεθος
+	H.264, ½ size	H.264, ½ μέγεθος
+	ProRes 422 HQ (full size)	ProRes 422 HQ (πλήρες μέγεθος)
+	ProRes 422 LT (full size)	ProRes 422 LT (πλήρες μέγεθος)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ μέγεθος
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ μέγεθος
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ μέγεθος

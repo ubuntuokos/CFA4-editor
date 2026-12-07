@@ -5239,6 +5239,36 @@ export.summary	Low	低
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	配方
+	Opening	開場
+	Outro	片尾
+	Transition	轉場
+	Typography	排版
+	Camera	攝影機
+	Rhythm	節奏
+	Interaction	互動
+	UI entrance	介面進場
+	Data	資料
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	縮放寬度
+	Scale height	縮放高度
+	Draft	草稿
+	In review	審核中
+	Approved	已核准
+	Nothing to preview	沒有可預覽的內容
+	No recipe folder	沒有配方資料夾
+	Open folder…	開啟資料夾…
+	Search recipes	搜尋配方
+	Apply to selected clips	套用到所選剪輯
+	{n} recipes loaded.	已載入 {n} 個配方。
+	{n} files were refused (first: {file}: {code}).	已拒絕 {n} 個檔案（第一個：{file}：{code}）。
+	All categories	所有類別
+	All tags	所有標籤
+	{shown} of {total} recipes	{total} 個配方中的 {shown} 個
+	Select a recipe	選擇一個配方
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	此配方依下列順序為 {n} 個剪輯製作動畫：{names}。請選擇相同數量的剪輯。
+	The source text is valid; this is its preview. Apply uses the library recipe.	來源文字有效；這是它的預覽。「套用」會使用資料庫中的配方。
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	系統設定（root）
 	System Settings (root)…	系統設定（root）…
@@ -5539,3 +5569,97 @@ export.summary	Low	低
 	Foreground Recovery	前景還原
 	Spill Compensation	溢色補償
 	Translucent Screen Key	半透明螢幕鍵
+	Proxy and Preview	代理與預覽
+	Transcoding	轉碼
+	New projects start with proxy creation on import	新專案在匯入時建立代理
+	Proxy preset	代理預設
+	Make proxies only of clips wider than	僅為寬度大於以下值的片段建立代理
+	Proxy folder	代理資料夾
+	Look for the proxies a camera wrote when importing	匯入時尋找攝影機寫入的代理
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空資料夾表示媒體旁的 Proxies 資料夾。啟用代理的開關在「媒體」頁面。既有專案保留其擷取設定。
+	Transcode preset	轉碼預設
+	Offer a transcode for files only a supplementary backend opens	對僅由補充後端開啟的檔案提供轉碼建議
+	Use the transcoded file in the project (the original stays on disk)	在專案中使用轉碼後的檔案（原檔保留在磁碟上）
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 從不自行轉碼：建議只是一行可以忽略的提示。
+	Transcode…	轉碼…
+	Interface	介面
+	Simple	簡單
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	簡單模式只顯示專案面板、監視器和時間軸；其他面板仍在「視窗」選單中，所有選單和指令的運作方式與完整模式相同。
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D：上方的檔案是左眼，右眼是第二個檔案
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	音訊聲道
+	Choose the film folder, the projector certificate and the KDM folder.	選擇影片資料夾、放映機憑證和 KDM 資料夾。
+	Choose the location and the film name.	選擇位置和影片名稱。
+	Choose the right-eye file.	選擇右眼檔案。
+	Choose the video file.	選擇影片檔案。
+	Cinema	戲院
+	Create KDM	建立 KDM
+	Create KDM…	建立 KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP 引擎
+	DCP made: {path}	DCP 已完成：{path}
+	DCP standard	DCP 標準
+	DCP with DCP-o-matic	使用 DCP-o-matic 製作 DCP
+	DCP with DCP-o-matic…	使用 DCP-o-matic 製作 DCP…
+	DCP-o-matic film folder	DCP-o-matic 影片資料夾
+	DCP-o-matic status is not known yet.	DCP-o-matic 的狀態尚不清楚。
+	Disk space needed: about {size} (intermediate master and DCP)	所需磁碟空間：約 {size}（中間母帶和 DCP）
+	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
+	Film name	影片名稱
+	Formulation	表述
+	Frame rate	影格率
+	From the content	來自內容
+	Interop is the older packaging some cinema servers still need	Interop 是部分戲院伺服器仍然需要的舊式封裝
+	KDM folder	KDM 資料夾
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	請保留 DCP-o-matic 影片資料夾：內容金鑰只在那裡，每個 KDM 都由它產生。
+	Looked in: {dir}	搜尋位置：{dir}
+	Make DCP	製作 DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	磁碟空間不足，無法存放中間母帶和 DCP。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	選用：.srt、.ssa、.ass 或 DCP 字幕 .xml
+	Optional: certificate files, separated by ;	選用：憑證檔案，以 ; 分隔
+	Projector certificate	放映機憑證
+	Publish	發佈
+	Right eye	右眼
+	Starting DCP-o-matic…	正在啟動 DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP 由 DCP-o-matic 製作
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 隨附的 DCP-o-matic 沒有 KDM 工具。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 隨附的 DCP-o-matic 遺失或已損壞。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	內容金鑰保留在影片資料夾中；CFA4 絕不會複製或顯示它們。
+	The engine did not start a job.	引擎沒有啟動工作。
+	The film name; the DCP folder gets its ISDCF name	影片名稱；DCP 資料夾會取得其 ISDCF 名稱
+	This engine has no DCP-o-matic support.	此引擎不支援 DCP-o-matic。
+	Trusted devices	受信任的裝置
+	Turn off forensic marking of the picture	關閉畫面的鑑識標記
+	Turn off forensic marking of the sound	關閉聲音的鑑識標記
+	Valid for	有效期限
+	Valid from	有效起始
+	Valid from now	從現在起有效
+	Video bit rate	影片位元率
+	Video file	影片檔案
+	Video files	影片檔案
+	hours	小時
+	not enough	不足
+	weeks	週
+	years	年
+	{count} KDMs made	已產生 {count} 個 KDM
+	Cinema screen	放映廳
+	The 3D asset was relinked.	已重新連結 3D 資產。
+	All files are as imported.	所有檔案與匯入時一致。
+	Some files changed or are missing.	部分檔案已變更或遺失。
+	Files the asset needs:	資產所需的檔案：
+	Not carried over from the file:	未從檔案帶入：
+	A: external EXR exchange	A：外部 EXR 交換
+	B: native import	B：原生匯入
+	H.264 (full size)	H.264 (原始尺寸)
+	H.264, ¼ size	H.264, ¼ 尺寸
+	H.264, ½ size	H.264, ½ 尺寸
+	ProRes 422 HQ (full size)	ProRes 422 HQ (原始尺寸)
+	ProRes 422 LT (full size)	ProRes 422 LT (原始尺寸)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 尺寸
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 尺寸
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 尺寸

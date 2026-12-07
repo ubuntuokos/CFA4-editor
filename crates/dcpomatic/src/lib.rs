@@ -316,6 +316,33 @@ pub(crate) fn create_private_dir(dir: &Path) -> std::io::Result<()> {
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(dir)
 }
 
+/// The bytes an unprivileged user may still write on the file system that holds `path`, or the
+/// nearest existing folder above it (a film folder does not exist before the run). `None` when no
+/// such folder can be asked (plan CFA4-DCPOMATIC-001 phase 4: the space is checked before a run).
+pub fn free_bytes(path: &Path) -> Option<u64> {
+    let abs = std::path::absolute(path).ok()?;
+    let dir = abs.ancestors().find(|a| a.is_dir())?;
+    let st = rustix::fs::statvfs(dir).ok()?;
+    Some(st.f_bavail.saturating_mul(st.f_frsize))
+}
+
+/// The JPEG 2000 bit rate (Mbit/s) the disk estimate assumes when a request names none: the DCI
+/// maximum (250 Mbit/s), so the estimate is never lower than what DCP-o-matic writes.
+pub const ESTIMATE_VIDEO_BIT_RATE_MBPS: u32 = 250;
+
+/// A DCP's size estimate in bytes: the picture at `video_bit_rate_mbps` (default
+/// [`ESTIMATE_VIDEO_BIT_RATE_MBPS`]) plus 24-bit 48 kHz PCM sound in `audio_channels` channels
+/// (default 6), over `seconds`, both doubled for 3D picture, with a tenth on top for the film
+/// folder's other files and DCP-o-matic's working files. Never overflows.
+pub fn estimate_dcp_bytes(seconds: f64, video_bit_rate_mbps: Option<u32>, audio_channels: Option<u32>, three_d: bool) -> u64 {
+    let seconds = if seconds.is_finite() && seconds > 0.0 { seconds } else { 0.0 };
+    let video = f64::from(video_bit_rate_mbps.unwrap_or(ESTIMATE_VIDEO_BIT_RATE_MBPS)) * 1e6 / 8.0 * if three_d { 2.0 } else { 1.0 };
+    let audio = f64::from(audio_channels.unwrap_or(6)) * 48_000.0 * 3.0;
+    let bytes = (video + audio) * seconds * 1.1;
+    // `as` saturates for floats: an absurd duration gives u64::MAX, never a wrap
+    bytes as u64
+}
+
 /// The DCP folder DCP-o-matic wrote into the film directory: the subdirectory with an asset map
 /// (`ASSETMAP.xml` for SMPTE, `ASSETMAP` for Interop). With several, the newest.
 fn find_dcp(film: &Path) -> Option<PathBuf> {

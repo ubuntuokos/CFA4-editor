@@ -1811,6 +1811,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
+ "cfa4-recipe",
  "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
@@ -3148,6 +3149,7 @@ dependencies = [
 name = "cfa4-vdb"
 version = "0.10.0"
 dependencies = [
+ "cfa4-cfx",
  "cfa4-sandbox",
  "serde",
  "serde_json",

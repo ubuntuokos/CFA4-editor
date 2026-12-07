@@ -127,3 +127,32 @@ fn project_without_3d_has_no_scene3d_section_and_roundtrips_with_it() {
     assert_eq!(t.project.scene3d, s.project.scene3d, "U1-A5 round trip");
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn export_reports_first_then_writes_and_never_touches_the_source() {
+    let d = temp_dir("export");
+    let (mut s, id, path) = session_with_asset(&d);
+    let out = d.join("out");
+    std::fs::create_dir_all(&out).unwrap();
+    let od = out.to_string_lossy().to_string();
+    // A2: without `accept` nothing is written, the report comes back
+    let r = s.execute("scene3d.export", json!({"id": id, "format": "stl", "dir": od})).unwrap();
+    assert_eq!(r["written"], false);
+    assert!(r["loss"].as_array().unwrap().iter().any(|l| l["code"] == "units"));
+    assert!(std::fs::read_dir(&out).unwrap().next().is_none());
+    // accepted: written; a second write needs `overwrite`
+    let r = s.execute("scene3d.export", json!({"id": id, "format": "glb", "dir": od, "accept": true})).unwrap();
+    assert_eq!(r["written"], true);
+    assert!(out.join("tri.glb").is_file());
+    assert!(s.execute("scene3d.export", json!({"id": id, "format": "glb", "dir": od, "accept": true})).is_err());
+    assert!(s.execute("scene3d.export", json!({"id": id, "format": "glb", "dir": od, "accept": true, "overwrite": true})).is_ok());
+    // A4: the source is never overwritten, names cannot climb out of the folder
+    let dd = d.to_string_lossy().to_string();
+    assert!(s.execute("scene3d.export", json!({"id": id, "format": "obj", "dir": dd, "name": "tri", "accept": true, "overwrite": true})).is_err());
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), OBJ);
+    assert!(s.execute("scene3d.export", json!({"id": id, "format": "obj", "dir": od, "name": "../x", "accept": true})).is_err());
+    // a changed source is refused until relinked
+    std::fs::write(&path, "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n").unwrap();
+    assert!(s.execute("scene3d.export", json!({"id": id, "format": "stl", "dir": od, "accept": true})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}

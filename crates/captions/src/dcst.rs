@@ -334,8 +334,52 @@ pub fn parse_reel(text: &str) -> Result<Reel> {
     Ok(reel)
 }
 
-/// The ST 428-7:2010 namespace (also of the 2014 edition).
+/// The ST 428-7:2010 namespace.
 pub const NAMESPACE_2010: &str = "http://www.smpte-ra.org/schemas/428-7/2010/DCST";
+/// The ST 428-7:2014 namespace (§3): the one with `Zposition`, `VariableZ` and `LoadVariableZ`.
+pub const NAMESPACE_2014: &str = "http://www.smpte-ra.org/schemas/428-7/2014/DCST";
+
+/// The edition of ST 428-7 a written reel follows (its namespace).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Edition {
+    /// ST 428-7:2010: for legacy decoders, no stereoscopic attributes.
+    #[default]
+    V2010,
+    /// ST 428-7:2014: stereoscopic subtitle depth (§6.2.5, §6.3.6, §6.12).
+    V2014,
+}
+
+impl Edition {
+    pub fn namespace(self) -> &'static str {
+        match self {
+            Edition::V2010 => NAMESPACE_2010,
+            Edition::V2014 => NAMESPACE_2014,
+        }
+    }
+}
+
+/// Stereoscopic depth of every subtitle of a 2014 reel (§6.2.5): a percentage of the picture
+/// width between the eyes; positive is behind the screen, negative in front of it.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Depth {
+    /// One `Zposition` for all text.
+    Fixed(f64),
+    /// A `LoadVariableZ` vector of (Zvalue, duration in edit units) pairs per subtitle (§6.12); the
+    /// text gets `VariableZ` and, as §6.3.7 requires, the most forward value as `Zposition`.
+    Variable(Vec<(f64, u32)>),
+}
+
+/// The largest depth magnitude written (percent of the picture width).
+const MAX_DEPTH: f64 = 100.0;
+/// The most pairs of one `LoadVariableZ` written.
+const MAX_Z_PAIRS: usize = 10_000;
+
+fn z_text(z: f64) -> String {
+    let z = if z.is_finite() { z.clamp(-MAX_DEPTH, MAX_DEPTH) } else { 0.0 };
+    let t = format!("{z:.3}");
+    let t = t.trim_end_matches('0').trim_end_matches('.');
+    if t.is_empty() || t == "-0" { "0".into() } else { t.into() }
+}
 
 /// Font size of [`write_reel`] (points, ST 428-7 6.2.2: as DCP authoring tools default).
 pub const DEFAULT_SIZE: u32 = 42;
@@ -361,6 +405,11 @@ pub struct ReelOptions {
     pub font: Option<(String, String)>,
     /// Font size in points.
     pub size: u32,
+    /// The ST 428-7 edition (namespace) to write.
+    pub edition: Edition,
+    /// Stereoscopic depth of the text; only written for [`Edition::V2014`] (the 2010 schema has
+    /// no depth).
+    pub depth: Option<Depth>,
 }
 
 fn escape(s: &str) -> String {
@@ -422,7 +471,7 @@ fn runs(line: &str) -> Vec<(Fmt, String)> {
     out
 }
 
-/// Write cues as an ST 428-7 `SubtitleReel` (2010 namespace): times from `StartTime`
+/// Write cues as an ST 428-7 `SubtitleReel` (the namespace of [`ReelOptions::edition`]): times from `StartTime`
 /// `00:00:00:00` at the edit rate, each cue line a `Text` centred at the bottom of the screen
 /// (the last line [`BOTTOM`] percent up), `<i>`/`<b>`/`<u>` as `Font` attributes, cues snapped to
 /// edit units and at least one unit long. Cues that start before zero are cut at zero; empty
@@ -436,7 +485,7 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
         format!("{:02}:{:02}:{:02}:{:02}", (s / 3600).min(99), s / 60 % 60, s % 60, e)
     };
     let mut x = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    x.push_str(&format!("<SubtitleReel xmlns=\"{NAMESPACE_2010}\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n"));
+    x.push_str(&format!("<SubtitleReel xmlns=\"{}\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n", o.edition.namespace()));
     x.push_str(&format!("  <Id>{}</Id>\n", escape(&o.id)));
     x.push_str(&format!("  <ContentTitleText>{}</ContentTitleText>\n", escape(&o.title)));
     x.push_str(&format!("  <IssueDate>{}</IssueDate>\n", escape(&o.issue_date)));
@@ -473,10 +522,24 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
             tc(t_in),
             tc(t_out)
         ));
+        // stereoscopic depth (2014 only): the `Zposition` attribute of every Text, plus the
+        // `VariableZ` reference when a vector is given
+        let depth = if o.edition == Edition::V2014 { o.depth.as_ref() } else { None };
+        let z_attrs = match depth {
+            Some(Depth::Fixed(z)) => format!(" Zposition=\"{}\"", z_text(*z)),
+            Some(Depth::Variable(v)) if !v.is_empty() => {
+                let id = format!("Zvector{spot}");
+                let list: Vec<String> = v.iter().take(MAX_Z_PAIRS).map(|(z, d)| if *d <= 1 { z_text(*z) } else { format!("{}:{d}", z_text(*z)) }).collect();
+                x.push_str(&format!("        <LoadVariableZ ID=\"{id}\">{}</LoadVariableZ>\n", list.join(" ")));
+                let front = v.iter().take(MAX_Z_PAIRS).map(|p| p.0).filter(|z| z.is_finite()).fold(f64::INFINITY, f64::min);
+                format!(" Zposition=\"{}\" VariableZ=\"{id}\"", z_text(if front.is_finite() { front } else { 0.0 }))
+            }
+            _ => String::new(),
+        };
         let n = lines.len();
         for (i, line) in lines.iter().enumerate() {
             let v = BOTTOM + step * (n - 1 - i) as f64;
-            x.push_str(&format!("        <Text Valign=\"bottom\" Vposition=\"{v:.1}\" Halign=\"center\" Hposition=\"0\" Direction=\"ltr\">"));
+            x.push_str(&format!("        <Text Valign=\"bottom\" Vposition=\"{v:.1}\" Halign=\"center\" Hposition=\"0\"{z_attrs} Direction=\"ltr\">"));
             for (f, t) in line {
                 let attrs: String = [(f.italic, " Italic=\"yes\""), (f.bold, " Weight=\"bold\""), (f.underline, " Underline=\"yes\"")]
                     .into_iter()

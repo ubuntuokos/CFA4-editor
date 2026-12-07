@@ -23,6 +23,13 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("scene3d.relink", "Relink 3D Asset", r#"{"id":n,"path":str,"accept":bool?}"#, relink, true),
         c("scene3d.setOverride", "Set 3D Node Override", r#"{"id":n,"node":n,"visible":bool|null?,"matrix":[16 numbers]|null?}"#, set_override, true),
         c("scene3d.setActive", "Set 3D Camera and Animation", r#"{"id":n,"camera":n|null?,"animation":n|null?}"#, set_active, true),
+        c(
+            "scene3d.export",
+            "Export 3D Asset",
+            r#"{"id":n,"format":"glb"|"gltf"|"obj"|"stl","dir":str,"name":str?,"overwrite":bool?,"accept":bool?}"#,
+            export,
+            true,
+        ),
         c("scene3d.remove", "Remove 3D Asset", r#"{"id":n}"#, remove, true),
     ]
 }
@@ -285,4 +292,41 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     Ok(json!({"id": id}))
+}
+
+/// `scene3d.export` (CFA4-OPENUSD-3D-EXPORT-001, U3a). Without `accept` it only reports what the
+/// target format cannot hold (A2: no report, no file); with `accept: true` it writes into `dir`.
+/// The source file is read again and must still be the one the project recorded; it is never
+/// overwritten.
+fn export(s: &mut Session, p: &Value) -> Result<Value> {
+    use cfa4_model3d::{ExportFormat, ExportOptions, plan_export, read_geometry_file, write_export};
+    const C: &str = "scene3d.export";
+    let id = id_p(C, p)?;
+    let format = str_p(p, "format").and_then(ExportFormat::from_name).ok_or_else(|| bad(C, "`format` is glb, gltf, obj or stl"))?;
+    let dir = str_p(p, "dir").ok_or_else(|| bad(C, "need `dir`, the output folder"))?;
+    let a = s.project.scene3d.get(id).ok_or_else(|| bad(C, format!("no 3D asset {id}")))?.clone();
+    let doc = s.path.as_deref().map(Path::new);
+    let src = crate::doc_path::resolve(&a.path, doc).map_err(|e| bad(C, e.to_string()))?;
+    let (geo, hash) = read_geometry_file(Path::new(&src), &Limits::default()).map_err(|e| bad(C, e.to_string()))?;
+    if hash != a.sha256 {
+        return Err(bad(C, "the file changed since it was imported; check it and relink first"));
+    }
+    let opts = ExportOptions { overrides: a.overrides.iter().map(|o| (o.node as usize, o.visible, o.matrix)).collect() };
+    let plan = plan_export(&geo, format, &opts);
+    let loss: Vec<Value> = plan.loss.iter().map(|l| json!({"code": l.code, "detail": l.detail})).collect();
+    if !bool_p(p, "accept").unwrap_or(false) {
+        return Ok(json!({"written": false, "loss": loss, "files": []}));
+    }
+    let stem = str_p(p, "name").map(str::to_string).unwrap_or_else(|| a.name.clone());
+    let out_dir = Path::new(dir);
+    let source = std::fs::canonicalize(&src).map_err(|e| bad(C, e.to_string()))?;
+    if let Ok(real_dir) = std::fs::canonicalize(out_dir) {
+        for ext in format.extensions() {
+            if std::fs::canonicalize(real_dir.join(format!("{stem}.{ext}"))).is_ok_and(|t| t == source) {
+                return Err(bad(C, "the output would overwrite the source file"));
+            }
+        }
+    }
+    let files = write_export(&plan, out_dir, &stem, bool_p(p, "overwrite").unwrap_or(false)).map_err(|e| bad(C, e.to_string()))?;
+    Ok(json!({"written": true, "loss": loss, "files": files.iter().map(|f| f.to_string_lossy()).collect::<Vec<_>>()}))
 }

@@ -104,6 +104,8 @@ fn categories_follow_premiere_order() {
             "playback",
             "plugins",
             "projectDefaults",
+            "proxy",
+            "transcode",
             "timecodeSync",
             "timeline",
             "trim",
@@ -1204,4 +1206,50 @@ fn camera_card_action_is_settable_and_repaired() {
     let p = Preferences::from_value(json!({"cameras": {"onCardInserted": ""}}));
     assert_eq!(p.cameras.on_card_inserted, "notify");
     assert!(settings::category("cameras").is_none());
+}
+
+#[test]
+fn proxy_and_transcode_choices_are_the_engine_presets() {
+    use crate::proxies::PRESETS;
+    let proxy: Vec<&str> = PRESETS.iter().filter(|p| p.proxy).map(|p| p.id).collect();
+    assert_eq!(settings::PROXY_PRESETS.iter().map(|o| o.0).collect::<Vec<_>>(), proxy);
+    let full: Vec<&str> = PRESETS.iter().filter(|p| !p.proxy).map(|p| p.id).collect();
+    assert_eq!(settings::TRANSCODE_PRESETS.iter().map(|o| o.0).collect::<Vec<_>>(), full);
+    let d = Preferences::default();
+    assert!(PRESETS.iter().any(|p| p.proxy && p.id == d.proxy.preset));
+    assert!(PRESETS.iter().any(|p| !p.proxy && p.id == d.transcode.preset));
+}
+
+#[test]
+fn a_new_project_takes_the_proxy_defaults_for_its_ingest() {
+    let mut s = Session::default();
+    s.execute("file.newProject", json!({"name": "a"})).unwrap();
+    assert!(!s.project.settings.ingest.enabled, "off by default, as before");
+    s.execute("prefs.set", json!({"values": {"proxy.newProjectIngest": true, "proxy.preset": "h264_half", "proxy.destination": "/tmp/px"}})).unwrap();
+    s.execute("file.newProject", json!({"name": "b"})).unwrap();
+    let ing = &s.project.settings.ingest;
+    assert!(ing.enabled);
+    assert_eq!(ing.action, cfa4_project::IngestAction::CreateProxies);
+    assert_eq!((ing.preset.as_str(), ing.destination.as_deref()), ("h264_half", Some("/tmp/px")));
+    // an unknown preset is refused, a transcode preset is not a proxy preset
+    assert!(s.execute("prefs.set", json!({"key": "proxy.preset", "value": "prores_hq"})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "transcode.preset", "value": "h264_half"})).is_err());
+    // the earlier project's settings are not touched by a later preference change
+    s.execute("prefs.set", json!({"key": "proxy.newProjectIngest", "value": false})).unwrap();
+    assert!(s.project.settings.ingest.enabled);
+}
+
+#[test]
+fn the_interface_mode_is_full_or_simple() {
+    let mut s = Session::default();
+    assert_eq!(s.prefs.general.interface_mode, "full");
+    s.execute("prefs.set", json!({"key": "general.interfaceMode", "value": "simple"})).unwrap();
+    assert_eq!(s.prefs.general.interface_mode, "simple");
+    assert!(s.execute("prefs.set", json!({"key": "general.interfaceMode", "value": "expert"})).is_err());
+    // an old file without the key, or a hand-edited bad value, comes back as Full
+    let mut v = json!({"general": {"interfaceMode": "weird"}});
+    settings::sanitize(&mut v, &Preferences::default().to_value());
+    assert_eq!(v["general"]["interfaceMode"], "full");
+    // every command still runs in Simple: the mode is the GUI's workspace, not a command filter
+    assert!(s.execute("file.newSequence", json!({})).is_ok());
 }
