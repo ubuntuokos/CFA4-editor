@@ -11,6 +11,7 @@
 pub mod anchor;
 pub mod error;
 pub mod hash;
+pub mod index;
 pub mod provenance;
 pub mod stages;
 pub mod state;
@@ -18,6 +19,7 @@ pub mod state;
 pub use anchor::TimeAnchor;
 pub use error::MiError;
 pub use hash::{ContentHash, HashAlg};
+pub use index::{AssetStatus, IndexPriority, MediaIndex, MemoryIndex, SearchHit, TextQuery};
 pub use provenance::Provenance;
 pub use stages::{FsSource, MediaFacts, MediaSource, MetadataProbe, ReadSeek};
 pub use state::IndexState;
