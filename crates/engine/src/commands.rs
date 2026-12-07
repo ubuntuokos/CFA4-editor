@@ -998,10 +998,7 @@ pub(crate) fn audio_placement_specs(clips: &[Vec<u16>], streams: usize) -> Vec<A
 /// (channel format, volume, pan, inserts) without its clips, transitions, lock / mute / solo
 /// state or mixer routing. Returns the ids of all the sequence's audio tracks, in order.
 pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize, count: usize, label: &str) -> Result<Vec<TrackId>> {
-    let (have, template) = {
-        let q = p.sequence(seq_id).ok_or(EngineError::NoSequence)?;
-        (q.audio_tracks.len(), q.audio_tracks.get(first).or(q.audio_tracks.last()).cloned())
-    };
+    let have = p.sequence(seq_id).ok_or(EngineError::NoSequence)?.audio_tracks.len();
     let need = first.saturating_add(count);
     if need > crate::sequence_tools::MAX_TRACKS {
         return Err(bad(label, format!("a sequence has at most {} audio tracks", crate::sequence_tools::MAX_TRACKS)));
@@ -1009,6 +1006,16 @@ pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize,
     if need > have {
         let ids: Vec<(usize, TrackId)> = (have..need).map(|k| (k, TrackId(p.alloc_id()))).collect();
         let q = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        // the new tracks are made like the destination track (or the last one), without its clips:
+        // only now, and with the clips set aside while it is copied (a copy of a whole track with its
+        // clips on every call was most of the time of placing many items)
+        let at = if first < have { first } else { have.saturating_sub(1) };
+        let template = q.audio_tracks.get_mut(at).map(|t| {
+            let (items, transitions) = (std::mem::take(&mut t.items), std::mem::take(&mut t.transitions));
+            let copy = t.clone();
+            (t.items, t.transitions) = (items, transitions);
+            copy
+        });
         for (k, id) in ids {
             let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()));
             t.id = id;
@@ -1258,23 +1265,17 @@ pub(crate) fn place_item(
                 placements.push((*tid, b));
             }
         }
-        let snapshot = std::sync::Arc::new(p.clone());
-        let snap = snapshot.clone();
-        let durations = move |id: ItemId| crate::media_duration(&snapshot, &media, id);
-        let starts = move |id: ItemId| crate::media_start(&snap, id);
-        let min = rate.frame_duration();
-        let mut next = p.next_id;
-        let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-        let mut ctx = edit::EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
         let span = placements.iter().map(|x| x.1.start).min().zip(placements.iter().map(|x| x.1.end()).max());
-        let ids = if insert { edit::insert(seq, placements, &mut ctx)? } else { edit::overwrite(seq, placements, &mut ctx)? };
-        if insert
-            && st.ripple_sequence_markers
-            && let Some((a, b)) = span
-        {
-            crate::sequence_tools::ripple_markers(&mut seq.markers, a, b - a);
-        }
-        p.next_id = next;
+        let ids = crate::with_edit_ctx(p, seq_id, &media, |seq, ctx| {
+            let ids = if insert { edit::insert(seq, placements, ctx)? } else { edit::overwrite(seq, placements, ctx)? };
+            if insert
+                && st.ripple_sequence_markers
+                && let Some((a, b)) = span
+            {
+                crate::sequence_tools::ripple_markers(&mut seq.markers, a, b - a);
+            }
+            Ok(ids)
+        })?;
         st.selection = ids.clone();
         Ok(ids)
     })
@@ -4072,6 +4073,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::scene3d::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::fx_editor::commands());

@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sl.tsv.attribution.
 
+	Inner/Outer Matte	Notranja/zunanja maska
+	Inner Matte	Notranja maska
+	Outer Matte	Zunanja maska
+	Sample Radius	Polmer vzorca
 	'{name}' already exists. Replace it?	»{name}« že obstaja. Ga želite zamenjati?
 	AAC	AAC
 	AAF…	AAF …
@@ -5516,3 +5520,26 @@ export.summary	Low	nizka
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} na voljo; predpomnilnik sličic {budget}
 	{used} of {budget}	{used} od {budget}
+	3D Assets	3D sredstva
+	3D Assets…	3D sredstva…
+	3D Tools	3D orodja
+	Route:	Pot:
+	Check Files	Preveri datoteke
+	Relink…	Znova poveži…
+	Import 3D Asset	Uvozi 3D sredstvo
+	Relink 3D Asset	Znova poveži 3D sredstvo
+	Up to date	Posodobljeno
+	Changed since import	Spremenjeno od uvoza
+	File not found	Datoteke ni mogoče najti
+	A dependency is missing	Manjka odvisnost
+	Path not allowed	Pot ni dovoljena
+	Cannot be read	Ni mogoče prebrati
+	missing	manjka
+	The 3D asset was removed.	3D sredstvo je odstranjeno.
+	The 3D asset was imported.	3D sredstvo je uvoženo.
+	Clip Black	Obrezovanje črne
+	Clip White	Obrezovanje bele
+	Foreground Level	Raven ospredja
+	Foreground Recovery	Obnova ospredja
+	Spill Compensation	Kompenzacija razlitja
+	Translucent Screen Key	Prosojni zaslonski ključ

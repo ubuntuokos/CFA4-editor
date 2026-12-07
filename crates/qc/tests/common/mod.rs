@@ -36,6 +36,8 @@ pub struct Spec {
     /// The video track's `colr` box: `nclx` BT.709 with this full-range flag (the H.264 stream
     /// itself signals no range, so limited).
     pub colr_full_range: Option<bool>,
+    /// Frames `[from, to)` repeat picture `from` (a frozen picture).
+    pub freeze: Option<(u32, u32)>,
     /// The video edit list starts this many frames in (those frames are decoded, never shown).
     pub video_media_start: Option<i64>,
 }
@@ -55,11 +57,16 @@ impl Default for Spec {
             bright: Vec::new(),
             colr_full_range: None,
             video_media_start: None,
+            freeze: None,
         }
     }
 }
 
 fn picture(i: u32, spec: &Spec) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
+    let i = match spec.freeze {
+        Some((from, to)) if (from..to).contains(&i) => from,
+        _ => i,
+    };
     let (w, h) = (W as usize, H as usize);
     if spec.black.contains(&i) {
         return (vec![16; w * h], vec![128; w * h / 4], vec![128; w * h / 4]);

@@ -7,6 +7,10 @@
 # copied; add entries the same way. Product and format names (CFA4, AAF, EDL…) keep
 # their spelling.
 
+	Inner/Outer Matte	Belső/külső matte
+	Inner Matte	Belső matte
+	Outer Matte	Külső matte
+	Sample Radius	Mintavételi sugár
 	'{name}' already exists. Replace it?	A(z) „{name}” már létezik. Lecseréli?
 	AAC	AAC
 	AAF…	AAF…
@@ -5545,3 +5549,35 @@ export.summary	Low	alacsony
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} elérhető; képkocka-gyorsítótár {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-eszközök
+	3D Assets…	3D-eszközök…
+	3D Tools	3D-eszközök
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Ebben a projektben nincs 3D-eszköz. Importálj egy glTF, GLB, OBJ vagy STL fájlt.
+	Route:	Útvonal:
+	A: external EXR exchange	A: külső EXR-csere
+	B: native import	B: natív import
+	Not carried over from the file:	A fájlból nem vett át elemek:
+	Files the asset needs:	Az eszköz által igényelt fájlok:
+	Check Files	Fájlok ellenőrzése
+	Relink…	Újrakötés…
+	Import 3D Asset	3D-eszköz importálása
+	Relink 3D Asset	3D-eszköz újrakötése
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} háromszög, útvonal: {route}
+	Up to date	Naprakész
+	Changed since import	Az importálás óta megváltozott
+	File not found	A fájl nem található
+	A dependency is missing	Egy függőség hiányzik
+	Path not allowed	Nem engedélyezett útvonal
+	Cannot be read	Nem olvasható
+	missing	hiányzik
+	The 3D asset was imported.	A 3D-eszköz importálva.
+	The 3D asset was relinked.	A 3D-eszköz újrakötve.
+	The 3D asset was removed.	A 3D-eszköz eltávolítva.
+	All files are as imported.	Minden fájl az importáltnak megfelelő.
+	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.
+	Clip Black	Fekete vágása
+	Clip White	Fehér vágása
+	Foreground Level	Előtér szintje
+	Foreground Recovery	Előtér helyreállítása
+	Spill Compensation	Szóródás kompenzálása
+	Translucent Screen Key	Áttetsző képernyőkulcs

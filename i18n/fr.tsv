@@ -16,6 +16,10 @@
 # décalage, overwrite = écraser, scopes = oscilloscopes, preferences =
 # Préférences, settings = paramètres.
 
+	Inner/Outer Matte	Masque intérieur/extérieur
+	Inner Matte	Masque intérieur
+	Outer Matte	Masque extérieur
+	Sample Radius	Rayon d’échantillonnage
 	About CFA4	À propos de CFA4
 	Add Audio Submix Track	Ajouter une piste de sous-mixage audio
 	Add Caption at Playhead	Ajouter un sous-titre à la tête de lecture
@@ -5518,3 +5522,26 @@
 	{total} RAM	{total} de RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponibles ; cache d’images {budget}
 	{used} of {budget}	{used} sur {budget}
+	3D Assets	Ressources 3D
+	3D Assets…	Ressources 3D…
+	3D Tools	Outils 3D
+	Route:	Itinéraire :
+	Check Files	Vérifier les fichiers
+	Relink…	Relier à nouveau…
+	Import 3D Asset	Importer une ressource 3D
+	Relink 3D Asset	Relier à nouveau une ressource 3D
+	Up to date	À jour
+	Changed since import	Modifié depuis l’importation
+	File not found	Fichier introuvable
+	A dependency is missing	Une dépendance est manquante
+	Path not allowed	Chemin non autorisé
+	Cannot be read	Illisible
+	missing	manquant
+	The 3D asset was removed.	La ressource 3D a été supprimée.
+	The 3D asset was imported.	La ressource 3D a été importée.
+	Clip Black	Écrêtage du noir
+	Clip White	Écrêtage du blanc
+	Foreground Level	Niveau du premier plan
+	Foreground Recovery	Récupération du premier plan
+	Spill Compensation	Compensation du débordement
+	Translucent Screen Key	Incrustation d’écran translucide

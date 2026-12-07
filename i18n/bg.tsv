@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see bg.tsv.attribution.
 
+	Inner/Outer Matte	Вътрешна/външна матрица
+	Inner Matte	Вътрешна матрица
+	Outer Matte	Външна матрица
+	Sample Radius	Радиус на извадката
 	'{name}' already exists. Replace it?	„{name}“ вече съществува. Да бъде ли заменен?
 	AAC	AAC
 	AAF…	AAF…
@@ -5516,3 +5520,26 @@ export.summary	Low	ниско
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} налична; кеш за кадри {budget}
 	{used} of {budget}	{used} от {budget}
+	3D Assets	3D ресурси
+	3D Assets…	3D ресурси…
+	3D Tools	3D инструменти
+	Route:	Маршрут:
+	Check Files	Проверка на файловете
+	Relink…	Свързване отново…
+	Import 3D Asset	Импортиране на 3D ресурс
+	Relink 3D Asset	Повторно свързване на 3D ресурс
+	Up to date	Актуално
+	Changed since import	Променено след импортирането
+	File not found	Файлът не е намерен
+	A dependency is missing	Липсва зависимост
+	Path not allowed	Пътят не е разрешен
+	Cannot be read	Не може да се прочете
+	missing	липсва
+	The 3D asset was removed.	3D ресурсът е премахнат.
+	The 3D asset was imported.	3D ресурсът е импортиран.
+	Clip Black	Подрязване на черното
+	Clip White	Подрязване на бялото
+	Foreground Level	Ниво на преден план
+	Foreground Recovery	Възстановяване на преден план
+	Spill Compensation	Компенсация на разливане
+	Translucent Screen Key	Прозрачен ключ на екран

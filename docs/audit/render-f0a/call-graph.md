@@ -392,6 +392,7 @@ graph LR
 | `cfa4-engine/remix.rs` | `cfa4-time` | `Tick`, `parse_timecode` |
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
+| `cfa4-engine/scene3d.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-project` | `ClipId`, `Project` |
@@ -647,7 +648,7 @@ graph LR
 | `cfa4-qc/inspect.rs` | `cfa4-media` | `MediaInfo`, `reader` |
 | `cfa4-qc/patterns.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/picture.rs` | `cfa4-color` | `ColorInfo`, `Range` |
-| `cfa4-qc/picture.rs` | `cfa4-frame` | `Chroma`, `PixelData` |
+| `cfa4-qc/picture.rs` | `cfa4-frame` | `Chroma`, `FieldOrder`, `PixelData` |
 | `cfa4-qc/picture.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/run.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-render/audio.rs` | `cfa4-audio-dsp` | `channels` |
@@ -880,7 +881,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 712 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
@@ -923,12 +924,13 @@ A többi 712 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (7)
+### Idő (8)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-engine` | `timecode_sync.rs` | struct | `TimecodeSyncPrefs` |
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
+| `cfa4-qc` | `inspect.rs` | struct | `TimecodeFacts` |
 | `cfa4-render` | `remix.rs` | struct | `TickPiece` |
 | `cfa4-time` | `lib.rs` | struct | `FrameRate` |
 | `cfa4-time` | `lib.rs` | struct | `Tick` |

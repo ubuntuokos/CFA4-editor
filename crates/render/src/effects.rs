@@ -354,6 +354,8 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
         "difference_matte" => difference_matte(img, e, cx),
+        "inner_outer_matte" => inner_outer_matte(img, e, cx),
+        "translucent_key" => translucent_key(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -731,6 +733,195 @@ pub(crate) fn difference_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'
                 }
             }
         }
+    });
+}
+
+/// Inner/Outer Matte: a garbage-matte key with edge estimation. `Inner Matte` (another video track's
+/// alpha) marks what is certainly foreground, `Outer Matte` what may be foreground; outside the outer
+/// matte the layer is cut. In the band between them the alpha is estimated from the layer's own colour:
+/// the pixel is projected on the line between the local mean colour of the certain foreground and of the
+/// certain background, both taken in a square of `Sample Radius` (integral images, display-encoded
+/// straight colour). Only ever lowers the layer's alpha. With no `Inner Matte` the outer matte is a
+/// plain garbage matte; with no `Outer Matte` the layer is left alone. Own implementation (no donor code).
+pub(crate) fn inner_outer_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let (inner, outer) = (choice(e, "inner") as usize, choice(e, "outer") as usize);
+    if outer == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(outer_img) = env.track(outer - 1) else { return };
+    let inner_img = if inner == 0 { None } else { env.track(inner - 1) };
+    let (w, h) = (img.w, img.h);
+    if w == 0 || h == 0 {
+        return;
+    }
+    let m = env.layer_to_output();
+    let sample = |t: &Image, x: usize, y: usize| {
+        let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+        t.sample_bilinear(o.x as f32, o.y as f32)[3].clamp(0.0, 1.0)
+    };
+    let mut ai = vec![0.0f32; w * h];
+    let mut ao = vec![0.0f32; w * h];
+    for y in 0..h {
+        for x in 0..w {
+            ao[y * w + x] = sample(&outer_img, x, y);
+            if let Some(t) = &inner_img {
+                ai[y * w + x] = sample(t, x, y);
+            }
+        }
+    }
+    let radius = ((f(e, "radius", cx) * cx.px_scale).round().max(1.0) as usize).min(w.max(h));
+    let alpha_only = choice(e, "output") == 1;
+    // integral images (w+1)*(h+1) of [r, g, b, weight] for certain foreground and certain background
+    let stride = w + 1;
+    let mut fg = vec![[0.0f64; 4]; stride * (h + 1)];
+    let mut bg = vec![[0.0f64; 4]; stride * (h + 1)];
+    let have_inner = inner_img.is_some();
+    for y in 0..h {
+        for x in 0..w {
+            let p = &img.px[(y * w + x) * 4..(y * w + x) * 4 + 4];
+            let c = if p[3] > 0.0 { enc([p[0] / p[3], p[1] / p[3], p[2] / p[3]]) } else { [0.0; 3] };
+            let (sf, sb) = (p[3] > 0.0 && have_inner && ai[y * w + x] > 0.99, p[3] > 0.0 && ao[y * w + x] < 0.01);
+            for (acc, on) in [(&mut fg, sf), (&mut bg, sb)] {
+                let wt = f64::from(on);
+                let (l, u, ul) = (acc[y * stride + x + 1], acc[(y + 1) * stride + x], acc[y * stride + x]);
+                let mut v = [0.0f64; 4];
+                for k in 0..4 {
+                    let add = if k < 3 { f64::from(c[k]) * wt } else { wt };
+                    v[k] = add + l[k] + u[k] - ul[k];
+                }
+                acc[(y + 1) * stride + x + 1] = v;
+            }
+        }
+    }
+    let boxed = |acc: &[[f64; 4]], x: usize, y: usize| {
+        let (x0, y0) = (x.saturating_sub(radius), y.saturating_sub(radius));
+        let (x1, y1) = ((x + radius + 1).min(w), (y + radius + 1).min(h));
+        let mut v = [0.0f64; 4];
+        for k in 0..4 {
+            v[k] = acc[y1 * stride + x1][k] - acc[y0 * stride + x1][k] - acc[y1 * stride + x0][k] + acc[y0 * stride + x0][k];
+        }
+        v
+    };
+    for y in 0..h {
+        for x in 0..w {
+            let i = y * w + x;
+            let (a_in, a_out) = (ai[i], ao[i]);
+            let p = &mut img.px[i * 4..i * 4 + 4];
+            let a = p[3];
+            if a <= 0.0 {
+                continue;
+            }
+            let k: f32 = if a_out < 0.01 {
+                0.0
+            } else if a_in > 0.99 {
+                1.0
+            } else if !have_inner {
+                a_out
+            } else {
+                let (sf, sb) = (boxed(&fg, x, y), boxed(&bg, x, y));
+                let c = enc([p[0] / a, p[1] / a, p[2] / a]);
+                let est = if sf[3] >= 1.0 && sb[3] >= 1.0 {
+                    let fm = [sf[0] / sf[3], sf[1] / sf[3], sf[2] / sf[3]];
+                    let bm = [sb[0] / sb[3], sb[1] / sb[3], sb[2] / sb[3]];
+                    let (mut num, mut den) = (0.0f64, 0.0f64);
+                    for k in 0..3 {
+                        let d = fm[k] - bm[k];
+                        num += (f64::from(c[k]) - bm[k]) * d;
+                        den += d * d;
+                    }
+                    if den > 1e-6 { (num / den).clamp(0.0, 1.0) as f32 } else { a_in }
+                } else {
+                    a_in
+                };
+                est.min(a_out).max(a_in)
+            };
+            if alpha_only {
+                let g = srgb_to_linear(k) * a;
+                p.copy_from_slice(&[g, g, g, a]);
+            } else {
+                for c in p.iter_mut() {
+                    *c *= k;
+                }
+            }
+        }
+    }
+}
+
+/// Translucent Screen Key: a colour-difference keyer that estimates partial transparency. In the
+/// display-encoded signal the key colour's dominant channel minus a `Balance`-weighted mix of the other
+/// two is the screen's "difference"; a pixel that is `a` foreground over the screen shows `1 - a` of
+/// that difference (plus the foreground's own, usually near zero), so `alpha = 1 - difference(pixel) /
+/// difference(key)`. `Clip Black` / `Clip White` remap the estimate. `Foreground Recovery` removes the
+/// screen's share from the colour (`F = (C - (1 - a) K) / a`), which also takes out the cast on
+/// translucent areas. Only ever lowers the layer's alpha. Own implementation (no donor code).
+pub(crate) fn translucent_key(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let kc = color(e, "key_color", cx);
+    if kc.iter().any(|v| !v.is_finite()) {
+        return;
+    }
+    // hostile parameters (NaN, infinity) read as 0
+    let f = |id: &str, cx: &FxCtx<'_>| Some(f(e, id, cx)).filter(|v| v.is_finite()).unwrap_or(0.0);
+    let dom = if kc[1] >= kc[0] && kc[1] >= kc[2] {
+        1
+    } else if kc[2] >= kc[0] {
+        2
+    } else {
+        0
+    };
+    let bal = (f("balance", cx) / 100.0).clamp(0.0, 1.0);
+    let diff = |c: [f32; 3]| c[dom] - (c[(dom + 1) % 3] * (1.0 - bal) + c[(dom + 2) % 3] * bal);
+    let k = [kc[0].clamp(0.0, 1.0), kc[1].clamp(0.0, 1.0), kc[2].clamp(0.0, 1.0)];
+    let dk = diff(k);
+    if dk <= 1e-4 {
+        return;
+    }
+    let cb = (f("clip_black", cx) / 100.0).clamp(0.0, 1.0);
+    let cw = (f("clip_white", cx) / 100.0).clamp(cb + 1e-3, 1.0 + 1e-3);
+    let recover = (f("recover", cx) / 100.0).clamp(0.0, 1.0);
+    // K-2 (spill-aware estimate): spill raises the dominant channel of an opaque foreground, which the
+    // difference estimate reads as translucency. The other two channels give a second, spill-free
+    // estimate of the screen's share: a screen pixel is dark in them, the foreground is brighter by
+    // `Foreground Level`, so the share of the foreground is `(o - o_screen) / (level - o_screen)`.
+    // `Spill Compensation` takes that estimate in where it is larger than the difference estimate.
+    let comp = (f("spill_comp", cx) / 100.0).clamp(0.0, 1.0);
+    let level = (f("fg_level", cx) / 100.0).clamp(0.0, 1.0);
+    let others = |c: [f32; 3]| (c[(dom + 1) % 3] + c[(dom + 2) % 3]) * 0.5;
+    let ok = others(k);
+    let alpha_only = choice(e, "output") == 1;
+    img.px.par_chunks_mut(4).for_each(|p| {
+        let a = p[3];
+        if a <= 0.0 {
+            return;
+        }
+        let c = enc([p[0] / a, p[1] / a, p[2] / a]);
+        let ratio = diff(c) / dk;
+        let mut est = (1.0 - ratio).clamp(0.0, 1.0);
+        // A darker part of an uneven screen lowers the difference too, but it lowers the other channels
+        // in proportion; a share of foreground would make them brighter than that.
+        if ok > 1e-3 && ratio >= 0.5 && others(c) / ok <= ratio + 0.15 {
+            est = 0.0;
+        } else if comp > 0.0 && level > ok + 1e-3 {
+            // an evenly brighter screen (ratio > 1) raises the screen's own share of the other channels
+            let share = ((others(c) - ok * ratio.max(1.0)) / (level - ok)).clamp(0.0, 1.0);
+            est += (share.max(est) - est) * comp;
+        }
+        let m = ((est - cb) / (cw - cb)).clamp(0.0, 1.0);
+        if alpha_only {
+            let g = srgb_to_linear(m) * a;
+            p.copy_from_slice(&[g, g, g, a]);
+            return;
+        }
+        let mut v = c;
+        if m > 1e-4 && recover > 0.0 {
+            for i in 0..3 {
+                let free = ((c[i] - (1.0 - est) * k[i]) / est.max(1e-4)).clamp(0.0, 1.0);
+                v[i] = c[i] + (free - c[i]) * recover;
+            }
+        }
+        let o = dec(v);
+        let na = a * m;
+        p.copy_from_slice(&[o[0] * na, o[1] * na, o[2] * na, na]);
     });
 }
 

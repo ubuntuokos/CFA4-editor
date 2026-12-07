@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see pl.tsv.attribution.
 
+	Inner/Outer Matte	Maska wewnętrzna/zewnętrzna
+	Inner Matte	Maska wewnętrzna
+	Outer Matte	Maska zewnętrzna
+	Sample Radius	Promień próbkowania
 	'{name}' already exists. Replace it?	„{name}” już istnieje. Zastąpić?
 	AAC	AAC
 	AAF…	AAF…
@@ -5513,3 +5517,26 @@ export.summary	Low	niska
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostępne; pamięć podręczna klatek {budget}
 	{used} of {budget}	{used} z {budget}
+	3D Assets	Zasoby 3D
+	3D Assets…	Zasoby 3D…
+	3D Tools	Narzędzia 3D
+	Route:	Trasa:
+	Check Files	Sprawdź pliki
+	Relink…	Połącz ponownie…
+	Import 3D Asset	Importuj zasób 3D
+	Relink 3D Asset	Połącz ponownie zasób 3D
+	Up to date	Aktualne
+	Changed since import	Zmieniono od importu
+	File not found	Nie znaleziono pliku
+	A dependency is missing	Brakuje zależności
+	Path not allowed	Ścieżka niedozwolona
+	Cannot be read	Nie można odczytać
+	missing	brak
+	The 3D asset was removed.	Zasób 3D został usunięty.
+	The 3D asset was imported.	Zasób 3D został zaimportowany.
+	Clip Black	Obcięcie czerni
+	Clip White	Obcięcie bieli
+	Foreground Level	Poziom pierwszego planu
+	Foreground Recovery	Odzyskiwanie pierwszego planu
+	Spill Compensation	Kompensacja przebarwień
+	Translucent Screen Key	Przezroczysty klucz ekranu

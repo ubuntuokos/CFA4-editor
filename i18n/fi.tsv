@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see fi.tsv.attribution.
 
+	Inner/Outer Matte	Sisä-/ulkomaski
+	Inner Matte	Sisämaski
+	Outer Matte	Ulkomaski
+	Sample Radius	Näytteen säde
 	'{name}' already exists. Replace it?	”{name}” on jo olemassa. Korvataanko se?
 	AAC	AAC
 	AAF…	AAF…
@@ -5515,3 +5519,26 @@ export.summary	Low	matala
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} käytettävissä; kuvavälimuisti {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-aineistot
+	3D Assets…	3D-aineistot…
+	3D Tools	3D-työkalut
+	Route:	Reitti:
+	Check Files	Tarkista tiedostot
+	Relink…	Yhdistä uudelleen…
+	Import 3D Asset	Tuo 3D-aineisto
+	Relink 3D Asset	Yhdistä 3D-aineisto uudelleen
+	Up to date	Ajan tasalla
+	Changed since import	Muuttunut tuonnin jälkeen
+	File not found	Tiedostoa ei löytynyt
+	A dependency is missing	Riippuvuus puuttuu
+	Path not allowed	Polku ei ole sallittu
+	Cannot be read	Ei voi lukea
+	missing	puuttuu
+	The 3D asset was removed.	3D-aineisto poistettiin.
+	The 3D asset was imported.	3D-aineisto tuotiin.
+	Clip Black	Mustan leikkaus
+	Clip White	Valkoisen leikkaus
+	Foreground Level	Etualan taso
+	Foreground Recovery	Etualan palautus
+	Spill Compensation	Heijastuksen kompensointi
+	Translucent Screen Key	Läpikuultava ruutuavain

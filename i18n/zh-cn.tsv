@@ -9,6 +9,10 @@
 # 净室实现：每条译文均由英文含义直接译出，使用通用的中文视频剪辑术语（剪辑、时间轴、序列、
 #   轨道、关键帧……）。未参考或复制任何专有本地化资源、字符串表或产品界面。产品与技术名称
 #   （CFA4、Lumetri、ProRes、LUFS……）保留原文拼写。
+	Inner/Outer Matte	内/外遮罩
+	Inner Matte	内遮罩
+	Outer Matte	外遮罩
+	Sample Radius	采样半径
 	About CFA4	关于 CFA4
 	Add Audio Submix Track	添加音频子混音轨道
 	Add Caption at Playhead	在播放头处添加字幕
@@ -5511,3 +5515,26 @@
 	{total} RAM	{total} 内存
 	{total} RAM, {available} available; frame cache {budget}	{total} 内存，{available} 可用；帧缓存 {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 资源
+	3D Assets…	3D 资源…
+	3D Tools	3D 工具
+	Route:	路线：
+	Check Files	检查文件
+	Relink…	重新链接…
+	Import 3D Asset	导入 3D 资源
+	Relink 3D Asset	重新链接 3D 资源
+	Up to date	已是最新
+	Changed since import	导入后已更改
+	File not found	未找到文件
+	A dependency is missing	缺少依赖项
+	Path not allowed	路径不允许
+	Cannot be read	无法读取
+	missing	缺失
+	The 3D asset was removed.	已移除 3D 资源。
+	The 3D asset was imported.	已导入 3D 资源。
+	Clip Black	黑色裁剪
+	Clip White	白色裁剪
+	Foreground Level	前景电平
+	Foreground Recovery	前景恢复
+	Spill Compensation	溢色补偿
+	Translucent Screen Key	半透明屏幕键

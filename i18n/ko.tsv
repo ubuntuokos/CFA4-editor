@@ -8,6 +8,10 @@
 # spelling. Hangul is drawn with an installed system font (Noto Sans CJK KR,
 # NanumGothic…, see cjk.rs); native-speaker review welcome.
 
+	Inner/Outer Matte	내부/외부 매트
+	Inner Matte	내부 매트
+	Outer Matte	외부 매트
+	Sample Radius	샘플 반경
 	   Angle	   각도
 	   Blur	   흐림
 	   Corner Radius	   모서리 반경
@@ -5507,3 +5511,26 @@
 	{total} RAM	RAM {total}
 	{total} RAM, {available} available; frame cache {budget}	RAM {total}, 사용 가능 {available}, 프레임 캐시 {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 에셋
+	3D Assets…	3D 에셋…
+	3D Tools	3D 도구
+	Route:	경로:
+	Check Files	파일 확인
+	Relink…	다시 연결…
+	Import 3D Asset	3D 에셋 가져오기
+	Relink 3D Asset	3D 에셋 다시 연결
+	Up to date	최신 상태
+	Changed since import	가져온 후 변경됨
+	File not found	파일을 찾을 수 없음
+	A dependency is missing	종속 항목이 없음
+	Path not allowed	허용되지 않는 경로
+	Cannot be read	읽을 수 없음
+	missing	없음
+	The 3D asset was removed.	3D 에셋을 제거했습니다.
+	The 3D asset was imported.	3D 에셋을 가져왔습니다.
+	Clip Black	블랙 클립
+	Clip White	화이트 클립
+	Foreground Level	전경 레벨
+	Foreground Recovery	전경 복원
+	Spill Compensation	스필 보정
+	Translucent Screen Key	반투명 스크린 키

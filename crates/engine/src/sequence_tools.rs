@@ -732,33 +732,27 @@ pub(crate) fn place_sequence_clips(
         }
         let placements: Vec<(TrackId, TrackItem)> = placed.into_iter().filter_map(|(k, lane, it)| Some((*dest.get(&(audio(k), lane))?, it))).collect();
         let span = placements.iter().map(|x| x.1.start).min().zip(placements.iter().map(|x| x.1.end()).max());
-        let snapshot = std::sync::Arc::new(p.clone());
-        let snap = snapshot.clone();
-        let durations = move |id: ItemId| crate::media_duration(&snapshot, &media, id);
-        let starts = move |id: ItemId| crate::media_start(&snap, id);
-        let mut next = p.next_id;
-        let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-        let min = seq.settings.frame_rate.frame_duration();
-        let mut ctx = edit::EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
-        let new = if insert { edit::insert(seq, placements, &mut ctx)? } else { edit::overwrite(seq, placements, &mut ctx)? };
-        // by reference, for the compiler issue described at `add_transitions`
-        for (kind, lane, t) in &transitions {
-            if let Some(tr) = dest.get(&(audio(*kind), *lane)).and_then(|id| seq.track_mut(*id)) {
-                tr.transitions.push(t.clone());
+        let new = crate::with_edit_ctx(p, seq_id, &media, |seq, ctx| {
+            let new = if insert { edit::insert(seq, placements, ctx)? } else { edit::overwrite(seq, placements, ctx)? };
+            // by reference, for the compiler issue described at `add_transitions`
+            for (kind, lane, t) in &transitions {
+                if let Some(tr) = dest.get(&(audio(*kind), *lane)).and_then(|id| seq.track_mut(*id)) {
+                    tr.transitions.push(t.clone());
+                }
             }
-        }
-        for tr in seq.all_tracks_mut() {
-            tr.sort();
-            edit::remove_orphan_transitions(tr);
-        }
-        seq.check().map_err(EngineError::Other)?;
-        if insert
-            && st.ripple_sequence_markers
-            && let Some((a, b)) = span
-        {
-            ripple_markers(&mut seq.markers, a, b - a);
-        }
-        p.next_id = next;
+            for tr in seq.all_tracks_mut() {
+                tr.sort();
+                edit::remove_orphan_transitions(tr);
+            }
+            seq.check().map_err(EngineError::Other)?;
+            if insert
+                && st.ripple_sequence_markers
+                && let Some((a, b)) = span
+            {
+                ripple_markers(&mut seq.markers, a, b - a);
+            }
+            Ok(new)
+        })?;
         st.selection = new.clone();
         Ok(new)
     })

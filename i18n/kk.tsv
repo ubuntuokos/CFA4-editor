@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see kk.tsv.attribution.
 
+	Inner/Outer Matte	Ішкі/сыртқы маска
+	Inner Matte	Ішкі маска
+	Outer Matte	Сыртқы маска
+	Sample Radius	Үлгі радиусы
 	'{name}' already exists. Replace it?	«{name}» бұрыннан бар. Ауыстыру керек пе?
 	AAC	AAC
 	AAF…	AAF…
@@ -5515,3 +5519,26 @@ export.summary	Low	төмен
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} қолжетімді; кадр кэші {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D активтер
+	3D Assets…	3D активтер…
+	3D Tools	3D құралдары
+	Route:	Бағыт:
+	Check Files	Файлдарды тексеру
+	Relink…	Қайта байланыстыру…
+	Import 3D Asset	3D активін импорттау
+	Relink 3D Asset	3D активін қайта байланыстыру
+	Up to date	Өзекті
+	Changed since import	Импорттан кейін өзгертілген
+	File not found	Файл табылмады
+	A dependency is missing	Тәуелділік жоқ
+	Path not allowed	Жолға рұқсат жоқ
+	Cannot be read	Оқу мүмкін емес
+	missing	жоқ
+	The 3D asset was removed.	3D активі жойылды.
+	The 3D asset was imported.	3D активі импортталды.
+	Clip Black	Қараны қию
+	Clip White	Ақты қию
+	Foreground Level	Алдыңғы план деңгейі
+	Foreground Recovery	Алдыңғы жоспарды қалпына келтіру
+	Spill Compensation	Шашырауды өтеу
+	Translucent Screen Key	Жартылай мөлдір экран кілті

@@ -82,6 +82,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+pub mod scene3d;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -332,6 +333,13 @@ pub struct History {
     /// "before" snapshot at once instead of keeping a whole-project copy per edit (N edits would
     /// otherwise hold O(N²) memory).
     group_base: Option<usize>,
+    /// While a group runs with [`Session::edit_group`]: a later edit changes the working project in
+    /// place instead of copying it first, so it cannot be taken back alone. One that fails here sets
+    /// this, and the group then fails as a whole and rolls back. [`Session::edit_group_isolated`] keeps
+    /// every edit atomic for a group that carries on after a failed edit.
+    group_failed: bool,
+    /// The running group is isolated: each edit in it is atomic (see [`Session::edit_group_isolated`]).
+    group_isolated: bool,
 }
 
 impl History {
@@ -1042,6 +1050,11 @@ impl Session {
 
     /// Apply an undoable project edit. The closure gets a mutable copy; on error nothing changes.
     pub fn edit<R>(&mut self, label: &str, f: impl FnOnce(&mut Project, &mut EditorState) -> Result<R>) -> Result<R> {
+        // later edits of a group: its undo step is already the state before the first one, so the
+        // working project is changed in place (no copy of it, and the sequence stays unshared)
+        if !self.history.group_isolated && self.history.group_base.is_some_and(|base| self.history.undo.len() > base) {
+            return self.edit_in_place(f);
+        }
         let mut p = (*self.project).clone();
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
@@ -1061,6 +1074,39 @@ impl Session {
         self.drop_stale_gap();
         self.bump();
         Ok(r)
+    }
+
+    /// [`Session::edit`] for a later edit of a group: no undo step, no copy. When `f` fails the project
+    /// may be half changed, so the group is marked failed and rolls back as a whole.
+    fn edit_in_place<R>(&mut self, f: impl FnOnce(&mut Project, &mut EditorState) -> Result<R>) -> Result<R> {
+        let mut st = self.state.clone();
+        let base = self.history.group_base.and_then(|b| self.history.undo.get(b)).map(|e| e.1.clone());
+        let p = Arc::make_mut(&mut self.project);
+        let r = match f(p, &mut st) {
+            Ok(r) => match p.nest_cycle() {
+                // a project that had such a sequence before the group can still be edited (and repaired)
+                Some(id) if base.as_ref().is_none_or(|b| b.nest_cycle().is_none()) => {
+                    let name = p.item(id).map(|i| i.name.as_str()).unwrap_or_default();
+                    Err(EngineError::Other(format!("a sequence cannot be nested inside itself (\u{201c}{name}\u{201d})")))
+                }
+                _ => Ok(r),
+            },
+            Err(e) => Err(e),
+        };
+        match r {
+            Ok(r) => {
+                self.history.redo.clear();
+                self.history.merge_key = None;
+                self.state = st;
+                self.drop_stale_gap();
+                self.bump();
+                Ok(r)
+            }
+            Err(e) => {
+                self.history.group_failed = true;
+                Err(e)
+            }
+        }
     }
 
     /// Like [`Session::edit`], but consecutive calls with the same `key` (and no other edit in
@@ -1085,7 +1131,22 @@ impl Session {
 
     /// Run several undoable edits as one undo step labelled `label`. If `f` fails, every edit it made
     /// is rolled back and the history is as before.
+    ///
+    /// After the first edit the group's edits change the working project in place: a later one that
+    /// fails is not taken back alone, so the whole group fails and rolls back, even when `f` ignores the
+    /// error. A group that carries on after a failed edit uses [`Session::edit_group_isolated`].
     pub fn edit_group<R>(&mut self, label: &str, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
+        self.edit_group_with(label, false, f)
+    }
+
+    /// [`Session::edit_group`] in which every edit stays atomic, as outside a group: a failed edit
+    /// changes nothing and the group may go on (an import that skips what it cannot read). Costs a copy
+    /// of the project per edit, so only for groups that need it.
+    pub fn edit_group_isolated<R>(&mut self, label: &str, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
+        self.edit_group_with(label, true, f)
+    }
+
+    fn edit_group_with<R>(&mut self, label: &str, isolated: bool, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
         let (project, state, undo, redo, limit) =
             (self.project.clone(), self.state.clone(), self.history.undo.len(), self.history.redo.clone(), self.history.limit);
         // keep every step the group makes, however many, so the first one can be found afterwards
@@ -1093,10 +1154,20 @@ impl Session {
         // a group inside a group keeps the outer group's base: the outer step is the one that counts
         let outer_base = self.history.group_base;
         self.history.group_base = Some(outer_base.unwrap_or(undo));
+        let (outer_failed, outer_isolated) = (self.history.group_failed, self.history.group_isolated);
+        self.history.group_failed = false;
+        self.history.group_isolated = isolated;
         // a panic inside the group must not leave the history unlimited: restore, then let it go on
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(self)));
         self.history.limit = limit;
         self.history.group_base = outer_base;
+        let failed = std::mem::replace(&mut self.history.group_failed, outer_failed);
+        self.history.group_isolated = outer_isolated;
+        // an edit of the group failed half way: the group is not what its closure meant
+        let r = match r {
+            Ok(Ok(_)) if failed => Ok(Err(EngineError::Other(format!("{label}: an edit failed, so none of the group was applied")))),
+            other => other,
+        };
         let first = self.history.undo.get(undo).map(|e| e.1.clone());
         let rolled_back = |s: &mut Session| {
             s.history.undo.truncate(undo);
@@ -1174,18 +1245,7 @@ impl Session {
         let seq_id = self.state.active_sequence.ok_or(EngineError::NoSequence)?;
         let media = self.media.clone();
         let body = move |p: &mut Project, st: &mut EditorState| {
-            let project_snapshot = std::sync::Arc::new(p.clone());
-            let snap = project_snapshot.clone();
-            let durations = move |id: ItemId| -> Option<Tick> { media_duration(&project_snapshot, &media, id) };
-            let starts = move |id: ItemId| media_start(&snap, id);
-            let min = p.sequence(seq_id).map(|s| s.settings.frame_rate.frame_duration()).unwrap_or(Tick(1));
-            let mut next = p.next_id;
-            let r = {
-                let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-                let mut ctx = EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
-                f(seq, &mut ctx, st)?
-            };
-            p.next_id = next;
+            let r = with_edit_ctx(p, seq_id, &media, |seq, ctx| f(seq, ctx, st))?;
             if let Some(s) = p.sequence(seq_id) {
                 s.check().map_err(EngineError::Other)?;
             }
@@ -1438,12 +1498,48 @@ pub fn media_start(p: &Project, id: ItemId) -> Tick {
     }
 }
 
+/// Run `f` on sequence `seq_id` of `p` with an edit context (new ids, media durations and starts,
+/// the minimum item length). The context reads the project's other items directly: no copy of the
+/// project is made, and nothing else holds the sequence, so editing it does not copy it (this cost
+/// every edit a clone of the project and of the whole sequence). The edited sequence is taken out of
+/// the project while `f` runs and put back whatever `f` returns; as media, it counts with the length
+/// it had before the edit, as it did when the project was copied.
+pub(crate) fn with_edit_ctx<R>(p: &mut Project, seq_id: ItemId, pool: &MediaPool, f: impl FnOnce(&mut Sequence, &mut EditCtx<'_>) -> Result<R>) -> Result<R> {
+    let mut item = p.items.remove(&seq_id).ok_or(EngineError::NoSequence)?;
+    let Some(seq) = item.as_sequence_mut() else {
+        p.items.insert(seq_id, item);
+        return Err(EngineError::NoSequence);
+    };
+    let (own, min) = (seq.duration(), seq.settings.frame_rate.frame_duration());
+    let mut next = p.next_id;
+    let r = {
+        let project: &Project = p;
+        let durations = |id: ItemId| -> Option<Tick> { media_duration_beside(project, pool, id, Some((seq_id, own))) };
+        let starts = |id: ItemId| media_start(project, id);
+        let mut ctx = EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
+        f(seq, &mut ctx)
+    };
+    p.next_id = next;
+    p.items.insert(seq_id, item);
+    r
+}
+
 /// Media duration of an item (None for stills/adjustment layers = unlimited handles).
-pub fn media_duration(p: &Project, _pool: &MediaPool, id: ItemId) -> Option<Tick> {
+pub fn media_duration(p: &Project, pool: &MediaPool, id: ItemId) -> Option<Tick> {
+    media_duration_beside(p, pool, id, None)
+}
+
+/// [`media_duration`] when one sequence is out of `p` (being edited): `taken` is its id and length.
+fn media_duration_beside(p: &Project, _pool: &MediaPool, id: ItemId, taken: Option<(ItemId, Tick)>) -> Option<Tick> {
     // a subclip's limit is its parent's: follow the chain, bounded (a damaged project file can make
     // it cyclic or arbitrarily deep)
     let mut id = id;
     for _ in 0..=MAX_SUBCLIP_CHAIN {
+        if let Some((own, len)) = taken
+            && id == own
+        {
+            return Some(len);
+        }
         let it = p.item(id)?;
         return match &it.kind {
             cfa4_project::ItemKind::Media(m) => match m.info.kind {
@@ -1512,6 +1608,8 @@ mod export_tests;
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
+#[cfg(test)]
+mod group_in_place_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
@@ -1596,6 +1694,8 @@ mod ripple_delete_tests;
 mod ripple_head_tests;
 #[cfg(test)]
 mod roll_linked_tests;
+#[cfg(test)]
+mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
 #[cfg(test)]

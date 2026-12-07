@@ -358,7 +358,7 @@ bal/jobb igazítás eltérő oszlopszámnál, szellemcellák, a `@Break Harmoniz
 elrendezés cellaszélessége (a CFA4 folyó törzse egyetlen bekezdés, nincsenek cellái) és a
 Cinecred-import megfelelő kulcsa. Új felületi szöveg és figyelmeztetés nincs.
 
-### C12 – Animált vonalrajz-réteg Rustban, második lépcső (a jövő évi kiadásban) – **TERVEZET**
+### C12 – Animált vonalrajz-réteg Rustban, második lépcső (a jövő évi kiadásban) – **JÓVÁHAGYOTT TERV (2026-11-14)**
 
 A tulajdonos döntése (2026-11-11): a vonalrajzos animáció saját grafikai elemmé válik a CFA4
 renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő grafikában is.
@@ -370,8 +370,9 @@ renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő gr
 - **Elem:** új grafikus réteg (vonalrajzos figura vagy jelenet paraméterekkel), a grafikus klipek
   közös renderelőjével; a stáblista oldalstílusa háttérként vagy rétegként használhatja.
 - **Vezérlés:** motorparancsok és Qt6-felület, mint minden grafikánál.
-- **Ütemezés:** a jövő évi kiadás; részletes terve indulás előtt készül, a tulajdonos
-  jóváhagyásával.
+- **Ütemezés:** a jövő évi kiadás.
+- **Részletes terv:** [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
+  tulajdonos jóváhagyásával).
 
 ### C16 – Címjelenetek a stáblista-dokumentumban (CFA4-TITLE-CREDITS-001, 0.3–0.4) – **KÉSZ (2026-11-14)**
 

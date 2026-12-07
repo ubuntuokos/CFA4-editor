@@ -18,6 +18,10 @@
 # Lumetri highlights = Lichter, shadows = Tiefen, midtones = Mitteltöne. Keys: Shift = Umschalt,
 # Option = Wahl, Ctrl = Strg.
 
+	Inner/Outer Matte	Innere/äußere Maske
+	Inner Matte	Innere Maske
+	Outer Matte	Äußere Maske
+	Sample Radius	Abtastradius
 	AAF…	AAF…
 	About CFA4	Über CFA4
 	Add Audio Submix Track	Audio-Submix-Spur hinzufügen
@@ -5520,3 +5524,26 @@
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} verfügbar; Bildcache {budget}
 	{used} of {budget}	{used} von {budget}
+	3D Assets	3D-Assets
+	3D Assets…	3D-Assets…
+	3D Tools	3D-Werkzeuge
+	Route:	Route:
+	Check Files	Dateien prüfen
+	Relink…	Neu verknüpfen…
+	Import 3D Asset	3D-Asset importieren
+	Relink 3D Asset	3D-Asset neu verknüpfen
+	Up to date	Aktuell
+	Changed since import	Seit dem Import geändert
+	File not found	Datei nicht gefunden
+	A dependency is missing	Eine Abhängigkeit fehlt
+	Path not allowed	Pfad nicht erlaubt
+	Cannot be read	Nicht lesbar
+	missing	fehlt
+	The 3D asset was removed.	Das 3D-Asset wurde entfernt.
+	The 3D asset was imported.	Das 3D-Asset wurde importiert.
+	Clip Black	Schwarz beschneiden
+	Clip White	Weiß beschneiden
+	Foreground Level	Vordergrundpegel
+	Foreground Recovery	Vordergrundwiederherstellung
+	Spill Compensation	Spill-Kompensation
+	Translucent Screen Key	Transluzenter Bildschirm-Key

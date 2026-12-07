@@ -44,6 +44,7 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("probe.video", "input", "Video stream parameters (codec, size, rate, time base, pixel format)"),
     findings("probe.color", "input", "Colour primaries, transfer, matrix and HDR metadata"),
     findings("probe.audio", "input", "Audio sample rate, channel count and layout"),
+    findings("probe.timecode", "input", "Timecode track present, start timecode and a continuous counter"),
     findings("probe.consistency", "input", "Missing or contradicting critical metadata"),
     // 4.2 integrity after render
     findings("integrity.decode", "integrity", "Full decode of every stream"),
@@ -61,7 +62,9 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("audio.layout", "audio", "Channel layout and track choice against the export settings"),
     // 4.4 picture
     findings("video.contactSheet", "picture", "Contact sheet of selected frames"),
+    findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
+    findings("video.frozen", "picture", "Frozen picture (the same picture held for two seconds or more)"),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),

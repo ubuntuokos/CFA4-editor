@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see nl.tsv.attribution.
 
+	Inner/Outer Matte	Binnen-/buitenmasker
+	Inner Matte	Binnenmasker
+	Outer Matte	Buitenmasker
+	Sample Radius	Steekproefstraal
 	'{name}' already exists. Replace it?	'{name}' bestaat al. Vervangen?
 	AAC	AAC
 	AAF…	AAF…
@@ -5513,3 +5517,26 @@ export.summary	Low	laag
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} beschikbaar; beeldcache {budget}
 	{used} of {budget}	{used} van {budget}
+	3D Assets	3D-assets
+	3D Assets…	3D-assets…
+	3D Tools	3D-hulpmiddelen
+	Route:	Route:
+	Check Files	Bestanden controleren
+	Relink…	Opnieuw koppelen…
+	Import 3D Asset	3D-asset importeren
+	Relink 3D Asset	3D-asset opnieuw koppelen
+	Up to date	Actueel
+	Changed since import	Gewijzigd sinds import
+	File not found	Bestand niet gevonden
+	A dependency is missing	Een afhankelijkheid ontbreekt
+	Path not allowed	Pad niet toegestaan
+	Cannot be read	Kan niet worden gelezen
+	missing	ontbreekt
+	The 3D asset was removed.	De 3D-asset is verwijderd.
+	The 3D asset was imported.	De 3D-asset is geïmporteerd.
+	Clip Black	Zwart afkappen
+	Clip White	Wit afkappen
+	Foreground Level	Voorgrondniveau
+	Foreground Recovery	Voorgrondherstel
+	Spill Compensation	Spillcompensatie
+	Translucent Screen Key	Doorschijnende schermkey

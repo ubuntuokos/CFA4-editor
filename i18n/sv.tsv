@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sv.tsv.attribution.
 
+	Inner/Outer Matte	Inre/yttre matt
+	Inner Matte	Inre matt
+	Outer Matte	Yttre matt
+	Sample Radius	Provradie
 	'{name}' already exists. Replace it?	”{name}” finns redan. Vill du ersätta den?
 	AAC	AAC
 	AAF…	AAF…
@@ -5515,3 +5519,26 @@ export.summary	Low	låg
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tillgängligt; bildrutecache {budget}
 	{used} of {budget}	{used} av {budget}
+	3D Assets	3D-tillgångar
+	3D Assets…	3D-tillgångar…
+	3D Tools	3D-verktyg
+	Route:	Väg:
+	Check Files	Kontrollera filer
+	Relink…	Länka om…
+	Import 3D Asset	Importera 3D-tillgång
+	Relink 3D Asset	Länka om 3D-tillgång
+	Up to date	Uppdaterad
+	Changed since import	Ändrad sedan importen
+	File not found	Filen hittades inte
+	A dependency is missing	Ett beroende saknas
+	Path not allowed	Sökvägen är inte tillåten
+	Cannot be read	Kan inte läsas
+	missing	saknas
+	The 3D asset was removed.	3D-tillgången togs bort.
+	The 3D asset was imported.	3D-tillgången importerades.
+	Clip Black	Klipp svart
+	Clip White	Klipp vitt
+	Foreground Level	Förgrundsnivå
+	Foreground Recovery	Förgrundsåterställning
+	Spill Compensation	Spillkompensation
+	Translucent Screen Key	Genomskinlig skärmnyckel

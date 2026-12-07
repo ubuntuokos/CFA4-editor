@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sr.tsv.attribution.
 
+	Inner/Outer Matte	Унутрашња/спољашња маска
+	Inner Matte	Унутрашња маска
+	Outer Matte	Спољашња маска
+	Sample Radius	Радијус узорка
 	'{name}' already exists. Replace it?	„{name}“ већ постоји. Желите ли да га замените?
 	AAC	AAC
 	AAF…	AAF…
@@ -5513,3 +5517,26 @@ export.summary	Low	низак
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} доступно; кеш кадрова {budget}
 	{used} of {budget}	{used} од {budget}
+	3D Assets	3D ресурси
+	3D Assets…	3D ресурси…
+	3D Tools	3D алати
+	Route:	Путања:
+	Check Files	Провери датотеке
+	Relink…	Поново повежи…
+	Import 3D Asset	Увези 3D ресурс
+	Relink 3D Asset	Поново повежи 3D ресурс
+	Up to date	Ажурно
+	Changed since import	Промењено од увоза
+	File not found	Датотека није пронађена
+	A dependency is missing	Недостаје зависност
+	Path not allowed	Путања није дозвољена
+	Cannot be read	Није могуће прочитати
+	missing	недостаје
+	The 3D asset was removed.	3D ресурс је уклоњен.
+	The 3D asset was imported.	3D ресурс је увезен.
+	Clip Black	Одсецање црне
+	Clip White	Одсецање беле
+	Foreground Level	Ниво предњег плана
+	Foreground Recovery	Обнова предњег плана
+	Spill Compensation	Компензација прелива
+	Translucent Screen Key	Провидни кључ екрана

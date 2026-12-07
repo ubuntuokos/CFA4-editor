@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see ka.tsv.attribution.
 
+	Inner/Outer Matte	შიდა/გარე მატი
+	Inner Matte	შიდა მატი
+	Outer Matte	გარე მატი
+	Sample Radius	ნიმუშის რადიუსი
 	'{name}' already exists. Replace it?	„{name}“ უკვე არსებობს. ჩანაცვლდეს?
 	AAC	AAC
 	AAF…	AAF…
@@ -5516,3 +5520,26 @@ export.summary	Low	დაბალი
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} ხელმისაწვდომი; კადრების ქეში {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D რესურსები
+	3D Assets…	3D რესურსები…
+	3D Tools	3D ხელსაწყოები
+	Route:	მარშრუტი:
+	Check Files	ფაილების შემოწმება
+	Relink…	ხელახლა დაკავშირება…
+	Import 3D Asset	3D რესურსის იმპორტი
+	Relink 3D Asset	3D რესურსის ხელახლა დაკავშირება
+	Up to date	განახლებულია
+	Changed since import	შეიცვალა იმპორტის შემდეგ
+	File not found	ფაილი ვერ მოიძებნა
+	A dependency is missing	დამოკიდებულება აკლია
+	Path not allowed	გზა დაუშვებელია
+	Cannot be read	წაკითხვა შეუძლებელია
+	missing	აკლია
+	The 3D asset was removed.	3D რესურსი წაიშალა.
+	The 3D asset was imported.	3D რესურსი შემოვიდა.
+	Clip Black	შავის შეკვეცა
+	Clip White	თეთრის შეკვეცა
+	Foreground Level	წინა პლანის დონე
+	Foreground Recovery	წინა პლანის აღდგენა
+	Spill Compensation	გაფანტვის კომპენსაცია
+	Translucent Screen Key	გამჭვირვალე ეკრანის გასაღები

@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see vi.tsv.attribution.
 
+	Inner/Outer Matte	Mặt nạ trong/ngoài
+	Inner Matte	Mặt nạ trong
+	Outer Matte	Mặt nạ ngoài
+	Sample Radius	Bán kính lấy mẫu
 	'{name}' already exists. Replace it?	'{name}' đã tồn tại. Thay thế?
 	AAC	AAC
 	AAF…	AAF…
@@ -5513,3 +5517,26 @@ export.summary	Low	thấp
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} khả dụng; bộ đệm khung hình {budget}
 	{used} of {budget}	{used} trên {budget}
+	3D Assets	Tài nguyên 3D
+	3D Assets…	Tài nguyên 3D…
+	3D Tools	Công cụ 3D
+	Route:	Tuyến:
+	Check Files	Kiểm tra tệp
+	Relink…	Liên kết lại…
+	Import 3D Asset	Nhập tài nguyên 3D
+	Relink 3D Asset	Liên kết lại tài nguyên 3D
+	Up to date	Mới nhất
+	Changed since import	Đã thay đổi sau khi nhập
+	File not found	Không tìm thấy tệp
+	A dependency is missing	Thiếu một phụ thuộc
+	Path not allowed	Đường dẫn không được phép
+	Cannot be read	Không đọc được
+	missing	thiếu
+	The 3D asset was removed.	Đã xóa tài nguyên 3D.
+	The 3D asset was imported.	Đã nhập tài nguyên 3D.
+	Clip Black	Cắt đen
+	Clip White	Cắt trắng
+	Foreground Level	Mức tiền cảnh
+	Foreground Recovery	Khôi phục tiền cảnh
+	Spill Compensation	Bù tràn màu
+	Translucent Screen Key	Khóa màn hình bán trong suốt

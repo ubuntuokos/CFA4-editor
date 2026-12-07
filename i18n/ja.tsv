@@ -16,6 +16,10 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
+	Inner/Outer Matte	内側/外側マット
+	Inner Matte	内側マット
+	Outer Matte	外側マット
+	Sample Radius	サンプル半径
 	About CFA4	CFA4 について
 	Add Audio Submix Track	オーディオサブミックストラックを追加
 	Add Caption at Playhead	再生ヘッドの位置にキャプションを追加
@@ -5522,3 +5526,26 @@
 	{total} RAM	RAM {total}
 	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3Dアセット
+	3D Assets…	3Dアセット…
+	3D Tools	3Dツール
+	Route:	経路:
+	Check Files	ファイルを確認
+	Relink…	再リンク…
+	Import 3D Asset	3Dアセットを読み込む
+	Relink 3D Asset	3Dアセットを再リンク
+	Up to date	最新
+	Changed since import	読み込み後に変更されました
+	File not found	ファイルが見つかりません
+	A dependency is missing	依存ファイルがありません
+	Path not allowed	許可されていないパスです
+	Cannot be read	読み取れません
+	missing	見つかりません
+	The 3D asset was removed.	3Dアセットを削除しました。
+	The 3D asset was imported.	3Dアセットを読み込みました。
+	Clip Black	クリップブラック
+	Clip White	クリップホワイト
+	Foreground Level	前景レベル
+	Foreground Recovery	前景の復元
+	Spill Compensation	スピル補正
+	Translucent Screen Key	半透明スクリーンキー

@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see et.tsv.attribution.
 
+	Inner/Outer Matte	Sise-/välismask
+	Inner Matte	Sisemask
+	Outer Matte	Välismask
+	Sample Radius	Valimi raadius
 	'{name}' already exists. Replace it?	„{name}“ on juba olemas. Kas asendada?
 	AAC	AAC
 	AAF…	AAF…
@@ -5515,3 +5519,26 @@ export.summary	Low	madal
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} saadaval; kaadripuhver {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-varad
+	3D Assets…	3D-varad…
+	3D Tools	3D-tööriistad
+	Route:	Marsruut:
+	Check Files	Kontrolli faile
+	Relink…	Seo uuesti…
+	Import 3D Asset	Impordi 3D-vara
+	Relink 3D Asset	Seo 3D-vara uuesti
+	Up to date	Ajakohane
+	Changed since import	Muudetud pärast importi
+	File not found	Faili ei leitud
+	A dependency is missing	Sõltuvus puudub
+	Path not allowed	Tee pole lubatud
+	Cannot be read	Ei saa lugeda
+	missing	puudub
+	The 3D asset was removed.	3D-vara eemaldati.
+	The 3D asset was imported.	3D-vara imporditi.
+	Clip Black	Musta piiramine
+	Clip White	Valge piiramine
+	Foreground Level	Esiplaani tase
+	Foreground Recovery	Esiplaani taastamine
+	Spill Compensation	Hajuvalguse kompenseerimine
+	Translucent Screen Key	Läbipaistev ekraaniklahv

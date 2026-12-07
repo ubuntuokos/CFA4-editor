@@ -21,6 +21,10 @@
 # thumbnail = gambar mini, voice-over = sulih suara, default = bawaan, preferences =
 # Preferensi, settings = pengaturan.
 
+	Inner/Outer Matte	Matte Dalam/Luar
+	Inner Matte	Matte Dalam
+	Outer Matte	Matte Luar
+	Sample Radius	Radius Sampel
 	About CFA4	Tentang CFA4
 	Add Audio Submix Track	Tambah Trek Submix Audio
 	Add Caption at Playhead	Tambah Takarir di Kepala Putar
@@ -5521,3 +5525,26 @@
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tersedia; cache bingkai {budget}
 	{used} of {budget}	{used} dari {budget}
+	3D Assets	Aset 3D
+	3D Assets…	Aset 3D…
+	3D Tools	Alat 3D
+	Route:	Rute:
+	Check Files	Periksa File
+	Relink…	Tautkan Ulang…
+	Import 3D Asset	Impor Aset 3D
+	Relink 3D Asset	Tautkan Ulang Aset 3D
+	Up to date	Terbaru
+	Changed since import	Berubah sejak impor
+	File not found	File tidak ditemukan
+	A dependency is missing	Ada dependensi yang hilang
+	Path not allowed	Jalur tidak diizinkan
+	Cannot be read	Tidak dapat dibaca
+	missing	hilang
+	The 3D asset was removed.	Aset 3D dihapus.
+	The 3D asset was imported.	Aset 3D diimpor.
+	Clip Black	Pangkas Hitam
+	Clip White	Pangkas Putih
+	Foreground Level	Level Latar Depan
+	Foreground Recovery	Pemulihan Latar Depan
+	Spill Compensation	Kompensasi Tumpahan
+	Translucent Screen Key	Kunci Layar Tembus Cahaya
