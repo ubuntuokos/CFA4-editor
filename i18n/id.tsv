@@ -21,6 +21,10 @@
 # thumbnail = gambar mini, voice-over = sulih suara, default = bawaan, preferences =
 # Preferensi, settings = pengaturan.
 
+	Inner/Outer Matte	Matte Dalam/Luar
+	Inner Matte	Matte Dalam
+	Outer Matte	Matte Luar
+	Sample Radius	Radius Sampel
 	About CFA4	Tentang CFA4
 	Add Audio Submix Track	Tambah Trek Submix Audio
 	Add Caption at Playhead	Tambah Takarir di Kepala Putar

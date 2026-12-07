@@ -23,6 +23,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see te.tsv.attribution.
 
+	Inner/Outer Matte	అంతర్గత/బాహ్య మ్యాట్
+	Inner Matte	అంతర్గత మ్యాట్
+	Outer Matte	బాహ్య మ్యాట్
+	Sample Radius	నమూనా వ్యాసార్థం
 	'{name}' already exists. Replace it?	'{name}' ఇప్పటికే ఉంది. దాన్ని భర్తీ చేయాలా?
 	AAC	AAC
 	AAF…	AAF…

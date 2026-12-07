@@ -7,6 +7,10 @@
 # copied; add entries the same way. Product and format names (CFA4, AAF, EDL…) keep
 # their spelling.
 
+	Inner/Outer Matte	Belső/külső matte
+	Inner Matte	Belső matte
+	Outer Matte	Külső matte
+	Sample Radius	Mintavételi sugár
 	'{name}' already exists. Replace it?	A(z) „{name}” már létezik. Lecseréli?
 	AAC	AAC
 	AAF…	AAF…

@@ -16,6 +16,10 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
+	Inner/Outer Matte	内側/外側マット
+	Inner Matte	内側マット
+	Outer Matte	外側マット
+	Sample Radius	サンプル半径
 	About CFA4	CFA4 について
 	Add Audio Submix Track	オーディオサブミックストラックを追加
 	Add Caption at Playhead	再生ヘッドの位置にキャプションを追加

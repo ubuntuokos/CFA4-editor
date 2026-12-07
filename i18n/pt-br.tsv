@@ -18,6 +18,10 @@
 # dissolve = dissolução, scopes = escopos, highlights = realces, offline = offline, legacy = legado,
 # preferences = Preferências, settings = configurações.
 
+	Inner/Outer Matte	Matte interno/externo
+	Inner Matte	Matte interno
+	Outer Matte	Matte externo
+	Sample Radius	Raio da amostra
 	About CFA4	Sobre o CFA4
 	Add Audio Submix Track	Adicionar faixa de submixagem de áudio
 	Add Caption at Playhead	Adicionar legenda no cursor de reprodução

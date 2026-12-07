@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sr.tsv.attribution.
 
+	Inner/Outer Matte	Унутрашња/спољашња маска
+	Inner Matte	Унутрашња маска
+	Outer Matte	Спољашња маска
+	Sample Radius	Радијус узорка
 	'{name}' already exists. Replace it?	„{name}“ већ постоји. Желите ли да га замените?
 	AAC	AAC
 	AAF…	AAF…

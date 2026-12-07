@@ -8,6 +8,10 @@
 # spelling. Hangul is drawn with an installed system font (Noto Sans CJK KR,
 # NanumGothic…, see cjk.rs); native-speaker review welcome.
 
+	Inner/Outer Matte	내부/외부 매트
+	Inner Matte	내부 매트
+	Outer Matte	외부 매트
+	Sample Radius	샘플 반경
 	   Angle	   각도
 	   Blur	   흐림
 	   Corner Radius	   모서리 반경

@@ -843,6 +843,8 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod inner_outer_tests;
+#[cfg(test)]
 mod key_measure_tests;
 #[cfg(test)]
 mod key_synth;
