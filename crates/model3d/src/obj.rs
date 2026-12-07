@@ -1,7 +1,7 @@
 //! Wavefront OBJ: objects/groups become nodes, faces are counted as triangles after fan
 //! triangulation. Free-form curves and surfaces are reported, not read.
 
-use crate::{Dependency, Error, Format, IDENTITY, Limits, MeshInfo, Node, Scene3d};
+use crate::{Dependency, Error, Format, IDENTITY, Limits, MeshGeometry, MeshInfo, Node, Scene3d};
 
 #[derive(Default)]
 struct Group {
@@ -11,10 +11,12 @@ struct Group {
     min: [f64; 3],
     max: [f64; 3],
     seen: bool,
-    verts: std::collections::BTreeSet<usize>,
+    verts: std::collections::BTreeMap<usize, u32>,
+    positions: Vec<[f32; 3]>,
+    indices: Vec<u32>,
 }
 
-pub(crate) fn parse(bytes: &[u8], limits: &Limits) -> Result<Scene3d, Error> {
+pub(crate) fn parse(bytes: &[u8], limits: &Limits, want: bool) -> Result<(Scene3d, Vec<MeshGeometry>), Error> {
     let text = String::from_utf8_lossy(bytes);
     let mut scene = Scene3d::new(Format::Obj);
     let mut positions: Vec<[f64; 3]> = Vec::new();
@@ -60,10 +62,16 @@ pub(crate) fn parse(bytes: &[u8], limits: &Limits) -> Result<Scene3d, Error> {
                 if let Some(g) = groups.last_mut() {
                     g.used = true;
                     g.triangles = g.triangles.saturating_add(face.len() as u64 - 2);
+                    let mut local: Vec<u32> = Vec::with_capacity(face.len());
                     for &i in &face {
-                        if g.verts.insert(i)
-                            && let Some(p) = positions.get(i)
-                        {
+                        let next = g.verts.len() as u32;
+                        let is_new = !g.verts.contains_key(&i);
+                        let l = *g.verts.entry(i).or_insert(next);
+                        local.push(l);
+                        if is_new && let Some(p) = positions.get(i) {
+                            if want {
+                                g.positions.push([p[0] as f32, p[1] as f32, p[2] as f32]);
+                            }
                             if !g.seen {
                                 g.min = *p;
                                 g.max = *p;
@@ -73,6 +81,11 @@ pub(crate) fn parse(bytes: &[u8], limits: &Limits) -> Result<Scene3d, Error> {
                                 g.min[k] = g.min[k].min(p[k]);
                                 g.max[k] = g.max[k].max(p[k]);
                             }
+                        }
+                    }
+                    if want {
+                        for k in 1..local.len().saturating_sub(1) {
+                            g.indices.extend([local[0], local[k], local[k + 1]]);
                         }
                     }
                 }
@@ -96,10 +109,14 @@ pub(crate) fn parse(bytes: &[u8], limits: &Limits) -> Result<Scene3d, Error> {
         }
     }
     scene.materials = materials.len();
+    let mut geo = Vec::new();
     for g in groups.into_iter().filter(|g| g.used) {
+        if want {
+            geo.push(MeshGeometry { positions: g.positions.clone(), indices: g.indices.clone() });
+        }
         let mesh = scene.meshes.len();
         scene.meshes.push(MeshInfo { name: g.name.clone(), vertices: g.verts.len() as u64, triangles: g.triangles, bounds: g.seen.then_some((g.min, g.max)) });
         scene.nodes.push(Node { name: g.name, parent: None, matrix: IDENTITY, mesh: Some(mesh), camera: None });
     }
-    Ok(scene)
+    Ok((scene, geo))
 }

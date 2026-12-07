@@ -198,3 +198,147 @@ proptest! {
         }
     }
 }
+
+// ---------------------------------------------------------------------------- U3a export
+
+fn full_gltf() -> (Vec<u8>, String) {
+    // a quad (two triangles) with a parent, a child camera and a translated child mesh
+    let mut bin = Vec::new();
+    for p in [[0.0f32, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.5]] {
+        for c in p {
+            bin.extend(c.to_le_bytes());
+        }
+    }
+    for i in [0u16, 1, 2, 0, 2, 3] {
+        bin.extend(i.to_le_bytes());
+    }
+    let b64 = {
+        const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        let mut s = String::new();
+        for c in bin.chunks(3) {
+            let n = (u32::from(c[0]) << 16) | (u32::from(*c.get(1).unwrap_or(&0)) << 8) | u32::from(*c.get(2).unwrap_or(&0));
+            for k in 0..4 {
+                if k <= c.len() { s.push(T[((n >> (18 - 6 * k)) & 63) as usize] as char) } else { s.push('=') }
+            }
+        }
+        s
+    };
+    let json = format!(
+        r#"{{"asset":{{"version":"2.0","copyright":"(c) test"}},"scene":0,"scenes":[{{"nodes":[0]}}],
+        "nodes":[{{"name":"root","children":[1,2],"translation":[1,0,0]}},
+                 {{"name":"quad","mesh":0,"matrix":[1,0,0,0,0,1,0,0,0,0,1,0,0,2,0,1]}},
+                 {{"name":"cam","camera":0}}],
+        "meshes":[{{"name":"Quad","primitives":[{{"attributes":{{"POSITION":0}},"indices":1}}]}}],
+        "cameras":[{{"name":"C","type":"perspective","perspective":{{"yfov":0.5,"znear":0.1,"zfar":50,"aspectRatio":1.5}}}}],
+        "materials":[{{}}],
+        "accessors":[{{"bufferView":0,"componentType":5126,"count":4,"type":"VEC3","min":[0,0,0],"max":[1,1,0.5]}},
+                     {{"bufferView":1,"componentType":5123,"count":6,"type":"SCALAR"}}],
+        "bufferViews":[{{"buffer":0,"byteOffset":0,"byteLength":48}},{{"buffer":0,"byteOffset":48,"byteLength":12}}],
+        "buffers":[{{"byteLength":60,"uri":"data:application/octet-stream;base64,{b64}"}}]}}"#
+    );
+    (json.clone().into_bytes(), json)
+}
+
+fn geo(bytes: &[u8], f: Format) -> SceneGeometry {
+    parse_geometry(bytes, f, None, &Limits::default()).unwrap()
+}
+
+#[test]
+fn gltf_geometry_is_read_through_accessors() {
+    let (bytes, _) = full_gltf();
+    let g = geo(&bytes, Format::Gltf);
+    assert_eq!(g.meshes[0].positions.len(), 4);
+    assert_eq!(g.meshes[0].indices, [0, 1, 2, 0, 2, 3]);
+    assert_eq!(g.meshes[0].positions[3], [0.0, 1.0, 0.5]);
+    assert_eq!(g.scene.copyright.as_deref(), Some("(c) test"));
+    // a buffer that is too short is an error, not a panic
+    let short =
+        String::from_utf8(bytes).unwrap().replace("\"byteLength\":60,\"uri\"", "\"byteLength\":99,\"uri\"").replace("\"byteLength\":12", "\"byteLength\":4");
+    assert!(parse_geometry(short.as_bytes(), Format::Gltf, None, &Limits::default()).is_err());
+}
+
+fn same_geometry(a: &SceneGeometry, b: &SceneGeometry) {
+    assert_eq!(a.meshes, b.meshes, "vertex and index data");
+    assert_eq!(a.scene.nodes, b.scene.nodes, "hierarchy and transforms");
+    assert_eq!(a.scene.cameras, b.scene.cameras);
+}
+
+#[test]
+fn glb_and_gltf_round_trip_exactly_and_deterministically() {
+    let (bytes, _) = full_gltf();
+    let g = geo(&bytes, Format::Gltf);
+    for (fmt, back) in [(ExportFormat::Glb, Format::Glb), (ExportFormat::Gltf, Format::Gltf)] {
+        let plan = plan_export(&g, fmt, &ExportOptions::default());
+        let files = export::export_files(&plan, "out");
+        assert_eq!(files, export::export_files(&plan, "out"), "A5: byte-identical");
+        // re-read through the real reader (the .bin of a .gltf is a file next to it)
+        let dir = std::env::temp_dir().join(format!("cfa4-m3d-rt-{}-{:?}", std::process::id(), fmt));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let written = write_export(&plan, &dir, "out", false).unwrap();
+        let (again, _) = read_geometry_file(&written[0], &Limits::default()).unwrap();
+        assert_eq!(again.scene.format, back);
+        same_geometry(&g, &again);
+        assert_eq!(again.scene.copyright.as_deref(), Some("(c) test"));
+        // A4: no overwrite unless asked, no folder escape, no temp files left
+        assert!(write_export(&plan, &dir, "out", false).is_err());
+        assert!(write_export(&plan, &dir, "out", true).is_ok());
+        for bad in ["../x", "a/b", ".hidden", "", "a\\b"] {
+            assert!(write_export(&plan, &dir, bad, true).is_err(), "{bad:?}");
+        }
+        assert!(std::fs::read_dir(&dir).unwrap().all(|e| !e.unwrap().file_name().to_string_lossy().ends_with("cfa4tmp")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn loss_report_names_everything_the_target_cannot_hold() {
+    let (bytes, _) = full_gltf();
+    let g = geo(&bytes, Format::Gltf);
+    let codes = |f| plan_export(&g, f, &ExportOptions::default()).loss.into_iter().map(|l| l.code).collect::<Vec<_>>();
+    let glb = codes(ExportFormat::Glb);
+    assert!(glb.contains(&"materials".to_string()) && glb.contains(&"vertex-attributes".to_string()));
+    assert!(!glb.contains(&"cameras".to_string()) && !glb.contains(&"hierarchy-flattened".to_string()));
+    let obj = codes(ExportFormat::Obj);
+    for c in ["cameras", "hierarchy-flattened", "units", "materials"] {
+        assert!(obj.contains(&c.to_string()), "{c}");
+    }
+    assert!(!codes(ExportFormat::Stl).contains(&"meshes-merged".to_string()), "one mesh instance");
+}
+
+#[test]
+fn obj_and_stl_round_trip_geometry_and_flatten_transforms() {
+    let obj_src = "o a\nv 0.1 0.2 0.3\nv 1 0 0\nv 0 1 0\nf 1 2 3\no b\nv 0 0 5\nv 1 0 5\nv 0 1 5\nf 4 5 6\n";
+    let g = geo(obj_src.as_bytes(), Format::Obj);
+    let plan = plan_export(&g, ExportFormat::Obj, &ExportOptions::default());
+    let out = export::export_files(&plan, "x").remove(0).1;
+    let back = geo(&out, Format::Obj);
+    same_geometry(&g, &back);
+    // STL: two objects merge into one mesh of two triangles
+    let s = export::export_files(&plan_export(&g, ExportFormat::Stl, &ExportOptions::default()), "x").remove(0).1;
+    let sg = geo(&s, Format::Stl);
+    assert_eq!(sg.meshes[0].indices.len(), 6);
+    assert_eq!(sg.meshes[0].positions[0], [0.1, 0.2, 0.3]);
+    // a node override moves the vertices of OBJ output (hierarchy flattened) and can hide a node
+    let mut m = IDENTITY;
+    m[12] = 10.0;
+    let opts = ExportOptions { overrides: vec![(0, None, Some(m)), (1, Some(false), None)] };
+    let plan = plan_export(&g, ExportFormat::Obj, &opts);
+    assert!(plan.loss.iter().any(|l| l.code == "hidden-nodes"));
+    let moved = geo(&export::export_files(&plan, "x").remove(0).1, Format::Obj);
+    assert_eq!(moved.meshes.len(), 1);
+    assert_eq!(moved.meshes[0].positions[1], [11.0, 0.0, 0.0]);
+}
+
+#[test]
+fn export_is_total_on_hostile_scenes() {
+    // nodes whose parent points at themselves or past the end must not hang or panic
+    let (bytes, _) = full_gltf();
+    let mut g = geo(&bytes, Format::Gltf);
+    g.scene.nodes[1].parent = Some(1);
+    g.scene.nodes[2].parent = Some(99);
+    g.meshes.clear();
+    for f in [ExportFormat::Glb, ExportFormat::Gltf, ExportFormat::Obj, ExportFormat::Stl] {
+        let _ = export::export_files(&plan_export(&g, f, &ExportOptions::default()), "x");
+    }
+}

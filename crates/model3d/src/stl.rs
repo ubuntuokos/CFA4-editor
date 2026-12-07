@@ -1,6 +1,6 @@
 //! STL, binary and ASCII: one mesh, one node.
 
-use crate::{Error, Format, IDENTITY, Limits, MeshInfo, Node, Scene3d, invalid};
+use crate::{Error, Format, IDENTITY, Limits, MeshGeometry, MeshInfo, Node, Scene3d, invalid};
 
 struct Acc {
     min: [f64; 3],
@@ -9,7 +9,10 @@ struct Acc {
 }
 
 impl Acc {
-    fn add(&mut self, p: [f64; 3]) {
+    fn add(&mut self, p: [f64; 3], out: Option<&mut Vec<[f32; 3]>>) {
+        if let Some(o) = out {
+            o.push([p[0] as f32, p[1] as f32, p[2] as f32]);
+        }
         if !self.seen {
             self.min = p;
             self.max = p;
@@ -28,7 +31,8 @@ fn f32_at(b: &[u8], at: usize) -> Option<f64> {
     v.is_finite().then_some(f64::from(v))
 }
 
-pub(crate) fn parse(bytes: &[u8], _limits: &Limits) -> Result<Scene3d, Error> {
+pub(crate) fn parse(bytes: &[u8], _limits: &Limits, want: bool) -> Result<(Scene3d, Vec<MeshGeometry>), Error> {
+    let mut pos: Vec<[f32; 3]> = Vec::new();
     let mut acc = Acc { min: [0.0; 3], max: [0.0; 3], seen: false };
     let mut triangles = 0u64;
     // A binary file declares its triangle count and its size must match exactly; anything else that
@@ -43,7 +47,7 @@ pub(crate) fn parse(bytes: &[u8], _limits: &Limits) -> Result<Scene3d, Error> {
                 let o = base + v * 12;
                 let p = [f32_at(bytes, o), f32_at(bytes, o + 4), f32_at(bytes, o + 8)];
                 match p {
-                    [Some(x), Some(y), Some(z)] => acc.add([x, y, z]),
+                    [Some(x), Some(y), Some(z)] => acc.add([x, y, z], want.then_some(&mut pos)),
                     _ => return Err(invalid(Format::Stl, "non-finite vertex coordinate")),
                 }
             }
@@ -63,7 +67,7 @@ pub(crate) fn parse(bytes: &[u8], _limits: &Limits) -> Result<Scene3d, Error> {
                     if c.len() != 3 {
                         return Err(invalid(Format::Stl, "vertex line needs three finite numbers"));
                     }
-                    acc.add([c[0], c[1], c[2]]);
+                    acc.add([c[0], c[1], c[2]], want.then_some(&mut pos));
                     in_facet += 1;
                 }
                 Some("endfacet") => {
@@ -83,5 +87,6 @@ pub(crate) fn parse(bytes: &[u8], _limits: &Limits) -> Result<Scene3d, Error> {
     let mut scene = Scene3d::new(Format::Stl);
     scene.meshes.push(MeshInfo { name: "STL".into(), vertices: triangles.saturating_mul(3), triangles, bounds: acc.seen.then_some((acc.min, acc.max)) });
     scene.nodes.push(Node { name: "STL".into(), parent: None, matrix: IDENTITY, mesh: Some(0), camera: None });
-    Ok(scene)
+    let geo = if want { vec![MeshGeometry { indices: (0..pos.len() as u32).collect(), positions: pos }] } else { Vec::new() };
+    Ok((scene, geo))
 }

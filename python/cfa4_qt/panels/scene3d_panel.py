@@ -19,10 +19,12 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
+    QCheckBox,
     QDialog,
     QFileDialog,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QPushButton,
@@ -35,6 +37,12 @@ from ..i18n import N_, fmt, tr
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 ROUTES = (("A", N_("A: external EXR exchange")), ("B", N_("B: native import")))
 FILTER = "3D assets (*.gltf *.glb *.obj *.stl);;All files (*)"
+EXPORT_FORMATS = (
+    ("glb", "glTF binary (.glb)"),
+    ("gltf", "glTF with .bin (.gltf)"),
+    ("obj", "Wavefront OBJ (.obj)"),
+    ("stl", "STL, binary (.stl)"),
+)
 STATUS_TEXT = {
     "ok": N_("Up to date"),
     "changed": N_("Changed since import"),
@@ -56,11 +64,12 @@ class Scene3dPanel(QDialog):
         self.win = win
         self.engine = win.engine
         self.setObjectName("dialog.scene3d")
-        self.setWindowTitle(tr("3D Assets"))
+        self.setWindowTitle(tr("3D Assets…").rstrip("…"))
         self.setModal(False)
         self.resize(560, 520)
         self._assets: list[dict[str, Any]] = []
         self._status: dict[int, str] = {}
+        self.export_dialog: Scene3dExportDialog | None = None
 
         root = QVBoxLayout(self)
         self.hint = QLabel(tr("This project has no 3D assets. Import a glTF, GLB, OBJ or STL file."))
@@ -107,13 +116,16 @@ class Scene3dPanel(QDialog):
         self.relink_button = QPushButton(tr("Relink…"))
         self.relink_button.setObjectName("scene3d.relink")
         self.relink_button.clicked.connect(lambda _c=False: self.choose_relink())
+        self.export_button = QPushButton(tr("Export…"))
+        self.export_button.setObjectName("scene3d.export")
+        self.export_button.clicked.connect(lambda _c=False: self.open_export())
         self.remove_button = QPushButton(tr("Remove"))
         self.remove_button.setObjectName("scene3d.remove")
         self.remove_button.clicked.connect(lambda _c=False: self.run_remove())
         close = QPushButton(tr("Close"))
         close.setObjectName("scene3d.close")
         close.clicked.connect(self.close)
-        for b in (self.import_button, self.check_button, self.relink_button, self.remove_button):
+        for b in (self.import_button, self.check_button, self.relink_button, self.export_button, self.remove_button):
             buttons.addWidget(b)
         buttons.addStretch(1)
         buttons.addWidget(close)
@@ -193,18 +205,18 @@ class Scene3dPanel(QDialog):
                     self.unsupported.addItem(str(u.get("detail") or u.get("code") or ""))
             for d in a.get("dependencies") or []:
                 if isinstance(d, dict):
-                    flag = " – " + tr("missing") if d.get("missing") else ""
+                    flag = " – " + tr("File not found") if d.get("missing") else ""
                     self.dependencies.addItem(str(d.get("uri", "")) + flag)
         self._sync_buttons()
 
     def _sync_buttons(self) -> None:
         has = self.current_asset() is not None
-        for b in (self.check_button, self.relink_button, self.remove_button, self.route):
+        for b in (self.check_button, self.relink_button, self.export_button, self.remove_button, self.route):
             b.setEnabled(has)
 
     # ----- actions -----
     def choose_import(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Import 3D Asset"), "", FILTER)
+        path, _ = QFileDialog.getOpenFileName(self, tr("Import…").rstrip("…"), "", FILTER)
         if path:
             self.run_import(path)
 
@@ -232,7 +244,7 @@ class Scene3dPanel(QDialog):
         self.engine.execute("scene3d.check", {}, on_reply=got, on_error=self._failed)
 
     def choose_relink(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Relink 3D Asset"), "", FILTER)
+        path, _ = QFileDialog.getOpenFileName(self, tr("Relink…").rstrip("…"), "", FILTER)
         if path:
             self.run_relink(path, accept=False)
 
@@ -254,6 +266,16 @@ class Scene3dPanel(QDialog):
             self.status.setText(message)
 
         self.engine.execute("scene3d.relink", params, on_reply=ok, on_error=failed)
+
+    def open_export(self) -> Scene3dExportDialog | None:
+        cid = self.current_id()
+        asset = self.current_asset()
+        if cid is None or asset is None:
+            return None
+        dlg = Scene3dExportDialog(self.engine, cid, str(asset.get("name", "")), self)
+        dlg.show()
+        self.export_dialog = dlg
+        return dlg
 
     def run_remove(self) -> None:
         cid = self.current_id()
@@ -285,6 +307,155 @@ class Scene3dPanel(QDialog):
             for i in range(self.assets.count()):
                 if as_int(self.assets.item(i).data(ID_ROLE)) == cur:
                     self.assets.setCurrentRow(i)
+
+
+class Scene3dExportDialog(QDialog):
+    """Export of one asset (U3a-A8): format, folder and name, then **Show report** (what the target
+    format cannot hold, nothing is written); **Export** is enabled only for settings whose report
+    was shown, and sends ``accept`` to the engine."""
+
+    def __init__(self, engine: Any, asset_id: int, name: str, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.engine = engine
+        self.asset_id = asset_id
+        self._reported: tuple[str, str, str] | None = None
+        self.setObjectName("dialog.scene3dExport")
+        self.setWindowTitle(tr("Export…").rstrip("…"))
+        self.setModal(False)
+        self.resize(480, 420)
+        root = QVBoxLayout(self)
+        self.format = QComboBox()
+        self.format.setObjectName("scene3dExport.format")
+        for key, label in EXPORT_FORMATS:
+            self.format.addItem(label, key)
+        row = QHBoxLayout()
+        row.addWidget(QLabel(tr("Format:")))
+        row.addWidget(self.format, 1)
+        root.addLayout(row)
+        self.folder = QLineEdit()
+        self.folder.setObjectName("scene3dExport.folder")
+        browse = QPushButton(tr("Folder…"))
+        browse.setObjectName("scene3dExport.browse")
+        browse.clicked.connect(lambda _c=False: self.choose_folder())
+        row = QHBoxLayout()
+        row.addWidget(self.folder, 1)
+        row.addWidget(browse)
+        root.addLayout(row)
+        self.name = QLineEdit(name)
+        self.name.setObjectName("scene3dExport.name")
+        row = QHBoxLayout()
+        row.addWidget(QLabel(tr("File name:")))
+        row.addWidget(self.name, 1)
+        root.addLayout(row)
+        self.overwrite = QCheckBox(tr("Replace files that exist"))
+        self.overwrite.setObjectName("scene3dExport.overwrite")
+        root.addWidget(self.overwrite)
+        self.report_button = QPushButton(tr("Show report"))
+        self.report_button.setObjectName("scene3dExport.report")
+        self.report_button.clicked.connect(lambda _c=False: self.show_report())
+        root.addWidget(self.report_button)
+        root.addWidget(QLabel(tr("Not carried into the exported file:")))
+        self.loss = QListWidget()
+        self.loss.setObjectName("scene3dExport.loss")
+        root.addWidget(self.loss, 1)
+        self.status = QLabel("")
+        self.status.setObjectName("scene3dExport.status")
+        self.status.setWordWrap(True)
+        root.addWidget(self.status)
+        buttons = QHBoxLayout()
+        self.export_button = QPushButton(tr("Export"))
+        self.export_button.setObjectName("scene3dExport.export")
+        self.export_button.setEnabled(False)
+        self.export_button.clicked.connect(lambda _c=False: self.run_export())
+        close = QPushButton(tr("Close"))
+        close.setObjectName("scene3dExport.close")
+        close.clicked.connect(self.close)
+        buttons.addStretch(1)
+        buttons.addWidget(self.export_button)
+        buttons.addWidget(close)
+        root.addLayout(buttons)
+        self.format.currentIndexChanged.connect(self._settings_changed)
+        self.folder.textChanged.connect(self._settings_changed)
+        self.name.textChanged.connect(self._settings_changed)
+
+    def _settings(self) -> tuple[str, str, str]:
+        return (str(self.format.currentData()), self.folder.text().strip(), self.name.text().strip())
+
+    def _settings_changed(self, *_args: Any) -> None:
+        self.export_button.setEnabled(self._reported is not None and self._reported == self._settings())
+
+    def choose_folder(self) -> None:
+        path = QFileDialog.getExistingDirectory(self, tr("Output folder"))
+        if path:
+            self.folder.setText(path)
+
+    def _params(self, accept: bool) -> dict[str, Any]:
+        fmt_, folder, name = self._settings()
+        p: dict[str, Any] = {"id": self.asset_id, "format": fmt_, "dir": folder}
+        if name:
+            p["name"] = name
+        if self.overwrite.isChecked():
+            p["overwrite"] = True
+        if accept:
+            p["accept"] = True
+        return p
+
+    def show_report(self) -> None:
+        settings = self._settings()
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            self.loss.clear()
+            rows = result.get("loss") if isinstance(result, dict) else None
+            for r in rows if isinstance(rows, list) else []:
+                if isinstance(r, dict):
+                    self.loss.addItem(str(r.get("detail") or r.get("code") or ""))
+            if self.loss.count() == 0:
+                self.loss.addItem(tr("Nothing is lost."))
+            self._reported = settings
+            self._settings_changed()
+            self.status.setText(tr("Read the report, then press Export."))
+
+        self._reported = None
+        self._settings_changed()
+        self.engine.execute("scene3d.export", self._params(False), on_reply=got, on_error=self._failed)
+
+    def _failed(self, message: str) -> None:
+        self.status.setText(message)
+
+    def run_export(self) -> None:
+        if self._reported != self._settings():
+            return
+
+        def done(result: Any, _blob: bytes | None) -> None:
+            files = result.get("files") if isinstance(result, dict) else None
+            self.status.setText(
+                fmt("Written: {files}", files=", ".join(str(f) for f in files) if isinstance(files, list) else "")
+            )
+
+        self.engine.execute("scene3d.export", self._params(True), on_reply=done, on_error=self._failed)
+
+    def ui_state(self) -> dict[str, Any]:
+        return {
+            "format": self.format.currentData(),
+            "folder": self.folder.text(),
+            "name": self.name.text(),
+            "overwrite": self.overwrite.isChecked(),
+            "report": [self.loss.item(i).text() for i in range(self.loss.count())],
+            "canExport": self.export_button.isEnabled(),
+            "status": self.status.text(),
+        }
+
+    def set_ui_state(self, patch: dict[str, Any]) -> None:
+        if "format" in patch:
+            i = self.format.findData(patch["format"])
+            if i >= 0:
+                self.format.setCurrentIndex(i)
+        if "folder" in patch:
+            self.folder.setText(str(patch["folder"]))
+        if "name" in patch:
+            self.name.setText(str(patch["name"]))
+        if "overwrite" in patch:
+            self.overwrite.setChecked(bool(patch["overwrite"]))
 
 
 def open_scene3d(win: Any) -> Scene3dPanel:

@@ -5202,3 +5202,11 @@ export.summary	Low	alacsony
 	The 3D asset was removed.	A 3D-eszköz eltávolítva.
 	All files are as imported.	Minden fájl az importáltnak megfelelő.
 	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.
+	Folder…	Mappa…
+	File name:	Fájlnév:
+	Replace files that exist	Meglévő fájlok cseréje
+	Show report	Jelentés megjelenítése
+	Not carried into the exported file:	A kiírt fájlba nem kerül át:
+	Nothing is lost.	Nem vész el semmi.
+	Read the report, then press Export.	Olvasd el a jelentést, majd nyomd meg az Exportálás gombot.
+	Written: {files}	Kiírva: {files}
