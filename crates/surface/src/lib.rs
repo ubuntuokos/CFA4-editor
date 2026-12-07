@@ -19,6 +19,7 @@ pub mod hid_watch;
 pub mod lane;
 pub mod midi;
 pub mod midi_in;
+pub mod supervisor;
 
 use cfa4_surface_model::{DeviceId, DeviceState, SurfaceProtocol};
 use serde::{Deserialize, Serialize};

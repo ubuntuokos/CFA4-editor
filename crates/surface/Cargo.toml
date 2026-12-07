@@ -11,6 +11,10 @@ workspace = true
 
 [dependencies]
 cfa4-surface-model = { workspace = true }
+# the adapter wire protocol only (no mirajazz): the supervisor of the adapter child processes
+cfa4-surface-adapters = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
 serde = { workspace = true }
 # the ALSA sequencer; the same version cpal and cfa4-tcsync-io build on (alsa-sys `links = "alsa"`)
 alsa = "0.10"
@@ -19,4 +23,3 @@ alsa = "0.10"
 rustix = { version = "1", default-features = false, features = ["std", "event", "fs"] }
 
 [dev-dependencies]
-serde_json = { workspace = true }

@@ -236,6 +236,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("export", "smart-edit"),
     ("scopes", "gpu"),
     ("gpu", "render"),
+    ("surface", "surface-adapters"),
     ("cli", "cfa4"),
     ("tts", "tts-text"),
     // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)

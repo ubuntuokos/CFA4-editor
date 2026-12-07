@@ -1,0 +1,236 @@
+//! The supervisor of adapter child processes (CFA4-HW-CONTROL-SURFACES-001, integration annex
+//! E2, decision Q1): `cfa4-cli surfaces --adapter <family>` is started from here, in the `serve`
+//! process, and speaks the `cfa4-surface-adapter` JSON lines of `cfa4-surface-adapters`.
+//!
+//! One [`AdapterSupervisor`] owns one child. A reader thread decodes the child's lines and sends
+//! [`AdapterEvent`]s on a channel; [`AdapterSupervisor::send`] writes a [`Command`]. A child that
+//! says something unknown, writes an oversized line, or exits only ends its own supervisor: the
+//! rest of CFA4 keeps running (AGENTS R2.5). Nothing here panics on child output.
+
+use cfa4_surface_adapters::wire::{self, Command, Event, HelloInfo};
+use std::io::{BufRead, BufReader, Write};
+use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::process::{Child, ChildStdin, Command as Process, Stdio};
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::thread::{self, JoinHandle};
+use std::time::Duration;
+
+/// Longest line accepted from a child, in bytes. A key-image answer is small; this only stops a
+/// broken child from filling memory.
+pub const MAX_LINE: usize = 1 << 20;
+
+/// What the supervisor tells its owner.
+#[derive(Clone, Debug, PartialEq)]
+pub enum AdapterEvent {
+    /// The child's first line was accepted.
+    Ready(HelloInfo),
+    /// Any later line: a device came or went, an input, an ack or an error of the child.
+    Wire(Event),
+    /// The child said something the supervisor cannot use (bad JSON, refused hello, long line).
+    /// The child is stopped after a refused hello or an oversized line.
+    Problem(String),
+    /// The child's output ended (it exited or was stopped). Always the last event.
+    Ended,
+}
+
+/// Why a child could not be started or written to.
+#[derive(Debug, thiserror::Error)]
+pub enum SupervisorError {
+    #[error("cannot start the adapter: {0}")]
+    Spawn(String),
+    #[error("the adapter is not running")]
+    NotRunning,
+}
+
+/// One running adapter child.
+pub struct AdapterSupervisor {
+    child: Child,
+    stdin: Option<ChildStdin>,
+    reader: Option<JoinHandle<()>>,
+    events: Receiver<AdapterEvent>,
+}
+
+impl AdapterSupervisor {
+    /// Starts `program args…` with stdin and stdout piped (stderr is dropped).
+    pub fn spawn(program: &str, args: &[&str]) -> Result<Self, SupervisorError> {
+        let mut child = Process::new(program)
+            .args(args)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .map_err(|e| SupervisorError::Spawn(e.to_string()))?;
+        let stdout = child.stdout.take().ok_or_else(|| SupervisorError::Spawn("no stdout".into()))?;
+        let stdin = child.stdin.take();
+        let (tx, events) = mpsc::channel();
+        let reader = thread::Builder::new()
+            .name("surface-adapter-reader".into())
+            .spawn(move || {
+                let tx2 = tx.clone();
+                if catch_unwind(AssertUnwindSafe(|| read_loop(BufReader::new(stdout), &tx))).is_err() {
+                    let _ = tx2.send(AdapterEvent::Problem("the adapter reader failed unexpectedly".into()));
+                }
+                let _ = tx2.send(AdapterEvent::Ended);
+            })
+            .map_err(|e| SupervisorError::Spawn(e.to_string()))?;
+        Ok(Self { child, stdin, reader: Some(reader), events })
+    }
+
+    /// The next event, waiting at most `timeout`.
+    pub fn recv_timeout(&self, timeout: Duration) -> Option<AdapterEvent> {
+        self.events.recv_timeout(timeout).ok()
+    }
+
+    /// Writes one command line to the child.
+    pub fn send(&mut self, command: &Command) -> Result<(), SupervisorError> {
+        let stdin = self.stdin.as_mut().ok_or(SupervisorError::NotRunning)?;
+        let mut line = serde_json::to_string(command).map_err(|_| SupervisorError::NotRunning)?;
+        line.push('\n');
+        stdin.write_all(line.as_bytes()).and_then(|()| stdin.flush()).map_err(|_| SupervisorError::NotRunning)
+    }
+
+    /// Asks the child to quit, then stops it if it is still there.
+    pub fn stop(&mut self) {
+        let _ = self.send(&Command::Quit);
+        self.stdin = None;
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+        if let Some(r) = self.reader.take() {
+            let _ = r.join();
+        }
+    }
+}
+
+impl Drop for AdapterSupervisor {
+    fn drop(&mut self) {
+        self.stop();
+    }
+}
+
+fn read_loop<R: BufRead>(mut input: R, tx: &Sender<AdapterEvent>) {
+    let mut first = true;
+    let mut line = Vec::new();
+    loop {
+        line.clear();
+        match read_bounded_line(&mut input, &mut line) {
+            Ok(Some(true)) => {}
+            Ok(Some(false)) => {
+                let _ = tx.send(AdapterEvent::Problem(format!("a line of the adapter is longer than {MAX_LINE} bytes")));
+                return;
+            }
+            Ok(None) | Err(_) => return,
+        }
+        let text = String::from_utf8_lossy(&line);
+        let text = text.trim();
+        if text.is_empty() {
+            continue;
+        }
+        let event: Event = match serde_json::from_str(text) {
+            Ok(e) => e,
+            Err(e) => {
+                let _ = tx.send(AdapterEvent::Problem(format!("the adapter wrote a line that is not an event: {e}")));
+                if first {
+                    return;
+                }
+                continue;
+            }
+        };
+        if first {
+            first = false;
+            match wire::check_hello(&event) {
+                Ok(info) => {
+                    let _ = tx.send(AdapterEvent::Ready(info));
+                }
+                Err(refused) => {
+                    let _ = tx.send(AdapterEvent::Problem(refused.message));
+                    return;
+                }
+            }
+        } else if tx.send(AdapterEvent::Wire(event)).is_err() {
+            return;
+        }
+    }
+}
+
+/// Reads one line of at most [`MAX_LINE`] bytes. `Ok(Some(true))`: a line; `Ok(Some(false))`:
+/// too long; `Ok(None)`: end of input.
+fn read_bounded_line<R: BufRead>(input: &mut R, out: &mut Vec<u8>) -> std::io::Result<Option<bool>> {
+    loop {
+        let buf = input.fill_buf()?;
+        if buf.is_empty() {
+            return Ok(if out.is_empty() { None } else { Some(true) });
+        }
+        match buf.iter().position(|&b| b == b'\n') {
+            Some(i) => {
+                out.extend_from_slice(buf.get(..i).unwrap_or_default());
+                input.consume(i + 1);
+                return Ok(Some(out.len() <= MAX_LINE));
+            }
+            None => {
+                let n = buf.len();
+                out.extend_from_slice(buf);
+                input.consume(n);
+                if out.len() > MAX_LINE {
+                    return Ok(Some(false));
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn drain(s: &AdapterSupervisor) -> Vec<AdapterEvent> {
+        let mut v = Vec::new();
+        while let Some(e) = s.recv_timeout(Duration::from_secs(5)) {
+            let end = e == AdapterEvent::Ended;
+            v.push(e);
+            if end {
+                break;
+            }
+        }
+        v
+    }
+
+    const HELLO: &str = r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"adapter":"x","adapterVersion":"1","models":[]}"#;
+
+    #[test]
+    fn accepts_hello_then_forwards_events_then_ends() {
+        let script = format!("echo '{HELLO}'; echo '{{\"type\":\"disconnected\",\"device\":\"d\"}}'");
+        let s = AdapterSupervisor::spawn("sh", &["-c", &script]).expect("spawn");
+        let ev = drain(&s);
+        assert!(matches!(ev.first(), Some(AdapterEvent::Ready(i)) if i.family == "x"));
+        assert!(matches!(ev.get(1), Some(AdapterEvent::Wire(Event::Disconnected { .. }))));
+        assert_eq!(ev.last(), Some(&AdapterEvent::Ended));
+    }
+
+    #[test]
+    fn refuses_a_wrong_first_line_and_a_missing_program() {
+        let s = AdapterSupervisor::spawn("sh", &["-c", "echo '{\"type\":\"ack\",\"seq\":1}'"]).expect("spawn");
+        let ev = drain(&s);
+        assert!(matches!(ev.first(), Some(AdapterEvent::Problem(_))));
+        assert_eq!(ev.last(), Some(&AdapterEvent::Ended));
+        assert!(AdapterSupervisor::spawn("/nonexistent/cfa4-adapter", &[]).is_err());
+    }
+
+    #[test]
+    fn garbage_and_oversized_lines_do_not_panic() {
+        let script = format!("echo '{HELLO}'; echo 'not json'; head -c 2000000 /dev/zero | tr '\\0' a; echo");
+        let s = AdapterSupervisor::spawn("sh", &["-c", &script]).expect("spawn");
+        let ev = drain(&s);
+        assert!(ev.iter().filter(|e| matches!(e, AdapterEvent::Problem(_))).count() >= 2);
+        assert_eq!(ev.last(), Some(&AdapterEvent::Ended));
+    }
+
+    #[test]
+    fn commands_reach_the_child_and_stop_ends_it() {
+        let script = format!("echo '{HELLO}'; read l; echo \"$l\" >&2; cat >/dev/null");
+        let mut s = AdapterSupervisor::spawn("sh", &["-c", &script]).expect("spawn");
+        assert!(matches!(s.recv_timeout(Duration::from_secs(5)), Some(AdapterEvent::Ready(_))));
+        assert!(s.send(&Command::Sleep { seq: None, device: "d".into() }).is_ok());
+        s.stop();
+        assert!(s.send(&Command::Quit).is_err());
+    }
+}
