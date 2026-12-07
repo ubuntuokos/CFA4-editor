@@ -36,3 +36,4 @@ Tests start a throw-away cluster (`initdb` / `pg_ctl` in a temporary directory, 
 as root through `runuser -u postgres`). Without PostgreSQL binaries they print a note and skip
 (`CFA4_PG_BIN` points at another `bin` directory). `CFA4_PG_REQUIRE=1` makes that skip a failure
 and requires PostgreSQL 18. `CFA4_DB_SETUP=1` runs `cfa4-db-setup` twice against a real cluster.
+- **`mi_text`** (`MiText`, MI-F1.6): `put_transcript` writes the lines of one `building` generation (one `speech` segment with exact `Tick` range and one `mi.transcript` row per line, one transaction; imported subtitles are `SOURCE_DERIVED`, recogniser output `AI_GENERATED`); an active or retired generation is never written. `search` finds the lines of the active generations that contain every word (`simple` configuration), ordered by path and time, each hit with its provenance. The `unaccent`/`pg_trgm` Hungarian layer follows the F0.7 measurement.

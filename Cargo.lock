@@ -2759,6 +2759,7 @@ dependencies = [
  "cfa4-mi",
  "cfa4-route",
  "cfa4-tasks",
+ "cfa4-time",
  "deadpool-postgres",
  "log",
  "serde",
