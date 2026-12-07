@@ -391,8 +391,8 @@ fn mpeg2_settings() {
     assert_eq!(Mpeg2Container::of(&settings("noext")), Mpeg2Container::Ps);
     for c in Mpeg2Container::ALL {
         assert_eq!(Mpeg2Container::from_name(c.id()), Some(c));
-        // a DVD-Video disc is a folder: no extension
-        assert_eq!(Mpeg2Container::from_name(c.extension()), (c != Mpeg2Container::Dvd).then_some(c));
+        // a DVD-Video or Blu-ray Disc is a folder: no extension
+        assert_eq!(Mpeg2Container::from_name(c.extension()), (c != Mpeg2Container::Dvd && c != Mpeg2Container::Bdmv).then_some(c));
     }
     let sum = settings("x.ts").summary(1920, 1080, FrameRate::new(25, 1), 48_000, Tick(10 * TICKS_PER_SECOND));
     assert_eq!(sum.format, "MPEG-2 (Transport Stream)");
