@@ -187,6 +187,7 @@ static ROWS: &[Row] = &[
     audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
+    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
@@ -199,7 +200,6 @@ static ROWS: &[Row] = &[
         AudioTrack("ATRAC3 (.at3) in Tools ▸ Audio Tools ▸ AT9/AT3 Converter"),
     ),
     audio("Shorten", &["shorten"], Ported, Sw(""), NoEnc),
-    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
     audio("DSD (DSF, DSDIFF)", &["dsd"], Own, Sw("DSD64-DSD512, decimated to 88.2 kHz; DST refused"), Fmt(Format::Dsf)),
     audio("CRI ADX", &["adx"], Ported, Sw(""), NoEnc),
     audio("CRI HCA", &["hca"], Ported, Sw("unencrypted streams; keyed streams through the library API"), NoEnc),
