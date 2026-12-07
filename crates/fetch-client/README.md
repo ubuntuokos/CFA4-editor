@@ -12,4 +12,6 @@ confines itself with the `fetch` profile of `cfa4-sandbox` before it touches the
 - `locate()` finds the program (`CFA4_FETCH`, else next to the running program); `run()` starts it,
   sends the request, reports progress and stops it when the caller cancels (removing only the partial files of that download, named by a tag unique to it).
 
+- `policy`: the host allow-list of external-source requests (plan §5.2, F3.1): `HostPolicy` (https only, port 443, no user information, a plain domain name that is exactly in the list, at most 3 redirects, every target checked) and `address_allowed` (no loopback, private, link-local, CGNAT, multicast or reserved address). `Request::allowed_hosts` turns it on; without it only the `https://` rule applies (the model downloads). Through a proxy the proxy resolves the host, so the address check is not possible there.
+
 No network code here; the downloading (ureq + rustls) is only in `cfa4-fetch`.

@@ -7,7 +7,7 @@ fn file(name: &str, url: &str) -> FileSpec {
 }
 
 fn request(dir: &Path) -> Request {
-    Request { dir: dir.to_path_buf(), files: vec![file("model.safetensors", "https://example.org/model.safetensors")] }
+    Request { dir: dir.to_path_buf(), files: vec![file("model.safetensors", "https://example.org/model.safetensors")], allowed_hosts: None }
 }
 
 #[test]
@@ -292,4 +292,26 @@ fn checking_existing_files_keeps_the_downloader_alive() {
     .unwrap();
     std::fs::set_permissions(&prog, std::fs::Permissions::from_mode(0o755)).unwrap();
     run_with(Path::new(SH_PATH), &[prog.to_str().unwrap()], &request(t.path()), &mut |_, _, _| true, Duration::from_secs(1)).unwrap();
+}
+
+#[test]
+fn a_host_list_pins_every_file_address() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut r = request(dir.path());
+    r.allowed_hosts = Some(vec!["example.org".into()]);
+    assert_eq!(r.validate(), Ok(()));
+    r.allowed_hosts = Some(vec!["other.example".into()]);
+    assert!(r.validate().unwrap_err().contains("not in the provider's allow-list"));
+    r.allowed_hosts = Some(vec![]);
+    assert!(r.validate().unwrap_err().starts_with("allowed_hosts:"));
+    r.allowed_hosts = Some(vec!["10.0.0.1".into()]);
+    assert!(r.validate().is_err(), "an IP address is no host");
+    // the list travels as JSON and an old request without it still reads
+    r.allowed_hosts = Some(vec!["example.org".into()]);
+    let line = serde_json::to_string(&r).unwrap();
+    assert_eq!(serde_json::from_str::<Request>(&line).unwrap(), r);
+    r.allowed_hosts = None;
+    assert!(!serde_json::to_string(&r).unwrap().contains("allowed_hosts"));
+    let old = r#"{"dir":"/tmp/x","files":[]}"#;
+    assert_eq!(serde_json::from_str::<Request>(old).unwrap().allowed_hosts, None);
 }
