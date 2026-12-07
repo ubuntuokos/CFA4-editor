@@ -563,7 +563,6 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     // 1. everything that can be wrong is checked first
     let e = find_recipe(s, CMD, p)?;
     let r = e.recipe.clone();
-    let rid = r.id.clone();
     let (given, notes) = crate::styles::merged_params(s, CMD, p, &r)?;
     let params = resolve_params(CMD, &r, &given)?;
     let slot_names = slots(&r);
@@ -604,16 +603,6 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
         Some(Value::Bool(b)) => *b,
         Some(_) => return Err(bad(CMD, "`replace` must be true or false")),
     };
-    let (fw, fh) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
-    {
-        let q = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
-        for c in binding.values() {
-            let video = q.all_tracks().any(|t| t.kind == cfa4_project::TrackKind::Video && t.item(*c).is_some());
-            if !video {
-                return Err(bad(CMD, format!("clip {} is not a clip on a video track", c.0)));
-            }
-        }
-    }
     // where the recipe starts: `time` (timeline ticks), else the first bound clip's start
     let origin = match p.get("time").filter(|v| !v.is_null()) {
         Some(_) => time_p(s, p, "").ok_or_else(|| bad(CMD, "`time` must be a time"))?,
@@ -622,7 +611,9 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
             s.active_sequence().and_then(|q| q.find_item(first).map(|(_, it)| it.start)).unwrap_or(Tick::ZERO)
         }
     };
-    apply_bound(s, CMD, &r, &params, &binding, origin, false)
+    let mut out = apply_bound(s, CMD, &r, &params, &binding, origin, false, replace)?;
+    crate::styles::note(&mut out, notes);
+    Ok(out)
 }
 
 /// The shared tail of `recipe.apply` and `recipe.applyTransition`: checks that every bound clip is a
@@ -637,6 +628,7 @@ fn apply_bound(
     binding: &BTreeMap<String, ClipId>,
     origin: Tick,
     clip_to_clip: bool,
+    replace: bool,
 ) -> Result<Value> {
     let rid = r.id.clone();
     let (fw, fh) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
@@ -672,9 +664,7 @@ fn apply_bound(
         }
         Ok(written)
     })?;
-    let mut out = json!({"recipe": rid, "applied": written, "origin": origin.0});
-    crate::styles::note(&mut out, notes);
-    Ok(out)
+    Ok(json!({"recipe": rid, "applied": written, "origin": origin.0}))
 }
 
 /// The part of a track inside `lo..=hi`: the keys that lie there, plus a linear boundary key at each
@@ -757,7 +747,7 @@ fn apply_transition(s: &mut Session, p: &Value) -> Result<Value> {
     for n in &slot_names {
         binding.insert(n.clone(), if n == "from" { a } else { b });
     }
-    apply_bound(s, CMD, &r, &params, &binding, origin, true)
+    apply_bound(s, CMD, &r, &params, &binding, origin, true, false)
 }
 
 pub fn commands() -> Vec<CommandSpec> {
