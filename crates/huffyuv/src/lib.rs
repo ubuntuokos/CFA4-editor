@@ -431,7 +431,11 @@ impl Decoder {
                     leftu = u.left(fake, 0, &du, leftu);
                     leftv = v.left(fake, 0, &dv, leftv);
                     let mut lefttopy = y.get(0, 3);
-                    let [dy, du, dv] = pairs(br, w - 4)?;
+                    // a 4:2:0 row narrower than the 4 left-predicted pixels has no median part (w < 4 gave a usize underflow)
+                    let Some(rest) = w.checked_sub(4) else {
+                        return Err(Error::Invalid("Huffyuv median-predicted row narrower than 4 pixels".into()));
+                    };
+                    let [dy, du, dv] = pairs(br, rest)?;
                     y.median(fake, Some(0), 4, &dy, &mut lefty, &mut lefttopy);
                     let (mut lefttopu, mut lefttopv) = (u.get(0, 1), v.get(0, 1));
                     u.median(fake, Some(0), 2, &du, &mut leftu, &mut lefttopu);
