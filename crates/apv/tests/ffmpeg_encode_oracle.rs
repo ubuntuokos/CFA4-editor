@@ -30,9 +30,22 @@ fn min_ffmpeg_version() -> String {
         .expect("CFA4_FFMPEG_MIN_VERSION in packaging/ffmpeg-version.env")
 }
 
+/// `major.minor` of a version string such as the pinned minimum (a missing part counts as 0).
+fn parse_major_minor(v: &str) -> (u32, u32) {
+    let mut parts = v.split('.').map(|p| p.trim().parse::<u32>().unwrap_or(0));
+    (parts.next().unwrap_or(0), parts.next().unwrap_or(0))
+}
+
 /// The pinned minimum FFmpeg or newer with `apv_vulkan` and a working Vulkan device, else `None` (skip).
 fn ffmpeg() -> Option<PathBuf> {
-    let ff = cfa4_testkit::ffmpeg_with_format_or_skip(CONTEXT, "apv", &min_ffmpeg_version())?;
+    let min = min_ffmpeg_version();
+    let ff = cfa4_testkit::ffmpeg_with_format_or_skip(CONTEXT, "apv", &min)?;
+    let (major, minor) = parse_major_minor(&min);
+    if !cfa4_testkit::oracle::ffmpeg_at_least(&ff, major, minor) {
+        let found = cfa4_testkit::ffmpeg_version(&ff).unwrap_or_else(|| "unknown".into());
+        cfa4_testkit::skip(CONTEXT, &format!("ffmpeg {found} is older than the pinned minimum {min}"));
+        return None;
+    }
     if !cfa4_testkit::encoders_or_skip(CONTEXT, &ff, &["apv_vulkan"]) {
         return None;
     }
@@ -144,7 +157,7 @@ fn ffmpeg_apv_vulkan_streams_decode_bit_exact() {
     for (profile, w, h) in cases {
         let name = format!("ffenc_{}_{w}x{h}", profile.short_name());
         let raw = cfa4_testkit::temp_path(&dir.join(format!("{name}.raw")));
-        let apv = dir.join(format!("{name}.apv"));
+        let apv = cfa4_testkit::temp_path(&dir.join(format!("{name}.apv")));
         let src = source_frame(profile, w, h);
         ffmpeg_encode(&ff, &src, profile, &raw, &apv);
         let _ = std::fs::remove_file(&raw);
@@ -157,6 +170,7 @@ fn ffmpeg_apv_vulkan_streams_decode_bit_exact() {
 
         let ours = decode_frame(&data).expect("our decoder on FFmpeg-written APV");
         let theirs = ffmpeg_decode(&ff, &apv, profile);
+        let _ = std::fs::remove_file(&apv);
         let ours = planes(&ours);
         assert_eq!(ours.len(), theirs.len(), "{profile:?} {w}x{h}: sample count");
         let max_diff = ours.iter().zip(&theirs).map(|(&a, &b)| a.abs_diff(b)).max().unwrap_or(0);
