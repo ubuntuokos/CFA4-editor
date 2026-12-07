@@ -33,6 +33,19 @@ fn hostile_export_ranges_are_rejected_without_panicking() {
     }
 }
 
+/// CFA4-DVD-PULLDOWN-004: `dvdPulldown` is `off` or `soft`; anything else is refused by name.
+#[test]
+fn the_dvd_pulldown_parameter_is_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(&s, &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdPulldown": v}), "file.exportMedia")
+            .map(|(_, set)| set.dvd_pulldown)
+    };
+    assert_eq!(run(json!("soft")).unwrap(), "soft");
+    assert_eq!(run(json!("off")).unwrap(), "");
+    assert!(run(json!("hard")).unwrap_err().to_string().contains("dvdPulldown"));
+}
+
 /// #1544: an export started without `wait` says where it can be followed: `jobs.list` (not
 /// `export.queue.list`, which lists the Export Queue only) and `jobs.cancel` to stop it.
 #[test]
@@ -457,6 +470,18 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
                 assert_eq!(j["streams"].as_array().unwrap().len(), 1, "{name}");
                 let a = stream(&j, "audio").unwrap();
                 assert_eq!((a["codec_name"].as_str(), a["sample_rate"].as_str(), a["channels"].as_u64()), (Some("aac"), Some("48000"), Some(2)), "{name}");
+                assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
+                continue;
+            }
+            "dsf" => {
+                // DSD (DSF): FFmpeg's dsf demuxer, 1-bit DSD64 read as 352.8 kHz planar
+                assert_eq!(fmt_name, "dsf", "{name}");
+                let a = stream(&j, "audio").unwrap();
+                assert_eq!(
+                    (a["codec_name"].as_str(), a["sample_rate"].as_str(), a["channels"].as_u64()),
+                    (Some("dsd_lsbf_planar"), Some("352800"), Some(2)),
+                    "{name}"
+                );
                 assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
                 continue;
             }

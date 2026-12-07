@@ -717,3 +717,42 @@ fn the_low_delay_flag_follows_the_configuration() {
     cfg.b_frames = 2;
     assert!(Encoder::new(cfg).is_err());
 }
+
+/// Soft 3:2 pulldown (CFA4-DVD-PULLDOWN-004): 23.976 fps progressive pictures carry the
+/// 2-3-2-3 field cadence in display order, also across GOPs and with B pictures.
+#[test]
+fn soft_pulldown_flags_follow_the_cadence_in_display_order() {
+    for (b_frames, gop) in [(0, 5), (2, 9)] {
+        let mut cfg = Config::new(176, 144, 24_000, 1_001);
+        cfg.pulldown = true;
+        cfg.gop = gop;
+        cfg.b_frames = b_frames;
+        cfg.rate = Rate::Quantizer(4);
+        let (es, _, _) = encode(cfg, 16);
+        let pics = decode(&es);
+        assert_eq!(pics.len(), 16);
+        assert!(!pics[0].info.progressive_sequence, "the sequence is not progressive: it carries fields");
+        let cadence = [(true, true), (false, false), (false, true), (true, false)];
+        for (i, p) in pics.iter().enumerate() {
+            assert!(p.progressive_frame, "picture {i}");
+            assert_eq!((p.top_field_first, p.repeat_first_field), cadence[i % 4], "picture {i} (M={})", b_frames + 1);
+        }
+        // four film frames are ten fields, 59.94 fields per second
+        let fields: usize = pics[..8].iter().map(|p| 2 + usize::from(p.repeat_first_field)).sum();
+        assert_eq!(fields, 20);
+    }
+}
+
+#[test]
+fn pulldown_is_refused_where_it_cannot_work() {
+    let mut cfg = Config::new(176, 144, 25, 1);
+    cfg.pulldown = true;
+    assert!(Encoder::new(cfg).is_err(), "25 fps");
+    let mut cfg = Config::new(176, 144, 24_000, 1_001);
+    cfg.pulldown = true;
+    cfg.interlaced = Some(FieldOrder::TopFirst);
+    assert!(Encoder::new(cfg).is_err(), "interlaced");
+    // off: nothing repeats, as before
+    let (es, _, _) = encode(Config::new(176, 144, 24_000, 1_001), 4);
+    assert!(decode(&es).iter().all(|p| !p.repeat_first_field));
+}

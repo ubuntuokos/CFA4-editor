@@ -42,8 +42,9 @@ pub mod export_renderer;
 pub mod fx;
 pub mod lut;
 pub mod mask;
+pub mod shared;
 mod transition;
-pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter};
+pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter, shared_device};
 pub use lut::GpuLut;
 pub use mask::GpuMask;
 
@@ -93,6 +94,11 @@ pub struct GpuCompositor {
     pub cpu_transitions: u64,
     /// Total bytes uploaded (stats).
     pub uploaded_bytes: u64,
+    /// Turns GPU-resident decoded pictures into planar textures (built on first use).
+    unpacker: Option<shared::Unpacker>,
+    /// GPU pictures unpacked on the GPU / uploaded from their host copy instead (stats).
+    pub gpu_pictures: u64,
+    pub gpu_picture_downloads: u64,
 }
 
 fn tex_entry(binding: u32) -> wgpu::BindGroupLayoutEntry {
@@ -250,7 +256,8 @@ pub fn prepare_frame(f: &VideoFrame) -> Option<Prepared> {
         }
         // planar R'G'B': converted on the CPU to the linear float texels it uploads as
         PixelData::Rgb16 { .. } => Some(Prepared { planes: vec![f32_to_f16_bytes(&f.to_linear_f32())] }),
-        PixelData::Rgba8(_) | PixelData::Yuv8 { .. } => None,
+        // a GPU picture is unpacked on the GPU (or uploads its host copy then)
+        PixelData::Rgba8(_) | PixelData::Yuv8 { .. } | PixelData::Gpu(_) => None,
     }
 }
 
@@ -428,6 +435,9 @@ impl GpuCompositor {
             gpu_transitions: 0,
             cpu_transitions: 0,
             uploaded_bytes: 0,
+            unpacker: None,
+            gpu_pictures: 0,
+            gpu_picture_downloads: 0,
         }
     }
 
@@ -480,11 +490,15 @@ impl GpuCompositor {
 
     /// Upload (or reuse) the textures of a frame, using `prep` when it was converted beforehand.
     fn upload(&mut self, f: &VideoFrame, prep: Option<&Prepared>) -> (usize, u32, u32) {
+        if let PixelData::Gpu(g) = &f.data {
+            return self.upload_gpu(f, g);
+        }
         let id = match &f.data {
             PixelData::Rgba8(d) => Arc::as_ptr(d) as *const u8 as usize,
             PixelData::RgbaF32(d) => Arc::as_ptr(d) as *const u8 as usize,
             PixelData::Yuv8 { planes, .. } => Arc::as_ptr(&planes[0]) as *const u8 as usize,
             PixelData::Yuv16 { planes, .. } | PixelData::Rgb16 { planes, .. } => Arc::as_ptr(&planes[0]) as *const u8 as usize,
+            PixelData::Gpu(_) => return self.upload(&f.host(), None),
         };
         let key = (id, f.width, f.height);
         self.clock += 1;
@@ -580,9 +594,56 @@ impl GpuCompositor {
                     _pixels: f.data.clone(),
                 }
             }
+            // handled above (upload_gpu)
+            PixelData::Gpu(_) => return self.upload(&f.host(), None),
         };
         self.uploads.insert(key, up);
-        // keep the most recent uploads (enough for several stacked layers + playback lookahead)
+        self.trim_uploads();
+        key
+    }
+
+    /// A GPU-resident decoded picture (CFA4-GPU-INTEROP-001): unpacked into planar textures on
+    /// the GPU when it lives on this device ([`shared::SharedBiplanar`]), else its host copy is
+    /// uploaded. The textures equal a planar upload of the host copy bit for bit.
+    fn upload_gpu(&mut self, f: &VideoFrame, g: &cfa4_frame::gpu::GpuFrame) -> (usize, u32, u32) {
+        let id = std::ptr::from_ref(g.picture()).cast::<u8>() as usize;
+        let key = (id, f.width, f.height);
+        self.clock += 1;
+        if let Some(u) = self.uploads.get_mut(&key) {
+            u.last_used = self.clock;
+            return key;
+        }
+        let shared = g.picture().as_any().downcast_ref::<shared::SharedBiplanar>().filter(|s| {
+            let (_, _, w, h) = s.layout().crop;
+            *s.device() == self.device && (w, h) == (f.width, f.height) && s.layout().bits == g.bits
+        });
+        let Some(picture) = shared else {
+            self.gpu_picture_downloads += 1;
+            return self.upload(&f.host(), None);
+        };
+        let unpacker = self.unpacker.get_or_insert_with(|| shared::Unpacker::new(&self.device));
+        let planes = unpacker.unpack(&self.device, &self.queue, picture);
+        self.gpu_pictures += 1;
+        let scale = if g.bits == 8 { 255.0 } else { (g.bits as f32).exp2() };
+        let [y, u, v] = planes.views;
+        self.uploads.insert(
+            key,
+            Uploaded {
+                views: [y, u, v, self.dummy.clone()],
+                kind: 2,
+                code_scale: scale,
+                alpha_scale: 0.0,
+                chroma: planes.chroma,
+                last_used: self.clock,
+                _pixels: f.data.clone(),
+            },
+        );
+        self.trim_uploads();
+        key
+    }
+
+    /// Keep the most recent uploads (enough for several stacked layers + playback lookahead).
+    fn trim_uploads(&mut self) {
         if self.uploads.len() > 24 {
             let mut v: Vec<(u64, (usize, u32, u32))> = self.uploads.iter().map(|(k, u)| (u.last_used, *k)).collect();
             v.sort_unstable();
@@ -590,7 +651,6 @@ impl GpuCompositor {
                 self.uploads.remove(&k);
             }
         }
-        key
     }
 
     /// The source description of an uploaded frame.
@@ -599,6 +659,7 @@ impl GpuCompositor {
         let code_levels = match &f.data {
             PixelData::Yuv8 { .. } => 256.0,
             PixelData::Yuv16 { bits, .. } => (*bits as f32).exp2(),
+            PixelData::Gpu(g) => (g.bits as f32).exp2(),
             _ => 1.0,
         };
         Some(SrcInfo {
@@ -1230,5 +1291,7 @@ fn quad_bounds(l: &PlanLayer, w: u32, h: u32) -> Option<(u32, u32, u32, u32)> {
 mod blend_tests;
 #[cfg(test)]
 mod fx_tests;
+#[cfg(test)]
+mod shared_tests;
 #[cfg(test)]
 mod tests;

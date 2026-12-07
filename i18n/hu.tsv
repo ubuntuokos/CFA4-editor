@@ -5090,6 +5090,8 @@ export.summary	Low	alacsony
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Ki: SMPTE ST 2019-1 szerinti kódolás. Be: úgy kódol, ahogy az FFmpeg írja a DNx-et, FFmpeg-re épülő eszközökhöz.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-kimenet CUDA-tömbökbe (NVIDIA-meghajtó 610 vagy újabb)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-kimenet CUDA-tömbökbe: az NVIDIA dekódere minden képet közvetlenül egy CUDA-tömbbe ír. Csak ott működik, ahol a meghajtó (610 vagy újabb) és a folyam ezt lehetővé teszi; egyébként, és ha a beállítása nem sikerül, az NVDEC a korábbi módon dolgozik.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Dekódolt képek a GPU-n maradnak (NVIDIA, GPU-s renderelés)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Dekódolt képek a GPU-n maradnak: ha a GPU-s renderelés azon az NVIDIA-kártyán fut, amelyik dekódol, minden hardveresen dekódolt kép a GPU-memóriában jut a rendererhez, nem a rendszermemórián át. Ahol ez nem megy (másik GPU, nincs szabad GPU-memória, hiba), a dekódolás a régi módon működik.
 	Average	Átlag
 	Preserve Luminance	Fényerő megtartása
 	Spill Suppress	Színszóródás-elnyomás
@@ -5171,3 +5173,8 @@ export.summary	Low	alacsony
 	the engine sent no plan	a motor nem küldött tervet
 	Difference Matte	Különbségi matte
 	Clean Plate	Tiszta háttér
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, sztereó 1 bites DSD 2,8224 MHz-en (SACD-frekvencia)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Lágy (23,976 kép/s-os film)

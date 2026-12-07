@@ -5038,6 +5038,8 @@ export.summary	Low	დაბალი
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	გამორთული: კოდირება SMPTE ST 2019-1-ის მიხედვით. ჩართული: კოდირება ისე, როგორც FFmpeg წერს DNx-ს, FFmpeg-ზე აგებული ხელსაწყოებისთვის.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-ის გამოსავალი CUDA მასივებში (NVIDIA-ს დრაივერი 610 ან უფრო ახალი)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-ის გამოსავალი CUDA მასივებში: NVIDIA-ს დეკოდერი თითოეულ სურათს პირდაპირ CUDA მასივში წერს. გამოიყენება მხოლოდ იქ, სადაც დრაივერი (610 ან უფრო ახალი) და ნაკადი ამის საშუალებას იძლევა; სხვა შემთხვევაში და თუ გამართვა ვერ მოხერხდა, NVDEC ძველებურად მუშაობს.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	გაშიფრული კადრების GPU-ზე დატოვება (NVIDIA, GPU-ით რენდერი)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	გაშიფრული კადრების GPU-ზე დატოვება: როცა GPU-ით რენდერი იმავე NVIDIA ბარათზე მუშაობს, რომელიც შიფრს ხსნის, ყოველი აპარატურულად გაშიფრული კადრი რენდერერს GPU-ს მეხსიერებაში მიეწოდება და არა სისტემური მეხსიერების გავლით. სადაც ეს შეუძლებელია (სხვა GPU, თავისუფალი GPU მეხსიერება არ არის, შეცდომა), გაშიფვრა ისე მუშაობს, როგორც ადრე.
 	Average	საშუალო
 	Preserve Luminance	სიკაშკაშის შენარჩუნება
 	Spill Suppress	გადასვლის ჩახშობა
@@ -5168,3 +5170,8 @@ export.summary	Low	დაბალი
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
 	Difference Matte	სხვაობის მატი
 	Clean Plate	სუფთა ფონი
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, სტერეო 1-ბიტიანი DSD 2,8224 MHz-ზე (SACD სიხშირე)
+	Pulldown (3:2)	პულდაუნი (3:2)
+	Soft (23.976 fps film)	რბილი (23,976 კ/წმ ფილმი)

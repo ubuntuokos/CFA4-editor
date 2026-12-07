@@ -380,6 +380,12 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
                 ..Default::default()
             },
         ),
+        p(
+            "DSD64 (DSF)",
+            "Audio Only",
+            "DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)",
+            ExportSettings { format: Format::Dsf, audio: AudioSettings { channels: 2, dsd: 64, ..Default::default() }, ..Default::default() },
+        ),
     ]
 }
 

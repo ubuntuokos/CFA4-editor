@@ -5038,6 +5038,8 @@ export.summary	Low	žema
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Išjungta: koduojama pagal SMPTE ST 2019-1. Įjungta: koduojama taip, kaip FFmpeg rašo DNx, FFmpeg pagrįstiems įrankiams.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC išvestis į CUDA masyvus (NVIDIA tvarkyklė 610 ar naujesnė)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC išvestis į CUDA masyvus: NVIDIA dekoderis kiekvieną kadrą rašo tiesiai į CUDA masyvą. Naudojama tik ten, kur tai leidžia tvarkyklė (610 ar naujesnė) ir srautas; kitaip, ir jei nustatyti nepavyksta, NVDEC veikia kaip anksčiau.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Laikyti iškoduotus kadrus GPU (NVIDIA, atvaizdavimas GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Laikyti iškoduotus kadrus GPU: kai atvaizdavimas GPU vyksta toje NVIDIA plokštėje, kuri iškoduoja, kiekvienas aparatiškai iškoduotas kadras pasiekia atvaizdavimo variklį GPU atmintyje, o ne per sistemos atmintį. Kur tai neįmanoma (kitas GPU, nėra laisvos GPU atminties, klaida), iškodavimas veikia kaip anksčiau.
 	Average	Vidurkis
 	Preserve Luminance	Išsaugoti šviesį
 	Spill Suppress	Spalvos pratekėjimo slopinimas
@@ -5168,3 +5170,8 @@ export.summary	Low	žema
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
 	Difference Matte	Skirtumo kaukė
 	Clean Plate	Švarus fonas
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bito DSD 2,8224 MHz dažniu (SACD dažnis)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Minkštas (23,976 kadro/s filmas)

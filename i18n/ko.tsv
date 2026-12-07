@@ -5029,6 +5029,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	끔: SMPTE ST 2019-1에 따라 인코딩합니다. 켬: FFmpeg가 DNx를 쓰는 방식으로 인코딩합니다(FFmpeg 기반 도구용).
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	CUDA 배열로 NVDEC 출력(NVIDIA 드라이버 610 이상)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	CUDA 배열로 NVDEC 출력: NVIDIA 디코더가 각 그림을 CUDA 배열에 바로 씁니다. 드라이버(610 이상)와 스트림이 허용하는 경우에만 사용되며, 그렇지 않거나 설정에 실패하면 NVDEC는 이전처럼 동작합니다.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	디코딩된 이미지를 GPU에 유지 (NVIDIA, GPU 렌더링)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	디코딩된 이미지를 GPU에 유지: GPU 렌더링이 디코딩하는 NVIDIA 카드에서 실행되면, 하드웨어로 디코딩된 각 이미지는 시스템 메모리를 거치지 않고 GPU 메모리에서 렌더러로 전달됩니다. 그럴 수 없는 경우(다른 GPU, 사용 가능한 GPU 메모리 없음, 오류) 디코딩은 이전처럼 작동합니다.
 	Average	평균
 	Preserve Luminance	휘도 유지
 	Spill Suppress	스필 억제
@@ -5159,3 +5161,8 @@
 	{n}: {start} s, {dur} s long	{n}: {start}초, 길이 {dur}초
 	Difference Matte	차이 매트
 	Clean Plate	클린 플레이트
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, 스테레오 1비트 DSD, 2.8224 MHz (SACD 레이트)
+	Pulldown (3:2)	풀다운 (3:2)
+	Soft (23.976 fps film)	소프트 (23.976 fps 필름)

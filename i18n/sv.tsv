@@ -5037,6 +5037,8 @@ export.summary	Low	låg
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Av: kodas enligt SMPTE ST 2019-1. På: kodas så som FFmpeg skriver DNx, för verktyg byggda på FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-utdata till CUDA-arrayer (NVIDIA-drivrutin 610 eller senare)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-utdata till CUDA-arrayer: NVIDIAs avkodare skriver varje bild direkt till en CUDA-array. Det används bara där drivrutinen (610 eller senare) och strömmen tillåter det; annars, och om konfigurationen misslyckas, fungerar NVDEC som tidigare.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Behåll avkodade bilder på GPU:n (NVIDIA, GPU-rendering)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Behåll avkodade bilder på GPU:n: när GPU-renderingen körs på det NVIDIA-kort som avkodar går varje hårdvaruavkodad bild till renderaren i GPU-minnet i stället för via systemminnet. Där det inte går (annan GPU, inget ledigt GPU-minne, ett fel) fungerar avkodningen som tidigare.
 	Average	Medelvärde
 	Preserve Luminance	Bevara luminans
 	Spill Suppress	Spillundertryckning
@@ -5167,3 +5169,8 @@ export.summary	Low	låg
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lång
 	Difference Matte	Differensmatt
 	Clean Plate	Ren bakgrund
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)

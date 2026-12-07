@@ -5042,6 +5042,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Desactivado: codificado según SMPTE ST 2019-1. Activado: codificado como FFmpeg escribe DNx, para herramientas basadas en FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Salida de NVDEC en matrices CUDA (controlador NVIDIA 610 o posterior)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Salida de NVDEC en matrices CUDA: el descodificador de NVIDIA escribe cada imagen directamente en una matriz CUDA. Solo se usa donde el controlador (610 o posterior) y la secuencia lo permiten; si no, o si falla la configuración, NVDEC funciona como antes.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Mantener las imágenes decodificadas en la GPU (NVIDIA, renderizado por GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Mantener las imágenes decodificadas en la GPU: cuando el renderizado por GPU se ejecuta en la tarjeta NVIDIA que decodifica, cada imagen decodificada por hardware llega al renderizador en la memoria de la GPU en lugar de pasar por la memoria del sistema. Donde no es posible (otra GPU, sin memoria de GPU libre, un error), la decodificación funciona como antes.
 	Average	Promedio
 	Preserve Luminance	Conservar luminancia
 	Spill Suppress	Supresión de derrame
@@ -5172,3 +5174,8 @@
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duración
 	Difference Matte	Máscara de diferencia
 	Clean Plate	Plano limpio
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (frecuencia de SACD)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Suave (película a 23,976 fps)
