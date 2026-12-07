@@ -48,6 +48,9 @@ fail() { echo "error: $*" >&2; exit 1; }
 for tool in readelf patchelf ldd dpkg-query git strings; do
   command -v "$tool" >/dev/null || fail "$tool is required to stage DCP-o-matic (apt: binutils patchelf libc-bin dpkg git)"
 done
+# Canonical: the libraries are told apart from the system ones by their real path (readlink -f),
+# so a DCPOM_DIR spelled with `..` or a link (CI: $GITHUB_WORKSPACE/../dcpom) must match it.
+build="$(cd "$build" 2>/dev/null && pwd -P)" || fail "no DCP-o-matic build folder $build"
 rebuild="build it with DCPOM_DIR=$build DCPOM_RUNTIME_DIR=$RUNTIME scripts/dev/build-dcpomatic.sh"
 P="$build/prefix"
 [ -d "$P/bin" ] || fail "no DCP-o-matic build in $build; $rebuild"
