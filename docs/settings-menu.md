@@ -58,7 +58,7 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 | General | General, Auto Save, Plugins |
 | Appearance | Appearance, Labels |
 | Editing | Color, Graphics, **Project Defaults** (the preset, sample rate, master channels, track counts and preview codec a new sequence starts with), Timeline, Trim |
-| Media & Playback | Audio, Media, **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
+| Media & Playback | Audio, Media, **Proxy and Preview** (the proxy defaults of new projects: preset, minimum clip width, folder, camera proxies), **Transcoding** (preset, offer for backend-only files, replace in project), **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
 | Hardware & Devices | **Accelerators (GPU / NPU)** (read-only, Qt only), Audio Hardware, Memory |
 | Local AI | Media Analysis & Transcription |
 | System | **Locations** (where Projects, Import, Export and Capture start; the temporary-files folder), **External Programs** (the image, audio, animation editors and Blender that Edit Original opens; empty = the system's default program) |

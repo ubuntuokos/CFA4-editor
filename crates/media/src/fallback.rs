@@ -125,6 +125,34 @@ fn extension(path: &Path) -> String {
     path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase()
 }
 
+/// Most paths remembered by [`opened_by_fallback`]; past it the oldest half is forgotten.
+const OPENED_MAX: usize = 4096;
+
+fn opened_paths() -> &'static std::sync::Mutex<std::collections::VecDeque<std::path::PathBuf>> {
+    static P: std::sync::Mutex<std::collections::VecDeque<std::path::PathBuf>> = std::sync::Mutex::new(std::collections::VecDeque::new());
+    &P
+}
+
+/// Remembers that a fallback backend (not the built-in decoders) opened `path`.
+fn note_opened_by_fallback(path: &Path) {
+    let mut v = opened_paths().lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    if v.iter().any(|p| p == path) {
+        return;
+    }
+    if v.len() >= OPENED_MAX {
+        let keep = OPENED_MAX / 2;
+        let drop = v.len() - keep;
+        v.drain(..drop);
+    }
+    v.push_back(path.to_path_buf());
+}
+
+/// Whether a supplementary backend (FFmpeg, GStreamer) opened `path` because the built-in decoders
+/// could not: such a file is a candidate for a transcode (ADR 0005).
+pub fn opened_by_fallback(path: &Path) -> bool {
+    opened_paths().lock().unwrap_or_else(std::sync::PoisonError::into_inner).iter().any(|p| p == path)
+}
+
 /// Applies the registered fallbacks to the built-in openers' result `native` for the local file
 /// `path` (see the module documentation for when they are tried).
 pub fn open_with_fallback(path: &Path, native: Result<SharedSource>) -> Result<SharedSource> {
@@ -143,6 +171,7 @@ pub fn open_with_fallback(path: &Path, native: Result<SharedSource>) -> Result<S
                         match (f.open)(path) {
                             Ok(alt) if alt.info().has_video() => {
                                 log::info!("{}: opened by {} (the built-in decoders: {why})", path.display(), f.name);
+                                note_opened_by_fallback(path);
                                 return Ok(alt);
                             }
                             Ok(_) => {}
@@ -159,6 +188,7 @@ pub fn open_with_fallback(path: &Path, native: Result<SharedSource>) -> Result<S
                 match (f.open)(path) {
                     Ok(alt) if alt.info().has_video() => {
                         log::info!("{}: opened by {} (the built-in openers found no video)", path.display(), f.name);
+                        note_opened_by_fallback(path);
                         return Ok(alt);
                     }
                     Ok(_) => {}
@@ -172,6 +202,7 @@ pub fn open_with_fallback(path: &Path, native: Result<SharedSource>) -> Result<S
                 match (f.open)(path) {
                     Ok(alt) => {
                         log::info!("{}: opened by {} ({native_err})", path.display(), f.name);
+                        note_opened_by_fallback(path);
                         return Ok(alt);
                     }
                     Err(e) => log::debug!("{}: {} fallback declined: {e}", path.display(), f.name),
@@ -261,6 +292,7 @@ mod tests {
         let p = file("ok.zzv");
         let opened = open_with_fallback(&p, Err(MediaError::Unsupported("native".into()))).unwrap();
         assert!(opened.info().has_video());
+        assert!(opened_by_fallback(&p), "a transcode is worth offering for a file only a fallback opens");
     }
 
     #[test]

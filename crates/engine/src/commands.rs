@@ -1332,7 +1332,18 @@ fn build() -> Vec<CommandSpec> {
         // ================= File =================
         cmd!("file.newProject", "Project…", ["File", "New"], Some("Cmd+Alt+N"), r#"{"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").unwrap_or("Untitled").to_string();
-            s.project = std::sync::Arc::new(cfa4_project::Project::new(&name));
+            let mut project = cfa4_project::Project::new(&name);
+            // Settings ▸ Proxy and Preview: a new project's Ingest Settings
+            let px = &s.prefs.proxy;
+            if px.new_project_ingest {
+                project.settings.ingest = cfa4_project::IngestSettings {
+                    enabled: true,
+                    action: cfa4_project::IngestAction::CreateProxies,
+                    destination: Some(px.destination.clone()).filter(|d| !d.is_empty()),
+                    preset: px.preset.clone(),
+                };
+            }
+            s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
             s.history.limit = 200;
@@ -1670,6 +1681,14 @@ fn build() -> Vec<CommandSpec> {
                     Value::Null
                 }
             };
+            // Settings ▸ Proxy and Preview ▸ the proxies a camera wrote next to its clips
+            if s.prefs.proxy.find_camera_proxies && !item_ids.is_empty() {
+                let ids: Vec<u64> = item_ids.iter().map(|i| i.0).collect();
+                if let Err(e) = s.execute("media.findCameraProxies", json!({"items": ids, "attach": true})) {
+                    errors.push(format!("camera proxies: {e}"));
+                }
+            }
+            let transcode_offer = crate::proxies::offer_transcodes(s, &item_ids);
             let mut out = if !ingest.is_null() {
                 json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors, "ingest": ingest})
             } else if reports.is_empty() {
@@ -1679,6 +1698,9 @@ fn build() -> Vec<CommandSpec> {
             };
             if !image_sequences.is_empty() {
                 out["imageSequences"] = json!(image_sequences);
+            }
+            if !transcode_offer.is_empty() {
+                out["transcodeOffer"] = json!(transcode_offer);
             }
             // Newly imported files may resolve paths the project already listed as offline
             // (issue #110): rebuild s.offline.missing so the "Media missing" badge clears, and drop

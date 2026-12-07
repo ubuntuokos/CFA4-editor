@@ -5236,3 +5236,16 @@ export.summary	Low	matala
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Välityspalvelin ja esikatselu
+	Transcoding	Uudelleenkoodaus
+	New projects start with proxy creation on import	Uudet projektit luovat proxyt tuonnissa
+	Proxy preset	Proxy-esiasetus
+	Make proxies only of clips wider than	Luo proxyt vain leveämmistä leikkeistä kuin
+	Proxy folder	Proxy-kansio
+	Look for the proxies a camera wrote when importing	Etsi tuonnissa kameran kirjoittamat proxyt
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Tyhjä kansio tarkoittaa median vieressä olevaa Proxies-kansiota. Proxyt käynnistävä kytkin on Media-sivulla. Olemassa olevat projektit säilyttävät tuontiasetuksensa.
+	Transcode preset	Uudelleenkoodauksen esiasetus
+	Offer a transcode for files only a supplementary backend opens	Tarjoa uudelleenkoodausta tiedostoille, jotka vain lisätaustajärjestelmä avaa
+	Use the transcoded file in the project (the original stays on disk)	Käytä projektissa uudelleenkoodattua tiedostoa (alkuperäinen jää levylle)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ei koskaan koodaa uudelleen itsestään: tarjous on rivi, jonka voi ohittaa.
+	Transcode…	Koodaa uudelleen…

@@ -5234,3 +5234,16 @@ export.summary	Low	laag
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Proxy en voorbeeld
+	Transcoding	Transcoderen
+	New projects start with proxy creation on import	Nieuwe projecten maken bij importeren proxy’s
+	Proxy preset	Proxy-voorinstelling
+	Make proxies only of clips wider than	Proxy’s alleen maken van clips breder dan
+	Proxy folder	Proxymap
+	Look for the proxies a camera wrote when importing	Bij importeren zoeken naar de proxy’s van de camera
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Een lege map betekent de map Proxies naast de media. De schakelaar die proxy’s inschakelt staat op de pagina Media. Bestaande projecten behouden hun ingest-instellingen.
+	Transcode preset	Transcodeer-voorinstelling
+	Offer a transcode for files only a supplementary backend opens	Transcoderen aanbieden voor bestanden die alleen een aanvullende backend opent
+	Use the transcoded file in the project (the original stays on disk)	Het getranscodeerde bestand in het project gebruiken (het origineel blijft op schijf)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 transcodeert nooit uit zichzelf: een aanbod is een regel die u kunt negeren.
+	Transcode…	Transcoderen…

@@ -104,6 +104,8 @@ fn categories_follow_premiere_order() {
             "playback",
             "plugins",
             "projectDefaults",
+            "proxy",
+            "transcode",
             "timecodeSync",
             "timeline",
             "trim",
@@ -1165,4 +1167,35 @@ fn hostile_project_defaults_fall_back() {
     let st = d.sequence_settings();
     assert_eq!((st.width, st.height), (1920, 1080));
     assert_eq!(st.preview_codec, "ProRes 422");
+}
+
+#[test]
+fn proxy_and_transcode_choices_are_the_engine_presets() {
+    use crate::proxies::PRESETS;
+    let proxy: Vec<&str> = PRESETS.iter().filter(|p| p.proxy).map(|p| p.id).collect();
+    assert_eq!(settings::PROXY_PRESETS.iter().map(|o| o.0).collect::<Vec<_>>(), proxy);
+    let full: Vec<&str> = PRESETS.iter().filter(|p| !p.proxy).map(|p| p.id).collect();
+    assert_eq!(settings::TRANSCODE_PRESETS.iter().map(|o| o.0).collect::<Vec<_>>(), full);
+    let d = Preferences::default();
+    assert!(PRESETS.iter().any(|p| p.proxy && p.id == d.proxy.preset));
+    assert!(PRESETS.iter().any(|p| !p.proxy && p.id == d.transcode.preset));
+}
+
+#[test]
+fn a_new_project_takes_the_proxy_defaults_for_its_ingest() {
+    let mut s = Session::default();
+    s.execute("file.newProject", json!({"name": "a"})).unwrap();
+    assert!(!s.project.settings.ingest.enabled, "off by default, as before");
+    s.execute("prefs.set", json!({"values": {"proxy.newProjectIngest": true, "proxy.preset": "h264_half", "proxy.destination": "/tmp/px"}})).unwrap();
+    s.execute("file.newProject", json!({"name": "b"})).unwrap();
+    let ing = &s.project.settings.ingest;
+    assert!(ing.enabled);
+    assert_eq!(ing.action, cfa4_project::IngestAction::CreateProxies);
+    assert_eq!((ing.preset.as_str(), ing.destination.as_deref()), ("h264_half", Some("/tmp/px")));
+    // an unknown preset is refused, a transcode preset is not a proxy preset
+    assert!(s.execute("prefs.set", json!({"key": "proxy.preset", "value": "prores_hq"})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "transcode.preset", "value": "h264_half"})).is_err());
+    // the earlier project's settings are not touched by a later preference change
+    s.execute("prefs.set", json!({"key": "proxy.newProjectIngest", "value": false})).unwrap();
+    assert!(s.project.settings.ingest.enabled);
 }

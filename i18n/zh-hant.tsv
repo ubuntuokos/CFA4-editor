@@ -5233,3 +5233,16 @@ export.summary	Low	低
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	代理與預覽
+	Transcoding	轉碼
+	New projects start with proxy creation on import	新專案在匯入時建立代理
+	Proxy preset	代理預設
+	Make proxies only of clips wider than	僅為寬度大於以下值的片段建立代理
+	Proxy folder	代理資料夾
+	Look for the proxies a camera wrote when importing	匯入時尋找攝影機寫入的代理
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空資料夾表示媒體旁的 Proxies 資料夾。啟用代理的開關在「媒體」頁面。既有專案保留其擷取設定。
+	Transcode preset	轉碼預設
+	Offer a transcode for files only a supplementary backend opens	對僅由補充後端開啟的檔案提供轉碼建議
+	Use the transcoded file in the project (the original stays on disk)	在專案中使用轉碼後的檔案（原檔保留在磁碟上）
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 從不自行轉碼：建議只是一行可以忽略的提示。
+	Transcode…	轉碼…

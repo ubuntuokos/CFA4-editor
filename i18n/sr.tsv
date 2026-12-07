@@ -5234,3 +5234,16 @@ export.summary	Low	низак
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Proxy и преглед
+	Transcoding	Транскодирање
+	New projects start with proxy creation on import	Нови пројекти праве proxy при увозу
+	Proxy preset	Шаблон за proxy
+	Make proxies only of clips wider than	Прави proxy само за клипове шире од
+	Proxy folder	Фасцикла за proxy
+	Look for the proxies a camera wrote when importing	При увозу тражи proxy који је записала камера
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Празна фасцикла значи фасциклу Proxies поред медија. Прекидач који укључује proxy је на страници Медији. Постојећи пројекти задржавају своја подешавања уноса.
+	Transcode preset	Шаблон за транскодирање
+	Offer a transcode for files only a supplementary backend opens	Понуди транскодирање датотека које отвара само додатни backend
+	Use the transcoded file in the project (the original stays on disk)	Користи транскодирану датотеку у пројекту (оригинал остаје на диску)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никад не транскодира сам: понуда је ред који можете да занемарите.
+	Transcode…	Транскодирај…

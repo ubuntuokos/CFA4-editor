@@ -5238,3 +5238,16 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	ప్రాక్సీ మరియు ప్రివ్యూ
+	Transcoding	ట్రాన్స్‌కోడింగ్
+	New projects start with proxy creation on import	కొత్త ప్రాజెక్ట్‌లు దిగుమతి సమయంలో ప్రాక్సీలను సృష్టిస్తాయి
+	Proxy preset	ప్రాక్సీ ప్రీసెట్
+	Make proxies only of clips wider than	ఈ వెడల్పు కంటే ఎక్కువ వెడల్పున్న క్లిప్‌లకు మాత్రమే ప్రాక్సీలు సృష్టించండి
+	Proxy folder	ప్రాక్సీ ఫోల్డర్
+	Look for the proxies a camera wrote when importing	దిగుమతి సమయంలో కెమెరా రాసిన ప్రాక్సీలను వెతకండి
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	ఖాళీ ఫోల్డర్ అంటే మీడియా పక్కన ఉన్న Proxies ఫోల్డర్. ప్రాక్సీలను ఆన్ చేసే స్విచ్ మీడియా పేజీలో ఉంది. ఇప్పటికే ఉన్న ప్రాజెక్ట్‌లు తమ ఇంజెస్ట్ సెట్టింగ్‌లను ఉంచుకుంటాయి.
+	Transcode preset	ట్రాన్స్‌కోడ్ ప్రీసెట్
+	Offer a transcode for files only a supplementary backend opens	అదనపు బ్యాకెండ్ మాత్రమే తెరిచే ఫైళ్లకు ట్రాన్స్‌కోడ్‌ను సూచించండి
+	Use the transcoded file in the project (the original stays on disk)	ప్రాజెక్ట్‌లో ట్రాన్స్‌కోడ్ చేసిన ఫైల్‌ను ఉపయోగించండి (అసలు ఫైల్ డిస్క్‌లోనే ఉంటుంది)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ఎప్పుడూ తనంతట తానే ట్రాన్స్‌కోడ్ చేయదు: సూచన అనేది మీరు విస్మరించగల ఒక పంక్తి.
+	Transcode…	ట్రాన్స్‌కోడ్…

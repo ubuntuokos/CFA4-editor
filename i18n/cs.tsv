@@ -5234,3 +5234,16 @@ export.summary	Low	nízká
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Proxy a náhled
+	Transcoding	Překódování
+	New projects start with proxy creation on import	Nové projekty při importu vytvářejí proxy
+	Proxy preset	Předvolba proxy
+	Make proxies only of clips wider than	Vytvářet proxy jen pro klipy širší než
+	Proxy folder	Složka proxy
+	Look for the proxies a camera wrote when importing	Při importu hledat proxy zapsaná kamerou
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Prázdná složka znamená složku Proxies vedle médií. Přepínač, který zapíná proxy, je na stránce Média. Existující projekty si ponechají své nastavení ingestu.
+	Transcode preset	Předvolba překódování
+	Offer a transcode for files only a supplementary backend opens	Nabídnout překódování souborů, které otevře jen doplňkový backend
+	Use the transcoded file in the project (the original stays on disk)	Použít v projektu překódovaný soubor (originál zůstane na disku)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 nikdy nepřekóduje samo: nabídka je řádek, který můžete ignorovat.
+	Transcode…	Překódovat…

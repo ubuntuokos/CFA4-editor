@@ -5234,3 +5234,16 @@ export.summary	Low	niska
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Proxy i podgląd
+	Transcoding	Transkodowanie
+	New projects start with proxy creation on import	Nowe projekty tworzą proxy przy imporcie
+	Proxy preset	Ustawienie wstępne proxy
+	Make proxies only of clips wider than	Twórz proxy tylko dla klipów szerszych niż
+	Proxy folder	Folder proxy
+	Look for the proxies a camera wrote when importing	Przy imporcie szukaj proxy zapisanych przez kamerę
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Pusty folder oznacza folder Proxies obok multimediów. Przełącznik włączający proxy jest na stronie Multimedia. Istniejące projekty zachowują swoje ustawienia pobierania.
+	Transcode preset	Ustawienie wstępne transkodowania
+	Offer a transcode for files only a supplementary backend opens	Proponuj transkodowanie plików, które otwiera tylko dodatkowy backend
+	Use the transcoded file in the project (the original stays on disk)	Używaj w projekcie przetranskodowanego pliku (oryginał zostaje na dysku)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 nigdy nie transkoduje sam: propozycja to wiersz, który można zignorować.
+	Transcode…	Transkoduj…

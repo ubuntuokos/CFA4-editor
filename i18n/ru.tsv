@@ -5217,3 +5217,16 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Прокси и предпросмотр
+	Transcoding	Перекодирование
+	New projects start with proxy creation on import	Новые проекты создают прокси при импорте
+	Proxy preset	Пресет прокси
+	Make proxies only of clips wider than	Создавать прокси только для клипов шире, чем
+	Proxy folder	Папка прокси
+	Look for the proxies a camera wrote when importing	При импорте искать прокси, записанные камерой
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Пустая папка означает папку Proxies рядом с медиа. Переключатель, включающий прокси, находится на странице «Медиа». Существующие проекты сохраняют свои настройки приёма.
+	Transcode preset	Пресет перекодирования
+	Offer a transcode for files only a supplementary backend opens	Предлагать перекодирование файлов, которые открывает только дополнительный бэкенд
+	Use the transcoded file in the project (the original stays on disk)	Использовать в проекте перекодированный файл (оригинал остаётся на диске)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никогда не перекодирует сам: предложение — это строка, которую можно игнорировать.
+	Transcode…	Перекодировать…

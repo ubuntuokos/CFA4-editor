@@ -5236,3 +5236,16 @@ export.summary	Low	төмен
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Proxy and Preview	Прокси және алдын ала қарау
+	Transcoding	Қайта кодтау
+	New projects start with proxy creation on import	Жаңа жобалар импорт кезінде прокси жасайды
+	Proxy preset	Прокси пресеті
+	Make proxies only of clips wider than	Прокси тек мынадан енді клиптер үшін жасалсын
+	Proxy folder	Прокси қалтасы
+	Look for the proxies a camera wrote when importing	Импорт кезінде камера жазған проксиді іздеу
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Бос қалта медиа жанындағы Proxies қалтасын білдіреді. Проксиді қосатын ауыстырып-қосқыш «Медиа» бетінде. Бар жобалар өздерінің қабылдау параметрлерін сақтайды.
+	Transcode preset	Қайта кодтау пресеті
+	Offer a transcode for files only a supplementary backend opens	Тек қосымша бэкенд ашатын файлдар үшін қайта кодтауды ұсыну
+	Use the transcoded file in the project (the original stays on disk)	Жобада қайта кодталған файлды пайдалану (түпнұсқа дискіде қалады)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ешқашан өзі қайта кодтамайды: ұсыныс — елемеуге болатын жол.
+	Transcode…	Қайта кодтау…
