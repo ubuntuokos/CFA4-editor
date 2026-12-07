@@ -7,7 +7,10 @@
 //! says something unknown, writes an oversized line, or exits only ends its own supervisor: the
 //! rest of CFA4 keeps running (AGENTS R2.5). Nothing here panics on child output.
 
-use cfa4_surface_adapters::wire::{self, Command, Event, HelloInfo};
+use crate::lane::Queued;
+use cfa4_surface_adapters::wire::{self, Command, ControlGroup, Event, HelloInfo, InputAction};
+use cfa4_surface_model::{ControlId, DeviceId, MonoNs, SurfaceInput};
+use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::process::{Child, ChildStdin, Command as Process, Stdio};
@@ -104,6 +107,109 @@ impl AdapterSupervisor {
 impl Drop for AdapterSupervisor {
     fn drop(&mut self) {
         self.stop();
+    }
+}
+
+/// A device an adapter reported as connected.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AdapterDevice {
+    /// The id the profile binds to: `hid:<vid>:<pid>:sn:<hash>` when the serial is unique, else
+    /// the adapter's own `hid:<vid>:<pid>:<path>` (plan §7.3).
+    pub id: DeviceId,
+    /// Catalogue model id (`ajazz.akp153e`).
+    pub model: String,
+    pub vid: u16,
+    pub pid: u16,
+    pub controls: Vec<ControlGroup>,
+    /// The adapter's own name for the device, used in commands to it.
+    pub wire_id: String,
+}
+
+/// What one adapter event changed.
+#[derive(Debug, Default, PartialEq)]
+pub struct BridgeOut {
+    /// Inputs for the engine's surface mapping, in device order.
+    pub inputs: Vec<Queued>,
+    /// Messages for the user (`surfaceError`).
+    pub problems: Vec<String>,
+}
+
+/// The state of one adapter as the session sees it: which devices are connected, and the inputs
+/// as the `SurfaceInput` of the model. Pure: no I/O, so it is tested without a child.
+#[derive(Debug, Default)]
+pub struct Bridge {
+    devices: BTreeMap<String, AdapterDevice>,
+    seq: BTreeMap<String, u64>,
+    ready: Option<HelloInfo>,
+    ended: bool,
+}
+
+/// The binding name of key `index` (0-based) of control group `group`: `key1`…, `button1`….
+pub fn control_name(group: &str, index: u32) -> String {
+    let base = match group {
+        "keys" => "key",
+        "buttons" => "button",
+        other => other,
+    };
+    format!("{base}{}", index.saturating_add(1))
+}
+
+impl Bridge {
+    pub fn ready(&self) -> Option<&HelloInfo> {
+        self.ready.as_ref()
+    }
+    pub fn ended(&self) -> bool {
+        self.ended
+    }
+    pub fn devices(&self) -> impl Iterator<Item = &AdapterDevice> {
+        self.devices.values()
+    }
+    pub fn device_by_id(&self, id: &str) -> Option<&AdapterDevice> {
+        self.devices.values().find(|d| d.id.0 == id)
+    }
+
+    /// Applies one event of the supervisor; `at` is the receive time.
+    pub fn apply(&mut self, event: AdapterEvent, at: MonoNs) -> BridgeOut {
+        let mut out = BridgeOut::default();
+        match event {
+            AdapterEvent::Ready(info) => self.ready = Some(info),
+            AdapterEvent::Problem(m) => out.problems.push(m),
+            AdapterEvent::Ended => {
+                self.ended = true;
+                self.devices.clear();
+            }
+            AdapterEvent::Wire(Event::Connected { device, model, vid, pid, serial_hash, serial_unique, controls, .. }) => {
+                let id = serial_hash
+                    .as_deref()
+                    .filter(|_| serial_unique)
+                    .and_then(|h| DeviceId::hid_serial(vid, pid, h))
+                    .unwrap_or_else(|| DeviceId(device.clone()));
+                self.seq.remove(&device);
+                self.devices.insert(device.clone(), AdapterDevice { id, model, vid, pid, controls, wire_id: device });
+            }
+            AdapterEvent::Wire(Event::Disconnected { device }) => {
+                self.devices.remove(&device);
+                self.seq.remove(&device);
+            }
+            AdapterEvent::Wire(Event::Input { device, control, index, action }) => {
+                let Some(d) = self.devices.get(&device) else {
+                    out.problems.push(format!("input from an unknown device {device}"));
+                    return out;
+                };
+                let n = self.seq.entry(device).or_insert(0);
+                *n = n.saturating_add(1);
+                out.inputs.push(Queued {
+                    device: d.id.clone(),
+                    seq: *n,
+                    at,
+                    input: SurfaceInput::Button { control: ControlId::hid_named(&control_name(&control, index)), pressed: action == InputAction::Press },
+                    raw: Vec::new(),
+                });
+            }
+            AdapterEvent::Wire(Event::Error { code, message, .. }) => out.problems.push(format!("{code:?}: {message}")),
+            AdapterEvent::Wire(Event::Ack { .. } | Event::Hello { .. }) => {}
+        }
+        out
     }
 }
 
@@ -232,5 +338,38 @@ mod tests {
         assert!(s.send(&Command::Sleep { seq: None, device: "d".into() }).is_ok());
         s.stop();
         assert!(s.send(&Command::Quit).is_err());
+    }
+
+    #[test]
+    fn bridge_tracks_devices_and_numbers_inputs() {
+        let mut b = Bridge::default();
+        let conn = |serial: Option<&str>, unique: bool| {
+            AdapterEvent::Wire(Event::Connected {
+                device: "hid:0300:1010:/dev/hidraw3".into(),
+                model: "ajazz.akp153e".into(),
+                vid: 0x0300,
+                pid: 0x1010,
+                firmware: None,
+                serial_hash: serial.map(str::to_owned),
+                serial_unique: unique,
+                controls: vec![],
+            })
+        };
+        b.apply(conn(Some("sha256:abcd1234"), false), MonoNs(1));
+        assert_eq!(b.devices().next().map(|d| d.id.0.as_str()), Some("hid:0300:1010:/dev/hidraw3"));
+        b.apply(conn(Some("sha256:abcd1234"), true), MonoNs(1));
+        assert_eq!(b.devices().next().map(|d| d.id.0.as_str()), Some("hid:0300:1010:sn:abcd1234"));
+        let input = |i, a| AdapterEvent::Wire(Event::Input { device: "hid:0300:1010:/dev/hidraw3".into(), control: "keys".into(), index: i, action: a });
+        let o1 = b.apply(input(2, InputAction::Press), MonoNs(5));
+        let o2 = b.apply(input(2, InputAction::Release), MonoNs(6));
+        assert_eq!((o1.inputs[0].seq, o2.inputs[0].seq), (1, 2));
+        assert!(matches!(&o1.inputs[0].input, SurfaceInput::Button { control, pressed: true } if *control == ControlId::hid_named("key3")));
+        let unknown =
+            b.apply(AdapterEvent::Wire(Event::Input { device: "nope".into(), control: "keys".into(), index: 0, action: InputAction::Press }), MonoNs(7));
+        assert!(unknown.inputs.is_empty() && unknown.problems.len() == 1);
+        b.apply(AdapterEvent::Wire(Event::Disconnected { device: "hid:0300:1010:/dev/hidraw3".into() }), MonoNs(8));
+        assert_eq!(b.devices().count(), 0);
+        b.apply(AdapterEvent::Ended, MonoNs(9));
+        assert!(b.ended());
     }
 }

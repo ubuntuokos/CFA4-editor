@@ -17,6 +17,7 @@ use cfa4_surface::hid_in::HidReader;
 use cfa4_surface::hid_watch::DevWatch;
 use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
+use cfa4_surface::supervisor::{AdapterSupervisor, Bridge};
 use cfa4_surface_model::midi::{self, Chatter};
 use serde_json::{Value, json};
 
@@ -214,8 +215,22 @@ fn value_key(ev: &Value) -> Option<String> {
     Some(format!("{}|{}", ev.get("device").unwrap_or(&Value::Null), ev.get("control").unwrap_or(&Value::Null)))
 }
 
+/// How soon a family that ended is started again.
+const ADAPTER_RETRY: Duration = Duration::from_secs(10);
+
+/// Adapter families the session can start, with the argument of `cfa4-cli surfaces --adapter`.
+const ADAPTER_FAMILIES: &[&str] = &["mirabox-family"];
+
+/// One adapter child and what it reported.
+struct Running {
+    sup: AdapterSupervisor,
+    bridge: Bridge,
+}
+
 #[derive(Default)]
 struct State {
+    adapters: HashMap<String, Running>,
+    adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
     seen_lost: u64,
     router: Router,
@@ -397,12 +412,73 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let now = Instant::now();
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
-        let inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
+        let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
+        inputs.extend(adapter_upkeep(&mut st, prefs, now, &mut out));
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
         out.extend(surface_runtime::take_pending());
         out
     })
 }
+
+/// Starts the adapter families when allowed, stops them when not, and reads what they report.
+/// A family that ends is started again after [`ADAPTER_RETRY`]; one family failing never touches
+/// another (AC-06).
+fn adapter_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant, out: &mut Vec<Value>) -> Vec<Queued> {
+    adapter_upkeep_with(st, prefs, now, out, &|family| {
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        AdapterSupervisor::spawn(&exe.to_string_lossy(), &["surfaces", "--adapter", family]).map_err(|e| e.to_string())
+    })
+}
+
+fn adapter_upkeep_with(
+    st: &mut State,
+    prefs: &ControlSurfacePrefs,
+    now: Instant,
+    out: &mut Vec<Value>,
+    spawn: &dyn Fn(&str) -> Result<AdapterSupervisor, String>,
+) -> Vec<Queued> {
+    let mut inputs = Vec::new();
+    if !(prefs.enabled && prefs.adapters) {
+        st.adapters.clear();
+        return inputs;
+    }
+    for family in ADAPTER_FAMILIES {
+        let key = (*family).to_string();
+        if !st.adapters.contains_key(&key) && st.adapter_retry.get(&key).is_none_or(|t| now.saturating_duration_since(*t) >= ADAPTER_RETRY) {
+            st.adapter_retry.insert(key.clone(), now);
+            match spawn(family) {
+                Ok(sup) => {
+                    st.adapters.insert(key.clone(), Running { sup, bridge: Bridge::default() });
+                }
+                Err(e) => st.note_error("adapter_start", &format!("{family}: {e}"), now, out),
+            }
+        }
+        let Some(run) = st.adapters.get_mut(&key) else { continue };
+        let mut events = Vec::new();
+        while let Some(ev) = run.sup.recv_timeout(Duration::ZERO) {
+            events.push(ev);
+            if events.len() >= 512 {
+                break;
+            }
+        }
+        let at = cfa4_surface_model::MonoNs(u64::try_from(now.saturating_duration_since(*START.get_or_init(Instant::now)).as_nanos()).unwrap_or(u64::MAX));
+        let mut problems = Vec::new();
+        for ev in events {
+            let o = run.bridge.apply(ev, at);
+            inputs.extend(o.inputs);
+            problems.extend(o.problems);
+        }
+        for p in problems {
+            out.push(json!({"event": "surfaceError", "code": "adapter", "error": format!("{family}: {p}")}));
+        }
+        if run.bridge.ended() {
+            st.adapters.remove(&key);
+        }
+    }
+    inputs
+}
+
+static START: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
 
 fn map_inputs(router: &mut Router, prefs: &ControlSurfacePrefs, inputs: Vec<Queued>, now: Instant) -> Vec<Value> {
     let _ = router;
@@ -500,7 +576,25 @@ pub fn shutdown() {
 
 /// The reply of `surface.devices`.
 pub fn devices(s: &Session) -> Value {
-    with_settings(s, cfa4_surface::discover())
+    let mut found = cfa4_surface::discover();
+    STATE.with(|st| {
+        for run in st.borrow().adapters.values() {
+            for d in run.bridge.devices() {
+                found.devices.push(cfa4_surface::DeviceInfo {
+                    device: d.id.clone(),
+                    name: d.model.clone(),
+                    protocol: cfa4_surface_model::SurfaceProtocol::Hid,
+                    driver: "adapter".into(),
+                    state: cfa4_surface_model::DeviceState::Online,
+                    port: d.wire_id.clone(),
+                    vid: Some(d.vid),
+                    pid: Some(d.pid),
+                    error: None,
+                });
+            }
+        }
+    });
+    with_settings(s, found)
 }
 
 fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
@@ -553,6 +647,59 @@ mod tests {
 
     fn fresh() {
         surface_runtime::reset();
+    }
+
+    const HELLO: &str = r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"adapter":"mirabox-family","adapterVersion":"1","models":[]}"#;
+    const CONNECTED: &str =
+        r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[]}"#;
+
+    fn fake_adapter(script: String) -> impl Fn(&str) -> Result<AdapterSupervisor, String> {
+        move |_| AdapterSupervisor::spawn("sh", &["-c", &script]).map_err(|e| e.to_string())
+    }
+
+    fn pump(st: &mut State, prefs: &ControlSurfacePrefs, spawn: &dyn Fn(&str) -> Result<AdapterSupervisor, String>) -> (Vec<Queued>, Vec<Value>) {
+        let (mut inputs, mut out) = (Vec::new(), Vec::new());
+        for _ in 0..200 {
+            inputs.extend(adapter_upkeep_with(st, prefs, Instant::now(), &mut out, spawn));
+            if !inputs.is_empty() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        (inputs, out)
+    }
+
+    #[test]
+    fn an_adapter_child_feeds_inputs_only_when_the_switch_is_on() {
+        let script = format!(
+            "echo '{HELLO}'; echo '{CONNECTED}'; echo '{{\"type\":\"input\",\"device\":\"hid:0300:1010:/dev/hidraw9\",\"control\":\"keys\",\"index\":4,\"action\":\"press\"}}'; sleep 5"
+        );
+        let spawn = fake_adapter(script);
+        let mut off = State::default();
+        let mut prefs = ControlSurfacePrefs::default();
+        assert!(adapter_upkeep_with(&mut off, &prefs, Instant::now(), &mut Vec::new(), &spawn).is_empty() && off.adapters.is_empty());
+        prefs.adapters = true;
+        let mut st = State::default();
+        let (inputs, _) = pump(&mut st, &prefs, &spawn);
+        assert_eq!(inputs.len(), 1);
+        assert!(matches!(&inputs[0].input, SurfaceInput::Button { control, pressed: true } if *control == ControlId::hid_named("key5")));
+        prefs.adapters = false;
+        adapter_upkeep_with(&mut st, &prefs, Instant::now(), &mut Vec::new(), &spawn);
+        assert!(st.adapters.is_empty());
+    }
+
+    #[test]
+    fn a_family_that_fails_to_start_is_reported_and_retried_later() {
+        let mut st = State::default();
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let bad = |_: &str| Err::<AdapterSupervisor, String>("no such program".into());
+        let mut out = Vec::new();
+        let now = Instant::now();
+        adapter_upkeep_with(&mut st, &prefs, now, &mut out, &bad);
+        assert!(out.iter().any(|v| v["code"] == "adapter_start"));
+        let mut again = Vec::new();
+        adapter_upkeep_with(&mut st, &prefs, now + Duration::from_secs(1), &mut again, &bad);
+        assert!(again.is_empty(), "no retry before the back-off");
     }
 
     #[test]

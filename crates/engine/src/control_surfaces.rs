@@ -380,11 +380,16 @@ pub struct ControlSurfacePrefs {
     /// Silence after the last Learn message before the type is offered (F0: 1.5 s; D2).
     #[serde(default = "default_learn_silence_ms", skip_serializing_if = "learn_silence_is_default")]
     pub learn_silence_ms: u64,
+    /// Start the adapter child processes (`cfa4-cli surfaces --adapter <family>`) of the display
+    /// decks. Off by default: their models are UNTESTED until a hardware report exists, so they
+    /// stay behind the "Experimental features" switch (HW-CONTROL-SURFACES-001 §3.4, §12.2).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub adapters: bool,
 }
 
 impl Default for ControlSurfacePrefs {
     fn default() -> Self {
-        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms() }
+        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms(), adapters: false }
     }
 }
 
