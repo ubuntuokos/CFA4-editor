@@ -5192,3 +5192,5 @@ export.summary	Low	lav
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
 	Nothing to jump to under the pointer	Intet at springe til under markøren
 	No effect under the pointer	Ingen effekt under markøren
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Intet projektelement under markøren

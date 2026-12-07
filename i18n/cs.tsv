@@ -5190,3 +5190,5 @@ export.summary	Low	nízká
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
 	Nothing to jump to under the pointer	Pod ukazatelem není nic, na co přejít
 	No effect under the pointer	Pod ukazatelem není efekt
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Pod ukazatelem není položka projektu
