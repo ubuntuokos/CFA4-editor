@@ -539,7 +539,9 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     // 1. everything that can be wrong is checked first
     let e = find_recipe(s, CMD, p)?;
     let r = e.recipe.clone();
-    let params = resolve_params(CMD, &r, p.get("params").unwrap_or(&Value::Null))?;
+    let rid = r.id.clone();
+    let (given, notes) = crate::styles::merged_params(s, CMD, p, &r)?;
+    let params = resolve_params(CMD, &r, &given)?;
     let slot_names = slots(&r);
     let clips = clips_p(s, p);
     if clips.is_empty() {
@@ -630,7 +632,9 @@ fn apply_bound(
         }
         Ok(written)
     })?;
-    Ok(json!({"recipe": rid, "applied": written, "origin": origin.0}))
+    let mut out = json!({"recipe": rid, "applied": written, "origin": origin.0});
+    crate::styles::note(&mut out, notes);
+    Ok(out)
 }
 
 /// The part of a track inside `lo..=hi`: the keys that lie there, plus a linear boundary key at each
@@ -773,7 +777,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Apply Recipe",
             menu: &[],
             shortcut: None,
-            params: r#"{"recipe":id,"params":{name:value}?,"clips":[id]? (default: the selection),"bind":{slot:clipId}?,"time":ticks? (default: the first clip's start)}"#,
+            params: r#"{"recipe":id,"params":{name:value}?,"style":"id"|"id@hash"? (its tokens `recipe-id.parameter` fill the parameters you did not give),"clips":[id]? (default: the selection),"bind":{slot:clipId}?,"time":ticks? (default: the first clip's start)}"#,
             enabled: has_seq,
             run: apply,
             journal: true,
