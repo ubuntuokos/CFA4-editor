@@ -5731,3 +5731,51 @@ export.summary	Low	დაბალი
 	Refine Amount	დახვეწის რაოდენობა
 	Refine Detail	დახვეწის დეტალი
 	Refine Radius	დახვეწის რადიუსი
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D მაუსი
+	Adapter: {adapter}	ადაპტერი: {adapter}
+	All statuses	ყველა სტატუსი
+	All types	ყველა ტიპი
+	All vendors	ყველა მწარმოებელი
+	Best effort	შეძლებისდაგვარად
+	Blocked: see the reason above.	დაბლოკილია: იხილეთ მიზეზი ზემოთ.
+	Blocked: {reason}	დაბლოკილია: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	თავსებადობა
+	Connection	კავშირი
+	Control surface	მართვის ზედაპირი
+	Controller Devices	კონტროლერის მოწყობილობები
+	Controller Devices…	კონტროლერის მოწყობილობები…
+	Dial / key pad	ციფერბლატი / ღილაკების პანელი
+	In use by another program	გამოიყენება სხვა პროგრამის მიერ
+	Indirect (system driver)	არაპირდაპირი (სისტემური დრაივერი)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD ღილაკების პანელი
+	Last test	ბოლო ტესტი
+	Loading the device catalogue…	მოწყობილობების კატალოგი იტვირთება…
+	Model dependent	დამოკიდებულია მოდელზე
+	Network controller	ქსელური კონტროლერი
+	No feature is listed for this model yet.	ამ მოდელისთვის ფუნქცია ჯერ არ არის მითითებული.
+	No hardware test report yet.	აპარატურის ტესტის ანგარიში ჯერ არ არის.
+	Only part of it is verified by a hardware test report.	მხოლოდ ნაწილია დადასტურებული აპარატურის ტესტის ანგარიშით.
+	Partial	ნაწილობრივი
+	Partially verified	ნაწილობრივ დადასტურებული
+	Pedal	პედალი
+	Phase	ფაზა
+	Planned	დაგეგმილი
+	Re-verification needed: the report is for another adapter version.	საჭიროა ხელახალი დადასტურება: ანგარიში ადაპტერის სხვა ვერსიას ეხება.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	მხოლოდ წასაკითხი: ყველა მოწყობილობა, რომელსაც CFA4 გეგმავს ან მხარს უჭერს, დაკავშირებული თუ არა. სტატუსი გამოითვლება აპარატურის ტესტის ანგარიშებიდან.
+	Reason	მიზეზი
+	Search by name…	ძიება სახელით…
+	Status: {status} · Goal: {goal}	სტატუსი: {status} · მიზანი: {goal}
+	The adapter does not offer this feature.	ადაპტერს ეს ფუნქცია არ აქვს.
+	The device catalogue could not be read: {error}	მოწყობილობების კატალოგის წაკითხვა ვერ მოხერხდა: {error}
+	This engine does not offer the device catalogue.	ამ ძრავას მოწყობილობების კატალოგი არ აქვს.
+	USB	USB
+	Unavailable	მიუწვდომელია
+	Unsupported	მხარდაუჭერელია
+	Verified	დადასტურებულია
+	Verified with firmware {firmware}.	დადასტურებულია ფირმვერით {firmware}.
+	Virtual device	ვირტუალური მოწყობილობა
+	none yet	ჯერ არ არის
+	{shown} of {total} device(s)	{shown} / {total} მოწყობილობა

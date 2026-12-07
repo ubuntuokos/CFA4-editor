@@ -5730,3 +5730,51 @@ export.summary	Low	matala
 	Refine Amount	Tarkennuksen määrä
 	Refine Detail	Tarkennuksen yksityiskohdat
 	Refine Radius	Tarkennuksen säde
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiiri
+	Adapter: {adapter}	Sovitin: {adapter}
+	All statuses	Kaikki tilat
+	All types	Kaikki tyypit
+	All vendors	Kaikki valmistajat
+	Best effort	Parhaan kyvyn mukaan
+	Blocked: see the reason above.	Estetty: katso syy yltä.
+	Blocked: {reason}	Estetty: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Yhteensopivuus
+	Connection	Yhteys
+	Control surface	Ohjauspinta
+	Controller Devices	Ohjainlaitteet
+	Controller Devices…	Ohjainlaitteet…
+	Dial / key pad	Pyörivä säädin / näppäimistö
+	In use by another program	Toisen ohjelman käytössä
+	Indirect (system driver)	Epäsuora (järjestelmäajuri)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-näppäimistö
+	Last test	Viimeisin testi
+	Loading the device catalogue…	Ladataan laiteluetteloa…
+	Model dependent	Mallista riippuva
+	Network controller	Verkko-ohjain
+	No feature is listed for this model yet.	Tälle mallille ei ole vielä lueteltu ominaisuuksia.
+	No hardware test report yet.	Laitteistotestiraporttia ei ole vielä.
+	Only part of it is verified by a hardware test report.	Vain osa on vahvistettu laitteistotestiraportilla.
+	Partial	Osittainen
+	Partially verified	Osittain vahvistettu
+	Pedal	Poljin
+	Phase	Vaihe
+	Planned	Suunniteltu
+	Re-verification needed: the report is for another adapter version.	Uusi vahvistus tarvitaan: raportti koskee sovittimen toista versiota.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Vain luku: kaikki laitteet, joita CFA4 suunnittelee tai tukee, kytkettynä tai ei. Tila lasketaan laitteistotestiraporteista.
+	Reason	Syy
+	Search by name…	Hae nimellä…
+	Status: {status} · Goal: {goal}	Tila: {status} · Tavoite: {goal}
+	The adapter does not offer this feature.	Sovitin ei tarjoa tätä ominaisuutta.
+	The device catalogue could not be read: {error}	Laiteluetteloa ei voitu lukea: {error}
+	This engine does not offer the device catalogue.	Tämä moottori ei tarjoa laiteluetteloa.
+	USB	USB
+	Unavailable	Ei saatavilla
+	Unsupported	Ei tuettu
+	Verified	Vahvistettu
+	Verified with firmware {firmware}.	Vahvistettu laiteohjelmistolla {firmware}.
+	Virtual device	Virtuaalilaite
+	none yet	ei vielä
+	{shown} of {total} device(s)	{shown} / {total} laitetta

@@ -5728,3 +5728,51 @@ export.summary	Low	nízká
 	Refine Amount	Míra zpřesnění
 	Refine Detail	Detail zpřesnění
 	Refine Radius	Poloměr zpřesnění
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D myš
+	Adapter: {adapter}	Adaptér: {adapter}
+	All statuses	Všechny stavy
+	All types	Všechny typy
+	All vendors	Všichni výrobci
+	Best effort	Podle možností
+	Blocked: see the reason above.	Blokováno: viz důvod výše.
+	Blocked: {reason}	Blokováno: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilita
+	Connection	Připojení
+	Control surface	Ovládací plocha
+	Controller Devices	Ovladače
+	Controller Devices…	Ovladače…
+	Dial / key pad	Číselník / klávesnice
+	In use by another program	Používá jiný program
+	Indirect (system driver)	Nepřímé (systémový ovladač)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Klávesnice s LCD
+	Last test	Poslední test
+	Loading the device catalogue…	Načítání katalogu zařízení…
+	Model dependent	Závisí na modelu
+	Network controller	Síťový ovladač
+	No feature is listed for this model yet.	Pro tento model zatím není uvedena žádná funkce.
+	No hardware test report yet.	Zatím žádná zpráva o hardwarovém testu.
+	Only part of it is verified by a hardware test report.	Pouze část je ověřena zprávou o hardwarovém testu.
+	Partial	Částečné
+	Partially verified	Částečně ověřeno
+	Pedal	Pedál
+	Phase	Fáze
+	Planned	Plánováno
+	Re-verification needed: the report is for another adapter version.	Nutné nové ověření: zpráva se týká jiné verze adaptéru.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Pouze pro čtení: každé zařízení, které CFA4 plánuje nebo podporuje, připojené či nikoli. Stav se počítá ze zpráv o hardwarových testech.
+	Reason	Důvod
+	Search by name…	Hledat podle názvu…
+	Status: {status} · Goal: {goal}	Stav: {status} · Cíl: {goal}
+	The adapter does not offer this feature.	Adaptér tuto funkci nenabízí.
+	The device catalogue could not be read: {error}	Katalog zařízení nelze přečíst: {error}
+	This engine does not offer the device catalogue.	Tento modul katalog zařízení nenabízí.
+	USB	USB
+	Unavailable	Nedostupné
+	Unsupported	Nepodporováno
+	Verified	Ověřeno
+	Verified with firmware {firmware}.	Ověřeno s firmwarem {firmware}.
+	Virtual device	Virtuální zařízení
+	none yet	zatím žádné
+	{shown} of {total} device(s)	{shown} z {total} zařízení

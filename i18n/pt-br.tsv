@@ -5738,3 +5738,51 @@
 	Refine Amount	Quantidade de refinamento
 	Refine Detail	Detalhe do refinamento
 	Refine Radius	Raio do refinamento
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mouse 3D
+	Adapter: {adapter}	Adaptador: {adapter}
+	All statuses	Todos os status
+	All types	Todos os tipos
+	All vendors	Todos os fabricantes
+	Best effort	Melhor esforço
+	Blocked: see the reason above.	Bloqueado: veja o motivo acima.
+	Blocked: {reason}	Bloqueado: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Compatibilidade
+	Connection	Conexão
+	Control surface	Superfície de controle
+	Controller Devices	Dispositivos controladores
+	Controller Devices…	Dispositivos controladores…
+	Dial / key pad	Dial / teclado
+	In use by another program	Em uso por outro programa
+	Indirect (system driver)	Indireto (driver do sistema)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Teclado LCD
+	Last test	Último teste
+	Loading the device catalogue…	Carregando o catálogo de dispositivos…
+	Model dependent	Depende do modelo
+	Network controller	Controlador de rede
+	No feature is listed for this model yet.	Nenhum recurso listado para este modelo ainda.
+	No hardware test report yet.	Ainda não há relatório de teste de hardware.
+	Only part of it is verified by a hardware test report.	Apenas parte é verificada por um relatório de teste de hardware.
+	Partial	Parcial
+	Partially verified	Parcialmente verificado
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Planejado
+	Re-verification needed: the report is for another adapter version.	Nova verificação necessária: o relatório é de outra versão do adaptador.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Somente leitura: todos os dispositivos que o CFA4 planeja ou suporta, conectados ou não. O status é calculado a partir de relatórios de teste de hardware.
+	Reason	Motivo
+	Search by name…	Pesquisar por nome…
+	Status: {status} · Goal: {goal}	Status: {status} · Meta: {goal}
+	The adapter does not offer this feature.	O adaptador não oferece este recurso.
+	The device catalogue could not be read: {error}	Não foi possível ler o catálogo de dispositivos: {error}
+	This engine does not offer the device catalogue.	Este mecanismo não oferece o catálogo de dispositivos.
+	USB	USB
+	Unavailable	Indisponível
+	Unsupported	Não suportado
+	Verified	Verificado
+	Verified with firmware {firmware}.	Verificado com o firmware {firmware}.
+	Virtual device	Dispositivo virtual
+	none yet	ainda não
+	{shown} of {total} device(s)	{shown} de {total} dispositivo(s)

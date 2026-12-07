@@ -5730,3 +5730,51 @@ export.summary	Low	lav
 	Refine Amount	Forfiningsmængde
 	Refine Detail	Forfiningsdetalje
 	Refine Radius	Forfiningsradius
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-mus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statusser
+	All types	Alle typer
+	All vendors	Alle producenter
+	Best effort	Efter bedste evne
+	Blocked: see the reason above.	Blokeret: se årsagen ovenfor.
+	Blocked: {reason}	Blokeret: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitet
+	Connection	Forbindelse
+	Control surface	Kontrolflade
+	Controller Devices	Controllerenheder
+	Controller Devices…	Controllerenheder…
+	Dial / key pad	Drejeknap / tastatur
+	In use by another program	Bruges af et andet program
+	Indirect (system driver)	Indirekte (systemdriver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-tastatur
+	Last test	Sidste test
+	Loading the device catalogue…	Indlæser enhedskataloget…
+	Model dependent	Afhænger af modellen
+	Network controller	Netværkscontroller
+	No feature is listed for this model yet.	Ingen funktion er angivet for denne model endnu.
+	No hardware test report yet.	Ingen hardwaretestrapport endnu.
+	Only part of it is verified by a hardware test report.	Kun en del er bekræftet af en hardwaretestrapport.
+	Partial	Delvis
+	Partially verified	Delvist bekræftet
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Planlagt
+	Re-verification needed: the report is for another adapter version.	Ny bekræftelse nødvendig: rapporten gælder en anden adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Skrivebeskyttet: alle enheder, som CFA4 planlægger eller understøtter, tilsluttet eller ej. Status beregnes ud fra hardwaretestrapporter.
+	Reason	Årsag
+	Search by name…	Søg efter navn…
+	Status: {status} · Goal: {goal}	Status: {status} · Mål: {goal}
+	The adapter does not offer this feature.	Adapteren tilbyder ikke denne funktion.
+	The device catalogue could not be read: {error}	Enhedskataloget kunne ikke læses: {error}
+	This engine does not offer the device catalogue.	Denne motor tilbyder ikke enhedskataloget.
+	USB	USB
+	Unavailable	Utilgængelig
+	Unsupported	Ikke understøttet
+	Verified	Bekræftet
+	Verified with firmware {firmware}.	Bekræftet med firmware {firmware}.
+	Virtual device	Virtuel enhed
+	none yet	ingen endnu
+	{shown} of {total} device(s)	{shown} af {total} enhed(er)

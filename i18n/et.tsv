@@ -5730,3 +5730,51 @@ export.summary	Low	madal
 	Refine Amount	Täpsustuse hulk
 	Refine Detail	Täpsustuse detailid
 	Refine Radius	Täpsustuse raadius
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiir
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Kõik olekud
+	All types	Kõik tüübid
+	All vendors	Kõik tootjad
+	Best effort	Parim võimalik
+	Blocked: see the reason above.	Blokeeritud: vaata põhjust ülal.
+	Blocked: {reason}	Blokeeritud: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Ühilduvus
+	Connection	Ühendus
+	Control surface	Juhtpind
+	Controller Devices	Kontrollerid
+	Controller Devices…	Kontrollerid…
+	Dial / key pad	Pöördnupp / klahvistik
+	In use by another program	Kasutusel teises programmis
+	Indirect (system driver)	Kaudne (süsteemidraiver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-klahvistik
+	Last test	Viimane test
+	Loading the device catalogue…	Seadmekataloogi laadimine…
+	Model dependent	Sõltub mudelist
+	Network controller	Võrgukontroller
+	No feature is listed for this model yet.	Selle mudeli jaoks pole veel ühtegi funktsiooni loetletud.
+	No hardware test report yet.	Riistvaratesti aruannet pole veel.
+	Only part of it is verified by a hardware test report.	Riistvaratesti aruanne kinnitab vaid osa.
+	Partial	Osaline
+	Partially verified	Osaliselt kinnitatud
+	Pedal	Pedaal
+	Phase	Faas
+	Planned	Kavandatud
+	Re-verification needed: the report is for another adapter version.	Vajalik on uuesti kinnitamine: aruanne on adapteri teise versiooni kohta.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Kirjutuskaitstud: iga seade, mida CFA4 kavandab või toetab, ühendatud või mitte. Olek arvutatakse riistvaratesti aruannetest.
+	Reason	Põhjus
+	Search by name…	Otsi nime järgi…
+	Status: {status} · Goal: {goal}	Olek: {status} · Eesmärk: {goal}
+	The adapter does not offer this feature.	Adapter ei paku seda funktsiooni.
+	The device catalogue could not be read: {error}	Seadmekataloogi ei õnnestunud lugeda: {error}
+	This engine does not offer the device catalogue.	See mootor ei paku seadmekataloogi.
+	USB	USB
+	Unavailable	Pole saadaval
+	Unsupported	Ei toetata
+	Verified	Kinnitatud
+	Verified with firmware {firmware}.	Kinnitatud püsivaraga {firmware}.
+	Virtual device	Virtuaalne seade
+	none yet	veel pole
+	{shown} of {total} device(s)	{shown} / {total} seadet

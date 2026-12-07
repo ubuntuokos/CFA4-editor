@@ -5731,3 +5731,51 @@ export.summary	Low	ниско
 	Refine Amount	Количество прецизиране
 	Refine Detail	Детайл на прецизирането
 	Refine Radius	Радиус на прецизирането
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D мишка
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Всички състояния
+	All types	Всички типове
+	All vendors	Всички производители
+	Best effort	Най-добър опит
+	Blocked: see the reason above.	Блокирано: вижте причината по-горе.
+	Blocked: {reason}	Блокирано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Съвместимост
+	Connection	Връзка
+	Control surface	Контролна повърхност
+	Controller Devices	Контролери
+	Controller Devices…	Контролери…
+	Dial / key pad	Скала / панел с клавиши
+	In use by another program	Използва се от друга програма
+	Indirect (system driver)	Непряко (системен драйвер)
+	Jog / shuttle	Джог / шатъл
+	LCD key pad	Панел с клавиши с LCD
+	Last test	Последен тест
+	Loading the device catalogue…	Зареждане на каталога с устройства…
+	Model dependent	Зависи от модела
+	Network controller	Мрежов контролер
+	No feature is listed for this model yet.	За този модел още няма изброена функция.
+	No hardware test report yet.	Още няма доклад от хардуерен тест.
+	Only part of it is verified by a hardware test report.	Само част от него е потвърдена с доклад от хардуерен тест.
+	Partial	Частично
+	Partially verified	Частично потвърдено
+	Pedal	Педал
+	Phase	Фаза
+	Planned	Планирано
+	Re-verification needed: the report is for another adapter version.	Нужна е повторна проверка: докладът е за друга версия на адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Само за четене: всяко устройство, което CFA4 планира или поддържа, свързано или не. Състоянието се изчислява от докладите от хардуерни тестове.
+	Reason	Причина
+	Search by name…	Търсене по име…
+	Status: {status} · Goal: {goal}	Състояние: {status} · Цел: {goal}
+	The adapter does not offer this feature.	Адаптерът не предлага тази функция.
+	The device catalogue could not be read: {error}	Каталогът с устройства не можа да бъде прочетен: {error}
+	This engine does not offer the device catalogue.	Този модул не предлага каталог с устройства.
+	USB	USB
+	Unavailable	Недостъпно
+	Unsupported	Неподдържано
+	Verified	Потвърдено
+	Verified with firmware {firmware}.	Потвърдено с фърмуер {firmware}.
+	Virtual device	Виртуално устройство
+	none yet	още няма
+	{shown} of {total} device(s)	{shown} от {total} устройства

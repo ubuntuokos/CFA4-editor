@@ -5729,3 +5729,51 @@ export.summary	Low	düşük
 	Refine Amount	İnceltme miktarı
 	Refine Detail	İnceltme ayrıntısı
 	Refine Radius	İnceltme yarıçapı
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D fare
+	Adapter: {adapter}	Bağdaştırıcı: {adapter}
+	All statuses	Tüm durumlar
+	All types	Tüm türler
+	All vendors	Tüm üreticiler
+	Best effort	En iyi çaba
+	Blocked: see the reason above.	Engellendi: yukarıdaki nedene bakın.
+	Blocked: {reason}	Engellendi: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Uyumluluk
+	Connection	Bağlantı
+	Control surface	Kontrol yüzeyi
+	Controller Devices	Denetleyici Aygıtlar
+	Controller Devices…	Denetleyici Aygıtlar…
+	Dial / key pad	Çevirmeli / tuş takımı
+	In use by another program	Başka bir program kullanıyor
+	Indirect (system driver)	Dolaylı (sistem sürücüsü)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tuş takımı
+	Last test	Son test
+	Loading the device catalogue…	Aygıt kataloğu yükleniyor…
+	Model dependent	Modele bağlı
+	Network controller	Ağ denetleyicisi
+	No feature is listed for this model yet.	Bu model için henüz listelenmiş bir özellik yok.
+	No hardware test report yet.	Henüz donanım testi raporu yok.
+	Only part of it is verified by a hardware test report.	Yalnızca bir kısmı donanım testi raporuyla doğrulanmıştır.
+	Partial	Kısmi
+	Partially verified	Kısmen doğrulandı
+	Pedal	Pedal
+	Phase	Aşama
+	Planned	Planlandı
+	Re-verification needed: the report is for another adapter version.	Yeniden doğrulama gerekli: rapor başka bir bağdaştırıcı sürümüne ait.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Salt okunur: CFA4'ün planladığı veya desteklediği, bağlı olsun olmasın her aygıt. Durum, donanım testi raporlarından hesaplanır.
+	Reason	Neden
+	Search by name…	Ada göre ara…
+	Status: {status} · Goal: {goal}	Durum: {status} · Hedef: {goal}
+	The adapter does not offer this feature.	Bağdaştırıcı bu özelliği sunmuyor.
+	The device catalogue could not be read: {error}	Aygıt kataloğu okunamadı: {error}
+	This engine does not offer the device catalogue.	Bu motor aygıt kataloğunu sunmuyor.
+	USB	USB
+	Unavailable	Kullanılamıyor
+	Unsupported	Desteklenmiyor
+	Verified	Doğrulandı
+	Verified with firmware {firmware}.	Aygıt yazılımı {firmware} ile doğrulandı.
+	Virtual device	Sanal aygıt
+	none yet	henüz yok
+	{shown} of {total} device(s)	{shown} / {total} aygıt

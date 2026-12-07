@@ -5728,3 +5728,51 @@ export.summary	Low	thấp
 	Refine Amount	Mức tinh chỉnh
 	Refine Detail	Chi tiết tinh chỉnh
 	Refine Radius	Bán kính tinh chỉnh
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Chuột 3D
+	Adapter: {adapter}	Bộ điều hợp: {adapter}
+	All statuses	Tất cả trạng thái
+	All types	Tất cả loại
+	All vendors	Tất cả nhà sản xuất
+	Best effort	Cố gắng hết mức
+	Blocked: see the reason above.	Bị chặn: xem lý do ở trên.
+	Blocked: {reason}	Bị chặn: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Tương thích
+	Connection	Kết nối
+	Control surface	Bề mặt điều khiển
+	Controller Devices	Thiết bị điều khiển
+	Controller Devices…	Thiết bị điều khiển…
+	Dial / key pad	Núm xoay / bàn phím phím
+	In use by another program	Đang được chương trình khác sử dụng
+	Indirect (system driver)	Gián tiếp (trình điều khiển hệ thống)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Bàn phím phím LCD
+	Last test	Lần thử cuối
+	Loading the device catalogue…	Đang tải danh mục thiết bị…
+	Model dependent	Tùy theo mẫu máy
+	Network controller	Bộ điều khiển mạng
+	No feature is listed for this model yet.	Chưa có tính năng nào được liệt kê cho mẫu này.
+	No hardware test report yet.	Chưa có báo cáo kiểm thử phần cứng.
+	Only part of it is verified by a hardware test report.	Chỉ một phần được xác minh bằng báo cáo kiểm thử phần cứng.
+	Partial	Một phần
+	Partially verified	Xác minh một phần
+	Pedal	Bàn đạp
+	Phase	Giai đoạn
+	Planned	Đã lên kế hoạch
+	Re-verification needed: the report is for another adapter version.	Cần xác minh lại: báo cáo dành cho phiên bản bộ điều hợp khác.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Chỉ đọc: mọi thiết bị CFA4 dự kiến hoặc hỗ trợ, dù có kết nối hay không. Trạng thái được tính từ các báo cáo kiểm thử phần cứng.
+	Reason	Lý do
+	Search by name…	Tìm theo tên…
+	Status: {status} · Goal: {goal}	Trạng thái: {status} · Mục tiêu: {goal}
+	The adapter does not offer this feature.	Bộ điều hợp không cung cấp tính năng này.
+	The device catalogue could not be read: {error}	Không thể đọc danh mục thiết bị: {error}
+	This engine does not offer the device catalogue.	Công cụ này không cung cấp danh mục thiết bị.
+	USB	USB
+	Unavailable	Không khả dụng
+	Unsupported	Không được hỗ trợ
+	Verified	Đã xác minh
+	Verified with firmware {firmware}.	Đã xác minh với firmware {firmware}.
+	Virtual device	Thiết bị ảo
+	none yet	chưa có
+	{shown} of {total} device(s)	{shown} trên {total} thiết bị
