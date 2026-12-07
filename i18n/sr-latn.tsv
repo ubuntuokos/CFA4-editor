@@ -5651,3 +5651,10 @@ export.summary	Low	nizak
 	years	godina
 	{count} KDMs made	Napravljeno KDM-ova: {count}
 	Cinema screen	Bioskopska sala
+	The 3D asset was relinked.	3D resurs je ponovo povezan.
+	All files are as imported.	Sve datoteke su kao pri uvozu.
+	Some files changed or are missing.	Neke datoteke su promenjene ili nedostaju.
+	Files the asset needs:	Datoteke koje resurs zahteva:
+	Not carried over from the file:	Nije preneto iz datoteke:
+	A: external EXR exchange	A: spoljna razmena EXR-a
+	B: native import	B: izvorni uvoz

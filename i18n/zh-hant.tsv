@@ -5647,5 +5647,11 @@ export.summary	Low	低
 	weeks	週
 	years	年
 	{count} KDMs made	已產生 {count} 個 KDM
-	{size} free	{size} 可用
 	Cinema screen	放映廳
+	The 3D asset was relinked.	已重新連結 3D 資產。
+	All files are as imported.	所有檔案與匯入時一致。
+	Some files changed or are missing.	部分檔案已變更或遺失。
+	Files the asset needs:	資產所需的檔案：
+	Not carried over from the file:	未從檔案帶入：
+	A: external EXR exchange	A：外部 EXR 交換
+	B: native import	B：原生匯入

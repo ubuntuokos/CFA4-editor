@@ -5651,5 +5651,11 @@ export.summary	Low	žema
 	weeks	sav.
 	years	m.
 	{count} KDMs made	Sukurta KDM: {count}
-	{size} free	Laisva: {size}
 	Cinema screen	Kino salė
+	The 3D asset was relinked.	3D išteklius susietas iš naujo.
+	All files are as imported.	Visi failai tokie, kaip importuojant.
+	Some files changed or are missing.	Kai kurie failai pasikeitė arba trūksta.
+	Files the asset needs:	Failai, kurių reikia ištekliui:
+	Not carried over from the file:	Neperkelta iš failo:
+	A: external EXR exchange	A: išorinis EXR mainas
+	B: native import	B: gimtasis importas

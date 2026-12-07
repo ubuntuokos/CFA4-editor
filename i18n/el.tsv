@@ -5651,3 +5651,10 @@ export.summary	Low	χαμηλή
 	years	έτη
 	{count} KDMs made	Δημιουργήθηκαν {count} KDM
 	Cinema screen	Αίθουσα προβολής
+	The 3D asset was relinked.	Το στοιχείο 3D επανασυνδέθηκε.
+	All files are as imported.	Όλα τα αρχεία είναι όπως κατά την εισαγωγή.
+	Some files changed or are missing.	Ορισμένα αρχεία άλλαξαν ή λείπουν.
+	Files the asset needs:	Αρχεία που χρειάζεται το στοιχείο:
+	Not carried over from the file:	Δεν μεταφέρθηκε από το αρχείο:
+	A: external EXR exchange	A: εξωτερική ανταλλαγή EXR
+	B: native import	B: εγγενής εισαγωγή

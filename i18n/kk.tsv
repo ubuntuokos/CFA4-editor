@@ -5651,3 +5651,10 @@ export.summary	Low	төмен
 	years	жыл
 	{count} KDMs made	Жасалған KDM: {count}
 	Cinema screen	Кинозал
+	The 3D asset was relinked.	3D активі қайта байланыстырылды.
+	All files are as imported.	Барлық файлдар импорттағандай.
+	Some files changed or are missing.	Кейбір файлдар өзгерген немесе жоқ.
+	Files the asset needs:	Актив үшін қажетті файлдар:
+	Not carried over from the file:	Файлдан көшірілмеген:
+	A: external EXR exchange	A: сыртқы EXR алмасуы
+	B: native import	B: тұрмыстық импорт

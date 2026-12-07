@@ -5652,3 +5652,10 @@ export.summary	Low	დაბალი
 	years	წელი
 	{count} KDMs made	შეიქმნა KDM: {count}
 	Cinema screen	საკინო დარბაზი
+	The 3D asset was relinked.	3D რესურსი ხელახლა დაკავშირდა.
+	All files are as imported.	ყველა ფაილი იმპორტის დროინდელია.
+	Some files changed or are missing.	ზოგი ფაილი შეიცვალა ან აკლია.
+	Files the asset needs:	რესურსისთვის საჭირო ფაილები:
+	Not carried over from the file:	ფაილიდან არ გადმოვიდა:
+	A: external EXR exchange	A: გარე EXR-გაცვლა
+	B: native import	B: საკუთარი იმპორტი

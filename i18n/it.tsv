@@ -5649,3 +5649,10 @@
 	years	anni
 	{count} KDMs made	{count} KDM creati
 	Cinema screen	Sala cinematografica
+	The 3D asset was relinked.	La risorsa 3D è stata ricollegata.
+	All files are as imported.	Tutti i file sono come importati.
+	Some files changed or are missing.	Alcuni file sono cambiati o mancano.
+	Files the asset needs:	File necessari alla risorsa:
+	Not carried over from the file:	Non riportato dal file:
+	A: external EXR exchange	A: scambio EXR esterno
+	B: native import	B: importazione nativa

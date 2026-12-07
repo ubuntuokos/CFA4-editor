@@ -5648,5 +5648,11 @@ export.summary	Low	niska
 	weeks	tyg.
 	years	lat
 	{count} KDMs made	Utworzono KDM: {count}
-	{size} free	Wolne: {size}
 	Cinema screen	Sala kinowa
+	The 3D asset was relinked.	Zasób 3D został ponownie połączony.
+	All files are as imported.	Wszystkie pliki są takie jak przy imporcie.
+	Some files changed or are missing.	Niektóre pliki zmieniono lub brakuje.
+	Files the asset needs:	Pliki potrzebne zasobowi:
+	Not carried over from the file:	Nie przeniesiono z pliku:
+	A: external EXR exchange	A: zewnętrzna wymiana EXR
+	B: native import	B: import natywny

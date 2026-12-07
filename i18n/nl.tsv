@@ -5649,3 +5649,10 @@ export.summary	Low	laag
 	years	jaar
 	{count} KDMs made	{count} KDM’s gemaakt
 	Cinema screen	Bioscoopzaal
+	The 3D asset was relinked.	De 3D-asset is opnieuw gekoppeld.
+	All files are as imported.	Alle bestanden zijn zoals geïmporteerd.
+	Some files changed or are missing.	Sommige bestanden zijn gewijzigd of ontbreken.
+	Files the asset needs:	Bestanden die de asset nodig heeft:
+	Not carried over from the file:	Niet overgenomen uit het bestand:
+	A: external EXR exchange	A: externe EXR-uitwisseling
+	B: native import	B: native import

@@ -5656,5 +5656,11 @@
 	weeks	minggu
 	years	tahun
 	{count} KDMs made	{count} KDM dibuat
-	{size} free	{size} tersisa
 	Cinema screen	Layar bioskop
+	The 3D asset was relinked.	Aset 3D ditautkan ulang.
+	All files are as imported.	Semua file sama seperti saat diimpor.
+	Some files changed or are missing.	Beberapa file berubah atau hilang.
+	Files the asset needs:	File yang dibutuhkan aset:
+	Not carried over from the file:	Tidak dibawa dari file:
+	A: external EXR exchange	A: pertukaran EXR eksternal
+	B: native import	B: impor native

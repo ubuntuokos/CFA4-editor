@@ -5642,5 +5642,11 @@
 	weeks	주
 	years	년
 	{count} KDMs made	KDM {count}개를 만들었습니다
-	{size} free	{size} 사용 가능
 	Cinema screen	상영관
+	The 3D asset was relinked.	3D 에셋을 다시 연결했습니다.
+	All files are as imported.	모든 파일이 가져온 상태와 같습니다.
+	Some files changed or are missing.	일부 파일이 변경되었거나 없습니다.
+	Files the asset needs:	에셋에 필요한 파일:
+	Not carried over from the file:	파일에서 가져오지 않은 항목:
+	A: external EXR exchange	A: 외부 EXR 교환
+	B: native import	B: 기본 가져오기

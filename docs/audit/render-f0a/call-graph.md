@@ -210,7 +210,7 @@ graph LR
 | `cfa4-engine/commands.rs` | `cfa4-export` | `frame_span` |
 | `cfa4-engine/commands.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/commands.rs` | `cfa4-media` | `DemoScene`, `Generator`, `MAX_AUDIO_STREAMS`, `MediaKind`, `SharedSource`, `backend_reports`, `fallbacks`, `generators`, `importable_extensions`, `is_importable`, `sequence` |
-| `cfa4-engine/commands.rs` | `cfa4-project` | `Bin`, `BinEntry`, `BinId`, `EffectDef`, `EffectInstance`, `EffectKind`, `Interpolation`, `ItemId`, `MediaIdentity`, `Param`, `ParamDef`, `ParamKind`, `ParamValue`, `Project`, `ProjectItem`, `Sequence`, `TimeInterpolation`, `Track`, `TrackItem`, `Transition`, `TransitionId`, `conformed_size`, `effect`, `effect_defs`, `find_effect`, `graphic`, `graphic_design`, `keyframe`, `mask`, `mixer`, `plain_text`, `sane_par`, `vtransition` |
+| `cfa4-engine/commands.rs` | `cfa4-project` | `Bin`, `BinEntry`, `BinId`, `EffectDef`, `EffectInstance`, `EffectKind`, `IngestAction`, `IngestSettings`, `Interpolation`, `ItemId`, `MediaIdentity`, `Param`, `ParamDef`, `ParamKind`, `ParamValue`, `Project`, `ProjectItem`, `Sequence`, `TimeInterpolation`, `Track`, `TrackItem`, `Transition`, `TransitionId`, `conformed_size`, `effect`, `effect_defs`, `find_effect`, `graphic`, `graphic_design`, `keyframe`, `mask`, `mixer`, `plain_text`, `sane_par`, `vtransition` |
 | `cfa4-engine/commands.rs` | `cfa4-render` | `luts`, `source_size` |
 | `cfa4-engine/commands.rs` | `cfa4-route` | `report` |
 | `cfa4-engine/commands.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `TimeRange` |
@@ -377,12 +377,15 @@ graph LR
 | `cfa4-engine/project_tools.rs` | `cfa4-project` | `Bin`, `BinEntry`, `BinId`, `ClipId`, `MarkerId`, `MediaClip`, `ProjectItem`, `ProjectSettings` |
 | `cfa4-engine/project_tools.rs` | `cfa4-time` | `Tick`, `format_timecode_frames` |
 | `cfa4-engine/proxies.rs` | `cfa4-export` | `ExportSettings`, `export` |
-| `cfa4-engine/proxies.rs` | `cfa4-media` | `MediaKind` |
+| `cfa4-engine/proxies.rs` | `cfa4-media` | `MediaKind`, `opened_by_fallback` |
 | `cfa4-engine/proxies.rs` | `cfa4-project` | `IngestAction`, `Label` |
 | `cfa4-engine/proxies.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/qc.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
+| `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect` |
+| `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/redline.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/relink.rs` | `cfa4-media` | `MediaInfo`, `SharedSource`, `is_importable` |
 | `cfa4-engine/relink.rs` | `cfa4-project` | `ItemId` |
@@ -883,7 +886,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
@@ -939,7 +942,7 @@ A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (30)
+### Job, sor, folyamat, megszakítás (31)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1059,7 +1062,7 @@ A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 
-### Render, kompozíció, előnézet, proxy (67)
+### Render, kompozíció, előnézet, proxy (68)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1073,6 +1076,7 @@ A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `presets.rs` | struct | `EffectPreset` |
 | `cfa4-engine` | `previews.rs` | struct | `PreviewStore` |
 | `cfa4-engine` | `previews.rs` | enum | `RenderMode` |
+| `cfa4-engine` | `settings.rs` | struct | `ProxyPrefs` |
 | `cfa4-engine` | `task_host.rs` | struct | `Preview` |
 | `cfa4-export` | `as02_share.rs` | struct | `Plan` |
 | `cfa4-export` | `as02_share.rs` | struct | `VersionPlan` |

@@ -5658,3 +5658,10 @@
 	years	年
 	{count} KDMs made	KDM を {count} 件作成しました
 	Cinema screen	上映室
+	The 3D asset was relinked.	3Dアセットを再リンクしました。
+	All files are as imported.	すべてのファイルは読み込み時のままです。
+	Some files changed or are missing.	変更または欠落しているファイルがあります。
+	Files the asset needs:	アセットに必要なファイル:
+	Not carried over from the file:	ファイルから引き継がれなかった項目:
+	A: external EXR exchange	A: 外部EXR交換
+	B: native import	B: ネイティブ読み込み

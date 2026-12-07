@@ -5649,3 +5649,10 @@ export.summary	Low	thấp
 	years	năm
 	{count} KDMs made	Đã tạo {count} KDM
 	Cinema screen	Phòng chiếu
+	The 3D asset was relinked.	Đã liên kết lại tài nguyên 3D.
+	All files are as imported.	Mọi tệp đều như khi nhập.
+	Some files changed or are missing.	Một số tệp đã thay đổi hoặc bị thiếu.
+	Files the asset needs:	Các tệp mà tài nguyên cần:
+	Not carried over from the file:	Không được mang từ tệp sang:
+	A: external EXR exchange	A: trao đổi EXR bên ngoài
+	B: native import	B: nhập gốc

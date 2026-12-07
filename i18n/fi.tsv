@@ -5651,3 +5651,10 @@ export.summary	Low	matala
 	years	vuotta
 	{count} KDMs made	{count} KDM:ää luotu
 	Cinema screen	Elokuvasali
+	The 3D asset was relinked.	3D-aineisto yhdistettiin uudelleen.
+	All files are as imported.	Kaikki tiedostot ovat tuonnin mukaisia.
+	Some files changed or are missing.	Joitakin tiedostoja on muutettu tai ne puuttuvat.
+	Files the asset needs:	Aineiston tarvitsemat tiedostot:
+	Not carried over from the file:	Ei siirretty tiedostosta:
+	A: external EXR exchange	A: ulkoinen EXR-vaihto
+	B: native import	B: natiivituonti

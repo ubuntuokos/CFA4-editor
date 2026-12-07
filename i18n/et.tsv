@@ -5651,3 +5651,10 @@ export.summary	Low	madal
 	years	aastat
 	{count} KDMs made	Loodud KDM-e: {count}
 	Cinema screen	Kinosaal
+	The 3D asset was relinked.	3D-vara seoti uuesti.
+	All files are as imported.	Kõik failid on sellised nagu importimisel.
+	Some files changed or are missing.	Mõned failid on muutunud või puuduvad.
+	Files the asset needs:	Failid, mida vara vajab:
+	Not carried over from the file:	Failist üle võtmata:
+	A: external EXR exchange	A: väline EXR-vahetus
+	B: native import	B: natiivne import

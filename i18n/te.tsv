@@ -5653,3 +5653,10 @@ export.summary	Low	తక్కువ
 	years	సంవత్సరాలు
 	{count} KDMs made	{count} KDMలు తయారయ్యాయి
 	Cinema screen	సినిమా తెర
+	The 3D asset was relinked.	3D ఆస్తి మళ్లీ లింక్ చేయబడింది.
+	All files are as imported.	అన్ని ఫైళ్లు దిగుమతి చేసినట్లే ఉన్నాయి.
+	Some files changed or are missing.	కొన్ని ఫైళ్లు మారాయి లేదా లేవు.
+	Files the asset needs:	ఆస్తికి అవసరమైన ఫైళ్లు:
+	Not carried over from the file:	ఫైల్ నుండి తీసుకురాలేదు:
+	A: external EXR exchange	A: బాహ్య EXR మార్పిడి
+	B: native import	B: స్థానిక దిగుమతి

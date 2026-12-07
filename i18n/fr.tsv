@@ -5654,3 +5654,10 @@
 	years	ans
 	{count} KDMs made	{count} KDM créés
 	Cinema screen	Salle de cinéma
+	The 3D asset was relinked.	La ressource 3D a été reliée à nouveau.
+	All files are as imported.	Tous les fichiers sont tels qu’importés.
+	Some files changed or are missing.	Certains fichiers ont changé ou sont manquants.
+	Files the asset needs:	Fichiers dont la ressource a besoin :
+	Not carried over from the file:	Non repris du fichier :
+	A: external EXR exchange	A : échange EXR externe
+	B: native import	B : import natif

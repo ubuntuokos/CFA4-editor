@@ -5651,5 +5651,11 @@ export.summary	Low	nizka
 	weeks	tednov
 	years	let
 	{count} KDMs made	Ustvarjenih KDM-jev: {count}
-	{size} free	Prosto: {size}
 	Cinema screen	Kinodvorana
+	The 3D asset was relinked.	3D sredstvo je znova povezano.
+	All files are as imported.	Vse datoteke so take kot ob uvozu.
+	Some files changed or are missing.	Nekatere datoteke so spremenjene ali manjkajo.
+	Files the asset needs:	Datoteke, ki jih sredstvo potrebuje:
+	Not carried over from the file:	Ni preneseno iz datoteke:
+	A: external EXR exchange	A: zunanja izmenjava EXR
+	B: native import	B: izvorni uvoz

@@ -5646,5 +5646,11 @@
 	weeks	周
 	years	年
 	{count} KDMs made	已生成 {count} 个 KDM
-	{size} free	{size} 可用
 	Cinema screen	放映厅
+	The 3D asset was relinked.	已重新链接 3D 资源。
+	All files are as imported.	所有文件与导入时一致。
+	Some files changed or are missing.	部分文件已更改或缺失。
+	Files the asset needs:	资源所需的文件：
+	Not carried over from the file:	未从文件带入：
+	A: external EXR exchange	A：外部 EXR 交换
+	B: native import	B：原生导入

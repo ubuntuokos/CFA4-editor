@@ -5650,3 +5650,10 @@ export.summary	Low	düşük
 	years	yıl
 	{count} KDMs made	{count} KDM oluşturuldu
 	Cinema screen	Sinema salonu
+	The 3D asset was relinked.	3B varlık yeniden bağlandı.
+	All files are as imported.	Tüm dosyalar içe aktarıldığı gibi.
+	Some files changed or are missing.	Bazı dosyalar değişti veya eksik.
+	Files the asset needs:	Varlığın ihtiyaç duyduğu dosyalar:
+	Not carried over from the file:	Dosyadan aktarılmadı:
+	A: external EXR exchange	A: harici EXR değişimi
+	B: native import	B: yerel içe aktarma

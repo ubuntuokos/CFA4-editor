@@ -5648,5 +5648,11 @@ export.summary	Low	nízká
 	weeks	týdnů
 	years	let
 	{count} KDMs made	Vytvořeno KDM: {count}
-	{size} free	Volné: {size}
 	Cinema screen	Kinosál
+	The 3D asset was relinked.	3D aktivum bylo znovu propojeno.
+	All files are as imported.	Všechny soubory jsou stejné jako při importu.
+	Some files changed or are missing.	Některé soubory se změnily nebo chybí.
+	Files the asset needs:	Soubory, které aktivum potřebuje:
+	Not carried over from the file:	Nepřevzato ze souboru:
+	A: external EXR exchange	A: externí výměna EXR
+	B: native import	B: nativní import

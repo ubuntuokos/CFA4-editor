@@ -5651,3 +5651,10 @@ export.summary	Low	lav
 	years	år
 	{count} KDMs made	{count} KDM’er lavet
 	Cinema screen	Biografsal
+	The 3D asset was relinked.	3D-aktivet blev genlinket.
+	All files are as imported.	Alle filer er som importeret.
+	Some files changed or are missing.	Nogle filer er ændret eller mangler.
+	Files the asset needs:	Filer, aktivet har brug for:
+	Not carried over from the file:	Ikke overført fra filen:
+	A: external EXR exchange	A: ekstern EXR-udveksling
+	B: native import	B: indbygget import

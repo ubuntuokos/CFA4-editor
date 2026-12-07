@@ -5651,3 +5651,10 @@ export.summary	Low	låg
 	years	år
 	{count} KDMs made	{count} KDM:er skapade
 	Cinema screen	Biosalong
+	The 3D asset was relinked.	3D-tillgången länkades om.
+	All files are as imported.	Alla filer är som vid importen.
+	Some files changed or are missing.	Vissa filer har ändrats eller saknas.
+	Files the asset needs:	Filer som tillgången behöver:
+	Not carried over from the file:	Inte överfört från filen:
+	A: external EXR exchange	A: extern EXR-utväxling
+	B: native import	B: inbyggd import

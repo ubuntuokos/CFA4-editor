@@ -5656,3 +5656,10 @@
 	years	Jahre
 	{count} KDMs made	{count} KDMs erstellt
 	Cinema screen	Kinosaal
+	The 3D asset was relinked.	Das 3D-Asset wurde neu verknüpft.
+	All files are as imported.	Alle Dateien entsprechen dem Import.
+	Some files changed or are missing.	Einige Dateien wurden geändert oder fehlen.
+	Files the asset needs:	Dateien, die das Asset benötigt:
+	Not carried over from the file:	Nicht aus der Datei übernommen:
+	A: external EXR exchange	A: externer EXR-Austausch
+	B: native import	B: nativer Import

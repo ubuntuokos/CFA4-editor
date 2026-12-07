@@ -5631,5 +5631,11 @@
 	weeks	недель
 	years	лет
 	{count} KDMs made	Создано KDM: {count}
-	{size} free	Свободно: {size}
 	Cinema screen	Кинозал
+	The 3D asset was relinked.	3D-ресурс связан заново.
+	All files are as imported.	Все файлы такие же, как при импорте.
+	Some files changed or are missing.	Некоторые файлы изменены или отсутствуют.
+	Files the asset needs:	Файлы, нужные ресурсу:
+	Not carried over from the file:	Не перенесено из файла:
+	A: external EXR exchange	A: внешний обмен EXR
+	B: native import	B: нативный импорт
