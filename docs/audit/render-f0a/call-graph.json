@@ -4066,6 +4066,13 @@
    "crate": "cfa4-export",
    "kind": "enum",
    "module": "dcp_out.rs",
+   "name": "DcpClosedText"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "dcp_out.rs",
    "name": "DcpResolution"
   },
   {
@@ -9443,6 +9450,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "DcpAspect",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "DcpClosedText",
    "to": "cfa4-export"
   },
   {
