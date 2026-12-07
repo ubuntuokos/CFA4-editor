@@ -703,6 +703,40 @@ fn video_black(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// Scan type: the field order the stream declares against the combing measured in the pictures.
+/// Combing in a stream declared progressive (interlaced material flagged progressive) and no combing
+/// in a stream declared interlaced both WARN; the detail carries the counts.
+fn video_scan(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let p = match picture_ready(c, id, spec) {
+        Ok(p) => p,
+        Err(r) => return *r,
+    };
+    if p.combed_measured == 0 {
+        return CheckResult::not_run(id, spec, "no picture could be measured for combing (16-bit or too small)");
+    }
+    let mut ev = Vec::new();
+    let mk = |what: &str, at: Option<(u64, Option<f64>)>| {
+        let f = Found { index: at.map_or(0, |a| a.0), ms: at.and_then(|a| a.1), end_ms: None, message: what.to_string() };
+        position(&f, c.rate, true)
+    };
+    let mostly_declared = p.declared_interlaced.saturating_mul(2) >= p.analysed;
+    if !mostly_declared && p.combed_frames.saturating_mul(10) >= p.combed_measured {
+        ev.push(Event {
+            at: mk("", p.first_combed_progressive),
+            end: None,
+            message: format!("{} of {} pictures show combing but the stream is declared progressive", p.combed_frames, p.combed_measured),
+        });
+    }
+    if mostly_declared && p.combed_frames == 0 {
+        ev.push(Event { at: mk("", p.first_clean_interlaced), end: None, message: "the stream is declared interlaced but no picture shows combing".into() });
+    }
+    let mut r = judged(id, spec, Status::Warn, ev, 0);
+    r.detail.insert("declaredInterlacedFrames".into(), json!(p.declared_interlaced));
+    r.detail.insert("combedFrames".into(), json!(p.combed_frames));
+    r.detail.insert("measuredFrames".into(), json!(p.combed_measured));
+    r
+}
+
 fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -776,6 +810,7 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "audio.layout" => audio_layout(&c, id, spec),
             "video.contactSheet" => video_contact_sheet(&c, id, spec),
             "video.black" => video_black(&c, id, spec),
+            "video.scan" => video_scan(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),

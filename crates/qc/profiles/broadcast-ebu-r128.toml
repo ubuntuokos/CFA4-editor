@@ -50,6 +50,8 @@ pass = { max = 20.0 }
 requirement = "optional"
 [checks."video.black"]
 requirement = "optional"
+[checks."video.scan"]
+requirement = "optional"
 [checks."video.clipBlack"]
 requirement = "optional"
 pass = { max = 1.0 }
