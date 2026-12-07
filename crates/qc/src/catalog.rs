@@ -64,6 +64,7 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("video.contactSheet", "picture", "Contact sheet of selected frames"),
     findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
+    findings("video.frozen", "picture", "Frozen picture (the same picture held for two seconds or more)"),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),
