@@ -5667,3 +5667,67 @@
 	Unidirectional B-frames	单向 B 帧
 	High quality	高质量
 	Ultra high quality	超高质量
+# F10-C17: credits template browser (kinds, genres)
+	Action	动作
+	Add Genre…	添加类型…
+	Add…	添加…
+	All genres	所有类型
+	All kinds	所有种类
+	Animated Text	动画文字
+	Browse the credits and graphics templates by kind and genre, with a picture of each	按种类和类型浏览演职员表模板和图形模板,并显示每个模板的图片
+	Cast Introductions	角色介绍
+	Chapter Titles	章节标题
+	Classic Credits	经典演职员表
+	Comedy	喜剧
+	Credits template (*.cfa4credtpl)	演职员表模板 (*.cfa4credtpl)
+	Dance	舞蹈片
+	Documentary	纪录片
+	Documentary Titles	纪录片标题
+	Drama	剧情
+	Everywhere	所有位置
+	Family and Children	家庭与儿童
+	Fantasy	奇幻
+	Film Endings	影片结尾
+	Film Openings	影片开场
+	Genre	类型
+	Genres	类型
+	Genres: {genres}	类型:{genres}
+	Genres…	类型…
+	Graphics template (*.fcgt)	图形模板 (*.fcgt)
+	Graphics templates inside: {names}	内含图形模板:{names}
+	Graphics templates too	同时显示图形模板
+	Hide	隐藏
+	Historical and Costume	历史与古装
+	Horror	恐怖
+	Live Show and Broadcast	直播节目与转播
+	Made for	用途
+	Made for: {kinds}	用途:{kinds}
+	Music and Musical	音乐与歌舞
+	My templates	我的模板
+	Name of the genre:	类型名称:
+	News	新闻
+	No template matches.	没有匹配的模板。
+	Parody	恶搞
+	Reality Show	真人秀
+	Rename Genre…	重命名类型…
+	Rolling Credits	滚动演职员表
+	Romance	爱情
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	以新名称保存副本,包括其种类和类型;内置模板保持不变
+	Save as…	另存为…
+	Save in	保存到
+	Science Fiction	科幻
+	Short and Festival Film	短片与影展作品
+	Show and Broadcast Graphics	节目与播出图形
+	Templates…	模板…
+	This project	此项目
+	Thriller and Crime	惊悚与犯罪
+	Use this template in the Credits window (a graphics template is placed at the playhead)	在演职员表窗口中使用此模板(图形模板放在播放头处)
+	War	战争
+	Western	西部
+	{name} (graphics template)	{name}(图形模板)
+	{name} (hidden)	{name}(已隐藏)
+	Edge Contrast	边缘对比度
+	Matte Refine	遮罩优化
+	Refine Amount	优化量
+	Refine Detail	优化细节
+	Refine Radius	优化半径

@@ -5669,3 +5669,67 @@ export.summary	Low	низак
 	Unidirectional B-frames	Једносмерни B-кадрови
 	High quality	Висок квалитет
 	Ultra high quality	Ултра висок квалитет
+# F10-C17: credits template browser (kinds, genres)
+	Action	Акција
+	Add Genre…	Додај жанр…
+	Add…	Додај…
+	All genres	Сви жанрови
+	All kinds	Све врсте
+	Animated Text	Анимирани текст
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Прегледај шаблоне шпице и графике по врсти и жанру, са сликом сваког
+	Cast Introductions	Представљање ликова
+	Chapter Titles	Наслови поглавља
+	Classic Credits	Класичне шпице
+	Comedy	Комедија
+	Credits template (*.cfa4credtpl)	Шаблон шпице (*.cfa4credtpl)
+	Dance	Плесни филм
+	Documentary	Документарни
+	Documentary Titles	Наслови документарца
+	Drama	Драма
+	Everywhere	Свуда
+	Family and Children	Породични и дечји
+	Fantasy	Фантастика
+	Film Endings	Завршеци филмова
+	Film Openings	Почеци филмова
+	Genre	Жанр
+	Genres	Жанрови
+	Genres: {genres}	Жанрови: {genres}
+	Genres…	Жанрови…
+	Graphics template (*.fcgt)	Графички шаблон (*.fcgt)
+	Graphics templates inside: {names}	Укључени графички шаблони: {names}
+	Graphics templates too	И графички шаблони
+	Hide	Сакриј
+	Historical and Costume	Историјски и костимирани
+	Horror	Хорор
+	Live Show and Broadcast	Емисија уживо и пренос
+	Made for	Намењено за
+	Made for: {kinds}	Намењено за: {kinds}
+	Music and Musical	Музички и мјузикл
+	My templates	Моји шаблони
+	Name of the genre:	Назив жанра:
+	News	Вести
+	No template matches.	Ниједан шаблон не одговара.
+	Parody	Пародија
+	Reality Show	Ријалити шоу
+	Rename Genre…	Преименуј жанр…
+	Rolling Credits	Покретне шпице
+	Romance	Романтични
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Сачувај копију под новим називом, са њеним врстама и жанровима; уграђени шаблон остаје непромењен
+	Save as…	Сачувај као…
+	Save in	Сачувај у
+	Science Fiction	Научна фантастика
+	Short and Festival Film	Кратки и фестивалски филм
+	Show and Broadcast Graphics	Графика емисија и преноса
+	Templates…	Шаблони…
+	This project	Овај пројекат
+	Thriller and Crime	Трилер и криминалистички
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Користи овај шаблон у прозору Шпица (графички шаблон се поставља на главу за репродукцију)
+	War	Ратни
+	Western	Вестерн
+	{name} (graphics template)	{name} (графички шаблон)
+	{name} (hidden)	{name} (скривено)
+	Edge Contrast	Контраст ивица
+	Matte Refine	Дорада маске
+	Refine Amount	Количина дораде
+	Refine Detail	Детаљ дораде
+	Refine Radius	Полупречник дораде

@@ -5674,3 +5674,67 @@
 	Unidirectional B-frames	Images B unidirectionnelles
 	High quality	Haute qualité
 	Ultra high quality	Qualité ultra haute
+# F10-C17: credits template browser (kinds, genres)
+	Action	Action
+	Add Genre…	Ajouter un genre…
+	Add…	Ajouter…
+	All genres	Tous les genres
+	All kinds	Tous les types
+	Animated Text	Texte animé
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Parcourir les modèles de générique et de graphisme par type et par genre, avec une image de chacun
+	Cast Introductions	Présentations des personnages
+	Chapter Titles	Titres de chapitre
+	Classic Credits	Génériques classiques
+	Comedy	Comédie
+	Credits template (*.cfa4credtpl)	Modèle de générique (*.cfa4credtpl)
+	Dance	Film de danse
+	Documentary	Documentaire
+	Documentary Titles	Titres de documentaire
+	Drama	Drame
+	Everywhere	Partout
+	Family and Children	Famille et jeunesse
+	Fantasy	Fantasy
+	Film Endings	Fins de film
+	Film Openings	Débuts de film
+	Genre	Genre
+	Genres	Genres
+	Genres: {genres}	Genres : {genres}
+	Genres…	Genres…
+	Graphics template (*.fcgt)	Modèle graphique (*.fcgt)
+	Graphics templates inside: {names}	Modèles graphiques inclus : {names}
+	Graphics templates too	Modèles graphiques aussi
+	Hide	Masquer
+	Historical and Costume	Historique et film en costumes
+	Horror	Horreur
+	Live Show and Broadcast	Émission en direct et diffusion
+	Made for	Conçu pour
+	Made for: {kinds}	Conçu pour : {kinds}
+	Music and Musical	Musique et comédie musicale
+	My templates	Mes modèles
+	Name of the genre:	Nom du genre :
+	News	Actualités
+	No template matches.	Aucun modèle ne correspond.
+	Parody	Parodie
+	Reality Show	Téléréalité
+	Rename Genre…	Renommer le genre…
+	Rolling Credits	Génériques déroulants
+	Romance	Romance
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Enregistrer une copie sous un nouveau nom, avec ses types et ses genres ; un modèle intégré reste inchangé
+	Save as…	Enregistrer sous…
+	Save in	Enregistrer dans
+	Science Fiction	Science-fiction
+	Short and Festival Film	Court métrage et film de festival
+	Show and Broadcast Graphics	Habillage d’émission et de diffusion
+	Templates…	Modèles…
+	This project	Ce projet
+	Thriller and Crime	Thriller et policier
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Utiliser ce modèle dans la fenêtre Générique (un modèle graphique est placé à la tête de lecture)
+	War	Guerre
+	Western	Western
+	{name} (graphics template)	{name} (modèle graphique)
+	{name} (hidden)	{name} (masqué)
+	Edge Contrast	Contraste des bords
+	Matte Refine	Affinage du cache
+	Refine Amount	Intensité d’affinage
+	Refine Detail	Détail d’affinage
+	Refine Radius	Rayon d’affinage

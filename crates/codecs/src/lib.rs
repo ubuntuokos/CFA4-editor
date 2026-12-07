@@ -56,6 +56,8 @@ pub mod dif;
 pub mod dirac;
 pub mod dvda;
 pub mod evc;
+#[cfg(any(feature = "av2-external", feature = "vvc-external"))]
+pub mod external_decoder;
 pub mod ffv1;
 pub mod flic;
 pub mod gop;
@@ -95,6 +97,9 @@ pub mod truehd_objects;
 pub mod twinvq;
 pub mod utvideo;
 pub mod video;
+pub mod vvc;
+#[cfg(feature = "vvc-external")]
+pub mod vvc_external;
 mod webm_alpha;
 pub mod y4m;
 
@@ -155,9 +160,10 @@ impl From<CodecError> for cfa4_media::MediaError {
 }
 
 /// Our own (pure-Rust) decoders, in the order they are tried.
-const BUILTIN_FACTORIES: [VideoDecoderFactory; 36] = [
+const BUILTIN_FACTORIES: [VideoDecoderFactory; 37] = [
     video::h264_factory,
     video::hevc_factory,
+    vvc::vvc_factory,
     video::vp8_factory,
     video::vp9_factory,
     video::av1_factory,
@@ -273,6 +279,7 @@ pub fn openers() -> Vec<cfa4_media::Opener> {
         amv::opener,
         mve::opener,
         av2::opener,
+        vvc::opener,
         twinvq::opener,
         audio::opener,
     ]
@@ -299,6 +306,7 @@ fn reader_registry() -> &'static RwLock<Vec<cfa4_media::ReaderOpener>> {
             avi::reader_opener,
             dif::reader_opener,
             av2::reader_opener,
+            vvc::reader_opener,
             audio::dsd_reader_guard,
         ])
     })

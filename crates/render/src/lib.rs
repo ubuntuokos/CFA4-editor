@@ -853,6 +853,8 @@ mod key_synth;
 #[cfg(test)]
 mod key_tests;
 #[cfg(test)]
+mod matte_refine_tests;
+#[cfg(test)]
 mod spill_tests;
 #[cfg(test)]
 mod translucent_tests;

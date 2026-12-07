@@ -5671,3 +5671,67 @@ export.summary	Low	төмен
 	Unidirectional B-frames	Бір бағытты B-кадрлар
 	High quality	Жоғары сапа
 	Ultra high quality	Ультражоғары сапа
+# F10-C17: credits template browser (kinds, genres)
+	Action	Экшн
+	Add Genre…	Жанр қосу…
+	Add…	Қосу…
+	All genres	Барлық жанрлар
+	All kinds	Барлық түрлер
+	Animated Text	Анимацияланған мәтін
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Титрлер мен графика үлгілерін түрі мен жанры бойынша, әрқайсысының суретімен шолу
+	Cast Introductions	Кейіпкерлерді таныстыру
+	Chapter Titles	Тарау атаулары
+	Classic Credits	Классикалық титрлер
+	Comedy	Комедия
+	Credits template (*.cfa4credtpl)	Титрлер үлгісі (*.cfa4credtpl)
+	Dance	Би фильмі
+	Documentary	Деректі
+	Documentary Titles	Деректі фильм атаулары
+	Drama	Драма
+	Everywhere	Барлық жерде
+	Family and Children	Отбасылық және балалар
+	Fantasy	Фэнтези
+	Film Endings	Фильм соңдары
+	Film Openings	Фильм бастаулары
+	Genre	Жанр
+	Genres	Жанрлар
+	Genres: {genres}	Жанрлар: {genres}
+	Genres…	Жанрлар…
+	Graphics template (*.fcgt)	Графика үлгісі (*.fcgt)
+	Graphics templates inside: {names}	Ішіндегі графика үлгілері: {names}
+	Graphics templates too	Графика үлгілері де
+	Hide	Жасыру
+	Historical and Costume	Тарихи және костюмді
+	Horror	Қорқынышты
+	Live Show and Broadcast	Тікелей эфир және трансляция
+	Made for	Арналған
+	Made for: {kinds}	Арналған: {kinds}
+	Music and Musical	Музыкалық және мюзикл
+	My templates	Менің үлгілерім
+	Name of the genre:	Жанр атауы:
+	News	Жаңалықтар
+	No template matches.	Сәйкес үлгі жоқ.
+	Parody	Пародия
+	Reality Show	Реалити-шоу
+	Rename Genre…	Жанр атауын өзгерту…
+	Rolling Credits	Жылжымалы титрлер
+	Romance	Романтикалық
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Түрлері мен жанрларымен бірге көшірмені жаңа атпен сақтау; кірістірілген үлгі өзгеріссіз қалады
+	Save as…	Басқаша сақтау…
+	Save in	Сақтау орны
+	Science Fiction	Ғылыми фантастика
+	Short and Festival Film	Қысқаметражды және фестиваль фильмі
+	Show and Broadcast Graphics	Бағдарлама және трансляция графикасы
+	Templates…	Үлгілер…
+	This project	Осы жоба
+	Thriller and Crime	Триллер және детектив
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Бұл үлгіні Титрлер терезесінде қолдану (графика үлгісі ойнату курсорына қойылады)
+	War	Соғыс
+	Western	Вестерн
+	{name} (graphics template)	{name} (графика үлгісі)
+	{name} (hidden)	{name} (жасырын)
+	Edge Contrast	Жиек контрасты
+	Matte Refine	Маскені жетілдіру
+	Refine Amount	Жетілдіру мөлшері
+	Refine Detail	Жетілдіру детальдары
+	Refine Radius	Жетілдіру радиусы

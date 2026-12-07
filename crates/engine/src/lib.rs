@@ -56,12 +56,14 @@ mod marker_export;
 pub mod marker_exports;
 pub mod masks;
 pub mod media_browser;
+pub mod media_index;
 pub mod media_pool;
 pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
 pub mod narration;
+pub mod objects;
 pub mod objects_track;
 mod opatom;
 pub mod panels;
@@ -602,6 +604,10 @@ pub struct Session {
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
+    /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
+    /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
+    /// unaffected.
+    pub media_index: Option<std::sync::Arc<dyn cfa4_mi::MediaIndex>>,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -716,6 +722,7 @@ impl Session {
             export_presets: Default::default(),
             export_queue: Default::default(),
             tasks: Default::default(),
+            media_index: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
@@ -841,6 +848,11 @@ impl Session {
     }
 
     /// Replace preferences (persisting them and updating the worker).
+    /// Install the media index the `mi.*` commands use (the application injects the PostgreSQL one).
+    pub fn set_media_index(&mut self, index: std::sync::Arc<dyn cfa4_mi::MediaIndex>) {
+        self.media_index = Some(index);
+    }
+
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
@@ -1642,6 +1654,8 @@ pub(crate) mod masks_tests;
 #[cfg(test)]
 mod media_browser_tests;
 #[cfg(test)]
+mod media_index_tests;
+#[cfg(test)]
 mod media_test_util;
 #[cfg(test)]
 mod media_watch_tests;
@@ -1659,6 +1673,8 @@ mod nest_editing_tests;
 mod nest_fidelity_tests;
 #[cfg(test)]
 mod nesting_tests;
+#[cfg(test)]
+mod objects_tests;
 #[cfg(test)]
 mod objects_track_tests;
 #[cfg(test)]

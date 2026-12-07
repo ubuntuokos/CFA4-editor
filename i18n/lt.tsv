@@ -5672,3 +5672,67 @@ export.summary	Low	žema
 	Unidirectional B-frames	Vienkrypčiai B kadrai
 	High quality	Aukšta kokybė
 	Ultra high quality	Itin aukšta kokybė
+# F10-C17: credits template browser (kinds, genres)
+	Action	Veiksmo
+	Add Genre…	Pridėti žanrą…
+	Add…	Pridėti…
+	All genres	Visi žanrai
+	All kinds	Visos rūšys
+	Animated Text	Animuotas tekstas
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Naršyti titrų ir grafikos šablonus pagal rūšį ir žanrą, su kiekvieno paveikslėliu
+	Cast Introductions	Veikėjų pristatymai
+	Chapter Titles	Skyrių pavadinimai
+	Classic Credits	Klasikiniai titrai
+	Comedy	Komedija
+	Credits template (*.cfa4credtpl)	Titrų šablonas (*.cfa4credtpl)
+	Dance	Šokių filmas
+	Documentary	Dokumentinis
+	Documentary Titles	Dokumentinio filmo pavadinimai
+	Drama	Drama
+	Everywhere	Visur
+	Family and Children	Šeimos ir vaikų
+	Fantasy	Fantastinis
+	Film Endings	Filmų pabaigos
+	Film Openings	Filmų pradžios
+	Genre	Žanras
+	Genres	Žanrai
+	Genres: {genres}	Žanrai: {genres}
+	Genres…	Žanrai…
+	Graphics template (*.fcgt)	Grafikos šablonas (*.fcgt)
+	Graphics templates inside: {names}	Įdėti grafikos šablonai: {names}
+	Graphics templates too	Taip pat grafikos šablonai
+	Hide	Slėpti
+	Historical and Costume	Istorinis ir kostiuminis
+	Horror	Siaubo
+	Live Show and Broadcast	Tiesioginė laida ir transliacija
+	Made for	Skirta
+	Made for: {kinds}	Skirta: {kinds}
+	Music and Musical	Muzikinis ir miuziklas
+	My templates	Mano šablonai
+	Name of the genre:	Žanro pavadinimas:
+	News	Žinios
+	No template matches.	Nė vienas šablonas netinka.
+	Parody	Parodija
+	Reality Show	Realybės šou
+	Rename Genre…	Pervadinti žanrą…
+	Rolling Credits	Slenkantys titrai
+	Romance	Romantinis
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Įrašyti kopiją nauju pavadinimu su jos rūšimis ir žanrais; integruotas šablonas lieka nepakitęs
+	Save as…	Įrašyti kaip…
+	Save in	Įrašyti į
+	Science Fiction	Mokslinė fantastika
+	Short and Festival Film	Trumpametražis ir festivalio filmas
+	Show and Broadcast Graphics	Laidų ir transliacijų grafika
+	Templates…	Šablonai…
+	This project	Šis projektas
+	Thriller and Crime	Trileris ir kriminalinis
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Naudoti šį šabloną titrų lange (grafikos šablonas dedamas ties grojimo žymekliu)
+	War	Karo
+	Western	Vesternas
+	{name} (graphics template)	{name} (grafikos šablonas)
+	{name} (hidden)	{name} (paslėptas)
+	Edge Contrast	Kraštų kontrastas
+	Matte Refine	Kaukės tikslinimas
+	Refine Amount	Tikslinimo kiekis
+	Refine Detail	Tikslinimo detalumas
+	Refine Radius	Tikslinimo spindulys

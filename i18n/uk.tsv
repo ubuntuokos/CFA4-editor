@@ -5652,3 +5652,67 @@
 	Unidirectional B-frames	Односпрямовані B-кадри
 	High quality	Висока якість
 	Ultra high quality	Надвисока якість
+# F10-C17: credits template browser (kinds, genres)
+	Action	Бойовик
+	Add Genre…	Додати жанр…
+	Add…	Додати…
+	All genres	Усі жанри
+	All kinds	Усі види
+	Animated Text	Анімований текст
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Перегляд шаблонів титрів і графіки за видом і жанром, із зображенням кожного
+	Cast Introductions	Представлення персонажів
+	Chapter Titles	Назви розділів
+	Classic Credits	Класичні титри
+	Comedy	Комедія
+	Credits template (*.cfa4credtpl)	Шаблон титрів (*.cfa4credtpl)
+	Dance	Танцювальний фільм
+	Documentary	Документальний
+	Documentary Titles	Титри документального фільму
+	Drama	Драма
+	Everywhere	Скрізь
+	Family and Children	Сімейний і дитячий
+	Fantasy	Фентезі
+	Film Endings	Фінали фільмів
+	Film Openings	Початки фільмів
+	Genre	Жанр
+	Genres	Жанри
+	Genres: {genres}	Жанри: {genres}
+	Genres…	Жанри…
+	Graphics template (*.fcgt)	Графічний шаблон (*.fcgt)
+	Graphics templates inside: {names}	Вкладені графічні шаблони: {names}
+	Graphics templates too	Також графічні шаблони
+	Hide	Сховати
+	Historical and Costume	Історичний і костюмний
+	Horror	Жахи
+	Live Show and Broadcast	Прямий ефір і трансляція
+	Made for	Призначено для
+	Made for: {kinds}	Призначено для: {kinds}
+	Music and Musical	Музичний і мюзикл
+	My templates	Мої шаблони
+	Name of the genre:	Назва жанру:
+	News	Новини
+	No template matches.	Жоден шаблон не підходить.
+	Parody	Пародія
+	Reality Show	Реаліті-шоу
+	Rename Genre…	Перейменувати жанр…
+	Rolling Credits	Прокручувані титри
+	Romance	Мелодрама
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Зберегти копію під новою назвою, з її видами й жанрами; вбудований шаблон лишається незмінним
+	Save as…	Зберегти як…
+	Save in	Зберегти в
+	Science Fiction	Наукова фантастика
+	Short and Festival Film	Короткометражний і фестивальний фільм
+	Show and Broadcast Graphics	Графіка програм і трансляцій
+	Templates…	Шаблони…
+	This project	Цей проєкт
+	Thriller and Crime	Трилер і детектив
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Використати шаблон у вікні «Титри» (графічний шаблон розміщується на курсорі відтворення)
+	War	Воєнний
+	Western	Вестерн
+	{name} (graphics template)	{name} (графічний шаблон)
+	{name} (hidden)	{name} (сховано)
+	Edge Contrast	Контраст країв
+	Matte Refine	Уточнення маски
+	Refine Amount	Ступінь уточнення
+	Refine Detail	Деталізація уточнення
+	Refine Radius	Радіус уточнення

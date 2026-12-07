@@ -5,6 +5,12 @@ use thiserror::Error;
 /// What can go wrong in the Media Intelligence core.
 #[derive(Debug, Error)]
 pub enum MiError {
+    /// The stage was asked to stop before it did its work.
+    #[error("the stage was cancelled")]
+    Cancelled,
+    /// A file's own facts (from a probe) that cannot be trusted.
+    #[error("unusable media facts: {0}")]
+    BadFacts(&'static str),
     /// A time anchor with an empty, reversed or negative range, or one that overflows.
     #[error("invalid time anchor: {0}")]
     InvalidAnchor(&'static str),
@@ -17,6 +23,12 @@ pub enum MiError {
     /// The reader's length did not match the size the caller declared, or it ended early.
     #[error("media changed while it was read: {0}")]
     SizeMismatch(&'static str),
+    /// A request the index refuses (empty or oversized text, a limit out of range).
+    #[error("invalid request: {0}")]
+    InvalidRequest(String),
+    /// The index is not there (no database, no extension); the editor keeps working without it.
+    #[error("the media index is not available: {0}")]
+    Unavailable(String),
     /// Reading the media failed.
     #[error("media read failed: {0}")]
     Io(#[from] std::io::Error),

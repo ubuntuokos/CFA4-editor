@@ -170,6 +170,12 @@ pub enum CodecConfig {
     Av2 {
         av2c: Vec<u8>,
     },
+    /// H.266/VVC (`vvc1`, `vvi1`). `vvcc` is the payload of the `vvcC` box (a full box: the
+    /// 4-byte version and flags come first), kept opaque; `cfa4_vvc::VvcConfig` parses it.
+    /// Empty when absent.
+    Vvc {
+        vvcc: Vec<u8>,
+    },
     Vp9(VpcConfig),
     /// Apple ProRes; fourcc is `apch`/`apcn`/`apcs`/`apco`/`ap4h`/`ap4x`.
     ProRes {
@@ -237,6 +243,7 @@ impl CodecConfig {
             CodecConfig::Hevc(_) => "hevc",
             CodecConfig::Av1(_) => "av1",
             CodecConfig::Av2 { .. } => "av2",
+            CodecConfig::Vvc { .. } => "vvc",
             CodecConfig::Vp9(_) => "vp9",
             CodecConfig::ProRes { .. } => "prores",
             CodecConfig::Jpeg { .. } => "mjpeg",
@@ -999,6 +1006,7 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
                 b"hvcC" if matches!(f, b"hvc1" | b"hev1") => codec = Some(CodecConfig::Hevc(HevcConfig::parse(p)?)),
                 b"av1C" if f == b"av01" => codec = Some(CodecConfig::Av1(Av1Config::parse(p)?)),
                 b"av2C" if f == b"av02" => codec = Some(CodecConfig::Av2 { av2c: p.to_vec() }),
+                b"vvcC" if matches!(f, b"vvc1" | b"vvi1") => codec = Some(CodecConfig::Vvc { vvcc: p.to_vec() }),
                 b"vpcC" if f == b"vp09" => codec = Some(CodecConfig::Vp9(VpcConfig::parse(p)?)),
                 b"apvC" if f == b"apv1" => codec = Some(CodecConfig::Apv(ApvConfig::parse(p)?)),
                 b"colr" => v.color = parse_colr(p).ok(),
@@ -1038,6 +1046,7 @@ pub(crate) fn parse_sample_entry(format: FourCc, payload: &[u8], handler: FourCc
                 }
                 b"apv1" => CodecConfig::Apv(ApvConfig::default()),
                 b"av02" => CodecConfig::Av2 { av2c: Vec::new() },
+                b"vvc1" | b"vvi1" => CodecConfig::Vvc { vvcc: Vec::new() },
                 _ => unknown(),
             },
         };
@@ -1354,6 +1363,10 @@ impl SampleEntry {
     pub fn av2(av2c: Vec<u8>, width: u16, height: u16) -> Self {
         Self::video(FourCc(*b"av02"), CodecConfig::Av2 { av2c }, width, height)
     }
+    /// VVC entry (`vvc1`); `vvcc` is the `vvcC` box payload (version/flags first), written when not empty.
+    pub fn vvc(vvcc: Vec<u8>, width: u16, height: u16) -> Self {
+        Self::video(FourCc(*b"vvc1"), CodecConfig::Vvc { vvcc }, width, height)
+    }
     /// ProRes entry; `fourcc` one of `apch`/`apcn`/`apcs`/`apco`/`ap4h`/`ap4x`.
     pub fn prores(fourcc: FourCc, width: u16, height: u16) -> Self {
         let mut e = Self::video(fourcc, CodecConfig::ProRes { fourcc }, width, height);
@@ -1484,6 +1497,7 @@ impl SampleEntry {
                 CodecConfig::Hevc(c) => b.leaf(b"hvcC", &c.to_bytes()),
                 CodecConfig::Av1(c) => b.leaf(b"av1C", &c.to_bytes()),
                 CodecConfig::Av2 { av2c } if !av2c.is_empty() => b.leaf(b"av2C", av2c),
+                CodecConfig::Vvc { vvcc } if !vvcc.is_empty() => b.leaf(b"vvcC", vvcc),
                 CodecConfig::Vp9(c) => b.leaf(b"vpcC", &c.to_bytes()),
                 CodecConfig::Apv(c) => b.leaf(b"apvC", &c.to_bytes()),
                 _ => {}
@@ -1699,6 +1713,18 @@ mod tests {
             assert_eq!(back.audio.unwrap().sample_rate, rate);
             assert_eq!(back.codec, e.codec);
         }
+    }
+
+    /// VVC-02: `vvc1` is identified as VVC, with or without `vvcC`, and the config survives a round trip.
+    #[test]
+    fn vvc_entry_roundtrip() {
+        let vvcc = vec![0, 0, 0, 0, 0xFF, 0x00];
+        let e = SampleEntry::vvc(vvcc.clone(), 352, 288);
+        let back = roundtrip(&e, false, b"vide");
+        assert_eq!(back.codec.name(), "vvc");
+        assert_eq!(back.codec, CodecConfig::Vvc { vvcc });
+        let bare = roundtrip(&SampleEntry::vvc(Vec::new(), 64, 48), false, b"vide");
+        assert_eq!(bare.codec, CodecConfig::Vvc { vvcc: Vec::new() });
     }
 
     /// AV2 plan X/4: `av02` is identified as AV2 (not "unknown"), with or without `av2C`.

@@ -296,5 +296,8 @@ impl MiStore {
     }
 }
 
+mod embedding;
+pub use embedding::{EmbeddingHit, EmbeddingModel, Metric, Modality, Storage};
+
 #[cfg(test)]
 mod tests;

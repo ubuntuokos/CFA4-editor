@@ -5672,3 +5672,67 @@ export.summary	Low	ниско
 	Unidirectional B-frames	Еднопосочни B-кадри
 	High quality	Високо качество
 	Ultra high quality	Ултрависоко качество
+# F10-C17: credits template browser (kinds, genres)
+	Action	Екшън
+	Add Genre…	Добавяне на жанр…
+	Add…	Добавяне…
+	All genres	Всички жанрове
+	All kinds	Всички видове
+	Animated Text	Анимиран текст
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Преглед на шаблоните за надписи и графика по вид и жанр, с изображение на всеки
+	Cast Introductions	Представяне на героите
+	Chapter Titles	Заглавия на глави
+	Classic Credits	Класически надписи
+	Comedy	Комедия
+	Credits template (*.cfa4credtpl)	Шаблон за надписи (*.cfa4credtpl)
+	Dance	Танцов филм
+	Documentary	Документален
+	Documentary Titles	Заглавия на документален филм
+	Drama	Драма
+	Everywhere	Навсякъде
+	Family and Children	Семеен и детски
+	Fantasy	Фентъзи
+	Film Endings	Финали на филми
+	Film Openings	Начала на филми
+	Genre	Жанр
+	Genres	Жанрове
+	Genres: {genres}	Жанрове: {genres}
+	Genres…	Жанрове…
+	Graphics template (*.fcgt)	Графичен шаблон (*.fcgt)
+	Graphics templates inside: {names}	Включени графични шаблони: {names}
+	Graphics templates too	И графични шаблони
+	Hide	Скриване
+	Historical and Costume	Исторически и костюмен
+	Horror	Ужаси
+	Live Show and Broadcast	Предаване на живо и излъчване
+	Made for	Предназначен за
+	Made for: {kinds}	Предназначен за: {kinds}
+	Music and Musical	Музикален и мюзикъл
+	My templates	Моите шаблони
+	Name of the genre:	Име на жанра:
+	News	Новини
+	No template matches.	Няма подходящ шаблон.
+	Parody	Пародия
+	Reality Show	Риалити шоу
+	Rename Genre…	Преименуване на жанр…
+	Rolling Credits	Плъзгащи се надписи
+	Romance	Романтичен
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Запазване на копие с ново име, с неговите видове и жанрове; вграденият шаблон остава непроменен
+	Save as…	Запазване като…
+	Save in	Запазване в
+	Science Fiction	Научна фантастика
+	Short and Festival Film	Късометражен и фестивален филм
+	Show and Broadcast Graphics	Графика за предавания и излъчвания
+	Templates…	Шаблони…
+	This project	Този проект
+	Thriller and Crime	Трилър и криминален
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Използване на шаблона в прозореца „Надписи“ (графичният шаблон се поставя при курсора за възпроизвеждане)
+	War	Военен
+	Western	Уестърн
+	{name} (graphics template)	{name} (графичен шаблон)
+	{name} (hidden)	{name} (скрит)
+	Edge Contrast	Контраст на ръбовете
+	Matte Refine	Прецизиране на матовото
+	Refine Amount	Количество прецизиране
+	Refine Detail	Детайл на прецизирането
+	Refine Radius	Радиус на прецизирането

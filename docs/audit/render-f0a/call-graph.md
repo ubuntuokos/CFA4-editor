@@ -333,6 +333,9 @@ graph LR
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/narration.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/narration.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/objects.rs` | `cfa4-geom` | `Rect` |
+| `cfa4-engine/objects.rs` | `cfa4-project` | `ClipId`, `ItemId`, `object` |
+| `cfa4-engine/objects.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/objects_track.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/objects_track.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/objects_track.rs` | `cfa4-media` | `FrameRequest` |
@@ -645,6 +648,7 @@ graph LR
 | `cfa4-project/object.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
+| `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-qc/checks.rs` | `cfa4-color` | `Transfer` |
 | `cfa4-qc/checks.rs` | `cfa4-media` | `MediaInfo`, `MediaKind` |
 | `cfa4-qc/checks.rs` | `cfa4-time` | `FrameRate`, `Tick`, `format_timecode_frames` |
@@ -886,7 +890,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 725 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
@@ -978,7 +982,7 @@ A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (56)
+### Hang (58)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -995,6 +999,8 @@ A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `autosave.rs` | struct | `AudioPrefs` |
 | `cfa4-engine` | `project_panel.rs` | struct | `ProjectPanelPrefs` |
 | `cfa4-engine` | `settings.rs` | struct | `AudioHardwarePrefs` |
+| `cfa4-engine` | `studio.rs` | enum | `AudioDirection` |
+| `cfa4-engine` | `studio.rs` | struct | `ProgramAudio` |
 | `cfa4-engine` | `task_host.rs` | type | `Sampler` |
 | `cfa4-engine` | `voiceover.rs` | trait | `AudioInput` |
 | `cfa4-export` | `audio_copy.rs` | struct | `AudioDrop` |
