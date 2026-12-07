@@ -23,6 +23,8 @@ DEST=/usr/lib/cfa4/dcpomatic
 keep=0
 [[ "${1:-}" == --keep-installed ]] && keep=1
 : "${DCPOM_DIR:?DCPOM_DIR must name a DCP-o-matic build for $DEST}"
+# the real path: ldd prints resolved paths (CI spells it $GITHUB_WORKSPACE/../dcpom/package)
+DCPOM_DIR="$(cd "$DCPOM_DIR" && pwd -P)"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 S=; [[ $(id -u) == 0 ]] || S=sudo
 [[ -e $DEST ]] && fail "$DEST already exists (an installed CFA4?); this test does not overwrite it"
