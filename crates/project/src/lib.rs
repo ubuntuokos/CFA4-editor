@@ -23,6 +23,7 @@ pub mod mixer;
 pub mod multicam;
 pub mod narration;
 pub mod object;
+pub mod scene3d;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
@@ -1398,6 +1399,10 @@ pub struct Project {
     /// sample times are media time. Schema v17.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub objects: BTreeMap<ItemId, Vec<object::ObjectTrack>>,
+    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides); absent
+    /// when the project has none. Schema v18 (CFA4-OPENUSD-3D-001, U1).
+    #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
+    pub scene3d: scene3d::Scene3d,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1505,6 +1510,7 @@ impl Project {
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
             objects: BTreeMap::new(),
+            scene3d: scene3d::Scene3d::default(),
         }
     }
 
@@ -1536,6 +1542,7 @@ impl Project {
         // deleting an item leaves these entries behind: a new item taking that id would inherit them
         self.transcripts.keys().chain(self.source_graphics.keys()).chain(self.narrations.keys()).chain(self.objects.keys()).for_each(|i| see(i.0));
         self.objects.values().flatten().for_each(|t| see(t.id.0));
+        self.scene3d.assets.iter().for_each(|a| see(a.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
