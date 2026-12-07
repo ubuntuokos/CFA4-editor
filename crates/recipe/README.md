@@ -42,3 +42,19 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 
 Tests: `cargo test -p cfa4-recipe` (acceptance tests, a deterministic mutation run of 4000 inputs
 and the folder-loading tests). Fuzz target: `recipe` in [`fuzz/`](../../fuzz/README.md).
+
+## Registered items from the F1–F5 line-by-line check (J-1…J-12, decided 2026-12-07)
+
+Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate or in the recipe commands are listed here.
+
+| Item | Status | Reason / decision |
+|---|---|---|
+| J-1 `recipe.apply` replaces a parameter's whole keyframe list | open (F4) | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
+| J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
+| J-3 `ApprovalStatus` exists twice | open | one small topic PR unifies it |
+| J-4 the schema is narrower than the F2 primitive list (no cubic Bézier, spline, bounce, elastic, back, custom easing, motion blur, anchor, path, mask) | open | schema v2; until then F2 is "partly" |
+| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | open | F5 open items |
+| J-6 F1 gaps: a compatibility field, archive-extraction checks | open | the archive check only if an archive import is ever built |
+| J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
+| J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |
+| J-11 the preview is a curve, not a picture | accepted | F3/F5 "preview" is met in that sense; a rendered frame is a separate open item (see F5 items above) |
