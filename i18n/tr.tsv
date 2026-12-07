@@ -5554,3 +5554,6 @@ export.summary	Low	düşük
 	Use the transcoded file in the project (the original stays on disk)	Projede yeniden kodlanmış dosyayı kullan (özgün dosya diskte kalır)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 kendiliğinden asla yeniden kodlamaz: öneri, yok sayabileceğiniz bir satırdır.
 	Transcode…	Yeniden kodla…
+	Interface	Arayüz
+	Simple	Basit
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Basit yalnızca Proje panelini, monitörleri ve zaman çizelgesini gösterir; diğer paneller Pencere menüsünde kalır, her menü ve komut Tam’daki gibi çalışır.

@@ -5555,3 +5555,6 @@ export.summary	Low	låg
 	Use the transcoded file in the project (the original stays on disk)	Använd den omkodade filen i projektet (originalet finns kvar på disken)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 omkodar aldrig av sig självt: ett erbjudande är en rad du kan ignorera.
 	Transcode…	Omkoda…
+	Interface	Gränssnitt
+	Simple	Enkelt
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Enkelt visar bara Projektpanelen, monitorerna och tidslinjen; alla andra paneler finns kvar i menyn Fönster, och varje meny och kommando fungerar som i Fullt.

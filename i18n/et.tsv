@@ -5555,3 +5555,6 @@ export.summary	Low	madal
 	Use the transcoded file in the project (the original stays on disk)	Kasuta projektis ümberkodeeritud faili (originaal jääb kettale)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ei kodeeri iial ise ümber: pakkumine on rida, mida võib eirata.
 	Transcode…	Kodeeri ümber…
+	Interface	Liides
+	Simple	Lihtne
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Lihtne näitab ainult projektipaneeli, monitore ja ajatelge; kõik teised paneelid jäävad menüüsse Aken ning iga menüü ja käsk töötab nagu täisvaates.

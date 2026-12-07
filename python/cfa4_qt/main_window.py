@@ -109,7 +109,7 @@ from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
 from .tools_menu import build_tools_menu
-from .window_menu import Workspaces, bind_free, build_window_menu, window_commands
+from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
 
 # egui's EXPORT_SAVE_DIALOGS: exports that ask where to save (filter label, extension)
 EXPORT_SAVES = {
@@ -235,6 +235,12 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "left": [(["Text", "Source", "Effect Controls"], 0), (["Project", "Media Browser", "Libraries"], 0)],
         "right": [(["Essential Graphics", "Properties"], 0)],
         "rightWidth": 330,
+    },
+    # Settings ▸ General ▸ Interface ▸ Simple: the Project panel, the Source and Program monitors
+    # and the Timeline (Export is the header's button); the other panels stay on the Window menu
+    "Simple": {
+        "left": [(["Project"], 0), (["Source"], 0)],
+        "right": [],
     },
     "All Panels": {
         "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata", "Lumetri Scopes", "Text"], 0), (PROJECT_GROUP, 0)],
@@ -2042,7 +2048,26 @@ class MainWindow(QMainWindow):
         when the dialog closes, also where closing it does not reactivate the window."""
         self.gestures.refresh()
 
+    def set_interface_mode(self, mode: str) -> None:
+        """Settings ▸ General ▸ Interface: ``simple`` switches to the Simple workspace and keeps the
+        workspace it leaves; ``full`` goes back to that one. The current layout is saved first, so
+        nothing the user arranged is lost. Menus and commands do not change."""
+        current = self.workspaces.current
+        if mode == "simple" and current != SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            self.settings.setValue("interface/previous_workspace", current)
+            self.workspaces.switch(SIMPLE_WORKSPACE, self.restore_layout)
+        elif mode == "full" and current == SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            back = str(self.settings.value("interface/previous_workspace") or "")
+            if back not in self.workspaces.all_names():
+                back = DEFAULT_WORKSPACE
+            self.workspaces.switch(back, self.restore_layout)
+
     def _settings_applied(self, changes: dict[str, Any]) -> None:
+        mode = changes.get("general.interfaceMode")
+        if isinstance(mode, str):
+            self.set_interface_mode(mode)
         self.load_appearance()
         self.load_locations()
         self.load_audio_output()

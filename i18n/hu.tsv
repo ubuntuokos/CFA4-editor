@@ -5602,3 +5602,6 @@ export.summary	Low	alacsony
 	Use the transcoded file in the project (the original stays on disk)	Az átkódolt fájl használata a projektben (az eredeti a lemezen marad)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	A CFA4 sosem kódol át magától: az ajánlat egy sor, amit figyelmen kívül hagyhat.
 	Transcode…	Átkódolás…
+	Interface	Felület
+	Simple	Egyszerű
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Az Egyszerű mód csak a Project panelt, a monitorokat és az idővonalat mutatja; a többi panel az Ablak menüben marad, és minden menü és parancs úgy működik, mint Teljes módban.

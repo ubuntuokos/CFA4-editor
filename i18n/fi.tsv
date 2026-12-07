@@ -5555,3 +5555,6 @@ export.summary	Low	matala
 	Use the transcoded file in the project (the original stays on disk)	Käytä projektissa uudelleenkoodattua tiedostoa (alkuperäinen jää levylle)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ei koskaan koodaa uudelleen itsestään: tarjous on rivi, jonka voi ohittaa.
 	Transcode…	Koodaa uudelleen…
+	Interface	Käyttöliittymä
+	Simple	Yksinkertainen
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Yksinkertainen näyttää vain Projekti-paneelin, monitorit ja aikajanan; muut paneelit pysyvät Ikkuna-valikossa, ja jokainen valikko ja komento toimii kuten Täydessä.

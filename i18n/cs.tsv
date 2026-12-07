@@ -5553,3 +5553,6 @@ export.summary	Low	nízká
 	Use the transcoded file in the project (the original stays on disk)	Použít v projektu překódovaný soubor (originál zůstane na disku)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 nikdy nepřekóduje samo: nabídka je řádek, který můžete ignorovat.
 	Transcode…	Překódovat…
+	Interface	Rozhraní
+	Simple	Jednoduché
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Jednoduché zobrazí jen panel Projekt, monitory a časovou osu; ostatní panely zůstanou v nabídce Okno a každá nabídka i příkaz funguje jako v plném rozhraní.

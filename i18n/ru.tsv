@@ -5536,3 +5536,6 @@
 	Use the transcoded file in the project (the original stays on disk)	Использовать в проекте перекодированный файл (оригинал остаётся на диске)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никогда не перекодирует сам: предложение — это строка, которую можно игнорировать.
 	Transcode…	Перекодировать…
+	Interface	Интерфейс
+	Simple	Простой
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	В простом режиме видны только панель «Проект», мониторы и таймлайн; остальные панели остаются в меню «Окно», а все меню и команды работают как в полном режиме.

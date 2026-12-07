@@ -55,7 +55,7 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 
 | Group | Pages |
 |---|---|
-| General | General, Auto Save, Plugins |
+| General | General (with **Interface**: Full or Simple), Auto Save, Plugins |
 | Appearance | Appearance, Labels |
 | Editing | Color, Graphics, **Project Defaults** (the preset, sample rate, master channels, track counts and preview codec a new sequence starts with), Timeline, Trim |
 | Media & Playback | Audio, Media, **Proxy and Preview** (the proxy defaults of new projects: preset, minimum clip width, folder, camera proxies), **Transcoding** (preset, offer for backend-only files, replace in project), **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
@@ -66,6 +66,14 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 Removed from the schema in phase 1 (keys still load from old files): `media.hardwareDecoding`
 (an unwired duplicate of `playback.hardwareDecoding`) and `media.proresHardwareEncoding`
 (a removed macOS-only option).
+
+## Interface: Full or Simple (CFA4-SETTINGS-PAGES-001 P6)
+
+`general.interfaceMode` (Settings ▸ General ▸ Interface). **Simple** switches the Qt GUI to the built-in
+"Simple" workspace: the Project panel, the Source and Program monitors and the Timeline (Export stays the
+header's button). The other panels are hidden, not removed: they open from the Window menu. Menus, commands and
+automation ids are the same in both modes. Going to Simple saves the layout you leave and remembers its workspace;
+going back to Full restores that workspace.
 
 ## Menu access
 

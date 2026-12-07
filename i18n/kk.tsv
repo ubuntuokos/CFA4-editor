@@ -5555,3 +5555,6 @@ export.summary	Low	төмен
 	Use the transcoded file in the project (the original stays on disk)	Жобада қайта кодталған файлды пайдалану (түпнұсқа дискіде қалады)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ешқашан өзі қайта кодтамайды: ұсыныс — елемеуге болатын жол.
 	Transcode…	Қайта кодтау…
+	Interface	Интерфейс
+	Simple	Қарапайым
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Қарапайым режим тек «Жоба» панелін, мониторларды және таймлайнды көрсетеді; қалған панельдер «Терезе» мәзірінде қалады, ал барлық мәзір мен команда толық режимдегідей жұмыс істейді.

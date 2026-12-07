@@ -5552,3 +5552,6 @@ export.summary	Low	低
 	Use the transcoded file in the project (the original stays on disk)	在專案中使用轉碼後的檔案（原檔保留在磁碟上）
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 從不自行轉碼：建議只是一行可以忽略的提示。
 	Transcode…	轉碼…
+	Interface	介面
+	Simple	簡單
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	簡單模式只顯示專案面板、監視器和時間軸；其他面板仍在「視窗」選單中，所有選單和指令的運作方式與完整模式相同。

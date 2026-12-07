@@ -56,6 +56,10 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
+    /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
+    /// and menus are the same in both; the Qt GUI changes the workspace.
+    pub interface_mode: String,
     /// Most recently opened / saved projects (newest first; not shown in the dialog).
     pub recent_projects: Vec<String>,
 }
@@ -79,6 +83,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
     }
@@ -1267,6 +1272,7 @@ const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll",
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
+const INTERFACE_MODES: &[(&str, &str)] = &[("full", "Full"), ("simple", "Simple")];
 const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
 const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
 /// The built-in progressive sequence profiles a new project can start with (the descriptions of
@@ -1419,6 +1425,10 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
+            Row::Note(
+                "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
+            ),
         ],
     },
     Category {

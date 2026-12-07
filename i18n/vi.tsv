@@ -5553,3 +5553,6 @@ export.summary	Low	thấp
 	Use the transcoded file in the project (the original stays on disk)	Dùng tệp đã chuyển mã trong dự án (bản gốc vẫn ở trên đĩa)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 không bao giờ tự chuyển mã: đề nghị chỉ là một dòng bạn có thể bỏ qua.
 	Transcode…	Chuyển mã…
+	Interface	Giao diện
+	Simple	Đơn giản
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Đơn giản chỉ hiện bảng Dự án, các màn hình và dòng thời gian; các bảng khác vẫn nằm trong menu Cửa sổ, và mọi menu, lệnh hoạt động như ở chế độ Đầy đủ.

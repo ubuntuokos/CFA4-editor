@@ -5547,3 +5547,6 @@
 	Use the transcoded file in the project (the original stays on disk)	프로젝트에서 트랜스코딩된 파일 사용 (원본은 디스크에 남음)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4는 스스로 트랜스코딩하지 않습니다. 제안은 무시할 수 있는 한 줄입니다.
 	Transcode…	트랜스코드…
+	Interface	인터페이스
+	Simple	간단
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	간단 모드는 프로젝트 패널, 모니터, 타임라인만 표시합니다. 다른 패널은 창 메뉴에 남아 있고 모든 메뉴와 명령은 전체 모드와 같이 작동합니다.

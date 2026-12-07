@@ -5558,3 +5558,6 @@
 	Use the transcoded file in the project (the original stays on disk)	Utiliser le fichier transcodé dans le projet (l’original reste sur le disque)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ne transcode jamais de lui-même : une proposition est une ligne que vous pouvez ignorer.
 	Transcode…	Transcoder…
+	Interface	Interface
+	Simple	Simple
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Simple n’affiche que le panneau Projet, les moniteurs et la timeline ; les autres panneaux restent dans le menu Fenêtre, et chaque menu et chaque commande fonctionne comme en mode Complète.

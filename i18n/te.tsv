@@ -5557,3 +5557,6 @@ export.summary	Low	తక్కువ
 	Use the transcoded file in the project (the original stays on disk)	ప్రాజెక్ట్‌లో ట్రాన్స్‌కోడ్ చేసిన ఫైల్‌ను ఉపయోగించండి (అసలు ఫైల్ డిస్క్‌లోనే ఉంటుంది)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ఎప్పుడూ తనంతట తానే ట్రాన్స్‌కోడ్ చేయదు: సూచన అనేది మీరు విస్మరించగల ఒక పంక్తి.
 	Transcode…	ట్రాన్స్‌కోడ్…
+	Interface	ఇంటర్‌ఫేస్
+	Simple	సరళ
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	సరళ మోడ్ ప్రాజెక్ట్ ప్యానెల్, మానిటర్లు మరియు టైమ్‌లైన్‌ను మాత్రమే చూపుతుంది; ఇతర ప్యానెల్‌లు విండో మెనూలో ఉంటాయి, ప్రతి మెనూ మరియు కమాండ్ పూర్తి మోడ్‌లో లాగే పనిచేస్తాయి.

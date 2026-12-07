@@ -5553,3 +5553,6 @@ export.summary	Low	laag
 	Use the transcoded file in the project (the original stays on disk)	Het getranscodeerde bestand in het project gebruiken (het origineel blijft op schijf)
 	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 transcodeert nooit uit zichzelf: een aanbod is een regel die u kunt negeren.
 	Transcode…	Transcoderen…
+	Interface	Interface
+	Simple	Eenvoudig
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Eenvoudig toont alleen het Projectpaneel, de monitors en de tijdlijn; alle andere panelen blijven in het menu Venster, en elk menu en elke opdracht werkt zoals in Volledig.
