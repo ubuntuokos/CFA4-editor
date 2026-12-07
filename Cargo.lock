@@ -2589,6 +2589,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-aac",
  "cfa4-audio-dsp",
+ "cfa4-captions",
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-frame",
