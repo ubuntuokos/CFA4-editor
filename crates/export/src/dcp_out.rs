@@ -743,6 +743,8 @@ pub(crate) struct DcpMux {
     /// The main sound's MCA labels and their sub-descriptor instance ids (the CPL repeats them).
     mca: Vec<(cfa4_mxf::McaLabel, [u8; 16])>,
     subtitles: Option<Subtitles>,
+    /// Write the legacy `VOLINDEX.xml` ([`ExportSettings::dcp_volindex`]).
+    volindex: bool,
     /// A stereoscopic DCP (ST 429-10): the pictures come left, right, left, … and `frames`
     /// counts the pairs.
     stereo: bool,
@@ -862,6 +864,7 @@ impl DcpMux {
             fallback,
             mca,
             subtitles,
+            volindex: settings.dcp_volindex,
             stereo,
             pictures: 0,
             frames: 0,
@@ -954,8 +957,10 @@ impl DcpMux {
         let am = self.assetmap(&assets, &pkl);
         let am_id = uuid(&format!("{}|assetmap", self.seed));
         write("ASSETMAP.xml".into(), am, am_id)?;
-        let vol = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VolumeIndex xmlns=\"http://www.smpte-ra.org/schemas/429-9/2007/AM\">\n  <Index>1</Index>\n</VolumeIndex>\n";
-        write("VOLINDEX.xml".into(), vol.into(), am_id)?;
+        if self.volindex {
+            let vol = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VolumeIndex xmlns=\"http://www.smpte-ra.org/schemas/429-9/2007/AM\">\n  <Index>1</Index>\n</VolumeIndex>\n";
+            write("VOLINDEX.xml".into(), vol.into(), am_id)?;
+        }
         Ok((total, files))
     }
 

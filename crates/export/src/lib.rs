@@ -620,6 +620,11 @@ pub struct ExportSettings {
     /// Needs `dcp_subtitles` and `dcp_stereo`.
     #[serde(default)]
     pub dcp_subtitle_depth: Option<f64>,
+    /// Write the legacy `VOLINDEX.xml` next to the DCP's `ASSETMAP.xml` (default `false`). SMPTE
+    /// ST 429-9:2014 §8 no longer uses the volume index (one volume, `VolumeCount` 1), so a
+    /// conforming package has none; older servers and the Interop layout still expect it.
+    #[serde(default)]
+    pub dcp_volindex: bool,
     /// IMF: reversible (lossless) JPEG 2000 instead of the lossy IMF profile.
     #[serde(default)]
     pub imf_lossless: bool,
@@ -971,6 +976,7 @@ impl Default for ExportSettings {
             dcp_subtitle_language: String::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
+            dcp_volindex: false,
             imf_lossless: false,
             imf_content_kind: String::new(),
             imf_timed_text_kind: String::new(),
