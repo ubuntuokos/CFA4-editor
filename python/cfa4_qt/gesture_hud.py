@@ -13,6 +13,7 @@ key, a clip's Volume key); the engine works out its time.
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -29,6 +30,7 @@ from PySide6.QtWidgets import (
     QScrollBar,
     QSplitterHandle,
     QTextEdit,
+    QTreeWidget,
     QWidget,
 )
 
@@ -61,6 +63,11 @@ _MODIFIER_BITS = (
 _AREA_VIEWS = ("mediaBrowser.list", "mediaBrowser.thumbnails")
 _PATH_ROLE = qt_int(Qt.ItemDataRole.UserRole)
 _ENTRY_ROLE = _PATH_ROLE + 1
+# MG9: the Effects tree's row roles (panels/effects.py ROLE_ID, ROLE_KIND) and the catalog id the
+# engine accepts as an `effect` target (at most 64 bytes of [A-Za-z0-9_.-]).
+_EFFECT_ID_ROLE = _PATH_ROLE
+_EFFECT_KIND_ROLE = _PATH_ROLE + 1
+_EFFECT_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -129,6 +136,9 @@ def _panel_widget(name: str) -> bool:
     return name.startswith(("timeline.", "mediaBrowser.", "panel.menu.Timeline", "panel.menu.MediaBrowser")) or name in {
         "panel.Timeline",
         "panel.MediaBrowser",
+        # MG9: a stroke over the Effects tree's viewport is named by the tree, so it is in the
+        # Effects context (gesture_ui.rs module_of: `effects.*`), as the Media Browser list is
+        "effects.tree",
     }
 
 
@@ -253,11 +263,25 @@ def _timeline_transition(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, 
     return True, None if ident is None else {"kind": "transition", "transition": ident}
 
 
+def _effects_row(tree: QTreeWidget, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG9 [DÖNTÉS 6, t159u]: an Effects tree effect or transition row as an ``effect`` target (the
+    catalog id its double-click applies). A preset, Lumetri or folder row is no target: their
+    commands are not bindable."""
+    item = tree.itemAt(tree.viewport().mapFromGlobal(global_pos))
+    if item is None or item.data(0, _EFFECT_KIND_ROLE) not in ("effect", "transition"):
+        return None
+    ident = item.data(0, _EFFECT_ID_ROLE)
+    if not isinstance(ident, str) or _EFFECT_ID.fullmatch(ident) is None:
+        return None
+    return {"kind": "effect", "effect": ident}
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
     a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
-    caption block and a transition on the Timeline (a title and an audio clip stay clips). Only ids
-    go to the engine; it finds the times in the project (GDR-24)."""
+    caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
+    Effects tree effect or transition row. Only ids go to the engine; it finds the times in the
+    project (GDR-24)."""
     view = _area_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -268,6 +292,8 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
             return {"kind": "mediaAsset", "path": path}
         return None
     for widget in _views(watched):
+        if widget.objectName() == "effects.tree" and isinstance(widget, QTreeWidget):
+            return _effects_row(widget, global_pos)
         if widget.objectName() == "effectControls.lane":
             return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)
