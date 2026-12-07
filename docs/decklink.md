@@ -1,6 +1,6 @@
 # DeckLink I/O: licenc, telepítés, tesztkörnyezet
 
-**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](plans/CFA4-DECKLINK-001-FINAL-1.0.md), F0.2 és F0.7. **Állapot:** F0.2 kész (ez a szakasz); az F0.7 külön commitban ugyanebbe a fájlba kerül.
+**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](plans/CFA4-DECKLINK-001-FINAL-1.0.md), F0.2 és F0.7. **Állapot:** F0.2 és F0.7 kész.
 **Jelölés:** *Ellenőrizve* = nyilvános forrásból megnéztem; *Ellenőrizendő* = a referenciagépen vagy a Blackmagic hivatalos anyagából kell megerősíteni, addig nem épül rá döntés.
 
 ## 1. Licenc és telepítés (F0.2)
@@ -42,3 +42,44 @@
 | --- | --- | --- | --- |
 | 1 | A letöltött SDK EULA-jának átnézése, döntés a fejlécek vendorálásáról | tulajdonos | nem (F1a), az F1b-től a feature-es build előtt kell |
 | 2 | A Desktop Video 16.x kiadás és az Ubuntu 26.04 / kernel 7.0 DKMS-build ellenőrzése a referenciagépen | tulajdonos (hardver) | nem (F1a), az F1b-t igen |
+
+## 2. Tesztkörnyezet (F0.7)
+
+A hardver nélküli munka (F1a) mock eszközzel megy a CI-ben; ez a rész a hardveres mérés környezetét írja le, hogy az F1b-ben ne kelljen újratervezni.
+
+### 2.1 Hardver (D8)
+
+| Tétel | Javaslat | Megjegyzés |
+| --- | --- | --- |
+| Fő kártya | kétirányú 12G-SDI, referencia-bemenettel, 12 bites RGB és HDR-metaadat, 8K Pro osztály | a referenciagép PCIe-bővítőhelyén |
+| Második kártya | olcsó, egybemenetes | a többeszközös teszthez (két eszköz egy folyamatban, külön gyűrűvel) |
+| Jelgenerátor | SDI-jelgenerátor vagy egy második DeckLink kimenete | ismert tesztkép (színsávok, ramp, időkód-minta) és ismert ANC |
+| Referencia-szinkronjel | tri-level vagy black burst generátor | a referencia-bemenet és a külső szinkron méréséhez |
+| Kábelezés | BNC, rövid és hosszú (a 12G hosszkorlátjának teszteléséhez) | |
+| Hurok | a kártya kimenete a saját bemenetére (loopback) | a két irányú teszt alapja |
+
+### 2.2 A kártya elhelyezése (NUMA)
+
+A referenciagép két NUMA-csomópontos (2 × Xeon E5-2696 v4). A kártyát olyan PCIe-hídra kell tenni, amelyik azon a csomóponton van, ahol az `ioHost` és a `cfa4-ingest` fut; a PCIe-hely a `lspci -vv` és a `/sys/bus/pci/devices/*/numa_node` fájlból olvasható. Mérendő: az átvitel eldobott képkockák nélkül egy órán át a helyes és a rossz csomóponton is, a különbség a `docs/development/reference-machine.md` mérési szabályai szerint rögzítve. A mérés előtt a gép tiszta állapotú, a mérés közben más terhelés nincs.
+
+### 2.3 A tesztek rétegei
+
+| Réteg | Mi | Hol fut | Mikor |
+| --- | --- | --- | --- |
+| 1. Mock | `cfa4-capture` mock eszköz, szintetikus képkockák, ANC és időkód | CI | F1a-tól |
+| 2. Hurokteszt | kimenet → bemenet ugyanazon a kártyán; bitazonos oda-vissza (v210, 10 bit) és az időkód, ANC átjutása | referenciagép | F1b |
+| 3. Jelgenerátoros | ismert jel a bemenetre: formátumfelismerés, színtér- és HDR-metaadat, jelvesztés és visszatérés | referenciagép | F1b–F2 |
+| 4. Szinkron | külső referencia rá- és lekapcsolása: a `Genlock`-állapot és a lock-idő; PTP ST 2110-es területtel közös óra | referenciagép | F4 |
+| 5. Hosszú futás | egy órás felvétel eldobott képkocka nélkül; majd 8 órás tartóteszt | referenciagép | F3 |
+| 6. Hibaterhelés | kábel kihúzása, kártya letiltása, driver eltávolítása futás közben; az `ioHost` összeomlása | referenciagép | F1b |
+
+### 2.4 Elfogadási mérőszámok és rögzítés
+
+Minden hardveres mérés eredménye a `docs/development/reference-machine.md` mérési szabályai szerint kerül rögzítésre: gép, kernel, Desktop Video verzió, kártya, firmware, a futás hossza, az eldobott képkockák száma, a CPU- és memóriahasználat, az `ioHost` újraindításainak száma. Kihagyott fizikai teszt (nincs kártya, nincs jelgenerátor) sort kap a [`docs/development/deferred-physical-tests.md`](development/deferred-physical-tests.md)-ben (R1.15).
+
+### 2.5 Nyitott tételek
+
+| # | Mit | Kinek |
+| --- | --- | --- |
+| 1 | A kártya megvásárlása és beszerelése (D8), a PCIe-hely kiválasztása | tulajdonos |
+| 2 | Jelgenerátor és referencia-szinkronjel beszerzése vagy kölcsönzése | tulajdonos |
