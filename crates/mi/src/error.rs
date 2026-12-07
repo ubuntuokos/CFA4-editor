@@ -17,6 +17,12 @@ pub enum MiError {
     /// The reader's length did not match the size the caller declared, or it ended early.
     #[error("media changed while it was read: {0}")]
     SizeMismatch(&'static str),
+    /// A request the index refuses (empty or oversized text, a limit out of range).
+    #[error("invalid request: {0}")]
+    InvalidRequest(String),
+    /// The index is not there (no database, no extension); the editor keeps working without it.
+    #[error("the media index is not available: {0}")]
+    Unavailable(String),
     /// Reading the media failed.
     #[error("media read failed: {0}")]
     Io(#[from] std::io::Error),

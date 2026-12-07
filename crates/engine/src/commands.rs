@@ -1923,6 +1923,20 @@ fn build() -> Vec<CommandSpec> {
                 Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead}))
             }
         ),
+        // MI-F1: the Media Intelligence index (CFA4-MEDIA-INTELLIGENCE-001); behind `cfa4_mi::MediaIndex`
+        query!("mi.status", "Media Index Status", r#"{"path":str?}"#, crate::media_index::status),
+        // not a project edit: it queues background work, so it stays out of the command journal
+        CommandSpec {
+            id: "mi.index",
+            label: "Index Media",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"path":str,"priority":"idle|requested"=requested}"#,
+            enabled: always,
+            run: crate::media_index::index_media,
+            journal: false,
+        },
+        query!("mi.search", "Search Media", r#"{"text":str,"limit":u64=20,"path":str?}"#, crate::media_index::search),
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
         query!("security.status", "Security Status", "{}", |s, _| Ok(crate::security::status(s))),
         cmd!("jobs.cancel", "Cancel Job", [], None, r#"{"job":id}"#, always, |s, p| {
