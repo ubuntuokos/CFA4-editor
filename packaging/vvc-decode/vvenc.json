@@ -1,0 +1,7 @@
+{
+  "description": "The VVenC commit used for test fixtures (vvencapp) and, later, the libvvenc FFmpeg build (ADR 0013). Change it only together with a new measurement.",
+  "repo": "https://github.com/fraunhoferhhi/vvenc.git",
+  "commit": "9428ea8636ae7f443ecde89999d16b2dfc421524",
+  "version": "v1.14.0",
+  "license": "BSD-3-Clause-Clear"
+}

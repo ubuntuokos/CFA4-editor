@@ -59,6 +59,7 @@ cfa4-qdmc = { path = "../crates/qdmc" }
 cfa4-amr = { path = "../crates/amr" }
 cfa4-amv = { path = "../crates/amv" }
 cfa4-av2 = { path = "../crates/av2" }
+cfa4-vvc = { path = "../crates/vvc" }
 cfa4-canopus = { path = "../crates/canopus" }
 cfa4-theora = { path = "../crates/theora" }
 cfa4-dirac = { path = "../crates/dirac" }
@@ -181,6 +182,13 @@ bench = false
 [[bin]]
 name = "av2"
 path = "fuzz_targets/av2.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vvc"
+path = "fuzz_targets/vvc.rs"
 test = false
 doc = false
 bench = false

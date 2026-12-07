@@ -36,3 +36,21 @@ fn other_codecs_are_not_detected() {
     assert!(!detect_annexb(&hevc));
     assert!(!detect_annexb(&[]));
 }
+
+#[test]
+fn presentation_order_of_a_real_stream() {
+    let Some(data) = fixture() else { return };
+    let aus = annexb_access_units(&data);
+    let order = cfa4_vvc::poc::presentation_order(&aus).expect("picture orders");
+    assert_eq!(order.len(), 24);
+    let mut sorted = order.clone();
+    sorted.sort_unstable();
+    assert_eq!(sorted, (0..24).collect::<Vec<_>>(), "a permutation");
+    // VVenC codes hierarchical B pictures: the order differs from the decoding order
+    assert_ne!(order, (0..24).collect::<Vec<_>>());
+    // VVenC starts with an IDR at POC 7 whose seven RADL leading pictures (POC 0 to 6) are shown first
+    let orders = cfa4_vvc::poc::picture_orders(&aus);
+    assert!(orders.iter().all(Option::is_some));
+    assert_eq!(orders[0].map(|o| (o.poc, o.starts_cvs)), Some((7, true)));
+    assert_eq!(order.first(), Some(&3));
+}

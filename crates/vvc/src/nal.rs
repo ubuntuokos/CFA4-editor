@@ -171,12 +171,14 @@ fn picture_flags(nal: &[u8], h: &NalHeader) -> Option<(bool, bool)> {
 /// unit delimiter; at a NAL unit that must precede the first slice of a picture (OPI, DCI, VPS,
 /// SPS, PPS, prefix APS, picture header, prefix SEI) once a coded slice of the same or a higher
 /// layer was seen; and at a slice with `sh_picture_header_in_slice_header_flag` set after such a
-/// slice. NAL units that fail the header check stay with the current access unit.
-pub fn split_access_units<'a>(nals: &[&'a [u8]]) -> Vec<AccessUnit<'a>> {
-    let mut out: Vec<AccessUnit<'a>> = Vec::new();
-    let mut cur = AccessUnit::default();
+/// slice. NAL units that fail the header check stay with the current access unit. The result is
+/// `(first, end)` index ranges into `nals`; only the first three bytes of each NAL unit are read,
+/// so truncated copies of the NAL units give the same answer.
+pub fn access_unit_ranges(nals: &[&[u8]]) -> Vec<(usize, usize)> {
+    let mut out: Vec<(usize, usize)> = Vec::new();
+    let mut first = 0usize;
     let mut max_vcl_layer: Option<u8> = None;
-    for &nal in nals {
+    for (i, nal) in nals.iter().enumerate() {
         if let Ok(h) = NalHeader::parse(nal) {
             let seen = max_vcl_layer.is_some_and(|l| h.layer_id <= l);
             let starts = match h.nal_type {
@@ -187,20 +189,25 @@ pub fn split_access_units<'a>(nals: &[&'a [u8]]) -> Vec<AccessUnit<'a>> {
                 t if t.is_vcl() => seen && picture_flags(nal, &h).is_some_and(|(in_sh, _)| in_sh),
                 _ => false,
             };
-            if starts && !cur.nals.is_empty() {
-                out.push(std::mem::take(&mut cur));
+            if starts && i > first {
+                out.push((first, i));
+                first = i;
                 max_vcl_layer = None;
             }
             if h.nal_type.is_vcl() {
                 max_vcl_layer = Some(max_vcl_layer.map_or(h.layer_id, |l| l.max(h.layer_id)));
             }
         }
-        cur.nals.push(nal);
     }
-    if !cur.nals.is_empty() {
-        out.push(cur);
+    if nals.len() > first {
+        out.push((first, nals.len()));
     }
     out
+}
+
+/// [`access_unit_ranges`] as lists of NAL units.
+pub fn split_access_units<'a>(nals: &[&'a [u8]]) -> Vec<AccessUnit<'a>> {
+    access_unit_ranges(nals).into_iter().map(|(a, b)| AccessUnit { nals: nals.get(a..b).unwrap_or(&[]).to_vec() }).collect()
 }
 
 /// The access units of an Annex B byte stream (borrowing from it).

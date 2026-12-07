@@ -9,10 +9,13 @@
 
 pub mod config;
 pub mod nal;
+pub mod poc;
 pub mod sps;
 
 pub use config::VvcConfig;
-pub use nal::{AccessUnit, NalHeader, NalType, annexb_access_units, is_disposable, is_random_access, length_prefixed_to_annexb, split_access_units};
+pub use nal::{
+    AccessUnit, NalHeader, NalType, access_unit_ranges, annexb_access_units, is_disposable, is_random_access, length_prefixed_to_annexb, split_access_units,
+};
 pub use sps::{ChromaFormat, Sps};
 
 /// Errors from parsing a VVC bitstream. Never a panic.

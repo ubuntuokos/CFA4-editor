@@ -93,6 +93,35 @@ impl VvcConfig {
         Ok(cfg)
     }
 
+    /// A record without profile/tier/level (`ptl_present_flag` 0) holding `nals` as arrays (in
+    /// order; NAL units of one type that follow each other share an array; DCI and OPI units get
+    /// one array each), for a muxer. Returns `None` for a `length_size` other than 1, 2 or 4 or a
+    /// NAL unit that does not fit a 16-bit length.
+    pub fn build(length_size: usize, nals: &[Vec<u8>]) -> Option<Vec<u8>> {
+        let mut arrays: Vec<(u8, Vec<&Vec<u8>>)> = Vec::new();
+        for n in nals {
+            let t = crate::nal::NalHeader::parse(n).ok()?.nal_type;
+            let single = matches!(t, NalType::Dci | NalType::Opi);
+            match arrays.last_mut() {
+                Some((c, v)) if *c == t.code() && !single => v.push(n),
+                _ => arrays.push((t.code(), vec![n])),
+            }
+        }
+        let mut out = vec![0b1111_1000 | (u8::try_from(length_size.checked_sub(1)?).ok().filter(|l| *l <= 3 && *l != 2)? << 1)];
+        out.push(u8::try_from(arrays.len()).ok()?);
+        for (code, v) in arrays {
+            out.push(0x80 | code);
+            if !matches!(NalType::from_code(code), NalType::Dci | NalType::Opi) {
+                out.extend_from_slice(&u16::try_from(v.len()).ok()?.to_be_bytes());
+            }
+            for n in v {
+                out.extend_from_slice(&u16::try_from(n.len()).ok()?.to_be_bytes());
+                out.extend_from_slice(n);
+            }
+        }
+        Some(out)
+    }
+
     /// The NAL units to put before the first sample of a stream (all of the arrays).
     pub fn parameter_sets(&self) -> &[Vec<u8>] {
         &self.nals
@@ -122,6 +151,16 @@ mod tests {
         assert_eq!((c.length_size, c.profile_idc, c.bit_depth, c.chroma_format_idc), (4, Some(1), Some(10), Some(1)));
         assert_eq!((c.max_width, c.max_height), (Some(1920), Some(1080)));
         assert_eq!(c.nals, vec![vec![0x00, 0x79, 0x01], vec![0x00, 0x69]]);
+    }
+
+    #[test]
+    fn built_records_parse_back() {
+        let nals = vec![vec![0x00, 0x79, 1, 2], vec![0x00, 0x79, 3], vec![0x00, 0x81, 9], vec![0x00, 0x69, 7]];
+        let rec = VvcConfig::build(4, &nals).unwrap();
+        let c = VvcConfig::parse(&rec).unwrap();
+        assert_eq!((c.length_size, c.profile_idc, c.nals), (4, None, nals));
+        assert!(VvcConfig::build(3, &[]).is_none());
+        assert!(VvcConfig::build(4, &[vec![0x80, 0x01]]).is_none());
     }
 
     #[test]

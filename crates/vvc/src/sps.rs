@@ -1,6 +1,7 @@
-//! The sequence parameter set (ITU-T H.266 § 7.3.2.3) up to `sps_bitdepth_minus8`: everything
-//! the engine needs to describe a stream (profile, level, picture size, cropping, chroma format,
-//! bit depth). The rest of the SPS is not parsed.
+//! The sequence parameter set (ITU-T H.266 § 7.3.2.3) up to the picture header extra bits:
+//! everything the engine needs to describe a stream (profile, level, picture size, cropping,
+//! chroma format, bit depth) and to read picture order counts (`sps_log2_max_pic_order_cnt_lsb_minus4`,
+//! `sps_poc_msb_cycle_flag`, `sps_num_extra_ph_bytes`). The rest of the SPS is not parsed.
 
 use cfa4_bitstream::{BitReader, unescape_rbsp};
 
@@ -54,6 +55,12 @@ pub struct Sps {
     /// Conformance window offsets in chroma units: left, right, top, bottom.
     pub conf_window: [u32; 4],
     pub bit_depth: u8,
+    /// `sps_log2_max_pic_order_cnt_lsb_minus4 + 4`: the bits of `ph_pic_order_cnt_lsb`.
+    pub poc_lsb_bits: u8,
+    /// `sps_poc_msb_cycle_len_minus1 + 1` when `sps_poc_msb_cycle_flag` is set.
+    pub poc_msb_cycle_len: Option<u8>,
+    /// Number of `ph_extra_bit` flags a picture header carries.
+    pub num_extra_ph_bits: u8,
 }
 
 impl Sps {
@@ -116,6 +123,20 @@ impl Sps {
         if bit_depth_minus8 > 8 {
             return Err(Error::Invalid("sps_bitdepth_minus8"));
         }
+        let _entropy_coding_sync = r.read_flag()?;
+        let _entry_point_offsets_present = r.read_flag()?;
+        let poc_lsb_bits = r.read_bits(4)? as u8 + 4;
+        let poc_msb_cycle_len = if r.read_flag()? {
+            let n = r.read_ue()?.checked_add(1).filter(|&n| n <= 32).ok_or(Error::Invalid("sps_poc_msb_cycle_len_minus1"))?;
+            Some(n as u8)
+        } else {
+            None
+        };
+        let extra_ph_bytes = r.read_bits(2)?;
+        let mut num_extra_ph_bits = 0u8;
+        for _ in 0..extra_ph_bytes * 8 {
+            num_extra_ph_bits += u8::from(r.read_flag()?);
+        }
         Ok(Sps {
             id,
             vps_id,
@@ -129,6 +150,9 @@ impl Sps {
             height,
             conf_window,
             bit_depth: 8 + bit_depth_minus8 as u8,
+            poc_lsb_bits,
+            poc_msb_cycle_len,
+            num_extra_ph_bits,
         })
     }
 
@@ -266,6 +290,13 @@ mod tests {
         }
         w.write_bit(false); // subpic info
         w.write_ue(bit_depth - 8);
+        w.write_bit(false); // entropy coding sync
+        w.write_bit(true); // entry point offsets present
+        w.write_bits(4, 4); // log2 max poc lsb - 4: 8 bits
+        w.write_bit(true); // poc msb cycle flag
+        w.write_ue(2); // len - 1
+        w.write_bits(1, 2); // one extra ph byte
+        w.write_bits(0b1000_0001, 8); // two extra bits present
         w.write_bit(true); // (later fields are not parsed; keep a non-empty tail)
         w.finish()
     }
@@ -276,12 +307,12 @@ mod tests {
         assert_eq!((sps.width, sps.height, sps.bit_depth, sps.profile_idc, sps.level_idc), (1920, 1088, 10, 1, 51));
         assert_eq!((sps.chroma_format, sps.log2_ctu_size, sps.tier_flag), (ChromaFormat::Yuv420, 7, false));
         assert_eq!(sps.cropped_size(), Some((1920, 1080)));
+        assert_eq!((sps.poc_lsb_bits, sps.poc_msb_cycle_len, sps.num_extra_ph_bits), (8, Some(3), 2));
         // the NAL form, with the header
         let mut nal = vec![0x00, 15 << 3 | 1];
         nal.extend_from_slice(&cfa4_bitstream::escape_rbsp(&sample_sps(64, 64, 8, None)));
         let s = Sps::parse(&nal).unwrap();
         assert_eq!((s.width, s.bit_depth, s.cropped_size()), (64, 8, Some((64, 64))));
-        assert!(crate::nal::tests::nal(15, &[]).len() == 2);
     }
 
     #[test]
