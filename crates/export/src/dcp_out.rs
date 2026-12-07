@@ -797,6 +797,8 @@ pub(crate) struct DcpMux {
     subtitles: Option<Subtitles>,
     /// The closed text (ST 428-10 / ST 429-12): its kind, the cues and the language.
     closed: Option<(DcpClosedText, cfa4_captions::Document, String)>,
+    /// Write the legacy `VOLINDEX.xml` ([`ExportSettings::dcp_volindex`]).
+    volindex: bool,
     /// A stereoscopic DCP (ST 429-10): the pictures come left, right, left, … and `frames`
     /// counts the pairs.
     stereo: bool,
@@ -921,6 +923,7 @@ impl DcpMux {
             mca,
             subtitles,
             closed,
+            volindex: settings.dcp_volindex,
             stereo,
             pictures: 0,
             frames: 0,
@@ -1022,8 +1025,10 @@ impl DcpMux {
         let am = self.assetmap(&assets, &pkl);
         let am_id = uuid(&format!("{}|assetmap", self.seed));
         write("ASSETMAP.xml".into(), am, am_id)?;
-        let vol = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VolumeIndex xmlns=\"http://www.smpte-ra.org/schemas/429-9/2007/AM\">\n  <Index>1</Index>\n</VolumeIndex>\n";
-        write("VOLINDEX.xml".into(), vol.into(), am_id)?;
+        if self.volindex {
+            let vol = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VolumeIndex xmlns=\"http://www.smpte-ra.org/schemas/429-9/2007/AM\">\n  <Index>1</Index>\n</VolumeIndex>\n";
+            write("VOLINDEX.xml".into(), vol.into(), am_id)?;
+        }
         Ok((total, files))
     }
 

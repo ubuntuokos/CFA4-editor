@@ -477,6 +477,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let k = cfa4_export::DcpClosedText::from_name(v).ok_or_else(|| bad(cmd, "dcpClosedText: off | caption | subtitle"))?;
         settings.dcp_closed_text = k.id().to_string();
     }
+    if let Some(v) = p.get("dcpVolindex") {
+        settings.dcp_volindex = v.as_bool().ok_or_else(|| bad(cmd, "dcpVolindex: true | false"))?;
+    }
     if let Some(v) = p.get("dcpSubtitleDepth") {
         // a number from -100 to 100 (percent of the picture width), or null for none
         settings.dcp_subtitle_depth = match v {
@@ -1569,6 +1572,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dcpSubtitleLanguage": pr.settings.dcp_subtitle_language,
         "dcpSubtitleDepth": pr.settings.dcp_subtitle_depth,
         "dcpClosedText": pr.settings.dcp_closed_text,
+        "dcpVolindex": pr.settings.dcp_volindex,
         "imfTimedTextKind": pr.settings.imf_timed_text_kind,
     });
     if full {
