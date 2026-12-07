@@ -5121,6 +5121,34 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "ExternalRecord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Produced"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Retrieval"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "TosRef"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "find.rs",
    "name": "FindOp"

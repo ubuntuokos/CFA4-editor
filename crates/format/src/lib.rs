@@ -43,6 +43,8 @@
 //!   No-op step; older builds would drop them when saving.
 //! - **v17** (CFA4-OBJECT-MASK-PLAN-001 OM-A1b): tracked objects (`Project::objects`). No-op step;
 //!   older builds would drop them when saving.
+//! - **v18** (CFA4-VIDEO-EXTERNAL-SOURCES-001 F1): where imported external data came from
+//!   (`Project::external`). No-op step; older builds would drop the records when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -65,7 +67,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17,
+    v15_to_v16, v16_to_v17, v17_to_v18,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -270,6 +272,15 @@ fn validate_loaded(mut loaded: Loaded) -> Result<Loaded, FormatError> {
     if dropped > 0 {
         log::warn!("live studio: {dropped} damaged scenes or sources dropped");
     }
+    // External-source records come from the file: damaged ones are repaired or dropped here, never
+    // refused (the rest of the project opens).
+    let dropped = {
+        let project = &mut loaded.project;
+        cfa4_project::repair_external(&mut project.external, &project.items)
+    };
+    if dropped > 0 {
+        log::warn!("external sources: {dropped} damaged records dropped");
+    }
     // Every new id is `next_id`, read from the file as is. One that lags behind the ids in it (an
     // older build, a hand edit) would hand out an id in use, and the new item replace the old (#2809).
     let project = &mut loaded.project;
@@ -409,13 +420,18 @@ fn v16_to_v17(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v17 → v18: external-source records (`Project::external`). Nothing to convert: older files have none.
+fn v17_to_v18(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 17);
+        assert_eq!(SCHEMA_VERSION, 18);
     }
 
     #[test]
@@ -652,6 +668,44 @@ mod tests {
         let loaded = decode(&serde_json::to_vec(&v).unwrap()).expect("the project opens");
         assert_eq!(loaded.project.name, p.name);
         assert_eq!(loaded.project.studio, p.studio, "the unknown source is left out, the rest is as saved");
+    }
+
+    /// CFA4-VIDEO-EXTERNAL-SOURCES-001 F1: external-source records are saved with the project, and
+    /// damaged ones are repaired or dropped on load, never refused.
+    #[test]
+    fn external_records_round_trip_and_are_repaired() {
+        use cfa4_project::{ExternalRecord, Produced, Retrieval};
+        let sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let mut p = Project::new("x");
+        let item = p.new_sequence("Seq", cfa4_project::SequenceSettings::default(), 1, 1, None);
+        let record = ExternalRecord {
+            provider: "file:srt".into(),
+            external_id: None,
+            url: None,
+            api_version: None,
+            retrieval: Retrieval::UserFile { file_name: "a.srt".into() },
+            content_sha256: sha.into(),
+            licence: None,
+            tos: None,
+            fields: Default::default(),
+            produced: vec![Produced::Captions],
+            revision: 1,
+        };
+        p.external.insert(item, vec![record]);
+        let bytes = encode(&p, false);
+        assert_eq!(decode(&bytes).expect("opens").project.external, p.external);
+        // an empty map writes no key
+        let plain: Value = serde_json::from_slice(&encode(&Project::new("x"), false)).unwrap();
+        assert!(plain["project"].get("external").is_none());
+        // a record of a missing item and one with a damaged hash are dropped; the project still opens
+        let mut v: Value = serde_json::from_slice(&bytes).unwrap();
+        let key = item.0.to_string();
+        let mut bad = v["project"]["external"][&key][0].clone();
+        bad["content_sha256"] = Value::from("nope");
+        v["project"]["external"][&key].as_array_mut().unwrap().push(bad.clone());
+        v["project"]["external"]["9999"] = serde_json::json!([bad]);
+        let loaded = decode(&serde_json::to_vec(&v).unwrap()).expect("the project opens");
+        assert_eq!(loaded.project.external, p.external);
     }
 
     #[test]
