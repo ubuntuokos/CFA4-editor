@@ -23,6 +23,7 @@ mod naming;
 mod native;
 pub mod package;
 pub mod profile;
+mod rdd52;
 pub mod repair;
 pub mod report;
 pub mod rules;
