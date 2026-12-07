@@ -5746,3 +5746,10 @@ export.summary	Low	χαμηλή
 	Unidirectional B-frames	Μονοκατευθυντικά B-frames
 	High quality	Υψηλή ποιότητα
 	Ultra high quality	Εξαιρετικά υψηλή ποιότητα
+	Headphone monitor	Παρακολούθηση ακουστικών
+	Monitor	Παρακολούθηση
+	Speakers (stereo)	Ηχεία (στέρεο)
+	Headphones (binaural)	Ακουστικά (διωτικά)
+	HRTF set (builtin or a .maudhrtf file)	Σύνολο HRTF (ενσωματωμένο ή αρχείο .maudhrtf)
+	Room	Αίθουσα
+	LFE level cut	Μείωση LFE

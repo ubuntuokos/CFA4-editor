@@ -5744,3 +5744,10 @@ export.summary	Low	thấp
 	Unidirectional B-frames	B-frame một chiều
 	High quality	Chất lượng cao
 	Ultra high quality	Chất lượng siêu cao
+	Headphone monitor	Giám sát tai nghe
+	Monitor	Giám sát
+	Speakers (stereo)	Loa (âm thanh nổi)
+	Headphones (binaural)	Tai nghe (nhị phân)
+	HRTF set (builtin or a .maudhrtf file)	Bộ HRTF (tích hợp hoặc tệp .maudhrtf)
+	Room	Phòng
+	LFE level cut	Giảm LFE
