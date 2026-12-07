@@ -432,6 +432,13 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "dcpSubtitleFont") {
         settings.dcp_subtitle_font = v.trim().to_string();
     }
+    if let Some(v) = p.get("dcpSubtitleDepth") {
+        // a number from -100 to 100 (percent of the picture width), or null for none
+        settings.dcp_subtitle_depth = match v {
+            serde_json::Value::Null => None,
+            v => Some(v.as_f64().filter(|z| z.is_finite() && z.abs() <= 100.0).ok_or_else(|| bad(cmd, "dcpSubtitleDepth: a number from -100 to 100 or null"))?),
+        };
+    }
     if let Some(v) = str_p(p, "imfContentKind") {
         let probe = ExportSettings { imf_content_kind: v.to_string(), ..Default::default() };
         let kind = cfa4_export::imf_content_kind(&probe).ok_or_else(|| bad(cmd, format!("imfContentKind: {}", cfa4_export::IMF_CONTENT_KINDS.join(" | "))))?;
@@ -1485,6 +1492,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dcpLanguage": pr.settings.dcp_language,
         "dcpSubtitles": pr.settings.dcp_subtitles,
         "dcpSubtitleLanguage": pr.settings.dcp_subtitle_language,
+        "dcpSubtitleDepth": pr.settings.dcp_subtitle_depth,
         "imfTimedTextKind": pr.settings.imf_timed_text_kind,
     });
     if full {

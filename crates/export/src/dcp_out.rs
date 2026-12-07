@@ -256,6 +256,14 @@ pub(crate) fn validate(s: &ExportSettings) -> Result<()> {
         }
         _ => {}
     }
+    if let Some(z) = s.dcp_subtitle_depth {
+        if !z.is_finite() || z.abs() > 100.0 {
+            return Err(ExportError::Unsupported(format!("DCP subtitle depth {z} is outside -100 to 100 (percent of the picture width)")));
+        }
+        if !DcpStereo::of(s).is_3d() || !s.dcp_subtitles {
+            return Err(ExportError::Unsupported("a DCP subtitle depth needs a stereoscopic (3D) DCP with subtitles".into()));
+        }
+    }
     if dcp_content_kind(s).is_none() {
         return Err(ExportError::Unsupported(format!("unknown DCP content kind {:?}: choose one of {}", s.dcp_content_kind, DCP_CONTENT_KINDS.join(", "))));
     }
@@ -706,6 +714,8 @@ struct Subtitles {
     doc: cfa4_captions::Document,
     language: String,
     font: Vec<u8>,
+    /// ST 428-7:2014 depth of a 3D package ([`ExportSettings::dcp_subtitle_depth`]).
+    depth: Option<f64>,
 }
 
 /// A DCP export in progress: the two track files are written as the export runs; the XML at the
@@ -815,7 +825,12 @@ impl DcpMux {
         };
         let fallback = immersive.then(|| crate::dcp_iab::IabFallback::of(settings));
         let subtitles = match s.subtitles {
-            Some(doc) => Some(Subtitles { doc, language: dcp_subtitle_language(settings).unwrap_or_default().to_string(), font: subtitle_font(settings)? }),
+            Some(doc) => Some(Subtitles {
+                doc,
+                language: dcp_subtitle_language(settings).unwrap_or_default().to_string(),
+                font: subtitle_font(settings)?,
+                depth: settings.dcp_subtitle_depth,
+            }),
             None => None,
         };
         let immersive = match (&sound, immersive) {
@@ -968,6 +983,9 @@ impl DcpMux {
             edit_rate: (rate.num, rate.den),
             font: Some(("font1".into(), format!("urn:uuid:{}", uuid_text(&font_id)))),
             size: cfa4_captions::dcst::DEFAULT_SIZE,
+            // a depth needs the 2014 schema (§3); without one the 2010 schema stays for legacy servers
+            edition: if sub.depth.is_some() { cfa4_captions::dcst::Edition::V2014 } else { cfa4_captions::dcst::Edition::V2010 },
+            depth: sub.depth.map(cfa4_captions::dcst::Depth::Fixed),
         };
         let xml = cfa4_captions::dcst::write_reel(&doc, &opts);
         let er = Rational::new(i32::try_from(rate.num).unwrap_or(24), i32::try_from(rate.den).unwrap_or(1));
@@ -977,7 +995,7 @@ impl DcpMux {
             material_name: self.title.clone(),
             file_name: format!("{} subtitles", self.title),
         };
-        let mut cfg = cfa4_mxf::TimedTextConfig::new(er, i64::try_from(self.frames).unwrap_or(i64::MAX), xml_id, cfa4_captions::dcst::NAMESPACE_2010, ids);
+        let mut cfg = cfa4_mxf::TimedTextConfig::new(er, i64::try_from(self.frames).unwrap_or(i64::MAX), xml_id, opts.edition.namespace(), ids);
         cfg.modified = self.modified;
         let font = cfa4_mxf::TimedTextResource { id: font_id, mime: cfa4_mxf::write::MIME_OPENTYPE.into(), data: sub.font.clone() };
         let data = cfa4_mxf::write_timed_text(&cfg, xml.as_bytes(), &[font]).map_err(io)?;

@@ -1219,3 +1219,70 @@ fn subtitle_settings() {
     let e = export(&p, seq, &s, &m, &Progress::default()).unwrap_err();
     assert!(e.to_string().contains("no caption track"), "{e}");
 }
+
+/// SD-06 (ST 428-7:2014): the subtitle depth of a 3D DCP is validated, and with a depth the
+/// subtitle track file carries the 2014 namespace and a `Zposition` on every text line, while
+/// without it the 2010 namespace stays.
+#[test]
+fn subtitle_depth_of_a_stereoscopic_package() {
+    let mut s = ExportSettings {
+        format: Format::Dcp,
+        dcp_stereo: "side-by-side".into(),
+        dcp_subtitles: true,
+        dcp_subtitle_language: "hu-HU".into(),
+        ..Default::default()
+    };
+    s.dcp_subtitle_depth = Some(-1.5);
+    assert!(s.validate().is_ok());
+    for bad in [f64::NAN, f64::INFINITY, 100.5, -101.0] {
+        s.dcp_subtitle_depth = Some(bad);
+        assert!(s.validate().is_err(), "{bad}");
+    }
+    s.dcp_subtitle_depth = Some(1.0);
+    s.dcp_subtitles = false;
+    assert!(s.validate().is_err(), "a depth needs subtitles");
+    s.dcp_subtitles = true;
+    s.dcp_stereo.clear();
+    assert!(s.validate().is_err(), "a depth needs a 3D DCP");
+
+    let (p, seq, m) = stereo_project(640, 180);
+    let mut p = Arc::unwrap_or_clone(p);
+    let r = FrameRate::new(24, 1);
+    let tid = cfa4_project::TrackId(p.alloc_id());
+    let mut ct = cfa4_project::CaptionTrack::new(tid, "Feliratok".into(), cfa4_project::CaptionFormat::Subtitle);
+    let id = cfa4_project::ClipId(p.alloc_id());
+    ct.captions.push(cfa4_project::Caption {
+        id,
+        start: r.tick_of(1),
+        duration: r.tick_of(5),
+        text: "Mélység".into(),
+        speaker: None,
+        cue_id: None,
+        settings: String::new(),
+    });
+    p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    let p = Arc::new(p);
+    for (depth, namespace) in [(Some(-1.5), cfa4_captions::dcst::NAMESPACE_2014), (None, cfa4_captions::dcst::NAMESPACE_2010)] {
+        let dir = tmp(&format!("3d-subtitles-{}", depth.is_some()));
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, r.tick_of(8))),
+            dcp_language: "en-US".into(),
+            dcp_subtitle_language: "hu-HU".into(),
+            dcp_subtitles: true,
+            dcp_stereo: "side-by-side".into(),
+            dcp_subtitle_depth: depth,
+            ..Default::default()
+        };
+        export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let sub = std::fs::read(file(&dir, "sub_")).unwrap();
+        let tt = cfa4_mxf::open_timed_text(&sub).unwrap();
+        assert!(tt.warnings.is_empty(), "{:?}", tt.warnings);
+        assert_eq!(tt.namespace.as_deref(), Some(namespace));
+        let xml = String::from_utf8(tt.read_document(&sub).unwrap()).unwrap();
+        assert!(xml.contains(&format!("xmlns=\"{namespace}\"")), "{xml}");
+        assert_eq!(xml.contains("Zposition=\"-1.5\""), depth.is_some(), "{xml}");
+        assert_eq!(cfa4_captions::dcst::parse_reel(&xml).unwrap().document.cues.len(), 1);
+    }
+}
