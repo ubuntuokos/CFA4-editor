@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "transition-slide-push",
+  "name": "Slide push",
+  "category": "transition",
+  "summary": "The incoming clip pushes the outgoing one out to the left.",
+  "tags": [
+    "slide",
+    "push",
+    "wipe"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "centre_x",
+      "label": "Frame centre x (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000.0,
+        "max": 100000.0,
+        "default": 960.0
+      }
+    },
+    {
+      "name": "exit_x",
+      "label": "Outgoing end x (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000.0,
+        "max": 100000.0,
+        "default": -960.0
+      }
+    },
+    {
+      "name": "enter_x",
+      "label": "Incoming start x (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000.0,
+        "max": 100000.0,
+        "default": 2880.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "position_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "centre_x"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "exit_x"
+          },
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "position_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "enter_x"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "centre_x"
+          },
+          "easing": "ease_in_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

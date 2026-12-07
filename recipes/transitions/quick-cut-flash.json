@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "transition-quick-cut-flash",
+  "name": "Quick cut flash",
+  "category": "transition",
+  "summary": "A very short fade that softens a hard cut without slowing the rhythm.",
+  "tags": [
+    "fast",
+    "rhythm",
+    "soft-cut"
+  ],
+  "duration": 50803200000,
+  "steps": [
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 50803200000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 50803200000,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 50803200000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 50803200000,
+          "value": 1.0
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}
