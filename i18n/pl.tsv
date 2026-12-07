@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see pl.tsv.attribution.
 
+	Inner/Outer Matte	Maska wewnętrzna/zewnętrzna
+	Inner Matte	Maska wewnętrzna
+	Outer Matte	Maska zewnętrzna
+	Sample Radius	Promień próbkowania
 	'{name}' already exists. Replace it?	„{name}” już istnieje. Zastąpić?
 	AAC	AAC
 	AAF…	AAF…

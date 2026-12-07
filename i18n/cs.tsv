@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see cs.tsv.attribution.
 
+	Inner/Outer Matte	Vnitřní/vnější maska
+	Inner Matte	Vnitřní maska
+	Outer Matte	Vnější maska
+	Sample Radius	Poloměr vzorku
 	'{name}' already exists. Replace it?	'{name}' již existuje. Nahradit?
 	AAC	AAC
 	AAF…	AAF…

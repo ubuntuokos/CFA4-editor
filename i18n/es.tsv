@@ -14,6 +14,10 @@
 # way. Product and technology names (CFA4, Lumetri, ProRes, LUFS…) keep their
 # spelling. "video" is written without an accent, as in the rest of this catalog.
 
+	Inner/Outer Matte	Máscara interior/exterior
+	Inner Matte	Máscara interior
+	Outer Matte	Máscara exterior
+	Sample Radius	Radio de muestreo
 	About CFA4	Acerca de CFA4
 	Add Audio Submix Track	Añadir pista de submezcla de audio
 	Add Caption at Playhead	Añadir subtítulo en el cabezal

@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sl.tsv.attribution.
 
+	Inner/Outer Matte	Notranja/zunanja maska
+	Inner Matte	Notranja maska
+	Outer Matte	Zunanja maska
+	Sample Radius	Polmer vzorca
 	'{name}' already exists. Replace it?	»{name}« že obstaja. Ga želite zamenjati?
 	AAC	AAC
 	AAF…	AAF …

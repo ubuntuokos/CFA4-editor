@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see lt.tsv.attribution.
 
+	Inner/Outer Matte	Vidinė/išorinė kaukė
+	Inner Matte	Vidinė kaukė
+	Outer Matte	Išorinė kaukė
+	Sample Radius	Mėginio spindulys
 	'{name}' already exists. Replace it?	„{name}“ jau yra. Pakeisti?
 	AAC	AAC
 	AAF…	AAF…

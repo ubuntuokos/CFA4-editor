@@ -14,6 +14,10 @@
 # ProRes, LUFS, H.264…) keep their spelling, as do key-cap names (Shift, Alt, Ctrl, Cmd, Opt, Esc).
 # Commands are imperatives addressed with "tu"; decimals use a comma (29,97 fps).
 
+	Inner/Outer Matte	Matte interno/esterno
+	Inner Matte	Matte interno
+	Outer Matte	Matte esterno
+	Sample Radius	Raggio di campionamento
 	About CFA4	Informazioni su CFA4
 	Add Audio Submix Track	Aggiungi traccia submix audio
 	Add Caption at Playhead	Aggiungi sottotitolo all'indicatore di riproduzione

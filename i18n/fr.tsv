@@ -16,6 +16,10 @@
 # décalage, overwrite = écraser, scopes = oscilloscopes, preferences =
 # Préférences, settings = paramètres.
 
+	Inner/Outer Matte	Masque intérieur/extérieur
+	Inner Matte	Masque intérieur
+	Outer Matte	Masque extérieur
+	Sample Radius	Rayon d’échantillonnage
 	About CFA4	À propos de CFA4
 	Add Audio Submix Track	Ajouter une piste de sous-mixage audio
 	Add Caption at Playhead	Ajouter un sous-titre à la tête de lecture
