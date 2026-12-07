@@ -5730,6 +5730,15 @@ export.summary	Low	niska
 	Refine Amount	Količina doradbe
 	Refine Detail	Detalj doradbe
 	Refine Radius	Radijus doradbe
+# F10-C18: text warp and glow
+	Arc	Luk
+	Glow Blur	Zamućenje sjaja
+	Glow Opacity	Neprozirnost sjaja
+	Glow Size	Veličina sjaja
+	Perspective Distance	Udaljenost perspektive
+	Perspective Tilt	Nagib perspektive
+	Perspective Turn	Zakret perspektive
+	Text Warp	Iskrivljenje teksta
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray mapa (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, poglavlja iz oznaka poglavlja sekvence
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Ugađanje kvalitete

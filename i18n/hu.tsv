@@ -5767,6 +5767,15 @@ export.summary	Low	alacsony
 	Refine Amount	Finomítás mértéke
 	Refine Detail	Finomítás részletessége
 	Refine Radius	Finomítás sugara
+# F10-C18: text warp and glow
+	Arc	Körív
+	Glow Blur	Izzás elmosása
+	Glow Opacity	Izzás átlátszatlansága
+	Glow Size	Izzás mérete
+	Perspective Distance	Perspektíva távolsága
+	Perspective Tilt	Perspektíva dőlése
+	Perspective Turn	Perspektíva elfordulása
+	Text Warp	Szöveg torzítása
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray mappa (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, fejezetek a szekvencia Fejezet jelölőiből
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Minőségi hangolás

@@ -36,9 +36,21 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
-| A recipe library shipped with CFA4 | open | no recipe files are in the repository; the user picks a folder (the F1 licence checks decide what may enter it) |
+| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
 Tests: `cargo test -p cfa4-recipe` (acceptance tests, a deterministic mutation run of 4000 inputs
 and the folder-loading tests). Fuzz target: `recipe` in [`fuzz/`](../../fuzz/README.md).
+
+## F6a: transition recipes
+
+`recipe.applyTransition` (`crates/engine/src/recipes.rs`) applies a `transition` recipe across an edit.
+Open items registered with it:
+
+| Item | Status | Reason |
+|---|---|---|
+| Recipe duration is fixed by the recipe | open | the window is the recipe's `duration`; the default transition length of Settings is not used. A `duration` parameter that scales the steps would need a schema change (a plan change, needs the owner) |
+| Boundary keys are linear | accepted | where a curve is cut at a clip edge, the boundary key is linear, so an eased curve is slightly reshaped inside that clip |
+| Recipe transitions are clip keyframes, not `Transition` objects | by design | they appear as Motion/Opacity/Blur keyframes of the two clips, so they show no handle on the timeline edit point; the built-in transitions (`effects.applyTransition`) are unchanged |
+| Panel support (pick an edit point, bind from/to) | open | the Recipes panel binds `from` and `to` by the selected clips in slot order; an edit-point picker is not done |

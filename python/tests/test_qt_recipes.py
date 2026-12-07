@@ -186,6 +186,18 @@ def test_apply_sends_the_recipe_and_its_parameters(app: Any) -> None:
     assert sent == [("recipe.apply", {"recipe": "soft-title-rise", "params": {"distance": 120.0, "hold": SEC, "fade": True, "style": "soft"}})]
 
 
+def test_a_transition_recipe_is_applied_across_the_edit(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, params: sent.append((c, params)))
+    p.load_folder("/lib")
+    p.select("blur-in")
+    p.recipes = [{**r, "category": "transition"} if r["id"] == "blur-in" else r for r in p.recipes]
+    p.apply()
+    assert [c for c, _ in sent] == ["recipe.applyTransition"]
+
+
 def test_the_source_view_previews_the_edited_text(app: Any) -> None:
     e = FakeEngine()
     p = panel(e)

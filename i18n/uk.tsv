@@ -5711,6 +5711,15 @@
 	Refine Amount	Ступінь уточнення
 	Refine Detail	Деталізація уточнення
 	Refine Radius	Радіус уточнення
+# F10-C18: text warp and glow
+	Arc	Дуга
+	Glow Blur	Розмиття світіння
+	Glow Opacity	Непрозорість світіння
+	Glow Size	Розмір світіння
+	Perspective Distance	Відстань перспективи
+	Perspective Tilt	Нахил перспективи
+	Perspective Turn	Поворот перспективи
+	Text Warp	Викривлення тексту
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, розділи з маркерів розділів послідовності
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Налаштування якості

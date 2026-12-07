@@ -5730,6 +5730,15 @@ export.summary	Low	төмен
 	Refine Amount	Жетілдіру мөлшері
 	Refine Detail	Жетілдіру детальдары
 	Refine Radius	Жетілдіру радиусы
+# F10-C18: text warp and glow
+	Arc	Доға
+	Glow Blur	Жарқырау бұлыңғырлығы
+	Glow Opacity	Жарқырау мөлдірсіздігі
+	Glow Size	Жарқырау өлшемі
+	Perspective Distance	Перспектива қашықтығы
+	Perspective Tilt	Перспектива көлбеуі
+	Perspective Turn	Перспектива бұрылысы
+	Text Warp	Мәтінді қисайту
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray қалтасы (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, тараулар реттіліктің Тарау белгілерінен
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Сапаны баптау

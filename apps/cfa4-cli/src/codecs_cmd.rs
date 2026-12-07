@@ -273,6 +273,8 @@ const NOT_CODECS: &[&str] = &[
     "gstreamer",
     "interchange",
     "io-core",
+    "anc",
+    "capture",
     "isobmff",
     "live",
     "matroska",

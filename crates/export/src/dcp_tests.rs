@@ -1286,3 +1286,40 @@ fn subtitle_depth_of_a_stereoscopic_package() {
         assert_eq!(cfa4_captions::dcst::parse_reel(&xml).unwrap().document.cues.len(), 1);
     }
 }
+
+/// SD-05 (ST 428-10, ST 429-12): closed caption / closed subtitle in their own track file with
+/// the CPL's `ClosedCaption` / `ClosedSubtitle` element (ST 429-12 namespace) and a language;
+/// the open subtitles stay out unless asked for.
+#[test]
+fn closed_text_in_its_own_track_file() {
+    assert!(ExportSettings { format: Format::Dcp, dcp_closed_text: "braille".into(), ..Default::default() }.validate().is_err());
+    assert!(ExportSettings { format: Format::Dcp, dcp_closed_text: "caption".into(), ..Default::default() }.validate().is_err(), "needs a language");
+    for (kind, element) in [("caption", "ClosedCaption"), ("subtitle", "ClosedSubtitle")] {
+        let (p, seq, m) = project_with_captions();
+        let dir = tmp(&format!("closed-{kind}"));
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(10))),
+            dcp_language: "en-US".into(),
+            dcp_subtitle_language: "hu-HU".into(),
+            dcp_closed_text: kind.into(),
+            ..Default::default()
+        };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(r.extra_files.len(), 7, "{:?}: picture, sound, closed text, CPL, PKL, ASSETMAP, VOLINDEX", r.extra_files);
+        assert!(std::fs::read_dir(&dir).unwrap().all(|e| !e.unwrap().file_name().to_string_lossy().starts_with("sub_")), "no open subtitles");
+        let cc = std::fs::read(file(&dir, "cc_")).unwrap();
+        let tt = cfa4_mxf::open_timed_text(&cc).unwrap();
+        assert!(tt.warnings.is_empty(), "{:?}", tt.warnings);
+        assert!(tt.resources.is_empty(), "no font in a closed text track file");
+        let xml = String::from_utf8(tt.read_document(&cc).unwrap()).unwrap();
+        let reel = cfa4_captions::dcst::parse_reel(&xml).unwrap();
+        assert_eq!(reel.language.as_deref(), Some("hu-HU"));
+        assert_eq!(reel.document.cues.len(), 2, "the third cue starts after the range");
+        assert!(xml.contains("Vposition=\"20\"") && xml.contains("Vposition=\"10\""), "{xml}");
+        let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+        assert!(cpl.contains(&format!("<tt:{element} xmlns:tt=\"http://www.smpte-ra.org/schemas/429-12/2008/TT\">")), "{cpl}");
+        assert!(!cpl.contains("<MainSubtitle>"), "{cpl}");
+    }
+}

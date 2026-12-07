@@ -19,7 +19,7 @@
 pub mod ffi;
 mod sys;
 
-use crate::sources::{AudioKind, AudioRef, Device, DeviceKind, SourceEvent, SourceState, clamp_db};
+use crate::sources::{AudioKind, AudioRef, CameraSpec, Device, DeviceKind, SourceEvent, SourceState, camera_devices, clamp_db};
 use crate::{Frame, Result, StudioBackend, StudioError, VideoSettings};
 use std::ffi::CString;
 use std::path::{Path, PathBuf};
@@ -64,6 +64,12 @@ pub struct LibObsBackend {
     scene: Option<sys::Scene>,
     /// The running sound sources of the shown scene (S2b).
     audio: Vec<AudioEntry>,
+    /// The running cameras (S2c), kept across scenes: a V4L2 device opens once.
+    cameras: Vec<sys::Camera>,
+    /// What each camera of the shown scene reports.
+    camera_status: Vec<CameraStatus>,
+    /// Events that came from a scene change, handed over by `set_cameras`.
+    pending: Vec<SourceEvent>,
     started: bool,
     /// When the sound sources' devices were last looked for.
     last_presence: Instant,
@@ -90,7 +96,72 @@ struct AudioEntry {
     last_level: Instant,
 }
 
+/// A camera layer of the shown scene and how it is doing.
+struct CameraStatus {
+    spec: CameraSpec,
+    state: SourceState,
+    message: String,
+}
+
+/// Whether a camera's device is there now.
+fn camera_presence(spec: &CameraSpec) -> (SourceState, String) {
+    if spec.device.is_empty() {
+        (SourceState::Waiting, "no camera is chosen".into())
+    } else if std::path::Path::new(&spec.device).exists() {
+        (SourceState::Ok, String::new())
+    } else {
+        (SourceState::Lost, format!("the camera {} is not there", spec.device))
+    }
+}
+
 impl LibObsBackend {
+    /// Brings the camera pool to what `layers` show, before the scene is built from it. Returns
+    /// the ids of the cameras the scene no longer needs (stopped once it is shown), and in
+    /// `events` the state of every camera that is new or changed.
+    fn sync_cameras(&mut self, layers: &[crate::scene::LoadedLayer], events: &mut Vec<SourceEvent>) -> Vec<u64> {
+        let wanted: Vec<&CameraSpec> = layers.iter().filter_map(|l| l.camera.as_ref()).collect();
+        let mut status = Vec::with_capacity(wanted.len());
+        for spec in &wanted {
+            let (mut state, mut message) = camera_presence(spec);
+            if !spec.device.is_empty() {
+                let error = match self.cameras.iter().position(|c| c.spec.id == spec.id) {
+                    Some(i) if self.cameras[i].spec == **spec => None,
+                    // a new device or mode: the running source takes it (the device is never opened twice)
+                    Some(i) => self.api.update_camera(&mut self.cameras[i], spec).err(),
+                    None => match self.api.create_camera(spec) {
+                        Ok(c) => {
+                            self.cameras.push(c);
+                            None
+                        }
+                        Err(e) => Some(e),
+                    },
+                };
+                if let Some(e) = error {
+                    (state, message) = (SourceState::Error, e.to_string());
+                }
+            }
+            let old = self.camera_status.iter().find(|s| s.spec.id == spec.id);
+            if old.is_none_or(|o| o.spec != **spec || (o.state, &o.message) != (state, &message)) {
+                events.push(SourceEvent::Status { id: spec.id, state, message: message.clone() });
+            }
+            status.push(CameraStatus { spec: (*spec).clone(), state, message });
+        }
+        self.camera_status = status;
+        let keep = |id: u64| wanted.iter().any(|s| s.id == id && !s.device.is_empty());
+        self.cameras.iter().map(|c| c.spec.id).filter(|id| !keep(*id)).collect()
+    }
+
+    fn stop_cameras(&mut self, ids: &[u64]) {
+        let old = std::mem::take(&mut self.cameras);
+        for c in old {
+            if ids.contains(&c.spec.id) {
+                self.api.destroy_camera(c);
+            } else {
+                self.cameras.push(c);
+            }
+        }
+    }
+
     /// Whether the device of a sound source is there now: the state and message to report.
     fn audio_presence(&self, spec: &AudioRef) -> (SourceState, String) {
         match self.api.audio_devices(spec.kind) {
@@ -137,6 +208,9 @@ impl LibObsBackend {
             raw: None,
             scene: None,
             audio: Vec::new(),
+            cameras: Vec::new(),
+            camera_status: Vec::new(),
+            pending: Vec::new(),
             started: false,
             last_presence: Instant::now(),
             api,
@@ -192,11 +266,16 @@ impl StudioBackend for LibObsBackend {
     }
 
     fn set_scene(&mut self, scene: &crate::scene::LoadedScene) -> Result<()> {
-        let new = self.api.show_layers(&format!("CFA4 scene {}", scene.revision), &scene.layers)?;
+        let mut events = Vec::new();
+        let stale = self.sync_cameras(&scene.layers, &mut events);
+        let new = self.api.show_layers(&format!("CFA4 scene {}", scene.revision), &scene.layers, &self.cameras)?;
         if let Some(old) = self.scene.replace(new) {
             // already off the output: `show_layers` put the new scene there
             self.api.release_offscreen_scene(old);
         }
+        // the cameras only the old scene showed stop now that it is gone
+        self.stop_cameras(&stale);
+        self.pending.append(&mut events);
         Ok(())
     }
 
@@ -242,8 +321,13 @@ impl StudioBackend for LibObsBackend {
         events
     }
 
+    fn set_cameras(&mut self, _scene: &crate::scene::LoadedScene) -> Vec<SourceEvent> {
+        // `set_scene` already did it; this hands over what it found
+        std::mem::take(&mut self.pending)
+    }
+
     fn poll_sources(&mut self) -> Vec<SourceEvent> {
-        let mut events = Vec::new();
+        let mut events = std::mem::take(&mut self.pending);
         let now = Instant::now();
         for e in &mut self.audio {
             let Some(c) = &e.capture else { continue };
@@ -256,8 +340,30 @@ impl StudioBackend for LibObsBackend {
             events.push(SourceEvent::Level { id: e.spec.id, peak_db: clamp_db(peak), rms_db: clamp_db(rms) });
         }
         // the devices come and go: look again now and then
-        if !self.audio.is_empty() && now.duration_since(self.last_presence) >= PRESENCE_CHECK {
+        if (!self.audio.is_empty() || !self.camera_status.is_empty()) && now.duration_since(self.last_presence) >= PRESENCE_CHECK {
             self.last_presence = now;
+            for i in 0..self.camera_status.len() {
+                let spec = self.camera_status[i].spec.clone();
+                if self.camera_status[i].state == SourceState::Error {
+                    continue;
+                }
+                let (state, message) = camera_presence(&spec);
+                let was = self.camera_status[i].state;
+                if (was, &self.camera_status[i].message) == (state, &message) {
+                    continue;
+                }
+                // a camera that came back needs its device opened again
+                if state == SourceState::Ok
+                    && was == SourceState::Lost
+                    && let Some(c) = self.cameras.iter_mut().find(|c| c.spec.id == spec.id)
+                    && let Err(e) = self.api.update_camera(c, &spec)
+                {
+                    log::warn!("live studio: camera {}: {e}", spec.id);
+                }
+                self.camera_status[i].state = state;
+                self.camera_status[i].message = message.clone();
+                events.push(SourceEvent::Status { id: spec.id, state, message });
+            }
             let specs: Vec<AudioRef> = self.audio.iter().filter(|e| e.capture.is_some()).map(|e| e.spec.clone()).collect();
             for spec in specs {
                 let (state, message) = self.audio_presence(&spec);
@@ -276,10 +382,11 @@ impl StudioBackend for LibObsBackend {
         if !self.started {
             return Err(StudioError::Backend("libobs is not running".into()));
         }
-        self.api.audio_devices(match kind {
-            DeviceKind::AudioInput => AudioKind::Input,
-            DeviceKind::AudioOutput => AudioKind::Output,
-        })
+        match kind {
+            DeviceKind::AudioInput => self.api.audio_devices(AudioKind::Input),
+            DeviceKind::AudioOutput => self.api.audio_devices(AudioKind::Output),
+            DeviceKind::Camera => Ok(camera_devices(Path::new("/"))),
+        }
     }
 
     fn next_frame(&mut self, timeout: Duration) -> Result<Option<Frame>> {
@@ -298,6 +405,9 @@ impl StudioBackend for LibObsBackend {
         }
         if let Some(scene) = self.scene.take() {
             self.api.release_scene(scene);
+        }
+        for c in std::mem::take(&mut self.cameras) {
+            self.api.destroy_camera(c);
         }
         if self.started {
             self.api.shutdown();

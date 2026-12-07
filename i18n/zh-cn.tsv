@@ -5726,6 +5726,15 @@
 	Refine Amount	优化量
 	Refine Detail	优化细节
 	Refine Radius	优化半径
+# F10-C18: text warp and glow
+	Arc	弧形
+	Glow Blur	辉光模糊
+	Glow Opacity	辉光不透明度
+	Glow Size	辉光大小
+	Perspective Distance	透视距离
+	Perspective Tilt	透视倾斜
+	Perspective Turn	透视转动
+	Text Warp	文本变形
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, 章节来自序列的章节标记
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	画质调优

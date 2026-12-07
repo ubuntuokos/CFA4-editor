@@ -71,7 +71,7 @@ impl Tally {
 }
 
 fn is_subtitle(kind: AssetKind) -> bool {
-    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption)
+    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle)
 }
 
 /// What was read for one reel asset.

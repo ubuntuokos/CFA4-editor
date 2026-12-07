@@ -5738,6 +5738,15 @@
 	Refine Amount	Quantidade de refinamento
 	Refine Detail	Detalhe do refinamento
 	Refine Radius	Raio do refinamento
+# F10-C18: text warp and glow
+	Arc	Arco
+	Glow Blur	Desfoque do brilho difuso
+	Glow Opacity	Opacidade do brilho difuso
+	Glow Size	Tamanho do brilho difuso
+	Perspective Distance	Distância da perspectiva
+	Perspective Tilt	Inclinação da perspectiva
+	Perspective Turn	Giro da perspectiva
+	Text Warp	Deformação do texto
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Pasta Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, capítulos a partir dos marcadores de capítulo da sequência
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Ajuste de qualidade

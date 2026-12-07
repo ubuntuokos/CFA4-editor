@@ -5730,6 +5730,15 @@ export.summary	Low	χαμηλή
 	Refine Amount	Ποσότητα βελτίωσης
 	Refine Detail	Λεπτομέρεια βελτίωσης
 	Refine Radius	Ακτίνα βελτίωσης
+# F10-C18: text warp and glow
+	Arc	Τόξο
+	Glow Blur	Θόλωση λάμψης
+	Glow Opacity	Αδιαφάνεια λάμψης
+	Glow Size	Μέγεθος λάμψης
+	Perspective Distance	Απόσταση προοπτικής
+	Perspective Tilt	Κλίση προοπτικής
+	Perspective Turn	Περιστροφή προοπτικής
+	Text Warp	Παραμόρφωση κειμένου
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Φάκελος Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, κεφάλαια από τους δείκτες κεφαλαίων της ακολουθίας
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Ρύθμιση ποιότητας

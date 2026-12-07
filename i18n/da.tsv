@@ -5730,6 +5730,15 @@ export.summary	Low	lav
 	Refine Amount	Forfiningsmængde
 	Refine Detail	Forfiningsdetalje
 	Refine Radius	Forfiningsradius
+# F10-C18: text warp and glow
+	Arc	Bue
+	Glow Blur	Glødsløring
+	Glow Opacity	Glødens uigennemsigtighed
+	Glow Size	Glødstørrelse
+	Perspective Distance	Perspektivafstand
+	Perspective Tilt	Perspektivhældning
+	Perspective Turn	Perspektivdrejning
+	Text Warp	Tekstforvrængning
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-mappe (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, kapitler fra sekvensens kapitelmarkører
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Kvalitetsjustering

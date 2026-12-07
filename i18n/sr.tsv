@@ -5728,6 +5728,15 @@ export.summary	Low	низак
 	Refine Amount	Количина дораде
 	Refine Detail	Детаљ дораде
 	Refine Radius	Полупречник дораде
+# F10-C18: text warp and glow
+	Arc	Лук
+	Glow Blur	Замућење сјаја
+	Glow Opacity	Непрозирност сјаја
+	Glow Size	Величина сјаја
+	Perspective Distance	Удаљеност перспективе
+	Perspective Tilt	Нагиб перспективе
+	Perspective Turn	Заокрет перспективе
+	Text Warp	Искривљење текста
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray фасцикла (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, поглавља из маркера поглавља секвенце
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Подешавање квалитета

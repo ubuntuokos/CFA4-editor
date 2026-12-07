@@ -5731,6 +5731,15 @@ export.summary	Low	დაბალი
 	Refine Amount	დახვეწის რაოდენობა
 	Refine Detail	დახვეწის დეტალი
 	Refine Radius	დახვეწის რადიუსი
+# F10-C18: text warp and glow
+	Arc	რკალი
+	Glow Blur	ნათების გაბუნდოვნება
+	Glow Opacity	ნათების გაუმჭვირვალობა
+	Glow Size	ნათების ზომა
+	Perspective Distance	პერსპექტივის მანძილი
+	Perspective Tilt	პერსპექტივის დახრა
+	Perspective Turn	პერსპექტივის მობრუნება
+	Text Warp	ტექსტის დეფორმაცია
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray საქაღალდე (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, თავები მიმდევრობის თავის მარკერებიდან
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	ხარისხის რეგულირება

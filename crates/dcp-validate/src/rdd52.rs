@@ -20,7 +20,7 @@ use crate::rules::*;
 use crate::{Finding, Status};
 
 fn timed_text(k: AssetKind) -> bool {
-    matches!(k, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption)
+    matches!(k, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle)
 }
 
 fn track_file(k: AssetKind) -> bool {
@@ -32,6 +32,7 @@ fn track_file(k: AssetKind) -> bool {
             | AssetKind::MainSubtitle
             | AssetKind::MainCaption
             | AssetKind::MainClosedCaption
+            | AssetKind::ClosedSubtitle
             | AssetKind::AuxData
     )
 }

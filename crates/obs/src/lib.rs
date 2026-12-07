@@ -230,6 +230,21 @@ pub trait StudioBackend: Send {
             })
             .collect()
     }
+    /// Starts, keeps and stops the cameras of `scene` (S2c), after [`StudioBackend::set_scene`]
+    /// showed it: a camera that is unchanged keeps running. Returns the state of each camera that
+    /// is new or changed. The default says that the backend cannot capture.
+    fn set_cameras(&mut self, scene: &scene::LoadedScene) -> Vec<sources::SourceEvent> {
+        scene
+            .layers
+            .iter()
+            .filter_map(|l| l.camera.as_ref())
+            .map(|c| sources::SourceEvent::Status {
+                id: c.id,
+                state: sources::SourceState::Error,
+                message: format!("the {} backend cannot capture a camera; start the host with the libobs backend", self.name()),
+            })
+            .collect()
+    }
     /// What the capture sources report since the last call: levels (at most every 50 ms per
     /// source) and changes of state (a device that went or came back).
     fn poll_sources(&mut self) -> Vec<sources::SourceEvent> {

@@ -5730,6 +5730,15 @@ export.summary	Low	madal
 	Refine Amount	Täpsustuse hulk
 	Refine Detail	Täpsustuse detailid
 	Refine Radius	Täpsustuse raadius
+# F10-C18: text warp and glow
+	Arc	Kaar
+	Glow Blur	Kuma hägu
+	Glow Opacity	Kuma läbipaistmatus
+	Glow Size	Kuma suurus
+	Perspective Distance	Perspektiivi kaugus
+	Perspective Tilt	Perspektiivi kalle
+	Perspective Turn	Perspektiivi pööre
+	Text Warp	Teksti moonutus
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray kaust (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, peatükid järjestuse peatükimarkeritest
 	Blu-ray 1080p24	Blu-ray 1080p24
 	Quality tuning	Kvaliteedi häälestus

@@ -59,6 +59,7 @@ SECTIONS = (
     N_("Responsive Design - Position"),
     N_("Align and Transform"),
     N_("Text"),
+    N_("Text Warp"),
     N_("Shape"),
     N_("Appearance"),
 )
@@ -782,6 +783,8 @@ class GraphicEditor(QWidget):
             self._transform()
         if d.get("kind") == "text":
             self._text()
+            if self._section("Text Warp")[0]:
+                self._warp()
         if d.get("kind") == "shape" and self._section("Shape")[0]:
             row = self._row(tr("Shape"))
             self.choice(row, "shape", [str(x) for x in d.get("shapes") or []], 120)
@@ -1115,6 +1118,13 @@ class GraphicEditor(QWidget):
         self.check(row, "ligatures", tr("Ligatures"))
         row.addStretch(1)
 
+    def _warp(self) -> None:
+        """F10-C18: text along an arc and in perspective (vertical text is never warped)."""
+        self.number(tr("Arc"), "arc", 0.5, -360, 360, 0, " °")
+        self.number(tr("Perspective Tilt"), "persp_tilt", 0.25, -80, 80, 0, " °")
+        self.number(tr("Perspective Turn"), "persp_turn", 0.25, -80, 80, 0, " °")
+        self.number(tr("Perspective Distance"), "persp_distance", 2.0, 50, 100_000, 0, "")
+
     def _text_properties(self) -> None:
         layer = self.layer
         if layer is None:
@@ -1176,6 +1186,14 @@ class GraphicEditor(QWidget):
             self.number("   " + tr("Distance"), "shadow_distance", 0.5, 0, 1000, 0, "")
             self.number("   " + tr("Size"), "shadow_size", 0.5, 0, 1000, 0, "")
             self.number("   " + tr("Blur"), "shadow_blur", 0.5, 0, 1000, 0, "")
+        row = self._row(tr("Glow"))
+        self.check(row, "glow")
+        self.color(row, "glow_color")
+        row.addStretch(1)
+        if flag("glow"):
+            self.number("   " + tr("Opacity"), "glow_opacity", 0.5, 0, 100, 0, " %")
+            self.number("   " + tr("Size"), "glow_size", 0.5, 0, 1000, 0, "")
+            self.number("   " + tr("Blur"), "glow_blur", 0.5, 0, 1000, 0, "")
 
     def _template(self) -> None:
         tpl = self.data.get("template") or {}
