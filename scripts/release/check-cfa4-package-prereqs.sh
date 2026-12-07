@@ -139,10 +139,10 @@ if has appimage || has flatpak; then
     fail "CFA4_PYSIDE6_WHEELS must name a local wheelhouse with the pinned PySide6 6.12 wheels"
   else
     for wheel in pyside6_essentials pyside6_addons shiboken6; do
-      if compgen -G "$wheels/$wheel-6.12.0-*manylinux*x86_64.whl" >/dev/null; then
+      if compgen -G "$wheels/$wheel-6.12.1-*manylinux*x86_64.whl" >/dev/null; then
         echo "OK: $wheel wheel"
       else
-        fail "$wheel-6.12.0 manylinux x86_64 wheel missing from $wheels"
+        fail "$wheel-6.12.1 manylinux x86_64 wheel missing from $wheels"
       fi
     done
   fi
