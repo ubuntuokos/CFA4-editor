@@ -34,7 +34,19 @@ done
     let p = root.join("REDline");
     std::fs::write(&p, script).unwrap();
     std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
-    probe(&p).unwrap()
+    // A test thread that forks while this file is still open for writing leaves the script "busy"
+    // for a moment (ETXTBSY); starting it again a little later works.
+    let mut tries = 0;
+    loop {
+        match probe(&p) {
+            Ok(r) => return r,
+            Err(e) if tries < 50 && format!("{e:?}").contains("Text file busy") => {
+                tries += 1;
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Err(e) => panic!("{e:?}"),
+        }
+    }
 }
 
 fn clip(root: &Path) -> PathBuf {
