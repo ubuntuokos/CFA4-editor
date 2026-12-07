@@ -54,6 +54,8 @@ cfa4-mxf = { path = "../crates/mxf" }
 cfa4-ogg = { path = "../crates/ogg" }
 cfa4-st2110 = { path = "../crates/st2110" }
 cfa4-tta = { path = "../crates/tta" }
+cfa4-qcelp = { path = "../crates/qcelp" }
+cfa4-dsd = { path = "../crates/dsd" }
 cfa4-twinvq = { path = "../crates/twinvq" }
 cfa4-qdm2 = { path = "../crates/qdm2" }
 cfa4-qdmc = { path = "../crates/qdmc" }
@@ -175,6 +177,20 @@ bench = false
 [[bin]]
 name = "tta"
 path = "fuzz_targets/tta.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "qcelp"
+path = "fuzz_targets/qcelp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dsd"
+path = "fuzz_targets/dsd.rs"
 test = false
 doc = false
 bench = false

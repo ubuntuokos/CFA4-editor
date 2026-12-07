@@ -157,6 +157,20 @@ pub fn tta(data: &[u8]) {
     }
 }
 
+pub fn qcelp(data: &[u8]) {
+    if let Ok(f) = cfa4_qcelp::decode_file(data) {
+        std::hint::black_box(f);
+    }
+}
+
+/// DSF and DSDIFF: the reader with a PCM cap of 1 Mi samples (the decimation is the slow part), then
+/// the decimation of what it accepted.
+pub fn dsd(data: &[u8]) {
+    if let Ok(d) = cfa4_dsd::read_within(data, 1 << 20) {
+        let _ = std::hint::black_box(cfa4_dsd::decimate::to_pcm(&d));
+    }
+}
+
 pub fn amr(data: &[u8]) {
     if let Ok(f) = cfa4_amr::decode_file(data) {
         std::hint::black_box(f);
@@ -1169,6 +1183,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("ogg", "cfa4-ogg", ogg),
     ("st2110", "cfa4-st2110", st2110),
     ("tta", "cfa4-tta", tta),
+    ("qcelp", "cfa4-qcelp", qcelp),
+    ("dsd", "cfa4-dsd", dsd),
     ("twinvq", "cfa4-twinvq", twinvq),
     ("amr", "cfa4-amr", amr),
     ("av2", "cfa4-av2", av2),
