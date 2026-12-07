@@ -5174,6 +5174,8 @@
 	{n} regions removed	{n} Bereiche entfernt
 	{n} silent regions, {s} s in all	{n} stille Bereiche, insgesamt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Difference Matte	Differenzmaske
+	Clean Plate	Referenzhintergrund
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, Stereo-1-Bit-DSD mit 2,8224 MHz (SACD-Rate)

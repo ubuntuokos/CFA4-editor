@@ -5169,6 +5169,8 @@ export.summary	Low	låg
 	{n} regions removed	{n} regioner borttagna
 	{n} silent regions, {s} s in all	{n} tysta regioner, totalt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lång
+	Difference Matte	Differensmatt
+	Clean Plate	Ren bakgrund
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)

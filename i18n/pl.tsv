@@ -5167,6 +5167,8 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	Difference Matte	Maska różnicowa
+	Clean Plate	Czyste tło
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitowe DSD przy 2,8224 MHz (częstotliwość SACD)

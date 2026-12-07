@@ -5176,6 +5176,8 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	Difference Matte	差分マット
+	Clean Plate	クリーンプレート
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)

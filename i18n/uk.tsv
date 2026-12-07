@@ -5150,6 +5150,8 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	Difference Matte	Маска різниці
+	Clean Plate	Чистий фон
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-бітний DSD на 2,8224 МГц (частота SACD)

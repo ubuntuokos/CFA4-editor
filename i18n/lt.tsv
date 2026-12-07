@@ -5170,6 +5170,8 @@ export.summary	Low	žema
 	{n} regions removed	Pašalinta sričių: {n}
 	{n} silent regions, {s} s in all	Tylos sričių: {n}, iš viso {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
+	Difference Matte	Skirtumo kaukė
+	Clean Plate	Švarus fonas
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bito DSD 2,8224 MHz dažniu (SACD dažnis)
