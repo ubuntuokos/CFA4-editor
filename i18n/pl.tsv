@@ -5300,3 +5300,53 @@ export.summary	Low	niska
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Wyjścia: {outputs}, wejścia: {inputs}
 	no driver	brak sterownika
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitora = {n} piksel(e) ekranu
+	Auto-save	Autozapis
+	CFA4 keeps none of its files here.	CFA4 nie przechowuje tu żadnych swoich plików.
+	CFA4 warns below {size} free.	CFA4 ostrzega poniżej {size} wolnego miejsca.
+	CFA4's own display settings are on the Color page.	Własne ustawienia wyświetlania CFA4 są na stronie Kolor.
+	Color management	Zarządzanie kolorem
+	Display {n}	Ekran {n}
+	Displays	Ekrany
+	Displays…	Ekrany…
+	File system	System plików
+	Free	Wolne
+	Full-screen playback	Odtwarzanie pełnoekranowe
+	Low on space: {free} free on {root}.	Mało miejsca: {free} wolne na {root}.
+	Manufacturer	Producent
+	Media cache	Pamięć podręczna multimediów
+	Media cache database	Baza danych pamięci podręcznej multimediów
+	Monitor pixels	Piksele monitora
+	Mount point	Punkt montowania
+	No file system found.	Nie znaleziono systemu plików.
+	Not known	Nieznane
+	Open project	Otwarty projekt
+	Physical size	Rozmiar fizyczny
+	Pixel density	Gęstość pikseli
+	Primary	Główny
+	Read-only	Tylko do odczytu
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Tylko do odczytu: ekrany zgłaszane przez system. CFA4 nie zmienia tu żadnych ustawień wyświetlania.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Tylko do odczytu: zamontowane systemy plików i miejsca, w których CFA4 trzyma swoje pliki. CFA4 nic tu nie zmienia na dyskach.
+	Reading the displays failed: {error}	Nie udało się odczytać ekranów: {error}
+	Reading the mounted file systems failed: {error}	Nie udało się odczytać zamontowanych systemów plików: {error}
+	Refresh rate	Częstotliwość odświeżania
+	Resolution	Rozdzielczość
+	Serial number	Numer seryjny
+	Smaller than {w} × {h}	Mniejszy niż {w} × {h}
+	Storage Devices	Urządzenia pamięci masowej
+	Storage Devices…	Urządzenia pamięci masowej…
+	Suitable	Odpowiedni
+	The display is gone.	Ekran nie jest już podłączony.
+	The file system is gone.	System plików nie jest już zamontowany.
+	The media cache disk is read-only.	Dysk pamięci podręcznej multimediów jest tylko do odczytu.
+	The system reports no display.	System nie zgłasza żadnego ekranu.
+	This file system is read-only: CFA4 cannot write its files here.	Ten system plików jest tylko do odczytu: CFA4 nie może tu zapisywać swoich plików.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Położenie pamięci podręcznej multimediów i jej maksymalny rozmiar ustawia się na stronie Pamięć podręczna multimediów.
+	read-only	tylko do odczytu
+	{count} display(s) found	Znalezione ekrany: {count}
+	{count} display(s), primary: {name}	Ekrany: {count}, główny: {name}
+	{count} file system(s)	Systemy plików: {count}
+	{count} file system(s) found	Znalezione systemy plików: {count}
+	{free} free on the media cache disk	{free} wolne na dysku pamięci podręcznej multimediów
+	{size} free	{size} wolne

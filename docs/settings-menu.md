@@ -101,6 +101,21 @@ The common device page (`python/cfa4_qt/panels/device_page.py`) lists the device
 shows tabs on the right (Details, Capabilities, Drivers, Diagnostics); Accelerators is the first
 page built on it and keeps its two tables on the Capabilities tab.
 
+## Displays and Storage Devices (CFA4-SETTINGS-HW-004)
+
+Two read-only device pages after Accelerators. **Displays** lists `QGuiApplication.screens()`
+(Wayland and X11; it follows screens being plugged in and out): Details (name, manufacturer, model,
+serial number, resolution in device pixels, refresh rate, physical size, pixel density, scaling,
+position), Capabilities (full-screen playback from 1280 × 720, how many display pixels one monitor
+pixel takes, whether Color management is on; HDR is "not known" because Qt does not report it),
+Settings (a link to the Color page) and Diagnostics (a timestamped log). **Storage Devices** lists
+`QStorageInfo.mountedVolumes()` without pseudo file systems (`proc`, `tmpfs`, `overlay`, `squashfs`,
+portal and snap mounts…): Details, Capabilities (which CFA4 locations are on the disk: media cache,
+its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
+`project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
+is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
+The Overview gets a row for each.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -119,7 +134,7 @@ Accelerators and Decoding & Encoding link here when a group or a driver is missi
 ## Later phases
 
 Devices
-(cameras, storage, monitors, drawing tablets), Local AI models, Publishing & providers, and the
+(cameras, drawing tablets), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -136,7 +151,11 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`,
 `settings.overview`, `settings.overview.<page>`, `settings.overview.<page>.summary|warning|open`,
 `settings.accelerators.page`, `settings.accelerators.page.list|tabs`, `settings.accelerators.page.tab.<key>`,
-`settings.accelerators.details|driver|notes|driversLink`.
+`settings.accelerators.details|driver|notes|driversLink`,
+`settings.displays.page`, `settings.displays.page.list|tabs|empty`, `settings.displays.page.tab.<key>`,
+`settings.displays.refresh|details|capabilities|log|colorLink`,
+`settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
+`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`.
 
 ## Tests
 

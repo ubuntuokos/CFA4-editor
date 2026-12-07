@@ -5299,3 +5299,53 @@ export.summary	Low	低
 	{gpus} GPU, {npus} NPU	{gpus} 個 GPU，{npus} 個 NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} 個輸出，{inputs} 個輸入
 	no driver	無驅動程式
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	監看器 1 像素 = 顯示器 {n} 像素
+	Auto-save	自動儲存
+	CFA4 keeps none of its files here.	CFA4 未在此處存放任何檔案。
+	CFA4 warns below {size} free.	可用空間低於 {size} 時 CFA4 會發出警告。
+	CFA4's own display settings are on the Color page.	CFA4 本身的顯示設定位於「色彩」頁面。
+	Color management	色彩管理
+	Display {n}	顯示器 {n}
+	Displays	顯示器
+	Displays…	顯示器…
+	File system	檔案系統
+	Free	可用
+	Full-screen playback	全螢幕播放
+	Low on space: {free} free on {root}.	空間不足：{root} 上可用 {free}。
+	Manufacturer	製造商
+	Media cache	媒體快取
+	Media cache database	媒體快取資料庫
+	Monitor pixels	監看器像素
+	Mount point	掛載點
+	No file system found.	找不到檔案系統。
+	Not known	未知
+	Open project	已開啟的專案
+	Physical size	實體尺寸
+	Pixel density	像素密度
+	Primary	主要
+	Read-only	唯讀
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	唯讀：系統回報的顯示器。CFA4 不會在此變更任何顯示設定。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	唯讀：已掛載的檔案系統以及 CFA4 存放檔案的位置。CFA4 不會在此變更磁碟上的任何內容。
+	Reading the displays failed: {error}	讀取顯示器失敗：{error}
+	Reading the mounted file systems failed: {error}	讀取已掛載的檔案系統失敗：{error}
+	Refresh rate	更新率
+	Resolution	解析度
+	Serial number	序號
+	Smaller than {w} × {h}	小於 {w} × {h}
+	Storage Devices	儲存裝置
+	Storage Devices…	儲存裝置…
+	Suitable	適合
+	The display is gone.	顯示器已中斷連線。
+	The file system is gone.	檔案系統已不再掛載。
+	The media cache disk is read-only.	媒體快取所在磁碟為唯讀。
+	The system reports no display.	系統未回報任何顯示器。
+	This file system is read-only: CFA4 cannot write its files here.	此檔案系統為唯讀：CFA4 無法在此寫入檔案。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	媒體快取的位置與最大大小在「媒體快取」頁面中設定。
+	read-only	唯讀
+	{count} display(s) found	找到 {count} 個顯示器
+	{count} display(s), primary: {name}	{count} 個顯示器，主要：{name}
+	{count} file system(s)	{count} 個檔案系統
+	{count} file system(s) found	找到 {count} 個檔案系統
+	{free} free on the media cache disk	媒體快取磁碟可用 {free}
+	{size} free	可用 {size}

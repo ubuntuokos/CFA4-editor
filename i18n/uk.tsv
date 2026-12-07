@@ -5283,3 +5283,53 @@
 	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
 	{outputs} output(s), {inputs} input(s)	Виходів: {outputs}, входів: {inputs}
 	no driver	немає драйвера
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 піксель монітора = {n} пікс. екрана
+	Auto-save	Автозбереження
+	CFA4 keeps none of its files here.	CFA4 не зберігає тут своїх файлів.
+	CFA4 warns below {size} free.	CFA4 попереджає, коли вільно менше {size}.
+	CFA4's own display settings are on the Color page.	Власні налаштування відображення CFA4 містяться на сторінці «Колір».
+	Color management	Керування кольором
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Вільно
+	Full-screen playback	Повноекранне відтворення
+	Low on space: {free} free on {root}.	Мало місця: вільно {free} на {root}.
+	Manufacturer	Виробник
+	Media cache	Кеш медіа
+	Media cache database	База даних кешу медіа
+	Monitor pixels	Пікселі монітора
+	Mount point	Точка монтування
+	No file system found.	Файлових систем не знайдено.
+	Not known	Невідомо
+	Open project	Відкритий проєкт
+	Physical size	Фізичний розмір
+	Pixel density	Щільність пікселів
+	Primary	Основний
+	Read-only	Лише читання
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Лише читання: екрани, про які повідомляє система. CFA4 не змінює тут жодних налаштувань відображення.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Лише читання: змонтовані файлові системи та місця, де CFA4 зберігає свої файли. CFA4 нічого не змінює тут на дисках.
+	Reading the displays failed: {error}	Не вдалося прочитати екрани: {error}
+	Reading the mounted file systems failed: {error}	Не вдалося прочитати змонтовані файлові системи: {error}
+	Refresh rate	Частота оновлення
+	Resolution	Роздільна здатність
+	Serial number	Серійний номер
+	Smaller than {w} × {h}	Менше за {w} × {h}
+	Storage Devices	Пристрої зберігання
+	Storage Devices…	Пристрої зберігання…
+	Suitable	Придатний
+	The display is gone.	Екран більше не під'єднано.
+	The file system is gone.	Файлову систему більше не змонтовано.
+	The media cache disk is read-only.	Диск кешу медіа доступний лише для читання.
+	The system reports no display.	Система не повідомляє про жоден екран.
+	This file system is read-only: CFA4 cannot write its files here.	Ця файлова система доступна лише для читання: CFA4 не може записувати сюди свої файли.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Де розташований кеш медіа і до якого розміру він може зростати, задається на сторінці «Кеш медіа».
+	read-only	лише читання
+	{count} display(s) found	Знайдено екранів: {count}
+	{count} display(s), primary: {name}	Екранів: {count}, основний: {name}
+	{count} file system(s)	Файлових систем: {count}
+	{count} file system(s) found	Знайдено файлових систем: {count}
+	{free} free on the media cache disk	{free} вільно на диску кешу медіа
+	{size} free	{size} вільно

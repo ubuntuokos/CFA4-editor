@@ -5302,3 +5302,53 @@ export.summary	Low	nizak
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Izlaza: {outputs}, ulaza: {inputs}
 	no driver	bez drajvera
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitora = {n} piksela ekrana
+	Auto-save	Automatsko čuvanje
+	CFA4 keeps none of its files here.	CFA4 ovde ne čuva nijednu svoju datoteku.
+	CFA4 warns below {size} free.	CFA4 upozorava ispod {size} slobodnog prostora.
+	CFA4's own display settings are on the Color page.	Sopstvena podešavanja prikaza CFA4 nalaze se na stranici Boja.
+	Color management	Upravljanje bojama
+	Display {n}	Ekran {n}
+	Displays	Ekrani
+	Displays…	Ekrani…
+	File system	Sistem datoteka
+	Free	Slobodno
+	Full-screen playback	Reprodukcija preko celog ekrana
+	Low on space: {free} free on {root}.	Malo prostora: {free} slobodno na {root}.
+	Manufacturer	Proizvođač
+	Media cache	Keš medija
+	Media cache database	Baza podataka keša medija
+	Monitor pixels	Pikseli monitora
+	Mount point	Tačka montiranja
+	No file system found.	Nije pronađen sistem datoteka.
+	Not known	Nepoznato
+	Open project	Otvoreni projekat
+	Physical size	Fizička veličina
+	Pixel density	Gustina piksela
+	Primary	Primarni
+	Read-only	Samo za čitanje
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Samo za čitanje: ekrani koje sistem prijavljuje. CFA4 ovde ne menja nijedno podešavanje prikaza.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Samo za čitanje: montirani sistemi datoteka i gde CFA4 čuva svoje datoteke. CFA4 ovde ništa ne menja na diskovima.
+	Reading the displays failed: {error}	Čitanje ekrana nije uspelo: {error}
+	Reading the mounted file systems failed: {error}	Čitanje montiranih sistema datoteka nije uspelo: {error}
+	Refresh rate	Učestalost osvežavanja
+	Resolution	Rezolucija
+	Serial number	Serijski broj
+	Smaller than {w} × {h}	Manji od {w} × {h}
+	Storage Devices	Uređaji za skladištenje
+	Storage Devices…	Uređaji za skladištenje…
+	Suitable	Pogodan
+	The display is gone.	Ekran više nije povezan.
+	The file system is gone.	Sistem datoteka više nije montiran.
+	The media cache disk is read-only.	Disk keša medija je samo za čitanje.
+	The system reports no display.	Sistem ne prijavljuje nijedan ekran.
+	This file system is read-only: CFA4 cannot write its files here.	Ovaj sistem datoteka je samo za čitanje: CFA4 ovde ne može da piše svoje datoteke.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Gde se nalazi keš medija i koliko sme da naraste podešava se na stranici Keš medija.
+	read-only	samo za čitanje
+	{count} display(s) found	Pronađeni ekrani: {count}
+	{count} display(s), primary: {name}	Ekrani: {count}, primarni: {name}
+	{count} file system(s)	Sistemi datoteka: {count}
+	{count} file system(s) found	Pronađeni sistemi datoteka: {count}
+	{free} free on the media cache disk	{free} slobodno na disku keša medija
+	{size} free	{size} slobodno

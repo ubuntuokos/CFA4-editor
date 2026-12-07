@@ -5305,3 +5305,53 @@
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} sortie(s), {inputs} entrée(s)
 	no driver	aucun pilote
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 pixel du moniteur = {n} pixel(s) de l'écran
+	Auto-save	Enregistrement automatique
+	CFA4 keeps none of its files here.	CFA4 ne conserve aucun de ses fichiers ici.
+	CFA4 warns below {size} free.	CFA4 avertit en dessous de {size} libres.
+	CFA4's own display settings are on the Color page.	Les réglages d'affichage propres à CFA4 se trouvent sur la page Couleur.
+	Color management	Gestion des couleurs
+	Display {n}	Écran {n}
+	Displays	Écrans
+	Displays…	Écrans…
+	File system	Système de fichiers
+	Free	Libre
+	Full-screen playback	Lecture plein écran
+	Low on space: {free} free on {root}.	Espace insuffisant : {free} libres sur {root}.
+	Manufacturer	Fabricant
+	Media cache	Cache des médias
+	Media cache database	Base de données du cache des médias
+	Monitor pixels	Pixels du moniteur
+	Mount point	Point de montage
+	No file system found.	Aucun système de fichiers trouvé.
+	Not known	Inconnu
+	Open project	Projet ouvert
+	Physical size	Taille physique
+	Pixel density	Densité de pixels
+	Primary	Principal
+	Read-only	Lecture seule
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Lecture seule : les écrans signalés par le système. CFA4 ne modifie ici aucun réglage d'affichage.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Lecture seule : les systèmes de fichiers montés et l'emplacement des fichiers de CFA4. CFA4 ne modifie rien sur les disques ici.
+	Reading the displays failed: {error}	Échec de la lecture des écrans : {error}
+	Reading the mounted file systems failed: {error}	Échec de la lecture des systèmes de fichiers montés : {error}
+	Refresh rate	Fréquence de rafraîchissement
+	Resolution	Résolution
+	Serial number	Numéro de série
+	Smaller than {w} × {h}	Plus petit que {w} × {h}
+	Storage Devices	Périphériques de stockage
+	Storage Devices…	Périphériques de stockage…
+	Suitable	Adapté
+	The display is gone.	L'écran n'est plus connecté.
+	The file system is gone.	Le système de fichiers n'est plus monté.
+	The media cache disk is read-only.	Le disque du cache des médias est en lecture seule.
+	The system reports no display.	Le système ne signale aucun écran.
+	This file system is read-only: CFA4 cannot write its files here.	Ce système de fichiers est en lecture seule : CFA4 ne peut pas y écrire ses fichiers.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	L'emplacement du cache des médias et sa taille maximale se règlent sur la page Cache des médias.
+	read-only	lecture seule
+	{count} display(s) found	{count} écran(s) trouvé(s)
+	{count} display(s), primary: {name}	{count} écran(s), principal : {name}
+	{count} file system(s)	{count} système(s) de fichiers
+	{count} file system(s) found	{count} système(s) de fichiers trouvé(s)
+	{free} free on the media cache disk	{free} libres sur le disque du cache des médias
+	{size} free	{size} libres

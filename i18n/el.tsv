@@ -5302,3 +5302,53 @@ export.summary	Low	χαμηλή
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} έξοδοι, {inputs} είσοδοι
 	no driver	χωρίς οδηγό
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 εικονοστοιχείο οθόνης παρακολούθησης = {n} εικονοστοιχεία οθόνης
+	Auto-save	Αυτόματη αποθήκευση
+	CFA4 keeps none of its files here.	Το CFA4 δεν κρατά εδώ κανένα αρχείο του.
+	CFA4 warns below {size} free.	Το CFA4 προειδοποιεί κάτω από {size} ελεύθερα.
+	CFA4's own display settings are on the Color page.	Οι ρυθμίσεις προβολής του ίδιου του CFA4 βρίσκονται στη σελίδα Χρώμα.
+	Color management	Διαχείριση χρωμάτων
+	Display {n}	Οθόνη {n}
+	Displays	Οθόνες
+	Displays…	Οθόνες…
+	File system	Σύστημα αρχείων
+	Free	Ελεύθερα
+	Full-screen playback	Αναπαραγωγή σε πλήρη οθόνη
+	Low on space: {free} free on {root}.	Λίγος χώρος: {free} ελεύθερα στο {root}.
+	Manufacturer	Κατασκευαστής
+	Media cache	Κρυφή μνήμη πολυμέσων
+	Media cache database	Βάση δεδομένων κρυφής μνήμης πολυμέσων
+	Monitor pixels	Εικονοστοιχεία παρακολούθησης
+	Mount point	Σημείο προσάρτησης
+	No file system found.	Δεν βρέθηκε σύστημα αρχείων.
+	Not known	Άγνωστο
+	Open project	Ανοιχτό έργο
+	Physical size	Φυσικό μέγεθος
+	Pixel density	Πυκνότητα εικονοστοιχείων
+	Primary	Κύρια
+	Read-only	Μόνο για ανάγνωση
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Μόνο για ανάγνωση: οι οθόνες που αναφέρει το σύστημα. Το CFA4 δεν αλλάζει εδώ καμία ρύθμιση προβολής.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Μόνο για ανάγνωση: τα προσαρτημένα συστήματα αρχείων και πού κρατά το CFA4 τα αρχεία του. Το CFA4 δεν αλλάζει τίποτα στους δίσκους εδώ.
+	Reading the displays failed: {error}	Η ανάγνωση των οθονών απέτυχε: {error}
+	Reading the mounted file systems failed: {error}	Η ανάγνωση των προσαρτημένων συστημάτων αρχείων απέτυχε: {error}
+	Refresh rate	Ρυθμός ανανέωσης
+	Resolution	Ανάλυση
+	Serial number	Σειριακός αριθμός
+	Smaller than {w} × {h}	Μικρότερη από {w} × {h}
+	Storage Devices	Συσκευές αποθήκευσης
+	Storage Devices…	Συσκευές αποθήκευσης…
+	Suitable	Κατάλληλη
+	The display is gone.	Η οθόνη δεν είναι πλέον συνδεδεμένη.
+	The file system is gone.	Το σύστημα αρχείων δεν είναι πλέον προσαρτημένο.
+	The media cache disk is read-only.	Ο δίσκος της κρυφής μνήμης πολυμέσων είναι μόνο για ανάγνωση.
+	The system reports no display.	Το σύστημα δεν αναφέρει καμία οθόνη.
+	This file system is read-only: CFA4 cannot write its files here.	Αυτό το σύστημα αρχείων είναι μόνο για ανάγνωση: το CFA4 δεν μπορεί να γράψει εδώ τα αρχεία του.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Η θέση της κρυφής μνήμης πολυμέσων και το μέγιστο μέγεθός της ορίζονται στη σελίδα Κρυφή μνήμη πολυμέσων.
+	read-only	μόνο για ανάγνωση
+	{count} display(s) found	Βρέθηκαν οθόνες: {count}
+	{count} display(s), primary: {name}	Οθόνες: {count}, κύρια: {name}
+	{count} file system(s)	Συστήματα αρχείων: {count}
+	{count} file system(s) found	Βρέθηκαν συστήματα αρχείων: {count}
+	{free} free on the media cache disk	{free} ελεύθερα στον δίσκο της κρυφής μνήμης πολυμέσων
+	{size} free	{size} ελεύθερα

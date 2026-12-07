@@ -5300,3 +5300,53 @@ export.summary	Low	thấp
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} đầu ra, {inputs} đầu vào
 	no driver	không có trình điều khiển
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 điểm ảnh màn hình theo dõi = {n} điểm ảnh màn hình
+	Auto-save	Tự động lưu
+	CFA4 keeps none of its files here.	CFA4 không lưu tệp nào của mình ở đây.
+	CFA4 warns below {size} free.	CFA4 cảnh báo khi còn trống dưới {size}.
+	CFA4's own display settings are on the Color page.	Cài đặt hiển thị riêng của CFA4 nằm ở trang Màu.
+	Color management	Quản lý màu
+	Display {n}	Màn hình {n}
+	Displays	Màn hình
+	Displays…	Màn hình…
+	File system	Hệ thống tệp
+	Free	Còn trống
+	Full-screen playback	Phát toàn màn hình
+	Low on space: {free} free on {root}.	Sắp hết dung lượng: còn trống {free} trên {root}.
+	Manufacturer	Nhà sản xuất
+	Media cache	Bộ nhớ đệm phương tiện
+	Media cache database	Cơ sở dữ liệu bộ nhớ đệm phương tiện
+	Monitor pixels	Điểm ảnh màn hình theo dõi
+	Mount point	Điểm gắn kết
+	No file system found.	Không tìm thấy hệ thống tệp.
+	Not known	Không rõ
+	Open project	Dự án đang mở
+	Physical size	Kích thước vật lý
+	Pixel density	Mật độ điểm ảnh
+	Primary	Chính
+	Read-only	Chỉ đọc
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Chỉ đọc: các màn hình hệ thống báo cáo. CFA4 không thay đổi cài đặt hiển thị nào ở đây.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Chỉ đọc: các hệ thống tệp đã gắn kết và nơi CFA4 lưu tệp. CFA4 không thay đổi gì trên đĩa ở đây.
+	Reading the displays failed: {error}	Không đọc được danh sách màn hình: {error}
+	Reading the mounted file systems failed: {error}	Không đọc được các hệ thống tệp đã gắn kết: {error}
+	Refresh rate	Tần số làm mới
+	Resolution	Độ phân giải
+	Serial number	Số sê-ri
+	Smaller than {w} × {h}	Nhỏ hơn {w} × {h}
+	Storage Devices	Thiết bị lưu trữ
+	Storage Devices…	Thiết bị lưu trữ…
+	Suitable	Phù hợp
+	The display is gone.	Màn hình không còn được kết nối.
+	The file system is gone.	Hệ thống tệp không còn được gắn kết.
+	The media cache disk is read-only.	Đĩa của bộ nhớ đệm phương tiện chỉ đọc.
+	The system reports no display.	Hệ thống không báo cáo màn hình nào.
+	This file system is read-only: CFA4 cannot write its files here.	Hệ thống tệp này chỉ đọc: CFA4 không thể ghi tệp vào đây.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Vị trí bộ nhớ đệm phương tiện và dung lượng tối đa được đặt ở trang Bộ nhớ đệm phương tiện.
+	read-only	chỉ đọc
+	{count} display(s) found	Tìm thấy {count} màn hình
+	{count} display(s), primary: {name}	{count} màn hình, chính: {name}
+	{count} file system(s)	{count} hệ thống tệp
+	{count} file system(s) found	Tìm thấy {count} hệ thống tệp
+	{free} free on the media cache disk	Còn trống {free} trên đĩa bộ nhớ đệm phương tiện
+	{size} free	Còn trống {size}

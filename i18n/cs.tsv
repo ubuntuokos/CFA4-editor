@@ -5300,3 +5300,53 @@ export.summary	Low	nízká
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Výstupy: {outputs}, vstupy: {inputs}
 	no driver	bez ovladače
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 pixel monitoru = {n} pixel(ů) displeje
+	Auto-save	Automatické ukládání
+	CFA4 keeps none of its files here.	CFA4 zde neukládá žádné své soubory.
+	CFA4 warns below {size} free.	CFA4 upozorní pod {size} volného místa.
+	CFA4's own display settings are on the Color page.	Vlastní nastavení zobrazení CFA4 jsou na stránce Barva.
+	Color management	Správa barev
+	Display {n}	Displej {n}
+	Displays	Displeje
+	Displays…	Displeje…
+	File system	Souborový systém
+	Free	Volné
+	Full-screen playback	Přehrávání na celou obrazovku
+	Low on space: {free} free on {root}.	Málo místa: {free} volných na {root}.
+	Manufacturer	Výrobce
+	Media cache	Mezipaměť médií
+	Media cache database	Databáze mezipaměti médií
+	Monitor pixels	Pixely monitoru
+	Mount point	Přípojný bod
+	No file system found.	Nenalezen žádný souborový systém.
+	Not known	Neznámé
+	Open project	Otevřený projekt
+	Physical size	Fyzická velikost
+	Pixel density	Hustota pixelů
+	Primary	Primární
+	Read-only	Jen pro čtení
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Jen pro čtení: displeje hlášené systémem. CFA4 zde nemění žádné nastavení zobrazení.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Jen pro čtení: připojené souborové systémy a kde CFA4 uchovává své soubory. CFA4 zde na discích nic nemění.
+	Reading the displays failed: {error}	Čtení displejů selhalo: {error}
+	Reading the mounted file systems failed: {error}	Čtení připojených souborových systémů selhalo: {error}
+	Refresh rate	Obnovovací frekvence
+	Resolution	Rozlišení
+	Serial number	Sériové číslo
+	Smaller than {w} × {h}	Menší než {w} × {h}
+	Storage Devices	Úložná zařízení
+	Storage Devices…	Úložná zařízení…
+	Suitable	Vhodný
+	The display is gone.	Displej již není připojen.
+	The file system is gone.	Souborový systém již není připojen.
+	The media cache disk is read-only.	Disk mezipaměti médií je jen pro čtení.
+	The system reports no display.	Systém nehlásí žádný displej.
+	This file system is read-only: CFA4 cannot write its files here.	Tento souborový systém je jen pro čtení: CFA4 sem nemůže zapisovat své soubory.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Umístění mezipaměti médií a její maximální velikost se nastavují na stránce Mezipaměť médií.
+	read-only	jen pro čtení
+	{count} display(s) found	Nalezené displeje: {count}
+	{count} display(s), primary: {name}	Displeje: {count}, primární: {name}
+	{count} file system(s)	Souborové systémy: {count}
+	{count} file system(s) found	Nalezené souborové systémy: {count}
+	{free} free on the media cache disk	{free} volných na disku mezipaměti médií
+	{size} free	{size} volných

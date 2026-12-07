@@ -5300,3 +5300,53 @@ export.summary	Low	laag
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} uitgang(en), {inputs} ingang(en)
 	no driver	geen stuurprogramma
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} schermpixel(s)
+	Auto-save	Automatisch opslaan
+	CFA4 keeps none of its files here.	CFA4 bewaart hier geen van zijn bestanden.
+	CFA4 warns below {size} free.	CFA4 waarschuwt onder {size} vrij.
+	CFA4's own display settings are on the Color page.	De eigen weergave-instellingen van CFA4 staan op de pagina Kleur.
+	Color management	Kleurbeheer
+	Display {n}	Scherm {n}
+	Displays	Schermen
+	Displays…	Schermen…
+	File system	Bestandssysteem
+	Free	Vrij
+	Full-screen playback	Afspelen op volledig scherm
+	Low on space: {free} free on {root}.	Weinig ruimte: {free} vrij op {root}.
+	Manufacturer	Fabrikant
+	Media cache	Mediacache
+	Media cache database	Database van de mediacache
+	Monitor pixels	Monitorpixels
+	Mount point	Koppelpunt
+	No file system found.	Geen bestandssysteem gevonden.
+	Not known	Onbekend
+	Open project	Geopend project
+	Physical size	Fysieke grootte
+	Pixel density	Pixeldichtheid
+	Primary	Primair
+	Read-only	Alleen-lezen
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Alleen-lezen: de schermen die het systeem meldt. CFA4 wijzigt hier geen weergave-instelling.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Alleen-lezen: de gekoppelde bestandssystemen en waar CFA4 zijn bestanden bewaart. CFA4 wijzigt hier niets aan de schijven.
+	Reading the displays failed: {error}	Lezen van de schermen mislukt: {error}
+	Reading the mounted file systems failed: {error}	Lezen van de gekoppelde bestandssystemen mislukt: {error}
+	Refresh rate	Verversingsfrequentie
+	Resolution	Resolutie
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Kleiner dan {w} × {h}
+	Storage Devices	Opslagapparaten
+	Storage Devices…	Opslagapparaten…
+	Suitable	Geschikt
+	The display is gone.	Het scherm is niet meer aangesloten.
+	The file system is gone.	Het bestandssysteem is niet meer gekoppeld.
+	The media cache disk is read-only.	De schijf van de mediacache is alleen-lezen.
+	The system reports no display.	Het systeem meldt geen scherm.
+	This file system is read-only: CFA4 cannot write its files here.	Dit bestandssysteem is alleen-lezen: CFA4 kan hier geen bestanden schrijven.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Waar de mediacache staat en hoe groot hij mag worden, stel je in op de pagina Mediacache.
+	read-only	alleen-lezen
+	{count} display(s) found	{count} scherm(en) gevonden
+	{count} display(s), primary: {name}	{count} scherm(en), primair: {name}
+	{count} file system(s)	{count} bestandssyste(e)m(en)
+	{count} file system(s) found	{count} bestandssyste(e)m(en) gevonden
+	{free} free on the media cache disk	{free} vrij op de schijf van de mediacache
+	{size} free	{size} vrij

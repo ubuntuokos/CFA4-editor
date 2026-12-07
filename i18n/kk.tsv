@@ -5302,3 +5302,53 @@ export.summary	Low	төмен
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Шығыстар: {outputs}, кірістер: {inputs}
 	no driver	драйвер жоқ
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	Монитордың 1 пикселі = экранның {n} пикселі
+	Auto-save	Автосақтау
+	CFA4 keeps none of its files here.	CFA4 мұнда өз файлдарын сақтамайды.
+	CFA4 warns below {size} free.	Бос орын {size} мөлшерінен аз болса, CFA4 ескертеді.
+	CFA4's own display settings are on the Color page.	CFA4-тің өз көрсету баптаулары «Түс» бетінде.
+	Color management	Түсті басқару
+	Display {n}	Экран {n}
+	Displays	Экрандар
+	Displays…	Экрандар…
+	File system	Файлдық жүйе
+	Free	Бос
+	Full-screen playback	Толық экранда ойнату
+	Low on space: {free} free on {root}.	Орын аз: {root} ішінде {free} бос.
+	Manufacturer	Өндіруші
+	Media cache	Медиа кэші
+	Media cache database	Медиа кэшінің дерекқоры
+	Monitor pixels	Монитор пикселдері
+	Mount point	Тіркеу нүктесі
+	No file system found.	Файлдық жүйе табылмады.
+	Not known	Белгісіз
+	Open project	Ашық жоба
+	Physical size	Физикалық өлшемі
+	Pixel density	Пиксел тығыздығы
+	Primary	Негізгі
+	Read-only	Тек оқу үшін
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Тек оқу үшін: жүйе хабарлаған экрандар. CFA4 мұнда ешқандай көрсету баптауын өзгертпейді.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Тек оқу үшін: тіркелген файлдық жүйелер және CFA4 өз файлдарын қайда сақтайтыны. CFA4 мұнда дискілерде ештеңе өзгертпейді.
+	Reading the displays failed: {error}	Экрандарды оқу сәтсіз аяқталды: {error}
+	Reading the mounted file systems failed: {error}	Тіркелген файлдық жүйелерді оқу сәтсіз аяқталды: {error}
+	Refresh rate	Жаңарту жиілігі
+	Resolution	Ажыратымдылық
+	Serial number	Сериялық нөмір
+	Smaller than {w} × {h}	{w} × {h} өлшемінен кіші
+	Storage Devices	Сақтау құрылғылары
+	Storage Devices…	Сақтау құрылғылары…
+	Suitable	Жарамды
+	The display is gone.	Экран енді қосылмаған.
+	The file system is gone.	Файлдық жүйе енді тіркелмеген.
+	The media cache disk is read-only.	Медиа кэшінің дискісі тек оқу үшін.
+	The system reports no display.	Жүйе ешбір экран туралы хабарламайды.
+	This file system is read-only: CFA4 cannot write its files here.	Бұл файлдық жүйе тек оқу үшін: CFA4 мұнда өз файлдарын жаза алмайды.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Медиа кэшінің орны мен оның қаншалықты өсе алатыны «Медиа кэші» бетінде бапталады.
+	read-only	тек оқу үшін
+	{count} display(s) found	Табылған экрандар: {count}
+	{count} display(s), primary: {name}	Экрандар: {count}, негізгі: {name}
+	{count} file system(s)	Файлдық жүйелер: {count}
+	{count} file system(s) found	Табылған файлдық жүйелер: {count}
+	{free} free on the media cache disk	Медиа кэші дискісінде {free} бос
+	{size} free	{size} бос

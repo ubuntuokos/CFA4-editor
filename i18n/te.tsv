@@ -5304,3 +5304,53 @@ export.summary	Low	తక్కువ
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు
 	no driver	డ్రైవర్ లేదు
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	మానిటర్ 1 పిక్సెల్ = డిస్‌ప్లే {n} పిక్సెల్(లు)
+	Auto-save	స్వయంచాలక భద్రపరచడం
+	CFA4 keeps none of its files here.	CFA4 తన ఫైళ్లను ఇక్కడ ఉంచదు.
+	CFA4 warns below {size} free.	ఖాళీ స్థలం {size} కంటే తక్కువైతే CFA4 హెచ్చరిస్తుంది.
+	CFA4's own display settings are on the Color page.	CFA4 సొంత డిస్‌ప్లే సెట్టింగ్‌లు రంగు పేజీలో ఉన్నాయి.
+	Color management	రంగు నిర్వహణ
+	Display {n}	డిస్‌ప్లే {n}
+	Displays	డిస్‌ప్లేలు
+	Displays…	డిస్‌ప్లేలు…
+	File system	ఫైల్ సిస్టమ్
+	Free	ఖాళీ
+	Full-screen playback	పూర్తి స్క్రీన్ ప్లేబ్యాక్
+	Low on space: {free} free on {root}.	స్థలం తక్కువ: {root}లో {free} ఖాళీ.
+	Manufacturer	తయారీదారు
+	Media cache	మీడియా కాష్
+	Media cache database	మీడియా కాష్ డేటాబేస్
+	Monitor pixels	మానిటర్ పిక్సెళ్లు
+	Mount point	మౌంట్ పాయింట్
+	No file system found.	ఫైల్ సిస్టమ్ కనుగొనబడలేదు.
+	Not known	తెలియదు
+	Open project	తెరిచిన ప్రాజెక్ట్
+	Physical size	భౌతిక పరిమాణం
+	Pixel density	పిక్సెల్ సాంద్రత
+	Primary	ప్రాథమిక
+	Read-only	చదవడానికి మాత్రమే
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన డిస్‌ప్లేలు. CFA4 ఇక్కడ ఏ డిస్‌ప్లే సెట్టింగ్‌నూ మార్చదు.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	చదవడానికి మాత్రమే: మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లు, CFA4 తన ఫైళ్లను ఎక్కడ ఉంచుతుందో. CFA4 ఇక్కడ డిస్క్‌లలో ఏమీ మార్చదు.
+	Reading the displays failed: {error}	డిస్‌ప్లేలను చదవడం విఫలమైంది: {error}
+	Reading the mounted file systems failed: {error}	మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లను చదవడం విఫలమైంది: {error}
+	Refresh rate	రిఫ్రెష్ రేట్
+	Resolution	రిజల్యూషన్
+	Serial number	సీరియల్ నంబర్
+	Smaller than {w} × {h}	{w} × {h} కంటే చిన్నది
+	Storage Devices	నిల్వ పరికరాలు
+	Storage Devices…	నిల్వ పరికరాలు…
+	Suitable	తగినది
+	The display is gone.	డిస్‌ప్లే ఇక కనెక్ట్ అయి లేదు.
+	The file system is gone.	ఫైల్ సిస్టమ్ ఇక మౌంట్ అయి లేదు.
+	The media cache disk is read-only.	మీడియా కాష్ డిస్క్ చదవడానికి మాత్రమే.
+	The system reports no display.	సిస్టమ్ ఏ డిస్‌ప్లేనూ నివేదించడం లేదు.
+	This file system is read-only: CFA4 cannot write its files here.	ఈ ఫైల్ సిస్టమ్ చదవడానికి మాత్రమే: CFA4 తన ఫైళ్లను ఇక్కడ రాయలేదు.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	మీడియా కాష్ ఎక్కడ ఉంటుందో, ఎంత పెరగవచ్చో మీడియా కాష్ పేజీలో సెట్ చేయబడుతుంది.
+	read-only	చదవడానికి మాత్రమే
+	{count} display(s) found	{count} డిస్‌ప్లే(లు) కనుగొనబడ్డాయి
+	{count} display(s), primary: {name}	{count} డిస్‌ప్లే(లు), ప్రాథమిక: {name}
+	{count} file system(s)	{count} ఫైల్ సిస్టమ్(లు)
+	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
+	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
+	{size} free	{size} ఖాళీ

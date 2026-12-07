@@ -5332,3 +5332,53 @@ export.summary	Low	alacsony
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} kimenet, {inputs} bemenet
 	no driver	nincs meghajtó
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorképpont = {n} kijelzőképpont
+	Auto-save	Automatikus mentés
+	CFA4 keeps none of its files here.	A CFA4 itt nem tárol fájlt.
+	CFA4 warns below {size} free.	A CFA4 {size} szabad hely alatt figyelmeztet.
+	CFA4's own display settings are on the Color page.	A CFA4 saját kijelzőbeállításai a Szín oldalon vannak.
+	Color management	Színkezelés
+	Display {n}	{n}. kijelző
+	Displays	Kijelzők
+	Displays…	Kijelzők…
+	File system	Fájlrendszer
+	Free	Szabad
+	Full-screen playback	Teljes képernyős lejátszás
+	Low on space: {free} free on {root}.	Kevés a hely: {free} szabad ezen: {root}.
+	Manufacturer	Gyártó
+	Media cache	Média-gyorsítótár
+	Media cache database	Média-gyorsítótár adatbázisa
+	Monitor pixels	Monitorképpontok
+	Mount point	Csatolási pont
+	No file system found.	Nem található fájlrendszer.
+	Not known	Nem ismert
+	Open project	Nyitott projekt
+	Physical size	Fizikai méret
+	Pixel density	Képpontsűrűség
+	Primary	Elsődleges
+	Read-only	Csak olvasható
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Csak olvasható: a rendszer által jelentett kijelzők. A CFA4 itt semmit sem módosít a kijelzőbeállításokon.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Csak olvasható: a csatolt fájlrendszerek, és hogy a CFA4 hol tartja a fájljait. A CFA4 itt semmit sem módosít a lemezeken.
+	Reading the displays failed: {error}	A kijelzők beolvasása nem sikerült: {error}
+	Reading the mounted file systems failed: {error}	A csatolt fájlrendszerek beolvasása nem sikerült: {error}
+	Refresh rate	Frissítési frekvencia
+	Resolution	Felbontás
+	Serial number	Sorozatszám
+	Smaller than {w} × {h}	Kisebb, mint {w} × {h}
+	Storage Devices	Tárolóeszközök
+	Storage Devices…	Tárolóeszközök…
+	Suitable	Alkalmas
+	The display is gone.	A kijelző már nincs csatlakoztatva.
+	The file system is gone.	A fájlrendszer már nincs csatolva.
+	The media cache disk is read-only.	A média-gyorsítótár lemeze csak olvasható.
+	The system reports no display.	A rendszer nem jelent kijelzőt.
+	This file system is read-only: CFA4 cannot write its files here.	Ez a fájlrendszer csak olvasható: a CFA4 nem tud ide írni.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hogy hol van a média-gyorsítótár, és mekkorára nőhet, a Média-gyorsítótár oldalon állítható.
+	read-only	csak olvasható
+	{count} display(s) found	{count} kijelző található
+	{count} display(s), primary: {name}	{count} kijelző, elsődleges: {name}
+	{count} file system(s)	{count} fájlrendszer
+	{count} file system(s) found	{count} fájlrendszer található
+	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
+	{size} free	{size} szabad

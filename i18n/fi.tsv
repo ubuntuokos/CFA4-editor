@@ -5302,3 +5302,53 @@ export.summary	Low	matala
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	{outputs} lähtöä, {inputs} tuloa
 	no driver	ei ajuria
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorin kuvapiste = {n} näytön kuvapistettä
+	Auto-save	Automaattinen tallennus
+	CFA4 keeps none of its files here.	CFA4 ei säilytä täällä tiedostojaan.
+	CFA4 warns below {size} free.	CFA4 varoittaa, kun vapaata tilaa on alle {size}.
+	CFA4's own display settings are on the Color page.	CFA4:n omat näyttöasetukset ovat Väri-sivulla.
+	Color management	Värinhallinta
+	Display {n}	Näyttö {n}
+	Displays	Näytöt
+	Displays…	Näytöt…
+	File system	Tiedostojärjestelmä
+	Free	Vapaana
+	Full-screen playback	Koko näytön toisto
+	Low on space: {free} free on {root}.	Tila vähissä: {free} vapaana kohteessa {root}.
+	Manufacturer	Valmistaja
+	Media cache	Mediavälimuisti
+	Media cache database	Mediavälimuistin tietokanta
+	Monitor pixels	Monitorin kuvapisteet
+	Mount point	Liitoskohta
+	No file system found.	Tiedostojärjestelmää ei löytynyt.
+	Not known	Ei tiedossa
+	Open project	Avoin projekti
+	Physical size	Fyysinen koko
+	Pixel density	Pikselitiheys
+	Primary	Ensisijainen
+	Read-only	Vain luku
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Vain luku: järjestelmän ilmoittamat näytöt. CFA4 ei muuta täällä näyttöasetuksia.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Vain luku: liitetyt tiedostojärjestelmät ja se, missä CFA4 säilyttää tiedostojaan. CFA4 ei muuta täällä levyillä mitään.
+	Reading the displays failed: {error}	Näyttöjen lukeminen epäonnistui: {error}
+	Reading the mounted file systems failed: {error}	Liitettyjen tiedostojärjestelmien lukeminen epäonnistui: {error}
+	Refresh rate	Virkistystaajuus
+	Resolution	Tarkkuus
+	Serial number	Sarjanumero
+	Smaller than {w} × {h}	Pienempi kuin {w} × {h}
+	Storage Devices	Tallennuslaitteet
+	Storage Devices…	Tallennuslaitteet…
+	Suitable	Sopiva
+	The display is gone.	Näyttö ei ole enää kytkettynä.
+	The file system is gone.	Tiedostojärjestelmä ei ole enää liitettynä.
+	The media cache disk is read-only.	Mediavälimuistin levy on vain luku -tilassa.
+	The system reports no display.	Järjestelmä ei ilmoita yhtään näyttöä.
+	This file system is read-only: CFA4 cannot write its files here.	Tämä tiedostojärjestelmä on vain luku -tilassa: CFA4 ei voi kirjoittaa tiedostojaan tänne.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Mediavälimuistin sijainti ja enimmäiskoko asetetaan Mediavälimuisti-sivulla.
+	read-only	vain luku
+	{count} display(s) found	Näyttöjä löytyi: {count}
+	{count} display(s), primary: {name}	Näyttöjä: {count}, ensisijainen: {name}
+	{count} file system(s)	Tiedostojärjestelmiä: {count}
+	{count} file system(s) found	Tiedostojärjestelmiä löytyi: {count}
+	{free} free on the media cache disk	{free} vapaana mediavälimuistin levyllä
+	{size} free	{size} vapaana

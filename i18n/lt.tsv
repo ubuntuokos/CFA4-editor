@@ -5303,3 +5303,53 @@ export.summary	Low	žema
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Išvesčių: {outputs}, įvesčių: {inputs}
 	no driver	be tvarkyklės
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitoriaus pikselis = {n} ekrano pikselių
+	Auto-save	Automatinis įrašymas
+	CFA4 keeps none of its files here.	CFA4 čia nelaiko jokių savo failų.
+	CFA4 warns below {size} free.	CFA4 įspėja, kai laisvos vietos lieka mažiau nei {size}.
+	CFA4's own display settings are on the Color page.	Pačios CFA4 ekrano nuostatos yra puslapyje Spalva.
+	Color management	Spalvų valdymas
+	Display {n}	Ekranas {n}
+	Displays	Ekranai
+	Displays…	Ekranai…
+	File system	Failų sistema
+	Free	Laisva
+	Full-screen playback	Atkūrimas visame ekrane
+	Low on space: {free} free on {root}.	Mažai vietos: {free} laisva vietoje {root}.
+	Manufacturer	Gamintojas
+	Media cache	Medijos podėlis
+	Media cache database	Medijos podėlio duomenų bazė
+	Monitor pixels	Monitoriaus pikseliai
+	Mount point	Prijungimo taškas
+	No file system found.	Failų sistemų nerasta.
+	Not known	Nežinoma
+	Open project	Atidarytas projektas
+	Physical size	Fizinis dydis
+	Pixel density	Pikselių tankis
+	Primary	Pagrindinis
+	Read-only	Tik skaityti
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Tik skaityti: sistemos pateikti ekranai. CFA4 čia nekeičia jokių ekrano nuostatų.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Tik skaityti: prijungtos failų sistemos ir kur CFA4 laiko savo failus. CFA4 čia nieko nekeičia diskuose.
+	Reading the displays failed: {error}	Nepavyko nuskaityti ekranų: {error}
+	Reading the mounted file systems failed: {error}	Nepavyko nuskaityti prijungtų failų sistemų: {error}
+	Refresh rate	Atnaujinimo dažnis
+	Resolution	Raiška
+	Serial number	Serijos numeris
+	Smaller than {w} × {h}	Mažesnis nei {w} × {h}
+	Storage Devices	Saugojimo įrenginiai
+	Storage Devices…	Saugojimo įrenginiai…
+	Suitable	Tinka
+	The display is gone.	Ekranas nebeprijungtas.
+	The file system is gone.	Failų sistema nebeprijungta.
+	The media cache disk is read-only.	Medijos podėlio diskas yra tik skaitymui.
+	The system reports no display.	Sistema nepateikia jokio ekrano.
+	This file system is read-only: CFA4 cannot write its files here.	Ši failų sistema yra tik skaitymui: CFA4 negali čia rašyti savo failų.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Kur yra medijos podėlis ir kiek jis gali užaugti, nustatoma puslapyje Medijos podėlis.
+	read-only	tik skaityti
+	{count} display(s) found	Rasta ekranų: {count}
+	{count} display(s), primary: {name}	Ekranų: {count}, pagrindinis: {name}
+	{count} file system(s)	Failų sistemų: {count}
+	{count} file system(s) found	Rasta failų sistemų: {count}
+	{free} free on the media cache disk	{free} laisva medijos podėlio diske
+	{size} free	{size} laisva

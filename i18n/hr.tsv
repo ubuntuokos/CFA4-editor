@@ -5302,3 +5302,53 @@ export.summary	Low	niska
 	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
 	{outputs} output(s), {inputs} input(s)	Izlaza: {outputs}, ulaza: {inputs}
 	no driver	bez upravljačkog programa
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitora = {n} piksela zaslona
+	Auto-save	Automatsko spremanje
+	CFA4 keeps none of its files here.	CFA4 ovdje ne čuva nijednu svoju datoteku.
+	CFA4 warns below {size} free.	CFA4 upozorava ispod {size} slobodnog prostora.
+	CFA4's own display settings are on the Color page.	Vlastite postavke prikaza CFA4 nalaze se na stranici Boja.
+	Color management	Upravljanje bojama
+	Display {n}	Zaslon {n}
+	Displays	Zasloni
+	Displays…	Zasloni…
+	File system	Datotečni sustav
+	Free	Slobodno
+	Full-screen playback	Reprodukcija preko cijelog zaslona
+	Low on space: {free} free on {root}.	Malo prostora: {free} slobodno na {root}.
+	Manufacturer	Proizvođač
+	Media cache	Predmemorija medija
+	Media cache database	Baza podataka predmemorije medija
+	Monitor pixels	Pikseli monitora
+	Mount point	Točka montiranja
+	No file system found.	Nije pronađen datotečni sustav.
+	Not known	Nepoznato
+	Open project	Otvoreni projekt
+	Physical size	Fizička veličina
+	Pixel density	Gustoća piksela
+	Primary	Primarni
+	Read-only	Samo za čitanje
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Samo za čitanje: zasloni koje sustav prijavljuje. CFA4 ovdje ne mijenja nijednu postavku prikaza.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Samo za čitanje: montirani datotečni sustavi i gdje CFA4 čuva svoje datoteke. CFA4 ovdje ništa ne mijenja na diskovima.
+	Reading the displays failed: {error}	Čitanje zaslona nije uspjelo: {error}
+	Reading the mounted file systems failed: {error}	Čitanje montiranih datotečnih sustava nije uspjelo: {error}
+	Refresh rate	Frekvencija osvježavanja
+	Resolution	Razlučivost
+	Serial number	Serijski broj
+	Smaller than {w} × {h}	Manji od {w} × {h}
+	Storage Devices	Uređaji za pohranu
+	Storage Devices…	Uređaji za pohranu…
+	Suitable	Prikladan
+	The display is gone.	Zaslon više nije spojen.
+	The file system is gone.	Datotečni sustav više nije montiran.
+	The media cache disk is read-only.	Disk predmemorije medija samo je za čitanje.
+	The system reports no display.	Sustav ne prijavljuje nijedan zaslon.
+	This file system is read-only: CFA4 cannot write its files here.	Ovaj je datotečni sustav samo za čitanje: CFA4 ovdje ne može pisati svoje datoteke.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Gdje se nalazi predmemorija medija i koliko smije narasti postavlja se na stranici Predmemorija medija.
+	read-only	samo za čitanje
+	{count} display(s) found	Pronađeni zasloni: {count}
+	{count} display(s), primary: {name}	Zasloni: {count}, primarni: {name}
+	{count} file system(s)	Datotečni sustavi: {count}
+	{count} file system(s) found	Pronađeni datotečni sustavi: {count}
+	{free} free on the media cache disk	{free} slobodno na disku predmemorije medija
+	{size} free	{size} slobodno
