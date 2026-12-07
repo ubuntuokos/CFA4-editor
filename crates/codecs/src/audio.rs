@@ -116,11 +116,6 @@ enum Inner {
     Amr(cfa4_amr::Decoder),
     /// TTA (`cfa4-tta`): each packet is one frame with its CRC.
     Tta(cfa4_tta::Decoder),
-    /// WavPack (`cfa4-wavpack`) in Matroska `A_WAVPACK4`: the packet's block headers are rebuilt
-    /// with the version from `CodecPrivate`.
-    WavPack {
-        version: u16,
-    },
     /// ATRAC1 (`cfa4-realaudio`): each packet is one 212-byte sound unit per channel.
     Atrac1(Box<cfa4_realaudio::atrac1::Decoder>),
     /// RealAudio Lossless (`cfa4-realaudio`): one packet is one frame (or the first half of one).
@@ -390,15 +385,6 @@ impl PacketDecoder {
         let d = cfa4_tta::Decoder::new(info, None).map_err(|e| CodecError::Unsupported(format!("TTA: {e}")))?;
         Ok(Self { inner: Inner::Tta(d), channels: usize::from(channels) })
     }
-    /// WavPack (Matroska `A_WAVPACK4`); `private` is the track's `CodecPrivate` (its first two
-    /// bytes are the stream version).
-    pub fn wavpack(private: &[u8], channels: usize) -> Result<Self> {
-        let version = match private {
-            [a, b, ..] => u16::from_le_bytes([*a, *b]),
-            _ => return Err(CodecError::Unsupported("WavPack: missing CodecPrivate".into())),
-        };
-        Ok(Self { inner: Inner::WavPack { version }, channels })
-    }
     /// ATRAC1 (Matroska `A_ATRAC/AT1`) with the track's channel count.
     pub fn atrac1(channels: usize) -> Result<Self> {
         let d = cfa4_realaudio::atrac1::Decoder::new(channels, cfa4_realaudio::atrac1::SU_SIZE.saturating_mul(channels))
@@ -516,12 +502,6 @@ impl PacketDecoder {
                 let info = *d.info();
                 return Ok(planes.into_iter().map(|p| p.into_iter().map(|v| info.to_f32(v)).collect()).collect());
             }
-            Inner::WavPack { version } => {
-                let blocks = cfa4_wavpack::matroska_to_blocks(*version, data).map_err(|e| CodecError::Decode(format!("WavPack: {e}")))?;
-                let f = cfa4_wavpack::decode_frame(&blocks).map_err(|e| CodecError::Decode(format!("WavPack: {e}")))?;
-                self.channels = f.info.channels;
-                return Ok(f.samples.to_f32());
-            }
             Inner::Atrac1(d) => return d.decode(data).map_err(|e| CodecError::Decode(format!("ATRAC1: {e}"))),
             Inner::Ralf(d) => {
                 let planes = d.decode(data).map_err(|e| CodecError::Decode(format!("RALF: {e}")))?;
@@ -637,7 +617,7 @@ impl PacketDecoder {
             }
             Inner::Atrac1(d) => d.reset(),
             Inner::Ralf(d) => d.flush(),
-            Inner::AacPending | Inner::MpegPending(_) | Inner::Tta(_) | Inner::WavPack { .. } => {}
+            Inner::AacPending | Inner::MpegPending(_) | Inner::Tta(_) => {}
         }
     }
 }
@@ -1413,28 +1393,6 @@ impl AudioFileSource {
             };
             return Ok(Self { info, rate: tta.sample_rate, samples });
         }
-        if ext == "wv" {
-            let (wv, planes) = cfa4_wavpack::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
-            let samples = planes.to_f32();
-            let frames = samples.first().map_or(0, Vec::len);
-            let info = MediaInfo {
-                name: name.to_string(),
-                kind: MediaKind::AudioOnly,
-                duration: Tick::from_units(frames as i64, i64::from(wv.sample_rate)),
-                video: None,
-                audio_streams: vec![AudioStreamInfo {
-                    sample_rate: wv.sample_rate,
-                    channels: samples.len() as u32,
-                    codec: "WavPack".into(),
-                    bits_per_sample: Some(u32::from(wv.bits)),
-                    ..AudioStreamInfo::default()
-                }],
-                container: "WavPack".into(),
-                start_timecode: None,
-                file_size: Some(bytes.len() as u64),
-            };
-            return Ok(Self { info, rate: wv.sample_rate, samples });
-        }
         if ext == "adx" {
             let (adx, planes) = cfa4_adx::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
             let samples: Vec<Vec<f32>> = planes.into_iter().map(|p| p.into_iter().map(cfa4_adx::Header::to_f32).collect()).collect();
@@ -1837,7 +1795,6 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<std::result::Result<Shared
             | "amr"
             | "awb"
             | "tta"
-            | "wv"
             | "tak"
             | "acm"
             | "g729"
