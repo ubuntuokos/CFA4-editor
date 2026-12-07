@@ -1707,3 +1707,41 @@ fn pause_and_resume_only_touch_encoding_exports() {
     let listed = listed.get("result").unwrap_or(&listed);
     assert_eq!(listed["items"].as_array().and_then(|a| a.last()).map(|i| i["paused"].clone()), Some(json!(false)));
 }
+
+#[test]
+fn hardware_tuning_params_are_checked_and_default_to_nothing() {
+    use cfa4_export::{HardwareLookahead as L, HardwareQualityTuning as Q};
+    let s = demo();
+    let tuning = |p: Value| crate::export_tools::settings_from_params(&s, &p, "file.exportMedia").map(|(_, st)| st.hardware_tuning);
+    assert!(tuning(json!({"path": "x.mp4"})).unwrap().is_default());
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "hwTuning": "ultraHighQuality", "hwLookahead": "3", "hwUniDirectionalB": true})).unwrap();
+    assert_eq!((t.quality, t.lookahead, t.uni_directional_b), (Q::UltraHighQuality, L::Level3, true));
+    assert_eq!(tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": 2})).unwrap().lookahead, L::Level2);
+    assert_eq!(tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "auto"})).unwrap().lookahead, L::Auto);
+    // H.264 needs the hardware encoder switched on, and has no UHQ tuning
+    let e = tuning(json!({"path": "x.mp4", "format": "h264", "hwLookahead": "1"})).unwrap_err().to_string();
+    assert!(e.contains("hardwareEncoding"), "{e}");
+    let e = tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwTuning": "ultraHighQuality"})).unwrap_err().to_string();
+    assert!(e.contains("H.265 only"), "{e}");
+    assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwLookahead": "1"})).is_ok());
+    // other formats have none
+    assert!(tuning(json!({"path": "x.mov", "format": "prores", "hwUniDirectionalB": true})).is_err());
+    // bad values name the choices
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "9"})).unwrap_err().to_string();
+    assert!(e.contains("off | 1 | 2 | 3 | auto"), "{e}");
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwTuning": "best"})).unwrap_err().to_string();
+    assert!(e.contains("ultraHighQuality"), "{e}");
+    // the settings object carries it, and a file without it loads as all off
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "settings": {"hardwareTuning": {"lookahead": "2", "uniDirectionalB": true}}})).unwrap();
+    assert_eq!((t.lookahead, t.uni_directional_b), (L::Level2, true));
+    let old: cfa4_export::ExportSettings = serde_json::from_value(json!({"format": "h264"})).unwrap();
+    assert!(old.hardware_tuning.is_default());
+    // and the capability query answers without a GPU: nothing on offer
+    let caps = s_caps();
+    assert_eq!(caps["ultraHighQuality"], false);
+    assert_eq!(caps["maxLookaheadLevel"], 0);
+}
+
+fn s_caps() -> Value {
+    demo().execute("export.hardwareCaps", json!({})).unwrap()
+}
