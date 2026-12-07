@@ -121,6 +121,10 @@ or time code). Ids are part of the report format and are never renamed.
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
 | picture | `video.contactSheet`, `video.black`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
 
+### Caption QC (module `cfa4_qc::captions`, TV-F1d)
+
+Timing and layout rules on a parsed caption document (`cfa4-captions`), rule-based: `captions.empty`, `captions.order`, `captions.overlap`, `captions.duration` (default 833 ms to 7 s on screen), `captions.readingSpeed` (17 characters per second), `captions.lineLength` (42 characters) and `captions.lineCount` (2 lines). Every limit is a field of `CaptionLimits`. Inline tags do not count as characters. The module only reads; wiring it into a QC run (how the caption file reaches the run) is a separate step.
+
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).
 
