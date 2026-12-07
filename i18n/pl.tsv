@@ -5163,3 +5163,37 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	(only the first ones are listed)	(wyświetlane są tylko pierwsze)
+	Add as Segments	Dodaj jako segmenty
+	Analyzing… {percent}%	Analizowanie… {percent}%
+	Black level (%):	Poziom czerni (%):
+	Black pictures	Czarne obrazy
+	Black share of the picture (%):	Udział czerni w obrazie (%):
+	Check at least one segment.	Zaznacz co najmniej jeden segment.
+	Find Segments	Znajdź segmenty
+	Find Segments…	Znajdź segmenty…
+	First frame	Pierwsza klatka
+	Last frame	Ostatnia klatka
+	Make Subclips	Utwórz podklipy
+	Marked range	Zaznaczony zakres
+	Range:	Zakres:
+	Row {n}: the first and last frame must be whole numbers	Wiersz {n}: pierwsza i ostatnia klatka muszą być liczbami całkowitymi
+	Scene changes	Zmiany sceny
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenty (znaczniki zakresu)
+	Shortest black (s):	Najkrótsza czerń (s):
+	Shortest shot (frames):	Najkrótsze ujęcie (klatki):
+	Shortest silence (s):	Najkrótsza cisza (s):
+	Silence below (dBFS):	Cisza poniżej (dBFS):
+	The analysis stopped.	Analiza została zatrzymana.
+	The engine did not start the analysis.	Silnik nie uruchomił analizy.
+	This clip has no segments: add range markers in the Source monitor first.	Ten klip nie ma segmentów: najpierw dodaj znaczniki zakresu w monitorze źródłowym.
+	To Timeline	Na oś czasu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Pliki: {count}, skopiowane klatki: {copied}, ponownie zakodowane klatki: {reencoded}
+	{count} segments added to the clip	Segmenty dodane do klipu: {count}
+	{count} segments found	Znalezione segmenty: {count}
+	{count} segments placed on the timeline	Segmenty umieszczone na osi czasu: {count}
+	{count} segments written and verified	Segmenty zapisane i sprawdzone: {count}
+	{count} subclips made from the segments	Podklipy utworzone z segmentów: {count}
+	{name} ({frames} frames)	{name} (klatki: {frames})

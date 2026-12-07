@@ -5165,3 +5165,37 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	(only the first ones are listed)	(εμφανίζονται μόνο τα πρώτα)
+	Add as Segments	Προσθήκη ως τμήματα
+	Analyzing… {percent}%	Ανάλυση… {percent}%
+	Black level (%):	Επίπεδο μαύρου (%):
+	Black pictures	Μαύρες εικόνες
+	Black share of the picture (%):	Ποσοστό μαύρου στην εικόνα (%):
+	Check at least one segment.	Επιλέξτε τουλάχιστον ένα τμήμα.
+	Find Segments	Εύρεση τμημάτων
+	Find Segments…	Εύρεση τμημάτων…
+	First frame	Πρώτο καρέ
+	Last frame	Τελευταίο καρέ
+	Make Subclips	Δημιουργία υποκλιπ
+	Marked range	Σημειωμένο εύρος
+	Range:	Εύρος:
+	Row {n}: the first and last frame must be whole numbers	Γραμμή {n}: το πρώτο και το τελευταίο καρέ πρέπει να είναι ακέραιοι αριθμοί
+	Scene changes	Αλλαγές σκηνής
+	Segment	Τμήμα
+	Segment {n}: {why}	Τμήμα {n}: {why}
+	Segments (range markers)	Τμήματα (δείκτες εύρους)
+	Shortest black (s):	Συντομότερο μαύρο (s):
+	Shortest shot (frames):	Συντομότερο πλάνο (καρέ):
+	Shortest silence (s):	Συντομότερη σιωπή (s):
+	Silence below (dBFS):	Σιωπή κάτω από (dBFS):
+	The analysis stopped.	Η ανάλυση σταμάτησε.
+	The engine did not start the analysis.	Η μηχανή δεν ξεκίνησε την ανάλυση.
+	This clip has no segments: add range markers in the Source monitor first.	Αυτό το κλιπ δεν έχει τμήματα: προσθέστε πρώτα δείκτες εύρους στην οθόνη πηγής.
+	To Timeline	Στη γραμμή χρόνου
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Αρχεία: {count}, καρέ που αντιγράφηκαν: {copied}, καρέ που κωδικοποιήθηκαν ξανά: {reencoded}
+	{count} segments added to the clip	Τμήματα που προστέθηκαν στο κλιπ: {count}
+	{count} segments found	Τμήματα που βρέθηκαν: {count}
+	{count} segments placed on the timeline	Τμήματα στη γραμμή χρόνου: {count}
+	{count} segments written and verified	Τμήματα που γράφτηκαν και επαληθεύτηκαν: {count}
+	{count} subclips made from the segments	Υποκλιπ από τα τμήματα: {count}
+	{name} ({frames} frames)	{name} (καρέ: {frames})

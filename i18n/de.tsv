@@ -5170,3 +5170,37 @@
 	{n} regions removed	{n} Bereiche entfernt
 	{n} silent regions, {s} s in all	{n} stille Bereiche, insgesamt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	(only the first ones are listed)	(nur die ersten werden angezeigt)
+	Add as Segments	Als Segmente hinzufügen
+	Analyzing… {percent}%	Analyse… {percent} %
+	Black level (%):	Schwarzpegel (%):
+	Black pictures	Schwarzbilder
+	Black share of the picture (%):	Schwarzanteil des Bildes (%):
+	Check at least one segment.	Wähle mindestens ein Segment.
+	Find Segments	Segmente finden
+	Find Segments…	Segmente finden…
+	First frame	Erstes Bild
+	Last frame	Letztes Bild
+	Make Subclips	Subclips erstellen
+	Marked range	Markierter Bereich
+	Range:	Bereich:
+	Row {n}: the first and last frame must be whole numbers	Zeile {n}: Erstes und letztes Bild müssen ganze Zahlen sein
+	Scene changes	Szenenwechsel
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmente (Bereichsmarker)
+	Shortest black (s):	Kürzestes Schwarz (s):
+	Shortest shot (frames):	Kürzeste Einstellung (Bilder):
+	Shortest silence (s):	Kürzeste Stille (s):
+	Silence below (dBFS):	Stille unter (dBFS):
+	The analysis stopped.	Die Analyse wurde beendet.
+	The engine did not start the analysis.	Die Engine hat die Analyse nicht gestartet.
+	This clip has no segments: add range markers in the Source monitor first.	Dieser Clip hat keine Segmente: Setze zuerst Bereichsmarker im Quellmonitor.
+	To Timeline	Auf die Timeline
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} Dateien: {copied} Bilder kopiert, {reencoded} Bilder neu kodiert
+	{count} segments added to the clip	Segmente zum Clip hinzugefügt: {count}
+	{count} segments found	Gefundene Segmente: {count}
+	{count} segments placed on the timeline	Segmente auf der Timeline platziert: {count}
+	{count} segments written and verified	Segmente geschrieben und geprüft: {count}
+	{count} subclips made from the segments	Subclips aus den Segmenten erstellt: {count}
+	{name} ({frames} frames)	{name} ({frames} Bilder)

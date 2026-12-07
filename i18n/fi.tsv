@@ -5165,3 +5165,37 @@ export.summary	Low	matala
 	{n} regions removed	{n} aluetta poistettu
 	{n} silent regions, {s} s in all	{n} hiljaista aluetta, yhteensä {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pituus {dur} s
+	(only the first ones are listed)	(vain ensimmäiset näytetään)
+	Add as Segments	Lisää segmentteinä
+	Analyzing… {percent}%	Analysoidaan… {percent} %
+	Black level (%):	Mustan taso (%):
+	Black pictures	Mustat kuvat
+	Black share of the picture (%):	Mustan osuus kuvasta (%):
+	Check at least one segment.	Valitse vähintään yksi segmentti.
+	Find Segments	Etsi segmenttejä
+	Find Segments…	Etsi segmenttejä…
+	First frame	Ensimmäinen ruutu
+	Last frame	Viimeinen ruutu
+	Make Subclips	Luo aliklippejä
+	Marked range	Merkitty alue
+	Range:	Alue:
+	Row {n}: the first and last frame must be whole numbers	Rivi {n}: ensimmäisen ja viimeisen ruudun on oltava kokonaislukuja
+	Scene changes	Kohtauksenvaihdot
+	Segment	Segmentti
+	Segment {n}: {why}	Segmentti {n}: {why}
+	Segments (range markers)	Segmentit (aluemerkit)
+	Shortest black (s):	Lyhin musta (s):
+	Shortest shot (frames):	Lyhin otos (ruutua):
+	Shortest silence (s):	Lyhin hiljaisuus (s):
+	Silence below (dBFS):	Hiljaisuus alle (dBFS):
+	The analysis stopped.	Analyysi pysähtyi.
+	The engine did not start the analysis.	Moottori ei käynnistänyt analyysia.
+	This clip has no segments: add range markers in the Source monitor first.	Tässä klipissä ei ole segmenttejä: lisää ensin aluemerkkejä lähdenäytössä.
+	To Timeline	Aikajanalle
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} tiedostoa: {copied} ruutua kopioitu, {reencoded} ruutua koodattu uudelleen
+	{count} segments added to the clip	Segmenttejä lisätty klippiin: {count}
+	{count} segments found	Löydettyjä segmenttejä: {count}
+	{count} segments placed on the timeline	Segmenttejä sijoitettu aikajanalle: {count}
+	{count} segments written and verified	Segmenttejä kirjoitettu ja tarkistettu: {count}
+	{count} subclips made from the segments	Aliklippejä luotu segmenteistä: {count}
+	{name} ({frames} frames)	{name} ({frames} ruutua)

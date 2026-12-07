@@ -5171,3 +5171,37 @@
 	{n} regions removed	{n} wilayah dihapus
 	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
 	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
+	(only the first ones are listed)	(hanya yang pertama ditampilkan)
+	Add as Segments	Tambahkan sebagai segmen
+	Analyzing… {percent}%	Menganalisis… {percent}%
+	Black level (%):	Tingkat hitam (%):
+	Black pictures	Gambar hitam
+	Black share of the picture (%):	Porsi hitam pada gambar (%):
+	Check at least one segment.	Centang setidaknya satu segmen.
+	Find Segments	Temukan Segmen
+	Find Segments…	Temukan Segmen…
+	First frame	Bingkai pertama
+	Last frame	Bingkai terakhir
+	Make Subclips	Buat subklip
+	Marked range	Rentang yang ditandai
+	Range:	Rentang:
+	Row {n}: the first and last frame must be whole numbers	Baris {n}: bingkai pertama dan terakhir harus bilangan bulat
+	Scene changes	Pergantian adegan
+	Segment	Segmen
+	Segment {n}: {why}	Segmen {n}: {why}
+	Segments (range markers)	Segmen (penanda rentang)
+	Shortest black (s):	Hitam terpendek (s):
+	Shortest shot (frames):	Shot terpendek (bingkai):
+	Shortest silence (s):	Hening terpendek (s):
+	Silence below (dBFS):	Hening di bawah (dBFS):
+	The analysis stopped.	Analisis berhenti.
+	The engine did not start the analysis.	Mesin tidak memulai analisis.
+	This clip has no segments: add range markers in the Source monitor first.	Klip ini tidak punya segmen: tambahkan dulu penanda rentang di monitor sumber.
+	To Timeline	Ke linimasa
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	File: {count}, bingkai disalin: {copied}, bingkai dienkode ulang: {reencoded}
+	{count} segments added to the clip	Segmen ditambahkan ke klip: {count}
+	{count} segments found	Segmen ditemukan: {count}
+	{count} segments placed on the timeline	Segmen ditempatkan di linimasa: {count}
+	{count} segments written and verified	Segmen ditulis dan diverifikasi: {count}
+	{count} subclips made from the segments	Subklip dibuat dari segmen: {count}
+	{name} ({frames} frames)	{name} ({frames} bingkai)

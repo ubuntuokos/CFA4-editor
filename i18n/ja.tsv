@@ -5172,3 +5172,37 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	(only the first ones are listed)	（最初の項目のみ表示）
+	Add as Segments	セグメントとして追加
+	Analyzing… {percent}%	解析中… {percent}%
+	Black level (%):	黒レベル（%）：
+	Black pictures	黒い画面
+	Black share of the picture (%):	画面に占める黒の割合（%）：
+	Check at least one segment.	セグメントを1つ以上選択してください。
+	Find Segments	セグメントを検出
+	Find Segments…	セグメントを検出…
+	First frame	最初のフレーム
+	Last frame	最後のフレーム
+	Make Subclips	サブクリップを作成
+	Marked range	マークした範囲
+	Range:	範囲：
+	Row {n}: the first and last frame must be whole numbers	{n} 行目：最初と最後のフレームは整数にしてください
+	Scene changes	シーンチェンジ
+	Segment	セグメント
+	Segment {n}: {why}	セグメント {n}：{why}
+	Segments (range markers)	セグメント（範囲マーカー）
+	Shortest black (s):	最短の黒（秒）：
+	Shortest shot (frames):	最短ショット（フレーム）：
+	Shortest silence (s):	最短の無音（秒）：
+	Silence below (dBFS):	無音のしきい値（dBFS）：
+	The analysis stopped.	解析が停止しました。
+	The engine did not start the analysis.	エンジンが解析を開始しませんでした。
+	This clip has no segments: add range markers in the Source monitor first.	このクリップにはセグメントがありません。先にソースモニターで範囲マーカーを追加してください。
+	To Timeline	タイムラインへ
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	ファイル数：{count}、コピーしたフレーム：{copied}、再エンコードしたフレーム：{reencoded}
+	{count} segments added to the clip	クリップに追加したセグメント：{count}
+	{count} segments found	見つかったセグメント：{count}
+	{count} segments placed on the timeline	タイムラインに配置したセグメント：{count}
+	{count} segments written and verified	書き込み・検証したセグメント：{count}
+	{count} subclips made from the segments	セグメントから作成したサブクリップ：{count}
+	{name} ({frames} frames)	{name}（{frames} フレーム）
