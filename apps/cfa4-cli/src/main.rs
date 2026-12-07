@@ -322,6 +322,9 @@ impl cfa4_export::FrameRenderer for GpuFrameRenderer {
 }
 
 fn register_gpu_frame_renderer() {
+    // the compositor on the GPU NVDEC decodes on, where there is one (CFA4-GPU-INTEROP-001 M1)
+    #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+    cfa4_gpu::register_adapter_selector(cfa4_platform::nvdec_gpu_adapter);
     cfa4_export::register_frame_renderer(|| cfa4_gpu::ExportRenderer::new().map(|r| Box::new(GpuFrameRenderer(r)) as Box<dyn cfa4_export::FrameRenderer>));
 }
 /// Make GStreamer the fallback media backend (ADR 0002) when this build has the `gstreamer`
@@ -351,6 +354,8 @@ fn register_gstreamer() {
 fn hash_samples(hash: &mut sha2::Sha256, frame: &cfa4_frame::VideoFrame) {
     use cfa4_frame::PixelData;
     use sha2::Digest;
+    // a GPU picture hashes as its host copy (the same samples)
+    let frame = &*frame.host();
     hash.update(frame.width.to_le_bytes());
     hash.update(frame.height.to_le_bytes());
     let wide = |hash: &mut sha2::Sha256, plane: &[u16]| plane.iter().for_each(|s| hash.update(s.to_le_bytes()));
@@ -375,6 +380,7 @@ fn hash_samples(hash: &mut sha2::Sha256, frame: &cfa4_frame::VideoFrame) {
             hash.update(format!("rgb16 bits={bits} alpha={}", alpha.is_some()));
             planes.iter().chain(alpha).for_each(|p| wide(hash, p));
         }
+        PixelData::Gpu(_) => {}
     }
 }
 

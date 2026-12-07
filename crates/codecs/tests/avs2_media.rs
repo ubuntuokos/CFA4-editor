@@ -138,3 +138,42 @@ fn avs1_streams_stay_with_the_avs1_decoder() {
         }
     }
 }
+
+/// A low-delay stream muxed into Matroska as `V_AVS2` (no `CodecPrivate`: the first picture's
+/// packet carries the sequence header) decodes to the pictures the decoder gives directly.
+#[test]
+fn matroska_v_avs2_track() {
+    use cfa4_matroska::{MkvWriter, MuxOptions, TrackKind, TrackSpec};
+    let (w, h, frames) = (176usize, 144usize, 12usize);
+    let args = ["--preset=3", "--bframes=0", "--FFRAMEEnable=1", "--IntraPeriodMax=5", "--IntraPeriodMin=5"];
+    let Some(data) = encode("mkv_ld", w, h, frames, &args) else {
+        eprintln!("SKIPPED (AVS2 in Matroska): xavs2 is not installed (scripts/ci/install-avs2-oracle.sh)");
+        return;
+    };
+    let want = reference(&data);
+    assert_eq!(want.len(), frames);
+    let mut t = TrackSpec::new(TrackKind::Video, "V_AVS2");
+    t.video_size = Some((w as u32, h as u32));
+    t.default_duration_ns = Some(40_000_000);
+    let mut m = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![t], MuxOptions::default()).unwrap();
+    // A Matroska block is one access unit: `split_packets` cuts a sequence header (and the sequence
+    // end code) into packets of their own, so those join the picture that follows (or precedes) them.
+    let mut units: Vec<Vec<u8>> = Vec::new();
+    let mut pending: Vec<u8> = Vec::new();
+    for p in cfa4_avs2::split_packets(&data) {
+        pending.extend_from_slice(p);
+        if p.get(3).is_some_and(|c| cfa4_avs2::is_picture_start(*c)) {
+            units.push(std::mem::take(&mut pending));
+        }
+    }
+    if let Some(last) = units.last_mut() {
+        last.extend_from_slice(&pending);
+    }
+    assert_eq!(units.len(), frames, "access units");
+    for (i, u) in units.into_iter().enumerate() {
+        let key = cfa4_avs2::split_packets(&u).iter().any(|p| p.get(3) == Some(&0xB3));
+        m.write_frame(0, i as i64 * 40_000_000, key, &u, None).unwrap();
+    }
+    let src = open("ld.mkv", m.finish().unwrap().into_inner());
+    check("mkv_ld", &src, &want);
+}

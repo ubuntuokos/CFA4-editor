@@ -21,7 +21,7 @@
 | D3 | Adat- és modelllicenc: rögzítés és megjelenítés tiltás helyett? | Igen, ugyanúgy, mint a letöltött modelleknél. |
 | D4 | A tanító worker az AI-terv F6 közös uv-környezetét bővíti? | Ellenőrizve (13. fejezet): igen, külön környezet nem kell. |
 | D5 | Media Intelligence hivatkozás | A CFA4-MEDIA-INTELLIGENCE-001 FINAL 2.0 nincs a tárolókban; a hivatkozás a [`CFA4-TASKSTORE-PG-001`](CFA4-TASKSTORE-PG-001.md) 4. pontjának `mi` sémája. |
-| D6 | Hová kerül? | Ide, a CFA4 `docs/plans` mappájába; az ADR 0008 egy hivatkozó sort kap. |
+| D6 | Hová kerül? | Ide, a CFA4 `docs/plans` mappájába; az AI_modules ADR 0008 egy hivatkozó sort kap. |
 
 A D1–D4 döntést István 2026-11-22-én a javaslat szerint megerősítette; az 1.1-es szöveg ezt már tartalmazza.
 
@@ -30,11 +30,11 @@ A D1–D4 döntést István 2026-11-22-én a javaslat szerint megerősítette; a
 A CFA4 alkalmazás (nem a fejlesztési AI-koordináció) helyi képzési és adaptációs képességet kap:
 kis modellek nulláról tanítása, meglévő modellek finomhangolása (SFT, LoRA), preferenciaalapú
 tanulás és ellenőrizhető visszacsatolásos tanulás (RLVR). Ez a saját tanítású modellek egyetlen
-helye: az AI-réteg funkcióihoz (például a #91 felskálázáshoz) nem tanítunk saját modellt (ADR 0008).
+helye: az AI-réteg funkcióihoz (például a #91 felskálázáshoz) nem tanítunk saját modellt (AI_modules ADR 0008).
 
 | Képesség | Feladat | Hol |
 | --- | --- | --- |
-| AI Inference | Meglévő modellek futtatása | ADR 0008 (F2–F6) |
+| AI Inference | Meglévő modellek futtatása | AI_modules ADR 0008 (F2–F6) |
 | AI Adaptation | Meglévő modell célfeladatra alakítása (SFT, LoRA, preferencia) | Ez a terv |
 | AI Training | Új modell tanítása, továbbtanítás | Ez a terv |
 
@@ -49,7 +49,7 @@ a tanítási folyamatot, a tanítóadat-kezelést és a kiértékelést teszi ho
 2. **Modellt, tokenizert, adatkészletet a CFA4 nem tölt le és nem terjeszt.** A felhasználó választja
    ki és tölti le; a gazda letöltője csak az ő kérésére, közvetlenül a forrásból tölt (licencszabály,
    2026-11-07). A tanított modell és adapter a felhasználó gépén marad, a CFA4 nem terjeszti.
-3. Egyetlen modellnyilvántartás: a `cfa4-ai-models` (ADR 0008 2. pont). A tanított modell és adapter
+3. Egyetlen modellnyilvántartás: a `cfa4-ai-models` (AI_modules ADR 0008 2. pont). A tanított modell és adapter
    ide kerül be, saját nyilvántartás nincs. A modellcache közös az AI Video, AI Audio és a Media
    Intelligence között.
 4. Egyetlen adatbázis: a közös CFA4 PostgreSQL-klaszter (`CFA4-TASKSTORE-PG-001`), új `train`
@@ -63,7 +63,7 @@ a tanítási folyamatot, a tanítóadat-kezelést és a kiértékelést teszi ho
 8. CPU (D2): adat-előkészítés, tokenizálás, kiértékelés egy része és a CI apró tesztmodelljei
    futnak CPU-n. Felhasználói tanítás csak GPU-val.
 9. Nincs néma visszalépés: az automatikus konfigurációmódosítás naplózott, az eredeti konfiguráció
-   megmarad (ADR 0008, ACS).
+   megmarad (AI_modules ADR 0008, ACS).
 10. Az interaktív szerkesztés elsőbbséget élvez; a tanítás felfüggeszthető és checkpointból folytatható.
 11. Modell vagy adapter csak független kiértékelés és a felhasználó jóváhagyása után használható;
     a regisztráció nem aktivál.
@@ -210,7 +210,7 @@ elfogadást kér, de funkciót nem tilt. A tanított modell a felhasználó gép
 | Formátum | Szerep |
 | --- | --- |
 | safetensors | Tárolt súly, checkpoint és csereformátum; a modellnyilvántartásba csak ez kerül |
-| PyTorch `state_dict` (pickle) | Csak a worker memóriájában; fájlból `torch.load(weights_only=True)`, az ADR 0008 PyTorch-kapus szabálya szerint |
+| PyTorch `state_dict` (pickle) | Csak a worker memóriájában; fájlból `torch.load(weights_only=True)`, az AI_modules ADR 0008 PyTorch-kapus szabálya szerint |
 | Hugging Face modellkönyvtár | Külső modellek betöltése (config, tokenizer, safetensors) |
 | LoRA adapter | safetensors + adapterkonfiguráció |
 | GGUF | Csak inferenciaoldali kapcsolat |
@@ -299,7 +299,7 @@ a modellregisztráció és a modellcache a `cfa4-ai-models`-re épül. Ami előb
 | Reward model, DPO, IPO, SimPO, ORPO, KTO, PPO, GRPO, Dr. GRPO | Adaptálás |
 | DAPO, GSPO | Kísérleti adaptáció |
 | Muon optimizer | Vizsgálat és teszt |
-| Speculative decoding, INT8 | Inferenciaoldali vizsgálat (ADR 0008) |
+| Speculative decoding, INT8 | Inferenciaoldali vizsgálat (AI_modules ADR 0008) |
 | Benchmark | Kibővítés |
 | Checkpoint-kezelés | Átírás safetensorsra, atomi mentéssel |
 | Eszközfelismerés | Nem jön át: ACS |
@@ -314,7 +314,7 @@ szerint megtartjuk.
 
 ## 13. Függőségek: a közös F6 PyTorch-környezet (D4 ellenőrzése, 2026-11-07)
 
-Az ADR 0008 F6 egyetlen, uv-vel rögzített PyTorch-környezetet ír elő egy CUDA 12.x-szel; külön
+Az AI_modules ADR 0008 F6 egyetlen, uv-vel rögzített PyTorch-környezetet ír elő egy CUDA 12.x-szel; külön
 környezet csak írásos indoklással. Ellenőrzés a donor `pyproject.toml`-ja és a PyPI alapján
 (2026-11-07):
 

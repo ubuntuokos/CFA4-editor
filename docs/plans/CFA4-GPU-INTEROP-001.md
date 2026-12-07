@@ -94,3 +94,39 @@ B1 mellett a B2 tömb-leképezését is kipróbálja.
 (A4000, meghajtó 615.71.09) a B1 mind a négy fájlon működik, 8/8 kép bitre azonos; a GPU-n belüli
 másolás képenként 0,03–0,13 ms a mai visszaolvasás 1,2–8,0 ms-ával szemben. A B2 tömb-leképezését a
 meghajtó elfogadja. A munka folytatódik.
+
+P2 (M1): `cfa4_gpu::register_adapter_selector` / `shared_adapter`; a `cfa4-cli` a
+`cfa4_platform::nvdec_gpu_adapter`-t regisztrálja (a CUDA 0. eszközének UUID-jével egyező Vulkan-adapter),
+így a GPU-s kompozitor (az export és a Qt-monitorok Program-képe) azon a GPU-n fut, amelyiken az NVDEC
+dekódol; tartalék az eddigi alapértelmezett adapter. Az eszköz ott, ahol az adapter tudja, a
+`VULKAN_EXTERNAL_MEMORY_FD`-vel nyílik.
+
+P3 (M2): `cfa4_frame::PixelData::Gpu` (`cfa4_frame::gpu`: a `GpuPicture` trait, `GpuFrame` a host-másolattal,
+amely első használatkor egyszer töltődik le) és `VideoFrame::host()`, amely soha nem ad GPU-s képet (sikertelen
+letöltésnél fekete, naplózva). Minden CPU-s fogyasztó a host-másolaton dolgozik; ahol a fordító nem kényszerítette
+(joker-ágak, `matches!`), a helyeket átnéztem: LCEVC-alap, MPEG-TS-próba, színkezelés, CPU-renderer. A
+`cfa4_frame::biplanar` (a dekóderek NV12/P010 → planáris átalakítása) a `cfa4-platform`-ból a `cfa4-frame`-be
+költözött, hogy a letöltés ugyanazt az átalakítást használja. `cfa4_gpu::shared`: `SharedBiplanar` (a kép a
+kompozitor eszközén lévő wgpu-pufferben, `lease`-szel a dekóder oldali erőforrásokhoz), letöltés wgpu-visszaolvasással,
+és `Unpacker`: puffer → átmeneti textúra másolás, majd egy menet, amely a krómát szétválasztja és a 10 bites kódokat
+`kód / 2^bit` félpontos értékké alakítja – így a textúrák bitre azonosak a host-másolat planáris feltöltésével
+(teszt lavapipe-on 8 és 10 biten, nagyított, eltolt rétegen; a tiszta-apertúra vágás is a GPU-n marad). N5: a
+gyorsítótárak egy GPU-s képet a GPU-memóriájával terhelnek (`VideoFrame::cache_bytes`, a letöltéstől függetlenül
+állandó); a GPU-memória külön felső korlátja az M3 pufferkészlete (rögzített számú rés, betelve a dekóder a host-úton ad képet).
+
+P4 (M3): `cfa4_platform::interop::pool::SlotPool` – a kompozitor megosztott eszközén (`cfa4_gpu::shared_device`,
+csak hardveres adapter és a CUDA 0. eszközének UUID-je) rögzített számú exportált puffer, mindegyik egyszer
+importálva a CUDA-ba; dekóderenként legfeljebb 512 MiB (2–64 rés). Bekapcsolt állapotban
+(`cfa4_codecs::hw::gpu_interop_wanted`: kapcsoló, különben `CFA4_GPU_INTEROP=1`; alapból ki) az NVDEC a leképezett
+képet eszköz → eszköz egy szabad résbe másolja, `cuCtxSynchronize` után `SharedBiplanar` keretként adja ki; a
+visszaadott rés csak a kompozitor olvasásai utáni sor-beküldés után íródik újra. Ha nincs szabad rés, más a GPU,
+CUDA-tömbös kimenet fut, vagy hiba van, a kép a mai úton jön (`gpu_interop_counts`). A kompozitor eszközének
+megnyitása előtt nem dől el semmi, később újra próbálja.
+
+P5 (M4, M5): beállítás `playback.gpuInterop` („Keep decoded pictures on the GPU (NVIDIA, GPU rendering)”, a Qt6 GUI
+Media & Playback ▸ Decoding & Encoding oldalán, automation id `settings.playback.gpuInterop`, alapból ki) magyarázó
+megjegyzéssel, fordítás mind a 32 kész nyelvre; `perf.stats` `decode.hardware.gpuInterop` (`enabled`, `frames`,
+`fallbacks`). A `CFA4_GPU_INTEROP=1` csak beállítást nem alkalmazó folyamatokban (pl. `bench-decode`) dönt; a munkamenet
+a beállítást alkalmazza. `scripts/dev/measure-gpu-interop.sh`: N3 (PNG-export bájtra azonos a két módban, a futás a
+várt úton) és N6 (H.264/NVENC export, váltakozó sorrend). A G4 döntés a jelentés után.
+

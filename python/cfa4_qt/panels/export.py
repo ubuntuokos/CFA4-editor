@@ -66,10 +66,13 @@ MPEG2_CONTAINERS = (
     ("m2ts", N_("BDAV Transport Stream (.m2ts, AAC audio)"), "m2ts"),
     ("es", N_("Elementary Stream (.m2v, no audio)"), "m2v"),
     ("dvd", N_("DVD-Video folder (VIDEO_TS)"), ""),
+    ("bdmv", N_("Blu-ray Disc folder (BDMV)"), ""),
 )
 # DCP choices (`DcpResolution`, `DcpAspect`, `DCP_CONTENT_KINDS` in crates/export): id, label
 DCP_RESOLUTIONS = (("2k", N_("2K")), ("4k", N_("4K")))
 DCP_ASPECTS = (("flat", N_("Flat (1.85:1)")), ("scope", N_("Scope (2.39:1)")), ("full", N_("Full container (1.90:1)")))
+# SMPTE ST 429-10 3D DCP: how the sequence frame holds the two eyes (as the Stereoscopic 3D effects)
+DCP_STEREO = (("off", N_("Off")), ("side-by-side", N_("Side by Side")), ("over-under", N_("Over/Under")))
 DCP_KINDS = (
     ("feature", N_("Feature")),
     ("trailer", N_("Trailer")),
@@ -143,6 +146,26 @@ FORMAT_DEFAULTS = {"mxfVideoCodec": "dnxhr", "proresProfile": "hq", "dnxProfile"
 MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
 # the bitrates of D-10 / IMX (ST 356), Mbit/s
 D10_MBPS = (30.0, 40.0, 50.0)
+
+
+_STEREO_ALIASES = {
+    "": "off",
+    "off": "off",
+    "2d": "off",
+    "none": "off",
+    "sidebyside": "side-by-side",
+    "sbs": "side-by-side",
+    "overunder": "over-under",
+    "ou": "over-under",
+    "topbottom": "over-under",
+    "tab": "over-under",
+}
+
+
+def _stereo_id(value: object) -> str:
+    """The canonical 3D layout id of a preset's ``dcpStereo``, which may be an alias (``sbs``)."""
+    key = "".join(c for c in str(value or "").lower() if c.isalnum())
+    return _STEREO_ALIASES.get(key, "off")
 
 
 def d10_mbps(v: float) -> float:
@@ -374,6 +397,23 @@ class ExportDialog(QDialog):
         for key, label, _ext in MPEG2_CONTAINERS:
             self.container.addItem(tr(label), key)
         self.container.setEnabled(False)  # MPEG-2 only
+        # DVD-Video only: soft 3:2 pulldown for 23.976 fps film
+        self.dvd_pulldown = QComboBox(self)
+        self.dvd_pulldown.setObjectName("export.dvdPulldown")
+        self.dvd_pulldown.addItem(tr("Off"), "off")
+        self.dvd_pulldown.addItem(tr("Soft (23.976 fps film)"), "soft")
+        self.dvd_pulldown.setEnabled(False)
+        # DVD-Video only: a title menu (and a chapter menu for several chapters)
+        self.dvd_menu = QCheckBox(tr("DVD menu"), self)
+        self.dvd_menu.setObjectName("export.dvdMenu")
+        self.dvd_menu_title = QLineEdit(self)
+        self.dvd_menu_title.setObjectName("export.dvdMenuTitle")
+        self.dvd_menu_title.setPlaceholderText(tr("Menu title"))
+        self.dvd_menu_chapters = QCheckBox(tr("Chapter menu"), self)
+        self.dvd_menu_chapters.setObjectName("export.dvdMenuChapters")
+        self.dvd_menu_chapters.setChecked(True)
+        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters):
+            w.setEnabled(False)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -383,6 +423,10 @@ class ExportDialog(QDialog):
         self.dcp_aspect.setObjectName("export.dcpAspect")
         for key, label in DCP_ASPECTS:
             self.dcp_aspect.addItem(tr(label), key)
+        self.dcp_stereo = QComboBox(self)
+        self.dcp_stereo.setObjectName("export.dcpStereo")
+        for key, label in DCP_STEREO:
+            self.dcp_stereo.addItem(tr(label), key)
         self.dcp_kind = QComboBox(self)
         self.dcp_kind.setObjectName("export.dcpContentKind")
         for key, label in DCP_KINDS:
@@ -399,7 +443,7 @@ class ExportDialog(QDialog):
         line = self.dcp_language.lineEdit()
         if line is not None:
             line.setPlaceholderText(tr("None (RFC 5646 tag, e.g. en-US)"))
-        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_kind, self.dcp_language):
+        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind, self.dcp_language):
             w.setEnabled(False)
         # DCP only: immersive audio, an IAB track file beside the 16-channel main sound (#343)
         self.dcp_immersive = QComboBox(self)
@@ -646,8 +690,13 @@ class ExportDialog(QDialog):
         f.addRow(tr("Preset"), preset_row)
         f.addRow(tr("Format"), self.format)
         f.addRow(tr("Container"), self.container)
+        f.addRow(tr("Pulldown (3:2)"), self.dvd_pulldown)
+        f.addRow("", self.dvd_menu)
+        f.addRow("", self.dvd_menu_title)
+        f.addRow("", self.dvd_menu_chapters)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
+        f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
         f.addRow(tr("Content kind"), self.dcp_kind)
         f.addRow(tr("Package language"), self.dcp_language)
         f.addRow("", self.dcp_subtitles)
@@ -882,6 +931,10 @@ class ExportDialog(QDialog):
         self.preset.currentIndexChanged.connect(self._preset_changed)
         self.format.currentIndexChanged.connect(self._format_changed)
         self.container.currentIndexChanged.connect(self._container_changed)
+        self.dvd_pulldown.currentIndexChanged.connect(self._changed)
+        self.dvd_menu.toggled.connect(self._container_changed)
+        self.dvd_menu_title.textChanged.connect(self._changed)
+        self.dvd_menu_chapters.toggled.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -890,7 +943,7 @@ class ExportDialog(QDialog):
         self.match_size.toggled.connect(self._match_size_toggled)
         for w in (self.width_spin, self.height_spin):
             w.valueChanged.connect(lambda _v: self._sync_size_shown())
-        for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_kind):
+        for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind):
             c.currentIndexChanged.connect(self._changed)
         self.dcp_immersive.currentIndexChanged.connect(self._immersive_changed)
         self.dcp_iab_source.editingFinished.connect(self._probe_iab)
@@ -1139,8 +1192,15 @@ class ExportDialog(QDialog):
         self.chroma.setCurrentIndex(0)
         index = self.container.findData(preset.get("mpeg2Container") or "ps")
         self.container.setCurrentIndex(max(0, index))
+        self.dvd_pulldown.setCurrentIndex(max(0, self.dvd_pulldown.findData(preset.get("dvdPulldown") or "off")))
+        menu = preset.get("dvdMenu")
+        self.dvd_menu.setChecked(isinstance(menu, dict))
+        menu = menu if isinstance(menu, dict) else {}
+        self.dvd_menu_title.setText(str(menu.get("title") or ""))
+        self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
+        self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
         self.dcp_kind.setCurrentIndex(0)
         self.dcp_immersive.setCurrentIndex(max(0, self.dcp_immersive.findData(preset.get("dcpImmersive") or "off")))
         self.dcp_iab_source.setText(str(preset.get("dcpIabSource") or ""))
@@ -1174,7 +1234,7 @@ class ExportDialog(QDialog):
         dcp = self._dcp()
         imf = self.format.currentData() == "imf"
         self._fill_kinds(IMF_KINDS if imf else DCP_KINDS)
-        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_immersive):
+        for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_immersive):
             w.setEnabled(dcp)
         for w in (self.dcp_kind, self.dcp_language):
             w.setEnabled(dcp or imf)
@@ -1237,6 +1297,11 @@ class ExportDialog(QDialog):
         mxf_codec = self._choice("mxfVideoCodec")
         video = encoder_format(fmt, mxf_codec) == "mpeg2" and not (fmt in MXF_FORMATS and mxf_codec == "d10")
         self.container.setEnabled(fmt == "mpeg2")
+        self.dvd_pulldown.setEnabled(fmt == "mpeg2" and self.container.currentData() == "dvd")
+        dvd = fmt == "mpeg2" and self.container.currentData() == "dvd"
+        self.dvd_menu.setEnabled(dvd)
+        self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1467,8 +1532,8 @@ class ExportDialog(QDialog):
         return self.format.currentData() == "dcp"
 
     def _package(self) -> bool:
-        """A DCP or an IMF package, or a DVD-Video disc folder: the output is a folder."""
-        return self.format.currentData() in ("dcp", "imf") or (self.container.isEnabled() and self.container.currentData() == "dvd")
+        """A DCP or an IMF package, or a DVD-Video or Blu-ray disc folder: the output is a folder."""
+        return self.format.currentData() in ("dcp", "imf") or (self.container.isEnabled() and self.container.currentData() in ("dvd", "bdmv"))
 
     def _extension(self) -> str:
         """The output file's extension: the MPEG-2 container's, QuickTime's for H.264 / H.265 in
@@ -1485,8 +1550,13 @@ class ExportDialog(QDialog):
             # the elementary stream has no audio
             has_audio = self.container.currentData() != "es"
             self.audio.setEnabled(has_audio)
-            # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD; or AC-3 or MP2 in any
+            # Automatic: LPCM in program streams, AAC in transport streams, AC-3 on a DVD or Blu-ray Disc; or AC-3 or MP2 in any
             self.audio_codec.setEnabled(has_audio)
+        self.dvd_pulldown.setEnabled(mpeg2 and self.container.currentData() == "dvd")
+        dvd = mpeg2 and self.container.currentData() == "dvd"
+        self.dvd_menu.setEnabled(dvd)
+        self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1592,6 +1662,10 @@ class ExportDialog(QDialog):
             p["quality"] = self.quality.value()
         if self.container.isEnabled():
             p["mpeg2Container"] = self.container.currentData()
+        if self.dvd_pulldown.isEnabled():
+            p["dvdPulldown"] = self.dvd_pulldown.currentData()
+        if self.dvd_menu.isEnabled():
+            p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()
@@ -1604,6 +1678,7 @@ class ExportDialog(QDialog):
         if self.dcp_resolution.isEnabled():
             p["dcpResolution"] = self.dcp_resolution.currentData()
             p["dcpAspect"] = self.dcp_aspect.currentData()
+            p["dcpStereo"] = self.dcp_stereo.currentData()
             p["dcpContentKind"] = self.dcp_kind.currentData()
             mode = self.dcp_immersive.currentData()
             p["dcpImmersive"] = mode

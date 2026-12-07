@@ -5018,6 +5018,8 @@
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video フォルダー（VIDEO_TS）：MPEG-2 720×480、29.97 fps、16:9 アナモルフィック、6 Mbps、GOP 18、AC-3 192 kbps、シーケンスのチャプターマーカーからチャプターを作成
 	DVD-Video folder (VIDEO_TS)	DVD-Video フォルダー（VIDEO_TS）
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc フォルダー（BDMV）
+	Blu-ray Disc folder	Blu-ray Disc フォルダー
 
 # DCP package views (DCP-23)
 	Package	パッケージ
@@ -5044,6 +5046,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	オフ: SMPTE ST 2019-1 に従ってエンコードします。オン: FFmpeg が DNx を書き出す方法でエンコードします (FFmpeg ベースのツール向け)。
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC の出力を CUDA 配列へ (NVIDIA ドライバー 610 以降)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC の出力を CUDA 配列へ: NVIDIA のデコーダーが各ピクチャを直接 CUDA 配列に書き込みます。ドライバー (610 以降) とストリームが対応している場合にのみ使用され、それ以外の場合や設定に失敗した場合は NVDEC は従来どおり動作します。
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	デコードした画像を GPU 上に保持（NVIDIA、GPU レンダリング）
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	デコードした画像を GPU 上に保持：GPU レンダリングがデコードしている NVIDIA カードで動作しているとき、ハードウェアでデコードした各画像はシステムメモリーを経由せず、GPU メモリーのままレンダラーに渡ります。それができない場合（別の GPU、空き GPU メモリーなし、エラー）は、これまでどおりデコードします。
 	Average	平均
 	Preserve Luminance	輝度を保持
 	Spill Suppress	スピル抑制
@@ -5172,6 +5176,73 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
+	Pulldown (3:2)	プルダウン (3:2)
+	Soft (23.976 fps film)	ソフト (23.976 fps フィルム)
+	DVD menu	DVDメニュー
+	Menu title	メニューのタイトル
+	Chapter menu	チャプターメニュー
+	System	システム
+	Locations	場所
+	External Programs	外部プログラム
+	Projects start in	プロジェクトの開始場所
+	Projects folder	プロジェクトフォルダー
+	Import starts in	読み込みの開始場所
+	Import folder	読み込みフォルダー
+	Export starts in	書き出しの開始場所
+	Export folder	書き出しフォルダー
+	Capture folder	キャプチャフォルダー
+	Temporary files folder	一時ファイルのフォルダー
+	Last used folder	前回使用したフォルダー
+	Pinned folder	固定したフォルダー
+	Next to the project	プロジェクトの隣
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	フォルダーが空の場合は既定の場所です。キャプチャはプロジェクトの隣、一時ファイルはキャッシュフォルダーになります。
+	Image editor	画像エディター
+	Audio editor	オーディオエディター
+	Animation editor	アニメーションエディター
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「オリジナルを編集」は、ファイルの種類に合ったプログラムで開きます。パスが空の場合はシステムの既定のプログラムを使います。
+	System default	システムの既定
+	Find in PATH	PATH から検索
+	Choose a program	プログラムを選択
+	Not found	見つかりません
+	Found	見つかりました
+	This folder does not exist; the dialog starts in its own folder.	このフォルダーは存在しません。ダイアログは自身のフォルダーから開始します。
+	Project Defaults	プロジェクトの初期設定
+	New sequence preset	新規シーケンスのプリセット
+	Audio sample rate (Hz)	オーディオのサンプルレート (Hz)
+	Master channels	マスターチャンネル
+	Video tracks	ビデオトラック
+	Audio tracks	オーディオトラック
+	Preview codec	プレビューコーデック
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新しいシーケンスはこれらの値で始まります。既存のシーケンスと開いているプロジェクトファイルは変わりません。
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	システム設定（root）
 	System Settings (root)…	システム設定（root）…

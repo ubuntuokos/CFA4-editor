@@ -143,13 +143,27 @@ fn render_batch(pipe: &Pipeline, f: i64, end: i64, sources: &dyn SourceProvider,
                 pending.store(true, Ordering::Relaxed);
             }
             if let Some(prepare) = prepare {
-                let index = u64::try_from(fi - f0).unwrap_or(u64::MAX);
-                prepare(&EncoderFrame { width: pipe.w, height: pipe.h, rgba: &frame.0, hdr: pipe.float_out().then_some(frame.1.as_slice()), index });
+                let n = pipe.pictures_per_frame();
+                for (e, (rgba, hdr)) in pictures(pipe, &frame.0, &frame.1).into_iter().enumerate() {
+                    let index = u64::try_from((fi - f0) * n as i64 + e as i64).unwrap_or(u64::MAX);
+                    prepare(&EncoderFrame { width: pipe.w, height: pipe.h, rgba, hdr: pipe.float_out().then_some(hdr), index });
+                }
             }
             frame
         })
         .collect();
     (!pending.load(Ordering::Relaxed)).then_some(frames)
+}
+
+/// The pictures of a rendered frame: the frame itself, or for a stereoscopic DCP its left and
+/// right eye ([`Pipeline::frame`] puts them one after the other).
+fn pictures<'a>(pipe: &Pipeline, rgba: &'a [u8], hdr: &'a [f32]) -> Vec<(&'a [u8], &'a [f32])> {
+    let n = pipe.pictures_per_frame();
+    if n == 1 {
+        return vec![(rgba, hdr)];
+    }
+    let (rs, hs) = (rgba.len() / n, hdr.len() / n);
+    (0..n).map(|e| (rgba.get(e * rs..(e + 1) * rs).unwrap_or_default(), hdr.get(e * hs..(e + 1) * hs).unwrap_or_default())).collect()
 }
 
 /// What encoding a batch came to.
@@ -435,7 +449,9 @@ impl Exporter {
     /// Frames in the next batch, bounded before Rayon can steal nested frame tasks.
     fn batch_len(&self) -> i64 {
         let batch = self.pipe.render_batch_limit(self.batch);
-        if self.overlapping() { overlap_batch(batch, frame_bytes(self.pipe.w, self.pipe.h, self.pipe.hdr_out, self.pipe.deep_sdr), self.budget) } else { batch }
+        // a 3D DCP frame holds two pictures
+        let bytes = frame_bytes(self.pipe.w, self.pipe.h, self.pipe.hdr_out, self.pipe.deep_sdr).saturating_mul(self.pipe.pictures_per_frame() as u64);
+        if self.overlapping() { overlap_batch(batch, bytes, self.budget) } else { batch }
     }
 
     fn sample_at_frame(&self, f: i64, sr: u32) -> i64 {
@@ -638,7 +654,16 @@ impl Exporter {
             } else {
                 None
             };
-            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, crate::mpeg_out::mux_rate(peak, audio_bps), dvd, self.venc.mpeg_video())?);
+            let bd = if crate::Mpeg2Container::of(&self.settings) == crate::Mpeg2Container::Bdmv {
+                let chapters: Vec<u64> = self.chapters.iter().map(|c| c.start_100ns * 9 / 1000).collect();
+                let channels = self.audio.as_ref().map_or(0, |a| a.channels);
+                Some(crate::mpeg_out::bd_spec(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate, audio.as_ref(), channels, &chapters)?)
+            } else {
+                None
+            };
+            // the multiplex: the video peak and a tenth more (a Blu-ray clip stays within 48 Mbit/s)
+            let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
+            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?);
             return Ok(());
         }
         if self.settings.format.is_mxf() {
@@ -915,15 +940,19 @@ impl Exporter {
 
     fn encode(&mut self, frames: &[(Vec<u8>, Vec<f32>)], f: i64) -> Result<Vec<EncodedPacket>> {
         let mut packets = Vec::new();
+        let n = self.pipe.pictures_per_frame() as u64;
         for (k, (rgba, hdr)) in frames.iter().enumerate() {
-            let fr = EncoderFrame {
-                width: self.pipe.w,
-                height: self.pipe.h,
-                rgba,
-                hdr: self.pipe.float_out().then_some(hdr.as_slice()),
-                index: (f - self.f0) as u64 + k as u64,
-            };
-            packets.extend(self.venc.encode(&fr)?);
+            // a stereoscopic DCP: the left eye's picture, then the right one's (ST 429-10)
+            for (e, (rgba, hdr)) in pictures(&self.pipe, rgba, hdr).into_iter().enumerate() {
+                let fr = EncoderFrame {
+                    width: self.pipe.w,
+                    height: self.pipe.h,
+                    rgba,
+                    hdr: self.pipe.float_out().then_some(hdr),
+                    index: ((f - self.f0) as u64 + k as u64) * n + e as u64,
+                };
+                packets.extend(self.venc.encode(&fr)?);
+            }
         }
         Ok(packets)
     }

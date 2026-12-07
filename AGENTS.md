@@ -87,6 +87,8 @@ Ez minden fejlesztési szabály előtt áll: összeomlás javítása előbb jön
 - **R5.10** Minden idő `cfa4_time::Tick`; naptári idő csak `chrono`-val. [kézi]
 - **R5.11** Az előre fordított FFmpeg egyetlen forrása a `ubuntuokos/CFA--ffmpeg` Releases, rögzített címkével és SHA-256-tal (`packaging/ffmpeg-version.env`, [`docs/ffmpeg.md`](docs/ffmpeg.md)); `latest`-re nem hivatkozol, kiadott archívumot nem cserélsz le. [kézi]
   - Ez NEM jelenti, hogy a régi tároló kiadásaiból tölthetsz, vagy hogy a hash-t a `.env`-en kívül is rögzítheted.
+- **R5.12** Emberi döntést kikényszerítő parancs (jóváhagyás, végrehajtási engedély, ezek visszavonása) `human_only` jelölésű: csak a GUI saját, felhasználói gesztushoz kötött útvonala hívhatja; a vezérlőcsatorna, az MCP, a CLI és az automatizálás elutasítja, és a hozzá tartozó felületi elem nem automatizálható. [kézi; CI: a `human_only` paritásteszt]
+  - Ez NEM jelenti, hogy ettől védett a közvetlen adatbázis-írás vagy ugyanazon OS-felhasználó folyamata: azt az audit hash-lánc csak észleli.
 
 ## 6. Minőségi kapuk és CI
 

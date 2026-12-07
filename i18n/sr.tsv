@@ -5005,6 +5005,8 @@ export.summary	Low	низак
 	Trail	Траг
 	Use gestures in the window	Користи покрете у прозору
 	DVD-Video folder (VIDEO_TS)	DVD-Video фасцикла (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc фасцикла (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc фасцикла
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video фасцикла (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфно, 6 Mbps, GOP 15, AC-3 192 kbps, поглавља из маркера поглавља секвенце
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5035,6 +5037,8 @@ export.summary	Low	низак
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Искључено: кодирано према SMPTE ST 2019-1. Укључено: кодирано онако како FFmpeg записује DNx, за алате засноване на FFmpeg-у.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Излаз NVDEC-а у CUDA низове (NVIDIA управљачки програм 610 или новији)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Излаз NVDEC-а у CUDA низове: NVIDIA декодер сваку слику уписује директно у CUDA низ. Користи се само тамо где то дозвољавају управљачки програм (610 или новији) и ток; иначе, и ако подешавање не успе, NVDEC ради као раније.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Задржи декодиране слике на GPU-у (NVIDIA, рендеровање на GPU-у)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Задржи декодиране слике на GPU-у: када рендеровање на GPU-у ради на NVIDIA картици која декодира, свака хардверски декодирана слика стиже до рендерера у меморији GPU-а уместо преко системске меморије. Где то није могуће (други GPU, нема слободне меморије GPU-а, грешка), декодирање ради као раније.
 	Average	Просек
 	Preserve Luminance	Сачувај осветљеност
 	Spill Suppress	Потискивање преливања
@@ -5163,6 +5167,73 @@ export.summary	Low	низак
 	{n} regions removed	Уклоњено области: {n}
 	{n} silent regions, {s} s in all	Тихих области: {n}, укупно {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дужина {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битни DSD на 2,8224 MHz (SACD фреквенција)
+	Pulldown (3:2)	Пулдаун (3:2)
+	Soft (23.976 fps film)	Меки (филм 23,976 сл/с)
+	DVD menu	DVD мени
+	Menu title	Наслов менија
+	Chapter menu	Мени поглавља
+	System	Систем
+	Locations	Локације
+	External Programs	Спољни програми
+	Projects start in	Пројекти се отварају у
+	Projects folder	Фасцикла пројеката
+	Import starts in	Увоз почиње у
+	Import folder	Фасцикла увоза
+	Export starts in	Извоз почиње у
+	Export folder	Фасцикла извоза
+	Capture folder	Фасцикла снимања
+	Temporary files folder	Фасцикла привремених датотека
+	Last used folder	Последња коришћена фасцикла
+	Pinned folder	Закачена фасцикла
+	Next to the project	Поред пројекта
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Празна фасцикла значи подразумевану: поред пројекта за снимке, фасцикла кеша за привремене датотеке.
+	Image editor	Уређивач слика
+	Audio editor	Уређивач звука
+	Animation editor	Уређивач анимације
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Уреди оригинал отвара датотеку програмом за њену врсту. Празна путања значи подразумевани програм система.
+	System default	Подразумевано у систему
+	Find in PATH	Тражи у PATH-у
+	Choose a program	Изабери програм
+	Not found	Није пронађено
+	Found	Пронађено
+	This folder does not exist; the dialog starts in its own folder.	Ова фасцикла не постоји; дијалог почиње у сопственој фасцикли.
+	Project Defaults	Подразумеване поставке пројекта
+	New sequence preset	Шаблон нове секвенце
+	Audio sample rate (Hz)	Фреквенција узорковања звука (Hz)
+	Master channels	Главни канали
+	Video tracks	Видео стазе
+	Audio tracks	Аудио стазе
+	Preview codec	Кодек прегледа
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова секвенца почиње овим вредностима. Постојеће секвенце и отворене датотеке пројекта се не мењају.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Системска подешавања (root)
 	System Settings (root)…	Системска подешавања (root)…

@@ -30,7 +30,7 @@
 #[cfg_attr(not(all(target_os = "linux", target_pointer_width = "64")), allow(dead_code))]
 mod annexb;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-mod biplanar;
+use cfa4_frame::biplanar;
 pub mod cursor;
 pub mod hybrid;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
@@ -206,6 +206,19 @@ pub fn set_nvdec_cuda_array_output(on: bool) {
     nvdec::opaque::set_enabled(on);
     #[cfg(not(all(target_os = "linux", target_pointer_width = "64")))]
     let _ = on;
+}
+
+/// The adapter of the GPU NVDEC decodes on (CUDA device 0, whose primary context the NVDEC
+/// sessions use), matched by device UUID; `None` without the NVIDIA driver or a matching Vulkan
+/// adapter. For `cfa4_gpu::register_adapter_selector` (CFA4-GPU-INTEROP-001 M1): the compositor then
+/// runs on the GPU the decoded pictures come from.
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+pub fn nvdec_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
+    let (cuda, _library) = interop::cuda::Cuda::load().ok()?;
+    let target = cuda.devices().ok()?.into_iter().next()?;
+    let index = adapters.iter().position(|a| interop::vulkan::adapter_uuid(a) == Some(target.uuid))?;
+    log::info!("GPU compositor follows NVDEC onto CUDA device 0 ({})", target.name);
+    Some(index)
 }
 
 /// The GPU-interop feasibility probe (CFA4-GPU-INTEROP-001 M0) on the first video track of an

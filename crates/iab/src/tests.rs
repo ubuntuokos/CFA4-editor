@@ -329,3 +329,419 @@ fn too_many_audio_elements_are_refused() {
     f.audio.push(silent(1025));
     assert!(matches!(parse(&write(&f).unwrap()), Err(Error::Invalid(_))));
 }
+
+// ---- conformance (ST 2098-2 Annex C, ST 429-18, ISDCF Doc 15, ST 2067-201) ----
+
+fn rules(f: &Frame, profile: Profile) -> Vec<&'static str> {
+    let mut r: Vec<&'static str> = check(f, profile).into_iter().map(|v| v.rule).collect();
+    r.dedup();
+    r
+}
+
+fn ch(id: u32, audio_id: u32) -> BedChannel {
+    BedChannel { id, audio_id, gain: Gain::Unity, decorrelation: None }
+}
+
+fn bed_of(meta_id: u32, ids: &[u32], first_audio: u32, use_case: Option<u8>) -> Bed {
+    Bed {
+        meta_id,
+        use_case,
+        channels: ids.iter().enumerate().map(|(k, &id)| ch(id, first_audio + k as u32)).collect(),
+        description: Description::default(),
+        beds: Vec::new(),
+        remaps: Vec::new(),
+    }
+}
+
+fn object_of(meta_id: u32, audio_id: u32, use_case: Option<u8>, at: Pan) -> Object {
+    let mut pan = vec![None; FrameRate::R24.sub_blocks()];
+    pan[0] = Some(at);
+    Object { meta_id, audio_id, use_case, pan, description: Description::default(), objects: Vec::new(), zones19: None }
+}
+
+/// A 24 fps, 48 kHz, 24-bit PCM frame with assets 1..=`assets` (distinct tones) and no beds or
+/// objects yet.
+fn empty_frame(assets: u32, max_rendered: u32) -> Frame {
+    let mut f = sample_frame(FrameRate::R24, 48_000, Coding::Pcm);
+    f.beds.clear();
+    f.objects.clear();
+    f.authoring_tool = None;
+    f.user_data.clear();
+    f.max_rendered = max_rendered;
+    let n = f.samples();
+    f.audio = (1..=assets).map(|id| AudioData { id, coding: Coding::Pcm, samples: tone(n, 50.0 + 37.0 * f64::from(id), 0.1, 48_000.0) }).collect();
+    f
+}
+
+fn asset(f: &Frame, id: u32) -> Vec<f32> {
+    f.audio_data(id).map(|a| a.samples.iter().map(|&s| s as f32 / 2_147_483_648.0).collect()).unwrap_or_default()
+}
+
+fn close(a: &[f32], b: &[f32]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(x, y)| (x - y).abs() < 1e-6)
+}
+
+fn at(layout: &Layout, label: &str) -> usize {
+    layout.speakers.iter().position(|s| s.label == label).unwrap()
+}
+
+/// The ten channels of a 9.1 Bed of the Annex A figures: L C R Lss Rss Lrs Rrs Lts Rts LFE.
+const OH_IDS: [u32; 10] = [0x00, 0x02, 0x04, 0x05, 0x09, 0x07, 0x08, 0x0B, 0x0C, 0x0D];
+const FIVE_IDS: [u32; 6] = [0x00, 0x02, 0x04, 0x06, 0x0A, 0x0D];
+const DS_IDS: [u32; 8] = [0x00, 0x02, 0x04, 0x05, 0x09, 0x07, 0x08, 0x0D];
+
+/// Annex A: writes, parses again, and checks the frame is clean for the bare bitstream profile
+/// and needs `max` as MaxRendered.
+fn annex_ok(f: &Frame, max: u32) {
+    assert_eq!(required_max_rendered(f), max);
+    assert_eq!(f.max_rendered, max);
+    assert!(check(f, Profile::Bitstream).is_empty(), "{:?}", check(f, Profile::Bitstream));
+    assert_eq!(&parse(&write(f).unwrap()).unwrap(), f);
+}
+
+#[test]
+fn annex_a1_two_simultaneous_beds_play_together() {
+    let mut f = empty_frame(20, 20);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, None), bed_of(2, &OH_IDS, 11, None)];
+    annex_ok(&f, 20);
+    let l = Layout::overhead_9_1();
+    let out = render(&f, &l).unwrap();
+    let sum: Vec<f32> = asset(&f, 1).iter().zip(asset(&f, 11)).map(|(a, b)| a + b).collect();
+    assert!(close(&out[at(&l, "L")], &sum));
+}
+
+#[test]
+fn annex_a2_conditional_beds_replace_the_parent() {
+    let mut f = empty_frame(24, 10);
+    let mut parent = bed_of(1, &OH_IDS, 1, None);
+    parent.beds = vec![bed_of(2, &FIVE_IDS, 11, Some(use_case::SURROUND_5_1)), bed_of(5, &DS_IDS, 17, Some(use_case::SURROUND_7_1_DS))];
+    f.beds = vec![parent];
+    annex_ok(&f, 10);
+    for (layout, first) in [(Layout::surround_5_1(), 11), (Layout::surround_7_1(), 17), (Layout::overhead_9_1(), 1), (Layout::stereo(), 1)] {
+        let out = render(&f, &layout).unwrap();
+        let l = &out[at(&layout, "L")];
+        if layout.name == "2.0" {
+            // nothing replaces it: the 10-channel Bed folds down, L gets its own channel
+            assert!(rms(l) > 0.05);
+        } else {
+            assert!(close(l, &asset(&f, first)), "{}", layout.name);
+        }
+    }
+}
+
+#[test]
+fn annex_a3_bed_remap_applies_in_its_target_environment() {
+    let mut f = empty_frame(10, 10);
+    let mut bed = bed_of(1, &OH_IDS, 1, None);
+    // 10 → 5.1: L, C, R, LFE straight through, Lss → Ls, Rss → Rs
+    let dest = vec![0x00, 0x02, 0x04, 0x0D, 0x06, 0x0A];
+    let src = [0usize, 1, 2, 9, 3, 4];
+    let gains = src.iter().map(|&s| (0..10).map(|c| if c == s { Gain::Unity } else { Gain::Silent }).collect()).collect();
+    bed.remaps = vec![Remap {
+        meta_id: 1,
+        use_case: use_case::SURROUND_5_1,
+        sources: 10,
+        destinations: 6,
+        blocks: std::iter::once(Some(RemapBlock { destinations: dest, gains })).chain(std::iter::repeat_n(None, FrameRate::R24.sub_blocks() - 1)).collect(),
+    }];
+    f.beds = vec![bed];
+    annex_ok(&f, 10);
+    let five = Layout::surround_5_1();
+    let out = render(&f, &five).unwrap();
+    assert!(close(&out[at(&five, "Ls")], &asset(&f, 4)), "Lss feeds Ls");
+    assert!(close(&out[at(&five, "LFE")], &asset(&f, 10)));
+    let oh = Layout::overhead_9_1();
+    let out = render(&f, &oh).unwrap();
+    assert!(close(&out[at(&oh, "Lss")], &asset(&f, 4)), "no remap off its UseCase");
+}
+
+#[test]
+fn annex_a4_bed_and_object_render_together() {
+    let mut f = empty_frame(11, 11);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, None)];
+    f.objects = vec![object_of(2, 11, None, pan(49151, 32767, 0))];
+    annex_ok(&f, 11);
+    let oh = Layout::overhead_9_1();
+    let with = render(&f, &oh).unwrap();
+    let beds_only = render_beds(&f, &oh).unwrap();
+    let c = at(&oh, "C");
+    assert!(rms(&with[c]) > rms(&beds_only[c]) * 1.01);
+}
+
+#[test]
+fn annex_a5_a_replacement_object_takes_the_parents_place() {
+    let mut f = empty_frame(2, 1);
+    let mut parent = object_of(2, 1, None, Pan { snap: Snap::On(None), ..pan(32767, 32767, 0) });
+    parent.objects = vec![object_of(3, 2, Some(use_case::SURROUND_5_1), Pan { snap: Snap::On(None), ..pan(32767, 32767, 0) })];
+    f.objects = vec![parent];
+    annex_ok(&f, 1);
+    for (layout, want) in [(Layout::surround_5_1(), 2), (Layout::surround_7_1(), 1)] {
+        let out = render(&f, &layout).unwrap();
+        assert!(close(&out[at(&layout, "L")], &asset(&f, want)), "{}", layout.name);
+    }
+}
+
+#[test]
+fn annex_c_limits_and_hierarchy() {
+    let mut f = empty_frame(10, 10);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, None)];
+    assert!(rules(&f, Profile::Bitstream).is_empty());
+    f.max_rendered = 129;
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.MAXRENDERED"));
+    f.max_rendered = 9;
+    assert_eq!(rules(&f, Profile::Bitstream), ["MAXRENDERED.COUNT"]);
+    // 96 kHz halves the limit
+    f.max_rendered = 65;
+    f.sample_rate = 96_000;
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.MAXRENDERED"));
+    f.sample_rate = 48_000;
+    f.max_rendered = 10;
+    // AudioDescriptionText, with its terminator, is 64 bytes at most
+    f.beds[0].description.text = Some("x".repeat(63));
+    assert!(rules(&f, Profile::Bitstream).is_empty());
+    f.beds[0].description.text = Some("x".repeat(64));
+    assert_eq!(rules(&f, Profile::Bitstream), ["ANNEXC.DESCRIPTION"]);
+    f.beds[0].description.text = None;
+    // a Child of a Bed may not have a Child Bed
+    let mut inner = bed_of(2, &[0x00], 1, Some(use_case::SURROUND_5_1));
+    inner.beds = vec![bed_of(3, &[0x00], 1, Some(use_case::SURROUND_7_1_DS))];
+    f.beds[0].beds = vec![inner];
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.HIERARCHY"));
+    f.beds[0].beds.clear();
+    // the same for Objects
+    let mut o = object_of(2, 1, None, pan(0, 0, 0));
+    let mut child = object_of(3, 1, Some(1), pan(0, 0, 0));
+    child.objects = vec![object_of(4, 1, Some(2), pan(0, 0, 0))];
+    o.objects = vec![child];
+    f.objects = vec![o];
+    f.max_rendered = 11;
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.HIERARCHY"));
+    f.objects.clear();
+    f.max_rendered = 10;
+    // a ChannelID appears once per Bed
+    f.beds[0].channels[1].id = f.beds[0].channels[0].id;
+    assert_eq!(rules(&f, Profile::Bitstream), ["BED.CHANNELID"]);
+}
+
+#[test]
+fn annex_c_remaps_exclude_each_other_and_child_beds() {
+    let remap = |meta_id: u32, use_case: u8| Remap { meta_id, use_case, sources: 10, destinations: 6, blocks: vec![None; FrameRate::R24.sub_blocks()] };
+    let mut f = empty_frame(10, 10);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, None)];
+    f.beds[0].remaps = vec![remap(1, 0x01), remap(2, 0x02)];
+    assert!(rules(&f, Profile::Bitstream).is_empty(), "different UseCases never meet");
+    f.beds[0].remaps = vec![remap(1, 0x01), remap(2, 0x01)];
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.REMAPS"));
+    f.beds[0].remaps = vec![remap(1, 0x01)];
+    f.beds[0].beds = vec![bed_of(2, &FIVE_IDS, 1, Some(0x01))];
+    assert!(rules(&f, Profile::Bitstream).contains(&"ANNEXC.BED_REMAP"));
+    f.beds[0].beds = vec![bed_of(2, &FIVE_IDS, 1, Some(0x02))];
+    assert!(!rules(&f, Profile::Bitstream).contains(&"ANNEXC.BED_REMAP"));
+}
+
+#[test]
+fn dcp_and_imf_profiles_are_opposites() {
+    let mut pcm = sample_frame(FrameRate::R24, 48_000, Coding::Pcm);
+    pcm.user_data.clear();
+    assert!(check(&pcm, Profile::Bitstream).is_empty());
+    assert_eq!(rules(&pcm, Profile::Dcp), ["PROFILE.CODING"]);
+    assert!(rules(&pcm, Profile::Imf).is_empty());
+    let dlc = sample_frame(FrameRate::R24, 48_000, Coding::Dlc);
+    assert_eq!(rules(&dlc, Profile::Dcp), ["PROFILE.USERDATA"]);
+    assert_eq!(rules(&dlc, Profile::Imf), ["PROFILE.CODING"]);
+    // 24 bits in both; 29.97 and 59.94 are not in the published standard
+    let mut f = sample_frame(FrameRate::R24, 48_000, Coding::Pcm);
+    f.user_data.clear();
+    f.bit_depth = 16;
+    assert!(rules(&f, Profile::Imf).contains(&"PROFILE.BITDEPTH"));
+    let mut f = sample_frame(FrameRate::R29_97, 48_000, Coding::Dlc);
+    f.user_data.clear();
+    assert!(check(&f, Profile::Bitstream).is_empty());
+    assert_eq!(rules(&f, Profile::Dcp), ["PROFILE.FRAMERATE"]);
+    assert!(is_published_rate(FrameRate::R23_976) && !is_published_rate(FrameRate::R59_94));
+    // an IMF has no BedRemap, no conditional elements but Always Use, and no children
+    let mut f = empty_frame(10, 10);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, Some(use_case::ALWAYS))];
+    assert!(rules(&f, Profile::Imf).is_empty());
+    f.beds[0].use_case = Some(use_case::OH_9_1);
+    assert!(rules(&f, Profile::Imf).contains(&"PROFILE.CONDITIONAL"));
+    f.beds[0].use_case = None;
+    f.beds[0].beds = vec![bed_of(2, &FIVE_IDS, 1, Some(use_case::ALWAYS))];
+    assert!(rules(&f, Profile::Imf).contains(&"PROFILE.CHILDREN"));
+    f.beds[0].beds.clear();
+    f.beds[0].remaps = vec![Remap { meta_id: 1, use_case: 1, sources: 10, destinations: 6, blocks: vec![None; FrameRate::R24.sub_blocks()] }];
+    assert!(rules(&f, Profile::Imf).contains(&"PROFILE.REMAP"));
+}
+
+#[test]
+fn sequences_keep_their_beds_and_rates() {
+    let a = sample_frame(FrameRate::R24, 48_000, Coding::Pcm);
+    assert!(check_sequence(&[a.clone(), a.clone(), a.clone()]).is_empty());
+    let mut b = a.clone();
+    b.frame_rate = FrameRate::R25;
+    b.bit_depth = 16;
+    b.sample_rate = 96_000;
+    let r: Vec<_> = check_sequence(&[a.clone(), b]).into_iter().map(|v| v.rule).collect();
+    assert_eq!(r, ["SEQ.FRAMERATE", "SEQ.BITDEPTH", "SEQ.SAMPLERATE"]);
+    let mut c = a.clone();
+    c.beds[0].channels.pop();
+    assert_eq!(check_sequence(&[a, c]).first().map(|v| v.rule), Some("SEQ.BEDS"));
+}
+
+#[test]
+fn dcp_use_case_channel_and_frame_size_limits() {
+    let mut f = empty_frame(10, 10);
+    f.beds = vec![bed_of(1, &OH_IDS, 1, None)];
+    f.audio.iter_mut().for_each(|a| a.coding = Coding::Dlc);
+    assert!(rules(&f, Profile::Dcp).is_empty());
+    f.beds[0].beds = vec![bed_of(2, &FIVE_IDS, 1, Some(use_case::ITU_D))];
+    f.beds[0].use_case = None;
+    assert_eq!(rules(&f, Profile::Dcp), ["PROFILE.USECASE"]);
+    f.beds[0].beds.clear();
+    f.beds[0].channels[0].id = 0x80;
+    assert_eq!(rules(&f, Profile::Dcp), ["PROFILE.CHANNELID"]);
+    // ST 429-18 Table 1
+    assert_eq!(dcp_max_frame_size(FrameRate::R24), Some(781_250));
+    assert_eq!(dcp_max_frame_size(FrameRate::R96), Some(195_313));
+    assert_eq!(dcp_max_frame_size(FrameRate::R120), Some(156_250));
+    assert_eq!(dcp_max_frame_size(FrameRate::R23_976), None);
+    assert!(check_dcp_frame_size(FrameRate::R24, 781_250).is_none());
+    assert_eq!(check_dcp_frame_size(FrameRate::R24, 781_251).map(|v| v.rule), Some("PROFILE.FRAMESIZE"));
+    assert!(check_dcp_frame_size(FrameRate::R23_976, usize::MAX).is_none());
+}
+
+/// A frame that satisfies ISDCF Doc 15: 7.1 Bed, one Object.
+fn profile1_frame() -> Frame {
+    let mut f = sample_frame(FrameRate::R24, 48_000, Coding::Dlc);
+    f.authoring_tool = None;
+    f.user_data.clear();
+    f.objects[0].pan =
+        f.objects[0].pan.iter().map(|p| p.as_ref().map(|p| Pan { gain: Gain::Unity, snap: Snap::On(None), spread: Spread::OneD(0), ..p.clone() })).collect();
+    f
+}
+
+#[test]
+fn profile_1_follows_isdcf_doc_15() {
+    let base = profile1_frame();
+    assert_eq!(rules(&base, Profile::DcpProfile1), Vec::<&str>::new());
+    let breaks = |what: &str, rule: &str, edit: &dyn Fn(&mut Frame)| {
+        let mut f = base.clone();
+        edit(&mut f);
+        assert!(rules(&f, Profile::DcpProfile1).contains(&rule), "{what}: expected {rule}, got {:?}", rules(&f, Profile::DcpProfile1));
+    };
+    breaks("96 kHz", "P1.SAMPLERATE", &|f| f.sample_rate = 96_000);
+    breaks("25 fps ok but 96 fps not", "P1.FRAMERATE", &|f| f.frame_rate = FrameRate::R96);
+    breaks("two beds", "P1.BEDS", &|f| f.beds.push(bed_of(9, &[0x00], 1, None)));
+    breaks("eleven channels", "P1.BEDCHANNELS", &|f| f.beds[0].channels.extend((0..3).map(|k| ch(0x0B + k, 1))));
+    breaks("odd channel", "P1.CHANNELS", &|f| f.beds[0].channels[0].id = 0x06);
+    breaks("119 objects", "P1.OBJECTS", &|f| {
+        let o = f.objects[0].clone();
+        f.objects = vec![o; 119];
+    });
+    breaks("object id", "P1.OBJECT_METAID", &|f| f.objects[0].meta_id = 119);
+    breaks("authoring tool", "P1.AUTHORING", &|f| f.authoring_tool = Some("x".into()));
+    breaks("bed gain", "P1.BEDGAIN", &|f| f.beds[0].channels[0].gain = Gain::Code(0));
+    breaks("bed decorrelation", "P1.DECOR", &|f| f.beds[0].channels[0].decorrelation = Some(Decorrelation::Max));
+    breaks("conditional bed", "P1.CONDITIONAL", &|f| f.beds[0].use_case = Some(use_case::OH_9_1));
+    breaks("child bed", "P1.CHILDREN", &|f| f.beds[0].beds = vec![bed_of(7, &[0x00], 1, Some(use_case::ALWAYS))]);
+    breaks("remap", "P1.REMAP", &|f| f.beds[0].remaps = vec![Remap { meta_id: 1, use_case: 1, sources: 8, destinations: 6, blocks: vec![None; 8] }]);
+    let pan_edit = |f: &mut Frame, e: &dyn Fn(&mut Pan)| f.objects[0].pan.iter_mut().flatten().for_each(e);
+    breaks("snap tolerance", "P1.SNAP", &|f| pan_edit(f, &|p| p.snap = Snap::On(Some(10))));
+    breaks("object gain", "P1.OBJECTGAIN", &|f| pan_edit(f, &|p| p.gain = Gain::Code(64)));
+    breaks("spread", "P1.SPREAD", &|f| pan_edit(f, &|p| p.spread = Spread::None));
+    breaks("decor coef", "P1.DECOR", &|f| pan_edit(f, &|p| p.decorrelation = Decorrelation::Coef(9)));
+    breaks("zones19", "P1.ZONES19", &|f| f.objects[0].zones19 = Some(ObjectZones19 { blocks: vec![Some([ZoneGain::Unity; 19])] }));
+    breaks("zone code", "P1.ZONEGAIN", &|f| pan_edit(f, &|p| p.zones = Some([ZoneGain::Code(5); 9])));
+    // the zone sets of 5.5: set 1a is allowed, all nine on is not
+    let mut ok = base.clone();
+    let set1a = [true, true, true, true, true, false, false, true, true].map(|on| if on { ZoneGain::Unity } else { ZoneGain::Zero });
+    ok.objects[0].pan.iter_mut().flatten().for_each(|p| p.zones = Some(set1a));
+    assert!(rules(&ok, Profile::DcpProfile1).is_empty());
+    breaks("all zones on", "P1.ZONESET", &|f| pan_edit(f, &|p| p.zones = Some([ZoneGain::Unity; 9])));
+    // the table has 11 distinct sets
+    assert_eq!(P1_ZONE_SETS.len(), 11);
+    assert!(P1_CHANNELS.iter().all(|&c| channel_position(c).is_some()));
+}
+
+// ---- loudspeaker layouts (ST 2098-5) and the nineteen zones ----
+
+#[test]
+fn st_2098_5_layouts_have_their_loudspeakers_and_use_cases() {
+    let want = [
+        ("2.0", 2, None),
+        ("5.1", 6, Some(use_case::SURROUND_5_1)),
+        ("7.1", 8, Some(use_case::SURROUND_7_1_DS)),
+        ("7.1.4", 12, Some(use_case::ITU_J)),
+        ("9.1OH", 10, Some(use_case::OH_9_1)),
+        ("9.1HT", 10, None),
+        ("11.1HT", 12, Some(use_case::HT_11_1)),
+        ("13.1HT", 14, Some(use_case::HT_13_1)),
+        ("15.1HT", 16, None),
+        ("4+5+0", 10, Some(use_case::ITU_D)),
+    ];
+    let all = Layout::all();
+    assert_eq!(all.len(), want.len());
+    for (l, (name, n, uc)) in all.iter().zip(want) {
+        assert_eq!(l.name, name);
+        assert_eq!(l.channels(), n, "{name}");
+        if let Some(u) = uc {
+            assert!(l.use_cases.contains(&u), "{name}");
+        }
+        let mut ids: Vec<u32> = l.speakers.iter().map(|s| s.id).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), n, "{name}: every loudspeaker has its own ChannelID");
+        assert_eq!(l.speakers.iter().filter(|s| s.lfe).count(), usize::from(name != "2.0"), "{name}");
+    }
+    let labels = |l: &Layout| l.speakers.iter().map(|s| s.label).collect::<Vec<_>>().join(" ");
+    assert_eq!(labels(&Layout::height_15_1()), "L R C LFE Lss Rss Lrs Rrs Lh Rh Ch Lssh Rssh Lrsh Rrsh Ts");
+    assert_eq!(labels(&Layout::overhead_9_1()), "L R C LFE Lss Rss Lrs Rrs Lts Rts");
+}
+
+#[test]
+fn a_bed_for_every_soundfield_group_plays_only_there() {
+    // an 11.1HT, 13.1HT and 9.1OH Bed, each one channel on the loudspeaker that group adds
+    let mut f = empty_frame(4, 4);
+    let mut parent = bed_of(1, &[0x00], 1, None);
+    parent.beds =
+        vec![bed_of(2, &[0x10], 2, Some(use_case::HT_11_1)), bed_of(3, &[0x0E], 3, Some(use_case::HT_13_1)), bed_of(4, &[0x0B], 4, Some(use_case::OH_9_1))];
+    f.beds = vec![parent];
+    f.max_rendered = 1;
+    assert!(rules(&f, Profile::Bitstream).is_empty());
+    for (layout, label, asset_id) in [(Layout::height_11_1(), "Ch", 2), (Layout::height_13_1(), "Lh", 3), (Layout::overhead_9_1(), "Lts", 4)] {
+        let out = render(&f, &layout).unwrap();
+        assert!(close(&out[at(&layout, label)], &asset(&f, asset_id)), "{}", layout.name);
+        assert_eq!(rms(&out[at(&layout, "L")]), 0.0, "{}: the parent Bed is replaced", layout.name);
+    }
+    // 7.1 matches none of them: the parent Bed plays
+    let l = Layout::surround_7_1();
+    assert!(close(&render(&f, &l).unwrap()[0], &asset(&f, 1)));
+}
+
+#[test]
+fn object_zone_definition_19_replaces_the_nine_zones() {
+    let l = Layout::height_15_1();
+    let blocks = FrameRate::R24.sub_blocks();
+    let mut f = empty_frame(1, 1);
+    // an object in the middle of the ceiling; all nine zones off would silence it
+    let p = Pan { zones: Some([ZoneGain::Zero; 9]), ..pan(49151, 49151, 65535) };
+    f.objects = vec![object_of(2, 1, None, p)];
+    let silent = render(&f, &l).unwrap();
+    assert!(silent.iter().all(|c| rms(c) == 0.0));
+    // nineteen zones with only the centre ceiling on: the zones of the Object definition
+    // replace the nine, so Ts plays and nothing else does
+    let mut z = [ZoneGain::Zero; 19];
+    z[17] = ZoneGain::Unity;
+    f.objects[0].zones19 = Some(ObjectZones19 { blocks: std::iter::once(Some(z)).chain(std::iter::repeat_n(None, blocks - 1)).collect() });
+    let out = render(&f, &l).unwrap();
+    for (s, c) in l.speakers.iter().zip(&out) {
+        assert_eq!(rms(c) > 0.0, s.label == "Ts", "{}", s.label);
+    }
+    // the order of Table 28: height screen left / centre / right, walls, ceiling
+    let zone = |label: &str| zone19(&l.speakers[at(&l, label)]);
+    assert_eq!([zone("L"), zone("C"), zone("R")], [Some(0), Some(1), Some(2)]);
+    assert_eq!([zone("Lh"), zone("Ch"), zone("Rh")], [Some(3), Some(4), Some(5)]);
+    assert_eq!([zone("Lrs"), zone("Rrs"), zone("Lrsh"), zone("Rrsh")], [Some(6), Some(8), Some(9), Some(11)]);
+    assert_eq!([zone("Lss"), zone("Lssh"), zone("Rss"), zone("Rssh")], [Some(12), Some(13), Some(14), Some(15)]);
+    assert_eq!((zone("Ts"), zone("LFE")), (Some(17), None));
+}

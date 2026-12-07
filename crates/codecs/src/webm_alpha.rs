@@ -221,6 +221,10 @@ pub(crate) fn set_alpha(frame: &mut VideoFrame, a: &VideoFrame) {
         let (from_max, to_max) = ((1u32 << abits) - 1, (1u32 << to.clamp(1, 16)) - 1);
         (v as u32 * to_max + from_max / 2) / from_max
     };
+    if let PixelData::Gpu(_) = &frame.data {
+        // alpha joins host samples: a GPU picture becomes its host copy first
+        *frame = frame.host().into_owned();
+    }
     match &mut frame.data {
         PixelData::Yuv8 { alpha, .. } => *alpha = Some(Arc::new(codes.iter().map(|&v| rescale(v, 8) as u8).collect())),
         PixelData::Yuv16 { alpha, bits, .. } | PixelData::Rgb16 { alpha, bits, .. } => {
@@ -233,7 +237,7 @@ pub(crate) fn set_alpha(frame: &mut VideoFrame, a: &VideoFrame) {
                 p[3] = rescale(v, 8) as u8;
             }
         }
-        PixelData::RgbaF32(_) => {}
+        PixelData::RgbaF32(_) | PixelData::Gpu(_) => {}
     }
 }
 

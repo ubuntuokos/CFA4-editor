@@ -5015,6 +5015,8 @@
 	Trail	Rastro
 	Use gestures in the window	Usar gestos na janela
 	DVD-Video folder (VIDEO_TS)	Pasta DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Pasta Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Pasta Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Pasta DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamórfico, 6 Mbps, GOP 15, AC-3 192 kbps, capítulos a partir dos marcadores de capítulo da sequência
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5045,6 +5047,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Desligado: codificado conforme SMPTE ST 2019-1. Ligado: codificado como o FFmpeg grava DNx, para ferramentas baseadas em FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Saída do NVDEC em matrizes CUDA (driver NVIDIA 610 ou mais recente)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Saída do NVDEC em matrizes CUDA: o decodificador da NVIDIA grava cada imagem diretamente em uma matriz CUDA. Só é usada onde o driver (610 ou mais recente) e o fluxo permitem; caso contrário, e se a configuração falhar, o NVDEC funciona como antes.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Manter as imagens decodificadas na GPU (NVIDIA, renderização por GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Manter as imagens decodificadas na GPU: quando a renderização por GPU roda na placa NVIDIA que decodifica, cada imagem decodificada por hardware chega ao renderizador na memória da GPU em vez de passar pela memória do sistema. Onde isso não é possível (outra GPU, sem memória de GPU livre, um erro), a decodificação funciona como antes.
 	Average	Média
 	Preserve Luminance	Preservar luminância
 	Spill Suppress	Supressão de vazamento
@@ -5173,6 +5177,73 @@
 	{n} regions removed	{n} regiões removidas
 	{n} silent regions, {s} s in all	{n} regiões silenciosas, {s} s no total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duração
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (taxa do SACD)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Suave (filme a 23,976 fps)
+	DVD menu	Menu de DVD
+	Menu title	Título do menu
+	Chapter menu	Menu de capítulos
+	System	Sistema
+	Locations	Locais
+	External Programs	Programas externos
+	Projects start in	Os projetos começam em
+	Projects folder	Pasta de projetos
+	Import starts in	A importação começa em
+	Import folder	Pasta de importação
+	Export starts in	A exportação começa em
+	Export folder	Pasta de exportação
+	Capture folder	Pasta de captura
+	Temporary files folder	Pasta de arquivos temporários
+	Last used folder	Última pasta usada
+	Pinned folder	Pasta fixada
+	Next to the project	Ao lado do projeto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Uma pasta vazia significa o padrão: ao lado do projeto para capturas, a pasta de cache para arquivos temporários.
+	Image editor	Editor de imagens
+	Audio editor	Editor de áudio
+	Animation editor	Editor de animação
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Editar original abre um arquivo com o programa do seu tipo. Um caminho vazio significa o programa padrão do sistema.
+	System default	Padrão do sistema
+	Find in PATH	Procurar no PATH
+	Choose a program	Escolher um programa
+	Not found	Não encontrado
+	Found	Encontrado
+	This folder does not exist; the dialog starts in its own folder.	Esta pasta não existe; a caixa de diálogo começa na própria pasta.
+	Project Defaults	Padrões do projeto
+	New sequence preset	Predefinição da nova sequência
+	Audio sample rate (Hz)	Taxa de amostragem de áudio (Hz)
+	Master channels	Canais mestres
+	Video tracks	Faixas de vídeo
+	Audio tracks	Faixas de áudio
+	Preview codec	Codec de pré-visualização
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Uma nova sequência começa com estes valores. As sequências existentes e os arquivos de projeto abertos não mudam.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Configurações do sistema (root)
 	System Settings (root)…	Configurações do sistema (root)…

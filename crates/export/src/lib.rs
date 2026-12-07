@@ -37,6 +37,8 @@ mod dcp_atmos;
 mod dcp_iab;
 mod dcp_out;
 mod deflate;
+mod dsd_out;
+pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -63,8 +65,8 @@ pub use audio_out::LoudnessReport;
 pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::{
-    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, dcdm_code, dcp_content_kind, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language,
-    rgba_to_xyz12,
+    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
+    dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use imf_out::{
@@ -181,6 +183,10 @@ pub enum Format {
     /// Opus Audio (RFC 6716 in Ogg, RFC 7845): lossy compressed audio at 48 kHz, mono or stereo.
     #[serde(rename = "opus", alias = "Opus")]
     Opus,
+    /// DSD (Direct Stream Digital) in a DSF file (Sony DSF 1.01): the mix through CFA4's
+    /// sigma-delta modulator at DSD64 or DSD128 ([`AudioSettings::dsd`]).
+    #[serde(rename = "dsf", alias = "Dsf")]
+    Dsf,
     /// MXF OP1a (SMPTE ST 378): frame-wrapped DNxHR, ProRes or H.264 ([`MxfVideoCodec`]) + PCM.
     #[serde(rename = "mxf-op1a", alias = "MxfOp1a")]
     MxfOp1a,
@@ -233,6 +239,7 @@ impl Format {
             "aac" | "aacaudio" | "m4a" | "adts" => Format::Aac,
             "flac" | "fla" => Format::Flac,
             "opus" | "opusaudio" | "ogg" | "oggopus" => Format::Opus,
+            "dsf" | "dsd" | "dsddsf" | "dsd(dsf)" | "directstreamdigital" => Format::Dsf,
             "mpeg2" | "mpeg2video" | "h262" | "mpg" | "mpeg" | "m2v" | "m2p" | "ts" | "m2ts" | "mts" | "mpegts" | "mpegps" => Format::Mpeg2,
             "dcp" | "digitalcinema" | "digitalcinemapackage" | "smptedcp" => Format::Dcp,
             "imf" | "imp" | "imfapp2e" | "app2e" | "interoperablemasterformat" | "interoperablemasterpackage" => Format::Imf,
@@ -265,6 +272,7 @@ impl Format {
             Format::Aac => "aac",
             Format::Flac => "flac",
             Format::Opus => "opus",
+            Format::Dsf => "dsf",
             Format::MxfOp1a => "mxf-op1a",
             Format::MxfOpAtom => "mxf-opatom",
             Format::Mpeg2 => "mpeg2",
@@ -291,6 +299,7 @@ impl Format {
             Format::Aac => "m4a",
             Format::Flac => "flac",
             Format::Opus => "opus",
+            Format::Dsf => "dsf",
             Format::MxfOp1a | Format::MxfOpAtom => "mxf",
             Format::Mpeg2 => "mpg",
             // a folder
@@ -322,6 +331,7 @@ impl Format {
             Format::Aac => "AAC Audio",
             Format::Flac => "FLAC",
             Format::Opus => "Opus Audio",
+            Format::Dsf => "DSD (DSF)",
             Format::MxfOp1a => "MXF OP1a",
             Format::MxfOpAtom => "MXF OP-Atom",
             Format::Mpeg2 => "MPEG-2",
@@ -358,9 +368,9 @@ impl Format {
         let _ = self;
         true
     }
-    /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC and Opus Audio.
+    /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC, Opus Audio and DSD (DSF).
     pub fn is_audio_only(self) -> bool {
-        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Flac | Format::Opus)
+        matches!(self, Format::Wav | Format::Aiff | Format::Aac | Format::Flac | Format::Opus | Format::Dsf)
     }
     /// H.264 or H.265: MPEG-4 (or QuickTime) with AAC audio, set up with the same bitrate controls.
     pub fn is_h26x(self) -> bool {
@@ -374,7 +384,7 @@ impl Format {
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
         self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 28] = [
+    pub const ALL: [Format; 29] = [
         Format::H264,
         Format::Hevc,
         Format::Av1,
@@ -398,6 +408,7 @@ impl Format {
         Format::Aac,
         Format::Flac,
         Format::Opus,
+        Format::Dsf,
         Format::MxfOp1a,
         Format::MxfOpAtom,
         Format::Mpeg2,
@@ -538,6 +549,14 @@ pub struct ExportSettings {
     /// extension, a program stream unless it is `.ts`, `.m2ts` / `.mts` or `.m2v`).
     #[serde(default)]
     pub mpeg2_container: String,
+    /// DVD-Video export: `off` (empty; the stream runs at 25 or 29.97 fps) or `soft` (3:2 pulldown:
+    /// 23.976 fps film is coded as it is and carries the repeat-field flags that make a player
+    /// show 59.94 fields per second).
+    #[serde(default)]
+    pub dvd_pulldown: String,
+    /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
+    /// for several chapters). `None`: no menu, the title plays at once.
+    pub dvd_menu: Option<dvd_menu::DvdMenu>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -556,6 +575,13 @@ pub struct ExportSettings {
     /// DCP content kind ([`DCP_CONTENT_KINDS`], empty = `feature`).
     #[serde(default)]
     pub dcp_content_kind: String,
+    /// Stereoscopic 3D DCP ([`DcpStereo`], SMPTE ST 429-10): `off` (also empty), `side-by-side`
+    /// or `over-under`, how the sequence frame holds the two eyes (left eye on the left or on
+    /// top, as the Stereoscopic 3D effects take them). Each eye is fitted into the DCI container
+    /// and the picture track file holds left and right frames alternately; 2K only, 24, 25 or 30
+    /// frames per second per eye.
+    #[serde(default)]
+    pub dcp_stereo: String,
     /// DCP immersive audio ([`DcpImmersive`]): `off` (also empty), `bed` (the 5.1 mix as a 7.1 DS
     /// IAB bed) or `file` (the IAB of [`ExportSettings::dcp_iab_source`]).
     #[serde(default)]
@@ -921,12 +947,15 @@ impl Default for ExportSettings {
             as02_more_runs: false,
             mxf_as12: String::new(),
             mpeg2_container: String::new(),
+            dvd_pulldown: String::new(),
+            dvd_menu: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
             dcp_resolution: String::new(),
             dcp_aspect: String::new(),
             dcp_content_kind: String::new(),
+            dcp_stereo: String::new(),
             dcp_immersive: String::new(),
             dcp_iab_source: String::new(),
             dcp_iab_fallback: String::new(),
@@ -980,6 +1009,11 @@ fn default_crf() -> f32 {
 }
 
 impl ExportSettings {
+    /// A DVD-Video export with soft 3:2 pulldown ([`ExportSettings::dvd_pulldown`] is `soft`).
+    pub(crate) fn dvd_soft_pulldown(&self) -> bool {
+        self.dvd_pulldown.trim() == "soft"
+    }
+
     /// Reject settings the encoders cannot honour.
     pub fn validate(&self) -> Result<()> {
         if let Some(range) = self.range {
@@ -1024,7 +1058,7 @@ impl ExportSettings {
         }
         let sample_format = self.audio.sample_format();
         if (self.has_audio() || self.format.is_audio_only())
-            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2)
+            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 | AudioCodec::Dsd)
             && !self.supports_sample_format(sample_format)
         {
             if self.format == Format::Mpeg2 {
@@ -1148,11 +1182,26 @@ impl ExportSettings {
             if self.mpeg2_b_frames.is_some_and(|b| b > 7) {
                 return Err(ExportError::Unsupported("MPEG-2 takes 0 to 7 B pictures between anchors".into()));
             }
+            match self.dvd_pulldown.trim() {
+                "" | "off" => {}
+                "soft" => {
+                    if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                        return Err(ExportError::Unsupported("3:2 pulldown (dvdPulldown soft) needs the DVD-Video container (mpeg2Container dvd)".into()));
+                    }
+                    if self.field_order != FieldOrder::Progressive {
+                        return Err(ExportError::Unsupported("3:2 pulldown codes progressive film: set the field order to progressive".into()));
+                    }
+                }
+                other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
+            }
             if matches!(self.bitrate_mode, BitrateMode::Vbr2Pass | BitrateMode::Crf) {
                 return Err(ExportError::Unsupported("MPEG-2 export encodes to an average bitrate: choose CBR or VBR, 1 pass".into()));
             }
             if self.format == Format::Mpeg2 && !self.mpeg2_container.trim().is_empty() && Mpeg2Container::from_name(&self.mpeg2_container).is_none() {
-                return Err(ExportError::Unsupported(format!("unknown MPEG-2 container {:?}: choose ps, ts, m2ts, es or dvd", self.mpeg2_container)));
+                return Err(ExportError::Unsupported(format!("unknown MPEG-2 container {:?}: choose ps, ts, m2ts, es, dvd or bdmv", self.mpeg2_container)));
             }
             if self.format == Format::Mpeg2
                 && self.has_audio()
@@ -1927,7 +1976,7 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
         };
         let dvd = Mpeg2Container::of(s) == Mpeg2Container::Dvd;
         if dvd {
-            mpeg_out::dvd_picture(w, h, rate)?;
+            mpeg_out::dvd_picture(w, h, rate, s.dvd_soft_pulldown())?;
             if s.mpeg2_422 {
                 return Err(ExportError::Unsupported("DVD-Video is MPEG-2 Main Profile 4:2:0".into()));
             }
@@ -1938,6 +1987,19 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
                 return Err(ExportError::Unsupported(format!(
                     "DVD-Video video is at most {DVD_MAX_VIDEO_KBPS} kbps (the disc's 9.8 Mbit/s video limit leaves room for the audio and navigation packs)"
                 )));
+            }
+        }
+        let bd = Mpeg2Container::of(s) == Mpeg2Container::Bdmv;
+        if bd {
+            mpeg_out::bd_picture(w, h, rate, s.field_order != FieldOrder::Progressive)?;
+            if s.mpeg2_422 {
+                return Err(ExportError::Unsupported("Blu-ray video is 4:2:0".into()));
+            }
+            if s.mpeg2_quantizer.is_some() {
+                return Err(ExportError::Unsupported("Blu-ray video needs a bit rate (at most 40000 kbps), not a fixed quantiser".into()));
+            }
+            if s.bitrate_kbps > mpeg_out::BD_MAX_VIDEO_KBPS || s.max_bitrate_kbps.is_some_and(|m| m > mpeg_out::BD_MAX_VIDEO_KBPS) {
+                return Err(ExportError::Unsupported(format!("Blu-ray video is at most {} kbps", mpeg_out::BD_MAX_VIDEO_KBPS)));
             }
         }
         let mut cfg = cfa4_mpeg2v::encode::Config::new(w, h, rate.num as u32, rate.den as u32);
@@ -1951,7 +2013,13 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
                     BitrateMode::Cbr => cfa4_mpeg2v::encode::Rate::Cbr { bits_per_second: bps, buffer_bits: 0 },
                     _ => {
                         let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).map_or(bps * 3 / 2, |m| u64::from(m) * 1000);
-                        let max = if dvd { max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000) } else { max };
+                        let max = if dvd {
+                            max.min(u64::from(DVD_MAX_VIDEO_KBPS) * 1000)
+                        } else if bd {
+                            max.min(u64::from(mpeg_out::BD_MAX_VIDEO_KBPS) * 1000)
+                        } else {
+                            max
+                        };
                         cfa4_mpeg2v::encode::Rate::ConstrainedVbr { bits_per_second: bps, max_bits_per_second: max, buffer_bits: 0 }
                     }
                 }
@@ -1962,10 +2030,18 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
         if yuv422 {
             cfg.chroma = cfa4_mpeg2v::ChromaFormat::Yuv422;
         }
+        cfg.pulldown = dvd && s.dvd_soft_pulldown();
         cfg.gop = if dvd {
-            // a GOP is at most 0.6 s on a DVD (15 PAL, 18 NTSC pictures): a VOBU holds one
-            let max = if rate.num == 25 { 15 } else { 18 };
-            let gop = s.keyframe_distance.filter(|k| *k > 0).unwrap_or(max);
+            // a GOP is at most 0.6 s on a DVD (15 PAL, 18 NTSC pictures): a VOBU holds one; with
+            // soft pulldown a picture lasts 2.5 fields on average, so 14 pictures (35 fields)
+            let max = if cfg.pulldown {
+                14
+            } else if rate.num == 25 {
+                15
+            } else {
+                18
+            };
+            let gop = s.keyframe_distance.filter(|k| *k > 0).unwrap_or(if cfg.pulldown { 12 } else { max });
             if gop > max {
                 return Err(ExportError::Unsupported(format!("DVD-Video GOPs are at most {max} pictures at this frame rate, not {gop}")));
             }
@@ -1979,7 +2055,15 @@ fn mpeg2_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSett
             FieldOrder::UpperFirst => Some(cfa4_mpeg2v::FieldOrder::TopFirst),
             FieldOrder::LowerFirst => Some(cfa4_mpeg2v::FieldOrder::BottomFirst),
         };
-        cfg.aspect = if dvd { mpeg_out::dvd_aspect(w, h, s.pixel_aspect) } else { mpeg2_aspect(w, h, s.pixel_aspect) };
+        cfg.aspect = if dvd {
+            mpeg_out::dvd_aspect(w, h, s.pixel_aspect)
+        } else if bd && h >= 720 {
+            cfa4_mpeg2v::encode::AspectRatio::Dar16x9
+        } else if bd {
+            mpeg_out::dvd_aspect(w, h, s.pixel_aspect)
+        } else {
+            mpeg2_aspect(w, h, s.pixel_aspect)
+        };
         // BT.709 primaries, transfer and matrix, as `rgba_to_yuv420_8` converts
         cfg.colour = Some((1, 1, 1));
         cfg.adaptive_quantization = true;
@@ -3278,8 +3362,8 @@ fn av1_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
 ///
 /// [`MarkerKind::Chapter`]: cfa4_project::MarkerKind::Chapter
 pub fn export_chapters(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Vec<cfa4_isobmff::Chapter> {
-    // a DVD-Video title always has its chapters
-    let dvd = settings.format == Format::Mpeg2 && Mpeg2Container::of(settings) == Mpeg2Container::Dvd;
+    // a DVD-Video or Blu-ray title always has its chapters
+    let dvd = settings.format == Format::Mpeg2 && matches!(Mpeg2Container::of(settings), Mpeg2Container::Dvd | Mpeg2Container::Bdmv);
     let Some(q) = project.sequence(seq).filter(|_| settings.chapters || dvd) else { return Vec::new() };
     let end = range.start.0.saturating_add(range.duration.0);
     let mut marks: Vec<&cfa4_project::Marker> =
@@ -3595,6 +3679,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
     let (bytes, nframes) = match settings.format {
         Format::Aac => aac_out::export(project, seq, settings, range, sources, progress)?,
         Format::Opus => opus_out::export(project, seq, settings, range, sources, progress)?,
+        Format::Dsf => dsd_out::export(project, seq, settings, range, sources, progress)?,
         Format::Wav | Format::Aiff | Format::Flac => {
             let mut a = audio_out::AudioOut::new(project.clone(), seq, settings, range)?;
             let (ch, sr, fmt) = (a.channels as u16, a.sr, settings.audio.sample_format());

@@ -253,7 +253,8 @@ impl ExrCompression {
 
 /// Audio codec. `Auto` = AAC in MP4 and AAC Audio, PCM in QuickTime / WAV / AIFF, FLAC in FLAC,
 /// Opus in Opus Audio and WebM. MP4 and QuickTime can also carry FLAC; MXF is always PCM; Opus is
-/// only written as Opus Audio (Ogg) and in WebM; AC-3 only in MPEG-2 program and transport streams.
+/// only written as Opus Audio (Ogg) and in WebM; AC-3 only in MPEG-2 program and transport streams;
+/// DSD only in DSD (DSF).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum AudioCodec {
@@ -271,6 +272,8 @@ pub enum AudioCodec {
     /// MPEG-1 Layer II (MP2) at `bitrate_kbps`, mono or stereo, in MPEG-2 program and transport
     /// streams (elsewhere the format's default).
     Mp2,
+    /// 1-bit DSD at [`AudioSettings::dsd`] × 44.1 kHz, only in DSD (DSF).
+    Dsd,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -289,11 +292,14 @@ pub struct AudioSettings {
     pub float: bool,
     /// FLAC compression level, 0 (fastest) to 8 (smallest). Every level is lossless.
     pub flac_level: u8,
+    /// DSD rate as a multiple of 44.1 kHz: 64 (DSD64, 2.8224 MHz) or 128 (DSD128); other values
+    /// round to the nearer of the two ([`dsd_multiple`]).
+    pub dsd: u32,
 }
 
 impl Default for AudioSettings {
     fn default() -> Self {
-        AudioSettings { codec: AudioCodec::Auto, sample_rate: None, channels: 2, bitrate_kbps: 320, bits: 16, float: false, flac_level: 5 }
+        AudioSettings { codec: AudioCodec::Auto, sample_rate: None, channels: 2, bitrate_kbps: 320, bits: 16, float: false, flac_level: 5, dsd: 64 }
     }
 }
 
@@ -653,14 +659,21 @@ impl ExportSettings {
                 (fps * 2.0).round().max(1.0) as u32
             }
         });
-        // the Opus encoder codes 48 kHz mono or stereo only
+        // the Opus encoder codes 48 kHz mono or stereo only; the DSD modulator takes 88.2 kHz
         let opus = self.audio_codec() == AudioCodec::Opus;
+        let dsd = self.audio_codec() == AudioCodec::Dsd;
         let channels = match self.audio.channels {
             0 | 1 => 1,
             6.. if !opus => 6,
             _ => 2,
         };
-        let sample_rate = if opus { 48_000 } else { self.audio.sample_rate.unwrap_or(seq_sr) };
+        let sample_rate = if opus {
+            48_000
+        } else if dsd {
+            DSD_PCM_RATE
+        } else {
+            self.audio.sample_rate.unwrap_or(seq_sr)
+        };
         Resolved { width: w, height: h, rate, sample_rate, channels, target_kbps: target, max_kbps: max, keyint }
     }
 
@@ -668,7 +681,7 @@ impl ExportSettings {
     /// AIFF and QuickTime takes all four, MXF integers only; FLAC integers only; AAC none.
     pub fn supports_sample_format(&self, f: SampleFormat) -> bool {
         match self.audio_codec() {
-            AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 => false,
+            AudioCodec::Aac | AudioCodec::Opus | AudioCodec::Ac3 | AudioCodec::Mp2 | AudioCodec::Dsd => false,
             AudioCodec::Flac => !f.is_float(),
             // DVD LPCM in MPEG-2 program streams: 16 or 24 bits
             AudioCodec::Pcm | AudioCodec::Auto if self.format == Format::Mpeg2 => matches!(f, SampleFormat::Int16 | SampleFormat::Int24),
@@ -683,16 +696,19 @@ impl ExportSettings {
         // Opus is written only in Opus Audio and WebM; elsewhere it means the format's default
         // and AC-3 and MP2 only in MPEG-2
         let asked = match self.audio.codec {
-            AudioCodec::Opus => AudioCodec::Auto,
+            AudioCodec::Opus | AudioCodec::Dsd => AudioCodec::Auto,
             AudioCodec::Ac3 | AudioCodec::Mp2 if self.format != Format::Mpeg2 => AudioCodec::Auto,
             c => c,
         };
         match (self.format, asked) {
             (Format::Flac, _) => AudioCodec::Flac,
+            (Format::Dsf, _) => AudioCodec::Dsd,
             (Format::Opus | Format::WebM, _) => AudioCodec::Opus,
             (Format::Wav | Format::Aiff | Format::MxfOp1a | Format::MxfOpAtom, _) => AudioCodec::Pcm,
             (Format::Aac | Format::Hls, _) => AudioCodec::Aac,
-            (Format::Mpeg2, AudioCodec::Auto) if crate::Mpeg2Container::of(self) == crate::Mpeg2Container::Dvd => AudioCodec::Ac3,
+            (Format::Mpeg2, AudioCodec::Auto) if matches!(crate::Mpeg2Container::of(self), crate::Mpeg2Container::Dvd | crate::Mpeg2Container::Bdmv) => {
+                AudioCodec::Ac3
+            }
             (Format::Mpeg2, AudioCodec::Ac3) if crate::Mpeg2Container::of(self).has_audio() => AudioCodec::Ac3,
             (Format::Mpeg2, AudioCodec::Mp2) => AudioCodec::Mp2,
             (Format::Mpeg2, _) if crate::Mpeg2Container::of(self).is_transport() => AudioCodec::Aac,
@@ -815,7 +831,7 @@ impl ExportSettings {
             Format::MxfOp1a | Format::MxfOpAtom if let Some(l) = self.mxf_video_codec.uncompressed_layout() => {
                 l.picture_bytes(r.width, r.height) as f64 * 8.0 * fps
             }
-            Format::Wav | Format::Aiff | Format::Flac | Format::Opus | Format::MxfOp1a | Format::MxfOpAtom => 0.0,
+            Format::Wav | Format::Aiff | Format::Flac | Format::Opus | Format::Dsf | Format::MxfOp1a | Format::MxfOpAtom => 0.0,
             // most frames of real pictures reach the DCI cap of 250 Mbit/s
             Format::Dcp => 200e6,
             // lossless 10-bit R'G'B' JPEG 2000 is about half the raw rate; lossy the profile's cap
@@ -832,6 +848,7 @@ impl ExportSettings {
                 AudioCodec::Mp2 => f64::from(mp2_bitrate_kbps(r.sample_rate, r.channels as usize, self.audio.bitrate_kbps)) * 1000.0,
                 // typical of music and dialogue; noise compresses less, silence far more
                 AudioCodec::Flac => pcm * 0.6,
+                AudioCodec::Dsd => f64::from(dsd_multiple(self.audio.dsd) * 44_100) * r.channels as f64,
                 _ => pcm,
             }
         } else {
@@ -839,6 +856,14 @@ impl ExportSettings {
         };
         ((video_bps + audio_bps) * secs / 8.0).round() as u64
     }
+}
+
+/// The PCM rate the DSD modulator takes (DSD64 is 32 times it, DSD128 64 times).
+pub const DSD_PCM_RATE: u32 = 88_200;
+
+/// The DSD rate multiple actually written for `dsd` ([`AudioSettings::dsd`]): 64 or 128.
+pub fn dsd_multiple(dsd: u32) -> u32 {
+    if dsd >= 96 { 128 } else { 64 }
 }
 
 /// The Opus bit rate actually coded for `kbps` (Opus spans 6..=510 kbit/s).
@@ -987,6 +1012,10 @@ impl ExportSettings {
                 AudioCodec::Mp2 => {
                     format!("MP2, {} kbps, {} Hz, {ch}", mp2_bitrate_kbps(r.sample_rate, r.channels as usize, self.audio.bitrate_kbps), r.sample_rate)
                 }
+                AudioCodec::Dsd => {
+                    let m = dsd_multiple(self.audio.dsd);
+                    format!("DSD{m}, 1-bit, {} MHz, {ch}", f64::from(m * 44_100) / 1e6)
+                }
                 AudioCodec::Flac => {
                     format!("FLAC (lossless) {}-bit, level {}, {} Hz, {ch}", self.audio.sample_format().bits(), self.audio.flac_level.min(8), r.sample_rate)
                 }
@@ -1010,6 +1039,7 @@ impl ExportSettings {
                 crate::Mpeg2Container::M2ts => "BDAV Transport Stream",
                 crate::Mpeg2Container::Es => "Elementary Stream",
                 crate::Mpeg2Container::Dvd => "DVD-Video folder",
+                crate::Mpeg2Container::Bdmv => "Blu-ray Disc folder",
             },
             Format::Dcp => match crate::DcpAspect::of(self) {
                 crate::DcpAspect::Flat => "SMPTE, Flat 1.85:1",
@@ -1020,7 +1050,8 @@ impl ExportSettings {
             f if f.is_image_sequence() => "Image sequence",
             _ => "",
         };
-        let format = if container.is_empty() { self.format.label().to_string() } else { format!("{} ({container})", self.format.label()) };
+        let stereo = if crate::DcpStereo::of(self).is_3d() { ", 3D (ST 429-10)" } else { "" };
+        let format = if container.is_empty() { self.format.label().to_string() } else { format!("{} ({container}{stereo})", self.format.label()) };
         let estimated_bytes = self.estimate_bytes(seq_w, seq_h, seq_rate, seq_sr, duration);
         Summary { format, video, audio, estimated_bytes, estimated_size: format_bytes(estimated_bytes) }
     }

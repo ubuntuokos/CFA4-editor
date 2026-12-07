@@ -227,8 +227,8 @@ impl State {
         while more() {
             let Some((pts, f)) = self.frames.pop_first() else { break };
             self.drafts.remove(&pts);
-            self.bytes = self.bytes.saturating_sub(f.byte_size());
-            pool.bytes.fetch_sub(f.byte_size(), Ordering::Relaxed);
+            self.bytes = self.bytes.saturating_sub(f.cache_bytes());
+            pool.bytes.fetch_sub(f.cache_bytes(), Ordering::Relaxed);
             EVICTED.fetch_add(1, Ordering::Relaxed);
             cfa4_frame::pool::recycle(f);
         }
@@ -643,11 +643,11 @@ impl GopCache {
         } else {
             st.drafts.remove(&pts);
         }
-        let budget = self.cache_budget(f.byte_size());
+        let budget = self.cache_budget(f.cache_bytes());
         let before = st.bytes;
-        st.bytes += f.byte_size();
+        st.bytes += f.cache_bytes();
         if let Some(old) = st.frames.insert(pts, Arc::new(f)) {
-            st.bytes -= old.byte_size();
+            st.bytes -= old.cache_bytes();
             cfa4_frame::pool::recycle(old);
         }
         // Evict frames far from the request (pin), not the newest decode. A frame-threaded
@@ -665,7 +665,7 @@ impl GopCache {
             }
             if let Some(v) = st.frames.remove(&victim) {
                 st.drafts.remove(&victim);
-                st.bytes -= v.byte_size();
+                st.bytes -= v.cache_bytes();
                 EVICTED.fetch_add(1, Ordering::Relaxed);
                 // its planes serve the next decoded pictures instead of going back to the allocator
                 cfa4_frame::pool::recycle(v);
@@ -1464,6 +1464,45 @@ mod tests {
         drop(st);
         assert_eq!(pool.decoders.load(Ordering::Relaxed), 1);
         assert_eq!(index_of(&ca.frame(&a, 5_000).expect("frame")), 5);
+    }
+
+    /// A GPU picture (CFA4-GPU-INTEROP-001) costs the cache its GPU memory from storing to
+    /// eviction, whether its host copy is downloaded meanwhile or not.
+    #[test]
+    fn gpu_frames_are_charged_the_same_until_they_leave() {
+        struct Fake;
+        impl cfa4_frame::gpu::GpuPicture for Fake {
+            fn download(&self) -> Option<cfa4_frame::PixelData> {
+                let p = |v: u8, n: usize| Arc::new(vec![v; n]);
+                Some(cfa4_frame::PixelData::Yuv8 { planes: [p(16, 4), p(128, 1), p(128, 1)], chroma: cfa4_frame::Chroma::C420, alpha: None })
+            }
+            fn gpu_bytes(&self) -> usize {
+                100
+            }
+            fn as_any(&self) -> &dyn std::any::Any {
+                self
+            }
+        }
+        let pool = Arc::new(Pool::new(usize::MAX, Duration::ZERO, 1 << 20));
+        let c = GopCache::in_pool(None, pool.clone());
+        let g = cfa4_frame::gpu::GpuFrame::new(Arc::new(Fake), cfa4_frame::Chroma::C420, 8);
+        let f = VideoFrame {
+            width: 2,
+            height: 2,
+            data: cfa4_frame::PixelData::Gpu(g),
+            color: Default::default(),
+            par: (1, 1),
+            pts: cfa4_time::Tick::ZERO,
+            layout: Default::default(),
+        };
+        {
+            let mut st = c.shared.state.lock().unwrap();
+            c.store(&mut st, 0, f.clone(), false);
+        }
+        assert_eq!(pool.bytes.load(Ordering::Relaxed), 100);
+        assert!(f.host().byte_size() > 0 && f.byte_size() > 0, "downloaded meanwhile");
+        drop(c);
+        assert_eq!(pool.bytes.load(Ordering::Relaxed), 0, "evicting frees exactly what storing charged");
     }
 
     #[test]

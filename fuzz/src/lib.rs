@@ -508,12 +508,12 @@ pub fn realmedia(data: &[u8]) {
     let _ = demux.seek(0);
 }
 
-/// RealAudio: the first byte picks the codec (Cook, ATRAC3, ATRAC3plus, ATRAC9, 14.4, 28.8, SIPR),
+/// RealAudio: the first byte picks the codec (Cook, ATRAC3, ATRAC3plus, ATRAC9, 14.4, 28.8, RALF, SIPR),
 /// the next bytes the stream parameters, the rest is fed as frames of the block size.
 pub fn realaudio(data: &[u8]) {
-    use cfa4_realaudio::{atrac3, atrac3p, atrac9, cook, ra144, ra288, sipr};
+    use cfa4_realaudio::{atrac3, atrac3p, atrac9, cook, ra144, ra288, ralf, sipr};
     let mut i = Input::new(data);
-    let pick = i.byte() % 7;
+    let pick = i.byte() % 8;
     let channels = 1 + u16::from(i.byte() % 8);
     let block_align = 1 + usize::from(i.u16() % 4096);
     let extra_len = usize::from(i.byte() % 32);
@@ -560,6 +560,21 @@ pub fn realaudio(data: &[u8]) {
             let mut d = ra288::Decoder::new();
             for f in frames() {
                 let _ = d.decode(f);
+            }
+        }
+        6 => {
+            // RealAudio Lossless: a valid `LSD:` header, the packets are frames of up to 16 KiB
+            let mut e = [0u8; 24];
+            e[..4].copy_from_slice(b"LSD:");
+            e[4] = 1;
+            e[5] = 3;
+            e[9] = 1 + u8::from(channels % 2 == 0);
+            e[12..16].copy_from_slice(&44_100u32.to_be_bytes());
+            e[16..20].copy_from_slice(&44_100u32.to_be_bytes());
+            if let Ok(mut d) = ralf::Decoder::new(&e) {
+                for f in i.rest().chunks(block_align.saturating_mul(4)).take(64) {
+                    let _ = d.decode(f);
+                }
             }
         }
         _ => {
@@ -678,10 +693,31 @@ pub fn svq3(data: &[u8]) {
         let _ = d.flush();
     }
 }
+pub fn pgs(data: &[u8]) {
+    let _ = cfa4_pgs::parse_sup(data);
+    let _ = cfa4_pgs::Decoder::new().feed_block(0, data);
+}
 pub fn svq1(data: &[u8]) {
     let mut d = cfa4_svq1::Decoder::new(16, 16, false);
     let _ = d.decode(data);
     let _ = d.decode(data);
+}
+pub fn msmpeg4(data: &[u8]) {
+    if let Ok(mut d) = cfa4_msmpeg4::Decoder::new(32, 32) {
+        let _ = d.decode(data);
+        let _ = d.decode(data);
+    }
+}
+pub fn dvbsub(data: &[u8]) {
+    let mut d = cfa4_dvbsub::Decoder::accept_all();
+    let _ = d.decode(data);
+    let _ = d.decode(data);
+}
+pub fn vobsub(data: &[u8]) {
+    let _ = cfa4_vobsub::decode_spu(data);
+    let _ = cfa4_vobsub::split_sub(data, None);
+    let _ = cfa4_vobsub::Idx::parse(data);
+    let _ = cfa4_vobsub::inflate_block(data);
 }
 pub fn indeo45(data: &[u8]) {
     for codec in [cfa4_indeo45::Codec::Indeo4, cfa4_indeo45::Codec::Indeo5] {
@@ -812,6 +848,26 @@ pub fn mobiclip(data: &[u8]) {
                 cfa4_mobiclip::AudioCodec::ImaMoflex => drop(cfa4_mobiclip::decode_ima(p, ch)),
                 cfa4_mobiclip::AudioCodec::PcmS16le => drop(cfa4_mobiclip::decode_pcm(p, ch)),
             }
+        }
+    }
+}
+pub fn qdmc(data: &[u8]) {
+    // a configuration, and blocks decoded with a valid one built from the first bytes
+    let _ = cfa4_qdmc::Decoder::new(data);
+    let [ch, fft, rest @ ..] = data else { return };
+    let mut e = Vec::new();
+    e.extend_from_slice(&12u32.to_be_bytes());
+    e.extend_from_slice(b"frmaQDMC");
+    e.extend_from_slice(&36u32.to_be_bytes());
+    e.extend_from_slice(b"QDCA");
+    let fft = 64u32 << (fft % 3);
+    for v in [1, u32::from(ch % 2) + 1, 11025u32 << (fft.trailing_zeros() - 6), 48000, fft * 16, fft, 700] {
+        e.extend_from_slice(&v.to_be_bytes());
+    }
+    e.extend_from_slice(&[0; 8]);
+    if let Ok(mut d) = cfa4_qdmc::Decoder::new(&e) {
+        for packet in rest.chunks(700).take(4) {
+            let _ = d.decode(packet);
         }
     }
 }
@@ -1070,6 +1126,16 @@ pub fn captions(data: &[u8]) {
     let _ = cfa4_captions::parse(i.rest(), format);
 }
 
+/// Recipe parser and registry (F1, layer A): every input goes through the full import path, and a
+/// rejected one must leave the registry as it was.
+pub fn recipe(data: &[u8]) {
+    let mut reg = cfa4_recipe::Registry::new();
+    let before = reg.len();
+    if reg.import_bytes(data).is_err() {
+        assert_eq!(reg.len(), before);
+    }
+}
+
 pub fn credits(data: &[u8]) {
     let _ = cfa4_credits::read(data, &cfa4_credits::Styling::default());
 }
@@ -1139,6 +1205,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
     ("svq1", "cfa4-svq1", svq1),
+    ("pgs", "cfa4-pgs", pgs),
+    ("msmpeg4", "cfa4-msmpeg4", msmpeg4),
+    ("dvbsub", "cfa4-dvbsub", dvbsub),
+    ("vobsub", "cfa4-vobsub", vobsub),
     ("indeo45", "cfa4-indeo45", indeo45),
     ("indeo3", "cfa4-indeo3", indeo3),
     ("bink", "cfa4-bink", bink),
@@ -1160,6 +1230,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("nstream", "cfa4-nstream", nstream),
     ("amv", "cfa4-amv", amv),
     ("qdm2", "cfa4-qdm2", qdm2),
+    ("qdmc", "cfa4-qdmc", qdmc),
     ("hca", "cfa4-hca", hca),
     ("tak", "cfa4-tak", tak),
     ("smacker", "cfa4-smacker", smacker),
@@ -1173,6 +1244,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("interchange", "cfa4-interchange", interchange),
     ("captions", "cfa4-captions", captions),
     ("credits", "cfa4-credits", credits),
+    ("recipe", "cfa4-recipe", recipe),
     ("graphics_template", "cfa4-project", graphics_template),
 ];
 

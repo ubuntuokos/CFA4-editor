@@ -118,12 +118,20 @@ enum Inner {
     Tta(cfa4_tta::Decoder),
     /// ATRAC1 (`cfa4-realaudio`): each packet is one 212-byte sound unit per channel.
     Atrac1(Box<cfa4_realaudio::atrac1::Decoder>),
+    /// RealAudio Lossless (`cfa4-realaudio`): one packet is one frame (or the first half of one).
+    Ralf(Box<cfa4_realaudio::ralf::Decoder>),
     /// DSP Group TrueSpeech (`cfa4-truespeech`): packets hold whole 32-byte frames.
     TrueSpeech(Box<cfa4_truespeech::Decoder>),
     /// QDesign Music 2 (`cfa4-qdm2`): one packet is one superblock; `extra` rebuilds the decoder
     /// on a reset.
     Qdm2 {
         dec: Box<cfa4_qdm2::Decoder>,
+        extra: Vec<u8>,
+    },
+    /// QDesign Music 1 (`cfa4-qdmc`): one packet is one block; `extra` rebuilds the decoder on a
+    /// reset.
+    Qdmc {
+        dec: Box<cfa4_qdmc::Decoder>,
         extra: Vec<u8>,
     },
 }
@@ -321,6 +329,8 @@ impl PacketDecoder {
     pub fn pre_roll_packets(&self) -> usize {
         match &self.inner {
             Inner::Dts(_) => DTS_PRE_ROLL_PACKETS,
+            // a frame split over two packets needs its first half
+            Inner::Ralf(_) => 2,
             Inner::Adpcm(d) if *d.codec() == cfa4_adpcm::Codec::G722 => G722_PRE_ROLL_PACKETS,
             _ => 1,
         }
@@ -359,6 +369,12 @@ impl PacketDecoder {
         let channels = d.channels;
         Ok(Self { inner: Inner::Qdm2 { dec: Box::new(d), extra: extra.to_vec() }, channels })
     }
+    /// QDesign Music 1 from the QuickTime sample description (it holds the `QDCA` configuration).
+    pub fn qdmc(extra: &[u8]) -> Result<Self> {
+        let d = cfa4_qdmc::Decoder::new(extra).map_err(|e| CodecError::Unsupported(format!("QDMC: {e}")))?;
+        let channels = d.channels;
+        Ok(Self { inner: Inner::Qdmc { dec: Box::new(d), extra: extra.to_vec() }, channels })
+    }
     /// AMR wideband (`wide`) or narrowband, mono.
     pub fn amr(wide: bool) -> Self {
         Self { inner: Inner::Amr(cfa4_amr::Decoder::new(wide)), channels: 1 }
@@ -374,6 +390,12 @@ impl PacketDecoder {
         let d = cfa4_realaudio::atrac1::Decoder::new(channels, cfa4_realaudio::atrac1::SU_SIZE.saturating_mul(channels))
             .map_err(|e| CodecError::Unsupported(format!("ATRAC1: {e}")))?;
         Ok(Self { inner: Inner::Atrac1(Box::new(d)), channels })
+    }
+    /// RealAudio Lossless (Matroska `A_REAL/RALF`): `extra` is the `LSD:` codec data.
+    pub fn ralf(extra: &[u8]) -> Result<Self> {
+        let d = cfa4_realaudio::ralf::Decoder::new(extra).map_err(|e| CodecError::Unsupported(format!("RALF: {e}")))?;
+        let channels = d.channels();
+        Ok(Self { inner: Inner::Ralf(Box::new(d)), channels })
     }
     /// Whether this decodes Opus (which needs [`OPUS_PRE_ROLL`] of pre-roll after a seek).
     pub fn is_opus(&self) -> bool {
@@ -392,6 +414,7 @@ impl PacketDecoder {
             C::Flac(f) => Self::new(CODEC_ID_FLAC, rate, f.metadata_blocks.get(4..38).map(<[u8]>::to_vec)),
             C::Opus(o) => Self::opus(cfa4_opus::OpusHead::from_dops(&o.to_bytes()).map_err(|e| CodecError::Unsupported(format!("Opus: {e}")))?),
             C::Unknown { fourcc, raw } if fourcc.0 == *b"QDM2" => Self::qdm2(raw),
+            C::Unknown { fourcc, raw } if fourcc.0 == *b"QDMC" => Self::qdmc(raw),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"samr" => Ok(Self::amr(false)),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"sawb" => Ok(Self::amr(true)),
             C::Unknown { fourcc, .. } if fourcc.0 == *b"a3ds" => Err(CodecError::Unsupported(AURO_CX_UNSUPPORTED.into())),
@@ -480,6 +503,13 @@ impl PacketDecoder {
                 return Ok(planes.into_iter().map(|p| p.into_iter().map(|v| info.to_f32(v)).collect()).collect());
             }
             Inner::Atrac1(d) => return d.decode(data).map_err(|e| CodecError::Decode(format!("ATRAC1: {e}"))),
+            Inner::Ralf(d) => {
+                let planes = d.decode(data).map_err(|e| CodecError::Decode(format!("RALF: {e}")))?;
+                return Ok(match planes {
+                    Some(p) => p.into_iter().map(|c| c.into_iter().map(|s| f32::from(s) / 32768.0).collect()).collect(),
+                    None => vec![Vec::new(); self.channels.max(1)],
+                });
+            }
             Inner::TrueSpeech(d) => {
                 let pcm = d.decode(data).map_err(|e| CodecError::Decode(e.to_string()))?;
                 self.channels = 1;
@@ -487,6 +517,16 @@ impl PacketDecoder {
             }
             Inner::Qdm2 { dec, .. } => {
                 let pcm = dec.decode(data).map_err(|e| CodecError::Decode(format!("QDM2: {e}")))?;
+                let ch = dec.channels.max(1);
+                self.channels = ch;
+                let mut out = vec![Vec::with_capacity(pcm.len() / ch); ch];
+                for (i, v) in pcm.into_iter().enumerate() {
+                    out[i % ch].push(f32::from(v) / 32768.0);
+                }
+                return Ok(out);
+            }
+            Inner::Qdmc { dec, .. } => {
+                let pcm = dec.decode(data).map_err(|e| CodecError::Decode(format!("QDMC: {e}")))?;
                 let ch = dec.channels.max(1);
                 self.channels = ch;
                 let mut out = vec![Vec::with_capacity(pcm.len() / ch); ch];
@@ -570,7 +610,13 @@ impl PacketDecoder {
                     **dec = fresh;
                 }
             }
+            Inner::Qdmc { dec, extra } => {
+                if let Ok(fresh) = cfa4_qdmc::Decoder::new(extra) {
+                    **dec = fresh;
+                }
+            }
             Inner::Atrac1(d) => d.reset(),
+            Inner::Ralf(d) => d.flush(),
             Inner::AacPending | Inner::MpegPending(_) | Inner::Tta(_) => {}
         }
     }
@@ -1212,6 +1258,38 @@ impl AudioFileSource {
             };
             return Ok(Self { info, rate, samples });
         }
+        if ext == "dsf" || ext == "dff" {
+            // DSD: decimated to 88.2 kHz float PCM (SACD level convention, cfa4-dsd README).
+            // The file size is capped first (the import path refuses larger files before reading
+            // them, `dsd_reader_guard`); the reader checks the decoded size exactly once the
+            // channel layout is known and before it adds the channels of a layout it expands to 5.1.
+            if bytes.len() as u64 > MAX_DSD_FILE_BYTES {
+                return Err(CodecError::Decode(format!("{name}: DSD file larger than {MAX_DSD_FILE_BYTES} bytes")));
+            }
+            let dsd = cfa4_dsd::read_within(&bytes, MAX_ADTS_SAMPLES as u64).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            if dsd.truncated {
+                log::warn!("{name}: the DSD file ends before all its audio; importing the {:.1} s that are there", dsd.seconds());
+            }
+            let (rate, samples) = cfa4_dsd::decimate::to_pcm(&dsd).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            let frames = samples.first().map_or(0, Vec::len);
+            let info = MediaInfo {
+                name: name.to_string(),
+                kind: MediaKind::AudioOnly,
+                duration: Tick::from_units(frames as i64, i64::from(rate)),
+                video: None,
+                audio_streams: vec![AudioStreamInfo {
+                    sample_rate: rate,
+                    channels: samples.len() as u32,
+                    codec: if dsd.truncated { format!("{} (truncated)", dsd.rate_label()) } else { dsd.rate_label() },
+                    bits_per_sample: Some(1),
+                    ..AudioStreamInfo::default()
+                }],
+                container: dsd.container.label().into(),
+                start_timecode: None,
+                file_size: Some(bytes.len() as u64),
+            };
+            return Ok(Self { info, rate, samples });
+        }
         if ext == "acm" {
             let (acm, pcm) = cfa4_acm::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
             let ch = acm.channels as usize;
@@ -1468,9 +1546,25 @@ fn id3v2_len(bytes: &[u8]) -> usize {
 /// open decoder.
 pub const AURO_CX_UNSUPPORTED: &str = "Auro-CX audio (a3ds): there is no public specification or open decoder, so CFA4 cannot decode it";
 
-/// Most samples (all channels together) a standalone ADTS or DTS file decodes into memory: 4 GiB of f32,
-/// about three hours of 48 kHz stereo. Longer files are refused rather than allocated.
+/// Most samples (all channels together) a standalone ADTS, DTS or DSD file decodes into memory:
+/// 4 GiB of f32, about three hours of 48 kHz stereo. Longer files are refused rather than
+/// allocated.
 const MAX_ADTS_SAMPLES: usize = 1 << 30;
+
+/// The largest DSF/DSDIFF file imported: about 80 minutes of DSD64 stereo (an SACD layer) fits.
+const MAX_DSD_FILE_BYTES: u64 = 4 << 30;
+
+/// [`cfa4_media::ReaderOpener`] that refuses a DSF/DSDIFF file (by header or by its `.dsf` /
+/// `.dff` name, so a damaged header is refused too) larger than [`MAX_DSD_FILE_BYTES`] before
+/// the import path reads it whole; smaller files are left to the byte opener.
+pub fn dsd_reader_guard(name: &str, head: &[u8], reader: &cfa4_media::SharedReader) -> Option<std::result::Result<SharedSource, MediaError>> {
+    let ext = name.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
+    let dsd = ext == "dsf" || ext == "dff" || head.starts_with(b"DSD ") || (head.starts_with(b"FRM8") && head.get(12..16) == Some(b"DSD ".as_slice()));
+    if !dsd || reader.len() <= MAX_DSD_FILE_BYTES {
+        return None;
+    }
+    Some(Err(MediaError::Unsupported(format!("{name}: DSD file larger than {MAX_DSD_FILE_BYTES} bytes"))))
+}
 
 /// The length of the ADTS frame starting `b` (ISO/IEC 13818-7 §6.2: 12-bit sync word, layer `00`,
 /// 13-bit `frame_length` including the header), when it starts with a header and fits in `b`.
@@ -1708,6 +1802,8 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<std::result::Result<Shared
             | "qcp"
             | "mpc"
             | "shn"
+            | "dsf"
+            | "dff"
             | "adx"
             | "hca"
     ) {

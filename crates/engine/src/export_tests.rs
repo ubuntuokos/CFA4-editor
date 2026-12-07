@@ -33,6 +33,34 @@ fn hostile_export_ranges_are_rejected_without_panicking() {
     }
 }
 
+/// CFA4-DVD-PULLDOWN-004: `dvdPulldown` is `off` or `soft`; anything else is refused by name.
+#[test]
+fn the_dvd_pulldown_parameter_is_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(&s, &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdPulldown": v}), "file.exportMedia")
+            .map(|(_, set)| set.dvd_pulldown)
+    };
+    assert_eq!(run(json!("soft")).unwrap(), "soft");
+    assert_eq!(run(json!("off")).unwrap(), "");
+    assert!(run(json!("hard")).unwrap_err().to_string().contains("dvdPulldown"));
+}
+
+/// CFA4-DVD-MENU-001 D1 3.5: `dvdMenu` is read as an object (or null); a misspelt field or a
+/// value of the wrong type is refused with the parameter's name, never silently dropped.
+#[test]
+fn the_dvd_menu_parameter_is_checked() {
+    let s = demo();
+    let ok = |p: Value| crate::export_tools::settings_from_params(&s, &p, "file.exportMedia").map(|(_, set)| set.dvd_menu);
+    let m = ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": {"title": "Film", "chapterMenu": false}})).unwrap().unwrap();
+    assert_eq!((m.title.as_str(), m.chapter_menu, m.play_label.as_str()), ("Film", false, "Play"));
+    assert!(ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": null})).unwrap().is_none());
+    for bad in [json!({"tittle": "x"}), json!("menu"), json!({"chapterMenu": "yes"})] {
+        let e = ok(json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdMenu": bad})).unwrap_err().to_string();
+        assert!(e.contains("dvdMenu"), "{e}");
+    }
+}
+
 /// #1544: an export started without `wait` says where it can be followed: `jobs.list` (not
 /// `export.queue.list`, which lists the Export Queue only) and `jobs.cancel` to stop it.
 #[test]
@@ -457,6 +485,18 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
                 assert_eq!(j["streams"].as_array().unwrap().len(), 1, "{name}");
                 let a = stream(&j, "audio").unwrap();
                 assert_eq!((a["codec_name"].as_str(), a["sample_rate"].as_str(), a["channels"].as_u64()), (Some("aac"), Some("48000"), Some(2)), "{name}");
+                assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
+                continue;
+            }
+            "dsf" => {
+                // DSD (DSF): FFmpeg's dsf demuxer, 1-bit DSD64 read as 352.8 kHz planar
+                assert_eq!(fmt_name, "dsf", "{name}");
+                let a = stream(&j, "audio").unwrap();
+                assert_eq!(
+                    (a["codec_name"].as_str(), a["sample_rate"].as_str(), a["channels"].as_u64()),
+                    (Some("dsd_lsbf_planar"), Some("352800"), Some(2)),
+                    "{name}"
+                );
                 assert!((num(&j["format"]["duration"]) - 0.25).abs() < 0.03, "{name}: {}", j["format"]["duration"]);
                 continue;
             }
@@ -1368,6 +1408,25 @@ fn dcp_language_param_and_isdcf_name() {
     assert!(name.ends_with(&format!("_TLR-1_S_EN-XX_51_2K_{date}_SMPTE_OV")), "{name}");
     assert_eq!(r["settings"]["dcpLanguage"], "en-US");
     assert!(s.execute("export.resolve", json!({"format": "h264"})).unwrap()["dcpName"].is_null());
+}
+
+/// SD-04: the `dcpStereo` param (ST 429-10 3D DCP): the layout names, the DCNC `3D` and the
+/// 4K refusal.
+#[test]
+fn dcp_stereo_param() {
+    let s = demo();
+    let setting = |s: &Session, p: Value| crate::export_tools::settings_from_params(s, &p, "file.exportMedia").map(|(_, st)| st);
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "SBS"})).unwrap();
+    assert_eq!(st.dcp_stereo, "side-by-side");
+    let e = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpStereo": "anaglyph"})).unwrap_err().to_string();
+    assert!(e.contains("dcpStereo"), "{e}");
+    // the nested `settings` path (export.presets.save) stores the canonical id too, not the alias
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "settings": {"dcpStereo": "sbs"}})).unwrap();
+    assert_eq!(st.dcp_stereo, "side-by-side");
+    let mut s = s;
+    let r = s.execute("export.resolve", json!({"format": "dcp", "dcpLanguage": "en-US", "dcpStereo": "over-under"})).unwrap();
+    assert!(r["dcpName"].as_str().unwrap().contains("_FTR-1-3D_F_EN-XX_"), "{}", r["dcpName"]);
+    assert_eq!(r["settings"]["dcpStereo"], "over-under");
 }
 
 /// #938: the DCP subtitle params: on/off, the language (checked; empty = the package's) and the

@@ -226,6 +226,8 @@ pub(crate) fn codec_of(stream_type: u8, desc: &[u8], hdmv: bool) -> Codec {
                 Codec::Eac3
             } else if tags.contains(&0x7B) || matches!(reg, Some([b'D', b'T', b'S', _])) {
                 Codec::Dts
+            } else if crate::dts_uhd::find_descriptor(desc).is_some() {
+                Codec::DtsUhd
             } else if tags.contains(&0x59) {
                 Codec::Subtitle("DVB subtitles")
             } else if tags.contains(&0x56) {

@@ -50,6 +50,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
@@ -773,12 +774,13 @@ class PreferencesDialog(QDialog):
             opts = [(n, str(get(self.values, f"labels.colors.{n.lower()}.name") or n)) for n in LABELS]
             w = self._combo(row, key, choice_text(cur), opts, 160)
             h.addWidget(w)
-        elif t in ("text", "font", "path"):
+        elif t in ("text", "font", "path", "program"):
             h.addWidget(field_label(label, row, self.label_w))
             w = QLineEdit(choice_text(cur), row)
             w.setObjectName(f"settings.{key}")
-            w.setPlaceholderText(tr("Default location") if t == "path" else tr("Font family") if t == "font" else "")
-            w.setMaximumWidth(300 if t == "path" else 220)
+            hint = tr("Default location") if t == "path" else tr("Font family") if t == "font" else tr("System default") if t == "program" else ""
+            w.setPlaceholderText(hint)
+            w.setMaximumWidth(300 if t in ("path", "program") else 220)
             w.textEdited.connect(lambda s, key=key: self.set_value(key, s))
             h.addWidget(w)
             if t == "path":
@@ -794,6 +796,46 @@ class PreferencesDialog(QDialog):
 
                 b.clicked.connect(browse)
                 h.addWidget(b)
+                note = QLabel("", row)
+                note.setObjectName(f"settings.{key}.status")
+                note.setWordWrap(True)
+                refresh_folder_note(note, w.text())
+                w.textChanged.connect(lambda text, note=note: refresh_folder_note(note, text))
+                h.addWidget(note)
+            elif t == "program":
+                b = QPushButton(tr("Browse…"), row)
+                b.setObjectName(f"settings.{key}.browse")
+                b.setAutoDefault(False)
+                find = QPushButton(tr("Find in PATH"), row)
+                find.setObjectName(f"settings.{key}.find")
+                find.setAutoDefault(False)
+                status = QLabel("", row)
+                status.setObjectName(f"settings.{key}.status")
+
+                def show_status(text: str, status: QLabel = status) -> None:
+                    status.setText(program_status(text))
+
+                def choose(_c: bool = False, key: str = key, edit: QLineEdit = w) -> None:
+                    f_, _filter = QFileDialog.getOpenFileName(self, tr("Choose a program"), edit.text() or "/usr/bin")
+                    if f_:
+                        edit.setText(f_)
+                        self.set_value(key, f_)
+
+                def search(_c: bool = False, key: str = key, edit: QLineEdit = w) -> None:
+                    found = find_program(edit.text() or key.rsplit(".", 1)[-1])
+                    if found:
+                        edit.setText(found)
+                        self.set_value(key, found)
+                    else:
+                        status.setText(tr("Not found"))
+
+                b.clicked.connect(choose)
+                find.clicked.connect(search)
+                w.textChanged.connect(show_status)
+                show_status(w.text())
+                h.addWidget(b)
+                h.addWidget(find)
+                h.addWidget(status)
         elif t == "color":
             h.addWidget(field_label(label, row, self.label_w))
             w = self._colour(row, key)

@@ -58,6 +58,31 @@ pub struct RunParams {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+pub struct PlanSubmitParams {
+    /// The plan as Markdown.
+    pub content: String,
+    /// Optional structured fields (goal, scope, exclusions, dependencies, risks, acceptance_criteria,
+    /// expected_output, title, plan_id, project_id, agent_id, session_id, task_id, created_at). A field that is
+    /// not given is recorded as `Not Provided`, never inferred.
+    #[serde(default)]
+    pub fields: Option<std::collections::BTreeMap<String, String>>,
+    /// The project the plan belongs to.
+    pub project_ref: String,
+    /// Which agent submits (announced, not authenticated), e.g. `claude-code`.
+    pub agent_kind: String,
+    /// The agent's own id.
+    pub agent_id: String,
+    /// The agent's session id.
+    pub session_id: String,
+    /// The task this plan is for, if any.
+    #[serde(default)]
+    pub task_id: Option<String>,
+    /// `dev` (default), `dev_import`, `film`, `script`, `edit` or `production`.
+    #[serde(default)]
+    pub plan_kind: Option<String>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 pub struct BatchStep {
     /// Command id.
     pub id: String,
@@ -348,6 +373,25 @@ impl Cfa4Mcp {
     )]
     async fn command_run(&self, Parameters(p): Parameters<RunParams>) -> Result<CallToolResult, McpError> {
         wrap(self.run(&p.id, p.params.unwrap_or(json!({}))).await)
+    }
+
+    #[tool(
+        title = "Submit a plan for review",
+        description = "Submit a plan (Markdown) to the Plan Review of the CFA4 app. It is recorded as a new version in review and the user reviews it in the app. There is no tool to approve a plan or to authorize its execution: only the user can, in the app. Fields that are not given are recorded as `Not Provided`.",
+        annotations(read_only_hint = false, destructive_hint = false, idempotent_hint = false, open_world_hint = false)
+    )]
+    async fn plan_submit(&self, Parameters(p): Parameters<PlanSubmitParams>) -> Result<CallToolResult, McpError> {
+        let params = json!({
+            "content": p.content, "fields": p.fields.unwrap_or_default(), "projectRef": p.project_ref,
+            "agentKind": p.agent_kind, "agentId": p.agent_id, "sessionId": p.session_id,
+            "taskId": p.task_id, "planKind": p.plan_kind,
+        });
+        let r = tokio::task::spawn_blocking(move || cfa4_store::plan_api::handle("plan.submit", &params)).await;
+        Ok(match r {
+            Ok(Ok(v)) => ok_json(&v),
+            Ok(Err(e)) => fail(format!("{}: {}", e.code, e.message)),
+            Err(e) => fail(join_error(e)),
+        })
     }
 
     #[tool(
@@ -815,6 +859,8 @@ mod tests {
         for want in ["command_list", "command_run", "command_batch", "doc_inspect", "render_preview", "project_inspect", "render_frame", "ui_click"] {
             assert!(names.contains(&want), "{want} not listed");
         }
+        assert!(names.contains(&"plan_submit"), "plan_submit not listed");
+        assert!(!names.iter().any(|n| n.contains("approv") || n.contains("authoriz")), "an approval tool is listed: {names:?}");
         let ro = |n: &str| tools.iter().find(|t| t["name"] == n).map(|t| t["annotations"]["readOnlyHint"].clone());
         assert_eq!((ro("command_list"), ro("command_run")), (Some(json!(true)), Some(json!(false))));
     }

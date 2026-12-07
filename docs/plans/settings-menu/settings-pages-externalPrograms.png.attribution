@@ -1,0 +1,7 @@
+asset:        settings-pages-externalPrograms.png
+title:        CFA4 Settings dialog design screenshot (settings-pages-externalPrograms.png)
+author:       CFA4 contributors (Claude sessions for ubuntuokos, project "CFA4 hardver beállítása")
+source:       Screenshot of the CFA4 Qt6 editor (or its experimental shell) rendered offscreen with generated demo data, made for the CFA4-SETTINGS-* plans
+license:      GPL-3.0-or-later
+added:        2026-12-06, re-added from the project files after the earlier repository was removed
+notes:        Shows only CFA4 itself; no third-party media, no Adobe material.

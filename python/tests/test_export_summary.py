@@ -80,6 +80,7 @@ FORMAT = [
     ("HLS (HTTP Live Streaming) (fragmented MP4 segments)", "HLS (élő HTTP-közvetítés) (fragmentált MP4-szegmensek)"),
     ("OpenEXR (Image sequence)", "OpenEXR (képsorozat)"),
     ("DCP (Digital Cinema Package) (SMPTE, Scope 2.39:1)", "DCP (digitális moziformátum) (SMPTE, Scope 2,39:1)"),
+    ("DCP (Digital Cinema Package) (SMPTE, Flat 1.85:1, 3D (ST 429-10))", "DCP (digitális moziformátum) (SMPTE, Flat 1,85:1, sztereoszkópikus 3D (ST 429-10))"),
     ("MXF OP1a (Avid DNxHR)", "MXF OP1a (Avid DNxHR)"),
     ("Animated GIF", "Animált GIF"),
     ("Waveform Audio", "Waveform hang"),
@@ -155,7 +156,7 @@ def test_every_template_and_word_is_translated_into_hungarian():
 PASS_THROUGH = {
     "2K", "4K", "AAC", "MP2", "Opus", "HQ", "MP4", "QuickTime", "SMPTE", "VP9 Profile 0", "auto level", "float",
     "ProRes 422", "ProRes 422 HQ", "ProRes 422 LT", "ProRes 422 Proxy", "ProRes 4444", "ProRes 4444 XQ",
-    "Flat 1.85:1", "Scope 2.39:1", "Full 1.90:1", "SMPTE ST 2067-21", "A",
+    "Flat 1.85:1", "Scope 2.39:1", "Full 1.90:1", "SMPTE ST 2067-21", "A", "1-bit",
 }  # fmt: skip
 
 

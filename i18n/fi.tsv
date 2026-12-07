@@ -5007,6 +5007,8 @@ export.summary	Low	matala
 	Trail	Jälki
 	Use gestures in the window	Käytä eleitä ikkunassa
 	DVD-Video folder (VIDEO_TS)	DVD-Video-kansio (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-kansio (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-kansio
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-kansio (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfinen, 6 Mbps, GOP 15, AC-3 192 kbps, luvut sekvenssin lukumerkeistä
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5037,6 +5039,8 @@ export.summary	Low	matala
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Pois: koodattu SMPTE ST 2019-1:n mukaan. Päällä: koodattu niin kuin FFmpeg kirjoittaa DNx:n, FFmpegiin perustuville työkaluille.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-tulostus CUDA-taulukoihin (NVIDIA-ajuri 610 tai uudempi)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-tulostus CUDA-taulukoihin: NVIDIAn purkaja kirjoittaa jokaisen kuvan suoraan CUDA-taulukkoon. Sitä käytetään vain, jos ajuri (610 tai uudempi) ja virta sen sallivat; muuten, ja jos käyttöönotto epäonnistuu, NVDEC toimii kuten ennenkin.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Pidä dekoodatut kuvat GPU:lla (NVIDIA, GPU-renderöinti)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Pidä dekoodatut kuvat GPU:lla: kun GPU-renderöinti toimii samalla NVIDIA-kortilla, joka dekoodaa, jokainen laitteistodekoodattu kuva siirtyy renderöijälle GPU-muistissa järjestelmämuistin sijaan. Jos se ei onnistu (eri GPU, ei vapaata GPU-muistia, virhe), dekoodaus toimii kuten ennenkin.
 	Average	Keskiarvo
 	Preserve Luminance	Säilytä luminanssi
 	Spill Suppress	Värivuodon vaimennus
@@ -5165,6 +5169,73 @@ export.summary	Low	matala
 	{n} regions removed	{n} aluetta poistettu
 	{n} silent regions, {s} s in all	{n} hiljaista aluetta, yhteensä {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pituus {dur} s
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bittinen DSD 2,8224 MHz:llä (SACD-taajuus)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Pehmeä (elokuva 23,976 kuvaa/s)
+	DVD menu	DVD-valikko
+	Menu title	Valikon otsikko
+	Chapter menu	Lukuvalikko
+	System	Järjestelmä
+	Locations	Sijainnit
+	External Programs	Ulkoiset ohjelmat
+	Projects start in	Projektit avautuvat kansiossa
+	Projects folder	Projektikansio
+	Import starts in	Tuonti alkaa kansiosta
+	Import folder	Tuontikansio
+	Export starts in	Vienti alkaa kansiosta
+	Export folder	Vientikansio
+	Capture folder	Tallennuskansio
+	Temporary files folder	Väliaikaisten tiedostojen kansio
+	Last used folder	Viimeksi käytetty kansio
+	Pinned folder	Kiinnitetty kansio
+	Next to the project	Projektin vieressä
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tyhjä kansio tarkoittaa oletusta: projektin vieressä tallenteille, välimuistikansio väliaikaisille tiedostoille.
+	Image editor	Kuvaeditori
+	Audio editor	Äänieditori
+	Animation editor	Animaatioeditori
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Muokkaa alkuperäistä avaa tiedoston sen tyypin ohjelmalla. Tyhjä polku tarkoittaa järjestelmän oletusohjelmaa.
+	System default	Järjestelmän oletus
+	Find in PATH	Etsi PATH:sta
+	Choose a program	Valitse ohjelma
+	Not found	Ei löytynyt
+	Found	Löytyi
+	This folder does not exist; the dialog starts in its own folder.	Kansiota ei ole; valintaikkuna alkaa omasta kansiostaan.
+	Project Defaults	Projektin oletukset
+	New sequence preset	Uuden sekvenssin esiasetus
+	Audio sample rate (Hz)	Äänen näytteenottotaajuus (Hz)
+	Master channels	Pääkanavat
+	Video tracks	Videoraidat
+	Audio tracks	Ääniraidat
+	Preview codec	Esikatselukoodekki
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Uusi sekvenssi alkaa näillä arvoilla. Olemassa olevat sekvenssit ja avatut projektitiedostot eivät muutu.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Järjestelmäasetukset (root)
 	System Settings (root)…	Järjestelmäasetukset (root)…

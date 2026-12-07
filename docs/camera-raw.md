@@ -16,13 +16,27 @@ supported**.
 | Format (cameras) | Public specification | Linux vendor software | CFA4 route | Status today | Target status |
 | --- | --- | --- | --- | --- | --- |
 | CinemaDNG (DJI, Blackmagic older models, others) | yes (Adobe DNG / CinemaDNG) | — | own decoder, `crates/dng` | native | native |
-| Apple ProRes RAW (Atomos and other recorders, DJI, Kinefinity, Panasonic, Nikon via recorder) | no Apple specification; FFmpeg 8.0 ships an LGPL decoder (`libavcodec/prores_raw.c`) | — | port of the FFmpeg decoder (LGPL-2.1-or-later is allowed by `licensing.md` §3; the port goes into the reused-code register), FFmpeg ≥ 8.0 as the test oracle | not supported | native (11.4) |
+| Apple ProRes RAW (Atomos and other recorders, DJI, Kinefinity, Panasonic, Nikon via recorder) | no Apple specification; FFmpeg 8.0 ships an LGPL decoder (`libavcodec/prores_raw.c`) | — | port of the FFmpeg decoder (LGPL-2.1-or-later is allowed by `licensing.md` §3; the port goes into the reused-code register), FFmpeg ≥ 8.0 as the test oracle | not supported | metadata / proxy only; native decoder skipped (no public specification, clean-room rule) |
 | Blackmagic RAW (`.braw`) | no | Blackmagic RAW SDK 6.0 (x86_64 `.so`) | GPL-3.0-or-later adapter with a GPL-3 §7 permission to link the SDK, separate process; the user installs the SDK (owner decision 2026-10-31, recorded in `licensing.md` §4) | not supported | SDK adapter (11.2) |
 | RED R3D, R3D NE | no | REDline (free command-line renderer) | REDline as an external process: transcode to EXR / DPX / ProRes, metadata from `--printMeta`; developer tools in [`development/redline.md`](development/redline.md) | not supported | external tool (11.2) |
 | ARRIRAW, ARRIRAW HDE, ARRICORE (ALEXA 35, Mini LF, LF, 65) | no | ARRI Reference Tool CMD (`art-cmd`), minimum 1.1.1 | `art-cmd` as an external process: linear EXR, WAV and JSON metadata; real-time playback would need an ARRI Image SDK partner licence | not supported | external tool (11.2) |
 | Sony X-OCN (XT / ST / LT), Sony RAW (VENICE, VENICE 2, BURANO, FX5) | no (decoding algorithm not published) | none for Linux; SDK only through Sony's licence programme | read the MXF and the NonRealTimeMeta XML for timecode, camera and lens metadata; show the camera proxy or a transcode | not supported | metadata / proxy only (11.2), SDK adapter only if Sony offers a Linux SDK |
 | Canon Cinema RAW Light (`.crm`) | no | Canon SDK not obtainable (developer registration not working, 2026-11-11) | metadata and the camera's proxy | not supported | metadata / proxy only until the SDK can be evaluated |
+| Panasonic RW2 stills (Lumix; RawFormat 7 and 8 bodies such as DC-GH6, DC-S5M2, DC-G9M2) | no Panasonic specification; FFmpeg's `rw2` decoder | — | the optional FFmpeg backend gives the Bayer mosaic, its black and white points and the as-shot white balance; `crates/dng` develops it like a DNG, with the user's DNG camera profile (`.dcp`) for the camera when one is installed (`crates/ffmpeg/src/rw2.rs`). FFmpeg does not decode the RawFormat 4 of older bodies (GH2, GF2, GX9, LX7…): CFA4 says so | native through FFmpeg (stills, F2d of [`plans/CFA4-FFMPEG-9.1-001.md`](plans/CFA4-FFMPEG-9.1-001.md)) | own decoder later (D3 of that plan) |
 | Nikon N-RAW (`.nev`, Z8 / Z9) | no public specification found | no Linux SDK found | none yet; the same cameras can record ProRes RAW | not supported | not supported (revisit if Nikon publishes an SDK) |
+
+## Panasonic RW2: camera profiles
+
+An RW2 file carries no colour matrix. Without a profile the picture is only white balanced, so its
+colours are approximate, and the clip's source description says so ("no camera profile:
+approximate colours"). For correct colours install a DNG camera profile for the camera, for example
+the ones that come with Adobe's free DNG Converter (CFA4 ships and downloads none). CFA4 looks for
+`*.dcp` files whose UniqueCameraModel is the camera ("Panasonic DC-GH6") in `$CFA4_CAMERA_PROFILES`
+(an absolute directory), then in `$XDG_DATA_HOME/cfa4/camera-profiles` (by default
+`~/.local/share/cfa4/camera-profiles`), up to four folders deep, and prefers the one named "Adobe
+Standard". Only the profile's matrices are applied, not its hue / saturation maps, look table or
+tone curve. The white balance is the camera's as-shot value; adjustable RAW settings come with the
+common Source Settings work below.
 
 ## Common requirements (11.1–11.3)
 
@@ -43,13 +57,16 @@ Whatever the route, each format must keep:
 
 ## Order
 
-1. **ProRes RAW native decoder** (11.4): the only format with a licence-compatible open implementation, so it
-   needs no vendor software and covers the recorders of several camera makers. Estimate 30–50 h.
-2. **External-tool imports** for R3D (REDline) and ARRI (`art-cmd`), sharing one import job with progress,
-   cancel and a version check (11.2). Estimate 10–20 h for REDline, 8–15 h for `art-cmd`.
-3. **Sony and Canon metadata / proxy** (11.2). Estimate 10–20 h for Sony.
-4. **BRAW SDK adapter** after the adapter protocol (11.1). Estimate 25–45 h for the protocol, 20–60 h for the
-   adapter.
+1. **RAW adapter protocol and mock adapter** (11.1): done; every adapter needs it.
+2. **External-tool imports** for R3D (REDline, 11.2) and ARRI (`art-cmd`), sharing one import job with progress,
+   cancel and a version check. Estimate 10–20 h for REDline, 8–15 h for `art-cmd`.
+3. **BRAW SDK adapter** after the adapter protocol (11.1), once the SDK headers are available. Estimate 20–60 h.
+4. **Sony and Canon metadata / proxy** (11.2). Estimate 10–20 h for Sony.
+
+The ProRes RAW native decoder (11.4) is skipped: there is no public specification, and the only implementation
+(FFmpeg) cannot be read or ported under the clean-room rule. Metadata, proxy and external-tool import remain.
+Frames travel over pipes (stdin/stdout), not shared memory, because shared memory would need `unsafe` outside
+`crates/platform` (ADR 0001); `GetFrame.proxy` reduces the copy cost.
 
 ## Open questions for vendors
 
@@ -62,4 +79,5 @@ Whatever the route, each format must keep:
 
 | Date | Change |
 | --- | --- |
+| 2026-11-28 | Panasonic RW2 stills through the FFmpeg backend (F2d), camera profiles. |
 | 2026-11-12 | First version from the survey in the codec plan §11 and a check of FFmpeg 8.0 (ProRes RAW decoder). |
