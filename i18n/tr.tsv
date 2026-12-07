@@ -5235,3 +5235,41 @@ export.summary	Low	düşük
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistem Ayarları (root)
+	System Settings (root)…	Sistem Ayarları (root)…
+	GPU access	GPU erişimi
+	VA-API drivers	VA-API sürücüleri
+	NPU driver	NPU sürücüsü
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Her GPU ve NPU aygıt düğümünü açıp açamadığınız. Düzeltme sizi eksik gruba (render, video) ekler; ardından oturumu kapatıp yeniden açın.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ve AMD GPU'larının donanımsal video kod çözme sürücüsü (Ubuntu paketleri). NVDEC ile kod çözen NVIDIA'da gerekmez.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU'nun çekirdek modülü ve ürün yazılımının bulunup bulunmadığı. Yalnızca denetim: CFA4 neyin kurulacağını gösterir.
+	Not needed	Gerekmiyor
+	Waiting for logout	Oturumun kapatılması bekleniyor
+	Undo: {command}	Geri al: {command}
+	The engine sent no plan.	Motor bir plan göndermedi.
+	Plan failed: {error}	Plan başarısız: {error}
+	Waiting for the administrator password…	Yönetici parolası bekleniyor…
+	Done.	Tamam.
+	Log out and in again for the change to take effect.	Değişikliğin geçerli olması için oturumu kapatıp yeniden açın.
+	Cancelled: nothing was changed.	İptal edildi: hiçbir şey değişmedi.
+	Failed: {error}	Başarısız: {error}
+	Rolled back: {steps}	Geri alındı: {steps}
+	unknown error	bilinmeyen hata
+	The actions here ask for an administrator password and change the system outside CFA4.	Buradaki işlemler yönetici parolası ister ve sistemi CFA4 dışında değiştirir.
+	Check All	Tümünü denetle
+	Check failed: {error}	Denetim başarısız: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Bu derleme değişiklik yapamaz (eksik: {missing}). Denetimler yine de çalışır.
+	Components	Bileşenler
+	Log	Günlük
+	No system change was made by CFA4 yet.	CFA4 henüz sistemi değiştirmedi.
+	State: {state}	Durum: {state}
+	Plan…	Plan…
+	Run Undo…	Geri almayı çalıştır…
+	Apply…	Uygula…
+	Undo…	Geri al…
+	Undo plan	Geri alma planı
+	Plan	Plan
+	Nothing to do.	Yapılacak bir şey yok.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Bir GPU veya NPU grup ya da sürücü gerektiriyor: Sistem Ayarları'nı (root) aç…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API sürücüsünü kurun veya GPU erişimini düzeltin: Sistem Ayarları (root)…

@@ -5236,3 +5236,41 @@ export.summary	Low	χαμηλή
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ρυθμίσεις συστήματος (root)
+	System Settings (root)…	Ρυθμίσεις συστήματος (root)…
+	GPU access	Πρόσβαση στη GPU
+	VA-API drivers	Οδηγοί VA-API
+	NPU driver	Οδηγός NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Αν μπορείτε να ανοίξετε κάθε κόμβο συσκευής GPU και NPU. Η διόρθωση σας προσθέτει στην ομάδα που λείπει (render, video)· μετά αποσυνδεθείτε και συνδεθείτε ξανά.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Ο οδηγός αποκωδικοποίησης βίντεο υλικού για GPU Intel και AMD (πακέτα Ubuntu). Δεν χρειάζεται στη NVIDIA, που αποκωδικοποιεί με NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Αν υπάρχουν η λειτουργική μονάδα πυρήνα και το υλικολογισμικό της NPU. Μόνο έλεγχος: το CFA4 δείχνει τι να εγκαταστήσετε.
+	Not needed	Δεν χρειάζεται
+	Waiting for logout	Αναμονή αποσύνδεσης
+	Undo: {command}	Αναίρεση: {command}
+	The engine sent no plan.	Η μηχανή δεν έστειλε σχέδιο.
+	Plan failed: {error}	Το σχέδιο απέτυχε: {error}
+	Waiting for the administrator password…	Αναμονή για τον κωδικό διαχειριστή…
+	Done.	Έγινε.
+	Log out and in again for the change to take effect.	Αποσυνδεθείτε και συνδεθείτε ξανά για να ισχύσει η αλλαγή.
+	Cancelled: nothing was changed.	Ακυρώθηκε: δεν άλλαξε τίποτα.
+	Failed: {error}	Απέτυχε: {error}
+	Rolled back: {steps}	Επαναφέρθηκε: {steps}
+	unknown error	άγνωστο σφάλμα
+	The actions here ask for an administrator password and change the system outside CFA4.	Οι ενέργειες εδώ ζητούν κωδικό διαχειριστή και αλλάζουν το σύστημα εκτός CFA4.
+	Check All	Έλεγχος όλων
+	Check failed: {error}	Ο έλεγχος απέτυχε: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Αυτή η έκδοση δεν μπορεί να κάνει αλλαγές (λείπει: {missing}). Οι έλεγχοι εκτελούνται κανονικά.
+	Components	Στοιχεία
+	Log	Αρχείο καταγραφής
+	No system change was made by CFA4 yet.	Το CFA4 δεν έχει αλλάξει ακόμη το σύστημα.
+	State: {state}	Κατάσταση: {state}
+	Plan…	Σχέδιο…
+	Run Undo…	Εκτέλεση αναίρεσης…
+	Apply…	Εφαρμογή…
+	Undo…	Αναίρεση…
+	Undo plan	Σχέδιο αναίρεσης
+	Plan	Σχέδιο
+	Nothing to do.	Τίποτα για να γίνει.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Μια GPU ή NPU χρειάζεται ομάδα ή οδηγό: άνοιγμα Ρυθμίσεων συστήματος (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Εγκαταστήστε τον οδηγό VA-API ή διορθώστε την πρόσβαση στη GPU: Ρυθμίσεις συστήματος (root)…

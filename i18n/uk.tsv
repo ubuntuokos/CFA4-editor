@@ -5217,3 +5217,41 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системні налаштування (root)
+	System Settings (root)…	Системні налаштування (root)…
+	GPU access	Доступ до GPU
+	VA-API drivers	Драйвери VA-API
+	NPU driver	Драйвер NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Чи можете ви відкрити кожен вузол пристрою GPU і NPU. Виправлення додасть вас до відсутньої групи (render, video); потім вийдіть із сеансу й увійдіть знову.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйвер апаратного декодування відео для GPU Intel і AMD (пакунки Ubuntu). На NVIDIA не потрібен: там декодує NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Чи є модуль ядра й мікропрограма NPU. Лише перевірка: CFA4 показує, що встановити.
+	Not needed	Не потрібно
+	Waiting for logout	Очікує виходу із сеансу
+	Undo: {command}	Скасувати: {command}
+	The engine sent no plan.	Рушій не надіслав план.
+	Plan failed: {error}	План не складено: {error}
+	Waiting for the administrator password…	Очікування пароля адміністратора…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Вийдіть із сеансу й увійдіть знову, щоб зміна набула чинності.
+	Cancelled: nothing was changed.	Скасовано: нічого не змінено.
+	Failed: {error}	Не вдалося: {error}
+	Rolled back: {steps}	Відкочено: {steps}
+	unknown error	невідома помилка
+	The actions here ask for an administrator password and change the system outside CFA4.	Дії тут запитують пароль адміністратора й змінюють систему поза CFA4.
+	Check All	Перевірити все
+	Check failed: {error}	Перевірка не вдалася: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ця збірка не може вносити зміни (немає: {missing}). Перевірки все одно працюють.
+	Components	Компоненти
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 ще не змінював систему.
+	State: {state}	Стан: {state}
+	Plan…	План…
+	Run Undo…	Виконати скасування…
+	Apply…	Застосувати…
+	Undo…	Скасувати…
+	Undo plan	План скасування
+	Plan	План
+	Nothing to do.	Нічого робити.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU або NPU потрібна група чи драйвер: відкрити Системні налаштування (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Встановіть драйвер VA-API або виправте доступ до GPU: Системні налаштування (root)…

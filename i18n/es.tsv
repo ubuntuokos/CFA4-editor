@@ -5241,3 +5241,41 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ajustes del sistema (root)
+	System Settings (root)…	Ajustes del sistema (root)…
+	GPU access	Acceso a la GPU
+	VA-API drivers	Controladores VA-API
+	NPU driver	Controlador de la NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Si puede abrir todos los nodos de dispositivo de GPU y NPU. La corrección le añade al grupo que falta (render, video); después cierre la sesión y vuelva a entrar.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	El controlador de decodificación de vídeo por hardware de las GPU Intel y AMD (paquetes de Ubuntu). No hace falta en NVIDIA, que decodifica con NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Si están el módulo del kernel y el firmware de la NPU. Solo comprobación: CFA4 muestra qué instalar.
+	Not needed	No hace falta
+	Waiting for logout	Esperando cierre de sesión
+	Undo: {command}	Deshacer: {command}
+	The engine sent no plan.	El motor no envió ningún plan.
+	Plan failed: {error}	El plan falló: {error}
+	Waiting for the administrator password…	Esperando la contraseña de administrador…
+	Done.	Hecho.
+	Log out and in again for the change to take effect.	Cierre la sesión y vuelva a entrar para que el cambio surta efecto.
+	Cancelled: nothing was changed.	Cancelado: no se cambió nada.
+	Failed: {error}	Falló: {error}
+	Rolled back: {steps}	Revertido: {steps}
+	unknown error	error desconocido
+	The actions here ask for an administrator password and change the system outside CFA4.	Las acciones de aquí piden una contraseña de administrador y cambian el sistema fuera de CFA4.
+	Check All	Comprobar todo
+	Check failed: {error}	La comprobación falló: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Esta compilación no puede hacer cambios (falta: {missing}). Las comprobaciones siguen funcionando.
+	Components	Componentes
+	Log	Registro
+	No system change was made by CFA4 yet.	CFA4 aún no ha cambiado el sistema.
+	State: {state}	Estado: {state}
+	Plan…	Plan…
+	Run Undo…	Ejecutar deshacer…
+	Apply…	Aplicar…
+	Undo…	Deshacer…
+	Undo plan	Plan para deshacer
+	Plan	Plan
+	Nothing to do.	Nada que hacer.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Una GPU o NPU necesita un grupo o un controlador: abrir Ajustes del sistema (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Instale el controlador VA-API o corrija el acceso a la GPU: Ajustes del sistema (root)…

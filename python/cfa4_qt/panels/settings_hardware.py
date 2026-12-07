@@ -34,10 +34,11 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pci_name
 from ..i18n import N_, fmt, tr
+from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({ACCELERATORS_PAGE, DECODING_PAGE})
+QT_ONLY_PAGES = frozenset({ACCELERATORS_PAGE, DECODING_PAGE, SYSTEM_PAGE})
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -76,6 +77,11 @@ def _accelerators_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "accelerators"}]}
 
 
+def _system_page() -> dict[str, Any]:
+    return {"id": SYSTEM_PAGE, "title": SYSTEM_TITLE, "group": "hardware", "qtOnly": True,
+            "rows": [{"type": "custom", "id": "system"}]}
+
+
 def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any]]]]:
     """``[(group, pages)]`` in display order; ``group`` is None for the flat list of an engine
     without groups. A page of a group the schema does not list goes under General."""
@@ -96,7 +102,9 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
     for g in groups:
         members = [c for c in cats if group_of(c) == g["id"]]
         if g["id"] == "hardware":
+            # Accelerators first, System Settings (root) last (CFA4-SETTINGS-HW-003 R3)
             members.insert(0, _accelerators_page())
+            members.append(_system_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))
             members.insert(after, _decoding_page(playback))
@@ -147,11 +155,15 @@ class HardwarePages:
         self.codecs: Codecs | None = None
         self.codecs_error = ""
         self._asked: set[str] = set()
+        # set by the dialog: open another page (the System Settings (root) links)
+        self.open_page: Callable[[str], None] | None = None
+        # set by the dialog: whether the system check found something to fix
+        self.system_attention: Callable[[], bool] = lambda: False
 
     # ----- the engine -----
     def load(self, page: str, refresh: bool = False) -> None:
         """Ask for the report ``page`` shows, once (again with ``refresh``)."""
-        if page not in QT_ONLY_PAGES or (page in self._asked and not refresh):
+        if page not in (ACCELERATORS_PAGE, DECODING_PAGE) or (page in self._asked and not refresh):
             return
         self._asked.add(page)
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
@@ -193,6 +205,16 @@ class HardwarePages:
         b.clicked.connect(lambda _c=False: self.load(page, refresh=True))
         return b
 
+    def system_link(self, parent: QWidget, name: str, text: str) -> QPushButton:
+        """A link to System Settings (root), where a missing group or driver is fixed."""
+        b = QPushButton(text, parent)
+        b.setObjectName(name)
+        b.setAutoDefault(False)
+        b.setFlat(True)
+        b.setStyleSheet(f"QPushButton {{ color: {theme.current().accent}; text-align: left; border: none; }}")
+        b.clicked.connect(lambda _c=False: self.open_page(SYSTEM_PAGE) if self.open_page else None)
+        return b
+
     # ----- Hardware & Devices ▸ Accelerators -----
     def accelerators(self, parent: QWidget) -> QWidget:
         box = QWidget(parent)
@@ -201,6 +223,9 @@ class HardwarePages:
         col.setSpacing(8)
         col.addWidget(_label(box, tr("Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.accelerators.refresh", ACCELERATORS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
+        if self.system_attention():
+            col.addWidget(self.system_link(box, "settings.accelerators.systemLink",
+                                           tr("A GPU or NPU needs a group or a driver: open System Settings (root)…")), 0, Qt.AlignmentFlag.AlignLeft)
         hw = self.hardware
         if hw is None:
             text = fmt("Detection failed: {error}", error=self.hardware_error) if self.hardware_error else tr("Detecting…")
@@ -260,6 +285,9 @@ class HardwarePages:
             hw_text = fmt("Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.",
                           reason=c.hardware_decoder.reason or tr("not found"))
         col.addWidget(_label(box, hw_text, "settings.codecs.hardwareDecoder"))
+        if not c.hardware_decoder.name:
+            col.addWidget(self.system_link(box, "settings.codecs.systemLink", tr("Install the VA-API driver or fix GPU access: System Settings (root)…")),
+                          0, Qt.AlignmentFlag.AlignLeft)
         if c.gstreamer.name:
             gst_text = fmt("GStreamer backend: {version} (fallback for files CFA4 does not open itself)", version=c.gstreamer.name)
         elif c.gstreamer_compiled_in:

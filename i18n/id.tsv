@@ -5242,3 +5242,41 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Pengaturan Sistem (root)
+	System Settings (root)…	Pengaturan Sistem (root)…
+	GPU access	Akses GPU
+	VA-API drivers	Driver VA-API
+	NPU driver	Driver NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Apakah Anda dapat membuka setiap node perangkat GPU dan NPU. Perbaikan menambahkan Anda ke grup yang kurang (render, video); setelah itu keluar lalu masuk lagi.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Driver dekode video perangkat keras untuk GPU Intel dan AMD (paket Ubuntu). Tidak perlu di NVIDIA, yang mendekode dengan NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Apakah modul kernel dan firmware NPU tersedia. Hanya pemeriksaan: CFA4 menunjukkan apa yang perlu dipasang.
+	Not needed	Tidak perlu
+	Waiting for logout	Menunggu keluar sesi
+	Undo: {command}	Batalkan: {command}
+	The engine sent no plan.	Mesin tidak mengirim rencana.
+	Plan failed: {error}	Rencana gagal: {error}
+	Waiting for the administrator password…	Menunggu kata sandi administrator…
+	Done.	Selesai.
+	Log out and in again for the change to take effect.	Keluar lalu masuk lagi agar perubahan berlaku.
+	Cancelled: nothing was changed.	Dibatalkan: tidak ada yang diubah.
+	Failed: {error}	Gagal: {error}
+	Rolled back: {steps}	Dikembalikan: {steps}
+	unknown error	galat tidak dikenal
+	The actions here ask for an administrator password and change the system outside CFA4.	Tindakan di sini meminta kata sandi administrator dan mengubah sistem di luar CFA4.
+	Check All	Periksa semua
+	Check failed: {error}	Pemeriksaan gagal: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Build ini tidak dapat membuat perubahan (kurang: {missing}). Pemeriksaan tetap berjalan.
+	Components	Komponen
+	Log	Log
+	No system change was made by CFA4 yet.	CFA4 belum mengubah sistem.
+	State: {state}	Status: {state}
+	Plan…	Rencana…
+	Run Undo…	Jalankan pembatalan…
+	Apply…	Terapkan…
+	Undo…	Batalkan…
+	Undo plan	Rencana pembatalan
+	Plan	Rencana
+	Nothing to do.	Tidak ada yang perlu dilakukan.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU atau NPU membutuhkan grup atau driver: buka Pengaturan Sistem (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Pasang driver VA-API atau perbaiki akses GPU: Pengaturan Sistem (root)…

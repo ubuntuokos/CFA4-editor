@@ -5236,3 +5236,41 @@ export.summary	Low	matala
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Järjestelmäasetukset (root)
+	System Settings (root)…	Järjestelmäasetukset (root)…
+	GPU access	GPU-käyttöoikeus
+	VA-API drivers	VA-API-ajurit
+	NPU driver	NPU-ajuri
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Voitko avata jokaisen GPU- ja NPU-laitesolmun. Korjaus lisää sinut puuttuvaan ryhmään (render, video); kirjaudu sen jälkeen ulos ja takaisin sisään.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intelin ja AMD:n GPU:iden laitteistovideodekoodauksen ajuri (Ubuntu-paketit). Ei tarvita NVIDIAlla, joka dekoodaa NVDEC:llä.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ovatko NPU:n ydinmoduuli ja laiteohjelmisto paikalla. Vain tarkistus: CFA4 näyttää, mitä asentaa.
+	Not needed	Ei tarvita
+	Waiting for logout	Odottaa uloskirjautumista
+	Undo: {command}	Kumoa: {command}
+	The engine sent no plan.	Moottori ei lähettänyt suunnitelmaa.
+	Plan failed: {error}	Suunnitelma epäonnistui: {error}
+	Waiting for the administrator password…	Odotetaan ylläpitäjän salasanaa…
+	Done.	Valmis.
+	Log out and in again for the change to take effect.	Kirjaudu ulos ja takaisin sisään, jotta muutos tulee voimaan.
+	Cancelled: nothing was changed.	Peruttu: mitään ei muutettu.
+	Failed: {error}	Epäonnistui: {error}
+	Rolled back: {steps}	Palautettu: {steps}
+	unknown error	tuntematon virhe
+	The actions here ask for an administrator password and change the system outside CFA4.	Täällä olevat toiminnot pyytävät ylläpitäjän salasanaa ja muuttavat järjestelmää CFA4:n ulkopuolella.
+	Check All	Tarkista kaikki
+	Check failed: {error}	Tarkistus epäonnistui: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Tämä versio ei voi tehdä muutoksia (puuttuu: {missing}). Tarkistukset toimivat silti.
+	Components	Osat
+	Log	Loki
+	No system change was made by CFA4 yet.	CFA4 ei ole vielä muuttanut järjestelmää.
+	State: {state}	Tila: {state}
+	Plan…	Suunnitelma…
+	Run Undo…	Suorita kumoaminen…
+	Apply…	Käytä…
+	Undo…	Kumoa…
+	Undo plan	Kumoamissuunnitelma
+	Plan	Suunnitelma
+	Nothing to do.	Ei tehtävää.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU tai NPU tarvitsee ryhmän tai ajurin: avaa Järjestelmäasetukset (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Asenna VA-API-ajuri tai korjaa GPU-käyttöoikeus: Järjestelmäasetukset (root)…

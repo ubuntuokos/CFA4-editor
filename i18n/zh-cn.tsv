@@ -5232,3 +5232,41 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	系统设置（root）
+	System Settings (root)…	系统设置（root）…
+	GPU access	GPU 访问
+	VA-API drivers	VA-API 驱动
+	NPU driver	NPU 驱动
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	您能否打开每个 GPU 和 NPU 设备节点。修复会把您加入缺少的组（render、video）；之后请注销并重新登录。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 和 AMD GPU 的硬件视频解码驱动（Ubuntu 软件包）。NVIDIA 用 NVDEC 解码，不需要。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU 的内核模块和固件是否存在。仅检查：CFA4 会显示需要安装什么。
+	Not needed	不需要
+	Waiting for logout	等待注销
+	Undo: {command}	撤销：{command}
+	The engine sent no plan.	引擎没有发送计划。
+	Plan failed: {error}	计划失败：{error}
+	Waiting for the administrator password…	正在等待管理员密码…
+	Done.	完成。
+	Log out and in again for the change to take effect.	请注销并重新登录以使更改生效。
+	Cancelled: nothing was changed.	已取消：没有任何更改。
+	Failed: {error}	失败：{error}
+	Rolled back: {steps}	已回滚：{steps}
+	unknown error	未知错误
+	The actions here ask for an administrator password and change the system outside CFA4.	此处的操作会要求管理员密码，并在 CFA4 之外更改系统。
+	Check All	全部检查
+	Check failed: {error}	检查失败：{error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	此构建无法进行更改（缺少：{missing}）。检查仍会运行。
+	Components	组件
+	Log	日志
+	No system change was made by CFA4 yet.	CFA4 尚未更改系统。
+	State: {state}	状态：{state}
+	Plan…	计划…
+	Run Undo…	执行撤销…
+	Apply…	应用…
+	Undo…	撤销…
+	Undo plan	撤销计划
+	Plan	计划
+	Nothing to do.	无需操作。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	某个 GPU 或 NPU 需要组或驱动：打开系统设置（root）…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	安装 VA-API 驱动或修复 GPU 访问：系统设置（root）…

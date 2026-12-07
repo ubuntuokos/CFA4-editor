@@ -5234,3 +5234,41 @@ export.summary	Low	laag
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systeeminstellingen (root)
+	System Settings (root)…	Systeeminstellingen (root)…
+	GPU access	GPU-toegang
+	VA-API drivers	VA-API-stuurprogramma's
+	NPU driver	NPU-stuurprogramma
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Of u elk GPU- en NPU-apparaatknooppunt kunt openen. De oplossing voegt u toe aan de ontbrekende groep (render, video); meld u daarna af en weer aan.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Het stuurprogramma voor hardwarematige videodecodering van Intel- en AMD-GPU's (Ubuntu-pakketten). Niet nodig op NVIDIA, dat met NVDEC decodeert.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Of de kernelmodule en firmware van de NPU aanwezig zijn. Alleen controle: CFA4 toont wat u moet installeren.
+	Not needed	Niet nodig
+	Waiting for logout	Wacht op afmelden
+	Undo: {command}	Ongedaan maken: {command}
+	The engine sent no plan.	De engine stuurde geen plan.
+	Plan failed: {error}	Plan mislukt: {error}
+	Waiting for the administrator password…	Wachten op het beheerderswachtwoord…
+	Done.	Klaar.
+	Log out and in again for the change to take effect.	Meld u af en weer aan om de wijziging te laten werken.
+	Cancelled: nothing was changed.	Geannuleerd: er is niets gewijzigd.
+	Failed: {error}	Mislukt: {error}
+	Rolled back: {steps}	Teruggedraaid: {steps}
+	unknown error	onbekende fout
+	The actions here ask for an administrator password and change the system outside CFA4.	De acties hier vragen om een beheerderswachtwoord en wijzigen het systeem buiten CFA4.
+	Check All	Alles controleren
+	Check failed: {error}	Controle mislukt: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Deze build kan geen wijzigingen maken (ontbreekt: {missing}). De controles werken wel.
+	Components	Onderdelen
+	Log	Logboek
+	No system change was made by CFA4 yet.	CFA4 heeft het systeem nog niet gewijzigd.
+	State: {state}	Status: {state}
+	Plan…	Plan…
+	Run Undo…	Ongedaan maken uitvoeren…
+	Apply…	Toepassen…
+	Undo…	Ongedaan maken…
+	Undo plan	Plan voor ongedaan maken
+	Plan	Plan
+	Nothing to do.	Niets te doen.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Een GPU of NPU heeft een groep of stuurprogramma nodig: Systeeminstellingen (root) openen…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installeer het VA-API-stuurprogramma of herstel GPU-toegang: Systeeminstellingen (root)…

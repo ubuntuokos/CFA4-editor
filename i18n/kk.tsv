@@ -5236,3 +5236,41 @@ export.summary	Low	төмен
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Жүйе баптаулары (root)
+	System Settings (root)…	Жүйе баптаулары (root)…
+	GPU access	GPU-ға қол жеткізу
+	VA-API drivers	VA-API драйверлері
+	NPU driver	NPU драйвері
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Әр GPU және NPU құрылғы түйінін аша аласыз ба. Түзету сізді жетіспейтін топқа (render, video) қосады; содан кейін жүйеден шығып, қайта кіріңіз.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel және AMD GPU-ларының аппараттық бейне декодтау драйвері (Ubuntu пакеттері). NVDEC арқылы декодтайтын NVIDIA-да қажет емес.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU ядро модулі мен микробағдарламасы бар ма. Тек тексеру: CFA4 нені орнату керегін көрсетеді.
+	Not needed	Қажет емес
+	Waiting for logout	Шығуды күтуде
+	Undo: {command}	Болдырмау: {command}
+	The engine sent no plan.	Қозғалтқыш жоспар жібермеді.
+	Plan failed: {error}	Жоспар сәтсіз: {error}
+	Waiting for the administrator password…	Әкімші құпиясөзін күтуде…
+	Done.	Дайын.
+	Log out and in again for the change to take effect.	Өзгеріс күшіне енуі үшін жүйеден шығып, қайта кіріңіз.
+	Cancelled: nothing was changed.	Бас тартылды: ештеңе өзгерген жоқ.
+	Failed: {error}	Сәтсіз: {error}
+	Rolled back: {steps}	Қайтарылды: {steps}
+	unknown error	белгісіз қате
+	The actions here ask for an administrator password and change the system outside CFA4.	Мұндағы әрекеттер әкімші құпиясөзін сұрайды және жүйені CFA4-тен тыс өзгертеді.
+	Check All	Барлығын тексеру
+	Check failed: {error}	Тексеру сәтсіз: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Бұл нұсқа өзгерістер енгізе алмайды (жоқ: {missing}). Тексерулер бәрібір жұмыс істейді.
+	Components	Құрамдас бөліктер
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 жүйені әлі өзгерткен жоқ.
+	State: {state}	Күйі: {state}
+	Plan…	Жоспар…
+	Run Undo…	Болдырмауды орындау…
+	Apply…	Қолдану…
+	Undo…	Болдырмау…
+	Undo plan	Болдырмау жоспары
+	Plan	Жоспар
+	Nothing to do.	Істейтін ештеңе жоқ.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU не NPU-ға топ не драйвер керек: Жүйе баптауларын (root) ашу…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API драйверін орнатыңыз немесе GPU-ға қол жеткізуді түзетіңіз: Жүйе баптаулары (root)…

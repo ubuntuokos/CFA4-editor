@@ -5236,3 +5236,41 @@ export.summary	Low	lav
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systemindstillinger (root)
+	System Settings (root)…	Systemindstillinger (root)…
+	GPU access	GPU-adgang
+	VA-API drivers	VA-API-drivere
+	NPU driver	NPU-driver
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Om du kan åbne alle enhedsknuder for GPU og NPU. Rettelsen føjer dig til den manglende gruppe (render, video); log derefter ud og ind igen.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Driveren til hardwareafkodning af video for Intel- og AMD-GPU'er (Ubuntu-pakker). Ikke nødvendig på NVIDIA, som afkoder med NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Om NPU'ens kernemodul og firmware findes. Kun kontrol: CFA4 viser, hvad der skal installeres.
+	Not needed	Ikke nødvendig
+	Waiting for logout	Venter på log ud
+	Undo: {command}	Fortryd: {command}
+	The engine sent no plan.	Motoren sendte ingen plan.
+	Plan failed: {error}	Planen mislykkedes: {error}
+	Waiting for the administrator password…	Venter på administratoradgangskoden…
+	Done.	Færdig.
+	Log out and in again for the change to take effect.	Log ud og ind igen, for at ændringen træder i kraft.
+	Cancelled: nothing was changed.	Annulleret: intet blev ændret.
+	Failed: {error}	Mislykkedes: {error}
+	Rolled back: {steps}	Rullet tilbage: {steps}
+	unknown error	ukendt fejl
+	The actions here ask for an administrator password and change the system outside CFA4.	Handlingerne her beder om en administratoradgangskode og ændrer systemet uden for CFA4.
+	Check All	Kontrollér alle
+	Check failed: {error}	Kontrollen mislykkedes: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Denne udgave kan ikke foretage ændringer (mangler: {missing}). Kontrollerne kører stadig.
+	Components	Komponenter
+	Log	Log
+	No system change was made by CFA4 yet.	CFA4 har endnu ikke ændret systemet.
+	State: {state}	Tilstand: {state}
+	Plan…	Plan…
+	Run Undo…	Kør fortryd…
+	Apply…	Anvend…
+	Undo…	Fortryd…
+	Undo plan	Fortrydelsesplan
+	Plan	Plan
+	Nothing to do.	Intet at gøre.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU mangler en gruppe eller driver: åbn Systemindstillinger (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installér VA-API-driveren eller ret GPU-adgangen: Systemindstillinger (root)…

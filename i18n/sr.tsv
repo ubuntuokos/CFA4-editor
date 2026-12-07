@@ -5234,3 +5234,41 @@ export.summary	Low	низак
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системска подешавања (root)
+	System Settings (root)…	Системска подешавања (root)…
+	GPU access	Приступ GPU-у
+	VA-API drivers	VA-API драјвери
+	NPU driver	NPU драјвер
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Да ли можете да отворите сваки чвор GPU и NPU уређаја. Исправка вас додаје у групу која недостаје (render, video); после тога се одјавите и поново пријавите.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драјвер за хардверско декодирање видеа за Intel и AMD GPU (Ubuntu пакети). Није потребан на NVIDIA, која декодира помоћу NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Да ли постоје модул језгра и фирмвер NPU-а. Само провера: CFA4 показује шта треба инсталирати.
+	Not needed	Није потребно
+	Waiting for logout	Чека одјаву
+	Undo: {command}	Опозови: {command}
+	The engine sent no plan.	Машина није послала план.
+	Plan failed: {error}	План није успео: {error}
+	Waiting for the administrator password…	Чека се администраторска лозинка…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Одјавите се и поново пријавите да би измена деловала.
+	Cancelled: nothing was changed.	Отказано: ништа није измењено.
+	Failed: {error}	Није успело: {error}
+	Rolled back: {steps}	Враћено: {steps}
+	unknown error	непозната грешка
+	The actions here ask for an administrator password and change the system outside CFA4.	Радње овде траже администраторску лозинку и мењају систем ван CFA4.
+	Check All	Провери све
+	Check failed: {error}	Провера није успела: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ова верзија не може да врши измене (недостаје: {missing}). Провере и даље раде.
+	Components	Компоненте
+	Log	Дневник
+	No system change was made by CFA4 yet.	CFA4 још није мењао систем.
+	State: {state}	Стање: {state}
+	Plan…	План…
+	Run Undo…	Изврши опозив…
+	Apply…	Примени…
+	Undo…	Опозови…
+	Undo plan	План опозива
+	Plan	План
+	Nothing to do.	Нема шта да се уради.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU тражи групу или драјвер: отвори Системска подешавања (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Инсталирајте VA-API драјвер или поправите приступ GPU-у: Системска подешавања (root)…

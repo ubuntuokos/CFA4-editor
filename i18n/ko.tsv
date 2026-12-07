@@ -5228,3 +5228,41 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	시스템 설정(root)
+	System Settings (root)…	시스템 설정(root)…
+	GPU access	GPU 접근
+	VA-API drivers	VA-API 드라이버
+	NPU driver	NPU 드라이버
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	모든 GPU 및 NPU 장치 노드를 열 수 있는지 여부입니다. 수정하면 없는 그룹(render, video)에 추가되며, 그 후 로그아웃했다가 다시 로그인해야 합니다.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 및 AMD GPU의 하드웨어 영상 디코딩 드라이버(Ubuntu 패키지)입니다. NVDEC로 디코딩하는 NVIDIA에서는 필요 없습니다.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU의 커널 모듈과 펌웨어가 있는지 여부입니다. 확인만 합니다: CFA4가 설치할 항목을 알려 줍니다.
+	Not needed	필요 없음
+	Waiting for logout	로그아웃 대기 중
+	Undo: {command}	실행 취소: {command}
+	The engine sent no plan.	엔진이 계획을 보내지 않았습니다.
+	Plan failed: {error}	계획 실패: {error}
+	Waiting for the administrator password…	관리자 암호를 기다리는 중…
+	Done.	완료했습니다.
+	Log out and in again for the change to take effect.	변경 사항을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	Cancelled: nothing was changed.	취소됨: 아무것도 변경되지 않았습니다.
+	Failed: {error}	실패: {error}
+	Rolled back: {steps}	되돌림: {steps}
+	unknown error	알 수 없는 오류
+	The actions here ask for an administrator password and change the system outside CFA4.	여기의 작업은 관리자 암호를 요청하며 CFA4 밖에서 시스템을 변경합니다.
+	Check All	모두 확인
+	Check failed: {error}	확인 실패: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	이 빌드에서는 변경할 수 없습니다(없음: {missing}). 확인은 계속 실행됩니다.
+	Components	구성 요소
+	Log	로그
+	No system change was made by CFA4 yet.	CFA4가 아직 시스템을 변경하지 않았습니다.
+	State: {state}	상태: {state}
+	Plan…	계획…
+	Run Undo…	실행 취소 실행…
+	Apply…	적용…
+	Undo…	실행 취소…
+	Undo plan	실행 취소 계획
+	Plan	계획
+	Nothing to do.	할 일이 없습니다.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU 또는 NPU에 그룹이나 드라이버가 필요합니다: 시스템 설정(root) 열기…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API 드라이버를 설치하거나 GPU 접근을 고치십시오: 시스템 설정(root)…

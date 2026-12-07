@@ -5237,3 +5237,41 @@ export.summary	Low	დაბალი
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	სისტემის პარამეტრები (root)
+	System Settings (root)…	სისტემის პარამეტრები (root)…
+	GPU access	GPU-ზე წვდომა
+	VA-API drivers	VA-API დრაივერები
+	NPU driver	NPU დრაივერი
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	შეგიძლიათ თუ არა ყველა GPU და NPU მოწყობილობის კვანძის გახსნა. გასწორება დაგამატებთ აკლებულ ჯგუფში (render, video); შემდეგ გამოდით და ხელახლა შედით.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel და AMD GPU-ების აპარატული ვიდეოს დეკოდირების დრაივერი (Ubuntu-ს პაკეტები). NVIDIA-ზე საჭირო არაა, იქ NVDEC დეკოდირებს.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	არის თუ არა NPU-ს ბირთვის მოდული და მიკროპროგრამა. მხოლოდ შემოწმება: CFA4 გაჩვენებთ, რა უნდა დააყენოთ.
+	Not needed	საჭირო არაა
+	Waiting for logout	ელოდება გამოსვლას
+	Undo: {command}	გაუქმება: {command}
+	The engine sent no plan.	ძრავამ გეგმა არ გამოგზავნა.
+	Plan failed: {error}	გეგმა ვერ შედგა: {error}
+	Waiting for the administrator password…	ადმინისტრატორის პაროლის მოლოდინი…
+	Done.	მზადაა.
+	Log out and in again for the change to take effect.	გამოდით და ხელახლა შედით, რომ ცვლილება ამოქმედდეს.
+	Cancelled: nothing was changed.	გაუქმდა: არაფერი შეცვლილა.
+	Failed: {error}	ვერ მოხერხდა: {error}
+	Rolled back: {steps}	დაბრუნდა: {steps}
+	unknown error	უცნობი შეცდომა
+	The actions here ask for an administrator password and change the system outside CFA4.	აქ არსებული მოქმედებები ითხოვს ადმინისტრატორის პაროლს და ცვლის სისტემას CFA4-ის გარეთ.
+	Check All	ყველას შემოწმება
+	Check failed: {error}	შემოწმება ვერ მოხერხდა: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ამ ვერსიით ცვლილებები შეუძლებელია (აკლია: {missing}). შემოწმებები მაინც მუშაობს.
+	Components	კომპონენტები
+	Log	ჟურნალი
+	No system change was made by CFA4 yet.	CFA4-ს სისტემა ჯერ არ შეუცვლია.
+	State: {state}	მდგომარეობა: {state}
+	Plan…	გეგმა…
+	Run Undo…	გაუქმების გაშვება…
+	Apply…	გამოყენება…
+	Undo…	გაუქმება…
+	Undo plan	გაუქმების გეგმა
+	Plan	გეგმა
+	Nothing to do.	გასაკეთებელი არაფერია.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU-ს ან NPU-ს ჯგუფი ან დრაივერი სჭირდება: სისტემის პარამეტრების (root) გახსნა…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	დააყენეთ VA-API დრაივერი ან გაასწორეთ GPU-ზე წვდომა: სისტემის პარამეტრები (root)…
