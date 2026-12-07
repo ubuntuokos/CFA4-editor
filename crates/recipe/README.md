@@ -37,6 +37,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
 | A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
+| Protected keyframes (J-1) | engine done, panel open | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel shows the refusal text, a confirm-and-retry dialog is still to do |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
