@@ -223,6 +223,7 @@ static ROWS: &[Row] = &[
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
     "plan-review",
+    "vvc",
     "usd-probe",
     "approval",
     "motion",
