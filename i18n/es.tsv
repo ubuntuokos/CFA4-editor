@@ -5663,3 +5663,11 @@
 	Not carried over from the file:	No se trasladó desde el archivo:
 	A: external EXR exchange	A: intercambio externo de EXR
 	B: native import	B: importación nativa
+	H.264 (full size)	H.264 (tamaño completo)
+	H.264, ¼ size	H.264, tamaño ¼
+	H.264, ½ size	H.264, tamaño ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (tamaño completo)
+	ProRes 422 LT (full size)	ProRes 422 LT (tamaño completo)
+	ProRes 422 LT, ½ size	ProRes 422 LT, tamaño ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, tamaño ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, tamaño ½
