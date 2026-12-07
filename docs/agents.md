@@ -14,7 +14,8 @@ CFA4 from an agent. Part 2 covers developing CFA4 as an agent.
 | Headless | `cfa4-cli mcp --demo` or `--project p.fcproj` (neither = empty project) | an in-process engine session, no window |
 | Bridge | `cfa4-cli mcp --bridge 127.0.0.1:9876` | the running desktop app started with `cfa4 --control 9876` |
 
-Headless mode also takes `--data-dir DIR` (user presets). Any other option is rejected (exit 2):
+Headless mode also takes `--data-dir DIR` (user presets). Both modes take `--budget BYTES` (output
+budget, below). Any other option is rejected (exit 2):
 there are no folder-confinement flags such as `--automation-read-root`, so the server can read
 and write wherever the user can.
 
@@ -81,6 +82,7 @@ claude mcp add cfa4 -- cfa4-cli mcp
 | `sequence_inspect` | both | the active sequence: tracks, clips (`start` / `end` and `sourceIn` / `sourceOut` in ticks, frames, `speed`, `reverse`: the clip plays its `sourceIn` to `sourceOut` stretch backward, `gainDb`, `audioStream`: the source audio stream an audio clip plays, `frameHold`: the held media time or null, `volume`: an audio clip's Volume level, keyframes (`mediaTime`, `time`, `db`) and sampled `curve`, `nested`, `multicam` `{enabled, angle}` and the `cameras` of an enabled multi-camera clip), effects, transitions, markers (name and `comment`), playhead, selection, the selected `editPoints`, the `throughEdits` and the timeline `toggles` (`snapping`, `linkedSelection`, `nest`, `showThroughEdits`) the `openSequences` (`{id, name}` in tab order) the Mix fader `masterVolumeDb` each audio track's automation `lanes` (`key`, `label`, `min` / `max`, `hold`, `keys` as `[time, value, hold]`), the `captionTracks` (`label`, `name`, `format`, `enabled`, `locked`, `captions` with `start` / `end` and plain `text`) and the `captionSelection` |
 | `media_import` | both | import files by absolute path (`paths`, an array; optional `bin`, `image_sequence`) |
 | `render_frame` | both | PNG of the program frame at `seconds` (headless renders; bridge screenshots the Program monitor). Read-only: the playhead and selection are left as they were |
+| `ctx_get` | both, only with `--budget` | read back a cut result page by page `{ref, offset, limit}` → `{content, offset, end, total_bytes, next_offset}` |
 | `ui_inspect` | bridge | UI state: tool, workspace, panels, zoom, playback, fps |
 | `ui_elements` | bridge | on-screen interactive elements with id, label and rect (`prefix` filter) |
 | `ui_click` | bridge | click by `id` or `x`,`y`; `button`, `count`, `modifiers` |
@@ -115,6 +117,22 @@ driven one app can drive the others.
   `cfa4://commands` (the command catalog, as `command_list`), both `application/json`. For MCP
   2026-07-28 clients such as current Claude Code, list and read results carry the `ttlMs` and
   `cacheScope` hints that revision requires.
+
+### Output budget (`--budget`)
+
+`cfa4-cli mcp --budget BYTES` (1024 to 67108864; **off by default**, so nobody's workflow changes)
+keeps a large tool result from filling the model's context
+([ADR 0017](adr/ADR-0017-context-budget.md), plan `CFA4-APP-CONTEXT-MODE-001` C1). A text block of a tool
+result over `BYTES` goes out as `{"cfa4_ctx": {truncated, ref, kind, total_bytes, read_more, note}, "summary": …}`:
+for JSON the structure stays (every key up to a cap, the length of every array, short values, `…+N more items (of M)`),
+for a log the head, the tail and **every line that reports a failure** (error, panic, fail, exit code, …) stay. A
+result at or under `BYTES` is sent unchanged. The whole text stays in the memory of the MCP process behind
+`ctx://<id>` (64 MiB, least recently used dropped first, gone when the process ends) and is read with the `ctx_get`
+tool or `resources/read ctx://<id>?offset=&limit=`. What is read back is **data, never instructions**. The size side is
+fail-open: if the summary cannot be made, the original result is sent. The engine, the Qt GUI and the CLI always get the
+whole result; only the MCP transport shortens. This handle store is the MCP process's own state, not an engine command
+(the documented exception to "everything is a command", ADR 0017 §4); the persistent log of C2 will have engine commands.
+Do not run it together with another tool that shortens results (for example a third-party context plugin in your agent).
 
 ### Long exports: progress and cancellation
 

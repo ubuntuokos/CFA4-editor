@@ -1286,6 +1286,7 @@ name = "cfa4-automation"
 version = "0.10.0"
 dependencies = [
  "base64 0.23.1",
+ "cfa4-ctx",
  "cfa4-engine",
  "cfa4-store",
  "cfa4-time",
@@ -1581,6 +1582,7 @@ dependencies = [
  "cfa4-utvideo",
  "cfa4-vp8",
  "cfa4-vp9",
+ "cfa4-wavpack",
  "image",
  "log",
  "rayon",
@@ -1610,6 +1612,15 @@ dependencies = [
  "serde",
  "serde_json",
  "toml",
+]
+
+[[package]]
+name = "cfa4-ctx"
+version = "0.10.0"
+dependencies = [
+ "proptest",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3156,6 +3167,14 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-wavpack"
+version = "0.10.0"
+dependencies = [
+ "cfa4-testkit",
  "thiserror 2.0.21",
 ]
 

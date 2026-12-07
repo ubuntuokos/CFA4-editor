@@ -180,6 +180,7 @@ static ROWS: &[Row] = &[
     audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
+    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
@@ -247,6 +248,7 @@ const NOT_CODECS: &[&str] = &[
     "bluray",
     "recipe",
     "ingest",
+    "ctx",
     "redline",
     "edit",
     "engine",
