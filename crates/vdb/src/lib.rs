@@ -5,6 +5,8 @@
 //! A worker that is missing, crashes, hangs, prints garbage or reports an error becomes an [`Error`]; nothing
 //! here can panic on worker output (docs/rules/never-crash.md §0). No `unsafe`, no OpenVDB linkage in any Rust crate.
 
+pub mod volume;
+
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -279,3 +281,5 @@ impl Worker {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod volume_tests;
