@@ -5545,3 +5545,16 @@
 	Foreground Recovery	Récupération du premier plan
 	Spill Compensation	Compensation du débordement
 	Translucent Screen Key	Incrustation d’écran translucide
+	Proxy and Preview	Proxy et aperçu
+	Transcoding	Transcodage
+	New projects start with proxy creation on import	Les nouveaux projets créent des proxys à l’importation
+	Proxy preset	Préréglage de proxy
+	Make proxies only of clips wider than	Créer des proxys seulement pour les clips plus larges que
+	Proxy folder	Dossier des proxys
+	Look for the proxies a camera wrote when importing	Chercher à l’importation les proxys écrits par la caméra
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Un dossier vide signifie le dossier Proxies à côté des médias. Le commutateur qui active les proxys se trouve sur la page Médias. Les projets existants gardent leurs réglages d’ingestion.
+	Transcode preset	Préréglage de transcodage
+	Offer a transcode for files only a supplementary backend opens	Proposer un transcodage pour les fichiers que seul un moteur complémentaire ouvre
+	Use the transcoded file in the project (the original stays on disk)	Utiliser le fichier transcodé dans le projet (l’original reste sur le disque)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ne transcode jamais de lui-même : une proposition est une ligne que vous pouvez ignorer.
+	Transcode…	Transcoder…

@@ -5542,3 +5542,16 @@ export.summary	Low	låg
 	Foreground Recovery	Förgrundsåterställning
 	Spill Compensation	Spillkompensation
 	Translucent Screen Key	Genomskinlig skärmnyckel
+	Proxy and Preview	Proxy och förhandsvisning
+	Transcoding	Omkodning
+	New projects start with proxy creation on import	Nya projekt skapar proxyer vid import
+	Proxy preset	Proxyförinställning
+	Make proxies only of clips wider than	Skapa proxyer bara för klipp bredare än
+	Proxy folder	Proxymapp
+	Look for the proxies a camera wrote when importing	Leta efter kamerans proxyer vid import
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	En tom mapp betyder mappen Proxies bredvid mediet. Reglaget som slår på proxyer finns på sidan Media. Befintliga projekt behåller sina ingest-inställningar.
+	Transcode preset	Omkodningsförinställning
+	Offer a transcode for files only a supplementary backend opens	Erbjud omkodning för filer som bara en kompletterande backend öppnar
+	Use the transcoded file in the project (the original stays on disk)	Använd den omkodade filen i projektet (originalet finns kvar på disken)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 omkodar aldrig av sig självt: ett erbjudande är en rad du kan ignorera.
+	Transcode…	Omkoda…

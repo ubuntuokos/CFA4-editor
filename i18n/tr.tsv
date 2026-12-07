@@ -5541,3 +5541,16 @@ export.summary	Low	düşük
 	Foreground Recovery	Ön plan kurtarma
 	Spill Compensation	Taşma telafisi
 	Translucent Screen Key	Yarı saydam ekran anahtarı
+	Proxy and Preview	Proxy ve önizleme
+	Transcoding	Yeniden kodlama
+	New projects start with proxy creation on import	Yeni projeler içe aktarmada proxy oluşturur
+	Proxy preset	Proxy ön ayarı
+	Make proxies only of clips wider than	Yalnızca şundan geniş klipler için proxy oluştur
+	Proxy folder	Proxy klasörü
+	Look for the proxies a camera wrote when importing	İçe aktarırken kameranın yazdığı proxy’leri ara
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Boş klasör, medyanın yanındaki Proxies klasörü demektir. Proxy’leri açan anahtar Medya sayfasındadır. Mevcut projeler alım ayarlarını korur.
+	Transcode preset	Yeniden kodlama ön ayarı
+	Offer a transcode for files only a supplementary backend opens	Yalnızca tamamlayıcı bir arka ucun açtığı dosyalar için yeniden kodlama öner
+	Use the transcoded file in the project (the original stays on disk)	Projede yeniden kodlanmış dosyayı kullan (özgün dosya diskte kalır)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 kendiliğinden asla yeniden kodlamaz: öneri, yok sayabileceğiniz bir satırdır.
+	Transcode…	Yeniden kodla…

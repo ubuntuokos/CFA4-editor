@@ -5534,3 +5534,16 @@
 	Foreground Recovery	전경 복원
 	Spill Compensation	스필 보정
 	Translucent Screen Key	반투명 스크린 키
+	Proxy and Preview	프록시 및 미리보기
+	Transcoding	트랜스코딩
+	New projects start with proxy creation on import	새 프로젝트는 가져올 때 프록시를 만듭니다
+	Proxy preset	프록시 프리셋
+	Make proxies only of clips wider than	다음 너비보다 넓은 클립만 프록시 만들기
+	Proxy folder	프록시 폴더
+	Look for the proxies a camera wrote when importing	가져올 때 카메라가 기록한 프록시 찾기
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	빈 폴더는 미디어 옆의 Proxies 폴더를 뜻합니다. 프록시를 켜는 스위치는 미디어 페이지에 있습니다. 기존 프로젝트는 수집 설정을 유지합니다.
+	Transcode preset	트랜스코딩 프리셋
+	Offer a transcode for files only a supplementary backend opens	보조 백엔드만 열 수 있는 파일에 트랜스코딩 제안
+	Use the transcoded file in the project (the original stays on disk)	프로젝트에서 트랜스코딩된 파일 사용 (원본은 디스크에 남음)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4는 스스로 트랜스코딩하지 않습니다. 제안은 무시할 수 있는 한 줄입니다.
+	Transcode…	트랜스코드…

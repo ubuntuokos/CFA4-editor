@@ -5540,3 +5540,16 @@ export.summary	Low	thấp
 	Foreground Recovery	Khôi phục tiền cảnh
 	Spill Compensation	Bù tràn màu
 	Translucent Screen Key	Khóa màn hình bán trong suốt
+	Proxy and Preview	Proxy và xem trước
+	Transcoding	Chuyển mã
+	New projects start with proxy creation on import	Dự án mới tạo proxy khi nhập
+	Proxy preset	Cài đặt sẵn proxy
+	Make proxies only of clips wider than	Chỉ tạo proxy cho clip rộng hơn
+	Proxy folder	Thư mục proxy
+	Look for the proxies a camera wrote when importing	Khi nhập, tìm proxy do máy quay ghi
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Thư mục trống nghĩa là thư mục Proxies cạnh phương tiện. Công tắc bật proxy nằm ở trang Phương tiện. Các dự án hiện có giữ nguyên cài đặt nhập liệu.
+	Transcode preset	Cài đặt sẵn chuyển mã
+	Offer a transcode for files only a supplementary backend opens	Đề nghị chuyển mã cho tệp chỉ một backend bổ sung mở được
+	Use the transcoded file in the project (the original stays on disk)	Dùng tệp đã chuyển mã trong dự án (bản gốc vẫn ở trên đĩa)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 không bao giờ tự chuyển mã: đề nghị chỉ là một dòng bạn có thể bỏ qua.
+	Transcode…	Chuyển mã…

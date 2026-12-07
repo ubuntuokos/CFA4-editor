@@ -5542,3 +5542,16 @@ export.summary	Low	χαμηλή
 	Foreground Recovery	Ανάκτηση προσκηνίου
 	Spill Compensation	Αντιστάθμιση διαρροής
 	Translucent Screen Key	Ημιδιαφανές κλειδί οθόνης
+	Proxy and Preview	Proxy και προεπισκόπηση
+	Transcoding	Μετακωδικοποίηση
+	New projects start with proxy creation on import	Τα νέα έργα δημιουργούν proxy κατά την εισαγωγή
+	Proxy preset	Προρύθμιση proxy
+	Make proxies only of clips wider than	Δημιουργία proxy μόνο για κλιπ πλατύτερα από
+	Proxy folder	Φάκελος proxy
+	Look for the proxies a camera wrote when importing	Αναζήτηση των proxy της κάμερας κατά την εισαγωγή
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Ένας κενός φάκελος σημαίνει τον φάκελο Proxies δίπλα στα μέσα. Ο διακόπτης που ενεργοποιεί τα proxy βρίσκεται στη σελίδα Μέσα. Τα υπάρχοντα έργα κρατούν τις ρυθμίσεις εισαγωγής τους.
+	Transcode preset	Προρύθμιση μετακωδικοποίησης
+	Offer a transcode for files only a supplementary backend opens	Πρόταση μετακωδικοποίησης για αρχεία που ανοίγει μόνο ένα συμπληρωματικό backend
+	Use the transcoded file in the project (the original stays on disk)	Χρήση του μετακωδικοποιημένου αρχείου στο έργο (το πρωτότυπο μένει στον δίσκο)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	Το CFA4 δεν μετακωδικοποιεί ποτέ μόνο του: μια πρόταση είναι μια γραμμή που μπορείτε να αγνοήσετε.
+	Transcode…	Μετακωδικοποίηση…

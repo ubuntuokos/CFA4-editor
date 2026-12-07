@@ -5549,3 +5549,16 @@
 	Foreground Recovery	前景の復元
 	Spill Compensation	スピル補正
 	Translucent Screen Key	半透明スクリーンキー
+	Proxy and Preview	プロキシとプレビュー
+	Transcoding	トランスコード
+	New projects start with proxy creation on import	新規プロジェクトは読み込み時にプロキシを作成する
+	Proxy preset	プロキシのプリセット
+	Make proxies only of clips wider than	次の幅より広いクリップのみプロキシを作成
+	Proxy folder	プロキシのフォルダー
+	Look for the proxies a camera wrote when importing	読み込み時にカメラが書き出したプロキシを探す
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空のフォルダーはメディアの隣の Proxies フォルダーを意味します。プロキシを有効にするスイッチは「メディア」ページにあります。既存のプロジェクトは取り込み設定を維持します。
+	Transcode preset	トランスコードのプリセット
+	Offer a transcode for files only a supplementary backend opens	補助バックエンドでのみ開けるファイルにトランスコードを提案する
+	Use the transcoded file in the project (the original stays on disk)	プロジェクトでトランスコード後のファイルを使う (元のファイルはディスクに残ります)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 が自動でトランスコードすることはありません。提案は無視できる一行です。
+	Transcode…	トランスコード…

@@ -5543,3 +5543,16 @@ export.summary	Low	žema
 	Foreground Recovery	Priekinio plano atkūrimas
 	Spill Compensation	Šviesos prasiskverbimo kompensavimas
 	Translucent Screen Key	Permatomas ekrano raktas
+	Proxy and Preview	Tarpinė kopija ir peržiūra
+	Transcoding	Perkodavimas
+	New projects start with proxy creation on import	Nauji projektai importuojant kuria tarpines kopijas
+	Proxy preset	Tarpinės kopijos šablonas
+	Make proxies only of clips wider than	Kurti tarpines kopijas tik už plotesnius nei
+	Proxy folder	Tarpinių kopijų aplankas
+	Look for the proxies a camera wrote when importing	Importuojant ieškoti kameros įrašytų tarpinių kopijų
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Tuščias aplankas reiškia aplanką Proxies šalia medijos. Tarpines kopijas įjungiantis jungiklis yra puslapyje Medija. Esami projektai išsaugo savo priėmimo nustatymus.
+	Transcode preset	Perkodavimo šablonas
+	Offer a transcode for files only a supplementary backend opens	Siūlyti perkoduoti failus, kuriuos atidaro tik papildoma sistema
+	Use the transcoded file in the project (the original stays on disk)	Naudoti projekte perkoduotą failą (originalas lieka diske)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 niekada pats neperkoduoja: pasiūlymas yra eilutė, kurią galite ignoruoti.
+	Transcode…	Perkoduoti…

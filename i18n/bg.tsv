@@ -5543,3 +5543,16 @@ export.summary	Low	ниско
 	Foreground Recovery	Възстановяване на преден план
 	Spill Compensation	Компенсация на разливане
 	Translucent Screen Key	Прозрачен ключ на екран
+	Proxy and Preview	Прокси и преглед
+	Transcoding	Прекодиране
+	New projects start with proxy creation on import	Новите проекти създават прокси при импортиране
+	Proxy preset	Предварителна настройка за прокси
+	Make proxies only of clips wider than	Създавай прокси само за клипове по-широки от
+	Proxy folder	Папка за прокси
+	Look for the proxies a camera wrote when importing	При импортиране търси проксита, записани от камерата
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Празна папка означава папката Proxies до медията. Превключвателят, който включва проксита, е на страницата „Медия“. Съществуващите проекти запазват настройките си за приемане.
+	Transcode preset	Предварителна настройка за прекодиране
+	Offer a transcode for files only a supplementary backend opens	Предлагай прекодиране за файлове, които отваря само допълнителен бекенд
+	Use the transcoded file in the project (the original stays on disk)	Използвай прекодирания файл в проекта (оригиналът остава на диска)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никога не прекодира сам: предложението е ред, който можете да пренебрегнете.
+	Transcode…	Прекодиране…

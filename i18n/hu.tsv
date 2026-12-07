@@ -5589,3 +5589,16 @@ export.summary	Low	alacsony
 	Nothing is lost.	Nem vész el semmi.
 	Read the report, then press Export.	Olvasd el a jelentést, majd nyomd meg az Exportálás gombot.
 	Written: {files}	Kiírva: {files}
+	Proxy and Preview	Proxy és előnézet
+	Transcoding	Átkódolás
+	New projects start with proxy creation on import	Az új projektek importáláskor proxyt készítenek
+	Proxy preset	Proxy-előbeállítás
+	Make proxies only of clips wider than	Proxy csak az ennél szélesebb klipekről
+	Proxy folder	Proxy mappa
+	Look for the proxies a camera wrote when importing	Importáláskor a kamera saját proxyinak keresése
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Az üres mappa a média melletti Proxies mappát jelenti. A proxyk bekapcsolásának kapcsolója a Média oldalon van. A meglévő projektek megtartják az Ingest-beállításaikat.
+	Transcode preset	Átkódolási előbeállítás
+	Offer a transcode for files only a supplementary backend opens	Átkódolás felajánlása a csak kiegészítő háttér által megnyitott fájloknál
+	Use the transcoded file in the project (the original stays on disk)	Az átkódolt fájl használata a projektben (az eredeti a lemezen marad)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	A CFA4 sosem kódol át magától: az ajánlat egy sor, amit figyelmen kívül hagyhat.
+	Transcode…	Átkódolás…

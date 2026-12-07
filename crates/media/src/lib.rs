@@ -302,8 +302,8 @@ pub const VIDEO_EXTENSIONS: &[&str] = &[
 
 pub use backends::{BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, register_backend, set_backend_enabled};
 pub use fallback::{
-    Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, register_fallback, registered_fallbacks,
-    set_fallback_order, video_extensions,
+    Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, opened_by_fallback, register_fallback,
+    registered_fallbacks, set_fallback_order, video_extensions,
 };
 
 /// Whether `path` has an extension we import: the built-in lists plus those of registered

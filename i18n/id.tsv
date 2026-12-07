@@ -5548,3 +5548,16 @@
 	Foreground Recovery	Pemulihan Latar Depan
 	Spill Compensation	Kompensasi Tumpahan
 	Translucent Screen Key	Kunci Layar Tembus Cahaya
+	Proxy and Preview	Proksi dan pratinjau
+	Transcoding	Transkode
+	New projects start with proxy creation on import	Proyek baru membuat proksi saat impor
+	Proxy preset	Preset proksi
+	Make proxies only of clips wider than	Buat proksi hanya untuk klip yang lebih lebar dari
+	Proxy folder	Folder proksi
+	Look for the proxies a camera wrote when importing	Cari proksi yang ditulis kamera saat impor
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Folder kosong berarti folder Proxies di samping media. Sakelar yang mengaktifkan proksi ada di halaman Media. Proyek yang ada mempertahankan pengaturan ingest-nya.
+	Transcode preset	Preset transkode
+	Offer a transcode for files only a supplementary backend opens	Tawarkan transkode untuk berkas yang hanya dibuka backend tambahan
+	Use the transcoded file in the project (the original stays on disk)	Pakai berkas hasil transkode di proyek (berkas asli tetap di disk)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 tidak pernah mentranskode sendiri: tawaran adalah satu baris yang bisa diabaikan.
+	Transcode…	Transkode…
