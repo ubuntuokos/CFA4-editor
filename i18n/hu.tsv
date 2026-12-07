@@ -5176,3 +5176,29 @@ export.summary	Low	alacsony
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, sztereó 1 bites DSD 2,8224 MHz-en (SACD-frekvencia)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Lágy (23,976 kép/s-os film)
+	3D Assets	3D-eszközök
+	3D Assets…	3D-eszközök…
+	3D Tools	3D-eszközök
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Ebben a projektben nincs 3D-eszköz. Importálj egy glTF, GLB, OBJ vagy STL fájlt.
+	Route:	Útvonal:
+	A: external EXR exchange	A: külső EXR-csere
+	B: native import	B: natív import
+	Not carried over from the file:	A fájlból nem vett át elemek:
+	Files the asset needs:	Az eszköz által igényelt fájlok:
+	Check Files	Fájlok ellenőrzése
+	Relink…	Újrakötés…
+	Import 3D Asset	3D-eszköz importálása
+	Relink 3D Asset	3D-eszköz újrakötése
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} háromszög, útvonal: {route}
+	Up to date	Naprakész
+	Changed since import	Az importálás óta megváltozott
+	File not found	A fájl nem található
+	A dependency is missing	Egy függőség hiányzik
+	Path not allowed	Nem engedélyezett útvonal
+	Cannot be read	Nem olvasható
+	missing	hiányzik
+	The 3D asset was imported.	A 3D-eszköz importálva.
+	The 3D asset was relinked.	A 3D-eszköz újrakötve.
+	The 3D asset was removed.	A 3D-eszköz eltávolítva.
+	All files are as imported.	Minden fájl az importáltnak megfelelő.
+	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.

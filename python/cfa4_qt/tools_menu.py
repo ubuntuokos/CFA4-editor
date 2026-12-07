@@ -24,6 +24,7 @@ from PySide6.QtWidgets import QMenu
 
 from .atrac_converter import open_atrac_converter
 from .i18n import N_, tr
+from .panels.scene3d_panel import open_scene3d
 from .silence_dialog import open_remove_silence
 
 if TYPE_CHECKING:
@@ -113,6 +114,13 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         a = audio.addAction(tr(name))
         a.setObjectName(oid)
         a.triggered.connect(lambda _c=False, n=name: _show_dock(win, n))
+
+    if "scene3d.list" in getattr(win.registry, "commands", {"scene3d.list": None}):
+        tools3d = menu.addMenu(tr("3D Tools"))
+        tools3d.setObjectName("menu.Tools.3D")
+        assets3d = tools3d.addAction(tr("3D Assets…"))
+        assets3d.setObjectName("tools.3d.assets")
+        assets3d.triggered.connect(lambda _c=False: open_scene3d(win))
 
     publication = menu.addMenu(tr("Publication Tools"))
     publication.setObjectName("menu.Tools.Publication")

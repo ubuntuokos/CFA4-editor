@@ -1,0 +1,300 @@
+"""Tools ▸ 3D Tools ▸ 3D Assets… (CFA4-OPENUSD-3D-001, U1-A6): the minimal asset panel.
+
+A non-modal window over the engine's ``scene3d.*`` commands: it lists the project's 3D assets
+(glTF, GLB, OBJ, STL), switches the route per asset (A: external EXR exchange, the default; B:
+native), shows what the import did not carry over (the unsupported report) and each dependency's
+state, and relinks a missing or changed file. It holds no 3D logic and stores nothing itself:
+every change is an engine command, so it is undoable like any edit. 3D is per project: the window
+lists only what the open project references, there is no global 3D switch.
+
+Every widget has an automation id (``scene3d.*``) and the state reads and sets as JSON
+(``ui_state`` / ``set_ui_state``).
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..i18n import N_, fmt, tr
+
+ID_ROLE = int(Qt.ItemDataRole.UserRole)
+ROUTES = (("A", N_("A: external EXR exchange")), ("B", N_("B: native import")))
+FILTER = "3D assets (*.gltf *.glb *.obj *.stl);;All files (*)"
+STATUS_TEXT = {
+    "ok": N_("Up to date"),
+    "changed": N_("Changed since import"),
+    "missing": N_("File not found"),
+    "missing-dependency": N_("A dependency is missing"),
+    "refused": N_("Path not allowed"),
+    "unreadable": N_("Cannot be read"),
+}
+
+
+def as_int(value: Any) -> int | None:
+    """An integer, or None for anything else (a bool is not one)."""
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+class Scene3dPanel(QDialog):
+    def __init__(self, win: Any, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.win = win
+        self.engine = win.engine
+        self.setObjectName("dialog.scene3d")
+        self.setWindowTitle(tr("3D Assets"))
+        self.setModal(False)
+        self.resize(560, 520)
+        self._assets: list[dict[str, Any]] = []
+        self._status: dict[int, str] = {}
+
+        root = QVBoxLayout(self)
+        self.hint = QLabel(tr("This project has no 3D assets. Import a glTF, GLB, OBJ or STL file."))
+        self.hint.setObjectName("scene3d.hint")
+        self.hint.setWordWrap(True)
+        root.addWidget(self.hint)
+        self.assets = QListWidget()
+        self.assets.setObjectName("scene3d.assets")
+        self.assets.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.assets.currentRowChanged.connect(self._row_changed)
+        root.addWidget(self.assets, 1)
+
+        route_row = QHBoxLayout()
+        route_row.addWidget(QLabel(tr("Route:")))
+        self.route = QComboBox()
+        self.route.setObjectName("scene3d.route")
+        for key, label in ROUTES:
+            self.route.addItem(tr(label), key)
+        self.route.activated.connect(self._route_chosen)
+        route_row.addWidget(self.route, 1)
+        root.addLayout(route_row)
+
+        root.addWidget(QLabel(tr("Not carried over from the file:")))
+        self.unsupported = QListWidget()
+        self.unsupported.setObjectName("scene3d.unsupported")
+        root.addWidget(self.unsupported, 1)
+        root.addWidget(QLabel(tr("Files the asset needs:")))
+        self.dependencies = QListWidget()
+        self.dependencies.setObjectName("scene3d.dependencies")
+        root.addWidget(self.dependencies, 1)
+
+        self.status = QLabel("")
+        self.status.setObjectName("scene3d.status")
+        self.status.setWordWrap(True)
+        root.addWidget(self.status)
+
+        buttons = QHBoxLayout()
+        self.import_button = QPushButton(tr("Import…"))
+        self.import_button.setObjectName("scene3d.import")
+        self.import_button.clicked.connect(lambda _c=False: self.choose_import())
+        self.check_button = QPushButton(tr("Check Files"))
+        self.check_button.setObjectName("scene3d.check")
+        self.check_button.clicked.connect(lambda _c=False: self.run_check())
+        self.relink_button = QPushButton(tr("Relink…"))
+        self.relink_button.setObjectName("scene3d.relink")
+        self.relink_button.clicked.connect(lambda _c=False: self.choose_relink())
+        self.remove_button = QPushButton(tr("Remove"))
+        self.remove_button.setObjectName("scene3d.remove")
+        self.remove_button.clicked.connect(lambda _c=False: self.run_remove())
+        close = QPushButton(tr("Close"))
+        close.setObjectName("scene3d.close")
+        close.clicked.connect(self.close)
+        for b in (self.import_button, self.check_button, self.relink_button, self.remove_button):
+            buttons.addWidget(b)
+        buttons.addStretch(1)
+        buttons.addWidget(close)
+        root.addLayout(buttons)
+        self._sync_buttons()
+        self.refresh()
+
+    # ----- engine -----
+    def refresh(self) -> None:
+        def got(result: Any, _blob: bytes | None) -> None:
+            raw = result.get("assets") if isinstance(result, dict) else None
+            self._fill([a for a in raw if isinstance(a, dict)] if isinstance(raw, list) else [])
+
+        self.engine.execute("scene3d.list", {}, on_reply=got, on_error=self._failed)
+
+    def _failed(self, message: str) -> None:
+        self.status.setText(message)
+
+    def current_id(self) -> int | None:
+        item = self.assets.currentItem()
+        return as_int(item.data(ID_ROLE)) if item is not None else None
+
+    def current_asset(self) -> dict[str, Any] | None:
+        cid = self.current_id()
+        return next((a for a in self._assets if a.get("id") == cid), None)
+
+    def _command(self, name: str, params: dict[str, Any], done: str = "") -> None:
+        def ok(_result: Any, _blob: bytes | None) -> None:
+            if done:
+                self.status.setText(done)
+            self.refresh()
+
+        self.engine.execute(name, params, on_reply=ok, on_error=self._failed)
+
+    # ----- list -----
+    def _fill(self, assets: list[dict[str, Any]]) -> None:
+        keep = self.current_id()
+        self._assets = assets
+        self.assets.blockSignals(True)
+        self.assets.clear()
+        for a in assets:
+            aid = as_int(a.get("id"))
+            if aid is None:
+                continue
+            raw_summary = a.get("summary")
+            summary: dict[str, Any] = raw_summary if isinstance(raw_summary, dict) else {}
+            text = fmt(
+                "{name} ({format}): {triangles} triangles, route {route}",
+                name=str(a.get("name", "")),
+                format=str(a.get("format", "")).upper(),
+                triangles=summary.get("triangles", 0),
+                route=str(a.get("route", "A")),
+            )
+            state = self._status.get(aid)
+            if state and state != "ok":
+                text += " – " + tr(STATUS_TEXT.get(state, state))
+            item = QListWidgetItem(text)
+            item.setData(ID_ROLE, aid)
+            self.assets.addItem(item)
+            if aid == keep:
+                self.assets.setCurrentItem(item)
+        if self.assets.currentItem() is None and self.assets.count():
+            self.assets.setCurrentRow(0)
+        self.assets.blockSignals(False)
+        self.hint.setVisible(self.assets.count() == 0)
+        self._row_changed()
+
+    def _row_changed(self, _row: int = 0) -> None:
+        a = self.current_asset()
+        self.unsupported.clear()
+        self.dependencies.clear()
+        if a is not None:
+            i = self.route.findData(a.get("route", "A"))
+            self.route.setCurrentIndex(max(i, 0))
+            for u in a.get("unsupported") or []:
+                if isinstance(u, dict):
+                    self.unsupported.addItem(str(u.get("detail") or u.get("code") or ""))
+            for d in a.get("dependencies") or []:
+                if isinstance(d, dict):
+                    flag = " – " + tr("missing") if d.get("missing") else ""
+                    self.dependencies.addItem(str(d.get("uri", "")) + flag)
+        self._sync_buttons()
+
+    def _sync_buttons(self) -> None:
+        has = self.current_asset() is not None
+        for b in (self.check_button, self.relink_button, self.remove_button, self.route):
+            b.setEnabled(has)
+
+    # ----- actions -----
+    def choose_import(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, tr("Import 3D Asset"), "", FILTER)
+        if path:
+            self.run_import(path)
+
+    def run_import(self, path: str) -> None:
+        self._command("scene3d.import", {"path": path}, tr("The 3D asset was imported."))
+
+    def _route_chosen(self, _index: int = 0) -> None:
+        cid = self.current_id()
+        if cid is not None:
+            self._command("scene3d.setRoute", {"id": cid, "route": str(self.route.currentData())})
+
+    def run_check(self) -> None:
+        def got(result: Any, _blob: bytes | None) -> None:
+            rows = result.get("results") if isinstance(result, dict) else None
+            for r in rows if isinstance(rows, list) else []:
+                rid = as_int(r.get("id")) if isinstance(r, dict) else None
+                if rid is not None:
+                    self._status[rid] = str(r.get("status", ""))
+            bad = [s for s in self._status.values() if s != "ok"]
+            self.status.setText(
+                tr("All files are as imported.") if not bad else tr("Some files changed or are missing.")
+            )
+            self._fill(self._assets)
+
+        self.engine.execute("scene3d.check", {}, on_reply=got, on_error=self._failed)
+
+    def choose_relink(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, tr("Relink 3D Asset"), "", FILTER)
+        if path:
+            self.run_relink(path, accept=False)
+
+    def run_relink(self, path: str, accept: bool) -> None:
+        cid = self.current_id()
+        if cid is None:
+            return
+        params: dict[str, Any] = {"id": cid, "path": path}
+        if accept:
+            params["accept"] = True
+
+        def ok(_result: Any, _blob: bytes | None) -> None:
+            self._status.pop(cid, None)
+            self.status.setText(tr("The 3D asset was relinked."))
+            self.refresh()
+
+        def failed(message: str) -> None:
+            # a different file is never taken silently: the engine asks for consent
+            self.status.setText(message)
+
+        self.engine.execute("scene3d.relink", params, on_reply=ok, on_error=failed)
+
+    def run_remove(self) -> None:
+        cid = self.current_id()
+        if cid is not None:
+            self._status.pop(cid, None)
+            self._command("scene3d.remove", {"id": cid}, tr("The 3D asset was removed."))
+
+    # ----- state -----
+    def ui_state(self) -> dict[str, Any]:
+        return {
+            "assets": [
+                {
+                    "id": a.get("id"),
+                    "name": a.get("name"),
+                    "route": a.get("route"),
+                    "status": self._status.get(a.get("id", -1)),
+                }
+                for a in self._assets
+            ],
+            "current": self.current_id(),
+            "unsupported": [self.unsupported.item(i).text() for i in range(self.unsupported.count())],
+            "dependencies": [self.dependencies.item(i).text() for i in range(self.dependencies.count())],
+            "status": self.status.text(),
+        }
+
+    def set_ui_state(self, patch: dict[str, Any]) -> None:
+        cur = as_int(patch.get("current"))
+        if cur is not None:
+            for i in range(self.assets.count()):
+                if as_int(self.assets.item(i).data(ID_ROLE)) == cur:
+                    self.assets.setCurrentRow(i)
+
+
+def open_scene3d(win: Any) -> Scene3dPanel:
+    """Shows the panel (one per window) with a fresh list."""
+    dlg = getattr(win, "scene3d_panel", None)
+    if dlg is None:
+        dlg = Scene3dPanel(win, win)
+        win.scene3d_panel = dlg
+    dlg.refresh()
+    dlg.show()
+    dlg.raise_()
+    dlg.activateWindow()
+    return dlg
