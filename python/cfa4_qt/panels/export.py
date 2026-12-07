@@ -1376,6 +1376,11 @@ class ExportDialog(QDialog):
                 t.blockSignals(True)
                 t.setPlainText(settings[key])
                 t.blockSignals(False)
+        if "hardware" not in self.touched and settings.get("hardwareEncoding") in ("auto", "off"):
+            # a preset or an agent's patch may switch the hardware encoder on: the hardware rows follow it
+            self.hardware.blockSignals(True)
+            self.hardware.setChecked(settings["hardwareEncoding"] == "auto")
+            self.hardware.blockSignals(False)
         self.rows.show_settings(settings, self.touched)
         self._show_bitrate(settings)
         if "bitrateMode" not in self.touched and isinstance(settings.get("bitrateMode"), str):
@@ -1414,6 +1419,10 @@ class ExportDialog(QDialog):
         shown = self.rows.visible_rows(fmt, encoder_format(fmt, self._choice("mxfVideoCodec")), video, audio,
                                        str(self.bitrate_mode.currentData() or ""), str(self.audio_codec.currentData() or ""),
                                        self.hardware.isChecked())
+        if fmt not in ("h264", "hevc"):
+            # the engine takes the hardware options for these two formats only (HLS and MXF H.264 are other formats)
+            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB"):
+                shown[key] = False
         if self._dcp():
             # the DCI specifications fix the J2K data rate and the sound (5.1 24-bit 48 kHz PCM)
             for key in ("crf", "maxBitrate", "sampleRate", "channels", "bits", "flacLevel"):

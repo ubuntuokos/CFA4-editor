@@ -245,8 +245,9 @@ pub fn hardware_caps() -> cfa4_export::HardwareCaps {
             Ok(cfa4_export::HardwareCaps {
                 api_13_1: true,
                 ultra_high_quality: h.uhq_gpu,
-                max_lookahead_level: h.lookahead_level.max(d.map_or(0, |c| c.lookahead_level)),
-                uni_directional_b: h.unidirectional_b || d.is_some_and(|c| c.unidirectional_b),
+                // what both selectable codecs accept: the panel offers one list for H.264 and H.265
+                max_lookahead_level: h.lookahead_level.min(d.map_or(h.lookahead_level, |c| c.lookahead_level)),
+                uni_directional_b: h.unidirectional_b && d.is_none_or(|c| c.unidirectional_b),
             })
         };
         match std::panic::catch_unwind(probe) {
@@ -317,7 +318,9 @@ impl Nvenc {
         // NVENC wants a GOP longer than the B-frame pattern: HEVC with a keyframe every one or two
         // pictures is simply written without B-frames (H.264 keeps declining those, to the software encoder)
         let room_for_bframes = codec == Codec::H264 || cfg.keyint > 2;
-        let bframes = u32::from(cfg.bframes && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes);
+        // unidirectional B-frames replace the regular B pattern (the header: the option is ignored next to
+        // regular B-frames); both reference only past pictures, so the output is not reordered
+        let bframes = u32::from(cfg.bframes && !cfg.tuning.unidirectional_b && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes);
         let ten_bit = cfg.profile == Profile::HevcMain10;
         let params = Params {
             codec,
