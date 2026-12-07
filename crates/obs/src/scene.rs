@@ -18,7 +18,7 @@
 //! Everything in a [`HostScene`] comes from another process: [`HostScene::load`] checks every
 //! number and every file before anything is drawn, and a bad layer is an error, never a panic.
 
-use crate::sources::{AudioRef, MAX_CAPTURES};
+use crate::sources::{AudioRef, CameraSpec, MAX_CAPTURES};
 use crate::{Frame, PixelFormat, Result, StudioError, VideoSettings};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -70,11 +70,25 @@ pub enum PictureRef {
     Raw { path: String, width: u32, height: u32 },
     /// A moving picture: a frame ring of `width × height` RGBA8 frames the engine keeps writing.
     Feed { path: String, width: u32, height: u32 },
+    /// A V4L2 camera (S2c): the host captures it itself (libobs), so there is no picture file. The
+    /// mode is the one asked for (0: the camera's own); the layer is as big as the camera's picture.
+    Camera {
+        #[serde(default)]
+        device: String,
+        #[serde(default)]
+        width: u32,
+        #[serde(default)]
+        height: u32,
+        #[serde(default)]
+        fps: u32,
+    },
 }
 
 impl PictureRef {
     fn size(&self) -> (u32, u32) {
         match self {
+            // the placeholder picture; the camera's own frames have their own size
+            PictureRef::Camera { .. } => (1, 1),
             PictureRef::Color { width, height, .. } | PictureRef::Raw { width, height, .. } | PictureRef::Feed { width, height, .. } => (*width, *height),
         }
     }
@@ -128,6 +142,9 @@ pub struct LoadedLayer {
     pub transform: Transform,
     /// The frame ring of a moving picture ([`PictureRef::Feed`]).
     pub feed: Option<std::path::PathBuf>,
+    /// The camera behind the layer ([`PictureRef::Camera`]); `picture` is then a transparent
+    /// placeholder until the camera delivers frames.
+    pub camera: Option<CameraSpec>,
 }
 
 /// A scene whose pictures are loaded and checked.
@@ -190,6 +207,10 @@ impl HostScene {
         for a in &self.audio {
             a.check()?;
         }
+        let cameras = self.layers.iter().filter(|l| matches!(l.picture, PictureRef::Camera { .. })).count();
+        if cameras > MAX_CAPTURES {
+            return Err(StudioError::Invalid(format!("{cameras} cameras; at most {MAX_CAPTURES}")));
+        }
         // every number first, so nothing is read or allocated for a scene that will be refused
         let mut total = 0u64;
         for l in &self.layers {
@@ -203,7 +224,14 @@ impl HostScene {
         }
         let mut layers = Vec::with_capacity(self.layers.len());
         for l in &self.layers {
+            let mut camera = None;
             let (picture, feed) = match &l.picture {
+                PictureRef::Camera { device, width, height, fps } => {
+                    let spec = CameraSpec { id: l.id, device: device.clone(), width: *width, height: *height, fps: *fps };
+                    spec.check()?;
+                    camera = Some(spec);
+                    (solid([0; 4], 1, 1), None)
+                }
                 PictureRef::Color { rgba, width, height } => (solid(*rgba, *width, *height), None),
                 PictureRef::Raw { path, width, height } => (read_raw(Path::new(path), *width, *height)?, None),
                 PictureRef::Feed { path, width, height } => {
@@ -212,7 +240,7 @@ impl HostScene {
                     (newest.map_or_else(|| solid([0; 4], *width, *height), |(_, p)| p), Some(std::path::PathBuf::from(path)))
                 }
             };
-            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed });
+            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed, camera });
         }
         Ok(LoadedScene { revision: self.revision, layers, audio: self.audio.clone() })
     }
@@ -453,7 +481,7 @@ mod tests {
     }
 
     fn layer(id: u64, picture: Picture, transform: Transform) -> LoadedLayer {
-        LoadedLayer { id, picture, transform, feed: None }
+        LoadedLayer { id, picture, transform, feed: None, camera: None }
     }
 
     /// BGRA of the canvas pixel (x, y).
@@ -535,6 +563,34 @@ mod tests {
             let f = compose(&LoadedScene { revision: 1, layers: vec![layer(1, p.clone(), t)], ..Default::default() }, &video(16, 16), 0);
             assert!(f.data.chunks_exact(4).all(|p| p == [0, 0, 0, 255]), "{t:?}");
         }
+    }
+
+    #[test]
+    fn cameras_are_layers_the_host_captures() {
+        let cam = |device: &str, width: u32, height: u32, fps: u32| HostScene {
+            revision: 1,
+            layers: vec![Layer { id: 4, picture: PictureRef::Camera { device: device.into(), width, height, fps }, transform: Transform::default() }],
+            ..Default::default()
+        };
+        let loaded = cam("/dev/video0", 1280, 720, 30).load().expect("load");
+        assert_eq!(loaded.layers[0].camera, Some(CameraSpec { id: 4, device: "/dev/video0".into(), width: 1280, height: 720, fps: 30 }));
+        assert_eq!((loaded.layers[0].picture.width, loaded.layers[0].picture.height), (1, 1), "a placeholder until frames come");
+        assert!(cam("", 0, 0, 0).load().is_ok(), "no device chosen yet");
+        assert!(cam("/etc/passwd\0", 0, 0, 0).load().is_err());
+        assert!(cam("video0", 0, 0, 0).load().is_err(), "only /dev paths");
+        assert!(cam("/dev/video0", 1280, 0, 0).load().is_err(), "half a mode");
+        assert!(cam("/dev/video0", 0, 0, 9999).load().is_err());
+        let wire = r#"{"revision":1,"layers":[{"id":4,"picture":{"type":"camera","device":"/dev/video2"}}]}"#;
+        let parsed: HostScene = serde_json::from_str(wire).expect("wire form");
+        assert!(matches!(&parsed.layers[0].picture, PictureRef::Camera { width: 0, .. }));
+        let many = HostScene {
+            revision: 1,
+            layers: (0..=MAX_CAPTURES as u64)
+                .map(|id| Layer { id, picture: PictureRef::Camera { device: String::new(), width: 0, height: 0, fps: 0 }, transform: Transform::default() })
+                .collect(),
+            ..Default::default()
+        };
+        assert!(many.load().is_err(), "too many cameras");
     }
 
     #[test]

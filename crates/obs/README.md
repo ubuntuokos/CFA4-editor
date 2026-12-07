@@ -68,6 +68,27 @@ the device returns. `{"cmd":"devices","request":N,"kind":"audioInput|audioOutput
 host list the devices from the module's `device_id` property (`live.studio.device.list`, never
 longer than 3 s on the engine's side). The mix, tracks and filters are S3; S2 only measures.
 
+### Cameras (S2c)
+
+A `camera` source (`{"type":"camera","device":"/dev/v4l/by-id/…","width":1920,"height":1080,"fps":30}`,
+the mode optional: 0 is the camera's own) is a layer like the others, with the transform and crop of
+its scene item; the host captures it itself, so the layer carries no picture file
+(`PictureRef::Camera`, `cfa4_obs::sources::CameraSpec`) and shows a transparent placeholder until
+frames come. Only V4L2 cameras (the `linux-v4l2` module, `v4l2_input`); PipeWire camera portals
+are not used (D-S2-2). `live.studio.device.list {"kind":"camera"}` lists the capture nodes of
+`/sys/class/video4linux` (metadata nodes left out) with the most stable id each has: its
+`/dev/v4l/by-id` link (the camera's own serial, so a replug into another port keeps it), else
+`by-path`, else `/dev/videoN` (D-S2-6). A `device` must be a `/dev/` path.
+
+The libobs backend keeps the `v4l2_input` source of each camera in a pool across scenes (a V4L2
+device can be opened by one source only, so a layer that moves must not open it again); a changed
+device or mode updates the running source, a camera the new scene no longer shows stops once that
+scene is on air. One device on two layers is not supported (the second cannot open it). Every 5 s
+the host looks at the device node: gone is `lost` (the source stays in the project), back is `ok`
+and its device is opened again; no device chosen is `waiting`. `ok` means the node is there, not
+that frames flow (libobs does not report that): the physical test checks real cameras. The software
+backend cannot capture and reports that as the source's state.
+
 ### Moving sources (S1b)
 
 A media source (`{"type":"media","path":…,"loop":true}`) and the live graphics source

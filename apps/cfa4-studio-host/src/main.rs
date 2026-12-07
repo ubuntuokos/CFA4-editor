@@ -204,6 +204,7 @@ fn run(args: Args, events: &mut Events) -> Result<(), String> {
                     events.send(&HostEvent::SceneShown { revision: scene.revision, layers: scene.layers.len() });
                     // the sound sources follow the scene (those it keeps run on without a gap)
                     send_source_events(events, backend.set_audio(&scene.audio));
+                    send_source_events(events, backend.set_cameras(&scene));
                 }
                 Err(message) => {
                     eprintln!("cfa4-studio-host: {message}");

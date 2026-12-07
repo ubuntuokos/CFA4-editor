@@ -26,7 +26,7 @@
 //! | `live.studio.host.start` | `{width?, height?, fps?: "N/D", backend?: "auto" \| "libobs" \| "software"}` | host status |
 //! | `live.studio.host.status` | – | host status (`state: "stopped"` when none runs), with `ptp` |
 //! | `live.studio.host.stop` | – | `{state: "stopped"}` |
-//! | `live.studio.device.list` | `{kind: "audioInput" \| "audioOutput"}` | `{kind, devices: [{id, name}]}`: what the host's sound server offers (a source's `device` is an `id`; empty: the default) |
+//! | `live.studio.device.list` | `{kind: "audioInput" \| "audioOutput" \| "camera"}` | `{kind, devices: [{id, name}]}`: what the host's sound server or V4L2 offers (a source's `device` is an `id`; empty: the default) |
 //! | `live.studio.source.status` | `{id}` | `{id, state: "ok" \| "waiting" \| "lost" \| "error" \| "idle", message, peakDb?, rmsDb?}` of a capture source (`idle`: the host does not show it) |
 //! | `live.studio.frame` | `{shm?}` | `{w, h, format: "rgba8", seq, ptsNs, backend, shm? \| shmError?}` + `w·h·4` bytes |
 
@@ -257,7 +257,7 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             None => {
                 let pic = studio::render_source(kind)?;
                 let file = match &pic {
-                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } => None,
+                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } => None,
                     LayerPicture::Pixels { width, height, rgba } => {
                         let dir = dir.clone()?;
                         let f = picture_file(&dir, &key);
@@ -289,6 +289,9 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
         let transform = Transform { x: t.x, y: t.y, scale_x: t.scale_x, scale_y: t.scale_y, rotation: t.rotation, crop: t.crop };
         let picture = match (&l.picture, file) {
             (LayerPicture::Color { rgba, width, height }, _) => PictureRef::Color { rgba: *rgba, width: *width, height: *height },
+            (LayerPicture::Camera { device, width, height, fps }, _) => {
+                PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }
+            }
             (LayerPicture::Feed { width, height, ring }, _) => PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { width, height, .. }, Some(f)) => PictureRef::Raw { path: f.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { .. }, None) => {
@@ -392,7 +395,7 @@ const DEVICE_LIST_TIMEOUT: Duration = Duration::from_secs(3);
 
 /// `live.studio.device.list`: the capture devices of a kind, from the running host.
 pub fn device_list(p: &Value) -> Result<Value, String> {
-    let kind = p.get("kind").and_then(Value::as_str).ok_or("give the device `kind`: audioInput or audioOutput")?;
+    let kind = p.get("kind").and_then(Value::as_str).ok_or("give the device `kind`: audioInput, audioOutput or camera")?;
     let kind = DeviceKind::parse(kind).map_err(|e| e.to_string())?;
     let devices = HOST.with(|h| {
         let host = h.borrow();

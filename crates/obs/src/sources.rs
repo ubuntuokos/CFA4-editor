@@ -48,21 +48,60 @@ impl AudioRef {
     }
 }
 
+/// A camera of the scene (S2c): a layer whose picture the camera makes.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CameraSpec {
+    /// The project's source id (the layer's).
+    pub id: u64,
+    /// The capture device (a stable `/dev/v4l/by-id/…` path, or `/dev/videoN`); empty: none chosen.
+    #[serde(default)]
+    pub device: String,
+    /// The mode asked for; 0: the camera's own.
+    #[serde(default)]
+    pub width: u32,
+    #[serde(default)]
+    pub height: u32,
+    #[serde(default)]
+    pub fps: u32,
+}
+
+impl CameraSpec {
+    /// Checks the entry: a device that is a `/dev/` path of a sane size and without NUL (it becomes
+    /// a C string and a file name), and a mode that is both sides or none.
+    pub fn check(&self) -> Result<()> {
+        let bad = |why: &str| Err(StudioError::Invalid(format!("camera {}: {why}", self.id)));
+        if self.device.len() > MAX_DEVICE_BYTES || self.device.contains('\0') {
+            return bad("the device id is too long or not an id");
+        }
+        if !self.device.is_empty() && !self.device.starts_with("/dev/") {
+            return bad("the device must be a /dev/ path");
+        }
+        if (self.width == 0) != (self.height == 0) || self.width > 0xffff || self.height > 0xffff || self.fps > crate::MAX_FPS {
+            return bad("the mode is out of range");
+        }
+        Ok(())
+    }
+}
+
 /// What a device list is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum DeviceKind {
     AudioInput,
     AudioOutput,
+    /// A V4L2 camera (S2c).
+    Camera,
 }
 
 impl DeviceKind {
-    /// Parses `audioInput` or `audioOutput`.
+    /// Parses `audioInput`, `audioOutput` or `camera`.
     pub fn parse(s: &str) -> Result<Self> {
         match s {
             "audioInput" => Ok(Self::AudioInput),
             "audioOutput" => Ok(Self::AudioOutput),
-            other => Err(StudioError::Invalid(format!("unknown device kind `{other}` (audioInput or audioOutput)"))),
+            "camera" => Ok(Self::Camera),
+            other => Err(StudioError::Invalid(format!("unknown device kind `{other}` (audioInput, audioOutput or camera)"))),
         }
     }
 }
@@ -100,6 +139,58 @@ pub enum SourceEvent {
     Level { id: u64, peak_db: f32, rms_db: f32 },
 }
 
+/// Most cameras a device list returns.
+const MAX_CAMERAS: usize = 64;
+
+/// The V4L2 cameras of the machine under `root` (`/` in the program; a fake tree in tests).
+///
+/// Each capture node (`/sys/class/video4linux/videoN`, index 0: the other nodes of a camera carry
+/// metadata) is one camera. Its id is the most stable name it has: the `/dev/v4l/by-id` link
+/// (the camera's own serial, so it survives a replug into another port), else `by-path`, else
+/// `/dev/videoN` (D-S2-6). Sorted by id; at most 64.
+pub fn camera_devices(root: &std::path::Path) -> Vec<Device> {
+    let read = |p: std::path::PathBuf| std::fs::read_to_string(p).ok().map(|s| s.trim().to_string());
+    let Ok(entries) = std::fs::read_dir(root.join("sys/class/video4linux")) else { return Vec::new() };
+    let mut nodes: Vec<String> = entries
+        .filter_map(|e| e.ok()?.file_name().into_string().ok())
+        .filter(|n| n.strip_prefix("video").is_some_and(|d| !d.is_empty() && d.bytes().all(|b| b.is_ascii_digit())))
+        .collect();
+    nodes.sort();
+    // the links of /dev/v4l/by-id and by-path: link name → node name
+    let links = |dir: &str| -> Vec<(String, String)> {
+        let Ok(rd) = std::fs::read_dir(root.join("dev/v4l").join(dir)) else { return Vec::new() };
+        rd.filter_map(|e| {
+            let e = e.ok()?;
+            let name = e.file_name().into_string().ok()?;
+            let target = std::fs::read_link(e.path()).ok()?;
+            Some((name, target.file_name()?.to_str()?.to_string()))
+        })
+        .collect()
+    };
+    let (by_id, by_path) = (links("by-id"), links("by-path"));
+    let mut out = Vec::new();
+    for node in nodes.into_iter().take(MAX_CAMERAS * 4) {
+        let dir = root.join("sys/class/video4linux").join(&node);
+        if read(dir.join("index")).is_some_and(|i| i != "0") || !root.join("dev").join(&node).exists() {
+            continue;
+        }
+        let pick = |set: &[(String, String)], sub: &str| {
+            let mut m: Vec<&String> = set.iter().filter(|(_, t)| *t == node).map(|(n, _)| n).collect();
+            m.sort();
+            m.first().map(|n| format!("/dev/v4l/{sub}/{n}"))
+        };
+        let id = pick(&by_id, "by-id").or_else(|| pick(&by_path, "by-path")).unwrap_or_else(|| format!("/dev/{node}"));
+        if id.len() > MAX_DEVICE_BYTES {
+            continue;
+        }
+        let name = read(dir.join("name")).filter(|n| !n.is_empty()).unwrap_or_else(|| node.clone());
+        out.push(Device { id, name });
+    }
+    out.sort_by(|a, b| a.id.cmp(&b.id));
+    out.truncate(MAX_CAMERAS);
+    out
+}
+
 /// A level as the status reports it: finite and at least [`SILENCE_DB`].
 pub fn clamp_db(v: f32) -> f32 {
     if v.is_nan() { SILENCE_DB } else { v.clamp(SILENCE_DB, 20.0) }
@@ -127,7 +218,59 @@ mod tests {
             Some(AudioRef { id: 7, kind: AudioKind::Input, device: String::new() })
         );
         assert_eq!(serde_json::to_string(&SourceState::Lost).expect("json"), r#""lost""#);
-        assert!(DeviceKind::parse("audioInput").is_ok() && DeviceKind::parse("camera").is_err());
+        assert!(DeviceKind::parse("audioInput").is_ok() && DeviceKind::parse("camera").is_ok() && DeviceKind::parse("screen").is_err());
+    }
+
+    #[test]
+    fn cameras_are_checked() {
+        let ok = CameraSpec { id: 1, device: "/dev/video0".into(), width: 1280, height: 720, fps: 30 };
+        assert!(ok.check().is_ok());
+        assert!(CameraSpec { device: String::new(), width: 0, height: 0, fps: 0, ..ok.clone() }.check().is_ok());
+        assert!(CameraSpec { device: "video0".into(), ..ok.clone() }.check().is_err(), "not a /dev path");
+        assert!(CameraSpec { device: "/dev/a\0b".into(), ..ok.clone() }.check().is_err());
+        assert!(CameraSpec { width: 0, ..ok.clone() }.check().is_err(), "half a mode");
+        assert!(CameraSpec { width: 70_000, ..ok.clone() }.check().is_err());
+        assert!(CameraSpec { fps: 241, ..ok }.check().is_err());
+    }
+
+    #[test]
+    fn cameras_are_listed_with_their_most_stable_id() {
+        use std::os::unix::fs::symlink;
+        let root = std::env::temp_dir().join(format!("cfa4-obs-cams-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let node = |n: &str, name: &str, index: &str| {
+            let d = root.join("sys/class/video4linux").join(n);
+            std::fs::create_dir_all(&d).expect("sys");
+            std::fs::write(d.join("name"), format!("{name}\n")).expect("name");
+            std::fs::write(d.join("index"), format!("{index}\n")).expect("index");
+            std::fs::create_dir_all(root.join("dev")).expect("dev");
+            std::fs::write(root.join("dev").join(n), "").expect("node");
+        };
+        node("video0", "HD Webcam", "0");
+        node("video1", "HD Webcam (metadata)", "1");
+        node("video2", "Capture card", "0");
+        node("video3", "Loopback", "0");
+        node("video9x", "not a node", "0");
+        std::fs::create_dir_all(root.join("dev/v4l/by-id")).expect("by-id");
+        std::fs::create_dir_all(root.join("dev/v4l/by-path")).expect("by-path");
+        symlink("../../video0", root.join("dev/v4l/by-id/usb-Acme_HD_Webcam-video-index0")).expect("link");
+        symlink("../../video2", root.join("dev/v4l/by-path/pci-0000:00:14.0-usb-0:2:1.0-video-index0")).expect("link");
+        let devices = camera_devices(&root);
+        let ids: Vec<&str> = devices.iter().map(|d| d.id.as_str()).collect();
+        assert_eq!(
+            ids,
+            ["/dev/video3", "/dev/v4l/by-id/usb-Acme_HD_Webcam-video-index0", "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:2:1.0-video-index0"]
+                .iter()
+                .copied()
+                .collect::<std::collections::BTreeSet<_>>()
+                .into_iter()
+                .collect::<Vec<_>>(),
+            "sorted by id; the metadata node and the odd name are left out"
+        );
+        assert_eq!(devices.iter().find(|d| d.id.contains("by-id")).map(|d| d.name.as_str()), Some("HD Webcam"));
+        // a machine with no cameras, or no /sys at all, has an empty list
+        assert!(camera_devices(&root.join("nothing")).is_empty());
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
