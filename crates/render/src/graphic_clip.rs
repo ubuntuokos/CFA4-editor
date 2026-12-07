@@ -16,7 +16,7 @@ use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, ShapeProps,
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
 use cfa4_project::{EffectInstance, TrackItem};
 use cfa4_text::raster::{Xform, apply, fill_into, xform_scale};
-use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, layout_rich, mask, render};
+use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, Warp, WarpFrame, layout_rich, mask, render, warp};
 use cfa4_time::Tick;
 use rayon::prelude::*;
 
@@ -106,6 +106,24 @@ pub fn text_layout(t: &TextProps) -> Arc<Layout> {
     layout_rich(&t.text, &st, &runs, &ps)
 }
 
+/// The arc / perspective warp of a text layer (F10-C18).
+pub fn text_warp(t: &TextProps) -> Warp {
+    Warp { arc: t.arc, tilt: t.persp_tilt, turn: t.persp_turn, distance: t.persp_distance }
+}
+
+/// The warp of a text layer fitted to its layout (None: straight text).
+pub fn text_warp_frame(t: &TextProps, l: &Layout) -> Option<WarpFrame> {
+    text_warp(t).frame(l)
+}
+
+/// Draw the glyphs of style `run` (all with None), warped when `frame` is set.
+fn draw_text_run(l: &Layout, frame: Option<&WarpFrame>, m: &Xform, out: &mut Mask, origin: (i32, i32), run: Option<u16>) {
+    match frame {
+        Some(f) => warp::draw_run(l, f, m, out, origin, run),
+        None => render::draw_run(l, m, out, origin, run),
+    }
+}
+
 /// A shape layer's outline in layer pixels (centred on the layer origin).
 pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
     let (w, h) = (s.size.0 / 2.0, s.size.1 / 2.0);
@@ -129,7 +147,13 @@ pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
 /// Content bounds `[x0, y0, x1, y1]` of a layer in layer pixels (text box or shape box).
 pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
     match &spec.content {
-        LayerContent::Text(t) => text_layout(t).bounds,
+        LayerContent::Text(t) => {
+            let l = text_layout(t);
+            match text_warp_frame(t, &l) {
+                Some(f) => f.bounds(l.bounds, 0.0),
+                None => l.bounds,
+            }
+        }
         LayerContent::Shape(s) => match shape_path(s).bounds() {
             Some(b) => [b.0, b.1, b.2, b.3],
             None => [0.0; 4],
@@ -238,7 +262,16 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
 }
 
 /// Solid fill, one mask per distinct colour when text runs carry their own.
-fn paint_solid(px: &mut [f32], cover: &Mask, color: [f32; 4], text: Option<&Layout>, m: &Xform, run_fills: &[Option<[f32; 4]>], origin: (i32, i32)) {
+fn paint_solid(
+    px: &mut [f32],
+    cover: &Mask,
+    color: [f32; 4],
+    text: Option<&Layout>,
+    frame: Option<&WarpFrame>,
+    m: &Xform,
+    run_fills: &[Option<[f32; 4]>],
+    origin: (i32, i32),
+) {
     let Some(layout) = text.filter(|_| run_fills.iter().any(Option::is_some)) else {
         over_mask(px, cover, premul_linear(color));
         return;
@@ -254,7 +287,7 @@ fn paint_solid(px: &mut [f32], cover: &Mask, color: [f32; 4], text: Option<&Layo
     for (col, runs) in groups {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            render::draw_run(layout, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, frame, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -269,11 +302,12 @@ fn paint_mixed_gradient(
     inv: &Xform,
     origin: (i32, i32),
     layout: &Layout,
+    frame: Option<&WarpFrame>,
     m: &Xform,
     run_fills: &[Option<[f32; 4]>],
 ) {
     let mut grad_mask = Mask::new(cover.w, cover.h);
-    render::draw_run(layout, m, &mut grad_mask, origin, Some(0));
+    draw_text_run(layout, frame, m, &mut grad_mask, origin, Some(0));
     let mut solids: Vec<([f32; 4], Vec<u16>)> = Vec::new();
     for (i, fill) in run_fills.iter().enumerate() {
         let run = (i + 1) as u16;
@@ -283,14 +317,14 @@ fn paint_mixed_gradient(
                 None => solids.push((*col, vec![run])),
             }
         } else {
-            render::draw_run(layout, m, &mut grad_mask, origin, Some(run));
+            draw_text_run(layout, frame, m, &mut grad_mask, origin, Some(run));
         }
     }
     over_linear_gradient(px, &grad_mask, grad, lb, inv, origin);
     for (col, runs) in solids {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            render::draw_run(layout, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, frame, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -313,9 +347,19 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         }
         LayerContent::Shape(_) => None,
     };
-    let lb = match &text {
-        Some(l) => l.bounds,
-        None => layer_local_bounds(spec),
+    let frame = match (&spec.content, &text) {
+        (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
+        _ => None,
+    };
+    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35);
+    // a warped text's box (background, gradient) is the box of the warped text
+    let (lb, ink) = match (&text, &frame) {
+        (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
+        (Some(l), None) => (l.bounds, l.bounds),
+        (None, _) => {
+            let b = layer_local_bounds(spec);
+            (b, b)
+        }
     };
     let shape = match &spec.content {
         LayerContent::Shape(sh) => Some(shape_path(sh).transformed(m)),
@@ -334,8 +378,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             }
         })
         .fold(0.0f32, f32::max);
-    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35);
-    let mut bb = bbox_of(m, lb, overhang + stroke_out + 2.0 / s);
+    let mut bb = if frame.is_some() { bbox_of(m, ink, stroke_out + 2.0 / s) } else { bbox_of(m, lb, overhang + stroke_out + 2.0 / s) };
     if let Some((_, pad, _)) = ap.background {
         bb = union(bb, bbox_of(m, lb, pad + 1.0 / s));
     }
@@ -346,8 +389,13 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         let grow = (sh.size + sh.blur) * s + 2.0;
         bb = union(bb, [bb[0] + shadow_dev.0 - grow, bb[1] + shadow_dev.1 - grow, bb[2] + shadow_dev.0 + grow, bb[3] + shadow_dev.1 + grow]);
     }
+    if let Some(gl) = &ap.glow {
+        let grow = (gl.size + gl.blur) * s + 2.0;
+        bb = [bb[0] - grow, bb[1] - grow, bb[2] + grow, bb[3] + grow];
+    }
     // clip to the canvas, keeping enough margin for blur to read content just outside it
     let margin = ap.shadow.as_ref().map_or(2.0, |sh| (sh.blur + sh.size) * s + shadow_dev.0.abs().max(shadow_dev.1.abs()) + 2.0);
+    let margin = ap.glow.as_ref().map_or(margin, |gl| margin.max((gl.blur + gl.size) * s + 2.0));
     let x0 = bb[0].floor().max(-margin) as i32;
     let y0 = bb[1].floor().max(-margin) as i32;
     let x1 = bb[2].ceil().min(cw as f32 + margin) as i32;
@@ -361,7 +409,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     }
     let mut cover = Mask::new(w, h);
     if let Some(l) = &text {
-        render::draw(l, m, &mut cover, (x0, y0));
+        draw_text_run(l, frame.as_ref(), m, &mut cover, (x0, y0), None);
     }
     if let Some(p) = &shape {
         fill_into(p, &mut cover, -x0 as f32, -y0 as f32);
@@ -399,6 +447,21 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         let u = mask::blur(&u, sh.blur * s / 3.0);
         over_mask(&mut px, &u, premul_linear(sh.color));
     }
+    // the glow: the layer's ink spread and blurred, over the shadow and under everything else
+    if let Some(gl) = &ap.glow {
+        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        for (sm, _) in &strokes {
+            u.max_with(sm);
+        }
+        if let Some((bm, _)) = &bg {
+            u.max_with(bm);
+        }
+        if gl.size > 0.0 {
+            u = mask::stroke(&u, gl.size * s, StrokeKind::Outer);
+        }
+        let u = mask::blur(&u, gl.blur * s / 3.0);
+        over_mask(&mut px, &u, premul_linear(gl.color));
+    }
     if let Some((bm, c)) = &bg {
         over_mask(&mut px, bm, premul_linear(*c));
     }
@@ -418,12 +481,12 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         if run_fills.iter().any(Option::is_some)
             && let Some(layout) = &text
         {
-            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, m, &run_fills);
+            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, frame.as_ref(), m, &run_fills);
         } else {
             over_linear_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0));
         }
     } else if let Some(c) = ap.fill {
-        paint_solid(&mut px, &cover, c, text.as_deref(), m, &run_fills, (x0, y0));
+        paint_solid(&mut px, &cover, c, text.as_deref(), frame.as_ref(), m, &run_fills, (x0, y0));
     }
     for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
         if !outer(*k) {
@@ -696,6 +759,50 @@ mod tests {
             }
         }
         b
+    }
+
+    #[test]
+    fn arc_and_perspective_warp_the_text() {
+        let draw = |arc: f64, tilt: f64| {
+            let mut e = new_text_layer("CURVED TITLE", Vec2::new(40.0, 200.0), 48.0);
+            set(&mut e, "arc", ParamValue::Float(arc));
+            set(&mut e, "persp_tilt", ParamValue::Float(tilt));
+            let mut img = Image::new(600, 400);
+            render_graphic_layers(&[e.clone()], Tick::ZERO, (600, 400), &Affine::IDENTITY, &mut img);
+            let spec = eval_layer(&e, Tick::ZERO, (600, 400)).unwrap();
+            (ink_box(&img).expect("ink"), layer_local_bounds(&spec), img)
+        };
+        let (flat, flat_b, _) = draw(0.0, 0.0);
+        let (arched, arched_b, img) = draw(120.0, 0.0);
+        // the ends fall below the straight baseline, so the ink grows taller and narrower
+        assert!(arched[3] > flat[3] + 10, "{arched:?} vs {flat:?}");
+        assert!(arched[2] - arched[0] < flat[2] - flat[0], "{arched:?} vs {flat:?}");
+        assert!(arched_b[3] > flat_b[3] + 10.0, "the selection box follows the arc: {arched_b:?}");
+        // the middle letters stay up, the outer ones come down: no ink in the bottom centre
+        let mid = (arched[0] + arched[2]) / 2;
+        assert!((arched[3] - 5..=arched[3]).all(|y| img.get(mid, y)[3] < 0.5));
+        let (tilted, _, _) = draw(0.0, 60.0);
+        assert!(tilted[3] - tilted[1] < flat[3] - flat[1], "tilting back flattens the text: {tilted:?} vs {flat:?}");
+    }
+
+    #[test]
+    fn glow_lights_around_the_ink() {
+        let draw = |glow: bool| {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(100.0, 60.0), vec![]);
+            set(&mut e, "glow", ParamValue::Bool(glow));
+            set(&mut e, "glow_color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+            set(&mut e, "glow_opacity", ParamValue::Float(100.0));
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let (plain, lit) = (draw(false), draw(true));
+        // just outside the right edge (x 250): dark without the glow, green with it
+        assert_eq!(plain.get(256, 150)[3], 0.0);
+        let p = lit.get(256, 150);
+        assert!(p[3] > 0.2 && p[1] > p[0] && p[1] > p[2], "{p:?}");
+        // the fill itself is unchanged
+        assert_eq!(lit.get(200, 150), plain.get(200, 150));
     }
 
     #[test]

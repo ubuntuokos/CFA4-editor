@@ -5735,3 +5735,12 @@
 	Refine Amount	Cantidad de refinado
 	Refine Detail	Detalle de refinado
 	Refine Radius	Radio de refinado
+# F10-C18: text warp and glow
+	Arc	Arco
+	Glow Blur	Desenfoque del resplandor
+	Glow Opacity	Opacidad del resplandor
+	Glow Size	Tamaño del resplandor
+	Perspective Distance	Distancia de la perspectiva
+	Perspective Tilt	Inclinación de la perspectiva
+	Perspective Turn	Giro de la perspectiva
+	Text Warp	Deformación del texto

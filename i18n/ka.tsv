@@ -5731,3 +5731,12 @@ export.summary	Low	დაბალი
 	Refine Amount	დახვეწის რაოდენობა
 	Refine Detail	დახვეწის დეტალი
 	Refine Radius	დახვეწის რადიუსი
+# F10-C18: text warp and glow
+	Arc	რკალი
+	Glow Blur	ნათების გაბუნდოვნება
+	Glow Opacity	ნათების გაუმჭვირვალობა
+	Glow Size	ნათების ზომა
+	Perspective Distance	პერსპექტივის მანძილი
+	Perspective Tilt	პერსპექტივის დახრა
+	Perspective Turn	პერსპექტივის მობრუნება
+	Text Warp	ტექსტის დეფორმაცია

@@ -5730,3 +5730,12 @@ export.summary	Low	nizak
 	Refine Amount	Količina dorade
 	Refine Detail	Detalj dorade
 	Refine Radius	Poluprečnik dorade
+# F10-C18: text warp and glow
+	Arc	Luk
+	Glow Blur	Zamućenje sjaja
+	Glow Opacity	Neprozirnost sjaja
+	Glow Size	Veličina sjaja
+	Perspective Distance	Udaljenost perspektive
+	Perspective Tilt	Nagib perspektive
+	Perspective Turn	Zaokret perspektive
+	Text Warp	Iskrivljenje teksta

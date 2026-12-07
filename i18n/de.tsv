@@ -5735,3 +5735,12 @@
 	Refine Amount	Verfeinerungsmenge
 	Refine Detail	Verfeinerungsdetail
 	Refine Radius	Verfeinerungsradius
+# F10-C18: text warp and glow
+	Arc	Bogen
+	Glow Blur	Glühen-Weichzeichnung
+	Glow Opacity	Glühen-Deckkraft
+	Glow Size	Glühen-Größe
+	Perspective Distance	Perspektivabstand
+	Perspective Tilt	Perspektivneigung
+	Perspective Turn	Perspektivdrehung
+	Text Warp	Textverzerrung

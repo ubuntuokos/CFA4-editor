@@ -5730,3 +5730,12 @@ export.summary	Low	niska
 	Refine Amount	Količina doradbe
 	Refine Detail	Detalj doradbe
 	Refine Radius	Radijus doradbe
+# F10-C18: text warp and glow
+	Arc	Luk
+	Glow Blur	Zamućenje sjaja
+	Glow Opacity	Neprozirnost sjaja
+	Glow Size	Veličina sjaja
+	Perspective Distance	Udaljenost perspektive
+	Perspective Tilt	Nagib perspektive
+	Perspective Turn	Zakret perspektive
+	Text Warp	Iskrivljenje teksta

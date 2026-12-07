@@ -5736,3 +5736,12 @@
 	Refine Amount	Jumlah Penyempurnaan
 	Refine Detail	Detail Penyempurnaan
 	Refine Radius	Radius Penyempurnaan
+# F10-C18: text warp and glow
+	Arc	Busur
+	Glow Blur	Buram Pendar
+	Glow Opacity	Opasitas Pendar
+	Glow Size	Ukuran Pendar
+	Perspective Distance	Jarak Perspektif
+	Perspective Tilt	Kemiringan Perspektif
+	Perspective Turn	Putaran Perspektif
+	Text Warp	Lengkungan Teks

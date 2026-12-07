@@ -5728,3 +5728,12 @@ export.summary	Low	nízká
 	Refine Amount	Míra zpřesnění
 	Refine Detail	Detail zpřesnění
 	Refine Radius	Poloměr zpřesnění
+# F10-C18: text warp and glow
+	Arc	Oblouk
+	Glow Blur	Rozostření záře
+	Glow Opacity	Krytí záře
+	Glow Size	Velikost záře
+	Perspective Distance	Vzdálenost perspektivy
+	Perspective Tilt	Náklon perspektivy
+	Perspective Turn	Natočení perspektivy
+	Text Warp	Deformace textu

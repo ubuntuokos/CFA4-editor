@@ -5730,3 +5730,12 @@ export.summary	Low	matala
 	Refine Amount	Tarkennuksen määrä
 	Refine Detail	Tarkennuksen yksityiskohdat
 	Refine Radius	Tarkennuksen säde
+# F10-C18: text warp and glow
+	Arc	Kaari
+	Glow Blur	Hehkun sumennus
+	Glow Opacity	Hehkun peittävyys
+	Glow Size	Hehkun koko
+	Perspective Distance	Perspektiivin etäisyys
+	Perspective Tilt	Perspektiivin kallistus
+	Perspective Turn	Perspektiivin kääntö
+	Text Warp	Tekstin vääristys

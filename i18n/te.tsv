@@ -5732,3 +5732,12 @@ export.summary	Low	తక్కువ
 	Refine Amount	మెరుగుదల పరిమాణం
 	Refine Detail	మెరుగుదల వివరాలు
 	Refine Radius	మెరుగుదల వ్యాసార్థం
+# F10-C18: text warp and glow
+	Arc	చాపం
+	Glow Blur	గ్లో బ్లర్
+	Glow Opacity	గ్లో అపారదర్శకత
+	Glow Size	గ్లో పరిమాణం
+	Perspective Distance	దృక్కోణ దూరం
+	Perspective Tilt	దృక్కోణ వంపు
+	Perspective Turn	దృక్కోణ భ్రమణం
+	Text Warp	టెక్స్ట్ వంపు

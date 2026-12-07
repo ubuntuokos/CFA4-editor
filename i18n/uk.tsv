@@ -5711,3 +5711,12 @@
 	Refine Amount	Ступінь уточнення
 	Refine Detail	Деталізація уточнення
 	Refine Radius	Радіус уточнення
+# F10-C18: text warp and glow
+	Arc	Дуга
+	Glow Blur	Розмиття світіння
+	Glow Opacity	Непрозорість світіння
+	Glow Size	Розмір світіння
+	Perspective Distance	Відстань перспективи
+	Perspective Tilt	Нахил перспективи
+	Perspective Turn	Поворот перспективи
+	Text Warp	Викривлення тексту

@@ -5730,3 +5730,12 @@ export.summary	Low	lav
 	Refine Amount	Forfiningsmængde
 	Refine Detail	Forfiningsdetalje
 	Refine Radius	Forfiningsradius
+# F10-C18: text warp and glow
+	Arc	Bue
+	Glow Blur	Glødsløring
+	Glow Opacity	Glødens uigennemsigtighed
+	Glow Size	Glødstørrelse
+	Perspective Distance	Perspektivafstand
+	Perspective Tilt	Perspektivhældning
+	Perspective Turn	Perspektivdrejning
+	Text Warp	Tekstforvrængning

@@ -5738,3 +5738,12 @@
 	Refine Amount	Quantidade de refinamento
 	Refine Detail	Detalhe do refinamento
 	Refine Radius	Raio do refinamento
+# F10-C18: text warp and glow
+	Arc	Arco
+	Glow Blur	Desfoque do brilho difuso
+	Glow Opacity	Opacidade do brilho difuso
+	Glow Size	Tamanho do brilho difuso
+	Perspective Distance	Distância da perspectiva
+	Perspective Tilt	Inclinação da perspectiva
+	Perspective Turn	Giro da perspectiva
+	Text Warp	Deformação do texto
