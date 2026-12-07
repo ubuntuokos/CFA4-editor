@@ -5736,3 +5736,10 @@ export.summary	Low	düşük
 	Unidirectional B-frames	Tek yönlü B kareleri
 	High quality	Yüksek kalite
 	Ultra high quality	Ultra yüksek kalite
+	Headphone monitor	Kulaklık monitörü
+	Monitor	Monitör
+	Speakers (stereo)	Hoparlörler (stereo)
+	Headphones (binaural)	Kulaklık (binaural)
+	HRTF set (builtin or a .maudhrtf file)	HRTF seti (yerleşik veya bir .maudhrtf dosyası)
+	Room	Oda
+	LFE level cut	LFE azaltma

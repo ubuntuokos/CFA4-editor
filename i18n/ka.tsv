@@ -5738,3 +5738,10 @@ export.summary	Low	დაბალი
 	Unidirectional B-frames	ცალმხრივი B-კადრები
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
+	Headphone monitor	ყურსასმენის მონიტორი
+	Monitor	მონიტორი
+	Speakers (stereo)	დინამიკები (სტერეო)
+	Headphones (binaural)	ყურსასმენები (ბინაურალური)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-ის ნაკრები (ჩაშენებული ან .maudhrtf ფაილი)
+	Room	ოთახი
+	LFE level cut	LFE-ის შემცირება

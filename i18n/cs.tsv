@@ -5735,3 +5735,10 @@ export.summary	Low	nízká
 	Unidirectional B-frames	Jednosměrné B-snímky
 	High quality	Vysoká kvalita
 	Ultra high quality	Ultra vysoká kvalita
+	Headphone monitor	Monitorování na sluchátkách
+	Monitor	Monitor
+	Speakers (stereo)	Reproduktory (stereo)
+	Headphones (binaural)	Sluchátka (binaurální)
+	HRTF set (builtin or a .maudhrtf file)	Sada HRTF (vestavěná nebo soubor .maudhrtf)
+	Room	Místnost
+	LFE level cut	Snížení LFE

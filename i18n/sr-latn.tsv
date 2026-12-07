@@ -5737,3 +5737,10 @@ export.summary	Low	nizak
 	Unidirectional B-frames	Jednosmerni B-kadrovi
 	High quality	Visok kvalitet
 	Ultra high quality	Ultra visok kvalitet
+	Headphone monitor	Praćenje na slušalicama
+	Monitor	Praćenje
+	Speakers (stereo)	Zvučnici (stereo)
+	Headphones (binaural)	Slušalice (binauralno)
+	HRTF set (builtin or a .maudhrtf file)	HRTF skup (ugrađeni ili datoteka .maudhrtf)
+	Room	Prostorija
+	LFE level cut	Smanjenje LFE-a

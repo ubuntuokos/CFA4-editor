@@ -5737,3 +5737,10 @@ export.summary	Low	madal
 	Unidirectional B-frames	Ühesuunalised B-kaadrid
 	High quality	Kõrge kvaliteet
 	Ultra high quality	Ülikõrge kvaliteet
+	Headphone monitor	Kõrvaklappide monitor
+	Monitor	Monitor
+	Speakers (stereo)	Kõlarid (stereo)
+	Headphones (binaural)	Kõrvaklapid (binauraalne)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-komplekt (sisseehitatud või .maudhrtf-fail)
+	Room	Ruum
+	LFE level cut	LFE vähendus

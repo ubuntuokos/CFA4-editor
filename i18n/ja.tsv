@@ -5744,3 +5744,10 @@
 	Unidirectional B-frames	単方向Bフレーム
 	High quality	高画質
 	Ultra high quality	超高画質
+	Headphone monitor	ヘッドホンモニター
+	Monitor	モニター
+	Speakers (stereo)	スピーカー（ステレオ）
+	Headphones (binaural)	ヘッドホン（バイノーラル）
+	HRTF set (builtin or a .maudhrtf file)	HRTFセット（内蔵または .maudhrtf ファイル）
+	Room	ルーム
+	LFE level cut	LFEカット量

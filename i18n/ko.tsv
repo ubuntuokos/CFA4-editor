@@ -5729,3 +5729,10 @@
 	Unidirectional B-frames	단방향 B 프레임
 	High quality	고화질
 	Ultra high quality	초고화질
+	Headphone monitor	헤드폰 모니터
+	Monitor	모니터
+	Speakers (stereo)	스피커(스테레오)
+	Headphones (binaural)	헤드폰(바이노럴)
+	HRTF set (builtin or a .maudhrtf file)	HRTF 세트(내장 또는 .maudhrtf 파일)
+	Room	룸
+	LFE level cut	LFE 감쇠

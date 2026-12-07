@@ -5774,3 +5774,10 @@ export.summary	Low	alacsony
 	Unidirectional B-frames	Egyirányú B-képkockák
 	High quality	Magas minőség
 	Ultra high quality	Ultramagas minőség
+	Headphone monitor	Fejhallgató-monitor
+	Monitor	Monitor
+	Speakers (stereo)	Hangszórók (sztereó)
+	Headphones (binaural)	Fejhallgató (binaurális)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-készlet (beépített vagy .maudhrtf fájl)
+	Room	Szoba
+	LFE level cut	LFE-csökkentés

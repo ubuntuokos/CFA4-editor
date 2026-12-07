@@ -5735,3 +5735,10 @@ export.summary	Low	niska
 	Unidirectional B-frames	Jednokierunkowe klatki B
 	High quality	Wysoka jakość
 	Ultra high quality	Najwyższa jakość
+	Headphone monitor	Odsłuch na słuchawkach
+	Monitor	Odsłuch
+	Speakers (stereo)	Głośniki (stereo)
+	Headphones (binaural)	Słuchawki (binauralnie)
+	HRTF set (builtin or a .maudhrtf file)	Zestaw HRTF (wbudowany lub plik .maudhrtf)
+	Room	Pomieszczenie
+	LFE level cut	Obniżenie LFE

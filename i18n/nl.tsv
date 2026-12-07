@@ -5735,3 +5735,10 @@ export.summary	Low	laag
 	Unidirectional B-frames	Unidirectionele B-frames
 	High quality	Hoge kwaliteit
 	Ultra high quality	Ultrahoge kwaliteit
+	Headphone monitor	Hoofdtelefoonmonitor
+	Monitor	Monitor
+	Speakers (stereo)	Luidsprekers (stereo)
+	Headphones (binaural)	Hoofdtelefoon (binauraal)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-set (ingebouwd of een .maudhrtf-bestand)
+	Room	Ruimte
+	LFE level cut	LFE-verlaging

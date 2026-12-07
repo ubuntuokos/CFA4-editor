@@ -5733,3 +5733,10 @@
 	Unidirectional B-frames	单向 B 帧
 	High quality	高质量
 	Ultra high quality	超高质量
+	Headphone monitor	耳机监听
+	Monitor	监听
+	Speakers (stereo)	扬声器（立体声）
+	Headphones (binaural)	耳机（双耳）
+	HRTF set (builtin or a .maudhrtf file)	HRTF 集（内置或 .maudhrtf 文件）
+	Room	房间
+	LFE level cut	LFE 衰减

@@ -5734,3 +5734,10 @@ export.summary	Low	低
 	Unidirectional B-frames	單向 B 影格
 	High quality	高品質
 	Ultra high quality	超高品質
+	Headphone monitor	耳機監聽
+	Monitor	監聽
+	Speakers (stereo)	喇叭（立體聲）
+	Headphones (binaural)	耳機（雙耳）
+	HRTF set (builtin or a .maudhrtf file)	HRTF 集（內建或 .maudhrtf 檔案）
+	Room	房間
+	LFE level cut	LFE 衰減

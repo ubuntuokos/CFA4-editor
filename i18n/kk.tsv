@@ -5737,3 +5737,10 @@ export.summary	Low	төмен
 	Unidirectional B-frames	Бір бағытты B-кадрлар
 	High quality	Жоғары сапа
 	Ultra high quality	Ультражоғары сапа
+	Headphone monitor	Құлаққап мониторы
+	Monitor	Монитор
+	Speakers (stereo)	Дыбыс зорайтқыштар (стерео)
+	Headphones (binaural)	Құлаққап (бинауралды)
+	HRTF set (builtin or a .maudhrtf file)	HRTF жинағы (кірістірілген немесе .maudhrtf файлы)
+	Room	Бөлме
+	LFE level cut	LFE азайту

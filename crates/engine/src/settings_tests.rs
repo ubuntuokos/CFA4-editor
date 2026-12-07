@@ -1253,3 +1253,23 @@ fn the_interface_mode_is_full_or_simple() {
     // every command still runs in Simple: the mode is the GUI's workspace, not a command filter
     assert!(s.execute("file.newSequence", json!({})).is_ok());
 }
+
+#[test]
+fn headphone_monitor_preferences_default_to_speakers_and_are_checked() {
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "audioHardware.monitorMode"})).unwrap(), json!("speakers"));
+    assert_eq!(s.execute("prefs.get", json!({"key": "audioHardware.monitorHrtf"})).unwrap(), json!("builtin"));
+    assert_eq!(s.execute("prefs.get", json!({"key": "audioHardware.monitorRoom"})).unwrap(), json!(35));
+    assert_eq!(s.execute("prefs.get", json!({"key": "audioHardware.monitorLfeCutDb"})).unwrap(), json!(10));
+    set(&mut s, "audioHardware.monitorMode", json!("binaural"));
+    assert_eq!(s.prefs.audio_hardware.monitor_mode, "binaural");
+    assert!(s.execute("prefs.set", json!({"key": "audioHardware.monitorMode", "value": "surround"})).is_err());
+    // numbers are held to their ranges
+    set(&mut s, "audioHardware.monitorRoom", json!(900));
+    assert_eq!(s.prefs.audio_hardware.monitor_room, 100);
+    set(&mut s, "audioHardware.monitorLfeCutDb", json!(99));
+    assert_eq!(s.prefs.audio_hardware.monitor_lfe_cut_db, 30);
+    // an old preferences file without them loads with the defaults
+    let old: settings::AudioHardwarePrefs = serde_json::from_value(json!({"bufferSize": 256})).unwrap();
+    assert_eq!((old.monitor_mode.as_str(), old.monitor_room), ("speakers", 35));
+}
