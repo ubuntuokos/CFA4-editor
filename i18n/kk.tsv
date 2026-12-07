@@ -5201,3 +5201,11 @@ export.summary	Low	төмен
 	Not found	Табылмады
 	Found	Табылды
 	This folder does not exist; the dialog starts in its own folder.	Бұл қалта жоқ; диалог өз қалтасынан басталады.
+	Project Defaults	Жобаның әдепкі параметрлері
+	New sequence preset	Жаңа тізбектің алдын ала параметрі
+	Audio sample rate (Hz)	Дыбыстың дискреттеу жиілігі (Hz)
+	Master channels	Негізгі арналар
+	Video tracks	Бейне тректері
+	Audio tracks	Аудио тректері
+	Preview codec	Алдын ала қарау кодегі
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Жаңа тізбек осы мәндермен басталады. Бар тізбектер мен ашылған жоба файлдары өзгермейді.

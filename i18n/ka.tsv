@@ -5202,3 +5202,11 @@ export.summary	Low	დაბალი
 	Not found	ვერ მოიძებნა
 	Found	ნაპოვნია
 	This folder does not exist; the dialog starts in its own folder.	ეს საქაღალდე არ არსებობს; დიალოგი თავის საქაღალდეში იწყება.
+	Project Defaults	პროექტის ნაგულისხმევი პარამეტრები
+	New sequence preset	ახალი თანმიმდევრობის პრესეტი
+	Audio sample rate (Hz)	აუდიოს სემპლირების სიხშირე (Hz)
+	Master channels	მთავარი არხები
+	Video tracks	ვიდეო ტრეკები
+	Audio tracks	აუდიო ტრეკები
+	Preview codec	გადახედვის კოდეკი
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	ახალი თანმიმდევრობა ამ მნიშვნელობებით იწყება. არსებული თანმიმდევრობები და გახსნილი პროექტის ფაილები არ იცვლება.

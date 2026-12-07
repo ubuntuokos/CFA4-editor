@@ -5199,3 +5199,11 @@ export.summary	Low	niska
 	Not found	Nie znaleziono
 	Found	Znaleziono
 	This folder does not exist; the dialog starts in its own folder.	Ten folder nie istnieje; okno dialogowe zaczyna we własnym folderze.
+	Project Defaults	Domyślne ustawienia projektu
+	New sequence preset	Ustawienie wstępne nowej sekwencji
+	Audio sample rate (Hz)	Częstotliwość próbkowania dźwięku (Hz)
+	Master channels	Kanały główne
+	Video tracks	Ścieżki wideo
+	Audio tracks	Ścieżki audio
+	Preview codec	Kodek podglądu
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nowa sekwencja zaczyna od tych wartości. Istniejące sekwencje i otwierane pliki projektów nie zmieniają się.

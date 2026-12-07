@@ -5202,3 +5202,11 @@ export.summary	Low	ниско
 	Not found	Не е намерена
 	Found	Намерена
 	This folder does not exist; the dialog starts in its own folder.	Тази папка не съществува; диалогът започва в собствената си папка.
+	Project Defaults	Стандартни настройки на проекта
+	New sequence preset	Предварителна настройка на новата последователност
+	Audio sample rate (Hz)	Честота на дискретизация на звука (Hz)
+	Master channels	Главни канали
+	Video tracks	Видеопътеки
+	Audio tracks	Аудиопътеки
+	Preview codec	Кодек за преглед
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Новата последователност започва с тези стойности. Съществуващите последователности и отворените проектни файлове не се променят.

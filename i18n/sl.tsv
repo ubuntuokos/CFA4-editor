@@ -5202,3 +5202,11 @@ export.summary	Low	nizka
 	Not found	Ni najdeno
 	Found	Najdeno
 	This folder does not exist; the dialog starts in its own folder.	Te mape ni; pogovorno okno se začne v svoji mapi.
+	Project Defaults	Privzete nastavitve projekta
+	New sequence preset	Prednastavitev novega zaporedja
+	Audio sample rate (Hz)	Vzorčna frekvenca zvoka (Hz)
+	Master channels	Glavni kanali
+	Video tracks	Video sledi
+	Audio tracks	Zvočne sledi
+	Preview codec	Kodek predogleda
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Novo zaporedje se začne s temi vrednostmi. Obstoječa zaporedja in odprte projektne datoteke se ne spremenijo.

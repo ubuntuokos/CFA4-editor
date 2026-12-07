@@ -5198,3 +5198,11 @@ export.summary	Low	低
 	Not found	找不到
 	Found	已找到
 	This folder does not exist; the dialog starts in its own folder.	此資料夾不存在；對話方塊會從自己的資料夾開始。
+	Project Defaults	專案預設值
+	New sequence preset	新序列預設
+	Audio sample rate (Hz)	音訊取樣率 (Hz)
+	Master channels	主聲道
+	Video tracks	視訊軌道
+	Audio tracks	音訊軌道
+	Preview codec	預覽編解碼器
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新序列以這些值開始。既有的序列和開啟的專案檔不會改變。

@@ -5202,3 +5202,11 @@ export.summary	Low	žema
 	Not found	Nerasta
 	Found	Rasta
 	This folder does not exist; the dialog starts in its own folder.	Šio aplanko nėra; dialogo langas prasideda savo aplanke.
+	Project Defaults	Numatytieji projekto nustatymai
+	New sequence preset	Naujos sekos šablonas
+	Audio sample rate (Hz)	Garso diskretizavimo dažnis (Hz)
+	Master channels	Pagrindiniai kanalai
+	Video tracks	Vaizdo takeliai
+	Audio tracks	Garso takeliai
+	Preview codec	Peržiūros kodekas
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nauja seka prasideda su šiomis reikšmėmis. Esamos sekos ir atidaryti projekto failai nesikeičia.

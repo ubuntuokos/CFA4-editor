@@ -5208,3 +5208,11 @@
 	Not found	見つかりません
 	Found	見つかりました
 	This folder does not exist; the dialog starts in its own folder.	このフォルダーは存在しません。ダイアログは自身のフォルダーから開始します。
+	Project Defaults	プロジェクトの初期設定
+	New sequence preset	新規シーケンスのプリセット
+	Audio sample rate (Hz)	オーディオのサンプルレート (Hz)
+	Master channels	マスターチャンネル
+	Video tracks	ビデオトラック
+	Audio tracks	オーディオトラック
+	Preview codec	プレビューコーデック
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新しいシーケンスはこれらの値で始まります。既存のシーケンスと開いているプロジェクトファイルは変わりません。

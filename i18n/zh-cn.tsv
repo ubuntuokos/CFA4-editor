@@ -5197,3 +5197,11 @@
 	Not found	未找到
 	Found	已找到
 	This folder does not exist; the dialog starts in its own folder.	此文件夹不存在；对话框将从自身的文件夹开始。
+	Project Defaults	项目默认值
+	New sequence preset	新序列预设
+	Audio sample rate (Hz)	音频采样率 (Hz)
+	Master channels	主声道
+	Video tracks	视频轨道
+	Audio tracks	音频轨道
+	Preview codec	预览编解码器
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新序列以这些值开始。已有的序列和打开的项目文件不会改变。

@@ -5205,3 +5205,11 @@ export.summary	Low	alacsony
 	Not found	Nem található
 	Found	Megtalálva
 	This folder does not exist; the dialog starts in its own folder.	Ez a mappa nem létezik; a párbeszédablak a saját mappájából indul.
+	Project Defaults	Projekt-alapértelmezések
+	New sequence preset	Új szekvencia előbeállítása
+	Audio sample rate (Hz)	Hang mintavételi frekvenciája (Hz)
+	Master channels	Fő csatornák
+	Video tracks	Videósávok
+	Audio tracks	Hangsávok
+	Preview codec	Előnézeti kodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Az új szekvencia ezekkel az értékekkel indul. A meglévő szekvenciák és a megnyitott projektfájlok nem változnak.

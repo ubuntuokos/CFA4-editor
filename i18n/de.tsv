@@ -5206,3 +5206,11 @@
 	Not found	Nicht gefunden
 	Found	Gefunden
 	This folder does not exist; the dialog starts in its own folder.	Dieser Ordner existiert nicht; der Dialog startet in seinem eigenen Ordner.
+	Project Defaults	Projektvorgaben
+	New sequence preset	Vorgabe für neue Sequenzen
+	Audio sample rate (Hz)	Audio-Abtastrate (Hz)
+	Master channels	Master-Kanäle
+	Video tracks	Videospuren
+	Audio tracks	Audiospuren
+	Preview codec	Vorschau-Codec
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Eine neue Sequenz beginnt mit diesen Werten. Vorhandene Sequenzen und geöffnete Projektdateien ändern sich nicht.

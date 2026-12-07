@@ -5201,3 +5201,11 @@ export.summary	Low	matala
 	Not found	Ei löytynyt
 	Found	Löytyi
 	This folder does not exist; the dialog starts in its own folder.	Kansiota ei ole; valintaikkuna alkaa omasta kansiostaan.
+	Project Defaults	Projektin oletukset
+	New sequence preset	Uuden sekvenssin esiasetus
+	Audio sample rate (Hz)	Äänen näytteenottotaajuus (Hz)
+	Master channels	Pääkanavat
+	Video tracks	Videoraidat
+	Audio tracks	Ääniraidat
+	Preview codec	Esikatselukoodekki
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Uusi sekvenssi alkaa näillä arvoilla. Olemassa olevat sekvenssit ja avatut projektitiedostot eivät muutu.

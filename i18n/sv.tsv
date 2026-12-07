@@ -5201,3 +5201,11 @@ export.summary	Low	låg
 	Not found	Hittades inte
 	Found	Hittad
 	This folder does not exist; the dialog starts in its own folder.	Mappen finns inte; dialogrutan börjar i sin egen mapp.
+	Project Defaults	Projektstandarder
+	New sequence preset	Förinställning för ny sekvens
+	Audio sample rate (Hz)	Ljudets samplingsfrekvens (Hz)
+	Master channels	Masterkanaler
+	Video tracks	Videospår
+	Audio tracks	Ljudspår
+	Preview codec	Förhandsgranskningskodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	En ny sekvens börjar med dessa värden. Befintliga sekvenser och öppnade projektfiler ändras inte.

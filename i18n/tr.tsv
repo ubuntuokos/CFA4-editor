@@ -5200,3 +5200,11 @@ export.summary	Low	düşük
 	Not found	Bulunamadı
 	Found	Bulundu
 	This folder does not exist; the dialog starts in its own folder.	Bu klasör yok; iletişim kutusu kendi klasöründe başlar.
+	Project Defaults	Proje varsayılanları
+	New sequence preset	Yeni dizi ön ayarı
+	Audio sample rate (Hz)	Ses örnekleme hızı (Hz)
+	Master channels	Ana kanallar
+	Video tracks	Video izleri
+	Audio tracks	Ses izleri
+	Preview codec	Önizleme codec’i
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Yeni bir dizi bu değerlerle başlar. Mevcut diziler ve açılan proje dosyaları değişmez.

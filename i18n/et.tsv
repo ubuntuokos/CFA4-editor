@@ -5201,3 +5201,11 @@ export.summary	Low	madal
 	Not found	Ei leitud
 	Found	Leitud
 	This folder does not exist; the dialog starts in its own folder.	Seda kausta pole; dialoog algab oma kaustast.
+	Project Defaults	Projekti vaikeväärtused
+	New sequence preset	Uue jada eelseadistus
+	Audio sample rate (Hz)	Heli diskreetimissagedus (Hz)
+	Master channels	Peakanalid
+	Video tracks	Videoribad
+	Audio tracks	Heliribad
+	Preview codec	Eelvaate koodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Uus jada algab nende väärtustega. Olemasolevad jadad ja avatud projektifailid ei muutu.

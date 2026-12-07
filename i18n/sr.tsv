@@ -5199,3 +5199,11 @@ export.summary	Low	низак
 	Not found	Није пронађено
 	Found	Пронађено
 	This folder does not exist; the dialog starts in its own folder.	Ова фасцикла не постоји; дијалог почиње у сопственој фасцикли.
+	Project Defaults	Подразумеване поставке пројекта
+	New sequence preset	Шаблон нове секвенце
+	Audio sample rate (Hz)	Фреквенција узорковања звука (Hz)
+	Master channels	Главни канали
+	Video tracks	Видео стазе
+	Audio tracks	Аудио стазе
+	Preview codec	Кодек прегледа
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова секвенца почиње овим вредностима. Постојеће секвенце и отворене датотеке пројекта се не мењају.

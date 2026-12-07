@@ -5199,3 +5199,11 @@ export.summary	Low	thấp
 	Not found	Không tìm thấy
 	Found	Đã tìm thấy
 	This folder does not exist; the dialog starts in its own folder.	Thư mục này không tồn tại; hộp thoại bắt đầu ở thư mục riêng của nó.
+	Project Defaults	Mặc định của dự án
+	New sequence preset	Cài đặt sẵn cho chuỗi mới
+	Audio sample rate (Hz)	Tần số lấy mẫu âm thanh (Hz)
+	Master channels	Kênh chính
+	Video tracks	Track video
+	Audio tracks	Track âm thanh
+	Preview codec	Codec xem trước
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Chuỗi mới bắt đầu với các giá trị này. Các chuỗi hiện có và tệp dự án đang mở không thay đổi.

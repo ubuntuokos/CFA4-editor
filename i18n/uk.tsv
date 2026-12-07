@@ -5182,3 +5182,11 @@
 	Not found	Не знайдено
 	Found	Знайдено
 	This folder does not exist; the dialog starts in its own folder.	Цієї теки немає; діалог починається у власній теці.
+	Project Defaults	Типові параметри проєкту
+	New sequence preset	Пресет нової послідовності
+	Audio sample rate (Hz)	Частота дискретизації звуку (Гц)
+	Master channels	Головні канали
+	Video tracks	Відеодоріжки
+	Audio tracks	Аудіодоріжки
+	Preview codec	Кодек попереднього перегляду
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова послідовність починається з цих значень. Наявні послідовності та відкриті файли проєктів не змінюються.

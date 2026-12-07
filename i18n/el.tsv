@@ -5201,3 +5201,11 @@ export.summary	Low	χαμηλή
 	Not found	Δεν βρέθηκε
 	Found	Βρέθηκε
 	This folder does not exist; the dialog starts in its own folder.	Αυτός ο φάκελος δεν υπάρχει· το παράθυρο διαλόγου ξεκινά στον δικό του φάκελο.
+	Project Defaults	Προεπιλογές έργου
+	New sequence preset	Προρύθμιση νέας ακολουθίας
+	Audio sample rate (Hz)	Συχνότητα δειγματοληψίας ήχου (Hz)
+	Master channels	Κύρια κανάλια
+	Video tracks	Κομμάτια βίντεο
+	Audio tracks	Κομμάτια ήχου
+	Preview codec	Κωδικοποιητής προεπισκόπησης
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Μια νέα ακολουθία ξεκινά με αυτές τις τιμές. Οι υπάρχουσες ακολουθίες και τα ανοιγμένα αρχεία έργων δεν αλλάζουν.

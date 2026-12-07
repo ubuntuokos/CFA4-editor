@@ -5199,3 +5199,11 @@ export.summary	Low	laag
 	Not found	Niet gevonden
 	Found	Gevonden
 	This folder does not exist; the dialog starts in its own folder.	Deze map bestaat niet; het dialoogvenster start in zijn eigen map.
+	Project Defaults	Projectstandaarden
+	New sequence preset	Voorinstelling nieuwe sequentie
+	Audio sample rate (Hz)	Audiosamplefrequentie (Hz)
+	Master channels	Mastercanalen
+	Video tracks	Videosporen
+	Audio tracks	Audiosporen
+	Preview codec	Voorbeeldcodec
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Een nieuwe sequentie begint met deze waarden. Bestaande sequenties en geopende projectbestanden veranderen niet.

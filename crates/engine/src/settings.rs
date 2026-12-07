@@ -674,6 +674,36 @@ impl Default for LocationsPrefs {
     }
 }
 
+/// Settings ▸ Editing ▸ Project Defaults (CFA4-SETTINGS-PAGES-001 P2): what a new sequence starts
+/// with when `file.newSequence` is not told otherwise. Existing sequences and projects never change.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProjectDefaultsPrefs {
+    /// A built-in sequence profile description ([`PROJECT_PRESETS`]): frame size and rate.
+    pub preset: String,
+    /// Audio sample rate (Hz).
+    pub sample_rate: u32,
+    /// The master channel layout: `mono` | `stereo` | `5.1`.
+    pub audio_master: String,
+    pub video_tracks: u32,
+    pub audio_tracks: u32,
+    /// Preview file codec name.
+    pub preview_codec: String,
+}
+
+impl Default for ProjectDefaultsPrefs {
+    fn default() -> Self {
+        Self {
+            preset: "HD 1080p 23.976 fps".into(),
+            sample_rate: 48_000,
+            audio_master: "stereo".into(),
+            video_tracks: 3,
+            audio_tracks: 3,
+            preview_codec: "ProRes 422".into(),
+        }
+    }
+}
+
 impl LocationsPrefs {
     /// The folder for the engine's temporary files: the chosen one, else `$XDG_CACHE_HOME/cfa4/tmp`
     /// (`~/.cache/cfa4/tmp`); `None` when neither can be named (the OS temp folder stays).
@@ -733,6 +763,28 @@ pub fn find_in_path(name: &str) -> Option<PathBuf> {
     std::env::split_paths(&std::env::var_os("PATH")?)
         .map(|d| d.join(name))
         .find(|p| p.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0))
+}
+
+impl ProjectDefaultsPrefs {
+    /// The sequence settings a new sequence starts with. A preset that is unknown (a hand-edited
+    /// file) leaves the built-in 1080p default.
+    pub fn sequence_settings(&self) -> cfa4_project::SequenceSettings {
+        let mut st = cfa4_project::SequenceSettings::default();
+        if let Some(p) = crate::sequence_profiles::builtin_profiles().into_iter().find(|p| p.description == self.preset) {
+            st.width = p.width;
+            st.height = p.height;
+            st.par = p.pixel_aspect;
+            st.frame_rate = p.frame_rate();
+        }
+        st.sample_rate = self.sample_rate;
+        if let Some(m) = crate::mixer::channels_from(&self.audio_master) {
+            st.audio_master = m;
+        }
+        if !self.preview_codec.trim().is_empty() {
+            st.preview_codec = self.preview_codec.clone();
+        }
+        st
+    }
 }
 
 /// Settings ▸ Media Analysis & Transcription.
@@ -1098,6 +1150,38 @@ const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
 const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
 const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
+/// The built-in progressive sequence profiles a new project can start with (the descriptions of
+/// [`crate::sequence_profiles::builtin_profiles`]; a test keeps the two in step).
+pub const PROJECT_PRESETS: &[(&str, &str)] = &[
+    ("HD 1080p 23.976 fps", "HD 1080p 23.976 fps"),
+    ("HD 1080p 24 fps", "HD 1080p 24 fps"),
+    ("HD 1080p 25 fps", "HD 1080p 25 fps"),
+    ("HD 1080p 29.97 fps", "HD 1080p 29.97 fps"),
+    ("HD 1080p 30 fps", "HD 1080p 30 fps"),
+    ("HD 1080p 50 fps", "HD 1080p 50 fps"),
+    ("HD 1080p 59.94 fps", "HD 1080p 59.94 fps"),
+    ("HD 1080p 60 fps", "HD 1080p 60 fps"),
+    ("UHD 2160p 23.976 fps", "UHD 2160p 23.976 fps"),
+    ("UHD 2160p 24 fps", "UHD 2160p 24 fps"),
+    ("UHD 2160p 25 fps", "UHD 2160p 25 fps"),
+    ("UHD 2160p 29.97 fps", "UHD 2160p 29.97 fps"),
+    ("UHD 2160p 30 fps", "UHD 2160p 30 fps"),
+    ("UHD 2160p 50 fps", "UHD 2160p 50 fps"),
+    ("UHD 2160p 59.94 fps", "UHD 2160p 59.94 fps"),
+    ("UHD 2160p 60 fps", "UHD 2160p 60 fps"),
+    ("HD 720p 25 fps", "HD 720p 25 fps"),
+    ("HD 720p 29.97 fps", "HD 720p 29.97 fps"),
+    ("HD 720p 50 fps", "HD 720p 50 fps"),
+    ("HD 720p 59.94 fps", "HD 720p 59.94 fps"),
+    ("DCI 2K Flat 24 fps", "DCI 2K Flat 24 fps"),
+    ("DCI 2K Scope 24 fps", "DCI 2K Scope 24 fps"),
+    ("DCI 4K Full 24 fps", "DCI 4K Full 24 fps"),
+    ("Vertical HD 1080x1920 30 fps", "Vertical HD 1080x1920 30 fps"),
+    ("Square 1080x1080 30 fps", "Square 1080x1080 30 fps"),
+];
+const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("96000", "96000")];
+const PROJECT_MASTER: &[(&str, &str)] = &[("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1")];
+const PROJECT_PREVIEW: &[(&str, &str)] = &[("ProRes 422", "Apple ProRes 422")];
 pub const DURATION_UNITS: &[(&str, &str)] = &[("frames", "Frames"), ("seconds", "Seconds")];
 
 /// The Settings categories in Premiere's order (Adobe-cloud-only ones are left out; Plugins is a
@@ -1544,6 +1628,20 @@ static CATEGORIES: &[Category] = &[
         rows: &[
             Row::Group("Plugins", &[b("plugins.developerMode", "Enable developer mode", false)]),
             Row::Note("No plugins are installed. Changes will take effect the next time you start CFA4."),
+        ],
+    },
+    Category {
+        id: "projectDefaults",
+        group: "editing",
+        title: "Project Defaults",
+        rows: &[
+            f("projectDefaults.preset", "New sequence preset", Kind::Choice(PROJECT_PRESETS), true),
+            f("projectDefaults.sampleRate", "Audio sample rate (Hz)", Kind::Choice(PROJECT_RATES), true),
+            f("projectDefaults.audioMaster", "Master channels", Kind::Choice(PROJECT_MASTER), true),
+            f("projectDefaults.videoTracks", "Video tracks", int(0.0, 256.0, ""), true),
+            f("projectDefaults.audioTracks", "Audio tracks", int(0.0, 256.0, ""), true),
+            f("projectDefaults.previewCodec", "Preview codec", Kind::Choice(PROJECT_PREVIEW), true),
+            Row::Note("A new sequence starts with these values. Sequences that exist, and project files you open, do not change."),
         ],
     },
     Category {

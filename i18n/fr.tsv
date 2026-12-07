@@ -5204,3 +5204,11 @@
 	Not found	Introuvable
 	Found	Trouvé
 	This folder does not exist; the dialog starts in its own folder.	Ce dossier n’existe pas ; la boîte de dialogue s’ouvre dans son propre dossier.
+	Project Defaults	Valeurs par défaut du projet
+	New sequence preset	Préréglage de la nouvelle séquence
+	Audio sample rate (Hz)	Fréquence d’échantillonnage audio (Hz)
+	Master channels	Canaux maîtres
+	Video tracks	Pistes vidéo
+	Audio tracks	Pistes audio
+	Preview codec	Codec de prévisualisation
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Une nouvelle séquence démarre avec ces valeurs. Les séquences existantes et les fichiers de projet que vous ouvrez ne changent pas.
