@@ -2,7 +2,8 @@
 
 - **Video Tools**: GOP Smart Cut of the Source monitor's clip (moved here from the Source
   monitor's wrench menu), the Export window's Smart Export, and the timeline's GOP boundary
-  marks (WP-08 of CFA4-SMART-CUT-RENDER-R1).
+  marks (WP-08 of CFA4-SMART-CUT-RENDER-R1); its Publish submenu holds DCP with DCP-o-matic… and
+  Create KDM… (``dcpomatic_menu.py``, plan CFA4-DCPOMATIC-001 phase 4).
 - **Audio Tools**: the engine's audio commands (Audio Gain, Add Beat Markers), Remove Silence…
   (``silence_dialog.py``), the AT9/AT3
   Converter (``atrac_converter.py``, owner request 2026-11-14) and the audio panels.
@@ -23,6 +24,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu
 
 from .atrac_converter import open_atrac_converter
+from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
 from .silence_dialog import open_remove_silence
 
@@ -93,6 +95,9 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
 
     video.aboutToShow.connect(video_shown)
     video_shown()
+    # Publish: DCP-o-matic (plan CFA4-DCPOMATIC-001 phase 4, owner decision 2026-11-13)
+    video.addSeparator()
+    add_publish_menu(win, video)
 
     audio = menu.addMenu(tr("Audio Tools"))
     audio.setObjectName("menu.Tools.Audio")

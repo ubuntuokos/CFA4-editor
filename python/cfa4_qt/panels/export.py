@@ -50,6 +50,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
+from .export_dcpomatic import ExportDcpomatic
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
@@ -691,6 +692,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.imf_lossless)
         f.addRow(tr("Range"), range_row)
         f.addRow("", self.range_warning)
+        # DCPOM-4: the DCP engine (CFA4 / DCP-o-matic) and the DCP-o-matic rows
+        self.dcpomatic = ExportDcpomatic(self, f)
         video = Section("video", tr("Video"), self)
         video.setObjectName("export.video")
         fv = QFormLayout(video.body)
@@ -1014,6 +1017,7 @@ class ExportDialog(QDialog):
         self.refresh_queue()
         self._poll.start()
         self.refresh_preview()
+        self.dcpomatic.refresh_status()
 
     def sequence_updated(self, sequence: dict[str, Any] | None) -> None:
         """What the window shows of the open sequence: egui's placeholder while there is none, and
@@ -1233,6 +1237,8 @@ class ExportDialog(QDialog):
             for w in (self.bitrate_mode, self.bitrate_box, self.audio_codec, self.audio_bitrate):
                 w.setEnabled(False)
         self._container_changed()
+        if hasattr(self, "dcpomatic"):
+            self.dcpomatic.sync()
 
     def _fill_kinds(self, kinds: tuple[tuple[str, str], ...]) -> None:
         """The content kind choices of a DCP or an IMF package, keeping the chosen kind when the
@@ -1672,6 +1678,7 @@ class ExportDialog(QDialog):
             p["sequence"] = self.sequence["id"]
         if self.qc_after.isChecked():
             p["qc"] = QC_PROFILE
+        self.dcpomatic.patch_params(p)
         return p
 
     # ----- engine answers -----
@@ -1731,10 +1738,11 @@ class ExportDialog(QDialog):
             parts.append(fmt("{seconds} s", seconds=decimal(f"{float(rng['seconds']):.2f}")))
         if r.get("frames"):
             parts.append(f"{r['frames']} {tr('frames')}")
-        self.summary.setText(" · ".join(parts))
+        engine_line, engine_problem = self.dcpomatic.summary(r)
+        self.summary.setText(" · ".join(parts) + (f"\n{engine_line}" if engine_line else ""))
         self.summary.setStyleSheet("")
         self.range_warning.setVisible(bool(r.get("warnings")))
-        problem = str(r.get("problem") or "")
+        problem = str(r.get("problem") or "") or engine_problem
         self.problem.setText(problem)
         self.problem.setVisible(bool(problem))
         self.export_button.setEnabled(not problem)

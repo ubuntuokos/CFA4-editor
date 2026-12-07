@@ -57,7 +57,7 @@ fn status(_: &mut Session, _: &Value) -> Result<Value> {
     }))
 }
 
-fn enum_p<T: serde::de::DeserializeOwned>(cmd: &str, p: &Value, k: &str) -> Result<Option<T>> {
+pub(crate) fn enum_p<T: serde::de::DeserializeOwned>(cmd: &str, p: &Value, k: &str) -> Result<Option<T>> {
     match p.get(k) {
         None | Some(Value::Null) => Ok(None),
         Some(v) => serde_json::from_value(v.clone()).map(Some).map_err(|_| bad(cmd, format!("{k}: {v} is not one of the allowed values"))),
@@ -65,13 +65,13 @@ fn enum_p<T: serde::de::DeserializeOwned>(cmd: &str, p: &Value, k: &str) -> Resu
 }
 
 /// A whole number: fractions, negatives and values over `u32::MAX` are refused, never truncated.
-fn u32_p(cmd: &str, p: &Value, k: &str) -> Result<Option<u32>> {
+pub(crate) fn u32_p(cmd: &str, p: &Value, k: &str) -> Result<Option<u32>> {
     checked_u32_p(p, k, cmd)
 }
 
 /// A string; only a missing or `null` parameter is absent, anything else (`42`, `[]`) is refused,
 /// so a mistyped value never falls back to a default.
-fn text_p<'a>(cmd: &str, p: &'a Value, k: &str) -> Result<Option<&'a str>> {
+pub(crate) fn text_p<'a>(cmd: &str, p: &'a Value, k: &str) -> Result<Option<&'a str>> {
     match p.get(k) {
         None | Some(Value::Null) => Ok(None),
         Some(Value::String(s)) => Ok(Some(s)),
@@ -81,7 +81,7 @@ fn text_p<'a>(cmd: &str, p: &'a Value, k: &str) -> Result<Option<&'a str>> {
 
 /// `true` or `false`; anything else that is there (`"true"`, `1`) is refused, so a mistyped
 /// flag is never read as its default.
-fn flag_p(cmd: &str, p: &Value, k: &str, default: bool) -> Result<bool> {
+pub(crate) fn flag_p(cmd: &str, p: &Value, k: &str, default: bool) -> Result<bool> {
     match p.get(k) {
         None | Some(Value::Null) => Ok(default),
         Some(Value::Bool(b)) => Ok(*b),
@@ -95,10 +95,10 @@ static FILM_DIRS: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
 
 /// A film folder held by one job until it is dropped (finished, failed, cancelled, or never
 /// started).
-struct FilmDirClaim(PathBuf);
+pub(crate) struct FilmDirClaim(PathBuf);
 
 impl FilmDirClaim {
-    fn take(cmd: &str, dir: &Path) -> Result<Self> {
+    pub(crate) fn take(cmd: &str, dir: &Path) -> Result<Self> {
         let key = film_dir_key(dir);
         let mut held = FILM_DIRS.lock().unwrap_or_else(PoisonError::into_inner);
         // the same folder, or one inside the other: a cancelled job removes its whole folder
@@ -239,7 +239,7 @@ fn make_kdm(_: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"kdms": out.files.iter().map(|f| f.display().to_string()).collect::<Vec<_>>()}))
 }
 
-fn dir_bytes(dir: &Path) -> u64 {
+pub(crate) fn dir_bytes(dir: &Path) -> u64 {
     std::fs::read_dir(dir)
         .into_iter()
         .flatten()
