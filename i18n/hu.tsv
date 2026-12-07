@@ -5695,3 +5695,11 @@ export.summary	Low	alacsony
 	years	év
 	{count} KDMs made	{count} KDM elkészült
 	Cinema screen	Vetítőterem
+	H.264 (full size)	H.264 (teljes méret)
+	H.264, ¼ size	H.264, ¼ méret
+	H.264, ½ size	H.264, ½ méret
+	ProRes 422 HQ (full size)	ProRes 422 HQ (teljes méret)
+	ProRes 422 LT (full size)	ProRes 422 LT (teljes méret)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ méret
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ méret
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ méret

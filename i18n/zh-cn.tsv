@@ -5654,3 +5654,11 @@
 	Not carried over from the file:	未从文件带入：
 	A: external EXR exchange	A：外部 EXR 交换
 	B: native import	B：原生导入
+	H.264 (full size)	H.264 (原始尺寸)
+	H.264, ¼ size	H.264, ¼ 尺寸
+	H.264, ½ size	H.264, ½ 尺寸
+	ProRes 422 HQ (full size)	ProRes 422 HQ (原始尺寸)
+	ProRes 422 LT (full size)	ProRes 422 LT (原始尺寸)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 尺寸
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 尺寸
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 尺寸

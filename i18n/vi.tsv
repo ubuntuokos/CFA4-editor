@@ -5656,3 +5656,11 @@ export.summary	Low	thấp
 	Not carried over from the file:	Không được mang từ tệp sang:
 	A: external EXR exchange	A: trao đổi EXR bên ngoài
 	B: native import	B: nhập gốc
+	H.264 (full size)	H.264 (kích thước đầy đủ)
+	H.264, ¼ size	H.264, kích thước ¼
+	H.264, ½ size	H.264, kích thước ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (kích thước đầy đủ)
+	ProRes 422 LT (full size)	ProRes 422 LT (kích thước đầy đủ)
+	ProRes 422 LT, ½ size	ProRes 422 LT, kích thước ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, kích thước ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, kích thước ½

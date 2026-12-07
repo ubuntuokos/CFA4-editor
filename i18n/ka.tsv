@@ -5659,3 +5659,11 @@ export.summary	Low	დაბალი
 	Not carried over from the file:	ფაილიდან არ გადმოვიდა:
 	A: external EXR exchange	A: გარე EXR-გაცვლა
 	B: native import	B: საკუთარი იმპორტი
+	H.264 (full size)	H.264 (სრული ზომა)
+	H.264, ¼ size	H.264, ¼ ზომა
+	H.264, ½ size	H.264, ½ ზომა
+	ProRes 422 HQ (full size)	ProRes 422 HQ (სრული ზომა)
+	ProRes 422 LT (full size)	ProRes 422 LT (სრული ზომა)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ ზომა
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ ზომა
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ ზომა

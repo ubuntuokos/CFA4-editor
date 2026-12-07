@@ -5659,3 +5659,11 @@ export.summary	Low	žema
 	Not carried over from the file:	Neperkelta iš failo:
 	A: external EXR exchange	A: išorinis EXR mainas
 	B: native import	B: gimtasis importas
+	H.264 (full size)	H.264 (visas dydis)
+	H.264, ¼ size	H.264, ¼ dydžio
+	H.264, ½ size	H.264, ½ dydžio
+	ProRes 422 HQ (full size)	ProRes 422 HQ (visas dydis)
+	ProRes 422 LT (full size)	ProRes 422 LT (visas dydis)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ dydžio
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ dydžio
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ dydžio

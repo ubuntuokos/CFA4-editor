@@ -5656,3 +5656,11 @@ export.summary	Low	laag
 	Not carried over from the file:	Niet overgenomen uit het bestand:
 	A: external EXR exchange	A: externe EXR-uitwisseling
 	B: native import	B: native import
+	H.264 (full size)	H.264 (volledige grootte)
+	H.264, ¼ size	H.264, ¼ grootte
+	H.264, ½ size	H.264, ½ grootte
+	ProRes 422 HQ (full size)	ProRes 422 HQ (volledige grootte)
+	ProRes 422 LT (full size)	ProRes 422 LT (volledige grootte)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ grootte
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ grootte
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ grootte

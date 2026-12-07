@@ -5658,3 +5658,11 @@ export.summary	Low	төмен
 	Not carried over from the file:	Файлдан көшірілмеген:
 	A: external EXR exchange	A: сыртқы EXR алмасуы
 	B: native import	B: тұрмыстық импорт
+	H.264 (full size)	H.264 (толық өлшем)
+	H.264, ¼ size	H.264, ¼ өлшем
+	H.264, ½ size	H.264, ½ өлшем
+	ProRes 422 HQ (full size)	ProRes 422 HQ (толық өлшем)
+	ProRes 422 LT (full size)	ProRes 422 LT (толық өлшем)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ өлшем
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ өлшем
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ өлшем

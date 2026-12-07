@@ -5659,3 +5659,11 @@ export.summary	Low	nizka
 	Not carried over from the file:	Ni preneseno iz datoteke:
 	A: external EXR exchange	A: zunanja izmenjava EXR
 	B: native import	B: izvorni uvoz
+	H.264 (full size)	H.264 (polna velikost)
+	H.264, ¼ size	H.264, velikost ¼
+	H.264, ½ size	H.264, velikost ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (polna velikost)
+	ProRes 422 LT (full size)	ProRes 422 LT (polna velikost)
+	ProRes 422 LT, ½ size	ProRes 422 LT, velikost ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, velikost ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, velikost ½

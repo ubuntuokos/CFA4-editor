@@ -5658,3 +5658,11 @@ export.summary	Low	matala
 	Not carried over from the file:	Ei siirretty tiedostosta:
 	A: external EXR exchange	A: ulkoinen EXR-vaihto
 	B: native import	B: natiivituonti
+	H.264 (full size)	H.264 (täysi koko)
+	H.264, ¼ size	H.264, ¼ koko
+	H.264, ½ size	H.264, ½ koko
+	ProRes 422 HQ (full size)	ProRes 422 HQ (täysi koko)
+	ProRes 422 LT (full size)	ProRes 422 LT (täysi koko)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ koko
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ koko
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ koko

@@ -5656,3 +5656,11 @@ export.summary	Low	низак
 	Not carried over from the file:	Није пренето из датотеке:
 	A: external EXR exchange	A: спољна размена EXR-а
 	B: native import	B: изворни увоз
+	H.264 (full size)	H.264 (пуна величина)
+	H.264, ¼ size	H.264, ¼ величине
+	H.264, ½ size	H.264, ½ величине
+	ProRes 422 HQ (full size)	ProRes 422 HQ (пуна величина)
+	ProRes 422 LT (full size)	ProRes 422 LT (пуна величина)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ величине
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ величине
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ величине

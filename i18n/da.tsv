@@ -5658,3 +5658,11 @@ export.summary	Low	lav
 	Not carried over from the file:	Ikke overført fra filen:
 	A: external EXR exchange	A: ekstern EXR-udveksling
 	B: native import	B: indbygget import
+	H.264 (full size)	H.264 (fuld størrelse)
+	H.264, ¼ size	H.264, ¼ størrelse
+	H.264, ½ size	H.264, ½ størrelse
+	ProRes 422 HQ (full size)	ProRes 422 HQ (fuld størrelse)
+	ProRes 422 LT (full size)	ProRes 422 LT (fuld størrelse)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ størrelse
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ størrelse
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ størrelse

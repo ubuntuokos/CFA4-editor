@@ -5656,3 +5656,11 @@ export.summary	Low	niska
 	Not carried over from the file:	Nie przeniesiono z pliku:
 	A: external EXR exchange	A: zewnętrzna wymiana EXR
 	B: native import	B: import natywny
+	H.264 (full size)	H.264 (pełny rozmiar)
+	H.264, ¼ size	H.264, rozmiar ¼
+	H.264, ½ size	H.264, rozmiar ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (pełny rozmiar)
+	ProRes 422 LT (full size)	ProRes 422 LT (pełny rozmiar)
+	ProRes 422 LT, ½ size	ProRes 422 LT, rozmiar ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, rozmiar ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, rozmiar ½

@@ -5656,3 +5656,11 @@ export.summary	Low	nízká
 	Not carried over from the file:	Nepřevzato ze souboru:
 	A: external EXR exchange	A: externí výměna EXR
 	B: native import	B: nativní import
+	H.264 (full size)	H.264 (plná velikost)
+	H.264, ¼ size	H.264, velikost ¼
+	H.264, ½ size	H.264, velikost ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (plná velikost)
+	ProRes 422 LT (full size)	ProRes 422 LT (plná velikost)
+	ProRes 422 LT, ½ size	ProRes 422 LT, velikost ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, velikost ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, velikost ½
