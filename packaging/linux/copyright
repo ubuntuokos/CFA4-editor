@@ -43,6 +43,17 @@ License: GPL-3.0-or-later
  The same FFmpeg build with x264 and x265, in the separate cfa4-restricted-extras
  package (docs/licensing.md section 7); never in the cfa4 package.
 
+Files: usr/lib/cfa4/dcpomatic/* (.deb only)
+Copyright: Carl Hetherington and the DCP-o-matic contributors; John Hurst (asdcplib);
+ the OpenSSL Project Authors (dcpomatic2_openssl)
+License: GPL-2.0-or-later
+ CFA4's own build of the DCP-o-matic 2.18.51 command-line tools (no GUI) with libdcp, libsub,
+ libcxml, libttf (GPL-2.0-or-later), leqm-nrt (GPL-3.0-or-later), asdcplib (BSD-3-Clause) and
+ DCP-o-matic's patched OpenSSL 3.2 (Apache-2.0), unmodified. Off PATH, started by CFA4 only. The
+ licence of every component and BUILDINFO (versions, commits, source URLs) are in
+ usr/lib/cfa4/dcpomatic/share/doc; the exact source is published next to each release as
+ cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz.
+
 Files: code derived from the upstream work (see NOTICE)
 Copyright: Upstream contributors
 License: MIT or Apache-2.0

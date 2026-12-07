@@ -45,6 +45,22 @@ RESTRICTED = re.compile(r"(^|/)libx26[45]\.so")
 # The AppImage's and the Flatpak's own PySide6 / Qt 6 (stage-pyside6.py) and its licences.
 PYSIDE6_DIR = "usr/lib/cfa4/pyside6"
 PYSIDE6_DOCS = ("LICENSE.LGPL-3.0", "LICENSE.LGPL-2.1", "PYSIDE6-QT-NOTICE.txt")
+# CFA4's own DCP-o-matic (plan CFA4-DCPOMATIC-001 D9, packaging/linux/stage-dcpomatic.sh): only in the
+# .deb, in a private folder off PATH, with no .desktop file, icon or man page of its own.
+DCPOMATIC_DIR = "usr/lib/cfa4/dcpomatic"
+DCPOMATIC_TOOLS = ("dcpomatic2_create", "dcpomatic2_cli", "dcpomatic2_kdm_cli", "dcpomatic2_openssl")
+DCPOMATIC_REQUIRED = (
+    *(f"bin/{tool}" for tool in DCPOMATIC_TOOLS),
+    *DCPOMATIC_TOOLS,
+    "lib/libdcp-1.0.so",
+    "share/libdcp/tags/",
+    "share/dcpomatic2/LiberationSans-Regular.ttf",
+    "share/doc/BUILDINFO",
+    "share/doc/dcpomatic/COPYING",
+    "share/doc/libdcp/COPYING",
+    "share/doc/asdcplib/COPYING",
+    "share/doc/openssl/",
+)
 
 
 def package_docs(root: Path = ROOT) -> tuple[str, ...]:
@@ -118,6 +134,22 @@ def verify_ffmpeg(names: set[str], base: str, package: str) -> None:
     restricted = sorted(name for name in names if RESTRICTED.search(name))
     if restricted or any("-restricted/" in name for name in names):
         raise AuditError(f"{package} contains patent-restricted codecs: {restricted}")
+
+
+def verify_dcpomatic(names: set[str], package: str) -> None:
+    """D9: the DCP-o-matic tools, libraries, data and licences in DCPOMATIC_DIR, and nothing that
+    starts DCP-o-matic outside CFA4 (PATH, menu, icon, man page)."""
+    for entry in DCPOMATIC_REQUIRED:
+        path = f"{DCPOMATIC_DIR}/{entry}"
+        if not any(name == path or (path.endswith((".", "/")) and name.startswith(path)) for name in names):
+            raise AuditError(f"{package} lacks DCP-o-matic {path}")
+    exposed = sorted(
+        name for name in names
+        if "dcpomatic" in name.lower() and not name.startswith(DCPOMATIC_DIR + "/")
+        and not name.startswith("usr/lib/cfa4/python/")
+    )
+    if exposed:
+        raise AuditError(f"{package} exposes DCP-o-matic outside {DCPOMATIC_DIR}: {exposed}")
 
 
 def verify_docs(sizes: dict[str, int], base: str, package: str) -> None:
@@ -252,6 +284,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_launcher_is_qt(sizes, "usr/bin", ".deb")
     names = set(sizes)
     verify_ffmpeg(names, FFMPEG_DEB_DIR, ".deb")
+    verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):
