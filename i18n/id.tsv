@@ -5248,6 +5248,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Resep
+	Opening	Pembuka
+	Outro	Penutup
+	Transition	Transisi
+	Typography	Tipografi
+	Camera	Kamera
+	Rhythm	Ritme
+	Interaction	Interaksi
+	UI entrance	Masuknya antarmuka
+	Data	Data
+	Position X	Posisi X
+	Position Y	Posisi Y
+	Scale width	Lebar skala
+	Scale height	Tinggi skala
+	Draft	Draf
+	In review	Dalam peninjauan
+	Approved	Disetujui
+	Nothing to preview	Tidak ada yang dapat dipratinjau
+	No recipe folder	Tidak ada folder resep
+	Open folder…	Buka folder…
+	Search recipes	Cari resep
+	Apply to selected clips	Terapkan ke klip terpilih
+	{n} recipes loaded.	{n} resep dimuat.
+	{n} files were refused (first: {file}: {code}).	{n} berkas ditolak (pertama: {file}: {code}).
+	All categories	Semua kategori
+	All tags	Semua tag
+	{shown} of {total} recipes	{shown} dari {total} resep
+	Select a recipe	Pilih resep
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Resep ini menganimasikan {n} klip dengan urutan berikut: {names}. Pilih klip sebanyak itu.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Teks sumber valid; ini pratinjaunya. Terapkan memakai resep dari pustaka.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Pengaturan Sistem (root)
 	System Settings (root)…	Pengaturan Sistem (root)…

@@ -5242,6 +5242,36 @@ export.summary	Low	χαμηλή
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Συνταγές
+	Opening	Εισαγωγή
+	Outro	Κλείσιμο
+	Transition	Μετάβαση
+	Typography	Τυπογραφία
+	Camera	Κάμερα
+	Rhythm	Ρυθμός
+	Interaction	Αλληλεπίδραση
+	UI entrance	Είσοδος διεπαφής
+	Data	Δεδομένα
+	Position X	Θέση X
+	Position Y	Θέση Y
+	Scale width	Πλάτος κλίμακας
+	Scale height	Ύψος κλίμακας
+	Draft	Πρόχειρο
+	In review	Υπό αναθεώρηση
+	Approved	Εγκεκριμένο
+	Nothing to preview	Δεν υπάρχει τίποτα για προεπισκόπηση
+	No recipe folder	Δεν υπάρχει φάκελος συνταγών
+	Open folder…	Άνοιγμα φακέλου…
+	Search recipes	Αναζήτηση συνταγών
+	Apply to selected clips	Εφαρμογή στα επιλεγμένα κλιπ
+	{n} recipes loaded.	Φορτώθηκαν {n} συνταγές.
+	{n} files were refused (first: {file}: {code}).	Απορρίφθηκαν {n} αρχεία (πρώτο: {file}: {code}).
+	All categories	Όλες οι κατηγορίες
+	All tags	Όλες οι ετικέτες
+	{shown} of {total} recipes	{shown} από {total} συνταγές
+	Select a recipe	Επιλέξτε μια συνταγή
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Αυτή η συνταγή κινεί {n} κλιπ με αυτή τη σειρά: {names}. Επιλέξτε τόσα κλιπ.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Το πηγαίο κείμενο είναι έγκυρο· αυτή είναι η προεπισκόπησή του. Η εφαρμογή χρησιμοποιεί τη συνταγή της βιβλιοθήκης.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Ρυθμίσεις συστήματος (root)
 	System Settings (root)…	Ρυθμίσεις συστήματος (root)…

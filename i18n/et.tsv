@@ -5242,6 +5242,36 @@ export.summary	Low	madal
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Retseptid
+	Opening	Algus
+	Outro	Lõpp
+	Transition	Üleminek
+	Typography	Tüpograafia
+	Camera	Kaamera
+	Rhythm	Rütm
+	Interaction	Interaktsioon
+	UI entrance	Liidese sisenemine
+	Data	Andmed
+	Position X	Asukoht X
+	Position Y	Asukoht Y
+	Scale width	Skaala laius
+	Scale height	Skaala kõrgus
+	Draft	Mustand
+	In review	Ülevaatamisel
+	Approved	Kinnitatud
+	Nothing to preview	Pole midagi eelvaadata
+	No recipe folder	Retseptikausta pole
+	Open folder…	Ava kaust…
+	Search recipes	Otsi retsepte
+	Apply to selected clips	Rakenda valitud klippidele
+	{n} recipes loaded.	Laaditud retsepte: {n}.
+	{n} files were refused (first: {file}: {code}).	Tagasi lükati {n} faili (esimene: {file}: {code}).
+	All categories	Kõik kategooriad
+	All tags	Kõik sildid
+	{shown} of {total} recipes	{shown} / {total} retsepti
+	Select a recipe	Valige retsept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	See retsept animeerib {n} klippi selles järjekorras: {names}. Valige nii palju klippe.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Lähtetekst on kehtiv; see on selle eelvaade. Rakendamine kasutab teegi retsepti.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Süsteemi sätted (root)
 	System Settings (root)…	Süsteemi sätted (root)…

@@ -5244,6 +5244,36 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	రెసిపీలు
+	Opening	ప్రారంభం
+	Outro	ముగింపు
+	Transition	పరివర్తన
+	Typography	టైపోగ్రఫీ
+	Camera	కెమెరా
+	Rhythm	లయ
+	Interaction	పరస్పర చర్య
+	UI entrance	ఇంటర్‌ఫేస్ ప్రవేశం
+	Data	డేటా
+	Position X	స్థానం X
+	Position Y	స్థానం Y
+	Scale width	స్కేల్ వెడల్పు
+	Scale height	స్కేల్ ఎత్తు
+	Draft	డ్రాఫ్ట్
+	In review	సమీక్షలో ఉంది
+	Approved	ఆమోదించబడింది
+	Nothing to preview	ప్రివ్యూ చేయడానికి ఏమీ లేదు
+	No recipe folder	రెసిపీ ఫోల్డర్ లేదు
+	Open folder…	ఫోల్డర్ తెరవండి…
+	Search recipes	రెసిపీలను వెతకండి
+	Apply to selected clips	ఎంచుకున్న క్లిప్‌లకు వర్తింపజేయండి
+	{n} recipes loaded.	{n} రెసిపీలు లోడ్ అయ్యాయి.
+	{n} files were refused (first: {file}: {code}).	{n} ఫైళ్లు తిరస్కరించబడ్డాయి (మొదటిది: {file}: {code}).
+	All categories	అన్ని వర్గాలు
+	All tags	అన్ని ట్యాగ్‌లు
+	{shown} of {total} recipes	{total} రెసిపీలలో {shown}
+	Select a recipe	ఒక రెసిపీని ఎంచుకోండి
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	ఈ రెసిపీ {n} క్లిప్‌లను ఈ క్రమంలో యానిమేట్ చేస్తుంది: {names}. అన్ని క్లిప్‌లను ఎంచుకోండి.
+	The source text is valid; this is its preview. Apply uses the library recipe.	మూల వచనం చెల్లుబాటు అవుతుంది; ఇది దాని ప్రివ్యూ. వర్తింపజేయడం లైబ్రరీలోని రెసిపీని ఉపయోగిస్తుంది.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
 	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…

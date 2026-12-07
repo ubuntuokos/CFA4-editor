@@ -5242,6 +5242,36 @@ export.summary	Low	låg
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recept
+	Opening	Öppning
+	Outro	Avslutning
+	Transition	Övergång
+	Typography	Typografi
+	Camera	Kamera
+	Rhythm	Rytm
+	Interaction	Interaktion
+	UI entrance	Gränssnittsinträde
+	Data	Data
+	Position X	Position X
+	Position Y	Position Y
+	Scale width	Skalbredd
+	Scale height	Skalhöjd
+	Draft	Utkast
+	In review	Under granskning
+	Approved	Godkänd
+	Nothing to preview	Inget att förhandsgranska
+	No recipe folder	Ingen receptmapp
+	Open folder…	Öppna mapp…
+	Search recipes	Sök recept
+	Apply to selected clips	Tillämpa på markerade klipp
+	{n} recipes loaded.	{n} recept lästes in.
+	{n} files were refused (first: {file}: {code}).	{n} filer avvisades (första: {file}: {code}).
+	All categories	Alla kategorier
+	All tags	Alla taggar
+	{shown} of {total} recipes	{shown} av {total} recept
+	Select a recipe	Välj ett recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Det här receptet animerar {n} klipp i denna ordning: {names}. Markera lika många klipp.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Källtexten är giltig; det här är förhandsvisningen. Tillämpa använder receptet från biblioteket.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Systeminställningar (root)
 	System Settings (root)…	Systeminställningar (root)…

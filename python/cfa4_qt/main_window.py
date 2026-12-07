@@ -54,6 +54,7 @@ from .panels.credits_fit import CreditsFitDialog
 from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
+from .panels.recipes import RecipeBrowserPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
 from .panels.events import EventsPanel
@@ -165,7 +166,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 22  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review
+LAYOUT_VERSION = 23  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -193,6 +194,7 @@ DOCK_PLAN = (
     ("Lumetri Scopes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Progress", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -388,6 +390,8 @@ class MainWindow(QMainWindow):
         self.progress.poll.timeout.connect(self.update_jobs)
         self.task_manager = TaskManagerPanel(engine, self)
         self.task_manager.attach_settings(self.settings)
+        self.recipes = RecipeBrowserPanel(engine, self)
+        self.recipes.attach_settings(self.settings)
         self.plan_review = PlanReviewPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
@@ -462,6 +466,7 @@ class MainWindow(QMainWindow):
             "Timecode": self.timecode_panel,
             "Progress": self.progress,
             "Task Manager": self.task_manager,
+            "Recipes": self.recipes,
             "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
@@ -522,6 +527,7 @@ class MainWindow(QMainWindow):
             self.notes,
             self.progress,
             self.task_manager,
+            self.recipes,
             self.plan_review,
             self.mixer,
             self.clip_mixer,
@@ -597,6 +603,7 @@ class MainWindow(QMainWindow):
         self.docks["Timecode"].visibilityChanged.connect(lambda shown: shown and self.update_timecode())
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
+        self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
@@ -660,7 +667,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Timecode"], d["Progress"])
         win.tabifyDockWidget(d["Progress"], d["Task Manager"])
         win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)

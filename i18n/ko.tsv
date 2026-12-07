@@ -5234,6 +5234,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	레시피
+	Opening	오프닝
+	Outro	아웃트로
+	Transition	전환
+	Typography	타이포그래피
+	Camera	카메라
+	Rhythm	리듬
+	Interaction	상호작용
+	UI entrance	UI 등장
+	Data	데이터
+	Position X	위치 X
+	Position Y	위치 Y
+	Scale width	크기 너비
+	Scale height	크기 높이
+	Draft	초안
+	In review	검토 중
+	Approved	승인됨
+	Nothing to preview	미리 볼 항목이 없습니다
+	No recipe folder	레시피 폴더 없음
+	Open folder…	폴더 열기…
+	Search recipes	레시피 검색
+	Apply to selected clips	선택한 클립에 적용
+	{n} recipes loaded.	레시피 {n}개를 불러왔습니다.
+	{n} files were refused (first: {file}: {code}).	파일 {n}개가 거부되었습니다(첫 번째: {file}: {code}).
+	All categories	모든 카테고리
+	All tags	모든 태그
+	{shown} of {total} recipes	레시피 {total}개 중 {shown}개
+	Select a recipe	레시피를 선택하세요
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	이 레시피는 클립 {n}개를 다음 순서로 애니메이션합니다: {names}. 그만큼의 클립을 선택하세요.
+	The source text is valid; this is its preview. Apply uses the library recipe.	소스 텍스트가 올바릅니다. 이것은 그 미리 보기입니다. 적용은 라이브러리의 레시피를 사용합니다.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	시스템 설정(root)
 	System Settings (root)…	시스템 설정(root)…

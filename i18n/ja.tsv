@@ -5249,6 +5249,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	レシピ
+	Opening	オープニング
+	Outro	アウトロ
+	Transition	トランジション
+	Typography	タイポグラフィ
+	Camera	カメラ
+	Rhythm	リズム
+	Interaction	インタラクション
+	UI entrance	UI の登場
+	Data	データ
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	スケール幅
+	Scale height	スケール高さ
+	Draft	下書き
+	In review	レビュー中
+	Approved	承認済み
+	Nothing to preview	プレビューするものがありません
+	No recipe folder	レシピフォルダーがありません
+	Open folder…	フォルダーを開く…
+	Search recipes	レシピを検索
+	Apply to selected clips	選択したクリップに適用
+	{n} recipes loaded.	{n} 件のレシピを読み込みました。
+	{n} files were refused (first: {file}: {code}).	{n} 個のファイルが拒否されました（最初: {file}: {code}）。
+	All categories	すべてのカテゴリ
+	All tags	すべてのタグ
+	{shown} of {total} recipes	{total} 件中 {shown} 件のレシピ
+	Select a recipe	レシピを選択してください
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	このレシピは {n} 個のクリップを次の順にアニメーションさせます: {names}。その数のクリップを選択してください。
+	The source text is valid; this is its preview. Apply uses the library recipe.	ソーステキストは有効です。これはそのプレビューです。適用にはライブラリのレシピが使われます。
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	システム設定（root）
 	System Settings (root)…	システム設定（root）…

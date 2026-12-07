@@ -5240,6 +5240,36 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Ricette
+	Opening	Apertura
+	Outro	Chiusura
+	Transition	Transizione
+	Typography	Tipografia
+	Camera	Telecamera
+	Rhythm	Ritmo
+	Interaction	Interazione
+	UI entrance	Ingresso dell’interfaccia
+	Data	Dati
+	Position X	Posizione X
+	Position Y	Posizione Y
+	Scale width	Larghezza della scala
+	Scale height	Altezza della scala
+	Draft	Bozza
+	In review	In revisione
+	Approved	Approvato
+	Nothing to preview	Nulla da visualizzare in anteprima
+	No recipe folder	Nessuna cartella di ricette
+	Open folder…	Apri cartella…
+	Search recipes	Cerca ricette
+	Apply to selected clips	Applica alle clip selezionate
+	{n} recipes loaded.	{n} ricette caricate.
+	{n} files were refused (first: {file}: {code}).	{n} file sono stati rifiutati (il primo: {file}: {code}).
+	All categories	Tutte le categorie
+	All tags	Tutte le etichette
+	{shown} of {total} recipes	{shown} di {total} ricette
+	Select a recipe	Seleziona una ricetta
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Questa ricetta anima {n} clip in quest’ordine: {names}. Seleziona altrettante clip.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Il testo sorgente è valido; questa è la sua anteprima. Applica usa la ricetta della libreria.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Impostazioni di sistema (root)
 	System Settings (root)…	Impostazioni di sistema (root)…

@@ -5242,6 +5242,36 @@ export.summary	Low	matala
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Reseptit
+	Opening	Alku
+	Outro	Loppu
+	Transition	Siirtymä
+	Typography	Typografia
+	Camera	Kamera
+	Rhythm	Rytmi
+	Interaction	Vuorovaikutus
+	UI entrance	Käyttöliittymän sisääntulo
+	Data	Data
+	Position X	Sijainti X
+	Position Y	Sijainti Y
+	Scale width	Skaalauksen leveys
+	Scale height	Skaalauksen korkeus
+	Draft	Luonnos
+	In review	Tarkistettavana
+	Approved	Hyväksytty
+	Nothing to preview	Ei esikatseltavaa
+	No recipe folder	Ei reseptikansiota
+	Open folder…	Avaa kansio…
+	Search recipes	Hae reseptejä
+	Apply to selected clips	Käytä valittuihin klippeihin
+	{n} recipes loaded.	{n} reseptiä ladattu.
+	{n} files were refused (first: {file}: {code}).	{n} tiedostoa hylättiin (ensimmäinen: {file}: {code}).
+	All categories	Kaikki luokat
+	All tags	Kaikki tunnisteet
+	{shown} of {total} recipes	{shown} / {total} reseptiä
+	Select a recipe	Valitse resepti
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Tämä resepti animoi {n} klippiä tässä järjestyksessä: {names}. Valitse niin monta klippiä.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Lähdeteksti on kelvollinen; tämä on sen esikatselu. Käytä-toiminto käyttää kirjaston reseptiä.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Järjestelmäasetukset (root)
 	System Settings (root)…	Järjestelmäasetukset (root)…

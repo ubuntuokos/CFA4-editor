@@ -23,9 +23,22 @@ time.
 
 Errors are `RecipeError { class, code, message, path }` with stable `RECIPE_*` codes.
 
-**Not here yet:** mapping steps onto the existing effect and keyframe system (F2), preview and cache
-(F3), the shared transaction and approval core (F4), the Qt6 browser (F5). Loading a recipe does not
-touch a project.
+**Where it is used.** F2 (`cfa4-motion`) fixed how a recipe maps onto the clip's own parameters; F5 turned
+that into the `recipe.*` engine commands (`crates/engine/src/recipes.rs`, protocol in
+`docs/control-protocol.md`) and the Qt6 Recipes panel (`python/cfa4_qt/panels/recipes.py`). Loading and
+previewing a recipe never touches a project; `recipe.apply` writes the clip's keyframes in one undo step.
+
+## Registered open items (F5)
+
+| Item | Status | Reason |
+|---|---|---|
+| Saving a recipe edited in the Source tab into the library folder | open, needs an owner decision | the panel previews edited text but writes no file; a user-made recipe would have to enter the library through the same import checks and the approval flow |
+| Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
+| A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
+| Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
+| A recipe library shipped with CFA4 | open | no recipe files are in the repository; the user picks a folder (the F1 licence checks decide what may enter it) |
+| Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
+| Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
 Tests: `cargo test -p cfa4-recipe` (acceptance tests, a deterministic mutation run of 4000 inputs
 and the folder-loading tests). Fuzz target: `recipe` in [`fuzz/`](../../fuzz/README.md).

@@ -5239,6 +5239,36 @@ export.summary	Low	低
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	配方
+	Opening	開場
+	Outro	片尾
+	Transition	轉場
+	Typography	排版
+	Camera	攝影機
+	Rhythm	節奏
+	Interaction	互動
+	UI entrance	介面進場
+	Data	資料
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	縮放寬度
+	Scale height	縮放高度
+	Draft	草稿
+	In review	審核中
+	Approved	已核准
+	Nothing to preview	沒有可預覽的內容
+	No recipe folder	沒有配方資料夾
+	Open folder…	開啟資料夾…
+	Search recipes	搜尋配方
+	Apply to selected clips	套用到所選剪輯
+	{n} recipes loaded.	已載入 {n} 個配方。
+	{n} files were refused (first: {file}: {code}).	已拒絕 {n} 個檔案（第一個：{file}：{code}）。
+	All categories	所有類別
+	All tags	所有標籤
+	{shown} of {total} recipes	{total} 個配方中的 {shown} 個
+	Select a recipe	選擇一個配方
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	此配方依下列順序為 {n} 個剪輯製作動畫：{names}。請選擇相同數量的剪輯。
+	The source text is valid; this is its preview. Apply uses the library recipe.	來源文字有效；這是它的預覽。「套用」會使用資料庫中的配方。
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	系統設定（root）
 	System Settings (root)…	系統設定（root）…

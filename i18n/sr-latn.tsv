@@ -5242,6 +5242,36 @@ export.summary	Low	nizak
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepti
+	Opening	Uvod
+	Outro	Završetak
+	Transition	Prelaz
+	Typography	Tipografija
+	Camera	Kamera
+	Rhythm	Ritam
+	Interaction	Interakcija
+	UI entrance	Ulaz interfejsa
+	Data	Podaci
+	Position X	Položaj X
+	Position Y	Položaj Y
+	Scale width	Širina razmere
+	Scale height	Visina razmere
+	Draft	Nacrt
+	In review	Na pregledu
+	Approved	Odobreno
+	Nothing to preview	Nema šta da se pregleda
+	No recipe folder	Nema fascikle sa receptima
+	Open folder…	Otvori fasciklu…
+	Search recipes	Pretraži recepte
+	Apply to selected clips	Primeni na izabrane klipove
+	{n} recipes loaded.	Učitano recepata: {n}.
+	{n} files were refused (first: {file}: {code}).	Odbijeno datoteka: {n} (prva: {file}: {code}).
+	All categories	Sve kategorije
+	All tags	Sve oznake
+	{shown} of {total} recipes	{shown} od {total} recepata
+	Select a recipe	Izaberite recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ovaj recept animira {n} klipova ovim redosledom: {names}. Izaberite toliko klipova.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Izvorni tekst je ispravan; ovo je njegov pregled. Primena koristi recept iz biblioteke.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Sistemska podešavanja (root)
 	System Settings (root)…	Sistemska podešavanja (root)…

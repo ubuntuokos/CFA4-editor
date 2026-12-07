@@ -5242,6 +5242,36 @@ export.summary	Low	төмен
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепттер
+	Opening	Кіріспе
+	Outro	Қорытынды
+	Transition	Ауысу
+	Typography	Типография
+	Camera	Камера
+	Rhythm	Ырғақ
+	Interaction	Әрекеттесу
+	UI entrance	Интерфейстің пайда болуы
+	Data	Деректер
+	Position X	X орны
+	Position Y	Y орны
+	Scale width	Масштаб ені
+	Scale height	Масштаб биіктігі
+	Draft	Жоба
+	In review	Қарауда
+	Approved	Бекітілген
+	Nothing to preview	Алдын ала қарайтын ештеңе жоқ
+	No recipe folder	Рецепт қалтасы жоқ
+	Open folder…	Қалтаны ашу…
+	Search recipes	Рецепттерді іздеу
+	Apply to selected clips	Таңдалған клиптерге қолдану
+	{n} recipes loaded.	{n} рецепт жүктелді.
+	{n} files were refused (first: {file}: {code}).	{n} файл қабылданбады (біріншісі: {file}: {code}).
+	All categories	Барлық санаттар
+	All tags	Барлық тегтер
+	{shown} of {total} recipes	{total} ішінен {shown} рецепт
+	Select a recipe	Рецепт таңдаңыз
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Бұл рецепт {n} клипті мына ретпен анимациялайды: {names}. Сонша клип таңдаңыз.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Бастапқы мәтін жарамды; бұл оның алдын ала көрінісі. Қолдану кітапханадағы рецептті пайдаланады.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Жүйе баптаулары (root)
 	System Settings (root)…	Жүйе баптаулары (root)…

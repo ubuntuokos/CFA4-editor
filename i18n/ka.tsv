@@ -5243,6 +5243,36 @@ export.summary	Low	დაბალი
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	რეცეპტები
+	Opening	გახსნა
+	Outro	დასასრული
+	Transition	გადასვლა
+	Typography	ტიპოგრაფია
+	Camera	კამერა
+	Rhythm	რიტმი
+	Interaction	ურთიერთქმედება
+	UI entrance	ინტერფეისის შემოსვლა
+	Data	მონაცემები
+	Position X	პოზიცია X
+	Position Y	პოზიცია Y
+	Scale width	მასშტაბის სიგანე
+	Scale height	მასშტაბის სიმაღლე
+	Draft	ჩანაწერი
+	In review	განხილვაში
+	Approved	დამტკიცებულია
+	Nothing to preview	გადასახედი არაფერია
+	No recipe folder	რეცეპტების საქაღალდე არ არის
+	Open folder…	საქაღალდის გახსნა…
+	Search recipes	რეცეპტების ძებნა
+	Apply to selected clips	არჩეულ კლიპებზე გამოყენება
+	{n} recipes loaded.	ჩაიტვირთა {n} რეცეპტი.
+	{n} files were refused (first: {file}: {code}).	უარყოფილია {n} ფაილი (პირველი: {file}: {code}).
+	All categories	ყველა კატეგორია
+	All tags	ყველა ტეგი
+	{shown} of {total} recipes	{shown} / {total} რეცეპტი
+	Select a recipe	აირჩიეთ რეცეპტი
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	ეს რეცეპტი ანიმაციას უკეთებს {n} კლიპს ამ თანმიმდევრობით: {names}. აირჩიეთ იმდენივე კლიპი.
+	The source text is valid; this is its preview. Apply uses the library recipe.	საწყისი ტექსტი სწორია; ეს მისი გადახედვაა. გამოყენება ბიბლიოთეკის რეცეპტს იყენებს.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	სისტემის პარამეტრები (root)
 	System Settings (root)…	სისტემის პარამეტრები (root)…
