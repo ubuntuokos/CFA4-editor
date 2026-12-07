@@ -60,6 +60,7 @@ fn test_scene(file: &std::path::Path, revision: u64) -> HostScene {
                 transform: Transform { x: 150.0, y: 10.0, rotation: 90.0, ..Default::default() },
             },
         ],
+        ..Default::default()
     }
 }
 
@@ -172,6 +173,7 @@ fn libobs_shows_the_same_scene_as_the_software_compositor() {
             picture: PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: 160, height: 90 },
             transform: Transform::default(),
         }],
+        ..Default::default()
     });
     let h = frame_of(&sup, 3);
     assert_eq!(rgb(&h, 80, 45), [0, 0, 255]);
@@ -234,6 +236,7 @@ fn title_over_video(min_program_fps: f64, min_shown_fps: f64) {
                 transform: Transform { x: 200.0, y: 800.0, scale_x: 10.0, scale_y: 10.0, ..Default::default() },
             },
         ],
+        ..Default::default()
     });
     let _ = frame_of(&sup, 1);
     // the player: a new feed frame every 1/60 s for 2 s

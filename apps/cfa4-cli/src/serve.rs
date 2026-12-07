@@ -1050,6 +1050,15 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         "live.studio.host.status" => Reply::ok(id, crate::serve_live::status()),
         "live.studio.host.stop" => Reply::ok(id, crate::serve_live::stop()),
+        // capture sources (S2): the devices the host's sound server offers, and how a source is doing
+        "live.studio.device.list" => match crate::serve_live::device_list(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "live.studio.source.status" => match crate::serve_live::source_status(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         "live.studio.frame" => match crate::serve_live::frame() {
             Ok((mut meta, bytes)) => match params.get("shm").and_then(Value::as_str) {
                 Some(ring) => match crate::serve_shm::put(ring, &bytes) {
