@@ -5871,6 +5871,34 @@
    "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionFinding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionLimits"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "captions.rs",
+   "name": "Rule"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
    "module": "catalog.rs",
    "name": "CheckInfo"
   },
@@ -13557,6 +13585,11 @@
    "from": "cfa4-qc/audio.rs",
    "item": "loudness",
    "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-qc/captions.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-qc/checks.rs",
