@@ -3422,6 +3422,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "ExternalProgramsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "Field"
   },
   {
@@ -3478,6 +3485,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "LocationsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "MediaAnalysisPrefs"
   },
   {
@@ -3514,6 +3528,13 @@
    "kind": "struct",
    "module": "settings.rs",
    "name": "PresetLabel"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "ProjectDefaultsPrefs"
   },
   {
    "class": "other",
@@ -3997,6 +4018,13 @@
    "kind": "enum",
    "module": "dcp_out.rs",
    "name": "DcpStereo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dvd_menu.rs",
+   "name": "DvdMenu"
   },
   {
    "class": "other",
@@ -10783,6 +10811,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/redline.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/relink.rs",
    "item": "MediaInfo",
    "to": "cfa4-media"
@@ -11030,6 +11063,11 @@
   {
    "from": "cfa4-engine/settings.rs",
    "item": "ParamValue",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/settings.rs",
+   "item": "SequenceSettings",
    "to": "cfa4-project"
   },
   {
