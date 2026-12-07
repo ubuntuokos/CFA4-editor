@@ -5171,6 +5171,8 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+	Difference Matte	తేడా మ్యాట్
+	Clean Plate	శుభ్రమైన నేపథ్యం
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, స్టీరియో 1-బిట్ DSD, 2.8224 MHz (SACD రేట్)
@@ -5465,3 +5467,53 @@ export.summary	Low	తక్కువ
 	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
 	Watch list (not installable):	వాచ్‌లిస్ట్ (ఇన్‌స్టాల్ చేయలేము):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	ఛానెల్ కాన్ఫిగరేషన్
+	Default Input {name} is not connected: recording from the system default.	డిఫాల్ట్ ఇన్‌పుట్ {name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ నుండి రికార్డ్ అవుతోంది.
+	Input	ఇన్‌పుట్
+	Input level: peak {peak}, RMS {rms}	ఇన్‌పుట్ స్థాయి: శిఖరం {peak}, RMS {rms}
+	Last detected: {time}	చివరిగా గుర్తించినది: {time}
+	Measuring {name} for 3 seconds…	{name}‌ను 3 సెకన్లు కొలుస్తోంది…
+	More than two output channels	రెండు కంటే ఎక్కువ అవుట్‌పుట్ ఛానెల్‌లు
+	No audio device found: playback is silent.	ఆడియో పరికరం కనుగొనబడలేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంది.
+	No connected device to test.	పరీక్షించడానికి కనెక్ట్ చేసిన పరికరం లేదు.
+	None found	ఏదీ కనుగొనబడలేదు
+	Not connected now. The setting is kept; the system default plays until it is back.	ప్రస్తుతం కనెక్ట్ కాలేదు. సెట్టింగ్ ఉంచబడుతుంది; అది తిరిగి వచ్చే వరకు సిస్టమ్ డిఫాల్ట్ ప్లే అవుతుంది.
+	Playback at 48 kHz, stereo, float	48 kHz, స్టీరియో, ఫ్లోట్‌లో ప్లేబ్యాక్
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	ప్లేబ్యాక్ మీడియా శాంపిల్ రేటులో నడుస్తుంది; బఫర్ సౌండ్ సర్వర్‌ను అనుసరిస్తుంది.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name}‌పై −18 dBFS వద్ద 1 kHz టోన్: ఎడమ అవుట్‌పుట్ {l}‌లో, తర్వాత కుడి అవుట్‌పుట్ {r}‌లో.
+	Preferred format	ప్రాధాన్య ఫార్మాట్
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio ప్రత్యామ్నాయం (ఇక్కడ PipeWire ప్రారంభం కాదు)
+	Reading the audio devices failed: {error}	ఆడియో పరికరాలను చదవడం విఫలమైంది: {error}
+	Recording	రికార్డింగ్
+	Sample formats	శాంపిల్ ఫార్మాట్‌లు
+	Sample rate	శాంపిల్ రేటు
+	Sound server: {server}	సౌండ్ సర్వర్: {server}
+	Stop playback to test a device.	పరికరాన్ని పరీక్షించడానికి ప్లేబ్యాక్ ఆపండి.
+	Test Audio Device	ఆడియో పరికరాన్ని పరీక్షించు
+	The device could not be opened.	పరికరాన్ని తెరవలేకపోయింది.
+	The device does not record float samples.	పరికరం ఫ్లోట్ శాంపిల్‌లను రికార్డ్ చేయదు.
+	The device does not take 48 kHz float.	పరికరం 48 kHz ఫ్లోట్‌ను అంగీకరించదు.
+	The test failed: {error}	పరీక్ష విఫలమైంది: {error}
+	offline	కనెక్ట్ కాలేదు
+	system default	సిస్టమ్ డిఫాల్ట్
+	used by CFA4	CFA4 ఉపయోగిస్తోంది
+	{name} is not connected: the system default is used.	{name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ ఉపయోగించబడుతుంది.
+	{outputs} output(s), {inputs} input(s) found	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-008 N
+	Available	అందుబాటులో ఉంది
+	Compressed RAM (zram)	కంప్రెస్డ్ RAM (zram)
+	Could not be read	చదవలేకపోయింది
+	Decoded frames held by CFA4	CFA4 ఉంచిన డీకోడ్ చేసిన ఫ్రేమ్‌లు
+	Memory limit (control group)	మెమరీ పరిమితి (కంట్రోల్ గ్రూప్)
+	Reading the memory failed: {error}	మెమరీని చదవడం విఫలమైంది: {error}
+	System memory	సిస్టమ్ మెమరీ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	ఫ్రేమ్ కాష్ ({budget}) CFA4 కంట్రోల్ గ్రూప్ మెమరీ పరిమితి ({limit}) కంటే పెద్దది.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	ఫ్రేమ్ కాష్ ({budget}) అందుబాటులో ఉన్న మెమరీ ({available})లో సగం కంటే ఎక్కువ.
+	Total	మొత్తం
+	{free} free of {total}	{total}లో {free} ఖాళీ
+	{stored} stored	{stored} నిల్వ చేయబడింది
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} అందుబాటులో; ఫ్రేమ్ కాష్ {budget}
+	{used} of {budget}	{used} / {budget}

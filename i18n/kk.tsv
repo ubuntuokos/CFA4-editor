@@ -5169,6 +5169,8 @@ export.summary	Low	төмен
 	{n} regions removed	Жойылған аймақтар: {n}
 	{n} silent regions, {s} s in all	Үнсіз аймақтар: {n}, барлығы {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, ұзақтығы {dur} с
+	Difference Matte	Айырма маскасы
+	Clean Plate	Таза фон
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1 биттік DSD, 2,8224 МГц (SACD жиілігі)
@@ -5463,3 +5465,53 @@ export.summary	Low	төмен
 	Upstream measurement	Бастапқы жобаның өлшеуі
 	Watch list (not installable):	Бақылау тізімі (орнатылмайды):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 кГц
+	Channel configuration	Арналар конфигурациясы
+	Default Input {name} is not connected: recording from the system default.	Әдепкі кіріс {name} қосылмаған: жазба жүйенің әдепкі кірісінен жүреді.
+	Input	Кіріс
+	Input level: peak {peak}, RMS {rms}	Кіріс деңгейі: шың {peak}, RMS {rms}
+	Last detected: {time}	Соңғы анықталған: {time}
+	Measuring {name} for 3 seconds…	{name} 3 секунд бойы өлшенуде…
+	More than two output channels	Екіден көп шығыс арнасы
+	No audio device found: playback is silent.	Аудио құрылғы табылмады: ойнату үнсіз.
+	No connected device to test.	Тексеру үшін қосылған құрылғы жоқ.
+	None found	Табылмады
+	Not connected now. The setting is kept; the system default plays until it is back.	Қазір қосылмаған. Баптау сақталады; құрылғы оралғанша жүйенің әдепкісі ойнайды.
+	Playback at 48 kHz, stereo, float	48 кГц, стерео, жылжымалы нүктелі ойнату
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Ойнату медианың дискреттеу жиілігімен жүреді; буфер дыбыс серверіне ілеседі.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} құрылғысында −18 dBFS деңгейіндегі 1 кГц үн: сол жақ {l} шығысында, содан кейін оң жақ {r} шығысында.
+	Preferred format	Қалаулы пішім
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio қосалқысы (PipeWire мұнда іске қосылмайды)
+	Reading the audio devices failed: {error}	Аудио құрылғыларды оқу сәтсіз аяқталды: {error}
+	Recording	Жазба
+	Sample formats	Үлгі пішімдері
+	Sample rate	Дискреттеу жиілігі
+	Sound server: {server}	Дыбыс сервері: {server}
+	Stop playback to test a device.	Құрылғыны тексеру үшін ойнатуды тоқтатыңыз.
+	Test Audio Device	Аудио құрылғыны тексеру
+	The device could not be opened.	Құрылғыны ашу мүмкін болмады.
+	The device does not record float samples.	Құрылғы жылжымалы нүктелі үлгілерді жазбайды.
+	The device does not take 48 kHz float.	Құрылғы 48 кГц жылжымалы нүктені қабылдамайды.
+	The test failed: {error}	Тексеру сәтсіз аяқталды: {error}
+	offline	қосылмаған
+	system default	жүйенің әдепкісі
+	used by CFA4	CFA4 пайдаланады
+	{name} is not connected: the system default is used.	{name} қосылмаған: жүйенің әдепкісі пайдаланылады.
+	{outputs} output(s), {inputs} input(s) found	{outputs} шығыс, {inputs} кіріс табылды
+# CFA4-SETTINGS-HW-008 N
+	Available	Қолжетімді
+	Compressed RAM (zram)	Сығылған RAM (zram)
+	Could not be read	Оқу мүмкін болмады
+	Decoded frames held by CFA4	CFA4 сақтаған декодталған кадрлар
+	Memory limit (control group)	Жад шегі (басқару тобы)
+	Reading the memory failed: {error}	Жадты оқу сәтсіз аяқталды: {error}
+	System memory	Жүйе жады
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кадр кэші ({budget}) CFA4 басқару тобының жад шегінен ({limit}) үлкен.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кадр кэші ({budget}) қолжетімді жадтың ({available}) жартысынан көп.
+	Total	Барлығы
+	{free} free of {total}	{total} ішінен {free} бос
+	{stored} stored	{stored} сақталған
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} қолжетімді; кадр кэші {budget}
+	{used} of {budget}	{used} / {budget}

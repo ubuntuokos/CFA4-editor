@@ -5121,6 +5121,34 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "ExternalRecord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Produced"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Retrieval"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "TosRef"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "find.rs",
    "name": "FindOp"
@@ -6461,6 +6489,20 @@
    "kind": "enum",
    "module": "lib.rs",
    "name": "Vendor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Memory"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Zram"
   },
   {
    "class": "other",
@@ -8086,6 +8128,11 @@
   {
    "from": "cfa4-cli/settings_cmd.rs",
    "item": "gpu_unlock",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "memory",
    "to": "cfa4-route"
   },
   {

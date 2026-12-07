@@ -5176,6 +5176,8 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	Difference Matte	差分マット
+	Clean Plate	クリーンプレート
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
@@ -5470,3 +5472,53 @@
 	Upstream measurement	アップストリームの測定
 	Watch list (not installable):	ウォッチリスト (インストール不可):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	チャンネル構成
+	Default Input {name} is not connected: recording from the system default.	既定の入力 {name} が接続されていません: システム既定から録音します。
+	Input	入力
+	Input level: peak {peak}, RMS {rms}	入力レベル: ピーク {peak}、RMS {rms}
+	Last detected: {time}	最終検出: {time}
+	Measuring {name} for 3 seconds…	{name} を 3 秒間測定しています…
+	More than two output channels	3 チャンネル以上の出力
+	No audio device found: playback is silent.	オーディオデバイスが見つかりません: 再生は無音です。
+	No connected device to test.	テストできる接続済みデバイスがありません。
+	None found	見つかりません
+	Not connected now. The setting is kept; the system default plays until it is back.	現在接続されていません。設定は保持され、戻るまではシステム既定で再生します。
+	Playback at 48 kHz, stereo, float	48 kHz、ステレオ、浮動小数点で再生
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	再生はメディアのサンプルレートで行われ、バッファはサウンドサーバーに従います。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} で −18 dBFS の 1 kHz トーン: 左を出力 {l}、次に右を出力 {r} に再生します。
+	Preferred format	推奨フォーマット
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio フォールバック (ここでは PipeWire を起動できません)
+	Reading the audio devices failed: {error}	オーディオデバイスの読み取りに失敗しました: {error}
+	Recording	録音
+	Sample formats	サンプル形式
+	Sample rate	サンプルレート
+	Sound server: {server}	サウンドサーバー: {server}
+	Stop playback to test a device.	デバイスをテストするには再生を停止してください。
+	Test Audio Device	オーディオデバイスをテスト
+	The device could not be opened.	デバイスを開けませんでした。
+	The device does not record float samples.	デバイスは浮動小数点サンプルを録音しません。
+	The device does not take 48 kHz float.	デバイスは 48 kHz 浮動小数点を受け付けません。
+	The test failed: {error}	テストに失敗しました: {error}
+	offline	未接続
+	system default	システム既定
+	used by CFA4	CFA4 が使用中
+	{name} is not connected: the system default is used.	{name} が接続されていません: システム既定を使用します。
+	{outputs} output(s), {inputs} input(s) found	出力 {outputs} 個、入力 {inputs} 個が見つかりました
+# CFA4-SETTINGS-HW-008 N
+	Available	使用可能
+	Compressed RAM (zram)	圧縮 RAM (zram)
+	Could not be read	読み取れません
+	Decoded frames held by CFA4	CFA4 が保持するデコード済みフレーム
+	Memory limit (control group)	メモリ上限 (コントロールグループ)
+	Reading the memory failed: {error}	メモリの読み取りに失敗しました: {error}
+	System memory	システムメモリ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	フレームキャッシュ ({budget}) が CFA4 のコントロールグループのメモリ上限 ({limit}) を超えています。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	フレームキャッシュ ({budget}) が使用可能なメモリ ({available}) の半分を超えています。
+	Total	合計
+	{free} free of {total}	{total} 中 {free} 空き
+	{stored} stored	{stored} 保存済み
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
+	{used} of {budget}	{used} / {budget}

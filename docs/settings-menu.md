@@ -161,6 +161,46 @@ discovery problems and the profile warnings; the Settings tab links to Control S
 Sync, which stay as they are. The Overview gets a Drawing Tablets row, and its Control Surfaces row
 becomes MIDI & Control Devices and opens that page.
 
+## Audio Hardware (CFA4-SETTINGS-HW-008 M)
+
+The Hardware & Devices page *Audio Hardware* is a device page. The list holds Qt's
+`QMediaDevices` outputs and inputs (it follows a USB sound card being plugged in and out), each marked
+"system default" and "used by CFA4"; a device named in the settings but not connected stays as an
+"offline" row, and the system default plays or records until it is back. The header shows the last
+detection, **Detect Again**, **Test** and a read-only **Sound server** line (PipeWire, the PulseAudio
+fallback with its reason, or none, from `audio_backend.probe`). Tabs: Details (description, id,
+direction, channels and sample rate min–max, sample formats, preferred format, channel configuration),
+Capabilities (48 kHz stereo float playback, 96 kHz, more than two output channels, recording),
+Settings (the CFA4 fields) and Diagnostics (a timestamped log with this session's "Audio output …"
+messages of the monitors). **Test** (also the command `settings.audioHardware.test`) plays a 1 kHz
+tone at −18 dBFS for 1 s on the left, then 1 s on the right output of the mapping on an output, and
+measures 3 s of peak and RMS level on an input; it changes nothing on the system and is off while the
+editor plays.
+
+The Settings tab leaves out the fields that have no effect in the Qt editor (`deviceClass`,
+`bufferSize`, `sampleRate`, `forceDocumentRate`; they stay in the schema for the egui window) and says
+instead that playback runs at the sample rate of the media and the buffer follows the sound server.
+`defaultInput` is what Voice-Over records from when its own source is the default (a device that is
+not connected falls back to the system default and says so). `mapLeft` / `mapRight` take effect on an
+output with more than two channels: the monitors open it with all its channels and put the left and
+right on the mapped ones (the others are silent); a two-channel device keeps the stereo path, and a
+channel past the device's count falls back to 1–2. The Overview's Audio Hardware row counts the
+outputs and inputs and warns about a configured device that is not connected.
+
+## Memory (CFA4-SETTINGS-HW-008 N)
+
+*Hardware & Devices ▸ Memory* is a device page with one device, the system memory. The engine's
+`hardware.memory` (`cfa4_route::memory`; asked when the page or the Overview opens and on Detect
+Again, never polled) reads `/proc/meminfo` (total, available, swap), the zram devices
+(`/sys/block/zram*`: size, stored data and compression ratio) and the smallest `memory.max` of
+CFA4's own cgroup v2 and its parents; a missing or damaged value is "not known". Tabs: Details
+(those values and the decoded frames CFA4 holds against the frame cache budget), Settings
+(`memory.frameCacheMb`; `memory.ramReservedGb` acts nowhere and is left out, D7) and Diagnostics (the
+engine's notes). When the frame cache budget is more than half of the available memory or larger
+than the cgroup limit, the page and the Overview's Memory row (total and available memory, the
+budget) say so; nothing is changed automatically. An engine without `hardware.memory` shows "Could
+not be read" and the Overview keeps its old summary. VRAM is on the Accelerators page.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -219,7 +259,11 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
 `settings.tablets.status|refresh|details|capabilities|log`,
 `settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,
-`settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`.
+`settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`,
+`settings.audio.devices`, `settings.audio.devices.list|tabs|empty`, `settings.audio.devices.tab.<key>`,
+`settings.audio.refresh|test|backend|detected|details|capabilities|result|log`,
+`settings.memory.devices`, `settings.memory.devices.list|tabs`, `settings.memory.devices.tab.<key>`,
+`settings.memory.refresh|detected|warning|details|log`.
 
 ## Tests
 

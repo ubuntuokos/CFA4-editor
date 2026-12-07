@@ -5168,6 +5168,8 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	Difference Matte	Fark Matı
+	Clean Plate	Temiz Plaka
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bit DSD, 2,8224 MHz (SACD hızı)
@@ -5462,3 +5464,53 @@ export.summary	Low	düşük
 	Upstream measurement	Üst proje ölçümü
 	Watch list (not installable):	İzleme listesi (kurulamaz):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanal yapılandırması
+	Default Input {name} is not connected: recording from the system default.	Varsayılan giriş {name} bağlı değil: sistem varsayılanından kaydediliyor.
+	Input	Giriş
+	Input level: peak {peak}, RMS {rms}	Giriş seviyesi: tepe {peak}, RMS {rms}
+	Last detected: {time}	Son algılama: {time}
+	Measuring {name} for 3 seconds…	{name} 3 saniye ölçülüyor…
+	More than two output channels	İkiden fazla çıkış kanalı
+	No audio device found: playback is silent.	Ses aygıtı bulunamadı: oynatma sessiz.
+	No connected device to test.	Test edilecek bağlı aygıt yok.
+	None found	Bulunamadı
+	Not connected now. The setting is kept; the system default plays until it is back.	Şu anda bağlı değil. Ayar korunur; geri gelene kadar sistem varsayılanı çalar.
+	Playback at 48 kHz, stereo, float	48 kHz, stereo, kayan noktalı oynatma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Oynatma medyanın örnekleme hızında çalışır; arabellek ses sunucusunu izler.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} üzerinde −18 dBFS seviyesinde 1 kHz ton: sol {l}. çıkışta, ardından sağ {r}. çıkışta.
+	Preferred format	Tercih edilen biçim
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio yedeği (PipeWire burada başlayamıyor)
+	Reading the audio devices failed: {error}	Ses aygıtları okunamadı: {error}
+	Recording	Kayıt
+	Sample formats	Örnek biçimleri
+	Sample rate	Örnekleme hızı
+	Sound server: {server}	Ses sunucusu: {server}
+	Stop playback to test a device.	Bir aygıtı test etmek için oynatmayı durdurun.
+	Test Audio Device	Ses aygıtını test et
+	The device could not be opened.	Aygıt açılamadı.
+	The device does not record float samples.	Aygıt kayan noktalı örnek kaydetmiyor.
+	The device does not take 48 kHz float.	Aygıt 48 kHz kayan noktayı kabul etmiyor.
+	The test failed: {error}	Test başarısız oldu: {error}
+	offline	bağlı değil
+	system default	sistem varsayılanı
+	used by CFA4	CFA4 kullanıyor
+	{name} is not connected: the system default is used.	{name} bağlı değil: sistem varsayılanı kullanılıyor.
+	{outputs} output(s), {inputs} input(s) found	{outputs} çıkış, {inputs} giriş bulundu
+# CFA4-SETTINGS-HW-008 N
+	Available	Kullanılabilir
+	Compressed RAM (zram)	Sıkıştırılmış RAM (zram)
+	Could not be read	Okunamadı
+	Decoded frames held by CFA4	CFA4'ün tuttuğu çözülmüş kareler
+	Memory limit (control group)	Bellek sınırı (denetim grubu)
+	Reading the memory failed: {error}	Bellek okunamadı: {error}
+	System memory	Sistem belleği
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kare önbelleği ({budget}), CFA4 denetim grubunun bellek sınırından ({limit}) büyük.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kare önbelleği ({budget}), kullanılabilir belleğin ({available}) yarısından fazla.
+	Total	Toplam
+	{free} free of {total}	{total} içinde {free} boş
+	{stored} stored	{stored} depolanmış
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} kullanılabilir; kare önbelleği {budget}
+	{used} of {budget}	{used} / {budget}

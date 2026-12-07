@@ -5167,6 +5167,8 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	Difference Matte	Mặt nạ chênh lệch
+	Clean Plate	Nền sạch
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1 bit stereo ở 2,8224 MHz (tần số SACD)
@@ -5461,3 +5463,53 @@ export.summary	Low	thấp
 	Upstream measurement	Phép đo của dự án gốc
 	Watch list (not installable):	Danh sách theo dõi (không thể cài đặt):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Cấu hình kênh
+	Default Input {name} is not connected: recording from the system default.	Đầu vào mặc định {name} chưa được kết nối: đang ghi từ đầu vào mặc định của hệ thống.
+	Input	Đầu vào
+	Input level: peak {peak}, RMS {rms}	Mức đầu vào: đỉnh {peak}, RMS {rms}
+	Last detected: {time}	Phát hiện lần cuối: {time}
+	Measuring {name} for 3 seconds…	Đang đo {name} trong 3 giây…
+	More than two output channels	Hơn hai kênh đầu ra
+	No audio device found: playback is silent.	Không tìm thấy thiết bị âm thanh: phát lại bị im lặng.
+	No connected device to test.	Không có thiết bị nào được kết nối để kiểm tra.
+	None found	Không tìm thấy
+	Not connected now. The setting is kept; the system default plays until it is back.	Hiện chưa kết nối. Thiết lập được giữ lại; thiết bị mặc định của hệ thống phát cho đến khi nó quay lại.
+	Playback at 48 kHz, stereo, float	Phát ở 48 kHz, stereo, dấu phẩy động
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Phát lại theo tần số lấy mẫu của nội dung; bộ đệm theo máy chủ âm thanh.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Âm 1 kHz ở −18 dBFS trên {name}: trái ở đầu ra {l}, sau đó phải ở đầu ra {r}.
+	Preferred format	Định dạng ưu tiên
+	PulseAudio fallback (PipeWire cannot start here)	Dự phòng PulseAudio (PipeWire không thể khởi động ở đây)
+	Reading the audio devices failed: {error}	Đọc thiết bị âm thanh thất bại: {error}
+	Recording	Ghi âm
+	Sample formats	Định dạng mẫu
+	Sample rate	Tần số lấy mẫu
+	Sound server: {server}	Máy chủ âm thanh: {server}
+	Stop playback to test a device.	Dừng phát để kiểm tra thiết bị.
+	Test Audio Device	Kiểm tra thiết bị âm thanh
+	The device could not be opened.	Không thể mở thiết bị.
+	The device does not record float samples.	Thiết bị không ghi mẫu dấu phẩy động.
+	The device does not take 48 kHz float.	Thiết bị không nhận 48 kHz dấu phẩy động.
+	The test failed: {error}	Kiểm tra thất bại: {error}
+	offline	chưa kết nối
+	system default	mặc định của hệ thống
+	used by CFA4	CFA4 đang dùng
+	{name} is not connected: the system default is used.	{name} chưa được kết nối: dùng thiết bị mặc định của hệ thống.
+	{outputs} output(s), {inputs} input(s) found	Tìm thấy {outputs} đầu ra, {inputs} đầu vào
+# CFA4-SETTINGS-HW-008 N
+	Available	Khả dụng
+	Compressed RAM (zram)	RAM nén (zram)
+	Could not be read	Không thể đọc
+	Decoded frames held by CFA4	Khung hình đã giải mã CFA4 đang giữ
+	Memory limit (control group)	Giới hạn bộ nhớ (nhóm điều khiển)
+	Reading the memory failed: {error}	Đọc bộ nhớ thất bại: {error}
+	System memory	Bộ nhớ hệ thống
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Bộ đệm khung hình ({budget}) lớn hơn giới hạn bộ nhớ của nhóm điều khiển CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Bộ đệm khung hình ({budget}) lớn hơn một nửa bộ nhớ khả dụng ({available}).
+	Total	Tổng
+	{free} free of {total}	{free} trống trên {total}
+	{stored} stored	{stored} đã lưu
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} khả dụng; bộ đệm khung hình {budget}
+	{used} of {budget}	{used} trên {budget}

@@ -355,7 +355,7 @@ class MainWindow(QMainWindow):
             mon.attach_settings(self.settings)
             self.tools.tool_selected.connect(lambda tool, m=mon: m.view.set_hand(tool == "hand"))
             mon.run.connect(self.run_preset)
-            mon.message.connect(lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000)))
+            mon.message.connect(lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000), self._audio_message(m)))
             mon.status.connect(lambda m: self.statusBar().showMessage(m, 6000))
             mon.program_peer = self.monitor
         self.meters = AudioMetersPanel(self)
@@ -492,6 +492,7 @@ class MainWindow(QMainWindow):
         self.timecode_sync = TimecodeSyncLink(engine, self.monitor, self)
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
         self._tc_devices: dict[str, Any] = {}
+        self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
         self.statusBar().addPermanentWidget(self.status_engine)
         self._card_watch()
         self._show_tool_hint("selection")
@@ -1036,6 +1037,7 @@ class MainWindow(QMainWindow):
             ("help.revealLogFiles", N_("Reveal Log Files…"), ["Help"], ""),
             ("help.systemCompatibilityReport", N_("System Compatibility Report…"), ["Help"], ""),
             ("sequence.profilesDialog", N_("Sequence Profiles…"), ["Sequence"], ""),
+            ("settings.audioHardware.test", N_("Test Audio Device"), [], ""),
             *((cid, dock_commands.LABELS[cid], [], "") for cid in dock_commands.COMMANDS),
             *((cid, label, ["View"], "") for cid, label in GUIDE_COMMANDS.items()),
             ("view.compare.setReference", N_("Set Comparison Reference"), [], ""),
@@ -1936,6 +1938,10 @@ class MainWindow(QMainWindow):
         self.refresh_timecode_devices()  # for the next opening too: the reply comes after this one
         dialog = PreferencesDialog(self, self.engine, page, devices=self.audio_devices, memory=self.memory_usage,
                                    commands=self.surface_commands, section=section, browse=self.browse_to)
+        # Audio Hardware (CFA4-SETTINGS-HW-008 M): Test is off while the editor plays; this session's
+        # audio output messages go to its Diagnostics tab
+        dialog.audio.busy = lambda: bool(self.monitor.playing or self.source_monitor.playing)
+        dialog.audio.log.extend(self.audio_session_log)
         dialog.applied.connect(self._settings_applied)
         dialog.finished.connect(self._settings_closed)
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -1943,6 +1949,18 @@ class MainWindow(QMainWindow):
         self.last_dialog = dialog
         dialog.open()
         return dialog
+
+    def _audio_message(self, text: str) -> None:
+        """Keep the monitors' audio output messages of this session for Settings ▸ Audio Hardware."""
+        if text in (tr("Audio output failed: playing without sound (check Settings ▸ Audio Hardware)"),
+                    tr("Audio output is not responding: playing without sound (check Settings ▸ Audio Hardware)")):
+            self.audio_session_log.append(f"{time.strftime('%H:%M:%S')}  {text}")
+            del self.audio_session_log[:-50]
+
+    def test_audio_device(self) -> None:
+        """``settings.audioHardware.test``: Settings ▸ Audio Hardware, testing the device CFA4 plays through."""
+        dialog = self.open_settings("audioHardware")
+        dialog.audio.test()
 
     def browse_to(self, path: str) -> None:
         """Show the Media Browser on ``path`` (Settings ▸ Cameras & Card Readers ▸ Open in Media Browser)."""
@@ -2002,10 +2020,20 @@ class MainWindow(QMainWindow):
 
         def got(result: Any, _data: bytes | None) -> None:
             value = result.get("value", result) if isinstance(result, dict) else None
-            name = str(value.get("defaultOutput") or "") if isinstance(value, dict) else ""
-            self.monitor.set_audio_output(name)
-            self.source_monitor.set_audio_output(name)
+            value = value if isinstance(value, dict) else {}
+            name = str(value.get("defaultOutput") or "")
+
+            def channel(key: str, default: int) -> int:
+                v = value.get(key)
+                return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 64 else default
+
+            # Output Mapping on devices with more than two channels (CFA4-SETTINGS-HW-008 D4)
+            mapping = (channel("mapLeft", 0), channel("mapRight", 1))
+            self.monitor.set_audio_output(name, mapping)
+            self.source_monitor.set_audio_output(name, mapping)
             self.tts.audio_output = name
+            # Default Input: what the voice-over's "Default" records from (D3)
+            self.voiceover.preferred_input = str(value.get("defaultInput") or "")
 
         self.engine.execute("prefs.get", {"key": "audioHardware"}, on_reply=got)
 
@@ -2410,6 +2438,10 @@ class MainWindow(QMainWindow):
 
     def ui_command(self, cid: str, params: dict[str, Any] | None = None) -> bool:
         """egui's UI commands (voice-over, multi-camera, docking, …): True when ``cid`` was one."""
+        if cid == "settings.audioHardware.test":
+            # Settings ▸ Audio Hardware ▸ Test (CFA4-SETTINGS-HW-008 M)
+            self.test_audio_device()
+            return True
         if cid == "live.window" and not params:
             # Graphics and Titles ▸ Live Graphics…: the Live window
             self.open_live()

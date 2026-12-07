@@ -5177,6 +5177,8 @@
 	{n} regions removed	{n} regiões removidas
 	{n} silent regions, {s} s in all	{n} regiões silenciosas, {s} s no total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duração
+	Difference Matte	Matte de diferença
+	Clean Plate	Plano limpo
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (taxa do SACD)
@@ -5471,3 +5473,53 @@
 	Upstream measurement	Medição do projeto original
 	Watch list (not installable):	Lista de observação (não instalável):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Configuração de canais
+	Default Input {name} is not connected: recording from the system default.	A entrada padrão {name} não está conectada: gravando pelo padrão do sistema.
+	Input	Entrada
+	Input level: peak {peak}, RMS {rms}	Nível de entrada: pico {peak}, RMS {rms}
+	Last detected: {time}	Última detecção: {time}
+	Measuring {name} for 3 seconds…	Medindo {name} por 3 segundos…
+	More than two output channels	Mais de dois canais de saída
+	No audio device found: playback is silent.	Nenhum dispositivo de áudio encontrado: a reprodução está muda.
+	No connected device to test.	Nenhum dispositivo conectado para testar.
+	None found	Nenhum encontrado
+	Not connected now. The setting is kept; the system default plays until it is back.	Não conectado agora. A configuração é mantida; o padrão do sistema toca até que ele volte.
+	Playback at 48 kHz, stereo, float	Reprodução a 48 kHz, estéreo, ponto flutuante
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	A reprodução segue a taxa de amostragem da mídia; o buffer segue o servidor de som.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tom de 1 kHz a −18 dBFS em {name}: esquerdo na saída {l}, depois direito na saída {r}.
+	Preferred format	Formato preferido
+	PulseAudio fallback (PipeWire cannot start here)	Alternativa PulseAudio (o PipeWire não pode iniciar aqui)
+	Reading the audio devices failed: {error}	Falha ao ler os dispositivos de áudio: {error}
+	Recording	Gravação
+	Sample formats	Formatos de amostra
+	Sample rate	Taxa de amostragem
+	Sound server: {server}	Servidor de som: {server}
+	Stop playback to test a device.	Pare a reprodução para testar um dispositivo.
+	Test Audio Device	Testar dispositivo de áudio
+	The device could not be opened.	Não foi possível abrir o dispositivo.
+	The device does not record float samples.	O dispositivo não grava amostras em ponto flutuante.
+	The device does not take 48 kHz float.	O dispositivo não aceita 48 kHz em ponto flutuante.
+	The test failed: {error}	O teste falhou: {error}
+	offline	desconectado
+	system default	padrão do sistema
+	used by CFA4	usado pelo CFA4
+	{name} is not connected: the system default is used.	{name} não está conectado: o padrão do sistema é usado.
+	{outputs} output(s), {inputs} input(s) found	{outputs} saída(s), {inputs} entrada(s) encontradas
+# CFA4-SETTINGS-HW-008 N
+	Available	Disponível
+	Compressed RAM (zram)	RAM comprimida (zram)
+	Could not be read	Não foi possível ler
+	Decoded frames held by CFA4	Quadros decodificados mantidos pelo CFA4
+	Memory limit (control group)	Limite de memória (grupo de controle)
+	Reading the memory failed: {error}	Falha ao ler a memória: {error}
+	System memory	Memória do sistema
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	O cache de quadros ({budget}) é maior que o limite de memória do grupo de controle do CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	O cache de quadros ({budget}) é mais da metade da memória disponível ({available}).
+	Total	Total
+	{free} free of {total}	{free} livres de {total}
+	{stored} stored	{stored} armazenados
+	{total} RAM	{total} de RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponíveis; cache de quadros {budget}
+	{used} of {budget}	{used} de {budget}

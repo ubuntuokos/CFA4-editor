@@ -5169,6 +5169,8 @@ export.summary	Low	madal
 	{n} regions removed	{n} piirkonda eemaldatud
 	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s
+	Difference Matte	Erinevusmask
+	Clean Plate	Puhas taust
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitine DSD 2,8224 MHz juures (SACD sagedus)
@@ -5463,3 +5465,53 @@ export.summary	Low	madal
 	Upstream measurement	Lähteprojekti mõõtmine
 	Watch list (not installable):	Jälgimisloend (pole paigaldatav):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalite konfiguratsioon
+	Default Input {name} is not connected: recording from the system default.	Vaikesisend {name} pole ühendatud: salvestatakse süsteemi vaikesisendist.
+	Input	Sisend
+	Input level: peak {peak}, RMS {rms}	Sisendi tase: tipp {peak}, RMS {rms}
+	Last detected: {time}	Viimati tuvastatud: {time}
+	Measuring {name} for 3 seconds…	Seadme {name} mõõtmine 3 sekundit…
+	More than two output channels	Rohkem kui kaks väljundkanalit
+	No audio device found: playback is silent.	Heliseadet ei leitud: taasesitus on vaikne.
+	No connected device to test.	Testimiseks pole ühendatud seadet.
+	None found	Ei leitud
+	Not connected now. The setting is kept; the system default plays until it is back.	Praegu pole ühendatud. Seadistus säilib; kuni seade naaseb, mängib süsteemi vaikeseade.
+	Playback at 48 kHz, stereo, float	Taasesitus 48 kHz, stereo, ujukoma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Taasesitus järgib meedia diskreetimissagedust; puhver järgib heliserverit.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz toon −18 dBFS juures seadmes {name}: vasak väljundis {l}, siis parem väljundis {r}.
+	Preferred format	Eelistatud vorming
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio varulahendus (PipeWire ei saa siin käivituda)
+	Reading the audio devices failed: {error}	Heliseadmete lugemine ebaõnnestus: {error}
+	Recording	Salvestamine
+	Sample formats	Näidiste vormingud
+	Sample rate	Diskreetimissagedus
+	Sound server: {server}	Heliserver: {server}
+	Stop playback to test a device.	Seadme testimiseks peatage taasesitus.
+	Test Audio Device	Testi heliseadet
+	The device could not be opened.	Seadet ei saanud avada.
+	The device does not record float samples.	Seade ei salvesta ujukomanäidiseid.
+	The device does not take 48 kHz float.	Seade ei võta vastu 48 kHz ujukomasignaali.
+	The test failed: {error}	Test ebaõnnestus: {error}
+	offline	pole ühendatud
+	system default	süsteemi vaikeseade
+	used by CFA4	CFA4 kasutab
+	{name} is not connected: the system default is used.	{name} pole ühendatud: kasutatakse süsteemi vaikeseadet.
+	{outputs} output(s), {inputs} input(s) found	Leiti väljundeid: {outputs}, sisendeid: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Saadaval
+	Compressed RAM (zram)	Tihendatud RAM (zram)
+	Could not be read	Ei saanud lugeda
+	Decoded frames held by CFA4	CFA4 hoitud dekodeeritud kaadrid
+	Memory limit (control group)	Mälupiirang (kontrollrühm)
+	Reading the memory failed: {error}	Mälu lugemine ebaõnnestus: {error}
+	System memory	Süsteemimälu
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kaadripuhver ({budget}) on suurem kui CFA4 kontrollrühma mälupiirang ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kaadripuhver ({budget}) on üle poole saadaolevast mälust ({available}).
+	Total	Kokku
+	{free} free of {total}	{free} vaba, kokku {total}
+	{stored} stored	{stored} salvestatud
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} saadaval; kaadripuhver {budget}
+	{used} of {budget}	{used} / {budget}

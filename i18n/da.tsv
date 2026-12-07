@@ -5169,6 +5169,8 @@ export.summary	Low	lav
 	{n} regions removed	{n} områder fjernet
 	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Difference Matte	Forskelsmaske
+	Clean Plate	Ren plade
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bit DSD ved 2,8224 MHz (SACD-frekvens)
@@ -5463,3 +5465,53 @@ export.summary	Low	lav
 	Upstream measurement	Upstream-måling
 	Watch list (not installable):	Overvågningsliste (kan ikke installeres):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardindgangen {name} er ikke tilsluttet: optager fra systemets standard.
+	Input	Indgang
+	Input level: peak {peak}, RMS {rms}	Indgangsniveau: top {peak}, RMS {rms}
+	Last detected: {time}	Sidst registreret: {time}
+	Measuring {name} for 3 seconds…	Måler {name} i 3 sekunder…
+	More than two output channels	Mere end to udgangskanaler
+	No audio device found: playback is silent.	Ingen lydenhed fundet: afspilningen er lydløs.
+	No connected device to test.	Ingen tilsluttet enhed at teste.
+	None found	Ingen fundet
+	Not connected now. The setting is kept; the system default plays until it is back.	Ikke tilsluttet nu. Indstillingen bevares; systemets standard spiller, indtil enheden er tilbage.
+	Playback at 48 kHz, stereo, float	Afspilning ved 48 kHz, stereo, flydende komma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Afspilningen følger mediets samplingsfrekvens; bufferen følger lydserveren.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-tone ved −18 dBFS på {name}: venstre på udgang {l}, derefter højre på udgang {r}.
+	Preferred format	Foretrukket format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-reserve (PipeWire kan ikke starte her)
+	Reading the audio devices failed: {error}	Læsning af lydenhederne mislykkedes: {error}
+	Recording	Optagelse
+	Sample formats	Sampleformater
+	Sample rate	Samplingsfrekvens
+	Sound server: {server}	Lydserver: {server}
+	Stop playback to test a device.	Stop afspilningen for at teste en enhed.
+	Test Audio Device	Test lydenhed
+	The device could not be opened.	Enheden kunne ikke åbnes.
+	The device does not record float samples.	Enheden optager ikke samples med flydende komma.
+	The device does not take 48 kHz float.	Enheden modtager ikke 48 kHz med flydende komma.
+	The test failed: {error}	Testen mislykkedes: {error}
+	offline	ikke tilsluttet
+	system default	systemets standard
+	used by CFA4	bruges af CFA4
+	{name} is not connected: the system default is used.	{name} er ikke tilsluttet: systemets standard bruges.
+	{outputs} output(s), {inputs} input(s) found	{outputs} udgang(e), {inputs} indgang(e) fundet
+# CFA4-SETTINGS-HW-008 N
+	Available	Tilgængelig
+	Compressed RAM (zram)	Komprimeret RAM (zram)
+	Could not be read	Kunne ikke læses
+	Decoded frames held by CFA4	Afkodede billeder, som CFA4 holder
+	Memory limit (control group)	Hukommelsesgrænse (kontrolgruppe)
+	Reading the memory failed: {error}	Læsning af hukommelsen mislykkedes: {error}
+	System memory	Systemhukommelse
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Billedcachen ({budget}) er større end hukommelsesgrænsen for CFA4's kontrolgruppe ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Billedcachen ({budget}) er mere end halvdelen af den tilgængelige hukommelse ({available}).
+	Total	I alt
+	{free} free of {total}	{free} ledig af {total}
+	{stored} stored	{stored} lagret
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tilgængelig; billedcache {budget}
+	{used} of {budget}	{used} af {budget}

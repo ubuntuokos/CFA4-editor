@@ -5167,6 +5167,8 @@
 	{n} regions removed	{n} regioni rimosse
 	{n} silent regions, {s} s in all	{n} regioni silenziose, {s} s in tutto
 	{n}: {start} s, {dur} s long	{n}: {start} s, durata {dur} s
+	Difference Matte	Matte per differenza
+	Clean Plate	Sfondo pulito
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1 bit stereo a 2,8224 MHz (frequenza SACD)
@@ -5461,3 +5463,53 @@
 	Upstream measurement	Misura upstream
 	Watch list (not installable):	Elenco di osservazione (non installabile):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Configurazione dei canali
+	Default Input {name} is not connected: recording from the system default.	L’ingresso predefinito {name} non è collegato: si registra da quello predefinito di sistema.
+	Input	Ingresso
+	Input level: peak {peak}, RMS {rms}	Livello d’ingresso: picco {peak}, RMS {rms}
+	Last detected: {time}	Ultimo rilevamento: {time}
+	Measuring {name} for 3 seconds…	Misurazione di {name} per 3 secondi…
+	More than two output channels	Più di due canali di uscita
+	No audio device found: playback is silent.	Nessun dispositivo audio trovato: la riproduzione è muta.
+	No connected device to test.	Nessun dispositivo collegato da testare.
+	None found	Nessuno trovato
+	Not connected now. The setting is kept; the system default plays until it is back.	Non collegato ora. L’impostazione resta; suona il predefinito di sistema finché non torna.
+	Playback at 48 kHz, stereo, float	Riproduzione a 48 kHz, stereo, virgola mobile
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	La riproduzione segue la frequenza di campionamento del media; il buffer segue il server audio.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tono a 1 kHz a −18 dBFS su {name}: sinistro sull’uscita {l}, poi destro sull’uscita {r}.
+	Preferred format	Formato preferito
+	PulseAudio fallback (PipeWire cannot start here)	Ripiego PulseAudio (PipeWire qui non si avvia)
+	Reading the audio devices failed: {error}	Lettura dei dispositivi audio non riuscita: {error}
+	Recording	Registrazione
+	Sample formats	Formati dei campioni
+	Sample rate	Frequenza di campionamento
+	Sound server: {server}	Server audio: {server}
+	Stop playback to test a device.	Ferma la riproduzione per testare un dispositivo.
+	Test Audio Device	Testa dispositivo audio
+	The device could not be opened.	Impossibile aprire il dispositivo.
+	The device does not record float samples.	Il dispositivo non registra campioni in virgola mobile.
+	The device does not take 48 kHz float.	Il dispositivo non accetta 48 kHz in virgola mobile.
+	The test failed: {error}	Test non riuscito: {error}
+	offline	non collegato
+	system default	predefinito di sistema
+	used by CFA4	usato da CFA4
+	{name} is not connected: the system default is used.	{name} non è collegato: si usa il predefinito di sistema.
+	{outputs} output(s), {inputs} input(s) found	{outputs} uscita/e, {inputs} ingresso/i trovati
+# CFA4-SETTINGS-HW-008 N
+	Available	Disponibile
+	Compressed RAM (zram)	RAM compressa (zram)
+	Could not be read	Impossibile leggere
+	Decoded frames held by CFA4	Fotogrammi decodificati tenuti da CFA4
+	Memory limit (control group)	Limite di memoria (gruppo di controllo)
+	Reading the memory failed: {error}	Lettura della memoria non riuscita: {error}
+	System memory	Memoria di sistema
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	La cache dei fotogrammi ({budget}) supera il limite di memoria del gruppo di controllo di CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	La cache dei fotogrammi ({budget}) è più della metà della memoria disponibile ({available}).
+	Total	Totale
+	{free} free of {total}	{free} liberi su {total}
+	{stored} stored	{stored} memorizzati
+	{total} RAM	{total} di RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} di RAM, {available} disponibili; cache dei fotogrammi {budget}
+	{used} of {budget}	{used} di {budget}

@@ -19,6 +19,7 @@ else:
 
 from cfa4_qt.panels.device_page import DeviceEntry, DevicePage, rows_widget  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
+from cfa4_qt.panels.settings_audio import AudioDevice  # noqa: E402
 
 from test_qt_settings_hardware import CODECS, HARDWARE  # noqa: E402
 from test_qt_settings_system import components  # noqa: E402
@@ -73,7 +74,7 @@ def audio() -> dict[str, Any]:
 
 
 def test_the_overview_summarises_every_page_and_opens_it(app: Any) -> None:
-    d = PreferencesDialog(None, StubEngine(), "hardwareOverview", devices=audio)
+    d = PreferencesDialog(None, StubEngine(), "hardwareOverview", devices=audio, audio=lambda: [AudioDevice("hw0", "Built-in Audio", True, True)])
     assert ("surface.devices", {}) in d.engine.sent and ("system.components", {}) in d.engine.sent
 
     def summary(page: str) -> str:
@@ -97,7 +98,7 @@ def test_the_overview_summarises_every_page_and_opens_it(app: Any) -> None:
 
 
 def test_the_overview_warns_about_silence(app: Any) -> None:
-    d = PreferencesDialog(None, StubEngine({"devices": []}), "hardwareOverview", devices=lambda: {"outputs": [], "inputs": []})
+    d = PreferencesDialog(None, StubEngine({"devices": []}), "hardwareOverview", devices=lambda: {"outputs": [], "inputs": []}, audio=list)
     assert "silent" in find(d, QtWidgets.QLabel, "settings.overview.audioHardware.warning").text()
     assert find(d, QtWidgets.QLabel, "settings.overview.midi.summary").text() == "No control surface connected."
     d.close()

@@ -5169,6 +5169,8 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	Difference Matte	Μάσκα διαφοράς
+	Clean Plate	Καθαρό υπόβαθρο
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, στερεοφωνικό DSD 1 bit στα 2,8224 MHz (ρυθμός SACD)
@@ -5463,3 +5465,53 @@ export.summary	Low	χαμηλή
 	Upstream measurement	Μέτρηση του αρχικού έργου
 	Watch list (not installable):	Λίστα παρακολούθησης (δεν εγκαθίσταται):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Διαμόρφωση καναλιών
+	Default Input {name} is not connected: recording from the system default.	Η προεπιλεγμένη είσοδος {name} δεν είναι συνδεδεμένη: γίνεται εγγραφή από την προεπιλογή του συστήματος.
+	Input	Είσοδος
+	Input level: peak {peak}, RMS {rms}	Στάθμη εισόδου: κορυφή {peak}, RMS {rms}
+	Last detected: {time}	Τελευταίος εντοπισμός: {time}
+	Measuring {name} for 3 seconds…	Μέτρηση του {name} για 3 δευτερόλεπτα…
+	More than two output channels	Περισσότερα από δύο κανάλια εξόδου
+	No audio device found: playback is silent.	Δεν βρέθηκε συσκευή ήχου: η αναπαραγωγή είναι σιωπηλή.
+	No connected device to test.	Δεν υπάρχει συνδεδεμένη συσκευή για δοκιμή.
+	None found	Δεν βρέθηκε καμία
+	Not connected now. The setting is kept; the system default plays until it is back.	Δεν είναι συνδεδεμένη τώρα. Η ρύθμιση διατηρείται· μέχρι να επιστρέψει, παίζει η προεπιλογή του συστήματος.
+	Playback at 48 kHz, stereo, float	Αναπαραγωγή στα 48 kHz, στερεοφωνικά, κινητής υποδιαστολής
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Η αναπαραγωγή ακολουθεί τη συχνότητα δειγματοληψίας του μέσου· η προσωρινή μνήμη ακολουθεί τον διακομιστή ήχου.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Τόνος 1 kHz στα −18 dBFS στο {name}: αριστερό στην έξοδο {l}, μετά δεξί στην έξοδο {r}.
+	Preferred format	Προτιμώμενη μορφή
+	PulseAudio fallback (PipeWire cannot start here)	Εφεδρικό PulseAudio (το PipeWire δεν μπορεί να ξεκινήσει εδώ)
+	Reading the audio devices failed: {error}	Η ανάγνωση των συσκευών ήχου απέτυχε: {error}
+	Recording	Εγγραφή
+	Sample formats	Μορφές δειγμάτων
+	Sample rate	Συχνότητα δειγματοληψίας
+	Sound server: {server}	Διακομιστής ήχου: {server}
+	Stop playback to test a device.	Σταματήστε την αναπαραγωγή για να δοκιμάσετε μια συσκευή.
+	Test Audio Device	Δοκιμή συσκευής ήχου
+	The device could not be opened.	Δεν ήταν δυνατό το άνοιγμα της συσκευής.
+	The device does not record float samples.	Η συσκευή δεν εγγράφει δείγματα κινητής υποδιαστολής.
+	The device does not take 48 kHz float.	Η συσκευή δεν δέχεται 48 kHz κινητής υποδιαστολής.
+	The test failed: {error}	Η δοκιμή απέτυχε: {error}
+	offline	μη συνδεδεμένη
+	system default	προεπιλογή συστήματος
+	used by CFA4	χρησιμοποιείται από το CFA4
+	{name} is not connected: the system default is used.	Το {name} δεν είναι συνδεδεμένο: χρησιμοποιείται η προεπιλογή του συστήματος.
+	{outputs} output(s), {inputs} input(s) found	Βρέθηκαν {outputs} έξοδοι, {inputs} είσοδοι
+# CFA4-SETTINGS-HW-008 N
+	Available	Διαθέσιμη
+	Compressed RAM (zram)	Συμπιεσμένη RAM (zram)
+	Could not be read	Δεν ήταν δυνατή η ανάγνωση
+	Decoded frames held by CFA4	Αποκωδικοποιημένα καρέ που κρατά το CFA4
+	Memory limit (control group)	Όριο μνήμης (ομάδα ελέγχου)
+	Reading the memory failed: {error}	Η ανάγνωση της μνήμης απέτυχε: {error}
+	System memory	Μνήμη συστήματος
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Η κρυφή μνήμη καρέ ({budget}) είναι μεγαλύτερη από το όριο μνήμης της ομάδας ελέγχου του CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Η κρυφή μνήμη καρέ ({budget}) είναι πάνω από το μισό της διαθέσιμης μνήμης ({available}).
+	Total	Σύνολο
+	{free} free of {total}	{free} ελεύθερα από {total}
+	{stored} stored	{stored} αποθηκευμένα
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} διαθέσιμα· κρυφή μνήμη καρέ {budget}
+	{used} of {budget}	{used} από {budget}

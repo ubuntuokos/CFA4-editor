@@ -5170,6 +5170,8 @@ export.summary	Low	ниско
 	{n} regions removed	Премахнати области: {n}
 	{n} silent regions, {s} s in all	Тихи области: {n}, общо {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дължина {dur} s
+	Difference Matte	Матрица по разлика
+	Clean Plate	Чиста плоча
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битов DSD при 2,8224 MHz (честота на SACD)
@@ -5464,3 +5466,53 @@ export.summary	Low	ниско
 	Upstream measurement	Измерване от изходния проект
 	Watch list (not installable):	Списък за наблюдение (не може да се инсталира):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Конфигурация на каналите
+	Default Input {name} is not connected: recording from the system default.	Входът по подразбиране {name} не е свързан: записва се от системния по подразбиране.
+	Input	Вход
+	Input level: peak {peak}, RMS {rms}	Ниво на входа: пик {peak}, RMS {rms}
+	Last detected: {time}	Последно открито: {time}
+	Measuring {name} for 3 seconds…	Измерване на {name} за 3 секунди…
+	More than two output channels	Повече от два изходни канала
+	No audio device found: playback is silent.	Не е намерено аудиоустройство: възпроизвеждането е без звук.
+	No connected device to test.	Няма свързано устройство за тест.
+	None found	Няма намерени
+	Not connected now. The setting is kept; the system default plays until it is back.	В момента не е свързано. Настройката се запазва; докато се върне, свири системното по подразбиране.
+	Playback at 48 kHz, stereo, float	Възпроизвеждане при 48 kHz, стерео, с плаваща запетая
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Възпроизвеждането следва честотата на дискретизация на медията; буферът следва звуковия сървър.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 kHz при −18 dBFS на {name}: ляв на изход {l}, след това десен на изход {r}.
+	Preferred format	Предпочитан формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервен PulseAudio (PipeWire не може да стартира тук)
+	Reading the audio devices failed: {error}	Четенето на аудиоустройствата не успя: {error}
+	Recording	Запис
+	Sample formats	Формати на семплите
+	Sample rate	Честота на дискретизация
+	Sound server: {server}	Звуков сървър: {server}
+	Stop playback to test a device.	Спрете възпроизвеждането, за да тествате устройство.
+	Test Audio Device	Тест на аудиоустройство
+	The device could not be opened.	Устройството не може да бъде отворено.
+	The device does not record float samples.	Устройството не записва семпли с плаваща запетая.
+	The device does not take 48 kHz float.	Устройството не приема 48 kHz с плаваща запетая.
+	The test failed: {error}	Тестът е неуспешен: {error}
+	offline	не е свързано
+	system default	системно по подразбиране
+	used by CFA4	използва се от CFA4
+	{name} is not connected: the system default is used.	{name} не е свързано: използва се системното по подразбиране.
+	{outputs} output(s), {inputs} input(s) found	Намерени изходи: {outputs}, входове: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Налична
+	Compressed RAM (zram)	Компресирана RAM (zram)
+	Could not be read	Не може да бъде прочетено
+	Decoded frames held by CFA4	Декодирани кадри, държани от CFA4
+	Memory limit (control group)	Ограничение на паметта (контролна група)
+	Reading the memory failed: {error}	Четенето на паметта не успя: {error}
+	System memory	Системна памет
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кешът за кадри ({budget}) е по-голям от ограничението на паметта на контролната група на CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кешът за кадри ({budget}) е повече от половината налична памет ({available}).
+	Total	Общо
+	{free} free of {total}	{free} свободни от {total}
+	{stored} stored	{stored} съхранени
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} налична; кеш за кадри {budget}
+	{used} of {budget}	{used} от {budget}

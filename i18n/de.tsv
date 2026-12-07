@@ -5174,6 +5174,8 @@
 	{n} regions removed	{n} Bereiche entfernt
 	{n} silent regions, {s} s in all	{n} stille Bereiche, insgesamt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Difference Matte	Differenzmaske
+	Clean Plate	Referenzhintergrund
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, Stereo-1-Bit-DSD mit 2,8224 MHz (SACD-Rate)
@@ -5468,3 +5470,53 @@
 	Upstream measurement	Upstream-Messung
 	Watch list (not installable):	Beobachtungsliste (nicht installierbar):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardeingang {name} ist nicht verbunden: Aufnahme vom Systemstandard.
+	Input	Eingang
+	Input level: peak {peak}, RMS {rms}	Eingangspegel: Spitze {peak}, RMS {rms}
+	Last detected: {time}	Zuletzt erkannt: {time}
+	Measuring {name} for 3 seconds…	{name} wird 3 Sekunden lang gemessen…
+	More than two output channels	Mehr als zwei Ausgangskanäle
+	No audio device found: playback is silent.	Kein Audiogerät gefunden: Die Wiedergabe ist stumm.
+	No connected device to test.	Kein verbundenes Gerät zum Testen.
+	None found	Keine gefunden
+	Not connected now. The setting is kept; the system default plays until it is back.	Derzeit nicht verbunden. Die Einstellung bleibt erhalten; bis das Gerät zurück ist, spielt der Systemstandard.
+	Playback at 48 kHz, stereo, float	Wiedergabe mit 48 kHz, Stereo, Gleitkomma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Die Wiedergabe läuft mit der Abtastrate des Mediums; der Puffer folgt dem Soundserver.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1-kHz-Ton mit −18 dBFS auf {name}: links auf Ausgang {l}, dann rechts auf Ausgang {r}.
+	Preferred format	Bevorzugtes Format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-Ersatz (PipeWire kann hier nicht starten)
+	Reading the audio devices failed: {error}	Lesen der Audiogeräte fehlgeschlagen: {error}
+	Recording	Aufnahme
+	Sample formats	Sampleformate
+	Sample rate	Abtastrate
+	Sound server: {server}	Soundserver: {server}
+	Stop playback to test a device.	Beenden Sie die Wiedergabe, um ein Gerät zu testen.
+	Test Audio Device	Audiogerät testen
+	The device could not be opened.	Das Gerät konnte nicht geöffnet werden.
+	The device does not record float samples.	Das Gerät nimmt keine Gleitkomma-Samples auf.
+	The device does not take 48 kHz float.	Das Gerät akzeptiert kein 48 kHz Gleitkomma.
+	The test failed: {error}	Der Test ist fehlgeschlagen: {error}
+	offline	nicht verbunden
+	system default	Systemstandard
+	used by CFA4	von CFA4 verwendet
+	{name} is not connected: the system default is used.	{name} ist nicht verbunden: Der Systemstandard wird verwendet.
+	{outputs} output(s), {inputs} input(s) found	{outputs} Ausgang/Ausgänge, {inputs} Eingang/Eingänge gefunden
+# CFA4-SETTINGS-HW-008 N
+	Available	Verfügbar
+	Compressed RAM (zram)	Komprimierter RAM (zram)
+	Could not be read	Konnte nicht gelesen werden
+	Decoded frames held by CFA4	Von CFA4 gehaltene dekodierte Bilder
+	Memory limit (control group)	Speichergrenze (Kontrollgruppe)
+	Reading the memory failed: {error}	Lesen des Speichers fehlgeschlagen: {error}
+	System memory	Systemspeicher
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Der Bildcache ({budget}) ist größer als die Speichergrenze der Kontrollgruppe von CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Der Bildcache ({budget}) ist mehr als die Hälfte des verfügbaren Speichers ({available}).
+	Total	Gesamt
+	{free} free of {total}	{free} frei von {total}
+	{stored} stored	{stored} gespeichert
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} verfügbar; Bildcache {budget}
+	{used} of {budget}	{used} von {budget}
