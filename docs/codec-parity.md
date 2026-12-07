@@ -85,7 +85,7 @@ fidelity and the remaining work.
 | JPEG XL | image | `crates/jxl` | ported | yes | no |
 | HEIF / HEIC | image | `crates/heif` | own | yes: HEVC image items | no |
 | Panasonic RW2 camera raw | image | — | dependency | yes: stills, through the optional FFmpeg backend (the mosaic), developed by `crates/dng` with a user-installed DNG camera profile; not the RawFormat 4 of older bodies | no |
-| JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO | image | `crates/media` | ported | yes: HDR rendition as linear float; .mpo: first picture | no |
+| JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO | image | `crates/media` | ported | yes: HDR rendition as linear float; .mpo: first picture | yes: Export Frame, JPEG + gain map (Ultra HDR) |
 | PCM (WAV, AIFF, BWF) | audio | — | own | yes | yes: Waveform Audio |
 | AAC | audio | `crates/aac` | ported | yes: LC, HE core, LATM, USAC | yes: AAC Audio |
 | AC-3 / E-AC-3 | audio | `crates/ac3` | own | yes | yes: AC-3 audio in video exports |

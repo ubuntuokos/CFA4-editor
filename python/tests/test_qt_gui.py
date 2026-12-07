@@ -9297,6 +9297,10 @@ def test_real_engine_export_dialogs_as_egui(app, tmp_path: Path, monkeypatch):
         assert d.params["depth"] == 16
         fmt_box.setCurrentIndex(fmt_box.findData("jpg"))
         assert depth.currentData() == 8 and not depth.model().item(1).isEnabled()
+        # JPEG + gain map (Ultra HDR, F2g-2): reachable from File ▸ Export ▸ Frame, 8-bit, saved as .jpg
+        assert fmt_box.findData("ultrahdr") >= 0 and d.extensions["ultrahdr"] == "jpg"
+        fmt_box.setCurrentIndex(fmt_box.findData("ultrahdr"))
+        assert depth.currentData() == 8 and not depth.model().item(1).isEnabled()
         fmt_box.setCurrentIndex(fmt_box.findData("png"))
         ok = child(d, "exportFrame.export", QtWidgets.QPushButton)
         name.setText("")

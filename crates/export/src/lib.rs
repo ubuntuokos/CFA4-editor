@@ -58,6 +58,7 @@ pub mod smart_cut_cross;
 pub mod smart_cut_mkv;
 pub mod smart_cut_mpeg;
 pub mod still;
+mod still_gainmap;
 pub mod timeline_audio;
 pub mod timeline_render;
 mod webm_out;

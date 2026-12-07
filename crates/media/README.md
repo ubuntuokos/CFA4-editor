@@ -31,3 +31,10 @@ When a file holds both, the ISO block wins. A file whose gain map cannot be read
 with a warning. An MPF file without a gain map (a stereo `.mpo`) opens its first picture. Tests:
 `src/still/gainmap/tests.rs` (synthetic files) and `tests/gainmap_oracle.rs` (FFmpeg's `gainmap`
 filter and `jpeg_mpf` muxer as the oracle).
+
+Writing (`still::gainmap::write::encode`, F2g-2): the base and gain map JPEGs are joined into one file;
+the gain map picture gets XMP `hdrgm` and the full ISO 21496-1 block (`iso::write`), the primary gets
+the MPF index, the XMP GContainer directory and the version-only ISO block, laid out as FFmpeg's
+`jpeg_mpf` muxer and Ultra HDR v1.1 expect. `cfa4-export` (`still_gainmap.rs`) computes the SDR base
+and the gain map for File ▸ Export ▸ Frame, „JPEG + gain map (Ultra HDR)”; its output is checked by our
+reader and by FFmpeg (`crates/export/tests/ultrahdr_oracle.rs`).

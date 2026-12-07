@@ -10,9 +10,12 @@ pub enum StillFormat {
     Jpeg,
     Heic,
     Heif,
+    /// JPEG with an HDR gain map (Ultra HDR / ISO 21496-1): an SDR picture every viewer shows,
+    /// which HDR displays brighten back to the frame's highlights (F2g-2).
+    UltraHdr,
 }
 impl StillFormat {
-    pub const ALL: [Self; 6] = [Self::Png, Self::Jpeg, Self::Tiff, Self::Bmp, Self::Heic, Self::Heif];
+    pub const ALL: [Self; 7] = [Self::Png, Self::Jpeg, Self::Tiff, Self::Bmp, Self::Heic, Self::Heif, Self::UltraHdr];
     pub fn parse(name: &str) -> Result<Self> {
         match name.to_ascii_lowercase().as_str() {
             "png" => Ok(Self::Png),
@@ -21,7 +24,8 @@ impl StillFormat {
             "jpg" | "jpeg" => Ok(Self::Jpeg),
             "heic" => Ok(Self::Heic),
             "heif" | "hif" => Ok(Self::Heif),
-            _ => Err(ExportError::Unsupported("still format must be png, jpeg, tiff, bmp, heic or heif".into())),
+            "ultrahdr" | "uhdr" => Ok(Self::UltraHdr),
+            _ => Err(ExportError::Unsupported("still format must be png, jpeg, tiff, bmp, heic, heif or ultrahdr".into())),
         }
     }
     pub fn label(self) -> &'static str {
@@ -32,6 +36,15 @@ impl StillFormat {
             Self::Jpeg => "JPEG",
             Self::Heic => "HEIC",
             Self::Heif => "HEIF",
+            Self::UltraHdr => "JPEG + gain map (Ultra HDR)",
+        }
+    }
+    /// The name [`Self::parse`] takes and dialogs send: the extension, except for Ultra HDR, which
+    /// shares `.jpg` with plain JPEG.
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::UltraHdr => "ultrahdr",
+            f => f.extension(),
         }
     }
     pub fn extension(self) -> &'static str {
@@ -42,6 +55,7 @@ impl StillFormat {
             Self::Jpeg => "jpg",
             Self::Heic => "heic",
             Self::Heif => "heif",
+            Self::UltraHdr => "jpg",
         }
     }
     pub fn supports_16(self) -> bool {
@@ -52,7 +66,7 @@ impl StillFormat {
 /// Quantize the original float image directly, never pad an 8-bit image to 16 bits.
 pub fn encode(image: &Image, format: StillFormat, depth: u8) -> Result<Vec<u8>> {
     if !matches!(depth, 8 | 16) || (depth == 16 && !format.supports_16()) {
-        return Err(ExportError::Unsupported("16-bit stills require PNG, TIFF, HEIC or HEIF; JPEG and BMP support 8 bits per channel".into()));
+        return Err(ExportError::Unsupported("16-bit stills require PNG, TIFF, HEIC or HEIF; JPEG, Ultra HDR and BMP support 8 bits per channel".into()));
     }
     let bad = || ExportError::Encode("invalid still image dimensions or pixel buffer".into());
     let w = u32::try_from(image.w).map_err(|_| bad())?;
@@ -63,6 +77,9 @@ pub fn encode(image: &Image, format: StillFormat, depth: u8) -> Result<Vec<u8>> 
         return Err(bad());
     }
     let err = |e: image::ImageError| ExportError::Encode(e.to_string());
+    if format == StillFormat::UltraHdr {
+        return crate::still_gainmap::encode(image, w, h);
+    }
     // HEIC/HEIF Export Frame uses the local libheif HEVC encoder through
     // an intermediate PNG. This does not add a video/sequence preset.
     if matches!(format, StillFormat::Heic | StillFormat::Heif) {

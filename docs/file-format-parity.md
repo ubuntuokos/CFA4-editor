@@ -1,6 +1,6 @@
 # File format parity
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-11-28 · **Change:** minor (HDR gain map JPEGs, MPF) · **Target:** Adobe Premiere Pro 2026 (26.5.2) and Media Encoder 2026
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-11-28 · **Change:** minor (HDR gain map JPEGs, MPF: read and Ultra HDR export) · **Target:** Adobe Premiere Pro 2026 (26.5.2) and Media Encoder 2026
 
 Containers, stills, audio files, project and interchange files, captions and presets. Codecs inside
 the containers are in [codec-parity.md](codec-parity.md). Our import list is
@@ -57,7 +57,7 @@ only). "Tested" names the evidence.
 | Format | Premiere | Read | Write (frame / sequence) | % |
 |---|---|---|---|---|
 | PNG, JPEG, TIFF, BMP, GIF | read + write | yes | PNG / TIFF / BMP / JPEG sequences, GIF | 90% |
-| JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPF / `.mpo` | read (Ultra HDR / ISO gain map JPEGs as HDR) | yes (F2g-1): the gain map is applied and the HDR rendition opens at its full headroom as linear Rec. 709 floats; metadata from the ISO 21496-1 block (preferred) or XMP `hdrgm`; an unreadable gain map opens the SDR base with a warning; `.mpo` opens its first picture (the left one of a stereo pair). Not yet: the gain map's own colour space and ICC profiles, Apple's older gain map form | no (F2g-2) | FFmpeg `jpeg_mpf` demuxer (pictures byte for byte), `ffprobe` (parameters), independent f64 computation (ΔE00) | 70% |
+| JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPF / `.mpo` | read (Ultra HDR / ISO gain map JPEGs as HDR) | yes (F2g-1): the gain map is applied and the HDR rendition opens at its full headroom as linear Rec. 709 floats; metadata from the ISO 21496-1 block (preferred) or XMP `hdrgm`; an unreadable gain map opens the SDR base with a warning; `.mpo` opens its first picture (the left one of a stereo pair). Not yet: the gain map's own colour space and ICC profiles, Apple's older gain map form | yes (F2g-2): File ▸ Export ▸ Frame, „JPEG + gain map (Ultra HDR)”: an SDR base (BT.2390 tone mapped, sRGB) plus a 3-channel gain map up to 6 stops of headroom, with MPF, XMP `hdrgm` and ISO 21496-1 metadata; 8-bit only; not as an image sequence | FFmpeg `jpeg_mpf` demuxer (pictures byte for byte), `ffprobe` (parameters), independent f64 computation (ΔE00); exports read back by our reader and by FFmpeg | 80% |
 | WebP | — | yes: lossy, lossless, alpha; animated WebP as a clip (#87); bit-exact against libwebp | no | ahead |
 | JPEG XL | — | stills and sequences, own decoder (`cfa4-jxl`, safe port of jxl-oxide): VarDCT and Modular, lossless and lossy, grey / RGB, alpha; deeper than 8 bits, non-sRGB transfers (PQ / HLG / linear) and wide gamut kept as linear float; first frame only (#138), no ICC-profile conversion or CMYK (#139) | no | ahead |
 | **PSD** (layers as sequence) | read (layered) | no | — | 0% |
@@ -100,6 +100,7 @@ validation in Avid and Pro Tools, DVD / Blu-ray / DCP / broadcast MXF delivery.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-08 | minor | Export Frame writes Ultra HDR JPEGs (SDR base, gain map, MPF, XMP and ISO 21496-1 metadata; F2g-2) |
 | 2026-12-07 | minor | DCP through DCP-o-matic (plan CFA4-DCPOMATIC-001, DCPOM-5): CFA4's bundled DCP-o-matic 2.18.51 in the `.deb` writes Interop, multi-content, 3D, subtitled and encrypted DCPs with KDMs; tested installed in CI |
 | 2026-11-29 | minor | DCP: stereoscopic 3D export (SD-04, SMPTE ST 429-10) from side-by-side or over/under sequences |
 | 2026-11-29 | minor | DSD audio: DSF and DSDIFF import, DSD (DSF) export at DSD64 and DSD128 (`cfa4-dsd`, FFmpeg upgrade plan, part F2h-2) |
