@@ -78,10 +78,13 @@ kihasználható.
 | Motor (`cfa4-cli serve`) | a projekt és a hozzáadott médiafájlok könyvtárai, gyorsítótár | projekt, gyorsítótár, export célja | csak 127.0.0.1 | csak a saját segédfolyamatai |
 | **Médiaszolgáltató** (`cfa4-media-host`, új): FFmpeg, GStreamer | az adott médiafájl | semmit (a képkockák osztott memórián mennek vissza) | nincs | nincs |
 | Stúdió (`cfa4-studio-host`, élő stúdió D2) | a jelenet forrásai | felvétel célja | a beállított kimenetek | nincs |
+| **I/O-gazda** (`ioHost`, `ProcessKind::IoHost`, „Capture and playout host”; CFA4-DECKLINK-READY-001 V7, jóváhagyva 2026-12-06) | rendszerkönyvtárak (`SYSTEM_READ`; a Desktop Video a `/usr` alatt van) | csak a `recording_dir` (a File Services staging könyvtára, V9) | nincs | nincs |
 | Böngészőforrás (a stúdión belül, Chromium-sandbox) | semmit | semmit | a betöltött oldal | nincs |
 | Letöltő (`cfa4-fetch`, új, D5) | semmit | csak a letöltés célját (modell- vagy gyorsítótár-könyvtár) | csak a kért cím | nincs |
 | Bővítmény-folyamat (D7) | a bővítmény saját fájljai és a kapott képkockák/hang | semmit (az eredmény osztott memórián megy vissza) | nincs | nincs |
 | Modell-átalakító (D7) | a forrásmodell | csak a kimeneti safetensors-fájlt | nincs | nincs |
+
+   Az `ioHost` további jogai: eszköz = `capture_devices` (karakter-eszközök olvasás-írásra, eszköz-ioctl-lel), GPU nincs. A `recording_dir` általános könyvtárként értelmezett, amíg az FS-1 staging nincs kész. A `security.status` kimenete tartalmazza az `ioHost`-ot és a `devices` mezőt (kód: `crates/sandbox`, `docs/control-protocol.md`).
 
 3. **A szabályok (never crash, D4):** ha egy védelem hiányzik, a hozzá tartozó kockázatos rész nem
    indul, és a Beállítások ▸ Biztonság megmondja, mi hiányzik; a CFA4 többi része fut. Ha egy

@@ -5170,6 +5170,8 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+	Difference Matte	Maska razlike
+	Clean Plate	Čisto ozadje
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitni DSD pri 2,8224 MHz (frekvenca SACD)
@@ -5267,3 +5269,280 @@ export.summary	Low	nizka
 	Select a recipe	Izberite recept
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ta recept animira {n} posnetkov v tem vrstnem redu: {names}. Izberite toliko posnetkov.
 	The source text is valid; this is its preview. Apply uses the library recipe.	Izvorno besedilo je veljavno; to je njegov predogled. Uporaba uporabi recept iz knjižnice.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemske nastavitve (root)
+	System Settings (root)…	Sistemske nastavitve (root)…
+	GPU access	Dostop do GPE
+	VA-API drivers	Gonilniki VA-API
+	NPU driver	Gonilnik NPE
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Ali lahko odprete vsako vozlišče naprave GPE in NPE. Popravek vas doda v manjkajočo skupino (render, video); nato se odjavite in znova prijavite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Gonilnik za strojno dekodiranje videa za GPE Intel in AMD (paketi Ubuntu). Na NVIDIA ni potreben, ta dekodira z NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ali sta modul jedra in strojna programska oprema NPE prisotna. Samo preverjanje: CFA4 pokaže, kaj namestiti.
+	Not needed	Ni potrebno
+	Waiting for logout	Čaka na odjavo
+	Undo: {command}	Razveljavi: {command}
+	The engine sent no plan.	Pogon ni poslal načrta.
+	Plan failed: {error}	Načrt ni uspel: {error}
+	Waiting for the administrator password…	Čakanje na skrbniško geslo…
+	Done.	Končano.
+	Log out and in again for the change to take effect.	Odjavite se in znova prijavite, da sprememba začne veljati.
+	Cancelled: nothing was changed.	Preklicano: nič ni bilo spremenjeno.
+	Failed: {error}	Ni uspelo: {error}
+	Rolled back: {steps}	Povrnjeno: {steps}
+	unknown error	neznana napaka
+	The actions here ask for an administrator password and change the system outside CFA4.	Dejanja tukaj zahtevajo skrbniško geslo in spreminjajo sistem zunaj CFA4.
+	Check All	Preveri vse
+	Check failed: {error}	Preverjanje ni uspelo: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ta različica ne more delati sprememb (manjka: {missing}). Preverjanja še vedno delujejo.
+	Components	Komponente
+	Log	Dnevnik
+	No system change was made by CFA4 yet.	CFA4 še ni spremenil sistema.
+	State: {state}	Stanje: {state}
+	Plan…	Načrt…
+	Run Undo…	Izvedi razveljavitev…
+	Apply…	Uporabi…
+	Undo…	Razveljavi…
+	Undo plan	Načrt razveljavitve
+	Plan	Načrt
+	Nothing to do.	Ni kaj narediti.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPE ali NPE potrebuje skupino ali gonilnik: odpri Sistemske nastavitve (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Namestite gonilnik VA-API ali popravite dostop do GPE: Sistemske nastavitve (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPE ali NPE ni mogoče odpreti: manjka članstvo v skupini (Sistemske nastavitve (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne namešča gonilnikov proizvajalcev GPE. Članstvo v skupinah in gonilnik VA-API se popravita v Sistemskih nastavitvah (root).
+	CPU	CPE
+	Decoded frames: {budget}	Dekodirane sličice: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Gonilniki
+	Every job runs here	Vsako opravilo teče tukaj
+	Hardware Overview…	Pregled strojne opreme…
+	Kernel driver: {driver}	Gonilnik jedra: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se in znova prijavite, da skupina GPE začne veljati.
+	No GPU or NPU: everything runs on the CPU.	Ni GPE ali NPE: vse teče na CPE.
+	No audio output: playback is silent.	Ni zvočnega izhoda: predvajanje je brez zvoka.
+	No component.	Ni komponente.
+	No control surface connected.	Ni priklopljene nadzorne površine.
+	No device found.	Ni najdene naprave.
+	No hardware decoder ({reason}).	Ni strojnega dekodirnika ({reason}).
+	No kernel driver is bound to this device.	Tej napravi ni dodeljen noben gonilnik jedra.
+	Nothing to report.	Ni česa poročati.
+	Open…	Odpri…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za branje: stanje strojne opreme tega računalnika na prvi pogled. Vsaka vrstica odpre svojo stran.
+	Software decoding only	Samo programsko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Priklopljenih naprav: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPE, {npus} NPE
+	{outputs} output(s), {inputs} input(s)	Izhodov: {outputs}, vhodov: {inputs}
+	no driver	brez gonilnika
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 slikovna točka monitorja = {n} slikovnih točk zaslona
+	Auto-save	Samodejno shranjevanje
+	CFA4 keeps none of its files here.	CFA4 tukaj ne hrani nobene svoje datoteke.
+	CFA4 warns below {size} free.	CFA4 opozori pod {size} prostega prostora.
+	CFA4's own display settings are on the Color page.	Lastne nastavitve prikaza CFA4 so na strani Barva.
+	Color management	Upravljanje barv
+	Display {n}	Zaslon {n}
+	Displays	Zasloni
+	Displays…	Zasloni…
+	File system	Datotečni sistem
+	Free	Prosto
+	Full-screen playback	Predvajanje v celozaslonskem načinu
+	Low on space: {free} free on {root}.	Malo prostora: {free} prosto na {root}.
+	Manufacturer	Proizvajalec
+	Media cache	Predpomnilnik medijev
+	Media cache database	Zbirka podatkov predpomnilnika medijev
+	Monitor pixels	Slikovne točke monitorja
+	Mount point	Priklopna točka
+	No file system found.	Ni najdenega datotečnega sistema.
+	Not known	Ni znano
+	Open project	Odprt projekt
+	Physical size	Fizična velikost
+	Pixel density	Gostota slikovnih točk
+	Primary	Glavni
+	Read-only	Samo za branje
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Samo za branje: zasloni, ki jih sporoča sistem. CFA4 tukaj ne spreminja nobene nastavitve prikaza.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Samo za branje: priklopljeni datotečni sistemi in kje CFA4 hrani svoje datoteke. CFA4 tukaj na diskih ničesar ne spreminja.
+	Reading the displays failed: {error}	Branje zaslonov ni uspelo: {error}
+	Reading the mounted file systems failed: {error}	Branje priklopljenih datotečnih sistemov ni uspelo: {error}
+	Refresh rate	Hitrost osveževanja
+	Resolution	Ločljivost
+	Serial number	Serijska številka
+	Smaller than {w} × {h}	Manjši od {w} × {h}
+	Storage Devices	Pomnilniške naprave
+	Storage Devices…	Pomnilniške naprave…
+	Suitable	Primeren
+	The display is gone.	Zaslon ni več priključen.
+	The file system is gone.	Datotečni sistem ni več priklopljen.
+	The media cache disk is read-only.	Disk predpomnilnika medijev je samo za branje.
+	The system reports no display.	Sistem ne sporoča nobenega zaslona.
+	This file system is read-only: CFA4 cannot write its files here.	Ta datotečni sistem je samo za branje: CFA4 sem ne more pisati svojih datotek.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Kje je predpomnilnik medijev in kako velik lahko postane, nastavite na strani Predpomnilnik medijev.
+	read-only	samo za branje
+	{count} display(s) found	Najdeni zasloni: {count}
+	{count} display(s), primary: {name}	Zasloni: {count}, glavni: {name}
+	{count} file system(s)	Datotečni sistemi: {count}
+	{count} file system(s) found	Najdeni datotečni sistemi: {count}
+	{free} free on the media cache disk	{free} prosto na disku predpomnilnika medijev
+	{size} free	{size} prosto
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: zaslon, na katerem je okno. Nepriključen zaslon šteje kot Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ali {percent} % diska, kar je več.
+	Full-screen playback display:	Zaslon za celozaslonsko predvajanje:
+	Warn when free space is below:	Opozori, ko je prostega prostora manj kot:
+	{name} (not connected)	{name} (ni priključen)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Zadnja
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 še ne snema s kamer: snemanje bo prišlo z Live Studiem.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 sam ničesar ne uvozi: posnetke izberite v brskalniku medijev.
+	Camera clips (CLIP)	Posnetki kamere (CLIP)
+	Camera folders	Mape kamere
+	Cameras & Card Readers	Kamere in bralniki kartic
+	Cameras & Card Readers…	Kamere in bralniki kartic…
+	External	Zunanja
+	Front	Sprednja
+	No camera, capture card or camera card found.	Ni najdene kamere, zajemne kartice ali kartice kamere.
+	Open in Media Browser	Odpri v brskalniku medijev
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- in videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Samo za branje: kamere in zajemne kartice, ki jih sporoča sistem, ter priključene kartice kamer. CFA4 tukaj ne odpre nobene kamere.
+	Reading the cameras failed: {error}	Branje kamer ni uspelo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Naprava ni več priključena.
+	The system reports no format.	Sistem ne sporoča nobene oblike.
+	{cameras} camera(s), {cards} camera card(s)	Kamere: {cameras}, kartice kamer: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Najdene kamere: {cameras}, kartice kamer: {cards}
+	{cards} camera card(s) found	Najdene kartice kamer: {cards}
+	{count} clip or photo file(s), {size}	Datoteke posnetkov ali fotografij: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Zračni čopič
+	Buttons	Gumbi
+	Drawing Tablets	Grafične tablice
+	Drawing Tablets…	Grafične tablice…
+	Eraser	Radirka
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Naprave MIDI in krmilne naprave
+	MIDI & Control Devices…	Naprave MIDI in krmilne naprave…
+	MIDI Timecode input	Vhod časovne kode MIDI
+	MIDI Timecode output	Izhod časovne kode MIDI
+	MIDI controller	Krmilnik MIDI
+	No MIDI or control device found.	Ni najdene naprave MIDI ali krmilne naprave.
+	No drawing tablet found.	Ni najdene grafične tablice.
+	Pen	Pisalo
+	Pressure	Pritisk
+	Puck (tablet mouse)	Puck (miška tablice)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Samo za branje: krmilniki MIDI, naprave jog/shuttle in vrata časovne kode MIDI, ki jih je našel CFA4. Nastavijo se na straneh Krmilne površine in Sinhronizacija časovne kode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Samo za branje: pisala, zračni čopiči in miške tablic, ki jih sporoča sistem. V Waylandu se tablica včasih pojavi šele, ko se je pisalo prvič dotakne.
+	Reading the input devices failed: {error}	Branje vhodnih naprav ni uspelo: {error}
+	Receives	Sprejema
+	Seat	Sedež
+	Sends	Pošilja
+	System ID	Sistemski ID
+	Tangential pressure	Tangencialni pritisk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krivulja pritiska in gumbi pisala so sistemske nastavitve. Nobena funkcija CFA4 še ne uporablja pisala, zato tu ni ničesar za nastaviti.
+	This device is set up on its own page.	Ta naprava se nastavi na svoji strani.
+	Tilt (X/Y)	Nagib (X/Y)
+	Timecode Sync…	Sinhronizacija časovne kode…
+	USB ID	ID USB
+	{count} control device(s) found	Najdene krmilne naprave: {count}
+	{count} tablet device(s)	Naprave tablice: {count}
+	{count} tablet device(s) found	Najdene naprave tablice: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Vstavljena kartica kamere: {name}
+	Nothing	Nič
+	Notify	Obvesti
+	Open the Media Browser	Odpri brskalnik medijev
+	When a camera card is inserted:	Ko je vstavljena kartica kamere:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Na voljo kot datoteke
+	No access	Ni dostopa
+	No access to {name}	Ni dostopa do {name}
+	Product	Izdelek
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Branje naprav USB ni uspelo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem je ni priklopil kot datoteke; na namizjih, ki temeljijo na GNOME, jo priklopi odprtje upravljalnika datotek.
+	USB camera / phone (PTP/MTP)	Kamera / telefon USB (PTP/MTP)
+	USB device {id}	Naprava USB {id}
+	USB ids	ID-ji USB
+	User access	Uporabniški dostop
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nimate dostopa do {node}. Pravilo udev, ki ga dodeli, prinese paket distribucije {package}; po namestitvi napravo izklopite in jo znova priklopite.
+	{count} USB camera(s) or phone(s) found	Najdene kamere ali telefoni USB: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na podlagi poročil uporabnikov, ne meritve prav te kartice.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 tega ne namesti. Gre za jedrni modul GPL-2.0-only samo za NVIDIA, ki spreminja zagon sistema.
+	Experimental	Preizkusno
+	GPU Unlock (information)	GPU Unlock (informacije)
+	GPU Unlock datasheet on System Settings (root)…	Podatkovni list GPU Unlock v Sistemskih nastavitvah (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Strojno blokirano
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU prenosnika: odklep se lahko izgubi, ko računalnik v mirovanju izklopi GPU.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Ni najdenega GPU NVIDIA.
+	Not supported	Ni podprto
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Ni na nobenem seznamu izvornega projekta. Profesionalne kartice (serija RTX A, podatkovni centri) že delujejo s polno tenzorsko hitrostjo: ničesar ni treba odkleniti.
+	Partly works, not installable	Deluje delno, ni mogoče namestiti
+	Reported	Poročano
+	Snapshot of {date}: {sources}	Posnetek z dne {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Vir: {project} {version}, commit {commit}, licenca {license}
+	The module accepts this card, but there is no measurement or report.	Modul to kartico sprejme, vendar ni meritve ali poročila.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Izvorni projekt to dovoli le z lastnim stikalom ({switch}) in natančnim naslovom PCI kartice.
+	The upstream measured this exact card, stock and unlocked.	Izvorni projekt je izmeril prav to kartico, tovarniško in odklenjeno.
+	Untested	Nepreizkušeno
+	Upstream installation guides:	Navodila za namestitev izvornega projekta:
+	Upstream measurement	Meritev izvornega projekta
+	Watch list (not installable):	Seznam spremljanja (ni mogoče namestiti):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfiguracija kanalov
+	Default Input {name} is not connected: recording from the system default.	Privzeti vhod {name} ni povezan: snemanje s sistemskega privzetega.
+	Input	Vhod
+	Input level: peak {peak}, RMS {rms}	Raven vhoda: vrh {peak}, RMS {rms}
+	Last detected: {time}	Nazadnje zaznano: {time}
+	Measuring {name} for 3 seconds…	Merjenje {name} 3 sekunde…
+	More than two output channels	Več kot dva izhodna kanala
+	No audio device found: playback is silent.	Ni najdene zvočne naprave: predvajanje je tiho.
+	No connected device to test.	Ni povezane naprave za preizkus.
+	None found	Ni najdeno
+	Not connected now. The setting is kept; the system default plays until it is back.	Trenutno ni povezano. Nastavitev ostane; dokler se ne vrne, igra sistemska privzeta.
+	Playback at 48 kHz, stereo, float	Predvajanje pri 48 kHz, stereo, s plavajočo vejico
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Predvajanje teče pri frekvenci vzorčenja medija; medpomnilnik sledi zvočnemu strežniku.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Ton 1 kHz pri −18 dBFS na {name}: levo na izhodu {l}, nato desno na izhodu {r}.
+	Preferred format	Prednostna oblika
+	PulseAudio fallback (PipeWire cannot start here)	Nadomestni PulseAudio (PipeWire se tu ne more zagnati)
+	Reading the audio devices failed: {error}	Branje zvočnih naprav ni uspelo: {error}
+	Recording	Snemanje
+	Sample formats	Oblike vzorcev
+	Sample rate	Frekvenca vzorčenja
+	Sound server: {server}	Zvočni strežnik: {server}
+	Stop playback to test a device.	Za preizkus naprave ustavite predvajanje.
+	Test Audio Device	Preizkusi zvočno napravo
+	The device could not be opened.	Naprave ni bilo mogoče odpreti.
+	The device does not record float samples.	Naprava ne snema vzorcev s plavajočo vejico.
+	The device does not take 48 kHz float.	Naprava ne sprejema 48 kHz s plavajočo vejico.
+	The test failed: {error}	Preizkus ni uspel: {error}
+	offline	ni povezano
+	system default	sistemska privzeta
+	used by CFA4	uporablja CFA4
+	{name} is not connected: the system default is used.	{name} ni povezano: uporabljena je sistemska privzeta.
+	{outputs} output(s), {inputs} input(s) found	Najdenih izhodov: {outputs}, vhodov: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Na voljo
+	Compressed RAM (zram)	Stisnjen RAM (zram)
+	Could not be read	Ni bilo mogoče prebrati
+	Decoded frames held by CFA4	Dekodirane sličice, ki jih hrani CFA4
+	Memory limit (control group)	Omejitev pomnilnika (nadzorna skupina)
+	Reading the memory failed: {error}	Branje pomnilnika ni uspelo: {error}
+	System memory	Sistemski pomnilnik
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Predpomnilnik sličic ({budget}) je večji od omejitve pomnilnika nadzorne skupine CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Predpomnilnik sličic ({budget}) je več kot polovica razpoložljivega pomnilnika ({available}).
+	Total	Skupaj
+	{free} free of {total}	{free} prostega od {total}
+	{stored} stored	{stored} shranjeno
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} na voljo; predpomnilnik sličic {budget}
+	{used} of {budget}	{used} od {budget}

@@ -5170,6 +5170,8 @@ export.summary	Low	žema
 	{n} regions removed	Pašalinta sričių: {n}
 	{n} silent regions, {s} s in all	Tylos sričių: {n}, iš viso {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
+	Difference Matte	Skirtumo kaukė
+	Clean Plate	Švarus fonas
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bito DSD 2,8224 MHz dažniu (SACD dažnis)
@@ -5267,3 +5269,280 @@ export.summary	Low	žema
 	Select a recipe	Pasirinkite receptą
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Šis receptas animuoja klipus ({n}) tokia tvarka: {names}. Pasirinkite tiek klipų.
 	The source text is valid; this is its preview. Apply uses the library recipe.	Šaltinio tekstas galioja; tai jo peržiūra. Taikant naudojamas bibliotekos receptas.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemos nustatymai (root)
+	System Settings (root)…	Sistemos nustatymai (root)…
+	GPU access	GPU prieiga
+	VA-API drivers	VA-API tvarkyklės
+	NPU driver	NPU tvarkyklė
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Ar galite atverti kiekvieną GPU ir NPU įrenginio mazgą. Pataisa įtraukia jus į trūkstamą grupę (render, video); po to atsijunkite ir vėl prisijunkite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ir AMD GPU aparatinio vaizdo dekodavimo tvarkyklė (Ubuntu paketai). NVIDIA nereikia, ji dekoduoja su NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ar yra NPU branduolio modulis ir programinė aparatinė įranga. Tik patikra: CFA4 parodo, ką įdiegti.
+	Not needed	Nereikia
+	Waiting for logout	Laukiama atsijungimo
+	Undo: {command}	Atšaukti: {command}
+	The engine sent no plan.	Variklis neatsiuntė plano.
+	Plan failed: {error}	Planas nepavyko: {error}
+	Waiting for the administrator password…	Laukiama administratoriaus slaptažodžio…
+	Done.	Atlikta.
+	Log out and in again for the change to take effect.	Atsijunkite ir vėl prisijunkite, kad pakeitimas įsigaliotų.
+	Cancelled: nothing was changed.	Atšaukta: niekas nepakeista.
+	Failed: {error}	Nepavyko: {error}
+	Rolled back: {steps}	Grąžinta: {steps}
+	unknown error	nežinoma klaida
+	The actions here ask for an administrator password and change the system outside CFA4.	Čia esantys veiksmai prašo administratoriaus slaptažodžio ir keičia sistemą už CFA4 ribų.
+	Check All	Patikrinti viską
+	Check failed: {error}	Patikra nepavyko: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ši versija negali atlikti pakeitimų (trūksta: {missing}). Patikros vis tiek veikia.
+	Components	Komponentai
+	Log	Žurnalas
+	No system change was made by CFA4 yet.	CFA4 dar nekeitė sistemos.
+	State: {state}	Būsena: {state}
+	Plan…	Planas…
+	Run Undo…	Vykdyti atšaukimą…
+	Apply…	Taikyti…
+	Undo…	Atšaukti…
+	Undo plan	Atšaukimo planas
+	Plan	Planas
+	Nothing to do.	Nėra ką daryti.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ar NPU reikia grupės ar tvarkyklės: atverti Sistemos nustatymus (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Įdiekite VA-API tvarkyklę arba pataisykite GPU prieigą: Sistemos nustatymai (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Nepavyksta atverti GPU ar NPU: trūksta narystės grupėje (Sistemos nustatymai (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 nediegia GPU gamintojų tvarkyklių. Narystė grupėse ir VA-API tvarkyklė taisomos Sistemos nustatymuose (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekoduoti kadrai: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Tvarkyklės
+	Every job runs here	Kiekvienas darbas vykdomas čia
+	Hardware Overview…	Aparatinės įrangos apžvalga…
+	Kernel driver: {driver}	Branduolio tvarkyklė: {driver}
+	Log out and in again for the GPU group to take effect.	Atsijunkite ir vėl prisijunkite, kad GPU grupė įsigaliotų.
+	No GPU or NPU: everything runs on the CPU.	Nėra nei GPU, nei NPU: viskas vykdoma CPU.
+	No audio output: playback is silent.	Nėra garso išvesties: atkūrimas be garso.
+	No component.	Nėra komponento.
+	No control surface connected.	Neprijungtas joks valdymo paviršius.
+	No device found.	Įrenginių nerasta.
+	No hardware decoder ({reason}).	Nėra aparatinio dekoderio ({reason}).
+	No kernel driver is bound to this device.	Šiam įrenginiui nepriskirta branduolio tvarkyklė.
+	Nothing to report.	Nėra apie ką pranešti.
+	Open…	Atverti…
+	Overview	Apžvalga
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Tik skaityti: šio kompiuterio aparatinės įrangos būsena vienu žvilgsniu. Kiekviena eilutė atveria savo puslapį.
+	Software decoding only	Tik programinis dekodavimas
+	The processor	Procesorius
+	{count} device(s) connected	Prijungta įrenginių: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Išvesčių: {outputs}, įvesčių: {inputs}
+	no driver	be tvarkyklės
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitoriaus pikselis = {n} ekrano pikselių
+	Auto-save	Automatinis įrašymas
+	CFA4 keeps none of its files here.	CFA4 čia nelaiko jokių savo failų.
+	CFA4 warns below {size} free.	CFA4 įspėja, kai laisvos vietos lieka mažiau nei {size}.
+	CFA4's own display settings are on the Color page.	Pačios CFA4 ekrano nuostatos yra puslapyje Spalva.
+	Color management	Spalvų valdymas
+	Display {n}	Ekranas {n}
+	Displays	Ekranai
+	Displays…	Ekranai…
+	File system	Failų sistema
+	Free	Laisva
+	Full-screen playback	Atkūrimas visame ekrane
+	Low on space: {free} free on {root}.	Mažai vietos: {free} laisva vietoje {root}.
+	Manufacturer	Gamintojas
+	Media cache	Medijos podėlis
+	Media cache database	Medijos podėlio duomenų bazė
+	Monitor pixels	Monitoriaus pikseliai
+	Mount point	Prijungimo taškas
+	No file system found.	Failų sistemų nerasta.
+	Not known	Nežinoma
+	Open project	Atidarytas projektas
+	Physical size	Fizinis dydis
+	Pixel density	Pikselių tankis
+	Primary	Pagrindinis
+	Read-only	Tik skaityti
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Tik skaityti: sistemos pateikti ekranai. CFA4 čia nekeičia jokių ekrano nuostatų.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Tik skaityti: prijungtos failų sistemos ir kur CFA4 laiko savo failus. CFA4 čia nieko nekeičia diskuose.
+	Reading the displays failed: {error}	Nepavyko nuskaityti ekranų: {error}
+	Reading the mounted file systems failed: {error}	Nepavyko nuskaityti prijungtų failų sistemų: {error}
+	Refresh rate	Atnaujinimo dažnis
+	Resolution	Raiška
+	Serial number	Serijos numeris
+	Smaller than {w} × {h}	Mažesnis nei {w} × {h}
+	Storage Devices	Saugojimo įrenginiai
+	Storage Devices…	Saugojimo įrenginiai…
+	Suitable	Tinka
+	The display is gone.	Ekranas nebeprijungtas.
+	The file system is gone.	Failų sistema nebeprijungta.
+	The media cache disk is read-only.	Medijos podėlio diskas yra tik skaitymui.
+	The system reports no display.	Sistema nepateikia jokio ekrano.
+	This file system is read-only: CFA4 cannot write its files here.	Ši failų sistema yra tik skaitymui: CFA4 negali čia rašyti savo failų.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Kur yra medijos podėlis ir kiek jis gali užaugti, nustatoma puslapyje Medijos podėlis.
+	read-only	tik skaityti
+	{count} display(s) found	Rasta ekranų: {count}
+	{count} display(s), primary: {name}	Ekranų: {count}, pagrindinis: {name}
+	{count} file system(s)	Failų sistemų: {count}
+	{count} file system(s) found	Rasta failų sistemų: {count}
+	{free} free on the media cache disk	{free} laisva medijos podėlio diske
+	{size} free	{size} laisva
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekranas, kuriame yra langas. Neprijungtas ekranas laikomas Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB arba {percent} % disko, kuris didesnis.
+	Full-screen playback display:	Atkūrimo visame ekrane ekranas:
+	Warn when free space is below:	Įspėti, kai laisvos vietos mažiau nei:
+	{name} (not connected)	{name} (neprijungtas)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Galinė
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 dar neįrašinėja iš kamerų: įrašymas atsiras su Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 pati nieko neimportuoja: klipus pasirinkite medijos naršyklėje.
+	Camera clips (CLIP)	Kameros klipai (CLIP)
+	Camera folders	Kameros aplankai
+	Cameras & Card Readers	Kameros ir kortelių skaitytuvai
+	Cameras & Card Readers…	Kameros ir kortelių skaitytuvai…
+	External	Išorinė
+	Front	Priekinė
+	No camera, capture card or camera card found.	Nerasta jokios kameros, įrašymo plokštės ar kameros kortelės.
+	Open in Media Browser	Atverti medijos naršyklėje
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto ir vaizdo kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Tik skaityti: sistemos pateiktos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia neatveria jokios kameros.
+	Reading the cameras failed: {error}	Nepavyko nuskaityti kamerų: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Įrenginys nebeprijungtas.
+	The system reports no format.	Sistema nepateikia jokio formato.
+	{cameras} camera(s), {cards} camera card(s)	Kamerų: {cameras}, kamerų kortelių: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Rasta kamerų: {cameras}, kamerų kortelių: {cards}
+	{cards} camera card(s) found	Rasta kamerų kortelių: {cards}
+	{count} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerografas
+	Buttons	Mygtukai
+	Drawing Tablets	Piešimo planšetės
+	Drawing Tablets…	Piešimo planšetės…
+	Eraser	Trintukas
+	Hover	Sklandymas
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ir valdymo įrenginiai
+	MIDI & Control Devices…	MIDI ir valdymo įrenginiai…
+	MIDI Timecode input	MIDI laiko kodo įvestis
+	MIDI Timecode output	MIDI laiko kodo išvestis
+	MIDI controller	MIDI valdiklis
+	No MIDI or control device found.	Nerasta MIDI ar valdymo įrenginių.
+	No drawing tablet found.	Nerasta piešimo planšečių.
+	Pen	Rašiklis
+	Pressure	Spaudimas
+	Puck (tablet mouse)	Puck (planšetės pelė)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Tik skaityti: CFA4 rasti MIDI valdikliai, jog/shuttle įrenginiai ir MIDI laiko kodo prievadai. Jie nustatomi puslapiuose Valdymo paviršiai ir Laiko kodo sinchronizavimas.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Tik skaityti: sistemos pateikti rašikliai, aerografai ir planšetės pelės. Wayland aplinkoje planšetė kartais atsiranda tik po pirmo rašiklio prisilietimo.
+	Reading the input devices failed: {error}	Nepavyko nuskaityti įvesties įrenginių: {error}
+	Receives	Priima
+	Seat	Darbo vieta
+	Sends	Siunčia
+	System ID	Sistemos ID
+	Tangential pressure	Tangentinis spaudimas
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Spaudimo kreivė ir rašiklio mygtukai yra sistemos nuostatos. Jokia CFA4 funkcija dar nenaudoja rašiklio, todėl čia nėra ką nustatyti.
+	This device is set up on its own page.	Šis įrenginys nustatomas savo puslapyje.
+	Tilt (X/Y)	Polinkis (X/Y)
+	Timecode Sync…	Laiko kodo sinchronizavimas…
+	USB ID	USB ID
+	{count} control device(s) found	Rasta valdymo įrenginių: {count}
+	{count} tablet device(s)	Planšetės įrenginių: {count}
+	{count} tablet device(s) found	Rasta planšetės įrenginių: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Įdėta kameros kortelė: {name}
+	Nothing	Nieko
+	Notify	Pranešti
+	Open the Media Browser	Atverti medijos naršyklę
+	When a camera card is inserted:	Įdėjus kameros kortelę:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Pasiekiama kaip failai
+	No access	Nėra prieigos
+	No access to {name}	Nėra prieigos prie {name}
+	Product	Produktas
+	Protocol	Protokolas
+	Reading the USB devices failed: {error}	Nepavyko nuskaityti USB įrenginių: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia failų tvarkytuvės atvėrimas.
+	USB camera / phone (PTP/MTP)	USB fotoaparatas / telefonas (PTP/MTP)
+	USB device {id}	USB įrenginys {id}
+	USB ids	USB identifikatoriai
+	User access	Naudotojo prieiga
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Neturite prieigos prie {node}. Ją suteikiančią udev taisyklę pateikia distribucijos paketas {package}; jį įdiegę atjunkite įrenginį ir vėl prijunkite.
+	{count} USB camera(s) or phone(s) found	Rasta USB fotoaparatų ar telefonų: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Remiantis naudotojų pranešimais, o ne būtent šios kortos matavimu.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 to neįdiegia. Tai sistemos paleidimą keičiantis, tik NVIDIA skirtas GPL-2.0-only branduolio modulis.
+	Experimental	Eksperimentinis
+	GPU Unlock (information)	GPU Unlock (informacija)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock duomenų lapas Sistemos nuostatose (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Užblokuota aparatinės įrangos
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Nešiojamojo kompiuterio GPU: atrakinimas gali dingti, kai kompiuteris neveiklos metu išjungia GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU nerasta.
+	Not supported	Nepalaikoma
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nėra jokiame pirminio projekto sąraše. Profesionalios kortos (RTX A serija, duomenų centrai) jau veikia visu tenzoriniu greičiu: nėra ką atrakinti.
+	Partly works, not installable	Veikia iš dalies, neįdiegiama
+	Reported	Pranešta
+	Snapshot of {date}: {sources}	Momentinė kopija, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Šaltinis: {project} {version}, commit {commit}, licencija {license}
+	The module accepts this card, but there is no measurement or report.	Modulis priima šią kortą, bet nėra nei matavimo, nei pranešimo.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Pirminis projektas tai leidžia tik su savo jungikliu ({switch}) ir tikslu kortos PCI adresu.
+	The upstream measured this exact card, stock and unlocked.	Pirminis projektas išmatavo būtent šią kortą, gamyklinę ir atrakintą.
+	Untested	Neišbandyta
+	Upstream installation guides:	Pirminio projekto diegimo vadovai:
+	Upstream measurement	Pirminio projekto matavimas
+	Watch list (not installable):	Stebimų sąrašas (neįdiegiama):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalų konfigūracija
+	Default Input {name} is not connected: recording from the system default.	Numatytoji įvestis {name} neprijungta: įrašoma iš sistemos numatytosios.
+	Input	Įvestis
+	Input level: peak {peak}, RMS {rms}	Įvesties lygis: smailė {peak}, RMS {rms}
+	Last detected: {time}	Paskutinį kartą aptikta: {time}
+	Measuring {name} for 3 seconds…	Matuojama {name} 3 sekundes…
+	More than two output channels	Daugiau nei du išvesties kanalai
+	No audio device found: playback is silent.	Garso įrenginys nerastas: atkūrimas tylus.
+	No connected device to test.	Nėra prijungto įrenginio testui.
+	None found	Nerasta
+	Not connected now. The setting is kept; the system default plays until it is back.	Šiuo metu neprijungta. Nustatymas išsaugomas; kol įrenginys sugrįš, groja sistemos numatytasis.
+	Playback at 48 kHz, stereo, float	Atkūrimas 48 kHz, stereo, slankiojo kablelio
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Atkūrimas vyksta medijos diskretizavimo dažniu; buferis seka garso serverį.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz tonas −18 dBFS lygiu įrenginyje {name}: kairysis išvestyje {l}, po to dešinysis išvestyje {r}.
+	Preferred format	Pageidaujamas formatas
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio atsarginis (PipeWire čia negali paleisti)
+	Reading the audio devices failed: {error}	Nepavyko nuskaityti garso įrenginių: {error}
+	Recording	Įrašymas
+	Sample formats	Imčių formatai
+	Sample rate	Diskretizavimo dažnis
+	Sound server: {server}	Garso serveris: {server}
+	Stop playback to test a device.	Norėdami išbandyti įrenginį, sustabdykite atkūrimą.
+	Test Audio Device	Išbandyti garso įrenginį
+	The device could not be opened.	Nepavyko atidaryti įrenginio.
+	The device does not record float samples.	Įrenginys neįrašo slankiojo kablelio imčių.
+	The device does not take 48 kHz float.	Įrenginys nepriima 48 kHz slankiojo kablelio.
+	The test failed: {error}	Testas nepavyko: {error}
+	offline	neprijungta
+	system default	sistemos numatytasis
+	used by CFA4	naudoja CFA4
+	{name} is not connected: the system default is used.	{name} neprijungtas: naudojamas sistemos numatytasis.
+	{outputs} output(s), {inputs} input(s) found	Rasta išvesčių: {outputs}, įvesčių: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Laisva
+	Compressed RAM (zram)	Suspausta RAM (zram)
+	Could not be read	Nepavyko nuskaityti
+	Decoded frames held by CFA4	CFA4 laikomi iškoduoti kadrai
+	Memory limit (control group)	Atminties riba (valdymo grupė)
+	Reading the memory failed: {error}	Nepavyko nuskaityti atminties: {error}
+	System memory	Sistemos atmintis
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kadrų talpykla ({budget}) viršija CFA4 valdymo grupės atminties ribą ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kadrų talpykla ({budget}) viršija pusę laisvos atminties ({available}).
+	Total	Iš viso
+	{free} free of {total}	{free} laisva iš {total}
+	{stored} stored	{stored} saugoma
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} laisva; kadrų talpykla {budget}
+	{used} of {budget}	{used} iš {budget}

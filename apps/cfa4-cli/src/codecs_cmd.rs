@@ -180,6 +180,7 @@ static ROWS: &[Row] = &[
     audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
+    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
@@ -214,6 +215,7 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "plan-review",
     "usd-probe",
     "approval",
     "motion",
@@ -245,10 +247,13 @@ const NOT_CODECS: &[&str] = &[
     "dvd",
     "bluray",
     "recipe",
+    "ingest",
+    "ctx",
     "redline",
     "edit",
     "engine",
     "export",
+    "external",
     "fetch-client",
     "ffmpeg",
     "format",

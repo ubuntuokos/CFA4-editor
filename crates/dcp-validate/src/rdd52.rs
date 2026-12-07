@@ -1,0 +1,175 @@
+//! ISDCF-01, part 2: the composition, packing list and encryption rules of SMPTE RDD 52:2020
+//! (the Bv2.1 DCP profile), in the `rdd52-bv21` profile only.
+//!
+//! - `DCP.RDD52.004` (sections 8.1 to 8.5, 8.7): the composition has an `AnnotationText` (should
+//!   equal the `ContentTitleText`), timed text tracks have `EntryPoint` 0, every referenced track
+//!   file has a `Hash`, a `feature` has the markers `FFEC` and `FFMC`, `FFOC` (should be 1) and
+//!   `LFOC` (should be the last reel's duration less one) are present, an encrypted composition is
+//!   signed.
+//! - `DCP.RDD52.005` (section 9): the packing list has an `AnnotationText`, equal to the
+//!   `ContentTitleText` of its only composition, and is signed when the package is encrypted.
+//! - `DCP.RDD52.006` (section 10.1): when any track file of a composition is encrypted, all are.
+//!
+//! Not yet covered (the rest of ISDCF-01): the `CompositionMetadataAsset` fields and
+//! `VersionNumber` (8.6), the MIC of encrypted frames (10.1) and one key per reel.
+
+use cfa4_dcp::{AssetKind, Composition, PackingList};
+
+use crate::integrity::{asset_element, at, played};
+use crate::rules::*;
+use crate::{Finding, Status};
+
+fn timed_text(k: AssetKind) -> bool {
+    matches!(k, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption)
+}
+
+fn track_file(k: AssetKind) -> bool {
+    matches!(
+        k,
+        AssetKind::MainPicture
+            | AssetKind::MainStereoscopicPicture
+            | AssetKind::MainSound
+            | AssetKind::MainSubtitle
+            | AssetKind::MainCaption
+            | AssetKind::MainClosedCaption
+            | AssetKind::AuxData
+    )
+}
+
+/// Whether the composition is encrypted in any reel asset.
+fn encrypted(c: &Composition) -> bool {
+    c.reels.iter().flat_map(|r| &r.assets).any(|a| a.key_id.is_some())
+}
+
+/// `DCP.RDD52.004`.
+pub(crate) fn compositions(cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        let add = |out: &mut Vec<Finding>, status: Status, e: Option<String>, m: String| {
+            out.push(Finding::new(RDD52_COMPOSITION, status, m).at(at(path, e, None, c.id)))
+        };
+        match (&c.annotation, &c.content_title) {
+            (None, _) => add(&mut out, Status::Fail, Some("AnnotationText".into()), "the composition has no AnnotationText (RDD 52 8.1)".into()),
+            (Some(a), Some(t)) if a != t => add(
+                &mut out,
+                Status::Warning,
+                Some("AnnotationText".into()),
+                format!("the AnnotationText '{a}' is not the ContentTitleText '{t}' (RDD 52 8.1)"),
+            ),
+            _ => {}
+        }
+        for (r, reel) in c.reels.iter().enumerate() {
+            for a in &reel.assets {
+                if timed_text(a.kind) && a.entry_point != Some(0) {
+                    let was = a.entry_point.map_or("absent".to_string(), |e| e.to_string());
+                    out.push(
+                        Finding::new(RDD52_COMPOSITION, Status::Fail, format!("a timed text track has the EntryPoint {was}; RDD 52 8.3.2 requires 0")).at(at(
+                            path,
+                            asset_element(r, a),
+                            Some(a.pos),
+                            c.id,
+                        )),
+                    );
+                }
+                if track_file(a.kind) && a.hash.is_none() {
+                    out.push(Finding::new(RDD52_COMPOSITION, Status::Fail, "a referenced track file has no Hash (RDD 52 8.4)".to_string()).at(at(
+                        path,
+                        asset_element(r, a),
+                        Some(a.pos),
+                        c.id,
+                    )));
+                }
+            }
+        }
+        let labels: Vec<(&str, Option<u64>, usize)> = c
+            .reels
+            .iter()
+            .enumerate()
+            .flat_map(|(r, reel)| {
+                reel.assets
+                    .iter()
+                    .filter(|a| a.kind == AssetKind::MainMarkers)
+                    .flat_map(move |a| a.markers.iter().map(move |m| (m.label.as_deref().unwrap_or(""), m.offset, r)))
+            })
+            .collect();
+        let has = |l: &str| labels.iter().any(|m| m.0 == l);
+        if c.content_kind.as_deref() == Some("feature") {
+            for l in ["FFEC", "FFMC"] {
+                if !has(l) {
+                    add(&mut out, Status::Fail, None, format!("a feature has no {l} marker (RDD 52 8.5)"));
+                }
+            }
+        }
+        for l in ["FFOC", "LFOC"] {
+            if !has(l) {
+                add(&mut out, Status::Warning, None, format!("the composition has no {l} marker (RDD 52 8.5 says it should)"));
+            }
+        }
+        if let Some((_, Some(o), _)) = labels.iter().find(|m| m.0 == "FFOC")
+            && *o != 1
+        {
+            add(&mut out, Status::Warning, None, format!("FFOC is at {o}; RDD 52 8.5 says the first frame, 1"));
+        }
+        let last_len = c.reels.last().and_then(|r| r.assets.iter().find(|a| a.kind != AssetKind::MainMarkers && a.edit_rate.is_some()).and_then(played));
+        if let (Some((_, Some(o), _)), Some(len)) = (labels.iter().find(|m| m.0 == "LFOC"), last_len)
+            && *o + 1 != len
+        {
+            add(&mut out, Status::Warning, None, format!("LFOC is at {o}; RDD 52 8.5 says one frame less than the last reel's {len}"));
+        }
+        if encrypted(c) && !c.has_signature {
+            add(&mut out, Status::Fail, None, "the composition has encrypted track files but is not signed (RDD 52 8.7)".into());
+        }
+    }
+    (out, format!("{} compositions follow the RDD 52 composition rules", cpls.len()))
+}
+
+/// `DCP.RDD52.005`.
+pub(crate) fn packing_lists(pkls: &[(String, PackingList)], cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, p) in pkls {
+        let here = |e: Option<String>| at(path, e, None, p.id);
+        match &p.annotation {
+            None => out.push(Finding::new(RDD52_PACKING_LIST, Status::Fail, "the packing list has no AnnotationText (RDD 52 9.1)").at(here(None))),
+            Some(a) => {
+                // the packing list's own compositions: the ones whose id one of its assets has
+                let own: Vec<&Composition> = cpls.iter().map(|(_, c)| c).filter(|c| c.id.is_some_and(|id| p.assets.iter().any(|x| x.id == Some(id)))).collect();
+                if let [only] = own.as_slice()
+                    && only.content_title.as_ref().is_some_and(|t| t != a)
+                {
+                    let t = only.content_title.as_deref().unwrap_or("");
+                    let m = format!("the AnnotationText '{a}' is not the ContentTitleText '{t}' of its only composition (RDD 52 9.1)");
+                    out.push(Finding::new(RDD52_PACKING_LIST, Status::Fail, m).at(here(None)));
+                }
+            }
+        }
+        if cpls.iter().any(|(_, c)| encrypted(c)) && !p.has_signature {
+            out.push(
+                Finding::new(RDD52_PACKING_LIST, Status::Fail, "the package has encrypted track files but the packing list is not signed (RDD 52 9.2)")
+                    .at(here(None)),
+            );
+        }
+    }
+    (out, format!("{} packing lists follow the RDD 52 packing list rules", pkls.len()))
+}
+
+/// `DCP.RDD52.006`: all track files of a composition are encrypted, or none.
+pub(crate) fn encryption(cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        let files = || c.reels.iter().enumerate().flat_map(|(r, reel)| reel.assets.iter().map(move |a| (r, a))).filter(|(_, a)| track_file(a.kind));
+        if !files().any(|(_, a)| a.key_id.is_some()) {
+            continue;
+        }
+        for (r, a) in files().filter(|(_, a)| a.key_id.is_none()) {
+            out.push(
+                Finding::new(
+                    RDD52_ENCRYPTION,
+                    Status::Fail,
+                    format!("a {:?} is not encrypted, but other track files of the composition are (RDD 52 10.1)", a.kind),
+                )
+                .at(at(path, asset_element(r, a), Some(a.pos), c.id)),
+            );
+        }
+    }
+    (out, format!("{} compositions are encrypted completely or not at all", cpls.len()))
+}

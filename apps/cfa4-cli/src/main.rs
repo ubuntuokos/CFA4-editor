@@ -46,6 +46,7 @@ mod serve_scopes;
 mod serve_shm;
 mod serve_shuttle;
 mod serve_surface;
+mod serve_system;
 mod serve_tcsync;
 mod serve_text;
 mod serve_tts;
@@ -138,7 +139,9 @@ SUBCOMMANDS
   codecs                        what this machine decodes and encodes (software, hardware, GStreamer)
   codecs --markdown             the codec capability catalog as the table in docs/codec-parity.md
   media-backends                engine + FFmpeg / GStreamer backends, status, restricted codecs
-  mcp                           MCP server on stdio (headless, or --bridge to the live app)
+  mcp                           MCP server on stdio (headless, or --bridge to the live app);
+                                --budget BYTES cuts a tool result larger than BYTES (1024 to
+                                67108864) to a summary with a ctx:// reference (docs/agents.md)
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -766,7 +769,7 @@ async fn cli() {
             }
         }
         "mcp" => {
-            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir"]) {
+            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir", "--budget"]) {
                 usage(format!("unknown mcp option `{opt}`"));
             }
             let server = match a.opt("--bridge") {
@@ -775,6 +778,14 @@ async fn cli() {
                     Backend::Local(s) => cfa4_automation::Cfa4Mcp::headless(*s),
                     Backend::Bridge(_) => usage("mcp: use --bridge ADDR to drive a running app"),
                 },
+            };
+            let server = match a.opt("--budget") {
+                None if a.flag("--budget") => usage("--budget needs a size in bytes"),
+                None => server,
+                Some(b) => {
+                    let bytes: usize = b.parse().unwrap_or_else(|_| usage(format!("--budget: `{b}` is not a size in bytes")));
+                    server.with_budget(bytes).unwrap_or_else(|e| usage(format!("--budget: {e}")))
+                }
             };
             if let Err(e) = server.serve_stdio().await {
                 fail(format!("mcp: {e}"));

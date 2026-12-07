@@ -5167,6 +5167,8 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	Difference Matte	Maska rozdílu
+	Clean Plate	Čistá plata
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1bitové DSD při 2,8224 MHz (frekvence SACD)
@@ -5264,3 +5266,280 @@ export.summary	Low	nízká
 	Select a recipe	Vyberte recept
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Tento recept animuje klipy ({n}) v tomto pořadí: {names}. Vyberte tolik klipů.
 	The source text is valid; this is its preview. Apply uses the library recipe.	Zdrojový text je platný; toto je jeho náhled. Použití využije recept z knihovny.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systémová nastavení (root)
+	System Settings (root)…	Systémová nastavení (root)…
+	GPU access	Přístup ke GPU
+	VA-API drivers	Ovladače VA-API
+	NPU driver	Ovladač NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Zda můžete otevřít každý uzel zařízení GPU a NPU. Oprava vás přidá do chybějící skupiny (render, video); potom se odhlaste a znovu přihlaste.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Ovladač hardwarového dekódování videa pro GPU Intel a AMD (balíčky Ubuntu). Na NVIDIA není potřeba, ta dekóduje přes NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Zda je k dispozici modul jádra a firmware NPU. Jen kontrola: CFA4 ukáže, co nainstalovat.
+	Not needed	Není potřeba
+	Waiting for logout	Čeká na odhlášení
+	Undo: {command}	Zpět: {command}
+	The engine sent no plan.	Jádro neposlalo žádný plán.
+	Plan failed: {error}	Plán selhal: {error}
+	Waiting for the administrator password…	Čeká se na heslo správce…
+	Done.	Hotovo.
+	Log out and in again for the change to take effect.	Odhlaste se a znovu přihlaste, aby se změna projevila.
+	Cancelled: nothing was changed.	Zrušeno: nic se nezměnilo.
+	Failed: {error}	Selhalo: {error}
+	Rolled back: {steps}	Vráceno zpět: {steps}
+	unknown error	neznámá chyba
+	The actions here ask for an administrator password and change the system outside CFA4.	Zdejší akce vyžadují heslo správce a mění systém mimo CFA4.
+	Check All	Zkontrolovat vše
+	Check failed: {error}	Kontrola selhala: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Toto sestavení nemůže provádět změny (chybí: {missing}). Kontroly přesto běží.
+	Components	Součásti
+	Log	Protokol
+	No system change was made by CFA4 yet.	CFA4 zatím systém nezměnil.
+	State: {state}	Stav: {state}
+	Plan…	Plán…
+	Run Undo…	Provést vrácení…
+	Apply…	Použít…
+	Undo…	Vrátit…
+	Undo plan	Plán vrácení
+	Plan	Plán
+	Nothing to do.	Není co dělat.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU nebo NPU potřebuje skupinu nebo ovladač: otevřít Systémová nastavení (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Nainstalujte ovladač VA-API nebo opravte přístup ke GPU: Systémová nastavení (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU nebo NPU nelze otevřít: chybí členství ve skupině (Systémová nastavení (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 neinstaluje ovladače výrobců GPU. Členství ve skupinách a ovladač VA-API se opravují v Systémových nastaveních (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekódované snímky: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Ovladače
+	Every job runs here	Každá úloha běží zde
+	Hardware Overview…	Přehled hardwaru…
+	Kernel driver: {driver}	Ovladač jádra: {driver}
+	Log out and in again for the GPU group to take effect.	Odhlaste se a znovu přihlaste, aby skupina GPU začala platit.
+	No GPU or NPU: everything runs on the CPU.	Žádné GPU ani NPU: vše běží na CPU.
+	No audio output: playback is silent.	Žádný zvukový výstup: přehrávání je němé.
+	No component.	Žádná součást.
+	No control surface connected.	Není připojen žádný ovládací povrch.
+	No device found.	Nenalezeno žádné zařízení.
+	No hardware decoder ({reason}).	Žádný hardwarový dekodér ({reason}).
+	No kernel driver is bound to this device.	K tomuto zařízení není přiřazen žádný ovladač jádra.
+	Nothing to report.	Nic k hlášení.
+	Open…	Otevřít…
+	Overview	Přehled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Jen ke čtení: stav hardwaru tohoto počítače na jeden pohled. Každý řádek otevře svou stránku.
+	Software decoding only	Pouze softwarové dekódování
+	The processor	Procesor
+	{count} device(s) connected	Připojená zařízení: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Výstupy: {outputs}, vstupy: {inputs}
+	no driver	bez ovladače
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 pixel monitoru = {n} pixel(ů) displeje
+	Auto-save	Automatické ukládání
+	CFA4 keeps none of its files here.	CFA4 zde neukládá žádné své soubory.
+	CFA4 warns below {size} free.	CFA4 upozorní pod {size} volného místa.
+	CFA4's own display settings are on the Color page.	Vlastní nastavení zobrazení CFA4 jsou na stránce Barva.
+	Color management	Správa barev
+	Display {n}	Displej {n}
+	Displays	Displeje
+	Displays…	Displeje…
+	File system	Souborový systém
+	Free	Volné
+	Full-screen playback	Přehrávání na celou obrazovku
+	Low on space: {free} free on {root}.	Málo místa: {free} volných na {root}.
+	Manufacturer	Výrobce
+	Media cache	Mezipaměť médií
+	Media cache database	Databáze mezipaměti médií
+	Monitor pixels	Pixely monitoru
+	Mount point	Přípojný bod
+	No file system found.	Nenalezen žádný souborový systém.
+	Not known	Neznámé
+	Open project	Otevřený projekt
+	Physical size	Fyzická velikost
+	Pixel density	Hustota pixelů
+	Primary	Primární
+	Read-only	Jen pro čtení
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Jen pro čtení: displeje hlášené systémem. CFA4 zde nemění žádné nastavení zobrazení.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Jen pro čtení: připojené souborové systémy a kde CFA4 uchovává své soubory. CFA4 zde na discích nic nemění.
+	Reading the displays failed: {error}	Čtení displejů selhalo: {error}
+	Reading the mounted file systems failed: {error}	Čtení připojených souborových systémů selhalo: {error}
+	Refresh rate	Obnovovací frekvence
+	Resolution	Rozlišení
+	Serial number	Sériové číslo
+	Smaller than {w} × {h}	Menší než {w} × {h}
+	Storage Devices	Úložná zařízení
+	Storage Devices…	Úložná zařízení…
+	Suitable	Vhodný
+	The display is gone.	Displej již není připojen.
+	The file system is gone.	Souborový systém již není připojen.
+	The media cache disk is read-only.	Disk mezipaměti médií je jen pro čtení.
+	The system reports no display.	Systém nehlásí žádný displej.
+	This file system is read-only: CFA4 cannot write its files here.	Tento souborový systém je jen pro čtení: CFA4 sem nemůže zapisovat své soubory.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Umístění mezipaměti médií a její maximální velikost se nastavují na stránce Mezipaměť médií.
+	read-only	jen pro čtení
+	{count} display(s) found	Nalezené displeje: {count}
+	{count} display(s), primary: {name}	Displeje: {count}, primární: {name}
+	{count} file system(s)	Souborové systémy: {count}
+	{count} file system(s) found	Nalezené souborové systémy: {count}
+	{free} free on the media cache disk	{free} volných na disku mezipaměti médií
+	{size} free	{size} volných
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: displej, na kterém je okno. Nepřipojený displej se počítá jako Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB nebo {percent} % disku, podle toho, co je víc.
+	Full-screen playback display:	Displej pro přehrávání na celou obrazovku:
+	Warn when free space is below:	Upozornit, když je volného místa méně než:
+	{name} (not connected)	{name} (nepřipojen)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Zadní
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 zatím nenahrává z kamer: nahrávání přijde s Live Studiem.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 nic neimportuje samo: klipy vyberte v prohlížeči médií.
+	Camera clips (CLIP)	Klipy z kamery (CLIP)
+	Camera folders	Složky kamery
+	Cameras & Card Readers	Kamery a čtečky karet
+	Cameras & Card Readers…	Kamery a čtečky karet…
+	External	Externí
+	Front	Přední
+	No camera, capture card or camera card found.	Nenalezena žádná kamera, záznamová karta ani karta z kamery.
+	Open in Media Browser	Otevřít v prohlížeči médií
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fotoaparát a videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Jen pro čtení: kamery a záznamové karty hlášené systémem a připojené karty z kamer. CFA4 zde neotevírá žádnou kameru.
+	Reading the cameras failed: {error}	Čtení kamer selhalo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Zařízení již není připojeno.
+	The system reports no format.	Systém nehlásí žádný formát.
+	{cameras} camera(s), {cards} camera card(s)	Kamery: {cameras}, karty z kamer: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Nalezeno kamer: {cameras}, karet z kamer: {cards}
+	{cards} camera card(s) found	Nalezeno karet z kamer: {cards}
+	{count} clip or photo file(s), {size}	Souborů klipů nebo fotografií: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tlačítka
+	Drawing Tablets	Grafické tablety
+	Drawing Tablets…	Grafické tablety…
+	Eraser	Guma
+	Hover	Vznášení
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Zařízení MIDI a ovládací zařízení
+	MIDI & Control Devices…	Zařízení MIDI a ovládací zařízení…
+	MIDI Timecode input	Vstup časového kódu MIDI
+	MIDI Timecode output	Výstup časového kódu MIDI
+	MIDI controller	MIDI ovladač
+	No MIDI or control device found.	Nenalezeno žádné zařízení MIDI ani ovládací zařízení.
+	No drawing tablet found.	Nenalezen žádný grafický tablet.
+	Pen	Pero
+	Pressure	Tlak
+	Puck (tablet mouse)	Puck (myš tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Jen pro čtení: MIDI ovladače, zařízení jog/shuttle a porty časového kódu MIDI, které CFA4 našlo. Nastavují se na stránkách Ovládací plochy a Synchronizace časového kódu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Jen pro čtení: pera, airbrushe a pucky hlášené systémem. Ve Waylandu se tablet někdy objeví až po prvním dotyku pera.
+	Reading the input devices failed: {error}	Čtení vstupních zařízení selhalo: {error}
+	Receives	Přijímá
+	Seat	Pracoviště
+	Sends	Odesílá
+	System ID	Systémové ID
+	Tangential pressure	Tangenciální tlak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Křivka tlaku a tlačítka pera jsou systémová nastavení. Žádná funkce CFA4 zatím pero nepoužívá, takže zde není co nastavit.
+	This device is set up on its own page.	Toto zařízení se nastavuje na vlastní stránce.
+	Tilt (X/Y)	Náklon (X/Y)
+	Timecode Sync…	Synchronizace časového kódu…
+	USB ID	USB ID
+	{count} control device(s) found	Nalezená ovládací zařízení: {count}
+	{count} tablet device(s)	Zařízení tabletu: {count}
+	{count} tablet device(s) found	Nalezená zařízení tabletu: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Vložena karta kamery: {name}
+	Nothing	Nic
+	Notify	Upozornit
+	Open the Media Browser	Otevřít prohlížeč médií
+	When a camera card is inserted:	Po vložení karty kamery:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostupné jako soubory
+	No access	Bez přístupu
+	No access to {name}	Bez přístupu k {name}
+	Product	Produkt
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Čtení zařízení USB selhalo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systém jej nepřipojil jako soubory; v prostředích založených na GNOME jej připojí otevření správce souborů.
+	USB camera / phone (PTP/MTP)	USB fotoaparát / telefon (PTP/MTP)
+	USB device {id}	Zařízení USB {id}
+	USB ids	Identifikátory USB
+	User access	Přístup uživatele
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	K {node} nemáte přístup. Pravidlo udev, které jej uděluje, přináší balíček distribuce {package}; po jeho instalaci zařízení odpojte a znovu připojte.
+	{count} USB camera(s) or phone(s) found	Nalezené USB fotoaparáty nebo telefony: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na základě hlášení uživatelů, ne měření právě této karty.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 toto neinstaluje. Jde o modul jádra GPL-2.0-only pouze pro NVIDIA, který mění spouštění systému.
+	Experimental	Experimentální
+	GPU Unlock (information)	GPU Unlock (informace)
+	GPU Unlock datasheet on System Settings (root)…	Datový list GPU Unlock v Nastavení systému (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokováno hardwarem
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU notebooku: odemknutí se může ztratit, když počítač v nečinnosti vypne GPU.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nebyla nalezena žádná GPU NVIDIA.
+	Not supported	Nepodporováno
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Není na žádném seznamu upstreamu. Profesionální karty (řada RTX A, datová centra) již běží s plným tenzorovým výkonem: není co odemykat.
+	Partly works, not installable	Funguje částečně, nelze nainstalovat
+	Reported	Hlášeno
+	Snapshot of {date}: {sources}	Snímek z {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Zdroj: {project} {version}, commit {commit}, licence {license}
+	The module accepts this card, but there is no measurement or report.	Modul tuto kartu přijímá, ale neexistuje žádné měření ani hlášení.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream to povoluje jen s vlastním přepínačem ({switch}) a přesnou PCI adresou karty.
+	The upstream measured this exact card, stock and unlocked.	Upstream změřil přesně tuto kartu, továrně i odemčenou.
+	Untested	Netestováno
+	Upstream installation guides:	Návody k instalaci od upstreamu:
+	Upstream measurement	Měření upstreamu
+	Watch list (not installable):	Sledovaný seznam (nelze nainstalovat):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfigurace kanálů
+	Default Input {name} is not connected: recording from the system default.	Výchozí vstup {name} není připojen: nahrává se z výchozího vstupu systému.
+	Input	Vstup
+	Input level: peak {peak}, RMS {rms}	Vstupní úroveň: špička {peak}, RMS {rms}
+	Last detected: {time}	Naposledy zjištěno: {time}
+	Measuring {name} for 3 seconds…	Měření {name} po dobu 3 sekund…
+	More than two output channels	Více než dva výstupní kanály
+	No audio device found: playback is silent.	Nenalezeno žádné zvukové zařízení: přehrávání je bez zvuku.
+	No connected device to test.	Žádné připojené zařízení k otestování.
+	None found	Nic nenalezeno
+	Not connected now. The setting is kept; the system default plays until it is back.	Nyní nepřipojeno. Nastavení zůstává; než se vrátí, hraje výchozí zařízení systému.
+	Playback at 48 kHz, stereo, float	Přehrávání v 48 kHz, stereo, s plovoucí čárkou
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Přehrávání běží ve vzorkovací frekvenci média; vyrovnávací paměť se řídí zvukovým serverem.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tón 1 kHz při −18 dBFS na {name}: levý na výstupu {l}, pak pravý na výstupu {r}.
+	Preferred format	Upřednostňovaný formát
+	PulseAudio fallback (PipeWire cannot start here)	Záložní PulseAudio (PipeWire se zde nemůže spustit)
+	Reading the audio devices failed: {error}	Čtení zvukových zařízení selhalo: {error}
+	Recording	Nahrávání
+	Sample formats	Formáty vzorků
+	Sample rate	Vzorkovací frekvence
+	Sound server: {server}	Zvukový server: {server}
+	Stop playback to test a device.	Pro test zařízení zastavte přehrávání.
+	Test Audio Device	Otestovat zvukové zařízení
+	The device could not be opened.	Zařízení nelze otevřít.
+	The device does not record float samples.	Zařízení nenahrává vzorky s plovoucí čárkou.
+	The device does not take 48 kHz float.	Zařízení nepřijímá 48 kHz s plovoucí čárkou.
+	The test failed: {error}	Test selhal: {error}
+	offline	nepřipojeno
+	system default	výchozí systému
+	used by CFA4	používá CFA4
+	{name} is not connected: the system default is used.	{name} není připojeno: použije se výchozí zařízení systému.
+	{outputs} output(s), {inputs} input(s) found	Nalezeno výstupů: {outputs}, vstupů: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Dostupné
+	Compressed RAM (zram)	Komprimovaná RAM (zram)
+	Could not be read	Nelze přečíst
+	Decoded frames held by CFA4	Dekódované snímky držené CFA4
+	Memory limit (control group)	Limit paměti (řídicí skupina)
+	Reading the memory failed: {error}	Čtení paměti selhalo: {error}
+	System memory	Systémová paměť
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Mezipaměť snímků ({budget}) je větší než limit paměti řídicí skupiny CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Mezipaměť snímků ({budget}) je více než polovina dostupné paměti ({available}).
+	Total	Celkem
+	{free} free of {total}	{free} volných z {total}
+	{stored} stored	{stored} uloženo
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostupné; mezipaměť snímků {budget}
+	{used} of {budget}	{used} z {budget}

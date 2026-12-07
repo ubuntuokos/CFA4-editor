@@ -5168,6 +5168,8 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	Difference Matte	Fark Matı
+	Clean Plate	Temiz Plaka
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bit DSD, 2,8224 MHz (SACD hızı)
@@ -5265,3 +5267,280 @@ export.summary	Low	düşük
 	Select a recipe	Bir tarif seçin
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Bu tarif {n} klibi şu sırayla canlandırır: {names}. O kadar klip seçin.
 	The source text is valid; this is its preview. Apply uses the library recipe.	Kaynak metin geçerli; bu onun önizlemesi. Uygula, kitaplıktaki tarifi kullanır.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistem Ayarları (root)
+	System Settings (root)…	Sistem Ayarları (root)…
+	GPU access	GPU erişimi
+	VA-API drivers	VA-API sürücüleri
+	NPU driver	NPU sürücüsü
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Her GPU ve NPU aygıt düğümünü açıp açamadığınız. Düzeltme sizi eksik gruba (render, video) ekler; ardından oturumu kapatıp yeniden açın.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ve AMD GPU'larının donanımsal video kod çözme sürücüsü (Ubuntu paketleri). NVDEC ile kod çözen NVIDIA'da gerekmez.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU'nun çekirdek modülü ve ürün yazılımının bulunup bulunmadığı. Yalnızca denetim: CFA4 neyin kurulacağını gösterir.
+	Not needed	Gerekmiyor
+	Waiting for logout	Oturumun kapatılması bekleniyor
+	Undo: {command}	Geri al: {command}
+	The engine sent no plan.	Motor bir plan göndermedi.
+	Plan failed: {error}	Plan başarısız: {error}
+	Waiting for the administrator password…	Yönetici parolası bekleniyor…
+	Done.	Tamam.
+	Log out and in again for the change to take effect.	Değişikliğin geçerli olması için oturumu kapatıp yeniden açın.
+	Cancelled: nothing was changed.	İptal edildi: hiçbir şey değişmedi.
+	Failed: {error}	Başarısız: {error}
+	Rolled back: {steps}	Geri alındı: {steps}
+	unknown error	bilinmeyen hata
+	The actions here ask for an administrator password and change the system outside CFA4.	Buradaki işlemler yönetici parolası ister ve sistemi CFA4 dışında değiştirir.
+	Check All	Tümünü denetle
+	Check failed: {error}	Denetim başarısız: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Bu derleme değişiklik yapamaz (eksik: {missing}). Denetimler yine de çalışır.
+	Components	Bileşenler
+	Log	Günlük
+	No system change was made by CFA4 yet.	CFA4 henüz sistemi değiştirmedi.
+	State: {state}	Durum: {state}
+	Plan…	Plan…
+	Run Undo…	Geri almayı çalıştır…
+	Apply…	Uygula…
+	Undo…	Geri al…
+	Undo plan	Geri alma planı
+	Plan	Plan
+	Nothing to do.	Yapılacak bir şey yok.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Bir GPU veya NPU grup ya da sürücü gerektiriyor: Sistem Ayarları'nı (root) aç…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API sürücüsünü kurun veya GPU erişimini düzeltin: Sistem Ayarları (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Bir GPU veya NPU açılamıyor: bir grup üyeliği eksik (Sistem Ayarları (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU üreticisi sürücülerini kurmaz. Grup üyeliği ve VA-API sürücüsü Sistem Ayarları (root) sayfasında düzeltilir.
+	CPU	CPU
+	Decoded frames: {budget}	Çözülmüş kareler: {budget}
+	Diagnostics	Tanılama
+	Drivers	Sürücüler
+	Every job runs here	Her iş burada çalışır
+	Hardware Overview…	Donanım Özeti…
+	Kernel driver: {driver}	Çekirdek sürücüsü: {driver}
+	Log out and in again for the GPU group to take effect.	GPU grubunun geçerli olması için oturumu kapatıp yeniden açın.
+	No GPU or NPU: everything runs on the CPU.	GPU veya NPU yok: her şey CPU'da çalışır.
+	No audio output: playback is silent.	Ses çıkışı yok: oynatma sessiz.
+	No component.	Bileşen yok.
+	No control surface connected.	Bağlı denetim yüzeyi yok.
+	No device found.	Aygıt bulunamadı.
+	No hardware decoder ({reason}).	Donanım kod çözücü yok ({reason}).
+	No kernel driver is bound to this device.	Bu aygıta bağlı bir çekirdek sürücüsü yok.
+	Nothing to report.	Bildirilecek bir şey yok.
+	Open…	Aç…
+	Overview	Özet
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Salt okunur: bu makinenin donanım durumu bir bakışta. Her satır kendi sayfasını açar.
+	Software decoding only	Yalnızca yazılımla kod çözme
+	The processor	İşlemci
+	{count} device(s) connected	{count} aygıt bağlı
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} çıkış, {inputs} giriş
+	no driver	sürücü yok
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitör pikseli = {n} ekran pikseli
+	Auto-save	Otomatik kaydetme
+	CFA4 keeps none of its files here.	CFA4 burada hiçbir dosyasını tutmuyor.
+	CFA4 warns below {size} free.	CFA4, {size} boş alanın altında uyarır.
+	CFA4's own display settings are on the Color page.	CFA4'ün kendi ekran ayarları Renk sayfasındadır.
+	Color management	Renk yönetimi
+	Display {n}	Ekran {n}
+	Displays	Ekranlar
+	Displays…	Ekranlar…
+	File system	Dosya sistemi
+	Free	Boş
+	Full-screen playback	Tam ekran oynatma
+	Low on space: {free} free on {root}.	Az yer kaldı: {root} üzerinde {free} boş.
+	Manufacturer	Üretici
+	Media cache	Medya önbelleği
+	Media cache database	Medya önbelleği veritabanı
+	Monitor pixels	Monitör pikselleri
+	Mount point	Bağlama noktası
+	No file system found.	Dosya sistemi bulunamadı.
+	Not known	Bilinmiyor
+	Open project	Açık proje
+	Physical size	Fiziksel boyut
+	Pixel density	Piksel yoğunluğu
+	Primary	Birincil
+	Read-only	Salt okunur
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Salt okunur: sistemin bildirdiği ekranlar. CFA4 burada hiçbir ekran ayarını değiştirmez.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Salt okunur: bağlı dosya sistemleri ve CFA4'ün dosyalarını nerede tuttuğu. CFA4 burada disklerde hiçbir şeyi değiştirmez.
+	Reading the displays failed: {error}	Ekranlar okunamadı: {error}
+	Reading the mounted file systems failed: {error}	Bağlı dosya sistemleri okunamadı: {error}
+	Refresh rate	Yenileme hızı
+	Resolution	Çözünürlük
+	Serial number	Seri numarası
+	Smaller than {w} × {h}	{w} × {h} boyutundan küçük
+	Storage Devices	Depolama aygıtları
+	Storage Devices…	Depolama aygıtları…
+	Suitable	Uygun
+	The display is gone.	Ekran artık bağlı değil.
+	The file system is gone.	Dosya sistemi artık bağlı değil.
+	The media cache disk is read-only.	Medya önbelleği diski salt okunur.
+	The system reports no display.	Sistem hiçbir ekran bildirmiyor.
+	This file system is read-only: CFA4 cannot write its files here.	Bu dosya sistemi salt okunur: CFA4 dosyalarını buraya yazamaz.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Medya önbelleğinin konumu ve ne kadar büyüyebileceği Medya önbelleği sayfasında ayarlanır.
+	read-only	salt okunur
+	{count} display(s) found	{count} ekran bulundu
+	{count} display(s), primary: {name}	{count} ekran, birincil: {name}
+	{count} file system(s)	{count} dosya sistemi
+	{count} file system(s) found	{count} dosya sistemi bulundu
+	{free} free on the media cache disk	Medya önbelleği diskinde {free} boş
+	{size} free	{size} boş
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatik: pencerenin bulunduğu ekran. Bağlı olmayan ekran Otomatik sayılır.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatik: {gb} GB veya diskin %{percent} kadarı, hangisi büyükse.
+	Full-screen playback display:	Tam ekran oynatma ekranı:
+	Warn when free space is below:	Boş alan şunun altına düşünce uyar:
+	{name} (not connected)	{name} (bağlı değil)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Arka
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 henüz kameralardan kayıt yapmıyor: kayıt Live Studio ile gelecek.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 kendiliğinden hiçbir şeyi içe aktarmaz: klipleri Medya Tarayıcısı'nda seçin.
+	Camera clips (CLIP)	Kamera klipleri (CLIP)
+	Camera folders	Kamera klasörleri
+	Cameras & Card Readers	Kameralar ve kart okuyucular
+	Cameras & Card Readers…	Kameralar ve kart okuyucular…
+	External	Harici
+	Front	Ön
+	No camera, capture card or camera card found.	Kamera, yakalama kartı veya kamera kartı bulunamadı.
+	Open in Media Browser	Medya Tarayıcısı'nda aç
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fotoğraf ve video kamerası (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Salt okunur: sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir kamerayı açmaz.
+	Reading the cameras failed: {error}	Kameralar okunamadı: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Aygıt artık bağlı değil.
+	The system reports no format.	Sistem hiçbir biçim bildirmiyor.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamera kartı
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamera kartı bulundu
+	{cards} camera card(s) found	{cards} kamera kartı bulundu
+	{count} clip or photo file(s), {size}	{count} klip veya fotoğraf dosyası, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Hava fırçası
+	Buttons	Düğmeler
+	Drawing Tablets	Çizim tabletleri
+	Drawing Tablets…	Çizim tabletleri…
+	Eraser	Silgi
+	Hover	Havada tutma
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ve kontrol aygıtları
+	MIDI & Control Devices…	MIDI ve kontrol aygıtları…
+	MIDI Timecode input	MIDI zaman kodu girişi
+	MIDI Timecode output	MIDI zaman kodu çıkışı
+	MIDI controller	MIDI denetleyici
+	No MIDI or control device found.	MIDI veya kontrol aygıtı bulunamadı.
+	No drawing tablet found.	Çizim tableti bulunamadı.
+	Pen	Kalem
+	Pressure	Basınç
+	Puck (tablet mouse)	Puck (tablet faresi)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Salt okunur: CFA4'ün bulduğu MIDI denetleyiciler, jog/shuttle aygıtları ve MIDI zaman kodu bağlantı noktaları. Bunlar Kontrol yüzeyleri ve Zaman kodu eşitleme sayfalarında ayarlanır.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Salt okunur: sistemin bildirdiği kalemler, hava fırçaları ve tablet fareleri. Wayland'de tablet bazen ancak kalem ona ilk kez dokunduktan sonra görünür.
+	Reading the input devices failed: {error}	Giriş aygıtları okunamadı: {error}
+	Receives	Alır
+	Seat	Oturak
+	Sends	Gönderir
+	System ID	Sistem kimliği
+	Tangential pressure	Teğetsel basınç
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Basınç eğrisi ve kalem düğmeleri sistem ayarlarıdır. Henüz hiçbir CFA4 özelliği kalem kullanmadığından burada ayarlanacak bir şey yok.
+	This device is set up on its own page.	Bu aygıt kendi sayfasında ayarlanır.
+	Tilt (X/Y)	Eğim (X/Y)
+	Timecode Sync…	Zaman kodu eşitleme…
+	USB ID	USB kimliği
+	{count} control device(s) found	{count} kontrol aygıtı bulundu
+	{count} tablet device(s)	{count} tablet aygıtı
+	{count} tablet device(s) found	{count} tablet aygıtı bulundu
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamera kartı takıldı: {name}
+	Nothing	Hiçbir şey
+	Notify	Bildir
+	Open the Media Browser	Medya Tarayıcısını aç
+	When a camera card is inserted:	Bir kamera kartı takıldığında:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dosya olarak erişilebilir
+	No access	Erişim yok
+	No access to {name}	{name} için erişim yok
+	Product	Ürün
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	USB aygıtları okunamadı: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem bunu dosya olarak bağlamadı; GNOME tabanlı masaüstlerinde dosya yöneticisini açmak bağlar.
+	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
+	USB device {id}	USB aygıtı {id}
+	USB ids	USB kimlikleri
+	User access	Kullanıcı erişimi
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} için erişiminiz yok. Bu erişimi veren udev kuralı dağıtımın {package} paketiyle gelir; kurduktan sonra aygıtı çıkarıp yeniden takın.
+	{count} USB camera(s) or phone(s) found	{count} USB kamera veya telefon bulundu
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kullanıcı raporlarına dayanır, tam olarak bu kartın ölçümüne değil.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 bunu kurmaz. Sistem açılışını değiştiren, yalnızca NVIDIA için, GPL-2.0-only lisanslı bir çekirdek modülüdür.
+	Experimental	Deneysel
+	GPU Unlock (information)	GPU Unlock (bilgi)
+	GPU Unlock datasheet on System Settings (root)…	Sistem Ayarları (root) içinde GPU Unlock bilgi sayfası…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Donanım tarafından engelli
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Dizüstü GPU: makine boştayken GPU'yu kapattığında kilit açma kaybolabilir.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU bulunamadı.
+	Not supported	Desteklenmiyor
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Hiçbir üst proje listesinde yok. Profesyonel kartlar (RTX A serisi, veri merkezi) zaten tam tensör hızında çalışır: açılacak bir şey yok.
+	Partly works, not installable	Kısmen çalışıyor, kurulamaz
+	Reported	Bildirilmiş
+	Snapshot of {date}: {sources}	{date} tarihli anlık görüntü: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kaynak: {project} {version}, commit {commit}, lisans {license}
+	The module accepts this card, but there is no measurement or report.	Modül bu kartı kabul ediyor, ancak ölçüm veya rapor yok.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Üst proje buna yalnızca kendi anahtarıyla ({switch}) ve kartın tam PCI adresiyle izin verir.
+	The upstream measured this exact card, stock and unlocked.	Üst proje tam olarak bu kartı fabrika ayarında ve kilidi açılmış olarak ölçtü.
+	Untested	Test edilmemiş
+	Upstream installation guides:	Üst proje kurulum kılavuzları:
+	Upstream measurement	Üst proje ölçümü
+	Watch list (not installable):	İzleme listesi (kurulamaz):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanal yapılandırması
+	Default Input {name} is not connected: recording from the system default.	Varsayılan giriş {name} bağlı değil: sistem varsayılanından kaydediliyor.
+	Input	Giriş
+	Input level: peak {peak}, RMS {rms}	Giriş seviyesi: tepe {peak}, RMS {rms}
+	Last detected: {time}	Son algılama: {time}
+	Measuring {name} for 3 seconds…	{name} 3 saniye ölçülüyor…
+	More than two output channels	İkiden fazla çıkış kanalı
+	No audio device found: playback is silent.	Ses aygıtı bulunamadı: oynatma sessiz.
+	No connected device to test.	Test edilecek bağlı aygıt yok.
+	None found	Bulunamadı
+	Not connected now. The setting is kept; the system default plays until it is back.	Şu anda bağlı değil. Ayar korunur; geri gelene kadar sistem varsayılanı çalar.
+	Playback at 48 kHz, stereo, float	48 kHz, stereo, kayan noktalı oynatma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Oynatma medyanın örnekleme hızında çalışır; arabellek ses sunucusunu izler.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} üzerinde −18 dBFS seviyesinde 1 kHz ton: sol {l}. çıkışta, ardından sağ {r}. çıkışta.
+	Preferred format	Tercih edilen biçim
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio yedeği (PipeWire burada başlayamıyor)
+	Reading the audio devices failed: {error}	Ses aygıtları okunamadı: {error}
+	Recording	Kayıt
+	Sample formats	Örnek biçimleri
+	Sample rate	Örnekleme hızı
+	Sound server: {server}	Ses sunucusu: {server}
+	Stop playback to test a device.	Bir aygıtı test etmek için oynatmayı durdurun.
+	Test Audio Device	Ses aygıtını test et
+	The device could not be opened.	Aygıt açılamadı.
+	The device does not record float samples.	Aygıt kayan noktalı örnek kaydetmiyor.
+	The device does not take 48 kHz float.	Aygıt 48 kHz kayan noktayı kabul etmiyor.
+	The test failed: {error}	Test başarısız oldu: {error}
+	offline	bağlı değil
+	system default	sistem varsayılanı
+	used by CFA4	CFA4 kullanıyor
+	{name} is not connected: the system default is used.	{name} bağlı değil: sistem varsayılanı kullanılıyor.
+	{outputs} output(s), {inputs} input(s) found	{outputs} çıkış, {inputs} giriş bulundu
+# CFA4-SETTINGS-HW-008 N
+	Available	Kullanılabilir
+	Compressed RAM (zram)	Sıkıştırılmış RAM (zram)
+	Could not be read	Okunamadı
+	Decoded frames held by CFA4	CFA4'ün tuttuğu çözülmüş kareler
+	Memory limit (control group)	Bellek sınırı (denetim grubu)
+	Reading the memory failed: {error}	Bellek okunamadı: {error}
+	System memory	Sistem belleği
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kare önbelleği ({budget}), CFA4 denetim grubunun bellek sınırından ({limit}) büyük.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kare önbelleği ({budget}), kullanılabilir belleğin ({available}) yarısından fazla.
+	Total	Toplam
+	{free} free of {total}	{total} içinde {free} boş
+	{stored} stored	{stored} depolanmış
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} kullanılabilir; kare önbelleği {budget}
+	{used} of {budget}	{used} / {budget}

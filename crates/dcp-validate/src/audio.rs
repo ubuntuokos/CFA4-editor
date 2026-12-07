@@ -36,6 +36,8 @@ pub(crate) struct Audio {
     pub pcm: (Vec<Finding>, String),
     pub loudness: Option<(Vec<Finding>, String)>,
     pub iab: Option<(Vec<Finding>, String)>,
+    /// `DCP.RDD52.003`; `None` when the profile does not have it.
+    pub rdd52: Option<(Vec<Finding>, String)>,
 }
 
 fn rational(r: cfa4_mxf::Rational) -> Rational {
@@ -59,7 +61,8 @@ fn location(cpl: &str, reel: usize, a: &ReelAsset) -> Location {
 }
 
 /// Checks the sound of `cpls`; `None` when cancelled.
-pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: bool, iab: bool, control: &ValidationControl) -> Option<Audio> {
+pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: bool, iab: bool, rdd52: bool, control: &ValidationControl) -> Option<Audio> {
+    let mut rdd52_sound = Vec::new();
     let mut opened: BTreeMap<Uuid, Option<Opened>> = BTreeMap::new();
     let mut pcm = Vec::new();
     let mut checked = 0usize;
@@ -97,6 +100,10 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
             let rate = rational(s.sample_rate);
             if ![48_000, 96_000].into_iter().any(|r| rate.same_value(Rational { num: r, den: 1 })) {
                 fail(format!("'{path}' is sampled at {rate}; D-Cinema sound is 48 or 96 kHz"));
+            }
+            if rdd52 && !rate.same_value(Rational { num: 48_000, den: 1 }) {
+                let m = format!("'{path}' is sampled at {rate}; RDD 52 sound is 48 kHz");
+                rdd52_sound.push(Finding::new(RDD52_SOUND, Status::Fail, m).at(loc.clone()));
             }
             if s.bits != 24 {
                 fail(format!("'{path}' has {} bits a sample; D-Cinema sound has 24", s.bits));
@@ -146,7 +153,12 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
         None
     };
     let iab = if iab { Some(immersive(cpls, files, control)?) } else { None };
-    Some(Audio { pcm: (pcm, format!("{checked} sound track files are 24-bit PCM at 48 or 96 kHz")), loudness, iab })
+    Some(Audio {
+        pcm: (pcm, format!("{checked} sound track files are 24-bit PCM at 48 or 96 kHz")),
+        loudness,
+        iab,
+        rdd52: rdd52.then(|| (rdd52_sound, format!("{checked} sound track files are sampled at 48 kHz"))),
+    })
 }
 
 /// `DCP.AUD.002` for one composition: one finding. `None` when cancelled.

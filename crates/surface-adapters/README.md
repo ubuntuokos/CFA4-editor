@@ -12,7 +12,7 @@ cfa4-cli surfaces --adapter mirabox-family          # the child process; JSON li
 cfa4-cli surfaces --adapter mirabox-family --probe  # lists the family's HID devices and exits
 ```
 
-## Wire protocol (`cfa4-surface-adapter`, version 1)
+## Wire protocol (`cfa4-surface-adapter`, version 2)
 
 One JSON object per line ([`src/wire.rs`](src/wire.rs)). The child writes events on stdout:
 `hello` (first), `connected` (model, USB id, firmware, `serialHash` (never the serial), whether the
@@ -20,6 +20,13 @@ serial is unique, the control groups), `disconnected`, `input` (`control` `keys`
 0-based `index`, `press` / `release`), `ack` (for a command with a `seq`) and `error` (a machine
 code: `permission_denied`, `device_busy`, `firmware_unknown`, `protocol_mismatch`, `io_timeout`,
 `io_error`, `bad_request`, `device_not_found`, `unsupported`, `internal`).
+
+Version 2 (READY-V4.4) adds three fields to `hello`: `protocolVersion` (a version 1 child writes
+`version`, still accepted), `family` (empty means `adapter`) and `kind` (`surface`, the default, or
+`io` for a capture and playout host such as the DeckLink one). [`wire::check_hello`](src/wire.rs)
+is what the supervisor calls on the first line: an unsupported version, another protocol name, an
+unknown `kind` or a first line that is not `hello` is a `protocol_mismatch` the supervisor reports
+and the child is stopped; the other adapters keep running.
 
 It reads commands on stdin: `setImage` (RGBA, base64, at most 1024 px a side; the adapter scales,
 rotates and encodes it for the device), `clearImage` (one key or all), `setBrightness`, `sleep`

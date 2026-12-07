@@ -5171,6 +5171,8 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+	Difference Matte	తేడా మ్యాట్
+	Clean Plate	శుభ్రమైన నేపథ్యం
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, స్టీరియో 1-బిట్ DSD, 2.8224 MHz (SACD రేట్)
@@ -5268,3 +5270,280 @@ export.summary	Low	తక్కువ
 	Select a recipe	ఒక రెసిపీని ఎంచుకోండి
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	ఈ రెసిపీ {n} క్లిప్‌లను ఈ క్రమంలో యానిమేట్ చేస్తుంది: {names}. అన్ని క్లిప్‌లను ఎంచుకోండి.
 	The source text is valid; this is its preview. Apply uses the library recipe.	మూల వచనం చెల్లుబాటు అవుతుంది; ఇది దాని ప్రివ్యూ. వర్తింపజేయడం లైబ్రరీలోని రెసిపీని ఉపయోగిస్తుంది.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
+	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…
+	GPU access	GPU యాక్సెస్
+	VA-API drivers	VA-API డ్రైవర్లు
+	NPU driver	NPU డ్రైవర్
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	ప్రతి GPU, NPU పరికర నోడ్‌ను మీరు తెరవగలరా. సరిచేయడం మిమ్మల్ని లేని గ్రూప్‌లో (render, video) చేరుస్తుంది; ఆ తర్వాత లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel, AMD GPUల హార్డ్‌వేర్ వీడియో డీకోడింగ్ డ్రైవర్ (Ubuntu ప్యాకేజీలు). NVDECతో డీకోడ్ చేసే NVIDIAకి అవసరం లేదు.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU కెర్నల్ మాడ్యూల్, ఫర్మ్‌వేర్ ఉన్నాయా. తనిఖీ మాత్రమే: ఏమి ఇన్‌స్టాల్ చేయాలో CFA4 చూపిస్తుంది.
+	Not needed	అవసరం లేదు
+	Waiting for logout	లాగ్ అవుట్ కోసం వేచి ఉంది
+	Undo: {command}	రద్దు చేయి: {command}
+	The engine sent no plan.	ఇంజిన్ ప్రణాళిక పంపలేదు.
+	Plan failed: {error}	ప్రణాళిక విఫలమైంది: {error}
+	Waiting for the administrator password…	నిర్వాహకుడి పాస్‌వర్డ్ కోసం వేచి ఉంది…
+	Done.	పూర్తయింది.
+	Log out and in again for the change to take effect.	మార్పు అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	Cancelled: nothing was changed.	రద్దు చేయబడింది: ఏమీ మారలేదు.
+	Failed: {error}	విఫలమైంది: {error}
+	Rolled back: {steps}	వెనక్కి తీసుకోబడింది: {steps}
+	unknown error	తెలియని లోపం
+	The actions here ask for an administrator password and change the system outside CFA4.	ఇక్కడి చర్యలు నిర్వాహకుడి పాస్‌వర్డ్ అడుగుతాయి, CFA4 బయట సిస్టమ్‌ను మారుస్తాయి.
+	Check All	అన్నీ తనిఖీ చేయి
+	Check failed: {error}	తనిఖీ విఫలమైంది: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ఈ బిల్డ్ మార్పులు చేయలేదు (లేనివి: {missing}). తనిఖీలు నడుస్తాయి.
+	Components	భాగాలు
+	Log	లాగ్
+	No system change was made by CFA4 yet.	CFA4 ఇంకా సిస్టమ్‌ను మార్చలేదు.
+	State: {state}	స్థితి: {state}
+	Plan…	ప్రణాళిక…
+	Run Undo…	రద్దు అమలు చేయి…
+	Apply…	వర్తింపజేయి…
+	Undo…	రద్దు చేయి…
+	Undo plan	రద్దు ప్రణాళిక
+	Plan	ప్రణాళిక
+	Nothing to do.	చేయవలసింది ఏమీ లేదు.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU లేదా NPUకి గ్రూప్ లేదా డ్రైవర్ కావాలి: సిస్టమ్ సెట్టింగ్‌లు (root) తెరవండి…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API డ్రైవర్ ఇన్‌స్టాల్ చేయండి లేదా GPU యాక్సెస్ సరిచేయండి: సిస్టమ్ సెట్టింగ్‌లు (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU లేదా NPUని తెరవలేము: గ్రూప్ సభ్యత్వం లేదు (సిస్టమ్ సెట్టింగ్‌లు (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU తయారీదారుల డ్రైవర్లను ఇన్‌స్టాల్ చేయదు. గ్రూప్ సభ్యత్వం, VA-API డ్రైవర్ సిస్టమ్ సెట్టింగ్‌లు (root)లో సరిచేయబడతాయి.
+	CPU	CPU
+	Decoded frames: {budget}	డీకోడ్ చేసిన ఫ్రేమ్‌లు: {budget}
+	Diagnostics	డయాగ్నస్టిక్స్
+	Drivers	డ్రైవర్లు
+	Every job runs here	ప్రతి పని ఇక్కడే నడుస్తుంది
+	Hardware Overview…	హార్డ్‌వేర్ అవలోకనం…
+	Kernel driver: {driver}	కెర్నల్ డ్రైవర్: {driver}
+	Log out and in again for the GPU group to take effect.	GPU గ్రూప్ అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	No GPU or NPU: everything runs on the CPU.	GPU లేదా NPU లేదు: అంతా CPUపై నడుస్తుంది.
+	No audio output: playback is silent.	ఆడియో అవుట్‌పుట్ లేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంటుంది.
+	No component.	భాగం లేదు.
+	No control surface connected.	కంట్రోల్ సర్ఫేస్ ఏదీ కనెక్ట్ కాలేదు.
+	No device found.	పరికరం కనబడలేదు.
+	No hardware decoder ({reason}).	హార్డ్‌వేర్ డీకోడర్ లేదు ({reason}).
+	No kernel driver is bound to this device.	ఈ పరికరానికి కెర్నల్ డ్రైవర్ కట్టుబడి లేదు.
+	Nothing to report.	నివేదించడానికి ఏమీ లేదు.
+	Open…	తెరువు…
+	Overview	అవలోకనం
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	చదవడానికి మాత్రమే: ఈ మెషీన్ హార్డ్‌వేర్ స్థితి ఒక్క చూపులో. ప్రతి వరుస దాని స్వంత పేజీని తెరుస్తుంది.
+	Software decoding only	సాఫ్ట్‌వేర్ డీకోడింగ్ మాత్రమే
+	The processor	ప్రాసెసర్
+	{count} device(s) connected	{count} పరికరాలు కనెక్ట్ అయ్యాయి
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు
+	no driver	డ్రైవర్ లేదు
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	మానిటర్ 1 పిక్సెల్ = డిస్‌ప్లే {n} పిక్సెల్(లు)
+	Auto-save	స్వయంచాలక భద్రపరచడం
+	CFA4 keeps none of its files here.	CFA4 తన ఫైళ్లను ఇక్కడ ఉంచదు.
+	CFA4 warns below {size} free.	ఖాళీ స్థలం {size} కంటే తక్కువైతే CFA4 హెచ్చరిస్తుంది.
+	CFA4's own display settings are on the Color page.	CFA4 సొంత డిస్‌ప్లే సెట్టింగ్‌లు రంగు పేజీలో ఉన్నాయి.
+	Color management	రంగు నిర్వహణ
+	Display {n}	డిస్‌ప్లే {n}
+	Displays	డిస్‌ప్లేలు
+	Displays…	డిస్‌ప్లేలు…
+	File system	ఫైల్ సిస్టమ్
+	Free	ఖాళీ
+	Full-screen playback	పూర్తి స్క్రీన్ ప్లేబ్యాక్
+	Low on space: {free} free on {root}.	స్థలం తక్కువ: {root}లో {free} ఖాళీ.
+	Manufacturer	తయారీదారు
+	Media cache	మీడియా కాష్
+	Media cache database	మీడియా కాష్ డేటాబేస్
+	Monitor pixels	మానిటర్ పిక్సెళ్లు
+	Mount point	మౌంట్ పాయింట్
+	No file system found.	ఫైల్ సిస్టమ్ కనుగొనబడలేదు.
+	Not known	తెలియదు
+	Open project	తెరిచిన ప్రాజెక్ట్
+	Physical size	భౌతిక పరిమాణం
+	Pixel density	పిక్సెల్ సాంద్రత
+	Primary	ప్రాథమిక
+	Read-only	చదవడానికి మాత్రమే
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన డిస్‌ప్లేలు. CFA4 ఇక్కడ ఏ డిస్‌ప్లే సెట్టింగ్‌నూ మార్చదు.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	చదవడానికి మాత్రమే: మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లు, CFA4 తన ఫైళ్లను ఎక్కడ ఉంచుతుందో. CFA4 ఇక్కడ డిస్క్‌లలో ఏమీ మార్చదు.
+	Reading the displays failed: {error}	డిస్‌ప్లేలను చదవడం విఫలమైంది: {error}
+	Reading the mounted file systems failed: {error}	మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లను చదవడం విఫలమైంది: {error}
+	Refresh rate	రిఫ్రెష్ రేట్
+	Resolution	రిజల్యూషన్
+	Serial number	సీరియల్ నంబర్
+	Smaller than {w} × {h}	{w} × {h} కంటే చిన్నది
+	Storage Devices	నిల్వ పరికరాలు
+	Storage Devices…	నిల్వ పరికరాలు…
+	Suitable	తగినది
+	The display is gone.	డిస్‌ప్లే ఇక కనెక్ట్ అయి లేదు.
+	The file system is gone.	ఫైల్ సిస్టమ్ ఇక మౌంట్ అయి లేదు.
+	The media cache disk is read-only.	మీడియా కాష్ డిస్క్ చదవడానికి మాత్రమే.
+	The system reports no display.	సిస్టమ్ ఏ డిస్‌ప్లేనూ నివేదించడం లేదు.
+	This file system is read-only: CFA4 cannot write its files here.	ఈ ఫైల్ సిస్టమ్ చదవడానికి మాత్రమే: CFA4 తన ఫైళ్లను ఇక్కడ రాయలేదు.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	మీడియా కాష్ ఎక్కడ ఉంటుందో, ఎంత పెరగవచ్చో మీడియా కాష్ పేజీలో సెట్ చేయబడుతుంది.
+	read-only	చదవడానికి మాత్రమే
+	{count} display(s) found	{count} డిస్‌ప్లే(లు) కనుగొనబడ్డాయి
+	{count} display(s), primary: {name}	{count} డిస్‌ప్లే(లు), ప్రాథమిక: {name}
+	{count} file system(s)	{count} ఫైల్ సిస్టమ్(లు)
+	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
+	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
+	{size} free	{size} ఖాళీ
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	స్వయంచాలకం: విండో ఉన్న డిస్‌ప్లే. కనెక్ట్ కాని డిస్‌ప్లే స్వయంచాలకంగా లెక్కించబడుతుంది.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	స్వయంచాలకం: {gb} GB లేదా డిస్క్‌లో {percent}%, ఏది ఎక్కువైతే అది.
+	Full-screen playback display:	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే:
+	Warn when free space is below:	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు:
+	{name} (not connected)	{name} (కనెక్ట్ కాలేదు)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	వెనుక
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ఇంకా కెమెరాల నుండి రికార్డ్ చేయదు: రికార్డింగ్ Live Studioతో వస్తుంది.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 తనంతట తాను ఏదీ దిగుమతి చేయదు: మీడియా బ్రౌజర్‌లో క్లిప్‌లను ఎంచుకోండి.
+	Camera clips (CLIP)	కెమెరా క్లిప్‌లు (CLIP)
+	Camera folders	కెమెరా ఫోల్డర్‌లు
+	Cameras & Card Readers	కెమెరాలు మరియు కార్డ్ రీడర్‌లు
+	Cameras & Card Readers…	కెమెరాలు మరియు కార్డ్ రీడర్‌లు…
+	External	బాహ్య
+	Front	ముందు
+	No camera, capture card or camera card found.	కెమెరా, క్యాప్చర్ కార్డ్ లేదా కెమెరా కార్డ్ ఏదీ కనుగొనబడలేదు.
+	Open in Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ఫోటో మరియు వీడియో కెమెరా (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన కెమెరాలు, క్యాప్చర్ కార్డ్‌లు, కనెక్ట్ చేసిన కెమెరా కార్డ్‌లు. CFA4 ఇక్కడ ఏ కెమెరానూ తెరవదు.
+	Reading the cameras failed: {error}	కెమెరాలను చదవడం విఫలమైంది: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	పరికరం ఇక కనెక్ట్ అయి లేదు.
+	The system reports no format.	సిస్టమ్ ఏ ఫార్మాట్‌నూ నివేదించడం లేదు.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{cards} camera card(s) found	{cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{count} clip or photo file(s), {size}	{count} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	ఎయిర్‌బ్రష్
+	Buttons	బటన్‌లు
+	Drawing Tablets	డ్రాయింగ్ టాబ్లెట్‌లు
+	Drawing Tablets…	డ్రాయింగ్ టాబ్లెట్‌లు…
+	Eraser	ఎరేజర్
+	Hover	హోవర్
+	Jog/shuttle (HID)	జాగ్/షటిల్ (HID)
+	MIDI & Control Devices	MIDI మరియు నియంత్రణ పరికరాలు
+	MIDI & Control Devices…	MIDI మరియు నియంత్రణ పరికరాలు…
+	MIDI Timecode input	MIDI టైమ్‌కోడ్ ఇన్‌పుట్
+	MIDI Timecode output	MIDI టైమ్‌కోడ్ అవుట్‌పుట్
+	MIDI controller	MIDI కంట్రోలర్
+	No MIDI or control device found.	MIDI లేదా నియంత్రణ పరికరం కనుగొనబడలేదు.
+	No drawing tablet found.	డ్రాయింగ్ టాబ్లెట్ కనుగొనబడలేదు.
+	Pen	పెన్
+	Pressure	ఒత్తిడి
+	Puck (tablet mouse)	పక్ (టాబ్లెట్ మౌస్)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	చదవడానికి మాత్రమే: CFA4 కనుగొన్న MIDI కంట్రోలర్‌లు, జాగ్/షటిల్ పరికరాలు, MIDI టైమ్‌కోడ్ పోర్ట్‌లు. వీటిని కంట్రోల్ సర్ఫేసెస్, టైమ్‌కోడ్ సింక్ పేజీలలో సెట్ చేస్తారు.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన పెన్నులు, ఎయిర్‌బ్రష్‌లు, టాబ్లెట్ పక్‌లు. Waylandలో పెన్ మొదటిసారి తాకిన తర్వాతే టాబ్లెట్ కొన్నిసార్లు కనిపిస్తుంది.
+	Reading the input devices failed: {error}	ఇన్‌పుట్ పరికరాలను చదవడం విఫలమైంది: {error}
+	Receives	స్వీకరిస్తుంది
+	Seat	సీట్
+	Sends	పంపుతుంది
+	System ID	సిస్టమ్ ID
+	Tangential pressure	టాంజెన్షియల్ ఒత్తిడి
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	ఒత్తిడి వక్రరేఖ, పెన్ బటన్‌లు సిస్టమ్ సెట్టింగ్‌లు. ఏ CFA4 ఫీచర్ ఇంకా పెన్ వాడదు, కాబట్టి ఇక్కడ సెట్ చేయడానికి ఏమీ లేదు.
+	This device is set up on its own page.	ఈ పరికరం దాని సొంత పేజీలో సెట్ చేయబడుతుంది.
+	Tilt (X/Y)	వంపు (X/Y)
+	Timecode Sync…	టైమ్‌కోడ్ సింక్…
+	USB ID	USB ID
+	{count} control device(s) found	{count} నియంత్రణ పరికరం(లు) కనుగొనబడ్డాయి
+	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
+	{count} tablet device(s) found	{count} టాబ్లెట్ పరికరం(లు) కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	కెమెరా కార్డ్ చొప్పించబడింది: {name}
+	Nothing	ఏమీ చేయవద్దు
+	Notify	తెలియజేయి
+	Open the Media Browser	మీడియా బ్రౌజర్‌ను తెరువు
+	When a camera card is inserted:	కెమెరా కార్డ్ చొప్పించినప్పుడు:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ఫైళ్లుగా అందుబాటులో ఉంది
+	No access	యాక్సెస్ లేదు
+	No access to {name}	{name}కి యాక్సెస్ లేదు
+	Product	ఉత్పత్తి
+	Protocol	ప్రోటోకాల్
+	Reading the USB devices failed: {error}	USB పరికరాలను చదవడం విఫలమైంది: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైళ్లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్‌ను తెరిస్తే అది మౌంట్ అవుతుంది.
+	USB camera / phone (PTP/MTP)	USB కెమెరా / ఫోన్ (PTP/MTP)
+	USB device {id}	USB పరికరం {id}
+	USB ids	USB IDలు
+	User access	వినియోగదారు యాక్సెస్
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	మీకు {node}కి యాక్సెస్ లేదు. దాన్ని ఇచ్చే udev నియమం డిస్ట్రిబ్యూషన్ యొక్క {package} ప్యాకేజీతో వస్తుంది; దాన్ని ఇన్‌స్టాల్ చేసిన తర్వాత పరికరాన్ని తీసి మళ్లీ పెట్టండి.
+	{count} USB camera(s) or phone(s) found	{count} USB కెమెరాలు లేదా ఫోన్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	వినియోగదారుల నివేదికల ఆధారంగా, ఈ కార్డ్‌ను నేరుగా కొలిచినది కాదు.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 దీన్ని ఇన్‌స్టాల్ చేయదు. ఇది బూట్‌ను మార్చే, NVIDIAకి మాత్రమే, GPL-2.0-only కెర్నల్ మాడ్యూల్.
+	Experimental	ప్రయోగాత్మకం
+	GPU Unlock (information)	GPU Unlock (సమాచారం)
+	GPU Unlock datasheet on System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)లో GPU Unlock డేటాషీట్…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	హార్డ్‌వేర్ ద్వారా నిరోధించబడింది
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ల్యాప్‌టాప్ GPU: యంత్రం నిష్క్రియంగా ఉన్నప్పుడు GPUను ఆపివేస్తే అన్‌లాక్ పోవచ్చు.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU కనుగొనబడలేదు.
+	Not supported	మద్దతు లేదు
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	ఏ అప్‌స్ట్రీమ్ జాబితాలోనూ లేదు. ప్రొఫెషనల్ కార్డ్‌లు (RTX A శ్రేణి, డేటా సెంటర్) ఇప్పటికే పూర్తి టెన్సర్ వేగంతో నడుస్తాయి: అన్‌లాక్ చేయడానికి ఏమీ లేదు.
+	Partly works, not installable	పాక్షికంగా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయలేము
+	Reported	నివేదించబడింది
+	Snapshot of {date}: {sources}	{date} స్నాప్‌షాట్: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	మూలం: {project} {version}, కమిట్ {commit}, లైసెన్స్ {license}
+	The module accepts this card, but there is no measurement or report.	మాడ్యూల్ ఈ కార్డ్‌ను అంగీకరిస్తుంది, కానీ కొలత లేదా నివేదిక లేదు.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	అప్‌స్ట్రీమ్ దాని స్వంత స్విచ్ ({switch}) మరియు కార్డ్ యొక్క ఖచ్చితమైన PCI చిరునామాతో మాత్రమే అనుమతిస్తుంది.
+	The upstream measured this exact card, stock and unlocked.	అప్‌స్ట్రీమ్ ఈ కార్డ్‌నే, సాధారణ మరియు అన్‌లాక్ స్థితుల్లో కొలిచింది.
+	Untested	పరీక్షించబడలేదు
+	Upstream installation guides:	అప్‌స్ట్రీమ్ ఇన్‌స్టాలేషన్ గైడ్‌లు:
+	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
+	Watch list (not installable):	వాచ్‌లిస్ట్ (ఇన్‌స్టాల్ చేయలేము):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	ఛానెల్ కాన్ఫిగరేషన్
+	Default Input {name} is not connected: recording from the system default.	డిఫాల్ట్ ఇన్‌పుట్ {name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ నుండి రికార్డ్ అవుతోంది.
+	Input	ఇన్‌పుట్
+	Input level: peak {peak}, RMS {rms}	ఇన్‌పుట్ స్థాయి: శిఖరం {peak}, RMS {rms}
+	Last detected: {time}	చివరిగా గుర్తించినది: {time}
+	Measuring {name} for 3 seconds…	{name}‌ను 3 సెకన్లు కొలుస్తోంది…
+	More than two output channels	రెండు కంటే ఎక్కువ అవుట్‌పుట్ ఛానెల్‌లు
+	No audio device found: playback is silent.	ఆడియో పరికరం కనుగొనబడలేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంది.
+	No connected device to test.	పరీక్షించడానికి కనెక్ట్ చేసిన పరికరం లేదు.
+	None found	ఏదీ కనుగొనబడలేదు
+	Not connected now. The setting is kept; the system default plays until it is back.	ప్రస్తుతం కనెక్ట్ కాలేదు. సెట్టింగ్ ఉంచబడుతుంది; అది తిరిగి వచ్చే వరకు సిస్టమ్ డిఫాల్ట్ ప్లే అవుతుంది.
+	Playback at 48 kHz, stereo, float	48 kHz, స్టీరియో, ఫ్లోట్‌లో ప్లేబ్యాక్
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	ప్లేబ్యాక్ మీడియా శాంపిల్ రేటులో నడుస్తుంది; బఫర్ సౌండ్ సర్వర్‌ను అనుసరిస్తుంది.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name}‌పై −18 dBFS వద్ద 1 kHz టోన్: ఎడమ అవుట్‌పుట్ {l}‌లో, తర్వాత కుడి అవుట్‌పుట్ {r}‌లో.
+	Preferred format	ప్రాధాన్య ఫార్మాట్
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio ప్రత్యామ్నాయం (ఇక్కడ PipeWire ప్రారంభం కాదు)
+	Reading the audio devices failed: {error}	ఆడియో పరికరాలను చదవడం విఫలమైంది: {error}
+	Recording	రికార్డింగ్
+	Sample formats	శాంపిల్ ఫార్మాట్‌లు
+	Sample rate	శాంపిల్ రేటు
+	Sound server: {server}	సౌండ్ సర్వర్: {server}
+	Stop playback to test a device.	పరికరాన్ని పరీక్షించడానికి ప్లేబ్యాక్ ఆపండి.
+	Test Audio Device	ఆడియో పరికరాన్ని పరీక్షించు
+	The device could not be opened.	పరికరాన్ని తెరవలేకపోయింది.
+	The device does not record float samples.	పరికరం ఫ్లోట్ శాంపిల్‌లను రికార్డ్ చేయదు.
+	The device does not take 48 kHz float.	పరికరం 48 kHz ఫ్లోట్‌ను అంగీకరించదు.
+	The test failed: {error}	పరీక్ష విఫలమైంది: {error}
+	offline	కనెక్ట్ కాలేదు
+	system default	సిస్టమ్ డిఫాల్ట్
+	used by CFA4	CFA4 ఉపయోగిస్తోంది
+	{name} is not connected: the system default is used.	{name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ ఉపయోగించబడుతుంది.
+	{outputs} output(s), {inputs} input(s) found	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-008 N
+	Available	అందుబాటులో ఉంది
+	Compressed RAM (zram)	కంప్రెస్డ్ RAM (zram)
+	Could not be read	చదవలేకపోయింది
+	Decoded frames held by CFA4	CFA4 ఉంచిన డీకోడ్ చేసిన ఫ్రేమ్‌లు
+	Memory limit (control group)	మెమరీ పరిమితి (కంట్రోల్ గ్రూప్)
+	Reading the memory failed: {error}	మెమరీని చదవడం విఫలమైంది: {error}
+	System memory	సిస్టమ్ మెమరీ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	ఫ్రేమ్ కాష్ ({budget}) CFA4 కంట్రోల్ గ్రూప్ మెమరీ పరిమితి ({limit}) కంటే పెద్దది.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	ఫ్రేమ్ కాష్ ({budget}) అందుబాటులో ఉన్న మెమరీ ({available})లో సగం కంటే ఎక్కువ.
+	Total	మొత్తం
+	{free} free of {total}	{total}లో {free} ఖాళీ
+	{stored} stored	{stored} నిల్వ చేయబడింది
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} అందుబాటులో; ఫ్రేమ్ కాష్ {budget}
+	{used} of {budget}	{used} / {budget}

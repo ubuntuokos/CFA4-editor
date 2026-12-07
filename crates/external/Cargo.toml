@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-external"
+description = "CFA4 external video sources: provider descriptor schema and validator, and the banned-category list (CFA4-VIDEO-EXTERNAL-SOURCES-001; no network, no file system)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+toml = "1"

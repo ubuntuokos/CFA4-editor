@@ -203,6 +203,9 @@ pub(crate) struct Media {
     pub mxf: (Vec<Finding>, String),
     pub j2k: Option<(Vec<Finding>, String)>,
     pub pic: (Vec<Finding>, String),
+    /// `DCP.RDD52.001` and `DCP.RDD52.002`; `None` when the profile does not have them.
+    pub rdd52_pic: Option<(Vec<Finding>, String)>,
+    pub rdd52_tlm: Option<(Vec<Finding>, String)>,
 }
 
 /// A picture track file to check frame by frame.
@@ -217,9 +220,12 @@ struct Picture<'a> {
 }
 
 /// Checks the track files of `cpls`; `None` when cancelled.
-pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: bool, control: &ValidationControl) -> Option<Media> {
+/// `rdd52` asks for the RDD 52 rules (`DCP.RDD52.001`, `DCP.RDD52.002`).
+pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: bool, rdd52: (bool, bool), control: &ValidationControl) -> Option<Media> {
     let mut mxf = Vec::new();
     let mut pic = Vec::new();
+    let mut rdd52_pic = Vec::new();
+    let mut rdd52_files: Vec<(String, std::path::PathBuf, Vec<(u64, u32)>)> = Vec::new();
     let mut read: BTreeMap<Uuid, Result<Option<Track>, String>> = BTreeMap::new();
     let mut pictures: Vec<Picture<'_>> = Vec::new();
     let mut seen_picture: BTreeMap<Uuid, bool> = BTreeMap::new();
@@ -327,6 +333,12 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
             );
         }
         pic.extend(picture_format(u, file_path, t));
+        if rdd52.0 {
+            rdd52_pic.extend(rdd52_picture(u, file_path, t));
+        }
+        if rdd52.1 && t.key.is_none() && !rdd52_files.iter().any(|(p, _, _)| p == file_path) {
+            rdd52_files.push((file_path.clone(), file.to_path_buf(), t.frames.clone()));
+        }
         if seen_picture.insert(id, stereo).is_none() {
             if t.key.is_some() {
                 continue;
@@ -359,10 +371,13 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
         None
     };
     let pictures_seen = seen_picture.len();
+    let rdd52_tlm = if rdd52.1 { Some(rdd52_tlm_frames(&rdd52_files, control)?) } else { None };
     Some(Media {
         mxf: (mxf, format!("{checked} track files of the declared kind, rate and duration")),
         j2k,
         pic: (pic, format!("{pictures_seen} picture track files in a cinema format")),
+        rdd52_pic: rdd52.0.then(|| (rdd52_pic, format!("{pictures_seen} picture track files in an RDD 52 Table 1 format"))),
+        rdd52_tlm,
     })
 }
 
@@ -422,6 +437,81 @@ fn picture_format(u: &Use<'_>, file_path: &str, t: &Track) -> Vec<Finding> {
         _ => push(Status::Fail, format!("the edit rate {rate} is not a {:?} cinema frame rate for {what}", u.standard)),
     }
     out
+}
+
+/// `DCP.RDD52.001` for one picture reel asset: the pixel array, frame rate and 2D/3D of RDD 52
+/// Table 1 (2K and 4K scope and flat only; the 1.90 "Full" container is not used; 4K is 2D at 24).
+fn rdd52_picture(u: &Use<'_>, file_path: &str, t: &Track) -> Vec<Finding> {
+    let mut out = Vec::new();
+    let mut push = |m: String| out.push(Finding::new(RDD52_PICTURE, Status::Fail, m).at(u.at()));
+    let stereo = u.asset.kind == AssetKind::MainStereoscopicPicture;
+    let mut four_k = false;
+    if let Some((w, h)) = t.size {
+        four_k = w > 2048 || h > 1080;
+        const TABLE_1: &[(u32, u32)] = &[(2048, 858), (1998, 1080), (4096, 1716), (3996, 2160)];
+        if matches!((w, h), (2048, 1080) | (4096, 2160)) {
+            push(format!(
+                "'{file_path}' is the {w} × {h} Full container, which RDD 52 does not allow (scope {} × {} or flat {} × {})",
+                if four_k { "4096" } else { "2048" },
+                if four_k { 1716 } else { 858 },
+                if four_k { "3996" } else { "1998" },
+                if four_k { 2160 } else { 1080 }
+            ));
+        } else if !TABLE_1.contains(&(w, h)) {
+            push(format!("'{file_path}' is {w} × {h}, not an RDD 52 Table 1 pixel array (2048 × 858, 1998 × 1080, 4096 × 1716, 3996 × 2160)"));
+        }
+        if four_k && stereo {
+            push(format!("'{file_path}' is 4K stereoscopic; RDD 52 Table 1 has 4K as 2D only"));
+        }
+    }
+    let Some(rate) = u.asset.edit_rate else { return out };
+    let fps = (rate.den > 0 && rate.num % rate.den == 0).then(|| rate.num / rate.den);
+    let allowed: &[i64] = if four_k { &[24] } else { &[24, 25, 48] };
+    if !fps.is_some_and(|f| allowed.contains(&f)) {
+        push(format!("the edit rate {rate} is not an RDD 52 Table 1 frame rate for {} ({:?} fps)", if four_k { "4K" } else { "2K" }, allowed));
+    }
+    out
+}
+
+/// `DCP.RDD52.002`: every frame of every unencrypted picture track file has a TLM marker; `None`
+/// when cancelled. (An encrypted file needs its content key, so it is not read.)
+fn rdd52_tlm_frames(files: &[(String, std::path::PathBuf, Vec<(u64, u32)>)], control: &ValidationControl) -> Option<(Vec<Finding>, String)> {
+    let mut out = Vec::new();
+    let mut frames = 0u64;
+    for (path, file, list) in files {
+        let src = match FileSource::open(file) {
+            Ok(s) => s,
+            Err(e) => {
+                out.push(Finding::new(RDD52_TLM, Status::Fail, format!("'{path}' cannot be opened: {e}")).at(Location::file(path.as_str())));
+                continue;
+            }
+        };
+        let mut missing = (0u64, 0u64);
+        for (k, &(offset, size)) in list.iter().enumerate() {
+            if k % 256 == 0 && control.is_cancelled() {
+                return None;
+            }
+            let head = match src.bytes(offset, codestream::MAX_HEAD.min(size as usize)) {
+                Ok(b) => b,
+                Err(_) => continue,
+            };
+            // an unreadable main header is DCP.J2K.001's
+            if let Ok(Some(m)) = codestream::main_header(&head)
+                && !m.has_tlm()
+            {
+                if missing.1 == 0 {
+                    missing.0 = k as u64;
+                }
+                missing.1 += 1;
+            }
+            frames += 1;
+        }
+        if missing.1 > 0 {
+            let m = format!("{} frames of '{path}' have no TLM marker (RDD 52 10.2 requires it in all frames); the first is frame {}", missing.1, missing.0);
+            out.push(Finding::new(RDD52_TLM, Status::Fail, m).at(Location::file(path.as_str())));
+        }
+    }
+    Some((out, format!("{frames} picture frames have a TLM marker")))
 }
 
 /// Repeated problems are reported once per file and message, with the first frame and a count.

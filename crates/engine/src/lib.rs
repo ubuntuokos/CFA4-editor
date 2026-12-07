@@ -43,6 +43,7 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+mod inspect_filter;
 pub mod interchange;
 mod kdm;
 pub mod keyboard;
@@ -177,6 +178,9 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
+    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
+    HumanOnlyRefused(String),
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -883,6 +887,22 @@ impl Session {
 
     /// Run a command by id.
     pub fn execute(&mut self, id: &str, params: Value) -> Result<Value> {
+        // the shared entry point of the UI, the CLI, the control channel and MCP refuses a human-only command
+        if commands::is_human_only(id) {
+            let e = EngineError::HumanOnlyRefused(id.to_string());
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        self.execute_unchecked(id, params)
+    }
+
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
+        self.execute_unchecked(id, params)
+    }
+
+    fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
@@ -1498,6 +1518,8 @@ mod file_tests;
 mod gap_selection_tests;
 #[cfg(test)]
 mod history_tests;
+#[cfg(test)]
+mod human_only_tests;
 #[cfg(test)]
 mod image_sequence_tests;
 #[cfg(test)]

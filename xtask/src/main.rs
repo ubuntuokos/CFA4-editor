@@ -89,6 +89,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("ilbc", 0),
     ("qcelp", 0),
     ("tta", 0),
+    ("wavpack", 0),
     ("twinvq", 0),
     ("yamaha-oki", 0),
     ("thp", 0),
@@ -160,6 +161,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("usd-probe", 1),
     ("tasks", 2),
     ("preview", 2),
+    ("plan-review", 2),
     ("store", 5),
     ("edit", 2),
     ("motion", 2),
@@ -167,11 +169,13 @@ const LAYERS: &[(&str, u8)] = &[
     ("approval", 2),
     ("mi", 2),
     ("recipe", 2),
+    ("ctx", 2),
     ("codecs", 2),
     ("keyframe", 2),
     ("effects", 2),
     ("audio", 2),
     ("captions", 2),
+    ("external", 2),
     ("credits", 2),
     ("speech", 2),
     ("tts", 2),
@@ -186,6 +190,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("cinema-acceptance", 3),
     ("scopes", 3),
     ("qc", 3),
+    ("ingest", 3),
     ("playback", 3),
     ("export", 3),
     ("dcp-validate", 3),
@@ -205,6 +210,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("cli", 6),
     ("studio-host", 6),
     ("fetch", 6),
+    ("system-helper", 6),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -230,6 +236,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("gpu", "render"),
     ("cli", "cfa4"),
     ("tts", "tts-text"),
+    // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)
+    ("automation", "store"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).

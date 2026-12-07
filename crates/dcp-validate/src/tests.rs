@@ -323,7 +323,7 @@ fn qc_mapping() {
 #[test]
 fn builtin_profiles() {
     let all = Profile::all();
-    assert_eq!(all.len(), 8);
+    assert_eq!(all.len(), 9);
     for p in &all {
         let mut ids: Vec<&str> = p.rules.iter().map(|r| r.rule.as_str()).collect();
         for id in &ids {
@@ -957,4 +957,129 @@ fn immersive_audio_frames() {
     assert_eq!(messages(&r, IAB_TRACK, Status::Fail), ["'picture.mxf' frame 0: the IAFrame rate is 25/1, the track's edit rate 24 1"]);
     let r = edited("iab-junk", Edit { picture: Some(file(vec![vec![0; 32]])), cpl: aux, ..Edit::default() }, "delivery-preflight");
     assert!(messages(&r, IAB_TRACK, Status::Fail)[0].contains("is not an IABitstream frame"));
+}
+
+/// ISDCF-01: the `rdd52-bv21` profile.
+fn rdd52(name: &str, picture: Vec<u8>, cpl: Vec<(&'static str, String)>) -> ValidationReport {
+    edited(name, Edit { picture: Some(picture), cpl, ..Edit::default() }, "rdd52-bv21")
+}
+
+#[test]
+fn rdd52_profile_passes_a_table_1_picture() {
+    let r = rdd52("rdd52-good", good_track_file(), vec![]);
+    for rule in [RDD52_PICTURE, RDD52_TLM] {
+        assert_eq!(statuses(&r, rule), [Status::Pass], "{rule}: {:?}", outcome(&r));
+    }
+    // 25 fps is in Table 1 (the SMPTE profile only warns about it)
+    let rate = |n: &str| {
+        vec![
+            (PICTURE_TIMING, PICTURE_TIMING.replace("24 1", n)),
+            ("<FrameRate>24 1</FrameRate>", format!("<FrameRate>{n}</FrameRate>")),
+            (
+                "<EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><MarkerList>",
+                format!("<EditRate>{n}</EditRate><IntrinsicDuration>1</IntrinsicDuration><MarkerList>"),
+            ),
+        ]
+    };
+    let r = rdd52("rdd52-25", track_file(3, &[frame_2k()], 25, (1998, 1080)), rate("25 1"));
+    assert_eq!(statuses(&r, RDD52_PICTURE), [Status::Pass], "{:?}", outcome(&r));
+    // 30 fps is not
+    let r = rdd52("rdd52-30", track_file(3, &[frame_2k()], 30, (1998, 1080)), rate("30 1"));
+    assert!(messages(&r, RDD52_PICTURE, Status::Fail)[0].contains("not an RDD 52 Table 1 frame rate for 2K"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn rdd52_profile_forbids_the_full_container_and_other_sizes() {
+    let r = rdd52("rdd52-full", track_file(3, &[frame_2k()], 24, (2048, 1080)), vec![]);
+    assert!(messages(&r, RDD52_PICTURE, Status::Fail)[0].contains("2048 × 1080 Full container"), "{:?}", outcome(&r));
+    let r = rdd52("rdd52-hd", track_file(3, &[frame_2k()], 24, (1920, 1080)), vec![]);
+    assert!(messages(&r, RDD52_PICTURE, Status::Fail)[0].contains("1920 × 1080, not an RDD 52 Table 1 pixel array"), "{:?}", outcome(&r));
+    // the SMPTE cinema profile accepts the Full container and does not know the RDD 52 rules
+    let r = media("rdd52-full-smpte", track_file(3, &[frame_2k()], 24, (2048, 1080)), vec![]);
+    assert!(statuses(&r, RDD52_PICTURE).is_empty());
+    assert!(messages(&r, PIC_FORMAT, Status::Fail).is_empty());
+}
+
+#[test]
+fn rdd52_profile_requires_tlm_in_every_frame() {
+    // the frame without its TLM marker: change the marker code (0xFF55) to a comment (0xFF64)
+    let mut cs = frame_2k();
+    let at = cs.windows(2).position(|w| w == [0xFF, 0x55]).expect("the encoder writes a TLM marker");
+    cs[at + 1] = 0x64;
+    let r = rdd52("rdd52-no-tlm", track_file(3, &[cs], 24, (1998, 1080)), vec![]);
+    let m = messages(&r, RDD52_TLM, Status::Fail);
+    assert_eq!(m.len(), 1, "{:?}", outcome(&r));
+    assert!(m[0].starts_with("1 frames of 'picture.mxf' have no TLM marker") && m[0].ends_with("the first is frame 0"), "{m:?}");
+}
+
+#[test]
+fn rdd52_profile_is_built_in_and_extends_the_smpte_cinema_rules() {
+    let p = Profile::builtin("rdd52-bv21").unwrap();
+    assert_eq!(p.standard, Some(cfa4_dcp::Standard::Smpte));
+    let has = |id: &str| p.rules.iter().any(|r| r.rule == id && r.required);
+    for id in [PIC_FORMAT, J2K_CODESTREAM, RDD52_PICTURE, RDD52_TLM, RDD52_SOUND] {
+        assert!(has(id), "{id}");
+    }
+    assert_eq!(rules::find(RDD52_SOUND).map(|r| r.task), Some("ISDCF-01"));
+}
+
+const ANNOTATION: &str = "<IssueDate>2026-11-09T00:00:00Z</IssueDate><ContentTitleText>T</ContentTitleText>";
+
+#[test]
+fn rdd52_composition_rules() {
+    // the plain test package lacks the annotation, the hash and the marker positions
+    let r = rdd52_plain();
+    let m = messages(&r, RDD52_COMPOSITION, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("no AnnotationText (RDD 52 8.1)")), "{m:?}");
+    assert!(m.iter().any(|m| m.contains("has no Hash (RDD 52 8.4)")), "{m:?}");
+    let w = messages(&r, RDD52_COMPOSITION, Status::Warning);
+    assert!(w.iter().any(|m| m.contains("FFOC is at 0; RDD 52 8.5 says the first frame, 1")), "{w:?}");
+    // a feature needs FFEC and FFMC; the annotation should be the title
+    let cpl = vec![
+        ("<ContentKind>test</ContentKind>", "<ContentKind>feature</ContentKind><AnnotationText>Other</AnnotationText>".to_string()),
+        (ANNOTATION, ANNOTATION.to_string()),
+    ];
+    let r = rdd52_docs("rdd52-feature", cpl, vec![]);
+    let m = messages(&r, RDD52_COMPOSITION, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("a feature has no FFEC marker")) && m.iter().any(|m| m.contains("a feature has no FFMC marker")), "{m:?}");
+    assert!(messages(&r, RDD52_COMPOSITION, Status::Warning).iter().any(|m| m.contains("'Other' is not the ContentTitleText 'T'")));
+}
+
+fn rdd52_plain() -> ValidationReport {
+    let d = dir("rdd52-plain");
+    package(&d, GOOD);
+    validate(&d, "rdd52-bv21")
+}
+
+fn rdd52_docs(name: &str, cpl: Vec<(&'static str, String)>, pkl: Vec<(&'static str, String)>) -> ValidationReport {
+    let d = dir(name);
+    package_with(&d, GOOD, Edit { cpl, pkl, ..Edit::default() });
+    validate(&d, "rdd52-bv21")
+}
+
+#[test]
+fn rdd52_packing_list_and_encryption_rules() {
+    // the packing list needs an annotation, equal to the only composition's title
+    let r = rdd52_plain();
+    assert!(messages(&r, RDD52_PACKING_LIST, Status::Fail)[0].contains("no AnnotationText (RDD 52 9.1)"));
+    let pkl = vec![("<IssueDate>", "<AnnotationText>Wrong</AnnotationText><IssueDate>".to_string())];
+    let r = rdd52_docs("rdd52-pkl", vec![], pkl);
+    assert!(messages(&r, RDD52_PACKING_LIST, Status::Fail)[0].contains("'Wrong' is not the ContentTitleText 'T' of its only composition"), "{:?}", outcome(&r));
+    let pkl = vec![("<IssueDate>", "<AnnotationText>T</AnnotationText><IssueDate>".to_string())];
+    let r = rdd52_docs("rdd52-pkl-ok", vec![], pkl);
+    assert_eq!(statuses(&r, RDD52_PACKING_LIST), [Status::Pass], "{:?}", outcome(&r));
+    // one encrypted track file and one not: all or none
+    let key = "<KeyId>urn:uuid:00000009-2222-4333-8444-555555555555</KeyId>";
+    let sound = format!(
+        "<MainSound><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><Duration>1</Duration></MainSound></AssetList>",
+        uuid(7)
+    );
+    let cpl = vec![("</FrameRate>", format!("</FrameRate>{key}")), ("</AssetList>", sound)];
+    let r = rdd52_docs("rdd52-mixed", cpl, vec![]);
+    let m = messages(&r, RDD52_ENCRYPTION, Status::Fail);
+    assert_eq!(m.len(), 1, "{:?}", outcome(&r));
+    assert!(m[0].contains("a MainSound is not encrypted, but other track files of the composition are (RDD 52 10.1)"));
+    // an encrypted composition is signed (CPL and packing list)
+    assert!(messages(&r, RDD52_COMPOSITION, Status::Fail).iter().any(|m| m.contains("is not signed (RDD 52 8.7)")));
+    assert!(messages(&r, RDD52_PACKING_LIST, Status::Fail).iter().any(|m| m.contains("is not signed (RDD 52 9.2)")));
 }

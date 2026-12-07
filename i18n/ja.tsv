@@ -5176,6 +5176,8 @@
 	{n} regions removed	{n} 個の範囲を削除しました
 	{n} silent regions, {s} s in all	無音の範囲 {n} 個、合計 {s} 秒
 	{n}: {start} s, {dur} s long	{n}: {start} 秒、長さ {dur} 秒
+	Difference Matte	差分マット
+	Clean Plate	クリーンプレート
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
@@ -5273,3 +5275,280 @@
 	Select a recipe	レシピを選択してください
 	This recipe animates {n} clips, in this order: {names}. Select that many clips.	このレシピは {n} 個のクリップを次の順にアニメーションさせます: {names}。その数のクリップを選択してください。
 	The source text is valid; this is its preview. Apply uses the library recipe.	ソーステキストは有効です。これはそのプレビューです。適用にはライブラリのレシピが使われます。
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	システム設定（root）
+	System Settings (root)…	システム設定（root）…
+	GPU access	GPU アクセス
+	VA-API drivers	VA-API ドライバー
+	NPU driver	NPU ドライバー
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	すべての GPU と NPU のデバイスノードを開けるかどうか。修正すると不足しているグループ（render、video）に追加されます。その後ログアウトして再ログインしてください。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel と AMD の GPU のハードウェア映像デコード用ドライバー（Ubuntu パッケージ）。NVDEC でデコードする NVIDIA では不要です。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU のカーネルモジュールとファームウェアがあるかどうか。確認のみ: CFA4 はインストールするものを表示します。
+	Not needed	不要
+	Waiting for logout	ログアウト待ち
+	Undo: {command}	元に戻す: {command}
+	The engine sent no plan.	エンジンからプランが送られませんでした。
+	Plan failed: {error}	プランの作成に失敗しました: {error}
+	Waiting for the administrator password…	管理者パスワードを待っています…
+	Done.	完了しました。
+	Log out and in again for the change to take effect.	変更を有効にするにはログアウトして再ログインしてください。
+	Cancelled: nothing was changed.	キャンセルしました: 何も変更されていません。
+	Failed: {error}	失敗しました: {error}
+	Rolled back: {steps}	ロールバックしました: {steps}
+	unknown error	不明なエラー
+	The actions here ask for an administrator password and change the system outside CFA4.	ここでの操作は管理者パスワードを求め、CFA4 の外でシステムを変更します。
+	Check All	すべて確認
+	Check failed: {error}	確認に失敗しました: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	このビルドでは変更できません（不足: {missing}）。確認は引き続き実行されます。
+	Components	コンポーネント
+	Log	ログ
+	No system change was made by CFA4 yet.	CFA4 はまだシステムを変更していません。
+	State: {state}	状態: {state}
+	Plan…	プラン…
+	Run Undo…	元に戻すを実行…
+	Apply…	適用…
+	Undo…	元に戻す…
+	Undo plan	元に戻すプラン
+	Plan	プラン
+	Nothing to do.	何もすることはありません。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU または NPU にグループかドライバーが必要です: システム設定（root）を開く…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API ドライバーをインストールするか GPU アクセスを修正: システム設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU または NPU を開けません: グループのメンバーシップが不足しています（システム設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 は GPU ベンダーのドライバーをインストールしません。グループのメンバーシップと VA-API ドライバーはシステム設定（root）で修正します。
+	CPU	CPU
+	Decoded frames: {budget}	デコード済みフレーム: {budget}
+	Diagnostics	診断
+	Drivers	ドライバー
+	Every job runs here	すべての処理をここで実行
+	Hardware Overview…	ハードウェアの概要…
+	Kernel driver: {driver}	カーネルドライバー: {driver}
+	Log out and in again for the GPU group to take effect.	GPU グループを有効にするにはログアウトして再ログインしてください。
+	No GPU or NPU: everything runs on the CPU.	GPU も NPU もありません: すべて CPU で実行します。
+	No audio output: playback is silent.	音声出力がありません: 再生は無音です。
+	No component.	コンポーネントはありません。
+	No control surface connected.	コントロールサーフェスは接続されていません。
+	No device found.	デバイスが見つかりません。
+	No hardware decoder ({reason}).	ハードウェアデコーダーはありません（{reason}）。
+	No kernel driver is bound to this device.	このデバイスにはカーネルドライバーが割り当てられていません。
+	Nothing to report.	報告することはありません。
+	Open…	開く…
+	Overview	概要
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	読み取り専用: このマシンのハードウェアの状態を一目で確認できます。各行からそれぞれのページを開けます。
+	Software decoding only	ソフトウェアデコードのみ
+	The processor	プロセッサー
+	{count} device(s) connected	{count} 台のデバイスが接続済み
+	{gpus} GPU, {npus} NPU	GPU {gpus} 基、NPU {npus} 基
+	{outputs} output(s), {inputs} input(s)	出力 {outputs}、入力 {inputs}
+	no driver	ドライバーなし
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	モニターの 1 ピクセル = ディスプレイの {n} ピクセル
+	Auto-save	自動保存
+	CFA4 keeps none of its files here.	CFA4 はここにファイルを保存していません。
+	CFA4 warns below {size} free.	空き容量が {size} を下回ると CFA4 が警告します。
+	CFA4's own display settings are on the Color page.	CFA4 独自の表示設定は「カラー」ページにあります。
+	Color management	カラーマネジメント
+	Display {n}	ディスプレイ {n}
+	Displays	ディスプレイ
+	Displays…	ディスプレイ…
+	File system	ファイルシステム
+	Free	空き
+	Full-screen playback	フルスクリーン再生
+	Low on space: {free} free on {root}.	空き容量不足: {root} の空きは {free} です。
+	Manufacturer	メーカー
+	Media cache	メディアキャッシュ
+	Media cache database	メディアキャッシュデータベース
+	Monitor pixels	モニターのピクセル
+	Mount point	マウントポイント
+	No file system found.	ファイルシステムが見つかりません。
+	Not known	不明
+	Open project	開いているプロジェクト
+	Physical size	物理サイズ
+	Pixel density	ピクセル密度
+	Primary	プライマリ
+	Read-only	読み取り専用
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	読み取り専用: システムが報告するディスプレイです。CFA4 はここで表示設定を変更しません。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	読み取り専用: マウントされたファイルシステムと、CFA4 がファイルを置いている場所です。CFA4 はここでディスクを変更しません。
+	Reading the displays failed: {error}	ディスプレイを読み取れませんでした: {error}
+	Reading the mounted file systems failed: {error}	マウントされたファイルシステムを読み取れませんでした: {error}
+	Refresh rate	リフレッシュレート
+	Resolution	解像度
+	Serial number	シリアル番号
+	Smaller than {w} × {h}	{w} × {h} より小さい
+	Storage Devices	ストレージデバイス
+	Storage Devices…	ストレージデバイス…
+	Suitable	対応
+	The display is gone.	ディスプレイはもう接続されていません。
+	The file system is gone.	ファイルシステムはもうマウントされていません。
+	The media cache disk is read-only.	メディアキャッシュのディスクは読み取り専用です。
+	The system reports no display.	システムはディスプレイを報告していません。
+	This file system is read-only: CFA4 cannot write its files here.	このファイルシステムは読み取り専用です: CFA4 はここにファイルを書き込めません。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	メディアキャッシュの場所と最大サイズは「メディアキャッシュ」ページで設定します。
+	read-only	読み取り専用
+	{count} display(s) found	{count} 台のディスプレイが見つかりました
+	{count} display(s), primary: {name}	ディスプレイ {count} 台、プライマリ: {name}
+	{count} file system(s)	ファイルシステム {count} 個
+	{count} file system(s) found	{count} 個のファイルシステムが見つかりました
+	{free} free on the media cache disk	メディアキャッシュのディスクの空き: {free}
+	{size} free	空き {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動: ウィンドウがあるディスプレイ。接続されていないディスプレイは自動として扱います。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動: {gb} GB またはディスクの {percent}% のうち大きい方。
+	Full-screen playback display:	フルスクリーン再生のディスプレイ:
+	Warn when free space is below:	空き容量がこれを下回ると警告:
+	{name} (not connected)	{name} (未接続)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	背面
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 はまだカメラから録画しません。録画は Live Studio で対応予定です。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 が自動で読み込むことはありません。メディアブラウザーでクリップを選んでください。
+	Camera clips (CLIP)	カメラクリップ (CLIP)
+	Camera folders	カメラフォルダー
+	Cameras & Card Readers	カメラとカードリーダー
+	Cameras & Card Readers…	カメラとカードリーダー…
+	External	外部
+	Front	前面
+	No camera, capture card or camera card found.	カメラ、キャプチャカード、カメラカードが見つかりません。
+	Open in Media Browser	メディアブラウザーで開く
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	写真・ビデオカメラ (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	読み取り専用: システムが報告するカメラとキャプチャカード、および接続されたカメラカードです。CFA4 はここでカメラを開きません。
+	Reading the cameras failed: {error}	カメラを読み取れませんでした: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	デバイスはもう接続されていません。
+	The system reports no format.	システムはフォーマットを報告していません。
+	{cameras} camera(s), {cards} camera card(s)	カメラ {cameras} 台、カメラカード {cards} 枚
+	{cameras} camera(s), {cards} camera card(s) found	カメラ {cameras} 台、カメラカード {cards} 枚が見つかりました
+	{cards} camera card(s) found	カメラカード {cards} 枚が見つかりました
+	{count} clip or photo file(s), {size}	クリップまたは写真ファイル {count} 個、{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	エアブラシ
+	Buttons	ボタン
+	Drawing Tablets	ペンタブレット
+	Drawing Tablets…	ペンタブレット…
+	Eraser	消しゴム
+	Hover	ホバー
+	Jog/shuttle (HID)	ジョグ/シャトル (HID)
+	MIDI & Control Devices	MIDI とコントロールデバイス
+	MIDI & Control Devices…	MIDI とコントロールデバイス…
+	MIDI Timecode input	MIDI タイムコード入力
+	MIDI Timecode output	MIDI タイムコード出力
+	MIDI controller	MIDI コントローラー
+	No MIDI or control device found.	MIDI デバイスもコントロールデバイスも見つかりません。
+	No drawing tablet found.	ペンタブレットが見つかりません。
+	Pen	ペン
+	Pressure	筆圧
+	Puck (tablet mouse)	パック (タブレットマウス)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	読み取り専用: CFA4 が見つけた MIDI コントローラー、ジョグ/シャトルデバイス、MIDI タイムコードポートです。設定は「コントロールサーフェス」と「タイムコード同期」ページで行います。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	読み取り専用: システムが報告するペン、エアブラシ、タブレットパックです。Wayland ではペンが初めて触れるまでタブレットが表示されないことがあります。
+	Reading the input devices failed: {error}	入力デバイスを読み取れませんでした: {error}
+	Receives	受信
+	Seat	シート
+	Sends	送信
+	System ID	システム ID
+	Tangential pressure	接線方向の筆圧
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	筆圧カーブとペンのボタンはシステムの設定です。ペンを使う CFA4 の機能はまだないため、ここで設定する項目はありません。
+	This device is set up on its own page.	このデバイスは専用のページで設定します。
+	Tilt (X/Y)	傾き (X/Y)
+	Timecode Sync…	タイムコード同期…
+	USB ID	USB ID
+	{count} control device(s) found	コントロールデバイスが {count} 台見つかりました
+	{count} tablet device(s)	タブレットデバイス {count} 台
+	{count} tablet device(s) found	タブレットデバイスが {count} 台見つかりました
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	カメラカードが挿入されました: {name}
+	Nothing	何もしない
+	Notify	通知する
+	Open the Media Browser	メディアブラウザーを開く
+	When a camera card is inserted:	カメラカードが挿入されたとき:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ファイルとして利用可能
+	No access	アクセス権なし
+	No access to {name}	{name} へのアクセス権がありません
+	Product	製品
+	Protocol	プロトコル
+	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
+	USB device {id}	USB デバイス {id}
+	USB ids	USB ID
+	User access	ユーザーのアクセス権
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} へのアクセス権がありません。アクセス権を与える udev ルールはディストリビューションの {package} パッケージに含まれています。インストール後、デバイスを抜いて挿し直してください。
+	{count} USB camera(s) or phone(s) found	USB カメラまたは電話が {count} 台見つかりました
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	ユーザー報告に基づくもので、このカード自体の測定ではありません。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 はこれをインストールしません。起動を変更する、NVIDIA 専用の GPL-2.0-only カーネルモジュールです。
+	Experimental	実験的
+	GPU Unlock (information)	GPU Unlock (情報)
+	GPU Unlock datasheet on System Settings (root)…	システム設定 (root) の GPU Unlock データシート…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	ハードウェアでブロック
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ノート PC の GPU: アイドル時に GPU の電源が切られると、アンロックが失われることがあります。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU が見つかりません。
+	Not supported	非対応
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	どのアップストリームのリストにもありません。プロ向けカード (RTX A シリーズ、データセンター) は最初からテンソル性能が制限されていないため、アンロックするものはありません。
+	Partly works, not installable	一部動作、インストール不可
+	Reported	報告あり
+	Snapshot of {date}: {sources}	{date} のスナップショット: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	出典: {project} {version}、コミット {commit}、ライセンス {license}
+	The module accepts this card, but there is no measurement or report.	モジュールはこのカードを受け付けますが、測定も報告もありません。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	アップストリームは専用スイッチ ({switch}) とカードの正確な PCI アドレスを指定した場合のみ許可します。
+	The upstream measured this exact card, stock and unlocked.	アップストリームがこのカードそのものを、標準状態とアンロック状態で測定しました。
+	Untested	未テスト
+	Upstream installation guides:	アップストリームのインストールガイド:
+	Upstream measurement	アップストリームの測定
+	Watch list (not installable):	ウォッチリスト (インストール不可):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	チャンネル構成
+	Default Input {name} is not connected: recording from the system default.	既定の入力 {name} が接続されていません: システム既定から録音します。
+	Input	入力
+	Input level: peak {peak}, RMS {rms}	入力レベル: ピーク {peak}、RMS {rms}
+	Last detected: {time}	最終検出: {time}
+	Measuring {name} for 3 seconds…	{name} を 3 秒間測定しています…
+	More than two output channels	3 チャンネル以上の出力
+	No audio device found: playback is silent.	オーディオデバイスが見つかりません: 再生は無音です。
+	No connected device to test.	テストできる接続済みデバイスがありません。
+	None found	見つかりません
+	Not connected now. The setting is kept; the system default plays until it is back.	現在接続されていません。設定は保持され、戻るまではシステム既定で再生します。
+	Playback at 48 kHz, stereo, float	48 kHz、ステレオ、浮動小数点で再生
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	再生はメディアのサンプルレートで行われ、バッファはサウンドサーバーに従います。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} で −18 dBFS の 1 kHz トーン: 左を出力 {l}、次に右を出力 {r} に再生します。
+	Preferred format	推奨フォーマット
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio フォールバック (ここでは PipeWire を起動できません)
+	Reading the audio devices failed: {error}	オーディオデバイスの読み取りに失敗しました: {error}
+	Recording	録音
+	Sample formats	サンプル形式
+	Sample rate	サンプルレート
+	Sound server: {server}	サウンドサーバー: {server}
+	Stop playback to test a device.	デバイスをテストするには再生を停止してください。
+	Test Audio Device	オーディオデバイスをテスト
+	The device could not be opened.	デバイスを開けませんでした。
+	The device does not record float samples.	デバイスは浮動小数点サンプルを録音しません。
+	The device does not take 48 kHz float.	デバイスは 48 kHz 浮動小数点を受け付けません。
+	The test failed: {error}	テストに失敗しました: {error}
+	offline	未接続
+	system default	システム既定
+	used by CFA4	CFA4 が使用中
+	{name} is not connected: the system default is used.	{name} が接続されていません: システム既定を使用します。
+	{outputs} output(s), {inputs} input(s) found	出力 {outputs} 個、入力 {inputs} 個が見つかりました
+# CFA4-SETTINGS-HW-008 N
+	Available	使用可能
+	Compressed RAM (zram)	圧縮 RAM (zram)
+	Could not be read	読み取れません
+	Decoded frames held by CFA4	CFA4 が保持するデコード済みフレーム
+	Memory limit (control group)	メモリ上限 (コントロールグループ)
+	Reading the memory failed: {error}	メモリの読み取りに失敗しました: {error}
+	System memory	システムメモリ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	フレームキャッシュ ({budget}) が CFA4 のコントロールグループのメモリ上限 ({limit}) を超えています。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	フレームキャッシュ ({budget}) が使用可能なメモリ ({available}) の半分を超えています。
+	Total	合計
+	{free} free of {total}	{total} 中 {free} 空き
+	{stored} stored	{stored} 保存済み
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
+	{used} of {budget}	{used} / {budget}

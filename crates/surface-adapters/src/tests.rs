@@ -30,7 +30,15 @@ fn events_use_the_documented_json_shape() {
 #[test]
 fn every_event_round_trips() {
     let events = vec![
-        Event::Hello { protocol: wire::PROTOCOL.into(), version: 1, adapter: "mirabox-family".into(), adapter_version: "0.1".into(), models: vec!["m".into()] },
+        Event::Hello {
+            protocol: wire::PROTOCOL.into(),
+            version: 2,
+            adapter: "mirabox-family".into(),
+            adapter_version: "0.1".into(),
+            models: vec!["m".into()],
+            family: "mirabox-family".into(),
+            kind: wire::AdapterKind::Surface,
+        },
         Event::Connected {
             device: "d".into(),
             model: "m".into(),
@@ -236,7 +244,7 @@ fn rgba_cmd(seq: u64, device: &str, control: &str, index: u32) -> String {
 async fn hello_comes_first() {
     let mut h = Harness::start();
     let Event::Hello { protocol, version, adapter, models, .. } = h.next().await else { panic!("not hello") };
-    assert_eq!((protocol.as_str(), version, adapter.as_str()), (wire::PROTOCOL, 1, "mirabox-family"));
+    assert_eq!((protocol.as_str(), version, adapter.as_str()), (wire::PROTOCOL, wire::PROTOCOL_VERSION, "mirabox-family"));
     assert_eq!(models, vec!["ajazz.akp153e".to_owned()]);
     h.quit().await;
 }
@@ -390,4 +398,39 @@ async fn end_of_input_closes_every_device() {
     drop(h.commands);
     tokio::time::timeout(Duration::from_secs(5), h.task).await.unwrap().unwrap().unwrap();
     assert_eq!(h.fake.ops(A).last(), Some(&FakeOp::Close));
+}
+
+fn hello(json: &str) -> Event {
+    serde_json::from_str(json).unwrap()
+}
+
+#[test]
+fn a_version_1_hello_is_still_a_surface_adapter() {
+    let h = hello(r#"{"type":"hello","protocol":"cfa4-surface-adapter","version":1,"adapter":"mirabox-family","adapterVersion":"0.1","models":[]}"#);
+    let info = wire::check_hello(&h).unwrap();
+    assert_eq!((info.version, info.family.as_str(), info.kind), (1, "mirabox-family", wire::AdapterKind::Surface));
+}
+
+#[test]
+fn a_version_2_io_hello_is_accepted() {
+    let h = hello(
+        r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"family":"decklink","kind":"io","adapter":"x","adapterVersion":"1","models":[]}"#,
+    );
+    let info = wire::check_hello(&h).unwrap();
+    assert_eq!((info.family.as_str(), info.kind), ("decklink", wire::AdapterKind::Io));
+}
+
+#[test]
+fn a_hello_the_supervisor_cannot_serve_is_a_protocol_mismatch() {
+    for json in [
+        r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":99,"adapter":"x","adapterVersion":"1","models":[]}"#,
+        r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":0,"adapter":"x","adapterVersion":"1","models":[]}"#,
+        r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"kind":"mixer","adapter":"x","adapterVersion":"1","models":[]}"#,
+        r#"{"type":"hello","protocol":"other","protocolVersion":2,"adapter":"x","adapterVersion":"1","models":[]}"#,
+    ] {
+        let refused = wire::check_hello(&hello(json)).unwrap_err();
+        assert_eq!(refused.code, wire::ErrorCode::ProtocolMismatch, "{json}");
+    }
+    let not_hello = Event::Error { code: wire::ErrorCode::Internal, message: "m".into(), device: None, seq: None };
+    assert!(wire::check_hello(&not_hello).is_err());
 }

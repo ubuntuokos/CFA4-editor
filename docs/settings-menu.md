@@ -4,8 +4,8 @@
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
-the experimental Qt shell (`python/cfa4_devtools/qt_settings.py`, `cfa4-qt-shell`), which keeps its
-own copy for now; the editor is the one users see ([plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETTINGS-HW-002.md)). It merges the CFA3 Control Center layout, the FA3 SystemSettingsPage draft and the
+the experimental Qt shell (`cfa4-qt-shell`); its Settings window was removed in CFA4-SETTINGS-HW-003 D,
+so the editor is the only one ([plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETTINGS-HW-002.md)). It merges the CFA3 Control Center layout, the FA3 SystemSettingsPage draft and the
 current CFA4 preferences. New settings UI is Qt 6 / PySide6 only
 ([ADR F8](adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md)); the egui window is not extended.
 
@@ -91,10 +91,145 @@ Planned for this page once the engine acts on them: decode / encode / proxy thre
 per codec where several exist (own software, VA-API, NVDEC, GStreamer), decoder and encoder GPU,
 maximum hardware resolution, and the default GPU rendering of exports.
 
+## Overview and the device page (CFA4-SETTINGS-HW-003 R4)
+
+*Hardware & Devices ▸ Overview* is the group's first page: one row per hardware page (Accelerators,
+Decoding & Encoding, System Settings (root), Memory, Audio Hardware, Control Surfaces) with a summary,
+warnings and **Open…**. It reads only what the dialog already asks for (`hardware.inventory`,
+`codecs.capabilities`, `system.components`, `surface.devices`, Qt's audio devices, `memory.frameCacheMb`).
+The common device page (`python/cfa4_qt/panels/device_page.py`) lists the devices on the left and
+shows tabs on the right (Details, Capabilities, Drivers, Diagnostics); Accelerators is the first
+page built on it and keeps its two tables on the Capabilities tab.
+
+## Displays and Storage Devices (CFA4-SETTINGS-HW-004)
+
+Two read-only device pages after Accelerators. **Displays** lists `QGuiApplication.screens()`
+(Wayland and X11; it follows screens being plugged in and out): Details (name, manufacturer, model,
+serial number, resolution in device pixels, refresh rate, physical size, pixel density, scaling,
+position), Capabilities (full-screen playback from 1280 × 720, how many display pixels one monitor
+pixel takes, whether Color management is on; HDR is "not known" because Qt does not report it),
+Settings (a link to the Color page) and Diagnostics (a timestamped log). **Storage Devices** lists
+`QStorageInfo.mountedVolumes()` without pseudo file systems (`proc`, `tmpfs`, `overlay`, `squashfs`,
+portal and snap mounts…): Details, Capabilities (which CFA4 locations are on the disk: media cache,
+its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
+`project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
+is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
+The Overview gets a row for each. Their Settings tabs carry two Qt-only preferences (engine keys
+without a category of their own, so the egui window does not list them):
+`displays.fullscreenPlayback` (`auto` or a display's system name; the editor's Full screen goes to
+that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the warning
+threshold in GB, 0 = the automatic 10 GB / 5 %).
+
+## Cameras & Card Readers (CFA4-SETTINGS-HW-005 R1)
+
+A read-only device page after Storage Devices. Cameras and capture cards come from
+`QMediaDevices.videoInputs()` (V4L2, PipeWire; Details, Capabilities with the formats per
+resolution, a note that recording belongs to Live Studio). Camera cards are mounted volumes under
+`/media/<user>` or `/run/media/<user>` with a known camera folder (`DCIM`, `PRIVATE/AVCHD`,
+`PRIVATE/M4ROOT` = Sony XAVC, `XDROOT`, `CONTENTS` = P2, `CLIP`, `BRAW`): folder names only, a
+file count three levels deep, and **Open in Media Browser** on the card's root. The removable
+places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
+
+**USB cameras and phones** (CFA4-SETTINGS-HW-006): the engine's `devices.usbCameras` lists the PTP
+cameras and MTP phones in `/sys/bus/usb/devices` (`cfa4_route::usb`; asked on opening and on Detect
+Again, never polled) as a third kind on the same page: Details (manufacturer, product, USB ids,
+serial number, `/dev/bus/usb/BBB/DDD`), Capabilities (protocol, available as files, user access),
+Settings (**Open in Media Browser** on the gvfs folder `/run/user/<uid>/gvfs/gphoto2:host=…` or
+`mtp:host=…`, matched by bus and device number or by name and only when unique; without one a note
+says that GNOME-based desktops mount it when the file manager opens it) and Diagnostics. Without
+access to the device node the page names the udev rule's package (libgphoto2 for PTP, libmtp for
+MTP), and the Overview's camera row, which counts these devices too, warns. CFA4 mounts nothing and
+has no PTP/MTP code of its own.
+
+**When a camera card is inserted** (R5, `cameras.onCardInserted`, the card's Settings tab): Nothing,
+Notify (the default: the editor's status bar says so with an **Open** button, `status.cardOpen`) or
+Open the Media Browser (on the card's root). The editor's `CardWatcher` watches the same removable
+places (or their parent until the first mount creates them), reads them again 1.5 s after a change
+and announces each new card once; the cards present at start are not announced. Like `displays` and
+`storage`, the engine keeps `cameras` without a schema category, so egui shows no field for it.
+
+## Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+
+**Drawing Tablets** lists Qt's `QInputDevice.devices()` that are pens, erasers, airbrushes or pucks
+or report pressure: Details (name, type, buttons, system id, seat), Capabilities (pressure, tilt,
+rotation, tangential pressure, hover) and a Settings note: the pressure curve and the buttons are
+system settings, and no CFA4 feature uses a pen yet. **MIDI & Control Devices** detects nothing
+new: it shows `surface.devices` (MIDI controllers, jog/shuttle HID) and the MIDI Timecode ports of
+`timecodeSync.devices` on one page, each marked by type and whether CFA4 uses it (Capabilities:
+profile and number of assignments, or whether the port receives or sends MTC); Diagnostics shows the
+discovery problems and the profile warnings; the Settings tab links to Control Surfaces or Timecode
+Sync, which stay as they are. The Overview gets a Drawing Tablets row, and its Control Surfaces row
+becomes MIDI & Control Devices and opens that page.
+
+## Audio Hardware (CFA4-SETTINGS-HW-008 M)
+
+The Hardware & Devices page *Audio Hardware* is a device page. The list holds Qt's
+`QMediaDevices` outputs and inputs (it follows a USB sound card being plugged in and out), each marked
+"system default" and "used by CFA4"; a device named in the settings but not connected stays as an
+"offline" row, and the system default plays or records until it is back. The header shows the last
+detection, **Detect Again**, **Test** and a read-only **Sound server** line (PipeWire, the PulseAudio
+fallback with its reason, or none, from `audio_backend.probe`). Tabs: Details (description, id,
+direction, channels and sample rate min–max, sample formats, preferred format, channel configuration),
+Capabilities (48 kHz stereo float playback, 96 kHz, more than two output channels, recording),
+Settings (the CFA4 fields) and Diagnostics (a timestamped log with this session's "Audio output …"
+messages of the monitors). **Test** (also the command `settings.audioHardware.test`) plays a 1 kHz
+tone at −18 dBFS for 1 s on the left, then 1 s on the right output of the mapping on an output, and
+measures 3 s of peak and RMS level on an input; it changes nothing on the system and is off while the
+editor plays.
+
+The Settings tab leaves out the fields that have no effect in the Qt editor (`deviceClass`,
+`bufferSize`, `sampleRate`, `forceDocumentRate`; they stay in the schema for the egui window) and says
+instead that playback runs at the sample rate of the media and the buffer follows the sound server.
+`defaultInput` is what Voice-Over records from when its own source is the default (a device that is
+not connected falls back to the system default and says so). `mapLeft` / `mapRight` take effect on an
+output with more than two channels: the monitors open it with all its channels and put the left and
+right on the mapped ones (the others are silent); a two-channel device keeps the stereo path, and a
+channel past the device's count falls back to 1–2. The Overview's Audio Hardware row counts the
+outputs and inputs and warns about a configured device that is not connected.
+
+## Memory (CFA4-SETTINGS-HW-008 N)
+
+*Hardware & Devices ▸ Memory* is a device page with one device, the system memory. The engine's
+`hardware.memory` (`cfa4_route::memory`; asked when the page or the Overview opens and on Detect
+Again, never polled) reads `/proc/meminfo` (total, available, swap), the zram devices
+(`/sys/block/zram*`: size, stored data and compression ratio) and the smallest `memory.max` of
+CFA4's own cgroup v2 and its parents; a missing or damaged value is "not known". Tabs: Details
+(those values and the decoded frames CFA4 holds against the frame cache budget), Settings
+(`memory.frameCacheMb`; `memory.ramReservedGb` acts nowhere and is left out, D7) and Diagnostics (the
+engine's notes). When the frame cache budget is more than half of the available memory or larger
+than the cgroup limit, the page and the Overview's Memory row (total and available memory, the
+budget) say so; nothing is changed automatically. An engine without `hardware.memory` shows "Could
+not be read" and the Overview keeps its old summary. VRAM is on the Accelerators page.
+
+## System Settings (root) (CFA4-SETTINGS-HW-003)
+
+The last page of *Hardware & Devices* in the editor. It lists the components of
+`cfa4-system-helper` ([ADR-0018](adr/ADR-0018-system-components.md)): **GPU access** (membership of
+the group that opens `/dev/dri/renderD*` / `/dev/accel/accel*`), **VA-API drivers** (Intel:
+`intel-media-va-driver`, AMD: `mesa-va-drivers`; not needed on NVIDIA) and **NPU driver** (kernel
+module and firmware; check only). Per component: state, findings, **Check**, **Plan…** (the exact
+commands and their undo), **Apply…** (runs only the plan on screen, by its SHA-256, through
+`pkexec`; the password is asked every time), **Undo…** (takes back only what the helper did). The
+**Log** tab lists the helper's state file entries. Engine methods (`cfa4-cli serve`):
+`system.components`, `system.plan`, `system.apply` / `system.disable` / `system.uninstall` (answer
+`{started, job}` at once; the result arrives as the `systemHelperDone` event). A build without
+pkexec, the installed helper or its polkit action checks but does not apply, and says so.
+Accelerators and Decoding & Encoding link here when a group or a driver is missing.
+
+**GPU Unlock (information)** (CFA4-SETTINGS-HW-007): a read-only section under the components,
+from `hardware.inventory`'s `gpuUnlock` (`cfa4_route::gpu_unlock`, a pinned upstream snapshot):
+each NVIDIA GPU's status by its exact PCI id (upstream measurement, reported, experimental with the
+upstream's opt-in switch, untested, not supported), source project, commit and licence, the laptop
+warning, the snapshot date, the Blackwell vGPU watch list and links to the upstream installation
+guides. There is no button: CFA4 does not install it (a boot-changing, NVIDIA-only, GPL-2.0-only
+kernel module). The Accelerators Details tab shows the same status on every NVIDIA GPU with a link
+here. An older engine without `gpuUnlock` shows neither. The table is regenerated by hand with
+`python/cfa4_devtools/gpu_unlock_snapshot.py` when an upstream releases a new version.
+
 ## Later phases
 
 Devices
-(cameras, storage, monitors, drawing tablets), Local AI models, Publishing & providers, and the
+Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -106,14 +241,31 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.cancel`, `settings.reset`, `settings.accelerators.devices`,
 `settings.accelerators.plans`, `settings.accelerators.refresh`, `settings.codecs.table`,
 `settings.codecs.hardwareDecoder`, `settings.codecs.gstreamer`, `settings.codecs.refresh`,
-`settings.mediaBackends.status`, `settings.mediaBackends.list`, `settings.mediaBackends.refresh`,
-`settings.mediaBackends.restricted`, `settings.mediaBackends.restricted.list`,
-`settings.mediaBackends.restricted.install`, `settings.mediaBackends.restricted.copy`,
-`menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`.
+`settings.system.components`, `settings.system.install`, `settings.system.refresh`,
+`settings.system.tabs`, `settings.system.<id>`, `settings.system.<id>.state|details|check|plan|apply|undo|planText|message`,
+`settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`,
+`settings.overview`, `settings.overview.<page>`, `settings.overview.<page>.summary|warning|open`,
+`settings.accelerators.page`, `settings.accelerators.page.list|tabs`, `settings.accelerators.page.tab.<key>`,
+`settings.accelerators.details|driver|notes|driversLink|gpuUnlockLink`, `settings.accelerators.gpuUnlock.<node>`,
+`settings.system.gpuUnlock`, `settings.system.gpuUnlock.notice|none|snapshot|watchlist|links|card<n>`,
+`settings.displays.page`, `settings.displays.page.list|tabs|empty`, `settings.displays.page.tab.<key>`,
+`settings.displays.refresh|details|capabilities|log|colorLink`,
+`settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
+`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
+`settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
+`settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log|onCardInserted`,
+`settings.cameras.usb.details|capabilities|access|gvfsNote`, `status.cardOpen`,
+`settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
+`settings.tablets.status|refresh|details|capabilities|log`,
+`settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,
+`settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`,
+`settings.audio.devices`, `settings.audio.devices.list|tabs|empty`, `settings.audio.devices.tab.<key>`,
+`settings.audio.refresh|test|backend|detected|details|capabilities|result|log`,
+`settings.memory.devices`, `settings.memory.devices.list|tabs`, `settings.memory.devices.tab.<key>`,
+`settings.memory.refresh|detected|warning|details|log`.
 
 ## Tests
 
-`python3 -m unittest python/tests/test_settings_backend.py` (with `PYTHONPATH=python`): the CLI
-contract and the data model always; the window itself when PySide6 is installed
-(`QT_QPA_PLATFORM=offscreen`); a round trip through the real engine when `target/debug/cfa4-cli`
-(or `CFA4_CLI`) exists. Rust: `cargo test -p cfa4-engine settings`, `cargo test -p cfa4-cli`.
+`python/tests/test_qt_settings_hardware.py`, `test_qt_settings_system.py` and
+`test_qt_settings_overview.py` (stub engine, `QT_QPA_PLATFORM=offscreen`). Rust: `cargo test -p cfa4-engine settings`, `cargo test -p cfa4-cli`.

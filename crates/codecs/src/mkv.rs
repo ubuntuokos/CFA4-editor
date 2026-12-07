@@ -180,6 +180,16 @@ fn audio_starts(file: &MkvFile, bytes: &crate::Src, ti: usize, rate: i64) -> Vec
         let packets = t.samples.iter().enumerate().map(|(i, s)| PacketTime { stamp: at(s.pts), stamped: own_stamp(s), samples: (i < last).then_some(full) });
         return contiguous_starts(packets, stamp_tolerance(t, rate));
     }
+    if matches!(&t.codec, Codec::Other(id) if id == "A_WAVPACK4") {
+        // a WavPack packet starts with its block's sample count (the headers are stripped); the
+        // millisecond stamps are too coarse to place 1024-sample blocks exactly
+        let packets = t.samples.iter().enumerate().map(|(i, s)| PacketTime {
+            stamp: at(s.pts),
+            stamped: own_stamp(s),
+            samples: file.read_sample(bytes, ti, i).ok().and_then(|p| p.first_chunk::<4>().map(|b| i64::from(u32::from_le_bytes(*b)))).filter(|&n| n > 0),
+        });
+        return contiguous_starts(packets, stamp_tolerance(t, rate));
+    }
     if matches!(&t.codec, Codec::Other(id) if id == "A_ATRAC/AT1") {
         // every ATRAC1 packet is one 512-sample sound unit per channel
         let packets = t.samples.iter().map(|s| PacketTime { stamp: at(s.pts), stamped: own_stamp(s), samples: Some(512) });
@@ -648,6 +658,7 @@ fn codec_label(c: &Codec) -> String {
         Codec::Other(id) if id == "V_JPEG2000" => "JPEG 2000".into(),
         Codec::VfwFourcc { fourcc, .. } if fourcc.eq_ignore_ascii_case(b"mjp2") => "JPEG 2000".into(),
         Codec::Other(id) if id == "A_TTA1" => "TTA".into(),
+        Codec::Other(id) if id == "A_WAVPACK4" => "WavPack".into(),
         Codec::Other(id) if id == "A_ATRAC/AT1" => "ATRAC1".into(),
         Codec::Other(id) if id == "A_REAL/RALF" => "RealAudio Lossless".into(),
         Codec::Other(id) if id == "A_ALAC" => "ALAC".into(),
@@ -865,6 +876,9 @@ impl MkvSource {
         }
         if matches!(&t.codec, Codec::Other(id) if id == "A_REAL/RALF") {
             return PacketDecoder::ralf(&t.codec_private);
+        }
+        if matches!(&t.codec, Codec::Other(id) if id == "A_WAVPACK4") {
+            return PacketDecoder::wavpack(&t.codec_private, usize::try_from(ainfo.channels).unwrap_or(0));
         }
         if matches!(&t.codec, Codec::Other(id) if id == "A_ATRAC/AT1") {
             return PacketDecoder::atrac1(usize::try_from(ainfo.channels).unwrap_or(0));
