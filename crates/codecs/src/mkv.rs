@@ -180,6 +180,16 @@ fn audio_starts(file: &MkvFile, bytes: &crate::Src, ti: usize, rate: i64) -> Vec
         let packets = t.samples.iter().enumerate().map(|(i, s)| PacketTime { stamp: at(s.pts), stamped: own_stamp(s), samples: (i < last).then_some(full) });
         return contiguous_starts(packets, stamp_tolerance(t, rate));
     }
+    if matches!(&t.codec, Codec::Other(id) if id == "A_WAVPACK4") {
+        // a WavPack packet starts with its block's sample count (the headers are stripped); the
+        // millisecond stamps are too coarse to place 1024-sample blocks exactly
+        let packets = t.samples.iter().enumerate().map(|(i, s)| PacketTime {
+            stamp: at(s.pts),
+            stamped: own_stamp(s),
+            samples: file.read_sample(bytes, ti, i).ok().and_then(|p| p.first_chunk::<4>().map(|b| i64::from(u32::from_le_bytes(*b)))).filter(|&n| n > 0),
+        });
+        return contiguous_starts(packets, stamp_tolerance(t, rate));
+    }
     if matches!(&t.codec, Codec::Other(id) if id == "A_ATRAC/AT1") {
         // every ATRAC1 packet is one 512-sample sound unit per channel
         let packets = t.samples.iter().map(|s| PacketTime { stamp: at(s.pts), stamped: own_stamp(s), samples: Some(512) });
