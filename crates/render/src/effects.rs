@@ -353,6 +353,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
+        "translucent_key" => translucent_key(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -678,6 +679,83 @@ pub(crate) fn spill_suppress(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>
         p[0] = o[0] * a;
         p[1] = o[1] * a;
         p[2] = o[2] * a;
+    });
+}
+
+/// Translucent Screen Key: a colour-difference keyer that estimates partial transparency. In the
+/// display-encoded signal the key colour's dominant channel minus a `Balance`-weighted mix of the other
+/// two is the screen's "difference"; a pixel that is `a` foreground over the screen shows `1 - a` of
+/// that difference (plus the foreground's own, usually near zero), so `alpha = 1 - difference(pixel) /
+/// difference(key)`. `Clip Black` / `Clip White` remap the estimate. `Foreground Recovery` removes the
+/// screen's share from the colour (`F = (C - (1 - a) K) / a`), which also takes out the cast on
+/// translucent areas. Only ever lowers the layer's alpha. Own implementation (no donor code).
+pub(crate) fn translucent_key(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let kc = color(e, "key_color", cx);
+    if kc.iter().any(|v| !v.is_finite()) {
+        return;
+    }
+    // hostile parameters (NaN, infinity) read as 0
+    let f = |id: &str, cx: &FxCtx<'_>| Some(f(e, id, cx)).filter(|v| v.is_finite()).unwrap_or(0.0);
+    let dom = if kc[1] >= kc[0] && kc[1] >= kc[2] {
+        1
+    } else if kc[2] >= kc[0] {
+        2
+    } else {
+        0
+    };
+    let bal = (f("balance", cx) / 100.0).clamp(0.0, 1.0);
+    let diff = |c: [f32; 3]| c[dom] - (c[(dom + 1) % 3] * (1.0 - bal) + c[(dom + 2) % 3] * bal);
+    let k = [kc[0].clamp(0.0, 1.0), kc[1].clamp(0.0, 1.0), kc[2].clamp(0.0, 1.0)];
+    let dk = diff(k);
+    if dk <= 1e-4 {
+        return;
+    }
+    let cb = (f("clip_black", cx) / 100.0).clamp(0.0, 1.0);
+    let cw = (f("clip_white", cx) / 100.0).clamp(cb + 1e-3, 1.0 + 1e-3);
+    let recover = (f("recover", cx) / 100.0).clamp(0.0, 1.0);
+    // K-2 (spill-aware estimate): spill raises the dominant channel of an opaque foreground, which the
+    // difference estimate reads as translucency. The other two channels give a second, spill-free
+    // estimate of the screen's share: a screen pixel is dark in them, the foreground is brighter by
+    // `Foreground Level`, so the share of the foreground is `(o - o_screen) / (level - o_screen)`.
+    // `Spill Compensation` takes that estimate in where it is larger than the difference estimate.
+    let comp = (f("spill_comp", cx) / 100.0).clamp(0.0, 1.0);
+    let level = (f("fg_level", cx) / 100.0).clamp(0.0, 1.0);
+    let others = |c: [f32; 3]| (c[(dom + 1) % 3] + c[(dom + 2) % 3]) * 0.5;
+    let ok = others(k);
+    let alpha_only = choice(e, "output") == 1;
+    img.px.par_chunks_mut(4).for_each(|p| {
+        let a = p[3];
+        if a <= 0.0 {
+            return;
+        }
+        let c = enc([p[0] / a, p[1] / a, p[2] / a]);
+        let ratio = diff(c) / dk;
+        let mut est = (1.0 - ratio).clamp(0.0, 1.0);
+        // A darker part of an uneven screen lowers the difference too, but it lowers the other channels
+        // in proportion; a share of foreground would make them brighter than that.
+        if ok > 1e-3 && ratio >= 0.5 && others(c) / ok <= ratio + 0.15 {
+            est = 0.0;
+        } else if comp > 0.0 && level > ok + 1e-3 {
+            // an evenly brighter screen (ratio > 1) raises the screen's own share of the other channels
+            let share = ((others(c) - ok * ratio.max(1.0)) / (level - ok)).clamp(0.0, 1.0);
+            est += (share.max(est) - est) * comp;
+        }
+        let m = ((est - cb) / (cw - cb)).clamp(0.0, 1.0);
+        if alpha_only {
+            let g = srgb_to_linear(m) * a;
+            p.copy_from_slice(&[g, g, g, a]);
+            return;
+        }
+        let mut v = c;
+        if m > 1e-4 && recover > 0.0 {
+            for i in 0..3 {
+                let free = ((c[i] - (1.0 - est) * k[i]) / est.max(1e-4)).clamp(0.0, 1.0);
+                v[i] = c[i] + (free - c[i]) * recover;
+            }
+        }
+        let o = dec(v);
+        let na = a * m;
+        p.copy_from_slice(&[o[0] * na, o[1] * na, o[2] * na, na]);
     });
 }
 

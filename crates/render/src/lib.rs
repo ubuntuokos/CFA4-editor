@@ -850,3 +850,5 @@ mod key_synth;
 mod key_tests;
 #[cfg(test)]
 mod spill_tests;
+#[cfg(test)]
+mod translucent_tests;
