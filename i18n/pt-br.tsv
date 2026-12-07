@@ -5596,3 +5596,66 @@
 	Interface	Interface
 	Simple	Simples
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Simples mostra só o painel Projeto, os monitores e a linha do tempo; os outros painéis ficam no menu Janela, e todos os menus e comandos funcionam como em Completa.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: o arquivo acima é o olho esquerdo; o olho direito é um segundo arquivo
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Canais de áudio
+	Choose the film folder, the projector certificate and the KDM folder.	Escolha a pasta do filme, o certificado do projetor e a pasta de KDM.
+	Choose the location and the film name.	Escolha o local e o nome do filme.
+	Choose the right-eye file.	Escolha o arquivo do olho direito.
+	Choose the video file.	Escolha o arquivo de vídeo.
+	Cinema	Cinema
+	Create KDM	Criar KDM
+	Create KDM…	Criar KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Mecanismo DCP
+	DCP made: {path}	DCP criado: {path}
+	DCP standard	Padrão DCP
+	DCP with DCP-o-matic	DCP com DCP-o-matic
+	DCP with DCP-o-matic…	DCP com DCP-o-matic…
+	DCP-o-matic film folder	Pasta de filme do DCP-o-matic
+	DCP-o-matic status is not known yet.	O estado do DCP-o-matic ainda não é conhecido.
+	Disk space needed: about {size} (intermediate master and DCP)	Espaço em disco necessário: cerca de {size} (master intermediário e DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Criptografar o DCP (são necessários KDMs para reproduzi-lo)
+	Film name	Nome do filme
+	Formulation	Formulação
+	Frame rate	Taxa de quadros
+	From the content	Do conteúdo
+	Interop is the older packaging some cinema servers still need	Interop é a embalagem mais antiga de que alguns servidores de cinema ainda precisam
+	KDM folder	Pasta de KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Mantenha a pasta de filme do DCP-o-matic: as chaves de conteúdo estão somente nela, e todo KDM é criado a partir dela.
+	Looked in: {dir}	Pesquisado em: {dir}
+	Make DCP	Criar DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Não há espaço em disco suficiente para o master intermediário e o DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Opcional: .srt, .ssa, .ass ou legendas DCP em .xml
+	Optional: certificate files, separated by ;	Opcional: arquivos de certificado, separados por ;
+	Projector certificate	Certificado do projetor
+	Publish	Publicar
+	Right eye	Olho direito
+	Starting DCP-o-matic…	Iniciando o DCP-o-matic…
+	The DCP is made by DCP-o-matic	O DCP é criado pelo DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	O DCP-o-matic que acompanha o CFA4 não tem ferramenta de KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	O DCP-o-matic que acompanha o CFA4 está ausente ou danificado.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	As chaves de conteúdo ficam na pasta do filme; o CFA4 nunca as copia nem as mostra.
+	The engine did not start a job.	O mecanismo não iniciou um trabalho.
+	The film name; the DCP folder gets its ISDCF name	O nome do filme; a pasta do DCP recebe o nome ISDCF
+	This engine has no DCP-o-matic support.	Este mecanismo não oferece suporte ao DCP-o-matic.
+	Trusted devices	Dispositivos confiáveis
+	Turn off forensic marking of the picture	Desativar a marcação forense da imagem
+	Turn off forensic marking of the sound	Desativar a marcação forense do som
+	Valid for	Válido por
+	Valid from	Válido a partir de
+	Valid from now	Válido a partir de agora
+	Video bit rate	Taxa de bits do vídeo
+	Video file	Arquivo de vídeo
+	Video files	Arquivos de vídeo
+	hours	horas
+	not enough	insuficiente
+	weeks	semanas
+	years	anos
+	{count} KDMs made	{count} KDMs criados
+	Cinema screen	Sala de cinema

@@ -5589,3 +5589,66 @@ export.summary	Low	დაბალი
 	Interface	ინტერფეისი
 	Simple	მარტივი
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	მარტივი აჩვენებს მხოლოდ პროექტის პანელს, მონიტორებსა და ტაიმლაინს; დანარჩენი პანელები რჩება მენიუში „ფანჯარა“, ხოლო ყველა მენიუ და ბრძანება მუშაობს ისე, როგორც სრულში.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: ზემოთ მოცემული ფაილი მარცხენა თვალია, მარჯვენა თვალი მეორე ფაილია
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	აუდიოარხები
+	Choose the film folder, the projector certificate and the KDM folder.	აირჩიეთ ფილმის საქაღალდე, პროექტორის სერტიფიკატი და KDM-ების საქაღალდე.
+	Choose the location and the film name.	აირჩიეთ ადგილმდებარეობა და ფილმის სახელი.
+	Choose the right-eye file.	აირჩიეთ მარჯვენა თვალის ფაილი.
+	Choose the video file.	აირჩიეთ ვიდეოფაილი.
+	Cinema	კინოთეატრი
+	Create KDM	KDM-ის შექმნა
+	Create KDM…	KDM-ის შექმნა…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-ის ძრავა
+	DCP made: {path}	DCP შეიქმნა: {path}
+	DCP standard	DCP-ის სტანდარტი
+	DCP with DCP-o-matic	DCP DCP-o-matic-ით
+	DCP with DCP-o-matic…	DCP DCP-o-matic-ით…
+	DCP-o-matic film folder	DCP-o-matic-ის ფილმის საქაღალდე
+	DCP-o-matic status is not known yet.	DCP-o-matic-ის მდგომარეობა ჯერ უცნობია.
+	Disk space needed: about {size} (intermediate master and DCP)	საჭირო ადგილი დისკზე: დაახლოებით {size} (შუალედური მასტერი და DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCP-ის დაშიფვრა (მის დასაკრავად საჭიროა KDM-ები)
+	Film name	ფილმის სახელი
+	Formulation	ფორმულირება
+	Frame rate	კადრების სიხშირე
+	From the content	შინაარსიდან
+	Interop is the older packaging some cinema servers still need	Interop უფრო ძველი შეფუთვაა, რომელიც ზოგ კინოსერვერს ჯერ კიდევ სჭირდება
+	KDM folder	KDM-ების საქაღალდე
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	შეინახეთ DCP-o-matic-ის ფილმის საქაღალდე: შინაარსის გასაღებები მხოლოდ იქაა და ყველა KDM მისგან იქმნება.
+	Looked in: {dir}	მოძებნილია აქ: {dir}
+	Make DCP	DCP-ის შექმნა
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	დისკზე არ არის საკმარისი ადგილი შუალედური მასტერისა და DCP-ისთვის.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	არასავალდებულო: .srt, .ssa, .ass ან DCP-ის სუბტიტრები .xml ფორმატში
+	Optional: certificate files, separated by ;	არასავალდებულო: სერტიფიკატის ფაილები, გამოყოფილი ნიშნით ;
+	Projector certificate	პროექტორის სერტიფიკატი
+	Publish	გამოქვეყნება
+	Right eye	მარჯვენა თვალი
+	Starting DCP-o-matic…	DCP-o-matic იწყება…
+	The DCP is made by DCP-o-matic	DCP-ს ქმნის DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4-თან მოწოდებულ DCP-o-matic-ს KDM-ის ხელსაწყო არ აქვს.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4-თან მოწოდებული DCP-o-matic აკლია ან დაზიანებულია.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	შინაარსის გასაღებები რჩება ფილმის საქაღალდეში; CFA4 მათ არასდროს აკოპირებს და არასდროს აჩვენებს.
+	The engine did not start a job.	ძრავამ დავალება არ დაიწყო.
+	The film name; the DCP folder gets its ISDCF name	ფილმის სახელი; DCP-ის საქაღალდე ISDCF სახელს მიიღებს
+	This engine has no DCP-o-matic support.	ეს ძრავა DCP-o-matic-ს არ უჭერს მხარს.
+	Trusted devices	სანდო მოწყობილობები
+	Turn off forensic marking of the picture	სურათის ფორენზიკული მარკირების გამორთვა
+	Turn off forensic marking of the sound	ხმის ფორენზიკული მარკირების გამორთვა
+	Valid for	მოქმედებს
+	Valid from	მოქმედებს საწყისიდან
+	Valid from now	მოქმედებს ახლიდან
+	Video bit rate	ვიდეოს ბიტრეიტი
+	Video file	ვიდეოფაილი
+	Video files	ვიდეოფაილები
+	hours	საათი
+	not enough	არ არის საკმარისი
+	weeks	კვირა
+	years	წელი
+	{count} KDMs made	შეიქმნა KDM: {count}
+	Cinema screen	საკინო დარბაზი

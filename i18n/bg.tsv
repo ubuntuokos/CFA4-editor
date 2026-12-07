@@ -5589,3 +5589,67 @@ export.summary	Low	ниско
 	Interface	Интерфейс
 	Simple	Прост
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Простият режим показва само панела „Проект“, мониторите и времевата линия; останалите панели остават в менюто „Прозорец“, а всяко меню и команда работи както в пълния режим.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: файлът по-горе е левото око, а дясното око е втори файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудиоканали
+	Choose the film folder, the projector certificate and the KDM folder.	Изберете папката на филма, сертификата на проектора и папката за KDM.
+	Choose the location and the film name.	Изберете местоположението и името на филма.
+	Choose the right-eye file.	Изберете файла за дясното око.
+	Choose the video file.	Изберете видеофайла.
+	Cinema	Кино
+	Create KDM	Създаване на KDM
+	Create KDM…	Създаване на KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP механизъм
+	DCP made: {path}	DCP е създаден: {path}
+	DCP standard	DCP стандарт
+	DCP with DCP-o-matic	DCP с DCP-o-matic
+	DCP with DCP-o-matic…	DCP с DCP-o-matic…
+	DCP-o-matic film folder	Папка на филма на DCP-o-matic
+	DCP-o-matic status is not known yet.	Състоянието на DCP-o-matic още не е известно.
+	Disk space needed: about {size} (intermediate master and DCP)	Нужно дисково пространство: около {size} (междинен мастер и DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Криптиране на DCP (за възпроизвеждане са нужни KDM)
+	Film name	Име на филма
+	Formulation	Формулировка
+	Frame rate	Кадрова честота
+	From the content	От съдържанието
+	Interop is the older packaging some cinema servers still need	Interop е по-старото опаковане, от което някои кино сървъри още имат нужда
+	KDM folder	Папка за KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Запазете папката на филма на DCP-o-matic: ключовете за съдържанието са само там и всеки KDM се създава от нея.
+	Looked in: {dir}	Търсено в: {dir}
+	Make DCP	Създаване на DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Няма достатъчно дисково пространство за междинния мастер и DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	По избор: .srt, .ssa, .ass или субтитри за DCP във формат .xml
+	Optional: certificate files, separated by ;	По избор: файлове със сертификати, разделени с ;
+	Projector certificate	Сертификат на проектора
+	Publish	Публикуване
+	Right eye	Дясно око
+	Starting DCP-o-matic…	DCP-o-matic се стартира…
+	The DCP is made by DCP-o-matic	DCP се създава от DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic, който се доставя с CFA4, няма инструмент за KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, който се доставя с CFA4, липсва или е повреден.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ключовете за съдържанието остават в папката на филма; CFA4 никога не ги копира и не ги показва.
+	The engine did not start a job.	Механизмът не стартира задача.
+	The film name; the DCP folder gets its ISDCF name	Името на филма; папката на DCP получава своето ISDCF име
+	This engine has no DCP-o-matic support.	Този механизъм не поддържа DCP-o-matic.
+	Trusted devices	Доверени устройства
+	Turn off forensic marking of the picture	Изключване на форензичното маркиране на картината
+	Turn off forensic marking of the sound	Изключване на форензичното маркиране на звука
+	Valid for	Валидност
+	Valid from	Валиден от
+	Valid from now	Валиден от сега
+	Video bit rate	Битрейт на видеото
+	Video file	Видеофайл
+	Video files	Видеофайлове
+	hours	часа
+	not enough	не достатъчно
+	weeks	седмици
+	years	години
+	{count} KDMs made	Създадени KDM: {count}
+	{size} free	{size} свободни
+	Cinema screen	Киносалон

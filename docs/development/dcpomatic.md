@@ -109,3 +109,29 @@ subfolder), so the user's own DCP-o-matic settings are never touched.
 
 Check the result with CFA4's DCP validation ([dcp-validation.md](dcp-validation.md)); the acceptance is the
 `full-integrity` profile, for SMPTE and Interop, with a subtitle track.
+
+## In the Qt GUI (phase 4)
+
+DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): its own window never opens.
+
+- **File ▸ Export ▸ DCP with DCP-o-matic…** opens the Export window for the current sequence with the DCP format
+  and the **DCP engine** row on DCP-o-matic (`export.dcpEngine`). The DCP-o-matic rows (DCP standard, Audio
+  channels, Video bit rate, Encrypt) are ordinary rows of the window; the DCP rows DCP-o-matic does not use
+  (Stereoscopic 3D, immersive audio, the languages) are greyed, and the 1.90 container cannot be chosen. The
+  Summary says that DCP-o-matic makes the DCP and how much disk space it needs. The export goes to the queue like
+  any other: the engine renders an intermediate ProRes 4444 master (with its sound, and the first caption track
+  as an SRT when subtitles are on) into a hidden working folder beside the output, DCP-o-matic makes the DCP from
+  it, and the working folder is removed however the job ends. The File Name row is the DCP-o-matic film folder
+  (it must not exist yet); the DCP is the folder inside it. Engine parameters: `export.queue.add` /
+  `export.resolve` with `"dcpEngine": "dcpomatic"` and `"dcpomatic": {"standard", "encrypt", "audioChannels",
+  "videoBitRateMbps"}`; `export.resolve` answers with `dcpomatic.available` and `dcpomatic.space`
+  (`masterBytes`, `dcpBytes`, `neededBytes`, `freeBytes`, `enough`). Too little space refuses the export before
+  anything is queued, and again before it starts.
+- **Tools ▸ Video Tools ▸ Publish ▸ DCP with DCP-o-matic…** makes a DCP from any video file on the computer
+  (`dcpomatic.makeDcp`): a file chooser first, then the same rows. For 3D the left and the right eye are two files.
+- **Create KDM…** (in both menus) is a window in the shape of File ▸ Load KDM… over `dcpomatic.makeKdm`.
+- Every item is greyed while the DCP-o-matic CFA4 ships is missing or damaged, and its tooltip says why.
+
+3D from the timeline stays with CFA4's own DCP export: CFA4 keeps both eyes in one frame, DCP-o-matic takes them
+as two files. The Qt test `python/tests/test_qt_dcpomatic.py` runs File ▸ Export ▸ DCP with DCP-o-matic… through
+the real engine and the export queue against fake tools.

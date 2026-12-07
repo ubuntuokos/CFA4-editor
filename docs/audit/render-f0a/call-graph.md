@@ -234,6 +234,8 @@ graph LR
 | `cfa4-engine/dcp_repair.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/dcp_validation.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/dcpomatic.rs` | `cfa4-export` | `Report` |
+| `cfa4-engine/dcpomatic_export.rs` | `cfa4-export` | `DcpAspect`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `ExportSettings`, `Progress`, `Report`, `dcp_content_kind`, `export`, `export_range`, `format_bytes` |
+| `cfa4-engine/dcpomatic_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-project` | `ItemKind`, `graphic` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par` |
@@ -944,6 +946,7 @@ A többi 720 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |
+| `cfa4-engine` | `dcpomatic_export.rs` | struct | `QueueDcpomatic` |
 | `cfa4-engine` | `export_tools.rs` | struct | `ExportQueue` |
 | `cfa4-engine` | `export_tools.rs` | struct | `QueueItem` |
 | `cfa4-engine` | `export_tools.rs` | enum | `QueueStatus` |

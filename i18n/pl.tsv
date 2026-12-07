@@ -5586,3 +5586,67 @@ export.summary	Low	niska
 	Interface	Interfejs
 	Simple	Prosty
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Tryb prosty pokazuje tylko panel Projekt, monitory i oś czasu; pozostałe panele zostają w menu Okno, a każde menu i polecenie działa jak w trybie pełnym.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: powyższy plik to lewe oko, prawe oko to drugi plik
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Kanały audio
+	Choose the film folder, the projector certificate and the KDM folder.	Wybierz folder filmu, certyfikat projektora i folder KDM.
+	Choose the location and the film name.	Wybierz lokalizację i nazwę filmu.
+	Choose the right-eye file.	Wybierz plik prawego oka.
+	Choose the video file.	Wybierz plik wideo.
+	Cinema	Kino
+	Create KDM	Utwórz KDM
+	Create KDM…	Utwórz KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Silnik DCP
+	DCP made: {path}	Utworzono DCP: {path}
+	DCP standard	Standard DCP
+	DCP with DCP-o-matic	DCP z DCP-o-matic
+	DCP with DCP-o-matic…	DCP z DCP-o-matic…
+	DCP-o-matic film folder	Folder filmu DCP-o-matic
+	DCP-o-matic status is not known yet.	Stan DCP-o-matic nie jest jeszcze znany.
+	Disk space needed: about {size} (intermediate master and DCP)	Potrzebne miejsce na dysku: około {size} (master pośredni i DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Zaszyfruj DCP (do odtwarzania potrzebne są KDM)
+	Film name	Nazwa filmu
+	Formulation	Sformułowanie
+	Frame rate	Liczba klatek na sekundę
+	From the content	Z zawartości
+	Interop is the older packaging some cinema servers still need	Interop to starsze pakowanie, którego nadal potrzebują niektóre serwery kinowe
+	KDM folder	Folder KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Zachowaj folder filmu DCP-o-matic: klucze zawartości są tylko tam, a każdy KDM jest z niego tworzony.
+	Looked in: {dir}	Przeszukano: {dir}
+	Make DCP	Utwórz DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Za mało miejsca na dysku na master pośredni i DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Opcjonalnie: .srt, .ssa, .ass lub napisy DCP w formacie .xml
+	Optional: certificate files, separated by ;	Opcjonalnie: pliki certyfikatów, rozdzielone znakiem ;
+	Projector certificate	Certyfikat projektora
+	Publish	Opublikuj
+	Right eye	Prawe oko
+	Starting DCP-o-matic…	Uruchamianie DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP tworzy DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic dostarczany z CFA4 nie ma narzędzia KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic dostarczany z CFA4 nie istnieje lub jest uszkodzony.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Klucze zawartości zostają w folderze filmu; CFA4 nigdy ich nie kopiuje ani nie pokazuje.
+	The engine did not start a job.	Silnik nie uruchomił zadania.
+	The film name; the DCP folder gets its ISDCF name	Nazwa filmu; folder DCP otrzyma nazwę ISDCF
+	This engine has no DCP-o-matic support.	Ten silnik nie obsługuje DCP-o-matic.
+	Trusted devices	Zaufane urządzenia
+	Turn off forensic marking of the picture	Wyłącz znakowanie śledcze obrazu
+	Turn off forensic marking of the sound	Wyłącz znakowanie śledcze dźwięku
+	Valid for	Ważne przez
+	Valid from	Ważne od
+	Valid from now	Ważne od teraz
+	Video bit rate	Przepływność wideo
+	Video file	Plik wideo
+	Video files	Pliki wideo
+	hours	godz.
+	not enough	za mało
+	weeks	tyg.
+	years	lat
+	{count} KDMs made	Utworzono KDM: {count}
+	{size} free	Wolne: {size}
+	Cinema screen	Sala kinowa

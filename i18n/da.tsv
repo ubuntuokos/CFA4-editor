@@ -5588,3 +5588,66 @@ export.summary	Low	lav
 	Interface	Grænseflade
 	Simple	Enkel
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Enkel viser kun Projektpanelet, monitorerne og tidslinjen; alle andre paneler bliver i menuen Vindue, og alle menuer og kommandoer virker som i Fuld.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: filen ovenfor er venstre øje, højre øje er en anden fil
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Lydkanaler
+	Choose the film folder, the projector certificate and the KDM folder.	Vælg filmmappen, projektorcertifikatet og KDM-mappen.
+	Choose the location and the film name.	Vælg placeringen og filmens navn.
+	Choose the right-eye file.	Vælg filen til højre øje.
+	Choose the video file.	Vælg videofilen.
+	Cinema	Biograf
+	Create KDM	Opret KDM
+	Create KDM…	Opret KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-motor
+	DCP made: {path}	DCP oprettet: {path}
+	DCP standard	DCP-standard
+	DCP with DCP-o-matic	DCP med DCP-o-matic
+	DCP with DCP-o-matic…	DCP med DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic-filmmappe
+	DCP-o-matic status is not known yet.	DCP-o-matic-status kendes endnu ikke.
+	Disk space needed: about {size} (intermediate master and DCP)	Nødvendig diskplads: ca. {size} (mellemmaster og DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Kryptér DCP’en (der skal bruges KDM’er for at afspille den)
+	Film name	Filmens navn
+	Formulation	Formulering
+	Frame rate	Billedhastighed
+	From the content	Fra indholdet
+	Interop is the older packaging some cinema servers still need	Interop er den ældre pakning, som nogle biografservere stadig har brug for
+	KDM folder	KDM-mappe
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Behold DCP-o-matic-filmmappen: indholdsnøglerne findes kun der, og alle KDM’er laves ud fra den.
+	Looked in: {dir}	Søgt i: {dir}
+	Make DCP	Lav DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Ikke nok diskplads til mellemmasteren og DCP’en.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valgfrit: .srt, .ssa, .ass eller DCP-undertekster som .xml
+	Optional: certificate files, separated by ;	Valgfrit: certifikatfiler adskilt med ;
+	Projector certificate	Projektorcertifikat
+	Publish	Udgiv
+	Right eye	Højre øje
+	Starting DCP-o-matic…	Starter DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP’en laves af DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic, der følger med CFA4, har intet KDM-værktøj.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, der følger med CFA4, mangler eller er beskadiget.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Indholdsnøglerne bliver i filmmappen; CFA4 kopierer eller viser dem aldrig.
+	The engine did not start a job.	Motoren startede ikke et job.
+	The film name; the DCP folder gets its ISDCF name	Filmens navn; DCP-mappen får sit ISDCF-navn
+	This engine has no DCP-o-matic support.	Denne motor understøtter ikke DCP-o-matic.
+	Trusted devices	Betroede enheder
+	Turn off forensic marking of the picture	Slå forensisk mærkning af billedet fra
+	Turn off forensic marking of the sound	Slå forensisk mærkning af lyden fra
+	Valid for	Gyldig i
+	Valid from	Gyldig fra
+	Valid from now	Gyldig fra nu
+	Video bit rate	Videobitrate
+	Video file	Videofil
+	Video files	Videofiler
+	hours	timer
+	not enough	ikke nok
+	weeks	uger
+	years	år
+	{count} KDMs made	{count} KDM’er lavet
+	Cinema screen	Biografsal

@@ -1811,6 +1811,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "dcpomatic_export.rs",
+   "name": "QueueDcpomatic"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportQueue"
   },
@@ -9102,6 +9109,66 @@
    "from": "cfa4-engine/dcpomatic.rs",
    "item": "Report",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpAspect",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpImmersive",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpResolution",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "dcp_content_kind",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export_range",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "format_bytes",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/delivery_check.rs",

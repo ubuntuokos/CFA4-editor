@@ -109,6 +109,7 @@ from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
+from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
 from .tools_menu import build_tools_menu
 from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
 
@@ -948,6 +949,9 @@ class MainWindow(QMainWindow):
         self.restricted_codecs_action.triggered.connect(self.open_restricted_codecs)
         # encrypted DCPs (#933, #1029): Qt-only File menu items over dcp.loadKdm / dcp.clearKeys
         self.kdm_dialog: KdmDialog | None = None
+        # DCPOM-4: Publish ▸ DCP with DCP-o-matic… and Create KDM… (dcpomatic_menu.py)
+        self.dcpomatic_publish: QDialog | None = None
+        self.dcpomatic_kdm: QDialog | None = None
         self.load_kdm_action = QAction(tr("Load KDM…"), self)
         self.load_kdm_action.setObjectName("qt.file.loadKdm")
         self.load_kdm_action.triggered.connect(self.open_kdm)
@@ -1169,6 +1173,8 @@ class MainWindow(QMainWindow):
             self._tools_menu.deleteLater()
         tools_menu = self._tools_menu = QMenu(tr("Tools"), self.menuBar())
         build_tools_menu(self, tools_menu)
+        # DCPOM-4: File ▸ Export ▸ DCP with DCP-o-matic… / Create KDM…
+        add_dcpomatic_export_items(self)
         help_action = menus.get("menu.Help")
         if help_action is not None:
             self.menuBar().insertMenu(help_action, tools_menu)

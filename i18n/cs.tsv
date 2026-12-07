@@ -5586,3 +5586,67 @@ export.summary	Low	nízká
 	Interface	Rozhraní
 	Simple	Jednoduché
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Jednoduché zobrazí jen panel Projekt, monitory a časovou osu; ostatní panely zůstanou v nabídce Okno a každá nabídka i příkaz funguje jako v plném rozhraní.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: výše uvedený soubor je levé oko, pravé oko je druhý soubor
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Zvukové kanály
+	Choose the film folder, the projector certificate and the KDM folder.	Vyberte složku filmu, certifikát projektoru a složku KDM.
+	Choose the location and the film name.	Vyberte umístění a název filmu.
+	Choose the right-eye file.	Vyberte soubor pravého oka.
+	Choose the video file.	Vyberte videosoubor.
+	Cinema	Kino
+	Create KDM	Vytvořit KDM
+	Create KDM…	Vytvořit KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Modul DCP
+	DCP made: {path}	DCP vytvořeno: {path}
+	DCP standard	Standard DCP
+	DCP with DCP-o-matic	DCP pomocí DCP-o-matic
+	DCP with DCP-o-matic…	DCP pomocí DCP-o-matic…
+	DCP-o-matic film folder	Složka filmu DCP-o-matic
+	DCP-o-matic status is not known yet.	Stav DCP-o-matic zatím není znám.
+	Disk space needed: about {size} (intermediate master and DCP)	Potřebné místo na disku: asi {size} (mezilehlý master a DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Zašifrovat DCP (k přehrání jsou potřeba KDM)
+	Film name	Název filmu
+	Formulation	Formulace
+	Frame rate	Snímková frekvence
+	From the content	Z obsahu
+	Interop is the older packaging some cinema servers still need	Interop je starší balení, které některé kinoservery stále potřebují
+	KDM folder	Složka KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Uchovejte složku filmu DCP-o-matic: klíče obsahu jsou jen tam a každé KDM se vytváří z ní.
+	Looked in: {dir}	Prohledáno: {dir}
+	Make DCP	Vytvořit DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Není dost místa na disku pro mezilehlý master a DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Volitelné: .srt, .ssa, .ass nebo titulky DCP ve formátu .xml
+	Optional: certificate files, separated by ;	Volitelné: soubory certifikátů oddělené znakem ;
+	Projector certificate	Certifikát projektoru
+	Publish	Publikovat
+	Right eye	Pravé oko
+	Starting DCP-o-matic…	DCP-o-matic se spouští…
+	The DCP is made by DCP-o-matic	DCP vytváří DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic dodávaný s CFA4 nemá nástroj KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic dodávaný s CFA4 chybí nebo je poškozen.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Klíče obsahu zůstávají ve složce filmu; CFA4 je nikdy nekopíruje ani nezobrazuje.
+	The engine did not start a job.	Modul nespustil úlohu.
+	The film name; the DCP folder gets its ISDCF name	Název filmu; složka DCP dostane svůj název ISDCF
+	This engine has no DCP-o-matic support.	Tento modul nepodporuje DCP-o-matic.
+	Trusted devices	Důvěryhodná zařízení
+	Turn off forensic marking of the picture	Vypnout forenzní značení obrazu
+	Turn off forensic marking of the sound	Vypnout forenzní značení zvuku
+	Valid for	Platnost
+	Valid from	Platné od
+	Valid from now	Platné od nynějška
+	Video bit rate	Datový tok videa
+	Video file	Videosoubor
+	Video files	Videosoubory
+	hours	hodin
+	not enough	nedostatek
+	weeks	týdnů
+	years	let
+	{count} KDMs made	Vytvořeno KDM: {count}
+	{size} free	Volné: {size}
+	Cinema screen	Kinosál

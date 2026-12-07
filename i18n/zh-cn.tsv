@@ -5584,3 +5584,67 @@
 	Interface	界面
 	Simple	简单
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	简单模式只显示项目面板、监视器和时间线；其他面板仍在“窗口”菜单中，所有菜单和命令的工作方式与完整模式相同。
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D：上面的文件是左眼，右眼是第二个文件
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	音频声道
+	Choose the film folder, the projector certificate and the KDM folder.	选择影片文件夹、放映机证书和 KDM 文件夹。
+	Choose the location and the film name.	选择位置和影片名称。
+	Choose the right-eye file.	选择右眼文件。
+	Choose the video file.	选择视频文件。
+	Cinema	影院
+	Create KDM	创建 KDM
+	Create KDM…	创建 KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP 引擎
+	DCP made: {path}	DCP 已生成：{path}
+	DCP standard	DCP 标准
+	DCP with DCP-o-matic	使用 DCP-o-matic 制作 DCP
+	DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
+	DCP-o-matic film folder	DCP-o-matic 影片文件夹
+	DCP-o-matic status is not known yet.	DCP-o-matic 的状态尚不清楚。
+	Disk space needed: about {size} (intermediate master and DCP)	所需磁盘空间：约 {size}（中间母版和 DCP）
+	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
+	Film name	影片名称
+	Formulation	表述
+	Frame rate	帧率
+	From the content	来自内容
+	Interop is the older packaging some cinema servers still need	Interop 是一些影院服务器仍然需要的旧式封装
+	KDM folder	KDM 文件夹
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	请保留 DCP-o-matic 影片文件夹：内容密钥只在那里，每个 KDM 都由它生成。
+	Looked in: {dir}	查找位置：{dir}
+	Make DCP	制作 DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	磁盘空间不足，无法存放中间母版和 DCP。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	可选：.srt、.ssa、.ass 或 DCP 字幕 .xml
+	Optional: certificate files, separated by ;	可选：证书文件，用 ; 分隔
+	Projector certificate	放映机证书
+	Publish	发布
+	Right eye	右眼
+	Starting DCP-o-matic…	正在启动 DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP 由 DCP-o-matic 制作
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 附带的 DCP-o-matic 没有 KDM 工具。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 附带的 DCP-o-matic 缺失或已损坏。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	内容密钥保留在影片文件夹中；CFA4 从不复制或显示它们。
+	The engine did not start a job.	引擎没有启动任务。
+	The film name; the DCP folder gets its ISDCF name	影片名称；DCP 文件夹会获得其 ISDCF 名称
+	This engine has no DCP-o-matic support.	此引擎不支持 DCP-o-matic。
+	Trusted devices	受信任的设备
+	Turn off forensic marking of the picture	关闭画面的取证标记
+	Turn off forensic marking of the sound	关闭声音的取证标记
+	Valid for	有效期
+	Valid from	有效起始
+	Valid from now	从现在起有效
+	Video bit rate	视频码率
+	Video file	视频文件
+	Video files	视频文件
+	hours	小时
+	not enough	不足
+	weeks	周
+	years	年
+	{count} KDMs made	已生成 {count} 个 KDM
+	{size} free	{size} 可用
+	Cinema screen	放映厅

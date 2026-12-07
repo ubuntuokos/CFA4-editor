@@ -31,6 +31,7 @@ pub mod dcp_package;
 pub mod dcp_repair;
 pub mod dcp_validation;
 mod dcpomatic;
+mod dcpomatic_export;
 pub mod delivery_check;
 pub mod demo;
 pub mod dialog_defaults;

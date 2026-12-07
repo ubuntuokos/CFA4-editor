@@ -5587,3 +5587,66 @@ export.summary	Low	düşük
 	Interface	Arayüz
 	Simple	Basit
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Basit yalnızca Proje panelini, monitörleri ve zaman çizelgesini gösterir; diğer paneller Pencere menüsünde kalır, her menü ve komut Tam’daki gibi çalışır.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: yukarıdaki dosya sol gözdür, sağ göz ikinci bir dosyadır
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Ses kanalları
+	Choose the film folder, the projector certificate and the KDM folder.	Film klasörünü, projektör sertifikasını ve KDM klasörünü seçin.
+	Choose the location and the film name.	Konumu ve film adını seçin.
+	Choose the right-eye file.	Sağ göz dosyasını seçin.
+	Choose the video file.	Video dosyasını seçin.
+	Cinema	Sinema
+	Create KDM	KDM oluştur
+	Create KDM…	KDM oluştur…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP motoru
+	DCP made: {path}	DCP oluşturuldu: {path}
+	DCP standard	DCP standardı
+	DCP with DCP-o-matic	DCP-o-matic ile DCP
+	DCP with DCP-o-matic…	DCP-o-matic ile DCP…
+	DCP-o-matic film folder	DCP-o-matic film klasörü
+	DCP-o-matic status is not known yet.	DCP-o-matic durumu henüz bilinmiyor.
+	Disk space needed: about {size} (intermediate master and DCP)	Gereken disk alanı: yaklaşık {size} (ara master ve DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCP’yi şifrele (oynatmak için KDM gerekir)
+	Film name	Film adı
+	Formulation	Formülasyon
+	Frame rate	Kare hızı
+	From the content	İçerikten
+	Interop is the older packaging some cinema servers still need	Interop, bazı sinema sunucularının hâlâ ihtiyaç duyduğu eski paketlemedir
+	KDM folder	KDM klasörü
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic film klasörünü saklayın: içerik anahtarları yalnızca orada bulunur ve her KDM ondan oluşturulur.
+	Looked in: {dir}	Aranan yer: {dir}
+	Make DCP	DCP yap
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Ara master ve DCP için yeterli disk alanı yok.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	İsteğe bağlı: .srt, .ssa, .ass veya .xml biçiminde DCP altyazısı
+	Optional: certificate files, separated by ;	İsteğe bağlı: sertifika dosyaları, ; ile ayrılmış
+	Projector certificate	Projektör sertifikası
+	Publish	Yayımla
+	Right eye	Sağ göz
+	Starting DCP-o-matic…	DCP-o-matic başlatılıyor…
+	The DCP is made by DCP-o-matic	DCP’yi DCP-o-matic oluşturur
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 ile gelen DCP-o-matic’te KDM aracı yok.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 ile gelen DCP-o-matic eksik veya hasarlı.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	İçerik anahtarları film klasöründe kalır; CFA4 bunları asla kopyalamaz veya göstermez.
+	The engine did not start a job.	Motor bir iş başlatmadı.
+	The film name; the DCP folder gets its ISDCF name	Film adı; DCP klasörü ISDCF adını alır
+	This engine has no DCP-o-matic support.	Bu motor DCP-o-matic’i desteklemiyor.
+	Trusted devices	Güvenilir cihazlar
+	Turn off forensic marking of the picture	Görüntünün adli işaretlemesini kapat
+	Turn off forensic marking of the sound	Sesin adli işaretlemesini kapat
+	Valid for	Geçerlilik süresi
+	Valid from	Geçerlilik başlangıcı
+	Valid from now	Şu andan itibaren geçerli
+	Video bit rate	Video bit hızı
+	Video file	Video dosyası
+	Video files	Video dosyaları
+	hours	saat
+	not enough	yeterli değil
+	weeks	hafta
+	years	yıl
+	{count} KDMs made	{count} KDM oluşturuldu
+	Cinema screen	Sinema salonu

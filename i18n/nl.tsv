@@ -5586,3 +5586,66 @@ export.summary	Low	laag
 	Interface	Interface
 	Simple	Eenvoudig
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Eenvoudig toont alleen het Projectpaneel, de monitors en de tijdlijn; alle andere panelen blijven in het menu Venster, en elk menu en elke opdracht werkt zoals in Volledig.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: het bestand hierboven is het linkeroog, het rechteroog is een tweede bestand
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Audiokanalen
+	Choose the film folder, the projector certificate and the KDM folder.	Kies de filmmap, het projectorcertificaat en de KDM-map.
+	Choose the location and the film name.	Kies de locatie en de filmnaam.
+	Choose the right-eye file.	Kies het bestand voor het rechteroog.
+	Choose the video file.	Kies het videobestand.
+	Cinema	Bioscoop
+	Create KDM	KDM maken
+	Create KDM…	KDM maken…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-engine
+	DCP made: {path}	DCP gemaakt: {path}
+	DCP standard	DCP-standaard
+	DCP with DCP-o-matic	DCP met DCP-o-matic
+	DCP with DCP-o-matic…	DCP met DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic-filmmap
+	DCP-o-matic status is not known yet.	De status van DCP-o-matic is nog niet bekend.
+	Disk space needed: about {size} (intermediate master and DCP)	Benodigde schijfruimte: ongeveer {size} (tussenmaster en DCP)
+	Encrypt the DCP (KDMs are needed to play it)	De DCP versleutelen (voor afspelen zijn KDM’s nodig)
+	Film name	Filmnaam
+	Formulation	Formulering
+	Frame rate	Framesnelheid
+	From the content	Uit de inhoud
+	Interop is the older packaging some cinema servers still need	Interop is de oudere verpakking die sommige bioscoopservers nog nodig hebben
+	KDM folder	KDM-map
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Bewaar de DCP-o-matic-filmmap: de inhoudssleutels staan alleen daar en elke KDM wordt ervan gemaakt.
+	Looked in: {dir}	Gezocht in: {dir}
+	Make DCP	DCP maken
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Onvoldoende schijfruimte voor de tussenmaster en de DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Optioneel: .srt, .ssa, .ass of DCP-ondertitels als .xml
+	Optional: certificate files, separated by ;	Optioneel: certificaatbestanden, gescheiden door ;
+	Projector certificate	Projectorcertificaat
+	Publish	Publiceren
+	Right eye	Rechteroog
+	Starting DCP-o-matic…	DCP-o-matic wordt gestart…
+	The DCP is made by DCP-o-matic	De DCP wordt gemaakt door DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	De DCP-o-matic die bij CFA4 wordt geleverd, heeft geen KDM-hulpmiddel.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	De DCP-o-matic die bij CFA4 wordt geleverd, ontbreekt of is beschadigd.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	De inhoudssleutels blijven in de filmmap; CFA4 kopieert of toont ze nooit.
+	The engine did not start a job.	De engine heeft geen taak gestart.
+	The film name; the DCP folder gets its ISDCF name	De filmnaam; de DCP-map krijgt zijn ISDCF-naam
+	This engine has no DCP-o-matic support.	Deze engine ondersteunt DCP-o-matic niet.
+	Trusted devices	Vertrouwde apparaten
+	Turn off forensic marking of the picture	Forensische markering van het beeld uitschakelen
+	Turn off forensic marking of the sound	Forensische markering van het geluid uitschakelen
+	Valid for	Geldig gedurende
+	Valid from	Geldig vanaf
+	Valid from now	Geldig vanaf nu
+	Video bit rate	Videobitrate
+	Video file	Videobestand
+	Video files	Videobestanden
+	hours	uur
+	not enough	niet genoeg
+	weeks	weken
+	years	jaar
+	{count} KDMs made	{count} KDM’s gemaakt
+	Cinema screen	Bioscoopzaal

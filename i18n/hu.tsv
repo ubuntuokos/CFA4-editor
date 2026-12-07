@@ -5632,3 +5632,66 @@ export.summary	Low	alacsony
 	Interface	Felület
 	Simple	Egyszerű
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Az Egyszerű mód csak a Project panelt, a monitorokat és az idővonalat mutatja; a többi panel az Ablak menüben marad, és minden menü és parancs úgy működik, mint Teljes módban.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: a fenti fájl a bal szem, a jobb szem egy második fájl
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Hangcsatornák
+	Choose the film folder, the projector certificate and the KDM folder.	Válaszd ki a filmmappát, a projektor tanúsítványát és a KDM-mappát.
+	Choose the location and the film name.	Válaszd ki a helyet és a film nevét.
+	Choose the right-eye file.	Válaszd ki a jobb szem fájlját.
+	Choose the video file.	Válaszd ki a videofájlt.
+	Cinema	Mozi
+	Create KDM	KDM készítése
+	Create KDM…	KDM készítése…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-motor
+	DCP made: {path}	A DCP elkészült: {path}
+	DCP standard	DCP-szabvány
+	DCP with DCP-o-matic	DCP a DCP-o-matic-kal
+	DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
+	DCP-o-matic film folder	DCP-o-matic filmmappa
+	DCP-o-matic status is not known yet.	A DCP-o-matic állapota még nem ismert.
+	Disk space needed: about {size} (intermediate master and DCP)	Szükséges lemezhely: kb. {size} (köztes mester és DCP)
+	Encrypt the DCP (KDMs are needed to play it)	A DCP titkosítása (lejátszásához KDM kell)
+	Film name	Film neve
+	Formulation	Formuláció
+	Frame rate	Képkockasebesség
+	From the content	A tartalomból
+	Interop is the older packaging some cinema servers still need	Az Interop a régebbi csomagolás, amelyet néhány moziszerver még igényel
+	KDM folder	KDM-mappa
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Őrizd meg a DCP-o-matic filmmappát: a tartalomkulcsok csak ott vannak, és minden KDM abból készül.
+	Looked in: {dir}	Keresési hely: {dir}
+	Make DCP	DCP készítése
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Nincs elég lemezhely a köztes mesterhez és a DCP-hez.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Nem kötelező: .srt, .ssa, .ass vagy DCP-felirat .xml
+	Optional: certificate files, separated by ;	Nem kötelező: tanúsítványfájlok, pontosvesszővel elválasztva
+	Projector certificate	Projektor tanúsítványa
+	Publish	Publikálás
+	Right eye	Jobb szem
+	Starting DCP-o-matic…	A DCP-o-matic indul…
+	The DCP is made by DCP-o-matic	A DCP-t a DCP-o-matic készíti
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	A CFA4-gyel szállított DCP-o-matic-ban nincs KDM-eszköz.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	A CFA4-gyel szállított DCP-o-matic hiányzik vagy sérült.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	A tartalomkulcsok a filmmappában maradnak; a CFA4 soha nem másolja és nem mutatja meg őket.
+	The engine did not start a job.	Az engine nem indított feladatot.
+	The film name; the DCP folder gets its ISDCF name	A film neve; a DCP mappája ebből kapja az ISDCF-nevét
+	This engine has no DCP-o-matic support.	Ez az engine nem támogatja a DCP-o-matic-ot.
+	Trusted devices	Megbízható eszközök
+	Turn off forensic marking of the picture	A kép igazságügyi jelölésének kikapcsolása
+	Turn off forensic marking of the sound	A hang igazságügyi jelölésének kikapcsolása
+	Valid for	Érvényesség hossza
+	Valid from	Érvényesség kezdete
+	Valid from now	Mostantól érvényes
+	Video bit rate	Videó bitsebessége
+	Video file	Videofájl
+	Video files	Videofájlok
+	hours	óra
+	not enough	nem elég
+	weeks	hét
+	years	év
+	{count} KDMs made	{count} KDM elkészült
+	Cinema screen	Vetítőterem

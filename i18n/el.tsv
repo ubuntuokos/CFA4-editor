@@ -5588,3 +5588,66 @@ export.summary	Low	χαμηλή
 	Interface	Διεπαφή
 	Simple	Απλή
 	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Η Απλή εμφανίζει μόνο τον πίνακα Έργου, τις οθόνες και το χρονολόγιο· οι άλλοι πίνακες μένουν στο μενού Παράθυρο και κάθε μενού και εντολή λειτουργεί όπως στην Πλήρη.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: το παραπάνω αρχείο είναι το αριστερό μάτι, το δεξί μάτι είναι δεύτερο αρχείο
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Κανάλια ήχου
+	Choose the film folder, the projector certificate and the KDM folder.	Επιλέξτε τον φάκελο της ταινίας, το πιστοποιητικό του προβολέα και τον φάκελο KDM.
+	Choose the location and the film name.	Επιλέξτε τη θέση και το όνομα της ταινίας.
+	Choose the right-eye file.	Επιλέξτε το αρχείο του δεξιού ματιού.
+	Choose the video file.	Επιλέξτε το αρχείο βίντεο.
+	Cinema	Κινηματογράφος
+	Create KDM	Δημιουργία KDM
+	Create KDM…	Δημιουργία KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Μηχανή DCP
+	DCP made: {path}	Το DCP δημιουργήθηκε: {path}
+	DCP standard	Πρότυπο DCP
+	DCP with DCP-o-matic	DCP με το DCP-o-matic
+	DCP with DCP-o-matic…	DCP με το DCP-o-matic…
+	DCP-o-matic film folder	Φάκελος ταινίας του DCP-o-matic
+	DCP-o-matic status is not known yet.	Η κατάσταση του DCP-o-matic δεν είναι ακόμη γνωστή.
+	Disk space needed: about {size} (intermediate master and DCP)	Απαιτούμενος χώρος στον δίσκο: περίπου {size} (ενδιάμεσο master και DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Κρυπτογράφηση του DCP (απαιτούνται KDM για την αναπαραγωγή)
+	Film name	Όνομα ταινίας
+	Formulation	Διατύπωση
+	Frame rate	Ρυθμός καρέ
+	From the content	Από το περιεχόμενο
+	Interop is the older packaging some cinema servers still need	Το Interop είναι η παλαιότερη συσκευασία που χρειάζονται ακόμη ορισμένοι διακομιστές κινηματογράφου
+	KDM folder	Φάκελος KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Κρατήστε τον φάκελο ταινίας του DCP-o-matic: τα κλειδιά περιεχομένου βρίσκονται μόνο εκεί και κάθε KDM δημιουργείται από αυτόν.
+	Looked in: {dir}	Αναζήτηση σε: {dir}
+	Make DCP	Δημιουργία DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Δεν υπάρχει αρκετός χώρος στον δίσκο για το ενδιάμεσο master και το DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Προαιρετικό: .srt, .ssa, .ass ή υπότιτλοι DCP .xml
+	Optional: certificate files, separated by ;	Προαιρετικό: αρχεία πιστοποιητικών, χωρισμένα με ;
+	Projector certificate	Πιστοποιητικό προβολέα
+	Publish	Δημοσίευση
+	Right eye	Δεξί μάτι
+	Starting DCP-o-matic…	Εκκίνηση του DCP-o-matic…
+	The DCP is made by DCP-o-matic	Το DCP δημιουργείται από το DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	Το DCP-o-matic που συνοδεύει το CFA4 δεν διαθέτει εργαλείο KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	Το DCP-o-matic που συνοδεύει το CFA4 λείπει ή είναι κατεστραμμένο.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Τα κλειδιά περιεχομένου μένουν στον φάκελο της ταινίας· το CFA4 δεν τα αντιγράφει ούτε τα εμφανίζει ποτέ.
+	The engine did not start a job.	Η μηχανή δεν ξεκίνησε εργασία.
+	The film name; the DCP folder gets its ISDCF name	Το όνομα της ταινίας· ο φάκελος DCP παίρνει το όνομά του κατά ISDCF
+	This engine has no DCP-o-matic support.	Αυτή η μηχανή δεν υποστηρίζει το DCP-o-matic.
+	Trusted devices	Αξιόπιστες συσκευές
+	Turn off forensic marking of the picture	Απενεργοποίηση της ψηφιακής σήμανσης της εικόνας
+	Turn off forensic marking of the sound	Απενεργοποίηση της ψηφιακής σήμανσης του ήχου
+	Valid for	Ισχύει για
+	Valid from	Ισχύει από
+	Valid from now	Ισχύει από τώρα
+	Video bit rate	Ρυθμός bit βίντεο
+	Video file	Αρχείο βίντεο
+	Video files	Αρχεία βίντεο
+	hours	ώρες
+	not enough	δεν επαρκεί
+	weeks	εβδομάδες
+	years	έτη
+	{count} KDMs made	Δημιουργήθηκαν {count} KDM
+	Cinema screen	Αίθουσα προβολής
