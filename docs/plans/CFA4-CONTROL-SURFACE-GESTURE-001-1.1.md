@@ -464,12 +464,12 @@ Támogatandó CFA4 objektumok:
 
 - Media Asset
 - Timeline Clip
-- Effect
-- Transition
-- Title
-- Subtitle
-- Audio Asset
-- Project Object
+- Effect (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az Effects fa effekt- és átmenet-sora `effect` célpont, `effects.apply`; a klipen alkalmazott effekt nem, [DÖNTÉS 6, 8, t159u])
+- Transition (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `transition` célpont, Preview = `playhead.set` az átmenet kezdetére)
+- Title (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: grafikus klip, `timelineClip` célpont, Preview = a klip eleje, [DÖNTÉS 2, 5, t159u])
+- Subtitle (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `caption` célpont, Preview = `playhead.set` a felirat kezdetére)
+- Audio Asset (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az idővonalon hangsávi klip, `timelineClip` célpont; a Project panel eleme a Project Object esete, [DÖNTÉS 2, 7, t159u])
+- Project Object (MG9 [DÖNTÉS 7, t159u]: nem az MG9-ben, nincs köthető elemfogadó parancs; külön terv (MG10) csak a tulajdonos kérésére)
 - Keyframe – későbbi fázis (MG8: `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, jóváhagyva 2026-12-06)
 - VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak)
 
