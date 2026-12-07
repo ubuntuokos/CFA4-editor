@@ -5516,3 +5516,20 @@ export.summary	Low	低
 	{total} RAM	{total} 記憶體
 	{total} RAM, {available} available; frame cache {budget}	{total} 記憶體，{available} 可用；影格快取 {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 資產
+	3D Assets…	3D 資產…
+	3D Tools	3D 工具
+	Route:	路線：
+	Check Files	檢查檔案
+	Relink…	重新連結…
+	Import 3D Asset	匯入 3D 資產
+	Relink 3D Asset	重新連結 3D 資產
+	Up to date	已是最新
+	Changed since import	匯入後已變更
+	File not found	找不到檔案
+	A dependency is missing	缺少相依項目
+	Path not allowed	不允許的路徑
+	Cannot be read	無法讀取
+	missing	遺失
+	The 3D asset was removed.	已移除 3D 資產。
+	The 3D asset was imported.	已匯入 3D 資產。

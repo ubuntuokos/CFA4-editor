@@ -5519,3 +5519,20 @@ export.summary	Low	lav
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tilgængelig; billedcache {budget}
 	{used} of {budget}	{used} af {budget}
+	3D Assets	3D-aktiver
+	3D Assets…	3D-aktiver…
+	3D Tools	3D-værktøjer
+	Route:	Rute:
+	Check Files	Tjek filer
+	Relink…	Genlink…
+	Import 3D Asset	Importér 3D-aktiv
+	Relink 3D Asset	Genlink 3D-aktiv
+	Up to date	Opdateret
+	Changed since import	Ændret siden import
+	File not found	Filen blev ikke fundet
+	A dependency is missing	En afhængighed mangler
+	Path not allowed	Stien er ikke tilladt
+	Cannot be read	Kan ikke læses
+	missing	mangler
+	The 3D asset was removed.	3D-aktivet blev fjernet.
+	The 3D asset was imported.	3D-aktivet blev importeret.

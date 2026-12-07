@@ -5520,3 +5520,20 @@ export.summary	Low	žema
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} laisva; kadrų talpykla {budget}
 	{used} of {budget}	{used} iš {budget}
+	3D Assets	3D ištekliai
+	3D Assets…	3D ištekliai…
+	3D Tools	3D įrankiai
+	Route:	Maršrutas:
+	Check Files	Tikrinti failus
+	Relink…	Susieti iš naujo…
+	Import 3D Asset	Importuoti 3D išteklių
+	Relink 3D Asset	Iš naujo susieti 3D išteklių
+	Up to date	Naujausia
+	Changed since import	Pakeista po importo
+	File not found	Failas nerastas
+	A dependency is missing	Trūksta priklausomybės
+	Path not allowed	Kelias neleidžiamas
+	Cannot be read	Nepavyksta perskaityti
+	missing	trūksta
+	The 3D asset was removed.	3D išteklius pašalintas.
+	The 3D asset was imported.	3D išteklius importuotas.

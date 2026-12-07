@@ -5519,3 +5519,20 @@ export.summary	Low	niska
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostupno; predmemorija okvira {budget}
 	{used} of {budget}	{used} od {budget}
+	3D Assets	3D resursi
+	3D Assets…	3D resursi…
+	3D Tools	3D alati
+	Route:	Ruta:
+	Check Files	Provjeri datoteke
+	Relink…	Ponovno poveži…
+	Import 3D Asset	Uvezi 3D resurs
+	Relink 3D Asset	Ponovno poveži 3D resurs
+	Up to date	Ažurno
+	Changed since import	Promijenjeno nakon uvoza
+	File not found	Datoteka nije pronađena
+	A dependency is missing	Nedostaje ovisnost
+	Path not allowed	Putanja nije dopuštena
+	Cannot be read	Nije moguće pročitati
+	missing	nedostaje
+	The 3D asset was removed.	3D resurs je uklonjen.
+	The 3D asset was imported.	3D resurs je uvezen.

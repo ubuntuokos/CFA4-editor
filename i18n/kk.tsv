@@ -5519,3 +5519,20 @@ export.summary	Low	төмен
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} қолжетімді; кадр кэші {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D активтер
+	3D Assets…	3D активтер…
+	3D Tools	3D құралдары
+	Route:	Бағыт:
+	Check Files	Файлдарды тексеру
+	Relink…	Қайта байланыстыру…
+	Import 3D Asset	3D активін импорттау
+	Relink 3D Asset	3D активін қайта байланыстыру
+	Up to date	Өзекті
+	Changed since import	Импорттан кейін өзгертілген
+	File not found	Файл табылмады
+	A dependency is missing	Тәуелділік жоқ
+	Path not allowed	Жолға рұқсат жоқ
+	Cannot be read	Оқу мүмкін емес
+	missing	жоқ
+	The 3D asset was removed.	3D активі жойылды.
+	The 3D asset was imported.	3D активі импортталды.

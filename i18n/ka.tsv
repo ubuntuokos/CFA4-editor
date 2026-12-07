@@ -5520,3 +5520,20 @@ export.summary	Low	დაბალი
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} ხელმისაწვდომი; კადრების ქეში {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D რესურსები
+	3D Assets…	3D რესურსები…
+	3D Tools	3D ხელსაწყოები
+	Route:	მარშრუტი:
+	Check Files	ფაილების შემოწმება
+	Relink…	ხელახლა დაკავშირება…
+	Import 3D Asset	3D რესურსის იმპორტი
+	Relink 3D Asset	3D რესურსის ხელახლა დაკავშირება
+	Up to date	განახლებულია
+	Changed since import	შეიცვალა იმპორტის შემდეგ
+	File not found	ფაილი ვერ მოიძებნა
+	A dependency is missing	დამოკიდებულება აკლია
+	Path not allowed	გზა დაუშვებელია
+	Cannot be read	წაკითხვა შეუძლებელია
+	missing	აკლია
+	The 3D asset was removed.	3D რესურსი წაიშალა.
+	The 3D asset was imported.	3D რესურსი შემოვიდა.

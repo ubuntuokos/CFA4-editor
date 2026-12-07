@@ -5521,3 +5521,20 @@ export.summary	Low	తక్కువ
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} అందుబాటులో; ఫ్రేమ్ కాష్ {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D ఆస్తులు
+	3D Assets…	3D ఆస్తులు…
+	3D Tools	3D సాధనాలు
+	Route:	మార్గం:
+	Check Files	ఫైళ్లను తనిఖీ చేయండి
+	Relink…	మళ్లీ లింక్ చేయండి…
+	Import 3D Asset	3D ఆస్తిని దిగుమతి చేయండి
+	Relink 3D Asset	3D ఆస్తిని మళ్లీ లింక్ చేయండి
+	Up to date	తాజాగా ఉంది
+	Changed since import	దిగుమతి తర్వాత మారింది
+	File not found	ఫైల్ కనుగొనబడలేదు
+	A dependency is missing	ఒక ఆధారం లేదు
+	Path not allowed	మార్గం అనుమతించబడలేదు
+	Cannot be read	చదవడం సాధ్యం కాదు
+	missing	లేదు
+	The 3D asset was removed.	3D ఆస్తి తొలగించబడింది.
+	The 3D asset was imported.	3D ఆస్తి దిగుమతి చేయబడింది.

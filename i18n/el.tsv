@@ -5519,3 +5519,20 @@ export.summary	Low	χαμηλή
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} διαθέσιμα· κρυφή μνήμη καρέ {budget}
 	{used} of {budget}	{used} από {budget}
+	3D Assets	Στοιχεία 3D
+	3D Assets…	Στοιχεία 3D…
+	3D Tools	Εργαλεία 3D
+	Route:	Διαδρομή:
+	Check Files	Έλεγχος αρχείων
+	Relink…	Επανασύνδεση…
+	Import 3D Asset	Εισαγωγή στοιχείου 3D
+	Relink 3D Asset	Επανασύνδεση στοιχείου 3D
+	Up to date	Ενημερωμένο
+	Changed since import	Άλλαξε μετά την εισαγωγή
+	File not found	Το αρχείο δεν βρέθηκε
+	A dependency is missing	Λείπει μια εξάρτηση
+	Path not allowed	Η διαδρομή δεν επιτρέπεται
+	Cannot be read	Δεν είναι δυνατή η ανάγνωση
+	missing	λείπει
+	The 3D asset was removed.	Το στοιχείο 3D αφαιρέθηκε.
+	The 3D asset was imported.	Το στοιχείο 3D εισήχθη.

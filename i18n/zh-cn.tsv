@@ -5515,3 +5515,20 @@
 	{total} RAM	{total} 内存
 	{total} RAM, {available} available; frame cache {budget}	{total} 内存，{available} 可用；帧缓存 {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 资源
+	3D Assets…	3D 资源…
+	3D Tools	3D 工具
+	Route:	路线：
+	Check Files	检查文件
+	Relink…	重新链接…
+	Import 3D Asset	导入 3D 资源
+	Relink 3D Asset	重新链接 3D 资源
+	Up to date	已是最新
+	Changed since import	导入后已更改
+	File not found	未找到文件
+	A dependency is missing	缺少依赖项
+	Path not allowed	路径不允许
+	Cannot be read	无法读取
+	missing	缺失
+	The 3D asset was removed.	已移除 3D 资源。
+	The 3D asset was imported.	已导入 3D 资源。

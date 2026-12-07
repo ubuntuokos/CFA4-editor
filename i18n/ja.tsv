@@ -5526,3 +5526,20 @@
 	{total} RAM	RAM {total}
 	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3Dアセット
+	3D Assets…	3Dアセット…
+	3D Tools	3Dツール
+	Route:	経路:
+	Check Files	ファイルを確認
+	Relink…	再リンク…
+	Import 3D Asset	3Dアセットを読み込む
+	Relink 3D Asset	3Dアセットを再リンク
+	Up to date	最新
+	Changed since import	読み込み後に変更されました
+	File not found	ファイルが見つかりません
+	A dependency is missing	依存ファイルがありません
+	Path not allowed	許可されていないパスです
+	Cannot be read	読み取れません
+	missing	見つかりません
+	The 3D asset was removed.	3Dアセットを削除しました。
+	The 3D asset was imported.	3Dアセットを読み込みました。

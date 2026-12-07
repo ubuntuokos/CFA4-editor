@@ -5517,3 +5517,20 @@ export.summary	Low	низак
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} доступно; кеш кадрова {budget}
 	{used} of {budget}	{used} од {budget}
+	3D Assets	3D ресурси
+	3D Assets…	3D ресурси…
+	3D Tools	3D алати
+	Route:	Путања:
+	Check Files	Провери датотеке
+	Relink…	Поново повежи…
+	Import 3D Asset	Увези 3D ресурс
+	Relink 3D Asset	Поново повежи 3D ресурс
+	Up to date	Ажурно
+	Changed since import	Промењено од увоза
+	File not found	Датотека није пронађена
+	A dependency is missing	Недостаје зависност
+	Path not allowed	Путања није дозвољена
+	Cannot be read	Није могуће прочитати
+	missing	недостаје
+	The 3D asset was removed.	3D ресурс је уклоњен.
+	The 3D asset was imported.	3D ресурс је увезен.

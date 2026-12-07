@@ -5500,3 +5500,20 @@
 	{total} RAM	{total} ОЗУ
 	{total} RAM, {available} available; frame cache {budget}	{total} ОЗУ, {available} доступно; кэш кадров {budget}
 	{used} of {budget}	{used} из {budget}
+	3D Assets	3D-ресурсы
+	3D Assets…	3D-ресурсы…
+	3D Tools	3D-инструменты
+	Route:	Маршрут:
+	Check Files	Проверить файлы
+	Relink…	Связать заново…
+	Import 3D Asset	Импортировать 3D-ресурс
+	Relink 3D Asset	Связать 3D-ресурс заново
+	Up to date	Актуально
+	Changed since import	Изменено после импорта
+	File not found	Файл не найден
+	A dependency is missing	Отсутствует зависимость
+	Path not allowed	Путь не разрешён
+	Cannot be read	Невозможно прочитать
+	missing	отсутствует
+	The 3D asset was removed.	3D-ресурс удалён.
+	The 3D asset was imported.	3D-ресурс импортирован.

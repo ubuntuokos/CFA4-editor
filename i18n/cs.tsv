@@ -5517,3 +5517,20 @@ export.summary	Low	nízká
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostupné; mezipaměť snímků {budget}
 	{used} of {budget}	{used} z {budget}
+	3D Assets	3D aktiva
+	3D Assets…	3D aktiva…
+	3D Tools	3D nástroje
+	Route:	Trasa:
+	Check Files	Zkontrolovat soubory
+	Relink…	Znovu propojit…
+	Import 3D Asset	Importovat 3D aktivum
+	Relink 3D Asset	Znovu propojit 3D aktivum
+	Up to date	Aktuální
+	Changed since import	Změněno od importu
+	File not found	Soubor nenalezen
+	A dependency is missing	Chybí závislost
+	Path not allowed	Cesta není povolena
+	Cannot be read	Nelze přečíst
+	missing	chybí
+	The 3D asset was removed.	3D aktivum bylo odstraněno.
+	The 3D asset was imported.	3D aktivum bylo importováno.

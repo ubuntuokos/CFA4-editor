@@ -5517,3 +5517,20 @@ export.summary	Low	thấp
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} khả dụng; bộ đệm khung hình {budget}
 	{used} of {budget}	{used} trên {budget}
+	3D Assets	Tài nguyên 3D
+	3D Assets…	Tài nguyên 3D…
+	3D Tools	Công cụ 3D
+	Route:	Tuyến:
+	Check Files	Kiểm tra tệp
+	Relink…	Liên kết lại…
+	Import 3D Asset	Nhập tài nguyên 3D
+	Relink 3D Asset	Liên kết lại tài nguyên 3D
+	Up to date	Mới nhất
+	Changed since import	Đã thay đổi sau khi nhập
+	File not found	Không tìm thấy tệp
+	A dependency is missing	Thiếu một phụ thuộc
+	Path not allowed	Đường dẫn không được phép
+	Cannot be read	Không đọc được
+	missing	thiếu
+	The 3D asset was removed.	Đã xóa tài nguyên 3D.
+	The 3D asset was imported.	Đã nhập tài nguyên 3D.

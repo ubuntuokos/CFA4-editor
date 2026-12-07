@@ -5524,3 +5524,20 @@
 	{total} RAM	{total} de RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponibles; caché de fotogramas {budget}
 	{used} of {budget}	{used} de {budget}
+	3D Assets	Activos 3D
+	3D Assets…	Activos 3D…
+	3D Tools	Herramientas 3D
+	Route:	Ruta:
+	Check Files	Comprobar archivos
+	Relink…	Volver a vincular…
+	Import 3D Asset	Importar activo 3D
+	Relink 3D Asset	Volver a vincular activo 3D
+	Up to date	Actualizado
+	Changed since import	Modificado desde la importación
+	File not found	Archivo no encontrado
+	A dependency is missing	Falta una dependencia
+	Path not allowed	Ruta no permitida
+	Cannot be read	No se puede leer
+	missing	falta
+	The 3D asset was removed.	Se eliminó el activo 3D.
+	The 3D asset was imported.	Se importó el activo 3D.

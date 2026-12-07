@@ -5517,3 +5517,20 @@
 	{total} RAM	{total} di RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} di RAM, {available} disponibili; cache dei fotogrammi {budget}
 	{used} of {budget}	{used} di {budget}
+	3D Assets	Risorse 3D
+	3D Assets…	Risorse 3D…
+	3D Tools	Strumenti 3D
+	Route:	Percorso:
+	Check Files	Controlla file
+	Relink…	Ricollega…
+	Import 3D Asset	Importa risorsa 3D
+	Relink 3D Asset	Ricollega risorsa 3D
+	Up to date	Aggiornato
+	Changed since import	Modificato dopo l’importazione
+	File not found	File non trovato
+	A dependency is missing	Manca una dipendenza
+	Path not allowed	Percorso non consentito
+	Cannot be read	Impossibile leggere
+	missing	mancante
+	The 3D asset was removed.	La risorsa 3D è stata rimossa.
+	The 3D asset was imported.	La risorsa 3D è stata importata.

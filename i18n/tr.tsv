@@ -5518,3 +5518,20 @@ export.summary	Low	düşük
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} kullanılabilir; kare önbelleği {budget}
 	{used} of {budget}	{used} / {budget}
+	3D Assets	3B varlıklar
+	3D Assets…	3B varlıklar…
+	3D Tools	3B araçlar
+	Route:	Rota:
+	Check Files	Dosyaları denetle
+	Relink…	Yeniden bağla…
+	Import 3D Asset	3B varlık içe aktar
+	Relink 3D Asset	3B varlığı yeniden bağla
+	Up to date	Güncel
+	Changed since import	İçe aktarmadan sonra değişti
+	File not found	Dosya bulunamadı
+	A dependency is missing	Bir bağımlılık eksik
+	Path not allowed	Yola izin verilmiyor
+	Cannot be read	Okunamıyor
+	missing	eksik
+	The 3D asset was removed.	3B varlık kaldırıldı.
+	The 3D asset was imported.	3B varlık içe aktarıldı.

@@ -5500,3 +5500,20 @@
 	{total} RAM	{total} ОЗП
 	{total} RAM, {available} available; frame cache {budget}	{total} ОЗП, {available} доступно; кеш кадрів {budget}
 	{used} of {budget}	{used} з {budget}
+	3D Assets	3D-ресурси
+	3D Assets…	3D-ресурси…
+	3D Tools	3D-інструменти
+	Route:	Маршрут:
+	Check Files	Перевірити файли
+	Relink…	Пов’язати знову…
+	Import 3D Asset	Імпортувати 3D-ресурс
+	Relink 3D Asset	Пов’язати 3D-ресурс знову
+	Up to date	Актуально
+	Changed since import	Змінено після імпорту
+	File not found	Файл не знайдено
+	A dependency is missing	Відсутня залежність
+	Path not allowed	Шлях не дозволено
+	Cannot be read	Неможливо прочитати
+	missing	відсутній
+	The 3D asset was removed.	3D-ресурс видалено.
+	The 3D asset was imported.	3D-ресурс імпортовано.
