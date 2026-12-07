@@ -902,8 +902,9 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 // `surfaceMonitor` = `surface.monitor` and its `surfaceMonitor` events,
                 // `surfaceLearn` = `surface.learn` and the assignments' `surfaceAction` events
                 // `hardware` = `hardware.inventory` and `codecs.capabilities`
-                // `surfaceAdapters` = `surface.catalog` and `surface.adapters` (HW-CONTROL-SURFACES-001)
-                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters"],
+                // `surfaceAdapters` = `surface.catalog` and `surface.adapters`, `surfaceVirtual` = `surface.virtual.*`
+                // (HW-CONTROL-SURFACES-001)
+                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters", "surfaceVirtual"],
             }),
         ),
         "engine.execute" => {
@@ -1030,6 +1031,22 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
         "surface.enable" => match crate::serve_surface::enable(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        "surface.virtual.create" => match crate::serve_surface::virtual_create(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        "surface.virtual.press" => match crate::serve_surface::virtual_press(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        "surface.virtual.remove" => match crate::serve_surface::virtual_remove(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        "surface.feedback" => match crate::serve_surface::feedback(&params) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },

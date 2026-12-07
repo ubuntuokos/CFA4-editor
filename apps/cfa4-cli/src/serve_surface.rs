@@ -215,6 +215,93 @@ fn value_key(ev: &Value) -> Option<String> {
     Some(format!("{}|{}", ev.get("device").unwrap_or(&Value::Null), ev.get("control").unwrap_or(&Value::Null)))
 }
 
+fn grid_param(p: &Value, key: &str) -> Result<u32, SurfaceError> {
+    let n = p.get(key).and_then(Value::as_u64).ok_or_else(|| SurfaceError::new("bad_request", format!("surface.virtual.create needs a number `{key}`")))?;
+    u32::try_from(n).ok().filter(|n| (1..=MAX_GRID).contains(n)).ok_or_else(|| SurfaceError::new("bad_request", format!("`{key}` must be 1 to {MAX_GRID}")))
+}
+
+/// `surface.virtual.create {rows, columns}`: a new virtual deck, `virtual:<n>`.
+pub fn virtual_create(p: &Value) -> Result<Value, SurfaceError> {
+    let (rows, columns) = (grid_param(p, "rows")?, grid_param(p, "columns")?);
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        if st.virtuals.len() >= MAX_VIRTUAL {
+            return Err(SurfaceError::new("limit", format!("at most {MAX_VIRTUAL} virtual decks")));
+        }
+        st.virtual_next = st.virtual_next.saturating_add(1);
+        let id = format!("virtual:{}", st.virtual_next);
+        st.virtuals.insert(id.clone(), Virtual { rows, columns, seq: 0 });
+        Ok(json!({"device": id, "rows": rows, "columns": columns}))
+    })
+}
+
+/// `surface.virtual.press {device, index, pressed?}`: a key of a virtual deck. Without `pressed`
+/// it is a press and a release. The input goes through the same mapping as a real device's.
+pub fn virtual_press(p: &Value) -> Result<Value, SurfaceError> {
+    let device = p.get("device").and_then(Value::as_str).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.press needs a string `device`"))?;
+    let index = p.get("index").and_then(Value::as_u64).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.press needs a number `index`"))?;
+    let states: Vec<bool> = match p.get("pressed").and_then(Value::as_bool) {
+        Some(b) => vec![b],
+        None => vec![true, false],
+    };
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        let st = &mut *st;
+        let v = st.virtuals.get_mut(device).ok_or_else(|| SurfaceError::new("device_not_found", format!("no virtual deck {device}")))?;
+        let keys = u64::from(v.rows).saturating_mul(u64::from(v.columns));
+        if index >= keys {
+            return Err(SurfaceError::new("bad_request", format!("index must be below {keys}")));
+        }
+        let name = cfa4_surface::supervisor::control_name("keys", u32::try_from(index).unwrap_or(0));
+        for pressed in states {
+            v.seq = v.seq.saturating_add(1);
+            st.virtual_inbox.push(Queued {
+                device: cfa4_surface_model::DeviceId(device.to_string()),
+                seq: v.seq,
+                at: cfa4_surface_model::MonoNs(0),
+                input: cfa4_surface_model::SurfaceInput::Button { control: cfa4_surface_model::ControlId::hid_named(&name), pressed },
+                raw: Vec::new(),
+            });
+        }
+        Ok(json!({"device": device, "control": name}))
+    })
+}
+
+/// `surface.feedback <SurfaceFeedback>`: sends one feedback to the adapter that owns the device.
+/// Key images wait for the shared image ring (annex E4) and are refused with `image_ring_missing`.
+pub fn feedback(p: &Value) -> Result<Value, SurfaceError> {
+    use cfa4_surface::supervisor::FeedbackRefused;
+    let fb: cfa4_surface_model::SurfaceFeedback =
+        serde_json::from_value(p.clone()).map_err(|e| SurfaceError::new("bad_request", format!("not a feedback: {e}")))?;
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        let mut refused = FeedbackRefused::UnknownDevice;
+        for run in st.adapters.values_mut() {
+            match run.bridge.command_for(&fb, 0) {
+                Ok(cmd) => {
+                    return run.sup.send(&cmd).map(|()| json!({"sent": true})).map_err(|e| SurfaceError::new("device_offline", e.to_string()));
+                }
+                Err(FeedbackRefused::UnknownDevice) => {}
+                Err(r) => refused = r,
+            }
+        }
+        Err(match refused {
+            FeedbackRefused::UnknownDevice => SurfaceError::new("device_not_found", format!("no adapter device {}", fb.device)),
+            FeedbackRefused::Unsupported => SurfaceError::new("unsupported", "the device has no such output"),
+            FeedbackRefused::ImageRingMissing => SurfaceError::new("image_ring_missing", "key images wait for the shared image ring"),
+        })
+    })
+}
+
+/// `surface.virtual.remove {device}`.
+pub fn virtual_remove(p: &Value) -> Result<Value, SurfaceError> {
+    let device = p.get("device").and_then(Value::as_str).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.remove needs a string `device`"))?;
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        st.virtuals.remove(device).map(|_| json!({"device": device})).ok_or_else(|| SurfaceError::new("device_not_found", format!("no virtual deck {device}")))
+    })
+}
+
 /// How soon a family that ended is started again.
 const ADAPTER_RETRY: Duration = Duration::from_secs(10);
 
@@ -227,8 +314,22 @@ struct Running {
     bridge: Bridge,
 }
 
+/// A software button panel (plan §2: virtual deck; several at once, each with its own profile).
+struct Virtual {
+    rows: u32,
+    columns: u32,
+    seq: u64,
+}
+
+/// Most virtual decks at one time, and the largest grid of one.
+const MAX_VIRTUAL: usize = 8;
+const MAX_GRID: u32 = 16;
+
 #[derive(Default)]
 struct State {
+    virtuals: std::collections::BTreeMap<String, Virtual>,
+    virtual_next: u32,
+    virtual_inbox: Vec<Queued>,
     adapters: HashMap<String, Running>,
     adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
@@ -414,6 +515,7 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let leftover = st.keep_hid(prefs, now);
         let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
         inputs.extend(adapter_upkeep(&mut st, prefs, now, &mut out));
+        inputs.extend(std::mem::take(&mut st.virtual_inbox));
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
         out.extend(surface_runtime::take_pending());
         out
@@ -578,6 +680,19 @@ pub fn shutdown() {
 pub fn devices(s: &Session) -> Value {
     let mut found = cfa4_surface::discover();
     STATE.with(|st| {
+        for (id, v) in &st.borrow().virtuals {
+            found.devices.push(cfa4_surface::DeviceInfo {
+                device: cfa4_surface_model::DeviceId(id.clone()),
+                name: format!("Virtual deck {}×{}", v.rows, v.columns),
+                protocol: cfa4_surface_model::SurfaceProtocol::Hid,
+                driver: "virtual".into(),
+                state: cfa4_surface_model::DeviceState::Online,
+                port: id.clone(),
+                vid: None,
+                pid: None,
+                error: None,
+            });
+        }
         for run in st.borrow().adapters.values() {
             for d in run.bridge.devices() {
                 found.devices.push(cfa4_surface::DeviceInfo {
@@ -700,6 +815,30 @@ mod tests {
         let mut again = Vec::new();
         adapter_upkeep_with(&mut st, &prefs, now + Duration::from_secs(1), &mut again, &bad);
         assert!(again.is_empty(), "no retry before the back-off");
+    }
+
+    #[test]
+    fn virtual_decks_are_separate_devices_with_their_own_inputs() {
+        shutdown();
+        let a = virtual_create(&json!({"rows": 3, "columns": 5})).expect("a");
+        let b = virtual_create(&json!({"rows": 2, "columns": 2})).expect("b");
+        assert_ne!(a["device"], b["device"]);
+        assert!(virtual_create(&json!({"rows": 0, "columns": 5})).is_err());
+        assert!(virtual_create(&json!({"rows": 3, "columns": 99})).is_err());
+        assert!(virtual_press(&json!({"device": a["device"], "index": 15})).is_err());
+        assert!(virtual_press(&json!({"device": "virtual:99", "index": 0})).is_err());
+        virtual_press(&json!({"device": a["device"], "index": 14})).expect("press");
+        virtual_press(&json!({"device": b["device"], "index": 0, "pressed": true})).expect("press");
+        let inbox = STATE.with(|st| st.borrow().virtual_inbox.clone());
+        assert_eq!(inbox.len(), 3);
+        assert_eq!((inbox[0].seq, inbox[1].seq, inbox[2].seq), (1, 2, 1));
+        assert_ne!(inbox[0].device, inbox[2].device);
+        assert!(virtual_remove(&json!({"device": b["device"]})).is_ok() && virtual_remove(&json!({"device": b["device"]})).is_err());
+        for _ in 0..MAX_VIRTUAL {
+            let _ = virtual_create(&json!({"rows": 1, "columns": 1}));
+        }
+        assert!(virtual_create(&json!({"rows": 1, "columns": 1})).is_err());
+        shutdown();
     }
 
     #[test]

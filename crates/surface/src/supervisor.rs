@@ -9,7 +9,7 @@
 
 use crate::lane::Queued;
 use cfa4_surface_adapters::wire::{self, Command, ControlGroup, Event, HelloInfo, InputAction};
-use cfa4_surface_model::{ControlId, DeviceId, MonoNs, SurfaceInput};
+use cfa4_surface_model::{ControlId, DeviceId, FeedbackTarget, FeedbackValue, MonoNs, SurfaceFeedback, SurfaceInput};
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -98,9 +98,9 @@ impl AdapterSupervisor {
         self.stdin = None;
         let _ = self.child.kill();
         let _ = self.child.wait();
-        if let Some(r) = self.reader.take() {
-            let _ = r.join();
-        }
+        // The reader ends by itself when the pipe closes. A grandchild that keeps the pipe open
+        // must not block the session, so the thread is detached, not joined.
+        self.reader = None;
     }
 }
 
@@ -154,7 +154,32 @@ pub fn control_name(group: &str, index: u32) -> String {
     format!("{base}{}", index.saturating_add(1))
 }
 
+/// Why a feedback cannot go to an adapter.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum FeedbackRefused {
+    /// The device is not connected through this adapter.
+    UnknownDevice,
+    /// The adapter has no such output (a LED on a deck, a fader).
+    Unsupported,
+    /// A key image names a picture in the shared frame ring; the ring is a later step (annex E4),
+    /// so the pixels cannot be fetched yet. Nothing is sent.
+    ImageRingMissing,
+}
+
 impl Bridge {
+    /// The adapter command for one feedback (plan §5.3). `seq` is echoed in the adapter's `ack`.
+    pub fn command_for(&self, fb: &SurfaceFeedback, seq: u64) -> Result<Command, FeedbackRefused> {
+        let d = self.device_by_id(&fb.device.0).ok_or(FeedbackRefused::UnknownDevice)?;
+        let device = d.wire_id.clone();
+        let seq = Some(seq);
+        match (&fb.target, &fb.value) {
+            (FeedbackTarget::Brightness, FeedbackValue::Percent(p)) => Ok(Command::SetBrightness { seq, device, percent: (*p).min(100) }),
+            (FeedbackTarget::KeyImage { .. }, FeedbackValue::Image(_)) => Err(FeedbackRefused::ImageRingMissing),
+            (FeedbackTarget::DeviceState, FeedbackValue::Bool(false)) => Ok(Command::Sleep { seq, device }),
+            _ => Err(FeedbackRefused::Unsupported),
+        }
+    }
+
     pub fn ready(&self) -> Option<&HelloInfo> {
         self.ready.as_ref()
     }
@@ -341,6 +366,42 @@ mod tests {
     }
 
     #[test]
+    fn feedback_becomes_adapter_commands_or_a_clear_refusal() {
+        use cfa4_surface_model::{FeedbackPriority, FeedbackTarget};
+        let mut b = Bridge::default();
+        b.apply(
+            AdapterEvent::Wire(Event::Connected {
+                device: "hid:0300:1010:/dev/hidraw3".into(),
+                model: "m".into(),
+                vid: 1,
+                pid: 2,
+                firmware: None,
+                serial_hash: None,
+                serial_unique: false,
+                controls: vec![],
+            }),
+            MonoNs(0),
+        );
+        let fb = |device: &str, target, value| SurfaceFeedback {
+            device: DeviceId(device.into()),
+            target,
+            value,
+            priority: FeedbackPriority::Immediate,
+            at: MonoNs(0),
+        };
+        let id = "hid:0300:1010:/dev/hidraw3";
+        assert!(matches!(
+            b.command_for(&fb(id, FeedbackTarget::Brightness, FeedbackValue::Percent(250)), 7),
+            Ok(Command::SetBrightness { percent: 100, seq: Some(7), .. })
+        ));
+        assert!(matches!(b.command_for(&fb(id, FeedbackTarget::DeviceState, FeedbackValue::Bool(false)), 8), Ok(Command::Sleep { .. })));
+        assert_eq!(b.command_for(&fb("nope", FeedbackTarget::Brightness, FeedbackValue::Percent(5)), 1), Err(FeedbackRefused::UnknownDevice));
+        assert_eq!(b.command_for(&fb(id, FeedbackTarget::Timecode, FeedbackValue::Bool(true)), 1), Err(FeedbackRefused::Unsupported));
+        let img = fb(id, FeedbackTarget::KeyImage { control: ControlId::hid_named("key1") }, FeedbackValue::Image("ring:1".into()));
+        assert_eq!(b.command_for(&img, 1), Err(FeedbackRefused::ImageRingMissing));
+    }
+
+    #[test]
     fn bridge_tracks_devices_and_numbers_inputs() {
         let mut b = Bridge::default();
         let conn = |serial: Option<&str>, unique: bool| {
@@ -371,5 +432,27 @@ mod tests {
         assert_eq!(b.devices().count(), 0);
         b.apply(AdapterEvent::Ended, MonoNs(9));
         assert!(b.ended());
+    }
+
+    /// AC-06: forcing one family's process to stop does not lose a key of another family.
+    #[test]
+    fn one_adapter_stopping_does_not_touch_another() {
+        let conn = r#"{"type":"connected","device":"d","model":"m","vid":1,"pid":2,"serialUnique":false,"controls":[]}"#;
+        let press = r#"{"type":"input","device":"d","control":"keys","index":0,"action":"press"}"#;
+        let healthy = format!("echo '{HELLO}'; echo '{conn}'; i=0; while [ $i -lt 100 ]; do echo '{press}'; i=$((i+1)); sleep 0.005; done; sleep 5");
+        let doomed = format!("echo '{HELLO}'; sleep 30");
+        let a = AdapterSupervisor::spawn("sh", &["-c", &healthy]).expect("a");
+        let mut b = AdapterSupervisor::spawn("sh", &["-c", &doomed]).expect("b");
+        assert!(matches!(b.recv_timeout(Duration::from_secs(5)), Some(AdapterEvent::Ready(_))));
+        b.stop();
+        let mut bridge = Bridge::default();
+        let mut inputs = 0;
+        while inputs < 100 {
+            match a.recv_timeout(Duration::from_secs(10)) {
+                Some(ev) => inputs += bridge.apply(ev, MonoNs(0)).inputs.len(),
+                None => break,
+            }
+        }
+        assert_eq!(inputs, 100);
     }
 }
