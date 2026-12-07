@@ -1,0 +1,19 @@
+[package]
+name = "cfa4-model3d"
+description = "3D asset readers for CFA4 (plan CFA4-OPENUSD-3D-001, U1): glTF 2.0 / GLB, OBJ and STL into a small scene description, with an unsupported-report and dependency hashes. Safe Rust, no unsafe, never panics on hostile input."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

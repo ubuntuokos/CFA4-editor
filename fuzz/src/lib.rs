@@ -85,6 +85,16 @@ pub fn isobmff(data: &[u8]) {
     }
 }
 
+/// U1-A2: the 3D asset readers (glTF, GLB, OBJ, STL) take hostile bytes without panicking.
+pub fn model3d(data: &[u8]) {
+    let limits = cfa4_model3d::Limits { max_bytes: 1 << 24, max_items: 10_000 };
+    for f in [cfa4_model3d::Format::Gltf, cfa4_model3d::Format::Glb, cfa4_model3d::Format::Obj, cfa4_model3d::Format::Stl] {
+        if let Ok(s) = cfa4_model3d::parse(data, f, &limits) {
+            std::hint::black_box(s);
+        }
+    }
+}
+
 pub fn matroska(data: &[u8]) {
     if let Ok(f) = cfa4_matroska::open(data) {
         std::hint::black_box(f);

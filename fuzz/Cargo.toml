@@ -42,6 +42,7 @@ cfa4-huffyuv = { path = "../crates/huffyuv" }
 cfa4-iab = { path = "../crates/iab" }
 cfa4-interchange = { path = "../crates/interchange" }
 cfa4-isobmff = { path = "../crates/isobmff" }
+cfa4-model3d = { path = "../crates/model3d" }
 cfa4-j2k = { path = "../crates/j2k" }
 cfa4-jxl = { path = "../crates/jxl" }
 cfa4-lcevc = { path = "../crates/lcevc" }
@@ -121,6 +122,12 @@ overflow-checks = true
 [profile.dev]
 opt-level = 2
 debug = "line-tables-only"
+
+[[bin]]
+name = "model3d"
+path = "fuzz_targets/model3d.rs"
+test = false
+doc = false
 
 [[bin]]
 name = "isobmff"
