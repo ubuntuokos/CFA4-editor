@@ -20,4 +20,5 @@ deadpool-postgres = "0.14.2"
 tokio = { version = "1.54.1", features = ["rt", "macros", "time", "sync"] }
 
 [dev-dependencies]
+cfa4-time = { workspace = true }
 cfa4-route = { workspace = true }

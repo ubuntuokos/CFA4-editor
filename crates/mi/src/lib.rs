@@ -12,10 +12,12 @@ pub mod anchor;
 pub mod error;
 pub mod hash;
 pub mod provenance;
+pub mod stages;
 pub mod state;
 
 pub use anchor::TimeAnchor;
 pub use error::MiError;
 pub use hash::{ContentHash, HashAlg};
 pub use provenance::Provenance;
+pub use stages::{FsSource, MediaFacts, MediaSource, MetadataProbe, ReadSeek};
 pub use state::IndexState;
