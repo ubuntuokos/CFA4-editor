@@ -112,7 +112,7 @@ fn a_sample_from_finished_credits_keeps_the_structure_but_not_the_names() {
     let table = rows(&[
         &["Our film – notes", "", "", "", "", "", ""],
         &["Head", "Body", "Tail", "Voice", "Page Style", "Vertical Gap", "Comment"],
-        &["", "A KÖD", "", "", "Title", "", "secret"],
+        &["", "A KÖD", "", "", "Title", "", "hidden"],
         &["Történész", "Kiss Anna", "", "", "LowerThird", "", ""],
         &["", "Első fejezet", "", "", "Chapter", "", ""],
         &["Rendező", "Nagy Péter\nKovács Éva\n{{Blank}}", "(1950–2020)", "", "Roll", "", ""],
@@ -135,8 +135,8 @@ fn a_sample_from_finished_credits_keeps_the_structure_but_not_the_names() {
     assert_eq!(s[6][3], "Voice Name");
     assert_eq!(s[7][1], "{{Pic picture.jpg}}");
     let all = s.concat().join(" ");
-    for secret in ["KÖD", "Kiss", "Nagy", "Kovács", "Szabó", "Történész", "fejezet", "secret", "notes", "1950", "kiss.jpg", "logo"] {
-        assert!(!all.contains(secret), "`{secret}` is content");
+    for word in ["KÖD", "Kiss", "Nagy", "Kovács", "Szabó", "Történész", "fejezet", "hidden", "notes", "1950", "kiss.jpg", "logo"] {
+        assert!(!all.contains(word), "`{word}` is content");
     }
     // a long sheet keeps its first rows; a table without a header gives nothing
     let mut long = rows(&[&["Head", "Body"]]);
