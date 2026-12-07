@@ -104,6 +104,7 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod studio;
+pub mod styles;
 pub mod surface_feedback;
 pub mod surface_profile;
 pub mod surface_runtime;
@@ -579,6 +580,8 @@ pub struct Session {
     pub tts_cache: narration::SynthCache,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
+    /// The style library (`style.*` commands; F6c).
+    pub styles: Vec<cfa4_style::Style>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
@@ -710,6 +713,7 @@ impl Session {
             tts_preview: None,
             tts_cache: Default::default(),
             recipes: Default::default(),
+            styles: Vec::new(),
             trim_play: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
@@ -1749,6 +1753,8 @@ mod social_tests;
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]
 mod stored_paths_tests;
+#[cfg(test)]
+mod styles_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

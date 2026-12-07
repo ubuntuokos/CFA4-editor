@@ -1,0 +1,14 @@
+[package]
+name = "cfa4-style"
+description = "CFA4 style packages (layer L2): STYLE.md header (roles, motifs, tokens) and prose, SHA-256 identity over every file, the project's TASTE.md; reading never fails on a bad field; pure logic, no UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = { workspace = true }
+thiserror = { workspace = true }
