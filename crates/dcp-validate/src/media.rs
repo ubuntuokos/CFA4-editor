@@ -178,7 +178,7 @@ fn expected(kind: AssetKind) -> Option<Essence> {
     match kind {
         AssetKind::MainPicture | AssetKind::MainStereoscopicPicture => Some(Essence::Picture),
         AssetKind::MainSound => Some(Essence::Sound),
-        AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption => Some(Essence::TimedText),
+        AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle => Some(Essence::TimedText),
         // immersive audio and other data tracks: their essence is DCP-07's
         AssetKind::AuxData => None,
         _ => None,

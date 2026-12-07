@@ -64,6 +64,7 @@ mod webm_out;
 pub use audio_out::LoudnessReport;
 pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
+pub use dcp_out::DcpClosedText;
 pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
     dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
@@ -620,6 +621,12 @@ pub struct ExportSettings {
     /// Needs `dcp_subtitles` and `dcp_stereo`.
     #[serde(default)]
     pub dcp_subtitle_depth: Option<f64>,
+    /// Closed text of a DCP ([`DcpClosedText`], SMPTE ST 428-10 / ST 429-12): `off` (also empty),
+    /// `caption` (CPL `ClosedCaption`) or `subtitle` (CPL `ClosedSubtitle`): the first caption
+    /// track again, in its own track file for closed-type displays, three lines per subtitle at
+    /// most and no overlapping windows. Independent of `dcp_subtitles`; needs a language.
+    #[serde(default)]
+    pub dcp_closed_text: String,
     /// IMF: reversible (lossless) JPEG 2000 instead of the lossy IMF profile.
     #[serde(default)]
     pub imf_lossless: bool,
@@ -971,6 +978,7 @@ impl Default for ExportSettings {
             dcp_subtitle_language: String::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
+            dcp_closed_text: String::new(),
             imf_lossless: false,
             imf_content_kind: String::new(),
             imf_timed_text_kind: String::new(),

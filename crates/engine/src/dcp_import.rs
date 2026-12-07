@@ -236,7 +236,7 @@ fn import_composition(
             let what = format!("reel {} {}", ri + 1, a.element);
             match a.kind {
                 AssetKind::MainPicture | AssetKind::MainStereoscopicPicture | AssetKind::MainSound => {}
-                AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption => {}
+                AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle => {}
                 AssetKind::CompositionMetadata | AssetKind::MainMarkers => continue,
                 _ => {
                     warnings.push(format!("{what}: not placed (this import places picture, sound, subtitles and captions)"));
@@ -317,6 +317,7 @@ fn import_composition(
         let what = match kind {
             AssetKind::MainCaption => "captions",
             AssetKind::MainClosedCaption => "closed captions",
+            AssetKind::ClosedSubtitle => "closed subtitles",
             _ => "subtitles",
         };
         let track = match &language {
@@ -339,5 +340,5 @@ fn import_composition(
 }
 
 fn is_timed_text(kind: AssetKind) -> bool {
-    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption)
+    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle)
 }

@@ -410,7 +410,14 @@ pub struct ReelOptions {
     /// Stereoscopic depth of the text; only written for [`Edition::V2014`] (the 2010 schema has
     /// no depth).
     pub depth: Option<Depth>,
+    /// Write a Closed Caption / Closed Subtitle reel (ST 428-10): at most three `Text` lines per
+    /// subtitle, one shared `Valign`, `Vposition` as the relative display order only, no
+    /// overlapping subtitle windows and no stereoscopic depth.
+    pub closed: bool,
 }
+
+/// The most `Text` elements of one closed subtitle (ST 428-10 §7.3).
+pub const CLOSED_MAX_LINES: usize = 3;
 
 fn escape(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
@@ -502,6 +509,16 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
         None => String::new(),
     };
     let size = o.size.clamp(1, 1000);
+    // closed text: windows must not overlap (§7.1), so cut them on a normalised copy
+    let normalised;
+    let doc = if o.closed {
+        let mut d = doc.clone();
+        d.normalize();
+        normalised = d;
+        &normalised
+    } else {
+        doc
+    };
     x.push_str("  <SubtitleList>\n");
     x.push_str(&format!(
         "    <Font{font_id} Size=\"{size}\" Color=\"FFFFFFFF\" Effect=\"border\" EffectColor=\"FF000000\" Weight=\"normal\" Italic=\"no\" Underline=\"no\" Script=\"normal\" AspectAdjust=\"1.0\">\n"
@@ -510,7 +527,17 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
     let step = LINE_STEP * f64::from(size) / f64::from(DEFAULT_SIZE);
     let mut spot = 0u32;
     for c in &doc.cues {
-        let lines: Vec<Vec<(Fmt, String)>> = c.text.lines().map(runs).filter(|r| r.iter().any(|(_, t)| !t.trim().is_empty())).collect();
+        let mut lines: Vec<Vec<(Fmt, String)>> = c.text.lines().map(runs).filter(|r| r.iter().any(|(_, t)| !t.trim().is_empty())).collect();
+        if o.closed && lines.len() > CLOSED_MAX_LINES {
+            // a closed subtitle has three lines at most (§7.3): the rest runs on in the last one
+            let rest: Vec<Vec<(Fmt, String)>> = lines.split_off(CLOSED_MAX_LINES);
+            if let Some(last) = lines.last_mut() {
+                for r in rest {
+                    last.push((Fmt::default(), " ".into()));
+                    last.extend(r);
+                }
+            }
+        }
         if lines.is_empty() {
             continue;
         }
@@ -524,7 +551,7 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
         ));
         // stereoscopic depth (2014 only): the `Zposition` attribute of every Text, plus the
         // `VariableZ` reference when a vector is given
-        let depth = if o.edition == Edition::V2014 { o.depth.as_ref() } else { None };
+        let depth = if o.edition == Edition::V2014 && !o.closed { o.depth.as_ref() } else { None };
         let z_attrs = match depth {
             Some(Depth::Fixed(z)) => format!(" Zposition=\"{}\"", z_text(*z)),
             Some(Depth::Variable(v)) if !v.is_empty() => {
@@ -538,8 +565,10 @@ pub fn write_reel(doc: &Document, o: &ReelOptions) -> String {
         };
         let n = lines.len();
         for (i, line) in lines.iter().enumerate() {
-            let v = BOTTOM + step * (n - 1 - i) as f64;
-            x.push_str(&format!("        <Text Valign=\"bottom\" Vposition=\"{v:.1}\" Halign=\"center\" Hposition=\"0\"{z_attrs} Direction=\"ltr\">"));
+            // closed text: Vposition is the display order only (§7.3.2); bottom is descending,
+            // so the first line has the highest value
+            let v = if o.closed { format!("{}", 10 * (n - i)) } else { format!("{:.1}", BOTTOM + step * (n - 1 - i) as f64) };
+            x.push_str(&format!("        <Text Valign=\"bottom\" Vposition=\"{v}\" Halign=\"center\" Hposition=\"0\"{z_attrs} Direction=\"ltr\">"));
             for (f, t) in line {
                 let attrs: String = [(f.italic, " Italic=\"yes\""), (f.bold, " Weight=\"bold\""), (f.underline, " Underline=\"yes\"")]
                     .into_iter()

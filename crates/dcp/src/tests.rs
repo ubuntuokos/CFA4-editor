@@ -551,3 +551,17 @@ fn sha1_vectors() {
     assert_eq!(base64(b"ab"), "YWI=");
     assert_eq!(base64(b"a"), "YQ==");
 }
+
+/// SD-05 (ST 429-12): the `ClosedSubtitle` and `ClosedCaption` extension elements are read as
+/// their own asset kinds, with the language, whatever their namespace prefix.
+#[test]
+fn st429_12_closed_text_elements() {
+    let tt = "http://www.smpte-ra.org/schemas/429-12/2008/TT";
+    for (name, kind) in [("ClosedSubtitle", AssetKind::ClosedSubtitle), ("ClosedCaption", AssetKind::MainClosedCaption)] {
+        let xml = INTEROP_CPL.replace("<MainSubtitle>", &format!("<tt:{name} xmlns:tt=\"{tt}\">")).replace("</MainSubtitle>", &format!("</tt:{name}>"));
+        let c = composition(&xml);
+        let a = &c.reels[0].assets[1];
+        assert_eq!(a.kind, kind, "{name}");
+        assert_eq!(a.language.as_deref(), Some("en"));
+    }
+}

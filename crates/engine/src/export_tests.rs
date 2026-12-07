@@ -1443,6 +1443,11 @@ fn dcp_subtitle_params() {
     assert_eq!(st.dcp_subtitle_depth, Some(-1.5));
     let st = setting(&s, json!({"path": "pkg", "format": "dcp", "settings": {"dcpSubtitleDepth": 2.0}, "dcpSubtitleDepth": null})).unwrap();
     assert_eq!(st.dcp_subtitle_depth, None);
+    // SD-05: closed text (ST 428-10 / ST 429-12)
+    let st = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpLanguage": "en-US", "dcpClosedText": "CC"})).unwrap();
+    assert_eq!(st.dcp_closed_text, "caption");
+    let e = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpClosedText": "braille"})).unwrap_err().to_string();
+    assert!(e.contains("dcpClosedText"), "{e}");
     for bad in [json!("deep"), json!(101), json!(-1e9)] {
         let e = setting(&s, json!({"path": "pkg", "format": "dcp", "dcpSubtitleDepth": bad})).unwrap_err().to_string();
         assert!(e.contains("dcpSubtitleDepth"), "{e}");
