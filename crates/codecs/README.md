@@ -42,6 +42,19 @@ FFmpeg's vocabulary, so `tests/streams_oracle.rs` checks the list of fifteen ffm
 against `ffprobe` field by field. `cfa4-cli probe` and the `export.analyze` command return it as
 `streams` and `chapters`.
 
+## DVD-Audio LPCM (`.aob`, FFmpeg upgrade plan, part F2h-1)
+
+A file named `*.aob` is opened as a DVD-Audio object: `cfa4_mpegts::open_dvd_audio` reads
+private stream 1 sub-stream 0xA0 as DVD-Audio LPCM (the AOB header with two channel groups),
+and `src/dvda.rs` decodes it. The channel assignment tables and the group unpacking are ported
+from VLC 3.0.21 `modules/codec/lpcm.c` (LGPL-2.1-or-later, `COPYING.LGPL-2.1`, registered in
+[`docs/licensing.md`](../../docs/licensing.md) §5). Output channels come in WAVE channel-mask
+order (L R C LFE Ls Rs Cs), as FFmpeg gives them. 16- and 24-bit groups decode, mixed sizes
+included; 20-bit groups and groups at different sample rates are refused with a clear message,
+because the FFmpeg release CFA4 tests against (the oracle) decodes neither. `tests/dvda_oracle.rs` writes its own `.aob`
+files and checks our decode against the written samples and, sample for sample, against
+FFmpeg's `pcm_dvda`. MLP (sub-stream 0xA1) and the AUDIO_TS navigation are not read.
+
 ## Tests
 
 `src/audio_panic_tests.rs` wraps a real PCM decoder through Symphonia's public `Decoder` API
