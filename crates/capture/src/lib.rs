@@ -8,6 +8,8 @@
 //! be written against them. No provider, no `unsafe`, no threads. Every fallible function returns a
 //! [`Result`]; a provider never panics (`docs/rules/never-crash.md` §0).
 
+pub mod pixel;
+
 use std::time::Duration;
 
 use cfa4_anc::AncPacket;
