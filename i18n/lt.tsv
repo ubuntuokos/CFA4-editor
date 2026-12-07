@@ -5537,3 +5537,9 @@ export.summary	Low	žema
 	missing	trūksta
 	The 3D asset was removed.	3D išteklius pašalintas.
 	The 3D asset was imported.	3D išteklius importuotas.
+	Clip Black	Juodos apkirpimas
+	Clip White	Baltos apkirpimas
+	Foreground Level	Priekinio plano lygis
+	Foreground Recovery	Priekinio plano atkūrimas
+	Spill Compensation	Šviesos prasiskverbimo kompensavimas
+	Translucent Screen Key	Permatomas ekrano raktas

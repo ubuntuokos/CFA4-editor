@@ -5533,3 +5533,9 @@ export.summary	Low	低
 	missing	遺失
 	The 3D asset was removed.	已移除 3D 資產。
 	The 3D asset was imported.	已匯入 3D 資產。
+	Clip Black	黑色裁切
+	Clip White	白色裁切
+	Foreground Level	前景位準
+	Foreground Recovery	前景還原
+	Spill Compensation	溢色補償
+	Translucent Screen Key	半透明螢幕鍵

@@ -5537,3 +5537,9 @@ export.summary	Low	ниско
 	missing	липсва
 	The 3D asset was removed.	3D ресурсът е премахнат.
 	The 3D asset was imported.	3D ресурсът е импортиран.
+	Clip Black	Подрязване на черното
+	Clip White	Подрязване на бялото
+	Foreground Level	Ниво на преден план
+	Foreground Recovery	Възстановяване на преден план
+	Spill Compensation	Компенсация на разливане
+	Translucent Screen Key	Прозрачен ключ на екран

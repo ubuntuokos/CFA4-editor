@@ -5575,3 +5575,9 @@ export.summary	Low	alacsony
 	The 3D asset was removed.	A 3D-eszköz eltávolítva.
 	All files are as imported.	Minden fájl az importáltnak megfelelő.
 	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.
+	Clip Black	Fekete vágása
+	Clip White	Fehér vágása
+	Foreground Level	Előtér szintje
+	Foreground Recovery	Előtér helyreállítása
+	Spill Compensation	Szóródás kompenzálása
+	Translucent Screen Key	Áttetsző képernyőkulcs

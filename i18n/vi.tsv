@@ -5534,3 +5534,9 @@ export.summary	Low	thấp
 	missing	thiếu
 	The 3D asset was removed.	Đã xóa tài nguyên 3D.
 	The 3D asset was imported.	Đã nhập tài nguyên 3D.
+	Clip Black	Cắt đen
+	Clip White	Cắt trắng
+	Foreground Level	Mức tiền cảnh
+	Foreground Recovery	Khôi phục tiền cảnh
+	Spill Compensation	Bù tràn màu
+	Translucent Screen Key	Khóa màn hình bán trong suốt

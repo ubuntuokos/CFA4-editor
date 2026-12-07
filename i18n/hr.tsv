@@ -5536,3 +5536,9 @@ export.summary	Low	niska
 	missing	nedostaje
 	The 3D asset was removed.	3D resurs je uklonjen.
 	The 3D asset was imported.	3D resurs je uvezen.
+	Clip Black	Rezanje crne
+	Clip White	Rezanje bijele
+	Foreground Level	Razina prednjeg plana
+	Foreground Recovery	Obnova prednjeg plana
+	Spill Compensation	Kompenzacija prelijevanja
+	Translucent Screen Key	Prozirni ključ zaslona

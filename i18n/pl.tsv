@@ -5534,3 +5534,9 @@ export.summary	Low	niska
 	missing	brak
 	The 3D asset was removed.	Zasób 3D został usunięty.
 	The 3D asset was imported.	Zasób 3D został zaimportowany.
+	Clip Black	Obcięcie czerni
+	Clip White	Obcięcie bieli
+	Foreground Level	Poziom pierwszego planu
+	Foreground Recovery	Odzyskiwanie pierwszego planu
+	Spill Compensation	Kompensacja przebarwień
+	Translucent Screen Key	Przezroczysty klucz ekranu

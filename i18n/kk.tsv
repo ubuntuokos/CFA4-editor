@@ -5536,3 +5536,9 @@ export.summary	Low	төмен
 	missing	жоқ
 	The 3D asset was removed.	3D активі жойылды.
 	The 3D asset was imported.	3D активі импортталды.
+	Clip Black	Қараны қию
+	Clip White	Ақты қию
+	Foreground Level	Алдыңғы план деңгейі
+	Foreground Recovery	Алдыңғы жоспарды қалпына келтіру
+	Spill Compensation	Шашырауды өтеу
+	Translucent Screen Key	Жартылай мөлдір экран кілті

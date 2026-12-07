@@ -5536,3 +5536,9 @@ export.summary	Low	χαμηλή
 	missing	λείπει
 	The 3D asset was removed.	Το στοιχείο 3D αφαιρέθηκε.
 	The 3D asset was imported.	Το στοιχείο 3D εισήχθη.
+	Clip Black	Αποκοπή μαύρου
+	Clip White	Αποκοπή λευκού
+	Foreground Level	Επίπεδο προσκηνίου
+	Foreground Recovery	Ανάκτηση προσκηνίου
+	Spill Compensation	Αντιστάθμιση διαρροής
+	Translucent Screen Key	Ημιδιαφανές κλειδί οθόνης

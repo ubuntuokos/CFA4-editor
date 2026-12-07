@@ -5536,3 +5536,9 @@ export.summary	Low	madal
 	missing	puudub
 	The 3D asset was removed.	3D-vara eemaldati.
 	The 3D asset was imported.	3D-vara imporditi.
+	Clip Black	Musta piiramine
+	Clip White	Valge piiramine
+	Foreground Level	Esiplaani tase
+	Foreground Recovery	Esiplaani taastamine
+	Spill Compensation	Hajuvalguse kompenseerimine
+	Translucent Screen Key	Läbipaistev ekraaniklahv

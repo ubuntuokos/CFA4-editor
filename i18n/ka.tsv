@@ -5537,3 +5537,9 @@ export.summary	Low	დაბალი
 	missing	აკლია
 	The 3D asset was removed.	3D რესურსი წაიშალა.
 	The 3D asset was imported.	3D რესურსი შემოვიდა.
+	Clip Black	შავის შეკვეცა
+	Clip White	თეთრის შეკვეცა
+	Foreground Level	წინა პლანის დონე
+	Foreground Recovery	წინა პლანის აღდგენა
+	Spill Compensation	გაფანტვის კომპენსაცია
+	Translucent Screen Key	გამჭვირვალე ეკრანის გასაღები

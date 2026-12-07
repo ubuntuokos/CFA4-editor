@@ -5536,3 +5536,9 @@ export.summary	Low	matala
 	missing	puuttuu
 	The 3D asset was removed.	3D-aineisto poistettiin.
 	The 3D asset was imported.	3D-aineisto tuotiin.
+	Clip Black	Mustan leikkaus
+	Clip White	Valkoisen leikkaus
+	Foreground Level	Etualan taso
+	Foreground Recovery	Etualan palautus
+	Spill Compensation	Heijastuksen kompensointi
+	Translucent Screen Key	Läpikuultava ruutuavain

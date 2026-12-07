@@ -9,9 +9,6 @@
 # interface was added by CFA4 contributors (PR #827, then the top-level catalog), GPL-3.0-or-later;
 # see ru.tsv.attribution. A native-speaker review is welcome.
 
-	Inner Matte	Внутренняя маска
-	Outer Matte	Внешняя маска
-	Sample Radius	Радиус выборки
 	About CFA4	О CFA4
 	Add Audio Submix Track	Добавить дорожку подмикширования звука
 	Add Caption at Playhead	Добавить субтитр в позиции курсора воспроизведения
@@ -5517,3 +5514,12 @@
 	The 3D asset was removed.	3D-ресурс удалён.
 	The 3D asset was imported.	3D-ресурс импортирован.
 	Inner/Outer Matte	Внутренняя/внешняя маска
+	Clip Black	Обрезка чёрного
+	Clip White	Обрезка белого
+	Foreground Level	Уровень переднего плана
+	Foreground Recovery	Восстановление переднего плана
+	Spill Compensation	Компенсация засветки
+	Translucent Screen Key	Полупрозрачный ключ экрана
+	Inner Matte	Внутренняя маска
+	Outer Matte	Внешняя маска
+	Sample Radius	Радиус выборки
