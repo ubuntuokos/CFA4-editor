@@ -25,10 +25,13 @@ pub enum Mpeg2Container {
     /// A DVD-Video disc folder: the output path is a directory that gets `VIDEO_TS/` with the
     /// IFO, BUP and VOB files (`cfa4-dvd`).
     Dvd,
+    /// A Blu-ray Disc folder (`BDMV`): one title, no menu.
+    Bdmv,
 }
 
 impl Mpeg2Container {
-    pub const ALL: [Mpeg2Container; 5] = [Mpeg2Container::Ps, Mpeg2Container::Ts, Mpeg2Container::M2ts, Mpeg2Container::Es, Mpeg2Container::Dvd];
+    pub const ALL: [Mpeg2Container; 6] =
+        [Mpeg2Container::Ps, Mpeg2Container::Ts, Mpeg2Container::M2ts, Mpeg2Container::Es, Mpeg2Container::Dvd, Mpeg2Container::Bdmv];
 
     /// From an id (`ps`, `ts`, `m2ts`, `es`) or a file extension.
     pub fn from_name(s: &str) -> Option<Mpeg2Container> {
@@ -38,6 +41,7 @@ impl Mpeg2Container {
             "m2ts" | "mts" | "bdav" => Mpeg2Container::M2ts,
             "es" | "m2v" | "mpv" | "elementary" => Mpeg2Container::Es,
             "dvd" | "dvdvideo" | "dvd-video" | "video_ts" => Mpeg2Container::Dvd,
+            "bdmv" | "bluray" | "blu-ray" | "bd" | "bdrom" | "bd-rom" => Mpeg2Container::Bdmv,
             _ => return None,
         })
     }
@@ -49,6 +53,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "m2ts",
             Mpeg2Container::Es => "es",
             Mpeg2Container::Dvd => "dvd",
+            Mpeg2Container::Bdmv => "bdmv",
         }
     }
 
@@ -59,6 +64,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "BDAV Transport Stream (.m2ts)",
             Mpeg2Container::Es => "Elementary Stream (.m2v, no audio)",
             Mpeg2Container::Dvd => "DVD-Video folder (VIDEO_TS)",
+            Mpeg2Container::Bdmv => "Blu-ray Disc folder (BDMV)",
         }
     }
 
@@ -69,7 +75,7 @@ impl Mpeg2Container {
             Mpeg2Container::M2ts => "m2ts",
             Mpeg2Container::Es => "m2v",
             // the output is a folder
-            Mpeg2Container::Dvd => "",
+            Mpeg2Container::Dvd | Mpeg2Container::Bdmv => "",
         }
     }
 
@@ -110,7 +116,23 @@ struct DvdStage {
     dir: std::path::PathBuf,
     vob: std::path::PathBuf,
     spec: cfa4_dvd::TitleSetSpec,
+    /// The disc menus ([`crate::dvd_menu`]), or none.
+    menus: Option<cfa4_dvd::DiscMenus>,
 }
+
+/// The Blu-ray side of an export: the disc folder, the staged clip inside it and what the
+/// authoring needs to know about it.
+struct BdStage {
+    dir: std::path::PathBuf,
+    m2ts: std::path::PathBuf,
+    spec: cfa4_bluray::BdSpec,
+}
+
+/// Name of the clip written first and moved to `BDMV/STREAM/00000.m2ts` when the export ends.
+const BD_STAGE: &str = ".cfa4-bd-stage.m2ts";
+
+/// Most the video of a Blu-ray Disc carries, kbit/s.
+pub(crate) const BD_MAX_VIDEO_KBPS: u32 = 40_000;
 
 /// Name of the VOB written first and authored into `VTS_01_n.VOB` when the export ends.
 const DVD_STAGE: &str = ".cfa4-dvd-stage.vob";
@@ -126,10 +148,15 @@ pub(crate) fn dvd_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v
 
 /// The DVD-Video timing and picture size of an export: 25 fps 720/704/352 x 576 (or 352 x 288),
 /// or 29.97 fps 720/704/352 x 480 (or 352 x 240).
-pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate) -> Result<cfa4_dvd::Timing> {
+pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate, soft_pulldown: bool) -> Result<cfa4_dvd::Timing> {
+    if soft_pulldown && (rate.num, rate.den) != (24000, 1001) {
+        return Err(ExportError::Unsupported(format!("DVD-Video soft pulldown codes 23.976 fps film, not {}: set the frame rate to 23.976", rate.label())));
+    }
     let timing = match (rate.num, rate.den) {
         (25, 1) => cfa4_dvd::Timing::Pal,
         (30000, 1001) => cfa4_dvd::Timing::Ntsc,
+        // soft pulldown: the disc is NTSC, the pictures are 23.976 fps film
+        (24000, 1001) if soft_pulldown => cfa4_dvd::Timing::Ntsc,
         _ => {
             return Err(ExportError::Unsupported(format!("DVD-Video runs at 25 fps (PAL) or 29.97 fps (NTSC), not {}: set the frame rate", rate.label())));
         }
@@ -153,7 +180,7 @@ pub(crate) fn dvd_spec(
     channels: usize,
     chapters: &[u64],
 ) -> Result<cfa4_dvd::TitleSetSpec> {
-    let timing = dvd_picture(w, h, rate)?;
+    let timing = dvd_picture(w, h, rate, settings.dvd_soft_pulldown())?;
     let widescreen = dvd_aspect(w, h, settings.pixel_aspect) == cfa4_mpeg2v::encode::AspectRatio::Dar16x9;
     let bad_rate = |r: u32| ExportError::Unsupported(format!("DVD-Video audio runs at 48 kHz (LPCM also 96 kHz), not {r} Hz"));
     let audio = match audio {
@@ -190,6 +217,80 @@ pub(crate) fn dvd_spec(
     starts.sort_unstable();
     starts.dedup();
     Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, chapters: starts })
+}
+
+/// The Blu-ray video format and frame rate codes of an export: 1920x1080 at 23.976 / 24 fps
+/// (progressive) or 25 / 29.97 fps (interlaced, 50 / 59.94 fields), 1280x720 at 23.976, 24, 50 or
+/// 59.94 fps (progressive), 720x480 at 29.97 and 720x576 at 25 fps (interlaced).
+pub(crate) fn bd_picture(w: u32, h: u32, rate: FrameRate, interlaced: bool) -> Result<(cfa4_bluray::VideoFormat, cfa4_bluray::FrameRate)> {
+    use cfa4_bluray::{FrameRate as R, VideoFormat as F};
+    let code = match (rate.num, rate.den) {
+        (24000, 1001) => R::F23_976,
+        (24, 1) => R::F24,
+        (25, 1) => R::F25,
+        (30000, 1001) => R::F29_97,
+        (50, 1) => R::F50,
+        (60000, 1001) => R::F59_94,
+        _ => {
+            return Err(ExportError::Unsupported(format!(
+                "Blu-ray video runs at 23.976, 24, 25, 29.97, 50 or 59.94 fps, not {}: set the frame rate",
+                rate.label()
+            )));
+        }
+    };
+    let format = match (w, h, code, interlaced) {
+        (1920, 1080, R::F23_976 | R::F24, false) => F::P1080,
+        (1920, 1080, R::F25 | R::F29_97, true) => F::I1080,
+        (1280, 720, R::F23_976 | R::F24 | R::F50 | R::F59_94, false) => F::P720,
+        (720, 480, R::F29_97, true) => F::I480,
+        (720, 576, R::F25, true) => F::I576,
+        _ => {
+            return Err(ExportError::Unsupported(format!(
+                "Blu-ray has no {w}x{h} {} at {} fps: 1920x1080 is 23.976 / 24p or 25 / 29.97 interlaced, 1280x720 is progressive at 23.976, 24, 50 or 59.94 fps,                  720x480 is 29.97 and 720x576 is 25 fps interlaced (set the frame size, frame rate and field order)",
+                if interlaced { "interlaced" } else { "progressive" },
+                rate.label()
+            )));
+        }
+    };
+    Ok((format, code))
+}
+
+/// What the Blu-ray authoring needs of an export; `chapters` are 90 kHz offsets of the chapter
+/// markers.
+pub(crate) fn bd_spec(
+    settings: &ExportSettings,
+    w: u32,
+    h: u32,
+    rate: FrameRate,
+    audio: Option<&MpegAudio>,
+    channels: usize,
+    chapters: &[u64],
+) -> Result<cfa4_bluray::BdSpec> {
+    let (format, rate) = bd_picture(w, h, rate, settings.field_order != crate::FieldOrder::Progressive)?;
+    let aspect = if h >= 720 || dvd_aspect(w, h, settings.pixel_aspect) == cfa4_mpeg2v::encode::AspectRatio::Dar16x9 {
+        cfa4_bluray::Aspect::W16x9
+    } else {
+        cfa4_bluray::Aspect::W4x3
+    };
+    let audio = match audio {
+        None => Vec::new(),
+        Some(MpegAudio::Ac3(enc)) => {
+            if enc.sample_rate() != 48_000 {
+                return Err(ExportError::Unsupported(format!("Blu-ray AC-3 audio runs at 48 kHz, not {} Hz", enc.sample_rate())));
+            }
+            let layout = match channels {
+                1 => cfa4_bluray::AudioLayout::Mono,
+                2 => cfa4_bluray::AudioLayout::Stereo,
+                6 => cfa4_bluray::AudioLayout::Surround,
+                n => return Err(ExportError::Unsupported(format!("Blu-ray AC-3 audio is mono, stereo or 5.1, not {n} channels"))),
+            };
+            vec![cfa4_bluray::AudioSpec { layout, rate: cfa4_bluray::SampleRate::Hz48, language: *b"und" }]
+        }
+        Some(_) => return Err(ExportError::Unsupported("a Blu-ray folder carries AC-3 audio here: set the audio codec to AC-3".into())),
+    };
+    let video = cfa4_bluray::VideoSpec { coding: cfa4_bluray::VideoCoding::Mpeg2, format, rate, aspect };
+    let chapters = chapters.iter().filter_map(|&c| i64::try_from(c).ok()).collect();
+    Ok(cfa4_bluray::BdSpec { video, audio, chapters })
 }
 
 enum Sink {
@@ -240,6 +341,9 @@ pub(crate) struct MpegMux {
     /// (interleaved samples).
     pending: Vec<i32>,
     dvd: Option<DvdStage>,
+    /// Soft 3:2 pulldown: picture times follow the field cadence, not the picture number.
+    pulldown: bool,
+    bd: Option<BdStage>,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -247,6 +351,14 @@ fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
         cfa4_mpegts::MuxError::Io(e) => ExportError::Io(e.to_string()),
         cfa4_mpegts::MuxError::Unsupported(m) => ExportError::Unsupported(m),
     }
+}
+
+/// The time in 90 kHz ticks at which film picture `n` of a soft-pulldown stream is shown: the
+/// pictures last 3, 2, 3, 2 fields of 1501.5 ticks (see `cfa4_mpeg2v::encode::pulldown_flags`),
+/// so four pictures take 15015 ticks and every picture starts on a field.
+pub(crate) fn pulldown_ticks(n: i64) -> i64 {
+    let fields = 10 * n.div_euclid(4) + [0, 3, 5, 8][n.rem_euclid(4) as usize];
+    (fields * 3003 + 1).div_euclid(2)
 }
 
 /// `n` ticks of a `num / den` clock in 90 kHz units, rounded down (also before 0, so that units
@@ -266,11 +378,24 @@ impl MpegMux {
         audio: Option<MpegAudio>,
         mux_rate: u64,
         dvd: Option<cfa4_dvd::TitleSetSpec>,
+        bd: Option<cfa4_bluray::BdSpec>,
         video: Option<crate::MpegVideoInfo>,
     ) -> Result<Self> {
         let container = Mpeg2Container::of(settings);
         let mut stage = None;
-        let out = if container == Mpeg2Container::Dvd {
+        let mut bd_stage = None;
+        let out = if container == Mpeg2Container::Bdmv {
+            let spec = bd.ok_or_else(|| ExportError::Encode("internal: a Blu-ray export needs its spec".into()))?;
+            if settings.sink.is_some() || settings.output_file.is_some() {
+                return Err(ExportError::Unsupported("a Blu-ray folder is written to disk, not to a stream or a sink".into()));
+            }
+            let dir = std::path::PathBuf::from(&settings.path);
+            std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
+            let m2ts = dir.join(BD_STAGE);
+            let out = Out::create_path(settings, &m2ts.to_string_lossy())?;
+            bd_stage = Some(BdStage { dir, m2ts, spec });
+            out
+        } else if container == Mpeg2Container::Dvd {
             let spec = dvd.ok_or_else(|| ExportError::Encode("internal: a DVD-Video export needs its title set".into()))?;
             if settings.sink.is_some() || settings.output_file.is_some() {
                 return Err(ExportError::Unsupported("a DVD-Video folder is written to disk, not to a stream or a sink".into()));
@@ -279,13 +404,25 @@ impl MpegMux {
             std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
             let vob = dir.join(DVD_STAGE);
             let out = Out::create_path(settings, &vob.to_string_lossy())?;
-            stage = Some(DvdStage { dir, vob, spec });
+            let menus = settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()?;
+            stage = Some(DvdStage { dir, vob, spec, menus });
             out
         } else {
             Out::create(settings)?
         };
         let sink = match container {
             Mpeg2Container::Es => Sink::Es(out),
+            Mpeg2Container::Bdmv => {
+                let mut streams = vec![MuxCodec::Mpeg2Video];
+                if matches!(audio, Some(MpegAudio::Ac3(_))) {
+                    streams.push(MuxCodec::Ac3);
+                }
+                let mut mux = Muxer::new_bd(out, &streams, mux_rate.min(cfa4_mpegts::BD_MAX_MUX_RATE)).map_err(mux_err)?;
+                if let Some(b) = video.and_then(|v| VideoBuffers::mpeg2(v.profile_and_level, v.vbv_buffer_bits, v.bit_rate)) {
+                    mux.set_video_buffers(b);
+                }
+                Sink::Mux(Box::new(mux))
+            }
             Mpeg2Container::Dvd => {
                 let mut streams = vec![MuxCodec::Mpeg2Video];
                 match &audio {
@@ -335,7 +472,18 @@ impl MpegMux {
             }
         };
         let audio = if container.has_audio() { audio } else { None };
-        Ok(MpegMux { sink, rate, audio, pictures: 0, samples: 0, dts_base: 0, pending: Vec::new(), dvd: stage })
+        Ok(MpegMux {
+            sink,
+            rate,
+            audio,
+            pictures: 0,
+            samples: 0,
+            dts_base: 0,
+            pending: Vec::new(),
+            dvd: stage,
+            bd: bd_stage,
+            pulldown: container == Mpeg2Container::Dvd && settings.dvd_soft_pulldown(),
+        })
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
@@ -351,7 +499,8 @@ impl MpegMux {
                     }
                     let dts = self.pictures + self.dts_base;
                     let (num, den) = (self.rate.num, self.rate.den);
-                    m.write(0, &p.data, to_90k(dts + offset, num, den), Some(to_90k(dts, num, den)), p.key).map_err(mux_err)?;
+                    let time = |n: i64| if self.pulldown { pulldown_ticks(n) } else { to_90k(n, num, den) };
+                    m.write(0, &p.data, time(dts + offset), Some(time(dts)), p.key).map_err(mux_err)?;
                 }
             }
             self.pictures += 1;
@@ -456,6 +605,7 @@ impl MpegMux {
         const SEQUENCE_END: [u8; 4] = [0, 0, 1, 0xB7];
         let io = |e: std::io::Error| ExportError::Io(e.to_string());
         let stage = self.dvd.take();
+        let bd_stage = self.bd.take();
         let out = match self.sink {
             Sink::Es(mut out) => {
                 out.write_all(&SEQUENCE_END).map_err(io)?;
@@ -479,10 +629,24 @@ impl MpegMux {
                 m.finish().map_err(mux_err)?
             }
         };
+        if let Some(stage) = bd_stage {
+            let clip = stage.m2ts.to_string_lossy().into_owned();
+            out.publish(&clip)?;
+            let authored =
+                cfa4_bluray::write_disc_file(&stage.dir, &stage.m2ts, &stage.spec).map_err(|e| ExportError::Encode(format!("Blu-ray authoring: {e}")));
+            // the staged clip is gone whether or not authoring worked
+            let _ = std::fs::remove_file(&stage.m2ts);
+            authored?;
+            return Ok(dir_bytes(&stage.dir.join("BDMV")));
+        }
         let Some(stage) = stage else { return out.finish(settings) };
         let vob = stage.vob.to_string_lossy().into_owned();
         out.publish(&vob)?;
-        let authored = cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map_err(|e| ExportError::Encode(format!("DVD-Video authoring: {e}")));
+        let authored = match &stage.menus {
+            Some(menus) => cfa4_dvd::write_disc_with_menus(&stage.dir, &stage.vob, &stage.spec, menus).map(drop),
+            None => cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map(drop),
+        }
+        .map_err(|e| ExportError::Encode(format!("DVD-Video authoring: {e}")));
         // the staged VOB is gone whether or not authoring worked
         let removed = std::fs::remove_file(&stage.vob);
         authored?;
@@ -522,4 +686,16 @@ pub(crate) fn pack_dvd_lpcm(frames: &[i32], ch: usize, bits: u32) -> Vec<u8> {
         }
     }
     out
+}
+
+/// Bytes of the files under `dir`.
+fn dir_bytes(dir: &std::path::Path) -> u64 {
+    let Ok(rd) = std::fs::read_dir(dir) else { return 0 };
+    rd.flatten()
+        .map(|e| match e.metadata() {
+            Ok(m) if m.is_dir() => dir_bytes(&e.path()),
+            Ok(m) => m.len(),
+            Err(_) => 0,
+        })
+        .sum()
 }

@@ -5007,6 +5007,8 @@ export.summary	Low	låg
 	Trail	Spår
 	Use gestures in the window	Använd gester i fönstret
 	DVD-Video folder (VIDEO_TS)	DVD-Video-mapp (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-mapp (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-mapp
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-mapp (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfisk, 6 Mbps, GOP 15, AC-3 192 kbps, kapitel från sekvensens kapitelmarkörer
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5037,6 +5039,8 @@ export.summary	Low	låg
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Av: kodas enligt SMPTE ST 2019-1. På: kodas så som FFmpeg skriver DNx, för verktyg byggda på FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	NVDEC-utdata till CUDA-arrayer (NVIDIA-drivrutin 610 eller senare)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	NVDEC-utdata till CUDA-arrayer: NVIDIAs avkodare skriver varje bild direkt till en CUDA-array. Det används bara där drivrutinen (610 eller senare) och strömmen tillåter det; annars, och om konfigurationen misslyckas, fungerar NVDEC som tidigare.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Behåll avkodade bilder på GPU:n (NVIDIA, GPU-rendering)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Behåll avkodade bilder på GPU:n: när GPU-renderingen körs på det NVIDIA-kort som avkodar går varje hårdvaruavkodad bild till renderaren i GPU-minnet i stället för via systemminnet. Där det inte går (annan GPU, inget ledigt GPU-minne, ett fel) fungerar avkodningen som tidigare.
 	Average	Medelvärde
 	Preserve Luminance	Bevara luminans
 	Spill Suppress	Spillundertryckning
@@ -5199,3 +5203,70 @@ export.summary	Low	låg
 	{count} segments written and verified	Segment skrivna och kontrollerade: {count}
 	{count} subclips made from the segments	Underklipp skapade från segmenten: {count}
 	{name} ({frames} frames)	{name} ({frames} bildrutor)
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)
+	DVD menu	DVD-meny
+	Menu title	Menytitel
+	Chapter menu	Kapitelmeny
+	System	System
+	Locations	Platser
+	External Programs	Externa program
+	Projects start in	Projekt öppnas i
+	Projects folder	Projektmapp
+	Import starts in	Import börjar i
+	Import folder	Importmapp
+	Export starts in	Export börjar i
+	Export folder	Exportmapp
+	Capture folder	Inspelningsmapp
+	Temporary files folder	Mapp för tillfälliga filer
+	Last used folder	Senast använda mapp
+	Pinned folder	Fäst mapp
+	Next to the project	Bredvid projektet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	En tom mapp betyder standard: bredvid projektet för inspelningar, cachemappen för tillfälliga filer.
+	Image editor	Bildredigerare
+	Audio editor	Ljudredigerare
+	Animation editor	Animationsredigerare
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Redigera original öppnar en fil med programmet för dess typ. En tom sökväg betyder systemets standardprogram.
+	System default	Systemstandard
+	Find in PATH	Sök i PATH
+	Choose a program	Välj ett program
+	Not found	Hittades inte
+	Found	Hittad
+	This folder does not exist; the dialog starts in its own folder.	Mappen finns inte; dialogrutan börjar i sin egen mapp.
+	Project Defaults	Projektstandarder
+	New sequence preset	Förinställning för ny sekvens
+	Audio sample rate (Hz)	Ljudets samplingsfrekvens (Hz)
+	Master channels	Masterkanaler
+	Video tracks	Videospår
+	Audio tracks	Ljudspår
+	Preview codec	Förhandsgranskningskodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	En ny sekvens börjar med dessa värden. Befintliga sekvenser och öppnade projektfiler ändras inte.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

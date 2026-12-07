@@ -35,9 +35,12 @@ pub struct Numbered {
 
 impl Numbered {
     /// Split `path` at the last run of digits in its file stem. `None` when the stem has no digits
-    /// or the file is not a still image.
+    /// or the file is not a still image the sequence decoder reads (not one of
+    /// [`crate::BACKEND_STILL_EXTENSIONS`]).
     pub fn parse(path: &str) -> Option<Numbered> {
-        Self::parse_with(path, crate::STILL_EXTENSIONS)
+        let n = Self::parse_with(path, crate::STILL_EXTENSIONS)?;
+        let ext = n.suffix.rsplit('.').next().unwrap_or_default().to_ascii_lowercase();
+        (!crate::BACKEND_STILL_EXTENSIONS.contains(&ext.as_str())).then_some(n)
     }
 
     /// [`Numbered::parse`] for another kind of numbered file (`extensions` lower case, e.g. `["vdb"]`).
@@ -277,6 +280,8 @@ mod tests {
         assert_eq!(u.number_of("frame10.TIF"), Some(10));
         assert_eq!(u.number_of("frame10.tif"), Some(10), "Linux stills often mix .TIF and .tif");
         assert_eq!(Numbered::parse("clip.mov"), None, "not a still");
+        assert_eq!(Numbered::parse("/raw/P1000123.RW2"), None, "backend-only stills are never sequence frames");
+        assert!(Numbered::parse_with("/raw/P1000123.RW2", crate::STILL_EXTENSIONS).is_some());
         assert_eq!(Numbered::parse("nodigits.png"), None);
         let w = Numbered::parse("C:\\renders\\out.0010.exr.png").unwrap();
         assert_eq!((w.dir.as_str(), w.prefix.as_str(), w.number), ("C:\\renders\\", "out.", 10));

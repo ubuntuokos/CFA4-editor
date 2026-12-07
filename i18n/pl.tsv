@@ -5005,6 +5005,8 @@ export.summary	Low	niska
 	Trail	Ślad
 	Use gestures in the window	Używaj gestów w oknie
 	DVD-Video folder (VIDEO_TS)	Folder DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Folder Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Folder Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Folder DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorficzny, 6 Mbps, GOP 15, AC-3 192 kbps, rozdziały ze znaczników rozdziałów sekwencji
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5035,6 +5037,8 @@ export.summary	Low	niska
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Wyłączone: kodowanie zgodnie z SMPTE ST 2019-1. Włączone: kodowanie tak, jak FFmpeg zapisuje DNx, dla narzędzi opartych na FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Wyjście NVDEC do tablic CUDA (sterownik NVIDIA 610 lub nowszy)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Wyjście NVDEC do tablic CUDA: dekoder NVIDIA zapisuje każdy obraz bezpośrednio do tablicy CUDA. Jest używane tylko tam, gdzie pozwalają na to sterownik (610 lub nowszy) i strumień; w przeciwnym razie, a także gdy konfiguracja się nie powiedzie, NVDEC działa jak dotąd.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Zachowuj zdekodowane obrazy na GPU (NVIDIA, renderowanie GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Zachowuj zdekodowane obrazy na GPU: gdy renderowanie GPU działa na karcie NVIDIA, która dekoduje, każdy obraz zdekodowany sprzętowo trafia do renderera w pamięci GPU zamiast przez pamięć systemową. Gdy to niemożliwe (inny GPU, brak wolnej pamięci GPU, błąd), dekodowanie działa jak dotąd.
 	Average	Średnia
 	Preserve Luminance	Zachowaj luminancję
 	Spill Suppress	Tłumienie rozlewu
@@ -5197,3 +5201,70 @@ export.summary	Low	niska
 	{count} segments written and verified	Segmenty zapisane i sprawdzone: {count}
 	{count} subclips made from the segments	Podklipy utworzone z segmentów: {count}
 	{name} ({frames} frames)	{name} (klatki: {frames})
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitowe DSD przy 2,8224 MHz (częstotliwość SACD)
+	Pulldown (3:2)	Pulldown (3:2)
+	Soft (23.976 fps film)	Miękki (film 23,976 kl./s)
+	DVD menu	Menu DVD
+	Menu title	Tytuł menu
+	Chapter menu	Menu rozdziałów
+	System	System
+	Locations	Lokalizacje
+	External Programs	Programy zewnętrzne
+	Projects start in	Projekty otwierają się w
+	Projects folder	Folder projektów
+	Import starts in	Import zaczyna się w
+	Import folder	Folder importu
+	Export starts in	Eksport zaczyna się w
+	Export folder	Folder eksportu
+	Capture folder	Folder przechwytywania
+	Temporary files folder	Folder plików tymczasowych
+	Last used folder	Ostatnio używany folder
+	Pinned folder	Przypięty folder
+	Next to the project	Obok projektu
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Pusty folder oznacza wartość domyślną: obok projektu dla przechwytywania, folder pamięci podręcznej dla plików tymczasowych.
+	Image editor	Edytor obrazów
+	Audio editor	Edytor dźwięku
+	Animation editor	Edytor animacji
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Edytuj oryginał otwiera plik w programie dla jego typu. Pusta ścieżka oznacza domyślny program systemu.
+	System default	Domyślny systemu
+	Find in PATH	Szukaj w PATH
+	Choose a program	Wybierz program
+	Not found	Nie znaleziono
+	Found	Znaleziono
+	This folder does not exist; the dialog starts in its own folder.	Ten folder nie istnieje; okno dialogowe zaczyna we własnym folderze.
+	Project Defaults	Domyślne ustawienia projektu
+	New sequence preset	Ustawienie wstępne nowej sekwencji
+	Audio sample rate (Hz)	Częstotliwość próbkowania dźwięku (Hz)
+	Master channels	Kanały główne
+	Video tracks	Ścieżki wideo
+	Audio tracks	Ścieżki audio
+	Preview codec	Kodek podglądu
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nowa sekwencja zaczyna od tych wartości. Istniejące sekwencje i otwierane pliki projektów nie zmieniają się.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

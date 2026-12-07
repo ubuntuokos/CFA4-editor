@@ -1127,7 +1127,9 @@ fn edit_original(s: &mut Session, p: &Value) -> Result<Value> {
     for path in &paths {
         openable_original(path).map_err(|e| bad("edit.editOriginal", e))?;
     }
-    Ok(json!({"paths": paths}))
+    // Settings ▸ External Programs: the program for each file's type (null = the system's default)
+    let programs: Vec<Value> = paths.iter().map(|p| json!(s.prefs.external_programs.program_for(p))).collect();
+    Ok(json!({"paths": paths, "programs": programs}))
 }
 
 /// Metadata fields of the Edit Offline dialog: (param, metadata key).

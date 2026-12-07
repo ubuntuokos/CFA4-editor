@@ -712,6 +712,10 @@ fn audio_stream_info(t: &cfa4_isobmff::Track, bytes: &crate::Src) -> Option<Audi
             Ok(d) => (d.sample_rate, d.channels as u32, None),
             Err(_) => (ap.sample_rate as u32, ap.channels, None),
         },
+        CodecConfig::Unknown { fourcc, raw } if fourcc.0 == *b"QDMC" => match cfa4_qdmc::Decoder::new(raw) {
+            Ok(d) => (d.sample_rate.max(0) as u32, d.channels as u32, None),
+            Err(_) => (ap.sample_rate as u32, ap.channels, None),
+        },
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"samr" => (cfa4_amr::nb::SAMPLE_RATE, 1, None),
         CodecConfig::Unknown { fourcc, .. } if fourcc.0 == *b"sawb" => (cfa4_amr::wb::SAMPLE_RATE, 1, None),
         _ => (if ap.sample_rate > 0.0 { ap.sample_rate as u32 } else { t.timescale }, ap.channels.max(1), None),

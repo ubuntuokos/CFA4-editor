@@ -418,6 +418,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-testkit"
   },
   {
@@ -475,6 +479,10 @@
   {
    "from": "cfa4-gstreamer",
    "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-media",
+   "to": "cfa4-metrics"
   },
   {
    "from": "cfa4-media",
@@ -704,6 +712,11 @@
    "crate": "cfa4-export",
    "fn": "verify_mpeg_boundary_reencode",
    "module": "boundary_reencode_mpeg.rs"
+  },
+  {
+   "crate": "cfa4-export",
+   "fn": "dcp_export_rate",
+   "module": "dcp_out.rs"
   },
   {
    "crate": "cfa4-export",
@@ -952,7 +965,22 @@
   },
   {
    "crate": "cfa4-testkit",
+   "fn": "encoders_or_skip",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
    "fn": "ffmpeg_has_encoder",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
+   "fn": "fixture_encoders_or_skip",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
+   "fn": "missing_fixture_encoder",
    "module": "oracle.rs"
   },
   {
@@ -1239,6 +1267,13 @@
    "kind": "struct",
    "module": "still/exr/piz.rs",
    "name": "PizChannel"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "Channel"
   },
   {
    "class": "audio",
@@ -1579,6 +1614,13 @@
   {
    "class": "frame",
    "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "gpu.rs",
+   "name": "GpuFrame"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-frame",
    "kind": "enum",
    "module": "lib.rs",
    "name": "Chroma"
@@ -1638,6 +1680,20 @@
    "kind": "struct",
    "module": "validation.rs",
    "name": "FrameCapture"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "Planes"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "SharedLayout"
   },
   {
    "class": "frame",
@@ -3366,6 +3422,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "ExternalProgramsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "Field"
   },
   {
@@ -3422,6 +3485,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "LocationsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "MediaAnalysisPrefs"
   },
   {
@@ -3458,6 +3528,13 @@
    "kind": "struct",
    "module": "settings.rs",
    "name": "PresetLabel"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "ProjectDefaultsPrefs"
   },
   {
    "class": "other",
@@ -3938,6 +4015,20 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "dcp_out.rs",
+   "name": "DcpStereo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dvd_menu.rs",
+   "name": "DvdMenu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "struct",
    "module": "hls_out.rs",
    "name": "HlsFiles"
@@ -4317,6 +4408,20 @@
    "class": "other",
    "crate": "cfa4-frame",
    "kind": "struct",
+   "module": "biplanar.rs",
+   "name": "Biplanar"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "biplanar.rs",
+   "name": "Geometry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
    "module": "convert.rs",
    "name": "Conversion"
   },
@@ -4333,6 +4438,13 @@
    "kind": "struct",
    "module": "convert.rs",
    "name": "Unsupported"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "trait",
+   "module": "gpu.rs",
+   "name": "GpuPicture"
   },
   {
    "class": "other",
@@ -4487,6 +4599,20 @@
    "kind": "struct",
    "module": "mask.rs",
    "name": "GpuMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "SharedBiplanar"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "shared.rs",
+   "name": "Unpacker"
   },
   {
    "class": "other",
@@ -4711,6 +4837,62 @@
    "kind": "type",
    "module": "still/exr/inflate.rs",
    "name": "Error"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "Decoded"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "GainMapParams"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap.rs",
+   "name": "Origin"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap.rs",
+   "name": "Probe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap/iso.rs",
+   "name": "Block"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/jpeg.rs",
+   "name": "MpEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/jpeg.rs",
+   "name": "Segments"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/xmp.rs",
+   "name": "Info"
   },
   {
    "class": "other",
@@ -6433,6 +6615,20 @@
    "kind": "struct",
    "module": "copy_planner.rs",
    "name": "SmartCutRequest"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "dts_uhd.rs",
+   "name": "Ftoc"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "dts_uhd.rs",
+   "name": "StreamParams"
   },
   {
    "class": "other",
@@ -8636,7 +8832,12 @@
   },
   {
    "from": "cfa4-engine/dcp_export.rs",
-   "item": "dcp_rate",
+   "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcp_export.rs",
+   "item": "dcp_export_rate",
    "to": "cfa4-export"
   },
   {
@@ -8887,6 +9088,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "DcpResolution",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "DcpStereo",
    "to": "cfa4-export"
   },
   {
@@ -10605,6 +10811,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/redline.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/relink.rs",
    "item": "MediaInfo",
    "to": "cfa4-media"
@@ -10852,6 +11063,11 @@
   {
    "from": "cfa4-engine/settings.rs",
    "item": "ParamValue",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/settings.rs",
+   "item": "SequenceSettings",
    "to": "cfa4-project"
   },
   {
@@ -11505,6 +11721,21 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/dsd_out.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/dsd_out.rs",
+   "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/dsd_out.rs",
+   "item": "TimeRange",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/hls_out.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
@@ -12055,6 +12286,36 @@
    "to": "cfa4-route"
   },
   {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "SharedSource",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "delta_e_srgb8",
+   "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "oracle",
+   "to": "cfa4-testkit"
+  },
+  {
+   "from": "cfa4-ffmpeg/rw2.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-ffmpeg/source.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
@@ -12080,9 +12341,29 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-frame/biplanar.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/biplanar.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-frame/convert.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/gpu.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-frame/gpu.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-frame/lib.rs",
@@ -12251,6 +12532,11 @@
   },
   {
    "from": "cfa4-gpu/lib.rs",
+   "item": "gpu",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/lib.rs",
    "item": "pool",
    "to": "cfa4-frame"
   },
@@ -12278,6 +12564,31 @@
    "from": "cfa4-gpu/mask.rs",
    "item": "mask",
    "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "Chroma",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "biplanar",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "gpu",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/shared.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-gpu/transition.rs",
@@ -12595,6 +12906,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-media/still/hdr.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
@@ -12642,6 +12973,26 @@
   {
    "from": "cfa4-media/still/jxl.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-media/still/rw2.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/rw2.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-media/still/rw2.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-media/still/rw2.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {

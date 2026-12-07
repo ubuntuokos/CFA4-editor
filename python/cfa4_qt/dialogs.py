@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import locations
 from .commands import Command, parse_value
 from .i18n import fmt, tr
 
@@ -87,14 +88,17 @@ def path_params(
     the parameters the caller already has (a Text panel's ``track``, a ``format``)."""
     cid = command.id
     names = {p.name for p in command.param_specs}
-    start = project_path or ""
+    # Settings ▸ Locations: a pinned folder wins, else the last used one, else the project's own
+    start = locations.start_path("projects", Path(project_path).name if project_path else "", project_path)
     if cid == "file.open":
         path, _ = QFileDialog.getOpenFileName(parent, tr("Open Project"), start, PROJECT_FILTER)
+        locations.remember("projects", path)
         return {"path": path} if path else {"__cancel__": True}
     if cid in ("file.saveAs", "file.saveCopy") or (cid == "file.save" and not project_path):
         path, _ = QFileDialog.getSaveFileName(parent, tr(command.label), start, PROJECT_FILTER)
         if not path:
             return {"__cancel__": True}
+        locations.remember("projects", path)
         if not path.endswith(".fcproj"):
             # the dialog asked about the name typed, not this one: ask before replacing it
             path += ".fcproj"
@@ -102,9 +106,10 @@ def path_params(
                 return {"__cancel__": True}
         return {"path": path}
     if cid == "file.exportFrame" and "path" in names:
-        path, chosen = QFileDialog.getSaveFileName(parent, tr("Export Frame"), "", FRAME_FILTER)
+        path, chosen = QFileDialog.getSaveFileName(parent, tr("Export Frame"), locations.start_dir("export", project_path), FRAME_FILTER)
         if not path:
             return {"__cancel__": True}
+        locations.remember("export", path)
         ext = Path(path).suffix.lower().lstrip(".")
         fmt = {"jpg": "jpeg", "jpeg": "jpeg", "tif": "tiff", "tiff": "tiff", "bmp": "bmp", "webp": "webp", "png": "png"}.get(ext)
         if fmt is None:
@@ -133,10 +138,13 @@ def path_params(
         path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", filt)
         return {"path": path} if path else {"__cancel__": True}
     if cid.startswith("file.import") and "paths" in names:
-        paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), "", tr("All files") + " (*)")
+        paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
+        if paths:
+            locations.remember("import", paths[0])
         return {"paths": paths} if paths else {"__cancel__": True}
     if cid.startswith("file.import") and "path" in names:
-        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", tr("All files") + " (*)")
+        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
+        locations.remember("import", path)
         return {"path": path} if path else {"__cancel__": True}
     return None
 

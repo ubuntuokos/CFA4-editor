@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import locations
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _int
 
@@ -278,9 +279,10 @@ class ExportSettingsDialog(ClipDialog):
         ext, label = ("omf", "OMF") if omf else ("aaf", "AAF")
         title = str(p.get("title") or "")
         stem = title.replace("/", "_").replace("\\", "_").replace(":", "_") if title else "Sequence"
-        path, _f = QFileDialog.getSaveFileName(self, tr(self.windowTitle()), f"{stem}.{ext}", f"{label} (*.{ext})")
+        path, _f = QFileDialog.getSaveFileName(self, tr(self.windowTitle()), locations.start_path("export", f"{stem}.{ext}"), f"{label} (*.{ext})")
         if not path:
             return
+        locations.remember("export", path)
         if not path.lower().endswith(f".{ext}"):
             path += f".{ext}"
         linked = p.get("audio") == "linked"

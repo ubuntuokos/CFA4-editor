@@ -3030,7 +3030,25 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("dvd"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "dvd"
+        # soft 3:2 pulldown (CFA4-DVD-PULLDOWN-004): only for a DVD-Video folder, off to begin with
+        assert dlg.dvd_pulldown.isEnabled() and dlg.params()["dvdPulldown"] == "off"
+        dlg.dvd_pulldown.setCurrentIndex(dlg.dvd_pulldown.findData("soft"))
+        assert dlg.params()["dvdPulldown"] == "soft"
+        # the DVD menu (CFA4-DVD-MENU-001 D1): only for a DVD-Video folder, off until it is ticked
+        assert dlg.dvd_menu.isEnabled() and not dlg.dvd_menu_title.isEnabled() and "dvdMenu" in dlg.params()
+        assert dlg.params()["dvdMenu"] is None
+        dlg.dvd_menu.setChecked(True)
+        dlg.dvd_menu_title.setText(" Film ")
+        assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
+        dlg.dvd_menu_chapters.setChecked(False)
+        assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # so is a Blu-ray Disc folder (BDMV)
+        dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
+        assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
+        assert dlg.params()["mpeg2Container"] == "bdmv"
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
+        assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)
         dlg.audio_codec.setCurrentIndex(dlg.audio_codec.findData("ac3"))
@@ -3129,6 +3147,12 @@ def test_real_engine_dcp_export_writes_a_package_folder(app, tmp_path: Path):
         dlg.dcp_isdcf.click()
         assert Path(dlg.path.text()) == parent / dlg._dcp_name
         assert dlg._dcp_name.endswith("_SMPTE_OV")
+        # SD-04: a 3D DCP (ST 429-10) from a side-by-side sequence; the DCNC name says 3D
+        assert dlg.dcp_stereo.isEnabled() and dlg.params()["dcpStereo"] == "off"
+        dlg.dcp_stereo.setCurrentIndex(dlg.dcp_stereo.findData("side-by-side"))
+        assert dlg.params()["dcpStereo"] == "side-by-side"
+        assert wait_until(app, lambda: "_TLR-1-3D_S_HU-XX_" in dlg._dcp_name, 10_000), dlg._dcp_name
+        dlg.dcp_stereo.setCurrentIndex(dlg.dcp_stereo.findData("off"))
         # a malformed language tag is the engine's error, shown in the summary
         dlg.dcp_language.setCurrentText("Hungarian")
         assert wait_until(app, lambda: "RFC 5646" in dlg.summary.text(), 10_000), dlg.summary.text()
@@ -9098,7 +9122,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
             combo.setCurrentIndex(i)
 
         def shown(w) -> bool:
-            form = rows.audio_form if w in (rows.sample_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
+            form = rows.audio_form if w in (rows.sample_rate, rows.dsd_rate, rows.channels, rows.bits, rows.flac_level) else rows.video_form
             return bool(form.isRowVisible(rows.fps_row if w is rows.fps else w))
 
         pick(dlg.format, "h264")
@@ -9174,6 +9198,19 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert shown(rows.flac_level) and not shown(rows.profile) and not shown(rows.fps)
         rows.flac_level.setValue(8)
         assert resolved()["audio"]["flac_level"] == 8
+        # DSD (DSF): the DSD rate replaces the sample rate, no sample size
+        pick(dlg.format, "dsf")
+        assert shown(rows.dsd_rate) and not shown(rows.sample_rate) and not shown(rows.bits) and not shown(rows.flac_level)
+        assert rows.audio_form.labelForField(rows.dsd_rate).text() == "Sample Rate"
+        pick(rows.dsd_rate, 128)
+        a = resolved()["audio"]
+        assert a["dsd"] == 128, a
+        # a stored rate the engine rounds (DSD256 → DSD128) shows as what is written
+        rows.rows["dsdRate"].show(256)
+        assert rows.dsd_rate.currentData() == 128
+        rows.rows["dsdRate"].show(48)
+        assert rows.dsd_rate.currentData() == 64
+        pick(rows.dsd_rate, 128)
         # another preset: the rows show its values again
         dlg.preset.setCurrentIndex((dlg.preset.currentIndex() + 1) % dlg.preset.count())
         assert not dlg.touched

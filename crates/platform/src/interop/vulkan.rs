@@ -26,6 +26,24 @@ pub fn adapter_uuid(adapter: &wgpu::Adapter) -> Option<[u8; 16]> {
     Some(id.device_uuid)
 }
 
+/// The UUID of the physical device a wgpu device runs on (see [`adapter_uuid`]).
+pub fn device_uuid(device: &wgpu::Device) -> Option<[u8; 16]> {
+    // SAFETY: the guard is only read while it lives; nothing is destroyed through it.
+    let hal = unsafe { device.as_hal::<Vulkan>() }?;
+    let shared = hal.shared_instance();
+    if shared.instance_api_version() < vk::API_VERSION_1_1 {
+        return None;
+    }
+    let mut id = vk::PhysicalDeviceIDProperties::default();
+    {
+        let mut properties = vk::PhysicalDeviceProperties2::default().push_next(&mut id);
+        // SAFETY: the device's physical device belongs to its instance, the instance is Vulkan
+        // 1.1 or newer (checked above), and the output chain is live.
+        unsafe { shared.raw_instance().get_physical_device_properties2(hal.raw_physical_device(), &mut properties) };
+    }
+    Some(id.device_uuid)
+}
+
 /// A wgpu buffer on exportable memory, and that memory as a file descriptor for another API.
 pub struct ExportedBuffer {
     /// The buffer, usable as `COPY_SRC | COPY_DST | STORAGE`; wgpu frees it and its memory when it

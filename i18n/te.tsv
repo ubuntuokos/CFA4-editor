@@ -5007,6 +5007,8 @@ export.summary	Low	తక్కువ
 	Trail	జాడ
 	Use gestures in the window	విండోలో సంజ్ఞలు వాడు
 	DVD-Video folder (VIDEO_TS)	DVD-Video ఫోల్డర్ (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc ఫోల్డర్ (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc ఫోల్డర్
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video ఫోల్డర్ (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 అనామార్ఫిక్, 6 Mbps, GOP 15, AC-3 192 kbps, సీక్వెన్స్‌లోని చాప్టర్ మార్కర్ల నుండి చాప్టర్లు
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5037,6 +5039,8 @@ export.summary	Low	తక్కువ
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	ఆఫ్: SMPTE ST 2019-1 ప్రకారం ఎన్‌కోడ్ అవుతుంది. ఆన్: FFmpeg DNx ను రాసే విధంగా ఎన్‌కోడ్ అవుతుంది, FFmpeg ఆధారిత సాధనాల కోసం.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్ (NVIDIA డ్రైవర్ 610 లేదా కొత్తది)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	CUDA శ్రేణులలోకి NVDEC అవుట్‌పుట్: NVIDIA డీకోడర్ ప్రతి చిత్రాన్ని నేరుగా CUDA శ్రేణిలోకి రాస్తుంది. డ్రైవర్ (610 లేదా కొత్తది) మరియు స్ట్రీమ్ అనుమతించిన చోట మాత్రమే ఇది ఉపయోగించబడుతుంది; లేకపోతే, సెటప్ విఫలమైనా, NVDEC మునుపటిలాగే పనిచేస్తుంది.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	డీకోడ్ చేసిన చిత్రాలను GPUలోనే ఉంచు (NVIDIA, GPU రెండరింగ్)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	డీకోడ్ చేసిన చిత్రాలను GPUలోనే ఉంచు: డీకోడ్ చేస్తున్న NVIDIA కార్డ్‌పైనే GPU రెండరింగ్ నడుస్తున్నప్పుడు, హార్డ్‌వేర్ డీకోడ్ చేసిన ప్రతి చిత్రం సిస్టమ్ మెమరీ ద్వారా కాకుండా GPU మెమరీలోనే రెండరర్‌కు చేరుతుంది. అది సాధ్యం కాని చోట (వేరే GPU, ఖాళీ GPU మెమరీ లేదు, లోపం), డీకోడింగ్ ఇంతకుముందులాగే పనిచేస్తుంది.
 	Average	సగటు
 	Preserve Luminance	ప్రకాశాన్ని కాపాడు
 	Spill Suppress	స్పిల్ అణచివేత
@@ -5201,3 +5205,70 @@ export.summary	Low	తక్కువ
 	{count} segments written and verified	వ్రాసి ధృవీకరించిన విభాగాలు: {count}
 	{count} subclips made from the segments	విభాగాల నుండి సృష్టించిన ఉప-క్లిప్‌లు: {count}
 	{name} ({frames} frames)	{name} ({frames} ఫ్రేమ్‌లు)
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, స్టీరియో 1-బిట్ DSD, 2.8224 MHz (SACD రేట్)
+	Pulldown (3:2)	పుల్‌డౌన్ (3:2)
+	Soft (23.976 fps film)	సాఫ్ట్ (23.976 fps ఫిల్మ్)
+	DVD menu	DVD మెనూ
+	Menu title	మెనూ శీర్షిక
+	Chapter menu	అధ్యాయాల మెనూ
+	System	సిస్టమ్
+	Locations	స్థానాలు
+	External Programs	బాహ్య ప్రోగ్రామ్‌లు
+	Projects start in	ప్రాజెక్టులు ఇక్కడ తెరుచుకుంటాయి
+	Projects folder	ప్రాజెక్ట్ ఫోల్డర్
+	Import starts in	దిగుమతి ఇక్కడ మొదలవుతుంది
+	Import folder	దిగుమతి ఫోల్డర్
+	Export starts in	ఎగుమతి ఇక్కడ మొదలవుతుంది
+	Export folder	ఎగుమతి ఫోల్డర్
+	Capture folder	క్యాప్చర్ ఫోల్డర్
+	Temporary files folder	తాత్కాలిక ఫైళ్ల ఫోల్డర్
+	Last used folder	చివరిగా ఉపయోగించిన ఫోల్డర్
+	Pinned folder	పిన్ చేసిన ఫోల్డర్
+	Next to the project	ప్రాజెక్ట్ పక్కన
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	ఖాళీ ఫోల్డర్ అంటే డిఫాల్ట్: క్యాప్చర్‌లకు ప్రాజెక్ట్ పక్కన, తాత్కాలిక ఫైళ్లకు కాష్ ఫోల్డర్.
+	Image editor	చిత్ర ఎడిటర్
+	Audio editor	ఆడియో ఎడిటర్
+	Animation editor	యానిమేషన్ ఎడిటర్
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	“అసలును సవరించు” ఫైల్‌ను దాని రకానికి తగిన ప్రోగ్రామ్‌తో తెరుస్తుంది. ఖాళీ మార్గం అంటే సిస్టమ్ డిఫాల్ట్ ప్రోగ్రామ్.
+	System default	సిస్టమ్ డిఫాల్ట్
+	Find in PATH	PATHలో వెతకండి
+	Choose a program	ప్రోగ్రామ్‌ను ఎంచుకోండి
+	Not found	కనుగొనబడలేదు
+	Found	కనుగొనబడింది
+	This folder does not exist; the dialog starts in its own folder.	ఈ ఫోల్డర్ లేదు; డైలాగ్ దాని స్వంత ఫోల్డర్‌లో మొదలవుతుంది.
+	Project Defaults	ప్రాజెక్ట్ డిఫాల్ట్‌లు
+	New sequence preset	కొత్త సీక్వెన్స్ ప్రీసెట్
+	Audio sample rate (Hz)	ఆడియో శాంపిల్ రేట్ (Hz)
+	Master channels	మాస్టర్ ఛానెల్‌లు
+	Video tracks	వీడియో ట్రాక్‌లు
+	Audio tracks	ఆడియో ట్రాక్‌లు
+	Preview codec	ప్రివ్యూ కోడెక్
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	కొత్త సీక్వెన్స్ ఈ విలువలతో ప్రారంభమవుతుంది. ఇప్పటికే ఉన్న సీక్వెన్స్‌లు మరియు తెరిచిన ప్రాజెక్ట్ ఫైళ్లు మారవు.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

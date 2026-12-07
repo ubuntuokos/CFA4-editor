@@ -21,7 +21,7 @@ use std::sync::{Arc, Mutex};
 use cfa4_frame::{AudioBuffer, Chroma, PixelData, VideoFrame};
 use cfa4_isobmff::{CodecConfig, FourCc, SampleEntry};
 use cfa4_media::{AudioStreamInfo, FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
-use cfa4_realaudio::{atrac3, cook, ra144, ra288, sipr};
+use cfa4_realaudio::{atrac3, cook, ra144, ra288, ralf, sipr};
 use cfa4_realmedia::audio::{AudioInfo, Deinterleaver, parse_audio_info};
 use cfa4_realmedia::{Demuxer, Header, StreamKind};
 use cfa4_realvideo::{PictType, Picture, rv34};
@@ -168,6 +168,9 @@ enum AudioDecoder {
     Ra288(Box<ra288::Decoder>),
     Sipr(Box<sipr::Decoder>),
     Atrac3(Box<atrac3::Decoder>),
+    /// RealAudio Lossless: variable length frames, so the packet lengths in samples come from a
+    /// counting pass over the file ([`ralf_packet_samples`]).
+    Ralf(Box<ralf::Decoder>),
 }
 
 impl AudioDecoder {
@@ -193,6 +196,7 @@ impl AudioDecoder {
                 let p = atrac3::Params { channels: info.channels, block_align: info.block_align as usize, extradata: info.extradata.clone() };
                 return atrac3::Decoder::new(&p).map(|d| Self::Atrac3(Box::new(d))).map_err(|e| format!("ATRAC3: {e}"));
             }
+            b"LSD:" => return ralf::Decoder::new(&info.extradata).map(|d| Self::Ralf(Box::new(d))).map_err(|e| format!("RALF: {e}")),
             b"raac" | b"racp" => "AAC".to_string(),
             f => format!("RealAudio {}", String::from_utf8_lossy(f)),
         };
@@ -206,6 +210,7 @@ impl AudioDecoder {
             Self::Ra288(_) => "RealAudio 2.0 (28.8)",
             Self::Sipr(_) => "RealAudio SIPR",
             Self::Atrac3(_) => "ATRAC3",
+            Self::Ralf(_) => "RealAudio Lossless",
         }
     }
 
@@ -213,6 +218,7 @@ impl AudioDecoder {
         match self {
             Self::Cook(d) => d.channels(),
             Self::Atrac3(d) => d.channels(),
+            Self::Ralf(d) => d.channels(),
             _ => 1,
         }
     }
@@ -225,6 +231,7 @@ impl AudioDecoder {
             Self::Ra288(_) => (ra288::FRAME_SIZE, ra288::FRAME_SAMPLES),
             Self::Sipr(d) => (d.frame_size(), d.frame_samples()),
             Self::Atrac3(d) => (d.block_align(), d.samples_per_channel()),
+            Self::Ralf(_) => (usize::MAX, 0),
         }
     }
 
@@ -259,6 +266,16 @@ impl AudioDecoder {
             }
             return;
         }
+        if let Self::Ralf(d) = self {
+            // a buffered first half or a damaged packet decodes to nothing: the caller pads the
+            // packet out to its counted length
+            if let Ok(Some(planes)) = d.decode(data) {
+                for (o, s) in out.iter_mut().zip(&planes) {
+                    o.extend(s.iter().map(|&v| f32::from(v) / 32768.0));
+                }
+            }
+            return;
+        }
         if let Self::Atrac3(d) = self {
             for f in data.chunks_exact(fb.max(1)) {
                 match d.decode(f) {
@@ -290,9 +307,18 @@ impl AudioDecoder {
                     Ok(s) => o.extend_from_slice(&s),
                     Err(_) => o.resize(o.len() + spc, 0.0),
                 },
-                Self::Cook(_) | Self::Atrac3(_) => {}
+                Self::Cook(_) | Self::Atrac3(_) | Self::Ralf(_) => {}
             }
         }
+    }
+}
+
+/// Samples per channel a RALF packet decodes to (0 for the buffered first half of a split frame
+/// and for a damaged packet).
+fn ralf_packet_samples(dec: &mut ralf::Decoder, data: &[u8]) -> usize {
+    match dec.decode(data) {
+        Ok(Some(p)) => p.first().map_or(0, Vec::len),
+        _ => 0,
     }
 }
 
@@ -495,6 +521,11 @@ impl RmSource {
         let mut blocks = Vec::new();
         // samples per channel of each Int0 packet (blocked streams have a fixed superblock)
         let mut packet_samples = Vec::new();
+        // RALF packets decode to a variable number of samples: count them with a spare decoder
+        let mut counter = asetup.as_ref().and_then(|a| match &a.2 {
+            AudioDecoder::Ralf(d) => Some((**d).clone()),
+            _ => None,
+        });
         let (mut fill, mut block_pos) = (0usize, 0u64);
         while places.len() < MAX_FRAMES && blocks.len() < MAX_BLOCKS {
             let p = match dm.next_packet() {
@@ -506,7 +537,10 @@ impl RmSource {
                 // the deinterleaver's sub-packet count: a superblock counts once it is complete
                 if !blocked {
                     blocks.push(p.pos);
-                    packet_samples.push(asetup.as_ref().map_or(0, |a| a.2.samples_for(p.data.len())));
+                    packet_samples.push(match counter.as_mut() {
+                        Some(c) => ralf_packet_samples(c, &p.data),
+                        None => asetup.as_ref().map_or(0, |a| a.2.samples_for(p.data.len())),
+                    });
                     continue;
                 }
                 if p.keyframe {

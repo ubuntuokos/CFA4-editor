@@ -104,6 +104,10 @@ pub struct PlaybackPrefs {
     /// CUDA arrays (Video Codec SDK 13.1) where the NVIDIA driver (610 or newer) and the stream
     /// allow it, otherwise into the usual surfaces. Off by default until it is measured faster.
     pub nvdec_cuda_array: bool,
+    /// "Keep decoded pictures on the GPU" (CFA4-GPU-INTEROP-001): hardware decoders hand the GPU
+    /// compositor their pictures in GPU memory where it runs on the same NVIDIA card. Off by
+    /// default until it is measured on the reference machine.
+    pub gpu_interop: bool,
 }
 
 impl Default for PlaybackPrefs {
@@ -118,6 +122,7 @@ impl Default for PlaybackPrefs {
             draft_decode: false,
             hardware_decoding: "auto".into(),
             nvdec_cuda_array: false,
+            gpu_interop: false,
         }
     }
 }
@@ -170,6 +175,8 @@ pub struct Preferences {
     pub color: settings::ColorPrefs,
     pub graphics: settings::GraphicsPrefs,
     pub labels: settings::LabelPrefs,
+    pub locations: settings::LocationsPrefs,
+    pub external_programs: settings::ExternalProgramsPrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
@@ -177,6 +184,7 @@ pub struct Preferences {
     pub memory: settings::MemoryPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
+    pub project_defaults: settings::ProjectDefaultsPrefs,
     pub timeline: settings::TimelinePrefs,
     pub trim: TrimPrefs,
     pub essential_sound: EssentialSoundPrefs,
@@ -205,6 +213,8 @@ impl Default for Preferences {
             color: Default::default(),
             graphics: Default::default(),
             labels: Default::default(),
+            locations: Default::default(),
+            external_programs: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
@@ -212,6 +222,7 @@ impl Default for Preferences {
             memory: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
+            project_defaults: Default::default(),
             timeline: Default::default(),
             trim: Default::default(),
             essential_sound: Default::default(),

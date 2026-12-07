@@ -70,7 +70,16 @@ let availability = cfa4_platform::register(); // Available("NVDEC") or Available
   `interop::probe` (`cfa4-cli gpu-interop-probe`, `scripts/dev/probe-gpu-interop.sh` on the reference
   machine) checks that a decoded NVDEC picture reaches the wgpu buffer bit for bit through that copy
   (B1), with rows padded to 256 bytes so a later buffer → texture copy takes them, and whether the
-  driver maps imported memory as a decoder CUDA array (B2). Nothing in playback uses it yet.
+  driver maps imported memory as a decoder CUDA array (B2).
+  `interop::pool::SlotPool` (M3): a fixed set of such buffers on the GPU compositor's shared device
+  (`cfa4_gpu::shared_device`, only when it is a hardware adapter with CUDA device 0's UUID), each
+  imported into CUDA once. With `cfa4_codecs::hw::gpu_interop_wanted()` (the setting, else
+  `CFA4_GPU_INTEROP=1`; off by default) an NVDEC session copies each mapped picture device to device
+  into a free slot and hands out a `cfa4_gpu::shared::SharedBiplanar` frame (`PixelData::Gpu`) that
+  holds the slot until its last user drops it; a slot given back is reused only after the queue
+  submission that orders it after the compositor's reads. Slots fit 512 MiB per decoder (2 to 64);
+  with every slot taken, another GPU, CUDA-array output or any error the picture is read back to
+  the host as before (`cfa4_codecs::hw::gpu_interop_counts`: pictures kept on the GPU / read back).
   The factory goes in front of VA-API's: what NVDEC declines still reaches VA-API (another GPU),
   then the software decoders. With both registered, `perf.stats` names NVDEC as the hardware
   backend, also for the streams VA-API decodes. The callback state is a `Box::into_raw` allocation

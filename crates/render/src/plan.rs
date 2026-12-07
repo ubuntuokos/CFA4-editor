@@ -161,7 +161,7 @@ impl PlanStack {
 impl FramePlan {
     /// Source storage retained by the plan, before GPU preparation.
     pub fn source_bytes(&self) -> usize {
-        let layers = |ls: &[PlanLayer]| ls.iter().map(|l| l.frame.byte_size()).sum::<usize>();
+        let layers = |ls: &[PlanLayer]| ls.iter().map(|l| l.frame.cache_bytes()).sum::<usize>();
         match self {
             Self::Image(img) => img.px.len() * size_of::<f32>(),
             Self::Layers { layers: ls, .. } => layers(ls),

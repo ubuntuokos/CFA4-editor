@@ -12,6 +12,7 @@ workspace = true
 [dependencies]
 cfa4-color = { workspace = true }
 cfa4-time = { workspace = true }
+log = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
 

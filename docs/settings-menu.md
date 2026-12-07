@@ -57,10 +57,11 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 |---|---|
 | General | General, Auto Save, Plugins |
 | Appearance | Appearance, Labels |
-| Editing | Color, Graphics, Timeline, Trim |
+| Editing | Color, Graphics, **Project Defaults** (the preset, sample rate, master channels, track counts and preview codec a new sequence starts with), Timeline, Trim |
 | Media & Playback | Audio, Media, **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
 | Hardware & Devices | **Accelerators (GPU / NPU)** (read-only, Qt only), Audio Hardware, Memory |
 | Local AI | Media Analysis & Transcription |
+| System | **Locations** (where Projects, Import, Export and Capture start; the temporary-files folder), **External Programs** (the image, audio, animation editors and Blender that Edit Original opens; empty = the system's default program) |
 
 Removed from the schema in phase 1 (keys still load from old files): `media.hardwareDecoding`
 (an unwired duplicate of `playback.hardwareDecoding`) and `media.proresHardwareEncoding`
@@ -78,7 +79,9 @@ Removed from the schema in phase 1 (keys still load from old files): `media.hard
 
 The page holds the decoding settings that work today, moved here from Playback in the Qt window
 (same keys, `playback.hardwareDecoding`, `playback.nvdecCudaArray` (NVDEC output into CUDA arrays,
-CFA4-NVDEC-CUARRAY-001; off by default) and `playback.draftDecode`), and a read-only "On this
+CFA4-NVDEC-CUARRAY-001; off by default), `playback.gpuInterop` (keep decoded pictures on the GPU:
+NVDEC hands the GPU compositor its pictures in GPU memory where both run on the same NVIDIA card,
+CFA4-GPU-INTEROP-001; off by default) and `playback.draftDecode`), and a read-only "On this
 machine" table with the hardware decoder, the GStreamer backend and one row per codec. When no
 hardware decoder is found the page says which vendor driver to install; CFA4 never installs
 drivers itself. Reset Page is off on the Qt-only pages: their keys belong to engine categories

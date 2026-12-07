@@ -73,7 +73,13 @@ results. This oracle is separate from the product's supplementary FFmpeg backend
   `aac`, `opus` and `h264enc` oracles generate small per-test signals on demand and are not part of
   the matrix.
 - Fixture sources are synthetic: `testsrc2`, `mandelbrot`, SMPTE bars, noise and fades, sine tones.
-  H.264 and HEVC fixtures need ffmpeg built with libx264 and libx265. The VP9 and
+  H.264 and HEVC fixtures need libx264 and libx265. They are patent-restricted: CFA4's FFmpeg never
+  contains them (docs/licensing.md §7; Ubuntu installs them at the user's own risk, `cfa4-restricted-extras`),
+  so the tests whose fixtures need them print `SKIPPED` without them, even with `CFA4_REQUIRE_ORACLES=1`
+  (`cfa4_testkit::RESTRICTED_ENCODERS`, `encoders_or_skip`, `fixture_encoders_or_skip`). A test that must run
+  on every run, like the hardware-decoding fallback (`crates/platform/tests/fallback.rs`, ADR 0001), takes
+  its H.264 and HEVC streams from CFA4's own encoders instead (`cfa4-h264enc`, the `cfa4-hevc` encoder),
+  with ffmpeg supplying only the source pictures. The VP9 and
   AV1 fixtures (libvpx-vp9, libaom-av1; 360p, 1080p, 2160p, hidden alt-ref frames, two GOPs) need an ffmpeg with those encoders.
 - IMF packages (`crates/export/src/imf_tests.rs`) have two optional oracles that never run in CI:
   `CFA4_IMF_SCHEMAS` (a folder of the SMPTE XML schemas, checked with `xmllint`) and
@@ -353,6 +359,7 @@ engine behaviour without a window.
 | Export to H.264 + AAC on the CPU (1080p clip through `file.exportMedia`, wall time per run, `--keep out.mp4` to compare files) | `cargo run --release -p cfa4-engine --example bench_export -- --runs 7` |
 | Decode a real file through the media stack | `cargo run --release -p cfa4-cli -- bench-decode file.mp4 --frames 120` (`--hash`: SHA-256 of the decoded samples, to compare decoders bit for bit) |
 | CUDA ↔ Vulkan interop feasibility (NVIDIA; CFA4-GPU-INTEROP-001 M0) | `cargo run --release -p cfa4-cli -- gpu-interop-probe file.mp4 --frames 8` (one file); on the reference machine `bash scripts/dev/probe-gpu-interop.sh` writes `docs/audit/gpu-interop-probe-<time>.md` |
+| Decoded pictures kept on the GPU vs through the host (NVIDIA; CFA4-GPU-INTEROP-001 N3/N6) | on the reference machine `bash scripts/dev/measure-gpu-interop.sh [--identity-only]` writes `docs/audit/gpu-interop-{identity,measure}-<time>.md`; by hand: `cfa4-cli run` with `prefs.set` `playback.gpuInterop`, `file.import`, `file.newSequenceFromClip`, `file.exportMedia` (`"settings":{"gpuRendering":"auto"}`), `perf.stats` (`decode.hardware.gpuInterop`) |
 | Coding-tool coverage of the fixtures | `cargo test --release -p cfa4-h264 --test conformance coverage_report -- --ignored --nocapture` (same for `hevc`) |
 | **Whole-app suite**: decode fps per codec, playback, scrubbing, timeline UI, export, project save/open, peak RSS | `cargo xtask bench` ([performance.md](performance.md)) |
 

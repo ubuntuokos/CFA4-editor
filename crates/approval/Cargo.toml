@@ -1,0 +1,15 @@
+[package]
+name = "cfa4-approval"
+description = "CFA4 approval core and timeline adapter contract (layer L2): approval states and ledger, approved-only token, review baseline and Tack, agent session contract, contact-sheet data, timeline adapter interface; pure logic, no UI, no database"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

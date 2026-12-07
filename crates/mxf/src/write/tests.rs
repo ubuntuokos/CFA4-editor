@@ -421,6 +421,100 @@ fn dcinema_picture_track_file() {
     }
 }
 
+/// SD-04: the stereoscopic sample rate is twice the edit rate, reduced first.
+#[test]
+fn stereoscopic_rate_is_doubled_in_lowest_terms() {
+    let mut ids = PackageIds::from_seed("dcp-3d-rate", "Reel 1");
+    ids.file = Umid::dcinema([0x14; 16]);
+    let mut pd = PictureDesc::dcinema(3, 1998, 1080);
+    pd.stereo = true;
+    // an unreduced 24 fps edit rate must still give 48/1, not a saturated value
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(1_200_000_000, 50_000_000), ids.clone());
+    cfg.picture = Some(pd.clone());
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+    w.push_picture(&j2k_like(1), FrameInfo::intra()).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let sr48: Vec<u8> = [48i32.to_be_bytes(), 1i32.to_be_bytes()].concat();
+    assert!(f.windows(8).any(|w| w == sr48.as_slice()), "sample rate 48/1");
+    // an odd numerator near the limit with an even denominator is still representable (halve the denominator)
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(1_500_000_001, 62_500_000), ids.clone());
+    cfg.picture = Some(pd.clone());
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+    w.push_picture(&j2k_like(1), FrameInfo::intra()).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let big: Vec<u8> = [1_500_000_001i32.to_be_bytes(), 31_250_000i32.to_be_bytes()].concat();
+    assert!(f.windows(8).any(|w| w == big.as_slice()), "sample rate 1500000001/31250000");
+    // a rate that cannot be doubled is refused, not written wrong
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(i32::MAX, 1), ids);
+    cfg.picture = Some(pd);
+    assert!(MxfWriter::new(Cursor::new(Vec::new()), cfg).is_err());
+}
+
+/// SD-04: a stereoscopic picture track file (ST 429-10): left and right frames alternate, a pair
+/// per edit unit with no fill between them; the descriptor's sample rate is twice the edit rate
+/// and it references the Stereoscopic Picture Sub-Descriptor (set kind 63h).
+#[test]
+fn dcinema_stereoscopic_picture_track_file() {
+    let mut ids = PackageIds::from_seed("dcp-3d", "Reel 1");
+    ids.file = Umid::dcinema([0x13; 16]);
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(24, 1), ids);
+    let mut pd = PictureDesc::dcinema(3, 1998, 1080);
+    pd.stereo = true;
+    cfg.picture = Some(pd);
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg.clone()).unwrap();
+    // 5 pairs: left = j2k_like(2i), right = j2k_like(2i + 1)
+    for i in 0..10 {
+        w.push_picture(&j2k_like(i), FrameInfo::intra()).unwrap();
+    }
+    let f = w.finish().unwrap().into_inner();
+    let m = open(&f).unwrap();
+    assert!(m.warnings.is_empty(), "{:?}", m.warnings);
+    let t = &m.tracks[0];
+    assert_eq!(t.codec, Codec::Jpeg2000);
+    assert_eq!(t.edit_rate, Rational::new(24, 1));
+    assert_eq!(t.duration, Some(5), "edit units are left/right pairs");
+    assert_eq!(t.samples.len(), 10, "one frame per KLV element: what a reader of ST 429-10 counts");
+    for i in 0..10 {
+        assert_eq!(m.read_sample(&f, 0, i).unwrap(), j2k_like(i));
+    }
+    // the sample rate (0x3001) of the descriptor: 48/1; the edit rate of the tracks stays 24/1
+    let rat = |n: i32, d: i32| [&[0x30, 0x01, 0x00, 0x08][..], &n.to_be_bytes(), &d.to_be_bytes()].concat();
+    assert!(f.windows(12).any(|w| w == rat(48, 1).as_slice()), "SampleRate 48/1");
+    // the Stereoscopic Picture Sub-Descriptor set key (Annex A, Table A.3)
+    let key = [0x06, 0x0E, 0x2B, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0D, 0x01, 0x01, 0x01, 0x01, 0x01, 0x63, 0x00];
+    assert_eq!(f.windows(16).filter(|w| *w == key).count(), 1);
+    // essence: L1 R1 L2 R2 … back to back, left first: the right frame's picture element key
+    // follows the left value directly (no fill item), then its BER length and value
+    let at = |needle: &[u8]| f.windows(needle.len()).position(|w| w == needle).unwrap();
+    let element = [0x06, 0x0E, 0x2B, 0x34, 0x01, 0x02, 0x01, 0x01, 0x0D, 0x01, 0x03, 0x01, 0x15];
+    for i in 0..5 {
+        let (l, r) = (j2k_like(2 * i), j2k_like(2 * i + 1));
+        let (pl, pr) = (at(&l), at(&r));
+        let end = pl + l.len();
+        assert_eq!(&f[end..end + 13], &element, "pair {i}: the right frame's key follows the left value");
+        assert!(pr > end + 16 && pr - (end + 16) <= 9, "pair {i}: only the BER length between key and value");
+    }
+    // a left frame without its right frame is an error, not a half pair
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg.clone()).unwrap();
+    for i in 0..3 {
+        w.push_picture(&j2k_like(i), FrameInfo::intra()).unwrap();
+    }
+    assert!(w.finish().is_err());
+    // only D-Cinema JPEG 2000 X'Y'Z' can be stereoscopic
+    let mut op1a = cfg.clone();
+    op1a.pattern = Pattern::Op1a;
+    assert!(MxfWriter::new(Cursor::new(Vec::new()), op1a).is_err());
+    for cut in (0..f.len()).step_by(89) {
+        if let Ok(m) = open(&f[..cut]) {
+            for i in 0..m.tracks.first().map_or(0, |t| t.samples.len()) {
+                let _ = m.read_sample(&f[..cut], 0, i);
+            }
+        }
+    }
+}
+
 /// #115: a D-Cinema sound track file (ST 429-3): 5.1 + HI/VI (8 channels), 24-bit 48 kHz,
 /// frame-wrapped, ChannelAssignment config 1.
 #[test]

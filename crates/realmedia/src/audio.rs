@@ -93,8 +93,34 @@ fn fourcc_of(b: &[u8]) -> [u8; 4] {
     f
 }
 
+/// RealAudio Lossless: the type-specific data is the decoder's `LSD:` block itself (version,
+/// channels and sample rate at fixed offsets); the packets are not interleaved.
+fn parse_lsd(d: &[u8]) -> Result<AudioInfo> {
+    if d.len() < 24 || d.len() > MAX_EXTRADATA {
+        return Err(Error::Invalid("RALF codec data"));
+    }
+    Ok(AudioInfo {
+        version: u16::from_be_bytes([d[4], d[5]]),
+        fourcc: *b"LSD:",
+        flavor: 0,
+        sample_rate: u32::from_be_bytes([d[12], d[13], d[14], d[15]]),
+        channels: u16::from_be_bytes([d[8], d[9]]),
+        bytes_per_minute: 0,
+        coded_framesize: 0,
+        sub_packet_h: 0,
+        audio_framesize: 0,
+        sub_packet_size: 0,
+        block_align: 0,
+        interleaver: Interleaver::Int0,
+        extradata: d.to_vec(),
+    })
+}
+
 /// `rm_read_audio_stream_info` on a stream's type-specific data (starting with `.ra\xfd`).
 pub fn parse_audio_info(codec_data: &[u8]) -> Result<AudioInfo> {
+    if codec_data.starts_with(b"LSD:") {
+        return parse_lsd(codec_data);
+    }
     let mut r = Rd { d: codec_data, p: 0 };
     if r.bytes(4)? != b".ra\xfd" {
         return Err(Error::Invalid("not a RealAudio header"));

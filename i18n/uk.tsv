@@ -4988,6 +4988,8 @@
 	Trail	Слід
 	Use gestures in the window	Жести у вікні
 	DVD-Video folder (VIDEO_TS)	Папка DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Папка Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Папка Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Папка DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфне, 6 Mbps, GOP 15, AC-3 192 kbps, розділи з маркерів розділів послідовності
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5018,6 +5020,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	Вимк.: кодування за SMPTE ST 2019-1. Увімк.: кодування так, як FFmpeg записує DNx, для інструментів на основі FFmpeg.
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	Виведення NVDEC у масиви CUDA (драйвер NVIDIA 610 або новіший)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	Виведення NVDEC у масиви CUDA: декодер NVIDIA записує кожен кадр безпосередньо в масив CUDA. Використовується лише там, де це дозволяють драйвер (610 або новіший) і потік; інакше, а також якщо налаштування не вдалося, NVDEC працює як раніше.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	Залишати декодовані кадри на GPU (NVIDIA, рендеринг на GPU)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	Залишати декодовані кадри на GPU: коли рендеринг на GPU виконується на тій карті NVIDIA, що декодує, кожен апаратно декодований кадр потрапляє до рендерера в пам'яті GPU, а не через системну пам'ять. Де це неможливо (інший GPU, немає вільної пам'яті GPU, помилка), декодування працює як раніше.
 	Average	Середнє
 	Preserve Luminance	Зберегти яскравість
 	Spill Suppress	Придушення розливу кольору
@@ -5180,3 +5184,70 @@
 	{count} segments written and verified	Сегментів записано та перевірено: {count}
 	{count} subclips made from the segments	Підкліпів створено із сегментів: {count}
 	{name} ({frames} frames)	{name} (кадрів: {frames})
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-бітний DSD на 2,8224 МГц (частота SACD)
+	Pulldown (3:2)	Пулдаун (3:2)
+	Soft (23.976 fps film)	М'який (плівка 23,976 кадр/с)
+	DVD menu	Меню DVD
+	Menu title	Назва меню
+	Chapter menu	Меню розділів
+	System	Система
+	Locations	Розташування
+	External Programs	Зовнішні програми
+	Projects start in	Проєкти відкриваються в
+	Projects folder	Тека проєктів
+	Import starts in	Імпорт починається в
+	Import folder	Тека імпорту
+	Export starts in	Експорт починається в
+	Export folder	Тека експорту
+	Capture folder	Тека запису
+	Temporary files folder	Тека тимчасових файлів
+	Last used folder	Остання використана тека
+	Pinned folder	Закріплена тека
+	Next to the project	Поруч із проєктом
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Порожня тека означає типове значення: поруч із проєктом для записів, тека кешу для тимчасових файлів.
+	Image editor	Редактор зображень
+	Audio editor	Редактор звуку
+	Animation editor	Редактор анімації
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Редагувати оригінал» відкриває файл у програмі для його типу. Порожній шлях означає типову програму системи.
+	System default	Типова в системі
+	Find in PATH	Знайти в PATH
+	Choose a program	Вибрати програму
+	Not found	Не знайдено
+	Found	Знайдено
+	This folder does not exist; the dialog starts in its own folder.	Цієї теки немає; діалог починається у власній теці.
+	Project Defaults	Типові параметри проєкту
+	New sequence preset	Пресет нової послідовності
+	Audio sample rate (Hz)	Частота дискретизації звуку (Гц)
+	Master channels	Головні канали
+	Video tracks	Відеодоріжки
+	Audio tracks	Аудіодоріжки
+	Preview codec	Кодек попереднього перегляду
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова послідовність починається з цих значень. Наявні послідовності та відкриті файли проєктів не змінюються.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

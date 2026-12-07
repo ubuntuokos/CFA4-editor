@@ -73,6 +73,7 @@ pub mod mkv;
 pub mod mobiclip;
 pub mod mp4;
 pub mod mpeg;
+pub mod msmpeg4;
 pub mod msvideo;
 pub mod mve;
 pub mod mxf;
@@ -153,7 +154,7 @@ impl From<CodecError> for cfa4_media::MediaError {
 }
 
 /// Our own (pure-Rust) decoders, in the order they are tried.
-const BUILTIN_FACTORIES: [VideoDecoderFactory; 33] = [
+const BUILTIN_FACTORIES: [VideoDecoderFactory; 36] = [
     video::h264_factory,
     video::hevc_factory,
     video::vp8_factory,
@@ -176,6 +177,7 @@ const BUILTIN_FACTORIES: [VideoDecoderFactory; 33] = [
     lagarith::lagarith_factory,
     svq3::svq3_factory,
     svq1::svq1_factory,
+    msmpeg4::msmpeg4_factory,
     indeo45::indeo45_factory,
     msvideo::msvideo_factory,
     indeo3::indeo3_factory,
@@ -185,6 +187,8 @@ const BUILTIN_FACTORIES: [VideoDecoderFactory; 33] = [
     magicyuv::magicyuv_factory,
     evc::evc_factory,
     cavs::cavs_factory,
+    avs2::avs2_factory,
+    avs3::avs3_factory,
     j2k::j2k_factory,
     realmedia::realvideo_factory,
 ];
@@ -294,6 +298,7 @@ fn reader_registry() -> &'static RwLock<Vec<cfa4_media::ReaderOpener>> {
             avi::reader_opener,
             dif::reader_opener,
             av2::reader_opener,
+            audio::dsd_reader_guard,
         ])
     })
 }

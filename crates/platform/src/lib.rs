@@ -30,7 +30,7 @@
 #[cfg_attr(not(all(target_os = "linux", target_pointer_width = "64")), allow(dead_code))]
 mod annexb;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-mod biplanar;
+use cfa4_frame::biplanar;
 pub mod cursor;
 pub mod hybrid;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]

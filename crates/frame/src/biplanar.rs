@@ -2,12 +2,12 @@
 //! words) as read back from a decoder surface, into the planar [`PixelData::Yuv8`] /
 //! [`PixelData::Yuv16`] frames the rest of CFA4 uses. Safe code, tested on every target.
 //!
-//! This is the one place the hardware decoders copy pixels (surface to these planes). A zero-copy
-//! path would replace it, not the decoder around it.
+//! The hardware decoders read their surfaces back through it (`cfa4_platform`), and a GPU picture
+//! (CFA4-GPU-INTEROP-001) downloads through it, so both host copies are the same bit for bit.
 
 use std::sync::Arc;
 
-use cfa4_frame::{Chroma, PixelData, VideoFrame, pool};
+use crate::{Chroma, PixelData, VideoFrame, pool};
 
 /// A mapped biplanar surface: a luma plane followed by interleaved chroma, `stride` bytes per row.
 pub struct Biplanar<'a> {

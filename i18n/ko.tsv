@@ -4999,6 +4999,8 @@
 	Trail	궤적
 	Use gestures in the window	창에서 제스처 사용
 	DVD-Video folder (VIDEO_TS)	DVD-Video 폴더 (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc 폴더 (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc 폴더
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video 폴더 (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 아나모픽, 6 Mbps, GOP 15, AC-3 192 kbps, 시퀀스의 챕터 마커로 챕터 생성
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5029,6 +5031,8 @@
 	Off: coded by SMPTE ST 2019-1. On: coded as FFmpeg writes DNx, for tools built on FFmpeg.	끔: SMPTE ST 2019-1에 따라 인코딩합니다. 켬: FFmpeg가 DNx를 쓰는 방식으로 인코딩합니다(FFmpeg 기반 도구용).
 	NVDEC output into CUDA arrays (NVIDIA driver 610 or newer)	CUDA 배열로 NVDEC 출력(NVIDIA 드라이버 610 이상)
 	NVDEC output into CUDA arrays: NVIDIA's decoder writes each picture straight into a CUDA array. It is used only where the driver (610 or newer) and the stream allow it; otherwise, and if setting it up fails, NVDEC works as before.	CUDA 배열로 NVDEC 출력: NVIDIA 디코더가 각 그림을 CUDA 배열에 바로 씁니다. 드라이버(610 이상)와 스트림이 허용하는 경우에만 사용되며, 그렇지 않거나 설정에 실패하면 NVDEC는 이전처럼 동작합니다.
+	Keep decoded pictures on the GPU (NVIDIA, GPU rendering)	디코딩된 이미지를 GPU에 유지 (NVIDIA, GPU 렌더링)
+	Keep decoded pictures on the GPU: when GPU rendering runs on the NVIDIA card that decodes, each hardware-decoded picture goes to the renderer in GPU memory instead of through system memory. Where it cannot (another GPU, no free GPU memory, an error), decoding works as before.	디코딩된 이미지를 GPU에 유지: GPU 렌더링이 디코딩하는 NVIDIA 카드에서 실행되면, 하드웨어로 디코딩된 각 이미지는 시스템 메모리를 거치지 않고 GPU 메모리에서 렌더러로 전달됩니다. 그럴 수 없는 경우(다른 GPU, 사용 가능한 GPU 메모리 없음, 오류) 디코딩은 이전처럼 작동합니다.
 	Average	평균
 	Preserve Luminance	휘도 유지
 	Spill Suppress	스필 억제
@@ -5191,3 +5195,70 @@
 	{count} segments written and verified	기록 및 검증한 세그먼트: {count}
 	{count} subclips made from the segments	세그먼트에서 만든 서브클립: {count}
 	{name} ({frames} frames)	{name}({frames} 프레임)
+	DSD (DSF)	DSD (DSF)
+	DSD64 (DSF)	DSD64 (DSF)
+	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, 스테레오 1비트 DSD, 2.8224 MHz (SACD 레이트)
+	Pulldown (3:2)	풀다운 (3:2)
+	Soft (23.976 fps film)	소프트 (23.976 fps 필름)
+	DVD menu	DVD 메뉴
+	Menu title	메뉴 제목
+	Chapter menu	챕터 메뉴
+	System	시스템
+	Locations	위치
+	External Programs	외부 프로그램
+	Projects start in	프로젝트 시작 위치
+	Projects folder	프로젝트 폴더
+	Import starts in	가져오기 시작 위치
+	Import folder	가져오기 폴더
+	Export starts in	내보내기 시작 위치
+	Export folder	내보내기 폴더
+	Capture folder	캡처 폴더
+	Temporary files folder	임시 파일 폴더
+	Last used folder	마지막으로 사용한 폴더
+	Pinned folder	고정된 폴더
+	Next to the project	프로젝트 옆
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	폴더가 비어 있으면 기본값입니다. 캡처는 프로젝트 옆, 임시 파일은 캐시 폴더를 사용합니다.
+	Image editor	이미지 편집기
+	Audio editor	오디오 편집기
+	Animation editor	애니메이션 편집기
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	원본 편집은 파일을 그 형식에 맞는 프로그램으로 엽니다. 경로가 비어 있으면 시스템 기본 프로그램을 사용합니다.
+	System default	시스템 기본값
+	Find in PATH	PATH에서 찾기
+	Choose a program	프로그램 선택
+	Not found	찾을 수 없음
+	Found	찾음
+	This folder does not exist; the dialog starts in its own folder.	이 폴더가 없습니다. 대화 상자는 자체 폴더에서 시작합니다.
+	Project Defaults	프로젝트 기본값
+	New sequence preset	새 시퀀스 프리셋
+	Audio sample rate (Hz)	오디오 샘플링 레이트 (Hz)
+	Master channels	마스터 채널
+	Video tracks	비디오 트랙
+	Audio tracks	오디오 트랙
+	Preview codec	미리보기 코덱
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	새 시퀀스는 이 값으로 시작합니다. 기존 시퀀스와 열려 있는 프로젝트 파일은 바뀌지 않습니다.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

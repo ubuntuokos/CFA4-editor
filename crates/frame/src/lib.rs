@@ -7,10 +7,13 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod biplanar;
 pub mod convert;
+pub mod gpu;
 pub mod pool;
 pub mod side;
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use cfa4_color::{ColorInfo, DecodeTable, Matrix, Range, linear_to_srgb_u8, normalize_c, normalize_y, srgb_u8_to_linear_table, to_linear, ycbcr_to_rgb};
@@ -63,6 +66,10 @@ pub enum PixelData {
     /// planes in R, G, B order, optional straight alpha. The frame's transfer and primaries apply;
     /// its matrix and range do not (every code is full range).
     Rgb16 { planes: [Arc<Vec<u16>>; 3], bits: u32, alpha: Option<Arc<Vec<u16>>> },
+    /// Planar-equivalent Y'CbCr that lives in GPU memory (CFA4-GPU-INTEROP-001): the GPU
+    /// compositor samples it in place; everything else works on [`VideoFrame::host`], the planar
+    /// host copy ([`PixelData::Yuv8`] / [`PixelData::Yuv16`]) downloaded on first use.
+    Gpu(gpu::GpuFrame),
 }
 
 /// How the two fields of an interlaced picture are ordered in time.
@@ -197,6 +204,20 @@ fn row_extent<T>(row: &[T], on: impl Fn(&T) -> bool) -> Option<(usize, usize)> {
 }
 
 impl VideoFrame {
+    /// This frame with its samples in host memory: itself, or for a GPU picture
+    /// ([`PixelData::Gpu`]) the downloaded planar copy. Never returns a GPU picture: when the
+    /// download fails the picture is black (logged), so no consumer has to handle one.
+    pub fn host(&self) -> Cow<'_, VideoFrame> {
+        let PixelData::Gpu(g) = &self.data else {
+            return Cow::Borrowed(self);
+        };
+        let data = g.host().cloned().unwrap_or_else(|| {
+            log::warn!("a {}x{} GPU picture could not be read back; using black", self.width, self.height);
+            black_yuv(self.width as usize, self.height as usize, g.chroma, g.bits, self.color.range)
+        });
+        Cow::Owned(VideoFrame { data, ..self.clone() })
+    }
+
     pub fn rgba8(width: u32, height: u32, data: Vec<u8>) -> Self {
         debug_assert_eq!(data.len(), (width * height * 4) as usize);
         Self { width, height, data: PixelData::Rgba8(Arc::new(data)), color: ColorInfo::SRGB_FULL, par: (1, 1), pts: Tick::ZERO, layout: Default::default() }
@@ -220,26 +241,55 @@ impl VideoFrame {
             PixelData::Yuv8 { chroma, .. } => format!("YUV {} 8-bit", chroma.label()),
             PixelData::Yuv16 { chroma, bits, .. } => format!("YUV {} {bits}-bit", chroma.label()),
             PixelData::Rgb16 { bits, alpha, .. } => format!("{} {bits}-bit", if alpha.is_some() { "RGBA" } else { "RGB" }),
+            PixelData::Gpu(g) => format!("YUV {} {}-bit (GPU)", g.chroma.label(), g.bits),
         }
     }
 
     /// Approximate memory footprint in bytes (for caches).
+    /// A GPU picture counts its host copy once downloaded, its GPU memory not at all
+    /// ([`gpu::GpuFrame::gpu_bytes`] has that).
     pub fn byte_size(&self) -> usize {
+        data_bytes(&self.data)
+    }
+
+    /// What holding the frame costs a cache, in bytes, the same for as long as the frame lives:
+    /// [`Self::byte_size`], but a GPU picture counts its GPU memory (which is at least what its
+    /// host copy takes, whether that is downloaded yet or not), so evicting it frees what storing
+    /// it charged.
+    pub fn cache_bytes(&self) -> usize {
         match &self.data {
+            PixelData::Gpu(g) => g.gpu_bytes(),
+            _ => self.byte_size(),
+        }
+    }
+}
+
+/// Host bytes of pixel data (see [`VideoFrame::byte_size`]).
+fn data_bytes(data: &PixelData) -> usize {
+    {
+        match data {
             PixelData::Rgba8(d) => d.len(),
             PixelData::RgbaF32(d) => d.len() * 4,
             PixelData::Yuv8 { planes, alpha, .. } => planes.iter().map(|p| p.len()).sum::<usize>() + alpha.as_ref().map_or(0, |a| a.len()),
             PixelData::Yuv16 { planes, alpha, .. } | PixelData::Rgb16 { planes, alpha, .. } => {
                 (planes.iter().map(|p| p.len()).sum::<usize>() + alpha.as_ref().map_or(0, |a| a.len())) * 2
             }
+            PixelData::Gpu(g) if g.is_downloaded() => g.host().map_or(0, data_bytes),
+            PixelData::Gpu(_) => 0,
         }
     }
+}
 
+impl VideoFrame {
     /// A planar Y'CbCr frame reduced by `n` (2, 4, 8…) in each direction: every sample (luma,
     /// chroma at its own resolution, alpha) is the rounded mean of an `n`×`n` block, chroma format
     /// and bit depth unchanged. Reduced-resolution playback hands the GPU this instead of the full
     /// picture (a quarter / sixteenth of the upload). None for RGBA frames or `n` < 2.
     pub fn box_decimated(&self, n: usize) -> Option<VideoFrame> {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().box_decimated(n);
+        }
         let n = self.bounded_decimation(n);
         if n < 2 {
             return None;
@@ -281,7 +331,7 @@ impl VideoFrame {
                 bits: *bits,
                 alpha: alpha.as_ref().map(|a| Arc::new(box_plane(a, w, h, ow, oh, n))),
             },
-            PixelData::Rgba8(_) | PixelData::RgbaF32(_) => return None,
+            PixelData::Rgba8(_) | PixelData::RgbaF32(_) | PixelData::Gpu(_) => return None,
         };
         Some(VideoFrame { width: ow as u32, height: oh as u32, data, color: self.color, par: self.par, pts: self.pts, layout: self.layout })
     }
@@ -294,6 +344,7 @@ impl VideoFrame {
         let (w, h) = (self.width as usize, self.height as usize);
         let (sx, sy) = match &self.data {
             PixelData::Yuv8 { chroma, .. } | PixelData::Yuv16 { chroma, .. } => chroma.shifts(),
+            PixelData::Gpu(g) => g.chroma.shifts(),
             PixelData::Rgba8(_) | PixelData::RgbaF32(_) | PixelData::Rgb16 { .. } => (0, 0),
         };
         let (mx, my) = ((1usize << sx) - 1, (1usize << sy) - 1);
@@ -306,6 +357,11 @@ impl VideoFrame {
             (r.x >> sx, r.y >> sy, r.w.div_ceil(1 << sx).min(cw - (r.x >> sx).min(cw)), r.h.div_ceil(1 << sy).min(ch - (r.y >> sy).min(ch)))
         };
         let data = match &self.data {
+            // a GPU picture stays on the GPU where its backend can cut it, else its host copy is cut
+            PixelData::Gpu(g) => match g.picture().cropped(r.x as u32, r.y as u32, r.w as u32, r.h as u32) {
+                Some(p) => PixelData::Gpu(gpu::GpuFrame::new(p, g.chroma, g.bits)),
+                None => return self.host().cropped(region),
+            },
             PixelData::Rgba8(d) => PixelData::Rgba8(Arc::new(crop_plane(d, w, h, 4, r))),
             PixelData::RgbaF32(d) => PixelData::RgbaF32(Arc::new(crop_plane(d, w, h, 4, r))),
             PixelData::Yuv8 { planes, chroma, alpha } => {
@@ -351,12 +407,17 @@ impl VideoFrame {
     /// or three-quarter turn (its half-width chroma would become half-height, which has no
     /// [`Chroma`] variant). The pixel aspect ratio follows the turn.
     pub fn rotated(&self, quarter_turns: u8) -> VideoFrame {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().rotated(quarter_turns);
+        }
         let q = quarter_turns % 4;
         if q == 0 {
             return self.clone();
         }
         let (w, h) = (self.width as usize, self.height as usize);
         let data = match &self.data {
+            PixelData::Gpu(_) => return self.host().rotated(quarter_turns),
             PixelData::Rgba8(d) => PixelData::Rgba8(Arc::new(rotate_plane(d, w, h, 4, q))),
             PixelData::RgbaF32(d) => PixelData::RgbaF32(Arc::new(rotate_plane(d, w, h, 4, q))),
             PixelData::Yuv8 { planes, chroma, alpha } => {
@@ -436,6 +497,10 @@ impl VideoFrame {
     /// code pair as the float conversion does (at full size already as bytes); G' goes through the
     /// table of its quantised signal.
     pub fn to_opaque_srgb8(&self, n: usize) -> Option<Vec<u8>> {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().to_opaque_srgb8(n);
+        }
         let PixelData::Yuv8 { planes, chroma, alpha: None } = &self.data else { return None };
         let (w, h) = (self.width as usize, self.height as usize);
         let (sx, sy) = chroma.shifts();
@@ -500,6 +565,10 @@ impl VideoFrame {
     /// Convert the rectangle `r` (inside the decimated picture) into `out`, which must hold exactly
     /// `r.w * r.h * 4` floats; every one of them is written.
     fn convert_region(&self, n: usize, decode: Option<&DecodeTable>, r: Region, out: &mut [f32]) {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().convert_region(n, decode, r, out);
+        }
         let (w, h) = (self.width as usize, self.height as usize);
         if r.w == 0 || r.h == 0 || out.len() != r.w * r.h * 4 {
             return;
@@ -531,6 +600,7 @@ impl VideoFrame {
         };
         let inv = 1.0 / (n as f32 * n as f32);
         match &self.data {
+            PixelData::Gpu(_) => self.host().convert_region(n, decode, r, out),
             PixelData::RgbaF32(d) => {
                 out.par_chunks_mut(r.w * 4).enumerate().for_each(|(ry, row)| {
                     let oy = r.y + ry;
@@ -735,6 +805,10 @@ impl VideoFrame {
     /// or its alpha is not stored as integers), so nothing can be skipped. Pixels outside the
     /// rectangle have alpha exactly 0 and, in the premultiplied conversion, colour 0 as well.
     pub fn alpha_region(&self, n: usize) -> Option<Region> {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().alpha_region(n);
+        }
         let n = self.bounded_decimation(n);
         let (w, h) = (self.width as usize, self.height as usize);
         let px = w.checked_mul(h)?;
@@ -770,6 +844,10 @@ impl VideoFrame {
 
     /// Convert to straight-alpha sRGB RGBA8 for display (fast paths for 8-bit sources).
     pub fn to_rgba8(&self) -> Vec<u8> {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().to_rgba8();
+        }
         let (w, h) = (self.width as usize, self.height as usize);
         match &self.data {
             PixelData::Rgba8(d) => d.as_ref().clone(),
@@ -815,6 +893,10 @@ impl VideoFrame {
 
     /// Luma plane (8-bit, for scopes/thumbnails analysis).
     pub fn luma8(&self) -> Vec<u8> {
+        if let PixelData::Gpu(_) = &self.data {
+            // a GPU picture: its host copy (never a GPU picture again)
+            return self.host().luma8();
+        }
         match &self.data {
             PixelData::Yuv8 { planes, .. } => planes[0].as_ref().clone(),
             _ => self.to_rgba8().as_chunks::<4>().0.iter().map(|p| (0.2126 * p[0] as f32 + 0.7152 * p[1] as f32 + 0.0722 * p[2] as f32) as u8).collect(),
@@ -891,6 +973,22 @@ pub fn default_matrix(width: u32, height: u32) -> Matrix {
 }
 
 /// `n`×`n` box mean of a `w`×`h` plane into `ow`×`oh` (blocks clamped at the right / bottom).
+/// A black planar Y'CbCr picture (luma at the range's black, chroma at neutral).
+fn black_yuv(w: usize, h: usize, chroma: Chroma, bits: u32, range: Range) -> PixelData {
+    let (sx, sy) = chroma.shifts();
+    let (cw, ch) = (w.div_ceil(1 << sx), h.div_ceil(1 << sy));
+    let bits = bits.clamp(8, 16);
+    let y = if range == Range::Limited { 16u32 << (bits - 8) } else { 0 };
+    let c = 1u32 << (bits - 1);
+    if bits == 8 {
+        let plane = |n: usize, v: u32| Arc::new(vec![v as u8; n]);
+        PixelData::Yuv8 { planes: [plane(w * h, y), plane(cw * ch, c), plane(cw * ch, c)], chroma, alpha: None }
+    } else {
+        let plane = |n: usize, v: u32| Arc::new(vec![v as u16; n]);
+        PixelData::Yuv16 { planes: [plane(w * h, y), plane(cw * ch, c), plane(cw * ch, c)], chroma, bits, alpha: None }
+    }
+}
+
 fn box_plane<T: Copy + Into<u32> + TryFrom<u32> + Send + Sync + Default>(src: &[T], w: usize, h: usize, ow: usize, oh: usize, n: usize) -> Vec<T> {
     let mut out = vec![T::default(); ow * oh];
     if w == 0 || h == 0 || src.len() < w * h {

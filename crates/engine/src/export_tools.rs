@@ -120,7 +120,7 @@ pub(crate) fn parse_file_for_tests(bytes: &[u8]) -> std::result::Result<(), Stri
 }
 
 fn parse_file(bytes: &[u8]) -> std::result::Result<PresetFile, String> {
-    let f: PresetFile = serde_json::from_slice(bytes).map_err(|e| format!("not an export preset file: {e}"))?;
+    let mut f: PresetFile = serde_json::from_slice(bytes).map_err(|e| format!("not an export preset file: {e}"))?;
     if !cfa4_project::legacy::format_matches(&f.format, FILE_FORMAT) {
         return Err(format!("not an export preset file (format `{}`)", f.format));
     }
@@ -129,6 +129,12 @@ fn parse_file(bytes: &[u8]) -> std::result::Result<PresetFile, String> {
     }
     if let Some(p) = f.presets.iter().find(|p| p.name.trim().is_empty()) {
         return Err(format!("a preset has no name ({:?})", p.category));
+    }
+    // Store the canonical 3D layout id, so an alias (`sbs`, `2d`) reads back the same everywhere.
+    for p in &mut f.presets {
+        if let Some(st) = cfa4_export::DcpStereo::from_name(&p.settings.dcp_stereo) {
+            p.settings.dcp_stereo = st.id().to_string();
+        }
     }
     Ok(f)
 }
@@ -224,6 +230,11 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let known = serde_json::to_value(&settings).map_err(|e| EngineError::Other(e.to_string()))?;
         if let Some(path) = unknown_key(&known, patch, "") {
             return Err(bad(cmd, format!("settings: unknown key `{path}` (see export.presets.get for the settings' keys)")));
+        }
+        // the nested `settings` path takes the value as written: store the canonical 3D layout id
+        // (`sbs` → `side-by-side`); an unknown name stays and is refused by the export's validation
+        if let Some(st) = cfa4_export::DcpStereo::from_name(&settings.dcp_stereo) {
+            settings.dcp_stereo = st.id().to_string();
         }
     }
     // flat overrides (the original file.exportMedia parameters and a few common ones)
@@ -356,8 +367,18 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         }
     }
     if let Some(v) = str_p(p, "mpeg2Container") {
-        let c = cfa4_export::Mpeg2Container::from_name(v).ok_or_else(|| bad(cmd, "mpeg2Container: ps | ts | m2ts | es | dvd"))?;
+        let c = cfa4_export::Mpeg2Container::from_name(v).ok_or_else(|| bad(cmd, "mpeg2Container: ps | ts | m2ts | es | dvd | bdmv"))?;
         settings.mpeg2_container = c.id().to_string();
+    }
+    if let Some(v) = str_p(p, "dvdPulldown") {
+        settings.dvd_pulldown = match v {
+            "off" | "" => String::new(),
+            "soft" => "soft".into(),
+            _ => return Err(bad(cmd, "dvdPulldown: off | soft")),
+        };
+    }
+    if let Some(v) = p.get("dvdMenu") {
+        settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
@@ -373,6 +394,10 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "dcpAspect") {
         let a = cfa4_export::DcpAspect::from_name(v).ok_or_else(|| bad(cmd, "dcpAspect: flat | scope | full"))?;
         settings.dcp_aspect = a.id().to_string();
+    }
+    if let Some(v) = str_p(p, "dcpStereo") {
+        let st = cfa4_export::DcpStereo::from_name(v).ok_or_else(|| bad(cmd, "dcpStereo: off | side-by-side | over-under"))?;
+        settings.dcp_stereo = st.id().to_string();
     }
     if let Some(v) = str_p(p, "dcpContentKind") {
         let probe = ExportSettings { dcp_content_kind: v.to_string(), ..Default::default() };
@@ -540,6 +565,11 @@ pub(crate) fn range_with_warnings(
 /// Where exports go when no path is given: next to the saved project, else ~/Movies, else the
 /// home directory, else the temporary directory.
 pub fn default_export_dir(s: &Session) -> PathBuf {
+    // Settings ▸ Locations ▸ Export starts in ▸ Pinned folder (a missing folder falls through)
+    let loc = &s.prefs.locations;
+    if loc.export_mode == "pinned" && !loc.export.trim().is_empty() && Path::new(loc.export.trim()).is_dir() {
+        return PathBuf::from(loc.export.trim());
+    }
     if let Some(d) = s.path.as_deref().and_then(|p| Path::new(p).parent()).filter(|d| !d.as_os_str().is_empty()) {
         return d.to_path_buf();
     }
@@ -564,8 +594,9 @@ pub fn file_safe(n: &str) -> String {
 /// `path` with the settings' extension (added when missing; image sequences keep theirs).
 fn with_extension(path: &str, settings: &ExportSettings) -> String {
     // a DCP or IMF package and an AS-02 bundle are folders
-    // and so is a DVD-Video disc
-    let dvd = settings.format == Format::Mpeg2 && cfa4_export::Mpeg2Container::of(settings) == cfa4_export::Mpeg2Container::Dvd;
+    // and so is a DVD-Video or Blu-ray disc
+    let dvd = settings.format == Format::Mpeg2
+        && matches!(cfa4_export::Mpeg2Container::of(settings), cfa4_export::Mpeg2Container::Dvd | cfa4_export::Mpeg2Container::Bdmv);
     if matches!(settings.format, Format::Dcp | Format::Imf) || settings.mxf_as02 || dvd {
         return path.to_string();
     }
@@ -1443,8 +1474,11 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "extension": pr.settings.extension(),
         "frameSize": pr.settings.frame_size,
         "mpeg2Container": pr.settings.mpeg2_container,
+        "dvdPulldown": pr.settings.dvd_pulldown,
+        "dvdMenu": pr.settings.dvd_menu,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
+        "dcpStereo": pr.settings.dcp_stereo,
         "dcpImmersive": pr.settings.dcp_immersive,
         "dcpIabSource": pr.settings.dcp_iab_source,
         "dcpIabFallback": pr.settings.dcp_iab_fallback,
