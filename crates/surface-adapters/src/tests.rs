@@ -434,3 +434,32 @@ fn a_hello_the_supervisor_cannot_serve_is_a_protocol_mismatch() {
     let not_hello = Event::Error { code: wire::ErrorCode::Internal, message: "m".into(), device: None, seq: None };
     assert!(wire::check_hello(&not_hello).is_err());
 }
+
+/// AC-13: every error code has a name that matches the wire form and a message with something to do.
+#[test]
+fn every_error_code_has_a_message_and_an_action() {
+    let wire_names: Vec<String> =
+        ErrorCode::ALL.iter().map(|c| serde_json::to_value(c).ok().and_then(|v| v.as_str().map(str::to_owned)).unwrap_or_default()).collect();
+    for (code, wire_name) in ErrorCode::ALL.iter().zip(&wire_names) {
+        assert_eq!(code.as_str(), wire_name, "as_str must match the serde name");
+        let (what, action) = code.hint();
+        assert!(what.ends_with('.') && action.len() > 15, "{code:?} needs a sentence and an action");
+    }
+    let mut unique = wire_names.clone();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(unique.len(), ErrorCode::ALL.len());
+    // a new variant must be added to ALL: this match stops compiling until it is
+    let _exhaustive = |c: ErrorCode| match c {
+        ErrorCode::PermissionDenied
+        | ErrorCode::DeviceBusy
+        | ErrorCode::FirmwareUnknown
+        | ErrorCode::ProtocolMismatch
+        | ErrorCode::IoTimeout
+        | ErrorCode::IoError
+        | ErrorCode::BadRequest
+        | ErrorCode::DeviceNotFound
+        | ErrorCode::Unsupported
+        | ErrorCode::Internal => (),
+    };
+}

@@ -231,7 +231,7 @@ impl Bridge {
                     raw: Vec::new(),
                 });
             }
-            AdapterEvent::Wire(Event::Error { code, message, .. }) => out.problems.push(format!("{code:?}: {message}")),
+            AdapterEvent::Wire(Event::Error { code, message, .. }) => out.problems.push(format!("{}: {message} {}", code.as_str(), code.hint().1)),
             AdapterEvent::Wire(Event::Ack { .. } | Event::Hello { .. }) => {}
         }
         out
