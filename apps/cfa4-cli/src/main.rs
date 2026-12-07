@@ -333,6 +333,7 @@ fn register_gpu_frame_renderer() {
 /// (and GStreamer) work as before. Its report is registered either way, for Settings ▸ Media
 /// Backends.
 fn register_ffmpeg() {
+    cfa4_codecs::vvc::register_status();
     cfa4_ffmpeg::register_status();
     match cfa4_ffmpeg::register() {
         Ok(status) => log::info!("FFmpeg {} ({}) is a fallback media backend", status.version, status.license),
