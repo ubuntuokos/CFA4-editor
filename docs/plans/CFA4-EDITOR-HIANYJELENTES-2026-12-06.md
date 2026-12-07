@@ -36,7 +36,7 @@ A CFA4-editor repóban folyt: a `main` tartalmazza a render-terv F0V/F1/F2/C0 an
 - `C0-candidate-mapping.md`: 2 sor, a repó az ADR-t elfogadottként és megvalósítottként hivatkozza. A repó az újabb.
 - `ADR-RENDER-WORKER-OUTPUT-INDEX`: a projekt-másolat tervezet, a repóé ELFOGADVA és megvalósított (`worker.rs`: `Describe`, `Finished`, szerződésteszt). Az `is_consistent()` és a verziókezelés szövege a megvalósításhoz igazodik. A repó az újabb.
 - Egyik eltérés sem hiány, a repó változatai a projekt-másolatok előrehaladott állapotai.
-- A másik négy repót (sdk, AI_modules, private, effectcraft) nem vizsgáltam.
+- A másik négy repót (sdk, AI_modules, private, az effekt-tároló) nem vizsgáltam.
 
 ## 6. DÖNTÉS: következő lépés
 1. A 3. pont pótolandó anyagai md-ben a projekt `plans/` mappájában, a döntések szerint (elkészült: `F2-EC-JELOLT-MQ1-EREDMENY-2026-11-25-v2.md`, `Z2-Z3-ELOFELTETEL-FELMERES-2026-11-27-v2.md`; a többi már jóváhagyott; bevitel-lista: `DOCS-PLANS-BEVITEL-LISTA-2026-12-06.md`).
