@@ -9396,6 +9396,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/external_import.rs",
+   "item": "ExternalRecord",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/external_import.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/external_import.rs",
+   "item": "external",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/external_import.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/eyedropper.rs",
    "item": "WorkingSpace",
    "to": "cfa4-color"

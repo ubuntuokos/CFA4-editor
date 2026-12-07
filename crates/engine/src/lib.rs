@@ -37,6 +37,7 @@ pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
+pub mod external_import;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_runtime;
@@ -1507,6 +1508,8 @@ mod essential_sound_tests;
 mod explicit_targets_tests;
 #[cfg(test)]
 mod export_tests;
+#[cfg(test)]
+mod external_import_tests;
 #[cfg(test)]
 mod file_tests;
 #[cfg(test)]
