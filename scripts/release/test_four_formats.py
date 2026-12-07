@@ -37,6 +37,19 @@ def doc_entries(base: str) -> dict[str, bytes]:
     return {f"{base}/{name}": b"licence text" for name in audit.package_docs()}
 
 
+def dcpomatic_entries() -> dict[str, int]:
+    """The .deb's DCP-o-matic folder (D9), one file for each required entry."""
+    files = {}
+    for entry in audit.DCPOMATIC_REQUIRED:
+        name = f"{audit.DCPOMATIC_DIR}/{entry}"
+        if name.endswith("."):
+            name += "0"
+        elif name.endswith("/"):
+            name += "COPYING" if "/doc/" in name else "en"
+        files[name] = 9
+    return files
+
+
 class FourFormatArtifactTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="cfa4-four-formats-")
@@ -174,6 +187,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 f"{audit.FFMPEG_DEB_DIR}/lib/libavutil.so.60": 9,
                 **{f"{audit.FFMPEG_DEB_DIR}/{doc}": 9 for doc in audit.FFMPEG_DOCS},
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
+                **dcpomatic_entries(),
             }
             lines = ["drwxr-xr-x root/root 0 2026-11-10 12:00 ./usr/"]
             lines += [f"-rw-r--r-- root/root {size} 2026-11-10 12:00 ./{name}"
@@ -209,6 +223,20 @@ class FourFormatArtifactTests(unittest.TestCase):
             self.assertRaisesRegex(audit.AuditError, "not the Qt GUI launcher"),
         ):
             audit.verify_deb(deb, VERSION)
+
+    def test_dcpomatic_only_in_its_private_folder(self):
+        names = set(dcpomatic_entries())
+        audit.verify_dcpomatic(names, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "lacks DCP-o-matic .*dcpomatic2_openssl"):
+            audit.verify_dcpomatic(names - {f"{audit.DCPOMATIC_DIR}/bin/dcpomatic2_openssl"}, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "lacks DCP-o-matic .*share/libdcp/tags"):
+            audit.verify_dcpomatic({n for n in names if "/tags/" not in n}, ".deb")
+        for exposed in ("usr/bin/dcpomatic2_cli", "usr/share/applications/dcpomatic2.desktop",
+                        "usr/share/man/man1/dcpomatic2_cli.1.gz", "usr/share/icons/hicolor/scalable/apps/dcpomatic2.svg"):
+            with self.assertRaisesRegex(audit.AuditError, "exposes DCP-o-matic"):
+                audit.verify_dcpomatic(names | {exposed}, ".deb")
+        # the Qt GUI's own dcpomatic_* modules are CFA4 code, not DCP-o-matic
+        audit.verify_dcpomatic(names | {"usr/lib/cfa4/python/cfa4_qt/dcpomatic_menu.py"}, ".deb")
 
     def test_listing_rejects_entries_outside_the_package(self):
         with self.assertRaisesRegex(audit.AuditError, "unexpected package entry"):

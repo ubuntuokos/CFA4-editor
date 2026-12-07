@@ -35,6 +35,8 @@ jobs:
           bash -n packaging/linux/package.sh
           bash -n packaging/linux/flatpak-bundle.sh
           bash -n packaging/linux/install.sh
+          bash -n packaging/linux/stage-dcpomatic.sh
+          bash -n packaging/linux/test-dcpomatic-install.sh
           bash -n packaging/linux/check-nfpm.sh
           bash -n packaging/linux/nfpm-package.sh
           bash -n scripts/release/install-nfpm.sh

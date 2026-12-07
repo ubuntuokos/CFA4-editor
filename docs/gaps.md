@@ -301,6 +301,7 @@ distributions are not targets.
   AC-3 / E-AC-3 audio (the `cfa4-ac3` encoder exists, #86; export wiring #119),
   interlaced encoding other than MPEG-2, smart render; HEVC B pictures in the export (the encoder codes them since #171, `bframes`; the export setting is open), SAO, 2-pass and 4:2:2 / 4:4:4 encoding
   (#171–#180).
+- **DCP through DCP-o-matic** (plan CFA4-DCPOMATIC-001, done 2026-12-07): the `.deb` carries CFA4's own DCP-o-matic 2.18.51 command-line build (`/usr/lib/cfa4/dcpomatic`, off `PATH`), which writes what CFA4's own DCP export does not: Interop, several contents, 3D from two eye files, subtitle tracks, encrypted DCPs and KDMs, from the Export window (File ▸ Export) or Tools ▸ Video Tools ▸ Publish ([dcpomatic.md](development/dcpomatic.md)). The tarball, AppImage and Flatpak do not carry it.
 - **Have:** MPEG-2 export (#243: program stream with DVD LPCM, transport stream / BDAV `.m2ts`
   with AAC, `.m2v` elementary stream; IBBP with closed GOPs by default, #240; interlaced upper / lower field first with
   per-macroblock field prediction and field DCT, #241; CBR with real vbv_delay and stuffing, or
@@ -422,3 +423,4 @@ distributions are not targets.
 | 2026-11-11 | minor | G1: `cfa4-metrics` (CIEDE2000 ΔE, SSIM) as the harness's scoring layer |
 | 2026-11-21 | minor | G18: real codec datamosh (Datamosh transition, Datamosh Bloom effect) |
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
+| 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |

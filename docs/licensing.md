@@ -133,6 +133,32 @@ through files, pipes or command-line arguments are not part of CFA4's code and d
 licence. If such a program is bundled in a package, its own licence text and source offer must
 ship with it.
 
+**Bundled program: DCP-o-matic** (plan [CFA4-DCPOMATIC-001](plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) D2/D9,
+phase DCPOM-5). The CFA4 `.deb` carries CFA4's own build of the DCP-o-matic 2.18.51 command-line tools in
+`/usr/lib/cfa4/dcpomatic/` (off `PATH`, no menu entry, `.desktop` file, icon or man page, no GUI), started
+by CFA4 only, as separate processes. The other package formats carry no DCP-o-matic.
+
+| Component | Version / commit | Licence |
+|---|---|---|
+| DCP-o-matic (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `libdcpomatic2*`) | 2.18.51, `920fb9b` | GPL-2.0-or-later |
+| libdcp | 1.10.64, `891facc` | GPL-2.0-or-later (its `LICENSE.OpenSSL`, `LICENSE.SMPTE` ship too) |
+| libsub | 1.6.65, `60c9a08` | GPL-2.0-or-later (stated in its file headers) |
+| libcxml | 0.17.17, `efde22c` | GPL-2.0-or-later |
+| libttf | 0.0.7, `6d830c6` | GPL-2.0-or-later |
+| leqm-nrt | `3913040` | GPL-3.0-or-later (stated in its file headers) |
+| asdcplib (DCP-o-matic's branch) | 1.0.10, `98aa300` | BSD-3-Clause (John Hurst) |
+| OpenSSL, patched by the DCP-o-matic project (`dcpomatic2_openssl`) | 3.2.0, `5429836` | Apache-2.0 |
+| fast_float (build only, headers) | 8.0.2, `50a80a7` | MIT / Apache-2.0 / BSL-1.0 |
+
+All are compatible with GPL-3.0-or-later; the combination is distributed under GPL-3.0-or-later
+(DCP-o-matic's "or later" allows it). The pinned commits are in
+[`scripts/dev/build-dcpomatic.sh`](../scripts/dev/build-dcpomatic.sh), the one place they are set.
+`packaging/linux/stage-dcpomatic.sh` puts the licence file of every component and a `BUILDINFO` in
+`/usr/lib/cfa4/dcpomatic/share/doc/`, and writes the exact source of every component, with both scripts,
+as `cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz`, which is published next to each release that ships the
+`.deb`. CFA4 does not modify their source. The system libraries the tools load (Boost, FFmpeg, xmlsec,
+xerces-c, …) come from Ubuntu's archive as `.deb` dependencies and are not bundled.
+
 **Developer-only tools (not shipped)** (owner decision 2026-11-28, CFA4-DEV-CONTEXT-MODE-001, D-CM1): a
 source-available or otherwise non-free program (for example Context Mode, Elastic License 2.0) may be run by a
 developer or an agent session as a separate process, only as a pilot or aid for development, and only if all of

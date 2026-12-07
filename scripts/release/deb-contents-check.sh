@@ -2,8 +2,8 @@
 # CI check (#220): build a real .deb with the pinned nfpm from the real packaging/linux/nfpm.yaml
 # and the repository's real licence, attribution, desktop and Qt GUI files, then audit its
 # contents with verify_cfa4_packages.verify_deb (dpkg-deb). Only the binaries, the FFmpeg
-# libraries and the crate notices are stand-ins: building them needs the release toolchain and the
-# FFmpeg build, which the self-hosted four-formats job has (it audits the real ones too).
+# libraries, the DCP-o-matic tree and the crate notices are stand-ins: building them needs the
+# release toolchain and the FFmpeg and DCP-o-matic builds, which the self-hosted four-formats job has (it audits the real ones too).
 #   deb-contents-check.sh [--keep DIR]    keep the staged tree and the .deb in DIR
 # Needs: the pinned nfpm (scripts/release/install-nfpm.sh), dpkg-deb, python3.
 set -euo pipefail
@@ -27,7 +27,8 @@ HERE="$ROOT/packaging/linux"
 APP_ID=io.github.ubuntuokos.cfa4
 STAGE="$work/root"
 FFMPEG_DEB="$work/deb-ffmpeg"
-rm -rf "$STAGE" "$FFMPEG_DEB"
+DCPOM_DEB="$work/deb-dcpomatic"
+rm -rf "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"
 
 # stand-in for what needs the release build (bin/cfa4 is the Qt GUI's launcher, staged below)
 install -d "$STAGE/usr/bin"
@@ -47,6 +48,23 @@ for doc in BUILDINFO COPYING.GPLv3 LICENSE.md AMF-LICENSE.txt; do echo "FFmpeg $
 printf 'CFA4 - third-party licence notices (deb-contents-check stand-in)\n' >"$work/THIRD-PARTY-LICENSES.txt"
 printf '{"bomFormat": "CycloneDX", "specVersion": "1.6"}\n' >"$work/cfa4.cdx.json"
 printf 'libzstd1\n' >"$work/ffmpeg-depends.txt"
+# stand-in for CFA4's DCP-o-matic (stage-dcpomatic.sh layout: bin/, links to it, lib/, share/)
+dcpom="$DCPOM_DEB/usr/lib/cfa4/dcpomatic"
+install -d "$dcpom/bin" "$dcpom/lib" "$dcpom/share/libdcp/tags" "$dcpom/share/dcpomatic2"
+for tool in dcpomatic2_create dcpomatic2_cli dcpomatic2_kdm_cli dcpomatic2_openssl; do
+  printf '#!/bin/sh\necho "%s (deb-contents-check stand-in)"\n' "$tool" >"$dcpom/bin/$tool"
+  chmod 755 "$dcpom/bin/$tool"
+  ln -s "bin/$tool" "$dcpom/$tool"
+done
+echo stand-in >"$dcpom/lib/libdcp-1.0.so"
+echo stand-in >"$dcpom/share/libdcp/tags/language"
+echo stand-in >"$dcpom/share/dcpomatic2/LiberationSans-Regular.ttf"
+for name in dcpomatic libdcp asdcplib openssl; do
+  install -d "$dcpom/share/doc/$name"
+  echo "$name licence (stand-in)" >"$dcpom/share/doc/$name/COPYING"
+done
+echo "DCP-o-matic BUILDINFO (stand-in)" >"$dcpom/share/doc/BUILDINFO"
+printf 'libxmlsec1t64\n' >>"$work/ffmpeg-depends.txt"
 
 # the real files, staged as package.sh stages them
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
@@ -71,7 +89,7 @@ deb="$DIST/cfa4-$VERSION-linux-x86_64.deb"
 rm -f "$deb"
 export CFA4_MAINTAINER="${CFA4_MAINTAINER:-CFA4 contributors}"
 bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$work/ffmpeg-depends.txt" "$deb" \
-  STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB"
+  STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
 python3 -I -c '
 import sys
 sys.path.insert(0, sys.argv[3])
@@ -84,6 +102,11 @@ except audit.AuditError as exc:
 ' "$deb" "$VERSION" "$ROOT/scripts/release"
 depends="$(dpkg-deb --field "$deb" Depends)"
 grep -q 'libzstd1' <<<"$depends" || { echo "error: the FFmpeg Depends line was not filled in: $depends" >&2; exit 1; }
+grep -q 'libxmlsec1t64' <<<"$depends" || { echo "error: the DCP-o-matic Depends were not filled in: $depends" >&2; exit 1; }
+# D9: the tool links survive nfpm and point into bin/
+contents="$(dpkg-deb --contents "$deb")"
+grep -q '\./usr/lib/cfa4/dcpomatic/dcpomatic2_cli -> bin/dcpomatic2_cli$' <<<"$contents" \
+  || { echo "error: the .deb lacks the dcpomatic2_cli link into bin/" >&2; exit 1; }
 if grep -q '@FFMPEG_DEPENDS@\|\${' <<<"$(dpkg-deb --info "$deb")"; then
   echo "error: an unsubstituted template placeholder reached the .deb control file" >&2; exit 1
 fi
