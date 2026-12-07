@@ -1166,3 +1166,18 @@ fn hostile_project_defaults_fall_back() {
     assert_eq!((st.width, st.height), (1920, 1080));
     assert_eq!(st.preview_codec, "ProRes 422");
 }
+
+#[test]
+fn the_interface_mode_is_full_or_simple() {
+    let mut s = Session::default();
+    assert_eq!(s.prefs.general.interface_mode, "full");
+    s.execute("prefs.set", json!({"key": "general.interfaceMode", "value": "simple"})).unwrap();
+    assert_eq!(s.prefs.general.interface_mode, "simple");
+    assert!(s.execute("prefs.set", json!({"key": "general.interfaceMode", "value": "expert"})).is_err());
+    // an old file without the key, or a hand-edited bad value, comes back as Full
+    let mut v = json!({"general": {"interfaceMode": "weird"}});
+    settings::sanitize(&mut v, &Preferences::default().to_value());
+    assert_eq!(v["general"]["interfaceMode"], "full");
+    // every command still runs in Simple: the mode is the GUI's workspace, not a command filter
+    assert!(s.execute("file.newSequence", json!({})).is_ok());
+}

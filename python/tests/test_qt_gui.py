@@ -5791,6 +5791,38 @@ def test_header_right_cluster_as_egui(app, fake_engine: Path, tmp_path: Path):
         win.close()
 
 
+def test_simple_interface_mode_switches_workspace_and_back(app, fake_engine: Path, tmp_path: Path):
+    """Settings ▸ General ▸ Interface (CFA4-SETTINGS-PAGES-001 P6): Simple shows the Project panel,
+    the monitors and the Timeline; going back restores the workspace and layout that was left."""
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    win = MainWindow(EngineClient(fake_engine), settings)
+    win.resize(1400, 900)
+    win.show()
+    try:
+        wait_until(app, lambda: False, 200)
+        ws = win.workspaces
+        win.docks["History"].close()  # a change in the full interface that must survive
+        win._settings_applied({"general.interfaceMode": "simple"})
+        assert ws.current == SIMPLE_WORKSPACE
+        shown = {"Project", "Source", "Timeline"}
+        assert wait_until(app, lambda: all(not win.docks[n].isHidden() for n in shown), 2_000)
+        assert win.docks["Effect Controls"].isHidden() and win.docks["Lumetri Color"].isHidden()
+        # the hidden panels are still on the Window menu
+        assert "Effect Controls" in {d.windowTitle() for d in win.docks.values()}
+        win._settings_applied({"general.interfaceMode": "full"})
+        assert ws.current == DEFAULT_WORKSPACE
+        assert wait_until(app, lambda: win.docks["History"].isHidden() and not win.docks["Effect Controls"].isHidden(), 2_000)
+        # switching to the mode already on does nothing
+        win._settings_applied({"general.interfaceMode": "full"})
+        assert ws.current == DEFAULT_WORKSPACE and ws.names() == []
+    finally:
+        win._quit_confirmed = True
+        win.close()
+
+
 def test_workspaces_save_switch_and_reset(app, fake_engine: Path, tmp_path: Path):
     from cfa4_qt.main_window import MainWindow
     from cfa4_qt.window_menu import DEFAULT_WORKSPACE

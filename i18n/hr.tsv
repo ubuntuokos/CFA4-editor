@@ -5236,3 +5236,6 @@ export.summary	Low	niska
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Sučelje
+	Simple	Jednostavno
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Jednostavno prikazuje samo ploču Projekt, monitore i vremensku crtu; ostale ploče ostaju u izborniku Prozor, a svaki izbornik i naredba rade kao u punom sučelju.

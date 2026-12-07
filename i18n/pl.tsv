@@ -5234,3 +5234,6 @@ export.summary	Low	niska
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Interfejs
+	Simple	Prosty
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Tryb prosty pokazuje tylko panel Projekt, monitory i oś czasu; pozostałe panele zostają w menu Okno, a każde menu i polecenie działa jak w trybie pełnym.

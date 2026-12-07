@@ -5236,3 +5236,6 @@ export.summary	Low	χαμηλή
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Διεπαφή
+	Simple	Απλή
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Η Απλή εμφανίζει μόνο τον πίνακα Έργου, τις οθόνες και το χρονολόγιο· οι άλλοι πίνακες μένουν στο μενού Παράθυρο και κάθε μενού και εντολή λειτουργεί όπως στην Πλήρη.

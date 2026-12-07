@@ -5243,3 +5243,6 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	インターフェース
+	Simple	シンプル
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	シンプルでは、プロジェクトパネル、モニター、タイムラインだけを表示します。他のパネルは「ウィンドウ」メニューに残り、すべてのメニューとコマンドはフルと同じように動作します。

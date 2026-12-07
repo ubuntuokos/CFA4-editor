@@ -5237,3 +5237,6 @@ export.summary	Low	ниско
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Интерфейс
+	Simple	Прост
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Простият режим показва само панела „Проект“, мониторите и времевата линия; останалите панели остават в менюто „Прозорец“, а всяко меню и команда работи както в пълния режим.

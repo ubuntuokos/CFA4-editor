@@ -5228,3 +5228,6 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	인터페이스
+	Simple	간단
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	간단 모드는 프로젝트 패널, 모니터, 타임라인만 표시합니다. 다른 패널은 창 메뉴에 남아 있고 모든 메뉴와 명령은 전체 모드와 같이 작동합니다.

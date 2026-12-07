@@ -5234,3 +5234,6 @@ export.summary	Low	низак
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Интерфејс
+	Simple	Једноставан
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Једноставан приказује само плочу Пројекат, мониторе и временску линију; остале плоче остају у менију Прозор, а сваки мени и команда раде као у пуном интерфејсу.

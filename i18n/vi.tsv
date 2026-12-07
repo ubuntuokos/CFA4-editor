@@ -5234,3 +5234,6 @@ export.summary	Low	thấp
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Giao diện
+	Simple	Đơn giản
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Đơn giản chỉ hiện bảng Dự án, các màn hình và dòng thời gian; các bảng khác vẫn nằm trong menu Cửa sổ, và mọi menu, lệnh hoạt động như ở chế độ Đầy đủ.

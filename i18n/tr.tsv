@@ -5235,3 +5235,6 @@ export.summary	Low	düşük
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Arayüz
+	Simple	Basit
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Basit yalnızca Proje panelini, monitörleri ve zaman çizelgesini gösterir; diğer paneller Pencere menüsünde kalır, her menü ve komut Tam’daki gibi çalışır.

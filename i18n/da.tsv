@@ -5236,3 +5236,6 @@ export.summary	Low	lav
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Grænseflade
+	Simple	Enkel
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Enkel viser kun Projektpanelet, monitorerne og tidslinjen; alle andre paneler bliver i menuen Vindue, og alle menuer og kommandoer virker som i Fuld.

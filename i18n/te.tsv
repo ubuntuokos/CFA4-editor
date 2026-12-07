@@ -5238,3 +5238,6 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	ఇంటర్‌ఫేస్
+	Simple	సరళ
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	సరళ మోడ్ ప్రాజెక్ట్ ప్యానెల్, మానిటర్లు మరియు టైమ్‌లైన్‌ను మాత్రమే చూపుతుంది; ఇతర ప్యానెల్‌లు విండో మెనూలో ఉంటాయి, ప్రతి మెనూ మరియు కమాండ్ పూర్తి మోడ్‌లో లాగే పనిచేస్తాయి.

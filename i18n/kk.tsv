@@ -5236,3 +5236,6 @@ export.summary	Low	төмен
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Интерфейс
+	Simple	Қарапайым
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Қарапайым режим тек «Жоба» панелін, мониторларды және таймлайнды көрсетеді; қалған панельдер «Терезе» мәзірінде қалады, ал барлық мәзір мен команда толық режимдегідей жұмыс істейді.

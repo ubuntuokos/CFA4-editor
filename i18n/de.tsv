@@ -5241,3 +5241,6 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	Oberfläche
+	Simple	Einfach
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Einfach zeigt nur das Projektfenster, die Monitore und die Zeitleiste; alle anderen Fenster bleiben im Menü „Fenster“, und jedes Menü und jeder Befehl funktioniert wie in „Voll“.

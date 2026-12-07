@@ -5232,3 +5232,6 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Interface	界面
+	Simple	简单
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	简单模式只显示项目面板、监视器和时间线；其他面板仍在“窗口”菜单中，所有菜单和命令的工作方式与完整模式相同。
