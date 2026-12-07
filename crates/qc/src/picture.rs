@@ -34,6 +34,13 @@ pub struct BlackRun {
     pub end_ms: Option<f64>,
 }
 
+/// A picture is combed (interlace artefacts: lines of the two fields differ from each other but
+/// not from their own field) when this share of the sampled luma pixels shows combing.
+pub const COMB_PICTURE: f64 = 0.005;
+/// A luma step (8-bit levels) between a line and both of its neighbours, in the same direction,
+/// that counts as combing at one pixel.
+const COMB_STEP: i16 = 24;
+
 /// The contact sheet: a PNG and the frames on it, in reading order.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ContactSheet {
@@ -60,6 +67,13 @@ pub struct PictureFacts {
     /// Runs of black pictures (at most [`crate::inspect::MAX_KEPT`]; `black_runs_total` counts all).
     pub black_runs: Vec<BlackRun>,
     pub black_runs_total: u64,
+    /// Pictures that declare an interlaced field order, pictures measured for combing, pictures that
+    /// comb, and the first of each kind of mismatch `(frame, ms)`.
+    pub declared_interlaced: u64,
+    pub combed_frames: u64,
+    pub combed_measured: u64,
+    pub first_combed_progressive: Option<(u64, Option<f64>)>,
+    pub first_clean_interlaced: Option<(u64, Option<f64>)>,
     pub full_range: bool,
     pub bits: u32,
     pub sheet: Option<ContactSheet>,
@@ -250,6 +264,23 @@ impl PictureAnalyzer {
         } else {
             self.close_run(ms);
         }
+        if let Some(ratio) = comb_ratio(f) {
+            let fa = &mut self.facts;
+            fa.combed_measured = fa.combed_measured.saturating_add(1);
+            let combed = ratio >= COMB_PICTURE;
+            let declared = f.layout.field_order.is_interlaced();
+            if combed {
+                fa.combed_frames = fa.combed_frames.saturating_add(1);
+                if !declared && fa.first_combed_progressive.is_none() {
+                    fa.first_combed_progressive = Some((index, ms));
+                }
+            } else if declared && fa.first_clean_interlaced.is_none() {
+                fa.first_clean_interlaced = Some((index, ms));
+            }
+        }
+        if f.layout.field_order.is_interlaced() {
+            self.facts.declared_interlaced = self.facts.declared_interlaced.saturating_add(1);
+        }
         self.last_ms = ms;
         if self.pick.binary_search(&index).is_ok()
             && let Some((rgba, w, h)) = thumbnail(f)
@@ -281,6 +312,39 @@ impl PictureAnalyzer {
         }
         self.facts
     }
+}
+
+/// Share of the sampled luma pixels that show combing, or `None` when the picture has no readable
+/// 8-bit luma or is too small to judge.
+fn comb_ratio(f: &VideoFrame) -> Option<f64> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    if w < 8 || h < 8 {
+        return None;
+    }
+    let owned;
+    let plane: &[u8] = match &f.data {
+        PixelData::Yuv8 { planes, .. } => planes[0].as_slice(),
+        PixelData::Yuv16 { .. } => return None,
+        _ => {
+            owned = catch_unwind(AssertUnwindSafe(|| f.luma8())).ok()?;
+            owned.as_slice()
+        }
+    };
+    if plane.len() < w.checked_mul(h)? {
+        return None;
+    }
+    let (mut n, mut hits) = (0u64, 0u64);
+    for y in (1..h - 1).step_by(2) {
+        for x in (0..w).step_by(2) {
+            let (a, b, c) = (plane.get((y - 1) * w + x)?, plane.get(y * w + x)?, plane.get((y + 1) * w + x)?);
+            let (up, down) = (i16::from(*b) - i16::from(*a), i16::from(*b) - i16::from(*c));
+            n += 1;
+            if (up > COMB_STEP && down > COMB_STEP) || (up < -COMB_STEP && down < -COMB_STEP) {
+                hits += 1;
+            }
+        }
+    }
+    if n == 0 { None } else { Some(hits as f64 / n as f64) }
 }
 
 /// Black runs as findings (for messages): where they start and how long they last.
@@ -349,5 +413,38 @@ mod tests {
         let r = a.finish(None);
         assert_eq!(r.luma_samples, 10);
         assert!(r.sheet.is_none() && r.sheet_error.is_some());
+    }
+
+    fn combed(w: u32, h: u32, interlaced: bool) -> VideoFrame {
+        let mut f = frame(0, w, h);
+        let mut y = vec![0u8; (w * h) as usize];
+        for (i, v) in y.iter_mut().enumerate() {
+            *v = if (i / w as usize).is_multiple_of(2) { 40 } else { 200 };
+        }
+        f.data = PixelData::Yuv8 {
+            planes: [Arc::new(y), Arc::new(vec![128; (w * h / 4) as usize]), Arc::new(vec![128; (w * h / 4) as usize])],
+            chroma: cfa4_frame::Chroma::C420,
+            alpha: None,
+        };
+        if interlaced {
+            f.layout.field_order = cfa4_frame::FieldOrder::TopFirst;
+        }
+        f
+    }
+
+    #[test]
+    fn scan_mismatches_are_found() {
+        let mut a = PictureAnalyzer::new(3);
+        a.take(&frame(120, 32, 32), 0, Some(0.0)); // progressive, clean
+        a.take(&combed(32, 32, false), 1, Some(40.0)); // combed but declared progressive
+        a.take(&frame(120, 32, 32), 2, Some(80.0)); // clean
+        let mut i = frame(120, 32, 32);
+        i.layout.field_order = cfa4_frame::FieldOrder::BottomFirst;
+        a.take(&i, 3, Some(120.0)); // declared interlaced, no combing
+        a.take(&combed(32, 32, true), 4, Some(160.0)); // interlaced and combed: consistent
+        let f = a.finish(Some(200.0));
+        assert_eq!((f.combed_measured, f.combed_frames, f.declared_interlaced), (5, 2, 2));
+        assert_eq!(f.first_combed_progressive, Some((1, Some(40.0))));
+        assert_eq!(f.first_clean_interlaced, Some((3, Some(120.0))));
     }
 }

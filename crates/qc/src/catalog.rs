@@ -61,6 +61,7 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("audio.layout", "audio", "Channel layout and track choice against the export settings"),
     // 4.4 picture
     findings("video.contactSheet", "picture", "Contact sheet of selected frames"),
+    findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
