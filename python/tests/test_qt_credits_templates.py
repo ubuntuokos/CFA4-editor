@@ -29,12 +29,12 @@ from cfa4_qt.panels.credits_templates import (  # noqa: E402
 
 REAL = locate_engine()
 
-CREDITS = [
+CREDITS: list[dict[str, Any]] = [
     {"id": "cfa4-genre-horror", "name": "Horror", "category": "builtin", "kinds": ["opening", "roll"], "genres": ["horror"], "license": "MIT OR Apache-2.0"},
     {"id": "cfa4-news-crawl", "name": "News Crawl", "category": "builtin", "kinds": ["broadcast"], "genres": ["news"]},
     {"id": "noir", "name": "Noir", "category": "user", "kinds": ["roll"], "genres": ["user-noir"], "genreNames": [{"id": "user-noir", "name": "Noir"}]},
 ]
-GRAPHICS = [{"id": "builtin:lower-third-slab", "name": "Lower Third – Slab", "category": "Lower Thirds", "source": "builtin"}]
+GRAPHICS: list[dict[str, Any]] = [{"id": "builtin:lower-third-slab", "name": "Lower Third – Slab", "category": "Lower Thirds", "source": "builtin"}]
 
 
 @pytest.fixture(scope="module")
@@ -73,7 +73,7 @@ class FakeEngine:
         return len(self.calls)
 
 
-def test_filters_by_kind_genre_source_and_text():
+def test_filters_by_kind_genre_source_and_text() -> None:
     horror, news, noir = CREDITS
     graphic = dict(GRAPHICS[0], graphics=True, builtin=True)
     assert matches(horror, "opening", "horror", "builtin", "")
@@ -93,13 +93,13 @@ def test_filters_by_kind_genre_source_and_text():
     assert template_name(noir) == "Noir"
 
 
-def test_browser_lists_shows_and_saves_under_a_new_name(app):
+def test_browser_lists_shows_and_saves_under_a_new_name(app: Any) -> None:
     eng = FakeEngine()
-    dlg = TemplateBrowser(eng)  # type: ignore[arg-type]
+    dlg = TemplateBrowser(eng)
     # credits and graphics templates in one list
     assert dlg.list.count() == 4
     dlg.genre.setCurrentIndex(dlg.genre.findData("horror"))
-    assert dlg.list.count() == 1 and dlg.current()["id"] == "cfa4-genre-horror"
+    assert dlg.list.count() == 1 and (dlg.current() or {}).get("id") == "cfa4-genre-horror"
     # a picture of its sample was asked for, with the template
     thumb = [p for c, p in eng.calls if c == "graphics.credits.thumbnail"]
     assert thumb and thumb[-1]["template"] == "cfa4-genre-horror" and "THE TITLE" in thumb[-1]["csv"]
@@ -129,9 +129,9 @@ def test_browser_lists_shows_and_saves_under_a_new_name(app):
     assert ("graphics.credits.template.import", {"path": "/tmp/b.cfa4credtpl", "where": "project"}) in eng.calls
 
 
-def test_genre_dialog_adds_and_hides(app):
+def test_genre_dialog_adds_and_hides(app: Any) -> None:
     eng = FakeEngine()
-    dlg = GenreDialog(eng)  # type: ignore[arg-type]
+    dlg = GenreDialog(eng)
     assert dlg.list.count() == 21
     dlg.add("Noir")
     assert dlg.list.count() == 22 and dlg.current_id() == "user-noir" and dlg.rename_button.isEnabled()
@@ -154,14 +154,15 @@ def wait_until(app: Any, cond: Any, ms: int) -> bool:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_template_browser(app, tmp_path: Path):
+def test_real_engine_template_browser(app: Any, tmp_path: Path) -> None:
+    assert REAL is not None
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     engine.start()
     try:
         dlg = TemplateBrowser(engine)
         assert wait_until(app, lambda: dlg.genre.count() > 21 and len(dlg.credits) > 20, 60_000), dlg.status.text()
         dlg.genre.setCurrentIndex(dlg.genre.findData("western"))
-        assert wait_until(app, lambda: dlg.current() is not None and dlg.current()["id"] == "cfa4-genre-western", 10_000)
+        assert wait_until(app, lambda: (dlg.current() or {}).get("id") == "cfa4-genre-western", 10_000)
         assert wait_until(app, lambda: dlg.preview.pixmap() is not None and not dlg.preview.pixmap().isNull(), 60_000), dlg.status.text()
         dlg.save_as("Saját western", "user", ["opening", "roll"], ["western"])
         assert wait_until(app, lambda: any(t["id"] == "saját-western" for t in dlg.credits), 30_000), dlg.status.text()
