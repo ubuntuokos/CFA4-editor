@@ -1783,6 +1783,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-auro",
  "cfa4-captions",
+ "cfa4-cfx",
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-credits",

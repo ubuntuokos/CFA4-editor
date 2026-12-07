@@ -38,6 +38,7 @@ pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
+pub mod expr;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_runtime;
@@ -558,6 +559,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
+    pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -700,6 +703,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -1621,6 +1625,8 @@ mod essential_sound_tests;
 mod explicit_targets_tests;
 #[cfg(test)]
 mod export_tests;
+#[cfg(test)]
+mod expr_tests;
 #[cfg(test)]
 mod file_tests;
 #[cfg(test)]

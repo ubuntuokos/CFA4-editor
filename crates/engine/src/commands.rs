@@ -54,7 +54,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
-pub const HUMAN_ONLY: &[&str] = &[];
+pub const HUMAN_ONLY: &[&str] = &["expr.approve", "expr.revoke"];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -4085,6 +4085,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::multicam::commands());
     v.extend(crate::essential_sound::commands());
     v.extend(crate::vdb::commands());
+    v.extend(crate::expr::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());

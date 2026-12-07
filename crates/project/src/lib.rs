@@ -12,6 +12,7 @@
 pub mod caption;
 pub mod effect;
 pub mod essential;
+pub mod expr;
 pub mod external;
 pub mod find;
 pub mod graphic;
@@ -1409,6 +1410,10 @@ pub struct Project {
     /// when the project has none. Schema v19 (CFA4-OPENUSD-3D-001, U1).
     #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
     pub scene3d: scene3d::Scene3d,
+    /// CFX expressions (source, hash, parameters); never the approval. Absent when the project has
+    /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
+    #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
+    pub expressions: expr::Expressions,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1518,6 +1523,7 @@ impl Project {
             objects: BTreeMap::new(),
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
+            expressions: expr::Expressions::default(),
         }
     }
 
@@ -1556,6 +1562,7 @@ impl Project {
             .for_each(|i| see(i.0));
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
+        self.expressions.items.iter().for_each(|e| see(e.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
