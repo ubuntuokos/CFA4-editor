@@ -6478,6 +6478,27 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCamera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCameras"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "usb.rs",
+   "name": "UsbProtocol"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "av1_index.rs",
@@ -8009,6 +8030,11 @@
   {
    "from": "cfa4-cli/settings_cmd.rs",
    "item": "probe",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "usb",
    "to": "cfa4-route"
   },
   {
