@@ -14,7 +14,7 @@ A CFA4-DECKLINK-001 megvalósítható, de csak egy új licencdöntés után. A D
 
 A terv a spec F0–F8 fázisait követi. Az F1-et három részre bontja, hogy hardver és licencdöntés nélkül is legyen beolvasztható eredmény (F1a). A DeckLink és az ST 2110 két önálló fejlesztési és integrációs terület (István döntése, 2026-11-14), közös médiapipeline-nal és közös vezérlési infrastruktúrával. Ez a terv csak a DeckLink-területet és a közös rétegeket tartalmazza; az F4 PTP-része, az F5 és az F6 az ST 2110-területé (LIVE-STUDIO-001 ST 2110 kiegészítés, T0–T7).
 
-A teljes munka nagyságrendi becslése 674–1166 óra (az ST 2110-terület nélkül), ebből hardver nélkül végezhető kb. 250–350 óra (F0, F1a, a rétegek és a tesztkörnyezet).
+A teljes munka nagyságrendi becslése 651–1134 óra (az ST 2110-terület nélkül), ebből hardver nélkül végezhető kb. 250–350 óra (F0, F1a, a rétegek és a tesztkörnyezet).
 
 **Döntések (jóváhagyva 2026-11-14, a javaslatok szerint; a D6 a véglegesítéskor pontosítva):**
 
@@ -518,7 +518,7 @@ A legnagyobb kockázat a licencdöntés (D1), utána a hardver hiánya. Az F0 é
 | F5, F6 (az ST 2110-területé, itt nem számolva) | — | igen, + hálózat |
 | F7 | 84–156 | részben |
 | F8 | 60–100 | igen |
-| **Összesen** | 674–1166 |  |
+| **Összesen** | 651–1134 |  |
 
 ### 8.3 Kockázatok
 
@@ -572,4 +572,5 @@ A V1–V11 feladatszintű terve a fejlesztőknek: [CFA4-DECKLINK-READY-001](CFA4
 | Verzió | Dátum | Változás |
 | --- | --- | --- |
 | FINAL 1.0 | 2026-11-14 | István jóváhagyta (D1–D13 a javaslatok szerint). Véglegesítéskor: D6 a vezérlőfelület-motorra épül, a `cfa4-control-io` elhagyva; F7 84–156 óra, összesen 674–1166 óra; új 9. fejezet a beilleszthetőségi feltételekkel. |
+| FINAL 1.1 | 2026-12-07 | István jóváhagyta az F1a módosítást (IN-0): F1a.6 törölve (kész, READY-V5.1), F1a.7 és F1a.8 a közös `cfa4-ingest` mag háttere; F1a 77–128 óra, összesen 651–1134 óra. |
 
