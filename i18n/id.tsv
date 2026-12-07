@@ -5195,3 +5195,6 @@
 	unplugged	dicabut
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	Tidak ada bingkai kunci di bawah penunjuk
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Tidak ada tujuan lompatan di bawah penunjuk
+	No effect under the pointer	Tidak ada efek di bawah penunjuk

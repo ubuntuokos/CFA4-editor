@@ -2953,6 +2953,12 @@ fn wheel_gui_use(context: &str, modifiers: u8) -> &'static str {
 
 /// MG8 [DÖNTÉS 9, t155u]: the HUD error when a binding needs a keyframe target and none is valid.
 pub(crate) const NO_KEYFRAME: &str = "No keyframe under the pointer";
+/// MG9 [DÖNTÉS 11, t159u]: `playhead.set` without a position and no target that gives a time
+/// (nothing under the pointer, a media asset, a catalog effect, or the object is gone).
+pub(crate) const NOTHING_TO_JUMP: &str = "Nothing to jump to under the pointer";
+/// MG9 [DÖNTÉS 6, 11, t159u]: `effects.apply` without an `effect` and no catalog effect under the
+/// pointer.
+pub(crate) const NO_EFFECT: &str = "No effect under the pointer";
 /// MG8: the feedback status of a gesture that ran nothing because its target is missing.
 pub(crate) const NO_TARGET: &str = "noTarget";
 /// MG8 [DÖNTÉS 4, t155u]: limits of a keyframe target (R2.4).
@@ -2969,6 +2975,14 @@ const PLAYHEAD_POSITION: [&str; 4] = ["time", "frame", "seconds", "timecode"];
 /// MG8 [DÖNTÉS 4, 5, 9, t155u]: `playhead.set` without a position takes the keyframe's timeline
 /// time (`at`, found by [`resolve_target`]); without a valid keyframe it is `Err(NO_KEYFRAME)` and
 /// nothing is sent. A keyframe on a clip gives that clip to `effects.apply` / `effects.remove`.
+///
+/// MG9 [DÖNTÉS 4, 5, 6, 11, t159u]: `playhead.set` without a position also takes the start of a
+/// transition, a caption or a timeline clip (`at`, found by [`resolve_target`]); without any time
+/// it is `Err(NOTHING_TO_JUMP)` (the keyframe kinds keep `NO_KEYFRAME`). A catalog effect
+/// (`effect`) fills `effects.apply`'s `effect`; the clips come from the selection, as from the
+/// menu. `effects.apply` without an `effect` and without a known effect under the pointer is
+/// `Err(NO_EFFECT)`, except over a clip or a key on a clip, which keep their MG5 / MG8 behaviour
+/// (the clip is filled and the command reports what it lacks).
 pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std::result::Result<Value, &'static str> {
     let kind = target.get("kind").and_then(Value::as_str).unwrap_or("");
     if command == "playhead.set" {
@@ -2981,9 +2995,20 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std
             return Ok(params);
         }
         return match (kind, target.get("at").and_then(Value::as_i64)) {
-            ("keyframe" | "trackKeyframe", Some(at)) => Ok(fill_param(params, "time", json!(at))),
-            _ => Err(NO_KEYFRAME),
+            ("keyframe" | "trackKeyframe" | "transition" | "caption" | "timelineClip", Some(at)) => Ok(fill_param(params, "time", json!(at))),
+            ("keyframe" | "trackKeyframe", None) => Err(NO_KEYFRAME),
+            _ => Err(NOTHING_TO_JUMP),
         };
+    }
+    if command == "effects.apply" && params.get("effect").is_none() {
+        match kind {
+            "timelineClip" | "keyframe" => {}
+            "effect" if target.get("known").and_then(Value::as_bool) == Some(true) => {
+                let Some(effect) = target.get("effect").cloned() else { return Err(NO_EFFECT) };
+                return Ok(fill_param(params, "effect", effect));
+            }
+            _ => return Err(NO_EFFECT),
+        }
     }
     let (key, value) = match (kind, command) {
         ("mediaAsset", "mediaBrowser.openInSource" | "mediaBrowser.favorite") => ("path", target.get("path").cloned()),
@@ -3058,15 +3083,32 @@ fn read_target(value: Option<&Value>) -> Result<Value> {
             let time = target_time(value, "time")?;
             Ok(json!({"kind": "trackKeyframe", "strip": strip, "lane": lane, "time": time}))
         }
-        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe or trackKeyframe")),
+        // MG9 [DÖNTÉS 3, t159u]: a transition and a caption by their ids, a catalog effect by its id
+        Some("transition") => {
+            only_target_fields(value, &["kind", "transition"])?;
+            let transition = value.get("transition").and_then(Value::as_u64).ok_or_else(|| bad("a transition target needs transition"))?;
+            Ok(json!({"kind": "transition", "transition": transition}))
+        }
+        Some("caption") => {
+            only_target_fields(value, &["kind", "caption"])?;
+            let caption = value.get("caption").and_then(Value::as_u64).ok_or_else(|| bad("a caption target needs caption"))?;
+            Ok(json!({"kind": "caption", "caption": caption}))
+        }
+        Some("effect") => {
+            only_target_fields(value, &["kind", "effect"])?;
+            let effect = target_id(value.get("effect").and_then(Value::as_str).ok_or_else(|| bad("an effect target needs effect"))?, "effect")?;
+            Ok(json!({"kind": "effect", "effect": effect}))
+        }
+        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption or effect")),
     }
 }
 
-/// MG8 [DÖNTÉS 4, t155u]: an unknown field in a keyframe target is an error.
+/// MG8 [DÖNTÉS 4, t155u]: an unknown field in a keyframe target is an error (MG9: in a transition,
+/// caption or effect target too).
 fn only_target_fields(value: &Value, allowed: &[&str]) -> Result<()> {
     let obj = value.as_object().ok_or_else(|| bad("a target is an object"))?;
     if obj.keys().any(|key| !allowed.contains(&key.as_str())) {
-        return Err(bad("a keyframe target has an unknown field"));
+        return Err(bad("a target has an unknown field"));
     }
     Ok(())
 }
@@ -3094,10 +3136,24 @@ fn target_time(value: &Value, key: &str) -> Result<i64> {
 /// MG8 [DÖNTÉS 4, t155u]: the engine, not Qt, finds where a keyframe target is on the timeline.
 /// `at` is the timeline time of the key, or `null` when it is not there (no such clip, effect,
 /// parameter or key, a frame hold or a zero speed; a track lane without a key at `time`).
+///
+/// MG9 [DÖNTÉS 3, 4, 5, t159u]: a transition, a caption and a timeline clip get their timeline
+/// start as `at` (`null` when the object is gone); a catalog effect gets `known` (whether the
+/// catalog has that id).
 fn resolve_target(s: &Session, mut target: Value) -> Value {
     let at = match target.get("kind").and_then(Value::as_str) {
         Some("keyframe") => keyframe_time(s, &target),
         Some("trackKeyframe") => track_keyframe_time(s, &target),
+        Some("transition") => transition_start(s, &target),
+        Some("caption") => caption_start(s, &target),
+        Some("timelineClip") => clip_start(s, &target),
+        Some("effect") => {
+            let known = target.get("effect").and_then(Value::as_str).is_some_and(|id| cfa4_project::find_effect(id).is_some());
+            if let Some(obj) = target.as_object_mut() {
+                obj.insert("known".into(), json!(known));
+            }
+            return target;
+        }
         _ => return target,
     };
     if let Some(obj) = target.as_object_mut() {
@@ -3123,6 +3179,26 @@ fn keyframe_time(s: &Session, target: &Value) -> Option<i64> {
         return None;
     }
     crate::commands::timeline_time_of(item, media).map(|at| at.0)
+}
+
+/// MG9: the timeline start of a transition on any track.
+fn transition_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let id = cfa4_project::TransitionId(target.get("transition")?.as_u64()?);
+    q.all_tracks().find_map(|track| track.transitions.iter().find(|x| x.id == id)).map(|x| x.start.0)
+}
+
+/// MG9: the timeline start of a caption block.
+fn caption_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    q.find_caption(cfa4_project::ClipId(target.get("caption")?.as_u64()?)).map(|(_, caption)| caption.start.0)
+}
+
+/// MG9 [DÖNTÉS 5, t159u]: the timeline start of a clip (a title is a graphic clip, an audio asset
+/// on the timeline an audio-track clip).
+fn clip_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    q.find_item(cfa4_project::ClipId(target.get("clip")?.as_u64()?)).map(|(_, item)| item.start.0)
 }
 
 fn track_keyframe_time(s: &Session, target: &Value) -> Option<i64> {
@@ -5167,6 +5243,12 @@ mod mg7_tests {
     }
 }
 
+/// MG9 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, F1): transition, caption and catalog
+/// effect targets, in their own file (plan 5.2/6: no existing code is moved).
+#[cfg(test)]
+#[path = "gesture_ui_mg9_tests.rs"]
+mod mg9_tests;
+
 /// MG8 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, F1): keyframe targets.
 #[cfg(test)]
 mod mg8_tests {
@@ -5416,22 +5498,28 @@ mod mg8_tests {
         let mut s = session();
         let (clip, keys) = volume_keys(&mut s);
         map(&mut s, "Timeline", "playhead.set", Value::Null);
-        // nothing under the pointer, a clip, a key that is not there, a key on a clip that is not there
+        // nothing under the pointer, a key that is not there, a key on a clip that is not there.
+        // MG9 [DÖNTÉS 11, t159u]: with nothing under the pointer the HUD says there is nothing to
+        // jump to; a missing key keeps "No keyframe under the pointer".
         let targets = [
-            Value::Null,
-            json!({"kind": "timelineClip", "clip": clip}),
-            key(clip, json!("volume"), "level", keys[0].0 + 1),
-            key(clip, json!("volume"), "nolevel", keys[0].0),
-            key(clip, json!(4096), "level", keys[0].0),
-            key(987_654, json!("volume"), "level", keys[0].0),
+            (Value::Null, NOTHING_TO_JUMP),
+            (key(clip, json!("volume"), "level", keys[0].0 + 1), NO_KEYFRAME),
+            (key(clip, json!("volume"), "nolevel", keys[0].0), NO_KEYFRAME),
+            (key(clip, json!(4096), "level", keys[0].0), NO_KEYFRAME),
+            (key(987_654, json!("volume"), "level", keys[0].0), NO_KEYFRAME),
         ];
-        for (i, target) in targets.iter().enumerate() {
+        for (i, (target, reason)) in targets.iter().enumerate() {
             let reply = drag(&mut s, 50_000_000_000 + i as u64 * 1_000_000_000, "timeline.canvas", target);
             assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
-            assert_eq!(reply["injected"]["feedback"]["reason"], NO_KEYFRAME);
-            assert_eq!(reply["hudFrame"]["error"], NO_KEYFRAME, "{target}");
+            assert_eq!(reply["injected"]["feedback"]["reason"], *reason, "{target}");
+            assert_eq!(reply["hudFrame"]["error"], *reason, "{target}");
             assert!(actions(&taken()).is_empty(), "{target}");
         }
+        // MG9 [DÖNTÉS 5, t159u]: a clip is no longer a miss: `playhead.set` takes the clip's start
+        let start = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.start.0;
+        let reply = drag(&mut s, 56_000_000_000, "timeline.canvas", &json!({"kind": "timelineClip", "clip": clip}));
+        assert_eq!(reply["injected"]["feedback"]["status"], "dispatched");
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": start}))]);
         // the key vanished before the stroke started
         s.execute("effects.deleteKeyframe", json!({"clip": clip, "effect": "volume", "param": "level", "mediaTime": keys[1].0})).unwrap();
         let reply = drag(&mut s, 60_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
@@ -5445,7 +5533,7 @@ mod mg8_tests {
         sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "timeline.canvas", "from": "editor"}));
         let up = sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "timeline.canvas", "from": "editor"}));
         sample(&mut s, json!({"op": "release", "code": 8, "tNs": t + 30_000_000, "widget": "timeline.canvas", "from": "editor"}));
-        assert_eq!(up["hudFrame"]["error"], NO_KEYFRAME);
+        assert_eq!(up["hudFrame"]["error"], NOTHING_TO_JUMP);
         assert!(actions(&taken()).is_empty(), "no surfaceAction from a combination either");
         // the HUD error switch hides it
         s.execute("surface.gesture.configure", json!({"hud": {"error": false}})).unwrap();

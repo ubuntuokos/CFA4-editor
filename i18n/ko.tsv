@@ -5181,3 +5181,6 @@
 	unplugged	연결 안 됨
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	포인터 아래에 키프레임이 없습니다
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	포인터 아래에 이동할 대상이 없습니다
+	No effect under the pointer	포인터 아래에 효과가 없습니다

@@ -11,6 +11,7 @@
 - 2026-12-06 — első változat (tervezet). Előző változat nem volt.
 - 2026-12-07 04:32 — t159u, szó szerint: „Javaslataidat elfogadom”. A 17 nyitott pont a helyén [DÖNTÉS n, t159u] döntés (mentve előtte: `MG9-TERV.v2-before-dontesek.md`). Technikai tartalom a döntött viselkedésre cserélve, új fejezet a dokumentum végére nem került. A terv jóváhagyása továbbra is nyitott; megvalósítás nem kezdődött.
 - 2026-12-07 04:36 — t160u, szó szerint: „A tervet jóváhagyom, véglegesítsd”. A terv jóváhagyva és véglegesítve (mentve előtte: `MG9-TERV.v4-before-jovahagyas.md`); csak az állapotsor, ez a napló és a jóváhagyásra utaló állapotszövegek (6. fejezet bevezetője, 11. fejezet bevezetője, [DÖNTÉS 16, t159u] utolsó mondata) változtak, technikai tartalom nem. Az F0 indul.
+- 2026-12-07 — F0 pusholva: `cursor/gesture-mg9-f0` @ `f7c6fe2b9` (alap: `cursor/gesture-mg8-f4` `df2280f61`), PR #227 (Ready for review, `tulajdonosi-commit`), mentve: `mg9-f0.bundle` (verify: okay). Gazda-issue: #228 („Gazda: #227 (… MG9 F0–F4 …)”); a #162 egy hivatkozó megjegyzést kapott ([DÖNTÉS 15, t159u]). Részletrend: a `control-protocol.md` sora az F1-ben változik (nem dokumentálunk még meg nem írt viselkedést); a `qt-parity.md` 6.23 sora az F0-ban az MG9 tervét nevezi meg, a megvalósult állapot az F4-ben.
 
 ---
 

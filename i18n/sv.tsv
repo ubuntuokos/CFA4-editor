@@ -5189,3 +5189,6 @@ export.summary	Low	låg
 	unplugged	frånkopplad
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	Ingen nyckelbildruta under pekaren
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Inget att hoppa till under pekaren
+	No effect under the pointer	Ingen effekt under pekaren

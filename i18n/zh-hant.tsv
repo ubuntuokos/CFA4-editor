@@ -5186,3 +5186,6 @@ export.summary	Low	低
 	unplugged	已拔除
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	指標下沒有關鍵影格
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	指標下沒有可跳轉的對象
+	No effect under the pointer	指標下沒有效果

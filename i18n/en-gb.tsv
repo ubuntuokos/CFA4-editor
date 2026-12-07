@@ -220,3 +220,5 @@
 	on a card: centered on {y} px	on a card: centred on {y} px
 
 # AS-02 versions
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors "Nothing to jump to under the pointer" and
+# "No effect under the pointer" are spelt the same here, so this catalog needs no entry for them (shown as written).
