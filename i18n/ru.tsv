@@ -5444,3 +5444,37 @@
 	Upstream measurement	Измерение исходного проекта
 	Watch list (not installable):	Список наблюдения (не устанавливается):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 кГц
+	Channel configuration	Конфигурация каналов
+	Default Input {name} is not connected: recording from the system default.	Вход по умолчанию {name} не подключён: запись идёт с системного входа по умолчанию.
+	Input	Вход
+	Input level: peak {peak}, RMS {rms}	Уровень входа: пик {peak}, RMS {rms}
+	Last detected: {time}	Последнее обнаружение: {time}
+	Measuring {name} for 3 seconds…	Измерение {name} в течение 3 секунд…
+	More than two output channels	Более двух выходных каналов
+	No audio device found: playback is silent.	Аудиоустройство не найдено: воспроизведение беззвучно.
+	No connected device to test.	Нет подключённого устройства для проверки.
+	None found	Не найдено
+	Not connected now. The setting is kept; the system default plays until it is back.	Сейчас не подключено. Настройка сохраняется; пока устройство не вернётся, играет системное по умолчанию.
+	Playback at 48 kHz, stereo, float	Воспроизведение 48 кГц, стерео, с плавающей точкой
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Воспроизведение идёт с частотой дискретизации медиа; буфер следует звуковому серверу.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 кГц при −18 dBFS на {name}: левый на выходе {l}, затем правый на выходе {r}.
+	Preferred format	Предпочтительный формат
+	PulseAudio fallback (PipeWire cannot start here)	Запасной PulseAudio (PipeWire здесь не запускается)
+	Reading the audio devices failed: {error}	Не удалось прочитать аудиоустройства: {error}
+	Recording	Запись
+	Sample formats	Форматы сэмплов
+	Sample rate	Частота дискретизации
+	Sound server: {server}	Звуковой сервер: {server}
+	Stop playback to test a device.	Остановите воспроизведение, чтобы проверить устройство.
+	Test Audio Device	Проверить аудиоустройство
+	The device could not be opened.	Не удалось открыть устройство.
+	The device does not record float samples.	Устройство не записывает сэмплы с плавающей точкой.
+	The device does not take 48 kHz float.	Устройство не принимает 48 кГц с плавающей точкой.
+	The test failed: {error}	Проверка не удалась: {error}
+	offline	не подключено
+	system default	системное по умолчанию
+	used by CFA4	используется CFA4
+	{name} is not connected: the system default is used.	{name} не подключено: используется системное по умолчанию.
+	{outputs} output(s), {inputs} input(s) found	Найдено выходов: {outputs}, входов: {inputs}

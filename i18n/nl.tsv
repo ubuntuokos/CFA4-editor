@@ -5461,3 +5461,37 @@ export.summary	Low	laag
 	Upstream measurement	Upstream-meting
 	Watch list (not installable):	Volglijst (niet installeerbaar):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanaalconfiguratie
+	Default Input {name} is not connected: recording from the system default.	Standaardinvoer {name} is niet verbonden: opname via de systeemstandaard.
+	Input	Invoer
+	Input level: peak {peak}, RMS {rms}	Invoerniveau: piek {peak}, RMS {rms}
+	Last detected: {time}	Laatst gedetecteerd: {time}
+	Measuring {name} for 3 seconds…	{name} wordt 3 seconden gemeten…
+	More than two output channels	Meer dan twee uitvoerkanalen
+	No audio device found: playback is silent.	Geen audioapparaat gevonden: afspelen is stil.
+	No connected device to test.	Geen verbonden apparaat om te testen.
+	None found	Geen gevonden
+	Not connected now. The setting is kept; the system default plays until it is back.	Nu niet verbonden. De instelling blijft bewaard; de systeemstandaard speelt tot het apparaat terug is.
+	Playback at 48 kHz, stereo, float	Afspelen op 48 kHz, stereo, drijvende komma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Afspelen volgt de samplefrequentie van de media; de buffer volgt de geluidsserver.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Toon van 1 kHz op −18 dBFS op {name}: links op uitgang {l}, daarna rechts op uitgang {r}.
+	Preferred format	Voorkeursformaat
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-terugval (PipeWire kan hier niet starten)
+	Reading the audio devices failed: {error}	Lezen van de audioapparaten mislukt: {error}
+	Recording	Opname
+	Sample formats	Sampleformaten
+	Sample rate	Samplefrequentie
+	Sound server: {server}	Geluidsserver: {server}
+	Stop playback to test a device.	Stop het afspelen om een apparaat te testen.
+	Test Audio Device	Audioapparaat testen
+	The device could not be opened.	Het apparaat kon niet worden geopend.
+	The device does not record float samples.	Het apparaat neemt geen samples met drijvende komma op.
+	The device does not take 48 kHz float.	Het apparaat accepteert geen 48 kHz met drijvende komma.
+	The test failed: {error}	De test is mislukt: {error}
+	offline	niet verbonden
+	system default	systeemstandaard
+	used by CFA4	gebruikt door CFA4
+	{name} is not connected: the system default is used.	{name} is niet verbonden: de systeemstandaard wordt gebruikt.
+	{outputs} output(s), {inputs} input(s) found	{outputs} uitgang(en), {inputs} ingang(en) gevonden

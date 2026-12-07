@@ -5493,3 +5493,37 @@ export.summary	Low	alacsony
 	Upstream measurement	Upstream mérés
 	Watch list (not installable):	Figyelőlista (nem telepíthető):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Csatornakiosztás
+	Default Input {name} is not connected: recording from the system default.	A(z) {name} alapértelmezett bemenet nincs csatlakoztatva: a rendszer alapértelmezettjéről veszünk fel.
+	Input	Bemenet
+	Input level: peak {peak}, RMS {rms}	Bemeneti szint: csúcs {peak}, RMS {rms}
+	Last detected: {time}	Utolsó felismerés: {time}
+	Measuring {name} for 3 seconds…	{name} mérése 3 másodpercig…
+	More than two output channels	Kettőnél több kimeneti csatorna
+	No audio device found: playback is silent.	Nincs hangeszköz: a lejátszás néma.
+	No connected device to test.	Nincs csatlakoztatott eszköz a teszteléshez.
+	None found	Nem található
+	Not connected now. The setting is kept; the system default plays until it is back.	Most nincs csatlakoztatva. A beállítás megmarad; amíg vissza nem tér, a rendszer alapértelmezettje szól.
+	Playback at 48 kHz, stereo, float	Lejátszás 48 kHz-en, sztereó, lebegőpontos
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	A lejátszás a média mintavételi frekvenciáján fut; a puffer a hangszervert követi.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-es hang −18 dBFS-en ezen: {name}: bal a(z) {l}. kimeneten, majd jobb a(z) {r}. kimeneten.
+	Preferred format	Előnyben részesített formátum
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-tartalék (a PipeWire itt nem indul)
+	Reading the audio devices failed: {error}	A hangeszközök beolvasása nem sikerült: {error}
+	Recording	Felvétel
+	Sample formats	Mintaformátumok
+	Sample rate	Mintavételi frekvencia
+	Sound server: {server}	Hangszerver: {server}
+	Stop playback to test a device.	Egy eszköz teszteléséhez állítsa le a lejátszást.
+	Test Audio Device	Hangeszköz tesztelése
+	The device could not be opened.	Az eszköz nem nyitható meg.
+	The device does not record float samples.	Az eszköz nem vesz fel lebegőpontos mintákat.
+	The device does not take 48 kHz float.	Az eszköz nem fogad 48 kHz-es lebegőpontos jelet.
+	The test failed: {error}	A teszt nem sikerült: {error}
+	offline	nincs csatlakoztatva
+	system default	rendszer alapértelmezett
+	used by CFA4	a CFA4 ezt használja
+	{name} is not connected: the system default is used.	{name} nincs csatlakoztatva: a rendszer alapértelmezettje szól.
+	{outputs} output(s), {inputs} input(s) found	{outputs} kimenet, {inputs} bemenet található

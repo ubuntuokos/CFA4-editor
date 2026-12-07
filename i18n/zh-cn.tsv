@@ -5459,3 +5459,37 @@
 	Upstream measurement	上游测量
 	Watch list (not installable):	关注列表（不可安装）：
 	{project} (10de:{device}): {state}	{project} (10de:{device})：{state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	声道配置
+	Default Input {name} is not connected: recording from the system default.	默认输入 {name} 未连接：改用系统默认输入录音。
+	Input	输入
+	Input level: peak {peak}, RMS {rms}	输入电平：峰值 {peak}，RMS {rms}
+	Last detected: {time}	上次检测：{time}
+	Measuring {name} for 3 seconds…	正在测量 {name}，持续 3 秒…
+	More than two output channels	超过两个输出声道
+	No audio device found: playback is silent.	未找到音频设备：播放无声。
+	No connected device to test.	没有可测试的已连接设备。
+	None found	未找到
+	Not connected now. The setting is kept; the system default plays until it is back.	当前未连接。设置会保留；在设备恢复前由系统默认设备播放。
+	Playback at 48 kHz, stereo, float	以 48 kHz、立体声、浮点播放
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	播放使用媒体的采样率；缓冲区跟随声音服务器。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	在 {name} 上播放 −18 dBFS 的 1 kHz 测试音：左声道在输出 {l}，然后右声道在输出 {r}。
+	Preferred format	首选格式
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio 后备（此处无法启动 PipeWire）
+	Reading the audio devices failed: {error}	读取音频设备失败：{error}
+	Recording	录音
+	Sample formats	采样格式
+	Sample rate	采样率
+	Sound server: {server}	声音服务器：{server}
+	Stop playback to test a device.	请停止播放以测试设备。
+	Test Audio Device	测试音频设备
+	The device could not be opened.	无法打开设备。
+	The device does not record float samples.	设备不录制浮点采样。
+	The device does not take 48 kHz float.	设备不接受 48 kHz 浮点。
+	The test failed: {error}	测试失败：{error}
+	offline	未连接
+	system default	系统默认
+	used by CFA4	CFA4 正在使用
+	{name} is not connected: the system default is used.	{name} 未连接：使用系统默认设备。
+	{outputs} output(s), {inputs} input(s) found	找到 {outputs} 个输出、{inputs} 个输入

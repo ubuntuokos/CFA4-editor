@@ -5469,3 +5469,37 @@
 	Upstream measurement	Pengukuran upstream
 	Watch list (not installable):	Daftar pantauan (tidak dapat dipasang):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfigurasi kanal
+	Default Input {name} is not connected: recording from the system default.	Input bawaan {name} tidak terhubung: merekam dari bawaan sistem.
+	Input	Input
+	Input level: peak {peak}, RMS {rms}	Level input: puncak {peak}, RMS {rms}
+	Last detected: {time}	Terakhir terdeteksi: {time}
+	Measuring {name} for 3 seconds…	Mengukur {name} selama 3 detik…
+	More than two output channels	Lebih dari dua kanal output
+	No audio device found: playback is silent.	Tidak ada perangkat audio: pemutaran senyap.
+	No connected device to test.	Tidak ada perangkat terhubung untuk diuji.
+	None found	Tidak ditemukan
+	Not connected now. The setting is kept; the system default plays until it is back.	Tidak terhubung sekarang. Pengaturan tetap disimpan; bawaan sistem diputar sampai perangkat kembali.
+	Playback at 48 kHz, stereo, float	Pemutaran pada 48 kHz, stereo, float
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Pemutaran mengikuti laju sampel media; buffer mengikuti server suara.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Nada 1 kHz pada −18 dBFS di {name}: kiri pada output {l}, lalu kanan pada output {r}.
+	Preferred format	Format pilihan
+	PulseAudio fallback (PipeWire cannot start here)	Cadangan PulseAudio (PipeWire tidak dapat dimulai di sini)
+	Reading the audio devices failed: {error}	Gagal membaca perangkat audio: {error}
+	Recording	Perekaman
+	Sample formats	Format sampel
+	Sample rate	Laju sampel
+	Sound server: {server}	Server suara: {server}
+	Stop playback to test a device.	Hentikan pemutaran untuk menguji perangkat.
+	Test Audio Device	Uji Perangkat Audio
+	The device could not be opened.	Perangkat tidak dapat dibuka.
+	The device does not record float samples.	Perangkat tidak merekam sampel float.
+	The device does not take 48 kHz float.	Perangkat tidak menerima float 48 kHz.
+	The test failed: {error}	Pengujian gagal: {error}
+	offline	tidak terhubung
+	system default	bawaan sistem
+	used by CFA4	dipakai CFA4
+	{name} is not connected: the system default is used.	{name} tidak terhubung: bawaan sistem yang digunakan.
+	{outputs} output(s), {inputs} input(s) found	Ditemukan {outputs} output, {inputs} input

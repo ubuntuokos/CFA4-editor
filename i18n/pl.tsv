@@ -5461,3 +5461,37 @@ export.summary	Low	niska
 	Upstream measurement	Pomiar upstream
 	Watch list (not installable):	Lista obserwowanych (nie do zainstalowania):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfiguracja kanałów
+	Default Input {name} is not connected: recording from the system default.	Domyślne wejście {name} nie jest podłączone: nagrywanie z domyślnego wejścia systemu.
+	Input	Wejście
+	Input level: peak {peak}, RMS {rms}	Poziom wejścia: szczyt {peak}, RMS {rms}
+	Last detected: {time}	Ostatnio wykryto: {time}
+	Measuring {name} for 3 seconds…	Pomiar {name} przez 3 sekundy…
+	More than two output channels	Więcej niż dwa kanały wyjściowe
+	No audio device found: playback is silent.	Nie znaleziono urządzenia audio: odtwarzanie jest wyciszone.
+	No connected device to test.	Brak podłączonego urządzenia do testu.
+	None found	Nie znaleziono
+	Not connected now. The setting is kept; the system default plays until it is back.	Teraz niepodłączone. Ustawienie zostaje; do jego powrotu gra domyślne urządzenie systemu.
+	Playback at 48 kHz, stereo, float	Odtwarzanie 48 kHz, stereo, zmiennoprzecinkowe
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Odtwarzanie działa z częstotliwością próbkowania mediów; bufor podąża za serwerem dźwięku.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Ton 1 kHz przy −18 dBFS na {name}: lewy na wyjściu {l}, potem prawy na wyjściu {r}.
+	Preferred format	Preferowany format
+	PulseAudio fallback (PipeWire cannot start here)	Zapasowy PulseAudio (PipeWire nie może tu wystartować)
+	Reading the audio devices failed: {error}	Odczyt urządzeń audio nie powiódł się: {error}
+	Recording	Nagrywanie
+	Sample formats	Formaty próbek
+	Sample rate	Częstotliwość próbkowania
+	Sound server: {server}	Serwer dźwięku: {server}
+	Stop playback to test a device.	Zatrzymaj odtwarzanie, aby przetestować urządzenie.
+	Test Audio Device	Testuj urządzenie audio
+	The device could not be opened.	Nie można otworzyć urządzenia.
+	The device does not record float samples.	Urządzenie nie nagrywa próbek zmiennoprzecinkowych.
+	The device does not take 48 kHz float.	Urządzenie nie przyjmuje 48 kHz zmiennoprzecinkowo.
+	The test failed: {error}	Test nie powiódł się: {error}
+	offline	niepodłączone
+	system default	domyślne systemu
+	used by CFA4	używane przez CFA4
+	{name} is not connected: the system default is used.	{name} nie jest podłączone: używane jest domyślne urządzenie systemu.
+	{outputs} output(s), {inputs} input(s) found	Znaleziono wyjść: {outputs}, wejść: {inputs}

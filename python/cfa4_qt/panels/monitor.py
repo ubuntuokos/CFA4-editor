@@ -66,6 +66,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
@@ -811,6 +812,10 @@ class Monitor(QWidget):
         self._automation_pass = False  # a mixer automation pass is running (mixer.recordStart)
         self.free_run = False  # a voice-over take: playback runs on past the end
         self.audio_output = ""  # Settings ▸ Audio Hardware ▸ Default Output ("" = the system's)
+        # Settings ▸ Audio Hardware ▸ Output Mapping (mapLeft, mapRight; CFA4-SETTINGS-HW-008 D4)
+        self.output_map = (0, 1)
+        # how the open device takes the programme: (channels, left, right); stereo by default
+        self._device_layout = (2, 0, 1)
         self.speed = 1.0
         self.stop_at: int | None = None  # Play In to Out: stop here…
         self.rest_at: int | None = None  # …and rest the playhead here
@@ -1545,6 +1550,7 @@ class Monitor(QWidget):
         # the clock restarts with the sound, from the playhead (also when the output changes)
         self._play_from = self.playhead
         self._clock.restart()
+        self._device_layout = (2, 0, 1)
         self._sink = self.make_sink(rate)
         self._sink_io = self._sink.start() if self._sink is not None else None
         self.audio_clock = self._sink is not None
@@ -1623,20 +1629,30 @@ class Monitor(QWidget):
             return None
         fmt = QAudioFormat()
         fmt.setSampleRate(rate)
-        fmt.setChannelCount(2)
         fmt.setSampleFormat(QAudioFormat.SampleFormat.Float)
         device = output_device(self.audio_output)
-        if device.isNull() or not device.isFormatSupported(fmt):
+        if device.isNull():
+            return None
+        # a device with more than two channels takes the programme on the mapped outputs (D4)
+        lay = layout(device.maximumChannelCount(), *self.output_map)
+        fmt.setChannelCount(lay[0])
+        if lay[0] != 2 and not device.isFormatSupported(fmt):
+            lay = (2, 0, 1)
+            fmt.setChannelCount(2)
+        if not device.isFormatSupported(fmt):
             return None  # silent: the meters still play
+        self._device_layout = lay
         sink = QAudioSink(device, fmt, self)
-        sink.setBufferSize(int(rate * 2 * 4 * AUDIO_LEAD_SECONDS * 2))
+        sink.setBufferSize(int(rate * lay[0] * 4 * AUDIO_LEAD_SECONDS * 2))
         return sink
 
-    def set_audio_output(self, name: str) -> None:
-        """Play through another output; playback that is running moves to it at once."""
-        if name == self.audio_output:
+    def set_audio_output(self, name: str, mapping: tuple[int, int] | None = None) -> None:
+        """Play through another output (and output mapping); playback that is running moves to it at once."""
+        mapping = self.output_map if mapping is None else mapping
+        if name == self.audio_output and mapping == self.output_map:
             return
         self.audio_output = name
+        self.output_map = mapping
         if self.playing and self._audio_on:
             self._stop_audio()
             self._start_audio()
@@ -1668,7 +1684,7 @@ class Monitor(QWidget):
                 n = self._sink_io.write(self._audio_pending)
                 self._audio_given = self._audio_given or n > 0
                 self._audio_pending = self._audio_pending[max(0, n) :]
-            frame_bytes = 4 * self._audio_channels
+            frame_bytes = 4 * self._device_layout[0]  # what the device takes (D4)
             queued = (self._sink.bufferSize() - self._sink.bytesFree()) // frame_bytes + len(
                 self._audio_pending
             ) // frame_bytes
@@ -1714,7 +1730,7 @@ class Monitor(QWidget):
             return
         if int(result.get("channels") or 0) != self._audio_channels:
             return
-        self._audio_pending += data
+        self._audio_pending += spread(data, *self._device_layout)
         self._feed_audio()
 
 

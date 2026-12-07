@@ -5464,3 +5464,37 @@ export.summary	Low	žema
 	Upstream measurement	Pirminio projekto matavimas
 	Watch list (not installable):	Stebimų sąrašas (neįdiegiama):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalų konfigūracija
+	Default Input {name} is not connected: recording from the system default.	Numatytoji įvestis {name} neprijungta: įrašoma iš sistemos numatytosios.
+	Input	Įvestis
+	Input level: peak {peak}, RMS {rms}	Įvesties lygis: smailė {peak}, RMS {rms}
+	Last detected: {time}	Paskutinį kartą aptikta: {time}
+	Measuring {name} for 3 seconds…	Matuojama {name} 3 sekundes…
+	More than two output channels	Daugiau nei du išvesties kanalai
+	No audio device found: playback is silent.	Garso įrenginys nerastas: atkūrimas tylus.
+	No connected device to test.	Nėra prijungto įrenginio testui.
+	None found	Nerasta
+	Not connected now. The setting is kept; the system default plays until it is back.	Šiuo metu neprijungta. Nustatymas išsaugomas; kol įrenginys sugrįš, groja sistemos numatytasis.
+	Playback at 48 kHz, stereo, float	Atkūrimas 48 kHz, stereo, slankiojo kablelio
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Atkūrimas vyksta medijos diskretizavimo dažniu; buferis seka garso serverį.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz tonas −18 dBFS lygiu įrenginyje {name}: kairysis išvestyje {l}, po to dešinysis išvestyje {r}.
+	Preferred format	Pageidaujamas formatas
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio atsarginis (PipeWire čia negali paleisti)
+	Reading the audio devices failed: {error}	Nepavyko nuskaityti garso įrenginių: {error}
+	Recording	Įrašymas
+	Sample formats	Imčių formatai
+	Sample rate	Diskretizavimo dažnis
+	Sound server: {server}	Garso serveris: {server}
+	Stop playback to test a device.	Norėdami išbandyti įrenginį, sustabdykite atkūrimą.
+	Test Audio Device	Išbandyti garso įrenginį
+	The device could not be opened.	Nepavyko atidaryti įrenginio.
+	The device does not record float samples.	Įrenginys neįrašo slankiojo kablelio imčių.
+	The device does not take 48 kHz float.	Įrenginys nepriima 48 kHz slankiojo kablelio.
+	The test failed: {error}	Testas nepavyko: {error}
+	offline	neprijungta
+	system default	sistemos numatytasis
+	used by CFA4	naudoja CFA4
+	{name} is not connected: the system default is used.	{name} neprijungtas: naudojamas sistemos numatytasis.
+	{outputs} output(s), {inputs} input(s) found	Rasta išvesčių: {outputs}, įvesčių: {inputs}

@@ -27,6 +27,8 @@ import sys
 from collections.abc import Callable, Mapping, MutableMapping
 
 FALLBACK = "pulseaudio"
+# what apply() set in this process (None: Qt's own choice), for Settings ▸ Audio Hardware
+last_choice: str | None = None
 PROBE_TIMEOUT_S = 10
 
 # Run in a child: libpipewire logs to stderr there, and nothing it does can touch the GUI process.
@@ -78,8 +80,10 @@ def choose(environ: MutableMapping[str, str], find_library: Callable[[str], str 
 
 def apply(environ: MutableMapping[str, str] | None = None, log: Callable[[str], None] | None = None) -> str | None:
     """Set ``QT_AUDIO_BACKEND`` when PipeWire would crash Qt Multimedia; call before it loads."""
+    global last_choice
     env = os.environ if environ is None else environ
     backend = choose(env)
+    last_choice = backend
     if backend is not None:
         env["QT_AUDIO_BACKEND"] = backend
         if log is not None:

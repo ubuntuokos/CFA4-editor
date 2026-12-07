@@ -5455,3 +5455,37 @@
 	Upstream measurement	업스트림 측정
 	Watch list (not installable):	관심 목록(설치 불가):
 	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	채널 구성
+	Default Input {name} is not connected: recording from the system default.	기본 입력 {name}이(가) 연결되어 있지 않습니다: 시스템 기본값에서 녹음합니다.
+	Input	입력
+	Input level: peak {peak}, RMS {rms}	입력 레벨: 피크 {peak}, RMS {rms}
+	Last detected: {time}	마지막 감지: {time}
+	Measuring {name} for 3 seconds…	{name}을(를) 3초 동안 측정하는 중…
+	More than two output channels	출력 채널 2개 초과
+	No audio device found: playback is silent.	오디오 장치를 찾을 수 없습니다: 재생이 무음입니다.
+	No connected device to test.	테스트할 연결된 장치가 없습니다.
+	None found	찾을 수 없음
+	Not connected now. The setting is kept; the system default plays until it is back.	현재 연결되어 있지 않습니다. 설정은 유지되며, 돌아올 때까지 시스템 기본값이 재생됩니다.
+	Playback at 48 kHz, stereo, float	48 kHz, 스테레오, 부동소수점 재생
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	재생은 미디어의 샘플 레이트로 진행되며, 버퍼는 사운드 서버를 따릅니다.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name}에서 −18 dBFS의 1 kHz 톤: 왼쪽은 출력 {l}, 다음 오른쪽은 출력 {r}.
+	Preferred format	선호 형식
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio 대체 (여기서는 PipeWire를 시작할 수 없음)
+	Reading the audio devices failed: {error}	오디오 장치를 읽지 못했습니다: {error}
+	Recording	녹음
+	Sample formats	샘플 형식
+	Sample rate	샘플 레이트
+	Sound server: {server}	사운드 서버: {server}
+	Stop playback to test a device.	장치를 테스트하려면 재생을 중지하세요.
+	Test Audio Device	오디오 장치 테스트
+	The device could not be opened.	장치를 열 수 없습니다.
+	The device does not record float samples.	장치가 부동소수점 샘플을 녹음하지 않습니다.
+	The device does not take 48 kHz float.	장치가 48 kHz 부동소수점을 받지 않습니다.
+	The test failed: {error}	테스트 실패: {error}
+	offline	연결 안 됨
+	system default	시스템 기본값
+	used by CFA4	CFA4에서 사용 중
+	{name} is not connected: the system default is used.	{name}이(가) 연결되어 있지 않습니다: 시스템 기본값을 사용합니다.
+	{outputs} output(s), {inputs} input(s) found	출력 {outputs}개, 입력 {inputs}개 발견
