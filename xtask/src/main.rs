@@ -44,6 +44,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("cfb", 0),
     ("mpegts", 0),
     ("dvd", 0),
+    ("bluray", 0),
     ("st2110", 0),
     ("mpeg2v", 0),
     ("dv", 0),

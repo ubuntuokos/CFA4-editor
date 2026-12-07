@@ -3042,6 +3042,10 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
         dlg.dvd_menu_chapters.setChecked(False)
         assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # so is a Blu-ray Disc folder (BDMV)
+        dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
+        assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
+        assert dlg.params()["mpeg2Container"] == "bdmv"
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
