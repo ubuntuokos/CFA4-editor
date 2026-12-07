@@ -5733,3 +5733,8 @@
 	Western	Faroeste
 	{name} (graphics template)	{name} (modelo de gráficos)
 	{name} (hidden)	{name} (oculto)
+	Edge Contrast	Contraste das bordas
+	Matte Refine	Refinar matte
+	Refine Amount	Quantidade de refinamento
+	Refine Detail	Detalhe do refinamento
+	Refine Radius	Raio do refinamento

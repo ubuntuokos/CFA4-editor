@@ -5722,3 +5722,8 @@ export.summary	Low	低
 	Western	西部
 	{name} (graphics template)	{name}(圖形範本)
 	{name} (hidden)	{name}(已隱藏)
+	Edge Contrast	邊緣對比
+	Matte Refine	遮罩精修
+	Refine Amount	精修量
+	Refine Detail	精修細節
+	Refine Radius	精修半徑

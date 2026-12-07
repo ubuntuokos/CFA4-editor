@@ -5728,3 +5728,8 @@
 	Western	Western
 	{name} (graphics template)	{name} (modèle graphique)
 	{name} (hidden)	{name} (masqué)
+	Edge Contrast	Contraste des bords
+	Matte Refine	Affinage du cache
+	Refine Amount	Intensité d’affinage
+	Refine Detail	Détail d’affinage
+	Refine Radius	Rayon d’affinage

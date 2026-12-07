@@ -5726,3 +5726,8 @@ export.summary	Low	ниско
 	Western	Уестърн
 	{name} (graphics template)	{name} (графичен шаблон)
 	{name} (hidden)	{name} (скрит)
+	Edge Contrast	Контраст на ръбовете
+	Matte Refine	Прецизиране на матовото
+	Refine Amount	Количество прецизиране
+	Refine Detail	Детайл на прецизирането
+	Refine Radius	Радиус на прецизирането

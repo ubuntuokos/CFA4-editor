@@ -5730,3 +5730,8 @@
 	Western	Western
 	{name} (graphics template)	{name} (Grafikvorlage)
 	{name} (hidden)	{name} (ausgeblendet)
+	Edge Contrast	Kantenkontrast
+	Matte Refine	Matte verfeinern
+	Refine Amount	Verfeinerungsmenge
+	Refine Detail	Verfeinerungsdetail
+	Refine Radius	Verfeinerungsradius

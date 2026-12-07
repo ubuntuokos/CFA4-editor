@@ -5762,3 +5762,8 @@ export.summary	Low	alacsony
 	Western	Western
 	{name} (graphics template)	{name} (grafikai sablon)
 	{name} (hidden)	{name} (rejtett)
+	Edge Contrast	Élkontraszt
+	Matte Refine	Maszk finomítása
+	Refine Amount	Finomítás mértéke
+	Refine Detail	Finomítás részletessége
+	Refine Radius	Finomítás sugara

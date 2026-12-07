@@ -5726,3 +5726,8 @@ export.summary	Low	დაბალი
 	Western	ვესტერნი
 	{name} (graphics template)	{name} (გრაფიკის შაბლონი)
 	{name} (hidden)	{name} (დამალული)
+	Edge Contrast	კიდეების კონტრასტი
+	Matte Refine	მასკის დახვეწა
+	Refine Amount	დახვეწის რაოდენობა
+	Refine Detail	დახვეწის დეტალი
+	Refine Radius	დახვეწის რადიუსი

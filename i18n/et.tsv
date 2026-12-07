@@ -5725,3 +5725,8 @@ export.summary	Low	madal
 	Western	Vestern
 	{name} (graphics template)	{name} (graafikamall)
 	{name} (hidden)	{name} (peidetud)
+	Edge Contrast	Servakontrast
+	Matte Refine	Maski täpsustamine
+	Refine Amount	Täpsustuse hulk
+	Refine Detail	Täpsustuse detailid
+	Refine Radius	Täpsustuse raadius

@@ -5717,3 +5717,8 @@
 	Western	서부극
 	{name} (graphics template)	{name}(그래픽 템플릿)
 	{name} (hidden)	{name}(숨김)
+	Edge Contrast	가장자리 대비
+	Matte Refine	매트 다듬기
+	Refine Amount	다듬기 양
+	Refine Detail	다듬기 디테일
+	Refine Radius	다듬기 반경

@@ -5725,3 +5725,8 @@ export.summary	Low	låg
 	Western	Western
 	{name} (graphics template)	{name} (grafikmall)
 	{name} (hidden)	{name} (dold)
+	Edge Contrast	Kantkontrast
+	Matte Refine	Förfina matte
+	Refine Amount	Förfiningsmängd
+	Refine Detail	Förfiningsdetalj
+	Refine Radius	Förfiningsradie

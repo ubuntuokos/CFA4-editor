@@ -5723,3 +5723,8 @@ export.summary	Low	низак
 	Western	Вестерн
 	{name} (graphics template)	{name} (графички шаблон)
 	{name} (hidden)	{name} (скривено)
+	Edge Contrast	Контраст ивица
+	Matte Refine	Дорада маске
+	Refine Amount	Количина дораде
+	Refine Detail	Детаљ дораде
+	Refine Radius	Полупречник дораде

@@ -5721,3 +5721,8 @@
 	Western	西部
 	{name} (graphics template)	{name}(图形模板)
 	{name} (hidden)	{name}(已隐藏)
+	Edge Contrast	边缘对比度
+	Matte Refine	遮罩优化
+	Refine Amount	优化量
+	Refine Detail	优化细节
+	Refine Radius	优化半径

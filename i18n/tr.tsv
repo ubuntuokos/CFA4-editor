@@ -5724,3 +5724,8 @@ export.summary	Low	düşük
 	Western	Western
 	{name} (graphics template)	{name} (grafik şablonu)
 	{name} (hidden)	{name} (gizli)
+	Edge Contrast	Kenar kontrastı
+	Matte Refine	Matte inceltme
+	Refine Amount	İnceltme miktarı
+	Refine Detail	İnceltme ayrıntısı
+	Refine Radius	İnceltme yarıçapı

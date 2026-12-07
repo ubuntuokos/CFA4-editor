@@ -5723,3 +5723,8 @@ export.summary	Low	nízká
 	Western	Western
 	{name} (graphics template)	{name} (šablona grafiky)
 	{name} (hidden)	{name} (skrytý)
+	Edge Contrast	Kontrast hran
+	Matte Refine	Zpřesnění matu
+	Refine Amount	Míra zpřesnění
+	Refine Detail	Detail zpřesnění
+	Refine Radius	Poloměr zpřesnění

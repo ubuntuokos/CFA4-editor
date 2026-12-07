@@ -5723,3 +5723,8 @@ export.summary	Low	thấp
 	Western	Viễn Tây
 	{name} (graphics template)	{name} (mẫu đồ họa)
 	{name} (hidden)	{name} (đã ẩn)
+	Edge Contrast	Độ tương phản cạnh
+	Matte Refine	Tinh chỉnh matte
+	Refine Amount	Mức tinh chỉnh
+	Refine Detail	Chi tiết tinh chỉnh
+	Refine Radius	Bán kính tinh chỉnh

@@ -5726,3 +5726,8 @@ export.summary	Low	žema
 	Western	Vesternas
 	{name} (graphics template)	{name} (grafikos šablonas)
 	{name} (hidden)	{name} (paslėptas)
+	Edge Contrast	Kraštų kontrastas
+	Matte Refine	Kaukės tikslinimas
+	Refine Amount	Tikslinimo kiekis
+	Refine Detail	Tikslinimo detalumas
+	Refine Radius	Tikslinimo spindulys

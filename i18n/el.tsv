@@ -5725,3 +5725,8 @@ export.summary	Low	χαμηλή
 	Western	Γουέστερν
 	{name} (graphics template)	{name} (πρότυπο γραφικών)
 	{name} (hidden)	{name} (κρυφό)
+	Edge Contrast	Αντίθεση ακμών
+	Matte Refine	Βελτίωση μάσκας
+	Refine Amount	Ποσότητα βελτίωσης
+	Refine Detail	Λεπτομέρεια βελτίωσης
+	Refine Radius	Ακτίνα βελτίωσης

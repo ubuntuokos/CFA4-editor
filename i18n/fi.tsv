@@ -5725,3 +5725,8 @@ export.summary	Low	matala
 	Western	Lännenelokuva
 	{name} (graphics template)	{name} (grafiikkamalli)
 	{name} (hidden)	{name} (piilotettu)
+	Edge Contrast	Reunakontrasti
+	Matte Refine	Maskin tarkennus
+	Refine Amount	Tarkennuksen määrä
+	Refine Detail	Tarkennuksen yksityiskohdat
+	Refine Radius	Tarkennuksen säde

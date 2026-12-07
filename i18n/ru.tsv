@@ -5706,3 +5706,8 @@
 	Western	Вестерн
 	{name} (graphics template)	{name} (графический шаблон)
 	{name} (hidden)	{name} (скрыт)
+	Edge Contrast	Контраст краёв
+	Matte Refine	Уточнение маски
+	Refine Amount	Степень уточнения
+	Refine Detail	Детализация уточнения
+	Refine Radius	Радиус уточнения

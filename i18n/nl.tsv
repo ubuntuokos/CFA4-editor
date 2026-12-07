@@ -5723,3 +5723,8 @@ export.summary	Low	laag
 	Western	Western
 	{name} (graphics template)	{name} (grafisch sjabloon)
 	{name} (hidden)	{name} (verborgen)
+	Edge Contrast	Randcontrast
+	Matte Refine	Matte verfijnen
+	Refine Amount	Verfijningshoeveelheid
+	Refine Detail	Verfijningsdetail
+	Refine Radius	Verfijningsstraal

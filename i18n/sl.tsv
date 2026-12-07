@@ -5726,3 +5726,8 @@ export.summary	Low	nizka
 	Western	Vestern
 	{name} (graphics template)	{name} (grafična predloga)
 	{name} (hidden)	{name} (skrito)
+	Edge Contrast	Kontrast robov
+	Matte Refine	Izpopolnitev maske
+	Refine Amount	Količina izpopolnitve
+	Refine Detail	Podrobnost izpopolnitve
+	Refine Radius	Polmer izpopolnitve
