@@ -5666,3 +5666,67 @@ export.summary	Low	laag
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ grootte
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-map (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, hoofdstukken uit de hoofdstukmarkeringen van de sequentie
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	Actie
+	Add Genre…	Genre toevoegen…
+	Add…	Toevoegen…
+	All genres	Alle genres
+	All kinds	Alle soorten
+	Animated Text	Geanimeerde tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Aftiteling- en grafische sjablonen bekijken op soort en genre, met een afbeelding van elk
+	Cast Introductions	Personagevoorstellingen
+	Chapter Titles	Hoofdstuktitels
+	Classic Credits	Klassieke aftiteling
+	Comedy	Komedie
+	Credits template (*.cfa4credtpl)	Aftitelingsjabloon (*.cfa4credtpl)
+	Dance	Dansfilm
+	Documentary	Documentaire
+	Documentary Titles	Documentairetitels
+	Drama	Drama
+	Everywhere	Overal
+	Family and Children	Familie en kinderen
+	Fantasy	Fantasy
+	Film Endings	Filmafsluitingen
+	Film Openings	Filmopeningen
+	Genre	Genre
+	Genres	Genres
+	Genres: {genres}	Genres: {genres}
+	Genres…	Genres…
+	Graphics template (*.fcgt)	Grafisch sjabloon (*.fcgt)
+	Graphics templates inside: {names}	Ingesloten grafische sjablonen: {names}
+	Graphics templates too	Ook grafische sjablonen
+	Hide	Verbergen
+	Historical and Costume	Historisch en kostuumfilm
+	Horror	Horror
+	Live Show and Broadcast	Liveshow en uitzending
+	Made for	Bedoeld voor
+	Made for: {kinds}	Bedoeld voor: {kinds}
+	Music and Musical	Muziek en musical
+	My templates	Mijn sjablonen
+	Name of the genre:	Naam van het genre:
+	News	Nieuws
+	No template matches.	Geen sjabloon komt overeen.
+	Parody	Parodie
+	Reality Show	Realityshow
+	Rename Genre…	Genre hernoemen…
+	Rolling Credits	Rollende aftiteling
+	Romance	Romantiek
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Een kopie onder een nieuwe naam opslaan, met de soorten en genres; een ingebouwd sjabloon blijft ongewijzigd
+	Save as…	Opslaan als…
+	Save in	Opslaan in
+	Science Fiction	Sciencefiction
+	Short and Festival Film	Korte film en festivalfilm
+	Show and Broadcast Graphics	Programma- en uitzendgraphics
+	Templates…	Sjablonen…
+	This project	Dit project
+	Thriller and Crime	Thriller en misdaad
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Dit sjabloon gebruiken in het venster Aftiteling (een grafisch sjabloon wordt bij de afspeelkop geplaatst)
+	War	Oorlog
+	Western	Western
+	{name} (graphics template)	{name} (grafisch sjabloon)
+	{name} (hidden)	{name} (verborgen)
+	Edge Contrast	Randcontrast
+	Matte Refine	Matte verfijnen
+	Refine Amount	Verfijningshoeveelheid
+	Refine Detail	Verfijningsdetail
+	Refine Radius	Verfijningsstraal

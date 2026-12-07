@@ -5674,3 +5674,67 @@
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ukuran ½
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Folder Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, bab dari penanda Chapter pada sequence
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	Laga
+	Add Genre…	Tambah Genre…
+	Add…	Tambah…
+	All genres	Semua genre
+	All kinds	Semua jenis
+	Animated Text	Teks animasi
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Jelajahi templat kredit dan grafis menurut jenis dan genre, dengan gambar masing-masing
+	Cast Introductions	Perkenalan tokoh
+	Chapter Titles	Judul bab
+	Classic Credits	Kredit klasik
+	Comedy	Komedi
+	Credits template (*.cfa4credtpl)	Templat kredit (*.cfa4credtpl)
+	Dance	Film tari
+	Documentary	Dokumenter
+	Documentary Titles	Judul dokumenter
+	Drama	Drama
+	Everywhere	Di mana saja
+	Family and Children	Keluarga dan anak
+	Fantasy	Fantasi
+	Film Endings	Penutup film
+	Film Openings	Pembuka film
+	Genre	Genre
+	Genres	Genre
+	Genres: {genres}	Genre: {genres}
+	Genres…	Genre…
+	Graphics template (*.fcgt)	Templat grafis (*.fcgt)
+	Graphics templates inside: {names}	Templat grafis di dalamnya: {names}
+	Graphics templates too	Templat grafis juga
+	Hide	Sembunyikan
+	Historical and Costume	Sejarah dan kostum
+	Horror	Horor
+	Live Show and Broadcast	Acara langsung dan siaran
+	Made for	Dibuat untuk
+	Made for: {kinds}	Dibuat untuk: {kinds}
+	Music and Musical	Musik dan musikal
+	My templates	Templat saya
+	Name of the genre:	Nama genre:
+	News	Berita
+	No template matches.	Tidak ada templat yang cocok.
+	Parody	Parodi
+	Reality Show	Acara realitas
+	Rename Genre…	Ganti Nama Genre…
+	Rolling Credits	Kredit bergulir
+	Romance	Romantis
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Simpan salinan dengan nama baru, beserta jenis dan genrenya; templat bawaan tetap tidak berubah
+	Save as…	Simpan sebagai…
+	Save in	Simpan di
+	Science Fiction	Fiksi ilmiah
+	Short and Festival Film	Film pendek dan festival
+	Show and Broadcast Graphics	Grafis acara dan siaran
+	Templates…	Templat…
+	This project	Proyek ini
+	Thriller and Crime	Thriller dan kriminal
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Gunakan templat ini di jendela Kredit (templat grafis ditempatkan di playhead)
+	War	Perang
+	Western	Koboi
+	{name} (graphics template)	{name} (templat grafis)
+	{name} (hidden)	{name} (tersembunyi)
+	Edge Contrast	Kontras Tepi
+	Matte Refine	Penyempurnaan Matte
+	Refine Amount	Jumlah Penyempurnaan
+	Refine Detail	Detail Penyempurnaan
+	Refine Radius	Radius Penyempurnaan

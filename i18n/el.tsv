@@ -5668,3 +5668,67 @@ export.summary	Low	χαμηλή
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ μέγεθος
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Φάκελος Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, κεφάλαια από τους δείκτες κεφαλαίων της ακολουθίας
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	Δράση
+	Add Genre…	Προσθήκη είδους…
+	Add…	Προσθήκη…
+	All genres	Όλα τα είδη
+	All kinds	Όλοι οι τύποι
+	Animated Text	Κινούμενο κείμενο
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Περιήγηση στα πρότυπα τίτλων συντελεστών και γραφικών ανά τύπο και είδος, με εικόνα του καθενός
+	Cast Introductions	Παρουσιάσεις χαρακτήρων
+	Chapter Titles	Τίτλοι κεφαλαίων
+	Classic Credits	Κλασικοί τίτλοι
+	Comedy	Κωμωδία
+	Credits template (*.cfa4credtpl)	Πρότυπο τίτλων συντελεστών (*.cfa4credtpl)
+	Dance	Χορευτική ταινία
+	Documentary	Ντοκιμαντέρ
+	Documentary Titles	Τίτλοι ντοκιμαντέρ
+	Drama	Δράμα
+	Everywhere	Παντού
+	Family and Children	Οικογενειακή και παιδική
+	Fantasy	Φαντασίας
+	Film Endings	Κλεισίματα ταινιών
+	Film Openings	Ανοίγματα ταινιών
+	Genre	Είδος
+	Genres	Είδη
+	Genres: {genres}	Είδη: {genres}
+	Genres…	Είδη…
+	Graphics template (*.fcgt)	Πρότυπο γραφικών (*.fcgt)
+	Graphics templates inside: {names}	Ενσωματωμένα πρότυπα γραφικών: {names}
+	Graphics templates too	Και πρότυπα γραφικών
+	Hide	Απόκρυψη
+	Historical and Costume	Ιστορική και εποχής
+	Horror	Τρόμου
+	Live Show and Broadcast	Ζωντανή εκπομπή και μετάδοση
+	Made for	Προορίζεται για
+	Made for: {kinds}	Προορίζεται για: {kinds}
+	Music and Musical	Μουσική και μιούζικαλ
+	My templates	Τα πρότυπά μου
+	Name of the genre:	Όνομα είδους:
+	News	Ειδήσεις
+	No template matches.	Κανένα πρότυπο δεν ταιριάζει.
+	Parody	Παρωδία
+	Reality Show	Ριάλιτι
+	Rename Genre…	Μετονομασία είδους…
+	Rolling Credits	Κυλιόμενοι τίτλοι
+	Romance	Ρομαντική
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Αποθήκευση αντιγράφου με νέο όνομα, με τους τύπους και τα είδη του· ένα ενσωματωμένο πρότυπο μένει αμετάβλητο
+	Save as…	Αποθήκευση ως…
+	Save in	Αποθήκευση σε
+	Science Fiction	Επιστημονική φαντασία
+	Short and Festival Film	Μικρού μήκους και φεστιβαλική ταινία
+	Show and Broadcast Graphics	Γραφικά εκπομπών και μεταδόσεων
+	Templates…	Πρότυπα…
+	This project	Αυτό το έργο
+	Thriller and Crime	Θρίλερ και αστυνομική
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Χρήση του προτύπου στο παράθυρο Τίτλοι συντελεστών (ένα πρότυπο γραφικών τοποθετείται στην κεφαλή αναπαραγωγής)
+	War	Πολεμική
+	Western	Γουέστερν
+	{name} (graphics template)	{name} (πρότυπο γραφικών)
+	{name} (hidden)	{name} (κρυφό)
+	Edge Contrast	Αντίθεση ακμών
+	Matte Refine	Βελτίωση μάσκας
+	Refine Amount	Ποσότητα βελτίωσης
+	Refine Detail	Λεπτομέρεια βελτίωσης
+	Refine Radius	Ακτίνα βελτίωσης

@@ -5649,3 +5649,67 @@
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ размера
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, главы из маркеров глав последовательности
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	Боевик
+	Add Genre…	Добавить жанр…
+	Add…	Добавить…
+	All genres	Все жанры
+	All kinds	Все виды
+	Animated Text	Анимированный текст
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Просмотр шаблонов титров и графики по виду и жанру, с изображением каждого
+	Cast Introductions	Представления персонажей
+	Chapter Titles	Названия глав
+	Classic Credits	Классические титры
+	Comedy	Комедия
+	Credits template (*.cfa4credtpl)	Шаблон титров (*.cfa4credtpl)
+	Dance	Танцевальный фильм
+	Documentary	Документальный
+	Documentary Titles	Титры документального фильма
+	Drama	Драма
+	Everywhere	Везде
+	Family and Children	Семейный и детский
+	Fantasy	Фэнтези
+	Film Endings	Концовки фильмов
+	Film Openings	Начала фильмов
+	Genre	Жанр
+	Genres	Жанры
+	Genres: {genres}	Жанры: {genres}
+	Genres…	Жанры…
+	Graphics template (*.fcgt)	Графический шаблон (*.fcgt)
+	Graphics templates inside: {names}	Включённые графические шаблоны: {names}
+	Graphics templates too	Также графические шаблоны
+	Hide	Скрыть
+	Historical and Costume	Исторический и костюмный
+	Horror	Ужасы
+	Live Show and Broadcast	Прямой эфир и трансляция
+	Made for	Предназначен для
+	Made for: {kinds}	Предназначен для: {kinds}
+	Music and Musical	Музыкальный и мюзикл
+	My templates	Мои шаблоны
+	Name of the genre:	Название жанра:
+	News	Новости
+	No template matches.	Нет подходящих шаблонов.
+	Parody	Пародия
+	Reality Show	Реалити-шоу
+	Rename Genre…	Переименовать жанр…
+	Rolling Credits	Прокручиваемые титры
+	Romance	Мелодрама
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Сохранить копию под новым именем, с её видами и жанрами; встроенный шаблон остаётся без изменений
+	Save as…	Сохранить как…
+	Save in	Сохранить в
+	Science Fiction	Научная фантастика
+	Short and Festival Film	Короткометражный и фестивальный фильм
+	Show and Broadcast Graphics	Графика программ и трансляций
+	Templates…	Шаблоны…
+	This project	Этот проект
+	Thriller and Crime	Триллер и детектив
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Использовать шаблон в окне «Титры» (графический шаблон помещается на указатель воспроизведения)
+	War	Военный
+	Western	Вестерн
+	{name} (graphics template)	{name} (графический шаблон)
+	{name} (hidden)	{name} (скрыт)
+	Edge Contrast	Контраст краёв
+	Matte Refine	Уточнение маски
+	Refine Amount	Степень уточнения
+	Refine Detail	Детализация уточнения
+	Refine Radius	Радиус уточнения

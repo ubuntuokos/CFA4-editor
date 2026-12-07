@@ -181,3 +181,167 @@ async fn the_mi_schema_migrates_back_and_forth() {
     assert_eq!(store.migrate().await.expect("up"), vec![("mi".to_owned(), 1)]);
     assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'mi'").await, 10);
 }
+
+// ---- embeddings (PG-4) ----
+
+fn model_uuid(n: u32) -> String {
+    format!("0190b000-0000-7000-8000-{n:012x}")
+}
+
+fn weights(fill: char) -> String {
+    fill.to_string().repeat(64)
+}
+
+/// An asset with one active generation and `n` one-second segments; their ids are `uuid(100 + i)`
+/// offset by `base`. Segments are written by hand: the stages that write them come later.
+async fn asset_with_segments(store: &Store, asset: u32, base: u32, n: u32) -> u64 {
+    let mi = store.mi();
+    mi.register_asset(&uuid(asset), Some(&hash(u8::try_from(asset).unwrap_or(1))), None, None).await.expect("asset");
+    let generation = mi.begin_generation(&uuid(asset)).await.expect("begin");
+    let client = store.client().await.expect("client");
+    for i in 0..n {
+        let start = i64::from(i) * 254_016_000_000;
+        client
+            .execute(
+                "INSERT INTO mi.segment (id, asset_id, generation, start_tick, end_tick, kind, provenance) \
+                 VALUES ($1::text::uuid, $2::text::uuid, $3, $4, $5, 'shot', 'MACHINE_EXTRACTED')",
+                &[&uuid(base + i), &uuid(asset), &i64::try_from(generation).unwrap_or(1), &start, &(start + 254_016_000_000)],
+            )
+            .await
+            .expect("segment");
+    }
+    assert!(mi.activate_generation(&uuid(asset), generation).await.expect("activate"));
+    generation
+}
+
+#[tokio::test]
+async fn an_embedding_model_is_registered_once_and_its_limits_are_checked() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    let a =
+        mi.register_embedding_model(&model_uuid(1), "clip-b32", &weights('a'), 4, Metric::Cosine, Storage::Vector, Modality::Image).await.expect("register");
+    assert_eq!((a.dims, a.state.as_str(), a.index_name.clone()), (4, "new", None));
+    let again =
+        mi.register_embedding_model(&model_uuid(2), "clip-b32", &weights('a'), 4, Metric::Cosine, Storage::Vector, Modality::Image).await.expect("again");
+    assert_eq!(again.id, model_uuid(1), "the same weights and modality are the same model");
+    // the same weights for another modality are another model
+    let text = mi.register_embedding_model(&model_uuid(3), "clip-b32", &weights('a'), 4, Metric::Cosine, Storage::Vector, Modality::Text).await.expect("text");
+    assert_eq!(text.id, model_uuid(3));
+    // HNSW limits: 2000 for vector, 4000 for halfvec; zero and bad hashes are refused
+    assert!(mi.register_embedding_model(&model_uuid(4), "big", &weights('b'), 2001, Metric::L2, Storage::Vector, Modality::Image).await.is_err());
+    assert!(mi.register_embedding_model(&model_uuid(4), "big", &weights('b'), 4000, Metric::L2, Storage::Halfvec, Modality::Image).await.is_ok());
+    assert!(mi.register_embedding_model(&model_uuid(5), "none", &weights('c'), 0, Metric::L2, Storage::Vector, Modality::Image).await.is_err());
+    assert!(mi.register_embedding_model(&model_uuid(5), "bad", "XYZ", 4, Metric::L2, Storage::Vector, Modality::Image).await.is_err());
+    assert_eq!(mi.embedding_model(&model_uuid(9)).await.expect("get"), None);
+}
+
+#[tokio::test]
+async fn vectors_are_found_by_distance_per_model_and_only_in_the_active_generation() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    let m1 = mi.register_embedding_model(&model_uuid(1), "m1", &weights('a'), 3, Metric::L2, Storage::Vector, Modality::Image).await.expect("m1");
+    if !mi.vectors_available().await.expect("probe") {
+        // a cluster without pgvector: a typed, actionable error, everything else works
+        let err = mi.put_embeddings(&m1.id, &[]).await.expect_err("no pgvector");
+        assert_eq!(err.code(), crate::ErrorCode::DbVectorUnavailable);
+        assert!(mi.search_embeddings(&m1.id, &[0.0, 0.0, 0.0], 1).await.is_err());
+        return;
+    }
+    asset_with_segments(&store, 1, 100, 3).await;
+    let put =
+        mi.put_embeddings(&m1.id, &[(uuid(100), vec![0.0, 0.0, 0.0]), (uuid(101), vec![1.0, 0.0, 0.0]), (uuid(102), vec![5.0, 5.0, 5.0])]).await.expect("put");
+    assert_eq!(put, 3);
+    assert_eq!(mi.embedding_model(&m1.id).await.expect("m").map(|m| m.state), Some("indexing".to_owned()));
+    let hits = mi.search_embeddings(&m1.id, &[0.9, 0.0, 0.0], 2).await.expect("search");
+    assert_eq!(hits.iter().map(|h| h.segment_id.as_str()).collect::<Vec<_>>(), vec![uuid(101), uuid(100)]);
+    assert!(hits[0].distance < hits[1].distance);
+    // writing a segment's vector again replaces it
+    mi.put_embeddings(&m1.id, &[(uuid(102), vec![0.9, 0.0, 0.1])]).await.expect("replace");
+    assert_eq!(mi.search_embeddings(&m1.id, &[0.9, 0.0, 0.0], 1).await.expect("s")[0].segment_id, uuid(102));
+    assert_eq!(count(&store, "SELECT count(*) FROM mi.embedding").await, 3);
+
+    // another model never mixes in: its search sees only its own vectors
+    let m2 = mi.register_embedding_model(&model_uuid(2), "m2", &weights('b'), 2, Metric::Cosine, Storage::Halfvec, Modality::Text).await.expect("m2");
+    mi.put_embeddings(&m2.id, &[(uuid(100), vec![1.0, 0.0])]).await.expect("m2 put");
+    let only = mi.search_embeddings(&m2.id, &[1.0, 0.0], 10).await.expect("m2 search");
+    assert_eq!(only.iter().map(|h| h.segment_id.as_str()).collect::<Vec<_>>(), vec![uuid(100)]);
+    assert!(only[0].distance.abs() < 1e-6);
+
+    // a new generation: its segments are searchable only once it is active (AC-09)
+    let g2 = mi.begin_generation(&uuid(1)).await.expect("g2");
+    let client = store.client().await.expect("client");
+    client
+        .execute(
+            "INSERT INTO mi.segment (id, asset_id, generation, start_tick, end_tick, kind, provenance) \
+             VALUES ($1::text::uuid, $2::text::uuid, $3, 0, 10, 'shot', 'MACHINE_EXTRACTED')",
+            &[&uuid(200), &uuid(1), &i64::try_from(g2).unwrap_or(2)],
+        )
+        .await
+        .expect("g2 segment");
+    mi.put_embeddings(&m1.id, &[(uuid(200), vec![0.9, 0.0, 0.0])]).await.expect("g2 put");
+    let before = mi.search_embeddings(&m1.id, &[0.9, 0.0, 0.0], 10).await.expect("before");
+    assert!(before.iter().all(|h| h.segment_id != uuid(200)), "a building generation is not searched");
+    assert!(mi.activate_generation(&uuid(1), g2).await.expect("swap"));
+    let after = mi.search_embeddings(&m1.id, &[0.9, 0.0, 0.0], 10).await.expect("after");
+    assert_eq!(after.iter().map(|h| h.segment_id.as_str()).collect::<Vec<_>>(), vec![uuid(200)], "the retired generation is gone from the results");
+}
+
+#[tokio::test]
+async fn hostile_vectors_and_limits_are_refused_before_sql() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    let m = mi.register_embedding_model(&model_uuid(1), "m", &weights('a'), 3, Metric::Cosine, Storage::Vector, Modality::Audio).await.expect("m");
+    assert!(mi.put_embeddings(&m.id, &[(uuid(100), vec![1.0, 2.0])]).await.is_err(), "wrong dimension");
+    assert!(mi.put_embeddings(&m.id, &[(uuid(100), vec![1.0, f32::NAN, 0.0])]).await.is_err());
+    assert!(mi.put_embeddings(&m.id, &[(uuid(100), vec![f32::INFINITY, 0.0, 0.0])]).await.is_err());
+    assert!(mi.put_embeddings(&m.id, &[("not-a-uuid".into(), vec![1.0, 2.0, 3.0])]).await.is_err());
+    assert!(mi.put_embeddings(&model_uuid(9), &[]).await.is_err(), "unknown model");
+    let too_many: Vec<(String, Vec<f32>)> = (0..1001).map(|_| (uuid(100), vec![0.0; 3])).collect();
+    assert!(mi.put_embeddings(&m.id, &too_many).await.is_err());
+    assert!(mi.search_embeddings(&m.id, &[1.0, 2.0, 3.0], 0).await.is_err());
+    assert!(mi.search_embeddings(&m.id, &[1.0, 2.0, 3.0], 1001).await.is_err());
+    assert!(mi.search_embeddings(&m.id, &[1.0], 1).await.is_err());
+    assert!(mi.build_model_index(&m.id, 1).await.is_err(), "the build memory is bounded");
+    assert!(mi.build_model_index(&m.id, 100_000).await.is_err());
+}
+
+#[tokio::test]
+async fn a_model_gets_its_own_index_and_can_be_deleted() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    let m = mi.register_embedding_model(&model_uuid(1), "m", &weights('a'), 3, Metric::Cosine, Storage::Halfvec, Modality::Image).await.expect("m");
+    if !mi.vectors_available().await.expect("probe") {
+        assert_eq!(mi.build_model_index(&m.id, 64).await.expect_err("no pgvector").code(), crate::ErrorCode::DbVectorUnavailable);
+        return;
+    }
+    asset_with_segments(&store, 1, 100, 2).await;
+    mi.put_embeddings(&m.id, &[(uuid(100), vec![1.0, 0.0, 0.0]), (uuid(101), vec![0.0, 1.0, 0.0])]).await.expect("put");
+    let built = mi.build_model_index(&m.id, 64).await.expect("index");
+    let name = built.index_name.clone().expect("index name");
+    assert_eq!(built.state, "ready");
+    assert_eq!(count(&store, &format!("SELECT count(*) FROM pg_indexes WHERE schemaname = 'mi' AND indexname = '{name}'")).await, 1);
+    assert_eq!(mi.build_model_index(&m.id, 64).await.expect("again").index_name, Some(name.clone()), "idempotent");
+    let hits = mi.search_embeddings(&m.id, &[0.0, 1.0, 0.0], 1).await.expect("search");
+    assert_eq!(hits[0].segment_id, uuid(101));
+
+    assert_eq!(mi.delete_model_embeddings(&m.id).await.expect("delete"), 2);
+    assert_eq!(count(&store, &format!("SELECT count(*) FROM pg_indexes WHERE schemaname = 'mi' AND indexname = '{name}'")).await, 0);
+    let after = mi.embedding_model(&m.id).await.expect("m").expect("still registered");
+    assert_eq!((after.state.as_str(), after.index_name), ("new", None));
+    assert!(mi.search_embeddings(&m.id, &[0.0, 1.0, 0.0], 5).await.expect("empty").is_empty());
+}
+
+#[tokio::test]
+async fn deleting_a_segment_removes_its_vectors() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    let m = mi.register_embedding_model(&model_uuid(1), "m", &weights('a'), 2, Metric::Ip, Storage::Vector, Modality::Text).await.expect("m");
+    if !mi.vectors_available().await.expect("probe") {
+        return;
+    }
+    asset_with_segments(&store, 1, 100, 1).await;
+    mi.put_embeddings(&m.id, &[(uuid(100), vec![1.0, 1.0])]).await.expect("put");
+    let client = store.client().await.expect("client");
+    client.execute("DELETE FROM mi.segment WHERE id = $1::text::uuid", &[&uuid(100)]).await.expect("delete");
+    assert_eq!(count(&store, "SELECT count(*) FROM mi.embedding").await, 0);
+}

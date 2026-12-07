@@ -334,7 +334,7 @@ class Scene3dExportDialog(QDialog):
         root.addLayout(row)
         self.folder = QLineEdit()
         self.folder.setObjectName("scene3dExport.folder")
-        browse = QPushButton(tr("Folder…"))
+        browse = QPushButton(tr("Browse…"))
         browse.setObjectName("scene3dExport.browse")
         browse.clicked.connect(lambda _c=False: self.choose_folder())
         row = QHBoxLayout()
@@ -344,10 +344,10 @@ class Scene3dExportDialog(QDialog):
         self.name = QLineEdit(name)
         self.name.setObjectName("scene3dExport.name")
         row = QHBoxLayout()
-        row.addWidget(QLabel(tr("File name:")))
+        row.addWidget(QLabel(tr("File Name:")))
         row.addWidget(self.name, 1)
         root.addLayout(row)
-        self.overwrite = QCheckBox(tr("Replace files that exist"))
+        self.overwrite = QCheckBox(tr("Overwrite"))
         self.overwrite.setObjectName("scene3dExport.overwrite")
         root.addWidget(self.overwrite)
         self.report_button = QPushButton(tr("Show report"))
@@ -409,11 +409,9 @@ class Scene3dExportDialog(QDialog):
             for r in rows if isinstance(rows, list) else []:
                 if isinstance(r, dict):
                     self.loss.addItem(str(r.get("detail") or r.get("code") or ""))
-            if self.loss.count() == 0:
-                self.loss.addItem(tr("Nothing is lost."))
             self._reported = settings
             self._settings_changed()
-            self.status.setText(tr("Read the report, then press Export."))
+            self.status.setText("")
 
         self._reported = None
         self._settings_changed()
@@ -429,7 +427,7 @@ class Scene3dExportDialog(QDialog):
         def done(result: Any, _blob: bytes | None) -> None:
             files = result.get("files") if isinstance(result, dict) else None
             self.status.setText(
-                fmt("Written: {files}", files=", ".join(str(f) for f in files) if isinstance(files, list) else "")
+                fmt("Exported {path}", path=", ".join(str(f) for f in files) if isinstance(files, list) else "")
             )
 
         self.engine.execute("scene3d.export", self._params(True), on_reply=done, on_error=self._failed)

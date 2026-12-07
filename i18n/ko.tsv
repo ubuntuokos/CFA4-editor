@@ -5660,3 +5660,67 @@
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 크기
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	액션
+	Add Genre…	장르 추가…
+	Add…	추가…
+	All genres	모든 장르
+	All kinds	모든 종류
+	Animated Text	애니메이션 텍스트
+	Browse the credits and graphics templates by kind and genre, with a picture of each	크레딧 및 그래픽 템플릿을 종류와 장르별로 둘러보기(각각의 미리보기 포함)
+	Cast Introductions	등장인물 소개
+	Chapter Titles	챕터 제목
+	Classic Credits	클래식 크레딧
+	Comedy	코미디
+	Credits template (*.cfa4credtpl)	크레딧 템플릿 (*.cfa4credtpl)
+	Dance	댄스 영화
+	Documentary	다큐멘터리
+	Documentary Titles	다큐멘터리 제목
+	Drama	드라마
+	Everywhere	모든 위치
+	Family and Children	가족 및 어린이
+	Fantasy	판타지
+	Film Endings	영화 엔딩
+	Film Openings	영화 오프닝
+	Genre	장르
+	Genres	장르
+	Genres: {genres}	장르: {genres}
+	Genres…	장르…
+	Graphics template (*.fcgt)	그래픽 템플릿 (*.fcgt)
+	Graphics templates inside: {names}	포함된 그래픽 템플릿: {names}
+	Graphics templates too	그래픽 템플릿도 표시
+	Hide	숨기기
+	Historical and Costume	역사 및 시대극
+	Horror	공포
+	Live Show and Broadcast	생방송 및 중계
+	Made for	용도
+	Made for: {kinds}	용도: {kinds}
+	Music and Musical	음악 및 뮤지컬
+	My templates	내 템플릿
+	Name of the genre:	장르 이름:
+	News	뉴스
+	No template matches.	일치하는 템플릿이 없습니다.
+	Parody	패러디
+	Reality Show	리얼리티 쇼
+	Rename Genre…	장르 이름 바꾸기…
+	Rolling Credits	롤링 크레딧
+	Romance	로맨스
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	종류와 장르를 포함해 새 이름으로 사본 저장. 기본 제공 템플릿은 그대로 유지됩니다
+	Save as…	다른 이름으로 저장…
+	Save in	저장 위치
+	Science Fiction	SF
+	Short and Festival Film	단편 및 영화제 출품작
+	Show and Broadcast Graphics	프로그램 및 방송 그래픽
+	Templates…	템플릿…
+	This project	이 프로젝트
+	Thriller and Crime	스릴러 및 범죄
+	Use this template in the Credits window (a graphics template is placed at the playhead)	이 템플릿을 크레딧 창에서 사용(그래픽 템플릿은 재생 헤드 위치에 배치됨)
+	War	전쟁
+	Western	서부극
+	{name} (graphics template)	{name}(그래픽 템플릿)
+	{name} (hidden)	{name}(숨김)
+	Edge Contrast	가장자리 대비
+	Matte Refine	매트 다듬기
+	Refine Amount	다듬기 양
+	Refine Detail	다듬기 디테일
+	Refine Radius	다듬기 반경

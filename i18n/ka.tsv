@@ -5669,3 +5669,67 @@ export.summary	Low	დაბალი
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ ზომა
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray საქაღალდე (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, თავები მიმდევრობის თავის მარკერებიდან
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	მძაფრსიუჟეტიანი
+	Add Genre…	ჟანრის დამატება…
+	Add…	დამატება…
+	All genres	ყველა ჟანრი
+	All kinds	ყველა სახე
+	Animated Text	ანიმირებული ტექსტი
+	Browse the credits and graphics templates by kind and genre, with a picture of each	ტიტრებისა და გრაფიკის შაბლონების დათვალიერება სახისა და ჟანრის მიხედვით, თითოეულის სურათით
+	Cast Introductions	პერსონაჟების წარდგენა
+	Chapter Titles	თავების სათაურები
+	Classic Credits	კლასიკური ტიტრები
+	Comedy	კომედია
+	Credits template (*.cfa4credtpl)	ტიტრების შაბლონი (*.cfa4credtpl)
+	Dance	საცეკვაო ფილმი
+	Documentary	დოკუმენტური
+	Documentary Titles	დოკუმენტური ფილმის სათაურები
+	Drama	დრამა
+	Everywhere	ყველგან
+	Family and Children	საოჯახო და საბავშვო
+	Fantasy	ფენტეზი
+	Film Endings	ფილმების დასასრულები
+	Film Openings	ფილმების დასაწყისები
+	Genre	ჟანრი
+	Genres	ჟანრები
+	Genres: {genres}	ჟანრები: {genres}
+	Genres…	ჟანრები…
+	Graphics template (*.fcgt)	გრაფიკის შაბლონი (*.fcgt)
+	Graphics templates inside: {names}	ჩართული გრაფიკის შაბლონები: {names}
+	Graphics templates too	გრაფიკის შაბლონებიც
+	Hide	დამალვა
+	Historical and Costume	ისტორიული და კოსტიუმური
+	Horror	საშინელებათა
+	Live Show and Broadcast	პირდაპირი ეთერი და ტრანსლაცია
+	Made for	განკუთვნილია
+	Made for: {kinds}	განკუთვნილია: {kinds}
+	Music and Musical	მუსიკალური და მიუზიკლი
+	My templates	ჩემი შაბლონები
+	Name of the genre:	ჟანრის სახელი:
+	News	ახალი ამბები
+	No template matches.	შესაბამისი შაბლონი არ არის.
+	Parody	პაროდია
+	Reality Show	რეალითი შოუ
+	Rename Genre…	ჟანრის გადარქმევა…
+	Rolling Credits	მოძრავი ტიტრები
+	Romance	რომანტიკული
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	ასლის შენახვა ახალი სახელით, მისი სახეებითა და ჟანრებით; ჩაშენებული შაბლონი უცვლელი რჩება
+	Save as…	შენახვა როგორც…
+	Save in	შენახვის ადგილი
+	Science Fiction	სამეცნიერო ფანტასტიკა
+	Short and Festival Film	მოკლემეტრაჟიანი და საფესტივალო ფილმი
+	Show and Broadcast Graphics	გადაცემებისა და ტრანსლაციის გრაფიკა
+	Templates…	შაბლონები…
+	This project	ეს პროექტი
+	Thriller and Crime	თრილერი და დეტექტივი
+	Use this template in the Credits window (a graphics template is placed at the playhead)	შაბლონის გამოყენება ტიტრების ფანჯარაში (გრაფიკის შაბლონი თავსდება დაკვრის კურსორთან)
+	War	საომარი
+	Western	ვესტერნი
+	{name} (graphics template)	{name} (გრაფიკის შაბლონი)
+	{name} (hidden)	{name} (დამალული)
+	Edge Contrast	კიდეების კონტრასტი
+	Matte Refine	მასკის დახვეწა
+	Refine Amount	დახვეწის რაოდენობა
+	Refine Detail	დახვეწის დეტალი
+	Refine Radius	დახვეწის რადიუსი

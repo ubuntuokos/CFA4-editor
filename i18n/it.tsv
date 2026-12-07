@@ -5666,3 +5666,67 @@
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, dimensione ½
 	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Cartella Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, capitoli dai marcatori Capitolo della sequenza
 	Blu-ray 1080p24	Blu-ray 1080p24
+# F10-C17: credits template browser (kinds, genres)
+	Action	Azione
+	Add Genre…	Aggiungi genere…
+	Add…	Aggiungi…
+	All genres	Tutti i generi
+	All kinds	Tutti i tipi
+	Animated Text	Testo animato
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Sfoglia i modelli di titoli di coda e di grafica per tipo e genere, con un’immagine di ciascuno
+	Cast Introductions	Presentazioni dei personaggi
+	Chapter Titles	Titoli di capitolo
+	Classic Credits	Titoli classici
+	Comedy	Commedia
+	Credits template (*.cfa4credtpl)	Modello di titoli (*.cfa4credtpl)
+	Dance	Danza
+	Documentary	Documentario
+	Documentary Titles	Titoli di documentario
+	Drama	Dramma
+	Everywhere	Ovunque
+	Family and Children	Famiglia e bambini
+	Fantasy	Fantasy
+	Film Endings	Finali di film
+	Film Openings	Aperture di film
+	Genre	Genere
+	Genres	Generi
+	Genres: {genres}	Generi: {genres}
+	Genres…	Generi…
+	Graphics template (*.fcgt)	Modello grafico (*.fcgt)
+	Graphics templates inside: {names}	Modelli grafici inclusi: {names}
+	Graphics templates too	Anche i modelli grafici
+	Hide	Nascondi
+	Historical and Costume	Storico e in costume
+	Horror	Horror
+	Live Show and Broadcast	Spettacolo dal vivo e diretta
+	Made for	Pensato per
+	Made for: {kinds}	Pensato per: {kinds}
+	Music and Musical	Musica e musical
+	My templates	I miei modelli
+	Name of the genre:	Nome del genere:
+	News	Telegiornale
+	No template matches.	Nessun modello corrisponde.
+	Parody	Parodia
+	Reality Show	Reality show
+	Rename Genre…	Rinomina genere…
+	Rolling Credits	Titoli a scorrimento
+	Romance	Sentimentale
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Salva una copia con un nuovo nome, con i suoi tipi e generi; un modello integrato resta invariato
+	Save as…	Salva come…
+	Save in	Salva in
+	Science Fiction	Fantascienza
+	Short and Festival Film	Cortometraggio e film da festival
+	Show and Broadcast Graphics	Grafica per programmi e dirette
+	Templates…	Modelli…
+	This project	Questo progetto
+	Thriller and Crime	Thriller e poliziesco
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Usa questo modello nella finestra Titoli di coda (un modello grafico viene posizionato all’indicatore di riproduzione)
+	War	Guerra
+	Western	Western
+	{name} (graphics template)	{name} (modello grafico)
+	{name} (hidden)	{name} (nascosto)
+	Edge Contrast	Contrasto dei bordi
+	Matte Refine	Rifinitura matte
+	Refine Amount	Quantità di rifinitura
+	Refine Detail	Dettaglio di rifinitura
+	Refine Radius	Raggio di rifinitura

@@ -356,6 +356,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
+        "matte_refine" => matte_refine(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -923,6 +924,127 @@ pub(crate) fn translucent_key(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_
         let na = a * m;
         p.copy_from_slice(&[o[0] * na, o[1] * na, o[2] * na, na]);
     });
+}
+
+/// Largest Matte Refine radius in working-image pixels (hostile values and `px_scale` must not make the
+/// filter unbounded).
+const MATTE_REFINE_MAX_RADIUS: usize = 64;
+
+/// Mean of `a` over the `(2r+1)` square window around every pixel (clamped at the frame edge), by an
+/// integral image in f64.
+fn box_mean_plane(a: &[f32], w: usize, h: usize, r: usize) -> Vec<f32> {
+    if w == 0 || h == 0 || a.len() != w * h {
+        return a.to_vec();
+    }
+    let sw = w + 1;
+    let mut sat = vec![0.0f64; sw * (h + 1)];
+    for y in 0..h {
+        let mut row = 0.0f64;
+        for x in 0..w {
+            row += f64::from(a[y * w + x]);
+            sat[(y + 1) * sw + x + 1] = sat[y * sw + x + 1] + row;
+        }
+    }
+    let mut out = vec![0.0f32; a.len()];
+    out.par_chunks_mut(w).enumerate().for_each(|(y, orow)| {
+        let (y0, y1) = (y.saturating_sub(r), (y + r + 1).min(h));
+        for (x, o) in orow.iter_mut().enumerate() {
+            let (x0, x1) = (x.saturating_sub(r), (x + r + 1).min(w));
+            let sum = sat[y1 * sw + x1] - sat[y0 * sw + x1] - sat[y1 * sw + x0] + sat[y0 * sw + x0];
+            *o = (sum / ((x1 - x0) * (y1 - y0)) as f64) as f32;
+        }
+    });
+    out
+}
+
+/// Guided filter (He, Sun, Tang: a local linear model `q = a*I + b`, fitted per window) of the plane `p`
+/// with the guide `i`, window radius `r`, regularisation `eps`. Edges of `i` carry over to `p`.
+fn guided_filter(i: &[f32], p: &[f32], w: usize, h: usize, r: usize, eps: f32) -> Vec<f32> {
+    let n = i.len();
+    if n == 0 || p.len() != n || w * h != n {
+        return p.to_vec();
+    }
+    let mean_i = box_mean_plane(i, w, h, r);
+    let mean_p = box_mean_plane(p, w, h, r);
+    let ip: Vec<f32> = i.iter().zip(p).map(|(a, b)| a * b).collect();
+    let ii: Vec<f32> = i.iter().map(|a| a * a).collect();
+    let mean_ip = box_mean_plane(&ip, w, h, r);
+    let mean_ii = box_mean_plane(&ii, w, h, r);
+    let mut ak = vec![0.0f32; n];
+    let mut bk = vec![0.0f32; n];
+    for k in 0..n {
+        let var = (mean_ii[k] - mean_i[k] * mean_i[k]).max(0.0);
+        let cov = mean_ip[k] - mean_i[k] * mean_p[k];
+        let a = cov / (var + eps);
+        ak[k] = a;
+        bk[k] = mean_p[k] - a * mean_i[k];
+    }
+    let ma = box_mean_plane(&ak, w, h, r);
+    let mb = box_mean_plane(&bk, w, h, r);
+    (0..n).map(|k| ma[k] * i[k] + mb[k]).collect()
+}
+
+/// Matte Refine (K-3): cleans the matte a keyer left in the layer's alpha. `Choke` erodes it, `Refine`
+/// snaps it to the picture's own edges with a guided filter (guide: the display-encoded luma), and `Edge
+/// Contrast` steepens the soft edge towards a hard one. Only the alpha is changed and only where the layer
+/// already has alpha (a pixel the keyer made fully transparent stays so); the colour is kept, so the
+/// premultiplied pixel is rescaled. Own implementation of standard techniques (no donor code).
+pub(crate) fn matte_refine(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let (w, h) = (img.w, img.h);
+    if w == 0 || h == 0 || img.px.len() != w * h * 4 {
+        return;
+    }
+    let fin = |v: f32| if v.is_finite() { v } else { 0.0 };
+    let scale = if cx.px_scale.is_finite() { cx.px_scale.max(0.0) } else { 1.0 };
+    let cap = |v: f32| ((fin(v).max(0.0) * scale).round() as usize).min(MATTE_REFINE_MAX_RADIUS).min(w.max(h) / 2);
+    let choke = cap(fin(f(e, "choke", cx)).min(5.0));
+    let radius = cap(fin(f(e, "radius", cx)).min(40.0));
+    let amount = (fin(f(e, "amount", cx)) / 100.0).clamp(0.0, 1.0);
+    let detail = (fin(f(e, "detail", cx)) / 100.0).clamp(0.0, 1.0);
+    let contrast = (fin(f(e, "contrast", cx)) / 100.0).clamp(0.0, 1.0);
+    let alpha_only = choice(e, "output") == 1;
+    if choke == 0 && (radius == 0 || amount <= 0.0) && contrast <= 0.0 && !alpha_only {
+        return;
+    }
+    let src: Vec<f32> = img.px.chunks(4).map(|p| p[3].clamp(0.0, 1.0)).collect();
+    let mut a = morph_plane(&src, w, h, choke, true);
+    if radius > 0 && amount > 0.0 {
+        let guide: Vec<f32> = img
+            .px
+            .chunks(4)
+            .map(|p| {
+                if p[3] > 0.0 {
+                    let c = enc([p[0] / p[3], p[1] / p[3], p[2] / p[3]]);
+                    luma709(c[0], c[1], c[2]).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                }
+            })
+            .collect();
+        let eps = 0.1 * 10f32.powf(-3.0 * detail);
+        let q = guided_filter(&guide, &a, w, h, radius, eps);
+        for (v, qv) in a.iter_mut().zip(&q) {
+            *v += (qv.clamp(0.0, 1.0) - *v) * amount;
+        }
+    }
+    let k = 1.0 + 9.0 * contrast;
+    for (px, (m, s)) in img.px.chunks_mut(4).zip(a.iter().zip(&src)) {
+        let a0 = px[3];
+        if a0 <= 0.0 || *s <= 0.0 {
+            continue;
+        }
+        let m = ((*m - 0.5) * k + 0.5).clamp(0.0, 1.0);
+        if alpha_only {
+            let g = srgb_to_linear(m) * m;
+            px.copy_from_slice(&[g, g, g, m]);
+            continue;
+        }
+        let r = m / a0;
+        px[0] *= r;
+        px[1] *= r;
+        px[2] *= r;
+        px[3] = m;
+    }
 }
 
 /// The grading signal of the effect's section: HDR White (`white_id`) applies in HDR working
