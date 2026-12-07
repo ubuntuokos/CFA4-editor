@@ -5,6 +5,12 @@ use thiserror::Error;
 /// What can go wrong in the Media Intelligence core.
 #[derive(Debug, Error)]
 pub enum MiError {
+    /// The stage was asked to stop before it did its work.
+    #[error("the stage was cancelled")]
+    Cancelled,
+    /// A file's own facts (from a probe) that cannot be trusted.
+    #[error("unusable media facts: {0}")]
+    BadFacts(&'static str),
     /// A time anchor with an empty, reversed or negative range, or one that overflows.
     #[error("invalid time anchor: {0}")]
     InvalidAnchor(&'static str),

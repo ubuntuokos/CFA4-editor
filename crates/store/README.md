@@ -36,3 +36,4 @@ Tests start a throw-away cluster (`initdb` / `pg_ctl` in a temporary directory, 
 as root through `runuser -u postgres`). Without PostgreSQL binaries they print a note and skip
 (`CFA4_PG_BIN` points at another `bin` directory). `CFA4_PG_REQUIRE=1` makes that skip a failure
 and requires PostgreSQL 18. `CFA4_DB_SETUP=1` runs `cfa4-db-setup` twice against a real cluster.
+- **`mi_indexer`** (`Indexer`, MI-F1.5): runs the hash and metadata stages of an `index` task from the queue's last checkpoint (`cfa4_tasks::index::IndexStage`), with the stage work from `cfa4_mi::stages` (`MediaSource`, `MetadataProbe`; media is read on a blocking thread). A file seen again under another asset is reported (`DuplicateOf`), never merged; a cancel stops before the next stage; an unreadable file leaves the asset `pending_hash` (retried), unusable facts make it `failed`. Shots and transcript stages are separate slices: the run ends `Partial` and the asset stays `indexing`.

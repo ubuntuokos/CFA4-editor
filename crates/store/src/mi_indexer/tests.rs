@@ -1,0 +1,171 @@
+use std::io::Cursor;
+use std::sync::atomic::AtomicUsize;
+
+use cfa4_mi::{ContentHash, MediaFacts, ReadSeek};
+use cfa4_time::Tick;
+
+use super::*;
+use crate::testdb::setup;
+
+fn uuid(n: u32) -> String {
+    format!("0190c000-0000-7000-8000-{n:012x}")
+}
+
+/// Bytes by path; counts how often a file was opened.
+struct Files {
+    opened: AtomicUsize,
+    bytes: Vec<u8>,
+    missing: bool,
+}
+
+impl Files {
+    fn new(fill: u8) -> Arc<Self> {
+        Arc::new(Self { opened: AtomicUsize::new(0), bytes: vec![fill; 5000], missing: false })
+    }
+}
+
+impl MediaSource for Files {
+    fn open(&self, _path: &str) -> Result<(Box<dyn ReadSeek>, u64), MiError> {
+        self.opened.fetch_add(1, Ordering::SeqCst);
+        if self.missing {
+            return Err(MiError::Io(std::io::Error::new(std::io::ErrorKind::NotFound, "gone")));
+        }
+        Ok((Box::new(Cursor::new(self.bytes.clone())), self.bytes.len() as u64))
+    }
+}
+
+struct Probe {
+    probed: AtomicUsize,
+    facts: MediaFacts,
+}
+
+impl Probe {
+    fn new(duration: i64) -> Arc<Self> {
+        Arc::new(Self { probed: AtomicUsize::new(0), facts: MediaFacts { duration: Some(Tick(duration)), format: Some("mov".into()) } })
+    }
+}
+
+impl MetadataProbe for Probe {
+    fn probe(&self, _path: &str) -> Result<MediaFacts, MiError> {
+        self.probed.fetch_add(1, Ordering::SeqCst);
+        Ok(self.facts.clone())
+    }
+}
+
+async fn job_for(store: &Store, asset: &str) -> IndexJob {
+    let generation = store.mi().begin_generation(asset).await.expect("generation");
+    IndexJob::new(asset, generation, false).expect("job")
+}
+
+fn no_cancel() -> Arc<AtomicBool> {
+    Arc::new(AtomicBool::new(false))
+}
+
+#[tokio::test]
+async fn the_hash_and_metadata_stages_fill_the_asset_and_write_checkpoints() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    mi.register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let (files, probe) = (Files::new(7), Probe::new(254_016_000_000));
+    let indexer = Indexer::new(store.clone(), files.clone(), probe.clone());
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Hash, IndexStage::Metadata], next: Some(IndexStage::Shots) });
+    let asset = mi.asset(&uuid(1)).await.expect("get").expect("asset");
+    assert_eq!((asset.index_state, asset.duration_ticks), (IndexState::Indexing, Some(254_016_000_000)));
+    assert!(asset.hash.is_some(), "the hash is recorded and the asset left pending_hash");
+    let last = mi.last_checkpoint(&job.task_id()).await.expect("cp").expect("some");
+    assert_eq!((last.stage, last.detail["format"].as_str()), (IndexStage::Metadata.number(), Some("mov")));
+}
+
+#[tokio::test]
+async fn a_second_run_continues_after_the_checkpoint_and_never_reads_the_file_again() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let (files, probe) = (Files::new(7), Probe::new(1_000));
+    let indexer = Indexer::new(store.clone(), files.clone(), probe.clone());
+    let job = job_for(&store, &uuid(1)).await;
+    indexer.run(&job, no_cancel()).await.expect("first");
+    let again = indexer.run(&job, no_cancel()).await.expect("second");
+    assert_eq!(again, IndexOutcome::Partial { finished: vec![], next: Some(IndexStage::Shots) });
+    assert_eq!((files.opened.load(Ordering::SeqCst), probe.probed.load(Ordering::SeqCst)), (1, 1), "no stage ran twice");
+}
+
+#[tokio::test]
+async fn a_task_that_stopped_after_the_hash_resumes_at_the_metadata() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    mi.register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let job = job_for(&store, &uuid(1)).await;
+    // the first lease finished the hash and was lost
+    let hash = ContentHash { alg: cfa4_mi::HashAlg::Sha256Sampled1, digest: [3; 32] };
+    assert_eq!(mi.set_hash(&uuid(1), &hash).await.expect("hash"), Ok(()));
+    mi.save_checkpoint(&job.task_id(), IndexStage::Hash.number(), &uuid(1), job.generation, &json!({})).await.expect("cp");
+    let (files, probe) = (Files::new(7), Probe::new(5));
+    let out = Indexer::new(store.clone(), files.clone(), probe.clone()).run(&job, no_cancel()).await.expect("resume");
+    assert_eq!(out, IndexOutcome::Partial { finished: vec![IndexStage::Metadata], next: Some(IndexStage::Shots) });
+    assert_eq!((files.opened.load(Ordering::SeqCst), probe.probed.load(Ordering::SeqCst)), (0, 1));
+}
+
+#[tokio::test]
+async fn an_asset_registered_with_its_hash_skips_the_reading() {
+    let Some((_db, store)) = setup().await else { return };
+    let hash = ContentHash { alg: cfa4_mi::HashAlg::Sha256Sampled1, digest: [4; 32] };
+    store.mi().register_asset(&uuid(1), Some(&hash), Some("/m/a.mov"), None).await.expect("asset");
+    let (files, probe) = (Files::new(7), Probe::new(5));
+    let job = job_for(&store, &uuid(1)).await;
+    Indexer::new(store.clone(), files.clone(), probe.clone()).run(&job, no_cancel()).await.expect("run");
+    assert_eq!(files.opened.load(Ordering::SeqCst), 0);
+    let cp = store.mi().last_checkpoint(&job.task_id()).await.expect("cp").expect("some");
+    assert_eq!(cp.stage, IndexStage::Metadata.number());
+}
+
+#[tokio::test]
+async fn the_same_media_under_another_asset_is_reported_not_merged() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    mi.register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("a");
+    mi.register_asset(&uuid(2), None, Some("/copy/a.mov"), None).await.expect("b");
+    let (files, probe) = (Files::new(7), Probe::new(5));
+    let indexer = Indexer::new(store.clone(), files, probe);
+    let first = job_for(&store, &uuid(1)).await;
+    indexer.run(&first, no_cancel()).await.expect("first");
+    let second = job_for(&store, &uuid(2)).await;
+    assert_eq!(indexer.run(&second, no_cancel()).await.expect("second"), IndexOutcome::DuplicateOf(uuid(1)));
+    assert!(mi.last_checkpoint(&second.task_id()).await.expect("cp").is_none(), "nothing was recorded for the duplicate");
+    assert_eq!(mi.asset(&uuid(2)).await.expect("get").map(|a| a.index_state), Some(IndexState::PendingHash));
+}
+
+#[tokio::test]
+async fn cancelling_stops_before_any_work() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let (files, probe) = (Files::new(7), Probe::new(5));
+    let job = job_for(&store, &uuid(1)).await;
+    let cancel = Arc::new(AtomicBool::new(true));
+    assert_eq!(Indexer::new(store.clone(), files.clone(), probe).run(&job, cancel).await.expect("run"), IndexOutcome::Cancelled);
+    assert_eq!(files.opened.load(Ordering::SeqCst), 0);
+    assert!(store.mi().last_checkpoint(&job.task_id()).await.expect("cp").is_none());
+}
+
+#[tokio::test]
+async fn a_missing_file_leaves_the_asset_waiting_for_its_hash() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/gone.mov"), None).await.expect("asset");
+    let files = Arc::new(Files { opened: AtomicUsize::new(0), bytes: vec![], missing: true });
+    let job = job_for(&store, &uuid(1)).await;
+    let err = Indexer::new(store.clone(), files, Probe::new(5)).run(&job, no_cancel()).await.expect_err("missing");
+    assert!(err.to_string().contains("/m/gone.mov"), "{err}");
+    assert_eq!(store.mi().asset(&uuid(1)).await.expect("get").map(|a| a.index_state), Some(IndexState::PendingHash), "retried by the next run");
+}
+
+#[tokio::test]
+async fn unusable_facts_fail_the_asset() {
+    let Some((_db, store)) = setup().await else { return };
+    let mi = store.mi();
+    mi.register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("a");
+    let job = job_for(&store, &uuid(1)).await;
+    let bad = Probe::new(-5);
+    assert!(Indexer::new(store.clone(), Files::new(7), bad).run(&job, no_cancel()).await.is_err());
+    assert_eq!(mi.asset(&uuid(1)).await.expect("get").map(|a| a.index_state), Some(IndexState::Failed));
+}
