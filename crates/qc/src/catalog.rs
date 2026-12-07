@@ -44,6 +44,7 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("probe.video", "input", "Video stream parameters (codec, size, rate, time base, pixel format)"),
     findings("probe.color", "input", "Colour primaries, transfer, matrix and HDR metadata"),
     findings("probe.audio", "input", "Audio sample rate, channel count and layout"),
+    findings("probe.timecode", "input", "Timecode track present, start timecode and a continuous counter"),
     findings("probe.consistency", "input", "Missing or contradicting critical metadata"),
     // 4.2 integrity after render
     findings("integrity.decode", "integrity", "Full decode of every stream"),

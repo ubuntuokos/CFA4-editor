@@ -75,6 +75,7 @@ decoder does not support) makes `integrity.decode` NOT_RUN, never PASS.
 | `probe.video` | codec, size, frame rate, time base, pixel format, pixel aspect; against the plan |
 | `probe.color` | primaries, transfer, matrix, range, HDR metadata (PQ without mastering metadata warns) |
 | `probe.audio` | sample rate, channels, codec per stream; against the plan |
+| `probe.timecode` | the MP4 / MOV `tmcd` track: present (WARN when missing), start timecode in the detail, and a counter that runs on from sample to sample (a jump is an event; the day wrap is not a jump). Other containers: NOT_RUN (TV-F1, TV-02) |
 | `probe.consistency` | duration present, empty tracks, codec setup changes, variable frame rate (warn), broken timestamps |
 | `integrity.decode` | every sample decodes (errors with frame / time code) |
 | `integrity.frameCount` | decoded pictures minus the planned frame count |
@@ -117,7 +118,7 @@ or time code). Ids are part of the report format and are never renamed.
 
 | Group | Ids |
 |---|---|
-| input | `probe.open`, `probe.video`, `probe.color`, `probe.audio`, `probe.consistency` |
+| input | `probe.open`, `probe.video`, `probe.color`, `probe.audio`, `probe.timecode`, `probe.consistency` |
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
 | picture | `video.contactSheet`, `video.black`, `video.scan`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |

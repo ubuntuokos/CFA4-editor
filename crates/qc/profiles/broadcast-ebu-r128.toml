@@ -17,6 +17,8 @@ human_review = "mandatory"
 [checks."probe.color"]
 requirement = "optional"
 [checks."probe.audio"]
+[checks."probe.timecode"]
+requirement = "optional"
 [checks."probe.consistency"]
 
 [checks."integrity.decode"]

@@ -226,6 +226,29 @@ fn probe_audio(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// Timecode: the MP4 / MOV `tmcd` track must exist and its counter must run on without jumps.
+/// A missing track WARNs (a profile can make the check mandatory); every jump is an event.
+fn probe_timecode(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let Some(m) = &c.facts.mp4 else { return CheckResult::not_run(id, spec, "timecode tracks are read from MP4 / MOV files only") };
+    let Some(tc) = &m.timecode else {
+        return CheckResult::findings(id, spec, Status::Warn, vec![finding("the file has no timecode track")]);
+    };
+    let (ev, dropped) = events(&tc.breaks, c.rate, false, "");
+    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(tc.breaks.total.saturating_sub(tc.breaks.kept.len() as u64)));
+    let start = tc.start_frame.and_then(|f| {
+        let fps = i64::from(tc.frames_per_second);
+        (fps > 0).then(|| cfa4_time::format_timecode_frames(i64::from(f), FrameRate { num: fps, den: 1 }, tc.drop_frame))
+    });
+    r.detail.insert("startTimecode".into(), json!(start));
+    r.detail.insert("dropFrame".into(), json!(tc.drop_frame));
+    r.detail.insert("samples".into(), json!(tc.samples));
+    r.detail.insert("jumps".into(), json!(tc.breaks.total));
+    r
+}
+
 fn probe_consistency(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     if let Some(e) = c.not_open() {
         return CheckResult::not_run(id, spec, &e);
@@ -795,6 +818,7 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "probe.video" => probe_video(&c, id, spec),
             "probe.color" => probe_color(&c, id, spec),
             "probe.audio" => probe_audio(&c, id, spec),
+            "probe.timecode" => probe_timecode(&c, id, spec),
             "probe.consistency" => probe_consistency(&c, id, spec),
             "integrity.decode" => integrity_decode(&c, id, spec),
             "integrity.frameCount" => integrity_frame_count(&c, id, spec),

@@ -87,6 +87,64 @@ pub struct TrackFacts {
     pub sample_rate: u32,
 }
 
+/// The timecode track (`tmcd`) of an MP4 / MOV file.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct TimecodeFacts {
+    /// Frame number of the first timecode sample.
+    pub start_frame: Option<u32>,
+    /// Nominal frames per second of the timecode (`numberOfFrames`), e.g. 30 for 29.97.
+    pub frames_per_second: u8,
+    pub drop_frame: bool,
+    /// Timecode samples read (at most [`MAX_TC_SAMPLES`]).
+    pub samples: usize,
+    /// Where the counter jumps instead of running on: `index` is the sample, `message` says how.
+    pub breaks: Findings,
+}
+
+/// Most timecode samples read per track.
+pub const MAX_TC_SAMPLES: usize = 100_000;
+
+/// Jumps of a timecode counter. `counters[i]` is the frame number of sample `i`, `frames[i]` how
+/// many frames that sample lasts, `day` the frame count after which the counter wraps (0: no wrap).
+pub(crate) fn timecode_breaks(counters: &[u32], frames: &[u32], day: u64) -> Findings {
+    let mut out = Findings::default();
+    for i in 1..counters.len() {
+        let (prev, cur) = (u64::from(counters[i - 1]), u64::from(counters[i]));
+        let step = u64::from(frames.get(i - 1).copied().unwrap_or(1).max(1));
+        let mut expect = prev.saturating_add(step);
+        if day > 0 {
+            expect %= day;
+        }
+        if cur != expect {
+            out.push(Found { index: i as u64, ms: None, end_ms: None, message: format!("timecode jumps from frame {prev} to {cur} (expected {expect})") });
+        }
+    }
+    out
+}
+
+fn timecode_facts(file: &Mp4File, src: &Src) -> Option<TimecodeFacts> {
+    let t = file.tracks.iter().find(|t| t.kind == TrackKind::Timecode)?;
+    let cfg = t.entries.first().and_then(|e| if let cfa4_isobmff::CodecConfig::Timecode(c) = &e.codec { Some(c.clone()) } else { None })?;
+    let fd = u64::from(cfg.frame_duration.max(1));
+    let (mut counters, mut frames) = (Vec::new(), Vec::new());
+    for smp in t.samples.iter().take(MAX_TC_SAMPLES) {
+        let mut b = [0u8; 4];
+        if smp.size < 4 || cfa4_isobmff::ByteSource::read_at(src, smp.offset, &mut b).is_err() {
+            break;
+        }
+        counters.push(u32::from_be_bytes(b));
+        frames.push(u32::try_from(u64::from(smp.duration) / fd).unwrap_or(u32::MAX));
+    }
+    let fps = u64::from(cfg.frames_per_second);
+    Some(TimecodeFacts {
+        start_frame: cfg.start_frame,
+        frames_per_second: cfg.frames_per_second,
+        drop_frame: cfg.flags & 1 != 0,
+        samples: counters.len(),
+        breaks: timecode_breaks(&counters, &frames, fps.saturating_mul(86_400)),
+    })
+}
+
 /// What the MP4 / MOV index says.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Mp4Facts {
@@ -95,6 +153,7 @@ pub struct Mp4Facts {
     pub video: Option<TrackFacts>,
     pub audio: Vec<TrackFacts>,
     pub subtitles: usize,
+    pub timecode: Option<TimecodeFacts>,
 }
 
 /// A full decode of one stream.
@@ -214,11 +273,12 @@ fn track_facts(file: &Mp4File, ti: usize) -> Option<TrackFacts> {
     Some(f)
 }
 
-fn mp4_facts(file: &Mp4File) -> Mp4Facts {
+fn mp4_facts(file: &Mp4File, src: &Src) -> Mp4Facts {
     let video = file.track_of_kind(TrackKind::Video).and_then(|i| track_facts(file, i));
     let audio = file.tracks.iter().enumerate().filter(|(_, t)| t.kind == TrackKind::Audio).filter_map(|(i, _)| track_facts(file, i)).collect();
     let subtitles = file.tracks.iter().filter(|t| t.kind == TrackKind::Subtitle).count();
-    Mp4Facts { quicktime: file.is_quicktime, fragmented: file.fragmented, video, audio, subtitles }
+    let timecode = catch_unwind(AssertUnwindSafe(|| timecode_facts(file, src))).ok().flatten();
+    Mp4Facts { quicktime: file.is_quicktime, fragmented: file.fragmented, video, audio, subtitles, timecode }
 }
 
 fn frame_hash(f: &VideoFrame) -> u64 {
@@ -479,7 +539,7 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
             return facts;
         }
     };
-    facts.mp4 = Some(mp4_facts(&file));
+    facts.mp4 = Some(mp4_facts(&file, &src));
     if !decode || facts.open_error.is_some() {
         return facts;
     }
@@ -512,4 +572,20 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
     }
     facts.decode = Some(d);
     facts
+}
+
+#[cfg(test)]
+mod timecode_tests {
+    use super::*;
+
+    #[test]
+    fn counter_jumps_and_wrap() {
+        let ok = timecode_breaks(&[100, 101, 102, 103], &[1, 1, 1, 1], 0);
+        assert!(ok.is_empty());
+        let jump = timecode_breaks(&[100, 101, 150, 151], &[1, 1, 1, 1], 0);
+        assert_eq!(jump.total, 1);
+        assert_eq!(jump.kept[0].index, 2);
+        assert!(timecode_breaks(&[2_591_999, 0], &[1, 1], 2_592_000).is_empty());
+        assert!(timecode_breaks(&[10, 35], &[25, 1], 0).is_empty());
+    }
 }
