@@ -291,7 +291,7 @@ pub const STILL_EXTENSIONS: &[&str] =
 /// as image-sequence frames, which the built-in raster decoder reads.
 pub const BACKEND_STILL_EXTENSIONS: &[&str] = &["rw2"];
 pub const AUDIO_EXTENSIONS: &[&str] = &[
-    "wav", "wave", "bwf", "aif", "aiff", "mp3", "mp2", "m4a", "aac", "dts", "dtshd", "flac", "ogg", "opus", "spx", "amr", "awb", "tta", "at3", "at9", "oma",
+    "wav", "wave", "bwf", "aif", "aiff", "mp3", "mp2", "m4a", "aac", "dts", "dtshd", "flac", "ogg", "opus", "spx", "amr", "awb", "tta", "wv", "at3", "at9", "oma",
     "omg", "aa3", "aea", "tak", "acm", "g729", "lbc", "mpc", "shn", "adx", "hca", "vqf", "vql", "vqe", "omg", "aa3", "aea", "tak", "acm", "g729", "lbc", "mpc",
     "shn", "adx", "hca", "qcp", "brstm", "bfstm", "bcstm", "dsf", "dff", "aob",
 ];
