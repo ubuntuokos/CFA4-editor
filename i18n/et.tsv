@@ -5172,3 +5172,67 @@ export.summary	Low	madal
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitine DSD 2,8224 MHz juures (SACD sagedus)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Pehme (film 23,976 kaadrit/s)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: ülaltoodud fail on vasak silm, parem silm on teine fail
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Helikanalid
+	Choose the film folder, the projector certificate and the KDM folder.	Valige filmi kaust, projektori sertifikaat ja KDM-ide kaust.
+	Choose the location and the film name.	Valige asukoht ja filmi nimi.
+	Choose the right-eye file.	Valige parema silma fail.
+	Choose the video file.	Valige videofail.
+	Cinema	Kino
+	Create KDM	Loo KDM
+	Create KDM…	Loo KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP mootor
+	DCP made: {path}	DCP valmis: {path}
+	DCP standard	DCP standard
+	DCP with DCP-o-matic	DCP DCP-o-maticuga
+	DCP with DCP-o-matic…	DCP DCP-o-maticuga…
+	DCP-o-matic film folder	DCP-o-matic filmikaust
+	DCP-o-matic status is not known yet.	DCP-o-matic oleku kohta pole veel teavet.
+	Disk space needed: about {size} (intermediate master and DCP)	Vajalik kettaruum: umbes {size} (vahemaster ja DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Krüpti DCP (esitamiseks on vaja KDM-e)
+	Film name	Filmi nimi
+	Formulation	Sõnastus
+	Frame rate	Kaadrisagedus
+	From the content	Sisust
+	Interop is the older packaging some cinema servers still need	Interop on vanem pakend, mida mõned kinoserverid veel vajavad
+	KDM folder	KDM-ide kaust
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Hoidke DCP-o-matic filmikaust alles: sisuvõtmed on ainult seal ja iga KDM tehakse sellest.
+	Looked in: {dir}	Otsiti kaustast: {dir}
+	Make DCP	Loo DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Vahemastri ja DCP jaoks pole piisavalt kettaruumi.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valikuline: .srt, .ssa, .ass või DCP subtiitrid .xml-ina
+	Optional: certificate files, separated by ;	Valikuline: sertifikaadifailid, eraldatud märgiga ;
+	Projector certificate	Projektori sertifikaat
+	Publish	Avalda
+	Right eye	Parem silm
+	Starting DCP-o-matic…	DCP-o-matic käivitub…
+	The DCP is made by DCP-o-matic	DCP-d loob DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4-ga kaasas olev DCP-o-matic ei sisalda KDM-tööriista.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4-ga kaasas olev DCP-o-matic puudub või on kahjustatud.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Sisuvõtmed jäävad filmikausta; CFA4 ei kopeeri ega näita neid kunagi.
+	The engine did not start a job.	Mootor ei käivitanud tööd.
+	The film name; the DCP folder gets its ISDCF name	Filmi nimi; DCP kaust saab oma ISDCF-nime
+	This engine has no DCP-o-matic support.	See mootor ei toeta DCP-o-maticut.
+	Trusted devices	Usaldusväärsed seadmed
+	Turn off forensic marking of the picture	Lülita pildi forensiline märgistus välja
+	Turn off forensic marking of the sound	Lülita heli forensiline märgistus välja
+	Valid for	Kehtib
+	Valid from	Kehtib alates
+	Valid from now	Kehtib alates praegusest
+	Video bit rate	Video bitikiirus
+	Video file	Videofail
+	Video files	Videofailid
+	hours	tundi
+	not enough	pole piisavalt
+	weeks	nädalat
+	years	aastat
+	{count} KDMs made	Loodud KDM-e: {count}
+	{size} free	{size} vaba
+	Cinema screen	Kinosaal

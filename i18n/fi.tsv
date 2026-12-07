@@ -5172,3 +5172,67 @@ export.summary	Low	matala
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bittinen DSD 2,8224 MHz:llä (SACD-taajuus)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Pehmeä (elokuva 23,976 kuvaa/s)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: yllä oleva tiedosto on vasen silmä, oikea silmä on toinen tiedosto
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Äänikanavat
+	Choose the film folder, the projector certificate and the KDM folder.	Valitse elokuvan kansio, projektorin varmenne ja KDM-kansio.
+	Choose the location and the film name.	Valitse sijainti ja elokuvan nimi.
+	Choose the right-eye file.	Valitse oikean silmän tiedosto.
+	Choose the video file.	Valitse videotiedosto.
+	Cinema	Elokuvateatteri
+	Create KDM	Luo KDM
+	Create KDM…	Luo KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-moottori
+	DCP made: {path}	DCP luotu: {path}
+	DCP standard	DCP-standardi
+	DCP with DCP-o-matic	DCP DCP-o-maticilla
+	DCP with DCP-o-matic…	DCP DCP-o-maticilla…
+	DCP-o-matic film folder	DCP-o-maticin elokuvakansio
+	DCP-o-matic status is not known yet.	DCP-o-maticin tilaa ei vielä tiedetä.
+	Disk space needed: about {size} (intermediate master and DCP)	Tarvittava levytila: noin {size} (välimaster ja DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Salaa DCP (toistoon tarvitaan KDM:t)
+	Film name	Elokuvan nimi
+	Formulation	Muotoilu
+	Frame rate	Kuvataajuus
+	From the content	Sisällöstä
+	Interop is the older packaging some cinema servers still need	Interop on vanhempi pakkaustapa, jota jotkin elokuvateatterien palvelimet vielä tarvitsevat
+	KDM folder	KDM-kansio
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Säilytä DCP-o-maticin elokuvakansio: sisältöavaimet ovat vain siellä, ja jokainen KDM tehdään siitä.
+	Looked in: {dir}	Haettu kansiosta: {dir}
+	Make DCP	Luo DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Levytila ei riitä välimasteriin ja DCP:hen.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valinnainen: .srt, .ssa, .ass tai DCP-tekstitys .xml-tiedostona
+	Optional: certificate files, separated by ;	Valinnainen: varmennetiedostot, eroteltuna merkillä ;
+	Projector certificate	Projektorin varmenne
+	Publish	Julkaise
+	Right eye	Oikea silmä
+	Starting DCP-o-matic…	DCP-o-matic käynnistyy…
+	The DCP is made by DCP-o-matic	DCP:n tekee DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4:n mukana tuleva DCP-o-matic ei sisällä KDM-työkalua.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4:n mukana tuleva DCP-o-matic puuttuu tai on vioittunut.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Sisältöavaimet pysyvät elokuvakansiossa; CFA4 ei koskaan kopioi tai näytä niitä.
+	The engine did not start a job.	Moottori ei käynnistänyt työtä.
+	The film name; the DCP folder gets its ISDCF name	Elokuvan nimi; DCP-kansio saa ISDCF-nimensä
+	This engine has no DCP-o-matic support.	Tämä moottori ei tue DCP-o-maticia.
+	Trusted devices	Luotetut laitteet
+	Turn off forensic marking of the picture	Poista kuvan forensinen merkintä käytöstä
+	Turn off forensic marking of the sound	Poista äänen forensinen merkintä käytöstä
+	Valid for	Voimassa
+	Valid from	Voimassa alkaen
+	Valid from now	Voimassa nyt alkaen
+	Video bit rate	Videon bittinopeus
+	Video file	Videotiedosto
+	Video files	Videotiedostot
+	hours	tuntia
+	not enough	ei riitä
+	weeks	viikkoa
+	years	vuotta
+	{count} KDMs made	{count} KDM:ää luotu
+	{size} free	{size} vapaana
+	Cinema screen	Elokuvasali

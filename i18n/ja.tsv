@@ -5179,3 +5179,67 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
 	Pulldown (3:2)	プルダウン (3:2)
 	Soft (23.976 fps film)	ソフト (23.976 fps フィルム)
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: 上のファイルが左目で、右目は2つ目のファイルです
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	オーディオチャンネル
+	Choose the film folder, the projector certificate and the KDM folder.	映画フォルダー、プロジェクターの証明書、KDM フォルダーを選択してください。
+	Choose the location and the film name.	場所と映画の名前を選択してください。
+	Choose the right-eye file.	右目のファイルを選択してください。
+	Choose the video file.	ビデオファイルを選択してください。
+	Cinema	映画館
+	Create KDM	KDM を作成
+	Create KDM…	KDM を作成…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP エンジン
+	DCP made: {path}	DCP を作成しました: {path}
+	DCP standard	DCP 規格
+	DCP with DCP-o-matic	DCP-o-matic で DCP を作成
+	DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	DCP-o-matic film folder	DCP-o-matic の映画フォルダー
+	DCP-o-matic status is not known yet.	DCP-o-matic の状態はまだ分かっていません。
+	Disk space needed: about {size} (intermediate master and DCP)	必要なディスク容量: 約 {size}（中間マスターと DCP）
+	Encrypt the DCP (KDMs are needed to play it)	DCP を暗号化する（再生には KDM が必要です）
+	Film name	映画名
+	Formulation	定式化
+	Frame rate	フレームレート
+	From the content	コンテンツから
+	Interop is the older packaging some cinema servers still need	Interop は、一部の映画館サーバーがいまだに必要とする旧式のパッケージ形式です
+	KDM folder	KDM フォルダー
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic の映画フォルダーを保管してください。コンテンツキーはそこにしかなく、すべての KDM はそこから作られます。
+	Looked in: {dir}	検索場所: {dir}
+	Make DCP	DCP を作成
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	中間マスターと DCP に必要なディスク容量が足りません。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	任意: .srt、.ssa、.ass、または DCP 字幕の .xml
+	Optional: certificate files, separated by ;	任意: 証明書ファイル（; で区切る）
+	Projector certificate	プロジェクターの証明書
+	Publish	公開
+	Right eye	右目
+	Starting DCP-o-matic…	DCP-o-matic を起動しています…
+	The DCP is made by DCP-o-matic	DCP は DCP-o-matic によって作成されます
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 に付属の DCP-o-matic には KDM ツールがありません。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 に付属の DCP-o-matic が見つからないか、破損しています。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	コンテンツキーは映画フォルダーに残り、CFA4 がコピーしたり表示したりすることはありません。
+	The engine did not start a job.	エンジンがジョブを開始しませんでした。
+	The film name; the DCP folder gets its ISDCF name	映画の名前。DCP フォルダーには ISDCF 名が付きます
+	This engine has no DCP-o-matic support.	このエンジンは DCP-o-matic に対応していません。
+	Trusted devices	信頼済みデバイス
+	Turn off forensic marking of the picture	映像のフォレンジックマーキングをオフにする
+	Turn off forensic marking of the sound	音声のフォレンジックマーキングをオフにする
+	Valid for	有効期間
+	Valid from	有効開始
+	Valid from now	今から有効
+	Video bit rate	ビデオビットレート
+	Video file	ビデオファイル
+	Video files	ビデオファイル
+	hours	時間
+	not enough	不足
+	weeks	週間
+	years	年
+	{count} KDMs made	KDM を {count} 件作成しました
+	{size} free	空き {size}
+	Cinema screen	上映室

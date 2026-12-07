@@ -5170,3 +5170,67 @@ export.summary	Low	низак
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битни DSD на 2,8224 MHz (SACD фреквенција)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	Меки (филм 23,976 сл/с)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: горња датотека је лево око, десно око је друга датотека
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудио канали
+	Choose the film folder, the projector certificate and the KDM folder.	Изаберите фасциклу филма, сертификат пројектора и фасциклу за KDM.
+	Choose the location and the film name.	Изаберите локацију и назив филма.
+	Choose the right-eye file.	Изаберите датотеку десног ока.
+	Choose the video file.	Изаберите видео датотеку.
+	Cinema	Биоскоп
+	Create KDM	Направи KDM
+	Create KDM…	Направи KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP механизам
+	DCP made: {path}	DCP је направљен: {path}
+	DCP standard	DCP стандард
+	DCP with DCP-o-matic	DCP помоћу DCP-o-matic-а
+	DCP with DCP-o-matic…	DCP помоћу DCP-o-matic-а…
+	DCP-o-matic film folder	Фасцикла филма DCP-o-matic-а
+	DCP-o-matic status is not known yet.	Стање DCP-o-matic-а још није познато.
+	Disk space needed: about {size} (intermediate master and DCP)	Потребан простор на диску: око {size} (међумастер и DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Шифруј DCP (за репродукцију су потребни KDM-ови)
+	Film name	Назив филма
+	Formulation	Формулација
+	Frame rate	Брзина кадрова
+	From the content	Из садржаја
+	Interop is the older packaging some cinema servers still need	Interop је старије паковање које неки биоскопски сервери још увек захтевају
+	KDM folder	Фасцикла за KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Сачувајте фасциклу филма DCP-o-matic-а: кључеви садржаја налазе се само ту и сваки KDM се прави из ње.
+	Looked in: {dir}	Претражено у: {dir}
+	Make DCP	Направи DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Нема довољно простора на диску за међумастер и DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Необавезно: .srt, .ssa, .ass или DCP титлови у .xml формату
+	Optional: certificate files, separated by ;	Необавезно: датотеке сертификата, раздвојене знаком ;
+	Projector certificate	Сертификат пројектора
+	Publish	Објави
+	Right eye	Десно око
+	Starting DCP-o-matic…	Покретање DCP-o-matic-а…
+	The DCP is made by DCP-o-matic	DCP прави DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic који се испоручује уз CFA4 нема алатку за KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic који се испоручује уз CFA4 недостаје или је оштећен.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Кључеви садржаја остају у фасцикли филма; CFA4 их никада не копира нити приказује.
+	The engine did not start a job.	Механизам није покренуо задатак.
+	The film name; the DCP folder gets its ISDCF name	Назив филма; фасцикла DCP-а добија свој ISDCF назив
+	This engine has no DCP-o-matic support.	Овај механизам не подржава DCP-o-matic.
+	Trusted devices	Поуздани уређаји
+	Turn off forensic marking of the picture	Искључи форензичко означавање слике
+	Turn off forensic marking of the sound	Искључи форензичко означавање звука
+	Valid for	Важи
+	Valid from	Важи од
+	Valid from now	Важи од сада
+	Video bit rate	Битрејт видеа
+	Video file	Видео датотека
+	Video files	Видео датотеке
+	hours	сати
+	not enough	није довољно
+	weeks	недеља
+	years	година
+	{count} KDMs made	Направљено KDM-ова: {count}
+	{size} free	{size} слободно
+	Cinema screen	Биоскопска сала

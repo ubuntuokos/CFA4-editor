@@ -5174,3 +5174,67 @@ export.summary	Low	తక్కువ
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, స్టీరియో 1-బిట్ DSD, 2.8224 MHz (SACD రేట్)
 	Pulldown (3:2)	పుల్‌డౌన్ (3:2)
 	Soft (23.976 fps film)	సాఫ్ట్ (23.976 fps ఫిల్మ్)
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: పై ఫైల్ ఎడమ కన్ను, కుడి కన్ను రెండవ ఫైల్
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	ఆడియో ఛానెల్‌లు
+	Choose the film folder, the projector certificate and the KDM folder.	సినిమా ఫోల్డర్, ప్రొజెక్టర్ సర్టిఫికేట్, KDM ఫోల్డర్‌ను ఎంచుకోండి.
+	Choose the location and the film name.	స్థానాన్ని, సినిమా పేరును ఎంచుకోండి.
+	Choose the right-eye file.	కుడి కన్ను ఫైల్‌ను ఎంచుకోండి.
+	Choose the video file.	వీడియో ఫైల్‌ను ఎంచుకోండి.
+	Cinema	సినిమా థియేటర్
+	Create KDM	KDM సృష్టించండి
+	Create KDM…	KDM సృష్టించండి…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP ఇంజిన్
+	DCP made: {path}	DCP తయారైంది: {path}
+	DCP standard	DCP ప్రమాణం
+	DCP with DCP-o-matic	DCP-o-maticతో DCP
+	DCP with DCP-o-matic…	DCP-o-maticతో DCP…
+	DCP-o-matic film folder	DCP-o-matic సినిమా ఫోల్డర్
+	DCP-o-matic status is not known yet.	DCP-o-matic స్థితి ఇంకా తెలియదు.
+	Disk space needed: about {size} (intermediate master and DCP)	అవసరమైన డిస్క్ స్థలం: సుమారు {size} (మధ్యంతర మాస్టర్ మరియు DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCPని ఎన్‌క్రిప్ట్ చేయండి (ప్లే చేయడానికి KDMలు అవసరం)
+	Film name	సినిమా పేరు
+	Formulation	సూత్రీకరణ
+	Frame rate	ఫ్రేమ్ రేటు
+	From the content	కంటెంట్ నుండి
+	Interop is the older packaging some cinema servers still need	Interop అనేది కొన్ని సినిమా సర్వర్‌లకు ఇంకా అవసరమైన పాత ప్యాకేజింగ్
+	KDM folder	KDM ఫోల్డర్
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic సినిమా ఫోల్డర్‌ను భద్రపరచండి: కంటెంట్ కీలు అక్కడ మాత్రమే ఉంటాయి, ప్రతి KDM దాని నుండే తయారవుతుంది.
+	Looked in: {dir}	వెతికిన చోటు: {dir}
+	Make DCP	DCP తయారు చేయండి
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	మధ్యంతర మాస్టర్ మరియు DCP కోసం తగినంత డిస్క్ స్థలం లేదు.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	ఐచ్ఛికం: .srt, .ssa, .ass లేదా DCP సబ్‌టైటిల్ .xml
+	Optional: certificate files, separated by ;	ఐచ్ఛికం: సర్టిఫికేట్ ఫైళ్లు, ; తో వేరు చేయబడ్డాయి
+	Projector certificate	ప్రొజెక్టర్ సర్టిఫికేట్
+	Publish	ప్రచురించండి
+	Right eye	కుడి కన్ను
+	Starting DCP-o-matic…	DCP-o-matic ప్రారంభమవుతోంది…
+	The DCP is made by DCP-o-matic	DCPని DCP-o-matic తయారు చేస్తుంది
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4తో వచ్చే DCP-o-maticలో KDM సాధనం లేదు.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4తో వచ్చే DCP-o-matic లేదు లేదా పాడైంది.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	కంటెంట్ కీలు సినిమా ఫోల్డర్‌లోనే ఉంటాయి; CFA4 వాటిని ఎప్పుడూ కాపీ చేయదు, చూపదు.
+	The engine did not start a job.	ఇంజిన్ ఏ పనినీ ప్రారంభించలేదు.
+	The film name; the DCP folder gets its ISDCF name	సినిమా పేరు; DCP ఫోల్డర్‌కు దాని ISDCF పేరు వస్తుంది
+	This engine has no DCP-o-matic support.	ఈ ఇంజిన్ DCP-o-maticకి మద్దతు ఇవ్వదు.
+	Trusted devices	విశ్వసనీయ పరికరాలు
+	Turn off forensic marking of the picture	చిత్రం యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Turn off forensic marking of the sound	ధ్వని యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Valid for	చెల్లుబాటు కాలం
+	Valid from	చెల్లుబాటు ప్రారంభం
+	Valid from now	ఇప్పటి నుండి చెల్లుబాటు
+	Video bit rate	వీడియో బిట్ రేటు
+	Video file	వీడియో ఫైల్
+	Video files	వీడియో ఫైళ్లు
+	hours	గంటలు
+	not enough	సరిపోదు
+	weeks	వారాలు
+	years	సంవత్సరాలు
+	{count} KDMs made	{count} KDMలు తయారయ్యాయి
+	{size} free	{size} ఖాళీ
+	Cinema screen	సినిమా తెర

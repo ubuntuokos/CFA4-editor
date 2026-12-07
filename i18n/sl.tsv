@@ -5173,3 +5173,67 @@ export.summary	Low	nizka
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitni DSD pri 2,8224 MHz (frekvenca SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mehki (film 23,976 sl/s)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: zgornja datoteka je levo oko, desno oko je druga datoteka
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Zvočni kanali
+	Choose the film folder, the projector certificate and the KDM folder.	Izberite mapo filma, potrdilo projektorja in mapo KDM.
+	Choose the location and the film name.	Izberite mesto in ime filma.
+	Choose the right-eye file.	Izberite datoteko desnega očesa.
+	Choose the video file.	Izberite videodatoteko.
+	Cinema	Kino
+	Create KDM	Ustvari KDM
+	Create KDM…	Ustvari KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Mehanizem DCP
+	DCP made: {path}	DCP je ustvarjen: {path}
+	DCP standard	Standard DCP
+	DCP with DCP-o-matic	DCP z DCP-o-matic
+	DCP with DCP-o-matic…	DCP z DCP-o-matic…
+	DCP-o-matic film folder	Mapa filma DCP-o-matic
+	DCP-o-matic status is not known yet.	Stanje DCP-o-matic še ni znano.
+	Disk space needed: about {size} (intermediate master and DCP)	Potreben prostor na disku: približno {size} (vmesni master in DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Šifriraj DCP (za predvajanje so potrebni KDM-ji)
+	Film name	Ime filma
+	Formulation	Formulacija
+	Frame rate	Hitrost sličic
+	From the content	Iz vsebine
+	Interop is the older packaging some cinema servers still need	Interop je starejše pakiranje, ki ga nekateri kino strežniki še potrebujejo
+	KDM folder	Mapa KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Ohranite mapo filma DCP-o-matic: ključi vsebine so samo v njej in vsak KDM se ustvari iz nje.
+	Looked in: {dir}	Iskano v: {dir}
+	Make DCP	Ustvari DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Ni dovolj prostora na disku za vmesni master in DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Neobvezno: .srt, .ssa, .ass ali podnapisi DCP v .xml
+	Optional: certificate files, separated by ;	Neobvezno: datoteke potrdil, ločene z ;
+	Projector certificate	Potrdilo projektorja
+	Publish	Objavi
+	Right eye	Desno oko
+	Starting DCP-o-matic…	Zagon DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP ustvari DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic, ki je priložen CFA4, nima orodja KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, ki je priložen CFA4, manjka ali je poškodovan.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ključi vsebine ostanejo v mapi filma; CFA4 jih nikoli ne kopira ali prikaže.
+	The engine did not start a job.	Mehanizem ni zagnal opravila.
+	The film name; the DCP folder gets its ISDCF name	Ime filma; mapa DCP dobi svoje ime ISDCF
+	This engine has no DCP-o-matic support.	Ta mehanizem ne podpira DCP-o-matic.
+	Trusted devices	Zaupanja vredne naprave
+	Turn off forensic marking of the picture	Izklopi forenzično označevanje slike
+	Turn off forensic marking of the sound	Izklopi forenzično označevanje zvoka
+	Valid for	Veljavno
+	Valid from	Veljavno od
+	Valid from now	Veljavno od zdaj
+	Video bit rate	Bitna hitrost videa
+	Video file	Videodatoteka
+	Video files	Videodatoteke
+	hours	ur
+	not enough	ni dovolj
+	weeks	tednov
+	years	let
+	{count} KDMs made	Ustvarjenih KDM-jev: {count}
+	{size} free	Prosto: {size}
+	Cinema screen	Kinodvorana

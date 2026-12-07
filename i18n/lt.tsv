@@ -5173,3 +5173,67 @@ export.summary	Low	žema
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bito DSD 2,8224 MHz dažniu (SACD dažnis)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Minkštas (23,976 kadro/s filmas)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: aukščiau esantis failas yra kairė akis, dešinė akis yra antras failas
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Garso kanalai
+	Choose the film folder, the projector certificate and the KDM folder.	Pasirinkite filmo aplanką, projektoriaus sertifikatą ir KDM aplanką.
+	Choose the location and the film name.	Pasirinkite vietą ir filmo pavadinimą.
+	Choose the right-eye file.	Pasirinkite dešinės akies failą.
+	Choose the video file.	Pasirinkite vaizdo failą.
+	Cinema	Kino teatras
+	Create KDM	Sukurti KDM
+	Create KDM…	Sukurti KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP variklis
+	DCP made: {path}	DCP sukurtas: {path}
+	DCP standard	DCP standartas
+	DCP with DCP-o-matic	DCP su DCP-o-matic
+	DCP with DCP-o-matic…	DCP su DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic filmo aplankas
+	DCP-o-matic status is not known yet.	DCP-o-matic būsena dar nežinoma.
+	Disk space needed: about {size} (intermediate master and DCP)	Reikalinga disko vieta: apie {size} (tarpinis meisteris ir DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Šifruoti DCP (jam paleisti reikia KDM)
+	Film name	Filmo pavadinimas
+	Formulation	Formuluotė
+	Frame rate	Kadrų dažnis
+	From the content	Iš turinio
+	Interop is the older packaging some cinema servers still need	Interop yra senesnis pakavimas, kurio dar reikia kai kuriems kino serveriams
+	KDM folder	KDM aplankas
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Išsaugokite DCP-o-matic filmo aplanką: turinio raktai yra tik jame ir kiekvienas KDM kuriamas iš jo.
+	Looked in: {dir}	Ieškota: {dir}
+	Make DCP	Sukurti DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Nepakanka disko vietos tarpiniam meisteriui ir DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Neprivaloma: .srt, .ssa, .ass arba DCP subtitrai .xml formatu
+	Optional: certificate files, separated by ;	Neprivaloma: sertifikato failai, atskirti ;
+	Projector certificate	Projektoriaus sertifikatas
+	Publish	Skelbti
+	Right eye	Dešinė akis
+	Starting DCP-o-matic…	Paleidžiamas DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP kuria DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	Su CFA4 pateikiamas DCP-o-matic neturi KDM įrankio.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	Su CFA4 pateikiamo DCP-o-matic trūksta arba jis sugadintas.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Turinio raktai lieka filmo aplanke; CFA4 jų niekada nekopijuoja ir nerodo.
+	The engine did not start a job.	Variklis nepaleido užduoties.
+	The film name; the DCP folder gets its ISDCF name	Filmo pavadinimas; DCP aplankas gauna savo ISDCF pavadinimą
+	This engine has no DCP-o-matic support.	Šis variklis nepalaiko DCP-o-matic.
+	Trusted devices	Patikimi įrenginiai
+	Turn off forensic marking of the picture	Išjungti vaizdo teismo ekspertizės žymėjimą
+	Turn off forensic marking of the sound	Išjungti garso teismo ekspertizės žymėjimą
+	Valid for	Galioja
+	Valid from	Galioja nuo
+	Valid from now	Galioja nuo dabar
+	Video bit rate	Vaizdo bitų sparta
+	Video file	Vaizdo failas
+	Video files	Vaizdo failai
+	hours	val.
+	not enough	nepakanka
+	weeks	sav.
+	years	m.
+	{count} KDMs made	Sukurta KDM: {count}
+	{size} free	Laisva: {size}
+	Cinema screen	Kino salė

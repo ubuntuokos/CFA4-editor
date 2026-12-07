@@ -5172,3 +5172,67 @@ export.summary	Low	төмен
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1 биттік DSD, 2,8224 МГц (SACD жиілігі)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	Жұмсақ (23,976 к/с фильм)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: жоғарыдағы файл сол көз, оң көз — екінші файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудио арналары
+	Choose the film folder, the projector certificate and the KDM folder.	Фильм қалтасын, проектор сертификатын және KDM қалтасын таңдаңыз.
+	Choose the location and the film name.	Орынды және фильм атауын таңдаңыз.
+	Choose the right-eye file.	Оң көз файлын таңдаңыз.
+	Choose the video file.	Бейнефайлды таңдаңыз.
+	Cinema	Кинотеатр
+	Create KDM	KDM жасау
+	Create KDM…	KDM жасау…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP қозғалтқышы
+	DCP made: {path}	DCP жасалды: {path}
+	DCP standard	DCP стандарты
+	DCP with DCP-o-matic	DCP-o-matic арқылы DCP
+	DCP with DCP-o-matic…	DCP-o-matic арқылы DCP…
+	DCP-o-matic film folder	DCP-o-matic фильм қалтасы
+	DCP-o-matic status is not known yet.	DCP-o-matic күйі әлі белгісіз.
+	Disk space needed: about {size} (intermediate master and DCP)	Қажетті диск орны: шамамен {size} (аралық мастер және DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCP шифрлау (ойнату үшін KDM қажет)
+	Film name	Фильм атауы
+	Formulation	Тұжырымдама
+	Frame rate	Кадр жиілігі
+	From the content	Мазмұннан
+	Interop is the older packaging some cinema servers still need	Interop — кейбір кинотеатр серверлеріне әлі қажет ескірек буып-түю түрі
+	KDM folder	KDM қалтасы
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic фильм қалтасын сақтаңыз: мазмұн кілттері тек сонда, әрбір KDM содан жасалады.
+	Looked in: {dir}	Ізделген орын: {dir}
+	Make DCP	DCP жасау
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Аралық мастер мен DCP үшін диск орны жеткіліксіз.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Міндетті емес: .srt, .ssa, .ass немесе DCP субтитрлері .xml форматында
+	Optional: certificate files, separated by ;	Міндетті емес: сертификат файлдары, ; арқылы бөлінген
+	Projector certificate	Проектор сертификаты
+	Publish	Жариялау
+	Right eye	Оң көз
+	Starting DCP-o-matic…	DCP-o-matic іске қосылуда…
+	The DCP is made by DCP-o-matic	DCP-ді DCP-o-matic жасайды
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 құрамындағы DCP-o-matic-те KDM құралы жоқ.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 құрамындағы DCP-o-matic жоқ немесе зақымдалған.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Мазмұн кілттері фильм қалтасында қалады; CFA4 оларды ешқашан көшірмейді және көрсетпейді.
+	The engine did not start a job.	Қозғалтқыш тапсырманы іске қосқан жоқ.
+	The film name; the DCP folder gets its ISDCF name	Фильм атауы; DCP қалтасы ISDCF атауын алады
+	This engine has no DCP-o-matic support.	Бұл қозғалтқыш DCP-o-matic-ті қолдамайды.
+	Trusted devices	Сенімді құрылғылар
+	Turn off forensic marking of the picture	Суреттің форензикалық таңбалауын өшіру
+	Turn off forensic marking of the sound	Дыбыстың форензикалық таңбалауын өшіру
+	Valid for	Жарамдылық мерзімі
+	Valid from	Жарамды басталуы
+	Valid from now	Қазірден бастап жарамды
+	Video bit rate	Бейне битрейті
+	Video file	Бейнефайл
+	Video files	Бейнефайлдар
+	hours	сағат
+	not enough	жеткіліксіз
+	weeks	апта
+	years	жыл
+	{count} KDMs made	Жасалған KDM: {count}
+	{size} free	{size} бос
+	Cinema screen	Кинозал

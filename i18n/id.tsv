@@ -5178,3 +5178,67 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1-bit stereo pada 2,8224 MHz (laju SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Lunak (film 23,976 fps)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: berkas di atas adalah mata kiri, mata kanan adalah berkas kedua
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Kanal audio
+	Choose the film folder, the projector certificate and the KDM folder.	Pilih folder film, sertifikat proyektor, dan folder KDM.
+	Choose the location and the film name.	Pilih lokasi dan nama film.
+	Choose the right-eye file.	Pilih berkas mata kanan.
+	Choose the video file.	Pilih berkas video.
+	Cinema	Bioskop
+	Create KDM	Buat KDM
+	Create KDM…	Buat KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Mesin DCP
+	DCP made: {path}	DCP selesai dibuat: {path}
+	DCP standard	Standar DCP
+	DCP with DCP-o-matic	DCP dengan DCP-o-matic
+	DCP with DCP-o-matic…	DCP dengan DCP-o-matic…
+	DCP-o-matic film folder	Folder film DCP-o-matic
+	DCP-o-matic status is not known yet.	Status DCP-o-matic belum diketahui.
+	Disk space needed: about {size} (intermediate master and DCP)	Ruang disk yang dibutuhkan: sekitar {size} (master perantara dan DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Enkripsi DCP (KDM diperlukan untuk memutarnya)
+	Film name	Nama film
+	Formulation	Formulasi
+	Frame rate	Kecepatan bingkai
+	From the content	Dari konten
+	Interop is the older packaging some cinema servers still need	Interop adalah pengemasan lama yang masih dibutuhkan beberapa server bioskop
+	KDM folder	Folder KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Simpan folder film DCP-o-matic: kunci konten hanya ada di sana, dan setiap KDM dibuat darinya.
+	Looked in: {dir}	Dicari di: {dir}
+	Make DCP	Buat DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Ruang disk tidak cukup untuk master perantara dan DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Opsional: .srt, .ssa, .ass, atau subjudul DCP .xml
+	Optional: certificate files, separated by ;	Opsional: berkas sertifikat, dipisahkan dengan ;
+	Projector certificate	Sertifikat proyektor
+	Publish	Terbitkan
+	Right eye	Mata kanan
+	Starting DCP-o-matic…	Memulai DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP dibuat oleh DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic yang disertakan dengan CFA4 tidak memiliki alat KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic yang disertakan dengan CFA4 hilang atau rusak.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Kunci konten tetap berada di folder film; CFA4 tidak pernah menyalin atau menampilkannya.
+	The engine did not start a job.	Mesin tidak memulai pekerjaan.
+	The film name; the DCP folder gets its ISDCF name	Nama film; folder DCP mendapat nama ISDCF-nya
+	This engine has no DCP-o-matic support.	Mesin ini tidak mendukung DCP-o-matic.
+	Trusted devices	Perangkat tepercaya
+	Turn off forensic marking of the picture	Matikan penandaan forensik pada gambar
+	Turn off forensic marking of the sound	Matikan penandaan forensik pada suara
+	Valid for	Berlaku selama
+	Valid from	Berlaku mulai
+	Valid from now	Berlaku mulai sekarang
+	Video bit rate	Bit rate video
+	Video file	Berkas video
+	Video files	Berkas video
+	hours	jam
+	not enough	tidak cukup
+	weeks	minggu
+	years	tahun
+	{count} KDMs made	{count} KDM dibuat
+	{size} free	{size} tersisa
+	Cinema screen	Layar bioskop

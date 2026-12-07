@@ -5164,3 +5164,67 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, 스테레오 1비트 DSD, 2.8224 MHz (SACD 레이트)
 	Pulldown (3:2)	풀다운 (3:2)
 	Soft (23.976 fps film)	소프트 (23.976 fps 필름)
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: 위 파일은 왼쪽 눈이고, 오른쪽 눈은 두 번째 파일입니다
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	오디오 채널
+	Choose the film folder, the projector certificate and the KDM folder.	영화 폴더, 영사기 인증서, KDM 폴더를 선택하세요.
+	Choose the location and the film name.	위치와 영화 이름을 선택하세요.
+	Choose the right-eye file.	오른쪽 눈 파일을 선택하세요.
+	Choose the video file.	비디오 파일을 선택하세요.
+	Cinema	영화관
+	Create KDM	KDM 만들기
+	Create KDM…	KDM 만들기…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP 엔진
+	DCP made: {path}	DCP를 만들었습니다: {path}
+	DCP standard	DCP 표준
+	DCP with DCP-o-matic	DCP-o-matic으로 DCP 만들기
+	DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	DCP-o-matic film folder	DCP-o-matic 영화 폴더
+	DCP-o-matic status is not known yet.	DCP-o-matic 상태를 아직 알 수 없습니다.
+	Disk space needed: about {size} (intermediate master and DCP)	필요한 디스크 공간: 약 {size}(중간 마스터와 DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCP 암호화(재생하려면 KDM이 필요합니다)
+	Film name	영화 이름
+	Formulation	공식화
+	Frame rate	프레임 속도
+	From the content	콘텐츠에서
+	Interop is the older packaging some cinema servers still need	Interop는 일부 영화관 서버가 아직 필요로 하는 이전 패키징 방식입니다
+	KDM folder	KDM 폴더
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic 영화 폴더를 보관하세요. 콘텐츠 키는 그곳에만 있으며 모든 KDM이 그곳에서 만들어집니다.
+	Looked in: {dir}	검색한 위치: {dir}
+	Make DCP	DCP 만들기
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	중간 마스터와 DCP를 위한 디스크 공간이 부족합니다.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	선택 사항: .srt, .ssa, .ass 또는 DCP 자막 .xml
+	Optional: certificate files, separated by ;	선택 사항: 인증서 파일, ;로 구분
+	Projector certificate	영사기 인증서
+	Publish	게시
+	Right eye	오른쪽 눈
+	Starting DCP-o-matic…	DCP-o-matic을 시작하는 중…
+	The DCP is made by DCP-o-matic	DCP는 DCP-o-matic이 만듭니다
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4와 함께 제공되는 DCP-o-matic에는 KDM 도구가 없습니다.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4와 함께 제공되는 DCP-o-matic이 없거나 손상되었습니다.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	콘텐츠 키는 영화 폴더에 남으며 CFA4는 이를 복사하거나 표시하지 않습니다.
+	The engine did not start a job.	엔진이 작업을 시작하지 않았습니다.
+	The film name; the DCP folder gets its ISDCF name	영화 이름. DCP 폴더에는 ISDCF 이름이 붙습니다
+	This engine has no DCP-o-matic support.	이 엔진은 DCP-o-matic을 지원하지 않습니다.
+	Trusted devices	신뢰할 수 있는 장치
+	Turn off forensic marking of the picture	화면의 포렌식 마킹 끄기
+	Turn off forensic marking of the sound	소리의 포렌식 마킹 끄기
+	Valid for	유효 기간
+	Valid from	유효 시작
+	Valid from now	지금부터 유효
+	Video bit rate	비디오 비트 전송률
+	Video file	비디오 파일
+	Video files	비디오 파일
+	hours	시간
+	not enough	부족
+	weeks	주
+	years	년
+	{count} KDMs made	KDM {count}개를 만들었습니다
+	{size} free	{size} 사용 가능
+	Cinema screen	상영관

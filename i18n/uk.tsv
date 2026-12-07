@@ -5153,3 +5153,67 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-бітний DSD на 2,8224 МГц (частота SACD)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	М'який (плівка 23,976 кадр/с)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: файл вище — ліве око, праве око — другий файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудіоканали
+	Choose the film folder, the projector certificate and the KDM folder.	Виберіть теку фільму, сертифікат проєктора та теку KDM.
+	Choose the location and the film name.	Виберіть розташування та назву фільму.
+	Choose the right-eye file.	Виберіть файл правого ока.
+	Choose the video file.	Виберіть відеофайл.
+	Cinema	Кінотеатр
+	Create KDM	Створити KDM
+	Create KDM…	Створити KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Рушій DCP
+	DCP made: {path}	DCP створено: {path}
+	DCP standard	Стандарт DCP
+	DCP with DCP-o-matic	DCP через DCP-o-matic
+	DCP with DCP-o-matic…	DCP через DCP-o-matic…
+	DCP-o-matic film folder	Тека фільму DCP-o-matic
+	DCP-o-matic status is not known yet.	Стан DCP-o-matic поки невідомий.
+	Disk space needed: about {size} (intermediate master and DCP)	Потрібно місця на диску: близько {size} (проміжний майстер і DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Зашифрувати DCP (для відтворення потрібні KDM)
+	Film name	Назва фільму
+	Formulation	Формулювання
+	Frame rate	Частота кадрів
+	From the content	Із вмісту
+	Interop is the older packaging some cinema servers still need	Interop — старіше пакування, яке досі потрібне деяким кіносерверам
+	KDM folder	Тека KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Збережіть теку фільму DCP-o-matic: ключі вмісту є лише там, і кожен KDM створюється з неї.
+	Looked in: {dir}	Шукали в: {dir}
+	Make DCP	Створити DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Недостатньо місця на диску для проміжного майстра і DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Необов’язково: .srt, .ssa, .ass або субтитри DCP у форматі .xml
+	Optional: certificate files, separated by ;	Необов’язково: файли сертифікатів, розділені знаком ;
+	Projector certificate	Сертифікат проєктора
+	Publish	Опублікувати
+	Right eye	Праве око
+	Starting DCP-o-matic…	Запуск DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP створює DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	У DCP-o-matic, що постачається з CFA4, немає засобу KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, що постачається з CFA4, відсутній або пошкоджений.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ключі вмісту залишаються в теці фільму; CFA4 ніколи не копіює і не показує їх.
+	The engine did not start a job.	Рушій не запустив завдання.
+	The film name; the DCP folder gets its ISDCF name	Назва фільму; тека DCP отримає своє ім’я за ISDCF
+	This engine has no DCP-o-matic support.	Цей рушій не підтримує DCP-o-matic.
+	Trusted devices	Довірені пристрої
+	Turn off forensic marking of the picture	Вимкнути криміналістичне маркування зображення
+	Turn off forensic marking of the sound	Вимкнути криміналістичне маркування звуку
+	Valid for	Дійсний протягом
+	Valid from	Дійсний з
+	Valid from now	Дійсний із цього моменту
+	Video bit rate	Бітрейт відео
+	Video file	Відеофайл
+	Video files	Відеофайли
+	hours	годин
+	not enough	недостатньо
+	weeks	тижнів
+	years	років
+	{count} KDMs made	Створено KDM: {count}
+	{size} free	Вільно: {size}
+	Cinema screen	Кінозал

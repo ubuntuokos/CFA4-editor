@@ -5170,3 +5170,67 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1 bit stereo a 2,8224 MHz (frequenza SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Soft (film a 23,976 fps)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: il file qui sopra è l’occhio sinistro, l’occhio destro è un secondo file
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Canali audio
+	Choose the film folder, the projector certificate and the KDM folder.	Scegli la cartella del film, il certificato del proiettore e la cartella dei KDM.
+	Choose the location and the film name.	Scegli la posizione e il nome del film.
+	Choose the right-eye file.	Scegli il file dell’occhio destro.
+	Choose the video file.	Scegli il file video.
+	Cinema	Cinema
+	Create KDM	Crea KDM
+	Create KDM…	Crea KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Motore DCP
+	DCP made: {path}	DCP creato: {path}
+	DCP standard	Standard DCP
+	DCP with DCP-o-matic	DCP con DCP-o-matic
+	DCP with DCP-o-matic…	DCP con DCP-o-matic…
+	DCP-o-matic film folder	Cartella del film DCP-o-matic
+	DCP-o-matic status is not known yet.	Lo stato di DCP-o-matic non è ancora noto.
+	Disk space needed: about {size} (intermediate master and DCP)	Spazio su disco necessario: circa {size} (master intermedio e DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Cifra il DCP (per riprodurlo servono i KDM)
+	Film name	Nome del film
+	Formulation	Formulazione
+	Frame rate	Frequenza dei fotogrammi
+	From the content	Dal contenuto
+	Interop is the older packaging some cinema servers still need	Interop è il vecchio pacchetto di cui alcuni server cinematografici hanno ancora bisogno
+	KDM folder	Cartella dei KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Conserva la cartella del film DCP-o-matic: le chiavi del contenuto sono solo lì e ogni KDM viene creato da essa.
+	Looked in: {dir}	Cercato in: {dir}
+	Make DCP	Crea DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Spazio su disco insufficiente per il master intermedio e il DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Facoltativo: .srt, .ssa, .ass o sottotitoli DCP .xml
+	Optional: certificate files, separated by ;	Facoltativo: file di certificato, separati da ;
+	Projector certificate	Certificato del proiettore
+	Publish	Pubblica
+	Right eye	Occhio destro
+	Starting DCP-o-matic…	Avvio di DCP-o-matic…
+	The DCP is made by DCP-o-matic	Il DCP viene creato da DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	Il DCP-o-matic fornito con CFA4 non ha lo strumento KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	Il DCP-o-matic fornito con CFA4 manca o è danneggiato.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Le chiavi del contenuto restano nella cartella del film; CFA4 non le copia né le mostra mai.
+	The engine did not start a job.	Il motore non ha avviato alcun processo.
+	The film name; the DCP folder gets its ISDCF name	Il nome del film; la cartella del DCP riceve il suo nome ISDCF
+	This engine has no DCP-o-matic support.	Questo motore non supporta DCP-o-matic.
+	Trusted devices	Dispositivi attendibili
+	Turn off forensic marking of the picture	Disattiva la marcatura forense dell’immagine
+	Turn off forensic marking of the sound	Disattiva la marcatura forense dell’audio
+	Valid for	Valido per
+	Valid from	Valido dal
+	Valid from now	Valido da adesso
+	Video bit rate	Bit rate video
+	Video file	File video
+	Video files	File video
+	hours	ore
+	not enough	non sufficiente
+	weeks	settimane
+	years	anni
+	{count} KDMs made	{count} KDM creati
+	{size} free	{size} liberi
+	Cinema screen	Sala cinematografica

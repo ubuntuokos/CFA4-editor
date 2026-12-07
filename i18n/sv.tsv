@@ -5172,3 +5172,67 @@ export.summary	Low	låg
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: filen ovan är vänster öga, höger öga är en andra fil
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Ljudkanaler
+	Choose the film folder, the projector certificate and the KDM folder.	Välj filmmappen, projektorcertifikatet och KDM-mappen.
+	Choose the location and the film name.	Välj plats och filmnamn.
+	Choose the right-eye file.	Välj filen för höger öga.
+	Choose the video file.	Välj videofilen.
+	Cinema	Biograf
+	Create KDM	Skapa KDM
+	Create KDM…	Skapa KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-motor
+	DCP made: {path}	DCP skapad: {path}
+	DCP standard	DCP-standard
+	DCP with DCP-o-matic	DCP med DCP-o-matic
+	DCP with DCP-o-matic…	DCP med DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic-filmmapp
+	DCP-o-matic status is not known yet.	Statusen för DCP-o-matic är ännu inte känd.
+	Disk space needed: about {size} (intermediate master and DCP)	Diskutrymme som behövs: cirka {size} (mellanmaster och DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Kryptera DCP:n (KDM:er behövs för att spela upp den)
+	Film name	Filmnamn
+	Formulation	Formulering
+	Frame rate	Bildfrekvens
+	From the content	Från innehållet
+	Interop is the older packaging some cinema servers still need	Interop är den äldre förpackningen som vissa biografservrar fortfarande behöver
+	KDM folder	KDM-mapp
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Behåll DCP-o-matic-filmmappen: innehållsnycklarna finns bara där, och varje KDM skapas från den.
+	Looked in: {dir}	Sökte i: {dir}
+	Make DCP	Skapa DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Inte tillräckligt med diskutrymme för mellanmastern och DCP:n.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valfritt: .srt, .ssa, .ass eller DCP-undertexter som .xml
+	Optional: certificate files, separated by ;	Valfritt: certifikatfiler, åtskilda med ;
+	Projector certificate	Projektorcertifikat
+	Publish	Publicera
+	Right eye	Höger öga
+	Starting DCP-o-matic…	Startar DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP:n skapas av DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic som följer med CFA4 har inget KDM-verktyg.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic som följer med CFA4 saknas eller är skadat.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Innehållsnycklarna stannar i filmmappen; CFA4 kopierar eller visar dem aldrig.
+	The engine did not start a job.	Motorn startade inget jobb.
+	The film name; the DCP folder gets its ISDCF name	Filmnamnet; DCP-mappen får sitt ISDCF-namn
+	This engine has no DCP-o-matic support.	Den här motorn saknar stöd för DCP-o-matic.
+	Trusted devices	Betrodda enheter
+	Turn off forensic marking of the picture	Stäng av forensisk märkning av bilden
+	Turn off forensic marking of the sound	Stäng av forensisk märkning av ljudet
+	Valid for	Giltig i
+	Valid from	Giltig från
+	Valid from now	Giltig från nu
+	Video bit rate	Videobitrate
+	Video file	Videofil
+	Video files	Videofiler
+	hours	timmar
+	not enough	inte tillräckligt
+	weeks	veckor
+	years	år
+	{count} KDMs made	{count} KDM:er skapade
+	{size} free	{size} ledigt
+	Cinema screen	Biosalong
