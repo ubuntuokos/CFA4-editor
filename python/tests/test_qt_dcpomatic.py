@@ -213,6 +213,7 @@ def _start(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tools: Pat
     else:
         monkeypatch.setenv("CFA4_DCPOMATIC_BIN_DIR", str(tmp_path / "no-dcpomatic"))
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.show()
