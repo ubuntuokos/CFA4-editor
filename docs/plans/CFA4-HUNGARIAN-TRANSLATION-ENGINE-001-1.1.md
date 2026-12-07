@@ -29,7 +29,7 @@ Magyar nyelv prioritású, helyi fordítási szolgáltatás a CFA4 közös infra
 
 | Függőség | Állapot (2026-11-27) | Hatás |
 |---|---|---|
-| AI-F1: `cfa4-ai-models`, `cfa4-ai-jobs` (ADR 0008) | **nincs meg** | A Model Manager-integráció (P1.4) és AC-06 erre vár; előtte csak interfész, job-típus, TM-séma |
+| AI-F1: `cfa4-ai-models`, `cfa4-ai-jobs` (ADR 0008) | `cfa4-ai-models` **megvan** a `CFA4-AI_modules` tárolóban (MM-F1…F3 első része, 2026-12-07); `cfa4-ai-jobs` **nincs meg** | A Model Manager-integráció (P1.4) és AC-06 erre vár; előtte csak interfész, job-típus, TM-séma |
 | `cfa4-store` `ai` séma (`ai.model`, `ai.license_acceptance`) | megvan | A licencadatok forrása |
 | `cfa4-tasks` + ACS | megvan / terv | Sor, prioritás, erőforrás, megszakítás, becslés |
 | `cfa4-route` / ADR 0004 | megvan | Gyártófüggetlen CPU/GPU-választás |
