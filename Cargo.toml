@@ -165,6 +165,7 @@ cfa4-objtrack = { path = "crates/objtrack" }
 cfa4-mi = { path = "crates/mi" }
 cfa4-recipe = { path = "crates/recipe" }
 cfa4-qc = { path = "crates/qc" }
+cfa4-ingest = { path = "crates/ingest" }
 cfa4-export = { path = "crates/export" }
 cfa4-smart-edit = { path = "crates/smart-edit" }
 cfa4-format = { path = "crates/format" }

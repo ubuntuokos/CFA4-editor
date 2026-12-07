@@ -1,0 +1,15 @@
+[package]
+name = "cfa4-ingest"
+description = "CFA4 ingest core (layer L3): backend-independent recording contract, session state machine, read-only extent view and ingest events; a synthetic backend makes it testable without hardware"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
