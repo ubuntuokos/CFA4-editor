@@ -24,21 +24,43 @@ use serde_json::{Value, json};
 /// `surface.catalog`: the shipped device catalogue (plan §2). A catalogue that fails to parse is a
 /// build error caught by its own tests; here it is reported, never a panic.
 pub fn catalog() -> Value {
+    use cfa4_surface_catalog::status::{Adapters, evaluate};
     match cfa4_surface_catalog::catalog::Catalog::shipped() {
         Ok(c) => {
+            // The families this build can start, with their adapter major version (§4.3).
+            let adapters: Adapters = ADAPTER_FAMILIES.iter().map(|f| ((*f).to_string(), 1)).collect();
             let models: Vec<Value> = c
                 .models
                 .iter()
                 .map(|m| {
+                    // No cfa4-hil / cfa4-ci reports are shipped yet: every feature is its declaration.
+                    let state = evaluate(m, &[], &adapters);
+                    let to = |x: &dyn erased::Ser| x.to_json();
                     json!({
                         "id": m.id, "vendor": m.vendor, "name": m.name, "kind": m.kind,
                         "adapter": m.adapter, "family": c.families.get(&m.id),
+                        "goal": to(&m.goal), "phase": to(&m.phase), "status": to(&state.status),
+                        "connection": m.connection, "unavailable": m.unavailable,
+                        "usb": to(&m.usb), "controls": to(&m.controls), "features": to(&state.features),
+                        "blocked": state.blocked, "notes": m.notes,
                     })
                 })
                 .collect();
             json!({ "models": models })
         }
         Err(e) => json!({ "models": [], "error": e.to_string() }),
+    }
+}
+
+mod erased {
+    /// Serialises any serde value to JSON without a panic (an unserialisable value is `null`).
+    pub trait Ser {
+        fn to_json(&self) -> serde_json::Value;
+    }
+    impl<T: serde::Serialize> Ser for T {
+        fn to_json(&self) -> serde_json::Value {
+            serde_json::to_value(self).unwrap_or(serde_json::Value::Null)
+        }
     }
 }
 
@@ -709,7 +731,24 @@ pub fn devices(s: &Session) -> Value {
             }
         }
     });
-    with_settings(s, found)
+    let mut reply = with_settings(s, found);
+    // What each adapter device has (key grid, key image size), so a client renders at the right size.
+    let controls: std::collections::HashMap<String, Value> = STATE.with(|st| {
+        st.borrow()
+            .adapters
+            .values()
+            .flat_map(|r| r.bridge.devices().map(|d| (d.id.0.clone(), serde_json::to_value(&d.controls).unwrap_or(Value::Null))))
+            .collect()
+    });
+    if let Some(list) = reply.get_mut("devices").and_then(Value::as_array_mut) {
+        for d in list {
+            let id = d.get("device").and_then(Value::as_str).unwrap_or_default().to_string();
+            if let (Some(c), Some(o)) = (controls.get(&id), d.as_object_mut()) {
+                o.insert("controls".into(), c.clone());
+            }
+        }
+    }
+    reply
 }
 
 fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
@@ -804,6 +843,30 @@ mod tests {
     }
 
     #[test]
+    fn adapter_devices_list_their_controls_and_key_image_size() {
+        shutdown();
+        let connected = r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{"id":"keys","type":"lcd_key","count":15,"rows":3,"columns":5,"image":[85,85]}]}"#;
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; sleep 5"));
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let mut ok = false;
+        for _ in 0..200 {
+            STATE.with(|st| {
+                adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn);
+            });
+            let listed = devices(&Session::default());
+            if let Some(d) = listed["devices"].as_array().and_then(|a| a.iter().find(|d| d["driver"] == "adapter")) {
+                assert_eq!(d["controls"][0]["image"], json!([85, 85]));
+                assert_eq!(d["controls"][0]["id"], "keys");
+                ok = true;
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        shutdown();
+        assert!(ok, "the adapter device never appeared");
+    }
+
+    #[test]
     fn a_family_that_fails_to_start_is_reported_and_retried_later() {
         let mut st = State::default();
         let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
@@ -815,6 +878,18 @@ mod tests {
         let mut again = Vec::new();
         adapter_upkeep_with(&mut st, &prefs, now + Duration::from_secs(1), &mut again, &bad);
         assert!(again.is_empty(), "no retry before the back-off");
+    }
+
+    #[test]
+    fn the_catalogue_reply_carries_goal_phase_status_and_features() {
+        let c = catalog();
+        let m = c["models"].as_array().and_then(|a| a.iter().find(|m| m["id"] == "ajazz.akp153e")).expect("akp153e").clone();
+        assert_eq!(m["adapter"], "mirabox-family");
+        assert_eq!(m["status"], "EXPERIMENTAL", "an adapter is built, no report verifies anything");
+        assert!(m["goal"].is_string() && m["phase"].is_string() && m["connection"].is_array());
+        assert_eq!(m["features"]["keys.image"]["status"], "UNTESTED");
+        let planned = c["models"].as_array().and_then(|a| a.iter().find(|m| m["adapter"].is_null() || m["status"] == "PLANNED")).expect("a planned model");
+        assert!(planned["status"] == "PLANNED" || planned["status"] == "UNAVAILABLE");
     }
 
     #[test]
