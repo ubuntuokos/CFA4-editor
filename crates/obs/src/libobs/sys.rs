@@ -9,7 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
-use crate::sources::{AudioKind, Device};
+use crate::sources::{AudioKind, CameraSpec, Device};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -72,6 +72,8 @@ pub struct Api {
     sceneitem_set_crop: ffi::FnSceneitemSetCrop,
     data_create: ffi::FnDataCreate,
     data_set_string: ffi::FnDataSetString,
+    data_set_int: ffi::FnDataSetInt,
+    source_update: ffi::FnSourceUpdate,
     data_release: ffi::FnDataRelease,
     volmeter_create: ffi::FnVolmeterCreate,
     volmeter_destroy: ffi::FnVolmeterDestroy,
@@ -135,6 +137,8 @@ impl Api {
                 sceneitem_set_crop: symbol(&lib, b"obs_sceneitem_set_crop\0")?,
                 data_create: symbol(&lib, b"obs_data_create\0")?,
                 data_set_string: symbol(&lib, b"obs_data_set_string\0")?,
+                data_set_int: symbol(&lib, b"obs_data_set_int\0")?,
+                source_update: symbol(&lib, b"obs_source_update\0")?,
                 data_release: symbol(&lib, b"obs_data_release\0")?,
                 volmeter_create: symbol(&lib, b"obs_volmeter_create\0")?,
                 volmeter_destroy: symbol(&lib, b"obs_volmeter_destroy\0")?,
@@ -357,7 +361,7 @@ impl Api {
     /// Builds a private scene of `layers` (bottom first), each a CFA4 picture source placed as
     /// an OBS scene item, and puts it on output channel 0. The scene shown before stays the
     /// caller's to release.
-    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer]) -> Result<Scene> {
+    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer], cameras: &[Camera]) -> Result<Scene> {
         let name = CString::new(name).map_err(|_| StudioError::Invalid("scene name contains NUL".into()))?;
         // SAFETY: NUL-terminated name, copied by libobs.
         let scene = unsafe { (self.scene_create)(name.as_ptr()) };
@@ -366,7 +370,7 @@ impl Api {
         }
         let mut scene = Scene { ptr: scene, sources: Vec::with_capacity(layers.len()) };
         for layer in layers {
-            if let Err(e) = self.add_layer(&mut scene, layer) {
+            if let Err(e) = self.add_layer(&mut scene, layer, cameras) {
                 // SAFETY: the reference `obs_scene_create_private` gave us, released once; the sources
                 // added so far go with it.
                 unsafe { (self.scene_release)(scene.ptr) };
@@ -386,26 +390,37 @@ impl Api {
         Ok(scene)
     }
 
-    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer) -> Result<()> {
+    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer, cameras: &[Camera]) -> Result<()> {
         let pic = &layer.picture;
         if pic.rgba.len() != pic.width as usize * pic.height as usize * 4 {
             return Err(StudioError::Invalid(format!("layer {}: picture data does not match its size", layer.id)));
         }
-        let name = CString::new(format!("CFA4 layer {}", layer.id)).map_err(|_| StudioError::Invalid("layer name".into()))?;
-        // SAFETY: the id is the type registered by `register_picture_source`; NULL settings make
-        // libobs create empty ones. We own the returned reference.
-        let source = unsafe { (self.source_create_private)(PICTURE_SOURCE_ID.as_ptr(), name.as_ptr(), std::ptr::null_mut()) };
-        if source.is_null() {
-            return Err(StudioError::Backend("obs_source_create_private failed (is the CFA4 picture source registered?)".into()));
-        }
-        // SAFETY: `source` is alive; unbuffered shows each frame as soon as it arrives.
-        unsafe { (self.source_set_async_unbuffered)(source, true) };
-        self.output_picture(source, pic);
+        // a camera layer shows the pooled camera source (kept across scenes, so the device is
+        // never opened twice); one whose camera could not start shows the placeholder instead
+        let camera = layer.camera.as_ref().and_then(|spec| cameras.iter().find(|c| c.spec.id == spec.id));
+        let source = match camera {
+            Some(c) => c.source,
+            None => {
+                let name = CString::new(format!("CFA4 layer {}", layer.id)).map_err(|_| StudioError::Invalid("layer name".into()))?;
+                // SAFETY: the id is the type registered by `register_picture_source`; NULL settings make
+                // libobs create empty ones. We own the returned reference.
+                let source = unsafe { (self.source_create_private)(PICTURE_SOURCE_ID.as_ptr(), name.as_ptr(), std::ptr::null_mut()) };
+                if source.is_null() {
+                    return Err(StudioError::Backend("obs_source_create_private failed (is the CFA4 picture source registered?)".into()));
+                }
+                // SAFETY: `source` is alive; unbuffered shows each frame as soon as it arrives.
+                unsafe { (self.source_set_async_unbuffered)(source, true) };
+                self.output_picture(source, pic);
+                source
+            }
+        };
         // SAFETY: both are alive; the scene takes its own reference to the source.
         let item = unsafe { (self.scene_add)(scene.ptr, source) };
-        // SAFETY: our reference from `obs_source_create_private`, released once; the scene item
-        // keeps the source alive.
-        unsafe { (self.source_release)(source) };
+        if camera.is_none() {
+            // SAFETY: our reference from `obs_source_create_private`, released once; the scene item
+            // keeps the source alive. (A camera source stays the pool's.)
+            unsafe { (self.source_release)(source) };
+        }
         if item.is_null() {
             return Err(StudioError::Backend(format!("obs_scene_add failed for layer {}", layer.id)));
         }
@@ -666,6 +681,83 @@ impl Api {
         // SAFETY: the list we own, destroyed once; the strings above were copied.
         unsafe { (self.properties_destroy)(props) };
         Ok(out)
+    }
+}
+
+// ------------------------------------------------------------------------------------- cameras
+
+/// A running V4L2 camera: a `v4l2_input` source the pool keeps across scenes (a device can be
+/// opened by one source only, so a scene change must not open it again).
+pub struct Camera {
+    source: *mut ffi::obs_source_t,
+    /// What the source runs with now.
+    pub spec: CameraSpec,
+}
+
+// SAFETY: the pointer is a libobs source reference owned by this value, used from one thread at a
+// time; libobs's own API is thread-safe.
+unsafe impl Send for Camera {}
+
+/// The `resolution` / `framerate` settings of the V4L2 source pack two numbers as `a << 16 | b`.
+fn pack_pair(a: u32, b: u32) -> i64 {
+    (i64::from(a) << 16) | i64::from(b & 0xffff)
+}
+
+impl Api {
+    /// Fills a settings object for a camera: the device, and the mode when one is asked for.
+    fn camera_settings(&self, spec: &CameraSpec) -> Result<*mut ffi::obs_data_t> {
+        spec.check()?;
+        let device = CString::new(spec.device.as_str()).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
+        // SAFETY: no arguments; returns settings we own (the caller releases them).
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        // SAFETY: `settings` is live; the strings are NUL-terminated and copied by libobs.
+        unsafe { (self.data_set_string)(settings, c"device_id".as_ptr(), device.as_ptr()) };
+        if spec.width > 0 && spec.height > 0 {
+            // SAFETY: as above; plain integers.
+            unsafe { (self.data_set_int)(settings, c"resolution".as_ptr(), pack_pair(spec.width, spec.height)) };
+            if spec.fps > 0 {
+                // SAFETY: as above.
+                unsafe { (self.data_set_int)(settings, c"framerate".as_ptr(), pack_pair(spec.fps, 1)) };
+            }
+        }
+        Ok(settings)
+    }
+
+    /// Starts a camera. A device that is not there is not an error: the source waits for it and
+    /// [`Api::update_camera`] opens it once it is. An error means the module is not loaded.
+    pub fn create_camera(&self, spec: &CameraSpec) -> Result<Camera> {
+        let name = CString::new(format!("CFA4 camera {}", spec.id)).map_err(|_| StudioError::Invalid("source name".into()))?;
+        let settings = self.camera_settings(spec)?;
+        // SAFETY: a NUL-terminated id (NULL comes back when the type is not registered); the name
+        // and settings are valid for the call; we own the returned reference.
+        let source = unsafe { (self.source_create_private)(c"v4l2_input".as_ptr(), name.as_ptr(), settings) };
+        // SAFETY: our reference to the settings; the source holds its own.
+        unsafe { (self.data_release)(settings) };
+        if source.is_null() {
+            return Err(StudioError::Backend("v4l2_input is not available (the linux-v4l2 module is not loaded)".into()));
+        }
+        Ok(Camera { source, spec: spec.clone() })
+    }
+
+    /// Gives a running camera a new device or mode, or opens its device again (after a replug).
+    pub fn update_camera(&self, cam: &mut Camera, spec: &CameraSpec) -> Result<()> {
+        let settings = self.camera_settings(spec)?;
+        // SAFETY: `cam.source` is a live source we own; `settings` is live for the call and copied.
+        unsafe { (self.source_update)(cam.source, settings) };
+        // SAFETY: our reference to the settings.
+        unsafe { (self.data_release)(settings) };
+        cam.spec = spec.clone();
+        Ok(())
+    }
+
+    /// Stops a camera. Call after the scenes that show it are released.
+    pub fn destroy_camera(&self, cam: Camera) {
+        // SAFETY: our reference from `obs_source_create_private`, released once; a scene that still
+        // shows the source keeps it alive until it is released.
+        unsafe { (self.source_release)(cam.source) };
     }
 }
 

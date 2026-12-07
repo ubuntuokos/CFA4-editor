@@ -300,6 +300,9 @@ pub type FnSceneitemSetCrop = unsafe extern "C" fn(item: *mut obs_sceneitem_t, c
 /// `obs_data_create`, `obs_data_set_string`, `obs_data_release` (obs-data.h).
 pub type FnDataCreate = unsafe extern "C" fn() -> *mut obs_data_t;
 pub type FnDataSetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: *const c_char);
+pub type FnDataSetInt = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: i64);
+/// `obs_source_update` (obs-source.h): applies new settings to a running source.
+pub type FnSourceUpdate = unsafe extern "C" fn(source: *mut obs_source_t, settings: *mut obs_data_t);
 pub type FnDataRelease = unsafe extern "C" fn(data: *mut obs_data_t);
 /// `obs_set_output_source` clears a channel with NULL; `obs_source_get_...` helpers below.
 /// `obs_volmeter_*` (obs-audio-controls.h).
