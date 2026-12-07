@@ -5360,3 +5360,114 @@
 	{count} file system(s) found	{count} sistema(s) de arquivos encontrado(s)
 	{free} free on the media cache disk	{free} livres no disco do cache de mídia
 	{size} free	{size} livres
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: a tela em que a janela está. Uma tela não conectada conta como Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ou {percent} % do disco, o que for maior.
+	Full-screen playback display:	Tela para reprodução em tela cheia:
+	Warn when free space is below:	Avisar quando o espaço livre for menor que:
+	{name} (not connected)	{name} (não conectada)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Traseira
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	O CFA4 ainda não grava a partir de câmeras: a gravação virá com o Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	O CFA4 não importa nada sozinho: escolha os clipes no Navegador de mídia.
+	Camera clips (CLIP)	Clipes de câmera (CLIP)
+	Camera folders	Pastas de câmera
+	Cameras & Card Readers	Câmeras e leitores de cartão
+	Cameras & Card Readers…	Câmeras e leitores de cartão…
+	External	Externa
+	Front	Frontal
+	No camera, capture card or camera card found.	Nenhuma câmera, placa de captura ou cartão de câmera encontrado.
+	Open in Media Browser	Abrir no Navegador de mídia
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Câmera de foto e vídeo (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Somente leitura: as câmeras e placas de captura informadas pelo sistema e os cartões de câmera conectados. O CFA4 não abre nenhuma câmera aqui.
+	Reading the cameras failed: {error}	Falha ao ler as câmeras: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	O dispositivo não está mais conectado.
+	The system reports no format.	O sistema não informa nenhum formato.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} câmera(s), {cards} cartão(ões) de câmera
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} câmera(s), {cards} cartão(ões) de câmera encontrado(s)
+	{cards} camera card(s) found	{cards} cartão(ões) de câmera encontrado(s)
+	{count} clip or photo file(s), {size}	{count} arquivo(s) de clipe ou foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerógrafo
+	Buttons	Botões
+	Drawing Tablets	Mesas digitalizadoras
+	Drawing Tablets…	Mesas digitalizadoras…
+	Eraser	Borracha
+	Hover	Flutuação
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivos MIDI e de controle
+	MIDI & Control Devices…	Dispositivos MIDI e de controle…
+	MIDI Timecode input	Entrada de timecode MIDI
+	MIDI Timecode output	Saída de timecode MIDI
+	MIDI controller	Controlador MIDI
+	No MIDI or control device found.	Nenhum dispositivo MIDI ou de controle encontrado.
+	No drawing tablet found.	Nenhuma mesa digitalizadora encontrada.
+	Pen	Caneta
+	Pressure	Pressão
+	Puck (tablet mouse)	Puck (mouse da mesa)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Somente leitura: os controladores MIDI, dispositivos jog/shuttle e portas de timecode MIDI encontrados pelo CFA4. Eles são configurados nas páginas Superfícies de controle e Sincronização de timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Somente leitura: as canetas, aerógrafos e pucks informados pelo sistema. No Wayland, às vezes uma mesa só aparece depois que a caneta a toca pela primeira vez.
+	Reading the input devices failed: {error}	Falha ao ler os dispositivos de entrada: {error}
+	Receives	Recebe
+	Seat	Assento
+	Sends	Envia
+	System ID	ID do sistema
+	Tangential pressure	Pressão tangencial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A curva de pressão e os botões da caneta são configurações do sistema. Nenhum recurso do CFA4 usa caneta ainda, então não há nada a configurar aqui.
+	This device is set up on its own page.	Este dispositivo é configurado na própria página.
+	Tilt (X/Y)	Inclinação (X/Y)
+	Timecode Sync…	Sincronização de timecode…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo(s) de controle encontrado(s)
+	{count} tablet device(s)	{count} dispositivo(s) de mesa
+	{count} tablet device(s) found	{count} dispositivo(s) de mesa encontrado(s)
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Cartão de câmera inserido: {name}
+	Nothing	Nada
+	Notify	Notificar
+	Open the Media Browser	Abrir o navegador de mídia
+	When a camera card is inserted:	Quando um cartão de câmera for inserido:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Disponível como arquivos
+	No access	Sem acesso
+	No access to {name}	Sem acesso a {name}
+	Product	Produto
+	Protocol	Protocolo
+	Reading the USB devices failed: {error}	Falha ao ler os dispositivos USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	O sistema não o montou como arquivos; em ambientes baseados no GNOME, abrir o gerenciador de arquivos o monta.
+	USB camera / phone (PTP/MTP)	Câmera / telefone USB (PTP/MTP)
+	USB device {id}	Dispositivo USB {id}
+	USB ids	IDs USB
+	User access	Acesso do usuário
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Você não tem acesso a {node}. A regra udev que o concede vem com o pacote {package} da distribuição; depois de instalá-lo, desconecte o dispositivo e conecte-o novamente.
+	{count} USB camera(s) or phone(s) found	{count} câmera(s) ou telefone(s) USB encontrados
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Com base em relatos de usuários, não em uma medição desta placa específica.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	O CFA4 não instala isto. É um módulo de kernel GPL-2.0-only, somente para NVIDIA, que altera a inicialização.
+	Experimental	Experimental
+	GPU Unlock (information)	GPU Unlock (informação)
+	GPU Unlock datasheet on System Settings (root)…	Ficha do GPU Unlock em Configurações do sistema (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bloqueado por hardware
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU de notebook: o desbloqueio pode se perder quando o computador desliga a GPU em repouso.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nenhuma GPU NVIDIA encontrada.
+	Not supported	Sem suporte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Não está em nenhuma lista do projeto original. Placas profissionais (série RTX A, data center) já funcionam com taxa tensorial total: não há nada a desbloquear.
+	Partly works, not installable	Funciona em parte, não instalável
+	Reported	Relatado
+	Snapshot of {date}: {sources}	Retrato de {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Fonte: {project} {version}, commit {commit}, licença {license}
+	The module accepts this card, but there is no measurement or report.	O módulo aceita esta placa, mas não há medição nem relato.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	O projeto original só permite com sua própria chave ({switch}) e o endereço PCI exato da placa.
+	The upstream measured this exact card, stock and unlocked.	O projeto original mediu exatamente esta placa, de fábrica e desbloqueada.
+	Untested	Não testado
+	Upstream installation guides:	Guias de instalação do projeto original:
+	Upstream measurement	Medição do projeto original
+	Watch list (not installable):	Lista de observação (não instalável):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

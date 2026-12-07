@@ -5353,3 +5353,114 @@ export.summary	Low	დაბალი
 	{count} file system(s) found	ნაპოვნია ფაილური სისტემები: {count}
 	{free} free on the media cache disk	მედიის ქეშის დისკზე თავისუფალია {free}
 	{size} free	თავისუფალია {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	ავტო: ეკრანი, რომელზეც ფანჯარაა. დაუკავშირებელი ეკრანი ავტოდ ითვლება.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	ავტო: {gb} GB ან დისკის {percent} %, რომელიც მეტია.
+	Full-screen playback display:	სრულეკრანიანი დაკვრის ეკრანი:
+	Warn when free space is below:	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია:
+	{name} (not connected)	{name} (არ არის დაკავშირებული)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	უკანა
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ჯერ კამერებიდან არ იწერს: ჩაწერა Live Studio-სთან ერთად მოვა.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 თავისით არაფერს აიმპორტებს: კლიპები მედიის ბრაუზერში აირჩიეთ.
+	Camera clips (CLIP)	კამერის კლიპები (CLIP)
+	Camera folders	კამერის საქაღალდეები
+	Cameras & Card Readers	კამერები და ბარათის წამკითხველები
+	Cameras & Card Readers…	კამერები და ბარათის წამკითხველები…
+	External	გარე
+	Front	წინა
+	No camera, capture card or camera card found.	კამერა, ჩამწერი დაფა ან კამერის ბარათი ვერ მოიძებნა.
+	Open in Media Browser	მედიის ბრაუზერში გახსნა
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ფოტო- და ვიდეოკამერა (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კამერები და ჩამწერი დაფები და დაკავშირებული კამერის ბარათები. CFA4 აქ არცერთ კამერას არ ხსნის.
+	Reading the cameras failed: {error}	კამერების წაკითხვა ვერ მოხერხდა: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	მოწყობილობა აღარ არის დაკავშირებული.
+	The system reports no format.	სისტემა არცერთ ფორმატს არ აცნობებს.
+	{cameras} camera(s), {cards} camera card(s)	კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	ნაპოვნია კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cards} camera card(s) found	ნაპოვნია კამერის ბარათები: {cards}
+	{count} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	აეროგრაფი
+	Buttons	ღილაკები
+	Drawing Tablets	სახატავი პლანშეტები
+	Drawing Tablets…	სახატავი პლანშეტები…
+	Eraser	საშლელი
+	Hover	ზემოთ შეჩერება
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI და სამართავი მოწყობილობები
+	MIDI & Control Devices…	MIDI და სამართავი მოწყობილობები…
+	MIDI Timecode input	MIDI დროის კოდის შესასვლელი
+	MIDI Timecode output	MIDI დროის კოდის გამოსასვლელი
+	MIDI controller	MIDI კონტროლერი
+	No MIDI or control device found.	MIDI ან სამართავი მოწყობილობა ვერ მოიძებნა.
+	No drawing tablet found.	სახატავი პლანშეტი ვერ მოიძებნა.
+	Pen	კალამი
+	Pressure	წნევა
+	Puck (tablet mouse)	Puck (პლანშეტის თაგვი)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	მხოლოდ წაკითხვადი: CFA4-ის მიერ ნაპოვნი MIDI კონტროლერები, jog/shuttle მოწყობილობები და MIDI დროის კოდის პორტები. ისინი „სამართავი ზედაპირების“ და „დროის კოდის სინქრონიზაციის“ გვერდებზე დგინდება.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კალმები, აეროგრაფები და პლანშეტის თაგვები. Wayland-ში პლანშეტი ზოგჯერ მხოლოდ კალმის პირველი შეხების შემდეგ ჩნდება.
+	Reading the input devices failed: {error}	შეყვანის მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	Receives	იღებს
+	Seat	ადგილი
+	Sends	აგზავნის
+	System ID	სისტემის ID
+	Tangential pressure	ტანგენციალური წნევა
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	წნევის მრუდი და კალმის ღილაკები სისტემის პარამეტრებია. CFA4-ის არცერთი ფუნქცია ჯერ კალამს არ იყენებს, ამიტომ აქ დასაყენებელი არაფერია.
+	This device is set up on its own page.	ეს მოწყობილობა საკუთარ გვერდზე დგინდება.
+	Tilt (X/Y)	დახრა (X/Y)
+	Timecode Sync…	დროის კოდის სინქრონიზაცია…
+	USB ID	USB ID
+	{count} control device(s) found	ნაპოვნია სამართავი მოწყობილობები: {count}
+	{count} tablet device(s)	პლანშეტის მოწყობილობები: {count}
+	{count} tablet device(s) found	ნაპოვნია პლანშეტის მოწყობილობები: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	ჩაიდო კამერის ბარათი: {name}
+	Nothing	არაფერი
+	Notify	შეტყობინება
+	Open the Media Browser	მედიის ბრაუზერის გახსნა
+	When a camera card is inserted:	კამერის ბარათის ჩადებისას:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ხელმისაწვდომია ფაილებად
+	No access	წვდომა არ არის
+	No access to {name}	წვდომა არ არის: {name}
+	Product	პროდუქტი
+	Protocol	პროტოკოლი
+	Reading the USB devices failed: {error}	USB მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე მას ფაილების მმართველის გახსნა მიამაგრებს.
+	USB camera / phone (PTP/MTP)	USB კამერა / ტელეფონი (PTP/MTP)
+	USB device {id}	USB მოწყობილობა {id}
+	USB ids	USB იდენტიფიკატორები
+	User access	მომხმარებლის წვდომა
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node}-ზე წვდომა არ გაქვთ. მის მიმცემ udev წესს დისტრიბუტივის {package} პაკეტი მოიცავს; დაყენების შემდეგ გამოაერთეთ მოწყობილობა და ხელახლა შეაერთეთ.
+	{count} USB camera(s) or phone(s) found	ნაპოვნია USB კამერები ან ტელეფონები: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	მომხმარებელთა მოხსენებების საფუძველზე, და არა ზუსტად ამ ბარათის გაზომვით.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ამას არ აყენებს. ეს არის სისტემის ჩატვირთვის შემცვლელი, მხოლოდ NVIDIA-სთვის განკუთვნილი GPL-2.0-only ბირთვის მოდული.
+	Experimental	ექსპერიმენტული
+	GPU Unlock (information)	GPU Unlock (ინფორმაცია)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-ის მონაცემთა ფურცელი სისტემის პარამეტრებში (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	დაბლოკილია აპარატურით
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ლეპტოპის GPU: განბლოკვა შეიძლება დაიკარგოს, როცა კომპიუტერი უმოქმედობისას GPU-ს გამორთავს.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU ვერ მოიძებნა.
+	Not supported	არ არის მხარდაჭერილი
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	არ არის საწყისი პროექტის არცერთ სიაში. პროფესიული ბარათები (RTX A სერია, მონაცემთა ცენტრები) უკვე სრული ტენზორული სიჩქარით მუშაობს: განსაბლოკი არაფერია.
+	Partly works, not installable	ნაწილობრივ მუშაობს, ვერ დაყენდება
+	Reported	მოხსენებული
+	Snapshot of {date}: {sources}	სურათი {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	წყარო: {project} {version}, commit {commit}, ლიცენზია {license}
+	The module accepts this card, but there is no measurement or report.	მოდული ამ ბარათს იღებს, მაგრამ გაზომვა ან მოხსენება არ არსებობს.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	საწყისი პროექტი ამას მხოლოდ საკუთარი გადამრთველით ({switch}) და ბარათის ზუსტი PCI მისამართით უშვებს.
+	The upstream measured this exact card, stock and unlocked.	საწყისმა პროექტმა ზუსტად ეს ბარათი გაზომა, ქარხნულ და განბლოკილ მდგომარეობაში.
+	Untested	შეუმოწმებელი
+	Upstream installation guides:	საწყისი პროექტის დაყენების ინსტრუქციები:
+	Upstream measurement	საწყისი პროექტის გაზომვა
+	Watch list (not installable):	სათვალთვალო სია (ვერ დაყენდება):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

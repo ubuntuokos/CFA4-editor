@@ -5350,3 +5350,114 @@ export.summary	Low	thấp
 	{count} file system(s) found	Tìm thấy {count} hệ thống tệp
 	{free} free on the media cache disk	Còn trống {free} trên đĩa bộ nhớ đệm phương tiện
 	{size} free	Còn trống {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Tự động: màn hình đang chứa cửa sổ. Màn hình không kết nối được coi là Tự động.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Tự động: {gb} GB hoặc {percent}% dung lượng đĩa, lấy giá trị lớn hơn.
+	Full-screen playback display:	Màn hình phát toàn màn hình:
+	Warn when free space is below:	Cảnh báo khi dung lượng trống dưới:
+	{name} (not connected)	{name} (không kết nối)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Sau
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 chưa ghi hình từ máy quay: tính năng ghi sẽ có cùng Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 không tự nhập gì: hãy chọn clip trong Trình duyệt phương tiện.
+	Camera clips (CLIP)	Clip máy quay (CLIP)
+	Camera folders	Thư mục máy quay
+	Cameras & Card Readers	Máy quay và đầu đọc thẻ
+	Cameras & Card Readers…	Máy quay và đầu đọc thẻ…
+	External	Bên ngoài
+	Front	Trước
+	No camera, capture card or camera card found.	Không tìm thấy máy quay, thẻ thu hình hay thẻ nhớ máy quay.
+	Open in Media Browser	Mở trong Trình duyệt phương tiện
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Máy ảnh và máy quay (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Chỉ đọc: các máy quay và thẻ thu hình hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không mở máy quay nào ở đây.
+	Reading the cameras failed: {error}	Không đọc được danh sách máy quay: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Thiết bị không còn được kết nối.
+	The system reports no format.	Hệ thống không báo cáo định dạng nào.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} máy quay, {cards} thẻ máy quay
+	{cameras} camera(s), {cards} camera card(s) found	Tìm thấy {cameras} máy quay, {cards} thẻ máy quay
+	{cards} camera card(s) found	Tìm thấy {cards} thẻ máy quay
+	{count} clip or photo file(s), {size}	{count} tệp clip hoặc ảnh, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Bút phun
+	Buttons	Nút
+	Drawing Tablets	Bảng vẽ
+	Drawing Tablets…	Bảng vẽ…
+	Eraser	Tẩy
+	Hover	Di lơ lửng
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Thiết bị MIDI và điều khiển
+	MIDI & Control Devices…	Thiết bị MIDI và điều khiển…
+	MIDI Timecode input	Đầu vào mã thời gian MIDI
+	MIDI Timecode output	Đầu ra mã thời gian MIDI
+	MIDI controller	Bộ điều khiển MIDI
+	No MIDI or control device found.	Không tìm thấy thiết bị MIDI hay thiết bị điều khiển.
+	No drawing tablet found.	Không tìm thấy bảng vẽ.
+	Pen	Bút
+	Pressure	Lực nhấn
+	Puck (tablet mouse)	Puck (chuột bảng vẽ)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Chỉ đọc: các bộ điều khiển MIDI, thiết bị jog/shuttle và cổng mã thời gian MIDI mà CFA4 tìm thấy. Chúng được thiết lập ở trang Bề mặt điều khiển và Đồng bộ mã thời gian.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Chỉ đọc: bút, bút phun và chuột bảng vẽ mà hệ thống báo cáo. Trên Wayland, bảng vẽ đôi khi chỉ xuất hiện sau khi bút chạm vào lần đầu.
+	Reading the input devices failed: {error}	Không đọc được các thiết bị nhập: {error}
+	Receives	Nhận
+	Seat	Chỗ ngồi
+	Sends	Gửi
+	System ID	ID hệ thống
+	Tangential pressure	Lực nhấn tiếp tuyến
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Đường cong lực nhấn và các nút bút là cài đặt hệ thống. Chưa có tính năng CFA4 nào dùng bút nên ở đây không có gì để đặt.
+	This device is set up on its own page.	Thiết bị này được thiết lập ở trang riêng.
+	Tilt (X/Y)	Độ nghiêng (X/Y)
+	Timecode Sync…	Đồng bộ mã thời gian…
+	USB ID	ID USB
+	{count} control device(s) found	Tìm thấy {count} thiết bị điều khiển
+	{count} tablet device(s)	{count} thiết bị bảng vẽ
+	{count} tablet device(s) found	Tìm thấy {count} thiết bị bảng vẽ
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Đã lắp thẻ máy quay: {name}
+	Nothing	Không làm gì
+	Notify	Thông báo
+	Open the Media Browser	Mở Trình duyệt phương tiện
+	When a camera card is inserted:	Khi lắp thẻ máy quay:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Có sẵn dưới dạng tệp
+	No access	Không có quyền truy cập
+	No access to {name}	Không có quyền truy cập {name}
+	Product	Sản phẩm
+	Protocol	Giao thức
+	Reading the USB devices failed: {error}	Không đọc được thiết bị USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	USB camera / phone (PTP/MTP)	Máy ảnh / điện thoại USB (PTP/MTP)
+	USB device {id}	Thiết bị USB {id}
+	USB ids	Mã USB
+	User access	Quyền truy cập của người dùng
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Bạn không có quyền truy cập {node}. Quy tắc udev cấp quyền này đi kèm gói {package} của bản phân phối; sau khi cài đặt, hãy rút thiết bị ra và cắm lại.
+	{count} USB camera(s) or phone(s) found	Tìm thấy {count} máy ảnh hoặc điện thoại USB
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Dựa trên báo cáo của người dùng, không phải phép đo chính thẻ này.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 không cài đặt thứ này. Đây là mô-đun nhân GPL-2.0-only chỉ dành cho NVIDIA, làm thay đổi quá trình khởi động.
+	Experimental	Thử nghiệm
+	GPU Unlock (information)	GPU Unlock (thông tin)
+	GPU Unlock datasheet on System Settings (root)…	Bảng dữ liệu GPU Unlock trong Cài đặt hệ thống (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bị phần cứng chặn
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU máy xách tay: việc mở khóa có thể mất khi máy tắt GPU lúc nhàn rỗi.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Không tìm thấy GPU NVIDIA.
+	Not supported	Không được hỗ trợ
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Không có trong danh sách nào của dự án gốc. Thẻ chuyên nghiệp (dòng RTX A, trung tâm dữ liệu) đã chạy ở tốc độ tensor tối đa: không có gì để mở khóa.
+	Partly works, not installable	Hoạt động một phần, không thể cài đặt
+	Reported	Đã được báo cáo
+	Snapshot of {date}: {sources}	Ảnh chụp ngày {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Nguồn: {project} {version}, commit {commit}, giấy phép {license}
+	The module accepts this card, but there is no measurement or report.	Mô-đun chấp nhận thẻ này, nhưng không có phép đo hay báo cáo nào.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Dự án gốc chỉ cho phép khi dùng công tắc riêng ({switch}) và địa chỉ PCI chính xác của thẻ.
+	The upstream measured this exact card, stock and unlocked.	Dự án gốc đã đo chính thẻ này, ở trạng thái gốc và đã mở khóa.
+	Untested	Chưa kiểm thử
+	Upstream installation guides:	Hướng dẫn cài đặt của dự án gốc:
+	Upstream measurement	Phép đo của dự án gốc
+	Watch list (not installable):	Danh sách theo dõi (không thể cài đặt):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

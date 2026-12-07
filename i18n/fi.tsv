@@ -5352,3 +5352,114 @@ export.summary	Low	matala
 	{count} file system(s) found	Tiedostojärjestelmiä löytyi: {count}
 	{free} free on the media cache disk	{free} vapaana mediavälimuistin levyllä
 	{size} free	{size} vapaana
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: näyttö, jolla ikkuna on. Kytkemätön näyttö lasketaan Autoksi.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} Gt tai {percent} % levystä, kumpi on suurempi.
+	Full-screen playback display:	Koko näytön toiston näyttö:
+	Warn when free space is below:	Varoita, kun vapaata tilaa on alle:
+	{name} (not connected)	{name} (ei kytketty)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Takana
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ei vielä tallenna kameroista: tallennus tulee Live Studion mukana.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ei tuo mitään itsestään: valitse leikkeet mediaselaimessa.
+	Camera clips (CLIP)	Kameraleikkeet (CLIP)
+	Camera folders	Kamerakansiot
+	Cameras & Card Readers	Kamerat ja kortinlukijat
+	Cameras & Card Readers…	Kamerat ja kortinlukijat…
+	External	Ulkoinen
+	Front	Edessä
+	No camera, capture card or camera card found.	Kameraa, kaappauskorttia tai kamerakorttia ei löytynyt.
+	Open in Media Browser	Avaa mediaselaimessa
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Valokuva- ja videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Vain luku: järjestelmän ilmoittamat kamerat ja kaappauskortit sekä kytketyt kamerakortit. CFA4 ei avaa täällä kameraa.
+	Reading the cameras failed: {error}	Kameroiden lukeminen epäonnistui: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Laite ei ole enää kytkettynä.
+	The system reports no format.	Järjestelmä ei ilmoita yhtään muotoa.
+	{cameras} camera(s), {cards} camera card(s)	Kameroita: {cameras}, kamerakortteja: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Kameroita löytyi: {cameras}, kamerakortteja: {cards}
+	{cards} camera card(s) found	Kamerakortteja löytyi: {cards}
+	{count} clip or photo file(s), {size}	Leike- tai kuvatiedostoja: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Painikkeet
+	Drawing Tablets	Piirtopöydät
+	Drawing Tablets…	Piirtopöydät…
+	Eraser	Pyyhekumi
+	Hover	Leijunta
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja ohjauslaitteet
+	MIDI & Control Devices…	MIDI- ja ohjauslaitteet…
+	MIDI Timecode input	MIDI-aikakoodin tulo
+	MIDI Timecode output	MIDI-aikakoodin lähtö
+	MIDI controller	MIDI-ohjain
+	No MIDI or control device found.	MIDI- tai ohjauslaitetta ei löytynyt.
+	No drawing tablet found.	Piirtopöytää ei löytynyt.
+	Pen	Kynä
+	Pressure	Paine
+	Puck (tablet mouse)	Puck (piirtopöydän hiiri)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Vain luku: CFA4:n löytämät MIDI-ohjaimet, jog/shuttle-laitteet ja MIDI-aikakoodiportit. Ne asetetaan Ohjauspinnat- ja Aikakoodin synkronointi -sivuilla.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Vain luku: järjestelmän ilmoittamat kynät, airbrushit ja pöytähiiret. Waylandissa piirtopöytä näkyy joskus vasta, kun kynä koskettaa sitä ensimmäisen kerran.
+	Reading the input devices failed: {error}	Syötelaitteiden lukeminen epäonnistui: {error}
+	Receives	Vastaanottaa
+	Seat	Istuin
+	Sends	Lähettää
+	System ID	Järjestelmätunniste
+	Tangential pressure	Tangentiaalinen paine
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Painekäyrä ja kynän painikkeet ovat järjestelmän asetuksia. Mikään CFA4-toiminto ei vielä käytä kynää, joten täällä ei ole mitään asetettavaa.
+	This device is set up on its own page.	Tämä laite asetetaan sen omalla sivulla.
+	Tilt (X/Y)	Kallistus (X/Y)
+	Timecode Sync…	Aikakoodin synkronointi…
+	USB ID	USB-tunniste
+	{count} control device(s) found	Ohjauslaitteita löytyi: {count}
+	{count} tablet device(s)	Piirtopöytälaitteita: {count}
+	{count} tablet device(s) found	Piirtopöytälaitteita löytyi: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakortti asetettu: {name}
+	Nothing	Ei mitään
+	Notify	Ilmoita
+	Open the Media Browser	Avaa mediaselain
+	When a camera card is inserted:	Kun kamerakortti asetetaan:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Käytettävissä tiedostoina
+	No access	Ei käyttöoikeutta
+	No access to {name}	Ei käyttöoikeutta: {name}
+	Product	Tuote
+	Protocol	Protokolla
+	Reading the USB devices failed: {error}	USB-laitteiden lukeminen epäonnistui: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Järjestelmä ei ole liittänyt sitä tiedostoina; GNOME-pohjaisilla työpöydillä tiedostonhallinnan avaaminen liittää sen.
+	USB camera / phone (PTP/MTP)	USB-kamera / puhelin (PTP/MTP)
+	USB device {id}	USB-laite {id}
+	USB ids	USB-tunnisteet
+	User access	Käyttäjän käyttöoikeus
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sinulla ei ole käyttöoikeutta kohteeseen {node}. Sen antava udev-sääntö tulee jakelun {package}-paketin mukana; irrota laite asennuksen jälkeen ja kytke se uudelleen.
+	{count} USB camera(s) or phone(s) found	USB-kameroita tai puhelimia löytyi: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Käyttäjäraporttien perusteella, ei juuri tämän kortin mittauksen.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ei asenna tätä. Se on käynnistystä muuttava, vain NVIDIAlle tarkoitettu GPL-2.0-only-ydinmoduuli.
+	Experimental	Kokeellinen
+	GPU Unlock (information)	GPU Unlock (tiedot)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock -tietolehti Järjestelmäasetuksissa (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Laitteiston estämä
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Kannettavan GPU: avaus voi kadota, kun kone sammuttaa GPU:n joutokäynnillä.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	NVIDIA-GPU:ta ei löytynyt.
+	Not supported	Ei tuettu
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Ei millään upstream-listalla. Ammattikortit (RTX A -sarja, datakeskukset) toimivat jo täydellä tensorinopeudella: avattavaa ei ole.
+	Partly works, not installable	Toimii osittain, ei asennettavissa
+	Reported	Raportoitu
+	Snapshot of {date}: {sources}	Tilannekuva {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Lähde: {project} {version}, commit {commit}, lisenssi {license}
+	The module accepts this card, but there is no measurement or report.	Moduuli hyväksyy tämän kortin, mutta mittausta tai raporttia ei ole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream sallii sen vain omalla kytkimellään ({switch}) ja kortin tarkalla PCI-osoitteella.
+	The upstream measured this exact card, stock and unlocked.	Upstream mittasi juuri tämän kortin, vakiona ja avattuna.
+	Untested	Testaamaton
+	Upstream installation guides:	Upstreamin asennusohjeet:
+	Upstream measurement	Upstream-mittaus
+	Watch list (not installable):	Seurantalista (ei asennettavissa):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

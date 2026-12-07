@@ -150,7 +150,7 @@ def test_arrange_orders_the_groups_and_adds_the_qt_only_pages() -> None:
     assert [(g["id"] if g else None, [c["id"] for c in pages]) for g, pages in sections] == [
         ("general", ["general", "orphan"]),  # a page of an unknown group goes under General
         ("media", ["media", "decoding", "playback"]),
-        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "memory", "systemComponents"]),
+        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]),
     ]
     decoding = sections[1][1][1]
     keys = [r["field"]["key"] for r in decoding["rows"] if r["type"] == "field"]
@@ -191,7 +191,7 @@ def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
 
 def test_the_list_shows_group_headings_with_their_pages(app: Any) -> None:
     d = PreferencesDialog(None, StubEngine(), "general")
-    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "memory", "systemComponents"]
+    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]
     assert find(d, QtWidgets.QLabel, "settings.group.hardware").text() == "Hardware & Devices"
     # the reports are asked for only when their page opens
     assert not [m for m, _p in d.engine.sent if m in ("hardware.inventory", "codecs.capabilities")]

@@ -5352,3 +5352,114 @@ export.summary	Low	төмен
 	{count} file system(s) found	Табылған файлдық жүйелер: {count}
 	{free} free on the media cache disk	Медиа кэші дискісінде {free} бос
 	{size} free	{size} бос
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: терезе тұрған экран. Қосылмаған экран Авто деп саналады.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ немесе дискінің {percent} %, қайсысы үлкен болса.
+	Full-screen playback display:	Толық экранда ойнату экраны:
+	Warn when free space is below:	Бос орын мынадан аз болса, ескерту:
+	{name} (not connected)	{name} (қосылмаған)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Артқы
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 әзірге камералардан жазбайды: жазу Live Studio-мен бірге келеді.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ештеңені өзі импорттамайды: клиптерді медиа шолғышта таңдаңыз.
+	Camera clips (CLIP)	Камера клиптері (CLIP)
+	Camera folders	Камера қалталары
+	Cameras & Card Readers	Камералар мен карта оқығыштар
+	Cameras & Card Readers…	Камералар мен карта оқығыштар…
+	External	Сыртқы
+	Front	Алдыңғы
+	No camera, capture card or camera card found.	Камера, түсіру картасы немесе камера картасы табылмады.
+	Open in Media Browser	Медиа шолғышта ашу
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото және бейнекамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Тек оқу үшін: жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ешбір камераны ашпайды.
+	Reading the cameras failed: {error}	Камераларды оқу сәтсіз аяқталды: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Құрылғы енді қосылмаған.
+	The system reports no format.	Жүйе ешбір пішімді хабарламайды.
+	{cameras} camera(s), {cards} camera card(s)	Камералар: {cameras}, камера карталары: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Табылған камералар: {cameras}, камера карталары: {cards}
+	{cards} camera card(s) found	Табылған камера карталары: {cards}
+	{count} clip or photo file(s), {size}	Клип немесе фото файлдары: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аэрограф
+	Buttons	Түймелер
+	Drawing Tablets	Сызу планшеттері
+	Drawing Tablets…	Сызу планшеттері…
+	Eraser	Өшіргіш
+	Hover	Үстінде ұстау
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI және басқару құрылғылары
+	MIDI & Control Devices…	MIDI және басқару құрылғылары…
+	MIDI Timecode input	MIDI уақыт кодының кірісі
+	MIDI Timecode output	MIDI уақыт кодының шығысы
+	MIDI controller	MIDI контроллері
+	No MIDI or control device found.	MIDI немесе басқару құрылғысы табылмады.
+	No drawing tablet found.	Сызу планшеті табылмады.
+	Pen	Қалам
+	Pressure	Қысым
+	Puck (tablet mouse)	Puck (планшет тінтуірі)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Тек оқу үшін: CFA4 тапқан MIDI контроллерлері, jog/shuttle құрылғылары және MIDI уақыт кодының порттары. Олар «Басқару беттері» және «Уақыт кодын синхрондау» беттерінде бапталады.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Тек оқу үшін: жүйе хабарлаған қаламдар, аэрографтар және планшет тінтуірлері. Wayland-та планшет кейде қалам оған алғаш тигеннен кейін ғана пайда болады.
+	Reading the input devices failed: {error}	Енгізу құрылғыларын оқу сәтсіз аяқталды: {error}
+	Receives	Қабылдайды
+	Seat	Орын
+	Sends	Жібереді
+	System ID	Жүйелік ID
+	Tangential pressure	Жанама қысым
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Қысым қисығы мен қалам түймелері — жүйе баптаулары. CFA4-тің ешбір мүмкіндігі әлі қаламды пайдаланбайды, сондықтан мұнда баптайтын ештеңе жоқ.
+	This device is set up on its own page.	Бұл құрылғы өз бетінде бапталады.
+	Tilt (X/Y)	Еңкею (X/Y)
+	Timecode Sync…	Уақыт кодын синхрондау…
+	USB ID	USB ID
+	{count} control device(s) found	Табылған басқару құрылғылары: {count}
+	{count} tablet device(s)	Планшет құрылғылары: {count}
+	{count} tablet device(s) found	Табылған планшет құрылғылары: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Камера картасы салынды: {name}
+	Nothing	Ештеңе
+	Notify	Хабарлау
+	Open the Media Browser	Медиа шолғышын ашу
+	When a camera card is inserted:	Камера картасы салынғанда:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Файлдар ретінде қолжетімді
+	No access	Қатынау жоқ
+	No access to {name}	{name} құрылғысына қатынау жоқ
+	Product	Өнім
+	Protocol	Хаттама
+	Reading the USB devices failed: {error}	USB құрылғыларын оқу сәтсіз аяқталды: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Жүйе оны файлдар ретінде тіркемеген; GNOME негізіндегі жұмыс үстелдерінде файл менеджерін ашу оны тіркейді.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB құрылғысы {id}
+	USB ids	USB идентификаторлары
+	User access	Пайдаланушы қатынауы
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} құрылғысына қатынауыңыз жоқ. Оны беретін udev ережесі дистрибутивтің {package} бумасымен келеді; орнатқаннан кейін құрылғыны ажыратып, қайта қосыңыз.
+	{count} USB camera(s) or phone(s) found	Табылған USB камералар немесе телефондар: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Пайдаланушы есептері негізінде, дәл осы картаны өлшеу бойынша емес.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 мұны орнатпайды. Бұл жүйе жүктелуін өзгертетін, тек NVIDIA-ға арналған GPL-2.0-only ядро модулі.
+	Experimental	Эксперименттік
+	GPU Unlock (information)	GPU Unlock (ақпарат)
+	GPU Unlock datasheet on System Settings (root)…	Жүйе баптаулары (root) ішіндегі GPU Unlock деректер парағы…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Жабдық бұғаттаған
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Ноутбук GPU: компьютер бос тұрғанда GPU-ді өшірсе, құлыптан шығару жоғалуы мүмкін.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU табылмады.
+	Not supported	Қолдау көрсетілмейді
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Бастапқы жобаның ешбір тізімінде жоқ. Кәсіби карталар (RTX A сериясы, деректер орталықтары) толық тензорлық жылдамдықпен жұмыс істейді: құлыптан шығаратын ештеңе жоқ.
+	Partly works, not installable	Ішінара жұмыс істейді, орнатылмайды
+	Reported	Хабарланған
+	Snapshot of {date}: {sources}	{date} суреті: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Көзі: {project} {version}, коммит {commit}, лицензия {license}
+	The module accepts this card, but there is no measurement or report.	Модуль бұл картаны қабылдайды, бірақ өлшеу де, есеп те жоқ.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Бастапқы жоба мұны тек өз қосқышымен ({switch}) және картаның нақты PCI мекенжайымен рұқсат етеді.
+	The upstream measured this exact card, stock and unlocked.	Бастапқы жоба дәл осы картаны зауыттық және құлпы ашылған күйде өлшеді.
+	Untested	Тексерілмеген
+	Upstream installation guides:	Бастапқы жобаның орнату нұсқаулары:
+	Upstream measurement	Бастапқы жобаның өлшеуі
+	Watch list (not installable):	Бақылау тізімі (орнатылмайды):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

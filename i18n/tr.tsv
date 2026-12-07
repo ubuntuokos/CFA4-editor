@@ -5351,3 +5351,114 @@ export.summary	Low	düşük
 	{count} file system(s) found	{count} dosya sistemi bulundu
 	{free} free on the media cache disk	Medya önbelleği diskinde {free} boş
 	{size} free	{size} boş
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatik: pencerenin bulunduğu ekran. Bağlı olmayan ekran Otomatik sayılır.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatik: {gb} GB veya diskin %{percent} kadarı, hangisi büyükse.
+	Full-screen playback display:	Tam ekran oynatma ekranı:
+	Warn when free space is below:	Boş alan şunun altına düşünce uyar:
+	{name} (not connected)	{name} (bağlı değil)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Arka
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 henüz kameralardan kayıt yapmıyor: kayıt Live Studio ile gelecek.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 kendiliğinden hiçbir şeyi içe aktarmaz: klipleri Medya Tarayıcısı'nda seçin.
+	Camera clips (CLIP)	Kamera klipleri (CLIP)
+	Camera folders	Kamera klasörleri
+	Cameras & Card Readers	Kameralar ve kart okuyucular
+	Cameras & Card Readers…	Kameralar ve kart okuyucular…
+	External	Harici
+	Front	Ön
+	No camera, capture card or camera card found.	Kamera, yakalama kartı veya kamera kartı bulunamadı.
+	Open in Media Browser	Medya Tarayıcısı'nda aç
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fotoğraf ve video kamerası (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Salt okunur: sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir kamerayı açmaz.
+	Reading the cameras failed: {error}	Kameralar okunamadı: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Aygıt artık bağlı değil.
+	The system reports no format.	Sistem hiçbir biçim bildirmiyor.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamera kartı
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamera kartı bulundu
+	{cards} camera card(s) found	{cards} kamera kartı bulundu
+	{count} clip or photo file(s), {size}	{count} klip veya fotoğraf dosyası, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Hava fırçası
+	Buttons	Düğmeler
+	Drawing Tablets	Çizim tabletleri
+	Drawing Tablets…	Çizim tabletleri…
+	Eraser	Silgi
+	Hover	Havada tutma
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ve kontrol aygıtları
+	MIDI & Control Devices…	MIDI ve kontrol aygıtları…
+	MIDI Timecode input	MIDI zaman kodu girişi
+	MIDI Timecode output	MIDI zaman kodu çıkışı
+	MIDI controller	MIDI denetleyici
+	No MIDI or control device found.	MIDI veya kontrol aygıtı bulunamadı.
+	No drawing tablet found.	Çizim tableti bulunamadı.
+	Pen	Kalem
+	Pressure	Basınç
+	Puck (tablet mouse)	Puck (tablet faresi)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Salt okunur: CFA4'ün bulduğu MIDI denetleyiciler, jog/shuttle aygıtları ve MIDI zaman kodu bağlantı noktaları. Bunlar Kontrol yüzeyleri ve Zaman kodu eşitleme sayfalarında ayarlanır.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Salt okunur: sistemin bildirdiği kalemler, hava fırçaları ve tablet fareleri. Wayland'de tablet bazen ancak kalem ona ilk kez dokunduktan sonra görünür.
+	Reading the input devices failed: {error}	Giriş aygıtları okunamadı: {error}
+	Receives	Alır
+	Seat	Oturak
+	Sends	Gönderir
+	System ID	Sistem kimliği
+	Tangential pressure	Teğetsel basınç
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Basınç eğrisi ve kalem düğmeleri sistem ayarlarıdır. Henüz hiçbir CFA4 özelliği kalem kullanmadığından burada ayarlanacak bir şey yok.
+	This device is set up on its own page.	Bu aygıt kendi sayfasında ayarlanır.
+	Tilt (X/Y)	Eğim (X/Y)
+	Timecode Sync…	Zaman kodu eşitleme…
+	USB ID	USB kimliği
+	{count} control device(s) found	{count} kontrol aygıtı bulundu
+	{count} tablet device(s)	{count} tablet aygıtı
+	{count} tablet device(s) found	{count} tablet aygıtı bulundu
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamera kartı takıldı: {name}
+	Nothing	Hiçbir şey
+	Notify	Bildir
+	Open the Media Browser	Medya Tarayıcısını aç
+	When a camera card is inserted:	Bir kamera kartı takıldığında:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dosya olarak erişilebilir
+	No access	Erişim yok
+	No access to {name}	{name} için erişim yok
+	Product	Ürün
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	USB aygıtları okunamadı: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem bunu dosya olarak bağlamadı; GNOME tabanlı masaüstlerinde dosya yöneticisini açmak bağlar.
+	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
+	USB device {id}	USB aygıtı {id}
+	USB ids	USB kimlikleri
+	User access	Kullanıcı erişimi
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} için erişiminiz yok. Bu erişimi veren udev kuralı dağıtımın {package} paketiyle gelir; kurduktan sonra aygıtı çıkarıp yeniden takın.
+	{count} USB camera(s) or phone(s) found	{count} USB kamera veya telefon bulundu
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kullanıcı raporlarına dayanır, tam olarak bu kartın ölçümüne değil.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 bunu kurmaz. Sistem açılışını değiştiren, yalnızca NVIDIA için, GPL-2.0-only lisanslı bir çekirdek modülüdür.
+	Experimental	Deneysel
+	GPU Unlock (information)	GPU Unlock (bilgi)
+	GPU Unlock datasheet on System Settings (root)…	Sistem Ayarları (root) içinde GPU Unlock bilgi sayfası…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Donanım tarafından engelli
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Dizüstü GPU: makine boştayken GPU'yu kapattığında kilit açma kaybolabilir.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU bulunamadı.
+	Not supported	Desteklenmiyor
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Hiçbir üst proje listesinde yok. Profesyonel kartlar (RTX A serisi, veri merkezi) zaten tam tensör hızında çalışır: açılacak bir şey yok.
+	Partly works, not installable	Kısmen çalışıyor, kurulamaz
+	Reported	Bildirilmiş
+	Snapshot of {date}: {sources}	{date} tarihli anlık görüntü: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kaynak: {project} {version}, commit {commit}, lisans {license}
+	The module accepts this card, but there is no measurement or report.	Modül bu kartı kabul ediyor, ancak ölçüm veya rapor yok.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Üst proje buna yalnızca kendi anahtarıyla ({switch}) ve kartın tam PCI adresiyle izin verir.
+	The upstream measured this exact card, stock and unlocked.	Üst proje tam olarak bu kartı fabrika ayarında ve kilidi açılmış olarak ölçtü.
+	Untested	Test edilmemiş
+	Upstream installation guides:	Üst proje kurulum kılavuzları:
+	Upstream measurement	Üst proje ölçümü
+	Watch list (not installable):	İzleme listesi (kurulamaz):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

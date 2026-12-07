@@ -5354,3 +5354,114 @@ export.summary	Low	తక్కువ
 	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
 	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
 	{size} free	{size} ఖాళీ
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	స్వయంచాలకం: విండో ఉన్న డిస్‌ప్లే. కనెక్ట్ కాని డిస్‌ప్లే స్వయంచాలకంగా లెక్కించబడుతుంది.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	స్వయంచాలకం: {gb} GB లేదా డిస్క్‌లో {percent}%, ఏది ఎక్కువైతే అది.
+	Full-screen playback display:	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే:
+	Warn when free space is below:	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు:
+	{name} (not connected)	{name} (కనెక్ట్ కాలేదు)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	వెనుక
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ఇంకా కెమెరాల నుండి రికార్డ్ చేయదు: రికార్డింగ్ Live Studioతో వస్తుంది.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 తనంతట తాను ఏదీ దిగుమతి చేయదు: మీడియా బ్రౌజర్‌లో క్లిప్‌లను ఎంచుకోండి.
+	Camera clips (CLIP)	కెమెరా క్లిప్‌లు (CLIP)
+	Camera folders	కెమెరా ఫోల్డర్‌లు
+	Cameras & Card Readers	కెమెరాలు మరియు కార్డ్ రీడర్‌లు
+	Cameras & Card Readers…	కెమెరాలు మరియు కార్డ్ రీడర్‌లు…
+	External	బాహ్య
+	Front	ముందు
+	No camera, capture card or camera card found.	కెమెరా, క్యాప్చర్ కార్డ్ లేదా కెమెరా కార్డ్ ఏదీ కనుగొనబడలేదు.
+	Open in Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ఫోటో మరియు వీడియో కెమెరా (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన కెమెరాలు, క్యాప్చర్ కార్డ్‌లు, కనెక్ట్ చేసిన కెమెరా కార్డ్‌లు. CFA4 ఇక్కడ ఏ కెమెరానూ తెరవదు.
+	Reading the cameras failed: {error}	కెమెరాలను చదవడం విఫలమైంది: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	పరికరం ఇక కనెక్ట్ అయి లేదు.
+	The system reports no format.	సిస్టమ్ ఏ ఫార్మాట్‌నూ నివేదించడం లేదు.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{cards} camera card(s) found	{cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{count} clip or photo file(s), {size}	{count} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	ఎయిర్‌బ్రష్
+	Buttons	బటన్‌లు
+	Drawing Tablets	డ్రాయింగ్ టాబ్లెట్‌లు
+	Drawing Tablets…	డ్రాయింగ్ టాబ్లెట్‌లు…
+	Eraser	ఎరేజర్
+	Hover	హోవర్
+	Jog/shuttle (HID)	జాగ్/షటిల్ (HID)
+	MIDI & Control Devices	MIDI మరియు నియంత్రణ పరికరాలు
+	MIDI & Control Devices…	MIDI మరియు నియంత్రణ పరికరాలు…
+	MIDI Timecode input	MIDI టైమ్‌కోడ్ ఇన్‌పుట్
+	MIDI Timecode output	MIDI టైమ్‌కోడ్ అవుట్‌పుట్
+	MIDI controller	MIDI కంట్రోలర్
+	No MIDI or control device found.	MIDI లేదా నియంత్రణ పరికరం కనుగొనబడలేదు.
+	No drawing tablet found.	డ్రాయింగ్ టాబ్లెట్ కనుగొనబడలేదు.
+	Pen	పెన్
+	Pressure	ఒత్తిడి
+	Puck (tablet mouse)	పక్ (టాబ్లెట్ మౌస్)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	చదవడానికి మాత్రమే: CFA4 కనుగొన్న MIDI కంట్రోలర్‌లు, జాగ్/షటిల్ పరికరాలు, MIDI టైమ్‌కోడ్ పోర్ట్‌లు. వీటిని కంట్రోల్ సర్ఫేసెస్, టైమ్‌కోడ్ సింక్ పేజీలలో సెట్ చేస్తారు.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన పెన్నులు, ఎయిర్‌బ్రష్‌లు, టాబ్లెట్ పక్‌లు. Waylandలో పెన్ మొదటిసారి తాకిన తర్వాతే టాబ్లెట్ కొన్నిసార్లు కనిపిస్తుంది.
+	Reading the input devices failed: {error}	ఇన్‌పుట్ పరికరాలను చదవడం విఫలమైంది: {error}
+	Receives	స్వీకరిస్తుంది
+	Seat	సీట్
+	Sends	పంపుతుంది
+	System ID	సిస్టమ్ ID
+	Tangential pressure	టాంజెన్షియల్ ఒత్తిడి
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	ఒత్తిడి వక్రరేఖ, పెన్ బటన్‌లు సిస్టమ్ సెట్టింగ్‌లు. ఏ CFA4 ఫీచర్ ఇంకా పెన్ వాడదు, కాబట్టి ఇక్కడ సెట్ చేయడానికి ఏమీ లేదు.
+	This device is set up on its own page.	ఈ పరికరం దాని సొంత పేజీలో సెట్ చేయబడుతుంది.
+	Tilt (X/Y)	వంపు (X/Y)
+	Timecode Sync…	టైమ్‌కోడ్ సింక్…
+	USB ID	USB ID
+	{count} control device(s) found	{count} నియంత్రణ పరికరం(లు) కనుగొనబడ్డాయి
+	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
+	{count} tablet device(s) found	{count} టాబ్లెట్ పరికరం(లు) కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	కెమెరా కార్డ్ చొప్పించబడింది: {name}
+	Nothing	ఏమీ చేయవద్దు
+	Notify	తెలియజేయి
+	Open the Media Browser	మీడియా బ్రౌజర్‌ను తెరువు
+	When a camera card is inserted:	కెమెరా కార్డ్ చొప్పించినప్పుడు:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ఫైళ్లుగా అందుబాటులో ఉంది
+	No access	యాక్సెస్ లేదు
+	No access to {name}	{name}కి యాక్సెస్ లేదు
+	Product	ఉత్పత్తి
+	Protocol	ప్రోటోకాల్
+	Reading the USB devices failed: {error}	USB పరికరాలను చదవడం విఫలమైంది: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైళ్లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్‌ను తెరిస్తే అది మౌంట్ అవుతుంది.
+	USB camera / phone (PTP/MTP)	USB కెమెరా / ఫోన్ (PTP/MTP)
+	USB device {id}	USB పరికరం {id}
+	USB ids	USB IDలు
+	User access	వినియోగదారు యాక్సెస్
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	మీకు {node}కి యాక్సెస్ లేదు. దాన్ని ఇచ్చే udev నియమం డిస్ట్రిబ్యూషన్ యొక్క {package} ప్యాకేజీతో వస్తుంది; దాన్ని ఇన్‌స్టాల్ చేసిన తర్వాత పరికరాన్ని తీసి మళ్లీ పెట్టండి.
+	{count} USB camera(s) or phone(s) found	{count} USB కెమెరాలు లేదా ఫోన్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	వినియోగదారుల నివేదికల ఆధారంగా, ఈ కార్డ్‌ను నేరుగా కొలిచినది కాదు.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 దీన్ని ఇన్‌స్టాల్ చేయదు. ఇది బూట్‌ను మార్చే, NVIDIAకి మాత్రమే, GPL-2.0-only కెర్నల్ మాడ్యూల్.
+	Experimental	ప్రయోగాత్మకం
+	GPU Unlock (information)	GPU Unlock (సమాచారం)
+	GPU Unlock datasheet on System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)లో GPU Unlock డేటాషీట్…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	హార్డ్‌వేర్ ద్వారా నిరోధించబడింది
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ల్యాప్‌టాప్ GPU: యంత్రం నిష్క్రియంగా ఉన్నప్పుడు GPUను ఆపివేస్తే అన్‌లాక్ పోవచ్చు.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU కనుగొనబడలేదు.
+	Not supported	మద్దతు లేదు
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	ఏ అప్‌స్ట్రీమ్ జాబితాలోనూ లేదు. ప్రొఫెషనల్ కార్డ్‌లు (RTX A శ్రేణి, డేటా సెంటర్) ఇప్పటికే పూర్తి టెన్సర్ వేగంతో నడుస్తాయి: అన్‌లాక్ చేయడానికి ఏమీ లేదు.
+	Partly works, not installable	పాక్షికంగా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయలేము
+	Reported	నివేదించబడింది
+	Snapshot of {date}: {sources}	{date} స్నాప్‌షాట్: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	మూలం: {project} {version}, కమిట్ {commit}, లైసెన్స్ {license}
+	The module accepts this card, but there is no measurement or report.	మాడ్యూల్ ఈ కార్డ్‌ను అంగీకరిస్తుంది, కానీ కొలత లేదా నివేదిక లేదు.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	అప్‌స్ట్రీమ్ దాని స్వంత స్విచ్ ({switch}) మరియు కార్డ్ యొక్క ఖచ్చితమైన PCI చిరునామాతో మాత్రమే అనుమతిస్తుంది.
+	The upstream measured this exact card, stock and unlocked.	అప్‌స్ట్రీమ్ ఈ కార్డ్‌నే, సాధారణ మరియు అన్‌లాక్ స్థితుల్లో కొలిచింది.
+	Untested	పరీక్షించబడలేదు
+	Upstream installation guides:	అప్‌స్ట్రీమ్ ఇన్‌స్టాలేషన్ గైడ్‌లు:
+	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
+	Watch list (not installable):	వాచ్‌లిస్ట్ (ఇన్‌స్టాల్ చేయలేము):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

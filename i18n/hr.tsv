@@ -5352,3 +5352,114 @@ export.summary	Low	niska
 	{count} file system(s) found	Pronađeni datotečni sustavi: {count}
 	{free} free on the media cache disk	{free} slobodno na disku predmemorije medija
 	{size} free	{size} slobodno
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: zaslon na kojem je prozor. Nespojeni zaslon računa se kao Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ili {percent} % diska, što je veće.
+	Full-screen playback display:	Zaslon za reprodukciju preko cijelog zaslona:
+	Warn when free space is below:	Upozori kad je slobodnog prostora manje od:
+	{name} (not connected)	{name} (nije spojen)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Stražnja
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 još ne snima s kamera: snimanje dolazi s Live Studiom.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 sam ništa ne uvozi: odaberite isječke u pregledniku medija.
+	Camera clips (CLIP)	Isječci kamere (CLIP)
+	Camera folders	Mape kamere
+	Cameras & Card Readers	Kamere i čitači kartica
+	Cameras & Card Readers…	Kamere i čitači kartica…
+	External	Vanjska
+	Front	Prednja
+	No camera, capture card or camera card found.	Nije pronađena kamera, kartica za snimanje ni kartica kamere.
+	Open in Media Browser	Otvori u pregledniku medija
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto i videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Samo za čitanje: kamere i kartice za snimanje koje sustav prijavljuje te spojene kartice kamera. CFA4 ovdje ne otvara nijednu kameru.
+	Reading the cameras failed: {error}	Čitanje kamera nije uspjelo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Uređaj više nije spojen.
+	The system reports no format.	Sustav ne prijavljuje nijedan format.
+	{cameras} camera(s), {cards} camera card(s)	Kamere: {cameras}, kartice kamera: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Pronađene kamere: {cameras}, kartice kamera: {cards}
+	{cards} camera card(s) found	Pronađene kartice kamera: {cards}
+	{count} clip or photo file(s), {size}	Datoteke isječaka ili fotografija: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Zračni kist
+	Buttons	Tipke
+	Drawing Tablets	Grafički tableti
+	Drawing Tablets…	Grafički tableti…
+	Eraser	Gumica
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI i upravljački uređaji
+	MIDI & Control Devices…	MIDI i upravljački uređaji…
+	MIDI Timecode input	Ulaz MIDI vremenskog koda
+	MIDI Timecode output	Izlaz MIDI vremenskog koda
+	MIDI controller	MIDI kontroler
+	No MIDI or control device found.	Nije pronađen MIDI ni upravljački uređaj.
+	No drawing tablet found.	Nije pronađen grafički tablet.
+	Pen	Olovka
+	Pressure	Pritisak
+	Puck (tablet mouse)	Puck (miš tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Samo za čitanje: MIDI kontroleri, jog/shuttle uređaji i priključci MIDI vremenskog koda koje je CFA4 pronašao. Postavljaju se na stranicama Upravljačke površine i Sinkronizacija vremenskog koda.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Samo za čitanje: olovke, zračni kistovi i miševi tableta koje sustav prijavljuje. Na Waylandu se tablet ponekad pojavi tek nakon prvog dodira olovke.
+	Reading the input devices failed: {error}	Čitanje ulaznih uređaja nije uspjelo: {error}
+	Receives	Prima
+	Seat	Sjedište
+	Sends	Šalje
+	System ID	ID sustava
+	Tangential pressure	Tangencijalni pritisak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krivulja pritiska i tipke olovke postavke su sustava. Nijedna značajka CFA4 još ne koristi olovku, pa ovdje nema što postaviti.
+	This device is set up on its own page.	Ovaj se uređaj postavlja na vlastitoj stranici.
+	Tilt (X/Y)	Nagib (X/Y)
+	Timecode Sync…	Sinkronizacija vremenskog koda…
+	USB ID	USB ID
+	{count} control device(s) found	Pronađeni upravljački uređaji: {count}
+	{count} tablet device(s)	Uređaji tableta: {count}
+	{count} tablet device(s) found	Pronađeni uređaji tableta: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Umetnuta kartica kamere: {name}
+	Nothing	Ništa
+	Notify	Obavijesti
+	Open the Media Browser	Otvori preglednik medija
+	When a camera card is inserted:	Kad se umetne kartica kamere:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostupno kao datoteke
+	No access	Nema pristupa
+	No access to {name}	Nema pristupa: {name}
+	Product	Proizvod
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Čitanje USB uređaja nije uspjelo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sustav ga nije montirao kao datoteke; na radnim okruženjima temeljenima na GNOME-u montira ga otvaranje upravitelja datoteka.
+	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
+	USB device {id}	USB uređaj {id}
+	USB ids	USB identifikatori
+	User access	Korisnički pristup
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nemate pristup uređaju {node}. Pravilo udev koje ga dodjeljuje dolazi s paketom distribucije {package}; nakon instalacije isključite uređaj i ponovno ga priključite.
+	{count} USB camera(s) or phone(s) found	Pronađeno USB kamera ili telefona: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na temelju izvješća korisnika, a ne mjerenja upravo ove kartice.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ovo ne instalira. To je jezgreni modul GPL-2.0-only samo za NVIDIA koji mijenja pokretanje sustava.
+	Experimental	Eksperimentalno
+	GPU Unlock (information)	GPU Unlock (informacije)
+	GPU Unlock datasheet on System Settings (root)…	Podatkovni list GPU Unlock u Postavkama sustava (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokirano hardverom
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU prijenosnika: otključavanje se može izgubiti kad računalo u mirovanju isključi GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nije pronađen NVIDIA GPU.
+	Not supported	Nije podržano
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nije ni na jednom popisu izvornog projekta. Profesionalne kartice (serija RTX A, podatkovni centri) već rade punom tenzorskom brzinom: nema se što otključati.
+	Partly works, not installable	Djelomično radi, ne može se instalirati
+	Reported	Prijavljeno
+	Snapshot of {date}: {sources}	Snimka od {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Izvor: {project} {version}, commit {commit}, licenca {license}
+	The module accepts this card, but there is no measurement or report.	Modul prihvaća ovu karticu, ali nema mjerenja ni izvješća.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Izvorni projekt to dopušta samo vlastitim prekidačem ({switch}) i točnom PCI adresom kartice.
+	The upstream measured this exact card, stock and unlocked.	Izvorni projekt izmjerio je upravo ovu karticu, tvorničku i otključanu.
+	Untested	Neispitano
+	Upstream installation guides:	Upute za instalaciju izvornog projekta:
+	Upstream measurement	Mjerenje izvornog projekta
+	Watch list (not installable):	Popis praćenja (ne može se instalirati):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

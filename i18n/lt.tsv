@@ -5353,3 +5353,114 @@ export.summary	Low	žema
 	{count} file system(s) found	Rasta failų sistemų: {count}
 	{free} free on the media cache disk	{free} laisva medijos podėlio diske
 	{size} free	{size} laisva
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekranas, kuriame yra langas. Neprijungtas ekranas laikomas Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB arba {percent} % disko, kuris didesnis.
+	Full-screen playback display:	Atkūrimo visame ekrane ekranas:
+	Warn when free space is below:	Įspėti, kai laisvos vietos mažiau nei:
+	{name} (not connected)	{name} (neprijungtas)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Galinė
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 dar neįrašinėja iš kamerų: įrašymas atsiras su Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 pati nieko neimportuoja: klipus pasirinkite medijos naršyklėje.
+	Camera clips (CLIP)	Kameros klipai (CLIP)
+	Camera folders	Kameros aplankai
+	Cameras & Card Readers	Kameros ir kortelių skaitytuvai
+	Cameras & Card Readers…	Kameros ir kortelių skaitytuvai…
+	External	Išorinė
+	Front	Priekinė
+	No camera, capture card or camera card found.	Nerasta jokios kameros, įrašymo plokštės ar kameros kortelės.
+	Open in Media Browser	Atverti medijos naršyklėje
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto ir vaizdo kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Tik skaityti: sistemos pateiktos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia neatveria jokios kameros.
+	Reading the cameras failed: {error}	Nepavyko nuskaityti kamerų: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Įrenginys nebeprijungtas.
+	The system reports no format.	Sistema nepateikia jokio formato.
+	{cameras} camera(s), {cards} camera card(s)	Kamerų: {cameras}, kamerų kortelių: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Rasta kamerų: {cameras}, kamerų kortelių: {cards}
+	{cards} camera card(s) found	Rasta kamerų kortelių: {cards}
+	{count} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerografas
+	Buttons	Mygtukai
+	Drawing Tablets	Piešimo planšetės
+	Drawing Tablets…	Piešimo planšetės…
+	Eraser	Trintukas
+	Hover	Sklandymas
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ir valdymo įrenginiai
+	MIDI & Control Devices…	MIDI ir valdymo įrenginiai…
+	MIDI Timecode input	MIDI laiko kodo įvestis
+	MIDI Timecode output	MIDI laiko kodo išvestis
+	MIDI controller	MIDI valdiklis
+	No MIDI or control device found.	Nerasta MIDI ar valdymo įrenginių.
+	No drawing tablet found.	Nerasta piešimo planšečių.
+	Pen	Rašiklis
+	Pressure	Spaudimas
+	Puck (tablet mouse)	Puck (planšetės pelė)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Tik skaityti: CFA4 rasti MIDI valdikliai, jog/shuttle įrenginiai ir MIDI laiko kodo prievadai. Jie nustatomi puslapiuose Valdymo paviršiai ir Laiko kodo sinchronizavimas.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Tik skaityti: sistemos pateikti rašikliai, aerografai ir planšetės pelės. Wayland aplinkoje planšetė kartais atsiranda tik po pirmo rašiklio prisilietimo.
+	Reading the input devices failed: {error}	Nepavyko nuskaityti įvesties įrenginių: {error}
+	Receives	Priima
+	Seat	Darbo vieta
+	Sends	Siunčia
+	System ID	Sistemos ID
+	Tangential pressure	Tangentinis spaudimas
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Spaudimo kreivė ir rašiklio mygtukai yra sistemos nuostatos. Jokia CFA4 funkcija dar nenaudoja rašiklio, todėl čia nėra ką nustatyti.
+	This device is set up on its own page.	Šis įrenginys nustatomas savo puslapyje.
+	Tilt (X/Y)	Polinkis (X/Y)
+	Timecode Sync…	Laiko kodo sinchronizavimas…
+	USB ID	USB ID
+	{count} control device(s) found	Rasta valdymo įrenginių: {count}
+	{count} tablet device(s)	Planšetės įrenginių: {count}
+	{count} tablet device(s) found	Rasta planšetės įrenginių: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Įdėta kameros kortelė: {name}
+	Nothing	Nieko
+	Notify	Pranešti
+	Open the Media Browser	Atverti medijos naršyklę
+	When a camera card is inserted:	Įdėjus kameros kortelę:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Pasiekiama kaip failai
+	No access	Nėra prieigos
+	No access to {name}	Nėra prieigos prie {name}
+	Product	Produktas
+	Protocol	Protokolas
+	Reading the USB devices failed: {error}	Nepavyko nuskaityti USB įrenginių: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia failų tvarkytuvės atvėrimas.
+	USB camera / phone (PTP/MTP)	USB fotoaparatas / telefonas (PTP/MTP)
+	USB device {id}	USB įrenginys {id}
+	USB ids	USB identifikatoriai
+	User access	Naudotojo prieiga
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Neturite prieigos prie {node}. Ją suteikiančią udev taisyklę pateikia distribucijos paketas {package}; jį įdiegę atjunkite įrenginį ir vėl prijunkite.
+	{count} USB camera(s) or phone(s) found	Rasta USB fotoaparatų ar telefonų: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Remiantis naudotojų pranešimais, o ne būtent šios kortos matavimu.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 to neįdiegia. Tai sistemos paleidimą keičiantis, tik NVIDIA skirtas GPL-2.0-only branduolio modulis.
+	Experimental	Eksperimentinis
+	GPU Unlock (information)	GPU Unlock (informacija)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock duomenų lapas Sistemos nuostatose (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Užblokuota aparatinės įrangos
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Nešiojamojo kompiuterio GPU: atrakinimas gali dingti, kai kompiuteris neveiklos metu išjungia GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU nerasta.
+	Not supported	Nepalaikoma
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nėra jokiame pirminio projekto sąraše. Profesionalios kortos (RTX A serija, duomenų centrai) jau veikia visu tenzoriniu greičiu: nėra ką atrakinti.
+	Partly works, not installable	Veikia iš dalies, neįdiegiama
+	Reported	Pranešta
+	Snapshot of {date}: {sources}	Momentinė kopija, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Šaltinis: {project} {version}, commit {commit}, licencija {license}
+	The module accepts this card, but there is no measurement or report.	Modulis priima šią kortą, bet nėra nei matavimo, nei pranešimo.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Pirminis projektas tai leidžia tik su savo jungikliu ({switch}) ir tikslu kortos PCI adresu.
+	The upstream measured this exact card, stock and unlocked.	Pirminis projektas išmatavo būtent šią kortą, gamyklinę ir atrakintą.
+	Untested	Neišbandyta
+	Upstream installation guides:	Pirminio projekto diegimo vadovai:
+	Upstream measurement	Pirminio projekto matavimas
+	Watch list (not installable):	Stebimų sąrašas (neįdiegiama):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -5352,3 +5352,114 @@ export.summary	Low	låg
 	{count} file system(s) found	{count} filsystem hittades
 	{free} free on the media cache disk	{free} ledigt på mediecachens disk
 	{size} free	{size} ledigt
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: skärmen som fönstret ligger på. En skärm som inte är ansluten räknas som Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB eller {percent} % av disken, det som är störst.
+	Full-screen playback display:	Skärm för uppspelning i helskärm:
+	Warn when free space is below:	Varna när ledigt utrymme är under:
+	{name} (not connected)	{name} (inte ansluten)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Bak
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 spelar ännu inte in från kameror: inspelning kommer med Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importerar ingenting av sig självt: välj klippen i mediebläddraren.
+	Camera clips (CLIP)	Kameraklipp (CLIP)
+	Camera folders	Kameramappar
+	Cameras & Card Readers	Kameror och kortläsare
+	Cameras & Card Readers…	Kameror och kortläsare…
+	External	Extern
+	Front	Fram
+	No camera, capture card or camera card found.	Ingen kamera, inspelningskort eller kamerakort hittades.
+	Open in Media Browser	Öppna i mediebläddraren
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- och videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Skrivskyddat: kamerorna och inspelningskorten som systemet rapporterar, och de anslutna kamerakorten. CFA4 öppnar ingen kamera här.
+	Reading the cameras failed: {error}	Det gick inte att läsa kamerorna: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Enheten är inte längre ansluten.
+	The system reports no format.	Systemet rapporterar inget format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(or), {cards} kamerakort
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(or), {cards} kamerakort hittades
+	{cards} camera card(s) found	{cards} kamerakort hittades
+	{count} clip or photo file(s), {size}	{count} klipp- eller fotofil(er), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knappar
+	Drawing Tablets	Ritplattor
+	Drawing Tablets…	Ritplattor…
+	Eraser	Suddgummi
+	Hover	Sväva
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- och styrenheter
+	MIDI & Control Devices…	MIDI- och styrenheter…
+	MIDI Timecode input	MIDI-tidskodsingång
+	MIDI Timecode output	MIDI-tidskodsutgång
+	MIDI controller	MIDI-styrenhet
+	No MIDI or control device found.	Ingen MIDI- eller styrenhet hittades.
+	No drawing tablet found.	Ingen ritplatta hittades.
+	Pen	Penna
+	Pressure	Tryck
+	Puck (tablet mouse)	Puck (plattmus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Skrivskyddat: MIDI-styrenheter, jog/shuttle-enheter och MIDI-tidskodsportar som CFA4 hittade. De ställs in på sidorna Kontrollytor och Tidskodssynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Skrivskyddat: pennor, airbrushar och plattpuckar som systemet rapporterar. Under Wayland visas en platta ibland först när pennan rör vid den första gången.
+	Reading the input devices failed: {error}	Det gick inte att läsa indataenheterna: {error}
+	Receives	Tar emot
+	Seat	Säte
+	Sends	Skickar
+	System ID	System-ID
+	Tangential pressure	Tangentiellt tryck
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Tryckkurvan och pennknapparna är systeminställningar. Ingen CFA4-funktion använder ännu en penna, så här finns inget att ställa in.
+	This device is set up on its own page.	Den här enheten ställs in på sin egen sida.
+	Tilt (X/Y)	Lutning (X/Y)
+	Timecode Sync…	Tidskodssynkronisering…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} styrenhet(er) hittades
+	{count} tablet device(s)	{count} plattenhet(er)
+	{count} tablet device(s) found	{count} plattenhet(er) hittades
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort isatt: {name}
+	Nothing	Ingenting
+	Notify	Meddela
+	Open the Media Browser	Öppna mediebläddraren
+	When a camera card is inserted:	När ett kamerakort sätts i:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tillgänglig som filer
+	No access	Ingen åtkomst
+	No access to {name}	Ingen åtkomst till {name}
+	Product	Produkt
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Det gick inte att läsa USB-enheterna: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har inte monterat den som filer; på GNOME-baserade skrivbord monteras den när filhanteraren öppnas.
+	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
+	USB device {id}	USB-enhet {id}
+	USB ids	USB-id
+	User access	Användaråtkomst
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ingen åtkomst till {node}. Udev-regeln som ger den följer med distributionens paket {package}; koppla ur enheten och anslut den igen efter installationen.
+	{count} USB camera(s) or phone(s) found	{count} USB-kamera/-or eller telefon/-er hittades
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baserat på användarrapporter, inte på en mätning av exakt detta kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerar inte detta. Det är en kärnmodul som ändrar systemstarten, endast för NVIDIA, under GPL-2.0-only.
+	Experimental	Experimentell
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad för GPU Unlock under Systeminställningar (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blockerad av hårdvaran
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bärbar GPU: upplåsningen kan försvinna när datorn stänger av GPU:n vid inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU hittades.
+	Not supported	Stöds inte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Finns inte på någon uppströmslista. Professionella kort (RTX A-serien, datacenter) körs redan med full tensorhastighet: det finns inget att låsa upp.
+	Partly works, not installable	Fungerar delvis, kan inte installeras
+	Reported	Rapporterad
+	Snapshot of {date}: {sources}	Ögonblicksbild från {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Källa: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulen accepterar kortet, men det finns ingen mätning eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Uppströms tillåter det bara med en egen växel ({switch}) och kortets exakta PCI-adress.
+	The upstream measured this exact card, stock and unlocked.	Uppströms har mätt exakt detta kort, i originalskick och upplåst.
+	Untested	Otestad
+	Upstream installation guides:	Installationsguider från uppströms:
+	Upstream measurement	Uppströmsmätning
+	Watch list (not installable):	Bevakningslista (kan inte installeras):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

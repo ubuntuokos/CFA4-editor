@@ -5349,3 +5349,114 @@ export.summary	Low	低
 	{count} file system(s) found	找到 {count} 個檔案系統
 	{free} free on the media cache disk	媒體快取磁碟可用 {free}
 	{size} free	可用 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動：視窗所在的顯示器。未連接的顯示器視為自動。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動：{gb} GB 或磁碟的 {percent}%，取較大者。
+	Full-screen playback display:	全螢幕播放顯示器：
+	Warn when free space is below:	可用空間低於此值時警告：
+	{name} (not connected)	{name}（未連接）
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	後置
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 尚無法從攝影機錄製：錄製功能將隨 Live Studio 提供。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 不會自行匯入任何內容：請在媒體瀏覽器中選擇片段。
+	Camera clips (CLIP)	攝影機片段 (CLIP)
+	Camera folders	攝影機資料夾
+	Cameras & Card Readers	攝影機與讀卡機
+	Cameras & Card Readers…	攝影機與讀卡機…
+	External	外接
+	Front	前置
+	No camera, capture card or camera card found.	找不到攝影機、擷取卡或攝影機記憶卡。
+	Open in Media Browser	在媒體瀏覽器中開啟
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	相機與攝影機 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	唯讀：系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 不會在此開啟任何攝影機。
+	Reading the cameras failed: {error}	讀取攝影機失敗：{error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	裝置已中斷連線。
+	The system reports no format.	系統未回報任何格式。
+	{cameras} camera(s), {cards} camera card(s)	{cameras} 台攝影機，{cards} 張攝影機記憶卡
+	{cameras} camera(s), {cards} camera card(s) found	找到 {cameras} 台攝影機，{cards} 張攝影機記憶卡
+	{cards} camera card(s) found	找到 {cards} 張攝影機記憶卡
+	{count} clip or photo file(s), {size}	{count} 個片段或照片檔案，{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	噴槍
+	Buttons	按鈕
+	Drawing Tablets	繪圖板
+	Drawing Tablets…	繪圖板…
+	Eraser	橡皮擦
+	Hover	懸停
+	Jog/shuttle (HID)	飛梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 與控制裝置
+	MIDI & Control Devices…	MIDI 與控制裝置…
+	MIDI Timecode input	MIDI 時間碼輸入
+	MIDI Timecode output	MIDI 時間碼輸出
+	MIDI controller	MIDI 控制器
+	No MIDI or control device found.	找不到 MIDI 或控制裝置。
+	No drawing tablet found.	找不到繪圖板。
+	Pen	筆
+	Pressure	壓力
+	Puck (tablet mouse)	定位滑鼠 (繪圖板滑鼠)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	唯讀：CFA4 找到的 MIDI 控制器、飛梭/穿梭裝置與 MIDI 時間碼連接埠。它們在「控制介面」與「時間碼同步」頁面中設定。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	唯讀：系統回報的筆、噴槍與定位滑鼠。在 Wayland 下，繪圖板有時要在筆第一次接觸後才會出現。
+	Reading the input devices failed: {error}	讀取輸入裝置失敗：{error}
+	Receives	接收
+	Seat	座位
+	Sends	傳送
+	System ID	系統 ID
+	Tangential pressure	切向壓力
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	壓力曲線與筆按鈕屬於系統設定。CFA4 目前還沒有使用筆的功能，因此這裡沒有可設定的項目。
+	This device is set up on its own page.	此裝置在其專屬頁面中設定。
+	Tilt (X/Y)	傾斜 (X/Y)
+	Timecode Sync…	時間碼同步…
+	USB ID	USB ID
+	{count} control device(s) found	找到 {count} 個控制裝置
+	{count} tablet device(s)	{count} 個繪圖板裝置
+	{count} tablet device(s) found	找到 {count} 個繪圖板裝置
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	已插入相機記憶卡：{name}
+	Nothing	不執行任何動作
+	Notify	通知
+	Open the Media Browser	開啟媒體瀏覽器
+	When a camera card is inserted:	插入相機記憶卡時：
+# CFA4-SETTINGS-HW-006 K
+	Available as files	可作為檔案存取
+	No access	無存取權限
+	No access to {name}	無權存取 {name}
+	Product	產品
+	Protocol	協定
+	Reading the USB devices failed: {error}	讀取 USB 裝置失敗：{error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系統尚未將其掛載為檔案；在基於 GNOME 的桌面上，開啟檔案管理員即可掛載。
+	USB camera / phone (PTP/MTP)	USB 相機 / 手機 (PTP/MTP)
+	USB device {id}	USB 裝置 {id}
+	USB ids	USB ID
+	User access	使用者存取權限
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	您沒有 {node} 的存取權限。授予權限的 udev 規則由發行版的 {package} 套件提供；安裝後請拔下裝置再重新插入。
+	{count} USB camera(s) or phone(s) found	找到 {count} 台 USB 相機或手機
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	根據使用者回報，而非對這張卡本身的量測。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 不會安裝它。這是會修改系統開機、僅限 NVIDIA、採用 GPL-2.0-only 授權的核心模組。
+	Experimental	實驗性
+	GPU Unlock (information)	GPU Unlock（資訊）
+	GPU Unlock datasheet on System Settings (root)…	系統設定（root）中的 GPU Unlock 資料表…
+	GPU Unlock: {status}	GPU Unlock：{status}
+	Hardware-blocked	被硬體封鎖
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	筆電 GPU：當電腦在閒置時關閉 GPU，解鎖可能會消失。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	找不到 NVIDIA GPU。
+	Not supported	不支援
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	不在任何上游清單中。專業卡（RTX A 系列、資料中心）原本就以完整張量速率運作：沒有可解鎖的內容。
+	Partly works, not installable	部分可用，無法安裝
+	Reported	有回報
+	Snapshot of {date}: {sources}	{date} 的快照：{sources}
+	Source: {project} {version}, commit {commit}, licence {license}	來源：{project} {version}，提交 {commit}，授權 {license}
+	The module accepts this card, but there is no measurement or report.	模組接受此卡，但沒有量測或回報。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	上游僅在使用其專屬開關（{switch}）及該卡的確切 PCI 位址時才允許。
+	The upstream measured this exact card, stock and unlocked.	上游量測過這張卡本身，包括原廠狀態與解鎖狀態。
+	Untested	未測試
+	Upstream installation guides:	上游安裝指南：
+	Upstream measurement	上游量測
+	Watch list (not installable):	觀察清單（無法安裝）：
+	{project} (10de:{device}): {state}	{project} (10de:{device})：{state}

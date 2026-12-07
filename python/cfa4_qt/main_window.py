@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPlainTextEdit,
+    QPushButton,
     QTabBar,
     QTabWidget,
     QTextEdit,
@@ -492,6 +493,7 @@ class MainWindow(QMainWindow):
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
         self._tc_devices: dict[str, Any] = {}
         self.statusBar().addPermanentWidget(self.status_engine)
+        self._card_watch()
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -1490,11 +1492,28 @@ class MainWindow(QMainWindow):
         self.effects.search.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def toggle_full_screen(self) -> None:
-        """The header's Full screen: the window full screen, or back."""
+        """The header's Full screen: the window full screen, or back. It goes to the display chosen
+        in Settings ▸ Displays (``displays.fullscreenPlayback``, CFA4-SETTINGS-HW-004 R4); Auto, or
+        a display that is not connected, keeps the one the window is on."""
         if self.isFullScreen():
             self.showNormal()
-        else:
-            self.showFullScreen()
+            return
+
+        def go(name: Any = None, _b: Any = None) -> None:
+            self.full_screen_on(name if isinstance(name, str) else "auto")
+
+        self.engine.execute("prefs.get", {"key": "displays.fullscreenPlayback"}, on_reply=go, on_error=lambda _m: go())
+
+    def full_screen_on(self, display: str) -> None:
+        from PySide6.QtGui import QGuiApplication
+
+        screen = next((s for s in QGuiApplication.screens() if display != "auto" and s.name() == display), None)
+        if screen is not None and screen is not self.screen():
+            handle = self.windowHandle()
+            if handle is not None:
+                handle.setScreen(screen)
+            self.move(screen.geometry().topLeft())
+        self.showFullScreen()
 
     def _update_appearance_button(self) -> None:
         button = getattr(self, "appearance_button", None)
@@ -1916,7 +1935,7 @@ class MainWindow(QMainWindow):
         object name on that page (Window ▸ MIDI Monitor, Window ▸ Learn Assignments)."""
         self.refresh_timecode_devices()  # for the next opening too: the reply comes after this one
         dialog = PreferencesDialog(self, self.engine, page, devices=self.audio_devices, memory=self.memory_usage,
-                                   commands=self.surface_commands, section=section)
+                                   commands=self.surface_commands, section=section, browse=self.browse_to)
         dialog.applied.connect(self._settings_applied)
         dialog.finished.connect(self._settings_closed)
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -1924,6 +1943,59 @@ class MainWindow(QMainWindow):
         self.last_dialog = dialog
         dialog.open()
         return dialog
+
+    def browse_to(self, path: str) -> None:
+        """Show the Media Browser on ``path`` (Settings ▸ Cameras & Card Readers ▸ Open in Media Browser)."""
+        dock = self.docks.get("Media Browser")
+        if dock is not None:
+            dock.show()
+            dock.raise_()
+        self.media_browser.navigate({"path": path})
+
+    def _card_watch(self) -> None:
+        """A newly inserted camera card: ``cameras.onCardInserted`` (Settings ▸ Cameras & Card
+        Readers, CFA4-SETTINGS-HW-005 R5). Nothing is imported by itself."""
+        from .panels.settings_cameras import CardWatcher
+
+        self.card_open = QPushButton(tr("Open"), self)
+        self.card_open.setObjectName("status.cardOpen")
+        self.card_open.setFlat(True)
+        self.card_open.hide()
+        self.card_open.clicked.connect(self._open_card)
+        self.statusBar().insertPermanentWidget(0, self.card_open)
+        self._card_root = ""
+        self._card_hide = QTimer(self, singleShot=True, interval=15000)
+        self._card_hide.timeout.connect(self.card_open.hide)
+        self.card_watcher = CardWatcher(self)
+        self.card_watcher.inserted.connect(self.card_inserted)
+        self.card_watcher.start()
+
+    def card_inserted(self, root: str, title: str) -> None:
+        from .panels.settings_cameras import card_action
+
+        def go(result: Any = None, _b: Any = None) -> None:
+            value = result.get("value", result) if isinstance(result, dict) else result
+            self.on_card_inserted(card_action(value), root, title)
+
+        self.engine.execute("prefs.get", {"key": "cameras.onCardInserted"}, on_reply=go, on_error=lambda _m: go())
+
+    def on_card_inserted(self, action: str, root: str, title: str) -> None:
+        if action == "nothing":
+            return
+        self.events.log(fmt("Camera card inserted: {name}", name=title))
+        if action == "openMediaBrowser":
+            self.browse_to(root)
+            self.statusBar().showMessage(fmt("Camera card inserted: {name}", name=title), 6000)
+            return
+        self._card_root = root
+        self.statusBar().showMessage(fmt("Camera card inserted: {name}", name=title), 15000)
+        self.card_open.show()
+        self._card_hide.start()
+
+    def _open_card(self) -> None:
+        self.card_open.hide()
+        if self._card_root:
+            self.browse_to(self._card_root)
 
     def load_audio_output(self) -> None:
         """Play through Settings ▸ Audio Hardware ▸ Default Output (shared with egui)."""

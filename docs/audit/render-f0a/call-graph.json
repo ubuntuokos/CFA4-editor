@@ -1964,6 +1964,13 @@
   {
    "class": "job",
    "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Status"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-route",
    "kind": "struct",
    "module": "lib.rs",
    "name": "Task"
@@ -3408,6 +3415,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "CameraPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "Category"
   },
   {
@@ -3416,6 +3430,13 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "DeviceList"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "DisplayPrefs"
   },
   {
    "class": "other",
@@ -3542,6 +3563,13 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "Row"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "StoragePrefs"
   },
   {
    "class": "other",
@@ -6340,6 +6368,48 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Card"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Snapshot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Upstream"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Watch"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "WatchState"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "Device"
   },
@@ -6454,6 +6524,27 @@
    "kind": "struct",
    "module": "table.rs",
    "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCamera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCameras"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "usb.rs",
+   "name": "UsbProtocol"
   },
   {
    "class": "other",
@@ -7227,6 +7318,13 @@
   },
   {
    "class": "render",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Source"
+  },
+  {
+   "class": "render",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "capabilities.rs",
@@ -7987,7 +8085,17 @@
   },
   {
    "from": "cfa4-cli/settings_cmd.rs",
+   "item": "gpu_unlock",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
    "item": "probe",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "usb",
    "to": "cfa4-route"
   },
   {

@@ -5352,3 +5352,114 @@ export.summary	Low	lav
 	{count} file system(s) found	{count} filsystem(er) fundet
 	{free} free on the media cache disk	{free} ledig på mediecachens disk
 	{size} free	{size} ledig
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: den skærm, vinduet er på. En skærm, der ikke er tilsluttet, tæller som Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB eller {percent} % af disken, alt efter hvad der er størst.
+	Full-screen playback display:	Skærm til afspilning i fuld skærm:
+	Warn when free space is below:	Advar, når ledig plads er under:
+	{name} (not connected)	{name} (ikke tilsluttet)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Bag
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 optager endnu ikke fra kameraer: optagelse kommer med Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importerer intet af sig selv: vælg klippene i mediebrowseren.
+	Camera clips (CLIP)	Kameraklip (CLIP)
+	Camera folders	Kameramapper
+	Cameras & Card Readers	Kameraer og kortlæsere
+	Cameras & Card Readers…	Kameraer og kortlæsere…
+	External	Ekstern
+	Front	Front
+	No camera, capture card or camera card found.	Intet kamera, optagekort eller kamerakort fundet.
+	Open in Media Browser	Åbn i mediebrowseren
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- og videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Skrivebeskyttet: de kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 åbner intet kamera her.
+	Reading the cameras failed: {error}	Kunne ikke læse kameraerne: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Enheden er ikke længere tilsluttet.
+	The system reports no format.	Systemet rapporterer intet format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(er), {cards} kamerakort
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(er), {cards} kamerakort fundet
+	{cards} camera card(s) found	{cards} kamerakort fundet
+	{count} clip or photo file(s), {size}	{count} klip- eller fotofil(er), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knapper
+	Drawing Tablets	Tegneplader
+	Drawing Tablets…	Tegneplader…
+	Eraser	Viskelæder
+	Hover	Svæv
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- og styreenheder
+	MIDI & Control Devices…	MIDI- og styreenheder…
+	MIDI Timecode input	MIDI-tidskodeindgang
+	MIDI Timecode output	MIDI-tidskodeudgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Ingen MIDI- eller styreenhed fundet.
+	No drawing tablet found.	Ingen tegneplade fundet.
+	Pen	Pen
+	Pressure	Tryk
+	Puck (tablet mouse)	Puck (pladens mus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Skrivebeskyttet: de MIDI-controllere, jog/shuttle-enheder og MIDI-tidskodeporte, CFA4 fandt. De indstilles på siderne Kontroloverflader og Tidskodesynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Skrivebeskyttet: de penne, airbrushes og plade-pucks, systemet rapporterer. Under Wayland vises en plade nogle gange først, når pennen rører den første gang.
+	Reading the input devices failed: {error}	Kunne ikke læse inputenhederne: {error}
+	Receives	Modtager
+	Seat	Sæde
+	Sends	Sender
+	System ID	System-id
+	Tangential pressure	Tangentielt tryk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Trykkurven og penneknapperne er systemindstillinger. Ingen CFA4-funktion bruger endnu en pen, så der er intet at indstille her.
+	This device is set up on its own page.	Denne enhed indstilles på sin egen side.
+	Tilt (X/Y)	Hældning (X/Y)
+	Timecode Sync…	Tidskodesynkronisering…
+	USB ID	USB-id
+	{count} control device(s) found	{count} styreenhed(er) fundet
+	{count} tablet device(s)	{count} pladeenhed(er)
+	{count} tablet device(s) found	{count} pladeenhed(er) fundet
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort indsat: {name}
+	Nothing	Intet
+	Notify	Giv besked
+	Open the Media Browser	Åbn mediebrowseren
+	When a camera card is inserted:	Når et kamerakort indsættes:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tilgængelig som filer
+	No access	Ingen adgang
+	No access to {name}	Ingen adgang til {name}
+	Product	Produkt
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Læsning af USB-enhederne mislykkedes: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har ikke monteret den som filer; på GNOME-baserede skriveborde monteres den, når filhåndteringen åbnes.
+	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
+	USB device {id}	USB-enhed {id}
+	USB ids	USB-id'er
+	User access	Brugeradgang
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ikke adgang til {node}. Udev-reglen, der giver den, følger med distributionens pakke {package}; tag enheden ud og sæt den i igen efter installationen.
+	{count} USB camera(s) or phone(s) found	{count} USB-kamera(er) eller telefon(er) fundet
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baseret på brugerrapporter, ikke på en måling af netop dette kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerer ikke dette. Det er et kernemodul, der ændrer systemstarten, kun til NVIDIA, under GPL-2.0-only.
+	Experimental	Eksperimentel
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad for GPU Unlock under Systemindstillinger (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokeret af hardwaren
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bærbar GPU: oplåsningen kan gå tabt, når maskinen slukker GPU'en ved inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU fundet.
+	Not supported	Understøttes ikke
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Står ikke på nogen upstream-liste. Professionelle kort (RTX A-serien, datacenter) kører allerede med fuld tensorhastighed: der er intet at låse op.
+	Partly works, not installable	Virker delvist, kan ikke installeres
+	Reported	Rapporteret
+	Snapshot of {date}: {sources}	Øjebliksbillede fra {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kilde: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulet accepterer dette kort, men der findes ingen måling eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream tillader det kun med sin egen kontakt ({switch}) og kortets nøjagtige PCI-adresse.
+	The upstream measured this exact card, stock and unlocked.	Upstream har målt netop dette kort, fabriksindstillet og oplåst.
+	Untested	Ikke testet
+	Upstream installation guides:	Installationsvejledninger fra upstream:
+	Upstream measurement	Upstream-måling
+	Watch list (not installable):	Overvågningsliste (kan ikke installeres):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -5382,3 +5382,114 @@ export.summary	Low	alacsony
 	{count} file system(s) found	{count} fájlrendszer található
 	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
 	{size} free	{size} szabad
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Automatikus: az a kijelző, amelyen az ablak van. A nem csatlakoztatott kijelző Automatikusnak számít.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Automatikus: {gb} GB vagy a lemez {percent}%-a, amelyik nagyobb.
+	Full-screen playback display:	Teljes képernyős lejátszás kijelzője:
+	Warn when free space is below:	Figyelmeztetés, ha a szabad hely kevesebb, mint:
+	{name} (not connected)	{name} (nincs csatlakoztatva)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Hátsó
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	A CFA4 még nem rögzít kamerákról: a rögzítés a Live Studióval érkezik.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	A CFA4 magától semmit sem importál: a klipeket a Médiaböngészőben válaszd ki.
+	Camera clips (CLIP)	Kameraklipek (CLIP)
+	Camera folders	Kameramappák
+	Cameras & Card Readers	Kamerák és kártyaolvasók
+	Cameras & Card Readers…	Kamerák és kártyaolvasók…
+	External	Külső
+	Front	Elülső
+	No camera, capture card or camera card found.	Nem található kamera, rögzítőkártya vagy kamerakártya.
+	Open in Media Browser	Megnyitás a Médiaböngészőben
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fénykép- és videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Csak olvasható: a rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerakártyák. A CFA4 itt egyetlen kamerát sem nyit meg.
+	Reading the cameras failed: {error}	A kamerák beolvasása nem sikerült: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Az eszköz már nincs csatlakoztatva.
+	The system reports no format.	A rendszer nem jelent formátumot.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamerakártya
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamerakártya található
+	{cards} camera card(s) found	{cards} kamerakártya található
+	{count} clip or photo file(s), {size}	{count} klip- vagy fényképfájl, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Gombok
+	Drawing Tablets	Rajztáblák
+	Drawing Tablets…	Rajztáblák…
+	Eraser	Radír
+	Hover	Lebegés
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI és vezérlőeszközök
+	MIDI & Control Devices…	MIDI és vezérlőeszközök…
+	MIDI Timecode input	MIDI-időkód bemenet
+	MIDI Timecode output	MIDI-időkód kimenet
+	MIDI controller	MIDI-vezérlő
+	No MIDI or control device found.	Nem található MIDI- vagy vezérlőeszköz.
+	No drawing tablet found.	Nem található rajztábla.
+	Pen	Toll
+	Pressure	Nyomás
+	Puck (tablet mouse)	Puck (táblaegér)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
+	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
+	Receives	Fogad
+	Seat	Munkahely (seat)
+	Sends	Küld
+	System ID	Rendszer-azonosító
+	Tangential pressure	Érintőnyomás
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A nyomásgörbe és a toll gombjai rendszerbeállítások. A CFA4-ben még nincs tollat használó funkció, ezért itt nincs mit beállítani.
+	This device is set up on its own page.	Ez az eszköz a saját oldalán állítható be.
+	Tilt (X/Y)	Dőlés (X/Y)
+	Timecode Sync…	Időkód-szinkron…
+	USB ID	USB-azonosító
+	{count} control device(s) found	{count} vezérlőeszköz található
+	{count} tablet device(s)	{count} táblaeszköz
+	{count} tablet device(s) found	{count} táblaeszköz található
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakártya behelyezve: {name}
+	Nothing	Semmi
+	Notify	Értesítés
+	Open the Media Browser	A Médiaböngésző megnyitása
+	When a camera card is inserted:	Kamerakártya behelyezésekor:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Fájlként elérhető
+	No access	Nincs hozzáférés
+	No access to {name}	Nincs hozzáférés: {name}
+	Product	Termék
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
+	USB device {id}	USB-eszköz: {id}
+	USB ids	USB-azonosítók
+	User access	Felhasználói hozzáférés
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nincs hozzáférésed ehhez: {node}. A hozzáférést adó udev-szabályt a terjesztés {package} csomagja adja; telepítése után húzd ki, majd dugd vissza az eszközt.
+	{count} USB camera(s) or phone(s) found	{count} USB-fényképezőgép vagy telefon található
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Felhasználói jelentések alapján, nem ennek a kártyának a mérése szerint.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	A CFA4 ezt nem telepíti. Rendszerindítást módosító, csak NVIDIA-s, GPL-2.0-only kernelmodul.
+	Experimental	Kísérleti
+	GPU Unlock (information)	GPU Unlock (tájékoztatás)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock adatlap a Rendszerbeállítások (root) oldalon…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Hardveresen blokkolt
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: a feloldás elveszhet, ha a gép üresjáratban lekapcsolja a GPU-t.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nem található NVIDIA GPU.
+	Not supported	Nem támogatott
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Egyik upstream listán sem szerepel. A professzionális kártyák (RTX A-sorozat, adatközponti kártyák) gyárilag teljes tensor-sebességgel futnak: nincs mit feloldani.
+	Partly works, not installable	Részben működik, nem telepíthető
+	Reported	Jelentett
+	Snapshot of {date}: {sources}	Pillanatkép, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Forrás: {project} {version}, commit {commit}, licenc {license}
+	The module accepts this card, but there is no measurement or report.	A modul elfogadja ezt a kártyát, de nincs rá mérés vagy jelentés.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Az upstream csak a saját kapcsolójával ({switch}) és a kártya pontos PCI-címével engedi.
+	The upstream measured this exact card, stock and unlocked.	Az upstream pontosan ezt a kártyát mérte, gyári és feloldott állapotban.
+	Untested	Teszteletlen
+	Upstream installation guides:	Upstream telepítési leírások:
+	Upstream measurement	Upstream mérés
+	Watch list (not installable):	Figyelőlista (nem telepíthető):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -5352,3 +5352,114 @@ export.summary	Low	χαμηλή
 	{count} file system(s) found	Βρέθηκαν συστήματα αρχείων: {count}
 	{free} free on the media cache disk	{free} ελεύθερα στον δίσκο της κρυφής μνήμης πολυμέσων
 	{size} free	{size} ελεύθερα
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Αυτόματα: η οθόνη όπου βρίσκεται το παράθυρο. Μια μη συνδεδεμένη οθόνη μετρά ως Αυτόματα.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Αυτόματα: {gb} GB ή {percent} % του δίσκου, όποιο είναι μεγαλύτερο.
+	Full-screen playback display:	Οθόνη αναπαραγωγής σε πλήρη οθόνη:
+	Warn when free space is below:	Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από:
+	{name} (not connected)	{name} (μη συνδεδεμένη)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Πίσω
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	Το CFA4 δεν εγγράφει ακόμη από κάμερες: η εγγραφή θα έρθει με το Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	Το CFA4 δεν εισάγει τίποτα μόνο του: επιλέξτε τα κλιπ στο Πρόγραμμα περιήγησης πολυμέσων.
+	Camera clips (CLIP)	Κλιπ κάμερας (CLIP)
+	Camera folders	Φάκελοι κάμερας
+	Cameras & Card Readers	Κάμερες και αναγνώστες καρτών
+	Cameras & Card Readers…	Κάμερες και αναγνώστες καρτών…
+	External	Εξωτερική
+	Front	Μπροστά
+	No camera, capture card or camera card found.	Δεν βρέθηκε κάμερα, κάρτα λήψης ή κάρτα κάμερας.
+	Open in Media Browser	Άνοιγμα στο Πρόγραμμα περιήγησης πολυμέσων
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Φωτογραφική και βιντεοκάμερα (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Μόνο για ανάγνωση: οι κάμερες και οι κάρτες λήψης που αναφέρει το σύστημα και οι συνδεδεμένες κάρτες κάμερας. Το CFA4 δεν ανοίγει εδώ καμία κάμερα.
+	Reading the cameras failed: {error}	Η ανάγνωση των καμερών απέτυχε: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Η συσκευή δεν είναι πλέον συνδεδεμένη.
+	The system reports no format.	Το σύστημα δεν αναφέρει καμία μορφή.
+	{cameras} camera(s), {cards} camera card(s)	Κάμερες: {cameras}, κάρτες κάμερας: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Βρέθηκαν κάμερες: {cameras}, κάρτες κάμερας: {cards}
+	{cards} camera card(s) found	Βρέθηκαν κάρτες κάμερας: {cards}
+	{count} clip or photo file(s), {size}	Αρχεία κλιπ ή φωτογραφιών: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Αερογράφος
+	Buttons	Κουμπιά
+	Drawing Tablets	Ταμπλέτες σχεδίασης
+	Drawing Tablets…	Ταμπλέτες σχεδίασης…
+	Eraser	Γόμα
+	Hover	Αιώρηση
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Συσκευές MIDI και ελέγχου
+	MIDI & Control Devices…	Συσκευές MIDI και ελέγχου…
+	MIDI Timecode input	Είσοδος χρονοκώδικα MIDI
+	MIDI Timecode output	Έξοδος χρονοκώδικα MIDI
+	MIDI controller	Ελεγκτής MIDI
+	No MIDI or control device found.	Δεν βρέθηκε συσκευή MIDI ή ελέγχου.
+	No drawing tablet found.	Δεν βρέθηκε ταμπλέτα σχεδίασης.
+	Pen	Γραφίδα
+	Pressure	Πίεση
+	Puck (tablet mouse)	Puck (ποντίκι ταμπλέτας)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Μόνο για ανάγνωση: οι ελεγκτές MIDI, οι συσκευές jog/shuttle και οι θύρες χρονοκώδικα MIDI που βρήκε το CFA4. Ρυθμίζονται στις σελίδες Επιφάνειες ελέγχου και Συγχρονισμός χρονοκώδικα.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Μόνο για ανάγνωση: οι γραφίδες, οι αερογράφοι και τα ποντίκια ταμπλέτας που αναφέρει το σύστημα. Στο Wayland μια ταμπλέτα μερικές φορές εμφανίζεται μόνο αφού την αγγίξει πρώτα η γραφίδα.
+	Reading the input devices failed: {error}	Η ανάγνωση των συσκευών εισόδου απέτυχε: {error}
+	Receives	Λαμβάνει
+	Seat	Θέση
+	Sends	Στέλνει
+	System ID	Αναγνωριστικό συστήματος
+	Tangential pressure	Εφαπτομενική πίεση
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Η καμπύλη πίεσης και τα κουμπιά της γραφίδας είναι ρυθμίσεις συστήματος. Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη γραφίδα, οπότε εδώ δεν υπάρχει τίποτα να ρυθμιστεί.
+	This device is set up on its own page.	Αυτή η συσκευή ρυθμίζεται στη δική της σελίδα.
+	Tilt (X/Y)	Κλίση (X/Y)
+	Timecode Sync…	Συγχρονισμός χρονοκώδικα…
+	USB ID	Αναγνωριστικό USB
+	{count} control device(s) found	Βρέθηκαν συσκευές ελέγχου: {count}
+	{count} tablet device(s)	Συσκευές ταμπλέτας: {count}
+	{count} tablet device(s) found	Βρέθηκαν συσκευές ταμπλέτας: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Τοποθετήθηκε κάρτα κάμερας: {name}
+	Nothing	Τίποτα
+	Notify	Ειδοποίηση
+	Open the Media Browser	Άνοιγμα του προγράμματος περιήγησης πολυμέσων
+	When a camera card is inserted:	Όταν τοποθετείται κάρτα κάμερας:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Διαθέσιμο ως αρχεία
+	No access	Χωρίς πρόσβαση
+	No access to {name}	Χωρίς πρόσβαση στο {name}
+	Product	Προϊόν
+	Protocol	Πρωτόκολλο
+	Reading the USB devices failed: {error}	Η ανάγνωση των συσκευών USB απέτυχε: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν το προσάρτησε ως αρχεία· στα περιβάλλοντα που βασίζονται στο GNOME, το άνοιγμα της διαχείρισης αρχείων το προσαρτά.
+	USB camera / phone (PTP/MTP)	Κάμερα / τηλέφωνο USB (PTP/MTP)
+	USB device {id}	Συσκευή USB {id}
+	USB ids	Αναγνωριστικά USB
+	User access	Πρόσβαση χρήστη
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Δεν έχετε πρόσβαση στο {node}. Ο κανόνας udev που τη δίνει έρχεται με το πακέτο {package} της διανομής· μετά την εγκατάσταση, αποσυνδέστε τη συσκευή και συνδέστε την ξανά.
+	{count} USB camera(s) or phone(s) found	Βρέθηκαν κάμερες ή τηλέφωνα USB: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Με βάση αναφορές χρηστών, όχι μέτρηση αυτής ακριβώς της κάρτας.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	Το CFA4 δεν το εγκαθιστά. Είναι λειτουργική μονάδα πυρήνα GPL-2.0-only μόνο για NVIDIA, που αλλάζει την εκκίνηση.
+	Experimental	Πειραματικό
+	GPU Unlock (information)	GPU Unlock (πληροφορίες)
+	GPU Unlock datasheet on System Settings (root)…	Φύλλο δεδομένων GPU Unlock στις Ρυθμίσεις συστήματος (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Αποκλεισμένο από το υλικό
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU φορητού: το ξεκλείδωμα μπορεί να χαθεί όταν ο υπολογιστής απενεργοποιεί τη GPU σε αδράνεια.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Δεν βρέθηκε GPU NVIDIA.
+	Not supported	Δεν υποστηρίζεται
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Δεν υπάρχει σε καμία λίστα του αρχικού έργου. Οι επαγγελματικές κάρτες (σειρά RTX A, κέντρα δεδομένων) λειτουργούν ήδη με πλήρη ταχύτητα τανυστών: δεν υπάρχει κάτι να ξεκλειδωθεί.
+	Partly works, not installable	Λειτουργεί εν μέρει, δεν εγκαθίσταται
+	Reported	Αναφερθέν
+	Snapshot of {date}: {sources}	Στιγμιότυπο της {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Πηγή: {project} {version}, commit {commit}, άδεια {license}
+	The module accepts this card, but there is no measurement or report.	Η λειτουργική μονάδα δέχεται αυτήν την κάρτα, αλλά δεν υπάρχει μέτρηση ή αναφορά.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Το αρχικό έργο το επιτρέπει μόνο με δικό του διακόπτη ({switch}) και την ακριβή διεύθυνση PCI της κάρτας.
+	The upstream measured this exact card, stock and unlocked.	Το αρχικό έργο μέτρησε αυτήν ακριβώς την κάρτα, εργοστασιακή και ξεκλειδωμένη.
+	Untested	Μη δοκιμασμένο
+	Upstream installation guides:	Οδηγοί εγκατάστασης του αρχικού έργου:
+	Upstream measurement	Μέτρηση του αρχικού έργου
+	Watch list (not installable):	Λίστα παρακολούθησης (δεν εγκαθίσταται):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

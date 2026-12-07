@@ -52,9 +52,12 @@ from .. import theme
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
+from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
+from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 
 LIST_W = 216
@@ -91,6 +94,9 @@ MENU = (
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
+    (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
+    (TABLETS_PAGE, N_("Drawing Tablets…")),
+    (MIDI_PAGE, N_("MIDI & Control Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
@@ -365,7 +371,10 @@ class PreferencesDialog(QDialog):
     def __init__(self, parent: QWidget | None, engine: Any, page: str = "general",
                  devices: Callable[[], dict[str, Any]] | None = None, memory: Callable[[], int] | None = None,
                  commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
-                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None) -> None:
+                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
+                 video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
+                 gvfs: Callable[[], list[str]] | None = None,
+                 browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -392,6 +401,17 @@ class PreferencesDialog(QDialog):
         # Displays and Storage Devices: Qt's screens and mounted volumes (CFA4-SETTINGS-HW-004)
         self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
         self.local.open_page = self.select_page
+        self.local.set_value = lambda k, v: self.set_value(k, v)
+        # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
+        self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots, engine,
+                                   **({"gvfs_fn": gvfs} if gvfs is not None else {}))
+        self.cameras.browse = browse
+        self.cameras.set_value = lambda k, v: self.set_value(k, v)
+        self.cameras.value = self.local.value
+        # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
+        self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
+        self.midi.open_page = self.select_page
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
@@ -540,7 +560,7 @@ class PreferencesDialog(QDialog):
     def _hardware_changed(self, page: str) -> None:
         """A report for ``page`` arrived (or failed): redraw it if it is the one shown, or a page
         that shows it too (the Overview; Accelerators shows the root page's findings)."""
-        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set())
+        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set()) | ({SYSTEM_PAGE} if page == ACCELERATORS_PAGE else set())
         if self.page in shows and self.ready:
             self._build_page()
 
@@ -548,6 +568,8 @@ class PreferencesDialog(QDialog):
         self.hardware.load(ACCELERATORS_PAGE)
         self.local.load(DISPLAYS_PAGE)
         self.local.load(STORAGE_PAGE)
+        self.cameras.load(CAMERAS_PAGE)
+        self.tablets.load(TABLETS_PAGE)
         self.hardware.load(DECODING_PAGE)
         self.system.load()
         if self.overview_surfaces is not None or self._overview_asked:
@@ -574,8 +596,13 @@ class PreferencesDialog(QDialog):
         self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
         self.hardware.load(page)
         self.local.load(page)
+        self.cameras.load(page)
+        self.tablets.load(page)
+        self.midi.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
+        if page == SYSTEM_PAGE:
+            self.hardware.load(ACCELERATORS_PAGE)  # the GPU Unlock section reads hardware.inventory
         if page == OVERVIEW_PAGE:
             self._load_overview()
         self._build_page()
@@ -960,13 +987,31 @@ class PreferencesDialog(QDialog):
         if name == "codecs":
             return self.hardware.codecs_section(parent)
         if name == "system":
-            return self.system.page(parent, _label)
+            page = self.system.page(parent, _label)
+            # GPU Unlock (information), read-only, from hardware.inventory (CFA4-SETTINGS-HW-007 L2)
+            section = gpu_unlock_section(parent, self.hardware.hardware)
+            if section is None:
+                return page
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            page.setParent(box)
+            col.addWidget(page)
+            section.setParent(box)
+            col.addWidget(section)
+            return box
         if name == "overview":
             return overview(parent, self, _label)
         if name == DISPLAYS_PAGE:
             return self.local.displays_page(parent, _label)
         if name == STORAGE_PAGE:
             return self.local.storage_page(parent, _label)
+        if name == CAMERAS_PAGE:
+            return self.cameras.page(parent, _label)
+        if name == TABLETS_PAGE:
+            return self.tablets.page(parent, _label)
+        if name == MIDI_PAGE:
+            return self.midi.page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":

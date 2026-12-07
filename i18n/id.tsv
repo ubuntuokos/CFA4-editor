@@ -5358,3 +5358,114 @@
 	{count} file system(s) found	{count} sistem berkas ditemukan
 	{free} free on the media cache disk	{free} kosong di disk cache media
 	{size} free	{size} kosong
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatis: layar tempat jendela berada. Layar yang tidak tersambung dihitung sebagai Otomatis.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatis: {gb} GB atau {percent}% dari disk, mana yang lebih besar.
+	Full-screen playback display:	Layar untuk pemutaran layar penuh:
+	Warn when free space is below:	Peringatkan jika ruang kosong di bawah:
+	{name} (not connected)	{name} (tidak tersambung)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Belakang
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 belum merekam dari kamera: perekaman hadir bersama Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 tidak mengimpor apa pun dengan sendirinya: pilih klip di Peramban Media.
+	Camera clips (CLIP)	Klip kamera (CLIP)
+	Camera folders	Folder kamera
+	Cameras & Card Readers	Kamera dan pembaca kartu
+	Cameras & Card Readers…	Kamera dan pembaca kartu…
+	External	Eksternal
+	Front	Depan
+	No camera, capture card or camera card found.	Tidak ada kamera, kartu tangkap, atau kartu kamera yang ditemukan.
+	Open in Media Browser	Buka di Peramban Media
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Kamera foto dan video (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Hanya-baca: kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak membuka kamera apa pun di sini.
+	Reading the cameras failed: {error}	Gagal membaca kamera: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Perangkat tidak lagi tersambung.
+	The system reports no format.	Sistem tidak melaporkan format apa pun.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kartu kamera
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kartu kamera ditemukan
+	{cards} camera card(s) found	{cards} kartu kamera ditemukan
+	{count} clip or photo file(s), {size}	{count} berkas klip atau foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tombol
+	Drawing Tablets	Tablet gambar
+	Drawing Tablets…	Tablet gambar…
+	Eraser	Penghapus
+	Hover	Melayang
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Perangkat MIDI dan kontrol
+	MIDI & Control Devices…	Perangkat MIDI dan kontrol…
+	MIDI Timecode input	Masukan kode waktu MIDI
+	MIDI Timecode output	Keluaran kode waktu MIDI
+	MIDI controller	Pengontrol MIDI
+	No MIDI or control device found.	Tidak ada perangkat MIDI atau kontrol yang ditemukan.
+	No drawing tablet found.	Tidak ada tablet gambar yang ditemukan.
+	Pen	Pena
+	Pressure	Tekanan
+	Puck (tablet mouse)	Puck (tetikus tablet)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Hanya-baca: pengontrol MIDI, perangkat jog/shuttle, dan port kode waktu MIDI yang ditemukan CFA4. Semuanya diatur di halaman Permukaan Kontrol dan Sinkronisasi Kode Waktu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Hanya-baca: pena, airbrush, dan puck tablet yang dilaporkan sistem. Di Wayland, tablet kadang baru muncul setelah pena pertama kali menyentuhnya.
+	Reading the input devices failed: {error}	Gagal membaca perangkat masukan: {error}
+	Receives	Menerima
+	Seat	Seat
+	Sends	Mengirim
+	System ID	ID sistem
+	Tangential pressure	Tekanan tangensial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kurva tekanan dan tombol pena adalah pengaturan sistem. Belum ada fitur CFA4 yang memakai pena, jadi tidak ada yang perlu diatur di sini.
+	This device is set up on its own page.	Perangkat ini diatur di halamannya sendiri.
+	Tilt (X/Y)	Kemiringan (X/Y)
+	Timecode Sync…	Sinkronisasi Kode Waktu…
+	USB ID	ID USB
+	{count} control device(s) found	{count} perangkat kontrol ditemukan
+	{count} tablet device(s)	{count} perangkat tablet
+	{count} tablet device(s) found	{count} perangkat tablet ditemukan
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kartu kamera dimasukkan: {name}
+	Nothing	Tidak ada
+	Notify	Beri tahu
+	Open the Media Browser	Buka Peramban Media
+	When a camera card is inserted:	Saat kartu kamera dimasukkan:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tersedia sebagai berkas
+	No access	Tidak ada akses
+	No access to {name}	Tidak ada akses ke {name}
+	Product	Produk
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Gagal membaca perangkat USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem belum mengaitnya sebagai berkas; di desktop berbasis GNOME, membuka pengelola berkas akan mengaitnya.
+	USB camera / phone (PTP/MTP)	Kamera / ponsel USB (PTP/MTP)
+	USB device {id}	Perangkat USB {id}
+	USB ids	ID USB
+	User access	Akses pengguna
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Anda tidak memiliki akses ke {node}. Aturan udev yang memberikannya disertakan dalam paket {package} distribusi; setelah memasangnya, cabut perangkat lalu colokkan kembali.
+	{count} USB camera(s) or phone(s) found	{count} kamera atau ponsel USB ditemukan
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Berdasarkan laporan pengguna, bukan pengukuran kartu ini secara khusus.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 tidak memasang ini. Ini adalah modul kernel GPL-2.0-only khusus NVIDIA yang mengubah proses boot.
+	Experimental	Eksperimental
+	GPU Unlock (information)	GPU Unlock (informasi)
+	GPU Unlock datasheet on System Settings (root)…	Lembar data GPU Unlock di Pengaturan Sistem (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Diblokir perangkat keras
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptop: buka kunci dapat hilang saat mesin mematikan GPU ketika menganggur.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Tidak ada GPU NVIDIA yang ditemukan.
+	Not supported	Tidak didukung
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Tidak ada di daftar upstream mana pun. Kartu profesional (seri RTX A, pusat data) sudah berjalan dengan laju tensor penuh: tidak ada yang perlu dibuka.
+	Partly works, not installable	Berfungsi sebagian, tidak dapat dipasang
+	Reported	Dilaporkan
+	Snapshot of {date}: {sources}	Snapshot {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Sumber: {project} {version}, commit {commit}, lisensi {license}
+	The module accepts this card, but there is no measurement or report.	Modul menerima kartu ini, tetapi tidak ada pengukuran atau laporan.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream hanya mengizinkannya dengan sakelarnya sendiri ({switch}) dan alamat PCI kartu yang tepat.
+	The upstream measured this exact card, stock and unlocked.	Upstream mengukur kartu ini secara khusus, standar dan terbuka.
+	Untested	Belum diuji
+	Upstream installation guides:	Panduan pemasangan upstream:
+	Upstream measurement	Pengukuran upstream
+	Watch list (not installable):	Daftar pantauan (tidak dapat dipasang):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

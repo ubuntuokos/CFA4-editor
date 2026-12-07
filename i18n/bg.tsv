@@ -5353,3 +5353,114 @@ export.summary	Low	ниско
 	{count} file system(s) found	Намерени файлови системи: {count}
 	{free} free on the media cache disk	{free} свободно на диска на медийния кеш
 	{size} free	{size} свободно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: екранът, на който е прозорецът. Несвързан екран се смята за „Авто“.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} GB или {percent} % от диска, което е по-голямо.
+	Full-screen playback display:	Екран за възпроизвеждане на цял екран:
+	Warn when free space is below:	Предупреждение, когато свободното място е под:
+	{name} (not connected)	{name} (не е свързан)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Задна
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 все още не записва от камери: записът ще дойде с Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 не импортира нищо сам: изберете клиповете в медийния браузър.
+	Camera clips (CLIP)	Клипове от камера (CLIP)
+	Camera folders	Папки на камерата
+	Cameras & Card Readers	Камери и четци на карти
+	Cameras & Card Readers…	Камери и четци на карти…
+	External	Външна
+	Front	Предна
+	No camera, capture card or camera card found.	Не е намерена камера, карта за заснемане или карта от камера.
+	Open in Media Browser	Отваряне в медийния браузър
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото- и видеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Само за четене: камерите и картите за заснемане, които системата съобщава, и свързаните карти от камери. CFA4 не отваря тук никаква камера.
+	Reading the cameras failed: {error}	Неуспешно четене на камерите: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Устройството вече не е свързано.
+	The system reports no format.	Системата не съобщава формат.
+	{cameras} camera(s), {cards} camera card(s)	Камери: {cameras}, карти от камери: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Намерени камери: {cameras}, карти от камери: {cards}
+	{cards} camera card(s) found	Намерени карти от камери: {cards}
+	{count} clip or photo file(s), {size}	Файлове с клипове или снимки: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Бутони
+	Drawing Tablets	Графични таблети
+	Drawing Tablets…	Графични таблети…
+	Eraser	Гумичка
+	Hover	Задържане над повърхността
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и управляващи устройства
+	MIDI & Control Devices…	MIDI и управляващи устройства…
+	MIDI Timecode input	Вход за MIDI времеви код
+	MIDI Timecode output	Изход за MIDI времеви код
+	MIDI controller	MIDI контролер
+	No MIDI or control device found.	Не е намерено MIDI или управляващо устройство.
+	No drawing tablet found.	Не е намерен графичен таблет.
+	Pen	Писалка
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (мишка за таблет)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Само за четене: MIDI контролерите, jog/shuttle устройствата и портовете за MIDI времеви код, които CFA4 намери. Настройват се на страниците „Контролни повърхности“ и „Синхронизация на времеви код“.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Само за четене: писалките, аерографите и мишките за таблет, които системата съобщава. Под Wayland таблетът понякога се появява едва след първото докосване с писалката.
+	Reading the input devices failed: {error}	Неуспешно четене на входните устройства: {error}
+	Receives	Приема
+	Seat	Работно място
+	Sends	Изпраща
+	System ID	Системен идентификатор
+	Tangential pressure	Тангенциален натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривата на натиска и бутоните на писалката са системни настройки. Никоя функция на CFA4 още не използва писалка, затова тук няма какво да се настрои.
+	This device is set up on its own page.	Това устройство се настройва на собствената си страница.
+	Tilt (X/Y)	Наклон (X/Y)
+	Timecode Sync…	Синхронизация на времеви код…
+	USB ID	USB идентификатор
+	{count} control device(s) found	Намерени управляващи устройства: {count}
+	{count} tablet device(s)	Устройства на таблет: {count}
+	{count} tablet device(s) found	Намерени устройства на таблет: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Поставена карта на камера: {name}
+	Nothing	Нищо
+	Notify	Известяване
+	Open the Media Browser	Отваряне на медийния браузър
+	When a camera card is inserted:	При поставяне на карта на камера:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Достъпно като файлове
+	No access	Няма достъп
+	No access to {name}	Няма достъп до {name}
+	Product	Продукт
+	Protocol	Протокол
+	Reading the USB devices failed: {error}	Четенето на USB устройствата не бе успешно: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Системата не го е монтирала като файлове; в средите, базирани на GNOME, отварянето на файловия мениджър го монтира.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB устройство {id}
+	USB ids	USB идентификатори
+	User access	Потребителски достъп
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Нямате достъп до {node}. Правилото на udev, което го дава, идва с пакета {package} на дистрибуцията; след инсталирането му извадете устройството и го включете отново.
+	{count} USB camera(s) or phone(s) found	Намерени USB камери или телефони: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Въз основа на доклади от потребители, а не на измерване точно на тази карта.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 не инсталира това. Това е модул на ядрото GPL-2.0-only само за NVIDIA, който променя зареждането на системата.
+	Experimental	Експериментално
+	GPU Unlock (information)	GPU Unlock (информация)
+	GPU Unlock datasheet on System Settings (root)…	Информационен лист за GPU Unlock в Системни настройки (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Блокирано от хардуера
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU на лаптоп: отключването може да се загуби, когато машината изключи GPU при бездействие.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Не е открит GPU NVIDIA.
+	Not supported	Не се поддържа
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Не е в нито един списък на изходния проект. Професионалните карти (серия RTX A, центрове за данни) вече работят с пълна тензорна скорост: няма какво да се отключва.
+	Partly works, not installable	Работи частично, не може да се инсталира
+	Reported	Докладвано
+	Snapshot of {date}: {sources}	Снимка от {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Източник: {project} {version}, commit {commit}, лиценз {license}
+	The module accepts this card, but there is no measurement or report.	Модулът приема тази карта, но няма измерване или доклад.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Изходният проект го позволява само със собствен превключвател ({switch}) и точния PCI адрес на картата.
+	The upstream measured this exact card, stock and unlocked.	Изходният проект е измерил точно тази карта, фабрична и отключена.
+	Untested	Непроверено
+	Upstream installation guides:	Ръководства за инсталиране от изходния проект:
+	Upstream measurement	Измерване от изходния проект
+	Watch list (not installable):	Списък за наблюдение (не може да се инсталира):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

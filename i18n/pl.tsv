@@ -5350,3 +5350,114 @@ export.summary	Low	niska
 	{count} file system(s) found	Znalezione systemy plików: {count}
 	{free} free on the media cache disk	{free} wolne na dysku pamięci podręcznej multimediów
 	{size} free	{size} wolne
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekran, na którym jest okno. Niepodłączony ekran liczy się jako Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB lub {percent}% dysku, zależnie od tego, co większe.
+	Full-screen playback display:	Ekran odtwarzania pełnoekranowego:
+	Warn when free space is below:	Ostrzegaj, gdy wolnego miejsca jest mniej niż:
+	{name} (not connected)	{name} (niepodłączony)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Tylna
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 nie nagrywa jeszcze z kamer: nagrywanie pojawi się w Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 niczego nie importuje samo: wybierz klipy w przeglądarce multimediów.
+	Camera clips (CLIP)	Klipy z kamery (CLIP)
+	Camera folders	Foldery kamery
+	Cameras & Card Readers	Kamery i czytniki kart
+	Cameras & Card Readers…	Kamery i czytniki kart…
+	External	Zewnętrzna
+	Front	Przednia
+	No camera, capture card or camera card found.	Nie znaleziono kamery, karty przechwytującej ani karty z kamery.
+	Open in Media Browser	Otwórz w przeglądarce multimediów
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Aparat i kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Tylko do odczytu: kamery i karty przechwytujące zgłaszane przez system oraz podłączone karty z kamer. CFA4 nie otwiera tu żadnej kamery.
+	Reading the cameras failed: {error}	Nie udało się odczytać kamer: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Urządzenie nie jest już podłączone.
+	The system reports no format.	System nie zgłasza żadnego formatu.
+	{cameras} camera(s), {cards} camera card(s)	Kamery: {cameras}, karty z kamer: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Znaleziono kamery: {cameras}, karty z kamer: {cards}
+	{cards} camera card(s) found	Znalezione karty z kamer: {cards}
+	{count} clip or photo file(s), {size}	Pliki klipów lub zdjęć: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograf
+	Buttons	Przyciski
+	Drawing Tablets	Tablety graficzne
+	Drawing Tablets…	Tablety graficzne…
+	Eraser	Gumka
+	Hover	Zawis
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Urządzenia MIDI i sterujące
+	MIDI & Control Devices…	Urządzenia MIDI i sterujące…
+	MIDI Timecode input	Wejście kodu czasowego MIDI
+	MIDI Timecode output	Wyjście kodu czasowego MIDI
+	MIDI controller	Kontroler MIDI
+	No MIDI or control device found.	Nie znaleziono urządzenia MIDI ani sterującego.
+	No drawing tablet found.	Nie znaleziono tabletu graficznego.
+	Pen	Pióro
+	Pressure	Nacisk
+	Puck (tablet mouse)	Puck (mysz tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Tylko do odczytu: kontrolery MIDI, urządzenia jog/shuttle i porty kodu czasowego MIDI znalezione przez CFA4. Konfiguruje się je na stronach Powierzchnie sterujące i Synchronizacja kodu czasowego.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Tylko do odczytu: pióra, aerografy i pucki zgłaszane przez system. W Waylandzie tablet czasem pojawia się dopiero po pierwszym dotknięciu piórem.
+	Reading the input devices failed: {error}	Nie udało się odczytać urządzeń wejściowych: {error}
+	Receives	Odbiera
+	Seat	Stanowisko
+	Sends	Wysyła
+	System ID	Identyfikator systemowy
+	Tangential pressure	Nacisk styczny
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Krzywa nacisku i przyciski pióra to ustawienia systemowe. Żadna funkcja CFA4 nie używa jeszcze pióra, więc nie ma tu nic do ustawienia.
+	This device is set up on its own page.	To urządzenie konfiguruje się na jego własnej stronie.
+	Tilt (X/Y)	Nachylenie (X/Y)
+	Timecode Sync…	Synchronizacja kodu czasowego…
+	USB ID	Identyfikator USB
+	{count} control device(s) found	Znalezione urządzenia sterujące: {count}
+	{count} tablet device(s)	Urządzenia tabletu: {count}
+	{count} tablet device(s) found	Znalezione urządzenia tabletu: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Włożono kartę aparatu: {name}
+	Nothing	Nic
+	Notify	Powiadom
+	Open the Media Browser	Otwórz przeglądarkę multimediów
+	When a camera card is inserted:	Po włożeniu karty aparatu:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostępne jako pliki
+	No access	Brak dostępu
+	No access to {name}	Brak dostępu do {name}
+	Product	Produkt
+	Protocol	Protokół
+	Reading the USB devices failed: {error}	Odczyt urządzeń USB nie powiódł się: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	System nie zamontował go jako plików; w środowiskach opartych na GNOME otwarcie menedżera plików je montuje.
+	USB camera / phone (PTP/MTP)	Aparat / telefon USB (PTP/MTP)
+	USB device {id}	Urządzenie USB {id}
+	USB ids	Identyfikatory USB
+	User access	Dostęp użytkownika
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nie masz dostępu do {node}. Regułę udev, która go przyznaje, dostarcza pakiet {package} dystrybucji; po jego instalacji odłącz urządzenie i podłącz je ponownie.
+	{count} USB camera(s) or phone(s) found	Znaleziono aparaty lub telefony USB: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na podstawie zgłoszeń użytkowników, a nie pomiaru tej konkretnej karty.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 tego nie instaluje. To moduł jądra GPL-2.0-only tylko dla NVIDIA, który zmienia uruchamianie systemu.
+	Experimental	Eksperymentalne
+	GPU Unlock (information)	GPU Unlock (informacje)
+	GPU Unlock datasheet on System Settings (root)…	Karta danych GPU Unlock w Ustawieniach systemowych (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Zablokowane sprzętowo
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptopa: odblokowanie może zostać utracone, gdy komputer wyłączy GPU w stanie bezczynności.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nie znaleziono GPU NVIDIA.
+	Not supported	Nieobsługiwane
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nie ma na żadnej liście upstream. Karty profesjonalne (seria RTX A, centra danych) już działają z pełną szybkością tensorową: nie ma czego odblokowywać.
+	Partly works, not installable	Działa częściowo, nie do zainstalowania
+	Reported	Zgłoszone
+	Snapshot of {date}: {sources}	Migawka z {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Źródło: {project} {version}, commit {commit}, licencja {license}
+	The module accepts this card, but there is no measurement or report.	Moduł akceptuje tę kartę, ale nie ma pomiaru ani zgłoszenia.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream zezwala na to tylko z własnym przełącznikiem ({switch}) i dokładnym adresem PCI karty.
+	The upstream measured this exact card, stock and unlocked.	Upstream zmierzył dokładnie tę kartę, fabrycznie i po odblokowaniu.
+	Untested	Nieprzetestowane
+	Upstream installation guides:	Instrukcje instalacji upstream:
+	Upstream measurement	Pomiar upstream
+	Watch list (not installable):	Lista obserwowanych (nie do zainstalowania):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

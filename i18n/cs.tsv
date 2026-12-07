@@ -5350,3 +5350,114 @@ export.summary	Low	nízká
 	{count} file system(s) found	Nalezené souborové systémy: {count}
 	{free} free on the media cache disk	{free} volných na disku mezipaměti médií
 	{size} free	{size} volných
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: displej, na kterém je okno. Nepřipojený displej se počítá jako Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB nebo {percent} % disku, podle toho, co je víc.
+	Full-screen playback display:	Displej pro přehrávání na celou obrazovku:
+	Warn when free space is below:	Upozornit, když je volného místa méně než:
+	{name} (not connected)	{name} (nepřipojen)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Zadní
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 zatím nenahrává z kamer: nahrávání přijde s Live Studiem.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 nic neimportuje samo: klipy vyberte v prohlížeči médií.
+	Camera clips (CLIP)	Klipy z kamery (CLIP)
+	Camera folders	Složky kamery
+	Cameras & Card Readers	Kamery a čtečky karet
+	Cameras & Card Readers…	Kamery a čtečky karet…
+	External	Externí
+	Front	Přední
+	No camera, capture card or camera card found.	Nenalezena žádná kamera, záznamová karta ani karta z kamery.
+	Open in Media Browser	Otevřít v prohlížeči médií
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fotoaparát a videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Jen pro čtení: kamery a záznamové karty hlášené systémem a připojené karty z kamer. CFA4 zde neotevírá žádnou kameru.
+	Reading the cameras failed: {error}	Čtení kamer selhalo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Zařízení již není připojeno.
+	The system reports no format.	Systém nehlásí žádný formát.
+	{cameras} camera(s), {cards} camera card(s)	Kamery: {cameras}, karty z kamer: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Nalezeno kamer: {cameras}, karet z kamer: {cards}
+	{cards} camera card(s) found	Nalezeno karet z kamer: {cards}
+	{count} clip or photo file(s), {size}	Souborů klipů nebo fotografií: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tlačítka
+	Drawing Tablets	Grafické tablety
+	Drawing Tablets…	Grafické tablety…
+	Eraser	Guma
+	Hover	Vznášení
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Zařízení MIDI a ovládací zařízení
+	MIDI & Control Devices…	Zařízení MIDI a ovládací zařízení…
+	MIDI Timecode input	Vstup časového kódu MIDI
+	MIDI Timecode output	Výstup časového kódu MIDI
+	MIDI controller	MIDI ovladač
+	No MIDI or control device found.	Nenalezeno žádné zařízení MIDI ani ovládací zařízení.
+	No drawing tablet found.	Nenalezen žádný grafický tablet.
+	Pen	Pero
+	Pressure	Tlak
+	Puck (tablet mouse)	Puck (myš tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Jen pro čtení: MIDI ovladače, zařízení jog/shuttle a porty časového kódu MIDI, které CFA4 našlo. Nastavují se na stránkách Ovládací plochy a Synchronizace časového kódu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Jen pro čtení: pera, airbrushe a pucky hlášené systémem. Ve Waylandu se tablet někdy objeví až po prvním dotyku pera.
+	Reading the input devices failed: {error}	Čtení vstupních zařízení selhalo: {error}
+	Receives	Přijímá
+	Seat	Pracoviště
+	Sends	Odesílá
+	System ID	Systémové ID
+	Tangential pressure	Tangenciální tlak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Křivka tlaku a tlačítka pera jsou systémová nastavení. Žádná funkce CFA4 zatím pero nepoužívá, takže zde není co nastavit.
+	This device is set up on its own page.	Toto zařízení se nastavuje na vlastní stránce.
+	Tilt (X/Y)	Náklon (X/Y)
+	Timecode Sync…	Synchronizace časového kódu…
+	USB ID	USB ID
+	{count} control device(s) found	Nalezená ovládací zařízení: {count}
+	{count} tablet device(s)	Zařízení tabletu: {count}
+	{count} tablet device(s) found	Nalezená zařízení tabletu: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Vložena karta kamery: {name}
+	Nothing	Nic
+	Notify	Upozornit
+	Open the Media Browser	Otevřít prohlížeč médií
+	When a camera card is inserted:	Po vložení karty kamery:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostupné jako soubory
+	No access	Bez přístupu
+	No access to {name}	Bez přístupu k {name}
+	Product	Produkt
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Čtení zařízení USB selhalo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systém jej nepřipojil jako soubory; v prostředích založených na GNOME jej připojí otevření správce souborů.
+	USB camera / phone (PTP/MTP)	USB fotoaparát / telefon (PTP/MTP)
+	USB device {id}	Zařízení USB {id}
+	USB ids	Identifikátory USB
+	User access	Přístup uživatele
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	K {node} nemáte přístup. Pravidlo udev, které jej uděluje, přináší balíček distribuce {package}; po jeho instalaci zařízení odpojte a znovu připojte.
+	{count} USB camera(s) or phone(s) found	Nalezené USB fotoaparáty nebo telefony: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na základě hlášení uživatelů, ne měření právě této karty.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 toto neinstaluje. Jde o modul jádra GPL-2.0-only pouze pro NVIDIA, který mění spouštění systému.
+	Experimental	Experimentální
+	GPU Unlock (information)	GPU Unlock (informace)
+	GPU Unlock datasheet on System Settings (root)…	Datový list GPU Unlock v Nastavení systému (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokováno hardwarem
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU notebooku: odemknutí se může ztratit, když počítač v nečinnosti vypne GPU.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nebyla nalezena žádná GPU NVIDIA.
+	Not supported	Nepodporováno
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Není na žádném seznamu upstreamu. Profesionální karty (řada RTX A, datová centra) již běží s plným tenzorovým výkonem: není co odemykat.
+	Partly works, not installable	Funguje částečně, nelze nainstalovat
+	Reported	Hlášeno
+	Snapshot of {date}: {sources}	Snímek z {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Zdroj: {project} {version}, commit {commit}, licence {license}
+	The module accepts this card, but there is no measurement or report.	Modul tuto kartu přijímá, ale neexistuje žádné měření ani hlášení.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream to povoluje jen s vlastním přepínačem ({switch}) a přesnou PCI adresou karty.
+	The upstream measured this exact card, stock and unlocked.	Upstream změřil přesně tuto kartu, továrně i odemčenou.
+	Untested	Netestováno
+	Upstream installation guides:	Návody k instalaci od upstreamu:
+	Upstream measurement	Měření upstreamu
+	Watch list (not installable):	Sledovaný seznam (nelze nainstalovat):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

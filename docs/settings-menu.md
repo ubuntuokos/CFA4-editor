@@ -114,7 +114,52 @@ portal and snap mounts…): Details, Capabilities (which CFA4 locations are on t
 its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
 `project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
 is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
-The Overview gets a row for each.
+The Overview gets a row for each. Their Settings tabs carry two Qt-only preferences (engine keys
+without a category of their own, so the egui window does not list them):
+`displays.fullscreenPlayback` (`auto` or a display's system name; the editor's Full screen goes to
+that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the warning
+threshold in GB, 0 = the automatic 10 GB / 5 %).
+
+## Cameras & Card Readers (CFA4-SETTINGS-HW-005 R1)
+
+A read-only device page after Storage Devices. Cameras and capture cards come from
+`QMediaDevices.videoInputs()` (V4L2, PipeWire; Details, Capabilities with the formats per
+resolution, a note that recording belongs to Live Studio). Camera cards are mounted volumes under
+`/media/<user>` or `/run/media/<user>` with a known camera folder (`DCIM`, `PRIVATE/AVCHD`,
+`PRIVATE/M4ROOT` = Sony XAVC, `XDROOT`, `CONTENTS` = P2, `CLIP`, `BRAW`): folder names only, a
+file count three levels deep, and **Open in Media Browser** on the card's root. The removable
+places are watched with `QFileSystemWatcher`; CFA4 opens no camera and imports nothing by itself.
+
+**USB cameras and phones** (CFA4-SETTINGS-HW-006): the engine's `devices.usbCameras` lists the PTP
+cameras and MTP phones in `/sys/bus/usb/devices` (`cfa4_route::usb`; asked on opening and on Detect
+Again, never polled) as a third kind on the same page: Details (manufacturer, product, USB ids,
+serial number, `/dev/bus/usb/BBB/DDD`), Capabilities (protocol, available as files, user access),
+Settings (**Open in Media Browser** on the gvfs folder `/run/user/<uid>/gvfs/gphoto2:host=…` or
+`mtp:host=…`, matched by bus and device number or by name and only when unique; without one a note
+says that GNOME-based desktops mount it when the file manager opens it) and Diagnostics. Without
+access to the device node the page names the udev rule's package (libgphoto2 for PTP, libmtp for
+MTP), and the Overview's camera row, which counts these devices too, warns. CFA4 mounts nothing and
+has no PTP/MTP code of its own.
+
+**When a camera card is inserted** (R5, `cameras.onCardInserted`, the card's Settings tab): Nothing,
+Notify (the default: the editor's status bar says so with an **Open** button, `status.cardOpen`) or
+Open the Media Browser (on the card's root). The editor's `CardWatcher` watches the same removable
+places (or their parent until the first mount creates them), reads them again 1.5 s after a change
+and announces each new card once; the cards present at start are not announced. Like `displays` and
+`storage`, the engine keeps `cameras` without a schema category, so egui shows no field for it.
+
+## Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+
+**Drawing Tablets** lists Qt's `QInputDevice.devices()` that are pens, erasers, airbrushes or pucks
+or report pressure: Details (name, type, buttons, system id, seat), Capabilities (pressure, tilt,
+rotation, tangential pressure, hover) and a Settings note: the pressure curve and the buttons are
+system settings, and no CFA4 feature uses a pen yet. **MIDI & Control Devices** detects nothing
+new: it shows `surface.devices` (MIDI controllers, jog/shuttle HID) and the MIDI Timecode ports of
+`timecodeSync.devices` on one page, each marked by type and whether CFA4 uses it (Capabilities:
+profile and number of assignments, or whether the port receives or sends MTC); Diagnostics shows the
+discovery problems and the profile warnings; the Settings tab links to Control Surfaces or Timecode
+Sync, which stay as they are. The Overview gets a Drawing Tablets row, and its Control Surfaces row
+becomes MIDI & Control Devices and opens that page.
 
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
@@ -131,10 +176,20 @@ commands and their undo), **Apply…** (runs only the plan on screen, by its SHA
 pkexec, the installed helper or its polkit action checks but does not apply, and says so.
 Accelerators and Decoding & Encoding link here when a group or a driver is missing.
 
+**GPU Unlock (information)** (CFA4-SETTINGS-HW-007): a read-only section under the components,
+from `hardware.inventory`'s `gpuUnlock` (`cfa4_route::gpu_unlock`, a pinned upstream snapshot):
+each NVIDIA GPU's status by its exact PCI id (upstream measurement, reported, experimental with the
+upstream's opt-in switch, untested, not supported), source project, commit and licence, the laptop
+warning, the snapshot date, the Blackwell vGPU watch list and links to the upstream installation
+guides. There is no button: CFA4 does not install it (a boot-changing, NVIDIA-only, GPL-2.0-only
+kernel module). The Accelerators Details tab shows the same status on every NVIDIA GPU with a link
+here. An older engine without `gpuUnlock` shows neither. The table is regenerated by hand with
+`python/cfa4_devtools/gpu_unlock_snapshot.py` when an upstream releases a new version.
+
 ## Later phases
 
 Devices
-(cameras, drawing tablets), Local AI models, Publishing & providers, and the
+Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -151,11 +206,20 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`,
 `settings.overview`, `settings.overview.<page>`, `settings.overview.<page>.summary|warning|open`,
 `settings.accelerators.page`, `settings.accelerators.page.list|tabs`, `settings.accelerators.page.tab.<key>`,
-`settings.accelerators.details|driver|notes|driversLink`,
+`settings.accelerators.details|driver|notes|driversLink|gpuUnlockLink`, `settings.accelerators.gpuUnlock.<node>`,
+`settings.system.gpuUnlock`, `settings.system.gpuUnlock.notice|none|snapshot|watchlist|links|card<n>`,
 `settings.displays.page`, `settings.displays.page.list|tabs|empty`, `settings.displays.page.tab.<key>`,
 `settings.displays.refresh|details|capabilities|log|colorLink`,
 `settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
-`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`.
+`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
+`settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`,
+`settings.cameras.page`, `settings.cameras.page.list|tabs|empty`, `settings.cameras.page.tab.<key>`,
+`settings.cameras.status|refresh|details|formats|clips|openMediaBrowser|log|onCardInserted`,
+`settings.cameras.usb.details|capabilities|access|gvfsNote`, `status.cardOpen`,
+`settings.tablets.page`, `settings.tablets.page.list|tabs|empty`, `settings.tablets.page.tab.<key>`,
+`settings.tablets.status|refresh|details|capabilities|log`,
+`settings.midi.page`, `settings.midi.page.list|tabs|empty`, `settings.midi.page.tab.<key>`,
+`settings.midi.status|refresh|details|capabilities|log`, `settings.midi.open.controlSurfaces|timecodeSync`.
 
 ## Tests
 

@@ -5333,3 +5333,114 @@
 	{count} file system(s) found	Знайдено файлових систем: {count}
 	{free} free on the media cache disk	{free} вільно на диску кешу медіа
 	{size} free	{size} вільно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: екран, на якому розташоване вікно. Непід'єднаний екран вважається «Авто».
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ або {percent} % диска, залежно від того, що більше.
+	Full-screen playback display:	Екран для повноекранного відтворення:
+	Warn when free space is below:	Попереджати, коли вільно менше ніж:
+	{name} (not connected)	{name} (не під'єднано)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Задня
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 поки не записує з камер: запис з'явиться в Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 нічого не імпортує сам: виберіть кліпи в браузері медіа.
+	Camera clips (CLIP)	Кліпи камери (CLIP)
+	Camera folders	Теки камери
+	Cameras & Card Readers	Камери та кардрідери
+	Cameras & Card Readers…	Камери та кардрідери…
+	External	Зовнішня
+	Front	Передня
+	No camera, capture card or camera card found.	Не знайдено жодної камери, плати захоплення чи картки камери.
+	Open in Media Browser	Відкрити в браузері медіа
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото- і відеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Лише читання: камери та плати захоплення, про які повідомляє система, і під'єднані картки камер. CFA4 не відкриває тут жодної камери.
+	Reading the cameras failed: {error}	Не вдалося прочитати камери: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Пристрій більше не під'єднано.
+	The system reports no format.	Система не повідомляє жодного формату.
+	{cameras} camera(s), {cards} camera card(s)	Камер: {cameras}, карток камер: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Знайдено камер: {cameras}, карток камер: {cards}
+	{cards} camera card(s) found	Знайдено карток камер: {cards}
+	{count} clip or photo file(s), {size}	Файлів кліпів або фото: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Кнопки
+	Drawing Tablets	Графічні планшети
+	Drawing Tablets…	Графічні планшети…
+	Eraser	Гумка
+	Hover	Наведення
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI та пристрої керування
+	MIDI & Control Devices…	MIDI та пристрої керування…
+	MIDI Timecode input	Вхід MIDI-таймкоду
+	MIDI Timecode output	Вихід MIDI-таймкоду
+	MIDI controller	MIDI-контролер
+	No MIDI or control device found.	MIDI-пристроїв і пристроїв керування не знайдено.
+	No drawing tablet found.	Графічних планшетів не знайдено.
+	Pen	Перо
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (миша планшета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Лише читання: знайдені CFA4 MIDI-контролери, пристрої jog/shuttle і порти MIDI-таймкоду. Вони налаштовуються на сторінках «Поверхні керування» і «Синхронізація таймкоду».
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Лише читання: пера, аерографи та миші планшета, про які повідомляє система. У Wayland планшет іноді з'являється лише після першого дотику пера.
+	Reading the input devices failed: {error}	Не вдалося прочитати пристрої введення: {error}
+	Receives	Приймає
+	Seat	Робоче місце
+	Sends	Надсилає
+	System ID	Системний ID
+	Tangential pressure	Тангенційний натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Крива натиску та кнопки пера — системні налаштування. Жодна функція CFA4 ще не використовує перо, тож тут нічого налаштовувати.
+	This device is set up on its own page.	Цей пристрій налаштовується на власній сторінці.
+	Tilt (X/Y)	Нахил (X/Y)
+	Timecode Sync…	Синхронізація таймкоду…
+	USB ID	USB ID
+	{count} control device(s) found	Знайдено пристроїв керування: {count}
+	{count} tablet device(s)	Пристроїв планшета: {count}
+	{count} tablet device(s) found	Знайдено пристроїв планшета: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Вставлено картку камери: {name}
+	Nothing	Нічого
+	Notify	Сповістити
+	Open the Media Browser	Відкрити оглядач медіа
+	When a camera card is inserted:	Коли вставлено картку камери:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Доступно як файли
+	No access	Немає доступу
+	No access to {name}	Немає доступу до {name}
+	Product	Продукт
+	Protocol	Протокол
+	Reading the USB devices failed: {error}	Не вдалося прочитати USB-пристрої: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Система не змонтувала його як файли; у середовищах на основі GNOME його монтує відкриття файлового менеджера.
+	USB camera / phone (PTP/MTP)	USB-камера / телефон (PTP/MTP)
+	USB device {id}	USB-пристрій {id}
+	USB ids	Ідентифікатори USB
+	User access	Доступ користувача
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	У вас немає доступу до {node}. Правило udev, що його надає, постачається з пакетом дистрибутива {package}; після встановлення від’єднайте пристрій і під’єднайте знову.
+	{count} USB camera(s) or phone(s) found	Знайдено USB-камер або телефонів: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	На основі звітів користувачів, а не вимірювання саме цієї карти.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 це не встановлює. Це модуль ядра GPL-2.0-only лише для NVIDIA, що змінює завантаження системи.
+	Experimental	Експериментально
+	GPU Unlock (information)	GPU Unlock (інформація)
+	GPU Unlock datasheet on System Settings (root)…	Паспорт GPU Unlock у «Системних параметрах (root)»…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Заблоковано апаратно
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU ноутбука: розблокування може зникнути, коли комп’ютер вимикає GPU в простої.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	GPU NVIDIA не знайдено.
+	Not supported	Не підтримується
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Немає в жодному списку вихідного проєкту. Професійні карти (серія RTX A, центри обробки даних) вже працюють на повній тензорній швидкості: нічого розблоковувати.
+	Partly works, not installable	Працює частково, не встановлюється
+	Reported	Є звіти
+	Snapshot of {date}: {sources}	Знімок від {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Джерело: {project} {version}, коміт {commit}, ліцензія {license}
+	The module accepts this card, but there is no measurement or report.	Модуль приймає цю карту, але немає ні вимірювань, ні звітів.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Вихідний проєкт дозволяє це лише з власним перемикачем ({switch}) і точною PCI-адресою карти.
+	The upstream measured this exact card, stock and unlocked.	Вихідний проєкт виміряв саме цю карту, у заводському й розблокованому стані.
+	Untested	Не перевірено
+	Upstream installation guides:	Посібники зі встановлення вихідного проєкту:
+	Upstream measurement	Вимірювання вихідного проєкту
+	Watch list (not installable):	Список спостереження (не встановлюється):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

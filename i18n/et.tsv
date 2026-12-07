@@ -5352,3 +5352,114 @@ export.summary	Low	madal
 	{count} file system(s) found	Leitud failisüsteeme: {count}
 	{free} free on the media cache disk	{free} vaba meediavahemälu kettal
 	{size} free	{size} vaba
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekraan, millel aken on. Ühendamata ekraan loetakse Autoks.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB või {percent}% kettast, olenevalt sellest, kumb on suurem.
+	Full-screen playback display:	Täisekraanil esituse ekraan:
+	Warn when free space is below:	Hoiata, kui vaba ruumi on alla:
+	{name} (not connected)	{name} (pole ühendatud)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Tagumine
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ei salvesta veel kaameratest: salvestamine tuleb koos Live Studioga.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ei impordi midagi ise: vali klipid meediabrauseris.
+	Camera clips (CLIP)	Kaameraklipid (CLIP)
+	Camera folders	Kaamerakaustad
+	Cameras & Card Readers	Kaamerad ja kaardilugejad
+	Cameras & Card Readers…	Kaamerad ja kaardilugejad…
+	External	Väline
+	Front	Eesmine
+	No camera, capture card or camera card found.	Kaamerat, hõivekaarti ega kaamerakaarti ei leitud.
+	Open in Media Browser	Ava meediabrauseris
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- ja videokaamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Ainult lugemiseks: süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamerakaardid. CFA4 ei ava siin ühtegi kaamerat.
+	Reading the cameras failed: {error}	Kaamerate lugemine nurjus: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Seade pole enam ühendatud.
+	The system reports no format.	Süsteem ei teata ühtegi vormingut.
+	{cameras} camera(s), {cards} camera card(s)	Kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Leitud kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cards} camera card(s) found	Leitud kaamerakaarte: {cards}
+	{count} clip or photo file(s), {size}	Klipi- või fotofaile: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograaf
+	Buttons	Nupud
+	Drawing Tablets	Joonistustahvlid
+	Drawing Tablets…	Joonistustahvlid…
+	Eraser	Kustutuskumm
+	Hover	Hõljumine
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja juhtseadmed
+	MIDI & Control Devices…	MIDI- ja juhtseadmed…
+	MIDI Timecode input	MIDI-ajakoodi sisend
+	MIDI Timecode output	MIDI-ajakoodi väljund
+	MIDI controller	MIDI-kontroller
+	No MIDI or control device found.	MIDI- ega juhtseadet ei leitud.
+	No drawing tablet found.	Joonistustahvlit ei leitud.
+	Pen	Pliiats
+	Pressure	Surve
+	Puck (tablet mouse)	Puck (tahvlihiir)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Ainult lugemiseks: CFA4 leitud MIDI-kontrollerid, jog/shuttle-seadmed ja MIDI-ajakoodi pordid. Need seadistatakse lehtedel Juhtpinnad ja Ajakoodi sünkroonimine.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Ainult lugemiseks: süsteemi teatatud pliiatsid, aerograafid ja tahvlihiired. Waylandis ilmub tahvel mõnikord alles pärast seda, kui pliiats seda esimest korda puudutab.
+	Reading the input devices failed: {error}	Sisendseadmete lugemine nurjus: {error}
+	Receives	Võtab vastu
+	Seat	Iste
+	Sends	Saadab
+	System ID	Süsteemi ID
+	Tangential pressure	Tangentsiaalne surve
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Survekõver ja pliiatsi nupud on süsteemi seaded. Ükski CFA4 funktsioon ei kasuta veel pliiatsit, seega pole siin midagi seadistada.
+	This device is set up on its own page.	Seda seadet seadistatakse selle oma lehel.
+	Tilt (X/Y)	Kalle (X/Y)
+	Timecode Sync…	Ajakoodi sünkroonimine…
+	USB ID	USB ID
+	{count} control device(s) found	Leitud juhtseadmeid: {count}
+	{count} tablet device(s)	Tahvliseadmeid: {count}
+	{count} tablet device(s) found	Leitud tahvliseadmeid: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kaamerakaart sisestatud: {name}
+	Nothing	Mitte midagi
+	Notify	Teavita
+	Open the Media Browser	Ava meediabrauser
+	When a camera card is inserted:	Kaamerakaardi sisestamisel:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Saadaval failidena
+	No access	Juurdepääs puudub
+	No access to {name}	Juurdepääs puudub: {name}
+	Product	Toode
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	USB-seadmete lugemine nurjus: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem pole seda failidena haakinud; GNOME-põhistel töölaudadel haagib selle failihalduri avamine.
+	USB camera / phone (PTP/MTP)	USB-kaamera / telefon (PTP/MTP)
+	USB device {id}	USB-seade {id}
+	USB ids	USB-tunnused
+	User access	Kasutaja juurdepääs
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sul pole juurdepääsu seadmele {node}. Seda andev udev-reegel tuleb distributsiooni paketiga {package}; pärast paigaldamist ühenda seade lahti ja uuesti.
+	{count} USB camera(s) or phone(s) found	Leitud USB-kaameraid või telefone: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kasutajate teadete põhjal, mitte just selle kaardi mõõtmise järgi.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 seda ei paigalda. See on süsteemi käivitust muutev, ainult NVIDIA jaoks mõeldud GPL-2.0-only tuumamoodul.
+	Experimental	Katseline
+	GPU Unlock (information)	GPU Unlock (teave)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlocki andmeleht süsteemisätetes (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Riistvaraliselt blokeeritud
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Sülearvuti GPU: avamine võib kaduda, kui arvuti lülitab jõudeolekus GPU välja.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU-d ei leitud.
+	Not supported	Pole toetatud
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Pole ühelgi lähteprojekti loendil. Professionaalsed kaardid (RTX A-seeria, andmekeskused) töötavad juba täiskiirusel: midagi pole avada.
+	Partly works, not installable	Töötab osaliselt, pole paigaldatav
+	Reported	Teatatud
+	Snapshot of {date}: {sources}	Hetktõmmis {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Allikas: {project} {version}, commit {commit}, litsents {license}
+	The module accepts this card, but there is no measurement or report.	Moodul aktsepteerib seda kaarti, kuid mõõtmist ega teadet pole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Lähteprojekt lubab seda ainult oma lülitiga ({switch}) ja kaardi täpse PCI-aadressiga.
+	The upstream measured this exact card, stock and unlocked.	Lähteprojekt mõõtis just seda kaarti, tehaseseadetes ja avatuna.
+	Untested	Testimata
+	Upstream installation guides:	Lähteprojekti paigaldusjuhendid:
+	Upstream measurement	Lähteprojekti mõõtmine
+	Watch list (not installable):	Jälgimisloend (pole paigaldatav):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

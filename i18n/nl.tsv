@@ -5350,3 +5350,114 @@ export.summary	Low	laag
 	{count} file system(s) found	{count} bestandssyste(e)m(en) gevonden
 	{free} free on the media cache disk	{free} vrij op de schijf van de mediacache
 	{size} free	{size} vrij
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: het scherm waarop het venster staat. Een niet-aangesloten scherm telt als Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB of {percent} % van de schijf, wat groter is.
+	Full-screen playback display:	Scherm voor afspelen op volledig scherm:
+	Warn when free space is below:	Waarschuwen als de vrije ruimte kleiner is dan:
+	{name} (not connected)	{name} (niet aangesloten)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Achter
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 neemt nog niet op van camera's: opnemen komt met Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importeert niets uit zichzelf: kies de clips in de Mediabrowser.
+	Camera clips (CLIP)	Cameraclips (CLIP)
+	Camera folders	Cameramappen
+	Cameras & Card Readers	Camera's en kaartlezers
+	Cameras & Card Readers…	Camera's en kaartlezers…
+	External	Extern
+	Front	Voor
+	No camera, capture card or camera card found.	Geen camera, capturekaart of camerakaart gevonden.
+	Open in Media Browser	Openen in de Mediabrowser
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- en videocamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Alleen-lezen: de camera's en capturekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 opent hier geen camera.
+	Reading the cameras failed: {error}	Lezen van de camera's mislukt: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Het apparaat is niet meer aangesloten.
+	The system reports no format.	Het systeem meldt geen formaat.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} camera('s), {cards} camerakaart(en)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} camera('s), {cards} camerakaart(en) gevonden
+	{cards} camera card(s) found	{cards} camerakaart(en) gevonden
+	{count} clip or photo file(s), {size}	{count} clip- of fotobestand(en), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knoppen
+	Drawing Tablets	Tekentabletten
+	Drawing Tablets…	Tekentabletten…
+	Eraser	Gum
+	Hover	Zweven
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- en bedieningsapparaten
+	MIDI & Control Devices…	MIDI- en bedieningsapparaten…
+	MIDI Timecode input	MIDI-tijdcode-ingang
+	MIDI Timecode output	MIDI-tijdcode-uitgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Geen MIDI- of bedieningsapparaat gevonden.
+	No drawing tablet found.	Geen tekentablet gevonden.
+	Pen	Pen
+	Pressure	Druk
+	Puck (tablet mouse)	Puck (tabletmuis)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Alleen-lezen: de MIDI-controllers, jog/shuttle-apparaten en MIDI-tijdcodepoorten die CFA4 vond. Ze worden ingesteld op de pagina's Bedieningsoppervlakken en Tijdcodesynchronisatie.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Alleen-lezen: de pennen, airbrushes en tabletpucks die het systeem meldt. Onder Wayland verschijnt een tablet soms pas nadat de pen het voor het eerst aanraakt.
+	Reading the input devices failed: {error}	Lezen van de invoerapparaten mislukt: {error}
+	Receives	Ontvangt
+	Seat	Seat
+	Sends	Verzendt
+	System ID	Systeem-ID
+	Tangential pressure	Tangentiële druk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	De drukcurve en de penknoppen zijn systeeminstellingen. Nog geen enkele CFA4-functie gebruikt een pen, dus hier valt niets in te stellen.
+	This device is set up on its own page.	Dit apparaat wordt op zijn eigen pagina ingesteld.
+	Tilt (X/Y)	Kanteling (X/Y)
+	Timecode Sync…	Tijdcodesynchronisatie…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} bedieningsapparaat/-apparaten gevonden
+	{count} tablet device(s)	{count} tabletapparaat/-apparaten
+	{count} tablet device(s) found	{count} tabletapparaat/-apparaten gevonden
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Camerakaart geplaatst: {name}
+	Nothing	Niets
+	Notify	Melden
+	Open the Media Browser	De mediabrowser openen
+	When a camera card is inserted:	Als een camerakaart wordt geplaatst:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Beschikbaar als bestanden
+	No access	Geen toegang
+	No access to {name}	Geen toegang tot {name}
+	Product	Product
+	Protocol	Protocol
+	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
+	USB device {id}	USB-apparaat {id}
+	USB ids	USB-id's
+	User access	Gebruikerstoegang
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Je hebt geen toegang tot {node}. De udev-regel die toegang geeft, komt met het pakket {package} van de distributie; koppel het apparaat na de installatie los en sluit het opnieuw aan.
+	{count} USB camera(s) or phone(s) found	{count} USB-camera('s) of telefoon(s) gevonden
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Op basis van gebruikersmeldingen, niet van een meting van precies deze kaart.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installeert dit niet. Het is een kernelmodule die het opstarten wijzigt, alleen voor NVIDIA, onder GPL-2.0-only.
+	Experimental	Experimenteel
+	GPU Unlock (information)	GPU Unlock (informatie)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-gegevensblad bij Systeeminstellingen (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Door hardware geblokkeerd
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: de ontgrendeling kan verloren gaan als de computer de GPU bij inactiviteit uitschakelt.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Geen NVIDIA-GPU gevonden.
+	Not supported	Niet ondersteund
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Op geen enkele upstreamlijst. Professionele kaarten (RTX A-serie, datacenter) draaien al op volle tensorsnelheid: er valt niets te ontgrendelen.
+	Partly works, not installable	Werkt gedeeltelijk, niet installeerbaar
+	Reported	Gemeld
+	Snapshot of {date}: {sources}	Momentopname van {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Bron: {project} {version}, commit {commit}, licentie {license}
+	The module accepts this card, but there is no measurement or report.	De module accepteert deze kaart, maar er is geen meting of melding.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream staat het alleen toe met een eigen schakelaar ({switch}) en het exacte PCI-adres van de kaart.
+	The upstream measured this exact card, stock and unlocked.	Upstream heeft precies deze kaart gemeten, standaard en ontgrendeld.
+	Untested	Niet getest
+	Upstream installation guides:	Upstream-installatiehandleidingen:
+	Upstream measurement	Upstream-meting
+	Watch list (not installable):	Volglijst (niet installeerbaar):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
