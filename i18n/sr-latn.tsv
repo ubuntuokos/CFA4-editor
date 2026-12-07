@@ -5730,3 +5730,51 @@ export.summary	Low	nizak
 	Refine Amount	Količina dorade
 	Refine Detail	Detalj dorade
 	Refine Radius	Poluprečnik dorade
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D miš
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Sva stanja
+	All types	Svi tipovi
+	All vendors	Svi proizvođači
+	Best effort	Koliko je moguće
+	Blocked: see the reason above.	Blokirano: pogledajte razlog iznad.
+	Blocked: {reason}	Blokirano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilnost
+	Connection	Veza
+	Control surface	Kontrolna površina
+	Controller Devices	Kontrolni uređaji
+	Controller Devices…	Kontrolni uređaji…
+	Dial / key pad	Točkić / tastatura
+	In use by another program	Koristi drugi program
+	Indirect (system driver)	Posredno (sistemski drajver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tastatura
+	Last test	Poslednji test
+	Loading the device catalogue…	Učitavanje kataloga uređaja…
+	Model dependent	Zavisi od modela
+	Network controller	Mrežni kontroler
+	No feature is listed for this model yet.	Za ovaj model još nema navedenih funkcija.
+	No hardware test report yet.	Još nema izveštaja o hardverskom testu.
+	Only part of it is verified by a hardware test report.	Samo deo je potvrđen izveštajem o hardverskom testu.
+	Partial	Delimično
+	Partially verified	Delimično potvrđeno
+	Pedal	Pedala
+	Phase	Faza
+	Planned	Planirano
+	Re-verification needed: the report is for another adapter version.	Potrebna je ponovna provera: izveštaj je za drugu verziju adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Samo za čitanje: svaki uređaj koji CFA4 planira ili podržava, priključen ili ne. Stanje se računa iz izveštaja o hardverskim testovima.
+	Reason	Razlog
+	Search by name…	Pretraga po imenu…
+	Status: {status} · Goal: {goal}	Stanje: {status} · Cilj: {goal}
+	The adapter does not offer this feature.	Adapter ne nudi ovu funkciju.
+	The device catalogue could not be read: {error}	Katalog uređaja nije moguće pročitati: {error}
+	This engine does not offer the device catalogue.	Ovaj motor ne nudi katalog uređaja.
+	USB	USB
+	Unavailable	Nedostupno
+	Unsupported	Nije podržano
+	Verified	Potvrđeno
+	Verified with firmware {firmware}.	Potvrđeno sa firmverom {firmware}.
+	Virtual device	Virtuelni uređaj
+	none yet	još ne
+	{shown} of {total} device(s)	{shown} od {total} uređaja

@@ -5730,3 +5730,51 @@ export.summary	Low	төмен
 	Refine Amount	Жетілдіру мөлшері
 	Refine Detail	Жетілдіру детальдары
 	Refine Radius	Жетілдіру радиусы
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D тінтуір
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Барлық күйлер
+	All types	Барлық түрлер
+	All vendors	Барлық өндірушілер
+	Best effort	Мүмкіндігінше
+	Blocked: see the reason above.	Бұғатталған: жоғарыдағы себепті қараңыз.
+	Blocked: {reason}	Бұғатталған: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Үйлесімділік
+	Connection	Байланыс
+	Control surface	Басқару беті
+	Controller Devices	Контроллер құрылғылары
+	Controller Devices…	Контроллер құрылғылары…
+	Dial / key pad	Айналмалы тұтқа / пернетақта
+	In use by another program	Басқа бағдарлама пайдаланып жатыр
+	Indirect (system driver)	Жанама (жүйелік драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD пернетақта
+	Last test	Соңғы тест
+	Loading the device catalogue…	Құрылғылар каталогы жүктелуде…
+	Model dependent	Үлгіге байланысты
+	Network controller	Желілік контроллер
+	No feature is listed for this model yet.	Бұл үлгі үшін әлі ешбір функция көрсетілмеген.
+	No hardware test report yet.	Жабдықты тексеру есебі әлі жоқ.
+	Only part of it is verified by a hardware test report.	Тек бір бөлігін жабдықты тексеру есебі растайды.
+	Partial	Ішінара
+	Partially verified	Ішінара расталған
+	Pedal	Педаль
+	Phase	Кезең
+	Planned	Жоспарланған
+	Re-verification needed: the report is for another adapter version.	Қайта растау қажет: есеп адаптердің басқа нұсқасына арналған.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Тек оқу: CFA4 жоспарлайтын немесе қолдайтын барлық құрылғы, қосылған не қосылмаған. Күй жабдықты тексеру есептерінен есептеледі.
+	Reason	Себеп
+	Search by name…	Аты бойынша іздеу…
+	Status: {status} · Goal: {goal}	Күй: {status} · Мақсат: {goal}
+	The adapter does not offer this feature.	Адаптер бұл функцияны ұсынбайды.
+	The device catalogue could not be read: {error}	Құрылғылар каталогын оқу мүмкін болмады: {error}
+	This engine does not offer the device catalogue.	Бұл қозғалтқыш құрылғылар каталогын ұсынбайды.
+	USB	USB
+	Unavailable	Қолжетімсіз
+	Unsupported	Қолдау көрсетілмейді
+	Verified	Расталған
+	Verified with firmware {firmware}.	{firmware} микробағдарламасымен расталған.
+	Virtual device	Виртуалды құрылғы
+	none yet	әлі жоқ
+	{shown} of {total} device(s)	{shown} / {total} құрылғы

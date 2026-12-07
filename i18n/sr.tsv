@@ -5728,3 +5728,51 @@ export.summary	Low	низак
 	Refine Amount	Количина дораде
 	Refine Detail	Детаљ дораде
 	Refine Radius	Полупречник дораде
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D миш
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Сва стања
+	All types	Сви типови
+	All vendors	Сви произвођачи
+	Best effort	Колико је могуће
+	Blocked: see the reason above.	Блокирано: погледајте разлог изнад.
+	Blocked: {reason}	Блокирано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Компатибилност
+	Connection	Веза
+	Control surface	Контролна површина
+	Controller Devices	Контролни уређаји
+	Controller Devices…	Контролни уређаји…
+	Dial / key pad	Точкић / тастатура
+	In use by another program	Користи други програм
+	Indirect (system driver)	Посредно (системски драјвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD тастатура
+	Last test	Последњи тест
+	Loading the device catalogue…	Учитавање каталога уређаја…
+	Model dependent	Зависи од модела
+	Network controller	Мрежни контролер
+	No feature is listed for this model yet.	За овај модел још нема наведених функција.
+	No hardware test report yet.	Још нема извештаја о хардверском тесту.
+	Only part of it is verified by a hardware test report.	Само део је потврђен извештајем о хардверском тесту.
+	Partial	Делимично
+	Partially verified	Делимично потврђено
+	Pedal	Педала
+	Phase	Фаза
+	Planned	Планирано
+	Re-verification needed: the report is for another adapter version.	Потребна је поновна провера: извештај је за другу верзију адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Само за читање: сваки уређај који CFA4 планира или подржава, прикључен или не. Стање се рачуна из извештаја о хардверским тестовима.
+	Reason	Разлог
+	Search by name…	Претрага по имену…
+	Status: {status} · Goal: {goal}	Стање: {status} · Циљ: {goal}
+	The adapter does not offer this feature.	Адаптер не нуди ову функцију.
+	The device catalogue could not be read: {error}	Каталог уређаја није могуће прочитати: {error}
+	This engine does not offer the device catalogue.	Овај мотор не нуди каталог уређаја.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Није подржано
+	Verified	Потврђено
+	Verified with firmware {firmware}.	Потврђено са фирмвером {firmware}.
+	Virtual device	Виртуелни уређај
+	none yet	још не
+	{shown} of {total} device(s)	{shown} од {total} уређаја
