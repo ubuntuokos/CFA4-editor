@@ -23,7 +23,7 @@ pub mod schema;
 pub mod search;
 pub mod validate;
 
-pub use artifact::{ApprovalStatus, ArtifactMeta};
+pub use artifact::{ApprovalStatus, ArtifactMeta, RecipeUse};
 pub use error::{ErrorClass, RecipeError};
 pub use parse::parse_recipe;
 pub use registry::{ImportOutcome, Registry};

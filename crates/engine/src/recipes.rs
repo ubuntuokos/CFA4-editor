@@ -15,7 +15,7 @@ use std::path::Path;
 use cfa4_geom::Vec2;
 use cfa4_project::{ClipId, Interpolation, Keyframe, Param, ParamValue};
 use cfa4_recipe::schema::{Category, Easing, ParamKind, Property, Value as RValue};
-use cfa4_recipe::{ApprovalStatus, Recipe, Registry};
+use cfa4_recipe::{ApprovalStatus, Recipe, RecipeUse, Registry};
 use cfa4_time::{TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
 
