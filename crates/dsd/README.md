@@ -8,7 +8,7 @@ modulator (PCM → DSD). It is an L0 crate: it depends only on `thiserror`. FFmp
 ## Sources and licences
 
 All code is CFA4's own (GPL-3.0-or-later), written from public specifications and textbook
-signal processing. No FFmpeg source was read (AGENTS.md §2); FFmpeg is only the test oracle.
+signal processing. No FFmpeg source was read (docs/rules/assets.md §2); FFmpeg is only the test oracle.
 
 | Source | Edition | Used for |
 |---|---|---|
