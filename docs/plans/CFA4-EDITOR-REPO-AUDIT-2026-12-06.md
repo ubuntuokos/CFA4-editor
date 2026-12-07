@@ -1,6 +1,6 @@
 # CFA4-editor repó – audit jelentés (docs/plans és tervek teljessége)
 
-> Állapot: jóváhagyva (István, 2026-12-06); a tartalom változatlan, a jóváhagyás után került a `docs/plans/` alá (R1.14a). A repót nem módosítottam.
+> Helyesbítve 2026-12-07 (István jóváhagyta): a Model Manager és az ADR 0008 megvan a CFA4-AI_modules tárolóban; az ADR-nél csak hivatkozás marad (nincs másolás, a `0008` sorszám a két tárolóban más tárgyú). Eredeti állapot: jóváhagyva (István, 2026-12-06); a tartalom változatlan, a jóváhagyás után került a `docs/plans/` alá (R1.14a). A repót nem módosítottam.
 > Vizsgált állapot: `main` @ `f57c0347` (2026-12-06), nyitott PR-ok és issue-k a GitHub API szerint.
 > Elolvasva: `AGENTS.md`, `CLAUDE.md` (teljes), a HTE illeszkedési vizsgálat (projektfájl). A `VISION.md`-t és a `docs/coordination.md`-t csak a hivatkozott pontokon, a HTE-vizsgálat idézetein át ellenőriztem; teljes átolvasásuk nem történt meg ebben a körben.
 
@@ -29,10 +29,10 @@ Megjegyzés: a #66 és #88 PR-ek leírása maga is kimondja, hogy István jóvá
 ### 2.2 Terv, amelyre a repó hivatkozik, de **sehol nincs meg** (sem `main`, sem nyitott PR) – újraírandó
 Ezek a repó fájljaiban szerepelnek azonosítóval vagy `docs/plans/…` úttal; a fájl hiányzik:
 
-1. `docs/plans/CFA4-CFA3-CREATIVE-001.md` (útvonal-hivatkozás, hibás link)
+1. `docs/plans/CFA4-CFA3-CREATIVE-001.md` (útvonal-hivatkozás, hibás link; **helyesbítve:** nem elveszett jóváhagyott terv, jóváhagyásra váró ági tervezet volt, újraírása nem kell)
 2. `docs/plans/CFA4-OPENUSD-SOURCEBUILD-001-0.1.md` (9 hivatkozás)
 3. `docs/plans/CFA4-PIXAR-DONOR-001-EGYESITETT-1.1.md`
-4. `CFA4-MODEL-MANAGER-001` (9 hivatkozás; az AI-MODEL-TRAINING és a HTE-vizsgálat is ráépül – ADR 0008 külön, megszűnt-e a CFA4-AI_modules repó, tisztázandó)
+4. ~~`CFA4-MODEL-MANAGER-001`~~ **helyesbítve (2026-12-07):** megvan a `ubuntuokos/CFA4-AI_modules` tárolóban (`docs/ai/CFA4-MODEL-MANAGER-001.md`, véglegesítve 1.0), ahogy az ADR 0008 AI-feldolgozó réteg is (`docs/adr/ADR-0008-ai-processing-layer.md`, ELFOGADVA). Újraírás nem kell, hivatkozás elég.
 5. `CFA4-DEV-SPEC-KIT-001` (30 hivatkozás!)
 6. `CFA4-AIQT-PROFILE-001` (12 hivatkozás)
 7. `CFA4-C2PA-001`
@@ -60,7 +60,7 @@ Sorrend javaslat (kicsitől a nagyig; mindegyik md fájl, nem PR, jóváhagyás 
 | # | Teendő | Forrás |
 |---|---|---|
 | A | Hibás útvonal-hivatkozások javítása vagy a terv újraírása (3 db) | repó-hivatkozások, README-k |
-| B | `CFA4-MODEL-MANAGER-001` újraírás | `docs/agents.md`, `crates/store` (`ai` séma), AI-MODEL-TRAINING §285, HTE-vizsgálat §4.2 |
+| B | ~~`CFA4-MODEL-MANAGER-001` újraírás~~ elesik (helyesbítés, 2026-12-07) | a terv az AI_modules tárolóban megvan |
 | C | `CFA4-DEV-AI-ORCHESTRATION-001` + `CFA4-DEV-SPEC-KIT-001` + `CFA4-AIQT-PROFILE-001` újraírás | az 36/30/12 hivatkozás kontextusa, F2 terv |
 | D | `CFA4-CONTROL-SURFACE-001` és `CFA4-BACKLOTHUB-001` alapterv (csak ha a részdokumentumok nem pótolják) | meglévő részdokumentumok |
 | E | HTE terv újraírása a vizsgálat 14 módosításával, **jóváhagyásra váró vázlatként**, a 5 nyitott döntéssel | HTE-vizsgálat |
@@ -68,7 +68,7 @@ Sorrend javaslat (kicsitől a nagyig; mindegyik md fájl, nem PR, jóváhagyás 
 | G | A 2.1 táblázat nyitott PR-jainak beolvasztása (gazda); „Gazda: …” issue a már nem lefedett PR-okról | #66, #39, #35/#41/#55/#88, #37, #58, #60, #73/#74 |
 
 ## 5. Amit kérek jóváhagyásra / döntésre
-1. Valóban megszűnt a régi tároló, vagy a `CFA4-AI_modules`-ra is ez vonatkozik? (a B és E pont tartalma ettől függ)
+1. ~~Megszűnt-e a `CFA4-AI_modules`?~~ Nem: nyilvános és elérhető (helyesbítés, 2026-12-07).
 2. Jóváhagyod-e az A→G sorrendet, vagy melyiket indítsam először?
 3. A hiányzó terveknél csak azt írhatom újra, amit a repó tényei igazolnak; ahol az eredeti elveszett, „nem az eredeti, rekonstrukció” jelöléssel (ahogy a #88-nál történt). Rendben?
 
