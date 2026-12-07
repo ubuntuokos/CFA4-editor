@@ -648,7 +648,9 @@ class RecipeBrowserPanel(QWidget):
     def apply(self) -> None:
         if self.current is None:
             return
-        self.command.emit("recipe.apply", {"recipe": self.current, "params": dict(self.params)})
+        # a transition recipe goes across the edit of the two selected clips
+        transition = any(r.get("id") == self.current and r.get("category") == "transition" for r in self.recipes)
+        self.command.emit("recipe.applyTransition" if transition else "recipe.apply", {"recipe": self.current, "params": dict(self.params)})
 
     # ----- control channel -----
     def automation_parts(self) -> list[tuple[str, QRect, str]]:
