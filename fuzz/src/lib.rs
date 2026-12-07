@@ -703,9 +703,11 @@ pub fn svq1(data: &[u8]) {
     let _ = d.decode(data);
 }
 pub fn msmpeg4(data: &[u8]) {
-    if let Ok(mut d) = cfa4_msmpeg4::Decoder::new(32, 32) {
-        let _ = d.decode(data);
-        let _ = d.decode(data);
+    for version in [cfa4_msmpeg4::Version::V1, cfa4_msmpeg4::Version::V2, cfa4_msmpeg4::Version::V3] {
+        if let Ok(mut d) = cfa4_msmpeg4::Decoder::with_version(version, 32, 32) {
+            let _ = d.decode(data);
+            let _ = d.decode(data);
+        }
     }
 }
 pub fn dvbsub(data: &[u8]) {
