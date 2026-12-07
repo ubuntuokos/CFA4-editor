@@ -596,6 +596,9 @@ graph LR
 | `cfa4-media/still/exr.rs` | `cfa4-color` | `ColorInfo`, `spaces` |
 | `cfa4-media/still/exr.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/exr.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-media/still/gainmap.rs` | `cfa4-color` | `ColorInfo`, `to_linear` |
+| `cfa4-media/still/gainmap.rs` | `cfa4-frame` | `VideoFrame` |
+| `cfa4-media/still/gainmap.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-media/still/hdr.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/still/hdr.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/hdr.rs` | `cfa4-time` | `FrameRate` |
@@ -873,7 +876,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 684 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 692 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
@@ -962,7 +965,7 @@ A többi 684 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (55)
+### Hang (56)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1002,6 +1005,7 @@ A többi 684 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-media` | `lib.rs` | struct | `AudioStreamInfo` |
 | `cfa4-media` | `lib.rs` | struct | `ObjectAudio` |
 | `cfa4-media` | `still/exr/piz.rs` | struct | `PizChannel` |
+| `cfa4-media` | `still/gainmap.rs` | struct | `Channel` |
 | `cfa4-metrics` | `audio.rs` | struct | `AudioNull` |
 | `cfa4-metrics` | `audio.rs` | struct | `ChannelNull` |
 | `cfa4-metrics` | `resource.rs` | struct | `MemSample` |

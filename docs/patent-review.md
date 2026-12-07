@@ -72,7 +72,11 @@ szabadalommal védett formátumot.
 | Huffyuv (HFYU) | dekódolás | `crates/huffyuv` | alap | függőben | | |
 | Ut Video | dekódolás | `crates/utvideo` | alap | függőben | | |
 | Lagarith | dekódolás | `crates/lagarith` (az FFmpeg Lagarith-dekódolójának portja) | alap | függőben | | |
+| DVB-felirat (EN 300 743) | dekódolás | `crates/dvbsub` | alap | függőben | | |
+| VobSub (DVD sub-picture) | dekódolás | `crates/vobsub` | alap | függőben | | |
 | Sorenson Video 1 (SVQ1) | dekódolás | `crates/svq1` (az FFmpeg SVQ1-dekódolójának portja) | alap | függőben | | |
+| PGS (Blu-ray Presentation Graphic Stream) bitmap-felirat | dekódolás; `.sup` és Matroska (`S_HDMV/PGS`) olvasása | `crates/pgs` (saját, a nyilvános formátumleírásból) | alap | függőben | | |
+| Microsoft MPEG-4 v3 (MS-MPEG4 v3, DIV3) | dekódolás | `crates/msmpeg4` (az FFmpeg MS-MPEG4-dekódolójának portja) | alap | függőben | | |
 | Indeo 4 / 5 | dekódolás | `crates/indeo45` (az FFmpeg Indeo 4/5-dekódolóinak portja) | alap | függőben | | |
 | Indeo 3 | dekódolás | `crates/indeo3` (az FFmpeg Indeo 3-dekódolójának portja) | alap | függőben | | |
 | Autodesk FLIC (FLI / FLC) | dekódolás | `crates/flic` (az FFmpeg FLIC-dekódolójának portja) | alap | függőben | | |
@@ -86,6 +90,7 @@ szabadalommal védett formátumot.
 | RealVideo 3.0 / 4.0 (RV30, RV40) | dekódolás | `crates/realvideo` `rv34` (az FFmpeg portja) | alap | függőben | | |
 | RealAudio Cook (RealAudio G2) | dekódolás | `crates/realaudio` (az FFmpeg portja) | alap | függőben | | |
 | ATRAC1 (Sony) | dekódolás | `crates/realaudio` `atrac1` (az FFmpeg portja) | alap | függőben | | |
+| RealAudio Lossless (RALF, RealNetworks) | dekódolás | `crates/realaudio` `ralf` (az FFmpeg portja) | alap | függőben | | |
 | ATRAC3 (Sony) | dekódolás | `crates/realaudio` (az FFmpeg portja) | alap | függőben | | |
 | ATRAC3plus (Sony) | dekódolás | `crates/realaudio` `atrac3p` (az FFmpeg portja) | alap | függőben | | |
 | ATRAC9 (Sony) | dekódolás | `crates/realaudio` `atrac9` (az FFmpeg portja) | alap | függőben | | |
@@ -139,6 +144,7 @@ szabadalommal védett formátumot.
 | AMV (video, IMA ADPCM-hang) | dekódolás; `.amv` fájlok olvasása | `crates/amv` (az FFmpeg AMV-dekódolóinak portja) | alap | függőben | | |
 | id RoQ (video, DPCM-hang) | dekódolás; `.roq` fájlok olvasása | `crates/roq` (az FFmpeg id RoQ-dekódolóinak portja) | alap | függőben | | |
 | Interplay MVE (video, DPCM-hang) | dekódolás; `.mve` fájlok olvasása | `crates/mve` (az FFmpeg Interplay-dekódolóinak portja) | alap | függőben | | |
+| QDesign Music 1 (QDMC) | dekódolás; QuickTime-fájlok olvasása | `crates/qdmc` (az FFmpeg QDMC-dekódolójának portja) | alap | függőben | | |
 | QDesign Music 2 (QDM2) | dekódolás; QuickTime-fájlok olvasása | `crates/qdm2` (az FFmpeg QDM2-dekódolójának portja) | alap | függőben | | |
 | AMR-NB, AMR-WB | dekódolás | `crates/amr` (az opencore-amr portja) | alap | függőben | | |
 | Musepack SV7, SV8 | dekódolás; `.mpc` fájlok olvasása | `crates/musepack` (a libmpcdec portja) | alap | függőben | | |

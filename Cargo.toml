@@ -68,6 +68,10 @@ cfa4-utvideo = { path = "crates/utvideo" }
 cfa4-lagarith = { path = "crates/lagarith" }
 cfa4-svq3 = { path = "crates/svq3" }
 cfa4-svq1 = { path = "crates/svq1" }
+cfa4-pgs = { path = "crates/pgs" }
+cfa4-msmpeg4 = { path = "crates/msmpeg4" }
+cfa4-dvbsub = { path = "crates/dvbsub" }
+cfa4-vobsub = { path = "crates/vobsub" }
 cfa4-indeo45 = { path = "crates/indeo45" }
 cfa4-indeo3 = { path = "crates/indeo3" }
 cfa4-flic = { path = "crates/flic" }
@@ -121,6 +125,7 @@ cfa4-roq = { path = "crates/roq" }
 cfa4-amv = { path = "crates/amv" }
 cfa4-mve = { path = "crates/mve" }
 cfa4-qdm2 = { path = "crates/qdm2" }
+cfa4-qdmc = { path = "crates/qdmc" }
 cfa4-realvideo = { path = "crates/realvideo" }
 cfa4-realmedia = { path = "crates/realmedia" }
 cfa4-bink = { path = "crates/bink" }
@@ -283,6 +288,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-mve]
+opt-level = 3
+
+[profile.dev.package.cfa4-qdmc]
 opt-level = 3
 
 [profile.dev.package.cfa4-qdm2]

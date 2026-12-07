@@ -607,6 +607,66 @@ fn a_dvd_video_folder_has_ifo_bup_and_vob_files_that_lsdvd_reads() {
     assert!(text.contains("Audio: 1, Language: ") && text.contains("Format: ac3"), "{text}");
 }
 
+/// CFA4-DVD-PULLDOWN-004: 23.976 fps film on an NTSC DVD with soft pulldown: the picture rate stays
+/// 24000/1001, the repeat-field flags run in the 3-2-3-2 cadence, the VOBU, cell and title times
+/// count the displayed fields, and the output without `dvdPulldown` stays as it was.
+#[test]
+fn a_dvd_with_soft_pulldown_codes_film_pictures_and_counts_the_displayed_fields() {
+    let (p, seq, m) = project();
+    let dir = tmp("disc-pulldown");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        mpeg2_container: "dvd".into(),
+        frame_size: Some((720, 480)),
+        frame_rate: Some(FrameRate::new(24000, 1001)),
+        pixel_aspect: Some((32, 27)),
+        dvd_pulldown: "soft".into(),
+        keyframe_distance: Some(12),
+        ..settings(&dir)
+    };
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert!(r.frames >= 23, "{} pictures", r.frames);
+    let video_ts = Path::new(&dir).join("VIDEO_TS");
+    // the title's playback time in the program chain: the displayed fields at 1501.5 ticks each
+    let ifo = std::fs::read(video_ts.join("VTS_01_0.IFO")).unwrap();
+    let be32 = |at: usize| u32::from_be_bytes([ifo[at], ifo[at + 1], ifo[at + 2], ifo[at + 3]]) as usize;
+    let pgcit = be32(0xCC) * 2048;
+    let pgc = pgcit + be32(pgcit + 12);
+    let n = r.frames as i64;
+    let shown = mpeg_out::pulldown_ticks(n);
+    assert_eq!(be32(pgc + 4) as u32, cfa4_dvd::Timing::Ntsc.timecode(shown as u32), "playback time of {n} film pictures = {shown} ticks");
+    // ffprobe: the decoder reports the repeated fields of every other picture
+    if let Ok(out) = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "frame=repeat_pict", "-of", "csv=p=0"])
+        .arg(video_ts.join("VTS_01_1.VOB"))
+        .output()
+    {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        let repeats = text.lines().filter(|l| l.trim().trim_end_matches(',') == "1").count();
+        assert!(out.status.success() && (repeats as i64 - n / 2).abs() <= 1, "{repeats} repeated of {n}: {text}{}", String::from_utf8_lossy(&out.stderr));
+    }
+}
+
+#[test]
+fn soft_pulldown_is_refused_where_it_makes_no_sense() {
+    let refuse = |s: ExportSettings, what: &str| {
+        let e = s.validate().err().map(|e| e.to_string());
+        assert!(e.as_deref().is_some_and(|e| e.contains(what)), "{e:?}");
+    };
+    let base = ExportSettings { dvd_pulldown: "soft".into(), ..dvd_settings("x") };
+    // other container
+    refuse(ExportSettings { mpeg2_container: "ps".into(), ..base.clone() }, "DVD-Video container");
+    refuse(ExportSettings { dvd_pulldown: "hard".into(), ..base.clone() }, "off or soft");
+    refuse(ExportSettings { field_order: FieldOrder::UpperFirst, ..base.clone() }, "progressive");
+    // 25 fps PAL is not film pulldown
+    let (p, seq, m) = project();
+    let dir = tmp("disc-pulldown-pal");
+    let _ = std::fs::remove_dir_all(&dir);
+    let e = export(&p, seq, &ExportSettings { path: dir, ..base }, &m, &Progress::default()).unwrap_err().to_string();
+    assert!(e.contains("23.976"), "{e}");
+}
+
 #[test]
 fn dvd_video_refuses_what_a_disc_cannot_play() {
     let (p, seq, m) = project();

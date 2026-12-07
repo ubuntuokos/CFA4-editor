@@ -482,6 +482,10 @@
   },
   {
    "from": "cfa4-media",
+   "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-media",
    "to": "cfa4-testkit"
   },
   {
@@ -1248,6 +1252,13 @@
    "kind": "struct",
    "module": "still/exr/piz.rs",
    "name": "PizChannel"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "Channel"
   },
   {
    "class": "audio",
@@ -4783,6 +4794,62 @@
    "kind": "type",
    "module": "still/exr/inflate.rs",
    "name": "Error"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "Decoded"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap.rs",
+   "name": "GainMapParams"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap.rs",
+   "name": "Origin"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap.rs",
+   "name": "Probe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/gainmap/iso.rs",
+   "name": "Block"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/jpeg.rs",
+   "name": "MpEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/jpeg.rs",
+   "name": "Segments"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/gainmap/xmp.rs",
+   "name": "Info"
   },
   {
    "class": "other",
@@ -12796,6 +12863,26 @@
   },
   {
    "from": "cfa4-media/still/exr.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },

@@ -55,6 +55,7 @@ fn audio_attr(a: &Audio) -> [u8; 8] {
         AudioKind::Ac3 => 0,
         AudioKind::Mpeg => 2,
         AudioKind::Lpcm => 4,
+        AudioKind::Dts => 6,
     };
     let channels = a.channels.clamp(1, 8) - 1;
     b[0] = mode << 5 | u8::from(a.language.is_some()) << 2;
@@ -67,7 +68,7 @@ fn audio_attr(a: &Audio) -> [u8; 8] {
             }) << 6
                 | u8::from(a.lpcm_rate == 96_000) << 4
         }
-        AudioKind::Ac3 => 0xC0,
+        AudioKind::Ac3 | AudioKind::Dts => 0xC0,
         AudioKind::Mpeg => 0,
     } | channels;
     if let Some(l) = a.language {
@@ -136,6 +137,12 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     for cell in cells {
         let (Some(first), Some(last)) = (scan_vobus.get(cell.start), scan_vobus.get(cell.end.wrapping_sub(1))) else { continue };
         let mut e = [0u8; 24];
+        // the cell category: STC discontinuity (byte 0, bit 1) when the system clock jumps at its start
+        if let Some(prev) = cell.start.checked_sub(1).and_then(|i| scan_vobus.get(i))
+            && crate::nav::clock_jumps(prev, first)
+        {
+            e[0] |= 0x02;
+        }
         put_timecode(&mut e, 4, playback_time(spec, last.e_ptm.wrapping_sub(first.s_ptm)));
         e[8..12].copy_from_slice(&first.first.to_be_bytes());
         e[12..16].copy_from_slice(&(first.first + first.sectors.saturating_sub(1)).to_be_bytes());
@@ -460,4 +467,41 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
         ifo.extend_from_slice(t);
     }
     ifo
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Timing, nav::Vobu};
+
+    fn audio(kind: AudioKind) -> Audio {
+        Audio { kind, channels: 6, language: None, lpcm_bits: 0, lpcm_rate: 0 }
+    }
+
+    #[test]
+    fn the_audio_attributes_name_the_coding_mode_of_every_kind() {
+        for (kind, mode) in [(AudioKind::Ac3, 0), (AudioKind::Mpeg, 2), (AudioKind::Lpcm, 4), (AudioKind::Dts, 6)] {
+            let a = audio_attr(&audio(kind));
+            assert_eq!(a[0] >> 5, mode, "{kind:?}");
+            assert_eq!(a[1] & 7, 5, "{kind:?}: six channels are code 5");
+        }
+        assert_eq!(audio_attr(&audio(AudioKind::Dts))[1] & 0xC0, 0xC0, "no dynamic range control field, as AC-3");
+        assert_eq!(audio_attr(&audio(AudioKind::Mpeg))[1] & 0xC0, 0);
+    }
+
+    #[test]
+    fn a_cell_that_starts_a_new_clock_says_so_in_its_category() {
+        let vobu = |first, scr, s, e| {
+            let mut v = Vobu::default();
+            (v.first, v.sectors, v.scr, v.s_ptm, v.e_ptm) = (first, 100, scr, s, e);
+            v
+        };
+        // three cells; the second one continues the clock, the third one jumps
+        let vobus = [vobu(0, 100, 90_000, 135_000), vobu(100, 200, 135_000, 180_000), vobu(200, 300, 900_000, 945_000)];
+        let spec = TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), chapters: vec![0] };
+        let p = pgc(&spec, &vobus, &[0..1, 1..2, 2..3], 1, None);
+        let cp = usize::from(u16::from_be_bytes([p[0xE8], p[0xE9]]));
+        let category: Vec<u8> = (0..3).map(|c| p[cp + 24 * c]).collect();
+        assert_eq!(category, [0x00, 0x00, 0x02]);
+    }
 }
