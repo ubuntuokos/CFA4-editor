@@ -191,7 +191,8 @@ pub enum Step {
 fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Option<cfa4_captions::Document> {
     let wanted = match settings.format {
         Format::MxfOp1a => settings.mxf_anc_captions,
-        Format::Dcp | Format::Imf => settings.dcp_subtitles,
+        Format::Dcp => settings.dcp_subtitles || crate::DcpClosedText::of(settings) != crate::DcpClosedText::Off,
+        Format::Imf => settings.dcp_subtitles,
         _ => false,
     };
     if !wanted {
@@ -364,7 +365,8 @@ impl Exporter {
         let measured = !settings.effects.loudness.enabled || audio.is_none();
         let captions = export_captions(&project, seq, &settings, range);
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
-        if matches!(settings.format, Format::Dcp | Format::Imf) && settings.dcp_subtitles && captions.is_none() {
+        let closed = crate::DcpClosedText::of(&settings) != crate::DcpClosedText::Off;
+        if matches!(settings.format, Format::Dcp | Format::Imf) && (settings.dcp_subtitles || closed) && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
             return Err(ExportError::Unsupported(format!("{what} subtitles: the sequence has no caption track")));
         }

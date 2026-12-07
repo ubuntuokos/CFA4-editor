@@ -120,6 +120,52 @@ impl DcpAspect {
     }
 }
 
+/// The namespace of the ST 429-12 CPL extension elements (`ClosedCaption`, `ClosedSubtitle`).
+const CLOSED_TEXT_NAMESPACE: &str = "http://www.smpte-ra.org/schemas/429-12/2008/TT";
+
+/// Closed text of a DCP (SMPTE ST 428-10, ST 429-12): the CPL element it becomes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DcpClosedText {
+    Off,
+    /// `ClosedCaption`.
+    Caption,
+    /// `ClosedSubtitle`.
+    Subtitle,
+}
+
+impl DcpClosedText {
+    pub const ALL: [DcpClosedText; 3] = [DcpClosedText::Off, DcpClosedText::Caption, DcpClosedText::Subtitle];
+
+    pub fn from_name(s: &str) -> Option<Self> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "" | "off" | "none" => Some(DcpClosedText::Off),
+            "caption" | "captions" | "cc" => Some(DcpClosedText::Caption),
+            "subtitle" | "subtitles" | "cs" => Some(DcpClosedText::Subtitle),
+            _ => None,
+        }
+    }
+    pub fn id(self) -> &'static str {
+        match self {
+            DcpClosedText::Off => "off",
+            DcpClosedText::Caption => "caption",
+            DcpClosedText::Subtitle => "subtitle",
+        }
+    }
+    /// What an export asks for (off unless set, and only for a DCP).
+    pub fn of(s: &ExportSettings) -> Self {
+        if s.format != Format::Dcp {
+            return DcpClosedText::Off;
+        }
+        DcpClosedText::from_name(&s.dcp_closed_text).unwrap_or(DcpClosedText::Off)
+    }
+    fn element(self) -> &'static str {
+        match self {
+            DcpClosedText::Caption => "ClosedCaption",
+            _ => "ClosedSubtitle",
+        }
+    }
+}
+
 /// A stereoscopic 3D DCP (SMPTE ST 429-10): how the sequence frame holds the two eyes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DcpStereo {
@@ -255,6 +301,12 @@ pub(crate) fn validate(s: &ExportSettings) -> Result<()> {
             ));
         }
         _ => {}
+    }
+    if DcpClosedText::from_name(&s.dcp_closed_text).is_none() {
+        return Err(ExportError::Unsupported(format!("unknown DCP closed text {:?}: choose off, caption or subtitle", s.dcp_closed_text)));
+    }
+    if DcpClosedText::of(s) != DcpClosedText::Off && dcp_subtitle_language(s).is_none_or(str::is_empty) {
+        return Err(ExportError::Unsupported("DCP closed text needs a language: set the subtitle or the package language".into()));
     }
     if let Some(z) = s.dcp_subtitle_depth {
         if !z.is_finite() || z.abs() > 100.0 {
@@ -743,6 +795,8 @@ pub(crate) struct DcpMux {
     /// The main sound's MCA labels and their sub-descriptor instance ids (the CPL repeats them).
     mca: Vec<(cfa4_mxf::McaLabel, [u8; 16])>,
     subtitles: Option<Subtitles>,
+    /// The closed text (ST 428-10 / ST 429-12): its kind, the cues and the language.
+    closed: Option<(DcpClosedText, cfa4_captions::Document, String)>,
     /// A stereoscopic DCP (ST 429-10): the pictures come left, right, left, … and `frames`
     /// counts the pairs.
     stereo: bool,
@@ -824,7 +878,11 @@ impl DcpMux {
             None => Vec::new(),
         };
         let fallback = immersive.then(|| crate::dcp_iab::IabFallback::of(settings));
-        let subtitles = match s.subtitles {
+        let closed = match (DcpClosedText::of(settings), &s.subtitles) {
+            (DcpClosedText::Off, _) | (_, None) => None,
+            (kind, Some(doc)) => Some((kind, doc.clone(), dcp_subtitle_language(settings).unwrap_or_default().to_string())),
+        };
+        let subtitles = match s.subtitles.filter(|_| settings.dcp_subtitles) {
             Some(doc) => Some(Subtitles {
                 doc,
                 language: dcp_subtitle_language(settings).unwrap_or_default().to_string(),
@@ -862,6 +920,7 @@ impl DcpMux {
             fallback,
             mca,
             subtitles,
+            closed,
             stereo,
             pictures: 0,
             frames: 0,
@@ -941,13 +1000,22 @@ impl DcpMux {
             Some((id, data)) => Some(write_file(format!("sub_{}.mxf", uuid_text(&id)), data, id, "application/mxf")?),
             None => None,
         };
+        let closed = match self.closed_track_file()? {
+            Some((id, data)) => Some(write_file(format!("cc_{}.mxf", uuid_text(&id)), data, id, "application/mxf")?),
+            None => None,
+        };
         let mut write = |name: String, xml: String, id: [u8; 16]| write_file(name, xml.into_bytes(), id, "text/xml");
         let cpl_id = uuid(&format!("{}|cpl", self.seed));
-        let cpl = write(format!("cpl_{}.xml", uuid_text(&cpl_id)), self.cpl(cpl_id, &picture, sound.as_ref(), subtitle.as_ref(), aux.as_ref()), cpl_id)?;
+        let cpl = write(
+            format!("cpl_{}.xml", uuid_text(&cpl_id)),
+            self.cpl(cpl_id, &picture, sound.as_ref(), subtitle.as_ref(), closed.as_ref(), aux.as_ref()),
+            cpl_id,
+        )?;
         let pkl_id = uuid(&format!("{}|pkl", self.seed));
         let mut assets = vec![&cpl, &picture];
         assets.extend(sound.as_ref());
         assets.extend(subtitle.as_ref());
+        assets.extend(closed.as_ref());
         assets.extend(aux.as_ref());
         let pkl = write(format!("pkl_{}.xml", uuid_text(&pkl_id)), self.pkl(pkl_id, &assets), pkl_id)?;
         assets.insert(0, &pkl);
@@ -986,6 +1054,7 @@ impl DcpMux {
             // a depth needs the 2014 schema (§3); without one the 2010 schema stays for legacy servers
             edition: if sub.depth.is_some() { cfa4_captions::dcst::Edition::V2014 } else { cfa4_captions::dcst::Edition::V2010 },
             depth: sub.depth.map(cfa4_captions::dcst::Depth::Fixed),
+            closed: false,
         };
         let xml = cfa4_captions::dcst::write_reel(&doc, &opts);
         let er = Rational::new(i32::try_from(rate.num).unwrap_or(24), i32::try_from(rate.den).unwrap_or(1));
@@ -1002,6 +1071,46 @@ impl DcpMux {
         Ok(Some((id, data)))
     }
 
+    /// The closed text track file (ST 429-5 carrying an ST 428-10 reel, no font: closed-type
+    /// displays use their own); (asset id, file bytes).
+    fn closed_track_file(&self) -> Result<Option<([u8; 16], Vec<u8>)>> {
+        let Some((_, doc, language)) = &self.closed else { return Ok(None) };
+        let id = uuid(&format!("{}|closed", self.seed));
+        let xml_id = uuid(&format!("{}|closed-reel", self.seed));
+        let rate = self.rate;
+        let end = rate.tick_of(i64::try_from(self.frames).unwrap_or(i64::MAX));
+        let mut doc = doc.clone();
+        doc.cues.retain_mut(|c| {
+            c.end = c.end.min(end);
+            c.start < c.end
+        });
+        let opts = cfa4_captions::dcst::ReelOptions {
+            id: format!("urn:uuid:{}", uuid_text(&xml_id)),
+            title: self.title.clone(),
+            issue_date: self.issued.clone(),
+            reel_number: 1,
+            language: language.clone(),
+            edit_rate: (rate.num, rate.den),
+            font: None,
+            size: cfa4_captions::dcst::DEFAULT_SIZE,
+            edition: cfa4_captions::dcst::Edition::V2010,
+            depth: None,
+            closed: true,
+        };
+        let xml = cfa4_captions::dcst::write_reel(&doc, &opts);
+        let er = Rational::new(i32::try_from(rate.num).unwrap_or(24), i32::try_from(rate.den).unwrap_or(1));
+        let ids = PackageIds {
+            material: Umid::dcinema(uuid(&format!("{}|closed-material", self.seed))),
+            file: Umid::dcinema(id),
+            material_name: self.title.clone(),
+            file_name: format!("{} closed text", self.title),
+        };
+        let mut cfg = cfa4_mxf::TimedTextConfig::new(er, i64::try_from(self.frames).unwrap_or(i64::MAX), xml_id, opts.edition.namespace(), ids);
+        cfg.modified = self.modified;
+        let data = cfa4_mxf::write_timed_text(&cfg, xml.as_bytes(), &[]).map_err(io)?;
+        Ok(Some((id, data)))
+    }
+
     fn header(&self, out: &mut String, id: [u8; 16]) {
         out.push_str(&format!("  <Id>urn:uuid:{}</Id>\n", uuid_text(&id)));
         out.push_str(&format!("  <AnnotationText>{}</AnnotationText>\n", xml_text(&self.title)));
@@ -1012,7 +1121,7 @@ impl DcpMux {
 
     /// Composition playlist (ST 429-7): one reel, main picture, main sound and the immersive
     /// audio `AuxData` of ST 429-18 clause 14.
-    fn cpl(&self, id: [u8; 16], picture: &Asset, sound: Option<&Asset>, subtitle: Option<&Asset>, aux: Option<&Asset>) -> String {
+    fn cpl(&self, id: [u8; 16], picture: &Asset, sound: Option<&Asset>, subtitle: Option<&Asset>, closed: Option<&Asset>, aux: Option<&Asset>) -> String {
         let rate = format!("{} {}", self.rate.num, self.rate.den);
         let mut x =
             String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CompositionPlaylist xmlns=\"http://www.smpte-ra.org/schemas/429-7/2006/CPL\">\n");
@@ -1071,6 +1180,18 @@ impl DcpMux {
             track(&mut x, a);
             x.push_str(&format!("          <Language>{}</Language>\n", xml_text(&sub.language)));
             x.push_str("        </MainSubtitle>\n");
+        }
+        if let (Some(a), Some((kind, _, language))) = (closed, &self.closed) {
+            // ST 429-12 extension elements, in their own namespace
+            let el = kind.element();
+            x.push_str(&format!("        <tt:{el} xmlns:tt=\"{CLOSED_TEXT_NAMESPACE}\">\n"));
+            track(&mut x, a);
+            if *kind == DcpClosedText::Caption {
+                x.push_str(&format!("          <tt:Language>{}</tt:Language>\n", xml_text(language)));
+            } else {
+                x.push_str(&format!("          <Language>{}</Language>\n", xml_text(language)));
+            }
+            x.push_str(&format!("        </tt:{el}>\n"));
         }
         if self.stereo {
             // FrameRate: the track file's sample rate, both eyes (ST 429-10 7.2.2)
