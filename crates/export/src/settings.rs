@@ -805,6 +805,8 @@ impl ExportSettings {
                 };
                 px * fps * 2.0 * q * f
             }
+            // 25 Mbit/s of video in every frame
+            Format::Dv => 25_000_000.0,
             Format::Mjpeg | Format::JpegSequence => px * 8.0 * (0.4 + self.quality as f64 / 100.0 * 2.0) * fps / 8.0,
             Format::PngSequence => px * if self.keeps_alpha() { 4.0 } else { 3.0 } * 0.45 * 8.0 * fps,
             Format::BmpSequence => px * 3.0 * 8.0 * fps,
@@ -980,6 +982,7 @@ impl ExportSettings {
                     v += &format!(", {}", crate::cineform_label(f, crate::cineform_quality(&self.cineform_quality)))
                 }
                 Format::Mjpeg | Format::JpegSequence => v += &format!(", quality {}", self.quality),
+                Format::Dv => v += if crate::dv_out::dv_profile(&self.dv_profile) == cfa4_dv::Format::Dvcpro25 { ", DVCPRO 25" } else { ", DV" },
                 Format::DpxSequence => v += &format!(", {}-bit RGB{}", self.dpx_bit_depth, if self.keeps_alpha() { "A" } else { "" }),
                 Format::Dcp => {
                     let res = if crate::DcpResolution::of(self) == crate::DcpResolution::FourK { "4K" } else { "2K" };
@@ -1032,6 +1035,7 @@ impl ExportSettings {
             Format::H264 | Format::Hevc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
+            Format::Dv => "QuickTime",
             Format::MxfOp1a | Format::MxfOpAtom => self.mxf_video_codec.label(),
             Format::Mpeg2 => match crate::Mpeg2Container::of(self) {
                 crate::Mpeg2Container::Ps => "Program Stream",

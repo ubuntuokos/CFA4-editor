@@ -38,6 +38,7 @@ mod dcp_iab;
 mod dcp_out;
 mod deflate;
 mod dsd_out;
+mod dv_out;
 pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
@@ -146,6 +147,10 @@ pub enum Format {
     /// QuickTime, Motion-JPEG + PCM.
     #[serde(rename = "mjpeg", alias = "Mjpeg")]
     Mjpeg,
+    /// QuickTime, DV / DVCAM or DVCPRO 25 ([`ExportSettings::dv_profile`]) by CFA4's own encoder
+    /// + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps.
+    #[serde(rename = "dv", alias = "Dv")]
+    Dv,
     /// Numbered PNG stills ([`image_sequence_path`]).
     #[serde(rename = "png", alias = "PngSequence")]
     PngSequence,
@@ -225,6 +230,7 @@ impl Format {
             "mxf" | "mxfop1a" | "op1a" => Format::MxfOp1a,
             "mxfopatom" | "opatom" | "mxfatom" | "avidmxf" => Format::MxfOpAtom,
             "mjpeg" | "motionjpeg" | "jpeg" => Format::Mjpeg,
+            "dv" | "dvcam" | "dv25" | "dvcpro" | "dvcpro25" | "dif" => Format::Dv,
             "png" | "pngsequence" => Format::PngSequence,
             "tif" | "tiff" | "tiffsequence" => Format::TiffSequence,
             "bmp" | "bmpsequence" => Format::BmpSequence,
@@ -259,6 +265,7 @@ impl Format {
             Format::Apv => "apv",
             Format::Cineform => "cineform",
             Format::Mjpeg => "mjpeg",
+            Format::Dv => "dv",
             Format::PngSequence => "png",
             Format::TiffSequence => "tiff",
             Format::BmpSequence => "bmp",
@@ -286,6 +293,7 @@ impl Format {
             Format::WebM => "webm",
             Format::Hls => "m3u8",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "mov",
+            Format::Dv => "mov",
             Format::PngSequence => "png",
             Format::TiffSequence => "tif",
             Format::BmpSequence => "bmp",
@@ -318,6 +326,7 @@ impl Format {
             Format::Apv => "APV",
             Format::Cineform => "GoPro CineForm",
             Format::Mjpeg => "QuickTime (Motion JPEG)",
+            Format::Dv => "DV / DVCAM",
             Format::PngSequence => "PNG",
             Format::TiffSequence => "TIFF",
             Format::BmpSequence => "BMP",
@@ -384,7 +393,7 @@ impl Format {
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
         self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 29] = [
+    pub const ALL: [Format; 30] = [
         Format::H264,
         Format::Hevc,
         Format::Av1,
@@ -395,6 +404,7 @@ impl Format {
         Format::Apv,
         Format::Cineform,
         Format::Mjpeg,
+        Format::Dv,
         Format::PngSequence,
         Format::TiffSequence,
         Format::BmpSequence,
@@ -476,6 +486,9 @@ pub struct ExportSettings {
     /// (empty = Film Scan 1).
     #[serde(default)]
     pub cineform_quality: String,
+    /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
+    #[serde(default)]
+    pub dv_profile: String,
     /// Video codec of the MXF formats (DNxHR unless set; the ProRes / DNxHR profile fields apply).
     #[serde(default)]
     pub mxf_video_codec: MxfVideoCodec,
@@ -938,6 +951,7 @@ impl Default for ExportSettings {
             apv_profile: String::new(),
             cineform_profile: String::new(),
             cineform_quality: String::new(),
+            dv_profile: String::new(),
             mxf_video_codec: MxfVideoCodec::default(),
             mxf_anc_captions: false,
             mxf_as11_core: String::new(),
@@ -1419,6 +1433,7 @@ fn video_factories() -> &'static RwLock<Vec<EncoderFactory>> {
             apv_factory,
             cineform_factory,
             mjpeg_factory,
+            dv_out::dv_factory,
             mpeg2_factory,
             dcp_out::dcp_factory,
             imf_out::imf_factory,
@@ -1795,7 +1810,7 @@ impl Mpeg2Encoder {
 
 /// The display aspect ratio MPEG-2 signals for `w` x `h` pictures of pixel aspect `par`: 4:3, 16:9
 /// or 2.21:1 when the picture is within 1 % of one, square samples otherwise.
-fn mpeg2_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v::encode::AspectRatio {
+pub(crate) fn mpeg2_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v::encode::AspectRatio {
     use cfa4_mpeg2v::encode::AspectRatio;
     let Some((n, d)) = par.filter(|(n, d)| *n > 0 && *d > 0 && n != d) else { return AspectRatio::Square };
     let dar = f64::from(w) * f64::from(n) / (f64::from(h.max(1)) * f64::from(d));
@@ -1847,7 +1862,7 @@ struct D10Encoder {
 
 /// ITU-R BT.601 limited-range 8-bit 4:2:2 of straight RGBA8, written into the 720-sample stored
 /// planes from line `top` on.
-fn rgba_to_yuv422_601(rgba: &[u8], w: usize, h: usize, top: usize, y: &mut [u8], u: &mut [u8], v: &mut [u8]) {
+pub(crate) fn rgba_to_yuv422_601(rgba: &[u8], w: usize, h: usize, top: usize, y: &mut [u8], u: &mut [u8], v: &mut [u8]) {
     let cw = w.div_ceil(2);
     for row in 0..h {
         let (Some(src), Some(yr), Some(ur), Some(vr)) = (
