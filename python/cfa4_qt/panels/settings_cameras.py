@@ -202,7 +202,10 @@ def match_gvfs(devices: list[UsbDevice], folders: list[str]) -> list[UsbDevice]:
 
 def cameras() -> list[Camera]:
     """The cameras and capture cards Qt reports now."""
-    from PySide6.QtMultimedia import QCameraDevice, QMediaDevices
+    try:
+        from PySide6.QtMultimedia import QCameraDevice, QMediaDevices
+    except ImportError:  # no multimedia runtime (for example libpulse missing): no cameras, never a crash
+        return []
 
     positions = {QCameraDevice.Position.FrontFace: N_("Front"), QCameraDevice.Position.BackFace: N_("Back")}
     out: list[Camera] = []
