@@ -5238,3 +5238,119 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
+	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…
+	GPU access	GPU యాక్సెస్
+	VA-API drivers	VA-API డ్రైవర్లు
+	NPU driver	NPU డ్రైవర్
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	ప్రతి GPU, NPU పరికర నోడ్‌ను మీరు తెరవగలరా. సరిచేయడం మిమ్మల్ని లేని గ్రూప్‌లో (render, video) చేరుస్తుంది; ఆ తర్వాత లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel, AMD GPUల హార్డ్‌వేర్ వీడియో డీకోడింగ్ డ్రైవర్ (Ubuntu ప్యాకేజీలు). NVDECతో డీకోడ్ చేసే NVIDIAకి అవసరం లేదు.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU కెర్నల్ మాడ్యూల్, ఫర్మ్‌వేర్ ఉన్నాయా. తనిఖీ మాత్రమే: ఏమి ఇన్‌స్టాల్ చేయాలో CFA4 చూపిస్తుంది.
+	Not needed	అవసరం లేదు
+	Waiting for logout	లాగ్ అవుట్ కోసం వేచి ఉంది
+	Undo: {command}	రద్దు చేయి: {command}
+	The engine sent no plan.	ఇంజిన్ ప్రణాళిక పంపలేదు.
+	Plan failed: {error}	ప్రణాళిక విఫలమైంది: {error}
+	Waiting for the administrator password…	నిర్వాహకుడి పాస్‌వర్డ్ కోసం వేచి ఉంది…
+	Done.	పూర్తయింది.
+	Log out and in again for the change to take effect.	మార్పు అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	Cancelled: nothing was changed.	రద్దు చేయబడింది: ఏమీ మారలేదు.
+	Failed: {error}	విఫలమైంది: {error}
+	Rolled back: {steps}	వెనక్కి తీసుకోబడింది: {steps}
+	unknown error	తెలియని లోపం
+	The actions here ask for an administrator password and change the system outside CFA4.	ఇక్కడి చర్యలు నిర్వాహకుడి పాస్‌వర్డ్ అడుగుతాయి, CFA4 బయట సిస్టమ్‌ను మారుస్తాయి.
+	Check All	అన్నీ తనిఖీ చేయి
+	Check failed: {error}	తనిఖీ విఫలమైంది: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ఈ బిల్డ్ మార్పులు చేయలేదు (లేనివి: {missing}). తనిఖీలు నడుస్తాయి.
+	Components	భాగాలు
+	Log	లాగ్
+	No system change was made by CFA4 yet.	CFA4 ఇంకా సిస్టమ్‌ను మార్చలేదు.
+	State: {state}	స్థితి: {state}
+	Plan…	ప్రణాళిక…
+	Run Undo…	రద్దు అమలు చేయి…
+	Apply…	వర్తింపజేయి…
+	Undo…	రద్దు చేయి…
+	Undo plan	రద్దు ప్రణాళిక
+	Plan	ప్రణాళిక
+	Nothing to do.	చేయవలసింది ఏమీ లేదు.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU లేదా NPUకి గ్రూప్ లేదా డ్రైవర్ కావాలి: సిస్టమ్ సెట్టింగ్‌లు (root) తెరవండి…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API డ్రైవర్ ఇన్‌స్టాల్ చేయండి లేదా GPU యాక్సెస్ సరిచేయండి: సిస్టమ్ సెట్టింగ్‌లు (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU లేదా NPUని తెరవలేము: గ్రూప్ సభ్యత్వం లేదు (సిస్టమ్ సెట్టింగ్‌లు (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU తయారీదారుల డ్రైవర్లను ఇన్‌స్టాల్ చేయదు. గ్రూప్ సభ్యత్వం, VA-API డ్రైవర్ సిస్టమ్ సెట్టింగ్‌లు (root)లో సరిచేయబడతాయి.
+	CPU	CPU
+	Decoded frames: {budget}	డీకోడ్ చేసిన ఫ్రేమ్‌లు: {budget}
+	Diagnostics	డయాగ్నస్టిక్స్
+	Drivers	డ్రైవర్లు
+	Every job runs here	ప్రతి పని ఇక్కడే నడుస్తుంది
+	Hardware Overview…	హార్డ్‌వేర్ అవలోకనం…
+	Kernel driver: {driver}	కెర్నల్ డ్రైవర్: {driver}
+	Log out and in again for the GPU group to take effect.	GPU గ్రూప్ అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	No GPU or NPU: everything runs on the CPU.	GPU లేదా NPU లేదు: అంతా CPUపై నడుస్తుంది.
+	No audio output: playback is silent.	ఆడియో అవుట్‌పుట్ లేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంటుంది.
+	No component.	భాగం లేదు.
+	No control surface connected.	కంట్రోల్ సర్ఫేస్ ఏదీ కనెక్ట్ కాలేదు.
+	No device found.	పరికరం కనబడలేదు.
+	No hardware decoder ({reason}).	హార్డ్‌వేర్ డీకోడర్ లేదు ({reason}).
+	No kernel driver is bound to this device.	ఈ పరికరానికి కెర్నల్ డ్రైవర్ కట్టుబడి లేదు.
+	Nothing to report.	నివేదించడానికి ఏమీ లేదు.
+	Open…	తెరువు…
+	Overview	అవలోకనం
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	చదవడానికి మాత్రమే: ఈ మెషీన్ హార్డ్‌వేర్ స్థితి ఒక్క చూపులో. ప్రతి వరుస దాని స్వంత పేజీని తెరుస్తుంది.
+	Software decoding only	సాఫ్ట్‌వేర్ డీకోడింగ్ మాత్రమే
+	The processor	ప్రాసెసర్
+	{count} device(s) connected	{count} పరికరాలు కనెక్ట్ అయ్యాయి
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు
+	no driver	డ్రైవర్ లేదు
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	మానిటర్ 1 పిక్సెల్ = డిస్‌ప్లే {n} పిక్సెల్(లు)
+	Auto-save	స్వయంచాలక భద్రపరచడం
+	CFA4 keeps none of its files here.	CFA4 తన ఫైళ్లను ఇక్కడ ఉంచదు.
+	CFA4 warns below {size} free.	ఖాళీ స్థలం {size} కంటే తక్కువైతే CFA4 హెచ్చరిస్తుంది.
+	CFA4's own display settings are on the Color page.	CFA4 సొంత డిస్‌ప్లే సెట్టింగ్‌లు రంగు పేజీలో ఉన్నాయి.
+	Color management	రంగు నిర్వహణ
+	Display {n}	డిస్‌ప్లే {n}
+	Displays	డిస్‌ప్లేలు
+	Displays…	డిస్‌ప్లేలు…
+	File system	ఫైల్ సిస్టమ్
+	Free	ఖాళీ
+	Full-screen playback	పూర్తి స్క్రీన్ ప్లేబ్యాక్
+	Low on space: {free} free on {root}.	స్థలం తక్కువ: {root}లో {free} ఖాళీ.
+	Manufacturer	తయారీదారు
+	Media cache	మీడియా కాష్
+	Media cache database	మీడియా కాష్ డేటాబేస్
+	Monitor pixels	మానిటర్ పిక్సెళ్లు
+	Mount point	మౌంట్ పాయింట్
+	No file system found.	ఫైల్ సిస్టమ్ కనుగొనబడలేదు.
+	Not known	తెలియదు
+	Open project	తెరిచిన ప్రాజెక్ట్
+	Physical size	భౌతిక పరిమాణం
+	Pixel density	పిక్సెల్ సాంద్రత
+	Primary	ప్రాథమిక
+	Read-only	చదవడానికి మాత్రమే
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన డిస్‌ప్లేలు. CFA4 ఇక్కడ ఏ డిస్‌ప్లే సెట్టింగ్‌నూ మార్చదు.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	చదవడానికి మాత్రమే: మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లు, CFA4 తన ఫైళ్లను ఎక్కడ ఉంచుతుందో. CFA4 ఇక్కడ డిస్క్‌లలో ఏమీ మార్చదు.
+	Reading the displays failed: {error}	డిస్‌ప్లేలను చదవడం విఫలమైంది: {error}
+	Reading the mounted file systems failed: {error}	మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లను చదవడం విఫలమైంది: {error}
+	Refresh rate	రిఫ్రెష్ రేట్
+	Resolution	రిజల్యూషన్
+	Serial number	సీరియల్ నంబర్
+	Smaller than {w} × {h}	{w} × {h} కంటే చిన్నది
+	Storage Devices	నిల్వ పరికరాలు
+	Storage Devices…	నిల్వ పరికరాలు…
+	Suitable	తగినది
+	The display is gone.	డిస్‌ప్లే ఇక కనెక్ట్ అయి లేదు.
+	The file system is gone.	ఫైల్ సిస్టమ్ ఇక మౌంట్ అయి లేదు.
+	The media cache disk is read-only.	మీడియా కాష్ డిస్క్ చదవడానికి మాత్రమే.
+	The system reports no display.	సిస్టమ్ ఏ డిస్‌ప్లేనూ నివేదించడం లేదు.
+	This file system is read-only: CFA4 cannot write its files here.	ఈ ఫైల్ సిస్టమ్ చదవడానికి మాత్రమే: CFA4 తన ఫైళ్లను ఇక్కడ రాయలేదు.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	మీడియా కాష్ ఎక్కడ ఉంటుందో, ఎంత పెరగవచ్చో మీడియా కాష్ పేజీలో సెట్ చేయబడుతుంది.
+	read-only	చదవడానికి మాత్రమే
+	{count} display(s) found	{count} డిస్‌ప్లే(లు) కనుగొనబడ్డాయి
+	{count} display(s), primary: {name}	{count} డిస్‌ప్లే(లు), ప్రాథమిక: {name}
+	{count} file system(s)	{count} ఫైల్ సిస్టమ్(లు)
+	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
+	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
+	{size} free	{size} ఖాళీ

@@ -160,6 +160,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("usd-probe", 1),
     ("tasks", 2),
     ("preview", 2),
+    ("plan-review", 2),
     ("store", 5),
     ("edit", 2),
     ("motion", 2),
@@ -205,6 +206,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("cli", 6),
     ("studio-host", 6),
     ("fetch", 6),
+    ("system-helper", 6),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -230,6 +232,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("gpu", "render"),
     ("cli", "cfa4"),
     ("tts", "tts-text"),
+    // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)
+    ("automation", "store"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).

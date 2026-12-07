@@ -5236,3 +5236,119 @@ export.summary	Low	matala
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Järjestelmäasetukset (root)
+	System Settings (root)…	Järjestelmäasetukset (root)…
+	GPU access	GPU-käyttöoikeus
+	VA-API drivers	VA-API-ajurit
+	NPU driver	NPU-ajuri
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Voitko avata jokaisen GPU- ja NPU-laitesolmun. Korjaus lisää sinut puuttuvaan ryhmään (render, video); kirjaudu sen jälkeen ulos ja takaisin sisään.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intelin ja AMD:n GPU:iden laitteistovideodekoodauksen ajuri (Ubuntu-paketit). Ei tarvita NVIDIAlla, joka dekoodaa NVDEC:llä.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ovatko NPU:n ydinmoduuli ja laiteohjelmisto paikalla. Vain tarkistus: CFA4 näyttää, mitä asentaa.
+	Not needed	Ei tarvita
+	Waiting for logout	Odottaa uloskirjautumista
+	Undo: {command}	Kumoa: {command}
+	The engine sent no plan.	Moottori ei lähettänyt suunnitelmaa.
+	Plan failed: {error}	Suunnitelma epäonnistui: {error}
+	Waiting for the administrator password…	Odotetaan ylläpitäjän salasanaa…
+	Done.	Valmis.
+	Log out and in again for the change to take effect.	Kirjaudu ulos ja takaisin sisään, jotta muutos tulee voimaan.
+	Cancelled: nothing was changed.	Peruttu: mitään ei muutettu.
+	Failed: {error}	Epäonnistui: {error}
+	Rolled back: {steps}	Palautettu: {steps}
+	unknown error	tuntematon virhe
+	The actions here ask for an administrator password and change the system outside CFA4.	Täällä olevat toiminnot pyytävät ylläpitäjän salasanaa ja muuttavat järjestelmää CFA4:n ulkopuolella.
+	Check All	Tarkista kaikki
+	Check failed: {error}	Tarkistus epäonnistui: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Tämä versio ei voi tehdä muutoksia (puuttuu: {missing}). Tarkistukset toimivat silti.
+	Components	Osat
+	Log	Loki
+	No system change was made by CFA4 yet.	CFA4 ei ole vielä muuttanut järjestelmää.
+	State: {state}	Tila: {state}
+	Plan…	Suunnitelma…
+	Run Undo…	Suorita kumoaminen…
+	Apply…	Käytä…
+	Undo…	Kumoa…
+	Undo plan	Kumoamissuunnitelma
+	Plan	Suunnitelma
+	Nothing to do.	Ei tehtävää.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU tai NPU tarvitsee ryhmän tai ajurin: avaa Järjestelmäasetukset (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Asenna VA-API-ajuri tai korjaa GPU-käyttöoikeus: Järjestelmäasetukset (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU:ta tai NPU:ta ei voi avata: ryhmän jäsenyys puuttuu (Järjestelmäasetukset (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ei asenna GPU-valmistajien ajureita. Ryhmäjäsenyys ja VA-API-ajuri korjataan Järjestelmäasetuksissa (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekoodatut kuvat: {budget}
+	Diagnostics	Diagnostiikka
+	Drivers	Ajurit
+	Every job runs here	Jokainen työ ajetaan tässä
+	Hardware Overview…	Laitteiston yleiskatsaus…
+	Kernel driver: {driver}	Ydinajuri: {driver}
+	Log out and in again for the GPU group to take effect.	Kirjaudu ulos ja takaisin, jotta GPU-ryhmä tulee voimaan.
+	No GPU or NPU: everything runs on the CPU.	Ei GPU:ta eikä NPU:ta: kaikki ajetaan suorittimella.
+	No audio output: playback is silent.	Ei äänilähtöä: toisto on äänetön.
+	No component.	Ei osia.
+	No control surface connected.	Ohjauspintaa ei ole kytketty.
+	No device found.	Laitetta ei löytynyt.
+	No hardware decoder ({reason}).	Ei laitteistodekooderia ({reason}).
+	No kernel driver is bound to this device.	Tähän laitteeseen ei ole sidottu ydinajuria.
+	Nothing to report.	Ei raportoitavaa.
+	Open…	Avaa…
+	Overview	Yleiskatsaus
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Vain luku: tämän koneen laitteiston tila yhdellä silmäyksellä. Jokainen rivi avaa oman sivunsa.
+	Software decoding only	Vain ohjelmistodekoodaus
+	The processor	Suoritin
+	{count} device(s) connected	{count} laitetta kytketty
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} lähtöä, {inputs} tuloa
+	no driver	ei ajuria
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorin kuvapiste = {n} näytön kuvapistettä
+	Auto-save	Automaattinen tallennus
+	CFA4 keeps none of its files here.	CFA4 ei säilytä täällä tiedostojaan.
+	CFA4 warns below {size} free.	CFA4 varoittaa, kun vapaata tilaa on alle {size}.
+	CFA4's own display settings are on the Color page.	CFA4:n omat näyttöasetukset ovat Väri-sivulla.
+	Color management	Värinhallinta
+	Display {n}	Näyttö {n}
+	Displays	Näytöt
+	Displays…	Näytöt…
+	File system	Tiedostojärjestelmä
+	Free	Vapaana
+	Full-screen playback	Koko näytön toisto
+	Low on space: {free} free on {root}.	Tila vähissä: {free} vapaana kohteessa {root}.
+	Manufacturer	Valmistaja
+	Media cache	Mediavälimuisti
+	Media cache database	Mediavälimuistin tietokanta
+	Monitor pixels	Monitorin kuvapisteet
+	Mount point	Liitoskohta
+	No file system found.	Tiedostojärjestelmää ei löytynyt.
+	Not known	Ei tiedossa
+	Open project	Avoin projekti
+	Physical size	Fyysinen koko
+	Pixel density	Pikselitiheys
+	Primary	Ensisijainen
+	Read-only	Vain luku
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Vain luku: järjestelmän ilmoittamat näytöt. CFA4 ei muuta täällä näyttöasetuksia.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Vain luku: liitetyt tiedostojärjestelmät ja se, missä CFA4 säilyttää tiedostojaan. CFA4 ei muuta täällä levyillä mitään.
+	Reading the displays failed: {error}	Näyttöjen lukeminen epäonnistui: {error}
+	Reading the mounted file systems failed: {error}	Liitettyjen tiedostojärjestelmien lukeminen epäonnistui: {error}
+	Refresh rate	Virkistystaajuus
+	Resolution	Tarkkuus
+	Serial number	Sarjanumero
+	Smaller than {w} × {h}	Pienempi kuin {w} × {h}
+	Storage Devices	Tallennuslaitteet
+	Storage Devices…	Tallennuslaitteet…
+	Suitable	Sopiva
+	The display is gone.	Näyttö ei ole enää kytkettynä.
+	The file system is gone.	Tiedostojärjestelmä ei ole enää liitettynä.
+	The media cache disk is read-only.	Mediavälimuistin levy on vain luku -tilassa.
+	The system reports no display.	Järjestelmä ei ilmoita yhtään näyttöä.
+	This file system is read-only: CFA4 cannot write its files here.	Tämä tiedostojärjestelmä on vain luku -tilassa: CFA4 ei voi kirjoittaa tiedostojaan tänne.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Mediavälimuistin sijainti ja enimmäiskoko asetetaan Mediavälimuisti-sivulla.
+	read-only	vain luku
+	{count} display(s) found	Näyttöjä löytyi: {count}
+	{count} display(s), primary: {name}	Näyttöjä: {count}, ensisijainen: {name}
+	{count} file system(s)	Tiedostojärjestelmiä: {count}
+	{count} file system(s) found	Tiedostojärjestelmiä löytyi: {count}
+	{free} free on the media cache disk	{free} vapaana mediavälimuistin levyllä
+	{size} free	{size} vapaana

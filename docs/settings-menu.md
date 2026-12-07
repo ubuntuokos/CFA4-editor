@@ -4,8 +4,8 @@
 
 The Settings window of the Qt 6 editor, `cfa4-qt` (`python/cfa4_qt/panels/settings.py` and
 `settings_hardware.py`, Edit ▸ Preferences ▸ <page>, Ctrl+,). Phases 1 and 2 were first built in
-the experimental Qt shell (`python/cfa4_devtools/qt_settings.py`, `cfa4-qt-shell`), which keeps its
-own copy for now; the editor is the one users see ([plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETTINGS-HW-002.md)). It merges the CFA3 Control Center layout, the FA3 SystemSettingsPage draft and the
+the experimental Qt shell (`cfa4-qt-shell`); its Settings window was removed in CFA4-SETTINGS-HW-003 D,
+so the editor is the only one ([plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETTINGS-HW-002.md)). It merges the CFA3 Control Center layout, the FA3 SystemSettingsPage draft and the
 current CFA4 preferences. New settings UI is Qt 6 / PySide6 only
 ([ADR F8](adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md)); the egui window is not extended.
 
@@ -91,10 +91,50 @@ Planned for this page once the engine acts on them: decode / encode / proxy thre
 per codec where several exist (own software, VA-API, NVDEC, GStreamer), decoder and encoder GPU,
 maximum hardware resolution, and the default GPU rendering of exports.
 
+## Overview and the device page (CFA4-SETTINGS-HW-003 R4)
+
+*Hardware & Devices ▸ Overview* is the group's first page: one row per hardware page (Accelerators,
+Decoding & Encoding, System Settings (root), Memory, Audio Hardware, Control Surfaces) with a summary,
+warnings and **Open…**. It reads only what the dialog already asks for (`hardware.inventory`,
+`codecs.capabilities`, `system.components`, `surface.devices`, Qt's audio devices, `memory.frameCacheMb`).
+The common device page (`python/cfa4_qt/panels/device_page.py`) lists the devices on the left and
+shows tabs on the right (Details, Capabilities, Drivers, Diagnostics); Accelerators is the first
+page built on it and keeps its two tables on the Capabilities tab.
+
+## Displays and Storage Devices (CFA4-SETTINGS-HW-004)
+
+Two read-only device pages after Accelerators. **Displays** lists `QGuiApplication.screens()`
+(Wayland and X11; it follows screens being plugged in and out): Details (name, manufacturer, model,
+serial number, resolution in device pixels, refresh rate, physical size, pixel density, scaling,
+position), Capabilities (full-screen playback from 1280 × 720, how many display pixels one monitor
+pixel takes, whether Color management is on; HDR is "not known" because Qt does not report it),
+Settings (a link to the Color page) and Diagnostics (a timestamped log). **Storage Devices** lists
+`QStorageInfo.mountedVolumes()` without pseudo file systems (`proc`, `tmpfs`, `overlay`, `squashfs`,
+portal and snap mounts…): Details, Capabilities (which CFA4 locations are on the disk: media cache,
+its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
+`project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
+is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
+The Overview gets a row for each.
+
+## System Settings (root) (CFA4-SETTINGS-HW-003)
+
+The last page of *Hardware & Devices* in the editor. It lists the components of
+`cfa4-system-helper` ([ADR-0018](adr/ADR-0018-system-components.md)): **GPU access** (membership of
+the group that opens `/dev/dri/renderD*` / `/dev/accel/accel*`), **VA-API drivers** (Intel:
+`intel-media-va-driver`, AMD: `mesa-va-drivers`; not needed on NVIDIA) and **NPU driver** (kernel
+module and firmware; check only). Per component: state, findings, **Check**, **Plan…** (the exact
+commands and their undo), **Apply…** (runs only the plan on screen, by its SHA-256, through
+`pkexec`; the password is asked every time), **Undo…** (takes back only what the helper did). The
+**Log** tab lists the helper's state file entries. Engine methods (`cfa4-cli serve`):
+`system.components`, `system.plan`, `system.apply` / `system.disable` / `system.uninstall` (answer
+`{started, job}` at once; the result arrives as the `systemHelperDone` event). A build without
+pkexec, the installed helper or its polkit action checks but does not apply, and says so.
+Accelerators and Decoding & Encoding link here when a group or a driver is missing.
+
 ## Later phases
 
 Devices
-(cameras, storage, monitors, drawing tablets), Local AI models, Publishing & providers, and the
+(cameras, drawing tablets), Local AI models, Publishing & providers, and the
 System (root) section with confirmation-gated helpers (GPU Unlock as an optional, separately
 installed component). Secret storage (tokens, passwords) is designed in a separate security
 project; no token value is ever written to settings files, logs or projects.
@@ -106,14 +146,18 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.cancel`, `settings.reset`, `settings.accelerators.devices`,
 `settings.accelerators.plans`, `settings.accelerators.refresh`, `settings.codecs.table`,
 `settings.codecs.hardwareDecoder`, `settings.codecs.gstreamer`, `settings.codecs.refresh`,
-`settings.mediaBackends.status`, `settings.mediaBackends.list`, `settings.mediaBackends.refresh`,
-`settings.mediaBackends.restricted`, `settings.mediaBackends.restricted.list`,
-`settings.mediaBackends.restricted.install`, `settings.mediaBackends.restricted.copy`,
-`menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`.
+`settings.system.components`, `settings.system.install`, `settings.system.refresh`,
+`settings.system.tabs`, `settings.system.<id>`, `settings.system.<id>.state|details|check|plan|apply|undo|planText|message`,
+`settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`,
+`settings.overview`, `settings.overview.<page>`, `settings.overview.<page>.summary|warning|open`,
+`settings.accelerators.page`, `settings.accelerators.page.list|tabs`, `settings.accelerators.page.tab.<key>`,
+`settings.accelerators.details|driver|notes|driversLink`,
+`settings.displays.page`, `settings.displays.page.list|tabs|empty`, `settings.displays.page.tab.<key>`,
+`settings.displays.refresh|details|capabilities|log|colorLink`,
+`settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
+`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`.
 
 ## Tests
 
-`python3 -m unittest python/tests/test_settings_backend.py` (with `PYTHONPATH=python`): the CLI
-contract and the data model always; the window itself when PySide6 is installed
-(`QT_QPA_PLATFORM=offscreen`); a round trip through the real engine when `target/debug/cfa4-cli`
-(or `CFA4_CLI`) exists. Rust: `cargo test -p cfa4-engine settings`, `cargo test -p cfa4-cli`.
+`python/tests/test_qt_settings_hardware.py`, `test_qt_settings_system.py` and
+`test_qt_settings_overview.py` (stub engine, `QT_QPA_PLATFORM=offscreen`). Rust: `cargo test -p cfa4-engine settings`, `cargo test -p cfa4-cli`.

@@ -5236,3 +5236,119 @@ export.summary	Low	låg
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systeminställningar (root)
+	System Settings (root)…	Systeminställningar (root)…
+	GPU access	GPU-åtkomst
+	VA-API drivers	VA-API-drivrutiner
+	NPU driver	NPU-drivrutin
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Om du kan öppna varje enhetsnod för GPU och NPU. Åtgärden lägger till dig i gruppen som saknas (render, video); logga sedan ut och in igen.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Drivrutinen för hårdvaruavkodning av video för Intel- och AMD-GPU:er (Ubuntu-paket). Behövs inte på NVIDIA, som avkodar med NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Om NPU:ns kärnmodul och fasta programvara finns. Endast kontroll: CFA4 visar vad som ska installeras.
+	Not needed	Behövs inte
+	Waiting for logout	Väntar på utloggning
+	Undo: {command}	Ångra: {command}
+	The engine sent no plan.	Motorn skickade ingen plan.
+	Plan failed: {error}	Planen misslyckades: {error}
+	Waiting for the administrator password…	Väntar på administratörslösenordet…
+	Done.	Klart.
+	Log out and in again for the change to take effect.	Logga ut och in igen för att ändringen ska gälla.
+	Cancelled: nothing was changed.	Avbrutet: inget ändrades.
+	Failed: {error}	Misslyckades: {error}
+	Rolled back: {steps}	Återställt: {steps}
+	unknown error	okänt fel
+	The actions here ask for an administrator password and change the system outside CFA4.	Åtgärderna här kräver ett administratörslösenord och ändrar systemet utanför CFA4.
+	Check All	Kontrollera alla
+	Check failed: {error}	Kontrollen misslyckades: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Den här versionen kan inte göra ändringar (saknas: {missing}). Kontrollerna körs ändå.
+	Components	Komponenter
+	Log	Logg
+	No system change was made by CFA4 yet.	CFA4 har ännu inte ändrat systemet.
+	State: {state}	Läge: {state}
+	Plan…	Plan…
+	Run Undo…	Kör ångra…
+	Apply…	Verkställ…
+	Undo…	Ångra…
+	Undo plan	Ångra-plan
+	Plan	Plan
+	Nothing to do.	Inget att göra.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU behöver en grupp eller drivrutin: öppna Systeminställningar (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installera VA-API-drivrutinen eller åtgärda GPU-åtkomsten: Systeminställningar (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	En GPU eller NPU kan inte öppnas: ett gruppmedlemskap saknas (Systeminställningar (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installerar inga drivrutiner från GPU-tillverkare. Gruppmedlemskap och VA-API-drivrutinen åtgärdas under Systeminställningar (root).
+	CPU	CPU
+	Decoded frames: {budget}	Avkodade bildrutor: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Drivrutiner
+	Every job runs here	Alla jobb körs här
+	Hardware Overview…	Hårdvaruöversikt…
+	Kernel driver: {driver}	Kärndrivrutin: {driver}
+	Log out and in again for the GPU group to take effect.	Logga ut och in igen för att GPU-gruppen ska gälla.
+	No GPU or NPU: everything runs on the CPU.	Ingen GPU eller NPU: allt körs på CPU:n.
+	No audio output: playback is silent.	Ingen ljudutgång: uppspelningen är tyst.
+	No component.	Ingen komponent.
+	No control surface connected.	Ingen kontrollyta ansluten.
+	No device found.	Ingen enhet hittades.
+	No hardware decoder ({reason}).	Ingen hårdvaruavkodare ({reason}).
+	No kernel driver is bound to this device.	Ingen kärndrivrutin är bunden till den här enheten.
+	Nothing to report.	Inget att rapportera.
+	Open…	Öppna…
+	Overview	Översikt
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Skrivskyddat: maskinens hårdvarutillstånd i en överblick. Varje rad öppnar sin egen sida.
+	Software decoding only	Endast programvaruavkodning
+	The processor	Processorn
+	{count} device(s) connected	{count} enhet(er) anslutna
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} utgång(ar), {inputs} ingång(ar)
+	no driver	ingen drivrutin
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} skärmpixel
+	Auto-save	Automatisk sparning
+	CFA4 keeps none of its files here.	CFA4 lagrar inga av sina filer här.
+	CFA4 warns below {size} free.	CFA4 varnar under {size} ledigt.
+	CFA4's own display settings are on the Color page.	CFA4:s egna skärminställningar finns på sidan Färg.
+	Color management	Färghantering
+	Display {n}	Skärm {n}
+	Displays	Skärmar
+	Displays…	Skärmar…
+	File system	Filsystem
+	Free	Ledigt
+	Full-screen playback	Uppspelning i helskärm
+	Low on space: {free} free on {root}.	Lite utrymme: {free} ledigt på {root}.
+	Manufacturer	Tillverkare
+	Media cache	Mediecache
+	Media cache database	Mediecachens databas
+	Monitor pixels	Monitorpixlar
+	Mount point	Monteringspunkt
+	No file system found.	Inget filsystem hittades.
+	Not known	Okänt
+	Open project	Öppet projekt
+	Physical size	Fysisk storlek
+	Pixel density	Pixeltäthet
+	Primary	Primär
+	Read-only	Skrivskyddad
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Skrivskyddat: skärmarna som systemet rapporterar. CFA4 ändrar inga skärminställningar här.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Skrivskyddat: de monterade filsystemen och var CFA4 lagrar sina filer. CFA4 ändrar ingenting på diskarna här.
+	Reading the displays failed: {error}	Det gick inte att läsa skärmarna: {error}
+	Reading the mounted file systems failed: {error}	Det gick inte att läsa de monterade filsystemen: {error}
+	Refresh rate	Uppdateringsfrekvens
+	Resolution	Upplösning
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Mindre än {w} × {h}
+	Storage Devices	Lagringsenheter
+	Storage Devices…	Lagringsenheter…
+	Suitable	Lämplig
+	The display is gone.	Skärmen är inte längre ansluten.
+	The file system is gone.	Filsystemet är inte längre monterat.
+	The media cache disk is read-only.	Mediecachens disk är skrivskyddad.
+	The system reports no display.	Systemet rapporterar ingen skärm.
+	This file system is read-only: CFA4 cannot write its files here.	Det här filsystemet är skrivskyddat: CFA4 kan inte skriva sina filer här.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Var mediecachen ligger och hur stor den får bli ställs in på sidan Mediecache.
+	read-only	skrivskyddad
+	{count} display(s) found	{count} skärm(ar) hittades
+	{count} display(s), primary: {name}	{count} skärm(ar), primär: {name}
+	{count} file system(s)	{count} filsystem
+	{count} file system(s) found	{count} filsystem hittades
+	{free} free on the media cache disk	{free} ledigt på mediecachens disk
+	{size} free	{size} ledigt

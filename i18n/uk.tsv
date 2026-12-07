@@ -5217,3 +5217,119 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системні налаштування (root)
+	System Settings (root)…	Системні налаштування (root)…
+	GPU access	Доступ до GPU
+	VA-API drivers	Драйвери VA-API
+	NPU driver	Драйвер NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Чи можете ви відкрити кожен вузол пристрою GPU і NPU. Виправлення додасть вас до відсутньої групи (render, video); потім вийдіть із сеансу й увійдіть знову.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйвер апаратного декодування відео для GPU Intel і AMD (пакунки Ubuntu). На NVIDIA не потрібен: там декодує NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Чи є модуль ядра й мікропрограма NPU. Лише перевірка: CFA4 показує, що встановити.
+	Not needed	Не потрібно
+	Waiting for logout	Очікує виходу із сеансу
+	Undo: {command}	Скасувати: {command}
+	The engine sent no plan.	Рушій не надіслав план.
+	Plan failed: {error}	План не складено: {error}
+	Waiting for the administrator password…	Очікування пароля адміністратора…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Вийдіть із сеансу й увійдіть знову, щоб зміна набула чинності.
+	Cancelled: nothing was changed.	Скасовано: нічого не змінено.
+	Failed: {error}	Не вдалося: {error}
+	Rolled back: {steps}	Відкочено: {steps}
+	unknown error	невідома помилка
+	The actions here ask for an administrator password and change the system outside CFA4.	Дії тут запитують пароль адміністратора й змінюють систему поза CFA4.
+	Check All	Перевірити все
+	Check failed: {error}	Перевірка не вдалася: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ця збірка не може вносити зміни (немає: {missing}). Перевірки все одно працюють.
+	Components	Компоненти
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 ще не змінював систему.
+	State: {state}	Стан: {state}
+	Plan…	План…
+	Run Undo…	Виконати скасування…
+	Apply…	Застосувати…
+	Undo…	Скасувати…
+	Undo plan	План скасування
+	Plan	План
+	Nothing to do.	Нічого робити.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU або NPU потрібна група чи драйвер: відкрити Системні налаштування (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Встановіть драйвер VA-API або виправте доступ до GPU: Системні налаштування (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Не вдається відкрити GPU або NPU: бракує членства в групі (Системні налаштування (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не встановлює драйвери виробників GPU. Членство в групах і драйвер VA-API виправляються в Системних налаштуваннях (root).
+	CPU	ЦП
+	Decoded frames: {budget}	Декодовані кадри: {budget}
+	Diagnostics	Діагностика
+	Drivers	Драйвери
+	Every job runs here	Усі завдання виконуються тут
+	Hardware Overview…	Огляд обладнання…
+	Kernel driver: {driver}	Драйвер ядра: {driver}
+	Log out and in again for the GPU group to take effect.	Вийдіть із сеансу й увійдіть знову, щоб група GPU набула чинності.
+	No GPU or NPU: everything runs on the CPU.	Немає GPU чи NPU: усе виконується на ЦП.
+	No audio output: playback is silent.	Немає аудіовиходу: відтворення без звуку.
+	No component.	Немає компонентів.
+	No control surface connected.	Немає під'єднаних поверхонь керування.
+	No device found.	Пристроїв не знайдено.
+	No hardware decoder ({reason}).	Немає апаратного декодера ({reason}).
+	No kernel driver is bound to this device.	До цього пристрою не прив'язано драйвер ядра.
+	Nothing to report.	Нічого повідомити.
+	Open…	Відкрити…
+	Overview	Огляд
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Лише читання: стан обладнання цього комп'ютера одним поглядом. Кожен рядок відкриває свою сторінку.
+	Software decoding only	Лише програмне декодування
+	The processor	Процесор
+	{count} device(s) connected	Під'єднано пристроїв: {count}
+	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
+	{outputs} output(s), {inputs} input(s)	Виходів: {outputs}, входів: {inputs}
+	no driver	немає драйвера
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 піксель монітора = {n} пікс. екрана
+	Auto-save	Автозбереження
+	CFA4 keeps none of its files here.	CFA4 не зберігає тут своїх файлів.
+	CFA4 warns below {size} free.	CFA4 попереджає, коли вільно менше {size}.
+	CFA4's own display settings are on the Color page.	Власні налаштування відображення CFA4 містяться на сторінці «Колір».
+	Color management	Керування кольором
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Вільно
+	Full-screen playback	Повноекранне відтворення
+	Low on space: {free} free on {root}.	Мало місця: вільно {free} на {root}.
+	Manufacturer	Виробник
+	Media cache	Кеш медіа
+	Media cache database	База даних кешу медіа
+	Monitor pixels	Пікселі монітора
+	Mount point	Точка монтування
+	No file system found.	Файлових систем не знайдено.
+	Not known	Невідомо
+	Open project	Відкритий проєкт
+	Physical size	Фізичний розмір
+	Pixel density	Щільність пікселів
+	Primary	Основний
+	Read-only	Лише читання
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Лише читання: екрани, про які повідомляє система. CFA4 не змінює тут жодних налаштувань відображення.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Лише читання: змонтовані файлові системи та місця, де CFA4 зберігає свої файли. CFA4 нічого не змінює тут на дисках.
+	Reading the displays failed: {error}	Не вдалося прочитати екрани: {error}
+	Reading the mounted file systems failed: {error}	Не вдалося прочитати змонтовані файлові системи: {error}
+	Refresh rate	Частота оновлення
+	Resolution	Роздільна здатність
+	Serial number	Серійний номер
+	Smaller than {w} × {h}	Менше за {w} × {h}
+	Storage Devices	Пристрої зберігання
+	Storage Devices…	Пристрої зберігання…
+	Suitable	Придатний
+	The display is gone.	Екран більше не під'єднано.
+	The file system is gone.	Файлову систему більше не змонтовано.
+	The media cache disk is read-only.	Диск кешу медіа доступний лише для читання.
+	The system reports no display.	Система не повідомляє про жоден екран.
+	This file system is read-only: CFA4 cannot write its files here.	Ця файлова система доступна лише для читання: CFA4 не може записувати сюди свої файли.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Де розташований кеш медіа і до якого розміру він може зростати, задається на сторінці «Кеш медіа».
+	read-only	лише читання
+	{count} display(s) found	Знайдено екранів: {count}
+	{count} display(s), primary: {name}	Екранів: {count}, основний: {name}
+	{count} file system(s)	Файлових систем: {count}
+	{count} file system(s) found	Знайдено файлових систем: {count}
+	{free} free on the media cache disk	{free} вільно на диску кешу медіа
+	{size} free	{size} вільно

@@ -5234,3 +5234,119 @@ export.summary	Low	niska
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ustawienia systemowe (root)
+	System Settings (root)…	Ustawienia systemowe (root)…
+	GPU access	Dostęp do GPU
+	VA-API drivers	Sterowniki VA-API
+	NPU driver	Sterownik NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Czy możesz otworzyć każdy węzeł urządzenia GPU i NPU. Naprawa dodaje cię do brakującej grupy (render, video); potem wyloguj się i zaloguj ponownie.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Sterownik sprzętowego dekodowania wideo dla GPU Intel i AMD (pakiety Ubuntu). Niepotrzebny na NVIDIA, która dekoduje przez NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Czy moduł jądra i firmware NPU są obecne. Tylko sprawdzenie: CFA4 pokazuje, co zainstalować.
+	Not needed	Niepotrzebne
+	Waiting for logout	Czeka na wylogowanie
+	Undo: {command}	Cofnij: {command}
+	The engine sent no plan.	Silnik nie przesłał planu.
+	Plan failed: {error}	Plan nie powiódł się: {error}
+	Waiting for the administrator password…	Oczekiwanie na hasło administratora…
+	Done.	Gotowe.
+	Log out and in again for the change to take effect.	Wyloguj się i zaloguj ponownie, aby zmiana zadziałała.
+	Cancelled: nothing was changed.	Anulowano: nic nie zmieniono.
+	Failed: {error}	Niepowodzenie: {error}
+	Rolled back: {steps}	Wycofano: {steps}
+	unknown error	nieznany błąd
+	The actions here ask for an administrator password and change the system outside CFA4.	Działania tutaj wymagają hasła administratora i zmieniają system poza CFA4.
+	Check All	Sprawdź wszystko
+	Check failed: {error}	Sprawdzenie nie powiodło się: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ta kompilacja nie może wprowadzać zmian (brak: {missing}). Sprawdzenia nadal działają.
+	Components	Komponenty
+	Log	Dziennik
+	No system change was made by CFA4 yet.	CFA4 nie zmienił jeszcze systemu.
+	State: {state}	Stan: {state}
+	Plan…	Plan…
+	Run Undo…	Wykonaj cofnięcie…
+	Apply…	Zastosuj…
+	Undo…	Cofnij…
+	Undo plan	Plan cofnięcia
+	Plan	Plan
+	Nothing to do.	Nic do zrobienia.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU lub NPU potrzebuje grupy lub sterownika: otwórz Ustawienia systemowe (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Zainstaluj sterownik VA-API lub napraw dostęp do GPU: Ustawienia systemowe (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Nie można otworzyć GPU lub NPU: brakuje członkostwa w grupie (Ustawienia systemowe (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 nie instaluje sterowników producentów GPU. Członkostwo w grupach i sterownik VA-API naprawia się w Ustawieniach systemowych (root).
+	CPU	CPU
+	Decoded frames: {budget}	Zdekodowane klatki: {budget}
+	Diagnostics	Diagnostyka
+	Drivers	Sterowniki
+	Every job runs here	Każde zadanie działa tutaj
+	Hardware Overview…	Przegląd sprzętu…
+	Kernel driver: {driver}	Sterownik jądra: {driver}
+	Log out and in again for the GPU group to take effect.	Wyloguj się i zaloguj ponownie, aby grupa GPU zadziałała.
+	No GPU or NPU: everything runs on the CPU.	Brak GPU i NPU: wszystko działa na CPU.
+	No audio output: playback is silent.	Brak wyjścia audio: odtwarzanie jest nieme.
+	No component.	Brak komponentów.
+	No control surface connected.	Brak podłączonych powierzchni sterujących.
+	No device found.	Nie znaleziono urządzenia.
+	No hardware decoder ({reason}).	Brak dekodera sprzętowego ({reason}).
+	No kernel driver is bound to this device.	Do tego urządzenia nie przypisano sterownika jądra.
+	Nothing to report.	Nic do zgłoszenia.
+	Open…	Otwórz…
+	Overview	Przegląd
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Tylko do odczytu: stan sprzętu tego komputera w skrócie. Każdy wiersz otwiera własną stronę.
+	Software decoding only	Tylko dekodowanie programowe
+	The processor	Procesor
+	{count} device(s) connected	Podłączone urządzenia: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Wyjścia: {outputs}, wejścia: {inputs}
+	no driver	brak sterownika
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitora = {n} piksel(e) ekranu
+	Auto-save	Autozapis
+	CFA4 keeps none of its files here.	CFA4 nie przechowuje tu żadnych swoich plików.
+	CFA4 warns below {size} free.	CFA4 ostrzega poniżej {size} wolnego miejsca.
+	CFA4's own display settings are on the Color page.	Własne ustawienia wyświetlania CFA4 są na stronie Kolor.
+	Color management	Zarządzanie kolorem
+	Display {n}	Ekran {n}
+	Displays	Ekrany
+	Displays…	Ekrany…
+	File system	System plików
+	Free	Wolne
+	Full-screen playback	Odtwarzanie pełnoekranowe
+	Low on space: {free} free on {root}.	Mało miejsca: {free} wolne na {root}.
+	Manufacturer	Producent
+	Media cache	Pamięć podręczna multimediów
+	Media cache database	Baza danych pamięci podręcznej multimediów
+	Monitor pixels	Piksele monitora
+	Mount point	Punkt montowania
+	No file system found.	Nie znaleziono systemu plików.
+	Not known	Nieznane
+	Open project	Otwarty projekt
+	Physical size	Rozmiar fizyczny
+	Pixel density	Gęstość pikseli
+	Primary	Główny
+	Read-only	Tylko do odczytu
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Tylko do odczytu: ekrany zgłaszane przez system. CFA4 nie zmienia tu żadnych ustawień wyświetlania.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Tylko do odczytu: zamontowane systemy plików i miejsca, w których CFA4 trzyma swoje pliki. CFA4 nic tu nie zmienia na dyskach.
+	Reading the displays failed: {error}	Nie udało się odczytać ekranów: {error}
+	Reading the mounted file systems failed: {error}	Nie udało się odczytać zamontowanych systemów plików: {error}
+	Refresh rate	Częstotliwość odświeżania
+	Resolution	Rozdzielczość
+	Serial number	Numer seryjny
+	Smaller than {w} × {h}	Mniejszy niż {w} × {h}
+	Storage Devices	Urządzenia pamięci masowej
+	Storage Devices…	Urządzenia pamięci masowej…
+	Suitable	Odpowiedni
+	The display is gone.	Ekran nie jest już podłączony.
+	The file system is gone.	System plików nie jest już zamontowany.
+	The media cache disk is read-only.	Dysk pamięci podręcznej multimediów jest tylko do odczytu.
+	The system reports no display.	System nie zgłasza żadnego ekranu.
+	This file system is read-only: CFA4 cannot write its files here.	Ten system plików jest tylko do odczytu: CFA4 nie może tu zapisywać swoich plików.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Położenie pamięci podręcznej multimediów i jej maksymalny rozmiar ustawia się na stronie Pamięć podręczna multimediów.
+	read-only	tylko do odczytu
+	{count} display(s) found	Znalezione ekrany: {count}
+	{count} display(s), primary: {name}	Ekrany: {count}, główny: {name}
+	{count} file system(s)	Systemy plików: {count}
+	{count} file system(s) found	Znalezione systemy plików: {count}
+	{free} free on the media cache disk	{free} wolne na dysku pamięci podręcznej multimediów
+	{size} free	{size} wolne

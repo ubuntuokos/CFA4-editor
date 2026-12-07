@@ -5234,3 +5234,119 @@ export.summary	Low	thấp
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Cài đặt hệ thống (root)
+	System Settings (root)…	Cài đặt hệ thống (root)…
+	GPU access	Truy cập GPU
+	VA-API drivers	Trình điều khiển VA-API
+	NPU driver	Trình điều khiển NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Bạn có mở được mọi nút thiết bị GPU và NPU không. Bản sửa thêm bạn vào nhóm còn thiếu (render, video); sau đó hãy đăng xuất và đăng nhập lại.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Trình điều khiển giải mã video phần cứng của GPU Intel và AMD (gói Ubuntu). Không cần trên NVIDIA, vốn giải mã bằng NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Mô-đun nhân và firmware của NPU có hay không. Chỉ kiểm tra: CFA4 cho biết cần cài gì.
+	Not needed	Không cần
+	Waiting for logout	Đang chờ đăng xuất
+	Undo: {command}	Hoàn tác: {command}
+	The engine sent no plan.	Bộ máy không gửi kế hoạch nào.
+	Plan failed: {error}	Lập kế hoạch thất bại: {error}
+	Waiting for the administrator password…	Đang chờ mật khẩu quản trị…
+	Done.	Xong.
+	Log out and in again for the change to take effect.	Hãy đăng xuất và đăng nhập lại để thay đổi có hiệu lực.
+	Cancelled: nothing was changed.	Đã hủy: không có gì thay đổi.
+	Failed: {error}	Thất bại: {error}
+	Rolled back: {steps}	Đã khôi phục: {steps}
+	unknown error	lỗi không xác định
+	The actions here ask for an administrator password and change the system outside CFA4.	Các thao tác ở đây yêu cầu mật khẩu quản trị và thay đổi hệ thống bên ngoài CFA4.
+	Check All	Kiểm tra tất cả
+	Check failed: {error}	Kiểm tra thất bại: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Bản dựng này không thể thay đổi (thiếu: {missing}). Việc kiểm tra vẫn chạy.
+	Components	Thành phần
+	Log	Nhật ký
+	No system change was made by CFA4 yet.	CFA4 chưa thay đổi hệ thống.
+	State: {state}	Trạng thái: {state}
+	Plan…	Kế hoạch…
+	Run Undo…	Chạy hoàn tác…
+	Apply…	Áp dụng…
+	Undo…	Hoàn tác…
+	Undo plan	Kế hoạch hoàn tác
+	Plan	Kế hoạch
+	Nothing to do.	Không có gì để làm.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Một GPU hoặc NPU cần nhóm hoặc trình điều khiển: mở Cài đặt hệ thống (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Cài trình điều khiển VA-API hoặc sửa quyền truy cập GPU: Cài đặt hệ thống (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Không mở được GPU hoặc NPU: thiếu tư cách thành viên nhóm (Cài đặt hệ thống (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 không cài trình điều khiển của hãng GPU. Tư cách thành viên nhóm và trình điều khiển VA-API được sửa ở Cài đặt hệ thống (root).
+	CPU	CPU
+	Decoded frames: {budget}	Khung hình đã giải mã: {budget}
+	Diagnostics	Chẩn đoán
+	Drivers	Trình điều khiển
+	Every job runs here	Mọi công việc chạy ở đây
+	Hardware Overview…	Tổng quan phần cứng…
+	Kernel driver: {driver}	Trình điều khiển nhân: {driver}
+	Log out and in again for the GPU group to take effect.	Hãy đăng xuất và đăng nhập lại để nhóm GPU có hiệu lực.
+	No GPU or NPU: everything runs on the CPU.	Không có GPU hay NPU: mọi thứ chạy trên CPU.
+	No audio output: playback is silent.	Không có đầu ra âm thanh: phát lại sẽ im lặng.
+	No component.	Không có thành phần.
+	No control surface connected.	Không có bề mặt điều khiển nào được kết nối.
+	No device found.	Không tìm thấy thiết bị.
+	No hardware decoder ({reason}).	Không có bộ giải mã phần cứng ({reason}).
+	No kernel driver is bound to this device.	Không có trình điều khiển nhân nào gắn với thiết bị này.
+	Nothing to report.	Không có gì để báo cáo.
+	Open…	Mở…
+	Overview	Tổng quan
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Chỉ đọc: trạng thái phần cứng của máy này trong nháy mắt. Mỗi hàng mở trang riêng của nó.
+	Software decoding only	Chỉ giải mã bằng phần mềm
+	The processor	Bộ xử lý
+	{count} device(s) connected	{count} thiết bị đã kết nối
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} đầu ra, {inputs} đầu vào
+	no driver	không có trình điều khiển
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 điểm ảnh màn hình theo dõi = {n} điểm ảnh màn hình
+	Auto-save	Tự động lưu
+	CFA4 keeps none of its files here.	CFA4 không lưu tệp nào của mình ở đây.
+	CFA4 warns below {size} free.	CFA4 cảnh báo khi còn trống dưới {size}.
+	CFA4's own display settings are on the Color page.	Cài đặt hiển thị riêng của CFA4 nằm ở trang Màu.
+	Color management	Quản lý màu
+	Display {n}	Màn hình {n}
+	Displays	Màn hình
+	Displays…	Màn hình…
+	File system	Hệ thống tệp
+	Free	Còn trống
+	Full-screen playback	Phát toàn màn hình
+	Low on space: {free} free on {root}.	Sắp hết dung lượng: còn trống {free} trên {root}.
+	Manufacturer	Nhà sản xuất
+	Media cache	Bộ nhớ đệm phương tiện
+	Media cache database	Cơ sở dữ liệu bộ nhớ đệm phương tiện
+	Monitor pixels	Điểm ảnh màn hình theo dõi
+	Mount point	Điểm gắn kết
+	No file system found.	Không tìm thấy hệ thống tệp.
+	Not known	Không rõ
+	Open project	Dự án đang mở
+	Physical size	Kích thước vật lý
+	Pixel density	Mật độ điểm ảnh
+	Primary	Chính
+	Read-only	Chỉ đọc
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Chỉ đọc: các màn hình hệ thống báo cáo. CFA4 không thay đổi cài đặt hiển thị nào ở đây.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Chỉ đọc: các hệ thống tệp đã gắn kết và nơi CFA4 lưu tệp. CFA4 không thay đổi gì trên đĩa ở đây.
+	Reading the displays failed: {error}	Không đọc được danh sách màn hình: {error}
+	Reading the mounted file systems failed: {error}	Không đọc được các hệ thống tệp đã gắn kết: {error}
+	Refresh rate	Tần số làm mới
+	Resolution	Độ phân giải
+	Serial number	Số sê-ri
+	Smaller than {w} × {h}	Nhỏ hơn {w} × {h}
+	Storage Devices	Thiết bị lưu trữ
+	Storage Devices…	Thiết bị lưu trữ…
+	Suitable	Phù hợp
+	The display is gone.	Màn hình không còn được kết nối.
+	The file system is gone.	Hệ thống tệp không còn được gắn kết.
+	The media cache disk is read-only.	Đĩa của bộ nhớ đệm phương tiện chỉ đọc.
+	The system reports no display.	Hệ thống không báo cáo màn hình nào.
+	This file system is read-only: CFA4 cannot write its files here.	Hệ thống tệp này chỉ đọc: CFA4 không thể ghi tệp vào đây.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Vị trí bộ nhớ đệm phương tiện và dung lượng tối đa được đặt ở trang Bộ nhớ đệm phương tiện.
+	read-only	chỉ đọc
+	{count} display(s) found	Tìm thấy {count} màn hình
+	{count} display(s), primary: {name}	{count} màn hình, chính: {name}
+	{count} file system(s)	{count} hệ thống tệp
+	{count} file system(s) found	Tìm thấy {count} hệ thống tệp
+	{free} free on the media cache disk	Còn trống {free} trên đĩa bộ nhớ đệm phương tiện
+	{size} free	Còn trống {size}

@@ -24,7 +24,7 @@ Design principles:
 ## 1. Layers
 
 ```text
- L6  apps/cfa4 · apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch
+ L6  apps/cfa4 · apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-system-helper
  L5  ui-egui · automation · store (cfa4-store) · tcsync-io · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs)
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
@@ -153,6 +153,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `preview` | L2 | `cfa4-preview`: preview planning (F3 of `CFA4-FINAL-PLAN`): quality tiers Draft/Standard/HQ/Frame with a cost model, adaptive quality choice and follow-up from measured frame times, render-time estimate, deterministic cache keys with a render-contract version, A/B compare plan, panic isolation; pure logic, no UI ([README](../crates/preview/README.md)) |
 | `render-contracts` | L3 | `cfa4-render-contracts`: render contracts v0 (phase C0 of `CFA4-RENDER-INTEGRATION-PLAN-001`): names the Frame ABI, job API and conversion types of `cfa4-frame`, `cfa4-tasks` and `cfa4-route` in one place and adds the thin new types (matte plane, capability decision, audio channel layout, worker protocol messages, capture trait); contract tests pin the shapes; no `unsafe`, no renderer, no queue |
 | `audit` | L1 | `cfa4-audit`: CFA4 common audit trail, AU-1 ([ADR 0008](adr/ADR-0008-cfa4-audit.md), [plan](plans/CFA4-AUDIT-001-1.0.md)): canonical form (RFC 8785, no floats) and SHA-256 hash of an audit event, **no database**; shared vectors `tests/vectors/audit/v1`, also read by the Python `cfa4_audit`. |
+| `plan-review` | L2 | `cfa4-plan-review`: Plan Review, PLR-F1 ([plan](plans/CFA4-DEV-PLANNOTATOR-001-F0-TERV.md), [ADR 0017](adr/ADR-0017-human-only-parancsok.md)): plan intake check, `Not Provided` rule, Markdown block model and content hash; **no I/O**. |
 | `store` | L5 | `cfa4-store`: CFA4's PostgreSQL client ([plan](plans/CFA4-TASKSTORE-PG-001.md), PG-1/PG-2): pool (`tokio-postgres` + `deadpool-postgres`, Unix socket), embedded migrations with one step back, the `cfa4-db-setup` cluster setup command, the `tasks` schema, and the `TaskBackend` trait with PostgreSQL and in-memory implementations of the `cfa4-tasks` queue; a missing server is a handled error, editing and playback never need it; no `unsafe` ([README](../crates/store/README.md)) |
 | `edit` | L2 | pure edit algebra (insert, overwrite, razor, ripple, roll, slip, slide, rate stretch…; text-based editing: `edit::transcript`) |
 | `motion` | L2 | `cfa4-motion`: the motion primitives the editor lacks (F2 of `CFA4-FINAL-PLAN`): curved motion path at constant speed baked into ordinary position keyframes, text stagger timing in exact ticks, golden tests of the existing easing curves, and the mapping of recipe motion onto the native parameters; pure logic, no UI ([README](../crates/motion/README.md)) |
@@ -193,6 +194,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `cfa4-cli` | L6 | headless CLI: `exec`, `run`, `inspect`, `describe`, `commands`, `import`, `export`, `render`, `probe`, `mcp`; `--bridge` targets the running app |
 | `cfa4-studio-host` | L6 | the live studio's own process: runs libobs (or the software backend), shows the scene the engine sends (S1: the project's current studio scene, `live.studio.scene.*` / `live.studio.source.*`), writes program frames into the frame ring; started, watched and restarted by the engine (`live.studio.host.*`), so a libobs crash never ends the editor (plan D2) |
 | `cfa4-fetch` | L6 | the downloader process (D5): reads one request on stdin, confines itself with the `fetch` profile of `cfa4-sandbox` (writes only the target directory, TCP out only to port 443 or the configured HTTPS proxy, no program start; refuses to run without the protections, plan D4), downloads over HTTPS (ureq + rustls, HTTPS-only redirects), checks size and SHA-256, reports JSON lines |
+| `cfa4-system-helper` | L6 | the root helper ([ADR-0018](adr/ADR-0018-system-components.md)): closed verbs and components (`gpu-access`, `vaapi-drivers`, `npu-check`), check and plan without root, apply only through `pkexec` with the approved plan's SHA-256, rollback, undo of its own changes only (state file), JSON out |
 
 ### What `cargo xtask layers` enforces
 

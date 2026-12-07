@@ -5234,3 +5234,119 @@ export.summary	Low	nízká
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systémová nastavení (root)
+	System Settings (root)…	Systémová nastavení (root)…
+	GPU access	Přístup ke GPU
+	VA-API drivers	Ovladače VA-API
+	NPU driver	Ovladač NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Zda můžete otevřít každý uzel zařízení GPU a NPU. Oprava vás přidá do chybějící skupiny (render, video); potom se odhlaste a znovu přihlaste.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Ovladač hardwarového dekódování videa pro GPU Intel a AMD (balíčky Ubuntu). Na NVIDIA není potřeba, ta dekóduje přes NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Zda je k dispozici modul jádra a firmware NPU. Jen kontrola: CFA4 ukáže, co nainstalovat.
+	Not needed	Není potřeba
+	Waiting for logout	Čeká na odhlášení
+	Undo: {command}	Zpět: {command}
+	The engine sent no plan.	Jádro neposlalo žádný plán.
+	Plan failed: {error}	Plán selhal: {error}
+	Waiting for the administrator password…	Čeká se na heslo správce…
+	Done.	Hotovo.
+	Log out and in again for the change to take effect.	Odhlaste se a znovu přihlaste, aby se změna projevila.
+	Cancelled: nothing was changed.	Zrušeno: nic se nezměnilo.
+	Failed: {error}	Selhalo: {error}
+	Rolled back: {steps}	Vráceno zpět: {steps}
+	unknown error	neznámá chyba
+	The actions here ask for an administrator password and change the system outside CFA4.	Zdejší akce vyžadují heslo správce a mění systém mimo CFA4.
+	Check All	Zkontrolovat vše
+	Check failed: {error}	Kontrola selhala: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Toto sestavení nemůže provádět změny (chybí: {missing}). Kontroly přesto běží.
+	Components	Součásti
+	Log	Protokol
+	No system change was made by CFA4 yet.	CFA4 zatím systém nezměnil.
+	State: {state}	Stav: {state}
+	Plan…	Plán…
+	Run Undo…	Provést vrácení…
+	Apply…	Použít…
+	Undo…	Vrátit…
+	Undo plan	Plán vrácení
+	Plan	Plán
+	Nothing to do.	Není co dělat.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU nebo NPU potřebuje skupinu nebo ovladač: otevřít Systémová nastavení (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Nainstalujte ovladač VA-API nebo opravte přístup ke GPU: Systémová nastavení (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU nebo NPU nelze otevřít: chybí členství ve skupině (Systémová nastavení (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 neinstaluje ovladače výrobců GPU. Členství ve skupinách a ovladač VA-API se opravují v Systémových nastaveních (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekódované snímky: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Ovladače
+	Every job runs here	Každá úloha běží zde
+	Hardware Overview…	Přehled hardwaru…
+	Kernel driver: {driver}	Ovladač jádra: {driver}
+	Log out and in again for the GPU group to take effect.	Odhlaste se a znovu přihlaste, aby skupina GPU začala platit.
+	No GPU or NPU: everything runs on the CPU.	Žádné GPU ani NPU: vše běží na CPU.
+	No audio output: playback is silent.	Žádný zvukový výstup: přehrávání je němé.
+	No component.	Žádná součást.
+	No control surface connected.	Není připojen žádný ovládací povrch.
+	No device found.	Nenalezeno žádné zařízení.
+	No hardware decoder ({reason}).	Žádný hardwarový dekodér ({reason}).
+	No kernel driver is bound to this device.	K tomuto zařízení není přiřazen žádný ovladač jádra.
+	Nothing to report.	Nic k hlášení.
+	Open…	Otevřít…
+	Overview	Přehled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Jen ke čtení: stav hardwaru tohoto počítače na jeden pohled. Každý řádek otevře svou stránku.
+	Software decoding only	Pouze softwarové dekódování
+	The processor	Procesor
+	{count} device(s) connected	Připojená zařízení: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Výstupy: {outputs}, vstupy: {inputs}
+	no driver	bez ovladače
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 pixel monitoru = {n} pixel(ů) displeje
+	Auto-save	Automatické ukládání
+	CFA4 keeps none of its files here.	CFA4 zde neukládá žádné své soubory.
+	CFA4 warns below {size} free.	CFA4 upozorní pod {size} volného místa.
+	CFA4's own display settings are on the Color page.	Vlastní nastavení zobrazení CFA4 jsou na stránce Barva.
+	Color management	Správa barev
+	Display {n}	Displej {n}
+	Displays	Displeje
+	Displays…	Displeje…
+	File system	Souborový systém
+	Free	Volné
+	Full-screen playback	Přehrávání na celou obrazovku
+	Low on space: {free} free on {root}.	Málo místa: {free} volných na {root}.
+	Manufacturer	Výrobce
+	Media cache	Mezipaměť médií
+	Media cache database	Databáze mezipaměti médií
+	Monitor pixels	Pixely monitoru
+	Mount point	Přípojný bod
+	No file system found.	Nenalezen žádný souborový systém.
+	Not known	Neznámé
+	Open project	Otevřený projekt
+	Physical size	Fyzická velikost
+	Pixel density	Hustota pixelů
+	Primary	Primární
+	Read-only	Jen pro čtení
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Jen pro čtení: displeje hlášené systémem. CFA4 zde nemění žádné nastavení zobrazení.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Jen pro čtení: připojené souborové systémy a kde CFA4 uchovává své soubory. CFA4 zde na discích nic nemění.
+	Reading the displays failed: {error}	Čtení displejů selhalo: {error}
+	Reading the mounted file systems failed: {error}	Čtení připojených souborových systémů selhalo: {error}
+	Refresh rate	Obnovovací frekvence
+	Resolution	Rozlišení
+	Serial number	Sériové číslo
+	Smaller than {w} × {h}	Menší než {w} × {h}
+	Storage Devices	Úložná zařízení
+	Storage Devices…	Úložná zařízení…
+	Suitable	Vhodný
+	The display is gone.	Displej již není připojen.
+	The file system is gone.	Souborový systém již není připojen.
+	The media cache disk is read-only.	Disk mezipaměti médií je jen pro čtení.
+	The system reports no display.	Systém nehlásí žádný displej.
+	This file system is read-only: CFA4 cannot write its files here.	Tento souborový systém je jen pro čtení: CFA4 sem nemůže zapisovat své soubory.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Umístění mezipaměti médií a její maximální velikost se nastavují na stránce Mezipaměť médií.
+	read-only	jen pro čtení
+	{count} display(s) found	Nalezené displeje: {count}
+	{count} display(s), primary: {name}	Displeje: {count}, primární: {name}
+	{count} file system(s)	Souborové systémy: {count}
+	{count} file system(s) found	Nalezené souborové systémy: {count}
+	{free} free on the media cache disk	{free} volných na disku mezipaměti médií
+	{size} free	{size} volných

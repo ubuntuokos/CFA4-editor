@@ -1,0 +1,28 @@
+[package]
+name = "cfa4-system-helper"
+description = "CFA4 system helper: the closed list of system-wide changes (GPU access, VA-API drivers, NPU check) the Settings root page plans and the user approves; run through pkexec (ADR-0018, CFA4-SETTINGS-HW-003)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "cfa4_system_helper"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cfa4-system-helper"
+path = "src/main.rs"
+
+[dependencies]
+cfa4-route = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"

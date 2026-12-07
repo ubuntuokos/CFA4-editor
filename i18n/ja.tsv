@@ -5243,3 +5243,119 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	システム設定（root）
+	System Settings (root)…	システム設定（root）…
+	GPU access	GPU アクセス
+	VA-API drivers	VA-API ドライバー
+	NPU driver	NPU ドライバー
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	すべての GPU と NPU のデバイスノードを開けるかどうか。修正すると不足しているグループ（render、video）に追加されます。その後ログアウトして再ログインしてください。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel と AMD の GPU のハードウェア映像デコード用ドライバー（Ubuntu パッケージ）。NVDEC でデコードする NVIDIA では不要です。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU のカーネルモジュールとファームウェアがあるかどうか。確認のみ: CFA4 はインストールするものを表示します。
+	Not needed	不要
+	Waiting for logout	ログアウト待ち
+	Undo: {command}	元に戻す: {command}
+	The engine sent no plan.	エンジンからプランが送られませんでした。
+	Plan failed: {error}	プランの作成に失敗しました: {error}
+	Waiting for the administrator password…	管理者パスワードを待っています…
+	Done.	完了しました。
+	Log out and in again for the change to take effect.	変更を有効にするにはログアウトして再ログインしてください。
+	Cancelled: nothing was changed.	キャンセルしました: 何も変更されていません。
+	Failed: {error}	失敗しました: {error}
+	Rolled back: {steps}	ロールバックしました: {steps}
+	unknown error	不明なエラー
+	The actions here ask for an administrator password and change the system outside CFA4.	ここでの操作は管理者パスワードを求め、CFA4 の外でシステムを変更します。
+	Check All	すべて確認
+	Check failed: {error}	確認に失敗しました: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	このビルドでは変更できません（不足: {missing}）。確認は引き続き実行されます。
+	Components	コンポーネント
+	Log	ログ
+	No system change was made by CFA4 yet.	CFA4 はまだシステムを変更していません。
+	State: {state}	状態: {state}
+	Plan…	プラン…
+	Run Undo…	元に戻すを実行…
+	Apply…	適用…
+	Undo…	元に戻す…
+	Undo plan	元に戻すプラン
+	Plan	プラン
+	Nothing to do.	何もすることはありません。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU または NPU にグループかドライバーが必要です: システム設定（root）を開く…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API ドライバーをインストールするか GPU アクセスを修正: システム設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU または NPU を開けません: グループのメンバーシップが不足しています（システム設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 は GPU ベンダーのドライバーをインストールしません。グループのメンバーシップと VA-API ドライバーはシステム設定（root）で修正します。
+	CPU	CPU
+	Decoded frames: {budget}	デコード済みフレーム: {budget}
+	Diagnostics	診断
+	Drivers	ドライバー
+	Every job runs here	すべての処理をここで実行
+	Hardware Overview…	ハードウェアの概要…
+	Kernel driver: {driver}	カーネルドライバー: {driver}
+	Log out and in again for the GPU group to take effect.	GPU グループを有効にするにはログアウトして再ログインしてください。
+	No GPU or NPU: everything runs on the CPU.	GPU も NPU もありません: すべて CPU で実行します。
+	No audio output: playback is silent.	音声出力がありません: 再生は無音です。
+	No component.	コンポーネントはありません。
+	No control surface connected.	コントロールサーフェスは接続されていません。
+	No device found.	デバイスが見つかりません。
+	No hardware decoder ({reason}).	ハードウェアデコーダーはありません（{reason}）。
+	No kernel driver is bound to this device.	このデバイスにはカーネルドライバーが割り当てられていません。
+	Nothing to report.	報告することはありません。
+	Open…	開く…
+	Overview	概要
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	読み取り専用: このマシンのハードウェアの状態を一目で確認できます。各行からそれぞれのページを開けます。
+	Software decoding only	ソフトウェアデコードのみ
+	The processor	プロセッサー
+	{count} device(s) connected	{count} 台のデバイスが接続済み
+	{gpus} GPU, {npus} NPU	GPU {gpus} 基、NPU {npus} 基
+	{outputs} output(s), {inputs} input(s)	出力 {outputs}、入力 {inputs}
+	no driver	ドライバーなし
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	モニターの 1 ピクセル = ディスプレイの {n} ピクセル
+	Auto-save	自動保存
+	CFA4 keeps none of its files here.	CFA4 はここにファイルを保存していません。
+	CFA4 warns below {size} free.	空き容量が {size} を下回ると CFA4 が警告します。
+	CFA4's own display settings are on the Color page.	CFA4 独自の表示設定は「カラー」ページにあります。
+	Color management	カラーマネジメント
+	Display {n}	ディスプレイ {n}
+	Displays	ディスプレイ
+	Displays…	ディスプレイ…
+	File system	ファイルシステム
+	Free	空き
+	Full-screen playback	フルスクリーン再生
+	Low on space: {free} free on {root}.	空き容量不足: {root} の空きは {free} です。
+	Manufacturer	メーカー
+	Media cache	メディアキャッシュ
+	Media cache database	メディアキャッシュデータベース
+	Monitor pixels	モニターのピクセル
+	Mount point	マウントポイント
+	No file system found.	ファイルシステムが見つかりません。
+	Not known	不明
+	Open project	開いているプロジェクト
+	Physical size	物理サイズ
+	Pixel density	ピクセル密度
+	Primary	プライマリ
+	Read-only	読み取り専用
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	読み取り専用: システムが報告するディスプレイです。CFA4 はここで表示設定を変更しません。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	読み取り専用: マウントされたファイルシステムと、CFA4 がファイルを置いている場所です。CFA4 はここでディスクを変更しません。
+	Reading the displays failed: {error}	ディスプレイを読み取れませんでした: {error}
+	Reading the mounted file systems failed: {error}	マウントされたファイルシステムを読み取れませんでした: {error}
+	Refresh rate	リフレッシュレート
+	Resolution	解像度
+	Serial number	シリアル番号
+	Smaller than {w} × {h}	{w} × {h} より小さい
+	Storage Devices	ストレージデバイス
+	Storage Devices…	ストレージデバイス…
+	Suitable	対応
+	The display is gone.	ディスプレイはもう接続されていません。
+	The file system is gone.	ファイルシステムはもうマウントされていません。
+	The media cache disk is read-only.	メディアキャッシュのディスクは読み取り専用です。
+	The system reports no display.	システムはディスプレイを報告していません。
+	This file system is read-only: CFA4 cannot write its files here.	このファイルシステムは読み取り専用です: CFA4 はここにファイルを書き込めません。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	メディアキャッシュの場所と最大サイズは「メディアキャッシュ」ページで設定します。
+	read-only	読み取り専用
+	{count} display(s) found	{count} 台のディスプレイが見つかりました
+	{count} display(s), primary: {name}	ディスプレイ {count} 台、プライマリ: {name}
+	{count} file system(s)	ファイルシステム {count} 個
+	{count} file system(s) found	{count} 個のファイルシステムが見つかりました
+	{free} free on the media cache disk	メディアキャッシュのディスクの空き: {free}
+	{size} free	空き {size}

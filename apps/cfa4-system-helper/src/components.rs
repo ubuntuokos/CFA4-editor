@@ -1,0 +1,319 @@
+//! The closed component list (ADR-0018 §3, CFA4-SETTINGS-HW-003 R1): what each component checks
+//! without root, the plan of changes it proposes, and how that plan is undone.
+//!
+//! - `gpu-access`: can the user open every `/dev/dri/renderD*` and `/dev/accel/accel*`? If a
+//!   group is missing, the plan adds the user to it (`gpasswd -a`); logging out and in is needed.
+//! - `vaapi-drivers`: the VA-API driver package for each Intel / AMD GPU (`intel-media-va-driver`,
+//!   `mesa-va-drivers`); the plan installs the missing ones with `apt-get`. NVIDIA: not needed
+//!   (NVDEC is the hardware path there, ADR 0003 §5).
+//! - `npu-check`: for an NPU, is its kernel module loaded and its firmware present? Check only.
+
+use std::path::Path;
+
+use cfa4_route::{DeviceKind, Vendor};
+use serde::{Deserialize, Serialize};
+
+use crate::sys::{self, Node, User};
+
+pub const GPU_ACCESS: &str = "gpu-access";
+pub const VAAPI_DRIVERS: &str = "vaapi-drivers";
+pub const NPU_CHECK: &str = "npu-check";
+/// Every component, in the order the Settings page lists them.
+pub const COMPONENTS: &[&str] = &[GPU_ACCESS, VAAPI_DRIVERS, NPU_CHECK];
+
+/// Where Ubuntu's VA-API drivers live (Linux x86_64 only).
+pub const DRI_DIR: &str = "/usr/lib/x86_64-linux-gnu/dri";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum State {
+    /// Nothing on this machine needs the component.
+    NotNeeded,
+    Ok,
+    Missing,
+    /// The change is made but takes effect only after logging out and in.
+    PendingLogout,
+    NotChecked,
+}
+
+/// The result of `check`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Check {
+    pub component: String,
+    pub state: State,
+    /// One line per finding (`/dev/dri/renderD128: needs group render`).
+    pub details: Vec<String>,
+    /// What the user can do when the helper cannot (`npu-check`, a node no group opens).
+    pub guidance: Vec<String>,
+    /// Whether `plan` / `apply` exist for this component.
+    pub can_apply: bool,
+}
+
+/// One change: the exact command and the command that undoes it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Action {
+    pub describe: String,
+    pub argv: Vec<String>,
+    pub undo: Option<Vec<String>>,
+}
+
+/// The plan the user approves. Its SHA-256 (over [`Plan::text`]) binds approval to execution.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Plan {
+    pub component: String,
+    pub user: String,
+    /// `apply` (make the change) or `undo` (take back what the helper did).
+    pub kind: String,
+    pub actions: Vec<Action>,
+    pub notes: Vec<String>,
+    pub logout_needed: bool,
+}
+
+impl Plan {
+    /// The canonical text of the plan (compact JSON, field order fixed by the struct).
+    pub fn text(&self) -> String {
+        serde_json::to_string(self).unwrap_or_default()
+    }
+}
+
+/// The user the check and the plan are for, and the system they look at.
+pub struct Ctx<'a> {
+    pub root: &'a Path,
+    pub user: User,
+    /// The groups of the user's running session, when the helper runs as that user (None as root).
+    pub session_gids: Option<Vec<u32>>,
+}
+
+fn s(x: &str) -> String {
+    x.to_string()
+}
+
+pub fn known(component: &str) -> bool {
+    COMPONENTS.contains(&component)
+}
+
+pub fn check(ctx: &Ctx<'_>, component: &str) -> Result<Check, String> {
+    match component {
+        GPU_ACCESS => Ok(gpu_access(ctx).0),
+        VAAPI_DRIVERS => Ok(vaapi(ctx.root).0),
+        NPU_CHECK => Ok(npu(ctx.root)),
+        _ => Err(format!("unknown component: {component}")),
+    }
+}
+
+/// The apply plan of a component (empty actions: nothing to do).
+pub fn plan(ctx: &Ctx<'_>, component: &str) -> Result<Plan, String> {
+    let mut plan =
+        Plan { component: s(component), user: ctx.user.name.clone(), kind: s("apply"), actions: Vec::new(), notes: Vec::new(), logout_needed: false };
+    match component {
+        GPU_ACCESS => {
+            let (_, missing) = gpu_access(ctx);
+            for group in missing {
+                plan.actions.push(Action {
+                    describe: format!("Add user {} to group {group}", ctx.user.name),
+                    argv: vec![s("gpasswd"), s("-a"), ctx.user.name.clone(), group.clone()],
+                    undo: Some(vec![s("gpasswd"), s("-d"), ctx.user.name.clone(), group]),
+                });
+            }
+            plan.logout_needed = !plan.actions.is_empty();
+            if plan.logout_needed {
+                plan.notes.push(s("Log out and in again afterwards: group membership applies to new sessions only."));
+            }
+        }
+        VAAPI_DRIVERS => {
+            let (_, missing) = vaapi(ctx.root);
+            if !missing.is_empty() {
+                let mut argv = vec![s("apt-get"), s("install"), s("-y"), s("--no-install-recommends")];
+                argv.extend(missing.iter().cloned());
+                let mut undo = vec![s("apt-get"), s("remove"), s("-y")];
+                undo.extend(missing.iter().cloned());
+                plan.actions.push(Action { describe: format!("Install {}", missing.join(", ")), argv, undo: Some(undo) });
+            }
+        }
+        NPU_CHECK => return Err(s("npu-check only checks: the page shows what to install")),
+        _ => return Err(format!("unknown component: {component}")),
+    }
+    if plan.actions.is_empty() {
+        plan.notes.push(s("Nothing to do."));
+    }
+    Ok(plan)
+}
+
+/// The undo plan: the undo commands of what the helper applied for `component` (latest first).
+pub fn undo_plan(ctx: &Ctx<'_>, component: &str, applied: &[Action]) -> Result<Plan, String> {
+    if !known(component) {
+        return Err(format!("unknown component: {component}"));
+    }
+    let mut plan = Plan { component: s(component), user: ctx.user.name.clone(), kind: s("undo"), actions: Vec::new(), notes: Vec::new(), logout_needed: false };
+    for a in applied.iter().rev() {
+        if let Some(undo) = &a.undo {
+            plan.actions.push(Action { describe: format!("Undo: {}", a.describe), argv: undo.clone(), undo: None });
+        }
+    }
+    plan.logout_needed = component == GPU_ACCESS && !plan.actions.is_empty();
+    if plan.actions.is_empty() {
+        plan.notes.push(s("Nothing to undo: the helper changed nothing for this component."));
+    }
+    Ok(plan)
+}
+
+fn rw(mode: u32, shift: u32) -> bool {
+    (mode >> shift) & 0o6 == 0o6
+}
+
+/// The check, and the groups the user must join.
+fn gpu_access(ctx: &Ctx<'_>) -> (Check, Vec<String>) {
+    let nodes = sys::device_nodes(ctx.root);
+    let mut check = Check { component: s(GPU_ACCESS), state: State::Ok, details: Vec::new(), guidance: Vec::new(), can_apply: true };
+    if nodes.is_empty() {
+        check.state = State::NotNeeded;
+        check.details.push(s("No GPU or NPU device node (/dev/dri/renderD*, /dev/accel/accel*)."));
+        return (check, Vec::new());
+    }
+    let listed = sys::listed_gids(ctx.root, &ctx.user);
+    let mut missing: Vec<String> = Vec::new();
+    let mut pending = false;
+    let mut blocked = false;
+    for node in &nodes {
+        match node_access(ctx, node, &listed) {
+            Access::Open => {}
+            Access::AfterLogout(group) => {
+                pending = true;
+                check.details.push(format!("{}: group {group} applies after logging out and in", node.path));
+            }
+            Access::NeedsGroup(group) => {
+                check.details.push(format!("{}: needs group {group}", node.path));
+                if !missing.contains(&group) {
+                    missing.push(group);
+                }
+            }
+            Access::Closed => {
+                blocked = true;
+                check.details.push(format!("{}: no group can open it (mode {:o})", node.path, node.mode));
+            }
+        }
+    }
+    if blocked {
+        check.guidance.push(s("A device node is closed to every group: check the udev rules of its driver."));
+    }
+    missing.sort();
+    check.state = if !missing.is_empty() || blocked {
+        State::Missing
+    } else if pending {
+        State::PendingLogout
+    } else {
+        State::Ok
+    };
+    (check, missing)
+}
+
+enum Access {
+    Open,
+    AfterLogout(String),
+    NeedsGroup(String),
+    Closed,
+}
+
+fn node_access(ctx: &Ctx<'_>, node: &Node, listed: &[u32]) -> Access {
+    if rw(node.mode, 0) || (node.uid == ctx.user.uid && rw(node.mode, 6)) {
+        return Access::Open;
+    }
+    if !rw(node.mode, 3) {
+        return Access::Closed;
+    }
+    let group = sys::group_by_gid(ctx.root, node.gid).map(|g| g.name).unwrap_or_else(|| node.gid.to_string());
+    if !listed.contains(&node.gid) {
+        return Access::NeedsGroup(group);
+    }
+    match &ctx.session_gids {
+        Some(gids) if !gids.contains(&node.gid) && node.gid != ctx.user.gid => Access::AfterLogout(group),
+        _ => Access::Open,
+    }
+}
+
+/// The VA-API package and driver file per GPU vendor.
+fn vaapi_package(vendor: Vendor) -> Option<(&'static str, &'static str)> {
+    match vendor {
+        Vendor::Intel => Some(("intel-media-va-driver", "iHD_drv_video.so")),
+        Vendor::Amd => Some(("mesa-va-drivers", "radeonsi_drv_video.so")),
+        Vendor::Nvidia | Vendor::Other => None,
+    }
+}
+
+/// The check, and the packages to install.
+fn vaapi(root: &Path) -> (Check, Vec<String>) {
+    let inv = cfa4_route::probe::probe(root);
+    let mut check = Check { component: s(VAAPI_DRIVERS), state: State::NotNeeded, details: Vec::new(), guidance: Vec::new(), can_apply: true };
+    let mut missing = Vec::new();
+    let mut wanted = Vec::new();
+    for gpu in inv.devices().iter().filter(|d| d.kind == DeviceKind::Gpu) {
+        match vaapi_package(gpu.vendor) {
+            Some(p) if !wanted.contains(&p) => wanted.push(p),
+            Some(_) => {}
+            None if gpu.vendor == Vendor::Nvidia => check.details.push(format!("{}: NVIDIA uses NVDEC, VA-API is not needed", gpu.name)),
+            None => {}
+        }
+    }
+    if wanted.is_empty() {
+        if check.details.is_empty() {
+            check.details.push(s("No Intel or AMD GPU."));
+        }
+        return (check, missing);
+    }
+    check.state = State::Ok;
+    for (package, driver) in wanted {
+        let installed = sys::package_installed(root, package);
+        let present = sys::under(root, &format!("{DRI_DIR}/{driver}")).is_file();
+        if installed && present {
+            check.details.push(format!("{package}: installed"));
+        } else if present {
+            check.details.push(format!("{package}: not installed, but {driver} is present"));
+        } else {
+            check.details.push(format!("{package}: missing"));
+            missing.push(package.to_string());
+        }
+    }
+    if !missing.is_empty() {
+        check.state = State::Missing;
+    }
+    (check, missing)
+}
+
+/// The kernel module and firmware directory per NPU vendor.
+fn npu_needs(vendor: Vendor) -> Option<(&'static str, &'static str, &'static str)> {
+    match vendor {
+        Vendor::Intel => Some(("intel_vpu", "/lib/firmware/intel/vpu", "linux-firmware (Intel NPU firmware) and a kernel with intel_vpu")),
+        Vendor::Amd => Some(("amdxdna", "/lib/firmware/amdnpu", "linux-firmware (AMD NPU firmware) and a kernel with amdxdna (6.14 or newer)")),
+        Vendor::Nvidia | Vendor::Other => None,
+    }
+}
+
+fn npu(root: &Path) -> Check {
+    let inv = cfa4_route::probe::probe(root);
+    let mut check = Check { component: s(NPU_CHECK), state: State::NotNeeded, details: Vec::new(), guidance: Vec::new(), can_apply: false };
+    for dev in inv.devices().iter().filter(|d| d.kind == DeviceKind::Npu) {
+        if check.state == State::NotNeeded {
+            check.state = State::Ok;
+        }
+        let Some((module, firmware, package)) = npu_needs(dev.vendor) else {
+            check.details.push(format!("{}: vendor not known to CFA4, not checked", dev.name));
+            continue;
+        };
+        let loaded = sys::module_loaded(root, module);
+        let has_fw = sys::dir_has_files(root, firmware);
+        check.details.push(format!(
+            "{}: module {module} {}, firmware {}",
+            dev.name,
+            if loaded { "loaded" } else { "not loaded" },
+            if has_fw { "present" } else { "missing" }
+        ));
+        if !loaded || !has_fw {
+            check.state = State::Missing;
+            check.guidance.push(format!("Install {package}."));
+        }
+    }
+    if check.state == State::NotNeeded {
+        check.details.push(s("No NPU."));
+    }
+    check
+}
