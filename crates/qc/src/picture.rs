@@ -416,7 +416,7 @@ mod tests {
         let mut f = frame(0, w, h);
         let mut y = vec![0u8; (w * h) as usize];
         for (i, v) in y.iter_mut().enumerate() {
-            *v = if (i / w as usize) % 2 == 0 { 40 } else { 200 };
+            *v = if (i / w as usize).is_multiple_of(2) { 40 } else { 200 };
         }
         f.data = PixelData::Yuv8 {
             planes: [Arc::new(y), Arc::new(vec![128; (w * h / 4) as usize]), Arc::new(vec![128; (w * h / 4) as usize])],
