@@ -337,6 +337,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-dvbsub"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-dvd"
 version = "0.10.0"
 dependencies = [
@@ -370,6 +377,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-color",
  "cfa4-time",
+ "log",
  "rayon",
  "serde",
 ]
@@ -407,6 +415,7 @@ dependencies = [
  "cfa4-dnx",
  "cfa4-dts",
  "cfa4-dv",
+ "cfa4-dvbsub",
  "cfa4-dvd",
  "cfa4-evc",
  "cfa4-ffv1",
@@ -433,6 +442,7 @@ dependencies = [
  "cfa4-magicyuv",
  "cfa4-matroska",
  "cfa4-mobiclip",
+ "cfa4-model3d",
  "cfa4-mpa",
  "cfa4-mpeg2v",
  "cfa4-mpegts",
@@ -469,6 +479,7 @@ dependencies = [
  "cfa4-tta",
  "cfa4-twinvq",
  "cfa4-utvideo",
+ "cfa4-vobsub",
  "cfa4-vp8",
  "cfa4-vp9",
  "cfa4-yamaha-oki",
@@ -661,6 +672,7 @@ dependencies = [
  "image",
  "log",
  "rayon",
+ "roxmltree",
  "serde",
  "thiserror",
 ]
@@ -669,6 +681,16 @@ dependencies = [
 name = "cfa4-mobiclip"
 version = "0.10.0"
 dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-model3d"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror",
 ]
 
@@ -954,6 +976,14 @@ dependencies = [
 name = "cfa4-utvideo"
 version = "0.10.0"
 dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-vobsub"
+version = "0.10.0"
+dependencies = [
+ "miniz_oxide 0.8.9",
  "thiserror",
 ]
 

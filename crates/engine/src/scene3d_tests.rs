@@ -1,0 +1,129 @@
+use crate::Session;
+use serde_json::{Value, json};
+use std::path::PathBuf;
+
+fn temp_dir(tag: &str) -> PathBuf {
+    let d = std::env::temp_dir().join(format!("cfa4-scene3d-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+const OBJ: &str = "mtllib m.mtl\no tri\nv 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n";
+
+fn session_with_asset(d: &std::path::Path) -> (Session, u64, String) {
+    let obj = d.join("tri.obj");
+    std::fs::write(&obj, OBJ).unwrap();
+    std::fs::write(d.join("m.mtl"), "newmtl a\n").unwrap();
+    let mut s = Session::default();
+    let path = obj.to_string_lossy().to_string();
+    let r = s.execute("scene3d.import", json!({"path": path})).unwrap();
+    (s, r["id"].as_u64().unwrap(), path)
+}
+
+#[test]
+fn import_lists_checks_and_undoes() {
+    let d = temp_dir("import");
+    let (mut s, id, path) = session_with_asset(&d);
+    let l = s.execute("scene3d.list", json!({})).unwrap();
+    let a = &l["assets"][0];
+    assert_eq!(a["format"], "obj");
+    assert_eq!(a["route"], "A", "route A is the default");
+    assert_eq!(a["summary"]["triangles"], 1);
+    assert_eq!(a["dependencies"][0]["uri"], "m.mtl");
+    assert_eq!(s.execute("scene3d.check", json!({"id": id})).unwrap()["results"][0]["status"], "ok");
+
+    std::fs::write(d.join("m.mtl"), "newmtl changed\n").unwrap();
+    let c = s.execute("scene3d.check", json!({})).unwrap();
+    assert_eq!(c["results"][0]["status"], "changed");
+    assert_eq!(c["results"][0]["changed"][0], "m.mtl");
+    std::fs::remove_file(d.join("m.mtl")).unwrap();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["results"][0]["status"], "missing-dependency");
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["results"][0]["status"], "missing");
+
+    assert!(s.undo().is_some());
+    assert!(s.project.scene3d.is_empty());
+    assert!(s.execute("scene3d.check", json!({"id": id})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn route_switch_keeps_report_and_data() {
+    let d = temp_dir("route");
+    let (mut s, id, _) = session_with_asset(&d);
+    let before = s.execute("scene3d.list", json!({})).unwrap()["assets"][0].clone();
+    s.execute("scene3d.setRoute", json!({"id": id, "route": "B"})).unwrap();
+    let mid = s.execute("scene3d.list", json!({})).unwrap()["assets"][0].clone();
+    assert_eq!(mid["route"], "B");
+    s.execute("scene3d.setRoute", json!({"id": id, "route": "A"})).unwrap();
+    assert_eq!(s.execute("scene3d.list", json!({})).unwrap()["assets"][0], before, "A→B→A loses nothing (P-A3)");
+    assert!(s.execute("scene3d.setRoute", json!({"id": id, "route": "C"})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn relink_needs_consent_for_a_different_file() {
+    let d = temp_dir("relink");
+    let (mut s, id, _) = session_with_asset(&d);
+    let copy = d.join("copy.obj");
+    std::fs::write(&copy, OBJ).unwrap();
+    let r = s.execute("scene3d.relink", json!({"id": id, "path": copy.to_string_lossy()})).unwrap();
+    assert_eq!(r["sameFile"], true);
+    let other = d.join("other.obj");
+    std::fs::write(&other, "v 0 0 0\nv 1 0 0\nv 0 1 0\nv 1 1 0\nf 1 2 3 4\n").unwrap();
+    let p = other.to_string_lossy().to_string();
+    assert!(s.execute("scene3d.relink", json!({"id": id, "path": p})).is_err());
+    s.execute("scene3d.relink", json!({"id": id, "path": p, "accept": true})).unwrap();
+    let a = s.execute("scene3d.list", json!({})).unwrap()["assets"][0].clone();
+    assert_eq!(a["summary"]["triangles"], 2);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn overrides_active_camera_and_remove() {
+    let d = temp_dir("ovr");
+    let (mut s, id, _) = session_with_asset(&d);
+    s.execute("scene3d.setOverride", json!({"id": id, "node": 0, "visible": false})).unwrap();
+    assert_eq!(s.project.scene3d.get(id).unwrap().overrides.len(), 1);
+    assert!(s.execute("scene3d.setOverride", json!({"id": id, "node": 5, "visible": false})).is_err());
+    assert!(s.execute("scene3d.setOverride", json!({"id": id, "node": 0, "matrix": [1, 2]})).is_err());
+    s.execute("scene3d.setOverride", json!({"id": id, "node": 0, "visible": Value::Null})).unwrap();
+    assert!(s.project.scene3d.get(id).unwrap().overrides.is_empty(), "clearing every field removes the override");
+    assert!(s.execute("scene3d.setActive", json!({"id": id, "camera": 0})).is_err(), "an OBJ has no camera");
+    s.execute("scene3d.remove", json!({"id": id})).unwrap();
+    assert!(s.project.scene3d.is_empty());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn hostile_files_are_errors_not_crashes() {
+    let d = temp_dir("bad");
+    let mut s = Session::default();
+    for (name, bytes) in [("a.gltf", b"{not json".to_vec()), ("b.glb", b"glTF\x02\0\0\0".to_vec()), ("c.stl", vec![0u8; 3]), ("d.fbx", vec![1])] {
+        let f = d.join(name);
+        std::fs::write(&f, bytes).unwrap();
+        assert!(s.execute("scene3d.import", json!({"path": f.to_string_lossy()})).is_err(), "{name}");
+    }
+    assert!(s.execute("scene3d.import", json!({"path": "/nonexistent/x.obj"})).is_err());
+    assert!(s.project.scene3d.is_empty());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn project_without_3d_has_no_scene3d_section_and_roundtrips_with_it() {
+    let d = temp_dir("rt");
+    let mut plain = Session::default();
+    let p0 = d.join("plain.fcproj").to_string_lossy().to_string();
+    plain.execute("file.saveAs", json!({"path": p0})).unwrap();
+    let v: Value = serde_json::from_slice(&std::fs::read(d.join("plain.fcproj")).unwrap()).unwrap();
+    assert!(v["project"].get("scene3d").is_none(), "P-A1: no 3D, no section");
+
+    let (mut s, _, _) = session_with_asset(&d);
+    let p1 = d.join("with.fcproj").to_string_lossy().to_string();
+    s.execute("file.saveAs", json!({"path": p1})).unwrap();
+    let mut t = Session::default();
+    t.execute("file.open", json!({"path": p1})).unwrap();
+    assert_eq!(t.project.scene3d, s.project.scene3d, "U1-A5 round trip");
+    let _ = std::fs::remove_dir_all(&d);
+}
