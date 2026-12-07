@@ -5356,3 +5356,29 @@ export.summary	Low	thấp
 	Full-screen playback display:	Màn hình phát toàn màn hình:
 	Warn when free space is below:	Cảnh báo khi dung lượng trống dưới:
 	{name} (not connected)	{name} (không kết nối)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Sau
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 chưa ghi hình từ máy quay: tính năng ghi sẽ có cùng Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 không tự nhập gì: hãy chọn clip trong Trình duyệt phương tiện.
+	Camera clips (CLIP)	Clip máy quay (CLIP)
+	Camera folders	Thư mục máy quay
+	Cameras & Card Readers	Máy quay và đầu đọc thẻ
+	Cameras & Card Readers…	Máy quay và đầu đọc thẻ…
+	External	Bên ngoài
+	Front	Trước
+	No camera, capture card or camera card found.	Không tìm thấy máy quay, thẻ thu hình hay thẻ nhớ máy quay.
+	Open in Media Browser	Mở trong Trình duyệt phương tiện
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Máy ảnh và máy quay (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Chỉ đọc: các máy quay và thẻ thu hình hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không mở máy quay nào ở đây.
+	Reading the cameras failed: {error}	Không đọc được danh sách máy quay: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Thiết bị không còn được kết nối.
+	The system reports no format.	Hệ thống không báo cáo định dạng nào.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} máy quay, {cards} thẻ máy quay
+	{cameras} camera(s), {cards} camera card(s) found	Tìm thấy {cameras} máy quay, {cards} thẻ máy quay
+	{cards} camera card(s) found	Tìm thấy {cards} thẻ máy quay
+	{count} clip or photo file(s), {size}	{count} tệp clip hoặc ảnh, {size}

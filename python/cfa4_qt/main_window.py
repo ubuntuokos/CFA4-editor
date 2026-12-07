@@ -1933,7 +1933,7 @@ class MainWindow(QMainWindow):
         object name on that page (Window ▸ MIDI Monitor, Window ▸ Learn Assignments)."""
         self.refresh_timecode_devices()  # for the next opening too: the reply comes after this one
         dialog = PreferencesDialog(self, self.engine, page, devices=self.audio_devices, memory=self.memory_usage,
-                                   commands=self.surface_commands, section=section)
+                                   commands=self.surface_commands, section=section, browse=self.browse_to)
         dialog.applied.connect(self._settings_applied)
         dialog.finished.connect(self._settings_closed)
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -1941,6 +1941,14 @@ class MainWindow(QMainWindow):
         self.last_dialog = dialog
         dialog.open()
         return dialog
+
+    def browse_to(self, path: str) -> None:
+        """Show the Media Browser on ``path`` (Settings ▸ Cameras & Card Readers ▸ Open in Media Browser)."""
+        dock = self.docks.get("Media Browser")
+        if dock is not None:
+            dock.show()
+            dock.raise_()
+        self.media_browser.navigate({"path": path})
 
     def load_audio_output(self) -> None:
         """Play through Settings ▸ Audio Hardware ▸ Default Output (shared with egui)."""

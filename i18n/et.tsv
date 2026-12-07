@@ -5358,3 +5358,29 @@ export.summary	Low	madal
 	Full-screen playback display:	Täisekraanil esituse ekraan:
 	Warn when free space is below:	Hoiata, kui vaba ruumi on alla:
 	{name} (not connected)	{name} (pole ühendatud)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Tagumine
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ei salvesta veel kaameratest: salvestamine tuleb koos Live Studioga.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ei impordi midagi ise: vali klipid meediabrauseris.
+	Camera clips (CLIP)	Kaameraklipid (CLIP)
+	Camera folders	Kaamerakaustad
+	Cameras & Card Readers	Kaamerad ja kaardilugejad
+	Cameras & Card Readers…	Kaamerad ja kaardilugejad…
+	External	Väline
+	Front	Eesmine
+	No camera, capture card or camera card found.	Kaamerat, hõivekaarti ega kaamerakaarti ei leitud.
+	Open in Media Browser	Ava meediabrauseris
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- ja videokaamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Ainult lugemiseks: süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamerakaardid. CFA4 ei ava siin ühtegi kaamerat.
+	Reading the cameras failed: {error}	Kaamerate lugemine nurjus: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Seade pole enam ühendatud.
+	The system reports no format.	Süsteem ei teata ühtegi vormingut.
+	{cameras} camera(s), {cards} camera card(s)	Kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Leitud kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cards} camera card(s) found	Leitud kaamerakaarte: {cards}
+	{count} clip or photo file(s), {size}	Klipi- või fotofaile: {count}, {size}

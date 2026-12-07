@@ -89,7 +89,7 @@ def test_the_overview_summarises_every_page_and_opens_it(app: Any) -> None:
     assert summary("controlSurfaces") == "1 device(s) connected"
     frames = [w.objectName() for w in d.findChildren(QtWidgets.QFrame)
               if w.objectName().startswith("settings.overview.") and w.objectName().count(".") == 2]
-    assert frames == ["settings.overview.accelerators", "settings.overview.displays", "settings.overview.storage", "settings.overview.decoding", "settings.overview.systemComponents",
+    assert frames == ["settings.overview.accelerators", "settings.overview.displays", "settings.overview.storage", "settings.overview.cameras", "settings.overview.decoding", "settings.overview.systemComponents",
                       "settings.overview.memory", "settings.overview.audioHardware", "settings.overview.controlSurfaces"]
     find(d, QtWidgets.QPushButton, "settings.overview.memory.open").click()
     assert d.page == "memory"

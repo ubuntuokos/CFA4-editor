@@ -5358,3 +5358,29 @@ export.summary	Low	lav
 	Full-screen playback display:	Skærm til afspilning i fuld skærm:
 	Warn when free space is below:	Advar, når ledig plads er under:
 	{name} (not connected)	{name} (ikke tilsluttet)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Bag
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 optager endnu ikke fra kameraer: optagelse kommer med Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importerer intet af sig selv: vælg klippene i mediebrowseren.
+	Camera clips (CLIP)	Kameraklip (CLIP)
+	Camera folders	Kameramapper
+	Cameras & Card Readers	Kameraer og kortlæsere
+	Cameras & Card Readers…	Kameraer og kortlæsere…
+	External	Ekstern
+	Front	Front
+	No camera, capture card or camera card found.	Intet kamera, optagekort eller kamerakort fundet.
+	Open in Media Browser	Åbn i mediebrowseren
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- og videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Skrivebeskyttet: de kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 åbner intet kamera her.
+	Reading the cameras failed: {error}	Kunne ikke læse kameraerne: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Enheden er ikke længere tilsluttet.
+	The system reports no format.	Systemet rapporterer intet format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(er), {cards} kamerakort
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(er), {cards} kamerakort fundet
+	{cards} camera card(s) found	{cards} kamerakort fundet
+	{count} clip or photo file(s), {size}	{count} klip- eller fotofil(er), {size}

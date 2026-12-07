@@ -5359,3 +5359,29 @@ export.summary	Low	žema
 	Full-screen playback display:	Atkūrimo visame ekrane ekranas:
 	Warn when free space is below:	Įspėti, kai laisvos vietos mažiau nei:
 	{name} (not connected)	{name} (neprijungtas)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Galinė
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 dar neįrašinėja iš kamerų: įrašymas atsiras su Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 pati nieko neimportuoja: klipus pasirinkite medijos naršyklėje.
+	Camera clips (CLIP)	Kameros klipai (CLIP)
+	Camera folders	Kameros aplankai
+	Cameras & Card Readers	Kameros ir kortelių skaitytuvai
+	Cameras & Card Readers…	Kameros ir kortelių skaitytuvai…
+	External	Išorinė
+	Front	Priekinė
+	No camera, capture card or camera card found.	Nerasta jokios kameros, įrašymo plokštės ar kameros kortelės.
+	Open in Media Browser	Atverti medijos naršyklėje
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto ir vaizdo kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Tik skaityti: sistemos pateiktos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia neatveria jokios kameros.
+	Reading the cameras failed: {error}	Nepavyko nuskaityti kamerų: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Įrenginys nebeprijungtas.
+	The system reports no format.	Sistema nepateikia jokio formato.
+	{cameras} camera(s), {cards} camera card(s)	Kamerų: {cameras}, kamerų kortelių: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Rasta kamerų: {cameras}, kamerų kortelių: {cards}
+	{cards} camera card(s) found	Rasta kamerų kortelių: {cards}
+	{count} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {count}, {size}

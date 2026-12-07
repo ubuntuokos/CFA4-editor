@@ -5364,3 +5364,29 @@
 	Full-screen playback display:	Layar untuk pemutaran layar penuh:
 	Warn when free space is below:	Peringatkan jika ruang kosong di bawah:
 	{name} (not connected)	{name} (tidak tersambung)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Belakang
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 belum merekam dari kamera: perekaman hadir bersama Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 tidak mengimpor apa pun dengan sendirinya: pilih klip di Peramban Media.
+	Camera clips (CLIP)	Klip kamera (CLIP)
+	Camera folders	Folder kamera
+	Cameras & Card Readers	Kamera dan pembaca kartu
+	Cameras & Card Readers…	Kamera dan pembaca kartu…
+	External	Eksternal
+	Front	Depan
+	No camera, capture card or camera card found.	Tidak ada kamera, kartu tangkap, atau kartu kamera yang ditemukan.
+	Open in Media Browser	Buka di Peramban Media
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Kamera foto dan video (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Hanya-baca: kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak membuka kamera apa pun di sini.
+	Reading the cameras failed: {error}	Gagal membaca kamera: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Perangkat tidak lagi tersambung.
+	The system reports no format.	Sistem tidak melaporkan format apa pun.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kartu kamera
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kartu kamera ditemukan
+	{cards} camera card(s) found	{cards} kartu kamera ditemukan
+	{count} clip or photo file(s), {size}	{count} berkas klip atau foto, {size}
