@@ -6466,6 +6466,20 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "memory.rs",
+   "name": "Memory"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Zram"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "report.rs",
    "name": "Snapshot"
   },
@@ -8086,6 +8100,11 @@
   {
    "from": "cfa4-cli/settings_cmd.rs",
    "item": "gpu_unlock",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "memory",
    "to": "cfa4-route"
   },
   {

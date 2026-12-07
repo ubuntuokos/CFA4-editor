@@ -5499,3 +5499,19 @@ export.summary	Low	madal
 	used by CFA4	CFA4 kasutab
 	{name} is not connected: the system default is used.	{name} pole ühendatud: kasutatakse süsteemi vaikeseadet.
 	{outputs} output(s), {inputs} input(s) found	Leiti väljundeid: {outputs}, sisendeid: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Saadaval
+	Compressed RAM (zram)	Tihendatud RAM (zram)
+	Could not be read	Ei saanud lugeda
+	Decoded frames held by CFA4	CFA4 hoitud dekodeeritud kaadrid
+	Memory limit (control group)	Mälupiirang (kontrollrühm)
+	Reading the memory failed: {error}	Mälu lugemine ebaõnnestus: {error}
+	System memory	Süsteemimälu
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kaadripuhver ({budget}) on suurem kui CFA4 kontrollrühma mälupiirang ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kaadripuhver ({budget}) on üle poole saadaolevast mälust ({available}).
+	Total	Kokku
+	{free} free of {total}	{free} vaba, kokku {total}
+	{stored} stored	{stored} salvestatud
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} saadaval; kaadripuhver {budget}
+	{used} of {budget}	{used} / {budget}

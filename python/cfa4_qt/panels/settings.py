@@ -53,6 +53,8 @@ from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
 from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
+from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
+from .settings_memory import MEMORY_PAGE, MemoryPages
 from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
 from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
@@ -430,6 +432,10 @@ class PreferencesDialog(QDialog):
         # Audio Hardware on the device page pattern (CFA4-SETTINGS-HW-008 M)
         self.audio = AudioPages(self, self._hardware_changed, audio or audio_devices, lambda: self.values)
         self._audio_rows: list[dict[str, Any]] = []
+        # Memory on the device page pattern (CFA4-SETTINGS-HW-008 N)
+        self.memory_pages = MemoryPages(self._hardware_changed, engine,
+                                        lambda: int(number(get(self.values, "memory.frameCacheMb"), 0)) << 20, lambda: self.memory())
+        self._memory_rows: list[dict[str, Any]] = []
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
@@ -589,6 +595,7 @@ class PreferencesDialog(QDialog):
         self.cameras.load(CAMERAS_PAGE)
         self.tablets.load(TABLETS_PAGE)
         self.audio.load(AUDIO_PAGE)
+        self.memory_pages.load(MEMORY_PAGE)
         self.hardware.load(DECODING_PAGE)
         self.system.load()
         if self.overview_surfaces is not None or self._overview_asked:
@@ -619,6 +626,7 @@ class PreferencesDialog(QDialog):
         self.tablets.load(page)
         self.midi.load(page)
         self.audio.load(page)
+        self.memory_pages.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
         if page == SYSTEM_PAGE:
@@ -706,6 +714,10 @@ class PreferencesDialog(QDialog):
             # the device page; the fields that take effect in the Qt GUI go on its Settings tab (D2)
             self._audio_rows = _without_keys(rows, HIDDEN_KEYS)
             rows = [{"type": "custom", "id": "audioDevices"}]
+        if self.page == MEMORY_PAGE:
+            # the device page; the frame cache goes on its Settings tab, ramReservedGb acts nowhere (D7)
+            self._memory_rows = [r for r in _without_keys(rows, MEMORY_HIDDEN_KEYS) if not (r.get("type") == "custom" and r.get("id") == "memoryInfo")]
+            rows = [{"type": "custom", "id": "memoryDevice"}]
         self._rows(page, col, rows)
         if self.message:
             col.addWidget(self._note(page, self.message, "settings.message"))
@@ -1088,6 +1100,19 @@ class PreferencesDialog(QDialog):
                 return box
 
             return self.audio.page(parent, _label, settings_tab)
+        if name == "memoryDevice":
+            def memory_tab(tab_parent: QWidget) -> QWidget:
+                box = QWidget(tab_parent)
+                inner = QVBoxLayout(box)
+                inner.setContentsMargins(0, 0, 0, 0)
+                inner.setSpacing(6)
+                self.label_w = 150  # the tab sits beside the device list: a narrower label column
+                self._rows(box, inner, self._memory_rows)
+                self.label_w = LABEL_W
+                inner.addStretch(1)
+                return box
+
+            return self.memory_pages.page(parent, _label, memory_tab)
         if name == "outputMapping":
             label = self._note(parent, "", "settings.outputMapping")
 

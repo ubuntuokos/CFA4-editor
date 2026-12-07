@@ -5498,3 +5498,19 @@ export.summary	Low	düşük
 	used by CFA4	CFA4 kullanıyor
 	{name} is not connected: the system default is used.	{name} bağlı değil: sistem varsayılanı kullanılıyor.
 	{outputs} output(s), {inputs} input(s) found	{outputs} çıkış, {inputs} giriş bulundu
+# CFA4-SETTINGS-HW-008 N
+	Available	Kullanılabilir
+	Compressed RAM (zram)	Sıkıştırılmış RAM (zram)
+	Could not be read	Okunamadı
+	Decoded frames held by CFA4	CFA4'ün tuttuğu çözülmüş kareler
+	Memory limit (control group)	Bellek sınırı (denetim grubu)
+	Reading the memory failed: {error}	Bellek okunamadı: {error}
+	System memory	Sistem belleği
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kare önbelleği ({budget}), CFA4 denetim grubunun bellek sınırından ({limit}) büyük.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kare önbelleği ({budget}), kullanılabilir belleğin ({available}) yarısından fazla.
+	Total	Toplam
+	{free} free of {total}	{total} içinde {free} boş
+	{stored} stored	{stored} depolanmış
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} kullanılabilir; kare önbelleği {budget}
+	{used} of {budget}	{used} / {budget}

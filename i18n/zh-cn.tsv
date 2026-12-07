@@ -5495,3 +5495,19 @@
 	used by CFA4	CFA4 正在使用
 	{name} is not connected: the system default is used.	{name} 未连接：使用系统默认设备。
 	{outputs} output(s), {inputs} input(s) found	找到 {outputs} 个输出、{inputs} 个输入
+# CFA4-SETTINGS-HW-008 N
+	Available	可用
+	Compressed RAM (zram)	压缩内存 (zram)
+	Could not be read	无法读取
+	Decoded frames held by CFA4	CFA4 保留的已解码帧
+	Memory limit (control group)	内存限制（控制组）
+	Reading the memory failed: {error}	读取内存失败：{error}
+	System memory	系统内存
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	帧缓存（{budget}）大于 CFA4 控制组的内存限制（{limit}）。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	帧缓存（{budget}）超过可用内存（{available}）的一半。
+	Total	总计
+	{free} free of {total}	{total} 中 {free} 空闲
+	{stored} stored	已存储 {stored}
+	{total} RAM	{total} 内存
+	{total} RAM, {available} available; frame cache {budget}	{total} 内存，{available} 可用；帧缓存 {budget}
+	{used} of {budget}	{used} / {budget}

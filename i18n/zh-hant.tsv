@@ -5496,3 +5496,19 @@ export.summary	Low	低
 	used by CFA4	CFA4 正在使用
 	{name} is not connected: the system default is used.	{name} 未連接：使用系統預設裝置。
 	{outputs} output(s), {inputs} input(s) found	找到 {outputs} 個輸出、{inputs} 個輸入
+# CFA4-SETTINGS-HW-008 N
+	Available	可用
+	Compressed RAM (zram)	壓縮記憶體 (zram)
+	Could not be read	無法讀取
+	Decoded frames held by CFA4	CFA4 保留的已解碼影格
+	Memory limit (control group)	記憶體限制（控制群組）
+	Reading the memory failed: {error}	讀取記憶體失敗：{error}
+	System memory	系統記憶體
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	影格快取（{budget}）大於 CFA4 控制群組的記憶體限制（{limit}）。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	影格快取（{budget}）超過可用記憶體（{available}）的一半。
+	Total	總計
+	{free} free of {total}	{total} 中 {free} 可用
+	{stored} stored	已儲存 {stored}
+	{total} RAM	{total} 記憶體
+	{total} RAM, {available} available; frame cache {budget}	{total} 記憶體，{available} 可用；影格快取 {budget}
+	{used} of {budget}	{used} / {budget}

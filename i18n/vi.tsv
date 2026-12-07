@@ -5497,3 +5497,19 @@ export.summary	Low	thấp
 	used by CFA4	CFA4 đang dùng
 	{name} is not connected: the system default is used.	{name} chưa được kết nối: dùng thiết bị mặc định của hệ thống.
 	{outputs} output(s), {inputs} input(s) found	Tìm thấy {outputs} đầu ra, {inputs} đầu vào
+# CFA4-SETTINGS-HW-008 N
+	Available	Khả dụng
+	Compressed RAM (zram)	RAM nén (zram)
+	Could not be read	Không thể đọc
+	Decoded frames held by CFA4	Khung hình đã giải mã CFA4 đang giữ
+	Memory limit (control group)	Giới hạn bộ nhớ (nhóm điều khiển)
+	Reading the memory failed: {error}	Đọc bộ nhớ thất bại: {error}
+	System memory	Bộ nhớ hệ thống
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Bộ đệm khung hình ({budget}) lớn hơn giới hạn bộ nhớ của nhóm điều khiển CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Bộ đệm khung hình ({budget}) lớn hơn một nửa bộ nhớ khả dụng ({available}).
+	Total	Tổng
+	{free} free of {total}	{free} trống trên {total}
+	{stored} stored	{stored} đã lưu
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} khả dụng; bộ đệm khung hình {budget}
+	{used} of {budget}	{used} trên {budget}

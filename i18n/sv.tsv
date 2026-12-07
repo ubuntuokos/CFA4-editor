@@ -5499,3 +5499,19 @@ export.summary	Low	låg
 	used by CFA4	används av CFA4
 	{name} is not connected: the system default is used.	{name} är inte ansluten: systemets standard används.
 	{outputs} output(s), {inputs} input(s) found	{outputs} utgång(ar), {inputs} ingång(ar) hittades
+# CFA4-SETTINGS-HW-008 N
+	Available	Tillgängligt
+	Compressed RAM (zram)	Komprimerat RAM (zram)
+	Could not be read	Kunde inte läsas
+	Decoded frames held by CFA4	Avkodade bildrutor som CFA4 håller
+	Memory limit (control group)	Minnesgräns (kontrollgrupp)
+	Reading the memory failed: {error}	Det gick inte att läsa minnet: {error}
+	System memory	Systemminne
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Bildrutecachen ({budget}) är större än minnesgränsen för CFA4:s kontrollgrupp ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Bildrutecachen ({budget}) är mer än hälften av det tillgängliga minnet ({available}).
+	Total	Totalt
+	{free} free of {total}	{free} ledigt av {total}
+	{stored} stored	{stored} lagrat
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tillgängligt; bildrutecache {budget}
+	{used} of {budget}	{used} av {budget}

@@ -83,6 +83,10 @@ def _system(d: Any) -> Row:
 def _memory(d: Any) -> Row:
     from .settings import get, mb, number
 
+    pages = getattr(d, "memory_pages", None)
+    if pages is not None:
+        # the machine's memory from hardware.memory (CFA4-SETTINGS-HW-008 N) and the cache warnings
+        return Row("memory", tr("Memory"), pages.summary(), tuple(pages.warnings()))
     budget = int(number(get(d.values, "memory.frameCacheMb"), 0)) << 20
     return Row("memory", tr("Memory"), fmt("Decoded frames: {budget}", budget=mb(budget)))
 

@@ -5491,3 +5491,19 @@
 	used by CFA4	CFA4에서 사용 중
 	{name} is not connected: the system default is used.	{name}이(가) 연결되어 있지 않습니다: 시스템 기본값을 사용합니다.
 	{outputs} output(s), {inputs} input(s) found	출력 {outputs}개, 입력 {inputs}개 발견
+# CFA4-SETTINGS-HW-008 N
+	Available	사용 가능
+	Compressed RAM (zram)	압축 RAM (zram)
+	Could not be read	읽을 수 없음
+	Decoded frames held by CFA4	CFA4가 보관 중인 디코딩된 프레임
+	Memory limit (control group)	메모리 제한 (컨트롤 그룹)
+	Reading the memory failed: {error}	메모리를 읽지 못했습니다: {error}
+	System memory	시스템 메모리
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	프레임 캐시({budget})가 CFA4 컨트롤 그룹의 메모리 제한({limit})보다 큽니다.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	프레임 캐시({budget})가 사용 가능한 메모리({available})의 절반을 넘습니다.
+	Total	합계
+	{free} free of {total}	{total} 중 {free} 여유
+	{stored} stored	{stored} 저장됨
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}, 사용 가능 {available}, 프레임 캐시 {budget}
+	{used} of {budget}	{used} / {budget}

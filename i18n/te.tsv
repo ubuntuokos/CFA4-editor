@@ -5501,3 +5501,19 @@ export.summary	Low	తక్కువ
 	used by CFA4	CFA4 ఉపయోగిస్తోంది
 	{name} is not connected: the system default is used.	{name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ ఉపయోగించబడుతుంది.
 	{outputs} output(s), {inputs} input(s) found	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-008 N
+	Available	అందుబాటులో ఉంది
+	Compressed RAM (zram)	కంప్రెస్డ్ RAM (zram)
+	Could not be read	చదవలేకపోయింది
+	Decoded frames held by CFA4	CFA4 ఉంచిన డీకోడ్ చేసిన ఫ్రేమ్‌లు
+	Memory limit (control group)	మెమరీ పరిమితి (కంట్రోల్ గ్రూప్)
+	Reading the memory failed: {error}	మెమరీని చదవడం విఫలమైంది: {error}
+	System memory	సిస్టమ్ మెమరీ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	ఫ్రేమ్ కాష్ ({budget}) CFA4 కంట్రోల్ గ్రూప్ మెమరీ పరిమితి ({limit}) కంటే పెద్దది.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	ఫ్రేమ్ కాష్ ({budget}) అందుబాటులో ఉన్న మెమరీ ({available})లో సగం కంటే ఎక్కువ.
+	Total	మొత్తం
+	{free} free of {total}	{total}లో {free} ఖాళీ
+	{stored} stored	{stored} నిల్వ చేయబడింది
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} అందుబాటులో; ఫ్రేమ్ కాష్ {budget}
+	{used} of {budget}	{used} / {budget}

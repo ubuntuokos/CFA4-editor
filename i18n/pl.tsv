@@ -5497,3 +5497,19 @@ export.summary	Low	niska
 	used by CFA4	używane przez CFA4
 	{name} is not connected: the system default is used.	{name} nie jest podłączone: używane jest domyślne urządzenie systemu.
 	{outputs} output(s), {inputs} input(s) found	Znaleziono wyjść: {outputs}, wejść: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Dostępne
+	Compressed RAM (zram)	Skompresowana pamięć RAM (zram)
+	Could not be read	Nie można odczytać
+	Decoded frames held by CFA4	Zdekodowane klatki przechowywane przez CFA4
+	Memory limit (control group)	Limit pamięci (grupa kontrolna)
+	Reading the memory failed: {error}	Odczyt pamięci nie powiódł się: {error}
+	System memory	Pamięć systemowa
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Pamięć podręczna klatek ({budget}) przekracza limit pamięci grupy kontrolnej CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Pamięć podręczna klatek ({budget}) to ponad połowa dostępnej pamięci ({available}).
+	Total	Razem
+	{free} free of {total}	{free} wolne z {total}
+	{stored} stored	{stored} przechowywane
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostępne; pamięć podręczna klatek {budget}
+	{used} of {budget}	{used} z {budget}

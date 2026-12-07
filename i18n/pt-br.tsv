@@ -5507,3 +5507,19 @@
 	used by CFA4	usado pelo CFA4
 	{name} is not connected: the system default is used.	{name} não está conectado: o padrão do sistema é usado.
 	{outputs} output(s), {inputs} input(s) found	{outputs} saída(s), {inputs} entrada(s) encontradas
+# CFA4-SETTINGS-HW-008 N
+	Available	Disponível
+	Compressed RAM (zram)	RAM comprimida (zram)
+	Could not be read	Não foi possível ler
+	Decoded frames held by CFA4	Quadros decodificados mantidos pelo CFA4
+	Memory limit (control group)	Limite de memória (grupo de controle)
+	Reading the memory failed: {error}	Falha ao ler a memória: {error}
+	System memory	Memória do sistema
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	O cache de quadros ({budget}) é maior que o limite de memória do grupo de controle do CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	O cache de quadros ({budget}) é mais da metade da memória disponível ({available}).
+	Total	Total
+	{free} free of {total}	{free} livres de {total}
+	{stored} stored	{stored} armazenados
+	{total} RAM	{total} de RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponíveis; cache de quadros {budget}
+	{used} of {budget}	{used} de {budget}
