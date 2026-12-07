@@ -119,29 +119,30 @@ pub fn idct4_add<S: Sample>(d: &[i32; 16], dst: &mut [S], stride: usize, max: i3
     let mut t = [[0i32; 4]; 4];
     for (i, row) in t.iter_mut().enumerate() {
         let r = &d[i * 4..i * 4 + 4];
-        let e = r[0] + r[2];
-        let f = r[0] - r[2];
-        let g = (r[1] >> 1) - r[3];
-        let h = r[1] + (r[3] >> 1);
-        *row = [e + h, f + g, f - g, e - h];
+        // wrapping: coefficients of a damaged stream can be near the i32 limits (no panic)
+        let e = r[0].wrapping_add(r[2]);
+        let f = r[0].wrapping_sub(r[2]);
+        let g = (r[1] >> 1).wrapping_sub(r[3]);
+        let h = r[1].wrapping_add(r[3] >> 1);
+        *row = [e.wrapping_add(h), f.wrapping_add(g), f.wrapping_sub(g), e.wrapping_sub(h)];
     }
     let mut o = [[0i32; 4]; 4];
     for j in 0..4 {
-        let e = t[0][j] + t[2][j];
-        let f = t[0][j] - t[2][j];
-        let g = (t[1][j] >> 1) - t[3][j];
-        let h = t[1][j] + (t[3][j] >> 1);
-        o[0][j] = e + h;
-        o[1][j] = f + g;
-        o[2][j] = f - g;
-        o[3][j] = e - h;
+        let e = t[0][j].wrapping_add(t[2][j]);
+        let f = t[0][j].wrapping_sub(t[2][j]);
+        let g = (t[1][j] >> 1).wrapping_sub(t[3][j]);
+        let h = t[1][j].wrapping_add(t[3][j] >> 1);
+        o[0][j] = e.wrapping_add(h);
+        o[1][j] = f.wrapping_add(g);
+        o[2][j] = f.wrapping_sub(g);
+        o[3][j] = e.wrapping_sub(h);
     }
     for (i, row) in o.iter().enumerate() {
         let Some(line) = dst.get_mut(i * stride..).and_then(|d| d.first_chunk_mut::<4>()) else {
             return;
         };
         for (p, &v) in line.iter_mut().zip(row) {
-            *p = clip(p.to_i32() + ((v + 32) >> 6), max);
+            *p = clip(p.to_i32().wrapping_add(v.wrapping_add(32) >> 6), max);
         }
     }
 }
@@ -149,36 +150,38 @@ pub fn idct4_add<S: Sample>(d: &[i32; 16], dst: &mut [S], stride: usize, max: i3
 /// DC-only shortcut: all AC coefficients zero.
 #[allow(dead_code)]
 pub fn idct4_dc_add<S: Sample>(dc: i32, dst: &mut [S], stride: usize, max: i32) {
-    let v = (dc + 32) >> 6;
+    let v = dc.wrapping_add(32) >> 6;
     for i in 0..4 {
         let Some(line) = dst.get_mut(i * stride..).and_then(|d| d.first_chunk_mut::<4>()) else {
             return;
         };
         for p in line {
-            *p = clip(p.to_i32() + v, max);
+            *p = clip(p.to_i32().wrapping_add(v), max);
         }
     }
 }
 
 #[inline(always)]
 fn idct8_1d(d: [i32; 8]) -> [i32; 8] {
-    let a0 = d[0] + d[4];
-    let a4 = d[0] - d[4];
-    let a2 = (d[2] >> 1) - d[6];
-    let a6 = d[2] + (d[6] >> 1);
-    let b0 = a0 + a6;
-    let b2 = a4 + a2;
-    let b4 = a4 - a2;
-    let b6 = a0 - a6;
-    let a1 = -d[3] + d[5] - d[7] - (d[7] >> 1);
-    let a3 = d[1] + d[7] - d[3] - (d[3] >> 1);
-    let a5 = -d[1] + d[7] + d[5] + (d[5] >> 1);
-    let a7 = d[3] + d[5] + d[1] + (d[1] >> 1);
-    let b1 = a1 + (a7 >> 2);
-    let b7 = a7 - (a1 >> 2);
-    let b3 = a3 + (a5 >> 2);
-    let b5 = (a3 >> 2) - a5;
-    [b0 + b7, b2 + b5, b4 + b3, b6 + b1, b6 - b1, b4 - b3, b2 - b5, b0 - b7]
+    // wrapping: coefficients of a damaged stream can be near the i32 limits (no panic)
+    let (add, sub) = (i32::wrapping_add, i32::wrapping_sub);
+    let a0 = add(d[0], d[4]);
+    let a4 = sub(d[0], d[4]);
+    let a2 = sub(d[2] >> 1, d[6]);
+    let a6 = add(d[2], d[6] >> 1);
+    let b0 = add(a0, a6);
+    let b2 = add(a4, a2);
+    let b4 = sub(a4, a2);
+    let b6 = sub(a0, a6);
+    let a1 = sub(sub(add(d[5], d[3].wrapping_neg()), d[7]), d[7] >> 1);
+    let a3 = sub(sub(add(d[1], d[7]), d[3]), d[3] >> 1);
+    let a5 = add(add(add(d[1].wrapping_neg(), d[7]), d[5]), d[5] >> 1);
+    let a7 = add(add(add(d[3], d[5]), d[1]), d[1] >> 1);
+    let b1 = add(a1, a7 >> 2);
+    let b7 = sub(a7, a1 >> 2);
+    let b3 = add(a3, a5 >> 2);
+    let b5 = sub(a3 >> 2, a5);
+    [add(b0, b7), add(b2, b5), add(b4, b3), add(b6, b1), sub(b6, b1), sub(b4, b3), sub(b2, b5), sub(b0, b7)]
 }
 
 /// Inverse 8x8 transform of raster-order `d` and add to `dst` (8.5.13.2): rows, then columns,
@@ -200,7 +203,7 @@ pub fn idct8_add<S: Sample>(d: &[i32; 64], dst: &mut [S], stride: usize, max: i3
             return;
         };
         for (p, &v) in line.iter_mut().zip(row) {
-            *p = clip(p.to_i32() + ((v + 32) >> 6), max);
+            *p = clip(p.to_i32().wrapping_add(v.wrapping_add(32) >> 6), max);
         }
     }
 }
