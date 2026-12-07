@@ -5240,3 +5240,33 @@ export.summary	Low	alacsony
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receptek
+	Opening	Nyitány
+	Outro	Zárás
+	Transition	Átmenet
+	Typography	Tipográfia
+	Camera	Kamera
+	Rhythm	Ritmus
+	Interaction	Interakció
+	UI entrance	Felület-belépő
+	Data	Adat
+	Position X	Pozíció X
+	Position Y	Pozíció Y
+	Scale width	Méret (szélesség)
+	Scale height	Méret (magasság)
+	Draft	Vázlat
+	In review	Átnézés alatt
+	Approved	Jóváhagyva
+	Nothing to preview	Nincs mit előnézni
+	No recipe folder	Nincs recept-mappa
+	Open folder…	Mappa megnyitása…
+	Search recipes	Receptek keresése
+	Apply to selected clips	Alkalmazás a kijelölt klipekre
+	{n} recipes loaded.	{n} recept betöltve.
+	{n} files were refused (first: {file}: {code}).	{n} fájlt elutasítottunk (az első: {file}: {code}).
+	All categories	Minden kategória
+	All tags	Minden címke
+	{shown} of {total} recipes	{shown} / {total} recept
+	Select a recipe	Válasszon egy receptet
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ez a recept {n} klipet animál, ebben a sorrendben: {names}. Jelöljön ki ennyi klipet.
+	The source text is valid; this is its preview. Apply uses the library recipe.	A forrásszöveg érvényes; ez az előnézete. Az alkalmazás a könyvtár receptjét használja.
