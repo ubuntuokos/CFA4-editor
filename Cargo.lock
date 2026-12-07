@@ -2846,6 +2846,7 @@ name = "cfa4-store"
 version = "0.10.0"
 dependencies = [
  "cfa4-audit",
+ "cfa4-captions",
  "cfa4-mi",
  "cfa4-plan-review",
  "cfa4-route",
