@@ -251,6 +251,13 @@ distributions are not targets.
   Enhance Speech, Auto Reframe beyond heuristics, auto colour, Auto-Tag Audio Types.
 - **Have:** local Whisper transcription (off in releases, G19), Kokoro-82M text-to-speech
   narration (#278), scene edit detection, colour match.
+- **Object Mask, phase A (no AI crate; plan OBJECT-MASK-PLAN-001):** done: object data model
+  and RLE masks (OM-A1, `Project.objects`, schema v17), `Mask.source` (OM-A2), raster mask coverage
+  (OM-A3), SORT box tracking (`cfa4-objtrack`, OM-A4), the commands `objects.createFromBox`,
+  `objects.list`, `objects.remove` (OM-A5a) and `objects.track` (OM-A5b). Open: the GPU raster
+  path and the render hookup of object masks (OM-A6; `GpuMask` still covers path masks only),
+  and the Qt6 object panel (phase C, needs its own plan). Segmentation and detection models are
+  phase B/C and stay behind the ADR 0008 F0 gate.
 - **Candidates from the glitch-effect review (2026-10-30):** a subject-masked glitch (Pixel Sort,
   Block Glitch or Databend only on a person or object) needs the same segmentation model as Object
   Mask; the reviewed example, h43lb1t0/PixelSorter, uses YOLOv8 (AGPL-3.0), which CFA4 can offer

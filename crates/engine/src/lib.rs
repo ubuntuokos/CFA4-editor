@@ -60,6 +60,7 @@ pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
 pub mod narration;
+pub mod objects;
 pub mod objects_track;
 mod opatom;
 pub mod panels;
@@ -1511,6 +1512,8 @@ mod nest_editing_tests;
 mod nest_fidelity_tests;
 #[cfg(test)]
 mod nesting_tests;
+#[cfg(test)]
+mod objects_tests;
 #[cfg(test)]
 mod objects_track_tests;
 #[cfg(test)]
