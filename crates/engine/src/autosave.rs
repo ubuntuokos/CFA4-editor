@@ -196,6 +196,8 @@ pub struct Preferences {
     pub project_panel: crate::project_panel::ProjectPanelPrefs,
     /// Media Browser: Favorites, recent directories, file types, view, columns.
     pub media_browser: crate::media_browser::MediaBrowserPrefs,
+    /// Credits templates: the user's own film genres and the hidden built-in ones (F10-C17).
+    pub credits_genres: cfa4_credits::genre::GenrePrefs,
 }
 
 impl Default for Preferences {
@@ -226,6 +228,7 @@ impl Default for Preferences {
             control_surfaces: Default::default(),
             project_panel: Default::default(),
             media_browser: Default::default(),
+            credits_genres: Default::default(),
         }
     }
 }

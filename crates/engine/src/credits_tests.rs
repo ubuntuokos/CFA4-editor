@@ -1067,6 +1067,101 @@ fn template_review_fixes_big_files_style_changes_and_background_paths() {
     assert!(std::path::Path::new(&file).is_absolute() && file.ends_with("sky.png"), "{file}");
 }
 
+// ----- C17: template manager -----
+
+#[test]
+fn templates_by_kind_and_genre_saved_without_content_with_their_graphics() {
+    let mut s = demo("credits-c17");
+    let dir = tmp_dir("credits-c17");
+    // the ten kinds; filters by kind, genre, category and text
+    let kinds = s.execute("graphics.credits.template.kinds", json!({})).unwrap();
+    assert_eq!(kinds["kinds"].as_array().unwrap().len(), 10);
+    let lt = s.execute("graphics.credits.templates", json!({"kind": "lowerThird"})).unwrap();
+    let lt = lt["templates"].as_array().unwrap();
+    assert!(!lt.is_empty() && lt.iter().all(|t| t["kinds"].as_array().unwrap().iter().any(|k| k == "lowerThird")), "{lt:?}");
+    assert!(s.execute("graphics.credits.templates", json!({"kind": "weather"})).is_err());
+    let horror = s.execute("graphics.credits.templates", json!({"genre": "horror"})).unwrap();
+    assert_eq!(horror["templates"][0]["id"], "cfa4-genre-horror");
+    assert_eq!(horror["templates"][0]["name"], "Horror");
+    let q = s.execute("graphics.credits.templates", json!({"query": "TICKER", "category": "builtin"})).unwrap();
+    assert!(!q["templates"].as_array().unwrap().is_empty());
+    assert!(s.execute("graphics.credits.templates", json!({"category": "user"})).unwrap()["templates"].as_array().unwrap().is_empty());
+
+    // a graphics template of the user's, next to the spreadsheet, on the title page
+    let mut g = cfa4_project::gtemplate::builtin_templates().into_iter().find(|t| t.id == "builtin:title-centered").unwrap();
+    g.id = "x".into();
+    g.name = "Festival Title".into();
+    std::fs::write(dir.join("festival.fcgt"), g.to_json()).unwrap();
+    let sheet = dir.join("film.csv");
+    std::fs::write(&sheet, "Head,Body,Page Style\n,A KÖD,Title\nRendező,Nagy Péter,Roll\n,Kiss Anna,\n").unwrap();
+    let st =
+        r#"{"defaultPageStyle":"Roll","pageStyles":[{"name":"Title","behaviour":"title","template":"festival.fcgt"},{"name":"Roll","behaviour":"scroll"}]}"#;
+    let v = s.execute("graphics.credits.import", json!({"path": sheet, "styling": st})).unwrap();
+    s.execute("timeline.select", json!({"clips": [clips(&v)[0].0]})).unwrap();
+
+    // saved as a template: the structure, not the names (Q16); the graphic goes inside
+    let r = s.execute("graphics.credits.template.save", json!({"name": "Fesztivál", "genres": ["drama"], "kinds": ["opening", "roll"]})).unwrap();
+    assert_eq!(r["category"], "user");
+    let t = s.execute("graphics.credits.template.get", json!({"id": "fesztivál"})).unwrap();
+    let csv = t["sampleCsv"].as_str().unwrap();
+    assert!(!csv.contains("KÖD") && !csv.contains("Nagy") && !csv.contains("Kiss") && !csv.contains("Rendező"), "{csv}");
+    assert!(csv.contains("THE TITLE") && csv.contains("Name Surname"), "{csv}");
+    assert_eq!(t["template"]["kinds"], json!(["opening", "roll"]));
+    assert_eq!(t["template"]["graphics"][0]["name"], "Festival Title");
+    assert_eq!(t["template"]["styling"]["pageStyles"][0]["template"], "user:festival-title");
+    assert_eq!(s.execute("graphics.credits.templates", json!({"genre": "drama", "category": "user"})).unwrap()["templates"].as_array().unwrap().len(), 1);
+
+    // exported and imported elsewhere: the graphic is installed where it is missing
+    let file = dir.join("fesztival.cfa4credtpl");
+    s.execute("graphics.credits.template.export", json!({"id": "fesztivál", "to": file})).unwrap();
+    let mut other = demo("credits-c17-other");
+    let r = other.execute("graphics.credits.template.import", json!({"path": file, "where": "project"})).unwrap();
+    assert_eq!(r["category"], "project");
+    assert!(other.execute("graphics.template.list", json!({"source": "user"})).unwrap().as_array().unwrap().iter().any(|e| e["name"] == "Festival Title"));
+    // a built-in template exported is a user copy that does not hide the built-in one
+    let copy = dir.join("horror.cfa4credtpl");
+    let r = s.execute("graphics.credits.template.export", json!({"id": "cfa4-genre-horror", "to": copy})).unwrap();
+    assert_eq!(r["id"], "user-cfa4-genre-horror");
+
+    // a built-in template edited and saved under a new name; the built-in one stays
+    let r = s.execute("graphics.credits.template.save", json!({"name": "My Horror", "basedOn": "cfa4-genre-horror", "where": "project"})).unwrap();
+    let mine = s.execute("graphics.credits.template.get", json!({"id": r["id"]})).unwrap();
+    assert_eq!(mine["template"]["genres"], json!(["horror"]));
+    assert_eq!(mine["template"]["source"], "based on Horror");
+    assert!(s.execute("graphics.credits.template.get", json!({"id": "cfa4-genre-horror"})).is_ok());
+}
+
+#[test]
+fn genres_of_your_own_are_kept_in_the_preferences_and_travel_with_templates() {
+    let mut s = demo("credits-c17-genres");
+    let all = s.execute("graphics.credits.genres", json!({})).unwrap();
+    assert_eq!(all["genres"].as_array().unwrap().len(), 21);
+    let id = s.execute("graphics.credits.genre.add", json!({"name": "Film noir"})).unwrap()["id"].as_str().unwrap().to_string();
+    assert!(s.execute("graphics.credits.genre.add", json!({"name": "film noir"})).is_err());
+    s.execute("graphics.credits.genre.rename", json!({"id": id, "name": "Noir"})).unwrap();
+    assert!(s.execute("graphics.credits.genre.rename", json!({"id": "drama", "name": "X"})).is_err());
+    // saved in the preferences file
+    let prefs = std::fs::read_to_string(s.prefs_path.as_ref().unwrap()).unwrap();
+    assert!(prefs.contains("Noir"), "{prefs}");
+    // a template names it and carries its name
+    s.execute("graphics.credits.template.save", json!({"name": "Shadows", "styling": {"defaultPageStyle": "Card"}, "genres": [id], "where": "project"}))
+        .unwrap();
+    let t = s.execute("graphics.credits.template.get", json!({"id": "shadows"})).unwrap();
+    assert_eq!(t["template"]["genreNames"][0]["name"], "Noir");
+    // a built-in genre is hidden and shown again; the user's own is deleted
+    let r = s.execute("graphics.credits.genre.remove", json!({"id": "western"})).unwrap();
+    assert_eq!(r["hidden"], true);
+    let g = s.execute("graphics.credits.genres", json!({})).unwrap();
+    assert!(g["genres"].as_array().unwrap().iter().any(|x| x["id"] == "western" && x["hidden"] == true));
+    s.execute("graphics.credits.genre.remove", json!({"id": "western", "show": true})).unwrap();
+    let r = s.execute("graphics.credits.genre.remove", json!({"id": id})).unwrap();
+    assert_eq!(r["deleted"], true);
+    // still listed: the project's template carries it
+    let g = s.execute("graphics.credits.genres", json!({})).unwrap();
+    assert!(g["genres"].as_array().unwrap().iter().any(|x| x["id"] == json!(id) && x["builtin"] == false));
+    assert!(s.execute("graphics.credits.genre.remove", json!({"id": "user-nope"})).is_err());
+}
+
 // ----- C7: Cinecred projects -----
 
 #[test]

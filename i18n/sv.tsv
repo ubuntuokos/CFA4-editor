@@ -5172,3 +5172,62 @@ export.summary	Low	låg
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)
+# F10-C17: credits template browser (kinds, genres)
+	Action	Action
+	Add Genre…	Lägg till genre…
+	Add…	Lägg till…
+	All genres	Alla genrer
+	All kinds	Alla slag
+	Animated Text	Animerad text
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Bläddra bland eftertexts- och grafikmallar efter slag och genre, med en bild av varje
+	Cast Introductions	Rollpresentationer
+	Chapter Titles	Kapiteltitlar
+	Classic Credits	Klassiska eftertexter
+	Comedy	Komedi
+	Credits template (*.cfa4credtpl)	Eftertextmall (*.cfa4credtpl)
+	Dance	Dansfilm
+	Documentary	Dokumentär
+	Documentary Titles	Dokumentärtitlar
+	Drama	Drama
+	Everywhere	Överallt
+	Family and Children	Familj och barn
+	Fantasy	Fantasy
+	Film Endings	Filmslut
+	Film Openings	Filminledningar
+	Genre	Genre
+	Genres	Genrer
+	Genres: {genres}	Genrer: {genres}
+	Genres…	Genrer…
+	Graphics template (*.fcgt)	Grafikmall (*.fcgt)
+	Graphics templates inside: {names}	Inbyggda grafikmallar: {names}
+	Graphics templates too	Även grafikmallar
+	Hide	Dölj
+	Historical and Costume	Historiskt och kostymdrama
+	Horror	Skräck
+	Live Show and Broadcast	Liveprogram och sändning
+	Made for	Avsedd för
+	Made for: {kinds}	Avsedd för: {kinds}
+	Music and Musical	Musik och musikal
+	My templates	Mina mallar
+	Name of the genre:	Genrens namn:
+	News	Nyheter
+	No template matches.	Ingen mall matchar.
+	Parody	Parodi
+	Reality Show	Dokusåpa
+	Rename Genre…	Byt namn på genre…
+	Rolling Credits	Rullande eftertexter
+	Romance	Romantik
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Spara en kopia med ett nytt namn, med dess slag och genrer; en inbyggd mall förblir oförändrad
+	Save as…	Spara som…
+	Save in	Spara i
+	Science Fiction	Science fiction
+	Short and Festival Film	Kortfilm och festivalfilm
+	Show and Broadcast Graphics	Program- och sändningsgrafik
+	Templates…	Mallar…
+	This project	Det här projektet
+	Thriller and Crime	Thriller och kriminal
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Använd mallen i fönstret Eftertexter (en grafikmall placeras vid uppspelningshuvudet)
+	War	Krig
+	Western	Western
+	{name} (graphics template)	{name} (grafikmall)
+	{name} (hidden)	{name} (dold)

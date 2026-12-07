@@ -5171,3 +5171,62 @@ export.summary	Low	düşük
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bit DSD, 2,8224 MHz (SACD hızı)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Yumuşak (23,976 kare/sn film)
+# F10-C17: credits template browser (kinds, genres)
+	Action	Aksiyon
+	Add Genre…	Tür Ekle…
+	Add…	Ekle…
+	All genres	Tüm türler
+	All kinds	Tüm çeşitler
+	Animated Text	Animasyonlu metin
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Jenerik ve grafik şablonlarına çeşide ve türe göre, her birinin resmiyle göz at
+	Cast Introductions	Karakter tanıtımları
+	Chapter Titles	Bölüm başlıkları
+	Classic Credits	Klasik jenerikler
+	Comedy	Komedi
+	Credits template (*.cfa4credtpl)	Jenerik şablonu (*.cfa4credtpl)
+	Dance	Dans filmi
+	Documentary	Belgesel
+	Documentary Titles	Belgesel başlıkları
+	Drama	Dram
+	Everywhere	Her yerde
+	Family and Children	Aile ve çocuk
+	Fantasy	Fantastik
+	Film Endings	Film kapanışları
+	Film Openings	Film açılışları
+	Genre	Tür
+	Genres	Türler
+	Genres: {genres}	Türler: {genres}
+	Genres…	Türler…
+	Graphics template (*.fcgt)	Grafik şablonu (*.fcgt)
+	Graphics templates inside: {names}	İçerdiği grafik şablonları: {names}
+	Graphics templates too	Grafik şablonları da
+	Hide	Gizle
+	Historical and Costume	Tarihî ve kostüm
+	Horror	Korku
+	Live Show and Broadcast	Canlı yayın ve program
+	Made for	Amacı
+	Made for: {kinds}	Amacı: {kinds}
+	Music and Musical	Müzik ve müzikal
+	My templates	Şablonlarım
+	Name of the genre:	Türün adı:
+	News	Haberler
+	No template matches.	Eşleşen şablon yok.
+	Parody	Parodi
+	Reality Show	Realite şov
+	Rename Genre…	Türü Yeniden Adlandır…
+	Rolling Credits	Kayan jenerikler
+	Romance	Romantik
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Yeni bir adla, çeşitleri ve türleriyle bir kopya kaydet; yerleşik şablon değişmeden kalır
+	Save as…	Farklı Kaydet…
+	Save in	Kaydedilecek yer
+	Science Fiction	Bilim kurgu
+	Short and Festival Film	Kısa film ve festival filmi
+	Show and Broadcast Graphics	Program ve yayın grafikleri
+	Templates…	Şablonlar…
+	This project	Bu proje
+	Thriller and Crime	Gerilim ve suç
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Bu şablonu Jenerik penceresinde kullan (grafik şablonu oynatma kafasına yerleştirilir)
+	War	Savaş
+	Western	Western
+	{name} (graphics template)	{name} (grafik şablonu)
+	{name} (hidden)	{name} (gizli)

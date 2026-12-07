@@ -396,6 +396,32 @@ A CFA4-TITLE-CREDITS-001 terv illesztési melléklete szerint (0.3, 0.4, Q13–Q
   stáblista-sablon *Dubbed Version* szinkronstáb-blokkal. Qt6: a blokk tulajdonságai között
   „Hangok”, minden nyelven.
 
+### C17 – Sablonkezelő (CFA4-TITLE-CREDITS-001 3.2, TC-F3; Q7, Q16, Q17) – **KÉSZ (2026-12-07)**
+
+A melléklet 0.3 és 0.6 pontja szerint, friss main-ből (a 2026-11-15-i első indításból nem maradt kód).
+
+- **Tartalmi fajták (Q7):** a terv 10 kategóriája (`Kind`: filmnyitók, filmzárók, hagyományos és
+  görgetett stáblisták, szereplőbemutatók, dokumentumfilmes címek, alsó sávok, fejezetcímek,
+  animált szöveg, műsor- és közvetítési grafikák) a forrás szerinti hármas (beépített / saját /
+  projekt) mellett; a sablon `kinds` mezője, vagy ha nincs, az oldalstílusaiból kikövetkeztetve.
+- **Mentés sablonként (Q16):** a kész stáblistából mentett sablon a szerkezetet viszi, a tartalmat
+  nem: a nevek, szerepek, megjegyzések és hangok helyén mintaszöveg (`sample_from_table`), a
+  stílus-, oldal-, térköz- és gerincoszlopok maradnak. A címoldalak, fejezetcímek és alsó sávok
+  `.fcgt` grafikái a sablonba kerülnek (`graphics`), és ahol hiányoznak, a használatkor
+  települnek. `basedOn`: beépített sablon új néven menthető, a beépített változatlan marad.
+- **Műfajok (Q17):** 21 beépített műfaj, mindegyikhez legalább egy beépített sablon
+  (`cfa4-genre-*`, saját tervezés, MIT/Apache, csak a beépített betűkkel), a műfaj nevével
+  minden nyelven. Saját műfaj felvehető, átnevezhető, törölhető (a beállításokban, és a sablonnal
+  együtt utazik), a beépített csak elrejthető.
+- **Import/export:** `.cfa4credtpl` fájlba bármely sablon (a beépített másolata `user-` azonosítót
+  kap); import a saját vagy a projekt sablonjai közé.
+- **Qt6:** *Sablonok…* a Stáblista ablakban: egy böngésző a stáblista- és a grafikai sablonoknak,
+  fajta-, műfaj-, hely- és szövegszűrővel, előnézeti képpel, *Használat*, *Mentés másként…*,
+  *Importálás…*, *Exportálás…*, *Törlés*, *Műfajok…*; minden kész nyelven (32 katalógus).
+  egui-felület nem készül (Q14).
+- Nyitott, a későbbi fázisokhoz kötve: a C18–C22 elemei (tipográfia, mozgás, átmenetek, narráció,
+  a kézi módosításokból a stílus) a megvalósulásukkal kerülnek a sablonba.
+
 ## 5. Sorrend és függőségek
 
 ```text

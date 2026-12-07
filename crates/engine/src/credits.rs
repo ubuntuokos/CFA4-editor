@@ -190,6 +190,9 @@ pub(crate) fn doc_p(s: &Session, cmd: &str, p: &Value) -> Result<(CreditsDoc, Sh
         Some(id) if p.get("styling").is_none_or(Value::is_null) => Some(find_template(s, cmd, id)?),
         _ => None,
     };
+    if let Some(t) = &template {
+        install_carried_graphics(s, t);
+    }
     let styling = if p.get("styling").is_some_and(|v| !v.is_null()) { Some(styling_p(cmd, p)?) } else { template.as_ref().map(|t| t.styling.clone()) };
     let (mut doc, info, file_dir) = match (str_p(p, "csv"), str_p(p, "path")) {
         (Some(text), _) => {
@@ -1850,11 +1853,41 @@ fn template_json(t: &CreditsTemplate, path: Option<&String>) -> Value {
         "path": path,
         "pages": t.styling.page_styles.iter().map(|p| p.name.clone()).collect::<Vec<_>>(),
         "fit": t.fit,
+        // F10-C17: what it is made for, its genres and the graphics templates it carries
+        "kinds": t.kinds().iter().map(|k| k.id()).collect::<Vec<_>>(),
+        "genres": t.genres,
+        "genreNames": t.genre_names,
+        "graphics": t.graphics.iter().map(|g| json!({"id": g.id, "name": g.name})).collect::<Vec<_>>(),
     })
 }
 
-fn templates_cmd(s: &mut Session, _p: &Value) -> Result<Value> {
-    Ok(json!({"templates": template_library(s).iter().map(|(t, p)| template_json(t, p.as_ref())).collect::<Vec<_>>()}))
+/// The templates, optionally only those of a content `kind`, a `genre`, a `category` or with
+/// `query` in their name or description.
+fn templates_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.templates";
+    let kind = match str_p(p, "kind").map(str::trim).filter(|k| !k.is_empty()) {
+        Some(k) => Some(cfa4_credits::template::Kind::from_id(k).ok_or_else(|| bad(CMD, format!("there is no template kind `{k}`")))?),
+        None => None,
+    };
+    let genre = str_p(p, "genre").map(str::trim).filter(|g| !g.is_empty());
+    let category = str_p(p, "category").map(str::trim).filter(|c| !c.is_empty());
+    let query = str_p(p, "query").map(|q| q.trim().to_lowercase()).filter(|q| !q.is_empty());
+    let list: Vec<Value> = template_library(s)
+        .iter()
+        .filter(|(t, _)| kind.is_none_or(|k| t.kinds().contains(&k)))
+        .filter(|(t, _)| genre.is_none_or(|g| t.has_genre(g)))
+        .filter(|(t, _)| {
+            category.is_none_or(|c| serde_json::to_value(t.category).ok().and_then(|v| v.as_str().map(|v| v.eq_ignore_ascii_case(c))).unwrap_or(false))
+        })
+        .filter(|(t, _)| query.as_ref().is_none_or(|q| t.name.to_lowercase().contains(q) || t.description.to_lowercase().contains(q)))
+        .map(|(t, p)| template_json(t, p.as_ref()))
+        .collect();
+    Ok(json!({"templates": list}))
+}
+
+/// The ten content kinds, with their English names (the GUI translates them).
+fn template_kinds(_s: &mut Session, _p: &Value) -> Result<Value> {
+    Ok(json!({"kinds": cfa4_credits::template::Kind::ALL.iter().map(|k| json!({"id": k.id(), "name": k.name()})).collect::<Vec<_>>()}))
 }
 
 /// One template in full, with its sample sheet as CSV.
@@ -1868,24 +1901,45 @@ fn template_get(s: &mut Session, p: &Value) -> Result<Value> {
 /// Save a template: from placed credits (`clip` or the selection: their styling, table and
 /// fitting) or from `styling` (and an optional `sample` table) – to the user's templates
 /// (`where: "user"`, the default), the project (`"project"`, one undo step) or a file (`to`).
+///
+/// F10-C17: a template made from credits keeps their structure, not their content (Q16: the
+/// names become placeholders); `basedOn` starts from another template (a built-in one is
+/// edited and saved under a new name, and stays as it is); `kinds` and `genres` say what it is
+/// made for; the graphics templates its pages fill travel inside it.
 fn template_save(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "graphics.credits.template.save";
     let name = str_p(p, "name").map(str::trim).filter(|n| !n.is_empty()).ok_or_else(|| bad(CMD, "need `name`"))?.to_string();
+    let based = match str_p(p, "basedOn").map(str::trim).filter(|b| !b.is_empty()) {
+        Some(id) => Some(find_template(s, CMD, id)?),
+        None => None,
+    };
     let mut t = CreditsTemplate {
         id: cfa4_credits::template::slug(&name),
         name: name.clone(),
-        description: str_p(p, "description").unwrap_or("").to_string(),
+        description: str_p(p, "description").map(str::to_string).or_else(|| based.as_ref().map(|b| b.description.clone())).unwrap_or_default(),
         source: str_p(p, "source").unwrap_or("").to_string(),
-        license: str_p(p, "license").unwrap_or("").to_string(),
+        license: str_p(p, "license").map(str::to_string).or_else(|| based.as_ref().map(|b| b.license.clone())).unwrap_or_default(),
         ..Default::default()
     };
+    if let Some(b) = &based {
+        t.styling = b.styling.clone();
+        t.sample = b.sample.clone();
+        t.fit = b.fit.clone();
+        t.kinds = b.kinds.clone();
+        t.genres = b.genres.clone();
+        t.genre_names = b.genre_names.clone();
+        t.graphics = b.graphics.clone();
+        if t.source.is_empty() {
+            t.source = format!("based on {}", b.name);
+        }
+    }
     let mut base: Option<std::path::PathBuf> = None;
     if let Some(from) = p.get("from").filter(|f| f.is_object()) {
         // a spreadsheet with its styling or template, as the Credits window has them
         let (doc, _, b) = doc_p(s, CMD, from)?;
         base = b;
+        t.sample = cfa4_credits::template::sample_from_table(&doc.table, &doc.styling);
         t.styling = doc.styling;
-        t.sample = doc.table.into_iter().take(200).collect();
         t.fit = doc.fit;
     } else if p.get("styling").is_some_and(|v| !v.is_null()) {
         t.styling = styling_p(CMD, p)?;
@@ -1897,21 +1951,45 @@ fn template_save(s: &mut Session, p: &Value) -> Result<Value> {
                 .map(|r| r.iter().take(256).map(|c| c.as_str().unwrap_or("").to_string()).collect())
                 .collect();
         }
-    } else {
+    } else if based.is_none() {
         let doc = group_doc(CMD, &group_p(s, CMD, p)?)?;
         base = doc_base(&doc);
+        t.sample = cfa4_credits::template::sample_from_table(&doc.table, &doc.styling);
         t.styling = doc.styling;
-        // the first rows show the structure; a long sheet is not a template
-        t.sample = doc.table.into_iter().take(200).collect();
         t.fit = doc.fit;
     }
+    if let Some(kinds) = p.get("kinds").and_then(Value::as_array) {
+        t.kinds = Vec::new();
+        for k in kinds.iter().take(16) {
+            let id = k.as_str().unwrap_or("");
+            let kind = cfa4_credits::template::Kind::from_id(id).ok_or_else(|| bad(CMD, format!("there is no template kind `{id}`")))?;
+            t.kinds.push(kind.id().to_string());
+        }
+    }
+    if let Some(genres) = p.get("genres").and_then(Value::as_array) {
+        t.genres = genres.iter().take(32).filter_map(Value::as_str).map(|g| g.trim().to_string()).filter(|g| !g.is_empty()).collect();
+    }
+    // the names of the user's own genres travel with the template
+    let carried = t.genre_names.clone();
+    t.genre_names = t
+        .genres
+        .iter()
+        .filter(|g| !cfa4_credits::genre::is_builtin(g))
+        .filter_map(|g| s.prefs.credits_genres.name_of(g, &carried).map(|name| cfa4_credits::genre::Genre { id: g.clone(), name }))
+        .collect();
     if t.id.starts_with("cfa4-") {
         t.id = format!("user-{}", t.id);
     }
     // a background picture or video is named where it was found, so the template finds it from
     // any spreadsheet
     absolute_backgrounds(&mut t.styling, base.as_deref());
+    carry_graphics(s, &mut t, base.as_deref());
     let place = str_p(p, "where").unwrap_or(if p.get("to").is_some() { "file" } else { "user" });
+    store_template(s, CMD, t, place, str_p(p, "to"))
+}
+
+/// Keep `t` in the user's templates, the project (one undo step) or a file (`to`).
+fn store_template(s: &mut Session, cmd: &str, mut t: CreditsTemplate, place: &str, to: Option<&str>) -> Result<Value> {
     match place {
         "project" => {
             t.category = Category::Project;
@@ -1925,19 +2003,157 @@ fn template_save(s: &mut Session, p: &Value) -> Result<Value> {
             Ok(json!({"id": t.id, "category": "project"}))
         }
         "user" | "file" => {
-            let path = match str_p(p, "to") {
+            let path = match to {
                 Some(to) => to.to_string(),
                 None => {
-                    let dir = user_templates_dir(s).ok_or_else(|| bad(CMD, "there is no data directory for user templates (give `to`)"))?;
+                    let dir = user_templates_dir(s).ok_or_else(|| bad(cmd, "there is no data directory for user templates (give `to`)"))?;
                     std::fs::create_dir_all(&dir).map_err(|e| EngineError::Other(format!("{}: {e}", dir.display())))?;
                     dir.join(format!("{}.{}", t.id, cfa4_credits::template::EXTENSION)).to_string_lossy().into_owned()
                 }
             };
+            t.category = Category::User;
             s.services.write_file(&path, t.to_json().as_bytes()).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
             Ok(json!({"id": t.id, "category": "user", "path": path}))
         }
-        other => Err(bad(CMD, format!("`where` is user, project or file, not `{other}`"))),
+        other => Err(bad(cmd, format!("`where` is user, project or file, not `{other}`"))),
     }
+}
+
+/// The graphics templates `t`'s title, chapter and lower-third pages fill go inside it (the
+/// built-in ones are in every CFA4 and stay named); each page then names its graphic by id.
+fn carry_graphics(s: &Session, t: &mut CreditsTemplate, base: Option<&std::path::Path>) {
+    for ps in &mut t.styling.page_styles {
+        let key = ps.template.trim().to_string();
+        if !ps.behaviour.uses_template() || key.is_empty() || cfa4_credits::scene::builtin_template(&key).is_some() {
+            continue;
+        }
+        if let Some(g) = t.graphics.iter().find(|g| g.id == key) {
+            ps.template = g.id.clone();
+            continue;
+        }
+        let local = key.to_ascii_lowercase().ends_with(".fcgt").then(|| picture_path(base, &key)).flatten();
+        let found = match local {
+            Some(path) => crate::graphic_templates::find_template(s, &path.to_string_lossy()),
+            None => crate::graphic_templates::find_template(s, &key),
+        };
+        let Ok(e) = found else { continue };
+        let mut g = e.template;
+        if !g.id.starts_with("user:") && !g.id.starts_with("builtin:") {
+            g.id = format!("user:{}", cfa4_project::gtemplate::slug(&g.name));
+        }
+        ps.template = g.id.clone();
+        if !t.graphics.iter().any(|x| x.id == g.id) && t.graphics.len() < cfa4_credits::template::MAX_GRAPHICS {
+            t.graphics.push(g);
+        }
+    }
+    // only what the pages still use
+    let used: Vec<String> = t.styling.page_styles.iter().map(|p| p.template.trim().to_string()).collect();
+    t.graphics.retain(|g| used.contains(&g.id));
+}
+
+/// The graphics templates `t` carries that are not installed here are installed among the
+/// user's graphics templates (so placed credits find them again later). Without a data
+/// directory nothing is written; the pages then fall back to their built-in graphic.
+fn install_carried_graphics(s: &Session, t: &CreditsTemplate) {
+    let Some(dir) = crate::graphic_templates::user_templates_dir(s) else { return };
+    for g in &t.graphics {
+        if crate::graphic_templates::find_template(s, &g.id).is_ok() {
+            continue;
+        }
+        if std::fs::create_dir_all(&dir).is_err() {
+            return;
+        }
+        let stem = cfa4_project::gtemplate::slug(&g.name);
+        let ext = cfa4_project::gtemplate::TEMPLATE_EXTENSION;
+        // never over another file of the same name
+        let path = (1..100).map(|n| if n == 1 { dir.join(format!("{stem}.{ext}")) } else { dir.join(format!("{stem}-{n}.{ext}")) }).find(|p| !p.exists());
+        if let Some(path) = path {
+            let _ = s.services.write_file(&path.to_string_lossy(), g.to_json().as_bytes());
+        }
+    }
+}
+
+/// Write any template (a built-in one too) to a `.cfa4credtpl` file, to give to someone or keep.
+fn template_export(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.template.export";
+    let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?;
+    let to = str_p(p, "to").ok_or_else(|| bad(CMD, "need `to` (the .cfa4credtpl file to write)"))?.to_string();
+    let mut t = find_template(s, CMD, id)?;
+    // a copy of a built-in template is the user's: it must not hide the built-in one
+    if t.id.starts_with("cfa4-") {
+        t.id = format!("user-{}", t.id);
+    }
+    t.category = Category::User;
+    s.services.write_file(&to, t.to_json().as_bytes()).map_err(|e| EngineError::Other(format!("{to}: {e}")))?;
+    Ok(json!({"id": t.id, "path": to}))
+}
+
+/// Take a `.cfa4credtpl` file among the user's templates (default) or the project's; the
+/// graphics templates it carries are installed where missing.
+fn template_import(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.template.import";
+    let path = str_p(p, "path").ok_or_else(|| bad(CMD, "need `path`"))?;
+    let b = read_file_max(CMD, path, cfa4_credits::template::MAX_TEMPLATE_BYTES as u64)?;
+    let mut t = CreditsTemplate::from_bytes(&b).map_err(|e| bad(CMD, e.to_string()))?;
+    t.id = cfa4_credits::template::slug(if t.id.trim().is_empty() { &t.name } else { &t.id });
+    if t.id.starts_with("cfa4-") {
+        t.id = format!("user-{}", t.id);
+    }
+    install_carried_graphics(s, &t);
+    let place = str_p(p, "where").unwrap_or("user");
+    if place == "file" {
+        return Err(bad(CMD, "`where` is user or project"));
+    }
+    store_template(s, CMD, t, place, None)
+}
+
+// F10-C17: film genres (built in, the user's own; Q17)
+
+fn genre_names_carried(s: &Session) -> Vec<cfa4_credits::genre::Genre> {
+    template_library(s).into_iter().flat_map(|(t, _)| t.genre_names).collect()
+}
+
+/// Every genre: built in (hidden ones marked), the user's own and those templates carry.
+fn genres_cmd(s: &mut Session, _p: &Value) -> Result<Value> {
+    let carried = genre_names_carried(s);
+    Ok(json!({"genres": s.prefs.credits_genres.list(&carried)}))
+}
+
+fn edit_genres<T>(s: &mut Session, cmd: &str, f: impl FnOnce(&mut cfa4_credits::genre::GenrePrefs) -> std::result::Result<T, String>) -> Result<T> {
+    let mut prefs = s.prefs.clone();
+    let out = f(&mut prefs.credits_genres).map_err(|m| bad(cmd, m))?;
+    s.set_prefs(prefs).map_err(|e| EngineError::Other(format!("preferences: {e}")))?;
+    Ok(out)
+}
+
+fn genre_add(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.genre.add";
+    let name = str_p(p, "name").ok_or_else(|| bad(CMD, "need `name`"))?.to_string();
+    let id = edit_genres(s, CMD, |g| g.add(&name))?;
+    Ok(json!({"id": id}))
+}
+
+fn genre_rename(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.genre.rename";
+    let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?.to_string();
+    let name = str_p(p, "name").ok_or_else(|| bad(CMD, "need `name`"))?.to_string();
+    edit_genres(s, CMD, |g| g.rename(&id, &name))?;
+    Ok(json!({"id": id}))
+}
+
+/// Delete a genre of the user's own, or hide a built-in one (`show: true` shows it again).
+fn genre_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.genre.remove";
+    let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?.to_string();
+    if p.get("show").and_then(Value::as_bool).unwrap_or(false) {
+        edit_genres(s, CMD, |g| {
+            g.show(&id);
+            Ok(())
+        })?;
+        return Ok(json!({"id": id, "hidden": false}));
+    }
+    let builtin = edit_genres(s, CMD, |g| g.remove(&id))?;
+    Ok(json!({"id": id, "hidden": builtin, "deleted": !builtin}))
 }
 
 /// Background files of `styling` named relative to `base` become absolute where they exist.
@@ -1982,6 +2198,7 @@ fn template_apply(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "graphics.credits.template.apply";
     let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?;
     let t = find_template(s, CMD, id)?;
+    install_carried_graphics(s, &t);
     let group = group_p(s, CMD, p)?;
     let old = group_doc(CMD, &group)?;
     let mut doc = old.clone();
@@ -2019,6 +2236,7 @@ fn template_sheet(s: &mut Session, p: &Value) -> Result<Value> {
     let id = str_p(p, "id").ok_or_else(|| bad(CMD, "need `id`"))?;
     let to = str_p(p, "to").ok_or_else(|| bad(CMD, "need `to` (the .csv file to write)"))?.to_string();
     let t = find_template(s, CMD, id)?;
+    install_carried_graphics(s, &t);
     s.services.write_file(&to, t.sample_csv().as_bytes()).map_err(|e| EngineError::Other(format!("{to}: {e}")))?;
     Ok(json!({"path": to, "rows": t.sample.len()}))
 }
@@ -2121,7 +2339,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Credits Templates",
             menu: &[],
             shortcut: None,
-            params: "{}",
+            params: r#"{"kind":opening|closing|classic|roll|castIntro|documentary|lowerThird|chapter|animatedText|broadcast?,"genre":id?,"category":"builtin"|"user"|"project"?,"query":str?} → {templates:[{id, name, description, category, source, license, path, pages, fit, kinds, genres, genreNames, graphics}]}"#,
             enabled: always,
             run: templates_cmd,
             journal: false,
@@ -2141,7 +2359,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Save Credits Template…",
             menu: &[],
             shortcut: None,
-            params: r#"{"name":str,"description":str?,"license":str?,"source":str?,"where":"user"|"project"|"file"?,"to":path?,"clip":id? (placed credits; default the selection),"from":{import parameters}? (a spreadsheet with its styling or template),"styling":object|JSON|path? (instead of placed credits),"sample":[[str]]?}"#,
+            params: r#"{"name":str,"description":str?,"license":str?,"source":str?,"where":"user"|"project"|"file"?,"to":path?,"clip":id? (placed credits; default the selection),"from":{import parameters}? (a spreadsheet with its styling or template),"styling":object|JSON|path? (instead of placed credits),"sample":[[str]]?,"basedOn":id|name|path? (start from another template),"kinds":[kind]?,"genres":[genre id]?} (names from credits become placeholders)"#,
             enabled: always,
             run: template_save,
             journal: true,
@@ -2175,6 +2393,76 @@ pub fn commands() -> Vec<CommandSpec> {
             enabled: always,
             run: template_sheet,
             journal: false,
+        },
+        CommandSpec {
+            id: "graphics.credits.template.kinds",
+            label: "Credits Template Kinds",
+            menu: &[],
+            shortcut: None,
+            params: "{} → {kinds:[{id, name}]}",
+            enabled: always,
+            run: template_kinds,
+            journal: false,
+        },
+        CommandSpec {
+            id: "graphics.credits.template.export",
+            label: "Export Credits Template…",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"id":id|name|path,"to":path (.cfa4credtpl)}"#,
+            enabled: always,
+            run: template_export,
+            journal: false,
+        },
+        CommandSpec {
+            id: "graphics.credits.template.import",
+            label: "Import Credits Template…",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"path":path (.cfa4credtpl),"where":"user"|"project"="user"}"#,
+            enabled: always,
+            run: template_import,
+            journal: true,
+        },
+        CommandSpec {
+            id: "graphics.credits.genres",
+            label: "Credits Template Genres",
+            menu: &[],
+            shortcut: None,
+            params: "{} → {genres:[{id, name, builtin, hidden}]}",
+            enabled: always,
+            run: genres_cmd,
+            journal: false,
+        },
+        CommandSpec {
+            id: "graphics.credits.genre.add",
+            label: "Add Genre…",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"name":str} → {id}"#,
+            enabled: always,
+            run: genre_add,
+            journal: true,
+        },
+        CommandSpec {
+            id: "graphics.credits.genre.rename",
+            label: "Rename Genre…",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"id":id (one of your own),"name":str}"#,
+            enabled: always,
+            run: genre_rename,
+            journal: true,
+        },
+        CommandSpec {
+            id: "graphics.credits.genre.remove",
+            label: "Delete or Hide Genre",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"id":id,"show":bool=false} (your own genre is deleted, a built-in one hidden; show: true shows it again)"#,
+            enabled: always,
+            run: genre_remove,
+            journal: true,
         },
         CommandSpec {
             id: "graphics.credits.styles",
