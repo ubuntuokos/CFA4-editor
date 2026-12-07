@@ -1,6 +1,6 @@
 # CFA4-LIVE-STUDIO-001 – Az OBS Studio képességei a CFA4-ben
 
-**Verzió:** 1.5 (a tulajdonos 2026-11-24-én jóváhagyta: D7a, T1b, T4b elvi jóváhagyás, #1212 lezárása)
+**Verzió:** 1.6 (a tulajdonos 2026-12-07-én jóváhagyta: új VI.a állapot, S2 hatókör, D-S2-1…6; 1.5: 2026-11-24)
 **Dátum:** 2026-11-24 (1.4: 2026-11-21, 1.3: 2026-11-11, 1.2: 2026-11-11, 1.1: 2026-11-10, 1.0: 2026-11-09)
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Állapot:** a tulajdonos (`ubuntuokos`) 2026-11-09-én lépésenként egyeztette és jóváhagyta; az **S0
@@ -133,25 +133,24 @@ munkával ütközésnél a Qt6 megy előre. Az állapot (mi kész, mi hátra) a 
 | **S11** – Mérés és stabilitás | statisztika-panel, tartós terheléses próbák, hibainjektálás, dokumentáció | 8 órás adás a referenciagépen, összeomlás nélkül |
 | **S12+** – Rust-csere | a libobs részei sorban saját Rust kódra: 1. kompozitálás és átmenetek (a CFA4 renderelője), 2. szűrők, 3. kimenetek és kódolás (GStreamer/saját muxerek), 4. rögzítés (PipeWire, V4L2) | minden csere ugyanazon a traiten, a régi úttal összemérve; ha valamelyik lassabb, marad a libobs |
 
-## VI.a Megvalósítási állapot (2026-11-24, a `main` `19ad4e24` alapján)
+## VI.a Megvalósítási állapot (2026-12-06, a `main` `f57c0347` alapján)
+
+A `#…` számok a **régi tároló** PR-számai; az új tárolóban nem léteznek, a bizonyíték a commit.
 
 | Fázis | Állapot | Bizonyíték (PR, commit) |
 |---|---|---|
-| S0 | **kész** | #820 (libobs 33.0.1 rögzítve, `crates/obs`, `cfa4-studio-host` felügyelettel), 2026-11-13 |
-| S0b | **kész** | #1129: Qt6 előnézeti ablak (`python/cfa4_qt/panels/live_studio.py`), önálló ablak, nem közös Qt6 fájl; 2026-11-15 |
-| S1a | **kész** (motor + host) | `738b03ae3`: jelenetek a projektben (séma v16), `live.studio.scene.*` / `.source.*` parancsok, jelenet a hostban (szoftver és libobs); a #1189 helyett a `main`-ben van |
-| S1b | **kész** (motor + host) | #1329 mozgó források (médiafájl, CFA4 élő grafika), 60 fps-es jelenet; #1331 ismeretlen forrástípus kimarad; 2026-11-20/21 |
-| S1c | **hátra** | az „Élő” munkaterület a Qt6-ban (jelenet- és forráslista, előnézet, D5); függ a D7-től (XI.1) |
-| S2–S12+ | **hátra** | nincs elkezdve |
-| T0 | **kész** | #1002 (`crates/st2110`: RTP, SDP, -20 csomagolás), 2026-11-13 |
-| T1 | **kész** | #1128 (SMPTE Epoch médiaóra, PTP-állapot, SDP-órák), 2026-11-15 |
-| T1b | **jóváhagyva (2026-11-24), indítható** | [ST 2110 kiegészítés](CFA4-LIVE-STUDIO-001-ST2110.md) v1.2, XI.2 |
-| T4b | **elvileg jóváhagyva, indítás a T4 után** | ugyanott, XI.2 |
+| S0 | **kész** | #820 (libobs 33.0.1 rögzítve, `crates/obs`, `cfa4-studio-host` felügyelettel), `fe83d4e4` |
+| S0b | **kész** | #1129: Qt6 előnézeti ablak (`python/cfa4_qt/panels/live_studio.py`), `ff3dca45` |
+| S1a, S1b | **kész** (motor + host) | `738b03ae`, `44e28887` |
+| S1c | **kész** | `8beffe61`, `c6b0ded1` (`live_studio_workspace.py`, `test_qt_live_studio.py`; #1867) |
+| S2 | **S2a kész** (libobs capture modulok, host modulbetöltés); **S2b hátra** (forrástípusok a motorban, hang, Qt6) | `e6cdbe37`, `f27798a1`; hatókör: [S2 hatókör](CFA4-LIVE-STUDIO-001-S2-hatokor.md), XI.3 |
+| S3–S12+ | **hátra** | nincs elkezdve |
+| T0, T1 | **kész** | `3c82d079`, #1128 |
+| T1b | **kész** | `411b8805`, `17f7b9d7`, `2c2d9670` |
+| T4b | **elvileg jóváhagyva, indítás a T4 után** | [ST 2110 kiegészítés](CFA4-LIVE-STUDIO-001-ST2110.md) v1.2, XI.2 |
 | T2–T7 | **hátra** | előfeltételeik az S-fázisok |
 
-**Mi a következő?** Az S1c és az S2 (rögzítő bemenetek) a Qt6-munkához kötött (D7). Qt6-tól független, azonnal
-indítható: T1b (kicsi, a kész T1 pontosítása). Az S3 (hangkeverő), S5 (felvétel), S6 (streamelés) és
-S7 (kódolók) motor- és hostoldali része a D7a szerint indulhat; a T2 az S3-ra, a T3 az S2-re vár.
+**Mi a következő?** S2b (motor- és hostoldal a D7a szerint, a Qt6-rész utána), S3 (hangkeverő), majd a T2/T3.
 A fázisok sorrendje és előfeltételei változatlanok.
 
 ## VII. Döntések (2026-11-09-én lépésenként egyeztetve, mind eldöntve; a D3 2026-11-11-én újra)
@@ -267,7 +266,14 @@ beolvasztotta.
 - **T4b** (fill + key): **elvileg jóváhagyva, indítás a T4 után**. A C10 előfeltétele (`crates/live`) már teljesült;
   a T4 még nincs elkezdve.
 
-### XI.3 A #1212 „Gazda:” issue lezárása
+### XI.3 S2: rögzítő bemenetek (a tulajdonos 2026-12-07-én jóváhagyta)
+
+A [S2 hatókör](CFA4-LIVE-STUDIO-001-S2-hatokor.md) D-S2-1…6 döntései **a javaslat szerint jóváhagyva**: D-S2-1 csak a
+`linux-v4l2`, `linux-pipewire`, `linux-pulseaudio` modul építve fehérlistával; D-S2-2 V4L2 kamera; D-S2-3 portál restore token a
+motorban (Secret Service); D-S2-4 `pulse_*` hang a `pipewire-pulse`-on át; D-S2-5 nincs X11-es közvetlen rögzítés;
+D-S2-6 stabil eszközazonosító, eltűnéskor `lost` állapot. Az S2a ezek szerint épült.
+
+### XI.4 A #1212 „Gazda:” issue lezárása
 
 A #1212 által várt PR-ok (#1129, #1189, #1128) a `main`-ben vannak (#1189 tartalma az `738b03ae3`-ban, nem a #1189 PR-ral). Döntés: az issue lezárható a #1808 beolvasztása után.
 

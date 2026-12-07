@@ -28,6 +28,7 @@ pub mod cinecred;
 pub mod diff;
 pub mod doc;
 pub mod fit;
+pub mod genre;
 pub mod layout;
 pub mod markup;
 pub mod office;

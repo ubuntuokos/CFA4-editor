@@ -529,9 +529,60 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
             tx.commit().await.map_err(fail)?;
             done.push(((*component).to_owned(), step.version));
         }
+        if *component == "mi" {
+            ensure_mi_vectors(&mut client).await?;
+        }
         ensure_app_privileges(&mut client, component).await?;
     }
     Ok(done)
+}
+
+/// `mi.embedding` (CFA4-MEDIA-INTELLIGENCE-001 F1, PG-4): the vectors need the pgvector extension, so
+/// the table is created here and not in a numbered step. A cluster without pgvector skips it and
+/// the next `migrate` creates it once the extension is there; nothing else in `mi` depends on it.
+/// `cfa4-db-setup` creates the extension as superuser (it is not a trusted extension); in a
+/// throw-away superuser cluster the `CREATE EXTENSION` below does it.
+///
+/// A vector is stored at full precision; a `halfvec` model casts it in its index and in its
+/// queries (`mi.embedding_model.storage`), so the table needs one column only. The vector has no
+/// fixed dimension: models differ, and each model's partial HNSW index casts to its own.
+const MI_VECTORS: &str = r#"
+DO $do$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector')
+       AND EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'vector') THEN
+        BEGIN
+            CREATE EXTENSION vector SCHEMA public;
+        EXCEPTION WHEN insufficient_privilege THEN
+            NULL;
+        END;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector') THEN
+        CREATE TABLE IF NOT EXISTS mi.embedding (
+            segment_id uuid NOT NULL REFERENCES mi.segment (id) ON DELETE CASCADE,
+            model_id uuid NOT NULL REFERENCES mi.embedding_model (id) ON DELETE CASCADE,
+            vec public.vector NOT NULL,
+            created_at timestamptz NOT NULL DEFAULT now(),
+            PRIMARY KEY (segment_id, model_id)
+        );
+    END IF;
+END
+$do$;
+"#;
+
+async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_mi").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(MI_VECTORS).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
 }
 
 /// Table rights for `cfa4_app_<component>` once that role and the schema exist. Idempotent, and

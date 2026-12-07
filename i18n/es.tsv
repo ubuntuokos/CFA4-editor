@@ -5671,3 +5671,67 @@
 	ProRes 422 LT, ½ size	ProRes 422 LT, tamaño ½
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, tamaño ¼
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, tamaño ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Acción
+	Add Genre…	Añadir género…
+	Add…	Añadir…
+	All genres	Todos los géneros
+	All kinds	Todos los tipos
+	Animated Text	Texto animado
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Explorar las plantillas de créditos y de gráficos por tipo y género, con una imagen de cada una
+	Cast Introductions	Presentaciones de personajes
+	Chapter Titles	Títulos de capítulo
+	Classic Credits	Créditos clásicos
+	Comedy	Comedia
+	Credits template (*.cfa4credtpl)	Plantilla de créditos (*.cfa4credtpl)
+	Dance	Danza
+	Documentary	Documental
+	Documentary Titles	Títulos de documental
+	Drama	Drama
+	Everywhere	En todas partes
+	Family and Children	Familiar e infantil
+	Fantasy	Fantasía
+	Film Endings	Finales de película
+	Film Openings	Comienzos de película
+	Genre	Género
+	Genres	Géneros
+	Genres: {genres}	Géneros: {genres}
+	Genres…	Géneros…
+	Graphics template (*.fcgt)	Plantilla de gráficos (*.fcgt)
+	Graphics templates inside: {names}	Plantillas de gráficos incluidas: {names}
+	Graphics templates too	También plantillas de gráficos
+	Hide	Ocultar
+	Historical and Costume	Histórica y de época
+	Horror	Terror
+	Live Show and Broadcast	Programa en directo y emisión
+	Made for	Pensada para
+	Made for: {kinds}	Pensada para: {kinds}
+	Music and Musical	Música y musical
+	My templates	Mis plantillas
+	Name of the genre:	Nombre del género:
+	News	Informativos
+	No template matches.	Ninguna plantilla coincide.
+	Parody	Parodia
+	Reality Show	Telerrealidad
+	Rename Genre…	Cambiar nombre del género…
+	Rolling Credits	Créditos con desplazamiento
+	Romance	Romántica
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Guardar una copia con un nombre nuevo, con sus tipos y géneros; una plantilla integrada no cambia
+	Save as…	Guardar como…
+	Save in	Guardar en
+	Science Fiction	Ciencia ficción
+	Short and Festival Film	Cortometraje y cine de festival
+	Show and Broadcast Graphics	Gráficos de programa y emisión
+	Templates…	Plantillas…
+	This project	Este proyecto
+	Thriller and Crime	Suspense y policíaco
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Usar esta plantilla en la ventana Créditos (una plantilla de gráficos se coloca en el cabezal de reproducción)
+	War	Bélica
+	Western	Wéstern
+	{name} (graphics template)	{name} (plantilla de gráficos)
+	{name} (hidden)	{name} (oculto)
+	Edge Contrast	Contraste de bordes
+	Matte Refine	Refinado de matte
+	Refine Amount	Cantidad de refinado
+	Refine Detail	Detalle de refinado
+	Refine Radius	Radio de refinado

@@ -5668,3 +5668,67 @@ export.summary	Low	తక్కువ
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ పరిమాణం
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ పరిమాణం
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ పరిమాణం
+# F10-C17: credits template browser (kinds, genres)
+	Action	యాక్షన్
+	Add Genre…	జానర్ జోడించు…
+	Add…	జోడించు…
+	All genres	అన్ని జానర్‌లు
+	All kinds	అన్ని రకాలు
+	Animated Text	యానిమేటెడ్ టెక్స్ట్
+	Browse the credits and graphics templates by kind and genre, with a picture of each	క్రెడిట్స్ మరియు గ్రాఫిక్స్ టెంప్లేట్‌లను రకం, జానర్ వారీగా, ప్రతి దాని చిత్రంతో బ్రౌజ్ చేయి
+	Cast Introductions	పాత్రల పరిచయాలు
+	Chapter Titles	అధ్యాయ శీర్షికలు
+	Classic Credits	సాంప్రదాయ క్రెడిట్స్
+	Comedy	కామెడీ
+	Credits template (*.cfa4credtpl)	క్రెడిట్స్ టెంప్లేట్ (*.cfa4credtpl)
+	Dance	నృత్య చిత్రం
+	Documentary	డాక్యుమెంటరీ
+	Documentary Titles	డాక్యుమెంటరీ శీర్షికలు
+	Drama	డ్రామా
+	Everywhere	అన్నిచోట్లా
+	Family and Children	కుటుంబ మరియు పిల్లల
+	Fantasy	ఫాంటసీ
+	Film Endings	సినిమా ముగింపులు
+	Film Openings	సినిమా ప్రారంభాలు
+	Genre	జానర్
+	Genres	జానర్‌లు
+	Genres: {genres}	జానర్‌లు: {genres}
+	Genres…	జానర్‌లు…
+	Graphics template (*.fcgt)	గ్రాఫిక్స్ టెంప్లేట్ (*.fcgt)
+	Graphics templates inside: {names}	లోపల ఉన్న గ్రాఫిక్స్ టెంప్లేట్‌లు: {names}
+	Graphics templates too	గ్రాఫిక్స్ టెంప్లేట్‌లు కూడా
+	Hide	దాచు
+	Historical and Costume	చారిత్రక మరియు కాస్ట్యూమ్
+	Horror	హారర్
+	Live Show and Broadcast	ప్రత్యక్ష ప్రసారం మరియు ప్రసారం
+	Made for	దేనికోసం
+	Made for: {kinds}	దేనికోసం: {kinds}
+	Music and Musical	సంగీత మరియు మ్యూజికల్
+	My templates	నా టెంప్లేట్‌లు
+	Name of the genre:	జానర్ పేరు:
+	News	వార్తలు
+	No template matches.	ఏ టెంప్లేట్ సరిపోలలేదు.
+	Parody	పేరడీ
+	Reality Show	రియాలిటీ షో
+	Rename Genre…	జానర్ పేరు మార్చు…
+	Rolling Credits	స్క్రోలింగ్ క్రెడిట్స్
+	Romance	రొమాన్స్
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	కొత్త పేరుతో, దాని రకాలు మరియు జానర్‌లతో కాపీని సేవ్ చేయి; అంతర్నిర్మిత టెంప్లేట్ మారదు
+	Save as…	ఇలా సేవ్ చేయి…
+	Save in	ఇక్కడ సేవ్ చేయి
+	Science Fiction	సైన్స్ ఫిక్షన్
+	Short and Festival Film	లఘు మరియు ఫెస్టివల్ చిత్రం
+	Show and Broadcast Graphics	కార్యక్రమ మరియు ప్రసార గ్రాఫిక్స్
+	Templates…	టెంప్లేట్‌లు…
+	This project	ఈ ప్రాజెక్ట్
+	Thriller and Crime	థ్రిల్లర్ మరియు క్రైమ్
+	Use this template in the Credits window (a graphics template is placed at the playhead)	ఈ టెంప్లేట్‌ను క్రెడిట్స్ విండోలో ఉపయోగించు (గ్రాఫిక్స్ టెంప్లేట్ ప్లేహెడ్ వద్ద ఉంచబడుతుంది)
+	War	యుద్ధ
+	Western	వెస్టర్న్
+	{name} (graphics template)	{name} (గ్రాఫిక్స్ టెంప్లేట్)
+	{name} (hidden)	{name} (దాచబడింది)
+	Edge Contrast	అంచుల కాంట్రాస్ట్
+	Matte Refine	మ్యాట్ మెరుగుదల
+	Refine Amount	మెరుగుదల పరిమాణం
+	Refine Detail	మెరుగుదల వివరాలు
+	Refine Radius	మెరుగుదల వ్యాసార్థం

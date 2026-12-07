@@ -27,6 +27,8 @@ pub mod cache;
 pub mod dbtoml;
 pub mod listen;
 pub mod mi;
+pub mod mi_indexer;
+pub mod mi_text;
 pub mod migrate;
 pub mod mirror;
 pub mod outbox;
@@ -115,6 +117,10 @@ pub enum ErrorCode {
     DbCorruptRow,
     #[serde(rename = "DB_QUEUE_REJECTED")]
     DbQueueRejected,
+    /// The pgvector extension is not installed or not enabled in the `cfa4` database. Everything
+    /// that does not need vectors keeps working (CFA4-TASKSTORE-PG-001 §4).
+    #[serde(rename = "DB_VECTOR_UNAVAILABLE")]
+    DbVectorUnavailable,
 }
 
 impl ErrorCode {
@@ -131,6 +137,7 @@ impl ErrorCode {
             ErrorCode::DbQueryFailed => "DB_QUERY_FAILED",
             ErrorCode::DbCorruptRow => "DB_CORRUPT_ROW",
             ErrorCode::DbQueueRejected => "DB_QUEUE_REJECTED",
+            ErrorCode::DbVectorUnavailable => "DB_VECTOR_UNAVAILABLE",
         }
     }
 }
@@ -157,7 +164,13 @@ pub enum StoreError {
     Corrupt { id: String, detail: String },
     /// The queue refused the operation.
     Queue { error: cfa4_tasks::QueueError },
+    /// A vector operation was asked for and pgvector is missing; the hint says how to enable it.
+    VectorUnavailable { detail: String, hint: String },
 }
+
+/// Shown when pgvector is missing.
+pub const VECTOR_HINT: &str =
+    "Install the PostgreSQL pgvector package (postgresql-18-pgvector) and run `cfa4-db-setup` again. Text and metadata search work without it.";
 
 /// Shown when the server cannot be reached. Points at `cfa4-db-setup`, not at `createuser` /
 /// `createdb` on the default cluster (P6, D-4).
@@ -188,6 +201,7 @@ impl StoreError {
             StoreError::Query { .. } => ErrorCode::DbQueryFailed,
             StoreError::Corrupt { .. } => ErrorCode::DbCorruptRow,
             StoreError::Queue { .. } => ErrorCode::DbQueueRejected,
+            StoreError::VectorUnavailable { .. } => ErrorCode::DbVectorUnavailable,
         }
     }
 
@@ -327,6 +341,7 @@ impl std::fmt::Display for StoreError {
             StoreError::Query { detail } => write!(f, "query failed: {detail}"),
             StoreError::Corrupt { id, detail } => write!(f, "stored row {id} does not decode: {detail}"),
             StoreError::Queue { error } => write!(f, "queue: {error:?}"),
+            StoreError::VectorUnavailable { detail, hint } => write!(f, "vector search unavailable: {detail} ({hint})"),
         }
     }
 }

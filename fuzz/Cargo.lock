@@ -491,6 +491,7 @@ dependencies = [
  "cfa4-vobsub",
  "cfa4-vp8",
  "cfa4-vp9",
+ "cfa4-vvc",
  "cfa4-yamaha-oki",
  "libfuzzer-sys",
 ]
@@ -1016,6 +1017,14 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "rayon",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-vvc"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
  "thiserror",
 ]
 

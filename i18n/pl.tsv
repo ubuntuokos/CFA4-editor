@@ -5664,3 +5664,67 @@ export.summary	Low	niska
 	ProRes 422 LT, ½ size	ProRes 422 LT, rozmiar ½
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, rozmiar ¼
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, rozmiar ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akcja
+	Add Genre…	Dodaj gatunek…
+	Add…	Dodaj…
+	All genres	Wszystkie gatunki
+	All kinds	Wszystkie rodzaje
+	Animated Text	Animowany tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Przeglądaj szablony napisów i grafiki według rodzaju i gatunku, z obrazem każdego
+	Cast Introductions	Prezentacje postaci
+	Chapter Titles	Tytuły rozdziałów
+	Classic Credits	Klasyczne napisy
+	Comedy	Komedia
+	Credits template (*.cfa4credtpl)	Szablon napisów (*.cfa4credtpl)
+	Dance	Film taneczny
+	Documentary	Dokument
+	Documentary Titles	Tytuły dokumentalne
+	Drama	Dramat
+	Everywhere	Wszędzie
+	Family and Children	Rodzinny i dla dzieci
+	Fantasy	Fantasy
+	Film Endings	Zakończenia filmów
+	Film Openings	Początki filmów
+	Genre	Gatunek
+	Genres	Gatunki
+	Genres: {genres}	Gatunki: {genres}
+	Genres…	Gatunki…
+	Graphics template (*.fcgt)	Szablon grafiki (*.fcgt)
+	Graphics templates inside: {names}	Dołączone szablony grafiki: {names}
+	Graphics templates too	Także szablony grafiki
+	Hide	Ukryj
+	Historical and Costume	Historyczny i kostiumowy
+	Horror	Horror
+	Live Show and Broadcast	Program na żywo i transmisja
+	Made for	Przeznaczony do
+	Made for: {kinds}	Przeznaczony do: {kinds}
+	Music and Musical	Muzyczny i musical
+	My templates	Moje szablony
+	Name of the genre:	Nazwa gatunku:
+	News	Wiadomości
+	No template matches.	Żaden szablon nie pasuje.
+	Parody	Parodia
+	Reality Show	Reality show
+	Rename Genre…	Zmień nazwę gatunku…
+	Rolling Credits	Przewijane napisy
+	Romance	Romans
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Zapisz kopię pod nową nazwą, z jej rodzajami i gatunkami; wbudowany szablon pozostaje bez zmian
+	Save as…	Zapisz jako…
+	Save in	Zapisz w
+	Science Fiction	Science fiction
+	Short and Festival Film	Film krótkometrażowy i festiwalowy
+	Show and Broadcast Graphics	Grafika programowa i telewizyjna
+	Templates…	Szablony…
+	This project	Ten projekt
+	Thriller and Crime	Thriller i kryminał
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Użyj tego szablonu w oknie Napisy końcowe (szablon grafiki zostanie umieszczony przy głowicy odtwarzania)
+	War	Wojenny
+	Western	Western
+	{name} (graphics template)	{name} (szablon grafiki)
+	{name} (hidden)	{name} (ukryty)
+	Edge Contrast	Kontrast krawędzi
+	Matte Refine	Dopracowanie maski
+	Refine Amount	Ilość dopracowania
+	Refine Detail	Szczegółowość dopracowania
+	Refine Radius	Promień dopracowania

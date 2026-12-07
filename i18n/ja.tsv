@@ -5673,3 +5673,67 @@
 	ProRes 422 LT, ½ size	ProRes 422 LT、½サイズ
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy、¼サイズ
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy、½サイズ
+# F10-C17: credits template browser (kinds, genres)
+	Action	アクション
+	Add Genre…	ジャンルを追加…
+	Add…	追加…
+	All genres	すべてのジャンル
+	All kinds	すべての種類
+	Animated Text	アニメーションテキスト
+	Browse the credits and graphics templates by kind and genre, with a picture of each	クレジットとグラフィックのテンプレートを種類とジャンルで閲覧(それぞれの画像付き)
+	Cast Introductions	キャラクター紹介
+	Chapter Titles	チャプタータイトル
+	Classic Credits	クラシックなクレジット
+	Comedy	コメディ
+	Credits template (*.cfa4credtpl)	クレジットテンプレート (*.cfa4credtpl)
+	Dance	ダンス映画
+	Documentary	ドキュメンタリー
+	Documentary Titles	ドキュメンタリーのタイトル
+	Drama	ドラマ
+	Everywhere	すべての場所
+	Family and Children	ファミリー・子ども向け
+	Fantasy	ファンタジー
+	Film Endings	映画のエンディング
+	Film Openings	映画のオープニング
+	Genre	ジャンル
+	Genres	ジャンル
+	Genres: {genres}	ジャンル: {genres}
+	Genres…	ジャンル…
+	Graphics template (*.fcgt)	グラフィックテンプレート (*.fcgt)
+	Graphics templates inside: {names}	含まれるグラフィックテンプレート: {names}
+	Graphics templates too	グラフィックテンプレートも表示
+	Hide	非表示
+	Historical and Costume	歴史・時代劇
+	Horror	ホラー
+	Live Show and Broadcast	生放送・中継
+	Made for	用途
+	Made for: {kinds}	用途: {kinds}
+	Music and Musical	音楽・ミュージカル
+	My templates	自分のテンプレート
+	Name of the genre:	ジャンル名:
+	News	ニュース
+	No template matches.	一致するテンプレートがありません。
+	Parody	パロディ
+	Reality Show	リアリティ番組
+	Rename Genre…	ジャンル名を変更…
+	Rolling Credits	スクロールクレジット
+	Romance	ロマンス
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	種類とジャンルを含めて新しい名前でコピーを保存します。組み込みテンプレートは変更されません
+	Save as…	名前を付けて保存…
+	Save in	保存先
+	Science Fiction	SF
+	Short and Festival Film	短編・映画祭作品
+	Show and Broadcast Graphics	番組・放送用グラフィック
+	Templates…	テンプレート…
+	This project	このプロジェクト
+	Thriller and Crime	スリラー・犯罪
+	Use this template in the Credits window (a graphics template is placed at the playhead)	このテンプレートをクレジットウィンドウで使用(グラフィックテンプレートは再生ヘッドの位置に配置されます)
+	War	戦争
+	Western	西部劇
+	{name} (graphics template)	{name}(グラフィックテンプレート)
+	{name} (hidden)	{name}(非表示)
+	Edge Contrast	エッジコントラスト
+	Matte Refine	マット調整
+	Refine Amount	調整量
+	Refine Detail	調整ディテール
+	Refine Radius	調整半径

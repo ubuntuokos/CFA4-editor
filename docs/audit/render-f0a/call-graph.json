@@ -1110,6 +1110,20 @@
   {
    "class": "audio",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "studio.rs",
+   "name": "AudioDirection"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "ProgramAudio"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
    "kind": "type",
    "module": "task_host.rs",
    "name": "Sampler"
@@ -5852,6 +5866,34 @@
    "kind": "struct",
    "module": "transcript.rs",
    "name": "Word"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionFinding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionLimits"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "captions.rs",
+   "name": "Rule"
   },
   {
    "class": "other",
@@ -10615,6 +10657,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/objects.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/objects_track.rs",
    "item": "Report",
    "to": "cfa4-export"
@@ -13518,6 +13585,11 @@
    "from": "cfa4-qc/audio.rs",
    "item": "loudness",
    "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-qc/captions.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-qc/checks.rs",

@@ -20,12 +20,14 @@
 
 use crate::ring::{self, RingReader};
 use crate::scene::HostScene;
+use crate::sources::{Device, DeviceKind, SourceState};
 use crate::{BackendChoice, Result, StudioError, VideoSettings};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
@@ -34,7 +36,7 @@ use std::time::{Duration, Instant};
 pub const HOST_EXE: &str = "cfa4-studio-host";
 
 /// An event the host writes to its stdout, one JSON object per line.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "event", rename_all = "camelCase")]
 pub enum HostEvent {
     /// The backend runs and the empty scene is on the program output.
@@ -66,6 +68,37 @@ pub enum HostEvent {
         /// Its layers.
         layers: usize,
     },
+    /// A capture source (S2) changed state: running, waiting for a permission, its device gone, or
+    /// failed.
+    SourceStatus {
+        /// The project's source id.
+        id: u64,
+        state: SourceState,
+        /// Why, for a person.
+        #[serde(default)]
+        message: String,
+    },
+    /// The level of a sound source, at most every 50 ms.
+    #[serde(rename_all = "camelCase")]
+    SourceLevel {
+        /// The project's source id.
+        id: u64,
+        /// The loudest peak since the last report, in dB (at least -120).
+        peak_db: f32,
+        /// The loudest RMS since the last report, in dB.
+        rms_db: f32,
+    },
+    /// The answer to a [`HostCommand::Devices`].
+    Devices {
+        /// The request it answers.
+        request: u64,
+        kind: DeviceKind,
+        #[serde(default)]
+        devices: Vec<Device>,
+        /// Why the list could not be made.
+        #[serde(default)]
+        error: Option<String>,
+    },
     /// The host is ending at the supervisor's request.
     Stopped,
 }
@@ -81,6 +114,13 @@ pub enum HostCommand {
     Scene {
         /// The scene.
         scene: HostScene,
+    },
+    /// List the capture devices of `kind` (S2): the host answers with a [`HostEvent::Devices`]
+    /// carrying `request`.
+    Devices {
+        /// Chosen by the supervisor, echoed in the answer.
+        request: u64,
+        kind: DeviceKind,
     },
 }
 
@@ -100,8 +140,27 @@ pub enum HostState {
     Stopped,
 }
 
+/// How a capture source of the shown scene is doing (S2): its state and, for a sound source,
+/// its last level.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SourceInfo {
+    /// The project's source id.
+    pub id: u64,
+    pub state: SourceState,
+    /// Why, for a person (empty when running).
+    #[serde(default)]
+    pub message: String,
+    /// The last peak level in dB (sound sources; none before the first report).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub peak_db: Option<f32>,
+    /// The last RMS level in dB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rms_db: Option<f32>,
+}
+
 /// What the supervisor knows about the host (serialised for `live.studio.host.status`).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HostStatus {
     /// Current state.
@@ -138,6 +197,9 @@ pub struct HostStatus {
     /// The layers of that scene.
     #[serde(default)]
     pub scene_layers: usize,
+    /// The capture sources of that scene (S2): state and level, in the order they were reported.
+    #[serde(default)]
+    pub sources: Vec<SourceInfo>,
 }
 
 /// How to start and supervise the host.
@@ -196,6 +258,10 @@ struct Shared {
     stop: AtomicBool,
     wake: Condvar,
     wake_lock: Mutex<()>,
+    /// Answers to device list requests, by request number (S2).
+    devices: Mutex<HashMap<u64, std::result::Result<Vec<Device>, String>>>,
+    devices_ready: Condvar,
+    next_request: AtomicU64,
 }
 
 impl Shared {
@@ -255,12 +321,16 @@ impl Supervisor {
                 video: opts.video,
                 scene_revision: None,
                 scene_layers: 0,
+                sources: Vec::new(),
             }),
+            devices: Mutex::new(HashMap::new()),
+            next_request: AtomicU64::new(1),
             scene: Mutex::new(None),
             stdin: Mutex::new(None),
             stop: AtomicBool::new(false),
             wake: Condvar::new(),
             wake_lock: Mutex::new(()),
+            devices_ready: Condvar::new(),
         });
         let s2 = shared.clone();
         let rp = ring_path.clone();
@@ -296,6 +366,31 @@ impl Supervisor {
         *self.shared.scene.lock().unwrap_or_else(PoisonError::into_inner) = Some(scene.clone());
         let mut stdin = self.shared.stdin.lock().unwrap_or_else(PoisonError::into_inner);
         send(&mut stdin, &HostCommand::Scene { scene });
+    }
+
+    /// The capture devices of `kind` the running host's sound server offers (S2). Waits up to
+    /// `timeout` for the host's answer.
+    pub fn list_devices(&self, kind: DeviceKind, timeout: Duration) -> Result<Vec<Device>> {
+        let request = self.shared.next_request.fetch_add(1, Ordering::Relaxed);
+        {
+            let mut stdin = self.shared.stdin.lock().unwrap_or_else(PoisonError::into_inner);
+            if stdin.is_none() {
+                return Err(StudioError::Host("the studio host is not running".into()));
+            }
+            send(&mut stdin, &HostCommand::Devices { request, kind });
+        }
+        let until = Instant::now() + timeout;
+        let mut answers = self.shared.devices.lock().unwrap_or_else(PoisonError::into_inner);
+        loop {
+            if let Some(answer) = answers.remove(&request) {
+                return answer.map_err(StudioError::Backend);
+            }
+            let left = until.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                return Err(StudioError::Host(format!("the studio host did not list the devices in {} ms", timeout.as_millis())));
+            }
+            answers = self.shared.devices_ready.wait_timeout(answers, left).unwrap_or_else(PoisonError::into_inner).0;
+        }
     }
 
     /// Path of the frame ring.
@@ -394,16 +489,64 @@ fn read_events(shared: Arc<Shared>, out: std::process::ChildStdout) {
                     log::warn!("cfa4-studio-host: {message}");
                     shared.update(|s| s.error = Some(message));
                 }
-                Ok(HostEvent::SceneShown { revision, layers }) => shared.update(|s| {
-                    s.scene_revision = Some(revision);
-                    s.scene_layers = layers;
-                    s.error = None;
+                Ok(HostEvent::SceneShown { revision, layers }) => {
+                    // the sources the shown scene no longer has are forgotten
+                    let wanted =
+                        shared.scene.lock().unwrap_or_else(PoisonError::into_inner).as_ref().map(|sc| sc.audio.iter().map(|a| a.id).collect::<Vec<_>>());
+                    shared.update(|s| {
+                        s.scene_revision = Some(revision);
+                        s.scene_layers = layers;
+                        s.error = None;
+                        if let Some(ids) = wanted {
+                            s.sources.retain(|x| ids.contains(&x.id));
+                        }
+                    });
+                }
+                Ok(HostEvent::SourceStatus { id, state, message }) => shared.update(|s| {
+                    source_entry(s, id, |x| {
+                        x.state = state;
+                        x.message = message;
+                    });
                 }),
+                Ok(HostEvent::SourceLevel { id, peak_db, rms_db }) => shared.update(|s| {
+                    source_entry(s, id, |x| {
+                        x.peak_db = Some(peak_db);
+                        x.rms_db = Some(rms_db);
+                    });
+                }),
+                Ok(HostEvent::Devices { request, devices, error, .. }) => {
+                    let answer = match error {
+                        Some(e) => Err(e),
+                        None => Ok(devices),
+                    };
+                    let mut answers = shared.devices.lock().unwrap_or_else(PoisonError::into_inner);
+                    // an answer nobody waits for any more must not pile up
+                    if answers.len() < 64 {
+                        answers.insert(request, answer);
+                    }
+                    shared.devices_ready.notify_all();
+                }
                 Ok(HostEvent::Stopped) => {}
                 Err(_) => log::debug!("cfa4-studio-host (not an event): {line}"),
             }
         }
     }));
+}
+
+/// The entry of source `id` in the status (a new one is `ok` until the host says otherwise), changed by `f`.
+/// At most one scene's worth of entries are kept.
+fn source_entry(s: &mut HostStatus, id: u64, f: impl FnOnce(&mut SourceInfo)) {
+    let i = match s.sources.iter().position(|x| x.id == id) {
+        Some(i) => i,
+        None if s.sources.len() < crate::sources::MAX_CAPTURES => {
+            s.sources.push(SourceInfo { id, state: SourceState::Ok, message: String::new(), peak_db: None, rms_db: None });
+            s.sources.len() - 1
+        }
+        None => return,
+    };
+    if let Some(x) = s.sources.get_mut(i) {
+        f(x);
+    }
 }
 
 /// Writes `cmd` to the host's stdin; a host that is gone (broken pipe) is left to the monitor.
@@ -454,6 +597,7 @@ fn monitor(shared: &Arc<Shared>, opts: &HostOptions, ring: &Path) {
             s.missing_sources.clear();
             s.scene_revision = None;
             s.scene_layers = 0;
+            s.sources.clear();
         });
         {
             // the new host gets the scene at once (it reads it after starting its backend)
@@ -564,11 +708,33 @@ mod tests {
         assert_eq!(serde_json::to_string(&HostCommand::Quit).ok().as_deref(), Some(r#"{"cmd":"quit"}"#));
         let shown = HostEvent::SceneShown { revision: 3, layers: 2 };
         assert_eq!(serde_json::to_string(&shown).ok().as_deref(), Some(r#"{"event":"sceneShown","revision":3,"layers":2}"#));
-        let cmd = HostCommand::Scene { scene: HostScene { revision: 4, layers: vec![] } };
+        let cmd = HostCommand::Scene { scene: HostScene { revision: 4, layers: vec![], audio: vec![] } };
         let line = serde_json::to_string(&cmd).expect("json");
         assert_eq!(line, r#"{"cmd":"scene","scene":{"revision":4,"layers":[]}}"#);
         assert_eq!(serde_json::from_str::<HostCommand>(&line).ok(), Some(cmd));
         assert!(serde_json::from_str::<HostEvent>(r#"{"event":"boom"}"#).is_err());
+        // the capture source events and the device list (S2)
+        let st = HostEvent::SourceStatus { id: 7, state: SourceState::Lost, message: "gone".into() };
+        assert_eq!(serde_json::to_string(&st).ok().as_deref(), Some(r#"{"event":"sourceStatus","id":7,"state":"lost","message":"gone"}"#));
+        let lvl = HostEvent::SourceLevel { id: 7, peak_db: -6.0, rms_db: -12.5 };
+        let line = serde_json::to_string(&lvl).expect("json");
+        assert_eq!(line, r#"{"event":"sourceLevel","id":7,"peakDb":-6.0,"rmsDb":-12.5}"#);
+        assert_eq!(serde_json::from_str::<HostEvent>(&line).ok(), Some(lvl));
+        let devs = HostEvent::Devices { request: 3, kind: DeviceKind::AudioInput, devices: vec![Device { id: "a".into(), name: "A".into() }], error: None };
+        let line = serde_json::to_string(&devs).expect("json");
+        assert_eq!(line, r#"{"event":"devices","request":3,"kind":"audioInput","devices":[{"id":"a","name":"A"}],"error":null}"#);
+        assert_eq!(serde_json::from_str::<HostEvent>(&line).ok(), Some(devs));
+        let ask = HostCommand::Devices { request: 3, kind: DeviceKind::AudioOutput };
+        assert_eq!(serde_json::to_string(&ask).ok().as_deref(), Some(r#"{"cmd":"devices","request":3,"kind":"audioOutput"}"#));
+        // a scene with sound sources
+        let with_audio = HostScene {
+            revision: 1,
+            layers: vec![],
+            audio: vec![crate::sources::AudioRef { id: 2, kind: crate::sources::AudioKind::Input, device: String::new() }],
+        };
+        let line = serde_json::to_string(&HostCommand::Scene { scene: with_audio.clone() }).expect("json");
+        assert_eq!(line, r#"{"cmd":"scene","scene":{"revision":1,"layers":[],"audio":[{"id":2,"kind":"input","device":""}]}}"#);
+        assert_eq!(serde_json::from_str::<HostCommand>(&line).ok(), Some(HostCommand::Scene { scene: with_audio }));
     }
 
     #[test]

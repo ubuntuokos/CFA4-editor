@@ -5666,3 +5666,67 @@ export.summary	Low	nizak
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ veličine
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ veličine
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ veličine
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akcija
+	Add Genre…	Dodaj žanr…
+	Add…	Dodaj…
+	All genres	Svi žanrovi
+	All kinds	Sve vrste
+	Animated Text	Animirani tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Pregledaj šablone špice i grafike po vrsti i žanru, sa slikom svakog
+	Cast Introductions	Predstavljanje likova
+	Chapter Titles	Naslovi poglavlja
+	Classic Credits	Klasične špice
+	Comedy	Komedija
+	Credits template (*.cfa4credtpl)	Šablon špice (*.cfa4credtpl)
+	Dance	Plesni film
+	Documentary	Dokumentarni
+	Documentary Titles	Naslovi dokumentarca
+	Drama	Drama
+	Everywhere	Svuda
+	Family and Children	Porodični i dečji
+	Fantasy	Fantastika
+	Film Endings	Završeci filmova
+	Film Openings	Počeci filmova
+	Genre	Žanr
+	Genres	Žanrovi
+	Genres: {genres}	Žanrovi: {genres}
+	Genres…	Žanrovi…
+	Graphics template (*.fcgt)	Grafički šablon (*.fcgt)
+	Graphics templates inside: {names}	Uključeni grafički šabloni: {names}
+	Graphics templates too	I grafički šabloni
+	Hide	Sakrij
+	Historical and Costume	Istorijski i kostimirani
+	Horror	Horor
+	Live Show and Broadcast	Emisija uživo i prenos
+	Made for	Namenjeno za
+	Made for: {kinds}	Namenjeno za: {kinds}
+	Music and Musical	Muzički i mjuzikl
+	My templates	Moji šabloni
+	Name of the genre:	Naziv žanra:
+	News	Vesti
+	No template matches.	Nijedan šablon ne odgovara.
+	Parody	Parodija
+	Reality Show	Rijaliti šou
+	Rename Genre…	Preimenuj žanr…
+	Rolling Credits	Pokretne špice
+	Romance	Romantični
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Sačuvaj kopiju pod novim nazivom, sa njenim vrstama i žanrovima; ugrađeni šablon ostaje nepromenjen
+	Save as…	Sačuvaj kao…
+	Save in	Sačuvaj u
+	Science Fiction	Naučna fantastika
+	Short and Festival Film	Kratki i festivalski film
+	Show and Broadcast Graphics	Grafika emisija i prenosa
+	Templates…	Šabloni…
+	This project	Ovaj projekat
+	Thriller and Crime	Triler i kriminalistički
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Koristi ovaj šablon u prozoru Špica (grafički šablon se postavlja na glavu za reprodukciju)
+	War	Ratni
+	Western	Vestern
+	{name} (graphics template)	{name} (grafički šablon)
+	{name} (hidden)	{name} (skriveno)
+	Edge Contrast	Kontrast ivica
+	Matte Refine	Dorada maske
+	Refine Amount	Količina dorade
+	Refine Detail	Detalj dorade
+	Refine Radius	Poluprečnik dorade

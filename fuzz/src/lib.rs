@@ -183,6 +183,21 @@ pub fn av2(data: &[u8]) {
     }
 }
 
+/// H.266/VVC: NAL units, access units, picture orders, SPS and the `vvcC` record (VVC-TEST-017).
+pub fn vvc(data: &[u8]) {
+    let _ = cfa4_vvc::detect_annexb(data);
+    let aus = cfa4_vvc::annexb_access_units(data);
+    std::hint::black_box(cfa4_vvc::poc::presentation_order(&aus));
+    for au in aus.iter().take(64) {
+        std::hint::black_box((au.is_random_access(), au.is_disposable()));
+        for n in &au.nals {
+            std::hint::black_box(cfa4_vvc::Sps::parse(n).ok());
+        }
+    }
+    std::hint::black_box(cfa4_vvc::VvcConfig::parse(data).ok());
+    std::hint::black_box(cfa4_vvc::length_prefixed_to_annexb(data, 4, &[], false).ok());
+}
+
 /// Canopus HQ/HQA and HQX: the first byte picks the codec, the rest is one frame.
 pub fn canopus(data: &[u8]) {
     let Some((&pick, frame)) = data.split_first() else { return };
@@ -1188,6 +1203,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("twinvq", "cfa4-twinvq", twinvq),
     ("amr", "cfa4-amr", amr),
     ("av2", "cfa4-av2", av2),
+    ("vvc", "cfa4-vvc", vvc),
     ("canopus", "cfa4-canopus", canopus),
     ("theora", "cfa4-theora", theora),
     ("dirac", "cfa4-dirac", dirac),
