@@ -16163,3 +16163,40 @@ def test_export_mxf_as02_versions_list_by_name_only_with_as02_on(app):
     dlg.mxf_as02.setChecked(False)
     assert lst.isHidden() and "mxfAs02Versions" not in dlg.params()
     dlg.deleteLater()
+
+
+def test_export_hardware_options_follow_the_gpu_caps(app):
+    """CFA4-NVENC-131-002 (a): the API 13.1 rows show only where `export.hardwareCaps` offers them
+    (H.265 always, H.264 with Use hardware encoding on), the lookahead stops at the GPU's top level, and
+    a changed row is sent in the settings patch."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    rows = dlg.rows
+    names = ("hwTuning", "hwLookahead", "hwUniDirectionalB")
+    shown = lambda enc, hardware=False: rows.visible_rows("hevc", enc, True, False, "vbr1Pass", "", hardware)  # noqa: E731
+    # no caps (no NVIDIA GPU or an older driver): nothing is offered
+    assert not any(shown("hevc")[k] for k in names)
+    rows.set_hardware_caps({"api131": True, "ultraHighQuality": True, "maxLookaheadLevel": 2, "uniDirectionalB": False})
+    s = shown("hevc")
+    assert (s["hwTuning"], s["hwLookahead"], s["hwUniDirectionalB"]) == (True, True, False)
+    # H.264 has no UHQ and needs the hardware switch
+    assert not any(shown("h264")[k] for k in names)
+    s = shown("h264", True)
+    assert (s["hwTuning"], s["hwLookahead"]) == (False, True)
+    # the lookahead list stops at level 2
+    enabled = {rows.hw_lookahead.itemData(i): rows.hw_lookahead.model().item(i).isEnabled() for i in range(rows.hw_lookahead.count())}
+    assert enabled == {"off": True, "1": True, "2": True, "3": False, "auto": True}
+    # a touched row travels as a nested settings patch
+    rows.hw_lookahead.setCurrentIndex(rows.hw_lookahead.findData("2"))
+    rows.hw_uni_b.setChecked(True)
+    patch = rows.patch({"hwLookahead", "hwUniDirectionalB"}, {"hwLookahead": True, "hwUniDirectionalB": True})
+    assert patch == {"hardwareTuning": {"lookahead": "2", "uniDirectionalB": True}}
+    assert rows.hw_tuning.objectName() == "export.video.hwTuning"
+    dlg.deleteLater()

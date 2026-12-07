@@ -12,11 +12,13 @@ fn split_radix_permutation(i: usize, len: usize, inv: bool) -> usize {
         return i & 1;
     }
     if i & len == 0 {
-        return split_radix_permutation(i, len, inv) * 2;
+        return split_radix_permutation(i, len, inv).wrapping_mul(2);
     }
     let len = len >> 1;
     let clear = usize::from(i & len == 0);
-    split_radix_permutation(i, len, inv) * 4 + 1 - 2 * (clear ^ usize::from(inv))
+    // FFmpeg computes this in `int`, where it can be -1; the caller masks the wrapped value
+    // (`Fft::new`), so wrap here instead of panicking on the underflow (fuzz finding)
+    (split_radix_permutation(i, len, inv).wrapping_mul(4)).wrapping_add(1).wrapping_sub(2 * (clear ^ usize::from(inv)))
 }
 
 pub(crate) struct Fft {
