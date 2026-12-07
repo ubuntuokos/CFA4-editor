@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-anc"
+description = "Ancillary data packets (SMPTE ST 291 and relatives), shared by the SDI capture/playout area and ST 2110-40 (layer L0, CFA4-DECKLINK-001 F0.5; empty skeleton)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

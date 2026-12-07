@@ -1,0 +1,402 @@
+//! The device-independent capture and playout interface (layer L1, CFA4-DECKLINK-001 F0.5, plan 5.1).
+//!
+//! A hardware provider (DeckLink, later ST 2110, plus the mock and replay providers of F1a) only
+//! gives and takes pictures, sound, timecode, ancillary data, HDR metadata, clocks and events.
+//! Buffers, encoding, files and projects belong to the recorder (`cfa4-ingest`) and the engine.
+//!
+//! This is the skeleton: the types and the three traits, so the recorder and the control commands can
+//! be written against them. No provider, no `unsafe`, no threads. Every fallible function returns a
+//! [`Result`]; a provider never panics (`docs/rules/never-crash.md` §0).
+
+use std::time::Duration;
+
+use cfa4_anc::AncPacket;
+use cfa4_frame::VideoFrame;
+use cfa4_time::Tick;
+use serde::{Deserialize, Serialize};
+
+/// Why a call failed. A device problem is a value, never a panic.
+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+pub enum CaptureError {
+    #[error("device not found: {0}")]
+    DeviceNotFound(String),
+    #[error("device busy: {0}")]
+    DeviceBusy(String),
+    #[error("mode or pixel format not supported: {0}")]
+    Unsupported(String),
+    #[error("no signal")]
+    NoSignal,
+    #[error("timed out")]
+    Timeout,
+    #[error("provider error: {0}")]
+    Provider(String),
+}
+
+pub type Result<T> = std::result::Result<T, CaptureError>;
+
+/// Which provider owns a device.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ProviderKind {
+    DeckLink,
+    St2110,
+    Mock,
+    Replay,
+}
+
+/// A device; `persistent` survives a re-plug and a restart (not a bus address).
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeviceId {
+    pub provider: ProviderKind,
+    pub persistent: String,
+}
+
+/// A feature is offered only if the hardware, the vendor API and the CFA4 path can all do it (spec 5.4).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Support {
+    pub hardware: bool,
+    pub api: bool,
+    pub pipeline: bool,
+}
+
+impl Support {
+    /// True only when all three agree.
+    pub fn usable(self) -> bool {
+        self.hardware && self.api && self.pipeline
+    }
+}
+
+/// Pixel formats of the capture and playout path.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum PixelFormat {
+    Yuv8Uyvy,
+    Yuv10V210,
+    Rgb10R210,
+    Rgb10R10l,
+    Rgb12R12l,
+    Bgra8,
+    Argb8,
+}
+
+/// A video mode: size, frame rate as a fraction, interlacing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VideoMode {
+    pub width: u32,
+    pub height: u32,
+    pub rate_num: u32,
+    pub rate_den: u32,
+    pub interlaced: bool,
+}
+
+/// Direction of a mode or connector.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Direction {
+    Input,
+    Output,
+}
+
+/// A physical connector (`kind` is a label such as `sdi`, `hdmi`, `reference`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Connector {
+    pub kind: String,
+    pub index: u32,
+    pub direction: Direction,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ModeSupport {
+    pub mode: VideoMode,
+    pub direction: Direction,
+    pub format: PixelFormat,
+    pub support: Support,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioCaps {
+    pub max_channels: u16,
+    pub sample_rate: u32,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AncCaps {
+    pub input: bool,
+    pub output: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HdrCaps {
+    pub input: bool,
+    pub output: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SyncCaps {
+    pub reference_input: bool,
+    pub genlock: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct KeyerCaps {
+    pub internal: bool,
+    pub external: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplexCaps {
+    pub full_duplex: bool,
+}
+
+/// What a device can do.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Capabilities {
+    pub inputs: Vec<Connector>,
+    pub outputs: Vec<Connector>,
+    pub modes: Vec<ModeSupport>,
+    pub audio: AudioCaps,
+    pub anc: AncCaps,
+    pub hdr: HdrCaps,
+    pub sync: SyncCaps,
+    pub keyer: Option<KeyerCaps>,
+    pub duplex: DuplexCaps,
+}
+
+/// A listed device.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeviceInfo {
+    pub id: DeviceId,
+    pub name: String,
+    pub capabilities: Capabilities,
+}
+
+/// Whether a provider can work on this machine.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Availability {
+    /// The vendor software is missing; `hint` tells the user what to install.
+    NotInstalled {
+        hint: String,
+    },
+    Ready {
+        api_version: String,
+    },
+    Failed {
+        reason: String,
+    },
+}
+
+/// Integer PCM, bit-transparent (also for non-PCM data in AES3, ST 337).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PcmBlock {
+    pub sample_rate: u32,
+    pub channels: u16,
+    pub bits: u8,
+    pub interleaved: Vec<i32>,
+}
+
+/// Where a timecode value came from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum TimecodeSource {
+    Rp188Ltc,
+    Rp188Vitc1,
+    Rp188Vitc2,
+    Vitc,
+}
+
+/// A frame's timecode as hours, minutes, seconds, frames with the drop-frame flag.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FrameTimecode {
+    pub hours: u8,
+    pub minutes: u8,
+    pub seconds: u8,
+    pub frames: u8,
+    pub drop_frame: bool,
+    pub source: TimecodeSource,
+}
+
+/// Transfer function of the signal.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Eotf {
+    Sdr,
+    Pq,
+    Hlg,
+}
+
+/// HDR signalling of a frame: EOTF, ST 2086 mastering display data, MaxCLL and MaxFALL (all optional).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HdrMetadata {
+    pub eotf: Eotf,
+    pub max_cll: Option<f32>,
+    pub max_fall: Option<f32>,
+}
+
+/// The clocks of a frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FrameClocks {
+    pub stream: Tick,
+    pub hw_reference_ns: Option<u64>,
+    pub host_monotonic_ns: u64,
+    pub tai_ns: Option<u64>,
+}
+
+/// Frame status flags.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct FrameFlags {
+    pub no_signal: bool,
+    pub format_changed: bool,
+    /// Frames the provider dropped before this one.
+    pub dropped: u32,
+    pub late: bool,
+}
+
+/// One captured frame; a gap in `seq` means a dropped frame.
+#[derive(Clone, Debug)]
+pub struct CapturedFrame {
+    pub seq: u64,
+    pub mode: VideoMode,
+    pub video: Option<VideoFrame>,
+    pub audio: Option<PcmBlock>,
+    pub timecode: Option<FrameTimecode>,
+    pub anc: Vec<AncPacket>,
+    pub hdr: Option<HdrMetadata>,
+    pub clocks: FrameClocks,
+    pub flags: FrameFlags,
+}
+
+/// One frame to play out, at a stream time.
+#[derive(Clone, Debug)]
+pub struct OutFrame {
+    pub at: Tick,
+    pub video: Option<VideoFrame>,
+    pub audio: Option<PcmBlock>,
+    pub timecode: Option<FrameTimecode>,
+    pub anc: Vec<AncPacket>,
+    pub hdr: Option<HdrMetadata>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InputConfig {
+    pub connector: Connector,
+    pub mode: Option<VideoMode>,
+    pub format: PixelFormat,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OutputConfig {
+    pub connector: Connector,
+    pub mode: VideoMode,
+    pub format: PixelFormat,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CaptureStats {
+    pub received: u64,
+    pub dropped: u64,
+    pub late: u64,
+    pub buffer_depth: u32,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PlayoutStats {
+    pub scheduled: u64,
+    pub late: u64,
+    pub dropped: u64,
+    pub underruns: u64,
+}
+
+/// A device event (hot-plug, signal changes).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum DeviceEvent {
+    Added(DeviceId),
+    Removed(DeviceId),
+    SignalLost(DeviceId),
+    SignalRestored(DeviceId),
+    FormatChanged(DeviceId, VideoMode),
+}
+
+/// A source of devices: DeckLink, ST 2110, mock, replay.
+pub trait DeviceProvider: Send {
+    fn kind(&self) -> ProviderKind;
+    fn available(&self) -> Availability;
+    fn devices(&mut self) -> Result<Vec<DeviceInfo>>;
+    fn open_input(&mut self, id: &DeviceId, cfg: &InputConfig) -> Result<Box<dyn CaptureStream>>;
+    fn open_output(&mut self, id: &DeviceId, cfg: &OutputConfig) -> Result<Box<dyn PlayoutStream>>;
+    fn poll_events(&mut self) -> Vec<DeviceEvent>;
+}
+
+/// An open input.
+pub trait CaptureStream: Send {
+    fn start(&mut self) -> Result<()>;
+    /// The next frame, or `Ok(None)` when none arrived within `timeout`.
+    fn next(&mut self, timeout: Duration) -> Result<Option<CapturedFrame>>;
+    fn stats(&self) -> CaptureStats;
+    fn stop(&mut self) -> Result<()>;
+}
+
+/// An open output.
+pub trait PlayoutStream: Send {
+    fn preroll(&mut self, frames: &[OutFrame]) -> Result<()>;
+    fn schedule(&mut self, frame: OutFrame) -> Result<()>;
+    fn start_at(&mut self, at: Tick) -> Result<()>;
+    fn stats(&self) -> PlayoutStats;
+    fn stop(&mut self) -> Result<()>;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_feature_needs_hardware_api_and_pipeline() {
+        assert!(Support { hardware: true, api: true, pipeline: true }.usable());
+        assert!(!Support { hardware: true, api: true, pipeline: false }.usable());
+        assert!(!Support::default().usable());
+    }
+
+    #[test]
+    fn a_missing_vendor_library_is_availability_not_an_error() {
+        let a = Availability::NotInstalled { hint: "install Desktop Video".into() };
+        let json = serde_json::to_string(&a).unwrap();
+        assert_eq!(serde_json::from_str::<Availability>(&json).unwrap(), a);
+    }
+
+    #[test]
+    fn capabilities_round_trip() {
+        let c = Capabilities {
+            modes: vec![ModeSupport {
+                mode: VideoMode { width: 1920, height: 1080, rate_num: 25, rate_den: 1, interlaced: false },
+                direction: Direction::Input,
+                format: PixelFormat::Yuv10V210,
+                support: Support { hardware: true, api: true, pipeline: true },
+            }],
+            ..Capabilities::default()
+        };
+        assert_eq!(serde_json::from_str::<Capabilities>(&serde_json::to_string(&c).unwrap()).unwrap(), c);
+    }
+
+    #[test]
+    fn the_traits_are_object_safe() {
+        fn takes(_: Option<Box<dyn DeviceProvider>>, _: Option<Box<dyn CaptureStream>>, _: Option<Box<dyn PlayoutStream>>) {}
+        takes(None, None, None);
+    }
+}
