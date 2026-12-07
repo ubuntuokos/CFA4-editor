@@ -24,6 +24,14 @@ pub(crate) const MAX_RANGES: usize = 1000;
 
 type Single = fn(&mut Session, &Value) -> Result<Value>;
 
+/// §7 of the plan: an output that already exists is replaced only on `"overwrite": true`.
+pub(crate) fn check_overwrite(s: &Session, output: &str, p: &Value, cmd: &str) -> Result<()> {
+    if bool_p(p, "overwrite").unwrap_or(false) || s.services.file_size(output).is_err() {
+        return Ok(());
+    }
+    Err(bad(cmd, format!("{output} already exists; run it with \"overwrite\": true to replace it")))
+}
+
 /// Whether `p` asks for several ranges.
 pub(crate) fn has_ranges(p: &Value) -> bool {
     p.get("ranges").is_some_and(|r| !r.is_null())
@@ -169,6 +177,12 @@ pub(crate) fn start(s: &mut Session, p: &Value, single_plan: Single, single_star
             return Err(EngineError::Other(format!("range {}: Smart Cut cannot run: {why}; nothing was written", i + 1)));
         }
     }
+    let join = join_output(s, p, &params, cmd)?;
+    for q in &params {
+        if let Some(o) = str_p(q, "output") {
+            check_overwrite(s, o, p, cmd).map_err(|e| EngineError::Other(format!("{e}; nothing was written")))?;
+        }
+    }
     let summary = totals(&plans);
     if summary["requiresConfirmation"] == true && !bool_p(p, "confirm").unwrap_or(false) {
         let which: Vec<String> =
@@ -196,5 +210,75 @@ pub(crate) fn start(s: &mut Session, p: &Value, single_plan: Single, single_star
             }
         }
     }
-    Ok(json!({"ranges": written, "summary": summary, "verified": true}))
+    let mut result = json!({"ranges": written, "summary": summary, "verified": true});
+    if let Some(path) = join {
+        result["joined"] = write_joined(s, &path, &written, cmd)?;
+    }
+    Ok(result)
+}
+
+/// `joinOutput`: one more file that plays every range back to back (checked before anything is
+/// written). Only MP4 / MOV outputs can be joined; the parts are the files of this command.
+fn join_output(s: &Session, p: &Value, params: &[Value], cmd: &str) -> Result<Option<String>> {
+    let path = match p.get("joinOutput") {
+        None | Some(Value::Null) => return Ok(None),
+        Some(Value::String(o)) if !o.trim().is_empty() && !o.contains('\0') => o.clone(),
+        Some(_) => return Err(bad(cmd, "`joinOutput` must be a file name")),
+    };
+    let lower = path.to_ascii_lowercase();
+    if !(lower.ends_with(".mp4") || lower.ends_with(".m4v") || lower.ends_with(".mov")) {
+        return Err(bad(cmd, format!("{path}: the joined output must be an .mp4, .m4v or .mov file")));
+    }
+    for q in params {
+        let o = str_p(q, "output").unwrap_or_default().to_ascii_lowercase();
+        if !(o.ends_with(".mp4") || o.ends_with(".m4v") || o.ends_with(".mov")) {
+            return Err(bad(cmd, format!("only MP4 and MOV cuts can be joined; range output `{o}` is not")));
+        }
+        if str_p(q, "output") == Some(path.as_str()) {
+            return Err(bad(cmd, "`joinOutput` must differ from the range outputs"));
+        }
+    }
+    if str_p(p, "path") == Some(path.as_str()) {
+        return Err(bad(cmd, "the joined output must not be the source file"));
+    }
+    check_overwrite(s, &path, p, cmd).map_err(|e| EngineError::Other(format!("{e}; nothing was written")))?;
+    Ok(Some(path))
+}
+
+/// Join the written range files into `path`, then read the result back and check it holds every
+/// sample of every part.
+fn write_joined(s: &mut Session, path: &str, written: &[Value], cmd: &str) -> Result<Value> {
+    let other = |e: String| EngineError::Other(format!("{cmd}: joining the ranges: {e}; the range files are written and verified"));
+    let mut parts: Vec<Vec<u8>> = Vec::with_capacity(written.len());
+    for r in written {
+        let file = r["output"].as_str().ok_or_else(|| other("a range has no output file".into()))?;
+        parts.push(s.services.read_file(file).map_err(|e| other(format!("{file}: {e}")))?);
+    }
+    let brand = if path.to_ascii_lowercase().ends_with(".mov") { cfa4_isobmff::Brand::Mov } else { cfa4_isobmff::Brand::Mp4 };
+    let refs: Vec<&[u8]> = parts.iter().map(Vec::as_slice).collect();
+    let bytes = cfa4_isobmff::concat(&refs, brand).map_err(|e| other(e.to_string()))?;
+    // read back: per track, the samples of the parts in order, payload for payload
+    let joined = cfa4_isobmff::open(bytes.as_slice()).map_err(|e| other(e.to_string()))?;
+    let mut samples = 0usize;
+    for (t, jt) in joined.tracks.iter().enumerate() {
+        let mut k = 0usize;
+        for part in &parts {
+            let f = cfa4_isobmff::open(part.as_slice()).map_err(|e| other(e.to_string()))?;
+            let pt = f.tracks.get(t).ok_or_else(|| other("a part lost a track".into()))?;
+            for i in 0..pt.samples.len() {
+                let a = f.read_sample(part.as_slice(), t, i).map_err(|e| other(e.to_string()))?;
+                let b = joined.read_sample(bytes.as_slice(), t, k).map_err(|e| other(e.to_string()))?;
+                if a != b {
+                    return Err(other(format!("track {} sample {k} differs after joining", t + 1)));
+                }
+                k += 1;
+            }
+        }
+        if k != jt.samples.len() {
+            return Err(other(format!("track {} has {} samples, the parts have {k}", t + 1, jt.samples.len())));
+        }
+        samples += k;
+    }
+    s.services.write_file(path, &bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    Ok(json!({"output": path, "bytes": bytes.len(), "parts": parts.len(), "tracks": joined.tracks.len(), "samples": samples, "verified": true}))
 }

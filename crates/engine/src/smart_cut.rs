@@ -444,6 +444,7 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     if output == src.path {
         return Err(bad(cmd, "the output must not be the source file"));
     }
+    crate::smart_cut_ranges::check_overwrite(s, &output, p, cmd)?;
     let reencodes = plan.plan.requires_confirmation();
     if reencodes && !bool_p(p, "confirm").unwrap_or(false) {
         return Err(bad(

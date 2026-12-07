@@ -107,3 +107,86 @@ fn hostile_range_values_never_panic() {
         }
     }
 }
+
+/// §7 of the plan: an existing output is replaced only on `"overwrite": true`, and a batch that
+/// would replace one writes nothing.
+#[test]
+fn an_existing_output_needs_overwrite_and_a_batch_writes_nothing_without_it() {
+    let (mut s, files) = session();
+    files.0.lock().unwrap().insert("o2.mp4".into(), b"precious".to_vec());
+    let p = json!({"path": "clip.mp4", "output": "o{n}.mp4", "ranges": [range(0, 10), range(20, 30)]});
+    let e = s.execute("export.start", p.clone()).unwrap_err().to_string();
+    assert!(e.contains("o2.mp4 already exists") && e.contains("overwrite") && e.contains("nothing was written"), "{e}");
+    assert!(!files.0.lock().unwrap().contains_key("o1.mp4"), "the first range must not be written");
+    assert_eq!(files.0.lock().unwrap()["o2.mp4"], b"precious");
+    // one range and the single-range path say the same
+    let one = json!({"path": "clip.mp4", "in": frame(0), "out": frame(10), "output": "o2.mp4"});
+    assert!(s.execute("export.start", one.clone()).unwrap_err().to_string().contains("already exists"));
+    assert_eq!(files.0.lock().unwrap()["o2.mp4"], b"precious");
+    // with overwrite it is replaced
+    let mut q = p;
+    q["overwrite"] = json!(true);
+    s.execute("export.start", q).unwrap();
+    assert!(files.0.lock().unwrap()["o2.mp4"].len() > 100);
+    let mut one = one;
+    one["overwrite"] = json!(true);
+    s.execute("export.start", one).unwrap();
+}
+
+/// K1: `joinOutput` writes one more file that plays the ranges back to back, every sample of every
+/// range in it, video and audio.
+#[test]
+fn join_output_plays_the_ranges_back_to_back() {
+    let (mut s, files) = session();
+    files.0.lock().unwrap().insert("av.mp4".into(), crate::smart_cut_tests::av_mp4());
+    let r =
+        s.execute("export.start", json!({"path": "av.mp4", "output": "p{n}.mp4", "joinOutput": "all.mp4", "ranges": [range(10, 20), range(30, 40)]})).unwrap();
+    assert_eq!(r["joined"]["verified"], true, "{}", r["joined"]);
+    assert_eq!(r["joined"]["parts"], 2);
+    let get = |name: &str| files.0.lock().unwrap().get(name).cloned().unwrap();
+    let (p1, p2, all) = (get("p1.mp4"), get("p2.mp4"), get("all.mp4"));
+    let (f1, f2, fa) = (cfa4_isobmff::open(p1.as_slice()).unwrap(), cfa4_isobmff::open(p2.as_slice()).unwrap(), cfa4_isobmff::open(all.as_slice()).unwrap());
+    assert_eq!(fa.tracks.len(), 3, "video, AAC and PCM");
+    for t in 0..3 {
+        let n = |f: &cfa4_isobmff::Mp4File| f.tracks[t].samples.len();
+        assert_eq!(n(&fa), n(&f1) + n(&f2), "track {t}");
+        let ticks = |f: &cfa4_isobmff::Mp4File| f.tracks[t].samples.iter().map(|s| u64::from(s.duration)).sum::<u64>();
+        assert_eq!(ticks(&fa), ticks(&f1) + ticks(&f2), "track {t}");
+    }
+    // the video of the joined file is 20 pictures, the two ranges' payloads in order
+    assert_eq!(fa.tracks[0].samples.len(), 20);
+    // ffprobe, the external oracle, counts the same pictures and finds no error in the file
+    if let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("joined smart cut") {
+        let dir = std::env::temp_dir().join(format!("fc-join-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("all.mp4");
+        std::fs::write(&path, &all).unwrap();
+        let out = std::process::Command::new(ffprobe)
+            .args(["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0"])
+            .arg(&path)
+            .output()
+            .unwrap();
+        // (the fixture's AAC payload is synthetic, so ffprobe may grumble about it on stderr)
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "20");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn a_join_that_cannot_run_refuses_before_anything_is_written() {
+    let (mut s, files) = session();
+    let ranges = json!([range(0, 10), range(20, 30)]);
+    let run = |s: &mut crate::Session, extra: Value| {
+        let mut p = json!({"path": "clip.mp4", "output": "o{n}.mp4", "ranges": ranges});
+        for (k, v) in extra.as_object().unwrap() {
+            p[k] = v.clone();
+        }
+        s.execute("export.start", p).unwrap_err().to_string()
+    };
+    assert!(run(&mut s, json!({"joinOutput": "all.mkv"})).contains(".mp4"));
+    assert!(run(&mut s, json!({"joinOutput": "o1.mp4"})).contains("differ"));
+    assert!(run(&mut s, json!({"joinOutput": "clip.mp4", "overwrite": true})).contains("source file"));
+    assert!(run(&mut s, json!({"joinOutput": 5})).contains("file name"));
+    assert!(files.0.lock().unwrap().keys().all(|k| k == "clip.mp4"), "nothing may be written: {:?}", files.0.lock().unwrap().keys().collect::<Vec<_>>());
+}

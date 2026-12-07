@@ -370,3 +370,81 @@ fn replace_chapters_changes_only_the_chpl_box() {
     assert!(replace_chapters(b"not a file", &new).is_err());
     assert!(replace_chapters(&[], &new).is_err());
 }
+
+/// K1 of CFA4-LOSSLESS-MEDIA-TOOLS-001: files joined end to end keep every payload, duration,
+/// composition offset and sync flag, and what each part presented.
+#[test]
+fn concat_keeps_every_sample_and_what_each_part_presents() {
+    // a video track with B-frame style offsets and a start offset, an AAC track with a lead-in edit
+    let part = |seed: u8, frames: usize, movie: u32| {
+        let mut opts = WriterOptions::new(Brand::Mp4);
+        opts.movie_timescale = movie;
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), opts).unwrap();
+        let mut v = TrackConfig::new(entry(0), 25);
+        v.media_start = Some(2);
+        let v = w.add_track(v).unwrap();
+        let mut a = TrackConfig::new(entry(2), 48000);
+        a.edits = vec![
+            Edit { segment_duration: u64::from(movie) / 10, media_time: -1, media_rate: 0x10000 },
+            Edit { segment_duration: u64::from(movie) * frames as u64 / 25, media_time: 1024, media_rate: 0x10000 },
+        ];
+        let a = w.add_track(a).unwrap();
+        for i in 0..frames {
+            let cto = [2, 4, 0, 0][i % 4];
+            w.write_sample(v, WriteSample { data: &[seed, i as u8, 7, 7, 7], duration: 1, composition_offset: cto, is_sync: i % 4 == 0 }).unwrap();
+            w.write_sample(a, WriteSample { data: &[seed, 100 + i as u8, 9], duration: 1920, composition_offset: 0, is_sync: true }).unwrap();
+        }
+        w.finish().unwrap().into_inner()
+    };
+    // part 2 was written with another movie timescale (a file from another tool)
+    let (p1, p2) = (part(1, 8, 1000), part(2, 12, 600));
+    let joined = concat(&[p1.as_slice(), p2.as_slice()], Brand::Mp4).unwrap();
+    let (f1, f2, fj) = (open(p1.as_slice()).unwrap(), open(p2.as_slice()).unwrap(), open(joined.as_slice()).unwrap());
+    assert_eq!(fj.tracks.len(), 2);
+    for t in 0..2 {
+        let (a, b, j) = (&f1.tracks[t], &f2.tracks[t], &fj.tracks[t]);
+        assert_eq!(j.samples.len(), a.samples.len() + b.samples.len());
+        let want: Vec<(Vec<u8>, u32, i64, bool)> = [(&f1, p1.as_slice(), a), (&f2, p2.as_slice(), b)]
+            .iter()
+            .flat_map(|(f, bytes, tr)| {
+                (0..tr.samples.len())
+                    .map(move |i| (f.read_sample(*bytes, t, i).unwrap(), tr.samples[i].duration, tr.samples[i].pts - tr.samples[i].dts, tr.samples[i].is_sync))
+            })
+            .collect();
+        let got: Vec<(Vec<u8>, u32, i64, bool)> = (0..j.samples.len())
+            .map(|i| (fj.read_sample(joined.as_slice(), t, i).unwrap(), j.samples[i].duration, j.samples[i].pts - j.samples[i].dts, j.samples[i].is_sync))
+            .collect();
+        assert_eq!(got, want, "track {t}");
+        // decode time runs on without a gap
+        for w in j.samples.windows(2) {
+            assert_eq!(w[1].dts, w[0].dts + i64::from(w[0].duration));
+        }
+    }
+    // the presented time of the joined file is the sum of the parts' (movie timescale 1000 or the larger)
+    let movie = fj.timescale.max(1) as f64;
+    let presented = |f: &Mp4File, t: usize| f.tracks[t].edits.iter().map(|e| e.segment_duration as f64 / f.timescale as f64).sum::<f64>();
+    for t in 0..2 {
+        let expect = presented(&f1, t) + presented(&f2, t);
+        assert!((presented(&fj, t) - expect).abs() < 2.0 / movie, "track {t}: {} vs {expect}", presented(&fj, t));
+        // the second part's first sample still starts where its own edit says: after the first part's media
+        let shifted = fj.tracks[t].edits.iter().filter(|e| e.media_time >= 0).count();
+        let own = |f: &Mp4File| f.tracks[t].edits.iter().filter(|e| e.media_time >= 0).count();
+        assert_eq!(shifted, own(&f1) + own(&f2));
+        // the second part's edit starts after all of the first part's media
+        let media_len: i64 = f1.tracks[t].samples.iter().map(|s| i64::from(s.duration)).sum();
+        assert!(fj.tracks[t].edits.iter().any(|e| e.media_time >= media_len));
+    }
+    // one part is the same file with its edits kept
+    let single = open(concat(&[p1.as_slice()], Brand::Mp4).unwrap().as_slice()).unwrap();
+    assert_eq!(single.tracks[0].samples.len(), f1.tracks[0].samples.len());
+    // other tracks, other codec, no parts, garbage: refused
+    let other = {
+        let mut w = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+        let v = w.add_track(TrackConfig::new(entry(0), 25)).unwrap();
+        w.write_sample(v, WriteSample { data: &[1], duration: 1, composition_offset: 0, is_sync: true }).unwrap();
+        w.finish().unwrap().into_inner()
+    };
+    assert!(concat(&[p1.as_slice(), other.as_slice()], Brand::Mp4).is_err());
+    assert!(concat(&[], Brand::Mp4).is_err());
+    assert!(concat(&[b"junk".as_slice()], Brand::Mp4).is_err());
+}
