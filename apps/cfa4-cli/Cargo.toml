@@ -54,6 +54,7 @@ cfa4-automation = { workspace = true }
 cfa4-tcsync = { workspace = true }
 cfa4-tcsync-io = { workspace = true }
 cfa4-surface = { workspace = true }
+cfa4-surface-catalog = { workspace = true }
 cfa4-surface-model = { workspace = true }
 cfa4-surface-adapters = { workspace = true, features = ["mirabox"] }
 serde_json = { workspace = true }

@@ -902,7 +902,8 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 // `surfaceMonitor` = `surface.monitor` and its `surfaceMonitor` events,
                 // `surfaceLearn` = `surface.learn` and the assignments' `surfaceAction` events
                 // `hardware` = `hardware.inventory` and `codecs.capabilities`
-                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware"],
+                // `surfaceAdapters` = `surface.catalog` and `surface.adapters` (HW-CONTROL-SURFACES-001)
+                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters"],
             }),
         ),
         "engine.execute" => {
@@ -1032,6 +1033,8 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
+        "surface.catalog" => Reply::ok(id, crate::serve_surface::catalog()),
+        "surface.adapters" => Reply::ok(id, crate::serve_surface::adapters()),
         "surface.state" => Reply::ok(id, crate::serve_surface::state(s)),
         "surface.audit" => Reply::ok(id, crate::serve_surface::audit(s)),
         "session.state" => Reply::ok(

@@ -242,6 +242,31 @@ impl Catalog {
         Catalog::from_files(files)
     }
 
+    /// The catalogue shipped inside the binary (the files of `catalog/`, embedded at build time),
+    /// so `serve` needs no data directory.
+    pub fn shipped() -> Result<Catalog, Error> {
+        const FILES: &[(&str, &str)] = &[
+            ("control-surface-001.toml", include_str!("../catalog/control-surface-001.toml")),
+            ("elgato.toml", include_str!("../catalog/elgato.toml")),
+            ("generic-hid.toml", include_str!("../catalog/generic-hid.toml")),
+            ("logitech-creative.toml", include_str!("../catalog/logitech-creative.toml")),
+            ("loupedeck.toml", include_str!("../catalog/loupedeck.toml")),
+            ("mirabox-family.toml", include_str!("../catalog/mirabox-family.toml")),
+            ("mountain.toml", include_str!("../catalog/mountain.toml")),
+            ("network.toml", include_str!("../catalog/network.toml")),
+            ("spacenav.toml", include_str!("../catalog/spacenav.toml")),
+            ("tourbox.toml", include_str!("../catalog/tourbox.toml")),
+            ("virtual.toml", include_str!("../catalog/virtual.toml")),
+            ("xencelabs.toml", include_str!("../catalog/xencelabs.toml")),
+            ("xkeys.toml", include_str!("../catalog/xkeys.toml")),
+        ];
+        let mut files = Vec::new();
+        for (name, text) in FILES {
+            files.push(((*name).to_owned(), Catalog::parse_file(name, text)?));
+        }
+        Catalog::from_files(files)
+    }
+
     /// The model with this id.
     pub fn model(&self, id: &str) -> Option<&Model> {
         self.models.iter().find(|m| m.id == id)

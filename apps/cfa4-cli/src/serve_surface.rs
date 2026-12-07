@@ -20,6 +20,37 @@ use cfa4_surface::midi_in::{MidiMessage, MidiReader};
 use cfa4_surface_model::midi::{self, Chatter};
 use serde_json::{Value, json};
 
+/// `surface.catalog`: the shipped device catalogue (plan §2). A catalogue that fails to parse is a
+/// build error caught by its own tests; here it is reported, never a panic.
+pub fn catalog() -> Value {
+    match cfa4_surface_catalog::catalog::Catalog::shipped() {
+        Ok(c) => {
+            let models: Vec<Value> = c
+                .models
+                .iter()
+                .map(|m| {
+                    json!({
+                        "id": m.id, "vendor": m.vendor, "name": m.name, "kind": m.kind,
+                        "adapter": m.adapter, "family": c.families.get(&m.id),
+                    })
+                })
+                .collect();
+            json!({ "models": models })
+        }
+        Err(e) => json!({ "models": [], "error": e.to_string() }),
+    }
+}
+
+/// `surface.adapters`: the adapter families this build can start as child processes, and the wire
+/// protocol they speak. No child is running until the supervisor is wired to the device lists.
+pub fn adapters() -> Value {
+    json!({
+        "protocol": cfa4_surface_adapters::wire::PROTOCOL,
+        "protocolVersion": cfa4_surface_adapters::wire::PROTOCOL_VERSION,
+        "families": [{ "family": "mirabox-family", "command": ["surfaces", "--adapter", "mirabox-family"], "running": false }],
+    })
+}
+
 /// Most messages in one `surfaceMonitor` event.
 pub const BATCH: usize = 200;
 

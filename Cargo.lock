@@ -1477,6 +1477,7 @@ dependencies = [
  "cfa4-store",
  "cfa4-surface",
  "cfa4-surface-adapters",
+ "cfa4-surface-catalog",
  "cfa4-surface-model",
  "cfa4-tcsync",
  "cfa4-tcsync-io",
