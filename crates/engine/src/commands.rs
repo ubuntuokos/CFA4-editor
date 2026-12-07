@@ -51,6 +51,22 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(build)
 }
 
+/// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
+/// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+pub const HUMAN_ONLY: &[&str] = &[];
+
+/// Whether `id` is a `human_only` command.
+pub fn is_human_only(id: &str) -> bool {
+    HUMAN_ONLY.contains(&id) || (cfg!(test) && id == TEST_HUMAN_ONLY)
+}
+
+/// A made-up id that only the unit tests treat as `human_only`.
+#[cfg(test)]
+pub(crate) const TEST_HUMAN_ONLY: &str = "test.human_only";
+#[cfg(not(test))]
+const TEST_HUMAN_ONLY: &str = "";
+
 pub fn find(id: &str) -> Option<&'static CommandSpec> {
     command_specs().iter().find(|c| c.id == id)
 }
@@ -1384,7 +1400,7 @@ fn build() -> Vec<CommandSpec> {
                 if let Some(one) = item_p(p, "fromItem") {
                     from_ids.insert(0, one);
                 }
-                let mut st = SequenceSettings::default();
+                let mut st = s.prefs.project_defaults.sequence_settings();
                 if let Some(from) = from_ids.first().and_then(|i| s.project.item(*i)).and_then(|i| i.as_media()) {
                     st = default_seq_settings_for(from);
                 }
@@ -1413,8 +1429,8 @@ fn build() -> Vec<CommandSpec> {
                 };
                 st.preset = format!("{}x{} {}", st.width, st.height, st.frame_rate.label());
                 st.validate().map_err(|e| bad("file.newSequence", e))?;
-                let nv = checked_u32_p(p, "video", "file.newSequence")?.unwrap_or(3);
-                let na = checked_u32_p(p, "audio", "file.newSequence")?.unwrap_or(3);
+                let nv = checked_u32_p(p, "video", "file.newSequence")?.unwrap_or(s.prefs.project_defaults.video_tracks);
+                let na = checked_u32_p(p, "audio", "file.newSequence")?.unwrap_or(s.prefs.project_defaults.audio_tracks);
                 if nv > 256 || na > 256 {
                     return Err(bad("file.newSequence", "at most 256 video and 256 audio tracks are supported"));
                 }
@@ -1890,7 +1906,7 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd"?,"dvdPulldown":"off|soft"?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","language":"en","chapterMenu":bool}|null?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
@@ -3994,7 +4010,7 @@ fn build() -> Vec<CommandSpec> {
                         // bindings that only apply with one panel focused (History ▸ Left = Undo):
                         // a frontend without panel-scoped dispatch must not bind them window-wide
                         let panel: Vec<Value> = bindings.iter().filter_map(|b| b.panel.as_ref().map(|p| json!({"keys": b.keys, "panel": p}))).collect();
-                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
+                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "params": c.params, "enabled": (c.enabled)(s).is_ok()})
                     })
                     .collect(),
             ))
@@ -4043,6 +4059,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());
     v.extend(crate::raw_adapter::commands());
+    v.extend(crate::redline::commands());
     v.extend(crate::short_clips::commands());
     v.extend(crate::marker_exports::commands());
     v.extend(crate::captions_titles::commands());

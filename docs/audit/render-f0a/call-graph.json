@@ -965,7 +965,22 @@
   },
   {
    "crate": "cfa4-testkit",
+   "fn": "encoders_or_skip",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
    "fn": "ffmpeg_has_encoder",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
+   "fn": "fixture_encoders_or_skip",
+   "module": "oracle.rs"
+  },
+  {
+   "crate": "cfa4-testkit",
+   "fn": "missing_fixture_encoder",
    "module": "oracle.rs"
   },
   {
@@ -1945,6 +1960,13 @@
    "kind": "struct",
    "module": "track.rs",
    "name": "Step"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Status"
   },
   {
    "class": "job",
@@ -3393,6 +3415,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "CameraPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "Category"
   },
   {
@@ -3401,6 +3430,20 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "DeviceList"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "DisplayPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "ExternalProgramsPrefs"
   },
   {
    "class": "other",
@@ -3463,6 +3506,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "LocationsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "MediaAnalysisPrefs"
   },
   {
@@ -3503,9 +3553,23 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "ProjectDefaultsPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "settings.rs",
    "name": "Row"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "StoragePrefs"
   },
   {
    "class": "other",
@@ -3982,6 +4046,13 @@
    "kind": "enum",
    "module": "dcp_out.rs",
    "name": "DcpStereo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dvd_menu.rs",
+   "name": "DvdMenu"
   },
   {
    "class": "other",
@@ -5046,6 +5117,34 @@
    "kind": "struct",
    "module": "essential.rs",
    "name": "Slot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "ExternalRecord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Produced"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Retrieval"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "TosRef"
   },
   {
    "class": "other",
@@ -6297,6 +6396,48 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Card"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Snapshot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Upstream"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Watch"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "WatchState"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "Device"
   },
@@ -6348,6 +6489,20 @@
    "kind": "enum",
    "module": "lib.rs",
    "name": "Vendor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Memory"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Zram"
   },
   {
    "class": "other",
@@ -6411,6 +6566,27 @@
    "kind": "struct",
    "module": "table.rs",
    "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCamera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCameras"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "usb.rs",
+   "name": "UsbProtocol"
   },
   {
    "class": "other",
@@ -7184,6 +7360,13 @@
   },
   {
    "class": "render",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Source"
+  },
+  {
+   "class": "render",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "capabilities.rs",
@@ -7944,7 +8127,22 @@
   },
   {
    "from": "cfa4-cli/settings_cmd.rs",
+   "item": "gpu_unlock",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "memory",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
    "item": "probe",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "usb",
    "to": "cfa4-route"
   },
   {
@@ -10768,6 +10966,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/redline.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/relink.rs",
    "item": "MediaInfo",
    "to": "cfa4-media"
@@ -11015,6 +11218,11 @@
   {
    "from": "cfa4-engine/settings.rs",
    "item": "ParamValue",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/settings.rs",
+   "item": "SequenceSettings",
    "to": "cfa4-project"
   },
   {

@@ -87,6 +87,7 @@ fn categories_follow_premiere_order() {
         ids,
         [
             "general",
+            "locations",
             "appearance",
             "audio",
             "audioHardware",
@@ -102,9 +103,11 @@ fn categories_follow_premiere_order() {
             "memory",
             "playback",
             "plugins",
+            "projectDefaults",
             "timecodeSync",
             "timeline",
-            "trim"
+            "trim",
+            "externalPrograms"
         ]
     );
 }
@@ -1012,4 +1015,193 @@ fn a_batch_applies_duration_units_before_their_values() {
 
 fn updated_category(s: &mut Session, id: &str) -> Value {
     s.execute("prefs.schema", json!({"category": id})).unwrap()["categories"][0].clone()
+}
+
+/// CFA4-SETTINGS-PAGES-001 P1 and P5: the Locations and External Programs pages exist, hold the
+/// plan's defaults, and refuse hostile values.
+#[test]
+fn locations_and_external_programs_pages() {
+    let p = Preferences::default();
+    assert_eq!(p.get("locations.projectsMode"), Some(json!("recent")));
+    assert_eq!(p.get("locations.importMode"), Some(json!("recent")));
+    assert_eq!(p.get("locations.exportMode"), Some(json!("besideProject")));
+    for key in [
+        "locations.projects",
+        "locations.import",
+        "locations.export",
+        "locations.capture",
+        "locations.temp",
+        "externalPrograms.imageEditor",
+        "externalPrograms.audioEditor",
+        "externalPrograms.animationEditor",
+        "externalPrograms.blender",
+    ] {
+        assert_eq!(p.get(key), Some(json!("")), "{key}");
+        let f = settings::field(key).unwrap_or_else(|| panic!("{key}"));
+        assert!(f.wired, "{key} is wired");
+    }
+    assert_eq!(settings::category("externalPrograms").map(|c| c.group), Some("system"));
+    assert!(settings::groups().iter().any(|g| g.id == "system"));
+    let mut p = p;
+    assert!(p.set("locations.exportMode", json!("pinned")).is_ok());
+    assert!(p.set("locations.exportMode", json!("elsewhere")).is_err());
+    assert!(p.set("externalPrograms.imageEditor", json!("/usr/bin/gimp")).is_ok());
+    assert!(p.set("externalPrograms.imageEditor", json!("gimp\u{0}x")).is_err(), "no control characters");
+    assert!(p.set("locations.temp", json!("x".repeat(5000))).is_err(), "bounded length");
+    assert!(p.set("locations.temp", json!(7)).is_err());
+}
+
+#[test]
+fn external_programs_are_chosen_by_media_type() {
+    let prefs = settings::ExternalProgramsPrefs {
+        image_editor: "/opt/img".into(),
+        audio_editor: " /opt/aud ".into(),
+        animation_editor: "/opt/anim".into(),
+        blender: "/opt/blender".into(),
+    };
+    assert_eq!(prefs.program_for("/m/a.PNG").as_deref(), Some("/opt/img"));
+    assert_eq!(prefs.program_for("/m/a.wav").as_deref(), Some("/opt/aud"));
+    assert_eq!(prefs.program_for("/m/a.gif").as_deref(), Some("/opt/anim"));
+    assert_eq!(prefs.program_for("/m/scene.blend").as_deref(), Some("/opt/blender"));
+    assert_eq!(prefs.program_for("/m/a.mp4"), None, "video has no program of its own");
+    assert_eq!(prefs.program_for("/m/noext"), None);
+    // nothing chosen: the system's default (null), and only Blender looks in the PATH
+    let none = settings::ExternalProgramsPrefs::default();
+    assert_eq!(none.program_for("/m/a.png"), None);
+    assert_eq!(none.program_for("/m/a.wav"), None);
+}
+
+#[test]
+fn temp_folder_is_chosen_or_the_cache_folder() {
+    let chosen = settings::LocationsPrefs { temp: " /var/tmp/cfa4-x ".into(), ..Default::default() };
+    assert_eq!(chosen.temp_folder(), Some(std::path::PathBuf::from("/var/tmp/cfa4-x")));
+    // the default ends in cfa4/tmp under the cache folder, and is never relative
+    if let Some(d) = settings::LocationsPrefs::default().temp_folder() {
+        assert!(d.is_absolute() && d.ends_with("cfa4/tmp"), "{}", d.display());
+    }
+}
+
+#[test]
+fn export_dir_follows_the_pinned_folder() {
+    let dir = tmp_dir("export-pinned");
+    let mut s = Session::default();
+    let mut p = s.prefs.clone();
+    p.locations.export_mode = "pinned".into();
+    p.locations.export = dir.to_string_lossy().into_owned();
+    s.prefs = p;
+    assert_eq!(crate::export_tools::default_export_dir(&s), dir);
+    // a folder that is gone falls back to the usual place instead of failing
+    s.prefs.locations.export = dir.join("gone").to_string_lossy().into_owned();
+    assert_ne!(crate::export_tools::default_export_dir(&s), dir.join("gone"));
+    s.prefs.locations.export = dir.to_string_lossy().into_owned();
+    s.prefs.locations.export_mode = "besideProject".into();
+    assert_ne!(crate::export_tools::default_export_dir(&s), dir);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn capture_folder_is_used_without_a_project_scratch_disk() {
+    let mut s = Session::default();
+    s.prefs.locations.capture = "/srv/capture".into();
+    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured"), "/srv/capture");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured"), "/x", "an explicit folder wins");
+}
+
+#[test]
+fn a_temp_folder_is_created_or_refused() {
+    // (the process-wide switch itself is not moved here: other tests read `temp_dir()` in parallel)
+    let dir = tmp_dir("temp-override").join("inner");
+    assert_eq!(crate::usable_temp_dir(Some(dir.clone())), Some(dir.clone()), "created on demand");
+    assert!(dir.is_dir());
+    assert_eq!(crate::usable_temp_dir(Some(std::path::PathBuf::from("/proc/cfa4/nope"))), None, "a folder that cannot be made leaves the OS one");
+    assert_eq!(crate::usable_temp_dir(None), None);
+    std::fs::remove_dir_all(dir.parent().unwrap()).unwrap();
+}
+
+#[test]
+fn project_preset_choices_are_the_progressive_builtin_profiles() {
+    let built: Vec<String> =
+        crate::sequence_profiles::builtin_profiles().into_iter().filter(|p| !p.interlaced && !p.spherical).map(|p| p.description).collect();
+    let listed: Vec<&str> = settings::PROJECT_PRESETS.iter().map(|o| o.0).collect();
+    assert_eq!(listed, built.iter().map(String::as_str).collect::<Vec<_>>());
+}
+
+#[test]
+fn a_new_sequence_starts_from_the_project_defaults() {
+    let mut s = Session::default();
+    // the factory defaults are what a new sequence always had
+    let id = s.execute("file.newSequence", json!({})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height, q.audio_tracks.len(), q.video_tracks.len()), (1920, 1080, 3, 3));
+
+    s.execute("prefs.set", json!({"key": "projectDefaults.preset", "value": "UHD 2160p 25 fps"})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.sampleRate", "value": 96000})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.audioMaster", "value": "5.1"})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.videoTracks", "value": 5})).unwrap();
+    s.execute("prefs.set", json!({"key": "projectDefaults.audioTracks", "value": 1})).unwrap();
+    let id = s.execute("file.newSequence", json!({})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height), (3840, 2160));
+    assert_eq!(q.settings.frame_rate.label(), "25");
+    assert_eq!(q.settings.sample_rate, 96_000);
+    assert_eq!((q.video_tracks.len(), q.audio_tracks.len()), (5, 1));
+
+    // what the command is told wins over the defaults
+    let id = s.execute("file.newSequence", json!({"width": 640, "height": 360, "video": 1, "audio": 2})).unwrap()["sequence"].as_u64().unwrap();
+    let q = s.project.sequence(ItemId(id)).unwrap();
+    assert_eq!((q.settings.width, q.settings.height, q.video_tracks.len(), q.audio_tracks.len()), (640, 360, 1, 2));
+    // the sequence made before is untouched
+    assert!(s.project.sequences().filter_map(|i| i.as_sequence()).any(|q| q.settings.width == 1920));
+}
+
+#[test]
+fn hostile_project_defaults_fall_back() {
+    let mut s = Session::default();
+    assert!(s.execute("prefs.set", json!({"key": "projectDefaults.preset", "value": "nope"})).is_err());
+    // a number out of range is held to the range, so a new sequence never gets more than 256 tracks
+    s.execute("prefs.set", json!({"key": "projectDefaults.videoTracks", "value": 100000})).unwrap();
+    assert_eq!(s.prefs.project_defaults.video_tracks, 256);
+    let d = settings::ProjectDefaultsPrefs { preset: "nope".into(), audio_master: "??".into(), preview_codec: "  ".into(), ..Default::default() };
+    let st = d.sequence_settings();
+    assert_eq!((st.width, st.height), (1920, 1080));
+    assert_eq!(st.preview_codec, "ProRes 422");
+}
+
+#[test]
+fn display_and_storage_prefs_are_settable_and_clamped() {
+    // CFA4-SETTINGS-HW-004 R4: Qt-only keys, no category of their own (the egui window has no such page)
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "displays.fullscreenPlayback"})).unwrap(), json!("auto"));
+    assert_eq!(s.execute("prefs.get", json!({"key": "storage.lowSpaceGb"})).unwrap(), json!(0));
+    s.execute("prefs.set", json!({"values": {"displays.fullscreenPlayback": " HDMI-A-1 ", "storage.lowSpaceGb": 100.0}})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "HDMI-A-1");
+    assert_eq!(s.prefs.storage.low_space_gb, 100);
+    s.execute("prefs.set", json!({"values": {"displays.fullscreenPlayback": "bad\nname", "storage.lowSpaceGb": 5_000_000}})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "auto");
+    assert_eq!(s.prefs.storage.low_space_gb, settings::LOW_SPACE_GB_MAX);
+    s.execute("prefs.set", json!({"key": "displays.fullscreenPlayback", "value": "x".repeat(settings::DISPLAY_NAME_MAX + 1)})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "auto");
+    assert!(s.execute("prefs.set", json!({"key": "storage.lowSpaceGb", "value": -1})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "displays.nope", "value": 1})).is_err());
+    // a hand-edited file is repaired on load
+    let p = Preferences::from_value(json!({"displays": {"fullscreenPlayback": ""}, "storage": {"lowSpaceGb": 999_999}}));
+    assert_eq!((p.displays.fullscreen_playback.as_str(), p.storage.low_space_gb), ("auto", settings::LOW_SPACE_GB_MAX));
+    assert!(settings::category("displays").is_none() && settings::category("storage").is_none());
+}
+
+#[test]
+fn camera_card_action_is_settable_and_repaired() {
+    // CFA4-SETTINGS-HW-005 R5: Qt-only key, no category of its own (as displays / storage)
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "cameras.onCardInserted"})).unwrap(), json!("notify"));
+    for v in settings::CARD_INSERTED {
+        s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": v})).unwrap();
+        assert_eq!(s.prefs.cameras.on_card_inserted, *v);
+    }
+    s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": "importEverything"})).unwrap();
+    assert_eq!(s.prefs.cameras.on_card_inserted, "notify");
+    assert!(s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": 3})).is_err());
+    let p = Preferences::from_value(json!({"cameras": {"onCardInserted": ""}}));
+    assert_eq!(p.cameras.on_card_inserted, "notify");
+    assert!(settings::category("cameras").is_none());
 }

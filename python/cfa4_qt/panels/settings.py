@@ -50,8 +50,18 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, fmt, tr
+from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
-from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
+from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
+from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
+from .settings_memory import MEMORY_PAGE, MemoryPages
+from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
+from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
+from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
+from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
+from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_gpu_unlock import system_section as gpu_unlock_section
+from .settings_system import SYSTEM_PAGE, SystemPage
 
 LIST_W = 216
 LABEL_W = 250
@@ -82,9 +92,16 @@ MENU = (
     ("timeline", "Timeline…"),
     ("trim", "Trim…"),
     ("controlSurfaces", N_("Control Surfaces…")),
-    # the Qt-only pages (CFA4-SETTINGS-HW-002)
+    # the Qt-only pages (CFA4-SETTINGS-HW-002, HW-003)
+    (OVERVIEW_PAGE, N_("Hardware Overview…")),
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
+    (DISPLAYS_PAGE, N_("Displays…")),
+    (STORAGE_PAGE, N_("Storage Devices…")),
+    (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
+    (TABLETS_PAGE, N_("Drawing Tablets…")),
+    (MIDI_PAGE, N_("MIDI & Control Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
+    (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
 # prefs.schema's group titles (crates/engine/src/settings.rs groups()), translated in the list
 GROUP_TITLES = (N_("General"), N_("Appearance"), N_("Editing"), N_("Media & Playback"), N_("Hardware & Devices"), N_("Local AI"))
@@ -347,6 +364,19 @@ def control_label(control: Any) -> str:
     return str(control)
 
 
+def _without_keys(rows: list[dict[str, Any]], keys: frozenset[str]) -> list[dict[str, Any]]:
+    """``rows`` without the fields named in ``keys`` (also inside groups)."""
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        f = r.get("field")
+        if r.get("type") == "field" and isinstance(f, dict) and f.get("key") in keys:
+            continue
+        if r.get("type") == "group":
+            r = {**r, "rows": _without_keys([x for x in r.get("rows") or [] if isinstance(x, dict)], keys)}
+        out.append(r)
+    return out
+
+
 class PreferencesDialog(QDialog):
     """``engine`` answers ``prefs.schema`` / ``prefs.get`` and runs edits; ``applied(changes)``
     after OK applied them. ``devices()`` gives the audio devices ``{"hosts", "inputs", "outputs",
@@ -356,7 +386,12 @@ class PreferencesDialog(QDialog):
 
     def __init__(self, parent: QWidget | None, engine: Any, page: str = "general",
                  devices: Callable[[], dict[str, Any]] | None = None, memory: Callable[[], int] | None = None,
-                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "") -> None:
+                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
+                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
+                 video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
+                 gvfs: Callable[[], list[str]] | None = None,
+                 browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None,
+                 audio: Callable[[], list[AudioDevice]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -377,6 +412,33 @@ class PreferencesDialog(QDialog):
         self.surfaces: dict[str, Any] | None = None  # surface.devices
         # Accelerators and Decoding & Encoding: hardware.inventory, codecs.capabilities
         self.hardware = HardwarePages(engine, self._hardware_changed)
+        # System Settings (root): system.components, system.plan, system.apply (CFA4-SETTINGS-HW-003)
+        self.system = SystemPage(engine, lambda: self._hardware_changed(SYSTEM_PAGE))
+        self.overview_surfaces: dict[str, Any] | None = None  # surface.devices, for the Overview
+        # Displays and Storage Devices: Qt's screens and mounted volumes (CFA4-SETTINGS-HW-004)
+        self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
+        self.local.open_page = self.select_page
+        self.local.set_value = lambda k, v: self.set_value(k, v)
+        # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
+        self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots, engine,
+                                   **({"gvfs_fn": gvfs} if gvfs is not None else {}))
+        self.cameras.browse = browse
+        self.cameras.set_value = lambda k, v: self.set_value(k, v)
+        self.cameras.value = self.local.value
+        # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
+        self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
+        self.midi.open_page = self.select_page
+        # Audio Hardware on the device page pattern (CFA4-SETTINGS-HW-008 M)
+        self.audio = AudioPages(self, self._hardware_changed, audio or audio_devices, lambda: self.values)
+        self._audio_rows: list[dict[str, Any]] = []
+        # Memory on the device page pattern (CFA4-SETTINGS-HW-008 N)
+        self.memory_pages = MemoryPages(self._hardware_changed, engine,
+                                        lambda: int(number(get(self.values, "memory.frameCacheMb"), 0)) << 20, lambda: self.memory())
+        self._memory_rows: list[dict[str, Any]] = []
+        self._overview_asked = False
+        self.hardware.open_page = self.select_page
+        self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
         self.surface_profiles: list[dict[str, Any]] | None = None  # controlSurfaces.profiles
         self._surfaces_pending = self._surfaces_building = False
         self.monitor_lines: list[str] = []  # the MIDI Monitor's lines, kept across page rebuilds
@@ -520,9 +582,33 @@ class PreferencesDialog(QDialog):
         self.list_layout.insertWidget(self.list_layout.count() - 1, label)
 
     def _hardware_changed(self, page: str) -> None:
-        """A report for ``page`` arrived (or failed): redraw it if it is the one shown."""
-        if self.page == page and self.ready:
+        """A report for ``page`` arrived (or failed): redraw it if it is the one shown, or a page
+        that shows it too (the Overview; Accelerators shows the root page's findings)."""
+        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set()) | ({SYSTEM_PAGE} if page == ACCELERATORS_PAGE else set())
+        if self.page in shows and self.ready:
             self._build_page()
+
+    def _load_overview(self) -> None:
+        self.hardware.load(ACCELERATORS_PAGE)
+        self.local.load(DISPLAYS_PAGE)
+        self.local.load(STORAGE_PAGE)
+        self.cameras.load(CAMERAS_PAGE)
+        self.tablets.load(TABLETS_PAGE)
+        self.audio.load(AUDIO_PAGE)
+        self.memory_pages.load(MEMORY_PAGE)
+        self.hardware.load(DECODING_PAGE)
+        self.system.load()
+        if self.overview_surfaces is not None or self._overview_asked:
+            return
+        self._overview_asked = True
+
+        def done(r: Any, _b: Any = None) -> None:
+            self.overview_surfaces = r if isinstance(r, dict) else {"devices": []}
+            self._hardware_changed(OVERVIEW_PAGE)
+
+        call = getattr(self.engine, "call", None)
+        if call is not None:
+            call("surface.devices", {}, on_reply=done, on_error=lambda m: done({"devices": [], "problems": [str(m)]}))
 
     def select_page(self, page: str) -> None:
         if not any(c.get("id") == page for c in self.categories):
@@ -535,6 +621,18 @@ class PreferencesDialog(QDialog):
         # the Qt-only pages' keys belong to other categories (Playback), which reset them
         self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
         self.hardware.load(page)
+        self.local.load(page)
+        self.cameras.load(page)
+        self.tablets.load(page)
+        self.midi.load(page)
+        self.audio.load(page)
+        self.memory_pages.load(page)
+        if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
+            self.system.load()
+        if page == SYSTEM_PAGE:
+            self.hardware.load(ACCELERATORS_PAGE)  # the GPU Unlock section reads hardware.inventory
+        if page == OVERVIEW_PAGE:
+            self._load_overview()
         self._build_page()
 
     def patch(self, p: Any) -> None:
@@ -611,7 +709,16 @@ class PreferencesDialog(QDialog):
         col = QVBoxLayout(page)
         col.setContentsMargins(0, 0, 8, 0)
         col.setSpacing(6)
-        self._rows(page, col, [r for r in self.category().get("rows") or [] if isinstance(r, dict)])
+        rows = [r for r in self.category().get("rows") or [] if isinstance(r, dict)]
+        if self.page == AUDIO_PAGE:
+            # the device page; the fields that take effect in the Qt GUI go on its Settings tab (D2)
+            self._audio_rows = _without_keys(rows, HIDDEN_KEYS)
+            rows = [{"type": "custom", "id": "audioDevices"}]
+        if self.page == MEMORY_PAGE:
+            # the device page; the frame cache goes on its Settings tab, ramReservedGb acts nowhere (D7)
+            self._memory_rows = [r for r in _without_keys(rows, MEMORY_HIDDEN_KEYS) if not (r.get("type") == "custom" and r.get("id") == "memoryInfo")]
+            rows = [{"type": "custom", "id": "memoryDevice"}]
+        self._rows(page, col, rows)
         if self.message:
             col.addWidget(self._note(page, self.message, "settings.message"))
         col.addStretch(1)
@@ -730,12 +837,13 @@ class PreferencesDialog(QDialog):
             opts = [(n, str(get(self.values, f"labels.colors.{n.lower()}.name") or n)) for n in LABELS]
             w = self._combo(row, key, choice_text(cur), opts, 160)
             h.addWidget(w)
-        elif t in ("text", "font", "path"):
+        elif t in ("text", "font", "path", "program"):
             h.addWidget(field_label(label, row, self.label_w))
             w = QLineEdit(choice_text(cur), row)
             w.setObjectName(f"settings.{key}")
-            w.setPlaceholderText(tr("Default location") if t == "path" else tr("Font family") if t == "font" else "")
-            w.setMaximumWidth(300 if t == "path" else 220)
+            hint = tr("Default location") if t == "path" else tr("Font family") if t == "font" else tr("System default") if t == "program" else ""
+            w.setPlaceholderText(hint)
+            w.setMaximumWidth(300 if t in ("path", "program") else 220)
             w.textEdited.connect(lambda s, key=key: self.set_value(key, s))
             h.addWidget(w)
             if t == "path":
@@ -751,6 +859,46 @@ class PreferencesDialog(QDialog):
 
                 b.clicked.connect(browse)
                 h.addWidget(b)
+                note = QLabel("", row)
+                note.setObjectName(f"settings.{key}.status")
+                note.setWordWrap(True)
+                refresh_folder_note(note, w.text())
+                w.textChanged.connect(lambda text, note=note: refresh_folder_note(note, text))
+                h.addWidget(note)
+            elif t == "program":
+                b = QPushButton(tr("Browse…"), row)
+                b.setObjectName(f"settings.{key}.browse")
+                b.setAutoDefault(False)
+                find = QPushButton(tr("Find in PATH"), row)
+                find.setObjectName(f"settings.{key}.find")
+                find.setAutoDefault(False)
+                status = QLabel("", row)
+                status.setObjectName(f"settings.{key}.status")
+
+                def show_status(text: str, status: QLabel = status) -> None:
+                    status.setText(program_status(text))
+
+                def choose(_c: bool = False, key: str = key, edit: QLineEdit = w) -> None:
+                    f_, _filter = QFileDialog.getOpenFileName(self, tr("Choose a program"), edit.text() or "/usr/bin")
+                    if f_:
+                        edit.setText(f_)
+                        self.set_value(key, f_)
+
+                def search(_c: bool = False, key: str = key, edit: QLineEdit = w) -> None:
+                    found = find_program(edit.text() or key.rsplit(".", 1)[-1])
+                    if found:
+                        edit.setText(found)
+                        self.set_value(key, found)
+                    else:
+                        status.setText(tr("Not found"))
+
+                b.clicked.connect(choose)
+                find.clicked.connect(search)
+                w.textChanged.connect(show_status)
+                show_status(w.text())
+                h.addWidget(b)
+                h.addWidget(find)
+                h.addWidget(status)
         elif t == "color":
             h.addWidget(field_label(label, row, self.label_w))
             w = self._colour(row, key)
@@ -875,6 +1023,32 @@ class PreferencesDialog(QDialog):
             return self.hardware.accelerators(parent)
         if name == "codecs":
             return self.hardware.codecs_section(parent)
+        if name == "system":
+            page = self.system.page(parent, _label)
+            # GPU Unlock (information), read-only, from hardware.inventory (CFA4-SETTINGS-HW-007 L2)
+            section = gpu_unlock_section(parent, self.hardware.hardware)
+            if section is None:
+                return page
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            page.setParent(box)
+            col.addWidget(page)
+            section.setParent(box)
+            col.addWidget(section)
+            return box
+        if name == "overview":
+            return overview(parent, self, _label)
+        if name == DISPLAYS_PAGE:
+            return self.local.displays_page(parent, _label)
+        if name == STORAGE_PAGE:
+            return self.local.storage_page(parent, _label)
+        if name == CAMERAS_PAGE:
+            return self.cameras.page(parent, _label)
+        if name == TABLETS_PAGE:
+            return self.tablets.page(parent, _label)
+        if name == MIDI_PAGE:
+            return self.midi.page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":
@@ -909,6 +1083,36 @@ class PreferencesDialog(QDialog):
             return label
         if name == "controlSurfaces":
             return self._control_surfaces(parent)
+        if name == "audioDevices":
+            def settings_tab(tab_parent: QWidget) -> QWidget:
+                box = QWidget(tab_parent)
+                inner = QVBoxLayout(box)
+                inner.setContentsMargins(0, 0, 0, 0)
+                inner.setSpacing(6)
+                self.label_w = 150  # the tab sits beside the device list: a narrower label column
+                self._rows(box, inner, self._audio_rows)
+                self.label_w = LABEL_W
+                for combo in box.findChildren(QComboBox):
+                    combo.setMinimumContentsLength(16)  # device names fit; no sideways scrolling
+                for w, by in self._enablers:
+                    w.setEnabled(get(self.values, by) is not False)
+                inner.addStretch(1)
+                return box
+
+            return self.audio.page(parent, _label, settings_tab)
+        if name == "memoryDevice":
+            def memory_tab(tab_parent: QWidget) -> QWidget:
+                box = QWidget(tab_parent)
+                inner = QVBoxLayout(box)
+                inner.setContentsMargins(0, 0, 0, 0)
+                inner.setSpacing(6)
+                self.label_w = 150  # the tab sits beside the device list: a narrower label column
+                self._rows(box, inner, self._memory_rows)
+                self.label_w = LABEL_W
+                inner.addStretch(1)
+                return box
+
+            return self.memory_pages.page(parent, _label, memory_tab)
         if name == "outputMapping":
             label = self._note(parent, "", "settings.outputMapping")
 
@@ -1796,6 +2000,9 @@ class PreferencesDialog(QDialog):
         if not isinstance(message, dict):
             return
         kind = message.get("event")
+        if kind == "systemHelperDone":
+            self.system.event(message)
+            return
         if kind == "surfaceLearn":
             self._learned(message)
             return

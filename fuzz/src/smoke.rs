@@ -106,6 +106,10 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
             b"\x05<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0s\" end=\"1s\">x</p></div></body></tt>",
         ],
         "credits" => &[b"Page,Role,Name\n1,Director,A\n", b"PK\x03\x04"],
+        "recipe" => &[
+            br#"{"schema_version":1,"id":"r","name":"R","category":"typography","summary":"s","duration":254016000000,"steps":[{"target":"title","start":0,"duration":254016000000,"property":"opacity","keys":[{"at":0,"value":0.0},{"at":254016000000,"value":1.0}]}],"license":{"spdx":"LicenseRef-CFA4-Own","source":"x"},"provenance":{"origin":"own","author":"a"}}"#,
+            b"{",
+        ],
         "dcp" => {
             &[b"<?xml version=\"1.0\"?><CompositionPlaylist xmlns=\"http://www.smpte-ra.org/schemas/429-7/2006/CPL\"><Id>urn:uuid:0</Id></CompositionPlaylist>"]
         }

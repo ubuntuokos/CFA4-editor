@@ -27,6 +27,8 @@ cfa4-time = { path = "crates/time" }
 cfa4-route = { path = "crates/route" }
 cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
+cfa4-plan-review = { path = "crates/plan-review" }
+cfa4-audit = { path = "crates/audit" }
 cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
@@ -38,6 +40,7 @@ cfa4-mxf = { path = "crates/mxf" }
 cfa4-cfb = { path = "crates/cfb" }
 cfa4-mpegts = { path = "crates/mpegts" }
 cfa4-dvd = { path = "crates/dvd" }
+cfa4-bluray = { path = "crates/bluray" }
 cfa4-st2110 = { path = "crates/st2110" }
 cfa4-io-core = { path = "crates/io-core" }
 cfa4-mpeg2v = { path = "crates/mpeg2v" }
@@ -101,6 +104,7 @@ cfa4-dcp-validate = { path = "crates/dcp-validate" }
 cfa4-dcp-inspect = { path = "crates/dcp-inspect" }
 cfa4-dcpomatic = { path = "crates/dcpomatic" }
 cfa4-rawadapter = { path = "crates/rawadapter" }
+cfa4-redline = { path = "crates/redline" }
 cfa4-apv = { path = "crates/apv" }
 cfa4-dng = { path = "crates/dng" }
 cfa4-g729 = { path = "crates/g729" }
@@ -159,7 +163,9 @@ cfa4-gpu = { path = "crates/gpu" }
 cfa4-scopes = { path = "crates/scopes" }
 cfa4-objtrack = { path = "crates/objtrack" }
 cfa4-mi = { path = "crates/mi" }
+cfa4-recipe = { path = "crates/recipe" }
 cfa4-qc = { path = "crates/qc" }
+cfa4-ingest = { path = "crates/ingest" }
 cfa4-export = { path = "crates/export" }
 cfa4-smart-edit = { path = "crates/smart-edit" }
 cfa4-format = { path = "crates/format" }
@@ -180,11 +186,14 @@ cfa4-sandbox = { path = "crates/sandbox" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
+cfa4-system-helper = { path = "apps/cfa4-system-helper" }
+cfa4-external = { path = "crates/external" }
 
 # foundation
 thiserror = "2"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
+pulldown-cmark = { version = "0.13", default-features = false }
 log = "0.4"
 # All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
 chrono = { version = "0.4.45", default-features = false, features = ["std"] }

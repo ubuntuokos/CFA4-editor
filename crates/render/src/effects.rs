@@ -353,6 +353,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
+        "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
@@ -679,6 +680,58 @@ pub(crate) fn spill_suppress(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>
         p[0] = o[0] * a;
         p[1] = o[1] * a;
         p[2] = o[2] * a;
+    });
+}
+
+/// Difference Matte: keys a layer against a clean plate (another video track showing the empty
+/// background). The matte is the display-encoded colour difference between the layer and the plate,
+/// largest channel, ramped from `Tolerance` over `Softness`; the layer's alpha is multiplied by it.
+/// Where the plate is missing or transparent the layer is left unchanged. Own implementation of the
+/// standard difference key (no donor code).
+pub(crate) fn difference_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "plate") as usize;
+    if idx == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(plate) = env.track(idx - 1) else { return };
+    let m = env.layer_to_output();
+    let lo = (f(e, "tolerance", cx) / 100.0).clamp(0.0, 1.0);
+    let hi = (lo + f(e, "softness", cx) / 100.0).clamp(lo, lo + 1.0);
+    let alpha_only = choice(e, "output") == 1;
+    let w = img.w;
+    if w == 0 {
+        return;
+    }
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, p) in row.chunks_mut(4).enumerate() {
+            let a = p[3];
+            if a <= 0.0 {
+                continue;
+            }
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = plate.sample_bilinear(o.x as f32, o.y as f32);
+            if s[3] <= 1e-4 {
+                continue;
+            }
+            let src = enc([p[0] / a, p[1] / a, p[2] / a]);
+            let bg = enc([s[0] / s[3], s[1] / s[3], s[2] / s[3]]);
+            let d = (0..3).map(|k| (src[k] - bg[k]).abs()).fold(0.0f32, f32::max);
+            let k: f32 = if hi - lo <= 1e-6 {
+                f32::from(d > lo)
+            } else {
+                let t = ((d - lo) / (hi - lo)).clamp(0.0, 1.0);
+                t * t * (3.0 - 2.0 * t)
+            };
+            if alpha_only {
+                let g = srgb_to_linear(k) * a;
+                p.copy_from_slice(&[g, g, g, a]);
+            } else {
+                for c in p.iter_mut() {
+                    *c *= k;
+                }
+            }
+        }
     });
 }
 

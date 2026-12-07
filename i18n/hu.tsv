@@ -2193,6 +2193,8 @@
 	Chroma	Króma
 	Elementary Stream (.m2v, no audio)	Elemi folyam (.m2v, hang nélkül)
 	DVD-Video folder (VIDEO_TS)	DVD-Video mappa (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc mappa (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc mappa
 	Key Frame Distance	Kulcskockák távolsága
 	None (I and P only)	Nincs (csak I és P)
 	Off (target bitrate)	Ki (célbitráta)
@@ -5175,8 +5177,375 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	Difference Matte	Különbségi matte
+	Clean Plate	Tiszta háttér
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, sztereó 1 bites DSD 2,8224 MHz-en (SACD-frekvencia)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Lágy (23,976 kép/s-os film)
+	DVD menu	DVD-menü
+	Menu title	Menü címe
+	Chapter menu	Fejezetmenü
+	System	Rendszer
+	Locations	Helyek
+	External Programs	Külső programok
+	Projects start in	A projektek indulása innen
+	Projects folder	Projektek mappája
+	Import starts in	Az importálás indulása innen
+	Import folder	Importálási mappa
+	Export starts in	Az exportálás indulása innen
+	Export folder	Exportálási mappa
+	Capture folder	Felvételi mappa
+	Temporary files folder	Ideiglenes fájlok mappája
+	Last used folder	Legutóbb használt mappa
+	Pinned folder	Rögzített mappa
+	Next to the project	A projekt mellett
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Az üres mappa az alapértelmezést jelenti: a felvételeknél a projekt mellett, az ideiglenes fájloknál a gyorsítótár mappa.
+	Image editor	Képszerkesztő
+	Audio editor	Hangszerkesztő
+	Animation editor	Animációszerkesztő
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Az Eredeti szerkesztése a fájlt a típusának megfelelő programmal nyitja meg. Az üres útvonal a rendszer alapértelmezett programját jelenti.
+	System default	Rendszer-alapértelmezés
+	Find in PATH	Keresés a PATH-ban
+	Choose a program	Program kiválasztása
+	Not found	Nem található
+	Found	Megtalálva
+	This folder does not exist; the dialog starts in its own folder.	Ez a mappa nem létezik; a párbeszédablak a saját mappájából indul.
+	Project Defaults	Projekt-alapértelmezések
+	New sequence preset	Új szekvencia előbeállítása
+	Audio sample rate (Hz)	Hang mintavételi frekvenciája (Hz)
+	Master channels	Fő csatornák
+	Video tracks	Videósávok
+	Audio tracks	Hangsávok
+	Preview codec	Előnézeti kodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Az új szekvencia ezekkel az értékekkel indul. A meglévő szekvenciák és a megnyitott projektfájlok nem változnak.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Tip	Tipp
+	Important	Fontos
+	Caution	Vigyázat
+	HTML (shown as text, not run):	HTML (szövegként látható, nem fut le):
+	Draft	Piszkozat
+	In review	Átnézés alatt
+	Changes requested	Módosítást kért
+	Approved	Jóváhagyva
+	Execution authorized	Végrehajtás engedélyezve
+	Executing	Végrehajtás folyamatban
+	Completed	Befejezve
+	Goal	Cél
+	Exclusions	Kizárások
+	Dependencies	Függőségek
+	Risks	Kockázatok
+	Acceptance criteria	Átvételi feltételek
+	Expected output	Elvárt kimenet
+	Agent	Ügynök
+	Session	Munkamenet
+	Plan Review	Terv-átnézés
+	No plans yet.	Még nincs terv.
+	Plans are not available: {why}	A tervek nem érhetők el: {why}
+	{n} plans	{n} terv
+	(start of the plan)	(a terv eleje)
+	Content hash: {hash}	Tartalom kivonata: {hash}
+	Plan scope	A terv hatóköre
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Rendszerszintű beállítások (root)
+	System Settings (root)…	Rendszerszintű beállítások (root)…
+	GPU access	GPU-hozzáférés
+	VA-API drivers	VA-API-meghajtók
+	NPU driver	NPU-meghajtó
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Megnyithatja-e az összes GPU- és NPU-eszközcsomópontot. A javítás felveszi a hiányzó csoportba (render, video); utána ki- és be kell jelentkezni.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Az Intel és AMD GPU-k hardveres videodekódoló meghajtója (Ubuntu-csomagok). NVIDIA-n nem kell, ott az NVDEC dekódol.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Megvan-e az NPU kernelmodulja és firmware-e. Csak ellenőrzés: a CFA4 megmutatja, mit kell telepíteni.
+	Not needed	Nem kell
+	Waiting for logout	Kijelentkezésre vár
+	Undo: {command}	Visszavonás: {command}
+	The engine sent no plan.	A motor nem küldött tervezetet.
+	Plan failed: {error}	A tervezet nem készült el: {error}
+	Waiting for the administrator password…	Várakozás a rendszergazdai jelszóra…
+	Done.	Kész.
+	Log out and in again for the change to take effect.	A változás ki- és bejelentkezés után lép életbe.
+	Cancelled: nothing was changed.	Megszakítva: semmi nem változott.
+	Failed: {error}	Nem sikerült: {error}
+	Rolled back: {steps}	Visszagördítve: {steps}
+	unknown error	ismeretlen hiba
+	The actions here ask for an administrator password and change the system outside CFA4.	Az itt lévő műveletek rendszergazdai jelszót kérnek, és a CFA4-en kívül módosítják a rendszert.
+	Check All	Összes ellenőrzése
+	Check failed: {error}	Az ellenőrzés nem sikerült: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ebből a buildből nem lehet módosítani (hiányzik: {missing}). Az ellenőrzések futnak.
+	Components	Komponensek
+	Log	Napló
+	No system change was made by CFA4 yet.	A CFA4 még nem módosította a rendszert.
+	State: {state}	Állapot: {state}
+	Plan…	Tervezet…
+	Run Undo…	Visszavonás futtatása…
+	Apply…	Alkalmazás…
+	Undo…	Visszavonás…
+	Undo plan	Visszavonási tervezet
+	Plan	Tervezet
+	Nothing to do.	Nincs teendő.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Egy GPU-hoz vagy NPU-hoz csoporttagság vagy meghajtó kell: Rendszerszintű beállítások (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API-meghajtó telepítése vagy a GPU-hozzáférés javítása: Rendszerszintű beállítások (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Egy GPU vagy NPU nem nyitható meg: hiányzik egy csoporttagság (Rendszerszintű beállítások (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	A CFA4 nem telepít gyártói GPU-meghajtót. A csoporttagság és a VA-API-meghajtó a Rendszerszintű beállítások (root) oldalon javítható.
+	CPU	CPU
+	Decoded frames: {budget}	Dekódolt képek: {budget}
+	Diagnostics	Diagnosztika
+	Drivers	Meghajtók
+	Every job runs here	Minden feladat itt fut
+	Hardware Overview…	Hardveráttekintés…
+	Kernel driver: {driver}	Kernelmeghajtó: {driver}
+	Log out and in again for the GPU group to take effect.	A GPU-csoport ki- és bejelentkezés után lép életbe.
+	No GPU or NPU: everything runs on the CPU.	Nincs GPU vagy NPU: minden a CPU-n fut.
+	No audio output: playback is silent.	Nincs hangkimenet: a lejátszás néma.
+	No component.	Nincs komponens.
+	No control surface connected.	Nincs vezérlőfelület csatlakoztatva.
+	No device found.	Nem található eszköz.
+	No hardware decoder ({reason}).	Nincs hardveres dekóder ({reason}).
+	No kernel driver is bound to this device.	Ehhez az eszközhöz nem tartozik kernelmeghajtó.
+	Nothing to report.	Nincs jelentenivaló.
+	Open…	Megnyitás…
+	Overview	Áttekintés
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Csak olvasható: a gép hardverének állapota egy pillantásra. Minden sor a saját oldalát nyitja meg.
+	Software decoding only	Csak szoftveres dekódolás
+	The processor	A processzor
+	{count} device(s) connected	{count} eszköz csatlakoztatva
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} kimenet, {inputs} bemenet
+	no driver	nincs meghajtó
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorképpont = {n} kijelzőképpont
+	Auto-save	Automatikus mentés
+	CFA4 keeps none of its files here.	A CFA4 itt nem tárol fájlt.
+	CFA4 warns below {size} free.	A CFA4 {size} szabad hely alatt figyelmeztet.
+	CFA4's own display settings are on the Color page.	A CFA4 saját kijelzőbeállításai a Szín oldalon vannak.
+	Color management	Színkezelés
+	Display {n}	{n}. kijelző
+	Displays	Kijelzők
+	Displays…	Kijelzők…
+	File system	Fájlrendszer
+	Free	Szabad
+	Full-screen playback	Teljes képernyős lejátszás
+	Low on space: {free} free on {root}.	Kevés a hely: {free} szabad ezen: {root}.
+	Manufacturer	Gyártó
+	Media cache	Média-gyorsítótár
+	Media cache database	Média-gyorsítótár adatbázisa
+	Monitor pixels	Monitorképpontok
+	Mount point	Csatolási pont
+	No file system found.	Nem található fájlrendszer.
+	Not known	Nem ismert
+	Open project	Nyitott projekt
+	Physical size	Fizikai méret
+	Pixel density	Képpontsűrűség
+	Primary	Elsődleges
+	Read-only	Csak olvasható
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Csak olvasható: a rendszer által jelentett kijelzők. A CFA4 itt semmit sem módosít a kijelzőbeállításokon.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Csak olvasható: a csatolt fájlrendszerek, és hogy a CFA4 hol tartja a fájljait. A CFA4 itt semmit sem módosít a lemezeken.
+	Reading the displays failed: {error}	A kijelzők beolvasása nem sikerült: {error}
+	Reading the mounted file systems failed: {error}	A csatolt fájlrendszerek beolvasása nem sikerült: {error}
+	Refresh rate	Frissítési frekvencia
+	Resolution	Felbontás
+	Serial number	Sorozatszám
+	Smaller than {w} × {h}	Kisebb, mint {w} × {h}
+	Storage Devices	Tárolóeszközök
+	Storage Devices…	Tárolóeszközök…
+	Suitable	Alkalmas
+	The display is gone.	A kijelző már nincs csatlakoztatva.
+	The file system is gone.	A fájlrendszer már nincs csatolva.
+	The media cache disk is read-only.	A média-gyorsítótár lemeze csak olvasható.
+	The system reports no display.	A rendszer nem jelent kijelzőt.
+	This file system is read-only: CFA4 cannot write its files here.	Ez a fájlrendszer csak olvasható: a CFA4 nem tud ide írni.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hogy hol van a média-gyorsítótár, és mekkorára nőhet, a Média-gyorsítótár oldalon állítható.
+	read-only	csak olvasható
+	{count} display(s) found	{count} kijelző található
+	{count} display(s), primary: {name}	{count} kijelző, elsődleges: {name}
+	{count} file system(s)	{count} fájlrendszer
+	{count} file system(s) found	{count} fájlrendszer található
+	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
+	{size} free	{size} szabad
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Automatikus: az a kijelző, amelyen az ablak van. A nem csatlakoztatott kijelző Automatikusnak számít.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Automatikus: {gb} GB vagy a lemez {percent}%-a, amelyik nagyobb.
+	Full-screen playback display:	Teljes képernyős lejátszás kijelzője:
+	Warn when free space is below:	Figyelmeztetés, ha a szabad hely kevesebb, mint:
+	{name} (not connected)	{name} (nincs csatlakoztatva)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Hátsó
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	A CFA4 még nem rögzít kamerákról: a rögzítés a Live Studióval érkezik.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	A CFA4 magától semmit sem importál: a klipeket a Médiaböngészőben válaszd ki.
+	Camera clips (CLIP)	Kameraklipek (CLIP)
+	Camera folders	Kameramappák
+	Cameras & Card Readers	Kamerák és kártyaolvasók
+	Cameras & Card Readers…	Kamerák és kártyaolvasók…
+	External	Külső
+	Front	Elülső
+	No camera, capture card or camera card found.	Nem található kamera, rögzítőkártya vagy kamerakártya.
+	Open in Media Browser	Megnyitás a Médiaböngészőben
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fénykép- és videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Csak olvasható: a rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerakártyák. A CFA4 itt egyetlen kamerát sem nyit meg.
+	Reading the cameras failed: {error}	A kamerák beolvasása nem sikerült: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Az eszköz már nincs csatlakoztatva.
+	The system reports no format.	A rendszer nem jelent formátumot.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamerakártya
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamerakártya található
+	{cards} camera card(s) found	{cards} kamerakártya található
+	{count} clip or photo file(s), {size}	{count} klip- vagy fényképfájl, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Gombok
+	Drawing Tablets	Rajztáblák
+	Drawing Tablets…	Rajztáblák…
+	Eraser	Radír
+	Hover	Lebegés
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI és vezérlőeszközök
+	MIDI & Control Devices…	MIDI és vezérlőeszközök…
+	MIDI Timecode input	MIDI-időkód bemenet
+	MIDI Timecode output	MIDI-időkód kimenet
+	MIDI controller	MIDI-vezérlő
+	No MIDI or control device found.	Nem található MIDI- vagy vezérlőeszköz.
+	No drawing tablet found.	Nem található rajztábla.
+	Pen	Toll
+	Pressure	Nyomás
+	Puck (tablet mouse)	Puck (táblaegér)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
+	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
+	Receives	Fogad
+	Seat	Munkahely (seat)
+	Sends	Küld
+	System ID	Rendszer-azonosító
+	Tangential pressure	Érintőnyomás
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A nyomásgörbe és a toll gombjai rendszerbeállítások. A CFA4-ben még nincs tollat használó funkció, ezért itt nincs mit beállítani.
+	This device is set up on its own page.	Ez az eszköz a saját oldalán állítható be.
+	Tilt (X/Y)	Dőlés (X/Y)
+	Timecode Sync…	Időkód-szinkron…
+	USB ID	USB-azonosító
+	{count} control device(s) found	{count} vezérlőeszköz található
+	{count} tablet device(s)	{count} táblaeszköz
+	{count} tablet device(s) found	{count} táblaeszköz található
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakártya behelyezve: {name}
+	Nothing	Semmi
+	Notify	Értesítés
+	Open the Media Browser	A Médiaböngésző megnyitása
+	When a camera card is inserted:	Kamerakártya behelyezésekor:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Fájlként elérhető
+	No access	Nincs hozzáférés
+	No access to {name}	Nincs hozzáférés: {name}
+	Product	Termék
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
+	USB device {id}	USB-eszköz: {id}
+	USB ids	USB-azonosítók
+	User access	Felhasználói hozzáférés
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nincs hozzáférésed ehhez: {node}. A hozzáférést adó udev-szabályt a terjesztés {package} csomagja adja; telepítése után húzd ki, majd dugd vissza az eszközt.
+	{count} USB camera(s) or phone(s) found	{count} USB-fényképezőgép vagy telefon található
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Felhasználói jelentések alapján, nem ennek a kártyának a mérése szerint.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	A CFA4 ezt nem telepíti. Rendszerindítást módosító, csak NVIDIA-s, GPL-2.0-only kernelmodul.
+	Experimental	Kísérleti
+	GPU Unlock (information)	GPU Unlock (tájékoztatás)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock adatlap a Rendszerbeállítások (root) oldalon…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Hardveresen blokkolt
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: a feloldás elveszhet, ha a gép üresjáratban lekapcsolja a GPU-t.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nem található NVIDIA GPU.
+	Not supported	Nem támogatott
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Egyik upstream listán sem szerepel. A professzionális kártyák (RTX A-sorozat, adatközponti kártyák) gyárilag teljes tensor-sebességgel futnak: nincs mit feloldani.
+	Partly works, not installable	Részben működik, nem telepíthető
+	Reported	Jelentett
+	Snapshot of {date}: {sources}	Pillanatkép, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Forrás: {project} {version}, commit {commit}, licenc {license}
+	The module accepts this card, but there is no measurement or report.	A modul elfogadja ezt a kártyát, de nincs rá mérés vagy jelentés.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Az upstream csak a saját kapcsolójával ({switch}) és a kártya pontos PCI-címével engedi.
+	The upstream measured this exact card, stock and unlocked.	Az upstream pontosan ezt a kártyát mérte, gyári és feloldott állapotban.
+	Untested	Teszteletlen
+	Upstream installation guides:	Upstream telepítési leírások:
+	Upstream measurement	Upstream mérés
+	Watch list (not installable):	Figyelőlista (nem telepíthető):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Csatornakiosztás
+	Default Input {name} is not connected: recording from the system default.	A(z) {name} alapértelmezett bemenet nincs csatlakoztatva: a rendszer alapértelmezettjéről veszünk fel.
+	Input	Bemenet
+	Input level: peak {peak}, RMS {rms}	Bemeneti szint: csúcs {peak}, RMS {rms}
+	Last detected: {time}	Utolsó felismerés: {time}
+	Measuring {name} for 3 seconds…	{name} mérése 3 másodpercig…
+	More than two output channels	Kettőnél több kimeneti csatorna
+	No audio device found: playback is silent.	Nincs hangeszköz: a lejátszás néma.
+	No connected device to test.	Nincs csatlakoztatott eszköz a teszteléshez.
+	None found	Nem található
+	Not connected now. The setting is kept; the system default plays until it is back.	Most nincs csatlakoztatva. A beállítás megmarad; amíg vissza nem tér, a rendszer alapértelmezettje szól.
+	Playback at 48 kHz, stereo, float	Lejátszás 48 kHz-en, sztereó, lebegőpontos
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	A lejátszás a média mintavételi frekvenciáján fut; a puffer a hangszervert követi.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-es hang −18 dBFS-en ezen: {name}: bal a(z) {l}. kimeneten, majd jobb a(z) {r}. kimeneten.
+	Preferred format	Előnyben részesített formátum
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-tartalék (a PipeWire itt nem indul)
+	Reading the audio devices failed: {error}	A hangeszközök beolvasása nem sikerült: {error}
+	Recording	Felvétel
+	Sample formats	Mintaformátumok
+	Sample rate	Mintavételi frekvencia
+	Sound server: {server}	Hangszerver: {server}
+	Stop playback to test a device.	Egy eszköz teszteléséhez állítsa le a lejátszást.
+	Test Audio Device	Hangeszköz tesztelése
+	The device could not be opened.	Az eszköz nem nyitható meg.
+	The device does not record float samples.	Az eszköz nem vesz fel lebegőpontos mintákat.
+	The device does not take 48 kHz float.	Az eszköz nem fogad 48 kHz-es lebegőpontos jelet.
+	The test failed: {error}	A teszt nem sikerült: {error}
+	offline	nincs csatlakoztatva
+	system default	rendszer alapértelmezett
+	used by CFA4	a CFA4 ezt használja
+	{name} is not connected: the system default is used.	{name} nincs csatlakoztatva: a rendszer alapértelmezettje szól.
+	{outputs} output(s), {inputs} input(s) found	{outputs} kimenet, {inputs} bemenet található
+# CFA4-SETTINGS-HW-008 N
+	Available	Elérhető
+	Compressed RAM (zram)	Tömörített RAM (zram)
+	Could not be read	Nem olvasható
+	Decoded frames held by CFA4	A CFA4 által tárolt dekódolt képkockák
+	Memory limit (control group)	Memóriakorlát (vezérlőcsoport)
+	Reading the memory failed: {error}	A memória beolvasása nem sikerült: {error}
+	System memory	Rendszermemória
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	A képkocka-gyorsítótár ({budget}) nagyobb a CFA4 vezérlőcsoportjának memóriakorlátjánál ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	A képkocka-gyorsítótár ({budget}) több, mint az elérhető memória ({available}) fele.
+	Total	Összesen
+	{free} free of {total}	{free} szabad / {total}
+	{stored} stored	{stored} tárolva
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} elérhető; képkocka-gyorsítótár {budget}
+	{used} of {budget}	{used} / {budget}

@@ -76,6 +76,7 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 mod raw_adapter;
+mod redline;
 pub mod relink;
 pub mod remix;
 pub mod render_events;
@@ -142,7 +143,29 @@ pub trait DisplayRenderer {
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
 /// this platform"). Use this instead of `std::env::temp_dir()` in any code the web build runs.
 pub fn temp_dir() -> std::path::PathBuf {
-    if cfg!(target_arch = "wasm32") { std::path::PathBuf::from("/tmp") } else { std::env::temp_dir() }
+    if cfg!(target_arch = "wasm32") {
+        return std::path::PathBuf::from("/tmp");
+    }
+    if let Some(dir) = TEMP_OVERRIDE.read().unwrap_or_else(std::sync::PoisonError::into_inner).as_ref() {
+        return dir.clone();
+    }
+    std::env::temp_dir()
+}
+
+/// `dir` once it exists (created if missing); `None` when it cannot be made.
+pub(crate) fn usable_temp_dir(dir: Option<std::path::PathBuf>) -> Option<std::path::PathBuf> {
+    dir.filter(|d| std::fs::create_dir_all(d).is_ok() && d.is_dir())
+}
+
+/// Settings ▸ Locations ▸ Temporary files folder, once it exists (see [`set_temp_dir`]).
+static TEMP_OVERRIDE: std::sync::RwLock<Option<std::path::PathBuf>> = std::sync::RwLock::new(None);
+
+/// Make [`temp_dir`] answer `dir` (created if missing), or the OS temp folder again for `None`.
+/// A folder that cannot be created leaves the OS one in place. Returns the folder now in use.
+pub fn set_temp_dir(dir: Option<std::path::PathBuf>) -> std::path::PathBuf {
+    let dir = usable_temp_dir(dir);
+    *TEMP_OVERRIDE.write().unwrap_or_else(std::sync::PoisonError::into_inner) = dir;
+    temp_dir()
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -153,6 +176,9 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
+    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
+    HumanOnlyRefused(String),
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -856,6 +882,22 @@ impl Session {
 
     /// Run a command by id.
     pub fn execute(&mut self, id: &str, params: Value) -> Result<Value> {
+        // the shared entry point of the UI, the CLI, the control channel and MCP refuses a human-only command
+        if commands::is_human_only(id) {
+            let e = EngineError::HumanOnlyRefused(id.to_string());
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        self.execute_unchecked(id, params)
+    }
+
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
+        self.execute_unchecked(id, params)
+    }
+
+    fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
@@ -1471,6 +1513,8 @@ mod file_tests;
 mod gap_selection_tests;
 #[cfg(test)]
 mod history_tests;
+#[cfg(test)]
+mod human_only_tests;
 #[cfg(test)]
 mod image_sequence_tests;
 #[cfg(test)]

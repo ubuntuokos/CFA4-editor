@@ -172,6 +172,8 @@ class VoiceOverRecorder(QObject):
         self.capture_factory: Callable[[str], Capture] = QtCapture
         self.devices: Callable[[], list[tuple[str, int]]] = input_devices
         self.default_device: Callable[[], str] = default_input
+        # Settings ▸ Audio Hardware ▸ Default Input: what "Default" records from (CFA4-SETTINGS-HW-008 D3)
+        self.preferred_input = ""
         self.rec: dict[str, Any] | None = None
         self.track: str | None = None
         self.capture: Capture | None = None
@@ -256,6 +258,12 @@ class VoiceOverRecorder(QObject):
         vo = settings.get("settings") if isinstance(settings, dict) else None
         vo = vo if isinstance(vo, dict) else {}
         source = str(vo.get("source") or "")
+        if not source and self.preferred_input:
+            # "Default" is Settings ▸ Audio Hardware ▸ Default Input while it is connected
+            if any(n == self.preferred_input for n, _c in self.devices()):
+                source = self.preferred_input
+            else:
+                self.message.emit(fmt("Default Input {name} is not connected: recording from the system default.", name=self.preferred_input), False)
         try:
             capture = self.capture_factory(source)
             rate, channels = capture.open()

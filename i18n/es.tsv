@@ -5020,6 +5020,8 @@
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers	Carpeta DVD-Video (VIDEO_TS): MPEG-2 720×480 a 29,97 fps, 16:9 anamórfico, 6 Mbps, GOP 18, AC-3 a 192 kbps, capítulos a partir de los marcadores de capítulo de la secuencia
 	DVD-Video folder (VIDEO_TS)	Carpeta DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Carpeta Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Carpeta Blu-ray Disc
 
 # DCP package views (DCP-23)
 	Package	Paquete
@@ -5176,8 +5178,349 @@
 	{n} regions removed	{n} regiones quitadas
 	{n} silent regions, {s} s in all	{n} regiones silenciosas, {s} s en total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duración
+	Difference Matte	Máscara de diferencia
+	Clean Plate	Plano limpio
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (frecuencia de SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Suave (película a 23,976 fps)
+	DVD menu	Menú de DVD
+	Menu title	Título del menú
+	Chapter menu	Menú de capítulos
+	System	Sistema
+	Locations	Ubicaciones
+	External Programs	Programas externos
+	Projects start in	Los proyectos empiezan en
+	Projects folder	Carpeta de proyectos
+	Import starts in	La importación empieza en
+	Import folder	Carpeta de importación
+	Export starts in	La exportación empieza en
+	Export folder	Carpeta de exportación
+	Capture folder	Carpeta de captura
+	Temporary files folder	Carpeta de archivos temporales
+	Last used folder	Última carpeta usada
+	Pinned folder	Carpeta fijada
+	Next to the project	Junto al proyecto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Una carpeta vacía significa la predeterminada: junto al proyecto para las capturas, la carpeta de caché para los archivos temporales.
+	Image editor	Editor de imágenes
+	Audio editor	Editor de audio
+	Animation editor	Editor de animación
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Editar original abre un archivo con el programa de su tipo. Una ruta vacía significa el programa predeterminado del sistema.
+	System default	Predeterminado del sistema
+	Find in PATH	Buscar en PATH
+	Choose a program	Elegir un programa
+	Not found	No encontrado
+	Found	Encontrado
+	This folder does not exist; the dialog starts in its own folder.	Esta carpeta no existe; el cuadro de diálogo empieza en su propia carpeta.
+	Project Defaults	Valores predeterminados del proyecto
+	New sequence preset	Ajuste de la secuencia nueva
+	Audio sample rate (Hz)	Frecuencia de muestreo de audio (Hz)
+	Master channels	Canales maestros
+	Video tracks	Pistas de vídeo
+	Audio tracks	Pistas de audio
+	Preview codec	Códec de previsualización
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Una secuencia nueva empieza con estos valores. Las secuencias existentes y los archivos de proyecto que abra no cambian.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ajustes del sistema (root)
+	System Settings (root)…	Ajustes del sistema (root)…
+	GPU access	Acceso a la GPU
+	VA-API drivers	Controladores VA-API
+	NPU driver	Controlador de la NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Si puede abrir todos los nodos de dispositivo de GPU y NPU. La corrección le añade al grupo que falta (render, video); después cierre la sesión y vuelva a entrar.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	El controlador de decodificación de vídeo por hardware de las GPU Intel y AMD (paquetes de Ubuntu). No hace falta en NVIDIA, que decodifica con NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Si están el módulo del kernel y el firmware de la NPU. Solo comprobación: CFA4 muestra qué instalar.
+	Not needed	No hace falta
+	Waiting for logout	Esperando cierre de sesión
+	Undo: {command}	Deshacer: {command}
+	The engine sent no plan.	El motor no envió ningún plan.
+	Plan failed: {error}	El plan falló: {error}
+	Waiting for the administrator password…	Esperando la contraseña de administrador…
+	Done.	Hecho.
+	Log out and in again for the change to take effect.	Cierre la sesión y vuelva a entrar para que el cambio surta efecto.
+	Cancelled: nothing was changed.	Cancelado: no se cambió nada.
+	Failed: {error}	Falló: {error}
+	Rolled back: {steps}	Revertido: {steps}
+	unknown error	error desconocido
+	The actions here ask for an administrator password and change the system outside CFA4.	Las acciones de aquí piden una contraseña de administrador y cambian el sistema fuera de CFA4.
+	Check All	Comprobar todo
+	Check failed: {error}	La comprobación falló: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Esta compilación no puede hacer cambios (falta: {missing}). Las comprobaciones siguen funcionando.
+	Components	Componentes
+	Log	Registro
+	No system change was made by CFA4 yet.	CFA4 aún no ha cambiado el sistema.
+	State: {state}	Estado: {state}
+	Plan…	Plan…
+	Run Undo…	Ejecutar deshacer…
+	Apply…	Aplicar…
+	Undo…	Deshacer…
+	Undo plan	Plan para deshacer
+	Plan	Plan
+	Nothing to do.	Nada que hacer.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Una GPU o NPU necesita un grupo o un controlador: abrir Ajustes del sistema (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Instale el controlador VA-API o corrija el acceso a la GPU: Ajustes del sistema (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	No se puede abrir una GPU o NPU: falta pertenecer a un grupo (Ajustes del sistema (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 no instala controladores de fabricantes de GPU. La pertenencia a grupos y el controlador VA-API se corrigen en Ajustes del sistema (root).
+	CPU	CPU
+	Decoded frames: {budget}	Fotogramas decodificados: {budget}
+	Diagnostics	Diagnóstico
+	Drivers	Controladores
+	Every job runs here	Todo trabajo se ejecuta aquí
+	Hardware Overview…	Resumen del hardware…
+	Kernel driver: {driver}	Controlador del kernel: {driver}
+	Log out and in again for the GPU group to take effect.	Cierre la sesión y vuelva a entrar para que el grupo de la GPU surta efecto.
+	No GPU or NPU: everything runs on the CPU.	Sin GPU ni NPU: todo se ejecuta en la CPU.
+	No audio output: playback is silent.	Sin salida de audio: la reproducción no tiene sonido.
+	No component.	Ningún componente.
+	No control surface connected.	No hay superficie de control conectada.
+	No device found.	No se encontró ningún dispositivo.
+	No hardware decoder ({reason}).	Sin decodificador por hardware ({reason}).
+	No kernel driver is bound to this device.	Ningún controlador del kernel está asociado a este dispositivo.
+	Nothing to report.	Nada que informar.
+	Open…	Abrir…
+	Overview	Resumen
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Solo lectura: el estado del hardware de este equipo de un vistazo. Cada fila abre su propia página.
+	Software decoding only	Solo decodificación por software
+	The processor	El procesador
+	{count} device(s) connected	{count} dispositivo(s) conectado(s)
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} salida(s), {inputs} entrada(s)
+	no driver	sin controlador
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 píxel del monitor = {n} píxel(es) de la pantalla
+	Auto-save	Guardado automático
+	CFA4 keeps none of its files here.	CFA4 no guarda ninguno de sus archivos aquí.
+	CFA4 warns below {size} free.	CFA4 avisa por debajo de {size} libres.
+	CFA4's own display settings are on the Color page.	Los ajustes de pantalla propios de CFA4 están en la página Color.
+	Color management	Gestión del color
+	Display {n}	Pantalla {n}
+	Displays	Pantallas
+	Displays…	Pantallas…
+	File system	Sistema de archivos
+	Free	Libre
+	Full-screen playback	Reproducción a pantalla completa
+	Low on space: {free} free on {root}.	Poco espacio: {free} libres en {root}.
+	Manufacturer	Fabricante
+	Media cache	Caché de medios
+	Media cache database	Base de datos de la caché de medios
+	Monitor pixels	Píxeles del monitor
+	Mount point	Punto de montaje
+	No file system found.	No se encontró ningún sistema de archivos.
+	Not known	Desconocido
+	Open project	Proyecto abierto
+	Physical size	Tamaño físico
+	Pixel density	Densidad de píxeles
+	Primary	Principal
+	Read-only	Solo lectura
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Solo lectura: las pantallas que informa el sistema. CFA4 no cambia aquí ningún ajuste de pantalla.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Solo lectura: los sistemas de archivos montados y dónde guarda CFA4 sus archivos. CFA4 no cambia nada en los discos aquí.
+	Reading the displays failed: {error}	No se pudieron leer las pantallas: {error}
+	Reading the mounted file systems failed: {error}	No se pudieron leer los sistemas de archivos montados: {error}
+	Refresh rate	Frecuencia de actualización
+	Resolution	Resolución
+	Serial number	Número de serie
+	Smaller than {w} × {h}	Menor que {w} × {h}
+	Storage Devices	Dispositivos de almacenamiento
+	Storage Devices…	Dispositivos de almacenamiento…
+	Suitable	Adecuada
+	The display is gone.	La pantalla ya no está conectada.
+	The file system is gone.	El sistema de archivos ya no está montado.
+	The media cache disk is read-only.	El disco de la caché de medios es de solo lectura.
+	The system reports no display.	El sistema no informa de ninguna pantalla.
+	This file system is read-only: CFA4 cannot write its files here.	Este sistema de archivos es de solo lectura: CFA4 no puede escribir aquí sus archivos.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Dónde está la caché de medios y cuánto puede crecer se ajusta en la página Caché de medios.
+	read-only	solo lectura
+	{count} display(s) found	{count} pantalla(s) encontrada(s)
+	{count} display(s), primary: {name}	{count} pantalla(s), principal: {name}
+	{count} file system(s)	{count} sistema(s) de archivos
+	{count} file system(s) found	{count} sistema(s) de archivos encontrado(s)
+	{free} free on the media cache disk	{free} libres en el disco de la caché de medios
+	{size} free	{size} libres
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: la pantalla en la que está la ventana. Una pantalla no conectada cuenta como Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB o el {percent} % del disco, lo que sea mayor.
+	Full-screen playback display:	Pantalla para reproducción a pantalla completa:
+	Warn when free space is below:	Avisar cuando el espacio libre sea inferior a:
+	{name} (not connected)	{name} (no conectada)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Trasera
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 aún no graba desde cámaras: la grabación llegará con Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 no importa nada por sí solo: elige los clips en el Explorador de medios.
+	Camera clips (CLIP)	Clips de cámara (CLIP)
+	Camera folders	Carpetas de cámara
+	Cameras & Card Readers	Cámaras y lectores de tarjetas
+	Cameras & Card Readers…	Cámaras y lectores de tarjetas…
+	External	Externa
+	Front	Frontal
+	No camera, capture card or camera card found.	No se encontró ninguna cámara, tarjeta de captura ni tarjeta de cámara.
+	Open in Media Browser	Abrir en el Explorador de medios
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Cámara de fotos y vídeo (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Solo lectura: las cámaras y tarjetas de captura que informa el sistema y las tarjetas de cámara conectadas. CFA4 no abre ninguna cámara aquí.
+	Reading the cameras failed: {error}	No se pudieron leer las cámaras: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	El dispositivo ya no está conectado.
+	The system reports no format.	El sistema no informa de ningún formato.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} cámara(s), {cards} tarjeta(s) de cámara
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} cámara(s), {cards} tarjeta(s) de cámara encontrada(s)
+	{cards} camera card(s) found	{cards} tarjeta(s) de cámara encontrada(s)
+	{count} clip or photo file(s), {size}	{count} archivo(s) de clip o foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerógrafo
+	Buttons	Botones
+	Drawing Tablets	Tabletas gráficas
+	Drawing Tablets…	Tabletas gráficas…
+	Eraser	Borrador
+	Hover	Desplazamiento sin contacto
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivos MIDI y de control
+	MIDI & Control Devices…	Dispositivos MIDI y de control…
+	MIDI Timecode input	Entrada de código de tiempo MIDI
+	MIDI Timecode output	Salida de código de tiempo MIDI
+	MIDI controller	Controlador MIDI
+	No MIDI or control device found.	No se encontró ningún dispositivo MIDI ni de control.
+	No drawing tablet found.	No se encontró ninguna tableta gráfica.
+	Pen	Lápiz
+	Pressure	Presión
+	Puck (tablet mouse)	Puck (ratón de tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Solo lectura: los controladores MIDI, dispositivos jog/shuttle y puertos de código de tiempo MIDI que encontró CFA4. Se configuran en las páginas Superficies de control y Sincronización de código de tiempo.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Solo lectura: los lápices, aerógrafos y pucks que informa el sistema. En Wayland una tableta a veces aparece solo después de que el lápiz la toque por primera vez.
+	Reading the input devices failed: {error}	No se pudieron leer los dispositivos de entrada: {error}
+	Receives	Recibe
+	Seat	Puesto
+	Sends	Envía
+	System ID	ID del sistema
+	Tangential pressure	Presión tangencial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La curva de presión y los botones del lápiz son ajustes del sistema. Ninguna función de CFA4 usa aún un lápiz, así que aquí no hay nada que ajustar.
+	This device is set up on its own page.	Este dispositivo se configura en su propia página.
+	Tilt (X/Y)	Inclinación (X/Y)
+	Timecode Sync…	Sincronización de código de tiempo…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo(s) de control encontrado(s)
+	{count} tablet device(s)	{count} dispositivo(s) de tableta
+	{count} tablet device(s) found	{count} dispositivo(s) de tableta encontrado(s)
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Tarjeta de cámara insertada: {name}
+	Nothing	Nada
+	Notify	Notificar
+	Open the Media Browser	Abrir el explorador de medios
+	When a camera card is inserted:	Al insertar una tarjeta de cámara:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Disponible como archivos
+	No access	Sin acceso
+	No access to {name}	Sin acceso a {name}
+	Product	Producto
+	Protocol	Protocolo
+	Reading the USB devices failed: {error}	No se pudieron leer los dispositivos USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	El sistema no lo ha montado como archivos; en escritorios basados en GNOME, abrir el gestor de archivos lo monta.
+	USB camera / phone (PTP/MTP)	Cámara / teléfono USB (PTP/MTP)
+	USB device {id}	Dispositivo USB {id}
+	USB ids	Identificadores USB
+	User access	Acceso del usuario
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	No tienes acceso a {node}. La regla udev que lo concede viene con el paquete {package} de la distribución; después de instalarlo, desconecta el dispositivo y vuelve a conectarlo.
+	{count} USB camera(s) or phone(s) found	{count} cámara(s) o teléfono(s) USB encontrados
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Según informes de usuarios, no según una medición de esta tarjeta concreta.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 no lo instala. Es un módulo del kernel GPL-2.0-only, solo para NVIDIA, que modifica el arranque.
+	Experimental	Experimental
+	GPU Unlock (information)	GPU Unlock (información)
+	GPU Unlock datasheet on System Settings (root)…	Ficha de GPU Unlock en Ajustes del sistema (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bloqueado por hardware
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU de portátil: el desbloqueo puede perderse si el equipo apaga la GPU en reposo.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	No se encontró ninguna GPU NVIDIA.
+	Not supported	No compatible
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	No figura en ninguna lista del proyecto original. Las tarjetas profesionales (serie RTX A, centros de datos) ya funcionan a pleno rendimiento tensorial: no hay nada que desbloquear.
+	Partly works, not installable	Funciona en parte, no instalable
+	Reported	Informado
+	Snapshot of {date}: {sources}	Instantánea del {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Fuente: {project} {version}, commit {commit}, licencia {license}
+	The module accepts this card, but there is no measurement or report.	El módulo acepta esta tarjeta, pero no hay ninguna medición ni informe.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	El proyecto original solo lo permite con su propio interruptor ({switch}) y la dirección PCI exacta de la tarjeta.
+	The upstream measured this exact card, stock and unlocked.	El proyecto original midió esta tarjeta concreta, de fábrica y desbloqueada.
+	Untested	Sin probar
+	Upstream installation guides:	Guías de instalación del proyecto original:
+	Upstream measurement	Medición del proyecto original
+	Watch list (not installable):	Lista de seguimiento (no instalable):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Configuración de canales
+	Default Input {name} is not connected: recording from the system default.	La entrada predeterminada {name} no está conectada: se graba desde la predeterminada del sistema.
+	Input	Entrada
+	Input level: peak {peak}, RMS {rms}	Nivel de entrada: pico {peak}, RMS {rms}
+	Last detected: {time}	Última detección: {time}
+	Measuring {name} for 3 seconds…	Midiendo {name} durante 3 segundos…
+	More than two output channels	Más de dos canales de salida
+	No audio device found: playback is silent.	No se encontró ningún dispositivo de audio: la reproducción está en silencio.
+	No connected device to test.	No hay ningún dispositivo conectado para probar.
+	None found	No se encontró ninguno
+	Not connected now. The setting is kept; the system default plays until it is back.	No conectado ahora. El ajuste se conserva; suena la predeterminada del sistema hasta que vuelva.
+	Playback at 48 kHz, stereo, float	Reproducción a 48 kHz, estéreo, coma flotante
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	La reproducción va a la frecuencia de muestreo del medio; el búfer sigue al servidor de sonido.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tono de 1 kHz a −18 dBFS en {name}: izquierdo en la salida {l}, luego derecho en la salida {r}.
+	Preferred format	Formato preferido
+	PulseAudio fallback (PipeWire cannot start here)	Alternativa PulseAudio (PipeWire no puede iniciarse aquí)
+	Reading the audio devices failed: {error}	Error al leer los dispositivos de audio: {error}
+	Recording	Grabación
+	Sample formats	Formatos de muestra
+	Sample rate	Frecuencia de muestreo
+	Sound server: {server}	Servidor de sonido: {server}
+	Stop playback to test a device.	Detenga la reproducción para probar un dispositivo.
+	Test Audio Device	Probar dispositivo de audio
+	The device could not be opened.	No se pudo abrir el dispositivo.
+	The device does not record float samples.	El dispositivo no graba muestras en coma flotante.
+	The device does not take 48 kHz float.	El dispositivo no admite 48 kHz en coma flotante.
+	The test failed: {error}	La prueba falló: {error}
+	offline	desconectado
+	system default	predeterminado del sistema
+	used by CFA4	usado por CFA4
+	{name} is not connected: the system default is used.	{name} no está conectado: se usa la predeterminada del sistema.
+	{outputs} output(s), {inputs} input(s) found	{outputs} salida(s), {inputs} entrada(s) encontradas
+# CFA4-SETTINGS-HW-008 N
+	Available	Disponible
+	Compressed RAM (zram)	RAM comprimida (zram)
+	Could not be read	No se pudo leer
+	Decoded frames held by CFA4	Fotogramas decodificados que guarda CFA4
+	Memory limit (control group)	Límite de memoria (grupo de control)
+	Reading the memory failed: {error}	Error al leer la memoria: {error}
+	System memory	Memoria del sistema
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	La caché de fotogramas ({budget}) supera el límite de memoria del grupo de control de CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	La caché de fotogramas ({budget}) es más de la mitad de la memoria disponible ({available}).
+	Total	Total
+	{free} free of {total}	{free} libres de {total}
+	{stored} stored	{stored} almacenados
+	{total} RAM	{total} de RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponibles; caché de fotogramas {budget}
+	{used} of {budget}	{used} de {budget}

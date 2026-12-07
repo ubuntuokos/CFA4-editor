@@ -4992,6 +4992,8 @@
 	Trail	Слід
 	Use gestures in the window	Жести у вікні
 	DVD-Video folder (VIDEO_TS)	Папка DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Папка Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Папка Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Папка DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфне, 6 Mbps, GOP 15, AC-3 192 kbps, розділи з маркерів розділів послідовності
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5152,8 +5154,349 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	Difference Matte	Маска різниці
+	Clean Plate	Чистий фон
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-бітний DSD на 2,8224 МГц (частота SACD)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	М'який (плівка 23,976 кадр/с)
+	DVD menu	Меню DVD
+	Menu title	Назва меню
+	Chapter menu	Меню розділів
+	System	Система
+	Locations	Розташування
+	External Programs	Зовнішні програми
+	Projects start in	Проєкти відкриваються в
+	Projects folder	Тека проєктів
+	Import starts in	Імпорт починається в
+	Import folder	Тека імпорту
+	Export starts in	Експорт починається в
+	Export folder	Тека експорту
+	Capture folder	Тека запису
+	Temporary files folder	Тека тимчасових файлів
+	Last used folder	Остання використана тека
+	Pinned folder	Закріплена тека
+	Next to the project	Поруч із проєктом
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Порожня тека означає типове значення: поруч із проєктом для записів, тека кешу для тимчасових файлів.
+	Image editor	Редактор зображень
+	Audio editor	Редактор звуку
+	Animation editor	Редактор анімації
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Редагувати оригінал» відкриває файл у програмі для його типу. Порожній шлях означає типову програму системи.
+	System default	Типова в системі
+	Find in PATH	Знайти в PATH
+	Choose a program	Вибрати програму
+	Not found	Не знайдено
+	Found	Знайдено
+	This folder does not exist; the dialog starts in its own folder.	Цієї теки немає; діалог починається у власній теці.
+	Project Defaults	Типові параметри проєкту
+	New sequence preset	Пресет нової послідовності
+	Audio sample rate (Hz)	Частота дискретизації звуку (Гц)
+	Master channels	Головні канали
+	Video tracks	Відеодоріжки
+	Audio tracks	Аудіодоріжки
+	Preview codec	Кодек попереднього перегляду
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Нова послідовність починається з цих значень. Наявні послідовності та відкриті файли проєктів не змінюються.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системні налаштування (root)
+	System Settings (root)…	Системні налаштування (root)…
+	GPU access	Доступ до GPU
+	VA-API drivers	Драйвери VA-API
+	NPU driver	Драйвер NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Чи можете ви відкрити кожен вузол пристрою GPU і NPU. Виправлення додасть вас до відсутньої групи (render, video); потім вийдіть із сеансу й увійдіть знову.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйвер апаратного декодування відео для GPU Intel і AMD (пакунки Ubuntu). На NVIDIA не потрібен: там декодує NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Чи є модуль ядра й мікропрограма NPU. Лише перевірка: CFA4 показує, що встановити.
+	Not needed	Не потрібно
+	Waiting for logout	Очікує виходу із сеансу
+	Undo: {command}	Скасувати: {command}
+	The engine sent no plan.	Рушій не надіслав план.
+	Plan failed: {error}	План не складено: {error}
+	Waiting for the administrator password…	Очікування пароля адміністратора…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Вийдіть із сеансу й увійдіть знову, щоб зміна набула чинності.
+	Cancelled: nothing was changed.	Скасовано: нічого не змінено.
+	Failed: {error}	Не вдалося: {error}
+	Rolled back: {steps}	Відкочено: {steps}
+	unknown error	невідома помилка
+	The actions here ask for an administrator password and change the system outside CFA4.	Дії тут запитують пароль адміністратора й змінюють систему поза CFA4.
+	Check All	Перевірити все
+	Check failed: {error}	Перевірка не вдалася: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ця збірка не може вносити зміни (немає: {missing}). Перевірки все одно працюють.
+	Components	Компоненти
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 ще не змінював систему.
+	State: {state}	Стан: {state}
+	Plan…	План…
+	Run Undo…	Виконати скасування…
+	Apply…	Застосувати…
+	Undo…	Скасувати…
+	Undo plan	План скасування
+	Plan	План
+	Nothing to do.	Нічого робити.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU або NPU потрібна група чи драйвер: відкрити Системні налаштування (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Встановіть драйвер VA-API або виправте доступ до GPU: Системні налаштування (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Не вдається відкрити GPU або NPU: бракує членства в групі (Системні налаштування (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не встановлює драйвери виробників GPU. Членство в групах і драйвер VA-API виправляються в Системних налаштуваннях (root).
+	CPU	ЦП
+	Decoded frames: {budget}	Декодовані кадри: {budget}
+	Diagnostics	Діагностика
+	Drivers	Драйвери
+	Every job runs here	Усі завдання виконуються тут
+	Hardware Overview…	Огляд обладнання…
+	Kernel driver: {driver}	Драйвер ядра: {driver}
+	Log out and in again for the GPU group to take effect.	Вийдіть із сеансу й увійдіть знову, щоб група GPU набула чинності.
+	No GPU or NPU: everything runs on the CPU.	Немає GPU чи NPU: усе виконується на ЦП.
+	No audio output: playback is silent.	Немає аудіовиходу: відтворення без звуку.
+	No component.	Немає компонентів.
+	No control surface connected.	Немає під'єднаних поверхонь керування.
+	No device found.	Пристроїв не знайдено.
+	No hardware decoder ({reason}).	Немає апаратного декодера ({reason}).
+	No kernel driver is bound to this device.	До цього пристрою не прив'язано драйвер ядра.
+	Nothing to report.	Нічого повідомити.
+	Open…	Відкрити…
+	Overview	Огляд
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Лише читання: стан обладнання цього комп'ютера одним поглядом. Кожен рядок відкриває свою сторінку.
+	Software decoding only	Лише програмне декодування
+	The processor	Процесор
+	{count} device(s) connected	Під'єднано пристроїв: {count}
+	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
+	{outputs} output(s), {inputs} input(s)	Виходів: {outputs}, входів: {inputs}
+	no driver	немає драйвера
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 піксель монітора = {n} пікс. екрана
+	Auto-save	Автозбереження
+	CFA4 keeps none of its files here.	CFA4 не зберігає тут своїх файлів.
+	CFA4 warns below {size} free.	CFA4 попереджає, коли вільно менше {size}.
+	CFA4's own display settings are on the Color page.	Власні налаштування відображення CFA4 містяться на сторінці «Колір».
+	Color management	Керування кольором
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Вільно
+	Full-screen playback	Повноекранне відтворення
+	Low on space: {free} free on {root}.	Мало місця: вільно {free} на {root}.
+	Manufacturer	Виробник
+	Media cache	Кеш медіа
+	Media cache database	База даних кешу медіа
+	Monitor pixels	Пікселі монітора
+	Mount point	Точка монтування
+	No file system found.	Файлових систем не знайдено.
+	Not known	Невідомо
+	Open project	Відкритий проєкт
+	Physical size	Фізичний розмір
+	Pixel density	Щільність пікселів
+	Primary	Основний
+	Read-only	Лише читання
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Лише читання: екрани, про які повідомляє система. CFA4 не змінює тут жодних налаштувань відображення.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Лише читання: змонтовані файлові системи та місця, де CFA4 зберігає свої файли. CFA4 нічого не змінює тут на дисках.
+	Reading the displays failed: {error}	Не вдалося прочитати екрани: {error}
+	Reading the mounted file systems failed: {error}	Не вдалося прочитати змонтовані файлові системи: {error}
+	Refresh rate	Частота оновлення
+	Resolution	Роздільна здатність
+	Serial number	Серійний номер
+	Smaller than {w} × {h}	Менше за {w} × {h}
+	Storage Devices	Пристрої зберігання
+	Storage Devices…	Пристрої зберігання…
+	Suitable	Придатний
+	The display is gone.	Екран більше не під'єднано.
+	The file system is gone.	Файлову систему більше не змонтовано.
+	The media cache disk is read-only.	Диск кешу медіа доступний лише для читання.
+	The system reports no display.	Система не повідомляє про жоден екран.
+	This file system is read-only: CFA4 cannot write its files here.	Ця файлова система доступна лише для читання: CFA4 не може записувати сюди свої файли.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Де розташований кеш медіа і до якого розміру він може зростати, задається на сторінці «Кеш медіа».
+	read-only	лише читання
+	{count} display(s) found	Знайдено екранів: {count}
+	{count} display(s), primary: {name}	Екранів: {count}, основний: {name}
+	{count} file system(s)	Файлових систем: {count}
+	{count} file system(s) found	Знайдено файлових систем: {count}
+	{free} free on the media cache disk	{free} вільно на диску кешу медіа
+	{size} free	{size} вільно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: екран, на якому розташоване вікно. Непід'єднаний екран вважається «Авто».
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ або {percent} % диска, залежно від того, що більше.
+	Full-screen playback display:	Екран для повноекранного відтворення:
+	Warn when free space is below:	Попереджати, коли вільно менше ніж:
+	{name} (not connected)	{name} (не під'єднано)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Задня
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 поки не записує з камер: запис з'явиться в Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 нічого не імпортує сам: виберіть кліпи в браузері медіа.
+	Camera clips (CLIP)	Кліпи камери (CLIP)
+	Camera folders	Теки камери
+	Cameras & Card Readers	Камери та кардрідери
+	Cameras & Card Readers…	Камери та кардрідери…
+	External	Зовнішня
+	Front	Передня
+	No camera, capture card or camera card found.	Не знайдено жодної камери, плати захоплення чи картки камери.
+	Open in Media Browser	Відкрити в браузері медіа
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото- і відеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Лише читання: камери та плати захоплення, про які повідомляє система, і під'єднані картки камер. CFA4 не відкриває тут жодної камери.
+	Reading the cameras failed: {error}	Не вдалося прочитати камери: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Пристрій більше не під'єднано.
+	The system reports no format.	Система не повідомляє жодного формату.
+	{cameras} camera(s), {cards} camera card(s)	Камер: {cameras}, карток камер: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Знайдено камер: {cameras}, карток камер: {cards}
+	{cards} camera card(s) found	Знайдено карток камер: {cards}
+	{count} clip or photo file(s), {size}	Файлів кліпів або фото: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Кнопки
+	Drawing Tablets	Графічні планшети
+	Drawing Tablets…	Графічні планшети…
+	Eraser	Гумка
+	Hover	Наведення
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI та пристрої керування
+	MIDI & Control Devices…	MIDI та пристрої керування…
+	MIDI Timecode input	Вхід MIDI-таймкоду
+	MIDI Timecode output	Вихід MIDI-таймкоду
+	MIDI controller	MIDI-контролер
+	No MIDI or control device found.	MIDI-пристроїв і пристроїв керування не знайдено.
+	No drawing tablet found.	Графічних планшетів не знайдено.
+	Pen	Перо
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (миша планшета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Лише читання: знайдені CFA4 MIDI-контролери, пристрої jog/shuttle і порти MIDI-таймкоду. Вони налаштовуються на сторінках «Поверхні керування» і «Синхронізація таймкоду».
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Лише читання: пера, аерографи та миші планшета, про які повідомляє система. У Wayland планшет іноді з'являється лише після першого дотику пера.
+	Reading the input devices failed: {error}	Не вдалося прочитати пристрої введення: {error}
+	Receives	Приймає
+	Seat	Робоче місце
+	Sends	Надсилає
+	System ID	Системний ID
+	Tangential pressure	Тангенційний натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Крива натиску та кнопки пера — системні налаштування. Жодна функція CFA4 ще не використовує перо, тож тут нічого налаштовувати.
+	This device is set up on its own page.	Цей пристрій налаштовується на власній сторінці.
+	Tilt (X/Y)	Нахил (X/Y)
+	Timecode Sync…	Синхронізація таймкоду…
+	USB ID	USB ID
+	{count} control device(s) found	Знайдено пристроїв керування: {count}
+	{count} tablet device(s)	Пристроїв планшета: {count}
+	{count} tablet device(s) found	Знайдено пристроїв планшета: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Вставлено картку камери: {name}
+	Nothing	Нічого
+	Notify	Сповістити
+	Open the Media Browser	Відкрити оглядач медіа
+	When a camera card is inserted:	Коли вставлено картку камери:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Доступно як файли
+	No access	Немає доступу
+	No access to {name}	Немає доступу до {name}
+	Product	Продукт
+	Protocol	Протокол
+	Reading the USB devices failed: {error}	Не вдалося прочитати USB-пристрої: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Система не змонтувала його як файли; у середовищах на основі GNOME його монтує відкриття файлового менеджера.
+	USB camera / phone (PTP/MTP)	USB-камера / телефон (PTP/MTP)
+	USB device {id}	USB-пристрій {id}
+	USB ids	Ідентифікатори USB
+	User access	Доступ користувача
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	У вас немає доступу до {node}. Правило udev, що його надає, постачається з пакетом дистрибутива {package}; після встановлення від’єднайте пристрій і під’єднайте знову.
+	{count} USB camera(s) or phone(s) found	Знайдено USB-камер або телефонів: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	На основі звітів користувачів, а не вимірювання саме цієї карти.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 це не встановлює. Це модуль ядра GPL-2.0-only лише для NVIDIA, що змінює завантаження системи.
+	Experimental	Експериментально
+	GPU Unlock (information)	GPU Unlock (інформація)
+	GPU Unlock datasheet on System Settings (root)…	Паспорт GPU Unlock у «Системних параметрах (root)»…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Заблоковано апаратно
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU ноутбука: розблокування може зникнути, коли комп’ютер вимикає GPU в простої.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	GPU NVIDIA не знайдено.
+	Not supported	Не підтримується
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Немає в жодному списку вихідного проєкту. Професійні карти (серія RTX A, центри обробки даних) вже працюють на повній тензорній швидкості: нічого розблоковувати.
+	Partly works, not installable	Працює частково, не встановлюється
+	Reported	Є звіти
+	Snapshot of {date}: {sources}	Знімок від {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Джерело: {project} {version}, коміт {commit}, ліцензія {license}
+	The module accepts this card, but there is no measurement or report.	Модуль приймає цю карту, але немає ні вимірювань, ні звітів.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Вихідний проєкт дозволяє це лише з власним перемикачем ({switch}) і точною PCI-адресою карти.
+	The upstream measured this exact card, stock and unlocked.	Вихідний проєкт виміряв саме цю карту, у заводському й розблокованому стані.
+	Untested	Не перевірено
+	Upstream installation guides:	Посібники зі встановлення вихідного проєкту:
+	Upstream measurement	Вимірювання вихідного проєкту
+	Watch list (not installable):	Список спостереження (не встановлюється):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 кГц
+	Channel configuration	Конфігурація каналів
+	Default Input {name} is not connected: recording from the system default.	Типовий вхід {name} не під’єднано: запис іде з типового входу системи.
+	Input	Вхід
+	Input level: peak {peak}, RMS {rms}	Рівень входу: пік {peak}, RMS {rms}
+	Last detected: {time}	Востаннє виявлено: {time}
+	Measuring {name} for 3 seconds…	Вимірювання {name} протягом 3 секунд…
+	More than two output channels	Понад два вихідні канали
+	No audio device found: playback is silent.	Аудіопристрій не знайдено: відтворення беззвучне.
+	No connected device to test.	Немає під’єднаного пристрою для перевірки.
+	None found	Не знайдено
+	Not connected now. The setting is kept; the system default plays until it is back.	Зараз не під’єднано. Налаштування зберігається; поки пристрій не повернеться, грає типовий пристрій системи.
+	Playback at 48 kHz, stereo, float	Відтворення 48 кГц, стерео, з рухомою комою
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Відтворення йде з частотою дискретизації медіа; буфер слідує за звуковим сервером.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 кГц при −18 dBFS на {name}: лівий на виході {l}, потім правий на виході {r}.
+	Preferred format	Бажаний формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервний PulseAudio (PipeWire тут не запускається)
+	Reading the audio devices failed: {error}	Не вдалося прочитати аудіопристрої: {error}
+	Recording	Запис
+	Sample formats	Формати семплів
+	Sample rate	Частота дискретизації
+	Sound server: {server}	Звуковий сервер: {server}
+	Stop playback to test a device.	Зупиніть відтворення, щоб перевірити пристрій.
+	Test Audio Device	Перевірити аудіопристрій
+	The device could not be opened.	Не вдалося відкрити пристрій.
+	The device does not record float samples.	Пристрій не записує семпли з рухомою комою.
+	The device does not take 48 kHz float.	Пристрій не приймає 48 кГц з рухомою комою.
+	The test failed: {error}	Перевірка не вдалася: {error}
+	offline	не під’єднано
+	system default	типовий системи
+	used by CFA4	використовує CFA4
+	{name} is not connected: the system default is used.	{name} не під’єднано: використовується типовий пристрій системи.
+	{outputs} output(s), {inputs} input(s) found	Знайдено виходів: {outputs}, входів: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Доступно
+	Compressed RAM (zram)	Стиснена ОЗП (zram)
+	Could not be read	Не вдалося прочитати
+	Decoded frames held by CFA4	Декодовані кадри, які зберігає CFA4
+	Memory limit (control group)	Ліміт пам’яті (контрольна група)
+	Reading the memory failed: {error}	Не вдалося прочитати пам’ять: {error}
+	System memory	Системна пам’ять
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кеш кадрів ({budget}) більший за ліміт пам’яті контрольної групи CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кеш кадрів ({budget}) більший за половину доступної пам’яті ({available}).
+	Total	Усього
+	{free} free of {total}	{free} вільно з {total}
+	{stored} stored	{stored} збережено
+	{total} RAM	{total} ОЗП
+	{total} RAM, {available} available; frame cache {budget}	{total} ОЗП, {available} доступно; кеш кадрів {budget}
+	{used} of {budget}	{used} з {budget}

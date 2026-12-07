@@ -5011,6 +5011,8 @@ export.summary	Low	lav
 	Trail	Spor
 	Use gestures in the window	Brug gestusser i vinduet
 	DVD-Video folder (VIDEO_TS)	DVD-Video-mappe (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-mappe (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-mappe
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-mappe (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfisk, 6 Mbps, GOP 15, AC-3 192 kbps, kapitler fra sekvensens kapitelmarkører
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5171,8 +5173,349 @@ export.summary	Low	lav
 	{n} regions removed	{n} områder fjernet
 	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	Difference Matte	Forskelsmaske
+	Clean Plate	Ren plade
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bit DSD ved 2,8224 MHz (SACD-frekvens)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Blød (film 23,976 b/s)
+	DVD menu	DVD-menu
+	Menu title	Menutitel
+	Chapter menu	Kapitelmenu
+	System	System
+	Locations	Placeringer
+	External Programs	Eksterne programmer
+	Projects start in	Projekter starter i
+	Projects folder	Projektmappe
+	Import starts in	Import starter i
+	Import folder	Importmappe
+	Export starts in	Eksport starter i
+	Export folder	Eksportmappe
+	Capture folder	Optagelsesmappe
+	Temporary files folder	Mappe til midlertidige filer
+	Last used folder	Senest brugte mappe
+	Pinned folder	Fastgjort mappe
+	Next to the project	Ved siden af projektet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	En tom mappe betyder standard: ved siden af projektet til optagelser, cachemappen til midlertidige filer.
+	Image editor	Billededitor
+	Audio editor	Lydeditor
+	Animation editor	Animationseditor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Rediger original åbner en fil med programmet til dens type. En tom sti betyder systemets standardprogram.
+	System default	Systemstandard
+	Find in PATH	Søg i PATH
+	Choose a program	Vælg et program
+	Not found	Ikke fundet
+	Found	Fundet
+	This folder does not exist; the dialog starts in its own folder.	Denne mappe findes ikke; dialogen starter i sin egen mappe.
+	Project Defaults	Projektstandarder
+	New sequence preset	Forudindstilling for ny sekvens
+	Audio sample rate (Hz)	Lydens samplingsfrekvens (Hz)
+	Master channels	Masterkanaler
+	Video tracks	Videospor
+	Audio tracks	Lydspor
+	Preview codec	Forhåndsvisningskodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	En ny sekvens starter med disse værdier. Eksisterende sekvenser og åbnede projektfiler ændres ikke.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systemindstillinger (root)
+	System Settings (root)…	Systemindstillinger (root)…
+	GPU access	GPU-adgang
+	VA-API drivers	VA-API-drivere
+	NPU driver	NPU-driver
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Om du kan åbne alle enhedsknuder for GPU og NPU. Rettelsen føjer dig til den manglende gruppe (render, video); log derefter ud og ind igen.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Driveren til hardwareafkodning af video for Intel- og AMD-GPU'er (Ubuntu-pakker). Ikke nødvendig på NVIDIA, som afkoder med NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Om NPU'ens kernemodul og firmware findes. Kun kontrol: CFA4 viser, hvad der skal installeres.
+	Not needed	Ikke nødvendig
+	Waiting for logout	Venter på log ud
+	Undo: {command}	Fortryd: {command}
+	The engine sent no plan.	Motoren sendte ingen plan.
+	Plan failed: {error}	Planen mislykkedes: {error}
+	Waiting for the administrator password…	Venter på administratoradgangskoden…
+	Done.	Færdig.
+	Log out and in again for the change to take effect.	Log ud og ind igen, for at ændringen træder i kraft.
+	Cancelled: nothing was changed.	Annulleret: intet blev ændret.
+	Failed: {error}	Mislykkedes: {error}
+	Rolled back: {steps}	Rullet tilbage: {steps}
+	unknown error	ukendt fejl
+	The actions here ask for an administrator password and change the system outside CFA4.	Handlingerne her beder om en administratoradgangskode og ændrer systemet uden for CFA4.
+	Check All	Kontrollér alle
+	Check failed: {error}	Kontrollen mislykkedes: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Denne udgave kan ikke foretage ændringer (mangler: {missing}). Kontrollerne kører stadig.
+	Components	Komponenter
+	Log	Log
+	No system change was made by CFA4 yet.	CFA4 har endnu ikke ændret systemet.
+	State: {state}	Tilstand: {state}
+	Plan…	Plan…
+	Run Undo…	Kør fortryd…
+	Apply…	Anvend…
+	Undo…	Fortryd…
+	Undo plan	Fortrydelsesplan
+	Plan	Plan
+	Nothing to do.	Intet at gøre.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU mangler en gruppe eller driver: åbn Systemindstillinger (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installér VA-API-driveren eller ret GPU-adgangen: Systemindstillinger (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	En GPU eller NPU kan ikke åbnes: et gruppemedlemskab mangler (Systemindstillinger (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installerer ikke drivere fra GPU-producenter. Gruppemedlemskab og VA-API-driveren rettes under Systemindstillinger (root).
+	CPU	CPU
+	Decoded frames: {budget}	Afkodede billeder: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Drivere
+	Every job runs here	Alle job kører her
+	Hardware Overview…	Hardwareoversigt…
+	Kernel driver: {driver}	Kernedriver: {driver}
+	Log out and in again for the GPU group to take effect.	Log ud og ind igen, for at GPU-gruppen træder i kraft.
+	No GPU or NPU: everything runs on the CPU.	Ingen GPU eller NPU: alt kører på CPU'en.
+	No audio output: playback is silent.	Ingen lydudgang: afspilningen er lydløs.
+	No component.	Ingen komponent.
+	No control surface connected.	Ingen kontrolflade tilsluttet.
+	No device found.	Ingen enhed fundet.
+	No hardware decoder ({reason}).	Ingen hardwaredekoder ({reason}).
+	No kernel driver is bound to this device.	Ingen kernedriver er bundet til denne enhed.
+	Nothing to report.	Intet at rapportere.
+	Open…	Åbn…
+	Overview	Oversigt
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Skrivebeskyttet: maskinens hardwaretilstand med ét blik. Hver række åbner sin egen side.
+	Software decoding only	Kun softwareafkodning
+	The processor	Processoren
+	{count} device(s) connected	{count} enhed(er) tilsluttet
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} udgang(e), {inputs} indgang(e)
+	no driver	ingen driver
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} skærmpixel(er)
+	Auto-save	Automatisk gemning
+	CFA4 keeps none of its files here.	CFA4 gemmer ingen af sine filer her.
+	CFA4 warns below {size} free.	CFA4 advarer under {size} ledig plads.
+	CFA4's own display settings are on the Color page.	CFA4's egne skærmindstillinger findes på siden Farve.
+	Color management	Farvestyring
+	Display {n}	Skærm {n}
+	Displays	Skærme
+	Displays…	Skærme…
+	File system	Filsystem
+	Free	Ledig
+	Full-screen playback	Afspilning i fuld skærm
+	Low on space: {free} free on {root}.	Lidt plads: {free} ledig på {root}.
+	Manufacturer	Producent
+	Media cache	Mediecache
+	Media cache database	Mediecachens database
+	Monitor pixels	Monitorpixels
+	Mount point	Monteringspunkt
+	No file system found.	Intet filsystem fundet.
+	Not known	Ukendt
+	Open project	Åbent projekt
+	Physical size	Fysisk størrelse
+	Pixel density	Pixeltæthed
+	Primary	Primær
+	Read-only	Skrivebeskyttet
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Skrivebeskyttet: de skærme, systemet rapporterer. CFA4 ændrer ingen skærmindstillinger her.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Skrivebeskyttet: de monterede filsystemer, og hvor CFA4 gemmer sine filer. CFA4 ændrer intet på diskene her.
+	Reading the displays failed: {error}	Kunne ikke læse skærmene: {error}
+	Reading the mounted file systems failed: {error}	Kunne ikke læse de monterede filsystemer: {error}
+	Refresh rate	Opdateringshastighed
+	Resolution	Opløsning
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Mindre end {w} × {h}
+	Storage Devices	Lagerenheder
+	Storage Devices…	Lagerenheder…
+	Suitable	Egnet
+	The display is gone.	Skærmen er ikke længere tilsluttet.
+	The file system is gone.	Filsystemet er ikke længere monteret.
+	The media cache disk is read-only.	Mediecachens disk er skrivebeskyttet.
+	The system reports no display.	Systemet rapporterer ingen skærm.
+	This file system is read-only: CFA4 cannot write its files here.	Dette filsystem er skrivebeskyttet: CFA4 kan ikke skrive sine filer her.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hvor mediecachen ligger, og hvor stor den må blive, indstilles på siden Mediecache.
+	read-only	skrivebeskyttet
+	{count} display(s) found	{count} skærm(e) fundet
+	{count} display(s), primary: {name}	{count} skærm(e), primær: {name}
+	{count} file system(s)	{count} filsystem(er)
+	{count} file system(s) found	{count} filsystem(er) fundet
+	{free} free on the media cache disk	{free} ledig på mediecachens disk
+	{size} free	{size} ledig
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: den skærm, vinduet er på. En skærm, der ikke er tilsluttet, tæller som Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB eller {percent} % af disken, alt efter hvad der er størst.
+	Full-screen playback display:	Skærm til afspilning i fuld skærm:
+	Warn when free space is below:	Advar, når ledig plads er under:
+	{name} (not connected)	{name} (ikke tilsluttet)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Bag
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 optager endnu ikke fra kameraer: optagelse kommer med Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importerer intet af sig selv: vælg klippene i mediebrowseren.
+	Camera clips (CLIP)	Kameraklip (CLIP)
+	Camera folders	Kameramapper
+	Cameras & Card Readers	Kameraer og kortlæsere
+	Cameras & Card Readers…	Kameraer og kortlæsere…
+	External	Ekstern
+	Front	Front
+	No camera, capture card or camera card found.	Intet kamera, optagekort eller kamerakort fundet.
+	Open in Media Browser	Åbn i mediebrowseren
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- og videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Skrivebeskyttet: de kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 åbner intet kamera her.
+	Reading the cameras failed: {error}	Kunne ikke læse kameraerne: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Enheden er ikke længere tilsluttet.
+	The system reports no format.	Systemet rapporterer intet format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(er), {cards} kamerakort
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(er), {cards} kamerakort fundet
+	{cards} camera card(s) found	{cards} kamerakort fundet
+	{count} clip or photo file(s), {size}	{count} klip- eller fotofil(er), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knapper
+	Drawing Tablets	Tegneplader
+	Drawing Tablets…	Tegneplader…
+	Eraser	Viskelæder
+	Hover	Svæv
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- og styreenheder
+	MIDI & Control Devices…	MIDI- og styreenheder…
+	MIDI Timecode input	MIDI-tidskodeindgang
+	MIDI Timecode output	MIDI-tidskodeudgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Ingen MIDI- eller styreenhed fundet.
+	No drawing tablet found.	Ingen tegneplade fundet.
+	Pen	Pen
+	Pressure	Tryk
+	Puck (tablet mouse)	Puck (pladens mus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Skrivebeskyttet: de MIDI-controllere, jog/shuttle-enheder og MIDI-tidskodeporte, CFA4 fandt. De indstilles på siderne Kontroloverflader og Tidskodesynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Skrivebeskyttet: de penne, airbrushes og plade-pucks, systemet rapporterer. Under Wayland vises en plade nogle gange først, når pennen rører den første gang.
+	Reading the input devices failed: {error}	Kunne ikke læse inputenhederne: {error}
+	Receives	Modtager
+	Seat	Sæde
+	Sends	Sender
+	System ID	System-id
+	Tangential pressure	Tangentielt tryk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Trykkurven og penneknapperne er systemindstillinger. Ingen CFA4-funktion bruger endnu en pen, så der er intet at indstille her.
+	This device is set up on its own page.	Denne enhed indstilles på sin egen side.
+	Tilt (X/Y)	Hældning (X/Y)
+	Timecode Sync…	Tidskodesynkronisering…
+	USB ID	USB-id
+	{count} control device(s) found	{count} styreenhed(er) fundet
+	{count} tablet device(s)	{count} pladeenhed(er)
+	{count} tablet device(s) found	{count} pladeenhed(er) fundet
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort indsat: {name}
+	Nothing	Intet
+	Notify	Giv besked
+	Open the Media Browser	Åbn mediebrowseren
+	When a camera card is inserted:	Når et kamerakort indsættes:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tilgængelig som filer
+	No access	Ingen adgang
+	No access to {name}	Ingen adgang til {name}
+	Product	Produkt
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Læsning af USB-enhederne mislykkedes: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har ikke monteret den som filer; på GNOME-baserede skriveborde monteres den, når filhåndteringen åbnes.
+	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
+	USB device {id}	USB-enhed {id}
+	USB ids	USB-id'er
+	User access	Brugeradgang
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ikke adgang til {node}. Udev-reglen, der giver den, følger med distributionens pakke {package}; tag enheden ud og sæt den i igen efter installationen.
+	{count} USB camera(s) or phone(s) found	{count} USB-kamera(er) eller telefon(er) fundet
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baseret på brugerrapporter, ikke på en måling af netop dette kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerer ikke dette. Det er et kernemodul, der ændrer systemstarten, kun til NVIDIA, under GPL-2.0-only.
+	Experimental	Eksperimentel
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad for GPU Unlock under Systemindstillinger (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokeret af hardwaren
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bærbar GPU: oplåsningen kan gå tabt, når maskinen slukker GPU'en ved inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU fundet.
+	Not supported	Understøttes ikke
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Står ikke på nogen upstream-liste. Professionelle kort (RTX A-serien, datacenter) kører allerede med fuld tensorhastighed: der er intet at låse op.
+	Partly works, not installable	Virker delvist, kan ikke installeres
+	Reported	Rapporteret
+	Snapshot of {date}: {sources}	Øjebliksbillede fra {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kilde: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulet accepterer dette kort, men der findes ingen måling eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream tillader det kun med sin egen kontakt ({switch}) og kortets nøjagtige PCI-adresse.
+	The upstream measured this exact card, stock and unlocked.	Upstream har målt netop dette kort, fabriksindstillet og oplåst.
+	Untested	Ikke testet
+	Upstream installation guides:	Installationsvejledninger fra upstream:
+	Upstream measurement	Upstream-måling
+	Watch list (not installable):	Overvågningsliste (kan ikke installeres):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardindgangen {name} er ikke tilsluttet: optager fra systemets standard.
+	Input	Indgang
+	Input level: peak {peak}, RMS {rms}	Indgangsniveau: top {peak}, RMS {rms}
+	Last detected: {time}	Sidst registreret: {time}
+	Measuring {name} for 3 seconds…	Måler {name} i 3 sekunder…
+	More than two output channels	Mere end to udgangskanaler
+	No audio device found: playback is silent.	Ingen lydenhed fundet: afspilningen er lydløs.
+	No connected device to test.	Ingen tilsluttet enhed at teste.
+	None found	Ingen fundet
+	Not connected now. The setting is kept; the system default plays until it is back.	Ikke tilsluttet nu. Indstillingen bevares; systemets standard spiller, indtil enheden er tilbage.
+	Playback at 48 kHz, stereo, float	Afspilning ved 48 kHz, stereo, flydende komma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Afspilningen følger mediets samplingsfrekvens; bufferen følger lydserveren.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-tone ved −18 dBFS på {name}: venstre på udgang {l}, derefter højre på udgang {r}.
+	Preferred format	Foretrukket format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-reserve (PipeWire kan ikke starte her)
+	Reading the audio devices failed: {error}	Læsning af lydenhederne mislykkedes: {error}
+	Recording	Optagelse
+	Sample formats	Sampleformater
+	Sample rate	Samplingsfrekvens
+	Sound server: {server}	Lydserver: {server}
+	Stop playback to test a device.	Stop afspilningen for at teste en enhed.
+	Test Audio Device	Test lydenhed
+	The device could not be opened.	Enheden kunne ikke åbnes.
+	The device does not record float samples.	Enheden optager ikke samples med flydende komma.
+	The device does not take 48 kHz float.	Enheden modtager ikke 48 kHz med flydende komma.
+	The test failed: {error}	Testen mislykkedes: {error}
+	offline	ikke tilsluttet
+	system default	systemets standard
+	used by CFA4	bruges af CFA4
+	{name} is not connected: the system default is used.	{name} er ikke tilsluttet: systemets standard bruges.
+	{outputs} output(s), {inputs} input(s) found	{outputs} udgang(e), {inputs} indgang(e) fundet
+# CFA4-SETTINGS-HW-008 N
+	Available	Tilgængelig
+	Compressed RAM (zram)	Komprimeret RAM (zram)
+	Could not be read	Kunne ikke læses
+	Decoded frames held by CFA4	Afkodede billeder, som CFA4 holder
+	Memory limit (control group)	Hukommelsesgrænse (kontrolgruppe)
+	Reading the memory failed: {error}	Læsning af hukommelsen mislykkedes: {error}
+	System memory	Systemhukommelse
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Billedcachen ({budget}) er større end hukommelsesgrænsen for CFA4's kontrolgruppe ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Billedcachen ({budget}) er mere end halvdelen af den tilgængelige hukommelse ({available}).
+	Total	I alt
+	{free} free of {total}	{free} ledig af {total}
+	{stored} stored	{stored} lagret
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tilgængelig; billedcache {budget}
+	{used} of {budget}	{used} af {budget}

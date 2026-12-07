@@ -475,3 +475,22 @@ fn an_exhausted_id_space_is_refused_on_load() {
     p.next_id = Project::MAX_NEXT_ID;
     assert_eq!(decode(&encode(&p, false)).unwrap().project.next_id, Project::MAX_NEXT_ID, "the last usable next_id still opens");
 }
+
+/// Schema 17 (before CFA4-VIDEO-EXTERNAL-SOURCES-001 F1): no external-source records. The file opens,
+/// is upgraded to the current schema, and an empty `external` map writes no key.
+#[test]
+fn v17_minimal_loads_without_external_records() {
+    let l = decode(&fixture("v17-minimal.fcproj")).unwrap();
+    assert_eq!(l.schema_version, 17);
+    assert!(l.migrated());
+    let p = &l.project;
+    assert_eq!(p.name, "Before External Sources");
+    assert!(p.external.is_empty());
+    let bytes = encode(p, true);
+    let again = decode(&bytes).unwrap();
+    assert_eq!(again.schema_version, SCHEMA_VERSION);
+    const { assert!(SCHEMA_VERSION >= 18) };
+    assert_eq!(&again.project, p);
+    let doc: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+    assert!(doc["project"].get("external").is_none(), "an empty `external` writes no key");
+}
