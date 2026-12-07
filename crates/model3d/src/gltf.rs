@@ -1,19 +1,21 @@
 //! glTF 2.0 (JSON and GLB). Statistics come from accessor metadata (count, min, max), so the binary
 //! buffers are not read: a hostile buffer cannot hurt, and the project only needs the summary.
 
-use crate::{AnimationInfo, Camera, Dependency, Error, Format, IDENTITY, Limits, MeshInfo, Node, Projection, Scene3d, invalid};
+use crate::{AnimationInfo, Camera, Dependency, Error, Format, IDENTITY, Limits, MeshGeometry, MeshInfo, Node, Projection, Scene3d, invalid};
 use serde_json::Value;
+use std::path::Path;
 
 const GLB_MAGIC: &[u8; 4] = b"glTF";
 const CHUNK_JSON: u32 = 0x4E4F_534A;
+const CHUNK_BIN: u32 = 0x004E_4942;
 
 fn u32_at(b: &[u8], at: usize) -> Option<u32> {
     let s = b.get(at..at.checked_add(4)?)?;
     Some(u32::from_le_bytes([*s.first()?, *s.get(1)?, *s.get(2)?, *s.get(3)?]))
 }
 
-/// The JSON chunk of a GLB container.
-fn glb_json(bytes: &[u8]) -> Result<&[u8], Error> {
+/// The JSON chunk and the optional BIN chunk of a GLB container.
+fn glb_chunks(bytes: &[u8]) -> Result<(&[u8], Option<&[u8]>), Error> {
     let bad = |m: &str| invalid(Format::Glb, m);
     if bytes.get(0..4) != Some(&GLB_MAGIC[..]) {
         return Err(bad("missing glTF magic"));
@@ -35,7 +37,17 @@ fn glb_json(bytes: &[u8]) -> Result<&[u8], Error> {
     if end > total {
         return Err(bad("JSON chunk exceeds the file"));
     }
-    bytes.get(20..end).ok_or_else(|| bad("JSON chunk exceeds the file"))
+    let json = bytes.get(20..end).ok_or_else(|| bad("JSON chunk exceeds the file"))?;
+    // the next chunk, when it is the binary one
+    let next = end.checked_add(3).map(|e| e & !3).filter(|&e| e <= total);
+    let bin = next.and_then(|at| {
+        let l = u32_at(bytes, at)? as usize;
+        let k = u32_at(bytes, at.checked_add(4)?)?;
+        let from = at.checked_add(8)?;
+        let to = from.checked_add(l)?;
+        (k == CHUNK_BIN && to <= total).then(|| bytes.get(from..to)).flatten()
+    });
+    Ok((json, bin))
 }
 
 fn arr<'a>(v: &'a Value, key: &str) -> &'a [Value] {
@@ -129,8 +141,9 @@ fn check_count(what: &'static str, n: usize, limits: &Limits) -> Result<(), Erro
     if n > limits.max_items { Err(Error::TooLarge { what, limit: limits.max_items as u64 }) } else { Ok(()) }
 }
 
-pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits) -> Result<Scene3d, Error> {
-    let json_bytes = if format == Format::Glb { glb_json(bytes)? } else { bytes };
+/// `geo`: `Some(base_dir)` also reads the geometry (the folder external buffers are taken from).
+pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits, geo: Option<Option<&Path>>) -> Result<(Scene3d, Vec<MeshGeometry>), Error> {
+    let (json_bytes, glb_bin) = if format == Format::Glb { glb_chunks(bytes)? } else { (bytes, None) };
     let root: Value = serde_json::from_slice(json_bytes).map_err(|e| invalid(format, e.to_string()))?;
     if !root.is_object() {
         return Err(invalid(format, "top level is not an object"));
@@ -140,6 +153,7 @@ pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits) -> Result<Sce
         return Err(invalid(format, format!("asset.version is {version:?}, expected 2.x")));
     }
     let mut scene = Scene3d::new(format);
+    scene.copyright = root.get("asset").and_then(|a| a.get("copyright")).and_then(Value::as_str).map(|c| c.chars().take(4096).collect());
 
     for e in arr(&root, "extensionsRequired") {
         let name = e.as_str().unwrap_or("?");
@@ -291,5 +305,191 @@ pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits) -> Result<Sce
             }
         }
     }
-    Ok(scene)
+    let geometry = match geo {
+        Some(base) => {
+            let buffers = load_buffers(&root, glb_bin, base, limits, format)?;
+            let mut out = Vec::with_capacity(meshes.len());
+            for m in meshes {
+                out.push(mesh_geometry(m, accessors, &root, &buffers, limits, format)?);
+            }
+            out
+        }
+        None => Vec::new(),
+    };
+    Ok((scene, geometry))
+}
+
+fn b64(s: &str) -> Option<Vec<u8>> {
+    let mut out = Vec::with_capacity(s.len() / 4 * 3);
+    let (mut acc, mut bits) = (0u32, 0u32);
+    for c in s.bytes() {
+        let v = match c {
+            b'A'..=b'Z' => c - b'A',
+            b'a'..=b'z' => c - b'a' + 26,
+            b'0'..=b'9' => c - b'0' + 52,
+            b'+' | b'-' => 62,
+            b'/' | b'_' => 63,
+            b'=' | b'\n' | b'\r' => continue,
+            _ => return None,
+        };
+        acc = (acc << 6) | u32::from(v);
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+            acc &= (1 << bits) - 1;
+        }
+    }
+    Some(out)
+}
+
+/// The bytes of every buffer: the GLB BIN chunk, a data URI or a file next to the asset.
+fn load_buffers(root: &Value, glb_bin: Option<&[u8]>, base: Option<&Path>, limits: &Limits, format: Format) -> Result<Vec<Vec<u8>>, Error> {
+    let mut out = Vec::new();
+    for (i, b) in arr(root, "buffers").iter().enumerate() {
+        let data = match b.get("uri").and_then(Value::as_str) {
+            None => glb_bin.map(<[u8]>::to_vec).filter(|_| i == 0).ok_or_else(|| invalid(format, "buffer without uri and no GLB binary chunk"))?,
+            Some(u) if u.starts_with("data:") => {
+                let (_, payload) = u.split_once(";base64,").ok_or_else(|| invalid(format, "only base64 data URIs are supported"))?;
+                b64(payload).ok_or_else(|| invalid(format, "bad base64 in a data URI"))?
+            }
+            Some(u) => {
+                let dir = base.ok_or_else(|| invalid(format, "an external buffer needs the asset's folder"))?;
+                let path = crate::deps::safe_join(dir, u).ok_or_else(|| invalid(format, format!("buffer path {u:?} leaves the asset folder")))?;
+                let meta = std::fs::metadata(&path).map_err(|e| Error::Io { path: path.display().to_string(), msg: e.to_string() })?;
+                if meta.len() > limits.max_bytes {
+                    return Err(Error::TooLarge { what: "buffer", limit: limits.max_bytes });
+                }
+                std::fs::read(&path).map_err(|e| Error::Io { path: path.display().to_string(), msg: e.to_string() })?
+            }
+        };
+        if data.len() as u64 > limits.max_bytes {
+            return Err(Error::TooLarge { what: "buffer", limit: limits.max_bytes });
+        }
+        out.push(data);
+    }
+    Ok(out)
+}
+
+/// The byte range of accessor `a` elements: `(slice, stride, count)`.
+fn accessor_bytes<'a>(
+    root: &Value,
+    buffers: &'a [Vec<u8>],
+    a: usize,
+    comps: usize,
+    comp_size: usize,
+    format: Format,
+) -> Result<(&'a [u8], usize, usize), Error> {
+    let bad = |m: &str| invalid(format, format!("accessor {a}: {m}"));
+    let acc = arr(root, "accessors").get(a).ok_or_else(|| bad("missing"))?;
+    if acc.get("sparse").is_some() {
+        return Err(bad("sparse accessors are not supported"));
+    }
+    let count = idx(acc, "count").ok_or_else(|| bad("no count"))?;
+    let view = arr(root, "bufferViews").get(idx(acc, "bufferView").ok_or_else(|| bad("no bufferView"))?).ok_or_else(|| bad("bad bufferView"))?;
+    let buf = buffers.get(idx(view, "buffer").ok_or_else(|| bad("view has no buffer"))?).ok_or_else(|| bad("bad buffer"))?;
+    let elem = comps.checked_mul(comp_size).ok_or_else(|| bad("size overflow"))?;
+    let stride = idx(view, "byteStride").unwrap_or(elem);
+    if stride < elem || stride > 252 {
+        return Err(bad("bad byteStride"));
+    }
+    let start = idx(view, "byteOffset").unwrap_or(0).checked_add(idx(acc, "byteOffset").unwrap_or(0)).ok_or_else(|| bad("offset overflow"))?;
+    let used = if count == 0 { 0 } else { (count - 1).checked_mul(stride).and_then(|v| v.checked_add(elem)).ok_or_else(|| bad("size overflow"))? };
+    let end = start.checked_add(used).ok_or_else(|| bad("size overflow"))?;
+    let view_end = idx(view, "byteOffset").unwrap_or(0).saturating_add(idx(view, "byteLength").unwrap_or(usize::MAX));
+    if end > buf.len() || end > view_end {
+        return Err(bad("reads past the end of its buffer"));
+    }
+    Ok((buf.get(start..end).ok_or_else(|| bad("range"))?, stride, count))
+}
+
+fn read_positions(root: &Value, buffers: &[Vec<u8>], a: usize, limits: &Limits, format: Format) -> Result<Vec<[f32; 3]>, Error> {
+    let acc = arr(root, "accessors").get(a).ok_or_else(|| invalid(format, "missing position accessor"))?;
+    if acc.get("type").and_then(Value::as_str) != Some("VEC3") || idx(acc, "componentType") != Some(5126) {
+        return Err(invalid(format, format!("accessor {a}: positions must be float VEC3 (quantized positions are not supported)")));
+    }
+    let (data, stride, count) = accessor_bytes(root, buffers, a, 3, 4, format)?;
+    if (count as u64).saturating_mul(12) > limits.max_bytes {
+        return Err(Error::TooLarge { what: "vertex data", limit: limits.max_bytes });
+    }
+    let f = |at: usize| data.get(at..at + 4).map(|s| f32::from_le_bytes([s[0], s[1], s[2], s[3]]));
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let o = i * stride;
+        match (f(o), f(o + 4), f(o + 8)) {
+            (Some(x), Some(y), Some(z)) if x.is_finite() && y.is_finite() && z.is_finite() => out.push([x, y, z]),
+            _ => return Err(invalid(format, format!("accessor {a}: a non-finite position"))),
+        }
+    }
+    Ok(out)
+}
+
+fn read_indices(root: &Value, buffers: &[Vec<u8>], a: usize, limits: &Limits, format: Format) -> Result<Vec<u32>, Error> {
+    let acc = arr(root, "accessors").get(a).ok_or_else(|| invalid(format, "missing index accessor"))?;
+    let size = match idx(acc, "componentType") {
+        Some(5121) => 1,
+        Some(5123) => 2,
+        Some(5125) => 4,
+        _ => return Err(invalid(format, format!("accessor {a}: bad index component type"))),
+    };
+    if acc.get("type").and_then(Value::as_str) != Some("SCALAR") {
+        return Err(invalid(format, format!("accessor {a}: indices must be SCALAR")));
+    }
+    let (data, stride, count) = accessor_bytes(root, buffers, a, 1, size, format)?;
+    if (count as u64).saturating_mul(4) > limits.max_bytes {
+        return Err(Error::TooLarge { what: "index data", limit: limits.max_bytes });
+    }
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let s = data.get(i * stride..i * stride + size).ok_or_else(|| invalid(format, "index out of the buffer"))?;
+        out.push(match size {
+            1 => u32::from(s[0]),
+            2 => u32::from(u16::from_le_bytes([s[0], s[1]])),
+            _ => u32::from_le_bytes([s[0], s[1], s[2], s[3]]),
+        });
+    }
+    Ok(out)
+}
+
+/// All triangle primitives of one mesh merged into one position list and one triangle list.
+fn mesh_geometry(m: &Value, _accessors: &[Value], root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: Format) -> Result<MeshGeometry, Error> {
+    let mut g = MeshGeometry::default();
+    for p in arr(m, "primitives") {
+        let mode = p.get("mode").and_then(Value::as_u64).unwrap_or(4);
+        if !(4..=6).contains(&mode) {
+            continue;
+        }
+        let Some(pos) = p.get("attributes").and_then(|a| idx(a, "POSITION")) else { continue };
+        let positions = read_positions(root, buffers, pos, limits, format)?;
+        let list = match idx(p, "indices") {
+            Some(i) => read_indices(root, buffers, i, limits, format)?,
+            None => (0..positions.len() as u32).collect(),
+        };
+        if list.iter().any(|&i| i as usize >= positions.len()) {
+            return Err(invalid(format, "an index points past the vertices"));
+        }
+        let base = g.positions.len() as u32;
+        let mut tri: Vec<u32> = Vec::new();
+        match mode {
+            4 => tri.extend(list.chunks_exact(3).flatten()),
+            5 => {
+                for k in 0..list.len().saturating_sub(2) {
+                    let (a, b, c) = (list[k], list[k + 1], list[k + 2]);
+                    if k % 2 == 0 { tri.extend([a, b, c]) } else { tri.extend([b, a, c]) }
+                }
+            }
+            _ => {
+                for k in 1..list.len().saturating_sub(1) {
+                    tri.extend([list[0], list[k], list[k + 1]]);
+                }
+            }
+        }
+        let next = (g.positions.len() as u64).saturating_add(positions.len() as u64);
+        if next > u64::from(u32::MAX) || next.saturating_mul(12) > limits.max_bytes {
+            return Err(Error::TooLarge { what: "vertex data", limit: limits.max_bytes });
+        }
+        g.indices.extend(tri.iter().map(|i| i + base));
+        g.positions.extend(positions);
+    }
+    Ok(g)
 }

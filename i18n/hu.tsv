@@ -5581,3 +5581,11 @@ export.summary	Low	alacsony
 	Foreground Recovery	Előtér helyreállítása
 	Spill Compensation	Szóródás kompenzálása
 	Translucent Screen Key	Áttetsző képernyőkulcs
+	Folder…	Mappa…
+	File name:	Fájlnév:
+	Replace files that exist	Meglévő fájlok cseréje
+	Show report	Jelentés megjelenítése
+	Not carried into the exported file:	A kiírt fájlba nem kerül át:
+	Nothing is lost.	Nem vész el semmi.
+	Read the report, then press Export.	Olvasd el a jelentést, majd nyomd meg az Exportálás gombot.
+	Written: {files}	Kiírva: {files}

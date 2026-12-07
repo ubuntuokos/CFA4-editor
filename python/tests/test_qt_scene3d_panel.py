@@ -59,6 +59,12 @@ class FakeEngine:
                 if on_error:
                     on_error("the file differs from the one imported (SHA-256)")
                 return 0
+        elif command == "scene3d.export":
+            reply = {
+                "written": bool(p.get("accept")),
+                "loss": [{"code": "units", "detail": "no unit is stored"}],
+                "files": ["/o/ship.stl"],
+            }
         elif command == "scene3d.remove":
             self.assets.clear()
         if on_reply:
@@ -125,3 +131,27 @@ def test_relink_needs_consent_and_remove_clears(app: Any, win: FakeWindow) -> No
     assert win.engine.calls[-1] == ("scene3d.relink", {"id": 5, "path": "/y/other.gltf"})
     d.run_remove()
     assert d.assets.count() == 0 and not d.hint.isHidden()
+
+
+def test_export_needs_the_report_for_the_same_settings(app: Any, win: FakeWindow) -> None:
+    d = open_scene3d(win)
+    d.run_import("/x/ship.gltf")
+    dlg = d.open_export()
+    assert dlg is not None
+    dlg.set_ui_state({"format": "stl", "folder": "/o", "overwrite": True})
+    assert not dlg.export_button.isEnabled(), "no report shown yet"
+    dlg.run_export()
+    assert not [c for c in win.engine.calls if c[0] == "scene3d.export"], "nothing is sent without the report"
+    dlg.show_report()
+    assert win.engine.calls[-1] == (
+        "scene3d.export",
+        {"id": 5, "format": "stl", "dir": "/o", "name": "ship", "overwrite": True},
+    )
+    assert dlg.ui_state()["report"] == ["no unit is stored"] and dlg.export_button.isEnabled()
+    dlg.set_ui_state({"format": "obj"})
+    assert not dlg.export_button.isEnabled(), "other settings need their own report"
+    dlg.set_ui_state({"format": "stl"})
+    dlg.show_report()
+    dlg.run_export()
+    assert win.engine.calls[-1][1]["accept"] is True
+    assert "/o/ship.stl" in dlg.status.text()
