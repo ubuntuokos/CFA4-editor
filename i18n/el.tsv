@@ -5424,3 +5424,17 @@ export.summary	Low	χαμηλή
 	Notify	Ειδοποίηση
 	Open the Media Browser	Άνοιγμα του προγράμματος περιήγησης πολυμέσων
 	When a camera card is inserted:	Όταν τοποθετείται κάρτα κάμερας:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Διαθέσιμο ως αρχεία
+	No access	Χωρίς πρόσβαση
+	No access to {name}	Χωρίς πρόσβαση στο {name}
+	Product	Προϊόν
+	Protocol	Πρωτόκολλο
+	Reading the USB devices failed: {error}	Η ανάγνωση των συσκευών USB απέτυχε: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν το προσάρτησε ως αρχεία· στα περιβάλλοντα που βασίζονται στο GNOME, το άνοιγμα της διαχείρισης αρχείων το προσαρτά.
+	USB camera / phone (PTP/MTP)	Κάμερα / τηλέφωνο USB (PTP/MTP)
+	USB device {id}	Συσκευή USB {id}
+	USB ids	Αναγνωριστικά USB
+	User access	Πρόσβαση χρήστη
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Δεν έχετε πρόσβαση στο {node}. Ο κανόνας udev που τη δίνει έρχεται με το πακέτο {package} της διανομής· μετά την εγκατάσταση, αποσυνδέστε τη συσκευή και συνδέστε την ξανά.
+	{count} USB camera(s) or phone(s) found	Βρέθηκαν κάμερες ή τηλέφωνα USB: {count}

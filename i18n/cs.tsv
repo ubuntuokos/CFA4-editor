@@ -5422,3 +5422,17 @@ export.summary	Low	nízká
 	Notify	Upozornit
 	Open the Media Browser	Otevřít prohlížeč médií
 	When a camera card is inserted:	Po vložení karty kamery:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostupné jako soubory
+	No access	Bez přístupu
+	No access to {name}	Bez přístupu k {name}
+	Product	Produkt
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Čtení zařízení USB selhalo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systém jej nepřipojil jako soubory; v prostředích založených na GNOME jej připojí otevření správce souborů.
+	USB camera / phone (PTP/MTP)	USB fotoaparát / telefon (PTP/MTP)
+	USB device {id}	Zařízení USB {id}
+	USB ids	Identifikátory USB
+	User access	Přístup uživatele
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	K {node} nemáte přístup. Pravidlo udev, které jej uděluje, přináší balíček distribuce {package}; po jeho instalaci zařízení odpojte a znovu připojte.
+	{count} USB camera(s) or phone(s) found	Nalezené USB fotoaparáty nebo telefony: {count}

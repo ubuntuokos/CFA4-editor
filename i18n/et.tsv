@@ -5424,3 +5424,17 @@ export.summary	Low	madal
 	Notify	Teavita
 	Open the Media Browser	Ava meediabrauser
 	When a camera card is inserted:	Kaamerakaardi sisestamisel:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Saadaval failidena
+	No access	Juurdepääs puudub
+	No access to {name}	Juurdepääs puudub: {name}
+	Product	Toode
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	USB-seadmete lugemine nurjus: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem pole seda failidena haakinud; GNOME-põhistel töölaudadel haagib selle failihalduri avamine.
+	USB camera / phone (PTP/MTP)	USB-kaamera / telefon (PTP/MTP)
+	USB device {id}	USB-seade {id}
+	USB ids	USB-tunnused
+	User access	Kasutaja juurdepääs
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sul pole juurdepääsu seadmele {node}. Seda andev udev-reegel tuleb distributsiooni paketiga {package}; pärast paigaldamist ühenda seade lahti ja uuesti.
+	{count} USB camera(s) or phone(s) found	Leitud USB-kaameraid või telefone: {count}

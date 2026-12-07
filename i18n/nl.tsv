@@ -5422,3 +5422,17 @@ export.summary	Low	laag
 	Notify	Melden
 	Open the Media Browser	De mediabrowser openen
 	When a camera card is inserted:	Als een camerakaart wordt geplaatst:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Beschikbaar als bestanden
+	No access	Geen toegang
+	No access to {name}	Geen toegang tot {name}
+	Product	Product
+	Protocol	Protocol
+	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
+	USB device {id}	USB-apparaat {id}
+	USB ids	USB-id's
+	User access	Gebruikerstoegang
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Je hebt geen toegang tot {node}. De udev-regel die toegang geeft, komt met het pakket {package} van de distributie; koppel het apparaat na de installatie los en sluit het opnieuw aan.
+	{count} USB camera(s) or phone(s) found	{count} USB-camera('s) of telefoon(s) gevonden

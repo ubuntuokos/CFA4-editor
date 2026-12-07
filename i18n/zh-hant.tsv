@@ -5421,3 +5421,17 @@ export.summary	Low	低
 	Notify	通知
 	Open the Media Browser	開啟媒體瀏覽器
 	When a camera card is inserted:	插入相機記憶卡時：
+# CFA4-SETTINGS-HW-006 K
+	Available as files	可作為檔案存取
+	No access	無存取權限
+	No access to {name}	無權存取 {name}
+	Product	產品
+	Protocol	協定
+	Reading the USB devices failed: {error}	讀取 USB 裝置失敗：{error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系統尚未將其掛載為檔案；在基於 GNOME 的桌面上，開啟檔案管理員即可掛載。
+	USB camera / phone (PTP/MTP)	USB 相機 / 手機 (PTP/MTP)
+	USB device {id}	USB 裝置 {id}
+	USB ids	USB ID
+	User access	使用者存取權限
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	您沒有 {node} 的存取權限。授予權限的 udev 規則由發行版的 {package} 套件提供；安裝後請拔下裝置再重新插入。
+	{count} USB camera(s) or phone(s) found	找到 {count} 台 USB 相機或手機

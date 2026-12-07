@@ -5454,3 +5454,17 @@ export.summary	Low	alacsony
 	Notify	Értesítés
 	Open the Media Browser	A Médiaböngésző megnyitása
 	When a camera card is inserted:	Kamerakártya behelyezésekor:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Fájlként elérhető
+	No access	Nincs hozzáférés
+	No access to {name}	Nincs hozzáférés: {name}
+	Product	Termék
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
+	USB device {id}	USB-eszköz: {id}
+	USB ids	USB-azonosítók
+	User access	Felhasználói hozzáférés
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nincs hozzáférésed ehhez: {node}. A hozzáférést adó udev-szabályt a terjesztés {package} csomagja adja; telepítése után húzd ki, majd dugd vissza az eszközt.
+	{count} USB camera(s) or phone(s) found	{count} USB-fényképezőgép vagy telefon található

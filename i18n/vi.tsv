@@ -5422,3 +5422,17 @@ export.summary	Low	thấp
 	Notify	Thông báo
 	Open the Media Browser	Mở Trình duyệt phương tiện
 	When a camera card is inserted:	Khi lắp thẻ máy quay:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Có sẵn dưới dạng tệp
+	No access	Không có quyền truy cập
+	No access to {name}	Không có quyền truy cập {name}
+	Product	Sản phẩm
+	Protocol	Giao thức
+	Reading the USB devices failed: {error}	Không đọc được thiết bị USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	USB camera / phone (PTP/MTP)	Máy ảnh / điện thoại USB (PTP/MTP)
+	USB device {id}	Thiết bị USB {id}
+	USB ids	Mã USB
+	User access	Quyền truy cập của người dùng
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Bạn không có quyền truy cập {node}. Quy tắc udev cấp quyền này đi kèm gói {package} của bản phân phối; sau khi cài đặt, hãy rút thiết bị ra và cắm lại.
+	{count} USB camera(s) or phone(s) found	Tìm thấy {count} máy ảnh hoặc điện thoại USB
