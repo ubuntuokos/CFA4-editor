@@ -565,6 +565,7 @@ graph LR
 | `cfa4-gpu/lib.rs` | `cfa4-render` | `Blend`, `plan` |
 | `cfa4-gpu/lut.rs` | `cfa4-color` | `Lut3d` |
 | `cfa4-gpu/mask.rs` | `cfa4-render` | `mask` |
+| `cfa4-gpu/objmask.rs` | `cfa4-render` | `mask` |
 | `cfa4-gpu/shared.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-gpu/shared.rs` | `cfa4-frame` | `Chroma`, `biplanar`, `gpu` |
 | `cfa4-gpu/shared.rs` | `cfa4-time` | `Tick` |
@@ -890,7 +891,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 725 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 726 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

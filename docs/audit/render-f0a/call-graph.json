@@ -4660,6 +4660,13 @@
    "class": "other",
    "crate": "cfa4-gpu",
    "kind": "struct",
+   "module": "objmask.rs",
+   "name": "GpuObjectMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
    "module": "shared.rs",
    "name": "SharedBiplanar"
   },
@@ -12983,6 +12990,11 @@
   },
   {
    "from": "cfa4-gpu/mask.rs",
+   "item": "mask",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/objmask.rs",
    "item": "mask",
    "to": "cfa4-render"
   },
