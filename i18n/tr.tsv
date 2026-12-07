@@ -5006,6 +5006,8 @@ export.summary	Low	düşük
 	Trail	İz
 	Use gestures in the window	Pencerede hareketleri kullan
 	DVD-Video folder (VIDEO_TS)	DVD-Video klasörü (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc klasörü (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc klasörü
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video klasörü (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfik, 6 Mbps, GOP 15, AC-3 192 kbps, bölümler dizinin Bölüm işaretçilerinden
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5171,6 +5173,68 @@ export.summary	Low	düşük
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bit DSD, 2,8224 MHz (SACD hızı)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Yumuşak (23,976 kare/sn film)
+	DVD menu	DVD menüsü
+	Menu title	Menü başlığı
+	Chapter menu	Bölüm menüsü
+	System	Sistem
+	Locations	Konumlar
+	External Programs	Harici Programlar
+	Projects start in	Projeler şurada açılır
+	Projects folder	Proje klasörü
+	Import starts in	İçe aktarma şurada başlar
+	Import folder	İçe aktarma klasörü
+	Export starts in	Dışa aktarma şurada başlar
+	Export folder	Dışa aktarma klasörü
+	Capture folder	Kayıt klasörü
+	Temporary files folder	Geçici dosyalar klasörü
+	Last used folder	Son kullanılan klasör
+	Pinned folder	Sabitlenmiş klasör
+	Next to the project	Projenin yanında
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Boş klasör varsayılan anlamına gelir: kayıtlar için projenin yanı, geçici dosyalar için önbellek klasörü.
+	Image editor	Görüntü düzenleyici
+	Audio editor	Ses düzenleyici
+	Animation editor	Animasyon düzenleyici
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Orijinali Düzenle, dosyayı türüne uygun programla açar. Boş yol, sistemin varsayılan programı anlamına gelir.
+	System default	Sistem varsayılanı
+	Find in PATH	PATH içinde ara
+	Choose a program	Program seç
+	Not found	Bulunamadı
+	Found	Bulundu
+	This folder does not exist; the dialog starts in its own folder.	Bu klasör yok; iletişim kutusu kendi klasöründe başlar.
+	Project Defaults	Proje varsayılanları
+	New sequence preset	Yeni dizi ön ayarı
+	Audio sample rate (Hz)	Ses örnekleme hızı (Hz)
+	Master channels	Ana kanallar
+	Video tracks	Video izleri
+	Audio tracks	Ses izleri
+	Preview codec	Önizleme codec’i
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Yeni bir dizi bu değerlerle başlar. Mevcut diziler ve açılan proje dosyaları değişmez.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Aksiyon
 	Add Genre…	Tür Ekle…

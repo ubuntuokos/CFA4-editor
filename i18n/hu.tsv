@@ -2189,6 +2189,8 @@
 	Chroma	Króma
 	Elementary Stream (.m2v, no audio)	Elemi folyam (.m2v, hang nélkül)
 	DVD-Video folder (VIDEO_TS)	DVD-Video mappa (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc mappa (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc mappa
 	Key Frame Distance	Kulcskockák távolsága
 	None (I and P only)	Nincs (csak I és P)
 	Off (target bitrate)	Ki (célbitráta)
@@ -5176,6 +5178,68 @@ export.summary	Low	alacsony
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, sztereó 1 bites DSD 2,8224 MHz-en (SACD-frekvencia)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Lágy (23,976 kép/s-os film)
+	DVD menu	DVD-menü
+	Menu title	Menü címe
+	Chapter menu	Fejezetmenü
+	System	Rendszer
+	Locations	Helyek
+	External Programs	Külső programok
+	Projects start in	A projektek indulása innen
+	Projects folder	Projektek mappája
+	Import starts in	Az importálás indulása innen
+	Import folder	Importálási mappa
+	Export starts in	Az exportálás indulása innen
+	Export folder	Exportálási mappa
+	Capture folder	Felvételi mappa
+	Temporary files folder	Ideiglenes fájlok mappája
+	Last used folder	Legutóbb használt mappa
+	Pinned folder	Rögzített mappa
+	Next to the project	A projekt mellett
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Az üres mappa az alapértelmezést jelenti: a felvételeknél a projekt mellett, az ideiglenes fájloknál a gyorsítótár mappa.
+	Image editor	Képszerkesztő
+	Audio editor	Hangszerkesztő
+	Animation editor	Animációszerkesztő
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Az Eredeti szerkesztése a fájlt a típusának megfelelő programmal nyitja meg. Az üres útvonal a rendszer alapértelmezett programját jelenti.
+	System default	Rendszer-alapértelmezés
+	Find in PATH	Keresés a PATH-ban
+	Choose a program	Program kiválasztása
+	Not found	Nem található
+	Found	Megtalálva
+	This folder does not exist; the dialog starts in its own folder.	Ez a mappa nem létezik; a párbeszédablak a saját mappájából indul.
+	Project Defaults	Projekt-alapértelmezések
+	New sequence preset	Új szekvencia előbeállítása
+	Audio sample rate (Hz)	Hang mintavételi frekvenciája (Hz)
+	Master channels	Fő csatornák
+	Video tracks	Videósávok
+	Audio tracks	Hangsávok
+	Preview codec	Előnézeti kodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Az új szekvencia ezekkel az értékekkel indul. A meglévő szekvenciák és a megnyitott projektfájlok nem változnak.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Akció
 	Add Genre…	Műfaj hozzáadása…

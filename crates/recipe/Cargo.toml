@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-recipe"
+description = "CFA4 Recipe & Motion Engine core (layer L2): declarative recipe schema, parser, validator, versioned registry with search and duplicate detection; pure logic, no UI, no database"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }

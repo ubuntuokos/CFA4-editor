@@ -5008,6 +5008,8 @@ export.summary	Low	žema
 	Trail	Pėdsakas
 	Use gestures in the window	Naudoti gestus lange
 	DVD-Video folder (VIDEO_TS)	DVD-Video aplankas (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc aplankas (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc aplankas
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video aplankas (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfinis, 6 Mbps, GOP 15, AC-3 192 kbps, skyriai iš sekos skyrių žymeklių
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5173,6 +5175,68 @@ export.summary	Low	žema
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1 bito DSD 2,8224 MHz dažniu (SACD dažnis)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Minkštas (23,976 kadro/s filmas)
+	DVD menu	DVD meniu
+	Menu title	Meniu pavadinimas
+	Chapter menu	Skyrių meniu
+	System	Sistema
+	Locations	Vietos
+	External Programs	Išorinės programos
+	Projects start in	Projektai atidaromi
+	Projects folder	Projektų aplankas
+	Import starts in	Importavimas prasideda
+	Import folder	Importavimo aplankas
+	Export starts in	Eksportavimas prasideda
+	Export folder	Eksportavimo aplankas
+	Capture folder	Įrašymo aplankas
+	Temporary files folder	Laikinųjų failų aplankas
+	Last used folder	Paskutinį kartą naudotas aplankas
+	Pinned folder	Prisegtas aplankas
+	Next to the project	Šalia projekto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tuščias aplankas reiškia numatytąjį: šalia projekto įrašams, talpyklos aplankas laikiniesiems failams.
+	Image editor	Vaizdų redaktorius
+	Audio editor	Garso redaktorius
+	Animation editor	Animacijos redaktorius
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„Redaguoti originalą“ atidaro failą jo tipo programa. Tuščias kelias reiškia numatytąją sistemos programą.
+	System default	Sistemos numatytoji
+	Find in PATH	Ieškoti PATH
+	Choose a program	Pasirinkti programą
+	Not found	Nerasta
+	Found	Rasta
+	This folder does not exist; the dialog starts in its own folder.	Šio aplanko nėra; dialogo langas prasideda savo aplanke.
+	Project Defaults	Numatytieji projekto nustatymai
+	New sequence preset	Naujos sekos šablonas
+	Audio sample rate (Hz)	Garso diskretizavimo dažnis (Hz)
+	Master channels	Pagrindiniai kanalai
+	Video tracks	Vaizdo takeliai
+	Audio tracks	Garso takeliai
+	Preview codec	Peržiūros kodekas
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Nauja seka prasideda su šiomis reikšmėmis. Esamos sekos ir atidaryti projekto failai nesikeičia.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Veiksmo
 	Add Genre…	Pridėti žanrą…

@@ -96,6 +96,14 @@ pub type MuxResult<T> = std::result::Result<T, MuxError>;
 const PAT_PID: u16 = 0;
 const PMT_PID: u16 = 0x1000;
 const FIRST_ES_PID: u16 = 0x100;
+/// Blu-ray PIDs (BD-ROM Part 3): PMT, primary video, first primary audio.
+const BD_PMT_PID: u16 = 0x0100;
+const BD_VIDEO_PID: u16 = 0x1011;
+const BD_AUDIO_PID: u16 = 0x1100;
+/// The multiplex limit of a Blu-ray clip, bit/s.
+pub const BD_MAX_MUX_RATE: u64 = 48_000_000;
+/// Source packets per aligned unit.
+const ALIGNED_UNIT_PACKETS: u64 = 32;
 /// 27 MHz system clock ticks per 90 kHz tick.
 const SYS_PER_90K: i64 = 300;
 /// Largest program stream pack.
@@ -174,6 +182,12 @@ pub struct Muxer<W: Write> {
     pending: Vec<VecDeque<Pending>>,
     /// `finish` was called: no unit will follow, so the muxer may idle to the end.
     finishing: bool,
+    /// PID of the program map table.
+    pmt_pid: u16,
+    /// Blu-ray (BDMV) layout, see [`Muxer::new_bd`].
+    bd: bool,
+    /// Source packets (192 bytes) written so far.
+    source_packets: u64,
 }
 
 impl<W: Write> Muxer<W> {
@@ -251,8 +265,35 @@ impl<W: Write> Muxer<W> {
             nav_has_video: false,
             pending: (0..streams.len()).map(|_| VecDeque::new()).collect(),
             finishing: false,
+            pmt_pid: PMT_PID,
+            bd: false,
+            source_packets: 0,
         };
         m.build_pstd();
+        Ok(m)
+    }
+
+    /// A Blu-ray Disc (BDMV) clip: BDAV source packets (192 bytes) with the PIDs a BD-ROM uses
+    /// (PMT 0x0100, the video 0x1011, the audio streams 0x1100, 0x1101…), an HDMV registration
+    /// descriptor in the PMT, and a length that is a whole number of aligned units (32 source
+    /// packets = 6144 bytes = 3 sectors), the rest filled with null packets. `streams[0]` is the
+    /// video (MPEG-2 or H.264), the others AC-3 or MPEG audio. `mux_rate` is the peak in bit/s
+    /// (at most 48 Mbit/s).
+    pub fn new_bd(out: W, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
+        if !matches!(streams.first(), Some(MuxCodec::Mpeg2Video | MuxCodec::H264))
+            || streams.iter().skip(1).any(|c| c.is_video() || matches!(c, MuxCodec::AacAdts | MuxCodec::LpcmDvd { .. }))
+        {
+            return Err(MuxError::Unsupported("a Blu-ray clip has one MPEG-2 or H.264 video stream and AC-3 or MPEG audio streams".into()));
+        }
+        if mux_rate > BD_MAX_MUX_RATE {
+            return Err(MuxError::Unsupported(format!("{mux_rate} bit/s exceeds the Blu-ray multiplex limit of {BD_MAX_MUX_RATE}")));
+        }
+        let mut m = Self::new(out, MuxFormat::M2ts, streams, mux_rate)?;
+        m.bd = true;
+        m.pmt_pid = BD_PMT_PID;
+        for (k, s) in m.streams.iter_mut().enumerate() {
+            s.pid = if k == 0 { BD_VIDEO_PID } else { BD_AUDIO_PID + (k - 1) as u16 };
+        }
         Ok(m)
     }
 
@@ -381,6 +422,14 @@ impl<W: Write> Muxer<W> {
     pub fn finish(mut self) -> MuxResult<W> {
         self.finishing = true;
         self.flush_until(i64::MAX, true)?;
+        if self.bd {
+            // null packets up to the end of the aligned unit
+            let mut null = vec![0x47, 0x1F, 0xFF, 0x10];
+            null.resize(188, 0xFF);
+            while !self.source_packets.is_multiple_of(ALIGNED_UNIT_PACKETS) {
+                self.packet(&null)?;
+            }
+        }
         if self.format == MuxFormat::Ps && !self.dvd {
             self.out.write_all(&[0, 0, 1, 0xB9])?;
         }
@@ -642,6 +691,7 @@ impl<W: Write> Muxer<W> {
             self.out.write_all(&ats.to_be_bytes())?;
         }
         self.out.write_all(p)?;
+        self.source_packets += 1;
         self.clock += self.ticks(if self.format == MuxFormat::M2ts { 192 } else { 188 });
         Ok(())
     }
@@ -649,9 +699,14 @@ impl<W: Write> Muxer<W> {
     fn write_psi(&mut self) -> MuxResult<()> {
         // PAT: program 1 → PMT_PID
         let mut pat = vec![0x00, 0, 0, 0x00, 0x01, 0xC1, 0, 0];
-        pat.extend_from_slice(&[0, 1, 0xE0 | (PMT_PID >> 8) as u8, PMT_PID as u8]);
+        pat.extend_from_slice(&[0, 1, 0xE0 | (self.pmt_pid >> 8) as u8, self.pmt_pid as u8]);
         let pcr_pid = self.pcr_pid().unwrap_or(0x1FFF);
         let mut pmt = vec![0x02, 0, 0, 0x00, 0x01, 0xC1, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
+        if self.bd {
+            // program_info: registration descriptor, format_identifier `HDMV`
+            pmt[11] = 6;
+            pmt.extend_from_slice(&[0x05, 4, b'H', b'D', b'M', b'V']);
+        }
         for s in &self.streams {
             let st = match s.codec {
                 MuxCodec::Mpeg2Video => 0x02,
@@ -672,7 +727,7 @@ impl<W: Write> Muxer<W> {
         // PAT and PMT both go out every time: one continuity count serves both PIDs
         let cc = self.psi_cc;
         self.psi_cc = (cc + 1) & 15;
-        for (pid, mut sec) in [(PAT_PID, pat), (PMT_PID, pmt)] {
+        for (pid, mut sec) in [(PAT_PID, pat), (self.pmt_pid, pmt)] {
             // section_length counts from after the field to the end of the CRC
             let len = sec.len() - 3 + 4;
             sec[1] = 0xB0 | (len >> 8) as u8 & 0x0F;

@@ -5008,6 +5008,8 @@ export.summary	Low	ниско
 	Trail	Следа
 	Use gestures in the window	Жестове в прозореца
 	DVD-Video folder (VIDEO_TS)	Папка DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Папка Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Папка Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Папка DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфно, 6 Mbps, GOP 15, AC-3 192 kbps, глави от маркерите за глави на последователността
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5173,6 +5175,68 @@ export.summary	Low	ниско
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битов DSD при 2,8224 MHz (честота на SACD)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	Софт (филм 23,976 к/с)
+	DVD menu	DVD меню
+	Menu title	Заглавие на менюто
+	Chapter menu	Меню на глави
+	System	Система
+	Locations	Местоположения
+	External Programs	Външни програми
+	Projects start in	Проектите се отварят в
+	Projects folder	Папка за проекти
+	Import starts in	Импортирането започва в
+	Import folder	Папка за импортиране
+	Export starts in	Експортирането започва в
+	Export folder	Папка за експортиране
+	Capture folder	Папка за записи
+	Temporary files folder	Папка за временни файлове
+	Last used folder	Последно използвана папка
+	Pinned folder	Закрепена папка
+	Next to the project	До проекта
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Празна папка означава по подразбиране: до проекта за записите, папката на кеша за временните файлове.
+	Image editor	Редактор на изображения
+	Audio editor	Аудиоредактор
+	Animation editor	Редактор на анимации
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„Редактиране на оригинала“ отваря файла с програмата за неговия тип. Празен път означава програмата по подразбиране на системата.
+	System default	По подразбиране в системата
+	Find in PATH	Търсене в PATH
+	Choose a program	Избор на програма
+	Not found	Не е намерена
+	Found	Намерена
+	This folder does not exist; the dialog starts in its own folder.	Тази папка не съществува; диалогът започва в собствената си папка.
+	Project Defaults	Стандартни настройки на проекта
+	New sequence preset	Предварителна настройка на новата последователност
+	Audio sample rate (Hz)	Честота на дискретизация на звука (Hz)
+	Master channels	Главни канали
+	Video tracks	Видеопътеки
+	Audio tracks	Аудиопътеки
+	Preview codec	Кодек за преглед
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Новата последователност започва с тези стойности. Съществуващите последователности и отворените проектни файлове не се променят.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Екшън
 	Add Genre…	Добавяне на жанр…

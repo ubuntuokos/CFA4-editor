@@ -5005,6 +5005,8 @@ export.summary	Low	thấp
 	Trail	Vệt
 	Use gestures in the window	Dùng cử chỉ trong cửa sổ
 	DVD-Video folder (VIDEO_TS)	Thư mục DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Thư mục Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Thư mục Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Thư mục DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chương lấy từ các điểm đánh dấu Chương của chuỗi
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5170,6 +5172,68 @@ export.summary	Low	thấp
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1 bit stereo ở 2,8224 MHz (tần số SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mềm (phim 23,976 khung hình/giây)
+	DVD menu	Menu DVD
+	Menu title	Tiêu đề menu
+	Chapter menu	Menu chương
+	System	Hệ thống
+	Locations	Vị trí
+	External Programs	Chương trình bên ngoài
+	Projects start in	Dự án mở tại
+	Projects folder	Thư mục dự án
+	Import starts in	Nhập bắt đầu tại
+	Import folder	Thư mục nhập
+	Export starts in	Xuất bắt đầu tại
+	Export folder	Thư mục xuất
+	Capture folder	Thư mục ghi
+	Temporary files folder	Thư mục tệp tạm
+	Last used folder	Thư mục dùng gần nhất
+	Pinned folder	Thư mục đã ghim
+	Next to the project	Bên cạnh dự án
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Thư mục trống nghĩa là mặc định: bên cạnh dự án cho bản ghi, thư mục bộ nhớ đệm cho tệp tạm.
+	Image editor	Trình chỉnh sửa ảnh
+	Audio editor	Trình chỉnh sửa âm thanh
+	Animation editor	Trình chỉnh sửa hoạt ảnh
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Sửa bản gốc mở tệp bằng chương trình phù hợp với loại của nó. Đường dẫn trống nghĩa là chương trình mặc định của hệ thống.
+	System default	Mặc định của hệ thống
+	Find in PATH	Tìm trong PATH
+	Choose a program	Chọn chương trình
+	Not found	Không tìm thấy
+	Found	Đã tìm thấy
+	This folder does not exist; the dialog starts in its own folder.	Thư mục này không tồn tại; hộp thoại bắt đầu ở thư mục riêng của nó.
+	Project Defaults	Mặc định của dự án
+	New sequence preset	Cài đặt sẵn cho chuỗi mới
+	Audio sample rate (Hz)	Tần số lấy mẫu âm thanh (Hz)
+	Master channels	Kênh chính
+	Video tracks	Track video
+	Audio tracks	Track âm thanh
+	Preview codec	Codec xem trước
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Chuỗi mới bắt đầu với các giá trị này. Các chuỗi hiện có và tệp dự án đang mở không thay đổi.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Hành động
 	Add Genre…	Thêm thể loại…

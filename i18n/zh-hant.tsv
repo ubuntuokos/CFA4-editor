@@ -5004,6 +5004,8 @@ export.summary	Low	低
 	Trail	軌跡
 	Use gestures in the window	在視窗中使用手勢
 	DVD-Video folder (VIDEO_TS)	DVD-Video 資料夾 (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc 資料夾 (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc 資料夾
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video 資料夾 (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 變形寬螢幕, 6 Mbps, GOP 15, AC-3 192 kbps, 章節來自序列的章節標記
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5169,6 +5171,68 @@ export.summary	Low	低
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF，立體聲 1 位元 DSD，2.8224 MHz（SACD 取樣率）
 	Pulldown (3:2)	3:2 下拉
 	Soft (23.976 fps film)	軟式 (23.976 fps 底片)
+	DVD menu	DVD 選單
+	Menu title	選單標題
+	Chapter menu	章節選單
+	System	系統
+	Locations	位置
+	External Programs	外部程式
+	Projects start in	專案起始位置
+	Projects folder	專案資料夾
+	Import starts in	匯入起始位置
+	Import folder	匯入資料夾
+	Export starts in	匯出起始位置
+	Export folder	匯出資料夾
+	Capture folder	擷取資料夾
+	Temporary files folder	暫存檔資料夾
+	Last used folder	上次使用的資料夾
+	Pinned folder	固定的資料夾
+	Next to the project	專案旁邊
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	資料夾為空表示使用預設位置：擷取內容放在專案旁邊，暫存檔放在快取資料夾。
+	Image editor	影像編輯器
+	Audio editor	音訊編輯器
+	Animation editor	動畫編輯器
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「編輯原始檔」會以對應檔案類型的程式開啟。路徑為空表示使用系統預設程式。
+	System default	系統預設
+	Find in PATH	在 PATH 中尋找
+	Choose a program	選擇程式
+	Not found	找不到
+	Found	已找到
+	This folder does not exist; the dialog starts in its own folder.	此資料夾不存在；對話方塊會從自己的資料夾開始。
+	Project Defaults	專案預設值
+	New sequence preset	新序列預設
+	Audio sample rate (Hz)	音訊取樣率 (Hz)
+	Master channels	主聲道
+	Video tracks	視訊軌道
+	Audio tracks	音訊軌道
+	Preview codec	預覽編解碼器
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新序列以這些值開始。既有的序列和開啟的專案檔不會改變。
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	動作
 	Add Genre…	新增類型…

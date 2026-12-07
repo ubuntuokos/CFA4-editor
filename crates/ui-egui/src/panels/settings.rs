@@ -553,7 +553,7 @@ fn draw_field(app: &mut Cfa4App, ui: &mut Ui, d: &mut SettingsDraft, f: &Field) 
                         put(&mut d.values, f.key, json!(v));
                     }
                 }
-                Kind::Text | Kind::Font | Kind::Path => {
+                Kind::Text | Kind::Font | Kind::Path | Kind::Program => {
                     field_label(ui, f.label);
                     let mut s = choice_text(&cur);
                     let hint = match f.kind {

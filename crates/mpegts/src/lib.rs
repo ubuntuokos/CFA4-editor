@@ -25,7 +25,7 @@ mod es;
 pub use es::{FrameInfo, frame_bytes, frame_info};
 mod mux;
 mod pes;
-pub use mux::{MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
+pub use mux::{BD_MAX_MUX_RATE, MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
 mod ps;
 pub mod si;
 pub use dts_uhd::{DtsUhdDescriptor, find_descriptor as find_dts_uhd_descriptor};

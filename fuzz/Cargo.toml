@@ -65,6 +65,7 @@ cfa4-dirac = { path = "../crates/dirac" }
 cfa4-speex = { path = "../crates/speex" }
 cfa4-opus = { path = "../crates/opus" }
 cfa4-project = { path = "../crates/project" }
+cfa4-recipe = { path = "../crates/recipe" }
 cfa4-prores = { path = "../crates/prores" }
 cfa4-truehd = { path = "../crates/truehd" }
 cfa4-utvideo = { path = "../crates/utvideo" }
@@ -790,6 +791,13 @@ bench = false
 [[bin]]
 name = "dvd"
 path = "fuzz_targets/dvd.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "recipe"
+path = "fuzz_targets/recipe.rs"
 test = false
 doc = false
 bench = false

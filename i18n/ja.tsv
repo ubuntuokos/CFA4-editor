@@ -5018,6 +5018,8 @@
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video フォルダー（VIDEO_TS）：MPEG-2 720×480、29.97 fps、16:9 アナモルフィック、6 Mbps、GOP 18、AC-3 192 kbps、シーケンスのチャプターマーカーからチャプターを作成
 	DVD-Video folder (VIDEO_TS)	DVD-Video フォルダー（VIDEO_TS）
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc フォルダー（BDMV）
+	Blu-ray Disc folder	Blu-ray Disc フォルダー
 
 # DCP package views (DCP-23)
 	Package	パッケージ
@@ -5179,6 +5181,68 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
 	Pulldown (3:2)	プルダウン (3:2)
 	Soft (23.976 fps film)	ソフト (23.976 fps フィルム)
+	DVD menu	DVDメニュー
+	Menu title	メニューのタイトル
+	Chapter menu	チャプターメニュー
+	System	システム
+	Locations	場所
+	External Programs	外部プログラム
+	Projects start in	プロジェクトの開始場所
+	Projects folder	プロジェクトフォルダー
+	Import starts in	読み込みの開始場所
+	Import folder	読み込みフォルダー
+	Export starts in	書き出しの開始場所
+	Export folder	書き出しフォルダー
+	Capture folder	キャプチャフォルダー
+	Temporary files folder	一時ファイルのフォルダー
+	Last used folder	前回使用したフォルダー
+	Pinned folder	固定したフォルダー
+	Next to the project	プロジェクトの隣
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	フォルダーが空の場合は既定の場所です。キャプチャはプロジェクトの隣、一時ファイルはキャッシュフォルダーになります。
+	Image editor	画像エディター
+	Audio editor	オーディオエディター
+	Animation editor	アニメーションエディター
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「オリジナルを編集」は、ファイルの種類に合ったプログラムで開きます。パスが空の場合はシステムの既定のプログラムを使います。
+	System default	システムの既定
+	Find in PATH	PATH から検索
+	Choose a program	プログラムを選択
+	Not found	見つかりません
+	Found	見つかりました
+	This folder does not exist; the dialog starts in its own folder.	このフォルダーは存在しません。ダイアログは自身のフォルダーから開始します。
+	Project Defaults	プロジェクトの初期設定
+	New sequence preset	新規シーケンスのプリセット
+	Audio sample rate (Hz)	オーディオのサンプルレート (Hz)
+	Master channels	マスターチャンネル
+	Video tracks	ビデオトラック
+	Audio tracks	オーディオトラック
+	Preview codec	プレビューコーデック
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新しいシーケンスはこれらの値で始まります。既存のシーケンスと開いているプロジェクトファイルは変わりません。
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	アクション
 	Add Genre…	ジャンルを追加…

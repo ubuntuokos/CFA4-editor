@@ -5008,6 +5008,8 @@ export.summary	Low	nizka
 	Trail	Sled
 	Use gestures in the window	Uporabi poteze v oknu
 	DVD-Video folder (VIDEO_TS)	Mapa DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Mapa Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Mapa Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Mapa DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfno, 6 Mbps, GOP 15, AC-3 192 kbps, poglavja iz oznak poglavij sekvence
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5173,6 +5175,68 @@ export.summary	Low	nizka
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitni DSD pri 2,8224 MHz (frekvenca SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mehki (film 23,976 sl/s)
+	DVD menu	Meni DVD
+	Menu title	Naslov menija
+	Chapter menu	Meni poglavij
+	System	Sistem
+	Locations	Lokacije
+	External Programs	Zunanji programi
+	Projects start in	Projekti se odprejo v
+	Projects folder	Mapa projektov
+	Import starts in	Uvoz se začne v
+	Import folder	Mapa uvoza
+	Export starts in	Izvoz se začne v
+	Export folder	Mapa izvoza
+	Capture folder	Mapa snemanja
+	Temporary files folder	Mapa začasnih datotek
+	Last used folder	Nazadnje uporabljena mapa
+	Pinned folder	Pripeta mapa
+	Next to the project	Ob projektu
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Prazna mapa pomeni privzeto: ob projektu za posnetke, mapa predpomnilnika za začasne datoteke.
+	Image editor	Urejevalnik slik
+	Audio editor	Urejevalnik zvoka
+	Animation editor	Urejevalnik animacij
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Uredi izvirnik odpre datoteko s programom za njeno vrsto. Prazna pot pomeni privzeti program sistema.
+	System default	Privzeto v sistemu
+	Find in PATH	Poišči v PATH
+	Choose a program	Izberi program
+	Not found	Ni najdeno
+	Found	Najdeno
+	This folder does not exist; the dialog starts in its own folder.	Te mape ni; pogovorno okno se začne v svoji mapi.
+	Project Defaults	Privzete nastavitve projekta
+	New sequence preset	Prednastavitev novega zaporedja
+	Audio sample rate (Hz)	Vzorčna frekvenca zvoka (Hz)
+	Master channels	Glavni kanali
+	Video tracks	Video sledi
+	Audio tracks	Zvočne sledi
+	Preview codec	Kodek predogleda
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Novo zaporedje se začne s temi vrednostmi. Obstoječa zaporedja in odprte projektne datoteke se ne spremenijo.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Akcija
 	Add Genre…	Dodaj žanr…

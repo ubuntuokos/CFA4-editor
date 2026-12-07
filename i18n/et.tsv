@@ -5007,6 +5007,8 @@ export.summary	Low	madal
 	Trail	Jälg
 	Use gestures in the window	Kasuta žeste aknas
 	DVD-Video folder (VIDEO_TS)	DVD-Video kaust (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc kaust (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc kaust
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video kaust (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfne, 6 Mbps, GOP 15, AC-3 192 kbps, peatükid järjestuse peatükimarkeritest
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5172,6 +5174,68 @@ export.summary	Low	madal
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitine DSD 2,8224 MHz juures (SACD sagedus)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Pehme (film 23,976 kaadrit/s)
+	DVD menu	DVD menüü
+	Menu title	Menüü pealkiri
+	Chapter menu	Peatükkide menüü
+	System	Süsteem
+	Locations	Asukohad
+	External Programs	Välised programmid
+	Projects start in	Projektid avanevad kaustas
+	Projects folder	Projektikaust
+	Import starts in	Import algab kaustast
+	Import folder	Impordikaust
+	Export starts in	Eksport algab kaustast
+	Export folder	Ekspordikaust
+	Capture folder	Salvestuskaust
+	Temporary files folder	Ajutiste failide kaust
+	Last used folder	Viimati kasutatud kaust
+	Pinned folder	Kinnitatud kaust
+	Next to the project	Projekti kõrval
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Tühi kaust tähendab vaikeväärtust: salvestistel projekti kõrval, ajutistel failidel vahemälukaust.
+	Image editor	Pildiredaktor
+	Audio editor	Heliredaktor
+	Animation editor	Animatsiooniredaktor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Muuda originaali avab faili selle tüübi programmiga. Tühi tee tähendab süsteemi vaikeprogrammi.
+	System default	Süsteemi vaikeväärtus
+	Find in PATH	Otsi PATH-ist
+	Choose a program	Vali programm
+	Not found	Ei leitud
+	Found	Leitud
+	This folder does not exist; the dialog starts in its own folder.	Seda kausta pole; dialoog algab oma kaustast.
+	Project Defaults	Projekti vaikeväärtused
+	New sequence preset	Uue jada eelseadistus
+	Audio sample rate (Hz)	Heli diskreetimissagedus (Hz)
+	Master channels	Peakanalid
+	Video tracks	Videoribad
+	Audio tracks	Heliribad
+	Preview codec	Eelvaate koodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Uus jada algab nende väärtustega. Olemasolevad jadad ja avatud projektifailid ei muutu.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Märul
 	Add Genre…	Lisa žanr…

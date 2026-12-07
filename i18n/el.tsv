@@ -5007,6 +5007,8 @@ export.summary	Low	χαμηλή
 	Trail	Ίχνος
 	Use gestures in the window	Χρήση κινήσεων στο παράθυρο
 	DVD-Video folder (VIDEO_TS)	Φάκελος DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Φάκελος Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Φάκελος Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Φάκελος DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 ανάμορφο, 6 Mbps, GOP 15, AC-3 192 kbps, κεφάλαια από τους δείκτες κεφαλαίων της ακολουθίας
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5172,6 +5174,68 @@ export.summary	Low	χαμηλή
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, στερεοφωνικό DSD 1 bit στα 2,8224 MHz (ρυθμός SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Soft (ταινία 23,976 καρέ/δ)
+	DVD menu	Μενού DVD
+	Menu title	Τίτλος μενού
+	Chapter menu	Μενού κεφαλαίων
+	System	Σύστημα
+	Locations	Τοποθεσίες
+	External Programs	Εξωτερικά προγράμματα
+	Projects start in	Τα έργα ανοίγουν στο
+	Projects folder	Φάκελος έργων
+	Import starts in	Η εισαγωγή ξεκινά στο
+	Import folder	Φάκελος εισαγωγής
+	Export starts in	Η εξαγωγή ξεκινά στο
+	Export folder	Φάκελος εξαγωγής
+	Capture folder	Φάκελος καταγραφής
+	Temporary files folder	Φάκελος προσωρινών αρχείων
+	Last used folder	Τελευταίος φάκελος που χρησιμοποιήθηκε
+	Pinned folder	Καρφιτσωμένος φάκελος
+	Next to the project	Δίπλα στο έργο
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Ένας κενός φάκελος σημαίνει την προεπιλογή: δίπλα στο έργο για τις καταγραφές, ο φάκελος προσωρινής μνήμης για τα προσωρινά αρχεία.
+	Image editor	Επεξεργαστής εικόνας
+	Audio editor	Επεξεργαστής ήχου
+	Animation editor	Επεξεργαστής κινούμενων εικόνων
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Το «Επεξεργασία πρωτότυπου» ανοίγει ένα αρχείο με το πρόγραμμα του τύπου του. Μια κενή διαδρομή σημαίνει το προεπιλεγμένο πρόγραμμα του συστήματος.
+	System default	Προεπιλογή συστήματος
+	Find in PATH	Αναζήτηση στο PATH
+	Choose a program	Επιλογή προγράμματος
+	Not found	Δεν βρέθηκε
+	Found	Βρέθηκε
+	This folder does not exist; the dialog starts in its own folder.	Αυτός ο φάκελος δεν υπάρχει· το παράθυρο διαλόγου ξεκινά στον δικό του φάκελο.
+	Project Defaults	Προεπιλογές έργου
+	New sequence preset	Προρύθμιση νέας ακολουθίας
+	Audio sample rate (Hz)	Συχνότητα δειγματοληψίας ήχου (Hz)
+	Master channels	Κύρια κανάλια
+	Video tracks	Κομμάτια βίντεο
+	Audio tracks	Κομμάτια ήχου
+	Preview codec	Κωδικοποιητής προεπισκόπησης
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Μια νέα ακολουθία ξεκινά με αυτές τις τιμές. Οι υπάρχουσες ακολουθίες και τα ανοιγμένα αρχεία έργων δεν αλλάζουν.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	Δράση
 	Add Genre…	Προσθήκη είδους…

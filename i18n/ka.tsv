@@ -5008,6 +5008,8 @@ export.summary	Low	დაბალი
 	Trail	კვალი
 	Use gestures in the window	ჟესტები ფანჯარაში
 	DVD-Video folder (VIDEO_TS)	DVD-Video საქაღალდე (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc საქაღალდე (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc საქაღალდე
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video საქაღალდე (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 ანამორფული, 6 Mbps, GOP 15, AC-3 192 kbps, თავები მიმდევრობის თავის მარკერებიდან
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5173,6 +5175,68 @@ export.summary	Low	დაბალი
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, სტერეო 1-ბიტიანი DSD 2,8224 MHz-ზე (SACD სიხშირე)
 	Pulldown (3:2)	პულდაუნი (3:2)
 	Soft (23.976 fps film)	რბილი (23,976 კ/წმ ფილმი)
+	DVD menu	DVD მენიუ
+	Menu title	მენიუს სათაური
+	Chapter menu	თავების მენიუ
+	System	სისტემა
+	Locations	მდებარეობები
+	External Programs	გარე პროგრამები
+	Projects start in	პროექტები იხსნება აქ
+	Projects folder	პროექტების საქაღალდე
+	Import starts in	იმპორტი იწყება აქ
+	Import folder	იმპორტის საქაღალდე
+	Export starts in	ექსპორტი იწყება აქ
+	Export folder	ექსპორტის საქაღალდე
+	Capture folder	ჩაწერის საქაღალდე
+	Temporary files folder	დროებითი ფაილების საქაღალდე
+	Last used folder	ბოლოს გამოყენებული საქაღალდე
+	Pinned folder	მიმაგრებული საქაღალდე
+	Next to the project	პროექტის გვერდით
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	ცარიელი საქაღალდე ნიშნავს ნაგულისხმევს: ჩანაწერებისთვის პროექტის გვერდით, დროებითი ფაილებისთვის ქეშის საქაღალდე.
+	Image editor	გამოსახულების რედაქტორი
+	Audio editor	აუდიორედაქტორი
+	Animation editor	ანიმაციის რედაქტორი
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„ორიგინალის რედაქტირება“ ფაილს მისი ტიპის პროგრამით ხსნის. ცარიელი გზა ნიშნავს სისტემის ნაგულისხმევ პროგრამას.
+	System default	სისტემის ნაგულისხმევი
+	Find in PATH	ძიება PATH-ში
+	Choose a program	პროგრამის არჩევა
+	Not found	ვერ მოიძებნა
+	Found	ნაპოვნია
+	This folder does not exist; the dialog starts in its own folder.	ეს საქაღალდე არ არსებობს; დიალოგი თავის საქაღალდეში იწყება.
+	Project Defaults	პროექტის ნაგულისხმევი პარამეტრები
+	New sequence preset	ახალი თანმიმდევრობის პრესეტი
+	Audio sample rate (Hz)	აუდიოს სემპლირების სიხშირე (Hz)
+	Master channels	მთავარი არხები
+	Video tracks	ვიდეო ტრეკები
+	Audio tracks	აუდიო ტრეკები
+	Preview codec	გადახედვის კოდეკი
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	ახალი თანმიმდევრობა ამ მნიშვნელობებით იწყება. არსებული თანმიმდევრობები და გახსნილი პროექტის ფაილები არ იცვლება.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
 # F10-C17: credits template browser (kinds, genres)
 	Action	მძაფრსიუჟეტიანი
 	Add Genre…	ჟანრის დამატება…
