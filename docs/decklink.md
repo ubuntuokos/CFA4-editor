@@ -24,7 +24,7 @@
 | Kérdés | Állapot |
 | --- | --- |
 | Desktop Video célverzió | a terv 16.x; a pontos kiadás és az Ubuntu 26.04 támogatása *ellenőrizendő* a Blackmagic letöltőoldaláról és a csomag README-jéből. A keresés nem talált nyilvános 16.x kiadási jegyzetet. |
-| Ubuntu 26.04, kernel 7.0 és DKMS | *Ellenőrizendő a referenciagépen* (Ubuntu Studio 26.04): a Blackmagic modulja DKMS-sel épül; a nyilvános fórumszálak szerint a modul új kerneleknél többször nem épült (pl. 6.1, 6.14), és a Blackmagic a hivatalos tesztelést régi Ubuntu-kiadásokon jelezte. Feltételezés, hogy egy 7.0-s kernelen a modul egy kiadást késhet. |
+| Ubuntu 26.04, kernel 7.0 és DKMS | *Ellenőrizendő a referenciagépen* (Ubuntu Studio 26.04, kernel 7.0.0-43-generic a reference-machine.md szerint): a Blackmagic modulja DKMS-sel épül; a nyilvános fórumszálak szerint a modul új kerneleknél többször nem épült (pl. 6.1, 6.14), és a Blackmagic a hivatalos tesztelést régi Ubuntu-kiadásokon jelezte. Feltételezés, hogy egy 7.0-s kernelen a modul egy kiadást késhet. |
 | Kernelfrissítés utáni eltűnés | kockázat a tervben: a CFA4 felismeri, hogy nincs eszköz, érthető üzenetet ad, **nem nyúl a driverhez** |
 | Eszközcsomópontok | *Ellenőrizendő:* `/dev/blackmagic/io*` (újabb) és `/dev/blackmagic*` (régebbi); a `ioHost` sandbox-profil (READY-V7) `capture_devices` listája mindkettőt kell tudjon felsorolni |
 
