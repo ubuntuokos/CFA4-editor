@@ -5350,3 +5350,9 @@ export.summary	Low	niska
 	{count} file system(s) found	Znalezione systemy plików: {count}
 	{free} free on the media cache disk	{free} wolne na dysku pamięci podręcznej multimediów
 	{size} free	{size} wolne
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekran, na którym jest okno. Niepodłączony ekran liczy się jako Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB lub {percent}% dysku, zależnie od tego, co większe.
+	Full-screen playback display:	Ekran odtwarzania pełnoekranowego:
+	Warn when free space is below:	Ostrzegaj, gdy wolnego miejsca jest mniej niż:
+	{name} (not connected)	{name} (niepodłączony)

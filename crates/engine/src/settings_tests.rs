@@ -1166,3 +1166,25 @@ fn hostile_project_defaults_fall_back() {
     assert_eq!((st.width, st.height), (1920, 1080));
     assert_eq!(st.preview_codec, "ProRes 422");
 }
+
+#[test]
+fn display_and_storage_prefs_are_settable_and_clamped() {
+    // CFA4-SETTINGS-HW-004 R4: Qt-only keys, no category of their own (the egui window has no such page)
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "displays.fullscreenPlayback"})).unwrap(), json!("auto"));
+    assert_eq!(s.execute("prefs.get", json!({"key": "storage.lowSpaceGb"})).unwrap(), json!(0));
+    s.execute("prefs.set", json!({"values": {"displays.fullscreenPlayback": " HDMI-A-1 ", "storage.lowSpaceGb": 100.0}})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "HDMI-A-1");
+    assert_eq!(s.prefs.storage.low_space_gb, 100);
+    s.execute("prefs.set", json!({"values": {"displays.fullscreenPlayback": "bad\nname", "storage.lowSpaceGb": 5_000_000}})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "auto");
+    assert_eq!(s.prefs.storage.low_space_gb, settings::LOW_SPACE_GB_MAX);
+    s.execute("prefs.set", json!({"key": "displays.fullscreenPlayback", "value": "x".repeat(settings::DISPLAY_NAME_MAX + 1)})).unwrap();
+    assert_eq!(s.prefs.displays.fullscreen_playback, "auto");
+    assert!(s.execute("prefs.set", json!({"key": "storage.lowSpaceGb", "value": -1})).is_err());
+    assert!(s.execute("prefs.set", json!({"key": "displays.nope", "value": 1})).is_err());
+    // a hand-edited file is repaired on load
+    let p = Preferences::from_value(json!({"displays": {"fullscreenPlayback": ""}, "storage": {"lowSpaceGb": 999_999}}));
+    assert_eq!((p.displays.fullscreen_playback.as_str(), p.storage.low_space_gb), ("auto", settings::LOW_SPACE_GB_MAX));
+    assert!(settings::category("displays").is_none() && settings::category("storage").is_none());
+}

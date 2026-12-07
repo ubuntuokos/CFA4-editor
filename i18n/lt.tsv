@@ -5353,3 +5353,9 @@ export.summary	Low	žema
 	{count} file system(s) found	Rasta failų sistemų: {count}
 	{free} free on the media cache disk	{free} laisva medijos podėlio diske
 	{size} free	{size} laisva
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekranas, kuriame yra langas. Neprijungtas ekranas laikomas Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB arba {percent} % disko, kuris didesnis.
+	Full-screen playback display:	Atkūrimo visame ekrane ekranas:
+	Warn when free space is below:	Įspėti, kai laisvos vietos mažiau nei:
+	{name} (not connected)	{name} (neprijungtas)

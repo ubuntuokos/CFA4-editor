@@ -392,6 +392,7 @@ class PreferencesDialog(QDialog):
         # Displays and Storage Devices: Qt's screens and mounted volumes (CFA4-SETTINGS-HW-004)
         self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
         self.local.open_page = self.select_page
+        self.local.set_value = lambda k, v: self.set_value(k, v)
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()

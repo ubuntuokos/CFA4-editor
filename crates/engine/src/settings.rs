@@ -866,6 +866,51 @@ impl Default for MemoryPrefs {
     }
 }
 
+/// Hardware & Devices ▸ Displays (Qt editor only, CFA4-SETTINGS-HW-004 R4): the display the
+/// editor's full-screen view goes to.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DisplayPrefs {
+    /// `auto` (the display the window is on) or a display's system name (`DP-1`); a display that
+    /// is not connected counts as `auto`.
+    pub fullscreen_playback: String,
+}
+
+impl Default for DisplayPrefs {
+    fn default() -> Self {
+        Self { fullscreen_playback: "auto".into() }
+    }
+}
+
+/// The longest display name kept (system names are short: `DP-1`, `HDMI-A-2`).
+pub const DISPLAY_NAME_MAX: usize = 128;
+
+impl DisplayPrefs {
+    pub(crate) fn clamp(&mut self) {
+        let name = self.fullscreen_playback.trim();
+        self.fullscreen_playback =
+            if name.is_empty() || name.chars().any(char::is_control) || name.len() > DISPLAY_NAME_MAX { "auto".into() } else { name.to_owned() };
+    }
+}
+
+/// Hardware & Devices ▸ Storage Devices (Qt editor only, CFA4-SETTINGS-HW-004 R4).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct StoragePrefs {
+    /// Warn when a disk holding CFA4 files has less free space than this (GB); 0 = automatic
+    /// (10 GB or 5 % of the disk, whichever is more).
+    pub low_space_gb: u32,
+}
+
+/// The largest low-space threshold accepted (GB).
+pub const LOW_SPACE_GB_MAX: u32 = 100_000;
+
+impl StoragePrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.low_space_gb = self.low_space_gb.min(LOW_SPACE_GB_MAX);
+    }
+}
+
 /// Settings ▸ Timeline.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]

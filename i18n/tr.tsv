@@ -5351,3 +5351,9 @@ export.summary	Low	düşük
 	{count} file system(s) found	{count} dosya sistemi bulundu
 	{free} free on the media cache disk	Medya önbelleği diskinde {free} boş
 	{size} free	{size} boş
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatik: pencerenin bulunduğu ekran. Bağlı olmayan ekran Otomatik sayılır.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatik: {gb} GB veya diskin %{percent} kadarı, hangisi büyükse.
+	Full-screen playback display:	Tam ekran oynatma ekranı:
+	Warn when free space is below:	Boş alan şunun altına düşünce uyar:
+	{name} (not connected)	{name} (bağlı değil)

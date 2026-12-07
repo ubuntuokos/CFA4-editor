@@ -5354,3 +5354,9 @@ export.summary	Low	తక్కువ
 	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
 	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
 	{size} free	{size} ఖాళీ
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	స్వయంచాలకం: విండో ఉన్న డిస్‌ప్లే. కనెక్ట్ కాని డిస్‌ప్లే స్వయంచాలకంగా లెక్కించబడుతుంది.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	స్వయంచాలకం: {gb} GB లేదా డిస్క్‌లో {percent}%, ఏది ఎక్కువైతే అది.
+	Full-screen playback display:	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే:
+	Warn when free space is below:	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు:
+	{name} (not connected)	{name} (కనెక్ట్ కాలేదు)

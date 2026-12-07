@@ -1490,11 +1490,28 @@ class MainWindow(QMainWindow):
         self.effects.search.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def toggle_full_screen(self) -> None:
-        """The header's Full screen: the window full screen, or back."""
+        """The header's Full screen: the window full screen, or back. It goes to the display chosen
+        in Settings ▸ Displays (``displays.fullscreenPlayback``, CFA4-SETTINGS-HW-004 R4); Auto, or
+        a display that is not connected, keeps the one the window is on."""
         if self.isFullScreen():
             self.showNormal()
-        else:
-            self.showFullScreen()
+            return
+
+        def go(name: Any = None, _b: Any = None) -> None:
+            self.full_screen_on(name if isinstance(name, str) else "auto")
+
+        self.engine.execute("prefs.get", {"key": "displays.fullscreenPlayback"}, on_reply=go, on_error=lambda _m: go())
+
+    def full_screen_on(self, display: str) -> None:
+        from PySide6.QtGui import QGuiApplication
+
+        screen = next((s for s in QGuiApplication.screens() if display != "auto" and s.name() == display), None)
+        if screen is not None and screen is not self.screen():
+            handle = self.windowHandle()
+            if handle is not None:
+                handle.setScreen(screen)
+            self.move(screen.geometry().topLeft())
+        self.showFullScreen()
 
     def _update_appearance_button(self) -> None:
         button = getattr(self, "appearance_button", None)

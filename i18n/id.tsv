@@ -5358,3 +5358,9 @@
 	{count} file system(s) found	{count} sistem berkas ditemukan
 	{free} free on the media cache disk	{free} kosong di disk cache media
 	{size} free	{size} kosong
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatis: layar tempat jendela berada. Layar yang tidak tersambung dihitung sebagai Otomatis.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatis: {gb} GB atau {percent}% dari disk, mana yang lebih besar.
+	Full-screen playback display:	Layar untuk pemutaran layar penuh:
+	Warn when free space is below:	Peringatkan jika ruang kosong di bawah:
+	{name} (not connected)	{name} (tidak tersambung)

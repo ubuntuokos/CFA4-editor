@@ -5349,3 +5349,9 @@ export.summary	Low	低
 	{count} file system(s) found	找到 {count} 個檔案系統
 	{free} free on the media cache disk	媒體快取磁碟可用 {free}
 	{size} free	可用 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動：視窗所在的顯示器。未連接的顯示器視為自動。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動：{gb} GB 或磁碟的 {percent}%，取較大者。
+	Full-screen playback display:	全螢幕播放顯示器：
+	Warn when free space is below:	可用空間低於此值時警告：
+	{name} (not connected)	{name}（未連接）

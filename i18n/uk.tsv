@@ -5333,3 +5333,9 @@
 	{count} file system(s) found	Знайдено файлових систем: {count}
 	{free} free on the media cache disk	{free} вільно на диску кешу медіа
 	{size} free	{size} вільно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: екран, на якому розташоване вікно. Непід'єднаний екран вважається «Авто».
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ або {percent} % диска, залежно від того, що більше.
+	Full-screen playback display:	Екран для повноекранного відтворення:
+	Warn when free space is below:	Попереджати, коли вільно менше ніж:
+	{name} (not connected)	{name} (не під'єднано)

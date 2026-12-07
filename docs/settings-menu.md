@@ -114,7 +114,11 @@ portal and snap mounts…): Details, Capabilities (which CFA4 locations are on t
 its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
 `project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
 is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
-The Overview gets a row for each.
+The Overview gets a row for each. Their Settings tabs carry two Qt-only preferences (engine keys
+without a category of their own, so the egui window does not list them):
+`displays.fullscreenPlayback` (`auto` or a display's system name; the editor's Full screen goes to
+that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the warning
+threshold in GB, 0 = the automatic 10 GB / 5 %).
 
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
@@ -155,7 +159,8 @@ project; no token value is ever written to settings files, logs or projects.
 `settings.displays.page`, `settings.displays.page.list|tabs|empty`, `settings.displays.page.tab.<key>`,
 `settings.displays.refresh|details|capabilities|log|colorLink`,
 `settings.storage.page`, `settings.storage.page.list|tabs|empty`, `settings.storage.page.tab.<key>`,
-`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`.
+`settings.storage.refresh|details|places|warning|threshold|log|cacheLink`,
+`settings.displays.fullscreenPlayback`, `settings.storage.lowSpaceGb`.
 
 ## Tests
 

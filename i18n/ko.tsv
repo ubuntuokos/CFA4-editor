@@ -5344,3 +5344,9 @@
 	{count} file system(s) found	파일 시스템 {count}개 발견
 	{free} free on the media cache disk	미디어 캐시 디스크 여유 공간 {free}
 	{size} free	여유 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	자동: 창이 있는 디스플레이. 연결되지 않은 디스플레이는 자동으로 간주합니다.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	자동: {gb} GB 또는 디스크의 {percent}% 중 큰 값.
+	Full-screen playback display:	전체 화면 재생 디스플레이:
+	Warn when free space is below:	여유 공간이 다음보다 적으면 경고:
+	{name} (not connected)	{name} (연결 안 됨)

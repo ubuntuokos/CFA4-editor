@@ -5352,3 +5352,9 @@ export.summary	Low	matala
 	{count} file system(s) found	Tiedostojärjestelmiä löytyi: {count}
 	{free} free on the media cache disk	{free} vapaana mediavälimuistin levyllä
 	{size} free	{size} vapaana
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: näyttö, jolla ikkuna on. Kytkemätön näyttö lasketaan Autoksi.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} Gt tai {percent} % levystä, kumpi on suurempi.
+	Full-screen playback display:	Koko näytön toiston näyttö:
+	Warn when free space is below:	Varoita, kun vapaata tilaa on alle:
+	{name} (not connected)	{name} (ei kytketty)

@@ -5360,3 +5360,9 @@
 	{count} file system(s) found	{count} sistema(s) de arquivos encontrado(s)
 	{free} free on the media cache disk	{free} livres no disco do cache de mídia
 	{size} free	{size} livres
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: a tela em que a janela está. Uma tela não conectada conta como Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ou {percent} % do disco, o que for maior.
+	Full-screen playback display:	Tela para reprodução em tela cheia:
+	Warn when free space is below:	Avisar quando o espaço livre for menor que:
+	{name} (not connected)	{name} (não conectada)
