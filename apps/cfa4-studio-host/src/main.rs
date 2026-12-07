@@ -13,7 +13,9 @@
 //!
 //! Protocol: JSON lines. Events go to stdout (`{"event":"ready",…}`, `{"event":"error",…}`,
 //! `{"event":"sceneShown",…}`, `{"event":"stopped"}`); commands come on stdin (`{"cmd":"quit"}`,
-//! `{"cmd":"scene","scene":{…}}`; EOF also quits). Moving layers (S1b) are frame rings the engine
+//! `{"cmd":"scene","scene":{…}}`, `{"cmd":"devices","request":N,"kind":"audioInput"}`; EOF also quits).
+//! Capture sources (S2): `{"event":"sourceStatus",…}`, `{"event":"sourceLevel",…}` and the answer
+//! `{"event":"devices",…}`. Moving layers (S1b) are frame rings the engine
 //! writes; the newest frame of each is taken before every program frame. Log lines
 //! (ours and libobs's) go to stderr.
 
@@ -22,6 +24,7 @@
 use cfa4_obs::host::{HostCommand, HostEvent};
 use cfa4_obs::ring::RingWriter;
 use cfa4_obs::scene::{Feeds, LoadedScene};
+use cfa4_obs::sources::{DeviceKind, SourceEvent};
 use cfa4_obs::{BackendChoice, StudioBackend, VideoSettings};
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
@@ -97,6 +100,23 @@ fn take_stdout() -> Result<Events, String> {
     Ok(Events(std::fs::File::from(original)))
 }
 
+/// What the stdin thread hands to the frame loop.
+enum Incoming {
+    /// A scene, loaded and checked (or why it was not).
+    Scene(Result<LoadedScene, String>),
+    /// A request for the capture devices of a kind.
+    Devices { request: u64, kind: DeviceKind },
+}
+
+fn send_source_events(events: &mut Events, list: Vec<SourceEvent>) {
+    for e in list {
+        events.send(&match e {
+            SourceEvent::Status { id, state, message } => HostEvent::SourceStatus { id, state, message },
+            SourceEvent::Level { id, peak_db, rms_db } => HostEvent::SourceLevel { id, peak_db, rms_db },
+        });
+    }
+}
+
 fn run(args: Args, events: &mut Events) -> Result<(), String> {
     let mut ring = RingWriter::open(&args.frames, args.generation).map_err(|e| e.to_string())?;
     let opened = cfa4_obs::open_backend(args.backend, args.video, &args.libobs_dir).map_err(|e| e.to_string())?;
@@ -123,7 +143,7 @@ fn run(args: Args, events: &mut Events) -> Result<(), String> {
     // checked) on this thread and handed to the frame loop
     let quit = Arc::new(AtomicBool::new(false));
     let q2 = quit.clone();
-    let (scenes, incoming) = std::sync::mpsc::channel::<Result<LoadedScene, String>>();
+    let (scenes, incoming) = std::sync::mpsc::channel::<Incoming>();
     let _stdin = std::thread::Builder::new().name("cfa4-studio-host-stdin".into()).spawn(move || {
         let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             for line in std::io::stdin().lock().lines() {
@@ -132,7 +152,12 @@ fn run(args: Args, events: &mut Events) -> Result<(), String> {
                     Ok(HostCommand::Quit) => break,
                     Ok(HostCommand::Scene { scene }) => {
                         let loaded = scene.load().map_err(|e| format!("scene {}: {e}", scene.revision));
-                        if scenes.send(loaded).is_err() {
+                        if scenes.send(Incoming::Scene(loaded)).is_err() {
+                            break;
+                        }
+                    }
+                    Ok(HostCommand::Devices { request, kind }) => {
+                        if scenes.send(Incoming::Devices { request, kind }).is_err() {
                             break;
                         }
                     }
@@ -151,23 +176,42 @@ fn run(args: Args, events: &mut Events) -> Result<(), String> {
         if quit.load(Ordering::SeqCst) {
             break Ok(());
         }
-        // only the newest scene matters when several arrived between two frames
-        if let Some(next) = incoming.try_iter().last() {
+        // only the newest scene matters when several arrived between two frames; a device list
+        // request is answered at once
+        let mut newest = None;
+        for msg in incoming.try_iter() {
+            match msg {
+                Incoming::Scene(scene) => newest = Some(scene),
+                Incoming::Devices { request, kind } => {
+                    let (devices, error) = match backend.list_devices(kind) {
+                        Ok(d) => (d, None),
+                        Err(e) => (Vec::new(), Some(e.to_string())),
+                    };
+                    events.send(&HostEvent::Devices { request, kind, devices, error });
+                }
+            }
+        }
+        if let Some(next) = newest {
             let shown = next.and_then(|scene| match backend.set_scene(&scene) {
                 Ok(()) => {
                     feeds = Feeds::of(&scene);
-                    Ok((scene.revision, scene.layers.len()))
+                    Ok(scene)
                 }
                 Err(e) => Err(format!("scene {}: {e}", scene.revision)),
             });
             match shown {
-                Ok((revision, layers)) => events.send(&HostEvent::SceneShown { revision, layers }),
+                Ok(scene) => {
+                    events.send(&HostEvent::SceneShown { revision: scene.revision, layers: scene.layers.len() });
+                    // the sound sources follow the scene (those it keeps run on without a gap)
+                    send_source_events(events, backend.set_audio(&scene.audio));
+                }
                 Err(message) => {
                     eprintln!("cfa4-studio-host: {message}");
                     events.send(&HostEvent::Error { message });
                 }
             }
         }
+        send_source_events(events, backend.poll_sources());
         for (index, picture) in feeds.poll() {
             if let Err(e) = backend.update_layer(index, &picture) {
                 eprintln!("cfa4-studio-host: layer {index}: {e}");

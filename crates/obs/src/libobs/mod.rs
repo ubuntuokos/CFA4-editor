@@ -19,11 +19,12 @@
 pub mod ffi;
 mod sys;
 
+use crate::sources::{AudioKind, AudioRef, Device, DeviceKind, SourceEvent, SourceState, clamp_db};
 use crate::{Frame, Result, StudioBackend, StudioError, VideoSettings};
 use std::ffi::CString;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 /// The libobs soname the build installs.
 pub const LIBOBS_SONAME: &str = "libobs.so.30";
@@ -61,11 +62,61 @@ pub struct LibObsBackend {
     sink: Arc<sys::FrameSink>,
     raw: Option<sys::RawVideo>,
     scene: Option<sys::Scene>,
+    /// The running sound sources of the shown scene (S2b).
+    audio: Vec<AudioEntry>,
     started: bool,
+    /// When the sound sources' devices were last looked for.
+    last_presence: Instant,
     // field order matters for drop: `shutdown` runs first (Drop impl), then the display is
     // closed, then the library is unloaded.
     api: sys::Api,
     display: Option<sys::Display>,
+}
+
+/// How often a sound source's device is looked for again, to notice a plug or an unplug.
+const PRESENCE_CHECK: Duration = Duration::from_secs(5);
+/// The shortest time between two level reports of one source.
+const LEVEL_INTERVAL: Duration = Duration::from_millis(50);
+/// Output channels 1.. carry the sound sources (channel 0 is the picture).
+const FIRST_AUDIO_CHANNEL: u32 = 1;
+
+/// A sound source of the scene and what libobs runs for it.
+struct AudioEntry {
+    spec: AudioRef,
+    /// `None`: libobs could not create it (the state says why).
+    capture: Option<sys::AudioCapture>,
+    state: SourceState,
+    message: String,
+    last_level: Instant,
+}
+
+impl LibObsBackend {
+    /// Whether the device of a sound source is there now: the state and message to report.
+    fn audio_presence(&self, spec: &AudioRef) -> (SourceState, String) {
+        match self.api.audio_devices(spec.kind) {
+            Err(e) => (SourceState::Error, e.to_string()),
+            Ok(devices) if spec.device.is_empty() => {
+                if devices.is_empty() {
+                    (SourceState::Lost, "no audio device is available (is the sound server running?)".into())
+                } else {
+                    (SourceState::Ok, String::new())
+                }
+            }
+            Ok(devices) if devices.iter().any(|d| d.id == spec.device) => (SourceState::Ok, String::new()),
+            Ok(_) => (SourceState::Lost, format!("the audio device {} is not there", spec.device)),
+        }
+    }
+
+    fn free_audio_channel(&self) -> Option<u32> {
+        (FIRST_AUDIO_CHANNEL..FIRST_AUDIO_CHANNEL + crate::sources::MAX_CAPTURES as u32)
+            .find(|c| !self.audio.iter().any(|a| a.capture.as_ref().is_some_and(|x| x.channel == *c)))
+    }
+
+    fn stop_audio(&mut self, entry: AudioEntry) {
+        if let Some(c) = entry.capture {
+            self.api.destroy_audio(c);
+        }
+    }
 }
 
 impl LibObsBackend {
@@ -85,7 +136,9 @@ impl LibObsBackend {
             sink: Arc::new(sys::FrameSink::new(video.width, video.height)),
             raw: None,
             scene: None,
+            audio: Vec::new(),
             started: false,
+            last_presence: Instant::now(),
             api,
             display: Some(display),
         };
@@ -154,6 +207,81 @@ impl StudioBackend for LibObsBackend {
         Ok(())
     }
 
+    fn set_audio(&mut self, audio: &[AudioRef]) -> Vec<SourceEvent> {
+        let mut events = Vec::new();
+        // what is gone or changed stops; what is unchanged keeps running
+        let old = std::mem::take(&mut self.audio);
+        for entry in old {
+            if audio.contains(&entry.spec) {
+                self.audio.push(entry);
+            } else {
+                self.stop_audio(entry);
+            }
+        }
+        for spec in audio {
+            if self.audio.iter().any(|e| e.spec == *spec) {
+                continue;
+            }
+            let (mut state, mut message) = self.audio_presence(spec);
+            let capture = match self.free_audio_channel() {
+                None => {
+                    (state, message) = (SourceState::Error, "too many sound sources".into());
+                    None
+                }
+                Some(channel) => match self.api.create_audio(spec.id, spec.kind, &spec.device, channel) {
+                    Ok(c) => Some(c),
+                    Err(e) => {
+                        (state, message) = (SourceState::Error, e.to_string());
+                        None
+                    }
+                },
+            };
+            events.push(SourceEvent::Status { id: spec.id, state, message: message.clone() });
+            self.audio.push(AudioEntry { spec: spec.clone(), capture, state, message, last_level: Instant::now() });
+        }
+        events
+    }
+
+    fn poll_sources(&mut self) -> Vec<SourceEvent> {
+        let mut events = Vec::new();
+        let now = Instant::now();
+        for e in &mut self.audio {
+            let Some(c) = &e.capture else { continue };
+            if now.duration_since(e.last_level) < LEVEL_INTERVAL {
+                continue;
+            }
+            e.last_level = now;
+            // a lost source is silent, whatever libobs measured
+            let (peak, rms) = c.level.take().filter(|_| e.state == SourceState::Ok).unwrap_or((f32::NEG_INFINITY, f32::NEG_INFINITY));
+            events.push(SourceEvent::Level { id: e.spec.id, peak_db: clamp_db(peak), rms_db: clamp_db(rms) });
+        }
+        // the devices come and go: look again now and then
+        if !self.audio.is_empty() && now.duration_since(self.last_presence) >= PRESENCE_CHECK {
+            self.last_presence = now;
+            let specs: Vec<AudioRef> = self.audio.iter().filter(|e| e.capture.is_some()).map(|e| e.spec.clone()).collect();
+            for spec in specs {
+                let (state, message) = self.audio_presence(&spec);
+                if let Some(e) = self.audio.iter_mut().find(|e| e.spec == spec)
+                    && (e.state, &e.message) != (state, &message)
+                {
+                    (e.state, e.message) = (state, message.clone());
+                    events.push(SourceEvent::Status { id: spec.id, state, message });
+                }
+            }
+        }
+        events
+    }
+
+    fn list_devices(&mut self, kind: DeviceKind) -> Result<Vec<Device>> {
+        if !self.started {
+            return Err(StudioError::Backend("libobs is not running".into()));
+        }
+        self.api.audio_devices(match kind {
+            DeviceKind::AudioInput => AudioKind::Input,
+            DeviceKind::AudioOutput => AudioKind::Output,
+        })
+    }
+
     fn next_frame(&mut self, timeout: Duration) -> Result<Option<Frame>> {
         if self.raw.is_none() {
             return Err(StudioError::Backend("libobs video is not running".into()));
@@ -162,6 +290,9 @@ impl StudioBackend for LibObsBackend {
     }
 
     fn shutdown(&mut self) {
+        for entry in std::mem::take(&mut self.audio) {
+            self.stop_audio(entry);
+        }
         if let Some(raw) = self.raw.take() {
             self.api.remove_raw_video(raw);
         }

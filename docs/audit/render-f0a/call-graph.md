@@ -981,7 +981,7 @@ A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (56)
+### Hang (58)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -998,6 +998,8 @@ A többi 721 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `autosave.rs` | struct | `AudioPrefs` |
 | `cfa4-engine` | `project_panel.rs` | struct | `ProjectPanelPrefs` |
 | `cfa4-engine` | `settings.rs` | struct | `AudioHardwarePrefs` |
+| `cfa4-engine` | `studio.rs` | enum | `AudioDirection` |
+| `cfa4-engine` | `studio.rs` | struct | `ProgramAudio` |
 | `cfa4-engine` | `task_host.rs` | type | `Sampler` |
 | `cfa4-engine` | `voiceover.rs` | trait | `AudioInput` |
 | `cfa4-export` | `audio_copy.rs` | struct | `AudioDrop` |

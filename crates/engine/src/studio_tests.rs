@@ -95,6 +95,49 @@ fn scenes_and_sources_are_undoable_project_edits() {
     assert_eq!(s.project.studio.current, Some(a));
 }
 
+/// S2b: sound sources have a device, no picture, and are listed apart from the layers.
+#[test]
+fn audio_sources_are_edited_and_listed_apart_from_the_layers() {
+    use super::{AudioDirection, ProgramAudio, program_audio};
+    let mut s = Session::default();
+    scene(&mut s, "Main");
+    let bg = source(&mut s, json!({"type": "color"}));
+    let mic = source(&mut s, json!({"type": "audioInput", "device": " alsa_input.usb-Mic.analog-stereo "}));
+    let desk = source(&mut s, json!({"type": "audioOutput", "name": "Desktop"}));
+    let st = ok(&mut s, "live.studio.scenes", json!({}));
+    let srcs = &st["scenes"][0]["sources"];
+    assert_eq!((srcs[1]["type"].as_str(), srcs[1]["name"].as_str()), (Some("audioInput"), Some("Audio Input")));
+    assert_eq!(srcs[1]["kind"], json!({"type": "audioInput", "device": "alsa_input.usb-Mic.analog-stereo"}));
+    assert_eq!(srcs[2]["kind"], json!({"type": "audioOutput", "device": ""}));
+    // the program draws only the picture sources
+    let (layers, problems) = program_layers(&s.project.studio, |src| render_source(&src.kind));
+    assert_eq!(layers.iter().map(|l| l.source).collect::<Vec<_>>(), vec![bg]);
+    assert!(problems.is_empty(), "{problems:?}");
+    assert_eq!(
+        program_audio(&s.project.studio),
+        vec![
+            ProgramAudio { source: mic, direction: AudioDirection::Input, device: "alsa_input.usb-Mic.analog-stereo".into() },
+            ProgramAudio { source: desk, direction: AudioDirection::Output, device: String::new() },
+        ]
+    );
+    // the device changes (undoable); a hidden source is off; the type cannot change
+    ok(&mut s, "live.studio.source.set", json!({"id": mic, "device": ""}));
+    ok(&mut s, "live.studio.source.set", json!({"id": desk, "visible": false}));
+    assert_eq!(program_audio(&s.project.studio), vec![ProgramAudio { source: mic, direction: AudioDirection::Input, device: String::new() }]);
+    for p in [
+        json!({"id": mic, "device": 5}),
+        json!({"id": mic, "device": "x".repeat(600)}),
+        json!({"id": mic, "device": "a\u{0}b"}),
+        json!({"id": mic, "type": "audioOutput"}),
+    ] {
+        assert!(s.execute("live.studio.source.set", p.clone()).is_err(), "{p}");
+    }
+    s.undo();
+    s.undo();
+    assert_eq!(program_audio(&s.project.studio).len(), 2);
+    assert!(render_source(&SourceKind::AudioInput { device: String::new() }).is_err());
+}
+
 #[test]
 fn hostile_parameters_are_errors_not_edits() {
     let mut s = Session::default();

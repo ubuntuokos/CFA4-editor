@@ -9,6 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
+use crate::sources::{AudioKind, Device};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -69,6 +70,21 @@ pub struct Api {
     sceneitem_set_scale: ffi::FnSceneitemSetVec2,
     sceneitem_set_rot: ffi::FnSceneitemSetRot,
     sceneitem_set_crop: ffi::FnSceneitemSetCrop,
+    data_create: ffi::FnDataCreate,
+    data_set_string: ffi::FnDataSetString,
+    data_release: ffi::FnDataRelease,
+    volmeter_create: ffi::FnVolmeterCreate,
+    volmeter_destroy: ffi::FnVolmeterDestroy,
+    volmeter_attach: ffi::FnVolmeterAttach,
+    volmeter_detach: ffi::FnVolmeterDetach,
+    volmeter_add_callback: ffi::FnVolmeterCallback,
+    volmeter_remove_callback: ffi::FnVolmeterCallback,
+    get_source_properties: ffi::FnGetSourceProperties,
+    properties_destroy: ffi::FnPropertiesDestroy,
+    properties_get: ffi::FnPropertiesGet,
+    list_item_count: ffi::FnListItemCount,
+    list_item_name: ffi::FnListItemText,
+    list_item_string: ffi::FnListItemText,
     // last: dropped after nothing can call the pointers above any more
     _lib: Library,
 }
@@ -117,6 +133,21 @@ impl Api {
                 sceneitem_set_scale: symbol(&lib, b"obs_sceneitem_set_scale\0")?,
                 sceneitem_set_rot: symbol(&lib, b"obs_sceneitem_set_rot\0")?,
                 sceneitem_set_crop: symbol(&lib, b"obs_sceneitem_set_crop\0")?,
+                data_create: symbol(&lib, b"obs_data_create\0")?,
+                data_set_string: symbol(&lib, b"obs_data_set_string\0")?,
+                data_release: symbol(&lib, b"obs_data_release\0")?,
+                volmeter_create: symbol(&lib, b"obs_volmeter_create\0")?,
+                volmeter_destroy: symbol(&lib, b"obs_volmeter_destroy\0")?,
+                volmeter_attach: symbol(&lib, b"obs_volmeter_attach_source\0")?,
+                volmeter_detach: symbol(&lib, b"obs_volmeter_detach_source\0")?,
+                volmeter_add_callback: symbol(&lib, b"obs_volmeter_add_callback\0")?,
+                volmeter_remove_callback: symbol(&lib, b"obs_volmeter_remove_callback\0")?,
+                get_source_properties: symbol(&lib, b"obs_get_source_properties\0")?,
+                properties_destroy: symbol(&lib, b"obs_properties_destroy\0")?,
+                properties_get: symbol(&lib, b"obs_properties_get\0")?,
+                list_item_count: symbol(&lib, b"obs_property_list_item_count\0")?,
+                list_item_name: symbol(&lib, b"obs_property_list_item_name\0")?,
+                list_item_string: symbol(&lib, b"obs_property_list_item_string\0")?,
                 _lib: lib,
             })
         }
@@ -474,6 +505,180 @@ impl Api {
         // SAFETY: `param` came from `Arc::into_raw` in `add_raw_video` and is released once.
         drop(unsafe { Arc::from_raw(raw.param as *const FrameSink) });
     }
+}
+
+// ------------------------------------------------------------------------------ capture sources
+
+/// The libobs source type id of a sound source (the `linux-pulseaudio` module).
+fn audio_type(kind: AudioKind) -> &'static CStr {
+    match kind {
+        AudioKind::Input => c"pulse_input_capture",
+        AudioKind::Output => c"pulse_output_capture",
+    }
+}
+
+/// The newest level of a sound source, left by libobs's audio thread: the loudest peak and RMS
+/// since it was last taken.
+#[derive(Default)]
+pub struct LevelSlot {
+    slot: Mutex<Option<(f32, f32)>>,
+}
+
+impl LevelSlot {
+    /// The (peak, rms) in dB since the last call; `None` when libobs measured nothing.
+    pub fn take(&self) -> Option<(f32, f32)> {
+        self.slot.lock().unwrap_or_else(PoisonError::into_inner).take()
+    }
+
+    fn put(&self, peak: f32, rms: f32) {
+        let mut g = self.slot.lock().unwrap_or_else(PoisonError::into_inner);
+        *g = Some(match *g {
+            Some((p, r)) => (p.max(peak), r.max(rms)),
+            None => (peak, rms),
+        });
+    }
+}
+
+/// The loudest of the channels' dB values (unused channels are minus infinity).
+fn loudest(values: *const f32) -> f32 {
+    if values.is_null() {
+        return f32::NEG_INFINITY;
+    }
+    // SAFETY: libobs passes arrays of `MAX_AUDIO_CHANNELS` floats that live for the call.
+    let v = unsafe { std::slice::from_raw_parts(values, ffi::MAX_AUDIO_CHANNELS) };
+    v.iter().copied().filter(|x| !x.is_nan()).fold(f32::NEG_INFINITY, f32::max)
+}
+
+/// Runs on libobs's audio thread; a panic is caught here, so nothing unwinds into C.
+unsafe extern "C" fn on_volume(param: *mut c_void, magnitude: *const f32, peak: *const f32, _input_peak: *const f32) {
+    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        if param.is_null() {
+            return;
+        }
+        // SAFETY: `param` is the `Arc<LevelSlot>` pointer registered in `create_audio`, alive until
+        // the callback is removed in `destroy_audio` (which waits for running calls).
+        let slot = unsafe { &*(param as *const LevelSlot) };
+        slot.put(loudest(peak), loudest(magnitude));
+    }));
+}
+
+/// A running sound source: a libobs capture source on one output channel, with a volume meter.
+pub struct AudioCapture {
+    source: *mut ffi::obs_source_t,
+    volmeter: *mut ffi::obs_volmeter_t,
+    /// The output channel the source is mixed from (1..).
+    pub channel: u32,
+    param: *mut c_void,
+    pub level: Arc<LevelSlot>,
+}
+
+// SAFETY: the pointers are libobs objects owned by this value and used from one thread at a time;
+// libobs's own API is thread-safe.
+unsafe impl Send for AudioCapture {}
+
+impl Api {
+    /// Starts capturing `device` (empty: the default one) on output channel `channel` and measuring
+    /// its level.
+    pub fn create_audio(&self, id: u64, kind: AudioKind, device: &str, channel: u32) -> Result<AudioCapture> {
+        let device = if device.is_empty() { "default" } else { device };
+        let device = CString::new(device).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
+        let name = CString::new(format!("CFA4 sound {id}")).map_err(|_| StudioError::Invalid("source name".into()))?;
+        // SAFETY: no arguments; returns settings we own (released below).
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        // SAFETY: `settings` is live; both strings are NUL-terminated and copied by libobs.
+        unsafe { (self.data_set_string)(settings, c"device_id".as_ptr(), device.as_ptr()) };
+        // SAFETY: the id is a registered type when the module loaded (NULL is returned otherwise);
+        // the name and settings are valid for the call; we own the returned reference.
+        let source = unsafe { (self.source_create_private)(audio_type(kind).as_ptr(), name.as_ptr(), settings) };
+        // SAFETY: our reference to the settings; the source holds its own.
+        unsafe { (self.data_release)(settings) };
+        if source.is_null() {
+            return Err(StudioError::Backend(format!("{} is not available (the linux-pulseaudio module is not loaded)", audio_type(kind).to_string_lossy())));
+        }
+        // SAFETY: a valid fader type; returns a meter we own.
+        let volmeter = unsafe { (self.volmeter_create)(ffi::OBS_FADER_LOG) };
+        if volmeter.is_null() {
+            // SAFETY: our reference from `obs_source_create_private`, released once.
+            unsafe { (self.source_release)(source) };
+            return Err(StudioError::Backend("obs_volmeter_create failed".into()));
+        }
+        let level = Arc::new(LevelSlot::default());
+        let param = Arc::into_raw(level.clone()) as *mut c_void;
+        // SAFETY: both are live; `param` stays valid until `destroy_audio` removes the callback.
+        unsafe {
+            (self.volmeter_add_callback)(volmeter, on_volume, param);
+            (self.volmeter_attach)(volmeter, source);
+        }
+        // SAFETY: channel 1.. is a valid audio channel; libobs takes its own reference.
+        unsafe { (self.set_output_source)(channel, source) };
+        Ok(AudioCapture { source, volmeter, channel, param, level })
+    }
+
+    /// Stops a sound source and frees what it holds.
+    pub fn destroy_audio(&self, a: AudioCapture) {
+        // SAFETY: the channel holds libobs's reference; clearing it is always valid.
+        unsafe { (self.set_output_source)(a.channel, std::ptr::null_mut()) };
+        // SAFETY: the meter and callback pair registered in `create_audio`; once removed, no call
+        // runs or will run.
+        unsafe {
+            (self.volmeter_remove_callback)(a.volmeter, on_volume, a.param);
+            (self.volmeter_detach)(a.volmeter);
+            (self.volmeter_destroy)(a.volmeter);
+        }
+        // SAFETY: `param` came from `Arc::into_raw` in `create_audio` and is released once.
+        drop(unsafe { Arc::from_raw(a.param as *const LevelSlot) });
+        // SAFETY: our reference from `obs_source_create_private`, released once.
+        unsafe { (self.source_release)(a.source) };
+    }
+
+    /// The capture devices of the source type behind `kind`, from its `device_id` property list
+    /// (the entry "default" is left out: an empty device id means it).
+    pub fn audio_devices(&self, kind: AudioKind) -> Result<Vec<Device>> {
+        // SAFETY: a NUL-terminated id; returns a property list we own (NULL for an unknown type).
+        let props = unsafe { (self.get_source_properties)(audio_type(kind).as_ptr()) };
+        if props.is_null() {
+            return Err(StudioError::Unavailable(format!(
+                "{} is not available (the linux-pulseaudio module is not loaded)",
+                audio_type(kind).to_string_lossy()
+            )));
+        }
+        let mut out = Vec::new();
+        // SAFETY: `props` is live; a NUL-terminated name; the property belongs to the list.
+        let prop = unsafe { (self.properties_get)(props, c"device_id".as_ptr()) };
+        if !prop.is_null() {
+            // SAFETY: `prop` is live while `props` is.
+            let n = unsafe { (self.list_item_count)(prop) }.min(4096);
+            for i in 0..n {
+                // SAFETY: `i < count`; libobs returns NUL-terminated strings owned by the list (or NULL).
+                let (name, id) = unsafe { (text((self.list_item_name)(prop, i)), text((self.list_item_string)(prop, i))) };
+                if let Some(id) = id
+                    && id != "default"
+                    && !id.is_empty()
+                    && id.len() <= crate::sources::MAX_DEVICE_BYTES
+                {
+                    out.push(Device { name: name.unwrap_or_else(|| id.clone()), id });
+                }
+            }
+        }
+        // SAFETY: the list we own, destroyed once; the strings above were copied.
+        unsafe { (self.properties_destroy)(props) };
+        Ok(out)
+    }
+}
+
+/// Copies a C string (or `None` for NULL).
+///
+/// # Safety
+/// `p` is NULL or a NUL-terminated string valid for the call.
+unsafe fn text(p: *const c_char) -> Option<String> {
+    if p.is_null() {
+        return None;
+    }
+    // SAFETY: the caller guarantees a valid NUL-terminated string.
+    Some(unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned())
 }
 
 /// The id of CFA4's picture source type.

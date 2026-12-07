@@ -1110,6 +1110,20 @@
   {
    "class": "audio",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "studio.rs",
+   "name": "AudioDirection"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "ProgramAudio"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
    "kind": "type",
    "module": "task_host.rs",
    "name": "Sampler"

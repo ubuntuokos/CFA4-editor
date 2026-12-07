@@ -31,6 +31,8 @@ pub const MAX_NAME_CHARS: usize = 200;
 pub const MAX_TEXT_CHARS: usize = 10_000;
 /// Longest file path of a picture or media source (bytes).
 pub const MAX_PATH_BYTES: usize = 4096;
+/// Longest device id of a capture source (bytes): a PulseAudio name or a device path.
+pub const MAX_DEVICE_BYTES: usize = 512;
 /// Largest side of a colour source (and of any source picture), in pixels.
 pub const MAX_SOURCE_SIDE: u32 = 8192;
 /// Largest absolute position on the canvas, in pixels.
@@ -118,7 +120,7 @@ pub fn read_sources(scene: Option<&str>, values: Vec<serde_json::Value>) -> (Vec
 }
 
 /// The `type` names of [`SourceKind`].
-const KNOWN_KINDS: &[&str] = &["color", "image", "text"];
+const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput"];
 
 fn tolerant_sources<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<StudioSource>, D::Error> {
     let values = Vec::<serde_json::Value>::deserialize(d)?;
@@ -159,6 +161,19 @@ pub enum SourceKind {
     /// CFA4's live graphics program (credits plan C10): what is on air after TAKE, at the
     /// program size, transparent while nothing is.
     LiveGraphics {},
+    /// A microphone or line input (CFA4-LIVE-STUDIO-001 S2b): the sound server's capture device
+    /// `device` (a PulseAudio / PipeWire-Pulse source name; empty: the default input). Shows no
+    /// picture; the host mixes its sound and measures its level.
+    AudioInput {
+        #[serde(default)]
+        device: String,
+    },
+    /// "What the computer plays" (S2b): the monitor of the output device `device` (a PulseAudio
+    /// monitor source name; empty: the default output). Shows no picture.
+    AudioOutput {
+        #[serde(default)]
+        device: String,
+    },
 }
 
 fn default_font() -> String {
@@ -182,7 +197,14 @@ impl SourceKind {
             SourceKind::Text { .. } => "text",
             SourceKind::Media { .. } => "media",
             SourceKind::LiveGraphics {} => "liveGraphics",
+            SourceKind::AudioInput { .. } => "audioInput",
+            SourceKind::AudioOutput { .. } => "audioOutput",
         }
+    }
+
+    /// Whether the source is sound only: it has no picture, so it is no layer of the program.
+    pub fn is_audio(&self) -> bool {
+        matches!(self, SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. })
     }
 
     /// Whether the source's picture keeps changing (a playing file, the live program): the host
@@ -261,6 +283,11 @@ impl StudioSource {
                 }
             }
             SourceKind::LiveGraphics {} => {}
+            SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => {
+                if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
+                    return None;
+                }
+            }
             SourceKind::Text { text, font, size, .. } => {
                 clip_chars(text, MAX_TEXT_CHARS);
                 clip_chars(font, MAX_NAME_CHARS);
@@ -462,6 +489,35 @@ mod tests {
         assert_eq!(many.repair(), 5);
         assert_eq!(many.scenes.len(), MAX_SCENES);
         assert_eq!(many.current, None, "no current scene stays none");
+    }
+
+    /// S2b: the audio sources keep their device id, an absent device is the default one, and a
+    /// hostile device id is dropped by `repair`.
+    #[test]
+    fn audio_sources_have_a_device_and_are_repaired() {
+        let mic = SourceKind::AudioInput { device: "alsa_input.usb-Mic.analog-stereo".into() };
+        let json = serde_json::to_string(&mic).expect("json");
+        assert_eq!(json, r#"{"type":"audioInput","device":"alsa_input.usb-Mic.analog-stereo"}"#);
+        assert_eq!(serde_json::from_str::<SourceKind>(&json).ok(), Some(mic.clone()));
+        assert_eq!(serde_json::from_str::<SourceKind>(r#"{"type":"audioOutput"}"#).ok(), Some(SourceKind::AudioOutput { device: String::new() }));
+        assert_eq!((mic.type_name(), mic.is_audio(), mic.is_moving()), ("audioInput", true, false));
+        assert!(!SourceKind::text("x").is_audio());
+        let src = |id, kind| StudioSource { kind, ..color(id) };
+        let mut st = LiveStudio {
+            scenes: vec![StudioScene {
+                id: 1,
+                name: "A".into(),
+                sources: vec![
+                    src(2, mic),
+                    src(3, SourceKind::AudioOutput { device: String::new() }),
+                    src(4, SourceKind::AudioInput { device: "x".repeat(MAX_DEVICE_BYTES + 1) }),
+                    src(5, SourceKind::AudioOutput { device: "a\0b".into() }),
+                ],
+            }],
+            current: Some(1),
+        };
+        assert_eq!(st.repair(), 2, "a device id that is too long or has a NUL is dropped");
+        assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2, 3]);
     }
 
     #[test]
