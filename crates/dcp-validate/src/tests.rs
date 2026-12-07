@@ -1086,3 +1086,24 @@ fn rdd52_packing_list_and_encryption_rules() {
     assert!(messages(&r, RDD52_COMPOSITION, Status::Fail).iter().any(|m| m.contains("is not signed (RDD 52 8.7)")));
     assert!(messages(&r, RDD52_PACKING_LIST, Status::Fail).iter().any(|m| m.contains("is not signed (RDD 52 9.2)")));
 }
+
+#[test]
+fn rdd52_metadata_asset_is_required() {
+    let r = rdd52_plain();
+    assert!(messages(&r, RDD52_METADATA, Status::Fail)[0].contains("no CompositionMetadataAsset"), "{:?}", outcome(&r));
+    let cma = format!(
+        "<meta:CompositionMetadataAsset xmlns:meta=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration></meta:CompositionMetadataAsset></AssetList>",
+        uuid(8)
+    );
+    let r = rdd52_docs("rdd52-cma", vec![("</AssetList>", cma)], vec![]);
+    assert_eq!(statuses(&r, RDD52_METADATA), [Status::Pass], "{:?}", outcome(&r));
+}
+
+#[test]
+fn rdd52_profile_has_the_metadata_and_mic_rules() {
+    let p = Profile::builtin("rdd52-bv21").unwrap();
+    assert!(p.contains(RDD52_METADATA) && p.contains(RDD52_MIC));
+    // an unencrypted package has nothing to complain about
+    let r = rdd52("rdd52-nomic", good_track_file(), vec![]);
+    assert_eq!(statuses(&r, RDD52_MIC), [Status::Pass], "{:?}", outcome(&r));
+}
