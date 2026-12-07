@@ -156,7 +156,13 @@ impl Profile {
             "rdd52-bv21" => (
                 "SMPTE RDD 52 (Bv2.1)",
                 Some(Standard::Smpte),
-                [QUICK, &integrity, &cinema, &[RDD52_PICTURE, RDD52_TLM, RDD52_SOUND, RDD52_COMPOSITION, RDD52_PACKING_LIST, RDD52_ENCRYPTION]].concat(),
+                [
+                    QUICK,
+                    &integrity,
+                    &cinema,
+                    &[RDD52_PICTURE, RDD52_TLM, RDD52_SOUND, RDD52_COMPOSITION, RDD52_PACKING_LIST, RDD52_ENCRYPTION, RDD52_METADATA, RDD52_MIC],
+                ]
+                .concat(),
                 vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF],
             ),
             _ => return None,
