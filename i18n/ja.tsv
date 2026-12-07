@@ -5019,6 +5019,7 @@
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video フォルダー（VIDEO_TS）：MPEG-2 720×480、29.97 fps、16:9 アナモルフィック、6 Mbps、GOP 18、AC-3 192 kbps、シーケンスのチャプターマーカーからチャプターを作成
 	DVD-Video folder (VIDEO_TS)	DVD-Video フォルダー（VIDEO_TS）
 	Blu-ray Disc folder (BDMV)	Blu-ray Disc フォルダー（BDMV）
+	Blu-ray Disc folder	Blu-ray Disc フォルダー
 
 # DCP package views (DCP-23)
 	Package	パッケージ

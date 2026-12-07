@@ -2190,6 +2190,7 @@
 	Elementary Stream (.m2v, no audio)	Elemi folyam (.m2v, hang nélkül)
 	DVD-Video folder (VIDEO_TS)	DVD-Video mappa (VIDEO_TS)
 	Blu-ray Disc folder (BDMV)	Blu-ray Disc mappa (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc mappa
 	Key Frame Distance	Kulcskockák távolsága
 	None (I and P only)	Nincs (csak I és P)
 	Off (target bitrate)	Ki (célbitráta)
