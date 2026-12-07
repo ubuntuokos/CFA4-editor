@@ -146,7 +146,11 @@ fn transcript_from_json(v: &Value) -> Result<Transcript> {
     if words.len() > MAX_WORDS {
         return Err(EngineError::Other(format!("a transcript may hold at most {MAX_WORDS} words")));
     }
-    let mut t = Transcript { language: obj.get("language").and_then(Value::as_str).unwrap_or_default().chars().take(16).collect(), source: "imported".into(), ..Default::default() };
+    let mut t = Transcript {
+        language: obj.get("language").and_then(Value::as_str).unwrap_or_default().chars().take(16).collect(),
+        source: "imported".into(),
+        ..Default::default()
+    };
     if let Some(list) = obj.get("speakers").and_then(Value::as_array) {
         for s in list.iter().take(MAX_SPEAKERS) {
             let name = s.as_str().or_else(|| s.get("name").and_then(Value::as_str)).unwrap_or_default();
@@ -176,8 +180,20 @@ fn transcript_from_json(v: &Value) -> Result<Transcript> {
 
 /// The record for one import: revision numbered after the earlier records of the same provider on
 /// the item, and run through the project's repair rules.
-fn make_record(s: &Session, item: ItemId, kind: Kind, path: &str, bytes: &[u8], fields: BTreeMap<String, String>, produced: Vec<Produced>) -> Result<ExternalRecord> {
-    let revision = s.project.external.get(&item).map_or(1, |v| v.iter().filter(|r| r.provider == kind.provider()).map(|r| r.revision).max().unwrap_or(0).saturating_add(1));
+fn make_record(
+    s: &Session,
+    item: ItemId,
+    kind: Kind,
+    path: &str,
+    bytes: &[u8],
+    fields: BTreeMap<String, String>,
+    produced: Vec<Produced>,
+) -> Result<ExternalRecord> {
+    let revision = s
+        .project
+        .external
+        .get(&item)
+        .map_or(1, |v| v.iter().filter(|r| r.provider == kind.provider()).map(|r| r.revision).max().unwrap_or(0).saturating_add(1));
     let mut fields = fields;
     fields.insert("file_name".into(), base_name(path));
     fields.insert("format".into(), kind.format().into());
@@ -225,7 +241,8 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             let format = crate::captions::detect(&path, &bytes).ok_or_else(|| EngineError::Other(format!("{}: not a caption file", base_name(&path))))?;
             s.edit_group("Import External Captions", |s| {
                 let r = crate::captions::import(s, &path, &bytes, format, name.as_deref())?;
-                let seq = r.get("sequence").and_then(Value::as_u64).map(ItemId).ok_or_else(|| EngineError::Other("the caption import named no sequence".into()))?;
+                let seq =
+                    r.get("sequence").and_then(Value::as_u64).map(ItemId).ok_or_else(|| EngineError::Other("the caption import named no sequence".into()))?;
                 let record = make_record(s, seq, kind, &path, &bytes, BTreeMap::new(), vec![Produced::Captions])?;
                 let revision = record.revision;
                 s.edit("Record External Source", |pr, _| {

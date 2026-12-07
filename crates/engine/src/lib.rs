@@ -19,7 +19,6 @@ pub mod beat_markers;
 pub mod camera_proxies;
 pub mod captions;
 pub mod captions_titles;
-pub mod external_import;
 pub mod clip_ops;
 pub mod color;
 pub mod commands;
@@ -38,6 +37,7 @@ pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
+pub mod external_import;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_runtime;
@@ -1489,8 +1489,6 @@ mod camera_proxies_tests;
 #[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]
-mod external_import_tests;
-#[cfg(test)]
 mod clip_ops_tests;
 #[cfg(test)]
 mod color_tests;
@@ -1510,6 +1508,8 @@ mod essential_sound_tests;
 mod explicit_targets_tests;
 #[cfg(test)]
 mod export_tests;
+#[cfg(test)]
+mod external_import_tests;
 #[cfg(test)]
 mod file_tests;
 #[cfg(test)]

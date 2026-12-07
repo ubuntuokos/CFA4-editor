@@ -5545,3 +5545,13 @@ export.summary	Low	alacsony
 	{total} RAM	{total} RAM
 	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} elérhető; képkocka-gyorsítótár {budget}
 	{used} of {budget}	{used} / {budget}
+	Import External File…	Külső fájl importálása…
+	Import External File	Külső fájl importálása
+	File:	Fájl:
+	Choose…	Kiválasztás…
+	Item:	Elem:
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	A feliratok az aktív szekvenciába kerülnek. Az átirat vagy oEmbed fájlhoz elem kell.
+	Show origins	Eredet megjelenítése
+	Importing…	Importálás…
+	Imported ({provider}).	Importálva ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elem: {item}): {provider}, {revision}. változat, {file}
