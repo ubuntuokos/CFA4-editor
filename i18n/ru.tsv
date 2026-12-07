@@ -5217,3 +5217,33 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепты
+	Opening	Начало
+	Outro	Концовка
+	Transition	Переход
+	Typography	Типографика
+	Camera	Камера
+	Rhythm	Ритм
+	Interaction	Взаимодействие
+	UI entrance	Появление интерфейса
+	Data	Данные
+	Position X	Позиция X
+	Position Y	Позиция Y
+	Scale width	Ширина масштаба
+	Scale height	Высота масштаба
+	Draft	Черновик
+	In review	На проверке
+	Approved	Утверждён
+	Nothing to preview	Нечего просматривать
+	No recipe folder	Нет папки с рецептами
+	Open folder…	Открыть папку…
+	Search recipes	Поиск рецептов
+	Apply to selected clips	Применить к выбранным клипам
+	{n} recipes loaded.	Загружено рецептов: {n}.
+	{n} files were refused (first: {file}: {code}).	Отклонено файлов: {n} (первый: {file}: {code}).
+	All categories	Все категории
+	All tags	Все теги
+	{shown} of {total} recipes	{shown} из {total} рецептов
+	Select a recipe	Выберите рецепт
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Этот рецепт анимирует клипы ({n}) в таком порядке: {names}. Выберите столько клипов.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Исходный текст корректен; это его предпросмотр. «Применить» использует рецепт из библиотеки.

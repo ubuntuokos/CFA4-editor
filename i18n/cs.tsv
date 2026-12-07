@@ -5234,3 +5234,33 @@ export.summary	Low	nízká
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepty
+	Opening	Úvod
+	Outro	Závěr
+	Transition	Přechod
+	Typography	Typografie
+	Camera	Kamera
+	Rhythm	Rytmus
+	Interaction	Interakce
+	UI entrance	Vstup rozhraní
+	Data	Data
+	Position X	Pozice X
+	Position Y	Pozice Y
+	Scale width	Šířka měřítka
+	Scale height	Výška měřítka
+	Draft	Koncept
+	In review	V revizi
+	Approved	Schváleno
+	Nothing to preview	Není co zobrazit
+	No recipe folder	Žádná složka receptů
+	Open folder…	Otevřít složku…
+	Search recipes	Hledat recepty
+	Apply to selected clips	Použít na vybrané klipy
+	{n} recipes loaded.	Načteno receptů: {n}.
+	{n} files were refused (first: {file}: {code}).	Odmítnuté soubory: {n} (první: {file}: {code}).
+	All categories	Všechny kategorie
+	All tags	Všechny štítky
+	{shown} of {total} recipes	{shown} z {total} receptů
+	Select a recipe	Vyberte recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Tento recept animuje klipy ({n}) v tomto pořadí: {names}. Vyberte tolik klipů.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Zdrojový text je platný; toto je jeho náhled. Použití využije recept z knihovny.

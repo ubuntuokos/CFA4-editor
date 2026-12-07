@@ -5234,3 +5234,33 @@ export.summary	Low	laag
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepten
+	Opening	Opening
+	Outro	Slot
+	Transition	Overgang
+	Typography	Typografie
+	Camera	Camera
+	Rhythm	Ritme
+	Interaction	Interactie
+	UI entrance	UI-intrede
+	Data	Gegevens
+	Position X	Positie X
+	Position Y	Positie Y
+	Scale width	Schaalbreedte
+	Scale height	Schaalhoogte
+	Draft	Concept
+	In review	In beoordeling
+	Approved	Goedgekeurd
+	Nothing to preview	Niets om te bekijken
+	No recipe folder	Geen receptenmap
+	Open folder…	Map openen…
+	Search recipes	Recepten zoeken
+	Apply to selected clips	Toepassen op geselecteerde clips
+	{n} recipes loaded.	{n} recepten geladen.
+	{n} files were refused (first: {file}: {code}).	{n} bestanden zijn geweigerd (eerste: {file}: {code}).
+	All categories	Alle categorieën
+	All tags	Alle labels
+	{shown} of {total} recipes	{shown} van {total} recepten
+	Select a recipe	Kies een recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Dit recept animeert {n} clips in deze volgorde: {names}. Selecteer evenveel clips.
+	The source text is valid; this is its preview. Apply uses the library recipe.	De brontekst is geldig; dit is de voorvertoning. Toepassen gebruikt het recept uit de bibliotheek.

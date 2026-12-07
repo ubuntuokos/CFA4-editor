@@ -5236,3 +5236,33 @@ export.summary	Low	lav
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Opskrifter
+	Opening	Åbning
+	Outro	Afslutning
+	Transition	Overgang
+	Typography	Typografi
+	Camera	Kamera
+	Rhythm	Rytme
+	Interaction	Interaktion
+	UI entrance	UI-indgang
+	Data	Data
+	Position X	Position X
+	Position Y	Position Y
+	Scale width	Skaleringsbredde
+	Scale height	Skaleringshøjde
+	Draft	Kladde
+	In review	Til gennemsyn
+	Approved	Godkendt
+	Nothing to preview	Intet at se forhåndsvisning af
+	No recipe folder	Ingen opskriftsmappe
+	Open folder…	Åbn mappe…
+	Search recipes	Søg i opskrifter
+	Apply to selected clips	Anvend på valgte klip
+	{n} recipes loaded.	{n} opskrifter indlæst.
+	{n} files were refused (first: {file}: {code}).	{n} filer blev afvist (første: {file}: {code}).
+	All categories	Alle kategorier
+	All tags	Alle tags
+	{shown} of {total} recipes	{shown} af {total} opskrifter
+	Select a recipe	Vælg en opskrift
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Denne opskrift animerer {n} klip i denne rækkefølge: {names}. Vælg så mange klip.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Kildeteksten er gyldig; dette er dens forhåndsvisning. Anvend bruger opskriften fra biblioteket.

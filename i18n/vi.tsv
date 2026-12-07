@@ -5234,3 +5234,33 @@ export.summary	Low	thấp
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Công thức
+	Opening	Mở đầu
+	Outro	Kết thúc
+	Transition	Chuyển cảnh
+	Typography	Kiểu chữ
+	Camera	Máy quay
+	Rhythm	Nhịp điệu
+	Interaction	Tương tác
+	UI entrance	Giao diện xuất hiện
+	Data	Dữ liệu
+	Position X	Vị trí X
+	Position Y	Vị trí Y
+	Scale width	Chiều rộng tỷ lệ
+	Scale height	Chiều cao tỷ lệ
+	Draft	Bản nháp
+	In review	Đang xem xét
+	Approved	Đã duyệt
+	Nothing to preview	Không có gì để xem trước
+	No recipe folder	Không có thư mục công thức
+	Open folder…	Mở thư mục…
+	Search recipes	Tìm công thức
+	Apply to selected clips	Áp dụng cho các clip đã chọn
+	{n} recipes loaded.	Đã tải {n} công thức.
+	{n} files were refused (first: {file}: {code}).	Đã từ chối {n} tệp (đầu tiên: {file}: {code}).
+	All categories	Tất cả danh mục
+	All tags	Tất cả thẻ
+	{shown} of {total} recipes	{shown} trên {total} công thức
+	Select a recipe	Chọn một công thức
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Công thức này tạo hoạt ảnh cho {n} clip theo thứ tự: {names}. Hãy chọn đúng số clip đó.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Văn bản nguồn hợp lệ; đây là bản xem trước. Áp dụng dùng công thức trong thư viện.

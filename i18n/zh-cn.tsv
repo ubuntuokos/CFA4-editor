@@ -5232,3 +5232,33 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	配方
+	Opening	开场
+	Outro	片尾
+	Transition	转场
+	Typography	排版
+	Camera	摄像机
+	Rhythm	节奏
+	Interaction	交互
+	UI entrance	界面入场
+	Data	数据
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	缩放宽度
+	Scale height	缩放高度
+	Draft	草稿
+	In review	审核中
+	Approved	已批准
+	Nothing to preview	没有可预览的内容
+	No recipe folder	没有配方文件夹
+	Open folder…	打开文件夹…
+	Search recipes	搜索配方
+	Apply to selected clips	应用到所选剪辑
+	{n} recipes loaded.	已加载 {n} 个配方。
+	{n} files were refused (first: {file}: {code}).	已拒绝 {n} 个文件（第一个：{file}：{code}）。
+	All categories	所有类别
+	All tags	所有标签
+	{shown} of {total} recipes	{total} 个配方中的 {shown} 个
+	Select a recipe	选择一个配方
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	此配方按以下顺序为 {n} 个剪辑制作动画：{names}。请选择相同数量的剪辑。
+	The source text is valid; this is its preview. Apply uses the library recipe.	源文本有效；这是它的预览。“应用”使用库中的配方。

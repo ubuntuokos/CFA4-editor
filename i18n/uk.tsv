@@ -5217,3 +5217,33 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Початок
+	Outro	Завершення
+	Transition	Перехід
+	Typography	Типографіка
+	Camera	Камера
+	Rhythm	Ритм
+	Interaction	Взаємодія
+	UI entrance	Поява інтерфейсу
+	Data	Дані
+	Position X	Позиція X
+	Position Y	Позиція Y
+	Scale width	Ширина масштабу
+	Scale height	Висота масштабу
+	Draft	Чернетка
+	In review	На перевірці
+	Approved	Затверджено
+	Nothing to preview	Немає що переглядати
+	No recipe folder	Немає теки з рецептами
+	Open folder…	Відкрити теку…
+	Search recipes	Пошук рецептів
+	Apply to selected clips	Застосувати до вибраних кліпів
+	{n} recipes loaded.	Завантажено рецептів: {n}.
+	{n} files were refused (first: {file}: {code}).	Відхилено файлів: {n} (перший: {file}: {code}).
+	All categories	Усі категорії
+	All tags	Усі теги
+	{shown} of {total} recipes	{shown} із {total} рецептів
+	Select a recipe	Виберіть рецепт
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Цей рецепт анімує кліпи ({n}) у такому порядку: {names}. Виберіть стільки кліпів.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Вихідний текст дійсний; це його попередній перегляд. «Застосувати» використовує рецепт із бібліотеки.

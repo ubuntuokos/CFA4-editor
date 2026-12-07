@@ -5237,3 +5237,33 @@ export.summary	Low	žema
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receptai
+	Opening	Pradžia
+	Outro	Pabaiga
+	Transition	Perėjimas
+	Typography	Tipografija
+	Camera	Kamera
+	Rhythm	Ritmas
+	Interaction	Sąveika
+	UI entrance	Sąsajos įėjimas
+	Data	Duomenys
+	Position X	Padėtis X
+	Position Y	Padėtis Y
+	Scale width	Mastelio plotis
+	Scale height	Mastelio aukštis
+	Draft	Juodraštis
+	In review	Peržiūrima
+	Approved	Patvirtinta
+	Nothing to preview	Nėra ką peržiūrėti
+	No recipe folder	Nėra receptų aplanko
+	Open folder…	Atidaryti aplanką…
+	Search recipes	Ieškoti receptų
+	Apply to selected clips	Taikyti pasirinktiems klipams
+	{n} recipes loaded.	Įkelta receptų: {n}.
+	{n} files were refused (first: {file}: {code}).	Atmesta failų: {n} (pirmas: {file}: {code}).
+	All categories	Visos kategorijos
+	All tags	Visos žymos
+	{shown} of {total} recipes	{shown} iš {total} receptų
+	Select a recipe	Pasirinkite receptą
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Šis receptas animuoja klipus ({n}) tokia tvarka: {names}. Pasirinkite tiek klipų.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Šaltinio tekstas galioja; tai jo peržiūra. Taikant naudojamas bibliotekos receptas.

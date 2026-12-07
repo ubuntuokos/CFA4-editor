@@ -5234,3 +5234,33 @@ export.summary	Low	niska
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receptury
+	Opening	Otwarcie
+	Outro	Zakończenie
+	Transition	Przejście
+	Typography	Typografia
+	Camera	Kamera
+	Rhythm	Rytm
+	Interaction	Interakcja
+	UI entrance	Wejście interfejsu
+	Data	Dane
+	Position X	Pozycja X
+	Position Y	Pozycja Y
+	Scale width	Szerokość skali
+	Scale height	Wysokość skali
+	Draft	Wersja robocza
+	In review	W recenzji
+	Approved	Zatwierdzone
+	Nothing to preview	Brak podglądu
+	No recipe folder	Brak folderu receptur
+	Open folder…	Otwórz folder…
+	Search recipes	Szukaj receptur
+	Apply to selected clips	Zastosuj do zaznaczonych klipów
+	{n} recipes loaded.	Wczytano receptur: {n}.
+	{n} files were refused (first: {file}: {code}).	Odrzucono plików: {n} (pierwszy: {file}: {code}).
+	All categories	Wszystkie kategorie
+	All tags	Wszystkie tagi
+	{shown} of {total} recipes	{shown} z {total} receptur
+	Select a recipe	Wybierz recepturę
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ta receptura animuje klipy ({n}) w tej kolejności: {names}. Zaznacz tyle klipów.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Tekst źródłowy jest poprawny; to jest jego podgląd. Zastosuj używa receptury z biblioteki.

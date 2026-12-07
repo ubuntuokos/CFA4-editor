@@ -5241,3 +5241,33 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recetas
+	Opening	Apertura
+	Outro	Cierre
+	Transition	Transición
+	Typography	Tipografía
+	Camera	Cámara
+	Rhythm	Ritmo
+	Interaction	Interacción
+	UI entrance	Entrada de interfaz
+	Data	Datos
+	Position X	Posición X
+	Position Y	Posición Y
+	Scale width	Ancho de escala
+	Scale height	Alto de escala
+	Draft	Borrador
+	In review	En revisión
+	Approved	Aprobado
+	Nothing to preview	Nada que previsualizar
+	No recipe folder	Sin carpeta de recetas
+	Open folder…	Abrir carpeta…
+	Search recipes	Buscar recetas
+	Apply to selected clips	Aplicar a los clips seleccionados
+	{n} recipes loaded.	{n} recetas cargadas.
+	{n} files were refused (first: {file}: {code}).	Se rechazaron {n} archivos (el primero: {file}: {code}).
+	All categories	Todas las categorías
+	All tags	Todas las etiquetas
+	{shown} of {total} recipes	{shown} de {total} recetas
+	Select a recipe	Seleccione una receta
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Esta receta anima {n} clips en este orden: {names}. Seleccione esa cantidad de clips.
+	The source text is valid; this is its preview. Apply uses the library recipe.	El texto fuente es válido; esta es su vista previa. Aplicar usa la receta de la biblioteca.

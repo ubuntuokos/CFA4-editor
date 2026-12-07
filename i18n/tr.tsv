@@ -5235,3 +5235,33 @@ export.summary	Low	düşük
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Tarifler
+	Opening	Açılış
+	Outro	Kapanış
+	Transition	Geçiş
+	Typography	Tipografi
+	Camera	Kamera
+	Rhythm	Ritim
+	Interaction	Etkileşim
+	UI entrance	Arayüz girişi
+	Data	Veri
+	Position X	Konum X
+	Position Y	Konum Y
+	Scale width	Ölçek genişliği
+	Scale height	Ölçek yüksekliği
+	Draft	Taslak
+	In review	İncelemede
+	Approved	Onaylandı
+	Nothing to preview	Önizlenecek bir şey yok
+	No recipe folder	Tarif klasörü yok
+	Open folder…	Klasörü aç…
+	Search recipes	Tarif ara
+	Apply to selected clips	Seçili kliplere uygula
+	{n} recipes loaded.	{n} tarif yüklendi.
+	{n} files were refused (first: {file}: {code}).	{n} dosya reddedildi (ilki: {file}: {code}).
+	All categories	Tüm kategoriler
+	All tags	Tüm etiketler
+	{shown} of {total} recipes	{total} tarifin {shown} tanesi
+	Select a recipe	Bir tarif seçin
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Bu tarif {n} klibi şu sırayla canlandırır: {names}. O kadar klip seçin.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Kaynak metin geçerli; bu onun önizlemesi. Uygula, kitaplıktaki tarifi kullanır.

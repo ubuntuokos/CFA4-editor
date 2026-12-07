@@ -5237,3 +5237,33 @@ export.summary	Low	ниско
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Начало
+	Outro	Край
+	Transition	Преход
+	Typography	Типография
+	Camera	Камера
+	Rhythm	Ритъм
+	Interaction	Взаимодействие
+	UI entrance	Поява на интерфейса
+	Data	Данни
+	Position X	Позиция X
+	Position Y	Позиция Y
+	Scale width	Ширина на мащаба
+	Scale height	Височина на мащаба
+	Draft	Чернова
+	In review	За преглед
+	Approved	Одобрен
+	Nothing to preview	Няма какво да се прегледа
+	No recipe folder	Няма папка с рецепти
+	Open folder…	Отваряне на папка…
+	Search recipes	Търсене на рецепти
+	Apply to selected clips	Прилагане към избраните клипове
+	{n} recipes loaded.	Заредени рецепти: {n}.
+	{n} files were refused (first: {file}: {code}).	Отказани файлове: {n} (първият: {file}: {code}).
+	All categories	Всички категории
+	All tags	Всички етикети
+	{shown} of {total} recipes	{shown} от {total} рецепти
+	Select a recipe	Изберете рецепта
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Тази рецепта анимира {n} клипа в този ред: {names}. Изберете толкова клипове.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Изходният текст е валиден; това е неговият преглед. Прилагането използва рецептата от библиотеката.

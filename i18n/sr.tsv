@@ -5234,3 +5234,33 @@ export.summary	Low	низак
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Увод
+	Outro	Завршетак
+	Transition	Прелаз
+	Typography	Типографија
+	Camera	Камера
+	Rhythm	Ритам
+	Interaction	Интеракција
+	UI entrance	Улаз интерфејса
+	Data	Подаци
+	Position X	Положај X
+	Position Y	Положај Y
+	Scale width	Ширина размере
+	Scale height	Висина размере
+	Draft	Нацрт
+	In review	На прегледу
+	Approved	Одобрено
+	Nothing to preview	Нема шта да се прегледа
+	No recipe folder	Нема фасцикле са рецептима
+	Open folder…	Отвори фасциклу…
+	Search recipes	Претражи рецепте
+	Apply to selected clips	Примени на изабране клипове
+	{n} recipes loaded.	Учитано рецепата: {n}.
+	{n} files were refused (first: {file}: {code}).	Одбијено датотека: {n} (прва: {file}: {code}).
+	All categories	Све категорије
+	All tags	Све ознаке
+	{shown} of {total} recipes	{shown} од {total} рецепата
+	Select a recipe	Изаберите рецепт
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Овај рецепт анимира {n} клипова овим редоследом: {names}. Изаберите толико клипова.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Изворни текст је исправан; ово је његов преглед. Примена користи рецепт из библиотеке.
