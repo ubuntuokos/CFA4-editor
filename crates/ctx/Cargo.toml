@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-ctx"
+description = "CFA4 output budget core (layer L2): output classifier, summaries that keep structure and errors, in-memory handles with paging; pure logic, no database, no I/O"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
