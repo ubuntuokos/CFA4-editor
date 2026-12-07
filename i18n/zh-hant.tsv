@@ -5415,3 +5415,9 @@ export.summary	Low	低
 	{count} control device(s) found	找到 {count} 個控制裝置
 	{count} tablet device(s)	{count} 個繪圖板裝置
 	{count} tablet device(s) found	找到 {count} 個繪圖板裝置
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	已插入相機記憶卡：{name}
+	Nothing	不執行任何動作
+	Notify	通知
+	Open the Media Browser	開啟媒體瀏覽器
+	When a camera card is inserted:	插入相機記憶卡時：

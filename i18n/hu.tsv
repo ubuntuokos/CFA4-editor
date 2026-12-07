@@ -5448,3 +5448,9 @@ export.summary	Low	alacsony
 	{count} control device(s) found	{count} vezérlőeszköz található
 	{count} tablet device(s)	{count} táblaeszköz
 	{count} tablet device(s) found	{count} táblaeszköz található
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakártya behelyezve: {name}
+	Nothing	Semmi
+	Notify	Értesítés
+	Open the Media Browser	A Médiaböngésző megnyitása
+	When a camera card is inserted:	Kamerakártya behelyezésekor:

@@ -5419,3 +5419,9 @@ export.summary	Low	nizka
 	{count} control device(s) found	Najdene krmilne naprave: {count}
 	{count} tablet device(s)	Naprave tablice: {count}
 	{count} tablet device(s) found	Najdene naprave tablice: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Vstavljena kartica kamere: {name}
+	Nothing	Nič
+	Notify	Obvesti
+	Open the Media Browser	Odpri brskalnik medijev
+	When a camera card is inserted:	Ko je vstavljena kartica kamere:

@@ -5418,3 +5418,9 @@ export.summary	Low	χαμηλή
 	{count} control device(s) found	Βρέθηκαν συσκευές ελέγχου: {count}
 	{count} tablet device(s)	Συσκευές ταμπλέτας: {count}
 	{count} tablet device(s) found	Βρέθηκαν συσκευές ταμπλέτας: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Τοποθετήθηκε κάρτα κάμερας: {name}
+	Nothing	Τίποτα
+	Notify	Ειδοποίηση
+	Open the Media Browser	Άνοιγμα του προγράμματος περιήγησης πολυμέσων
+	When a camera card is inserted:	Όταν τοποθετείται κάρτα κάμερας:

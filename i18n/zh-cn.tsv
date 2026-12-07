@@ -5414,3 +5414,9 @@
 	{count} control device(s) found	找到 {count} 个控制设备
 	{count} tablet device(s)	{count} 个绘图板设备
 	{count} tablet device(s) found	找到 {count} 个绘图板设备
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	已插入相机存储卡：{name}
+	Nothing	无操作
+	Notify	通知
+	Open the Media Browser	打开媒体浏览器
+	When a camera card is inserted:	插入相机存储卡时：

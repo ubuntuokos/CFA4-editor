@@ -5416,3 +5416,9 @@ export.summary	Low	thấp
 	{count} control device(s) found	Tìm thấy {count} thiết bị điều khiển
 	{count} tablet device(s)	{count} thiết bị bảng vẽ
 	{count} tablet device(s) found	Tìm thấy {count} thiết bị bảng vẽ
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Đã lắp thẻ máy quay: {name}
+	Nothing	Không làm gì
+	Notify	Thông báo
+	Open the Media Browser	Mở Trình duyệt phương tiện
+	When a camera card is inserted:	Khi lắp thẻ máy quay:

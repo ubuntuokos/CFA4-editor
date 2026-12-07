@@ -5410,3 +5410,9 @@
 	{count} control device(s) found	컨트롤 장치 {count}개 발견
 	{count} tablet device(s)	태블릿 장치 {count}개
 	{count} tablet device(s) found	태블릿 장치 {count}개 발견
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	카메라 카드가 삽입됨: {name}
+	Nothing	아무 것도 안 함
+	Notify	알림
+	Open the Media Browser	미디어 브라우저 열기
+	When a camera card is inserted:	카메라 카드를 삽입하면:

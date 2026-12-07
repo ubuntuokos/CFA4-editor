@@ -5419,3 +5419,9 @@ export.summary	Low	დაბალი
 	{count} control device(s) found	ნაპოვნია სამართავი მოწყობილობები: {count}
 	{count} tablet device(s)	პლანშეტის მოწყობილობები: {count}
 	{count} tablet device(s) found	ნაპოვნია პლანშეტის მოწყობილობები: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	ჩაიდო კამერის ბარათი: {name}
+	Nothing	არაფერი
+	Notify	შეტყობინება
+	Open the Media Browser	მედიის ბრაუზერის გახსნა
+	When a camera card is inserted:	კამერის ბარათის ჩადებისას:

@@ -1,7 +1,8 @@
 """Hardware & Devices ▸ Cameras & Card Readers (CFA4-SETTINGS-HW-005 R1,
 docs/plans/CFA4-SETTINGS-HW-005.md): fake video inputs and card folders on disk; card recognition
 from folder names only (DCIM, Sony XAVC, P2, BRAW, and a plain USB stick), the clip count, the
-Media Browser button and the Overview row.
+Media Browser button and the Overview row; R5: the ``cameras.onCardInserted`` combo box and the
+editor's card watcher.
 """
 
 from __future__ import annotations
@@ -19,7 +20,17 @@ else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
-from cfa4_qt.panels.settings_cameras import Camera, CameraFormat, card_folders, cameras, count_clips, find_cards, format_lines  # noqa: E402
+from cfa4_qt.panels.settings_cameras import (  # noqa: E402
+    Camera,
+    CameraFormat,
+    CardWatcher,
+    card_action,
+    card_folders,
+    cameras,
+    count_clips,
+    find_cards,
+    format_lines,
+)
 from cfa4_qt.panels.settings_devices import GB, Volume  # noqa: E402
 
 from test_qt_settings_devices import Engine  # noqa: E402
@@ -130,3 +141,55 @@ def test_nothing_found(app: Any) -> None:
     d = PreferencesDialog(None, Engine(), "cameras", displays=list, mounts=list, video_inputs=list, card_roots=list)
     assert find(d, QtWidgets.QLabel, "settings.cameras.page.empty").text() == "No camera, capture card or camera card found."
     d.close()
+
+
+def test_card_action_setting(app: Any, tmp_path: Path) -> None:
+    vols, roots = make_cards(tmp_path)
+    eng = Engine()
+    eng.values = {"cameras": {"onCardInserted": "openMediaBrowser"}}
+    d = PreferencesDialog(None, eng, "cameras", displays=list, mounts=lambda: list(vols), video_inputs=list, card_roots=lambda: roots)
+    find(d, QtWidgets.QWidget, "settings.cameras.page").select("card:" + vols[1].root)
+    find(d, QtWidgets.QTabWidget, "settings.cameras.page.tabs").setCurrentIndex(2)
+    combo = find(d, QtWidgets.QComboBox, "settings.cameras.onCardInserted")
+    assert [combo.itemData(i) for i in range(combo.count())] == ["nothing", "notify", "openMediaBrowser"]
+    assert combo.currentData() == "openMediaBrowser"
+    combo.setCurrentIndex(0)
+    assert d.values["cameras"]["onCardInserted"] == "nothing"
+    d.close()
+    assert card_action("openMediaBrowser") == "openMediaBrowser"
+    assert [card_action(x) for x in (None, "", "import", 3)] == ["notify"] * 4
+
+
+def test_card_watcher(app: Any, tmp_path: Path) -> None:
+    vols, roots = make_cards(tmp_path)
+    shown = list(vols)
+    w = CardWatcher(None, lambda: list(shown), lambda: roots, settle_ms=0)
+    got: list[tuple[str, str]] = []
+    w.inserted.connect(lambda root, title: got.append((root, title)))
+    w.start()
+    w.scan()
+    assert got == []  # the cards present at start are not announced
+    new = tmp_path / "media" / "anna" / "A7S"
+    (new / "PRIVATE" / "M4ROOT").mkdir(parents=True)
+    shown.append(Volume(str(new), "A7S", "/dev/sdg1", "exfat", 64 * GB, 60 * GB))
+    shown.append(Volume(str(tmp_path / "elsewhere"), "X", "/dev/sdh1"))  # not a removable place
+    w.scan()
+    w.scan()
+    assert got == [(str(new), f"A7S ({new})")]  # once only
+    # removed and inserted again: announced again
+    shown.pop()
+    shown.pop()
+    w.scan()
+    shown.append(Volume(str(new), "A7S"))
+    w.scan()
+    assert len(got) == 2
+    # the watched places: the existing one, and the parent of one that does not exist yet
+    assert w._watcher.directories() == [roots[0]]
+    (tmp_path / "run" / "media").mkdir(parents=True)
+    w.scan()
+    assert sorted(w._watcher.directories()) == sorted([roots[0], str(tmp_path / "run" / "media")])
+    broken = CardWatcher(None, lambda: (_ for _ in ()).throw(OSError("mtab")), lambda: roots, settle_ms=0)
+    broken.start()
+    broken.scan()
+    w.deleteLater()
+    broken.deleteLater()

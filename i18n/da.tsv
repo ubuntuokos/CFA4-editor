@@ -5418,3 +5418,9 @@ export.summary	Low	lav
 	{count} control device(s) found	{count} styreenhed(er) fundet
 	{count} tablet device(s)	{count} pladeenhed(er)
 	{count} tablet device(s) found	{count} pladeenhed(er) fundet
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort indsat: {name}
+	Nothing	Intet
+	Notify	Giv besked
+	Open the Media Browser	Åbn mediebrowseren
+	When a camera card is inserted:	Når et kamerakort indsættes:

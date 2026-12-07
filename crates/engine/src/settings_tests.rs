@@ -1188,3 +1188,20 @@ fn display_and_storage_prefs_are_settable_and_clamped() {
     assert_eq!((p.displays.fullscreen_playback.as_str(), p.storage.low_space_gb), ("auto", settings::LOW_SPACE_GB_MAX));
     assert!(settings::category("displays").is_none() && settings::category("storage").is_none());
 }
+
+#[test]
+fn camera_card_action_is_settable_and_repaired() {
+    // CFA4-SETTINGS-HW-005 R5: Qt-only key, no category of its own (as displays / storage)
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "cameras.onCardInserted"})).unwrap(), json!("notify"));
+    for v in settings::CARD_INSERTED {
+        s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": v})).unwrap();
+        assert_eq!(s.prefs.cameras.on_card_inserted, *v);
+    }
+    s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": "importEverything"})).unwrap();
+    assert_eq!(s.prefs.cameras.on_card_inserted, "notify");
+    assert!(s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": 3})).is_err());
+    let p = Preferences::from_value(json!({"cameras": {"onCardInserted": ""}}));
+    assert_eq!(p.cameras.on_card_inserted, "notify");
+    assert!(settings::category("cameras").is_none());
+}

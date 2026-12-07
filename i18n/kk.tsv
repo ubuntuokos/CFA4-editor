@@ -5418,3 +5418,9 @@ export.summary	Low	төмен
 	{count} control device(s) found	Табылған басқару құрылғылары: {count}
 	{count} tablet device(s)	Планшет құрылғылары: {count}
 	{count} tablet device(s) found	Табылған планшет құрылғылары: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Камера картасы салынды: {name}
+	Nothing	Ештеңе
+	Notify	Хабарлау
+	Open the Media Browser	Медиа шолғышын ашу
+	When a camera card is inserted:	Камера картасы салынғанда:

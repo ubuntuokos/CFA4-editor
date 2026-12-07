@@ -5416,3 +5416,9 @@ export.summary	Low	laag
 	{count} control device(s) found	{count} bedieningsapparaat/-apparaten gevonden
 	{count} tablet device(s)	{count} tabletapparaat/-apparaten
 	{count} tablet device(s) found	{count} tabletapparaat/-apparaten gevonden
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Camerakaart geplaatst: {name}
+	Nothing	Niets
+	Notify	Melden
+	Open the Media Browser	De mediabrowser openen
+	When a camera card is inserted:	Als een camerakaart wordt geplaatst:

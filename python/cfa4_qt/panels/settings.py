@@ -403,6 +403,8 @@ class PreferencesDialog(QDialog):
         # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
         self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots)
         self.cameras.browse = browse
+        self.cameras.set_value = lambda k, v: self.set_value(k, v)
+        self.cameras.value = self.local.value
         # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
         self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
         self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)

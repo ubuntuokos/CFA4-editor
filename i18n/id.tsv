@@ -5424,3 +5424,9 @@
 	{count} control device(s) found	{count} perangkat kontrol ditemukan
 	{count} tablet device(s)	{count} perangkat tablet
 	{count} tablet device(s) found	{count} perangkat tablet ditemukan
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kartu kamera dimasukkan: {name}
+	Nothing	Tidak ada
+	Notify	Beri tahu
+	Open the Media Browser	Buka Peramban Media
+	When a camera card is inserted:	Saat kartu kamera dimasukkan:

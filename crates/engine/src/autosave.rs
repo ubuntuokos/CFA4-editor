@@ -186,6 +186,8 @@ pub struct Preferences {
     pub displays: settings::DisplayPrefs,
     /// Hardware & Devices ▸ Storage Devices (Qt editor; CFA4-SETTINGS-HW-004).
     pub storage: settings::StoragePrefs,
+    /// Hardware & Devices ▸ Cameras & Card Readers (Qt editor; CFA4-SETTINGS-HW-005).
+    pub cameras: settings::CameraPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
     pub project_defaults: settings::ProjectDefaultsPrefs,
@@ -226,6 +228,7 @@ impl Default for Preferences {
             memory: Default::default(),
             displays: Default::default(),
             storage: Default::default(),
+            cameras: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
             project_defaults: Default::default(),
@@ -436,6 +439,7 @@ impl Preferences {
         self.trim.large_trim_offset = self.trim.large_trim_offset.clamp(1, 1000);
         self.displays.clamp();
         self.storage.clamp();
+        self.cameras.clamp();
         self.labels.sanitize_labels();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;

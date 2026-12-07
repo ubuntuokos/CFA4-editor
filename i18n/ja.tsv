@@ -5425,3 +5425,9 @@
 	{count} control device(s) found	コントロールデバイスが {count} 台見つかりました
 	{count} tablet device(s)	タブレットデバイス {count} 台
 	{count} tablet device(s) found	タブレットデバイスが {count} 台見つかりました
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	カメラカードが挿入されました: {name}
+	Nothing	何もしない
+	Notify	通知する
+	Open the Media Browser	メディアブラウザーを開く
+	When a camera card is inserted:	カメラカードが挿入されたとき:

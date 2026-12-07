@@ -5423,3 +5423,9 @@
 	{count} control device(s) found	{count} dispositivo(s) de control encontrado(s)
 	{count} tablet device(s)	{count} dispositivo(s) de tableta
 	{count} tablet device(s) found	{count} dispositivo(s) de tableta encontrado(s)
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Tarjeta de cámara insertada: {name}
+	Nothing	Nada
+	Notify	Notificar
+	Open the Media Browser	Abrir el explorador de medios
+	When a camera card is inserted:	Al insertar una tarjeta de cámara:
