@@ -1790,6 +1790,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
+ "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
  "cfa4-sandbox",
@@ -2608,7 +2609,15 @@ dependencies = [
  "cfa4-time",
  "serde",
  "serde_json",
- "sha2 0.11.1",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-redline"
+version = "0.10.0"
+dependencies = [
+ "rustix 1.1.6",
  "thiserror 2.0.21",
 ]
 
