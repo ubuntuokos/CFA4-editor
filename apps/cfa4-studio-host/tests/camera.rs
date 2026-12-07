@@ -59,7 +59,10 @@ fn a_scene_with_a_bad_camera_is_refused_and_the_old_one_stays() {
     sup.wait_ready(Duration::from_secs(20)).expect("ready");
     sup.set_scene(scene(1, vec![]));
     wait_for("scene 1", Duration::from_secs(10), || sup.status().scene_revision == Some(1));
-    for (i, bad) in [camera(3, "video0", 0, 0, 0), camera(3, "/dev/a\0b", 0, 0, 0), camera(3, "/dev/video0", 640, 0, 0), camera(3, "/dev/video0", 0, 0, 9999)].into_iter().enumerate() {
+    for (i, bad) in [camera(3, "video0", 0, 0, 0), camera(3, "/dev/a\0b", 0, 0, 0), camera(3, "/dev/video0", 640, 0, 0), camera(3, "/dev/video0", 0, 0, 9999)]
+        .into_iter()
+        .enumerate()
+    {
         sup.set_scene(scene(2 + i as u64, vec![bad]));
         wait_for("the error", Duration::from_secs(10), || sup.status().error.is_some());
         assert_eq!(sup.status().scene_revision, Some(1), "the old scene stays");

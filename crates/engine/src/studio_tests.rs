@@ -146,15 +146,15 @@ fn a_camera_is_a_layer_for_the_host_with_a_checked_mode() {
     let cam = source(&mut s, json!({"type": "camera", "device": "/dev/v4l/by-id/usb-X-video-index0", "width": 1280, "height": 720, "fps": 30}));
     let auto = source(&mut s, json!({"type": "camera"}));
     let st = ok(&mut s, "live.studio.scenes", json!({}));
-    assert_eq!(st["scenes"][0]["sources"][0]["kind"], json!({"type": "camera", "device": "/dev/v4l/by-id/usb-X-video-index0", "width": 1280, "height": 720, "fps": 30}));
+    assert_eq!(
+        st["scenes"][0]["sources"][0]["kind"],
+        json!({"type": "camera", "device": "/dev/v4l/by-id/usb-X-video-index0", "width": 1280, "height": 720, "fps": 30})
+    );
     assert_eq!(st["scenes"][0]["sources"][1]["name"], "Camera");
     let (layers, problems) = program_layers(&s.project.studio, |src| render_source(&src.kind));
     assert!(problems.is_empty());
     assert_eq!(layers.iter().map(|l| l.source).collect::<Vec<_>>(), vec![cam, auto]);
-    assert_eq!(
-        layers[0].picture,
-        LayerPicture::Camera { device: "/dev/v4l/by-id/usb-X-video-index0".into(), width: 1280, height: 720, fps: 30 }
-    );
+    assert_eq!(layers[0].picture, LayerPicture::Camera { device: "/dev/v4l/by-id/usb-X-video-index0".into(), width: 1280, height: 720, fps: 30 });
     ok(&mut s, "live.studio.source.set", json!({"id": cam, "width": 0, "height": 0}));
     assert!(matches!(&s.project.studio.scenes[0].sources[0].kind, SourceKind::Camera { width: 0, height: 0, fps: 30, .. }));
     for p in [

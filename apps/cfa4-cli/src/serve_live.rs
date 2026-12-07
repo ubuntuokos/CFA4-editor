@@ -289,7 +289,9 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
         let transform = Transform { x: t.x, y: t.y, scale_x: t.scale_x, scale_y: t.scale_y, rotation: t.rotation, crop: t.crop };
         let picture = match (&l.picture, file) {
             (LayerPicture::Color { rgba, width, height }, _) => PictureRef::Color { rgba: *rgba, width: *width, height: *height },
-            (LayerPicture::Camera { device, width, height, fps }, _) => PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps },
+            (LayerPicture::Camera { device, width, height, fps }, _) => {
+                PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }
+            }
             (LayerPicture::Feed { width, height, ring }, _) => PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { width, height, .. }, Some(f)) => PictureRef::Raw { path: f.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { .. }, None) => {
