@@ -5217,6 +5217,122 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системные настройки (root)
+	System Settings (root)…	Системные настройки (root)…
+	GPU access	Доступ к GPU
+	VA-API drivers	Драйверы VA-API
+	NPU driver	Драйвер NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Можете ли вы открыть каждый узел устройства GPU и NPU. Исправление добавит вас в недостающую группу (render, video); затем выйдите из сеанса и войдите снова.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйвер аппаратного декодирования видео для GPU Intel и AMD (пакеты Ubuntu). На NVIDIA не нужен: там декодирует NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Есть ли модуль ядра и прошивка NPU. Только проверка: CFA4 показывает, что установить.
+	Not needed	Не нужно
+	Waiting for logout	Ожидает выхода из сеанса
+	Undo: {command}	Отмена: {command}
+	The engine sent no plan.	Движок не прислал план.
+	Plan failed: {error}	План не составлен: {error}
+	Waiting for the administrator password…	Ожидание пароля администратора…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Выйдите из сеанса и войдите снова, чтобы изменение вступило в силу.
+	Cancelled: nothing was changed.	Отменено: ничего не изменено.
+	Failed: {error}	Не удалось: {error}
+	Rolled back: {steps}	Откачено: {steps}
+	unknown error	неизвестная ошибка
+	The actions here ask for an administrator password and change the system outside CFA4.	Действия здесь запрашивают пароль администратора и изменяют систему вне CFA4.
+	Check All	Проверить всё
+	Check failed: {error}	Проверка не удалась: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Эта сборка не может вносить изменения (нет: {missing}). Проверки всё равно работают.
+	Components	Компоненты
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 ещё не изменял систему.
+	State: {state}	Состояние: {state}
+	Plan…	План…
+	Run Undo…	Выполнить отмену…
+	Apply…	Применить…
+	Undo…	Отменить…
+	Undo plan	План отмены
+	Plan	План
+	Nothing to do.	Делать нечего.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU нужна группа или драйвер: открыть Системные настройки (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Установите драйвер VA-API или исправьте доступ к GPU: Системные настройки (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Не удаётся открыть GPU или NPU: не хватает членства в группе (Системные настройки (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не устанавливает драйверы производителей GPU. Членство в группах и драйвер VA-API исправляются в Системных настройках (root).
+	CPU	ЦП
+	Decoded frames: {budget}	Декодированные кадры: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйверы
+	Every job runs here	Все задачи выполняются здесь
+	Hardware Overview…	Обзор оборудования…
+	Kernel driver: {driver}	Драйвер ядра: {driver}
+	Log out and in again for the GPU group to take effect.	Выйдите из сеанса и войдите снова, чтобы группа GPU вступила в силу.
+	No GPU or NPU: everything runs on the CPU.	Нет GPU или NPU: всё выполняется на ЦП.
+	No audio output: playback is silent.	Нет аудиовыхода: воспроизведение без звука.
+	No component.	Нет компонентов.
+	No control surface connected.	Нет подключённых поверхностей управления.
+	No device found.	Устройства не найдены.
+	No hardware decoder ({reason}).	Нет аппаратного декодера ({reason}).
+	No kernel driver is bound to this device.	К этому устройству не привязан драйвер ядра.
+	Nothing to report.	Нечего сообщить.
+	Open…	Открыть…
+	Overview	Обзор
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Только чтение: состояние оборудования этого компьютера одним взглядом. Каждая строка открывает свою страницу.
+	Software decoding only	Только программное декодирование
+	The processor	Процессор
+	{count} device(s) connected	Подключено устройств: {count}
+	{gpus} GPU, {npus} NPU	GPU: {gpus}, NPU: {npus}
+	{outputs} output(s), {inputs} input(s)	Выходов: {outputs}, входов: {inputs}
+	no driver	нет драйвера
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 пиксель монитора = {n} пикс. экрана
+	Auto-save	Автосохранение
+	CFA4 keeps none of its files here.	CFA4 не хранит здесь своих файлов.
+	CFA4 warns below {size} free.	CFA4 предупреждает, когда свободно меньше {size}.
+	CFA4's own display settings are on the Color page.	Собственные настройки отображения CFA4 находятся на странице «Цвет».
+	Color management	Управление цветом
+	Display {n}	Экран {n}
+	Displays	Экраны
+	Displays…	Экраны…
+	File system	Файловая система
+	Free	Свободно
+	Full-screen playback	Полноэкранное воспроизведение
+	Low on space: {free} free on {root}.	Мало места: свободно {free} на {root}.
+	Manufacturer	Производитель
+	Media cache	Кэш медиа
+	Media cache database	База данных кэша медиа
+	Monitor pixels	Пиксели монитора
+	Mount point	Точка монтирования
+	No file system found.	Файловые системы не найдены.
+	Not known	Неизвестно
+	Open project	Открытый проект
+	Physical size	Физический размер
+	Pixel density	Плотность пикселей
+	Primary	Основной
+	Read-only	Только чтение
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Только чтение: экраны, о которых сообщает система. CFA4 не меняет здесь никаких настроек отображения.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Только чтение: смонтированные файловые системы и места, где CFA4 хранит свои файлы. CFA4 ничего не меняет здесь на дисках.
+	Reading the displays failed: {error}	Не удалось прочитать экраны: {error}
+	Reading the mounted file systems failed: {error}	Не удалось прочитать смонтированные файловые системы: {error}
+	Refresh rate	Частота обновления
+	Resolution	Разрешение
+	Serial number	Серийный номер
+	Smaller than {w} × {h}	Меньше {w} × {h}
+	Storage Devices	Устройства хранения
+	Storage Devices…	Устройства хранения…
+	Suitable	Подходит
+	The display is gone.	Экран больше не подключён.
+	The file system is gone.	Файловая система больше не смонтирована.
+	The media cache disk is read-only.	Диск кэша медиа доступен только для чтения.
+	The system reports no display.	Система не сообщает ни об одном экране.
+	This file system is read-only: CFA4 cannot write its files here.	Эта файловая система доступна только для чтения: CFA4 не может записывать сюда свои файлы.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Где находится кэш медиа и до какого размера он может расти, задаётся на странице «Кэш медиа».
+	read-only	только чтение
+	{count} display(s) found	Найдено экранов: {count}
+	{count} display(s), primary: {name}	Экранов: {count}, основной: {name}
+	{count} file system(s)	Файловых систем: {count}
+	{count} file system(s) found	Найдено файловых систем: {count}
+	{free} free on the media cache disk	{free} свободно на диске кэша медиа
+	{size} free	{size} свободно
 # F10-C17: credits template browser (kinds, genres)
 	Action	Боевик
 	Add Genre…	Добавить жанр…

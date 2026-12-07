@@ -52,7 +52,10 @@ from .. import theme
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
-from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, arrange
+from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
+from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
+from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_system import SYSTEM_PAGE, SystemPage
 
 LIST_W = 216
 LABEL_W = 250
@@ -83,9 +86,13 @@ MENU = (
     ("timeline", "Timeline…"),
     ("trim", "Trim…"),
     ("controlSurfaces", N_("Control Surfaces…")),
-    # the Qt-only pages (CFA4-SETTINGS-HW-002)
+    # the Qt-only pages (CFA4-SETTINGS-HW-002, HW-003)
+    (OVERVIEW_PAGE, N_("Hardware Overview…")),
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
+    (DISPLAYS_PAGE, N_("Displays…")),
+    (STORAGE_PAGE, N_("Storage Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
+    (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
 # prefs.schema's group titles (crates/engine/src/settings.rs groups()), translated in the list
 GROUP_TITLES = (N_("General"), N_("Appearance"), N_("Editing"), N_("Media & Playback"), N_("Hardware & Devices"), N_("Local AI"))
@@ -357,7 +364,8 @@ class PreferencesDialog(QDialog):
 
     def __init__(self, parent: QWidget | None, engine: Any, page: str = "general",
                  devices: Callable[[], dict[str, Any]] | None = None, memory: Callable[[], int] | None = None,
-                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "") -> None:
+                 commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
+                 displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -378,6 +386,15 @@ class PreferencesDialog(QDialog):
         self.surfaces: dict[str, Any] | None = None  # surface.devices
         # Accelerators and Decoding & Encoding: hardware.inventory, codecs.capabilities
         self.hardware = HardwarePages(engine, self._hardware_changed)
+        # System Settings (root): system.components, system.plan, system.apply (CFA4-SETTINGS-HW-003)
+        self.system = SystemPage(engine, lambda: self._hardware_changed(SYSTEM_PAGE))
+        self.overview_surfaces: dict[str, Any] | None = None  # surface.devices, for the Overview
+        # Displays and Storage Devices: Qt's screens and mounted volumes (CFA4-SETTINGS-HW-004)
+        self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
+        self.local.open_page = self.select_page
+        self._overview_asked = False
+        self.hardware.open_page = self.select_page
+        self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
         self.surface_profiles: list[dict[str, Any]] | None = None  # controlSurfaces.profiles
         self._surfaces_pending = self._surfaces_building = False
         self.monitor_lines: list[str] = []  # the MIDI Monitor's lines, kept across page rebuilds
@@ -521,9 +538,29 @@ class PreferencesDialog(QDialog):
         self.list_layout.insertWidget(self.list_layout.count() - 1, label)
 
     def _hardware_changed(self, page: str) -> None:
-        """A report for ``page`` arrived (or failed): redraw it if it is the one shown."""
-        if self.page == page and self.ready:
+        """A report for ``page`` arrived (or failed): redraw it if it is the one shown, or a page
+        that shows it too (the Overview; Accelerators shows the root page's findings)."""
+        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set())
+        if self.page in shows and self.ready:
             self._build_page()
+
+    def _load_overview(self) -> None:
+        self.hardware.load(ACCELERATORS_PAGE)
+        self.local.load(DISPLAYS_PAGE)
+        self.local.load(STORAGE_PAGE)
+        self.hardware.load(DECODING_PAGE)
+        self.system.load()
+        if self.overview_surfaces is not None or self._overview_asked:
+            return
+        self._overview_asked = True
+
+        def done(r: Any, _b: Any = None) -> None:
+            self.overview_surfaces = r if isinstance(r, dict) else {"devices": []}
+            self._hardware_changed(OVERVIEW_PAGE)
+
+        call = getattr(self.engine, "call", None)
+        if call is not None:
+            call("surface.devices", {}, on_reply=done, on_error=lambda m: done({"devices": [], "problems": [str(m)]}))
 
     def select_page(self, page: str) -> None:
         if not any(c.get("id") == page for c in self.categories):
@@ -536,6 +573,11 @@ class PreferencesDialog(QDialog):
         # the Qt-only pages' keys belong to other categories (Playback), which reset them
         self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
         self.hardware.load(page)
+        self.local.load(page)
+        if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
+            self.system.load()
+        if page == OVERVIEW_PAGE:
+            self._load_overview()
         self._build_page()
 
     def patch(self, p: Any) -> None:
@@ -917,6 +959,14 @@ class PreferencesDialog(QDialog):
             return self.hardware.accelerators(parent)
         if name == "codecs":
             return self.hardware.codecs_section(parent)
+        if name == "system":
+            return self.system.page(parent, _label)
+        if name == "overview":
+            return overview(parent, self, _label)
+        if name == DISPLAYS_PAGE:
+            return self.local.displays_page(parent, _label)
+        if name == STORAGE_PAGE:
+            return self.local.storage_page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":
@@ -1838,6 +1888,9 @@ class PreferencesDialog(QDialog):
         if not isinstance(message, dict):
             return
         kind = message.get("event")
+        if kind == "systemHelperDone":
+            self.system.event(message)
+            return
         if kind == "surfaceLearn":
             self._learned(message)
             return

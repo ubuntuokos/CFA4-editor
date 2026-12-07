@@ -5237,6 +5237,122 @@ export.summary	Low	nizka
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemske nastavitve (root)
+	System Settings (root)…	Sistemske nastavitve (root)…
+	GPU access	Dostop do GPE
+	VA-API drivers	Gonilniki VA-API
+	NPU driver	Gonilnik NPE
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Ali lahko odprete vsako vozlišče naprave GPE in NPE. Popravek vas doda v manjkajočo skupino (render, video); nato se odjavite in znova prijavite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Gonilnik za strojno dekodiranje videa za GPE Intel in AMD (paketi Ubuntu). Na NVIDIA ni potreben, ta dekodira z NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ali sta modul jedra in strojna programska oprema NPE prisotna. Samo preverjanje: CFA4 pokaže, kaj namestiti.
+	Not needed	Ni potrebno
+	Waiting for logout	Čaka na odjavo
+	Undo: {command}	Razveljavi: {command}
+	The engine sent no plan.	Pogon ni poslal načrta.
+	Plan failed: {error}	Načrt ni uspel: {error}
+	Waiting for the administrator password…	Čakanje na skrbniško geslo…
+	Done.	Končano.
+	Log out and in again for the change to take effect.	Odjavite se in znova prijavite, da sprememba začne veljati.
+	Cancelled: nothing was changed.	Preklicano: nič ni bilo spremenjeno.
+	Failed: {error}	Ni uspelo: {error}
+	Rolled back: {steps}	Povrnjeno: {steps}
+	unknown error	neznana napaka
+	The actions here ask for an administrator password and change the system outside CFA4.	Dejanja tukaj zahtevajo skrbniško geslo in spreminjajo sistem zunaj CFA4.
+	Check All	Preveri vse
+	Check failed: {error}	Preverjanje ni uspelo: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ta različica ne more delati sprememb (manjka: {missing}). Preverjanja še vedno delujejo.
+	Components	Komponente
+	Log	Dnevnik
+	No system change was made by CFA4 yet.	CFA4 še ni spremenil sistema.
+	State: {state}	Stanje: {state}
+	Plan…	Načrt…
+	Run Undo…	Izvedi razveljavitev…
+	Apply…	Uporabi…
+	Undo…	Razveljavi…
+	Undo plan	Načrt razveljavitve
+	Plan	Načrt
+	Nothing to do.	Ni kaj narediti.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPE ali NPE potrebuje skupino ali gonilnik: odpri Sistemske nastavitve (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Namestite gonilnik VA-API ali popravite dostop do GPE: Sistemske nastavitve (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPE ali NPE ni mogoče odpreti: manjka članstvo v skupini (Sistemske nastavitve (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne namešča gonilnikov proizvajalcev GPE. Članstvo v skupinah in gonilnik VA-API se popravita v Sistemskih nastavitvah (root).
+	CPU	CPE
+	Decoded frames: {budget}	Dekodirane sličice: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Gonilniki
+	Every job runs here	Vsako opravilo teče tukaj
+	Hardware Overview…	Pregled strojne opreme…
+	Kernel driver: {driver}	Gonilnik jedra: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se in znova prijavite, da skupina GPE začne veljati.
+	No GPU or NPU: everything runs on the CPU.	Ni GPE ali NPE: vse teče na CPE.
+	No audio output: playback is silent.	Ni zvočnega izhoda: predvajanje je brez zvoka.
+	No component.	Ni komponente.
+	No control surface connected.	Ni priklopljene nadzorne površine.
+	No device found.	Ni najdene naprave.
+	No hardware decoder ({reason}).	Ni strojnega dekodirnika ({reason}).
+	No kernel driver is bound to this device.	Tej napravi ni dodeljen noben gonilnik jedra.
+	Nothing to report.	Ni česa poročati.
+	Open…	Odpri…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za branje: stanje strojne opreme tega računalnika na prvi pogled. Vsaka vrstica odpre svojo stran.
+	Software decoding only	Samo programsko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Priklopljenih naprav: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPE, {npus} NPE
+	{outputs} output(s), {inputs} input(s)	Izhodov: {outputs}, vhodov: {inputs}
+	no driver	brez gonilnika
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 slikovna točka monitorja = {n} slikovnih točk zaslona
+	Auto-save	Samodejno shranjevanje
+	CFA4 keeps none of its files here.	CFA4 tukaj ne hrani nobene svoje datoteke.
+	CFA4 warns below {size} free.	CFA4 opozori pod {size} prostega prostora.
+	CFA4's own display settings are on the Color page.	Lastne nastavitve prikaza CFA4 so na strani Barva.
+	Color management	Upravljanje barv
+	Display {n}	Zaslon {n}
+	Displays	Zasloni
+	Displays…	Zasloni…
+	File system	Datotečni sistem
+	Free	Prosto
+	Full-screen playback	Predvajanje v celozaslonskem načinu
+	Low on space: {free} free on {root}.	Malo prostora: {free} prosto na {root}.
+	Manufacturer	Proizvajalec
+	Media cache	Predpomnilnik medijev
+	Media cache database	Zbirka podatkov predpomnilnika medijev
+	Monitor pixels	Slikovne točke monitorja
+	Mount point	Priklopna točka
+	No file system found.	Ni najdenega datotečnega sistema.
+	Not known	Ni znano
+	Open project	Odprt projekt
+	Physical size	Fizična velikost
+	Pixel density	Gostota slikovnih točk
+	Primary	Glavni
+	Read-only	Samo za branje
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Samo za branje: zasloni, ki jih sporoča sistem. CFA4 tukaj ne spreminja nobene nastavitve prikaza.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Samo za branje: priklopljeni datotečni sistemi in kje CFA4 hrani svoje datoteke. CFA4 tukaj na diskih ničesar ne spreminja.
+	Reading the displays failed: {error}	Branje zaslonov ni uspelo: {error}
+	Reading the mounted file systems failed: {error}	Branje priklopljenih datotečnih sistemov ni uspelo: {error}
+	Refresh rate	Hitrost osveževanja
+	Resolution	Ločljivost
+	Serial number	Serijska številka
+	Smaller than {w} × {h}	Manjši od {w} × {h}
+	Storage Devices	Pomnilniške naprave
+	Storage Devices…	Pomnilniške naprave…
+	Suitable	Primeren
+	The display is gone.	Zaslon ni več priključen.
+	The file system is gone.	Datotečni sistem ni več priklopljen.
+	The media cache disk is read-only.	Disk predpomnilnika medijev je samo za branje.
+	The system reports no display.	Sistem ne sporoča nobenega zaslona.
+	This file system is read-only: CFA4 cannot write its files here.	Ta datotečni sistem je samo za branje: CFA4 sem ne more pisati svojih datotek.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Kje je predpomnilnik medijev in kako velik lahko postane, nastavite na strani Predpomnilnik medijev.
+	read-only	samo za branje
+	{count} display(s) found	Najdeni zasloni: {count}
+	{count} display(s), primary: {name}	Zasloni: {count}, glavni: {name}
+	{count} file system(s)	Datotečni sistemi: {count}
+	{count} file system(s) found	Najdeni datotečni sistemi: {count}
+	{free} free on the media cache disk	{free} prosto na disku predpomnilnika medijev
+	{size} free	{size} prosto
 # F10-C17: credits template browser (kinds, genres)
 	Action	Akcija
 	Add Genre…	Dodaj žanr…

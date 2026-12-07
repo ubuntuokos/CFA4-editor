@@ -5237,6 +5237,122 @@ export.summary	Low	ниско
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системни настройки (root)
+	System Settings (root)…	Системни настройки (root)…
+	GPU access	Достъп до GPU
+	VA-API drivers	VA-API драйвери
+	NPU driver	NPU драйвер
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Дали можете да отворите всеки възел на GPU и NPU устройство. Поправката ви добавя в липсващата група (render, video); след това излезте и влезте отново.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйверът за хардуерно декодиране на видео за GPU на Intel и AMD (пакети на Ubuntu). Не е нужен при NVIDIA, която декодира с NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Дали има модул на ядрото и фърмуер на NPU. Само проверка: CFA4 показва какво да инсталирате.
+	Not needed	Не е нужно
+	Waiting for logout	Чака излизане от сесията
+	Undo: {command}	Отмяна: {command}
+	The engine sent no plan.	Двигателят не изпрати план.
+	Plan failed: {error}	Планът не успя: {error}
+	Waiting for the administrator password…	Изчакване на администраторската парола…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Излезте и влезте отново, за да влезе промяната в сила.
+	Cancelled: nothing was changed.	Отказано: нищо не е променено.
+	Failed: {error}	Неуспех: {error}
+	Rolled back: {steps}	Върнато: {steps}
+	unknown error	неизвестна грешка
+	The actions here ask for an administrator password and change the system outside CFA4.	Действията тук искат администраторска парола и променят системата извън CFA4.
+	Check All	Провери всички
+	Check failed: {error}	Проверката не успя: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Тази версия не може да прави промени (липсва: {missing}). Проверките работят.
+	Components	Компоненти
+	Log	Дневник
+	No system change was made by CFA4 yet.	CFA4 още не е променял системата.
+	State: {state}	Състояние: {state}
+	Plan…	План…
+	Run Undo…	Изпълни отмяната…
+	Apply…	Приложи…
+	Undo…	Отмени…
+	Undo plan	План за отмяна
+	Plan	План
+	Nothing to do.	Няма какво да се прави.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU се нуждае от група или драйвер: отвори Системни настройки (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Инсталирайте VA-API драйвера или поправете достъпа до GPU: Системни настройки (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU или NPU не може да се отвори: липсва членство в група (Системни настройки (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не инсталира драйвери на производители на GPU. Членството в групи и VA-API драйверът се поправят в Системни настройки (root).
+	CPU	CPU
+	Decoded frames: {budget}	Декодирани кадри: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйвери
+	Every job runs here	Всяка задача се изпълнява тук
+	Hardware Overview…	Преглед на хардуера…
+	Kernel driver: {driver}	Драйвер на ядрото: {driver}
+	Log out and in again for the GPU group to take effect.	Излезте и влезте отново, за да влезе в сила групата на GPU.
+	No GPU or NPU: everything runs on the CPU.	Няма GPU или NPU: всичко се изпълнява на CPU.
+	No audio output: playback is silent.	Няма аудиоизход: възпроизвеждането е без звук.
+	No component.	Няма компонент.
+	No control surface connected.	Няма свързана контролна повърхност.
+	No device found.	Не е намерено устройство.
+	No hardware decoder ({reason}).	Няма хардуерен декодер ({reason}).
+	No kernel driver is bound to this device.	Към това устройство не е свързан драйвер на ядрото.
+	Nothing to report.	Няма нищо за докладване.
+	Open…	Отвори…
+	Overview	Преглед
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Само за четене: състоянието на хардуера на тази машина с един поглед. Всеки ред отваря своята страница.
+	Software decoding only	Само софтуерно декодиране
+	The processor	Процесорът
+	{count} device(s) connected	Свързани устройства: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Изходи: {outputs}, входове: {inputs}
+	no driver	без драйвер
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 пиксел на монитора = {n} пиксела на екрана
+	Auto-save	Автоматично запазване
+	CFA4 keeps none of its files here.	CFA4 не съхранява тук свои файлове.
+	CFA4 warns below {size} free.	CFA4 предупреждава под {size} свободно място.
+	CFA4's own display settings are on the Color page.	Собствените настройки на показване на CFA4 са на страницата „Цвят“.
+	Color management	Управление на цветовете
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Свободно
+	Full-screen playback	Възпроизвеждане на цял екран
+	Low on space: {free} free on {root}.	Малко място: {free} свободно на {root}.
+	Manufacturer	Производител
+	Media cache	Медиен кеш
+	Media cache database	База данни на медийния кеш
+	Monitor pixels	Пиксели на монитора
+	Mount point	Точка на монтиране
+	No file system found.	Не е намерена файлова система.
+	Not known	Неизвестно
+	Open project	Отворен проект
+	Physical size	Физически размер
+	Pixel density	Плътност на пикселите
+	Primary	Основен
+	Read-only	Само за четене
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Само за четене: екраните, които системата съобщава. CFA4 не променя тук никакви настройки на показването.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Само за четене: монтираните файлови системи и къде CFA4 държи файловете си. CFA4 не променя нищо по дисковете тук.
+	Reading the displays failed: {error}	Неуспешно четене на екраните: {error}
+	Reading the mounted file systems failed: {error}	Неуспешно четене на монтираните файлови системи: {error}
+	Refresh rate	Честота на опресняване
+	Resolution	Резолюция
+	Serial number	Сериен номер
+	Smaller than {w} × {h}	По-малък от {w} × {h}
+	Storage Devices	Устройства за съхранение
+	Storage Devices…	Устройства за съхранение…
+	Suitable	Подходящ
+	The display is gone.	Екранът вече не е свързан.
+	The file system is gone.	Файловата система вече не е монтирана.
+	The media cache disk is read-only.	Дискът на медийния кеш е само за четене.
+	The system reports no display.	Системата не съобщава за екран.
+	This file system is read-only: CFA4 cannot write its files here.	Тази файлова система е само за четене: CFA4 не може да записва файловете си тук.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Къде е медийният кеш и колко може да нарасне се задава на страницата „Медиен кеш“.
+	read-only	само за четене
+	{count} display(s) found	Намерени екрани: {count}
+	{count} display(s), primary: {name}	Екрани: {count}, основен: {name}
+	{count} file system(s)	Файлови системи: {count}
+	{count} file system(s) found	Намерени файлови системи: {count}
+	{free} free on the media cache disk	{free} свободно на диска на медийния кеш
+	{size} free	{size} свободно
 # F10-C17: credits template browser (kinds, genres)
 	Action	Екшън
 	Add Genre…	Добавяне на жанр…

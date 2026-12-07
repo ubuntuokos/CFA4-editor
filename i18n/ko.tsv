@@ -5228,6 +5228,122 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	시스템 설정(root)
+	System Settings (root)…	시스템 설정(root)…
+	GPU access	GPU 접근
+	VA-API drivers	VA-API 드라이버
+	NPU driver	NPU 드라이버
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	모든 GPU 및 NPU 장치 노드를 열 수 있는지 여부입니다. 수정하면 없는 그룹(render, video)에 추가되며, 그 후 로그아웃했다가 다시 로그인해야 합니다.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 및 AMD GPU의 하드웨어 영상 디코딩 드라이버(Ubuntu 패키지)입니다. NVDEC로 디코딩하는 NVIDIA에서는 필요 없습니다.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU의 커널 모듈과 펌웨어가 있는지 여부입니다. 확인만 합니다: CFA4가 설치할 항목을 알려 줍니다.
+	Not needed	필요 없음
+	Waiting for logout	로그아웃 대기 중
+	Undo: {command}	실행 취소: {command}
+	The engine sent no plan.	엔진이 계획을 보내지 않았습니다.
+	Plan failed: {error}	계획 실패: {error}
+	Waiting for the administrator password…	관리자 암호를 기다리는 중…
+	Done.	완료했습니다.
+	Log out and in again for the change to take effect.	변경 사항을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	Cancelled: nothing was changed.	취소됨: 아무것도 변경되지 않았습니다.
+	Failed: {error}	실패: {error}
+	Rolled back: {steps}	되돌림: {steps}
+	unknown error	알 수 없는 오류
+	The actions here ask for an administrator password and change the system outside CFA4.	여기의 작업은 관리자 암호를 요청하며 CFA4 밖에서 시스템을 변경합니다.
+	Check All	모두 확인
+	Check failed: {error}	확인 실패: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	이 빌드에서는 변경할 수 없습니다(없음: {missing}). 확인은 계속 실행됩니다.
+	Components	구성 요소
+	Log	로그
+	No system change was made by CFA4 yet.	CFA4가 아직 시스템을 변경하지 않았습니다.
+	State: {state}	상태: {state}
+	Plan…	계획…
+	Run Undo…	실행 취소 실행…
+	Apply…	적용…
+	Undo…	실행 취소…
+	Undo plan	실행 취소 계획
+	Plan	계획
+	Nothing to do.	할 일이 없습니다.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU 또는 NPU에 그룹이나 드라이버가 필요합니다: 시스템 설정(root) 열기…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API 드라이버를 설치하거나 GPU 접근을 고치십시오: 시스템 설정(root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU 또는 NPU를 열 수 없습니다: 그룹 멤버십이 없습니다(시스템 설정(root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4는 GPU 제조사 드라이버를 설치하지 않습니다. 그룹 멤버십과 VA-API 드라이버는 시스템 설정(root)에서 고칩니다.
+	CPU	CPU
+	Decoded frames: {budget}	디코딩된 프레임: {budget}
+	Diagnostics	진단
+	Drivers	드라이버
+	Every job runs here	모든 작업이 여기서 실행됨
+	Hardware Overview…	하드웨어 개요…
+	Kernel driver: {driver}	커널 드라이버: {driver}
+	Log out and in again for the GPU group to take effect.	GPU 그룹을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	No GPU or NPU: everything runs on the CPU.	GPU나 NPU가 없습니다: 모든 작업이 CPU에서 실행됩니다.
+	No audio output: playback is silent.	오디오 출력이 없습니다: 재생 시 소리가 나지 않습니다.
+	No component.	구성 요소가 없습니다.
+	No control surface connected.	연결된 컨트롤 서피스가 없습니다.
+	No device found.	장치를 찾지 못했습니다.
+	No hardware decoder ({reason}).	하드웨어 디코더가 없습니다({reason}).
+	No kernel driver is bound to this device.	이 장치에 연결된 커널 드라이버가 없습니다.
+	Nothing to report.	보고할 내용이 없습니다.
+	Open…	열기…
+	Overview	개요
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	읽기 전용: 이 컴퓨터의 하드웨어 상태를 한눈에 보여 줍니다. 각 행은 해당 페이지를 엽니다.
+	Software decoding only	소프트웨어 디코딩만
+	The processor	프로세서
+	{count} device(s) connected	장치 {count}개 연결됨
+	{gpus} GPU, {npus} NPU	GPU {gpus}개, NPU {npus}개
+	{outputs} output(s), {inputs} input(s)	출력 {outputs}개, 입력 {inputs}개
+	no driver	드라이버 없음
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	모니터 1픽셀 = 디스플레이 {n}픽셀
+	Auto-save	자동 저장
+	CFA4 keeps none of its files here.	CFA4는 여기에 파일을 저장하지 않습니다.
+	CFA4 warns below {size} free.	여유 공간이 {size} 미만이면 CFA4가 경고합니다.
+	CFA4's own display settings are on the Color page.	CFA4 자체 디스플레이 설정은 색상 페이지에 있습니다.
+	Color management	색상 관리
+	Display {n}	디스플레이 {n}
+	Displays	디스플레이
+	Displays…	디스플레이…
+	File system	파일 시스템
+	Free	여유
+	Full-screen playback	전체 화면 재생
+	Low on space: {free} free on {root}.	공간 부족: {root}의 여유 공간 {free}.
+	Manufacturer	제조사
+	Media cache	미디어 캐시
+	Media cache database	미디어 캐시 데이터베이스
+	Monitor pixels	모니터 픽셀
+	Mount point	마운트 지점
+	No file system found.	파일 시스템을 찾을 수 없습니다.
+	Not known	알 수 없음
+	Open project	열린 프로젝트
+	Physical size	물리적 크기
+	Pixel density	픽셀 밀도
+	Primary	기본
+	Read-only	읽기 전용
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	읽기 전용: 시스템이 보고한 디스플레이입니다. CFA4는 여기서 디스플레이 설정을 변경하지 않습니다.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	읽기 전용: 마운트된 파일 시스템과 CFA4가 파일을 두는 위치입니다. CFA4는 여기서 디스크를 변경하지 않습니다.
+	Reading the displays failed: {error}	디스플레이를 읽지 못했습니다: {error}
+	Reading the mounted file systems failed: {error}	마운트된 파일 시스템을 읽지 못했습니다: {error}
+	Refresh rate	주사율
+	Resolution	해상도
+	Serial number	일련번호
+	Smaller than {w} × {h}	{w} × {h}보다 작음
+	Storage Devices	저장 장치
+	Storage Devices…	저장 장치…
+	Suitable	적합
+	The display is gone.	디스플레이가 더 이상 연결되어 있지 않습니다.
+	The file system is gone.	파일 시스템이 더 이상 마운트되어 있지 않습니다.
+	The media cache disk is read-only.	미디어 캐시 디스크가 읽기 전용입니다.
+	The system reports no display.	시스템이 디스플레이를 보고하지 않습니다.
+	This file system is read-only: CFA4 cannot write its files here.	이 파일 시스템은 읽기 전용입니다: CFA4가 여기에 파일을 쓸 수 없습니다.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	미디어 캐시의 위치와 최대 크기는 미디어 캐시 페이지에서 설정합니다.
+	read-only	읽기 전용
+	{count} display(s) found	디스플레이 {count}개 발견
+	{count} display(s), primary: {name}	디스플레이 {count}개, 기본: {name}
+	{count} file system(s)	파일 시스템 {count}개
+	{count} file system(s) found	파일 시스템 {count}개 발견
+	{free} free on the media cache disk	미디어 캐시 디스크 여유 공간 {free}
+	{size} free	여유 {size}
 # F10-C17: credits template browser (kinds, genres)
 	Action	액션
 	Add Genre…	장르 추가…

@@ -5240,6 +5240,148 @@ export.summary	Low	alacsony
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Tip	Tipp
+	Important	Fontos
+	Caution	Vigyázat
+	HTML (shown as text, not run):	HTML (szövegként látható, nem fut le):
+	Draft	Piszkozat
+	In review	Átnézés alatt
+	Changes requested	Módosítást kért
+	Approved	Jóváhagyva
+	Execution authorized	Végrehajtás engedélyezve
+	Executing	Végrehajtás folyamatban
+	Completed	Befejezve
+	Goal	Cél
+	Exclusions	Kizárások
+	Dependencies	Függőségek
+	Risks	Kockázatok
+	Acceptance criteria	Átvételi feltételek
+	Expected output	Elvárt kimenet
+	Agent	Ügynök
+	Session	Munkamenet
+	Plan Review	Terv-átnézés
+	No plans yet.	Még nincs terv.
+	Plans are not available: {why}	A tervek nem érhetők el: {why}
+	{n} plans	{n} terv
+	(start of the plan)	(a terv eleje)
+	Content hash: {hash}	Tartalom kivonata: {hash}
+	Plan scope	A terv hatóköre
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Rendszerszintű beállítások (root)
+	System Settings (root)…	Rendszerszintű beállítások (root)…
+	GPU access	GPU-hozzáférés
+	VA-API drivers	VA-API-meghajtók
+	NPU driver	NPU-meghajtó
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Megnyithatja-e az összes GPU- és NPU-eszközcsomópontot. A javítás felveszi a hiányzó csoportba (render, video); utána ki- és be kell jelentkezni.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Az Intel és AMD GPU-k hardveres videodekódoló meghajtója (Ubuntu-csomagok). NVIDIA-n nem kell, ott az NVDEC dekódol.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Megvan-e az NPU kernelmodulja és firmware-e. Csak ellenőrzés: a CFA4 megmutatja, mit kell telepíteni.
+	Not needed	Nem kell
+	Waiting for logout	Kijelentkezésre vár
+	Undo: {command}	Visszavonás: {command}
+	The engine sent no plan.	A motor nem küldött tervezetet.
+	Plan failed: {error}	A tervezet nem készült el: {error}
+	Waiting for the administrator password…	Várakozás a rendszergazdai jelszóra…
+	Done.	Kész.
+	Log out and in again for the change to take effect.	A változás ki- és bejelentkezés után lép életbe.
+	Cancelled: nothing was changed.	Megszakítva: semmi nem változott.
+	Failed: {error}	Nem sikerült: {error}
+	Rolled back: {steps}	Visszagördítve: {steps}
+	unknown error	ismeretlen hiba
+	The actions here ask for an administrator password and change the system outside CFA4.	Az itt lévő műveletek rendszergazdai jelszót kérnek, és a CFA4-en kívül módosítják a rendszert.
+	Check All	Összes ellenőrzése
+	Check failed: {error}	Az ellenőrzés nem sikerült: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ebből a buildből nem lehet módosítani (hiányzik: {missing}). Az ellenőrzések futnak.
+	Components	Komponensek
+	Log	Napló
+	No system change was made by CFA4 yet.	A CFA4 még nem módosította a rendszert.
+	State: {state}	Állapot: {state}
+	Plan…	Tervezet…
+	Run Undo…	Visszavonás futtatása…
+	Apply…	Alkalmazás…
+	Undo…	Visszavonás…
+	Undo plan	Visszavonási tervezet
+	Plan	Tervezet
+	Nothing to do.	Nincs teendő.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Egy GPU-hoz vagy NPU-hoz csoporttagság vagy meghajtó kell: Rendszerszintű beállítások (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API-meghajtó telepítése vagy a GPU-hozzáférés javítása: Rendszerszintű beállítások (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Egy GPU vagy NPU nem nyitható meg: hiányzik egy csoporttagság (Rendszerszintű beállítások (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	A CFA4 nem telepít gyártói GPU-meghajtót. A csoporttagság és a VA-API-meghajtó a Rendszerszintű beállítások (root) oldalon javítható.
+	CPU	CPU
+	Decoded frames: {budget}	Dekódolt képek: {budget}
+	Diagnostics	Diagnosztika
+	Drivers	Meghajtók
+	Every job runs here	Minden feladat itt fut
+	Hardware Overview…	Hardveráttekintés…
+	Kernel driver: {driver}	Kernelmeghajtó: {driver}
+	Log out and in again for the GPU group to take effect.	A GPU-csoport ki- és bejelentkezés után lép életbe.
+	No GPU or NPU: everything runs on the CPU.	Nincs GPU vagy NPU: minden a CPU-n fut.
+	No audio output: playback is silent.	Nincs hangkimenet: a lejátszás néma.
+	No component.	Nincs komponens.
+	No control surface connected.	Nincs vezérlőfelület csatlakoztatva.
+	No device found.	Nem található eszköz.
+	No hardware decoder ({reason}).	Nincs hardveres dekóder ({reason}).
+	No kernel driver is bound to this device.	Ehhez az eszközhöz nem tartozik kernelmeghajtó.
+	Nothing to report.	Nincs jelentenivaló.
+	Open…	Megnyitás…
+	Overview	Áttekintés
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Csak olvasható: a gép hardverének állapota egy pillantásra. Minden sor a saját oldalát nyitja meg.
+	Software decoding only	Csak szoftveres dekódolás
+	The processor	A processzor
+	{count} device(s) connected	{count} eszköz csatlakoztatva
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} kimenet, {inputs} bemenet
+	no driver	nincs meghajtó
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorképpont = {n} kijelzőképpont
+	Auto-save	Automatikus mentés
+	CFA4 keeps none of its files here.	A CFA4 itt nem tárol fájlt.
+	CFA4 warns below {size} free.	A CFA4 {size} szabad hely alatt figyelmeztet.
+	CFA4's own display settings are on the Color page.	A CFA4 saját kijelzőbeállításai a Szín oldalon vannak.
+	Color management	Színkezelés
+	Display {n}	{n}. kijelző
+	Displays	Kijelzők
+	Displays…	Kijelzők…
+	File system	Fájlrendszer
+	Free	Szabad
+	Full-screen playback	Teljes képernyős lejátszás
+	Low on space: {free} free on {root}.	Kevés a hely: {free} szabad ezen: {root}.
+	Manufacturer	Gyártó
+	Media cache	Média-gyorsítótár
+	Media cache database	Média-gyorsítótár adatbázisa
+	Monitor pixels	Monitorképpontok
+	Mount point	Csatolási pont
+	No file system found.	Nem található fájlrendszer.
+	Not known	Nem ismert
+	Open project	Nyitott projekt
+	Physical size	Fizikai méret
+	Pixel density	Képpontsűrűség
+	Primary	Elsődleges
+	Read-only	Csak olvasható
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Csak olvasható: a rendszer által jelentett kijelzők. A CFA4 itt semmit sem módosít a kijelzőbeállításokon.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Csak olvasható: a csatolt fájlrendszerek, és hogy a CFA4 hol tartja a fájljait. A CFA4 itt semmit sem módosít a lemezeken.
+	Reading the displays failed: {error}	A kijelzők beolvasása nem sikerült: {error}
+	Reading the mounted file systems failed: {error}	A csatolt fájlrendszerek beolvasása nem sikerült: {error}
+	Refresh rate	Frissítési frekvencia
+	Resolution	Felbontás
+	Serial number	Sorozatszám
+	Smaller than {w} × {h}	Kisebb, mint {w} × {h}
+	Storage Devices	Tárolóeszközök
+	Storage Devices…	Tárolóeszközök…
+	Suitable	Alkalmas
+	The display is gone.	A kijelző már nincs csatlakoztatva.
+	The file system is gone.	A fájlrendszer már nincs csatolva.
+	The media cache disk is read-only.	A média-gyorsítótár lemeze csak olvasható.
+	The system reports no display.	A rendszer nem jelent kijelzőt.
+	This file system is read-only: CFA4 cannot write its files here.	Ez a fájlrendszer csak olvasható: a CFA4 nem tud ide írni.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hogy hol van a média-gyorsítótár, és mekkorára nőhet, a Média-gyorsítótár oldalon állítható.
+	read-only	csak olvasható
+	{count} display(s) found	{count} kijelző található
+	{count} display(s), primary: {name}	{count} kijelző, elsődleges: {name}
+	{count} file system(s)	{count} fájlrendszer
+	{count} file system(s) found	{count} fájlrendszer található
+	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
+	{size} free	{size} szabad
 # F10-C17: credits template browser (kinds, genres)
 	Action	Akció
 	Add Genre…	Műfaj hozzáadása…

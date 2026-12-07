@@ -19,8 +19,10 @@ class NoEguiInPackagesTests(unittest.TestCase):
         script = (HERE / "package.sh").read_text()
         builds = re.findall(r"cargo build [^\n]*", script)
         self.assertTrue(builds)
+        # the engine, plus the root helper of the Settings root page (ADR-0018), which has no GUI
+        self.assertTrue(any("-p cfa4-cli" in build for build in builds), builds)
         for build in builds:
-            self.assertIn("-p cfa4-cli", build)
+            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper)(\s|\)|$)", build)
             self.assertNotRegex(build, r"-p cfa4(\s|$)", build)
             self.assertNotIn("cfa4/", build.replace("cfa4-cli/", ""), build)
         self.assertNotIn('"$BIN/cfa4"', script)
