@@ -139,6 +139,54 @@ pub struct Caps {
     pub max_bframes: u32,
     pub min_size: (u32, u32),
     pub max_size: (u32, u32),
+    /// API 13.1: the highest lookahead level (0 = none).
+    pub lookahead_level: u32,
+    /// API 13.1: unidirectional B-frames.
+    pub unidirectional_b: bool,
+    /// API 13.1 on a Turing (CUDA compute capability 7.5) or newer GPU: what the ultra high quality tuning needs
+    /// besides HEVC.
+    pub uhq_gpu: bool,
+}
+
+/// API 13.1 tuning of one session (all off: the stream is what 12.1 writes).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Tuning {
+    /// `NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY` instead of high quality (HEVC).
+    pub ultra_high_quality: bool,
+    /// `lookaheadLevel` (0..=3, or 15 = auto select); `None` leaves the driver's default.
+    pub lookahead_level: Option<u32>,
+    /// `enableUniDirectionalB`.
+    pub unidirectional_b: bool,
+}
+
+impl Tuning {
+    /// Whether any picture needs a `frameIdx` (lookahead and the UHQ tuning do, per the header).
+    pub fn needs_frame_index(&self) -> bool {
+        self.ultra_high_quality || self.lookahead_level.is_some_and(|l| l > 0)
+    }
+
+    /// Why `caps` (of `codec` at `level`) cannot take this tuning.
+    pub fn check(&self, codec: Codec, level: ApiLevel, caps: &Caps) -> Result<(), String> {
+        if *self == Tuning::default() {
+            return Ok(());
+        }
+        if level < ApiLevel::V13_1 {
+            return Err("the NVENC tuning options need an NVIDIA driver with NVENC API 13.1".into());
+        }
+        if self.ultra_high_quality && (codec != Codec::Hevc || !caps.uhq_gpu) {
+            return Err("the ultra high quality tuning needs HEVC on a Turing (compute capability 7.5) or newer GPU".into());
+        }
+        if let Some(l) = self.lookahead_level
+            && l != NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT
+            && l > caps.lookahead_level
+        {
+            return Err(format!("this encoder takes lookahead level {} at most", caps.lookahead_level));
+        }
+        if self.unidirectional_b && !caps.unidirectional_b {
+            return Err("this encoder has no unidirectional B-frames".into());
+        }
+        Ok(())
+    }
 }
 
 /// Encoder settings (already validated by the caller).
@@ -165,6 +213,7 @@ pub struct Params {
     pub sar: Option<(u32, u32)>,
     /// B-frames between references (0 or 1).
     pub bframes: u32,
+    pub tuning: Tuning,
 }
 
 /// An input buffer locked for writing: NV12 (or P010) rows go to `data` at `pitch` bytes per row, the
@@ -220,6 +269,8 @@ pub struct Session {
     /// Pictures submitted, and the distance between IDR pictures (to know which pictures get the SEI).
     submitted: u64,
     gop: u64,
+    /// Number the pictures (`frameIdx`): lookahead and the UHQ tuning need it.
+    frame_index: bool,
 }
 
 // SAFETY: an encoder session and its buffers are driver objects used from one thread at a time (the
@@ -290,6 +341,7 @@ impl Session {
             hdr_cll: None,
             submitted: 0,
             gop: 1,
+            frame_index: false,
         })
     }
 
@@ -316,7 +368,16 @@ impl Session {
             max_bframes: get(NV_ENC_CAPS_NUM_MAX_BFRAMES)?,
             min_size: (get(NV_ENC_CAPS_WIDTH_MIN)?, get(NV_ENC_CAPS_HEIGHT_MIN)?),
             max_size: (get(NV_ENC_CAPS_WIDTH_MAX)?, get(NV_ENC_CAPS_HEIGHT_MAX)?),
+            // the 13.1 capabilities do not exist in a 12.1 session: a failing query means none
+            lookahead_level: if self.api.level >= ApiLevel::V13_1 { get(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL).unwrap_or(0) } else { 0 },
+            unidirectional_b: self.api.level >= ApiLevel::V13_1 && get(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B).unwrap_or(0) != 0,
+            uhq_gpu: self.api.level >= ApiLevel::V13_1 && self._device.compute_capability().is_some_and(|cc| cc >= (7, 5)),
         })
+    }
+
+    /// The NVENC API level this session runs at.
+    pub fn api_level(&self) -> ApiLevel {
+        self.api.level
     }
 
     /// Configure the encoder (preset P5, high quality tuning, the settings' rate control) and
@@ -350,6 +411,8 @@ impl Session {
             array.push(NV_ENC_SEI_PAYLOAD { payloadSize: size, payloadType: m.payload_type, payload: bytes.as_mut_ptr() });
         }
         self.sei_array = array.into_boxed_slice();
+        let tuning_info = if p.tuning.ultra_high_quality { NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY } else { NV_ENC_TUNING_INFO_HIGH_QUALITY };
+        self.frame_index = p.tuning.needs_frame_index();
         let preset_fn = self.api.list.nvEncGetEncodePresetConfigEx.ok_or("no nvEncGetEncodePresetConfigEx")?;
         let init_fn = self.api.list.nvEncInitializeEncoder.ok_or("no nvEncInitializeEncoder")?;
         // SAFETY: zeroed parameter blocks with their versions; the preset call fills `preset`; the
@@ -358,7 +421,7 @@ impl Session {
             let mut preset: Box<NV_ENC_PRESET_CONFIG> = Box::new(std::mem::zeroed());
             preset.version = self.api.ver.preset_config;
             preset.presetCfg.version = self.api.ver.config;
-            let s = preset_fn(self.enc, p.codec.guid(), NV_ENC_PRESET_P5_GUID, NV_ENC_TUNING_INFO_HIGH_QUALITY, &mut *preset);
+            let s = preset_fn(self.enc, p.codec.guid(), NV_ENC_PRESET_P5_GUID, tuning_info, &mut *preset);
             if s != NV_ENC_SUCCESS {
                 return Err(status("reading the encoder preset", s, self.enc, self.api));
             }
@@ -381,6 +444,9 @@ impl Session {
             // a one-second buffer, the usual for streaming-style rate control
             rc.vbvBufferSize = rc.maxBitRate;
             rc.vbvInitialDelay = rc.vbvBufferSize;
+            if let Some(level) = p.tuning.lookahead_level {
+                rc.set_lookahead_level(level);
+            }
             match p.codec {
                 Codec::H264 => {
                     let h = &mut cfg.encodeCodecConfig.h264Config;
@@ -463,7 +529,10 @@ impl Session {
             init.frameRateDen = p.fps.1;
             init.enablePTD = 1;
             init.encodeConfig = &mut *cfg;
-            init.tuningInfo = NV_ENC_TUNING_INFO_HIGH_QUALITY;
+            init.tuningInfo = tuning_info;
+            if p.tuning.unidirectional_b {
+                init.flags |= INIT_ENABLE_UNIDIRECTIONAL_B;
+            }
             init.bufferFormat = self.fmt;
             let s = init_fn(self.enc, &mut *init);
             if s != NV_ENC_SUCCESS {
@@ -608,6 +677,10 @@ impl Session {
             e.pictureStruct = NV_ENC_PIC_STRUCT_FRAME;
             e.inputTimeStamp = pts;
             e.inputDuration = 1;
+            if self.frame_index {
+                // lookahead and the UHQ tuning want a running picture number from 0
+                e.frameIdx = u32::try_from(self.submitted.saturating_sub(1)).unwrap_or(u32::MAX);
+            }
             encode(self.enc, &mut e)
         };
         match st {

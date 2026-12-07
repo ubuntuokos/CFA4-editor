@@ -5703,3 +5703,8 @@ export.summary	Low	alacsony
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ méret
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ méret
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ méret
+	Quality tuning	Minőségi hangolás
+	Lookahead	Előreolvasás
+	Unidirectional B-frames	Egyirányú B-képkockák
+	High quality	Magas minőség
+	Ultra high quality	Ultramagas minőség

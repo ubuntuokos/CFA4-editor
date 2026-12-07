@@ -42,7 +42,7 @@ use std::collections::VecDeque;
 
 use cfa4_isobmff::HevcConfig;
 
-pub use self::session::{Caps, Codec, Params, Sei, Signal};
+pub use self::session::{Caps, Codec, Params, Sei, Signal, Tuning};
 use self::session::{Locked, Session, Submitted};
 
 /// H.264 profile (`profile_idc` 66 / 77 / 100), or HEVC Main (8-bit 4:2:0) / Main 10 (10-bit 4:2:0).
@@ -86,6 +86,8 @@ pub struct Config {
     pub sar: Option<(u32, u32)>,
     /// Allow one B-frame between references when the encoder and the profile support it.
     pub bframes: bool,
+    /// NVENC API 13.1 tuning (all off by default).
+    pub tuning: Tuning,
 }
 
 /// One encoded picture in decoding order.
@@ -100,6 +102,8 @@ pub struct Packet {
 
 /// Pictures in flight: input / output buffer pairs.
 const RING: usize = 8;
+/// The ring with lookahead or the UHQ tuning, which keep more pictures inside the encoder.
+const RING_LOOKAHEAD: usize = 24;
 
 /// An NVENC encoder (H.264, or HEVC when the profile is [`Profile::HevcMain`] or [`Profile::HevcMain10`]).
 pub struct Nvenc {
@@ -149,6 +153,7 @@ pub fn hevc_available() -> bool {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning::default(),
         };
         let result = Nvenc::new(&probe);
         if let Err(why) = &result {
@@ -202,6 +207,7 @@ pub fn hevc_hdr_available() -> bool {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning::default(),
         };
         let result = Nvenc::with_signal(&probe, &Signal::default());
         if let Err(why) = &result {
@@ -222,6 +228,39 @@ pub fn hevc_hdr_probed() -> bool {
 /// Whether [`hevc_available`] has its answer yet (diagnostics and tests).
 pub fn hevc_probed() -> bool {
     HEVC_AVAILABLE.get().is_some()
+}
+
+/// What this machine's encoder offers of the API 13.1 options, once (the answer is kept). Nothing
+/// without an NVIDIA driver, or at API 12.1.
+pub fn hardware_caps() -> cfa4_export::HardwareCaps {
+    static CAPS: std::sync::OnceLock<cfa4_export::HardwareCaps> = std::sync::OnceLock::new();
+    *CAPS.get_or_init(|| {
+        let probe = || -> Result<cfa4_export::HardwareCaps, String> {
+            let session = Session::open()?;
+            if session.api_level() < ffi::ApiLevel::V13_1 {
+                return Ok(cfa4_export::HardwareCaps::default());
+            }
+            let h = session.caps(Codec::Hevc)?;
+            let d = session.caps(Codec::H264).ok();
+            Ok(cfa4_export::HardwareCaps {
+                api_13_1: true,
+                ultra_high_quality: h.uhq_gpu,
+                max_lookahead_level: h.lookahead_level.max(d.map_or(0, |c| c.lookahead_level)),
+                uni_directional_b: h.unidirectional_b || d.is_some_and(|c| c.unidirectional_b),
+            })
+        };
+        match std::panic::catch_unwind(probe) {
+            Ok(Ok(c)) => c,
+            Ok(Err(why)) => {
+                log::info!("no NVENC API 13.1 options: {why}");
+                cfa4_export::HardwareCaps::default()
+            }
+            Err(_) => {
+                log::warn!("the NVENC capability probe panicked");
+                cfa4_export::HardwareCaps::default()
+            }
+        }
+    })
 }
 
 impl Nvenc {
@@ -271,6 +310,7 @@ impl Nvenc {
         let mut session = Session::open()?;
         let caps = session.caps(codec)?;
         check_caps(&caps, cfg)?;
+        cfg.tuning.check(codec, session.api_level(), &caps)?;
         if w < caps.min_size.0 || h < caps.min_size.1 || w > caps.max_size.0 || h > caps.max_size.1 {
             return Err(format!("{w}x{h} is outside NVENC's {}x{} - {}x{}", caps.min_size.0, caps.min_size.1, caps.max_size.0, caps.max_size.1));
         }
@@ -299,8 +339,11 @@ impl Nvenc {
             level,
             sar: cfg.sar,
             bframes,
+            tuning: cfg.tuning,
         };
-        session.initialize(&params, RING)?;
+        // lookahead holds pictures back: a longer ring keeps them from filling it
+        let ring = if cfg.tuning.needs_frame_index() { RING_LOOKAHEAD } else { RING };
+        session.initialize(&params, ring)?;
         let params = session.sequence_params()?;
         let (vps, sps, pps, hvcc) = match codec {
             Codec::H264 => {
@@ -737,8 +780,17 @@ mod tests {
             level: None,
             sar: None,
             bframes: false,
+            tuning: Tuning::default(),
         };
-        let caps = |ten_bit| Caps { ten_bit, max_bframes: 2, min_size: (130, 128), max_size: (8192, 8192) };
+        let caps = |ten_bit| Caps {
+            ten_bit,
+            max_bframes: 2,
+            min_size: (130, 128),
+            max_size: (8192, 8192),
+            lookahead_level: 0,
+            unidirectional_b: false,
+            uhq_gpu: false,
+        };
         assert!(check_caps(&caps(true), &cfg(Profile::HevcMain10)).is_ok());
         let e = check_caps(&caps(false), &cfg(Profile::HevcMain10)).unwrap_err();
         assert!(e.contains("10-bit"), "{e}");

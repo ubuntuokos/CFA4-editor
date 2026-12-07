@@ -5666,3 +5666,8 @@ export.summary	Low	matala
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ koko
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ koko
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ koko
+	Quality tuning	Laadun viritys
+	Lookahead	Lookahead
+	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	High quality	Korkea laatu
+	Ultra high quality	Erittäin korkea laatu
