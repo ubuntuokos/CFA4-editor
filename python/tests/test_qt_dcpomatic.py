@@ -31,13 +31,13 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Any:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> None:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
@@ -46,7 +46,7 @@ def no_modal_dialogs(monkeypatch):
     monkeypatch.setattr(QtWidgets.QFileDialog, "getOpenFileName", lambda *_a, **_k: ("", ""))
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Any, timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -59,7 +59,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
 # ----- helpers without an engine -----
 
 
-def test_unavailable_reason_says_why_and_where():
+def test_unavailable_reason_says_why_and_where() -> None:
     assert unavailable_reason({"available": True, "version": "2.18.51"}) == ""
     why = unavailable_reason({"available": False, "dir": "/usr/lib/cfa4/dcpomatic", "error": "dcpomatic2_cli is missing"})
     assert "/usr/lib/cfa4/dcpomatic" in why and "dcpomatic2_cli is missing" in why
@@ -67,7 +67,7 @@ def test_unavailable_reason_says_why_and_where():
     assert unavailable_reason("garbage")
 
 
-def test_space_line_and_sizes_as_the_engine_writes_them():
+def test_space_line_and_sizes_as_the_engine_writes_them() -> None:
     assert human_bytes(1_200_000_000) == "1.2 GB"
     assert human_bytes(350_000_000) == "350 MB"
     assert human_bytes(12) == "1 KB"
@@ -78,13 +78,13 @@ def test_space_line_and_sizes_as_the_engine_writes_them():
     assert space_text(None) == "" and space_text({"neededBytes": True}) == ""
 
 
-def test_kdm_reply_lists_the_files_never_a_key():
+def test_kdm_reply_lists_the_files_never_a_key() -> None:
     text = describe({"kdms": ["/k/a.xml", "/k/b.xml"]})
     assert text.splitlines()[1:] == ["/k/a.xml", "/k/b.xml"]
     assert describe(None).startswith("0")
 
 
-def test_rows_become_the_engines_dcpomatic_object(app):
+def test_rows_become_the_engines_dcpomatic_object(app: Any) -> None:
     from cfa4_qt.panels.dcpomatic_rows import DcpomaticRows
 
     host = QtWidgets.QWidget()
@@ -104,14 +104,14 @@ def test_rows_become_the_engines_dcpomatic_object(app):
         assert w.objectName().startswith("t.dcpomatic."), w.objectName()
 
 
-def test_publish_window_builds_the_make_dcp_request(app, tmp_path: Path):
+def test_publish_window_builds_the_make_dcp_request(app: Any, tmp_path: Path) -> None:
     from cfa4_qt.panels.dcpomatic_publish import PublishDcpDialog
 
     class Engine:
         def __init__(self) -> None:
             self.calls: list[tuple[str, dict[str, Any]]] = []
 
-        def execute(self, cid: str, params: dict[str, Any], on_reply=None, on_error=None) -> None:
+        def execute(self, cid: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
             self.calls.append((cid, params))
 
     e = Engine()
@@ -139,13 +139,13 @@ def test_publish_window_builds_the_make_dcp_request(app, tmp_path: Path):
     assert dlg.job is None and not dlg.cancel_button.isEnabled() and str(tmp_path / "left/DCP") in dlg.status.text()
 
 
-def test_create_kdm_window_builds_the_make_kdm_request(app):
+def test_create_kdm_window_builds_the_make_kdm_request(app: Any) -> None:
     from cfa4_qt.panels.dcpomatic_kdm import CreateKdmDialog
 
     class Engine:
         calls: list[tuple[str, dict[str, Any]]] = []
 
-        def execute(self, cid: str, params: dict[str, Any], on_reply=None, on_error=None) -> None:
+        def execute(self, cid: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
             self.calls.append((cid, params))
             if on_reply is not None and cid == "dcpomatic.makeKdm":
                 on_reply({"kdms": ["/k/one.xml"]}, None)
@@ -205,7 +205,7 @@ mkdir -p "$film/Film_FTR_F_51_2K_SMPTE_OV" && touch "$film/Film_FTR_F_51_2K_SMPT
     return d
 
 
-def _start(app, tmp_path: Path, monkeypatch, tools: Path | None):
+def _start(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tools: Path | None) -> Any:
     from cfa4_qt.main_window import MainWindow
 
     if tools is not None:
@@ -222,7 +222,7 @@ def _start(app, tmp_path: Path, monkeypatch, tools: Path | None):
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app, tmp_path: Path, monkeypatch):
+def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     tools = fake_dcpomatic(tmp_path / "tools")
     win, engine = _start(app, tmp_path, monkeypatch, tools)
     try:
@@ -273,7 +273,7 @@ def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app, tmp_path: Pa
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_without_dcpomatic_greys_the_choice_and_says_why(app, tmp_path: Path, monkeypatch):
+def test_real_engine_without_dcpomatic_greys_the_choice_and_says_why(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     win, engine = _start(app, tmp_path, monkeypatch, None)
     try:
         menu = win.menuBar().findChild(QtWidgets.QMenu, "menu.File.Export")
