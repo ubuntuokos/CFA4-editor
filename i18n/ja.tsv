@@ -5281,3 +5281,31 @@
 	Nothing to do.	何もすることはありません。
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU または NPU にグループかドライバーが必要です: システム設定（root）を開く…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API ドライバーをインストールするか GPU アクセスを修正: システム設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU または NPU を開けません: グループのメンバーシップが不足しています（システム設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 は GPU ベンダーのドライバーをインストールしません。グループのメンバーシップと VA-API ドライバーはシステム設定（root）で修正します。
+	CPU	CPU
+	Decoded frames: {budget}	デコード済みフレーム: {budget}
+	Diagnostics	診断
+	Drivers	ドライバー
+	Every job runs here	すべての処理をここで実行
+	Hardware Overview…	ハードウェアの概要…
+	Kernel driver: {driver}	カーネルドライバー: {driver}
+	Log out and in again for the GPU group to take effect.	GPU グループを有効にするにはログアウトして再ログインしてください。
+	No GPU or NPU: everything runs on the CPU.	GPU も NPU もありません: すべて CPU で実行します。
+	No audio output: playback is silent.	音声出力がありません: 再生は無音です。
+	No component.	コンポーネントはありません。
+	No control surface connected.	コントロールサーフェスは接続されていません。
+	No device found.	デバイスが見つかりません。
+	No hardware decoder ({reason}).	ハードウェアデコーダーはありません（{reason}）。
+	No kernel driver is bound to this device.	このデバイスにはカーネルドライバーが割り当てられていません。
+	Nothing to report.	報告することはありません。
+	Open…	開く…
+	Overview	概要
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	読み取り専用: このマシンのハードウェアの状態を一目で確認できます。各行からそれぞれのページを開けます。
+	Software decoding only	ソフトウェアデコードのみ
+	The processor	プロセッサー
+	{count} device(s) connected	{count} 台のデバイスが接続済み
+	{gpus} GPU, {npus} NPU	GPU {gpus} 基、NPU {npus} 基
+	{outputs} output(s), {inputs} input(s)	出力 {outputs}、入力 {inputs}
+	no driver	ドライバーなし

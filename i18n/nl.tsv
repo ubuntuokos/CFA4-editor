@@ -5272,3 +5272,31 @@ export.summary	Low	laag
 	Nothing to do.	Niets te doen.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Een GPU of NPU heeft een groep of stuurprogramma nodig: Systeeminstellingen (root) openen…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Installeer het VA-API-stuurprogramma of herstel GPU-toegang: Systeeminstellingen (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Een GPU of NPU kan niet worden geopend: een groepslidmaatschap ontbreekt (Systeeminstellingen (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installeert geen stuurprogramma's van GPU-fabrikanten. Groepslidmaatschap en het VA-API-stuurprogramma worden hersteld in Systeeminstellingen (root).
+	CPU	CPU
+	Decoded frames: {budget}	Gedecodeerde beelden: {budget}
+	Diagnostics	Diagnose
+	Drivers	Stuurprogramma's
+	Every job runs here	Elke taak draait hier
+	Hardware Overview…	Hardwareoverzicht…
+	Kernel driver: {driver}	Kernelstuurprogramma: {driver}
+	Log out and in again for the GPU group to take effect.	Meld u af en weer aan om de GPU-groep te laten werken.
+	No GPU or NPU: everything runs on the CPU.	Geen GPU of NPU: alles draait op de CPU.
+	No audio output: playback is silent.	Geen audio-uitgang: afspelen is stil.
+	No component.	Geen onderdeel.
+	No control surface connected.	Geen bedieningsoppervlak aangesloten.
+	No device found.	Geen apparaat gevonden.
+	No hardware decoder ({reason}).	Geen hardwaredecoder ({reason}).
+	No kernel driver is bound to this device.	Aan dit apparaat is geen kernelstuurprogramma gekoppeld.
+	Nothing to report.	Niets te melden.
+	Open…	Openen…
+	Overview	Overzicht
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Alleen-lezen: de staat van de hardware van deze computer in één oogopslag. Elke rij opent zijn eigen pagina.
+	Software decoding only	Alleen softwaredecodering
+	The processor	De processor
+	{count} device(s) connected	{count} apparaat/apparaten aangesloten
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} uitgang(en), {inputs} ingang(en)
+	no driver	geen stuurprogramma

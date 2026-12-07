@@ -5272,3 +5272,31 @@ export.summary	Low	низак
 	Nothing to do.	Нема шта да се уради.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU тражи групу или драјвер: отвори Системска подешавања (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Инсталирајте VA-API драјвер или поправите приступ GPU-у: Системска подешавања (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU или NPU не може да се отвори: недостаје чланство у групи (Системска подешавања (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не инсталира драјвере произвођача GPU-а. Чланство у групама и VA-API драјвер исправљају се у Системским подешавањима (root).
+	CPU	CPU
+	Decoded frames: {budget}	Декодирани кадрови: {budget}
+	Diagnostics	Дијагностика
+	Drivers	Драјвери
+	Every job runs here	Сваки посао се извршава овде
+	Hardware Overview…	Преглед хардвера…
+	Kernel driver: {driver}	Драјвер језгра: {driver}
+	Log out and in again for the GPU group to take effect.	Одјавите се и поново пријавите да би GPU група деловала.
+	No GPU or NPU: everything runs on the CPU.	Нема GPU-а ни NPU-а: све се извршава на CPU-у.
+	No audio output: playback is silent.	Нема аудио излаза: репродукција је без звука.
+	No component.	Нема компоненти.
+	No control surface connected.	Није повезана ниједна контролна површина.
+	No device found.	Није пронађен ниједан уређај.
+	No hardware decoder ({reason}).	Нема хардверског декодера ({reason}).
+	No kernel driver is bound to this device.	За овај уређај није везан ниједан драјвер језгра.
+	Nothing to report.	Нема шта да се пријави.
+	Open…	Отвори…
+	Overview	Преглед
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Само за читање: стање хардвера овог рачунара на први поглед. Сваки ред отвара своју страницу.
+	Software decoding only	Само софтверско декодирање
+	The processor	Процесор
+	{count} device(s) connected	Повезано уређаја: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Излаза: {outputs}, улаза: {inputs}
+	no driver	без драјвера

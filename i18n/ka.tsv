@@ -5275,3 +5275,31 @@ export.summary	Low	დაბალი
 	Nothing to do.	გასაკეთებელი არაფერია.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU-ს ან NPU-ს ჯგუფი ან დრაივერი სჭირდება: სისტემის პარამეტრების (root) გახსნა…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	დააყენეთ VA-API დრაივერი ან გაასწორეთ GPU-ზე წვდომა: სისტემის პარამეტრები (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU-ს ან NPU-ს გახსნა შეუძლებელია: აკლია ჯგუფის წევრობა (სისტემის პარამეტრები (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 არ აყენებს GPU-ს მწარმოებლის დრაივერებს. ჯგუფის წევრობა და VA-API დრაივერი სისტემის პარამეტრებში (root) სწორდება.
+	CPU	CPU
+	Decoded frames: {budget}	დეკოდირებული კადრები: {budget}
+	Diagnostics	დიაგნოსტიკა
+	Drivers	დრაივერები
+	Every job runs here	ყველა სამუშაო აქ სრულდება
+	Hardware Overview…	აპარატურის მიმოხილვა…
+	Kernel driver: {driver}	ბირთვის დრაივერი: {driver}
+	Log out and in again for the GPU group to take effect.	გამოდით და ხელახლა შედით, რომ GPU-ს ჯგუფი ამოქმედდეს.
+	No GPU or NPU: everything runs on the CPU.	არც GPU და არც NPU: ყველაფერი CPU-ზე სრულდება.
+	No audio output: playback is silent.	ხმის გამოსავალი არ არის: დაკვრა უხმოა.
+	No component.	კომპონენტი არ არის.
+	No control surface connected.	მართვის ზედაპირი არ არის მიერთებული.
+	No device found.	მოწყობილობა ვერ მოიძებნა.
+	No hardware decoder ({reason}).	აპარატული დეკოდერი არ არის ({reason}).
+	No kernel driver is bound to this device.	ამ მოწყობილობაზე ბირთვის დრაივერი არ არის მიბმული.
+	Nothing to report.	საანგარიშო არაფერია.
+	Open…	გახსნა…
+	Overview	მიმოხილვა
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	მხოლოდ წასაკითხი: ამ კომპიუტერის აპარატურის მდგომარეობა ერთი შეხედვით. თითოეული სტრიქონი თავის გვერდს ხსნის.
+	Software decoding only	მხოლოდ პროგრამული დეკოდირება
+	The processor	პროცესორი
+	{count} device(s) connected	მიერთებულია {count} მოწყობილობა
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} გამოსავალი, {inputs} შესავალი
+	no driver	დრაივერის გარეშე

@@ -5275,3 +5275,31 @@ export.summary	Low	žema
 	Nothing to do.	Nėra ką daryti.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ar NPU reikia grupės ar tvarkyklės: atverti Sistemos nustatymus (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Įdiekite VA-API tvarkyklę arba pataisykite GPU prieigą: Sistemos nustatymai (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Nepavyksta atverti GPU ar NPU: trūksta narystės grupėje (Sistemos nustatymai (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 nediegia GPU gamintojų tvarkyklių. Narystė grupėse ir VA-API tvarkyklė taisomos Sistemos nustatymuose (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekoduoti kadrai: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Tvarkyklės
+	Every job runs here	Kiekvienas darbas vykdomas čia
+	Hardware Overview…	Aparatinės įrangos apžvalga…
+	Kernel driver: {driver}	Branduolio tvarkyklė: {driver}
+	Log out and in again for the GPU group to take effect.	Atsijunkite ir vėl prisijunkite, kad GPU grupė įsigaliotų.
+	No GPU or NPU: everything runs on the CPU.	Nėra nei GPU, nei NPU: viskas vykdoma CPU.
+	No audio output: playback is silent.	Nėra garso išvesties: atkūrimas be garso.
+	No component.	Nėra komponento.
+	No control surface connected.	Neprijungtas joks valdymo paviršius.
+	No device found.	Įrenginių nerasta.
+	No hardware decoder ({reason}).	Nėra aparatinio dekoderio ({reason}).
+	No kernel driver is bound to this device.	Šiam įrenginiui nepriskirta branduolio tvarkyklė.
+	Nothing to report.	Nėra apie ką pranešti.
+	Open…	Atverti…
+	Overview	Apžvalga
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Tik skaityti: šio kompiuterio aparatinės įrangos būsena vienu žvilgsniu. Kiekviena eilutė atveria savo puslapį.
+	Software decoding only	Tik programinis dekodavimas
+	The processor	Procesorius
+	{count} device(s) connected	Prijungta įrenginių: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Išvesčių: {outputs}, įvesčių: {inputs}
+	no driver	be tvarkyklės

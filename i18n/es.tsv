@@ -5279,3 +5279,31 @@
 	Nothing to do.	Nada que hacer.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Una GPU o NPU necesita un grupo o un controlador: abrir Ajustes del sistema (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Instale el controlador VA-API o corrija el acceso a la GPU: Ajustes del sistema (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	No se puede abrir una GPU o NPU: falta pertenecer a un grupo (Ajustes del sistema (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 no instala controladores de fabricantes de GPU. La pertenencia a grupos y el controlador VA-API se corrigen en Ajustes del sistema (root).
+	CPU	CPU
+	Decoded frames: {budget}	Fotogramas decodificados: {budget}
+	Diagnostics	Diagnóstico
+	Drivers	Controladores
+	Every job runs here	Todo trabajo se ejecuta aquí
+	Hardware Overview…	Resumen del hardware…
+	Kernel driver: {driver}	Controlador del kernel: {driver}
+	Log out and in again for the GPU group to take effect.	Cierre la sesión y vuelva a entrar para que el grupo de la GPU surta efecto.
+	No GPU or NPU: everything runs on the CPU.	Sin GPU ni NPU: todo se ejecuta en la CPU.
+	No audio output: playback is silent.	Sin salida de audio: la reproducción no tiene sonido.
+	No component.	Ningún componente.
+	No control surface connected.	No hay superficie de control conectada.
+	No device found.	No se encontró ningún dispositivo.
+	No hardware decoder ({reason}).	Sin decodificador por hardware ({reason}).
+	No kernel driver is bound to this device.	Ningún controlador del kernel está asociado a este dispositivo.
+	Nothing to report.	Nada que informar.
+	Open…	Abrir…
+	Overview	Resumen
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Solo lectura: el estado del hardware de este equipo de un vistazo. Cada fila abre su propia página.
+	Software decoding only	Solo decodificación por software
+	The processor	El procesador
+	{count} device(s) connected	{count} dispositivo(s) conectado(s)
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} salida(s), {inputs} entrada(s)
+	no driver	sin controlador

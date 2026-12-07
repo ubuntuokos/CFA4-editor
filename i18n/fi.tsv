@@ -5274,3 +5274,31 @@ export.summary	Low	matala
 	Nothing to do.	Ei tehtävää.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU tai NPU tarvitsee ryhmän tai ajurin: avaa Järjestelmäasetukset (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Asenna VA-API-ajuri tai korjaa GPU-käyttöoikeus: Järjestelmäasetukset (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU:ta tai NPU:ta ei voi avata: ryhmän jäsenyys puuttuu (Järjestelmäasetukset (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ei asenna GPU-valmistajien ajureita. Ryhmäjäsenyys ja VA-API-ajuri korjataan Järjestelmäasetuksissa (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekoodatut kuvat: {budget}
+	Diagnostics	Diagnostiikka
+	Drivers	Ajurit
+	Every job runs here	Jokainen työ ajetaan tässä
+	Hardware Overview…	Laitteiston yleiskatsaus…
+	Kernel driver: {driver}	Ydinajuri: {driver}
+	Log out and in again for the GPU group to take effect.	Kirjaudu ulos ja takaisin, jotta GPU-ryhmä tulee voimaan.
+	No GPU or NPU: everything runs on the CPU.	Ei GPU:ta eikä NPU:ta: kaikki ajetaan suorittimella.
+	No audio output: playback is silent.	Ei äänilähtöä: toisto on äänetön.
+	No component.	Ei osia.
+	No control surface connected.	Ohjauspintaa ei ole kytketty.
+	No device found.	Laitetta ei löytynyt.
+	No hardware decoder ({reason}).	Ei laitteistodekooderia ({reason}).
+	No kernel driver is bound to this device.	Tähän laitteeseen ei ole sidottu ydinajuria.
+	Nothing to report.	Ei raportoitavaa.
+	Open…	Avaa…
+	Overview	Yleiskatsaus
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Vain luku: tämän koneen laitteiston tila yhdellä silmäyksellä. Jokainen rivi avaa oman sivunsa.
+	Software decoding only	Vain ohjelmistodekoodaus
+	The processor	Suoritin
+	{count} device(s) connected	{count} laitetta kytketty
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} lähtöä, {inputs} tuloa
+	no driver	ei ajuria

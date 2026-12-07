@@ -5273,3 +5273,31 @@ export.summary	Low	düşük
 	Nothing to do.	Yapılacak bir şey yok.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Bir GPU veya NPU grup ya da sürücü gerektiriyor: Sistem Ayarları'nı (root) aç…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API sürücüsünü kurun veya GPU erişimini düzeltin: Sistem Ayarları (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Bir GPU veya NPU açılamıyor: bir grup üyeliği eksik (Sistem Ayarları (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU üreticisi sürücülerini kurmaz. Grup üyeliği ve VA-API sürücüsü Sistem Ayarları (root) sayfasında düzeltilir.
+	CPU	CPU
+	Decoded frames: {budget}	Çözülmüş kareler: {budget}
+	Diagnostics	Tanılama
+	Drivers	Sürücüler
+	Every job runs here	Her iş burada çalışır
+	Hardware Overview…	Donanım Özeti…
+	Kernel driver: {driver}	Çekirdek sürücüsü: {driver}
+	Log out and in again for the GPU group to take effect.	GPU grubunun geçerli olması için oturumu kapatıp yeniden açın.
+	No GPU or NPU: everything runs on the CPU.	GPU veya NPU yok: her şey CPU'da çalışır.
+	No audio output: playback is silent.	Ses çıkışı yok: oynatma sessiz.
+	No component.	Bileşen yok.
+	No control surface connected.	Bağlı denetim yüzeyi yok.
+	No device found.	Aygıt bulunamadı.
+	No hardware decoder ({reason}).	Donanım kod çözücü yok ({reason}).
+	No kernel driver is bound to this device.	Bu aygıta bağlı bir çekirdek sürücüsü yok.
+	Nothing to report.	Bildirilecek bir şey yok.
+	Open…	Aç…
+	Overview	Özet
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Salt okunur: bu makinenin donanım durumu bir bakışta. Her satır kendi sayfasını açar.
+	Software decoding only	Yalnızca yazılımla kod çözme
+	The processor	İşlemci
+	{count} device(s) connected	{count} aygıt bağlı
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} çıkış, {inputs} giriş
+	no driver	sürücü yok

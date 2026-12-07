@@ -5274,3 +5274,31 @@ export.summary	Low	madal
 	Nothing to do.	Pole midagi teha.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU või NPU vajab rühma või draiverit: ava Süsteemi sätted (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Paigaldage VA-API draiver või parandage GPU juurdepääs: Süsteemi sätted (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU-d või NPU-d ei saa avada: rühma liikmesus puudub (Süsteemi sätted (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ei paigalda GPU tootjate draivereid. Rühma liikmesus ja VA-API draiver parandatakse jaotises Süsteemi sätted (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekodeeritud kaadrid: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Draiverid
+	Every job runs here	Iga töö jookseb siin
+	Hardware Overview…	Riistvara ülevaade…
+	Kernel driver: {driver}	Kerneli draiver: {driver}
+	Log out and in again for the GPU group to take effect.	Logige välja ja uuesti sisse, et GPU rühm jõustuks.
+	No GPU or NPU: everything runs on the CPU.	GPU-d ega NPU-d pole: kõik jookseb protsessoril.
+	No audio output: playback is silent.	Heliväljundit pole: taasesitus on hääletu.
+	No component.	Komponenti pole.
+	No control surface connected.	Juhtpinda pole ühendatud.
+	No device found.	Seadet ei leitud.
+	No hardware decoder ({reason}).	Riistvaralist dekoodrit pole ({reason}).
+	No kernel driver is bound to this device.	Selle seadmega pole seotud ühtegi kerneli draiverit.
+	Nothing to report.	Pole millestki teatada.
+	Open…	Ava…
+	Overview	Ülevaade
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Ainult lugemiseks: selle masina riistvara olek ühe pilguga. Iga rida avab oma lehe.
+	Software decoding only	Ainult tarkvaraline dekodeerimine
+	The processor	Protsessor
+	{count} device(s) connected	Ühendatud seadmeid: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Väljundeid: {outputs}, sisendeid: {inputs}
+	no driver	draiverita

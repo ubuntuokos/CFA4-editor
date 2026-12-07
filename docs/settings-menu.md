@@ -91,6 +91,16 @@ Planned for this page once the engine acts on them: decode / encode / proxy thre
 per codec where several exist (own software, VA-API, NVDEC, GStreamer), decoder and encoder GPU,
 maximum hardware resolution, and the default GPU rendering of exports.
 
+## Overview and the device page (CFA4-SETTINGS-HW-003 R4)
+
+*Hardware & Devices ▸ Overview* is the group's first page: one row per hardware page (Accelerators,
+Decoding & Encoding, System Settings (root), Memory, Audio Hardware, Control Surfaces) with a summary,
+warnings and **Open…**. It reads only what the dialog already asks for (`hardware.inventory`,
+`codecs.capabilities`, `system.components`, `surface.devices`, Qt's audio devices, `memory.frameCacheMb`).
+The common device page (`python/cfa4_qt/panels/device_page.py`) lists the devices on the left and
+shows tabs on the right (Details, Capabilities, Drivers, Diagnostics); Accelerators is the first
+page built on it and keeps its two tables on the Capabilities tab.
+
 ## System Settings (root) (CFA4-SETTINGS-HW-003)
 
 The last page of *Hardware & Devices* in the editor. It lists the components of
@@ -127,7 +137,10 @@ project; no token value is ever written to settings files, logs or projects.
 `menu.edit.settings`, `menu.edit.mediaBackends`, `menu.help.restrictedCodecs`,
 `settings.system.components`, `settings.system.install`, `settings.system.refresh`,
 `settings.system.tabs`, `settings.system.<id>`, `settings.system.<id>.state|details|check|plan|apply|undo|planText|message`,
-`settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`.
+`settings.system.log`, `settings.accelerators.systemLink`, `settings.codecs.systemLink`,
+`settings.overview`, `settings.overview.<page>`, `settings.overview.<page>.summary|warning|open`,
+`settings.accelerators.page`, `settings.accelerators.page.list|tabs`, `settings.accelerators.page.tab.<key>`,
+`settings.accelerators.details|driver|notes|driversLink`.
 
 ## Tests
 

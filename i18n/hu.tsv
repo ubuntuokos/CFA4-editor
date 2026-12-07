@@ -5304,3 +5304,31 @@ export.summary	Low	alacsony
 	Nothing to do.	Nincs teendő.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	Egy GPU-hoz vagy NPU-hoz csoporttagság vagy meghajtó kell: Rendszerszintű beállítások (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API-meghajtó telepítése vagy a GPU-hozzáférés javítása: Rendszerszintű beállítások (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Egy GPU vagy NPU nem nyitható meg: hiányzik egy csoporttagság (Rendszerszintű beállítások (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	A CFA4 nem telepít gyártói GPU-meghajtót. A csoporttagság és a VA-API-meghajtó a Rendszerszintű beállítások (root) oldalon javítható.
+	CPU	CPU
+	Decoded frames: {budget}	Dekódolt képek: {budget}
+	Diagnostics	Diagnosztika
+	Drivers	Meghajtók
+	Every job runs here	Minden feladat itt fut
+	Hardware Overview…	Hardveráttekintés…
+	Kernel driver: {driver}	Kernelmeghajtó: {driver}
+	Log out and in again for the GPU group to take effect.	A GPU-csoport ki- és bejelentkezés után lép életbe.
+	No GPU or NPU: everything runs on the CPU.	Nincs GPU vagy NPU: minden a CPU-n fut.
+	No audio output: playback is silent.	Nincs hangkimenet: a lejátszás néma.
+	No component.	Nincs komponens.
+	No control surface connected.	Nincs vezérlőfelület csatlakoztatva.
+	No device found.	Nem található eszköz.
+	No hardware decoder ({reason}).	Nincs hardveres dekóder ({reason}).
+	No kernel driver is bound to this device.	Ehhez az eszközhöz nem tartozik kernelmeghajtó.
+	Nothing to report.	Nincs jelentenivaló.
+	Open…	Megnyitás…
+	Overview	Áttekintés
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Csak olvasható: a gép hardverének állapota egy pillantásra. Minden sor a saját oldalát nyitja meg.
+	Software decoding only	Csak szoftveres dekódolás
+	The processor	A processzor
+	{count} device(s) connected	{count} eszköz csatlakoztatva
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} kimenet, {inputs} bemenet
+	no driver	nincs meghajtó

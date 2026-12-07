@@ -5272,3 +5272,31 @@ export.summary	Low	niska
 	Nothing to do.	Nic do zrobienia.
 	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU lub NPU potrzebuje grupy lub sterownika: otwórz Ustawienia systemowe (root)…
 	Install the VA-API driver or fix GPU access: System Settings (root)…	Zainstaluj sterownik VA-API lub napraw dostęp do GPU: Ustawienia systemowe (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Nie można otworzyć GPU lub NPU: brakuje członkostwa w grupie (Ustawienia systemowe (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 nie instaluje sterowników producentów GPU. Członkostwo w grupach i sterownik VA-API naprawia się w Ustawieniach systemowych (root).
+	CPU	CPU
+	Decoded frames: {budget}	Zdekodowane klatki: {budget}
+	Diagnostics	Diagnostyka
+	Drivers	Sterowniki
+	Every job runs here	Każde zadanie działa tutaj
+	Hardware Overview…	Przegląd sprzętu…
+	Kernel driver: {driver}	Sterownik jądra: {driver}
+	Log out and in again for the GPU group to take effect.	Wyloguj się i zaloguj ponownie, aby grupa GPU zadziałała.
+	No GPU or NPU: everything runs on the CPU.	Brak GPU i NPU: wszystko działa na CPU.
+	No audio output: playback is silent.	Brak wyjścia audio: odtwarzanie jest nieme.
+	No component.	Brak komponentów.
+	No control surface connected.	Brak podłączonych powierzchni sterujących.
+	No device found.	Nie znaleziono urządzenia.
+	No hardware decoder ({reason}).	Brak dekodera sprzętowego ({reason}).
+	No kernel driver is bound to this device.	Do tego urządzenia nie przypisano sterownika jądra.
+	Nothing to report.	Nic do zgłoszenia.
+	Open…	Otwórz…
+	Overview	Przegląd
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Tylko do odczytu: stan sprzętu tego komputera w skrócie. Każdy wiersz otwiera własną stronę.
+	Software decoding only	Tylko dekodowanie programowe
+	The processor	Procesor
+	{count} device(s) connected	Podłączone urządzenia: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Wyjścia: {outputs}, wejścia: {inputs}
+	no driver	brak sterownika
