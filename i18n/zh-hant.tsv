@@ -5727,3 +5727,12 @@ export.summary	Low	低
 	Refine Amount	精修量
 	Refine Detail	精修細節
 	Refine Radius	精修半徑
+# F10-C18: text warp and glow
+	Arc	弧形
+	Glow Blur	光暈模糊
+	Glow Opacity	光暈不透明度
+	Glow Size	光暈大小
+	Perspective Distance	透視距離
+	Perspective Tilt	透視傾斜
+	Perspective Turn	透視轉動
+	Text Warp	文字變形

@@ -5730,3 +5730,12 @@ export.summary	Low	χαμηλή
 	Refine Amount	Ποσότητα βελτίωσης
 	Refine Detail	Λεπτομέρεια βελτίωσης
 	Refine Radius	Ακτίνα βελτίωσης
+# F10-C18: text warp and glow
+	Arc	Τόξο
+	Glow Blur	Θόλωση λάμψης
+	Glow Opacity	Αδιαφάνεια λάμψης
+	Glow Size	Μέγεθος λάμψης
+	Perspective Distance	Απόσταση προοπτικής
+	Perspective Tilt	Κλίση προοπτικής
+	Perspective Turn	Περιστροφή προοπτικής
+	Text Warp	Παραμόρφωση κειμένου

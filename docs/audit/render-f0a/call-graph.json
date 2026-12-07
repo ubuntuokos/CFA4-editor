@@ -5219,6 +5219,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "Glow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "graphic.rs",
    "name": "LayerContent"

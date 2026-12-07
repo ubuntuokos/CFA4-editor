@@ -5731,3 +5731,12 @@ export.summary	Low	nizka
 	Refine Amount	Količina izpopolnitve
 	Refine Detail	Podrobnost izpopolnitve
 	Refine Radius	Polmer izpopolnitve
+# F10-C18: text warp and glow
+	Arc	Lok
+	Glow Blur	Zameglitev žarenja
+	Glow Opacity	Prekrivnost žarenja
+	Glow Size	Velikost žarenja
+	Perspective Distance	Razdalja perspektive
+	Perspective Tilt	Nagib perspektive
+	Perspective Turn	Zasuk perspektive
+	Text Warp	Ukrivljenje besedila

@@ -5728,3 +5728,12 @@ export.summary	Low	низак
 	Refine Amount	Количина дораде
 	Refine Detail	Детаљ дораде
 	Refine Radius	Полупречник дораде
+# F10-C18: text warp and glow
+	Arc	Лук
+	Glow Blur	Замућење сјаја
+	Glow Opacity	Непрозирност сјаја
+	Glow Size	Величина сјаја
+	Perspective Distance	Удаљеност перспективе
+	Perspective Tilt	Нагиб перспективе
+	Perspective Turn	Заокрет перспективе
+	Text Warp	Искривљење текста

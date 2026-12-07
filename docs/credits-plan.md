@@ -423,6 +423,22 @@ A melléklet 0.3 és 0.6 pontja szerint, friss main-ből (a 2026-11-15-i első i
 - Nyitott, a későbbi fázisokhoz kötve: a C18–C22 elemei (tipográfia, mozgás, átmenetek, narráció,
   a kézi módosításokból a stílus) a megvalósulásukkal kerülnek a sablonba.
 
+### C18 – Tipográfia (CFA4-TITLE-CREDITS-001 2.1 B, TC-F2) – **FOLYAMATBAN (2026-12-07)**
+
+A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), friss main-ből.
+
+- **C18a – körív, perspektíva, ragyogás – KÉSZ (2026-12-07):** a szövegréteg *Text Warp*
+  csoportja: `arc` (a szöveg szélessége ennyi fokos körívre hajlik; pozitív felfelé ível),
+  `persp_tilt` / `persp_turn` (döntés a vízszintes, fordítás a függőleges tengely körül),
+  `persp_distance` (nézőtávolság); mind kulcsképkockázható. A torzítás a kész elrendezés
+  körvonalain fut (`cfa4_text::warp`), így a tördelés, a karakterstílusok és a színátmenet
+  megmarad; a kijelölődoboz és a háttérdoboz a torzított szöveget követi. Függőleges szöveg nem
+  torzul. A Megjelenés csoportban *Glow* (ragyogás: szín, átlátszatlanság, méret, elmosás) minden
+  rétegen, az árnyék fölött, a kitöltés és a körvonalak alatt. Qt6: *Text Warp* szakasz és
+  *Glow* sor az Essential Graphics szerkesztőjében, 32 nyelven.
+- C18b: maszkolás szöveggel és szövegfelfedés. C18c: kulcsképkockázható betűnkénti és
+  szavankénti animáció. C18d: a stáblista-stílusok (`ContentStyle`, `LetterStyle`) is elérik ezeket.
+
 ## 5. Sorrend és függőségek
 
 ```text

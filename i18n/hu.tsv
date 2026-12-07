@@ -5767,3 +5767,12 @@ export.summary	Low	alacsony
 	Refine Amount	Finomítás mértéke
 	Refine Detail	Finomítás részletessége
 	Refine Radius	Finomítás sugara
+# F10-C18: text warp and glow
+	Arc	Körív
+	Glow Blur	Izzás elmosása
+	Glow Opacity	Izzás átlátszatlansága
+	Glow Size	Izzás mérete
+	Perspective Distance	Perspektíva távolsága
+	Perspective Tilt	Perspektíva dőlése
+	Perspective Turn	Perspektíva elfordulása
+	Text Warp	Szöveg torzítása

@@ -5730,3 +5730,12 @@ export.summary	Low	төмен
 	Refine Amount	Жетілдіру мөлшері
 	Refine Detail	Жетілдіру детальдары
 	Refine Radius	Жетілдіру радиусы
+# F10-C18: text warp and glow
+	Arc	Доға
+	Glow Blur	Жарқырау бұлыңғырлығы
+	Glow Opacity	Жарқырау мөлдірсіздігі
+	Glow Size	Жарқырау өлшемі
+	Perspective Distance	Перспектива қашықтығы
+	Perspective Tilt	Перспектива көлбеуі
+	Perspective Turn	Перспектива бұрылысы
+	Text Warp	Мәтінді қисайту

@@ -5728,3 +5728,12 @@ export.summary	Low	niska
 	Refine Amount	Ilość dopracowania
 	Refine Detail	Szczegółowość dopracowania
 	Refine Radius	Promień dopracowania
+# F10-C18: text warp and glow
+	Arc	Łuk
+	Glow Blur	Rozmycie poświaty
+	Glow Opacity	Krycie poświaty
+	Glow Size	Rozmiar poświaty
+	Perspective Distance	Odległość perspektywy
+	Perspective Tilt	Pochylenie perspektywy
+	Perspective Turn	Obrót perspektywy
+	Text Warp	Wygięcie tekstu

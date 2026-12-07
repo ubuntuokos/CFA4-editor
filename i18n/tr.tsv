@@ -5729,3 +5729,12 @@ export.summary	Low	düşük
 	Refine Amount	İnceltme miktarı
 	Refine Detail	İnceltme ayrıntısı
 	Refine Radius	İnceltme yarıçapı
+# F10-C18: text warp and glow
+	Arc	Yay
+	Glow Blur	Parıltı Bulanıklığı
+	Glow Opacity	Parıltı Opaklığı
+	Glow Size	Parıltı Boyutu
+	Perspective Distance	Perspektif Uzaklığı
+	Perspective Tilt	Perspektif Eğimi
+	Perspective Turn	Perspektif Dönüşü
+	Text Warp	Metin Bükme

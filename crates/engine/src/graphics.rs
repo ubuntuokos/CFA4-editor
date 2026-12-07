@@ -208,6 +208,13 @@ fn param_id(k: &str) -> &str {
         "boxHeight" => "box_height",
         "anchorPoint" => "anchor",
         "cornerRadius" => "corner_radius",
+        "perspTilt" | "perspectiveTilt" => "persp_tilt",
+        "perspTurn" | "perspectiveTurn" => "persp_turn",
+        "perspDistance" | "perspectiveDistance" => "persp_distance",
+        "glowColor" => "glow_color",
+        "glowOpacity" => "glow_opacity",
+        "glowSize" => "glow_size",
+        "glowBlur" => "glow_blur",
         other => other,
     }
 }

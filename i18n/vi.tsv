@@ -5728,3 +5728,12 @@ export.summary	Low	thấp
 	Refine Amount	Mức tinh chỉnh
 	Refine Detail	Chi tiết tinh chỉnh
 	Refine Radius	Bán kính tinh chỉnh
+# F10-C18: text warp and glow
+	Arc	Vòng cung
+	Glow Blur	Làm mờ phát sáng
+	Glow Opacity	Độ mờ đục phát sáng
+	Glow Size	Kích thước phát sáng
+	Perspective Distance	Khoảng cách phối cảnh
+	Perspective Tilt	Độ nghiêng phối cảnh
+	Perspective Turn	Độ xoay phối cảnh
+	Text Warp	Uốn cong văn bản

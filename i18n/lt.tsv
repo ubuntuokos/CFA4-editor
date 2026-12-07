@@ -5731,3 +5731,12 @@ export.summary	Low	žema
 	Refine Amount	Tikslinimo kiekis
 	Refine Detail	Tikslinimo detalumas
 	Refine Radius	Tikslinimo spindulys
+# F10-C18: text warp and glow
+	Arc	Lankas
+	Glow Blur	Švytėjimo suliejimas
+	Glow Opacity	Švytėjimo nepermatomumas
+	Glow Size	Švytėjimo dydis
+	Perspective Distance	Perspektyvos atstumas
+	Perspective Tilt	Perspektyvos posvyris
+	Perspective Turn	Perspektyvos pasukimas
+	Text Warp	Teksto iškraipymas

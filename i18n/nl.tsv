@@ -5728,3 +5728,12 @@ export.summary	Low	laag
 	Refine Amount	Verfijningshoeveelheid
 	Refine Detail	Verfijningsdetail
 	Refine Radius	Verfijningsstraal
+# F10-C18: text warp and glow
+	Arc	Boog
+	Glow Blur	Gloedvervaging
+	Glow Opacity	Gloeddekking
+	Glow Size	Gloedgrootte
+	Perspective Distance	Perspectiefafstand
+	Perspective Tilt	Perspectiefkanteling
+	Perspective Turn	Perspectiefdraaiing
+	Text Warp	Tekstvervorming

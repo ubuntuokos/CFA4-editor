@@ -5733,3 +5733,12 @@
 	Refine Amount	Intensité d’affinage
 	Refine Detail	Détail d’affinage
 	Refine Radius	Rayon d’affinage
+# F10-C18: text warp and glow
+	Arc	Arc
+	Glow Blur	Flou de la lueur
+	Glow Opacity	Opacité de la lueur
+	Glow Size	Taille de la lueur
+	Perspective Distance	Distance de la perspective
+	Perspective Tilt	Inclinaison de la perspective
+	Perspective Turn	Rotation de la perspective
+	Text Warp	Déformation du texte

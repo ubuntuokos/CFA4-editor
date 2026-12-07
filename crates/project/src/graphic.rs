@@ -83,6 +83,12 @@ fn appearance() -> Vec<ParamDef> {
         fl("shadow_distance", "Shadow Distance", 10.0, (0.0, 1000.0), (0.0, 100.0), "", A),
         fl("shadow_size", "Shadow Size", 0.0, (0.0, 1000.0), (0.0, 100.0), "", A),
         fl("shadow_blur", "Shadow Blur", 40.0, (0.0, 1000.0), (0.0, 200.0), "", A),
+        // F10-C18: a soft light around the layer, under its fill and strokes
+        bo("glow", "Glow", false, A),
+        co("glow_color", "Glow Color", [1.0, 0.9, 0.6, 1.0], A),
+        fl("glow_opacity", "Glow Opacity", 80.0, (0.0, 100.0), (0.0, 100.0), "%", A),
+        fl("glow_size", "Glow Size", 4.0, (0.0, 1000.0), (0.0, 100.0), "", A),
+        fl("glow_blur", "Glow Blur", 24.0, (0.0, 1000.0), (0.0, 200.0), "", A),
     ]
 }
 
@@ -110,6 +116,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
     const X: &str = "Text";
     const S: &str = "Shape";
     const ANIM: &str = "Text Animator";
+    const WARP: &str = "Text Warp";
     vec![
         layer_def(
             TEXT_LAYER,
@@ -134,6 +141,11 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 fl("box_width", "Text Box Width", 0.0, (0.0, 100_000.0), (0.0, 3840.0), "", X),
                 fl("box_height", "Text Box Height", 0.0, (0.0, 100_000.0), (0.0, 2160.0), "", X),
                 bo("vertical", "Vertical Text", false, X),
+                // F10-C18: text along an arc and in perspective (cfa4_text::warp)
+                fl("arc", "Arc", 0.0, (-360.0, 360.0), (-180.0, 180.0), "°", WARP),
+                fl("persp_tilt", "Perspective Tilt", 0.0, (-80.0, 80.0), (-80.0, 80.0), "°", WARP),
+                fl("persp_turn", "Perspective Turn", 0.0, (-80.0, 80.0), (-80.0, 80.0), "°", WARP),
+                fl("persp_distance", "Perspective Distance", 1000.0, (50.0, 100_000.0), (200.0, 5000.0), "", WARP),
                 chc("anim", "Animator", crate::text_animator::ANIMATOR_OPTS, 0, ANIM),
                 p(
                     "anim_duration",
@@ -189,6 +201,17 @@ pub struct Appearance {
     /// (colour with opacity in alpha, padding px, corner radius px).
     pub background: Option<([f32; 4], f32, f32)>,
     pub shadow: Option<Shadow>,
+    pub glow: Option<Glow>,
+}
+
+/// A soft light around the layer's ink (F10-C18).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Glow {
+    /// Colour with opacity in alpha.
+    pub color: [f32; 4],
+    /// Spread in layer pixels before the blur.
+    pub size: f32,
+    pub blur: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -236,6 +259,14 @@ pub struct TextProps {
     pub box_height: f32,
     /// Vertical text (characters stacked top to bottom; columns right to left).
     pub vertical: bool,
+    /// Degrees of arc the text's width spans (0 = straight; F10-C18).
+    pub arc: f32,
+    /// Perspective: degrees about the horizontal axis (top away from the viewer when positive).
+    pub persp_tilt: f32,
+    /// Perspective: degrees about the vertical axis (right side away when positive).
+    pub persp_turn: f32,
+    /// Perspective viewing distance in pixels.
+    pub persp_distance: f32,
     /// Per-character style overrides as *byte* ranges of `text` (sorted, non-overlapping).
     pub runs: Vec<(std::ops::Range<usize>, crate::graphic_design::CharStyle)>,
 }
@@ -352,6 +383,10 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 box_width: ff(e, "box_width", t).max(0.0),
                 box_height: ff(e, "box_height", t).max(0.0),
                 vertical: bb(e, "vertical", t),
+                arc: ff(e, "arc", t),
+                persp_tilt: ff(e, "persp_tilt", t),
+                persp_turn: ff(e, "persp_turn", t),
+                persp_distance: ff(e, "persp_distance", t),
             }
         }),
         SHAPE_LAYER => {
@@ -385,6 +420,11 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
         let d = ff(e, "shadow_distance", t);
         Shadow { color: c, offset: (a.cos() * d, a.sin() * d), size: ff(e, "shadow_size", t).max(0.0), blur: ff(e, "shadow_blur", t).max(0.0) }
     });
+    let glow = bb(e, "glow", t).then(|| {
+        let mut c = cc(e, "glow_color", t);
+        c[3] *= (ff(e, "glow_opacity", t) / 100.0).clamp(0.0, 1.0);
+        Glow { color: c, size: ff(e, "glow_size", t).max(0.0), blur: ff(e, "glow_blur", t).max(0.0) }
+    });
     let pos = vv(e, "position", t);
     let position = if pos.x.is_nan() || pos.y.is_nan() { Vec2::new(frame.0 as f64 / 2.0, frame.1 as f64 / 2.0) } else { pos };
     let s = ff(e, "scale", t) as f64 / 100.0;
@@ -405,6 +445,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             strokes,
             background,
             shadow,
+            glow,
         },
         transform: LayerTransform {
             position,
@@ -552,6 +593,31 @@ mod tests {
         let sh = s.appearance.shadow.unwrap();
         assert!(sh.offset.0 > 5.0 && sh.offset.1 > 5.0, "135° casts down-right: {:?}", sh.offset);
         assert_eq!(layer_display_name(&e, 2), "Shape 03");
+    }
+
+    #[test]
+    fn warp_and_glow_evaluate() {
+        let mut e = new_text_layer("Arc", Vec2::new(0.0, 0.0), 50.0);
+        let s = eval_layer(&e, Tick::ZERO, (100, 100)).unwrap();
+        let LayerContent::Text(t) = &s.content else { panic!() };
+        assert_eq!((t.arc, t.persp_tilt, t.persp_turn, t.persp_distance), (0.0, 0.0, 0.0, 1000.0), "straight by default");
+        assert!(s.appearance.glow.is_none());
+        let p = e.params.get_mut("arc").unwrap();
+        p.toggle_animation(Tick(0));
+        p.set_at(Tick(100), ParamValue::Float(90.0));
+        e.params.get_mut("glow").unwrap().value = ParamValue::Bool(true);
+        e.params.get_mut("glow_opacity").unwrap().value = ParamValue::Float(50.0);
+        let s = eval_layer(&e, Tick(50), (100, 100)).unwrap();
+        let LayerContent::Text(t) = &s.content else { panic!() };
+        assert!((t.arc - 45.0).abs() < 1.0, "the arc animates: {}", t.arc);
+        let g = s.appearance.glow.unwrap();
+        assert!((g.color[3] - 0.5).abs() < 1e-6 && g.size == 4.0 && g.blur == 24.0);
+        // a layer saved before C18 has none of the parameters and stays straight
+        e.params.retain(|k, _| !k.starts_with("persp") && k != "arc" && !k.starts_with("glow"));
+        let s = eval_layer(&e, Tick(50), (100, 100)).unwrap();
+        let LayerContent::Text(t) = &s.content else { panic!() };
+        assert_eq!((t.arc, t.persp_distance), (0.0, 1000.0));
+        assert!(s.appearance.glow.is_none());
     }
 
     #[test]

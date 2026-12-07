@@ -5730,3 +5730,12 @@ export.summary	Low	låg
 	Refine Amount	Förfiningsmängd
 	Refine Detail	Förfiningsdetalj
 	Refine Radius	Förfiningsradie
+# F10-C18: text warp and glow
+	Arc	Båge
+	Glow Blur	Glödoskärpa
+	Glow Opacity	Glödopacitet
+	Glow Size	Glödstorlek
+	Perspective Distance	Perspektivavstånd
+	Perspective Tilt	Perspektivlutning
+	Perspective Turn	Perspektivvridning
+	Text Warp	Textförvrängning

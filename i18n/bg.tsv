@@ -5731,3 +5731,12 @@ export.summary	Low	ниско
 	Refine Amount	Количество прецизиране
 	Refine Detail	Детайл на прецизирането
 	Refine Radius	Радиус на прецизирането
+# F10-C18: text warp and glow
+	Arc	Дъга
+	Glow Blur	Размазване на сиянието
+	Glow Opacity	Непрозрачност на сиянието
+	Glow Size	Размер на сиянието
+	Perspective Distance	Разстояние на перспективата
+	Perspective Tilt	Наклон на перспективата
+	Perspective Turn	Завъртане на перспективата
+	Text Warp	Изкривяване на текста
