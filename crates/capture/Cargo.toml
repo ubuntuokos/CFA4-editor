@@ -1,0 +1,20 @@
+[package]
+name = "cfa4-capture"
+description = "Device-independent capture and playout interface (HAL, layer L1, CFA4-DECKLINK-001 F0.5; skeleton: types and traits, no provider yet)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-anc = { workspace = true }
+cfa4-frame = { workspace = true }
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
