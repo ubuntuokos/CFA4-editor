@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sv.tsv.attribution.
 
+	Inner/Outer Matte	Inre/yttre matt
+	Inner Matte	Inre matt
+	Outer Matte	Yttre matt
+	Sample Radius	Provradie
 	'{name}' already exists. Replace it?	”{name}” finns redan. Vill du ersätta den?
 	AAC	AAC
 	AAF…	AAF…
@@ -5007,6 +5011,8 @@ export.summary	Low	låg
 	Trail	Spår
 	Use gestures in the window	Använd gester i fönstret
 	DVD-Video folder (VIDEO_TS)	DVD-Video-mapp (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-mapp (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-mapp
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-mapp (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfisk, 6 Mbps, GOP 15, AC-3 192 kbps, kapitel från sekvensens kapitelmarkörer
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5167,8 +5173,372 @@ export.summary	Low	låg
 	{n} regions removed	{n} regioner borttagna
 	{n} silent regions, {s} s in all	{n} tysta regioner, totalt {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lång
+	Difference Matte	Differensmatt
+	Clean Plate	Ren bakgrund
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitars DSD vid 2,8224 MHz (SACD-frekvens)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Mjuk (film 23,976 b/s)
+	DVD menu	DVD-meny
+	Menu title	Menytitel
+	Chapter menu	Kapitelmeny
+	System	System
+	Locations	Platser
+	External Programs	Externa program
+	Projects start in	Projekt öppnas i
+	Projects folder	Projektmapp
+	Import starts in	Import börjar i
+	Import folder	Importmapp
+	Export starts in	Export börjar i
+	Export folder	Exportmapp
+	Capture folder	Inspelningsmapp
+	Temporary files folder	Mapp för tillfälliga filer
+	Last used folder	Senast använda mapp
+	Pinned folder	Fäst mapp
+	Next to the project	Bredvid projektet
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	En tom mapp betyder standard: bredvid projektet för inspelningar, cachemappen för tillfälliga filer.
+	Image editor	Bildredigerare
+	Audio editor	Ljudredigerare
+	Animation editor	Animationsredigerare
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Redigera original öppnar en fil med programmet för dess typ. En tom sökväg betyder systemets standardprogram.
+	System default	Systemstandard
+	Find in PATH	Sök i PATH
+	Choose a program	Välj ett program
+	Not found	Hittades inte
+	Found	Hittad
+	This folder does not exist; the dialog starts in its own folder.	Mappen finns inte; dialogrutan börjar i sin egen mapp.
+	Project Defaults	Projektstandarder
+	New sequence preset	Förinställning för ny sekvens
+	Audio sample rate (Hz)	Ljudets samplingsfrekvens (Hz)
+	Master channels	Masterkanaler
+	Video tracks	Videospår
+	Audio tracks	Ljudspår
+	Preview codec	Förhandsgranskningskodek
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	En ny sekvens börjar med dessa värden. Befintliga sekvenser och öppnade projektfiler ändras inte.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systeminställningar (root)
+	System Settings (root)…	Systeminställningar (root)…
+	GPU access	GPU-åtkomst
+	VA-API drivers	VA-API-drivrutiner
+	NPU driver	NPU-drivrutin
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Om du kan öppna varje enhetsnod för GPU och NPU. Åtgärden lägger till dig i gruppen som saknas (render, video); logga sedan ut och in igen.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Drivrutinen för hårdvaruavkodning av video för Intel- och AMD-GPU:er (Ubuntu-paket). Behövs inte på NVIDIA, som avkodar med NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Om NPU:ns kärnmodul och fasta programvara finns. Endast kontroll: CFA4 visar vad som ska installeras.
+	Not needed	Behövs inte
+	Waiting for logout	Väntar på utloggning
+	Undo: {command}	Ångra: {command}
+	The engine sent no plan.	Motorn skickade ingen plan.
+	Plan failed: {error}	Planen misslyckades: {error}
+	Waiting for the administrator password…	Väntar på administratörslösenordet…
+	Done.	Klart.
+	Log out and in again for the change to take effect.	Logga ut och in igen för att ändringen ska gälla.
+	Cancelled: nothing was changed.	Avbrutet: inget ändrades.
+	Failed: {error}	Misslyckades: {error}
+	Rolled back: {steps}	Återställt: {steps}
+	unknown error	okänt fel
+	The actions here ask for an administrator password and change the system outside CFA4.	Åtgärderna här kräver ett administratörslösenord och ändrar systemet utanför CFA4.
+	Check All	Kontrollera alla
+	Check failed: {error}	Kontrollen misslyckades: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Den här versionen kan inte göra ändringar (saknas: {missing}). Kontrollerna körs ändå.
+	Components	Komponenter
+	Log	Logg
+	No system change was made by CFA4 yet.	CFA4 har ännu inte ändrat systemet.
+	State: {state}	Läge: {state}
+	Plan…	Plan…
+	Run Undo…	Kör ångra…
+	Apply…	Verkställ…
+	Undo…	Ångra…
+	Undo plan	Ångra-plan
+	Plan	Plan
+	Nothing to do.	Inget att göra.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	En GPU eller NPU behöver en grupp eller drivrutin: öppna Systeminställningar (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installera VA-API-drivrutinen eller åtgärda GPU-åtkomsten: Systeminställningar (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	En GPU eller NPU kan inte öppnas: ett gruppmedlemskap saknas (Systeminställningar (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installerar inga drivrutiner från GPU-tillverkare. Gruppmedlemskap och VA-API-drivrutinen åtgärdas under Systeminställningar (root).
+	CPU	CPU
+	Decoded frames: {budget}	Avkodade bildrutor: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Drivrutiner
+	Every job runs here	Alla jobb körs här
+	Hardware Overview…	Hårdvaruöversikt…
+	Kernel driver: {driver}	Kärndrivrutin: {driver}
+	Log out and in again for the GPU group to take effect.	Logga ut och in igen för att GPU-gruppen ska gälla.
+	No GPU or NPU: everything runs on the CPU.	Ingen GPU eller NPU: allt körs på CPU:n.
+	No audio output: playback is silent.	Ingen ljudutgång: uppspelningen är tyst.
+	No component.	Ingen komponent.
+	No control surface connected.	Ingen kontrollyta ansluten.
+	No device found.	Ingen enhet hittades.
+	No hardware decoder ({reason}).	Ingen hårdvaruavkodare ({reason}).
+	No kernel driver is bound to this device.	Ingen kärndrivrutin är bunden till den här enheten.
+	Nothing to report.	Inget att rapportera.
+	Open…	Öppna…
+	Overview	Översikt
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Skrivskyddat: maskinens hårdvarutillstånd i en överblick. Varje rad öppnar sin egen sida.
+	Software decoding only	Endast programvaruavkodning
+	The processor	Processorn
+	{count} device(s) connected	{count} enhet(er) anslutna
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} utgång(ar), {inputs} ingång(ar)
+	no driver	ingen drivrutin
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} skärmpixel
+	Auto-save	Automatisk sparning
+	CFA4 keeps none of its files here.	CFA4 lagrar inga av sina filer här.
+	CFA4 warns below {size} free.	CFA4 varnar under {size} ledigt.
+	CFA4's own display settings are on the Color page.	CFA4:s egna skärminställningar finns på sidan Färg.
+	Color management	Färghantering
+	Display {n}	Skärm {n}
+	Displays	Skärmar
+	Displays…	Skärmar…
+	File system	Filsystem
+	Free	Ledigt
+	Full-screen playback	Uppspelning i helskärm
+	Low on space: {free} free on {root}.	Lite utrymme: {free} ledigt på {root}.
+	Manufacturer	Tillverkare
+	Media cache	Mediecache
+	Media cache database	Mediecachens databas
+	Monitor pixels	Monitorpixlar
+	Mount point	Monteringspunkt
+	No file system found.	Inget filsystem hittades.
+	Not known	Okänt
+	Open project	Öppet projekt
+	Physical size	Fysisk storlek
+	Pixel density	Pixeltäthet
+	Primary	Primär
+	Read-only	Skrivskyddad
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Skrivskyddat: skärmarna som systemet rapporterar. CFA4 ändrar inga skärminställningar här.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Skrivskyddat: de monterade filsystemen och var CFA4 lagrar sina filer. CFA4 ändrar ingenting på diskarna här.
+	Reading the displays failed: {error}	Det gick inte att läsa skärmarna: {error}
+	Reading the mounted file systems failed: {error}	Det gick inte att läsa de monterade filsystemen: {error}
+	Refresh rate	Uppdateringsfrekvens
+	Resolution	Upplösning
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Mindre än {w} × {h}
+	Storage Devices	Lagringsenheter
+	Storage Devices…	Lagringsenheter…
+	Suitable	Lämplig
+	The display is gone.	Skärmen är inte längre ansluten.
+	The file system is gone.	Filsystemet är inte längre monterat.
+	The media cache disk is read-only.	Mediecachens disk är skrivskyddad.
+	The system reports no display.	Systemet rapporterar ingen skärm.
+	This file system is read-only: CFA4 cannot write its files here.	Det här filsystemet är skrivskyddat: CFA4 kan inte skriva sina filer här.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Var mediecachen ligger och hur stor den får bli ställs in på sidan Mediecache.
+	read-only	skrivskyddad
+	{count} display(s) found	{count} skärm(ar) hittades
+	{count} display(s), primary: {name}	{count} skärm(ar), primär: {name}
+	{count} file system(s)	{count} filsystem
+	{count} file system(s) found	{count} filsystem hittades
+	{free} free on the media cache disk	{free} ledigt på mediecachens disk
+	{size} free	{size} ledigt
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: skärmen som fönstret ligger på. En skärm som inte är ansluten räknas som Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB eller {percent} % av disken, det som är störst.
+	Full-screen playback display:	Skärm för uppspelning i helskärm:
+	Warn when free space is below:	Varna när ledigt utrymme är under:
+	{name} (not connected)	{name} (inte ansluten)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Bak
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 spelar ännu inte in från kameror: inspelning kommer med Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importerar ingenting av sig självt: välj klippen i mediebläddraren.
+	Camera clips (CLIP)	Kameraklipp (CLIP)
+	Camera folders	Kameramappar
+	Cameras & Card Readers	Kameror och kortläsare
+	Cameras & Card Readers…	Kameror och kortläsare…
+	External	Extern
+	Front	Fram
+	No camera, capture card or camera card found.	Ingen kamera, inspelningskort eller kamerakort hittades.
+	Open in Media Browser	Öppna i mediebläddraren
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- och videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Skrivskyddat: kamerorna och inspelningskorten som systemet rapporterar, och de anslutna kamerakorten. CFA4 öppnar ingen kamera här.
+	Reading the cameras failed: {error}	Det gick inte att läsa kamerorna: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Enheten är inte längre ansluten.
+	The system reports no format.	Systemet rapporterar inget format.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera(or), {cards} kamerakort
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera(or), {cards} kamerakort hittades
+	{cards} camera card(s) found	{cards} kamerakort hittades
+	{count} clip or photo file(s), {size}	{count} klipp- eller fotofil(er), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knappar
+	Drawing Tablets	Ritplattor
+	Drawing Tablets…	Ritplattor…
+	Eraser	Suddgummi
+	Hover	Sväva
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- och styrenheter
+	MIDI & Control Devices…	MIDI- och styrenheter…
+	MIDI Timecode input	MIDI-tidskodsingång
+	MIDI Timecode output	MIDI-tidskodsutgång
+	MIDI controller	MIDI-styrenhet
+	No MIDI or control device found.	Ingen MIDI- eller styrenhet hittades.
+	No drawing tablet found.	Ingen ritplatta hittades.
+	Pen	Penna
+	Pressure	Tryck
+	Puck (tablet mouse)	Puck (plattmus)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Skrivskyddat: MIDI-styrenheter, jog/shuttle-enheter och MIDI-tidskodsportar som CFA4 hittade. De ställs in på sidorna Kontrollytor och Tidskodssynkronisering.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Skrivskyddat: pennor, airbrushar och plattpuckar som systemet rapporterar. Under Wayland visas en platta ibland först när pennan rör vid den första gången.
+	Reading the input devices failed: {error}	Det gick inte att läsa indataenheterna: {error}
+	Receives	Tar emot
+	Seat	Säte
+	Sends	Skickar
+	System ID	System-ID
+	Tangential pressure	Tangentiellt tryck
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Tryckkurvan och pennknapparna är systeminställningar. Ingen CFA4-funktion använder ännu en penna, så här finns inget att ställa in.
+	This device is set up on its own page.	Den här enheten ställs in på sin egen sida.
+	Tilt (X/Y)	Lutning (X/Y)
+	Timecode Sync…	Tidskodssynkronisering…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} styrenhet(er) hittades
+	{count} tablet device(s)	{count} plattenhet(er)
+	{count} tablet device(s) found	{count} plattenhet(er) hittades
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakort isatt: {name}
+	Nothing	Ingenting
+	Notify	Meddela
+	Open the Media Browser	Öppna mediebläddraren
+	When a camera card is inserted:	När ett kamerakort sätts i:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tillgänglig som filer
+	No access	Ingen åtkomst
+	No access to {name}	Ingen åtkomst till {name}
+	Product	Produkt
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Det gick inte att läsa USB-enheterna: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har inte monterat den som filer; på GNOME-baserade skrivbord monteras den när filhanteraren öppnas.
+	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
+	USB device {id}	USB-enhet {id}
+	USB ids	USB-id
+	User access	Användaråtkomst
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ingen åtkomst till {node}. Udev-regeln som ger den följer med distributionens paket {package}; koppla ur enheten och anslut den igen efter installationen.
+	{count} USB camera(s) or phone(s) found	{count} USB-kamera/-or eller telefon/-er hittades
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baserat på användarrapporter, inte på en mätning av exakt detta kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerar inte detta. Det är en kärnmodul som ändrar systemstarten, endast för NVIDIA, under GPL-2.0-only.
+	Experimental	Experimentell
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad för GPU Unlock under Systeminställningar (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blockerad av hårdvaran
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bärbar GPU: upplåsningen kan försvinna när datorn stänger av GPU:n vid inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU hittades.
+	Not supported	Stöds inte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Finns inte på någon uppströmslista. Professionella kort (RTX A-serien, datacenter) körs redan med full tensorhastighet: det finns inget att låsa upp.
+	Partly works, not installable	Fungerar delvis, kan inte installeras
+	Reported	Rapporterad
+	Snapshot of {date}: {sources}	Ögonblicksbild från {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Källa: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulen accepterar kortet, men det finns ingen mätning eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Uppströms tillåter det bara med en egen växel ({switch}) och kortets exakta PCI-adress.
+	The upstream measured this exact card, stock and unlocked.	Uppströms har mätt exakt detta kort, i originalskick och upplåst.
+	Untested	Otestad
+	Upstream installation guides:	Installationsguider från uppströms:
+	Upstream measurement	Uppströmsmätning
+	Watch list (not installable):	Bevakningslista (kan inte installeras):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalkonfiguration
+	Default Input {name} is not connected: recording from the system default.	Standardingången {name} är inte ansluten: inspelning från systemets standard.
+	Input	Ingång
+	Input level: peak {peak}, RMS {rms}	Ingångsnivå: topp {peak}, RMS {rms}
+	Last detected: {time}	Senast identifierad: {time}
+	Measuring {name} for 3 seconds…	Mäter {name} i 3 sekunder…
+	More than two output channels	Fler än två utgångskanaler
+	No audio device found: playback is silent.	Ingen ljudenhet hittades: uppspelningen är tyst.
+	No connected device to test.	Ingen ansluten enhet att testa.
+	None found	Inga hittades
+	Not connected now. The setting is kept; the system default plays until it is back.	Inte ansluten nu. Inställningen behålls; systemets standard spelar tills enheten är tillbaka.
+	Playback at 48 kHz, stereo, float	Uppspelning i 48 kHz, stereo, flyttal
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Uppspelningen följer mediets samplingsfrekvens; bufferten följer ljudservern.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-ton på −18 dBFS på {name}: vänster på utgång {l}, sedan höger på utgång {r}.
+	Preferred format	Föredraget format
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-reserv (PipeWire kan inte starta här)
+	Reading the audio devices failed: {error}	Det gick inte att läsa ljudenheterna: {error}
+	Recording	Inspelning
+	Sample formats	Sampelformat
+	Sample rate	Samplingsfrekvens
+	Sound server: {server}	Ljudserver: {server}
+	Stop playback to test a device.	Stoppa uppspelningen för att testa en enhet.
+	Test Audio Device	Testa ljudenhet
+	The device could not be opened.	Enheten kunde inte öppnas.
+	The device does not record float samples.	Enheten spelar inte in flyttalssampel.
+	The device does not take 48 kHz float.	Enheten tar inte emot 48 kHz flyttal.
+	The test failed: {error}	Testet misslyckades: {error}
+	offline	inte ansluten
+	system default	systemets standard
+	used by CFA4	används av CFA4
+	{name} is not connected: the system default is used.	{name} är inte ansluten: systemets standard används.
+	{outputs} output(s), {inputs} input(s) found	{outputs} utgång(ar), {inputs} ingång(ar) hittades
+# CFA4-SETTINGS-HW-008 N
+	Available	Tillgängligt
+	Compressed RAM (zram)	Komprimerat RAM (zram)
+	Could not be read	Kunde inte läsas
+	Decoded frames held by CFA4	Avkodade bildrutor som CFA4 håller
+	Memory limit (control group)	Minnesgräns (kontrollgrupp)
+	Reading the memory failed: {error}	Det gick inte att läsa minnet: {error}
+	System memory	Systemminne
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Bildrutecachen ({budget}) är större än minnesgränsen för CFA4:s kontrollgrupp ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Bildrutecachen ({budget}) är mer än hälften av det tillgängliga minnet ({available}).
+	Total	Totalt
+	{free} free of {total}	{free} ledigt av {total}
+	{stored} stored	{stored} lagrat
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tillgängligt; bildrutecache {budget}
+	{used} of {budget}	{used} av {budget}
+	3D Assets	3D-tillgångar
+	3D Assets…	3D-tillgångar…
+	3D Tools	3D-verktyg
+	Route:	Väg:
+	Check Files	Kontrollera filer
+	Relink…	Länka om…
+	Import 3D Asset	Importera 3D-tillgång
+	Relink 3D Asset	Länka om 3D-tillgång
+	Up to date	Uppdaterad
+	Changed since import	Ändrad sedan importen
+	File not found	Filen hittades inte
+	A dependency is missing	Ett beroende saknas
+	Path not allowed	Sökvägen är inte tillåten
+	Cannot be read	Kan inte läsas
+	missing	saknas
+	The 3D asset was removed.	3D-tillgången togs bort.
+	The 3D asset was imported.	3D-tillgången importerades.
+	Clip Black	Klipp svart
+	Clip White	Klipp vitt
+	Foreground Level	Förgrundsnivå
+	Foreground Recovery	Förgrundsåterställning
+	Spill Compensation	Spillkompensation
+	Translucent Screen Key	Genomskinlig skärmnyckel

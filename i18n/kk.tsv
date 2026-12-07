@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see kk.tsv.attribution.
 
+	Inner/Outer Matte	Ішкі/сыртқы маска
+	Inner Matte	Ішкі маска
+	Outer Matte	Сыртқы маска
+	Sample Radius	Үлгі радиусы
 	'{name}' already exists. Replace it?	«{name}» бұрыннан бар. Ауыстыру керек пе?
 	AAC	AAC
 	AAF…	AAF…
@@ -5007,6 +5011,8 @@ export.summary	Low	төмен
 	Trail	Із
 	Use gestures in the window	Терезені қимылмен басқару
 	DVD-Video folder (VIDEO_TS)	DVD-Video қалтасы (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc қалтасы (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc қалтасы
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video қалтасы (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфты, 6 Mbps, GOP 15, AC-3 192 kbps, тараулар реттіліктің Тарау белгілерінен
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5167,8 +5173,372 @@ export.summary	Low	төмен
 	{n} regions removed	Жойылған аймақтар: {n}
 	{n} silent regions, {s} s in all	Үнсіз аймақтар: {n}, барлығы {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, ұзақтығы {dur} с
+	Difference Matte	Айырма маскасы
+	Clean Plate	Таза фон
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1 биттік DSD, 2,8224 МГц (SACD жиілігі)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	Жұмсақ (23,976 к/с фильм)
+	DVD menu	DVD мәзірі
+	Menu title	Мәзір атауы
+	Chapter menu	Тараулар мәзірі
+	System	Жүйе
+	Locations	Орындар
+	External Programs	Сыртқы бағдарламалар
+	Projects start in	Жобалар мына жерде ашылады
+	Projects folder	Жобалар қалтасы
+	Import starts in	Импорт мына жерден басталады
+	Import folder	Импорт қалтасы
+	Export starts in	Экспорт мына жерден басталады
+	Export folder	Экспорт қалтасы
+	Capture folder	Жазу қалтасы
+	Temporary files folder	Уақытша файлдар қалтасы
+	Last used folder	Соңғы пайдаланылған қалта
+	Pinned folder	Бекітілген қалта
+	Next to the project	Жобаның жанында
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Бос қалта әдепкіні білдіреді: жазбалар үшін жобаның жанында, уақытша файлдар үшін кэш қалтасы.
+	Image editor	Сурет редакторы
+	Audio editor	Дыбыс редакторы
+	Animation editor	Анимация редакторы
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Төлнұсқаны өңдеу» файлды оның түріне арналған бағдарламамен ашады. Бос жол жүйенің әдепкі бағдарламасын білдіреді.
+	System default	Жүйенің әдепкісі
+	Find in PATH	PATH ішінде іздеу
+	Choose a program	Бағдарламаны таңдау
+	Not found	Табылмады
+	Found	Табылды
+	This folder does not exist; the dialog starts in its own folder.	Бұл қалта жоқ; диалог өз қалтасынан басталады.
+	Project Defaults	Жобаның әдепкі параметрлері
+	New sequence preset	Жаңа тізбектің алдын ала параметрі
+	Audio sample rate (Hz)	Дыбыстың дискреттеу жиілігі (Hz)
+	Master channels	Негізгі арналар
+	Video tracks	Бейне тректері
+	Audio tracks	Аудио тректері
+	Preview codec	Алдын ала қарау кодегі
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Жаңа тізбек осы мәндермен басталады. Бар тізбектер мен ашылған жоба файлдары өзгермейді.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Жүйе баптаулары (root)
+	System Settings (root)…	Жүйе баптаулары (root)…
+	GPU access	GPU-ға қол жеткізу
+	VA-API drivers	VA-API драйверлері
+	NPU driver	NPU драйвері
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Әр GPU және NPU құрылғы түйінін аша аласыз ба. Түзету сізді жетіспейтін топқа (render, video) қосады; содан кейін жүйеден шығып, қайта кіріңіз.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel және AMD GPU-ларының аппараттық бейне декодтау драйвері (Ubuntu пакеттері). NVDEC арқылы декодтайтын NVIDIA-да қажет емес.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU ядро модулі мен микробағдарламасы бар ма. Тек тексеру: CFA4 нені орнату керегін көрсетеді.
+	Not needed	Қажет емес
+	Waiting for logout	Шығуды күтуде
+	Undo: {command}	Болдырмау: {command}
+	The engine sent no plan.	Қозғалтқыш жоспар жібермеді.
+	Plan failed: {error}	Жоспар сәтсіз: {error}
+	Waiting for the administrator password…	Әкімші құпиясөзін күтуде…
+	Done.	Дайын.
+	Log out and in again for the change to take effect.	Өзгеріс күшіне енуі үшін жүйеден шығып, қайта кіріңіз.
+	Cancelled: nothing was changed.	Бас тартылды: ештеңе өзгерген жоқ.
+	Failed: {error}	Сәтсіз: {error}
+	Rolled back: {steps}	Қайтарылды: {steps}
+	unknown error	белгісіз қате
+	The actions here ask for an administrator password and change the system outside CFA4.	Мұндағы әрекеттер әкімші құпиясөзін сұрайды және жүйені CFA4-тен тыс өзгертеді.
+	Check All	Барлығын тексеру
+	Check failed: {error}	Тексеру сәтсіз: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Бұл нұсқа өзгерістер енгізе алмайды (жоқ: {missing}). Тексерулер бәрібір жұмыс істейді.
+	Components	Құрамдас бөліктер
+	Log	Журнал
+	No system change was made by CFA4 yet.	CFA4 жүйені әлі өзгерткен жоқ.
+	State: {state}	Күйі: {state}
+	Plan…	Жоспар…
+	Run Undo…	Болдырмауды орындау…
+	Apply…	Қолдану…
+	Undo…	Болдырмау…
+	Undo plan	Болдырмау жоспары
+	Plan	Жоспар
+	Nothing to do.	Істейтін ештеңе жоқ.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU не NPU-ға топ не драйвер керек: Жүйе баптауларын (root) ашу…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API драйверін орнатыңыз немесе GPU-ға қол жеткізуді түзетіңіз: Жүйе баптаулары (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU не NPU ашылмайды: топқа мүшелік жетіспейді (Жүйе баптаулары (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU өндірушілерінің драйверлерін орнатпайды. Топқа мүшелік пен VA-API драйвері Жүйе баптауларында (root) түзетіледі.
+	CPU	CPU
+	Decoded frames: {budget}	Декодталған кадрлар: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйверлер
+	Every job runs here	Әр жұмыс осында орындалады
+	Hardware Overview…	Жабдыққа шолу…
+	Kernel driver: {driver}	Ядро драйвері: {driver}
+	Log out and in again for the GPU group to take effect.	GPU тобы күшіне енуі үшін жүйеден шығып, қайта кіріңіз.
+	No GPU or NPU: everything runs on the CPU.	GPU да, NPU да жоқ: бәрі CPU-да орындалады.
+	No audio output: playback is silent.	Дыбыс шығысы жоқ: ойнату дыбыссыз.
+	No component.	Құрамдас бөлік жоқ.
+	No control surface connected.	Басқару беті қосылмаған.
+	No device found.	Құрылғы табылмады.
+	No hardware decoder ({reason}).	Аппараттық декодер жоқ ({reason}).
+	No kernel driver is bound to this device.	Бұл құрылғыға ядро драйвері байланыстырылмаған.
+	Nothing to report.	Хабарлайтын ештеңе жоқ.
+	Open…	Ашу…
+	Overview	Шолу
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Тек оқу: осы компьютер жабдығының күйі бір қарағанда. Әр жол өз бетін ашады.
+	Software decoding only	Тек бағдарламалық декодтау
+	The processor	Процессор
+	{count} device(s) connected	Қосылған құрылғылар: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Шығыстар: {outputs}, кірістер: {inputs}
+	no driver	драйвер жоқ
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	Монитордың 1 пикселі = экранның {n} пикселі
+	Auto-save	Автосақтау
+	CFA4 keeps none of its files here.	CFA4 мұнда өз файлдарын сақтамайды.
+	CFA4 warns below {size} free.	Бос орын {size} мөлшерінен аз болса, CFA4 ескертеді.
+	CFA4's own display settings are on the Color page.	CFA4-тің өз көрсету баптаулары «Түс» бетінде.
+	Color management	Түсті басқару
+	Display {n}	Экран {n}
+	Displays	Экрандар
+	Displays…	Экрандар…
+	File system	Файлдық жүйе
+	Free	Бос
+	Full-screen playback	Толық экранда ойнату
+	Low on space: {free} free on {root}.	Орын аз: {root} ішінде {free} бос.
+	Manufacturer	Өндіруші
+	Media cache	Медиа кэші
+	Media cache database	Медиа кэшінің дерекқоры
+	Monitor pixels	Монитор пикселдері
+	Mount point	Тіркеу нүктесі
+	No file system found.	Файлдық жүйе табылмады.
+	Not known	Белгісіз
+	Open project	Ашық жоба
+	Physical size	Физикалық өлшемі
+	Pixel density	Пиксел тығыздығы
+	Primary	Негізгі
+	Read-only	Тек оқу үшін
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Тек оқу үшін: жүйе хабарлаған экрандар. CFA4 мұнда ешқандай көрсету баптауын өзгертпейді.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Тек оқу үшін: тіркелген файлдық жүйелер және CFA4 өз файлдарын қайда сақтайтыны. CFA4 мұнда дискілерде ештеңе өзгертпейді.
+	Reading the displays failed: {error}	Экрандарды оқу сәтсіз аяқталды: {error}
+	Reading the mounted file systems failed: {error}	Тіркелген файлдық жүйелерді оқу сәтсіз аяқталды: {error}
+	Refresh rate	Жаңарту жиілігі
+	Resolution	Ажыратымдылық
+	Serial number	Сериялық нөмір
+	Smaller than {w} × {h}	{w} × {h} өлшемінен кіші
+	Storage Devices	Сақтау құрылғылары
+	Storage Devices…	Сақтау құрылғылары…
+	Suitable	Жарамды
+	The display is gone.	Экран енді қосылмаған.
+	The file system is gone.	Файлдық жүйе енді тіркелмеген.
+	The media cache disk is read-only.	Медиа кэшінің дискісі тек оқу үшін.
+	The system reports no display.	Жүйе ешбір экран туралы хабарламайды.
+	This file system is read-only: CFA4 cannot write its files here.	Бұл файлдық жүйе тек оқу үшін: CFA4 мұнда өз файлдарын жаза алмайды.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Медиа кэшінің орны мен оның қаншалықты өсе алатыны «Медиа кэші» бетінде бапталады.
+	read-only	тек оқу үшін
+	{count} display(s) found	Табылған экрандар: {count}
+	{count} display(s), primary: {name}	Экрандар: {count}, негізгі: {name}
+	{count} file system(s)	Файлдық жүйелер: {count}
+	{count} file system(s) found	Табылған файлдық жүйелер: {count}
+	{free} free on the media cache disk	Медиа кэші дискісінде {free} бос
+	{size} free	{size} бос
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: терезе тұрған экран. Қосылмаған экран Авто деп саналады.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} ГБ немесе дискінің {percent} %, қайсысы үлкен болса.
+	Full-screen playback display:	Толық экранда ойнату экраны:
+	Warn when free space is below:	Бос орын мынадан аз болса, ескерту:
+	{name} (not connected)	{name} (қосылмаған)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Артқы
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 әзірге камералардан жазбайды: жазу Live Studio-мен бірге келеді.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ештеңені өзі импорттамайды: клиптерді медиа шолғышта таңдаңыз.
+	Camera clips (CLIP)	Камера клиптері (CLIP)
+	Camera folders	Камера қалталары
+	Cameras & Card Readers	Камералар мен карта оқығыштар
+	Cameras & Card Readers…	Камералар мен карта оқығыштар…
+	External	Сыртқы
+	Front	Алдыңғы
+	No camera, capture card or camera card found.	Камера, түсіру картасы немесе камера картасы табылмады.
+	Open in Media Browser	Медиа шолғышта ашу
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото және бейнекамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Тек оқу үшін: жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ешбір камераны ашпайды.
+	Reading the cameras failed: {error}	Камераларды оқу сәтсіз аяқталды: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Құрылғы енді қосылмаған.
+	The system reports no format.	Жүйе ешбір пішімді хабарламайды.
+	{cameras} camera(s), {cards} camera card(s)	Камералар: {cameras}, камера карталары: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Табылған камералар: {cameras}, камера карталары: {cards}
+	{cards} camera card(s) found	Табылған камера карталары: {cards}
+	{count} clip or photo file(s), {size}	Клип немесе фото файлдары: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аэрограф
+	Buttons	Түймелер
+	Drawing Tablets	Сызу планшеттері
+	Drawing Tablets…	Сызу планшеттері…
+	Eraser	Өшіргіш
+	Hover	Үстінде ұстау
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI және басқару құрылғылары
+	MIDI & Control Devices…	MIDI және басқару құрылғылары…
+	MIDI Timecode input	MIDI уақыт кодының кірісі
+	MIDI Timecode output	MIDI уақыт кодының шығысы
+	MIDI controller	MIDI контроллері
+	No MIDI or control device found.	MIDI немесе басқару құрылғысы табылмады.
+	No drawing tablet found.	Сызу планшеті табылмады.
+	Pen	Қалам
+	Pressure	Қысым
+	Puck (tablet mouse)	Puck (планшет тінтуірі)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Тек оқу үшін: CFA4 тапқан MIDI контроллерлері, jog/shuttle құрылғылары және MIDI уақыт кодының порттары. Олар «Басқару беттері» және «Уақыт кодын синхрондау» беттерінде бапталады.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Тек оқу үшін: жүйе хабарлаған қаламдар, аэрографтар және планшет тінтуірлері. Wayland-та планшет кейде қалам оған алғаш тигеннен кейін ғана пайда болады.
+	Reading the input devices failed: {error}	Енгізу құрылғыларын оқу сәтсіз аяқталды: {error}
+	Receives	Қабылдайды
+	Seat	Орын
+	Sends	Жібереді
+	System ID	Жүйелік ID
+	Tangential pressure	Жанама қысым
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Қысым қисығы мен қалам түймелері — жүйе баптаулары. CFA4-тің ешбір мүмкіндігі әлі қаламды пайдаланбайды, сондықтан мұнда баптайтын ештеңе жоқ.
+	This device is set up on its own page.	Бұл құрылғы өз бетінде бапталады.
+	Tilt (X/Y)	Еңкею (X/Y)
+	Timecode Sync…	Уақыт кодын синхрондау…
+	USB ID	USB ID
+	{count} control device(s) found	Табылған басқару құрылғылары: {count}
+	{count} tablet device(s)	Планшет құрылғылары: {count}
+	{count} tablet device(s) found	Табылған планшет құрылғылары: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Камера картасы салынды: {name}
+	Nothing	Ештеңе
+	Notify	Хабарлау
+	Open the Media Browser	Медиа шолғышын ашу
+	When a camera card is inserted:	Камера картасы салынғанда:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Файлдар ретінде қолжетімді
+	No access	Қатынау жоқ
+	No access to {name}	{name} құрылғысына қатынау жоқ
+	Product	Өнім
+	Protocol	Хаттама
+	Reading the USB devices failed: {error}	USB құрылғыларын оқу сәтсіз аяқталды: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Жүйе оны файлдар ретінде тіркемеген; GNOME негізіндегі жұмыс үстелдерінде файл менеджерін ашу оны тіркейді.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB құрылғысы {id}
+	USB ids	USB идентификаторлары
+	User access	Пайдаланушы қатынауы
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} құрылғысына қатынауыңыз жоқ. Оны беретін udev ережесі дистрибутивтің {package} бумасымен келеді; орнатқаннан кейін құрылғыны ажыратып, қайта қосыңыз.
+	{count} USB camera(s) or phone(s) found	Табылған USB камералар немесе телефондар: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Пайдаланушы есептері негізінде, дәл осы картаны өлшеу бойынша емес.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 мұны орнатпайды. Бұл жүйе жүктелуін өзгертетін, тек NVIDIA-ға арналған GPL-2.0-only ядро модулі.
+	Experimental	Эксперименттік
+	GPU Unlock (information)	GPU Unlock (ақпарат)
+	GPU Unlock datasheet on System Settings (root)…	Жүйе баптаулары (root) ішіндегі GPU Unlock деректер парағы…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Жабдық бұғаттаған
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Ноутбук GPU: компьютер бос тұрғанда GPU-ді өшірсе, құлыптан шығару жоғалуы мүмкін.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU табылмады.
+	Not supported	Қолдау көрсетілмейді
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Бастапқы жобаның ешбір тізімінде жоқ. Кәсіби карталар (RTX A сериясы, деректер орталықтары) толық тензорлық жылдамдықпен жұмыс істейді: құлыптан шығаратын ештеңе жоқ.
+	Partly works, not installable	Ішінара жұмыс істейді, орнатылмайды
+	Reported	Хабарланған
+	Snapshot of {date}: {sources}	{date} суреті: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Көзі: {project} {version}, коммит {commit}, лицензия {license}
+	The module accepts this card, but there is no measurement or report.	Модуль бұл картаны қабылдайды, бірақ өлшеу де, есеп те жоқ.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Бастапқы жоба мұны тек өз қосқышымен ({switch}) және картаның нақты PCI мекенжайымен рұқсат етеді.
+	The upstream measured this exact card, stock and unlocked.	Бастапқы жоба дәл осы картаны зауыттық және құлпы ашылған күйде өлшеді.
+	Untested	Тексерілмеген
+	Upstream installation guides:	Бастапқы жобаның орнату нұсқаулары:
+	Upstream measurement	Бастапқы жобаның өлшеуі
+	Watch list (not installable):	Бақылау тізімі (орнатылмайды):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 кГц
+	Channel configuration	Арналар конфигурациясы
+	Default Input {name} is not connected: recording from the system default.	Әдепкі кіріс {name} қосылмаған: жазба жүйенің әдепкі кірісінен жүреді.
+	Input	Кіріс
+	Input level: peak {peak}, RMS {rms}	Кіріс деңгейі: шың {peak}, RMS {rms}
+	Last detected: {time}	Соңғы анықталған: {time}
+	Measuring {name} for 3 seconds…	{name} 3 секунд бойы өлшенуде…
+	More than two output channels	Екіден көп шығыс арнасы
+	No audio device found: playback is silent.	Аудио құрылғы табылмады: ойнату үнсіз.
+	No connected device to test.	Тексеру үшін қосылған құрылғы жоқ.
+	None found	Табылмады
+	Not connected now. The setting is kept; the system default plays until it is back.	Қазір қосылмаған. Баптау сақталады; құрылғы оралғанша жүйенің әдепкісі ойнайды.
+	Playback at 48 kHz, stereo, float	48 кГц, стерео, жылжымалы нүктелі ойнату
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Ойнату медианың дискреттеу жиілігімен жүреді; буфер дыбыс серверіне ілеседі.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} құрылғысында −18 dBFS деңгейіндегі 1 кГц үн: сол жақ {l} шығысында, содан кейін оң жақ {r} шығысында.
+	Preferred format	Қалаулы пішім
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio қосалқысы (PipeWire мұнда іске қосылмайды)
+	Reading the audio devices failed: {error}	Аудио құрылғыларды оқу сәтсіз аяқталды: {error}
+	Recording	Жазба
+	Sample formats	Үлгі пішімдері
+	Sample rate	Дискреттеу жиілігі
+	Sound server: {server}	Дыбыс сервері: {server}
+	Stop playback to test a device.	Құрылғыны тексеру үшін ойнатуды тоқтатыңыз.
+	Test Audio Device	Аудио құрылғыны тексеру
+	The device could not be opened.	Құрылғыны ашу мүмкін болмады.
+	The device does not record float samples.	Құрылғы жылжымалы нүктелі үлгілерді жазбайды.
+	The device does not take 48 kHz float.	Құрылғы 48 кГц жылжымалы нүктені қабылдамайды.
+	The test failed: {error}	Тексеру сәтсіз аяқталды: {error}
+	offline	қосылмаған
+	system default	жүйенің әдепкісі
+	used by CFA4	CFA4 пайдаланады
+	{name} is not connected: the system default is used.	{name} қосылмаған: жүйенің әдепкісі пайдаланылады.
+	{outputs} output(s), {inputs} input(s) found	{outputs} шығыс, {inputs} кіріс табылды
+# CFA4-SETTINGS-HW-008 N
+	Available	Қолжетімді
+	Compressed RAM (zram)	Сығылған RAM (zram)
+	Could not be read	Оқу мүмкін болмады
+	Decoded frames held by CFA4	CFA4 сақтаған декодталған кадрлар
+	Memory limit (control group)	Жад шегі (басқару тобы)
+	Reading the memory failed: {error}	Жадты оқу сәтсіз аяқталды: {error}
+	System memory	Жүйе жады
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кадр кэші ({budget}) CFA4 басқару тобының жад шегінен ({limit}) үлкен.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кадр кэші ({budget}) қолжетімді жадтың ({available}) жартысынан көп.
+	Total	Барлығы
+	{free} free of {total}	{total} ішінен {free} бос
+	{stored} stored	{stored} сақталған
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} қолжетімді; кадр кэші {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D активтер
+	3D Assets…	3D активтер…
+	3D Tools	3D құралдары
+	Route:	Бағыт:
+	Check Files	Файлдарды тексеру
+	Relink…	Қайта байланыстыру…
+	Import 3D Asset	3D активін импорттау
+	Relink 3D Asset	3D активін қайта байланыстыру
+	Up to date	Өзекті
+	Changed since import	Импорттан кейін өзгертілген
+	File not found	Файл табылмады
+	A dependency is missing	Тәуелділік жоқ
+	Path not allowed	Жолға рұқсат жоқ
+	Cannot be read	Оқу мүмкін емес
+	missing	жоқ
+	The 3D asset was removed.	3D активі жойылды.
+	The 3D asset was imported.	3D активі импортталды.
+	Clip Black	Қараны қию
+	Clip White	Ақты қию
+	Foreground Level	Алдыңғы план деңгейі
+	Foreground Recovery	Алдыңғы жоспарды қалпына келтіру
+	Spill Compensation	Шашырауды өтеу
+	Translucent Screen Key	Жартылай мөлдір экран кілті

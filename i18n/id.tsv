@@ -21,6 +21,10 @@
 # thumbnail = gambar mini, voice-over = sulih suara, default = bawaan, preferences =
 # Preferensi, settings = pengaturan.
 
+	Inner/Outer Matte	Matte Dalam/Luar
+	Inner Matte	Matte Dalam
+	Outer Matte	Matte Luar
+	Sample Radius	Radius Sampel
 	About CFA4	Tentang CFA4
 	Add Audio Submix Track	Tambah Trek Submix Audio
 	Add Caption at Playhead	Tambah Takarir di Kepala Putar
@@ -5013,6 +5017,8 @@
 	Trail	Jejak
 	Use gestures in the window	Gunakan gestur di jendela
 	DVD-Video folder (VIDEO_TS)	Folder DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Folder Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Folder Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Folder DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorfik, 6 Mbps, GOP 15, AC-3 192 kbps, bab dari penanda Chapter pada sequence
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5173,8 +5179,372 @@
 	{n} regions removed	{n} wilayah dihapus
 	{n} silent regions, {s} s in all	{n} wilayah hening, total {s} dtk
 	{n}: {start} s, {dur} s long	{n}: {start} dtk, panjang {dur} dtk
+	Difference Matte	Matte Selisih
+	Clean Plate	Latar Bersih
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1-bit stereo pada 2,8224 MHz (laju SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Lunak (film 23,976 fps)
+	DVD menu	Menu DVD
+	Menu title	Judul menu
+	Chapter menu	Menu bab
+	System	Sistem
+	Locations	Lokasi
+	External Programs	Program Eksternal
+	Projects start in	Proyek dibuka di
+	Projects folder	Folder proyek
+	Import starts in	Impor dimulai di
+	Import folder	Folder impor
+	Export starts in	Ekspor dimulai di
+	Export folder	Folder ekspor
+	Capture folder	Folder perekaman
+	Temporary files folder	Folder file sementara
+	Last used folder	Folder terakhir digunakan
+	Pinned folder	Folder yang disematkan
+	Next to the project	Di samping proyek
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Folder kosong berarti bawaan: di samping proyek untuk rekaman, folder cache untuk file sementara.
+	Image editor	Editor gambar
+	Audio editor	Editor audio
+	Animation editor	Editor animasi
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Edit Asli membuka file dengan program untuk jenisnya. Jalur kosong berarti program bawaan sistem.
+	System default	Bawaan sistem
+	Find in PATH	Cari di PATH
+	Choose a program	Pilih program
+	Not found	Tidak ditemukan
+	Found	Ditemukan
+	This folder does not exist; the dialog starts in its own folder.	Folder ini tidak ada; dialog dimulai di foldernya sendiri.
+	Project Defaults	Default proyek
+	New sequence preset	Preset urutan baru
+	Audio sample rate (Hz)	Laju sampel audio (Hz)
+	Master channels	Kanal master
+	Video tracks	Trek video
+	Audio tracks	Trek audio
+	Preview codec	Codec pratinjau
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Urutan baru dimulai dengan nilai ini. Urutan yang ada dan berkas proyek yang dibuka tidak berubah.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Pengaturan Sistem (root)
+	System Settings (root)…	Pengaturan Sistem (root)…
+	GPU access	Akses GPU
+	VA-API drivers	Driver VA-API
+	NPU driver	Driver NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Apakah Anda dapat membuka setiap node perangkat GPU dan NPU. Perbaikan menambahkan Anda ke grup yang kurang (render, video); setelah itu keluar lalu masuk lagi.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Driver dekode video perangkat keras untuk GPU Intel dan AMD (paket Ubuntu). Tidak perlu di NVIDIA, yang mendekode dengan NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Apakah modul kernel dan firmware NPU tersedia. Hanya pemeriksaan: CFA4 menunjukkan apa yang perlu dipasang.
+	Not needed	Tidak perlu
+	Waiting for logout	Menunggu keluar sesi
+	Undo: {command}	Batalkan: {command}
+	The engine sent no plan.	Mesin tidak mengirim rencana.
+	Plan failed: {error}	Rencana gagal: {error}
+	Waiting for the administrator password…	Menunggu kata sandi administrator…
+	Done.	Selesai.
+	Log out and in again for the change to take effect.	Keluar lalu masuk lagi agar perubahan berlaku.
+	Cancelled: nothing was changed.	Dibatalkan: tidak ada yang diubah.
+	Failed: {error}	Gagal: {error}
+	Rolled back: {steps}	Dikembalikan: {steps}
+	unknown error	galat tidak dikenal
+	The actions here ask for an administrator password and change the system outside CFA4.	Tindakan di sini meminta kata sandi administrator dan mengubah sistem di luar CFA4.
+	Check All	Periksa semua
+	Check failed: {error}	Pemeriksaan gagal: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Build ini tidak dapat membuat perubahan (kurang: {missing}). Pemeriksaan tetap berjalan.
+	Components	Komponen
+	Log	Log
+	No system change was made by CFA4 yet.	CFA4 belum mengubah sistem.
+	State: {state}	Status: {state}
+	Plan…	Rencana…
+	Run Undo…	Jalankan pembatalan…
+	Apply…	Terapkan…
+	Undo…	Batalkan…
+	Undo plan	Rencana pembatalan
+	Plan	Rencana
+	Nothing to do.	Tidak ada yang perlu dilakukan.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU atau NPU membutuhkan grup atau driver: buka Pengaturan Sistem (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Pasang driver VA-API atau perbaiki akses GPU: Pengaturan Sistem (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU atau NPU tidak dapat dibuka: keanggotaan grup kurang (Pengaturan Sistem (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 tidak memasang driver vendor GPU. Keanggotaan grup dan driver VA-API diperbaiki di Pengaturan Sistem (root).
+	CPU	CPU
+	Decoded frames: {budget}	Bingkai terdekode: {budget}
+	Diagnostics	Diagnostik
+	Drivers	Driver
+	Every job runs here	Setiap pekerjaan berjalan di sini
+	Hardware Overview…	Ikhtisar Perangkat Keras…
+	Kernel driver: {driver}	Driver kernel: {driver}
+	Log out and in again for the GPU group to take effect.	Keluar lalu masuk lagi agar grup GPU berlaku.
+	No GPU or NPU: everything runs on the CPU.	Tidak ada GPU atau NPU: semua berjalan di CPU.
+	No audio output: playback is silent.	Tidak ada keluaran audio: pemutaran tanpa suara.
+	No component.	Tidak ada komponen.
+	No control surface connected.	Tidak ada permukaan kontrol yang terhubung.
+	No device found.	Tidak ada perangkat ditemukan.
+	No hardware decoder ({reason}).	Tidak ada dekoder perangkat keras ({reason}).
+	No kernel driver is bound to this device.	Tidak ada driver kernel yang terikat ke perangkat ini.
+	Nothing to report.	Tidak ada yang dilaporkan.
+	Open…	Buka…
+	Overview	Ikhtisar
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Hanya baca: keadaan perangkat keras mesin ini sekilas. Setiap baris membuka halamannya sendiri.
+	Software decoding only	Hanya dekode perangkat lunak
+	The processor	Prosesor
+	{count} device(s) connected	{count} perangkat terhubung
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} keluaran, {inputs} masukan
+	no driver	tanpa driver
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitor = {n} piksel layar
+	Auto-save	Simpan otomatis
+	CFA4 keeps none of its files here.	CFA4 tidak menyimpan berkasnya di sini.
+	CFA4 warns below {size} free.	CFA4 memperingatkan di bawah {size} ruang kosong.
+	CFA4's own display settings are on the Color page.	Pengaturan tampilan milik CFA4 ada di halaman Warna.
+	Color management	Manajemen warna
+	Display {n}	Layar {n}
+	Displays	Layar
+	Displays…	Layar…
+	File system	Sistem berkas
+	Free	Kosong
+	Full-screen playback	Pemutaran layar penuh
+	Low on space: {free} free on {root}.	Ruang hampir habis: {free} kosong di {root}.
+	Manufacturer	Produsen
+	Media cache	Cache media
+	Media cache database	Basis data cache media
+	Monitor pixels	Piksel monitor
+	Mount point	Titik kait
+	No file system found.	Tidak ada sistem berkas yang ditemukan.
+	Not known	Tidak diketahui
+	Open project	Proyek terbuka
+	Physical size	Ukuran fisik
+	Pixel density	Kepadatan piksel
+	Primary	Utama
+	Read-only	Hanya-baca
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Hanya-baca: layar yang dilaporkan sistem. CFA4 tidak mengubah pengaturan tampilan apa pun di sini.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Hanya-baca: sistem berkas yang terkait dan tempat CFA4 menyimpan berkasnya. CFA4 tidak mengubah apa pun pada disk di sini.
+	Reading the displays failed: {error}	Gagal membaca layar: {error}
+	Reading the mounted file systems failed: {error}	Gagal membaca sistem berkas yang terkait: {error}
+	Refresh rate	Laju penyegaran
+	Resolution	Resolusi
+	Serial number	Nomor seri
+	Smaller than {w} × {h}	Lebih kecil dari {w} × {h}
+	Storage Devices	Perangkat penyimpanan
+	Storage Devices…	Perangkat penyimpanan…
+	Suitable	Cocok
+	The display is gone.	Layar tidak lagi tersambung.
+	The file system is gone.	Sistem berkas tidak lagi terkait.
+	The media cache disk is read-only.	Disk cache media hanya-baca.
+	The system reports no display.	Sistem tidak melaporkan layar apa pun.
+	This file system is read-only: CFA4 cannot write its files here.	Sistem berkas ini hanya-baca: CFA4 tidak dapat menulis berkasnya di sini.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Lokasi cache media dan seberapa besar boleh tumbuh diatur di halaman Cache media.
+	read-only	hanya-baca
+	{count} display(s) found	{count} layar ditemukan
+	{count} display(s), primary: {name}	{count} layar, utama: {name}
+	{count} file system(s)	{count} sistem berkas
+	{count} file system(s) found	{count} sistem berkas ditemukan
+	{free} free on the media cache disk	{free} kosong di disk cache media
+	{size} free	{size} kosong
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Otomatis: layar tempat jendela berada. Layar yang tidak tersambung dihitung sebagai Otomatis.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Otomatis: {gb} GB atau {percent}% dari disk, mana yang lebih besar.
+	Full-screen playback display:	Layar untuk pemutaran layar penuh:
+	Warn when free space is below:	Peringatkan jika ruang kosong di bawah:
+	{name} (not connected)	{name} (tidak tersambung)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Belakang
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 belum merekam dari kamera: perekaman hadir bersama Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 tidak mengimpor apa pun dengan sendirinya: pilih klip di Peramban Media.
+	Camera clips (CLIP)	Klip kamera (CLIP)
+	Camera folders	Folder kamera
+	Cameras & Card Readers	Kamera dan pembaca kartu
+	Cameras & Card Readers…	Kamera dan pembaca kartu…
+	External	Eksternal
+	Front	Depan
+	No camera, capture card or camera card found.	Tidak ada kamera, kartu tangkap, atau kartu kamera yang ditemukan.
+	Open in Media Browser	Buka di Peramban Media
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Kamera foto dan video (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Hanya-baca: kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak membuka kamera apa pun di sini.
+	Reading the cameras failed: {error}	Gagal membaca kamera: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Perangkat tidak lagi tersambung.
+	The system reports no format.	Sistem tidak melaporkan format apa pun.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kartu kamera
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kartu kamera ditemukan
+	{cards} camera card(s) found	{cards} kartu kamera ditemukan
+	{count} clip or photo file(s), {size}	{count} berkas klip atau foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tombol
+	Drawing Tablets	Tablet gambar
+	Drawing Tablets…	Tablet gambar…
+	Eraser	Penghapus
+	Hover	Melayang
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Perangkat MIDI dan kontrol
+	MIDI & Control Devices…	Perangkat MIDI dan kontrol…
+	MIDI Timecode input	Masukan kode waktu MIDI
+	MIDI Timecode output	Keluaran kode waktu MIDI
+	MIDI controller	Pengontrol MIDI
+	No MIDI or control device found.	Tidak ada perangkat MIDI atau kontrol yang ditemukan.
+	No drawing tablet found.	Tidak ada tablet gambar yang ditemukan.
+	Pen	Pena
+	Pressure	Tekanan
+	Puck (tablet mouse)	Puck (tetikus tablet)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Hanya-baca: pengontrol MIDI, perangkat jog/shuttle, dan port kode waktu MIDI yang ditemukan CFA4. Semuanya diatur di halaman Permukaan Kontrol dan Sinkronisasi Kode Waktu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Hanya-baca: pena, airbrush, dan puck tablet yang dilaporkan sistem. Di Wayland, tablet kadang baru muncul setelah pena pertama kali menyentuhnya.
+	Reading the input devices failed: {error}	Gagal membaca perangkat masukan: {error}
+	Receives	Menerima
+	Seat	Seat
+	Sends	Mengirim
+	System ID	ID sistem
+	Tangential pressure	Tekanan tangensial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kurva tekanan dan tombol pena adalah pengaturan sistem. Belum ada fitur CFA4 yang memakai pena, jadi tidak ada yang perlu diatur di sini.
+	This device is set up on its own page.	Perangkat ini diatur di halamannya sendiri.
+	Tilt (X/Y)	Kemiringan (X/Y)
+	Timecode Sync…	Sinkronisasi Kode Waktu…
+	USB ID	ID USB
+	{count} control device(s) found	{count} perangkat kontrol ditemukan
+	{count} tablet device(s)	{count} perangkat tablet
+	{count} tablet device(s) found	{count} perangkat tablet ditemukan
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kartu kamera dimasukkan: {name}
+	Nothing	Tidak ada
+	Notify	Beri tahu
+	Open the Media Browser	Buka Peramban Media
+	When a camera card is inserted:	Saat kartu kamera dimasukkan:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Tersedia sebagai berkas
+	No access	Tidak ada akses
+	No access to {name}	Tidak ada akses ke {name}
+	Product	Produk
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Gagal membaca perangkat USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem belum mengaitnya sebagai berkas; di desktop berbasis GNOME, membuka pengelola berkas akan mengaitnya.
+	USB camera / phone (PTP/MTP)	Kamera / ponsel USB (PTP/MTP)
+	USB device {id}	Perangkat USB {id}
+	USB ids	ID USB
+	User access	Akses pengguna
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Anda tidak memiliki akses ke {node}. Aturan udev yang memberikannya disertakan dalam paket {package} distribusi; setelah memasangnya, cabut perangkat lalu colokkan kembali.
+	{count} USB camera(s) or phone(s) found	{count} kamera atau ponsel USB ditemukan
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Berdasarkan laporan pengguna, bukan pengukuran kartu ini secara khusus.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 tidak memasang ini. Ini adalah modul kernel GPL-2.0-only khusus NVIDIA yang mengubah proses boot.
+	Experimental	Eksperimental
+	GPU Unlock (information)	GPU Unlock (informasi)
+	GPU Unlock datasheet on System Settings (root)…	Lembar data GPU Unlock di Pengaturan Sistem (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Diblokir perangkat keras
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptop: buka kunci dapat hilang saat mesin mematikan GPU ketika menganggur.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Tidak ada GPU NVIDIA yang ditemukan.
+	Not supported	Tidak didukung
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Tidak ada di daftar upstream mana pun. Kartu profesional (seri RTX A, pusat data) sudah berjalan dengan laju tensor penuh: tidak ada yang perlu dibuka.
+	Partly works, not installable	Berfungsi sebagian, tidak dapat dipasang
+	Reported	Dilaporkan
+	Snapshot of {date}: {sources}	Snapshot {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Sumber: {project} {version}, commit {commit}, lisensi {license}
+	The module accepts this card, but there is no measurement or report.	Modul menerima kartu ini, tetapi tidak ada pengukuran atau laporan.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream hanya mengizinkannya dengan sakelarnya sendiri ({switch}) dan alamat PCI kartu yang tepat.
+	The upstream measured this exact card, stock and unlocked.	Upstream mengukur kartu ini secara khusus, standar dan terbuka.
+	Untested	Belum diuji
+	Upstream installation guides:	Panduan pemasangan upstream:
+	Upstream measurement	Pengukuran upstream
+	Watch list (not installable):	Daftar pantauan (tidak dapat dipasang):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfigurasi kanal
+	Default Input {name} is not connected: recording from the system default.	Input bawaan {name} tidak terhubung: merekam dari bawaan sistem.
+	Input	Input
+	Input level: peak {peak}, RMS {rms}	Level input: puncak {peak}, RMS {rms}
+	Last detected: {time}	Terakhir terdeteksi: {time}
+	Measuring {name} for 3 seconds…	Mengukur {name} selama 3 detik…
+	More than two output channels	Lebih dari dua kanal output
+	No audio device found: playback is silent.	Tidak ada perangkat audio: pemutaran senyap.
+	No connected device to test.	Tidak ada perangkat terhubung untuk diuji.
+	None found	Tidak ditemukan
+	Not connected now. The setting is kept; the system default plays until it is back.	Tidak terhubung sekarang. Pengaturan tetap disimpan; bawaan sistem diputar sampai perangkat kembali.
+	Playback at 48 kHz, stereo, float	Pemutaran pada 48 kHz, stereo, float
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Pemutaran mengikuti laju sampel media; buffer mengikuti server suara.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Nada 1 kHz pada −18 dBFS di {name}: kiri pada output {l}, lalu kanan pada output {r}.
+	Preferred format	Format pilihan
+	PulseAudio fallback (PipeWire cannot start here)	Cadangan PulseAudio (PipeWire tidak dapat dimulai di sini)
+	Reading the audio devices failed: {error}	Gagal membaca perangkat audio: {error}
+	Recording	Perekaman
+	Sample formats	Format sampel
+	Sample rate	Laju sampel
+	Sound server: {server}	Server suara: {server}
+	Stop playback to test a device.	Hentikan pemutaran untuk menguji perangkat.
+	Test Audio Device	Uji Perangkat Audio
+	The device could not be opened.	Perangkat tidak dapat dibuka.
+	The device does not record float samples.	Perangkat tidak merekam sampel float.
+	The device does not take 48 kHz float.	Perangkat tidak menerima float 48 kHz.
+	The test failed: {error}	Pengujian gagal: {error}
+	offline	tidak terhubung
+	system default	bawaan sistem
+	used by CFA4	dipakai CFA4
+	{name} is not connected: the system default is used.	{name} tidak terhubung: bawaan sistem yang digunakan.
+	{outputs} output(s), {inputs} input(s) found	Ditemukan {outputs} output, {inputs} input
+# CFA4-SETTINGS-HW-008 N
+	Available	Tersedia
+	Compressed RAM (zram)	RAM terkompresi (zram)
+	Could not be read	Tidak dapat dibaca
+	Decoded frames held by CFA4	Bingkai terdekode yang disimpan CFA4
+	Memory limit (control group)	Batas memori (control group)
+	Reading the memory failed: {error}	Gagal membaca memori: {error}
+	System memory	Memori sistem
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Cache bingkai ({budget}) lebih besar dari batas memori control group CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Cache bingkai ({budget}) lebih dari separuh memori yang tersedia ({available}).
+	Total	Total
+	{free} free of {total}	{free} bebas dari {total}
+	{stored} stored	{stored} tersimpan
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} tersedia; cache bingkai {budget}
+	{used} of {budget}	{used} dari {budget}
+	3D Assets	Aset 3D
+	3D Assets…	Aset 3D…
+	3D Tools	Alat 3D
+	Route:	Rute:
+	Check Files	Periksa File
+	Relink…	Tautkan Ulang…
+	Import 3D Asset	Impor Aset 3D
+	Relink 3D Asset	Tautkan Ulang Aset 3D
+	Up to date	Terbaru
+	Changed since import	Berubah sejak impor
+	File not found	File tidak ditemukan
+	A dependency is missing	Ada dependensi yang hilang
+	Path not allowed	Jalur tidak diizinkan
+	Cannot be read	Tidak dapat dibaca
+	missing	hilang
+	The 3D asset was removed.	Aset 3D dihapus.
+	The 3D asset was imported.	Aset 3D diimpor.
+	Clip Black	Pangkas Hitam
+	Clip White	Pangkas Putih
+	Foreground Level	Level Latar Depan
+	Foreground Recovery	Pemulihan Latar Depan
+	Spill Compensation	Kompensasi Tumpahan
+	Translucent Screen Key	Kunci Layar Tembus Cahaya

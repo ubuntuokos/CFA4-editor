@@ -12,6 +12,7 @@
 pub mod caption;
 pub mod effect;
 pub mod essential;
+pub mod external;
 pub mod find;
 pub mod graphic;
 pub mod graphic_design;
@@ -39,6 +40,7 @@ use serde::{Deserialize, Serialize};
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
+pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
 pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
@@ -1399,8 +1401,12 @@ pub struct Project {
     /// sample times are media time. Schema v17.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub objects: BTreeMap<ItemId, Vec<object::ObjectTrack>>,
+    /// External sources (CFA4-VIDEO-EXTERNAL-SOURCES-001): where imported data came from, keyed by
+    /// the project item it belongs to. Schema v18.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
     /// 3D assets (glTF, OBJ, STL references with their import report and node overrides); absent
-    /// when the project has none. Schema v18 (CFA4-OPENUSD-3D-001, U1).
+    /// when the project has none. Schema v19 (CFA4-OPENUSD-3D-001, U1).
     #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
     pub scene3d: scene3d::Scene3d,
 }
@@ -1510,6 +1516,7 @@ impl Project {
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
             objects: BTreeMap::new(),
+            external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
         }
     }
@@ -1540,7 +1547,13 @@ impl Project {
         self.search_bins.iter().for_each(|b| see(b.id.0));
         self.studio.ids().for_each(&mut see);
         // deleting an item leaves these entries behind: a new item taking that id would inherit them
-        self.transcripts.keys().chain(self.source_graphics.keys()).chain(self.narrations.keys()).chain(self.objects.keys()).for_each(|i| see(i.0));
+        self.transcripts
+            .keys()
+            .chain(self.source_graphics.keys())
+            .chain(self.narrations.keys())
+            .chain(self.objects.keys())
+            .chain(self.external.keys())
+            .for_each(|i| see(i.0));
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         // `lut.import` names LUTs `lut<id>`

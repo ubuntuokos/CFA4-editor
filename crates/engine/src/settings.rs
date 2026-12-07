@@ -639,6 +639,154 @@ impl Default for MediaBackendPrefs {
     }
 }
 
+/// Settings ▸ General ▸ Locations (CFA4-SETTINGS-PAGES-001 P1): where the file dialogs start and
+/// where the engine puts the files it makes. An empty folder means the default for that kind.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LocationsPrefs {
+    /// Project dialogs (New, Open, Save As): `recent` | `pinned`.
+    pub projects_mode: String,
+    pub projects: String,
+    /// The Import dialog: `recent` | `pinned`.
+    pub import_mode: String,
+    pub import: String,
+    /// The Export dialog: `recent` | `pinned` | `besideProject`.
+    pub export_mode: String,
+    pub export: String,
+    /// Audio and screen capture, Voice-over; empty = next to the project.
+    pub capture: String,
+    /// The engine's temporary files; empty = `$XDG_CACHE_HOME/cfa4/tmp`.
+    pub temp: String,
+}
+
+impl Default for LocationsPrefs {
+    fn default() -> Self {
+        Self {
+            projects_mode: "recent".into(),
+            projects: String::new(),
+            import_mode: "recent".into(),
+            import: String::new(),
+            export_mode: "besideProject".into(),
+            export: String::new(),
+            capture: String::new(),
+            temp: String::new(),
+        }
+    }
+}
+
+/// Settings ▸ Editing ▸ Project Defaults (CFA4-SETTINGS-PAGES-001 P2): what a new sequence starts
+/// with when `file.newSequence` is not told otherwise. Existing sequences and projects never change.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProjectDefaultsPrefs {
+    /// A built-in sequence profile description ([`PROJECT_PRESETS`]): frame size and rate.
+    pub preset: String,
+    /// Audio sample rate (Hz).
+    pub sample_rate: u32,
+    /// The master channel layout: `mono` | `stereo` | `5.1`.
+    pub audio_master: String,
+    pub video_tracks: u32,
+    pub audio_tracks: u32,
+    /// Preview file codec name.
+    pub preview_codec: String,
+}
+
+impl Default for ProjectDefaultsPrefs {
+    fn default() -> Self {
+        Self {
+            preset: "HD 1080p 23.976 fps".into(),
+            sample_rate: 48_000,
+            audio_master: "stereo".into(),
+            video_tracks: 3,
+            audio_tracks: 3,
+            preview_codec: "ProRes 422".into(),
+        }
+    }
+}
+
+impl LocationsPrefs {
+    /// The folder for the engine's temporary files: the chosen one, else `$XDG_CACHE_HOME/cfa4/tmp`
+    /// (`~/.cache/cfa4/tmp`); `None` when neither can be named (the OS temp folder stays).
+    pub fn temp_folder(&self) -> Option<PathBuf> {
+        let chosen = self.temp.trim();
+        if !chosen.is_empty() {
+            return Some(PathBuf::from(chosen));
+        }
+        let cache = std::env::var_os("XDG_CACHE_HOME")
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?;
+        cache.is_absolute().then(|| cache.join("cfa4").join("tmp"))
+    }
+}
+
+/// Settings ▸ System ▸ External Programs (CFA4-SETTINGS-PAGES-001 P5): the programs Edit Original
+/// opens a file with, by media type. An empty path means the system's default program.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ExternalProgramsPrefs {
+    pub image_editor: String,
+    pub audio_editor: String,
+    pub animation_editor: String,
+    /// Empty = `blender` from the `PATH`, when there is one.
+    pub blender: String,
+}
+
+impl ExternalProgramsPrefs {
+    /// The program Edit Original opens `path` with, or `None` for the system's default: a still
+    /// image goes to the image editor, audio to the audio editor, GIF / APNG to the animation
+    /// editor and `.blend` to Blender. The caller starts it without a shell with the file as the
+    /// one argument.
+    pub fn program_for(&self, path: &str) -> Option<String> {
+        let ext = Path::new(path).extension()?.to_str()?.to_ascii_lowercase();
+        let (chosen, fallback): (&str, Option<&str>) = match ext.as_str() {
+            "png" | "jpg" | "jpeg" | "tif" | "tiff" | "bmp" | "webp" | "tga" | "exr" | "dpx" | "psd" | "heic" | "avif" => (&self.image_editor, None),
+            "gif" | "apng" => (&self.animation_editor, None),
+            "wav" | "mp3" | "flac" | "ogg" | "oga" | "opus" | "m4a" | "aac" | "aif" | "aiff" | "wma" | "ac3" | "eac3" => (&self.audio_editor, None),
+            "blend" => (&self.blender, Some("blender")),
+            _ => return None,
+        };
+        let chosen = chosen.trim();
+        if !chosen.is_empty() {
+            return Some(chosen.to_string());
+        }
+        fallback.filter(|name| find_in_path(name).is_some()).map(str::to_string)
+    }
+}
+
+/// The first executable called `name` in the `PATH`.
+pub fn find_in_path(name: &str) -> Option<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    if name.is_empty() || name.contains('/') {
+        return None;
+    }
+    std::env::split_paths(&std::env::var_os("PATH")?)
+        .map(|d| d.join(name))
+        .find(|p| p.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0))
+}
+
+impl ProjectDefaultsPrefs {
+    /// The sequence settings a new sequence starts with. A preset that is unknown (a hand-edited
+    /// file) leaves the built-in 1080p default.
+    pub fn sequence_settings(&self) -> cfa4_project::SequenceSettings {
+        let mut st = cfa4_project::SequenceSettings::default();
+        if let Some(p) = crate::sequence_profiles::builtin_profiles().into_iter().find(|p| p.description == self.preset) {
+            st.width = p.width;
+            st.height = p.height;
+            st.par = p.pixel_aspect;
+            st.frame_rate = p.frame_rate();
+        }
+        st.sample_rate = self.sample_rate;
+        if let Some(m) = crate::mixer::channels_from(&self.audio_master) {
+            st.audio_master = m;
+        }
+        if !self.preview_codec.trim().is_empty() {
+            st.preview_codec = self.preview_codec.clone();
+        }
+        st
+    }
+}
+
 /// Settings ▸ Media Analysis & Transcription.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -715,6 +863,77 @@ pub struct MemoryPrefs {
 impl Default for MemoryPrefs {
     fn default() -> Self {
         Self { ram_reserved_gb: 4, frame_cache_mb: 768 }
+    }
+}
+
+/// Hardware & Devices ▸ Displays (Qt editor only, CFA4-SETTINGS-HW-004 R4): the display the
+/// editor's full-screen view goes to.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DisplayPrefs {
+    /// `auto` (the display the window is on) or a display's system name (`DP-1`); a display that
+    /// is not connected counts as `auto`.
+    pub fullscreen_playback: String,
+}
+
+impl Default for DisplayPrefs {
+    fn default() -> Self {
+        Self { fullscreen_playback: "auto".into() }
+    }
+}
+
+/// The longest display name kept (system names are short: `DP-1`, `HDMI-A-2`).
+pub const DISPLAY_NAME_MAX: usize = 128;
+
+impl DisplayPrefs {
+    pub(crate) fn clamp(&mut self) {
+        let name = self.fullscreen_playback.trim();
+        self.fullscreen_playback =
+            if name.is_empty() || name.chars().any(char::is_control) || name.len() > DISPLAY_NAME_MAX { "auto".into() } else { name.to_owned() };
+    }
+}
+
+/// Hardware & Devices ▸ Storage Devices (Qt editor only, CFA4-SETTINGS-HW-004 R4).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct StoragePrefs {
+    /// Warn when a disk holding CFA4 files has less free space than this (GB); 0 = automatic
+    /// (10 GB or 5 % of the disk, whichever is more).
+    pub low_space_gb: u32,
+}
+
+/// The largest low-space threshold accepted (GB).
+pub const LOW_SPACE_GB_MAX: u32 = 100_000;
+
+impl StoragePrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.low_space_gb = self.low_space_gb.min(LOW_SPACE_GB_MAX);
+    }
+}
+
+/// Hardware & Devices ▸ Cameras & Card Readers (Qt editor only, CFA4-SETTINGS-HW-005 R5).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CameraPrefs {
+    /// What the editor does when a camera card is connected: `nothing`, `notify` (a status bar
+    /// message with Open) or `openMediaBrowser`. CFA4 never imports by itself.
+    pub on_card_inserted: String,
+}
+
+impl Default for CameraPrefs {
+    fn default() -> Self {
+        Self { on_card_inserted: "notify".into() }
+    }
+}
+
+/// The values of [`CameraPrefs::on_card_inserted`].
+pub const CARD_INSERTED: &[&str] = &["nothing", "notify", "openMediaBrowser"];
+
+impl CameraPrefs {
+    pub(crate) fn clamp(&mut self) {
+        if !CARD_INSERTED.contains(&self.on_card_inserted.as_str()) {
+            self.on_card_inserted = "notify".into();
+        }
     }
 }
 
@@ -850,6 +1069,8 @@ pub enum Kind {
     Text,
     /// A folder; empty = the default location.
     Path,
+    /// A program (an executable file); empty = the system's default.
+    Program,
     /// `#rrggbb`.
     Color,
     /// A font family name.
@@ -998,6 +1219,40 @@ const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll",
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
+const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
+const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
+/// The built-in progressive sequence profiles a new project can start with (the descriptions of
+/// [`crate::sequence_profiles::builtin_profiles`]; a test keeps the two in step).
+pub const PROJECT_PRESETS: &[(&str, &str)] = &[
+    ("HD 1080p 23.976 fps", "HD 1080p 23.976 fps"),
+    ("HD 1080p 24 fps", "HD 1080p 24 fps"),
+    ("HD 1080p 25 fps", "HD 1080p 25 fps"),
+    ("HD 1080p 29.97 fps", "HD 1080p 29.97 fps"),
+    ("HD 1080p 30 fps", "HD 1080p 30 fps"),
+    ("HD 1080p 50 fps", "HD 1080p 50 fps"),
+    ("HD 1080p 59.94 fps", "HD 1080p 59.94 fps"),
+    ("HD 1080p 60 fps", "HD 1080p 60 fps"),
+    ("UHD 2160p 23.976 fps", "UHD 2160p 23.976 fps"),
+    ("UHD 2160p 24 fps", "UHD 2160p 24 fps"),
+    ("UHD 2160p 25 fps", "UHD 2160p 25 fps"),
+    ("UHD 2160p 29.97 fps", "UHD 2160p 29.97 fps"),
+    ("UHD 2160p 30 fps", "UHD 2160p 30 fps"),
+    ("UHD 2160p 50 fps", "UHD 2160p 50 fps"),
+    ("UHD 2160p 59.94 fps", "UHD 2160p 59.94 fps"),
+    ("UHD 2160p 60 fps", "UHD 2160p 60 fps"),
+    ("HD 720p 25 fps", "HD 720p 25 fps"),
+    ("HD 720p 29.97 fps", "HD 720p 29.97 fps"),
+    ("HD 720p 50 fps", "HD 720p 50 fps"),
+    ("HD 720p 59.94 fps", "HD 720p 59.94 fps"),
+    ("DCI 2K Flat 24 fps", "DCI 2K Flat 24 fps"),
+    ("DCI 2K Scope 24 fps", "DCI 2K Scope 24 fps"),
+    ("DCI 4K Full 24 fps", "DCI 4K Full 24 fps"),
+    ("Vertical HD 1080x1920 30 fps", "Vertical HD 1080x1920 30 fps"),
+    ("Square 1080x1080 30 fps", "Square 1080x1080 30 fps"),
+];
+const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("96000", "96000")];
+const PROJECT_MASTER: &[(&str, &str)] = &[("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1")];
+const PROJECT_PREVIEW: &[(&str, &str)] = &[("ProRes 422", "Apple ProRes 422")];
 pub const DURATION_UNITS: &[(&str, &str)] = &[("frames", "Frames"), ("seconds", "Seconds")];
 
 /// The Settings categories in Premiere's order (Adobe-cloud-only ones are left out; Plugins is a
@@ -1031,6 +1286,7 @@ static GROUPS: &[Group] = &[
     Group { id: "media", title: "Media & Playback" },
     Group { id: "hardware", title: "Hardware & Devices" },
     Group { id: "ai", title: "Local AI" },
+    Group { id: "system", title: "System" },
 ];
 
 static CATEGORIES: &[Category] = &[
@@ -1106,6 +1362,22 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+        ],
+    },
+    Category {
+        id: "locations",
+        group: "general",
+        title: "Locations",
+        rows: &[
+            f("locations.projectsMode", "Projects start in", Kind::Choice(START_RECENT), true),
+            f("locations.projects", "Projects folder", Kind::Path, true),
+            f("locations.importMode", "Import starts in", Kind::Choice(START_RECENT), true),
+            f("locations.import", "Import folder", Kind::Path, true),
+            f("locations.exportMode", "Export starts in", Kind::Choice(START_EXPORT), true),
+            f("locations.export", "Export folder", Kind::Path, true),
+            f("locations.capture", "Capture folder", Kind::Path, true),
+            f("locations.temp", "Temporary files folder", Kind::Path, true),
+            Row::Note("An empty folder means the default: next to the project for captures, the cache folder for temporary files."),
         ],
     },
     Category {
@@ -1430,6 +1702,20 @@ static CATEGORIES: &[Category] = &[
         ],
     },
     Category {
+        id: "projectDefaults",
+        group: "editing",
+        title: "Project Defaults",
+        rows: &[
+            f("projectDefaults.preset", "New sequence preset", Kind::Choice(PROJECT_PRESETS), true),
+            f("projectDefaults.sampleRate", "Audio sample rate (Hz)", Kind::Choice(PROJECT_RATES), true),
+            f("projectDefaults.audioMaster", "Master channels", Kind::Choice(PROJECT_MASTER), true),
+            f("projectDefaults.videoTracks", "Video tracks", int(0.0, 256.0, ""), true),
+            f("projectDefaults.audioTracks", "Audio tracks", int(0.0, 256.0, ""), true),
+            f("projectDefaults.previewCodec", "Preview codec", Kind::Choice(PROJECT_PREVIEW), true),
+            Row::Note("A new sequence starts with these values. Sequences that exist, and project files you open, do not change."),
+        ],
+    },
+    Category {
         id: "timecodeSync",
         group: "hardware",
         title: "Timecode Sync",
@@ -1519,6 +1805,18 @@ static CATEGORIES: &[Category] = &[
             b("trim.dynamicRippleUpdates", "Update timeline dynamically during ripple edits.", false),
         ],
     },
+    Category {
+        id: "externalPrograms",
+        group: "system",
+        title: "External Programs",
+        rows: &[
+            f("externalPrograms.imageEditor", "Image editor", Kind::Program, true),
+            f("externalPrograms.audioEditor", "Audio editor", Kind::Program, true),
+            f("externalPrograms.animationEditor", "Animation editor", Kind::Program, true),
+            f("externalPrograms.blender", "Blender", Kind::Program, true),
+            Row::Note("Edit Original opens a file with the program for its type. An empty path means the system's default program."),
+        ],
+    },
 ];
 
 /// Every field of every category (groups flattened), in dialog order.
@@ -1580,8 +1878,19 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
             }
         }
         Kind::Color if v.as_str().and_then(parse_hex).is_none() => Err(format!("`{key}` must be a colour like \"#2f6bdf\"")),
+        Kind::Path | Kind::Program if !v.as_str().is_some_and(valid_location) => {
+            Err(format!("`{key}` must be a path of at most {MAX_LOCATION_LEN} characters"))
+        }
         _ => Ok(()),
     }
+}
+
+/// The longest folder or program path a preference holds.
+const MAX_LOCATION_LEN: usize = 4096;
+
+/// A folder or program path is text without control characters (a NUL cannot reach the OS).
+fn valid_location(s: &str) -> bool {
+    s.chars().count() <= MAX_LOCATION_LEN && !s.chars().any(char::is_control)
 }
 
 /// Whether `key` is the unit (`frames` / `seconds`) of a duration field.
@@ -1618,7 +1927,7 @@ pub fn sanitize(v: &mut Value, defaults: &Value) {
         let Some(slot) = path.iter().try_fold(&mut *v, |v, k| v.get_mut(*k)) else { continue };
         let def = path.iter().try_fold(defaults, |v, k| v.get(*k)).cloned().unwrap_or(Value::Null);
         match f.kind {
-            Kind::Choice(_) | Kind::Color if validate(f.key, slot).is_err() => {
+            Kind::Choice(_) | Kind::Color | Kind::Path | Kind::Program if validate(f.key, slot).is_err() => {
                 *slot = def;
             }
             Kind::Int { min, max, .. } => match slot.as_f64().filter(|x| x.is_finite()) {
@@ -1689,6 +1998,7 @@ impl crate::autosave::Preferences {
             self.apply_media_backends();
             return;
         }
+        crate::set_temp_dir(self.locations.temp_folder());
         cfa4_codecs::hw::set_hardware_decoding(self.playback.hardware_decoding != "off");
         cfa4_codecs::hw::set_nvdec_cuda_array(self.playback.nvdec_cuda_array);
         cfa4_codecs::hw::set_gpu_interop(self.playback.gpu_interop);
@@ -1996,6 +2306,7 @@ fn kind_json(k: Kind) -> Value {
         Kind::Duration { unit_key } => json!({"type": "duration", "unitKey": unit_key}),
         Kind::Text => json!({"type": "text"}),
         Kind::Path => json!({"type": "path"}),
+        Kind::Program => json!({"type": "program"}),
         Kind::Color => json!({"type": "color"}),
         Kind::Font => json!({"type": "font"}),
         Kind::Device(d) => json!({"type": "device", "list": format!("{d:?}").to_ascii_lowercase()}),

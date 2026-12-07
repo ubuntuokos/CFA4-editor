@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see el.tsv.attribution.
 
+	Inner/Outer Matte	Εσωτερική/εξωτερική μάσκα
+	Inner Matte	Εσωτερική μάσκα
+	Outer Matte	Εξωτερική μάσκα
+	Sample Radius	Ακτίνα δειγματοληψίας
 	'{name}' already exists. Replace it?	Το '{name}' υπάρχει ήδη. Να αντικατασταθεί;
 	AAC	AAC
 	AAF…	AAF…
@@ -5007,6 +5011,8 @@ export.summary	Low	χαμηλή
 	Trail	Ίχνος
 	Use gestures in the window	Χρήση κινήσεων στο παράθυρο
 	DVD-Video folder (VIDEO_TS)	Φάκελος DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Φάκελος Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Φάκελος Blu-ray Disc
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	Φάκελος DVD-Video (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 ανάμορφο, 6 Mbps, GOP 15, AC-3 192 kbps, κεφάλαια από τους δείκτες κεφαλαίων της ακολουθίας
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5167,8 +5173,372 @@ export.summary	Low	χαμηλή
 	{n} regions removed	Αφαιρέθηκαν περιοχές: {n}
 	{n} silent regions, {s} s in all	Περιοχές σιωπής: {n}, συνολικά {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, διάρκεια {dur} s
+	Difference Matte	Μάσκα διαφοράς
+	Clean Plate	Καθαρό υπόβαθρο
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, στερεοφωνικό DSD 1 bit στα 2,8224 MHz (ρυθμός SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Soft (ταινία 23,976 καρέ/δ)
+	DVD menu	Μενού DVD
+	Menu title	Τίτλος μενού
+	Chapter menu	Μενού κεφαλαίων
+	System	Σύστημα
+	Locations	Τοποθεσίες
+	External Programs	Εξωτερικά προγράμματα
+	Projects start in	Τα έργα ανοίγουν στο
+	Projects folder	Φάκελος έργων
+	Import starts in	Η εισαγωγή ξεκινά στο
+	Import folder	Φάκελος εισαγωγής
+	Export starts in	Η εξαγωγή ξεκινά στο
+	Export folder	Φάκελος εξαγωγής
+	Capture folder	Φάκελος καταγραφής
+	Temporary files folder	Φάκελος προσωρινών αρχείων
+	Last used folder	Τελευταίος φάκελος που χρησιμοποιήθηκε
+	Pinned folder	Καρφιτσωμένος φάκελος
+	Next to the project	Δίπλα στο έργο
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Ένας κενός φάκελος σημαίνει την προεπιλογή: δίπλα στο έργο για τις καταγραφές, ο φάκελος προσωρινής μνήμης για τα προσωρινά αρχεία.
+	Image editor	Επεξεργαστής εικόνας
+	Audio editor	Επεξεργαστής ήχου
+	Animation editor	Επεξεργαστής κινούμενων εικόνων
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Το «Επεξεργασία πρωτότυπου» ανοίγει ένα αρχείο με το πρόγραμμα του τύπου του. Μια κενή διαδρομή σημαίνει το προεπιλεγμένο πρόγραμμα του συστήματος.
+	System default	Προεπιλογή συστήματος
+	Find in PATH	Αναζήτηση στο PATH
+	Choose a program	Επιλογή προγράμματος
+	Not found	Δεν βρέθηκε
+	Found	Βρέθηκε
+	This folder does not exist; the dialog starts in its own folder.	Αυτός ο φάκελος δεν υπάρχει· το παράθυρο διαλόγου ξεκινά στον δικό του φάκελο.
+	Project Defaults	Προεπιλογές έργου
+	New sequence preset	Προρύθμιση νέας ακολουθίας
+	Audio sample rate (Hz)	Συχνότητα δειγματοληψίας ήχου (Hz)
+	Master channels	Κύρια κανάλια
+	Video tracks	Κομμάτια βίντεο
+	Audio tracks	Κομμάτια ήχου
+	Preview codec	Κωδικοποιητής προεπισκόπησης
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Μια νέα ακολουθία ξεκινά με αυτές τις τιμές. Οι υπάρχουσες ακολουθίες και τα ανοιγμένα αρχεία έργων δεν αλλάζουν.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Ρυθμίσεις συστήματος (root)
+	System Settings (root)…	Ρυθμίσεις συστήματος (root)…
+	GPU access	Πρόσβαση στη GPU
+	VA-API drivers	Οδηγοί VA-API
+	NPU driver	Οδηγός NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Αν μπορείτε να ανοίξετε κάθε κόμβο συσκευής GPU και NPU. Η διόρθωση σας προσθέτει στην ομάδα που λείπει (render, video)· μετά αποσυνδεθείτε και συνδεθείτε ξανά.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Ο οδηγός αποκωδικοποίησης βίντεο υλικού για GPU Intel και AMD (πακέτα Ubuntu). Δεν χρειάζεται στη NVIDIA, που αποκωδικοποιεί με NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Αν υπάρχουν η λειτουργική μονάδα πυρήνα και το υλικολογισμικό της NPU. Μόνο έλεγχος: το CFA4 δείχνει τι να εγκαταστήσετε.
+	Not needed	Δεν χρειάζεται
+	Waiting for logout	Αναμονή αποσύνδεσης
+	Undo: {command}	Αναίρεση: {command}
+	The engine sent no plan.	Η μηχανή δεν έστειλε σχέδιο.
+	Plan failed: {error}	Το σχέδιο απέτυχε: {error}
+	Waiting for the administrator password…	Αναμονή για τον κωδικό διαχειριστή…
+	Done.	Έγινε.
+	Log out and in again for the change to take effect.	Αποσυνδεθείτε και συνδεθείτε ξανά για να ισχύσει η αλλαγή.
+	Cancelled: nothing was changed.	Ακυρώθηκε: δεν άλλαξε τίποτα.
+	Failed: {error}	Απέτυχε: {error}
+	Rolled back: {steps}	Επαναφέρθηκε: {steps}
+	unknown error	άγνωστο σφάλμα
+	The actions here ask for an administrator password and change the system outside CFA4.	Οι ενέργειες εδώ ζητούν κωδικό διαχειριστή και αλλάζουν το σύστημα εκτός CFA4.
+	Check All	Έλεγχος όλων
+	Check failed: {error}	Ο έλεγχος απέτυχε: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Αυτή η έκδοση δεν μπορεί να κάνει αλλαγές (λείπει: {missing}). Οι έλεγχοι εκτελούνται κανονικά.
+	Components	Στοιχεία
+	Log	Αρχείο καταγραφής
+	No system change was made by CFA4 yet.	Το CFA4 δεν έχει αλλάξει ακόμη το σύστημα.
+	State: {state}	Κατάσταση: {state}
+	Plan…	Σχέδιο…
+	Run Undo…	Εκτέλεση αναίρεσης…
+	Apply…	Εφαρμογή…
+	Undo…	Αναίρεση…
+	Undo plan	Σχέδιο αναίρεσης
+	Plan	Σχέδιο
+	Nothing to do.	Τίποτα για να γίνει.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Μια GPU ή NPU χρειάζεται ομάδα ή οδηγό: άνοιγμα Ρυθμίσεων συστήματος (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Εγκαταστήστε τον οδηγό VA-API ή διορθώστε την πρόσβαση στη GPU: Ρυθμίσεις συστήματος (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Μια GPU ή NPU δεν ανοίγει: λείπει συμμετοχή σε ομάδα (Ρυθμίσεις συστήματος (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	Το CFA4 δεν εγκαθιστά οδηγούς κατασκευαστών GPU. Η συμμετοχή σε ομάδες και ο οδηγός VA-API διορθώνονται στις Ρυθμίσεις συστήματος (root).
+	CPU	CPU
+	Decoded frames: {budget}	Αποκωδικοποιημένα καρέ: {budget}
+	Diagnostics	Διαγνωστικά
+	Drivers	Οδηγοί
+	Every job runs here	Κάθε εργασία εκτελείται εδώ
+	Hardware Overview…	Επισκόπηση υλικού…
+	Kernel driver: {driver}	Οδηγός πυρήνα: {driver}
+	Log out and in again for the GPU group to take effect.	Αποσυνδεθείτε και συνδεθείτε ξανά για να ισχύσει η ομάδα της GPU.
+	No GPU or NPU: everything runs on the CPU.	Καμία GPU ή NPU: όλα εκτελούνται στη CPU.
+	No audio output: playback is silent.	Καμία έξοδος ήχου: η αναπαραγωγή είναι βουβή.
+	No component.	Κανένα στοιχείο.
+	No control surface connected.	Δεν έχει συνδεθεί επιφάνεια ελέγχου.
+	No device found.	Δεν βρέθηκε συσκευή.
+	No hardware decoder ({reason}).	Κανένας αποκωδικοποιητής υλικού ({reason}).
+	No kernel driver is bound to this device.	Κανένας οδηγός πυρήνα δεν είναι δεμένος σε αυτή τη συσκευή.
+	Nothing to report.	Τίποτα για αναφορά.
+	Open…	Άνοιγμα…
+	Overview	Επισκόπηση
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Μόνο ανάγνωση: η κατάσταση του υλικού αυτού του υπολογιστή με μια ματιά. Κάθε γραμμή ανοίγει τη δική της σελίδα.
+	Software decoding only	Μόνο αποκωδικοποίηση λογισμικού
+	The processor	Ο επεξεργαστής
+	{count} device(s) connected	{count} συνδεδεμένες συσκευές
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} έξοδοι, {inputs} είσοδοι
+	no driver	χωρίς οδηγό
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 εικονοστοιχείο οθόνης παρακολούθησης = {n} εικονοστοιχεία οθόνης
+	Auto-save	Αυτόματη αποθήκευση
+	CFA4 keeps none of its files here.	Το CFA4 δεν κρατά εδώ κανένα αρχείο του.
+	CFA4 warns below {size} free.	Το CFA4 προειδοποιεί κάτω από {size} ελεύθερα.
+	CFA4's own display settings are on the Color page.	Οι ρυθμίσεις προβολής του ίδιου του CFA4 βρίσκονται στη σελίδα Χρώμα.
+	Color management	Διαχείριση χρωμάτων
+	Display {n}	Οθόνη {n}
+	Displays	Οθόνες
+	Displays…	Οθόνες…
+	File system	Σύστημα αρχείων
+	Free	Ελεύθερα
+	Full-screen playback	Αναπαραγωγή σε πλήρη οθόνη
+	Low on space: {free} free on {root}.	Λίγος χώρος: {free} ελεύθερα στο {root}.
+	Manufacturer	Κατασκευαστής
+	Media cache	Κρυφή μνήμη πολυμέσων
+	Media cache database	Βάση δεδομένων κρυφής μνήμης πολυμέσων
+	Monitor pixels	Εικονοστοιχεία παρακολούθησης
+	Mount point	Σημείο προσάρτησης
+	No file system found.	Δεν βρέθηκε σύστημα αρχείων.
+	Not known	Άγνωστο
+	Open project	Ανοιχτό έργο
+	Physical size	Φυσικό μέγεθος
+	Pixel density	Πυκνότητα εικονοστοιχείων
+	Primary	Κύρια
+	Read-only	Μόνο για ανάγνωση
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Μόνο για ανάγνωση: οι οθόνες που αναφέρει το σύστημα. Το CFA4 δεν αλλάζει εδώ καμία ρύθμιση προβολής.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Μόνο για ανάγνωση: τα προσαρτημένα συστήματα αρχείων και πού κρατά το CFA4 τα αρχεία του. Το CFA4 δεν αλλάζει τίποτα στους δίσκους εδώ.
+	Reading the displays failed: {error}	Η ανάγνωση των οθονών απέτυχε: {error}
+	Reading the mounted file systems failed: {error}	Η ανάγνωση των προσαρτημένων συστημάτων αρχείων απέτυχε: {error}
+	Refresh rate	Ρυθμός ανανέωσης
+	Resolution	Ανάλυση
+	Serial number	Σειριακός αριθμός
+	Smaller than {w} × {h}	Μικρότερη από {w} × {h}
+	Storage Devices	Συσκευές αποθήκευσης
+	Storage Devices…	Συσκευές αποθήκευσης…
+	Suitable	Κατάλληλη
+	The display is gone.	Η οθόνη δεν είναι πλέον συνδεδεμένη.
+	The file system is gone.	Το σύστημα αρχείων δεν είναι πλέον προσαρτημένο.
+	The media cache disk is read-only.	Ο δίσκος της κρυφής μνήμης πολυμέσων είναι μόνο για ανάγνωση.
+	The system reports no display.	Το σύστημα δεν αναφέρει καμία οθόνη.
+	This file system is read-only: CFA4 cannot write its files here.	Αυτό το σύστημα αρχείων είναι μόνο για ανάγνωση: το CFA4 δεν μπορεί να γράψει εδώ τα αρχεία του.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Η θέση της κρυφής μνήμης πολυμέσων και το μέγιστο μέγεθός της ορίζονται στη σελίδα Κρυφή μνήμη πολυμέσων.
+	read-only	μόνο για ανάγνωση
+	{count} display(s) found	Βρέθηκαν οθόνες: {count}
+	{count} display(s), primary: {name}	Οθόνες: {count}, κύρια: {name}
+	{count} file system(s)	Συστήματα αρχείων: {count}
+	{count} file system(s) found	Βρέθηκαν συστήματα αρχείων: {count}
+	{free} free on the media cache disk	{free} ελεύθερα στον δίσκο της κρυφής μνήμης πολυμέσων
+	{size} free	{size} ελεύθερα
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Αυτόματα: η οθόνη όπου βρίσκεται το παράθυρο. Μια μη συνδεδεμένη οθόνη μετρά ως Αυτόματα.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Αυτόματα: {gb} GB ή {percent} % του δίσκου, όποιο είναι μεγαλύτερο.
+	Full-screen playback display:	Οθόνη αναπαραγωγής σε πλήρη οθόνη:
+	Warn when free space is below:	Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από:
+	{name} (not connected)	{name} (μη συνδεδεμένη)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Πίσω
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	Το CFA4 δεν εγγράφει ακόμη από κάμερες: η εγγραφή θα έρθει με το Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	Το CFA4 δεν εισάγει τίποτα μόνο του: επιλέξτε τα κλιπ στο Πρόγραμμα περιήγησης πολυμέσων.
+	Camera clips (CLIP)	Κλιπ κάμερας (CLIP)
+	Camera folders	Φάκελοι κάμερας
+	Cameras & Card Readers	Κάμερες και αναγνώστες καρτών
+	Cameras & Card Readers…	Κάμερες και αναγνώστες καρτών…
+	External	Εξωτερική
+	Front	Μπροστά
+	No camera, capture card or camera card found.	Δεν βρέθηκε κάμερα, κάρτα λήψης ή κάρτα κάμερας.
+	Open in Media Browser	Άνοιγμα στο Πρόγραμμα περιήγησης πολυμέσων
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Φωτογραφική και βιντεοκάμερα (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Μόνο για ανάγνωση: οι κάμερες και οι κάρτες λήψης που αναφέρει το σύστημα και οι συνδεδεμένες κάρτες κάμερας. Το CFA4 δεν ανοίγει εδώ καμία κάμερα.
+	Reading the cameras failed: {error}	Η ανάγνωση των καμερών απέτυχε: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Η συσκευή δεν είναι πλέον συνδεδεμένη.
+	The system reports no format.	Το σύστημα δεν αναφέρει καμία μορφή.
+	{cameras} camera(s), {cards} camera card(s)	Κάμερες: {cameras}, κάρτες κάμερας: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Βρέθηκαν κάμερες: {cameras}, κάρτες κάμερας: {cards}
+	{cards} camera card(s) found	Βρέθηκαν κάρτες κάμερας: {cards}
+	{count} clip or photo file(s), {size}	Αρχεία κλιπ ή φωτογραφιών: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Αερογράφος
+	Buttons	Κουμπιά
+	Drawing Tablets	Ταμπλέτες σχεδίασης
+	Drawing Tablets…	Ταμπλέτες σχεδίασης…
+	Eraser	Γόμα
+	Hover	Αιώρηση
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Συσκευές MIDI και ελέγχου
+	MIDI & Control Devices…	Συσκευές MIDI και ελέγχου…
+	MIDI Timecode input	Είσοδος χρονοκώδικα MIDI
+	MIDI Timecode output	Έξοδος χρονοκώδικα MIDI
+	MIDI controller	Ελεγκτής MIDI
+	No MIDI or control device found.	Δεν βρέθηκε συσκευή MIDI ή ελέγχου.
+	No drawing tablet found.	Δεν βρέθηκε ταμπλέτα σχεδίασης.
+	Pen	Γραφίδα
+	Pressure	Πίεση
+	Puck (tablet mouse)	Puck (ποντίκι ταμπλέτας)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Μόνο για ανάγνωση: οι ελεγκτές MIDI, οι συσκευές jog/shuttle και οι θύρες χρονοκώδικα MIDI που βρήκε το CFA4. Ρυθμίζονται στις σελίδες Επιφάνειες ελέγχου και Συγχρονισμός χρονοκώδικα.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Μόνο για ανάγνωση: οι γραφίδες, οι αερογράφοι και τα ποντίκια ταμπλέτας που αναφέρει το σύστημα. Στο Wayland μια ταμπλέτα μερικές φορές εμφανίζεται μόνο αφού την αγγίξει πρώτα η γραφίδα.
+	Reading the input devices failed: {error}	Η ανάγνωση των συσκευών εισόδου απέτυχε: {error}
+	Receives	Λαμβάνει
+	Seat	Θέση
+	Sends	Στέλνει
+	System ID	Αναγνωριστικό συστήματος
+	Tangential pressure	Εφαπτομενική πίεση
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Η καμπύλη πίεσης και τα κουμπιά της γραφίδας είναι ρυθμίσεις συστήματος. Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη γραφίδα, οπότε εδώ δεν υπάρχει τίποτα να ρυθμιστεί.
+	This device is set up on its own page.	Αυτή η συσκευή ρυθμίζεται στη δική της σελίδα.
+	Tilt (X/Y)	Κλίση (X/Y)
+	Timecode Sync…	Συγχρονισμός χρονοκώδικα…
+	USB ID	Αναγνωριστικό USB
+	{count} control device(s) found	Βρέθηκαν συσκευές ελέγχου: {count}
+	{count} tablet device(s)	Συσκευές ταμπλέτας: {count}
+	{count} tablet device(s) found	Βρέθηκαν συσκευές ταμπλέτας: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Τοποθετήθηκε κάρτα κάμερας: {name}
+	Nothing	Τίποτα
+	Notify	Ειδοποίηση
+	Open the Media Browser	Άνοιγμα του προγράμματος περιήγησης πολυμέσων
+	When a camera card is inserted:	Όταν τοποθετείται κάρτα κάμερας:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Διαθέσιμο ως αρχεία
+	No access	Χωρίς πρόσβαση
+	No access to {name}	Χωρίς πρόσβαση στο {name}
+	Product	Προϊόν
+	Protocol	Πρωτόκολλο
+	Reading the USB devices failed: {error}	Η ανάγνωση των συσκευών USB απέτυχε: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν το προσάρτησε ως αρχεία· στα περιβάλλοντα που βασίζονται στο GNOME, το άνοιγμα της διαχείρισης αρχείων το προσαρτά.
+	USB camera / phone (PTP/MTP)	Κάμερα / τηλέφωνο USB (PTP/MTP)
+	USB device {id}	Συσκευή USB {id}
+	USB ids	Αναγνωριστικά USB
+	User access	Πρόσβαση χρήστη
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Δεν έχετε πρόσβαση στο {node}. Ο κανόνας udev που τη δίνει έρχεται με το πακέτο {package} της διανομής· μετά την εγκατάσταση, αποσυνδέστε τη συσκευή και συνδέστε την ξανά.
+	{count} USB camera(s) or phone(s) found	Βρέθηκαν κάμερες ή τηλέφωνα USB: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Με βάση αναφορές χρηστών, όχι μέτρηση αυτής ακριβώς της κάρτας.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	Το CFA4 δεν το εγκαθιστά. Είναι λειτουργική μονάδα πυρήνα GPL-2.0-only μόνο για NVIDIA, που αλλάζει την εκκίνηση.
+	Experimental	Πειραματικό
+	GPU Unlock (information)	GPU Unlock (πληροφορίες)
+	GPU Unlock datasheet on System Settings (root)…	Φύλλο δεδομένων GPU Unlock στις Ρυθμίσεις συστήματος (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Αποκλεισμένο από το υλικό
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU φορητού: το ξεκλείδωμα μπορεί να χαθεί όταν ο υπολογιστής απενεργοποιεί τη GPU σε αδράνεια.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Δεν βρέθηκε GPU NVIDIA.
+	Not supported	Δεν υποστηρίζεται
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Δεν υπάρχει σε καμία λίστα του αρχικού έργου. Οι επαγγελματικές κάρτες (σειρά RTX A, κέντρα δεδομένων) λειτουργούν ήδη με πλήρη ταχύτητα τανυστών: δεν υπάρχει κάτι να ξεκλειδωθεί.
+	Partly works, not installable	Λειτουργεί εν μέρει, δεν εγκαθίσταται
+	Reported	Αναφερθέν
+	Snapshot of {date}: {sources}	Στιγμιότυπο της {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Πηγή: {project} {version}, commit {commit}, άδεια {license}
+	The module accepts this card, but there is no measurement or report.	Η λειτουργική μονάδα δέχεται αυτήν την κάρτα, αλλά δεν υπάρχει μέτρηση ή αναφορά.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Το αρχικό έργο το επιτρέπει μόνο με δικό του διακόπτη ({switch}) και την ακριβή διεύθυνση PCI της κάρτας.
+	The upstream measured this exact card, stock and unlocked.	Το αρχικό έργο μέτρησε αυτήν ακριβώς την κάρτα, εργοστασιακή και ξεκλειδωμένη.
+	Untested	Μη δοκιμασμένο
+	Upstream installation guides:	Οδηγοί εγκατάστασης του αρχικού έργου:
+	Upstream measurement	Μέτρηση του αρχικού έργου
+	Watch list (not installable):	Λίστα παρακολούθησης (δεν εγκαθίσταται):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Διαμόρφωση καναλιών
+	Default Input {name} is not connected: recording from the system default.	Η προεπιλεγμένη είσοδος {name} δεν είναι συνδεδεμένη: γίνεται εγγραφή από την προεπιλογή του συστήματος.
+	Input	Είσοδος
+	Input level: peak {peak}, RMS {rms}	Στάθμη εισόδου: κορυφή {peak}, RMS {rms}
+	Last detected: {time}	Τελευταίος εντοπισμός: {time}
+	Measuring {name} for 3 seconds…	Μέτρηση του {name} για 3 δευτερόλεπτα…
+	More than two output channels	Περισσότερα από δύο κανάλια εξόδου
+	No audio device found: playback is silent.	Δεν βρέθηκε συσκευή ήχου: η αναπαραγωγή είναι σιωπηλή.
+	No connected device to test.	Δεν υπάρχει συνδεδεμένη συσκευή για δοκιμή.
+	None found	Δεν βρέθηκε καμία
+	Not connected now. The setting is kept; the system default plays until it is back.	Δεν είναι συνδεδεμένη τώρα. Η ρύθμιση διατηρείται· μέχρι να επιστρέψει, παίζει η προεπιλογή του συστήματος.
+	Playback at 48 kHz, stereo, float	Αναπαραγωγή στα 48 kHz, στερεοφωνικά, κινητής υποδιαστολής
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Η αναπαραγωγή ακολουθεί τη συχνότητα δειγματοληψίας του μέσου· η προσωρινή μνήμη ακολουθεί τον διακομιστή ήχου.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Τόνος 1 kHz στα −18 dBFS στο {name}: αριστερό στην έξοδο {l}, μετά δεξί στην έξοδο {r}.
+	Preferred format	Προτιμώμενη μορφή
+	PulseAudio fallback (PipeWire cannot start here)	Εφεδρικό PulseAudio (το PipeWire δεν μπορεί να ξεκινήσει εδώ)
+	Reading the audio devices failed: {error}	Η ανάγνωση των συσκευών ήχου απέτυχε: {error}
+	Recording	Εγγραφή
+	Sample formats	Μορφές δειγμάτων
+	Sample rate	Συχνότητα δειγματοληψίας
+	Sound server: {server}	Διακομιστής ήχου: {server}
+	Stop playback to test a device.	Σταματήστε την αναπαραγωγή για να δοκιμάσετε μια συσκευή.
+	Test Audio Device	Δοκιμή συσκευής ήχου
+	The device could not be opened.	Δεν ήταν δυνατό το άνοιγμα της συσκευής.
+	The device does not record float samples.	Η συσκευή δεν εγγράφει δείγματα κινητής υποδιαστολής.
+	The device does not take 48 kHz float.	Η συσκευή δεν δέχεται 48 kHz κινητής υποδιαστολής.
+	The test failed: {error}	Η δοκιμή απέτυχε: {error}
+	offline	μη συνδεδεμένη
+	system default	προεπιλογή συστήματος
+	used by CFA4	χρησιμοποιείται από το CFA4
+	{name} is not connected: the system default is used.	Το {name} δεν είναι συνδεδεμένο: χρησιμοποιείται η προεπιλογή του συστήματος.
+	{outputs} output(s), {inputs} input(s) found	Βρέθηκαν {outputs} έξοδοι, {inputs} είσοδοι
+# CFA4-SETTINGS-HW-008 N
+	Available	Διαθέσιμη
+	Compressed RAM (zram)	Συμπιεσμένη RAM (zram)
+	Could not be read	Δεν ήταν δυνατή η ανάγνωση
+	Decoded frames held by CFA4	Αποκωδικοποιημένα καρέ που κρατά το CFA4
+	Memory limit (control group)	Όριο μνήμης (ομάδα ελέγχου)
+	Reading the memory failed: {error}	Η ανάγνωση της μνήμης απέτυχε: {error}
+	System memory	Μνήμη συστήματος
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Η κρυφή μνήμη καρέ ({budget}) είναι μεγαλύτερη από το όριο μνήμης της ομάδας ελέγχου του CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Η κρυφή μνήμη καρέ ({budget}) είναι πάνω από το μισό της διαθέσιμης μνήμης ({available}).
+	Total	Σύνολο
+	{free} free of {total}	{free} ελεύθερα από {total}
+	{stored} stored	{stored} αποθηκευμένα
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} διαθέσιμα· κρυφή μνήμη καρέ {budget}
+	{used} of {budget}	{used} από {budget}
+	3D Assets	Στοιχεία 3D
+	3D Assets…	Στοιχεία 3D…
+	3D Tools	Εργαλεία 3D
+	Route:	Διαδρομή:
+	Check Files	Έλεγχος αρχείων
+	Relink…	Επανασύνδεση…
+	Import 3D Asset	Εισαγωγή στοιχείου 3D
+	Relink 3D Asset	Επανασύνδεση στοιχείου 3D
+	Up to date	Ενημερωμένο
+	Changed since import	Άλλαξε μετά την εισαγωγή
+	File not found	Το αρχείο δεν βρέθηκε
+	A dependency is missing	Λείπει μια εξάρτηση
+	Path not allowed	Η διαδρομή δεν επιτρέπεται
+	Cannot be read	Δεν είναι δυνατή η ανάγνωση
+	missing	λείπει
+	The 3D asset was removed.	Το στοιχείο 3D αφαιρέθηκε.
+	The 3D asset was imported.	Το στοιχείο 3D εισήχθη.
+	Clip Black	Αποκοπή μαύρου
+	Clip White	Αποκοπή λευκού
+	Foreground Level	Επίπεδο προσκηνίου
+	Foreground Recovery	Ανάκτηση προσκηνίου
+	Spill Compensation	Αντιστάθμιση διαρροής
+	Translucent Screen Key	Ημιδιαφανές κλειδί οθόνης

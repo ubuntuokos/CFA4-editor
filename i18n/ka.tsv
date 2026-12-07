@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see ka.tsv.attribution.
 
+	Inner/Outer Matte	შიდა/გარე მატი
+	Inner Matte	შიდა მატი
+	Outer Matte	გარე მატი
+	Sample Radius	ნიმუშის რადიუსი
 	'{name}' already exists. Replace it?	„{name}“ უკვე არსებობს. ჩანაცვლდეს?
 	AAC	AAC
 	AAF…	AAF…
@@ -5008,6 +5012,8 @@ export.summary	Low	დაბალი
 	Trail	კვალი
 	Use gestures in the window	ჟესტები ფანჯარაში
 	DVD-Video folder (VIDEO_TS)	DVD-Video საქაღალდე (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc საქაღალდე (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc საქაღალდე
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video საქაღალდე (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 ანამორფული, 6 Mbps, GOP 15, AC-3 192 kbps, თავები მიმდევრობის თავის მარკერებიდან
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5168,8 +5174,372 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	Difference Matte	სხვაობის მატი
+	Clean Plate	სუფთა ფონი
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, სტერეო 1-ბიტიანი DSD 2,8224 MHz-ზე (SACD სიხშირე)
 	Pulldown (3:2)	პულდაუნი (3:2)
 	Soft (23.976 fps film)	რბილი (23,976 კ/წმ ფილმი)
+	DVD menu	DVD მენიუ
+	Menu title	მენიუს სათაური
+	Chapter menu	თავების მენიუ
+	System	სისტემა
+	Locations	მდებარეობები
+	External Programs	გარე პროგრამები
+	Projects start in	პროექტები იხსნება აქ
+	Projects folder	პროექტების საქაღალდე
+	Import starts in	იმპორტი იწყება აქ
+	Import folder	იმპორტის საქაღალდე
+	Export starts in	ექსპორტი იწყება აქ
+	Export folder	ექსპორტის საქაღალდე
+	Capture folder	ჩაწერის საქაღალდე
+	Temporary files folder	დროებითი ფაილების საქაღალდე
+	Last used folder	ბოლოს გამოყენებული საქაღალდე
+	Pinned folder	მიმაგრებული საქაღალდე
+	Next to the project	პროექტის გვერდით
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	ცარიელი საქაღალდე ნიშნავს ნაგულისხმევს: ჩანაწერებისთვის პროექტის გვერდით, დროებითი ფაილებისთვის ქეშის საქაღალდე.
+	Image editor	გამოსახულების რედაქტორი
+	Audio editor	აუდიორედაქტორი
+	Animation editor	ანიმაციის რედაქტორი
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	„ორიგინალის რედაქტირება“ ფაილს მისი ტიპის პროგრამით ხსნის. ცარიელი გზა ნიშნავს სისტემის ნაგულისხმევ პროგრამას.
+	System default	სისტემის ნაგულისხმევი
+	Find in PATH	ძიება PATH-ში
+	Choose a program	პროგრამის არჩევა
+	Not found	ვერ მოიძებნა
+	Found	ნაპოვნია
+	This folder does not exist; the dialog starts in its own folder.	ეს საქაღალდე არ არსებობს; დიალოგი თავის საქაღალდეში იწყება.
+	Project Defaults	პროექტის ნაგულისხმევი პარამეტრები
+	New sequence preset	ახალი თანმიმდევრობის პრესეტი
+	Audio sample rate (Hz)	აუდიოს სემპლირების სიხშირე (Hz)
+	Master channels	მთავარი არხები
+	Video tracks	ვიდეო ტრეკები
+	Audio tracks	აუდიო ტრეკები
+	Preview codec	გადახედვის კოდეკი
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	ახალი თანმიმდევრობა ამ მნიშვნელობებით იწყება. არსებული თანმიმდევრობები და გახსნილი პროექტის ფაილები არ იცვლება.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	სისტემის პარამეტრები (root)
+	System Settings (root)…	სისტემის პარამეტრები (root)…
+	GPU access	GPU-ზე წვდომა
+	VA-API drivers	VA-API დრაივერები
+	NPU driver	NPU დრაივერი
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	შეგიძლიათ თუ არა ყველა GPU და NPU მოწყობილობის კვანძის გახსნა. გასწორება დაგამატებთ აკლებულ ჯგუფში (render, video); შემდეგ გამოდით და ხელახლა შედით.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel და AMD GPU-ების აპარატული ვიდეოს დეკოდირების დრაივერი (Ubuntu-ს პაკეტები). NVIDIA-ზე საჭირო არაა, იქ NVDEC დეკოდირებს.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	არის თუ არა NPU-ს ბირთვის მოდული და მიკროპროგრამა. მხოლოდ შემოწმება: CFA4 გაჩვენებთ, რა უნდა დააყენოთ.
+	Not needed	საჭირო არაა
+	Waiting for logout	ელოდება გამოსვლას
+	Undo: {command}	გაუქმება: {command}
+	The engine sent no plan.	ძრავამ გეგმა არ გამოგზავნა.
+	Plan failed: {error}	გეგმა ვერ შედგა: {error}
+	Waiting for the administrator password…	ადმინისტრატორის პაროლის მოლოდინი…
+	Done.	მზადაა.
+	Log out and in again for the change to take effect.	გამოდით და ხელახლა შედით, რომ ცვლილება ამოქმედდეს.
+	Cancelled: nothing was changed.	გაუქმდა: არაფერი შეცვლილა.
+	Failed: {error}	ვერ მოხერხდა: {error}
+	Rolled back: {steps}	დაბრუნდა: {steps}
+	unknown error	უცნობი შეცდომა
+	The actions here ask for an administrator password and change the system outside CFA4.	აქ არსებული მოქმედებები ითხოვს ადმინისტრატორის პაროლს და ცვლის სისტემას CFA4-ის გარეთ.
+	Check All	ყველას შემოწმება
+	Check failed: {error}	შემოწმება ვერ მოხერხდა: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ამ ვერსიით ცვლილებები შეუძლებელია (აკლია: {missing}). შემოწმებები მაინც მუშაობს.
+	Components	კომპონენტები
+	Log	ჟურნალი
+	No system change was made by CFA4 yet.	CFA4-ს სისტემა ჯერ არ შეუცვლია.
+	State: {state}	მდგომარეობა: {state}
+	Plan…	გეგმა…
+	Run Undo…	გაუქმების გაშვება…
+	Apply…	გამოყენება…
+	Undo…	გაუქმება…
+	Undo plan	გაუქმების გეგმა
+	Plan	გეგმა
+	Nothing to do.	გასაკეთებელი არაფერია.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU-ს ან NPU-ს ჯგუფი ან დრაივერი სჭირდება: სისტემის პარამეტრების (root) გახსნა…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	დააყენეთ VA-API დრაივერი ან გაასწორეთ GPU-ზე წვდომა: სისტემის პარამეტრები (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU-ს ან NPU-ს გახსნა შეუძლებელია: აკლია ჯგუფის წევრობა (სისტემის პარამეტრები (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 არ აყენებს GPU-ს მწარმოებლის დრაივერებს. ჯგუფის წევრობა და VA-API დრაივერი სისტემის პარამეტრებში (root) სწორდება.
+	CPU	CPU
+	Decoded frames: {budget}	დეკოდირებული კადრები: {budget}
+	Diagnostics	დიაგნოსტიკა
+	Drivers	დრაივერები
+	Every job runs here	ყველა სამუშაო აქ სრულდება
+	Hardware Overview…	აპარატურის მიმოხილვა…
+	Kernel driver: {driver}	ბირთვის დრაივერი: {driver}
+	Log out and in again for the GPU group to take effect.	გამოდით და ხელახლა შედით, რომ GPU-ს ჯგუფი ამოქმედდეს.
+	No GPU or NPU: everything runs on the CPU.	არც GPU და არც NPU: ყველაფერი CPU-ზე სრულდება.
+	No audio output: playback is silent.	ხმის გამოსავალი არ არის: დაკვრა უხმოა.
+	No component.	კომპონენტი არ არის.
+	No control surface connected.	მართვის ზედაპირი არ არის მიერთებული.
+	No device found.	მოწყობილობა ვერ მოიძებნა.
+	No hardware decoder ({reason}).	აპარატული დეკოდერი არ არის ({reason}).
+	No kernel driver is bound to this device.	ამ მოწყობილობაზე ბირთვის დრაივერი არ არის მიბმული.
+	Nothing to report.	საანგარიშო არაფერია.
+	Open…	გახსნა…
+	Overview	მიმოხილვა
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	მხოლოდ წასაკითხი: ამ კომპიუტერის აპარატურის მდგომარეობა ერთი შეხედვით. თითოეული სტრიქონი თავის გვერდს ხსნის.
+	Software decoding only	მხოლოდ პროგრამული დეკოდირება
+	The processor	პროცესორი
+	{count} device(s) connected	მიერთებულია {count} მოწყობილობა
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} გამოსავალი, {inputs} შესავალი
+	no driver	დრაივერის გარეშე
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	მონიტორის 1 პიქსელი = ეკრანის {n} პიქსელი
+	Auto-save	ავტომატური შენახვა
+	CFA4 keeps none of its files here.	CFA4 აქ არცერთ თავის ფაილს არ ინახავს.
+	CFA4 warns below {size} free.	CFA4 გაფრთხილებს, როცა თავისუფალი ადგილი {size}-ზე ნაკლებია.
+	CFA4's own display settings are on the Color page.	CFA4-ის საკუთარი ეკრანის პარამეტრები „ფერის“ გვერდზეა.
+	Color management	ფერების მართვა
+	Display {n}	ეკრანი {n}
+	Displays	ეკრანები
+	Displays…	ეკრანები…
+	File system	ფაილური სისტემა
+	Free	თავისუფალი
+	Full-screen playback	სრულეკრანიანი დაკვრა
+	Low on space: {free} free on {root}.	ადგილი ცოტაა: {root}-ზე თავისუფალია {free}.
+	Manufacturer	მწარმოებელი
+	Media cache	მედიის ქეში
+	Media cache database	მედიის ქეშის მონაცემთა ბაზა
+	Monitor pixels	მონიტორის პიქსელები
+	Mount point	მიმაგრების წერტილი
+	No file system found.	ფაილური სისტემა ვერ მოიძებნა.
+	Not known	უცნობია
+	Open project	გახსნილი პროექტი
+	Physical size	ფიზიკური ზომა
+	Pixel density	პიქსელების სიმკვრივე
+	Primary	მთავარი
+	Read-only	მხოლოდ წაკითხვადი
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული ეკრანები. CFA4 აქ ეკრანის არცერთ პარამეტრს არ ცვლის.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	მხოლოდ წაკითხვადი: მიმაგრებული ფაილური სისტემები და სად ინახავს CFA4 თავის ფაილებს. CFA4 აქ დისკებზე არაფერს ცვლის.
+	Reading the displays failed: {error}	ეკრანების წაკითხვა ვერ მოხერხდა: {error}
+	Reading the mounted file systems failed: {error}	მიმაგრებული ფაილური სისტემების წაკითხვა ვერ მოხერხდა: {error}
+	Refresh rate	განახლების სიხშირე
+	Resolution	გარჩევადობა
+	Serial number	სერიული ნომერი
+	Smaller than {w} × {h}	{w} × {h}-ზე ნაკლები
+	Storage Devices	შენახვის მოწყობილობები
+	Storage Devices…	შენახვის მოწყობილობები…
+	Suitable	შესაფერისი
+	The display is gone.	ეკრანი აღარ არის დაკავშირებული.
+	The file system is gone.	ფაილური სისტემა აღარ არის მიმაგრებული.
+	The media cache disk is read-only.	მედიის ქეშის დისკი მხოლოდ წაკითხვადია.
+	The system reports no display.	სისტემა არცერთ ეკრანს არ აცნობებს.
+	This file system is read-only: CFA4 cannot write its files here.	ეს ფაილური სისტემა მხოლოდ წაკითხვადია: CFA4 აქ თავის ფაილებს ვერ ჩაწერს.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	სად არის მედიის ქეში და რამდენად შეიძლება გაიზარდოს, „მედიის ქეშის“ გვერდზე დგინდება.
+	read-only	მხოლოდ წაკითხვადი
+	{count} display(s) found	ნაპოვნია ეკრანები: {count}
+	{count} display(s), primary: {name}	ეკრანები: {count}, მთავარი: {name}
+	{count} file system(s)	ფაილური სისტემები: {count}
+	{count} file system(s) found	ნაპოვნია ფაილური სისტემები: {count}
+	{free} free on the media cache disk	მედიის ქეშის დისკზე თავისუფალია {free}
+	{size} free	თავისუფალია {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	ავტო: ეკრანი, რომელზეც ფანჯარაა. დაუკავშირებელი ეკრანი ავტოდ ითვლება.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	ავტო: {gb} GB ან დისკის {percent} %, რომელიც მეტია.
+	Full-screen playback display:	სრულეკრანიანი დაკვრის ეკრანი:
+	Warn when free space is below:	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია:
+	{name} (not connected)	{name} (არ არის დაკავშირებული)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	უკანა
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ჯერ კამერებიდან არ იწერს: ჩაწერა Live Studio-სთან ერთად მოვა.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 თავისით არაფერს აიმპორტებს: კლიპები მედიის ბრაუზერში აირჩიეთ.
+	Camera clips (CLIP)	კამერის კლიპები (CLIP)
+	Camera folders	კამერის საქაღალდეები
+	Cameras & Card Readers	კამერები და ბარათის წამკითხველები
+	Cameras & Card Readers…	კამერები და ბარათის წამკითხველები…
+	External	გარე
+	Front	წინა
+	No camera, capture card or camera card found.	კამერა, ჩამწერი დაფა ან კამერის ბარათი ვერ მოიძებნა.
+	Open in Media Browser	მედიის ბრაუზერში გახსნა
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ფოტო- და ვიდეოკამერა (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კამერები და ჩამწერი დაფები და დაკავშირებული კამერის ბარათები. CFA4 აქ არცერთ კამერას არ ხსნის.
+	Reading the cameras failed: {error}	კამერების წაკითხვა ვერ მოხერხდა: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	მოწყობილობა აღარ არის დაკავშირებული.
+	The system reports no format.	სისტემა არცერთ ფორმატს არ აცნობებს.
+	{cameras} camera(s), {cards} camera card(s)	კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	ნაპოვნია კამერები: {cameras}, კამერის ბარათები: {cards}
+	{cards} camera card(s) found	ნაპოვნია კამერის ბარათები: {cards}
+	{count} clip or photo file(s), {size}	კლიპის ან ფოტოს ფაილები: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	აეროგრაფი
+	Buttons	ღილაკები
+	Drawing Tablets	სახატავი პლანშეტები
+	Drawing Tablets…	სახატავი პლანშეტები…
+	Eraser	საშლელი
+	Hover	ზემოთ შეჩერება
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI და სამართავი მოწყობილობები
+	MIDI & Control Devices…	MIDI და სამართავი მოწყობილობები…
+	MIDI Timecode input	MIDI დროის კოდის შესასვლელი
+	MIDI Timecode output	MIDI დროის კოდის გამოსასვლელი
+	MIDI controller	MIDI კონტროლერი
+	No MIDI or control device found.	MIDI ან სამართავი მოწყობილობა ვერ მოიძებნა.
+	No drawing tablet found.	სახატავი პლანშეტი ვერ მოიძებნა.
+	Pen	კალამი
+	Pressure	წნევა
+	Puck (tablet mouse)	Puck (პლანშეტის თაგვი)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	მხოლოდ წაკითხვადი: CFA4-ის მიერ ნაპოვნი MIDI კონტროლერები, jog/shuttle მოწყობილობები და MIDI დროის კოდის პორტები. ისინი „სამართავი ზედაპირების“ და „დროის კოდის სინქრონიზაციის“ გვერდებზე დგინდება.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	მხოლოდ წაკითხვადი: სისტემის მიერ მოწოდებული კალმები, აეროგრაფები და პლანშეტის თაგვები. Wayland-ში პლანშეტი ზოგჯერ მხოლოდ კალმის პირველი შეხების შემდეგ ჩნდება.
+	Reading the input devices failed: {error}	შეყვანის მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	Receives	იღებს
+	Seat	ადგილი
+	Sends	აგზავნის
+	System ID	სისტემის ID
+	Tangential pressure	ტანგენციალური წნევა
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	წნევის მრუდი და კალმის ღილაკები სისტემის პარამეტრებია. CFA4-ის არცერთი ფუნქცია ჯერ კალამს არ იყენებს, ამიტომ აქ დასაყენებელი არაფერია.
+	This device is set up on its own page.	ეს მოწყობილობა საკუთარ გვერდზე დგინდება.
+	Tilt (X/Y)	დახრა (X/Y)
+	Timecode Sync…	დროის კოდის სინქრონიზაცია…
+	USB ID	USB ID
+	{count} control device(s) found	ნაპოვნია სამართავი მოწყობილობები: {count}
+	{count} tablet device(s)	პლანშეტის მოწყობილობები: {count}
+	{count} tablet device(s) found	ნაპოვნია პლანშეტის მოწყობილობები: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	ჩაიდო კამერის ბარათი: {name}
+	Nothing	არაფერი
+	Notify	შეტყობინება
+	Open the Media Browser	მედიის ბრაუზერის გახსნა
+	When a camera card is inserted:	კამერის ბარათის ჩადებისას:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ხელმისაწვდომია ფაილებად
+	No access	წვდომა არ არის
+	No access to {name}	წვდომა არ არის: {name}
+	Product	პროდუქტი
+	Protocol	პროტოკოლი
+	Reading the USB devices failed: {error}	USB მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე მას ფაილების მმართველის გახსნა მიამაგრებს.
+	USB camera / phone (PTP/MTP)	USB კამერა / ტელეფონი (PTP/MTP)
+	USB device {id}	USB მოწყობილობა {id}
+	USB ids	USB იდენტიფიკატორები
+	User access	მომხმარებლის წვდომა
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node}-ზე წვდომა არ გაქვთ. მის მიმცემ udev წესს დისტრიბუტივის {package} პაკეტი მოიცავს; დაყენების შემდეგ გამოაერთეთ მოწყობილობა და ხელახლა შეაერთეთ.
+	{count} USB camera(s) or phone(s) found	ნაპოვნია USB კამერები ან ტელეფონები: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	მომხმარებელთა მოხსენებების საფუძველზე, და არა ზუსტად ამ ბარათის გაზომვით.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ამას არ აყენებს. ეს არის სისტემის ჩატვირთვის შემცვლელი, მხოლოდ NVIDIA-სთვის განკუთვნილი GPL-2.0-only ბირთვის მოდული.
+	Experimental	ექსპერიმენტული
+	GPU Unlock (information)	GPU Unlock (ინფორმაცია)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-ის მონაცემთა ფურცელი სისტემის პარამეტრებში (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	დაბლოკილია აპარატურით
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ლეპტოპის GPU: განბლოკვა შეიძლება დაიკარგოს, როცა კომპიუტერი უმოქმედობისას GPU-ს გამორთავს.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU ვერ მოიძებნა.
+	Not supported	არ არის მხარდაჭერილი
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	არ არის საწყისი პროექტის არცერთ სიაში. პროფესიული ბარათები (RTX A სერია, მონაცემთა ცენტრები) უკვე სრული ტენზორული სიჩქარით მუშაობს: განსაბლოკი არაფერია.
+	Partly works, not installable	ნაწილობრივ მუშაობს, ვერ დაყენდება
+	Reported	მოხსენებული
+	Snapshot of {date}: {sources}	სურათი {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	წყარო: {project} {version}, commit {commit}, ლიცენზია {license}
+	The module accepts this card, but there is no measurement or report.	მოდული ამ ბარათს იღებს, მაგრამ გაზომვა ან მოხსენება არ არსებობს.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	საწყისი პროექტი ამას მხოლოდ საკუთარი გადამრთველით ({switch}) და ბარათის ზუსტი PCI მისამართით უშვებს.
+	The upstream measured this exact card, stock and unlocked.	საწყისმა პროექტმა ზუსტად ეს ბარათი გაზომა, ქარხნულ და განბლოკილ მდგომარეობაში.
+	Untested	შეუმოწმებელი
+	Upstream installation guides:	საწყისი პროექტის დაყენების ინსტრუქციები:
+	Upstream measurement	საწყისი პროექტის გაზომვა
+	Watch list (not installable):	სათვალთვალო სია (ვერ დაყენდება):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	არხების კონფიგურაცია
+	Default Input {name} is not connected: recording from the system default.	ნაგულისხმევი შესასვლელი {name} არ არის მიერთებული: ჩაწერა მიმდინარეობს სისტემის ნაგულისხმევიდან.
+	Input	შესასვლელი
+	Input level: peak {peak}, RMS {rms}	შესასვლელის დონე: პიკი {peak}, RMS {rms}
+	Last detected: {time}	ბოლოს აღმოჩენილი: {time}
+	Measuring {name} for 3 seconds…	{name}-ის გაზომვა 3 წამის განმავლობაში…
+	More than two output channels	ორზე მეტი გამოსასვლელი არხი
+	No audio device found: playback is silent.	აუდიო მოწყობილობა ვერ მოიძებნა: დაკვრა უხმოა.
+	No connected device to test.	სატესტოდ მიერთებული მოწყობილობა არ არის.
+	None found	ვერ მოიძებნა
+	Not connected now. The setting is kept; the system default plays until it is back.	ახლა არ არის მიერთებული. პარამეტრი შენარჩუნდება; დაბრუნებამდე უკრავს სისტემის ნაგულისხმევი.
+	Playback at 48 kHz, stereo, float	დაკვრა 48 kHz-ზე, სტერეო, მცურავი წერტილით
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	დაკვრა მედიის დისკრეტიზაციის სიხშირით მიმდინარეობს; ბუფერი ხმის სერვერს მიჰყვება.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz ტონი −18 dBFS-ზე {name}-ზე: მარცხენა გამოსასვლელ {l}-ზე, შემდეგ მარჯვენა გამოსასვლელ {r}-ზე.
+	Preferred format	სასურველი ფორმატი
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio სარეზერვო (PipeWire აქ ვერ ეშვება)
+	Reading the audio devices failed: {error}	აუდიო მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
+	Recording	ჩაწერა
+	Sample formats	ნიმუშის ფორმატები
+	Sample rate	დისკრეტიზაციის სიხშირე
+	Sound server: {server}	ხმის სერვერი: {server}
+	Stop playback to test a device.	მოწყობილობის შესამოწმებლად შეაჩერეთ დაკვრა.
+	Test Audio Device	აუდიო მოწყობილობის შემოწმება
+	The device could not be opened.	მოწყობილობის გახსნა ვერ მოხერხდა.
+	The device does not record float samples.	მოწყობილობა არ იწერს მცურავი წერტილის ნიმუშებს.
+	The device does not take 48 kHz float.	მოწყობილობა არ იღებს 48 kHz მცურავ წერტილს.
+	The test failed: {error}	შემოწმება ვერ მოხერხდა: {error}
+	offline	არ არის მიერთებული
+	system default	სისტემის ნაგულისხმევი
+	used by CFA4	იყენებს CFA4
+	{name} is not connected: the system default is used.	{name} არ არის მიერთებული: გამოიყენება სისტემის ნაგულისხმევი.
+	{outputs} output(s), {inputs} input(s) found	ნაპოვნია {outputs} გამოსასვლელი, {inputs} შესასვლელი
+# CFA4-SETTINGS-HW-008 N
+	Available	ხელმისაწვდომი
+	Compressed RAM (zram)	შეკუმშული RAM (zram)
+	Could not be read	წაკითხვა ვერ მოხერხდა
+	Decoded frames held by CFA4	CFA4-ის მიერ შენახული დეკოდირებული კადრები
+	Memory limit (control group)	მეხსიერების ლიმიტი (საკონტროლო ჯგუფი)
+	Reading the memory failed: {error}	მეხსიერების წაკითხვა ვერ მოხერხდა: {error}
+	System memory	სისტემური მეხსიერება
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	კადრების ქეში ({budget}) აღემატება CFA4-ის საკონტროლო ჯგუფის მეხსიერების ლიმიტს ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	კადრების ქეში ({budget}) ხელმისაწვდომი მეხსიერების ({available}) ნახევარზე მეტია.
+	Total	სულ
+	{free} free of {total}	{free} თავისუფალი {total}-დან
+	{stored} stored	{stored} შენახული
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} ხელმისაწვდომი; კადრების ქეში {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D რესურსები
+	3D Assets…	3D რესურსები…
+	3D Tools	3D ხელსაწყოები
+	Route:	მარშრუტი:
+	Check Files	ფაილების შემოწმება
+	Relink…	ხელახლა დაკავშირება…
+	Import 3D Asset	3D რესურსის იმპორტი
+	Relink 3D Asset	3D რესურსის ხელახლა დაკავშირება
+	Up to date	განახლებულია
+	Changed since import	შეიცვალა იმპორტის შემდეგ
+	File not found	ფაილი ვერ მოიძებნა
+	A dependency is missing	დამოკიდებულება აკლია
+	Path not allowed	გზა დაუშვებელია
+	Cannot be read	წაკითხვა შეუძლებელია
+	missing	აკლია
+	The 3D asset was removed.	3D რესურსი წაიშალა.
+	The 3D asset was imported.	3D რესურსი შემოვიდა.
+	Clip Black	შავის შეკვეცა
+	Clip White	თეთრის შეკვეცა
+	Foreground Level	წინა პლანის დონე
+	Foreground Recovery	წინა პლანის აღდგენა
+	Spill Compensation	გაფანტვის კომპენსაცია
+	Translucent Screen Key	გამჭვირვალე ეკრანის გასაღები

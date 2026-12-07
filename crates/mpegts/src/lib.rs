@@ -25,7 +25,7 @@ mod es;
 pub use es::{FrameInfo, frame_bytes, frame_info};
 mod mux;
 mod pes;
-pub use mux::{MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
+pub use mux::{BD_MAX_MUX_RATE, MuxCodec, MuxError, MuxFormat, MuxResult, Muxer, VideoBuffers, lpcm_unit_bytes};
 mod ps;
 pub mod si;
 pub use dts_uhd::{DtsUhdDescriptor, find_descriptor as find_dts_uhd_descriptor};
@@ -160,6 +160,8 @@ pub enum Codec {
     LpcmBluray,
     /// DVD LPCM (program stream private stream 1; format in [`Stream::lpcm`]).
     LpcmDvd,
+    /// DVD-Audio LPCM (`.aob` private stream 1 sub-stream 0xA0; format in [`Stream::aob`]).
+    LpcmDvdAudio,
     Subtitle(&'static str),
     /// Anything else: the stream type.
     Unknown(u8),
@@ -182,6 +184,7 @@ impl Codec {
             Codec::TrueHd => "Dolby TrueHD".into(),
             Codec::LpcmBluray => "LPCM (Blu-ray)".into(),
             Codec::LpcmDvd => "LPCM (DVD)".into(),
+            Codec::LpcmDvdAudio => "LPCM (DVD-Audio)".into(),
             Codec::Subtitle(s) => (*s).into(),
             Codec::Unknown(t) => format!("stream type 0x{t:02x}"),
         }
@@ -198,7 +201,8 @@ impl Codec {
             | Codec::DtsUhd
             | Codec::TrueHd
             | Codec::LpcmBluray
-            | Codec::LpcmDvd => Kind::Audio,
+            | Codec::LpcmDvd
+            | Codec::LpcmDvdAudio => Kind::Audio,
             Codec::Subtitle(_) => Kind::Subtitle,
             Codec::Unknown(_) => Kind::Other,
         }
@@ -250,6 +254,18 @@ pub struct LpcmFormat {
     pub bits: u32,
 }
 
+/// DVD-Audio LPCM format (from the AOB private stream 1 header): two channel groups, each with
+/// its own sample size and rate. Group 2 is unused when its bits are 0.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AobFormat {
+    /// Bits per sample of group 1 and group 2 (16, 20 or 24; 0: group unused).
+    pub bits: [u32; 2],
+    /// Sample rate of group 1 and group 2 (0: group unused).
+    pub sample_rate: [u32; 2],
+    /// Channel assignment (0-20), which says how many channels each group has.
+    pub assignment: u8,
+}
+
 /// Where a stream's PES packets come from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum StreamId {
@@ -269,6 +285,8 @@ pub struct Stream {
     pub language: Option<String>,
     pub units: Vec<Unit>,
     pub lpcm: Option<LpcmFormat>,
+    /// DVD-Audio LPCM format ([`Codec::LpcmDvdAudio`]).
+    pub aob: Option<AobFormat>,
     /// PES packets seen.
     pub pes_packets: u64,
     /// Bytes of payload ignored because the stream could not be split (e.g. before the first
@@ -341,7 +359,19 @@ pub fn open<S: ByteSource + ?Sized>(src: &S) -> Result<File> {
     head.truncate(n);
     match sniff(&head).ok_or(Error::NotMpeg)? {
         Format::Ts { packet_size, sync_offset } => ts::scan(src, packet_size, sync_offset),
-        Format::Ps { mpeg1 } => ps::scan(src, mpeg1),
+        Format::Ps { mpeg1 } => ps::scan(src, mpeg1, false),
+    }
+}
+
+/// Scan a DVD-Audio `.aob` file (an MPEG-2 program stream whose private stream 1 sub-stream
+/// 0xA0 is DVD-Audio LPCM, not DVD-Video LPCM).
+pub fn open_dvd_audio<S: ByteSource + ?Sized>(src: &S) -> Result<File> {
+    let mut head = vec![0u8; 64 * 1024];
+    let n = read_some(src, 0, &mut head)?;
+    head.truncate(n);
+    match sniff(&head).ok_or(Error::NotMpeg)? {
+        Format::Ps { mpeg1 } => ps::scan(src, mpeg1, true),
+        Format::Ts { .. } => Err(Error::Invalid("a DVD-Audio object is a program stream, not a transport stream".into())),
     }
 }
 

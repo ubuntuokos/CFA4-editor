@@ -713,9 +713,11 @@ pub fn svq1(data: &[u8]) {
     let _ = d.decode(data);
 }
 pub fn msmpeg4(data: &[u8]) {
-    if let Ok(mut d) = cfa4_msmpeg4::Decoder::new(32, 32) {
-        let _ = d.decode(data);
-        let _ = d.decode(data);
+    for version in [cfa4_msmpeg4::Version::V1, cfa4_msmpeg4::Version::V2, cfa4_msmpeg4::Version::V3] {
+        if let Ok(mut d) = cfa4_msmpeg4::Decoder::with_version(version, 32, 32) {
+            let _ = d.decode(data);
+            let _ = d.decode(data);
+        }
     }
 }
 pub fn dvbsub(data: &[u8]) {
@@ -1136,6 +1138,16 @@ pub fn captions(data: &[u8]) {
     let _ = cfa4_captions::parse(i.rest(), format);
 }
 
+/// Recipe parser and registry (F1, layer A): every input goes through the full import path, and a
+/// rejected one must leave the registry as it was.
+pub fn recipe(data: &[u8]) {
+    let mut reg = cfa4_recipe::Registry::new();
+    let before = reg.len();
+    if reg.import_bytes(data).is_err() {
+        assert_eq!(reg.len(), before);
+    }
+}
+
 pub fn credits(data: &[u8]) {
     let _ = cfa4_credits::read(data, &cfa4_credits::Styling::default());
 }
@@ -1244,6 +1256,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("interchange", "cfa4-interchange", interchange),
     ("captions", "cfa4-captions", captions),
     ("credits", "cfa4-credits", credits),
+    ("recipe", "cfa4-recipe", recipe),
     ("graphics_template", "cfa4-project", graphics_template),
 ];
 

@@ -59,7 +59,7 @@ The rule catalogue is in [`src/rules.rs`](src/rules.rs). Rule ids are stable (`D
 `DCP.REF.001` is in no profile. A reference-engine backend (`cfa4-dcp-inspect`, DCP-04) keeps
 there every engine message that no catalogue rule covers, and a `FAIL` there fails the package.
 
-The eight profiles of plan §5 are built in and versioned (DCP-11). `Profile::builtin(id)` gives the
+The eight profiles of plan §5 and the RDD 52 profile (ISDCF-01) are built in and versioned (DCP-11). `Profile::builtin(id)` gives the
 latest version and `Profile::builtin_version(id, v)` any earlier one. A report records the profile id
 and version, so an earlier run can be repeated with the same rules.
 
@@ -73,6 +73,7 @@ and version, so an earlier run can be repeated with the same rules.
 | `audio-quality` | 1 | |
 | `security` | 1 | |
 | `delivery-preflight` | 2 | requires `DCP.PIC.001` (DCP-06) |
+| `rdd52-bv21` | 1 | SMPTE RDD 52:2020 (Bv2.1): the SMPTE cinema rules plus `DCP.RDD52.001`…`006` (ISDCF-01) |
 
 The history is `profile::HISTORY`. Changing a built-in profile's rules means adding a version there.
 
@@ -136,6 +137,8 @@ The native backend implements these rules:
 | `DCP.MARK.001` | Markers (see below). |
 | `DCP.SIG.001` | XML signatures of the compositions and packing lists (see below). |
 | `DCP.SIG.002` | Signer certificate chains (see below). |
+| `DCP.RDD52.001`…`003` | Picture formats of RDD 52 Table 1 (no Full container; 4K is 2D at 24), a TLM marker in every frame, 48 kHz sound. Only in `rdd52-bv21`. |
+| `DCP.RDD52.004`…`006` | RDD 52 composition rules (annotation, timed text `EntryPoint` 0, `Hash`, `FFEC`/`FFMC` of a feature, `FFOC`/`LFOC`, signature), packing list rules (annotation, signature) and all-or-nothing encryption. Only in `rdd52-bv21`. Not yet covered: `CompositionMetadataAsset`/`VersionNumber`, the MIC of encrypted frames, one key per reel. |
 
 `DCP.MARK.001` checks each composition's markers:
 

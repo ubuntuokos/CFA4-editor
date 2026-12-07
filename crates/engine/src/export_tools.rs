@@ -367,7 +367,7 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         }
     }
     if let Some(v) = str_p(p, "mpeg2Container") {
-        let c = cfa4_export::Mpeg2Container::from_name(v).ok_or_else(|| bad(cmd, "mpeg2Container: ps | ts | m2ts | es | dvd"))?;
+        let c = cfa4_export::Mpeg2Container::from_name(v).ok_or_else(|| bad(cmd, "mpeg2Container: ps | ts | m2ts | es | dvd | bdmv"))?;
         settings.mpeg2_container = c.id().to_string();
     }
     if let Some(v) = str_p(p, "dvdPulldown") {
@@ -376,6 +376,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             "soft" => "soft".into(),
             _ => return Err(bad(cmd, "dvdPulldown: off | soft")),
         };
+    }
+    if let Some(v) = p.get("dvdMenu") {
+        settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
@@ -562,6 +565,11 @@ pub(crate) fn range_with_warnings(
 /// Where exports go when no path is given: next to the saved project, else ~/Movies, else the
 /// home directory, else the temporary directory.
 pub fn default_export_dir(s: &Session) -> PathBuf {
+    // Settings ▸ Locations ▸ Export starts in ▸ Pinned folder (a missing folder falls through)
+    let loc = &s.prefs.locations;
+    if loc.export_mode == "pinned" && !loc.export.trim().is_empty() && Path::new(loc.export.trim()).is_dir() {
+        return PathBuf::from(loc.export.trim());
+    }
     if let Some(d) = s.path.as_deref().and_then(|p| Path::new(p).parent()).filter(|d| !d.as_os_str().is_empty()) {
         return d.to_path_buf();
     }
@@ -586,8 +594,9 @@ pub fn file_safe(n: &str) -> String {
 /// `path` with the settings' extension (added when missing; image sequences keep theirs).
 fn with_extension(path: &str, settings: &ExportSettings) -> String {
     // a DCP or IMF package and an AS-02 bundle are folders
-    // and so is a DVD-Video disc
-    let dvd = settings.format == Format::Mpeg2 && cfa4_export::Mpeg2Container::of(settings) == cfa4_export::Mpeg2Container::Dvd;
+    // and so is a DVD-Video or Blu-ray disc
+    let dvd = settings.format == Format::Mpeg2
+        && matches!(cfa4_export::Mpeg2Container::of(settings), cfa4_export::Mpeg2Container::Dvd | cfa4_export::Mpeg2Container::Bdmv);
     if matches!(settings.format, Format::Dcp | Format::Imf) || settings.mxf_as02 || dvd {
         return path.to_string();
     }
@@ -1466,6 +1475,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "frameSize": pr.settings.frame_size,
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
+        "dvdMenu": pr.settings.dvd_menu,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,

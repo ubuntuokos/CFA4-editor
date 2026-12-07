@@ -337,6 +337,10 @@ class InstallTests(unittest.TestCase):
         binary = binaries / "cfa4-cli"
         binary.write_text("#!/bin/sh\necho 'CFA4 fixture'\n")
         binary.chmod(0o755)
+        # the root helper of the Settings root page (ADR-0018) ships in every package
+        helper = binaries / "cfa4-system-helper"
+        helper.write_text("#!/bin/sh\necho 'CFA4 helper fixture'\n")
+        helper.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"

@@ -210,6 +210,12 @@ const HEAD: u64 = 70_000;
 /// (callers fall back to [`from_media_info`]). An error is a recognised container that fails to
 /// parse.
 pub fn stream_list(src: &dyn ByteReader) -> Option<Result<StreamList, String>> {
+    stream_list_named(src, "")
+}
+
+/// [`stream_list`] for a file called `name`: a DVD-Audio `.aob` is read as one (its LPCM
+/// sub-streams carry the AOB header, not the DVD-Video one).
+pub fn stream_list_named(src: &dyn ByteReader, name: &str) -> Option<Result<StreamList, String>> {
     let mut head = vec![0; src.len().min(HEAD) as usize];
     if let Err(e) = src.read_at(0, &mut head) {
         return Some(Err(e.to_string()));
@@ -231,7 +237,9 @@ pub fn stream_list(src: &dyn ByteReader) -> Option<Result<StreamList, String>> {
         return Some(ogg(src));
     }
     if cfa4_mpegts::sniff(&head).is_some() {
-        return Some(cfa4_mpegts::open(&s).map(|f| mpeg(&f, &s)).map_err(|e| e.to_string()));
+        let dvd_audio = std::path::Path::new(name).extension().is_some_and(|e| e.eq_ignore_ascii_case("aob"));
+        let opened = if dvd_audio { cfa4_mpegts::open_dvd_audio(&s) } else { cfa4_mpegts::open(&s) };
+        return Some(opened.map(|f| mpeg(&f, &s)).map_err(|e| e.to_string()));
     }
     if head.starts_with(b"RIFF") && head.get(8..12) == Some(b"WAVE") {
         return wav(src);
@@ -476,6 +484,7 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::TrueHd => "truehd",
             Codec::LpcmBluray => "pcm_bluray",
             Codec::LpcmDvd => "pcm_dvd",
+            Codec::LpcmDvdAudio => "pcm_dvda",
             Codec::Subtitle("DVB subtitles") => "dvb_subtitle",
             Codec::Subtitle("Teletext") => "dvb_teletext",
             Codec::Subtitle("PGS subtitles") => "hdmv_pgs_subtitle",
@@ -496,6 +505,10 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
         }
         if let Some(p) = st.lpcm {
             s = s.audio(p.channels, p.sample_rate);
+        }
+        // DVD-Audio: the same channel count and rate the decoder gives
+        if let Some(f) = st.aob {
+            s = s.audio(crate::dvda::speakers(&f).len() as u32, f.sample_rate[0]);
         }
         if let Some(b) = first.as_deref()
             && let Some((w, h)) = picture_size(&st.codec, b)

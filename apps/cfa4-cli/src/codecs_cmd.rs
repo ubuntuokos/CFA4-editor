@@ -132,7 +132,14 @@ static ROWS: &[Row] = &[
     video("Ut Video", &["utvideo"], Own, Sw(""), false, NoEnc),
     video("Lagarith", &["lagarith"], Ported, Sw(""), false, NoEnc),
     video("Sorenson Video 1", &["svq1"], Ported, Sw(""), false, NoEnc),
-    video("Microsoft MPEG-4 v3", &["msmpeg4"], Ported, Sw("DIV3 / MP43 in AVI, V_MPEG4/MS/V3 in Matroska"), false, NoEnc),
+    video(
+        "Microsoft MPEG-4 v1 / v2 / v3",
+        &["msmpeg4"],
+        Ported,
+        Sw("MPG4 / MP41 (v1), MP42 / DIV2 (v2), DIV3 / MP43 (v3) in AVI, V_MPEG4/MS/V3 in Matroska"),
+        false,
+        NoEnc,
+    ),
     video("Indeo 4 / 5", &["indeo45"], Ported, Sw(""), false, NoEnc),
     video("Indeo 3", &["indeo3"], Ported, Sw(""), false, NoEnc),
     video("Autodesk FLIC", &["flic"], Ported, Sw("8-bit FLI / FLC files"), false, NoEnc),
@@ -180,6 +187,7 @@ static ROWS: &[Row] = &[
     audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
+    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
@@ -214,6 +222,7 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "plan-review",
     "usd-probe",
     "approval",
     "motion",
@@ -243,9 +252,16 @@ const NOT_CODECS: &[&str] = &[
     "dcpomatic",
     "dcp-validate",
     "dvd",
+    "bluray",
+    "recipe",
+    "ingest",
+    "model3d",
+    "ctx",
+    "redline",
     "edit",
     "engine",
     "export",
+    "external",
     "fetch-client",
     "ffmpeg",
     "format",

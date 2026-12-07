@@ -59,6 +59,13 @@ pub(crate) struct Main {
 
 /// Walks the main header in `b` (which starts with the frame). `Ok(None)`: `b` ends before the
 /// first SOT.
+impl Main {
+    /// Whether the main header has a TLM marker segment.
+    pub(crate) fn has_tlm(&self) -> bool {
+        self.tlm
+    }
+}
+
 pub(crate) fn main_header(b: &[u8]) -> Result<Option<Main>, String> {
     let u16_at = |at: usize| b.get(at..at + 2).map(|v| u16::from_be_bytes([v[0], v[1]]));
     if b.len() < 4 {

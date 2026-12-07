@@ -1,4 +1,4 @@
-//! 3D assets of a project (plan CFA4-OPENUSD-3D-001, U1; schema v18).
+//! 3D assets of a project (plan CFA4-OPENUSD-3D-001, U1; schema v19).
 //!
 //! The project holds a *reference* to a 3D file and its dependencies (path and SHA-256), the
 //! unsupported-report of the import, a short summary and the node-level overrides. The geometry

@@ -17,6 +17,8 @@ human_review = "mandatory"
 [checks."probe.color"]
 requirement = "optional"
 [checks."probe.audio"]
+[checks."probe.timecode"]
+requirement = "optional"
 [checks."probe.consistency"]
 
 [checks."integrity.decode"]
@@ -49,6 +51,8 @@ pass = { max = 20.0 }
 [checks."video.contactSheet"]
 requirement = "optional"
 [checks."video.black"]
+requirement = "optional"
+[checks."video.scan"]
 requirement = "optional"
 [checks."video.clipBlack"]
 requirement = "optional"

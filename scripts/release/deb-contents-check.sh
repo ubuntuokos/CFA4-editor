@@ -33,6 +33,10 @@ rm -rf "$STAGE" "$FFMPEG_DEB"
 install -d "$STAGE/usr/bin"
 printf '#!/bin/sh\necho "cfa4-cli %s (deb-contents-check stand-in)"\n' "$VERSION" >"$STAGE/usr/bin/cfa4-cli"
 chmod 755 "$STAGE/usr/bin/cfa4-cli"
+# stand-in for the root helper of the Settings root page (ADR-0018)
+install -d "$STAGE/usr/libexec/cfa4"
+printf '#!/bin/sh\necho "cfa4-system-helper (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-system-helper"
+chmod 755 "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 # shellcheck source=packaging/ffmpeg-version.env
 . "$ROOT/packaging/ffmpeg-version.env"
 ffmpeg="$FFMPEG_DEB/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION"
@@ -60,6 +64,7 @@ CFA4_THIRD_PARTY_LICENSES_FILE="$work/THIRD-PARTY-LICENSES.txt" CFA4_SBOM_FILE="
   copy_docs "$STAGE/usr/share/doc/cfa4"
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 deb="$DIST/cfa4-$VERSION-linux-x86_64.deb"

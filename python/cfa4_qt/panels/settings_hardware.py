@@ -34,10 +34,17 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pci_name
 from ..i18n import N_, fmt, tr
+from .settings_gpu_unlock import accelerator_line
+from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
+from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
+from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
+from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
+from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
+from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({ACCELERATORS_PAGE, DECODING_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -76,6 +83,20 @@ def _accelerators_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "accelerators"}]}
 
 
+def _overview_page() -> dict[str, Any]:
+    return {"id": OVERVIEW_PAGE, "title": OVERVIEW_TITLE, "group": "hardware", "qtOnly": True,
+            "rows": [{"type": "custom", "id": "overview"}]}
+
+
+def _device_page(page: str, title: str) -> dict[str, Any]:
+    return {"id": page, "title": title, "group": "hardware", "qtOnly": True, "rows": [{"type": "custom", "id": page}]}
+
+
+def _system_page() -> dict[str, Any]:
+    return {"id": SYSTEM_PAGE, "title": SYSTEM_TITLE, "group": "hardware", "qtOnly": True,
+            "rows": [{"type": "custom", "id": "system"}]}
+
+
 def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any]]]]:
     """``[(group, pages)]`` in display order; ``group`` is None for the flat list of an engine
     without groups. A page of a group the schema does not list goes under General."""
@@ -96,7 +117,12 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
     for g in groups:
         members = [c for c in cats if group_of(c) == g["id"]]
         if g["id"] == "hardware":
-            members.insert(0, _accelerators_page())
+            # Overview, then Accelerators first; System Settings (root) last (CFA4-SETTINGS-HW-003 R3, R4);
+            # Displays and Storage Devices after Accelerators (CFA4-SETTINGS-HW-004), then Cameras, Drawing Tablets, MIDI (HW-005)
+            members[0:0] = [_overview_page(), _accelerators_page(), _device_page(DISPLAYS_PAGE, DISPLAYS_TITLE),
+                            _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE),
+                            _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE)]
+            members.append(_system_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))
             members.insert(after, _decoding_page(playback))
@@ -147,11 +173,17 @@ class HardwarePages:
         self.codecs: Codecs | None = None
         self.codecs_error = ""
         self._asked: set[str] = set()
+        # the device chosen on each device page, kept across rebuilds
+        self.selected: dict[str, str] = {}
+        # set by the dialog: open another page (the System Settings (root) links)
+        self.open_page: Callable[[str], None] | None = None
+        # set by the dialog: whether the system check found something to fix
+        self.system_attention: Callable[[], bool] = lambda: False
 
     # ----- the engine -----
     def load(self, page: str, refresh: bool = False) -> None:
         """Ask for the report ``page`` shows, once (again with ``refresh``)."""
-        if page not in QT_ONLY_PAGES or (page in self._asked and not refresh):
+        if page not in (ACCELERATORS_PAGE, DECODING_PAGE) or (page in self._asked and not refresh):
             return
         self._asked.add(page)
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
@@ -193,6 +225,16 @@ class HardwarePages:
         b.clicked.connect(lambda _c=False: self.load(page, refresh=True))
         return b
 
+    def system_link(self, parent: QWidget, name: str, text: str) -> QPushButton:
+        """A link to System Settings (root), where a missing group or driver is fixed."""
+        b = QPushButton(text, parent)
+        b.setObjectName(name)
+        b.setAutoDefault(False)
+        b.setFlat(True)
+        b.setStyleSheet(f"QPushButton {{ color: {theme.current().accent}; text-align: left; border: none; }}")
+        b.clicked.connect(lambda _c=False: self.open_page(SYSTEM_PAGE) if self.open_page else None)
+        return b
+
     # ----- Hardware & Devices ▸ Accelerators -----
     def accelerators(self, parent: QWidget) -> QWidget:
         box = QWidget(parent)
@@ -201,6 +243,9 @@ class HardwarePages:
         col.setSpacing(8)
         col.addWidget(_label(box, tr("Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.accelerators.refresh", ACCELERATORS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
+        if self.system_attention():
+            col.addWidget(self.system_link(box, "settings.accelerators.systemLink",
+                                           tr("A GPU or NPU needs a group or a driver: open System Settings (root)…")), 0, Qt.AlignmentFlag.AlignLeft)
         hw = self.hardware
         if hw is None:
             text = fmt("Detection failed: {error}", error=self.hardware_error) if self.hardware_error else tr("Detecting…")
@@ -208,24 +253,68 @@ class HardwarePages:
             return box
         col.addWidget(_label(box, tr("Devices") if hw.devices else tr("No GPU or NPU found: everything runs on the CPU."),
                              "settings.accelerators.status", bold=bool(hw.devices)))
-        if hw.devices:
-            col.addWidget(self._devices(box, hw))
-        col.addWidget(_label(box, tr("Acceleration per job"), bold=True))
-        plans = QTableWidget(len(hw.plans), 3, box)
-        plans.setObjectName("settings.accelerators.plans")
-        plans.setHorizontalHeaderLabels([tr("Job"), tr("Tried in this order"), tr("Not used")])
-        for row, p in enumerate(hw.plans):
-            plans.setItem(row, 0, QTableWidgetItem(tr(WORKLOAD_TITLES.get(p.workload, p.workload))))
-            plans.setItem(row, 1, QTableWidgetItem(" → ".join(p.chain)))
-            skipped = QTableWidgetItem(", ".join(b for b, _ in p.skipped) or "—")
-            skipped.setToolTip("\n".join(f"{b}: {tr(why)}" for b, why in p.skipped))
-            plans.setItem(row, 2, skipped)
-        _read_only(plans)
-        _fit(plans)
-        col.addWidget(plans)
-        for note in hw.notes:
-            col.addWidget(_label(box, note, dim=True))
+        entries = [DeviceEntry(d.node or f"{d.kind}{i}", pci_name(d.pci_vendor, d.pci_device) or d.name or tr("Unknown device"),
+                               f"{d.kind.upper()} · {d.driver or tr('no driver')}", not d.driver)
+                   for i, d in enumerate(hw.devices)]
+        if not entries:
+            entries = [DeviceEntry("cpu", tr("CPU"), tr("Every job runs here"))]
+        col.addWidget(DevicePage(box, "settings.accelerators.page", entries, lambda key, dev, parent: self._accelerator_tab(key, dev, parent, hw),
+                                 (DETAILS, CAPABILITIES, DRIVERS, DIAGNOSTICS), self.selected.get(ACCELERATORS_PAGE, ""),
+                                 lambda i: self.selected.__setitem__(ACCELERATORS_PAGE, i)))
         return box
+
+    def _accelerator_tab(self, key: str, dev: DeviceEntry, parent: QWidget, hw: Hardware) -> QWidget:
+        d = next((x for i, x in enumerate(hw.devices) if (x.node or f"{x.kind}{i}") == dev.id), None)
+        if key == "details":
+            if d is None:
+                return rows_widget(parent, [(tr("Type"), "CPU"), (tr("Device"), tr("The processor"))], "settings.accelerators.details")
+            rows = rows_widget(parent, [(tr("Type"), d.kind.upper()), (tr("Device"), dev.title), (tr("PCI ID"), d.pci_id),
+                                        (tr("Vendor"), d.vendor), (tr("Driver"), d.driver), (tr("Node"), d.node)],
+                               "settings.accelerators.details")
+            # GPU Unlock datasheet line on NVIDIA GPUs (CFA4-SETTINGS-HW-007 L2)
+            line = accelerator_line(parent, d, self.system_link)
+            if line is None:
+                return rows
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            rows.setParent(box)
+            col.addWidget(rows)
+            line.setParent(box)
+            col.addWidget(line)
+            col.addStretch(1)
+            return box
+        if key == "capabilities":
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            if hw.devices:
+                col.addWidget(self._devices(box, hw))
+            col.addWidget(_label(box, tr("Acceleration per job"), bold=True))
+            plans = QTableWidget(len(hw.plans), 3, box)
+            plans.setObjectName("settings.accelerators.plans")
+            plans.setHorizontalHeaderLabels([tr("Job"), tr("Tried in this order"), tr("Not used")])
+            for row, p in enumerate(hw.plans):
+                plans.setItem(row, 0, QTableWidgetItem(tr(WORKLOAD_TITLES.get(p.workload, p.workload))))
+                plans.setItem(row, 1, QTableWidgetItem(" → ".join(p.chain)))
+                skipped = QTableWidgetItem(", ".join(b for b, _ in p.skipped) or "—")
+                skipped.setToolTip("\n".join(f"{b}: {tr(why)}" for b, why in p.skipped))
+                plans.setItem(row, 2, skipped)
+            _read_only(plans)
+            _fit(plans)
+            col.addWidget(plans)
+            return box
+        if key == "drivers":
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            text = fmt("Kernel driver: {driver}", driver=d.driver) if d is not None and d.driver else tr("No kernel driver is bound to this device.")
+            col.addWidget(_label(box, text, "settings.accelerators.driver"))
+            col.addWidget(_label(box, tr("CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root)."), dim=True))
+            col.addWidget(self.system_link(box, "settings.accelerators.driversLink", tr("System Settings (root)…")), 0, Qt.AlignmentFlag.AlignLeft)
+            return box
+        notes = "\n".join(hw.notes) or tr("Nothing to report.")
+        return _label(parent, notes, "settings.accelerators.notes")
 
     @staticmethod
     def _devices(box: QWidget, hw: Hardware) -> QTableWidget:
@@ -260,6 +349,9 @@ class HardwarePages:
             hw_text = fmt("Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.",
                           reason=c.hardware_decoder.reason or tr("not found"))
         col.addWidget(_label(box, hw_text, "settings.codecs.hardwareDecoder"))
+        if not c.hardware_decoder.name:
+            col.addWidget(self.system_link(box, "settings.codecs.systemLink", tr("Install the VA-API driver or fix GPU access: System Settings (root)…")),
+                          0, Qt.AlignmentFlag.AlignLeft)
         if c.gstreamer.name:
             gst_text = fmt("GStreamer backend: {version} (fallback for files CFA4 does not open itself)", version=c.gstreamer.name)
         elif c.gstreamer_compiled_in:

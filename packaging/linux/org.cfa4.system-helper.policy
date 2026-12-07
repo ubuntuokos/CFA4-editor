@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- CFA4 system helper (ADR-0018): the only program CFA4 runs as root, and only through pkexec.
+     The password is asked for every change (auth_admin, never kept: CFA4-SETTINGS-HW-003 D4). -->
+<policyconfig>
+  <vendor>CFA4</vendor>
+  <action id="org.cfa4.system-helper">
+    <description>Change system settings for CFA4 (GPU access, VA-API drivers)</description>
+    <description xml:lang="hu">Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók)</description>
+    <message>CFA4 needs your password to apply the change you approved</message>
+    <message xml:lang="hu">A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához</message>
+    <icon_name>io.github.ubuntuokos.cfa4</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/cfa4/cfa4-system-helper</annotate>
+  </action>
+</policyconfig>

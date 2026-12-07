@@ -943,6 +943,11 @@ fn the_sequence_inspect_names_a_clips_cameras_for_the_clip_menu() {
 fn audio_sync_against_a_long_stereo_clip() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("long stereo sync") else { return };
     let dir = cfa4_testkit::fixtures_dir("multicam");
+    // fixtures made earlier are used as they are; only making them needs the encoder
+    let cached = ["long_stereo.mp4", "long_stereo_excerpt.mp4"].iter().all(|n| cfa4_testkit::fixtures::is_cached(&dir.join(n)));
+    if !cached && !cfa4_testkit::encoders_or_skip("long stereo sync", &ffmpeg, &["libx264", "aac"]) {
+        return;
+    }
     // 25 minutes of stereo pink noise (AAC, small), and a 20 s excerpt of it starting at 100 s
     let gen_clip = |name: &str, extra: &[&str]| {
         cfa4_testkit::fixtures::generate(&dir.join(name), |tmp| {

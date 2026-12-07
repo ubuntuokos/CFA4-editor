@@ -71,6 +71,16 @@ pub fn hardware() -> Value {
     hardware_from(cfa4_route::probe::probe(Path::new("/")), table)
 }
 
+/// The PTP/MTP cameras and phones on USB (`devices.usbCameras`, CFA4-SETTINGS-HW-006 R1).
+pub fn usb_cameras() -> Value {
+    serde_json::to_value(cfa4_route::usb::usb_cameras(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
+}
+
+/// The machine's memory, swap, zram and cgroup limit (`hardware.memory`, CFA4-SETTINGS-HW-008 N).
+pub fn memory() -> Value {
+    serde_json::to_value(cfa4_route::memory::memory(Path::new("/"))).unwrap_or_else(|e| json!({"zram": [], "notes": [e.to_string()]}))
+}
+
 /// A backend as the catalogue describes it: it runs on every device of the kinds it lists (on the
 /// proprietary driver for NVDEC / NVENC / CUDA, on a VA-API driver for VA-API) and takes every
 /// task. No driver is opened: the Settings page shows what the table and the devices allow, the
@@ -119,7 +129,17 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
         .devices()
         .iter()
         .filter(|d| d.kind != DeviceKind::Cpu)
-        .map(|d| json!({ "kind": d.kind, "vendor": d.vendor, "pci_vendor": pci_vendor(d), "name": d.name, "driver": d.driver, "pci_device": d.pci_device, "node": d.id }))
+        .map(|d| {
+            let mut v = json!({ "kind": d.kind, "vendor": d.vendor, "pci_vendor": pci_vendor(d), "name": d.name, "driver": d.driver, "pci_device": d.pci_device, "node": d.id });
+            // GPU Unlock datasheet (CFA4-SETTINGS-HW-007): NVIDIA GPUs only, by the exact PCI id
+            if let (DeviceKind::Gpu, Some(vendor), Some(device)) = (d.kind, pci_vendor(d), d.pci_device)
+                && let Some(verdict) = cfa4_route::gpu_unlock::lookup(vendor, device)
+                && let Some(obj) = v.as_object_mut()
+            {
+                obj.insert("gpuUnlock".into(), serde_json::to_value(verdict).unwrap_or(Value::Null));
+            }
+            v
+        })
         .collect();
     let mut notes: Vec<String> = inventory.notes().to_vec();
     let plans = match table {
@@ -137,7 +157,8 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
         }
     };
     let inventory_json = json!({ "devices": devices, "notes": notes });
-    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage() })
+    let gpu_unlock = serde_json::to_value(cfa4_route::gpu_unlock::snapshot()).unwrap_or(Value::Null);
+    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage(), "gpuUnlock": gpu_unlock })
 }
 
 /// The PCI vendor id of a device (for the PCI ID column and the pci.ids model lookup), from the
@@ -307,5 +328,26 @@ mod tests {
         assert_eq!(v["inventory"]["devices"][0]["driver"], "amdgpu");
         assert_eq!(v["inventory"]["devices"][0]["pci_vendor"], 0x1002);
         assert_eq!(v["inventory"]["devices"][0]["pci_device"], 0x73bf);
+        assert!(v["inventory"]["devices"][0].get("gpuUnlock").is_none(), "no GPU Unlock line on a non-NVIDIA GPU");
+    }
+
+    #[test]
+    fn hardware_adds_the_gpu_unlock_datasheet_to_nvidia_gpus() {
+        let gpu = |node: &str, device: u16| Device {
+            id: cfa4_route::DeviceId::new(node).unwrap(),
+            kind: DeviceKind::Gpu,
+            vendor: Vendor::Nvidia,
+            name: "NVIDIA GPU".into(),
+            driver: Some("nvidia".into()),
+            pci_device: Some(device),
+            free_memory_mb: None,
+        };
+        // the reference machine: RTX A1000 and RTX A4000, both unsupported (full tensor rate already)
+        let v = hardware_from(Inventory::new([gpu("gpu:renderd128", 0x25b0), gpu("gpu:renderd129", 0x2705)]), Table::builtin().map(|t| (t, None)));
+        assert_eq!(v["inventory"]["devices"][0]["gpuUnlock"]["status"], "unsupported");
+        assert_eq!(v["inventory"]["devices"][1]["gpuUnlock"]["status"], "experimental");
+        assert_eq!(v["inventory"]["devices"][1]["gpuUnlock"]["switch"], "ad103_experimental");
+        assert_eq!(v["gpuUnlock"]["date"], "2026-11-29");
+        assert_eq!(v["gpuUnlock"]["watchlist"].as_array().unwrap().len(), 2);
     }
 }

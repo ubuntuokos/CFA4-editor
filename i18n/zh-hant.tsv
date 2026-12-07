@@ -16,6 +16,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see zh-hant.tsv.attribution.
 
+	Inner/Outer Matte	內／外遮罩
+	Inner Matte	內遮罩
+	Outer Matte	外遮罩
+	Sample Radius	取樣半徑
 	'{name}' already exists. Replace it?	「{name}」已存在。是否替換？
 	AAC	AAC
 	AAF…	AAF…
@@ -5004,6 +5008,8 @@ export.summary	Low	低
 	Trail	軌跡
 	Use gestures in the window	在視窗中使用手勢
 	DVD-Video folder (VIDEO_TS)	DVD-Video 資料夾 (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc 資料夾 (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc 資料夾
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video 資料夾 (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 變形寬螢幕, 6 Mbps, GOP 15, AC-3 192 kbps, 章節來自序列的章節標記
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5164,8 +5170,372 @@ export.summary	Low	低
 	{n} regions removed	已移除 {n} 個區域
 	{n} silent regions, {s} s in all	{n} 個靜音區域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,長度 {dur} 秒
+	Difference Matte	差異遮罩
+	Clean Plate	乾淨背板
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF，立體聲 1 位元 DSD，2.8224 MHz（SACD 取樣率）
 	Pulldown (3:2)	3:2 下拉
 	Soft (23.976 fps film)	軟式 (23.976 fps 底片)
+	DVD menu	DVD 選單
+	Menu title	選單標題
+	Chapter menu	章節選單
+	System	系統
+	Locations	位置
+	External Programs	外部程式
+	Projects start in	專案起始位置
+	Projects folder	專案資料夾
+	Import starts in	匯入起始位置
+	Import folder	匯入資料夾
+	Export starts in	匯出起始位置
+	Export folder	匯出資料夾
+	Capture folder	擷取資料夾
+	Temporary files folder	暫存檔資料夾
+	Last used folder	上次使用的資料夾
+	Pinned folder	固定的資料夾
+	Next to the project	專案旁邊
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	資料夾為空表示使用預設位置：擷取內容放在專案旁邊，暫存檔放在快取資料夾。
+	Image editor	影像編輯器
+	Audio editor	音訊編輯器
+	Animation editor	動畫編輯器
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	「編輯原始檔」會以對應檔案類型的程式開啟。路徑為空表示使用系統預設程式。
+	System default	系統預設
+	Find in PATH	在 PATH 中尋找
+	Choose a program	選擇程式
+	Not found	找不到
+	Found	已找到
+	This folder does not exist; the dialog starts in its own folder.	此資料夾不存在；對話方塊會從自己的資料夾開始。
+	Project Defaults	專案預設值
+	New sequence preset	新序列預設
+	Audio sample rate (Hz)	音訊取樣率 (Hz)
+	Master channels	主聲道
+	Video tracks	視訊軌道
+	Audio tracks	音訊軌道
+	Preview codec	預覽編解碼器
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	新序列以這些值開始。既有的序列和開啟的專案檔不會改變。
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	系統設定（root）
+	System Settings (root)…	系統設定（root）…
+	GPU access	GPU 存取
+	VA-API drivers	VA-API 驅動程式
+	NPU driver	NPU 驅動程式
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	您能否開啟每個 GPU 與 NPU 裝置節點。修正會把您加入缺少的群組（render、video）；之後請登出再登入。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 與 AMD GPU 的硬體視訊解碼驅動程式（Ubuntu 套件）。NVIDIA 以 NVDEC 解碼，不需要。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU 的核心模組與韌體是否存在。僅檢查：CFA4 會顯示需要安裝什麼。
+	Not needed	不需要
+	Waiting for logout	等待登出
+	Undo: {command}	復原：{command}
+	The engine sent no plan.	引擎沒有傳送計畫。
+	Plan failed: {error}	計畫失敗：{error}
+	Waiting for the administrator password…	正在等待管理員密碼…
+	Done.	完成。
+	Log out and in again for the change to take effect.	請登出再登入以使變更生效。
+	Cancelled: nothing was changed.	已取消：沒有任何變更。
+	Failed: {error}	失敗：{error}
+	Rolled back: {steps}	已回復：{steps}
+	unknown error	未知錯誤
+	The actions here ask for an administrator password and change the system outside CFA4.	此處的操作會要求管理員密碼，並在 CFA4 之外變更系統。
+	Check All	全部檢查
+	Check failed: {error}	檢查失敗：{error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	此組建無法進行變更（缺少：{missing}）。檢查仍會執行。
+	Components	元件
+	Log	記錄
+	No system change was made by CFA4 yet.	CFA4 尚未變更系統。
+	State: {state}	狀態：{state}
+	Plan…	計畫…
+	Run Undo…	執行復原…
+	Apply…	套用…
+	Undo…	復原…
+	Undo plan	復原計畫
+	Plan	計畫
+	Nothing to do.	無需操作。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	某個 GPU 或 NPU 需要群組或驅動程式：開啟系統設定（root）…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	安裝 VA-API 驅動程式或修正 GPU 存取：系統設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	無法開啟某個 GPU 或 NPU：缺少群組成員資格（系統設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 不安裝 GPU 廠商驅動程式。群組成員資格與 VA-API 驅動程式在系統設定（root）中修正。
+	CPU	CPU
+	Decoded frames: {budget}	已解碼影格：{budget}
+	Diagnostics	診斷
+	Drivers	驅動程式
+	Every job runs here	所有工作都在這裡執行
+	Hardware Overview…	硬體概覽…
+	Kernel driver: {driver}	核心驅動程式：{driver}
+	Log out and in again for the GPU group to take effect.	請登出再登入以使 GPU 群組生效。
+	No GPU or NPU: everything runs on the CPU.	沒有 GPU 或 NPU：一切都在 CPU 上執行。
+	No audio output: playback is silent.	沒有音訊輸出：播放無聲。
+	No component.	沒有元件。
+	No control surface connected.	未連接控制台面。
+	No device found.	找不到裝置。
+	No hardware decoder ({reason}).	沒有硬體解碼器（{reason}）。
+	No kernel driver is bound to this device.	此裝置未綁定核心驅動程式。
+	Nothing to report.	無可回報內容。
+	Open…	開啟…
+	Overview	概覽
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	唯讀：一眼查看本機硬體狀態。每一列都會開啟對應的頁面。
+	Software decoding only	僅軟體解碼
+	The processor	處理器
+	{count} device(s) connected	已連接 {count} 個裝置
+	{gpus} GPU, {npus} NPU	{gpus} 個 GPU，{npus} 個 NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} 個輸出，{inputs} 個輸入
+	no driver	無驅動程式
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	監看器 1 像素 = 顯示器 {n} 像素
+	Auto-save	自動儲存
+	CFA4 keeps none of its files here.	CFA4 未在此處存放任何檔案。
+	CFA4 warns below {size} free.	可用空間低於 {size} 時 CFA4 會發出警告。
+	CFA4's own display settings are on the Color page.	CFA4 本身的顯示設定位於「色彩」頁面。
+	Color management	色彩管理
+	Display {n}	顯示器 {n}
+	Displays	顯示器
+	Displays…	顯示器…
+	File system	檔案系統
+	Free	可用
+	Full-screen playback	全螢幕播放
+	Low on space: {free} free on {root}.	空間不足：{root} 上可用 {free}。
+	Manufacturer	製造商
+	Media cache	媒體快取
+	Media cache database	媒體快取資料庫
+	Monitor pixels	監看器像素
+	Mount point	掛載點
+	No file system found.	找不到檔案系統。
+	Not known	未知
+	Open project	已開啟的專案
+	Physical size	實體尺寸
+	Pixel density	像素密度
+	Primary	主要
+	Read-only	唯讀
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	唯讀：系統回報的顯示器。CFA4 不會在此變更任何顯示設定。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	唯讀：已掛載的檔案系統以及 CFA4 存放檔案的位置。CFA4 不會在此變更磁碟上的任何內容。
+	Reading the displays failed: {error}	讀取顯示器失敗：{error}
+	Reading the mounted file systems failed: {error}	讀取已掛載的檔案系統失敗：{error}
+	Refresh rate	更新率
+	Resolution	解析度
+	Serial number	序號
+	Smaller than {w} × {h}	小於 {w} × {h}
+	Storage Devices	儲存裝置
+	Storage Devices…	儲存裝置…
+	Suitable	適合
+	The display is gone.	顯示器已中斷連線。
+	The file system is gone.	檔案系統已不再掛載。
+	The media cache disk is read-only.	媒體快取所在磁碟為唯讀。
+	The system reports no display.	系統未回報任何顯示器。
+	This file system is read-only: CFA4 cannot write its files here.	此檔案系統為唯讀：CFA4 無法在此寫入檔案。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	媒體快取的位置與最大大小在「媒體快取」頁面中設定。
+	read-only	唯讀
+	{count} display(s) found	找到 {count} 個顯示器
+	{count} display(s), primary: {name}	{count} 個顯示器，主要：{name}
+	{count} file system(s)	{count} 個檔案系統
+	{count} file system(s) found	找到 {count} 個檔案系統
+	{free} free on the media cache disk	媒體快取磁碟可用 {free}
+	{size} free	可用 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動：視窗所在的顯示器。未連接的顯示器視為自動。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動：{gb} GB 或磁碟的 {percent}%，取較大者。
+	Full-screen playback display:	全螢幕播放顯示器：
+	Warn when free space is below:	可用空間低於此值時警告：
+	{name} (not connected)	{name}（未連接）
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	後置
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 尚無法從攝影機錄製：錄製功能將隨 Live Studio 提供。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 不會自行匯入任何內容：請在媒體瀏覽器中選擇片段。
+	Camera clips (CLIP)	攝影機片段 (CLIP)
+	Camera folders	攝影機資料夾
+	Cameras & Card Readers	攝影機與讀卡機
+	Cameras & Card Readers…	攝影機與讀卡機…
+	External	外接
+	Front	前置
+	No camera, capture card or camera card found.	找不到攝影機、擷取卡或攝影機記憶卡。
+	Open in Media Browser	在媒體瀏覽器中開啟
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	相機與攝影機 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	唯讀：系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 不會在此開啟任何攝影機。
+	Reading the cameras failed: {error}	讀取攝影機失敗：{error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	裝置已中斷連線。
+	The system reports no format.	系統未回報任何格式。
+	{cameras} camera(s), {cards} camera card(s)	{cameras} 台攝影機，{cards} 張攝影機記憶卡
+	{cameras} camera(s), {cards} camera card(s) found	找到 {cameras} 台攝影機，{cards} 張攝影機記憶卡
+	{cards} camera card(s) found	找到 {cards} 張攝影機記憶卡
+	{count} clip or photo file(s), {size}	{count} 個片段或照片檔案，{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	噴槍
+	Buttons	按鈕
+	Drawing Tablets	繪圖板
+	Drawing Tablets…	繪圖板…
+	Eraser	橡皮擦
+	Hover	懸停
+	Jog/shuttle (HID)	飛梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 與控制裝置
+	MIDI & Control Devices…	MIDI 與控制裝置…
+	MIDI Timecode input	MIDI 時間碼輸入
+	MIDI Timecode output	MIDI 時間碼輸出
+	MIDI controller	MIDI 控制器
+	No MIDI or control device found.	找不到 MIDI 或控制裝置。
+	No drawing tablet found.	找不到繪圖板。
+	Pen	筆
+	Pressure	壓力
+	Puck (tablet mouse)	定位滑鼠 (繪圖板滑鼠)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	唯讀：CFA4 找到的 MIDI 控制器、飛梭/穿梭裝置與 MIDI 時間碼連接埠。它們在「控制介面」與「時間碼同步」頁面中設定。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	唯讀：系統回報的筆、噴槍與定位滑鼠。在 Wayland 下，繪圖板有時要在筆第一次接觸後才會出現。
+	Reading the input devices failed: {error}	讀取輸入裝置失敗：{error}
+	Receives	接收
+	Seat	座位
+	Sends	傳送
+	System ID	系統 ID
+	Tangential pressure	切向壓力
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	壓力曲線與筆按鈕屬於系統設定。CFA4 目前還沒有使用筆的功能，因此這裡沒有可設定的項目。
+	This device is set up on its own page.	此裝置在其專屬頁面中設定。
+	Tilt (X/Y)	傾斜 (X/Y)
+	Timecode Sync…	時間碼同步…
+	USB ID	USB ID
+	{count} control device(s) found	找到 {count} 個控制裝置
+	{count} tablet device(s)	{count} 個繪圖板裝置
+	{count} tablet device(s) found	找到 {count} 個繪圖板裝置
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	已插入相機記憶卡：{name}
+	Nothing	不執行任何動作
+	Notify	通知
+	Open the Media Browser	開啟媒體瀏覽器
+	When a camera card is inserted:	插入相機記憶卡時：
+# CFA4-SETTINGS-HW-006 K
+	Available as files	可作為檔案存取
+	No access	無存取權限
+	No access to {name}	無權存取 {name}
+	Product	產品
+	Protocol	協定
+	Reading the USB devices failed: {error}	讀取 USB 裝置失敗：{error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系統尚未將其掛載為檔案；在基於 GNOME 的桌面上，開啟檔案管理員即可掛載。
+	USB camera / phone (PTP/MTP)	USB 相機 / 手機 (PTP/MTP)
+	USB device {id}	USB 裝置 {id}
+	USB ids	USB ID
+	User access	使用者存取權限
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	您沒有 {node} 的存取權限。授予權限的 udev 規則由發行版的 {package} 套件提供；安裝後請拔下裝置再重新插入。
+	{count} USB camera(s) or phone(s) found	找到 {count} 台 USB 相機或手機
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	根據使用者回報，而非對這張卡本身的量測。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 不會安裝它。這是會修改系統開機、僅限 NVIDIA、採用 GPL-2.0-only 授權的核心模組。
+	Experimental	實驗性
+	GPU Unlock (information)	GPU Unlock（資訊）
+	GPU Unlock datasheet on System Settings (root)…	系統設定（root）中的 GPU Unlock 資料表…
+	GPU Unlock: {status}	GPU Unlock：{status}
+	Hardware-blocked	被硬體封鎖
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	筆電 GPU：當電腦在閒置時關閉 GPU，解鎖可能會消失。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	找不到 NVIDIA GPU。
+	Not supported	不支援
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	不在任何上游清單中。專業卡（RTX A 系列、資料中心）原本就以完整張量速率運作：沒有可解鎖的內容。
+	Partly works, not installable	部分可用，無法安裝
+	Reported	有回報
+	Snapshot of {date}: {sources}	{date} 的快照：{sources}
+	Source: {project} {version}, commit {commit}, licence {license}	來源：{project} {version}，提交 {commit}，授權 {license}
+	The module accepts this card, but there is no measurement or report.	模組接受此卡，但沒有量測或回報。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	上游僅在使用其專屬開關（{switch}）及該卡的確切 PCI 位址時才允許。
+	The upstream measured this exact card, stock and unlocked.	上游量測過這張卡本身，包括原廠狀態與解鎖狀態。
+	Untested	未測試
+	Upstream installation guides:	上游安裝指南：
+	Upstream measurement	上游量測
+	Watch list (not installable):	觀察清單（無法安裝）：
+	{project} (10de:{device}): {state}	{project} (10de:{device})：{state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	聲道配置
+	Default Input {name} is not connected: recording from the system default.	預設輸入 {name} 未連接：改用系統預設輸入錄音。
+	Input	輸入
+	Input level: peak {peak}, RMS {rms}	輸入電平：峰值 {peak}，RMS {rms}
+	Last detected: {time}	上次偵測：{time}
+	Measuring {name} for 3 seconds…	正在測量 {name}，持續 3 秒…
+	More than two output channels	超過兩個輸出聲道
+	No audio device found: playback is silent.	找不到音訊裝置：播放無聲。
+	No connected device to test.	沒有可測試的已連接裝置。
+	None found	找不到
+	Not connected now. The setting is kept; the system default plays until it is back.	目前未連接。設定會保留；在裝置恢復前由系統預設裝置播放。
+	Playback at 48 kHz, stereo, float	以 48 kHz、立體聲、浮點播放
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	播放使用媒體的取樣率；緩衝區跟隨聲音伺服器。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	在 {name} 上播放 −18 dBFS 的 1 kHz 測試音：左聲道在輸出 {l}，然後右聲道在輸出 {r}。
+	Preferred format	偏好格式
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio 備援（此處無法啟動 PipeWire）
+	Reading the audio devices failed: {error}	讀取音訊裝置失敗：{error}
+	Recording	錄音
+	Sample formats	取樣格式
+	Sample rate	取樣率
+	Sound server: {server}	聲音伺服器：{server}
+	Stop playback to test a device.	請停止播放以測試裝置。
+	Test Audio Device	測試音訊裝置
+	The device could not be opened.	無法開啟裝置。
+	The device does not record float samples.	裝置不錄製浮點取樣。
+	The device does not take 48 kHz float.	裝置不接受 48 kHz 浮點。
+	The test failed: {error}	測試失敗：{error}
+	offline	未連接
+	system default	系統預設
+	used by CFA4	CFA4 正在使用
+	{name} is not connected: the system default is used.	{name} 未連接：使用系統預設裝置。
+	{outputs} output(s), {inputs} input(s) found	找到 {outputs} 個輸出、{inputs} 個輸入
+# CFA4-SETTINGS-HW-008 N
+	Available	可用
+	Compressed RAM (zram)	壓縮記憶體 (zram)
+	Could not be read	無法讀取
+	Decoded frames held by CFA4	CFA4 保留的已解碼影格
+	Memory limit (control group)	記憶體限制（控制群組）
+	Reading the memory failed: {error}	讀取記憶體失敗：{error}
+	System memory	系統記憶體
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	影格快取（{budget}）大於 CFA4 控制群組的記憶體限制（{limit}）。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	影格快取（{budget}）超過可用記憶體（{available}）的一半。
+	Total	總計
+	{free} free of {total}	{total} 中 {free} 可用
+	{stored} stored	已儲存 {stored}
+	{total} RAM	{total} 記憶體
+	{total} RAM, {available} available; frame cache {budget}	{total} 記憶體，{available} 可用；影格快取 {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 資產
+	3D Assets…	3D 資產…
+	3D Tools	3D 工具
+	Route:	路線：
+	Check Files	檢查檔案
+	Relink…	重新連結…
+	Import 3D Asset	匯入 3D 資產
+	Relink 3D Asset	重新連結 3D 資產
+	Up to date	已是最新
+	Changed since import	匯入後已變更
+	File not found	找不到檔案
+	A dependency is missing	缺少相依項目
+	Path not allowed	不允許的路徑
+	Cannot be read	無法讀取
+	missing	遺失
+	The 3D asset was removed.	已移除 3D 資產。
+	The 3D asset was imported.	已匯入 3D 資產。
+	Clip Black	黑色裁切
+	Clip White	白色裁切
+	Foreground Level	前景位準
+	Foreground Recovery	前景還原
+	Spill Compensation	溢色補償
+	Translucent Screen Key	半透明螢幕鍵

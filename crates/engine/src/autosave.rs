@@ -175,13 +175,22 @@ pub struct Preferences {
     pub color: settings::ColorPrefs,
     pub graphics: settings::GraphicsPrefs,
     pub labels: settings::LabelPrefs,
+    pub locations: settings::LocationsPrefs,
+    pub external_programs: settings::ExternalProgramsPrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
     pub media_cache: settings::MediaCachePrefs,
     pub memory: settings::MemoryPrefs,
+    /// Hardware & Devices ▸ Displays (Qt editor; CFA4-SETTINGS-HW-004).
+    pub displays: settings::DisplayPrefs,
+    /// Hardware & Devices ▸ Storage Devices (Qt editor; CFA4-SETTINGS-HW-004).
+    pub storage: settings::StoragePrefs,
+    /// Hardware & Devices ▸ Cameras & Card Readers (Qt editor; CFA4-SETTINGS-HW-005).
+    pub cameras: settings::CameraPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
+    pub project_defaults: settings::ProjectDefaultsPrefs,
     pub timeline: settings::TimelinePrefs,
     pub trim: TrimPrefs,
     pub essential_sound: EssentialSoundPrefs,
@@ -210,13 +219,19 @@ impl Default for Preferences {
             color: Default::default(),
             graphics: Default::default(),
             labels: Default::default(),
+            locations: Default::default(),
+            external_programs: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
             media_cache: Default::default(),
             memory: Default::default(),
+            displays: Default::default(),
+            storage: Default::default(),
+            cameras: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
+            project_defaults: Default::default(),
             timeline: Default::default(),
             trim: Default::default(),
             essential_sound: Default::default(),
@@ -422,6 +437,9 @@ impl Preferences {
         self.playback.preroll_seconds = secs(self.playback.preroll_seconds);
         self.playback.postroll_seconds = secs(self.playback.postroll_seconds);
         self.trim.large_trim_offset = self.trim.large_trim_offset.clamp(1, 1000);
+        self.displays.clamp();
+        self.storage.clamp();
+        self.cameras.clamp();
         self.labels.sanitize_labels();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;
