@@ -6605,6 +6605,20 @@
    "class": "other",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
+   "module": "dts_uhd.rs",
+   "name": "Ftoc"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
+   "module": "dts_uhd.rs",
+   "name": "StreamParams"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-smart-edit",
+   "kind": "struct",
    "module": "edit_decision.rs",
    "name": "EditClip"
   },
