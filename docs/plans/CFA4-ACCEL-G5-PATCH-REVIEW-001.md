@@ -1,8 +1,8 @@
-# CFA4-ACCEL-G5-PATCH-REVIEW-001 – A „G5: filmcraft-accel” patch elemzése és javaslat
+# CFA4-ACCEL-G5-PATCH-REVIEW-001 – A „G5: film…craft-accel” patch elemzése és javaslat
 
 **Verzió:** FINAL 1.0 (jóváhagyva 2026-12-07, tulajdonos: „Javasolt következő lépések és a Döntendő kérdések: elfogadom, írd át eldöntöttre”; majd „jóváhagyom, véglegesítsd és mehet a fejlesztés”)
 **Dátum:** 2026-12-07
-**Vizsgált anyag:** `fd2197d5` „G5: filmcraft-accel, vendor-neutral acceleration planning” (2026-10-24, session `01DXkz…`), 12 fájl, +1132 sor
+**Vizsgált anyag:** `fd2197d5` „G5: film…craft-accel, vendor-neutral acceleration planning” (2026-10-24, session `01DXkz…`), 12 fájl, +1132 sor
 **Összevetve:** `main` @ `ccc23e03` (2026-12-07)
 
 ---
@@ -24,8 +24,8 @@ A valódi teendő a patch README „Not yet” részéből és a G5-ből: az **A
 
 | Pont | Eredmény |
 |---|---|
-| `Cargo.toml` / `Cargo.lock` | Nem illeszkedik: a munkaterület `filmcraft-*` neveit közben `cfa4-*`-ra cseréltük. |
-| `filmcraft-accel` név | **Szabálysértő** (R3.5): a `python/tests/test_independence.py` a `film…craft` mintát tiltja. |
+| `Cargo.toml` / `Cargo.lock` | Nem illeszkedik: a munkaterület `film…craft-*` neveit közben `cfa4-*`-ra cseréltük. |
+| `film…craft-accel` név | **Szabálysértő** (R3.5): a `python/tests/test_independence.py` a `film…craft` mintát tiltja. |
 | `docs/architecture.md`, `xtask/src/main.rs` | A környező sorok megváltoztak; az L1-listában már ott a `route`. |
 | `probe()` | `cfg!(target_os = "linux")` ágat tartalmaz; a CFA4 csak Linux, ilyen feltételt új kódba nem írunk. |
 
