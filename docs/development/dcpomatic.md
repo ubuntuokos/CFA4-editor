@@ -3,9 +3,9 @@
 Plan: [CFA4-DCPOMATIC-001 v1.0](../plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) · [ADR 0011](../adr/ADR-0011-dcpomatic-external-mastering.md) ·
 crate: [`cfa4-dcpomatic`](../../crates/dcpomatic/README.md) · commands: `dcpomatic.status`, `dcpomatic.makeDcp`, `dcpomatic.makeKdm`.
 
-> **Status (2026-11-14, phase DCPOM-3):** the engine and its commands are in, with encrypted DCPs, KDMs and
-> subtitle tracks. The Qt6 interface (Export window, Tools ▸ Video Tools ▸ Publish, File ▸ Export) comes in
-> DCPOM-4, and the package that ships the build in DCPOM-5.
+> **Status (2026-12-07, phase DCPOM-5):** all five phases of the plan are done: the engine and its commands
+> (encrypted DCPs, KDMs, subtitle tracks), the Qt6 interface (Export window, Tools ▸ Video Tools ▸ Publish,
+> File ▸ Export) and the `.deb` that ships the build (see [In the package](#in-the-package-phase-5)).
 
 DCP-o-matic is a function of CFA4, not a separate program. CFA4 ships its own pinned, command-line-only build
 (2.18.51) in `/usr/lib/cfa4/dcpomatic/`, off `PATH`, with no menu entry, `.desktop` file or GUI, and runs
@@ -135,3 +135,53 @@ DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): i
 3D from the timeline stays with CFA4's own DCP export: CFA4 keeps both eyes in one frame, DCP-o-matic takes them
 as two files. The Qt test `python/tests/test_qt_dcpomatic.py` runs File ▸ Export ▸ DCP with DCP-o-matic… through
 the real engine and the export queue against fake tools.
+
+## In the package (phase 5)
+
+Only the `.deb` carries DCP-o-matic (plan D9); the tarball, the AppImage and the Flatpak do not, and there
+`dcpomatic.status` says it is not available. The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
+
+| Path | What |
+|---|---|
+| `bin/` | `dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli` and the patched `dcpomatic2_openssl`, RUNPATH `$ORIGIN/../lib` |
+| `dcpomatic2_create`, … (the four names) | links into `bin/`: CFA4 runs the tools from here (`PRIVATE_DIR`); DCP-o-matic finds its OpenSSL and its data from the real path |
+| `lib/` | the libraries of the pinned chain (libdcp, libsub, libcxml, libttf, leqm-nrt, asdcplib, DCP-o-matic's own), RUNPATH `$ORIGIN` |
+| `share/dcpomatic2/`, `share/libdcp/` | the subtitle fonts; libdcp's language tags, schemas and ratings |
+| `share/doc/` | the licence of every component and `BUILDINFO` (versions, commits, source URLs) |
+
+Nothing is on `PATH`, and there is no `.desktop` file, icon, man page or GUI. The system libraries the tools
+load are `.deb` dependencies from Ubuntu's archive (Boost, xmlsec, xerces-c, …), except FFmpeg: libdcp and
+DCP-o-matic are linked against CFA4's own FFmpeg in `/opt/cfa4/ffmpeg-VERSION`, which the `.deb` carries anyway
+(RUNPATH), because Ubuntu's libavcodec pulls in x264 and x265, which belong only in `cfa4-restricted-extras`
+([`docs/licensing.md`](../licensing.md) §7). The staging refuses a build that can reach either. Licences:
+[`docs/licensing.md`](../licensing.md) §3 ("Bundled program: DCP-o-matic").
+
+DCP-o-matic compiles in the folder of libdcp's data, so the package needs a build made for the installed folder,
+against CFA4's FFmpeg (`scripts/dev/fetch-ffmpeg.sh` first; `libpostproc-dev` must not be installed, or Ubuntu's
+older FFmpeg would be linked beside it):
+
+```sh
+scripts/dev/fetch-ffmpeg.sh   # /opt/cfa4/ffmpeg-VERSION
+DCPOM_DIR=/opt/cfa4/dcpomatic-build DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic scripts/dev/build-dcpomatic.sh
+CFA4_ALLOW_LOCAL_PACKAGING=1 packaging/linux/package.sh --formats deb   # CFA4_DCPOMATIC_BUILD moves the build
+```
+
+`packaging/linux/stage-dcpomatic.sh` stages it, works out the `Depends`, and writes the exact source of every
+component (with the build and staging scripts) as `dist/cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz`, which is
+published next to each release that ships the `.deb` (GPL). A development build (without `DCPOM_RUNTIME_DIR`)
+is refused, because it would look for libdcp's data in its build folder.
+
+**Package test:** `DCPOM_DIR=… packaging/linux/test-dcpomatic-install.sh` (CI: the last steps of
+`dcpomatic.yml`, with the build in its cache) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
+that every library resolves from there or from a `Depends` package, that no DCP-o-matic program is on `PATH` and
+there is no menu entry or man page, that `cfa4-cli`'s `dcpomatic.status` finds it with no setting, and that CFA4
+makes real DCPs with it (SMPTE and Interop, validated `full-integrity`; encrypted with a KDM, played after
+`dcp.loadKdm`). The `.deb` layout itself is audited by `scripts/release/verify_cfa4_packages.py`
+(`verify_dcpomatic`, also in the CI `package-contents` job).
+
+Measured on 2026-12-07 (cloud container, Ubuntu 24.04, 4 cores; the CI job repeats it on Ubuntu 26.04): the
+package build of the whole chain takes about 6 minutes; the installed folder is 24 MB (tools 7.1 MB, 8 libraries
+16 MB, data 1.2 MB), with 29 Ubuntu packages as direct dependencies; the source archive is 56 MB. Installed,
+`dcpomatic.status` answered `"available": true, "version": "2.18.51"` with no setting, the SMPTE and Interop DCPs
+passed `full-integrity` (16 findings, none failing), and the encrypted DCP with its KDM played in CFA4 after
+`dcp.loadKdm`.

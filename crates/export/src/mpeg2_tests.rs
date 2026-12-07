@@ -835,3 +835,17 @@ fn blu_ray_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.codec = settings::AudioCodec::Aac).contains("AC-3"));
 }
+
+#[test]
+fn the_blu_ray_preset_is_inside_the_bd_profile() {
+    let preset = builtin_presets().into_iter().find(|x| x.name == "Blu-ray 1080p24").unwrap();
+    let s = preset.settings;
+    assert_eq!(s.mpeg2_container, "bdmv");
+    assert_eq!(s.frame_size, Some((1920, 1080)));
+    assert_eq!(s.frame_rate, Some(FrameRate::new(24, 1)));
+    assert!(s.bitrate_kbps <= 40_000 && s.max_bitrate_kbps.is_some_and(|m| m <= 40_000));
+    let (w, h) = s.frame_size.unwrap();
+    let (fmt, rate) = crate::mpeg_out::bd_picture(w, h, s.frame_rate.unwrap(), false).unwrap();
+    assert_eq!(fmt, cfa4_bluray::VideoFormat::P1080);
+    assert!(cfa4_bluray::profile::allowed_rates(fmt).contains(&rate));
+}

@@ -6,6 +6,10 @@ name: CFA4 DCP-o-matic (pinned build, real DCP)
 # `full-integrity`, SMPTE and Interop, with a subtitle track (crates/dcpomatic/tests/real_dcpomatic.rs);
 # then an encrypted DCP and a KDM for a test certificate that CFA4 plays after `dcp.loadKdm`
 # (crates/engine/src/dcpomatic_real_tests.rs, phase 3).
+# Then the package test (phase DCPOM-5): the same chain built for the .deb's private folder against
+# CFA4's FFmpeg (in the same cache, $DCPOM_DIR/package), installed in /usr/lib/cfa4/dcpomatic as the
+# .deb carries it, and the same tests run against it (packaging/linux/test-dcpomatic-install.sh):
+# nothing on PATH, no menu entry, DCPs from CFA4.
 #
 # Non-blocking at first (D10): not a required check, `continue-on-error`. Runs only on
 # workflow_dispatch or the PR `cfa4-full-validation` label event (docs/rules/platform.md, CI rule), and on PRs
@@ -18,6 +22,8 @@ on:
       - crates/dcpomatic/**
       - crates/engine/src/dcpomatic*.rs
       - scripts/dev/build-dcpomatic.sh
+      - packaging/linux/stage-dcpomatic.sh
+      - packaging/linux/test-dcpomatic-install.sh
       - .github/workflows/dcpomatic.yml
 
 permissions:
@@ -32,7 +38,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.label.name == 'cfa4-full-validation')
     name: DCP-o-matic 2.18.51 → DCP → full-integrity (non-blocking)
     runs-on: ubuntu-26.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     continue-on-error: true
     env:
       DCPOM_DIR: ${{ github.workspace }}/../dcpom
@@ -44,7 +50,7 @@ jobs:
       - name: Test master tool (ffmpeg)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg patchelf binutils
       - name: Cache the DCP-o-matic build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -68,3 +74,9 @@ jobs:
           cargo test --locked --release -p cfa4-engine --lib dcpomatic::real_tests -- --nocapture
       - name: Fake-tool tests
         run: cargo test --locked --release -p cfa4-dcpomatic
+      - name: CFA4's FFmpeg (the .deb carries it; the package build links it)
+        run: bash scripts/dev/fetch-ffmpeg.sh
+      - name: Build (or verify cached) DCP-o-matic 2.18.51 for /usr/lib/cfa4/dcpomatic (the .deb)
+        run: DCPOM_DIR="$DCPOM_DIR/package" DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic bash scripts/dev/build-dcpomatic.sh
+      - name: Package test - stage, install, nothing on PATH or in the menu, real DCPs from CFA4 (phase 5)
+        run: DCPOM_DIR="$DCPOM_DIR/package" bash packaging/linux/test-dcpomatic-install.sh

@@ -18,6 +18,7 @@ mod bits;
 mod clpi;
 mod index;
 mod mpls;
+pub mod profile;
 mod scan;
 #[cfg(test)]
 mod tests;
@@ -200,9 +201,7 @@ pub fn author_file(m2ts: &Path, spec: &BdSpec) -> Result<Authored> {
 }
 
 fn author_scanned(sc: scan::Scanner, len: u64, spec: &BdSpec) -> Result<Authored> {
-    if spec.audio.len() > 32 {
-        return Err(Error::Spec("at most 32 audio streams".into()));
-    }
+    profile::validate(spec)?;
     let sc = sc.finish(spec)?;
     let start = sc.min_pts;
     let end = sc.max_pts.saturating_add(spec.video.rate.picture_ticks());

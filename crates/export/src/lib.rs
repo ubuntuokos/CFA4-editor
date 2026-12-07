@@ -680,6 +680,9 @@ pub struct ExportSettings {
     /// byte-reproducible like the built-in encoder's (`determinism_tests`).
     #[serde(default)]
     pub hardware_encoding: HardwareEncoding,
+    /// The hardware encoder's API 13.1 options (all off by default; see [`HardwareTuning`]).
+    #[serde(default)]
+    pub hardware_tuning: HardwareTuning,
     /// Composite the exported frames on the GPU instead of the CPU reference renderer (Export ▸
     /// GPU rendering: Auto / Off, Off by default). Off = the CPU reference renderer exactly.
     #[serde(default)]
@@ -996,6 +999,7 @@ impl Default for ExportSettings {
             bitrate_mode: BitrateMode::default(),
             crf: DEFAULT_CRF,
             hardware_encoding: HardwareEncoding::default(),
+            hardware_tuning: HardwareTuning::default(),
             gpu_rendering: GpuRendering::Off,
             max_bitrate_kbps: None,
             adaptive_bitrate: None,
@@ -1682,6 +1686,18 @@ pub fn register_hdr_probe(format: Format, probe: fn() -> bool) {
     if !g.iter().any(|(f, p)| *f == format && std::ptr::fn_addr_eq(*p, probe)) {
         g.push((format, probe));
     }
+}
+
+static HARDWARE_CAPS: OnceLock<fn() -> HardwareCaps> = OnceLock::new();
+
+/// Say how to ask the hardware encoder what it offers ([`HardwareCaps`]); the first registration stays.
+pub fn register_hardware_caps(f: fn() -> HardwareCaps) {
+    let _ = HARDWARE_CAPS.set(f);
+}
+
+/// What the hardware encoder offers on this machine (nothing without a registered encoder).
+pub fn hardware_caps() -> HardwareCaps {
+    HARDWARE_CAPS.get().map_or_else(HardwareCaps::default, |f| f())
 }
 
 /// Whether a registered probe says the encoder of `format` writes HDR here (false without one).

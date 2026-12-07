@@ -4066,13 +4066,6 @@
    "crate": "cfa4-export",
    "kind": "enum",
    "module": "dcp_out.rs",
-   "name": "DcpClosedText"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-export",
-   "kind": "enum",
-   "module": "dcp_out.rs",
    "name": "DcpResolution"
   },
   {
@@ -4316,9 +4309,37 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "HardwareCaps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "HardwareEncoding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareLookahead"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareQualityTuning"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "HardwareTuning"
   },
   {
    "class": "other",
@@ -4662,13 +4683,6 @@
    "kind": "struct",
    "module": "mask.rs",
    "name": "GpuMask"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-gpu",
-   "kind": "struct",
-   "module": "objmask.rs",
-   "name": "GpuObjectMask"
   },
   {
    "class": "other",
@@ -5222,13 +5236,6 @@
    "kind": "struct",
    "module": "graphic.rs",
    "name": "Appearance"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-project",
-   "kind": "struct",
-   "module": "graphic.rs",
-   "name": "Glow"
   },
   {
    "class": "other",
@@ -9454,11 +9461,6 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
-   "item": "DcpClosedText",
-   "to": "cfa4-export"
-  },
-  {
-   "from": "cfa4-engine/export_tools.rs",
    "item": "DcpImmersive",
    "to": "cfa4-export"
   },
@@ -9475,6 +9477,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "Exporter",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "HardwareQualityTuning",
    "to": "cfa4-export"
   },
   {
@@ -9560,6 +9567,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "frame_span",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "hardware_caps",
    "to": "cfa4-export"
   },
   {
@@ -13009,11 +13021,6 @@
   },
   {
    "from": "cfa4-gpu/mask.rs",
-   "item": "mask",
-   "to": "cfa4-render"
-  },
-  {
-   "from": "cfa4-gpu/objmask.rs",
    "item": "mask",
    "to": "cfa4-render"
   },

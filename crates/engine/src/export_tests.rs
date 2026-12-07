@@ -458,6 +458,29 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
             }
             continue;
         }
+        if fmt == "mpeg2" && settings["mpeg2Container"] == "bdmv" {
+            // a folder: BDMV with the index, movie object, playlist, clip info, the m2ts stream and the BACKUP copies
+            assert_eq!(out, path, "{name}: the folder keeps its name");
+            let bdmv = Path::new(&out).join("BDMV");
+            for f in [
+                "index.bdmv",
+                "MovieObject.bdmv",
+                "PLAYLIST/00000.mpls",
+                "CLIPINF/00000.clpi",
+                "STREAM/00000.m2ts",
+                "BACKUP/index.bdmv",
+                "BACKUP/CLIPINF/00000.clpi",
+            ] {
+                assert!(bdmv.join(f).is_file(), "{name}: {f}");
+            }
+            if let Some(j) = probe(&bdmv.join("STREAM/00000.m2ts").to_string_lossy()) {
+                let v = stream(&j, "video").unwrap();
+                assert_eq!(v["codec_name"], "mpeg2video", "{name}");
+                assert_eq!((v["width"].as_u64().unwrap(), v["height"].as_u64().unwrap()), (w, h), "{name}");
+                assert_eq!(stream(&j, "audio").unwrap()["codec_name"], "ac3", "{name}");
+            }
+            continue;
+        }
         assert!(Path::new(&out).exists(), "{name}: {out}");
         let Some(j) = probe(&out) else { continue };
         let fmt_name = j["format"]["format_name"].as_str().unwrap();
@@ -1711,4 +1734,42 @@ fn pause_and_resume_only_touch_encoding_exports() {
     let listed = s.execute("export.queue.list", json!({})).unwrap();
     let listed = listed.get("result").unwrap_or(&listed);
     assert_eq!(listed["items"].as_array().and_then(|a| a.last()).map(|i| i["paused"].clone()), Some(json!(false)));
+}
+
+#[test]
+fn hardware_tuning_params_are_checked_and_default_to_nothing() {
+    use cfa4_export::{HardwareLookahead as L, HardwareQualityTuning as Q};
+    let s = demo();
+    let tuning = |p: Value| crate::export_tools::settings_from_params(&s, &p, "file.exportMedia").map(|(_, st)| st.hardware_tuning);
+    assert!(tuning(json!({"path": "x.mp4"})).unwrap().is_default());
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "hwTuning": "ultraHighQuality", "hwLookahead": "3", "hwUniDirectionalB": true})).unwrap();
+    assert_eq!((t.quality, t.lookahead, t.uni_directional_b), (Q::UltraHighQuality, L::Level3, true));
+    assert_eq!(tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": 2})).unwrap().lookahead, L::Level2);
+    assert_eq!(tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "auto"})).unwrap().lookahead, L::Auto);
+    // H.264 needs the hardware encoder switched on, and has no UHQ tuning
+    let e = tuning(json!({"path": "x.mp4", "format": "h264", "hwLookahead": "1"})).unwrap_err().to_string();
+    assert!(e.contains("hardwareEncoding"), "{e}");
+    let e = tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwTuning": "ultraHighQuality"})).unwrap_err().to_string();
+    assert!(e.contains("H.265 only"), "{e}");
+    assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwLookahead": "1"})).is_ok());
+    // other formats have none
+    assert!(tuning(json!({"path": "x.mov", "format": "prores", "hwUniDirectionalB": true})).is_err());
+    // bad values name the choices
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "9"})).unwrap_err().to_string();
+    assert!(e.contains("off | 1 | 2 | 3 | auto"), "{e}");
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwTuning": "best"})).unwrap_err().to_string();
+    assert!(e.contains("ultraHighQuality"), "{e}");
+    // the settings object carries it, and a file without it loads as all off
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "settings": {"hardwareTuning": {"lookahead": "2", "uniDirectionalB": true}}})).unwrap();
+    assert_eq!((t.lookahead, t.uni_directional_b), (L::Level2, true));
+    let old: cfa4_export::ExportSettings = serde_json::from_value(json!({"format": "h264"})).unwrap();
+    assert!(old.hardware_tuning.is_default());
+    // and the capability query answers without a GPU: nothing on offer
+    let caps = s_caps();
+    assert_eq!(caps["ultraHighQuality"], false);
+    assert_eq!(caps["maxLookaheadLevel"], 0);
+}
+
+fn s_caps() -> Value {
+    demo().execute("export.hardwareCaps", json!({})).unwrap()
 }

@@ -47,6 +47,9 @@ and re-uploaded to wgpu (**no zero-copy** yet), which Premiere avoids.
 
 Measured: NVENC HEVC round trip 48.9 dB luma PSNR (8-bit), 71.1 dB (10-bit) on an RTX 5060.
 
+**NVENC API 13.1 options (CFA4-NVENC-131-002, step (a)):** with an API 13.1 driver the Export panel (Video) offers, only where `export.hardwareCaps` says the GPU takes them: the ultra high quality tuning (H.265, CUDA compute capability 7.5 or newer), the lookahead level (off, 1, 2, 3, auto; at most the level the GPU reports) and unidirectional B-frames. Engine parameters `hwTuning`, `hwLookahead`, `hwUniDirectionalB` (settings key `hardwareTuning`); all off writes the stream the hardware path wrote before. The header offsets and capability numbers are checked against NVIDIA's `nvEncodeAPI.h` 13.1 (`abi_tests.rs`). **Not run on a GPU yet:** the cloud container has none, so the session path (UHQ preset, `frameIdx`, the longer picture ring with lookahead) is layout-tested only; hierarchical B-frames and the temporal filter are step (b).
+
+
 ## GPU rendering
 
 | Feature | Premiere (Mercury Playback Engine: Metal, CUDA, OpenCL) | Ours (wgpu: Vulkan, OpenGL ES) | % |

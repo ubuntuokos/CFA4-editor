@@ -10,6 +10,15 @@
 # Every source is checked out at a fixed commit and the commit is verified. Steps already done are
 # skipped (marker files), so a cached $DCPOM_DIR rebuilds nothing. Installs build packages with
 # apt unless DCPOM_SKIP_APT=1.
+#
+# For the CFA4 .deb (phase DCPOM-5, packaging/linux/stage-dcpomatic.sh) build into its own
+# $DCPOM_DIR with DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic: DCP-o-matic compiles in the folder
+# where it finds libdcp's data (share/libdcp: language tags, schemas), so that build runs only
+# once installed there. Without it (development, CI tests) that folder is $DCPOM_DIR/prefix.
+# The package build links DCP-o-matic against CFA4's own FFmpeg (DCPOM_FFMPEG_PREFIX, default
+# /opt/cfa4/ffmpeg-VERSION of packaging/ffmpeg-version.env; scripts/dev/fetch-ffmpeg.sh or
+# build-ffmpeg.sh), which the .deb carries anyway: Ubuntu's libavcodec pulls in x264 and x265, which
+# belong only in cfa4-restricted-extras (docs/licensing.md section 7).
 set -euo pipefail
 D=${DCPOM_DIR:-$HOME/dcpom}
 P=$D/prefix
@@ -34,13 +43,50 @@ if [[ "${DCPOM_SKIP_APT:-0}" != 1 ]]; then
     libpolkit-gobject-1-dev libasound2-dev gettext)
   # FFmpeg 8 (Ubuntu 26.04) has no libpostproc; DCP-o-matic 2.18.51 builds without it
   # (its wscript then sets DCPOMATIC_FFMPEG_8), FFmpeg 7 (Ubuntu 24.04) still wants it.
-  if apt-cache show libpostproc-dev >/dev/null 2>&1; then pkgs+=(libpostproc-dev); fi
+  if [[ -n ${DCPOM_RUNTIME_DIR:-} ]]; then
+    # The package build links CFA4's FFmpeg (below), never Ubuntu's FFmpeg development packages.
+    mapfile -t pkgs < <(printf '%s\n' "${pkgs[@]}" | grep -vE '^lib(av[a-z]+|sw[a-z]+|postproc)-dev$')
+  elif apt-cache show libpostproc-dev >/dev/null 2>&1; then
+    pkgs+=(libpostproc-dev)
+  fi
   if ! dpkg -s "${pkgs[@]}" >/dev/null 2>&1; then
     t apt
     S=; [[ $(id -u) == 0 ]] || S=sudo
     $S apt-get update -qq
     $S apt-get install -y -qq --no-install-recommends "${pkgs[@]}" >/dev/null
   fi
+fi
+
+# The package build (DCPOM_RUNTIME_DIR): DCP-o-matic's own --destdir at configure time sets the
+# folder it looks for libdcp's data in (its wscript: INSTALL_PREFIX); `waf install` still installs
+# into $P. libdcp and DCP-o-matic link CFA4's FFmpeg (see the top of this file). The mode is recorded in
+# $D/.mode, and a build made in another mode is redone from the start.
+runtime=${DCPOM_RUNTIME_DIR:-$P}
+mode=$runtime
+if [[ $runtime != "$P" ]]; then
+  # shellcheck source=../../packaging/ffmpeg-version.env
+  . "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/packaging/ffmpeg-version.env"
+  ffmpeg=${DCPOM_FFMPEG_PREFIX:-/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION}
+  [[ -s $ffmpeg/lib/pkgconfig/libavcodec.pc ]] || { echo "no CFA4 FFmpeg in $ffmpeg (scripts/dev/fetch-ffmpeg.sh)" >&2; exit 1; }
+  # CFA4's FFmpeg 9 has no libpostproc; Ubuntu's (an older FFmpeg) would be linked beside it.
+  if pkg-config --exists libpostproc; then
+    echo "libpostproc-dev is installed: the package build would mix Ubuntu's FFmpeg into CFA4's (apt remove libpostproc-dev)" >&2
+    exit 1
+  fi
+  export PKG_CONFIG_PATH=$ffmpeg/lib/pkgconfig:$PKG_CONFIG_PATH
+  export LD_LIBRARY_PATH=$ffmpeg/lib:$LD_LIBRARY_PATH
+  mode="$runtime ffmpeg=$ffmpeg"
+fi
+if [[ $(cat "$D/.mode" 2>/dev/null) != "$mode" ]]; then
+  for m in "$D"/.done-*; do
+    [[ -e $m ]] || continue
+    name=${m##*/.done-}
+    rm -f "$m"
+    [[ -d $D/$name ]] && (cd "$D/$name" && python3 waf distclean >/dev/null 2>&1 || true)
+  done
+  rm -rf "$P/lib" "$P/lib64" "$P/share" "$P/bin"
+  mkdir -p "$P/bin"
+  echo "$mode" >"$D/.mode"
 fi
 
 # name, url, commit. Full clones: the version strings come from `git describe` (a shallow
@@ -81,7 +127,9 @@ waf_build libdcp "--disable-tests --disable-examples --disable-dumpimage"
 waf_build libsub "--disable-tests"
 waf_build leqm-nrt ""
 waf_build libttf ""
-waf_build dcpomatic "--disable-gui --disable-tests"
+dcpomatic_args="--disable-gui --disable-tests"
+[[ $runtime == "$P" ]] || dcpomatic_args+=" --destdir=$runtime"
+waf_build dcpomatic "$dcpomatic_args"
 
 if [[ ! -x $P/bin/dcpomatic2_openssl ]]; then
   t "build dcpomatic2_openssl"
@@ -89,7 +137,17 @@ if [[ ! -x $P/bin/dcpomatic2_openssl ]]; then
 fi
 
 t "check"
-v=$("$P/bin/dcpomatic2_cli" --version | head -n1)
+# A build for another folder looks for libdcp's data there, which does not exist yet; DCP-o-matic's
+# APPDIR (AppImage) setting points it at $APPDIR/usr/share/libdcp instead, for this check only.
+# CFA4 never passes APPDIR to the tools (cfa4-dcpomatic clears their environment).
+check_env=()
+if [[ $runtime != "$P" ]]; then
+  appdir=$D/.check-appdir
+  mkdir -p "$appdir/usr/share"
+  ln -sfn "$P/share/libdcp" "$appdir/usr/share/libdcp"
+  check_env=(APPDIR="$appdir")
+fi
+v=$(env "${check_env[@]}" "$P/bin/dcpomatic2_cli" --version | head -n1)
 echo "$v"
 [[ $v == "dcpomatic version 2.18.51"* && $v != *fatal* ]] || { echo "unexpected version: $v" >&2; exit 1; }
 du -sh "$P"
