@@ -5438,3 +5438,28 @@ export.summary	Low	lav
 	User access	Brugeradgang
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Du har ikke adgang til {node}. Udev-reglen, der giver den, følger med distributionens pakke {package}; tag enheden ud og sæt den i igen efter installationen.
 	{count} USB camera(s) or phone(s) found	{count} USB-kamera(er) eller telefon(er) fundet
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Baseret på brugerrapporter, ikke på en måling af netop dette kort.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installerer ikke dette. Det er et kernemodul, der ændrer systemstarten, kun til NVIDIA, under GPL-2.0-only.
+	Experimental	Eksperimentel
+	GPU Unlock (information)	GPU Unlock (information)
+	GPU Unlock datasheet on System Settings (root)…	Datablad for GPU Unlock under Systemindstillinger (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokeret af hardwaren
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Bærbar GPU: oplåsningen kan gå tabt, når maskinen slukker GPU'en ved inaktivitet.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Ingen NVIDIA-GPU fundet.
+	Not supported	Understøttes ikke
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Står ikke på nogen upstream-liste. Professionelle kort (RTX A-serien, datacenter) kører allerede med fuld tensorhastighed: der er intet at låse op.
+	Partly works, not installable	Virker delvist, kan ikke installeres
+	Reported	Rapporteret
+	Snapshot of {date}: {sources}	Øjebliksbillede fra {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Kilde: {project} {version}, commit {commit}, licens {license}
+	The module accepts this card, but there is no measurement or report.	Modulet accepterer dette kort, men der findes ingen måling eller rapport.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream tillader det kun med sin egen kontakt ({switch}) og kortets nøjagtige PCI-adresse.
+	The upstream measured this exact card, stock and unlocked.	Upstream har målt netop dette kort, fabriksindstillet og oplåst.
+	Untested	Ikke testet
+	Upstream installation guides:	Installationsvejledninger fra upstream:
+	Upstream measurement	Upstream-måling
+	Watch list (not installable):	Overvågningsliste (kan ikke installeres):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

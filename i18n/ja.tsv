@@ -5445,3 +5445,28 @@
 	User access	ユーザーのアクセス権
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} へのアクセス権がありません。アクセス権を与える udev ルールはディストリビューションの {package} パッケージに含まれています。インストール後、デバイスを抜いて挿し直してください。
 	{count} USB camera(s) or phone(s) found	USB カメラまたは電話が {count} 台見つかりました
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	ユーザー報告に基づくもので、このカード自体の測定ではありません。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 はこれをインストールしません。起動を変更する、NVIDIA 専用の GPL-2.0-only カーネルモジュールです。
+	Experimental	実験的
+	GPU Unlock (information)	GPU Unlock (情報)
+	GPU Unlock datasheet on System Settings (root)…	システム設定 (root) の GPU Unlock データシート…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	ハードウェアでブロック
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ノート PC の GPU: アイドル時に GPU の電源が切られると、アンロックが失われることがあります。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU が見つかりません。
+	Not supported	非対応
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	どのアップストリームのリストにもありません。プロ向けカード (RTX A シリーズ、データセンター) は最初からテンソル性能が制限されていないため、アンロックするものはありません。
+	Partly works, not installable	一部動作、インストール不可
+	Reported	報告あり
+	Snapshot of {date}: {sources}	{date} のスナップショット: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	出典: {project} {version}、コミット {commit}、ライセンス {license}
+	The module accepts this card, but there is no measurement or report.	モジュールはこのカードを受け付けますが、測定も報告もありません。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	アップストリームは専用スイッチ ({switch}) とカードの正確な PCI アドレスを指定した場合のみ許可します。
+	The upstream measured this exact card, stock and unlocked.	アップストリームがこのカードそのものを、標準状態とアンロック状態で測定しました。
+	Untested	未テスト
+	Upstream installation guides:	アップストリームのインストールガイド:
+	Upstream measurement	アップストリームの測定
+	Watch list (not installable):	ウォッチリスト (インストール不可):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

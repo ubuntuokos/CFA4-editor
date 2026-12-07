@@ -5444,3 +5444,28 @@
 	User access	Akses pengguna
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Anda tidak memiliki akses ke {node}. Aturan udev yang memberikannya disertakan dalam paket {package} distribusi; setelah memasangnya, cabut perangkat lalu colokkan kembali.
 	{count} USB camera(s) or phone(s) found	{count} kamera atau ponsel USB ditemukan
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Berdasarkan laporan pengguna, bukan pengukuran kartu ini secara khusus.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 tidak memasang ini. Ini adalah modul kernel GPL-2.0-only khusus NVIDIA yang mengubah proses boot.
+	Experimental	Eksperimental
+	GPU Unlock (information)	GPU Unlock (informasi)
+	GPU Unlock datasheet on System Settings (root)…	Lembar data GPU Unlock di Pengaturan Sistem (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Diblokir perangkat keras
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptop: buka kunci dapat hilang saat mesin mematikan GPU ketika menganggur.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Tidak ada GPU NVIDIA yang ditemukan.
+	Not supported	Tidak didukung
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Tidak ada di daftar upstream mana pun. Kartu profesional (seri RTX A, pusat data) sudah berjalan dengan laju tensor penuh: tidak ada yang perlu dibuka.
+	Partly works, not installable	Berfungsi sebagian, tidak dapat dipasang
+	Reported	Dilaporkan
+	Snapshot of {date}: {sources}	Snapshot {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Sumber: {project} {version}, commit {commit}, lisensi {license}
+	The module accepts this card, but there is no measurement or report.	Modul menerima kartu ini, tetapi tidak ada pengukuran atau laporan.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream hanya mengizinkannya dengan sakelarnya sendiri ({switch}) dan alamat PCI kartu yang tepat.
+	The upstream measured this exact card, stock and unlocked.	Upstream mengukur kartu ini secara khusus, standar dan terbuka.
+	Untested	Belum diuji
+	Upstream installation guides:	Panduan pemasangan upstream:
+	Upstream measurement	Pengukuran upstream
+	Watch list (not installable):	Daftar pantauan (tidak dapat dipasang):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

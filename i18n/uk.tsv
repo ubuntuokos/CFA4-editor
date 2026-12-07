@@ -5419,3 +5419,28 @@
 	User access	Доступ користувача
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	У вас немає доступу до {node}. Правило udev, що його надає, постачається з пакетом дистрибутива {package}; після встановлення від’єднайте пристрій і під’єднайте знову.
 	{count} USB camera(s) or phone(s) found	Знайдено USB-камер або телефонів: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	На основі звітів користувачів, а не вимірювання саме цієї карти.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 це не встановлює. Це модуль ядра GPL-2.0-only лише для NVIDIA, що змінює завантаження системи.
+	Experimental	Експериментально
+	GPU Unlock (information)	GPU Unlock (інформація)
+	GPU Unlock datasheet on System Settings (root)…	Паспорт GPU Unlock у «Системних параметрах (root)»…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Заблоковано апаратно
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU ноутбука: розблокування може зникнути, коли комп’ютер вимикає GPU в простої.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	GPU NVIDIA не знайдено.
+	Not supported	Не підтримується
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Немає в жодному списку вихідного проєкту. Професійні карти (серія RTX A, центри обробки даних) вже працюють на повній тензорній швидкості: нічого розблоковувати.
+	Partly works, not installable	Працює частково, не встановлюється
+	Reported	Є звіти
+	Snapshot of {date}: {sources}	Знімок від {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Джерело: {project} {version}, коміт {commit}, ліцензія {license}
+	The module accepts this card, but there is no measurement or report.	Модуль приймає цю карту, але немає ні вимірювань, ні звітів.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Вихідний проєкт дозволяє це лише з власним перемикачем ({switch}) і точною PCI-адресою карти.
+	The upstream measured this exact card, stock and unlocked.	Вихідний проєкт виміряв саме цю карту, у заводському й розблокованому стані.
+	Untested	Не перевірено
+	Upstream installation guides:	Посібники зі встановлення вихідного проєкту:
+	Upstream measurement	Вимірювання вихідного проєкту
+	Watch list (not installable):	Список спостереження (не встановлюється):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

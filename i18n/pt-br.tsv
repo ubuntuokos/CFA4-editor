@@ -5446,3 +5446,28 @@
 	User access	Acesso do usuário
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Você não tem acesso a {node}. A regra udev que o concede vem com o pacote {package} da distribuição; depois de instalá-lo, desconecte o dispositivo e conecte-o novamente.
 	{count} USB camera(s) or phone(s) found	{count} câmera(s) ou telefone(s) USB encontrados
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Com base em relatos de usuários, não em uma medição desta placa específica.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	O CFA4 não instala isto. É um módulo de kernel GPL-2.0-only, somente para NVIDIA, que altera a inicialização.
+	Experimental	Experimental
+	GPU Unlock (information)	GPU Unlock (informação)
+	GPU Unlock datasheet on System Settings (root)…	Ficha do GPU Unlock em Configurações do sistema (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bloqueado por hardware
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU de notebook: o desbloqueio pode se perder quando o computador desliga a GPU em repouso.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nenhuma GPU NVIDIA encontrada.
+	Not supported	Sem suporte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Não está em nenhuma lista do projeto original. Placas profissionais (série RTX A, data center) já funcionam com taxa tensorial total: não há nada a desbloquear.
+	Partly works, not installable	Funciona em parte, não instalável
+	Reported	Relatado
+	Snapshot of {date}: {sources}	Retrato de {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Fonte: {project} {version}, commit {commit}, licença {license}
+	The module accepts this card, but there is no measurement or report.	O módulo aceita esta placa, mas não há medição nem relato.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	O projeto original só permite com sua própria chave ({switch}) e o endereço PCI exato da placa.
+	The upstream measured this exact card, stock and unlocked.	O projeto original mediu exatamente esta placa, de fábrica e desbloqueada.
+	Untested	Não testado
+	Upstream installation guides:	Guias de instalação do projeto original:
+	Upstream measurement	Medição do projeto original
+	Watch list (not installable):	Lista de observação (não instalável):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -5436,3 +5436,28 @@ export.summary	Low	thấp
 	User access	Quyền truy cập của người dùng
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Bạn không có quyền truy cập {node}. Quy tắc udev cấp quyền này đi kèm gói {package} của bản phân phối; sau khi cài đặt, hãy rút thiết bị ra và cắm lại.
 	{count} USB camera(s) or phone(s) found	Tìm thấy {count} máy ảnh hoặc điện thoại USB
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Dựa trên báo cáo của người dùng, không phải phép đo chính thẻ này.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 không cài đặt thứ này. Đây là mô-đun nhân GPL-2.0-only chỉ dành cho NVIDIA, làm thay đổi quá trình khởi động.
+	Experimental	Thử nghiệm
+	GPU Unlock (information)	GPU Unlock (thông tin)
+	GPU Unlock datasheet on System Settings (root)…	Bảng dữ liệu GPU Unlock trong Cài đặt hệ thống (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bị phần cứng chặn
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU máy xách tay: việc mở khóa có thể mất khi máy tắt GPU lúc nhàn rỗi.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Không tìm thấy GPU NVIDIA.
+	Not supported	Không được hỗ trợ
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Không có trong danh sách nào của dự án gốc. Thẻ chuyên nghiệp (dòng RTX A, trung tâm dữ liệu) đã chạy ở tốc độ tensor tối đa: không có gì để mở khóa.
+	Partly works, not installable	Hoạt động một phần, không thể cài đặt
+	Reported	Đã được báo cáo
+	Snapshot of {date}: {sources}	Ảnh chụp ngày {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Nguồn: {project} {version}, commit {commit}, giấy phép {license}
+	The module accepts this card, but there is no measurement or report.	Mô-đun chấp nhận thẻ này, nhưng không có phép đo hay báo cáo nào.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Dự án gốc chỉ cho phép khi dùng công tắc riêng ({switch}) và địa chỉ PCI chính xác của thẻ.
+	The upstream measured this exact card, stock and unlocked.	Dự án gốc đã đo chính thẻ này, ở trạng thái gốc và đã mở khóa.
+	Untested	Chưa kiểm thử
+	Upstream installation guides:	Hướng dẫn cài đặt của dự án gốc:
+	Upstream measurement	Phép đo của dự án gốc
+	Watch list (not installable):	Danh sách theo dõi (không thể cài đặt):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

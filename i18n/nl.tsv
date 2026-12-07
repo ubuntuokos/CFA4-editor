@@ -5436,3 +5436,28 @@ export.summary	Low	laag
 	User access	Gebruikerstoegang
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Je hebt geen toegang tot {node}. De udev-regel die toegang geeft, komt met het pakket {package} van de distributie; koppel het apparaat na de installatie los en sluit het opnieuw aan.
 	{count} USB camera(s) or phone(s) found	{count} USB-camera('s) of telefoon(s) gevonden
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Op basis van gebruikersmeldingen, niet van een meting van precies deze kaart.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installeert dit niet. Het is een kernelmodule die het opstarten wijzigt, alleen voor NVIDIA, onder GPL-2.0-only.
+	Experimental	Experimenteel
+	GPU Unlock (information)	GPU Unlock (informatie)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-gegevensblad bij Systeeminstellingen (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Door hardware geblokkeerd
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: de ontgrendeling kan verloren gaan als de computer de GPU bij inactiviteit uitschakelt.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Geen NVIDIA-GPU gevonden.
+	Not supported	Niet ondersteund
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Op geen enkele upstreamlijst. Professionele kaarten (RTX A-serie, datacenter) draaien al op volle tensorsnelheid: er valt niets te ontgrendelen.
+	Partly works, not installable	Werkt gedeeltelijk, niet installeerbaar
+	Reported	Gemeld
+	Snapshot of {date}: {sources}	Momentopname van {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Bron: {project} {version}, commit {commit}, licentie {license}
+	The module accepts this card, but there is no measurement or report.	De module accepteert deze kaart, maar er is geen meting of melding.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream staat het alleen toe met een eigen schakelaar ({switch}) en het exacte PCI-adres van de kaart.
+	The upstream measured this exact card, stock and unlocked.	Upstream heeft precies deze kaart gemeten, standaard en ontgrendeld.
+	Untested	Niet getest
+	Upstream installation guides:	Upstream-installatiehandleidingen:
+	Upstream measurement	Upstream-meting
+	Watch list (not installable):	Volglijst (niet installeerbaar):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

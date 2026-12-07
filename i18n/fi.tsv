@@ -5438,3 +5438,28 @@ export.summary	Low	matala
 	User access	Käyttäjän käyttöoikeus
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sinulla ei ole käyttöoikeutta kohteeseen {node}. Sen antava udev-sääntö tulee jakelun {package}-paketin mukana; irrota laite asennuksen jälkeen ja kytke se uudelleen.
 	{count} USB camera(s) or phone(s) found	USB-kameroita tai puhelimia löytyi: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Käyttäjäraporttien perusteella, ei juuri tämän kortin mittauksen.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ei asenna tätä. Se on käynnistystä muuttava, vain NVIDIAlle tarkoitettu GPL-2.0-only-ydinmoduuli.
+	Experimental	Kokeellinen
+	GPU Unlock (information)	GPU Unlock (tiedot)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock -tietolehti Järjestelmäasetuksissa (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Laitteiston estämä
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Kannettavan GPU: avaus voi kadota, kun kone sammuttaa GPU:n joutokäynnillä.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	NVIDIA-GPU:ta ei löytynyt.
+	Not supported	Ei tuettu
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Ei millään upstream-listalla. Ammattikortit (RTX A -sarja, datakeskukset) toimivat jo täydellä tensorinopeudella: avattavaa ei ole.
+	Partly works, not installable	Toimii osittain, ei asennettavissa
+	Reported	Raportoitu
+	Snapshot of {date}: {sources}	Tilannekuva {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Lähde: {project} {version}, commit {commit}, lisenssi {license}
+	The module accepts this card, but there is no measurement or report.	Moduuli hyväksyy tämän kortin, mutta mittausta tai raporttia ei ole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream sallii sen vain omalla kytkimellään ({switch}) ja kortin tarkalla PCI-osoitteella.
+	The upstream measured this exact card, stock and unlocked.	Upstream mittasi juuri tämän kortin, vakiona ja avattuna.
+	Untested	Testaamaton
+	Upstream installation guides:	Upstreamin asennusohjeet:
+	Upstream measurement	Upstream-mittaus
+	Watch list (not installable):	Seurantalista (ei asennettavissa):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

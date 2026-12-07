@@ -57,6 +57,7 @@ from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletP
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 
 LIST_W = 216
@@ -559,7 +560,7 @@ class PreferencesDialog(QDialog):
     def _hardware_changed(self, page: str) -> None:
         """A report for ``page`` arrived (or failed): redraw it if it is the one shown, or a page
         that shows it too (the Overview; Accelerators shows the root page's findings)."""
-        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set())
+        shows = {page, OVERVIEW_PAGE} | ({ACCELERATORS_PAGE} if page == SYSTEM_PAGE else set()) | ({SYSTEM_PAGE} if page == ACCELERATORS_PAGE else set())
         if self.page in shows and self.ready:
             self._build_page()
 
@@ -600,6 +601,8 @@ class PreferencesDialog(QDialog):
         self.midi.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
+        if page == SYSTEM_PAGE:
+            self.hardware.load(ACCELERATORS_PAGE)  # the GPU Unlock section reads hardware.inventory
         if page == OVERVIEW_PAGE:
             self._load_overview()
         self._build_page()
@@ -984,7 +987,19 @@ class PreferencesDialog(QDialog):
         if name == "codecs":
             return self.hardware.codecs_section(parent)
         if name == "system":
-            return self.system.page(parent, _label)
+            page = self.system.page(parent, _label)
+            # GPU Unlock (information), read-only, from hardware.inventory (CFA4-SETTINGS-HW-007 L2)
+            section = gpu_unlock_section(parent, self.hardware.hardware)
+            if section is None:
+                return page
+            box = QWidget(parent)
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            page.setParent(box)
+            col.addWidget(page)
+            section.setParent(box)
+            col.addWidget(section)
+            return box
         if name == "overview":
             return overview(parent, self, _label)
         if name == DISPLAYS_PAGE:

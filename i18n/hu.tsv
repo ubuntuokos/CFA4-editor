@@ -5468,3 +5468,28 @@ export.summary	Low	alacsony
 	User access	Felhasználói hozzáférés
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nincs hozzáférésed ehhez: {node}. A hozzáférést adó udev-szabályt a terjesztés {package} csomagja adja; telepítése után húzd ki, majd dugd vissza az eszközt.
 	{count} USB camera(s) or phone(s) found	{count} USB-fényképezőgép vagy telefon található
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Felhasználói jelentések alapján, nem ennek a kártyának a mérése szerint.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	A CFA4 ezt nem telepíti. Rendszerindítást módosító, csak NVIDIA-s, GPL-2.0-only kernelmodul.
+	Experimental	Kísérleti
+	GPU Unlock (information)	GPU Unlock (tájékoztatás)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock adatlap a Rendszerbeállítások (root) oldalon…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Hardveresen blokkolt
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: a feloldás elveszhet, ha a gép üresjáratban lekapcsolja a GPU-t.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nem található NVIDIA GPU.
+	Not supported	Nem támogatott
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Egyik upstream listán sem szerepel. A professzionális kártyák (RTX A-sorozat, adatközponti kártyák) gyárilag teljes tensor-sebességgel futnak: nincs mit feloldani.
+	Partly works, not installable	Részben működik, nem telepíthető
+	Reported	Jelentett
+	Snapshot of {date}: {sources}	Pillanatkép, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Forrás: {project} {version}, commit {commit}, licenc {license}
+	The module accepts this card, but there is no measurement or report.	A modul elfogadja ezt a kártyát, de nincs rá mérés vagy jelentés.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Az upstream csak a saját kapcsolójával ({switch}) és a kártya pontos PCI-címével engedi.
+	The upstream measured this exact card, stock and unlocked.	Az upstream pontosan ezt a kártyát mérte, gyári és feloldott állapotban.
+	Untested	Teszteletlen
+	Upstream installation guides:	Upstream telepítési leírások:
+	Upstream measurement	Upstream mérés
+	Watch list (not installable):	Figyelőlista (nem telepíthető):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

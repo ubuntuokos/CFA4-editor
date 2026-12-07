@@ -5434,3 +5434,28 @@
 	User access	用户访问权限
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	您无权访问 {node}。授予该权限的 udev 规则由发行版的 {package} 软件包提供；安装后请拔下设备再重新插入。
 	{count} USB camera(s) or phone(s) found	找到 {count} 台 USB 相机或手机
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	基于用户报告，而非对这张卡本身的测量。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 不会安装它。这是一个会修改系统启动、仅限 NVIDIA、采用 GPL-2.0-only 许可的内核模块。
+	Experimental	实验性
+	GPU Unlock (information)	GPU Unlock（信息）
+	GPU Unlock datasheet on System Settings (root)…	系统设置（root）中的 GPU Unlock 数据表…
+	GPU Unlock: {status}	GPU Unlock：{status}
+	Hardware-blocked	被硬件阻止
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	笔记本 GPU：当机器在空闲时关闭 GPU，解锁可能会丢失。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	未找到 NVIDIA GPU。
+	Not supported	不支持
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	不在任何上游列表中。专业卡（RTX A 系列、数据中心）本就以完整张量速率运行：没有可解锁的内容。
+	Partly works, not installable	部分可用，不可安装
+	Reported	有报告
+	Snapshot of {date}: {sources}	{date} 的快照：{sources}
+	Source: {project} {version}, commit {commit}, licence {license}	来源：{project} {version}，提交 {commit}，许可证 {license}
+	The module accepts this card, but there is no measurement or report.	模块接受此卡，但没有测量或报告。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	上游仅在使用其专用开关（{switch}）和该卡的确切 PCI 地址时才允许。
+	The upstream measured this exact card, stock and unlocked.	上游测量过这张卡本身，包括原厂状态和解锁状态。
+	Untested	未测试
+	Upstream installation guides:	上游安装指南：
+	Upstream measurement	上游测量
+	Watch list (not installable):	关注列表（不可安装）：
+	{project} (10de:{device}): {state}	{project} (10de:{device})：{state}

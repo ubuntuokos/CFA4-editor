@@ -5440,3 +5440,28 @@ export.summary	Low	తక్కువ
 	User access	వినియోగదారు యాక్సెస్
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	మీకు {node}కి యాక్సెస్ లేదు. దాన్ని ఇచ్చే udev నియమం డిస్ట్రిబ్యూషన్ యొక్క {package} ప్యాకేజీతో వస్తుంది; దాన్ని ఇన్‌స్టాల్ చేసిన తర్వాత పరికరాన్ని తీసి మళ్లీ పెట్టండి.
 	{count} USB camera(s) or phone(s) found	{count} USB కెమెరాలు లేదా ఫోన్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	వినియోగదారుల నివేదికల ఆధారంగా, ఈ కార్డ్‌ను నేరుగా కొలిచినది కాదు.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 దీన్ని ఇన్‌స్టాల్ చేయదు. ఇది బూట్‌ను మార్చే, NVIDIAకి మాత్రమే, GPL-2.0-only కెర్నల్ మాడ్యూల్.
+	Experimental	ప్రయోగాత్మకం
+	GPU Unlock (information)	GPU Unlock (సమాచారం)
+	GPU Unlock datasheet on System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)లో GPU Unlock డేటాషీట్…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	హార్డ్‌వేర్ ద్వారా నిరోధించబడింది
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ల్యాప్‌టాప్ GPU: యంత్రం నిష్క్రియంగా ఉన్నప్పుడు GPUను ఆపివేస్తే అన్‌లాక్ పోవచ్చు.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU కనుగొనబడలేదు.
+	Not supported	మద్దతు లేదు
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	ఏ అప్‌స్ట్రీమ్ జాబితాలోనూ లేదు. ప్రొఫెషనల్ కార్డ్‌లు (RTX A శ్రేణి, డేటా సెంటర్) ఇప్పటికే పూర్తి టెన్సర్ వేగంతో నడుస్తాయి: అన్‌లాక్ చేయడానికి ఏమీ లేదు.
+	Partly works, not installable	పాక్షికంగా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయలేము
+	Reported	నివేదించబడింది
+	Snapshot of {date}: {sources}	{date} స్నాప్‌షాట్: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	మూలం: {project} {version}, కమిట్ {commit}, లైసెన్స్ {license}
+	The module accepts this card, but there is no measurement or report.	మాడ్యూల్ ఈ కార్డ్‌ను అంగీకరిస్తుంది, కానీ కొలత లేదా నివేదిక లేదు.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	అప్‌స్ట్రీమ్ దాని స్వంత స్విచ్ ({switch}) మరియు కార్డ్ యొక్క ఖచ్చితమైన PCI చిరునామాతో మాత్రమే అనుమతిస్తుంది.
+	The upstream measured this exact card, stock and unlocked.	అప్‌స్ట్రీమ్ ఈ కార్డ్‌నే, సాధారణ మరియు అన్‌లాక్ స్థితుల్లో కొలిచింది.
+	Untested	పరీక్షించబడలేదు
+	Upstream installation guides:	అప్‌స్ట్రీమ్ ఇన్‌స్టాలేషన్ గైడ్‌లు:
+	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
+	Watch list (not installable):	వాచ్‌లిస్ట్ (ఇన్‌స్టాల్ చేయలేము):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}

@@ -5438,3 +5438,28 @@ export.summary	Low	madal
 	User access	Kasutaja juurdepääs
 	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sul pole juurdepääsu seadmele {node}. Seda andev udev-reegel tuleb distributsiooni paketiga {package}; pärast paigaldamist ühenda seade lahti ja uuesti.
 	{count} USB camera(s) or phone(s) found	Leitud USB-kaameraid või telefone: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kasutajate teadete põhjal, mitte just selle kaardi mõõtmise järgi.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 seda ei paigalda. See on süsteemi käivitust muutev, ainult NVIDIA jaoks mõeldud GPL-2.0-only tuumamoodul.
+	Experimental	Katseline
+	GPU Unlock (information)	GPU Unlock (teave)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlocki andmeleht süsteemisätetes (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Riistvaraliselt blokeeritud
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Sülearvuti GPU: avamine võib kaduda, kui arvuti lülitab jõudeolekus GPU välja.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU-d ei leitud.
+	Not supported	Pole toetatud
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Pole ühelgi lähteprojekti loendil. Professionaalsed kaardid (RTX A-seeria, andmekeskused) töötavad juba täiskiirusel: midagi pole avada.
+	Partly works, not installable	Töötab osaliselt, pole paigaldatav
+	Reported	Teatatud
+	Snapshot of {date}: {sources}	Hetktõmmis {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Allikas: {project} {version}, commit {commit}, litsents {license}
+	The module accepts this card, but there is no measurement or report.	Moodul aktsepteerib seda kaarti, kuid mõõtmist ega teadet pole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Lähteprojekt lubab seda ainult oma lülitiga ({switch}) ja kaardi täpse PCI-aadressiga.
+	The upstream measured this exact card, stock and unlocked.	Lähteprojekt mõõtis just seda kaarti, tehaseseadetes ja avatuna.
+	Untested	Testimata
+	Upstream installation guides:	Lähteprojekti paigaldusjuhendid:
+	Upstream measurement	Lähteprojekti mõõtmine
+	Watch list (not installable):	Jälgimisloend (pole paigaldatav):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
