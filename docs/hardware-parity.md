@@ -60,7 +60,7 @@ Measured: NVENC HEVC round trip 48.9 dB luma PSNR (8-bit), 71.1 dB (10-bit) on a
 | Keys (Ultra Key), masks, distortions, transitions | GPU | CPU (masks have WGSL parity tests, not in the live path) | 10% |
 | Export rendering on the GPU | yes | **yes** (#421; Export ▸ GPU Rendering, Auto): 2.4× (1080p) to 3.2× (4K) faster on effects-heavy timelines | 80% |
 | Thumbnails on the GPU (26.0) | yes | CPU | 0% |
-| Software adapter fallback | warns | silently renders everything on the CPU (#632) | — |
+| Software adapter fallback | warns | the monitors and exports render on the CPU renderer on a software adapter (llvmpipe, lavapipe), and the router logs why (#632); `CFA4_GPU_SOFTWARE=1` forces the GPU path for tests | — |
 | Intel integrated graphics | supported | start-up crash on Intel UHD (#512) | — |
 
 ## Devices and I/O

@@ -91,7 +91,11 @@ vendor-lock switch, coverage report and the hostile-input tests of its `/sys` pr
 
 ## Not yet
 
-Phase 1 of ADR 0004 is partly done: `cfa4-platform` routes the Linux hardware decoder (NVDEC,
-VA-API, software) and the NVENC export encoder through this crate, with unchanged behaviour, and
-`perf.stats` → `route` reports the chains (`report::snapshot`). Still to move: the wgpu adapter
-choice of the compositor (#632) and the AI backends (candle), which phase 2 joins with Burn.
+Phase 1 of ADR 0004 is done for video: `cfa4-platform` routes the Linux hardware decoder (NVDEC,
+VA-API, software), the NVENC export encoder and the GPU compositor (task `display.composite`:
+`wgpu` on a GPU render node, else `cpu-compositor`) through this crate, and `perf.stats` → `route`
+reports the chains (`report::snapshot`). The compositor opens the GPU NVDEC decodes on, else the
+GPU of the `display` route (matched by PCI ids); a software rasteriser (llvmpipe, lavapipe) is
+never chosen, and an export on one renders on the CPU (#632; `CFA4_GPU_SOFTWARE=1` forces the
+lavapipe checks of the GPU path). Still to move: the AI backends (candle), which phase 2 joins
+with Burn.
