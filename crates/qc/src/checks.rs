@@ -703,6 +703,21 @@ fn video_black(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+fn video_frozen(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let p = match picture_ready(c, id, spec) {
+        Ok(p) => p,
+        Err(r) => return *r,
+    };
+    let (ev, dropped) = events(&picture::frozen_findings(&p.frozen_runs), c.rate, true, "");
+    let more = p.frozen_runs_total.saturating_sub(p.frozen_runs.len() as u64);
+    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(more));
+    r.detail.insert("frozenFrames".into(), json!(p.frozen_frames));
+    r.detail.insert("frozenRuns".into(), json!(p.frozen_runs_total));
+    r.detail.insert("minDurationMs".into(), json!(picture::FROZEN_MIN_MS));
+    r.detail.insert("meanLumaDifference".into(), json!(picture::FROZEN_DIFF));
+    r
+}
+
 fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -776,6 +791,7 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "audio.layout" => audio_layout(&c, id, spec),
             "video.contactSheet" => video_contact_sheet(&c, id, spec),
             "video.black" => video_black(&c, id, spec),
+            "video.frozen" => video_frozen(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),
