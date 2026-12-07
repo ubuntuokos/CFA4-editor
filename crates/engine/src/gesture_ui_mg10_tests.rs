@@ -2,7 +2,9 @@
 //! MG10 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, F1): the Project panel item
 //! (`projectItem`) as a target; a bound `source.open` without an item takes the item under the
 //! pointer. A child of `gesture_ui` so it reaches the private target functions; the helpers mirror
-//! `mg9_tests`.
+//! `mg9_tests`. F2: the Project panel's widgets are the Project context, so the bindings here are
+//! made in that context (a `global` binding does not run over a module's widgets, as on the
+//! Timeline and in the Effects tree).
 
 use super::*;
 
@@ -82,7 +84,7 @@ fn item(id: u64) -> Value {
 fn project_item_target_fills_source_open_and_the_binding_wins() {
     let mut s = session();
     let (media, sequence) = items(&s);
-    map(&mut s, "global", "source.open", Value::Null);
+    map(&mut s, "Project", "source.open", Value::Null);
     for (i, id) in [media, sequence].into_iter().enumerate() {
         let reply = drag(&mut s, 10_000_000_000 + i as u64 * 1_000_000_000, "project.tree", &item(id));
         assert_eq!(reply["injected"]["feedback"]["status"], "dispatched", "{id}");
@@ -97,7 +99,7 @@ fn project_item_target_fills_source_open_and_the_binding_wins() {
         assert_eq!(actions(&taken()), [("source.open".to_string(), json!({"item": media}))], "{widget}");
     }
     // a binding with its own item (or clip) runs unchanged
-    map(&mut s, "global", "source.open", json!({"item": sequence}));
+    map(&mut s, "Project", "source.open", json!({"item": sequence}));
     drag(&mut s, 30_000_000_000, "project.tree", &item(media));
     assert_eq!(actions(&taken()), [("source.open".to_string(), json!({"item": sequence}))]);
 }
@@ -106,7 +108,7 @@ fn project_item_target_fills_source_open_and_the_binding_wins() {
 fn playhead_set_over_a_project_item_has_nothing_to_jump_to() {
     let mut s = session();
     let (media, _) = items(&s);
-    map(&mut s, "global", "playhead.set", Value::Null);
+    map(&mut s, "Project", "playhead.set", Value::Null);
     let reply = drag(&mut s, 10_000_000_000, "project.tree", &item(media));
     assert_missing(&reply, NOTHING_TO_JUMP, "playhead.set over a project item");
 }
@@ -118,7 +120,7 @@ fn a_missing_project_item_dispatches_nothing() {
     let bin = s.execute("file.newBin", json!({"name": "MG10"})).unwrap()["bin"].as_u64().unwrap();
     let doomed = s.execute("file.newBin", json!({"name": "Gone"})).unwrap()["bin"].as_u64().unwrap();
     let _ = doomed;
-    map(&mut s, "global", "source.open", Value::Null);
+    map(&mut s, "Project", "source.open", Value::Null);
     // an item that is deleted before the stroke starts
     let gone =
         s.project.items.iter().filter(|(_, it)| matches!(it.kind, cfa4_project::ItemKind::Media(_))).map(|(id, _)| id.0).find(|id| *id != media).unwrap();
@@ -142,7 +144,7 @@ fn a_missing_project_item_dispatches_nothing() {
         t += 1_000_000_000;
     }
     // the same through a combination
-    s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": "source.open", "context": "global"})).unwrap();
+    s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": "source.open", "context": "Project"})).unwrap();
     sample(&mut s, json!({"op": "press", "code": 8, "tNs": t, "widget": "project.tree", "from": "editor", "target": item(gone)}));
     sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "project.tree", "from": "editor"}));
     let up = sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "project.tree", "from": "editor"}));
@@ -217,7 +219,7 @@ fn source_open_is_the_one_new_v19_command() {
 fn project_item_targets_do_not_change_the_project() {
     let mut s = session();
     let (media, sequence) = items(&s);
-    map(&mut s, "global", "source.open", Value::Null);
+    map(&mut s, "Project", "source.open", Value::Null);
     let history = s.execute("history.list", json!({})).unwrap();
     let project = serde_json::to_value(&s.project).unwrap();
     let mut t = 60_000_000_000u64;
@@ -283,7 +285,7 @@ fn an_evdev_press_takes_the_project_item_of_its_qt_copy() {
     ev(&s, SIDE, false, 1_100_000_000);
     s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
     s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
-    map(&mut s, "global", "source.open", Value::Null);
+    map(&mut s, "Project", "source.open", Value::Null);
     let _ = taken();
     sample(&mut s, json!({"op": "activate", "from": "window"}));
     // evdev first: the absorbed copy hands over the item
@@ -309,4 +311,53 @@ fn an_evdev_press_takes_the_project_item_of_its_qt_copy() {
     sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "project.tree"}));
     ev(&s, SIDE, false, t + 200_000_000);
     assert_eq!(actions(&taken()), [("source.open".to_string(), json!({"item": sequence}))]);
+}
+
+/// MG10 F2 [DÖNTÉS 7, t163u]: the Project panel, its views and its bin tabs and windows are the
+/// Project context; it is the sixth built-in profile row and offers `source.open` and
+/// `window.panel.Project`. The Effects tree stays Effects (MG9 F3).
+#[test]
+fn the_project_panel_is_the_project_context() {
+    for widget in [
+        "panel.Project",
+        "project.tree",
+        "project.icons",
+        "project.freeform",
+        "project.freeformScroll",
+        "project.search",
+        "projectBin.3.list",
+        "projectBin.3.icons",
+        "projectBin.3.freeform",
+        "projectBin.3.window",
+    ] {
+        assert_eq!(module_of(widget), Some("Project"), "{widget}");
+    }
+    for widget in ["panel.ProjectNotes", "projects.tree", "projectBin", "effects.search"] {
+        assert_ne!(module_of(widget), Some("Project"), "{widget}");
+    }
+    assert_eq!(module_of("effects.tree"), Some("Effects"));
+    assert_eq!(canonical_context("project"), "Project");
+    assert_eq!(canonical_context("Project"), "Project");
+    let mut s = session();
+    let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+    let project = view["profiles"].as_array().unwrap().iter().find(|row| row["context"] == "Project").unwrap().clone();
+    assert_eq!(
+        project,
+        json!({"context": "Project", "panel": "Project", "builtin": true, "mappings": [], "commands": ["source.open", "window.panel.Project"]})
+    );
+    // a mapping made with the lower-case name lands in the Project context
+    map(&mut s, "project", "source.open", Value::Null);
+    let (media, _) = items(&s);
+    let reply = drag(&mut s, 10_000_000_000, "projectBin.3.icons", &item(media));
+    assert_eq!(reply["activeContext"], "Project");
+    assert_eq!(actions(&taken()), [("source.open".to_string(), json!({"item": media}))]);
+    // a global binding does not run over the Project panel; elsewhere it still does
+    s.execute("surface.gesture.map", json!({"op": "remove", "id": "direction.right", "context": "Project"})).unwrap();
+    map(&mut s, "global", "playback.toggle", Value::Null);
+    let over = drag(&mut s, 20_000_000_000, "project.tree", &item(media));
+    assert_eq!(over["activeContext"], "Project");
+    assert!(actions(&taken()).is_empty());
+    let elsewhere = drag(&mut s, 30_000_000_000, "program.monitor", &Value::Null);
+    assert_eq!(elsewhere["activeContext"], "global");
+    assert_eq!(actions(&taken()).len(), 1);
 }
