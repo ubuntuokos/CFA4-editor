@@ -9,7 +9,6 @@
 # interface was added by CFA4 contributors (PR #827, then the top-level catalog), GPL-3.0-or-later;
 # see uk.tsv.attribution. A native-speaker review is welcome.
 
-	Inner/Outer Matte	Внутрішня/зовнішня маска
 	Inner Matte	Внутрішня маска
 	Outer Matte	Зовнішня маска
 	Sample Radius	Радіус вибірки
@@ -5517,3 +5516,4 @@
 	missing	відсутній
 	The 3D asset was removed.	3D-ресурс видалено.
 	The 3D asset was imported.	3D-ресурс імпортовано.
+	Inner/Outer Matte	Внутрішня/зовнішня маска
