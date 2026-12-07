@@ -38,6 +38,7 @@ cfa4-mxf = { path = "crates/mxf" }
 cfa4-cfb = { path = "crates/cfb" }
 cfa4-mpegts = { path = "crates/mpegts" }
 cfa4-dvd = { path = "crates/dvd" }
+cfa4-bluray = { path = "crates/bluray" }
 cfa4-st2110 = { path = "crates/st2110" }
 cfa4-io-core = { path = "crates/io-core" }
 cfa4-mpeg2v = { path = "crates/mpeg2v" }
@@ -101,6 +102,7 @@ cfa4-dcp-validate = { path = "crates/dcp-validate" }
 cfa4-dcp-inspect = { path = "crates/dcp-inspect" }
 cfa4-dcpomatic = { path = "crates/dcpomatic" }
 cfa4-rawadapter = { path = "crates/rawadapter" }
+cfa4-redline = { path = "crates/redline" }
 cfa4-apv = { path = "crates/apv" }
 cfa4-dng = { path = "crates/dng" }
 cfa4-g729 = { path = "crates/g729" }
@@ -159,6 +161,7 @@ cfa4-gpu = { path = "crates/gpu" }
 cfa4-scopes = { path = "crates/scopes" }
 cfa4-objtrack = { path = "crates/objtrack" }
 cfa4-mi = { path = "crates/mi" }
+cfa4-recipe = { path = "crates/recipe" }
 cfa4-qc = { path = "crates/qc" }
 cfa4-export = { path = "crates/export" }
 cfa4-smart-edit = { path = "crates/smart-edit" }

@@ -384,7 +384,7 @@ class SettingsDialog(QDialog):
             return self._path(f, value)
         if f.kind == "color":
             return self._color(f, value)
-        if f.kind in ("text", "font", "device"):
+        if f.kind in ("text", "font", "device", "program"):
             line = QLineEdit("" if value is None else str(value))
             line.textChanged.connect(lambda t, k=f.key: self._set(k, t))
             return line

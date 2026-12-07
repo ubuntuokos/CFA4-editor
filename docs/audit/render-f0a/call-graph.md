@@ -381,6 +381,7 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
+| `cfa4-engine/redline.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/relink.rs` | `cfa4-media` | `MediaInfo`, `SharedSource`, `is_importable` |
 | `cfa4-engine/relink.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/relink.rs` | `cfa4-render` | `offline` |
@@ -407,7 +408,7 @@ graph LR
 | `cfa4-engine/sequence_tools.rs` | `cfa4-project` | `AudioChannels`, `ItemKind`, `Sequence`, `Track`, `Transition`, `TransitionId` |
 | `cfa4-engine/sequence_tools.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/settings.rs` | `cfa4-media` | `MediaKind`, `backend_enabled`, `registered_fallbacks`, `set_backend_enabled` |
-| `cfa4-engine/settings.rs` | `cfa4-project` | `Label`, `Param`, `ParamValue`, `TrackItem` |
+| `cfa4-engine/settings.rs` | `cfa4-project` | `Label`, `Param`, `ParamValue`, `SequenceSettings`, `TrackItem` |
 | `cfa4-engine/settings.rs` | `cfa4-render` | `vfx` |
 | `cfa4-engine/settings.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/short_clips.rs` | `cfa4-project` | `ClipId` |
@@ -871,12 +872,15 @@ graph LR
 | `cfa4-render` | `remix.rs` | `is_remixed` |
 | `cfa4-smart-edit` | `smart_render.rs` | `plan_smart_render` |
 | `cfa4-testkit` | `golden.rs` | `encode_png` |
+| `cfa4-testkit` | `oracle.rs` | `encoders_or_skip` |
 | `cfa4-testkit` | `oracle.rs` | `ffmpeg_has_encoder` |
+| `cfa4-testkit` | `oracle.rs` | `fixture_encoders_or_skip` |
+| `cfa4-testkit` | `oracle.rs` | `missing_fixture_encoder` |
 | `cfa4-testkit` | `wav.rs` | `encode_f32` |
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 690 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 694 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

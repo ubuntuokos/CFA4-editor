@@ -1357,6 +1357,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-bluray"
+version = "0.10.0"
+dependencies = [
+ "cfa4-mpegts",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-canopus"
 version = "0.10.0"
 dependencies = [
@@ -1790,6 +1798,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
+ "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
  "cfa4-sandbox",
@@ -1831,6 +1840,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-av1",
  "cfa4-bitstream",
+ "cfa4-bluray",
  "cfa4-captions",
  "cfa4-cineform",
  "cfa4-codecs",
@@ -2469,6 +2479,7 @@ dependencies = [
  "cfa4-frame",
  "cfa4-gpu",
  "cfa4-h264",
+ "cfa4-h264enc",
  "cfa4-hevc",
  "cfa4-isobmff",
  "cfa4-media",
@@ -2597,6 +2608,25 @@ version = "0.10.0"
 dependencies = [
  "cfa4-realmedia",
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-recipe"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-redline"
+version = "0.10.0"
+dependencies = [
+ "rustix 1.1.6",
  "thiserror 2.0.21",
 ]
 

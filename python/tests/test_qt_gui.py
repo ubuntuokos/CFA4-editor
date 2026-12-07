@@ -3034,8 +3034,21 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_pulldown.isEnabled() and dlg.params()["dvdPulldown"] == "off"
         dlg.dvd_pulldown.setCurrentIndex(dlg.dvd_pulldown.findData("soft"))
         assert dlg.params()["dvdPulldown"] == "soft"
+        # the DVD menu (CFA4-DVD-MENU-001 D1): only for a DVD-Video folder, off until it is ticked
+        assert dlg.dvd_menu.isEnabled() and not dlg.dvd_menu_title.isEnabled() and "dvdMenu" in dlg.params()
+        assert dlg.params()["dvdMenu"] is None
+        dlg.dvd_menu.setChecked(True)
+        dlg.dvd_menu_title.setText(" Film ")
+        assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
+        dlg.dvd_menu_chapters.setChecked(False)
+        assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # so is a Blu-ray Disc folder (BDMV)
+        dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
+        assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
+        assert dlg.params()["mpeg2Container"] == "bdmv"
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
+        assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)
         dlg.audio_codec.setCurrentIndex(dlg.audio_codec.findData("ac3"))

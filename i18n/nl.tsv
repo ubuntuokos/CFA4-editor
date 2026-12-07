@@ -5005,6 +5005,8 @@ export.summary	Low	laag
 	Trail	Spoor
 	Use gestures in the window	Gebaren in het venster gebruiken
 	DVD-Video folder (VIDEO_TS)	DVD-Video-map (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-map (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-map
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-map (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorf, 6 Mbps, GOP 15, AC-3 192 kbps, hoofdstukken uit de hoofdstukmarkeringen van de sequentie
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5170,3 +5172,65 @@ export.summary	Low	laag
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bit DSD op 2,8224 MHz (SACD-frequentie)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Zacht (film met 23,976 b/s)
+	DVD menu	Dvd-menu
+	Menu title	Menutitel
+	Chapter menu	Hoofdstukkenmenu
+	System	Systeem
+	Locations	Locaties
+	External Programs	Externe programma’s
+	Projects start in	Projecten starten in
+	Projects folder	Projectmap
+	Import starts in	Importeren start in
+	Import folder	Importmap
+	Export starts in	Exporteren start in
+	Export folder	Exportmap
+	Capture folder	Opnamemap
+	Temporary files folder	Map voor tijdelijke bestanden
+	Last used folder	Laatst gebruikte map
+	Pinned folder	Vastgezette map
+	Next to the project	Naast het project
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Een lege map betekent de standaard: naast het project voor opnamen, de cachemap voor tijdelijke bestanden.
+	Image editor	Afbeeldingseditor
+	Audio editor	Audio-editor
+	Animation editor	Animatie-editor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Origineel bewerken opent een bestand met het programma voor het type. Een leeg pad betekent het standaardprogramma van het systeem.
+	System default	Systeemstandaard
+	Find in PATH	Zoeken in PATH
+	Choose a program	Een programma kiezen
+	Not found	Niet gevonden
+	Found	Gevonden
+	This folder does not exist; the dialog starts in its own folder.	Deze map bestaat niet; het dialoogvenster start in zijn eigen map.
+	Project Defaults	Projectstandaarden
+	New sequence preset	Voorinstelling nieuwe sequentie
+	Audio sample rate (Hz)	Audiosamplefrequentie (Hz)
+	Master channels	Mastercanalen
+	Video tracks	Videosporen
+	Audio tracks	Audiosporen
+	Preview codec	Voorbeeldcodec
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Een nieuwe sequentie begint met deze waarden. Bestaande sequenties en geopende projectbestanden veranderen niet.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

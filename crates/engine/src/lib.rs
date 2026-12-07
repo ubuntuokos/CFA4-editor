@@ -76,6 +76,7 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 mod raw_adapter;
+mod redline;
 pub mod relink;
 pub mod remix;
 pub mod render_events;
@@ -142,7 +143,29 @@ pub trait DisplayRenderer {
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
 /// this platform"). Use this instead of `std::env::temp_dir()` in any code the web build runs.
 pub fn temp_dir() -> std::path::PathBuf {
-    if cfg!(target_arch = "wasm32") { std::path::PathBuf::from("/tmp") } else { std::env::temp_dir() }
+    if cfg!(target_arch = "wasm32") {
+        return std::path::PathBuf::from("/tmp");
+    }
+    if let Some(dir) = TEMP_OVERRIDE.read().unwrap_or_else(std::sync::PoisonError::into_inner).as_ref() {
+        return dir.clone();
+    }
+    std::env::temp_dir()
+}
+
+/// `dir` once it exists (created if missing); `None` when it cannot be made.
+pub(crate) fn usable_temp_dir(dir: Option<std::path::PathBuf>) -> Option<std::path::PathBuf> {
+    dir.filter(|d| std::fs::create_dir_all(d).is_ok() && d.is_dir())
+}
+
+/// Settings ▸ Locations ▸ Temporary files folder, once it exists (see [`set_temp_dir`]).
+static TEMP_OVERRIDE: std::sync::RwLock<Option<std::path::PathBuf>> = std::sync::RwLock::new(None);
+
+/// Make [`temp_dir`] answer `dir` (created if missing), or the OS temp folder again for `None`.
+/// A folder that cannot be created leaves the OS one in place. Returns the folder now in use.
+pub fn set_temp_dir(dir: Option<std::path::PathBuf>) -> std::path::PathBuf {
+    let dir = usable_temp_dir(dir);
+    *TEMP_OVERRIDE.write().unwrap_or_else(std::sync::PoisonError::into_inner) = dir;
+    temp_dir()
 }
 
 #[derive(Debug, thiserror::Error)]

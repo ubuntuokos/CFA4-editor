@@ -5012,6 +5012,8 @@
 	Trail	Spur
 	Use gestures in the window	Gesten im Fenster verwenden
 	DVD-Video folder (VIDEO_TS)	DVD-Video-Ordner (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc-Ordner (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc-Ordner
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video-Ordner (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorph, 6 Mbps, GOP 15, AC-3 192 kbps, Kapitel aus den Kapitelmarkern der Sequenz
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5177,3 +5179,65 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, Stereo-1-Bit-DSD mit 2,8224 MHz (SACD-Rate)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Weich (Film mit 23,976 B/s)
+	DVD menu	DVD-Menü
+	Menu title	Menütitel
+	Chapter menu	Kapitelmenü
+	System	System
+	Locations	Orte
+	External Programs	Externe Programme
+	Projects start in	Projekte starten in
+	Projects folder	Projektordner
+	Import starts in	Import startet in
+	Import folder	Importordner
+	Export starts in	Export startet in
+	Export folder	Exportordner
+	Capture folder	Aufnahmeordner
+	Temporary files folder	Ordner für temporäre Dateien
+	Last used folder	Zuletzt verwendeter Ordner
+	Pinned folder	Festgelegter Ordner
+	Next to the project	Neben dem Projekt
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Ein leerer Ordner bedeutet die Vorgabe: neben dem Projekt für Aufnahmen, der Cache-Ordner für temporäre Dateien.
+	Image editor	Bildeditor
+	Audio editor	Audioeditor
+	Animation editor	Animationseditor
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Original bearbeiten öffnet eine Datei mit dem Programm für ihren Typ. Ein leerer Pfad bedeutet das Standardprogramm des Systems.
+	System default	Systemstandard
+	Find in PATH	Im PATH suchen
+	Choose a program	Programm auswählen
+	Not found	Nicht gefunden
+	Found	Gefunden
+	This folder does not exist; the dialog starts in its own folder.	Dieser Ordner existiert nicht; der Dialog startet in seinem eigenen Ordner.
+	Project Defaults	Projektvorgaben
+	New sequence preset	Vorgabe für neue Sequenzen
+	Audio sample rate (Hz)	Audio-Abtastrate (Hz)
+	Master channels	Master-Kanäle
+	Video tracks	Videospuren
+	Audio tracks	Audiospuren
+	Preview codec	Vorschau-Codec
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Eine neue Sequenz beginnt mit diesen Werten. Vorhandene Sequenzen und geöffnete Projektdateien ändern sich nicht.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

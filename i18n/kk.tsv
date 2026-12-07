@@ -5007,6 +5007,8 @@ export.summary	Low	төмен
 	Trail	Із
 	Use gestures in the window	Терезені қимылмен басқару
 	DVD-Video folder (VIDEO_TS)	DVD-Video қалтасы (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Blu-ray Disc қалтасы (BDMV)
+	Blu-ray Disc folder	Blu-ray Disc қалтасы
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video қалтасы (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 анаморфты, 6 Mbps, GOP 15, AC-3 192 kbps, тараулар реттіліктің Тарау белгілерінен
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5172,3 +5174,65 @@ export.summary	Low	төмен
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1 биттік DSD, 2,8224 МГц (SACD жиілігі)
 	Pulldown (3:2)	Пулдаун (3:2)
 	Soft (23.976 fps film)	Жұмсақ (23,976 к/с фильм)
+	DVD menu	DVD мәзірі
+	Menu title	Мәзір атауы
+	Chapter menu	Тараулар мәзірі
+	System	Жүйе
+	Locations	Орындар
+	External Programs	Сыртқы бағдарламалар
+	Projects start in	Жобалар мына жерде ашылады
+	Projects folder	Жобалар қалтасы
+	Import starts in	Импорт мына жерден басталады
+	Import folder	Импорт қалтасы
+	Export starts in	Экспорт мына жерден басталады
+	Export folder	Экспорт қалтасы
+	Capture folder	Жазу қалтасы
+	Temporary files folder	Уақытша файлдар қалтасы
+	Last used folder	Соңғы пайдаланылған қалта
+	Pinned folder	Бекітілген қалта
+	Next to the project	Жобаның жанында
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Бос қалта әдепкіні білдіреді: жазбалар үшін жобаның жанында, уақытша файлдар үшін кэш қалтасы.
+	Image editor	Сурет редакторы
+	Audio editor	Дыбыс редакторы
+	Animation editor	Анимация редакторы
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	«Төлнұсқаны өңдеу» файлды оның түріне арналған бағдарламамен ашады. Бос жол жүйенің әдепкі бағдарламасын білдіреді.
+	System default	Жүйенің әдепкісі
+	Find in PATH	PATH ішінде іздеу
+	Choose a program	Бағдарламаны таңдау
+	Not found	Табылмады
+	Found	Табылды
+	This folder does not exist; the dialog starts in its own folder.	Бұл қалта жоқ; диалог өз қалтасынан басталады.
+	Project Defaults	Жобаның әдепкі параметрлері
+	New sequence preset	Жаңа тізбектің алдын ала параметрі
+	Audio sample rate (Hz)	Дыбыстың дискреттеу жиілігі (Hz)
+	Master channels	Негізгі арналар
+	Video tracks	Бейне тректері
+	Audio tracks	Аудио тректері
+	Preview codec	Алдын ала қарау кодегі
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Жаңа тізбек осы мәндермен басталады. Бар тізбектер мен ашылған жоба файлдары өзгермейді.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps

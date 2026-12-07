@@ -5016,6 +5016,8 @@
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers	Carpeta DVD-Video (VIDEO_TS): MPEG-2 720×480 a 29,97 fps, 16:9 anamórfico, 6 Mbps, GOP 18, AC-3 a 192 kbps, capítulos a partir de los marcadores de capítulo de la secuencia
 	DVD-Video folder (VIDEO_TS)	Carpeta DVD-Video (VIDEO_TS)
+	Blu-ray Disc folder (BDMV)	Carpeta Blu-ray Disc (BDMV)
+	Blu-ray Disc folder	Carpeta Blu-ray Disc
 
 # DCP package views (DCP-23)
 	Package	Paquete
@@ -5177,3 +5179,65 @@
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (frecuencia de SACD)
 	Pulldown (3:2)	Pulldown (3:2)
 	Soft (23.976 fps film)	Suave (película a 23,976 fps)
+	DVD menu	Menú de DVD
+	Menu title	Título del menú
+	Chapter menu	Menú de capítulos
+	System	Sistema
+	Locations	Ubicaciones
+	External Programs	Programas externos
+	Projects start in	Los proyectos empiezan en
+	Projects folder	Carpeta de proyectos
+	Import starts in	La importación empieza en
+	Import folder	Carpeta de importación
+	Export starts in	La exportación empieza en
+	Export folder	Carpeta de exportación
+	Capture folder	Carpeta de captura
+	Temporary files folder	Carpeta de archivos temporales
+	Last used folder	Última carpeta usada
+	Pinned folder	Carpeta fijada
+	Next to the project	Junto al proyecto
+	An empty folder means the default: next to the project for captures, the cache folder for temporary files.	Una carpeta vacía significa la predeterminada: junto al proyecto para las capturas, la carpeta de caché para los archivos temporales.
+	Image editor	Editor de imágenes
+	Audio editor	Editor de audio
+	Animation editor	Editor de animación
+	Blender	Blender
+	Edit Original opens a file with the program for its type. An empty path means the system's default program.	Editar original abre un archivo con el programa de su tipo. Una ruta vacía significa el programa predeterminado del sistema.
+	System default	Predeterminado del sistema
+	Find in PATH	Buscar en PATH
+	Choose a program	Elegir un programa
+	Not found	No encontrado
+	Found	Encontrado
+	This folder does not exist; the dialog starts in its own folder.	Esta carpeta no existe; el cuadro de diálogo empieza en su propia carpeta.
+	Project Defaults	Valores predeterminados del proyecto
+	New sequence preset	Ajuste de la secuencia nueva
+	Audio sample rate (Hz)	Frecuencia de muestreo de audio (Hz)
+	Master channels	Canales maestros
+	Video tracks	Pistas de vídeo
+	Audio tracks	Pistas de audio
+	Preview codec	Códec de previsualización
+	A new sequence starts with these values. Sequences that exist, and project files you open, do not change.	Una secuencia nueva empieza con estos valores. Las secuencias existentes y los archivos de proyecto que abra no cambian.
+	DCI 2K Flat 24 fps	DCI 2K Flat 24 fps
+	DCI 2K Scope 24 fps	DCI 2K Scope 24 fps
+	DCI 4K Full 24 fps	DCI 4K Full 24 fps
+	HD 1080p 23.976 fps	HD 1080p 23.976 fps
+	HD 1080p 24 fps	HD 1080p 24 fps
+	HD 1080p 25 fps	HD 1080p 25 fps
+	HD 1080p 29.97 fps	HD 1080p 29.97 fps
+	HD 1080p 30 fps	HD 1080p 30 fps
+	HD 1080p 50 fps	HD 1080p 50 fps
+	HD 1080p 59.94 fps	HD 1080p 59.94 fps
+	HD 1080p 60 fps	HD 1080p 60 fps
+	HD 720p 25 fps	HD 720p 25 fps
+	HD 720p 29.97 fps	HD 720p 29.97 fps
+	HD 720p 50 fps	HD 720p 50 fps
+	HD 720p 59.94 fps	HD 720p 59.94 fps
+	Square 1080x1080 30 fps	Square 1080x1080 30 fps
+	UHD 2160p 23.976 fps	UHD 2160p 23.976 fps
+	UHD 2160p 24 fps	UHD 2160p 24 fps
+	UHD 2160p 25 fps	UHD 2160p 25 fps
+	UHD 2160p 29.97 fps	UHD 2160p 29.97 fps
+	UHD 2160p 30 fps	UHD 2160p 30 fps
+	UHD 2160p 50 fps	UHD 2160p 50 fps
+	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
+	UHD 2160p 60 fps	UHD 2160p 60 fps
+	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
