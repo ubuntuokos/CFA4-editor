@@ -1,6 +1,6 @@
 # ADR 0019 – DeckLink I/O (külön folyamat, C++-réteg, licenckivétel)
 
-**Dátum:** 2026-12-07 · **Állapot:** javasolt, a tulajdonos jóváhagyására vár (a döntések D1–D13 jóváhagyottak 2026-11-14-től; ez az ADR csak írásba foglalja őket, nem dönt újra) ·
+**Dátum:** 2026-12-07 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-12-07; a döntések D1–D13 jóváhagyottak 2026-11-14-től, ez az ADR csak írásba foglalja őket) ·
 **Terv:** [CFA4-DECKLINK-001 FINAL 1.0](../plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.4 ·
 **Érintett rész:** új `crates/capture`, `crates/anc`, `crates/ingest`, `crates/io`, `crates/decklink`, `apps/cfa4-io-host`, `apps/cfa4-cli` (serve `io.*`), `docs/licensing.md`.
 
@@ -44,4 +44,3 @@ A DeckLink SDI/HDMI hardver futtatókönyvtára (`libDeckLinkAPI.so`, a Blackmag
 | # | Mit | Ki dönt |
 | --- | --- | --- |
 | 1 | A fejlécek vendorálása az EULA átnézése után | tulajdonos |
-| 2 | Az ADR elfogadása | tulajdonos |
