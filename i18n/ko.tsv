@@ -5376,3 +5376,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	카메라 {cameras}대, 카메라 카드 {cards}개 발견
 	{cards} camera card(s) found	카메라 카드 {cards}개 발견
 	{count} clip or photo file(s), {size}	클립 또는 사진 파일 {count}개, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	에어브러시
+	Buttons	버튼
+	Drawing Tablets	드로잉 태블릿
+	Drawing Tablets…	드로잉 태블릿…
+	Eraser	지우개
+	Hover	호버
+	Jog/shuttle (HID)	조그/셔틀 (HID)
+	MIDI & Control Devices	MIDI 및 컨트롤 장치
+	MIDI & Control Devices…	MIDI 및 컨트롤 장치…
+	MIDI Timecode input	MIDI 타임코드 입력
+	MIDI Timecode output	MIDI 타임코드 출력
+	MIDI controller	MIDI 컨트롤러
+	No MIDI or control device found.	MIDI 또는 컨트롤 장치를 찾을 수 없습니다.
+	No drawing tablet found.	드로잉 태블릿을 찾을 수 없습니다.
+	Pen	펜
+	Pressure	압력
+	Puck (tablet mouse)	퍽 (태블릿 마우스)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	읽기 전용: CFA4가 찾은 MIDI 컨트롤러, 조그/셔틀 장치, MIDI 타임코드 포트입니다. 설정은 컨트롤 서피스 및 타임코드 동기화 페이지에서 합니다.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	읽기 전용: 시스템이 보고한 펜, 에어브러시, 태블릿 퍽입니다. Wayland에서는 펜이 처음 닿은 뒤에야 태블릿이 나타나기도 합니다.
+	Reading the input devices failed: {error}	입력 장치를 읽지 못했습니다: {error}
+	Receives	수신
+	Seat	시트
+	Sends	송신
+	System ID	시스템 ID
+	Tangential pressure	접선 압력
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	압력 곡선과 펜 버튼은 시스템 설정입니다. 아직 펜을 쓰는 CFA4 기능이 없으므로 여기서 설정할 것이 없습니다.
+	This device is set up on its own page.	이 장치는 자체 페이지에서 설정합니다.
+	Tilt (X/Y)	기울기 (X/Y)
+	Timecode Sync…	타임코드 동기화…
+	USB ID	USB ID
+	{count} control device(s) found	컨트롤 장치 {count}개 발견
+	{count} tablet device(s)	태블릿 장치 {count}개
+	{count} tablet device(s) found	태블릿 장치 {count}개 발견

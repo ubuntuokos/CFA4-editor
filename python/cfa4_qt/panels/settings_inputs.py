@@ -1,0 +1,319 @@
+"""Hardware & Devices ▸ **Drawing Tablets** and **MIDI & Control Devices** (CFA4-SETTINGS-HW-005
+R2, R3, ``docs/plans/CFA4-SETTINGS-HW-005.md``): two read-only device pages.
+
+* Drawing Tablets: Qt's ``QInputDevice.devices()`` that are pens, airbrushes or pucks, or report
+  pressure. CFA4 has no pen feature yet, so the page has no setting of its own (plan D4); the
+  pressure curve and the buttons are system settings (libinput, libwacom).
+* MIDI & Control Devices: nothing new is detected. The engine's ``surface.devices`` (MIDI
+  controllers, jog/shuttle HID devices) and ``timecodeSync.devices`` (the MIDI Timecode ports) on
+  one page, each marked by type and whether CFA4 uses it; the settings stay on Control Surfaces
+  and Timecode Sync, which the Settings tab links to (plan D5).
+
+Object names: ``settings.tablets.page`` / ``settings.midi.page`` (``.list``, ``.tabs``,
+``.tab.<key>``, ``.empty``), ``settings.tablets.status``, ``settings.tablets.refresh``,
+``settings.tablets.details``, ``settings.tablets.capabilities``, ``settings.tablets.log``,
+``settings.midi.status``, ``settings.midi.refresh``, ``settings.midi.details``,
+``settings.midi.capabilities``, ``settings.midi.log``, ``settings.midi.open.controlSurfaces``,
+``settings.midi.open.timecodeSync``.
+"""
+
+from __future__ import annotations
+
+import datetime
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from PySide6.QtCore import QObject, Qt
+from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+
+from .. import theme
+from ..i18n import N_, fmt, tr
+from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
+from .settings_cameras import CAMERAS_PAGE
+from .settings_devices import LOG_LINES
+from .settings_overview import EXTRA_ROWS, Row
+
+TABLETS_PAGE = "tablets"
+MIDI_PAGE = "midi"
+TABLETS_TITLE = N_("Drawing Tablets")
+MIDI_TITLE = N_("MIDI & Control Devices")
+TABLET_KINDS = {"pen": N_("Pen"), "eraser": N_("Eraser"), "airbrush": N_("Airbrush"), "puck": N_("Puck (tablet mouse)")}
+CAPABILITY_TITLES = (("pressure", N_("Pressure")), ("tilt", N_("Tilt (X/Y)")), ("rotation", N_("Rotation")),
+                     ("tangential", N_("Tangential pressure")), ("hover", N_("Hover")))
+MIDI_KINDS = {"midi": N_("MIDI controller"), "hid": N_("Jog/shuttle (HID)"), "osc": N_("OSC"),
+              "mtcIn": N_("MIDI Timecode input"), "mtcOut": N_("MIDI Timecode output")}
+
+
+@dataclass(frozen=True)
+class Tablet:
+    id: str
+    name: str
+    kind: str  # pen / eraser / airbrush / puck
+    buttons: int = 0
+    seat: str = ""
+    capabilities: frozenset[str] = frozenset()
+
+
+def tablets() -> list[Tablet]:
+    """The pens, airbrushes and pucks Qt knows now (on Wayland a tablet may only appear after the
+    pen first touches it)."""
+    from PySide6.QtGui import QGuiApplication, QInputDevice, QPointingDevice
+
+    if QGuiApplication.instance() is None:
+        return []
+    caps = {"pressure": QInputDevice.Capability.Pressure, "tilt": QInputDevice.Capability.XTilt,
+            "rotation": QInputDevice.Capability.Rotation, "tangential": QInputDevice.Capability.TangentialPressure,
+            "hover": QInputDevice.Capability.Hover}
+    kinds = {QInputDevice.DeviceType.Stylus: "pen", QInputDevice.DeviceType.Airbrush: "airbrush", QInputDevice.DeviceType.Puck: "puck"}
+    out: list[Tablet] = []
+    for d in QInputDevice.devices():
+        kind = kinds.get(d.type(), "")
+        if not kind and not d.hasCapability(QInputDevice.Capability.Pressure):
+            continue
+        if isinstance(d, QPointingDevice):
+            if d.pointerType() == QPointingDevice.PointerType.Eraser:
+                kind = "eraser"
+            buttons = d.buttonCount()
+        else:
+            buttons = 0
+        out.append(Tablet(str(d.systemId()), d.name() or tr("Unknown device"), kind or "pen", buttons, d.seatName(),
+                          frozenset(k for k, c in caps.items() if d.hasCapability(c))))
+    return out
+
+
+def _log(lines: list[str], text: str) -> None:
+    lines.append(f"{datetime.datetime.now().strftime('%H:%M:%S')}  {text}")
+    del lines[:-LOG_LINES]
+
+
+def _refresh(parent: QWidget, name: str, go: Callable[[], None]) -> QPushButton:
+    b = QPushButton(tr("Detect Again"), parent)
+    b.setObjectName(name)
+    b.setAutoDefault(False)
+    b.clicked.connect(lambda _c=False: go())
+    return b
+
+
+def _link(parent: QWidget, name: str, text: str, go: Callable[[], None]) -> QPushButton:
+    b = QPushButton(text, parent)
+    b.setObjectName(name)
+    b.setAutoDefault(False)
+    b.setFlat(True)
+    b.setStyleSheet(f"QPushButton {{ color: {theme.current().accent}; text-align: left; border: none; }}")
+    b.clicked.connect(lambda _c=False: go())
+    return b
+
+
+class TabletPages(QObject):
+    def __init__(self, parent: QObject | None, changed: Callable[[str], None], tablets_fn: Callable[[], list[Tablet]] = tablets) -> None:
+        super().__init__(parent)
+        self.changed = changed
+        self.tablets_fn = tablets_fn
+        self.tablets: list[Tablet] | None = None
+        self.log: list[str] = []
+        self.selected = ""
+
+    def load(self, page: str, refresh: bool = False) -> None:
+        if page != TABLETS_PAGE or (self.tablets is not None and not refresh):
+            return
+        try:
+            self.tablets = self.tablets_fn()
+        except Exception as e:  # noqa: BLE001 - an odd input device must not take the dialog down
+            self.tablets = []
+            _log(self.log, fmt("Reading the input devices failed: {error}", error=str(e)))
+        else:
+            _log(self.log, fmt("{count} tablet device(s) found", count=len(self.tablets)))
+        self.changed(TABLETS_PAGE)
+
+    def page(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(8)
+        col.addWidget(label(box, tr("Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it."), dim=True))
+        col.addWidget(_refresh(box, "settings.tablets.refresh", lambda: self.load(TABLETS_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
+        col.addWidget(label(box, tr(TABLETS_TITLE), "settings.tablets.status", bold=True))
+        entries = [DeviceEntry(t.id, t.name, tr(TABLET_KINDS.get(t.kind, t.kind))) for t in self.tablets or []]
+        col.addWidget(DevicePage(box, "settings.tablets.page", entries, lambda k, e, p: self._tab(k, e, p, label),
+                                 (DETAILS, CAPABILITIES, SETTINGS, DIAGNOSTICS), self.selected,
+                                 lambda i: setattr(self, "selected", i), tr("No drawing tablet found.")))
+        return box
+
+    def _tab(self, key: str, e: DeviceEntry, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        if key == "diagnostics":
+            return label(parent, "\n".join(self.log) or tr("Nothing to report."), "settings.tablets.log")
+        t = next((x for x in self.tablets or [] if x.id == e.id), None)
+        if t is None:
+            return label(parent, tr("The device is gone."))
+        if key == "details":
+            return rows_widget(parent, [(tr("Name"), t.name), (tr("Type"), tr(TABLET_KINDS.get(t.kind, t.kind))), (tr("Buttons"), str(t.buttons)),
+                                        (tr("System ID"), t.id), (tr("Seat"), t.seat)], "settings.tablets.details")
+        if key == "capabilities":
+            return rows_widget(parent, [(tr(title), tr("Yes") if k in t.capabilities else tr("No")) for k, title in CAPABILITY_TITLES],
+                               "settings.tablets.capabilities")
+        return label(parent, tr("The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here."), dim=True)
+
+
+@dataclass(frozen=True)
+class MidiDevice:
+    id: str
+    name: str
+    kind: str  # midi / hid / osc / mtcIn / mtcOut
+    used: bool
+    port: str = ""
+    vendor: str = ""
+    error: str = ""
+    profile: str = ""
+
+
+class MidiPages(QObject):
+    """``engine.call`` / ``engine.execute`` as the dialog's; ``values()`` is the draft (profiles,
+    assignments, the Timecode Sync ports)."""
+
+    def __init__(self, parent: QObject | None, engine: Any, changed: Callable[[str], None], values: Callable[[], dict[str, Any]] = dict) -> None:
+        super().__init__(parent)
+        self.engine = engine
+        self.changed = changed
+        self.values = values
+        self.surfaces: dict[str, Any] | None = None
+        self.ports: dict[str, Any] | None = None
+        self.profiles: dict[str, str] = {}
+        self.warnings: list[str] = []
+        self.log: list[str] = []
+        self.selected = ""
+        self.open_page: Callable[[str], None] | None = None
+
+    def load(self, page: str, refresh: bool = False) -> None:
+        if page != MIDI_PAGE or (self.surfaces is not None and not refresh):
+            return
+        self.surfaces, self.ports = None, None
+        call = getattr(self.engine, "call", None)
+        execute = getattr(self.engine, "execute", None)
+        if call is None or execute is None:
+            self.surfaces, self.ports = {"devices": [], "problems": [tr("no answer")]}, {}
+            self.changed(MIDI_PAGE)
+            return
+
+        def surfaces(r: Any, _b: Any = None) -> None:
+            self.surfaces = r if isinstance(r, dict) else {"devices": []}
+            _log(self.log, fmt("{count} control device(s) found", count=len(self._surface_rows())))
+            self.changed(MIDI_PAGE)
+
+        def ports(r: Any, _b: Any = None) -> None:
+            self.ports = r if isinstance(r, dict) else {}
+            self.changed(MIDI_PAGE)
+
+        def profiles(r: Any, _b: Any = None) -> None:
+            rows = r.get("profiles") if isinstance(r, dict) else None
+            self.profiles = {str(p.get("id")): str(p.get("name") or p.get("id")) for p in rows or [] if isinstance(p, dict)}
+            self.changed(MIDI_PAGE)
+
+        def warnings(r: Any, _b: Any = None) -> None:
+            rows = r.get("devices") if isinstance(r, dict) else None
+            self.warnings = [f"{row.get('device')}: {w}" for row in rows or [] if isinstance(row, dict) for w in row.get("warnings") or []]
+            self.changed(MIDI_PAGE)
+
+        execute("controlSurfaces.profiles", {}, on_reply=profiles, on_error=lambda _m: None)
+        execute("surface.profile.warnings", {}, on_reply=warnings, on_error=lambda _m: None)
+        call("timecodeSync.devices", {}, on_reply=ports, on_error=lambda m: ports({}))
+        call("surface.devices", {}, on_reply=surfaces, on_error=lambda m: surfaces({"devices": [], "problems": [str(m)]}))
+
+    def value(self, key: str) -> Any:
+        cur: Any = self.values() or {}
+        for part in key.split("."):
+            cur = cur.get(part) if isinstance(cur, dict) else None
+        return cur
+
+    def _surface_rows(self) -> list[dict[str, Any]]:
+        return [d for d in (self.surfaces or {}).get("devices") or [] if isinstance(d, dict)]
+
+    def devices(self) -> list[MidiDevice]:
+        out: list[MidiDevice] = []
+        for d in self._surface_rows():
+            vid, pid = d.get("vid"), d.get("pid")
+            vendor = f"{vid:04x}:{pid:04x}" if isinstance(vid, int) and isinstance(pid, int) else ""
+            out.append(MidiDevice(str(d.get("device") or ""), str(d.get("name") or d.get("device") or ""), str(d.get("protocol") or "midi"),
+                                  bool(d.get("enabled", True)) and d.get("state") != "disabled", str(d.get("port") or ""), vendor,
+                                  str(d.get("error") or ""), str(d.get("profile") or "")))
+        ports = self.ports or {}
+        mtc_in = str(self.value("timecodeSync.mtcInputPort") or "")
+        mtc_out = str(self.value("timecodeSync.mtcOutputPort") or "")
+        chase = bool(self.value("timecodeSync.chase")) and self.value("timecodeSync.source") == "mtc"
+        generate = bool(self.value("timecodeSync.generateMtc"))
+        for key, kind, chosen, on in (("mtcInputs", "mtcIn", mtc_in, chase), ("mtcOutputs", "mtcOut", mtc_out, generate)):
+            for name in ports.get(key) or []:
+                if isinstance(name, str):
+                    out.append(MidiDevice(f"{kind}:{name}", name, kind, on and chosen == name, name))
+        return out
+
+    def bindings(self, device: str) -> int:
+        for row in self.value("controlSurfaces.devices") or []:
+            if isinstance(row, dict) and row.get("device") == device:
+                return len([b for b in row.get("bindings") or [] if isinstance(b, dict)])
+        return 0
+
+    def page(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(8)
+        col.addWidget(label(box, tr("Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages."), dim=True))
+        col.addWidget(_refresh(box, "settings.midi.refresh", lambda: self.load(MIDI_PAGE, refresh=True)), 0, Qt.AlignmentFlag.AlignLeft)
+        if self.surfaces is None:
+            col.addWidget(label(box, tr("Looking for devices…"), "settings.midi.status"))
+            return box
+        col.addWidget(label(box, tr(MIDI_TITLE), "settings.midi.status", bold=True))
+        entries = [DeviceEntry(d.id, d.name, f"{tr(MIDI_KINDS.get(d.kind, d.kind))} · " + (tr("In use") if d.used else tr("Not used")), bool(d.error))
+                   for d in self.devices()]
+        col.addWidget(DevicePage(box, "settings.midi.page", entries, lambda k, e, p: self._tab(k, e, p, label),
+                                 (DETAILS, CAPABILITIES, SETTINGS, DIAGNOSTICS), self.selected,
+                                 lambda i: setattr(self, "selected", i), tr("No MIDI or control device found.")))
+        return box
+
+    def _tab(self, key: str, e: DeviceEntry, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        d = next((x for x in self.devices() if x.id == e.id), None)
+        if key == "diagnostics":
+            problems = [str(p) for p in (self.surfaces or {}).get("problems") or [] if isinstance(p, str)]
+            if d is not None and d.error:
+                problems.insert(0, d.error)
+            lines = problems + [w for w in self.warnings if d is not None and w.startswith(d.id + ":")] + self.log
+            return label(parent, "\n".join(lines) or tr("Nothing to report."), "settings.midi.log")
+        if d is None:
+            return label(parent, tr("The device is gone."))
+        timecode = d.kind in ("mtcIn", "mtcOut")
+        if key == "details":
+            return rows_widget(parent, [(tr("Name"), d.name), (tr("Type"), tr(MIDI_KINDS.get(d.kind, d.kind))), (tr("Device"), d.id),
+                                        (tr("Port"), d.port), (tr("USB ID"), d.vendor)], "settings.midi.details")
+        if key == "capabilities":
+            if timecode:
+                rows = [(tr("MIDI Timecode"), tr("Receives") if d.kind == "mtcIn" else tr("Sends")), (tr("In use"), tr("Yes") if d.used else tr("No"))]
+            else:
+                rows = [(tr("Profile"), self.profiles.get(d.profile, d.profile)), (tr("Assignments"), str(self.bindings(d.id))),
+                        (tr("In use"), tr("Yes") if d.used else tr("No"))]
+            return rows_widget(parent, rows, "settings.midi.capabilities")
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        page, text = ("timecodeSync", tr("Timecode Sync…")) if timecode else ("controlSurfaces", tr("Control Surfaces…"))
+
+        def go() -> None:
+            if self.open_page is not None:
+                self.open_page(page)
+
+        col.addWidget(label(box, tr("This device is set up on its own page."), dim=True))
+        col.addWidget(_link(box, f"settings.midi.open.{page}", text, go), 0, Qt.AlignmentFlag.AlignLeft)
+        return box
+
+
+def _tablets_row(d: Any) -> Row | None:
+    pages: TabletPages | None = getattr(d, "tablets", None)
+    if pages is None:
+        return None
+    if pages.tablets is None:
+        return Row(TABLETS_PAGE, tr(TABLETS_TITLE), tr("Detecting…"))
+    return Row(TABLETS_PAGE, tr(TABLETS_TITLE), fmt("{count} tablet device(s)", count=len(pages.tablets)) if pages.tablets else tr("No drawing tablet found."))
+
+
+if not any(b is _tablets_row for _a, b in EXTRA_ROWS):
+    EXTRA_ROWS.append((CAMERAS_PAGE, _tablets_row))

@@ -5382,3 +5382,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	{cameras} videocamera/e, {cards} scheda/e di memoria trovata/e
 	{cards} camera card(s) found	{cards} scheda/e di memoria trovata/e
 	{count} clip or photo file(s), {size}	{count} file di clip o foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerografo
+	Buttons	Pulsanti
+	Drawing Tablets	Tavolette grafiche
+	Drawing Tablets…	Tavolette grafiche…
+	Eraser	Gomma
+	Hover	Passaggio sopra
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivi MIDI e di controllo
+	MIDI & Control Devices…	Dispositivi MIDI e di controllo…
+	MIDI Timecode input	Ingresso timecode MIDI
+	MIDI Timecode output	Uscita timecode MIDI
+	MIDI controller	Controller MIDI
+	No MIDI or control device found.	Nessun dispositivo MIDI o di controllo trovato.
+	No drawing tablet found.	Nessuna tavoletta grafica trovata.
+	Pen	Penna
+	Pressure	Pressione
+	Puck (tablet mouse)	Puck (mouse della tavoletta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Sola lettura: i controller MIDI, i dispositivi jog/shuttle e le porte timecode MIDI trovati da CFA4. Si configurano nelle pagine Superfici di controllo e Sincronizzazione timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Sola lettura: le penne, gli aerografi e i puck segnalati dal sistema. Su Wayland una tavoletta a volte compare solo dopo il primo tocco della penna.
+	Reading the input devices failed: {error}	Lettura dei dispositivi di input non riuscita: {error}
+	Receives	Riceve
+	Seat	Postazione
+	Sends	Invia
+	System ID	ID di sistema
+	Tangential pressure	Pressione tangenziale
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	La curva di pressione e i pulsanti della penna sono impostazioni di sistema. Nessuna funzione di CFA4 usa ancora una penna, quindi qui non c'è nulla da impostare.
+	This device is set up on its own page.	Questo dispositivo si configura nella sua pagina.
+	Tilt (X/Y)	Inclinazione (X/Y)
+	Timecode Sync…	Sincronizzazione timecode…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo/i di controllo trovato/i
+	{count} tablet device(s)	{count} dispositivo/i tavoletta
+	{count} tablet device(s) found	{count} dispositivo/i tavoletta trovato/i

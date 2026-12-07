@@ -5385,3 +5385,37 @@ export.summary	Low	ниско
 	{cameras} camera(s), {cards} camera card(s) found	Намерени камери: {cameras}, карти от камери: {cards}
 	{cards} camera card(s) found	Намерени карти от камери: {cards}
 	{count} clip or photo file(s), {size}	Файлове с клипове или снимки: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Бутони
+	Drawing Tablets	Графични таблети
+	Drawing Tablets…	Графични таблети…
+	Eraser	Гумичка
+	Hover	Задържане над повърхността
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и управляващи устройства
+	MIDI & Control Devices…	MIDI и управляващи устройства…
+	MIDI Timecode input	Вход за MIDI времеви код
+	MIDI Timecode output	Изход за MIDI времеви код
+	MIDI controller	MIDI контролер
+	No MIDI or control device found.	Не е намерено MIDI или управляващо устройство.
+	No drawing tablet found.	Не е намерен графичен таблет.
+	Pen	Писалка
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (мишка за таблет)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Само за четене: MIDI контролерите, jog/shuttle устройствата и портовете за MIDI времеви код, които CFA4 намери. Настройват се на страниците „Контролни повърхности“ и „Синхронизация на времеви код“.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Само за четене: писалките, аерографите и мишките за таблет, които системата съобщава. Под Wayland таблетът понякога се появява едва след първото докосване с писалката.
+	Reading the input devices failed: {error}	Неуспешно четене на входните устройства: {error}
+	Receives	Приема
+	Seat	Работно място
+	Sends	Изпраща
+	System ID	Системен идентификатор
+	Tangential pressure	Тангенциален натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривата на натиска и бутоните на писалката са системни настройки. Никоя функция на CFA4 още не използва писалка, затова тук няма какво да се настрои.
+	This device is set up on its own page.	Това устройство се настройва на собствената си страница.
+	Tilt (X/Y)	Наклон (X/Y)
+	Timecode Sync…	Синхронизация на времеви код…
+	USB ID	USB идентификатор
+	{count} control device(s) found	Намерени управляващи устройства: {count}
+	{count} tablet device(s)	Устройства на таблет: {count}
+	{count} tablet device(s) found	Намерени устройства на таблет: {count}

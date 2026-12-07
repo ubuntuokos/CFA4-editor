@@ -5382,3 +5382,37 @@ export.summary	Low	nízká
 	{cameras} camera(s), {cards} camera card(s) found	Nalezeno kamer: {cameras}, karet z kamer: {cards}
 	{cards} camera card(s) found	Nalezeno karet z kamer: {cards}
 	{count} clip or photo file(s), {size}	Souborů klipů nebo fotografií: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Tlačítka
+	Drawing Tablets	Grafické tablety
+	Drawing Tablets…	Grafické tablety…
+	Eraser	Guma
+	Hover	Vznášení
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Zařízení MIDI a ovládací zařízení
+	MIDI & Control Devices…	Zařízení MIDI a ovládací zařízení…
+	MIDI Timecode input	Vstup časového kódu MIDI
+	MIDI Timecode output	Výstup časového kódu MIDI
+	MIDI controller	MIDI ovladač
+	No MIDI or control device found.	Nenalezeno žádné zařízení MIDI ani ovládací zařízení.
+	No drawing tablet found.	Nenalezen žádný grafický tablet.
+	Pen	Pero
+	Pressure	Tlak
+	Puck (tablet mouse)	Puck (myš tabletu)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Jen pro čtení: MIDI ovladače, zařízení jog/shuttle a porty časového kódu MIDI, které CFA4 našlo. Nastavují se na stránkách Ovládací plochy a Synchronizace časového kódu.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Jen pro čtení: pera, airbrushe a pucky hlášené systémem. Ve Waylandu se tablet někdy objeví až po prvním dotyku pera.
+	Reading the input devices failed: {error}	Čtení vstupních zařízení selhalo: {error}
+	Receives	Přijímá
+	Seat	Pracoviště
+	Sends	Odesílá
+	System ID	Systémové ID
+	Tangential pressure	Tangenciální tlak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Křivka tlaku a tlačítka pera jsou systémová nastavení. Žádná funkce CFA4 zatím pero nepoužívá, takže zde není co nastavit.
+	This device is set up on its own page.	Toto zařízení se nastavuje na vlastní stránce.
+	Tilt (X/Y)	Náklon (X/Y)
+	Timecode Sync…	Synchronizace časového kódu…
+	USB ID	USB ID
+	{count} control device(s) found	Nalezená ovládací zařízení: {count}
+	{count} tablet device(s)	Zařízení tabletu: {count}
+	{count} tablet device(s) found	Nalezená zařízení tabletu: {count}

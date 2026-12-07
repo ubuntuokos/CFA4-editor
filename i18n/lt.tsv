@@ -5385,3 +5385,37 @@ export.summary	Low	žema
 	{cameras} camera(s), {cards} camera card(s) found	Rasta kamerų: {cameras}, kamerų kortelių: {cards}
 	{cards} camera card(s) found	Rasta kamerų kortelių: {cards}
 	{count} clip or photo file(s), {size}	Klipų ar nuotraukų failų: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerografas
+	Buttons	Mygtukai
+	Drawing Tablets	Piešimo planšetės
+	Drawing Tablets…	Piešimo planšetės…
+	Eraser	Trintukas
+	Hover	Sklandymas
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI ir valdymo įrenginiai
+	MIDI & Control Devices…	MIDI ir valdymo įrenginiai…
+	MIDI Timecode input	MIDI laiko kodo įvestis
+	MIDI Timecode output	MIDI laiko kodo išvestis
+	MIDI controller	MIDI valdiklis
+	No MIDI or control device found.	Nerasta MIDI ar valdymo įrenginių.
+	No drawing tablet found.	Nerasta piešimo planšečių.
+	Pen	Rašiklis
+	Pressure	Spaudimas
+	Puck (tablet mouse)	Puck (planšetės pelė)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Tik skaityti: CFA4 rasti MIDI valdikliai, jog/shuttle įrenginiai ir MIDI laiko kodo prievadai. Jie nustatomi puslapiuose Valdymo paviršiai ir Laiko kodo sinchronizavimas.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Tik skaityti: sistemos pateikti rašikliai, aerografai ir planšetės pelės. Wayland aplinkoje planšetė kartais atsiranda tik po pirmo rašiklio prisilietimo.
+	Reading the input devices failed: {error}	Nepavyko nuskaityti įvesties įrenginių: {error}
+	Receives	Priima
+	Seat	Darbo vieta
+	Sends	Siunčia
+	System ID	Sistemos ID
+	Tangential pressure	Tangentinis spaudimas
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Spaudimo kreivė ir rašiklio mygtukai yra sistemos nuostatos. Jokia CFA4 funkcija dar nenaudoja rašiklio, todėl čia nėra ką nustatyti.
+	This device is set up on its own page.	Šis įrenginys nustatomas savo puslapyje.
+	Tilt (X/Y)	Polinkis (X/Y)
+	Timecode Sync…	Laiko kodo sinchronizavimas…
+	USB ID	USB ID
+	{count} control device(s) found	Rasta valdymo įrenginių: {count}
+	{count} tablet device(s)	Planšetės įrenginių: {count}
+	{count} tablet device(s) found	Rasta planšetės įrenginių: {count}

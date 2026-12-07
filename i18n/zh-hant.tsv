@@ -5381,3 +5381,37 @@ export.summary	Low	低
 	{cameras} camera(s), {cards} camera card(s) found	找到 {cameras} 台攝影機，{cards} 張攝影機記憶卡
 	{cards} camera card(s) found	找到 {cards} 張攝影機記憶卡
 	{count} clip or photo file(s), {size}	{count} 個片段或照片檔案，{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	噴槍
+	Buttons	按鈕
+	Drawing Tablets	繪圖板
+	Drawing Tablets…	繪圖板…
+	Eraser	橡皮擦
+	Hover	懸停
+	Jog/shuttle (HID)	飛梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 與控制裝置
+	MIDI & Control Devices…	MIDI 與控制裝置…
+	MIDI Timecode input	MIDI 時間碼輸入
+	MIDI Timecode output	MIDI 時間碼輸出
+	MIDI controller	MIDI 控制器
+	No MIDI or control device found.	找不到 MIDI 或控制裝置。
+	No drawing tablet found.	找不到繪圖板。
+	Pen	筆
+	Pressure	壓力
+	Puck (tablet mouse)	定位滑鼠 (繪圖板滑鼠)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	唯讀：CFA4 找到的 MIDI 控制器、飛梭/穿梭裝置與 MIDI 時間碼連接埠。它們在「控制介面」與「時間碼同步」頁面中設定。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	唯讀：系統回報的筆、噴槍與定位滑鼠。在 Wayland 下，繪圖板有時要在筆第一次接觸後才會出現。
+	Reading the input devices failed: {error}	讀取輸入裝置失敗：{error}
+	Receives	接收
+	Seat	座位
+	Sends	傳送
+	System ID	系統 ID
+	Tangential pressure	切向壓力
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	壓力曲線與筆按鈕屬於系統設定。CFA4 目前還沒有使用筆的功能，因此這裡沒有可設定的項目。
+	This device is set up on its own page.	此裝置在其專屬頁面中設定。
+	Tilt (X/Y)	傾斜 (X/Y)
+	Timecode Sync…	時間碼同步…
+	USB ID	USB ID
+	{count} control device(s) found	找到 {count} 個控制裝置
+	{count} tablet device(s)	{count} 個繪圖板裝置
+	{count} tablet device(s) found	找到 {count} 個繪圖板裝置

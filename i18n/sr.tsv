@@ -5382,3 +5382,37 @@ export.summary	Low	низак
 	{cameras} camera(s), {cards} camera card(s) found	Пронађене камере: {cameras}, картице камера: {cards}
 	{cards} camera card(s) found	Пронађене картице камера: {cards}
 	{count} clip or photo file(s), {size}	Датотеке клипова или фотографија: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Тастери
+	Drawing Tablets	Графички таблети
+	Drawing Tablets…	Графички таблети…
+	Eraser	Гумица
+	Hover	Лебдење
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и управљачки уређаји
+	MIDI & Control Devices…	MIDI и управљачки уређаји…
+	MIDI Timecode input	Улаз MIDI временског кода
+	MIDI Timecode output	Излаз MIDI временског кода
+	MIDI controller	MIDI контролер
+	No MIDI or control device found.	Није пронађен MIDI ни управљачки уређај.
+	No drawing tablet found.	Није пронађен графички таблет.
+	Pen	Оловка
+	Pressure	Притисак
+	Puck (tablet mouse)	Puck (миш таблета)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Само за читање: MIDI контролери, jog/shuttle уређаји и прикључци MIDI временског кода које је CFA4 пронашао. Подешавају се на страницама Управљачке површине и Синхронизација временског кода.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Само за читање: оловке, аерографи и мишеви таблета које систем пријављује. На Wayland-у се таблет понекад појави тек после првог додира оловке.
+	Reading the input devices failed: {error}	Читање улазних уређаја није успело: {error}
+	Receives	Прима
+	Seat	Седиште
+	Sends	Шаље
+	System ID	ID система
+	Tangential pressure	Тангенцијални притисак
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Крива притиска и тастери оловке су подешавања система. Ниједна функција CFA4 још не користи оловку, па овде нема шта да се подеси.
+	This device is set up on its own page.	Овај уређај се подешава на сопственој страници.
+	Tilt (X/Y)	Нагиб (X/Y)
+	Timecode Sync…	Синхронизација временског кода…
+	USB ID	USB ID
+	{count} control device(s) found	Пронађени управљачки уређаји: {count}
+	{count} tablet device(s)	Уређаји таблета: {count}
+	{count} tablet device(s) found	Пронађени уређаји таблета: {count}

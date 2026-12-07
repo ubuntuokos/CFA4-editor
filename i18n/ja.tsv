@@ -5391,3 +5391,37 @@
 	{cameras} camera(s), {cards} camera card(s) found	カメラ {cameras} 台、カメラカード {cards} 枚が見つかりました
 	{cards} camera card(s) found	カメラカード {cards} 枚が見つかりました
 	{count} clip or photo file(s), {size}	クリップまたは写真ファイル {count} 個、{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	エアブラシ
+	Buttons	ボタン
+	Drawing Tablets	ペンタブレット
+	Drawing Tablets…	ペンタブレット…
+	Eraser	消しゴム
+	Hover	ホバー
+	Jog/shuttle (HID)	ジョグ/シャトル (HID)
+	MIDI & Control Devices	MIDI とコントロールデバイス
+	MIDI & Control Devices…	MIDI とコントロールデバイス…
+	MIDI Timecode input	MIDI タイムコード入力
+	MIDI Timecode output	MIDI タイムコード出力
+	MIDI controller	MIDI コントローラー
+	No MIDI or control device found.	MIDI デバイスもコントロールデバイスも見つかりません。
+	No drawing tablet found.	ペンタブレットが見つかりません。
+	Pen	ペン
+	Pressure	筆圧
+	Puck (tablet mouse)	パック (タブレットマウス)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	読み取り専用: CFA4 が見つけた MIDI コントローラー、ジョグ/シャトルデバイス、MIDI タイムコードポートです。設定は「コントロールサーフェス」と「タイムコード同期」ページで行います。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	読み取り専用: システムが報告するペン、エアブラシ、タブレットパックです。Wayland ではペンが初めて触れるまでタブレットが表示されないことがあります。
+	Reading the input devices failed: {error}	入力デバイスを読み取れませんでした: {error}
+	Receives	受信
+	Seat	シート
+	Sends	送信
+	System ID	システム ID
+	Tangential pressure	接線方向の筆圧
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	筆圧カーブとペンのボタンはシステムの設定です。ペンを使う CFA4 の機能はまだないため、ここで設定する項目はありません。
+	This device is set up on its own page.	このデバイスは専用のページで設定します。
+	Tilt (X/Y)	傾き (X/Y)
+	Timecode Sync…	タイムコード同期…
+	USB ID	USB ID
+	{count} control device(s) found	コントロールデバイスが {count} 台見つかりました
+	{count} tablet device(s)	タブレットデバイス {count} 台
+	{count} tablet device(s) found	タブレットデバイスが {count} 台見つかりました

@@ -53,6 +53,7 @@ from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
 from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
+from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
 from .settings_overview import OVERVIEW_PAGE, overview
@@ -93,6 +94,8 @@ MENU = (
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
     (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
+    (TABLETS_PAGE, N_("Drawing Tablets…")),
+    (MIDI_PAGE, N_("MIDI & Control Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
@@ -369,7 +372,7 @@ class PreferencesDialog(QDialog):
                  commands: Callable[[], list[tuple[str, str]]] | None = None, section: str = "",
                  displays: Callable[[], list[Display]] | None = None, mounts: Callable[[], list[Volume]] | None = None,
                  video_inputs: Callable[[], list[Camera]] | None = None, card_roots: Callable[[], list[str]] | None = None,
-                 browse: Callable[[str], None] | None = None) -> None:
+                 browse: Callable[[str], None] | None = None, pens: Callable[[], list[Tablet]] | None = None) -> None:
         super().__init__(parent)
         self.engine = engine
         # (id, label) of the commands a control surface button can run (Control Surfaces ▸ Assignments)
@@ -400,6 +403,10 @@ class PreferencesDialog(QDialog):
         # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
         self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots)
         self.cameras.browse = browse
+        # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
+        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
+        self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
+        self.midi.open_page = self.select_page
         self._overview_asked = False
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
@@ -557,6 +564,7 @@ class PreferencesDialog(QDialog):
         self.local.load(DISPLAYS_PAGE)
         self.local.load(STORAGE_PAGE)
         self.cameras.load(CAMERAS_PAGE)
+        self.tablets.load(TABLETS_PAGE)
         self.hardware.load(DECODING_PAGE)
         self.system.load()
         if self.overview_surfaces is not None or self._overview_asked:
@@ -584,6 +592,8 @@ class PreferencesDialog(QDialog):
         self.hardware.load(page)
         self.local.load(page)
         self.cameras.load(page)
+        self.tablets.load(page)
+        self.midi.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
             self.system.load()
         if page == OVERVIEW_PAGE:
@@ -979,6 +989,10 @@ class PreferencesDialog(QDialog):
             return self.local.storage_page(parent, _label)
         if name == CAMERAS_PAGE:
             return self.cameras.page(parent, _label)
+        if name == TABLETS_PAGE:
+            return self.tablets.page(parent, _label)
+        if name == MIDI_PAGE:
+            return self.midi.page(parent, _label)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":

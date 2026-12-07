@@ -5382,3 +5382,37 @@ export.summary	Low	thấp
 	{cameras} camera(s), {cards} camera card(s) found	Tìm thấy {cameras} máy quay, {cards} thẻ máy quay
 	{cards} camera card(s) found	Tìm thấy {cards} thẻ máy quay
 	{count} clip or photo file(s), {size}	{count} tệp clip hoặc ảnh, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Bút phun
+	Buttons	Nút
+	Drawing Tablets	Bảng vẽ
+	Drawing Tablets…	Bảng vẽ…
+	Eraser	Tẩy
+	Hover	Di lơ lửng
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Thiết bị MIDI và điều khiển
+	MIDI & Control Devices…	Thiết bị MIDI và điều khiển…
+	MIDI Timecode input	Đầu vào mã thời gian MIDI
+	MIDI Timecode output	Đầu ra mã thời gian MIDI
+	MIDI controller	Bộ điều khiển MIDI
+	No MIDI or control device found.	Không tìm thấy thiết bị MIDI hay thiết bị điều khiển.
+	No drawing tablet found.	Không tìm thấy bảng vẽ.
+	Pen	Bút
+	Pressure	Lực nhấn
+	Puck (tablet mouse)	Puck (chuột bảng vẽ)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Chỉ đọc: các bộ điều khiển MIDI, thiết bị jog/shuttle và cổng mã thời gian MIDI mà CFA4 tìm thấy. Chúng được thiết lập ở trang Bề mặt điều khiển và Đồng bộ mã thời gian.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Chỉ đọc: bút, bút phun và chuột bảng vẽ mà hệ thống báo cáo. Trên Wayland, bảng vẽ đôi khi chỉ xuất hiện sau khi bút chạm vào lần đầu.
+	Reading the input devices failed: {error}	Không đọc được các thiết bị nhập: {error}
+	Receives	Nhận
+	Seat	Chỗ ngồi
+	Sends	Gửi
+	System ID	ID hệ thống
+	Tangential pressure	Lực nhấn tiếp tuyến
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Đường cong lực nhấn và các nút bút là cài đặt hệ thống. Chưa có tính năng CFA4 nào dùng bút nên ở đây không có gì để đặt.
+	This device is set up on its own page.	Thiết bị này được thiết lập ở trang riêng.
+	Tilt (X/Y)	Độ nghiêng (X/Y)
+	Timecode Sync…	Đồng bộ mã thời gian…
+	USB ID	ID USB
+	{count} control device(s) found	Tìm thấy {count} thiết bị điều khiển
+	{count} tablet device(s)	{count} thiết bị bảng vẽ
+	{count} tablet device(s) found	Tìm thấy {count} thiết bị bảng vẽ
