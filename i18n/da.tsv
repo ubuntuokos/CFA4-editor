@@ -5666,3 +5666,62 @@ export.summary	Low	lav
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ størrelse
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ størrelse
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ størrelse
+# F10-C17: credits template browser (kinds, genres)
+	Action	Action
+	Add Genre…	Tilføj genre…
+	Add…	Tilføj…
+	All genres	Alle genrer
+	All kinds	Alle slags
+	Animated Text	Animeret tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Gennemse rulletekst- og grafikskabeloner efter slags og genre, med et billede af hver
+	Cast Introductions	Rollepræsentationer
+	Chapter Titles	Kapiteltitler
+	Classic Credits	Klassiske rulletekster
+	Comedy	Komedie
+	Credits template (*.cfa4credtpl)	Rulletekstskabelon (*.cfa4credtpl)
+	Dance	Dansefilm
+	Documentary	Dokumentar
+	Documentary Titles	Dokumentartitler
+	Drama	Drama
+	Everywhere	Overalt
+	Family and Children	Familie og børn
+	Fantasy	Fantasy
+	Film Endings	Filmafslutninger
+	Film Openings	Filmåbninger
+	Genre	Genre
+	Genres	Genrer
+	Genres: {genres}	Genrer: {genres}
+	Genres…	Genrer…
+	Graphics template (*.fcgt)	Grafikskabelon (*.fcgt)
+	Graphics templates inside: {names}	Indlejrede grafikskabeloner: {names}
+	Graphics templates too	Også grafikskabeloner
+	Hide	Skjul
+	Historical and Costume	Historisk og kostumefilm
+	Horror	Gyser
+	Live Show and Broadcast	Liveshow og transmission
+	Made for	Beregnet til
+	Made for: {kinds}	Beregnet til: {kinds}
+	Music and Musical	Musik og musical
+	My templates	Mine skabeloner
+	Name of the genre:	Genrens navn:
+	News	Nyheder
+	No template matches.	Ingen skabelon passer.
+	Parody	Parodi
+	Reality Show	Realityshow
+	Rename Genre…	Omdøb genre…
+	Rolling Credits	Rullende rulletekster
+	Romance	Romantik
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Gem en kopi under et nyt navn med dens slags og genrer; en indbygget skabelon forbliver uændret
+	Save as…	Gem som…
+	Save in	Gem i
+	Science Fiction	Science fiction
+	Short and Festival Film	Kortfilm og festivalfilm
+	Show and Broadcast Graphics	Program- og transmissionsgrafik
+	Templates…	Skabeloner…
+	This project	Dette projekt
+	Thriller and Crime	Thriller og krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Brug skabelonen i vinduet Rulletekster (en grafikskabelon placeres ved afspilningshovedet)
+	War	Krig
+	Western	Western
+	{name} (graphics template)	{name} (grafikskabelon)
+	{name} (hidden)	{name} (skjult)

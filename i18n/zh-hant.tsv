@@ -5663,3 +5663,62 @@ export.summary	Low	低
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 尺寸
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 尺寸
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 尺寸
+# F10-C17: credits template browser (kinds, genres)
+	Action	動作
+	Add Genre…	新增類型…
+	Add…	新增…
+	All genres	所有類型
+	All kinds	所有種類
+	Animated Text	動畫文字
+	Browse the credits and graphics templates by kind and genre, with a picture of each	依種類和類型瀏覽演職員表範本與圖形範本,並顯示每個範本的圖片
+	Cast Introductions	角色介紹
+	Chapter Titles	章節標題
+	Classic Credits	經典演職員表
+	Comedy	喜劇
+	Credits template (*.cfa4credtpl)	演職員表範本 (*.cfa4credtpl)
+	Dance	舞蹈片
+	Documentary	紀錄片
+	Documentary Titles	紀錄片標題
+	Drama	劇情
+	Everywhere	所有位置
+	Family and Children	家庭與兒童
+	Fantasy	奇幻
+	Film Endings	影片結尾
+	Film Openings	影片開場
+	Genre	類型
+	Genres	類型
+	Genres: {genres}	類型:{genres}
+	Genres…	類型…
+	Graphics template (*.fcgt)	圖形範本 (*.fcgt)
+	Graphics templates inside: {names}	內含圖形範本:{names}
+	Graphics templates too	同時顯示圖形範本
+	Hide	隱藏
+	Historical and Costume	歷史與古裝
+	Horror	恐怖
+	Live Show and Broadcast	直播節目與轉播
+	Made for	用途
+	Made for: {kinds}	用途:{kinds}
+	Music and Musical	音樂與歌舞
+	My templates	我的範本
+	Name of the genre:	類型名稱:
+	News	新聞
+	No template matches.	沒有符合的範本。
+	Parody	惡搞
+	Reality Show	實境秀
+	Rename Genre…	重新命名類型…
+	Rolling Credits	捲動演職員表
+	Romance	愛情
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	以新名稱儲存副本,包括其種類和類型;內建範本保持不變
+	Save as…	另存為…
+	Save in	儲存到
+	Science Fiction	科幻
+	Short and Festival Film	短片與影展作品
+	Show and Broadcast Graphics	節目與播出圖形
+	Templates…	範本…
+	This project	此專案
+	Thriller and Crime	驚悚與犯罪
+	Use this template in the Credits window (a graphics template is placed at the playhead)	在演職員表視窗中使用此範本(圖形範本放在播放頭處)
+	War	戰爭
+	Western	西部
+	{name} (graphics template)	{name}(圖形範本)
+	{name} (hidden)	{name}(已隱藏)

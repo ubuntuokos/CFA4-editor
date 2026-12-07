@@ -5664,3 +5664,62 @@ export.summary	Low	thấp
 	ProRes 422 LT, ½ size	ProRes 422 LT, kích thước ½
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, kích thước ¼
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, kích thước ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Hành động
+	Add Genre…	Thêm thể loại…
+	Add…	Thêm…
+	All genres	Mọi thể loại
+	All kinds	Mọi loại
+	Animated Text	Chữ chuyển động
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Duyệt mẫu danh đề và mẫu đồ họa theo loại và thể loại, kèm hình của từng mẫu
+	Cast Introductions	Giới thiệu nhân vật
+	Chapter Titles	Tiêu đề chương
+	Classic Credits	Danh đề cổ điển
+	Comedy	Hài
+	Credits template (*.cfa4credtpl)	Mẫu danh đề (*.cfa4credtpl)
+	Dance	Phim vũ đạo
+	Documentary	Tài liệu
+	Documentary Titles	Tiêu đề phim tài liệu
+	Drama	Chính kịch
+	Everywhere	Mọi nơi
+	Family and Children	Gia đình và thiếu nhi
+	Fantasy	Giả tưởng
+	Film Endings	Kết phim
+	Film Openings	Mở đầu phim
+	Genre	Thể loại
+	Genres	Thể loại
+	Genres: {genres}	Thể loại: {genres}
+	Genres…	Thể loại…
+	Graphics template (*.fcgt)	Mẫu đồ họa (*.fcgt)
+	Graphics templates inside: {names}	Mẫu đồ họa đi kèm: {names}
+	Graphics templates too	Cả mẫu đồ họa
+	Hide	Ẩn
+	Historical and Costume	Lịch sử và cổ trang
+	Horror	Kinh dị
+	Live Show and Broadcast	Chương trình trực tiếp và phát sóng
+	Made for	Dành cho
+	Made for: {kinds}	Dành cho: {kinds}
+	Music and Musical	Âm nhạc và nhạc kịch
+	My templates	Mẫu của tôi
+	Name of the genre:	Tên thể loại:
+	News	Tin tức
+	No template matches.	Không có mẫu phù hợp.
+	Parody	Nhại
+	Reality Show	Truyền hình thực tế
+	Rename Genre…	Đổi tên thể loại…
+	Rolling Credits	Danh đề cuộn
+	Romance	Lãng mạn
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Lưu bản sao với tên mới, kèm loại và thể loại; mẫu có sẵn giữ nguyên
+	Save as…	Lưu thành…
+	Save in	Lưu vào
+	Science Fiction	Khoa học viễn tưởng
+	Short and Festival Film	Phim ngắn và phim liên hoan
+	Show and Broadcast Graphics	Đồ họa chương trình và phát sóng
+	Templates…	Mẫu…
+	This project	Dự án này
+	Thriller and Crime	Giật gân và hình sự
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Dùng mẫu này trong cửa sổ Danh đề (mẫu đồ họa được đặt tại đầu phát)
+	War	Chiến tranh
+	Western	Viễn Tây
+	{name} (graphics template)	{name} (mẫu đồ họa)
+	{name} (hidden)	{name} (đã ẩn)

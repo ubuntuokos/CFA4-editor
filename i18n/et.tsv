@@ -5666,3 +5666,62 @@ export.summary	Low	madal
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ suurus
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ suurus
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ suurus
+# F10-C17: credits template browser (kinds, genres)
+	Action	Märul
+	Add Genre…	Lisa žanr…
+	Add…	Lisa…
+	All genres	Kõik žanrid
+	All kinds	Kõik liigid
+	Animated Text	Animeeritud tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Sirvi tiitrite ja graafika malle liigi ja žanri järgi, igaühel pilt
+	Cast Introductions	Tegelaste tutvustused
+	Chapter Titles	Peatükkide pealkirjad
+	Classic Credits	Klassikalised tiitrid
+	Comedy	Komöödia
+	Credits template (*.cfa4credtpl)	Tiitrite mall (*.cfa4credtpl)
+	Dance	Tantsufilm
+	Documentary	Dokumentaalfilm
+	Documentary Titles	Dokumentaalfilmi pealkirjad
+	Drama	Draama
+	Everywhere	Kõikjal
+	Family and Children	Pere- ja lastefilm
+	Fantasy	Fantaasia
+	Film Endings	Filmide lõpud
+	Film Openings	Filmide algused
+	Genre	Žanr
+	Genres	Žanrid
+	Genres: {genres}	Žanrid: {genres}
+	Genres…	Žanrid…
+	Graphics template (*.fcgt)	Graafikamall (*.fcgt)
+	Graphics templates inside: {names}	Sisalduvad graafikamallid: {names}
+	Graphics templates too	Ka graafikamallid
+	Hide	Peida
+	Historical and Costume	Ajalooline ja kostüümifilm
+	Horror	Õudus
+	Live Show and Broadcast	Otsesaade ja ülekanne
+	Made for	Mõeldud
+	Made for: {kinds}	Mõeldud: {kinds}
+	Music and Musical	Muusika ja muusikal
+	My templates	Minu mallid
+	Name of the genre:	Žanri nimi:
+	News	Uudised
+	No template matches.	Ükski mall ei sobi.
+	Parody	Paroodia
+	Reality Show	Tõsieluseriaal
+	Rename Genre…	Nimeta žanr ümber…
+	Rolling Credits	Kerivad tiitrid
+	Romance	Romantika
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Salvesta koopia uue nimega koos liikide ja žanritega; sisseehitatud mall jääb muutmata
+	Save as…	Salvesta nimega…
+	Save in	Salvesta asukohta
+	Science Fiction	Ulme
+	Short and Festival Film	Lühifilm ja festivalifilm
+	Show and Broadcast Graphics	Saate- ja ülekandegraafika
+	Templates…	Mallid…
+	This project	See projekt
+	Thriller and Crime	Põnevus ja krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Kasuta seda malli tiitrite aknas (graafikamall paigutatakse esituspea kohale)
+	War	Sõda
+	Western	Vestern
+	{name} (graphics template)	{name} (graafikamall)
+	{name} (hidden)	{name} (peidetud)

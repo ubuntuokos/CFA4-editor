@@ -5666,3 +5666,62 @@ export.summary	Low	matala
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ koko
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ koko
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ koko
+# F10-C17: credits template browser (kinds, genres)
+	Action	Toiminta
+	Add Genre…	Lisää lajityyppi…
+	Add…	Lisää…
+	All genres	Kaikki lajityypit
+	All kinds	Kaikki lajit
+	Animated Text	Animoitu teksti
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Selaa tekijätieto- ja grafiikkamalleja lajin ja lajityypin mukaan, kustakin kuva
+	Cast Introductions	Henkilöesittelyt
+	Chapter Titles	Lukujen otsikot
+	Classic Credits	Perinteiset lopputekstit
+	Comedy	Komedia
+	Credits template (*.cfa4credtpl)	Tekijätietomalli (*.cfa4credtpl)
+	Dance	Tanssielokuva
+	Documentary	Dokumentti
+	Documentary Titles	Dokumentin otsikot
+	Drama	Draama
+	Everywhere	Kaikkialla
+	Family and Children	Perhe- ja lastenelokuva
+	Fantasy	Fantasia
+	Film Endings	Elokuvien lopetukset
+	Film Openings	Elokuvien avaukset
+	Genre	Lajityyppi
+	Genres	Lajityypit
+	Genres: {genres}	Lajityypit: {genres}
+	Genres…	Lajityypit…
+	Graphics template (*.fcgt)	Grafiikkamalli (*.fcgt)
+	Graphics templates inside: {names}	Sisältyvät grafiikkamallit: {names}
+	Graphics templates too	Myös grafiikkamallit
+	Hide	Piilota
+	Historical and Costume	Historiallinen ja pukudraama
+	Horror	Kauhu
+	Live Show and Broadcast	Suora lähetys ja ohjelma
+	Made for	Tarkoitettu
+	Made for: {kinds}	Tarkoitettu: {kinds}
+	Music and Musical	Musiikki ja musikaali
+	My templates	Omat mallit
+	Name of the genre:	Lajityypin nimi:
+	News	Uutiset
+	No template matches.	Mikään malli ei vastaa.
+	Parody	Parodia
+	Reality Show	Tositv
+	Rename Genre…	Nimeä lajityyppi uudelleen…
+	Rolling Credits	Rullaavat lopputekstit
+	Romance	Romantiikka
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Tallenna kopio uudella nimellä lajeineen ja lajityyppeineen; sisäänrakennettu malli pysyy ennallaan
+	Save as…	Tallenna nimellä…
+	Save in	Tallenna kohteeseen
+	Science Fiction	Tieteiselokuva
+	Short and Festival Film	Lyhytelokuva ja festivaalielokuva
+	Show and Broadcast Graphics	Ohjelma- ja lähetysgrafiikka
+	Templates…	Mallit…
+	This project	Tämä projekti
+	Thriller and Crime	Trilleri ja rikos
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Käytä mallia Tekijätiedot-ikkunassa (grafiikkamalli sijoitetaan toistokohtaan)
+	War	Sota
+	Western	Lännenelokuva
+	{name} (graphics template)	{name} (grafiikkamalli)
+	{name} (hidden)	{name} (piilotettu)

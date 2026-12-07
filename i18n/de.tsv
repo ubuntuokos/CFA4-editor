@@ -5671,3 +5671,62 @@
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ Größe
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ Größe
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ Größe
+# F10-C17: credits template browser (kinds, genres)
+	Action	Action
+	Add Genre…	Genre hinzufügen…
+	Add…	Hinzufügen…
+	All genres	Alle Genres
+	All kinds	Alle Arten
+	Animated Text	Animierter Text
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Abspann- und Grafikvorlagen nach Art und Genre durchsuchen, jeweils mit Vorschaubild
+	Cast Introductions	Figurenvorstellungen
+	Chapter Titles	Kapiteltitel
+	Classic Credits	Klassischer Abspann
+	Comedy	Komödie
+	Credits template (*.cfa4credtpl)	Abspannvorlage (*.cfa4credtpl)
+	Dance	Tanzfilm
+	Documentary	Dokumentarfilm
+	Documentary Titles	Dokumentarfilm-Titel
+	Drama	Drama
+	Everywhere	Überall
+	Family and Children	Familien- und Kinderfilm
+	Fantasy	Fantasy
+	Film Endings	Filmenden
+	Film Openings	Filmanfänge
+	Genre	Genre
+	Genres	Genres
+	Genres: {genres}	Genres: {genres}
+	Genres…	Genres…
+	Graphics template (*.fcgt)	Grafikvorlage (*.fcgt)
+	Graphics templates inside: {names}	Enthaltene Grafikvorlagen: {names}
+	Graphics templates too	Auch Grafikvorlagen
+	Hide	Ausblenden
+	Historical and Costume	Historien- und Kostümfilm
+	Horror	Horror
+	Live Show and Broadcast	Live-Sendung und Übertragung
+	Made for	Gedacht für
+	Made for: {kinds}	Gedacht für: {kinds}
+	Music and Musical	Musik- und Musicalfilm
+	My templates	Eigene Vorlagen
+	Name of the genre:	Name des Genres:
+	News	Nachrichten
+	No template matches.	Keine Vorlage passt.
+	Parody	Parodie
+	Reality Show	Reality-Show
+	Rename Genre…	Genre umbenennen…
+	Rolling Credits	Rollender Abspann
+	Romance	Liebesfilm
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Eine Kopie unter neuem Namen speichern, mit ihren Arten und Genres; eine integrierte Vorlage bleibt unverändert
+	Save as…	Speichern unter…
+	Save in	Speichern in
+	Science Fiction	Science-Fiction
+	Short and Festival Film	Kurzfilm und Festivalfilm
+	Show and Broadcast Graphics	Sendungs- und Übertragungsgrafiken
+	Templates…	Vorlagen…
+	This project	Dieses Projekt
+	Thriller and Crime	Thriller und Krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Diese Vorlage im Abspann-Fenster verwenden (eine Grafikvorlage wird am Abspielkopf platziert)
+	War	Kriegsfilm
+	Western	Western
+	{name} (graphics template)	{name} (Grafikvorlage)
+	{name} (hidden)	{name} (ausgeblendet)

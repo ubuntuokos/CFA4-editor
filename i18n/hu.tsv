@@ -5703,3 +5703,62 @@ export.summary	Low	alacsony
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ méret
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ méret
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ méret
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akció
+	Add Genre…	Műfaj hozzáadása…
+	Add…	Hozzáadás…
+	All genres	Minden műfaj
+	All kinds	Minden fajta
+	Animated Text	Animált szöveg
+	Browse the credits and graphics templates by kind and genre, with a picture of each	A stáblista- és grafikai sablonok böngészése fajta és műfaj szerint, mindegyikről képpel
+	Cast Introductions	Szereplőbemutatók
+	Chapter Titles	Fejezetcímek
+	Classic Credits	Hagyományos stáblisták
+	Comedy	Vígjáték
+	Credits template (*.cfa4credtpl)	Stáblista-sablon (*.cfa4credtpl)
+	Dance	Táncfilm
+	Documentary	Dokumentumfilm
+	Documentary Titles	Dokumentumfilmes címek
+	Drama	Dráma
+	Everywhere	Mindenhol
+	Family and Children	Családi és gyerekfilm
+	Fantasy	Fantasy
+	Film Endings	Filmzárók
+	Film Openings	Filmnyitók
+	Genre	Műfaj
+	Genres	Műfajok
+	Genres: {genres}	Műfajok: {genres}
+	Genres…	Műfajok…
+	Graphics template (*.fcgt)	Grafikai sablon (*.fcgt)
+	Graphics templates inside: {names}	Benne lévő grafikai sablonok: {names}
+	Graphics templates too	Grafikai sablonok is
+	Hide	Elrejtés
+	Historical and Costume	Történelmi és kosztümös
+	Horror	Horror
+	Live Show and Broadcast	Élő műsor és közvetítés
+	Made for	Mire készült
+	Made for: {kinds}	Mire készült: {kinds}
+	Music and Musical	Zenés és musical
+	My templates	Saját sablonok
+	Name of the genre:	A műfaj neve:
+	News	Híradó
+	No template matches.	Nincs ilyen sablon.
+	Parody	Paródia
+	Reality Show	Valóságshow
+	Rename Genre…	Műfaj átnevezése…
+	Rolling Credits	Görgetett stáblisták
+	Romance	Romantikus
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Másolat mentése új néven, fajtáival és műfajaival; a beépített sablon változatlan marad
+	Save as…	Mentés másként…
+	Save in	Mentés helye
+	Science Fiction	Sci-fi
+	Short and Festival Film	Rövidfilm és fesztiválfilm
+	Show and Broadcast Graphics	Műsor- és közvetítési grafikák
+	Templates…	Sablonok…
+	This project	Ez a projekt
+	Thriller and Crime	Thriller és krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	A sablon használata a Stáblista ablakban (a grafikai sablon a lejátszófejhez kerül)
+	War	Háborús
+	Western	Western
+	{name} (graphics template)	{name} (grafikai sablon)
+	{name} (hidden)	{name} (rejtett)

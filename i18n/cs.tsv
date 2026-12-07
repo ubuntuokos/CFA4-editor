@@ -5664,3 +5664,62 @@ export.summary	Low	nízká
 	ProRes 422 LT, ½ size	ProRes 422 LT, velikost ½
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, velikost ¼
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, velikost ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akční
+	Add Genre…	Přidat žánr…
+	Add…	Přidat…
+	All genres	Všechny žánry
+	All kinds	Všechny druhy
+	Animated Text	Animovaný text
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Procházet šablony titulků a grafiky podle druhu a žánru, s obrázkem každé
+	Cast Introductions	Představení postav
+	Chapter Titles	Názvy kapitol
+	Classic Credits	Klasické titulky
+	Comedy	Komedie
+	Credits template (*.cfa4credtpl)	Šablona titulků (*.cfa4credtpl)
+	Dance	Taneční film
+	Documentary	Dokument
+	Documentary Titles	Dokumentární titulky
+	Drama	Drama
+	Everywhere	Všude
+	Family and Children	Rodinný a dětský
+	Fantasy	Fantasy
+	Film Endings	Konce filmů
+	Film Openings	Začátky filmů
+	Genre	Žánr
+	Genres	Žánry
+	Genres: {genres}	Žánry: {genres}
+	Genres…	Žánry…
+	Graphics template (*.fcgt)	Šablona grafiky (*.fcgt)
+	Graphics templates inside: {names}	Obsažené šablony grafiky: {names}
+	Graphics templates too	I šablony grafiky
+	Hide	Skrýt
+	Historical and Costume	Historický a kostýmní
+	Horror	Horor
+	Live Show and Broadcast	Živý pořad a přenos
+	Made for	Určeno pro
+	Made for: {kinds}	Určeno pro: {kinds}
+	Music and Musical	Hudební a muzikál
+	My templates	Moje šablony
+	Name of the genre:	Název žánru:
+	News	Zprávy
+	No template matches.	Žádná šablona neodpovídá.
+	Parody	Parodie
+	Reality Show	Reality show
+	Rename Genre…	Přejmenovat žánr…
+	Rolling Credits	Rolující titulky
+	Romance	Romantický
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Uložit kopii pod novým názvem s jejími druhy a žánry; vestavěná šablona zůstane beze změny
+	Save as…	Uložit jako…
+	Save in	Uložit do
+	Science Fiction	Sci-fi
+	Short and Festival Film	Krátký a festivalový film
+	Show and Broadcast Graphics	Grafika pořadů a vysílání
+	Templates…	Šablony…
+	This project	Tento projekt
+	Thriller and Crime	Thriller a krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Použít šablonu v okně Titulky tvůrců (šablona grafiky se umístí k přehrávací hlavě)
+	War	Válečný
+	Western	Western
+	{name} (graphics template)	{name} (šablona grafiky)
+	{name} (hidden)	{name} (skrytý)

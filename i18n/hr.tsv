@@ -5666,3 +5666,62 @@ export.summary	Low	niska
 	ProRes 422 LT, ½ size	ProRes 422 LT, ½ veličine
 	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ veličine
 	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ veličine
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akcija
+	Add Genre…	Dodaj žanr…
+	Add…	Dodaj…
+	All genres	Svi žanrovi
+	All kinds	Sve vrste
+	Animated Text	Animirani tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Pregledaj predloške odjavne špice i grafike po vrsti i žanru, sa slikom svakoga
+	Cast Introductions	Predstavljanje likova
+	Chapter Titles	Naslovi poglavlja
+	Classic Credits	Klasične odjavne špice
+	Comedy	Komedija
+	Credits template (*.cfa4credtpl)	Predložak odjavne špice (*.cfa4credtpl)
+	Dance	Plesni film
+	Documentary	Dokumentarac
+	Documentary Titles	Naslovi dokumentarca
+	Drama	Drama
+	Everywhere	Posvuda
+	Family and Children	Obiteljski i dječji
+	Fantasy	Fantastika
+	Film Endings	Završeci filmova
+	Film Openings	Počeci filmova
+	Genre	Žanr
+	Genres	Žanrovi
+	Genres: {genres}	Žanrovi: {genres}
+	Genres…	Žanrovi…
+	Graphics template (*.fcgt)	Grafički predložak (*.fcgt)
+	Graphics templates inside: {names}	Uključeni grafički predlošci: {names}
+	Graphics templates too	I grafički predlošci
+	Hide	Sakrij
+	Historical and Costume	Povijesni i kostimirani
+	Horror	Horor
+	Live Show and Broadcast	Emisija uživo i prijenos
+	Made for	Namijenjeno za
+	Made for: {kinds}	Namijenjeno za: {kinds}
+	Music and Musical	Glazbeni i mjuzikl
+	My templates	Moji predlošci
+	Name of the genre:	Naziv žanra:
+	News	Vijesti
+	No template matches.	Nijedan predložak ne odgovara.
+	Parody	Parodija
+	Reality Show	Reality show
+	Rename Genre…	Preimenuj žanr…
+	Rolling Credits	Pomične odjavne špice
+	Romance	Romantični
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Spremi kopiju pod novim nazivom, s njezinim vrstama i žanrovima; ugrađeni predložak ostaje nepromijenjen
+	Save as…	Spremi kao…
+	Save in	Spremi u
+	Science Fiction	Znanstvena fantastika
+	Short and Festival Film	Kratki i festivalski film
+	Show and Broadcast Graphics	Grafika emisija i prijenosa
+	Templates…	Predlošci…
+	This project	Ovaj projekt
+	Thriller and Crime	Triler i kriminalistički
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Koristi ovaj predložak u prozoru Odjavna špica (grafički predložak postavlja se na glavu za reprodukciju)
+	War	Ratni
+	Western	Vestern
+	{name} (graphics template)	{name} (grafički predložak)
+	{name} (hidden)	{name} (skriveno)
