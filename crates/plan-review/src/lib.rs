@@ -13,6 +13,7 @@
 pub mod anchor;
 pub mod blocks;
 pub mod canon;
+pub mod diff;
 pub mod limits;
 pub mod reanchor;
 pub mod submission;
@@ -20,5 +21,6 @@ pub mod submission;
 pub use anchor::{Anchor, AnchorError, make_anchor, nfc, section_text};
 pub use blocks::{Block, BlockKind, BlockModel, Section, parse_blocks};
 pub use canon::{content_sha256, normalize_newlines};
+pub use diff::{BlockDiff, ChangeKind, FieldDiff, PlanDiff, ScopeDiff, SectionDiff, SectionStatus, WordOp, diff_plans};
 pub use reanchor::{Candidate, Outcome, ReanchorResult, reanchor};
 pub use submission::{Field, IntakeError, PlanSubmission, ValidatedPlan, validate_submission};
