@@ -14571,6 +14571,11 @@
   },
   {
    "from": "cfa4-render/mask.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
   },
@@ -14592,6 +14597,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "object",
    "to": "cfa4-project"
   },
   {
