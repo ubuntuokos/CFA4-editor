@@ -1,7 +1,7 @@
 # CFA4-DEV-RULES-SYNC-001 – a szabályok egységesítése mind a hat repóban
 
-**Állapot:** jóváhagyva (tulajdonos, 2026-12-08 07:36: „a tervet jóváhagyom, véglegesítsd, és a véglegesítés után indulhat a fejlesztés”). A döntések a terv javaslatai szerint (lent).
-**Alap:** [DEV-RULES-001 áttekintés](../reviews/DEV-RULES-001-review.md), 2026-12-08.
+**Állapot:** FINAL 1.0, jóváhagyta István, 2026-12-08 07:36 (tulajdonos, 2026-12-08 07:36: „a tervet jóváhagyom, véglegesítsd, és a véglegesítés után indulhat a fejlesztés”). A döntések a terv javaslatai szerint (lent).
+**Alap:** [DEV-RULES-001 áttekintés](DEV-RULES-001-review.md), 2026-12-08.
 **Tulajdonosi döntés (2026-12-08 07:29):** „Az AI és az összes többi repóra ugyanazok a szabályok vonatkoznak, mint az editorra.”
 **Repók:** CFA4-editor (referencia), CFA4-AI_modules, CFA4-sdk, CFA--ffmpeg, CFA4-Codecs, CFA4-private.
 **Már megtörtént (tulajdonosi utasítás, 2026-12-08 07:29: „a szabályok minden repóba most kerüljenek be”):** az editor magja és az `@AGENTS.md` import draft PR-ban mind az öt repóba: AI_modules #119 (benne a 2. lépés 1–4. pontja), sdk #23, CFA--ffmpeg #5, Codecs #1, private #2. A terv többi pontja jóváhagyásra vár.
@@ -100,3 +100,17 @@ Repó-specifikus megjegyzések (nem a magba, hanem a `CLAUDE.md`-be, a `@AGENTS.
 2. **CFA--ffmpeg, Ubuntu 24.04-es csomag:** marad (R5.11: kiadott archívum nem cserélhető). A `docs/rules/platform.md` kiegészül: „Az x86_64 Linux-csomag (pl. az előre fordított FFmpeg) több Ubuntu-kiadásra is készülhet; a referenciagép és a teljesítménymérés Ubuntu Studio 26.04.”
 3. **Az 1a, 1b és a 3.4 pont:** jóváhagyva, bekerülnek.
 4. **CFA4-private:** a `standards/` anyagra vonatkozó sor (csak hivatkozás, soha másolat nyilvános helyre) bekerül a `CLAUDE.md`-be.
+
+## Döntési tábla (a fenti döntések szövege, FINAL 1.1 szerint)
+
+| # | Kérdés | Javaslat és döntés |
+|---|--------|--------------------|
+| D1 | Milyen licenc alatt marad a CFA4-sdk? | MIT OR Apache-2.0, az R3.1 helyett; az R3.2–R3.5 ott is érvényes. Jóváhagyva 2026-12-08 07:36. |
+| D2 | Marad-e a CFA--ffmpeg Ubuntu 24.04-es csomagja? | Marad; a `docs/rules/platform.md` kiegészül a több Ubuntu-kiadásra készülő csomag mondatával. Jóváhagyva 2026-12-08 07:36. |
+| D3 | Bekerül-e az 1a, 1b és a 3.4 pont? | Igen. Jóváhagyva 2026-12-08 07:36. |
+| D4 | Mi kerül a CFA4-private `CLAUDE.md`-jébe a `standards/` anyagról? | Csak hivatkozás, soha másolat nyilvános helyre. Jóváhagyva 2026-12-08 07:36. |
+
+## Változásnapló
+
+- 2026-12-08 07:36: István jóváhagyta a tervet a javaslatok szerint (FINAL 1.0).
+- 2026-12-08 16:34: István jóváhagyta az 1. módosítást ([FINAL 1.1](CFA4-DEV-RULES-SYNC-001-FINAL-1.1-MODOSITAS.md)). Ebben a fájlban ennek alapján csak a fájlnév, az állapotsor, az áttekintés linkje (a fájl most a `docs/plans/` alatt van), a döntési tábla és ez a napló változott; a terv szövege változatlan.
