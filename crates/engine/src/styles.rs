@@ -11,8 +11,8 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use cfa4_recipe::{Recipe, RecipeUse};
 use cfa4_recipe::schema::ParamKind;
+use cfa4_recipe::{Recipe, RecipeUse};
 use cfa4_style::{Style, StyleError, TokenValue};
 use serde_json::{Value, json};
 
