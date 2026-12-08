@@ -65,7 +65,11 @@ fn rates_containers_and_names() {
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(30000, 1001)), r(30, 1));
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(60000, 1001)), r(60, 1));
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(50, 1)), r(50, 1));
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(120, 1)), r(120, 1), "ST 428-11 AFR level 9");
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(97, 1)), r(96, 1));
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(110, 1)), r(100, 1), "the lower one on a tie");
     assert_eq!(dcp_rate(DcpResolution::FourK, r(60, 1)), r(30, 1));
+    assert_eq!(dcp_rate(DcpResolution::FourK, r(120, 1)), r(30, 1), "no 4K high frame rate in ST 428-11");
     assert_eq!(dcp_rate(DcpResolution::FourK, r(0, 0)), r(24, 1), "a broken rate falls back to the default (24)");
     for res in DcpResolution::ALL {
         assert_eq!(DcpResolution::from_name(res.id()), Some(res));
@@ -1321,5 +1325,43 @@ fn closed_text_in_its_own_track_file() {
         let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
         assert!(cpl.contains(&format!("<tt:{element} xmlns:tt=\"http://www.smpte-ra.org/schemas/429-12/2008/TT\">")), "{cpl}");
         assert!(!cpl.contains("<MainSubtitle>"), "{cpl}");
+    }
+}
+
+/// SD-08 (ST 428-11:2013): 2K high frame rates 96, 100 and 120 fps export with the audio edit
+/// units of table 2 (500, 480 and 400 samples at 48 kHz) and the per-image DCI cap scaled to the
+/// rate; the picture and sound track files carry the rate as their edit rate.
+#[test]
+fn high_frame_rates_96_100_120() {
+    let (p, seq, m) = project();
+    for (fps, spu) in [(96i64, 500usize), (100, 480), (120, 400)] {
+        let dir = tmp(&format!("hfr-{fps}"));
+        let r = FrameRate::new(fps, 1);
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            frame_rate: Some(r),
+            range: Some(TimeRange::new(Tick::ZERO, r.tick_of(6))),
+            ..Default::default()
+        };
+        let res = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(res.frames, 6, "{fps}");
+        let pic = std::fs::read(file(&dir, "j2c_")).unwrap();
+        let mxf = cfa4_mxf::open(&pic).unwrap();
+        assert!(mxf.warnings.is_empty(), "{:?}", mxf.warnings);
+        assert_eq!(mxf.tracks[0].edit_rate, cfa4_mxf::Rational::new(fps as i32, 1), "{fps}");
+        assert_eq!(mxf.tracks[0].samples.len(), 6);
+        for i in 0..6 {
+            let len = mxf.read_sample(&pic, 0, i).unwrap().len();
+            assert!(len <= 250_000_000 / 8 / fps as usize, "{fps}: frame {i} has {len} bytes");
+        }
+        let snd = std::fs::read(file(&dir, "pcm_")).unwrap();
+        let sm = cfa4_mxf::open(&snd).unwrap();
+        assert_eq!(sm.tracks[0].edit_rate, cfa4_mxf::Rational::new(fps as i32, 1), "{fps}");
+        // table 2: the audio samples per edit unit
+        assert_eq!(sm.tracks[0].duration, Some(6), "{fps}");
+        assert_eq!(sm.tracks[0].stored_sample_frames(), (6 * spu) as u64, "{fps}: {spu} samples per edit unit");
+        let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+        assert!(cpl.contains(&format!("<EditRate>{fps} 1</EditRate>")), "{cpl}");
     }
 }

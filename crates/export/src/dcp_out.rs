@@ -24,7 +24,7 @@
 //! 2K only, 24, 25 or 30 frames per second per eye (ST 429-2).
 //!
 //! Unencrypted and unsigned (no KDM, no XML signature): a DCP that servers ingest as an OV.
-//! The composition edit rate is the DCI rate nearest the export's (24, 25, 30, 48, 50 or 60; 4K
+//! The composition edit rate is the DCI rate nearest the export's (24, 25, 30, 48, 50, 60, 96, 100 or 120; 4K
 //! 24, 25 or 30).
 
 use std::io::Read;
@@ -64,10 +64,12 @@ impl DcpResolution {
     pub fn of(s: &ExportSettings) -> Self {
         DcpResolution::from_name(&s.dcp_resolution).unwrap_or(DcpResolution::TwoK)
     }
-    /// Frame rates (frames per second) of this resolution (ST 429-2 table 1).
+    /// Frame rates (frames per second) of this resolution (ST 429-2 table 1; the 2K additional
+    /// frame rates 25 to 120 are ST 428-11:2013 AFR levels 2, 4 to 9; 4K has only AFR levels 1
+    /// and 3, 25 and 30).
     pub fn rates(self) -> &'static [i64] {
         match self {
-            DcpResolution::TwoK => &[24, 25, 30, 48, 50, 60],
+            DcpResolution::TwoK => &[24, 25, 30, 48, 50, 60, 96, 100, 120],
             DcpResolution::FourK => &[24, 25, 30],
         }
     }
