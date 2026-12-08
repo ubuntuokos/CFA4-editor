@@ -5774,3 +5774,27 @@
 	Top to Bottom	De cima para baixo
 	Expr	Expr.
 	Save Expression	Salvar expressão
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(desligado)
+	All mice	Todos os mouses
+	Calibrate left/right	Calibrar esquerda/direita
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibração: pressione o botão esquerdo e depois o direito no mouse selecionado; em seguida, Parar.
+	Evdev devices	Dispositivos evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	O evdev lê apenas os dispositivos ligados aqui, e só enquanto uma janela do CFA4 está ativa.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	O Flatpak não tem acesso aos dispositivos de entrada: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ou mais recente).
+	Left/right swap	Troca esquerda/direita
+	Middle-button emulation is on for this mouse.	A emulação do botão do meio está ligada neste mouse.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Sem permissão para ler este dispositivo: instale a regra udev do CFA4 (uaccess) e conecte-o de novo.
+	Not swapped	Sem troca
+	Old single-device setting (read-only): {device}	Configuração antiga de dispositivo único (somente leitura): {device}
+	Refresh devices	Atualizar dispositivos
+	Swapped	Trocado
+	Take over	Assumir
+	The device list is not available.	A lista de dispositivos não está disponível.
+	The same device in another port? It was {device}.	O mesmo dispositivo em outra porta? Era {device}.
+	The two paths would give different roles.	Os dois caminhos dariam funções diferentes.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Este dispositivo também se apresenta como teclado e pode enviar teclas. O CFA4 processa apenas os códigos de botão aprendidos, mas a permissão do sistema vale para o dispositivo inteiro.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dois mouses conectados pareiam o mesmo botão Qt {code}; numa mesma janela, a cópia Qt deles não pode ser distinguida.
+	keyboard interface	interface de teclado
+	mouse	mouse
+	unplugged	desconectado

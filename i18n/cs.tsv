@@ -5764,3 +5764,27 @@ export.summary	Low	nízká
 	Top to Bottom	Shora dolů
 	Expr	Výraz
 	Save Expression	Uložit výraz
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(vyp.)
+	All mice	Všechny myši
+	Calibrate left/right	Kalibrovat levé/pravé
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrace: stiskněte na vybrané myši levé, pak pravé tlačítko a potom Zastavit.
+	Evdev devices	Zařízení evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev čte jen zařízení zapnutá zde a jen tehdy, když je aktivní okno CFA4.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nemá přístup ke vstupním zařízením: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 nebo novější).
+	Left/right swap	Prohození levé/pravé
+	Middle-button emulation is on for this mouse.	Emulace prostředního tlačítka je pro tuto myš zapnutá.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Chybí oprávnění ke čtení zařízení: nainstalujte pravidlo udev CFA4 (uaccess) a zařízení znovu připojte.
+	Not swapped	Neprohozeno
+	Old single-device setting (read-only): {device}	Staré nastavení jednoho zařízení (jen ke čtení): {device}
+	Refresh devices	Obnovit zařízení
+	Swapped	Prohozeno
+	Take over	Převzít
+	The device list is not available.	Seznam zařízení není k dispozici.
+	The same device in another port? It was {device}.	Stejné zařízení v jiném portu? Bylo to {device}.
+	The two paths would give different roles.	Obě cesty by daly různé role.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Toto zařízení se hlásí i jako klávesnice a může posílat stisky kláves. CFA4 zpracovává jen naučené kódy tlačítek, ale systémové oprávnění platí pro celé zařízení.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dvě připojené myši párují stejné tlačítko Qt {code}; v jednom okně nelze jejich kopii Qt rozlišit.
+	keyboard interface	rozhraní klávesnice
+	mouse	myš
+	unplugged	odpojeno

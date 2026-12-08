@@ -5767,3 +5767,27 @@ export.summary	Low	დაბალი
 	Top to Bottom	ზემოდან ქვემოთ
 	Expr	გამოსახულება
 	Save Expression	გამოსახულების შენახვა
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(გამორთ.)
+	All mice	ყველა მაუსი
+	Calibrate left/right	მარცხენა/მარჯვენას კალიბრაცია
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	კალიბრაცია: არჩეულ მაუსზე დააჭირეთ მარცხენა, შემდეგ მარჯვენა ღილაკს, შემდეგ „გაჩერება“.
+	Evdev devices	evdev მოწყობილობები
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev კითხულობს მხოლოდ აქ ჩართულ მოწყობილობებს და მხოლოდ მაშინ, როცა CFA4-ის ფანჯარა აქტიურია.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak-ს არ აქვს წვდომა შეყვანის მოწყობილობებზე: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (საჭიროა Flatpak 1.15.6 ან უფრო ახალი).
+	Left/right swap	მარცხენა/მარჯვენას შენაცვლება
+	Middle-button emulation is on for this mouse.	ამ მაუსზე შუა ღილაკის ემულაცია ჩართულია.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	მოწყობილობის წაკითხვის უფლება არ არის: დააყენეთ CFA4-ის udev წესი (uaccess) და ხელახლა შეაერთეთ მოწყობილობა.
+	Not swapped	არ არის შენაცვლებული
+	Old single-device setting (read-only): {device}	ძველი ერთმოწყობილობიანი პარამეტრი (მხოლოდ წასაკითხი): {device}
+	Refresh devices	მოწყობილობების განახლება
+	Swapped	შენაცვლებული
+	Take over	გადმოტანა
+	The device list is not available.	მოწყობილობების სია მიუწვდომელია.
+	The same device in another port? It was {device}.	იგივე მოწყობილობა სხვა პორტში? ეს იყო {device}.
+	The two paths would give different roles.	ორი გზა სხვადასხვა როლს მისცემდა.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	ეს მოწყობილობა კლავიატურადაც ცხადდება და შეუძლია კლავიშების დაჭერის გაგზავნა. CFA4 ამუშავებს მხოლოდ ნასწავლ ღილაკის კოდებს, მაგრამ სისტემის უფლება მთელ მოწყობილობაზე ვრცელდება.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	ორი შეერთებული მაუსი ერთსა და იმავე Qt ღილაკს ({code}) აწყვილებს; ერთ ფანჯარაში მათი Qt ასლის გარჩევა შეუძლებელია.
+	keyboard interface	კლავიატურის ინტერფეისი
+	mouse	მაუსი
+	unplugged	გამოერთებული
