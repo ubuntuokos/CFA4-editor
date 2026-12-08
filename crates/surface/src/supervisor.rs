@@ -216,7 +216,7 @@ impl Bridge {
                 self.devices.remove(&device);
                 self.seq.remove(&device);
             }
-            AdapterEvent::Wire(Event::Input { device, control, index, action }) => {
+            AdapterEvent::Wire(Event::Input { device, control, index, action, ts_ns }) => {
                 let Some(d) = self.devices.get(&device) else {
                     out.problems.push(format!("input from an unknown device {device}"));
                     return out;
@@ -226,7 +226,8 @@ impl Bridge {
                 out.inputs.push(Queued {
                     device: d.id.clone(),
                     seq: *n,
-                    at,
+                    // The adapter's own reading when it sent one (AC-05), else our receive time.
+                    at: ts_ns.map_or(at, MonoNs),
                     input: SurfaceInput::Button { control: ControlId::hid_named(&control_name(&control, index)), pressed: action == InputAction::Press },
                     raw: Vec::new(),
                 });
@@ -325,7 +326,7 @@ mod tests {
         v
     }
 
-    const HELLO: &str = r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"adapter":"x","adapterVersion":"1","models":[]}"#;
+    const HELLO: &str = r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":3,"adapter":"x","adapterVersion":"1","models":[]}"#;
 
     #[test]
     fn accepts_hello_then_forwards_events_then_ends() {
@@ -420,14 +421,27 @@ mod tests {
         assert_eq!(b.devices().next().map(|d| d.id.0.as_str()), Some("hid:0300:1010:/dev/hidraw3"));
         b.apply(conn(Some("sha256:abcd1234"), true), MonoNs(1));
         assert_eq!(b.devices().next().map(|d| d.id.0.as_str()), Some("hid:0300:1010:sn:abcd1234"));
-        let input = |i, a| AdapterEvent::Wire(Event::Input { device: "hid:0300:1010:/dev/hidraw3".into(), control: "keys".into(), index: i, action: a });
+        let input =
+            |i, a| AdapterEvent::Wire(Event::Input { device: "hid:0300:1010:/dev/hidraw3".into(), control: "keys".into(), index: i, action: a, ts_ns: None });
         let o1 = b.apply(input(2, InputAction::Press), MonoNs(5));
         let o2 = b.apply(input(2, InputAction::Release), MonoNs(6));
         assert_eq!((o1.inputs[0].seq, o2.inputs[0].seq), (1, 2));
         assert!(matches!(&o1.inputs[0].input, SurfaceInput::Button { control, pressed: true } if *control == ControlId::hid_named("key3")));
-        let unknown =
-            b.apply(AdapterEvent::Wire(Event::Input { device: "nope".into(), control: "keys".into(), index: 0, action: InputAction::Press }), MonoNs(7));
+        let unknown = b.apply(
+            AdapterEvent::Wire(Event::Input { device: "nope".into(), control: "keys".into(), index: 0, action: InputAction::Press, ts_ns: None }),
+            MonoNs(7),
+        );
         assert!(unknown.inputs.is_empty() && unknown.problems.len() == 1);
+        // an input that carries the adapter's own stamp keeps it; one without gets the receive time
+        let stamped = AdapterEvent::Wire(Event::Input {
+            device: "hid:0300:1010:/dev/hidraw3".into(),
+            control: "keys".into(),
+            index: 0,
+            action: InputAction::Press,
+            ts_ns: Some(1234),
+        });
+        assert_eq!(b.apply(stamped, MonoNs(9_999)).inputs[0].at, MonoNs(1234));
+        assert_eq!(o1.inputs[0].at, MonoNs(5));
         b.apply(AdapterEvent::Wire(Event::Disconnected { device: "hid:0300:1010:/dev/hidraw3".into() }), MonoNs(8));
         assert_eq!(b.devices().count(), 0);
         b.apply(AdapterEvent::Ended, MonoNs(9));

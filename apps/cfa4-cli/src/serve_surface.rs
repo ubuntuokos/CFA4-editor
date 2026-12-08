@@ -364,6 +364,50 @@ struct State {
     hid_present: Vec<String>,
     last_error: Option<(String, Instant)>,
     disabled_reported: bool,
+    /// Button to action time of the adapter devices (AC-05), by device id.
+    latency: HashMap<String, Latency>,
+}
+
+/// Most samples kept per device; older ones fall out.
+const LATENCY_SAMPLES: usize = 1024;
+
+/// The time from an input's own stamp to the moment its action was issued, per device.
+#[derive(Default)]
+struct Latency {
+    ring: std::collections::VecDeque<u64>,
+    total: u64,
+    max_ns: u64,
+    since_ns: u64,
+}
+
+impl Latency {
+    fn record(&mut self, started_ns: u64, now_ns: u64) {
+        let d = now_ns.saturating_sub(started_ns);
+        if self.total == 0 {
+            self.since_ns = now_ns;
+        }
+        self.total = self.total.saturating_add(1);
+        self.max_ns = self.max_ns.max(d);
+        if self.ring.len() >= LATENCY_SAMPLES {
+            self.ring.pop_front();
+        }
+        self.ring.push_back(d);
+    }
+
+    /// The `latency` block of `surface.state`: milliseconds, nearest-rank percentiles.
+    fn json(&self) -> Value {
+        let mut v: Vec<u64> = self.ring.iter().copied().collect();
+        v.sort_unstable();
+        let pick = |p: usize| -> f64 {
+            let rank = (v.len().saturating_mul(p)).div_ceil(100).max(1);
+            v.get(rank.saturating_sub(1)).copied().map_or(0.0, ns_to_ms)
+        };
+        json!({"samples": self.total, "window": v.len(), "p50Ms": pick(50), "p95Ms": pick(95), "maxMs": ns_to_ms(self.max_ns), "since": self.since_ns})
+    }
+}
+
+fn ns_to_ms(ns: u64) -> f64 {
+    (ns as f64 / 1_000.0).round() / 1_000.0
 }
 
 impl State {
@@ -501,7 +545,12 @@ pub fn enable(s: &mut Session, p: &Value) -> Result<Value, SurfaceError> {
 /// `surface.state`.
 pub fn state(s: &Session) -> Value {
     publish_counters();
-    surface_runtime::with(|rt| surface_runtime::state(rt, &s.prefs.control_surfaces))
+    let mut v = surface_runtime::with(|rt| surface_runtime::state(rt, &s.prefs.control_surfaces));
+    let latency: serde_json::Map<String, Value> = STATE.with(|st| st.borrow().latency.iter().map(|(d, l)| (d.clone(), l.json())).collect());
+    if let Some(o) = v.as_object_mut() {
+        o.insert("latency".into(), Value::Object(latency));
+    }
+    v
 }
 
 /// `surface.audit`.
@@ -536,9 +585,15 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
         let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
-        inputs.extend(adapter_upkeep(&mut st, prefs, now, &mut out));
+        let adapter_inputs = adapter_upkeep(&mut st, prefs, now, &mut out);
+        let stamps: Vec<(String, u64)> = adapter_inputs.iter().map(|q| (q.device.0.clone(), q.at.0)).collect();
+        inputs.extend(adapter_inputs);
         inputs.extend(std::mem::take(&mut st.virtual_inbox));
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
+        let issued = cfa4_surface_adapters::wire::monotonic_ns();
+        for (device, started) in stamps {
+            st.latency.entry(device).or_default().record(started, issued);
+        }
         out.extend(surface_runtime::take_pending());
         out
     })
@@ -585,7 +640,8 @@ fn adapter_upkeep_with(
                 break;
             }
         }
-        let at = cfa4_surface_model::MonoNs(u64::try_from(now.saturating_duration_since(*START.get_or_init(Instant::now)).as_nanos()).unwrap_or(u64::MAX));
+        // The system monotonic clock, the one an adapter stamps its inputs with (AC-05).
+        let at = cfa4_surface_model::MonoNs(cfa4_surface_adapters::wire::monotonic_ns());
         let mut problems = Vec::new();
         for ev in events {
             let o = run.bridge.apply(ev, at);
@@ -601,8 +657,6 @@ fn adapter_upkeep_with(
     }
     inputs
 }
-
-static START: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
 
 fn map_inputs(router: &mut Router, prefs: &ControlSurfacePrefs, inputs: Vec<Queued>, now: Instant) -> Vec<Value> {
     let _ = router;
@@ -780,6 +834,33 @@ fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn latency_percentiles_count_the_samples_in_milliseconds() {
+        let mut l = Latency::default();
+        // 100 presses taking 1..=100 ms (AC-05 CI part: the p95 is computed, not guessed)
+        for i in 1..=100u64 {
+            l.record(1_000_000_000, 1_000_000_000 + i * 1_000_000);
+        }
+        let v = l.json();
+        assert_eq!(v["samples"], 100);
+        assert_eq!(v["p50Ms"], 50.0);
+        assert_eq!(v["p95Ms"], 95.0);
+        assert_eq!(v["maxMs"], 100.0);
+        // a stamp after the issue time (clock skew) counts as zero, never wraps
+        l.record(5, 1);
+        assert_eq!(Latency::default().json()["p95Ms"], 0.0);
+    }
+
+    #[test]
+    fn latency_keeps_only_the_newest_window() {
+        let mut l = Latency::default();
+        for i in 0..(LATENCY_SAMPLES as u64 + 10) {
+            l.record(0, i);
+        }
+        assert_eq!(l.json()["window"], LATENCY_SAMPLES);
+        assert_eq!(l.json()["samples"], LATENCY_SAMPLES as u64 + 10);
+    }
+
     use super::*;
     use cfa4_engine::control_surfaces::{Binding, DeviceSetting};
     use cfa4_surface::{DeviceInfo, Discovery};

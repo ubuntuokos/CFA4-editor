@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 pub const PROTOCOL: &str = "cfa4-surface-adapter";
 /// The protocol version this crate speaks, sent in [`Event::Hello`] (version 2 adds `family`
 /// and `kind`; READY-V4.4).
-pub const PROTOCOL_VERSION: u32 = 2;
+pub const PROTOCOL_VERSION: u32 = 3;
 /// The oldest adapter protocol version the supervisor still accepts (version 1 has no `family`
 /// or `kind`; it is a surface adapter).
 pub const MIN_PROTOCOL_VERSION: u32 = 1;
@@ -223,6 +223,11 @@ pub enum Event {
         control: String,
         index: u32,
         action: InputAction,
+        /// Protocol 3: the adapter's `CLOCK_MONOTONIC` in nanoseconds when it read the input.
+        /// Linux has one such clock for every process, so the supervisor compares it with its
+        /// own reading (AC-05). Absent from an older adapter: the latency is then unknown.
+        #[serde(default, rename = "tsNs", skip_serializing_if = "Option::is_none")]
+        ts_ns: Option<u64>,
     },
     /// The answer to a command that carried a `seq`.
     Ack {
@@ -333,4 +338,11 @@ pub fn serial_hash(serial: &str) -> String {
         out.push_str(&format!("{b:02x}"));
     }
     out
+}
+
+/// The system monotonic clock (`CLOCK_MONOTONIC`) in nanoseconds; the same value in every process
+/// of the machine, which is what the `tsNs` of an `input` event needs.
+pub fn monotonic_ns() -> u64 {
+    let t = rustix::time::clock_gettime(rustix::time::ClockId::Monotonic);
+    u64::try_from(t.tv_sec).unwrap_or(0).saturating_mul(1_000_000_000).saturating_add(u64::try_from(t.tv_nsec).unwrap_or(0))
 }
