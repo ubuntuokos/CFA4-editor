@@ -118,18 +118,34 @@ fn planes(f: &Frame) -> Vec<u16> {
 fn ffmpeg_encode(ff: &Path, src: &Frame, profile: Profile, raw: &Path, apv: &Path) {
     let bytes: Vec<u8> = planes(src).iter().flat_map(|s| s.to_le_bytes()).collect();
     std::fs::write(raw, bytes).expect("write raw source");
-    let out = Command::new(ff)
-        .args(["-hide_banner", "-v", "error", "-xerror", "-y", "-init_hw_device"])
+    let out = encode_command(ff, src, profile, raw, apv, "error").output().expect("run ffmpeg");
+    if !out.status.success() {
+        // An empty error log (a crash in the Vulkan driver, for example) says nothing; run the same
+        // encode again at verbose level so the failure names its cause.
+        let again = encode_command(ff, src, profile, raw, apv, "verbose").output().expect("run ffmpeg");
+        let log = String::from_utf8_lossy(&again.stderr);
+        let tail: Vec<&str> = log.lines().rev().take(40).collect::<Vec<_>>().into_iter().rev().collect();
+        panic!(
+            "{profile:?}: apv_vulkan encode failed ({}): {}\nverbose rerun ({}):\n{}",
+            out.status,
+            String::from_utf8_lossy(&out.stderr).trim(),
+            again.status,
+            tail.join("\n")
+        );
+    }
+}
+
+fn encode_command(ff: &Path, src: &Frame, profile: Profile, raw: &Path, apv: &Path, level: &str) -> Command {
+    let mut cmd = Command::new(ff);
+    cmd.args(["-hide_banner", "-v", level, "-xerror", "-y", "-init_hw_device"])
         .arg(format!("vulkan=vk:{}", vulkan_device()))
         .args(["-filter_hw_device", "vk", "-f", "rawvideo", "-pix_fmt", pix_fmt(profile), "-s"])
         .arg(format!("{}x{}", src.width, src.height))
         .arg("-i")
         .arg(raw)
         .args(["-vf", &format!("format={},hwupload", pix_fmt(profile)), "-c:v", "apv_vulkan", "-qp", "12", "-frames:v", "1", "-f", "apv"])
-        .arg(apv)
-        .output()
-        .expect("run ffmpeg");
-    assert!(out.status.success(), "{profile:?}: apv_vulkan encode failed: {}", String::from_utf8_lossy(&out.stderr));
+        .arg(apv);
+    cmd
 }
 
 fn ffmpeg_decode(ff: &Path, apv: &Path, profile: Profile) -> Vec<u16> {
