@@ -261,11 +261,163 @@ pub struct LetterStyle {
     pub all_caps: bool,
     /// Pixels added to the natural line height.
     pub leading: f64,
+    /// F10-C18d: degrees of arc the text's width spans (positive arches upward; 0 = straight).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub arc: f64,
+    /// Degrees about the horizontal axis (positive leans the top away).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub perspective_tilt: f64,
+    /// Degrees about the vertical axis (positive turns the right side away).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub perspective_turn: f64,
+    /// Viewing distance of the perspective (pixels).
+    #[serde(skip_serializing_if = "is_default_distance")]
+    pub perspective_distance: f64,
+    /// A soft light around the letters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow: Option<GlowStyle>,
+    /// Letters, words or lines coming in one after another.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animate: Option<LetterAnimation>,
+    /// A wipe that uncovers the text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reveal: Option<RevealStyle>,
+}
+
+/// Default viewing distance of a letter style's perspective (pixels).
+pub const PERSPECTIVE_DISTANCE: f64 = 1000.0;
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
+}
+
+fn is_default_distance(v: &f64) -> bool {
+    *v == PERSPECTIVE_DISTANCE
 }
 
 impl Default for LetterStyle {
     fn default() -> Self {
-        LetterStyle { font: "Inter".into(), font_style: "Regular".into(), size: 40.0, color: "#ffffff".into(), tracking: 0.0, all_caps: false, leading: 6.0 }
+        LetterStyle {
+            font: "Inter".into(),
+            font_style: "Regular".into(),
+            size: 40.0,
+            color: "#ffffff".into(),
+            tracking: 0.0,
+            all_caps: false,
+            leading: 6.0,
+            arc: 0.0,
+            perspective_tilt: 0.0,
+            perspective_turn: 0.0,
+            perspective_distance: PERSPECTIVE_DISTANCE,
+            glow: None,
+            animate: None,
+            reveal: None,
+        }
+    }
+}
+
+/// A letter style's glow (F10-C18d), as the text layer's *Glow*.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct GlowStyle {
+    /// `#rrggbb`.
+    pub color: String,
+    /// Percent.
+    pub opacity: f64,
+    /// Spread (pixels).
+    pub size: f64,
+    pub blur: f64,
+}
+
+impl Default for GlowStyle {
+    fn default() -> Self {
+        GlowStyle { color: "#ffe699".into(), opacity: 80.0, size: 4.0, blur: 24.0 }
+    }
+}
+
+/// What comes in one after another.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AnimUnit {
+    #[default]
+    Letters,
+    Words,
+    Lines,
+}
+
+/// In which order the units come in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AnimOrder {
+    #[default]
+    Forward,
+    Backward,
+    FromCenter,
+    /// Shuffled, the same way every time.
+    Random,
+}
+
+/// A letter style's character animation (F10-C18d), as the text layer's *Character Animation*:
+/// each unit eases from the start state (offset, scale, rotation, opacity) to its place.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct LetterAnimation {
+    pub unit: AnimUnit,
+    pub order: AnimOrder,
+    /// Percent: 0 one unit after another, 100 all together.
+    pub overlap: f64,
+    /// Where each unit starts, relative to its place (pixels).
+    pub offset: [f64; 2],
+    /// Percent.
+    pub scale: f64,
+    /// Degrees.
+    pub rotation: f64,
+    /// Percent.
+    pub opacity: f64,
+    /// How long the whole text takes to come in.
+    pub frames: u32,
+}
+
+impl Default for LetterAnimation {
+    fn default() -> Self {
+        LetterAnimation {
+            unit: AnimUnit::Letters,
+            order: AnimOrder::Forward,
+            overlap: 50.0,
+            offset: [0.0, 40.0],
+            scale: 100.0,
+            rotation: 0.0,
+            opacity: 0.0,
+            frames: 24,
+        }
+    }
+}
+
+/// Which way a reveal uncovers the text.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RevealDirection {
+    #[default]
+    LeftToRight,
+    RightToLeft,
+    TopToBottom,
+    BottomToTop,
+    FromCenter,
+}
+
+/// A letter style's reveal (F10-C18d), as the text layer's *Reveal*.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct RevealStyle {
+    pub direction: RevealDirection,
+    /// Width of the soft edge (pixels).
+    pub softness: f64,
+    pub frames: u32,
+}
+
+impl Default for RevealStyle {
+    fn default() -> Self {
+        RevealStyle { direction: RevealDirection::LeftToRight, softness: 40.0, frames: 24 }
     }
 }
 
