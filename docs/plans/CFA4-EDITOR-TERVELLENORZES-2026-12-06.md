@@ -21,7 +21,7 @@ Igen, de közvetve. A CFA4-editor az új tároló (létrehozva 2026-12-04, PR-sz
 | LTC/MTC időkód-szinkron | VAN: TIMECODE-SYNC-LTC-MTC-2026-11-11.md | megfelel a megvalósításnak (TC-0..TC-8) |
 | DV/DVCPRO megvalósítási terv (DV-1..DV-5, jóváhagyva 2026-10-30) | HIÁNYZIK | csak claude.ai artifact volt (S4L1E6XHRCwHq1ZcaRcgCY), a repóban soha nem szerepelt |
 | LCEVC terv (LCEVC-1 detektálás, dekód a szabadalmi válaszig) | HIÁNYZIK | ugyanabban az artifactban; csak CODEC-BACKLOG* és FFMPEG-9.1-001 említi |
-| rust-av / codec-hiányfelmérés (filmcraft-avi, oxideav, rawler, licenc) | HIÁNYZIK | artifact Mm3JWqkz3KUQGTRqLRwU7B |
+| rust-av / codec-hiányfelmérés (film…craft-avi, oxideav, rawler, licenc) | HIÁNYZIK | artifact Mm3JWqkz3KUQGTRqLRwU7B |
 | DV-5b terv (export) | HIÁNYZIK | csak a patch-ek és a memória-jegyzet |
 
 ## 4. Javaslat a pótláshoz (jóváhagyásra, md fájlban, PR nélkül)
