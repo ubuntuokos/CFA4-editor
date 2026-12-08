@@ -4,6 +4,11 @@
 //! thread and asks the engine (`surface_runtime`) to map them. `surface.inject` uses that same
 //! mapping. The MIDI Monitor is display only: clock, active sensing and MTC are left out unless
 //! the filter asks (F0 spec §5).
+//!
+//! MG7 E4 (CFA4-CONTROL-SURFACE-GESTURE-001, plan 3.6/3.7, decisions 6/7, D13): evdev pointer
+//! nodes are read only for devices the gesture engine has switched on. Their button changes go to
+//! `gesture_ui::evdev_button`, an additive path beside the MIDI/HID one: never `rt.handle`, never
+//! MIDI Learn.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -12,12 +17,16 @@ use std::time::{Duration, Instant};
 
 use cfa4_engine::Session;
 use cfa4_engine::control_surfaces::{ControlSurfacePrefs, PROFILES};
-use cfa4_engine::surface_runtime;
+use cfa4_engine::{gesture_evdev, gesture_ui, surface_runtime};
 use cfa4_surface::hid_in::HidReader;
 use cfa4_surface::hid_watch::DevWatch;
 use cfa4_surface::lane::Queued;
 use cfa4_surface::midi_in::{MidiMessage, MidiReader};
+use cfa4_surface::pointer_desktop::{DesktopReader, NodeDesktop};
+use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
+use cfa4_surface::pointer_scan::{PointerKind, PointerScan, SavedDevice};
 use cfa4_surface_model::midi::{self, Chatter};
+use cfa4_surface_model::{DeviceId, DeviceKey, KeyAnchor};
 use serde_json::{Value, json};
 
 /// Most messages in one `surfaceMonitor` event.
@@ -195,6 +204,16 @@ struct State {
     hid_present: Vec<String>,
     last_error: Option<(String, Instant)>,
     disabled_reported: bool,
+    /// MG7: evdev pointer readers of switched-on devices, with the node's kind.
+    pointers: HashMap<String, (PointerReader, PointerKind)>,
+    pointer_scanned: Option<Instant>,
+    input_watch: Option<DevWatch>,
+    /// MG7 (9.1, 6/17): the global access state, and per device the last start failure.
+    pointer_access: Option<AccessState>,
+    pointer_errors: HashMap<String, AccessState>,
+    /// MG7 E5 (plan 4 (c), 9.6): the desktop's left-handed and middle-emulation settings,
+    /// read at every pointer scan (made on the first one).
+    pointer_desktop: Option<DesktopReader>,
 }
 
 impl State {
@@ -238,6 +257,80 @@ impl State {
             }
         }
         leftover
+    }
+
+    /// MG7 E4: keeps a reader for every switched-on, present evdev pointer device and returns
+    /// their button changes. Nothing is scanned or opened while no device is switched on (V-10).
+    fn keep_pointers(&mut self, now: Instant) -> Vec<PointerButton> {
+        let wanted = gesture_ui::evdev_wanted();
+        let mut out: Vec<PointerButton> = Vec::new();
+        let gone: Vec<String> = self.pointers.iter().filter(|(id, (r, _))| !r.running() || !wanted.contains(id)).map(|(id, _)| id.clone()).collect();
+        for id in gone {
+            if let Some((reader, _)) = self.pointers.remove(&id) {
+                drop_reader(reader, &mut out);
+            }
+        }
+        if wanted.is_empty() {
+            self.input_watch = None;
+            self.pointer_scanned = None;
+            return out;
+        }
+        if self.input_watch.is_none() {
+            self.input_watch = pointer_reader::watch_dev_input(Path::new("/dev/input")).ok();
+        }
+        let woke = self.input_watch.as_ref().is_some_and(|w| w.changed());
+        let due = self.pointer_scanned.is_none_or(|t| now.saturating_duration_since(t) >= HID_SCAN);
+        if woke || due {
+            self.pointer_scanned = Some(now);
+            self.scan_pointers(&wanted);
+        }
+        for (id, (reader, kind)) in &self.pointers {
+            if let Some((learning, learned)) = gesture_ui::evdev_gate(id) {
+                reader.set_filter(if learning { CodeFilter::All } else { CodeFilter::for_kind(*kind, &learned) });
+            }
+            out.extend(reader.drain());
+        }
+        out
+    }
+
+    fn scan_pointers(&mut self, wanted: &[String]) {
+        let access = pointer_reader::global_access(Path::new("/"));
+        self.pointer_access = Some(access);
+        if access != AccessState::Ok {
+            gesture_ui::evdev_present(&[]);
+            return;
+        }
+        let Ok(found) = cfa4_surface::pointer_scan::scan() else { return };
+        let present: Vec<(String, bool)> = found.nodes.iter().map(|n| (n.device.0.clone(), n.kind == PointerKind::KeyboardInterface)).collect();
+        gesture_ui::evdev_present(&present);
+        gesture_ui::evdev_set_wayland(wayland_session());
+        // E5: the desktop's values; the swap applies in the engine once nothing is held (V-34)
+        let desktop = self.pointer_desktop.get_or_insert_with(|| DesktopReader::from_env(Path::new("/"))).read_all(&found.nodes, Instant::now());
+        gesture_ui::evdev_desktop(&desktop_infos(&desktop));
+        for node in found.nodes {
+            let id = node.device.0.clone();
+            if !wanted.contains(&id) || self.pointers.contains_key(&id) {
+                continue;
+            }
+            let filter = match gesture_ui::evdev_gate(&id) {
+                Some((true, _)) => CodeFilter::All,
+                Some((false, learned)) => CodeFilter::for_kind(node.kind, &learned),
+                None => continue,
+            };
+            match PointerReader::start(node.device.clone(), &node.node, filter) {
+                Ok(reader) => {
+                    self.pointer_errors.remove(&id);
+                    self.pointers.insert(id, (reader, node.kind));
+                }
+                Err(StartError::NoPermission(_)) => {
+                    // AC-16: a state with guidance (E7 shows it), not an error loop
+                    self.pointer_errors.insert(id, AccessState::NoPermission);
+                }
+                Err(_) => {
+                    self.pointer_errors.remove(&id);
+                }
+            }
+        }
     }
 
     fn ensure_reader(&mut self) -> Result<(), SurfaceError> {
@@ -360,6 +453,8 @@ fn publish_counters() {
 
 /// The events to send now.
 pub fn upkeep(s: &Session) -> Vec<Value> {
+    // MG7 E6: the stored per-device switches (`evdevDevices`) count from the first scan
+    gesture_ui::evdev_load(s);
     let prefs = &s.prefs.control_surfaces;
     STATE.with(|st| {
         let mut st = st.borrow_mut();
@@ -368,9 +463,51 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let leftover = st.keep_hid(prefs, now);
         let inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
+        let pointers = st.keep_pointers(now);
+        drop(st);
+        route_pointers(s, pointers);
         out.extend(surface_runtime::take_pending());
         out
     })
+}
+
+/// A reader that stopped (unplugged) or was switched off: its last changes (the releases of
+/// held buttons, AC-14) still go out.
+fn drop_reader(reader: PointerReader, out: &mut Vec<PointerButton>) {
+    out.extend(reader.drain());
+    drop(reader);
+}
+
+/// The Qt Wayland fallback table applies on a Wayland session (plan 3.6/3).
+/// MG7 E5: the L5 reader's values as the engine's plain data.
+fn desktop_infos(nodes: &[NodeDesktop]) -> Vec<gesture_evdev::DesktopInfo> {
+    nodes
+        .iter()
+        .map(|n| gesture_evdev::DesktopInfo {
+            device: n.device.0.clone(),
+            left_handed: n.settings.left_handed.value,
+            hand_origin: n.settings.left_handed.origin.as_str().to_string(),
+            middle_emulation: n.settings.middle_emulation.value,
+            middle_origin: n.settings.middle_emulation.origin.as_str().to_string(),
+            middle_forced: n.middle_forced,
+        })
+        .collect()
+}
+
+fn wayland_session() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t == "wayland")
+}
+
+/// MG7 E4 (6/7): evdev button changes to the gesture engine's own function, then the windows of
+/// held Qt presses. Nothing here touches the MIDI/HID mapping.
+fn route_pointers(s: &Session, pointers: Vec<PointerButton>) {
+    if pointers.is_empty() && gesture_ui::evdev_wanted().is_empty() {
+        return;
+    }
+    for b in pointers {
+        let _ = gesture_ui::evdev_button(s, &b.device.0, b.code, b.down, b.at.0, b.read_lag_ns);
+    }
+    let _ = gesture_ui::evdev_tick(s, cfa4_surface::pointer_in::ReadClocks::now().monotonic_ns);
 }
 
 fn map_inputs(router: &mut Router, prefs: &ControlSurfacePrefs, inputs: Vec<Queued>, now: Instant) -> Vec<Value> {
@@ -469,7 +606,75 @@ pub fn shutdown() {
 
 /// The reply of `surface.devices`.
 pub fn devices(s: &Session) -> Value {
-    with_settings(s, cfa4_surface::discover())
+    let mut out = with_settings(s, cfa4_surface::discover());
+    // MG7 E7 (t146u (4)): the evdev pointer nodes for the Preferences list, additive; only
+    // sysfs is read, no node is opened (3.5, AC-16)
+    gesture_ui::evdev_load(s);
+    let access = pointer_reader::global_access(Path::new("/"));
+    let found = if access == AccessState::NoSysfs { PointerScan::default() } else { cfa4_surface::pointer_scan::scan().unwrap_or_default() };
+    let errors = STATE.with(|st| st.borrow().pointer_errors.clone());
+    if let Some(obj) = out.as_object_mut() {
+        obj.insert("pointers".into(), json!(pointer_rows(&found, access, &errors, &gesture_ui::evdev_known())));
+        obj.insert("pointerAccess".into(), json!(access.as_str()));
+    }
+    out
+}
+
+/// MG7 E7 (3.5, 9.1, 9.2 R3, 6/2): one row per listed evdev pointer node: the id, name, kind,
+/// the vendor and product (for the 6/2 rule), the access state (the node's last start failure,
+/// else the global one), whether the user switched it on, and the R3 offer (an unplugged saved
+/// device of the same model in another port; never taken over here).
+fn pointer_rows(found: &PointerScan, access: AccessState, errors: &HashMap<String, AccessState>, known: &[(String, bool, bool)]) -> Vec<Value> {
+    let saved: Vec<SavedDevice> = known
+        .iter()
+        .filter_map(|(id, _, connected)| saved_key(id).map(|key| SavedDevice { device: DeviceId(id.clone()), key, connected: *connected }))
+        .collect();
+    found
+        .nodes
+        .iter()
+        .map(|node| {
+            let id = &node.device.0;
+            let state = errors.get(id).copied().unwrap_or(access);
+            let enabled = known.iter().any(|(k, on, _)| k == id && *on);
+            let offer = cfa4_surface::pointer_scan::rematch_offer(node, &saved).map(|d| d.0);
+            json!({
+                "device": id,
+                "name": node.name,
+                "event": node.event,
+                "kind": if node.kind == PointerKind::KeyboardInterface { "keyboardInterface" } else { "mouse" },
+                "duplicate": node.duplicate,
+                "buttons": node.buttons.len(),
+                "vendor": format!("{:04x}", node.key.vendor),
+                "product": format!("{:04x}", node.key.product),
+                "access": state.as_str(),
+                "enabled": enabled,
+                "offer": offer,
+            })
+        })
+        .collect()
+}
+
+/// MG7 E7 (9.2 R3): the key fields of a stored id (`evdev:<bus>:<vid>:<pid>:<s|p|x>:<anchor>:i<n>:<role>`,
+/// `DeviceId::evdev`); the anchor stays encoded (R3 compares only the model and the anchor kind).
+fn saved_key(id: &str) -> Option<DeviceKey> {
+    let id = id.split('#').next()?;
+    let rest = id.strip_prefix("evdev:")?;
+    let mut head = rest.splitn(5, ':');
+    let bus = u16::from_str_radix(head.next()?, 16).ok()?;
+    let vendor = u16::from_str_radix(head.next()?, 16).ok()?;
+    let product = u16::from_str_radix(head.next()?, 16).ok()?;
+    let kind = head.next()?;
+    let tail = head.next()?;
+    let (tail, role) = tail.rsplit_once(':')?;
+    let (anchor, interface) = tail.rsplit_once(':')?;
+    let interface = interface.strip_prefix('i')?.parse().ok()?;
+    let anchor = match kind {
+        "s" => KeyAnchor::Serial(anchor.to_string()),
+        "p" => KeyAnchor::Port(anchor.to_string()),
+        "x" => KeyAnchor::Phys(anchor.to_string()),
+        _ => return None,
+    };
+    Some(DeviceKey { bus, vendor, product, anchor, interface, role: role.to_string() })
 }
 
 fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
@@ -783,5 +988,115 @@ mod tests {
         let v = enable(&mut s, &json!({"device": "midi:k:p", "enabled": true})).unwrap_or_default();
         assert_eq!(v["enabled"], true);
         assert!(!surface_runtime::with(|rt| rt.disabled("alsa")));
+    }
+
+    /// MG7 E4 (6/7, V-10): with no evdev device switched on nothing is watched or opened; a
+    /// switched-on device's button goes to the gesture engine (dropped here: the window is not
+    /// active), never to the parent mapping or MIDI Learn.
+    #[test]
+    fn mg7_pointer_buttons_take_their_own_path() {
+        let s = Session::default();
+        surface_runtime::reset();
+        gesture_ui::reset();
+        let mut st = State::default();
+        assert!(st.keep_pointers(Instant::now()).is_empty());
+        assert!(st.input_watch.is_none() && st.pointer_scanned.is_none(), "nothing switched on: no scan");
+        let dev = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+        assert!(gesture_ui::evdev_set_device(dev, true));
+        gesture_ui::evdev_present(&[(dev.to_string(), false)]);
+        let b = |down| PointerButton {
+            device: cfa4_surface_model::DeviceId(dev.into()),
+            code: 0x113,
+            down,
+            at: cfa4_surface_model::MonoNs(1_000),
+            read_lag_ns: None,
+        };
+        route_pointers(&s, vec![b(true), b(false)]);
+        assert!(surface_runtime::with(|rt| rt.take_events()).is_empty());
+        assert!(!surface_runtime::learning());
+        let view = gesture_ui::evdev_gate(dev);
+        assert_eq!(view, Some((false, Default::default())));
+        gesture_ui::reset();
+    }
+
+    /// MG7 E5: the desktop values reach the engine as they were read, origin included.
+    #[test]
+    fn mg7_desktop_values_reach_the_engine() {
+        use cfa4_surface::pointer_desktop::{DesktopPointer, DesktopSetting, Origin};
+        gesture_ui::reset();
+        let dev = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+        let nodes = [NodeDesktop {
+            device: cfa4_surface_model::DeviceId(dev.into()),
+            settings: DesktopPointer {
+                left_handed: DesktopSetting { value: Some(true), origin: Origin::KdeDevice },
+                middle_emulation: DesktopSetting { value: Some(false), origin: Origin::KdeDefaults },
+            },
+            middle_forced: false,
+        }];
+        let infos = desktop_infos(&nodes);
+        assert_eq!(infos.len(), 1);
+        assert_eq!(
+            infos.first().map(|i| (i.left_handed, i.hand_origin.as_str(), i.middle_emulation, i.middle_origin.as_str())),
+            Some((Some(true), "kde-device", Some(false), "kde-defaults"))
+        );
+        assert!(gesture_ui::evdev_set_device(dev, true));
+        gesture_ui::evdev_desktop(&infos);
+        let mut s = Session::default();
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap_or_default();
+        let hand = &view["evdevPath"]["devices"][0]["hand"];
+        assert_eq!((hand["swap"].clone(), hand["source"].clone(), hand["desktopOrigin"].clone()), (json!(true), json!("desktop"), json!("kde-device")));
+        assert_eq!(view["evdevPath"]["devices"][0]["middleEmulation"]["active"], json!(false));
+        gesture_ui::reset();
+    }
+
+    /// MG7 E7 (t146u (4), 9.1, 9.2 R3, 6/2): the Preferences rows of the evdev nodes; the stored
+    /// id reads back; an unplugged same-model device without a serial number is offered.
+    #[test]
+    fn mg7_pointer_rows_list_access_switch_and_the_r3_offer() {
+        use cfa4_surface::pointer_scan::{PointerNode, device_key};
+        let port_key = device_key(3, 0x046d, 0xc077, "Logitech USB Optical Mouse", "usb-0000:00:14.0-3/input0", "");
+        let node = |key: DeviceKey, kind: PointerKind| PointerNode {
+            device: DeviceId::evdev(&key),
+            key,
+            node: std::path::PathBuf::from("/dev/input/event7"),
+            event: "event7".into(),
+            kind,
+            mouse_candidate: true,
+            buttons: vec![0x110, 0x111, 0x112, 0x113],
+            duplicate: false,
+            name: "Logitech USB Optical Mouse".into(),
+            phys: "usb-0000:00:14.0-3/input0".into(),
+            uniq: String::new(),
+            version: 0x111,
+        };
+        let new = node(port_key.clone(), PointerKind::Mouse);
+        let old_key = device_key(3, 0x046d, 0xc077, "Logitech USB Optical Mouse", "usb-0000:00:14.0-1/input0", "");
+        let old_id = DeviceId::evdev(&old_key).0;
+        assert_eq!(saved_key(&old_id), Some(old_key.clone()), "the id reads back: {old_id}");
+        assert_eq!(saved_key(&format!("{old_id}#2")), Some(old_key));
+        assert_eq!(saved_key("evdev:zz:1:2:s:a:i0:mouse"), None);
+        assert_eq!(saved_key("midi:a:b"), None);
+        let kb = node(device_key(3, 0x1532, 0x008f, "Razer Naga Pro Keyboard", "usb-0000:00:14.0-4/input2", "SN1"), PointerKind::KeyboardInterface);
+        let found = PointerScan { nodes: vec![new.clone(), kb.clone()], ..PointerScan::default() };
+        let mut errors = HashMap::new();
+        errors.insert(kb.device.0.clone(), AccessState::NoPermission);
+        let known = vec![(old_id.clone(), true, false), (kb.device.0.clone(), true, true)];
+        let rows = pointer_rows(&found, AccessState::Ok, &errors, &known);
+        assert_eq!(rows[0]["device"], new.device.0);
+        assert_eq!(rows[0]["kind"], "mouse");
+        assert_eq!(rows[0]["enabled"], false);
+        assert_eq!(rows[0]["access"], "ok");
+        assert_eq!(rows[0]["buttons"], 4);
+        assert_eq!(rows[0]["offer"], old_id, "R3: the same model, unplugged, in another port");
+        assert_eq!(rows[1]["kind"], "keyboardInterface");
+        assert_eq!(rows[1]["vendor"], "1532");
+        assert_eq!(rows[1]["product"], "008f");
+        assert_eq!(rows[1]["access"], "noPermission");
+        assert_eq!(rows[1]["enabled"], true);
+        assert_eq!(rows[1]["offer"], Value::Null, "a serial number never gets an offer");
+        let flat = pointer_rows(&found, AccessState::FlatpakNoInput, &HashMap::new(), &[]);
+        assert_eq!(flat[0]["access"], "flatpakNoInput");
+        let plugged = vec![(old_id, true, true)];
+        assert_eq!(pointer_rows(&found, AccessState::Ok, &errors, &plugged)[0]["offer"], Value::Null, "the old one is plugged in");
     }
 }

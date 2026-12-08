@@ -407,7 +407,11 @@ impl Runtime {
             return GestureOutcome::plain("refused", context_key, &binding.command, crate::control_surfaces::GESTURE_COMMAND_REFUSAL);
         }
         let control = ControlId::Gesture { id: id.to_string() };
-        let params = crate::gesture_ui::target_params(&binding.command, binding.params.clone(), &self.gesture_target);
+        // MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target without one sends nothing
+        let params = match crate::gesture_ui::target_params(&binding.command, binding.params.clone(), &self.gesture_target) {
+            Ok(params) => params,
+            Err(reason) => return GestureOutcome::plain(crate::gesture_ui::NO_TARGET, context_key, &binding.command, reason),
+        };
         let action = Action { command: binding.command.clone(), params };
         let event = action_event(device, &control, action, seq);
         let feedback = json!({
