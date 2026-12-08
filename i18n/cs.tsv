@@ -5790,3 +5790,6 @@ export.summary	Low	nízká
 	unplugged	odpojeno
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	Pod ukazatelem není klíčový snímek
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Pod ukazatelem není nic, na co přejít
+	No effect under the pointer	Pod ukazatelem není efekt

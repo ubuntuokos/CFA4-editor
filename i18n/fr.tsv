@@ -5795,3 +5795,6 @@
 	unplugged	débranché
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	Aucune image clé sous le pointeur
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Rien vers quoi sauter sous le pointeur
+	No effect under the pointer	Aucun effet sous le pointeur

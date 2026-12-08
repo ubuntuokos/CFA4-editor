@@ -36,7 +36,12 @@ from .i18n import N_, tr
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
-HUD_ERRORS = (N_("No keyframe under the pointer"),)
+# MG9 [DÖNTÉS 11, t159u]: nothing under the pointer gives playhead.set a time, or effects.apply an effect.
+HUD_ERRORS = (
+    N_("No keyframe under the pointer"),
+    N_("Nothing to jump to under the pointer"),
+    N_("No effect under the pointer"),
+)
 
 
 def qt_int(value: object) -> int:
