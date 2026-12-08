@@ -8,3 +8,7 @@ pub const MAX_TITLE_CHARS: usize = 300;
 pub const MAX_FIELD_CHARS: usize = 20_000;
 /// Maximum number of blocks of one plan.
 pub const MAX_BLOCKS: usize = 50_000;
+/// Context kept before and after an anchor, in Unicode scalar values (F2 plan Q-F2-2).
+pub const ANCHOR_CONTEXT_SCALARS: usize = 32;
+/// Maximum selection length of an anchor, in Unicode scalar values (F2 plan Q-F2-2).
+pub const MAX_ANCHOR_SELECTION_SCALARS: usize = 4_000;
