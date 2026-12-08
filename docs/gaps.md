@@ -110,7 +110,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   decode); AV1 hardware encode; ~48 of Premiere's
   ~82 accelerated effects (keys, masks, Lumetri curves / wheels / HSL, distortions, transitions);
   external video I/O (DeckLink / AJA, Mercury Transmit), control surfaces (EUCON / Mackie);
-  a CPU fallback adapter renders everything on the CPU (#632).
+  the compositor follows the router onto the right GPU and a software adapter no longer takes exports (#632, CFA4-ACCEL-G5-IV1-001).
 - **Estimate:** 100–170 h (hardware we don't own needs a human). Doc:
   [hardware-parity.md](hardware-parity.md).
 
