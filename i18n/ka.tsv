@@ -5798,3 +5798,16 @@ export.summary	Low	დაბალი
 	No effect under the pointer	მაჩვენებლის ქვეშ ეფექტი არ არის
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	მაჩვენებლის ქვეშ პროექტის ელემენტი არ არის
+# F10-C18c: character animation
+	Animate	ანიმაცია
+	Backward	უკუღმა
+	Character Animation	სიმბოლოების ანიმაცია
+	Forward	წინ
+	Letters	ასოები
+	Lines	ხაზები
+	Overlap	გადაფარვა
+	Start Offset	საწყისი წანაცვლება
+	Start Opacity	საწყისი გაუმჭვირვალობა
+	Start Rotation	საწყისი შემობრუნება
+	Start Scale	საწყისი მასშტაბი
+	Words	სიტყვები

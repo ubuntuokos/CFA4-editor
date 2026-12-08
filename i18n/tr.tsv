@@ -5796,3 +5796,16 @@ export.summary	Low	düşük
 	No effect under the pointer	İşaretçinin altında efekt yok
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	İşaretçinin altında proje öğesi yok
+# F10-C18c: character animation
+	Animate	Canlandır
+	Backward	Geriye
+	Character Animation	Karakter Animasyonu
+	Forward	İleriye
+	Letters	Harfler
+	Lines	Satırlar
+	Overlap	Örtüşme
+	Start Offset	Başlangıç Kayması
+	Start Opacity	Başlangıç Opaklığı
+	Start Rotation	Başlangıç Dönüşü
+	Start Scale	Başlangıç Ölçeği
+	Words	Sözcükler

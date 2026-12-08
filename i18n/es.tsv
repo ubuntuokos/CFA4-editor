@@ -5802,3 +5802,16 @@
 	No effect under the pointer	No hay ningún efecto bajo el puntero
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	No hay ningún elemento del proyecto bajo el puntero
+# F10-C18c: character animation
+	Animate	Animar
+	Backward	Hacia atrás
+	Character Animation	Animación de caracteres
+	Forward	Hacia delante
+	Letters	Letras
+	Lines	Líneas
+	Overlap	Solapamiento
+	Start Offset	Desplazamiento inicial
+	Start Opacity	Opacidad inicial
+	Start Rotation	Rotación inicial
+	Start Scale	Escala inicial
+	Words	Palabras

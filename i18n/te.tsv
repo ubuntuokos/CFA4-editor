@@ -5799,3 +5799,16 @@ export.summary	Low	తక్కువ
 	No effect under the pointer	పాయింటర్ కింద ఎఫెక్ట్ లేదు
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	పాయింటర్ కింద ప్రాజెక్ట్ అంశం లేదు
+# F10-C18c: character animation
+	Animate	యానిమేట్
+	Backward	వెనుకకు
+	Character Animation	అక్షర యానిమేషన్
+	Forward	ముందుకు
+	Letters	అక్షరాలు
+	Lines	పంక్తులు
+	Overlap	అతివ్యాప్తి
+	Start Offset	ప్రారంభ ఆఫ్‌సెట్
+	Start Opacity	ప్రారంభ అపారదర్శకత
+	Start Rotation	ప్రారంభ భ్రమణం
+	Start Scale	ప్రారంభ స్కేల్
+	Words	పదాలు

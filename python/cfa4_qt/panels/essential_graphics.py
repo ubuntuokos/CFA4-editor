@@ -60,6 +60,7 @@ SECTIONS = (
     N_("Align and Transform"),
     N_("Text"),
     N_("Text Warp"),
+    N_("Character Animation"),
     N_("Shape"),
     N_("Appearance"),
     N_("Mask and Reveal"),
@@ -83,6 +84,12 @@ CHOICE_NAMES = (
     N_("Top to Bottom"),
     N_("Bottom to Top"),
     N_("From Center"),
+    N_("Letters"),
+    N_("Words"),
+    N_("Lines"),
+    N_("Forward"),
+    N_("Backward"),
+    N_("Random"),
 )
 
 
@@ -791,6 +798,8 @@ class GraphicEditor(QWidget):
             self._text()
             if self._section("Text Warp")[0]:
                 self._warp()
+            if self._section("Character Animation")[0]:
+                self._char_anim()
         if d.get("kind") == "shape" and self._section("Shape")[0]:
             row = self._row(tr("Shape"))
             self.choice(row, "shape", [str(x) for x in d.get("shapes") or []], 120)
@@ -1132,6 +1141,23 @@ class GraphicEditor(QWidget):
         self.number(tr("Perspective Tilt"), "persp_tilt", 0.25, -80, 80, 0, " °")
         self.number(tr("Perspective Turn"), "persp_turn", 0.25, -80, 80, 0, " °")
         self.number(tr("Perspective Distance"), "persp_distance", 2.0, 50, 100_000, 0, "")
+
+    def _char_anim(self) -> None:
+        """F10-C18c: letters, words or lines animate in one after another from a start state."""
+        row = self._row(tr("Animate"))
+        self.choice(row, "char_anim", [str(x) for x in self.data.get("charAnims") or []], 130)
+        row.addStretch(1)
+        if not self.param("char_anim"):
+            return
+        row = self._row(tr("Order"))
+        self.choice(row, "char_order", [str(x) for x in self.data.get("charOrders") or []], 130)
+        row.addStretch(1)
+        self.number(tr("Progress"), "char_progress", 0.5, 0, 100, 0, " %")
+        self.number(tr("Overlap"), "char_overlap", 0.5, 0, 100, 0, " %")
+        self.point(tr("Start Offset"), "char_offset")
+        self.number(tr("Start Scale"), "char_scale", 0.5, 0, 10_000, 0, " %")
+        self.number(tr("Start Rotation"), "char_rotation", 0.5, -36_000, 36_000, 0, " °")
+        self.number(tr("Start Opacity"), "char_opacity", 0.5, 0, 100, 0, " %")
 
     def _text_properties(self) -> None:
         layer = self.layer

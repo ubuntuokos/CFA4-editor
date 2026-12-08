@@ -15,6 +15,7 @@ use cfa4_geom::{Affine, Vec2};
 use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
 use cfa4_project::{EffectInstance, TrackItem};
+use cfa4_text::charfx::{self, CharAnim, GlyphFx, Order, Unit};
 use cfa4_text::raster::{Xform, apply, fill_into, xform_scale};
 use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, Warp, WarpFrame, layout_rich, mask, render, warp};
 use cfa4_time::Tick;
@@ -116,11 +117,43 @@ pub fn text_warp_frame(t: &TextProps, l: &Layout) -> Option<WarpFrame> {
     text_warp(t).frame(l)
 }
 
-/// Draw the glyphs of style `run` (all with None), warped when `frame` is set.
-fn draw_text_run(l: &Layout, frame: Option<&WarpFrame>, m: &Xform, out: &mut Mask, origin: (i32, i32), run: Option<u16>) {
-    match frame {
-        Some(f) => warp::draw_run(l, f, m, out, origin, run),
-        None => render::draw_run(l, m, out, origin, run),
+/// The per-character animation of a text layer for the text engine (F10-C18c).
+pub fn char_anim(t: &TextProps) -> Option<CharAnim> {
+    let a = t.char_anim.as_ref()?;
+    Some(CharAnim {
+        unit: match a.unit {
+            2 => Unit::Word,
+            3 => Unit::Line,
+            _ => Unit::Letter,
+        },
+        order: match a.order {
+            1 => Order::Backward,
+            2 => Order::FromCenter,
+            3 => Order::Random,
+            _ => Order::Forward,
+        },
+        progress: a.progress,
+        overlap: a.overlap,
+        offset: a.offset,
+        scale: a.scale,
+        rotation: a.rotation,
+        opacity: a.opacity,
+    })
+}
+
+/// How a text layer's glyphs are drawn: warped (C18a) and per-glyph animated (C18c).
+#[derive(Default)]
+struct TextFx {
+    frame: Option<WarpFrame>,
+    glyphs: Option<Vec<GlyphFx>>,
+}
+
+/// Draw the glyphs of style `run` (all with None), warped and animated as `tfx` says.
+fn draw_text_run(l: &Layout, tfx: &TextFx, m: &Xform, out: &mut Mask, origin: (i32, i32), run: Option<u16>) {
+    match (&tfx.glyphs, &tfx.frame) {
+        (Some(fx), frame) => charfx::draw_run(l, fx, frame.as_ref(), m, out, origin, run),
+        (None, Some(f)) => warp::draw_run(l, f, m, out, origin, run),
+        (None, None) => render::draw_run(l, m, out, origin, run),
     }
 }
 
@@ -267,7 +300,7 @@ fn paint_solid(
     cover: &Mask,
     color: [f32; 4],
     text: Option<&Layout>,
-    frame: Option<&WarpFrame>,
+    tfx: &TextFx,
     m: &Xform,
     run_fills: &[Option<[f32; 4]>],
     origin: (i32, i32),
@@ -287,7 +320,7 @@ fn paint_solid(
     for (col, runs) in groups {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            draw_text_run(layout, frame, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, tfx, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -302,12 +335,12 @@ fn paint_mixed_gradient(
     inv: &Xform,
     origin: (i32, i32),
     layout: &Layout,
-    frame: Option<&WarpFrame>,
+    tfx: &TextFx,
     m: &Xform,
     run_fills: &[Option<[f32; 4]>],
 ) {
     let mut grad_mask = Mask::new(cover.w, cover.h);
-    draw_text_run(layout, frame, m, &mut grad_mask, origin, Some(0));
+    draw_text_run(layout, tfx, m, &mut grad_mask, origin, Some(0));
     let mut solids: Vec<([f32; 4], Vec<u16>)> = Vec::new();
     for (i, fill) in run_fills.iter().enumerate() {
         let run = (i + 1) as u16;
@@ -317,14 +350,14 @@ fn paint_mixed_gradient(
                 None => solids.push((*col, vec![run])),
             }
         } else {
-            draw_text_run(layout, frame, m, &mut grad_mask, origin, Some(run));
+            draw_text_run(layout, tfx, m, &mut grad_mask, origin, Some(run));
         }
     }
     over_linear_gradient(px, &grad_mask, grad, lb, inv, origin);
     for (col, runs) in solids {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            draw_text_run(layout, frame, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, tfx, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -351,7 +384,17 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
         _ => None,
     };
-    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35);
+    let glyph_fx = match (&spec.content, &text) {
+        // a finished animation draws exactly like the plain text (glyph cache)
+        (LayerContent::Text(t), Some(l)) => char_anim(t).map(|a| charfx::glyph_fx(l, &t.text, &a)).filter(|fx| fx.iter().any(|f| *f != GlyphFx::NONE)),
+        _ => None,
+    };
+    // animated letters can move outside the laid-out text
+    let reach = match (&text, &glyph_fx) {
+        (Some(l), Some(fx)) => charfx::reach(l, fx),
+        _ => 0.0,
+    };
+    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35).max(reach);
     // a warped text's box (background, gradient) is the box of the warped text
     let (lb, ink) = match (&text, &frame) {
         (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
@@ -407,9 +450,10 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     if w * h > 64 << 20 {
         return None;
     }
+    let tfx = TextFx { frame, glyphs: glyph_fx };
     let mut cover = Mask::new(w, h);
     if let Some(l) = &text {
-        draw_text_run(l, frame.as_ref(), m, &mut cover, (x0, y0), None);
+        draw_text_run(l, &tfx, m, &mut cover, (x0, y0), None);
     }
     if let Some(p) = &shape {
         fill_into(p, &mut cover, -x0 as f32, -y0 as f32);
@@ -481,12 +525,12 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         if run_fills.iter().any(Option::is_some)
             && let Some(layout) = &text
         {
-            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, frame.as_ref(), m, &run_fills);
+            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, &tfx, m, &run_fills);
         } else {
             over_linear_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0));
         }
     } else if let Some(c) = ap.fill {
-        paint_solid(&mut px, &cover, c, text.as_deref(), frame.as_ref(), m, &run_fills, (x0, y0));
+        paint_solid(&mut px, &cover, c, text.as_deref(), &tfx, m, &run_fills, (x0, y0));
     }
     for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
         if !outer(*k) {
@@ -980,6 +1024,38 @@ mod tests {
         assert!(a == 1.0 && b > 0.0 && b < 1.0 && c == 0.0, "{a} {b} {c}");
         assert_eq!(reveal_factor(&Reveal { progress: 0.0, ..rv.clone() }, lb, 100.0, 150.0), 0.0);
         assert_eq!(reveal_factor(&Reveal { progress: 1.0, ..rv }, lb, 300.0, 150.0), 1.0);
+    }
+
+    #[test]
+    fn letters_animate_in_one_after_another() {
+        let draw = |progress: f64, unit: u32| {
+            let mut e = new_text_layer("ABCDEF", Vec2::new(40.0, 150.0), 48.0);
+            set(&mut e, "char_anim", ParamValue::Choice(unit));
+            set(&mut e, "char_progress", ParamValue::Float(progress));
+            set(&mut e, "char_overlap", ParamValue::Float(0.0));
+            set(&mut e, "char_offset", ParamValue::Vec2(Vec2::new(0.0, 80.0)));
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let plain = {
+            let e = new_text_layer("ABCDEF", Vec2::new(40.0, 150.0), 48.0);
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        assert!(draw(0.0, 1).px.iter().all(|v| *v == 0.0), "every letter starts transparent");
+        assert!(draw(100.0, 1).px == plain.px, "at 100 % the text is as laid out");
+        // half way: the first letters are in place, the last ones not yet
+        let half = draw(50.0, 1);
+        let b = ink_box(&plain).unwrap();
+        let cols =
+            |img: &Image, x0: usize, x1: usize| (x0..x1).flat_map(|x| (b[1]..=b[3]).map(move |y| (x, y))).filter(|&(x, y)| img.get(x, y)[3] > 0.5).count();
+        let third = (b[2] - b[0]) / 3;
+        assert!(cols(&half, b[0], b[0] + third) > cols(&plain, b[0], b[0] + third) * 9 / 10, "the first letters are in");
+        assert_eq!(cols(&half, b[2] - third / 2, b[2] + 1), 0, "the last letter has not arrived");
+        // one word moves as one: at 0 % nothing, at 100 % everything
+        assert!(draw(0.0, 2).px.iter().all(|v| *v == 0.0));
     }
 
     #[test]

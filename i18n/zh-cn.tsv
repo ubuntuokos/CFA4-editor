@@ -5793,3 +5793,16 @@
 	No effect under the pointer	指针下没有效果
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	指针下没有项目条目
+# F10-C18c: character animation
+	Animate	动画
+	Backward	反向
+	Character Animation	字符动画
+	Forward	正向
+	Letters	字母
+	Lines	行
+	Overlap	重叠
+	Start Offset	起始偏移
+	Start Opacity	起始不透明度
+	Start Rotation	起始旋转
+	Start Scale	起始缩放
+	Words	单词

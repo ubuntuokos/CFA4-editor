@@ -5789,3 +5789,16 @@
 	No effect under the pointer	포인터 아래에 효과가 없습니다
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	포인터 아래에 프로젝트 항목이 없습니다
+# F10-C18c: character animation
+	Animate	애니메이션
+	Backward	역방향
+	Character Animation	문자 애니메이션
+	Forward	정방향
+	Letters	글자
+	Lines	줄
+	Overlap	겹침
+	Start Offset	시작 오프셋
+	Start Opacity	시작 불투명도
+	Start Rotation	시작 회전
+	Start Scale	시작 비율
+	Words	단어
