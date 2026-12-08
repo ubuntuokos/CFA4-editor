@@ -113,6 +113,9 @@ graph LR
 
 | Modul | Hivatkozott crate | Elemek |
 |---|---|---|
+| `cfa4-cli/binaural.rs` | `cfa4-engine` | `Session` |
+| `cfa4-cli/binaural.rs` | `cfa4-export` | `SampleFormat`, `write_wav` |
+| `cfa4-cli/binaural.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-gstreamer` | `compiled_in`, `probe` |
 | `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render` |
