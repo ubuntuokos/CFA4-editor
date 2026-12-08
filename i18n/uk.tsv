@@ -5747,6 +5747,37 @@
 	Top to Bottom	Згори вниз
 	Expr	Вираз
 	Save Expression	Зберегти вираз
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(вимк.)
+	All mice	Усі миші
+	Calibrate left/right	Калібрувати ліву/праву
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калібрування: натисніть на вибраній миші ліву, потім праву кнопку, потім «Стоп».
+	Evdev devices	Пристрої evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev читає лише ввімкнені тут пристрої і лише поки вікно CFA4 активне.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak не має доступу до пристроїв введення: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (потрібен Flatpak 1.15.6 або новіший).
+	Left/right swap	Обмін лівої/правої
+	Middle-button emulation is on for this mouse.	Для цієї миші ввімкнено емуляцію середньої кнопки.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Немає дозволу на читання пристрою: встановіть правило udev для CFA4 (uaccess) і перепідключіть пристрій.
+	Not swapped	Без обміну
+	Old single-device setting (read-only): {device}	Старе налаштування одного пристрою (лише читання): {device}
+	Refresh devices	Оновити пристрої
+	Swapped	Поміняно
+	Take over	Перенести
+	The device list is not available.	Список пристроїв недоступний.
+	The same device in another port? It was {device}.	Той самий пристрій в іншому порту? Це був {device}.
+	The two paths would give different roles.	Два шляхи дали б різні ролі.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Цей пристрій також подається як клавіатура і може надсилати натискання клавіш. CFA4 обробляє лише вивчені коди кнопок, але системний дозвіл діє на весь пристрій.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Дві під'єднані миші пов'язують ту саму кнопку Qt {code}; в одному вікні їхню копію Qt не розрізнити.
+	keyboard interface	інтерфейс клавіатури
+	mouse	миша
+	unplugged	від'єднано
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Під вказівником немає ключового кадру
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Під вказівником немає об’єкта для переходу
+	No effect under the pointer	Під вказівником немає ефекту
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Під вказівником немає елемента проєкту
 	Quick Clip	Швидкий кліп
 	Open in Quick Mode	Відкрити у швидкому режимі
 	Open in Full Editor	Відкрити в повному редакторі

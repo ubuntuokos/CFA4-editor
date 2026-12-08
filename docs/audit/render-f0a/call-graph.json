@@ -2920,6 +2920,76 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Dedup"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "DesktopInfo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "EvdevDevice"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Hand"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "HeldQt"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "LrProbe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "MiddleEmulation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "PairWindow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "QtPress"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "Role"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "gesture_runtime.rs",
    "name": "ButtonView"
   },
@@ -7203,6 +7273,13 @@
   {
    "class": "render",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "HandSource"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
    "kind": "trait",
    "module": "lib.rs",
    "name": "DisplayRenderer"
@@ -7713,6 +7790,26 @@
   }
  ],
  "use_edges": [
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "SampleFormat",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "write_wav",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
   {
    "from": "cfa4-cli/codecs_cmd.rs",
    "item": "Format",
@@ -8245,7 +8342,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_runtime",
+   "item": "gesture_evdev",
    "to": "cfa4-engine"
   },
   {
@@ -9780,6 +9877,31 @@
   },
   {
    "from": "cfa4-engine/fx_editor.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "TransitionId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

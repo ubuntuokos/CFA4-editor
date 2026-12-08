@@ -56,6 +56,7 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("smpte-cinema", 1, "first version (DCP-03)"),
     ("smpte-cinema", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("smpte-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
+    ("smpte-cinema", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
     ("interop-cinema", 1, "first version (DCP-03)"),
     ("interop-cinema", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("interop-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
@@ -65,11 +66,13 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("delivery-preflight", 1, "first version (DCP-03)"),
     ("delivery-preflight", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("delivery-preflight", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
+    ("delivery-preflight", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
     (
         "rdd52-bv21",
         1,
         "first version (ISDCF-01): the SMPTE cinema rules plus RDD 52 picture formats, TLM, 48 kHz sound, composition, packing list and encryption rules",
     ),
+    ("rdd52-bv21", 2, "offers DCP.AUX.001, auxiliary data track files (optional)"),
 ];
 
 /// The profile file format.
@@ -139,10 +142,19 @@ impl Profile {
             3
         };
         let integrity: Vec<&str> = INTEGRITY.iter().copied().filter(|r| version >= unlisted_from || *r != AM_UNLISTED).collect();
+        // DCP.AUX.001 is an optional rule from smpte-cinema 4, delivery-preflight 4 and rdd52-bv21 2
+        let aux = |rules: Vec<&'static str>| -> Vec<&'static str> {
+            let has = match id {
+                "smpte-cinema" | "delivery-preflight" => version >= 4,
+                "rdd52-bv21" => version >= 2,
+                _ => false,
+            };
+            if has { [rules, vec![AUX_DATA]].concat() } else { rules }
+        };
         let (title, standard, required, optional): (&str, Option<Standard>, Vec<&str>, Vec<&str>) = match id {
             "quick-scan" => ("Quick Scan", None, QUICK.to_vec(), vec![]),
             "full-integrity" => ("Full Integrity", None, [QUICK, &integrity].concat(), vec![]),
-            "smpte-cinema" => ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),
+            "smpte-cinema" => ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF])),
             "interop-cinema" => ("Interop Cinema", Some(Standard::Interop), [QUICK, &integrity, &cinema].concat(), vec![SUB_DOCUMENTS, NAME_ISDCF]),
             "subtitle-accessibility" => ("Subtitle & Accessibility", None, [QUICK, &[SUB_DOCUMENTS]].concat(), vec![]),
             "audio-quality" => ("Audio Quality", None, [QUICK, &[AUD_PCM, AUD_LOUDNESS]].concat(), vec![IAB_TRACK]),
@@ -151,7 +163,7 @@ impl Profile {
                 "Delivery Preflight",
                 None,
                 [QUICK, &integrity, &cinema].concat(),
-                vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES],
+                aux(vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES]),
             ),
             "rdd52-bv21" => (
                 "SMPTE RDD 52 (Bv2.1)",
@@ -163,7 +175,7 @@ impl Profile {
                     &[RDD52_PICTURE, RDD52_TLM, RDD52_SOUND, RDD52_COMPOSITION, RDD52_PACKING_LIST, RDD52_ENCRYPTION, RDD52_METADATA, RDD52_MIC],
                 ]
                 .concat(),
-                vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF],
+                aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),
             ),
             _ => return None,
         };

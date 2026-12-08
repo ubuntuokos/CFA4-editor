@@ -5772,6 +5772,37 @@
 	Top to Bottom	Atas ke Bawah
 	Expr	Ekspr.
 	Save Expression	Simpan Ekspresi
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(mati)
+	All mice	Semua mouse
+	Calibrate left/right	Kalibrasi kiri/kanan
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrasi: tekan tombol kiri, lalu tombol kanan pada mouse yang dipilih, lalu Berhenti.
+	Evdev devices	Perangkat evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev hanya membaca perangkat yang dinyalakan di sini, dan hanya selama jendela CFA4 aktif.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak tidak punya akses ke perangkat input: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 atau lebih baru).
+	Left/right swap	Tukar kiri/kanan
+	Middle-button emulation is on for this mouse.	Emulasi tombol tengah aktif untuk mouse ini.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Tidak ada izin membaca perangkat ini: pasang aturan udev CFA4 (uaccess) lalu colokkan lagi.
+	Not swapped	Tidak ditukar
+	Old single-device setting (read-only): {device}	Pengaturan lama satu perangkat (hanya baca): {device}
+	Refresh devices	Segarkan perangkat
+	Swapped	Ditukar
+	Take over	Ambil alih
+	The device list is not available.	Daftar perangkat tidak tersedia.
+	The same device in another port? It was {device}.	Perangkat yang sama di port lain? Sebelumnya {device}.
+	The two paths would give different roles.	Kedua jalur akan memberi peran berbeda.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Perangkat ini juga melapor sebagai keyboard dan dapat mengirim penekanan tombol. CFA4 hanya memproses kode tombol yang dipelajari, tetapi izin sistem berlaku untuk seluruh perangkat.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dua mouse yang tersambung memasangkan tombol Qt yang sama {code}; dalam satu jendela salinan Qt-nya tidak dapat dibedakan.
+	keyboard interface	antarmuka keyboard
+	mouse	mouse
+	unplugged	dicabut
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Tidak ada bingkai kunci di bawah penunjuk
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Tidak ada tujuan lompatan di bawah penunjuk
+	No effect under the pointer	Tidak ada efek di bawah penunjuk
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Tidak ada item proyek di bawah penunjuk
 	Quick Clip	Klip cepat
 	Open in Quick Mode	Buka dalam mode cepat
 	Open in Full Editor	Buka di editor lengkap

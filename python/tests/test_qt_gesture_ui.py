@@ -150,7 +150,8 @@ def test_enabling_thresholds_evdev_mapping_and_combinations_send_commands(app: A
     spin = find(dialog, QtWidgets.QSpinBox, "settings.controlSurfaces.gesture.threshold.minLength")
     spin.setValue(80)
     spin.editingFinished.emit()
-    find(dialog, QtWidgets.QCheckBox, "settings.controlSurfaces.gesture.input.evdev").setChecked(True)
+    # MG7 E7 (t149u): the evdev devices are a per-device list; the old fields are not written
+    assert find(dialog, QtWidgets.QListWidget, "settings.controlSurfaces.gesture.input.evdev").count() == 0
     assert not find(dialog, QtWidgets.QLabel, "settings.controlSurfaces.gesture.input.warning").isHidden()
     assert find(dialog, QtWidgets.QLabel, "settings.controlSurfaces.gesture.input.qt").text()
     find(dialog, QtWidgets.QLineEdit, "settings.controlSurfaces.gesture.mapGesture").setText("direction.right")
@@ -165,7 +166,7 @@ def test_enabling_thresholds_evdev_mapping_and_combinations_send_commands(app: A
     assert {"armed": True} in [p for name, p in sent if name == "surface.gesture.configure"]
     thresholds = [p["thresholds"]["minLengthPx"] for name, p in sent if name == "surface.gesture.configure" and "thresholds" in p]
     assert 80 in thresholds
-    assert any(p.get("evdevRequested") is True for name, p in sent if name == "surface.gesture.configure")
+    assert not any("evdevRequested" in p or "evdevDevice" in p for name, p in sent if name == "surface.gesture.configure")
     assert {"op": "set", "id": "direction.right", "command": "playback.toggle", "context": "global"} in [p for name, p in sent if name == "surface.gesture.map"]
     assert {"op": "set", "roles": [0, 1], "modifiers": 0, "command": "playback.toggle", "context": "global", "trigger": "chord"} in [
         p for name, p in sent if name == "surface.gesture.combo"
