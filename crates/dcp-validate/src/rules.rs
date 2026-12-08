@@ -39,6 +39,7 @@ pub const PIC_FORMAT: &str = "DCP.PIC.001";
 pub const AUD_PCM: &str = "DCP.AUD.001";
 pub const AUD_LOUDNESS: &str = "DCP.AUD.002";
 pub const IAB_TRACK: &str = "DCP.IAB.001";
+pub const AUX_DATA: &str = "DCP.AUX.001";
 pub const SUB_DOCUMENTS: &str = "DCP.SUB.001";
 pub const NAME_ISDCF: &str = "DCP.NAME.001";
 pub const SIG_SIGNATURE: &str = "DCP.SIG.001";
@@ -81,6 +82,11 @@ pub const RULES: &[Rule] = &[
     r(AUD_PCM, "Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout", "DCP-07"),
     r(AUD_LOUDNESS, "Loudness and peaks are measured and within the profile", "DCP-07"),
     r(IAB_TRACK, "Immersive audio track files are valid IAB", "DCP-07"),
+    r(
+        AUX_DATA,
+        "Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed",
+        "DCP-07",
+    ),
     r(SUB_DOCUMENTS, "Subtitle and caption documents and their fonts are valid", "DCP-08"),
     r(NAME_ISDCF, "The content title follows the ISDCF naming convention", "DCP-09"),
     r(SIG_SIGNATURE, "Signatures of CPL and PKL verify", "DCP-10"),
