@@ -75,7 +75,14 @@ def test_a_state_reply_is_read_in_timeline_order() -> None:
         "x",
         42,
         {"clips": "x", "steps": 5, "sequence": True, "width": -3, "aspect": "2:1", "mode": "evil"},
-        {"clips": [None, {"clip": "1"}, {"clip": 1, "item": 1, "start": 0, "duration": -5}, {"clip": True, "item": 1, "start": 0, "duration": 1}]},
+        {
+            "clips": [
+                None,
+                {"clip": "1"},
+                {"clip": 1, "item": 1, "start": 0, "duration": -5},
+                {"clip": True, "item": 1, "start": 0, "duration": 1},
+            ]
+        },
         {"steps": [{"id": "rm -rf", "enabled": True}, "trim"]},
     ],
 )
@@ -89,7 +96,10 @@ def test_a_malformed_reply_gives_an_empty_state_never_an_error(bad: Any) -> None
 def test_swapping_neighbours_keeps_the_pair_span_and_gaps() -> None:
     clips = (Clip(1, 9, "a", 0, 2 * S), Clip(2, 9, "b", 3 * S, 4 * S), Clip(3, 9, "c", 7 * S, S))
     # b earlier: b starts at 0, a ends where b ended (7 s); the 1 s gap stays between them
-    assert swap_moves(clips, 1, -1) == [{"clip": 2, "track": "V1", "time": 0}, {"clip": 1, "track": "V1", "time": 5 * S}]
+    assert swap_moves(clips, 1, -1) == [
+        {"clip": 2, "track": "V1", "time": 0},
+        {"clip": 1, "track": "V1", "time": 5 * S},
+    ]
     # the same pair from the other side
     assert swap_moves(clips, 0, 1) == swap_moves(clips, 1, -1)
     assert swap_moves(clips, 2, 1) is None
@@ -112,7 +122,10 @@ def test_the_clip_under_the_playhead() -> None:
 def test_quick_clip_launch_files_become_one_engine_request() -> None:
     assert launch_request([]) == ("quickClip.open", {})
     assert launch_request(["/p/cut.fcproj"]) == ("quickClip.open", {}), "the engine opened the project at start"
-    assert launch_request(["/m/a.mp4", "/p/CUT.FCPROJ", "/m/b.mov"]) == ("quickClip.newFromMedia", {"paths": ["/m/a.mp4", "/m/b.mov"]})
+    assert launch_request(["/m/a.mp4", "/p/CUT.FCPROJ", "/m/b.mov"]) == (
+        "quickClip.newFromMedia",
+        {"paths": ["/m/a.mp4", "/m/b.mov"]},
+    )
     assert launch_request([""]) == ("quickClip.open", {})
 
 
@@ -177,6 +190,11 @@ class FakeHost:
         self.calls.append("quit")
 
 
+def last(host: FakeHost) -> Any:
+    """The engine request sent last (Any: each assertion compares it with another shape)."""
+    return host.engine.sent[-1]
+
+
 @pytest.fixture
 def qt() -> Any:
     pytest.importorskip("PySide6")
@@ -224,15 +242,15 @@ def test_the_trim_step_sends_the_existing_timeline_commands(qt: Any) -> None:
     assert ("playhead.set", {"time": 2 * S}) in host.engine.sent
     assert w.delete_button.isEnabled() and w.earlier_button.isEnabled() and not w.later_button.isEnabled()
     w.move_clip(-1)
-    assert host.engine.sent[-1] == (
+    assert last(host) == (
         "timeline.move",
         {"moves": [{"clip": 21, "track": "V1", "time": 0}, {"clip": 20, "track": "V1", "time": 3 * S}]},
     )
     w.delete_clip()
-    assert host.engine.sent[-1] == ("edit.rippleDelete", {"clips": [21]})
+    assert last(host) == ("edit.rippleDelete", {"clips": [21]})
     host.playhead = 3 * S
     w.cut()
-    assert host.engine.sent[-1] == ("sequence.addEdit", {"time": 3 * S})
+    assert last(host) == ("sequence.addEdit", {"time": 3 * S})
     host.playhead = 99 * S
     n = len(host.engine.sent)
     w.cut()
@@ -247,7 +265,7 @@ def test_aspect_export_drop_and_leaving(qt: Any) -> None:
     host.engine.sent.clear()
     w.aspect.setCurrentIndex(w.aspect.findData("1:1"))
     w._aspect_chosen(w.aspect.currentIndex())
-    assert host.engine.sent[-1] == ("quickClip.open", {"aspect": "1:1"})
+    assert last(host) == ("quickClip.open", {"aspect": "1:1"})
     host.engine.replies["sequence.checkDelivery"] = {"issues": [{"kind": "gap"}]}
     w.zone.setCurrentIndex(w.zone.findData("reels"))
     w.check_and_export()
@@ -258,8 +276,8 @@ def test_aspect_export_drop_and_leaving(qt: Any) -> None:
     assert host.placed == [(["/m/c.mp4"], 5 * S, "V1")]
     w.show_state(QuickState())
     w.load(["/m/d.mp4"])
-    assert host.engine.sent[-1][0] == "quickClip.newFromMedia"
-    assert host.engine.sent[-1][1]["paths"] == ["/m/d.mp4"]
+    assert last(host)[0] == "quickClip.newFromMedia"
+    assert last(host)[1]["paths"] == ["/m/d.mp4"]
     host.engine.replies["quickClip.openInEditor"] = {"sequence": 7, "mode": "editor"}
     w.open_in_editor()
     assert "leave" in host.calls
