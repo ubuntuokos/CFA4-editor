@@ -38,6 +38,7 @@ const IMPLEMENTED: &[&str] = &[
     AUD_PCM,
     AUD_LOUDNESS,
     IAB_TRACK,
+    AUX_DATA,
     MARK_MARKERS,
     SUB_DOCUMENTS,
     NAME_ISDCF,
@@ -187,6 +188,7 @@ impl Run<'_> {
             AUD_PCM,
             AUD_LOUDNESS,
             IAB_TRACK,
+            AUX_DATA,
             MARK_MARKERS,
             SUB_DOCUMENTS,
             NAME_ISDCF,
@@ -277,6 +279,7 @@ impl Run<'_> {
             return;
         }
         self.audio(&files, &cpls);
+        self.aux_data(&files, &cpls);
         if self.control.is_cancelled() {
             return;
         }
@@ -342,6 +345,18 @@ impl Run<'_> {
         if let Some(r) = a.rdd52 {
             self.rule(RDD52_SOUND, r);
         }
+    }
+
+    /// DCP-07: auxiliary data track files (ST 429-14), the ones that are not immersive audio.
+    fn aux_data(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(AUX_DATA) {
+            return;
+        }
+        if cpls.is_empty() {
+            self.findings.push(Finding::new(AUX_DATA, Status::Unchecked, "no composition playlist was read"));
+        }
+        let Some(r) = crate::aux::check(cpls, files, self.control) else { return };
+        self.rule(AUX_DATA, r);
     }
 
     /// DCP-06: the track files and picture codestreams. Only a profile with one of its rules reads

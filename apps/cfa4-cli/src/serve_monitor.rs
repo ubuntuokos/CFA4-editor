@@ -127,7 +127,6 @@ fn set_at(set: &SetId, rate: u32) -> Load {
 }
 
 /// Waits (up to `seconds`) until the set for `rate` is made or refused; for tests and the CLI.
-#[cfg(test)]
 pub fn wait_for(set: &SetId, rate: u32, seconds: u64) -> bool {
     let until = std::time::Instant::now() + std::time::Duration::from_secs(seconds);
     loop {
