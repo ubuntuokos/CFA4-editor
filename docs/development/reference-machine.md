@@ -1,6 +1,6 @@
 # A tulajdonos referenciagépe
 
-**Tulajdonos:** ubuntuokos · **Rögzítve:** 2026-11-02 (a tulajdonos adatai alapján)
+**Tulajdonos:** ubuntuokos · **Rögzítve:** 2026-11-02 (a tulajdonos adatai alapján) · **Frissítve:** 2026-12-05 (KDE Plasma 6.6.6 → 6.6.7, a tulajdonos közlése 2026-11-23; a gesztusterv 1.1 és az MG0 12.1/11. döntés szerint)
 
 Ez a CFA4 fejlesztő- és referenciagépe. Minden ember és MI-munkamenet innen veszi a gép adatait,
 ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell frissíteni.
@@ -14,7 +14,7 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
 | NVIDIA-meghajtó | 615.71.09, nyílt rendszermagmodul (`/proc/driver/nvidia/version`, 2026-11-28; [`nvdec-cuarray-measure-20261128T212118Z.md`](../audit/nvdec-cuarray-measure-20261128T212118Z.md)) |
 | Hálózat | 2,5 GbE-s kártya, 10 GbE-s nincs (a tulajdonos közlése, 2026-11-11); a típus és a PTP-képesség (`ethtool -T`) a gépről olvasandó; ST 2110-mérésekhez számít |
 | Operációs rendszer | Ubuntu Studio 26.04 (AMD64) |
-| Asztali környezet | KDE Plasma 6.6.6, KDE Frameworks 6.24.0 |
+| Asztali környezet | KDE Plasma 6.6.7, KDE Frameworks 6.24.0 |
 | Grafikai platform | Wayland |
 | Qt | 6.10.2 |
 | Rendszermag | 7.0.0-43-generic (64 bit) |
