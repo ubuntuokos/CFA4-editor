@@ -55,14 +55,68 @@ fn av_project_keeps_the_profile_and_the_track_layout() {
 }
 
 #[test]
-fn mix_project_places_clips_with_blanks_and_reports_the_mix() {
+fn mix_project_cuts_the_clips_in_the_middle_of_each_mix() {
     let (imp, rep) = load("test-mix.kdenlive");
     let s = seq(&imp);
     assert_eq!((s.settings.width, s.settings.height), (720, 576));
-    // video track: blank 5.08 s, 5.44 s + 0.04 s = 137 frames, blank 4 s, 3.96 s + 0.04 s = 100 frames
+    // Document (25 fps): A1 at 127 for 137 frames, A2 at 364 for 100, the partner B at 127 for 337.
+    // Mix 1 (127..264, not reversed): A1 out, B in. Mix 2 (364..464, reversed): B out, A2 in. Each cut
+    // is the middle of its mix (196 and 414), so one track holds A1, B, A2 one after the other.
     let video: Vec<Vec<(i64, i64)>> = s.video_tracks.iter().map(spans).collect();
-    assert!(video.iter().any(|t| t == &vec![(127, 137), (364, 100)]), "{video:?}");
-    assert!(rep.mentions("luma"), "{rep}");
+    assert!(video.iter().any(|t| t == &vec![(127, 69), (196, 218), (414, 50)]), "{video:?}");
+    let track = s.video_tracks.iter().find(|t| t.items.len() == 3).expect("the mixed track");
+    let r = FrameRate::new(25, 1);
+    let (a1, b, a2) = (&track.items[0], &track.items[1], &track.items[2]);
+    // the later clip of each mix starts further into its source, by what was cut off its start
+    assert_eq!(r.frame_at(b.source_in), 196 - 127);
+    assert_eq!(r.frame_at(a2.source_in), 414 - 364);
+    assert_eq!(r.frame_at(a1.source_in), 0);
+    // two cross dissolves around the cuts, over the whole mixes
+    assert_eq!(track.transitions.len(), 2);
+    let (x1, x2) = (&track.transitions[0], &track.transitions[1]);
+    assert_eq!((r.frame_at(x1.start), r.frame_at(x1.duration)), (127, 137));
+    assert_eq!((x1.from, x1.to), (Some(a1.id), Some(b.id)));
+    assert_eq!((r.frame_at(x2.start), r.frame_at(x2.duration)), (364, 100));
+    assert_eq!((x2.from, x2.to), (Some(b.id), Some(a2.id)));
+    assert_eq!(x1.effect.effect, "cross_dissolve");
+    // the other video track has the third mix (536..860, reversed): B out, A in, cut at 698
+    assert!(video.iter().any(|t| t == &vec![(536, 162), (698, 275)]), "{video:?}");
+    // nothing is left on an extra track and no mix is reported as missing
+    assert_eq!(non_empty(&s.video_tracks).len(), 2, "{video:?}");
+    assert!(!rep.mentions("transition \"luma\""), "{rep}");
+}
+
+#[test]
+fn an_audio_mix_is_a_constant_power_crossfade() {
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p"><property name="resource">/a.wav</property><property name="mlt_service">avformat</property><property name="length">500</property></producer>
+ <playlist id="pl0"><property name="kdenlive:audio_track">1</property><entry producer="p" in="0" out="99"/></playlist>
+ <playlist id="pl1"><property name="kdenlive:audio_track">1</property><blank length="50"/><entry producer="p" in="0" out="99"/></playlist>
+ <tractor id="t0"><property name="kdenlive:audio_track">1</property><track producer="pl0"/><track producer="pl1"/>
+  <transition in="50" out="100"><property name="mlt_service">mix</property><property name="kdenlive_id">mix</property><property name="reverse">0</property></transition></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    let s = seq(&imp);
+    let a = non_empty(&s.audio_tracks);
+    assert_eq!(a.len(), 1, "{rep}");
+    assert_eq!(spans(a[0]), vec![(0, 75), (75, 75)]);
+    assert_eq!(a[0].transitions.len(), 1);
+    assert_eq!(a[0].transitions[0].effect.effect, "constant_power");
+}
+
+#[test]
+fn a_mix_laid_out_unlike_kdenlive_is_reported_and_left_alone() {
+    // the second clip starts after the mix starts: not a mix we can map
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p"><property name="resource">/a.wav</property><property name="mlt_service">avformat</property><property name="length">500</property></producer>
+ <playlist id="pl0"><property name="kdenlive:audio_track">1</property><entry producer="p" in="0" out="99"/></playlist>
+ <playlist id="pl1"><property name="kdenlive:audio_track">1</property><blank length="80"/><entry producer="p" in="0" out="99"/></playlist>
+ <tractor id="t0"><property name="kdenlive:audio_track">1</property><track producer="pl0"/><track producer="pl1"/>
+  <transition in="50" out="100"><property name="mlt_service">mix</property></transition></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    assert!(rep.mentions("not laid out like a Kdenlive mix"), "{rep}");
+    assert!(seq(&imp).audio_tracks.iter().all(|t| t.transitions.is_empty()));
 }
 
 #[test]
