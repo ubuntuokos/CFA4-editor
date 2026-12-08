@@ -5798,3 +5798,17 @@ export.summary	Low	nizka
 	No effect under the pointer	Pod kazalcem ni učinka
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Pod kazalcem ni elementa projekta
+# F10-C18c: character animation
+	Animate	Animiraj
+	Backward	Nazaj
+	Character Animation	Animacija znakov
+	Forward	Naprej
+	Letters	Črke
+	Lines	Vrstice
+	Overlap	Prekrivanje
+	Start Offset	Začetni zamik
+	Start Opacity	Začetna prekrivnost
+	Start Rotation	Začetni zasuk
+	Start Scale	Začetno merilo
+	Words	Besede
+	Binaural stereo (for headphones)	Binavralni stereo (za slušalke)

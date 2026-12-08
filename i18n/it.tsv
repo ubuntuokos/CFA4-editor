@@ -5795,3 +5795,17 @@
 	No effect under the pointer	Nessun effetto sotto il puntatore
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Nessun elemento del progetto sotto il puntatore
+# F10-C18c: character animation
+	Animate	Anima
+	Backward	All'indietro
+	Character Animation	Animazione dei caratteri
+	Forward	In avanti
+	Letters	Lettere
+	Lines	Righe
+	Overlap	Sovrapposizione
+	Start Offset	Offset iniziale
+	Start Opacity	Opacità iniziale
+	Start Rotation	Rotazione iniziale
+	Start Scale	Scala iniziale
+	Words	Parole
+	Binaural stereo (for headphones)	Stereo binaurale (per cuffie)

@@ -153,6 +153,14 @@ impl WarpFrame {
         let s = xform_scale(m).max(1e-6);
         // outlines flattened at the device resolution, in layer space scaled by `s`
         let mut p = layout_path_run(l, &[s, 0.0, 0.0, s, 0.0, 0.0], run);
+        self.warp_scaled(&mut p, s, m);
+        p
+    }
+
+    /// Warp a path given in layer space scaled by `s` and map it to the device with `m`. Long
+    /// straight segments are split first so they bend with the warp.
+    pub fn warp_scaled(&self, p: &mut Path, s: f32, m: &Xform) {
+        let s = s.max(1e-6);
         let step = (self.step * s).max(0.5);
         for c in &mut p.contours {
             let mut out = Vec::with_capacity(c.len());
@@ -174,7 +182,6 @@ impl WarpFrame {
             }
             *c = out;
         }
-        p
     }
 }
 

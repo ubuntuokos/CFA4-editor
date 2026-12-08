@@ -443,7 +443,15 @@ A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), fris
   kulcsképkockázható `reveal_progress` (0 % rejtett, 100 % látszik) és `reveal_softness` (lágy
   él, px): szövegfelfedés törlő átmenettel. A GPU-terv szűk képe ugyanígy maszkol. Qt6: *Mask
   and Reveal* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
-- C18c: kulcsképkockázható betűnkénti és szavankénti animáció. C18d: a stáblista-stílusok (`ContentStyle`, `LetterStyle`) is elérik ezeket.
+- **C18c – betűnkénti animáció – KÉSZ (2026-12-08):** a szövegréteg *Character Animation*
+  csoportja: `char_anim` (betűk, szavak vagy sorok), `char_order` (előre, visszafelé, középről,
+  véletlen, de mindig ugyanabban a sorrendben), a kulcsképkockázható `char_progress` (0 % minden
+  egység a kezdőállapotában, 100 % a beírt szöveg) és `char_overlap` (0 % egymás után, 100 %
+  egyszerre), valamint a kezdőállapot: `char_offset`, `char_scale`, `char_rotation`,
+  `char_opacity`. Minden egység a saját közepe körül, lágyított görbével áll a helyére
+  (`cfa4_text::charfx`); a C18a torzítással együtt is működik, az aláhúzás nem animálódik. Qt6:
+  *Character Animation* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- C18d: a stáblista-stílusok (`ContentStyle`, `LetterStyle`) is elérik ezeket.
 
 ## 5. Sorrend és függőségek
 

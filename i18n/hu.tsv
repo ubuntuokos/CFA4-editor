@@ -5834,3 +5834,17 @@ export.summary	Low	alacsony
 	No effect under the pointer	Nincs effekt a mutató alatt
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Nincs projektelem a mutató alatt
+# F10-C18c: character animation
+	Animate	Animálás
+	Backward	Visszafelé
+	Character Animation	Betűnkénti animáció
+	Forward	Előre
+	Letters	Betűk
+	Lines	Sorok
+	Overlap	Átfedés
+	Start Offset	Kezdő eltolás
+	Start Opacity	Kezdő átlátszatlanság
+	Start Rotation	Kezdő elforgatás
+	Start Scale	Kezdő méretarány
+	Words	Szavak
+	Binaural stereo (for headphones)	Binaurális sztereó (fejhallgatóhoz)

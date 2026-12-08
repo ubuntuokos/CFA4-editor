@@ -4368,6 +4368,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "BinauralOut"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "BitrateMode"
@@ -5351,6 +5358,13 @@
    "kind": "struct",
    "module": "graphic.rs",
    "name": "Appearance"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "CharAnimProps"
   },
   {
    "class": "other",

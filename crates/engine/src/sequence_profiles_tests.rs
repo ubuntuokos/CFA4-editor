@@ -228,3 +228,127 @@ fn profile_commands_are_not_bindable() {
     let ids: Vec<String> = s.shortcuts.commands().iter().map(|c| c.id.clone()).filter(|id| id.starts_with("sequenceProfiles.")).collect();
     assert!(ids.is_empty(), "{ids:?}");
 }
+
+/// The valid file the hostile ones below are made from.
+fn valid_file() -> Value {
+    json!({"format": "cfa4.sequence-profile", "version": 1, "description": "A", "width": 1920, "height": 1080, "displayAspect": [16, 9], "pixelAspect": [1, 1], "fps": [25, 1]})
+}
+
+/// Hostile profile files (CFA4-SEQUENCE-PROFILES-001, P1): every shape of wrong content is refused
+/// with an error, never a panic, and a profile that fails to read never reaches the list.
+#[test]
+fn hostile_profile_files_are_refused() {
+    let with = |key: &str, value: Value| {
+        let mut f = valid_file();
+        f[key] = value;
+        serde_json::to_vec(&f).unwrap()
+    };
+    let without = |key: &str| {
+        let mut f = valid_file();
+        f.as_object_mut().unwrap().remove(key);
+        serde_json::to_vec(&f).unwrap()
+    };
+    assert!(SequenceProfile::parse(&serde_json::to_vec(&valid_file()).unwrap()).is_ok());
+    // unknown extra fields are ignored (a later version may add some), the rest is checked
+    assert!(SequenceProfile::parse(&with("comment", json!("hi"))).is_ok());
+    let nested = format!("{}1{}", "[".repeat(5000), "]".repeat(5000));
+    let cases: Vec<(&str, Vec<u8>)> = vec![
+        ("empty file", Vec::new()),
+        ("not json", b"width=1920".to_vec()),
+        ("json null", b"null".to_vec()),
+        ("json array", b"[1,2,3]".to_vec()),
+        ("json string", b"\"cfa4.sequence-profile\"".to_vec()),
+        ("deeply nested", nested.into_bytes()),
+        ("version 0", with("version", json!(0))),
+        ("version negative", with("version", json!(-1))),
+        ("version huge", with("version", json!(u64::MAX))),
+        ("version text", with("version", json!("1"))),
+        ("version missing", without("version")),
+        ("format missing", without("format")),
+        ("format number", with("format", json!(1))),
+        ("description number", with("description", json!(7))),
+        ("description null", with("description", Value::Null)),
+        ("description nul", with("description", json!("a\u{0}b"))),
+        ("description missing", without("description")),
+        ("width string", with("width", json!("1920"))),
+        ("width float", with("width", json!(1920.5))),
+        ("width negative", with("width", json!(-1920))),
+        ("width beyond u32", with("width", json!(u64::MAX))),
+        ("width null", with("width", Value::Null)),
+        ("height missing", without("height")),
+        ("height zero", with("height", json!(0))),
+        ("aspect wrong length", with("displayAspect", json!([16]))),
+        ("aspect too long", with("displayAspect", json!([16, 9, 1]))),
+        ("aspect object", with("displayAspect", json!({"w": 16, "h": 9}))),
+        ("par zero", with("pixelAspect", json!([0, 0]))),
+        ("par negative", with("pixelAspect", json!([-1, 1]))),
+        ("fps zero", with("fps", json!([0, 0]))),
+        ("fps float", with("fps", json!([24.5, 1]))),
+        ("fps beyond u32", with("fps", json!([u64::MAX, 1]))),
+        ("fps scalar", with("fps", json!(25))),
+        ("interlaced text", with("interlaced", json!("yes"))),
+        ("spherical number", with("spherical", json!(1))),
+    ];
+    for (why, bytes) in &cases {
+        assert!(SequenceProfile::parse(bytes).is_err(), "{why} should be refused");
+    }
+    // and the same through the folder: none of them is listed, whatever it is called
+    let (mut s, dir) = session("sequence-profiles-hostile");
+    std::fs::create_dir_all(&dir).unwrap();
+    for (i, (_, bytes)) in cases.iter().enumerate() {
+        std::fs::write(dir.join(format!("bad{i}.json")), bytes).unwrap();
+    }
+    std::fs::create_dir_all(dir.join("folder.json")).unwrap();
+    std::fs::write(dir.join("notes.txt"), serde_json::to_vec(&valid_file()).unwrap()).unwrap();
+    // a file of exactly the size limit is read (and refused as not json), one byte more is not
+    std::fs::write(dir.join("limit.json"), vec![b' '; 64 * 1024]).unwrap();
+    std::fs::write(dir.join("over.json"), vec![b' '; 64 * 1024 + 1]).unwrap();
+    assert!(SequenceProfile::read(&dir.join("limit.json")).is_err());
+    assert!(SequenceProfile::read(&dir.join("over.json")).unwrap_err().contains("too large"));
+    assert!(SequenceProfile::read(&dir.join("folder.json")).is_err());
+    assert!(SequenceProfile::read(&dir.join("missing.json")).is_err());
+    assert_eq!(descriptions(&mut s).len(), builtin_profiles().len());
+    assert!(user(&mut s).is_empty());
+    // a good file next to the bad ones is still listed
+    std::fs::write(dir.join("good.json"), serde_json::to_vec(&valid_file()).unwrap()).unwrap();
+    assert_eq!(user(&mut s), vec![("A".to_string(), "good.json".to_string())]);
+}
+
+/// Hostile command parameters: wrong types and sizes are errors, nothing is written, and the
+/// list stays as it was.
+#[test]
+fn hostile_profile_command_params_are_errors() {
+    let (mut s, dir) = session("sequence-profiles-params");
+    let before = descriptions(&mut s);
+    for p in [
+        json!({}),
+        json!({"profile": null}),
+        json!({"profile": "text"}),
+        json!({"profile": []}),
+        json!({"profile": {"description": 5}}),
+        json!({"profile": {"description": "X", "width": "1", "height": 1, "displayAspect": [1, 1], "pixelAspect": [1, 1], "fps": [25, 1]}}),
+        json!({"profile": {"description": "X", "width": u64::MAX, "height": 1, "displayAspect": [1, 1], "pixelAspect": [1, 1], "fps": [25, 1]}}),
+        json!({"profile": profile(&"x".repeat(100_000))}),
+        json!({"profile": profile("ok"), "original": 5}),
+        json!({"profile": profile("ok"), "original": "No such profile"}),
+    ] {
+        assert!(s.execute("sequenceProfiles.save", p.clone()).is_err(), "save {p} should fail");
+    }
+    for cmd in ["sequenceProfiles.duplicate", "sequenceProfiles.delete"] {
+        for p in [
+            json!({}),
+            json!({"description": 5}),
+            json!({"description": null}),
+            json!({"description": "No such profile"}),
+            json!({"description": "x".repeat(100_000)}),
+        ] {
+            assert!(s.execute(cmd, p.clone()).is_err(), "{cmd} {p} should fail");
+        }
+    }
+    // a built-in profile can't be deleted, and applying an unknown one or without a sequence fails
+    assert!(s.execute("sequenceProfiles.delete", json!({"description": builtin_profiles()[0].description})).is_err());
+    assert!(s.execute("sequenceProfiles.apply", json!({"description": "No such profile"})).is_err());
+    assert!(s.execute("sequenceProfiles.apply", json!({})).is_err());
+    assert_eq!(descriptions(&mut s), before);
+    assert!(!dir.exists() || std::fs::read_dir(&dir).unwrap().next().is_none(), "nothing written");
+}

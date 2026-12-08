@@ -2263,3 +2263,33 @@ fn mxf_op1a_mixes_eight_channels_when_asked() {
     settings.format = Format::H264;
     assert_eq!(audio_out::AudioOut::new(p, seq, &settings, range).unwrap().channels, 6, "other formats keep the 5.1 cap");
 }
+
+/// A binaural export (B-05): two ears whatever `channels` says, different from the speaker mix,
+/// the same every time, and the same in one piece or in blocks (the monitor keeps its history).
+#[test]
+fn binaural_audio_is_two_ears_deterministic_and_block_independent() {
+    let (p, seq, mut sources) = matte([0.0, 0.0, 0.0, 1.0], 64, 36, Some(-6.0));
+    for source in sources.0.values_mut() {
+        *source = Arc::new(CrestSource(source.clone(), Arc::new(std::sync::atomic::AtomicUsize::new(0))));
+    }
+    let range = TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND));
+    let mut settings = ExportSettings::default();
+    settings.audio.channels = 6;
+    let plain = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(plain.len(), 6);
+    settings.audio.binaural = Some(BinauralOut::default());
+    let whole = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(whole.len(), 2, "two ears");
+    assert_eq!(whole[0].len(), 48_000);
+    assert!(whole[0].iter().any(|x| x.abs() > 1e-4) && whole[1].iter().any(|x| x.abs() > 1e-4), "both ears hear it");
+    let again = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(whole, again, "the same settings, the same sound");
+    let mut blocks = audio_out::AudioOut::new(p, seq, &settings, range).unwrap();
+    let mut joined: Vec<Vec<f32>> = vec![Vec::new(), Vec::new()];
+    for step in [10_000_i64, 25_000, 48_000] {
+        for (j, c) in joined.iter_mut().zip(blocks.pull(step, &sources).unwrap()) {
+            j.extend(c);
+        }
+    }
+    assert_eq!(whole, joined, "blocks give the same file as one piece");
+}

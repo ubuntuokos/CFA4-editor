@@ -5797,3 +5797,17 @@ export.summary	Low	χαμηλή
 	No effect under the pointer	Δεν υπάρχει εφέ κάτω από τον δείκτη
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Δεν υπάρχει στοιχείο έργου κάτω από τον δείκτη
+# F10-C18c: character animation
+	Animate	Κίνηση
+	Backward	Προς τα πίσω
+	Character Animation	Κίνηση χαρακτήρων
+	Forward	Προς τα εμπρός
+	Letters	Γράμματα
+	Lines	Γραμμές
+	Overlap	Επικάλυψη
+	Start Offset	Αρχική μετατόπιση
+	Start Opacity	Αρχική αδιαφάνεια
+	Start Rotation	Αρχική περιστροφή
+	Start Scale	Αρχική κλίμακα
+	Words	Λέξεις
+	Binaural stereo (for headphones)	Διωτικό στέρεο (για ακουστικά)
