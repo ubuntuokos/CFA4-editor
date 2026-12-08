@@ -70,6 +70,8 @@ pub struct SectionDiff {
     pub key: String,
     /// Title in the new version (or the old one for a removed section).
     pub title: String,
+    /// Key in the old version; `None` for an added section. Differs from `key` for a section paired by title.
+    pub old_key: Option<String>,
     /// Status.
     pub status: SectionStatus,
     /// The section changed its relative place.
@@ -370,6 +372,7 @@ pub fn diff_plans(old: &ValidatedPlan, new: &ValidatedPlan) -> PlanDiff {
                 sections.push(SectionDiff {
                     key: b.key.clone(),
                     title: b.title.clone(),
+                    old_key: Some(a.key.clone()),
                     status: if changed { SectionStatus::Changed } else { SectionStatus::Unchanged },
                     moved: is_moved,
                     renamed,
@@ -382,6 +385,7 @@ pub fn diff_plans(old: &ValidatedPlan, new: &ValidatedPlan) -> PlanDiff {
                 sections.push(SectionDiff {
                     key: b.key.clone(),
                     title: b.title.clone(),
+                    old_key: None,
                     status: SectionStatus::Added,
                     moved: false,
                     renamed: false,
@@ -394,6 +398,7 @@ pub fn diff_plans(old: &ValidatedPlan, new: &ValidatedPlan) -> PlanDiff {
                 sections.push(SectionDiff {
                     key: a.key.clone(),
                     title: a.title.clone(),
+                    old_key: Some(a.key.clone()),
                     status: SectionStatus::Removed,
                     moved: false,
                     renamed: false,
