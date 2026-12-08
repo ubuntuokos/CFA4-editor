@@ -28,6 +28,7 @@ use web_time::Instant;
 
 use crate::commands::{CommandSpec, always};
 use crate::control_surfaces::{Binding, ControlSurfacePrefs, DeviceSetting, StoredGesture, gesture_command_allowed, gesture_context_key, gesture_id_ok};
+use crate::gesture_evdev::{self, Dedup, DesktopInfo, EvdevDevice, LrProbe, QtPress};
 use crate::gesture_runtime::{ButtonView, GestureRuntime, LogicalRole, Motion};
 use crate::{EngineError, Result, Session};
 
@@ -189,8 +190,13 @@ struct UiState {
     pending_chord: Option<Combo>,
     last_gesture: Option<(String, u64)>,
     wheel_acc: (i32, i32),
-    /// MG5 (plan §12): the object under the pointer when the sequence started.
+    /// MG5 (plan §12): the object under the pointer when the sequence started. MG8: a keyframe
+    /// target carries `at`, its timeline time as the engine found it in the project.
     target: Value,
+    /// MG8: the sequence began on an evdev press without a target; its Qt copy may give one.
+    target_open: bool,
+    /// MG8 [DÖNTÉS 9, t155u]: the HUD error of the open sequence (empty: none).
+    hud_error: String,
     /// MG5 §2.10 exception (István, 2026-12-01): a window primary press that only waits. The
     /// runtime does not see it until a press that completes a combination claims it.
     pending_primary: Option<PendingPress>,
@@ -199,6 +205,90 @@ struct UiState {
     clock: u64,
     status: String,
     loaded: bool,
+    /// MG7 E4 (plan 3.6, decision 6/6): the CFA4 window is active. False until `activate`
+    /// (fail-closed); `focus` makes it false. Only then can an evdev button reach the recogniser.
+    window_active: bool,
+    /// MG7: evdev pointer devices by `DeviceId` (switch, learned codes, pairs, window).
+    evdev: std::collections::BTreeMap<String, EvdevDevice>,
+    /// MG7 (9.4 M1): the time-correlated duplicate rule.
+    dedup: Dedup<HeldSample>,
+    /// MG7: the Qt Wayland fallback table applies (plan 3.6/3; the session is Wayland).
+    wayland: bool,
+    /// MG7: evdev presses that reached the recogniser, as `(device, code) → Qt code`.
+    evdev_down: std::collections::BTreeMap<(String, u16), u32>,
+    /// MG7 Learn: an evdev press waiting for its Qt copy, and the last Qt press.
+    learn_ev: Option<(String, u16, u64)>,
+    learn_qt: Option<(u32, u64)>,
+    /// MG7: the last pointer position, widget and modifiers from Qt (D6: the position is Qt's).
+    last_pos: (i32, i32),
+    last_widget: String,
+    last_modifiers: u8,
+    /// MG7: the Button Test fields of the last evdev-related button (6/9).
+    evdev_mark: Option<Value>,
+    /// MG7: evdev presses dropped because the window was not active (V-10).
+    evdev_dropped: u64,
+    /// MG7 E5 (8.4/4 (b), 6/14 level 3): the calibrating Learn's Qt `Left/Right/Middle`
+    /// presses (bounded; `true` once a calibration used it), the evdev `BTN_LEFT/RIGHT` press
+    /// waiting for its Qt press, and the left+right probe of one device.
+    calib_qt: std::collections::VecDeque<(u32, u64, bool)>,
+    calib_ev: Option<(String, u16, u64)>,
+    lr_probe: Option<(String, LrProbe)>,
+    /// MG7 E6 (3.8, decision 6/10): the device whose profile the open gesture uses, set when
+    /// the first evdev button of a sequence goes down; empty = `pointer:seat` (Qt-only buttons).
+    active_device: String,
+}
+
+/// A Qt sample the duplicate rule holds (9.4 M1), owned.
+#[derive(Clone, Debug, PartialEq)]
+struct HeldSample {
+    op: String,
+    code: Option<u32>,
+    x: i32,
+    y: i32,
+    modifiers: u8,
+    t_ns: u64,
+    conflict: bool,
+    widget: String,
+    explicit: Option<String>,
+    target: Value,
+    claimed: bool,
+}
+
+impl HeldSample {
+    fn of(sample: &PointerSampleIn<'_>) -> Self {
+        Self {
+            op: sample.op.to_string(),
+            code: sample.code,
+            x: sample.x,
+            y: sample.y,
+            modifiers: sample.modifiers,
+            t_ns: sample.t_ns,
+            conflict: sample.conflict,
+            widget: sample.widget.to_string(),
+            explicit: sample.explicit.map(str::to_string),
+            target: sample.target.clone(),
+            claimed: sample.claimed,
+        }
+    }
+
+    fn sample(&self) -> PointerSampleIn<'_> {
+        PointerSampleIn {
+            op: &self.op,
+            code: self.code,
+            x: self.x,
+            y: self.y,
+            dx: 0,
+            dy: 0,
+            modifiers: self.modifiers,
+            t_ns: self.t_ns,
+            conflict: self.conflict,
+            widget: &self.widget,
+            explicit: self.explicit.as_deref(),
+            target: &self.target,
+            probe: false,
+            claimed: self.claimed,
+        }
+    }
 }
 
 impl Default for UiState {
@@ -230,11 +320,29 @@ impl Default for UiState {
             last_gesture: None,
             wheel_acc: (0, 0),
             target: Value::Null,
+            target_open: false,
+            hud_error: String::new(),
             pending_primary: None,
             gui_owned: Vec::new(),
             clock: 1_000_000_000,
             status: "idle".into(),
             loaded: false,
+            window_active: false,
+            evdev: std::collections::BTreeMap::new(),
+            dedup: Dedup::default(),
+            wayland: false,
+            evdev_down: std::collections::BTreeMap::new(),
+            learn_ev: None,
+            learn_qt: None,
+            last_pos: (0, 0),
+            last_widget: String::new(),
+            last_modifiers: 0,
+            evdev_mark: None,
+            evdev_dropped: 0,
+            calib_qt: std::collections::VecDeque::new(),
+            calib_ev: None,
+            lr_probe: None,
+            active_device: String::new(),
         }
     }
 }
@@ -278,7 +386,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec(
             "surface.gesture.sample",
             "Mouse Gesture Sample",
-            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}}"#,
+            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}|{"kind":"keyframe","clip":int,"effect":int|str,"param":str,"mask?":int,"mediaTime":int}|{"kind":"trackKeyframe","strip":str,"lane":str,"time":int}}"#,
             sample,
         ),
         spec(
@@ -288,7 +396,12 @@ pub fn commands() -> Vec<CommandSpec> {
             learn,
         ),
         spec("surface.gesture.template", "Mouse Gesture Template", r#"{"op":"set"|"remove","id":str,"points?":[[int,int]],"spatial?":bool}"#, template),
-        spec("surface.gesture.map", "Map Mouse Gesture", r#"{"op":"set"|"remove","id":str,"command?":str,"context?":str,"params?":object}"#, map_gesture),
+        spec(
+            "surface.gesture.map",
+            "Map Mouse Gesture",
+            r#"{"op":"set"|"remove","id":str,"command?":str,"context?":str,"params?":object,"device?":str}"#,
+            map_gesture,
+        ),
         spec(
             "surface.gesture.combo",
             "Mouse Gesture Combination",
@@ -297,6 +410,13 @@ pub fn commands() -> Vec<CommandSpec> {
         ),
         spec("surface.gesture.profile", "Mouse Gesture Profile", r#"{"op":"export"|"import"|"save"|"load"|"delete","document?":object}"#, profile),
         spec("surface.gesture.restore", "Restore Mouse Gestures", r#"{"state":object}"#, restore),
+        // MG7 E6 (3.8, t149u): the per-device switch beside the read-only single-device fields
+        spec(
+            "surface.gesture.evdevDevice",
+            "Mouse Gesture evdev Device",
+            r#"{"device":str,"enabled?":bool,"swap?":"auto"|"swaps"|"keeps","takeOver?":str}"#,
+            evdev_device_cmd,
+        ),
     ]
 }
 
@@ -333,15 +453,9 @@ fn configure(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(hud) = p.get("hud") {
         ui.hud = read_hud(&ui.hud, hud)?;
     }
-    if let Some(flag) = p.get("evdevRequested").and_then(Value::as_bool) {
-        ui.evdev_requested = flag;
-    }
-    if let Some(device) = p.get("evdevDevice").and_then(Value::as_str) {
-        if device.chars().any(|c| c.is_control()) || device.len() > 128 {
-            return Err(bad("evdev device name is not usable"));
-        }
-        ui.evdev_device = device.to_string();
-    }
+    // MG7 E6 [DÖNTÉS, t149u]: the single-device fields are read-only now; a sent value is not
+    // an error (old clients keep working), it is ignored and named in `readOnly`
+    let read_only: Vec<&str> = ["evdevRequested", "evdevDevice"].into_iter().filter(|key| p.get(*key).is_some()).collect();
     if p.get("buttonCode").is_some() || p.get("buttonName").is_some() {
         let code = u32_field(p, "buttonCode")?;
         let name = p.get("buttonName").and_then(Value::as_str).unwrap_or("").trim();
@@ -361,7 +475,55 @@ fn configure(s: &mut Session, p: &Value) -> Result<Value> {
     apply_config(s, &ui, mirror)?;
     persist(s)?;
     let prefs = s.prefs.control_surfaces.clone();
-    Ok(with_ui(|live| view(live, &prefs)))
+    let mut out = with_ui(|live| view(live, &prefs));
+    if !read_only.is_empty()
+        && let Some(obj) = out.as_object_mut()
+    {
+        obj.insert("readOnly".into(), json!(read_only));
+    }
+    Ok(out)
+}
+
+/// MG7 E6 (3.8, t149u): switch one evdev device on or off, or set its manual left/right swap
+/// (8.4/4 (a); `auto` clears it). Switching off forgets nothing learned (9.2 R6). Saved at once.
+fn evdev_device_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    ensure_loaded(s);
+    let device = p.get("device").and_then(Value::as_str).unwrap_or("").trim().to_string();
+    if !gesture_evdev::valid_id(&device) {
+        return Err(bad("device is an evdev device id"));
+    }
+    let enabled = p.get("enabled").and_then(Value::as_bool);
+    let swap = match p.get("swap").and_then(Value::as_str) {
+        None => None,
+        Some("auto") => Some(None),
+        Some("swaps") => Some(Some(true)),
+        Some("keeps") => Some(Some(false)),
+        Some(_) => return Err(bad("swap is auto, swaps or keeps")),
+    };
+    let take_over = p.get("takeOver").and_then(Value::as_str).map(str::trim).map(str::to_string);
+    if enabled.is_none() && swap.is_none() && take_over.is_none() {
+        return Err(bad("enabled, swap or takeOver is required"));
+    }
+    if let Some(old) = take_over {
+        // E7, plan 9.2 R3: the user took the offer "the same device in another port"
+        if !gesture_evdev::valid_id(&old) || old == device {
+            return Err(bad("takeOver is another evdev device id"));
+        }
+        with_ui(|ui| evdev_take_over(ui, &old, &device))?;
+    }
+    if let Some(enabled) = enabled
+        && !evdev_set_device(&device, enabled)
+    {
+        return Err(bad("too many evdev devices"));
+    }
+    if let Some(swap) = swap
+        && !evdev_set_swap(&device, swap)
+    {
+        return Err(bad("unknown evdev device"));
+    }
+    persist(s)?;
+    let prefs = s.prefs.control_surfaces.clone();
+    Ok(with_ui(|ui| view(ui, &prefs)))
 }
 
 fn sample(s: &mut Session, p: &Value) -> Result<Value> {
@@ -389,10 +551,19 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
     let claimed = p.get("claimed").and_then(Value::as_bool).unwrap_or(false);
     let dx = wheel_delta(p, "dx")?;
     let dy = wheel_delta(p, "dy")?;
-    let target = read_target(p.get("target"))?;
+    let target = resolve_target(s, read_target(p.get("target"))?);
     let prefs = s.prefs.control_surfaces.clone();
     let reply = with_ui(|ui| {
         ui.runtime.set_enabled(pointer_enabled(&prefs));
+        // MG7 E4 (6/6): the window-active signal does not depend on `armed`.
+        if op == "activate" {
+            ui.window_active = true;
+            return Ok(view(ui, &prefs));
+        }
+        if op == "focus" {
+            ui.window_active = false;
+            evdev_reset(ui);
+        }
         if from == "window" && !ui.armed {
             ui.status = "idle".into();
             return Ok(view(ui, &prefs));
@@ -412,7 +583,7 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let sample =
             PointerSampleIn { op, code, x, y, dx, dy, modifiers, t_ns, conflict, widget, explicit: context.as_deref(), target: &target, probe, claimed };
-        feed(ui, &prefs, &sample)
+        feed_qt(ui, &prefs, &sample)
     })?;
     Ok(reply)
 }
@@ -426,6 +597,9 @@ fn learn(s: &mut Session, p: &Value) -> Result<Value> {
     let saved = with_ui(|ui| begin_learn(ui, mode, phase, &id, spatial))?;
     if let Some(template) = saved {
         store_template(s, template)?;
+        persist(s)?;
+    } else if mode == "button" && phase == "end" && with_ui(|ui| !ui.evdev.is_empty()) {
+        // MG7 E6 (9.3): the evdev codes, pairs and samples learned now are kept
         persist(s)?;
     }
     let prefs = s.prefs.control_surfaces.clone();
@@ -458,6 +632,18 @@ fn map_gesture(s: &mut Session, p: &Value) -> Result<Value> {
     let op = p.get("op").and_then(Value::as_str).unwrap_or("");
     let id = required_id(p)?;
     let context = take_context(p.get("context").and_then(Value::as_str).unwrap_or("global"))?;
+    // MG7 E6 (3.8, AC-11, GDR-18): `device` maps on one evdev device's own profile
+    match p.get("device").and_then(Value::as_str).map(str::trim) {
+        None | Some("") => {}
+        Some(device) if device == gesture::POINTER_SEAT => {}
+        Some(device) if gesture_evdev::valid_id(device) => {
+            map_on_device(device, op, &id, &context, p)?;
+            persist(s)?;
+            let prefs = s.prefs.control_surfaces.clone();
+            return Ok(with_ui(|ui| view(ui, &prefs)));
+        }
+        Some(_) => return Err(bad("device is pointer:seat or an evdev device id")),
+    }
     let device = pointer_mut(&mut s.prefs.control_surfaces);
     match op {
         "remove" => {
@@ -483,6 +669,40 @@ fn map_gesture(s: &mut Session, p: &Value) -> Result<Value> {
     persist(s)?;
     let prefs = s.prefs.control_surfaces.clone();
     Ok(with_ui(|ui| view(ui, &prefs)))
+}
+
+/// MG7 E6 (3.8): one binding on an evdev device's own profile. The device entry is created
+/// (switched off) when unknown, within `MAX_DEVICES`; the seat's suppressions are not touched.
+fn map_on_device(device: &str, op: &str, id: &str, context: &str, p: &Value) -> Result<()> {
+    let binding = match op {
+        "remove" => None,
+        "set" => {
+            let command = p.get("command").and_then(Value::as_str).unwrap_or("").trim().to_string();
+            if !gesture_command_allowed(&command) {
+                return Err(bad(crate::control_surfaces::GESTURE_COMMAND_REFUSAL));
+            }
+            let params = p.get("params").cloned().unwrap_or(Value::Null);
+            Some(Binding { control: ControlId::Gesture { id: id.to_string() }, command, params, context: context.to_string() })
+        }
+        _ => return Err(bad("op is set or remove")),
+    };
+    with_ui(|ui| {
+        if !ui.evdev.contains_key(device) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+            return Err(bad("too many evdev devices"));
+        }
+        let d = ui.evdev.entry(device.to_string()).or_default();
+        let mut own = d.profile.take().unwrap_or_else(|| DeviceSetting { device: device.to_string(), enabled: true, ..DeviceSetting::default() });
+        own.bindings.retain(|binding| !gesture_key_is(binding, id, context));
+        if let Some(binding) = binding {
+            if own.bindings.len() >= gesture_evdev::MAX_PROFILE_BINDINGS {
+                d.profile = Some(own);
+                return Err(bad("too many bindings on this device"));
+            }
+            own.bindings.push(binding);
+        }
+        d.profile = gesture_evdev::clean_profile(device, own);
+        Ok(())
+    })
 }
 
 fn combo(s: &mut Session, p: &Value) -> Result<Value> {
@@ -625,6 +845,7 @@ fn apply_config(s: &mut Session, patch: &ConfigPatch, mirror: Option<bool>) -> R
 }
 
 fn begin_learn(ui: &mut UiState, mode: &str, phase: &str, id: &str, spatial: bool) -> Result<Option<StoredGesture>> {
+    calib_reset(ui);
     match (mode, phase) {
         ("off", "end") | ("off", "begin") => {
             ui.runtime.learn_end();
@@ -881,8 +1102,508 @@ fn feed(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<
             finish_flags(ui);
             Ok(view_with_button(ui, prefs, &button, Some((delivered, ui.runtime.hold_count()))))
         }
-        _ => Err(bad("op is press, move, release, cancel, focus, tick or wheel")),
+        _ => Err(bad("op is press, move, release, cancel, focus, activate, tick or wheel")),
     }
+}
+
+/// MG7 E4: a Qt sample through the duplicate rule (9.4 M1), then [`feed`].
+fn feed_qt(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<'_>) -> Result<Value> {
+    ui.last_pos = (sample.x, sample.y);
+    if !sample.widget.is_empty() {
+        ui.last_widget = sample.widget.to_string();
+    }
+    ui.last_modifiers = sample.modifiers;
+    run_due(ui, prefs, sample.t_ns)?;
+    if sample.probe {
+        return feed(ui, prefs, sample);
+    }
+    if ui.mode == Mode::ButtonLearn {
+        if sample.op == "press"
+            && let Some(q) = sample.code
+        {
+            calib_qt_press(ui, q, sample.t_ns);
+            learn_qt_press(ui, q, sample.t_ns);
+        }
+        return feed(ui, prefs, sample);
+    }
+    match (sample.op, sample.code) {
+        ("press", Some(q)) => match ui.dedup.qt_press(q, sample.t_ns, paired_window(ui, q), HeldSample::of(sample)) {
+            QtPress::Plain => feed(ui, prefs, sample),
+            QtPress::Absorbed { delta_ns } => {
+                // MG8: the evdev press that opened the sequence had no target; its copy has one
+                if ui.target_open && !sample.target.is_null() {
+                    ui.target = sample.target.clone();
+                    ui.target_open = false;
+                }
+                if let Some(mark) = ui.evdev_mark.as_mut().and_then(Value::as_object_mut) {
+                    mark.insert("duplicate".into(), json!("absorbed"));
+                    mark.insert("deltaMs".into(), json!(ns_ms(delta_ns)));
+                }
+                note_delta(ui, q, delta_ns);
+                absorbed(ui, prefs, sample)
+            }
+            QtPress::Held => {
+                let mut body = view(ui, prefs);
+                if let Some(obj) = body.as_object_mut() {
+                    obj.insert("held".into(), json!(true));
+                }
+                Ok(body)
+            }
+        },
+        ("release", Some(q)) if ui.dedup.qt_release(q, HeldSample::of(sample)) => absorbed(ui, prefs, sample),
+        _ => feed(ui, prefs, sample),
+    }
+}
+
+/// A Qt copy of an evdev button: only the position and the widget count (3.6/1).
+fn absorbed(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSampleIn<'_>) -> Result<Value> {
+    let moved = PointerSampleIn { op: "move", code: None, ..*sample };
+    let mut body = feed(ui, prefs, &moved)?;
+    if let Some(obj) = body.as_object_mut() {
+        obj.insert("duplicate".into(), json!("absorbed"));
+        if let Some(mark) = ui.evdev_mark.clone() {
+            obj.insert("evdevButton".into(), mark);
+        }
+    }
+    Ok(body)
+}
+
+/// Held Qt samples whose window ended go the Qt way with their own time; an evdev press that
+/// waited in Learn for its Qt copy becomes an evdev-only button.
+fn run_due(ui: &mut UiState, prefs: &ControlSurfacePrefs, now: u64) -> Result<()> {
+    for held in ui.dedup.expire(now) {
+        let _ = feed(ui, prefs, &held.press.sample())?;
+        if let Some(release) = held.release {
+            let _ = feed(ui, prefs, &release.sample())?;
+        }
+    }
+    if let Some((device, code, t_ev)) = ui.learn_ev.clone() {
+        let w = ui.evdev.get(&device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns());
+        if now.saturating_sub(t_ev) > w {
+            ui.learn_ev = None;
+            if let Some(d) = ui.evdev.get_mut(&device) {
+                d.learn(code, None);
+            }
+            let pseudo = gesture_evdev::evdev_only_code(code);
+            let _ = ui.runtime.press(pseudo, t_ev);
+            let _ = ui.runtime.release(pseudo, t_ev, &[]);
+        }
+    }
+    Ok(())
+}
+
+/// The largest window among switched-on, connected devices pairing a code with `q` (the GUI's
+/// own left, right and middle buttons are never paired: D8).
+fn paired_window(ui: &UiState, q: u32) -> Option<u64> {
+    if GUI_BUTTONS.iter().any(|(gui, _)| *gui == q) {
+        return None;
+    }
+    ui.evdev
+        .values()
+        .filter(|d| d.enabled && d.connected)
+        .filter(|d| d.learned.iter().any(|c| d.qt_code(*c, ui.wayland) == q))
+        .map(|d| d.window.window_ns())
+        .max()
+}
+
+fn note_delta(ui: &mut UiState, q: u32, delta_ns: i64) {
+    let wayland = ui.wayland;
+    for d in ui.evdev.values_mut().filter(|d| d.enabled && d.connected) {
+        if d.learned.iter().any(|c| d.qt_code(*c, wayland) == q) {
+            d.window.add(delta_ns);
+        }
+    }
+}
+
+fn learn_qt_press(ui: &mut UiState, q: u32, t_qt: u64) {
+    if GUI_BUTTONS.iter().any(|(gui, _)| *gui == q) {
+        return;
+    }
+    if let Some((device, code, t_ev)) = ui.learn_ev.clone()
+        && let Some(d) = ui.evdev.get_mut(&device)
+        && t_qt.abs_diff(t_ev) <= d.window.window_ns()
+    {
+        d.learn(code, Some((q, signed_ns(t_qt, t_ev))));
+        ui.learn_ev = None;
+        ui.learn_qt = None;
+        return;
+    }
+    ui.learn_qt = Some((q, t_qt));
+}
+
+fn signed_ns(a: u64, b: u64) -> i64 {
+    if a >= b { i64::try_from(a - b).unwrap_or(i64::MAX) } else { -i64::try_from(b - a).unwrap_or(i64::MAX) }
+}
+
+fn ns_ms(ns: i64) -> f64 {
+    #[allow(clippy::cast_precision_loss)]
+    let ms = (ns / 1_000) as f64 / 1_000.0;
+    ms
+}
+
+/// Focus lost or reset: the duplicate rule and the evdev buttons start over; held buttons are
+/// released without a command (the `focus` rule).
+fn evdev_reset(ui: &mut UiState) {
+    calib_reset(ui);
+    ui.dedup.clear();
+    ui.learn_ev = None;
+    ui.learn_qt = None;
+    ui.active_device.clear();
+    if !ui.evdev_down.is_empty() {
+        ui.evdev_down.clear();
+        let _ = ui.runtime.release_stuck();
+    }
+}
+
+fn evdev_mark(ui: &UiState, device: &str, d: &EvdevDevice, code: u16, delta: Option<i64>, read_lag_ns: Option<u64>) -> Value {
+    let paired = d.pairs.get(&code).copied().or_else(|| if ui.wayland { gesture_evdev::wayland_fallback(code) } else { None });
+    let duplicate = match (paired, delta) {
+        (None, _) => "unpaired",
+        (Some(_), Some(_)) => "absorbed",
+        (Some(_), None) => "none",
+    };
+    json!({
+        "path": "evdev",
+        "device": device,
+        "evdevCode": code,
+        "evdevName": gesture_evdev::evdev_name(code),
+        "pairedQt": paired,
+        "duplicate": duplicate,
+        "deltaMs": delta.or(d.window.last()).map(ns_ms),
+        "readLagMs": read_lag_ns.map(|n| ns_ms(i64::try_from(n).unwrap_or(i64::MAX))),
+        "logicalRole": d.role(code).as_str(),
+        "handSource": d.hand.applied_source.as_str(),
+        "handConflict": d.hand.conflict(),
+    })
+}
+
+fn calib_reset(ui: &mut UiState) {
+    ui.calib_qt.clear();
+    ui.calib_ev = None;
+    ui.lr_probe = None;
+}
+
+/// MG7 E5: the V-14 probe's verdict, once there is one, goes to the device (6/14 level 3).
+fn probe_settle(ui: &mut UiState) {
+    let qt: Vec<(u32, u64)> = ui.calib_qt.iter().map(|(q, t, _)| (*q, *t)).collect();
+    if let Some((device, probe)) = &ui.lr_probe
+        && let Some(active) = probe.verdict(&qt)
+    {
+        let device = device.clone();
+        if let Some(d) = ui.evdev.get_mut(&device) {
+            d.middle.probe = Some(active);
+        }
+        ui.lr_probe = None;
+        ui.calib_qt.clear();
+    }
+}
+
+/// MG7 E5 (8.4/4 (b), D8): an evdev `BTN_LEFT/RIGHT/MIDDLE` change in the calibrating Learn.
+/// Never a command, never a learned code or pair: it only calibrates the swap and runs the
+/// V-14 probe. A press while the other of left/right is held is the probe's, not a calibration.
+fn calib_evdev(ui: &mut UiState, device: &str, code: u16, down: bool, t: u64) {
+    if ui.lr_probe.as_ref().is_none_or(|(id, _)| id != device) {
+        ui.lr_probe = Some((device.to_string(), LrProbe::default()));
+    }
+    let mut both = false;
+    if let Some((_, probe)) = ui.lr_probe.as_mut() {
+        probe.evdev(code, down, t);
+        both = probe.both();
+    }
+    let tol = ui.evdev.get(device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns());
+    let tol = gesture_evdev::calibrate_tolerance(tol);
+    if down && matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT) {
+        if both {
+            ui.calib_ev = None;
+        } else {
+            // the nearest Qt left/right press no calibration has used yet
+            let nearest = ui
+                .calib_qt
+                .iter_mut()
+                .filter(|(q, tq, used)| !*used && matches!(q, 0x1 | 0x2) && tq.abs_diff(t) <= tol)
+                .min_by_key(|(_, tq, _)| tq.abs_diff(t));
+            let swap = nearest.and_then(|(q, _, used)| {
+                *used = true;
+                gesture_evdev::calibrate(code, *q)
+            });
+            match swap {
+                Some(swap) => set_calibrated(ui, device, swap),
+                None => ui.calib_ev = Some((device.to_string(), code, t)),
+            }
+        }
+    }
+    probe_settle(ui);
+}
+
+/// MG7 E5: a Qt `Left/Right/Middle` press in the calibrating Learn.
+fn calib_qt_press(ui: &mut UiState, q: u32, t: u64) {
+    if !matches!(q, 0x1 | 0x2 | 0x4) {
+        return;
+    }
+    if ui.calib_qt.len() >= 8 {
+        ui.calib_qt.pop_front();
+    }
+    let mut used = false;
+    if let Some((device, code, t_ev)) = ui.calib_ev.clone()
+        && t.abs_diff(t_ev) <= gesture_evdev::calibrate_tolerance(ui.evdev.get(&device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns()))
+        && let Some(swap) = gesture_evdev::calibrate(code, q)
+    {
+        set_calibrated(ui, &device, swap);
+        used = true;
+    }
+    ui.calib_qt.push_back((q, t, used));
+    probe_settle(ui);
+}
+
+fn set_calibrated(ui: &mut UiState, device: &str, swap: bool) {
+    ui.calib_ev = None;
+    if let Some(d) = ui.evdev.get_mut(device) {
+        d.hand.calibrated = Some(swap);
+        let idle = d.held.is_empty();
+        d.hand.settle(idle);
+    }
+}
+
+fn with_mark(mut body: Value, mark: &Value) -> Value {
+    if let Some(button) = body.get_mut("button").and_then(Value::as_object_mut)
+        && let Some(fields) = mark.as_object()
+    {
+        button.extend(fields.clone());
+    }
+    if let Some(obj) = body.as_object_mut() {
+        obj.insert("evdevButton".into(), mark.clone());
+    }
+    body
+}
+
+/// MG7 E4 (plan 3.6, decision 6/7): one evdev button change from the L5 reader, on its own path,
+/// never through the parent's `rt.handle` or MIDI Learn. `at_ns` is `CLOCK_MONOTONIC`, the clock
+/// of the Qt samples' `tNs`. Dropped (`null`): a device not switched on, `BTN_LEFT/RIGHT/MIDDLE`
+/// outside the calibrating Learn (D8, E5), an unlearned code of a keyboard-like node, and any
+/// press while the window is not active (V-10).
+pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64, read_lag_ns: Option<u64>) -> Result<Value> {
+    ensure_loaded(s);
+    let prefs = s.prefs.control_surfaces.clone();
+    with_ui(|ui| {
+        ui.runtime.set_enabled(pointer_enabled(&prefs));
+        run_due(ui, &prefs, at_ns)?;
+        if ui.evdev.get(device).is_none_or(|d| !d.enabled) {
+            return Ok(Value::Null);
+        }
+        // E5, V-34: the physical state of every code, so a swap change waits for a release
+        if let Some(dev) = ui.evdev.get_mut(device) {
+            dev.note_held(code, down);
+        }
+        if matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT | gesture_evdev::BTN_MIDDLE) {
+            // D8: only the calibrating Learn reads them, and never as a command (E5)
+            if ui.mode != Mode::ButtonLearn {
+                return Ok(Value::Null);
+            }
+            calib_evdev(ui, device, code, down, at_ns);
+            if !down {
+                return Ok(Value::Null);
+            }
+            let Some(d) = ui.evdev.get(device).cloned() else { return Ok(Value::Null) };
+            ui.evdev_mark = Some(evdev_mark(ui, device, &d, code, None, read_lag_ns));
+            return Ok(view(ui, &prefs));
+        }
+        let Some(d) = ui.evdev.get(device).filter(|d| d.enabled).cloned() else { return Ok(Value::Null) };
+        let key = (device.to_string(), code);
+        let (x, y) = ui.last_pos;
+        let widget = ui.last_widget.clone();
+        let t = at_ns.max(ui.clock);
+        if !down {
+            let Some(q) = ui.evdev_down.remove(&key) else { return Ok(Value::Null) };
+            ui.clock = t;
+            let used = device_prefs(&prefs, ui);
+            let sample = PointerSampleIn {
+                op: "release",
+                code: Some(q),
+                x,
+                y,
+                dx: 0,
+                dy: 0,
+                modifiers: ui.last_modifiers,
+                t_ns: t,
+                conflict: false,
+                widget: &widget,
+                explicit: None,
+                target: &Value::Null,
+                probe: false,
+                claimed: false,
+            };
+            let body = feed(ui, &used, &sample)?;
+            if ui.evdev_down.is_empty() {
+                ui.active_device.clear();
+            }
+            let mark = evdev_mark(ui, device, &d, code, None, read_lag_ns);
+            return Ok(with_mark(body, &mark));
+        }
+        if ui.mode == Mode::ButtonLearn {
+            match ui.learn_qt {
+                Some((q, t_qt)) if t_qt.abs_diff(at_ns) <= d.window.window_ns() => {
+                    if let Some(dev) = ui.evdev.get_mut(device) {
+                        dev.learn(code, Some((q, signed_ns(t_qt, at_ns))));
+                    }
+                    ui.learn_qt = None;
+                }
+                _ => ui.learn_ev = Some((device.to_string(), code, at_ns)),
+            }
+            ui.evdev_mark = Some(evdev_mark(ui, device, &d, code, None, read_lag_ns));
+            return Ok(view(ui, &prefs));
+        }
+        if d.keyboard_like && !d.learned.contains(&code) {
+            return Ok(Value::Null);
+        }
+        if !ui.window_active || !(ui.armed || ui.mode == Mode::ButtonTest) {
+            ui.evdev_dropped = ui.evdev_dropped.saturating_add(1);
+            return Ok(Value::Null);
+        }
+        if ui.evdev_down.contains_key(&key) {
+            return Ok(Value::Null);
+        }
+        let q = d.qt_code(code, ui.wayland);
+        let taken = ui.dedup.evdev_press_taking(q, at_ns, d.window.window_ns());
+        let delta = taken.as_ref().map(|(delta, _)| *delta);
+        if let Some(delta) = delta {
+            note_delta(ui, q, delta);
+        }
+        // MG8: only the Qt copy knows the object under the pointer (`target`, plan §12)
+        let target = taken.map(|(_, held)| held.target).unwrap_or(Value::Null);
+        let fresh = !ui.runtime.buttons().iter().any(|button| button.pressed);
+        if ui.evdev_down.is_empty() {
+            ui.active_device = device.to_string();
+        }
+        ui.evdev_down.insert(key, q);
+        ui.clock = t;
+        let used = device_prefs(&prefs, ui);
+        let sample = PointerSampleIn {
+            op: "press",
+            code: Some(q),
+            x,
+            y,
+            dx: 0,
+            dy: 0,
+            modifiers: ui.last_modifiers,
+            t_ns: t,
+            conflict: false,
+            widget: &widget,
+            explicit: None,
+            target: &target,
+            probe: false,
+            claimed: false,
+        };
+        let body = feed(ui, &used, &sample)?;
+        if fresh {
+            ui.target_open = ui.target.is_null();
+        }
+        let mark = evdev_mark(ui, device, &d, code, delta, read_lag_ns);
+        ui.evdev_mark = Some(mark.clone());
+        Ok(with_mark(body, &mark))
+    })
+}
+
+/// MG7 E4: held Qt samples and Learn waits whose window ended by `now_ns` (`CLOCK_MONOTONIC`).
+pub fn evdev_tick(s: &Session, now_ns: u64) -> Result<()> {
+    ensure_loaded(s);
+    let prefs = s.prefs.control_surfaces.clone();
+    with_ui(|ui| run_due(ui, &prefs, now_ns))
+}
+
+/// MG7 E4: switch an evdev device on or off (bounded); switching off forgets nothing learned.
+/// E6: `surface.gesture.evdevDevice` calls it and the `evdevDevices` sidecar entry keeps it.
+pub fn evdev_set_device(device: &str, enabled: bool) -> bool {
+    with_ui(|ui| {
+        if !ui.evdev.contains_key(device) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+            return false;
+        }
+        let d = ui.evdev.entry(device.to_string()).or_default();
+        d.enabled = enabled;
+        if !enabled {
+            ui.evdev_down.retain(|(id, _), _| id != device);
+            if ui.active_device == device {
+                ui.active_device.clear();
+            }
+        }
+        true
+    })
+}
+
+/// MG7 E6 (3.8, 9.3): reads the gesture sidecar once, so the stored `evdevDevices` switches
+/// apply before the first gesture command (the lane calls it; later calls read nothing).
+pub fn evdev_load(s: &Session) {
+    if !with_ui(|ui| ui.loaded) {
+        ensure_loaded(s);
+    }
+}
+
+/// MG7 E4: the devices present at the last scan, with whether each is keyboard-like.
+pub fn evdev_present(present: &[(String, bool)]) {
+    with_ui(|ui| {
+        for (id, d) in &mut ui.evdev {
+            match present.iter().find(|(p, _)| p == id) {
+                Some((_, keyboard_like)) => {
+                    d.connected = true;
+                    d.keyboard_like = *keyboard_like;
+                }
+                None => d.connected = false,
+            }
+        }
+    });
+}
+
+/// MG7 E4: the switched-on devices (only their nodes may be opened, V-10).
+pub fn evdev_wanted() -> Vec<String> {
+    with_ui(|ui| ui.evdev.iter().filter(|(_, d)| d.enabled).map(|(id, _)| id.clone()).collect())
+}
+
+/// MG7 E4: the reader's code gate for `device`: every code during button Learn, else the learned
+/// codes (`None` when the device is unknown).
+pub fn evdev_gate(device: &str) -> Option<(bool, std::collections::BTreeSet<u16>)> {
+    with_ui(|ui| ui.evdev.get(device).map(|d| (ui.mode == Mode::ButtonLearn, d.learned.clone())))
+}
+
+/// MG7 E5 (8.4 (c), 6/14 levels 1–2): the desktop's values for the scanned devices; only
+/// devices the engine knows are updated. A changed swap applies once nothing is held (V-34).
+pub fn evdev_desktop(entries: &[DesktopInfo]) {
+    with_ui(|ui| {
+        for info in entries {
+            if let Some(d) = ui.evdev.get_mut(&info.device) {
+                d.set_desktop(info);
+            }
+        }
+    });
+}
+
+/// MG7 E5 (8.4/4 (a)): the user's own setting for a device ("the system swaps" / "does not";
+/// `None` clears it). The GUI command and the stored form come with E6/E7. `false` for an
+/// unknown device.
+pub fn evdev_set_swap(device: &str, swap: Option<bool>) -> bool {
+    with_ui(|ui| match ui.evdev.get_mut(device) {
+        Some(d) => {
+            d.hand.manual = swap;
+            let idle = d.held.is_empty();
+            d.hand.settle(idle);
+            true
+        }
+        None => false,
+    })
+}
+
+/// MG7 E4: whether the Qt Wayland fallback table applies (the session is Wayland).
+pub fn evdev_set_wayland(wayland: bool) {
+    with_ui(|ui| ui.wayland = wayland);
+}
+
+fn evdev_json(ui: &UiState) -> Value {
+    json!({
+        "windowActive": ui.window_active,
+        "wayland": ui.wayland,
+        "devices": ui.evdev.iter().map(|(id, d)| d.to_json(id)).collect::<Vec<_>>(),
+        "dropped": ui.evdev_dropped,
+        "held": ui.dedup.held_count(),
+        "last": ui.evdev_mark.clone().unwrap_or(Value::Null),
+    })
 }
 
 fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<SurfaceInput>, capturing: bool) -> Result<Option<Value>> {
@@ -901,6 +1622,9 @@ fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<
         value
     })?;
     let status = value.pointer("/feedback/status").and_then(Value::as_str).unwrap_or("");
+    if status == NO_TARGET {
+        ui.hud_error = value.pointer("/feedback/reason").and_then(Value::as_str).unwrap_or(NO_KEYFRAME).to_string();
+    }
     if status != "unbound" {
         return Ok(Some(value));
     }
@@ -912,7 +1636,10 @@ fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<
         return Ok(Some(value));
     }
     let control = ControlId::Gesture { id };
-    let params = target_params(command, Value::Null, &target);
+    let params = match target_params(command, Value::Null, &target) {
+        Ok(params) => params,
+        Err(reason) => return Ok(Some(no_target(ui, command, &context, reason))),
+    };
     let emitted = crate::surface_runtime::with(|surfaces| surfaces.emit_gesture_action(gesture::POINTER_SEAT, control, command, params, &context));
     ui.runtime.note_dispatched();
     Ok(Some(emitted))
@@ -987,6 +1714,8 @@ fn view(ui: &UiState, prefs: &ControlSurfacePrefs) -> Value {
         "path": "qt",
         "evdevRequested": ui.evdev_requested,
         "evdevDevice": ui.evdev_device,
+        // MG7 E6 [DÖNTÉS, t149u]: shown as stored, never written by `configure`
+        "evdevLegacyReadOnly": true,
         "evdev": "not-opened",
         "mode": mode_name(ui.mode),
         "status": ui.status,
@@ -1013,6 +1742,7 @@ fn view(ui: &UiState, prefs: &ControlSurfacePrefs) -> Value {
         "outcome": outcome,
         "warning": if ui.evdev_requested { "evdev is stored and is not opened; the Qt path stays" } else { "" },
         "state": state_blob(ui, &device, pointer_enabled(prefs)),
+        "evdevPath": evdev_json(ui),
     })
 }
 
@@ -1033,7 +1763,7 @@ fn hud_frame(ui: &UiState, device: &DeviceSetting) -> Value {
         "preview": outcome_json(outcome),
         "hint": hint.unwrap_or_default(),
         "cancelled": matches!(outcome, Some(Recognize::Cancelled)),
-        "error": "",
+        "error": if ui.hud.error { ui.hud_error.as_str() } else { "" },
         "reduced": ui.hud.reduced,
         "contrast": ui.hud.contrast,
         "hand": ui.hand,
@@ -1070,6 +1800,8 @@ fn sidecar_of(ui: &UiState) -> Value {
         "context": ui.context,
         "evdevRequested": ui.evdev_requested,
         "evdevDevice": ui.evdev_device,
+        // MG7 E6 (3.8, 9.3, t149u): additive; files without it still load
+        "evdevDevices": ui.evdev.iter().map(|(id, d)| d.to_stored(id)).collect::<Vec<_>>(),
         "buttonNames": names,
         // MG6 D1: additive; files without it still load
         "learnedButtons": ui.runtime.learned_table().iter().map(|(code, n)| json!({"code": code, "role": n.saturating_add(3)})).collect::<Vec<_>>(),
@@ -1218,7 +1950,59 @@ fn apply_sidecar_to(ui: &mut UiState, document: &Value) -> Result<()> {
     if let Some(rows) = document.get("learnedButtons").and_then(Value::as_array) {
         restore_learned_rows(ui, rows);
     }
+    if let Some(rows) = document.get("evdevDevices").and_then(Value::as_array) {
+        restore_evdev_rows(ui, rows);
+    }
     Ok(())
+}
+
+/// MG7 E7 (9.2 R3): moves what the user set and learned on `old` (unplugged) to `new`; what the
+/// scan knows about `new` stays. Never automatic: only the GUI's take-over sends it.
+fn evdev_take_over(ui: &mut UiState, old: &str, new: &str) -> Result<()> {
+    let Some(from) = ui.evdev.get(old).cloned() else { return Err(bad("unknown evdev device")) };
+    if from.connected {
+        return Err(bad("the old device is still plugged in"));
+    }
+    if !ui.evdev.contains_key(new) && ui.evdev.len() >= gesture_evdev::MAX_DEVICES {
+        return Err(bad("too many evdev devices"));
+    }
+    let mut moved = EvdevDevice::from_stored(&from.to_stored(new)).map(|(_, d)| d).unwrap_or_default();
+    if let Some(current) = ui.evdev.get(new) {
+        moved.keep_runtime(current);
+    }
+    ui.evdev.remove(old);
+    ui.evdev_down.retain(|(id, _), _| id != old && id != new);
+    if ui.active_device == old || ui.active_device == new {
+        ui.active_device.clear();
+    }
+    ui.evdev.insert(new.to_string(), moved);
+    Ok(())
+}
+
+/// MG7 E7: every known evdev device as `(id, enabled, connected)`, for the device list.
+pub fn evdev_known() -> Vec<(String, bool, bool)> {
+    with_ui(|ui| ui.evdev.iter().map(|(id, d)| (id.clone(), d.enabled, d.connected)).collect())
+}
+
+/// MG7 E6 (3.8, 9.2 R6, 9.3): the stored evdev devices replace the known ones; what the scan
+/// knows (node, keyboard-likeness, desktop) stays. A document without `evdevDevices` changes
+/// nothing. Bounded by `MAX_DEVICES`.
+fn restore_evdev_rows(ui: &mut UiState, rows: &[Value]) {
+    let mut next = std::collections::BTreeMap::new();
+    for (id, mut d) in rows.iter().filter_map(EvdevDevice::from_stored) {
+        if next.len() >= gesture_evdev::MAX_DEVICES || next.contains_key(&id) {
+            continue;
+        }
+        if let Some(old) = ui.evdev.get(&id) {
+            d.keep_runtime(old);
+        }
+        next.insert(id, d);
+    }
+    ui.evdev_down.retain(|(id, _), _| next.get(id).is_some_and(|d| d.enabled));
+    if !ui.active_device.is_empty() && !next.contains_key(&ui.active_device) {
+        ui.active_device.clear();
+    }
+    ui.evdev = next;
 }
 
 /// MG6 D1: put a stored learned table back. Only called when the file has the field, so an
@@ -1266,6 +2050,28 @@ fn persist(s: &Session) -> Result<()> {
 
 fn profile_dir(s: &Session) -> Option<PathBuf> {
     s.prefs_path.as_ref().and_then(|path| path.parent()).map(crate::surface_profile::dir_for)
+}
+
+/// MG7 E6 (3.8, decision 6/10; AC-11, GDR-18): the prefs a gesture begun on `device` uses.
+/// One recogniser; for the dispatch the `pointer:seat` entry carries the active device's own
+/// gesture bindings, templates and mirror (the stored profile; the preferences do not change). A device without an own gesture binding or template uses the
+/// seat's profile (the E5 behaviour), and so does a Qt-only button (`device` empty).
+fn device_prefs(prefs: &ControlSurfacePrefs, ui: &UiState) -> ControlSurfacePrefs {
+    let mut out = prefs.clone();
+    let Some(own) = ui.evdev.get(&ui.active_device).and_then(|d| d.profile.as_ref()) else { return out };
+    let own_bindings: Vec<Binding> = own.bindings.iter().filter(|b| matches!(b.control, ControlId::Gesture { .. })).cloned().collect();
+    if own_bindings.is_empty() && own.gestures.is_empty() {
+        return out;
+    }
+    if let Some(seat) = out.devices.iter_mut().find(|d| d.device == gesture::POINTER_SEAT) {
+        seat.bindings.retain(|b| !matches!(b.control, ControlId::Gesture { .. }));
+        seat.bindings.extend(own_bindings);
+        if !own.gestures.is_empty() {
+            seat.gestures.clone_from(&own.gestures);
+        }
+        seat.mirror_ergonomic = own.mirror_ergonomic;
+    }
+    out
 }
 
 fn pointer_mut(prefs: &mut ControlSurfacePrefs) -> &mut DeviceSetting {
@@ -1465,7 +2271,22 @@ fn command_rules() -> Value {
 
 /// Effects and VFX contexts (plan §19). No built-in map: an effect is applied only by a mapping the
 /// user made (`effects.apply` needs its `effect` parameter there).
-const EFFECTS_COMMANDS: &[&str] = &["effects.apply", "effects.remove", "window.panel.Effects", "window.panel.EffectControls"];
+/// MG8 [DÖNTÉS 3, 4, 7, t155u]: `playhead.set` takes its time from a keyframe under the pointer;
+/// the keyframe navigation takes its clip.
+const EFFECTS_COMMANDS: &[&str] = &[
+    "effects.apply",
+    "effects.remove",
+    "window.panel.Effects",
+    "window.panel.EffectControls",
+    "playhead.set",
+    "playhead.nextKeyframe",
+    "playhead.prevKeyframe",
+];
+
+/// MG8: commands the Timeline offers beside its built-in map, for a target under the pointer
+/// (a Volume or track automation keyframe gives `playhead.set` its time; a clip or a clip's key
+/// gives the keyframe navigation its clip).
+const TIMELINE_COMMANDS: &[&str] = &["playhead.set", "playhead.nextKeyframe", "playhead.prevKeyframe"];
 
 /// Audio context (plan §20). No built-in map. MIDI stays the main path for faders and knobs.
 const AUDIO_COMMANDS: &[&str] = &[
@@ -1474,7 +2295,14 @@ const AUDIO_COMMANDS: &[&str] = &[
     "audio.toggleScrubbing",
     "window.panel.AudioTrackMixer",
     "window.panel.AudioClipMixer",
+    "playhead.set",
+    "playhead.nextKeyframe",
+    "playhead.prevKeyframe",
 ];
+
+/// MG10 [DÖNTÉS 7, t163u]: the Project context (the Project panel, its bin tabs and windows). No
+/// built-in map: `source.open` takes the project item under the pointer (`projectItem`).
+const PROJECT_COMMANDS: &[&str] = &["source.open", "window.panel.Project"];
 
 fn take_context(context: &str) -> Result<String> {
     let canonical = canonical_context(context);
@@ -1492,6 +2320,8 @@ fn canonical_context(context: &str) -> String {
         "effects" | "effect controls" | "effectcontrols" => "Effects".into(),
         "vfx" => "VFX".into(),
         "audio" => "Audio".into(),
+        // MG10 [DÖNTÉS 7, t163u]
+        "project" => "Project".into(),
         _ => key.to_string(),
     }
 }
@@ -1619,6 +2449,11 @@ fn module_of(widget: &str) -> Option<&'static str> {
     {
         return Some("Audio");
     }
+    // MG10 [DÖNTÉS 7, t163u]: the Project panel, its views and its bin tabs and windows
+    // (`projectBin.<k>.*`). `panel.ProjectNotes` is another panel.
+    if widget == "panel.Project" || widget.starts_with("project.") || widget.starts_with("projectBin.") {
+        return Some("Project");
+    }
     None
 }
 
@@ -1691,11 +2526,12 @@ fn profiles_json(ui: &UiState, prefs: &ControlSurfacePrefs) -> Vec<Value> {
         })
         .collect();
     vec![
-        json!({"context": "Timeline", "panel": "Timeline", "builtin": true, "mappings": timeline}),
+        json!({"context": "Timeline", "panel": "Timeline", "builtin": true, "mappings": timeline, "commands": TIMELINE_COMMANDS}),
         json!({"context": "MediaBrowser", "panel": "Media Browser", "builtin": true, "mappings": [], "commands": MEDIA_BROWSER_COMMANDS}),
         json!({"context": "Effects", "panel": "Effects", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "VFX", "panel": "", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "Audio", "panel": "Audio Track Mixer", "builtin": true, "mappings": [], "commands": AUDIO_COMMANDS}),
+        json!({"context": "Project", "panel": "Project", "builtin": true, "mappings": [], "commands": PROJECT_COMMANDS}),
     ]
 }
 
@@ -1751,7 +2587,10 @@ fn emit_combo(ui: &mut UiState, combo: Combo) -> Value {
     let control = ControlId::Gesture { id: combo_control_id(&combo) };
     let context = combo.context.clone();
     let command = combo.command.clone();
-    let params = target_params(&command, combo.params.clone(), &ui.target);
+    let params = match target_params(&command, combo.params.clone(), &ui.target) {
+        Ok(params) => params,
+        Err(reason) => return no_target(ui, &command, &context, reason),
+    };
     let value = crate::surface_runtime::with(|surfaces| surfaces.emit_gesture_action(gesture::POINTER_SEAT, control, &command, params, &context));
     ui.runtime.note_dispatched();
     value
@@ -1791,6 +2630,8 @@ fn press_one(
         ui.pending_chord = None;
         ui.gui_owned.clear();
         ui.target = press.target.clone();
+        ui.target_open = false;
+        ui.hud_error.clear();
     }
     if let Some(role) = view.role.map(LogicalRole::index) {
         if gui && !ui.gui_owned.contains(&role) {
@@ -2054,10 +2895,31 @@ fn wheel_claims(ui: &UiState) -> Vec<u8> {
 }
 
 fn combo_warnings(ui: &UiState) -> Vec<Value> {
+    // MG7 E5 (plan 4, 6/14): connected evdev devices whose middle-button emulation is on
+    let emulating: Vec<&String> = ui.evdev.iter().filter(|(_, d)| d.connected && d.middle.active() == Some(true)).map(|(id, _)| id).collect();
     ui.combos
         .iter()
-        .filter_map(|combo| combo_warning(combo).map(|warning| json!({"key": combo_control_id(combo), "context": combo.context, "warning": warning})))
+        .filter_map(|combo| {
+            let base = combo_warning(combo);
+            let left_right = matches!(combo.trigger, Trigger::Rocker | Trigger::Chord) && combo.roles.contains(&0) && combo.roles.contains(&1);
+            let concrete = left_right && !emulating.is_empty() && base.as_deref().is_none_or(|w| w.starts_with("V-14"));
+            let warning = if concrete { Some(middle_emulation_warning(&emulating)) } else { base }?;
+            let mut row = json!({"key": combo_control_id(combo), "context": combo.context, "warning": warning});
+            if concrete && let Some(obj) = row.as_object_mut() {
+                obj.insert("middleEmulation".into(), json!(emulating));
+            }
+            Some(row)
+        })
         .collect()
+}
+
+/// MG7 E5 (plan 4, 6/14): the V-14 text when a mouse's middle emulation is known to be on.
+fn middle_emulation_warning(devices: &[&String]) -> String {
+    let names: Vec<&str> = devices.iter().map(|d| d.as_str()).collect();
+    format!(
+        "V-14: middle-button emulation is active on this mouse ({}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button",
+        names.join(", ")
+    )
 }
 
 /// GUI conflicts of a combination (plan §10 V-12, §11 V-14), in the style of the shortcut
@@ -2101,19 +2963,94 @@ fn wheel_gui_use(context: &str, modifiers: u8) -> &'static str {
     }
 }
 
+/// MG8 [DÖNTÉS 9, t155u]: the HUD error when a binding needs a keyframe target and none is valid.
+pub(crate) const NO_KEYFRAME: &str = "No keyframe under the pointer";
+/// MG9 [DÖNTÉS 11, t159u]: `playhead.set` without a position and no target that gives a time
+/// (nothing under the pointer, a media asset, a catalog effect, or the object is gone).
+pub(crate) const NOTHING_TO_JUMP: &str = "Nothing to jump to under the pointer";
+/// MG9 [DÖNTÉS 6, 11, t159u]: `effects.apply` without an `effect` and no catalog effect under the
+/// pointer.
+pub(crate) const NO_EFFECT: &str = "No effect under the pointer";
+/// MG10 [DÖNTÉS 8, t163u]: `source.open` without an `item` (or `clip`) and no project item under
+/// the pointer (nothing there, a bin, empty space, or the item is gone).
+pub(crate) const NO_PROJECT_ITEM: &str = "No project item under the pointer";
+/// MG8: the feedback status of a gesture that ran nothing because its target is missing.
+pub(crate) const NO_TARGET: &str = "noTarget";
+/// MG8 [DÖNTÉS 4, t155u]: limits of a keyframe target (R2.4).
+const MAX_TARGET_ID: usize = 64;
+const MAX_TARGET_INDEX: u64 = 4_096;
+const MAX_TARGET_TIME: i64 = 1 << 62;
+/// `playhead.set` parameters that name a position; a binding with one runs unchanged.
+const PLAYHEAD_POSITION: [&str; 4] = ["time", "frame", "seconds", "timecode"];
+
 /// MG5 context-aware drag (plan §12): the object under the pointer when the sequence started
-/// fills the parameter the command needs, when the mapping does not set it. Only a media asset
-/// (Media Browser) and a timeline clip are targets so far.
-pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> Value {
+/// fills the parameter the command needs, when the mapping does not set it. A media asset (Media
+/// Browser), a timeline clip and, since MG8, a keyframe (`keyframe`, `trackKeyframe`).
+///
+/// MG8 [DÖNTÉS 4, 5, 9, t155u]: `playhead.set` without a position takes the keyframe's timeline
+/// time (`at`, found by [`resolve_target`]); without a valid keyframe it is `Err(NO_KEYFRAME)` and
+/// nothing is sent. A keyframe on a clip gives that clip to `effects.apply` / `effects.remove`.
+///
+/// MG9 [DÖNTÉS 4, 5, 6, 11, t159u]: `playhead.set` without a position also takes the start of a
+/// transition, a caption or a timeline clip (`at`, found by [`resolve_target`]); without any time
+/// it is `Err(NOTHING_TO_JUMP)` (the keyframe kinds keep `NO_KEYFRAME`). A catalog effect
+/// (`effect`) fills `effects.apply`'s `effect`; the clips come from the selection, as from the
+/// menu. `effects.apply` without an `effect` and without a known effect under the pointer is
+/// `Err(NO_EFFECT)`, except over a clip or a key on a clip, which keep their MG5 / MG8 behaviour
+/// (the clip is filled and the command reports what it lacks).
+///
+/// MG10 [DÖNTÉS 2, 3, 8, t163u]: a project item (`projectItem`, a Project panel row or card)
+/// fills `source.open`'s `item`, when the binding names neither an `item` nor a `clip`; without a
+/// project item that is there it is `Err(NO_PROJECT_ITEM)`. `playhead.set` over a project item has
+/// no time (`Err(NOTHING_TO_JUMP)`).
+pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std::result::Result<Value, &'static str> {
     let kind = target.get("kind").and_then(Value::as_str).unwrap_or("");
+    if command == "playhead.set" {
+        let positioned = match &params {
+            Value::Null => false,
+            Value::Object(obj) => PLAYHEAD_POSITION.iter().any(|key| obj.contains_key(*key)),
+            _ => true,
+        };
+        if positioned {
+            return Ok(params);
+        }
+        return match (kind, target.get("at").and_then(Value::as_i64)) {
+            ("keyframe" | "trackKeyframe" | "transition" | "caption" | "timelineClip", Some(at)) => Ok(fill_param(params, "time", json!(at))),
+            ("keyframe" | "trackKeyframe", None) => Err(NO_KEYFRAME),
+            _ => Err(NOTHING_TO_JUMP),
+        };
+    }
+    if command == "source.open" && params.get("item").is_none() && params.get("clip").is_none() {
+        if kind == "projectItem" && target.get("known").and_then(Value::as_bool) == Some(true) {
+            let Some(item) = target.get("item").cloned() else { return Err(NO_PROJECT_ITEM) };
+            return Ok(fill_param(params, "item", item));
+        }
+        return Err(NO_PROJECT_ITEM);
+    }
+    if command == "effects.apply" && params.get("effect").is_none() {
+        match kind {
+            "timelineClip" | "keyframe" => {}
+            "effect" if target.get("known").and_then(Value::as_bool) == Some(true) => {
+                let Some(effect) = target.get("effect").cloned() else { return Err(NO_EFFECT) };
+                return Ok(fill_param(params, "effect", effect));
+            }
+            _ => return Err(NO_EFFECT),
+        }
+    }
     let (key, value) = match (kind, command) {
         ("mediaAsset", "mediaBrowser.openInSource" | "mediaBrowser.favorite") => ("path", target.get("path").cloned()),
         ("mediaAsset", "mediaBrowser.select" | "mediaBrowser.import") => ("paths", target.get("path").map(|path| json!([path]))),
-        ("timelineClip", "effects.apply") => ("clips", target.get("clip").map(|clip| json!([clip]))),
-        ("timelineClip", "effects.remove") => ("clip", target.get("clip").cloned()),
-        _ => return params,
+        ("timelineClip" | "keyframe", "effects.apply") => ("clips", target.get("clip").map(|clip| json!([clip]))),
+        ("timelineClip" | "keyframe", "effects.remove") => ("clip", target.get("clip").cloned()),
+        // MG8 [DÖNTÉS 7, t155u]: keyframe navigation on the clip under the pointer
+        ("timelineClip" | "keyframe", "playhead.nextKeyframe" | "playhead.prevKeyframe") => ("clip", target.get("clip").cloned()),
+        _ => return Ok(params),
     };
-    let Some(value) = value else { return params };
+    let Some(value) = value else { return Ok(params) };
+    Ok(fill_param(params, key, value))
+}
+
+fn fill_param(params: Value, key: &str, value: Value) -> Value {
     let mut params = match params {
         Value::Null => json!({}),
         Value::Object(_) => params,
@@ -2125,6 +3062,13 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> Val
         obj.insert(key.into(), value);
     }
     params
+}
+
+/// A gesture whose binding needs a keyframe target that is not there: no `surfaceAction`, the
+/// HUD names it (MG8 [DÖNTÉS 9, t155u]).
+fn no_target(ui: &mut UiState, command: &str, context: &str, reason: &str) -> Value {
+    ui.hud_error = reason.to_string();
+    json!({"feedback": {"status": NO_TARGET, "command": command, "context": gesture_context_key(context), "reason": reason}})
 }
 
 fn read_target(value: Option<&Value>) -> Result<Value> {
@@ -2141,8 +3085,172 @@ fn read_target(value: Option<&Value>) -> Result<Value> {
             let clip = value.get("clip").and_then(Value::as_u64).ok_or_else(|| bad("a timeline clip target needs clip"))?;
             Ok(json!({"kind": "timelineClip", "clip": clip}))
         }
-        _ => Err(bad("target kind is mediaAsset or timelineClip")),
+        Some("keyframe") => {
+            only_target_fields(value, &["kind", "clip", "effect", "param", "mask", "mediaTime"])?;
+            let clip = value.get("clip").and_then(Value::as_u64).ok_or_else(|| bad("a keyframe target needs clip"))?;
+            let effect = match value.get("effect") {
+                Some(Value::String(id)) => json!(target_id(id, "effect")?),
+                Some(index) => json!(target_index(index, "effect")?),
+                None => return Err(bad("a keyframe target needs effect")),
+            };
+            let param = target_id(value.get("param").and_then(Value::as_str).ok_or_else(|| bad("a keyframe target needs param"))?, "param")?;
+            let media_time = target_time(value, "mediaTime")?;
+            let mut out = json!({"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media_time});
+            if let Some(mask) = value.get("mask").filter(|mask| !mask.is_null())
+                && let Some(obj) = out.as_object_mut()
+            {
+                obj.insert("mask".into(), json!(target_index(mask, "mask")?));
+            }
+            Ok(out)
+        }
+        Some("trackKeyframe") => {
+            only_target_fields(value, &["kind", "strip", "lane", "time"])?;
+            let strip = target_id(value.get("strip").and_then(Value::as_str).ok_or_else(|| bad("a track keyframe target needs strip"))?, "strip")?;
+            let lane = target_id(value.get("lane").and_then(Value::as_str).ok_or_else(|| bad("a track keyframe target needs lane"))?, "lane")?;
+            let time = target_time(value, "time")?;
+            Ok(json!({"kind": "trackKeyframe", "strip": strip, "lane": lane, "time": time}))
+        }
+        // MG9 [DÖNTÉS 3, t159u]: a transition and a caption by their ids, a catalog effect by its id
+        Some("transition") => {
+            only_target_fields(value, &["kind", "transition"])?;
+            let transition = value.get("transition").and_then(Value::as_u64).ok_or_else(|| bad("a transition target needs transition"))?;
+            Ok(json!({"kind": "transition", "transition": transition}))
+        }
+        Some("caption") => {
+            only_target_fields(value, &["kind", "caption"])?;
+            let caption = value.get("caption").and_then(Value::as_u64).ok_or_else(|| bad("a caption target needs caption"))?;
+            Ok(json!({"kind": "caption", "caption": caption}))
+        }
+        Some("effect") => {
+            only_target_fields(value, &["kind", "effect"])?;
+            let effect = target_id(value.get("effect").and_then(Value::as_str).ok_or_else(|| bad("an effect target needs effect"))?, "effect")?;
+            Ok(json!({"kind": "effect", "effect": effect}))
+        }
+        // MG10 [DÖNTÉS 2, t163u]: a Project panel item by its id
+        Some("projectItem") => {
+            only_target_fields(value, &["kind", "item"])?;
+            let item = value.get("item").and_then(Value::as_u64).ok_or_else(|| bad("a project item target needs item"))?;
+            Ok(json!({"kind": "projectItem", "item": item}))
+        }
+        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect or projectItem")),
     }
+}
+
+/// MG8 [DÖNTÉS 4, t155u]: an unknown field in a keyframe target is an error (MG9: in a transition,
+/// caption or effect target too; MG10: in a project item target).
+fn only_target_fields(value: &Value, allowed: &[&str]) -> Result<()> {
+    let obj = value.as_object().ok_or_else(|| bad("a target is an object"))?;
+    if obj.keys().any(|key| !allowed.contains(&key.as_str())) {
+        return Err(bad("a target has an unknown field"));
+    }
+    Ok(())
+}
+
+/// At most 64 bytes of `[A-Za-z0-9_.-]`.
+fn target_id<'a>(id: &'a str, what: &str) -> Result<&'a str> {
+    if id.is_empty() || id.len() > MAX_TARGET_ID || !id.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-')) {
+        return Err(bad(&format!("target {what} is not usable")));
+    }
+    Ok(id)
+}
+
+fn target_index(value: &Value, what: &str) -> Result<u64> {
+    value.as_u64().filter(|index| *index <= MAX_TARGET_INDEX).ok_or_else(|| bad(&format!("target {what} is an index of at most 4096")))
+}
+
+fn target_time(value: &Value, key: &str) -> Result<i64> {
+    value
+        .get(key)
+        .and_then(Value::as_i64)
+        .filter(|t| t.unsigned_abs() < MAX_TARGET_TIME.unsigned_abs())
+        .ok_or_else(|| bad(&format!("target {key} is a time below 2^62")))
+}
+
+/// MG8 [DÖNTÉS 4, t155u]: the engine, not Qt, finds where a keyframe target is on the timeline.
+/// `at` is the timeline time of the key, or `null` when it is not there (no such clip, effect,
+/// parameter or key, a frame hold or a zero speed; a track lane without a key at `time`).
+///
+/// MG9 [DÖNTÉS 3, 4, 5, t159u]: a transition, a caption and a timeline clip get their timeline
+/// start as `at` (`null` when the object is gone); a catalog effect gets `known` (whether the
+/// catalog has that id).
+///
+/// MG10 [DÖNTÉS 2, t163u]: a project item gets `known` (whether the project has that item; a bin
+/// id or a deleted item is not one).
+fn resolve_target(s: &Session, mut target: Value) -> Value {
+    let at = match target.get("kind").and_then(Value::as_str) {
+        Some("keyframe") => keyframe_time(s, &target),
+        Some("trackKeyframe") => track_keyframe_time(s, &target),
+        Some("transition") => transition_start(s, &target),
+        Some("caption") => caption_start(s, &target),
+        Some("timelineClip") => clip_start(s, &target),
+        Some("effect") => {
+            let known = target.get("effect").and_then(Value::as_str).is_some_and(|id| cfa4_project::find_effect(id).is_some());
+            if let Some(obj) = target.as_object_mut() {
+                obj.insert("known".into(), json!(known));
+            }
+            return target;
+        }
+        Some("projectItem") => {
+            let known = target.get("item").and_then(Value::as_u64).is_some_and(|id| s.project.item(cfa4_project::ItemId(id)).is_some());
+            if let Some(obj) = target.as_object_mut() {
+                obj.insert("known".into(), json!(known));
+            }
+            return target;
+        }
+        _ => return target,
+    };
+    if let Some(obj) = target.as_object_mut() {
+        obj.insert("at".into(), at.map_or(Value::Null, |at| json!(at)));
+    }
+    target
+}
+
+fn keyframe_time(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let (_, item) = q.find_item(cfa4_project::ClipId(target.get("clip")?.as_u64()?))?;
+    let effect = match target.get("effect")? {
+        Value::String(id) => item.effects.iter().find(|effect| &effect.effect == id),
+        index => item.effects.get(usize::try_from(index.as_u64()?).ok()?),
+    }?;
+    let param = target.get("param")?.as_str()?;
+    let param = match target.get("mask").and_then(Value::as_u64) {
+        Some(mask) => effect.masks.get(usize::try_from(mask).ok()?)?.param(param),
+        None => effect.params.get(param),
+    }?;
+    let media = cfa4_time::Tick(target.get("mediaTime")?.as_i64()?);
+    if !param.keyframes.iter().any(|key| key.time == media) {
+        return None;
+    }
+    crate::commands::timeline_time_of(item, media).map(|at| at.0)
+}
+
+/// MG9: the timeline start of a transition on any track.
+fn transition_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let id = cfa4_project::TransitionId(target.get("transition")?.as_u64()?);
+    q.all_tracks().find_map(|track| track.transitions.iter().find(|x| x.id == id)).map(|x| x.start.0)
+}
+
+/// MG9: the timeline start of a caption block.
+fn caption_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    q.find_caption(cfa4_project::ClipId(target.get("caption")?.as_u64()?)).map(|(_, caption)| caption.start.0)
+}
+
+/// MG9 [DÖNTÉS 5, t159u]: the timeline start of a clip (a title is a graphic clip, an audio asset
+/// on the timeline an audio-track clip).
+fn clip_start(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    q.find_item(cfa4_project::ClipId(target.get("clip")?.as_u64()?)).map(|(_, item)| item.start.0)
+}
+
+fn track_keyframe_time(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let strip = crate::mixer::strip_ref(q, target.get("strip")?)?;
+    let time = target.get("time")?.as_i64()?;
+    let track = q.strip(strip)?;
+    let lane = track.lane(target.get("lane")?.as_str()?)?;
+    lane.keyframes.iter().any(|key| key.time.0 == time).then_some(time)
 }
 
 fn wheel_delta(p: &Value, key: &str) -> Result<i32> {
@@ -2575,8 +3683,12 @@ mod tests {
         assert_eq!(view["hud"]["reduced"], true);
         assert_eq!(view["path"], "qt");
         assert_eq!(view["evdev"], "not-opened");
-        assert_eq!(view["evdevRequested"], true);
-        assert!(view["warning"].as_str().unwrap().contains("not opened"));
+        // MG7 E6 [DÖNTÉS, t149u]: the single-device fields are read-only; the rest still applies
+        assert_eq!(view["evdevRequested"], false);
+        assert_eq!(view["evdevDevice"], "");
+        assert_eq!(view["readOnly"], json!(["evdevRequested", "evdevDevice"]));
+        assert_eq!(view["evdevLegacyReadOnly"], true);
+        assert_eq!(view["warning"], "");
         assert_eq!(view["hand"], "left");
         assert_eq!(view["mirror"], true);
         s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
@@ -2668,10 +3780,12 @@ mod tests {
         assert_eq!(view["profiles"][1]["context"], "MediaBrowser");
         assert_eq!(view["profiles"][1]["panel"], "Media Browser");
         assert!(view["profiles"][1]["commands"].as_array().unwrap().iter().any(|row| row == "mediaBrowser.navigate"));
-        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 8);
+        // MG10 [DÖNTÉS 3, t163u]: `source.open` joined the targeted list (8 → 9)
+        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
         assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
         let contexts: Vec<&str> = view["profiles"].as_array().unwrap().iter().filter_map(|row| row["context"].as_str()).collect();
-        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio"]);
+        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row
+        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project"]);
         assert_eq!(module_of("panel.EffectControls"), Some("Effects"));
         assert_eq!(module_of("mixer.strip.A1"), Some("Audio"));
         assert_eq!(canonical_context("vfx"), "VFX");
@@ -3091,15 +4205,16 @@ mod tests {
         let drawn = line(&mut s, 8, 120, "timeline.canvas", false, "editor", t + 4_000_000_000);
         assert_eq!(drawn["injected"]["feedback"]["command"], "playhead.nextEdit");
         assert_eq!(taken()[0]["params"], json!({}));
+        // MG8 [DÖNTÉS 4, t155u]: an incomplete keyframe target is still an error
         assert!(s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": {"kind": "keyframe"}, "from": "editor"})).is_err());
         assert!(
             s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": {"kind": "mediaAsset", "path": "a\nb"}, "from": "editor"})).is_err()
         );
-        assert_eq!(target_params("playback.toggle", Value::Null, &clip), Value::Null);
-        assert_eq!(target_params("mediaBrowser.import", json!({"bin": 3}), &asset), json!({"bin": 3, "paths": ["/media/a.mov"]}));
-        assert_eq!(target_params("mediaBrowser.select", Value::Null, &asset), json!({"paths": ["/media/a.mov"]}));
-        assert_eq!(target_params("effects.remove", json!({"index": 0}), &clip), json!({"index": 0, "clip": 42}));
-        assert_eq!(target_params("mediaBrowser.navigate", Value::Null, &asset), Value::Null);
+        assert_eq!(target_params("playback.toggle", Value::Null, &clip), Ok(Value::Null));
+        assert_eq!(target_params("mediaBrowser.import", json!({"bin": 3}), &asset), Ok(json!({"bin": 3, "paths": ["/media/a.mov"]})));
+        assert_eq!(target_params("mediaBrowser.select", Value::Null, &asset), Ok(json!({"paths": ["/media/a.mov"]})));
+        assert_eq!(target_params("effects.remove", json!({"index": 0}), &clip), Ok(json!({"index": 0, "clip": 42})));
+        assert_eq!(target_params("mediaBrowser.navigate", Value::Null, &asset), Ok(Value::Null));
     }
 
     #[test]
@@ -3530,5 +4645,1074 @@ mod tests {
             assert_eq!(reply["injected"]["feedback"]["command"], "playback.toggle", "origin ({ox}, {oy})");
         }
         assert_eq!(taken_commands(), ["playback.toggle", "playback.toggle", "playback.toggle"]);
+    }
+}
+
+/// MG7 E4 (plan 3.6, 3.7, 3.9, 9.3, 9.4): the evdev path into the recogniser.
+#[cfg(test)]
+mod mg7_tests {
+    use super::*;
+
+    const DEV: &str = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+    const SIDE: u16 = 0x113;
+    const T0: u64 = 50_000_000_000;
+
+    fn s_new() -> Session {
+        crate::surface_runtime::reset();
+        reset();
+        Session::default()
+    }
+
+    fn q(s: &mut Session, body: Value) -> Value {
+        s.execute("surface.gesture.sample", body).unwrap()
+    }
+
+    fn ev(s: &Session, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, DEV, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    fn actions() -> Vec<String> {
+        crate::surface_runtime::with(|rt| rt.take_events())
+            .iter()
+            .filter(|e| e["event"] == "surfaceAction")
+            .filter_map(|e| e["command"].as_str().map(str::to_string))
+            .collect()
+    }
+
+    /// Learn pairs BTN_SIDE with Qt 8 (Qt first, evdev 3 ms later), maps a stroke and arms.
+    fn paired() -> Session {
+        let mut s = s_new();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        q(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        q(&mut s, json!({"op": "release", "code": 8, "tNs": 1_100_000_000u64}));
+        ev(&s, SIDE, false, 1_100_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playback.toggle", "context": "Timeline"})).unwrap();
+        let _ = actions();
+        s
+    }
+
+    fn moves(s: &mut Session, t: u64) {
+        for step in 1..=8u64 {
+            q(s, json!({"op": "move", "x": 15 * step, "y": 0, "tNs": t + 20_000_000 * step, "from": "window", "widget": "timeline.canvas"}));
+        }
+    }
+
+    #[test]
+    fn learn_pairs_the_evdev_button_with_its_qt_copy_and_dispatches_nothing() {
+        let s = paired();
+        let view = with_ui(|ui| evdev_json(ui));
+        let dev = &view["devices"][0];
+        assert_eq!(dev["device"], DEV);
+        assert_eq!(dev["learned"], json!([SIDE]));
+        assert_eq!(dev["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(dev["pairSamples"], json!([-3.0]), "d = t_qt − t_ev");
+        assert_eq!(evdev_gate(DEV), Some((false, [SIDE].into())));
+        drop(s);
+    }
+
+    /// AC-09: an evdev button with no Qt copy becomes an evdev-only learned button; Learn runs
+    /// nothing.
+    #[test]
+    fn ac09_an_unpaired_evdev_button_is_learned_and_nothing_runs() {
+        let mut s = s_new();
+        evdev_set_device(DEV, true);
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true, "armed": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        assert_eq!(evdev_gate(DEV), Some((true, Default::default())), "Learn opens the gate");
+        ev(&s, 0x118, true, T0);
+        evdev_tick(&s, T0 + 60_000_000).unwrap();
+        let learned = with_ui(|ui| ui.runtime.learned_table());
+        assert!(learned.contains(&(gesture_evdev::evdev_only_code(0x118), 0)), "{learned:?}");
+        let view = with_ui(|ui| evdev_json(ui));
+        assert_eq!(view["devices"][0]["pairs"], json!([]));
+        assert_eq!(view["last"]["duplicate"], "unpaired");
+        assert!(actions().is_empty());
+    }
+
+    /// AC-04 / V-10 (decision 6/6): fail-closed until `activate`; `focus` closes again.
+    #[test]
+    fn ac04_v10_evdev_counts_only_while_the_window_is_active() {
+        let mut s = paired();
+        assert_eq!(ev(&s, SIDE, true, T0), Value::Null, "no activate yet");
+        assert_eq!(ev(&s, SIDE, false, T0 + 1), Value::Null);
+        assert_eq!(with_ui(|ui| ui.evdev_dropped), 1);
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        let press = ev(&s, SIDE, true, T0 + 1_000_000);
+        assert_eq!(press["button"]["path"], "evdev");
+        assert_eq!(press["button"]["evdevName"], "BTN_SIDE");
+        assert_eq!(press["button"]["pairedQt"], 8);
+        assert_eq!(press["button"]["readLagMs"], json!(2.0));
+        moves(&mut s, T0 + 1_000_000);
+        let release = ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(release["injected"]["feedback"]["command"], "playback.toggle");
+        assert_eq!(actions(), ["playback.toggle"]);
+        q(&mut s, json!({"op": "focus", "from": "window"}));
+        assert_eq!(ev(&s, SIDE, true, T0 + 1_000_000_000), Value::Null, "focus lost: closed again");
+        assert!(actions().is_empty());
+    }
+
+    /// V-11 (6/8, 6/20): one button, one source. Evdev first: the Qt copy only moves.
+    #[test]
+    fn v11_the_qt_copy_of_an_evdev_press_is_absorbed() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, true, T0 + 1_000_000);
+        let copy = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0 + 4_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(copy["duplicate"], "absorbed");
+        assert_eq!(copy["evdevButton"]["deltaMs"], json!(3.0));
+        moves(&mut s, T0 + 4_000_000);
+        let qt_up = q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(qt_up["duplicate"], "absorbed");
+        ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(actions(), ["playback.toggle"], "one command, not two");
+        assert_eq!(with_ui(|ui| ui.evdev["evdev:3:046d:c08b:s:ABC:i0:mouse"].window.len()), 2, "the copy added a sample");
+    }
+
+    /// 9.4 M1: Qt first, then evdev within w: the held Qt press is the copy.
+    #[test]
+    fn a_qt_press_that_comes_first_waits_and_is_absorbed() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let held = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}));
+        assert_eq!(held["held"], true);
+        let press = ev(&s, SIDE, true, T0 + 5_000_000);
+        assert_eq!(press["button"]["duplicate"], "absorbed");
+        assert_eq!(press["button"]["deltaMs"], json!(-5.0));
+        moves(&mut s, T0 + 5_000_000);
+        q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, T0 + 200_000_000);
+        assert_eq!(actions(), ["playback.toggle"]);
+    }
+
+    /// 9.4 M1: no evdev press (another mouse, or KWin): the Qt press goes the Qt way after at
+    /// most w, with its own time stamp, not lost.
+    #[test]
+    fn a_qt_press_without_an_evdev_press_goes_the_qt_way_after_the_window() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        assert_eq!(q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window", "widget": "timeline.canvas"}))["held"], true);
+        evdev_tick(&s, T0 + 49_000_000).unwrap();
+        assert!(with_ui(|ui| !ui.runtime.is_pressed(8)), "not before w (50 ms)");
+        evdev_tick(&s, T0 + 50_000_000).unwrap();
+        assert!(with_ui(|ui| ui.runtime.is_pressed(8)), "after w: the Qt path");
+        moves(&mut s, T0);
+        let up = q(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": T0 + 200_000_000, "from": "window", "widget": "timeline.canvas"}));
+        assert!(up.get("duplicate").is_none());
+        assert_eq!(actions(), ["playback.toggle"]);
+    }
+
+    /// D8 and plan 3.2: evdev left/right/middle and unlearned keyboard-node codes do nothing;
+    /// a switched-off device is not read; a device that is not connected absorbs nothing.
+    #[test]
+    fn evdev_gives_only_learned_extra_buttons() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        assert_eq!(ev(&s, gesture_evdev::BTN_LEFT, true, T0), Value::Null);
+        assert_eq!(ev(&s, gesture_evdev::BTN_RIGHT, true, T0), Value::Null);
+        evdev_present(&[(DEV.to_string(), true)]);
+        assert_eq!(ev(&s, 0x1e, true, T0), Value::Null, "keyboard-like node: KEY_A was not learned");
+        evdev_set_device(DEV, false);
+        assert_eq!(evdev_wanted(), Vec::<String>::new());
+        assert_eq!(ev(&s, SIDE, true, T0), Value::Null);
+        evdev_set_device(DEV, true);
+        evdev_present(&[]);
+        let plain = q(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": T0, "from": "window"}));
+        assert!(plain.get("held").is_none(), "an unplugged device holds no Qt press");
+        assert!(actions().is_empty());
+        assert!(!evdev_set_device("evdev:other", true) || with_ui(|ui| ui.evdev.len()) <= gesture_evdev::MAX_DEVICES);
+    }
+
+    /// Focus lost with an evdev button down: released with no command, nothing stays held.
+    #[test]
+    fn focus_loss_releases_evdev_buttons() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        ev(&s, SIDE, true, T0);
+        assert!(with_ui(|ui| ui.runtime.is_pressed(8)));
+        q(&mut s, json!({"op": "focus", "from": "window"}));
+        assert!(with_ui(|ui| !ui.runtime.is_pressed(8) && ui.evdev_down.is_empty()));
+        assert_eq!(ev(&s, SIDE, false, T0 + 1), Value::Null, "its late release is ignored");
+        assert!(actions().is_empty());
+    }
+
+    /// AC-05 S1 (3.9, decision 6/11): evdev release → `surfaceAction`, p95 ≤ 10 ms on the box
+    /// (synthetic; the reference machine runs the same test, P11).
+    #[test]
+    fn mg7_evdev_release_to_surface_action_p95_stays_within_the_bound() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let mut micros: Vec<u128> = Vec::new();
+        for round in 0..400u64 {
+            let t = 100_000_000_000 + round * 1_000_000_000;
+            q(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+            ev(&s, SIDE, true, t + 1_000_000);
+            moves(&mut s, t + 1_000_000);
+            let start = Instant::now();
+            let reply = ev(&s, SIDE, false, t + 200_000_000);
+            micros.push(start.elapsed().as_micros());
+            assert_eq!(reply["injected"]["feedback"]["command"], "playback.toggle");
+        }
+        assert_eq!(actions().len(), 400);
+        micros.sort_unstable();
+        let p95 = micros[micros.len() * 95 / 100 - 1];
+        eprintln!("MG7 engine evdev release→surfaceAction: median {} µs, p95 {} µs, max {} µs (n=400)", micros[200], p95, micros[399]);
+        assert!(p95 <= 10_000, "p95 {p95} µs");
+    }
+    // ---- MG7 E5: handedness on evdev and V-14 (plan chapter 4; D11, 6/14, 6/15, 6/23) ----
+
+    const L: u16 = gesture_evdev::BTN_LEFT;
+    const R: u16 = gesture_evdev::BTN_RIGHT;
+    const MS: u64 = 1_000_000;
+
+    fn learning() -> Session {
+        let mut s = s_new();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true, "armed": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        s
+    }
+
+    fn hand() -> Value {
+        with_ui(|ui| ui.evdev.get(DEV).map(|d| d.hand.to_json()).unwrap_or(Value::Null))
+    }
+
+    /// 8.4/4 (b), AC-18 (1) through the engine: the calibrating Learn sees the same press on
+    /// both paths and finds the swap, for both system settings and both orders; the evdev role
+    /// then equals the Qt role. `BTN_LEFT/RIGHT` are never learned or paired and run nothing (D8).
+    #[test]
+    fn e5_ac18_learn_calibrates_the_swap_and_both_paths_agree() {
+        let mut s = learning();
+        // right-handed system, Qt first: physical left = Qt Left
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0}));
+        let press = ev(&s, L, true, T0 + 2 * MS);
+        assert_eq!(press["evdevPath"]["last"]["evdevName"], "BTN_LEFT");
+        assert_eq!(press["evdevPath"]["last"]["logicalRole"], "unknown", "V-34: applies after the release");
+        assert_eq!((hand()["calibrated"].clone(), hand()["pending"].clone()), (json!(false), json!(true)));
+        ev(&s, L, false, T0 + 90 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(false), json!("calibration")));
+        let again = ev(&s, L, true, T0 + 200 * MS);
+        assert_eq!(again["evdevPath"]["last"]["logicalRole"], "primary", "Button Learn shows physical → logical (V-30)");
+        ev(&s, L, false, T0 + 250 * MS);
+        // the physical right button soon after: the used Qt Left press is not taken again
+        ev(&s, R, true, T0 + 300 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 303 * MS}));
+        ev(&s, R, false, T0 + 380 * MS);
+        q(&mut s, json!({"op": "release", "code": 2, "tNs": T0 + 380 * MS}));
+        assert_eq!((hand()["swap"].clone(), hand()["calibrated"].clone()), (json!(false), json!(false)), "no cross pairing");
+        // an unanswered evdev left press, then a Qt Right more than w + 50 ms later: no pair
+        ev(&s, L, true, T0 + 500 * MS);
+        ev(&s, L, false, T0 + 530 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 601 * MS}));
+        assert_eq!(hand()["calibrated"], json!(false), "beyond the calibration tolerance");
+        q(&mut s, json!({"op": "release", "code": 1, "tNs": T0 + 90 * MS}));
+        // the user switches the system to left-handed; evdev first: physical left = Qt Right
+        let t1 = T0 + 1_000 * MS;
+        ev(&s, L, true, t1);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": t1 + 3 * MS}));
+        assert_eq!(hand()["calibrated"], json!(true));
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(false), json!(true)), "V-34: held, the old mapping stays");
+        ev(&s, L, false, t1 + 80 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(true), json!(false)), "released: the new mapping");
+        q(&mut s, json!({"op": "release", "code": 2, "tNs": t1 + 80 * MS}));
+        let roles = with_ui(|ui| {
+            let d = &ui.evdev[DEV];
+            (d.role(L), d.role(R), gesture_evdev::qt_role(2), gesture_evdev::qt_role(1))
+        });
+        assert_eq!((roles.0, roles.1), (roles.2, roles.3), "physical left → Qt Right → secondary on both paths");
+        assert_eq!(roles.0, gesture_evdev::Role::Secondary);
+        let dev = with_ui(|ui| evdev_json(ui))["devices"][0].clone();
+        assert_eq!((dev["learned"].clone(), dev["pairs"].clone()), (json!([]), json!([])), "D8: never learned or paired");
+        assert_eq!(dev["hand"]["follow"], "left", "hand: follow → left");
+        assert!(actions().is_empty(), "Learn runs nothing");
+    }
+
+    /// D8: outside the calibrating Learn evdev left/right/middle do nothing, but the held state
+    /// is kept so a swap change still waits for the release (V-34).
+    #[test]
+    fn e5_outside_learn_left_right_stay_dropped_and_v34_waits() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), left_handed: Some(false), hand_origin: "kde-device".into(), ..DesktopInfo::default() }]);
+        assert_eq!(hand()["swap"], json!(false));
+        assert_eq!(ev(&s, R, true, T0), Value::Null);
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), left_handed: Some(true), hand_origin: "kde-device".into(), ..DesktopInfo::default() }]);
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(false), json!(true)), "a button is held");
+        assert_eq!(ev(&s, R, false, T0 + 50 * MS), Value::Null);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(true), json!("desktop")));
+        assert!(actions().is_empty());
+    }
+
+    /// 8.4/4: (a) the user's setting, (b) the calibration, (c) the desktop; disagreement is
+    /// shown (V-30). Unknown devices are not created by desktop values.
+    #[test]
+    fn e5_the_three_levels_and_a_conflict() {
+        let mut s = learning();
+        assert_eq!(hand()["swap"], Value::Null, "nothing known: unknown");
+        evdev_desktop(&[
+            DesktopInfo { device: DEV.into(), left_handed: Some(true), hand_origin: "kde-device".into(), ..DesktopInfo::default() },
+            DesktopInfo { device: "evdev:other".into(), left_handed: Some(true), ..DesktopInfo::default() },
+        ]);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone(), hand()["desktopOrigin"].clone()), (json!(true), json!("desktop"), json!("kde-device")));
+        assert!(with_ui(|ui| !ui.evdev.contains_key("evdev:other")));
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0}));
+        ev(&s, L, true, T0 + MS);
+        ev(&s, L, false, T0 + 50 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone(), hand()["conflict"].clone()), (json!(false), json!("calibration"), json!(true)));
+        assert!(evdev_set_swap(DEV, Some(true)));
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(true), json!("manual")));
+        assert!(evdev_set_swap(DEV, None));
+        assert_eq!(hand()["source"], "calibration");
+        assert!(!evdev_set_swap("evdev:other", Some(true)), "unknown device");
+    }
+
+    /// V-14 (6/14): the Learn probe finds middle emulation (one Qt Middle for left+right) and
+    /// the rocker/two-button warning becomes concrete; without emulation the old text stays
+    /// and a two-button chord has no warning. Levels 1 and 2 come from the desktop values.
+    #[test]
+    fn e5_v14_probe_and_the_concrete_warning() {
+        let mut s = learning();
+        ev(&s, L, true, T0);
+        ev(&s, R, true, T0 + 12 * MS);
+        q(&mut s, json!({"op": "press", "code": 4, "tNs": T0 + 13 * MS}));
+        ev(&s, L, false, T0 + 100 * MS);
+        ev(&s, R, false, T0 + 100 * MS);
+        q(&mut s, json!({"op": "release", "code": 4, "tNs": T0 + 100 * MS}));
+        let middle = with_ui(|ui| ui.evdev[DEV].middle.to_json());
+        assert_eq!((middle["probe"].clone(), middle["active"].clone()), (json!(true), json!(true)));
+        assert_eq!(hand()["calibrated"], Value::Null, "a left+right try is no calibration");
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "rocker", "roles": [0, 1], "command": "playback.stop"})).unwrap();
+        let view = s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "chord", "roles": [0, 1], "command": "playback.toggle"})).unwrap();
+        let rows = view["comboWarnings"].as_array().cloned().unwrap_or_default();
+        assert_eq!(rows.len(), 2, "{rows:?}");
+        for row in &rows {
+            assert!(row["warning"].as_str().unwrap().contains("active on this mouse"), "{row}");
+            assert_eq!(row["middleEmulation"], json!([DEV]));
+        }
+        assert!(actions().is_empty());
+        // without emulation: Qt Left and Right; the old V-14 text, no chord warning
+        let mut s = learning();
+        ev(&s, L, true, T0);
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0 + MS}));
+        ev(&s, R, true, T0 + 12 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 13 * MS}));
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].middle.probe), Some(false));
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "rocker", "roles": [0, 1], "command": "playback.stop"})).unwrap();
+        let view = s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "chord", "roles": [0, 1], "command": "playback.toggle"})).unwrap();
+        let rows = view["comboWarnings"].as_array().cloned().unwrap_or_default();
+        assert_eq!(rows.len(), 1, "{rows:?}");
+        assert!(rows[0]["warning"].as_str().unwrap().starts_with("V-14: the system's middle-button emulation can turn"));
+        assert!(rows[0].get("middleEmulation").is_none());
+        // levels 1 and 2: the sysfs and desktop values make it active as well
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), middle_forced: true, ..DesktopInfo::default() }]);
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].middle.active()), Some(true));
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        assert!(view["comboWarnings"].as_array().unwrap().iter().all(|row| row["middleEmulation"] == json!([DEV])));
+        evdev_present(&[]);
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        assert_eq!(view["comboWarnings"].as_array().unwrap().len(), 1, "an unplugged mouse does not warn");
+    }
+
+    // ---- MG7 E6: per-device profile (3.8, AC-11, GDR-18), evdevDevices, t149u ----
+
+    const DEV2: &str = "evdev:3:1532:0084:s:XYZ:i0:mouse";
+
+    fn ev_on(s: &Session, device: &str, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, device, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    /// Two synthetic mice, both with BTN_SIDE paired to Qt 8; the seat maps
+    /// `direction.right` → `playback.toggle`, the first mouse's own profile → `playhead.start`.
+    fn two_mice() -> Session {
+        let mut s = s_new();
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true})).unwrap();
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV2, "enabled": true})).unwrap();
+        evdev_present(&[(DEV.to_string(), false), (DEV2.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        for (i, device) in [DEV, DEV2].into_iter().enumerate() {
+            let t = 1_000_000_000 + 500_000_000 * i as u64;
+            q(&mut s, json!({"op": "press", "code": 8, "tNs": t}));
+            ev_on(&s, device, SIDE, true, t + 3_000_000);
+            q(&mut s, json!({"op": "release", "code": 8, "tNs": t + 100_000_000}));
+            ev_on(&s, device, SIDE, false, t + 100_000_000);
+        }
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playback.toggle", "context": "Timeline"})).unwrap();
+        s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playhead.start", "context": "Timeline", "device": DEV}))
+            .unwrap();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        let _ = actions();
+        s
+    }
+
+    fn stroke_on(s: &mut Session, device: &str, t: u64) -> Vec<String> {
+        q(s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+        ev_on(s, device, SIDE, true, t + 1_000_000);
+        moves(s, t + 1_000_000);
+        ev_on(s, device, SIDE, false, t + 200_000_000);
+        evdev_tick(s, t + 400_000_000).unwrap();
+        actions()
+    }
+
+    /// AC-11 / GDR-18 (3.8, decision 6/10): two synthetic devices, separate profiles; the
+    /// device of the first evdev press chooses the profile until the gesture ends.
+    #[test]
+    fn ac11_two_synthetic_devices_use_their_own_profiles() {
+        let mut s = two_mice();
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playhead.start"], "the first mouse's own profile");
+        assert_eq!(stroke_on(&mut s, DEV2, T0 + 1_000_000_000), ["playback.toggle"], "no own profile: the seat's");
+        assert_eq!(stroke_on(&mut s, DEV, T0 + 2_000_000_000), ["playhead.start"]);
+        assert_eq!(with_ui(|ui| ui.active_device.clone()), "", "cleared once nothing is held");
+        // the preferences are not changed: the seat keeps its own binding, no evdev entry appears
+        let prefs = &s.prefs.control_surfaces;
+        assert_eq!(prefs.gesture_binding(gesture::POINTER_SEAT, "direction.right", "Timeline").map(|b| b.command.as_str()), Some("playback.toggle"));
+        assert!(prefs.devices.iter().all(|d| !d.device.starts_with("evdev:")));
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["ownProfile"], true);
+        assert_eq!(dev["driver"], "evdev-pointer");
+        assert_eq!(dev["profileBindings"], json!([{"id": "direction.right", "context": "Timeline", "command": "playhead.start"}]));
+    }
+
+    /// GDR-18: the device-specific profile exists only on the evdev path; the Qt path (no
+    /// device) always uses `pointer:seat`, also right after an evdev gesture.
+    #[test]
+    fn gdr18_the_qt_path_keeps_the_seat_profile() {
+        let mut s = two_mice();
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playhead.start"]);
+        let prefs = s.prefs.control_surfaces.clone();
+        let used = with_ui(|ui| {
+            assert!(ui.active_device.is_empty());
+            device_prefs(&prefs, ui)
+        });
+        assert_eq!(used, prefs, "no active device: the seat's profile, unchanged");
+        with_ui(|ui| ui.active_device = DEV.to_string());
+        let used = with_ui(|ui| device_prefs(&prefs, ui));
+        assert_eq!(used.gesture_binding(gesture::POINTER_SEAT, "direction.right", "Timeline").map(|b| b.command.as_str()), Some("playhead.start"));
+        with_ui(|ui| ui.active_device.clear());
+    }
+
+    /// A per-device remove only touches that device; the seat's built-in suppressions stay.
+    #[test]
+    fn a_device_mapping_never_changes_the_seat() {
+        let mut s = two_mice();
+        let err = s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.left", "command": "playback.stop", "device": "event5"}));
+        assert!(err.is_err(), "only an evdev device id");
+        let err = s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.left", "command": "edit.delete", "device": DEV}));
+        assert!(err.is_err(), "the gesture command rule holds on a device too");
+        s.execute("surface.gesture.map", json!({"op": "remove", "id": "direction.up", "device": DEV})).unwrap();
+        assert!(with_ui(|ui| ui.suppressed.is_empty()), "no seat suppression from a device remove");
+        s.execute("surface.gesture.map", json!({"op": "remove", "id": "direction.right", "context": "Timeline", "device": DEV})).unwrap();
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].profile.clone()), None, "an empty profile falls back to the seat");
+        assert_eq!(stroke_on(&mut s, DEV, T0), ["playback.toggle"]);
+    }
+
+    /// t149u (1): the per-device command; switching off forgets nothing (9.2 R6); the manual
+    /// swap is the 8.4/4 (a) level.
+    #[test]
+    fn t149u_the_per_device_command_switches_and_sets_the_swap() {
+        let mut s = two_mice();
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": "pointer:seat", "enabled": true})).is_err());
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": DEV})).is_err(), "nothing to change");
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "swap": "maybe"})).is_err());
+        let view = s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": false})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["enabled"], false);
+        assert_eq!(dev["learned"], json!([SIDE]), "switching off forgets nothing");
+        assert_eq!(dev["ownProfile"], true);
+        assert!(stroke_on(&mut s, DEV, T0).is_empty(), "a switched-off device runs nothing");
+        let view = s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true, "swap": "swaps"})).unwrap();
+        let dev = view["evdevPath"]["devices"].as_array().unwrap().iter().find(|d| d["device"] == DEV).unwrap().clone();
+        assert_eq!(dev["hand"]["manual"], true);
+        assert_eq!(dev["hand"]["source"], "manual");
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "swap": "auto"})).unwrap();
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].hand.manual), None);
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": "evdev:3:0000:0000:s:NEW:i0:mouse", "swap": "keeps"})).is_err(), "unknown device");
+    }
+
+    /// t149u (1): `evdevRequested`/`evdevDevice` are read-only: `configure` ignores them and
+    /// says so, an old sidecar still loads them, and the save writes them back unchanged.
+    #[test]
+    fn t149u_the_old_single_device_fields_are_read_only() {
+        let mut s = s_new();
+        let old = json!({"format": "cfa4-gesture-ui", "version": 1, "evdevRequested": true, "evdevDevice": "event5"});
+        with_ui(|ui| apply_sidecar_to(ui, &old)).unwrap();
+        let view = s.execute("surface.gesture.configure", json!({"evdevRequested": false, "evdevDevice": "event9"})).unwrap();
+        assert_eq!(view["evdevRequested"], true);
+        assert_eq!(view["evdevDevice"], "event5");
+        assert_eq!(view["readOnly"], json!(["evdevRequested", "evdevDevice"]));
+        assert!(view["warning"].as_str().unwrap().contains("not opened"));
+        let plain = s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        assert!(plain.get("readOnly").is_none());
+        let saved = with_ui(|ui| sidecar_of(ui));
+        assert_eq!(saved["evdevRequested"], true);
+        assert_eq!(saved["evdevDevice"], "event5");
+        assert_eq!(saved["evdevDevices"], json!([]));
+    }
+
+    /// 3.8 / 9.3: `evdevDevices` is stored at Learn end and read back by a new process; what the
+    /// scan knows is not stored; a sidecar without the field changes nothing.
+    #[test]
+    fn evdev_devices_are_stored_and_read_back() {
+        let dir = crate::media_test_util::tmp_dir("gesture-mg7-e6-sidecar");
+        let prefs_path = dir.join("preferences.json");
+        crate::surface_runtime::reset();
+        reset();
+        let mut s = Session { prefs_path: Some(prefs_path.clone()), ..Session::default() };
+        s.execute("surface.gesture.evdevDevice", json!({"device": DEV, "enabled": true, "swap": "keeps"})).unwrap();
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        q(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "end"})).unwrap();
+        let sidecar = crate::surface_profile::dir_for(&dir).join(SIDECAR);
+        let saved: Value = serde_json::from_slice(&std::fs::read(&sidecar).unwrap()).unwrap();
+        let row = &saved["evdevDevices"][0];
+        assert_eq!(row["device"], DEV);
+        assert_eq!(row["enabled"], true);
+        assert_eq!(row["learned"], json!([SIDE]));
+        assert_eq!(row["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(row["pairSamples"], json!([-3.0]));
+        assert_eq!(row["pairWindowMs"], json!(50.0));
+        assert_eq!(row["manualSwap"], false);
+        assert_eq!(row["driver"], "evdev-pointer");
+        assert!(row.get("connected").is_none() && row.get("keyboardLike").is_none(), "the scan's values are not stored");
+
+        crate::surface_runtime::reset();
+        reset();
+        let mut again = Session { prefs_path: Some(prefs_path), ..Session::default() };
+        assert!(evdev_wanted().is_empty());
+        evdev_load(&again);
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()], "the lane's first scan already wants it");
+        let view = again.execute("surface.gesture.inspect", json!({})).unwrap();
+        let dev = &view["evdevPath"]["devices"][0];
+        assert_eq!(dev["device"], DEV);
+        assert_eq!(dev["enabled"], true);
+        assert_eq!(dev["connected"], false, "until the next scan");
+        assert_eq!(dev["pairs"], json!([{"evdevCode": SIDE, "qt": 8}]));
+        assert_eq!(dev["hand"]["manual"], false);
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()]);
+
+        // a file without the field (an older build) leaves the known devices alone
+        let mut old = saved.clone();
+        old.as_object_mut().unwrap().remove("evdevDevices");
+        with_ui(|ui| apply_sidecar_to(ui, &old)).unwrap();
+        assert_eq!(evdev_wanted(), vec![DEV.to_string()]);
+    }
+
+    /// Hostile `evdevDevices` rows: bad ids, codes and pairs are skipped, lists stay bounded,
+    /// a profile keeps only allowed gesture bindings; the scan's values survive a reload.
+    #[test]
+    fn hostile_evdev_devices_rows_are_bounded() {
+        let _s = s_new();
+        evdev_set_device(DEV, true);
+        evdev_present(&[(DEV.to_string(), true)]);
+        let many: Vec<u64> = (0x100..0x100 + 100).collect();
+        let binding = |id: &str, command: &str| Binding {
+            control: ControlId::Gesture { id: id.into() },
+            command: command.into(),
+            params: Value::Null,
+            context: "global".into(),
+        };
+        let profile = serde_json::to_value(DeviceSetting {
+            device: "pointer:seat".into(),
+            enabled: false,
+            bindings: vec![binding("direction.right", "playback.toggle"), binding("direction.left", "edit.delete")],
+            ..DeviceSetting::default()
+        })
+        .unwrap();
+        let mut rows = vec![
+            json!({"device": "event5", "enabled": true}),
+            json!({"device": "evdev:", "enabled": true}),
+            json!({"device": format!("evdev:{}", "a".repeat(300)), "enabled": true}),
+            json!({"device": "evdev:bad\nid", "enabled": true}),
+            json!({"device": DEV, "enabled": true, "learned": many, "pairs": [{"evdevCode": 0x113, "qt": 0}, {"evdevCode": 0x400, "qt": 8}, {"evdevCode": 0x114, "qt": 16}],
+                   "pairSamples": [1.0, "x", 1e9], "manualSwap": "yes",
+                   "profile": profile}),
+            json!({"device": DEV, "enabled": false}),
+        ];
+        for i in 0..40 {
+            rows.push(json!({"device": format!("evdev:3:0000:{i:04x}:s:N:i0:mouse"), "enabled": false}));
+        }
+        with_ui(|ui| apply_sidecar_to(ui, &json!({"evdevDevices": rows}))).unwrap();
+        with_ui(|ui| {
+            assert_eq!(ui.evdev.len(), gesture_evdev::MAX_DEVICES);
+            let d = &ui.evdev[DEV];
+            assert!(d.enabled, "the first row of an id wins");
+            assert!(d.connected && d.keyboard_like, "the scan's values stay");
+            assert_eq!(d.learned.len(), gesture_evdev::MAX_CODES);
+            assert_eq!(d.pairs, [(0x114, 16)].into());
+            assert_eq!(d.window.len(), 1);
+            assert_eq!(d.hand.manual, None);
+            let own = d.profile.as_ref().expect("the allowed binding stays");
+            assert_eq!(own.device, DEV);
+            assert_eq!(own.bindings.len(), 1);
+            assert_eq!(own.bindings[0].command, "playback.toggle");
+        });
+    }
+
+    /// E7, plan 9.2 R3: the take-over moves the settings to the new id; never while the old
+    /// device is plugged in.
+    #[test]
+    fn r3_take_over_moves_the_settings_to_the_new_port() {
+        let mut s = two_mice();
+        let new = "evdev:3:046d:c08b:p:0000%3A00%3A14.0-3:i0:mouse";
+        let err = s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV}));
+        assert!(err.is_err(), "the old one is still plugged in");
+        evdev_present(&[(DEV2.to_string(), false), (new.to_string(), false)]);
+        s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV})).unwrap();
+        let known = evdev_known();
+        assert!(known.iter().all(|(id, _, _)| id != DEV), "{known:?}");
+        with_ui(|ui| {
+            let d = &ui.evdev[new];
+            assert!(d.enabled);
+            assert_eq!(d.pairs, [(SIDE, 8)].into());
+            assert!(d.profile.is_some(), "the own profile moves too");
+        });
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": new})).is_err());
+        assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV})).is_err(), "nothing left to take");
+    }
+}
+
+/// MG10 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, F1): the Project panel item target.
+#[cfg(test)]
+#[path = "gesture_ui_mg10_tests.rs"]
+mod mg10_tests;
+/// MG9 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, F1): transition, caption and catalog
+/// effect targets, in their own file (plan 5.2/6: no existing code is moved).
+#[cfg(test)]
+#[path = "gesture_ui_mg9_tests.rs"]
+mod mg9_tests;
+
+/// MG8 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, F1): keyframe targets.
+#[cfg(test)]
+mod mg8_tests {
+    use super::*;
+
+    const DEV: &str = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+    const SIDE: u16 = 0x113;
+
+    fn session() -> Session {
+        crate::surface_runtime::reset();
+        reset();
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "tNs": 1_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "press", "code": 16, "tNs": 2_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "tNs": 3_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 16, "tNs": 4_000, "from": "editor"})).unwrap();
+        let _ = taken();
+        s
+    }
+
+    fn taken() -> Vec<Value> {
+        crate::surface_runtime::with(|rt| rt.take_events())
+    }
+
+    fn actions(events: &[Value]) -> Vec<(String, Value)> {
+        events
+            .iter()
+            .filter(|event| event["event"] == "surfaceAction")
+            .map(|event| (event["command"].as_str().unwrap_or("").to_string(), event["params"].clone()))
+            .collect()
+    }
+
+    fn map(s: &mut Session, context: &str, command: &str, params: Value) {
+        let mut body = json!({"op": "set", "id": "direction.right", "command": command, "context": context});
+        if !params.is_null() {
+            body["params"] = params;
+        }
+        s.execute("surface.gesture.map", body).unwrap();
+    }
+
+    /// A rightward stroke of the first side button that starts over `target`; the release reply.
+    fn drag(s: &mut Session, t: u64, widget: &str, target: &Value) -> Value {
+        let mut press = json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t, "widget": widget, "from": "editor"});
+        if !target.is_null() {
+            press["target"] = target.clone();
+        }
+        s.execute("surface.gesture.sample", press).unwrap();
+        for step in 1..=3u64 {
+            s.execute(
+                "surface.gesture.sample",
+                json!({"op": "move", "x": 40 * step, "y": 0, "tNs": t + 40_000_000 * step, "widget": widget, "from": "editor"}),
+            )
+            .unwrap();
+        }
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 200_000_000, "widget": widget, "from": "editor"}))
+            .unwrap()
+    }
+
+    /// The first audio clip with two Volume keys, at timeline `start + dur/4` and `start + dur/2`:
+    /// `(clip, [(media time, timeline time)])`.
+    fn volume_keys(s: &mut Session) -> (u64, Vec<(i64, i64)>) {
+        let (clip, start, dur) = {
+            let it = &s.active_sequence().unwrap().audio_tracks[0].items[0];
+            (it.id.0, it.start.0, it.duration.0)
+        };
+        let mut keys = Vec::new();
+        for at in [start + dur / 4, start + dur / 2] {
+            let reply = s.execute("effects.addKeyframe", json!({"clip": clip, "effect": "volume", "param": "level", "time": at})).unwrap();
+            assert_eq!(reply["added"], true);
+            keys.push((reply["mediaTime"].as_i64().unwrap(), at));
+        }
+        (clip, keys)
+    }
+
+    /// The first video clip with a Motion Scale key at timeline `start + dur/3`, after `prepare`.
+    fn scale_key(s: &mut Session) -> (u64, i64, i64) {
+        let (clip, start, dur) = {
+            let it = &s.active_sequence().unwrap().video_tracks[0].items[0];
+            (it.id.0, it.start.0, it.duration.0)
+        };
+        let at = start + dur / 3;
+        let reply = s.execute("effects.addKeyframe", json!({"clip": clip, "effect": 0, "param": "scale", "time": at})).unwrap();
+        assert_eq!(reply["added"], true);
+        (clip, reply["mediaTime"].as_i64().unwrap(), at)
+    }
+
+    fn key(clip: u64, effect: Value, param: &str, media: i64) -> Value {
+        json!({"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media})
+    }
+
+    #[test]
+    fn keyframe_target_fills_the_playhead_time_from_the_project() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        map(&mut s, "Effects", "playhead.set", Value::Null);
+        // a Volume key on the Timeline (the effect by its id, as the Timeline knows it)
+        let reply = drag(&mut s, 10_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(reply["injected"]["feedback"]["status"], "dispatched");
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": keys[1].1}))]);
+        // the same key in the Effect Controls lane, the effect by its index
+        let index = s.active_sequence().unwrap().audio_tracks[0].items[0].effects.iter().position(|e| e.effect == "volume").unwrap();
+        drag(&mut s, 11_000_000_000, "effectControls.lane", &key(clip, json!(index), "level", keys[0].0));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": keys[0].1}))]);
+        // the surfaceAction runs as any other: the playhead lands on the frame of the key
+        s.execute("playhead.set", json!({"time": keys[0].1})).unwrap();
+        assert_eq!(s.playhead(), s.sequence_rate().snap(cfa4_time::Tick(keys[0].1)));
+        // a binding with its own position runs unchanged
+        map(&mut s, "Timeline", "playhead.set", json!({"frame": 3}));
+        drag(&mut s, 12_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"frame": 3}))]);
+    }
+
+    #[test]
+    fn keyframe_target_follows_speed_and_reverse_and_refuses_a_frame_hold() {
+        let mut s = session();
+        map(&mut s, "Effects", "playhead.set", Value::Null);
+        let video = s.active_sequence().unwrap().video_tracks[0].items[0].id.0;
+        // sped up: the key drawn at `at` is reached at `at`, not at its media time
+        s.execute("clip.speedDuration", json!({"clips": [video], "speed": 200})).unwrap();
+        let (clip, media, at) = scale_key(&mut s);
+        assert_ne!(media, at, "a 200 % clip shows the key elsewhere than its media time");
+        drag(&mut s, 20_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": at}))]);
+        // reversed
+        s.execute("clip.speedDuration", json!({"clips": [video], "speed": 100, "reverse": true})).unwrap();
+        let (clip, media, at) = scale_key(&mut s);
+        drag(&mut s, 21_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": at}))]);
+        // a frame hold has no timeline time for a key: nothing is sent, the HUD says why
+        s.execute("timeline.select", json!({"clips": [clip]})).unwrap();
+        s.execute("clip.frameHoldOptions", json!({"holdOn": "in"})).unwrap();
+        assert!(s.active_sequence().unwrap().video_tracks[0].items[0].frame_hold.is_some());
+        let reply = drag(&mut s, 22_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert_eq!(reply["hudFrame"]["error"], NO_KEYFRAME);
+        assert!(actions(&taken()).is_empty());
+    }
+
+    #[test]
+    fn track_keyframe_target_is_checked_against_the_lane() {
+        let mut s = session();
+        s.execute("mixer.setKeyframe", json!({"strip": "A1", "lane": "volume", "time": 1000, "value": -6.0})).unwrap();
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        let lane_key = |time: i64, lane: &str| json!({"kind": "trackKeyframe", "strip": "A1", "lane": lane, "time": time});
+        drag(&mut s, 30_000_000_000, "timeline.canvas", &lane_key(1000, "volume"));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        for (i, target) in [lane_key(1001, "volume"), lane_key(1000, "pan"), json!({"kind": "trackKeyframe", "strip": "A9", "lane": "volume", "time": 1000})]
+            .into_iter()
+            .enumerate()
+        {
+            let reply = drag(&mut s, 31_000_000_000 + i as u64 * 1_000_000_000, "timeline.canvas", &target);
+            assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
+            assert!(actions(&taken()).is_empty(), "{target}");
+        }
+        // a track key has no clip: clip commands keep their own parameters
+        assert_eq!(target_params("effects.remove", json!({"index": 0}), &json!({"kind": "trackKeyframe", "at": 1000})), Ok(json!({"index": 0})));
+    }
+
+    #[test]
+    fn keyframe_target_gives_its_clip_to_clip_commands() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        s.execute(
+            "surface.gesture.combo",
+            json!({"op": "set", "roles": [3, 4], "command": "effects.apply", "context": "Timeline", "params": {"effect": "Gaussian Blur"}}),
+        )
+        .unwrap();
+        let _ = taken();
+        let target = key(clip, json!("volume"), "level", keys[0].0);
+        let t = 40_000_000_000u64;
+        sample(&mut s, json!({"op": "press", "code": 8, "tNs": t, "widget": "timeline.canvas", "target": target, "from": "editor"}));
+        sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": t + 30_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(actions(&taken()), [("effects.apply".to_string(), json!({"effect": "Gaussian Blur", "clips": [clip]}))]);
+        map(&mut s, "Effects", "effects.remove", json!({"index": 0}));
+        drag(&mut s, t + 1_000_000_000, "effectControls.lane", &target);
+        assert_eq!(actions(&taken()), [("effects.remove".to_string(), json!({"index": 0, "clip": clip}))]);
+        // a key that is not there still names its clip (the clip exists; the command checks it)
+        assert_eq!(target_params("effects.apply", Value::Null, &json!({"kind": "keyframe", "clip": 9, "at": null})), Ok(json!({"clips": [9]})));
+    }
+
+    #[test]
+    fn hostile_keyframe_targets_are_refused() {
+        let mut s = session();
+        let good = json!({"kind": "keyframe", "clip": 1, "effect": 0, "param": "scale", "mediaTime": 0});
+        let with = |key: &str, value: Value| {
+            let mut target = good.clone();
+            target[key] = value;
+            target
+        };
+        let track = json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume", "time": 0});
+        let track_with = |key: &str, value: Value| {
+            let mut target = track.clone();
+            target[key] = value;
+            target
+        };
+        let hostile = [
+            with("at", json!(0)),
+            with("extra", json!(true)),
+            with("clip", json!(-1)),
+            with("clip", json!("1")),
+            with("effect", json!(4097)),
+            with("effect", json!(1.5)),
+            with("effect", json!("a b")),
+            with("param", json!("")),
+            with("param", json!("x".repeat(65))),
+            with("param", json!("scale\n")),
+            with("param", json!("ünnep")),
+            with("mask", json!(4097)),
+            with("mask", json!(-1)),
+            with("mediaTime", json!(1i64 << 62)),
+            with("mediaTime", json!(-(1i64 << 62))),
+            with("mediaTime", json!(0.5)),
+            json!({"kind": "keyframe", "clip": 1, "effect": 0, "param": "scale"}),
+            track_with("at", json!(0)),
+            track_with("strip", json!("A1/../")),
+            track_with("strip", json!(1)),
+            track_with("lane", json!("")),
+            track_with("lane", json!("v".repeat(65))),
+            track_with("time", json!(u64::MAX)),
+            json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume"}),
+            json!({"kind": "vfxObject", "id": 1}),
+        ];
+        for target in hostile {
+            assert!(s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": target, "from": "editor"})).is_err(), "{target}");
+        }
+        // the limits themselves are accepted
+        for target in
+            [with("effect", json!(4096)), with("mask", json!(4096)), with("param", json!("a.b-c_9".repeat(9))), with("mediaTime", json!((1i64 << 62) - 1))]
+        {
+            let reply = s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": target, "from": "editor"}));
+            assert!(reply.is_ok(), "{target}");
+            s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "from": "editor"})).unwrap();
+        }
+        // Qt cannot hand in a time: `at` comes only from the project
+        assert_eq!(read_target(Some(&good)).unwrap().get("at"), None);
+    }
+
+    #[test]
+    fn a_missing_keyframe_dispatches_nothing() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        // nothing under the pointer, a key that is not there, a key on a clip that is not there.
+        // MG9 [DÖNTÉS 11, t159u]: with nothing under the pointer the HUD says there is nothing to
+        // jump to; a missing key keeps "No keyframe under the pointer".
+        let targets = [
+            (Value::Null, NOTHING_TO_JUMP),
+            (key(clip, json!("volume"), "level", keys[0].0 + 1), NO_KEYFRAME),
+            (key(clip, json!("volume"), "nolevel", keys[0].0), NO_KEYFRAME),
+            (key(clip, json!(4096), "level", keys[0].0), NO_KEYFRAME),
+            (key(987_654, json!("volume"), "level", keys[0].0), NO_KEYFRAME),
+        ];
+        for (i, (target, reason)) in targets.iter().enumerate() {
+            let reply = drag(&mut s, 50_000_000_000 + i as u64 * 1_000_000_000, "timeline.canvas", target);
+            assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
+            assert_eq!(reply["injected"]["feedback"]["reason"], *reason, "{target}");
+            assert_eq!(reply["hudFrame"]["error"], *reason, "{target}");
+            assert!(actions(&taken()).is_empty(), "{target}");
+        }
+        // MG9 [DÖNTÉS 5, t159u]: a clip is no longer a miss: `playhead.set` takes the clip's start
+        let start = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.start.0;
+        let reply = drag(&mut s, 56_000_000_000, "timeline.canvas", &json!({"kind": "timelineClip", "clip": clip}));
+        assert_eq!(reply["injected"]["feedback"]["status"], "dispatched");
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": start}))]);
+        // the key vanished before the stroke started
+        s.execute("effects.deleteKeyframe", json!({"clip": clip, "effect": "volume", "param": "level", "mediaTime": keys[1].0})).unwrap();
+        let reply = drag(&mut s, 60_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert!(actions(&taken()).is_empty());
+        // the next stroke clears the error; the same path through a combination
+        s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": "playhead.set", "context": "Timeline"})).unwrap();
+        let t = 61_000_000_000u64;
+        let first = sample(&mut s, json!({"op": "press", "code": 8, "tNs": t, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(first["hudFrame"]["error"], "");
+        sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        let up = sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": t + 30_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(up["hudFrame"]["error"], NOTHING_TO_JUMP);
+        assert!(actions(&taken()).is_empty(), "no surfaceAction from a combination either");
+        // the HUD error switch hides it
+        s.execute("surface.gesture.configure", json!({"hud": {"error": false}})).unwrap();
+        let reply = drag(&mut s, 62_000_000_000, "timeline.canvas", &Value::Null);
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert_eq!(reply["hudFrame"]["error"], "");
+    }
+
+    #[test]
+    fn project_changing_keyframe_commands_are_not_bindable() {
+        let mut s = session();
+        for command in [
+            "effects.deleteKeyframe",
+            "effects.addKeyframe",
+            "effects.setInterpolation",
+            "effects.moveKeyframe",
+            "effects.setKeyframe",
+            "mixer.deleteKeyframe",
+            "mixer.setKeyframe",
+        ] {
+            assert!(!gesture_command_allowed(command), "{command}");
+            assert!(
+                s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": command, "context": "Effects"})).is_err(),
+                "{command}"
+            );
+            assert!(s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": command, "context": "Effects"})).is_err(), "{command}");
+        }
+        assert!(gesture_command_allowed("playhead.set"));
+        // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9); the free list is the same
+        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
+        // the editor offers `playhead.set` where a key can be under the pointer
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        let offered = |context: &str, command: &str| {
+            view["profiles"].as_array().unwrap().iter().find(|p| p["context"] == context).unwrap()["commands"].as_array().unwrap().iter().any(|c| c == command)
+        };
+        for command in ["playhead.set", "playhead.nextKeyframe", "playhead.prevKeyframe"] {
+            assert!(["Timeline", "Effects", "VFX", "Audio"].iter().all(|context| offered(context, command)), "{command}");
+        }
+    }
+
+    /// MG8 F2 [DÖNTÉS 7, t155u]: the keyframe navigation runs on the clip under the pointer.
+    #[test]
+    fn keyframe_navigation_takes_the_clip_under_the_pointer() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.nextKeyframe", Value::Null);
+        map(&mut s, "Effects", "playhead.prevKeyframe", Value::Null);
+        drag(&mut s, 80_000_000_000, "timeline.canvas", &json!({"kind": "timelineClip", "clip": clip}));
+        assert_eq!(actions(&taken()), [("playhead.nextKeyframe".to_string(), json!({"clip": clip}))]);
+        drag(&mut s, 81_000_000_000, "effectControls.lane", &key(clip, json!("volume"), "level", keys[0].0));
+        assert_eq!(actions(&taken()), [("playhead.prevKeyframe".to_string(), json!({"clip": clip}))]);
+        // nothing under the pointer: the command uses the selection, as from the menu
+        drag(&mut s, 82_000_000_000, "timeline.canvas", &Value::Null);
+        assert_eq!(actions(&taken()), [("playhead.nextKeyframe".to_string(), json!({}))]);
+        // the action runs: the playhead goes to the key
+        let start = s.active_sequence().unwrap().audio_tracks[0].items[0].start;
+        s.set_playhead(start);
+        let reply = s.execute("playhead.nextKeyframe", json!({"clip": clip})).unwrap();
+        assert_eq!(reply["time"].as_i64(), Some(s.sequence_rate().snap(cfa4_time::Tick(keys[0].1)).0));
+    }
+
+    fn sample(s: &mut Session, body: Value) -> Value {
+        s.execute("surface.gesture.sample", body).unwrap()
+    }
+
+    fn ev(s: &Session, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, DEV, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    /// Learn pairs BTN_SIDE with Qt 8 and arms, as `mg7_tests::paired`, with the demo project.
+    fn paired() -> Session {
+        let mut s = session();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        sample(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": 1_100_000_000u64}));
+        ev(&s, SIDE, false, 1_100_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        let _ = taken();
+        sample(&mut s, json!({"op": "activate", "from": "window"}));
+        s
+    }
+
+    fn moves(s: &mut Session, t: u64) {
+        for step in 1..=8u64 {
+            sample(s, json!({"op": "move", "x": 15 * step, "y": 0, "tNs": t + 20_000_000 * step, "from": "window", "widget": "timeline.canvas"}));
+        }
+    }
+
+    /// MG7 path: the evdev press opens the sequence, but only its Qt copy knows the key under
+    /// the pointer. Both orders give the target (evdev first: absorbed copy; Qt first: held copy).
+    #[test]
+    fn an_evdev_press_takes_the_target_of_its_qt_copy() {
+        let mut s = paired();
+        s.execute("mixer.setKeyframe", json!({"strip": "A1", "lane": "volume", "time": 1000, "value": -6.0})).unwrap();
+        let target = json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume", "time": 1000});
+        let t = 70_000_000_000u64;
+        // evdev first
+        sample(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, true, t + 1_000_000);
+        let copy = sample(
+            &mut s,
+            json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t + 4_000_000, "from": "window", "widget": "timeline.canvas", "target": target}),
+        );
+        assert_eq!(copy["duplicate"], "absorbed");
+        moves(&mut s, t + 4_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        // Qt first: the held copy's target goes with the evdev press
+        let t = t + 1_000_000_000;
+        let held = sample(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas", "target": target}));
+        assert_eq!(held["held"], true);
+        ev(&s, SIDE, true, t + 5_000_000);
+        moves(&mut s, t + 5_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        // an evdev press whose copy has no target stays without one
+        let t = t + 1_000_000_000;
+        ev(&s, SIDE, true, t);
+        sample(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t + 3_000_000, "from": "window", "widget": "timeline.canvas"}));
+        moves(&mut s, t + 3_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        let up = ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(up["injected"]["feedback"]["status"], NO_TARGET);
+        assert!(actions(&taken()).is_empty());
     }
 }

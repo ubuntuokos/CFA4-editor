@@ -113,6 +113,9 @@ graph LR
 
 | Modul | Hivatkozott crate | Elemek |
 |---|---|---|
+| `cfa4-cli/binaural.rs` | `cfa4-engine` | `Session` |
+| `cfa4-cli/binaural.rs` | `cfa4-export` | `SampleFormat`, `write_wav` |
+| `cfa4-cli/binaural.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-gstreamer` | `compiled_in`, `probe` |
 | `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render` |
@@ -164,7 +167,7 @@ graph LR
 | `cfa4-cli/serve_scopes.rs` | `cfa4-engine` | `Session`, `scopes` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_shuttle.rs` | `cfa4-audio-dsp` | `AudioEffect` |
-| `cfa4-cli/serve_surface.rs` | `cfa4-engine` | `EngineError`, `Session`, `control_surfaces`, `surface_runtime` |
+| `cfa4-cli/serve_surface.rs` | `cfa4-engine` | `EngineError`, `Session`, `control_surfaces`, `gesture_evdev` |
 | `cfa4-cli/serve_tcsync.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_tcsync.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-cli/serve_text.rs` | `cfa4-engine` | `Session`, `transcript` |
@@ -265,6 +268,8 @@ graph LR
 | `cfa4-engine/fx_editor.rs` | `cfa4-project` | `EffectInstance`, `Param`, `effect` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-render` | `audio_fx` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
+| `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-project` | `CaptionAlign`, `CaptionAnchor`, `ClipId`, `Param`, `ParamKind`, `StyleRun`, `TrackKind`, `find_effect`, `graphic`, `graphic_design`, `gtemplate` |
@@ -903,7 +908,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 736 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 746 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
@@ -1081,13 +1086,14 @@ A többi 736 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 
-### Render, kompozíció, előnézet, proxy (68)
+### Render, kompozíció, előnézet, proxy (69)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-audio-dsp` | `effects/mod.rs` | struct | `EffectInfo` |
 | `cfa4-audio-dsp` | `remix.rs` | struct | `Plan` |
 | `cfa4-engine` | `clip_ops.rs` | struct | `SourceView` |
+| `cfa4-engine` | `gesture_evdev.rs` | enum | `HandSource` |
 | `cfa4-engine` | `lib.rs` | trait | `DisplayRenderer` |
 | `cfa4-engine` | `lib.rs` | struct | `EffectSel` |
 | `cfa4-engine` | `media_pool.rs` | struct | `ProxySource` |

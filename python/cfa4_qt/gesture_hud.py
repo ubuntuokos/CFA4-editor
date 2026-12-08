@@ -6,10 +6,14 @@ The overlay sits inside the CFA4 window and does not take mouse events. It draws
 MG5: the layer reports wheel steps while a gesture button is held, the object under the
 pointer when a stroke starts (a Media Browser file or a Timeline clip), and applies an area
 selection the engine hands back to the Media Browser's own selection model.
+
+MG8: the object under the pointer can be a keyframe (Effect Controls lane, a track automation
+key, a clip's Volume key); the engine works out its time.
 """
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -21,15 +25,29 @@ from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QLineEdit,
+    QListWidget,
     QMenu,
     QPlainTextEdit,
+    QScrollArea,
     QScrollBar,
     QSplitterHandle,
     QTextEdit,
+    QTreeWidget,
     QWidget,
 )
 
-from .i18n import tr
+from .i18n import N_, tr
+
+# Errors the engine names in the HUD frame (English source; shown translated).
+# MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
+# MG9 [DÖNTÉS 11, t159u]: nothing under the pointer gives playhead.set a time, or effects.apply an effect.
+HUD_ERRORS = (
+    N_("No keyframe under the pointer"),
+    N_("Nothing to jump to under the pointer"),
+    N_("No effect under the pointer"),
+    # MG10 [DÖNTÉS 8, t163u]: a bound source.open and no project item under the pointer
+    N_("No project item under the pointer"),
+)
 
 
 def qt_int(value: object) -> int:
@@ -49,6 +67,17 @@ _MODIFIER_BITS = (
 _AREA_VIEWS = ("mediaBrowser.list", "mediaBrowser.thumbnails")
 _PATH_ROLE = qt_int(Qt.ItemDataRole.UserRole)
 _ENTRY_ROLE = _PATH_ROLE + 1
+# MG9: the Effects tree's row roles (panels/effects.py ROLE_ID, ROLE_KIND) and the catalog id the
+# engine accepts as an `effect` target (at most 64 bytes of [A-Za-z0-9_.-]).
+_EFFECT_ID_ROLE = _PATH_ROLE
+_EFFECT_KIND_ROLE = _PATH_ROLE + 1
+_EFFECT_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+# MG10 [DÖNTÉS 1, 7, t163u]: the Project panel's three views, on the panel (`project`) and on a bin
+# tab or window (`projectBin.<k>`): the List view (`project.tree` / `projectBin.<k>.list`), the Icon
+# view (`….icons`) and the Freeform canvas (`….freeform`, in its scroll area `….freeformScroll`).
+# panels/project.py keeps an item's id in ITEM_ROLE (Qt.UserRole; a bin row has BIN_ROLE instead).
+_PROJECT_VIEW = re.compile(r"(?:project|projectBin\.\d+)\.(tree|list|icons|freeform|freeformScroll)")
+_PROJECT_ITEM_ROLE = _PATH_ROLE
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -114,10 +143,22 @@ class GestureHud(QWidget):
 
 
 def _panel_widget(name: str) -> bool:
+    if _project_widget(name):
+        return True
     return name.startswith(("timeline.", "mediaBrowser.", "panel.menu.Timeline", "panel.menu.MediaBrowser")) or name in {
         "panel.Timeline",
         "panel.MediaBrowser",
+        # MG9: a stroke over the Effects tree's viewport is named by the tree, so it is in the
+        # Effects context (gesture_ui.rs module_of: `effects.*`), as the Media Browser list is
+        "effects.tree",
     }
+
+
+def _project_widget(name: str) -> bool:
+    """MG10 [DÖNTÉS 7, t163u]: the Project panel and its bin tabs and windows are the Project context
+    (gesture_ui.rs module_of: `panel.Project`, `project.*`, `projectBin.*`); `panel.ProjectNotes`
+    is not."""
+    return name == "panel.Project" or name.startswith(("project.", "projectBin."))
 
 
 def _widget_name(watched: QObject) -> str:
@@ -167,8 +208,125 @@ def _area_view(watched: QObject) -> QAbstractItemView | None:
     return None
 
 
+def _ident(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def _time(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and abs(value) < 2**62 else None
+
+
+def _lane_key(lane: QWidget, pos: QPoint) -> dict[str, Any] | None:
+    """MG8: the Effect Controls keyframe under ``pos`` as a ``keyframe`` target (the lane's own hit test)."""
+    key_at = getattr(lane, "key_at", None)
+    found = key_at(QPointF(pos)) if callable(key_at) else None
+    ref = found.get("ref") if isinstance(found, dict) else None
+    if not isinstance(ref, tuple) or len(ref) != 5:
+        return None
+    clip, effect, param, mask, media = ref
+    if _ident(clip) is None or _ident(effect) is None or not isinstance(param, str) or _time(media) is None:
+        return None
+    target: dict[str, Any] = {"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media}
+    if mask is not None:
+        if _ident(mask) is None:
+            return None
+        target["mask"] = mask
+    return target
+
+
+def _timeline_key(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG8 [DÖNTÉS 5, t155u]: a track automation key first, then a clip's Volume key. The flag
+    tells a track key was hit: one with an unusable reference names nothing, not the clip under it."""
+    lane_key_at = getattr(canvas, "lane_key_at", None)
+    found = lane_key_at(pos) if callable(lane_key_at) else None
+    if isinstance(found, tuple) and len(found) >= 3:
+        row, lane, time = found[0], found[1], found[2]
+        strip = getattr(row, "short", "")
+        key = lane.get("key") if isinstance(lane, dict) else None
+        if isinstance(strip, str) and strip and isinstance(key, str) and key and _time(time) is not None:
+            return True, {"kind": "trackKeyframe", "strip": strip, "lane": key, "time": time}
+        return True, None
+    volume_key_at = getattr(canvas, "volume_key_at", None)
+    found = volume_key_at(pos) if callable(volume_key_at) else None
+    if isinstance(found, tuple) and len(found) >= 5:
+        clip, media = found[1], found[4]
+        ident = _ident(clip.get("clip")) if isinstance(clip, dict) else None
+        if ident is not None and _time(media) is not None:
+            # the Timeline knows the Volume effect by its id; the engine finds the key (MG8 F1)
+            return True, {"kind": "keyframe", "clip": ident, "effect": "volume", "param": "level", "mediaTime": media}
+        return True, None
+    return False, None
+
+
+def _timeline_caption(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG9 [DÖNTÉS 3, t159u]: the caption block under ``pos`` (the caption rows, the Timeline's own
+    ``caption_at``). The flag tells a block was hit: one with an unusable id names nothing."""
+    caption_at = getattr(canvas, "caption_at", None)
+    found = caption_at(pos) if callable(caption_at) else None
+    if not isinstance(found, tuple) or len(found) < 3:
+        return False, None
+    caption = found[2]
+    ident = _ident(caption.get("id")) if isinstance(caption, dict) else None
+    return True, None if ident is None else {"kind": "caption", "caption": ident}
+
+
+def _timeline_transition(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG9 [DÖNTÉS 3, 10, t159u]: the transition under ``pos`` (its band under the clip's name strip,
+    the Timeline's own ``transition_hit``), after the keys and before the clip, as the panel's press."""
+    transition_hit = getattr(canvas, "transition_hit", None)
+    found = transition_hit(pos) if callable(transition_hit) else None
+    if not isinstance(found, tuple) or len(found) < 2:
+        return False, None
+    transition = found[1]
+    ident = _ident(transition.get("id")) if isinstance(transition, dict) else None
+    return True, None if ident is None else {"kind": "transition", "transition": ident}
+
+
+def _effects_row(tree: QTreeWidget, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG9 [DÖNTÉS 6, t159u]: an Effects tree effect or transition row as an ``effect`` target (the
+    catalog id its double-click applies). A preset, Lumetri or folder row is no target: their
+    commands are not bindable."""
+    item = tree.itemAt(tree.viewport().mapFromGlobal(global_pos))
+    if item is None or item.data(0, _EFFECT_KIND_ROLE) not in ("effect", "transition"):
+        return None
+    ident = item.data(0, _EFFECT_ID_ROLE)
+    if not isinstance(ident, str) or _EFFECT_ID.fullmatch(ident) is None:
+        return None
+    return {"kind": "effect", "effect": ident}
+
+
+def _u64(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value < 2**64 else None
+
+
+def _project_item(widget: QWidget, kind: str, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG10 [DÖNTÉS 1, 9, t163u]: the project item under the pointer in a Project view: a List row
+    (its first column's ITEM_ROLE), an Icon cell or a Freeform card. A bin row, empty space and a
+    card-less spot are no target; the engine checks that the id is an item of the project."""
+    ident: object = None
+    if kind in ("tree", "list") and isinstance(widget, QTreeWidget):
+        row = widget.itemAt(widget.viewport().mapFromGlobal(global_pos))
+        ident = row.data(0, _PROJECT_ITEM_ROLE) if row is not None else None
+    elif kind == "icons" and isinstance(widget, QListWidget):
+        cell = widget.itemAt(widget.viewport().mapFromGlobal(global_pos))
+        ident = cell.data(_PROJECT_ITEM_ROLE) if cell is not None else None
+    else:
+        canvas = widget.widget() if kind == "freeformScroll" and isinstance(widget, QScrollArea) else widget
+        card_at = getattr(canvas, "card_at", None)
+        if canvas is None or not callable(card_at):
+            return None
+        card = card_at(QPointF(canvas.mapFromGlobal(global_pos)))
+        ident = card.get("item") if isinstance(card, dict) else None
+    item = _u64(ident)
+    return {"kind": "projectItem", "item": item} if item is not None else None
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
-    """The object under the pointer (plan §12): a Media Browser file or a Timeline clip."""
+    """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
+    a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
+    caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
+    Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
+    Freeform view. Only ids go to the engine; it finds the times in the project (GDR-24)."""
     view = _area_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -179,12 +337,30 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
             return {"kind": "mediaAsset", "path": path}
         return None
     for widget in _views(watched):
+        if widget.objectName() == "effects.tree" and isinstance(widget, QTreeWidget):
+            return _effects_row(widget, global_pos)
+        project_view = _PROJECT_VIEW.fullmatch(widget.objectName())
+        if project_view is not None:
+            return _project_item(widget, project_view.group(1), global_pos)
+        if widget.objectName() == "effectControls.lane":
+            return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)
         if widget.objectName() == "timeline.canvas" and callable(hit):
-            found = hit(widget.mapFromGlobal(global_pos))
+            pos = widget.mapFromGlobal(global_pos)
+            # MG9 [DÖNTÉS 10, t159u]: the caption rows are their own area, above the tracks
+            on_caption, caption = _timeline_caption(widget, pos)
+            if on_caption:
+                return caption
+            on_key, key = _timeline_key(widget, pos)
+            if on_key:
+                return key
+            on_transition, transition = _timeline_transition(widget, pos)
+            if on_transition:
+                return transition
+            found = hit(pos)
             clip = found[1] if isinstance(found, tuple) and len(found) > 1 else None
-            ident = clip.get("clip") if isinstance(clip, dict) else None
-            if isinstance(ident, int) and not isinstance(ident, bool) and ident >= 0:
+            ident = _ident(clip.get("clip")) if isinstance(clip, dict) else None
+            if ident is not None:
                 return {"kind": "timelineClip", "clip": ident}
             return None
     return None
@@ -226,7 +402,7 @@ def _lines(frame: dict[str, Any]) -> list[str]:
         lines.append(hint)
     error = frame.get("error")
     if isinstance(error, str) and error:
-        lines.append(error)
+        lines.append(tr(error))
     return lines
 
 
@@ -266,6 +442,8 @@ class GestureLayer(QObject):
         if app is not None:
             app.installEventFilter(self)
         self.refresh()
+        if window.isActiveWindow():
+            self._window_state("activate")
 
     @property
     def hud(self) -> GestureHud:
@@ -290,6 +468,13 @@ class GestureLayer(QObject):
             # MG6: arming and new combinations made while the window was inactive (Preferences)
             # reach the layer when it is active again, not only at start
             self.refresh()
+            # MG7 E7 (plan 3.6, decision 6/6): the evdev path counts only while a CFA4 window is
+            # active; the engine is fail-closed until this arrives, armed or not
+            self._window_state("activate")
+            return False
+        if watched is window and event.type() == QEvent.Type.WindowDeactivate and not self._armed:
+            # MG7 E7: the armed path below sends ``focus`` as before; unarmed only the signal
+            self._window_state("focus")
             return False
         if not self._armed or self._synthetic:
             return False
@@ -561,6 +746,15 @@ class GestureLayer(QObject):
             "surface.gesture.sample",
             body,
             on_reply=lambda state, binary: self._sampled(state, binary, name),
+            on_error=lambda _m: None,
+        )
+
+    def _window_state(self, op: str) -> None:
+        """MG7 E7: ``activate`` or ``focus`` for the window-active gate of the evdev path."""
+        self._engine.execute(
+            "surface.gesture.sample",
+            {"op": op, "from": "window", "tNs": time.monotonic_ns()},
+            on_reply=None,
             on_error=lambda _m: None,
         )
 

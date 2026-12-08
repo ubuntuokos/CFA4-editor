@@ -63,7 +63,8 @@ PROGRAM = textwrap.dedent(
         QTest.mouseMove(panel, QPoint(10 + 15 * step, 20))
     QTest.mouseRelease(panel, side, Qt.KeyboardModifier.NoModifier, QPoint(130, 20))
     app.processEvents()
-    samples = [p for c, p in engine.sent if c == "surface.gesture.sample"]
+    # MG7 E7: the window-active signal is not a mouse sample
+    samples = [p for c, p in engine.sent if c == "surface.gesture.sample" and p.get("op") != "activate"]
     hud = layer.hud
     hud.set_frame({"show": True, "trail": [[20 + 8 * i, 200 + (i % 7) * 5] for i in range(64)], "direction": "right", "hint": "playback.toggle"})
     times = []

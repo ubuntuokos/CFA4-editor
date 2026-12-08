@@ -132,6 +132,7 @@ The native backend implements these rules:
 | `DCP.AUD.001` | Sound track files (see below). |
 | `DCP.AUD.002` | Loudness (see below). |
 | `DCP.IAB.001` | Immersive audio track files (see below). |
+| `DCP.AUX.001` | Auxiliary data track files that are not immersive audio (see below). |
 | `DCP.SUB.001` | Subtitle and caption documents (see below). |
 | `DCP.NAME.001` | The ISDCF name in `ContentTitleText` (see below). |
 | `DCP.MARK.001` | Markers (see below). |
@@ -237,6 +238,13 @@ Profile thresholds come with the profile files (DCP-11). Encrypted sound is `UNC
 `FAIL` when its edit rate or duration differs from the reel asset's, or a frame is not an
 IABitstream frame (`cfa4-iab`) of that frame rate with 24-bit audio. Every frame is parsed (progress
 stage `iab`). A package without immersive audio is `NOT_APPLICABLE`.
+
+`DCP.AUX.001` (ST 429-14:2014), for every other `AuxData` track file. What the frames hold depends
+on the reel asset's `DataType`, so an unknown one is never a failure: it is `UNCHECKED`, naming the
+`DataType`. `FAIL` only when the file cannot be read as MXF (not MXF, or damaged); `WARNING` when
+the reel asset has no `DataType`; `UNCHECKED` when the file is encrypted. Immersive audio is left to
+`DCP.IAB.001`. The rule is optional in `smpte-cinema` 4, `delivery-preflight` 4 and `rdd52-bv21` 2.
+A package without auxiliary data is `NOT_APPLICABLE`.
 
 ### Subtitles and captions (DCP-08)
 

@@ -54,8 +54,12 @@ V19 = [
     "effects.remove",
     "timeline.toggleMuteTargetedAudio",
     "timeline.toggleSoloTargetedAudio",
+    # MG10 [DÖNTÉS 3, 5, t163u]: the Project panel item under the pointer opens in the Source Monitor
+    "source.open",
 ]
 EXCEPTION = "mediaBrowser.select"
+# reached from a panel's ≡ menu and a panel-scoped key, not from a window menu
+PANEL_MENU_ONLY = ("mediaBrowser.openInSource", "source.open")
 
 ENGINE_COMMANDS = [
     # (id, label, menu, keys the engine resolves on Linux)
@@ -268,7 +272,7 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
         ],
     }
     for cid in V19:
-        if cid in (EXCEPTION, "mediaBrowser.openInSource"):
+        if cid == EXCEPTION or cid in PANEL_MENU_ONLY:
             continue
         assert cid in reached, f"{cid} has no menu item"
         for action, keys, scoped in reached[cid]:
@@ -291,6 +295,9 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
     assert action_in(clip, "shortcut.effects.applySelected").text().startswith("Apply Effect")
     # Open In Source Monitor keeps its Media Browser panel menu item and its Shift+O key
     assert any(r == ("mediaBrowser.openInSource", "Shift+O", "Media Browser") for r in _premiere_panel_table())
+    # MG10: Open in Source Monitor has its Project panel menu item and the Project-scoped Shift+O of the
+    # Premiere table the CFA4 Default preset adopts (shortcuts_tests::defaults_follow_the_registry_and_the_premiere_audit)
+    assert ("source.open", "Shift+O", "Project") in _premiere_table()
     # the exception: mediaBrowser.select has no menu item and no key
     everything = [a.objectName() for m in win.findChildren(QtWidgets.QMenu) for a in m.actions()]
     assert not any("mediaBrowser.select" in n or n.endswith(".select") for n in everything)
@@ -300,6 +307,12 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
 
 def _local_id(action: QtGui.QAction) -> str:
     return action.objectName().removeprefix("shortcut.")
+
+
+def _premiere_table() -> list[tuple[str, str, str]]:
+    text = PRESETS.read_text(encoding="utf-8")
+    body = text.split("pub const PREMIERE: &[Entry] = &[", 1)[1].split("\n];", 1)[0]
+    return re.findall(r'^\s*\("([^"]+)", "([^"]+)", "([^"]*)"\),', body, re.M)
 
 
 def _premiere_panel_table() -> list[tuple[str, str, str]]:
@@ -444,3 +457,45 @@ def test_the_hungarian_labels_exist() -> None:
         ("Toggle Solo for All Targeted Audio Tracks", "Szóló be/ki minden célzott hangsávon"),
     ):
         assert f"\t{source}\t{hu}\n" in tsv, source
+
+
+def test_the_project_panel_menu_opens_the_selected_item_in_the_source_monitor(app: Any) -> None:
+    """MG10 [DÖNTÉS 5, t163u]: source.open (V-19 since MG10) is on the Project panel's ≡ menu with the
+    Shift+O hint of its Project-scoped default key; with nothing selected it is grey."""
+    from cfa4_qt.panels.project import ProjectPanel
+
+    panel = ProjectPanel(None)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, dict(p))))
+    view = panel.main
+    try:
+        view.set_data(
+            {"rows": [{"item": 7, "name": "a.mov", "type": "movie"}, {"item": 9, "name": "Seq", "sequence": True}]}
+        )
+        menu = QtWidgets.QMenu()
+        panel.fill_panel_menu(menu, view)
+        action = menu.findChild(QtGui.QAction, "project.menu.openInSource")
+        assert action is not None
+        assert action.text() == "Open in Source Monitor\tShift+O"
+        assert not action.isEnabled()
+        # a hint only: no second Shift+O beside the engine's Project-scoped one
+        assert not action.shortcuts()
+        view.set_data(
+            {
+                "rows": [{"item": 7, "name": "a.mov", "type": "movie"}, {"item": 9, "name": "Seq", "sequence": True}],
+                "selection": [9],
+            }
+        )
+        panel.fill_panel_menu(menu, view)
+        action = menu.findChild(QtGui.QAction, "project.menu.openInSource")
+        assert action is not None and action.isEnabled()
+        action.trigger()
+        assert sent == [("source.open", {"item": 9})]
+        # the item's own menu keeps its Open in Source Monitor
+        row_menu = panel.item_menu(view, 7, {"item": 7})
+        assert row_menu.findChild(QtGui.QAction, "project.itemMenu.openInSource") is not None
+        menu.deleteLater()
+        row_menu.deleteLater()
+    finally:
+        panel.deleteLater()
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)

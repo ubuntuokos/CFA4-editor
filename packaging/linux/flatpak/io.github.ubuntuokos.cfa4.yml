@@ -35,6 +35,12 @@ finish-args:
   - --socket=pulseaudio
   # GPU access for the wgpu compositor, scopes and effects (Vulkan, or GL as a fallback).
   - --device=dri
+  # Generic evdev mice (CFA4-CONTROL-SURFACE-GESTURE-001 MG7, D4, decision 6/16): /dev/input is
+  # bound into the sandbox (not uinput, not hidraw); opening a node still needs the host's uaccess
+  # ACL. Flatpak older than 1.15.6 does not know --device=input, so it refuses to install this
+  # build instead of failing at run time.
+  - --device=input
+  - --require-version=1.15.6
   # A project refers to its media by absolute path (docs/project-files.md), and the document
   # portal only exposes the file it was handed, not the media beside it: a project opened from
   # ~/Videos found none of its clips (#107). So, as other video editors do, CFA4 reads and
