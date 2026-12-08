@@ -452,6 +452,8 @@ fn publish_counters() {
 
 /// The events to send now.
 pub fn upkeep(s: &Session) -> Vec<Value> {
+    // MG7 E6: the stored per-device switches (`evdevDevices`) count from the first scan
+    gesture_ui::evdev_load(s);
     let prefs = &s.prefs.control_surfaces;
     STATE.with(|st| {
         let mut st = st.borrow_mut();
