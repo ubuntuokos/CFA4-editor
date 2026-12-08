@@ -26,6 +26,8 @@ from .production import service as prod
 from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
+from .workflow import generated as wf_generated
+from .workflow import service as wf
 
 Result = dict[str, Any]
 
@@ -97,10 +99,6 @@ def _list(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
         engine, type=p.get("type"), status=p.get("status"), active=p.get("active"), limit=p.get("limit", 100),
         offset=p.get("offset", 0), actor=actor,
     )  # fmt: skip
-
-
-def _status_set(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
-    return prod.set_status(engine, p["id"], p["status"], p.get("row_version"), actor)
 
 
 def _members(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
@@ -280,6 +278,46 @@ _ORG_FIELDS = (
     Param("tax_no", "str"), Param("notes", "str"),
 )  # fmt: skip
 
+def _wf_create(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.create_definition(engine, p, actor)
+
+
+def _wf_update(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.update_definition(engine, p["id"], p["row_version"], p["definition"], actor)
+
+
+def _wf_validate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.validate_definition(engine, p["id"])
+
+
+def _wf_activate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.activate_definition(engine, p["id"], actor)
+
+
+def _wf_retire(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.retire_definition(engine, p["id"], actor)
+
+
+def _wf_diagram(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.diagram(engine, p["id"])
+
+
+def _wf_list(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.list_definitions(engine, p.get("code"), p.get("state"))
+
+
+def _wf_available(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.available(engine, p["subject_kind"], p["subject_id"], actor)  # a command call is never the GUI's own gesture path
+
+
+def _wf_overdue(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.overdue(engine, p.get("production_id"), actor)
+
+
+def _wf_migrate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.migrate_instances(engine, p["from_definition_id"], p["to_definition_id"], p.get("state_map"), p.get("subject_id"), actor)
+
+
 COMMANDS: dict[str, Command] = {
     c.id: c
     for c in (
@@ -299,10 +337,6 @@ COMMANDS: dict[str, Command] = {
             "backlot.production.list", "command.backlot.production.list", ("Production", "List"),
             (Param("type", "str"), Param("status", "str"), Param("active", "bool"), Param("limit", "int"), Param("offset", "int")),
             _list, modifies=False,
-        ),
-        Command(
-            "backlot.production.status.set", "command.backlot.production.status.set", ("Production", "Status"),
-            (Param("id", "uuid", True), Param("status", "str", True), Param("row_version", "int")), _status_set,
         ),
         Command(
             "backlot.production.member.list", "command.backlot.production.member.list", ("Production", "Members"),
@@ -484,6 +518,34 @@ COMMANDS: dict[str, Command] = {
             "backlot.structure.rule.remove", "command.backlot.structure.rule.remove", ("Structure", "Rules", "Remove"),
             (Param("production_id", "uuid", True), Param("parent", "str"), Param("child", "str", True)), _rule_remove,
         ),
+        Command(
+            "backlot.wf.definition.create", "command.backlot.wf.definition.create", ("Settings", "Workflows", "New"),
+            (Param("code", "str", True), Param("definition", "json", True), Param("production_id", "uuid", help="a production's own override")),
+            _wf_create,
+        ),
+        Command(
+            "backlot.wf.definition.update", "command.backlot.wf.definition.update", ("Settings", "Workflows", "Edit"),
+            (Param("id", "uuid", True), Param("row_version", "int", True), Param("definition", "json", True)), _wf_update,
+        ),
+        Command("backlot.wf.definition.validate", "command.backlot.wf.definition.validate", ("Settings", "Workflows", "Validate"),
+                (Param("id", "uuid", True),), _wf_validate, modifies=False),
+        Command("backlot.wf.definition.activate", "command.backlot.wf.definition.activate", ("Settings", "Workflows", "Activate"),
+                (Param("id", "uuid", True),), _wf_activate),
+        Command("backlot.wf.definition.retire", "command.backlot.wf.definition.retire", ("Settings", "Workflows", "Retire"),
+                (Param("id", "uuid", True),), _wf_retire),
+        Command("backlot.wf.definition.diagram", "command.backlot.wf.definition.diagram", ("Settings", "Workflows", "Diagram"),
+                (Param("id", "uuid", True),), _wf_diagram, modifies=False),
+        Command("backlot.wf.definition.list", "command.backlot.wf.definition.list", ("Settings", "Workflows", "List"),
+                (Param("code", "str"), Param("state", "str")), _wf_list, modifies=False),
+        Command("backlot.wf.available", "command.backlot.wf.available", ("Workflow", "Available transitions"),
+                (Param("subject_kind", "str", True), Param("subject_id", "uuid", True)), _wf_available),
+        Command("backlot.wf.overdue", "command.backlot.wf.overdue", ("Workflow", "Overdue"),
+                (Param("production_id", "uuid"),), _wf_overdue, modifies=False),
+        Command(
+            "backlot.wf.instance.migrate", "command.backlot.wf.instance.migrate", ("Settings", "Workflows", "Migrate subjects"),
+            (Param("from_definition_id", "uuid", True), Param("to_definition_id", "uuid", True), Param("state_map", "json"), Param("subject_id", "uuid")),
+            _wf_migrate,
+        ),
     )
 }
 
@@ -513,16 +575,19 @@ def _coerce(param: Param, raw: Any) -> Any:
         raise InvalidInput(f"parameter {param.name!r}: {exc}") from exc
 
 
-def list_commands() -> list[dict[str, Any]]:
-    """The ``commands.list`` answer: every descriptor."""
-    return [c.describe() for c in COMMANDS.values()]
+def list_commands(engine: Engine | None = None) -> list[dict[str, Any]]:
+    """The ``commands.list`` answer: every descriptor; with an ``engine``, also the transition commands of the active workflows."""
+    out = [c.describe() for c in COMMANDS.values()]
+    if engine is not None:
+        out.extend(wf_generated.describe(engine))
+    return out
 
 
 def run_command(engine: Engine, command_id: str, params: Mapping[str, Any] | None = None, actor: Actor | None = None) -> Result:
     """Run one command by id. Never raises a BacklotHub or audit error; it returns ``{"ok": false, "code": …}``."""
     command = COMMANDS.get(command_id)
     if command is None:
-        return {"ok": False, "code": "BACKLOT_UNKNOWN_COMMAND", "detail": command_id}
+        return _run_generated(engine, command_id, params, actor)
     try:
         known = {p.name: p for p in command.params}
         given = dict(params or {})
@@ -541,6 +606,24 @@ def run_command(engine: Engine, command_id: str, params: Mapping[str, Any] | Non
     except Exception as exc:  # never crash the service on a bug; report it with a stable code (AGENTS.md R2.5)
         error = DatabaseUnavailable(str(exc).splitlines()[0] if str(exc) else type(exc).__name__)
         return {"ok": False, "code": "INTERNAL_ERROR" if not _is_db(exc) else error.code, "detail": type(exc).__name__}
+
+
+def _run_generated(engine: Engine, command_id: str, params: Mapping[str, Any] | None, actor: Actor | None) -> Result:
+    """The transition commands of the active workflows (G2-04 section 8); anything else is an unknown command."""
+    try:
+        given = dict(params or {})
+        if isinstance(given.get("id"), str):
+            given["id"] = _coerce(Param("id", "uuid"), given["id"])
+        result = wf_generated.run(engine, command_id, given, actor)
+        if result is None:
+            return {"ok": False, "code": "BACKLOT_UNKNOWN_COMMAND", "detail": command_id}
+        return {"ok": True, "result": result}
+    except BacklotError as exc:
+        return {"ok": False, "code": exc.code, "detail": exc.detail}
+    except AuditError as exc:
+        return {"ok": False, "code": exc.code, "detail": exc.detail}
+    except Exception as exc:  # noqa: BLE001 - never crash the service (R2.5)
+        return {"ok": False, "code": "INTERNAL_ERROR" if not _is_db(exc) else DatabaseUnavailable.code, "detail": type(exc).__name__}
 
 
 def _is_db(exc: Exception) -> bool:

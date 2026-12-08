@@ -5803,3 +5803,19 @@
 	Start Scale	시작 비율
 	Words	단어
 	Binaural stereo (for headphones)	바이노럴 스테레오(헤드폰용)
+	Quick Clip	빠른 클립
+	QuickClip	빠른 클립
+	Open in Quick Clip	빠른 클립에서 열기
+	Open in Quick Mode	빠른 모드로 열기
+	Open in Full Editor	전체 편집기에서 열기
+	Drag video files here, or click Open	비디오 파일을 여기로 끌어오거나 열기…를 클릭하세요
+	Cut at Playhead	재생 헤드에서 자르기
+	Move Earlier	앞으로 이동
+	Move Later	뒤로 이동
+	Check and Export…	검사 후 내보내기…
+	Comes in a later version of the quick mode	빠른 모드의 이후 버전에서 제공 예정
+	No problems found.	문제가 없습니다.
+	{count} problems marked on the timeline.	타임라인에 문제 {count}개를 표시했습니다.
+	No quick clip yet	아직 빠른 클립이 없습니다
+	Move the playhead over a clip to cut it	자르려면 재생 헤드를 클립 위에 두세요
+	Some files were not imported: {errors}	일부 파일을 가져오지 못했습니다: {errors}

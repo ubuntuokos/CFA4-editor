@@ -26,7 +26,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         label: "Track Object",
         menu: &[],
         shortcut: None,
-        params: r#"{"id":n,"direction":"forward"|"backward"?,"frames":n?,"mediaTime":ticks?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation"?,"wait":bool?}"#,
+        params: r#"{"id":n,"direction":"forward"|"backward"?,"frames":n?,"mediaTime":ticks?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation"?,"patience":frames?,"wait":bool?}"#,
         enabled: always,
         run: track,
         journal: true,
@@ -79,6 +79,8 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
         Some(m) => TrackMethod::from_name(m).ok_or_else(|| bad(C, format!("unknown method `{m}`")))?,
         None => TrackMethod::Position,
     };
+    // frames the object may stay hidden before tracking ends (correlation tracker only)
+    let patience = p.get("patience").and_then(Value::as_u64).map_or(0, |n| n.min(cfa4_render::cftrack::MAX_PATIENCE as u64) as usize);
     let tracker = match str_p(p, "tracker") {
         Some(t) => Tracker::from_name(t).ok_or_else(|| bad(C, format!("unknown tracker `{t}`: points or correlation")))?,
         None => Tracker::Points,
@@ -136,13 +138,15 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let mut err: Option<String> = None;
         let mut done = 0u64;
+        let mut summary = String::new();
         match gray(mt0) {
             None => err = Some("can't decode the media".into()),
             Some((mut prev, mut k_prev)) => {
                 let mut pts = corners(&start_box);
                 let mut corr = if tracker == Tracker::Correlation {
                     let region: Vec<Vec2> = pts.iter().map(|q| *q * k_prev).collect();
-                    let c = cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation);
+                    let c = cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation)
+                        .map(|c| cfa4_render::cftrack::Follower::new(c, patience));
                     if c.is_none() {
                         err = Some("can't track: the box is empty or outside the picture".into());
                     }
@@ -162,10 +166,20 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
                         break;
                     };
                     let transform = if let Some(c) = corr.as_mut() {
-                        match c.update(next.base()) {
-                            Some(st) => st.transform,
-                            None => {
-                                err = Some(format!("lost track after {} frame(s): the object is hidden or left the picture", step - 1));
+                        match c.step(next.base()) {
+                            cfa4_render::cftrack::Follow::Tracked { transform, .. } => transform,
+                            cfa4_render::cftrack::Follow::Coasting { missed } => {
+                                // hidden: no sample; the box is carried on once the object is back
+                                prog.done.store(step as u64, Ordering::Relaxed);
+                                *lock(&prog.status) = format!("Frame {step} of {steps} · hidden for {missed} frame(s), waiting");
+                                continue;
+                            }
+                            cfa4_render::cftrack::Follow::Lost => {
+                                err = Some(if patience > 0 {
+                                    format!("lost track after {} frame(s): the object did not come back within {patience} frame(s)", step - 1)
+                                } else {
+                                    format!("lost track after {} frame(s): the object is hidden or left the picture", step - 1)
+                                });
                                 break;
                             }
                         }
@@ -194,6 +208,9 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
                     prev = next;
                     k_prev = k;
                 }
+                if let Some(c) = &corr {
+                    summary = crate::masks::follow_summary(c);
+                }
             }
         }
         let secs = t0.elapsed().as_secs_f64();
@@ -209,8 +226,8 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
             }),
         };
         *lock(&prog.status) = match &err {
-            Some(e) => format!("{e} ({done} frame(s) tracked)"),
-            None => format!("Tracked {done} frame(s) in {secs:.1}s"),
+            Some(e) => format!("{e} ({done} frame(s) tracked){summary}"),
+            None => format!("Tracked {done} frame(s) in {secs:.1}s{summary}"),
         };
         prog.finished.store(true, Ordering::Relaxed);
         *lock(&res) = Some(r);

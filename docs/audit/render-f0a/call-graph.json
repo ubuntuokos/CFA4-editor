@@ -6412,6 +6412,20 @@
   {
    "class": "other",
    "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "cftrack.rs",
+   "name": "Follow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "cftrack.rs",
+   "name": "Follower"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
    "kind": "struct",
    "module": "color_match.rs",
    "name": "Match"
@@ -11468,6 +11482,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/quick_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/recipes.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -14599,6 +14618,11 @@
   },
   {
    "from": "cfa4-render/mask.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
   },
@@ -14620,6 +14644,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "object",
    "to": "cfa4-project"
   },
   {

@@ -5818,3 +5818,19 @@
 	Start Scale	開始スケール
 	Words	単語
 	Binaural stereo (for headphones)	バイノーラルステレオ（ヘッドホン用）
+	Quick Clip	クイッククリップ
+	QuickClip	クイッククリップ
+	Open in Quick Clip	クイッククリップで開く
+	Open in Quick Mode	クイックモードで開く
+	Open in Full Editor	フルエディターで開く
+	Drag video files here, or click Open	ビデオファイルをここにドラッグするか、「開く…」をクリック
+	Cut at Playhead	再生ヘッドでカット
+	Move Earlier	前へ移動
+	Move Later	後ろへ移動
+	Check and Export…	チェックして書き出し…
+	Comes in a later version of the quick mode	クイックモードの今後のバージョンで対応予定
+	No problems found.	問題は見つかりませんでした。
+	{count} problems marked on the timeline.	タイムラインに {count} 件の問題をマークしました。
+	No quick clip yet	クイッククリップはまだありません
+	Move the playhead over a clip to cut it	カットするには再生ヘッドをクリップの上に置いてください
+	Some files were not imported: {errors}	一部のファイルを読み込めませんでした: {errors}

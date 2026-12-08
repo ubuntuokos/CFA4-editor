@@ -5809,3 +5809,19 @@ export.summary	Low	thấp
 	Start Scale	Tỉ lệ ban đầu
 	Words	Từ
 	Binaural stereo (for headphones)	Âm thanh nổi nhị phân (cho tai nghe)
+	Quick Clip	Clip nhanh
+	QuickClip	Clip nhanh
+	Open in Quick Clip	Mở trong Clip nhanh
+	Open in Quick Mode	Mở ở chế độ nhanh
+	Open in Full Editor	Mở trong trình chỉnh sửa đầy đủ
+	Drag video files here, or click Open	Kéo tệp video vào đây hoặc bấm Mở
+	Cut at Playhead	Cắt tại đầu phát
+	Move Earlier	Chuyển lên trước
+	Move Later	Chuyển ra sau
+	Check and Export…	Kiểm tra và xuất…
+	Comes in a later version of the quick mode	Sẽ có trong phiên bản sau của chế độ nhanh
+	No problems found.	Không tìm thấy vấn đề.
+	{count} problems marked on the timeline.	Đã đánh dấu {count} vấn đề trên dòng thời gian.
+	No quick clip yet	Chưa có clip nhanh
+	Move the playhead over a clip to cut it	Đưa đầu phát lên một clip để cắt
+	Some files were not imported: {errors}	Một số tệp không được nhập: {errors}

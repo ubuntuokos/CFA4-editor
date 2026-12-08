@@ -5810,3 +5810,19 @@ export.summary	Low	düşük
 	Start Scale	Başlangıç Ölçeği
 	Words	Sözcükler
 	Binaural stereo (for headphones)	Binaural stereo (kulaklık için)
+	Quick Clip	Hızlı klip
+	QuickClip	Hızlı klip
+	Open in Quick Clip	Hızlı klipte aç
+	Open in Quick Mode	Hızlı modda aç
+	Open in Full Editor	Tam düzenleyicide aç
+	Drag video files here, or click Open	Video dosyalarını buraya sürükleyin veya Aç… düğmesine tıklayın
+	Cut at Playhead	Oynatma kafasında kes
+	Move Earlier	Öne al
+	Move Later	Arkaya al
+	Check and Export…	Denetle ve dışa aktar…
+	Comes in a later version of the quick mode	Hızlı modun sonraki bir sürümünde gelecek
+	No problems found.	Sorun bulunamadı.
+	{count} problems marked on the timeline.	Zaman çizelgesinde işaretlenen sorun: {count}.
+	No quick clip yet	Henüz hızlı klip yok
+	Move the playhead over a clip to cut it	Kesmek için oynatma kafasını bir klibin üzerine getirin
+	Some files were not imported: {errors}	Bazı dosyalar içe aktarılamadı: {errors}

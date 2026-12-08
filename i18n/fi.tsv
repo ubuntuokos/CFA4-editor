@@ -5811,3 +5811,19 @@ export.summary	Low	matala
 	Start Scale	Alkuskaala
 	Words	Sanat
 	Binaural stereo (for headphones)	Binauraalinen stereo (kuulokkeille)
+	Quick Clip	Pikaleike
+	QuickClip	Pikaleike
+	Open in Quick Clip	Avaa Pikaleikkeessä
+	Open in Quick Mode	Avaa pikatilassa
+	Open in Full Editor	Avaa täydessä editorissa
+	Drag video files here, or click Open	Vedä videotiedostoja tähän tai napsauta Avaa
+	Cut at Playhead	Leikkaa toistopään kohdalta
+	Move Earlier	Siirrä aiemmaksi
+	Move Later	Siirrä myöhemmäksi
+	Check and Export…	Tarkista ja vie…
+	Comes in a later version of the quick mode	Tulossa pikatilan myöhempään versioon
+	No problems found.	Ongelmia ei löytynyt.
+	{count} problems marked on the timeline.	{count} ongelmaa merkitty aikajanalle.
+	No quick clip yet	Ei vielä pikaleikettä
+	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
+	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}

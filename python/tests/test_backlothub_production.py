@@ -48,8 +48,8 @@ def test_migration_up_down_up_and_seed_data(info: str) -> None:
     try:
         assert migrate.current(eng) is None
         migrate.upgrade(eng)
-        assert migrate.current(eng) == migrate.head() == "0003"
-        assert (_count(eng, "production_type"), _count(eng, "status"), _count(eng, "status_list")) == (5, 8, 1)
+        assert migrate.current(eng) == migrate.head() == "0005"
+        assert (_count(eng, "production_type"), _count(eng, "status"), _count(eng, "status_list")) == (5, 14, 2)
         assert _count(eng, "country") == 249 and _count(eng, "currency") >= 150
         migrate.upgrade(eng)  # again: nothing is seeded twice
         assert _count(eng, "production_type") == 5
@@ -58,7 +58,7 @@ def test_migration_up_down_up_and_seed_data(info: str) -> None:
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.production')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 8)
+        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 14)
     finally:
         eng.dispose()
 
@@ -225,18 +225,17 @@ def test_update_rejects_the_code_and_bad_values(engine: Engine) -> None:
         svc.update_production(engine, uuid.uuid4(), 1, {"title": "x"}, ME)
 
 
-def test_status_change_is_audited_and_checked_against_the_type_list(engine: Engine) -> None:
+def test_the_status_changes_only_by_workflow_transitions(engine: Engine) -> None:
+    """Step 4 (G2-04 section 9): the free ``backlot.production.status.set`` is gone; the runner is the only way."""
+    from cfa4_backlothub.workflow import runner
+
+    assert "backlot.production.status.set" not in commands.COMMANDS
+    assert not hasattr(svc, "set_status")
     pid = uuid.UUID(_created(engine)["id"])
-    after = svc.set_status(engine, pid, "production", 1, ME)
-    assert after["status"] == "production" and after["status_category"] == "active" and after["row_version"] == 2
-    ev = _backlot_events(engine)[-1]
-    assert ev["action"] == "production.status.changed" and ev["change"] == {"status": {"old": "development", "new": "production"}}
-    with pytest.raises(StatusNotInList):
-        svc.set_status(engine, pid, "finished", None, ME)
-    with pytest.raises(ConflictStaleVersion):
-        svc.set_status(engine, pid, "closed", 1, ME)
-    n = len(_backlot_events(engine))
-    assert svc.set_status(engine, pid, "production", None, ME)["row_version"] == 2 and len(_backlot_events(engine)) == n
+    assert commands.run_command(engine, "backlot.production.status.set", {"id": str(pid), "status": "closed"}, ME)["code"] == "BACKLOT_UNKNOWN_COMMAND"
+    res = runner.transition(engine, "production", pid, "start_pre_production", actor=ME)
+    assert (res["from"], res["to"]) == ("development", "pre_production")
+    assert svc.get_production(engine, pid, ME)["status"] == "pre_production"
 
 
 def test_only_members_with_enough_role_may_act(engine: Engine, info: str) -> None:
@@ -245,7 +244,6 @@ def test_only_members_with_enough_role_may_act(engine: Engine, info: str) -> Non
         lambda: svc.get_production(engine, pid, OTHER),
         lambda: svc.list_members(engine, pid, OTHER),
         lambda: svc.update_production(engine, pid, 1, {"title": "x"}, OTHER),
-        lambda: svc.set_status(engine, pid, "closed", None, OTHER),
     ):
         with pytest.raises(PermissionDenied):
             call()
@@ -262,8 +260,10 @@ def test_only_members_with_enough_role_may_act(engine: Engine, info: str) -> Non
     with psycopg.connect(info) as conn:
         conn.execute("UPDATE backlot.production_member SET role = 'coordinator' WHERE actor_ref = %s", (OTHER.ref,))
     assert svc.update_production(engine, pid, 1, {"title": "by anna"}, OTHER)["updated_by"] == OTHER.ref
-    with pytest.raises(PermissionDenied):  # a coordinator may not change the status
-        svc.set_status(engine, pid, "closed", None, OTHER)
+    from cfa4_backlothub.workflow import runner
+
+    with pytest.raises(PermissionDenied):  # a coordinator may not change the status (the flow's transitions need owner or producer)
+        runner.transition(engine, "production", pid, "start_pre_production", actor=OTHER)
     with pytest.raises(ProductionNotFound):
         svc.get_production(engine, uuid.uuid4(), ME)
 
@@ -307,7 +307,7 @@ def test_the_database_itself_refuses_a_status_of_another_list(engine: Engine) ->
 def test_every_command_has_a_descriptor_and_a_json_schema() -> None:
     assert {
         "backlot.production.create", "backlot.production.update", "backlot.production.get", "backlot.production.list",
-        "backlot.production.status.set", "backlot.production.member.list",
+        "backlot.production.member.list",
     } <= set(commands.COMMANDS)  # fmt: skip
     for cid, d in ((c["id"], c) for c in commands.list_commands()):
         assert cid.startswith("backlot.") and d["label"].startswith("command.") and d["menu_path"]
@@ -332,8 +332,8 @@ def test_run_command_never_raises_and_returns_codes(engine: Engine) -> None:
     assert commands.run_command(engine, "backlot.nothing", {}, ME)["code"] == "BACKLOT_UNKNOWN_COMMAND"
     listed = commands.run_command(engine, "backlot.production.list", {"active": "true"}, ME)
     assert listed["ok"] and len(listed["result"]) == 1
-    statused = commands.run_command(engine, "backlot.production.status.set", {"id": pid, "status": "closed"}, ME)
-    assert statused["ok"] and statused["result"]["status"] == "closed"
+    statused = commands.run_command(engine, "backlot.production.start_pre_production", {"id": pid}, ME)  # a generated transition command
+    assert statused["ok"] and statused["result"]["to"] == "pre_production"
     assert commands.run_command(engine, "backlot.production.member.list", {"id": pid}, ME)["result"][0]["role"] == "owner"
 
 

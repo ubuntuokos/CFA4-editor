@@ -41,6 +41,16 @@ it checked and why. `--smoke [--screenshot out.png]`
 starts, waits for the engine, and quits (CI). `--no-autosave` turns off the auto-save and
 crash-recovery journal, `--data-dir` moves it.
 
+**Quick Clip (quick mode).** `cfa4-qt --quick-clip [FILE…]` starts in the quick mode instead of the
+full editor (CFA4-CFA3-CREATIVE-001 0.4 §2, F1): one window for a short vertical video. Media FILEs become a
+new quick clip (imported, back to back, reframed to 9:16 with Auto Reframe); a `.fcproj` opens with its quick
+clip, or the active sequence becomes it. The packaged `io.github.ubuntuokos.cfa4.quickclip.desktop` ("CFA4
+Quick Clip") is the same `cfa4-qt` with `--quick-clip`. In the full editor, Window ▸ Workspaces ▸ Quick Clip and
+File ▸ Open in Quick Mode enter it; its Open in Full Editor goes back with the same sequence open. The window
+borrows the Program monitor (social safe zone on), and every edit is an existing engine command; the quick clip
+is an ordinary sequence marked in its metadata (`quickClip.*`, [control-protocol.md](control-protocol.md)), so
+there is no own file format. F1 enables the Trim and Export steps; Captions and Audio come with F2 and F4.
+
 **OpenGL monitors (trial).** `CFA4_QT_MONITOR_GL=1 cfa4-qt` draws the Program and Source monitors' picture
 through OpenGL (a QOpenGLWidget: the frame goes up as a texture straight from the engine's shared memory
 and is scaled on the GPU). Where no GL context can be made the monitors stay on Qt's raster drawing. Compare
@@ -187,6 +197,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |
 | `python/cfa4_qt/panels/live_studio.py`, `live_studio_workspace.py` | Live Studio (CFA4-LIVE-STUDIO-001): the program preview of `cfa4-studio-host` (S0) and the Live Studio workspace (S1c): scene and source lists, properties and the preview in one window, opened by Graphics and Titles ▸ Live Studio… (`live.studio.window`); every edit is a `live.studio.scene.*` / `live.studio.source.*` command |
+| `python/cfa4_qt/quick_clip/` | Quick Clip (CREATIVE-001 0.4 F1): `model.py` reads `quickClip.state` and works out the timeline requests without Qt, `window.py` is the quick-mode window (`quickClip.*` automation ids) |
 | `python/cfa4_qt/i18n.py`, top-level `i18n/*.tsv` | translations: one catalog per language shared with egui (full Hungarian; the Qt-only strings in a "Qt GUI" section of the other ten) |
 | `python/tests/test_qt_gui.py` | framing, registry, i18n, window against a fake and the real engine |
 | `python/tests/test_qt_translations.py` | every finished language covers the Qt strings, placeholders kept |

@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=CFA4 Quick Clip
+Name[hu]=CFA4 Gyors klip
+GenericName=Short Video Maker
+GenericName[hu]=Rövidvideó-készítő
+Comment=Make a short vertical video in one window with the CFA4 Qt editor's quick mode
+Comment[hu]=Rövid, álló videó készítése egy ablakban, a CFA4 Qt szerkesztő gyors módjával
+Exec=cfa4-qt --quick-clip %F
+TryExec=cfa4-qt
+Icon=io.github.ubuntuokos.cfa4
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.ubuntuokos.cfa4
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=video/mp4;video/x-m4v;video/quicktime;video/x-matroska;video/webm;video/vnd.avi;video/x-msvideo;video/mp2t;video/mpeg;video/3gpp;
+Keywords=short;vertical;reels;shorts;tiktok;clip;video;

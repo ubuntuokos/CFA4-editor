@@ -4108,6 +4108,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::raw_adapter::commands());
     v.extend(crate::redline::commands());
     v.extend(crate::short_clips::commands());
+    v.extend(crate::quick_clip::commands());
     v.extend(crate::marker_exports::commands());
     v.extend(crate::captions_titles::commands());
     v.extend(crate::contact_sheet::commands());
