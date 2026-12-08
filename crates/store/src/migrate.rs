@@ -238,9 +238,10 @@ CREATE TABLE ai.license_acceptance (
 /// state events and the audit chain are append-only: triggers refuse `UPDATE`, `DELETE` and
 /// `TRUNCATE`, and `ensure_app_privileges` narrows the app role the same way. No foreign key leaves
 /// the schema (`task_id` and `project_ref` are text). The state of a version is its last event.
-const PLAN: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const PLAN: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA plan;
 CREATE FUNCTION plan.forbid_change() RETURNS trigger LANGUAGE plpgsql AS $f$
 BEGIN
@@ -335,8 +336,80 @@ END
 $f$;
 CREATE TRIGGER agent_session_ref_immutable BEFORE UPDATE OR DELETE ON plan.agent_session_ref FOR EACH ROW EXECUTE FUNCTION plan.agent_session_ref_only_seen();
 "#,
-    down: "DROP SCHEMA plan CASCADE;",
-}];
+        down: "DROP SCHEMA plan CASCADE;",
+    },
+    Step {
+        version: 2,
+        up: r#"
+-- PLR-F2: annotations and re-anchoring. Everything is append-only: a note is never edited in place
+-- (an edit is a new revision), its state is its last event, a deletion is a tombstone event, and a
+-- move to a new version is a new link row. Offsets count Unicode scalar values (F2 plan 3.1).
+CREATE TABLE plan.annotation (
+    id uuid PRIMARY KEY,
+    plan_id uuid NOT NULL REFERENCES plan.plan (id),
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    section_key text NOT NULL CHECK (length(section_key) <= 512),
+    kind text NOT NULL CHECK (kind IN ('comment', 'correction', 'missing_requirement', 'scope_violation',
+        'risk', 'question', 'blocking_issue', 'acceptance_change', 'dependency', 'decision')),
+    anchor_exact text NOT NULL CHECK (char_length(anchor_exact) BETWEEN 1 AND 4000),
+    anchor_prefix text NOT NULL DEFAULT '' CHECK (char_length(anchor_prefix) <= 32),
+    anchor_suffix text NOT NULL DEFAULT '' CHECK (char_length(anchor_suffix) <= 32),
+    text_hash text NOT NULL CHECK (text_hash ~ '^[0-9a-f]{64}$'),
+    start_offset integer NOT NULL CHECK (start_offset >= 0),
+    end_offset integer NOT NULL,
+    author_kind text NOT NULL CHECK (author_kind = 'user'),
+    author_ref text NOT NULL CHECK (length(author_ref) BETWEEN 1 AND 256),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (end_offset > start_offset)
+);
+CREATE INDEX annotation_version ON plan.annotation (version_id, created_at);
+CREATE TABLE plan.annotation_revision (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    rev_no integer NOT NULL CHECK (rev_no >= 1),
+    body text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 16384),
+    edited_by text NOT NULL CHECK (length(edited_by) BETWEEN 1 AND 256),
+    edited_at timestamptz NOT NULL DEFAULT now(),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    PRIMARY KEY (annotation_id, rev_no)
+);
+CREATE TABLE plan.annotation_event (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    event text NOT NULL CHECK (event IN ('opened', 'addressed', 'resolved', 'withdrawn', 'deleted')),
+    resolution text NOT NULL DEFAULT 'none' CHECK (resolution IN ('none', 'accepted', 'rejected', 'deferred')),
+    agent_response text CHECK (char_length(agent_response) <= 16384),
+    actor_kind text NOT NULL CHECK (actor_kind IN ('user', 'agent', 'system')),
+    actor_ref text NOT NULL CHECK (length(actor_ref) BETWEEN 1 AND 256),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (annotation_id, seq)
+);
+CREATE TABLE plan.annotation_link (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    to_version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    outcome text NOT NULL CHECK (outcome IN ('carried', 'needs_reanchor', 'orphaned', 'reanchored_by_user')),
+    section_key text CHECK (length(section_key) <= 512),
+    start_offset integer CHECK (start_offset >= 0),
+    end_offset integer,
+    candidates jsonb NOT NULL DEFAULT '[]'::jsonb,
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (annotation_id, to_version_id, seq),
+    CHECK ((outcome IN ('carried', 'reanchored_by_user')) = (start_offset IS NOT NULL AND end_offset IS NOT NULL AND end_offset > start_offset))
+);
+CREATE TRIGGER annotation_append_only BEFORE UPDATE OR DELETE ON plan.annotation FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_revision_append_only BEFORE UPDATE OR DELETE ON plan.annotation_revision FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_event_append_only BEFORE UPDATE OR DELETE ON plan.annotation_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_link_append_only BEFORE UPDATE OR DELETE ON plan.annotation_link FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_no_truncate BEFORE TRUNCATE ON plan.annotation FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_revision_no_truncate BEFORE TRUNCATE ON plan.annotation_revision FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_event_no_truncate BEFORE TRUNCATE ON plan.annotation_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_link_no_truncate BEFORE TRUNCATE ON plan.annotation_link FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+"#,
+        down: "DROP TABLE plan.annotation_link, plan.annotation_event, plan.annotation_revision, plan.annotation;",
+    },
+];
 
 const CACHE: &[Step] = &[Step {
     version: 1,
@@ -620,7 +693,8 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         // append-only tables: the app role may INSERT and SELECT only; the sightings column of the
         // session reference is the one update it keeps (plan ch. 5.2). Fixed text, no input.
         tx.batch_execute(
-            "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event FROM cfa4_app_plan; \
+            "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event, \
+             plan.annotation, plan.annotation_revision, plan.annotation_event, plan.annotation_link FROM cfa4_app_plan; \
              REVOKE UPDATE, DELETE ON plan.agent_session_ref FROM cfa4_app_plan; \
              GRANT UPDATE (last_seen_at) ON plan.agent_session_ref TO cfa4_app_plan;",
         )

@@ -13,7 +13,7 @@ use tokio_postgres::Row;
 use crate::{Store, StoreError, check_text, check_uuid};
 
 /// Serialises the writers of the audit chain (a transaction-scoped advisory lock).
-const CHAIN_LOCK: &str = "SELECT pg_advisory_xact_lock(4364101)";
+pub(crate) const CHAIN_LOCK: &str = "SELECT pg_advisory_xact_lock(4364101)";
 const MAX_ROWS: i64 = 1_000;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -83,13 +83,13 @@ pub struct SectionRow {
 }
 
 pub struct PlanStore {
-    store: Store,
+    pub(crate) store: Store,
 }
 
-const GENESIS: &str = "0000000000000000000000000000000000000000000000000000000000000000";
+pub(crate) const GENESIS: &str = "0000000000000000000000000000000000000000000000000000000000000000";
 const KINDS: &[&str] = &["dev", "dev_import", "film", "script", "edit", "production"];
 
-fn corrupt(id: &str, e: impl std::fmt::Display) -> StoreError {
+pub(crate) fn corrupt(id: &str, e: impl std::fmt::Display) -> StoreError {
     StoreError::Corrupt { id: id.to_owned(), detail: e.to_string() }
 }
 
@@ -280,7 +280,7 @@ fn event_json(seq: i64, prev: &str, kind: &str, subject: Option<&str>, actor_kin
     json!({"seq": seq, "prev_hash": prev, "kind": kind, "subject_id": subject, "actor_kind": actor_kind, "actor_ref": actor_ref, "payload": payload, "at_ms": at_ms})
 }
 
-async fn append_audit(
+pub(crate) async fn append_audit(
     tx: &tokio_postgres::Transaction<'_>,
     kind: &str,
     subject: Option<&str>,
@@ -353,3 +353,7 @@ fn version_from(row: &Row) -> Result<VersionRow, StoreError> {
 #[cfg(test)]
 #[path = "plan_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "plan_annot_tests.rs"]
+mod annot_tests;
