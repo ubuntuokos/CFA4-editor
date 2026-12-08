@@ -182,9 +182,35 @@ pub enum Level {
     Warning,
 }
 
+/// How a source element fared in an import (SC-5 plan 4.1). An element that came through faithfully has
+/// no report entry at all: the absence of an entry is the "supported" class.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Class {
+    /// It came through, but the mapping is approximate: the entry says what changed.
+    Converted,
+    /// It was left out because CFA4 cannot represent it (or the source was damaged): the entry names it.
+    Unsupported,
+    /// It was left out on purpose (a documented decision, not a gap).
+    Skipped,
+}
+
+impl Class {
+    pub fn name(self) -> &'static str {
+        match self {
+            Class::Converted => "converted",
+            Class::Unsupported => "unsupported",
+            Class::Skipped => "skipped",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReportEntry {
     pub level: Level,
+    /// The class of the element this entry is about, when the importer classifies it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub class: Option<Class>,
     pub message: String,
     /// How many times this message occurred.
     pub count: u32,
@@ -208,13 +234,47 @@ impl Report {
         self.push_at(level, None, message);
     }
     fn push_at(&mut self, level: Level, location: Option<String>, message: impl Into<String>) {
+        self.push_class(level, None, location, message);
+    }
+    fn push_class(&mut self, level: Level, class: Option<Class>, location: Option<String>, message: impl Into<String>) {
         let message = message.into();
         let location = location.filter(|_| self.entries.len() < MAX_LOCATED_ENTRIES);
-        if let Some(e) = self.entries.iter_mut().find(|e| e.level == level && e.message == message && e.location == location) {
-            e.count += 1;
+        if let Some(e) = self.entries.iter_mut().find(|e| e.level == level && e.class == class && e.message == message && e.location == location) {
+            e.count = e.count.saturating_add(1);
         } else {
-            self.entries.push(ReportEntry { level, message, count: 1, location });
+            self.entries.push(ReportEntry { level, class, message, count: 1, location });
         }
+    }
+    /// A warning for an element that came through approximately.
+    pub fn converted(&mut self, message: impl Into<String>) {
+        self.push_class(Level::Warning, Some(Class::Converted), None, message);
+    }
+    /// [`Report::converted`] with the place it concerns.
+    pub fn converted_at(&mut self, location: impl Into<String>, message: impl Into<String>) {
+        self.push_class(Level::Warning, Some(Class::Converted), Some(location.into()), message);
+    }
+    /// A warning for an element that was left out because it cannot be represented.
+    pub fn unsupported(&mut self, message: impl Into<String>) {
+        self.push_class(Level::Warning, Some(Class::Unsupported), None, message);
+    }
+    /// [`Report::unsupported`] with the place it concerns.
+    pub fn unsupported_at(&mut self, location: impl Into<String>, message: impl Into<String>) {
+        self.push_class(Level::Warning, Some(Class::Unsupported), Some(location.into()), message);
+    }
+    /// How many occurrences of elements fell in `class` (an entry's count is summed).
+    pub fn count_class(&self, class: Class) -> u32 {
+        self.entries.iter().filter(|e| e.class == Some(class)).fold(0u32, |a, e| a.saturating_add(e.count))
+    }
+    /// One line per class that occurred, e.g. `2 converted, 1 unsupported`; empty when nothing was classified.
+    pub fn class_summary(&self) -> String {
+        [Class::Converted, Class::Unsupported, Class::Skipped]
+            .into_iter()
+            .filter_map(|c| match self.count_class(c) {
+                0 => None,
+                n => Some(format!("{n} {}", c.name())),
+            })
+            .collect::<Vec<_>>()
+            .join(", ")
     }
     /// A warning with the place it concerns (a track, a clip, a frame).
     pub fn warn_at(&mut self, location: impl Into<String>, message: impl Into<String>) {
