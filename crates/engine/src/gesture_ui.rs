@@ -2271,12 +2271,22 @@ fn command_rules() -> Value {
 
 /// Effects and VFX contexts (plan §19). No built-in map: an effect is applied only by a mapping the
 /// user made (`effects.apply` needs its `effect` parameter there).
-/// MG8 [DÖNTÉS 3, 4, t155u]: `playhead.set` takes its time from a keyframe under the pointer.
-const EFFECTS_COMMANDS: &[&str] = &["effects.apply", "effects.remove", "window.panel.Effects", "window.panel.EffectControls", "playhead.set"];
+/// MG8 [DÖNTÉS 3, 4, 7, t155u]: `playhead.set` takes its time from a keyframe under the pointer;
+/// the keyframe navigation takes its clip.
+const EFFECTS_COMMANDS: &[&str] = &[
+    "effects.apply",
+    "effects.remove",
+    "window.panel.Effects",
+    "window.panel.EffectControls",
+    "playhead.set",
+    "playhead.nextKeyframe",
+    "playhead.prevKeyframe",
+];
 
 /// MG8: commands the Timeline offers beside its built-in map, for a target under the pointer
-/// (a Volume or track automation keyframe gives `playhead.set` its time).
-const TIMELINE_COMMANDS: &[&str] = &["playhead.set"];
+/// (a Volume or track automation keyframe gives `playhead.set` its time; a clip or a clip's key
+/// gives the keyframe navigation its clip).
+const TIMELINE_COMMANDS: &[&str] = &["playhead.set", "playhead.nextKeyframe", "playhead.prevKeyframe"];
 
 /// Audio context (plan §20). No built-in map. MIDI stays the main path for faders and knobs.
 const AUDIO_COMMANDS: &[&str] = &[
@@ -2286,6 +2296,8 @@ const AUDIO_COMMANDS: &[&str] = &[
     "window.panel.AudioTrackMixer",
     "window.panel.AudioClipMixer",
     "playhead.set",
+    "playhead.nextKeyframe",
+    "playhead.prevKeyframe",
 ];
 
 fn take_context(context: &str) -> Result<String> {
@@ -2978,6 +2990,8 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std
         ("mediaAsset", "mediaBrowser.select" | "mediaBrowser.import") => ("paths", target.get("path").map(|path| json!([path]))),
         ("timelineClip" | "keyframe", "effects.apply") => ("clips", target.get("clip").map(|clip| json!([clip]))),
         ("timelineClip" | "keyframe", "effects.remove") => ("clip", target.get("clip").cloned()),
+        // MG8 [DÖNTÉS 7, t155u]: keyframe navigation on the clip under the pointer
+        ("timelineClip" | "keyframe", "playhead.nextKeyframe" | "playhead.prevKeyframe") => ("clip", target.get("clip").cloned()),
         _ => return Ok(params),
     };
     let Some(value) = value else { return Ok(params) };
@@ -5463,14 +5477,33 @@ mod mg8_tests {
         assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (8, 5));
         // the editor offers `playhead.set` where a key can be under the pointer
         let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
-        let offered = |context: &str| {
-            view["profiles"].as_array().unwrap().iter().find(|p| p["context"] == context).unwrap()["commands"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .any(|c| c == "playhead.set")
+        let offered = |context: &str, command: &str| {
+            view["profiles"].as_array().unwrap().iter().find(|p| p["context"] == context).unwrap()["commands"].as_array().unwrap().iter().any(|c| c == command)
         };
-        assert!(offered("Timeline") && offered("Effects") && offered("VFX") && offered("Audio"));
+        for command in ["playhead.set", "playhead.nextKeyframe", "playhead.prevKeyframe"] {
+            assert!(["Timeline", "Effects", "VFX", "Audio"].iter().all(|context| offered(context, command)), "{command}");
+        }
+    }
+
+    /// MG8 F2 [DÖNTÉS 7, t155u]: the keyframe navigation runs on the clip under the pointer.
+    #[test]
+    fn keyframe_navigation_takes_the_clip_under_the_pointer() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.nextKeyframe", Value::Null);
+        map(&mut s, "Effects", "playhead.prevKeyframe", Value::Null);
+        drag(&mut s, 80_000_000_000, "timeline.canvas", &json!({"kind": "timelineClip", "clip": clip}));
+        assert_eq!(actions(&taken()), [("playhead.nextKeyframe".to_string(), json!({"clip": clip}))]);
+        drag(&mut s, 81_000_000_000, "effectControls.lane", &key(clip, json!("volume"), "level", keys[0].0));
+        assert_eq!(actions(&taken()), [("playhead.prevKeyframe".to_string(), json!({"clip": clip}))]);
+        // nothing under the pointer: the command uses the selection, as from the menu
+        drag(&mut s, 82_000_000_000, "timeline.canvas", &Value::Null);
+        assert_eq!(actions(&taken()), [("playhead.nextKeyframe".to_string(), json!({}))]);
+        // the action runs: the playhead goes to the key
+        let start = s.active_sequence().unwrap().audio_tracks[0].items[0].start;
+        s.set_playhead(start);
+        let reply = s.execute("playhead.nextKeyframe", json!({"clip": clip})).unwrap();
+        assert_eq!(reply["time"].as_i64(), Some(s.sequence_rate().snap(cfa4_time::Tick(keys[0].1)).0));
     }
 
     fn sample(s: &mut Session, body: Value) -> Value {
