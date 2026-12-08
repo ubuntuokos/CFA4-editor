@@ -20,9 +20,11 @@
 //! premultiplied working image: a masked effect is `lerp(original, effected, coverage)` per
 //! channel, an opacity mask scales the layer's premultiplied pixels.
 
-use cfa4_project::{EffectInstance, Mask, MaskMode};
+use cfa4_project::object::ObjectTrack;
+use cfa4_project::{EffectInstance, Mask, MaskMode, MaskPath, MaskSource, Param, ParamValue};
 use cfa4_time::Tick;
 use rayon::prelude::*;
+use std::borrow::Cow;
 
 use crate::image::Image;
 
@@ -159,12 +161,54 @@ pub fn coverage(masks: &[FlatMask], w: usize, h: usize) -> Option<Vec<f32>> {
     Some(acc)
 }
 
+/// The masks as the renderer draws them at media time `t` (OM-A6b-1): a mask whose
+/// [`MaskSource`] is an object follows that object's tracked box, as a rectangle path in clip
+/// pixels (the box is in source pixels, the same space). Everything else about the mask (feather,
+/// expansion, opacity, inversion, mode) is kept.
+///
+/// `objects` are the object tracks of the clip's media item (`Project::objects`). An object that
+/// has no box at `t` (outside its tracked range, no samples, removed, or a box that is not a
+/// finite rectangle) is absent: the mask gets an empty path, so its coverage is 0 (1 when
+/// inverted) and nothing can panic. A drawn mask is returned as it is; without object masks
+/// nothing is copied.
+pub fn resolve_object_masks<'a>(masks: &'a [Mask], objects: Option<&[ObjectTrack]>, t: Tick) -> Cow<'a, [Mask]> {
+    if !masks.iter().any(|m| m.source.object().is_some()) {
+        return Cow::Borrowed(masks);
+    }
+    const LIMIT: f64 = 1.0e9;
+    Cow::Owned(
+        masks
+            .iter()
+            .map(|m| {
+                let Some(id) = m.source.object() else { return m.clone() };
+                let bbox = objects
+                    .and_then(|v| v.iter().find(|o| o.id == id))
+                    .and_then(|o| o.bbox_at(t))
+                    .filter(|b| [b.x, b.y, b.w, b.h].iter().all(|v| v.is_finite() && v.abs() <= LIMIT) && b.w > 0.0 && b.h > 0.0);
+                let path = match bbox {
+                    Some(b) => MaskPath::rect(b.x, b.y, b.x + b.w, b.y + b.h),
+                    None => MaskPath { vertices: Vec::new(), closed: true },
+                };
+                let mut out = m.clone();
+                out.path = Param::new(ParamValue::Path(path));
+                out.source = MaskSource::Path;
+                out
+            })
+            .collect(),
+    )
+}
+
 /// Coverage of an effect's masks on a working image (`px_scale` working px per clip px).
 pub fn effect_coverage(masks: &[Mask], t: Tick, px_scale: f32, w: usize, h: usize) -> Option<Vec<f32>> {
+    effect_coverage_objects(masks, None, t, px_scale, w, h)
+}
+
+/// [`effect_coverage`] for masks that may follow tracked objects ([`resolve_object_masks`]).
+pub fn effect_coverage_objects(masks: &[Mask], objects: Option<&[ObjectTrack]>, t: Tick, px_scale: f32, w: usize, h: usize) -> Option<Vec<f32>> {
     if masks.is_empty() {
         return None;
     }
-    coverage(&prepare(masks, t, px_scale), w, h)
+    coverage(&prepare(&resolve_object_masks(masks, objects, t), t, px_scale), w, h)
 }
 
 /// A tracked object's mask for one frame, ready to rasterize (OM-A3).
@@ -308,11 +352,16 @@ pub fn scale_by(img: &mut Image, cov: &[f32]) {
 
 /// Apply an effect limited to its masks (Premiere: a masked effect only applies inside the mask).
 pub fn apply_effect(img: &mut Image, e: &EffectInstance, cx: &crate::effects::FxCtx<'_>) {
+    apply_effect_objects(img, e, cx, None);
+}
+
+/// [`apply_effect`] with the object tracks of the clip's media item, for masks that follow an object.
+pub fn apply_effect_objects(img: &mut Image, e: &EffectInstance, cx: &crate::effects::FxCtx<'_>, objects: Option<&[ObjectTrack]>) {
     if !e.enabled || e.masks.is_empty() {
         crate::effects::apply(img, e, cx);
         return;
     }
-    let Some(cov) = effect_coverage(&e.masks, cx.t, cx.px_scale, img.w, img.h) else {
+    let Some(cov) = effect_coverage_objects(&e.masks, objects, cx.t, cx.px_scale, img.w, img.h) else {
         crate::effects::apply(img, e, cx);
         return;
     };
@@ -323,8 +372,13 @@ pub fn apply_effect(img: &mut Image, e: &EffectInstance, cx: &crate::effects::Fx
 
 /// Apply the masks of an item's Opacity effect to its layer (before Motion), if any.
 pub fn apply_opacity_masks(img: &mut Image, item: &cfa4_project::TrackItem, t: Tick, px_scale: f32) {
+    apply_opacity_masks_objects(img, item, None, t, px_scale);
+}
+
+/// [`apply_opacity_masks`] with the object tracks of the item's media item.
+pub fn apply_opacity_masks_objects(img: &mut Image, item: &cfa4_project::TrackItem, objects: Option<&[ObjectTrack]>, t: Tick, px_scale: f32) {
     let Some(op) = item.effect("opacity").filter(|e| e.enabled && !e.masks.is_empty()) else { return };
-    if let Some(cov) = effect_coverage(&op.masks, t, px_scale, img.w, img.h) {
+    if let Some(cov) = effect_coverage_objects(&op.masks, objects, t, px_scale, img.w, img.h) {
         scale_by(img, &cov);
     }
 }
@@ -595,5 +649,92 @@ mod tests {
             assert_eq!(c.len(), w * h);
             assert!(c.iter().all(|v| v.is_finite() && (0.0..=1.0).contains(v)));
         }
+    }
+
+    // ---- OM-A6b-1: masks that follow a tracked object ----
+
+    fn object(id: u64, boxes: &[(i64, f64, f64, f64, f64)]) -> ObjectTrack {
+        use cfa4_project::object::{ObjectId, ObjectSample, ObjectSource};
+        let mut o = ObjectTrack::new(ObjectId(id), "o", ObjectSource::Manual);
+        for (time, x, y, w, h) in boxes {
+            o.insert_sample(ObjectSample { time: Tick(*time), bbox: cfa4_geom::Rect::new(*x, *y, *w, *h), score: 1.0, mask: None }).unwrap();
+        }
+        o
+    }
+
+    fn object_mask(id: u64) -> Mask {
+        let mut m = Mask::new("o", MaskPath::ellipse(Vec2::new(5.0, 5.0), Vec2::new(2.0, 2.0)));
+        m.source = MaskSource::Object(cfa4_project::object::ObjectId(id));
+        m.feather = Param::new(ParamValue::Float(0.0));
+        m
+    }
+
+    #[test]
+    fn a_mask_without_objects_is_not_copied() {
+        let drawn = [Mask::new("d", MaskPath::rect(0.0, 0.0, 4.0, 4.0))];
+        assert!(matches!(resolve_object_masks(&drawn, None, Tick(0)), Cow::Borrowed(_)));
+        assert!(matches!(resolve_object_masks(&drawn, Some(&[object(1, &[(0, 0.0, 0.0, 4.0, 4.0)])]), Tick(0)), Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn an_object_mask_follows_the_interpolated_box() {
+        let o = [object(7, &[(0, 10.0, 10.0, 20.0, 20.0), (100, 50.0, 10.0, 20.0, 20.0)])];
+        let masks = [object_mask(7)];
+        // halfway the box is x 30..50, y 10..30; a drawn rectangle of the same box gives the same picture
+        let (w, h) = (80usize, 40usize);
+        let got = effect_coverage_objects(&masks, Some(&o), Tick(50), 1.0, w, h).unwrap();
+        let mut drawn = Mask::new("d", MaskPath::rect(30.0, 10.0, 50.0, 30.0));
+        drawn.feather = Param::new(ParamValue::Float(0.0));
+        let want = effect_coverage(&[drawn], Tick(50), 1.0, w, h).unwrap();
+        assert_eq!(got, want);
+        assert!(got[20 * w + 40] > 0.99, "inside");
+        assert!(got[20 * w + 20] < 0.01, "left of the box");
+        // the box moves: at the start it is at x 10..30
+        let first = effect_coverage_objects(&masks, Some(&o), Tick(0), 1.0, w, h).unwrap();
+        assert!(first[20 * w + 20] > 0.99 && first[20 * w + 40] < 0.01);
+        // working pixels scale like a drawn mask
+        let half = effect_coverage_objects(&masks, Some(&o), Tick(50), 0.5, 40, 20).unwrap();
+        assert!(half[10 * 40 + 20] > 0.99 && half[10 * 40 + 10] < 0.01);
+    }
+
+    #[test]
+    fn an_absent_object_covers_nothing_and_never_panics() {
+        let masks = [object_mask(7)];
+        let cov = |objs: Option<&[ObjectTrack]>, t: i64, masks: &[Mask]| effect_coverage_objects(masks, objs, Tick(t), 1.0, 16, 16).unwrap();
+        let none = |c: &[f32]| c.iter().all(|v| *v == 0.0);
+        let o = [object(7, &[(10, 2.0, 2.0, 8.0, 8.0), (20, 2.0, 2.0, 8.0, 8.0)])];
+        assert!(none(&cov(Some(&o), 5, &masks)), "before the first sample");
+        assert!(none(&cov(Some(&o), 25, &masks)), "after the last sample");
+        assert!(cov(Some(&o), 15, &masks).iter().any(|v| *v > 0.99));
+        assert!(none(&cov(None, 15, &masks)), "no objects for the item");
+        assert!(none(&cov(Some(&[object(8, &[(0, 0.0, 0.0, 9.0, 9.0)])]), 0, &masks)), "dangling id");
+        assert!(
+            none(&cov(Some(&[ObjectTrack::new(cfa4_project::object::ObjectId(7), "e", cfa4_project::object::ObjectSource::Manual)]), 0, &masks)),
+            "no samples"
+        );
+        // a degenerate or absurd box is absent as well
+        for b in [(0.0, 0.0, 0.0, 5.0), (0.0, 0.0, 5.0, 0.0), (1.0e12, 0.0, 5.0, 5.0), (0.0, 0.0, 1.0e12, 1.0e12)] {
+            let o = [object(7, &[(0, b.0, b.1, b.2, b.3)])];
+            assert!(none(&cov(Some(&o), 0, &masks)), "{b:?}");
+        }
+        // inverted: absent means everything is covered
+        let mut inv = object_mask(7);
+        inv.inverted = true;
+        assert!(cov(None, 0, &[inv]).iter().all(|v| *v == 1.0));
+    }
+
+    #[test]
+    fn an_object_mask_keeps_feather_expansion_opacity_and_mode() {
+        let o = [object(3, &[(0, 4.0, 4.0, 8.0, 8.0)])];
+        let mut m = object_mask(3);
+        m.opacity = Param::new(ParamValue::Float(50.0));
+        let c = effect_coverage_objects(&[m.clone()], Some(&o), Tick(0), 1.0, 16, 16).unwrap();
+        assert!((c[8 * 16 + 8] - 0.5).abs() < 1e-4, "opacity");
+        m.expansion = Param::new(ParamValue::Float(2.0));
+        m.opacity = Param::new(ParamValue::Float(100.0));
+        let c = effect_coverage_objects(&[m.clone()], Some(&o), Tick(0), 1.0, 16, 16).unwrap();
+        assert!(c[8 * 16 + 2] > 0.5, "expanded 2 px: x = 2 is inside");
+        m.mode = MaskMode::None;
+        assert!(effect_coverage_objects(&[m], Some(&o), Tick(0), 1.0, 16, 16).is_none(), "mode None is off");
     }
 }
