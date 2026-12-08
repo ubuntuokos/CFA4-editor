@@ -5766,3 +5766,16 @@ export.summary	Low	χαμηλή
 	Top to Bottom	Πάνω προς κάτω
 	Expr	Έκφραση
 	Save Expression	Αποθήκευση έκφρασης
+# F10-C18c: character animation
+	Animate	Κίνηση
+	Backward	Προς τα πίσω
+	Character Animation	Κίνηση χαρακτήρων
+	Forward	Προς τα εμπρός
+	Letters	Γράμματα
+	Lines	Γραμμές
+	Overlap	Επικάλυψη
+	Start Offset	Αρχική μετατόπιση
+	Start Opacity	Αρχική αδιαφάνεια
+	Start Rotation	Αρχική περιστροφή
+	Start Scale	Αρχική κλίμακα
+	Words	Λέξεις

@@ -5764,3 +5764,16 @@
 	Top to Bottom	Dall'alto verso il basso
 	Expr	Espr.
 	Save Expression	Salva espressione
+# F10-C18c: character animation
+	Animate	Anima
+	Backward	All'indietro
+	Character Animation	Animazione dei caratteri
+	Forward	In avanti
+	Letters	Lettere
+	Lines	Righe
+	Overlap	Sovrapposizione
+	Start Offset	Offset iniziale
+	Start Opacity	Opacità iniziale
+	Start Rotation	Rotazione iniziale
+	Start Scale	Scala iniziale
+	Words	Parole

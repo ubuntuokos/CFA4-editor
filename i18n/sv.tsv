@@ -5766,3 +5766,16 @@ export.summary	Low	låg
 	Top to Bottom	Uppifrån och ned
 	Expr	Uttryck
 	Save Expression	Spara uttryck
+# F10-C18c: character animation
+	Animate	Animera
+	Backward	Bakåt
+	Character Animation	Teckenanimering
+	Forward	Framåt
+	Letters	Bokstäver
+	Lines	Rader
+	Overlap	Överlappning
+	Start Offset	Startförskjutning
+	Start Opacity	Startopacitet
+	Start Rotation	Startrotation
+	Start Scale	Startskala
+	Words	Ord

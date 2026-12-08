@@ -5766,3 +5766,16 @@ export.summary	Low	matala
 	Top to Bottom	Ylhäältä alas
 	Expr	Lauseke
 	Save Expression	Tallenna lauseke
+# F10-C18c: character animation
+	Animate	Animoi
+	Backward	Taaksepäin
+	Character Animation	Merkkianimaatio
+	Forward	Eteenpäin
+	Letters	Kirjaimet
+	Lines	Rivit
+	Overlap	Limitys
+	Start Offset	Alkusiirtymä
+	Start Opacity	Alkupeittävyys
+	Start Rotation	Alkukierto
+	Start Scale	Alkuskaala
+	Words	Sanat

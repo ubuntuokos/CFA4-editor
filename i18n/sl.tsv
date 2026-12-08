@@ -5767,3 +5767,16 @@ export.summary	Low	nizka
 	Top to Bottom	Od zgoraj navzdol
 	Expr	Izraz
 	Save Expression	Shrani izraz
+# F10-C18c: character animation
+	Animate	Animiraj
+	Backward	Nazaj
+	Character Animation	Animacija znakov
+	Forward	Naprej
+	Letters	Črke
+	Lines	Vrstice
+	Overlap	Prekrivanje
+	Start Offset	Začetni zamik
+	Start Opacity	Začetna prekrivnost
+	Start Rotation	Začetni zasuk
+	Start Scale	Začetno merilo
+	Words	Besede

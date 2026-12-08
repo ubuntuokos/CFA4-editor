@@ -5764,3 +5764,16 @@ export.summary	Low	thấp
 	Top to Bottom	Trên xuống dưới
 	Expr	Biểu thức
 	Save Expression	Lưu biểu thức
+# F10-C18c: character animation
+	Animate	Tạo chuyển động
+	Backward	Ngược lại
+	Character Animation	Hoạt ảnh ký tự
+	Forward	Tiến tới
+	Letters	Chữ cái
+	Lines	Dòng
+	Overlap	Chồng lấn
+	Start Offset	Độ lệch ban đầu
+	Start Opacity	Độ mờ đục ban đầu
+	Start Rotation	Góc xoay ban đầu
+	Start Scale	Tỉ lệ ban đầu
+	Words	Từ

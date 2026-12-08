@@ -5773,3 +5773,16 @@
 	Top to Bottom	上から下へ
 	Expr	式
 	Save Expression	式を保存
+# F10-C18c: character animation
+	Animate	アニメーション
+	Backward	逆方向
+	Character Animation	文字アニメーション
+	Forward	順方向
+	Letters	文字
+	Lines	行
+	Overlap	重なり
+	Start Offset	開始オフセット
+	Start Opacity	開始不透明度
+	Start Rotation	開始回転
+	Start Scale	開始スケール
+	Words	単語

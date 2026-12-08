@@ -5772,3 +5772,16 @@
 	Top to Bottom	Atas ke Bawah
 	Expr	Ekspr.
 	Save Expression	Simpan Ekspresi
+# F10-C18c: character animation
+	Animate	Animasikan
+	Backward	Mundur
+	Character Animation	Animasi Karakter
+	Forward	Maju
+	Letters	Huruf
+	Lines	Baris
+	Overlap	Tumpang Tindih
+	Start Offset	Offset Awal
+	Start Opacity	Opasitas Awal
+	Start Rotation	Rotasi Awal
+	Start Scale	Skala Awal
+	Words	Kata

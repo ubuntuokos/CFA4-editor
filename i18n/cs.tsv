@@ -5764,3 +5764,16 @@ export.summary	Low	nízká
 	Top to Bottom	Shora dolů
 	Expr	Výraz
 	Save Expression	Uložit výraz
+# F10-C18c: character animation
+	Animate	Animovat
+	Backward	Pozpátku
+	Character Animation	Animace znaků
+	Forward	Dopředu
+	Letters	Písmena
+	Lines	Řádky
+	Overlap	Překryv
+	Start Offset	Počáteční posun
+	Start Opacity	Počáteční krytí
+	Start Rotation	Počáteční otočení
+	Start Scale	Počáteční měřítko
+	Words	Slova

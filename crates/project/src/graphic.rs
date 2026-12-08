@@ -25,6 +25,10 @@ pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
 pub const STROKE_OPTS: &[&str] = &["Outer", "Center", "Inner"];
 pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path"];
 pub const FILL_KIND_OPTS: &[&str] = &["Solid", "Linear Gradient"];
+/// What a per-character animation moves as one (F10-C18c).
+pub const CHAR_ANIM_OPTS: &[&str] = &["None", "Letters", "Words", "Lines"];
+/// The order of a per-character animation.
+pub const CHAR_ORDER_OPTS: &[&str] = &["Forward", "Backward", "From Center", "Random"];
 /// How a layer is uncovered (F10-C18b): Reveal Progress runs from 0 % (hidden) to 100 % (shown).
 pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "Top to Bottom", "Bottom to Top", "From Center"];
 
@@ -132,6 +136,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
     const S: &str = "Shape";
     const ANIM: &str = "Text Animator";
     const WARP: &str = "Text Warp";
+    const CHAR: &str = "Character Animation";
     vec![
         layer_def(
             TEXT_LAYER,
@@ -178,6 +183,15 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                     false,
                     ANIM,
                 ),
+                // F10-C18c: letters / words / lines ease in from a start state as Progress runs
+                chc("char_anim", "Animate", CHAR_ANIM_OPTS, 0, CHAR),
+                chc("char_order", "Order", CHAR_ORDER_OPTS, 0, CHAR),
+                fl("char_progress", "Progress", 100.0, (0.0, 100.0), (0.0, 100.0), "%", CHAR),
+                fl("char_overlap", "Overlap", 50.0, (0.0, 100.0), (0.0, 100.0), "%", CHAR),
+                p("char_offset", "Start Offset", ParamKind::Point, ParamValue::Vec2(Vec2::new(0.0, 0.0)), true, CHAR),
+                fl("char_scale", "Start Scale", 100.0, (0.0, 10_000.0), (0.0, 400.0), "%", CHAR),
+                p("char_rotation", "Start Rotation", ParamKind::Angle, ParamValue::Float(0.0), true, CHAR),
+                fl("char_opacity", "Start Opacity", 0.0, (0.0, 100.0), (0.0, 100.0), "%", CHAR),
             ],
         ),
         layer_def(
@@ -293,8 +307,31 @@ pub struct TextProps {
     pub persp_turn: f32,
     /// Perspective viewing distance in pixels.
     pub persp_distance: f32,
+    /// Per-character animation (F10-C18c), when one is set.
+    pub char_anim: Option<CharAnimProps>,
     /// Per-character style overrides as *byte* ranges of `text` (sorted, non-overlapping).
     pub runs: Vec<(std::ops::Range<usize>, crate::graphic_design::CharStyle)>,
+}
+
+/// A per-character animation evaluated at one time (F10-C18c).
+#[derive(Clone, Debug, PartialEq)]
+pub struct CharAnimProps {
+    /// 1 letters, 2 words, 3 lines ([`CHAR_ANIM_OPTS`]).
+    pub unit: u32,
+    /// Index into [`CHAR_ORDER_OPTS`].
+    pub order: u32,
+    /// 0 every unit in its start state … 1 the text as laid out.
+    pub progress: f32,
+    /// 0 one after another … 1 all together.
+    pub overlap: f32,
+    /// Start offset in layer pixels.
+    pub offset: (f32, f32),
+    /// Start scale (1 = unchanged).
+    pub scale: f32,
+    /// Start rotation in degrees.
+    pub rotation: f32,
+    /// Start opacity (0 … 1).
+    pub opacity: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -418,6 +455,22 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 persp_tilt: ff(e, "persp_tilt", t),
                 persp_turn: ff(e, "persp_turn", t),
                 persp_distance: ff(e, "persp_distance", t),
+                char_anim: match ch(e, "char_anim", t) {
+                    unit @ 1..=3 => {
+                        let off = vv(e, "char_offset", t);
+                        Some(CharAnimProps {
+                            unit,
+                            order: ch(e, "char_order", t).min(3),
+                            progress: (ff(e, "char_progress", t) / 100.0).clamp(0.0, 1.0),
+                            overlap: (ff(e, "char_overlap", t) / 100.0).clamp(0.0, 1.0),
+                            offset: (off.x as f32, off.y as f32),
+                            scale: (ff(e, "char_scale", t) / 100.0).max(0.0),
+                            rotation: ff(e, "char_rotation", t),
+                            opacity: (ff(e, "char_opacity", t) / 100.0).clamp(0.0, 1.0),
+                        })
+                    }
+                    _ => None,
+                },
             }
         }),
         SHAPE_LAYER => {
@@ -683,6 +736,32 @@ mod tests {
         e.params.retain(|k, _| !k.starts_with("mask") && !k.starts_with("reveal"));
         let s = eval_layer(&e, Tick(50), (100, 100)).unwrap();
         assert!(s.mask.is_none() && s.reveal.is_none());
+    }
+
+    #[test]
+    fn character_animation_evaluates() {
+        let mut e = new_text_layer("Letters", Vec2::new(0.0, 0.0), 50.0);
+        let text = |e: &EffectInstance, t: i64| match eval_layer(e, Tick(t), (100, 100)).unwrap().content {
+            LayerContent::Text(x) => x,
+            _ => unreachable!(),
+        };
+        assert!(text(&e, 0).char_anim.is_none(), "off by default");
+        e.params.get_mut("char_anim").unwrap().value = ParamValue::Choice(2);
+        e.params.get_mut("char_offset").unwrap().value = ParamValue::Vec2(Vec2::new(0.0, 40.0));
+        let p = e.params.get_mut("char_progress").unwrap();
+        p.toggle_animation(Tick(0));
+        p.set_at(Tick(0), ParamValue::Float(0.0));
+        p.set_at(Tick(100), ParamValue::Float(100.0));
+        let a = text(&e, 50).char_anim.unwrap();
+        assert_eq!((a.unit, a.order, a.offset, a.scale, a.opacity), (2, 0, (0.0, 40.0), 1.0, 0.0));
+        assert!((a.progress - 0.5).abs() < 0.02 && (a.overlap - 0.5).abs() < 1e-6, "{a:?}");
+        // hostile choices and a layer saved before C18c
+        e.params.get_mut("char_order").unwrap().value = ParamValue::Choice(77);
+        assert_eq!(text(&e, 50).char_anim.unwrap().order, 3);
+        e.params.get_mut("char_anim").unwrap().value = ParamValue::Choice(9);
+        assert!(text(&e, 50).char_anim.is_none());
+        e.params.retain(|k, _| !k.starts_with("char_"));
+        assert!(text(&e, 50).char_anim.is_none());
     }
 
     #[test]

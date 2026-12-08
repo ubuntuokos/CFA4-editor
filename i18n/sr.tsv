@@ -5764,3 +5764,16 @@ export.summary	Low	низак
 	Top to Bottom	Одозго надоле
 	Expr	Израз
 	Save Expression	Сачувај израз
+# F10-C18c: character animation
+	Animate	Анимирај
+	Backward	Уназад
+	Character Animation	Анимација знакова
+	Forward	Напред
+	Letters	Слова
+	Lines	Редови
+	Overlap	Преклапање
+	Start Offset	Почетни помак
+	Start Opacity	Почетна непрозирност
+	Start Rotation	Почетна ротација
+	Start Scale	Почетна размера
+	Words	Речи

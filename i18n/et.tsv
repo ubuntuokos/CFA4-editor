@@ -5766,3 +5766,16 @@ export.summary	Low	madal
 	Top to Bottom	Ülalt alla
 	Expr	Avaldis
 	Save Expression	Salvesta avaldis
+# F10-C18c: character animation
+	Animate	Animeeri
+	Backward	Tagurpidi
+	Character Animation	Märgianimatsioon
+	Forward	Edasi
+	Letters	Tähed
+	Lines	Read
+	Overlap	Kattuvus
+	Start Offset	Algnihe
+	Start Opacity	Algne läbipaistmatus
+	Start Rotation	Algne pööre
+	Start Scale	Algne mastaap
+	Words	Sõnad

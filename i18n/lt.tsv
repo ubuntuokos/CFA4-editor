@@ -5767,3 +5767,16 @@ export.summary	Low	žema
 	Top to Bottom	Iš viršaus į apačią
 	Expr	Išraiška
 	Save Expression	Įrašyti išraišką
+# F10-C18c: character animation
+	Animate	Animuoti
+	Backward	Atgal
+	Character Animation	Simbolių animacija
+	Forward	Pirmyn
+	Letters	Raidės
+	Lines	Eilutės
+	Overlap	Persidengimas
+	Start Offset	Pradinis poslinkis
+	Start Opacity	Pradinis nepermatomumas
+	Start Rotation	Pradinis pasukimas
+	Start Scale	Pradinis mastelis
+	Words	Žodžiai

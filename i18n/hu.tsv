@@ -5803,3 +5803,16 @@ export.summary	Low	alacsony
 	Top to Bottom	Fentről lefelé
 	Expr	Kifejezés
 	Save Expression	Kifejezés mentése
+# F10-C18c: character animation
+	Animate	Animálás
+	Backward	Visszafelé
+	Character Animation	Betűnkénti animáció
+	Forward	Előre
+	Letters	Betűk
+	Lines	Sorok
+	Overlap	Átfedés
+	Start Offset	Kezdő eltolás
+	Start Opacity	Kezdő átlátszatlanság
+	Start Rotation	Kezdő elforgatás
+	Start Scale	Kezdő méretarány
+	Words	Szavak

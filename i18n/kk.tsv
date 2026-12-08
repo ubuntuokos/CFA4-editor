@@ -5766,3 +5766,16 @@ export.summary	Low	төмен
 	Top to Bottom	Жоғарыдан төмен
 	Expr	Өрнек
 	Save Expression	Өрнекті сақтау
+# F10-C18c: character animation
+	Animate	Анимациялау
+	Backward	Кері
+	Character Animation	Таңбалар анимациясы
+	Forward	Алға
+	Letters	Әріптер
+	Lines	Жолдар
+	Overlap	Қабаттасу
+	Start Offset	Бастапқы ығысу
+	Start Opacity	Бастапқы мөлдірсіздік
+	Start Rotation	Бастапқы бұрылу
+	Start Scale	Бастапқы масштаб
+	Words	Сөздер

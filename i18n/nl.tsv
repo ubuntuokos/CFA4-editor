@@ -5764,3 +5764,16 @@ export.summary	Low	laag
 	Top to Bottom	Boven naar onder
 	Expr	Expressie
 	Save Expression	Expressie opslaan
+# F10-C18c: character animation
+	Animate	Animeren
+	Backward	Achterwaarts
+	Character Animation	Tekenanimatie
+	Forward	Voorwaarts
+	Letters	Letters
+	Lines	Regels
+	Overlap	Overlap
+	Start Offset	Beginverschuiving
+	Start Opacity	Begindekking
+	Start Rotation	Beginrotatie
+	Start Scale	Beginschaal
+	Words	Woorden

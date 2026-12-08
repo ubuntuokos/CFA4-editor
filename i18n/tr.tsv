@@ -5765,3 +5765,16 @@ export.summary	Low	düşük
 	Top to Bottom	Yukarıdan Aşağıya
 	Expr	İfade
 	Save Expression	İfadeyi kaydet
+# F10-C18c: character animation
+	Animate	Canlandır
+	Backward	Geriye
+	Character Animation	Karakter Animasyonu
+	Forward	İleriye
+	Letters	Harfler
+	Lines	Satırlar
+	Overlap	Örtüşme
+	Start Offset	Başlangıç Kayması
+	Start Opacity	Başlangıç Opaklığı
+	Start Rotation	Başlangıç Dönüşü
+	Start Scale	Başlangıç Ölçeği
+	Words	Sözcükler

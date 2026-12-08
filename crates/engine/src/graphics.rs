@@ -218,6 +218,14 @@ fn param_id(k: &str) -> &str {
         "maskInvert" => "mask_invert",
         "revealProgress" => "reveal_progress",
         "revealSoftness" => "reveal_softness",
+        "charAnim" => "char_anim",
+        "charOrder" => "char_order",
+        "charProgress" => "char_progress",
+        "charOverlap" => "char_overlap",
+        "charOffset" => "char_offset",
+        "charScale" => "char_scale",
+        "charRotation" => "char_rotation",
+        "charOpacity" => "char_opacity",
         other => other,
     }
 }
@@ -231,6 +239,8 @@ pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<Par
             "stroke_type" | "stroke2_type" => graphic::STROKE_OPTS,
             "fill_kind" => graphic::FILL_KIND_OPTS,
             "reveal" => graphic::REVEAL_OPTS,
+            "char_anim" => graphic::CHAR_ANIM_OPTS,
+            "char_order" => graphic::CHAR_ORDER_OPTS,
             "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
             "shape" => SHAPE_OPTS,
             _ => &[],

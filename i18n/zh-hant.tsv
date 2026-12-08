@@ -5763,3 +5763,16 @@ export.summary	Low	低
 	Top to Bottom	由上至下
 	Expr	運算式
 	Save Expression	儲存運算式
+# F10-C18c: character animation
+	Animate	動畫
+	Backward	反向
+	Character Animation	字元動畫
+	Forward	正向
+	Letters	字母
+	Lines	行
+	Overlap	重疊
+	Start Offset	起始位移
+	Start Opacity	起始不透明度
+	Start Rotation	起始旋轉
+	Start Scale	起始縮放
+	Words	字詞

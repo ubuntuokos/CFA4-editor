@@ -5764,3 +5764,16 @@ export.summary	Low	niska
 	Top to Bottom	Od góry do dołu
 	Expr	Wyrażenie
 	Save Expression	Zapisz wyrażenie
+# F10-C18c: character animation
+	Animate	Animuj
+	Backward	Wstecz
+	Character Animation	Animacja znaków
+	Forward	Do przodu
+	Letters	Litery
+	Lines	Wiersze
+	Overlap	Nakładanie
+	Start Offset	Przesunięcie początkowe
+	Start Opacity	Krycie początkowe
+	Start Rotation	Obrót początkowy
+	Start Scale	Skala początkowa
+	Words	Słowa
