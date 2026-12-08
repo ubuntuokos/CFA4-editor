@@ -1068,6 +1068,30 @@ mod tests {
     }
 
     #[test]
+    fn ac07_a_midi_controller_and_a_deck_run_their_commands_in_the_same_pass() {
+        fresh();
+        let cc41 = ControlId::Midi { channel: 0, kind: MidiKind::Cc, number: 41 };
+        let mut prefs = ControlSurfacePrefs::default();
+        prefs.devices.push(DeviceSetting {
+            device: "midi:k:p".into(),
+            bindings: vec![Binding { control: cc41.clone(), command: "playback.toggle".into(), params: Value::Null, context: String::new() }],
+            ..Default::default()
+        });
+        prefs.devices.push(DeviceSetting {
+            device: "virtual:1".into(),
+            bindings: vec![Binding { control: ControlId::hid_named("key1"), command: "edit.undo".into(), params: Value::Null, context: String::new() }],
+            ..Default::default()
+        });
+        let mut r = Router::default();
+        let midi = SurfaceInput::Absolute { control: cc41, value: 127, bits: 7 };
+        let deck = SurfaceInput::Button { control: ControlId::hid_named("key1"), pressed: true };
+        let out = r.route(&prefs, vec![], vec![queued("midi:k:p", 1, midi), queued("virtual:1", 1, deck)], 0, Instant::now());
+        let mut commands: Vec<&str> = out.iter().filter(|e| e["event"] == "surfaceAction").filter_map(|e| e["command"].as_str()).collect();
+        commands.sort_unstable();
+        assert_eq!(commands, ["edit.undo", "playback.toggle"], "every event arrives, none shadows the other: {out:?}");
+    }
+
+    #[test]
     fn devices_carry_the_users_choices() {
         let mut s = Session::default();
         s.prefs.control_surfaces.devices.push(DeviceSetting { device: "midi:a:b".into(), enabled: false, ..Default::default() });
