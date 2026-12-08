@@ -5745,3 +5745,14 @@ export.summary	Low	düşük
 	Unidirectional B-frames	Tek yönlü B kareleri
 	High quality	Yüksek kalite
 	Ultra high quality	Ultra yüksek kalite
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Aşağıdan Yukarıya
+	From Center	Merkezden
+	Invert Mask	Maskeyi Tersine Çevir
+	Mask and Reveal	Maske ve Açığa Çıkarma
+	Mask with Layer	Katmanla Maskele
+	Reveal	Açığa Çıkarma
+	Reveal Progress	Açığa Çıkarma İlerlemesi
+	Reveal Softness	Açığa Çıkarma Yumuşaklığı
+	Right to Left	Sağdan Sola
+	Top to Bottom	Yukarıdan Aşağıya

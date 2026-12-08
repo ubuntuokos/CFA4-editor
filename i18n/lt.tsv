@@ -5747,3 +5747,14 @@ export.summary	Low	žema
 	Unidirectional B-frames	Vienkrypčiai B kadrai
 	High quality	Aukšta kokybė
 	Ultra high quality	Itin aukšta kokybė
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Iš apačios į viršų
+	From Center	Iš centro
+	Invert Mask	Invertuoti kaukę
+	Mask and Reveal	Kaukė ir atskleidimas
+	Mask with Layer	Maskuoti sluoksniu
+	Reveal	Atskleidimas
+	Reveal Progress	Atskleidimo eiga
+	Reveal Softness	Atskleidimo švelnumas
+	Right to Left	Iš dešinės į kairę
+	Top to Bottom	Iš viršaus į apačią

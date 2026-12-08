@@ -62,6 +62,7 @@ SECTIONS = (
     N_("Text Warp"),
     N_("Shape"),
     N_("Appearance"),
+    N_("Mask and Reveal"),
 )
 CHOICE_NAMES = (
     N_("Rectangle"),
@@ -77,6 +78,11 @@ CHOICE_NAMES = (
     N_("Roll"),
     N_("Crawl Left"),
     N_("Crawl Right"),
+    N_("Left to Right"),
+    N_("Right to Left"),
+    N_("Top to Bottom"),
+    N_("Bottom to Top"),
+    N_("From Center"),
 )
 
 
@@ -794,6 +800,8 @@ class GraphicEditor(QWidget):
             self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
         if self._section("Appearance")[0]:
             self._appearance()
+        if self._section("Mask and Reveal")[0]:
+            self._mask_reveal()
         self.lay.addStretch(1)
 
     def _layers(self) -> None:
@@ -1194,6 +1202,19 @@ class GraphicEditor(QWidget):
             self.number("   " + tr("Opacity"), "glow_opacity", 0.5, 0, 100, 0, " %")
             self.number("   " + tr("Size"), "glow_size", 0.5, 0, 1000, 0, "")
             self.number("   " + tr("Blur"), "glow_blur", 0.5, 0, 1000, 0, "")
+
+    def _mask_reveal(self) -> None:
+        """F10-C18b: the layer as a mask for the layers below it, and its reveal (a keyframeable wipe)."""
+        row = self._row(tr("Mask"))
+        self.check(row, "mask", tr("Mask with Layer"))
+        self.check(row, "mask_invert", tr("Invert Mask"))
+        row.addStretch(1)
+        row = self._row(tr("Reveal"))
+        self.choice(row, "reveal", [str(x) for x in self.data.get("reveals") or []], 130)
+        row.addStretch(1)
+        if self.param("reveal"):
+            self.number("   " + tr("Progress"), "reveal_progress", 0.5, 0, 100, 0, " %")
+            self.number("   " + tr("Softness"), "reveal_softness", 0.5, 0, 10_000, 0, "")
 
     def _template(self) -> None:
         tpl = self.data.get("template") or {}

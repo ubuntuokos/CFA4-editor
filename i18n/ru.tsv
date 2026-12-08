@@ -5727,3 +5727,14 @@
 	Unidirectional B-frames	Однонаправленные B-кадры
 	High quality	Высокое качество
 	Ultra high quality	Сверхвысокое качество
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Снизу вверх
+	From Center	Из центра
+	Invert Mask	Инвертировать маску
+	Mask and Reveal	Маска и появление
+	Mask with Layer	Маскировать слоем
+	Reveal	Появление
+	Reveal Progress	Прогресс появления
+	Reveal Softness	Мягкость появления
+	Right to Left	Справа налево
+	Top to Bottom	Сверху вниз

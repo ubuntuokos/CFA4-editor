@@ -5746,3 +5746,14 @@ export.summary	Low	төмен
 	Unidirectional B-frames	Бір бағытты B-кадрлар
 	High quality	Жоғары сапа
 	Ultra high quality	Ультражоғары сапа
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Төменнен жоғары
+	From Center	Ортасынан
+	Invert Mask	Масканы инверттеу
+	Mask and Reveal	Маска және ашылу
+	Mask with Layer	Қабатпен маскалау
+	Reveal	Ашылу
+	Reveal Progress	Ашылу барысы
+	Reveal Softness	Ашылу жұмсақтығы
+	Right to Left	Оңнан солға
+	Top to Bottom	Жоғарыдан төмен

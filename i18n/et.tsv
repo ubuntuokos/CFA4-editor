@@ -5746,3 +5746,14 @@ export.summary	Low	madal
 	Unidirectional B-frames	Ühesuunalised B-kaadrid
 	High quality	Kõrge kvaliteet
 	Ultra high quality	Ülikõrge kvaliteet
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alt üles
+	From Center	Keskelt
+	Invert Mask	Pööra mask ümber
+	Mask and Reveal	Mask ja paljastus
+	Mask with Layer	Maski kihiga
+	Reveal	Paljastus
+	Reveal Progress	Paljastuse edenemine
+	Reveal Softness	Paljastuse pehmus
+	Right to Left	Paremalt vasakule
+	Top to Bottom	Ülalt alla

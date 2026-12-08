@@ -5743,3 +5743,14 @@ export.summary	Low	低
 	Unidirectional B-frames	單向 B 影格
 	High quality	高品質
 	Ultra high quality	超高品質
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	由下至上
+	From Center	由中心
+	Invert Mask	反轉遮罩
+	Mask and Reveal	遮罩與顯現
+	Mask with Layer	以圖層遮罩
+	Reveal	顯現
+	Reveal Progress	顯現進度
+	Reveal Softness	顯現柔和度
+	Right to Left	由右至左
+	Top to Bottom	由上至下

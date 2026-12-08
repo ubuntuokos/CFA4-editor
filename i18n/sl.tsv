@@ -5747,3 +5747,14 @@ export.summary	Low	nizka
 	Unidirectional B-frames	Enosmerni B-sličice
 	High quality	Visoka kakovost
 	Ultra high quality	Ultravisoka kakovost
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Od spodaj navzgor
+	From Center	Iz središča
+	Invert Mask	Obrni masko
+	Mask and Reveal	Maska in razkritje
+	Mask with Layer	Maskiraj s plastjo
+	Reveal	Razkritje
+	Reveal Progress	Napredek razkritja
+	Reveal Softness	Mehkoba razkritja
+	Right to Left	Od desne proti levi
+	Top to Bottom	Od zgoraj navzdol

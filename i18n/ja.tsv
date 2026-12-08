@@ -5753,3 +5753,14 @@
 	Unidirectional B-frames	単方向Bフレーム
 	High quality	高画質
 	Ultra high quality	超高画質
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	下から上へ
+	From Center	中央から
+	Invert Mask	マスクを反転
+	Mask and Reveal	マスクと表示
+	Mask with Layer	レイヤーでマスク
+	Reveal	表示
+	Reveal Progress	表示の進行状況
+	Reveal Softness	表示の柔らかさ
+	Right to Left	右から左へ
+	Top to Bottom	上から下へ

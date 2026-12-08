@@ -5746,3 +5746,14 @@ export.summary	Low	lav
 	Unidirectional B-frames	Envejs B-frames
 	High quality	Høj kvalitet
 	Ultra high quality	Ultrahøj kvalitet
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Bund til top
+	From Center	Fra midten
+	Invert Mask	Inverter maske
+	Mask and Reveal	Maske og afsløring
+	Mask with Layer	Maskér med lag
+	Reveal	Afsløring
+	Reveal Progress	Afsløringens status
+	Reveal Softness	Afsløringens blødhed
+	Right to Left	Højre til venstre
+	Top to Bottom	Top til bund

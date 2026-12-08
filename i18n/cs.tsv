@@ -5744,3 +5744,14 @@ export.summary	Low	nízká
 	Unidirectional B-frames	Jednosměrné B-snímky
 	High quality	Vysoká kvalita
 	Ultra high quality	Ultra vysoká kvalita
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Zdola nahoru
+	From Center	Od středu
+	Invert Mask	Invertovat masku
+	Mask and Reveal	Maska a odhalení
+	Mask with Layer	Maskovat vrstvou
+	Reveal	Odhalení
+	Reveal Progress	Průběh odhalení
+	Reveal Softness	Měkkost odhalení
+	Right to Left	Zprava doleva
+	Top to Bottom	Shora dolů

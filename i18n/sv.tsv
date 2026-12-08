@@ -5746,3 +5746,14 @@ export.summary	Low	låg
 	Unidirectional B-frames	Enkelriktade B-bildrutor
 	High quality	Hög kvalitet
 	Ultra high quality	Ultrahög kvalitet
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Nedifrån och upp
+	From Center	Från mitten
+	Invert Mask	Invertera mask
+	Mask and Reveal	Mask och avslöjande
+	Mask with Layer	Maskera med lager
+	Reveal	Avslöjande
+	Reveal Progress	Avslöjandets förlopp
+	Reveal Softness	Avslöjandets mjukhet
+	Right to Left	Höger till vänster
+	Top to Bottom	Uppifrån och ned

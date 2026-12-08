@@ -5747,3 +5747,14 @@ export.summary	Low	დაბალი
 	Unidirectional B-frames	ცალმხრივი B-კადრები
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	ქვემოდან ზემოთ
+	From Center	ცენტრიდან
+	Invert Mask	ნიღბის ინვერსია
+	Mask and Reveal	ნიღაბი და გამოჩენა
+	Mask with Layer	ფენით ნიღბვა
+	Reveal	გამოჩენა
+	Reveal Progress	გამოჩენის პროგრესი
+	Reveal Softness	გამოჩენის სირბილე
+	Right to Left	მარჯვნიდან მარცხნივ
+	Top to Bottom	ზემოდან ქვემოთ
