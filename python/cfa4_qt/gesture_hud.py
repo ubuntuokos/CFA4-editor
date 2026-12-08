@@ -25,8 +25,10 @@ from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QLineEdit,
+    QListWidget,
     QMenu,
     QPlainTextEdit,
+    QScrollArea,
     QScrollBar,
     QSplitterHandle,
     QTextEdit,
@@ -70,6 +72,12 @@ _ENTRY_ROLE = _PATH_ROLE + 1
 _EFFECT_ID_ROLE = _PATH_ROLE
 _EFFECT_KIND_ROLE = _PATH_ROLE + 1
 _EFFECT_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+# MG10 [DÖNTÉS 1, 7, t163u]: the Project panel's three views, on the panel (`project`) and on a bin
+# tab or window (`projectBin.<k>`): the List view (`project.tree` / `projectBin.<k>.list`), the Icon
+# view (`….icons`) and the Freeform canvas (`….freeform`, in its scroll area `….freeformScroll`).
+# panels/project.py keeps an item's id in ITEM_ROLE (Qt.UserRole; a bin row has BIN_ROLE instead).
+_PROJECT_VIEW = re.compile(r"(?:project|projectBin\.\d+)\.(tree|list|icons|freeform|freeformScroll)")
+_PROJECT_ITEM_ROLE = _PATH_ROLE
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -135,6 +143,8 @@ class GestureHud(QWidget):
 
 
 def _panel_widget(name: str) -> bool:
+    if _project_widget(name):
+        return True
     return name.startswith(("timeline.", "mediaBrowser.", "panel.menu.Timeline", "panel.menu.MediaBrowser")) or name in {
         "panel.Timeline",
         "panel.MediaBrowser",
@@ -142,6 +152,13 @@ def _panel_widget(name: str) -> bool:
         # Effects context (gesture_ui.rs module_of: `effects.*`), as the Media Browser list is
         "effects.tree",
     }
+
+
+def _project_widget(name: str) -> bool:
+    """MG10 [DÖNTÉS 7, t163u]: the Project panel and its bin tabs and windows are the Project context
+    (gesture_ui.rs module_of: `panel.Project`, `project.*`, `projectBin.*`); `panel.ProjectNotes`
+    is not."""
+    return name == "panel.Project" or name.startswith(("project.", "projectBin."))
 
 
 def _widget_name(watched: QObject) -> str:
@@ -278,12 +295,38 @@ def _effects_row(tree: QTreeWidget, global_pos: QPoint) -> dict[str, Any] | None
     return {"kind": "effect", "effect": ident}
 
 
+def _u64(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value < 2**64 else None
+
+
+def _project_item(widget: QWidget, kind: str, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG10 [DÖNTÉS 1, 9, t163u]: the project item under the pointer in a Project view: a List row
+    (its first column's ITEM_ROLE), an Icon cell or a Freeform card. A bin row, empty space and a
+    card-less spot are no target; the engine checks that the id is an item of the project."""
+    ident: object = None
+    if kind in ("tree", "list") and isinstance(widget, QTreeWidget):
+        row = widget.itemAt(widget.viewport().mapFromGlobal(global_pos))
+        ident = row.data(0, _PROJECT_ITEM_ROLE) if row is not None else None
+    elif kind == "icons" and isinstance(widget, QListWidget):
+        cell = widget.itemAt(widget.viewport().mapFromGlobal(global_pos))
+        ident = cell.data(_PROJECT_ITEM_ROLE) if cell is not None else None
+    else:
+        canvas = widget.widget() if kind == "freeformScroll" and isinstance(widget, QScrollArea) else widget
+        card_at = getattr(canvas, "card_at", None)
+        if canvas is None or not callable(card_at):
+            return None
+        card = card_at(QPointF(canvas.mapFromGlobal(global_pos)))
+        ident = card.get("item") if isinstance(card, dict) else None
+    item = _u64(ident)
+    return {"kind": "projectItem", "item": item} if item is not None else None
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
     a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
     caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
-    Effects tree effect or transition row. Only ids go to the engine; it finds the times in the
-    project (GDR-24)."""
+    Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
+    Freeform view. Only ids go to the engine; it finds the times in the project (GDR-24)."""
     view = _area_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -296,6 +339,9 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     for widget in _views(watched):
         if widget.objectName() == "effects.tree" and isinstance(widget, QTreeWidget):
             return _effects_row(widget, global_pos)
+        project_view = _PROJECT_VIEW.fullmatch(widget.objectName())
+        if project_view is not None:
+            return _project_item(widget, project_view.group(1), global_pos)
         if widget.objectName() == "effectControls.lane":
             return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)

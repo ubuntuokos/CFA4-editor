@@ -2300,6 +2300,10 @@ const AUDIO_COMMANDS: &[&str] = &[
     "playhead.prevKeyframe",
 ];
 
+/// MG10 [DÖNTÉS 7, t163u]: the Project context (the Project panel, its bin tabs and windows). No
+/// built-in map: `source.open` takes the project item under the pointer (`projectItem`).
+const PROJECT_COMMANDS: &[&str] = &["source.open", "window.panel.Project"];
+
 fn take_context(context: &str) -> Result<String> {
     let canonical = canonical_context(context);
     if canonical != "global" && !gesture_id_ok(&canonical) {
@@ -2316,6 +2320,8 @@ fn canonical_context(context: &str) -> String {
         "effects" | "effect controls" | "effectcontrols" => "Effects".into(),
         "vfx" => "VFX".into(),
         "audio" => "Audio".into(),
+        // MG10 [DÖNTÉS 7, t163u]
+        "project" => "Project".into(),
         _ => key.to_string(),
     }
 }
@@ -2443,6 +2449,11 @@ fn module_of(widget: &str) -> Option<&'static str> {
     {
         return Some("Audio");
     }
+    // MG10 [DÖNTÉS 7, t163u]: the Project panel, its views and its bin tabs and windows
+    // (`projectBin.<k>.*`). `panel.ProjectNotes` is another panel.
+    if widget == "panel.Project" || widget.starts_with("project.") || widget.starts_with("projectBin.") {
+        return Some("Project");
+    }
     None
 }
 
@@ -2520,6 +2531,7 @@ fn profiles_json(ui: &UiState, prefs: &ControlSurfacePrefs) -> Vec<Value> {
         json!({"context": "Effects", "panel": "Effects", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "VFX", "panel": "", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "Audio", "panel": "Audio Track Mixer", "builtin": true, "mappings": [], "commands": AUDIO_COMMANDS}),
+        json!({"context": "Project", "panel": "Project", "builtin": true, "mappings": [], "commands": PROJECT_COMMANDS}),
     ]
 }
 
@@ -3772,7 +3784,8 @@ mod tests {
         assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
         assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
         let contexts: Vec<&str> = view["profiles"].as_array().unwrap().iter().filter_map(|row| row["context"].as_str()).collect();
-        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio"]);
+        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row
+        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project"]);
         assert_eq!(module_of("panel.EffectControls"), Some("Effects"));
         assert_eq!(module_of("mixer.strip.A1"), Some("Audio"));
         assert_eq!(canonical_context("vfx"), "VFX");
