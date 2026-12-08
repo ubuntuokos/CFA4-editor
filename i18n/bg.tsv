@@ -5812,3 +5812,19 @@ export.summary	Low	ниско
 	Start Scale	Начален мащаб
 	Words	Думи
 	Binaural stereo (for headphones)	Бинаурално стерео (за слушалки)
+	Quick Clip	Бърз клип
+	QuickClip	Бърз клип
+	Open in Quick Clip	Отваряне в Бърз клип
+	Open in Quick Mode	Отваряне в бърз режим
+	Open in Full Editor	Отваряне в пълния редактор
+	Drag video files here, or click Open	Плъзнете видеофайлове тук или щракнете върху Отваряне
+	Cut at Playhead	Срязване при главата за възпроизвеждане
+	Move Earlier	Преместване по-рано
+	Move Later	Преместване по-късно
+	Check and Export…	Проверка и експортиране…
+	Comes in a later version of the quick mode	Предстои в по-късна версия на бързия режим
+	No problems found.	Не са открити проблеми.
+	{count} problems marked on the timeline.	Отбелязани проблеми на времевата линия: {count}.
+	No quick clip yet	Все още няма бърз клип
+	Move the playhead over a clip to cut it	Поставете главата за възпроизвеждане върху клип, за да го срежете
+	Some files were not imported: {errors}	Някои файлове не бяха импортирани: {errors}

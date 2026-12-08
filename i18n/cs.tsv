@@ -5809,3 +5809,19 @@ export.summary	Low	nízká
 	Start Scale	Počáteční měřítko
 	Words	Slova
 	Binaural stereo (for headphones)	Binaurální stereo (pro sluchátka)
+	Quick Clip	Rychlý klip
+	QuickClip	Rychlý klip
+	Open in Quick Clip	Otevřít v Rychlém klipu
+	Open in Quick Mode	Otevřít v rychlém režimu
+	Open in Full Editor	Otevřít v plném editoru
+	Drag video files here, or click Open	Přetáhněte sem videosoubory nebo klikněte na Otevřít
+	Cut at Playhead	Střih na přehrávací hlavě
+	Move Earlier	Posunout dříve
+	Move Later	Posunout později
+	Check and Export…	Zkontrolovat a exportovat…
+	Comes in a later version of the quick mode	Přijde v pozdější verzi rychlého režimu
+	No problems found.	Nebyly nalezeny žádné problémy.
+	{count} problems marked on the timeline.	Na časové ose označeno problémů: {count}.
+	No quick clip yet	Zatím žádný rychlý klip
+	Move the playhead over a clip to cut it	Pro střih přesuňte přehrávací hlavu nad klip
+	Some files were not imported: {errors}	Některé soubory nebyly importovány: {errors}

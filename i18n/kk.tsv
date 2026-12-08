@@ -5811,3 +5811,19 @@ export.summary	Low	төмен
 	Start Scale	Бастапқы масштаб
 	Words	Сөздер
 	Binaural stereo (for headphones)	Бинауралды стерео (құлаққап үшін)
+	Quick Clip	Жылдам клип
+	QuickClip	Жылдам клип
+	Open in Quick Clip	Жылдам клипте ашу
+	Open in Quick Mode	Жылдам режимде ашу
+	Open in Full Editor	Толық редакторда ашу
+	Drag video files here, or click Open	Бейне файлдарды осында сүйреңіз немесе «Ашу…» түймесін басыңыз
+	Cut at Playhead	Ойнату көрсеткішінде кесу
+	Move Earlier	Ертерек жылжыту
+	Move Later	Кейінірек жылжыту
+	Check and Export…	Тексеру және экспорттау…
+	Comes in a later version of the quick mode	Жылдам режимнің кейінгі нұсқасында келеді
+	No problems found.	Ешқандай мәселе табылмады.
+	{count} problems marked on the timeline.	Уақыт сызығында белгіленген мәселелер: {count}.
+	No quick clip yet	Әзірге жылдам клип жоқ
+	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
+	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}

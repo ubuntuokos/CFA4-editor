@@ -121,6 +121,23 @@ else
   rm -f -- "$credits_entry"
 fi
 
+# Quick Clip (CREATIVE-001 0.4 F1): the quick mode's menu entry starts the same Qt GUI with
+# --quick-clip; the absolute launcher, or no entry when this tarball has none.
+quick_entry="$prefix/share/applications/$app_id.quickclip.desktop"
+if [ -f "$source_dir/share/applications/$app_id.quickclip.desktop" ]; then
+  qt_exec="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/[\\"`$]/\\&/g; s/\\/\\\\/g')"
+  qt_try="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/\\/\\\\/g')"
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      Exec=*) printf 'Exec="%s" --quick-clip %%F\n' "$qt_exec" ;;
+      TryExec=*) printf 'TryExec=%s\n' "$qt_try" ;;
+      *) printf '%s\n' "$line" ;;
+    esac
+  done <"$source_dir/share/applications/$app_id.quickclip.desktop" >"$quick_entry"
+else
+  rm -f -- "$quick_entry"
+fi
+
 # Cache tools are optional; installing binaries must also work on minimal systems.
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database -q "$prefix/share/applications" || echo 'warning: desktop cache refresh failed' >&2

@@ -5808,3 +5808,19 @@ export.summary	Low	低
 	Start Scale	起始縮放
 	Words	字詞
 	Binaural stereo (for headphones)	雙耳立體聲（用於耳機）
+	Quick Clip	快速剪輯
+	QuickClip	快速剪輯
+	Open in Quick Clip	在快速剪輯中開啟
+	Open in Quick Mode	在快速模式中開啟
+	Open in Full Editor	在完整編輯器中開啟
+	Drag video files here, or click Open	將視訊檔案拖曳到這裡，或按一下「開啟…」
+	Cut at Playhead	在播放頭處剪下
+	Move Earlier	往前移
+	Move Later	往後移
+	Check and Export…	檢查並輸出…
+	Comes in a later version of the quick mode	將在快速模式的後續版本中提供
+	No problems found.	未發現問題。
+	{count} problems marked on the timeline.	已在時間軸上標記 {count} 個問題。
+	No quick clip yet	尚無快速剪輯
+	Move the playhead over a clip to cut it	將播放頭移到剪輯上方即可剪下
+	Some files were not imported: {errors}	部分檔案未能匯入：{errors}

@@ -63,6 +63,12 @@ def main(argv: list[str] | None = None) -> int:
         "every other file is imported)",
     )
     parser.add_argument("--credits", metavar="FILE", help="open this credits file (.cfa4credits), template (.cfa4credtpl) or spreadsheet in the Credits workspace")
+    parser.add_argument(
+        "--quick-clip",
+        action="store_true",
+        help="start in the quick mode (Quick Clip): a short vertical video in one window; media FILEs become a new "
+        "quick clip, a project (.fcproj) opens with its quick clip",
+    )
     parser.add_argument("--engine", help="path to cfa4-cli (default: PATH, then target/)")
     parser.add_argument("--demo", action="store_true", help="open the built-in demo project")
     parser.add_argument("--data-dir", help="CFA4 data directory (auto-save, recovery, presets)")
@@ -190,8 +196,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cfa4-qt: control channel on 127.0.0.1:{control.port()}", file=sys.stderr, flush=True)
         # driving the app never steals the user's keyboard (egui's): opened without activating it
         window.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
-    window.show()
-    import_at_start(engine, window, media)
+    if args.quick_clip:
+        # the quick-mode window instead of the full editor: once the engine runs (and has opened
+        # the launch project, if any), a new quick clip from the media files or the project's own
+        from .quick_clip.model import launch_request
+
+        request = launch_request([*([project] if project else []), *media])
+
+        def quick(_hello: dict, request: tuple[str, dict] = request) -> None:
+            QTimer.singleShot(0, lambda: window.enter_quick_clip(request))
+
+        engine.started.connect(quick)
+    else:
+        window.show()
+        import_at_start(engine, window, media)
     if credits:
         # once the engine has a sequence: the workspace lays out against its frame
         def open_credits(_hello: dict, path: str = credits) -> None:
@@ -204,7 +222,9 @@ def main(argv: list[str] | None = None) -> int:
 
         def finish() -> None:
             if args.screenshot:
-                window.grab().save(args.screenshot)
+                quick_window = window.quick_clip_window
+                shown = quick_window if quick_window is not None and quick_window.isVisible() else window
+                shown.grab().save(args.screenshot)
             window._quit_confirmed = True
             window.close()
             app.quit()

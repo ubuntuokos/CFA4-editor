@@ -101,6 +101,8 @@ modules:
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
       # credits files open in the Qt GUI's Credits workspace (hidden from the menus), as in package.sh
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
+      # the Quick Clip menu entry (cfa4-qt --quick-clip), as in package.sh
+      - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop /app/share/applications/io.github.ubuntuokos.cfa4.quickclip.desktop
       # The Qt 6 GUI (docs/qt-parity.md 1.10), staged as package.sh stages it: the cfa4-qt launcher
       # (the runtime's python3 runs it), its Python package with the i18n/ catalogs and the About
       # window's credits, and the PySide6 / Qt 6 of the pinned wheels below (stage-pyside6.py: only
