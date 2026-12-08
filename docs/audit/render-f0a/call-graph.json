@@ -4368,6 +4368,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "BinauralOut"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "BitrateMode"
