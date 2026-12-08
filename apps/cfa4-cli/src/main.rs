@@ -31,6 +31,7 @@ macro_rules! out {
 }
 
 mod args;
+mod binaural;
 mod codecs_cmd;
 mod probe;
 mod qc;
@@ -124,6 +125,8 @@ SUBCOMMANDS
                                 optional render plan; prints the cfa4-qc-report/1 JSON, or saves
                                 it with --out; --contact-sheet writes the frame overview PNG.
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
+  binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
+                       the sound through the headphone monitor's renderer, as a binaural stereo WAV
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
@@ -486,6 +489,19 @@ async fn cli() {
             }
             let _ = std::io::Write::flush(&mut std::io::stdout());
             std::process::exit(qc::exit_code(report.summary.verdict));
+        }
+        "binaural" => {
+            let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
+                usage("binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]")
+            };
+            if !out.to_ascii_lowercase().ends_with(".wav") {
+                usage("binaural: the output must be a .wav file");
+            }
+            let Backend::Local(mut s) = Backend::open(&a) else { usage("binaural is headless; it cannot use --bridge") };
+            let monitor = binaural::monitor_params(a.opt("--hrtf"), finite_opt(&a, "--room"), finite_opt(&a, "--lfe-db"));
+            let t0 = std::time::Instant::now();
+            let note = binaural::run(&mut s, &absolute(input), out, monitor).unwrap_or_else(|e| fail(e));
+            diag(format_args!("wrote {out} ({note}) in {:.1}s", t0.elapsed().as_secs_f64()));
         }
         "bench-decode" => {
             let path = a.pos(1).unwrap_or_else(|| usage("bench-decode <media>"));

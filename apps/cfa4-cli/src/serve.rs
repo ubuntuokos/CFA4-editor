@@ -364,7 +364,7 @@ fn interleave(channels: &[Vec<f32>], frames: usize) -> Vec<u8> {
     bytes
 }
 
-fn render_audio(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
+pub(crate) fn render_audio(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let frames = audio_frames(p)?;
     let speed = match p.get("speed") {
         None => 1.0,
