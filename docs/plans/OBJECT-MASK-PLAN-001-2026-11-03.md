@@ -2,7 +2,7 @@
 
 | Dokumentumadat | Érték |
 |---|---|
-| Állapot | **Jóváhagyva** 2026-11-03; **végrehajtás megkezdve 2026-11-20** (A szakasz, OM-A1-gyel), a tulajdonos „haladj tovább logikusan” utasítására; a frissítés a Változások szakaszban |
+| Állapot | **Jóváhagyva** 2026-11-03; **végrehajtás megkezdve 2026-11-20** (A szakasz, OM-A1-gyel), a tulajdonos „haladj tovább logikusan” utasítására; a frissítés a Változások szakaszban. **OM-A6b módosítás jóváhagyva 2026-12-08** (István), az OM-A6b fejlesztése indulhat |
 | Dátum | 2026-11-03 |
 | Tulajdonos, jóváhagyó | ubuntuokos (István) |
 | Forrás | OpenShot-fork-audit (hat repository, 2026-11-03); a munkaváltozat: [Claude Doc](https://claude.ai/artifact/68ssSH9L61i5JfDzyztRC4) |
@@ -111,6 +111,7 @@ Az A szakasz feladatai (egy feladat egy commit, `OM-A1` … `OM-A7`):
 4. **OM-A4** `cfa4-objtrack` (L2): IoU, Kalman, Hungarian, SORT, determinisztikus tesztekkel; `cargo xtask layers` szabály.
 5. **OM-A5** `crates/engine`: `objects.createFromBox`, `objects.track`, `objects.list`, `objects.remove`, ellenséges paraméteres tesztekkel.
 6. **OM-A6** `cfa4_gpu::GpuMask`: textúrás objektummaszk, a CPU-hoz mérve.
+6b. **OM-A6b** (jóváhagyva 2026-12-08) `cfa4-render` és `crates/engine`: a `MaskSource::Object` maszk a renderben a követett objektumdobozt használja téglalap-maszkként; `masks.setSource` parancs; két PR (OM-A6b-1 feloldás a `cfa4-render`-ben, OM-A6b-2 parancs és motor-bekötés); felület, raszteres maszk és modell nélkül. Részletek: `OBJECT-MASK-PLAN-001-OM-A6b-valtozas-2026-12-07.md`.
 7. **OM-A7** `docs/licensing.md` §5 regisztersor (ha port kerül be), `docs/gaps.md` G12 frissítése.
 
 Becslés (mérés nélkül): A szakasz 60–100 óra; C szakasz modellenként 30–60 óra; a B szakasz az ADR 0008 saját költsége.
@@ -131,6 +132,7 @@ Az idézett válasz sorrendje nem rendeli hozzá minden elemet külön kérdésh
 
 | Dátum | Változás |
 |---|---|
+| 2026-12-08 | **Jóváhagyva:** OM-A6b felvéve az A szakaszba (doboz-maszk a renderben, `masks.setSource`). Állapot: OM-A1–A5b kész, az OM-A6 (`GpuObjectMask`, #314) beolvasztva; a valódi GPU-mérés a halasztott fizikai tesztek között. Az OM-A6b fejlesztése indulhat. |
 | 2026-11-20 | A tulajdonos válaszolt a nyitott kérdésekre (7. szakasz), a frissítés és az A szakasz jóváhagyva. |
 | 2026-11-20 | Frissítés a végrehajtás előtt: (1) az AI-réteg ADR-je 0006 helyett **ADR 0008**; (2) a jobtár PostgreSQL (`cfa4-tasks`, `cfa4-store`, `cfa4-accel`), nem redb; (3) az objektumcímkék és -beágyazások később a Media Intelligence `mi` sémájába (F4) indexelhetők; (4) az ONNX nem kötelező, a worker lehet C++ vagy candle; (5) licenc: a súly és a tanítóadat a felhasználó felelőssége egyszeri elfogadással, nem kereskedelmi kód csak külön letöltött, esetenkénti worker; a Cutie/MOSE így nem tiltó ok, de a jegyzék négy licencmezőjében szerepelnie kell, az AGPL-es YOLO továbbra is kizárt; (6) a minták rendezett `Vec`-ben vannak `BTreeMap` helyett; (7) a `routing.toml` ai családjából még hiányoznak az ONNX-sorok; (8) az F0 még nyitott, de az A szakasz nem AI-crate. Az OM-A1 két részre válik: OM-A1 (típusok és RLE, ez a PR) és OM-A1b (`Project.objects`, sémaemelés, régi projektes teszt). |
 | 2026-11-03 | Első, jóváhagyott változat; elmentve, a végrehajtás külön tulajdonosi döntésre vár |
