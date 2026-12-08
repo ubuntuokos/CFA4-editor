@@ -1826,6 +1826,7 @@ dependencies = [
  "cfa4-docpath",
  "cfa4-edit",
  "cfa4-export",
+ "cfa4-external",
  "cfa4-fetch-client",
  "cfa4-format",
  "cfa4-frame",

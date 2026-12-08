@@ -231,6 +231,8 @@ atomically on every change) and never touch the `.fcproj` schema. The file carri
 out-of-range numbers are repaired to defaults/limits, and an unreadable file falls back to the
 defaults.
 
+The external video sources keep their kill switches here too (`external.network.enabled`, `external.download.enabled`, `external.providers.<id>.enabled`; all off by default, the download only on while the network switch is on; CFA4-VIDEO-EXTERNAL-SOURCES-001 §5.4, `external.status`).
+
 Every value is a dotted key whose first segment is its category: `timeline.stillImageDuration`,
 `labels.colors.rose.name`. `prefs.get` / `prefs.set` / `prefs.reset {category?}` reach them from the
 CLI, the control channel and MCP; `prefs.set` rejects values that are not one of a dropdown's
