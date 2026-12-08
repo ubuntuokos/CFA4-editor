@@ -5811,3 +5811,19 @@ export.summary	Low	låg
 	Start Scale	Startskala
 	Words	Ord
 	Binaural stereo (for headphones)	Binaural stereo (för hörlurar)
+	Quick Clip	Snabbklipp
+	QuickClip	Snabbklipp
+	Open in Quick Clip	Öppna i Snabbklipp
+	Open in Quick Mode	Öppna i snabbläge
+	Open in Full Editor	Öppna i hela redigeraren
+	Drag video files here, or click Open	Dra videofiler hit eller klicka på Öppna
+	Cut at Playhead	Klipp vid uppspelningshuvudet
+	Move Earlier	Flytta tidigare
+	Move Later	Flytta senare
+	Check and Export…	Kontrollera och exportera…
+	Comes in a later version of the quick mode	Kommer i en senare version av snabbläget
+	No problems found.	Inga problem hittades.
+	{count} problems marked on the timeline.	{count} problem markerade på tidslinjen.
+	No quick clip yet	Inget snabbklipp än
+	Move the playhead over a clip to cut it	Flytta uppspelningshuvudet över ett klipp för att klippa det
+	Some files were not imported: {errors}	Vissa filer importerades inte: {errors}

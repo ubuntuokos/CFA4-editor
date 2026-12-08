@@ -5812,3 +5812,19 @@ export.summary	Low	nizka
 	Start Scale	Začetno merilo
 	Words	Besede
 	Binaural stereo (for headphones)	Binavralni stereo (za slušalke)
+	Quick Clip	Hitri posnetek
+	QuickClip	Hitri posnetek
+	Open in Quick Clip	Odpri v Hitrem posnetku
+	Open in Quick Mode	Odpri v hitrem načinu
+	Open in Full Editor	Odpri v polnem urejevalniku
+	Drag video files here, or click Open	Povlecite video datoteke sem ali kliknite Odpri
+	Cut at Playhead	Prereži pri predvajalni glavi
+	Move Earlier	Premakni prej
+	Move Later	Premakni pozneje
+	Check and Export…	Preveri in izvozi…
+	Comes in a later version of the quick mode	Na voljo v poznejši različici hitrega načina
+	No problems found.	Ni najdenih težav.
+	{count} problems marked on the timeline.	Na časovnici označenih težav: {count}.
+	No quick clip yet	Hitrega posnetka še ni
+	Move the playhead over a clip to cut it	Za rez postavite predvajalno glavo nad posnetek
+	Some files were not imported: {errors}	Nekatere datoteke niso bile uvožene: {errors}

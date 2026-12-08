@@ -159,3 +159,47 @@ class StructureRuleInUse(BacklotError):
 
 class StructureTemplateNotFound(BacklotError):
     code = "STRUCTURE_TEMPLATE_NOT_FOUND"
+
+
+class WorkflowDefinitionImmutable(BacklotError):
+    code = "WF_DEFINITION_IMMUTABLE"
+
+
+class WorkflowDefinitionInvalid(BacklotError):
+    code = "WF_DEFINITION_INVALID"
+
+
+class WorkflowGuardError(BacklotError):
+    """A guard predicate failed internally (not "the condition is false"): the transition is refused."""
+
+    code = "WF_GUARD_ERROR"
+
+
+class WorkflowGuardFailed(BacklotError):
+    code = "WF_GUARD_FAILED"
+
+
+class WorkflowTransitionNotAllowed(BacklotError):
+    code = "WF_TRANSITION_NOT_ALLOWED"
+
+
+class WorkflowCommentRequired(BacklotError):
+    code = "WF_COMMENT_REQUIRED"
+
+
+class WorkflowNoActiveDefinition(BacklotError):
+    code = "WF_NO_ACTIVE_DEFINITION"
+
+
+class HumanOnlyRefused(BacklotError):
+    """A ``human_only`` transition was asked for on a channel other than the GUI's own user-gesture path (R5.12)."""
+
+    code = "HUMAN_ONLY_REFUSED"
+
+
+class WorkflowDefinitionNotFound(BacklotError):
+    code = "WF_DEFINITION_NOT_FOUND"
+
+
+class WorkflowMigrationUnmappedState(BacklotError):
+    code = "WF_MIGRATION_UNMAPPED_STATE"

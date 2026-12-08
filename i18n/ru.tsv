@@ -5792,3 +5792,19 @@
 	Start Scale	Начальный масштаб
 	Words	Слова
 	Binaural stereo (for headphones)	Бинауральное стерео (для наушников)
+	Quick Clip	Быстрый клип
+	QuickClip	Быстрый клип
+	Open in Quick Clip	Открыть в быстром клипе
+	Open in Quick Mode	Открыть в быстром режиме
+	Open in Full Editor	Открыть в полном редакторе
+	Drag video files here, or click Open	Перетащите сюда видеофайлы или нажмите «Открыть…»
+	Cut at Playhead	Разрезать по указателю воспроизведения
+	Move Earlier	Переместить раньше
+	Move Later	Переместить позже
+	Check and Export…	Проверить и экспортировать…
+	Comes in a later version of the quick mode	Появится в следующей версии быстрого режима
+	No problems found.	Проблем не найдено.
+	{count} problems marked on the timeline.	Отмечено проблем на таймлайне: {count}.
+	No quick clip yet	Быстрого клипа пока нет
+	Move the playhead over a clip to cut it	Чтобы разрезать клип, поставьте над ним указатель воспроизведения
+	Some files were not imported: {errors}	Некоторые файлы не импортированы: {errors}

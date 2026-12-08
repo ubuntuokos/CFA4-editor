@@ -11440,6 +11440,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/quick_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/recipes.rs",
    "item": "Vec2",
    "to": "cfa4-geom"

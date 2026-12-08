@@ -34,10 +34,11 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if args.verb == "commands":
-        print(json.dumps({"ok": True, "commands": list_commands()}, ensure_ascii=False))
-        return 0
     engine = make_engine(args.conninfo)
+    if args.verb == "commands":  # with a reachable database, the transition commands of the active workflows are listed too
+        print(json.dumps({"ok": True, "commands": list_commands(engine)}, ensure_ascii=False))
+        engine.dispose()
+        return 0
     try:
         if args.verb == "migrate":
             (migrate.downgrade if args.down else migrate.upgrade)(engine)

@@ -317,6 +317,14 @@ def build_window_menu(
             a.triggered.connect(lambda _c=False, n=name: workspaces.switch(n, restore))
             group.addAction(a)
             ws.addAction(a)
+    # Quick Clip (CREATIVE-001 0.4 F1): the quick-mode window, not a dock layout
+    enter_quick = getattr(window, "enter_quick_clip", None)
+    if callable(enter_quick):
+        ws.addSeparator()
+        quick = QAction(tr("Quick Clip"), window)
+        quick.setObjectName("window.workspace.quickClip")
+        quick.triggered.connect(lambda _c=False: enter_quick())
+        ws.addAction(quick)
     ws.addSeparator()
     reset_action.setText(tr("Reset to Saved Layout"))
     ws.addAction(reset_action)

@@ -5816,3 +5816,19 @@
 	Start Scale	Escala inicial
 	Words	Palabras
 	Binaural stereo (for headphones)	Estéreo binaural (para auriculares)
+	Quick Clip	Clip rápido
+	QuickClip	Clip rápido
+	Open in Quick Clip	Abrir en Clip rápido
+	Open in Quick Mode	Abrir en modo rápido
+	Open in Full Editor	Abrir en el editor completo
+	Drag video files here, or click Open	Arrastra archivos de vídeo aquí o haz clic en Abrir
+	Cut at Playhead	Cortar en el cabezal
+	Move Earlier	Mover antes
+	Move Later	Mover después
+	Check and Export…	Comprobar y exportar…
+	Comes in a later version of the quick mode	Llegará en una versión posterior del modo rápido
+	No problems found.	No se encontraron problemas.
+	{count} problems marked on the timeline.	{count} problemas marcados en la línea de tiempo.
+	No quick clip yet	Todavía no hay clip rápido
+	Move the playhead over a clip to cut it	Coloca el cabezal sobre un clip para cortarlo
+	Some files were not imported: {errors}	Algunos archivos no se importaron: {errors}
