@@ -28,7 +28,7 @@ use web_time::Instant;
 
 use crate::commands::{CommandSpec, always};
 use crate::control_surfaces::{Binding, ControlSurfacePrefs, DeviceSetting, StoredGesture, gesture_command_allowed, gesture_context_key, gesture_id_ok};
-use crate::gesture_evdev::{self, Dedup, EvdevDevice, QtPress};
+use crate::gesture_evdev::{self, Dedup, DesktopInfo, EvdevDevice, LrProbe, QtPress};
 use crate::gesture_runtime::{ButtonView, GestureRuntime, LogicalRole, Motion};
 use crate::{EngineError, Result, Session};
 
@@ -222,6 +222,12 @@ struct UiState {
     evdev_mark: Option<Value>,
     /// MG7: evdev presses dropped because the window was not active (V-10).
     evdev_dropped: u64,
+    /// MG7 E5 (8.4/4 (b), 6/14 level 3): the calibrating Learn's Qt `Left/Right/Middle`
+    /// presses (bounded; `true` once a calibration used it), the evdev `BTN_LEFT/RIGHT` press
+    /// waiting for its Qt press, and the left+right probe of one device.
+    calib_qt: std::collections::VecDeque<(u32, u64, bool)>,
+    calib_ev: Option<(String, u16, u64)>,
+    lr_probe: Option<(String, LrProbe)>,
 }
 
 /// A Qt sample the duplicate rule holds (9.4 M1), owned.
@@ -323,6 +329,9 @@ impl Default for UiState {
             last_modifiers: 0,
             evdev_mark: None,
             evdev_dropped: 0,
+            calib_qt: std::collections::VecDeque::new(),
+            calib_ev: None,
+            lr_probe: None,
         }
     }
 }
@@ -722,6 +731,7 @@ fn apply_config(s: &mut Session, patch: &ConfigPatch, mirror: Option<bool>) -> R
 }
 
 fn begin_learn(ui: &mut UiState, mode: &str, phase: &str, id: &str, spatial: bool) -> Result<Option<StoredGesture>> {
+    calib_reset(ui);
     match (mode, phase) {
         ("off", "end") | ("off", "begin") => {
             ui.runtime.learn_end();
@@ -997,6 +1007,7 @@ fn feed_qt(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSample
         if sample.op == "press"
             && let Some(q) = sample.code
         {
+            calib_qt_press(ui, q, sample.t_ns);
             learn_qt_press(ui, q, sample.t_ns);
         }
         return feed(ui, prefs, sample);
@@ -1114,6 +1125,7 @@ fn ns_ms(ns: i64) -> f64 {
 /// Focus lost or reset: the duplicate rule and the evdev buttons start over; held buttons are
 /// released without a command (the `focus` rule).
 fn evdev_reset(ui: &mut UiState) {
+    calib_reset(ui);
     ui.dedup.clear();
     ui.learn_ev = None;
     ui.learn_qt = None;
@@ -1139,7 +1151,97 @@ fn evdev_mark(ui: &UiState, device: &str, d: &EvdevDevice, code: u16, delta: Opt
         "duplicate": duplicate,
         "deltaMs": delta.or(d.window.last()).map(ns_ms),
         "readLagMs": read_lag_ns.map(|n| ns_ms(i64::try_from(n).unwrap_or(i64::MAX))),
+        "logicalRole": d.role(code).as_str(),
+        "handSource": d.hand.applied_source.as_str(),
+        "handConflict": d.hand.conflict(),
     })
+}
+
+fn calib_reset(ui: &mut UiState) {
+    ui.calib_qt.clear();
+    ui.calib_ev = None;
+    ui.lr_probe = None;
+}
+
+/// MG7 E5: the V-14 probe's verdict, once there is one, goes to the device (6/14 level 3).
+fn probe_settle(ui: &mut UiState) {
+    let qt: Vec<(u32, u64)> = ui.calib_qt.iter().map(|(q, t, _)| (*q, *t)).collect();
+    if let Some((device, probe)) = &ui.lr_probe
+        && let Some(active) = probe.verdict(&qt)
+    {
+        let device = device.clone();
+        if let Some(d) = ui.evdev.get_mut(&device) {
+            d.middle.probe = Some(active);
+        }
+        ui.lr_probe = None;
+        ui.calib_qt.clear();
+    }
+}
+
+/// MG7 E5 (8.4/4 (b), D8): an evdev `BTN_LEFT/RIGHT/MIDDLE` change in the calibrating Learn.
+/// Never a command, never a learned code or pair: it only calibrates the swap and runs the
+/// V-14 probe. A press while the other of left/right is held is the probe's, not a calibration.
+fn calib_evdev(ui: &mut UiState, device: &str, code: u16, down: bool, t: u64) {
+    if ui.lr_probe.as_ref().is_none_or(|(id, _)| id != device) {
+        ui.lr_probe = Some((device.to_string(), LrProbe::default()));
+    }
+    let mut both = false;
+    if let Some((_, probe)) = ui.lr_probe.as_mut() {
+        probe.evdev(code, down, t);
+        both = probe.both();
+    }
+    let tol = ui.evdev.get(device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns());
+    let tol = gesture_evdev::calibrate_tolerance(tol);
+    if down && matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT) {
+        if both {
+            ui.calib_ev = None;
+        } else {
+            // the nearest Qt left/right press no calibration has used yet
+            let nearest = ui
+                .calib_qt
+                .iter_mut()
+                .filter(|(q, tq, used)| !*used && matches!(q, 0x1 | 0x2) && tq.abs_diff(t) <= tol)
+                .min_by_key(|(_, tq, _)| tq.abs_diff(t));
+            let swap = nearest.and_then(|(q, _, used)| {
+                *used = true;
+                gesture_evdev::calibrate(code, *q)
+            });
+            match swap {
+                Some(swap) => set_calibrated(ui, device, swap),
+                None => ui.calib_ev = Some((device.to_string(), code, t)),
+            }
+        }
+    }
+    probe_settle(ui);
+}
+
+/// MG7 E5: a Qt `Left/Right/Middle` press in the calibrating Learn.
+fn calib_qt_press(ui: &mut UiState, q: u32, t: u64) {
+    if !matches!(q, 0x1 | 0x2 | 0x4) {
+        return;
+    }
+    if ui.calib_qt.len() >= 8 {
+        ui.calib_qt.pop_front();
+    }
+    let mut used = false;
+    if let Some((device, code, t_ev)) = ui.calib_ev.clone()
+        && t.abs_diff(t_ev) <= gesture_evdev::calibrate_tolerance(ui.evdev.get(&device).map_or(gesture_evdev::PAIR_DEFAULT_NS, |d| d.window.window_ns()))
+        && let Some(swap) = gesture_evdev::calibrate(code, q)
+    {
+        set_calibrated(ui, &device, swap);
+        used = true;
+    }
+    ui.calib_qt.push_back((q, t, used));
+    probe_settle(ui);
+}
+
+fn set_calibrated(ui: &mut UiState, device: &str, swap: bool) {
+    ui.calib_ev = None;
+    if let Some(d) = ui.evdev.get_mut(device) {
+        d.hand.calibrated = Some(swap);
+        let idle = d.held.is_empty();
+        d.hand.settle(idle);
+    }
 }
 
 fn with_mark(mut body: Value, mark: &Value) -> Value {
@@ -1165,6 +1267,26 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
     with_ui(|ui| {
         ui.runtime.set_enabled(pointer_enabled(&prefs));
         run_due(ui, &prefs, at_ns)?;
+        if ui.evdev.get(device).is_none_or(|d| !d.enabled) {
+            return Ok(Value::Null);
+        }
+        // E5, V-34: the physical state of every code, so a swap change waits for a release
+        if let Some(dev) = ui.evdev.get_mut(device) {
+            dev.note_held(code, down);
+        }
+        if matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT | gesture_evdev::BTN_MIDDLE) {
+            // D8: only the calibrating Learn reads them, and never as a command (E5)
+            if ui.mode != Mode::ButtonLearn {
+                return Ok(Value::Null);
+            }
+            calib_evdev(ui, device, code, down, at_ns);
+            if !down {
+                return Ok(Value::Null);
+            }
+            let Some(d) = ui.evdev.get(device).cloned() else { return Ok(Value::Null) };
+            ui.evdev_mark = Some(evdev_mark(ui, device, &d, code, None, read_lag_ns));
+            return Ok(view(ui, &prefs));
+        }
         let Some(d) = ui.evdev.get(device).filter(|d| d.enabled).cloned() else { return Ok(Value::Null) };
         let key = (device.to_string(), code);
         let (x, y) = ui.last_pos;
@@ -1192,9 +1314,6 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
             let body = feed(ui, &prefs, &sample)?;
             let mark = evdev_mark(ui, device, &d, code, None, read_lag_ns);
             return Ok(with_mark(body, &mark));
-        }
-        if matches!(code, gesture_evdev::BTN_LEFT | gesture_evdev::BTN_RIGHT | gesture_evdev::BTN_MIDDLE) {
-            return Ok(Value::Null);
         }
         if ui.mode == Mode::ButtonLearn {
             match ui.learn_qt {
@@ -1297,6 +1416,33 @@ pub fn evdev_wanted() -> Vec<String> {
 /// codes (`None` when the device is unknown).
 pub fn evdev_gate(device: &str) -> Option<(bool, std::collections::BTreeSet<u16>)> {
     with_ui(|ui| ui.evdev.get(device).map(|d| (ui.mode == Mode::ButtonLearn, d.learned.clone())))
+}
+
+/// MG7 E5 (8.4 (c), 6/14 levels 1–2): the desktop's values for the scanned devices; only
+/// devices the engine knows are updated. A changed swap applies once nothing is held (V-34).
+pub fn evdev_desktop(entries: &[DesktopInfo]) {
+    with_ui(|ui| {
+        for info in entries {
+            if let Some(d) = ui.evdev.get_mut(&info.device) {
+                d.set_desktop(info);
+            }
+        }
+    });
+}
+
+/// MG7 E5 (8.4/4 (a)): the user's own setting for a device ("the system swaps" / "does not";
+/// `None` clears it). The GUI command and the stored form come with E6/E7. `false` for an
+/// unknown device.
+pub fn evdev_set_swap(device: &str, swap: Option<bool>) -> bool {
+    with_ui(|ui| match ui.evdev.get_mut(device) {
+        Some(d) => {
+            d.hand.manual = swap;
+            let idle = d.held.is_empty();
+            d.hand.settle(idle);
+            true
+        }
+        None => false,
+    })
 }
 
 /// MG7 E4: whether the Qt Wayland fallback table applies (the session is Wayland).
@@ -2485,10 +2631,31 @@ fn wheel_claims(ui: &UiState) -> Vec<u8> {
 }
 
 fn combo_warnings(ui: &UiState) -> Vec<Value> {
+    // MG7 E5 (plan 4, 6/14): connected evdev devices whose middle-button emulation is on
+    let emulating: Vec<&String> = ui.evdev.iter().filter(|(_, d)| d.connected && d.middle.active() == Some(true)).map(|(id, _)| id).collect();
     ui.combos
         .iter()
-        .filter_map(|combo| combo_warning(combo).map(|warning| json!({"key": combo_control_id(combo), "context": combo.context, "warning": warning})))
+        .filter_map(|combo| {
+            let base = combo_warning(combo);
+            let left_right = matches!(combo.trigger, Trigger::Rocker | Trigger::Chord) && combo.roles.contains(&0) && combo.roles.contains(&1);
+            let concrete = left_right && !emulating.is_empty() && base.as_deref().is_none_or(|w| w.starts_with("V-14"));
+            let warning = if concrete { Some(middle_emulation_warning(&emulating)) } else { base }?;
+            let mut row = json!({"key": combo_control_id(combo), "context": combo.context, "warning": warning});
+            if concrete && let Some(obj) = row.as_object_mut() {
+                obj.insert("middleEmulation".into(), json!(emulating));
+            }
+            Some(row)
+        })
         .collect()
+}
+
+/// MG7 E5 (plan 4, 6/14): the V-14 text when a mouse's middle emulation is known to be on.
+fn middle_emulation_warning(devices: &[&String]) -> String {
+    let names: Vec<&str> = devices.iter().map(|d| d.as_str()).collect();
+    format!(
+        "V-14: middle-button emulation is active on this mouse ({}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button",
+        names.join(", ")
+    )
 }
 
 /// GUI conflicts of a combination (plan §10 V-12, §11 V-14), in the style of the shortcut
@@ -4182,5 +4349,161 @@ mod mg7_tests {
         let p95 = micros[micros.len() * 95 / 100 - 1];
         eprintln!("MG7 engine evdev release→surfaceAction: median {} µs, p95 {} µs, max {} µs (n=400)", micros[200], p95, micros[399]);
         assert!(p95 <= 10_000, "p95 {p95} µs");
+    }
+    // ---- MG7 E5: handedness on evdev and V-14 (plan chapter 4; D11, 6/14, 6/15, 6/23) ----
+
+    const L: u16 = gesture_evdev::BTN_LEFT;
+    const R: u16 = gesture_evdev::BTN_RIGHT;
+    const MS: u64 = 1_000_000;
+
+    fn learning() -> Session {
+        let mut s = s_new();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.configure", json!({"enabled": true, "armed": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        s
+    }
+
+    fn hand() -> Value {
+        with_ui(|ui| ui.evdev.get(DEV).map(|d| d.hand.to_json()).unwrap_or(Value::Null))
+    }
+
+    /// 8.4/4 (b), AC-18 (1) through the engine: the calibrating Learn sees the same press on
+    /// both paths and finds the swap, for both system settings and both orders; the evdev role
+    /// then equals the Qt role. `BTN_LEFT/RIGHT` are never learned or paired and run nothing (D8).
+    #[test]
+    fn e5_ac18_learn_calibrates_the_swap_and_both_paths_agree() {
+        let mut s = learning();
+        // right-handed system, Qt first: physical left = Qt Left
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0}));
+        let press = ev(&s, L, true, T0 + 2 * MS);
+        assert_eq!(press["evdevPath"]["last"]["evdevName"], "BTN_LEFT");
+        assert_eq!(press["evdevPath"]["last"]["logicalRole"], "unknown", "V-34: applies after the release");
+        assert_eq!((hand()["calibrated"].clone(), hand()["pending"].clone()), (json!(false), json!(true)));
+        ev(&s, L, false, T0 + 90 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(false), json!("calibration")));
+        let again = ev(&s, L, true, T0 + 200 * MS);
+        assert_eq!(again["evdevPath"]["last"]["logicalRole"], "primary", "Button Learn shows physical → logical (V-30)");
+        ev(&s, L, false, T0 + 250 * MS);
+        // the physical right button soon after: the used Qt Left press is not taken again
+        ev(&s, R, true, T0 + 300 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 303 * MS}));
+        ev(&s, R, false, T0 + 380 * MS);
+        q(&mut s, json!({"op": "release", "code": 2, "tNs": T0 + 380 * MS}));
+        assert_eq!((hand()["swap"].clone(), hand()["calibrated"].clone()), (json!(false), json!(false)), "no cross pairing");
+        // an unanswered evdev left press, then a Qt Right more than w + 50 ms later: no pair
+        ev(&s, L, true, T0 + 500 * MS);
+        ev(&s, L, false, T0 + 530 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 601 * MS}));
+        assert_eq!(hand()["calibrated"], json!(false), "beyond the calibration tolerance");
+        q(&mut s, json!({"op": "release", "code": 1, "tNs": T0 + 90 * MS}));
+        // the user switches the system to left-handed; evdev first: physical left = Qt Right
+        let t1 = T0 + 1_000 * MS;
+        ev(&s, L, true, t1);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": t1 + 3 * MS}));
+        assert_eq!(hand()["calibrated"], json!(true));
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(false), json!(true)), "V-34: held, the old mapping stays");
+        ev(&s, L, false, t1 + 80 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(true), json!(false)), "released: the new mapping");
+        q(&mut s, json!({"op": "release", "code": 2, "tNs": t1 + 80 * MS}));
+        let roles = with_ui(|ui| {
+            let d = &ui.evdev[DEV];
+            (d.role(L), d.role(R), gesture_evdev::qt_role(2), gesture_evdev::qt_role(1))
+        });
+        assert_eq!((roles.0, roles.1), (roles.2, roles.3), "physical left → Qt Right → secondary on both paths");
+        assert_eq!(roles.0, gesture_evdev::Role::Secondary);
+        let dev = with_ui(|ui| evdev_json(ui))["devices"][0].clone();
+        assert_eq!((dev["learned"].clone(), dev["pairs"].clone()), (json!([]), json!([])), "D8: never learned or paired");
+        assert_eq!(dev["hand"]["follow"], "left", "hand: follow → left");
+        assert!(actions().is_empty(), "Learn runs nothing");
+    }
+
+    /// D8: outside the calibrating Learn evdev left/right/middle do nothing, but the held state
+    /// is kept so a swap change still waits for the release (V-34).
+    #[test]
+    fn e5_outside_learn_left_right_stay_dropped_and_v34_waits() {
+        let mut s = paired();
+        q(&mut s, json!({"op": "activate", "from": "window"}));
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), left_handed: Some(false), hand_origin: "kde-device".into(), ..DesktopInfo::default() }]);
+        assert_eq!(hand()["swap"], json!(false));
+        assert_eq!(ev(&s, R, true, T0), Value::Null);
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), left_handed: Some(true), hand_origin: "kde-device".into(), ..DesktopInfo::default() }]);
+        assert_eq!((hand()["swap"].clone(), hand()["pending"].clone()), (json!(false), json!(true)), "a button is held");
+        assert_eq!(ev(&s, R, false, T0 + 50 * MS), Value::Null);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(true), json!("desktop")));
+        assert!(actions().is_empty());
+    }
+
+    /// 8.4/4: (a) the user's setting, (b) the calibration, (c) the desktop; disagreement is
+    /// shown (V-30). Unknown devices are not created by desktop values.
+    #[test]
+    fn e5_the_three_levels_and_a_conflict() {
+        let mut s = learning();
+        assert_eq!(hand()["swap"], Value::Null, "nothing known: unknown");
+        evdev_desktop(&[
+            DesktopInfo { device: DEV.into(), left_handed: Some(true), hand_origin: "kde-device".into(), ..DesktopInfo::default() },
+            DesktopInfo { device: "evdev:other".into(), left_handed: Some(true), ..DesktopInfo::default() },
+        ]);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone(), hand()["desktopOrigin"].clone()), (json!(true), json!("desktop"), json!("kde-device")));
+        assert!(with_ui(|ui| !ui.evdev.contains_key("evdev:other")));
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0}));
+        ev(&s, L, true, T0 + MS);
+        ev(&s, L, false, T0 + 50 * MS);
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone(), hand()["conflict"].clone()), (json!(false), json!("calibration"), json!(true)));
+        assert!(evdev_set_swap(DEV, Some(true)));
+        assert_eq!((hand()["swap"].clone(), hand()["source"].clone()), (json!(true), json!("manual")));
+        assert!(evdev_set_swap(DEV, None));
+        assert_eq!(hand()["source"], "calibration");
+        assert!(!evdev_set_swap("evdev:other", Some(true)), "unknown device");
+    }
+
+    /// V-14 (6/14): the Learn probe finds middle emulation (one Qt Middle for left+right) and
+    /// the rocker/two-button warning becomes concrete; without emulation the old text stays
+    /// and a two-button chord has no warning. Levels 1 and 2 come from the desktop values.
+    #[test]
+    fn e5_v14_probe_and_the_concrete_warning() {
+        let mut s = learning();
+        ev(&s, L, true, T0);
+        ev(&s, R, true, T0 + 12 * MS);
+        q(&mut s, json!({"op": "press", "code": 4, "tNs": T0 + 13 * MS}));
+        ev(&s, L, false, T0 + 100 * MS);
+        ev(&s, R, false, T0 + 100 * MS);
+        q(&mut s, json!({"op": "release", "code": 4, "tNs": T0 + 100 * MS}));
+        let middle = with_ui(|ui| ui.evdev[DEV].middle.to_json());
+        assert_eq!((middle["probe"].clone(), middle["active"].clone()), (json!(true), json!(true)));
+        assert_eq!(hand()["calibrated"], Value::Null, "a left+right try is no calibration");
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "rocker", "roles": [0, 1], "command": "playback.stop"})).unwrap();
+        let view = s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "chord", "roles": [0, 1], "command": "playback.toggle"})).unwrap();
+        let rows = view["comboWarnings"].as_array().cloned().unwrap_or_default();
+        assert_eq!(rows.len(), 2, "{rows:?}");
+        for row in &rows {
+            assert!(row["warning"].as_str().unwrap().contains("active on this mouse"), "{row}");
+            assert_eq!(row["middleEmulation"], json!([DEV]));
+        }
+        assert!(actions().is_empty());
+        // without emulation: Qt Left and Right; the old V-14 text, no chord warning
+        let mut s = learning();
+        ev(&s, L, true, T0);
+        q(&mut s, json!({"op": "press", "code": 1, "tNs": T0 + MS}));
+        ev(&s, R, true, T0 + 12 * MS);
+        q(&mut s, json!({"op": "press", "code": 2, "tNs": T0 + 13 * MS}));
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].middle.probe), Some(false));
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "rocker", "roles": [0, 1], "command": "playback.stop"})).unwrap();
+        let view = s.execute("surface.gesture.combo", json!({"op": "set", "trigger": "chord", "roles": [0, 1], "command": "playback.toggle"})).unwrap();
+        let rows = view["comboWarnings"].as_array().cloned().unwrap_or_default();
+        assert_eq!(rows.len(), 1, "{rows:?}");
+        assert!(rows[0]["warning"].as_str().unwrap().starts_with("V-14: the system's middle-button emulation can turn"));
+        assert!(rows[0].get("middleEmulation").is_none());
+        // levels 1 and 2: the sysfs and desktop values make it active as well
+        evdev_desktop(&[DesktopInfo { device: DEV.into(), middle_forced: true, ..DesktopInfo::default() }]);
+        assert_eq!(with_ui(|ui| ui.evdev[DEV].middle.active()), Some(true));
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        assert!(view["comboWarnings"].as_array().unwrap().iter().all(|row| row["middleEmulation"] == json!([DEV])));
+        evdev_present(&[]);
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        assert_eq!(view["comboWarnings"].as_array().unwrap().len(), 1, "an unplugged mouse does not warn");
     }
 }
