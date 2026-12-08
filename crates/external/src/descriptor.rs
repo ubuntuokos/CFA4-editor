@@ -24,6 +24,32 @@ pub const TOS_VALID_DAYS: i64 = 365;
 const KINDS: &[&str] = &["oembed", "download"];
 /// Keys that would carry a secret or a login (plan §4.5, V-3, V-4).
 const AUTH_KEYS: &[&str] = &["api_key", "apikey", "token", "auth", "authorization", "cookie", "cookies", "header", "headers", "password", "secret"];
+/// Keys that may not appear inside the `[auth]` table either: the descriptor never holds a secret,
+/// and the `client_id` always comes from the user's own app registration (account plan C-4).
+const AUTH_TABLE_FORBIDDEN: &[&str] = &[
+    "api_key",
+    "apikey",
+    "token",
+    "access_token",
+    "refresh_token",
+    "authorization",
+    "cookie",
+    "cookies",
+    "header",
+    "headers",
+    "password",
+    "secret",
+    "client_secret",
+    "client_id",
+    "username",
+    "user",
+    "session",
+];
+/// The login methods a descriptor may declare (account plan, FIOK §3).
+const AUTH_METHODS: &[&str] = &["none", "oauth2_pkce", "device_code"];
+/// Most scopes, and the longest scope (characters).
+const MAX_SCOPES: usize = 16;
+const MAX_SCOPE_CHARS: usize = 128;
 /// Keys that would switch a provider on by default (plan §4.5, V-5).
 const DEFAULT_ON_KEYS: &[&str] = &["enabled", "default_enabled", "enabled_by_default", "default_on", "auto_enable", "autostart", "default"];
 
@@ -52,6 +78,36 @@ pub struct ProviderDescriptor {
     pub legal_gate: Option<String>,
     #[serde(default)]
     pub licence_note: Option<String>,
+    /// How the user logs in to their own account at the provider (none when absent). Only public
+    /// endpoints and texts: never a secret (account plan A1).
+    #[serde(default)]
+    pub auth: Option<AuthSection>,
+}
+
+/// The `[auth]` table of a descriptor (FIOK §4): the official login endpoints of the provider.
+/// The `client_id` and any client secret are the user's, never part of a descriptor.
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AuthSection {
+    /// `none`, `oauth2_pkce` or `device_code`.
+    pub method: String,
+    #[serde(default)]
+    pub authorize_url: Option<String>,
+    #[serde(default)]
+    pub device_authorization_url: Option<String>,
+    #[serde(default)]
+    pub token_url: Option<String>,
+    #[serde(default)]
+    pub revoke_url: Option<String>,
+    /// The narrowest scopes the login asks for.
+    #[serde(default)]
+    pub scopes: Vec<String>,
+    /// What the user creates at the provider (their own app registration), as text.
+    #[serde(default)]
+    pub setup_note: Option<String>,
+    /// The provider's official https page for that registration.
+    #[serde(default)]
+    pub setup_url: Option<String>,
 }
 
 /// Whether the terms-of-service check of a descriptor is still valid.
@@ -120,6 +176,14 @@ pub enum DescriptorError {
     HostNotAllowed { field: String, host: String },
     #[error("`{0}` is a field for a secret or a login; descriptors carry none")]
     AuthField(String),
+    #[error("`auth.{0}` is not valid for the login method `{1}`")]
+    AuthNotForMethod(&'static str, String),
+    #[error("`auth.method` must be one of none, oauth2_pkce, device_code")]
+    BadAuthMethod,
+    #[error(
+        "`auth.scopes` has more than {MAX_SCOPES} scopes or a scope that is empty, longer than {MAX_SCOPE_CHARS} characters or not plain (letters, digits, `:._/-`)"
+    )]
+    BadScopes,
     #[error("`{0}` would switch the provider on by default; providers start off")]
     DefaultOn(String),
     #[error("`{field}` falls under a banned category: {}", category.label())]
@@ -201,10 +265,20 @@ pub fn validate_descriptor(text: &str) -> Result<ProviderDescriptor, Vec<Descrip
     let mut errors = Vec::new();
     for key in table.keys() {
         let lower = key.to_ascii_lowercase();
-        if AUTH_KEYS.contains(&lower.as_str()) {
+        // `auth` is the login table; a plain value under that name would be a secret or a login
+        let auth_table = lower == "auth" && table.get(key).is_some_and(toml::Value::is_table);
+        if AUTH_KEYS.contains(&lower.as_str()) && !auth_table {
             errors.push(DescriptorError::AuthField(key.clone()));
         } else if DEFAULT_ON_KEYS.contains(&lower.as_str()) {
             errors.push(DescriptorError::DefaultOn(key.clone()));
+        }
+    }
+    // the keys of `[auth]` that would carry a secret or a login, named before the general parse
+    if let Some(auth) = table.get("auth").and_then(toml::Value::as_table) {
+        for key in auth.keys() {
+            if AUTH_TABLE_FORBIDDEN.contains(&key.to_ascii_lowercase().as_str()) {
+                errors.push(DescriptorError::AuthField(format!("auth.{key}")));
+            }
         }
     }
     if !errors.is_empty() {
@@ -279,7 +353,79 @@ pub fn validate_descriptor(text: &str) -> Result<ProviderDescriptor, Vec<Descrip
             Err(e) => errors.push(e),
         }
     }
+    if let Some(auth) = &d.auth {
+        check_auth(auth, &d.allowed_hosts, &mut errors);
+    }
     if errors.is_empty() { Ok(d) } else { Err(errors) }
+}
+
+/// The rules of the `[auth]` table: a known method, the endpoints that method needs (and no
+/// others), every URL https on an allowed host, narrow plain scopes, and no secret anywhere.
+fn check_auth(auth: &AuthSection, allowed_hosts: &[String], errors: &mut Vec<DescriptorError>) {
+    if !AUTH_METHODS.contains(&auth.method.as_str()) {
+        errors.push(DescriptorError::BadAuthMethod);
+        return;
+    }
+    let method = auth.method.as_str();
+    let urls: [(&'static str, &Option<String>); 5] = [
+        ("authorize_url", &auth.authorize_url),
+        ("device_authorization_url", &auth.device_authorization_url),
+        ("token_url", &auth.token_url),
+        ("revoke_url", &auth.revoke_url),
+        ("setup_url", &auth.setup_url),
+    ];
+    // which URLs a method needs, and which it may not have
+    let (needed, allowed): (&[&str], &[&str]) = match method {
+        "oauth2_pkce" => (&["authorize_url", "token_url"], &["authorize_url", "token_url", "revoke_url", "setup_url"]),
+        "device_code" => (&["device_authorization_url", "token_url"], &["device_authorization_url", "token_url", "revoke_url", "setup_url"]),
+        _ => (&[], &[]),
+    };
+    for (name, value) in urls {
+        match value.as_deref().map(str::trim) {
+            Some(url) if !url.is_empty() => {
+                if !allowed.contains(&name) {
+                    errors.push(DescriptorError::AuthNotForMethod(name, method.into()));
+                    continue;
+                }
+                let field = format!("auth.{name}");
+                match https_host(&field, url) {
+                    Ok(host) if !allowed_hosts.contains(&host) => errors.push(DescriptorError::HostNotAllowed { field, host }),
+                    Ok(_) => {}
+                    Err(e) => errors.push(e),
+                }
+            }
+            _ if needed.contains(&name) => errors.push(DescriptorError::MissingField(match name {
+                "authorize_url" => "auth.authorize_url",
+                "device_authorization_url" => "auth.device_authorization_url",
+                _ => "auth.token_url",
+            })),
+            _ => {}
+        }
+    }
+    if method == "none" {
+        if !auth.scopes.is_empty() {
+            errors.push(DescriptorError::AuthNotForMethod("scopes", method.into()));
+        }
+        if auth.setup_note.is_some() {
+            errors.push(DescriptorError::AuthNotForMethod("setup_note", method.into()));
+        }
+        return;
+    }
+    let plain_scope = |s: &String| {
+        !s.is_empty() && s.chars().count() <= MAX_SCOPE_CHARS && s.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b':' | b'.' | b'_' | b'/' | b'-'))
+    };
+    if auth.scopes.is_empty() || auth.scopes.len() > MAX_SCOPES || !auth.scopes.iter().all(plain_scope) {
+        errors.push(DescriptorError::BadScopes);
+    }
+    // the user needs to know what to create at the provider
+    match auth.setup_note.as_deref().map(str::trim) {
+        Some(note) if !note.is_empty() && note.chars().count() <= MAX_TEXT_CHARS => {}
+        Some(note) if note.chars().count() > MAX_TEXT_CHARS => errors.push(DescriptorError::TextTooLong),
+        _ => errors.push(DescriptorError::MissingField("auth.setup_note")),
+    }
+    if auth.setup_url.as_deref().is_none_or(|u| u.trim().is_empty()) {
+        errors.push(DescriptorError::MissingField("auth.setup_url"));
+    }
 }
 
 #[cfg(test)]
@@ -432,5 +578,105 @@ licence_note = "A tartalom a feltöltőé; a CFA4 csak a metaadatot tárolja."
         assert_eq!(d.tos_status(day(2027, 11, 15)), TosStatus::Current, "exactly 365 days");
         assert_eq!(d.tos_status(day(2027, 11, 16)), TosStatus::ReviewDue, "366 days");
         assert_eq!(d.tos_status(day(2026, 11, 14)), TosStatus::ReviewDue, "dated in the future");
+    }
+
+    /// The sample with an `[auth]` table appended.
+    fn with_auth(table: &str) -> String {
+        format!("{GOOD}\n[auth]\n{table}\n")
+    }
+
+    const PKCE: &str = r#"
+method = "oauth2_pkce"
+authorize_url = "https://www.pelda.hu/oauth/authorize"
+token_url = "https://www.pelda.hu/oauth/token"
+revoke_url = "https://www.pelda.hu/oauth/revoke"
+scopes = ["public", "video.read"]
+setup_note = "Hozz létre egy alkalmazást a fejlesztői oldalon, és add meg az azonosítóját a CFA4-ben."
+setup_url = "https://www.pelda.hu/fejlesztok/alkalmazasok"
+"#;
+
+    #[test]
+    fn a_descriptor_without_auth_has_none() {
+        assert_eq!(validate_descriptor(GOOD).unwrap().auth, None);
+    }
+
+    #[test]
+    fn an_oauth2_pkce_login_is_accepted() {
+        let d = validate_descriptor(&with_auth(PKCE)).expect("valid");
+        let a = d.auth.unwrap();
+        assert_eq!(a.method, "oauth2_pkce");
+        assert_eq!(a.scopes, ["public", "video.read"]);
+    }
+
+    #[test]
+    fn a_device_code_login_is_accepted() {
+        let t = PKCE
+            .replace("authorize_url = \"https://www.pelda.hu/oauth/authorize\"", "device_authorization_url = \"https://www.pelda.hu/oauth/device\"")
+            .replace("oauth2_pkce", "device_code");
+        assert!(validate_descriptor(&with_auth(&t)).is_ok());
+    }
+
+    #[test]
+    fn method_none_carries_nothing_else() {
+        assert!(validate_descriptor(&with_auth("method = \"none\"")).is_ok());
+        let e = refused(&with_auth("method = \"none\"\ntoken_url = \"https://www.pelda.hu/t\"\nscopes = [\"a\"]"));
+        assert!(e.contains(&DescriptorError::AuthNotForMethod("token_url", "none".into())), "{e:?}");
+        assert!(e.contains(&DescriptorError::AuthNotForMethod("scopes", "none".into())), "{e:?}");
+    }
+
+    #[test]
+    fn secrets_cookies_and_passwords_in_auth_are_refused() {
+        for key in ["client_secret", "client_id", "password", "cookie", "token", "api_key", "refresh_token", "username", "Authorization"] {
+            let e = refused(&with_auth(&format!("{PKCE}\n{key} = \"x\"")));
+            assert_eq!(e, vec![DescriptorError::AuthField(format!("auth.{key}"))], "{key}");
+        }
+    }
+
+    #[test]
+    fn a_plain_auth_value_is_still_a_secret_field() {
+        assert_eq!(refused(&format!("auth = \"x\"\n{GOOD}")), vec![DescriptorError::AuthField("auth".into())]);
+    }
+
+    #[test]
+    fn auth_urls_stay_https_on_allowed_hosts() {
+        let e = refused(&with_auth(&PKCE.replace("https://www.pelda.hu/oauth/token", "https://evil.example/token")));
+        assert!(e.iter().any(|x| matches!(x, DescriptorError::HostNotAllowed { field, .. } if field == "auth.token_url")), "{e:?}");
+        let e = refused(&with_auth(&PKCE.replace("https://www.pelda.hu/oauth/authorize", "http://www.pelda.hu/oauth/authorize")));
+        assert!(e.contains(&DescriptorError::Http("auth.authorize_url".into())), "{e:?}");
+        let e = refused(&with_auth(&PKCE.replace("https://www.pelda.hu/oauth/revoke", "https://u:p@www.pelda.hu/r")));
+        assert!(e.contains(&DescriptorError::Userinfo("auth.revoke_url".into())), "{e:?}");
+        let e = refused(&with_auth(&PKCE.replace("https://www.pelda.hu/fejlesztok/alkalmazasok", "https://127.0.0.1/x")));
+        assert!(e.contains(&DescriptorError::IpLiteral("auth.setup_url".into())), "{e:?}");
+    }
+
+    #[test]
+    fn a_login_needs_its_endpoints_scopes_and_setup_text() {
+        let e = refused(&with_auth("method = \"oauth2_pkce\""));
+        for missing in ["auth.authorize_url", "auth.token_url", "auth.setup_note", "auth.setup_url"] {
+            assert!(e.contains(&DescriptorError::MissingField(missing)), "{missing}: {e:?}");
+        }
+        assert!(e.contains(&DescriptorError::BadScopes), "{e:?}");
+        assert!(refused(&with_auth("method = \"basic\"")).contains(&DescriptorError::BadAuthMethod));
+    }
+
+    #[test]
+    fn scopes_are_few_and_plain() {
+        for bad in [
+            "scopes = []",
+            "scopes = [\"a b\"]",
+            "scopes = [\"\"]",
+            &format!("scopes = [{}]", (0..17).map(|i| format!("\"s{i}\"")).collect::<Vec<_>>().join(",")),
+        ] {
+            let e = refused(&with_auth(&PKCE.replace("scopes = [\"public\", \"video.read\"]", bad)));
+            assert!(e.contains(&DescriptorError::BadScopes) || e.contains(&DescriptorError::ListTooLong), "{bad}: {e:?}");
+        }
+    }
+
+    #[test]
+    fn a_method_does_not_take_the_other_methods_endpoints() {
+        let t = PKCE.replace("oauth2_pkce", "device_code").replace("authorize_url", "device_authorization_url");
+        let e =
+            refused(&with_auth(&format!("{t}\n")).replace("method = \"device_code\"", "method = \"device_code\"\nauthorize_url = \"https://www.pelda.hu/a\""));
+        assert!(e.contains(&DescriptorError::AuthNotForMethod("authorize_url", "device_code".into())), "{e:?}");
     }
 }
