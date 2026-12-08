@@ -11,6 +11,7 @@ use cfa4_color::Transfer;
 use cfa4_time::FrameRate;
 
 use crate::audio::{self, AudioFacts};
+use crate::crosscheck::{Foreign, ForeignFacts, ForeignKind, same_codec};
 use crate::expect::{Expectation, label_matches};
 use crate::inspect::{Facts, Findings, Found, StreamDecode};
 use crate::picture::{self, PictureFacts};
@@ -62,6 +63,7 @@ struct Ctx<'a> {
     facts: &'a Facts,
     expect: &'a Expectation,
     rate: Option<FrameRate>,
+    foreign: &'a Foreign,
 }
 
 impl Ctx<'_> {
@@ -821,10 +823,163 @@ fn video_contact_sheet(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+// --- 4.5 second opinion ---------------------------------------------------------------------
+
+/// The second engine's facts, or why there are none (NOT_RUN).
+fn second<'a>(c: &'a Ctx<'_>) -> Result<(&'a str, &'a ForeignFacts), String> {
+    if let Some(e) = c.not_open() {
+        return Err(e);
+    }
+    match c.foreign {
+        Foreign::Absent(why) => Err(why.clone()),
+        Foreign::Unreadable { version, error } => Err(format!("the second engine ({version}) could not read the file: {error}")),
+        Foreign::Facts { version, facts } => Ok((version, facts)),
+    }
+}
+
+/// Own loudness as one number: −70 when nothing passed the gate, `None` when not a number.
+fn lufs_number(v: f64) -> Option<f64> {
+    if v.is_finite() {
+        Some(v)
+    } else if v == f64::NEG_INFINITY {
+        Some(-70.0)
+    } else {
+        None
+    }
+}
+
+fn crosscheck_streams(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    // a file only the second engine cannot open is itself a finding: the own reading found streams
+    if let Foreign::Unreadable { version, error } = c.foreign
+        && c.not_open().is_none()
+        && c.facts.info.is_some()
+    {
+        return CheckResult::findings(
+            id,
+            spec,
+            Status::Fail,
+            vec![finding(format!("the second engine ({version}) could not read a file CFA4 opens: {error}"))],
+        );
+    }
+    let (version, f) = match second(c) {
+        Ok(x) => x,
+        Err(e) => return CheckResult::not_run(id, spec, &e),
+    };
+    let Some(info) = &c.facts.info else { return CheckResult::not_run(id, spec, "no media information") };
+    let mut ev = Vec::new();
+    let of = |k: ForeignKind| f.streams.iter().filter(move |s| s.kind == k);
+    let own_video = usize::from(info.video.is_some());
+    let their_video = of(ForeignKind::Video).count();
+    if own_video != their_video {
+        ev.push(finding(format!("video streams: CFA4 {own_video}, second engine {their_video}")));
+    }
+    if let (Some(v), Some(t)) = (&info.video, of(ForeignKind::Video).next()) {
+        if let (Some(w), Some(h)) = (t.width, t.height)
+            && (w, h) != (v.width, v.height)
+        {
+            ev.push(finding(format!("picture size: CFA4 {}x{}, second engine {w}x{h}", v.width, v.height)));
+        }
+        if !t.codec.is_empty() && !same_codec(&v.codec, &t.codec) {
+            ev.push(finding(format!("video codec: CFA4 `{}`, second engine `{}`", v.codec, t.codec)));
+        }
+    }
+    let theirs: Vec<_> = of(ForeignKind::Audio).collect();
+    if info.audio_streams.len() != theirs.len() {
+        ev.push(finding(format!("audio streams: CFA4 {}, second engine {}", info.audio_streams.len(), theirs.len())));
+    }
+    for (i, (a, t)) in info.audio_streams.iter().zip(theirs.iter()).enumerate() {
+        if t.channels.is_some_and(|n| n != a.channels) {
+            ev.push(finding(format!("audio stream {i} channels: CFA4 {}, second engine {}", a.channels, t.channels.unwrap_or(0))));
+        }
+        if t.sample_rate.is_some_and(|n| n != a.sample_rate) {
+            ev.push(finding(format!("audio stream {i} sample rate: CFA4 {} Hz, second engine {} Hz", a.sample_rate, t.sample_rate.unwrap_or(0))));
+        }
+        if !t.codec.is_empty() && !a.codec.is_empty() && !same_codec(&a.codec, &t.codec) {
+            ev.push(finding(format!("audio stream {i} codec: CFA4 `{}`, second engine `{}`", a.codec, t.codec)));
+        }
+    }
+    if let Some(m) = &c.facts.mp4 {
+        let subs = of(ForeignKind::Subtitle).count();
+        if m.subtitles != subs {
+            ev.push(finding(format!("subtitle streams: CFA4 {}, second engine {subs}", m.subtitles)));
+        }
+    }
+    let mut r = CheckResult::findings(id, spec, Status::Fail, ev);
+    r.detail.insert("secondEngine".into(), json!(version));
+    r
+}
+
+fn crosscheck_duration(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let (version, f) = match second(c) {
+        Ok(x) => x,
+        Err(e) => return CheckResult::not_run(id, spec, &e),
+    };
+    let Some(info) = &c.facts.info else { return CheckResult::not_run(id, spec, "no media information") };
+    let Some(theirs) = f.duration_ms.filter(|d| d.is_finite() && *d >= 0.0) else {
+        return CheckResult::not_run(id, spec, "the second engine reports no duration");
+    };
+    let own = info.duration.seconds() * 1000.0;
+    let mut r = CheckResult::measured(id, spec, own - theirs);
+    r.detail.insert("durationMs".into(), json!(own));
+    r.detail.insert("secondEngineMs".into(), json!(theirs));
+    r.detail.insert("secondEngine".into(), json!(version));
+    r
+}
+
+fn crosscheck_frames(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let (version, f) = match second(c) {
+        Ok(x) => x,
+        Err(e) => return CheckResult::not_run(id, spec, &e),
+    };
+    let Some(theirs) = f.video_frames else { return CheckResult::not_run(id, spec, "the second engine decoded no video") };
+    let Some(d) = &c.facts.decode else { return CheckResult::not_run(id, spec, "the full decode did not run") };
+    let Some(vd) = &d.video else { return CheckResult::not_run(id, spec, "no video stream decoded") };
+    if let Some(why) = &vd.unsupported {
+        return CheckResult::not_run(id, spec, &format!("CFA4 could not decode the video: {why}"));
+    }
+    let mut r = CheckResult::measured(id, spec, vd.decoded as f64 - theirs as f64);
+    r.detail.insert("decoded".into(), json!(vd.decoded));
+    r.detail.insert("secondEngineDecoded".into(), json!(theirs));
+    r.detail.insert("secondEngine".into(), json!(version));
+    r
+}
+
+fn crosscheck_loudness(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let (version, f) = match second(c) {
+        Ok(x) => x,
+        Err(e) => return CheckResult::not_run(id, spec, &e),
+    };
+    let Some(theirs) = f.integrated_lufs.and_then(lufs_number) else {
+        return CheckResult::not_run(id, spec, "the second engine decoded no audio to measure");
+    };
+    if let Some(r) = c.no_decode() {
+        return CheckResult::not_run(id, spec, &r);
+    }
+    let Some(a) = c.facts.decode.as_ref().and_then(|d| d.audio_facts.first()) else {
+        return CheckResult::not_run(id, spec, "no audio stream decoded by CFA4");
+    };
+    if a.seconds() < audio::MIN_LOUDNESS_S {
+        return CheckResult::not_run(id, spec, &format!("shorter than {} s: no loudness gating block", audio::MIN_LOUDNESS_S));
+    }
+    let Some(own) = lufs_number(a.integrated_lufs) else {
+        return CheckResult::not_run(id, spec, "CFA4's loudness is not a number (samples that are not finite)");
+    };
+    let mut r = CheckResult::measured(id, spec, own - theirs);
+    r.detail.insert("lufs".into(), json!(own));
+    r.detail.insert("secondEngineLufs".into(), json!(theirs));
+    r.detail.insert("secondEngine".into(), json!(version));
+    r
+}
+
 /// A result for every check the profile lists.
 pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec<CheckResult> {
+    evaluate_with(profile, facts, expect, &Foreign::none())
+}
+
+/// [`evaluate`] with the second engine's reading (`crosscheck.*`).
+pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, foreign: &Foreign) -> Vec<CheckResult> {
     let rate = facts.info.as_ref().and_then(|i| i.video.as_ref()).map(|v| v.frame_rate);
-    let c = Ctx { facts, expect, rate };
+    let c = Ctx { facts, expect, rate, foreign };
     profile
         .checks
         .iter()
@@ -854,6 +1009,10 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),
+            "crosscheck.streams" => crosscheck_streams(&c, id, spec),
+            "crosscheck.duration" => crosscheck_duration(&c, id, spec),
+            "crosscheck.frameCount" => crosscheck_frames(&c, id, spec),
+            "crosscheck.loudness" => crosscheck_loudness(&c, id, spec),
             _ => CheckResult::not_run(id, spec, "unknown check"),
         })
         .collect()
