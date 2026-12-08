@@ -962,6 +962,58 @@ fn immersive_audio_frames() {
     assert!(messages(&r, IAB_TRACK, Status::Fail)[0].contains("is not an IABitstream frame"));
 }
 
+#[test]
+fn auxiliary_data_of_an_unknown_type_is_reported_not_failed() {
+    use cfa4_mxf::IabDesc;
+    let aux = |ty: &str| {
+        vec![
+            ("<MainPicture>", format!("<AuxData><DataType>{ty}</DataType>")),
+            ("<FrameRate>24 1</FrameRate><ScreenAspectRatio>1998 1080</ScreenAspectRatio></MainPicture>", "</AuxData>".into()),
+        ]
+    };
+    // an unrecognised data file (ST 429-14 generic data): valid MXF, frames not read
+    let generic = {
+        let mut f = dcinema_file(
+            |c| c.iab = Some(IabDesc { version: 1, max_channels: 0, max_objects: 0, first_frame: 0, sample_rate: 48_000 }),
+            |w| w.push_data(&[0; 4]).unwrap(),
+        );
+        // the immersive audio labels (ST 429-18) turned into ones nobody defined
+        for key in
+            [[0x06, 0x0E, 0x2B, 0x34, 0x01, 0x02, 0x01, 0x05, 0x0E, 0x09, 0x06, 0x01], [0x06, 0x0E, 0x2B, 0x34, 0x02, 0x53, 0x01, 0x05, 0x0E, 0x09, 0x06, 0x03]]
+        {
+            while let Some(at) = f.windows(12).position(|w| w == key) {
+                f[at + 11] = 0x7F;
+            }
+        }
+        f
+    };
+    let r = edited(
+        "aux-unknown",
+        Edit { picture: Some(generic), cpl: aux("urn:smpte:ul:060e2b34.04010105.0e090604.00000000"), ..Edit::default() },
+        "delivery-preflight",
+    );
+    assert_eq!(statuses(&r, AUX_DATA), [Status::Unchecked], "{:?}", outcome(&r));
+    assert!(messages(&r, AUX_DATA, Status::Unchecked)[0].contains("urn:smpte:ul:060e2b34"));
+    assert!(messages(&r, AUX_DATA, Status::Fail).is_empty());
+    // immersive audio is DCP.IAB.001's: nothing to say here
+    let iab = dcinema_file(
+        |c| c.iab = Some(IabDesc { version: 1, max_channels: 0, max_objects: 0, first_frame: 0, sample_rate: 48_000 }),
+        |w| w.push_data(&[0; 4]).unwrap(),
+    );
+    let r = edited("aux-iab", Edit { picture: Some(iab), cpl: aux("x"), ..Edit::default() }, "delivery-preflight");
+    assert_eq!(statuses(&r, AUX_DATA), [Status::Pass], "{:?}", outcome(&r));
+    // not MXF at all
+    let r = edited("aux-junk", Edit { picture: Some(vec![0; 64]), cpl: aux("x"), ..Edit::default() }, "delivery-preflight");
+    assert_eq!(statuses(&r, AUX_DATA), [Status::Fail], "{:?}", outcome(&r));
+    assert!(messages(&r, AUX_DATA, Status::Fail)[0].starts_with("'picture.mxf' cannot be read as an MXF file"));
+    // a missing DataType is a warning
+    let r = edited("aux-notype", Edit { picture: Some(vec![0; 64]), cpl: aux(""), ..Edit::default() }, "delivery-preflight");
+    assert_eq!(messages(&r, AUX_DATA, Status::Warning).len(), 1, "{:?}", outcome(&r));
+    // a package without auxiliary data
+    let r = edited("aux-none", Edit { picture: Some(good_track_file()), ..Edit::default() }, "delivery-preflight");
+    assert_eq!(statuses(&r, AUX_DATA), [Status::NotApplicable]);
+}
+
 /// ISDCF-01: the `rdd52-bv21` profile.
 fn rdd52(name: &str, picture: Vec<u8>, cpl: Vec<(&'static str, String)>) -> ValidationReport {
     edited(name, Edit { picture: Some(picture), cpl, ..Edit::default() }, "rdd52-bv21")

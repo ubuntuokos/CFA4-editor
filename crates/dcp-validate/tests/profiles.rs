@@ -41,8 +41,7 @@ fn cinema_profiles_gained_the_picture_format_in_version_2() {
 fn unlisted_documents_rule_came_with_the_next_profile_versions() {
     for (id, old, new) in [("full-integrity", 1, 2), ("smpte-cinema", 2, 3), ("interop-cinema", 2, 3), ("delivery-preflight", 2, 3)] {
         let before = Profile::builtin_version(id, old).unwrap();
-        let after = Profile::builtin(id).unwrap();
-        assert_eq!(after.version, new, "{id}");
+        let after = Profile::builtin_version(id, new).unwrap();
         assert!(!before.contains(AM_UNLISTED) && after.contains(AM_UNLISTED), "{id}");
         assert_eq!(before.rules.len() + 1, after.rules.len(), "{id}");
     }
@@ -116,4 +115,20 @@ fn profile_files_are_read_with_a_size_limit() {
     assert!(matches!(Profile::load(&big), Err(ProfileError::TooLarge(_))));
     assert!(matches!(Profile::load(&d.join("missing.json")), Err(ProfileError::Io(_))));
     let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn auxiliary_data_rule_is_optional_from_the_next_versions() {
+    use cfa4_dcp_validate::rules::AUX_DATA;
+    for (id, old, new) in [("smpte-cinema", 3, 4), ("delivery-preflight", 3, 4), ("rdd52-bv21", 1, 2)] {
+        let before = Profile::builtin_version(id, old).unwrap();
+        let after = Profile::builtin(id).unwrap();
+        assert_eq!(after.version, new, "{id}");
+        assert!(!before.contains(AUX_DATA) && after.contains(AUX_DATA), "{id}");
+        assert!(after.rules.iter().any(|r| r.rule == AUX_DATA && !r.required), "{id}");
+        assert_eq!(before.rules.len() + 1, after.rules.len(), "{id}");
+    }
+    for id in ["quick-scan", "full-integrity", "interop-cinema", "audio-quality", "security", "subtitle-accessibility"] {
+        assert!(!Profile::builtin(id).unwrap().contains(AUX_DATA), "{id}");
+    }
 }
