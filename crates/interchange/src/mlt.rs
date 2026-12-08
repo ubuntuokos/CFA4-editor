@@ -26,6 +26,8 @@ use cfa4_project::{ClipId, Interpolation, ItemId, Keyframe, Label, Marker, Marke
 use cfa4_time::{FrameRate, Tick};
 use roxmltree::Node;
 
+mod params;
+
 use crate::common::{Builder, MediaSpec, file_name, resolve_path, settings_for};
 use crate::xml::{child, children, elements, parse, text};
 use crate::{Error, Format, ImportOptions, Imported, Report, Result};
@@ -125,6 +127,8 @@ struct Imp<'a, 'd, 'r> {
     cur_track: String,
     /// Clips placed so far in the sequence being read, to resolve Kdenlive's groups.
     placed: Vec<Placed>,
+    /// Width and height of the sequence being read, in pixels.
+    dim: (f64, f64),
 }
 
 /// A clip placed on the sequence: where Kdenlive's group data finds it.
@@ -192,6 +196,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         cur_mlt: 0,
         cur_track: String::new(),
         placed: Vec::new(),
+        dim: (f64::from(width), f64::from(height)),
     };
     imp.report.info(match dialect {
         Dialect::Kdenlive => format!("Kdenlive project (MLT {})", root.attribute("version").unwrap_or("?")),
@@ -469,7 +474,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         self.report.warn(format!("the entry of {pid:?} has no usable in/out range"));
                         continue;
                     };
-                    let frames = last - first + 1;
+                    let frames = last.saturating_sub(first).saturating_add(1);
                     let start = cursor;
                     cursor = cursor.saturating_add(frames);
                     let Some((item, speed)) = self.media_of(pid, prod, kind, 0) else { continue };
@@ -523,7 +528,8 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         }
         let service = prop(prod, "mlt_service").unwrap_or("").to_string();
         let resource = prop(prod, "resource").unwrap_or("").to_string();
-        let length = self.frames_attr(prod, "out").map(|o| o + 1).or_else(|| prop(prod, "length").and_then(|l| l.parse::<i64>().ok())).unwrap_or(0).max(0);
+        let length =
+            self.frames_attr(prod, "out").map(|o| o.saturating_add(1)).or_else(|| prop(prod, "length").and_then(|l| l.parse::<i64>().ok())).unwrap_or(0).max(0);
         let spec = MediaSpec { duration: Some(self.rate.tick_of(length)), ..Default::default() };
         match service.as_str() {
             "avformat" | "avformat-novalidate" | "qimage" | "pixbuf" | "" if !resource.is_empty() => {
@@ -598,7 +604,9 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 continue;
             }
             let service = prop(f, "kdenlive_id").or_else(|| prop(f, "shotcut:filter")).or_else(|| prop(f, "mlt_service")).unwrap_or("?");
-            if self.dialect == Dialect::Kdenlive && ((service == "volume" && self.volume(f, ti)) || self.table_effect(service, kind, ti)) {
+            if self.dialect == Dialect::Kdenlive
+                && ((service == "volume" && self.volume(f, ti)) || self.mapped_effect(service, f, kind, ti) || self.table_effect(service, kind, ti))
+            {
                 continue;
             }
             let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
@@ -814,6 +822,7 @@ mod tests {
             cur_mlt: 0,
             cur_track: String::new(),
             placed: Vec::new(),
+            dim: (1920.0, 1080.0),
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));
         assert_eq!(imp.frames("00:01:00.000"), Some(1798));
