@@ -159,3 +159,7 @@ class StructureRuleInUse(BacklotError):
 
 class StructureTemplateNotFound(BacklotError):
     code = "STRUCTURE_TEMPLATE_NOT_FOUND"
+
+
+class WorkflowDefinitionImmutable(BacklotError):
+    code = "WF_DEFINITION_IMMUTABLE"
