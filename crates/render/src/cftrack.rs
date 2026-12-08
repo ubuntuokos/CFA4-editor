@@ -185,6 +185,37 @@ pub struct CorrStep {
     pub transform: Affine,
     /// Peak-to-sidelobe ratio of the detection (higher is surer; see [`LOST_PSR`]).
     pub confidence: f32,
+    /// How much the object still looks like it did in the first frame: normalised correlation of
+    /// the target's picture with the first frame's, from -1 to 1 (0 when either is flat). A
+    /// value that keeps falling while `confidence` stays high means the tracker is drifting
+    /// onto something else (see [`DRIFT_NCC`]).
+    pub appearance: f32,
+}
+
+/// Samples per side of the appearance patch.
+const PATCH: usize = 24;
+/// Below this [`CorrStep::appearance`] the object no longer looks like the one that was picked.
+pub const DRIFT_NCC: f32 = 0.3;
+
+/// The target's picture on a `PATCH`×`PATCH` grid over its box, minus its mean and scaled to unit
+/// length; `None` for a flat patch.
+fn patch(frame: &Gray, center: Vec2, size: (f64, f64)) -> Option<Vec<f32>> {
+    let mut v = Vec::with_capacity(PATCH * PATCH);
+    for j in 0..PATCH {
+        for i in 0..PATCH {
+            let x = center.x + ((i as f64 + 0.5) / PATCH as f64 - 0.5) * size.0;
+            let y = center.y + ((j as f64 + 0.5) / PATCH as f64 - 0.5) * size.1;
+            v.push(frame.sample(x as f32, y as f32));
+        }
+    }
+    let mean = v.iter().sum::<f32>() / v.len() as f32;
+    v.iter_mut().for_each(|a| *a -= mean);
+    let norm = v.iter().map(|a| a * a).sum::<f32>().sqrt();
+    if !norm.is_finite() || norm < 1e-4 {
+        return None;
+    }
+    v.iter_mut().for_each(|a| *a /= norm);
+    Some(v)
 }
 
 /// Multi-channel features of a window: `CHANNELS` planes of `gw * gh` cells.
@@ -208,6 +239,8 @@ pub struct CorrTracker {
     /// Target box (frame pixels) at scale 1.
     target: (f64, f64),
     scale_filter: Option<ScaleFilter>,
+    /// The first frame's picture of the target (see [`patch`]).
+    template: Option<Vec<f32>>,
 }
 
 fn pow2_near(x: f64) -> usize {
@@ -272,6 +305,7 @@ impl CorrTracker {
             model_alphaf: Vec::new(),
             target: (bw, bh),
             scale_filter: estimate_scale.then(ScaleFilter::new),
+            template: patch(frame, center, (bw, bh)),
         };
         if let Some(sf) = t.scale_filter.as_mut() {
             sf.learn(frame, center, (bw, bh), 1.0, 1.0);
@@ -296,6 +330,23 @@ impl CorrTracker {
     /// The target's scale relative to the first frame.
     pub fn scale(&self) -> f64 {
         self.scale
+    }
+
+    /// Move the tracker's idea of where the object is by `by` without looking at a picture: the
+    /// object is hidden and is assumed to keep moving. The centre stays inside the frame.
+    pub fn coast(&mut self, by: Vec2) {
+        if by.x.is_finite() && by.y.is_finite() {
+            self.center = Vec2::new((self.center.x + by.x).clamp(0.0, self.frame.0 as f64), (self.center.y + by.y).clamp(0.0, self.frame.1 as f64));
+        }
+    }
+
+    /// How much `frame` at the current centre and scale looks like the first frame's target
+    /// (see [`CorrStep::appearance`]).
+    pub fn appearance(&self, frame: &Gray) -> f32 {
+        let (Some(t), Some(p)) = (self.template.as_ref(), patch(frame, self.center, (self.target.0 * self.scale, self.target.1 * self.scale))) else {
+            return 0.0;
+        };
+        t.iter().zip(&p).map(|(a, b)| a * b).sum::<f32>().clamp(-1.0, 1.0)
     }
 
     /// Find the object in the next frame. `None` when it is lost (low confidence) or the frame
@@ -354,7 +405,8 @@ impl CorrTracker {
             }
         }
         let transform = Affine::translate(new.x, new.y).then_apply(&Affine::scale(s, s)).then_apply(&Affine::translate(-old.x, -old.y));
-        Some(CorrStep { transform, confidence })
+        let appearance = self.appearance(frame);
+        Some(CorrStep { transform, confidence, appearance })
     }
 
     /// Per-channel spectra of windowed features and their total energy.
@@ -580,6 +632,95 @@ fn psr(r: &[f32], gw: usize, gh: usize) -> f32 {
         return 0.0;
     }
     ((peak as f64 - mean) / std) as f32
+}
+
+// ------------------------------------------------------------------ follower
+
+/// What [`Follower::step`] found in a frame.
+#[derive(Clone, Debug)]
+pub enum Follow {
+    /// The object was found. `transform` maps the previous *tracked* frame's pixels to this
+    /// frame's, including the move made while the object was hidden.
+    Tracked { transform: Affine, confidence: f32, appearance: f32, recovered: bool },
+    /// The object is hidden; the tracker waits for it where it should be. Nothing to record.
+    Coasting { missed: usize },
+    /// The object did not come back within the patience; tracking ends.
+    Lost,
+}
+
+/// A [`CorrTracker`] that survives the object being hidden for a while: when the detection is too
+/// weak it keeps the model, moves the search window on at the object's last velocity and looks
+/// again in the next frame, for up to `patience` frames in a row. With a patience of 0 it is the
+/// plain tracker.
+pub struct Follower {
+    tracker: CorrTracker,
+    patience: usize,
+    missed: usize,
+    /// Frame-to-frame motion of the centre (smoothed).
+    velocity: Vec2,
+    /// Distance coasted since the last tracked frame.
+    pending: Vec2,
+    pub recovered: usize,
+    pub drifting: usize,
+    pub weakest: f32,
+}
+
+/// Most frames an object may stay hidden (a safety bound for the `patience` parameter).
+pub const MAX_PATIENCE: usize = 600;
+
+impl Follower {
+    /// The patience in effect (after the safety bound).
+    pub fn patience(&self) -> usize {
+        self.patience
+    }
+
+    pub fn new(tracker: CorrTracker, patience: usize) -> Self {
+        Self {
+            tracker,
+            patience: patience.min(MAX_PATIENCE),
+            missed: 0,
+            velocity: Vec2::new(0.0, 0.0),
+            pending: Vec2::new(0.0, 0.0),
+            recovered: 0,
+            drifting: 0,
+            weakest: f32::INFINITY,
+        }
+    }
+
+    pub fn tracker(&self) -> &CorrTracker {
+        &self.tracker
+    }
+
+    pub fn step(&mut self, frame: &Gray) -> Follow {
+        let before = self.tracker.center();
+        match self.tracker.update(frame) {
+            Some(st) => {
+                let recovered = self.missed > 0;
+                if recovered {
+                    self.recovered += 1;
+                }
+                self.missed = 0;
+                let moved = self.tracker.center() - before;
+                self.velocity = if recovered { self.velocity } else { self.velocity * 0.5 + moved * 0.5 };
+                let transform = st.transform.then_apply(&Affine::translate(self.pending.x, self.pending.y));
+                self.pending = Vec2::new(0.0, 0.0);
+                self.weakest = self.weakest.min(st.confidence);
+                if st.appearance < DRIFT_NCC {
+                    self.drifting += 1;
+                }
+                Follow::Tracked { transform, confidence: st.confidence, appearance: st.appearance, recovered }
+            }
+            None if self.missed < self.patience => {
+                self.missed += 1;
+                let at = self.tracker.center();
+                self.tracker.coast(self.velocity);
+                // what the centre really moved (it stays inside the frame)
+                self.pending = self.pending + (self.tracker.center() - at);
+                Follow::Coasting { missed: self.missed }
+            }
+            None => Follow::Lost,
+        }
+    }
 }
 
 #[cfg(test)]
