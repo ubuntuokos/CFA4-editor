@@ -26,6 +26,7 @@ from .production import service as prod
 from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
+from .workflow import service as wf
 
 Result = dict[str, Any]
 
@@ -280,6 +281,46 @@ _ORG_FIELDS = (
     Param("tax_no", "str"), Param("notes", "str"),
 )  # fmt: skip
 
+def _wf_create(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.create_definition(engine, p, actor)
+
+
+def _wf_update(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.update_definition(engine, p["id"], p["row_version"], p["definition"], actor)
+
+
+def _wf_validate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.validate_definition(engine, p["id"])
+
+
+def _wf_activate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.activate_definition(engine, p["id"], actor)
+
+
+def _wf_retire(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.retire_definition(engine, p["id"], actor)
+
+
+def _wf_diagram(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.diagram(engine, p["id"])
+
+
+def _wf_list(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.list_definitions(engine, p.get("code"), p.get("state"))
+
+
+def _wf_available(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.available(engine, p["subject_kind"], p["subject_id"], actor)  # a command call is never the GUI's own gesture path
+
+
+def _wf_overdue(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.overdue(engine, p.get("production_id"), actor)
+
+
+def _wf_migrate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    return wf.migrate_instances(engine, p["from_definition_id"], p["to_definition_id"], p.get("state_map"), p.get("subject_id"), actor)
+
+
 COMMANDS: dict[str, Command] = {
     c.id: c
     for c in (
@@ -483,6 +524,34 @@ COMMANDS: dict[str, Command] = {
         Command(
             "backlot.structure.rule.remove", "command.backlot.structure.rule.remove", ("Structure", "Rules", "Remove"),
             (Param("production_id", "uuid", True), Param("parent", "str"), Param("child", "str", True)), _rule_remove,
+        ),
+        Command(
+            "backlot.wf.definition.create", "command.backlot.wf.definition.create", ("Settings", "Workflows", "New"),
+            (Param("code", "str", True), Param("definition", "json", True), Param("production_id", "uuid", help="a production's own override")),
+            _wf_create,
+        ),
+        Command(
+            "backlot.wf.definition.update", "command.backlot.wf.definition.update", ("Settings", "Workflows", "Edit"),
+            (Param("id", "uuid", True), Param("row_version", "int", True), Param("definition", "json", True)), _wf_update,
+        ),
+        Command("backlot.wf.definition.validate", "command.backlot.wf.definition.validate", ("Settings", "Workflows", "Validate"),
+                (Param("id", "uuid", True),), _wf_validate, modifies=False),
+        Command("backlot.wf.definition.activate", "command.backlot.wf.definition.activate", ("Settings", "Workflows", "Activate"),
+                (Param("id", "uuid", True),), _wf_activate),
+        Command("backlot.wf.definition.retire", "command.backlot.wf.definition.retire", ("Settings", "Workflows", "Retire"),
+                (Param("id", "uuid", True),), _wf_retire),
+        Command("backlot.wf.definition.diagram", "command.backlot.wf.definition.diagram", ("Settings", "Workflows", "Diagram"),
+                (Param("id", "uuid", True),), _wf_diagram, modifies=False),
+        Command("backlot.wf.definition.list", "command.backlot.wf.definition.list", ("Settings", "Workflows", "List"),
+                (Param("code", "str"), Param("state", "str")), _wf_list, modifies=False),
+        Command("backlot.wf.available", "command.backlot.wf.available", ("Workflow", "Available transitions"),
+                (Param("subject_kind", "str", True), Param("subject_id", "uuid", True)), _wf_available),
+        Command("backlot.wf.overdue", "command.backlot.wf.overdue", ("Workflow", "Overdue"),
+                (Param("production_id", "uuid"),), _wf_overdue, modifies=False),
+        Command(
+            "backlot.wf.instance.migrate", "command.backlot.wf.instance.migrate", ("Settings", "Workflows", "Migrate subjects"),
+            (Param("from_definition_id", "uuid", True), Param("to_definition_id", "uuid", True), Param("state_map", "json"), Param("subject_id", "uuid")),
+            _wf_migrate,
         ),
     )
 }

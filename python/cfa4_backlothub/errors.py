@@ -195,3 +195,11 @@ class HumanOnlyRefused(BacklotError):
     """A ``human_only`` transition was asked for on a channel other than the GUI's own user-gesture path (R5.12)."""
 
     code = "HUMAN_ONLY_REFUSED"
+
+
+class WorkflowDefinitionNotFound(BacklotError):
+    code = "WF_DEFINITION_NOT_FOUND"
+
+
+class WorkflowMigrationUnmappedState(BacklotError):
+    code = "WF_MIGRATION_UNMAPPED_STATE"
