@@ -5753,3 +5753,16 @@ export.summary	Low	төмен
 	HRTF set (builtin or a .maudhrtf file)	HRTF жинағы (кірістірілген немесе .maudhrtf файлы)
 	Room	Бөлме
 	LFE level cut	LFE азайту
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Төменнен жоғары
+	From Center	Ортасынан
+	Invert Mask	Масканы инверттеу
+	Mask and Reveal	Маска және ашылу
+	Mask with Layer	Қабатпен маскалау
+	Reveal	Ашылу
+	Reveal Progress	Ашылу барысы
+	Reveal Softness	Ашылу жұмсақтығы
+	Right to Left	Оңнан солға
+	Top to Bottom	Жоғарыдан төмен
+	Expr	Өрнек
+	Save Expression	Өрнекті сақтау

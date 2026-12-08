@@ -256,6 +256,8 @@ graph LR
 | `cfa4-engine/export_tools.rs` | `cfa4-project` | `ItemId`, `Sequence`, `legacy` |
 | `cfa4-engine/export_tools.rs` | `cfa4-qc` | `QcProfile` |
 | `cfa4-engine/export_tools.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/expr.rs` | `cfa4-project` | `expr` |
+| `cfa4-engine/expr.rs` | `cfa4-qc` | `hash` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-color` | `WorkingSpace`, `linear_to_srgb_u8`, `srgb_u8_to_linear_table` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ParamValue`, `mask` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-render` | `Image`, `RenderOptions`, `render_sequence` |
@@ -525,6 +527,11 @@ graph LR
 | `cfa4-export/still.rs` | `cfa4-project` | `validate_frame_size` |
 | `cfa4-export/still.rs` | `cfa4-render` | `Image` |
 | `cfa4-export/still.rs` | `cfa4-testkit` | `oracle` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-color` | `REFERENCE_WHITE_NITS`, `ToneMap`, `linear_to_srgb`, `srgb_to_linear` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-frame` | `PixelData` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-media` | `FrameRequest`, `open_bytes`, `still` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-render` | `Image` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-time` | `Tick` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-time` | `TimeRange` |
@@ -860,8 +867,10 @@ graph LR
 | `cfa4-export` | `lib.rs` | `reset_export_lock_wait` |
 | `cfa4-export` | `pcm.rs` | `encode` |
 | `cfa4-export` | `still.rs` | `encode` |
+| `cfa4-export` | `still_gainmap.rs` | `encode` |
 | `cfa4-export` | `timeline_audio.rs` | `encode_sequence_audio` |
 | `cfa4-media` | `generators.rs` | `render` |
+| `cfa4-media` | `still/gainmap/write.rs` | `encode` |
 | `cfa4-media` | `still/heif.rs` | `encode_png` |
 | `cfa4-project` | `gtemplate.rs` | `base64_encode` |
 | `cfa4-render` | `audio.rs` | `mix_sequence` |
@@ -894,7 +903,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 732 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 736 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

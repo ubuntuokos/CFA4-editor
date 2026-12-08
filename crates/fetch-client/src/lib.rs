@@ -17,6 +17,8 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod policy;
+
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -93,6 +95,11 @@ pub struct Request {
     /// downloader may write.
     pub dir: PathBuf,
     pub files: Vec<FileSpec>,
+    /// The hosts a provider descriptor allows (plan §5.2). When present, `cfa4-fetch` follows
+    /// [`policy::HostPolicy`] for every address, redirect and resolved IP; when absent (the model
+    /// downloads of the engine), only the `https://` rule applies, as before.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allowed_hosts: Option<Vec<String>>,
 }
 
 /// One line `cfa4-fetch` writes to its standard output.
@@ -159,8 +166,15 @@ impl Request {
         if self.total_size().is_none() {
             return Err("the file sizes add up to more than 2^64 bytes".into());
         }
+        let host_policy = match &self.allowed_hosts {
+            Some(hosts) => Some(policy::HostPolicy::new(hosts).map_err(|e| format!("allowed_hosts: {e}"))?),
+            None => None,
+        };
         let mut seen = std::collections::HashSet::new();
         for f in &self.files {
+            if let Some(p) = &host_policy {
+                p.check_url(&f.url).map_err(|e| format!("{}: {e}", f.name))?;
+            }
             if !valid_name(&f.name) {
                 return Err(format!("invalid file name: {:?}", f.name));
             }

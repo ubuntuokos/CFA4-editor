@@ -5753,3 +5753,16 @@ export.summary	Low	χαμηλή
 	HRTF set (builtin or a .maudhrtf file)	Σύνολο HRTF (ενσωματωμένο ή αρχείο .maudhrtf)
 	Room	Αίθουσα
 	LFE level cut	Μείωση LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Κάτω προς πάνω
+	From Center	Από το κέντρο
+	Invert Mask	Αντιστροφή μάσκας
+	Mask and Reveal	Μάσκα και αποκάλυψη
+	Mask with Layer	Μάσκα με επίπεδο
+	Reveal	Αποκάλυψη
+	Reveal Progress	Πρόοδος αποκάλυψης
+	Reveal Softness	Απαλότητα αποκάλυψης
+	Right to Left	Δεξιά προς αριστερά
+	Top to Bottom	Πάνω προς κάτω
+	Expr	Έκφραση
+	Save Expression	Αποθήκευση έκφρασης

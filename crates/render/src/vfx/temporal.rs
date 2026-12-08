@@ -324,6 +324,11 @@ pub fn set_analysis_cache_dir(dir: Option<PathBuf>) {
     }
 }
 
+/// The folder analyses are kept in right now (`None`: memory only).
+pub(super) fn analysis_cache_dir() -> Option<PathBuf> {
+    analysis_dir().lock().ok().and_then(|d| d.clone())
+}
+
 fn mix(h: u64, v: u64) -> u64 {
     (h ^ v).wrapping_mul(0x0100_0000_01b3)
 }
@@ -397,7 +402,7 @@ fn store(dir: &Path, key: u64, p: &StabilizerPath) {
 /// Analyse (or fetch the cached analysis of) the clip `env` describes. Looks in memory, then in
 /// the analysis cache folder, and only then analyses the clip (and stores the result in both).
 pub fn stabilizer_path(env: &dyn FxEnv, now: f64, method: TrackMethod, detailed: bool) -> Option<Arc<StabilizerPath>> {
-    let dir = analysis_dir().lock().ok().and_then(|d| d.clone());
+    let dir = analysis_cache_dir();
     stabilizer_path_in(env, now, method, detailed, dir.as_deref())
 }
 

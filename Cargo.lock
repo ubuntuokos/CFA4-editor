@@ -1402,6 +1402,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-anc",
  "cfa4-frame",
+ "cfa4-mxf",
  "cfa4-time",
  "serde",
  "serde_json",
@@ -1804,6 +1805,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-auro",
  "cfa4-captions",
+ "cfa4-cfx",
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-credits",

@@ -5751,3 +5751,16 @@ export.summary	Low	niska
 	HRTF set (builtin or a .maudhrtf file)	Zestaw HRTF (wbudowany lub plik .maudhrtf)
 	Room	Pomieszczenie
 	LFE level cut	Obniżenie LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Od dołu do góry
+	From Center	Od środka
+	Invert Mask	Odwróć maskę
+	Mask and Reveal	Maska i odsłanianie
+	Mask with Layer	Maskuj warstwą
+	Reveal	Odsłanianie
+	Reveal Progress	Postęp odsłaniania
+	Reveal Softness	Miękkość odsłaniania
+	Right to Left	Od prawej do lewej
+	Top to Bottom	Od góry do dołu
+	Expr	Wyrażenie
+	Save Expression	Zapisz wyrażenie

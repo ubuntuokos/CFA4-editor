@@ -748,6 +748,11 @@ async fn cli() {
                     Ok(mirror) => s.tasks.set_journal(Box::new(mirror)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task record in PostgreSQL is off ({e}); tasks run as before")),
                 }
+                // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the media index is off ({e}); editing is not affected")),
+                }
             }
             serve::run(*s);
         }

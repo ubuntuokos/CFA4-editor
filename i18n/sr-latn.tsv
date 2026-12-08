@@ -5753,3 +5753,16 @@ export.summary	Low	nizak
 	HRTF set (builtin or a .maudhrtf file)	HRTF skup (ugrađeni ili datoteka .maudhrtf)
 	Room	Prostorija
 	LFE level cut	Smanjenje LFE-a
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Odozdo nagore
+	From Center	Iz centra
+	Invert Mask	Invertuj masku
+	Mask and Reveal	Maska i otkrivanje
+	Mask with Layer	Maskiraj slojem
+	Reveal	Otkrivanje
+	Reveal Progress	Napredak otkrivanja
+	Reveal Softness	Mekoća otkrivanja
+	Right to Left	Zdesna nalevo
+	Top to Bottom	Odozgo nadole
+	Expr	Izraz
+	Save Expression	Sačuvaj izraz

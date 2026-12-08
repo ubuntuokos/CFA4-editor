@@ -5750,3 +5750,16 @@ export.summary	Low	低
 	HRTF set (builtin or a .maudhrtf file)	HRTF 集（內建或 .maudhrtf 檔案）
 	Room	房間
 	LFE level cut	LFE 衰減
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	由下至上
+	From Center	由中心
+	Invert Mask	反轉遮罩
+	Mask and Reveal	遮罩與顯現
+	Mask with Layer	以圖層遮罩
+	Reveal	顯現
+	Reveal Progress	顯現進度
+	Reveal Softness	顯現柔和度
+	Right to Left	由右至左
+	Top to Bottom	由上至下
+	Expr	運算式
+	Save Expression	儲存運算式

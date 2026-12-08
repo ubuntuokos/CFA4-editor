@@ -5790,3 +5790,16 @@ export.summary	Low	alacsony
 	HRTF set (builtin or a .maudhrtf file)	HRTF-készlet (beépített vagy .maudhrtf fájl)
 	Room	Szoba
 	LFE level cut	LFE-csökkentés
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Lentről felfelé
+	From Center	Középről
+	Invert Mask	Maszk invertálása
+	Mask and Reveal	Maszk és felfedés
+	Mask with Layer	Maszkolás a réteggel
+	Reveal	Felfedés
+	Reveal Progress	Felfedés haladása
+	Reveal Softness	Felfedés lágysága
+	Right to Left	Jobbról balra
+	Top to Bottom	Fentről lefelé
+	Expr	Kifejezés
+	Save Expression	Kifejezés mentése

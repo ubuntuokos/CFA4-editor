@@ -26,6 +26,7 @@ use crate::{MediaError, MediaInfo, MediaKind, Result, VideoStreamInfo};
 
 pub mod iso;
 pub mod jpeg;
+pub mod write;
 pub mod xmp;
 
 /// The parameters of one gain map channel. `min` and `max` are log2 boosts.

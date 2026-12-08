@@ -5734,3 +5734,16 @@
 	HRTF set (builtin or a .maudhrtf file)	Набір HRTF (вбудований або файл .maudhrtf)
 	Room	Приміщення
 	LFE level cut	Послаблення LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Знизу вгору
+	From Center	Із центру
+	Invert Mask	Інвертувати маску
+	Mask and Reveal	Маска і поява
+	Mask with Layer	Маскувати шаром
+	Reveal	Поява
+	Reveal Progress	Перебіг появи
+	Reveal Softness	М'якість появи
+	Right to Left	Справа наліво
+	Top to Bottom	Згори вниз
+	Expr	Вираз
+	Save Expression	Зберегти вираз

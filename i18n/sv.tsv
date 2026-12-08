@@ -5753,3 +5753,16 @@ export.summary	Low	låg
 	HRTF set (builtin or a .maudhrtf file)	HRTF-uppsättning (inbyggd eller en .maudhrtf-fil)
 	Room	Rum
 	LFE level cut	LFE-sänkning
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Nedifrån och upp
+	From Center	Från mitten
+	Invert Mask	Invertera mask
+	Mask and Reveal	Mask och avslöjande
+	Mask with Layer	Maskera med lager
+	Reveal	Avslöjande
+	Reveal Progress	Avslöjandets förlopp
+	Reveal Softness	Avslöjandets mjukhet
+	Right to Left	Höger till vänster
+	Top to Bottom	Uppifrån och ned
+	Expr	Uttryck
+	Save Expression	Spara uttryck

@@ -5751,3 +5751,16 @@ export.summary	Low	laag
 	HRTF set (builtin or a .maudhrtf file)	HRTF-set (ingebouwd of een .maudhrtf-bestand)
 	Room	Ruimte
 	LFE level cut	LFE-verlaging
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Onder naar boven
+	From Center	Vanuit het midden
+	Invert Mask	Masker omkeren
+	Mask and Reveal	Masker en onthulling
+	Mask with Layer	Maskeren met laag
+	Reveal	Onthulling
+	Reveal Progress	Voortgang van onthulling
+	Reveal Softness	Zachtheid van onthulling
+	Right to Left	Rechts naar links
+	Top to Bottom	Boven naar onder
+	Expr	Expressie
+	Save Expression	Expressie opslaan

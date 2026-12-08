@@ -31,6 +31,7 @@ kerning and ligatures, bidi, line breaking, all drawn as vectors in linear light
 | Text Warp | `arc` (degrees of arc the text's width spans; positive arches upward, 0 = straight), `persp_tilt` (degrees about the horizontal axis; positive leans the top away), `persp_turn` (degrees about the vertical axis; positive turns the right side away), `persp_distance` (viewing distance in px, default 1000). The warp bends the laid-out outlines (`cfa4_text::warp`), so line breaks, character styles and gradients stay; the selection and background boxes follow the warped text. Vertical text is not warped. F10-C18 |
 | Shape | `shape` (Rectangle/Ellipse/Polygon/Path), `size` [w, h], `sides`, `corner_radius` (one radius for all four corners, at most half the shorter side; on the Program monitor, drag one of the four small circles just inside a selected rectangle's corners), `points` (path vertices relative to the layer origin) |
 | Appearance | `fill`, `fill_color`; `stroke`, `stroke_color`, `stroke_width`, `stroke_type` (Outer/Center/Inner) and the same for `stroke2`; `background`, `background_color`, `background_opacity`, `background_size` (padding), `background_radius`; `shadow`, `shadow_color`, `shadow_opacity`, `shadow_angle` (135° = down-right), `shadow_distance`, `shadow_size`, `shadow_blur`; `glow`, `glow_color`, `glow_opacity`, `glow_size` (spread), `glow_blur`: a soft light around the ink, over the shadow and under the background, strokes and fill |
+| Mask and Reveal | `mask` (Mask with Layer: the layer is not drawn; where it has ink it keeps the layers below it in the graphic, or cuts them away with `mask_invert`; what is under the clip is never touched), `reveal` (None/Left to Right/Right to Left/Top to Bottom/Bottom to Top/From Center), `reveal_progress` (%, 0 hidden … 100 shown; keyframe it to wipe the layer on), `reveal_softness` (px of soft edge). F10-C18b |
 | Transform | `position` (graphic canvas px), `anchor` (layer px), `scale`, `scale_width`, `uniform_scale`, `rotation`, `opacity` |
 
 Point text's origin is its alignment point on the first baseline (the click point of the Type
@@ -297,5 +298,5 @@ counted. The check works on the graphic's canvas before the clip's Motion. Resul
 
 ## Not yet
 
-Mask-with-text, per-layer blend modes, Bézier curves in the pen tool (paths are polygons), media
+Per-layer blend modes, Bézier curves in the pen tool (paths are polygons), media
 layers inside graphics, and template controls grouped into folders.

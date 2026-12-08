@@ -27,6 +27,7 @@ pub mod cache;
 pub mod dbtoml;
 pub mod listen;
 pub mod mi;
+pub mod mi_engine;
 pub mod mi_indexer;
 pub mod mi_subtitles;
 pub mod mi_text;

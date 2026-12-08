@@ -5754,3 +5754,16 @@ export.summary	Low	žema
 	HRTF set (builtin or a .maudhrtf file)	HRTF rinkinys (įmontuotas arba .maudhrtf failas)
 	Room	Patalpa
 	LFE level cut	LFE sumažinimas
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Iš apačios į viršų
+	From Center	Iš centro
+	Invert Mask	Invertuoti kaukę
+	Mask and Reveal	Kaukė ir atskleidimas
+	Mask with Layer	Maskuoti sluoksniu
+	Reveal	Atskleidimas
+	Reveal Progress	Atskleidimo eiga
+	Reveal Softness	Atskleidimo švelnumas
+	Right to Left	Iš dešinės į kairę
+	Top to Bottom	Iš viršaus į apačią
+	Expr	Išraiška
+	Save Expression	Įrašyti išraišką

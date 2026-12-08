@@ -835,6 +835,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "encode",
+   "module": "still_gainmap.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "encode_sequence_audio",
    "module": "timeline_audio.rs"
   },
@@ -842,6 +847,11 @@
    "crate": "cfa4-media",
    "fn": "render",
    "module": "generators.rs"
+  },
+  {
+   "crate": "cfa4-media",
+   "fn": "encode",
+   "module": "still/gainmap/write.rs"
   },
   {
    "crate": "cfa4-media",
@@ -2898,6 +2908,13 @@
    "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportPresetLibrary"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Trust"
   },
   {
    "class": "other",
@@ -5192,6 +5209,20 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expression"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expressions"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "external.rs",
    "name": "ExternalRecord"
   },
@@ -5285,6 +5316,13 @@
    "kind": "struct",
    "module": "graphic.rs",
    "name": "LinearGradient"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "Reveal"
   },
   {
    "class": "other",
@@ -9656,6 +9694,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/expr.rs",
+   "item": "expr",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/expr.rs",
+   "item": "hash",
+   "to": "cfa4-qc"
+  },
+  {
    "from": "cfa4-engine/eyedropper.rs",
    "item": "WorkingSpace",
    "to": "cfa4-color"
@@ -12669,6 +12717,56 @@
    "from": "cfa4-export/still.rs",
    "item": "oracle",
    "to": "cfa4-testkit"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "REFERENCE_WHITE_NITS",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "ToneMap",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "linear_to_srgb",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "open_bytes",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-export/timeline_audio.rs",
