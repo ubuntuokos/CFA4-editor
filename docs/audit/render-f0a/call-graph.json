@@ -885,7 +885,17 @@
   },
   {
    "crate": "cfa4-render",
+   "fn": "mix_px",
+   "module": "blend.rs"
+  },
+  {
+   "crate": "cfa4-render",
    "fn": "composite_raster",
+   "module": "graphic_clip.rs"
+  },
+  {
+   "crate": "cfa4-render",
+   "fn": "composite_raster_blend",
    "module": "graphic_clip.rs"
   },
   {
@@ -8155,6 +8165,11 @@
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",
+   "item": "effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
    "item": "graphic",
    "to": "cfa4-project"
   },
@@ -10061,6 +10076,11 @@
   {
    "from": "cfa4-engine/graphics.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphics.rs",
+   "item": "effect",
    "to": "cfa4-project"
   },
   {
@@ -14345,6 +14365,11 @@
   },
   {
    "from": "cfa4-render/graphic_clip.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
    "item": "Affine",
    "to": "cfa4-geom"
   },
@@ -14381,6 +14406,11 @@
   {
    "from": "cfa4-render/graphic_clip.rs",
    "item": "TrackKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
+   "item": "effect",
    "to": "cfa4-project"
   },
   {

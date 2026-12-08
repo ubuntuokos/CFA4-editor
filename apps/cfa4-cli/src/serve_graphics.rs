@@ -90,6 +90,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         "strokes": graphic::STROKE_OPTS,
         "reveals": graphic::REVEAL_OPTS,
         "charAnims": graphic::CHAR_ANIM_OPTS,
+        "blendModes": cfa4_project::effect::BLEND_MODES,
         "charOrders": graphic::CHAR_ORDER_OPTS,
         "template": null,
         "params": null,
