@@ -10,6 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+base64 = "0.22"
 cfa4-surface-model = { workspace = true }
 # the adapter wire protocol only (no mirajazz): the supervisor of the adapter child processes
 cfa4-surface-adapters = { workspace = true }

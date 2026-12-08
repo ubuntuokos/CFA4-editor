@@ -295,11 +295,22 @@ pub fn feedback(p: &Value) -> Result<Value, SurfaceError> {
     use cfa4_surface::supervisor::FeedbackRefused;
     let fb: cfa4_surface_model::SurfaceFeedback =
         serde_json::from_value(p.clone()).map_err(|e| SurfaceError::new("bad_request", format!("not a feedback: {e}")))?;
+    // A key image names its pixels in the key image ring (annex E4, D2): read them first.
+    let image = match (&fb.target, &fb.value) {
+        (cfa4_surface_model::FeedbackTarget::KeyImage { .. }, cfa4_surface_model::FeedbackValue::Image(r)) => {
+            Some(crate::serve_keyimg::read_image(r).map_err(|e| SurfaceError::new(e.code, e.message))?)
+        }
+        _ => None,
+    };
     STATE.with(|st| {
         let mut st = st.borrow_mut();
         let mut refused = FeedbackRefused::UnknownDevice;
         for run in st.adapters.values_mut() {
-            match run.bridge.command_for(&fb, 0) {
+            let command = match &image {
+                Some((w, h, px)) => run.bridge.image_command(&fb, 0, *w, *h, px),
+                None => run.bridge.command_for(&fb, 0),
+            };
+            match command {
                 Ok(cmd) => {
                     return run.sup.send(&cmd).map(|()| json!({"sent": true})).map_err(|e| SurfaceError::new("device_offline", e.to_string()));
                 }
@@ -310,7 +321,8 @@ pub fn feedback(p: &Value) -> Result<Value, SurfaceError> {
         Err(match refused {
             FeedbackRefused::UnknownDevice => SurfaceError::new("device_not_found", format!("no adapter device {}", fb.device)),
             FeedbackRefused::Unsupported => SurfaceError::new("unsupported", "the device has no such output"),
-            FeedbackRefused::ImageRingMissing => SurfaceError::new("image_ring_missing", "key images wait for the shared image ring"),
+            FeedbackRefused::ImageRingMissing => SurfaceError::new("image_ring_missing", "a key image needs a reference into the key image ring"),
+            FeedbackRefused::NoDisplay => SurfaceError::new("unsupported", "that control has no display"),
         })
     })
 }
@@ -945,6 +957,64 @@ mod tests {
         }
         shutdown();
         assert!(ok, "the adapter device never appeared");
+    }
+
+    #[test]
+    fn a_key_image_from_the_ring_reaches_the_adapter_as_set_image() {
+        shutdown();
+        let sink = std::env::temp_dir().join(format!("cfa4-keyimg-test-{}", std::process::id()));
+        let connected = r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{"id":"keys","type":"lcd_key","count":15,"rows":3,"columns":5,"image":[85,85]}]}"#;
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; read line; echo \"$line\" > {}; sleep 5", sink.display()));
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let ring = crate::serve_keyimg::image_ring(&json!({"name": "e2e", "maxSide": 4})).expect("ring");
+        let px: Vec<u8> = (0..2 * 2 * 4).map(|i| i as u8).collect();
+        {
+            use std::os::unix::fs::FileExt;
+            let f = std::fs::OpenOptions::new().write(true).open(ring["path"].as_str().unwrap_or_default()).expect("ring file");
+            f.write_all_at(&px, ring["slotSize"].as_u64().unwrap_or(0)).expect("write slot 1");
+        }
+        let fb = serde_json::to_value(cfa4_surface_model::SurfaceFeedback {
+            device: DeviceId("hid:0300:1010:/dev/hidraw9".into()),
+            target: cfa4_surface_model::FeedbackTarget::KeyImage { control: ControlId::hid_named("key3") },
+            value: cfa4_surface_model::FeedbackValue::Image("e2e:1:2x2".into()),
+            priority: cfa4_surface_model::FeedbackPriority::Immediate,
+            at: cfa4_surface_model::MonoNs(0),
+        })
+        .expect("feedback json");
+        let mut sent = None;
+        for _ in 0..200 {
+            STATE.with(|st| {
+                adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn);
+            });
+            match feedback(&fb) {
+                Ok(v) => {
+                    sent = Some(v);
+                    break;
+                }
+                Err(e) if e.code == "device_not_found" => std::thread::sleep(Duration::from_millis(20)),
+                Err(e) => panic!("{}: {}", e.code, e.message),
+            }
+        }
+        assert_eq!(sent, Some(json!({"sent": true})));
+        let mut line = String::new();
+        for _ in 0..200 {
+            line = std::fs::read_to_string(&sink).unwrap_or_default();
+            if line.ends_with('\n') {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        let v: Value = serde_json::from_str(line.trim()).expect("a command line");
+        assert_eq!((v["type"].as_str(), v["control"].as_str(), v["index"].as_u64(), v["width"].as_u64()), (Some("setImage"), Some("keys"), Some(2), Some(2)));
+        let rgba = cfa4_surface_adapters::wire::decode_rgba(2, 2, v["rgba"].as_str().unwrap_or_default()).expect("pixels");
+        assert_eq!(rgba.into_raw(), px);
+        // a reference to nothing is refused with its own code, and nothing is sent
+        let mut missing = fb.clone();
+        missing["value"]["value"] = json!("nope:0:2x2");
+        assert_eq!(feedback(&missing).err().map(|e| e.code), Some("image_ring_missing"));
+        let _ = std::fs::remove_file(&sink);
+        crate::serve_keyimg::cleanup();
+        shutdown();
     }
 
     #[test]

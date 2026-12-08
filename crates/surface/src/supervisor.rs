@@ -161,9 +161,11 @@ pub enum FeedbackRefused {
     UnknownDevice,
     /// The adapter has no such output (a LED on a deck, a fader).
     Unsupported,
-    /// A key image names a picture in the shared frame ring; the ring is a later step (annex E4),
-    /// so the pixels cannot be fetched yet. Nothing is sent.
+    /// A key image names a picture in the key image ring; the caller reads the pixels from the
+    /// ring and uses [`Bridge::image_command`]. Nothing is sent from `command_for`.
     ImageRingMissing,
+    /// The control is not a key with a display on this device.
+    NoDisplay,
 }
 
 impl Bridge {
@@ -178,6 +180,29 @@ impl Bridge {
             (FeedbackTarget::DeviceState, FeedbackValue::Bool(false)) => Ok(Command::Sleep { seq, device }),
             _ => Err(FeedbackRefused::Unsupported),
         }
+    }
+
+    /// The `setImage` command for a key image whose pixels the caller read from the ring
+    /// (`width × height × 4` bytes, RGBA, straight alpha). Pure.
+    pub fn image_command(&self, fb: &SurfaceFeedback, seq: u64, width: u32, height: u32, rgba: &[u8]) -> Result<Command, FeedbackRefused> {
+        use base64::Engine as _;
+        let FeedbackTarget::KeyImage { control } = &fb.target else { return Err(FeedbackRefused::Unsupported) };
+        let d = self.device_by_id(&fb.device.0).ok_or(FeedbackRefused::UnknownDevice)?;
+        let (group, index) = d
+            .controls
+            .iter()
+            .filter(|g| g.image.is_some())
+            .find_map(|g| (0..g.count).find(|i| ControlId::hid_named(&control_name(&g.id, *i)) == *control).map(|i| (g.id.clone(), i)))
+            .ok_or(FeedbackRefused::NoDisplay)?;
+        Ok(Command::SetImage {
+            seq: Some(seq),
+            device: d.wire_id.clone(),
+            control: group,
+            index,
+            width,
+            height,
+            rgba: base64::engine::general_purpose::STANDARD.encode(rgba),
+        })
     }
 
     pub fn ready(&self) -> Option<&HelloInfo> {
@@ -364,6 +389,44 @@ mod tests {
         assert!(s.send(&Command::Sleep { seq: None, device: "d".into() }).is_ok());
         s.stop();
         assert!(s.send(&Command::Quit).is_err());
+    }
+
+    #[test]
+    fn a_key_image_becomes_a_set_image_for_the_right_key() {
+        use cfa4_surface_adapters::wire::ControlGroup;
+        use cfa4_surface_model::{FeedbackPriority, FeedbackTarget};
+        let mut b = Bridge::default();
+        let id = "hid:0300:1010:/dev/hidraw3";
+        let group = |id: &str, image| ControlGroup { id: id.into(), control_type: "x".into(), count: 3, rows: None, columns: None, image };
+        b.apply(
+            AdapterEvent::Wire(Event::Connected {
+                device: id.into(),
+                model: "m".into(),
+                vid: 1,
+                pid: 2,
+                firmware: None,
+                serial_hash: None,
+                serial_unique: false,
+                controls: vec![group("keys", Some((2, 1))), group("buttons", None)],
+            }),
+            MonoNs(0),
+        );
+        let fb = |control: &str| SurfaceFeedback {
+            device: DeviceId(id.into()),
+            target: FeedbackTarget::KeyImage { control: ControlId::hid_named(control) },
+            value: FeedbackValue::Image("r:0:2x1".into()),
+            priority: FeedbackPriority::Immediate,
+            at: MonoNs(0),
+        };
+        let px = [1u8, 2, 3, 4, 5, 6, 7, 8];
+        let Ok(Command::SetImage { control, index, width, height, rgba, seq, device }) = b.image_command(&fb("key2"), 5, 2, 1, &px) else {
+            panic!("no setImage")
+        };
+        assert_eq!((control.as_str(), index, width, height, seq, device.as_str()), ("keys", 1, 2, 1, Some(5), id));
+        assert_eq!(wire::decode_rgba(2, 1, &rgba).map(|i| i.into_raw()), Ok(px.to_vec()));
+        // a key without a display, a key that does not exist, a device that is gone
+        assert_eq!(b.image_command(&fb("button1"), 1, 2, 1, &px), Err(FeedbackRefused::NoDisplay));
+        assert_eq!(b.image_command(&fb("key9"), 1, 2, 1, &px), Err(FeedbackRefused::NoDisplay));
     }
 
     #[test]

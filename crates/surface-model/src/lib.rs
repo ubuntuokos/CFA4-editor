@@ -335,8 +335,8 @@ pub enum FeedbackValue {
     Tick(i64),
     /// A tally light state (READY-V4.1).
     Tally(TallyState),
-    /// A reference to an image the Qt side rendered (a name in the shared frame ring); the pixels
-    /// never travel in JSON (annex E4).
+    /// A reference to an image the Qt side rendered, `"<ring>:<slot>:<w>x<h>"` into the key image
+    /// ring of `surface.imageRing`; the pixels never travel in JSON (annex E4).
     Image(String),
     /// 0–100 per cent.
     Percent(u8),

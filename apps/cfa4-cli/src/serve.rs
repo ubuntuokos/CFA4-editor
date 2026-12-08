@@ -903,8 +903,9 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 // `surfaceLearn` = `surface.learn` and the assignments' `surfaceAction` events
                 // `hardware` = `hardware.inventory` and `codecs.capabilities`
                 // `surfaceAdapters` = `surface.catalog` and `surface.adapters`, `surfaceVirtual` = `surface.virtual.*`
+                // `surfaceKeyImages` = `surface.imageRing` and key images by reference in `surface.feedback`
                 // (HW-CONTROL-SURFACES-001)
-                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters", "surfaceVirtual"],
+                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters", "surfaceVirtual", "surfaceKeyImages"],
             }),
         ),
         "engine.execute" => {
@@ -1047,6 +1048,10 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
         "surface.feedback" => match crate::serve_surface::feedback(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        "surface.imageRing" => match crate::serve_keyimg::image_ring(&params) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
@@ -1236,6 +1241,7 @@ pub fn run(mut s: Session) {
     crate::serve_surface::shutdown();
     s.shutdown();
     crate::serve_shm::cleanup();
+    crate::serve_keyimg::cleanup();
     crate::serve_live::stop();
 }
 
@@ -1495,6 +1501,7 @@ mod tests {
         assert_eq!(bad.binary.as_deref(), Some(&bytes[..]));
         assert!(bad.json["result"]["shmError"].is_string());
         crate::serve_shm::cleanup();
+        crate::serve_keyimg::cleanup();
         assert!(!std::path::Path::new(info["path"].as_str().unwrap_or_default()).exists());
     }
 
