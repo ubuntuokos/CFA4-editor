@@ -436,8 +436,14 @@ A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), fris
   torzul. A Megjelenés csoportban *Glow* (ragyogás: szín, átlátszatlanság, méret, elmosás) minden
   rétegen, az árnyék fölött, a kitöltés és a körvonalak alatt. Qt6: *Text Warp* szakasz és
   *Glow* sor az Essential Graphics szerkesztőjében, 32 nyelven.
-- C18b: maszkolás szöveggel és szövegfelfedés. C18c: kulcsképkockázható betűnkénti és
-  szavankénti animáció. C18d: a stáblista-stílusok (`ContentStyle`, `LetterStyle`) is elérik ezeket.
+- **C18b – maszkolás réteggel, felfedés – KÉSZ (2026-12-08):** a *Mask and Reveal* csoport
+  minden rétegen. `mask` (*Mask with Layer*): a réteg nem rajzolódik ki, hanem ahol tintája van,
+  ott megtartja (`mask_invert`: kivágja) az alatta lévő rétegeket a grafikán belül; a klip alatti
+  képhez nem nyúl. `reveal` (balról jobbra, jobbról balra, fentről le, lentről fel, középről) és a
+  kulcsképkockázható `reveal_progress` (0 % rejtett, 100 % látszik) és `reveal_softness` (lágy
+  él, px): szövegfelfedés törlő átmenettel. A GPU-terv szűk képe ugyanígy maszkol. Qt6: *Mask
+  and Reveal* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- C18c: kulcsképkockázható betűnkénti és szavankénti animáció. C18d: a stáblista-stílusok (`ContentStyle`, `LetterStyle`) is elérik ezeket.
 
 ## 5. Sorrend és függőségek
 

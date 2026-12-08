@@ -5752,3 +5752,14 @@ export.summary	Low	düşük
 	HRTF set (builtin or a .maudhrtf file)	HRTF seti (yerleşik veya bir .maudhrtf dosyası)
 	Room	Oda
 	LFE level cut	LFE azaltma
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Aşağıdan Yukarıya
+	From Center	Merkezden
+	Invert Mask	Maskeyi Tersine Çevir
+	Mask and Reveal	Maske ve Açığa Çıkarma
+	Mask with Layer	Katmanla Maskele
+	Reveal	Açığa Çıkarma
+	Reveal Progress	Açığa Çıkarma İlerlemesi
+	Reveal Softness	Açığa Çıkarma Yumuşaklığı
+	Right to Left	Sağdan Sola
+	Top to Bottom	Yukarıdan Aşağıya

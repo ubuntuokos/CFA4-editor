@@ -5751,3 +5751,14 @@ export.summary	Low	thấp
 	HRTF set (builtin or a .maudhrtf file)	Bộ HRTF (tích hợp hoặc tệp .maudhrtf)
 	Room	Phòng
 	LFE level cut	Giảm LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Dưới lên trên
+	From Center	Từ giữa
+	Invert Mask	Đảo mặt nạ
+	Mask and Reveal	Mặt nạ và hiện dần
+	Mask with Layer	Tạo mặt nạ bằng lớp
+	Reveal	Hiện dần
+	Reveal Progress	Tiến trình hiện dần
+	Reveal Softness	Độ mềm hiện dần
+	Right to Left	Phải sang trái
+	Top to Bottom	Trên xuống dưới

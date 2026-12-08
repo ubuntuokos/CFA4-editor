@@ -88,6 +88,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         "shapes": graphic::SHAPE_OPTS,
         "fillKinds": graphic::FILL_KIND_OPTS,
         "strokes": graphic::STROKE_OPTS,
+        "reveals": graphic::REVEAL_OPTS,
         "template": null,
         "params": null,
         "pin": null,

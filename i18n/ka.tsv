@@ -5754,3 +5754,14 @@ export.summary	Low	დაბალი
 	HRTF set (builtin or a .maudhrtf file)	HRTF-ის ნაკრები (ჩაშენებული ან .maudhrtf ფაილი)
 	Room	ოთახი
 	LFE level cut	LFE-ის შემცირება
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	ქვემოდან ზემოთ
+	From Center	ცენტრიდან
+	Invert Mask	ნიღბის ინვერსია
+	Mask and Reveal	ნიღაბი და გამოჩენა
+	Mask with Layer	ფენით ნიღბვა
+	Reveal	გამოჩენა
+	Reveal Progress	გამოჩენის პროგრესი
+	Reveal Softness	გამოჩენის სირბილე
+	Right to Left	მარჯვნიდან მარცხნივ
+	Top to Bottom	ზემოდან ქვემოთ

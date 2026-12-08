@@ -25,6 +25,8 @@ pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
 pub const STROKE_OPTS: &[&str] = &["Outer", "Center", "Inner"];
 pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path"];
 pub const FILL_KIND_OPTS: &[&str] = &["Solid", "Linear Gradient"];
+/// How a layer is uncovered (F10-C18b): Reveal Progress runs from 0 % (hidden) to 100 % (shown).
+pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "Top to Bottom", "Bottom to Top", "From Center"];
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
@@ -105,8 +107,21 @@ fn transform() -> Vec<ParamDef> {
     ]
 }
 
+/// F10-C18b: the layer as a mask for the layers below it, and its reveal.
+fn mask_and_reveal() -> Vec<ParamDef> {
+    const M: &str = "Mask and Reveal";
+    vec![
+        bo("mask", "Mask with Layer", false, M),
+        bo("mask_invert", "Invert Mask", false, M),
+        chc("reveal", "Reveal", REVEAL_OPTS, 0, M),
+        fl("reveal_progress", "Reveal Progress", 100.0, (0.0, 100.0), (0.0, 100.0), "%", M),
+        fl("reveal_softness", "Reveal Softness", 20.0, (0.0, 10_000.0), (0.0, 400.0), "", M),
+    ]
+}
+
 fn layer_def(id: &'static str, name: &'static str, mut params: Vec<ParamDef>) -> EffectDef {
     params.extend(appearance());
+    params.extend(mask_and_reveal());
     params.extend(transform());
     EffectDef { id, name, kind: EffectKind::Video, category: &[], params, intrinsic: false, accelerated: true, float32: true, yuv: false }
 }
@@ -224,6 +239,17 @@ pub struct Shadow {
     pub blur: f32,
 }
 
+/// How a layer is uncovered (F10-C18b).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Reveal {
+    /// Index into [`REVEAL_OPTS`] (1 left to right … 5 from the centre).
+    pub kind: u32,
+    /// 0 hidden … 1 shown.
+    pub progress: f32,
+    /// Width of the soft edge in layer pixels.
+    pub softness: f32,
+}
+
 /// Layer → graphic-source transform parameters.
 #[derive(Clone, Debug, PartialEq)]
 pub struct LayerTransform {
@@ -300,6 +326,11 @@ pub struct LayerSpec {
     pub content: LayerContent,
     pub appearance: Appearance,
     pub transform: LayerTransform,
+    /// Mask with Layer (F10-C18b): the layer is not drawn; it keeps (or, with `true` = inverted,
+    /// cuts away) the layers below it in the graphic where it has ink.
+    pub mask: Option<bool>,
+    /// Set when the layer is revealed with a wipe (F10-C18b).
+    pub reveal: Option<Reveal>,
 }
 
 fn val(e: &EffectInstance, id: &str, t: Tick) -> ParamValue {
@@ -453,6 +484,13 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             scale: Vec2::new(sw, s),
             rotation: ff(e, "rotation", t) as f64,
             opacity: (ff(e, "opacity", t) / 100.0).clamp(0.0, 1.0),
+        },
+        mask: bb(e, "mask", t).then(|| bb(e, "mask_invert", t)),
+        reveal: match ch(e, "reveal", t) {
+            k @ 1..=5 => {
+                Some(Reveal { kind: k, progress: (ff(e, "reveal_progress", t) / 100.0).clamp(0.0, 1.0), softness: ff(e, "reveal_softness", t).max(0.0) })
+            }
+            _ => None,
         },
     })
 }
@@ -618,6 +656,33 @@ mod tests {
         let LayerContent::Text(t) = &s.content else { panic!() };
         assert_eq!((t.arc, t.persp_distance), (0.0, 1000.0));
         assert!(s.appearance.glow.is_none());
+    }
+
+    #[test]
+    fn mask_and_reveal_evaluate() {
+        let mut e = new_text_layer("Mask", Vec2::new(0.0, 0.0), 50.0);
+        let s = eval_layer(&e, Tick::ZERO, (100, 100)).unwrap();
+        assert!(s.mask.is_none() && s.reveal.is_none(), "a plain layer by default");
+        e.params.get_mut("mask").unwrap().value = ParamValue::Bool(true);
+        assert_eq!(eval_layer(&e, Tick::ZERO, (100, 100)).unwrap().mask, Some(false));
+        e.params.get_mut("mask_invert").unwrap().value = ParamValue::Bool(true);
+        assert_eq!(eval_layer(&e, Tick::ZERO, (100, 100)).unwrap().mask, Some(true));
+        e.params.get_mut("reveal").unwrap().value = ParamValue::Choice(5);
+        let p = e.params.get_mut("reveal_progress").unwrap();
+        p.toggle_animation(Tick(0));
+        p.set_at(Tick(0), ParamValue::Float(0.0));
+        p.set_at(Tick(100), ParamValue::Float(100.0));
+        let r = eval_layer(&e, Tick(50), (100, 100)).unwrap().reveal.unwrap();
+        assert_eq!(r.kind, 5);
+        assert!((r.progress - 0.5).abs() < 0.02, "the reveal animates: {}", r.progress);
+        assert_eq!(r.softness, 20.0);
+        // an unknown kind from a hostile file is no reveal
+        e.params.get_mut("reveal").unwrap().value = ParamValue::Choice(99);
+        assert!(eval_layer(&e, Tick(50), (100, 100)).unwrap().reveal.is_none());
+        // a layer saved before C18b has none of the parameters
+        e.params.retain(|k, _| !k.starts_with("mask") && !k.starts_with("reveal"));
+        let s = eval_layer(&e, Tick(50), (100, 100)).unwrap();
+        assert!(s.mask.is_none() && s.reveal.is_none());
     }
 
     #[test]

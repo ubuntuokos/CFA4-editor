@@ -5755,3 +5755,14 @@ export.summary	Low	తక్కువ
 	HRTF set (builtin or a .maudhrtf file)	HRTF సెట్ (అంతర్నిర్మిత లేదా .maudhrtf ఫైల్)
 	Room	గది
 	LFE level cut	LFE తగ్గింపు
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	కింది నుండి పైకి
+	From Center	మధ్య నుండి
+	Invert Mask	మాస్క్ విలోమం
+	Mask and Reveal	మాస్క్ మరియు ఆవిష్కరణ
+	Mask with Layer	లేయర్‌తో మాస్క్
+	Reveal	ఆవిష్కరణ
+	Reveal Progress	ఆవిష్కరణ పురోగతి
+	Reveal Softness	ఆవిష్కరణ మెత్తదనం
+	Right to Left	కుడి నుండి ఎడమకు
+	Top to Bottom	పై నుండి కిందికి

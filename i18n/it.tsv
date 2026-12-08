@@ -5751,3 +5751,14 @@
 	HRTF set (builtin or a .maudhrtf file)	Set HRTF (integrato o un file .maudhrtf)
 	Room	Ambiente
 	LFE level cut	Riduzione LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Dal basso verso l'alto
+	From Center	Dal centro
+	Invert Mask	Inverti maschera
+	Mask and Reveal	Maschera e rivelazione
+	Mask with Layer	Maschera con il livello
+	Reveal	Rivelazione
+	Reveal Progress	Avanzamento rivelazione
+	Reveal Softness	Morbidezza rivelazione
+	Right to Left	Da destra a sinistra
+	Top to Bottom	Dall'alto verso il basso

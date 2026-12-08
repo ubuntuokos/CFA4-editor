@@ -5745,3 +5745,14 @@
 	HRTF set (builtin or a .maudhrtf file)	HRTF 세트(내장 또는 .maudhrtf 파일)
 	Room	룸
 	LFE level cut	LFE 감쇠
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	아래에서 위
+	From Center	가운데에서
+	Invert Mask	마스크 반전
+	Mask and Reveal	마스크 및 드러내기
+	Mask with Layer	레이어로 마스크
+	Reveal	드러내기
+	Reveal Progress	드러내기 진행 상황
+	Reveal Softness	드러내기 부드러움
+	Right to Left	오른쪽에서 왼쪽
+	Top to Bottom	위에서 아래

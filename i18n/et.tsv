@@ -5753,3 +5753,14 @@ export.summary	Low	madal
 	HRTF set (builtin or a .maudhrtf file)	HRTF-komplekt (sisseehitatud või .maudhrtf-fail)
 	Room	Ruum
 	LFE level cut	LFE vähendus
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alt üles
+	From Center	Keskelt
+	Invert Mask	Pööra mask ümber
+	Mask and Reveal	Mask ja paljastus
+	Mask with Layer	Maski kihiga
+	Reveal	Paljastus
+	Reveal Progress	Paljastuse edenemine
+	Reveal Softness	Paljastuse pehmus
+	Right to Left	Paremalt vasakule
+	Top to Bottom	Ülalt alla

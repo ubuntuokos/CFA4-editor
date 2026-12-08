@@ -5753,3 +5753,14 @@ export.summary	Low	matala
 	HRTF set (builtin or a .maudhrtf file)	HRTF-sarja (sisäänrakennettu tai .maudhrtf-tiedosto)
 	Room	Tila
 	LFE level cut	LFE-vaimennus
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alhaalta ylös
+	From Center	Keskeltä
+	Invert Mask	Käänteinen maski
+	Mask and Reveal	Maski ja paljastus
+	Mask with Layer	Maskaa tasolla
+	Reveal	Paljastus
+	Reveal Progress	Paljastuksen edistyminen
+	Reveal Softness	Paljastuksen pehmeys
+	Right to Left	Oikealta vasemmalle
+	Top to Bottom	Ylhäältä alas

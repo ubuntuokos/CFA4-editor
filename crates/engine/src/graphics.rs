@@ -215,6 +215,9 @@ fn param_id(k: &str) -> &str {
         "glowOpacity" => "glow_opacity",
         "glowSize" => "glow_size",
         "glowBlur" => "glow_blur",
+        "maskInvert" => "mask_invert",
+        "revealProgress" => "reveal_progress",
+        "revealSoftness" => "reveal_softness",
         other => other,
     }
 }
@@ -227,6 +230,7 @@ pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<Par
             "caps" => graphic::CAPS_OPTS,
             "stroke_type" | "stroke2_type" => graphic::STROKE_OPTS,
             "fill_kind" => graphic::FILL_KIND_OPTS,
+            "reveal" => graphic::REVEAL_OPTS,
             "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
             "shape" => SHAPE_OPTS,
             _ => &[],
