@@ -468,8 +468,8 @@ Támogatandó CFA4 objektumok:
 - Transition (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `transition` célpont, Preview = `playhead.set` az átmenet kezdetére)
 - Title (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: grafikus klip, `timelineClip` célpont, Preview = a klip eleje, [DÖNTÉS 2, 5, t159u])
 - Subtitle (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `caption` célpont, Preview = `playhead.set` a felirat kezdetére)
-- Audio Asset (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az idővonalon hangsávi klip, `timelineClip` célpont; a Project panel eleme a Project Object esete, [DÖNTÉS 2, 7, t159u])
-- Project Object (MG9 [DÖNTÉS 7, t159u]: nem az MG9-ben, nincs köthető elemfogadó parancs; külön terv (MG10) csak a tulajdonos kérésére)
+- Audio Asset (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az idővonalon hangsávi klip, `timelineClip` célpont; a Project panel eleme a Project Object esete, [DÖNTÉS 2, 7, t159u]; a Project panel eleme az MG10-ben `projectItem`)
+- Project Object (MG9 [DÖNTÉS 7, t159u]: nem az MG9-ben, nincs köthető elemfogadó parancs; külön terv (MG10) csak a tulajdonos kérésére); MG10: `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, jóváhagyva 2026-12-07: a Project panel tétele a három nézetben és a bin-füleken `projectItem` célpont, Open = `source.open` (V-19, a panel ≡ menüje és `Shift+O`), Project kontextus; a bin és a projektet módosító parancsok nem, [DÖNTÉS 1–7, t163u]
 - Keyframe – későbbi fázis (MG8: `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, jóváhagyva 2026-12-06)
 - VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak)
 
