@@ -32,6 +32,17 @@ let j2c = cfa4_j2k::encode(&img, &cfa4_j2k::EncodeOptions::lossless())?;   // 5/
 let dcp = cfa4_j2k::encode(&xyz12, &cfa4_j2k::EncodeOptions::cinema_2k(24))?; // DCI 2K frame
 ```
 
+## Packed images (SMPTE ST 428-24:2024)
+
+`cfa4_j2k::packed` reads and writes the lossless DCDM packed image (`.pdc.j2c`): `encode_packed`
+(12-bit X'Y'Z' planes to a reversible HTJ2K, RPCL codestream with the COM marker of Table 1),
+`decode_packed`, `inspect` (section 5 and the ST 428-1 operational levels, as errors and
+warnings), `parse_file_name` / `check_sequence` (section 6) and the TIFF padding of section 8.
+Written from the standard's clauses; the encoding constraints of ST 2067-40 are not checked
+beyond what the HTJ2K encoder does. The standard's Annex A sample files (SMPTE copyright) are
+not in the repository: `tests/packed_samples.rs` uses them as local oracles when
+`CFA4_ST428_24_DIR` points at their folder (both samples decode alike and `inspect` is clean).
+
 ## Decoder
 
 - Any number of tiles and tile-parts, components, sub-sampling, precisions 1-16 bits signed or

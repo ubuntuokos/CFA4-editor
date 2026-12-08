@@ -31,6 +31,7 @@ mod ht;
 mod ht_tables;
 mod jp2;
 mod mq;
+pub mod packed;
 mod t1;
 mod t2;
 
