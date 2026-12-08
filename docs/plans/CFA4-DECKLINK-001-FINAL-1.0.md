@@ -14,7 +14,7 @@ A CFA4-DECKLINK-001 megvalósítható, de csak egy új licencdöntés után. A D
 
 A terv a spec F0–F8 fázisait követi. Az F1-et három részre bontja, hogy hardver és licencdöntés nélkül is legyen beolvasztható eredmény (F1a). A DeckLink és az ST 2110 két önálló fejlesztési és integrációs terület (István döntése, 2026-11-14), közös médiapipeline-nal és közös vezérlési infrastruktúrával. Ez a terv csak a DeckLink-területet és a közös rétegeket tartalmazza; az F4 PTP-része, az F5 és az F6 az ST 2110-területé (LIVE-STUDIO-001 ST 2110 kiegészítés, T0–T7).
 
-A teljes munka nagyságrendi becslése 674–1166 óra (az ST 2110-terület nélkül), ebből hardver nélkül végezhető kb. 250–350 óra (F0, F1a, a rétegek és a tesztkörnyezet).
+A teljes munka nagyságrendi becslése 651–1134 óra (az ST 2110-terület nélkül), ebből hardver nélkül végezhető kb. 250–350 óra (F0, F1a, a rétegek és a tesztkörnyezet).
 
 **Döntések (jóváhagyva 2026-11-14, a javaslatok szerint; a D6 a véglegesítéskor pontosítva):**
 
@@ -302,7 +302,9 @@ Minden fázis végén beölvasztható, zöld állapot áll: `cargo xtask ci`, a 
 
 **Elfogadás:** a spec F0-feltételei; ezen felül az ADR elfogadva és a D1 eldöntve. Ha a D1 „nem”, a terv az F1a-val és az IP-úton folytatódik, DeckLink nélkül.
 
-### F1a – HAL, mock eszköz, natív rögzítő (hardver nélkül, CI-ben; 100–160 óra)
+### F1a – HAL, mock eszköz, rögzítőháttér (hardver nélkül, CI-ben; 77–128 óra)
+
+> **Módosítva 2026-12-07 (István jóváhagyta, IN-0 döntés):** a `cfa4-ingest` mag a TV-INGEST-RUNDOWN-001 szálé (IN-1 váz a `main`-en), a DeckLink háttérként csatlakozik a `Recorder` traithez. Az F1a.6 törölve (kész: READY-V5.1), az F1a.7 és F1a.8 háttérré szűkült. Részletek: coordination-log, IN-0.
 
 | ID | Feladat | Eredmény | Óra |
 | --- | --- | --- | --- |
@@ -311,9 +313,9 @@ Minden fázis végén beölvasztható, zöld állapot áll: `cargo xtask ci`, a 
 | F1a.3 | I/O-gyűrű v2 (kép + hang + oldaladat rekeszenként, a `cfa4-obs::ring` mintájára) és vezérlőprotokoll (JSON-sorok Unix-socketen) | gyűrű, protokoll, szakadtképkocka-teszt | 12–20 |
 | F1a.4 | Mock szolgáltató: tesztábra, futó RP188, 1–16 csatorna 24 bites PCM (29,97 Hz-en 1602/1601-es ütem), ANC, beállítható elejtés és formátumváltás | determinisztikus jelforrás a CI-hez | 8–12 |
 | F1a.5 | Fájlból visszajátszó szolgáltató (rögzített hardveres jel visszajátszása) | regressziós tesztforrás | 6–10 |
-| F1a.6 | Közvetlen YUV-bemenet a ProRes- és DNxHR-kódolóba (RGBA-kerülő nélkül) | bitazonos a mai út 8 bites eredményével, 10 bitnél nincs kerekítés | 14–20 |
-| F1a.7 | `cfa4-ingest`: puffer, tömörítetlen v210 MOV-ba és MXF-be, többcsatornás egész PCM, időkódsáv, növekvő fájl, szegmentálás | rögzítő crate | 20–30 |
-| F1a.8 | Veszteségnapló és metaadat-megőrzési jelentés (`RecordReport`) | jelentés a fájl mellett és a feladatban | 6–10 |
+| F1a.6 | ~~Közvetlen YUV-bemenet a ProRes- és DNxHR-kódolóba~~ **Törölve: kész (READY-V5.1, PROCODEC-002)** | – | 0 |
+| F1a.7 | **DeckLink-rögzítőháttér** a közös `cfa4-ingest` maghoz: a `Recorder` trait megvalósítása a `CapturedFrame` folyamra (tömörítetlen v210 MOV/MXF író, többcsatornás egész PCM, időkódsáv, szegmentálás a mag növekvő fájl-szerződésén át); a magot (állapotgép, `ExtentView`, események, helyreállítás) nem írjuk újra | háttér-crate a rétegtábla szerint | 14–22 |
+| F1a.8 | Veszteségnapló feltöltése: a `RecordReport`/`DropRecord` a magban van, a háttér a `seq`-réseket és a `lost` listát tölti; a hiányzó mezők bővítését a magot birtokló szálon kérjük | jelentés a fájl mellett és a feladatban | 3–6 |
 | F1a.9 | `io.*` parancsok a mock eszközzel (`apps/cfa4-cli/src/serve_io.rs`), hostile-paraméter tesztek | parancsok a vezérlőcsatornán és MCP-n | 8–12 |
 | F1a.10 | Felvétel a projektbe: import, klipmetaadat (időkód, forráseszköz, jelentés) | egy mozdulattal az idővonalra | 4–8 |
 
@@ -507,7 +509,7 @@ A legnagyobb kockázat a licencdöntés (D1), utána a hardver hiánya. Az F0 é
 | Fázis | Óra (nagyságrend) | Hardver kell? |
 | --- | --- | --- |
 | F0 | 30–50 | nem |
-| F1a | 100–160 | nem |
+| F1a | 77–128 | nem |
 | F1b | 120–200 | igen |
 | F1c | 80–140 | igen |
 | F2 | 80–140 | igen |
@@ -516,7 +518,7 @@ A legnagyobb kockázat a licencdöntés (D1), utána a hardver hiánya. Az F0 é
 | F5, F6 (az ST 2110-területé, itt nem számolva) | — | igen, + hálózat |
 | F7 | 84–156 | részben |
 | F8 | 60–100 | igen |
-| **Összesen** | 674–1166 |  |
+| **Összesen** | 651–1134 |  |
 
 ### 8.3 Kockázatok
 
@@ -570,4 +572,5 @@ A V1–V11 feladatszintű terve a fejlesztőknek: [CFA4-DECKLINK-READY-001](CFA4
 | Verzió | Dátum | Változás |
 | --- | --- | --- |
 | FINAL 1.0 | 2026-11-14 | István jóváhagyta (D1–D13 a javaslatok szerint). Véglegesítéskor: D6 a vezérlőfelület-motorra épül, a `cfa4-control-io` elhagyva; F7 84–156 óra, összesen 674–1166 óra; új 9. fejezet a beilleszthetőségi feltételekkel. |
+| FINAL 1.1 | 2026-12-07 | István jóváhagyta az F1a módosítást (IN-0): F1a.6 törölve (kész, READY-V5.1), F1a.7 és F1a.8 a közös `cfa4-ingest` mag háttere; F1a 77–128 óra, összesen 651–1134 óra. |
 

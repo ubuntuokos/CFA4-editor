@@ -358,7 +358,7 @@ bal/jobb igazítás eltérő oszlopszámnál, szellemcellák, a `@Break Harmoniz
 elrendezés cellaszélessége (a CFA4 folyó törzse egyetlen bekezdés, nincsenek cellái) és a
 Cinecred-import megfelelő kulcsa. Új felületi szöveg és figyelmeztetés nincs.
 
-### C12 – Animált vonalrajz-réteg Rustban, második lépcső (a jövő évi kiadásban) – **TERVEZET**
+### C12 – Animált vonalrajz-réteg Rustban, második lépcső (a jövő évi kiadásban) – **JÓVÁHAGYOTT TERV (2026-11-14)**
 
 A tulajdonos döntése (2026-11-11): a vonalrajzos animáció saját grafikai elemmé válik a CFA4
 renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő grafikában is.
@@ -370,8 +370,9 @@ renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő gr
 - **Elem:** új grafikus réteg (vonalrajzos figura vagy jelenet paraméterekkel), a grafikus klipek
   közös renderelőjével; a stáblista oldalstílusa háttérként vagy rétegként használhatja.
 - **Vezérlés:** motorparancsok és Qt6-felület, mint minden grafikánál.
-- **Ütemezés:** a jövő évi kiadás; részletes terve indulás előtt készül, a tulajdonos
-  jóváhagyásával.
+- **Ütemezés:** a jövő évi kiadás.
+- **Részletes terv:** [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
+  tulajdonos jóváhagyásával).
 
 ### C16 – Címjelenetek a stáblista-dokumentumban (CFA4-TITLE-CREDITS-001, 0.3–0.4) – **KÉSZ (2026-11-14)**
 
@@ -395,6 +396,72 @@ A CFA4-TITLE-CREDITS-001 terv illesztési melléklete szerint (0.3, 0.4, Q13–Q
   `voice` vezérlő, különben a szerep mellé kerül („Detective, hangja: …”). Beépített
   stáblista-sablon *Dubbed Version* szinkronstáb-blokkal. Qt6: a blokk tulajdonságai között
   „Hangok”, minden nyelven.
+
+### C17 – Sablonkezelő (CFA4-TITLE-CREDITS-001 3.2, TC-F3; Q7, Q16, Q17) – **KÉSZ (2026-12-07)**
+
+A melléklet 0.3 és 0.6 pontja szerint, friss main-ből (a 2026-11-15-i első indításból nem maradt kód).
+
+- **Tartalmi fajták (Q7):** a terv 10 kategóriája (`Kind`: filmnyitók, filmzárók, hagyományos és
+  görgetett stáblisták, szereplőbemutatók, dokumentumfilmes címek, alsó sávok, fejezetcímek,
+  animált szöveg, műsor- és közvetítési grafikák) a forrás szerinti hármas (beépített / saját /
+  projekt) mellett; a sablon `kinds` mezője, vagy ha nincs, az oldalstílusaiból kikövetkeztetve.
+- **Mentés sablonként (Q16):** a kész stáblistából mentett sablon a szerkezetet viszi, a tartalmat
+  nem: a nevek, szerepek, megjegyzések és hangok helyén mintaszöveg (`sample_from_table`), a
+  stílus-, oldal-, térköz- és gerincoszlopok maradnak. A címoldalak, fejezetcímek és alsó sávok
+  `.fcgt` grafikái a sablonba kerülnek (`graphics`), és ahol hiányoznak, a használatkor
+  települnek. `basedOn`: beépített sablon új néven menthető, a beépített változatlan marad.
+- **Műfajok (Q17):** 21 beépített műfaj, mindegyikhez legalább egy beépített sablon
+  (`cfa4-genre-*`, saját tervezés, MIT/Apache, csak a beépített betűkkel), a műfaj nevével
+  minden nyelven. Saját műfaj felvehető, átnevezhető, törölhető (a beállításokban, és a sablonnal
+  együtt utazik), a beépített csak elrejthető.
+- **Import/export:** `.cfa4credtpl` fájlba bármely sablon (a beépített másolata `user-` azonosítót
+  kap); import a saját vagy a projekt sablonjai közé.
+- **Qt6:** *Sablonok…* a Stáblista ablakban: egy böngésző a stáblista- és a grafikai sablonoknak,
+  fajta-, műfaj-, hely- és szövegszűrővel, előnézeti képpel, *Használat*, *Mentés másként…*,
+  *Importálás…*, *Exportálás…*, *Törlés*, *Műfajok…*; minden kész nyelven (32 katalógus).
+  egui-felület nem készül (Q14).
+- Nyitott, a későbbi fázisokhoz kötve: a C18–C22 elemei (tipográfia, mozgás, átmenetek, narráció,
+  a kézi módosításokból a stílus) a megvalósulásukkal kerülnek a sablonba.
+
+### C18 – Tipográfia (CFA4-TITLE-CREDITS-001 2.1 B, TC-F2) – **KÉSZ (2026-12-08)**
+
+A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), friss main-ből.
+
+- **C18a – körív, perspektíva, ragyogás – KÉSZ (2026-12-07):** a szövegréteg *Text Warp*
+  csoportja: `arc` (a szöveg szélessége ennyi fokos körívre hajlik; pozitív felfelé ível),
+  `persp_tilt` / `persp_turn` (döntés a vízszintes, fordítás a függőleges tengely körül),
+  `persp_distance` (nézőtávolság); mind kulcsképkockázható. A torzítás a kész elrendezés
+  körvonalain fut (`cfa4_text::warp`), így a tördelés, a karakterstílusok és a színátmenet
+  megmarad; a kijelölődoboz és a háttérdoboz a torzított szöveget követi. Függőleges szöveg nem
+  torzul. A Megjelenés csoportban *Glow* (ragyogás: szín, átlátszatlanság, méret, elmosás) minden
+  rétegen, az árnyék fölött, a kitöltés és a körvonalak alatt. Qt6: *Text Warp* szakasz és
+  *Glow* sor az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18b – maszkolás réteggel, felfedés – KÉSZ (2026-12-08):** a *Mask and Reveal* csoport
+  minden rétegen. `mask` (*Mask with Layer*): a réteg nem rajzolódik ki, hanem ahol tintája van,
+  ott megtartja (`mask_invert`: kivágja) az alatta lévő rétegeket a grafikán belül; a klip alatti
+  képhez nem nyúl. `reveal` (balról jobbra, jobbról balra, fentről le, lentről fel, középről) és a
+  kulcsképkockázható `reveal_progress` (0 % rejtett, 100 % látszik) és `reveal_softness` (lágy
+  él, px): szövegfelfedés törlő átmenettel. A GPU-terv szűk képe ugyanígy maszkol. Qt6: *Mask
+  and Reveal* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18c – betűnkénti animáció – KÉSZ (2026-12-08):** a szövegréteg *Character Animation*
+  csoportja: `char_anim` (betűk, szavak vagy sorok), `char_order` (előre, visszafelé, középről,
+  véletlen, de mindig ugyanabban a sorrendben), a kulcsképkockázható `char_progress` (0 % minden
+  egység a kezdőállapotában, 100 % a beírt szöveg) és `char_overlap` (0 % egymás után, 100 %
+  egyszerre), valamint a kezdőállapot: `char_offset`, `char_scale`, `char_rotation`,
+  `char_opacity`. Minden egység a saját közepe körül, lágyított görbével áll a helyére
+  (`cfa4_text::charfx`); a C18a torzítással együtt is működik, az aláhúzás nem animálódik. Qt6:
+  *Character Animation* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18d – a stáblista-stílusok is elérik – KÉSZ (2026-12-08):** minden betűstílus (`body`,
+  `head`, `tail`, `voice`, így minden tartalomstílus) új, elhagyható mezői: `arc`,
+  `perspectiveTilt` / `perspectiveTurn` / `perspectiveDistance`, `glow`, `animate` (betűnkénti
+  animáció: egység, sorrend, átfedés, kezdőállapot, `frames`) és `reveal` (irány, lágy él,
+  `frames`); a szövegréteg C18a–C18c paramétereire képeződnek le, a képpontértékek a képmérettel
+  skálázódnak. Kártyán a blokk belépésekor (a lépcsőzéssel együtt), gördülő és futó oldalon
+  akkor indul, amikor a szöveg beér a képbe; közönséges kulcsképkockák, utólag szerkeszthetők.
+  A használatlan mezők nem kerülnek a mentett stílusba, így a régi fájlok változatlanok. A
+  stílusok JSON-ban élnek (külön Qt-szerkesztőjük nincs), új felületi szöveg nem kellett. A
+  *Mask with Layer* nem kapott stílusmezőt: egy stáblistaoldalon a szöveg maszkként a többi
+  blokkot takarná el.
 
 ## 5. Sorrend és függőségek
 

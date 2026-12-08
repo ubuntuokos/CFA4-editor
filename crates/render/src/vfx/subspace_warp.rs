@@ -17,9 +17,13 @@
 //!    zoom about the centre that hides every border the mesh exposes, within Maximum Scale),
 //!    Synthesize Edges. Preserve Scale has no meaning for a mesh and is ignored.
 //!
-//! The analysis is kept in memory only for now.
+//! The trajectory analysis is also kept on disk in the media cache's `Analysis` folder (the same
+//! folder, keying and fault tolerance as the other methods, [`super::temporal::set_analysis_cache_dir`]),
+//! so a clip is analysed once and not again after a restart. The smoothing and the meshes depend
+//! on the effect's settings and are recomputed from the stored trajectories.
 
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use cfa4_project::EffectInstance;
@@ -256,13 +260,134 @@ fn gray_of(img: &Image) -> Gray {
     Gray::new(img.w, img.h, px)
 }
 
+/// Bump when the trajectory analysis changes (features, tracker, analysis size): old files stop matching.
+const ANALYSIS_VERSION: u64 = 1;
+const FILE_MAGIC: &[u8; 8] = b"CFA4SWT1";
+/// Limits a stored file must keep to be believed (the in-memory analysis keeps far below them).
+const MAX_FRAMES: usize = 20_000;
+const MAX_TRACKS: usize = 200_000;
+const MAX_POINTS: usize = 8_000_000;
+
+/// The on-disk key: the media/range key plus every setting the trajectories depend on.
+fn disk_key(media: u64, n: usize, fps: f64, detailed: bool) -> u64 {
+    [0x5355_4254u64, ANALYSIS_VERSION, media, n as u64, fps.to_bits(), detailed as u64, trajectories::TARGET_POINTS as u64]
+        .into_iter()
+        .fold(0xcbf2_9ce4_8422_2325, mix)
+}
+
+fn file_for(dir: &Path, key: u64) -> PathBuf {
+    dir.join(format!("subspace-{key:016x}.bin"))
+}
+
+fn encode(key: u64, t: &Trajectories) -> Vec<u8> {
+    let points: usize = t.tracks.iter().map(|k| k.pts.len()).sum();
+    let mut b = Vec::with_capacity(40 + t.tracks.len() * 8 + points * 16);
+    b.extend_from_slice(FILE_MAGIC);
+    b.extend_from_slice(&key.to_le_bytes());
+    for v in [t.w, t.h, t.frames, t.tracks.len()] {
+        b.extend_from_slice(&(v as u32).to_le_bytes());
+    }
+    for k in &t.tracks {
+        b.extend_from_slice(&(k.start as u32).to_le_bytes());
+        b.extend_from_slice(&(k.pts.len() as u32).to_le_bytes());
+    }
+    for k in &t.tracks {
+        for p in &k.pts {
+            b.extend_from_slice(&p.x.to_le_bytes());
+            b.extend_from_slice(&p.y.to_le_bytes());
+        }
+    }
+    b
+}
+
+/// Stored trajectories, or `None` for anything that is not exactly what [`encode`] wrote for `key`.
+pub(crate) fn decode(key: u64, b: &[u8]) -> Option<Trajectories> {
+    let (magic, rest) = b.split_at_checked(8)?;
+    if magic != FILE_MAGIC {
+        return None;
+    }
+    let u32_at = |o: usize| Some(u32::from_le_bytes(rest.get(o..o.checked_add(4)?)?.try_into().ok()?) as usize);
+    if u64::from_le_bytes(rest.get(0..8)?.try_into().ok()?) != key {
+        return None;
+    }
+    let (w, h, frames, n) = (u32_at(8)?, u32_at(12)?, u32_at(16)?, u32_at(20)?);
+    if !(1..=16_384).contains(&w) || !(1..=16_384).contains(&h) || !(1..=MAX_FRAMES).contains(&frames) || n > MAX_TRACKS {
+        return None;
+    }
+    let table = rest.get(24..)?.get(..n.checked_mul(8)?)?;
+    let mut spans = Vec::with_capacity(n);
+    let mut total = 0usize;
+    for c in table.chunks_exact(8) {
+        let start = u32::from_le_bytes(c[0..4].try_into().ok()?) as usize;
+        let len = u32::from_le_bytes(c[4..8].try_into().ok()?) as usize;
+        if len == 0 || start.checked_add(len)? > frames {
+            return None;
+        }
+        total = total.checked_add(len)?;
+        if total > MAX_POINTS {
+            return None;
+        }
+        spans.push((start, len));
+    }
+    let body = rest.get(24 + n * 8..)?;
+    if body.len() != total.checked_mul(16)? {
+        return None;
+    }
+    let mut vals = body.chunks_exact(8).map(|c| f64::from_le_bytes(c.try_into().unwrap_or([0; 8])));
+    let mut tracks = Vec::with_capacity(n);
+    for (start, len) in spans {
+        let mut pts = Vec::with_capacity(len);
+        for _ in 0..len {
+            let (x, y) = (vals.next()?, vals.next()?);
+            if !x.is_finite() || !y.is_finite() {
+                return None;
+            }
+            pts.push(Vec2::new(x, y));
+        }
+        tracks.push(trajectories::Track { start, pts });
+    }
+    Some(Trajectories { w, h, frames, tracks })
+}
+
+/// Write `t` under a temporary name first, then rename: a crash never leaves a half file under
+/// the real one.
+fn store(dir: &Path, key: u64, t: &Trajectories) {
+    let tmp = dir.join(format!(".subspace-{key:016x}.{}.tmp", std::process::id()));
+    let done = std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&tmp, encode(key, t))).and_then(|_| std::fs::rename(&tmp, file_for(dir, key)));
+    if done.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
 fn trajectories_of(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<(Arc<Trajectories>, f64)> {
+    trajectories_in(env, now, detailed, super::temporal::analysis_cache_dir().as_deref())
+}
+
+/// The clip's trajectories: from memory, then from the analysis folder `dir`, and only then
+/// analysed (and stored in both).
+pub(crate) fn trajectories_in(env: &dyn FxEnv, now: f64, detailed: bool, dir: Option<&Path>) -> Option<(Arc<Trajectories>, f64)> {
     let fps = env.frame_rate().max(1.0);
     let key = [0x5355_4253u64, env.clip_key(), detailed as u64].into_iter().fold(0xcbf2_9ce4_8422_2325, mix);
     if let Some(t) = traj_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
         return Some((t, fps));
     }
     let n = ((env.clip_seconds() * fps).round() as usize).clamp(1, 20_000);
+    let remember = |tr: Arc<Trajectories>| {
+        if let Ok(mut c) = traj_cache().lock() {
+            if c.len() > 16 {
+                c.clear();
+            }
+            c.insert(key, tr.clone());
+        }
+        (tr, fps)
+    };
+    let on_disk = dir.zip(env.media_key()).map(|(d, m)| (d, disk_key(m, n, fps, detailed)));
+    if let Some((d, k)) = on_disk
+        && let Some(t) = std::fs::read(file_for(d, k)).ok().and_then(|b| decode(k, &b))
+        && t.frames == n
+    {
+        return Some(remember(Arc::new(t)));
+    }
     let src_w = env.source_size().0.max(1) as f32;
     let scale = ((if detailed { 960.0 } else { 480.0 }) / src_w).min(1.0);
     let frames: Vec<Option<Prepared>> = (0..n)
@@ -275,13 +400,13 @@ fn trajectories_of(env: &dyn FxEnv, now: f64, detailed: bool) -> Option<(Arc<Tra
         })
         .collect();
     let tr = Arc::new(trajectories::analyse(&frames, &|| cfa4_media::cancel::cancelled())?);
-    if let Ok(mut c) = traj_cache().lock() {
-        if c.len() > 16 {
-            c.clear();
-        }
-        c.insert(key, tr.clone());
+    // a clip with frames that failed to decode stays in memory only: it may analyse fully later
+    if let Some((d, k)) = on_disk
+        && frames.iter().all(Option::is_some)
+    {
+        store(d, k, &tr);
     }
-    Some((tr, fps))
+    Some(remember(tr))
 }
 
 fn plan(env: &dyn FxEnv, tr: &Trajectories, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64) -> Option<Arc<Plan>> {

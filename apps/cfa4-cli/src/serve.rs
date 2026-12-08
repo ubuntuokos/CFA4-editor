@@ -364,7 +364,7 @@ fn interleave(channels: &[Vec<f32>], frames: usize) -> Vec<u8> {
     bytes
 }
 
-fn render_audio(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
+pub(crate) fn render_audio(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let frames = audio_frames(p)?;
     let speed = match p.get("speed") {
         None => 1.0,
@@ -994,6 +994,10 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
         },
+        m if cfa4_store::plan_api::owns(m) => match cfa4_store::plan_api::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
         "tts.previewAudio" => match crate::serve_tts::preview_audio(s, &params) {
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
@@ -1050,6 +1054,15 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         "live.studio.host.status" => Reply::ok(id, crate::serve_live::status()),
         "live.studio.host.stop" => Reply::ok(id, crate::serve_live::stop()),
+        // capture sources (S2): the devices the host's sound server offers, and how a source is doing
+        "live.studio.device.list" => match crate::serve_live::device_list(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "live.studio.source.status" => match crate::serve_live::source_status(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         "live.studio.frame" => match crate::serve_live::frame() {
             Ok((mut meta, bytes)) => match params.get("shm").and_then(Value::as_str) {
                 Some(ring) => match crate::serve_shm::put(ring, &bytes) {
@@ -1076,6 +1089,20 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
         "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
+        // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
+        // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
+        "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
+        "hardware.memory" => Reply::ok(id, crate::settings_cmd::memory()),
+        // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR-0018)
+        "system.components" => Reply::ok(id, crate::serve_system::components(&params)),
+        "system.plan" => match crate::serve_system::plan(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        m @ ("system.apply" | "system.disable" | "system.uninstall") => match crate::serve_system::start(m.trim_start_matches("system."), &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         "app.quit" => return None,
         other => Reply::err(id, format!("unknown method `{other}`")),
     };
@@ -1173,8 +1200,9 @@ pub fn run(mut s: Session) {
             Ok(v) => v,
             Err(_) => vec![json!({"event": "surfaceError", "code": "internal", "error": "control surfaces: a fault was contained; the session continues"})],
         };
+        let system_events = crate::serve_system::upkeep();
         let engine_events = s.drain_events().into_iter().map(|ev| event_json(&ev));
-        for json in engine_events.chain(sync_events).chain(surface_events) {
+        for json in engine_events.chain(sync_events).chain(surface_events).chain(system_events) {
             if write_reply(&mut out, &Reply { json, binary: None }).is_err() {
                 broken = true;
                 break;
@@ -1240,6 +1268,25 @@ mod tests {
             assert_eq!(r.json["ok"], json!(true), "{method}: {}", r.json);
             assert!(r.json["result"].get(key).is_some(), "{method}: {}", r.json);
         }
+    }
+
+    #[test]
+    fn serve_answers_the_usb_cameras() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "devices.usbCameras", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+    }
+
+    #[test]
+    fn serve_answers_the_memory() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "hardware.memory", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["zram"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+        assert!(r.json["result"].get("totalBytes").is_some(), "{}", r.json);
     }
 
     #[test]

@@ -56,6 +56,10 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
+    /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
+    /// and menus are the same in both; the Qt GUI changes the workspace.
+    pub interface_mode: String,
     /// Most recently opened / saved projects (newest first; not shown in the dialog).
     pub recent_projects: Vec<String>,
 }
@@ -79,6 +83,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
     }
@@ -198,6 +203,15 @@ pub struct AudioHardwarePrefs {
     /// Output Mapping: the device channels (0-based) the programme's left and right go to.
     pub map_left: u32,
     pub map_right: u32,
+    /// Headphone monitor (CFA4-BINAURAL-MONITOR-001, B-04): `speakers` (the stereo fold) or
+    /// `binaural` (virtual loudspeakers through an HRTF set, `audio.render` `monitor`).
+    pub monitor_mode: String,
+    /// The HRTF set: `builtin` (SADIE II KU100) or the path of a `.maudhrtf` file.
+    pub monitor_hrtf: String,
+    /// The headphone room, 0 (dry) to 100 %.
+    pub monitor_room: u32,
+    /// How far the LFE is turned down in the headphone monitor (dB, 0 to 30; the monitor's `lfe_db` is its negative).
+    pub monitor_lfe_cut_db: u32,
 }
 
 impl Default for AudioHardwarePrefs {
@@ -211,6 +225,10 @@ impl Default for AudioHardwarePrefs {
             force_document_rate: false,
             map_left: 0,
             map_right: 1,
+            monitor_mode: "speakers".into(),
+            monitor_hrtf: "builtin".into(),
+            monitor_room: 35,
+            monitor_lfe_cut_db: 10,
         }
     }
 }
@@ -787,6 +805,54 @@ impl ProjectDefaultsPrefs {
     }
 }
 
+/// Settings ▸ Media & Playback ▸ Proxy and Preview (CFA4-SETTINGS-PAGES-001 P3): the defaults of
+/// new projects' Ingest Settings and of the proxy commands. `media.enableProxies` stays on the
+/// Media page. Existing projects do not change.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ProxyPrefs {
+    /// A new project starts with ingest on and the action "create proxies".
+    pub new_project_ingest: bool,
+    /// A proxy preset id ([`crate::proxies::PRESETS`]).
+    pub preset: String,
+    /// Ingest makes proxies only of clips wider than this many pixels; 0 = every clip.
+    pub min_width: u32,
+    /// The new project's ingest destination; empty = `<media folder>/Proxies`.
+    pub destination: String,
+    /// Importing looks for the proxies a camera wrote next to its clips (`media.findCameraProxies`).
+    pub find_camera_proxies: bool,
+}
+
+impl Default for ProxyPrefs {
+    fn default() -> Self {
+        Self {
+            new_project_ingest: false,
+            preset: crate::proxies::DEFAULT_PROXY_PRESET.into(),
+            min_width: 1920,
+            destination: String::new(),
+            find_camera_proxies: true,
+        }
+    }
+}
+
+/// Settings ▸ Media & Playback ▸ Transcoding (CFA4-SETTINGS-PAGES-001 P4).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TranscodePrefs {
+    /// A transcode preset id ([`crate::proxies::PRESETS`], the full-size ones).
+    pub preset: String,
+    /// Importing a file only a supplementary backend opens offers a transcode (never starts one).
+    pub offer_for_backend_media: bool,
+    /// A finished transcode replaces the clip's file in the project; the original stays on disk.
+    pub replace_in_project: bool,
+}
+
+impl Default for TranscodePrefs {
+    fn default() -> Self {
+        Self { preset: crate::proxies::DEFAULT_TRANSCODE_PRESET.into(), offer_for_backend_media: true, replace_in_project: true }
+    }
+}
+
 /// Settings ▸ Media Analysis & Transcription.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -863,6 +929,77 @@ pub struct MemoryPrefs {
 impl Default for MemoryPrefs {
     fn default() -> Self {
         Self { ram_reserved_gb: 4, frame_cache_mb: 768 }
+    }
+}
+
+/// Hardware & Devices ▸ Displays (Qt editor only, CFA4-SETTINGS-HW-004 R4): the display the
+/// editor's full-screen view goes to.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DisplayPrefs {
+    /// `auto` (the display the window is on) or a display's system name (`DP-1`); a display that
+    /// is not connected counts as `auto`.
+    pub fullscreen_playback: String,
+}
+
+impl Default for DisplayPrefs {
+    fn default() -> Self {
+        Self { fullscreen_playback: "auto".into() }
+    }
+}
+
+/// The longest display name kept (system names are short: `DP-1`, `HDMI-A-2`).
+pub const DISPLAY_NAME_MAX: usize = 128;
+
+impl DisplayPrefs {
+    pub(crate) fn clamp(&mut self) {
+        let name = self.fullscreen_playback.trim();
+        self.fullscreen_playback =
+            if name.is_empty() || name.chars().any(char::is_control) || name.len() > DISPLAY_NAME_MAX { "auto".into() } else { name.to_owned() };
+    }
+}
+
+/// Hardware & Devices ▸ Storage Devices (Qt editor only, CFA4-SETTINGS-HW-004 R4).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct StoragePrefs {
+    /// Warn when a disk holding CFA4 files has less free space than this (GB); 0 = automatic
+    /// (10 GB or 5 % of the disk, whichever is more).
+    pub low_space_gb: u32,
+}
+
+/// The largest low-space threshold accepted (GB).
+pub const LOW_SPACE_GB_MAX: u32 = 100_000;
+
+impl StoragePrefs {
+    pub(crate) fn clamp(&mut self) {
+        self.low_space_gb = self.low_space_gb.min(LOW_SPACE_GB_MAX);
+    }
+}
+
+/// Hardware & Devices ▸ Cameras & Card Readers (Qt editor only, CFA4-SETTINGS-HW-005 R5).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CameraPrefs {
+    /// What the editor does when a camera card is connected: `nothing`, `notify` (a status bar
+    /// message with Open) or `openMediaBrowser`. CFA4 never imports by itself.
+    pub on_card_inserted: String,
+}
+
+impl Default for CameraPrefs {
+    fn default() -> Self {
+        Self { on_card_inserted: "notify".into() }
+    }
+}
+
+/// The values of [`CameraPrefs::on_card_inserted`].
+pub const CARD_INSERTED: &[&str] = &["nothing", "notify", "openMediaBrowser"];
+
+impl CameraPrefs {
+    pub(crate) fn clamp(&mut self) {
+        if !CARD_INSERTED.contains(&self.on_card_inserted.as_str()) {
+            self.on_card_inserted = "notify".into();
+        }
     }
 }
 
@@ -1096,6 +1233,7 @@ pub const UI_SCALES: &[(&str, &str)] = &[
 pub const DARK_THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark")];
 pub const LIGHT_THEMES: &[(&str, &str)] = &[("light", "Light")];
 const MIXDOWN: &[(&str, &str)] = &[("front", "Front Only"), ("frontRear", "Front + Rear"), ("frontLfe", "Front + LFE"), ("frontRearLfe", "Front + Rear + LFE")];
+const MONITOR_MODES: &[(&str, &str)] = &[("speakers", "Speakers (stereo)"), ("binaural", "Headphones (binaural)")];
 const AUDITION: &[(&str, &str)] = &[("scratch", "Scratch disk location for Captured Audio"), ("nextToMedia", "Next to original media files")];
 const BUFFERS: &[(&str, &str)] = &[("64", "64"), ("128", "128"), ("256", "256"), ("512", "512"), ("1024", "1024"), ("2048", "2048"), ("4096", "4096")];
 const RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("88200", "88200"), ("96000", "96000")];
@@ -1148,6 +1286,7 @@ const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll",
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
+const INTERFACE_MODES: &[(&str, &str)] = &[("full", "Full"), ("simple", "Simple")];
 const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
 const START_EXPORT: &[(&str, &str)] = &[("besideProject", "Next to the project"), ("recent", "Last used folder"), ("pinned", "Pinned folder")];
 /// The built-in progressive sequence profiles a new project can start with (the descriptions of
@@ -1179,6 +1318,15 @@ pub const PROJECT_PRESETS: &[(&str, &str)] = &[
     ("Vertical HD 1080x1920 30 fps", "Vertical HD 1080x1920 30 fps"),
     ("Square 1080x1080 30 fps", "Square 1080x1080 30 fps"),
 ];
+pub const PROXY_PRESETS: &[(&str, &str)] = &[
+    ("prores_proxy_quarter", "ProRes 422 Proxy, ¼ size"),
+    ("prores_proxy_half", "ProRes 422 Proxy, ½ size"),
+    ("prores_lt_half", "ProRes 422 LT, ½ size"),
+    ("h264_quarter", "H.264, ¼ size"),
+    ("h264_half", "H.264, ½ size"),
+];
+pub const TRANSCODE_PRESETS: &[(&str, &str)] =
+    &[("prores_lt", "ProRes 422 LT (full size)"), ("prores_hq", "ProRes 422 HQ (full size)"), ("h264", "H.264 (full size)")];
 const PROJECT_RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("96000", "96000")];
 const PROJECT_MASTER: &[(&str, &str)] = &[("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1")];
 const PROJECT_PREVIEW: &[(&str, &str)] = &[("ProRes 422", "Apple ProRes 422")];
@@ -1291,6 +1439,10 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
+            Row::Note(
+                "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
+            ),
         ],
     },
     Category {
@@ -1372,6 +1524,15 @@ static CATEGORIES: &[Category] = &[
                     f("audioHardware.mapLeft", "Left channel to device output", int(0.0, 63.0, ""), true),
                     f("audioHardware.mapRight", "Right channel to device output", int(0.0, 63.0, ""), true),
                     Row::Custom("outputMapping"),
+                ],
+            ),
+            Row::Group(
+                "Headphone monitor",
+                &[
+                    f("audioHardware.monitorMode", "Monitor", Kind::Choice(MONITOR_MODES), false),
+                    f("audioHardware.monitorHrtf", "HRTF set (builtin or a .maudhrtf file)", Kind::Text, false),
+                    f("audioHardware.monitorRoom", "Room", int(0.0, 100.0, "%"), false),
+                    f("audioHardware.monitorLfeCutDb", "LFE level cut", int(0.0, 30.0, "dB"), false),
                 ],
             ),
         ],
@@ -1642,6 +1803,32 @@ static CATEGORIES: &[Category] = &[
             f("projectDefaults.audioTracks", "Audio tracks", int(0.0, 256.0, ""), true),
             f("projectDefaults.previewCodec", "Preview codec", Kind::Choice(PROJECT_PREVIEW), true),
             Row::Note("A new sequence starts with these values. Sequences that exist, and project files you open, do not change."),
+        ],
+    },
+    Category {
+        id: "proxy",
+        group: "media",
+        title: "Proxy and Preview",
+        rows: &[
+            b("proxy.newProjectIngest", "New projects start with proxy creation on import", true),
+            f("proxy.preset", "Proxy preset", Kind::Choice(PROXY_PRESETS), true),
+            f("proxy.minWidth", "Make proxies only of clips wider than", int(0.0, 8192.0, "px"), true),
+            f("proxy.destination", "Proxy folder", Kind::Path, true),
+            b("proxy.findCameraProxies", "Look for the proxies a camera wrote when importing", true),
+            Row::Note(
+                "An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.",
+            ),
+        ],
+    },
+    Category {
+        id: "transcode",
+        group: "media",
+        title: "Transcoding",
+        rows: &[
+            f("transcode.preset", "Transcode preset", Kind::Choice(TRANSCODE_PRESETS), true),
+            b("transcode.offerForBackendMedia", "Offer a transcode for files only a supplementary backend opens", true),
+            b("transcode.replaceInProject", "Use the transcoded file in the project (the original stays on disk)", true),
+            Row::Note("CFA4 never transcodes by itself: an offer is a line you can ignore."),
         ],
     },
     Category {

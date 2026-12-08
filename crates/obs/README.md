@@ -32,7 +32,7 @@ Qt6 side asks for it (after the Qt6 GUI is finished, plan D7).
 
 ## Scenes (S1)
 
-The scenes live in the project (`cfa4_project::studio`, schema v16) and are edited by the engine's
+The scenes live in the project (`cfa4_project::studio`, schema v16; the source types added later need no new schema, an older build leaves an unknown type out with a warning) and are edited by the engine's
 undoable `live.studio.scene.*` / `live.studio.source.*` commands (`crates/engine/src/studio.rs`).
 After every request that changed the current scene, `cfa4-cli serve` renders its visible sources
 with CFA4's own code (colour; picture files through CFA4's decoders; text through the title
@@ -47,6 +47,47 @@ project (studio scenes) ── live.studio.source.set … ──► engine (undo
 cfa4-cli serve upkeep ── render pictures (raw RGBA, 0700 dir) ── {"cmd":"scene"} ──► cfa4-studio-host
                                                                       software: compose · libobs: cfa4_picture items
 ```
+
+### Sound sources (S2b)
+
+`audioInput` (microphone, line input) and `audioOutput` ("what the computer plays", the monitor of an
+output device) sources have a `device` (a PulseAudio / PipeWire-Pulse source name from
+`live.studio.device.list`; empty: the default device). They have no picture, so they are not
+layers: the scene carries them apart (`HostScene::audio`, `cfa4_obs::sources::AudioRef`), and a
+hidden source is off. The libobs backend captures them with the `linux-pulseaudio` module
+(`pulse_input_capture`, `pulse_output_capture`) on output channels 1.., measures each with an
+`obs_volmeter`, and keeps a source that a new scene still has running (no gap in its sound). The
+software backend cannot capture and reports that as the source's state.
+
+The host reports `{"event":"sourceStatus","id","state":"ok|waiting|lost|error","message"}` and, at
+most every 50 ms per source, `{"event":"sourceLevel","id","peakDb","rmsDb"}` (dB, never below
+-120); `live.studio.host.status` carries both as `sources` and `live.studio.source.status {id}`
+returns one (`idle` when the host does not show the source). It looks for each device again every
+5 s: a device that is gone is `lost` (the source stays in the project), and it is `ok` again when
+the device returns. `{"cmd":"devices","request":N,"kind":"audioInput|audioOutput"}` makes the
+host list the devices from the module's `device_id` property (`live.studio.device.list`, never
+longer than 3 s on the engine's side). The mix, tracks and filters are S3; S2 only measures.
+
+### Cameras (S2c)
+
+A `camera` source (`{"type":"camera","device":"/dev/v4l/by-id/…","width":1920,"height":1080,"fps":30}`,
+the mode optional: 0 is the camera's own) is a layer like the others, with the transform and crop of
+its scene item; the host captures it itself, so the layer carries no picture file
+(`PictureRef::Camera`, `cfa4_obs::sources::CameraSpec`) and shows a transparent placeholder until
+frames come. Only V4L2 cameras (the `linux-v4l2` module, `v4l2_input`); PipeWire camera portals
+are not used (D-S2-2). `live.studio.device.list {"kind":"camera"}` lists the capture nodes of
+`/sys/class/video4linux` (metadata nodes left out) with the most stable id each has: its
+`/dev/v4l/by-id` link (the camera's own serial, so a replug into another port keeps it), else
+`by-path`, else `/dev/videoN` (D-S2-6). A `device` must be a `/dev/` path.
+
+The libobs backend keeps the `v4l2_input` source of each camera in a pool across scenes (a V4L2
+device can be opened by one source only, so a layer that moves must not open it again); a changed
+device or mode updates the running source, a camera the new scene no longer shows stops once that
+scene is on air. One device on two layers is not supported (the second cannot open it). Every 5 s
+the host looks at the device node: gone is `lost` (the source stays in the project), back is `ok`
+and its device is opened again; no device chosen is `waiting`. `ok` means the node is there, not
+that frames flow (libobs does not report that): the physical test checks real cameras. The software
+backend cannot capture and reports that as the source's state.
 
 ### Moving sources (S1b)
 

@@ -22,7 +22,11 @@
 //! Kind fields: `color` `{color: "#RRGGBB[AA]" \| [r,g,b,a], width, height}`, `image` `{path}`,
 //! `text` `{text, font?, size?, color?}`, `media` `{path, loop?}` (a video file playing, from the
 //! start again at the end unless `loop` is false), `liveGraphics` `{}` (the C10 live graphics
-//! program: what TAKE put on air). Media and live graphics are moving pictures: the front end
+//! program: what TAKE put on air), `audioInput` `{device?}` (a microphone or line input) and
+//! `camera` `{device?, width?, height?, fps?}` (a V4L2 camera; 0 is the automatic mode; the host captures it,
+//! the engine never sees its pictures), `audioOutput` `{device?}` ("what the computer plays"; `device` is an id from
+//! `live.studio.device.list`, empty: the default device; they show no picture, the host captures
+//! their sound and reports a level: `live.studio.source.status`). Media and live graphics are moving pictures: the front end
 //! feeds their frames to the host ([`LayerPicture::Feed`]). A transform is `{x, y, scaleX, scaleY, rotation,
 //! crop: [l, t, r, b]}`; any field may be left out (it keeps its value).
 
@@ -37,7 +41,7 @@ use crate::{Result, Session};
 /// The default canvas of a new colour source (the studio's default video).
 const DEFAULT_COLOR_SIZE: (u32, u32) = (1920, 1080);
 /// The source types, for messages.
-const TYPES: &str = "color, image, text, media or liveGraphics";
+const TYPES: &str = "color, image, text, media, liveGraphics, camera, audioInput or audioOutput";
 /// Largest picture file read for an image source.
 const MAX_PICTURE_BYTES: u64 = 512 << 20;
 
@@ -121,6 +125,32 @@ fn path_p(cmd: &str, p: &Value, path: &mut String, what: &str) -> Result<()> {
     Ok(())
 }
 
+/// A camera mode number `key` (0 to `max`; 0 is automatic).
+fn mode_p(cmd: &str, p: &Value, key: &str, max: u32) -> Result<Option<u32>> {
+    match p.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => v
+            .as_u64()
+            .and_then(|n| u32::try_from(n).ok())
+            .filter(|n| *n <= max)
+            .map(Some)
+            .ok_or_else(|| bad(cmd, format!("`{key}` must be a whole number, 0 (automatic) to {max}"))),
+    }
+}
+
+/// Applies `p.device` (a capture device id; empty: the default device) to `device`.
+fn device_p(cmd: &str, p: &Value, device: &mut String) -> Result<()> {
+    if let Some(v) = p.get("device").filter(|v| !v.is_null()) {
+        let s =
+            v.as_str().map(str::trim).ok_or_else(|| bad(cmd, "`device` must be a device id (see live.studio.device.list), or \"\" for the default device"))?;
+        if s.len() > model::MAX_DEVICE_BYTES || s.contains('\0') {
+            return Err(bad(cmd, "the device id is too long or not an id"));
+        }
+        *device = s.to_string();
+    }
+    Ok(())
+}
+
 /// Applies the kind fields of `p` to `kind` (the type stays).
 fn apply_kind(cmd: &str, kind: &mut SourceKind, p: &Value) -> Result<()> {
     match kind {
@@ -143,6 +173,21 @@ fn apply_kind(cmd: &str, kind: &mut SourceKind, p: &Value) -> Result<()> {
             }
         }
         SourceKind::LiveGraphics {} => {}
+        SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => device_p(cmd, p, device)?,
+        SourceKind::Camera { device, width, height, fps } => {
+            device_p(cmd, p, device)?;
+            // 0 is automatic; both sides or none
+            let (w, h) = (mode_p(cmd, p, "width", model::MAX_SOURCE_SIDE)?, mode_p(cmd, p, "height", model::MAX_SOURCE_SIDE)?);
+            match (w, h) {
+                (Some(w), Some(h)) if (w == 0) != (h == 0) => return Err(bad(cmd, "give `width` and `height` both, or both 0 for the automatic mode")),
+                (Some(w), Some(h)) => (*width, *height) = (w, h),
+                (None, None) => {}
+                _ => return Err(bad(cmd, "give `width` and `height` together (0 and 0: the camera's best mode)")),
+            }
+            if let Some(f) = mode_p(cmd, p, "fps", model::MAX_CAMERA_FPS)? {
+                *fps = f;
+            }
+        }
         SourceKind::Text { text, font, size, color } => {
             if let Some(v) = p.get("text").filter(|v| !v.is_null()) {
                 let s = v.as_str().ok_or_else(|| bad(cmd, "`text` must be a string"))?;
@@ -337,6 +382,9 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
             SourceKind::Media { path: String::new(), looping: true }
         }
         Some("liveGraphics") => SourceKind::LiveGraphics {},
+        Some("camera") => SourceKind::Camera { device: String::new(), width: 0, height: 0, fps: 0 },
+        Some("audioInput") => SourceKind::AudioInput { device: String::new() },
+        Some("audioOutput") => SourceKind::AudioOutput { device: String::new() },
         Some(other) => return Err(bad(CMD, format!("unknown source type `{other}` ({TYPES})"))),
         None => return Err(bad(CMD, format!("give the source `type`: {TYPES}"))),
     };
@@ -349,6 +397,9 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
         SourceKind::Image { path } => std::path::Path::new(path).file_name().map_or_else(|| "Image".into(), |f| f.to_string_lossy().into_owned()),
         SourceKind::Media { path, .. } => std::path::Path::new(path).file_name().map_or_else(|| "Media".into(), |f| f.to_string_lossy().into_owned()),
         SourceKind::LiveGraphics {} => "Live Graphics".into(),
+        SourceKind::Camera { .. } => "Camera".into(),
+        SourceKind::AudioInput { .. } => "Audio Input".into(),
+        SourceKind::AudioOutput { .. } => "Audio Output".into(),
         SourceKind::Text { text, .. } => {
             let first: String = text.lines().next().unwrap_or("").chars().take(40).collect();
             if first.trim().is_empty() { "Text".into() } else { first }
@@ -475,14 +526,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c(
             "live.studio.source.add",
             "Add Studio Source",
-            r##"{"scene":id?,"type":"color"|"image"|"text","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?}"##,
+            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?}"##,
             has_scenes,
             source_add,
         ),
         c(
             "live.studio.source.set",
             "Change Studio Source",
-            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"color"?,"width"?,"height"?,"path"?,"text"?,"font"?,"size"?,"merge":key?}"#,
+            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
             has_sources,
             source_set,
         ),
@@ -502,6 +553,8 @@ pub enum LayerPicture {
     Pixels { width: u32, height: u32, rgba: Arc<Vec<u8>> },
     /// A moving picture of this size: the frame ring `ring` the front end keeps writing.
     Feed { width: u32, height: u32, ring: std::path::PathBuf },
+    /// A camera the host captures itself (S2c): the device and the mode (0: automatic).
+    Camera { device: String, width: u32, height: u32, fps: u32 },
 }
 
 /// A visible source of the current scene, rendered.
@@ -547,6 +600,8 @@ pub fn render_source(kind: &SourceKind) -> std::result::Result<LayerPicture, Str
         }
         SourceKind::Text { text, font, size, color } => render_text(text, font, *size, *color),
         SourceKind::Media { .. } | SourceKind::LiveGraphics {} => Err("a moving source is fed by the front end, not rendered once".into()),
+        SourceKind::Camera { device, width, height, fps } => Ok(LayerPicture::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }),
+        SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. } => Err("a sound source has no picture".into()),
     }
 }
 
@@ -603,13 +658,46 @@ pub fn program_layers(
     let mut layers = Vec::new();
     let mut problems = Vec::new();
     let Some(scene) = studio.current_scene() else { return (layers, problems) };
-    for src in scene.sources.iter().filter(|x| x.visible) {
+    for src in scene.sources.iter().filter(|x| x.visible && !x.kind.is_audio()) {
         match render(src) {
             Ok(picture) => layers.push(ProgramLayer { source: src.id, picture, transform: src.transform }),
             Err(e) => problems.push((src.id, e)),
         }
     }
     (layers, problems)
+}
+
+/// Which sound a [`ProgramAudio`] source captures.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AudioDirection {
+    /// A microphone or line input.
+    Input,
+    /// What the computer plays.
+    Output,
+}
+
+/// A visible sound source of the current scene (S2b); a hidden one is off.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ProgramAudio {
+    pub source: u64,
+    pub direction: AudioDirection,
+    /// The capture device; empty: the default one.
+    pub device: String,
+}
+
+/// The sound sources of the current scene that are on, in stacking order.
+pub fn program_audio(studio: &LiveStudio) -> Vec<ProgramAudio> {
+    let Some(scene) = studio.current_scene() else { return Vec::new() };
+    scene
+        .sources
+        .iter()
+        .filter(|x| x.visible)
+        .filter_map(|x| match &x.kind {
+            SourceKind::AudioInput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone() }),
+            SourceKind::AudioOutput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone() }),
+            _ => None,
+        })
+        .collect()
 }
 
 #[cfg(test)]

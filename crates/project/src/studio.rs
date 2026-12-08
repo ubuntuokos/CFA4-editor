@@ -31,6 +31,10 @@ pub const MAX_NAME_CHARS: usize = 200;
 pub const MAX_TEXT_CHARS: usize = 10_000;
 /// Longest file path of a picture or media source (bytes).
 pub const MAX_PATH_BYTES: usize = 4096;
+/// Highest frame rate asked of a camera.
+pub const MAX_CAMERA_FPS: u32 = 240;
+/// Longest device id of a capture source (bytes): a PulseAudio name or a device path.
+pub const MAX_DEVICE_BYTES: usize = 512;
 /// Largest side of a colour source (and of any source picture), in pixels.
 pub const MAX_SOURCE_SIDE: u32 = 8192;
 /// Largest absolute position on the canvas, in pixels.
@@ -118,7 +122,7 @@ pub fn read_sources(scene: Option<&str>, values: Vec<serde_json::Value>) -> (Vec
 }
 
 /// The `type` names of [`SourceKind`].
-const KNOWN_KINDS: &[&str] = &["color", "image", "text"];
+const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera"];
 
 fn tolerant_sources<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<StudioSource>, D::Error> {
     let values = Vec::<serde_json::Value>::deserialize(d)?;
@@ -159,6 +163,33 @@ pub enum SourceKind {
     /// CFA4's live graphics program (credits plan C10): what is on air after TAKE, at the
     /// program size, transparent while nothing is.
     LiveGraphics {},
+    /// A microphone or line input (CFA4-LIVE-STUDIO-001 S2b): the sound server's capture device
+    /// `device` (a PulseAudio / PipeWire-Pulse source name; empty: the default input). Shows no
+    /// picture; the host mixes its sound and measures its level.
+    AudioInput {
+        #[serde(default)]
+        device: String,
+    },
+    /// A camera or capture card (S2c): the V4L2 device `device` (a stable id from
+    /// `live.studio.device.list`: `/dev/v4l/by-id/…`, else `by-path/…`; never the `/dev/videoN`
+    /// number, which changes at every boot), at `width` × `height` and `fps`. 0 is automatic: the
+    /// camera's best mode. A moving picture the host captures itself (not a feed of the engine).
+    Camera {
+        #[serde(default)]
+        device: String,
+        #[serde(default)]
+        width: u32,
+        #[serde(default)]
+        height: u32,
+        #[serde(default)]
+        fps: u32,
+    },
+    /// "What the computer plays" (S2b): the monitor of the output device `device` (a PulseAudio
+    /// monitor source name; empty: the default output). Shows no picture.
+    AudioOutput {
+        #[serde(default)]
+        device: String,
+    },
 }
 
 fn default_font() -> String {
@@ -182,7 +213,15 @@ impl SourceKind {
             SourceKind::Text { .. } => "text",
             SourceKind::Media { .. } => "media",
             SourceKind::LiveGraphics {} => "liveGraphics",
+            SourceKind::AudioInput { .. } => "audioInput",
+            SourceKind::AudioOutput { .. } => "audioOutput",
+            SourceKind::Camera { .. } => "camera",
         }
+    }
+
+    /// Whether the source is sound only: it has no picture, so it is no layer of the program.
+    pub fn is_audio(&self) -> bool {
+        matches!(self, SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. })
     }
 
     /// Whether the source's picture keeps changing (a playing file, the live program): the host
@@ -261,6 +300,23 @@ impl StudioSource {
                 }
             }
             SourceKind::LiveGraphics {} => {}
+            SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => {
+                if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
+                    return None;
+                }
+            }
+            SourceKind::Camera { device, width, height, fps } => {
+                if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
+                    return None;
+                }
+                // both sides or none: 0 is automatic
+                if *width == 0 || *height == 0 {
+                    (*width, *height) = (0, 0);
+                }
+                *width = (*width).min(MAX_SOURCE_SIDE);
+                *height = (*height).min(MAX_SOURCE_SIDE);
+                *fps = (*fps).min(MAX_CAMERA_FPS);
+            }
             SourceKind::Text { text, font, size, .. } => {
                 clip_chars(text, MAX_TEXT_CHARS);
                 clip_chars(font, MAX_NAME_CHARS);
@@ -462,6 +518,67 @@ mod tests {
         assert_eq!(many.repair(), 5);
         assert_eq!(many.scenes.len(), MAX_SCENES);
         assert_eq!(many.current, None, "no current scene stays none");
+    }
+
+    /// S2b: the audio sources keep their device id, an absent device is the default one, and a
+    /// hostile device id is dropped by `repair`.
+    #[test]
+    fn audio_sources_have_a_device_and_are_repaired() {
+        let mic = SourceKind::AudioInput { device: "alsa_input.usb-Mic.analog-stereo".into() };
+        let json = serde_json::to_string(&mic).expect("json");
+        assert_eq!(json, r#"{"type":"audioInput","device":"alsa_input.usb-Mic.analog-stereo"}"#);
+        assert_eq!(serde_json::from_str::<SourceKind>(&json).ok(), Some(mic.clone()));
+        assert_eq!(serde_json::from_str::<SourceKind>(r#"{"type":"audioOutput"}"#).ok(), Some(SourceKind::AudioOutput { device: String::new() }));
+        assert_eq!((mic.type_name(), mic.is_audio(), mic.is_moving()), ("audioInput", true, false));
+        assert!(!SourceKind::text("x").is_audio());
+        let src = |id, kind| StudioSource { kind, ..color(id) };
+        let mut st = LiveStudio {
+            scenes: vec![StudioScene {
+                id: 1,
+                name: "A".into(),
+                sources: vec![
+                    src(2, mic),
+                    src(3, SourceKind::AudioOutput { device: String::new() }),
+                    src(4, SourceKind::AudioInput { device: "x".repeat(MAX_DEVICE_BYTES + 1) }),
+                    src(5, SourceKind::AudioOutput { device: "a\0b".into() }),
+                ],
+            }],
+            current: Some(1),
+        };
+        assert_eq!(st.repair(), 2, "a device id that is too long or has a NUL is dropped");
+        assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2, 3]);
+    }
+
+    /// S2c: a camera has a device and an optional mode (0: automatic); it is a moving picture.
+    #[test]
+    fn cameras_have_a_device_and_a_mode_and_are_repaired() {
+        let cam = SourceKind::Camera { device: "/dev/v4l/by-id/usb-X-video-index0".into(), width: 1920, height: 1080, fps: 30 };
+        let json = serde_json::to_string(&cam).expect("json");
+        assert_eq!(json, r#"{"type":"camera","device":"/dev/v4l/by-id/usb-X-video-index0","width":1920,"height":1080,"fps":30}"#);
+        assert_eq!(serde_json::from_str::<SourceKind>(&json).ok(), Some(cam.clone()));
+        assert_eq!(
+            serde_json::from_str::<SourceKind>(r#"{"type":"camera"}"#).ok(),
+            Some(SourceKind::Camera { device: String::new(), width: 0, height: 0, fps: 0 })
+        );
+        assert_eq!((cam.type_name(), cam.is_moving(), cam.is_audio()), ("camera", false, false), "the host captures it itself, no feed");
+        let src = |id, kind| StudioSource { kind, ..color(id) };
+        let mut st = LiveStudio {
+            scenes: vec![StudioScene {
+                id: 1,
+                name: "A".into(),
+                sources: vec![
+                    src(2, cam),
+                    src(3, SourceKind::Camera { device: String::new(), width: 1920, height: 0, fps: u32::MAX }),
+                    src(4, SourceKind::Camera { device: String::new(), width: u32::MAX, height: u32::MAX, fps: 5 }),
+                    src(5, SourceKind::Camera { device: "a\0b".into(), width: 0, height: 0, fps: 0 }),
+                ],
+            }],
+            current: Some(1),
+        };
+        assert_eq!(st.repair(), 1, "a device id with a NUL is dropped");
+        let k = |i: usize| st.scenes[0].sources[i].kind.clone();
+        assert_eq!(k(1), SourceKind::Camera { device: String::new(), width: 0, height: 0, fps: MAX_CAMERA_FPS }, "half a size is automatic");
+        assert_eq!(k(2), SourceKind::Camera { device: String::new(), width: MAX_SOURCE_SIDE, height: MAX_SOURCE_SIDE, fps: 5 });
     }
 
     #[test]

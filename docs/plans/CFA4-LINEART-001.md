@@ -1,15 +1,15 @@
 # CFA4-LINEART-001 – Animált vonalrajz-réteg Rustban (a stáblista-terv C12-je)
 
-**Verzió:** 1.1 (jóváhagyva; 1.1: a rétegek pontosítása, IV.1 és IV.3)
-**Dátum:** 2026-11-14
+**Verzió:** 1.2 (jóváhagyva; 1.1: a rétegek pontosítása, IV.1 és IV.3; 1.2: a megszűnt tároló PR-számai törölve, tartalmi változás nincs)
+**Dátum:** 2026-12-07
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Állapot:** a tulajdonos 2026-11-11-én döntött: a vonalrajzos animáció két lépcsőben kerül a
-CFA4-be. Az első lépcső (C11: ismétlődő videóháttér, külső eszközzel; #1015) ebben a kiadásban,
+CFA4-be. Az első lépcső (C11: ismétlődő videóháttér, külső eszközzel) ebben a kiadásban,
 ez a második lépcső **a jövő évi kiadásban**. A D1–D7 döntéseket a tulajdonos 2026-11-12-én
 lépésenként egyeztette, és a tervet jóváhagyta; a munkát külön munkamenet végzi (D7).
-**Kapcsolódik:** `docs/credits-plan.md` C11–C12 (#1015), [`docs/rules/assets.md`](../../docs/rules/assets.md) §1–2 és a
+**Kapcsolódik:** `docs/credits-plan.md` C11–C12, [`docs/rules/assets.md`](../../docs/rules/assets.md) §1–2 és a
 CFA4-szakasz, [`docs/licensing.md`](../licensing.md) §3 és §5,
-[`CFA4-SECURITY-001`](CFA4-SECURITY-001.md) (#981), [`CFA4-LIVE-STUDIO-001`](CFA4-LIVE-STUDIO-001.md)
+[`CFA4-SECURITY-001`](CFA4-SECURITY-001.md), [`CFA4-LIVE-STUDIO-001`](CFA4-LIVE-STUDIO-001.md)
 
 ---
 

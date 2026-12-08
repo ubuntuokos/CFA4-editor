@@ -120,6 +120,34 @@ pub fn parse(b: &[u8]) -> Result<Block, String> {
     Ok(Block::Params(p))
 }
 
+/// Denominator of the rationals we write (2^20: six decimal digits, and every value we accept,
+/// at most 2^16 in magnitude, fits a 32-bit numerator).
+const WRITE_DENOMINATOR: u32 = 1 << 20;
+
+/// The ISO 21496-1 block of a gain map picture holding `p` (the layout `parse` reads, as
+/// libultrahdr's `encodeGainmapMetadata` writes it: separate denominators, the common-denominator
+/// flag clear, one channel when all three are equal). `p` must be valid and forward.
+pub fn write(p: &GainMapParams) -> Vec<u8> {
+    let q = |v: f32| ((f64::from(v) * f64::from(WRITE_DENOMINATOR)).round() as i64).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32;
+    let channels = if p.channels.iter().all(|c| *c == p.channels[0]) { 1 } else { 3 };
+    let mut v = vec![0, 0, 0, 0, if channels == 3 { 0x80 } else { 0 } | if p.use_base_color_space { 0x40 } else { 0 }];
+    for h in [p.base_headroom, p.alternate_headroom] {
+        v.extend((q(h.max(0.0)) as u32).to_be_bytes());
+        v.extend(WRITE_DENOMINATOR.to_be_bytes());
+    }
+    for c in &p.channels[..channels] {
+        for (f, signed) in [(c.min, true), (c.max, true), (c.gamma, false), (c.base_offset, true), (c.alternate_offset, true)] {
+            let n = q(if signed { f } else { f.max(0.0) });
+            v.extend(if signed { n.to_be_bytes() } else { (n as u32).to_be_bytes() });
+            v.extend(WRITE_DENOMINATOR.to_be_bytes());
+        }
+    }
+    v
+}
+
+/// The block of the primary picture: only the two versions, announcing the gain map.
+pub const PRIMARY: [u8; 4] = [0, 0, 0, 0];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -152,6 +180,29 @@ mod tests {
             }
             assert!(p.use_base_color_space && !p.backward);
         }
+    }
+
+    #[test]
+    fn write_round_trips() {
+        let mut p = GainMapParams::identity();
+        p.alternate_headroom = 2.75;
+        for (k, c) in p.channels.iter_mut().enumerate() {
+            c.min = -0.5 + k as f32 * 0.25;
+            c.max = 2.75;
+            c.gamma = 1.0 / (1.0 + k as f32);
+        }
+        for p in [p, GainMapParams { channels: [p.channels[0]; 3], ..p }] {
+            let b = write(&p);
+            assert_eq!(b[4] & 0x80 != 0, p.channels[1] != p.channels[0], "channel count");
+            let Ok(Block::Params(q)) = parse(&b) else { panic!("parse back") };
+            assert_eq!((q.base_headroom, q.alternate_headroom), (p.base_headroom, p.alternate_headroom));
+            for (a, b) in q.channels.iter().zip(&p.channels) {
+                for (x, y) in [(a.min, b.min), (a.max, b.max), (a.gamma, b.gamma), (a.base_offset, b.base_offset), (a.alternate_offset, b.alternate_offset)] {
+                    assert!((x - y).abs() < 1e-6, "{x} vs {y}");
+                }
+            }
+        }
+        assert_eq!(parse(&PRIMARY), Ok(Block::VersionOnly));
     }
 
     #[test]

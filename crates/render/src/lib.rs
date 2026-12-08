@@ -817,6 +817,9 @@ pub fn arc_source(s: impl cfa4_media::MediaSource + 'static) -> SharedSource {
 mod tests;
 
 #[cfg(test)]
+mod track_bench_tests;
+
+#[cfg(test)]
 mod lumetri_hdr_tests;
 
 #[cfg(test)]
@@ -843,10 +846,18 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod difference_tests;
+#[cfg(test)]
+mod inner_outer_tests;
+#[cfg(test)]
 mod key_measure_tests;
 #[cfg(test)]
 mod key_synth;
 #[cfg(test)]
 mod key_tests;
 #[cfg(test)]
+mod matte_refine_tests;
+#[cfg(test)]
 mod spill_tests;
+#[cfg(test)]
+mod translucent_tests;

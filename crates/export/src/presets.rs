@@ -107,6 +107,17 @@ fn dvd_video(size: (u32, u32), rate: FrameRate, par: (u32, u32), gop: u32) -> Ex
     s
 }
 
+/// A Blu-ray folder (BDMV): MPEG-2 1080p24, 16:9, square pixels, AC-3 audio (CFA4-BLURAY-001, B2).
+fn blu_ray_1080p24() -> ExportSettings {
+    ExportSettings {
+        frame_rate: Some(FrameRate::new(24, 1)),
+        pixel_aspect: Some((1, 1)),
+        keyframe_distance: Some(12),
+        max_bitrate_kbps: Some(35_000),
+        ..mpeg2("bdmv", Some((1920, 1080)), 25_000, 384)
+    }
+}
+
 fn mxf(format: Format, codec: MxfVideoCodec, profile: &str) -> ExportSettings {
     let mut s = ExportSettings { mxf_video_codec: codec, ..mov(format, profile) };
     match codec {
@@ -320,6 +331,12 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
             bc,
             "DVD-Video folder (VIDEO_TS): MPEG-2 720×480 at 29.97 fps, 16:9 anamorphic, 6 Mbps, GOP 18, AC-3 192 kbps, chapters from the sequence's Chapter markers",
             dvd_video((720, 480), FrameRate::new(30000, 1001), (32, 27), 18),
+        ),
+        p(
+            "Blu-ray 1080p24",
+            bc,
+            "Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers",
+            blu_ray_1080p24(),
         ),
         p("MPEG-2 Transport Stream HD 1080", bc, "MPEG-2 video 1920×1080, 18 Mbps average, AAC 192 kbps, .ts", mpeg2("ts", Some((1920, 1080)), 18_000, 192)),
         p("DCP 2K Flat", "Digital Cinema", "SMPTE DCP folder: JPEG 2000 1998×1080 (1.85:1), 5.1 24-bit 48 kHz PCM", dcp("2k", "flat")),

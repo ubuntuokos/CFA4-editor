@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see et.tsv.attribution.
 
+	Inner/Outer Matte	Sise-/välismask
+	Inner Matte	Sisemask
+	Outer Matte	Välismask
+	Sample Radius	Valimi raadius
 	'{name}' already exists. Replace it?	„{name}“ on juba olemas. Kas asendada?
 	AAC	AAC
 	AAF…	AAF…
@@ -5203,6 +5207,8 @@ export.summary	Low	madal
 	{count} segments written and verified	Kirjutatud ja kontrollitud lõike: {count}
 	{count} subclips made from the segments	Lõikudest loodud alamklippe: {count}
 	{name} ({frames} frames)	{name} (kaadreid: {frames})
+	Difference Matte	Erinevusmask
+	Clean Plate	Puhas taust
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitine DSD 2,8224 MHz juures (SACD sagedus)
@@ -5270,3 +5276,588 @@ export.summary	Low	madal
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Retseptid
+	Opening	Algus
+	Outro	Lõpp
+	Transition	Üleminek
+	Typography	Tüpograafia
+	Camera	Kaamera
+	Rhythm	Rütm
+	Interaction	Interaktsioon
+	UI entrance	Liidese sisenemine
+	Data	Andmed
+	Position X	Asukoht X
+	Position Y	Asukoht Y
+	Scale width	Skaala laius
+	Scale height	Skaala kõrgus
+	Draft	Mustand
+	In review	Ülevaatamisel
+	Approved	Kinnitatud
+	Nothing to preview	Pole midagi eelvaadata
+	No recipe folder	Retseptikausta pole
+	Open folder…	Ava kaust…
+	Search recipes	Otsi retsepte
+	Apply to selected clips	Rakenda valitud klippidele
+	{n} recipes loaded.	Laaditud retsepte: {n}.
+	{n} files were refused (first: {file}: {code}).	Tagasi lükati {n} faili (esimene: {file}: {code}).
+	All categories	Kõik kategooriad
+	All tags	Kõik sildid
+	{shown} of {total} recipes	{shown} / {total} retsepti
+	Select a recipe	Valige retsept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	See retsept animeerib {n} klippi selles järjekorras: {names}. Valige nii palju klippe.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Lähtetekst on kehtiv; see on selle eelvaade. Rakendamine kasutab teegi retsepti.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Süsteemi sätted (root)
+	System Settings (root)…	Süsteemi sätted (root)…
+	GPU access	GPU juurdepääs
+	VA-API drivers	VA-API draiverid
+	NPU driver	NPU draiver
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Kas saate avada iga GPU ja NPU seadmesõlme. Parandus lisab teid puuduvasse rühma (render, video); seejärel logige välja ja uuesti sisse.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel ja AMD GPU-de riistvaralise videodekodeerimise draiver (Ubuntu paketid). NVIDIA puhul pole vaja, see dekodeerib NVDEC-iga.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Kas NPU kerneli moodul ja püsivara on olemas. Ainult kontroll: CFA4 näitab, mida paigaldada.
+	Not needed	Pole vaja
+	Waiting for logout	Ootab väljalogimist
+	Undo: {command}	Võta tagasi: {command}
+	The engine sent no plan.	Mootor ei saatnud plaani.
+	Plan failed: {error}	Plaan nurjus: {error}
+	Waiting for the administrator password…	Ootan administraatori parooli…
+	Done.	Valmis.
+	Log out and in again for the change to take effect.	Logige välja ja uuesti sisse, et muudatus jõustuks.
+	Cancelled: nothing was changed.	Katkestatud: midagi ei muudetud.
+	Failed: {error}	Nurjus: {error}
+	Rolled back: {steps}	Tagasi pööratud: {steps}
+	unknown error	tundmatu viga
+	The actions here ask for an administrator password and change the system outside CFA4.	Siinsed toimingud küsivad administraatori parooli ja muudavad süsteemi väljaspool CFA4-t.
+	Check All	Kontrolli kõiki
+	Check failed: {error}	Kontroll nurjus: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	See versioon ei saa muudatusi teha (puudub: {missing}). Kontrollid töötavad ikkagi.
+	Components	Komponendid
+	Log	Logi
+	No system change was made by CFA4 yet.	CFA4 pole süsteemi veel muutnud.
+	State: {state}	Olek: {state}
+	Plan…	Plaan…
+	Run Undo…	Käivita tagasivõtmine…
+	Apply…	Rakenda…
+	Undo…	Võta tagasi…
+	Undo plan	Tagasivõtmise plaan
+	Plan	Plaan
+	Nothing to do.	Pole midagi teha.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU või NPU vajab rühma või draiverit: ava Süsteemi sätted (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Paigaldage VA-API draiver või parandage GPU juurdepääs: Süsteemi sätted (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU-d või NPU-d ei saa avada: rühma liikmesus puudub (Süsteemi sätted (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ei paigalda GPU tootjate draivereid. Rühma liikmesus ja VA-API draiver parandatakse jaotises Süsteemi sätted (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekodeeritud kaadrid: {budget}
+	Diagnostics	Diagnostika
+	Drivers	Draiverid
+	Every job runs here	Iga töö jookseb siin
+	Hardware Overview…	Riistvara ülevaade…
+	Kernel driver: {driver}	Kerneli draiver: {driver}
+	Log out and in again for the GPU group to take effect.	Logige välja ja uuesti sisse, et GPU rühm jõustuks.
+	No GPU or NPU: everything runs on the CPU.	GPU-d ega NPU-d pole: kõik jookseb protsessoril.
+	No audio output: playback is silent.	Heliväljundit pole: taasesitus on hääletu.
+	No component.	Komponenti pole.
+	No control surface connected.	Juhtpinda pole ühendatud.
+	No device found.	Seadet ei leitud.
+	No hardware decoder ({reason}).	Riistvaralist dekoodrit pole ({reason}).
+	No kernel driver is bound to this device.	Selle seadmega pole seotud ühtegi kerneli draiverit.
+	Nothing to report.	Pole millestki teatada.
+	Open…	Ava…
+	Overview	Ülevaade
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Ainult lugemiseks: selle masina riistvara olek ühe pilguga. Iga rida avab oma lehe.
+	Software decoding only	Ainult tarkvaraline dekodeerimine
+	The processor	Protsessor
+	{count} device(s) connected	Ühendatud seadmeid: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Väljundeid: {outputs}, sisendeid: {inputs}
+	no driver	draiverita
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitori piksel = {n} ekraanipikslit
+	Auto-save	Automaatsalvestus
+	CFA4 keeps none of its files here.	CFA4 ei hoia siin ühtegi oma faili.
+	CFA4 warns below {size} free.	CFA4 hoiatab, kui vaba ruumi on alla {size}.
+	CFA4's own display settings are on the Color page.	CFA4 enda kuvaseaded on lehel Värv.
+	Color management	Värvihaldus
+	Display {n}	Ekraan {n}
+	Displays	Ekraanid
+	Displays…	Ekraanid…
+	File system	Failisüsteem
+	Free	Vaba
+	Full-screen playback	Täisekraanil esitus
+	Low on space: {free} free on {root}.	Ruumi on vähe: {free} vaba asukohas {root}.
+	Manufacturer	Tootja
+	Media cache	Meediavahemälu
+	Media cache database	Meediavahemälu andmebaas
+	Monitor pixels	Monitori pikslid
+	Mount point	Haakepunkt
+	No file system found.	Failisüsteemi ei leitud.
+	Not known	Teadmata
+	Open project	Avatud projekt
+	Physical size	Füüsiline suurus
+	Pixel density	Pikslitihedus
+	Primary	Peamine
+	Read-only	Ainult lugemiseks
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Ainult lugemiseks: süsteemi teatatud ekraanid. CFA4 ei muuda siin ühtegi kuvaseadet.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Ainult lugemiseks: haagitud failisüsteemid ja kus CFA4 oma faile hoiab. CFA4 ei muuda siin ketastel midagi.
+	Reading the displays failed: {error}	Ekraanide lugemine nurjus: {error}
+	Reading the mounted file systems failed: {error}	Haagitud failisüsteemide lugemine nurjus: {error}
+	Refresh rate	Värskendussagedus
+	Resolution	Eraldusvõime
+	Serial number	Seerianumber
+	Smaller than {w} × {h}	Väiksem kui {w} × {h}
+	Storage Devices	Salvestusseadmed
+	Storage Devices…	Salvestusseadmed…
+	Suitable	Sobiv
+	The display is gone.	Ekraan pole enam ühendatud.
+	The file system is gone.	Failisüsteem pole enam haagitud.
+	The media cache disk is read-only.	Meediavahemälu ketas on ainult lugemiseks.
+	The system reports no display.	Süsteem ei teata ühtegi ekraani.
+	This file system is read-only: CFA4 cannot write its files here.	See failisüsteem on ainult lugemiseks: CFA4 ei saa siia oma faile kirjutada.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Meediavahemälu asukoht ja suurim lubatud suurus määratakse lehel Meediavahemälu.
+	read-only	ainult lugemiseks
+	{count} display(s) found	Leitud ekraane: {count}
+	{count} display(s), primary: {name}	Ekraane: {count}, peamine: {name}
+	{count} file system(s)	Failisüsteeme: {count}
+	{count} file system(s) found	Leitud failisüsteeme: {count}
+	{free} free on the media cache disk	{free} vaba meediavahemälu kettal
+	{size} free	{size} vaba
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekraan, millel aken on. Ühendamata ekraan loetakse Autoks.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB või {percent}% kettast, olenevalt sellest, kumb on suurem.
+	Full-screen playback display:	Täisekraanil esituse ekraan:
+	Warn when free space is below:	Hoiata, kui vaba ruumi on alla:
+	{name} (not connected)	{name} (pole ühendatud)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Tagumine
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ei salvesta veel kaameratest: salvestamine tuleb koos Live Studioga.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ei impordi midagi ise: vali klipid meediabrauseris.
+	Camera clips (CLIP)	Kaameraklipid (CLIP)
+	Camera folders	Kaamerakaustad
+	Cameras & Card Readers	Kaamerad ja kaardilugejad
+	Cameras & Card Readers…	Kaamerad ja kaardilugejad…
+	External	Väline
+	Front	Eesmine
+	No camera, capture card or camera card found.	Kaamerat, hõivekaarti ega kaamerakaarti ei leitud.
+	Open in Media Browser	Ava meediabrauseris
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- ja videokaamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Ainult lugemiseks: süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamerakaardid. CFA4 ei ava siin ühtegi kaamerat.
+	Reading the cameras failed: {error}	Kaamerate lugemine nurjus: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Seade pole enam ühendatud.
+	The system reports no format.	Süsteem ei teata ühtegi vormingut.
+	{cameras} camera(s), {cards} camera card(s)	Kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Leitud kaameraid: {cameras}, kaamerakaarte: {cards}
+	{cards} camera card(s) found	Leitud kaamerakaarte: {cards}
+	{count} clip or photo file(s), {size}	Klipi- või fotofaile: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograaf
+	Buttons	Nupud
+	Drawing Tablets	Joonistustahvlid
+	Drawing Tablets…	Joonistustahvlid…
+	Eraser	Kustutuskumm
+	Hover	Hõljumine
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja juhtseadmed
+	MIDI & Control Devices…	MIDI- ja juhtseadmed…
+	MIDI Timecode input	MIDI-ajakoodi sisend
+	MIDI Timecode output	MIDI-ajakoodi väljund
+	MIDI controller	MIDI-kontroller
+	No MIDI or control device found.	MIDI- ega juhtseadet ei leitud.
+	No drawing tablet found.	Joonistustahvlit ei leitud.
+	Pen	Pliiats
+	Pressure	Surve
+	Puck (tablet mouse)	Puck (tahvlihiir)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Ainult lugemiseks: CFA4 leitud MIDI-kontrollerid, jog/shuttle-seadmed ja MIDI-ajakoodi pordid. Need seadistatakse lehtedel Juhtpinnad ja Ajakoodi sünkroonimine.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Ainult lugemiseks: süsteemi teatatud pliiatsid, aerograafid ja tahvlihiired. Waylandis ilmub tahvel mõnikord alles pärast seda, kui pliiats seda esimest korda puudutab.
+	Reading the input devices failed: {error}	Sisendseadmete lugemine nurjus: {error}
+	Receives	Võtab vastu
+	Seat	Iste
+	Sends	Saadab
+	System ID	Süsteemi ID
+	Tangential pressure	Tangentsiaalne surve
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Survekõver ja pliiatsi nupud on süsteemi seaded. Ükski CFA4 funktsioon ei kasuta veel pliiatsit, seega pole siin midagi seadistada.
+	This device is set up on its own page.	Seda seadet seadistatakse selle oma lehel.
+	Tilt (X/Y)	Kalle (X/Y)
+	Timecode Sync…	Ajakoodi sünkroonimine…
+	USB ID	USB ID
+	{count} control device(s) found	Leitud juhtseadmeid: {count}
+	{count} tablet device(s)	Tahvliseadmeid: {count}
+	{count} tablet device(s) found	Leitud tahvliseadmeid: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kaamerakaart sisestatud: {name}
+	Nothing	Mitte midagi
+	Notify	Teavita
+	Open the Media Browser	Ava meediabrauser
+	When a camera card is inserted:	Kaamerakaardi sisestamisel:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Saadaval failidena
+	No access	Juurdepääs puudub
+	No access to {name}	Juurdepääs puudub: {name}
+	Product	Toode
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	USB-seadmete lugemine nurjus: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem pole seda failidena haakinud; GNOME-põhistel töölaudadel haagib selle failihalduri avamine.
+	USB camera / phone (PTP/MTP)	USB-kaamera / telefon (PTP/MTP)
+	USB device {id}	USB-seade {id}
+	USB ids	USB-tunnused
+	User access	Kasutaja juurdepääs
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sul pole juurdepääsu seadmele {node}. Seda andev udev-reegel tuleb distributsiooni paketiga {package}; pärast paigaldamist ühenda seade lahti ja uuesti.
+	{count} USB camera(s) or phone(s) found	Leitud USB-kaameraid või telefone: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Kasutajate teadete põhjal, mitte just selle kaardi mõõtmise järgi.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 seda ei paigalda. See on süsteemi käivitust muutev, ainult NVIDIA jaoks mõeldud GPL-2.0-only tuumamoodul.
+	Experimental	Katseline
+	GPU Unlock (information)	GPU Unlock (teave)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlocki andmeleht süsteemisätetes (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Riistvaraliselt blokeeritud
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Sülearvuti GPU: avamine võib kaduda, kui arvuti lülitab jõudeolekus GPU välja.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU-d ei leitud.
+	Not supported	Pole toetatud
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Pole ühelgi lähteprojekti loendil. Professionaalsed kaardid (RTX A-seeria, andmekeskused) töötavad juba täiskiirusel: midagi pole avada.
+	Partly works, not installable	Töötab osaliselt, pole paigaldatav
+	Reported	Teatatud
+	Snapshot of {date}: {sources}	Hetktõmmis {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Allikas: {project} {version}, commit {commit}, litsents {license}
+	The module accepts this card, but there is no measurement or report.	Moodul aktsepteerib seda kaarti, kuid mõõtmist ega teadet pole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Lähteprojekt lubab seda ainult oma lülitiga ({switch}) ja kaardi täpse PCI-aadressiga.
+	The upstream measured this exact card, stock and unlocked.	Lähteprojekt mõõtis just seda kaarti, tehaseseadetes ja avatuna.
+	Untested	Testimata
+	Upstream installation guides:	Lähteprojekti paigaldusjuhendid:
+	Upstream measurement	Lähteprojekti mõõtmine
+	Watch list (not installable):	Jälgimisloend (pole paigaldatav):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanalite konfiguratsioon
+	Default Input {name} is not connected: recording from the system default.	Vaikesisend {name} pole ühendatud: salvestatakse süsteemi vaikesisendist.
+	Input	Sisend
+	Input level: peak {peak}, RMS {rms}	Sisendi tase: tipp {peak}, RMS {rms}
+	Last detected: {time}	Viimati tuvastatud: {time}
+	Measuring {name} for 3 seconds…	Seadme {name} mõõtmine 3 sekundit…
+	More than two output channels	Rohkem kui kaks väljundkanalit
+	No audio device found: playback is silent.	Heliseadet ei leitud: taasesitus on vaikne.
+	No connected device to test.	Testimiseks pole ühendatud seadet.
+	None found	Ei leitud
+	Not connected now. The setting is kept; the system default plays until it is back.	Praegu pole ühendatud. Seadistus säilib; kuni seade naaseb, mängib süsteemi vaikeseade.
+	Playback at 48 kHz, stereo, float	Taasesitus 48 kHz, stereo, ujukoma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Taasesitus järgib meedia diskreetimissagedust; puhver järgib heliserverit.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz toon −18 dBFS juures seadmes {name}: vasak väljundis {l}, siis parem väljundis {r}.
+	Preferred format	Eelistatud vorming
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio varulahendus (PipeWire ei saa siin käivituda)
+	Reading the audio devices failed: {error}	Heliseadmete lugemine ebaõnnestus: {error}
+	Recording	Salvestamine
+	Sample formats	Näidiste vormingud
+	Sample rate	Diskreetimissagedus
+	Sound server: {server}	Heliserver: {server}
+	Stop playback to test a device.	Seadme testimiseks peatage taasesitus.
+	Test Audio Device	Testi heliseadet
+	The device could not be opened.	Seadet ei saanud avada.
+	The device does not record float samples.	Seade ei salvesta ujukomanäidiseid.
+	The device does not take 48 kHz float.	Seade ei võta vastu 48 kHz ujukomasignaali.
+	The test failed: {error}	Test ebaõnnestus: {error}
+	offline	pole ühendatud
+	system default	süsteemi vaikeseade
+	used by CFA4	CFA4 kasutab
+	{name} is not connected: the system default is used.	{name} pole ühendatud: kasutatakse süsteemi vaikeseadet.
+	{outputs} output(s), {inputs} input(s) found	Leiti väljundeid: {outputs}, sisendeid: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Saadaval
+	Compressed RAM (zram)	Tihendatud RAM (zram)
+	Could not be read	Ei saanud lugeda
+	Decoded frames held by CFA4	CFA4 hoitud dekodeeritud kaadrid
+	Memory limit (control group)	Mälupiirang (kontrollrühm)
+	Reading the memory failed: {error}	Mälu lugemine ebaõnnestus: {error}
+	System memory	Süsteemimälu
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kaadripuhver ({budget}) on suurem kui CFA4 kontrollrühma mälupiirang ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kaadripuhver ({budget}) on üle poole saadaolevast mälust ({available}).
+	Total	Kokku
+	{free} free of {total}	{free} vaba, kokku {total}
+	{stored} stored	{stored} salvestatud
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} saadaval; kaadripuhver {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-varad
+	3D Assets…	3D-varad…
+	3D Tools	3D-tööriistad
+	Route:	Marsruut:
+	Check Files	Kontrolli faile
+	Relink…	Seo uuesti…
+	Import 3D Asset	Impordi 3D-vara
+	Relink 3D Asset	Seo 3D-vara uuesti
+	Up to date	Ajakohane
+	Changed since import	Muudetud pärast importi
+	File not found	Faili ei leitud
+	A dependency is missing	Sõltuvus puudub
+	Path not allowed	Tee pole lubatud
+	Cannot be read	Ei saa lugeda
+	missing	puudub
+	The 3D asset was removed.	3D-vara eemaldati.
+	The 3D asset was imported.	3D-vara imporditi.
+	Clip Black	Musta piiramine
+	Clip White	Valge piiramine
+	Foreground Level	Esiplaani tase
+	Foreground Recovery	Esiplaani taastamine
+	Spill Compensation	Hajuvalguse kompenseerimine
+	Translucent Screen Key	Läbipaistev ekraaniklahv
+	Proxy and Preview	Proksi ja eelvaade
+	Transcoding	Ümberkodeerimine
+	New projects start with proxy creation on import	Uued projektid loovad importimisel proksid
+	Proxy preset	Proksi eelseadistus
+	Make proxies only of clips wider than	Loo proksid ainult klippidest, mis on laiemad kui
+	Proxy folder	Proksikaust
+	Look for the proxies a camera wrote when importing	Otsi importimisel kaamera kirjutatud proksisid
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Tühi kaust tähendab meediafaili kõrval olevat kausta Proxies. Proksid sisse lülitav lüliti on lehel Meedia. Olemasolevad projektid säilitavad oma sissevõtu sätted.
+	Transcode preset	Ümberkodeerimise eelseadistus
+	Offer a transcode for files only a supplementary backend opens	Paku ümberkodeerimist failidele, mille avab ainult lisataustaprogramm
+	Use the transcoded file in the project (the original stays on disk)	Kasuta projektis ümberkodeeritud faili (originaal jääb kettale)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ei kodeeri iial ise ümber: pakkumine on rida, mida võib eirata.
+	Transcode…	Kodeeri ümber…
+	Interface	Liides
+	Simple	Lihtne
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Lihtne näitab ainult projektipaneeli, monitore ja ajatelge; kõik teised paneelid jäävad menüüsse Aken ning iga menüü ja käsk töötab nagu täisvaates.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: ülaltoodud fail on vasak silm, parem silm on teine fail
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Helikanalid
+	Choose the film folder, the projector certificate and the KDM folder.	Valige filmi kaust, projektori sertifikaat ja KDM-ide kaust.
+	Choose the location and the film name.	Valige asukoht ja filmi nimi.
+	Choose the right-eye file.	Valige parema silma fail.
+	Choose the video file.	Valige videofail.
+	Cinema	Kino
+	Create KDM	Loo KDM
+	Create KDM…	Loo KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP mootor
+	DCP made: {path}	DCP valmis: {path}
+	DCP standard	DCP standard
+	DCP with DCP-o-matic	DCP DCP-o-maticuga
+	DCP with DCP-o-matic…	DCP DCP-o-maticuga…
+	DCP-o-matic film folder	DCP-o-matic filmikaust
+	DCP-o-matic status is not known yet.	DCP-o-matic oleku kohta pole veel teavet.
+	Disk space needed: about {size} (intermediate master and DCP)	Vajalik kettaruum: umbes {size} (vahemaster ja DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Krüpti DCP (esitamiseks on vaja KDM-e)
+	Film name	Filmi nimi
+	Formulation	Sõnastus
+	Frame rate	Kaadrisagedus
+	From the content	Sisust
+	Interop is the older packaging some cinema servers still need	Interop on vanem pakend, mida mõned kinoserverid veel vajavad
+	KDM folder	KDM-ide kaust
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Hoidke DCP-o-matic filmikaust alles: sisuvõtmed on ainult seal ja iga KDM tehakse sellest.
+	Looked in: {dir}	Otsiti kaustast: {dir}
+	Make DCP	Loo DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Vahemastri ja DCP jaoks pole piisavalt kettaruumi.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valikuline: .srt, .ssa, .ass või DCP subtiitrid .xml-ina
+	Optional: certificate files, separated by ;	Valikuline: sertifikaadifailid, eraldatud märgiga ;
+	Projector certificate	Projektori sertifikaat
+	Publish	Avalda
+	Right eye	Parem silm
+	Starting DCP-o-matic…	DCP-o-matic käivitub…
+	The DCP is made by DCP-o-matic	DCP-d loob DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4-ga kaasas olev DCP-o-matic ei sisalda KDM-tööriista.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4-ga kaasas olev DCP-o-matic puudub või on kahjustatud.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Sisuvõtmed jäävad filmikausta; CFA4 ei kopeeri ega näita neid kunagi.
+	The engine did not start a job.	Mootor ei käivitanud tööd.
+	The film name; the DCP folder gets its ISDCF name	Filmi nimi; DCP kaust saab oma ISDCF-nime
+	This engine has no DCP-o-matic support.	See mootor ei toeta DCP-o-maticut.
+	Trusted devices	Usaldusväärsed seadmed
+	Turn off forensic marking of the picture	Lülita pildi forensiline märgistus välja
+	Turn off forensic marking of the sound	Lülita heli forensiline märgistus välja
+	Valid for	Kehtib
+	Valid from	Kehtib alates
+	Valid from now	Kehtib alates praegusest
+	Video bit rate	Video bitikiirus
+	Video file	Videofail
+	Video files	Videofailid
+	hours	tundi
+	not enough	pole piisavalt
+	weeks	nädalat
+	years	aastat
+	{count} KDMs made	Loodud KDM-e: {count}
+	Cinema screen	Kinosaal
+	The 3D asset was relinked.	3D-vara seoti uuesti.
+	All files are as imported.	Kõik failid on sellised nagu importimisel.
+	Some files changed or are missing.	Mõned failid on muutunud või puuduvad.
+	Files the asset needs:	Failid, mida vara vajab:
+	Not carried over from the file:	Failist üle võtmata:
+	A: external EXR exchange	A: väline EXR-vahetus
+	B: native import	B: natiivne import
+	H.264 (full size)	H.264 (täissuurus)
+	H.264, ¼ size	H.264, ¼ suurus
+	H.264, ½ size	H.264, ½ suurus
+	ProRes 422 HQ (full size)	ProRes 422 HQ (täissuurus)
+	ProRes 422 LT (full size)	ProRes 422 LT (täissuurus)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ suurus
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ suurus
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ suurus
+# F10-C17: credits template browser (kinds, genres)
+	Action	Märul
+	Add Genre…	Lisa žanr…
+	Add…	Lisa…
+	All genres	Kõik žanrid
+	All kinds	Kõik liigid
+	Animated Text	Animeeritud tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Sirvi tiitrite ja graafika malle liigi ja žanri järgi, igaühel pilt
+	Cast Introductions	Tegelaste tutvustused
+	Chapter Titles	Peatükkide pealkirjad
+	Classic Credits	Klassikalised tiitrid
+	Comedy	Komöödia
+	Credits template (*.cfa4credtpl)	Tiitrite mall (*.cfa4credtpl)
+	Dance	Tantsufilm
+	Documentary	Dokumentaalfilm
+	Documentary Titles	Dokumentaalfilmi pealkirjad
+	Drama	Draama
+	Everywhere	Kõikjal
+	Family and Children	Pere- ja lastefilm
+	Fantasy	Fantaasia
+	Film Endings	Filmide lõpud
+	Film Openings	Filmide algused
+	Genre	Žanr
+	Genres	Žanrid
+	Genres: {genres}	Žanrid: {genres}
+	Genres…	Žanrid…
+	Graphics template (*.fcgt)	Graafikamall (*.fcgt)
+	Graphics templates inside: {names}	Sisalduvad graafikamallid: {names}
+	Graphics templates too	Ka graafikamallid
+	Hide	Peida
+	Historical and Costume	Ajalooline ja kostüümifilm
+	Horror	Õudus
+	Live Show and Broadcast	Otsesaade ja ülekanne
+	Made for	Mõeldud
+	Made for: {kinds}	Mõeldud: {kinds}
+	Music and Musical	Muusika ja muusikal
+	My templates	Minu mallid
+	Name of the genre:	Žanri nimi:
+	News	Uudised
+	No template matches.	Ükski mall ei sobi.
+	Parody	Paroodia
+	Reality Show	Tõsieluseriaal
+	Rename Genre…	Nimeta žanr ümber…
+	Rolling Credits	Kerivad tiitrid
+	Romance	Romantika
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Salvesta koopia uue nimega koos liikide ja žanritega; sisseehitatud mall jääb muutmata
+	Save as…	Salvesta nimega…
+	Save in	Salvesta asukohta
+	Science Fiction	Ulme
+	Short and Festival Film	Lühifilm ja festivalifilm
+	Show and Broadcast Graphics	Saate- ja ülekandegraafika
+	Templates…	Mallid…
+	This project	See projekt
+	Thriller and Crime	Põnevus ja krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Kasuta seda malli tiitrite aknas (graafikamall paigutatakse esituspea kohale)
+	War	Sõda
+	Western	Vestern
+	{name} (graphics template)	{name} (graafikamall)
+	{name} (hidden)	{name} (peidetud)
+	Edge Contrast	Servakontrast
+	Matte Refine	Maski täpsustamine
+	Refine Amount	Täpsustuse hulk
+	Refine Detail	Täpsustuse detailid
+	Refine Radius	Täpsustuse raadius
+# F10-C18: text warp and glow
+	Arc	Kaar
+	Glow Blur	Kuma hägu
+	Glow Opacity	Kuma läbipaistmatus
+	Glow Size	Kuma suurus
+	Perspective Distance	Perspektiivi kaugus
+	Perspective Tilt	Perspektiivi kalle
+	Perspective Turn	Perspektiivi pööre
+	Text Warp	Teksti moonutus
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray kaust (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, peatükid järjestuse peatükimarkeritest
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Kvaliteedi häälestus
+	Lookahead	Lookahead
+	Unidirectional B-frames	Ühesuunalised B-kaadrid
+	High quality	Kõrge kvaliteet
+	Ultra high quality	Ülikõrge kvaliteet
+	Headphone monitor	Kõrvaklappide monitor
+	Monitor	Monitor
+	Speakers (stereo)	Kõlarid (stereo)
+	Headphones (binaural)	Kõrvaklapid (binauraalne)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-komplekt (sisseehitatud või .maudhrtf-fail)
+	Room	Ruum
+	LFE level cut	LFE vähendus
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alt üles
+	From Center	Keskelt
+	Invert Mask	Pööra mask ümber
+	Mask and Reveal	Mask ja paljastus
+	Mask with Layer	Maski kihiga
+	Reveal	Paljastus
+	Reveal Progress	Paljastuse edenemine
+	Reveal Softness	Paljastuse pehmus
+	Right to Left	Paremalt vasakule
+	Top to Bottom	Ülalt alla
+	Expr	Avaldis
+	Save Expression	Salvesta avaldis
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(väljas)
+	All mice	Kõik hiired
+	Calibrate left/right	Kalibreeri vasak/parem
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibreerimine: vajuta valitud hiirel vasakut, siis paremat nuppu ja seejärel Peata.
+	Evdev devices	Evdev-seadmed
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev loeb ainult siin sisse lülitatud seadmeid ja ainult siis, kui CFA4 aken on aktiivne.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakil pole ligipääsu sisendseadmetele: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 või uuem).
+	Left/right swap	Vasaku/parema vahetus
+	Middle-button emulation is on for this mouse.	Selle hiire keskmise nupu emuleerimine on sees.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pole õigust seadet lugeda: paigalda CFA4 udev-reegel (uaccess) ja ühenda seade uuesti.
+	Not swapped	Vahetamata
+	Old single-device setting (read-only): {device}	Vana üheseadmeline säte (kirjutuskaitstud): {device}
+	Refresh devices	Värskenda seadmeid
+	Swapped	Vahetatud
+	Take over	Võta üle
+	The device list is not available.	Seadmete loend pole saadaval.
+	The same device in another port? It was {device}.	Sama seade teises pordis? See oli {device}.
+	The two paths would give different roles.	Kaks teed annaksid erinevad rollid.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	See seade esitleb end ka klaviatuurina ja võib saata klahvivajutusi. CFA4 töötleb ainult õpitud nupukoode, kuid süsteemi õigus kehtib kogu seadmele.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Kaks ühendatud hiirt seovad sama Qt nupu {code}; ühes aknas ei saa nende Qt koopiat eristada.
+	keyboard interface	klaviatuuriliides
+	mouse	hiir
+	unplugged	lahti ühendatud
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Kursori all pole võtmekaadrit
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Kursori all pole midagi, kuhu hüpata
+	No effect under the pointer	Kursori all pole efekti
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Kursori all pole projekti üksust
+# F10-C18c: character animation
+	Animate	Animeeri
+	Backward	Tagurpidi
+	Character Animation	Märgianimatsioon
+	Forward	Edasi
+	Letters	Tähed
+	Lines	Read
+	Overlap	Kattuvus
+	Start Offset	Algnihe
+	Start Opacity	Algne läbipaistmatus
+	Start Rotation	Algne pööre
+	Start Scale	Algne mastaap
+	Words	Sõnad
+	Binaural stereo (for headphones)	Binauraalne stereo (kõrvaklappidele)
+	Quick Clip	Kiirklipp
+	QuickClip	Kiirklipp
+	Open in Quick Clip	Ava Kiirklipis
+	Open in Quick Mode	Ava kiirrežiimis
+	Open in Full Editor	Ava täisredaktoris
+	Drag video files here, or click Open	Lohista videofailid siia või klõpsa Ava
+	Cut at Playhead	Lõika esituspea kohalt
+	Move Earlier	Liiguta varasemaks
+	Move Later	Liiguta hilisemaks
+	Check and Export…	Kontrolli ja ekspordi…
+	Comes in a later version of the quick mode	Tuleb kiirrežiimi hilisemas versioonis
+	No problems found.	Probleeme ei leitud.
+	{count} problems marked on the timeline.	Ajajoonel on märgitud {count} probleemi.
+	No quick clip yet	Kiirklippi veel pole
+	Move the playhead over a clip to cut it	Klipi lõikamiseks vii esituspea klipi kohale
+	Some files were not imported: {errors}	Mõnda faili ei imporditud: {errors}

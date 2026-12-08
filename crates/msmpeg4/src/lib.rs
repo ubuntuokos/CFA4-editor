@@ -1,5 +1,5 @@
-//! Microsoft MPEG-4 version 3 (MS MPEG-4 v3, FourCCs `MP43`, `DIV3`, `DIV4`, ..., Matroska
-//! `V_MPEG4/MS/V3`) decoder, a Rust re-expression of FFmpeg n7.1.1 `libavcodec/msmpeg4dec.c`,
+//! Microsoft MPEG-4 versions 1, 2 and 3 (MS MPEG-4 v1 `MPG4` / `MP41`, v2 `MP42` / `DIV2`, v3
+//! `MP43` / `DIV3` / `DIV4` ..., Matroska `V_MPEG4/MS/V3`) decoder, a Rust re-expression of FFmpeg n7.1.1 `libavcodec/msmpeg4dec.c`,
 //! `msmpeg4.c`, `msmpeg4data.c` and the H.263 / MPEG-4 helpers they use (motion vector
 //! prediction, DC / AC prediction, half-pel motion compensation, the simple IDCT). Pure safe
 //! Rust, no dependencies but `thiserror`.
@@ -18,8 +18,20 @@ use vlc::{Bits, Vlc};
 /// MS MPEG-4 v3 decoding errors.
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum Error {
-    #[error("MS MPEG-4 v3: invalid frame: {0}")]
+    #[error("MS MPEG-4: invalid frame: {0}")]
     Invalid(&'static str),
+}
+
+/// The bitstream version: they share the macroblock layer of H.263 (versions 1 and 2) or the
+/// own coded block pattern and motion tables (version 3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Version {
+    /// `MPG4`, `MP41` (FFmpeg `msmpeg4v1`).
+    V1,
+    /// `MP42`, `DIV2` (FFmpeg `msmpeg4v2`).
+    V2,
+    /// `MP43`, `DIV3`, `DIV4` ... (FFmpeg `msmpeg4v3`).
+    V3,
 }
 
 fn inv<T>(why: &'static str) -> Result<T, Error> {
@@ -52,7 +64,21 @@ impl Picture {
 /// `Some(true)` for an intra picture, `Some(false)` for a predicted one, `None` when the two
 /// picture type bits are not a valid MS MPEG-4 v3 picture type.
 pub fn is_key_frame(data: &[u8]) -> Option<bool> {
-    match data.first()? >> 6 {
+    is_key_frame_version(Version::V3, data)
+}
+
+/// Like [`is_key_frame`] for any version (a version 1 picture starts with a start code and a
+/// frame number).
+pub fn is_key_frame_version(version: Version, data: &[u8]) -> Option<bool> {
+    let ty = if version == Version::V1 {
+        if data.get(..4)? != [0, 0, 1, 0] {
+            return None;
+        }
+        (data.get(4)? >> 1) & 3
+    } else {
+        data.first()? >> 6
+    };
+    match ty {
         0 => Some(true),
         1 => Some(false),
         _ => None,
@@ -125,6 +151,56 @@ struct Tables {
     mb_intra: Vlc,
     dc: [[Vlc; 2]; 2],
     mv: [MvTable; 2],
+    v12: V12Tables,
+}
+
+/// The tables of versions 1 and 2.
+struct V12Tables {
+    intra_mcbpc: Vlc,
+    inter_mcbpc: Vlc,
+    cbpy: Vlc,
+    mv: Vlc,
+    v2_mb_type: Vlc,
+    v2_intra_cbpc: Vlc,
+    /// Luminance and chrominance DC (symbol = level + 256).
+    v2_dc: [Vlc; 2],
+}
+
+impl V12Tables {
+    fn new() -> V12Tables {
+        use data::*;
+        // `init_h263_dc_for_msmpeg4`
+        let dc = |tab: &[(u32, u8); 13]| {
+            let mut codes = Vec::with_capacity(512);
+            for level in -256i32..256 {
+                let size = 32 - level.unsigned_abs().leading_zeros();
+                let l = if level < 0 { (-level) as u32 ^ ((1u32 << size) - 1) } else { level as u32 };
+                let (c, len) = tab.get(size as usize).copied().unwrap_or((0, 0));
+                // "M$ does not like compatibility"
+                let mut code = c ^ ((1u32 << len) - 1);
+                let mut len = len;
+                if size > 0 {
+                    code = (code << size) | l;
+                    len += size as u8;
+                    if size > 8 {
+                        code = (code << 1) | 1;
+                        len += 1;
+                    }
+                }
+                codes.push((code, len));
+            }
+            Vlc::new(&codes)
+        };
+        V12Tables {
+            intra_mcbpc: Vlc::new(&H263_INTRA_MCBPC),
+            inter_mcbpc: Vlc::new(&H263_INTER_MCBPC),
+            cbpy: Vlc::new(&H263_CBPY),
+            mv: Vlc::new(&H263_MVTAB),
+            v2_mb_type: Vlc::new(&V2_MB_TYPE),
+            v2_intra_cbpc: Vlc::new(&V2_INTRA_CBPC),
+            v2_dc: [dc(&MPEG4_DCTAB_LUM), dc(&MPEG4_DCTAB_CHROM)],
+        }
+    }
 }
 
 fn pairs32(t: &[[u32; 2]]) -> Vec<(u32, u8)> {
@@ -155,6 +231,7 @@ impl Tables {
                 [Vlc::new(&pairs32(&DC_TABLE_1_0)), Vlc::new(&pairs32(&DC_TABLE_1_1))],
             ],
             mv: [mv(&MV0_CODE, &MV0_BITS, &MV0_X, &MV0_Y), mv(&MV1_CODE, &MV1_BITS, &MV1_X, &MV1_Y)],
+            v12: V12Tables::new(),
         }
     }
 }
@@ -199,6 +276,7 @@ fn median(a: i32, b: i32, c: i32) -> i32 {
 
 /// An MS MPEG-4 v3 decoder for pictures of a fixed size.
 pub struct Decoder {
+    version: Version,
     width: u32,
     height: u32,
     mbw: usize,
@@ -232,11 +310,18 @@ pub struct Decoder {
     mvs: Vec<(i32, i32)>,
     first_slice_line: bool,
     ac_pred: bool,
+    /// Version 1 DC predictors (`last_dc`).
+    last_dc: [i32; 3],
 }
 
 impl Decoder {
     /// A decoder for pictures of `width` x `height` (taken from the container).
     pub fn new(width: u32, height: u32) -> Result<Decoder, Error> {
+        Decoder::with_version(Version::V3, width, height)
+    }
+
+    /// A decoder for pictures of `width` x `height` of the given bitstream version.
+    pub fn with_version(version: Version, width: u32, height: u32) -> Result<Decoder, Error> {
         if width == 0 || height == 0 || width > MAX_SIDE || height > MAX_SIDE {
             return inv("picture size");
         }
@@ -246,6 +331,7 @@ impl Decoder {
         let lh = 2 * mbh + 1;
         let (cw, ch) = (mbw + 1, mbh + 1);
         let mut d = Decoder {
+            version,
             width,
             height,
             mbw,
@@ -273,6 +359,7 @@ impl Decoder {
             mvs: Vec::new(),
             first_slice_line: true,
             ac_pred: false,
+            last_dc: [128; 3],
         };
         d.reset();
         Ok(d)
@@ -307,6 +394,12 @@ impl Decoder {
         if (b.left() as i64) * 8 < (self.mbw * self.mbh) as i64 {
             return inv("picture too small");
         }
+        if self.version == Version::V1 {
+            if b.get(32) != 0x100 {
+                return inv("start code");
+            }
+            b.skip(5); // frame number
+        }
         let ptype = b.get(2) + 1;
         if ptype != 1 && ptype != 2 {
             return inv("picture type");
@@ -318,20 +411,42 @@ impl Decoder {
         }
         if self.key {
             let code = b.get(5) as usize;
-            if code < 0x17 {
-                return inv("slice code");
+            if self.version == Version::V1 {
+                if code == 0 || code > self.mbh {
+                    return inv("slice height");
+                }
+                self.slice_height = code;
+            } else {
+                // 0x17: one slice, 0x18: two slices, ...
+                if code < 0x17 {
+                    return inv("slice code");
+                }
+                self.slice_height = self.mbh / (code - 0x16);
             }
-            self.slice_height = self.mbh / (code - 0x16);
-            self.rl_chroma_table_index = b.decode012() as usize;
-            self.rl_table_index = b.decode012() as usize;
-            self.dc_table_index = usize::from(b.get1());
+            if self.version == Version::V3 {
+                self.rl_chroma_table_index = b.decode012() as usize;
+                self.rl_table_index = b.decode012() as usize;
+                self.dc_table_index = usize::from(b.get1());
+            } else {
+                self.rl_chroma_table_index = 2;
+                self.rl_table_index = 2;
+                self.dc_table_index = 0; // not used
+            }
             self.no_rounding = true;
         } else {
-            self.use_skip_mb_code = b.get1();
-            self.rl_table_index = b.decode012() as usize;
-            self.rl_chroma_table_index = self.rl_table_index;
-            self.dc_table_index = usize::from(b.get1());
-            self.mv_table_index = usize::from(b.get1());
+            if self.version == Version::V3 {
+                self.use_skip_mb_code = b.get1();
+                self.rl_table_index = b.decode012() as usize;
+                self.rl_chroma_table_index = self.rl_table_index;
+                self.dc_table_index = usize::from(b.get1());
+                self.mv_table_index = usize::from(b.get1());
+            } else {
+                self.use_skip_mb_code = self.version == Version::V1 || b.get1();
+                self.rl_table_index = 2;
+                self.rl_chroma_table_index = 2;
+                self.dc_table_index = 0; // not used
+                self.mv_table_index = 0;
+            }
             if self.flipflop_rounding {
                 self.no_rounding = !self.no_rounding;
             } else {
@@ -341,9 +456,15 @@ impl Decoder {
         self.esc3_level_length = 0;
         self.esc3_run_length = 0;
         let q = self.qscale as usize;
-        // FFmpeg's default `-bug autodetect` selects these DC scale tables
-        self.y_dc_scale = i32::from(data::Y_DC_SCALE.get(q).copied().unwrap_or(8));
-        self.c_dc_scale = i32::from(data::C_DC_SCALE.get(q).copied().unwrap_or(8));
+        if self.version == Version::V3 {
+            // FFmpeg's default `-bug autodetect` selects these DC scale tables
+            self.y_dc_scale = i32::from(data::Y_DC_SCALE.get(q).copied().unwrap_or(8));
+            self.c_dc_scale = i32::from(data::C_DC_SCALE.get(q).copied().unwrap_or(8));
+        } else {
+            // the MPEG-1 DC scale table: always 8
+            self.y_dc_scale = 8;
+            self.c_dc_scale = 8;
+        }
         if self.slice_height == 0 {
             return inv("slice height");
         }
@@ -381,12 +502,12 @@ impl Decoder {
     /// flip-flop that follow the macroblocks of an intra picture.
     fn decode_ext_header(&mut self, b: &Bits<'_>, size: usize) {
         let left = (size * 8) as isize - b.pos as isize;
-        let length = 17;
+        let length = if self.version == Version::V3 { 17 } else { 16 };
         if left >= length && left < length + 8 {
             let mut bits = b.clone();
             bits.skip(5);
             let _bit_rate = bits.get(11) * 1024;
-            self.flipflop_rounding = bits.get1();
+            self.flipflop_rounding = self.version == Version::V3 && bits.get1();
         } else if left < length + 8 {
             self.flipflop_rounding = false;
         }
@@ -470,6 +591,9 @@ impl Decoder {
             if resync_y + self.slice_height == *mb_y {
                 return Ok(());
             }
+            if self.version == Version::V1 {
+                self.last_dc = [128; 3];
+            }
             while *mb_x < self.mbw {
                 if resync_x == *mb_x && resync_y + 1 == *mb_y {
                     self.first_slice_line = false;
@@ -544,6 +668,100 @@ impl Decoder {
             return inv("out of data");
         }
         let mut mb = Mb { block: [[0; 64]; 6], last_index: [-1; 6] };
+        let (skipped, intra, cbp, mv) =
+            if self.version == Version::V3 { self.mb_header_v3(b, mb_x, mb_y, resync_x)? } else { self.mb_header_v12(b, mb_x, mb_y, resync_x)? };
+        self.set_mv(mb_x, mb_y, if intra { (0, 0) } else { mv });
+
+        if !skipped {
+            for i in 0..6 {
+                self.decode_block(b, &mut mb, i, (cbp >> (5 - i)) & 1 != 0, intra, mb_x, mb_y)?;
+            }
+        }
+
+        // reconstruction
+        let mb_xy = mb_y * self.mbw + mb_x;
+        if !intra {
+            if self.mb_intra_table.get(mb_xy).copied().unwrap_or(false) {
+                self.clean_intra_table_entries(mb_x, mb_y);
+            }
+        } else if let Some(f) = self.mb_intra_table.get_mut(mb_xy) {
+            *f = true;
+        }
+        self.reconstruct(cur, &mut mb, mb_x, mb_y, intra, mv);
+        Ok(())
+    }
+
+    /// `msmpeg4v12_decode_mb` up to the blocks: `(skipped, intra, cbp, mv)`.
+    fn mb_header_v12(&mut self, b: &mut Bits<'_>, mb_x: usize, mb_y: usize, resync_x: usize) -> Result<(bool, bool, i32, (i32, i32)), Error> {
+        let v2 = self.version == Version::V2;
+        let t = &self.tables.v12;
+        let intra;
+        let mut cbp: i32;
+        if !self.key {
+            if self.use_skip_mb_code && b.get1() {
+                return Ok((true, false, 0, (0, 0)));
+            }
+            let code = if v2 { t.v2_mb_type.get(b) } else { t.inter_mcbpc.get(b) };
+            let code = match code {
+                Some(c) if c <= 7 => c as i32,
+                _ => return inv("cbpc"),
+            };
+            intra = code >> 2 != 0;
+            cbp = code & 3;
+        } else {
+            intra = true;
+            let c = if v2 { t.v2_intra_cbpc.get(b) } else { t.intra_mcbpc.get(b) };
+            cbp = match c {
+                Some(c) if c <= 3 => c as i32,
+                _ => return inv("cbpc"),
+            };
+        }
+        let mut mv = (0, 0);
+        if !intra {
+            let cbpy = t.cbpy.get(b).ok_or(Error::Invalid("cbpy"))? as i32;
+            cbp |= cbpy << 2;
+            if self.version == Version::V1 || (cbp & 3) != 3 {
+                cbp ^= 0x3C;
+            }
+            let pred = self.pred_motion(mb_x, mb_y, resync_x);
+            mv.0 = self.decode_motion_v2(b, pred.0)?;
+            mv.1 = self.decode_motion_v2(b, pred.1)?;
+        } else {
+            if v2 {
+                self.ac_pred = b.get1();
+            } else {
+                self.ac_pred = false;
+            }
+            let v = self.tables.v12.cbpy.get(b).ok_or(Error::Invalid("cbpy"))? as i32;
+            cbp |= v << 2;
+            if !v2 && !self.key {
+                cbp ^= 0x3C;
+            }
+        }
+        Ok((false, intra, cbp, mv))
+    }
+
+    /// `msmpeg4v2_decode_motion` (H.263 motion vector differences with `f_code` 1).
+    fn decode_motion_v2(&self, b: &mut Bits<'_>, pred: i32) -> Result<i32, Error> {
+        let code = self.tables.v12.mv.get(b).ok_or(Error::Invalid("motion vector code"))? as i32;
+        if code == 0 {
+            return Ok(pred);
+        }
+        let mut val = code;
+        if b.get1() {
+            val = -val;
+        }
+        val += pred;
+        if val <= -64 {
+            val += 64;
+        } else if val >= 64 {
+            val -= 64;
+        }
+        Ok(val)
+    }
+
+    /// `msmpeg4v34_decode_mb` up to the blocks: `(skipped, intra, cbp, mv)`.
+    fn mb_header_v3(&mut self, b: &mut Bits<'_>, mb_x: usize, mb_y: usize, resync_x: usize) -> Result<(bool, bool, i32, (i32, i32)), Error> {
         let intra;
         let mut mv = (0, 0);
         let mut skipped = false;
@@ -587,25 +805,7 @@ impl Decoder {
         } else {
             self.ac_pred = b.get1();
         }
-        self.set_mv(mb_x, mb_y, if intra { (0, 0) } else { mv });
-
-        if !skipped {
-            for i in 0..6 {
-                self.decode_block(b, &mut mb, i, (cbp >> (5 - i)) & 1 != 0, intra, mb_x, mb_y)?;
-            }
-        }
-
-        // reconstruction
-        let mb_xy = mb_y * self.mbw + mb_x;
-        if !intra {
-            if self.mb_intra_table.get(mb_xy).copied().unwrap_or(false) {
-                self.clean_intra_table_entries(mb_x, mb_y);
-            }
-        } else if let Some(f) = self.mb_intra_table.get_mut(mb_xy) {
-            *f = true;
-        }
-        self.reconstruct(cur, &mut mb, mb_x, mb_y, intra, mv);
-        Ok(())
+        Ok((skipped, intra, cbp, mv))
     }
 
     fn reconstruct(&self, cur: &mut Frame, mb: &mut Mb, mb_x: usize, mb_y: usize, intra: bool, mv: (i32, i32)) {
@@ -693,7 +893,27 @@ impl Decoder {
     }
 
     /// `msmpeg4_decode_dc`: the DC level of block `n` and the prediction direction.
-    fn decode_dc(&mut self, b: &mut Bits<'_>, n: usize, mb_x: usize, mb_y: usize) -> (i32, i32) {
+    fn decode_dc(&mut self, b: &mut Bits<'_>, n: usize, mb_x: usize, mb_y: usize) -> Result<(i32, i32), Error> {
+        if self.version != Version::V3 {
+            let sym = self.tables.v12.v2_dc[usize::from(n >= 4)].get(b).ok_or(Error::Invalid("illegal dc vlc"))?;
+            let mut level = sym as i32 - 256;
+            if self.version == Version::V1 {
+                let i = if n < 4 { 0 } else { n - 3 };
+                level += self.last_dc.get(i).copied().unwrap_or(128);
+                if let Some(p) = self.last_dc.get_mut(i) {
+                    *p = level;
+                }
+                return Ok((level, -1));
+            }
+            let (pred, dir, xy) = self.pred_dc(n, mb_x, mb_y);
+            level += pred;
+            let scale = if n < 4 { self.y_dc_scale } else { self.c_dc_scale };
+            let p = if n < 4 { 0 } else { n - 3 };
+            if let Some(v) = self.dc[p].get_mut(xy) {
+                *v = (level * scale) as i16;
+            }
+            return Ok((level, dir));
+        }
         let table = self.tables.dc.get(self.dc_table_index).and_then(|t| t.get(usize::from(n >= 4)));
         let mut level = match table {
             Some(t) => t.get(b).map_or(-1, |s| s as i32),
@@ -714,7 +934,7 @@ impl Decoder {
         if let Some(v) = self.dc[p].get_mut(xy) {
             *v = (level * scale) as i16;
         }
-        (level, dir)
+        Ok((level, dir))
     }
 
     /// `ff_mpeg4_pred_ac` (all macroblocks of a picture share one qscale, so the rescaling
@@ -755,7 +975,7 @@ impl Decoder {
         if intra {
             qmul = 1;
             qadd = 0;
-            let (level, dir) = self.decode_dc(b, n, mb_x, mb_y);
+            let (level, dir) = self.decode_dc(b, n, mb_x, mb_y)?;
             dc_dir = dir;
             let limit;
             if n < 4 {
@@ -784,7 +1004,7 @@ impl Decoder {
             qadd = (self.qscale - 1) | 1;
             i = -1;
             rl_idx = 3 + self.rl_table_index;
-            run_diff = 1;
+            run_diff = i32::from(self.version != Version::V2);
             if !coded {
                 if let Some(l) = mb.last_index.get_mut(n) {
                     *l = i;
@@ -799,10 +1019,13 @@ impl Decoder {
             if level == 0 {
                 // escape
                 let cache = b.peek(2);
-                if cache & 2 == 0 {
-                    if cache & 1 == 0 {
-                        // third escape
-                        b.skip(2);
+                let v1 = self.version == Version::V1;
+                if v1 || cache & 2 == 0 {
+                    if v1 || cache & 1 == 0 {
+                        // third escape (always, in version 1)
+                        if !v1 {
+                            b.skip(2);
+                        }
                         let last = b.get1();
                         run = b.get(6) as i32;
                         level = i32::from(b.get(8) as u8 as i8);

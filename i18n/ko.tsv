@@ -8,6 +8,10 @@
 # spelling. Hangul is drawn with an installed system font (Noto Sans CJK KR,
 # NanumGothic…, see cjk.rs); native-speaker review welcome.
 
+	Inner/Outer Matte	내부/외부 매트
+	Inner Matte	내부 매트
+	Outer Matte	외부 매트
+	Sample Radius	샘플 반경
 	   Angle	   각도
 	   Blur	   흐림
 	   Corner Radius	   모서리 반경
@@ -5195,6 +5199,8 @@
 	{count} segments written and verified	기록 및 검증한 세그먼트: {count}
 	{count} subclips made from the segments	세그먼트에서 만든 서브클립: {count}
 	{name} ({frames} frames)	{name}({frames} 프레임)
+	Difference Matte	차이 매트
+	Clean Plate	클린 플레이트
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, 스테레오 1비트 DSD, 2.8224 MHz (SACD 레이트)
@@ -5262,3 +5268,588 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	레시피
+	Opening	오프닝
+	Outro	아웃트로
+	Transition	전환
+	Typography	타이포그래피
+	Camera	카메라
+	Rhythm	리듬
+	Interaction	상호작용
+	UI entrance	UI 등장
+	Data	데이터
+	Position X	위치 X
+	Position Y	위치 Y
+	Scale width	크기 너비
+	Scale height	크기 높이
+	Draft	초안
+	In review	검토 중
+	Approved	승인됨
+	Nothing to preview	미리 볼 항목이 없습니다
+	No recipe folder	레시피 폴더 없음
+	Open folder…	폴더 열기…
+	Search recipes	레시피 검색
+	Apply to selected clips	선택한 클립에 적용
+	{n} recipes loaded.	레시피 {n}개를 불러왔습니다.
+	{n} files were refused (first: {file}: {code}).	파일 {n}개가 거부되었습니다(첫 번째: {file}: {code}).
+	All categories	모든 카테고리
+	All tags	모든 태그
+	{shown} of {total} recipes	레시피 {total}개 중 {shown}개
+	Select a recipe	레시피를 선택하세요
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	이 레시피는 클립 {n}개를 다음 순서로 애니메이션합니다: {names}. 그만큼의 클립을 선택하세요.
+	The source text is valid; this is its preview. Apply uses the library recipe.	소스 텍스트가 올바릅니다. 이것은 그 미리 보기입니다. 적용은 라이브러리의 레시피를 사용합니다.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	시스템 설정(root)
+	System Settings (root)…	시스템 설정(root)…
+	GPU access	GPU 접근
+	VA-API drivers	VA-API 드라이버
+	NPU driver	NPU 드라이버
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	모든 GPU 및 NPU 장치 노드를 열 수 있는지 여부입니다. 수정하면 없는 그룹(render, video)에 추가되며, 그 후 로그아웃했다가 다시 로그인해야 합니다.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 및 AMD GPU의 하드웨어 영상 디코딩 드라이버(Ubuntu 패키지)입니다. NVDEC로 디코딩하는 NVIDIA에서는 필요 없습니다.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU의 커널 모듈과 펌웨어가 있는지 여부입니다. 확인만 합니다: CFA4가 설치할 항목을 알려 줍니다.
+	Not needed	필요 없음
+	Waiting for logout	로그아웃 대기 중
+	Undo: {command}	실행 취소: {command}
+	The engine sent no plan.	엔진이 계획을 보내지 않았습니다.
+	Plan failed: {error}	계획 실패: {error}
+	Waiting for the administrator password…	관리자 암호를 기다리는 중…
+	Done.	완료했습니다.
+	Log out and in again for the change to take effect.	변경 사항을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	Cancelled: nothing was changed.	취소됨: 아무것도 변경되지 않았습니다.
+	Failed: {error}	실패: {error}
+	Rolled back: {steps}	되돌림: {steps}
+	unknown error	알 수 없는 오류
+	The actions here ask for an administrator password and change the system outside CFA4.	여기의 작업은 관리자 암호를 요청하며 CFA4 밖에서 시스템을 변경합니다.
+	Check All	모두 확인
+	Check failed: {error}	확인 실패: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	이 빌드에서는 변경할 수 없습니다(없음: {missing}). 확인은 계속 실행됩니다.
+	Components	구성 요소
+	Log	로그
+	No system change was made by CFA4 yet.	CFA4가 아직 시스템을 변경하지 않았습니다.
+	State: {state}	상태: {state}
+	Plan…	계획…
+	Run Undo…	실행 취소 실행…
+	Apply…	적용…
+	Undo…	실행 취소…
+	Undo plan	실행 취소 계획
+	Plan	계획
+	Nothing to do.	할 일이 없습니다.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU 또는 NPU에 그룹이나 드라이버가 필요합니다: 시스템 설정(root) 열기…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API 드라이버를 설치하거나 GPU 접근을 고치십시오: 시스템 설정(root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU 또는 NPU를 열 수 없습니다: 그룹 멤버십이 없습니다(시스템 설정(root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4는 GPU 제조사 드라이버를 설치하지 않습니다. 그룹 멤버십과 VA-API 드라이버는 시스템 설정(root)에서 고칩니다.
+	CPU	CPU
+	Decoded frames: {budget}	디코딩된 프레임: {budget}
+	Diagnostics	진단
+	Drivers	드라이버
+	Every job runs here	모든 작업이 여기서 실행됨
+	Hardware Overview…	하드웨어 개요…
+	Kernel driver: {driver}	커널 드라이버: {driver}
+	Log out and in again for the GPU group to take effect.	GPU 그룹을 적용하려면 로그아웃했다가 다시 로그인하십시오.
+	No GPU or NPU: everything runs on the CPU.	GPU나 NPU가 없습니다: 모든 작업이 CPU에서 실행됩니다.
+	No audio output: playback is silent.	오디오 출력이 없습니다: 재생 시 소리가 나지 않습니다.
+	No component.	구성 요소가 없습니다.
+	No control surface connected.	연결된 컨트롤 서피스가 없습니다.
+	No device found.	장치를 찾지 못했습니다.
+	No hardware decoder ({reason}).	하드웨어 디코더가 없습니다({reason}).
+	No kernel driver is bound to this device.	이 장치에 연결된 커널 드라이버가 없습니다.
+	Nothing to report.	보고할 내용이 없습니다.
+	Open…	열기…
+	Overview	개요
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	읽기 전용: 이 컴퓨터의 하드웨어 상태를 한눈에 보여 줍니다. 각 행은 해당 페이지를 엽니다.
+	Software decoding only	소프트웨어 디코딩만
+	The processor	프로세서
+	{count} device(s) connected	장치 {count}개 연결됨
+	{gpus} GPU, {npus} NPU	GPU {gpus}개, NPU {npus}개
+	{outputs} output(s), {inputs} input(s)	출력 {outputs}개, 입력 {inputs}개
+	no driver	드라이버 없음
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	모니터 1픽셀 = 디스플레이 {n}픽셀
+	Auto-save	자동 저장
+	CFA4 keeps none of its files here.	CFA4는 여기에 파일을 저장하지 않습니다.
+	CFA4 warns below {size} free.	여유 공간이 {size} 미만이면 CFA4가 경고합니다.
+	CFA4's own display settings are on the Color page.	CFA4 자체 디스플레이 설정은 색상 페이지에 있습니다.
+	Color management	색상 관리
+	Display {n}	디스플레이 {n}
+	Displays	디스플레이
+	Displays…	디스플레이…
+	File system	파일 시스템
+	Free	여유
+	Full-screen playback	전체 화면 재생
+	Low on space: {free} free on {root}.	공간 부족: {root}의 여유 공간 {free}.
+	Manufacturer	제조사
+	Media cache	미디어 캐시
+	Media cache database	미디어 캐시 데이터베이스
+	Monitor pixels	모니터 픽셀
+	Mount point	마운트 지점
+	No file system found.	파일 시스템을 찾을 수 없습니다.
+	Not known	알 수 없음
+	Open project	열린 프로젝트
+	Physical size	물리적 크기
+	Pixel density	픽셀 밀도
+	Primary	기본
+	Read-only	읽기 전용
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	읽기 전용: 시스템이 보고한 디스플레이입니다. CFA4는 여기서 디스플레이 설정을 변경하지 않습니다.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	읽기 전용: 마운트된 파일 시스템과 CFA4가 파일을 두는 위치입니다. CFA4는 여기서 디스크를 변경하지 않습니다.
+	Reading the displays failed: {error}	디스플레이를 읽지 못했습니다: {error}
+	Reading the mounted file systems failed: {error}	마운트된 파일 시스템을 읽지 못했습니다: {error}
+	Refresh rate	주사율
+	Resolution	해상도
+	Serial number	일련번호
+	Smaller than {w} × {h}	{w} × {h}보다 작음
+	Storage Devices	저장 장치
+	Storage Devices…	저장 장치…
+	Suitable	적합
+	The display is gone.	디스플레이가 더 이상 연결되어 있지 않습니다.
+	The file system is gone.	파일 시스템이 더 이상 마운트되어 있지 않습니다.
+	The media cache disk is read-only.	미디어 캐시 디스크가 읽기 전용입니다.
+	The system reports no display.	시스템이 디스플레이를 보고하지 않습니다.
+	This file system is read-only: CFA4 cannot write its files here.	이 파일 시스템은 읽기 전용입니다: CFA4가 여기에 파일을 쓸 수 없습니다.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	미디어 캐시의 위치와 최대 크기는 미디어 캐시 페이지에서 설정합니다.
+	read-only	읽기 전용
+	{count} display(s) found	디스플레이 {count}개 발견
+	{count} display(s), primary: {name}	디스플레이 {count}개, 기본: {name}
+	{count} file system(s)	파일 시스템 {count}개
+	{count} file system(s) found	파일 시스템 {count}개 발견
+	{free} free on the media cache disk	미디어 캐시 디스크 여유 공간 {free}
+	{size} free	여유 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	자동: 창이 있는 디스플레이. 연결되지 않은 디스플레이는 자동으로 간주합니다.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	자동: {gb} GB 또는 디스크의 {percent}% 중 큰 값.
+	Full-screen playback display:	전체 화면 재생 디스플레이:
+	Warn when free space is below:	여유 공간이 다음보다 적으면 경고:
+	{name} (not connected)	{name} (연결 안 됨)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	후면
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4는 아직 카메라에서 녹화하지 않습니다. 녹화는 Live Studio와 함께 제공됩니다.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4는 스스로 아무것도 가져오지 않습니다. 미디어 브라우저에서 클립을 선택하세요.
+	Camera clips (CLIP)	카메라 클립 (CLIP)
+	Camera folders	카메라 폴더
+	Cameras & Card Readers	카메라 및 카드 리더
+	Cameras & Card Readers…	카메라 및 카드 리더…
+	External	외장
+	Front	전면
+	No camera, capture card or camera card found.	카메라, 캡처 카드 또는 카메라 카드를 찾을 수 없습니다.
+	Open in Media Browser	미디어 브라우저에서 열기
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	사진 및 비디오 카메라 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	읽기 전용: 시스템이 보고한 카메라와 캡처 카드, 연결된 카메라 카드입니다. CFA4는 여기서 카메라를 열지 않습니다.
+	Reading the cameras failed: {error}	카메라를 읽지 못했습니다: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	장치가 더 이상 연결되어 있지 않습니다.
+	The system reports no format.	시스템이 형식을 보고하지 않습니다.
+	{cameras} camera(s), {cards} camera card(s)	카메라 {cameras}대, 카메라 카드 {cards}개
+	{cameras} camera(s), {cards} camera card(s) found	카메라 {cameras}대, 카메라 카드 {cards}개 발견
+	{cards} camera card(s) found	카메라 카드 {cards}개 발견
+	{count} clip or photo file(s), {size}	클립 또는 사진 파일 {count}개, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	에어브러시
+	Buttons	버튼
+	Drawing Tablets	드로잉 태블릿
+	Drawing Tablets…	드로잉 태블릿…
+	Eraser	지우개
+	Hover	호버
+	Jog/shuttle (HID)	조그/셔틀 (HID)
+	MIDI & Control Devices	MIDI 및 컨트롤 장치
+	MIDI & Control Devices…	MIDI 및 컨트롤 장치…
+	MIDI Timecode input	MIDI 타임코드 입력
+	MIDI Timecode output	MIDI 타임코드 출력
+	MIDI controller	MIDI 컨트롤러
+	No MIDI or control device found.	MIDI 또는 컨트롤 장치를 찾을 수 없습니다.
+	No drawing tablet found.	드로잉 태블릿을 찾을 수 없습니다.
+	Pen	펜
+	Pressure	압력
+	Puck (tablet mouse)	퍽 (태블릿 마우스)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	읽기 전용: CFA4가 찾은 MIDI 컨트롤러, 조그/셔틀 장치, MIDI 타임코드 포트입니다. 설정은 컨트롤 서피스 및 타임코드 동기화 페이지에서 합니다.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	읽기 전용: 시스템이 보고한 펜, 에어브러시, 태블릿 퍽입니다. Wayland에서는 펜이 처음 닿은 뒤에야 태블릿이 나타나기도 합니다.
+	Reading the input devices failed: {error}	입력 장치를 읽지 못했습니다: {error}
+	Receives	수신
+	Seat	시트
+	Sends	송신
+	System ID	시스템 ID
+	Tangential pressure	접선 압력
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	압력 곡선과 펜 버튼은 시스템 설정입니다. 아직 펜을 쓰는 CFA4 기능이 없으므로 여기서 설정할 것이 없습니다.
+	This device is set up on its own page.	이 장치는 자체 페이지에서 설정합니다.
+	Tilt (X/Y)	기울기 (X/Y)
+	Timecode Sync…	타임코드 동기화…
+	USB ID	USB ID
+	{count} control device(s) found	컨트롤 장치 {count}개 발견
+	{count} tablet device(s)	태블릿 장치 {count}개
+	{count} tablet device(s) found	태블릿 장치 {count}개 발견
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	카메라 카드가 삽입됨: {name}
+	Nothing	아무 것도 안 함
+	Notify	알림
+	Open the Media Browser	미디어 브라우저 열기
+	When a camera card is inserted:	카메라 카드를 삽입하면:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	파일로 사용 가능
+	No access	접근 권한 없음
+	No access to {name}	{name}에 대한 접근 권한 없음
+	Product	제품
+	Protocol	프로토콜
+	Reading the USB devices failed: {error}	USB 장치를 읽지 못했습니다: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	시스템이 파일로 마운트하지 않았습니다. GNOME 기반 데스크톱에서는 파일 관리자를 열면 마운트됩니다.
+	USB camera / phone (PTP/MTP)	USB 카메라 / 휴대폰 (PTP/MTP)
+	USB device {id}	USB 장치 {id}
+	USB ids	USB ID
+	User access	사용자 접근 권한
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node}에 대한 접근 권한이 없습니다. 이를 부여하는 udev 규칙은 배포판의 {package} 패키지에 포함되어 있습니다. 설치한 후 장치를 뽑았다가 다시 연결하세요.
+	{count} USB camera(s) or phone(s) found	USB 카메라 또는 휴대폰 {count}대를 찾았습니다
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	사용자 보고에 따른 것이며, 이 카드 자체의 측정은 아닙니다.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4는 이것을 설치하지 않습니다. 부팅을 변경하는 NVIDIA 전용 GPL-2.0-only 커널 모듈입니다.
+	Experimental	실험적
+	GPU Unlock (information)	GPU Unlock (정보)
+	GPU Unlock datasheet on System Settings (root)…	시스템 설정(root)의 GPU Unlock 데이터시트…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	하드웨어에서 차단됨
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	노트북 GPU: 유휴 상태에서 GPU 전원이 꺼지면 잠금 해제가 사라질 수 있습니다.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU를 찾을 수 없습니다.
+	Not supported	지원되지 않음
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	어떤 업스트림 목록에도 없습니다. 전문가용 카드(RTX A 시리즈, 데이터센터)는 이미 전체 텐서 속도로 동작하므로 해제할 것이 없습니다.
+	Partly works, not installable	일부 동작, 설치 불가
+	Reported	보고됨
+	Snapshot of {date}: {sources}	{date} 스냅샷: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	출처: {project} {version}, 커밋 {commit}, 라이선스 {license}
+	The module accepts this card, but there is no measurement or report.	모듈이 이 카드를 받아들이지만 측정이나 보고가 없습니다.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	업스트림은 자체 스위치({switch})와 카드의 정확한 PCI 주소를 지정할 때만 허용합니다.
+	The upstream measured this exact card, stock and unlocked.	업스트림이 바로 이 카드를 기본 상태와 해제 상태로 측정했습니다.
+	Untested	테스트되지 않음
+	Upstream installation guides:	업스트림 설치 안내:
+	Upstream measurement	업스트림 측정
+	Watch list (not installable):	관심 목록(설치 불가):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	채널 구성
+	Default Input {name} is not connected: recording from the system default.	기본 입력 {name}이(가) 연결되어 있지 않습니다: 시스템 기본값에서 녹음합니다.
+	Input	입력
+	Input level: peak {peak}, RMS {rms}	입력 레벨: 피크 {peak}, RMS {rms}
+	Last detected: {time}	마지막 감지: {time}
+	Measuring {name} for 3 seconds…	{name}을(를) 3초 동안 측정하는 중…
+	More than two output channels	출력 채널 2개 초과
+	No audio device found: playback is silent.	오디오 장치를 찾을 수 없습니다: 재생이 무음입니다.
+	No connected device to test.	테스트할 연결된 장치가 없습니다.
+	None found	찾을 수 없음
+	Not connected now. The setting is kept; the system default plays until it is back.	현재 연결되어 있지 않습니다. 설정은 유지되며, 돌아올 때까지 시스템 기본값이 재생됩니다.
+	Playback at 48 kHz, stereo, float	48 kHz, 스테레오, 부동소수점 재생
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	재생은 미디어의 샘플 레이트로 진행되며, 버퍼는 사운드 서버를 따릅니다.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name}에서 −18 dBFS의 1 kHz 톤: 왼쪽은 출력 {l}, 다음 오른쪽은 출력 {r}.
+	Preferred format	선호 형식
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio 대체 (여기서는 PipeWire를 시작할 수 없음)
+	Reading the audio devices failed: {error}	오디오 장치를 읽지 못했습니다: {error}
+	Recording	녹음
+	Sample formats	샘플 형식
+	Sample rate	샘플 레이트
+	Sound server: {server}	사운드 서버: {server}
+	Stop playback to test a device.	장치를 테스트하려면 재생을 중지하세요.
+	Test Audio Device	오디오 장치 테스트
+	The device could not be opened.	장치를 열 수 없습니다.
+	The device does not record float samples.	장치가 부동소수점 샘플을 녹음하지 않습니다.
+	The device does not take 48 kHz float.	장치가 48 kHz 부동소수점을 받지 않습니다.
+	The test failed: {error}	테스트 실패: {error}
+	offline	연결 안 됨
+	system default	시스템 기본값
+	used by CFA4	CFA4에서 사용 중
+	{name} is not connected: the system default is used.	{name}이(가) 연결되어 있지 않습니다: 시스템 기본값을 사용합니다.
+	{outputs} output(s), {inputs} input(s) found	출력 {outputs}개, 입력 {inputs}개 발견
+# CFA4-SETTINGS-HW-008 N
+	Available	사용 가능
+	Compressed RAM (zram)	압축 RAM (zram)
+	Could not be read	읽을 수 없음
+	Decoded frames held by CFA4	CFA4가 보관 중인 디코딩된 프레임
+	Memory limit (control group)	메모리 제한 (컨트롤 그룹)
+	Reading the memory failed: {error}	메모리를 읽지 못했습니다: {error}
+	System memory	시스템 메모리
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	프레임 캐시({budget})가 CFA4 컨트롤 그룹의 메모리 제한({limit})보다 큽니다.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	프레임 캐시({budget})가 사용 가능한 메모리({available})의 절반을 넘습니다.
+	Total	합계
+	{free} free of {total}	{total} 중 {free} 여유
+	{stored} stored	{stored} 저장됨
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}, 사용 가능 {available}, 프레임 캐시 {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 에셋
+	3D Assets…	3D 에셋…
+	3D Tools	3D 도구
+	Route:	경로:
+	Check Files	파일 확인
+	Relink…	다시 연결…
+	Import 3D Asset	3D 에셋 가져오기
+	Relink 3D Asset	3D 에셋 다시 연결
+	Up to date	최신 상태
+	Changed since import	가져온 후 변경됨
+	File not found	파일을 찾을 수 없음
+	A dependency is missing	종속 항목이 없음
+	Path not allowed	허용되지 않는 경로
+	Cannot be read	읽을 수 없음
+	missing	없음
+	The 3D asset was removed.	3D 에셋을 제거했습니다.
+	The 3D asset was imported.	3D 에셋을 가져왔습니다.
+	Clip Black	블랙 클립
+	Clip White	화이트 클립
+	Foreground Level	전경 레벨
+	Foreground Recovery	전경 복원
+	Spill Compensation	스필 보정
+	Translucent Screen Key	반투명 스크린 키
+	Proxy and Preview	프록시 및 미리보기
+	Transcoding	트랜스코딩
+	New projects start with proxy creation on import	새 프로젝트는 가져올 때 프록시를 만듭니다
+	Proxy preset	프록시 프리셋
+	Make proxies only of clips wider than	다음 너비보다 넓은 클립만 프록시 만들기
+	Proxy folder	프록시 폴더
+	Look for the proxies a camera wrote when importing	가져올 때 카메라가 기록한 프록시 찾기
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	빈 폴더는 미디어 옆의 Proxies 폴더를 뜻합니다. 프록시를 켜는 스위치는 미디어 페이지에 있습니다. 기존 프로젝트는 수집 설정을 유지합니다.
+	Transcode preset	트랜스코딩 프리셋
+	Offer a transcode for files only a supplementary backend opens	보조 백엔드만 열 수 있는 파일에 트랜스코딩 제안
+	Use the transcoded file in the project (the original stays on disk)	프로젝트에서 트랜스코딩된 파일 사용 (원본은 디스크에 남음)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4는 스스로 트랜스코딩하지 않습니다. 제안은 무시할 수 있는 한 줄입니다.
+	Transcode…	트랜스코드…
+	Interface	인터페이스
+	Simple	간단
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	간단 모드는 프로젝트 패널, 모니터, 타임라인만 표시합니다. 다른 패널은 창 메뉴에 남아 있고 모든 메뉴와 명령은 전체 모드와 같이 작동합니다.
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: 위 파일은 왼쪽 눈이고, 오른쪽 눈은 두 번째 파일입니다
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	오디오 채널
+	Choose the film folder, the projector certificate and the KDM folder.	영화 폴더, 영사기 인증서, KDM 폴더를 선택하세요.
+	Choose the location and the film name.	위치와 영화 이름을 선택하세요.
+	Choose the right-eye file.	오른쪽 눈 파일을 선택하세요.
+	Choose the video file.	비디오 파일을 선택하세요.
+	Cinema	영화관
+	Create KDM	KDM 만들기
+	Create KDM…	KDM 만들기…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP 엔진
+	DCP made: {path}	DCP를 만들었습니다: {path}
+	DCP standard	DCP 표준
+	DCP with DCP-o-matic	DCP-o-matic으로 DCP 만들기
+	DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	DCP-o-matic film folder	DCP-o-matic 영화 폴더
+	DCP-o-matic status is not known yet.	DCP-o-matic 상태를 아직 알 수 없습니다.
+	Disk space needed: about {size} (intermediate master and DCP)	필요한 디스크 공간: 약 {size}(중간 마스터와 DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCP 암호화(재생하려면 KDM이 필요합니다)
+	Film name	영화 이름
+	Formulation	공식화
+	Frame rate	프레임 속도
+	From the content	콘텐츠에서
+	Interop is the older packaging some cinema servers still need	Interop는 일부 영화관 서버가 아직 필요로 하는 이전 패키징 방식입니다
+	KDM folder	KDM 폴더
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic 영화 폴더를 보관하세요. 콘텐츠 키는 그곳에만 있으며 모든 KDM이 그곳에서 만들어집니다.
+	Looked in: {dir}	검색한 위치: {dir}
+	Make DCP	DCP 만들기
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	중간 마스터와 DCP를 위한 디스크 공간이 부족합니다.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	선택 사항: .srt, .ssa, .ass 또는 DCP 자막 .xml
+	Optional: certificate files, separated by ;	선택 사항: 인증서 파일, ;로 구분
+	Projector certificate	영사기 인증서
+	Publish	게시
+	Right eye	오른쪽 눈
+	Starting DCP-o-matic…	DCP-o-matic을 시작하는 중…
+	The DCP is made by DCP-o-matic	DCP는 DCP-o-matic이 만듭니다
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4와 함께 제공되는 DCP-o-matic에는 KDM 도구가 없습니다.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4와 함께 제공되는 DCP-o-matic이 없거나 손상되었습니다.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	콘텐츠 키는 영화 폴더에 남으며 CFA4는 이를 복사하거나 표시하지 않습니다.
+	The engine did not start a job.	엔진이 작업을 시작하지 않았습니다.
+	The film name; the DCP folder gets its ISDCF name	영화 이름. DCP 폴더에는 ISDCF 이름이 붙습니다
+	This engine has no DCP-o-matic support.	이 엔진은 DCP-o-matic을 지원하지 않습니다.
+	Trusted devices	신뢰할 수 있는 장치
+	Turn off forensic marking of the picture	화면의 포렌식 마킹 끄기
+	Turn off forensic marking of the sound	소리의 포렌식 마킹 끄기
+	Valid for	유효 기간
+	Valid from	유효 시작
+	Valid from now	지금부터 유효
+	Video bit rate	비디오 비트 전송률
+	Video file	비디오 파일
+	Video files	비디오 파일
+	hours	시간
+	not enough	부족
+	weeks	주
+	years	년
+	{count} KDMs made	KDM {count}개를 만들었습니다
+	Cinema screen	상영관
+	The 3D asset was relinked.	3D 에셋을 다시 연결했습니다.
+	All files are as imported.	모든 파일이 가져온 상태와 같습니다.
+	Some files changed or are missing.	일부 파일이 변경되었거나 없습니다.
+	Files the asset needs:	에셋에 필요한 파일:
+	Not carried over from the file:	파일에서 가져오지 않은 항목:
+	A: external EXR exchange	A: 외부 EXR 교환
+	B: native import	B: 기본 가져오기
+	H.264 (full size)	H.264 (원본 크기)
+	H.264, ¼ size	H.264, ¼ 크기
+	H.264, ½ size	H.264, ½ 크기
+	ProRes 422 HQ (full size)	ProRes 422 HQ (원본 크기)
+	ProRes 422 LT (full size)	ProRes 422 LT (원본 크기)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 크기
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 크기
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 크기
+# F10-C17: credits template browser (kinds, genres)
+	Action	액션
+	Add Genre…	장르 추가…
+	Add…	추가…
+	All genres	모든 장르
+	All kinds	모든 종류
+	Animated Text	애니메이션 텍스트
+	Browse the credits and graphics templates by kind and genre, with a picture of each	크레딧 및 그래픽 템플릿을 종류와 장르별로 둘러보기(각각의 미리보기 포함)
+	Cast Introductions	등장인물 소개
+	Chapter Titles	챕터 제목
+	Classic Credits	클래식 크레딧
+	Comedy	코미디
+	Credits template (*.cfa4credtpl)	크레딧 템플릿 (*.cfa4credtpl)
+	Dance	댄스 영화
+	Documentary	다큐멘터리
+	Documentary Titles	다큐멘터리 제목
+	Drama	드라마
+	Everywhere	모든 위치
+	Family and Children	가족 및 어린이
+	Fantasy	판타지
+	Film Endings	영화 엔딩
+	Film Openings	영화 오프닝
+	Genre	장르
+	Genres	장르
+	Genres: {genres}	장르: {genres}
+	Genres…	장르…
+	Graphics template (*.fcgt)	그래픽 템플릿 (*.fcgt)
+	Graphics templates inside: {names}	포함된 그래픽 템플릿: {names}
+	Graphics templates too	그래픽 템플릿도 표시
+	Hide	숨기기
+	Historical and Costume	역사 및 시대극
+	Horror	공포
+	Live Show and Broadcast	생방송 및 중계
+	Made for	용도
+	Made for: {kinds}	용도: {kinds}
+	Music and Musical	음악 및 뮤지컬
+	My templates	내 템플릿
+	Name of the genre:	장르 이름:
+	News	뉴스
+	No template matches.	일치하는 템플릿이 없습니다.
+	Parody	패러디
+	Reality Show	리얼리티 쇼
+	Rename Genre…	장르 이름 바꾸기…
+	Rolling Credits	롤링 크레딧
+	Romance	로맨스
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	종류와 장르를 포함해 새 이름으로 사본 저장. 기본 제공 템플릿은 그대로 유지됩니다
+	Save as…	다른 이름으로 저장…
+	Save in	저장 위치
+	Science Fiction	SF
+	Short and Festival Film	단편 및 영화제 출품작
+	Show and Broadcast Graphics	프로그램 및 방송 그래픽
+	Templates…	템플릿…
+	This project	이 프로젝트
+	Thriller and Crime	스릴러 및 범죄
+	Use this template in the Credits window (a graphics template is placed at the playhead)	이 템플릿을 크레딧 창에서 사용(그래픽 템플릿은 재생 헤드 위치에 배치됨)
+	War	전쟁
+	Western	서부극
+	{name} (graphics template)	{name}(그래픽 템플릿)
+	{name} (hidden)	{name}(숨김)
+	Edge Contrast	가장자리 대비
+	Matte Refine	매트 다듬기
+	Refine Amount	다듬기 양
+	Refine Detail	다듬기 디테일
+	Refine Radius	다듬기 반경
+# F10-C18: text warp and glow
+	Arc	호
+	Glow Blur	광선 흐림
+	Glow Opacity	광선 불투명도
+	Glow Size	광선 크기
+	Perspective Distance	원근 거리
+	Perspective Tilt	원근 기울기
+	Perspective Turn	원근 회전
+	Text Warp	텍스트 왜곡
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	화질 튜닝
+	Lookahead	룩어헤드
+	Unidirectional B-frames	단방향 B 프레임
+	High quality	고화질
+	Ultra high quality	초고화질
+	Headphone monitor	헤드폰 모니터
+	Monitor	모니터
+	Speakers (stereo)	스피커(스테레오)
+	Headphones (binaural)	헤드폰(바이노럴)
+	HRTF set (builtin or a .maudhrtf file)	HRTF 세트(내장 또는 .maudhrtf 파일)
+	Room	룸
+	LFE level cut	LFE 감쇠
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	아래에서 위
+	From Center	가운데에서
+	Invert Mask	마스크 반전
+	Mask and Reveal	마스크 및 드러내기
+	Mask with Layer	레이어로 마스크
+	Reveal	드러내기
+	Reveal Progress	드러내기 진행 상황
+	Reveal Softness	드러내기 부드러움
+	Right to Left	오른쪽에서 왼쪽
+	Top to Bottom	위에서 아래
+	Expr	수식
+	Save Expression	수식 저장
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(꺼짐)
+	All mice	모든 마우스
+	Calibrate left/right	왼쪽/오른쪽 보정
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	보정: 선택한 마우스에서 왼쪽 버튼, 이어서 오른쪽 버튼을 누른 다음 중지를 누르세요.
+	Evdev devices	evdev 장치
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev는 여기서 켠 장치만, CFA4 창이 활성 상태일 때만 읽습니다.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak에 입력 장치 접근 권한이 없습니다: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 이상).
+	Left/right swap	왼쪽/오른쪽 바꾸기
+	Middle-button emulation is on for this mouse.	이 마우스는 가운데 버튼 에뮬레이션이 켜져 있습니다.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	이 장치를 읽을 권한이 없습니다: CFA4의 udev 규칙(uaccess)을 설치하고 장치를 다시 연결하세요.
+	Not swapped	바꾸지 않음
+	Old single-device setting (read-only): {device}	이전 단일 장치 설정(읽기 전용): {device}
+	Refresh devices	장치 새로 고침
+	Swapped	바뀜
+	Take over	이어받기
+	The device list is not available.	장치 목록을 사용할 수 없습니다.
+	The same device in another port? It was {device}.	다른 포트에 연결된 같은 장치인가요? 이전에는 {device}였습니다.
+	The two paths would give different roles.	두 경로가 서로 다른 역할을 줍니다.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	이 장치는 키보드로도 인식되며 키 입력을 보낼 수 있습니다. CFA4는 학습한 버튼 코드만 처리하지만 시스템 권한은 장치 전체에 적용됩니다.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	연결된 두 마우스가 같은 Qt 버튼 {code}을(를) 짝지었습니다. 한 창에서는 그 Qt 사본을 구별할 수 없습니다.
+	keyboard interface	키보드 인터페이스
+	mouse	마우스
+	unplugged	연결 안 됨
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	포인터 아래에 키프레임이 없습니다
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	포인터 아래에 이동할 대상이 없습니다
+	No effect under the pointer	포인터 아래에 효과가 없습니다
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	포인터 아래에 프로젝트 항목이 없습니다
+# F10-C18c: character animation
+	Animate	애니메이션
+	Backward	역방향
+	Character Animation	문자 애니메이션
+	Forward	정방향
+	Letters	글자
+	Lines	줄
+	Overlap	겹침
+	Start Offset	시작 오프셋
+	Start Opacity	시작 불투명도
+	Start Rotation	시작 회전
+	Start Scale	시작 비율
+	Words	단어
+	Binaural stereo (for headphones)	바이노럴 스테레오(헤드폰용)
+	Quick Clip	빠른 클립
+	QuickClip	빠른 클립
+	Open in Quick Clip	빠른 클립에서 열기
+	Open in Quick Mode	빠른 모드로 열기
+	Open in Full Editor	전체 편집기에서 열기
+	Drag video files here, or click Open	비디오 파일을 여기로 끌어오거나 열기…를 클릭하세요
+	Cut at Playhead	재생 헤드에서 자르기
+	Move Earlier	앞으로 이동
+	Move Later	뒤로 이동
+	Check and Export…	검사 후 내보내기…
+	Comes in a later version of the quick mode	빠른 모드의 이후 버전에서 제공 예정
+	No problems found.	문제가 없습니다.
+	{count} problems marked on the timeline.	타임라인에 문제 {count}개를 표시했습니다.
+	No quick clip yet	아직 빠른 클립이 없습니다
+	Move the playhead over a clip to cut it	자르려면 재생 헤드를 클립 위에 두세요
+	Some files were not imported: {errors}	일부 파일을 가져오지 못했습니다: {errors}

@@ -77,6 +77,19 @@ fi
 if has restricted; then
   check_ffmpeg_build "$ffmpeg_build-restricted" " --restricted"
 fi
+# CFA4's DCP-o-matic (plan CFA4-DCPOMATIC-001 D9) ships in the .deb only; built beforehand by
+# scripts/dev/build-dcpomatic.sh for /usr/lib/cfa4/dcpomatic (never here), staged by
+# packaging/linux/stage-dcpomatic.sh, which checks the rest.
+if has deb; then
+  dcpomatic_build="${CFA4_DCPOMATIC_BUILD:-/opt/cfa4/dcpomatic-build}"
+  check_command git
+  check_command strings
+  if [[ -x "$dcpomatic_build/prefix/bin/dcpomatic2_cli" && "$(cat "$dcpomatic_build/.mode" 2>/dev/null)" == "/usr/lib/cfa4/dcpomatic ffmpeg=/opt/cfa4/ffmpeg-$CFA4_FFMPEG_VERSION" ]]; then
+    echo "OK: DCP-o-matic build $dcpomatic_build"
+  else
+    fail "DCP-o-matic build for /usr/lib/cfa4/dcpomatic missing in $dcpomatic_build (DCPOM_DIR=$dcpomatic_build DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic scripts/dev/build-dcpomatic.sh)"
+  fi
+fi
 if has deb || has restricted; then
   # Only the pinned nfpm (packaging/linux/nfpm.lock): hash first, then version.
   if nfpm_path="$(bash "$ROOT/packaging/linux/check-nfpm.sh")"; then
@@ -139,10 +152,10 @@ if has appimage || has flatpak; then
     fail "CFA4_PYSIDE6_WHEELS must name a local wheelhouse with the pinned PySide6 6.12 wheels"
   else
     for wheel in pyside6_essentials pyside6_addons shiboken6; do
-      if compgen -G "$wheels/$wheel-6.12.0-*manylinux*x86_64.whl" >/dev/null; then
+      if compgen -G "$wheels/$wheel-6.12.1-*manylinux*x86_64.whl" >/dev/null; then
         echo "OK: $wheel wheel"
       else
-        fail "$wheel-6.12.0 manylinux x86_64 wheel missing from $wheels"
+        fail "$wheel-6.12.1 manylinux x86_64 wheel missing from $wheels"
       fi
     done
   fi

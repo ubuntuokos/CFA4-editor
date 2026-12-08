@@ -155,7 +155,7 @@ fn import_root(s: &mut Session, root: &str, only_cpl: Option<&str>, bin: Option<
         return Err(EngineError::Other(format!("{root}: the package has no composition playlist")));
     }
     let root_name = Path::new(root).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "DCP".into());
-    s.edit_group(&format!("Import DCP {root_name}"), |s| {
+    s.edit_group_isolated(&format!("Import DCP {root_name}"), |s| {
         let mut sequences = Vec::new();
         let mut items: HashMap<String, ItemId> = HashMap::new();
         for (cpl_path, cpl) in &compositions {
@@ -236,7 +236,7 @@ fn import_composition(
             let what = format!("reel {} {}", ri + 1, a.element);
             match a.kind {
                 AssetKind::MainPicture | AssetKind::MainStereoscopicPicture | AssetKind::MainSound => {}
-                AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption => {}
+                AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle => {}
                 AssetKind::CompositionMetadata | AssetKind::MainMarkers => continue,
                 _ => {
                     warnings.push(format!("{what}: not placed (this import places picture, sound, subtitles and captions)"));
@@ -317,6 +317,7 @@ fn import_composition(
         let what = match kind {
             AssetKind::MainCaption => "captions",
             AssetKind::MainClosedCaption => "closed captions",
+            AssetKind::ClosedSubtitle => "closed subtitles",
             _ => "subtitles",
         };
         let track = match &language {
@@ -339,5 +340,5 @@ fn import_composition(
 }
 
 fn is_timed_text(kind: AssetKind) -> bool {
-    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption)
+    matches!(kind, AssetKind::MainSubtitle | AssetKind::MainCaption | AssetKind::MainClosedCaption | AssetKind::ClosedSubtitle)
 }

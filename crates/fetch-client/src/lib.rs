@@ -17,6 +17,9 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod oembed;
+pub mod policy;
+
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -86,13 +89,48 @@ pub struct FileSpec {
     pub size: u64,
 }
 
-/// What `cfa4-fetch` downloads: missing files of `files` into `dir`.
+/// The fixed `User-Agent` of every request `cfa4-fetch` makes (plan §5.2: no cookie, `Authorization`,
+/// `Referer` or other custom header).
+pub const USER_AGENT: &str = concat!("CFA4/", env!("CARGO_PKG_VERSION"));
+
+/// The most an oEmbed response may hold (bytes; plan §5.5).
+pub const MAX_OEMBED: u64 = 1 << 20;
+
+/// How long an oEmbed or probe request may take in all (plan §5.1 point 8).
+pub const QUERY_TIMEOUT: Duration = Duration::from_secs(60);
+
+/// What a [`Request`] asks for.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Kind {
+    /// Download `files` (the default, and the only kind before the external sources).
+    #[default]
+    Download,
+    /// `GET` the oEmbed address `url`; the answer is [`Event::OEmbed`].
+    OEmbed,
+    /// `HEAD` the address `url` (no body); the answer is [`Event::Probe`].
+    Probe,
+}
+
+/// What `cfa4-fetch` does: download the missing files of `files` into `dir`, or (for [`Kind::OEmbed`]
+/// and [`Kind::Probe`]) make one request to `url`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Request {
+    /// What is asked for; a request without it downloads.
+    #[serde(default)]
+    pub kind: Kind,
+    /// The address of an oEmbed or probe request (none for a download). It needs `allowed_hosts`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
     /// The target directory (absolute). It is created if needed and is the only place the
     /// downloader may write.
     pub dir: PathBuf,
     pub files: Vec<FileSpec>,
+    /// The hosts a provider descriptor allows (plan §5.2). When present, `cfa4-fetch` follows
+    /// [`policy::HostPolicy`] for every address, redirect and resolved IP; when absent (the model
+    /// downloads of the engine), only the `https://` rule applies, as before.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allowed_hosts: Option<Vec<String>>,
 }
 
 /// One line `cfa4-fetch` writes to its standard output.
@@ -106,7 +144,16 @@ pub enum Event {
     /// The downloader is checking the size and SHA-256 of a file already present (a sign of life
     /// while it reads a large file, before any download; it announces no partial file).
     Checking { file: String },
-    /// Every file is in place.
+    /// The normalised oEmbed answer ([`oembed::normalize`]): only the allowed fields, as text.
+    OEmbed { fields: std::collections::BTreeMap<String, String> },
+    /// The answer to a probe: the size and type the server announced.
+    Probe {
+        #[serde(rename = "contentLength")]
+        content_length: u64,
+        #[serde(rename = "contentType")]
+        content_type: String,
+    },
+    /// Every file is in place (or the oEmbed or probe answer was sent).
     Done,
     /// The download failed; nothing half-written is left in place of a file.
     Error { message: String },
@@ -159,8 +206,28 @@ impl Request {
         if self.total_size().is_none() {
             return Err("the file sizes add up to more than 2^64 bytes".into());
         }
+        let host_policy = match &self.allowed_hosts {
+            Some(hosts) => Some(policy::HostPolicy::new(hosts).map_err(|e| format!("allowed_hosts: {e}"))?),
+            None => None,
+        };
+        match self.kind {
+            Kind::Download if self.url.is_some() => return Err("a download names its files, not a url".into()),
+            Kind::Download => {}
+            Kind::OEmbed | Kind::Probe => {
+                let (Some(url), Some(p)) = (&self.url, &host_policy) else {
+                    return Err("an oEmbed or probe request needs a url and allowed_hosts".into());
+                };
+                if !self.files.is_empty() {
+                    return Err("an oEmbed or probe request has no files".into());
+                }
+                p.check_url(url).map_err(|e| format!("url: {e}"))?;
+            }
+        }
         let mut seen = std::collections::HashSet::new();
         for f in &self.files {
+            if let Some(p) = &host_policy {
+                p.check_url(&f.url).map_err(|e| format!("{}: {e}", f.name))?;
+            }
             if !valid_name(&f.name) {
                 return Err(format!("invalid file name: {:?}", f.name));
             }
@@ -290,7 +357,7 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
                 announce(req, &mut owned, &file);
                 last = (done, total, file);
             }
-            Ok(Ok(Event::Checking { .. })) => heard = Instant::now(),
+            Ok(Ok(Event::Checking { .. } | Event::OEmbed { .. } | Event::Probe { .. })) => heard = Instant::now(),
             Ok(Ok(Event::Done)) => {
                 outcome.get_or_insert(Ok(()));
                 ended.get_or_insert_with(Instant::now);
@@ -357,6 +424,102 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
             Err(FetchError::Failed(format!("the downloader stopped without finishing ({status})")))
         }
     }
+}
+
+/// The answer to an oEmbed or probe request.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Reply {
+    OEmbed(std::collections::BTreeMap<String, String>),
+    Probe { content_length: u64, content_type: String },
+}
+
+/// Run `program` on an oEmbed or probe request and return its single answer. The process is stopped
+/// when it has not answered within [`QUERY_TIMEOUT`]; `extra_args` are as for [`run`].
+pub fn query(program: &Path, extra_args: &[&str], req: &Request) -> Result<Reply, FetchError> {
+    query_with(program, extra_args, req, QUERY_TIMEOUT)
+}
+
+fn query_with(program: &Path, extra_args: &[&str], req: &Request, timeout: Duration) -> Result<Reply, FetchError> {
+    if req.kind == Kind::Download {
+        return Err(FetchError::Invalid("not an oEmbed or probe request".into()));
+    }
+    req.validate().map_err(FetchError::Invalid)?;
+    let body = serde_json::to_vec(req).map_err(|e| FetchError::Invalid(e.to_string()))?;
+    let mut child = Command::new(program)
+        .args(extra_args)
+        .args(["--tag", unique_tag().as_str()])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { FetchError::NotFound } else { FetchError::Io(e) })?;
+    let stop = |child: &mut std::process::Child| {
+        let _ = child.kill();
+        let _ = child.wait();
+    };
+    if let Some(mut stdin) = child.stdin.take() {
+        let writer = std::thread::Builder::new().name("cfa4-fetch-request".into()).spawn(move || {
+            let _ = stdin.write_all(&body);
+        });
+        if let Err(e) = writer {
+            stop(&mut child);
+            return Err(FetchError::Io(e));
+        }
+    }
+    let Some(stdout) = child.stdout.take() else {
+        stop(&mut child);
+        return Err(FetchError::Failed("no output from the downloader".into()));
+    };
+    let (tx, rx) = mpsc::sync_channel::<Result<Event, String>>(QUEUE);
+    let spawned = std::thread::Builder::new().name("cfa4-fetch-events".into()).spawn(move || {
+        let mut r = BufReader::new(stdout);
+        loop {
+            let mut line = Vec::new();
+            match (&mut r).take(MAX_LINE).read_until(b'\n', &mut line) {
+                Ok(0) => break,
+                Ok(_) if !line.ends_with(b"\n") && line.len() as u64 >= MAX_LINE => {
+                    let _ = tx.send(Err("an over-long line from the downloader".into()));
+                    break;
+                }
+                Ok(_) => {
+                    let text = String::from_utf8_lossy(&line);
+                    let text = text.trim();
+                    if !text.is_empty()
+                        && tx.send(serde_json::from_str::<Event>(text).map_err(|e| format!("unreadable line from the downloader: {e}"))).is_err()
+                    {
+                        break;
+                    }
+                }
+                Err(e) => {
+                    let _ = tx.send(Err(e.to_string()));
+                    break;
+                }
+            }
+        }
+    });
+    if let Err(e) = spawned {
+        stop(&mut child);
+        return Err(FetchError::Io(e));
+    }
+    let until = Instant::now() + timeout;
+    let mut reply: Option<Reply> = None;
+    let outcome = loop {
+        let Some(left) = until.checked_duration_since(Instant::now()) else {
+            break Err(FetchError::Failed(format!("no answer within {} s", timeout.as_secs())));
+        };
+        match rx.recv_timeout(left) {
+            Ok(Ok(Event::OEmbed { fields })) => reply = Some(Reply::OEmbed(fields)),
+            Ok(Ok(Event::Probe { content_length, content_type })) => reply = Some(Reply::Probe { content_length, content_type }),
+            Ok(Ok(Event::Done)) => break reply.take().ok_or_else(|| FetchError::Failed("the downloader sent no answer".into())),
+            Ok(Ok(Event::Error { message })) => break Err(FetchError::Failed(message)),
+            Ok(Ok(Event::Progress { .. } | Event::Checking { .. })) => {}
+            Ok(Err(e)) => break Err(FetchError::Failed(e)),
+            Err(mpsc::RecvTimeoutError::Timeout) => {}
+            Err(mpsc::RecvTimeoutError::Disconnected) => break Err(FetchError::Failed("the downloader stopped without answering".into())),
+        }
+    };
+    stop(&mut child);
+    outcome
 }
 
 /// Wait at most `grace` for `child` to exit, then stop it.

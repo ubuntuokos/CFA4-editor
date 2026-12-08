@@ -298,19 +298,7 @@ fn offset_p(p: &Value, rate: FrameRate) -> Tick {
 
 /// Run `f` on sequence `seq_id` of `p` with an edit context (ids, media durations), then check it.
 fn seq_edit<R>(p: &mut Project, seq_id: ItemId, media: &Arc<MediaPool>, f: impl FnOnce(&mut Sequence, &mut EditCtx<'_>) -> Result<R>) -> Result<R> {
-    let snapshot = Arc::new(p.clone());
-    let snap = snapshot.clone();
-    let media = media.clone();
-    let durations = move |id: ItemId| crate::media_duration(&snapshot, &media, id);
-    let starts = move |id: ItemId| crate::media_start(&snap, id);
-    let min = p.sequence(seq_id).map(|s| s.settings.frame_rate.frame_duration()).unwrap_or(Tick(1));
-    let mut next = p.next_id;
-    let r = {
-        let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-        let mut ctx = EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
-        f(seq, &mut ctx)?
-    };
-    p.next_id = next;
+    let r = crate::with_edit_ctx(p, seq_id, media, f)?;
     if let Some(q) = p.sequence(seq_id) {
         q.check().map_err(EngineError::Other)?;
     }

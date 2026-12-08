@@ -129,6 +129,29 @@ pub struct obs_data_t {
     _private: [u8; 0],
 }
 
+/// Opaque `obs_volmeter_t` (obs-audio-controls.h).
+#[repr(C)]
+pub struct obs_volmeter_t {
+    _private: [u8; 0],
+}
+
+/// Opaque `obs_properties_t`.
+#[repr(C)]
+pub struct obs_properties_t {
+    _private: [u8; 0],
+}
+
+/// Opaque `obs_property_t`.
+#[repr(C)]
+pub struct obs_property_t {
+    _private: [u8; 0],
+}
+
+/// `MAX_AUDIO_CHANNELS` (media-io/audio-io.h).
+pub const MAX_AUDIO_CHANNELS: usize = 8;
+/// `OBS_FADER_LOG` (obs-audio-controls.h): levels in dB.
+pub const OBS_FADER_LOG: c_int = 2;
+
 /// `enum obs_source_type` (obs-source.h).
 pub type obs_source_type = c_int;
 pub const OBS_SOURCE_TYPE_INPUT: obs_source_type = 0;
@@ -274,6 +297,28 @@ pub type FnSceneitemSetVec2 = unsafe extern "C" fn(item: *mut obs_sceneitem_t, v
 pub type FnSceneitemSetRot = unsafe extern "C" fn(item: *mut obs_sceneitem_t, rot_deg: f32);
 pub type FnSceneitemSetCrop = unsafe extern "C" fn(item: *mut obs_sceneitem_t, crop: *const obs_sceneitem_crop);
 
+/// `obs_data_create`, `obs_data_set_string`, `obs_data_release` (obs-data.h).
+pub type FnDataCreate = unsafe extern "C" fn() -> *mut obs_data_t;
+pub type FnDataSetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: *const c_char);
+pub type FnDataSetInt = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: i64);
+/// `obs_source_update` (obs-source.h): applies new settings to a running source.
+pub type FnSourceUpdate = unsafe extern "C" fn(source: *mut obs_source_t, settings: *mut obs_data_t);
+pub type FnDataRelease = unsafe extern "C" fn(data: *mut obs_data_t);
+/// `obs_set_output_source` clears a channel with NULL; `obs_source_get_...` helpers below.
+/// `obs_volmeter_*` (obs-audio-controls.h).
+pub type VolmeterCallback = unsafe extern "C" fn(param: *mut c_void, magnitude: *const f32, peak: *const f32, input_peak: *const f32);
+pub type FnVolmeterCreate = unsafe extern "C" fn(fader_type: c_int) -> *mut obs_volmeter_t;
+pub type FnVolmeterDestroy = unsafe extern "C" fn(volmeter: *mut obs_volmeter_t);
+pub type FnVolmeterAttach = unsafe extern "C" fn(volmeter: *mut obs_volmeter_t, source: *mut obs_source_t) -> bool;
+pub type FnVolmeterDetach = unsafe extern "C" fn(volmeter: *mut obs_volmeter_t);
+pub type FnVolmeterCallback = unsafe extern "C" fn(volmeter: *mut obs_volmeter_t, callback: VolmeterCallback, param: *mut c_void);
+/// `obs_get_source_properties` and the property list readers (obs.h, obs-properties.h).
+pub type FnGetSourceProperties = unsafe extern "C" fn(id: *const c_char) -> *mut obs_properties_t;
+pub type FnPropertiesDestroy = unsafe extern "C" fn(props: *mut obs_properties_t);
+pub type FnPropertiesGet = unsafe extern "C" fn(props: *mut obs_properties_t, name: *const c_char) -> *mut obs_property_t;
+pub type FnListItemCount = unsafe extern "C" fn(p: *mut obs_property_t) -> usize;
+pub type FnListItemText = unsafe extern "C" fn(p: *mut obs_property_t, idx: usize) -> *const c_char;
+
 /// `XOpenDisplay` / `XCloseDisplay` (libX11.so.6).
 pub type FnXOpenDisplay = unsafe extern "C" fn(name: *const c_char) -> *mut c_void;
 pub type FnXCloseDisplay = unsafe extern "C" fn(display: *mut c_void) -> c_int;
@@ -316,6 +361,7 @@ mod abi_tests {
 #include <stddef.h>
 #include <obs.h>
 #include <obs-nix-platform.h>
+#include <obs-audio-controls.h>
 int main(void) {
   printf("%zu %zu %zu %zu %zu %zu\n", sizeof(struct obs_video_info), offsetof(struct obs_video_info, output_format),
     offsetof(struct obs_video_info, gpu_conversion), offsetof(struct obs_video_info, colorspace),
@@ -331,6 +377,7 @@ int main(void) {
     offsetof(struct obs_source_info, icon_type), offsetof(struct obs_source_info, version), offsetof(struct obs_source_info, get_light_icon),
     sizeof(struct vec2), sizeof(struct obs_sceneitem_crop));
   printf("%zu %zu %d\n", sizeof(struct obs_audio_info), offsetof(struct obs_audio_info, speakers), (int)SPEAKERS_STEREO);
+  printf("%d %d\n", (int)MAX_AUDIO_CHANNELS, (int)OBS_FADER_LOG);
   printf("%d %d %u %u %u\n", (int)VIDEO_FORMAT_RGBA, (int)OBS_SOURCE_TYPE_INPUT, (unsigned)OBS_SOURCE_ASYNC_VIDEO,
     (unsigned)OBS_SOURCE_DO_NOT_DUPLICATE, (unsigned)OBS_SOURCE_CAP_DISABLED);
   return 0;
@@ -348,7 +395,7 @@ int main(void) {
         let _ = std::fs::remove_file(&out);
         let text = String::from_utf8_lossy(&printed.stdout);
         let expected = format!(
-            "{} {} {} {} {} {}\n{} {} {}\n{} {} {} {} {} {} {}\n{} {} {} {} {} {} {} {} {}\n{} {} {} {} {} {} {}\n{} {} {}\n{} {} {} {} {}\n",
+            "{} {} {} {} {} {}\n{} {} {}\n{} {} {} {} {} {} {}\n{} {} {} {} {} {} {} {} {}\n{} {} {} {} {} {} {}\n{} {} {}\n{} {}\n{} {} {} {} {}\n",
             size_of::<obs_video_info>(),
             offset_of!(obs_video_info, output_format),
             offset_of!(obs_video_info, gpu_conversion),
@@ -384,6 +431,8 @@ int main(void) {
             size_of::<obs_audio_info>(),
             offset_of!(obs_audio_info, speakers),
             SPEAKERS_STEREO,
+            MAX_AUDIO_CHANNELS,
+            OBS_FADER_LOG,
             VIDEO_FORMAT_RGBA,
             OBS_SOURCE_TYPE_INPUT,
             OBS_SOURCE_ASYNC_VIDEO,

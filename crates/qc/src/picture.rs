@@ -17,6 +17,17 @@ use crate::inspect::{Findings, Found};
 pub const BLACK_PIXEL: f64 = 0.10;
 /// A picture is black when this share of its luma samples is black (`pic_th = 0.98`).
 pub const BLACK_PICTURE: f64 = 0.98;
+/// Largest mean absolute luma difference (8-bit scale) between two pictures that still count as
+/// the same picture: lossy coding noise on a held frame stays below it, real motion does not.
+pub const FROZEN_DIFF: f64 = 0.5;
+/// A held picture is frozen from this long on (a still title or a slate rarely lasts this long
+/// inside a programme; it is a WARN to look at, not a verdict).
+pub const FROZEN_MIN_MS: f64 = 2000.0;
+/// The same limit in pictures, for streams without presentation times (2 s at 25 fps).
+pub const FROZEN_MIN_FRAMES: u64 = 50;
+/// The luma signature of a picture: a grid of this many columns and rows.
+const SIG_COLS: usize = 64;
+const SIG_ROWS: usize = 36;
 /// Frames on the contact sheet.
 pub const SHEET_FRAMES: usize = 12;
 pub const SHEET_COLUMNS: usize = 4;
@@ -28,6 +39,21 @@ const BACKGROUND: [u8; 4] = [24, 24, 24, 255];
 /// A run of black pictures, in presentation order.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct BlackRun {
+    pub first: u64,
+    pub frames: u64,
+    pub start_ms: Option<f64>,
+    pub end_ms: Option<f64>,
+}
+
+/// A picture is combed (interlace artefacts: lines of the two fields differ from each other but
+/// not from their own field) when this share of the sampled luma pixels shows combing.
+pub const COMB_PICTURE: f64 = 0.005;
+/// A luma step (8-bit levels) between a line and both of its neighbours, in the same direction,
+/// that counts as combing at one pixel.
+const COMB_STEP: i16 = 24;
+/// A run of identical pictures (a frozen picture), in presentation order.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FrozenRun {
     pub first: u64,
     pub frames: u64,
     pub start_ms: Option<f64>,
@@ -60,6 +86,19 @@ pub struct PictureFacts {
     /// Runs of black pictures (at most [`crate::inspect::MAX_KEPT`]; `black_runs_total` counts all).
     pub black_runs: Vec<BlackRun>,
     pub black_runs_total: u64,
+    /// Pictures that declare an interlaced field order, pictures measured for combing, pictures that
+    /// comb, and the first of each kind of mismatch `(frame, ms)`.
+    pub declared_interlaced: u64,
+    pub combed_frames: u64,
+    pub combed_measured: u64,
+    pub first_combed_progressive: Option<(u64, Option<f64>)>,
+    pub first_clean_interlaced: Option<(u64, Option<f64>)>,
+    /// Pictures that belong to a frozen run (see [`FROZEN_MIN_MS`]); black pictures are never
+    /// counted, `video.black` reports those.
+    pub frozen_frames: u64,
+    /// Frozen runs (at most [`crate::inspect::MAX_KEPT`]; `frozen_runs_total` counts all).
+    pub frozen_runs: Vec<FrozenRun>,
+    pub frozen_runs_total: u64,
     pub full_range: bool,
     pub bits: u32,
     pub sheet: Option<ContactSheet>,
@@ -130,6 +169,40 @@ fn luma(f: &VideoFrame) -> (Luma, bool, u32) {
             (count(&f.luma8(), n, nominal, clip), true, 8)
         }
     }
+}
+
+/// A coarse luma picture, `SIG_COLS` x `SIG_ROWS` samples (nearest neighbour), to compare pictures.
+fn signature(f: &VideoFrame) -> Vec<u8> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    if w == 0 || h == 0 {
+        return Vec::new();
+    }
+    let owned;
+    let luma: &[u8] = match &f.data {
+        PixelData::Yuv8 { planes, .. } => planes[0].as_slice(),
+        _ => {
+            owned = catch_unwind(AssertUnwindSafe(|| f.luma8())).unwrap_or_default();
+            &owned
+        }
+    };
+    let mut out = Vec::with_capacity(SIG_COLS * SIG_ROWS);
+    for y in 0..SIG_ROWS {
+        let sy = y.saturating_mul(h) / SIG_ROWS;
+        for x in 0..SIG_COLS {
+            let sx = x.saturating_mul(w) / SIG_COLS;
+            out.push(sy.checked_mul(w).and_then(|r| luma.get(r.saturating_add(sx))).copied().unwrap_or(0));
+        }
+    }
+    out
+}
+
+/// Mean absolute difference of two signatures; `None` when they cannot be compared.
+fn signature_diff(a: &[u8], b: &[u8]) -> Option<f64> {
+    if a.is_empty() || a.len() != b.len() {
+        return None;
+    }
+    let sum: u64 = a.iter().zip(b).map(|(x, y)| u64::from(x.abs_diff(*y))).sum();
+    Some(sum as f64 / a.len() as f64)
 }
 
 /// A thumbnail: RGBA, at most [`THUMB`] on its longer side (nearest neighbour).
@@ -211,6 +284,9 @@ pub(crate) struct PictureAnalyzer {
     thumbs: Vec<(u64, Option<f64>, Vec<u8>, usize, usize)>,
     run: Option<BlackRun>,
     last_ms: Option<f64>,
+    /// The previous picture's signature and time (None after a black picture).
+    prev: Option<(Vec<u8>, Option<f64>)>,
+    frozen: Option<FrozenRun>,
 }
 
 impl PictureAnalyzer {
@@ -219,7 +295,7 @@ impl PictureAnalyzer {
         let n = expected as u64;
         let k = SHEET_FRAMES as u64;
         let pick = if n <= k { (0..n).collect() } else { (0..k).map(|i| i * (n - 1) / (k - 1)).collect() };
-        PictureAnalyzer { facts: PictureFacts::default(), pick, thumbs: Vec::new(), run: None, last_ms: None }
+        PictureAnalyzer { facts: PictureFacts::default(), pick, thumbs: Vec::new(), run: None, last_ms: None, prev: None, frozen: None }
     }
 
     /// Analyse picture `index` (presentation order), shown at `ms`.
@@ -250,11 +326,65 @@ impl PictureAnalyzer {
         } else {
             self.close_run(ms);
         }
+        if let Some(ratio) = comb_ratio(f) {
+            let fa = &mut self.facts;
+            fa.combed_measured = fa.combed_measured.saturating_add(1);
+            let combed = ratio >= COMB_PICTURE;
+            let declared = f.layout.field_order.is_interlaced();
+            if combed {
+                fa.combed_frames = fa.combed_frames.saturating_add(1);
+                if !declared && fa.first_combed_progressive.is_none() {
+                    fa.first_combed_progressive = Some((index, ms));
+                }
+            } else if declared && fa.first_clean_interlaced.is_none() {
+                fa.first_clean_interlaced = Some((index, ms));
+            }
+        }
+        if f.layout.field_order.is_interlaced() {
+            self.facts.declared_interlaced = self.facts.declared_interlaced.saturating_add(1);
+        }
+        self.track_frozen(f, index, ms, black);
         self.last_ms = ms;
         if self.pick.binary_search(&index).is_ok()
             && let Some((rgba, w, h)) = thumbnail(f)
         {
             self.thumbs.push((index, ms, rgba, w, h));
+        }
+    }
+
+    /// Extend or close the frozen run: this picture against the one before.
+    fn track_frozen(&mut self, f: &VideoFrame, index: u64, ms: Option<f64>, black: bool) {
+        if black {
+            self.close_frozen(ms);
+            self.prev = None;
+            return;
+        }
+        let sig = signature(f);
+        let same = self.prev.as_ref().and_then(|(p, _)| signature_diff(p, &sig)).is_some_and(|d| d <= FROZEN_DIFF);
+        if same {
+            let start = self.prev.as_ref().and_then(|p| p.1);
+            let r = self.frozen.get_or_insert(FrozenRun { first: index.saturating_sub(1), frames: 1, start_ms: start, end_ms: None });
+            r.frames = r.frames.saturating_add(1);
+        } else {
+            self.close_frozen(ms);
+            self.prev = Some((sig, ms));
+        }
+    }
+
+    /// End the frozen run at `end_ms` (when the next different picture starts); keep it if long enough.
+    fn close_frozen(&mut self, end_ms: Option<f64>) {
+        let Some(mut r) = self.frozen.take() else { return };
+        r.end_ms = end_ms;
+        let long = match (r.start_ms, r.end_ms) {
+            (Some(a), Some(b)) => b - a >= FROZEN_MIN_MS,
+            _ => r.frames >= FROZEN_MIN_FRAMES,
+        };
+        if long {
+            self.facts.frozen_frames = self.facts.frozen_frames.saturating_add(r.frames);
+            self.facts.frozen_runs_total = self.facts.frozen_runs_total.saturating_add(1);
+            if self.facts.frozen_runs.len() < crate::inspect::MAX_KEPT {
+                self.facts.frozen_runs.push(r);
+            }
         }
     }
 
@@ -271,6 +401,7 @@ impl PictureAnalyzer {
     /// `end_ms`: when the last picture ends (the stream's presented end).
     pub(crate) fn finish(mut self, end_ms: Option<f64>) -> PictureFacts {
         self.close_run(end_ms.or(self.last_ms));
+        self.close_frozen(end_ms.or(self.last_ms));
         if self.thumbs.is_empty() {
             self.facts.sheet_error = Some("no picture could be turned into a thumbnail".into());
         } else {
@@ -283,11 +414,53 @@ impl PictureAnalyzer {
     }
 }
 
+/// Share of the sampled luma pixels that show combing, or `None` when the picture has no readable
+/// 8-bit luma or is too small to judge.
+fn comb_ratio(f: &VideoFrame) -> Option<f64> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    if w < 8 || h < 8 {
+        return None;
+    }
+    let owned;
+    let plane: &[u8] = match &f.data {
+        PixelData::Yuv8 { planes, .. } => planes[0].as_slice(),
+        PixelData::Yuv16 { .. } => return None,
+        _ => {
+            owned = catch_unwind(AssertUnwindSafe(|| f.luma8())).ok()?;
+            owned.as_slice()
+        }
+    };
+    if plane.len() < w.checked_mul(h)? {
+        return None;
+    }
+    let (mut n, mut hits) = (0u64, 0u64);
+    for y in (1..h - 1).step_by(2) {
+        for x in (0..w).step_by(2) {
+            let (a, b, c) = (plane.get((y - 1) * w + x)?, plane.get(y * w + x)?, plane.get((y + 1) * w + x)?);
+            let (up, down) = (i16::from(*b) - i16::from(*a), i16::from(*b) - i16::from(*c));
+            n += 1;
+            if (up > COMB_STEP && down > COMB_STEP) || (up < -COMB_STEP && down < -COMB_STEP) {
+                hits += 1;
+            }
+        }
+    }
+    if n == 0 { None } else { Some(hits as f64 / n as f64) }
+}
+
 /// Black runs as findings (for messages): where they start and how long they last.
 pub fn black_findings(runs: &[BlackRun]) -> Findings {
     let mut f = Findings::default();
     for r in runs {
         f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} black picture(s)", r.frames) });
+    }
+    f
+}
+
+/// Frozen runs as findings (for messages): where they start and how long they last.
+pub fn frozen_findings(runs: &[FrozenRun]) -> Findings {
+    let mut f = Findings::default();
+    for r in runs {
+        f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} identical picture(s) in a row", r.frames) });
     }
     f
 }
@@ -349,5 +522,94 @@ mod tests {
         let r = a.finish(None);
         assert_eq!(r.luma_samples, 10);
         assert!(r.sheet.is_none() && r.sheet_error.is_some());
+    }
+
+    fn combed(w: u32, h: u32, interlaced: bool) -> VideoFrame {
+        let mut f = frame(0, w, h);
+        let mut y = vec![0u8; (w * h) as usize];
+        for (i, v) in y.iter_mut().enumerate() {
+            *v = if (i / w as usize).is_multiple_of(2) { 40 } else { 200 };
+        }
+        f.data = PixelData::Yuv8 {
+            planes: [Arc::new(y), Arc::new(vec![128; (w * h / 4) as usize]), Arc::new(vec![128; (w * h / 4) as usize])],
+            chroma: cfa4_frame::Chroma::C420,
+            alpha: None,
+        };
+        if interlaced {
+            f.layout.field_order = cfa4_frame::FieldOrder::TopFirst;
+        }
+        f
+    }
+
+    /// A picture whose luma is a ramp that moves with `phase` (different phases differ clearly).
+    fn moving(phase: u8) -> VideoFrame {
+        let mut f = frame(0, 64, 36);
+        let luma: Vec<u8> = (0..64 * 36).map(|i| 60 + ((i % 64) as u8).wrapping_add(phase.wrapping_mul(7)) % 100).collect();
+        if let PixelData::Yuv8 { planes, .. } = &mut f.data {
+            planes[0] = Arc::new(luma);
+        }
+        f
+    }
+
+    #[test]
+    fn scan_mismatches_are_found() {
+        let mut a = PictureAnalyzer::new(3);
+        a.take(&frame(120, 32, 32), 0, Some(0.0)); // progressive, clean
+        a.take(&combed(32, 32, false), 1, Some(40.0)); // combed but declared progressive
+        a.take(&frame(120, 32, 32), 2, Some(80.0)); // clean
+        let mut i = frame(120, 32, 32);
+        i.layout.field_order = cfa4_frame::FieldOrder::BottomFirst;
+        a.take(&i, 3, Some(120.0)); // declared interlaced, no combing
+        a.take(&combed(32, 32, true), 4, Some(160.0)); // interlaced and combed: consistent
+        let f = a.finish(Some(200.0));
+        assert_eq!((f.combed_measured, f.combed_frames, f.declared_interlaced), (5, 2, 2));
+        assert_eq!(f.first_combed_progressive, Some((1, Some(40.0))));
+        assert_eq!(f.first_clean_interlaced, Some((3, Some(120.0))));
+    }
+
+    #[test]
+    fn frozen_run_is_found_only_when_long_and_not_black() {
+        let mut a = PictureAnalyzer::new(200);
+        // 0..20 move; 20..90 held (70 pictures at 40 ms = 2.8 s); 90..100 move; 100..110 held 0.4 s
+        for i in 0..110u64 {
+            let f = match i {
+                0..=19 => moving(i as u8),
+                20..=89 => moving(200),
+                90..=99 => moving(i as u8),
+                _ => moving(150),
+            };
+            a.take(&f, i, Some(i as f64 * 40.0));
+        }
+        let r = a.finish(Some(110.0 * 40.0));
+        assert_eq!(r.frozen_runs_total, 1, "{:?}", r.frozen_runs);
+        let run = r.frozen_runs[0];
+        assert_eq!((run.first, run.frames), (20, 70));
+        assert_eq!(run.start_ms, Some(20.0 * 40.0));
+        assert_eq!(run.end_ms, Some(90.0 * 40.0));
+        assert_eq!(r.frozen_frames, 70);
+    }
+
+    #[test]
+    fn small_noise_is_still_frozen_but_black_is_not() {
+        let mut a = PictureAnalyzer::new(300);
+        for i in 0..80u64 {
+            let mut f = moving(10);
+            if let PixelData::Yuv8 { planes, .. } = &mut f.data {
+                let mut v = planes[0].as_ref().clone();
+                if let Some(x) = v.get_mut((i as usize * 13) % 2304) {
+                    *x = x.saturating_add(3);
+                }
+                planes[0] = Arc::new(v);
+            }
+            a.take(&f, i, Some(i as f64 * 40.0));
+        }
+        // then 80 black pictures: a black run, not a frozen one
+        for i in 80..160u64 {
+            a.take(&frame(16, 64, 36), i, Some(i as f64 * 40.0));
+        }
+        let r = a.finish(Some(160.0 * 40.0));
+        assert_eq!(r.frozen_runs_total, 1);
+        assert_eq!(r.frozen_runs[0].frames, 80);
+        assert_eq!(r.black_frames, 80);
     }
 }

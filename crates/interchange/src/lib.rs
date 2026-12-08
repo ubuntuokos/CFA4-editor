@@ -189,7 +189,14 @@ pub struct ReportEntry {
     pub message: String,
     /// How many times this message occurred.
     pub count: u32,
+    /// Where in the document it occurred (track, clip, frame), when the importer knows. Messages with
+    /// different places are kept apart; a report with very many entries drops the place (SC-5.1).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
 }
+
+/// Most report entries that still carry a place; past it identical messages merge again.
+const MAX_LOCATED_ENTRIES: usize = 2_000;
 
 /// What an import/export could not represent exactly. Identical messages are merged with a count.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -199,12 +206,20 @@ pub struct Report {
 
 impl Report {
     pub fn push(&mut self, level: Level, message: impl Into<String>) {
+        self.push_at(level, None, message);
+    }
+    fn push_at(&mut self, level: Level, location: Option<String>, message: impl Into<String>) {
         let message = message.into();
-        if let Some(e) = self.entries.iter_mut().find(|e| e.level == level && e.message == message) {
+        let location = location.filter(|_| self.entries.len() < MAX_LOCATED_ENTRIES);
+        if let Some(e) = self.entries.iter_mut().find(|e| e.level == level && e.message == message && e.location == location) {
             e.count += 1;
         } else {
-            self.entries.push(ReportEntry { level, message, count: 1 });
+            self.entries.push(ReportEntry { level, message, count: 1, location });
         }
+    }
+    /// A warning with the place it concerns (a track, a clip, a frame).
+    pub fn warn_at(&mut self, location: impl Into<String>, message: impl Into<String>) {
+        self.push_at(Level::Warning, Some(location.into()), message);
     }
     pub fn warn(&mut self, message: impl Into<String>) {
         self.push(Level::Warning, message);
@@ -235,10 +250,11 @@ impl std::fmt::Display for Report {
                 Level::Info => "info",
                 Level::Warning => "warning",
             };
+            let at = e.location.as_deref().map(|l| format!(" [{l}]")).unwrap_or_default();
             if e.count > 1 {
-                writeln!(f, "{lvl}: {} (×{})", e.message, e.count)?;
+                writeln!(f, "{lvl}: {}{at} (×{})", e.message, e.count)?;
             } else {
-                writeln!(f, "{lvl}: {}", e.message)?;
+                writeln!(f, "{lvl}: {}{at}", e.message)?;
             }
         }
         Ok(())

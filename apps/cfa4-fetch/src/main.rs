@@ -21,7 +21,8 @@ use std::io::{Read, Write};
 use std::path::Path;
 use std::process::ExitCode;
 
-use cfa4_fetch_client::{Event, FileSpec, MAX_REQUEST, Request};
+use cfa4_fetch_client::policy::HostPolicy;
+use cfa4_fetch_client::{Event, FileSpec, Kind, MAX_REQUEST, Request};
 use sha2::Digest;
 
 /// TCP ports the downloader may connect to.
@@ -78,7 +79,11 @@ fn main() -> ExitCode {
     if let Err(e) = confine(&req.dir, proxy.as_ref(), unprotected) {
         return fail(e, 3);
     }
-    match download(&req, proxy, &tag) {
+    let result = match req.kind {
+        Kind::Download => download(&req, proxy, &tag),
+        Kind::OEmbed | Kind::Probe => ask(&req, proxy),
+    };
+    match result {
         Ok(()) => {
             emit(&Event::Done);
             ExitCode::SUCCESS
@@ -149,9 +154,34 @@ fn hex(bytes: &[u8]) -> String {
 /// silent for [`cfa4_fetch_client::STALL`].
 const BODY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(12 * 3600);
 
-fn agent(proxy: Option<ureq::Proxy>) -> ureq::Agent {
+/// Resolves like ureq's own resolver, then refuses a name that has any non-public address (plan
+/// §5.2: loopback, private, link-local, CGNAT, multicast), so a host cannot be pointed at the
+/// user's network. The addresses checked are the ones ureq connects to (no second lookup).
+#[derive(Debug, Default)]
+struct PublicOnly {
+    inner: ureq::unversioned::resolver::DefaultResolver,
+}
+
+impl ureq::unversioned::resolver::Resolver for PublicOnly {
+    fn resolve(
+        &self,
+        uri: &ureq::http::Uri,
+        config: &ureq::config::Config,
+        timeout: ureq::unversioned::transport::NextTimeout,
+    ) -> Result<ureq::unversioned::resolver::ResolvedSocketAddrs, ureq::Error> {
+        let addrs = self.inner.resolve(uri, config, timeout)?;
+        for a in addrs.iter() {
+            if let Err(e) = cfa4_fetch_client::policy::check_address(a.ip()) {
+                return Err(ureq::Error::Io(std::io::Error::new(std::io::ErrorKind::PermissionDenied, e.to_string())));
+            }
+        }
+        Ok(addrs)
+    }
+}
+
+fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
     let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
-    ureq::Agent::config_builder()
+    let mut builder = ureq::Agent::config_builder()
         .tls_config(
             ureq::tls::TlsConfig::builder()
                 .provider(ureq::tls::TlsProvider::Rustls)
@@ -161,12 +191,83 @@ fn agent(proxy: Option<ureq::Proxy>) -> ureq::Agent {
         )
         // redirects (model hosts send downloads to their CDN) stay on HTTPS
         .https_only(true)
-        .proxy(proxy)
+        // the one header CFA4 sets (plan §5.2); ureq keeps no cookies and sends no Referer
+        .user_agent(cfa4_fetch_client::USER_AGENT)
         .timeout_connect(Some(std::time::Duration::from_secs(30)))
         .timeout_recv_response(Some(std::time::Duration::from_secs(60)))
-        .timeout_recv_body(Some(BODY_TIMEOUT))
-        .build()
-        .into()
+        .timeout_recv_body(Some(BODY_TIMEOUT));
+    // with a host allow-list every redirect is followed here, so each target is checked
+    let proxied = proxy.is_some();
+    if restricted {
+        builder = builder.max_redirects(0).http_status_as_error(false);
+    }
+    let config = builder.proxy(proxy).build();
+    // through a proxy the proxy resolves the host, so only the URL rules can be applied
+    if restricted && !proxied {
+        ureq::Agent::with_parts(config, ureq::unversioned::transport::DefaultConnector::new(), PublicOnly::default())
+    } else {
+        config.into()
+    }
+}
+
+/// `GET url`, following at most [`cfa4_fetch_client::policy::MAX_REDIRECTS`] redirects when a host
+/// policy is set, each target checked like the first address (no downgrade, no other host).
+fn get(agent: &ureq::Agent, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
+    send(agent, false, url, policy)
+}
+
+/// `GET` or (`head`) `HEAD`, see [`get`].
+fn send(agent: &ureq::Agent, head: bool, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
+    let call = |u: &str| if head { agent.head(u).call() } else { agent.get(u).call() };
+    let Some(policy) = policy else {
+        return call(url).map_err(|e| format!("{url}: {e}"));
+    };
+    let mut current = url.to_string();
+    let mut target = policy.check_url(&current).map_err(|e| format!("{current}: {e}"))?;
+    for hop in 0..=cfa4_fetch_client::policy::MAX_REDIRECTS {
+        let resp = call(&current).map_err(|e| format!("{current}: {e}"))?;
+        let status = resp.status().as_u16();
+        if !matches!(status, 301 | 302 | 303 | 307 | 308) {
+            return if resp.status().is_success() { Ok(resp) } else { Err(format!("{current}: HTTP status {status}")) };
+        }
+        let location = resp.headers().get("location").and_then(|v| v.to_str().ok()).ok_or_else(|| format!("{current}: a redirect without a Location"))?;
+        // an absolute https:// address, or a path on the same host; anything else is refused
+        let next = if location.starts_with('/') && !location.starts_with("//") { format!("https://{}{location}", target.host) } else { location.to_string() };
+        target = policy.check_redirect(hop + 1, &next).map_err(|e| format!("{current}: redirect to {next:?}: {e}"))?;
+        current = next;
+    }
+    Err(format!("{url}: {}", cfa4_fetch_client::policy::PolicyError::TooManyRedirects))
+}
+
+/// An oEmbed or probe request: one call, one answer line.
+fn ask(req: &Request, proxy: Option<ureq::Proxy>) -> Result<(), String> {
+    let (Some(url), Some(hosts)) = (&req.url, &req.allowed_hosts) else {
+        return Err("an oEmbed or probe request needs a url and allowed_hosts".into());
+    };
+    let policy = HostPolicy::new(hosts).map_err(|e| e.to_string())?;
+    let agent = agent(proxy, true);
+    let event = if req.kind == Kind::Probe {
+        let resp = send(&agent, true, url, Some(&policy))?;
+        // the size is required (plan §5.5): without it there is nothing to bound a download by
+        let length = resp
+            .headers()
+            .get("content-length")
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.trim().parse::<u64>().ok())
+            .ok_or_else(|| format!("{url}: the server did not announce a Content-Length"))?;
+        let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default();
+        Event::Probe { content_length: length, content_type: kind.chars().filter(|c| !c.is_control()).take(200).collect() }
+    } else {
+        let resp = get(&agent, url, Some(&policy))?;
+        let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default().to_ascii_lowercase();
+        if !(kind == "application/json" || kind.starts_with("application/json;")) {
+            return Err(format!("{url}: the answer is not application/json ({kind:?})"));
+        }
+        let mut body = Vec::new();
+        resp.into_body().as_reader().take(cfa4_fetch_client::MAX_OEMBED + 1).read_to_end(&mut body).map_err(|e| format!("{url}: {e}"))?;
+        Event::OEmbed { fields: cfa4_fetch_client::oembed::normalize(&body)? }
+    };
+    if emit(&event) { Ok(()) } else { Err("the engine stopped listening".into()) }
 }
 
 fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), String> {
@@ -185,7 +286,11 @@ fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), 
     }
     // validate() checked that the sizes of all files add up without overflow
     let total: u64 = missing.iter().fold(0u64, |t, f| t.saturating_add(f.size));
-    let agent = agent(proxy);
+    let policy = match &req.allowed_hosts {
+        Some(h) => Some(HostPolicy::new(h).map_err(|e| e.to_string())?),
+        None => None,
+    };
+    let agent = agent(proxy, policy.is_some());
     let mut done = 0u64;
     for f in missing {
         let dest = dir.join(&f.name);
@@ -206,7 +311,7 @@ fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), 
             let _ = std::fs::remove_file(&part);
             return Err("the engine stopped listening".into());
         }
-        let r = fetch_one(&agent, f, file, &part, done, total);
+        let r = fetch_one(&agent, f, file, &part, done, total, policy.as_ref());
         if let Err(e) = r {
             let _ = std::fs::remove_file(&part);
             return Err(e);
@@ -222,8 +327,8 @@ fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), 
     Ok(())
 }
 
-fn fetch_one(agent: &ureq::Agent, f: &FileSpec, file: std::fs::File, part: &Path, done: u64, total: u64) -> Result<(), String> {
-    let resp = agent.get(&f.url).call().map_err(|e| format!("{}: {e}", f.url))?;
+fn fetch_one(agent: &ureq::Agent, f: &FileSpec, file: std::fs::File, part: &Path, done: u64, total: u64, policy: Option<&HostPolicy>) -> Result<(), String> {
+    let resp = get(agent, &f.url, policy)?;
     let mut body = resp.into_body();
     let mut reader = body.as_reader();
     let mut out = std::io::BufWriter::new(file);
@@ -291,7 +396,14 @@ mod tests {
         assert!(!valid_file(&p, &FileSpec { sha256: sha.replace('b', "c"), ..f.clone() }));
         assert!(!valid_file(&t.path().join("missing"), &f));
         // nothing missing: no network needed
-        assert_eq!(download(&Request { dir: t.path().to_path_buf(), files: vec![f] }, None, "t"), Ok(()));
+        assert_eq!(
+            download(
+                &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+                None,
+                "t"
+            ),
+            Ok(())
+        );
     }
 
     #[test]
@@ -301,9 +413,24 @@ mod tests {
         let part = t.path().join(cfa4_fetch_client::part_name("m.bin", "t"));
         std::fs::write(&part, b"theirs").unwrap();
         // the partial file is created before any connection, so this needs no network
-        let e = download(&Request { dir: t.path().to_path_buf(), files: vec![f] }, None, "t").unwrap_err();
+        let e = download(
+            &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+            None,
+            "t",
+        )
+        .unwrap_err();
         assert!(e.contains("same tag"), "{e}");
         assert_eq!(std::fs::read(&part).unwrap(), b"theirs");
         assert!(!t.path().join("m.bin").exists());
+    }
+
+    #[test]
+    fn a_host_outside_the_list_is_refused_before_any_connection() {
+        let policy = HostPolicy::new(&["example.org".to_string()]).unwrap();
+        let agent = agent(None, true);
+        for url in ["https://evil.example/x", "http://example.org/x", "https://127.0.0.1/x", "https://example.org:8443/x", "https://user@example.org/x"] {
+            let e = get(&agent, url, Some(&policy)).unwrap_err();
+            assert!(e.contains(url), "{e}");
+        }
     }
 }

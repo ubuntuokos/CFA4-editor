@@ -621,7 +621,7 @@ fn export_frame(s: &mut Session, p: &Value) -> Result<Value> {
             .map_err(|_| bad("file.exportFrame", "depth must be 8 or 16"))?,
     };
     if !matches!(depth, 8 | 16) || (depth == 16 && !format.supports_16()) {
-        return Err(bad("file.exportFrame", "16-bit output requires PNG or TIFF; JPEG and BMP require 8-bit output"));
+        return Err(bad("file.exportFrame", "16-bit output requires PNG, TIFF, HEIC or HEIF; JPEG, Ultra HDR and BMP require 8-bit output"));
     }
     let import = match p.get("import") {
         None => false,

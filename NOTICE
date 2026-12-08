@@ -76,3 +76,16 @@ modules linux-v4l2, linux-pipewire and linux-pulseaudio, all GPL-2.0-or-later, l
 it include its COPYING, BUILDINFO (source URL and SHA-256) and SHA256SUMS in share/doc/libobs. The
 C declarations in crates/obs/src/libobs/ffi.rs are transcribed from its headers. CFA4 is not made,
 sponsored or endorsed by the OBS Project and uses none of its trademarks or logos.
+
+DCP mastering (Interop, 3D, subtitles, encrypted DCPs and KDMs) runs the command-line tools of
+DCP-o-matic (https://dcpomatic.com): Copyright (C) Carl Hetherington and the DCP-o-matic
+contributors, licensed under the GNU General Public License, version 2 or later. CFA4 builds the
+unmodified 2.18.51 release (scripts/dev/build-dcpomatic.sh, every source at a pinned commit), without
+its graphical interface, with the libraries of the same project: libdcp, libsub, libcxml and libttf
+(GPL-2.0-or-later), leqm-nrt (GPL-3.0-or-later), asdcplib (BSD-3-Clause, John Hurst) and
+DCP-o-matic's patched OpenSSL 3.2 (Apache-2.0) as dcpomatic2_openssl. The CFA4 .deb carries them in
+/usr/lib/cfa4/dcpomatic, off PATH and with no menu entry; CFA4 starts them as separate processes. The
+licence of every component and BUILDINFO (versions, commits, source URLs) are in
+/usr/lib/cfa4/dcpomatic/share/doc; the exact source is published next to each release
+(cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz). CFA4 is not made, sponsored or endorsed by the
+DCP-o-matic project and uses none of its trademarks or logos.

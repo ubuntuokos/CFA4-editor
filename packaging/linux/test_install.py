@@ -142,6 +142,35 @@ class InstallTests(unittest.TestCase):
         if shutil.which("desktop-file-validate"):
             subprocess.run(["desktop-file-validate", str(prefix / "share/applications" / f"{APP_ID}.credits.desktop")], check=True)
 
+    def test_quick_clip_entry_starts_the_installed_qt_gui_in_quick_mode(self):
+        """Quick Clip F1 (CREATIVE-001 0.4 §2, A3): its menu entry is the same Qt GUI with
+        --quick-clip, visible in the menus, offered for video files."""
+        shutil.copyfile(
+            HERE / f"{APP_ID}.quickclip.desktop", self.share / "applications" / f"{APP_ID}.quickclip.desktop"
+        )
+        prefix = self.root / "quick clip"
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = prefix / "share/applications" / f"{APP_ID}.quickclip.desktop"
+        entry = path.read_text()
+        self.assertIn(f'Exec="{prefix}/bin/cfa4-qt" --quick-clip %F\n', entry)
+        self.assertIn(f"TryExec={prefix}/bin/cfa4-qt\n", entry)
+        self.assertNotIn("NoDisplay=true", entry)
+        self.assertIn("Name[hu]=CFA4 Gyors klip\n", entry)
+        self.assertIn("video/mp4;", entry)
+        self.assertNotIn("application/x-cfa4;", entry, "projects open in the full editor")
+        if shutil.which("desktop-file-validate"):
+            subprocess.run(["desktop-file-validate", str(path)], check=True)
+
+    def test_no_quick_clip_entry_without_one_in_the_bundle(self):
+        prefix = self.root / "no quick clip"
+        stale = prefix / "share/applications" / f"{APP_ID}.quickclip.desktop"
+        stale.parent.mkdir(parents=True)
+        stale.write_text("[Desktop Entry]\n")
+        result = self.install("--prefix", prefix)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(stale.exists())
+
     @unittest.skipUnless(shutil.which("gio"), "gio is needed to exercise the desktop launcher")
     def test_desktop_launch_escapes_paths_and_preserves_file_arguments(self):
         prefix = self.root / 'programs with "quotes" $dollar `tick` \\slash & more'
@@ -337,6 +366,10 @@ class InstallTests(unittest.TestCase):
         binary = binaries / "cfa4-cli"
         binary.write_text("#!/bin/sh\necho 'CFA4 fixture'\n")
         binary.chmod(0o755)
+        # the root helper of the Settings root page (ADR-0018) ships in every package
+        helper = binaries / "cfa4-system-helper"
+        helper.write_text("#!/bin/sh\necho 'CFA4 helper fixture'\n")
+        helper.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"

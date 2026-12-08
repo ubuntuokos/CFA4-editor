@@ -9,6 +9,10 @@
 # 净室实现：每条译文均由英文含义直接译出，使用通用的中文视频剪辑术语（剪辑、时间轴、序列、
 #   轨道、关键帧……）。未参考或复制任何专有本地化资源、字符串表或产品界面。产品与技术名称
 #   （CFA4、Lumetri、ProRes、LUFS……）保留原文拼写。
+	Inner/Outer Matte	内/外遮罩
+	Inner Matte	内遮罩
+	Outer Matte	外遮罩
+	Sample Radius	采样半径
 	About CFA4	关于 CFA4
 	Add Audio Submix Track	添加音频子混音轨道
 	Add Caption at Playhead	在播放头处添加字幕
@@ -5199,6 +5203,8 @@
 	{count} segments written and verified	已写入并验证的片段：{count}
 	{count} subclips made from the segments	由片段创建的子剪辑：{count}
 	{name} ({frames} frames)	{name}（{frames} 帧）
+	Difference Matte	差值遮罩
+	Clean Plate	干净背板
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF，立体声 1 位 DSD，2.8224 MHz（SACD 采样率）
@@ -5266,3 +5272,588 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	配方
+	Opening	开场
+	Outro	片尾
+	Transition	转场
+	Typography	排版
+	Camera	摄像机
+	Rhythm	节奏
+	Interaction	交互
+	UI entrance	界面入场
+	Data	数据
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	缩放宽度
+	Scale height	缩放高度
+	Draft	草稿
+	In review	审核中
+	Approved	已批准
+	Nothing to preview	没有可预览的内容
+	No recipe folder	没有配方文件夹
+	Open folder…	打开文件夹…
+	Search recipes	搜索配方
+	Apply to selected clips	应用到所选剪辑
+	{n} recipes loaded.	已加载 {n} 个配方。
+	{n} files were refused (first: {file}: {code}).	已拒绝 {n} 个文件（第一个：{file}：{code}）。
+	All categories	所有类别
+	All tags	所有标签
+	{shown} of {total} recipes	{total} 个配方中的 {shown} 个
+	Select a recipe	选择一个配方
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	此配方按以下顺序为 {n} 个剪辑制作动画：{names}。请选择相同数量的剪辑。
+	The source text is valid; this is its preview. Apply uses the library recipe.	源文本有效；这是它的预览。“应用”使用库中的配方。
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	系统设置（root）
+	System Settings (root)…	系统设置（root）…
+	GPU access	GPU 访问
+	VA-API drivers	VA-API 驱动
+	NPU driver	NPU 驱动
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	您能否打开每个 GPU 和 NPU 设备节点。修复会把您加入缺少的组（render、video）；之后请注销并重新登录。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel 和 AMD GPU 的硬件视频解码驱动（Ubuntu 软件包）。NVIDIA 用 NVDEC 解码，不需要。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU 的内核模块和固件是否存在。仅检查：CFA4 会显示需要安装什么。
+	Not needed	不需要
+	Waiting for logout	等待注销
+	Undo: {command}	撤销：{command}
+	The engine sent no plan.	引擎没有发送计划。
+	Plan failed: {error}	计划失败：{error}
+	Waiting for the administrator password…	正在等待管理员密码…
+	Done.	完成。
+	Log out and in again for the change to take effect.	请注销并重新登录以使更改生效。
+	Cancelled: nothing was changed.	已取消：没有任何更改。
+	Failed: {error}	失败：{error}
+	Rolled back: {steps}	已回滚：{steps}
+	unknown error	未知错误
+	The actions here ask for an administrator password and change the system outside CFA4.	此处的操作会要求管理员密码，并在 CFA4 之外更改系统。
+	Check All	全部检查
+	Check failed: {error}	检查失败：{error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	此构建无法进行更改（缺少：{missing}）。检查仍会运行。
+	Components	组件
+	Log	日志
+	No system change was made by CFA4 yet.	CFA4 尚未更改系统。
+	State: {state}	状态：{state}
+	Plan…	计划…
+	Run Undo…	执行撤销…
+	Apply…	应用…
+	Undo…	撤销…
+	Undo plan	撤销计划
+	Plan	计划
+	Nothing to do.	无需操作。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	某个 GPU 或 NPU 需要组或驱动：打开系统设置（root）…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	安装 VA-API 驱动或修复 GPU 访问：系统设置（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	无法打开某个 GPU 或 NPU：缺少组成员身份（系统设置（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 不安装 GPU 厂商驱动。组成员身份和 VA-API 驱动在系统设置（root）中修复。
+	CPU	CPU
+	Decoded frames: {budget}	已解码帧：{budget}
+	Diagnostics	诊断
+	Drivers	驱动
+	Every job runs here	所有任务都在这里运行
+	Hardware Overview…	硬件概览…
+	Kernel driver: {driver}	内核驱动：{driver}
+	Log out and in again for the GPU group to take effect.	请注销并重新登录以使 GPU 组生效。
+	No GPU or NPU: everything runs on the CPU.	没有 GPU 或 NPU：一切都在 CPU 上运行。
+	No audio output: playback is silent.	没有音频输出：播放无声。
+	No component.	没有组件。
+	No control surface connected.	未连接控制台面。
+	No device found.	未找到设备。
+	No hardware decoder ({reason}).	没有硬件解码器（{reason}）。
+	No kernel driver is bound to this device.	此设备未绑定内核驱动。
+	Nothing to report.	无可报告内容。
+	Open…	打开…
+	Overview	概览
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	只读：一眼查看本机硬件状态。每一行都会打开对应的页面。
+	Software decoding only	仅软件解码
+	The processor	处理器
+	{count} device(s) connected	已连接 {count} 个设备
+	{gpus} GPU, {npus} NPU	{gpus} 个 GPU，{npus} 个 NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} 个输出，{inputs} 个输入
+	no driver	无驱动
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	监视器 1 像素 = 显示器 {n} 像素
+	Auto-save	自动保存
+	CFA4 keeps none of its files here.	CFA4 未在此处保存任何文件。
+	CFA4 warns below {size} free.	可用空间低于 {size} 时 CFA4 会发出警告。
+	CFA4's own display settings are on the Color page.	CFA4 自身的显示设置位于“颜色”页面。
+	Color management	色彩管理
+	Display {n}	显示器 {n}
+	Displays	显示器
+	Displays…	显示器…
+	File system	文件系统
+	Free	可用
+	Full-screen playback	全屏播放
+	Low on space: {free} free on {root}.	空间不足：{root} 上可用 {free}。
+	Manufacturer	制造商
+	Media cache	媒体缓存
+	Media cache database	媒体缓存数据库
+	Monitor pixels	监视器像素
+	Mount point	挂载点
+	No file system found.	未找到文件系统。
+	Not known	未知
+	Open project	已打开的项目
+	Physical size	物理尺寸
+	Pixel density	像素密度
+	Primary	主显示器
+	Read-only	只读
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	只读：系统报告的显示器。CFA4 不会在此更改任何显示设置。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	只读：已挂载的文件系统以及 CFA4 存放文件的位置。CFA4 不会在此更改磁盘上的任何内容。
+	Reading the displays failed: {error}	读取显示器失败：{error}
+	Reading the mounted file systems failed: {error}	读取已挂载的文件系统失败：{error}
+	Refresh rate	刷新率
+	Resolution	分辨率
+	Serial number	序列号
+	Smaller than {w} × {h}	小于 {w} × {h}
+	Storage Devices	存储设备
+	Storage Devices…	存储设备…
+	Suitable	适合
+	The display is gone.	显示器已断开连接。
+	The file system is gone.	文件系统已不再挂载。
+	The media cache disk is read-only.	媒体缓存所在磁盘为只读。
+	The system reports no display.	系统未报告任何显示器。
+	This file system is read-only: CFA4 cannot write its files here.	此文件系统为只读：CFA4 无法在此写入文件。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	媒体缓存的位置及其最大大小在“媒体缓存”页面中设置。
+	read-only	只读
+	{count} display(s) found	找到 {count} 个显示器
+	{count} display(s), primary: {name}	{count} 个显示器，主显示器：{name}
+	{count} file system(s)	{count} 个文件系统
+	{count} file system(s) found	找到 {count} 个文件系统
+	{free} free on the media cache disk	媒体缓存磁盘可用 {free}
+	{size} free	可用 {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自动：窗口所在的显示器。未连接的显示器视为自动。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自动：{gb} GB 或磁盘的 {percent}%，取较大者。
+	Full-screen playback display:	全屏播放显示器：
+	Warn when free space is below:	可用空间低于此值时警告：
+	{name} (not connected)	{name}（未连接）
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	后置
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 尚不能从摄像机录制：录制功能将随 Live Studio 提供。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 不会自行导入任何内容：请在媒体浏览器中选择剪辑。
+	Camera clips (CLIP)	摄像机剪辑 (CLIP)
+	Camera folders	摄像机文件夹
+	Cameras & Card Readers	摄像机和读卡器
+	Cameras & Card Readers…	摄像机和读卡器…
+	External	外置
+	Front	前置
+	No camera, capture card or camera card found.	未找到摄像机、采集卡或摄像机存储卡。
+	Open in Media Browser	在媒体浏览器中打开
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	照相机和摄像机 (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	只读：系统报告的摄像机和采集卡，以及已连接的摄像机存储卡。CFA4 不会在此打开任何摄像机。
+	Reading the cameras failed: {error}	读取摄像机失败：{error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	设备已断开连接。
+	The system reports no format.	系统未报告任何格式。
+	{cameras} camera(s), {cards} camera card(s)	{cameras} 台摄像机，{cards} 张摄像机存储卡
+	{cameras} camera(s), {cards} camera card(s) found	找到 {cameras} 台摄像机，{cards} 张摄像机存储卡
+	{cards} camera card(s) found	找到 {cards} 张摄像机存储卡
+	{count} clip or photo file(s), {size}	{count} 个剪辑或照片文件，{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	喷枪
+	Buttons	按钮
+	Drawing Tablets	绘图板
+	Drawing Tablets…	绘图板…
+	Eraser	橡皮擦
+	Hover	悬停
+	Jog/shuttle (HID)	飞梭/穿梭 (HID)
+	MIDI & Control Devices	MIDI 和控制设备
+	MIDI & Control Devices…	MIDI 和控制设备…
+	MIDI Timecode input	MIDI 时间码输入
+	MIDI Timecode output	MIDI 时间码输出
+	MIDI controller	MIDI 控制器
+	No MIDI or control device found.	未找到 MIDI 或控制设备。
+	No drawing tablet found.	未找到绘图板。
+	Pen	笔
+	Pressure	压感
+	Puck (tablet mouse)	定位鼠标 (绘图板鼠标)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	只读：CFA4 找到的 MIDI 控制器、飞梭/穿梭设备和 MIDI 时间码端口。它们在“控制界面”和“时间码同步”页面中设置。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	只读：系统报告的笔、喷枪和定位鼠标。在 Wayland 下，绘图板有时要在笔第一次接触后才会出现。
+	Reading the input devices failed: {error}	读取输入设备失败：{error}
+	Receives	接收
+	Seat	座位
+	Sends	发送
+	System ID	系统 ID
+	Tangential pressure	切向压力
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	压感曲线和笔按钮属于系统设置。CFA4 目前还没有使用笔的功能，因此这里没有可设置的内容。
+	This device is set up on its own page.	此设备在其专属页面中设置。
+	Tilt (X/Y)	倾斜 (X/Y)
+	Timecode Sync…	时间码同步…
+	USB ID	USB ID
+	{count} control device(s) found	找到 {count} 个控制设备
+	{count} tablet device(s)	{count} 个绘图板设备
+	{count} tablet device(s) found	找到 {count} 个绘图板设备
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	已插入相机存储卡：{name}
+	Nothing	无操作
+	Notify	通知
+	Open the Media Browser	打开媒体浏览器
+	When a camera card is inserted:	插入相机存储卡时：
+# CFA4-SETTINGS-HW-006 K
+	Available as files	可作为文件访问
+	No access	无访问权限
+	No access to {name}	无权访问 {name}
+	Product	产品
+	Protocol	协议
+	Reading the USB devices failed: {error}	读取 USB 设备失败：{error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系统尚未将其挂载为文件；在基于 GNOME 的桌面上，打开文件管理器即可挂载。
+	USB camera / phone (PTP/MTP)	USB 相机 / 手机 (PTP/MTP)
+	USB device {id}	USB 设备 {id}
+	USB ids	USB ID
+	User access	用户访问权限
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	您无权访问 {node}。授予该权限的 udev 规则由发行版的 {package} 软件包提供；安装后请拔下设备再重新插入。
+	{count} USB camera(s) or phone(s) found	找到 {count} 台 USB 相机或手机
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	基于用户报告，而非对这张卡本身的测量。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 不会安装它。这是一个会修改系统启动、仅限 NVIDIA、采用 GPL-2.0-only 许可的内核模块。
+	Experimental	实验性
+	GPU Unlock (information)	GPU Unlock（信息）
+	GPU Unlock datasheet on System Settings (root)…	系统设置（root）中的 GPU Unlock 数据表…
+	GPU Unlock: {status}	GPU Unlock：{status}
+	Hardware-blocked	被硬件阻止
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	笔记本 GPU：当机器在空闲时关闭 GPU，解锁可能会丢失。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	未找到 NVIDIA GPU。
+	Not supported	不支持
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	不在任何上游列表中。专业卡（RTX A 系列、数据中心）本就以完整张量速率运行：没有可解锁的内容。
+	Partly works, not installable	部分可用，不可安装
+	Reported	有报告
+	Snapshot of {date}: {sources}	{date} 的快照：{sources}
+	Source: {project} {version}, commit {commit}, licence {license}	来源：{project} {version}，提交 {commit}，许可证 {license}
+	The module accepts this card, but there is no measurement or report.	模块接受此卡，但没有测量或报告。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	上游仅在使用其专用开关（{switch}）和该卡的确切 PCI 地址时才允许。
+	The upstream measured this exact card, stock and unlocked.	上游测量过这张卡本身，包括原厂状态和解锁状态。
+	Untested	未测试
+	Upstream installation guides:	上游安装指南：
+	Upstream measurement	上游测量
+	Watch list (not installable):	关注列表（不可安装）：
+	{project} (10de:{device}): {state}	{project} (10de:{device})：{state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	声道配置
+	Default Input {name} is not connected: recording from the system default.	默认输入 {name} 未连接：改用系统默认输入录音。
+	Input	输入
+	Input level: peak {peak}, RMS {rms}	输入电平：峰值 {peak}，RMS {rms}
+	Last detected: {time}	上次检测：{time}
+	Measuring {name} for 3 seconds…	正在测量 {name}，持续 3 秒…
+	More than two output channels	超过两个输出声道
+	No audio device found: playback is silent.	未找到音频设备：播放无声。
+	No connected device to test.	没有可测试的已连接设备。
+	None found	未找到
+	Not connected now. The setting is kept; the system default plays until it is back.	当前未连接。设置会保留；在设备恢复前由系统默认设备播放。
+	Playback at 48 kHz, stereo, float	以 48 kHz、立体声、浮点播放
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	播放使用媒体的采样率；缓冲区跟随声音服务器。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	在 {name} 上播放 −18 dBFS 的 1 kHz 测试音：左声道在输出 {l}，然后右声道在输出 {r}。
+	Preferred format	首选格式
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio 后备（此处无法启动 PipeWire）
+	Reading the audio devices failed: {error}	读取音频设备失败：{error}
+	Recording	录音
+	Sample formats	采样格式
+	Sample rate	采样率
+	Sound server: {server}	声音服务器：{server}
+	Stop playback to test a device.	请停止播放以测试设备。
+	Test Audio Device	测试音频设备
+	The device could not be opened.	无法打开设备。
+	The device does not record float samples.	设备不录制浮点采样。
+	The device does not take 48 kHz float.	设备不接受 48 kHz 浮点。
+	The test failed: {error}	测试失败：{error}
+	offline	未连接
+	system default	系统默认
+	used by CFA4	CFA4 正在使用
+	{name} is not connected: the system default is used.	{name} 未连接：使用系统默认设备。
+	{outputs} output(s), {inputs} input(s) found	找到 {outputs} 个输出、{inputs} 个输入
+# CFA4-SETTINGS-HW-008 N
+	Available	可用
+	Compressed RAM (zram)	压缩内存 (zram)
+	Could not be read	无法读取
+	Decoded frames held by CFA4	CFA4 保留的已解码帧
+	Memory limit (control group)	内存限制（控制组）
+	Reading the memory failed: {error}	读取内存失败：{error}
+	System memory	系统内存
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	帧缓存（{budget}）大于 CFA4 控制组的内存限制（{limit}）。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	帧缓存（{budget}）超过可用内存（{available}）的一半。
+	Total	总计
+	{free} free of {total}	{total} 中 {free} 空闲
+	{stored} stored	已存储 {stored}
+	{total} RAM	{total} 内存
+	{total} RAM, {available} available; frame cache {budget}	{total} 内存，{available} 可用；帧缓存 {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D 资源
+	3D Assets…	3D 资源…
+	3D Tools	3D 工具
+	Route:	路线：
+	Check Files	检查文件
+	Relink…	重新链接…
+	Import 3D Asset	导入 3D 资源
+	Relink 3D Asset	重新链接 3D 资源
+	Up to date	已是最新
+	Changed since import	导入后已更改
+	File not found	未找到文件
+	A dependency is missing	缺少依赖项
+	Path not allowed	路径不允许
+	Cannot be read	无法读取
+	missing	缺失
+	The 3D asset was removed.	已移除 3D 资源。
+	The 3D asset was imported.	已导入 3D 资源。
+	Clip Black	黑色裁剪
+	Clip White	白色裁剪
+	Foreground Level	前景电平
+	Foreground Recovery	前景恢复
+	Spill Compensation	溢色补偿
+	Translucent Screen Key	半透明屏幕键
+	Proxy and Preview	代理与预览
+	Transcoding	转码
+	New projects start with proxy creation on import	新项目在导入时创建代理
+	Proxy preset	代理预设
+	Make proxies only of clips wider than	仅为宽度大于以下值的片段创建代理
+	Proxy folder	代理文件夹
+	Look for the proxies a camera wrote when importing	导入时查找摄像机写入的代理
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空文件夹表示媒体旁的 Proxies 文件夹。启用代理的开关在“媒体”页面。已有项目保留其摄取设置。
+	Transcode preset	转码预设
+	Offer a transcode for files only a supplementary backend opens	对仅由补充后端打开的文件提供转码建议
+	Use the transcoded file in the project (the original stays on disk)	在项目中使用转码后的文件（原文件保留在磁盘上）
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 从不自行转码：建议只是一行可以忽略的提示。
+	Transcode…	转码…
+	Interface	界面
+	Simple	简单
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	简单模式只显示项目面板、监视器和时间线；其他面板仍在“窗口”菜单中，所有菜单和命令的工作方式与完整模式相同。
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D：上面的文件是左眼，右眼是第二个文件
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	音频声道
+	Choose the film folder, the projector certificate and the KDM folder.	选择影片文件夹、放映机证书和 KDM 文件夹。
+	Choose the location and the film name.	选择位置和影片名称。
+	Choose the right-eye file.	选择右眼文件。
+	Choose the video file.	选择视频文件。
+	Cinema	影院
+	Create KDM	创建 KDM
+	Create KDM…	创建 KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP 引擎
+	DCP made: {path}	DCP 已生成：{path}
+	DCP standard	DCP 标准
+	DCP with DCP-o-matic	使用 DCP-o-matic 制作 DCP
+	DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
+	DCP-o-matic film folder	DCP-o-matic 影片文件夹
+	DCP-o-matic status is not known yet.	DCP-o-matic 的状态尚不清楚。
+	Disk space needed: about {size} (intermediate master and DCP)	所需磁盘空间：约 {size}（中间母版和 DCP）
+	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
+	Film name	影片名称
+	Formulation	表述
+	Frame rate	帧率
+	From the content	来自内容
+	Interop is the older packaging some cinema servers still need	Interop 是一些影院服务器仍然需要的旧式封装
+	KDM folder	KDM 文件夹
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	请保留 DCP-o-matic 影片文件夹：内容密钥只在那里，每个 KDM 都由它生成。
+	Looked in: {dir}	查找位置：{dir}
+	Make DCP	制作 DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	磁盘空间不足，无法存放中间母版和 DCP。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	可选：.srt、.ssa、.ass 或 DCP 字幕 .xml
+	Optional: certificate files, separated by ;	可选：证书文件，用 ; 分隔
+	Projector certificate	放映机证书
+	Publish	发布
+	Right eye	右眼
+	Starting DCP-o-matic…	正在启动 DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP 由 DCP-o-matic 制作
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 附带的 DCP-o-matic 没有 KDM 工具。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 附带的 DCP-o-matic 缺失或已损坏。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	内容密钥保留在影片文件夹中；CFA4 从不复制或显示它们。
+	The engine did not start a job.	引擎没有启动任务。
+	The film name; the DCP folder gets its ISDCF name	影片名称；DCP 文件夹会获得其 ISDCF 名称
+	This engine has no DCP-o-matic support.	此引擎不支持 DCP-o-matic。
+	Trusted devices	受信任的设备
+	Turn off forensic marking of the picture	关闭画面的取证标记
+	Turn off forensic marking of the sound	关闭声音的取证标记
+	Valid for	有效期
+	Valid from	有效起始
+	Valid from now	从现在起有效
+	Video bit rate	视频码率
+	Video file	视频文件
+	Video files	视频文件
+	hours	小时
+	not enough	不足
+	weeks	周
+	years	年
+	{count} KDMs made	已生成 {count} 个 KDM
+	Cinema screen	放映厅
+	The 3D asset was relinked.	已重新链接 3D 资源。
+	All files are as imported.	所有文件与导入时一致。
+	Some files changed or are missing.	部分文件已更改或缺失。
+	Files the asset needs:	资源所需的文件：
+	Not carried over from the file:	未从文件带入：
+	A: external EXR exchange	A：外部 EXR 交换
+	B: native import	B：原生导入
+	H.264 (full size)	H.264 (原始尺寸)
+	H.264, ¼ size	H.264, ¼ 尺寸
+	H.264, ½ size	H.264, ½ 尺寸
+	ProRes 422 HQ (full size)	ProRes 422 HQ (原始尺寸)
+	ProRes 422 LT (full size)	ProRes 422 LT (原始尺寸)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ 尺寸
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ 尺寸
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ 尺寸
+# F10-C17: credits template browser (kinds, genres)
+	Action	动作
+	Add Genre…	添加类型…
+	Add…	添加…
+	All genres	所有类型
+	All kinds	所有种类
+	Animated Text	动画文字
+	Browse the credits and graphics templates by kind and genre, with a picture of each	按种类和类型浏览演职员表模板和图形模板,并显示每个模板的图片
+	Cast Introductions	角色介绍
+	Chapter Titles	章节标题
+	Classic Credits	经典演职员表
+	Comedy	喜剧
+	Credits template (*.cfa4credtpl)	演职员表模板 (*.cfa4credtpl)
+	Dance	舞蹈片
+	Documentary	纪录片
+	Documentary Titles	纪录片标题
+	Drama	剧情
+	Everywhere	所有位置
+	Family and Children	家庭与儿童
+	Fantasy	奇幻
+	Film Endings	影片结尾
+	Film Openings	影片开场
+	Genre	类型
+	Genres	类型
+	Genres: {genres}	类型:{genres}
+	Genres…	类型…
+	Graphics template (*.fcgt)	图形模板 (*.fcgt)
+	Graphics templates inside: {names}	内含图形模板:{names}
+	Graphics templates too	同时显示图形模板
+	Hide	隐藏
+	Historical and Costume	历史与古装
+	Horror	恐怖
+	Live Show and Broadcast	直播节目与转播
+	Made for	用途
+	Made for: {kinds}	用途:{kinds}
+	Music and Musical	音乐与歌舞
+	My templates	我的模板
+	Name of the genre:	类型名称:
+	News	新闻
+	No template matches.	没有匹配的模板。
+	Parody	恶搞
+	Reality Show	真人秀
+	Rename Genre…	重命名类型…
+	Rolling Credits	滚动演职员表
+	Romance	爱情
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	以新名称保存副本,包括其种类和类型;内置模板保持不变
+	Save as…	另存为…
+	Save in	保存到
+	Science Fiction	科幻
+	Short and Festival Film	短片与影展作品
+	Show and Broadcast Graphics	节目与播出图形
+	Templates…	模板…
+	This project	此项目
+	Thriller and Crime	惊悚与犯罪
+	Use this template in the Credits window (a graphics template is placed at the playhead)	在演职员表窗口中使用此模板(图形模板放在播放头处)
+	War	战争
+	Western	西部
+	{name} (graphics template)	{name}(图形模板)
+	{name} (hidden)	{name}(已隐藏)
+	Edge Contrast	边缘对比度
+	Matte Refine	遮罩优化
+	Refine Amount	优化量
+	Refine Detail	优化细节
+	Refine Radius	优化半径
+# F10-C18: text warp and glow
+	Arc	弧形
+	Glow Blur	辉光模糊
+	Glow Opacity	辉光不透明度
+	Glow Size	辉光大小
+	Perspective Distance	透视距离
+	Perspective Tilt	透视倾斜
+	Perspective Turn	透视转动
+	Text Warp	文本变形
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 文件夹 (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, 章节来自序列的章节标记
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	画质调优
+	Lookahead	预读
+	Unidirectional B-frames	单向 B 帧
+	High quality	高质量
+	Ultra high quality	超高质量
+	Headphone monitor	耳机监听
+	Monitor	监听
+	Speakers (stereo)	扬声器（立体声）
+	Headphones (binaural)	耳机（双耳）
+	HRTF set (builtin or a .maudhrtf file)	HRTF 集（内置或 .maudhrtf 文件）
+	Room	房间
+	LFE level cut	LFE 衰减
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	从下到上
+	From Center	从中心
+	Invert Mask	反相遮罩
+	Mask and Reveal	遮罩与显现
+	Mask with Layer	以图层遮罩
+	Reveal	显现
+	Reveal Progress	显现进度
+	Reveal Softness	显现柔和度
+	Right to Left	从右到左
+	Top to Bottom	从上到下
+	Expr	表达式
+	Save Expression	保存表达式
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(关)
+	All mice	所有鼠标
+	Calibrate left/right	校准左/右
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校准：在所选鼠标上先按左键，再按右键，然后按停止。
+	Evdev devices	evdev 设备
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev 只读取在此处打开的设备，并且只在 CFA4 窗口处于活动状态时读取。
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak 无权访问输入设备：flatpak override --user --device=input io.github.ubuntuokos.cfa4（需要 Flatpak 1.15.6 或更高版本）。
+	Left/right swap	左右互换
+	Middle-button emulation is on for this mouse.	此鼠标已开启中键模拟。
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	无权读取此设备：请安装 CFA4 的 udev 规则（uaccess）并重新插入设备。
+	Not swapped	未互换
+	Old single-device setting (read-only): {device}	旧的单设备设置（只读）：{device}
+	Refresh devices	刷新设备
+	Swapped	已互换
+	Take over	接管
+	The device list is not available.	设备列表不可用。
+	The same device in another port? It was {device}.	同一设备换了端口？之前是 {device}。
+	The two paths would give different roles.	两条路径会给出不同的角色。
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	此设备也会报告为键盘，可能发送按键。CFA4 只处理学习过的按钮代码，但系统权限覆盖整个设备。
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	两个已连接的鼠标配对了同一个 Qt 按钮 {code}；在同一窗口中无法区分它们的 Qt 副本。
+	keyboard interface	键盘接口
+	mouse	鼠标
+	unplugged	已拔出
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	指针下没有关键帧
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	指针下没有可跳转的对象
+	No effect under the pointer	指针下没有效果
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	指针下没有项目条目
+# F10-C18c: character animation
+	Animate	动画
+	Backward	反向
+	Character Animation	字符动画
+	Forward	正向
+	Letters	字母
+	Lines	行
+	Overlap	重叠
+	Start Offset	起始偏移
+	Start Opacity	起始不透明度
+	Start Rotation	起始旋转
+	Start Scale	起始缩放
+	Words	单词
+	Binaural stereo (for headphones)	双耳立体声（用于耳机）
+	Quick Clip	快速剪辑
+	QuickClip	快速剪辑
+	Open in Quick Clip	在快速剪辑中打开
+	Open in Quick Mode	在快速模式中打开
+	Open in Full Editor	在完整编辑器中打开
+	Drag video files here, or click Open	将视频文件拖到此处，或点击“打开…”
+	Cut at Playhead	在播放头处剪切
+	Move Earlier	前移
+	Move Later	后移
+	Check and Export…	检查并导出…
+	Comes in a later version of the quick mode	将在快速模式的后续版本中提供
+	No problems found.	未发现问题。
+	{count} problems marked on the timeline.	已在时间线上标记 {count} 个问题。
+	No quick clip yet	尚无快速剪辑
+	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
+	Some files were not imported: {errors}	部分文件未能导入：{errors}

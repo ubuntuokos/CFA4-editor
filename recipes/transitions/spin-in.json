@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "transition-spin-in",
+  "name": "Spin in",
+  "category": "transition",
+  "summary": "The incoming clip spins into place while the outgoing one fades.",
+  "tags": [
+    "spin",
+    "rotate"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "turn",
+      "label": "Start angle (°)",
+      "kind": {
+        "type": "number",
+        "min": -3600.0,
+        "max": 3600.0,
+        "default": -90.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": 0.0,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "rotation",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "turn"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": 0.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 254016000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

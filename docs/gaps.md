@@ -110,7 +110,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   decode); AV1 hardware encode; ~48 of Premiere's
   ~82 accelerated effects (keys, masks, Lumetri curves / wheels / HSL, distortions, transitions);
   external video I/O (DeckLink / AJA, Mercury Transmit), control surfaces (EUCON / Mackie);
-  a CPU fallback adapter renders everything on the CPU (#632).
+  the compositor follows the router onto the right GPU and a software adapter no longer takes exports (#632, CFA4-ACCEL-G5-IV1-001).
 - **Estimate:** 100–170 h (hardware we don't own needs a human). Doc:
   [hardware-parity.md](hardware-parity.md).
 
@@ -251,6 +251,13 @@ distributions are not targets.
   Enhance Speech, Auto Reframe beyond heuristics, auto colour, Auto-Tag Audio Types.
 - **Have:** local Whisper transcription (off in releases, G19), Kokoro-82M text-to-speech
   narration (#278), scene edit detection, colour match.
+- **Object Mask, phase A (no AI crate; plan OBJECT-MASK-PLAN-001):** done: object data model
+  and RLE masks (OM-A1, `Project.objects`, schema v17), `Mask.source` (OM-A2), raster mask coverage
+  (OM-A3), SORT box tracking (`cfa4-objtrack`, OM-A4), the commands `objects.createFromBox`,
+  `objects.list`, `objects.remove` (OM-A5a) and `objects.track` (OM-A5b). Open: the GPU raster
+  path and the render hookup of object masks (OM-A6; `GpuMask` still covers path masks only),
+  and the Qt6 object panel (phase C, needs its own plan). Segmentation and detection models are
+  phase B/C and stay behind the ADR 0008 F0 gate.
 - **Candidates from the glitch-effect review (2026-10-30):** a subject-masked glitch (Pixel Sort,
   Block Glitch or Databend only on a person or object) needs the same segmentation model as Object
   Mask; the reviewed example, h43lb1t0/PixelSorter, uses YOLOv8 (AGPL-3.0), which CFA4 can offer
@@ -301,6 +308,7 @@ distributions are not targets.
   AC-3 / E-AC-3 audio (the `cfa4-ac3` encoder exists, #86; export wiring #119),
   interlaced encoding other than MPEG-2, smart render; HEVC B pictures in the export (the encoder codes them since #171, `bframes`; the export setting is open), SAO, 2-pass and 4:2:2 / 4:4:4 encoding
   (#171–#180).
+- **DCP through DCP-o-matic** (plan CFA4-DCPOMATIC-001, done 2026-12-07): the `.deb` carries CFA4's own DCP-o-matic 2.18.51 command-line build (`/usr/lib/cfa4/dcpomatic`, off `PATH`), which writes what CFA4's own DCP export does not: Interop, several contents, 3D from two eye files, subtitle tracks, encrypted DCPs and KDMs, from the Export window (File ▸ Export) or Tools ▸ Video Tools ▸ Publish ([dcpomatic.md](development/dcpomatic.md)). The tarball, AppImage and Flatpak do not carry it.
 - **Have:** MPEG-2 export (#243: program stream with DVD LPCM, transport stream / BDAV `.m2ts`
   with AAC, `.m2v` elementary stream; IBBP with closed GOPs by default, #240; interlaced upper / lower field first with
   per-macroblock field prediction and field DCT, #241; CBR with real vbv_delay and stuffing, or
@@ -371,7 +379,7 @@ distributions are not targets.
 
 ## G18. Effects depth: approximations and missing behaviour
 
-- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, but its analysis is not stored on disk yet and it has no rolling-shutter model (Perspective is a real homography), Morph Cut has no face tracking
+- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, and its trajectory analysis is stored in the media cache like the other methods' (S4, CFA4-STABILIZER-001), but it has no rolling-shutter model (Perspective is a real homography), Morph Cut has no face tracking
   (and occlusion edges are soft), Lumetri HDR-aware maths, multicam paging beyond 16 angles,
   redesigned 26.0 mask tools (a stored, re-editable
   corner radius: rounding bakes fillets into the path, so a rounded corner cannot be re-rounded later).
@@ -422,3 +430,4 @@ distributions are not targets.
 | 2026-11-11 | minor | G1: `cfa4-metrics` (CIEDE2000 ΔE, SSIM) as the harness's scoring layer |
 | 2026-11-21 | minor | G18: real codec datamosh (Datamosh transition, Datamosh Bloom effect) |
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
+| 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |

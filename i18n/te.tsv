@@ -23,6 +23,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see te.tsv.attribution.
 
+	Inner/Outer Matte	అంతర్గత/బాహ్య మ్యాట్
+	Inner Matte	అంతర్గత మ్యాట్
+	Outer Matte	బాహ్య మ్యాట్
+	Sample Radius	నమూనా వ్యాసార్థం
 	'{name}' already exists. Replace it?	'{name}' ఇప్పటికే ఉంది. దాన్ని భర్తీ చేయాలా?
 	AAC	AAC
 	AAF…	AAF…
@@ -5205,6 +5209,8 @@ export.summary	Low	తక్కువ
 	{count} segments written and verified	వ్రాసి ధృవీకరించిన విభాగాలు: {count}
 	{count} subclips made from the segments	విభాగాల నుండి సృష్టించిన ఉప-క్లిప్‌లు: {count}
 	{name} ({frames} frames)	{name} ({frames} ఫ్రేమ్‌లు)
+	Difference Matte	తేడా మ్యాట్
+	Clean Plate	శుభ్రమైన నేపథ్యం
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, స్టీరియో 1-బిట్ DSD, 2.8224 MHz (SACD రేట్)
@@ -5272,3 +5278,588 @@ export.summary	Low	తక్కువ
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	రెసిపీలు
+	Opening	ప్రారంభం
+	Outro	ముగింపు
+	Transition	పరివర్తన
+	Typography	టైపోగ్రఫీ
+	Camera	కెమెరా
+	Rhythm	లయ
+	Interaction	పరస్పర చర్య
+	UI entrance	ఇంటర్‌ఫేస్ ప్రవేశం
+	Data	డేటా
+	Position X	స్థానం X
+	Position Y	స్థానం Y
+	Scale width	స్కేల్ వెడల్పు
+	Scale height	స్కేల్ ఎత్తు
+	Draft	డ్రాఫ్ట్
+	In review	సమీక్షలో ఉంది
+	Approved	ఆమోదించబడింది
+	Nothing to preview	ప్రివ్యూ చేయడానికి ఏమీ లేదు
+	No recipe folder	రెసిపీ ఫోల్డర్ లేదు
+	Open folder…	ఫోల్డర్ తెరవండి…
+	Search recipes	రెసిపీలను వెతకండి
+	Apply to selected clips	ఎంచుకున్న క్లిప్‌లకు వర్తింపజేయండి
+	{n} recipes loaded.	{n} రెసిపీలు లోడ్ అయ్యాయి.
+	{n} files were refused (first: {file}: {code}).	{n} ఫైళ్లు తిరస్కరించబడ్డాయి (మొదటిది: {file}: {code}).
+	All categories	అన్ని వర్గాలు
+	All tags	అన్ని ట్యాగ్‌లు
+	{shown} of {total} recipes	{total} రెసిపీలలో {shown}
+	Select a recipe	ఒక రెసిపీని ఎంచుకోండి
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	ఈ రెసిపీ {n} క్లిప్‌లను ఈ క్రమంలో యానిమేట్ చేస్తుంది: {names}. అన్ని క్లిప్‌లను ఎంచుకోండి.
+	The source text is valid; this is its preview. Apply uses the library recipe.	మూల వచనం చెల్లుబాటు అవుతుంది; ఇది దాని ప్రివ్యూ. వర్తింపజేయడం లైబ్రరీలోని రెసిపీని ఉపయోగిస్తుంది.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	సిస్టమ్ సెట్టింగ్‌లు (root)
+	System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)…
+	GPU access	GPU యాక్సెస్
+	VA-API drivers	VA-API డ్రైవర్లు
+	NPU driver	NPU డ్రైవర్
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	ప్రతి GPU, NPU పరికర నోడ్‌ను మీరు తెరవగలరా. సరిచేయడం మిమ్మల్ని లేని గ్రూప్‌లో (render, video) చేరుస్తుంది; ఆ తర్వాత లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel, AMD GPUల హార్డ్‌వేర్ వీడియో డీకోడింగ్ డ్రైవర్ (Ubuntu ప్యాకేజీలు). NVDECతో డీకోడ్ చేసే NVIDIAకి అవసరం లేదు.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU కెర్నల్ మాడ్యూల్, ఫర్మ్‌వేర్ ఉన్నాయా. తనిఖీ మాత్రమే: ఏమి ఇన్‌స్టాల్ చేయాలో CFA4 చూపిస్తుంది.
+	Not needed	అవసరం లేదు
+	Waiting for logout	లాగ్ అవుట్ కోసం వేచి ఉంది
+	Undo: {command}	రద్దు చేయి: {command}
+	The engine sent no plan.	ఇంజిన్ ప్రణాళిక పంపలేదు.
+	Plan failed: {error}	ప్రణాళిక విఫలమైంది: {error}
+	Waiting for the administrator password…	నిర్వాహకుడి పాస్‌వర్డ్ కోసం వేచి ఉంది…
+	Done.	పూర్తయింది.
+	Log out and in again for the change to take effect.	మార్పు అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	Cancelled: nothing was changed.	రద్దు చేయబడింది: ఏమీ మారలేదు.
+	Failed: {error}	విఫలమైంది: {error}
+	Rolled back: {steps}	వెనక్కి తీసుకోబడింది: {steps}
+	unknown error	తెలియని లోపం
+	The actions here ask for an administrator password and change the system outside CFA4.	ఇక్కడి చర్యలు నిర్వాహకుడి పాస్‌వర్డ్ అడుగుతాయి, CFA4 బయట సిస్టమ్‌ను మారుస్తాయి.
+	Check All	అన్నీ తనిఖీ చేయి
+	Check failed: {error}	తనిఖీ విఫలమైంది: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	ఈ బిల్డ్ మార్పులు చేయలేదు (లేనివి: {missing}). తనిఖీలు నడుస్తాయి.
+	Components	భాగాలు
+	Log	లాగ్
+	No system change was made by CFA4 yet.	CFA4 ఇంకా సిస్టమ్‌ను మార్చలేదు.
+	State: {state}	స్థితి: {state}
+	Plan…	ప్రణాళిక…
+	Run Undo…	రద్దు అమలు చేయి…
+	Apply…	వర్తింపజేయి…
+	Undo…	రద్దు చేయి…
+	Undo plan	రద్దు ప్రణాళిక
+	Plan	ప్రణాళిక
+	Nothing to do.	చేయవలసింది ఏమీ లేదు.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU లేదా NPUకి గ్రూప్ లేదా డ్రైవర్ కావాలి: సిస్టమ్ సెట్టింగ్‌లు (root) తెరవండి…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API డ్రైవర్ ఇన్‌స్టాల్ చేయండి లేదా GPU యాక్సెస్ సరిచేయండి: సిస్టమ్ సెట్టింగ్‌లు (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU లేదా NPUని తెరవలేము: గ్రూప్ సభ్యత్వం లేదు (సిస్టమ్ సెట్టింగ్‌లు (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 GPU తయారీదారుల డ్రైవర్లను ఇన్‌స్టాల్ చేయదు. గ్రూప్ సభ్యత్వం, VA-API డ్రైవర్ సిస్టమ్ సెట్టింగ్‌లు (root)లో సరిచేయబడతాయి.
+	CPU	CPU
+	Decoded frames: {budget}	డీకోడ్ చేసిన ఫ్రేమ్‌లు: {budget}
+	Diagnostics	డయాగ్నస్టిక్స్
+	Drivers	డ్రైవర్లు
+	Every job runs here	ప్రతి పని ఇక్కడే నడుస్తుంది
+	Hardware Overview…	హార్డ్‌వేర్ అవలోకనం…
+	Kernel driver: {driver}	కెర్నల్ డ్రైవర్: {driver}
+	Log out and in again for the GPU group to take effect.	GPU గ్రూప్ అమలు కావడానికి లాగ్ అవుట్ చేసి మళ్లీ లాగిన్ అవ్వండి.
+	No GPU or NPU: everything runs on the CPU.	GPU లేదా NPU లేదు: అంతా CPUపై నడుస్తుంది.
+	No audio output: playback is silent.	ఆడియో అవుట్‌పుట్ లేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంటుంది.
+	No component.	భాగం లేదు.
+	No control surface connected.	కంట్రోల్ సర్ఫేస్ ఏదీ కనెక్ట్ కాలేదు.
+	No device found.	పరికరం కనబడలేదు.
+	No hardware decoder ({reason}).	హార్డ్‌వేర్ డీకోడర్ లేదు ({reason}).
+	No kernel driver is bound to this device.	ఈ పరికరానికి కెర్నల్ డ్రైవర్ కట్టుబడి లేదు.
+	Nothing to report.	నివేదించడానికి ఏమీ లేదు.
+	Open…	తెరువు…
+	Overview	అవలోకనం
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	చదవడానికి మాత్రమే: ఈ మెషీన్ హార్డ్‌వేర్ స్థితి ఒక్క చూపులో. ప్రతి వరుస దాని స్వంత పేజీని తెరుస్తుంది.
+	Software decoding only	సాఫ్ట్‌వేర్ డీకోడింగ్ మాత్రమే
+	The processor	ప్రాసెసర్
+	{count} device(s) connected	{count} పరికరాలు కనెక్ట్ అయ్యాయి
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు
+	no driver	డ్రైవర్ లేదు
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	మానిటర్ 1 పిక్సెల్ = డిస్‌ప్లే {n} పిక్సెల్(లు)
+	Auto-save	స్వయంచాలక భద్రపరచడం
+	CFA4 keeps none of its files here.	CFA4 తన ఫైళ్లను ఇక్కడ ఉంచదు.
+	CFA4 warns below {size} free.	ఖాళీ స్థలం {size} కంటే తక్కువైతే CFA4 హెచ్చరిస్తుంది.
+	CFA4's own display settings are on the Color page.	CFA4 సొంత డిస్‌ప్లే సెట్టింగ్‌లు రంగు పేజీలో ఉన్నాయి.
+	Color management	రంగు నిర్వహణ
+	Display {n}	డిస్‌ప్లే {n}
+	Displays	డిస్‌ప్లేలు
+	Displays…	డిస్‌ప్లేలు…
+	File system	ఫైల్ సిస్టమ్
+	Free	ఖాళీ
+	Full-screen playback	పూర్తి స్క్రీన్ ప్లేబ్యాక్
+	Low on space: {free} free on {root}.	స్థలం తక్కువ: {root}లో {free} ఖాళీ.
+	Manufacturer	తయారీదారు
+	Media cache	మీడియా కాష్
+	Media cache database	మీడియా కాష్ డేటాబేస్
+	Monitor pixels	మానిటర్ పిక్సెళ్లు
+	Mount point	మౌంట్ పాయింట్
+	No file system found.	ఫైల్ సిస్టమ్ కనుగొనబడలేదు.
+	Not known	తెలియదు
+	Open project	తెరిచిన ప్రాజెక్ట్
+	Physical size	భౌతిక పరిమాణం
+	Pixel density	పిక్సెల్ సాంద్రత
+	Primary	ప్రాథమిక
+	Read-only	చదవడానికి మాత్రమే
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన డిస్‌ప్లేలు. CFA4 ఇక్కడ ఏ డిస్‌ప్లే సెట్టింగ్‌నూ మార్చదు.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	చదవడానికి మాత్రమే: మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లు, CFA4 తన ఫైళ్లను ఎక్కడ ఉంచుతుందో. CFA4 ఇక్కడ డిస్క్‌లలో ఏమీ మార్చదు.
+	Reading the displays failed: {error}	డిస్‌ప్లేలను చదవడం విఫలమైంది: {error}
+	Reading the mounted file systems failed: {error}	మౌంట్ చేసిన ఫైల్ సిస్టమ్‌లను చదవడం విఫలమైంది: {error}
+	Refresh rate	రిఫ్రెష్ రేట్
+	Resolution	రిజల్యూషన్
+	Serial number	సీరియల్ నంబర్
+	Smaller than {w} × {h}	{w} × {h} కంటే చిన్నది
+	Storage Devices	నిల్వ పరికరాలు
+	Storage Devices…	నిల్వ పరికరాలు…
+	Suitable	తగినది
+	The display is gone.	డిస్‌ప్లే ఇక కనెక్ట్ అయి లేదు.
+	The file system is gone.	ఫైల్ సిస్టమ్ ఇక మౌంట్ అయి లేదు.
+	The media cache disk is read-only.	మీడియా కాష్ డిస్క్ చదవడానికి మాత్రమే.
+	The system reports no display.	సిస్టమ్ ఏ డిస్‌ప్లేనూ నివేదించడం లేదు.
+	This file system is read-only: CFA4 cannot write its files here.	ఈ ఫైల్ సిస్టమ్ చదవడానికి మాత్రమే: CFA4 తన ఫైళ్లను ఇక్కడ రాయలేదు.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	మీడియా కాష్ ఎక్కడ ఉంటుందో, ఎంత పెరగవచ్చో మీడియా కాష్ పేజీలో సెట్ చేయబడుతుంది.
+	read-only	చదవడానికి మాత్రమే
+	{count} display(s) found	{count} డిస్‌ప్లే(లు) కనుగొనబడ్డాయి
+	{count} display(s), primary: {name}	{count} డిస్‌ప్లే(లు), ప్రాథమిక: {name}
+	{count} file system(s)	{count} ఫైల్ సిస్టమ్(లు)
+	{count} file system(s) found	{count} ఫైల్ సిస్టమ్(లు) కనుగొనబడ్డాయి
+	{free} free on the media cache disk	మీడియా కాష్ డిస్క్‌లో {free} ఖాళీ
+	{size} free	{size} ఖాళీ
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	స్వయంచాలకం: విండో ఉన్న డిస్‌ప్లే. కనెక్ట్ కాని డిస్‌ప్లే స్వయంచాలకంగా లెక్కించబడుతుంది.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	స్వయంచాలకం: {gb} GB లేదా డిస్క్‌లో {percent}%, ఏది ఎక్కువైతే అది.
+	Full-screen playback display:	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే:
+	Warn when free space is below:	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు:
+	{name} (not connected)	{name} (కనెక్ట్ కాలేదు)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	వెనుక
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ఇంకా కెమెరాల నుండి రికార్డ్ చేయదు: రికార్డింగ్ Live Studioతో వస్తుంది.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 తనంతట తాను ఏదీ దిగుమతి చేయదు: మీడియా బ్రౌజర్‌లో క్లిప్‌లను ఎంచుకోండి.
+	Camera clips (CLIP)	కెమెరా క్లిప్‌లు (CLIP)
+	Camera folders	కెమెరా ఫోల్డర్‌లు
+	Cameras & Card Readers	కెమెరాలు మరియు కార్డ్ రీడర్‌లు
+	Cameras & Card Readers…	కెమెరాలు మరియు కార్డ్ రీడర్‌లు…
+	External	బాహ్య
+	Front	ముందు
+	No camera, capture card or camera card found.	కెమెరా, క్యాప్చర్ కార్డ్ లేదా కెమెరా కార్డ్ ఏదీ కనుగొనబడలేదు.
+	Open in Media Browser	మీడియా బ్రౌజర్‌లో తెరువు
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	ఫోటో మరియు వీడియో కెమెరా (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన కెమెరాలు, క్యాప్చర్ కార్డ్‌లు, కనెక్ట్ చేసిన కెమెరా కార్డ్‌లు. CFA4 ఇక్కడ ఏ కెమెరానూ తెరవదు.
+	Reading the cameras failed: {error}	కెమెరాలను చదవడం విఫలమైంది: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	పరికరం ఇక కనెక్ట్ అయి లేదు.
+	The system reports no format.	సిస్టమ్ ఏ ఫార్మాట్‌నూ నివేదించడం లేదు.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} కెమెరా(లు), {cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{cards} camera card(s) found	{cards} కెమెరా కార్డ్(లు) కనుగొనబడ్డాయి
+	{count} clip or photo file(s), {size}	{count} క్లిప్ లేదా ఫోటో ఫైల్(లు), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	ఎయిర్‌బ్రష్
+	Buttons	బటన్‌లు
+	Drawing Tablets	డ్రాయింగ్ టాబ్లెట్‌లు
+	Drawing Tablets…	డ్రాయింగ్ టాబ్లెట్‌లు…
+	Eraser	ఎరేజర్
+	Hover	హోవర్
+	Jog/shuttle (HID)	జాగ్/షటిల్ (HID)
+	MIDI & Control Devices	MIDI మరియు నియంత్రణ పరికరాలు
+	MIDI & Control Devices…	MIDI మరియు నియంత్రణ పరికరాలు…
+	MIDI Timecode input	MIDI టైమ్‌కోడ్ ఇన్‌పుట్
+	MIDI Timecode output	MIDI టైమ్‌కోడ్ అవుట్‌పుట్
+	MIDI controller	MIDI కంట్రోలర్
+	No MIDI or control device found.	MIDI లేదా నియంత్రణ పరికరం కనుగొనబడలేదు.
+	No drawing tablet found.	డ్రాయింగ్ టాబ్లెట్ కనుగొనబడలేదు.
+	Pen	పెన్
+	Pressure	ఒత్తిడి
+	Puck (tablet mouse)	పక్ (టాబ్లెట్ మౌస్)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	చదవడానికి మాత్రమే: CFA4 కనుగొన్న MIDI కంట్రోలర్‌లు, జాగ్/షటిల్ పరికరాలు, MIDI టైమ్‌కోడ్ పోర్ట్‌లు. వీటిని కంట్రోల్ సర్ఫేసెస్, టైమ్‌కోడ్ సింక్ పేజీలలో సెట్ చేస్తారు.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	చదవడానికి మాత్రమే: సిస్టమ్ నివేదించిన పెన్నులు, ఎయిర్‌బ్రష్‌లు, టాబ్లెట్ పక్‌లు. Waylandలో పెన్ మొదటిసారి తాకిన తర్వాతే టాబ్లెట్ కొన్నిసార్లు కనిపిస్తుంది.
+	Reading the input devices failed: {error}	ఇన్‌పుట్ పరికరాలను చదవడం విఫలమైంది: {error}
+	Receives	స్వీకరిస్తుంది
+	Seat	సీట్
+	Sends	పంపుతుంది
+	System ID	సిస్టమ్ ID
+	Tangential pressure	టాంజెన్షియల్ ఒత్తిడి
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	ఒత్తిడి వక్రరేఖ, పెన్ బటన్‌లు సిస్టమ్ సెట్టింగ్‌లు. ఏ CFA4 ఫీచర్ ఇంకా పెన్ వాడదు, కాబట్టి ఇక్కడ సెట్ చేయడానికి ఏమీ లేదు.
+	This device is set up on its own page.	ఈ పరికరం దాని సొంత పేజీలో సెట్ చేయబడుతుంది.
+	Tilt (X/Y)	వంపు (X/Y)
+	Timecode Sync…	టైమ్‌కోడ్ సింక్…
+	USB ID	USB ID
+	{count} control device(s) found	{count} నియంత్రణ పరికరం(లు) కనుగొనబడ్డాయి
+	{count} tablet device(s)	{count} టాబ్లెట్ పరికరం(లు)
+	{count} tablet device(s) found	{count} టాబ్లెట్ పరికరం(లు) కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	కెమెరా కార్డ్ చొప్పించబడింది: {name}
+	Nothing	ఏమీ చేయవద్దు
+	Notify	తెలియజేయి
+	Open the Media Browser	మీడియా బ్రౌజర్‌ను తెరువు
+	When a camera card is inserted:	కెమెరా కార్డ్ చొప్పించినప్పుడు:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ఫైళ్లుగా అందుబాటులో ఉంది
+	No access	యాక్సెస్ లేదు
+	No access to {name}	{name}కి యాక్సెస్ లేదు
+	Product	ఉత్పత్తి
+	Protocol	ప్రోటోకాల్
+	Reading the USB devices failed: {error}	USB పరికరాలను చదవడం విఫలమైంది: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	సిస్టమ్ దీన్ని ఫైళ్లుగా మౌంట్ చేయలేదు; GNOME ఆధారిత డెస్క్‌టాప్‌లలో ఫైల్ మేనేజర్‌ను తెరిస్తే అది మౌంట్ అవుతుంది.
+	USB camera / phone (PTP/MTP)	USB కెమెరా / ఫోన్ (PTP/MTP)
+	USB device {id}	USB పరికరం {id}
+	USB ids	USB IDలు
+	User access	వినియోగదారు యాక్సెస్
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	మీకు {node}కి యాక్సెస్ లేదు. దాన్ని ఇచ్చే udev నియమం డిస్ట్రిబ్యూషన్ యొక్క {package} ప్యాకేజీతో వస్తుంది; దాన్ని ఇన్‌స్టాల్ చేసిన తర్వాత పరికరాన్ని తీసి మళ్లీ పెట్టండి.
+	{count} USB camera(s) or phone(s) found	{count} USB కెమెరాలు లేదా ఫోన్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	వినియోగదారుల నివేదికల ఆధారంగా, ఈ కార్డ్‌ను నేరుగా కొలిచినది కాదు.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 దీన్ని ఇన్‌స్టాల్ చేయదు. ఇది బూట్‌ను మార్చే, NVIDIAకి మాత్రమే, GPL-2.0-only కెర్నల్ మాడ్యూల్.
+	Experimental	ప్రయోగాత్మకం
+	GPU Unlock (information)	GPU Unlock (సమాచారం)
+	GPU Unlock datasheet on System Settings (root)…	సిస్టమ్ సెట్టింగ్‌లు (root)లో GPU Unlock డేటాషీట్…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	హార్డ్‌వేర్ ద్వారా నిరోధించబడింది
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ల్యాప్‌టాప్ GPU: యంత్రం నిష్క్రియంగా ఉన్నప్పుడు GPUను ఆపివేస్తే అన్‌లాక్ పోవచ్చు.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU కనుగొనబడలేదు.
+	Not supported	మద్దతు లేదు
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	ఏ అప్‌స్ట్రీమ్ జాబితాలోనూ లేదు. ప్రొఫెషనల్ కార్డ్‌లు (RTX A శ్రేణి, డేటా సెంటర్) ఇప్పటికే పూర్తి టెన్సర్ వేగంతో నడుస్తాయి: అన్‌లాక్ చేయడానికి ఏమీ లేదు.
+	Partly works, not installable	పాక్షికంగా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయలేము
+	Reported	నివేదించబడింది
+	Snapshot of {date}: {sources}	{date} స్నాప్‌షాట్: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	మూలం: {project} {version}, కమిట్ {commit}, లైసెన్స్ {license}
+	The module accepts this card, but there is no measurement or report.	మాడ్యూల్ ఈ కార్డ్‌ను అంగీకరిస్తుంది, కానీ కొలత లేదా నివేదిక లేదు.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	అప్‌స్ట్రీమ్ దాని స్వంత స్విచ్ ({switch}) మరియు కార్డ్ యొక్క ఖచ్చితమైన PCI చిరునామాతో మాత్రమే అనుమతిస్తుంది.
+	The upstream measured this exact card, stock and unlocked.	అప్‌స్ట్రీమ్ ఈ కార్డ్‌నే, సాధారణ మరియు అన్‌లాక్ స్థితుల్లో కొలిచింది.
+	Untested	పరీక్షించబడలేదు
+	Upstream installation guides:	అప్‌స్ట్రీమ్ ఇన్‌స్టాలేషన్ గైడ్‌లు:
+	Upstream measurement	అప్‌స్ట్రీమ్ కొలత
+	Watch list (not installable):	వాచ్‌లిస్ట్ (ఇన్‌స్టాల్ చేయలేము):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	ఛానెల్ కాన్ఫిగరేషన్
+	Default Input {name} is not connected: recording from the system default.	డిఫాల్ట్ ఇన్‌పుట్ {name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ నుండి రికార్డ్ అవుతోంది.
+	Input	ఇన్‌పుట్
+	Input level: peak {peak}, RMS {rms}	ఇన్‌పుట్ స్థాయి: శిఖరం {peak}, RMS {rms}
+	Last detected: {time}	చివరిగా గుర్తించినది: {time}
+	Measuring {name} for 3 seconds…	{name}‌ను 3 సెకన్లు కొలుస్తోంది…
+	More than two output channels	రెండు కంటే ఎక్కువ అవుట్‌పుట్ ఛానెల్‌లు
+	No audio device found: playback is silent.	ఆడియో పరికరం కనుగొనబడలేదు: ప్లేబ్యాక్ నిశ్శబ్దంగా ఉంది.
+	No connected device to test.	పరీక్షించడానికి కనెక్ట్ చేసిన పరికరం లేదు.
+	None found	ఏదీ కనుగొనబడలేదు
+	Not connected now. The setting is kept; the system default plays until it is back.	ప్రస్తుతం కనెక్ట్ కాలేదు. సెట్టింగ్ ఉంచబడుతుంది; అది తిరిగి వచ్చే వరకు సిస్టమ్ డిఫాల్ట్ ప్లే అవుతుంది.
+	Playback at 48 kHz, stereo, float	48 kHz, స్టీరియో, ఫ్లోట్‌లో ప్లేబ్యాక్
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	ప్లేబ్యాక్ మీడియా శాంపిల్ రేటులో నడుస్తుంది; బఫర్ సౌండ్ సర్వర్‌ను అనుసరిస్తుంది.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name}‌పై −18 dBFS వద్ద 1 kHz టోన్: ఎడమ అవుట్‌పుట్ {l}‌లో, తర్వాత కుడి అవుట్‌పుట్ {r}‌లో.
+	Preferred format	ప్రాధాన్య ఫార్మాట్
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio ప్రత్యామ్నాయం (ఇక్కడ PipeWire ప్రారంభం కాదు)
+	Reading the audio devices failed: {error}	ఆడియో పరికరాలను చదవడం విఫలమైంది: {error}
+	Recording	రికార్డింగ్
+	Sample formats	శాంపిల్ ఫార్మాట్‌లు
+	Sample rate	శాంపిల్ రేటు
+	Sound server: {server}	సౌండ్ సర్వర్: {server}
+	Stop playback to test a device.	పరికరాన్ని పరీక్షించడానికి ప్లేబ్యాక్ ఆపండి.
+	Test Audio Device	ఆడియో పరికరాన్ని పరీక్షించు
+	The device could not be opened.	పరికరాన్ని తెరవలేకపోయింది.
+	The device does not record float samples.	పరికరం ఫ్లోట్ శాంపిల్‌లను రికార్డ్ చేయదు.
+	The device does not take 48 kHz float.	పరికరం 48 kHz ఫ్లోట్‌ను అంగీకరించదు.
+	The test failed: {error}	పరీక్ష విఫలమైంది: {error}
+	offline	కనెక్ట్ కాలేదు
+	system default	సిస్టమ్ డిఫాల్ట్
+	used by CFA4	CFA4 ఉపయోగిస్తోంది
+	{name} is not connected: the system default is used.	{name} కనెక్ట్ కాలేదు: సిస్టమ్ డిఫాల్ట్ ఉపయోగించబడుతుంది.
+	{outputs} output(s), {inputs} input(s) found	{outputs} అవుట్‌పుట్‌లు, {inputs} ఇన్‌పుట్‌లు కనుగొనబడ్డాయి
+# CFA4-SETTINGS-HW-008 N
+	Available	అందుబాటులో ఉంది
+	Compressed RAM (zram)	కంప్రెస్డ్ RAM (zram)
+	Could not be read	చదవలేకపోయింది
+	Decoded frames held by CFA4	CFA4 ఉంచిన డీకోడ్ చేసిన ఫ్రేమ్‌లు
+	Memory limit (control group)	మెమరీ పరిమితి (కంట్రోల్ గ్రూప్)
+	Reading the memory failed: {error}	మెమరీని చదవడం విఫలమైంది: {error}
+	System memory	సిస్టమ్ మెమరీ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	ఫ్రేమ్ కాష్ ({budget}) CFA4 కంట్రోల్ గ్రూప్ మెమరీ పరిమితి ({limit}) కంటే పెద్దది.
+	The frame cache ({budget}) is more than half of the available memory ({available}).	ఫ్రేమ్ కాష్ ({budget}) అందుబాటులో ఉన్న మెమరీ ({available})లో సగం కంటే ఎక్కువ.
+	Total	మొత్తం
+	{free} free of {total}	{total}లో {free} ఖాళీ
+	{stored} stored	{stored} నిల్వ చేయబడింది
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} అందుబాటులో; ఫ్రేమ్ కాష్ {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D ఆస్తులు
+	3D Assets…	3D ఆస్తులు…
+	3D Tools	3D సాధనాలు
+	Route:	మార్గం:
+	Check Files	ఫైళ్లను తనిఖీ చేయండి
+	Relink…	మళ్లీ లింక్ చేయండి…
+	Import 3D Asset	3D ఆస్తిని దిగుమతి చేయండి
+	Relink 3D Asset	3D ఆస్తిని మళ్లీ లింక్ చేయండి
+	Up to date	తాజాగా ఉంది
+	Changed since import	దిగుమతి తర్వాత మారింది
+	File not found	ఫైల్ కనుగొనబడలేదు
+	A dependency is missing	ఒక ఆధారం లేదు
+	Path not allowed	మార్గం అనుమతించబడలేదు
+	Cannot be read	చదవడం సాధ్యం కాదు
+	missing	లేదు
+	The 3D asset was removed.	3D ఆస్తి తొలగించబడింది.
+	The 3D asset was imported.	3D ఆస్తి దిగుమతి చేయబడింది.
+	Clip Black	నలుపు క్లిప్
+	Clip White	తెలుపు క్లిప్
+	Foreground Level	ముందుభాగ స్థాయి
+	Foreground Recovery	ముందుభాగ పునరుద్ధరణ
+	Spill Compensation	స్పిల్ భర్తీ
+	Translucent Screen Key	అపారదర్శక స్క్రీన్ కీ
+	Proxy and Preview	ప్రాక్సీ మరియు ప్రివ్యూ
+	Transcoding	ట్రాన్స్‌కోడింగ్
+	New projects start with proxy creation on import	కొత్త ప్రాజెక్ట్‌లు దిగుమతి సమయంలో ప్రాక్సీలను సృష్టిస్తాయి
+	Proxy preset	ప్రాక్సీ ప్రీసెట్
+	Make proxies only of clips wider than	ఈ వెడల్పు కంటే ఎక్కువ వెడల్పున్న క్లిప్‌లకు మాత్రమే ప్రాక్సీలు సృష్టించండి
+	Proxy folder	ప్రాక్సీ ఫోల్డర్
+	Look for the proxies a camera wrote when importing	దిగుమతి సమయంలో కెమెరా రాసిన ప్రాక్సీలను వెతకండి
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	ఖాళీ ఫోల్డర్ అంటే మీడియా పక్కన ఉన్న Proxies ఫోల్డర్. ప్రాక్సీలను ఆన్ చేసే స్విచ్ మీడియా పేజీలో ఉంది. ఇప్పటికే ఉన్న ప్రాజెక్ట్‌లు తమ ఇంజెస్ట్ సెట్టింగ్‌లను ఉంచుకుంటాయి.
+	Transcode preset	ట్రాన్స్‌కోడ్ ప్రీసెట్
+	Offer a transcode for files only a supplementary backend opens	అదనపు బ్యాకెండ్ మాత్రమే తెరిచే ఫైళ్లకు ట్రాన్స్‌కోడ్‌ను సూచించండి
+	Use the transcoded file in the project (the original stays on disk)	ప్రాజెక్ట్‌లో ట్రాన్స్‌కోడ్ చేసిన ఫైల్‌ను ఉపయోగించండి (అసలు ఫైల్ డిస్క్‌లోనే ఉంటుంది)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ఎప్పుడూ తనంతట తానే ట్రాన్స్‌కోడ్ చేయదు: సూచన అనేది మీరు విస్మరించగల ఒక పంక్తి.
+	Transcode…	ట్రాన్స్‌కోడ్…
+	Interface	ఇంటర్‌ఫేస్
+	Simple	సరళ
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	సరళ మోడ్ ప్రాజెక్ట్ ప్యానెల్, మానిటర్లు మరియు టైమ్‌లైన్‌ను మాత్రమే చూపుతుంది; ఇతర ప్యానెల్‌లు విండో మెనూలో ఉంటాయి, ప్రతి మెనూ మరియు కమాండ్ పూర్తి మోడ్‌లో లాగే పనిచేస్తాయి.
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: పై ఫైల్ ఎడమ కన్ను, కుడి కన్ను రెండవ ఫైల్
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	ఆడియో ఛానెల్‌లు
+	Choose the film folder, the projector certificate and the KDM folder.	సినిమా ఫోల్డర్, ప్రొజెక్టర్ సర్టిఫికేట్, KDM ఫోల్డర్‌ను ఎంచుకోండి.
+	Choose the location and the film name.	స్థానాన్ని, సినిమా పేరును ఎంచుకోండి.
+	Choose the right-eye file.	కుడి కన్ను ఫైల్‌ను ఎంచుకోండి.
+	Choose the video file.	వీడియో ఫైల్‌ను ఎంచుకోండి.
+	Cinema	సినిమా థియేటర్
+	Create KDM	KDM సృష్టించండి
+	Create KDM…	KDM సృష్టించండి…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP ఇంజిన్
+	DCP made: {path}	DCP తయారైంది: {path}
+	DCP standard	DCP ప్రమాణం
+	DCP with DCP-o-matic	DCP-o-maticతో DCP
+	DCP with DCP-o-matic…	DCP-o-maticతో DCP…
+	DCP-o-matic film folder	DCP-o-matic సినిమా ఫోల్డర్
+	DCP-o-matic status is not known yet.	DCP-o-matic స్థితి ఇంకా తెలియదు.
+	Disk space needed: about {size} (intermediate master and DCP)	అవసరమైన డిస్క్ స్థలం: సుమారు {size} (మధ్యంతర మాస్టర్ మరియు DCP)
+	Encrypt the DCP (KDMs are needed to play it)	DCPని ఎన్‌క్రిప్ట్ చేయండి (ప్లే చేయడానికి KDMలు అవసరం)
+	Film name	సినిమా పేరు
+	Formulation	సూత్రీకరణ
+	Frame rate	ఫ్రేమ్ రేటు
+	From the content	కంటెంట్ నుండి
+	Interop is the older packaging some cinema servers still need	Interop అనేది కొన్ని సినిమా సర్వర్‌లకు ఇంకా అవసరమైన పాత ప్యాకేజింగ్
+	KDM folder	KDM ఫోల్డర్
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic సినిమా ఫోల్డర్‌ను భద్రపరచండి: కంటెంట్ కీలు అక్కడ మాత్రమే ఉంటాయి, ప్రతి KDM దాని నుండే తయారవుతుంది.
+	Looked in: {dir}	వెతికిన చోటు: {dir}
+	Make DCP	DCP తయారు చేయండి
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	మధ్యంతర మాస్టర్ మరియు DCP కోసం తగినంత డిస్క్ స్థలం లేదు.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	ఐచ్ఛికం: .srt, .ssa, .ass లేదా DCP సబ్‌టైటిల్ .xml
+	Optional: certificate files, separated by ;	ఐచ్ఛికం: సర్టిఫికేట్ ఫైళ్లు, ; తో వేరు చేయబడ్డాయి
+	Projector certificate	ప్రొజెక్టర్ సర్టిఫికేట్
+	Publish	ప్రచురించండి
+	Right eye	కుడి కన్ను
+	Starting DCP-o-matic…	DCP-o-matic ప్రారంభమవుతోంది…
+	The DCP is made by DCP-o-matic	DCPని DCP-o-matic తయారు చేస్తుంది
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4తో వచ్చే DCP-o-maticలో KDM సాధనం లేదు.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4తో వచ్చే DCP-o-matic లేదు లేదా పాడైంది.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	కంటెంట్ కీలు సినిమా ఫోల్డర్‌లోనే ఉంటాయి; CFA4 వాటిని ఎప్పుడూ కాపీ చేయదు, చూపదు.
+	The engine did not start a job.	ఇంజిన్ ఏ పనినీ ప్రారంభించలేదు.
+	The film name; the DCP folder gets its ISDCF name	సినిమా పేరు; DCP ఫోల్డర్‌కు దాని ISDCF పేరు వస్తుంది
+	This engine has no DCP-o-matic support.	ఈ ఇంజిన్ DCP-o-maticకి మద్దతు ఇవ్వదు.
+	Trusted devices	విశ్వసనీయ పరికరాలు
+	Turn off forensic marking of the picture	చిత్రం యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Turn off forensic marking of the sound	ధ్వని యొక్క ఫోరెన్సిక్ మార్కింగ్‌ను ఆఫ్ చేయండి
+	Valid for	చెల్లుబాటు కాలం
+	Valid from	చెల్లుబాటు ప్రారంభం
+	Valid from now	ఇప్పటి నుండి చెల్లుబాటు
+	Video bit rate	వీడియో బిట్ రేటు
+	Video file	వీడియో ఫైల్
+	Video files	వీడియో ఫైళ్లు
+	hours	గంటలు
+	not enough	సరిపోదు
+	weeks	వారాలు
+	years	సంవత్సరాలు
+	{count} KDMs made	{count} KDMలు తయారయ్యాయి
+	Cinema screen	సినిమా తెర
+	The 3D asset was relinked.	3D ఆస్తి మళ్లీ లింక్ చేయబడింది.
+	All files are as imported.	అన్ని ఫైళ్లు దిగుమతి చేసినట్లే ఉన్నాయి.
+	Some files changed or are missing.	కొన్ని ఫైళ్లు మారాయి లేదా లేవు.
+	Files the asset needs:	ఆస్తికి అవసరమైన ఫైళ్లు:
+	Not carried over from the file:	ఫైల్ నుండి తీసుకురాలేదు:
+	A: external EXR exchange	A: బాహ్య EXR మార్పిడి
+	B: native import	B: స్థానిక దిగుమతి
+	H.264 (full size)	H.264 (పూర్తి పరిమాణం)
+	H.264, ¼ size	H.264, ¼ పరిమాణం
+	H.264, ½ size	H.264, ½ పరిమాణం
+	ProRes 422 HQ (full size)	ProRes 422 HQ (పూర్తి పరిమాణం)
+	ProRes 422 LT (full size)	ProRes 422 LT (పూర్తి పరిమాణం)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ పరిమాణం
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ పరిమాణం
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ పరిమాణం
+# F10-C17: credits template browser (kinds, genres)
+	Action	యాక్షన్
+	Add Genre…	జానర్ జోడించు…
+	Add…	జోడించు…
+	All genres	అన్ని జానర్‌లు
+	All kinds	అన్ని రకాలు
+	Animated Text	యానిమేటెడ్ టెక్స్ట్
+	Browse the credits and graphics templates by kind and genre, with a picture of each	క్రెడిట్స్ మరియు గ్రాఫిక్స్ టెంప్లేట్‌లను రకం, జానర్ వారీగా, ప్రతి దాని చిత్రంతో బ్రౌజ్ చేయి
+	Cast Introductions	పాత్రల పరిచయాలు
+	Chapter Titles	అధ్యాయ శీర్షికలు
+	Classic Credits	సాంప్రదాయ క్రెడిట్స్
+	Comedy	కామెడీ
+	Credits template (*.cfa4credtpl)	క్రెడిట్స్ టెంప్లేట్ (*.cfa4credtpl)
+	Dance	నృత్య చిత్రం
+	Documentary	డాక్యుమెంటరీ
+	Documentary Titles	డాక్యుమెంటరీ శీర్షికలు
+	Drama	డ్రామా
+	Everywhere	అన్నిచోట్లా
+	Family and Children	కుటుంబ మరియు పిల్లల
+	Fantasy	ఫాంటసీ
+	Film Endings	సినిమా ముగింపులు
+	Film Openings	సినిమా ప్రారంభాలు
+	Genre	జానర్
+	Genres	జానర్‌లు
+	Genres: {genres}	జానర్‌లు: {genres}
+	Genres…	జానర్‌లు…
+	Graphics template (*.fcgt)	గ్రాఫిక్స్ టెంప్లేట్ (*.fcgt)
+	Graphics templates inside: {names}	లోపల ఉన్న గ్రాఫిక్స్ టెంప్లేట్‌లు: {names}
+	Graphics templates too	గ్రాఫిక్స్ టెంప్లేట్‌లు కూడా
+	Hide	దాచు
+	Historical and Costume	చారిత్రక మరియు కాస్ట్యూమ్
+	Horror	హారర్
+	Live Show and Broadcast	ప్రత్యక్ష ప్రసారం మరియు ప్రసారం
+	Made for	దేనికోసం
+	Made for: {kinds}	దేనికోసం: {kinds}
+	Music and Musical	సంగీత మరియు మ్యూజికల్
+	My templates	నా టెంప్లేట్‌లు
+	Name of the genre:	జానర్ పేరు:
+	News	వార్తలు
+	No template matches.	ఏ టెంప్లేట్ సరిపోలలేదు.
+	Parody	పేరడీ
+	Reality Show	రియాలిటీ షో
+	Rename Genre…	జానర్ పేరు మార్చు…
+	Rolling Credits	స్క్రోలింగ్ క్రెడిట్స్
+	Romance	రొమాన్స్
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	కొత్త పేరుతో, దాని రకాలు మరియు జానర్‌లతో కాపీని సేవ్ చేయి; అంతర్నిర్మిత టెంప్లేట్ మారదు
+	Save as…	ఇలా సేవ్ చేయి…
+	Save in	ఇక్కడ సేవ్ చేయి
+	Science Fiction	సైన్స్ ఫిక్షన్
+	Short and Festival Film	లఘు మరియు ఫెస్టివల్ చిత్రం
+	Show and Broadcast Graphics	కార్యక్రమ మరియు ప్రసార గ్రాఫిక్స్
+	Templates…	టెంప్లేట్‌లు…
+	This project	ఈ ప్రాజెక్ట్
+	Thriller and Crime	థ్రిల్లర్ మరియు క్రైమ్
+	Use this template in the Credits window (a graphics template is placed at the playhead)	ఈ టెంప్లేట్‌ను క్రెడిట్స్ విండోలో ఉపయోగించు (గ్రాఫిక్స్ టెంప్లేట్ ప్లేహెడ్ వద్ద ఉంచబడుతుంది)
+	War	యుద్ధ
+	Western	వెస్టర్న్
+	{name} (graphics template)	{name} (గ్రాఫిక్స్ టెంప్లేట్)
+	{name} (hidden)	{name} (దాచబడింది)
+	Edge Contrast	అంచుల కాంట్రాస్ట్
+	Matte Refine	మ్యాట్ మెరుగుదల
+	Refine Amount	మెరుగుదల పరిమాణం
+	Refine Detail	మెరుగుదల వివరాలు
+	Refine Radius	మెరుగుదల వ్యాసార్థం
+# F10-C18: text warp and glow
+	Arc	చాపం
+	Glow Blur	గ్లో బ్లర్
+	Glow Opacity	గ్లో అపారదర్శకత
+	Glow Size	గ్లో పరిమాణం
+	Perspective Distance	దృక్కోణ దూరం
+	Perspective Tilt	దృక్కోణ వంపు
+	Perspective Turn	దృక్కోణ భ్రమణం
+	Text Warp	టెక్స్ట్ వంపు
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray ఫోల్డర్ (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, సీక్వెన్స్‌లోని చాప్టర్ మార్కర్ల నుండి చాప్టర్లు
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	నాణ్యత ట్యూనింగ్
+	Lookahead	లుక్‌అహెడ్
+	Unidirectional B-frames	ఏకదిశ B-ఫ్రేమ్‌లు
+	High quality	అధిక నాణ్యత
+	Ultra high quality	అత్యధిక నాణ్యత
+	Headphone monitor	హెడ్‌ఫోన్ మానిటర్
+	Monitor	మానిటర్
+	Speakers (stereo)	స్పీకర్లు (స్టీరియో)
+	Headphones (binaural)	హెడ్‌ఫోన్లు (బైనారల్)
+	HRTF set (builtin or a .maudhrtf file)	HRTF సెట్ (అంతర్నిర్మిత లేదా .maudhrtf ఫైల్)
+	Room	గది
+	LFE level cut	LFE తగ్గింపు
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	కింది నుండి పైకి
+	From Center	మధ్య నుండి
+	Invert Mask	మాస్క్ విలోమం
+	Mask and Reveal	మాస్క్ మరియు ఆవిష్కరణ
+	Mask with Layer	లేయర్‌తో మాస్క్
+	Reveal	ఆవిష్కరణ
+	Reveal Progress	ఆవిష్కరణ పురోగతి
+	Reveal Softness	ఆవిష్కరణ మెత్తదనం
+	Right to Left	కుడి నుండి ఎడమకు
+	Top to Bottom	పై నుండి కిందికి
+	Expr	వ్యక్తీకరణ
+	Save Expression	వ్యక్తీకరణను సేవ్ చేయండి
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(ఆఫ్)
+	All mice	అన్ని మౌస్‌లు
+	Calibrate left/right	ఎడమ/కుడి క్యాలిబ్రేట్
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	క్యాలిబ్రేషన్: ఎంచుకున్న మౌస్‌పై ఎడమ బటన్, ఆపై కుడి బటన్ నొక్కి, తర్వాత ఆపు నొక్కండి.
+	Evdev devices	Evdev పరికరాలు
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev ఇక్కడ ఆన్ చేసిన పరికరాలను మాత్రమే, ఒక CFA4 విండో యాక్టివ్‌గా ఉన్నప్పుడు మాత్రమే చదువుతుంది.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakకు ఇన్‌పుట్ పరికరాల యాక్సెస్ లేదు: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 లేదా కొత్తది).
+	Left/right swap	ఎడమ/కుడి మార్పిడి
+	Middle-button emulation is on for this mouse.	ఈ మౌస్‌కు మధ్య బటన్ ఎమ్యులేషన్ ఆన్‌లో ఉంది.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	ఈ పరికరాన్ని చదవడానికి అనుమతి లేదు: CFA4 udev నియమాన్ని (uaccess) ఇన్‌స్టాల్ చేసి, పరికరాన్ని మళ్లీ ప్లగ్ చేయండి.
+	Not swapped	మార్చలేదు
+	Old single-device setting (read-only): {device}	పాత ఒకే-పరికర సెట్టింగ్ (చదవడానికి మాత్రమే): {device}
+	Refresh devices	పరికరాలను రిఫ్రెష్ చేయి
+	Swapped	మార్చబడింది
+	Take over	స్వీకరించు
+	The device list is not available.	పరికరాల జాబితా అందుబాటులో లేదు.
+	The same device in another port? It was {device}.	అదే పరికరం వేరే పోర్ట్‌లోనా? అది {device}.
+	The two paths would give different roles.	రెండు మార్గాలు వేర్వేరు పాత్రలు ఇస్తాయి.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	ఈ పరికరం కీబోర్డ్‌గా కూడా నివేదిస్తుంది, కీస్ట్రోక్‌లను పంపగలదు. CFA4 నేర్చుకున్న బటన్ కోడ్‌లను మాత్రమే ప్రాసెస్ చేస్తుంది, కానీ సిస్టమ్ అనుమతి మొత్తం పరికరానికి వర్తిస్తుంది.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	కనెక్ట్ అయిన రెండు మౌస్‌లు ఒకే Qt బటన్ {code}ను జత చేస్తాయి; ఒకే విండోలో వాటి Qt కాపీని వేరు చేయలేము.
+	keyboard interface	కీబోర్డ్ ఇంటర్‌ఫేస్
+	mouse	మౌస్
+	unplugged	ప్లగ్ తీసివేయబడింది
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	పాయింటర్ కింద కీఫ్రేమ్ లేదు
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	పాయింటర్ కింద వెళ్లడానికి ఏమీ లేదు
+	No effect under the pointer	పాయింటర్ కింద ఎఫెక్ట్ లేదు
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	పాయింటర్ కింద ప్రాజెక్ట్ అంశం లేదు
+# F10-C18c: character animation
+	Animate	యానిమేట్
+	Backward	వెనుకకు
+	Character Animation	అక్షర యానిమేషన్
+	Forward	ముందుకు
+	Letters	అక్షరాలు
+	Lines	పంక్తులు
+	Overlap	అతివ్యాప్తి
+	Start Offset	ప్రారంభ ఆఫ్‌సెట్
+	Start Opacity	ప్రారంభ అపారదర్శకత
+	Start Rotation	ప్రారంభ భ్రమణం
+	Start Scale	ప్రారంభ స్కేల్
+	Words	పదాలు
+	Binaural stereo (for headphones)	బైనారల్ స్టీరియో (హెడ్‌ఫోన్ల కోసం)
+	Quick Clip	త్వరిత క్లిప్
+	QuickClip	త్వరిత క్లిప్
+	Open in Quick Clip	త్వరిత క్లిప్‌లో తెరువు
+	Open in Quick Mode	త్వరిత మోడ్‌లో తెరువు
+	Open in Full Editor	పూర్తి ఎడిటర్‌లో తెరువు
+	Drag video files here, or click Open	వీడియో ఫైళ్లను ఇక్కడికి లాగండి, లేదా తెరువు… నొక్కండి
+	Cut at Playhead	ప్లేహెడ్ వద్ద కత్తిరించు
+	Move Earlier	ముందుకు జరుపు
+	Move Later	వెనక్కి జరుపు
+	Check and Export…	తనిఖీ చేసి ఎగుమతి చేయి…
+	Comes in a later version of the quick mode	త్వరిత మోడ్ యొక్క తరువాతి వెర్షన్‌లో వస్తుంది
+	No problems found.	సమస్యలేమీ కనబడలేదు.
+	{count} problems marked on the timeline.	టైమ్‌లైన్‌పై {count} సమస్యలు గుర్తించబడ్డాయి.
+	No quick clip yet	ఇంకా త్వరిత క్లిప్ లేదు
+	Move the playhead over a clip to cut it	కత్తిరించడానికి ప్లేహెడ్‌ను క్లిప్ పైకి తీసుకెళ్లండి
+	Some files were not imported: {errors}	కొన్ని ఫైళ్లు దిగుమతి కాలేదు: {errors}

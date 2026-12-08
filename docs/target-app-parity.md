@@ -149,7 +149,7 @@ Evidence for the cross-cutting rows:
 - **Performance ~55%.** Hardware decoding cuts CPU per 4K H.264 / HEVC frame by ~20–35× (Intel
   Iris Xe, VA-API); GPU export is 2.4–3.2× faster on effects-heavy timelines; AV1 software decode is still
   slow and 8K is not real time. Users on 0.5.0 report constant lag and ~100% CPU (#523, #525) and
-  a CPU fallback adapter rendering everything in software (#632).
+  a CPU fallback adapter rendering everything in software (#632; exports now use the CPU renderer on a software adapter).
 - **Stability ~45%.** Never-crash rules enforced by lints; hostile-input fuzzing. But a generic
   "keeps crashing" report (#687) is open, and the full test suite runs on a pull request only when
   the `cfa4-full-validation` label is added.

@@ -66,6 +66,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
@@ -126,6 +127,25 @@ AUDIO_RETRY_S = 2.0
 # Shuttling forward at these speeds is heard (pitch-corrected by Preferences ▸ Audio ▸ Maintain
 # pitch while shuttling); faster, slower and backwards it is silent (egui's shuttle_mix_rate).
 SHUTTLE_SOUND = (0.5, 4.0)
+
+
+def headphone_monitor_params(prefs: dict[str, Any]) -> dict[str, Any] | None:
+    """The `monitor` field of `audio.render` for the headphone monitor prefs.
+
+    None while the mode is speakers (plain stereo).
+    """
+    if str(prefs.get("monitorMode", "speakers")) != "binaural":
+        return None
+    out: dict[str, Any] = {"mode": "binaural"}
+    hrtf = str(prefs.get("monitorHrtf", "builtin") or "").strip()
+    if hrtf:
+        out["hrtf"] = hrtf
+    try:
+        out["room"] = min(max(float(prefs.get("monitorRoom", 35)), 0.0), 100.0) / 100.0
+        out["lfe_db"] = -min(max(float(prefs.get("monitorLfeCutDb", 10)), 0.0), 30.0)
+    except (TypeError, ValueError):
+        pass
+    return out
 
 
 def shuttle_sounds(speed: float) -> bool:
@@ -748,6 +768,8 @@ class Monitor(QWidget):
         self._shown: tuple[Any, ...] | None = None
         # Settings ▸ Playback ▸ Draft decoding, read when playback starts
         self.draft_decode = False
+        # Preferences ▸ Audio Hardware ▸ Headphone monitor: the `audio.render` monitor field, or None for speakers
+        self.headphone_monitor: dict[str, Any] | None = None
         self.view = new_frame_view(self.target, self.mv, self)
         self.view.view_changed.connect(self._view_changed)
         self.view.guides_changed.connect(self._guides_changed)
@@ -812,6 +834,10 @@ class Monitor(QWidget):
         self._automation_pass = False  # a mixer automation pass is running (mixer.recordStart)
         self.free_run = False  # a voice-over take: playback runs on past the end
         self.audio_output = ""  # Settings ▸ Audio Hardware ▸ Default Output ("" = the system's)
+        # Settings ▸ Audio Hardware ▸ Output Mapping (mapLeft, mapRight; CFA4-SETTINGS-HW-008 D4)
+        self.output_map = (0, 1)
+        # how the open device takes the programme: (channels, left, right); stereo by default
+        self._device_layout = (2, 0, 1)
         self.speed = 1.0
         self.stop_at: int | None = None  # Play In to Out: stop here…
         self.rest_at: int | None = None  # …and rest the playhead here
@@ -1256,6 +1282,21 @@ class Monitor(QWidget):
 
         self.engine.execute("prefs.get", {"key": "playback.draftDecode"}, on_reply=lambda r, _b: got(r), on_error=lambda _m: None)
 
+    def _read_headphone_monitor(self) -> None:
+        """Read the headphone monitor preferences (CFA4-BINAURAL-MONITOR-001, B-04): binaural mode
+        sends ``monitor`` with every ``audio.render`` of normal-speed playback."""
+        keys = ("monitorMode", "monitorHrtf", "monitorRoom", "monitorLfeCutDb")
+        got: dict[str, Any] = {}
+
+        def one(key: str, value: Any) -> None:
+            got[key] = value
+            if len(got) < len(keys):
+                return
+            self.headphone_monitor = headphone_monitor_params(got)
+
+        for key in keys:
+            self.engine.execute("prefs.get", {"key": f"audioHardware.{key}"}, on_reply=lambda r, _b, k=key: one(k, r), on_error=lambda _m, k=key: one(k, None))
+
     def grid_on(self) -> bool:
         """Transparency Grid on the composite picture: the frame comes with its alpha."""
         return bool(self.mv.transparency_grid) and self.mv.display == "composite"
@@ -1324,6 +1365,7 @@ class Monitor(QWidget):
         self.playing = True
         self.speed = float(speed)
         self._read_draft_decode()
+        self._read_headphone_monitor()
         self.dropped = 0
         self.view.dropped = 0
         if not self._loop_restart:
@@ -1546,6 +1588,7 @@ class Monitor(QWidget):
         # the clock restarts with the sound, from the playhead (also when the output changes)
         self._play_from = self.playhead
         self._clock.restart()
+        self._device_layout = (2, 0, 1)
         self._sink = self.make_sink(rate)
         self._sink_io = self._sink.start() if self._sink is not None else None
         self.audio_clock = self._sink is not None
@@ -1624,20 +1667,30 @@ class Monitor(QWidget):
             return None
         fmt = QAudioFormat()
         fmt.setSampleRate(rate)
-        fmt.setChannelCount(2)
         fmt.setSampleFormat(QAudioFormat.SampleFormat.Float)
         device = output_device(self.audio_output)
-        if device.isNull() or not device.isFormatSupported(fmt):
+        if device.isNull():
+            return None
+        # a device with more than two channels takes the programme on the mapped outputs (D4)
+        lay = layout(device.maximumChannelCount(), *self.output_map)
+        fmt.setChannelCount(lay[0])
+        if lay[0] != 2 and not device.isFormatSupported(fmt):
+            lay = (2, 0, 1)
+            fmt.setChannelCount(2)
+        if not device.isFormatSupported(fmt):
             return None  # silent: the meters still play
+        self._device_layout = lay
         sink = QAudioSink(device, fmt, self)
-        sink.setBufferSize(int(rate * 2 * 4 * AUDIO_LEAD_SECONDS * 2))
+        sink.setBufferSize(int(rate * lay[0] * 4 * AUDIO_LEAD_SECONDS * 2))
         return sink
 
-    def set_audio_output(self, name: str) -> None:
-        """Play through another output; playback that is running moves to it at once."""
-        if name == self.audio_output:
+    def set_audio_output(self, name: str, mapping: tuple[int, int] | None = None) -> None:
+        """Play through another output (and output mapping); playback that is running moves to it at once."""
+        mapping = self.output_map if mapping is None else mapping
+        if name == self.audio_output and mapping == self.output_map:
             return
         self.audio_output = name
+        self.output_map = mapping
         if self.playing and self._audio_on:
             self._stop_audio()
             self._start_audio()
@@ -1669,7 +1722,7 @@ class Monitor(QWidget):
                 n = self._sink_io.write(self._audio_pending)
                 self._audio_given = self._audio_given or n > 0
                 self._audio_pending = self._audio_pending[max(0, n) :]
-            frame_bytes = 4 * self._audio_channels
+            frame_bytes = 4 * self._device_layout[0]  # what the device takes (D4)
             queued = (self._sink.bufferSize() - self._sink.bytesFree()) // frame_bytes + len(
                 self._audio_pending
             ) // frame_bytes
@@ -1683,6 +1736,8 @@ class Monitor(QWidget):
         start = self._audio_next
         self._audio_next += frames
         params = {**self.audio_params(start, frames), "meter": True}
+        if self.headphone_monitor is not None:
+            params["monitor"] = self.headphone_monitor
         if self.speed != 1.0:  # shuttling: no meters (egui's), the engine plays it faster
             params = {**self.audio_params(start, frames), "speed": self.speed}
         self.engine.call(
@@ -1715,7 +1770,7 @@ class Monitor(QWidget):
             return
         if int(result.get("channels") or 0) != self._audio_channels:
             return
-        self._audio_pending += data
+        self._audio_pending += spread(data, *self._device_layout)
         self._feed_audio()
 
 

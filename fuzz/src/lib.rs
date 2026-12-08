@@ -85,6 +85,16 @@ pub fn isobmff(data: &[u8]) {
     }
 }
 
+/// U1-A2: the 3D asset readers (glTF, GLB, OBJ, STL) take hostile bytes without panicking.
+pub fn model3d(data: &[u8]) {
+    let limits = cfa4_model3d::Limits { max_bytes: 1 << 24, max_items: 10_000 };
+    for f in [cfa4_model3d::Format::Gltf, cfa4_model3d::Format::Glb, cfa4_model3d::Format::Obj, cfa4_model3d::Format::Stl] {
+        if let Ok(s) = cfa4_model3d::parse(data, f, &limits) {
+            std::hint::black_box(s);
+        }
+    }
+}
+
 pub fn matroska(data: &[u8]) {
     if let Ok(f) = cfa4_matroska::open(data) {
         std::hint::black_box(f);
@@ -147,6 +157,20 @@ pub fn tta(data: &[u8]) {
     }
 }
 
+pub fn qcelp(data: &[u8]) {
+    if let Ok(f) = cfa4_qcelp::decode_file(data) {
+        std::hint::black_box(f);
+    }
+}
+
+/// DSF and DSDIFF: the reader with a PCM cap of 1 Mi samples (the decimation is the slow part), then
+/// the decimation of what it accepted.
+pub fn dsd(data: &[u8]) {
+    if let Ok(d) = cfa4_dsd::read_within(data, 1 << 20) {
+        let _ = std::hint::black_box(cfa4_dsd::decimate::to_pcm(&d));
+    }
+}
+
 pub fn amr(data: &[u8]) {
     if let Ok(f) = cfa4_amr::decode_file(data) {
         std::hint::black_box(f);
@@ -157,6 +181,21 @@ pub fn av2(data: &[u8]) {
     if let Ok(f) = cfa4_av2::probe_annexb(data) {
         std::hint::black_box(f);
     }
+}
+
+/// H.266/VVC: NAL units, access units, picture orders, SPS and the `vvcC` record (VVC-TEST-017).
+pub fn vvc(data: &[u8]) {
+    let _ = cfa4_vvc::detect_annexb(data);
+    let aus = cfa4_vvc::annexb_access_units(data);
+    std::hint::black_box(cfa4_vvc::poc::presentation_order(&aus));
+    for au in aus.iter().take(64) {
+        std::hint::black_box((au.is_random_access(), au.is_disposable()));
+        for n in &au.nals {
+            std::hint::black_box(cfa4_vvc::Sps::parse(n).ok());
+        }
+    }
+    std::hint::black_box(cfa4_vvc::VvcConfig::parse(data).ok());
+    std::hint::black_box(cfa4_vvc::length_prefixed_to_annexb(data, 4, &[], false).ok());
 }
 
 /// Canopus HQ/HQA and HQX: the first byte picks the codec, the rest is one frame.
@@ -703,9 +742,11 @@ pub fn svq1(data: &[u8]) {
     let _ = d.decode(data);
 }
 pub fn msmpeg4(data: &[u8]) {
-    if let Ok(mut d) = cfa4_msmpeg4::Decoder::new(32, 32) {
-        let _ = d.decode(data);
-        let _ = d.decode(data);
+    for version in [cfa4_msmpeg4::Version::V1, cfa4_msmpeg4::Version::V2, cfa4_msmpeg4::Version::V3] {
+        if let Ok(mut d) = cfa4_msmpeg4::Decoder::with_version(version, 32, 32) {
+            let _ = d.decode(data);
+            let _ = d.decode(data);
+        }
     }
 }
 pub fn dvbsub(data: &[u8]) {
@@ -1157,9 +1198,12 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("ogg", "cfa4-ogg", ogg),
     ("st2110", "cfa4-st2110", st2110),
     ("tta", "cfa4-tta", tta),
+    ("qcelp", "cfa4-qcelp", qcelp),
+    ("dsd", "cfa4-dsd", dsd),
     ("twinvq", "cfa4-twinvq", twinvq),
     ("amr", "cfa4-amr", amr),
     ("av2", "cfa4-av2", av2),
+    ("vvc", "cfa4-vvc", vvc),
     ("canopus", "cfa4-canopus", canopus),
     ("theora", "cfa4-theora", theora),
     ("dirac", "cfa4-dirac", dirac),

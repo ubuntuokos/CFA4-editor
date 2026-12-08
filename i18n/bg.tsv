@@ -20,6 +20,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see bg.tsv.attribution.
 
+	Inner/Outer Matte	Вътрешна/външна матрица
+	Inner Matte	Вътрешна матрица
+	Outer Matte	Външна матрица
+	Sample Radius	Радиус на извадката
 	'{name}' already exists. Replace it?	„{name}“ вече съществува. Да бъде ли заменен?
 	AAC	AAC
 	AAF…	AAF…
@@ -5204,6 +5208,8 @@ export.summary	Low	ниско
 	{count} segments written and verified	Сегменти, записани и проверени: {count}
 	{count} subclips made from the segments	Подклипове, създадени от сегментите: {count}
 	{name} ({frames} frames)	{name} (кадри: {frames})
+	Difference Matte	Матрица по разлика
+	Clean Plate	Чиста плоча
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, стерео 1-битов DSD при 2,8224 MHz (честота на SACD)
@@ -5271,3 +5277,588 @@ export.summary	Low	ниско
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Рецепти
+	Opening	Начало
+	Outro	Край
+	Transition	Преход
+	Typography	Типография
+	Camera	Камера
+	Rhythm	Ритъм
+	Interaction	Взаимодействие
+	UI entrance	Поява на интерфейса
+	Data	Данни
+	Position X	Позиция X
+	Position Y	Позиция Y
+	Scale width	Ширина на мащаба
+	Scale height	Височина на мащаба
+	Draft	Чернова
+	In review	За преглед
+	Approved	Одобрен
+	Nothing to preview	Няма какво да се прегледа
+	No recipe folder	Няма папка с рецепти
+	Open folder…	Отваряне на папка…
+	Search recipes	Търсене на рецепти
+	Apply to selected clips	Прилагане към избраните клипове
+	{n} recipes loaded.	Заредени рецепти: {n}.
+	{n} files were refused (first: {file}: {code}).	Отказани файлове: {n} (първият: {file}: {code}).
+	All categories	Всички категории
+	All tags	Всички етикети
+	{shown} of {total} recipes	{shown} от {total} рецепти
+	Select a recipe	Изберете рецепта
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Тази рецепта анимира {n} клипа в този ред: {names}. Изберете толкова клипове.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Изходният текст е валиден; това е неговият преглед. Прилагането използва рецептата от библиотеката.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Системни настройки (root)
+	System Settings (root)…	Системни настройки (root)…
+	GPU access	Достъп до GPU
+	VA-API drivers	VA-API драйвери
+	NPU driver	NPU драйвер
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Дали можете да отворите всеки възел на GPU и NPU устройство. Поправката ви добавя в липсващата група (render, video); след това излезте и влезте отново.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Драйверът за хардуерно декодиране на видео за GPU на Intel и AMD (пакети на Ubuntu). Не е нужен при NVIDIA, която декодира с NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Дали има модул на ядрото и фърмуер на NPU. Само проверка: CFA4 показва какво да инсталирате.
+	Not needed	Не е нужно
+	Waiting for logout	Чака излизане от сесията
+	Undo: {command}	Отмяна: {command}
+	The engine sent no plan.	Двигателят не изпрати план.
+	Plan failed: {error}	Планът не успя: {error}
+	Waiting for the administrator password…	Изчакване на администраторската парола…
+	Done.	Готово.
+	Log out and in again for the change to take effect.	Излезте и влезте отново, за да влезе промяната в сила.
+	Cancelled: nothing was changed.	Отказано: нищо не е променено.
+	Failed: {error}	Неуспех: {error}
+	Rolled back: {steps}	Върнато: {steps}
+	unknown error	неизвестна грешка
+	The actions here ask for an administrator password and change the system outside CFA4.	Действията тук искат администраторска парола и променят системата извън CFA4.
+	Check All	Провери всички
+	Check failed: {error}	Проверката не успя: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Тази версия не може да прави промени (липсва: {missing}). Проверките работят.
+	Components	Компоненти
+	Log	Дневник
+	No system change was made by CFA4 yet.	CFA4 още не е променял системата.
+	State: {state}	Състояние: {state}
+	Plan…	План…
+	Run Undo…	Изпълни отмяната…
+	Apply…	Приложи…
+	Undo…	Отмени…
+	Undo plan	План за отмяна
+	Plan	План
+	Nothing to do.	Няма какво да се прави.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU или NPU се нуждае от група или драйвер: отвори Системни настройки (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Инсталирайте VA-API драйвера или поправете достъпа до GPU: Системни настройки (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU или NPU не може да се отвори: липсва членство в група (Системни настройки (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 не инсталира драйвери на производители на GPU. Членството в групи и VA-API драйверът се поправят в Системни настройки (root).
+	CPU	CPU
+	Decoded frames: {budget}	Декодирани кадри: {budget}
+	Diagnostics	Диагностика
+	Drivers	Драйвери
+	Every job runs here	Всяка задача се изпълнява тук
+	Hardware Overview…	Преглед на хардуера…
+	Kernel driver: {driver}	Драйвер на ядрото: {driver}
+	Log out and in again for the GPU group to take effect.	Излезте и влезте отново, за да влезе в сила групата на GPU.
+	No GPU or NPU: everything runs on the CPU.	Няма GPU или NPU: всичко се изпълнява на CPU.
+	No audio output: playback is silent.	Няма аудиоизход: възпроизвеждането е без звук.
+	No component.	Няма компонент.
+	No control surface connected.	Няма свързана контролна повърхност.
+	No device found.	Не е намерено устройство.
+	No hardware decoder ({reason}).	Няма хардуерен декодер ({reason}).
+	No kernel driver is bound to this device.	Към това устройство не е свързан драйвер на ядрото.
+	Nothing to report.	Няма нищо за докладване.
+	Open…	Отвори…
+	Overview	Преглед
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Само за четене: състоянието на хардуера на тази машина с един поглед. Всеки ред отваря своята страница.
+	Software decoding only	Само софтуерно декодиране
+	The processor	Процесорът
+	{count} device(s) connected	Свързани устройства: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Изходи: {outputs}, входове: {inputs}
+	no driver	без драйвер
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 пиксел на монитора = {n} пиксела на екрана
+	Auto-save	Автоматично запазване
+	CFA4 keeps none of its files here.	CFA4 не съхранява тук свои файлове.
+	CFA4 warns below {size} free.	CFA4 предупреждава под {size} свободно място.
+	CFA4's own display settings are on the Color page.	Собствените настройки на показване на CFA4 са на страницата „Цвят“.
+	Color management	Управление на цветовете
+	Display {n}	Екран {n}
+	Displays	Екрани
+	Displays…	Екрани…
+	File system	Файлова система
+	Free	Свободно
+	Full-screen playback	Възпроизвеждане на цял екран
+	Low on space: {free} free on {root}.	Малко място: {free} свободно на {root}.
+	Manufacturer	Производител
+	Media cache	Медиен кеш
+	Media cache database	База данни на медийния кеш
+	Monitor pixels	Пиксели на монитора
+	Mount point	Точка на монтиране
+	No file system found.	Не е намерена файлова система.
+	Not known	Неизвестно
+	Open project	Отворен проект
+	Physical size	Физически размер
+	Pixel density	Плътност на пикселите
+	Primary	Основен
+	Read-only	Само за четене
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Само за четене: екраните, които системата съобщава. CFA4 не променя тук никакви настройки на показването.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Само за четене: монтираните файлови системи и къде CFA4 държи файловете си. CFA4 не променя нищо по дисковете тук.
+	Reading the displays failed: {error}	Неуспешно четене на екраните: {error}
+	Reading the mounted file systems failed: {error}	Неуспешно четене на монтираните файлови системи: {error}
+	Refresh rate	Честота на опресняване
+	Resolution	Резолюция
+	Serial number	Сериен номер
+	Smaller than {w} × {h}	По-малък от {w} × {h}
+	Storage Devices	Устройства за съхранение
+	Storage Devices…	Устройства за съхранение…
+	Suitable	Подходящ
+	The display is gone.	Екранът вече не е свързан.
+	The file system is gone.	Файловата система вече не е монтирана.
+	The media cache disk is read-only.	Дискът на медийния кеш е само за четене.
+	The system reports no display.	Системата не съобщава за екран.
+	This file system is read-only: CFA4 cannot write its files here.	Тази файлова система е само за четене: CFA4 не може да записва файловете си тук.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Къде е медийният кеш и колко може да нарасне се задава на страницата „Медиен кеш“.
+	read-only	само за четене
+	{count} display(s) found	Намерени екрани: {count}
+	{count} display(s), primary: {name}	Екрани: {count}, основен: {name}
+	{count} file system(s)	Файлови системи: {count}
+	{count} file system(s) found	Намерени файлови системи: {count}
+	{free} free on the media cache disk	{free} свободно на диска на медийния кеш
+	{size} free	{size} свободно
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Авто: екранът, на който е прозорецът. Несвързан екран се смята за „Авто“.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Авто: {gb} GB или {percent} % от диска, което е по-голямо.
+	Full-screen playback display:	Екран за възпроизвеждане на цял екран:
+	Warn when free space is below:	Предупреждение, когато свободното място е под:
+	{name} (not connected)	{name} (не е свързан)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Задна
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 все още не записва от камери: записът ще дойде с Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 не импортира нищо сам: изберете клиповете в медийния браузър.
+	Camera clips (CLIP)	Клипове от камера (CLIP)
+	Camera folders	Папки на камерата
+	Cameras & Card Readers	Камери и четци на карти
+	Cameras & Card Readers…	Камери и четци на карти…
+	External	Външна
+	Front	Предна
+	No camera, capture card or camera card found.	Не е намерена камера, карта за заснемане или карта от камера.
+	Open in Media Browser	Отваряне в медийния браузър
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Фото- и видеокамера (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Само за четене: камерите и картите за заснемане, които системата съобщава, и свързаните карти от камери. CFA4 не отваря тук никаква камера.
+	Reading the cameras failed: {error}	Неуспешно четене на камерите: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Устройството вече не е свързано.
+	The system reports no format.	Системата не съобщава формат.
+	{cameras} camera(s), {cards} camera card(s)	Камери: {cameras}, карти от камери: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Намерени камери: {cameras}, карти от камери: {cards}
+	{cards} camera card(s) found	Намерени карти от камери: {cards}
+	{count} clip or photo file(s), {size}	Файлове с клипове или снимки: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Аерограф
+	Buttons	Бутони
+	Drawing Tablets	Графични таблети
+	Drawing Tablets…	Графични таблети…
+	Eraser	Гумичка
+	Hover	Задържане над повърхността
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI и управляващи устройства
+	MIDI & Control Devices…	MIDI и управляващи устройства…
+	MIDI Timecode input	Вход за MIDI времеви код
+	MIDI Timecode output	Изход за MIDI времеви код
+	MIDI controller	MIDI контролер
+	No MIDI or control device found.	Не е намерено MIDI или управляващо устройство.
+	No drawing tablet found.	Не е намерен графичен таблет.
+	Pen	Писалка
+	Pressure	Натиск
+	Puck (tablet mouse)	Puck (мишка за таблет)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Само за четене: MIDI контролерите, jog/shuttle устройствата и портовете за MIDI времеви код, които CFA4 намери. Настройват се на страниците „Контролни повърхности“ и „Синхронизация на времеви код“.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Само за четене: писалките, аерографите и мишките за таблет, които системата съобщава. Под Wayland таблетът понякога се появява едва след първото докосване с писалката.
+	Reading the input devices failed: {error}	Неуспешно четене на входните устройства: {error}
+	Receives	Приема
+	Seat	Работно място
+	Sends	Изпраща
+	System ID	Системен идентификатор
+	Tangential pressure	Тангенциален натиск
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Кривата на натиска и бутоните на писалката са системни настройки. Никоя функция на CFA4 още не използва писалка, затова тук няма какво да се настрои.
+	This device is set up on its own page.	Това устройство се настройва на собствената си страница.
+	Tilt (X/Y)	Наклон (X/Y)
+	Timecode Sync…	Синхронизация на времеви код…
+	USB ID	USB идентификатор
+	{count} control device(s) found	Намерени управляващи устройства: {count}
+	{count} tablet device(s)	Устройства на таблет: {count}
+	{count} tablet device(s) found	Намерени устройства на таблет: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Поставена карта на камера: {name}
+	Nothing	Нищо
+	Notify	Известяване
+	Open the Media Browser	Отваряне на медийния браузър
+	When a camera card is inserted:	При поставяне на карта на камера:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Достъпно като файлове
+	No access	Няма достъп
+	No access to {name}	Няма достъп до {name}
+	Product	Продукт
+	Protocol	Протокол
+	Reading the USB devices failed: {error}	Четенето на USB устройствата не бе успешно: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Системата не го е монтирала като файлове; в средите, базирани на GNOME, отварянето на файловия мениджър го монтира.
+	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
+	USB device {id}	USB устройство {id}
+	USB ids	USB идентификатори
+	User access	Потребителски достъп
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Нямате достъп до {node}. Правилото на udev, което го дава, идва с пакета {package} на дистрибуцията; след инсталирането му извадете устройството и го включете отново.
+	{count} USB camera(s) or phone(s) found	Намерени USB камери или телефони: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Въз основа на доклади от потребители, а не на измерване точно на тази карта.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 не инсталира това. Това е модул на ядрото GPL-2.0-only само за NVIDIA, който променя зареждането на системата.
+	Experimental	Експериментално
+	GPU Unlock (information)	GPU Unlock (информация)
+	GPU Unlock datasheet on System Settings (root)…	Информационен лист за GPU Unlock в Системни настройки (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Блокирано от хардуера
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU на лаптоп: отключването може да се загуби, когато машината изключи GPU при бездействие.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Не е открит GPU NVIDIA.
+	Not supported	Не се поддържа
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Не е в нито един списък на изходния проект. Професионалните карти (серия RTX A, центрове за данни) вече работят с пълна тензорна скорост: няма какво да се отключва.
+	Partly works, not installable	Работи частично, не може да се инсталира
+	Reported	Докладвано
+	Snapshot of {date}: {sources}	Снимка от {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Източник: {project} {version}, commit {commit}, лиценз {license}
+	The module accepts this card, but there is no measurement or report.	Модулът приема тази карта, но няма измерване или доклад.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Изходният проект го позволява само със собствен превключвател ({switch}) и точния PCI адрес на картата.
+	The upstream measured this exact card, stock and unlocked.	Изходният проект е измерил точно тази карта, фабрична и отключена.
+	Untested	Непроверено
+	Upstream installation guides:	Ръководства за инсталиране от изходния проект:
+	Upstream measurement	Измерване от изходния проект
+	Watch list (not installable):	Списък за наблюдение (не може да се инсталира):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Конфигурация на каналите
+	Default Input {name} is not connected: recording from the system default.	Входът по подразбиране {name} не е свързан: записва се от системния по подразбиране.
+	Input	Вход
+	Input level: peak {peak}, RMS {rms}	Ниво на входа: пик {peak}, RMS {rms}
+	Last detected: {time}	Последно открито: {time}
+	Measuring {name} for 3 seconds…	Измерване на {name} за 3 секунди…
+	More than two output channels	Повече от два изходни канала
+	No audio device found: playback is silent.	Не е намерено аудиоустройство: възпроизвеждането е без звук.
+	No connected device to test.	Няма свързано устройство за тест.
+	None found	Няма намерени
+	Not connected now. The setting is kept; the system default plays until it is back.	В момента не е свързано. Настройката се запазва; докато се върне, свири системното по подразбиране.
+	Playback at 48 kHz, stereo, float	Възпроизвеждане при 48 kHz, стерео, с плаваща запетая
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Възпроизвеждането следва честотата на дискретизация на медията; буферът следва звуковия сървър.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Тон 1 kHz при −18 dBFS на {name}: ляв на изход {l}, след това десен на изход {r}.
+	Preferred format	Предпочитан формат
+	PulseAudio fallback (PipeWire cannot start here)	Резервен PulseAudio (PipeWire не може да стартира тук)
+	Reading the audio devices failed: {error}	Четенето на аудиоустройствата не успя: {error}
+	Recording	Запис
+	Sample formats	Формати на семплите
+	Sample rate	Честота на дискретизация
+	Sound server: {server}	Звуков сървър: {server}
+	Stop playback to test a device.	Спрете възпроизвеждането, за да тествате устройство.
+	Test Audio Device	Тест на аудиоустройство
+	The device could not be opened.	Устройството не може да бъде отворено.
+	The device does not record float samples.	Устройството не записва семпли с плаваща запетая.
+	The device does not take 48 kHz float.	Устройството не приема 48 kHz с плаваща запетая.
+	The test failed: {error}	Тестът е неуспешен: {error}
+	offline	не е свързано
+	system default	системно по подразбиране
+	used by CFA4	използва се от CFA4
+	{name} is not connected: the system default is used.	{name} не е свързано: използва се системното по подразбиране.
+	{outputs} output(s), {inputs} input(s) found	Намерени изходи: {outputs}, входове: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Налична
+	Compressed RAM (zram)	Компресирана RAM (zram)
+	Could not be read	Не може да бъде прочетено
+	Decoded frames held by CFA4	Декодирани кадри, държани от CFA4
+	Memory limit (control group)	Ограничение на паметта (контролна група)
+	Reading the memory failed: {error}	Четенето на паметта не успя: {error}
+	System memory	Системна памет
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Кешът за кадри ({budget}) е по-голям от ограничението на паметта на контролната група на CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Кешът за кадри ({budget}) е повече от половината налична памет ({available}).
+	Total	Общо
+	{free} free of {total}	{free} свободни от {total}
+	{stored} stored	{stored} съхранени
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} налична; кеш за кадри {budget}
+	{used} of {budget}	{used} от {budget}
+	3D Assets	3D ресурси
+	3D Assets…	3D ресурси…
+	3D Tools	3D инструменти
+	Route:	Маршрут:
+	Check Files	Проверка на файловете
+	Relink…	Свързване отново…
+	Import 3D Asset	Импортиране на 3D ресурс
+	Relink 3D Asset	Повторно свързване на 3D ресурс
+	Up to date	Актуално
+	Changed since import	Променено след импортирането
+	File not found	Файлът не е намерен
+	A dependency is missing	Липсва зависимост
+	Path not allowed	Пътят не е разрешен
+	Cannot be read	Не може да се прочете
+	missing	липсва
+	The 3D asset was removed.	3D ресурсът е премахнат.
+	The 3D asset was imported.	3D ресурсът е импортиран.
+	Clip Black	Подрязване на черното
+	Clip White	Подрязване на бялото
+	Foreground Level	Ниво на преден план
+	Foreground Recovery	Възстановяване на преден план
+	Spill Compensation	Компенсация на разливане
+	Translucent Screen Key	Прозрачен ключ на екран
+	Proxy and Preview	Прокси и преглед
+	Transcoding	Прекодиране
+	New projects start with proxy creation on import	Новите проекти създават прокси при импортиране
+	Proxy preset	Предварителна настройка за прокси
+	Make proxies only of clips wider than	Създавай прокси само за клипове по-широки от
+	Proxy folder	Папка за прокси
+	Look for the proxies a camera wrote when importing	При импортиране търси проксита, записани от камерата
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Празна папка означава папката Proxies до медията. Превключвателят, който включва проксита, е на страницата „Медия“. Съществуващите проекти запазват настройките си за приемане.
+	Transcode preset	Предварителна настройка за прекодиране
+	Offer a transcode for files only a supplementary backend opens	Предлагай прекодиране за файлове, които отваря само допълнителен бекенд
+	Use the transcoded file in the project (the original stays on disk)	Използвай прекодирания файл в проекта (оригиналът остава на диска)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 никога не прекодира сам: предложението е ред, който можете да пренебрегнете.
+	Transcode…	Прекодиране…
+	Interface	Интерфейс
+	Simple	Прост
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Простият режим показва само панела „Проект“, мониторите и времевата линия; останалите панели остават в менюто „Прозорец“, а всяко меню и команда работи както в пълния режим.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: файлът по-горе е левото око, а дясното око е втори файл
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Аудиоканали
+	Choose the film folder, the projector certificate and the KDM folder.	Изберете папката на филма, сертификата на проектора и папката за KDM.
+	Choose the location and the film name.	Изберете местоположението и името на филма.
+	Choose the right-eye file.	Изберете файла за дясното око.
+	Choose the video file.	Изберете видеофайла.
+	Cinema	Кино
+	Create KDM	Създаване на KDM
+	Create KDM…	Създаване на KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP механизъм
+	DCP made: {path}	DCP е създаден: {path}
+	DCP standard	DCP стандарт
+	DCP with DCP-o-matic	DCP с DCP-o-matic
+	DCP with DCP-o-matic…	DCP с DCP-o-matic…
+	DCP-o-matic film folder	Папка на филма на DCP-o-matic
+	DCP-o-matic status is not known yet.	Състоянието на DCP-o-matic още не е известно.
+	Disk space needed: about {size} (intermediate master and DCP)	Нужно дисково пространство: около {size} (междинен мастер и DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Криптиране на DCP (за възпроизвеждане са нужни KDM)
+	Film name	Име на филма
+	Formulation	Формулировка
+	Frame rate	Кадрова честота
+	From the content	От съдържанието
+	Interop is the older packaging some cinema servers still need	Interop е по-старото опаковане, от което някои кино сървъри още имат нужда
+	KDM folder	Папка за KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Запазете папката на филма на DCP-o-matic: ключовете за съдържанието са само там и всеки KDM се създава от нея.
+	Looked in: {dir}	Търсено в: {dir}
+	Make DCP	Създаване на DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Няма достатъчно дисково пространство за междинния мастер и DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	По избор: .srt, .ssa, .ass или субтитри за DCP във формат .xml
+	Optional: certificate files, separated by ;	По избор: файлове със сертификати, разделени с ;
+	Projector certificate	Сертификат на проектора
+	Publish	Публикуване
+	Right eye	Дясно око
+	Starting DCP-o-matic…	DCP-o-matic се стартира…
+	The DCP is made by DCP-o-matic	DCP се създава от DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic, който се доставя с CFA4, няма инструмент за KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic, който се доставя с CFA4, липсва или е повреден.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ключовете за съдържанието остават в папката на филма; CFA4 никога не ги копира и не ги показва.
+	The engine did not start a job.	Механизмът не стартира задача.
+	The film name; the DCP folder gets its ISDCF name	Името на филма; папката на DCP получава своето ISDCF име
+	This engine has no DCP-o-matic support.	Този механизъм не поддържа DCP-o-matic.
+	Trusted devices	Доверени устройства
+	Turn off forensic marking of the picture	Изключване на форензичното маркиране на картината
+	Turn off forensic marking of the sound	Изключване на форензичното маркиране на звука
+	Valid for	Валидност
+	Valid from	Валиден от
+	Valid from now	Валиден от сега
+	Video bit rate	Битрейт на видеото
+	Video file	Видеофайл
+	Video files	Видеофайлове
+	hours	часа
+	not enough	не достатъчно
+	weeks	седмици
+	years	години
+	{count} KDMs made	Създадени KDM: {count}
+	Cinema screen	Киносалон
+	The 3D asset was relinked.	3D ресурсът е свързан отново.
+	All files are as imported.	Всички файлове са както при импортирането.
+	Some files changed or are missing.	Някои файлове са променени или липсват.
+	Files the asset needs:	Файлове, нужни на ресурса:
+	Not carried over from the file:	Не е пренесено от файла:
+	A: external EXR exchange	A: външен обмен на EXR
+	B: native import	B: роден импорт
+	H.264 (full size)	H.264 (пълен размер)
+	H.264, ¼ size	H.264, ¼ размер
+	H.264, ½ size	H.264, ½ размер
+	ProRes 422 HQ (full size)	ProRes 422 HQ (пълен размер)
+	ProRes 422 LT (full size)	ProRes 422 LT (пълен размер)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ размер
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ размер
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ размер
+# F10-C17: credits template browser (kinds, genres)
+	Action	Екшън
+	Add Genre…	Добавяне на жанр…
+	Add…	Добавяне…
+	All genres	Всички жанрове
+	All kinds	Всички видове
+	Animated Text	Анимиран текст
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Преглед на шаблоните за надписи и графика по вид и жанр, с изображение на всеки
+	Cast Introductions	Представяне на героите
+	Chapter Titles	Заглавия на глави
+	Classic Credits	Класически надписи
+	Comedy	Комедия
+	Credits template (*.cfa4credtpl)	Шаблон за надписи (*.cfa4credtpl)
+	Dance	Танцов филм
+	Documentary	Документален
+	Documentary Titles	Заглавия на документален филм
+	Drama	Драма
+	Everywhere	Навсякъде
+	Family and Children	Семеен и детски
+	Fantasy	Фентъзи
+	Film Endings	Финали на филми
+	Film Openings	Начала на филми
+	Genre	Жанр
+	Genres	Жанрове
+	Genres: {genres}	Жанрове: {genres}
+	Genres…	Жанрове…
+	Graphics template (*.fcgt)	Графичен шаблон (*.fcgt)
+	Graphics templates inside: {names}	Включени графични шаблони: {names}
+	Graphics templates too	И графични шаблони
+	Hide	Скриване
+	Historical and Costume	Исторически и костюмен
+	Horror	Ужаси
+	Live Show and Broadcast	Предаване на живо и излъчване
+	Made for	Предназначен за
+	Made for: {kinds}	Предназначен за: {kinds}
+	Music and Musical	Музикален и мюзикъл
+	My templates	Моите шаблони
+	Name of the genre:	Име на жанра:
+	News	Новини
+	No template matches.	Няма подходящ шаблон.
+	Parody	Пародия
+	Reality Show	Риалити шоу
+	Rename Genre…	Преименуване на жанр…
+	Rolling Credits	Плъзгащи се надписи
+	Romance	Романтичен
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Запазване на копие с ново име, с неговите видове и жанрове; вграденият шаблон остава непроменен
+	Save as…	Запазване като…
+	Save in	Запазване в
+	Science Fiction	Научна фантастика
+	Short and Festival Film	Късометражен и фестивален филм
+	Show and Broadcast Graphics	Графика за предавания и излъчвания
+	Templates…	Шаблони…
+	This project	Този проект
+	Thriller and Crime	Трилър и криминален
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Използване на шаблона в прозореца „Надписи“ (графичният шаблон се поставя при курсора за възпроизвеждане)
+	War	Военен
+	Western	Уестърн
+	{name} (graphics template)	{name} (графичен шаблон)
+	{name} (hidden)	{name} (скрит)
+	Edge Contrast	Контраст на ръбовете
+	Matte Refine	Прецизиране на матовото
+	Refine Amount	Количество прецизиране
+	Refine Detail	Детайл на прецизирането
+	Refine Radius	Радиус на прецизирането
+# F10-C18: text warp and glow
+	Arc	Дъга
+	Glow Blur	Размазване на сиянието
+	Glow Opacity	Непрозрачност на сиянието
+	Glow Size	Размер на сиянието
+	Perspective Distance	Разстояние на перспективата
+	Perspective Tilt	Наклон на перспективата
+	Perspective Turn	Завъртане на перспективата
+	Text Warp	Изкривяване на текста
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, глави от маркерите за глави на последователността
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Настройка на качеството
+	Lookahead	Предварителен преглед на кадрите
+	Unidirectional B-frames	Еднопосочни B-кадри
+	High quality	Високо качество
+	Ultra high quality	Ултрависоко качество
+	Headphone monitor	Мониторинг със слушалки
+	Monitor	Мониторинг
+	Speakers (stereo)	Колони (стерео)
+	Headphones (binaural)	Слушалки (бинаурално)
+	HRTF set (builtin or a .maudhrtf file)	HRTF набор (вграден или файл .maudhrtf)
+	Room	Помещение
+	LFE level cut	Намаляване на LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Отдолу нагоре
+	From Center	От центъра
+	Invert Mask	Инвертиране на маската
+	Mask and Reveal	Маска и разкриване
+	Mask with Layer	Маскиране със слоя
+	Reveal	Разкриване
+	Reveal Progress	Напредък на разкриването
+	Reveal Softness	Мекота на разкриването
+	Right to Left	Отдясно наляво
+	Top to Bottom	Отгоре надолу
+	Expr	Израз
+	Save Expression	Запазване на израз
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(изкл.)
+	All mice	Всички мишки
+	Calibrate left/right	Калибриране ляво/дясно
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибриране: натиснете левия, после десния бутон на избраната мишка, след това Стоп.
+	Evdev devices	Evdev устройства
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чете само включените тук устройства и само докато прозорец на CFA4 е активен.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak няма достъп до входните устройства: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или по-нов).
+	Left/right swap	Размяна ляво/дясно
+	Middle-button emulation is on for this mouse.	Емулацията на средния бутон е включена за тази мишка.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Няма разрешение за четене на устройството: инсталирайте udev правилото на CFA4 (uaccess) и го включете отново.
+	Not swapped	Без размяна
+	Old single-device setting (read-only): {device}	Стара настройка за едно устройство (само за четене): {device}
+	Refresh devices	Обновяване на устройствата
+	Swapped	Разменени
+	Take over	Поемане
+	The device list is not available.	Списъкът с устройства не е достъпен.
+	The same device in another port? It was {device}.	Същото устройство на друг порт? Беше {device}.
+	The two paths would give different roles.	Двата пътя биха дали различни роли.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Това устройство се представя и като клавиатура и може да изпраща натискания на клавиши. CFA4 обработва само научените кодове на бутони, но системното разрешение важи за цялото устройство.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Две свързани мишки сдвояват един и същ Qt бутон {code}; в един прозорец Qt копието им не може да се различи.
+	keyboard interface	клавиатурен интерфейс
+	mouse	мишка
+	unplugged	изключено
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Няма ключов кадър под показалеца
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Няма към какво да се премине под показалеца
+	No effect under the pointer	Няма ефект под показалеца
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Няма елемент на проекта под показалеца
+# F10-C18c: character animation
+	Animate	Анимиране
+	Backward	Назад
+	Character Animation	Анимация на символи
+	Forward	Напред
+	Letters	Букви
+	Lines	Редове
+	Overlap	Припокриване
+	Start Offset	Начално отместване
+	Start Opacity	Начална непрозрачност
+	Start Rotation	Начално завъртане
+	Start Scale	Начален мащаб
+	Words	Думи
+	Binaural stereo (for headphones)	Бинаурално стерео (за слушалки)
+	Quick Clip	Бърз клип
+	QuickClip	Бърз клип
+	Open in Quick Clip	Отваряне в Бърз клип
+	Open in Quick Mode	Отваряне в бърз режим
+	Open in Full Editor	Отваряне в пълния редактор
+	Drag video files here, or click Open	Плъзнете видеофайлове тук или щракнете върху Отваряне
+	Cut at Playhead	Срязване при главата за възпроизвеждане
+	Move Earlier	Преместване по-рано
+	Move Later	Преместване по-късно
+	Check and Export…	Проверка и експортиране…
+	Comes in a later version of the quick mode	Предстои в по-късна версия на бързия режим
+	No problems found.	Не са открити проблеми.
+	{count} problems marked on the timeline.	Отбелязани проблеми на времевата линия: {count}.
+	No quick clip yet	Все още няма бърз клип
+	Move the playhead over a clip to cut it	Поставете главата за възпроизвеждане върху клип, за да го срежете
+	Some files were not imported: {errors}	Някои файлове не бяха импортирани: {errors}

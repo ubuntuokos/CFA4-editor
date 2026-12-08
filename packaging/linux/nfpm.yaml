@@ -1,8 +1,8 @@
 # .deb packaging on Ubuntu 26.04 AMD64 (nfpm: https://nfpm.goreleaser.com). package.sh stages
-# the file tree, substitutes its paths for ${STAGE} and ${FFMPEG_DEB} (nfpm doesn't expand env
-# vars in `src`), replaces the @FFMPEG_DEPENDS@ line with the Ubuntu packages the FFmpeg libraries
-# load (packaging/linux/stage-ffmpeg.sh) and exports VERSION. The architecture is fixed to amd64
-# (Linux x86_64). The patent-restricted codecs are in nfpm-restricted.yaml (cfa4-restricted-extras).
+# the file tree, substitutes its paths for ${STAGE}, ${FFMPEG_DEB} and ${DCPOM_DEB} (nfpm doesn't
+# expand env vars in `src`), replaces the @FFMPEG_DEPENDS@ line with the Ubuntu packages the FFmpeg
+# libraries and the DCP-o-matic tools load (packaging/linux/stage-ffmpeg.sh, stage-dcpomatic.sh)
+# and exports VERSION. The architecture is fixed to amd64 (Linux x86_64). The patent-restricted codecs are in nfpm-restricted.yaml (cfa4-restricted-extras).
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
 name: cfa4
@@ -28,6 +28,9 @@ description: |-
   Ships CFA4's own FFmpeg ${CFA4_FFMPEG_VERSION} build (GPL-3, shared libraries in /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}) as a
   supplementary media backend; it never replaces the system FFmpeg. Patent-restricted encoders
   (x264, x265) are in the separate cfa4-restricted-extras package.
+  DCP mastering (Interop, 3D, subtitles, encrypted DCPs and KDMs) runs CFA4's own build of the
+  DCP-o-matic 2.18.51 command-line tools (GPL-2.0-or-later), carried in /usr/lib/cfa4/dcpomatic
+  and started only by CFA4.
 
 # The binaries link glibc, libgcc_s and, since ADR 0002 step 6 (owner decision 2026-10-25), the
 # system GStreamer libraries (LGPL-2.1-or-later, from Ubuntu's archive, never bundled). Windowing
@@ -103,12 +106,22 @@ contents:
   - src: ${FFMPEG_DEB}/opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}/
     dst: /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}/
     type: tree
+  # CFA4's own DCP-o-matic 2.18.51, command-line tools only, in a private folder off PATH, with no
+  # .desktop file, icon or man page (plan CFA4-DCPOMATIC-001 D9; packaging/linux/stage-dcpomatic.sh).
+  # Its licences and BUILDINFO are in share/doc there; its system libraries are in Depends.
+  - src: ${DCPOM_DEB}/usr/lib/cfa4/dcpomatic/
+    dst: /usr/lib/cfa4/dcpomatic/
+    type: tree
   - src: ${STAGE}/usr/share/
     dst: /usr/share/
     type: tree
   - src: ${STAGE}/usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     dst: /usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     file_info: { mode: 0644 }
+  # the root helper of the Settings root page (ADR-0018); its polkit action is in usr/share
+  - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper
+    dst: /usr/libexec/cfa4/cfa4-system-helper
+    file_info: { mode: 0755 }
 
 scripts:
   postinstall: packaging/linux/postinst.sh

@@ -31,9 +31,11 @@
 //! | 48 | 2 | `audio_channels` u16 |
 //! | 50 | 2 | `audio_format` u16 ([`AudioFormat::code`]) |
 //! | 52 | 4 | `flags` u32 ([`FLAG_INTERLACED`], [`FLAG_BOTTOM_FIELD_FIRST`]; other bits reserved) |
-//! | 56..64 | 8 | reserved (zero) |
+//! | 56 | 4 | `anc_len` u32 (ancillary data block bytes, 0 = none; additive since V2.2, older writers leave it 0) |
+//! | 60..64 | 4 | reserved (zero) |
 //! | slot 64 | `len` | picture |
 //! | 64 + `len` | `audio_len` | audio block ([`Audio`]) |
+//! | 64 + `len` + `audio_len` | `anc_len` | ancillary data block (opaque here; `cfa4-anc` encodes it) |
 //!
 //! The slot size is `64 +` the picture bytes of the ring's format `+` the audio bytes the ring
 //! was created for. Frame `n` (counted from 1) goes to slot `n % slots`. The writer sets the
@@ -114,7 +116,11 @@ pub fn default_dir() -> PathBuf {
     runtime.or_else(|| Some(PathBuf::from("/dev/shm")).filter(|p| p.is_dir())).unwrap_or_else(std::env::temp_dir)
 }
 
-/// What travels with a picture besides its pixels: the time code, the flags and the audio.
+/// The most ancillary data bytes one frame may carry (a 1080p field holds far less).
+pub const MAX_ANC: u32 = 256 * 1024;
+
+/// What travels with a picture besides its pixels: the time code, the flags, the audio and the
+/// ancillary data.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Extras {
     /// SMPTE 12M time code as BCD `0xHHMMSSFF` (0: none).
@@ -123,6 +129,8 @@ pub struct Extras {
     pub flags: u32,
     /// The sound of this frame, if any.
     pub audio: Option<Audio>,
+    /// The ancillary data block of this frame (empty: none), at most [`MAX_ANC`] bytes.
+    pub anc: Vec<u8>,
 }
 
 /// Geometry of a ring, from its header.
@@ -133,14 +141,17 @@ struct Geometry {
 }
 
 impl Geometry {
-    fn for_format(width: u32, height: u32, format: PixelFormat, audio_bytes: u64) -> Result<Self> {
+    fn for_format(width: u32, height: u32, format: PixelFormat, audio_bytes: u64, anc_bytes: u64) -> Result<Self> {
+        if anc_bytes > u64::from(MAX_ANC) {
+            return Err(RingError::Invalid(format!("{anc_bytes} bytes of ancillary data per frame are more than {MAX_ANC}")));
+        }
         if !(MIN_SIDE..=MAX_SIDE).contains(&width) || !(MIN_SIDE..=MAX_SIDE).contains(&height) {
             return Err(RingError::Invalid(format!("frames of {width}x{height} are outside {MIN_SIDE}..={MAX_SIDE}")));
         }
         if format.needs_even_width() && !width.is_multiple_of(2) {
             return Err(RingError::Invalid(format!("{format:?} frames need an even width, got {width}")));
         }
-        let slot_size = SLOT_HEADER.saturating_add(format.bytes_per_frame(width, height)).saturating_add(audio_bytes);
+        let slot_size = SLOT_HEADER.saturating_add(format.bytes_per_frame(width, height)).saturating_add(audio_bytes).saturating_add(anc_bytes);
         let total = HEADER.saturating_add(slot_size.saturating_mul(u64::from(SLOTS)));
         if total > MAX_FILE {
             return Err(RingError::Invalid(format!("frames of {width}x{height} do not fit a frame ring")));
@@ -178,7 +189,12 @@ impl Geometry {
 /// of sound per frame (0: no sound), in `dir`: a new private file, never reused. Returns its path;
 /// the caller removes the file when done ([`remove`]).
 pub fn create_format(dir: &Path, width: u32, height: u32, format: PixelFormat, audio_bytes: u64) -> Result<PathBuf> {
-    create_with(dir, Geometry::for_format(width, height, format, audio_bytes)?)
+    create_full(dir, width, height, format, audio_bytes, 0)
+}
+
+/// Like [`create_format`], with room for `anc_bytes` of ancillary data per frame (at most [`MAX_ANC`]).
+pub fn create_full(dir: &Path, width: u32, height: u32, format: PixelFormat, audio_bytes: u64, anc_bytes: u64) -> Result<PathBuf> {
+    create_with(dir, Geometry::for_format(width, height, format, audio_bytes, anc_bytes)?)
 }
 
 /// Creates a ring for frames of `width × height` 4-byte pixels (BGRA or RGBA; any sides in
@@ -264,8 +280,12 @@ impl RingWriter {
             Some(_) => return Err(RingError::Ring("audio block does not match its channel count".into())),
         };
         let audio_len32 = u32::try_from(audio_len).map_err(|_| RingError::Ring("audio block too large".into()))?;
-        if SLOT_HEADER + len + audio_len > self.g.slot_size {
-            return Err(RingError::Ring(format!("frame of {len} bytes and {audio_len} bytes of sound do not fit the ring's slots")));
+        let anc_len32 = u32::try_from(extras.anc.len()).ok().filter(|n| *n <= MAX_ANC).ok_or_else(|| RingError::Ring("ancillary block too large".into()))?;
+        let anc_len = u64::from(anc_len32);
+        if SLOT_HEADER + len + audio_len + anc_len > self.g.slot_size {
+            return Err(RingError::Ring(format!(
+                "frame of {len} bytes, {audio_len} bytes of sound and {anc_len} bytes of ancillary data do not fit the ring's slots"
+            )));
         }
         let seq = self.seq.checked_add(1).ok_or_else(|| RingError::Ring("frame numbers exhausted".into()))?;
         let at = self.g.slot_offset(seq);
@@ -274,6 +294,9 @@ impl RingWriter {
         self.file.write_all_at(&frame.data, at + SLOT_HEADER).map_err(io("writing a frame"))?;
         if let Some(a) = &extras.audio {
             self.file.write_all_at(&a.data, at + SLOT_HEADER + len).map_err(io("writing a frame"))?;
+        }
+        if anc_len > 0 {
+            self.file.write_all_at(&extras.anc, at + SLOT_HEADER + len + audio_len).map_err(io("writing a frame"))?;
         }
         let mut sh = [0u8; SLOT_HEADER as usize];
         sh[0..8].copy_from_slice(&seq.to_le_bytes());
@@ -288,6 +311,7 @@ impl RingWriter {
         sh[48..50].copy_from_slice(&audio_channels.to_le_bytes());
         sh[50..52].copy_from_slice(&audio_format.to_le_bytes());
         sh[52..56].copy_from_slice(&extras.flags.to_le_bytes());
+        sh[56..60].copy_from_slice(&anc_len32.to_le_bytes());
         self.file.write_all_at(&sh, at).map_err(io("writing a frame"))?;
         self.file.write_all_at(&seq.to_le_bytes(), 24).map_err(io("publishing a frame"))?;
         self.seq = seq;
@@ -308,6 +332,8 @@ pub struct RingFrame {
     pub flags: u32,
     /// The sound of this frame, if any.
     pub audio: Option<Audio>,
+    /// The ancillary data block of this frame (empty: none).
+    pub anc: Vec<u8>,
 }
 
 /// A reader's side of a ring.
@@ -371,6 +397,7 @@ impl RingReader {
         let (width, height, stride, code, pts_ns, len) = (u32_at(&sh, 8), u32_at(&sh, 12), u32_at(&sh, 16), u32_at(&sh, 20), u64_at(&sh, 24), u64_at(&sh, 32));
         let (timecode, audio_len, channels, audio_code, flags) =
             (u32_at(&sh, 40), u64::from(u32_at(&sh, 44)), u16_at(&sh, 48), u16_at(&sh, 50), u32_at(&sh, 52));
+        let anc_len = u32_at(&sh, 56);
         let Some(format) = PixelFormat::from_code(code) else {
             self.dropped.fetch_add(1, Ordering::Relaxed);
             return Ok(Some(None));
@@ -387,7 +414,8 @@ impl RingReader {
         let valid = (MIN_SIDE..=MAX_SIDE).contains(&width)
             && (MIN_SIDE..=MAX_SIDE).contains(&height)
             && format.frame_len(width, height, stride) == Some(len)
-            && SLOT_HEADER.saturating_add(len).saturating_add(audio_len) <= self.g.slot_size
+            && anc_len <= MAX_ANC
+            && SLOT_HEADER.saturating_add(len).saturating_add(audio_len).saturating_add(u64::from(anc_len)) <= self.g.slot_size
             && (audio_len == 0 || ((1..=MAX_AUDIO_CHANNELS).contains(&channels) && audio_len.is_multiple_of(u64::from(channels) * 4)));
         if !valid {
             // a header written by a different (or hostile) writer: report, do not allocate
@@ -403,12 +431,16 @@ impl RingReader {
             }
             None => None,
         };
+        let mut anc = vec![0u8; anc_len as usize];
+        if anc_len > 0 {
+            self.file.read_exact_at(&mut anc, at + SLOT_HEADER + len + audio_len).map_err(io("reading a frame"))?;
+        }
         let mut again = [0u8; 8];
         self.file.read_exact_at(&mut again, at).map_err(io("reading a frame"))?;
         if u64::from_le_bytes(again) != seq {
             return Ok(None);
         }
-        Ok(Some(Some(RingFrame { seq, frame: Frame { width, height, stride, format, pts_ns, data }, timecode, flags, audio })))
+        Ok(Some(Some(RingFrame { seq, frame: Frame { width, height, stride, format, pts_ns, data }, timecode, flags, audio, anc })))
     }
 }
 
@@ -430,7 +462,7 @@ mod tests {
     }
 
     fn plain(frame: Frame, seq: u64) -> RingFrame {
-        RingFrame { seq, frame, timecode: 0, flags: 0, audio: None }
+        RingFrame { seq, frame, timecode: 0, flags: 0, audio: None, anc: Vec::new() }
     }
 
     #[test]
@@ -459,7 +491,7 @@ mod tests {
         let path = create_format(&dir(), W, H, PixelFormat::Bgra8, 1024).expect("ring");
         let reader = RingReader::open(&path).expect("reader");
         let mut w = RingWriter::open(&path, 1).expect("writer");
-        let extras = Extras { timecode: 0x10_20_30_24, flags: FLAG_INTERLACED | FLAG_BOTTOM_FIELD_FIRST, audio: Some(audio.clone()) };
+        let extras = Extras { timecode: 0x10_20_30_24, flags: FLAG_INTERLACED | FLAG_BOTTOM_FIELD_FIRST, audio: Some(audio.clone()), anc: Vec::new() };
         w.write_with(&frame(3, 7), &extras).expect("write");
         let got = reader.latest().expect("read").expect("frame");
         assert_eq!((got.timecode, got.flags, got.audio.as_ref()), (0x10_20_30_24, 3, Some(&audio)));
@@ -577,5 +609,38 @@ mod tests {
         let mut w = RingWriter::open(&path, 1).expect("writer");
         assert!(w.write(&big).is_err());
         remove(&path);
+    }
+
+    #[test]
+    fn ancillary_data_travels_with_the_frame_and_is_bounded() {
+        let path = create_full(&dir(), W, H, PixelFormat::Bgra8, 0, 64).expect("ring");
+        let reader = RingReader::open(&path).expect("reader");
+        let mut w = RingWriter::open(&path, 1).expect("writer");
+        let anc: Vec<u8> = (0..40).collect();
+        w.write_with(&frame(1, 1), &Extras { anc: anc.clone(), ..Extras::default() }).expect("write");
+        assert_eq!(reader.latest().expect("read").map(|f| f.anc), Some(anc));
+        // a frame without ancillary data after one with
+        w.write(&frame(2, 2)).expect("write");
+        assert_eq!(reader.latest().expect("read"), Some(plain(frame(2, 2), 2)));
+        // more than the slot holds, and more than the format allows, are refused
+        assert!(w.write_with(&frame(3, 3), &Extras { anc: vec![0; 65], ..Extras::default() }).is_err());
+        assert!(create_full(&dir(), W, H, PixelFormat::Bgra8, 0, u64::from(MAX_ANC) + 1).is_err());
+        // a ring made by an older writer (no `anc_len`, bytes zero) reads as no ancillary data
+        let old = create_format(&dir(), W, H, PixelFormat::Bgra8, 0).expect("ring");
+        let r = RingReader::open(&old).expect("reader");
+        RingWriter::open(&old, 1).expect("writer").write(&frame(4, 4)).expect("write");
+        assert_eq!(r.latest().expect("read").map(|f| f.anc), Some(Vec::new()));
+    }
+
+    #[test]
+    fn a_hostile_ancillary_length_is_an_error_not_an_allocation() {
+        let path = create_full(&dir(), W, H, PixelFormat::Bgra8, 0, 16).expect("ring");
+        let reader = RingReader::open(&path).expect("reader");
+        let mut w = RingWriter::open(&path, 1).expect("writer");
+        w.write(&frame(1, 1)).expect("write");
+        let file = OpenOptions::new().read(true).write(true).open(&path).expect("open");
+        let slot = HEADER + (1 % u64::from(SLOTS)) * (SLOT_HEADER + u64::from(W * H * 4) + 16);
+        file.write_all_at(&u32::MAX.to_le_bytes(), slot + 56).expect("poke");
+        assert!(reader.latest().is_err());
     }
 }

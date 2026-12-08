@@ -78,6 +78,80 @@ pub enum HardwareEncoding {
     Auto,
 }
 
+/// Export ▸ Video ▸ Quality tuning of the hardware encoder (NVENC API 13.1; CFA4-NVENC-131-002).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum HardwareQualityTuning {
+    /// The encoder's high quality tuning (what the hardware path always used).
+    #[default]
+    HighQuality,
+    /// The ultra high quality tuning: HEVC on a Turing or newer GPU with an API 13.1 driver.
+    UltraHighQuality,
+}
+
+/// The lookahead level of the hardware encoder (NVENC API 13.1 `lookaheadLevel`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum HardwareLookahead {
+    /// The driver's default (no lookahead level is set).
+    #[default]
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "1")]
+    Level1,
+    #[serde(rename = "2")]
+    Level2,
+    #[serde(rename = "3")]
+    Level3,
+    /// The encoder picks the level.
+    #[serde(rename = "auto")]
+    Auto,
+}
+
+impl HardwareLookahead {
+    /// The `NV_ENC_LOOKAHEAD_LEVEL` value, or `None` for [`HardwareLookahead::Off`].
+    pub fn level(self) -> Option<u32> {
+        match self {
+            HardwareLookahead::Off => None,
+            HardwareLookahead::Level1 => Some(1),
+            HardwareLookahead::Level2 => Some(2),
+            HardwareLookahead::Level3 => Some(3),
+            HardwareLookahead::Auto => Some(15),
+        }
+    }
+}
+
+/// The hardware encoder options beyond the encoder switch. All off = the stream the hardware path wrote
+/// before these options existed. They apply to a hardware encode only ([`HardwareEncoding::Auto`] for
+/// H.264, always for H.265) and the Export panel offers only those the machine's GPU reports.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct HardwareTuning {
+    pub quality: HardwareQualityTuning,
+    pub lookahead: HardwareLookahead,
+    /// Unidirectional B-frames (both references from the past).
+    pub uni_directional_b: bool,
+}
+
+impl HardwareTuning {
+    /// Whether this is the default (nothing asked for).
+    pub fn is_default(&self) -> bool {
+        *self == Self::default()
+    }
+}
+
+/// What this machine's hardware encoder offers beyond the basics (`export.hardwareCaps`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HardwareCaps {
+    /// The driver runs NVENC API 13.1 (the options below need it).
+    pub api_13_1: bool,
+    /// Ultra high quality tuning (HEVC on a Turing or newer GPU).
+    pub ultra_high_quality: bool,
+    /// The highest lookahead level (0 = no lookahead option).
+    pub max_lookahead_level: u32,
+    pub uni_directional_b: bool,
+}
+
 /// Whether the picture of an export may be composited on the GPU (`cfa4-gpu`'s off-screen
 /// compositor) instead of the CPU reference renderer. Auto = use the GPU when the app registered
 /// a GPU frame renderer and the machine has an adapter; the CPU result is the fallback either
@@ -295,11 +369,44 @@ pub struct AudioSettings {
     /// DSD rate as a multiple of 44.1 kHz: 64 (DSD64, 2.8224 MHz) or 128 (DSD128); other values
     /// round to the nearer of the two ([`dsd_multiple`]).
     pub dsd: u32,
+    /// Binaural stereo for headphones (CFA4-BINAURAL-MONITOR-001, B-05): the sequence's Mix is
+    /// rendered through the headphone monitor's renderer and the output is two channels whatever
+    /// `channels` says. `None` is the normal speaker mix.
+    pub binaural: Option<BinauralOut>,
+}
+
+/// The headphone rendering of an export ([`AudioSettings::binaural`]); the same settings as the
+/// monitor's `audio.render {monitor}`, so the file is the sound the monitor plays.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BinauralOut {
+    /// A `.maudhrtf` file; `None` is the built-in set.
+    pub hrtf: Option<String>,
+    /// The room, 0 (none) to 1.
+    pub room: f32,
+    /// The LFE's level in both ears, -30 to 0 dB.
+    pub lfe_db: f32,
+}
+
+impl Default for BinauralOut {
+    fn default() -> Self {
+        BinauralOut { hrtf: None, room: 0.35, lfe_db: -10.0 }
+    }
 }
 
 impl Default for AudioSettings {
     fn default() -> Self {
-        AudioSettings { codec: AudioCodec::Auto, sample_rate: None, channels: 2, bitrate_kbps: 320, bits: 16, float: false, flac_level: 5, dsd: 64 }
+        AudioSettings {
+            codec: AudioCodec::Auto,
+            sample_rate: None,
+            channels: 2,
+            bitrate_kbps: 320,
+            bits: 16,
+            float: false,
+            flac_level: 5,
+            dsd: 64,
+            binaural: None,
+        }
     }
 }
 
@@ -805,6 +912,8 @@ impl ExportSettings {
                 };
                 px * fps * 2.0 * q * f
             }
+            // 25 Mbit/s of video in every frame
+            Format::Dv => 25_000_000.0,
             Format::Mjpeg | Format::JpegSequence => px * 8.0 * (0.4 + self.quality as f64 / 100.0 * 2.0) * fps / 8.0,
             Format::PngSequence => px * if self.keeps_alpha() { 4.0 } else { 3.0 } * 0.45 * 8.0 * fps,
             Format::BmpSequence => px * 3.0 * 8.0 * fps,
@@ -980,6 +1089,7 @@ impl ExportSettings {
                     v += &format!(", {}", crate::cineform_label(f, crate::cineform_quality(&self.cineform_quality)))
                 }
                 Format::Mjpeg | Format::JpegSequence => v += &format!(", quality {}", self.quality),
+                Format::Dv => v += if crate::dv_out::dv_profile(&self.dv_profile) == cfa4_dv::Format::Dvcpro25 { ", DVCPRO 25" } else { ", DV" },
                 Format::DpxSequence => v += &format!(", {}-bit RGB{}", self.dpx_bit_depth, if self.keeps_alpha() { "A" } else { "" }),
                 Format::Dcp => {
                     let res = if crate::DcpResolution::of(self) == crate::DcpResolution::FourK { "4K" } else { "2K" };
@@ -1032,6 +1142,7 @@ impl ExportSettings {
             Format::H264 | Format::Hevc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
+            Format::Dv => "QuickTime",
             Format::MxfOp1a | Format::MxfOpAtom => self.mxf_video_codec.label(),
             Format::Mpeg2 => match crate::Mpeg2Container::of(self) {
                 crate::Mpeg2Container::Ps => "Program Stream",

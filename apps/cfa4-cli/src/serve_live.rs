@@ -26,6 +26,8 @@
 //! | `live.studio.host.start` | `{width?, height?, fps?: "N/D", backend?: "auto" \| "libobs" \| "software"}` | host status |
 //! | `live.studio.host.status` | – | host status (`state: "stopped"` when none runs), with `ptp` |
 //! | `live.studio.host.stop` | – | `{state: "stopped"}` |
+//! | `live.studio.device.list` | `{kind: "audioInput" \| "audioOutput" \| "camera"}` | `{kind, devices: [{id, name}]}`: what the host's sound server or V4L2 offers (a source's `device` is an `id`; empty: the default) |
+//! | `live.studio.source.status` | `{id}` | `{id, state: "ok" \| "waiting" \| "lost" \| "error" \| "idle", message, peakDb?, rmsDb?}` of a capture source (`idle`: the host does not show it) |
 //! | `live.studio.frame` | `{shm?}` | `{w, h, format: "rgba8", seq, ptsNs, backend, shm? \| shmError?}` + `w·h·4` bytes |
 
 use crate::studio_feeds::{LiveFeed, MediaFeed};
@@ -33,6 +35,7 @@ use cfa4_engine::Session;
 use cfa4_engine::studio::{self, LayerPicture};
 use cfa4_obs::host::{HostOptions, Supervisor};
 use cfa4_obs::scene::{HostScene, Layer, PictureRef, Transform};
+use cfa4_obs::sources::{AudioKind, AudioRef, DeviceKind};
 use cfa4_obs::{BackendChoice, VideoSettings};
 use cfa4_project::{SourceKind, StudioScene, StudioSource};
 use serde_json::{Value, json};
@@ -254,7 +257,7 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             None => {
                 let pic = studio::render_source(kind)?;
                 let file = match &pic {
-                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } => None,
+                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } => None,
                     LayerPicture::Pixels { width, height, rgba } => {
                         let dir = dir.clone()?;
                         let f = picture_file(&dir, &key);
@@ -286,6 +289,9 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
         let transform = Transform { x: t.x, y: t.y, scale_x: t.scale_x, scale_y: t.scale_y, rotation: t.rotation, crop: t.crop };
         let picture = match (&l.picture, file) {
             (LayerPicture::Color { rgba, width, height }, _) => PictureRef::Color { rgba: *rgba, width: *width, height: *height },
+            (LayerPicture::Camera { device, width, height, fps }, _) => {
+                PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }
+            }
             (LayerPicture::Feed { width, height, ring }, _) => PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { width, height, .. }, Some(f)) => PictureRef::Raw { path: f.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { .. }, None) => {
@@ -308,7 +314,18 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
     sync.feeds.retain(|k, _| keep.contains(k));
     sync.revision = sync.revision.saturating_add(1);
     sync.problems = problems;
-    HostScene { revision: sync.revision, layers: host_layers }
+    let audio = studio::program_audio(st)
+        .into_iter()
+        .map(|a| AudioRef {
+            id: a.source,
+            kind: match a.direction {
+                studio::AudioDirection::Input => AudioKind::Input,
+                studio::AudioDirection::Output => AudioKind::Output,
+            },
+            device: a.device,
+        })
+        .collect();
+    HostScene { revision: sync.revision, layers: host_layers, audio }
 }
 
 fn u32_param(p: &Value, key: &str, default: u32) -> Result<u32, String> {
@@ -371,6 +388,42 @@ pub fn start(p: &Value) -> Result<Value, String> {
 /// `live.studio.host.status`.
 pub fn status() -> Value {
     with_ptp(HOST.with(|h| h.borrow().as_ref().map(status_json)).unwrap_or_else(|| json!({"state": "stopped"})))
+}
+
+/// How long a device list may take (the host asks the sound server).
+const DEVICE_LIST_TIMEOUT: Duration = Duration::from_secs(3);
+
+/// `live.studio.device.list`: the capture devices of a kind, from the running host.
+pub fn device_list(p: &Value) -> Result<Value, String> {
+    let kind = p.get("kind").and_then(Value::as_str).ok_or("give the device `kind`: audioInput, audioOutput or camera")?;
+    let kind = DeviceKind::parse(kind).map_err(|e| e.to_string())?;
+    let devices = HOST.with(|h| {
+        let host = h.borrow();
+        let sup = host.as_ref().ok_or("the live studio host is not running (live.studio.host.start)")?;
+        sup.list_devices(kind, DEVICE_LIST_TIMEOUT).map_err(|e| e.to_string())
+    })?;
+    Ok(json!({"kind": kind, "devices": devices}))
+}
+
+/// `live.studio.source.status`: the state of a capture source. A source the host does not show
+/// (the host is stopped, or the source is not in the current scene or is hidden) is `idle`.
+pub fn source_status(s: &Session, p: &Value) -> Result<Value, String> {
+    let id = p.get("id").and_then(Value::as_u64).ok_or("name the source (`id`)")?;
+    let (scene, index) = s.project.studio.find_source(id).ok_or_else(|| format!("there is no source {id}"))?;
+    let kind = s.project.studio.scene(scene).and_then(|sc| sc.sources.get(index)).map(|x| x.kind.type_name());
+    let known = HOST.with(|h| h.borrow().as_ref().and_then(|sup| sup.status().sources.into_iter().find(|x| x.id == id)));
+    let idle = |why: &str| json!({"id": id, "type": kind, "state": "idle", "message": why});
+    match known {
+        Some(x) => {
+            let mut v = serde_json::to_value(x).map_err(|e| e.to_string())?;
+            if let Some(o) = v.as_object_mut() {
+                o.insert("type".into(), json!(kind));
+            }
+            Ok(v)
+        }
+        None if HOST.with(|h| h.borrow().is_none()) => Ok(idle("the live studio host is not running")),
+        None => Ok(idle("the host does not show this source (it is hidden, in another scene, or not a capture source)")),
+    }
 }
 
 /// `live.studio.host.stop` (also run when the engine ends).
@@ -584,6 +637,42 @@ mod tests {
         assert!(feeds.iter().all(|f| !f.0.exists()), "the feed rings are gone");
         assert_eq!(stop()["state"], "stopped");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// S2b: sound sources reach the host in the scene; the software backend cannot capture and
+    /// says so in the source's status. Device lists and source statuses answer without a host.
+    #[test]
+    fn sound_sources_are_reported_and_device_lists_need_a_host() {
+        if !cfa4_obs::host::default_exe().is_file() {
+            eprintln!("skipped: cfa4-studio-host is not built");
+            return;
+        }
+        let mut s = Session::default();
+        s.execute("live.studio.scene.add", json!({"name": "Talk"})).expect("scene");
+        let mic = s.execute("live.studio.source.add", json!({"type": "audioInput"})).expect("mic")["source"]["id"].as_u64().expect("id");
+        let hidden =
+            s.execute("live.studio.source.add", json!({"type": "audioOutput", "visible": false})).expect("desktop")["source"]["id"].as_u64().expect("id");
+        assert!(device_list(&json!({"kind": "audioInput"})).is_err(), "no host");
+        assert_eq!(source_status(&s, &json!({"id": mic})).expect("status")["state"], "idle");
+        assert!(source_status(&s, &json!({"id": 999})).is_err());
+        assert!(source_status(&s, &json!({})).is_err());
+        assert!(device_list(&json!({"kind": "camera"})).is_err());
+        start(&json!({"width": 64, "height": 36, "fps": "60", "backend": "software"})).expect("start");
+        upkeep(&mut s);
+        let until = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        let st = loop {
+            let st = source_status(&s, &json!({"id": mic})).expect("status");
+            if st["state"] != "idle" {
+                break st;
+            }
+            assert!(std::time::Instant::now() < until, "the host did not report the sound source");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        };
+        assert_eq!((st["state"].as_str(), st["type"].as_str()), (Some("error"), Some("audioInput")), "{st}");
+        assert!(st["message"].as_str().is_some_and(|m| m.contains("cannot capture")), "{st}");
+        assert_eq!(source_status(&s, &json!({"id": hidden})).expect("hidden")["state"], "idle", "a hidden source is off");
+        assert!(device_list(&json!({"kind": "audioInput"})).is_err(), "the software backend lists nothing");
+        assert_eq!(stop()["state"], "stopped");
     }
 
     #[test]

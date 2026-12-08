@@ -71,6 +71,8 @@ pub struct SurfaceFeedback {
 }
 ```
 
+**Tally (CFA4-DECKLINK-READY-001 V4.1–V4.2, R3; jóváhagyva 2026-12-06).** `FeedbackTarget::Tally { index: u16 }` és `FeedbackValue::Tally(TallyState)`; `TallyState { program: bool, preview: bool, aux: bool }`, serde camelCase. A `FeedbackPriority` szerint a program elsőbbséget élvez az előnézettel szemben. Az L5 a profil szerint képezi le eszközre: színes LED esetén piros/zöld/sárga, csak be/ki LED esetén program = be. Tesztparancs: `surface.feedback.test` (`target`, `value`), hardver nélkül kipróbálható. Az eszközkimenet most száraz futás; a valós eszközre írás a TSL/DeckLink F7.2-ben jön.
+
 Szabályok: a normalizálás nem dob el csatornát, vezérlőszámot, üzenettípust, nyers értéket,
 felbontást, lenyomás/felengedés irányt, relatív előjelet vagy HID/evdev-kódot. A konkrét eszközprotokollra
 alakítás (pl. MIDI Note On sebesség a LED-hez) kizárólag az L5-ben történik.
@@ -258,6 +260,7 @@ A tulajdonos 2026-11-16-án a javasolt döntéseket elfogadta („A javasolt dö
 | `docs/hardware-parity.md` | ShuttlePRO, Generic MIDI sor, állapot: F0-ban specifikált | F0 lezárásakor (ez a PR) |
 | `docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md` | jog-shuttle sor (a `kdenlive-parity.md` elavult) | a Kdenlive-terv projektje dönt (§2.8) |
 | `docs/qt-parity.md` | Control Surface GUI sorok | F1 |
+| `docs/control-protocol.md` | `surface.feedback.test` | READY-V4.2 (kész) |
 | `docs/licensing.md`, `NOTICE`, `ATTRIBUTION.md` | `evdev`/`udev`/`inotify` crate, Kdenlive-port | az első függőséget hozó PR-ral |
 | `deny.toml` | csak ha új licenc kell (nem várható) | – |
 

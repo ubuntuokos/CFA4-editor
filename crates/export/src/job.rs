@@ -191,7 +191,8 @@ pub enum Step {
 fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Option<cfa4_captions::Document> {
     let wanted = match settings.format {
         Format::MxfOp1a => settings.mxf_anc_captions,
-        Format::Dcp | Format::Imf => settings.dcp_subtitles,
+        Format::Dcp => settings.dcp_subtitles || crate::DcpClosedText::of(settings) != crate::DcpClosedText::Off,
+        Format::Imf => settings.dcp_subtitles,
         _ => false,
     };
     if !wanted {
@@ -245,6 +246,8 @@ pub struct Exporter {
     /// DCP exports write through this.
     dcp: Option<DcpMux>,
     imf: Option<ImfMux>,
+    /// Raw `.dv` / `.dif` exports write through this.
+    dvraw: Option<crate::dv_out::DvRawMux>,
     seq: ItemId,
     project: Arc<Project>,
     /// Chapters of MP4, MOV, HLS and WebM output ([`export_chapters`]).
@@ -273,6 +276,7 @@ pub fn stepped(format: Format) -> bool {
             | Format::Apv
             | Format::Cineform
             | Format::Mjpeg
+            | Format::Dv
             | Format::MxfOp1a
             | Format::MxfOpAtom
             | Format::Mpeg2
@@ -320,6 +324,10 @@ impl Exporter {
         } else if settings.format == Format::Imf {
             dcp = crate::imf_out::normalize(settings, q.settings.frame_rate);
             &dcp
+        } else if crate::dv_out::raw_dv(settings) {
+            // raw DV carries its sound in the frames: 48 kHz, two channels, 16 bits
+            dcp = crate::dv_out::normalize(settings);
+            &dcp
         } else {
             settings
         };
@@ -364,7 +372,8 @@ impl Exporter {
         let measured = !settings.effects.loudness.enabled || audio.is_none();
         let captions = export_captions(&project, seq, &settings, range);
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
-        if matches!(settings.format, Format::Dcp | Format::Imf) && settings.dcp_subtitles && captions.is_none() {
+        let closed = crate::DcpClosedText::of(&settings) != crate::DcpClosedText::Off;
+        if matches!(settings.format, Format::Dcp | Format::Imf) && (settings.dcp_subtitles || closed) && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
             return Err(ExportError::Unsupported(format!("{what} subtitles: the sequence has no caption track")));
         }
@@ -392,6 +401,7 @@ impl Exporter {
             mpeg: None,
             dcp: None,
             imf: None,
+            dvraw: None,
             seq,
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
@@ -460,10 +470,23 @@ impl Exporter {
 
     /// Whether the container writer exists (it is created after the first group is encoded).
     fn mux_open(&self) -> bool {
-        self.mux.is_some() || self.mxf.is_some() || self.webm.is_some() || self.hls.is_some() || self.mpeg.is_some() || self.dcp.is_some() || self.imf.is_some()
+        self.mux.is_some()
+            || self.mxf.is_some()
+            || self.webm.is_some()
+            || self.hls.is_some()
+            || self.mpeg.is_some()
+            || self.dcp.is_some()
+            || self.imf.is_some()
+            || self.dvraw.is_some()
     }
 
     fn write_audio(&mut self, planar: Option<Vec<Vec<f32>>>) -> Result<()> {
+        if let Some(m) = self.dvraw.as_mut() {
+            return match planar {
+                Some(buf) => m.write_audio(&buf),
+                None => Ok(()),
+            };
+        }
         if let Some(m) = self.imf.as_mut() {
             return match planar {
                 Some(buf) => m.write_audio(&buf),
@@ -528,6 +551,9 @@ impl Exporter {
     }
 
     fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
+        if let Some(m) = self.dvraw.as_mut() {
+            return m.write_video(packets);
+        }
         if let Some(m) = self.imf.as_mut() {
             return m.write_video(&self.settings, packets);
         }
@@ -556,6 +582,14 @@ impl Exporter {
 
     /// Create the muxer and its tracks (after the first batch was encoded).
     fn open_mux(&mut self) -> Result<()> {
+        if crate::dv_out::raw_dv(&self.settings) {
+            let q = self.project.sequence(self.seq).ok_or(ExportError::NoSequence)?;
+            // start timecode of the first exported frame, at the output rate
+            let start = self.pipe.rate.frame_at(q.settings.frame_rate.tick_of(q.start_timecode)) + self.f0;
+            let tc = (start, q.settings.drop_frame);
+            self.dvraw = Some(crate::dv_out::DvRawMux::new(&self.settings, self.pipe.w, self.pipe.h, self.pipe.rate, self.audio.is_some(), tc)?);
+            return Ok(());
+        }
         if self.settings.format == Format::Imf {
             let title = match self.settings.metadata.title.trim() {
                 "" => self.project.item(self.seq).map(|i| i.name.clone()).unwrap_or_default(),
@@ -792,9 +826,10 @@ impl Exporter {
             }
         }
         let cancelled = || progress.cancel.load(Ordering::Relaxed);
-        let dcp = match self.imf.take() {
-            Some(m) => Some(m.finish(&self.settings)?),
-            None => self.dcp.take().map(|m| m.finish(&self.settings, &cancelled)).transpose()?,
+        let dcp = match (self.imf.take(), self.dvraw.take()) {
+            (Some(m), _) => Some(m.finish(&self.settings)?),
+            (None, Some(m)) => Some((m.finish(&self.settings)?, Vec::new())),
+            (None, None) => self.dcp.take().map(|m| m.finish(&self.settings, &cancelled)).transpose()?,
         };
         let (bytes, extra_files) = match (self.mxf.take(), self.webm.take(), self.hls.take(), self.mpeg.take()) {
             _ if dcp.is_some() => dcp.unwrap_or_default(),

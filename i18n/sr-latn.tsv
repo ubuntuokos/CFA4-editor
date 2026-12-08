@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see sr-latn.tsv.attribution.
 
+	Inner/Outer Matte	Unutrašnja/spoljašnja maska
+	Inner Matte	Unutrašnja maska
+	Outer Matte	Spoljašnja maska
+	Sample Radius	Radijus uzorka
 	'{name}' already exists. Replace it?	„{name}“ već postoji. Želite li da ga zamenite?
 	AAC	AAC
 	AAF…	AAF…
@@ -5203,6 +5207,8 @@ export.summary	Low	nizak
 	{count} segments written and verified	Segmenata zapisano i provereno: {count}
 	{count} subclips made from the segments	Podklipova napravljeno iz segmenata: {count}
 	{name} ({frames} frames)	{name} (okvira: {frames})
+	Difference Matte	Maska razlike
+	Clean Plate	Čista pozadina
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bitni DSD na 2,8224 MHz (SACD frekvencija)
@@ -5270,3 +5276,588 @@ export.summary	Low	nizak
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepti
+	Opening	Uvod
+	Outro	Završetak
+	Transition	Prelaz
+	Typography	Tipografija
+	Camera	Kamera
+	Rhythm	Ritam
+	Interaction	Interakcija
+	UI entrance	Ulaz interfejsa
+	Data	Podaci
+	Position X	Položaj X
+	Position Y	Položaj Y
+	Scale width	Širina razmere
+	Scale height	Visina razmere
+	Draft	Nacrt
+	In review	Na pregledu
+	Approved	Odobreno
+	Nothing to preview	Nema šta da se pregleda
+	No recipe folder	Nema fascikle sa receptima
+	Open folder…	Otvori fasciklu…
+	Search recipes	Pretraži recepte
+	Apply to selected clips	Primeni na izabrane klipove
+	{n} recipes loaded.	Učitano recepata: {n}.
+	{n} files were refused (first: {file}: {code}).	Odbijeno datoteka: {n} (prva: {file}: {code}).
+	All categories	Sve kategorije
+	All tags	Sve oznake
+	{shown} of {total} recipes	{shown} od {total} recepata
+	Select a recipe	Izaberite recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ovaj recept animira {n} klipova ovim redosledom: {names}. Izaberite toliko klipova.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Izvorni tekst je ispravan; ovo je njegov pregled. Primena koristi recept iz biblioteke.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Sistemska podešavanja (root)
+	System Settings (root)…	Sistemska podešavanja (root)…
+	GPU access	Pristup GPU-u
+	VA-API drivers	VA-API drajveri
+	NPU driver	NPU drajver
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Da li možete da otvorite svaki čvor GPU i NPU uređaja. Ispravka vas dodaje u grupu koja nedostaje (render, video); posle toga se odjavite i ponovo prijavite.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Drajver za hardversko dekodiranje videa za Intel i AMD GPU (Ubuntu paketi). Nije potreban na NVIDIA, koja dekodira pomoću NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Da li postoje modul jezgra i firmver NPU-a. Samo provera: CFA4 pokazuje šta treba instalirati.
+	Not needed	Nije potrebno
+	Waiting for logout	Čeka odjavu
+	Undo: {command}	Opozovi: {command}
+	The engine sent no plan.	Mašina nije poslala plan.
+	Plan failed: {error}	Plan nije uspeo: {error}
+	Waiting for the administrator password…	Čeka se administratorska lozinka…
+	Done.	Gotovo.
+	Log out and in again for the change to take effect.	Odjavite se i ponovo prijavite da bi izmena delovala.
+	Cancelled: nothing was changed.	Otkazano: ništa nije izmenjeno.
+	Failed: {error}	Nije uspelo: {error}
+	Rolled back: {steps}	Vraćeno: {steps}
+	unknown error	nepoznata greška
+	The actions here ask for an administrator password and change the system outside CFA4.	Radnje ovde traže administratorsku lozinku i menjaju sistem van CFA4.
+	Check All	Proveri sve
+	Check failed: {error}	Provera nije uspela: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ova verzija ne može da vrši izmene (nedostaje: {missing}). Provere i dalje rade.
+	Components	Komponente
+	Log	Dnevnik
+	No system change was made by CFA4 yet.	CFA4 još nije menjao sistem.
+	State: {state}	Stanje: {state}
+	Plan…	Plan…
+	Run Undo…	Izvrši opoziv…
+	Apply…	Primeni…
+	Undo…	Opozovi…
+	Undo plan	Plan opoziva
+	Plan	Plan
+	Nothing to do.	Nema šta da se uradi.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU ili NPU traži grupu ili drajver: otvori Sistemska podešavanja (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Instalirajte VA-API drajver ili popravite pristup GPU-u: Sistemska podešavanja (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU ili NPU ne može da se otvori: nedostaje članstvo u grupi (Sistemska podešavanja (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ne instalira drajvere proizvođača GPU-a. Članstvo u grupama i VA-API drajver ispravljaju se u Sistemskim podešavanjima (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekodirani kadrovi: {budget}
+	Diagnostics	Dijagnostika
+	Drivers	Drajveri
+	Every job runs here	Svaki posao se izvršava ovde
+	Hardware Overview…	Pregled hardvera…
+	Kernel driver: {driver}	Drajver jezgra: {driver}
+	Log out and in again for the GPU group to take effect.	Odjavite se i ponovo prijavite da bi GPU grupa delovala.
+	No GPU or NPU: everything runs on the CPU.	Nema GPU-a ni NPU-a: sve se izvršava na CPU-u.
+	No audio output: playback is silent.	Nema audio izlaza: reprodukcija je bez zvuka.
+	No component.	Nema komponenti.
+	No control surface connected.	Nije povezana nijedna kontrolna površina.
+	No device found.	Nije pronađen nijedan uređaj.
+	No hardware decoder ({reason}).	Nema hardverskog dekodera ({reason}).
+	No kernel driver is bound to this device.	Za ovaj uređaj nije vezan nijedan drajver jezgra.
+	Nothing to report.	Nema šta da se prijavi.
+	Open…	Otvori…
+	Overview	Pregled
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Samo za čitanje: stanje hardvera ovog računara na prvi pogled. Svaki red otvara svoju stranicu.
+	Software decoding only	Samo softversko dekodiranje
+	The processor	Procesor
+	{count} device(s) connected	Povezano uređaja: {count}
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	Izlaza: {outputs}, ulaza: {inputs}
+	no driver	bez drajvera
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 piksel monitora = {n} piksela ekrana
+	Auto-save	Automatsko čuvanje
+	CFA4 keeps none of its files here.	CFA4 ovde ne čuva nijednu svoju datoteku.
+	CFA4 warns below {size} free.	CFA4 upozorava ispod {size} slobodnog prostora.
+	CFA4's own display settings are on the Color page.	Sopstvena podešavanja prikaza CFA4 nalaze se na stranici Boja.
+	Color management	Upravljanje bojama
+	Display {n}	Ekran {n}
+	Displays	Ekrani
+	Displays…	Ekrani…
+	File system	Sistem datoteka
+	Free	Slobodno
+	Full-screen playback	Reprodukcija preko celog ekrana
+	Low on space: {free} free on {root}.	Malo prostora: {free} slobodno na {root}.
+	Manufacturer	Proizvođač
+	Media cache	Keš medija
+	Media cache database	Baza podataka keša medija
+	Monitor pixels	Pikseli monitora
+	Mount point	Tačka montiranja
+	No file system found.	Nije pronađen sistem datoteka.
+	Not known	Nepoznato
+	Open project	Otvoreni projekat
+	Physical size	Fizička veličina
+	Pixel density	Gustina piksela
+	Primary	Primarni
+	Read-only	Samo za čitanje
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Samo za čitanje: ekrani koje sistem prijavljuje. CFA4 ovde ne menja nijedno podešavanje prikaza.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Samo za čitanje: montirani sistemi datoteka i gde CFA4 čuva svoje datoteke. CFA4 ovde ništa ne menja na diskovima.
+	Reading the displays failed: {error}	Čitanje ekrana nije uspelo: {error}
+	Reading the mounted file systems failed: {error}	Čitanje montiranih sistema datoteka nije uspelo: {error}
+	Refresh rate	Učestalost osvežavanja
+	Resolution	Rezolucija
+	Serial number	Serijski broj
+	Smaller than {w} × {h}	Manji od {w} × {h}
+	Storage Devices	Uređaji za skladištenje
+	Storage Devices…	Uređaji za skladištenje…
+	Suitable	Pogodan
+	The display is gone.	Ekran više nije povezan.
+	The file system is gone.	Sistem datoteka više nije montiran.
+	The media cache disk is read-only.	Disk keša medija je samo za čitanje.
+	The system reports no display.	Sistem ne prijavljuje nijedan ekran.
+	This file system is read-only: CFA4 cannot write its files here.	Ovaj sistem datoteka je samo za čitanje: CFA4 ovde ne može da piše svoje datoteke.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Gde se nalazi keš medija i koliko sme da naraste podešava se na stranici Keš medija.
+	read-only	samo za čitanje
+	{count} display(s) found	Pronađeni ekrani: {count}
+	{count} display(s), primary: {name}	Ekrani: {count}, primarni: {name}
+	{count} file system(s)	Sistemi datoteka: {count}
+	{count} file system(s) found	Pronađeni sistemi datoteka: {count}
+	{free} free on the media cache disk	{free} slobodno na disku keša medija
+	{size} free	{size} slobodno
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: ekran na kome je prozor. Nepovezan ekran računa se kao Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ili {percent} % diska, šta je veće.
+	Full-screen playback display:	Ekran za reprodukciju preko celog ekrana:
+	Warn when free space is below:	Upozori kada je slobodnog prostora manje od:
+	{name} (not connected)	{name} (nije povezan)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Zadnja
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 još ne snima sa kamera: snimanje stiže sa Live Studiom.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 sam ništa ne uvozi: izaberite klipove u pregledaču medija.
+	Camera clips (CLIP)	Klipovi kamere (CLIP)
+	Camera folders	Fascikle kamere
+	Cameras & Card Readers	Kamere i čitači kartica
+	Cameras & Card Readers…	Kamere i čitači kartica…
+	External	Spoljna
+	Front	Prednja
+	No camera, capture card or camera card found.	Nije pronađena kamera, kartica za snimanje ni kartica kamere.
+	Open in Media Browser	Otvori u pregledaču medija
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto i video kamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Samo za čitanje: kamere i kartice za snimanje koje sistem prijavljuje i povezane kartice kamera. CFA4 ovde ne otvara nijednu kameru.
+	Reading the cameras failed: {error}	Čitanje kamera nije uspelo: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Uređaj više nije povezan.
+	The system reports no format.	Sistem ne prijavljuje nijedan format.
+	{cameras} camera(s), {cards} camera card(s)	Kamere: {cameras}, kartice kamera: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Pronađene kamere: {cameras}, kartice kamera: {cards}
+	{cards} camera card(s) found	Pronađene kartice kamera: {cards}
+	{count} clip or photo file(s), {size}	Datoteke klipova ili fotografija: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerograf
+	Buttons	Tasteri
+	Drawing Tablets	Grafički tableti
+	Drawing Tablets…	Grafički tableti…
+	Eraser	Gumica
+	Hover	Lebdenje
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI i upravljački uređaji
+	MIDI & Control Devices…	MIDI i upravljački uređaji…
+	MIDI Timecode input	Ulaz MIDI vremenskog koda
+	MIDI Timecode output	Izlaz MIDI vremenskog koda
+	MIDI controller	MIDI kontroler
+	No MIDI or control device found.	Nije pronađen MIDI ni upravljački uređaj.
+	No drawing tablet found.	Nije pronađen grafički tablet.
+	Pen	Olovka
+	Pressure	Pritisak
+	Puck (tablet mouse)	Puck (miš tableta)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Samo za čitanje: MIDI kontroleri, jog/shuttle uređaji i priključci MIDI vremenskog koda koje je CFA4 pronašao. Podešavaju se na stranicama Upravljačke površine i Sinhronizacija vremenskog koda.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Samo za čitanje: olovke, aerografi i miševi tableta koje sistem prijavljuje. Na Wayland-u se tablet ponekad pojavi tek posle prvog dodira olovke.
+	Reading the input devices failed: {error}	Čitanje ulaznih uređaja nije uspelo: {error}
+	Receives	Prima
+	Seat	Sedište
+	Sends	Šalje
+	System ID	ID sistema
+	Tangential pressure	Tangencijalni pritisak
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Kriva pritiska i tasteri olovke su podešavanja sistema. Nijedna funkcija CFA4 još ne koristi olovku, pa ovde nema šta da se podesi.
+	This device is set up on its own page.	Ovaj uređaj se podešava na sopstvenoj stranici.
+	Tilt (X/Y)	Nagib (X/Y)
+	Timecode Sync…	Sinhronizacija vremenskog koda…
+	USB ID	USB ID
+	{count} control device(s) found	Pronađeni upravljački uređaji: {count}
+	{count} tablet device(s)	Uređaji tableta: {count}
+	{count} tablet device(s) found	Pronađeni uređaji tableta: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Ubačena kartica kamere: {name}
+	Nothing	Ništa
+	Notify	Obavesti
+	Open the Media Browser	Otvori pregledač medija
+	When a camera card is inserted:	Kada se ubaci kartica kamere:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Dostupno kao datoteke
+	No access	Nema pristupa
+	No access to {name}	Nema pristupa: {name}
+	Product	Proizvod
+	Protocol	Protokol
+	Reading the USB devices failed: {error}	Čitanje USB uređaja nije uspelo: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem ga nije montirao kao datoteke; na okruženjima zasnovanim na GNOME-u montira ga otvaranje menadžera datoteka.
+	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
+	USB device {id}	USB uređaj {id}
+	USB ids	USB identifikatori
+	User access	Korisnički pristup
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nemate pristup uređaju {node}. Udev pravilo koje ga daje dolazi sa paketom distribucije {package}; posle instalacije isključite uređaj i ponovo ga uključite.
+	{count} USB camera(s) or phone(s) found	Pronađeno USB kamera ili telefona: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Na osnovu prijava korisnika, a ne merenja baš ove kartice.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ovo ne instalira. To je modul jezgra GPL-2.0-only samo za NVIDIA koji menja pokretanje sistema.
+	Experimental	Eksperimentalno
+	GPU Unlock (information)	GPU Unlock (informacije)
+	GPU Unlock datasheet on System Settings (root)…	Tehnički list za GPU Unlock u Sistemskim podešavanjima (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Blokirano hardverom
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU laptopa: otključavanje može da se izgubi kada računar u mirovanju isključi GPU.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nije pronađen NVIDIA GPU.
+	Not supported	Nije podržano
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Nije ni na jednom spisku izvornog projekta. Profesionalne kartice (serija RTX A, centri podataka) već rade punom tenzorskom brzinom: nema šta da se otključa.
+	Partly works, not installable	Delimično radi, ne može da se instalira
+	Reported	Prijavljeno
+	Snapshot of {date}: {sources}	Snimak od {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Izvor: {project} {version}, commit {commit}, licenca {license}
+	The module accepts this card, but there is no measurement or report.	Modul prihvata ovu karticu, ali nema merenja ni prijave.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Izvorni projekat to dozvoljava samo sopstvenim prekidačem ({switch}) i tačnom PCI adresom kartice.
+	The upstream measured this exact card, stock and unlocked.	Izvorni projekat je izmerio baš ovu karticu, fabričku i otključanu.
+	Untested	Neprovereno
+	Upstream installation guides:	Uputstva za instalaciju izvornog projekta:
+	Upstream measurement	Merenje izvornog projekta
+	Watch list (not installable):	Spisak praćenja (ne može da se instalira):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Konfiguracija kanala
+	Default Input {name} is not connected: recording from the system default.	Podrazumevani ulaz {name} nije povezan: snima se sa podrazumevanog ulaza sistema.
+	Input	Ulaz
+	Input level: peak {peak}, RMS {rms}	Nivo ulaza: vrh {peak}, RMS {rms}
+	Last detected: {time}	Poslednje otkriveno: {time}
+	Measuring {name} for 3 seconds…	Merenje {name} 3 sekunde…
+	More than two output channels	Više od dva izlazna kanala
+	No audio device found: playback is silent.	Nije pronađen audio uređaj: reprodukcija je bez zvuka.
+	No connected device to test.	Nema povezanog uređaja za testiranje.
+	None found	Nije pronađeno
+	Not connected now. The setting is kept; the system default plays until it is back.	Trenutno nije povezano. Podešavanje ostaje; dok se ne vrati, svira podrazumevani uređaj sistema.
+	Playback at 48 kHz, stereo, float	Reprodukcija na 48 kHz, stereo, sa pokretnim zarezom
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Reprodukcija prati frekvenciju uzorkovanja medija; bafer prati zvučni server.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Ton od 1 kHz na −18 dBFS na {name}: levo na izlazu {l}, zatim desno na izlazu {r}.
+	Preferred format	Željeni format
+	PulseAudio fallback (PipeWire cannot start here)	Rezervni PulseAudio (PipeWire ovde ne može da se pokrene)
+	Reading the audio devices failed: {error}	Čitanje audio uređaja nije uspelo: {error}
+	Recording	Snimanje
+	Sample formats	Formati uzoraka
+	Sample rate	Frekvencija uzorkovanja
+	Sound server: {server}	Zvučni server: {server}
+	Stop playback to test a device.	Zaustavite reprodukciju da biste testirali uređaj.
+	Test Audio Device	Testiraj audio uređaj
+	The device could not be opened.	Uređaj nije moguće otvoriti.
+	The device does not record float samples.	Uređaj ne snima uzorke sa pokretnim zarezom.
+	The device does not take 48 kHz float.	Uređaj ne prima 48 kHz sa pokretnim zarezom.
+	The test failed: {error}	Test nije uspeo: {error}
+	offline	nije povezano
+	system default	podrazumevano u sistemu
+	used by CFA4	koristi CFA4
+	{name} is not connected: the system default is used.	{name} nije povezan: koristi se podrazumevani uređaj sistema.
+	{outputs} output(s), {inputs} input(s) found	Pronađeno izlaza: {outputs}, ulaza: {inputs}
+# CFA4-SETTINGS-HW-008 N
+	Available	Dostupno
+	Compressed RAM (zram)	Komprimovani RAM (zram)
+	Could not be read	Nije moguće pročitati
+	Decoded frames held by CFA4	Dekodirani kadrovi koje čuva CFA4
+	Memory limit (control group)	Ograničenje memorije (kontrolna grupa)
+	Reading the memory failed: {error}	Čitanje memorije nije uspelo: {error}
+	System memory	Sistemska memorija
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Keš kadrova ({budget}) veći je od ograničenja memorije kontrolne grupe CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Keš kadrova ({budget}) veći je od polovine dostupne memorije ({available}).
+	Total	Ukupno
+	{free} free of {total}	{free} slobodno od {total}
+	{stored} stored	{stored} sačuvano
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} dostupno; keš kadrova {budget}
+	{used} of {budget}	{used} od {budget}
+	3D Assets	3D resursi
+	3D Assets…	3D resursi…
+	3D Tools	3D alati
+	Route:	Putanja:
+	Check Files	Proveri datoteke
+	Relink…	Ponovo poveži…
+	Import 3D Asset	Uvezi 3D resurs
+	Relink 3D Asset	Ponovo poveži 3D resurs
+	Up to date	Ažurno
+	Changed since import	Promenjeno od uvoza
+	File not found	Datoteka nije pronađena
+	A dependency is missing	Nedostaje zavisnost
+	Path not allowed	Putanja nije dozvoljena
+	Cannot be read	Nije moguće pročitati
+	missing	nedostaje
+	The 3D asset was removed.	3D resurs je uklonjen.
+	The 3D asset was imported.	3D resurs je uvezen.
+	Clip Black	Odsecanje crne
+	Clip White	Odsecanje bele
+	Foreground Level	Nivo prednjeg plana
+	Foreground Recovery	Obnova prednjeg plana
+	Spill Compensation	Kompenzacija prelivanja
+	Translucent Screen Key	Providni ključ ekrana
+	Proxy and Preview	Proxy i pregled
+	Transcoding	Transkodiranje
+	New projects start with proxy creation on import	Novi projekti prave proxy pri uvozu
+	Proxy preset	Šablon za proxy
+	Make proxies only of clips wider than	Pravi proxy samo za klipove šire od
+	Proxy folder	Fascikla za proxy
+	Look for the proxies a camera wrote when importing	Pri uvozu traži proxy koje je zapisala kamera
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Prazna fascikla znači fasciklu Proxies pored medija. Prekidač koji uključuje proxy je na stranici Mediji. Postojeći projekti zadržavaju svoja podešavanja unosa.
+	Transcode preset	Šablon za transkodiranje
+	Offer a transcode for files only a supplementary backend opens	Ponudi transkodiranje datoteka koje otvara samo dodatni backend
+	Use the transcoded file in the project (the original stays on disk)	Koristi transkodiranu datoteku u projektu (original ostaje na disku)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 nikad ne transkodira sam: ponuda je red koji možete da zanemarite.
+	Transcode…	Transkodiraj…
+	Interface	Interfejs
+	Simple	Jednostavan
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Jednostavan prikazuje samo ploču Projekat, monitore i vremensku liniju; ostale ploče ostaju u meniju Prozor, a svaki meni i komanda rade kao u punom interfejsu.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: gornja datoteka je levo oko, desno oko je druga datoteka
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Audio kanali
+	Choose the film folder, the projector certificate and the KDM folder.	Izaberite fasciklu filma, sertifikat projektora i fasciklu za KDM.
+	Choose the location and the film name.	Izaberite lokaciju i naziv filma.
+	Choose the right-eye file.	Izaberite datoteku desnog oka.
+	Choose the video file.	Izaberite video datoteku.
+	Cinema	Bioskop
+	Create KDM	Napravi KDM
+	Create KDM…	Napravi KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP mehanizam
+	DCP made: {path}	DCP je napravljen: {path}
+	DCP standard	DCP standard
+	DCP with DCP-o-matic	DCP pomoću DCP-o-matic-a
+	DCP with DCP-o-matic…	DCP pomoću DCP-o-matic-a…
+	DCP-o-matic film folder	Fascikla filma DCP-o-matic-a
+	DCP-o-matic status is not known yet.	Stanje DCP-o-matic-a još nije poznato.
+	Disk space needed: about {size} (intermediate master and DCP)	Potreban prostor na disku: oko {size} (međumaster i DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Šifruj DCP (za reprodukciju su potrebni KDM-ovi)
+	Film name	Naziv filma
+	Formulation	Formulacija
+	Frame rate	Brzina kadrova
+	From the content	Iz sadržaja
+	Interop is the older packaging some cinema servers still need	Interop je starije pakovanje koje neki bioskopski serveri još uvek zahtevaju
+	KDM folder	Fascikla za KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Sačuvajte fasciklu filma DCP-o-matic-a: ključevi sadržaja nalaze se samo tu i svaki KDM se pravi iz nje.
+	Looked in: {dir}	Pretraženo u: {dir}
+	Make DCP	Napravi DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Nema dovoljno prostora na disku za međumaster i DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Neobavezno: .srt, .ssa, .ass ili DCP titlovi u .xml formatu
+	Optional: certificate files, separated by ;	Neobavezno: datoteke sertifikata, razdvojene znakom ;
+	Projector certificate	Sertifikat projektora
+	Publish	Objavi
+	Right eye	Desno oko
+	Starting DCP-o-matic…	Pokretanje DCP-o-matic-a…
+	The DCP is made by DCP-o-matic	DCP pravi DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic koji se isporučuje uz CFA4 nema alatku za KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic koji se isporučuje uz CFA4 nedostaje ili je oštećen.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Ključevi sadržaja ostaju u fascikli filma; CFA4 ih nikada ne kopira niti prikazuje.
+	The engine did not start a job.	Mehanizam nije pokrenuo zadatak.
+	The film name; the DCP folder gets its ISDCF name	Naziv filma; fascikla DCP-a dobija svoj ISDCF naziv
+	This engine has no DCP-o-matic support.	Ovaj mehanizam ne podržava DCP-o-matic.
+	Trusted devices	Pouzdani uređaji
+	Turn off forensic marking of the picture	Isključi forenzičko označavanje slike
+	Turn off forensic marking of the sound	Isključi forenzičko označavanje zvuka
+	Valid for	Važi
+	Valid from	Važi od
+	Valid from now	Važi od sada
+	Video bit rate	Bitrejt videa
+	Video file	Video datoteka
+	Video files	Video datoteke
+	hours	sati
+	not enough	nije dovoljno
+	weeks	nedelja
+	years	godina
+	{count} KDMs made	Napravljeno KDM-ova: {count}
+	Cinema screen	Bioskopska sala
+	The 3D asset was relinked.	3D resurs je ponovo povezan.
+	All files are as imported.	Sve datoteke su kao pri uvozu.
+	Some files changed or are missing.	Neke datoteke su promenjene ili nedostaju.
+	Files the asset needs:	Datoteke koje resurs zahteva:
+	Not carried over from the file:	Nije preneto iz datoteke:
+	A: external EXR exchange	A: spoljna razmena EXR-a
+	B: native import	B: izvorni uvoz
+	H.264 (full size)	H.264 (puna veličina)
+	H.264, ¼ size	H.264, ¼ veličine
+	H.264, ½ size	H.264, ½ veličine
+	ProRes 422 HQ (full size)	ProRes 422 HQ (puna veličina)
+	ProRes 422 LT (full size)	ProRes 422 LT (puna veličina)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ veličine
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ veličine
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ veličine
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akcija
+	Add Genre…	Dodaj žanr…
+	Add…	Dodaj…
+	All genres	Svi žanrovi
+	All kinds	Sve vrste
+	Animated Text	Animirani tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Pregledaj šablone špice i grafike po vrsti i žanru, sa slikom svakog
+	Cast Introductions	Predstavljanje likova
+	Chapter Titles	Naslovi poglavlja
+	Classic Credits	Klasične špice
+	Comedy	Komedija
+	Credits template (*.cfa4credtpl)	Šablon špice (*.cfa4credtpl)
+	Dance	Plesni film
+	Documentary	Dokumentarni
+	Documentary Titles	Naslovi dokumentarca
+	Drama	Drama
+	Everywhere	Svuda
+	Family and Children	Porodični i dečji
+	Fantasy	Fantastika
+	Film Endings	Završeci filmova
+	Film Openings	Počeci filmova
+	Genre	Žanr
+	Genres	Žanrovi
+	Genres: {genres}	Žanrovi: {genres}
+	Genres…	Žanrovi…
+	Graphics template (*.fcgt)	Grafički šablon (*.fcgt)
+	Graphics templates inside: {names}	Uključeni grafički šabloni: {names}
+	Graphics templates too	I grafički šabloni
+	Hide	Sakrij
+	Historical and Costume	Istorijski i kostimirani
+	Horror	Horor
+	Live Show and Broadcast	Emisija uživo i prenos
+	Made for	Namenjeno za
+	Made for: {kinds}	Namenjeno za: {kinds}
+	Music and Musical	Muzički i mjuzikl
+	My templates	Moji šabloni
+	Name of the genre:	Naziv žanra:
+	News	Vesti
+	No template matches.	Nijedan šablon ne odgovara.
+	Parody	Parodija
+	Reality Show	Rijaliti šou
+	Rename Genre…	Preimenuj žanr…
+	Rolling Credits	Pokretne špice
+	Romance	Romantični
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Sačuvaj kopiju pod novim nazivom, sa njenim vrstama i žanrovima; ugrađeni šablon ostaje nepromenjen
+	Save as…	Sačuvaj kao…
+	Save in	Sačuvaj u
+	Science Fiction	Naučna fantastika
+	Short and Festival Film	Kratki i festivalski film
+	Show and Broadcast Graphics	Grafika emisija i prenosa
+	Templates…	Šabloni…
+	This project	Ovaj projekat
+	Thriller and Crime	Triler i kriminalistički
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Koristi ovaj šablon u prozoru Špica (grafički šablon se postavlja na glavu za reprodukciju)
+	War	Ratni
+	Western	Vestern
+	{name} (graphics template)	{name} (grafički šablon)
+	{name} (hidden)	{name} (skriveno)
+	Edge Contrast	Kontrast ivica
+	Matte Refine	Dorada maske
+	Refine Amount	Količina dorade
+	Refine Detail	Detalj dorade
+	Refine Radius	Poluprečnik dorade
+# F10-C18: text warp and glow
+	Arc	Luk
+	Glow Blur	Zamućenje sjaja
+	Glow Opacity	Neprozirnost sjaja
+	Glow Size	Veličina sjaja
+	Perspective Distance	Udaljenost perspektive
+	Perspective Tilt	Nagib perspektive
+	Perspective Turn	Zaokret perspektive
+	Text Warp	Iskrivljenje teksta
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray fascikla (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, poglavlja iz markera poglavlja sekvence
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Podešavanje kvaliteta
+	Lookahead	Lookahead
+	Unidirectional B-frames	Jednosmerni B-kadrovi
+	High quality	Visok kvalitet
+	Ultra high quality	Ultra visok kvalitet
+	Headphone monitor	Praćenje na slušalicama
+	Monitor	Praćenje
+	Speakers (stereo)	Zvučnici (stereo)
+	Headphones (binaural)	Slušalice (binauralno)
+	HRTF set (builtin or a .maudhrtf file)	HRTF skup (ugrađeni ili datoteka .maudhrtf)
+	Room	Prostorija
+	LFE level cut	Smanjenje LFE-a
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Odozdo nagore
+	From Center	Iz centra
+	Invert Mask	Invertuj masku
+	Mask and Reveal	Maska i otkrivanje
+	Mask with Layer	Maskiraj slojem
+	Reveal	Otkrivanje
+	Reveal Progress	Napredak otkrivanja
+	Reveal Softness	Mekoća otkrivanja
+	Right to Left	Zdesna nalevo
+	Top to Bottom	Odozgo nadole
+	Expr	Izraz
+	Save Expression	Sačuvaj izraz
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(isklj.)
+	All mice	Svi miševi
+	Calibrate left/right	Kalibriši levo/desno
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibracija: na izabranom mišu pritisnite levi, pa desni taster, a zatim Zaustavi.
+	Evdev devices	Evdev uređaji
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev čita samo ovde uključene uređaje i samo dok je prozor CFA4 aktivan.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nema pristup ulaznim uređajima: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ili noviji).
+	Left/right swap	Zamena levo/desno
+	Middle-button emulation is on for this mouse.	Emulacija srednjeg tastera je uključena za ovaj miš.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nema dozvole za čitanje uređaja: instalirajte udev pravilo za CFA4 (uaccess) i ponovo priključite uređaj.
+	Not swapped	Nije zamenjeno
+	Old single-device setting (read-only): {device}	Stara podešavanja jednog uređaja (samo za čitanje): {device}
+	Refresh devices	Osveži uređaje
+	Swapped	Zamenjeno
+	Take over	Preuzmi
+	The device list is not available.	Spisak uređaja nije dostupan.
+	The same device in another port? It was {device}.	Isti uređaj na drugom portu? Bio je {device}.
+	The two paths would give different roles.	Dve putanje bi dale različite uloge.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ovaj uređaj se javlja i kao tastatura i može da šalje pritiske tastera. CFA4 obrađuje samo naučene kodove tastera, ali sistemska dozvola važi za ceo uređaj.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dva priključena miša uparuju isti Qt taster {code}; u jednom prozoru njihova Qt kopija ne može da se razlikuje.
+	keyboard interface	interfejs tastature
+	mouse	miš
+	unplugged	isključen
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Ispod pokazivača nema ključnog kadra
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Ispod pokazivača nema ničega na šta se može skočiti
+	No effect under the pointer	Ispod pokazivača nema efekta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Ispod pokazivača nema stavke projekta
+# F10-C18c: character animation
+	Animate	Animiraj
+	Backward	Unazad
+	Character Animation	Animacija znakova
+	Forward	Napred
+	Letters	Slova
+	Lines	Redovi
+	Overlap	Preklapanje
+	Start Offset	Početni pomak
+	Start Opacity	Početna neprozirnost
+	Start Rotation	Početna rotacija
+	Start Scale	Početna razmera
+	Words	Reči
+	Binaural stereo (for headphones)	Binauralni stereo (za slušalice)
+	Quick Clip	Brzi klip
+	QuickClip	Brzi klip
+	Open in Quick Clip	Otvori u Brzom klipu
+	Open in Quick Mode	Otvori u brzom režimu
+	Open in Full Editor	Otvori u punom uređivaču
+	Drag video files here, or click Open	Prevucite video-datoteke ovde ili kliknite Otvori
+	Cut at Playhead	Seci kod glave reprodukcije
+	Move Earlier	Pomeri ranije
+	Move Later	Pomeri kasnije
+	Check and Export…	Proveri i izvezi…
+	Comes in a later version of the quick mode	Stiže u kasnijoj verziji brzog režima
+	No problems found.	Nisu pronađeni problemi.
+	{count} problems marked on the timeline.	Broj problema označenih na vremenskoj liniji: {count}.
+	No quick clip yet	Još nema brzog klipa
+	Move the playhead over a clip to cut it	Za sečenje postavite glavu reprodukcije iznad klipa
+	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}

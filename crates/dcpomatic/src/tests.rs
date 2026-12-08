@@ -470,3 +470,25 @@ fn locate_takes_the_kdm_tool_when_it_is_there() {
     script(&d.join(KDM_CLI), "exit 0");
     assert_eq!(Dcpomatic::locate_in(&d).unwrap().kdm_program(), Some(d.join(KDM_CLI).as_path()));
 }
+
+#[test]
+fn free_bytes_asks_the_nearest_existing_folder() {
+    let d = dir("free");
+    // a film folder that does not exist yet: its parent's file system is asked
+    assert!(crate::free_bytes(&d.join("film/not/yet")).is_some());
+    assert!(crate::free_bytes(&d).is_some());
+}
+
+#[test]
+fn dcp_estimate_is_bounded_and_grows_with_3d_and_bit_rate() {
+    let two_d = crate::estimate_dcp_bytes(10.0, None, None, false);
+    // 250 Mbit/s for 10 s plus 6 channels of 24-bit 48 kHz, plus a tenth
+    assert_eq!(two_d, ((250e6 / 8.0 + 6.0 * 48_000.0 * 3.0) * 10.0 * 1.1) as u64);
+    assert!(crate::estimate_dcp_bytes(10.0, None, None, true) > two_d);
+    assert!(crate::estimate_dcp_bytes(10.0, Some(100), None, false) < two_d);
+    // hostile durations never panic or wrap
+    assert_eq!(crate::estimate_dcp_bytes(f64::NAN, None, None, false), 0);
+    assert_eq!(crate::estimate_dcp_bytes(-5.0, None, None, false), 0);
+    assert_eq!(crate::estimate_dcp_bytes(f64::INFINITY, None, None, false), 0);
+    assert_eq!(crate::estimate_dcp_bytes(1e300, Some(1000), Some(16), true), u64::MAX);
+}

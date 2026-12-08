@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPlainTextEdit,
+    QPushButton,
     QTabBar,
     QTabWidget,
     QTextEdit,
@@ -53,6 +54,7 @@ from .panels.credits_fit import CreditsFitDialog
 from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
+from .panels.recipes import RecipeBrowserPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
 from .panels.events import EventsPanel
@@ -83,7 +85,9 @@ from .panels.multicam import EditCamerasDialog, MulticamController, SyncDialog
 from .panels.project import ProjectPanel
 from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
+from .quick_clip.window import QuickClipWindow
 from .panels.readouts import ProgressPanel, TimecodePanel
+from .panels.plan_review import PlanReviewPanel
 from .panels.tasks import TaskManagerPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
@@ -106,8 +110,9 @@ from .panels.voiceover import VoiceOverRecorder, VoiceOverSettingsDialog
 from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
+from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
 from .tools_menu import build_tools_menu
-from .window_menu import Workspaces, bind_free, build_window_menu, window_commands
+from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
 
 # egui's EXPORT_SAVE_DIALOGS: exports that ask where to save (filter label, extension)
 EXPORT_SAVES = {
@@ -163,7 +168,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 21  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager
+LAYOUT_VERSION = 23  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -191,6 +196,8 @@ DOCK_PLAN = (
     ("Lumetri Scopes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Progress", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -232,6 +239,12 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "left": [(["Text", "Source", "Effect Controls"], 0), (["Project", "Media Browser", "Libraries"], 0)],
         "right": [(["Essential Graphics", "Properties"], 0)],
         "rightWidth": 330,
+    },
+    # Settings ▸ General ▸ Interface ▸ Simple: the Project panel, the Source and Program monitors
+    # and the Timeline (Export is the header's button); the other panels stay on the Window menu
+    "Simple": {
+        "left": [(["Project"], 0), (["Source"], 0)],
+        "right": [],
     },
     "All Panels": {
         "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata", "Lumetri Scopes", "Text"], 0), (PROJECT_GROUP, 0)],
@@ -352,7 +365,7 @@ class MainWindow(QMainWindow):
             mon.attach_settings(self.settings)
             self.tools.tool_selected.connect(lambda tool, m=mon: m.view.set_hand(tool == "hand"))
             mon.run.connect(self.run_preset)
-            mon.message.connect(lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000)))
+            mon.message.connect(lambda m: (self.events.log(m, error=True), self.statusBar().showMessage(m, 6000), self._audio_message(m)))
             mon.status.connect(lambda m: self.statusBar().showMessage(m, 6000))
             mon.program_peer = self.monitor
         self.meters = AudioMetersPanel(self)
@@ -379,6 +392,9 @@ class MainWindow(QMainWindow):
         self.progress.poll.timeout.connect(self.update_jobs)
         self.task_manager = TaskManagerPanel(engine, self)
         self.task_manager.attach_settings(self.settings)
+        self.recipes = RecipeBrowserPanel(engine, self)
+        self.recipes.attach_settings(self.settings)
+        self.plan_review = PlanReviewPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
         self.clip_mixer = ClipMixerPanel(self)
@@ -452,6 +468,8 @@ class MainWindow(QMainWindow):
             "Timecode": self.timecode_panel,
             "Progress": self.progress,
             "Task Manager": self.task_manager,
+            "Recipes": self.recipes,
+            "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
             "Reference Monitor": self.reference,
@@ -487,7 +505,9 @@ class MainWindow(QMainWindow):
         self.timecode_sync = TimecodeSyncLink(engine, self.monitor, self)
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
         self._tc_devices: dict[str, Any] = {}
+        self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
         self.statusBar().addPermanentWidget(self.status_engine)
+        self._card_watch()
         self._show_tool_hint("selection")
         self.tools.tool_selected.connect(self._show_tool_hint)
         self.job_watch = QTimer(self, interval=250)  # while a job runs, as egui repaints
@@ -509,6 +529,8 @@ class MainWindow(QMainWindow):
             self.notes,
             self.progress,
             self.task_manager,
+            self.recipes,
+            self.plan_review,
             self.mixer,
             self.clip_mixer,
             self.lumetri,
@@ -583,6 +605,8 @@ class MainWindow(QMainWindow):
         self.docks["Timecode"].visibilityChanged.connect(lambda shown: shown and self.update_timecode())
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
+        self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
+        self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
         self.docks["Lumetri Color"].visibilityChanged.connect(lambda shown: shown and self.update_lumetri())
@@ -644,7 +668,9 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Project Notes"], d["Timecode"])
         win.tabifyDockWidget(d["Timecode"], d["Progress"])
         win.tabifyDockWidget(d["Progress"], d["Task Manager"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
+        win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -924,6 +950,14 @@ class MainWindow(QMainWindow):
         self.restricted_codecs_action.triggered.connect(self.open_restricted_codecs)
         # encrypted DCPs (#933, #1029): Qt-only File menu items over dcp.loadKdm / dcp.clearKeys
         self.kdm_dialog: KdmDialog | None = None
+        # DCPOM-4: Publish ▸ DCP with DCP-o-matic… and Create KDM… (dcpomatic_menu.py)
+        self.dcpomatic_publish: QDialog | None = None
+        self.dcpomatic_kdm: QDialog | None = None
+        # Quick Clip (CREATIVE-001 0.4 F1): File ▸ Open in Quick Mode, the quick-mode window
+        self.quick_clip_window: QuickClipWindow | None = None
+        self.quick_mode_action = QAction(tr("Open in Quick Mode"), self)
+        self.quick_mode_action.setObjectName("qt.file.openInQuickMode")
+        self.quick_mode_action.triggered.connect(lambda _c=False: self.enter_quick_clip())
         self.load_kdm_action = QAction(tr("Load KDM…"), self)
         self.load_kdm_action.setObjectName("qt.file.loadKdm")
         self.load_kdm_action.triggered.connect(self.open_kdm)
@@ -1027,6 +1061,7 @@ class MainWindow(QMainWindow):
             ("help.revealLogFiles", N_("Reveal Log Files…"), ["Help"], ""),
             ("help.systemCompatibilityReport", N_("System Compatibility Report…"), ["Help"], ""),
             ("sequence.profilesDialog", N_("Sequence Profiles…"), ["Sequence"], ""),
+            ("settings.audioHardware.test", N_("Test Audio Device"), [], ""),
             *((cid, dock_commands.LABELS[cid], [], "") for cid in dock_commands.COMMANDS),
             *((cid, label, ["View"], "") for cid, label in GUIDE_COMMANDS.items()),
             ("view.compare.setReference", N_("Set Comparison Reference"), [], ""),
@@ -1090,7 +1125,7 @@ class MainWindow(QMainWindow):
     def _build_menus(self) -> None:
         self.registry.build_menus(
             self.menuBar(), self, {
-                "File": [self.load_kdm_action, self.validate_dcp_action, self.forget_keys_action, self.quit_action],
+                "File": [self.quick_mode_action, self.load_kdm_action, self.validate_dcp_action, self.forget_keys_action, self.quit_action],
                 "Sequence": [self.play_action, *(a for a, _k in self.shuttle_actions), *self._ac17_engine_actions()],
                 "Edit": [self.shortcuts_action, self.preferences_menu.menuAction()],
                 "View": [self.zoom_in_action, self.zoom_out_action, self.fit_action, self.multicam_actions[0][0], self.dynamic_waveforms_action],
@@ -1144,6 +1179,8 @@ class MainWindow(QMainWindow):
             self._tools_menu.deleteLater()
         tools_menu = self._tools_menu = QMenu(tr("Tools"), self.menuBar())
         build_tools_menu(self, tools_menu)
+        # DCPOM-4: File ▸ Export ▸ DCP with DCP-o-matic… / Create KDM…
+        add_dcpomatic_export_items(self)
         help_action = menus.get("menu.Help")
         if help_action is not None:
             self.menuBar().insertMenu(help_action, tools_menu)
@@ -1483,11 +1520,28 @@ class MainWindow(QMainWindow):
         self.effects.search.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def toggle_full_screen(self) -> None:
-        """The header's Full screen: the window full screen, or back."""
+        """The header's Full screen: the window full screen, or back. It goes to the display chosen
+        in Settings ▸ Displays (``displays.fullscreenPlayback``, CFA4-SETTINGS-HW-004 R4); Auto, or
+        a display that is not connected, keeps the one the window is on."""
         if self.isFullScreen():
             self.showNormal()
-        else:
-            self.showFullScreen()
+            return
+
+        def go(name: Any = None, _b: Any = None) -> None:
+            self.full_screen_on(name if isinstance(name, str) else "auto")
+
+        self.engine.execute("prefs.get", {"key": "displays.fullscreenPlayback"}, on_reply=go, on_error=lambda _m: go())
+
+    def full_screen_on(self, display: str) -> None:
+        from PySide6.QtGui import QGuiApplication
+
+        screen = next((s for s in QGuiApplication.screens() if display != "auto" and s.name() == display), None)
+        if screen is not None and screen is not self.screen():
+            handle = self.windowHandle()
+            if handle is not None:
+                handle.setScreen(screen)
+            self.move(screen.geometry().topLeft())
+        self.showFullScreen()
 
     def _update_appearance_button(self) -> None:
         button = getattr(self, "appearance_button", None)
@@ -1909,7 +1963,11 @@ class MainWindow(QMainWindow):
         object name on that page (Window ▸ MIDI Monitor, Window ▸ Learn Assignments)."""
         self.refresh_timecode_devices()  # for the next opening too: the reply comes after this one
         dialog = PreferencesDialog(self, self.engine, page, devices=self.audio_devices, memory=self.memory_usage,
-                                   commands=self.surface_commands, section=section)
+                                   commands=self.surface_commands, section=section, browse=self.browse_to)
+        # Audio Hardware (CFA4-SETTINGS-HW-008 M): Test is off while the editor plays; this session's
+        # audio output messages go to its Diagnostics tab
+        dialog.audio.busy = lambda: bool(self.monitor.playing or self.source_monitor.playing)
+        dialog.audio.log.extend(self.audio_session_log)
         dialog.applied.connect(self._settings_applied)
         dialog.finished.connect(self._settings_closed)
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -1918,15 +1976,90 @@ class MainWindow(QMainWindow):
         dialog.open()
         return dialog
 
+    def _audio_message(self, text: str) -> None:
+        """Keep the monitors' audio output messages of this session for Settings ▸ Audio Hardware."""
+        if text in (tr("Audio output failed: playing without sound (check Settings ▸ Audio Hardware)"),
+                    tr("Audio output is not responding: playing without sound (check Settings ▸ Audio Hardware)")):
+            self.audio_session_log.append(f"{time.strftime('%H:%M:%S')}  {text}")
+            del self.audio_session_log[:-50]
+
+    def test_audio_device(self) -> None:
+        """``settings.audioHardware.test``: Settings ▸ Audio Hardware, testing the device CFA4 plays through."""
+        dialog = self.open_settings("audioHardware")
+        dialog.audio.test()
+
+    def browse_to(self, path: str) -> None:
+        """Show the Media Browser on ``path`` (Settings ▸ Cameras & Card Readers ▸ Open in Media Browser)."""
+        dock = self.docks.get("Media Browser")
+        if dock is not None:
+            dock.show()
+            dock.raise_()
+        self.media_browser.navigate({"path": path})
+
+    def _card_watch(self) -> None:
+        """A newly inserted camera card: ``cameras.onCardInserted`` (Settings ▸ Cameras & Card
+        Readers, CFA4-SETTINGS-HW-005 R5). Nothing is imported by itself."""
+        from .panels.settings_cameras import CardWatcher
+
+        self.card_open = QPushButton(tr("Open"), self)
+        self.card_open.setObjectName("status.cardOpen")
+        self.card_open.setFlat(True)
+        self.card_open.hide()
+        self.card_open.clicked.connect(self._open_card)
+        self.statusBar().insertPermanentWidget(0, self.card_open)
+        self._card_root = ""
+        self._card_hide = QTimer(self, singleShot=True, interval=15000)
+        self._card_hide.timeout.connect(self.card_open.hide)
+        self.card_watcher = CardWatcher(self)
+        self.card_watcher.inserted.connect(self.card_inserted)
+        self.card_watcher.start()
+
+    def card_inserted(self, root: str, title: str) -> None:
+        from .panels.settings_cameras import card_action
+
+        def go(result: Any = None, _b: Any = None) -> None:
+            value = result.get("value", result) if isinstance(result, dict) else result
+            self.on_card_inserted(card_action(value), root, title)
+
+        self.engine.execute("prefs.get", {"key": "cameras.onCardInserted"}, on_reply=go, on_error=lambda _m: go())
+
+    def on_card_inserted(self, action: str, root: str, title: str) -> None:
+        if action == "nothing":
+            return
+        self.events.log(fmt("Camera card inserted: {name}", name=title))
+        if action == "openMediaBrowser":
+            self.browse_to(root)
+            self.statusBar().showMessage(fmt("Camera card inserted: {name}", name=title), 6000)
+            return
+        self._card_root = root
+        self.statusBar().showMessage(fmt("Camera card inserted: {name}", name=title), 15000)
+        self.card_open.show()
+        self._card_hide.start()
+
+    def _open_card(self) -> None:
+        self.card_open.hide()
+        if self._card_root:
+            self.browse_to(self._card_root)
+
     def load_audio_output(self) -> None:
         """Play through Settings ▸ Audio Hardware ▸ Default Output (shared with egui)."""
 
         def got(result: Any, _data: bytes | None) -> None:
             value = result.get("value", result) if isinstance(result, dict) else None
-            name = str(value.get("defaultOutput") or "") if isinstance(value, dict) else ""
-            self.monitor.set_audio_output(name)
-            self.source_monitor.set_audio_output(name)
+            value = value if isinstance(value, dict) else {}
+            name = str(value.get("defaultOutput") or "")
+
+            def channel(key: str, default: int) -> int:
+                v = value.get(key)
+                return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 64 else default
+
+            # Output Mapping on devices with more than two channels (CFA4-SETTINGS-HW-008 D4)
+            mapping = (channel("mapLeft", 0), channel("mapRight", 1))
+            self.monitor.set_audio_output(name, mapping)
+            self.source_monitor.set_audio_output(name, mapping)
             self.tts.audio_output = name
+            # Default Input: what the voice-over's "Default" records from (D3)
+            self.voiceover.preferred_input = str(value.get("defaultInput") or "")
 
         self.engine.execute("prefs.get", {"key": "audioHardware"}, on_reply=got)
 
@@ -1935,7 +2068,26 @@ class MainWindow(QMainWindow):
         when the dialog closes, also where closing it does not reactivate the window."""
         self.gestures.refresh()
 
+    def set_interface_mode(self, mode: str) -> None:
+        """Settings ▸ General ▸ Interface: ``simple`` switches to the Simple workspace and keeps the
+        workspace it leaves; ``full`` goes back to that one. The current layout is saved first, so
+        nothing the user arranged is lost. Menus and commands do not change."""
+        current = self.workspaces.current
+        if mode == "simple" and current != SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            self.settings.setValue("interface/previous_workspace", current)
+            self.workspaces.switch(SIMPLE_WORKSPACE, self.restore_layout)
+        elif mode == "full" and current == SIMPLE_WORKSPACE:
+            self.workspaces.save_current()
+            back = str(self.settings.value("interface/previous_workspace") or "")
+            if back not in self.workspaces.all_names():
+                back = DEFAULT_WORKSPACE
+            self.workspaces.switch(back, self.restore_layout)
+
     def _settings_applied(self, changes: dict[str, Any]) -> None:
+        mode = changes.get("general.interfaceMode")
+        if isinstance(mode, str):
+            self.set_interface_mode(mode)
         self.load_appearance()
         self.load_locations()
         self.load_audio_output()
@@ -2259,6 +2411,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.quick_clip_window is not None:
+            self.quick_clip_window.schedule_refresh()
 
     def _on_source(self, result: Any, _b: bytes | None) -> None:
         self.source_state = result if isinstance(result, dict) else None
@@ -2331,6 +2485,10 @@ class MainWindow(QMainWindow):
 
     def ui_command(self, cid: str, params: dict[str, Any] | None = None) -> bool:
         """egui's UI commands (voice-over, multi-camera, docking, …): True when ``cid`` was one."""
+        if cid == "settings.audioHardware.test":
+            # Settings ▸ Audio Hardware ▸ Test (CFA4-SETTINGS-HW-008 M)
+            self.test_audio_device()
+            return True
         if cid == "live.window" and not params:
             # Graphics and Titles ▸ Live Graphics…: the Live window
             self.open_live()
@@ -3437,6 +3595,67 @@ class MainWindow(QMainWindow):
         self.live_studio.raise_()
         self.live_studio.activateWindow()
 
+    # ----- Quick Clip (CREATIVE-001 0.4 F1) -----
+    def enter_quick_clip(self, request: tuple[str, dict[str, Any]] = ("quickClip.open", {})) -> None:
+        """Window ▸ Workspaces ▸ Quick Clip, File ▸ Open in Quick Mode and ``--quick-clip``: the
+        quick-mode window, with the Program monitor in it; the full editor's window hides."""
+        if self.quick_clip_window is None:
+            self.quick_clip_window = QuickClipWindow(self, self)
+            self.quick_clip_window.setWindowFlag(Qt.WindowType.Window, True)
+            self.quick_clip_window.message.connect(lambda text: self.events.log(text, source="quickClip"))
+            geometry = self.settings.value("quickClip/geometry")
+            if isinstance(geometry, QByteArray) and not geometry.isEmpty():
+                self.quick_clip_window.restoreGeometry(geometry)
+            else:
+                self.quick_clip_window.resize(1100, 820)
+        self.quick_clip_window.enter(request)
+        self.hide()
+
+    def leave_quick_clip(self) -> None:
+        """Open in Full Editor: the Program monitor goes back, the full editor's window shows
+        the same sequence."""
+        win = self.quick_clip_window
+        if win is None:
+            return
+        self.settings.setValue("quickClip/geometry", win.saveGeometry())
+        win.give_back_monitor()
+        win.hide()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self.schedule_refresh()
+
+    def quit_from_quick_clip(self) -> None:
+        """The quick-mode window was closed: quit CFA4 (unsaved changes asked about first)."""
+        if self.quick_clip_window is not None:
+            self.settings.setValue("quickClip/geometry", self.quick_clip_window.saveGeometry())
+        self.close()
+
+    def borrow_program_monitor(self) -> QWidget | None:
+        """The Program monitor out of the central area, for the quick-mode window."""
+        if self.centralWidget() is not self.monitor:
+            return None
+        return self.takeCentralWidget()
+
+    def return_program_monitor(self, monitor: QWidget) -> None:
+        if monitor is self.monitor and self.centralWidget() is None:
+            self.setCentralWidget(monitor)
+
+    def set_program_safe_zone(self, zone: str) -> None:
+        """View ▸ Social Safe Zones on the Program monitor (`` = off)."""
+        self.monitor.set_view(social_zone=zone)
+
+    def program_playhead(self) -> int:
+        return int(self.monitor.playhead)
+
+    def open_quick_export_at(self, at: QPoint) -> None:
+        """The Quick Export popup at ``at`` for the active sequence (Web & Social presets)."""
+        popup = getattr(self, "quick_export", None)
+        if popup is None:
+            popup = self.quick_export = QuickExport(self.engine, self)
+            popup.status.connect(lambda text: (self.events.log(text), self.statusBar().showMessage(text, 6000)))
+        popup.open_at(at, self.sequence)
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""
@@ -3644,6 +3863,8 @@ class MainWindow(QMainWindow):
             self.confirm_unsaved(close_now, discard_and_close, "Save changes to '{name}' before closing?")
             return
         self._closing = True
+        if self.quick_clip_window is not None:
+            self.quick_clip_window.close_for_quit()
         self.monitor.stop(notify=False)
         self.source_monitor.stop(notify=False)
         self.settings.setValue("geometry", self.saveGeometry())

@@ -16,6 +16,10 @@
 #     (not 効果), ぼかし, 音量, ビデオ, 再生ヘッド, イン点/アウト点.
 #   - "Horizontal"/"Vertical" are 水平/垂直 (guides, blur, axes); vertical text is "Vertical Text".
 
+	Inner/Outer Matte	内側/外側マット
+	Inner Matte	内側マット
+	Outer Matte	外側マット
+	Sample Radius	サンプル半径
 	About CFA4	CFA4 について
 	Add Audio Submix Track	オーディオサブミックストラックを追加
 	Add Caption at Playhead	再生ヘッドの位置にキャプションを追加
@@ -5210,6 +5214,8 @@
 	{count} segments written and verified	書き込み・検証したセグメント：{count}
 	{count} subclips made from the segments	セグメントから作成したサブクリップ：{count}
 	{name} ({frames} frames)	{name}（{frames} フレーム）
+	Difference Matte	差分マット
+	Clean Plate	クリーンプレート
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF、ステレオ 1-bit DSD、2.8224 MHz (SACD レート)
@@ -5277,3 +5283,588 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	レシピ
+	Opening	オープニング
+	Outro	アウトロ
+	Transition	トランジション
+	Typography	タイポグラフィ
+	Camera	カメラ
+	Rhythm	リズム
+	Interaction	インタラクション
+	UI entrance	UI の登場
+	Data	データ
+	Position X	位置 X
+	Position Y	位置 Y
+	Scale width	スケール幅
+	Scale height	スケール高さ
+	Draft	下書き
+	In review	レビュー中
+	Approved	承認済み
+	Nothing to preview	プレビューするものがありません
+	No recipe folder	レシピフォルダーがありません
+	Open folder…	フォルダーを開く…
+	Search recipes	レシピを検索
+	Apply to selected clips	選択したクリップに適用
+	{n} recipes loaded.	{n} 件のレシピを読み込みました。
+	{n} files were refused (first: {file}: {code}).	{n} 個のファイルが拒否されました（最初: {file}: {code}）。
+	All categories	すべてのカテゴリ
+	All tags	すべてのタグ
+	{shown} of {total} recipes	{total} 件中 {shown} 件のレシピ
+	Select a recipe	レシピを選択してください
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	このレシピは {n} 個のクリップを次の順にアニメーションさせます: {names}。その数のクリップを選択してください。
+	The source text is valid; this is its preview. Apply uses the library recipe.	ソーステキストは有効です。これはそのプレビューです。適用にはライブラリのレシピが使われます。
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	システム設定（root）
+	System Settings (root)…	システム設定（root）…
+	GPU access	GPU アクセス
+	VA-API drivers	VA-API ドライバー
+	NPU driver	NPU ドライバー
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	すべての GPU と NPU のデバイスノードを開けるかどうか。修正すると不足しているグループ（render、video）に追加されます。その後ログアウトして再ログインしてください。
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intel と AMD の GPU のハードウェア映像デコード用ドライバー（Ubuntu パッケージ）。NVDEC でデコードする NVIDIA では不要です。
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	NPU のカーネルモジュールとファームウェアがあるかどうか。確認のみ: CFA4 はインストールするものを表示します。
+	Not needed	不要
+	Waiting for logout	ログアウト待ち
+	Undo: {command}	元に戻す: {command}
+	The engine sent no plan.	エンジンからプランが送られませんでした。
+	Plan failed: {error}	プランの作成に失敗しました: {error}
+	Waiting for the administrator password…	管理者パスワードを待っています…
+	Done.	完了しました。
+	Log out and in again for the change to take effect.	変更を有効にするにはログアウトして再ログインしてください。
+	Cancelled: nothing was changed.	キャンセルしました: 何も変更されていません。
+	Failed: {error}	失敗しました: {error}
+	Rolled back: {steps}	ロールバックしました: {steps}
+	unknown error	不明なエラー
+	The actions here ask for an administrator password and change the system outside CFA4.	ここでの操作は管理者パスワードを求め、CFA4 の外でシステムを変更します。
+	Check All	すべて確認
+	Check failed: {error}	確認に失敗しました: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	このビルドでは変更できません（不足: {missing}）。確認は引き続き実行されます。
+	Components	コンポーネント
+	Log	ログ
+	No system change was made by CFA4 yet.	CFA4 はまだシステムを変更していません。
+	State: {state}	状態: {state}
+	Plan…	プラン…
+	Run Undo…	元に戻すを実行…
+	Apply…	適用…
+	Undo…	元に戻す…
+	Undo plan	元に戻すプラン
+	Plan	プラン
+	Nothing to do.	何もすることはありません。
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU または NPU にグループかドライバーが必要です: システム設定（root）を開く…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API ドライバーをインストールするか GPU アクセスを修正: システム設定（root）…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU または NPU を開けません: グループのメンバーシップが不足しています（システム設定（root））。
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 は GPU ベンダーのドライバーをインストールしません。グループのメンバーシップと VA-API ドライバーはシステム設定（root）で修正します。
+	CPU	CPU
+	Decoded frames: {budget}	デコード済みフレーム: {budget}
+	Diagnostics	診断
+	Drivers	ドライバー
+	Every job runs here	すべての処理をここで実行
+	Hardware Overview…	ハードウェアの概要…
+	Kernel driver: {driver}	カーネルドライバー: {driver}
+	Log out and in again for the GPU group to take effect.	GPU グループを有効にするにはログアウトして再ログインしてください。
+	No GPU or NPU: everything runs on the CPU.	GPU も NPU もありません: すべて CPU で実行します。
+	No audio output: playback is silent.	音声出力がありません: 再生は無音です。
+	No component.	コンポーネントはありません。
+	No control surface connected.	コントロールサーフェスは接続されていません。
+	No device found.	デバイスが見つかりません。
+	No hardware decoder ({reason}).	ハードウェアデコーダーはありません（{reason}）。
+	No kernel driver is bound to this device.	このデバイスにはカーネルドライバーが割り当てられていません。
+	Nothing to report.	報告することはありません。
+	Open…	開く…
+	Overview	概要
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	読み取り専用: このマシンのハードウェアの状態を一目で確認できます。各行からそれぞれのページを開けます。
+	Software decoding only	ソフトウェアデコードのみ
+	The processor	プロセッサー
+	{count} device(s) connected	{count} 台のデバイスが接続済み
+	{gpus} GPU, {npus} NPU	GPU {gpus} 基、NPU {npus} 基
+	{outputs} output(s), {inputs} input(s)	出力 {outputs}、入力 {inputs}
+	no driver	ドライバーなし
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	モニターの 1 ピクセル = ディスプレイの {n} ピクセル
+	Auto-save	自動保存
+	CFA4 keeps none of its files here.	CFA4 はここにファイルを保存していません。
+	CFA4 warns below {size} free.	空き容量が {size} を下回ると CFA4 が警告します。
+	CFA4's own display settings are on the Color page.	CFA4 独自の表示設定は「カラー」ページにあります。
+	Color management	カラーマネジメント
+	Display {n}	ディスプレイ {n}
+	Displays	ディスプレイ
+	Displays…	ディスプレイ…
+	File system	ファイルシステム
+	Free	空き
+	Full-screen playback	フルスクリーン再生
+	Low on space: {free} free on {root}.	空き容量不足: {root} の空きは {free} です。
+	Manufacturer	メーカー
+	Media cache	メディアキャッシュ
+	Media cache database	メディアキャッシュデータベース
+	Monitor pixels	モニターのピクセル
+	Mount point	マウントポイント
+	No file system found.	ファイルシステムが見つかりません。
+	Not known	不明
+	Open project	開いているプロジェクト
+	Physical size	物理サイズ
+	Pixel density	ピクセル密度
+	Primary	プライマリ
+	Read-only	読み取り専用
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	読み取り専用: システムが報告するディスプレイです。CFA4 はここで表示設定を変更しません。
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	読み取り専用: マウントされたファイルシステムと、CFA4 がファイルを置いている場所です。CFA4 はここでディスクを変更しません。
+	Reading the displays failed: {error}	ディスプレイを読み取れませんでした: {error}
+	Reading the mounted file systems failed: {error}	マウントされたファイルシステムを読み取れませんでした: {error}
+	Refresh rate	リフレッシュレート
+	Resolution	解像度
+	Serial number	シリアル番号
+	Smaller than {w} × {h}	{w} × {h} より小さい
+	Storage Devices	ストレージデバイス
+	Storage Devices…	ストレージデバイス…
+	Suitable	対応
+	The display is gone.	ディスプレイはもう接続されていません。
+	The file system is gone.	ファイルシステムはもうマウントされていません。
+	The media cache disk is read-only.	メディアキャッシュのディスクは読み取り専用です。
+	The system reports no display.	システムはディスプレイを報告していません。
+	This file system is read-only: CFA4 cannot write its files here.	このファイルシステムは読み取り専用です: CFA4 はここにファイルを書き込めません。
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	メディアキャッシュの場所と最大サイズは「メディアキャッシュ」ページで設定します。
+	read-only	読み取り専用
+	{count} display(s) found	{count} 台のディスプレイが見つかりました
+	{count} display(s), primary: {name}	ディスプレイ {count} 台、プライマリ: {name}
+	{count} file system(s)	ファイルシステム {count} 個
+	{count} file system(s) found	{count} 個のファイルシステムが見つかりました
+	{free} free on the media cache disk	メディアキャッシュのディスクの空き: {free}
+	{size} free	空き {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	自動: ウィンドウがあるディスプレイ。接続されていないディスプレイは自動として扱います。
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	自動: {gb} GB またはディスクの {percent}% のうち大きい方。
+	Full-screen playback display:	フルスクリーン再生のディスプレイ:
+	Warn when free space is below:	空き容量がこれを下回ると警告:
+	{name} (not connected)	{name} (未接続)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	背面
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 はまだカメラから録画しません。録画は Live Studio で対応予定です。
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 が自動で読み込むことはありません。メディアブラウザーでクリップを選んでください。
+	Camera clips (CLIP)	カメラクリップ (CLIP)
+	Camera folders	カメラフォルダー
+	Cameras & Card Readers	カメラとカードリーダー
+	Cameras & Card Readers…	カメラとカードリーダー…
+	External	外部
+	Front	前面
+	No camera, capture card or camera card found.	カメラ、キャプチャカード、カメラカードが見つかりません。
+	Open in Media Browser	メディアブラウザーで開く
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	写真・ビデオカメラ (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	読み取り専用: システムが報告するカメラとキャプチャカード、および接続されたカメラカードです。CFA4 はここでカメラを開きません。
+	Reading the cameras failed: {error}	カメラを読み取れませんでした: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	デバイスはもう接続されていません。
+	The system reports no format.	システムはフォーマットを報告していません。
+	{cameras} camera(s), {cards} camera card(s)	カメラ {cameras} 台、カメラカード {cards} 枚
+	{cameras} camera(s), {cards} camera card(s) found	カメラ {cameras} 台、カメラカード {cards} 枚が見つかりました
+	{cards} camera card(s) found	カメラカード {cards} 枚が見つかりました
+	{count} clip or photo file(s), {size}	クリップまたは写真ファイル {count} 個、{size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	エアブラシ
+	Buttons	ボタン
+	Drawing Tablets	ペンタブレット
+	Drawing Tablets…	ペンタブレット…
+	Eraser	消しゴム
+	Hover	ホバー
+	Jog/shuttle (HID)	ジョグ/シャトル (HID)
+	MIDI & Control Devices	MIDI とコントロールデバイス
+	MIDI & Control Devices…	MIDI とコントロールデバイス…
+	MIDI Timecode input	MIDI タイムコード入力
+	MIDI Timecode output	MIDI タイムコード出力
+	MIDI controller	MIDI コントローラー
+	No MIDI or control device found.	MIDI デバイスもコントロールデバイスも見つかりません。
+	No drawing tablet found.	ペンタブレットが見つかりません。
+	Pen	ペン
+	Pressure	筆圧
+	Puck (tablet mouse)	パック (タブレットマウス)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	読み取り専用: CFA4 が見つけた MIDI コントローラー、ジョグ/シャトルデバイス、MIDI タイムコードポートです。設定は「コントロールサーフェス」と「タイムコード同期」ページで行います。
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	読み取り専用: システムが報告するペン、エアブラシ、タブレットパックです。Wayland ではペンが初めて触れるまでタブレットが表示されないことがあります。
+	Reading the input devices failed: {error}	入力デバイスを読み取れませんでした: {error}
+	Receives	受信
+	Seat	シート
+	Sends	送信
+	System ID	システム ID
+	Tangential pressure	接線方向の筆圧
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	筆圧カーブとペンのボタンはシステムの設定です。ペンを使う CFA4 の機能はまだないため、ここで設定する項目はありません。
+	This device is set up on its own page.	このデバイスは専用のページで設定します。
+	Tilt (X/Y)	傾き (X/Y)
+	Timecode Sync…	タイムコード同期…
+	USB ID	USB ID
+	{count} control device(s) found	コントロールデバイスが {count} 台見つかりました
+	{count} tablet device(s)	タブレットデバイス {count} 台
+	{count} tablet device(s) found	タブレットデバイスが {count} 台見つかりました
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	カメラカードが挿入されました: {name}
+	Nothing	何もしない
+	Notify	通知する
+	Open the Media Browser	メディアブラウザーを開く
+	When a camera card is inserted:	カメラカードが挿入されたとき:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	ファイルとして利用可能
+	No access	アクセス権なし
+	No access to {name}	{name} へのアクセス権がありません
+	Product	製品
+	Protocol	プロトコル
+	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
+	USB device {id}	USB デバイス {id}
+	USB ids	USB ID
+	User access	ユーザーのアクセス権
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	{node} へのアクセス権がありません。アクセス権を与える udev ルールはディストリビューションの {package} パッケージに含まれています。インストール後、デバイスを抜いて挿し直してください。
+	{count} USB camera(s) or phone(s) found	USB カメラまたは電話が {count} 台見つかりました
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	ユーザー報告に基づくもので、このカード自体の測定ではありません。
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 はこれをインストールしません。起動を変更する、NVIDIA 専用の GPL-2.0-only カーネルモジュールです。
+	Experimental	実験的
+	GPU Unlock (information)	GPU Unlock (情報)
+	GPU Unlock datasheet on System Settings (root)…	システム設定 (root) の GPU Unlock データシート…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	ハードウェアでブロック
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	ノート PC の GPU: アイドル時に GPU の電源が切られると、アンロックが失われることがあります。
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	NVIDIA GPU が見つかりません。
+	Not supported	非対応
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	どのアップストリームのリストにもありません。プロ向けカード (RTX A シリーズ、データセンター) は最初からテンソル性能が制限されていないため、アンロックするものはありません。
+	Partly works, not installable	一部動作、インストール不可
+	Reported	報告あり
+	Snapshot of {date}: {sources}	{date} のスナップショット: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	出典: {project} {version}、コミット {commit}、ライセンス {license}
+	The module accepts this card, but there is no measurement or report.	モジュールはこのカードを受け付けますが、測定も報告もありません。
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	アップストリームは専用スイッチ ({switch}) とカードの正確な PCI アドレスを指定した場合のみ許可します。
+	The upstream measured this exact card, stock and unlocked.	アップストリームがこのカードそのものを、標準状態とアンロック状態で測定しました。
+	Untested	未テスト
+	Upstream installation guides:	アップストリームのインストールガイド:
+	Upstream measurement	アップストリームの測定
+	Watch list (not installable):	ウォッチリスト (インストール不可):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	チャンネル構成
+	Default Input {name} is not connected: recording from the system default.	既定の入力 {name} が接続されていません: システム既定から録音します。
+	Input	入力
+	Input level: peak {peak}, RMS {rms}	入力レベル: ピーク {peak}、RMS {rms}
+	Last detected: {time}	最終検出: {time}
+	Measuring {name} for 3 seconds…	{name} を 3 秒間測定しています…
+	More than two output channels	3 チャンネル以上の出力
+	No audio device found: playback is silent.	オーディオデバイスが見つかりません: 再生は無音です。
+	No connected device to test.	テストできる接続済みデバイスがありません。
+	None found	見つかりません
+	Not connected now. The setting is kept; the system default plays until it is back.	現在接続されていません。設定は保持され、戻るまではシステム既定で再生します。
+	Playback at 48 kHz, stereo, float	48 kHz、ステレオ、浮動小数点で再生
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	再生はメディアのサンプルレートで行われ、バッファはサウンドサーバーに従います。
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	{name} で −18 dBFS の 1 kHz トーン: 左を出力 {l}、次に右を出力 {r} に再生します。
+	Preferred format	推奨フォーマット
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio フォールバック (ここでは PipeWire を起動できません)
+	Reading the audio devices failed: {error}	オーディオデバイスの読み取りに失敗しました: {error}
+	Recording	録音
+	Sample formats	サンプル形式
+	Sample rate	サンプルレート
+	Sound server: {server}	サウンドサーバー: {server}
+	Stop playback to test a device.	デバイスをテストするには再生を停止してください。
+	Test Audio Device	オーディオデバイスをテスト
+	The device could not be opened.	デバイスを開けませんでした。
+	The device does not record float samples.	デバイスは浮動小数点サンプルを録音しません。
+	The device does not take 48 kHz float.	デバイスは 48 kHz 浮動小数点を受け付けません。
+	The test failed: {error}	テストに失敗しました: {error}
+	offline	未接続
+	system default	システム既定
+	used by CFA4	CFA4 が使用中
+	{name} is not connected: the system default is used.	{name} が接続されていません: システム既定を使用します。
+	{outputs} output(s), {inputs} input(s) found	出力 {outputs} 個、入力 {inputs} 個が見つかりました
+# CFA4-SETTINGS-HW-008 N
+	Available	使用可能
+	Compressed RAM (zram)	圧縮 RAM (zram)
+	Could not be read	読み取れません
+	Decoded frames held by CFA4	CFA4 が保持するデコード済みフレーム
+	Memory limit (control group)	メモリ上限 (コントロールグループ)
+	Reading the memory failed: {error}	メモリの読み取りに失敗しました: {error}
+	System memory	システムメモリ
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	フレームキャッシュ ({budget}) が CFA4 のコントロールグループのメモリ上限 ({limit}) を超えています。
+	The frame cache ({budget}) is more than half of the available memory ({available}).	フレームキャッシュ ({budget}) が使用可能なメモリ ({available}) の半分を超えています。
+	Total	合計
+	{free} free of {total}	{total} 中 {free} 空き
+	{stored} stored	{stored} 保存済み
+	{total} RAM	RAM {total}
+	{total} RAM, {available} available; frame cache {budget}	RAM {total}、使用可能 {available}、フレームキャッシュ {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3Dアセット
+	3D Assets…	3Dアセット…
+	3D Tools	3Dツール
+	Route:	経路:
+	Check Files	ファイルを確認
+	Relink…	再リンク…
+	Import 3D Asset	3Dアセットを読み込む
+	Relink 3D Asset	3Dアセットを再リンク
+	Up to date	最新
+	Changed since import	読み込み後に変更されました
+	File not found	ファイルが見つかりません
+	A dependency is missing	依存ファイルがありません
+	Path not allowed	許可されていないパスです
+	Cannot be read	読み取れません
+	missing	見つかりません
+	The 3D asset was removed.	3Dアセットを削除しました。
+	The 3D asset was imported.	3Dアセットを読み込みました。
+	Clip Black	クリップブラック
+	Clip White	クリップホワイト
+	Foreground Level	前景レベル
+	Foreground Recovery	前景の復元
+	Spill Compensation	スピル補正
+	Translucent Screen Key	半透明スクリーンキー
+	Proxy and Preview	プロキシとプレビュー
+	Transcoding	トランスコード
+	New projects start with proxy creation on import	新規プロジェクトは読み込み時にプロキシを作成する
+	Proxy preset	プロキシのプリセット
+	Make proxies only of clips wider than	次の幅より広いクリップのみプロキシを作成
+	Proxy folder	プロキシのフォルダー
+	Look for the proxies a camera wrote when importing	読み込み時にカメラが書き出したプロキシを探す
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	空のフォルダーはメディアの隣の Proxies フォルダーを意味します。プロキシを有効にするスイッチは「メディア」ページにあります。既存のプロジェクトは取り込み設定を維持します。
+	Transcode preset	トランスコードのプリセット
+	Offer a transcode for files only a supplementary backend opens	補助バックエンドでのみ開けるファイルにトランスコードを提案する
+	Use the transcoded file in the project (the original stays on disk)	プロジェクトでトランスコード後のファイルを使う (元のファイルはディスクに残ります)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 が自動でトランスコードすることはありません。提案は無視できる一行です。
+	Transcode…	トランスコード…
+	Interface	インターフェース
+	Simple	シンプル
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	シンプルでは、プロジェクトパネル、モニター、タイムラインだけを表示します。他のパネルは「ウィンドウ」メニューに残り、すべてのメニューとコマンドはフルと同じように動作します。
+	16:9 (1.78:1)	16:9 (1.78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: 上のファイルが左目で、右目は2つ目のファイルです
+	4:3 (1.33:1)	4:3 (1.33:1)
+	Academy (1.37:1)	Academy (1.37:1)
+	Audio channels	オーディオチャンネル
+	Choose the film folder, the projector certificate and the KDM folder.	映画フォルダー、プロジェクターの証明書、KDM フォルダーを選択してください。
+	Choose the location and the film name.	場所と映画の名前を選択してください。
+	Choose the right-eye file.	右目のファイルを選択してください。
+	Choose the video file.	ビデオファイルを選択してください。
+	Cinema	映画館
+	Create KDM	KDM を作成
+	Create KDM…	KDM を作成…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP エンジン
+	DCP made: {path}	DCP を作成しました: {path}
+	DCP standard	DCP 規格
+	DCP with DCP-o-matic	DCP-o-matic で DCP を作成
+	DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	DCP-o-matic film folder	DCP-o-matic の映画フォルダー
+	DCP-o-matic status is not known yet.	DCP-o-matic の状態はまだ分かっていません。
+	Disk space needed: about {size} (intermediate master and DCP)	必要なディスク容量: 約 {size}（中間マスターと DCP）
+	Encrypt the DCP (KDMs are needed to play it)	DCP を暗号化する（再生には KDM が必要です）
+	Film name	映画名
+	Formulation	定式化
+	Frame rate	フレームレート
+	From the content	コンテンツから
+	Interop is the older packaging some cinema servers still need	Interop は、一部の映画館サーバーがいまだに必要とする旧式のパッケージ形式です
+	KDM folder	KDM フォルダー
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	DCP-o-matic の映画フォルダーを保管してください。コンテンツキーはそこにしかなく、すべての KDM はそこから作られます。
+	Looked in: {dir}	検索場所: {dir}
+	Make DCP	DCP を作成
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	中間マスターと DCP に必要なディスク容量が足りません。
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	任意: .srt、.ssa、.ass、または DCP 字幕の .xml
+	Optional: certificate files, separated by ;	任意: 証明書ファイル（; で区切る）
+	Projector certificate	プロジェクターの証明書
+	Publish	公開
+	Right eye	右目
+	Starting DCP-o-matic…	DCP-o-matic を起動しています…
+	The DCP is made by DCP-o-matic	DCP は DCP-o-matic によって作成されます
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4 に付属の DCP-o-matic には KDM ツールがありません。
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4 に付属の DCP-o-matic が見つからないか、破損しています。
+	The content keys stay in the film folder; CFA4 never copies or shows them.	コンテンツキーは映画フォルダーに残り、CFA4 がコピーしたり表示したりすることはありません。
+	The engine did not start a job.	エンジンがジョブを開始しませんでした。
+	The film name; the DCP folder gets its ISDCF name	映画の名前。DCP フォルダーには ISDCF 名が付きます
+	This engine has no DCP-o-matic support.	このエンジンは DCP-o-matic に対応していません。
+	Trusted devices	信頼済みデバイス
+	Turn off forensic marking of the picture	映像のフォレンジックマーキングをオフにする
+	Turn off forensic marking of the sound	音声のフォレンジックマーキングをオフにする
+	Valid for	有効期間
+	Valid from	有効開始
+	Valid from now	今から有効
+	Video bit rate	ビデオビットレート
+	Video file	ビデオファイル
+	Video files	ビデオファイル
+	hours	時間
+	not enough	不足
+	weeks	週間
+	years	年
+	{count} KDMs made	KDM を {count} 件作成しました
+	Cinema screen	上映室
+	The 3D asset was relinked.	3Dアセットを再リンクしました。
+	All files are as imported.	すべてのファイルは読み込み時のままです。
+	Some files changed or are missing.	変更または欠落しているファイルがあります。
+	Files the asset needs:	アセットに必要なファイル:
+	Not carried over from the file:	ファイルから引き継がれなかった項目:
+	A: external EXR exchange	A: 外部EXR交換
+	B: native import	B: ネイティブ読み込み
+	H.264 (full size)	H.264（フルサイズ）
+	H.264, ¼ size	H.264、¼サイズ
+	H.264, ½ size	H.264、½サイズ
+	ProRes 422 HQ (full size)	ProRes 422 HQ（フルサイズ）
+	ProRes 422 LT (full size)	ProRes 422 LT（フルサイズ）
+	ProRes 422 LT, ½ size	ProRes 422 LT、½サイズ
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy、¼サイズ
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy、½サイズ
+# F10-C17: credits template browser (kinds, genres)
+	Action	アクション
+	Add Genre…	ジャンルを追加…
+	Add…	追加…
+	All genres	すべてのジャンル
+	All kinds	すべての種類
+	Animated Text	アニメーションテキスト
+	Browse the credits and graphics templates by kind and genre, with a picture of each	クレジットとグラフィックのテンプレートを種類とジャンルで閲覧(それぞれの画像付き)
+	Cast Introductions	キャラクター紹介
+	Chapter Titles	チャプタータイトル
+	Classic Credits	クラシックなクレジット
+	Comedy	コメディ
+	Credits template (*.cfa4credtpl)	クレジットテンプレート (*.cfa4credtpl)
+	Dance	ダンス映画
+	Documentary	ドキュメンタリー
+	Documentary Titles	ドキュメンタリーのタイトル
+	Drama	ドラマ
+	Everywhere	すべての場所
+	Family and Children	ファミリー・子ども向け
+	Fantasy	ファンタジー
+	Film Endings	映画のエンディング
+	Film Openings	映画のオープニング
+	Genre	ジャンル
+	Genres	ジャンル
+	Genres: {genres}	ジャンル: {genres}
+	Genres…	ジャンル…
+	Graphics template (*.fcgt)	グラフィックテンプレート (*.fcgt)
+	Graphics templates inside: {names}	含まれるグラフィックテンプレート: {names}
+	Graphics templates too	グラフィックテンプレートも表示
+	Hide	非表示
+	Historical and Costume	歴史・時代劇
+	Horror	ホラー
+	Live Show and Broadcast	生放送・中継
+	Made for	用途
+	Made for: {kinds}	用途: {kinds}
+	Music and Musical	音楽・ミュージカル
+	My templates	自分のテンプレート
+	Name of the genre:	ジャンル名:
+	News	ニュース
+	No template matches.	一致するテンプレートがありません。
+	Parody	パロディ
+	Reality Show	リアリティ番組
+	Rename Genre…	ジャンル名を変更…
+	Rolling Credits	スクロールクレジット
+	Romance	ロマンス
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	種類とジャンルを含めて新しい名前でコピーを保存します。組み込みテンプレートは変更されません
+	Save as…	名前を付けて保存…
+	Save in	保存先
+	Science Fiction	SF
+	Short and Festival Film	短編・映画祭作品
+	Show and Broadcast Graphics	番組・放送用グラフィック
+	Templates…	テンプレート…
+	This project	このプロジェクト
+	Thriller and Crime	スリラー・犯罪
+	Use this template in the Credits window (a graphics template is placed at the playhead)	このテンプレートをクレジットウィンドウで使用(グラフィックテンプレートは再生ヘッドの位置に配置されます)
+	War	戦争
+	Western	西部劇
+	{name} (graphics template)	{name}(グラフィックテンプレート)
+	{name} (hidden)	{name}(非表示)
+	Edge Contrast	エッジコントラスト
+	Matte Refine	マット調整
+	Refine Amount	調整量
+	Refine Detail	調整ディテール
+	Refine Radius	調整半径
+# F10-C18: text warp and glow
+	Arc	円弧
+	Glow Blur	グローのぼかし
+	Glow Opacity	グローの不透明度
+	Glow Size	グローのサイズ
+	Perspective Distance	遠近の距離
+	Perspective Tilt	遠近の傾き
+	Perspective Turn	遠近の回転
+	Text Warp	テキストのワープ
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray フォルダー（BDMV）：MPEG-2 1920×1080、24 fps、16:9、25 Mbps、GOP 12、AC-3 384 kbps、シーケンスのチャプターマーカーからチャプターを作成
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	画質チューニング
+	Lookahead	先読み
+	Unidirectional B-frames	単方向Bフレーム
+	High quality	高画質
+	Ultra high quality	超高画質
+	Headphone monitor	ヘッドホンモニター
+	Monitor	モニター
+	Speakers (stereo)	スピーカー（ステレオ）
+	Headphones (binaural)	ヘッドホン（バイノーラル）
+	HRTF set (builtin or a .maudhrtf file)	HRTFセット（内蔵または .maudhrtf ファイル）
+	Room	ルーム
+	LFE level cut	LFEカット量
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	下から上へ
+	From Center	中央から
+	Invert Mask	マスクを反転
+	Mask and Reveal	マスクと表示
+	Mask with Layer	レイヤーでマスク
+	Reveal	表示
+	Reveal Progress	表示の進行状況
+	Reveal Softness	表示の柔らかさ
+	Right to Left	右から左へ
+	Top to Bottom	上から下へ
+	Expr	式
+	Save Expression	式を保存
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(オフ)
+	All mice	すべてのマウス
+	Calibrate left/right	左右を校正
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校正: 選択したマウスで左ボタン、次に右ボタンを押し、最後に停止を押します。
+	Evdev devices	evdev デバイス
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev はここでオンにしたデバイスだけを、CFA4 のウィンドウがアクティブな間だけ読み取ります。
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak に入力デバイスへのアクセス権がありません: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 以降)。
+	Left/right swap	左右の入れ替え
+	Middle-button emulation is on for this mouse.	このマウスでは中ボタンのエミュレーションがオンです。
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	このデバイスを読み取る権限がありません: CFA4 の udev ルール (uaccess) をインストールし、デバイスを挿し直してください。
+	Not swapped	入れ替えなし
+	Old single-device setting (read-only): {device}	旧単一デバイス設定 (読み取り専用): {device}
+	Refresh devices	デバイスを更新
+	Swapped	入れ替え済み
+	Take over	引き継ぐ
+	The device list is not available.	デバイス一覧を取得できません。
+	The same device in another port? It was {device}.	別のポートの同じデバイスですか? 以前は {device} でした。
+	The two paths would give different roles.	2 つの経路で役割が異なります。
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	このデバイスはキーボードとしても認識され、キー入力を送る可能性があります。CFA4 は学習したボタンコードだけを処理しますが、システム権限はデバイス全体に及びます。
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	接続中の 2 台のマウスが同じ Qt ボタン {code} を対応付けています。同じウィンドウではその Qt コピーを区別できません。
+	keyboard interface	キーボードインターフェース
+	mouse	マウス
+	unplugged	未接続
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	ポインターの下にキーフレームがありません
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	ポインターの下にジャンプ先がありません
+	No effect under the pointer	ポインターの下にエフェクトがありません
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	ポインターの下にプロジェクト項目がありません
+# F10-C18c: character animation
+	Animate	アニメーション
+	Backward	逆方向
+	Character Animation	文字アニメーション
+	Forward	順方向
+	Letters	文字
+	Lines	行
+	Overlap	重なり
+	Start Offset	開始オフセット
+	Start Opacity	開始不透明度
+	Start Rotation	開始回転
+	Start Scale	開始スケール
+	Words	単語
+	Binaural stereo (for headphones)	バイノーラルステレオ（ヘッドホン用）
+	Quick Clip	クイッククリップ
+	QuickClip	クイッククリップ
+	Open in Quick Clip	クイッククリップで開く
+	Open in Quick Mode	クイックモードで開く
+	Open in Full Editor	フルエディターで開く
+	Drag video files here, or click Open	ビデオファイルをここにドラッグするか、「開く…」をクリック
+	Cut at Playhead	再生ヘッドでカット
+	Move Earlier	前へ移動
+	Move Later	後ろへ移動
+	Check and Export…	チェックして書き出し…
+	Comes in a later version of the quick mode	クイックモードの今後のバージョンで対応予定
+	No problems found.	問題は見つかりませんでした。
+	{count} problems marked on the timeline.	タイムラインに {count} 件の問題をマークしました。
+	No quick clip yet	クイッククリップはまだありません
+	Move the playhead over a clip to cut it	カットするには再生ヘッドをクリップの上に置いてください
+	Some files were not imported: {errors}	一部のファイルを読み込めませんでした: {errors}

@@ -17,7 +17,7 @@ pub struct Step {
 
 /// Every component and its steps, in the order they are applied.
 pub fn components() -> &'static [(&'static str, &'static [Step])] {
-    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI)]
+    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN)]
 }
 
 const TASKS: &[Step] = &[
@@ -234,6 +234,110 @@ CREATE TABLE ai.license_acceptance (
     down: "DROP SCHEMA ai CASCADE;",
 }];
 
+/// The Plan Review schema (CFA4-DEV-PLANNOTATOR-001 F1, plan ch. 5). Plan versions, sections, the
+/// state events and the audit chain are append-only: triggers refuse `UPDATE`, `DELETE` and
+/// `TRUNCATE`, and `ensure_app_privileges` narrows the app role the same way. No foreign key leaves
+/// the schema (`task_id` and `project_ref` are text). The state of a version is its last event.
+const PLAN: &[Step] = &[Step {
+    version: 1,
+    up: r#"
+CREATE SCHEMA plan;
+CREATE FUNCTION plan.forbid_change() RETURNS trigger LANGUAGE plpgsql AS $f$
+BEGIN
+    RAISE EXCEPTION 'plan.% is append-only', TG_TABLE_NAME USING ERRCODE = 'restrict_violation';
+END
+$f$;
+CREATE TABLE plan.plan (
+    id uuid PRIMARY KEY,
+    plan_kind text NOT NULL DEFAULT 'dev' CHECK (plan_kind IN ('dev', 'dev_import', 'film', 'script', 'edit', 'production')),
+    project_ref text NOT NULL CHECK (length(project_ref) BETWEEN 1 AND 256),
+    title text NOT NULL CHECK (length(title) BETWEEN 1 AND 512),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE plan.agent_session_ref (
+    id uuid PRIMARY KEY,
+    agent_kind text NOT NULL CHECK (length(agent_kind) BETWEEN 1 AND 64),
+    agent_id text NOT NULL CHECK (length(agent_id) BETWEEN 1 AND 256),
+    session_id text NOT NULL CHECK (length(session_id) BETWEEN 1 AND 256),
+    task_id text NOT NULL DEFAULT '' CHECK (length(task_id) <= 256),
+    project_ref text NOT NULL CHECK (length(project_ref) <= 256),
+    first_seen_at timestamptz NOT NULL DEFAULT now(),
+    last_seen_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (agent_id, session_id, task_id)
+);
+CREATE TABLE plan.plan_version (
+    id uuid PRIMARY KEY,
+    plan_id uuid NOT NULL REFERENCES plan.plan (id),
+    version_no integer NOT NULL CHECK (version_no > 0),
+    based_on_version_id uuid REFERENCES plan.plan_version (id),
+    title text NOT NULL CHECK (length(title) BETWEEN 1 AND 512),
+    content text NOT NULL CHECK (octet_length(content) BETWEEN 1 AND 1048576 AND position(E'\\x00' IN content) = 0),
+    content_sha256 text NOT NULL CHECK (content_sha256 ~ '^[0-9a-f]{64}$'),
+    scope_sha256 text NOT NULL CHECK (scope_sha256 ~ '^[0-9a-f]{64}$'),
+    meta jsonb NOT NULL,
+    author_kind text NOT NULL CHECK (author_kind IN ('agent', 'user', 'import')),
+    agent_session_ref_id uuid REFERENCES plan.agent_session_ref (id),
+    change_summary text CHECK (length(change_summary) <= 16384),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (plan_id, version_no)
+);
+CREATE TABLE plan.plan_section (
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    seq integer NOT NULL CHECK (seq >= 0),
+    key text NOT NULL CHECK (length(key) <= 512),
+    level smallint NOT NULL CHECK (level BETWEEN 0 AND 6),
+    title text NOT NULL CHECK (length(title) <= 4096),
+    blocks jsonb NOT NULL,
+    PRIMARY KEY (version_id, seq),
+    UNIQUE (version_id, key)
+);
+CREATE TABLE plan.audit_event (
+    seq bigint PRIMARY KEY CHECK (seq >= 1),
+    prev_hash text NOT NULL CHECK (prev_hash ~ '^[0-9a-f]{64}$'),
+    hash text NOT NULL UNIQUE CHECK (hash ~ '^[0-9a-f]{64}$'),
+    kind text NOT NULL CHECK (length(kind) BETWEEN 1 AND 128),
+    subject_id uuid,
+    actor_kind text NOT NULL CHECK (actor_kind IN ('user', 'agent', 'system')),
+    actor_ref text NOT NULL CHECK (length(actor_ref) BETWEEN 1 AND 256),
+    payload jsonb NOT NULL,
+    at_ms bigint NOT NULL
+);
+CREATE TABLE plan.version_state_event (
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    from_state text NOT NULL CHECK (length(from_state) <= 32),
+    to_state text NOT NULL CHECK (to_state IN ('draft', 'in_review', 'changes_requested', 'rejected', 'approved', 'execution_ready', 'executing', 'completed')),
+    actor_kind text NOT NULL CHECK (actor_kind IN ('user', 'agent', 'system')),
+    actor_ref text NOT NULL CHECK (length(actor_ref) BETWEEN 1 AND 256),
+    reason text NOT NULL DEFAULT '' CHECK (length(reason) <= 4096),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (version_id, seq)
+);
+CREATE INDEX plan_project ON plan.plan (project_ref, created_at DESC);
+CREATE TRIGGER plan_append_only BEFORE UPDATE OR DELETE ON plan.plan FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER plan_version_append_only BEFORE UPDATE OR DELETE ON plan.plan_version FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER plan_section_append_only BEFORE UPDATE OR DELETE ON plan.plan_section FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER audit_event_append_only BEFORE UPDATE OR DELETE ON plan.audit_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER version_state_event_append_only BEFORE UPDATE OR DELETE ON plan.version_state_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER plan_no_truncate BEFORE TRUNCATE ON plan.plan FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER plan_version_no_truncate BEFORE TRUNCATE ON plan.plan_version FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER plan_section_no_truncate BEFORE TRUNCATE ON plan.plan_section FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER audit_event_no_truncate BEFORE TRUNCATE ON plan.audit_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER version_state_event_no_truncate BEFORE TRUNCATE ON plan.version_state_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE FUNCTION plan.agent_session_ref_only_seen() RETURNS trigger LANGUAGE plpgsql AS $f$
+BEGIN
+    IF TG_OP = 'DELETE' OR (to_jsonb(NEW) - 'last_seen_at') IS DISTINCT FROM (to_jsonb(OLD) - 'last_seen_at') THEN
+        RAISE EXCEPTION 'plan.agent_session_ref is immutable except last_seen_at' USING ERRCODE = 'restrict_violation';
+    END IF;
+    RETURN NEW;
+END
+$f$;
+CREATE TRIGGER agent_session_ref_immutable BEFORE UPDATE OR DELETE ON plan.agent_session_ref FOR EACH ROW EXECUTE FUNCTION plan.agent_session_ref_only_seen();
+"#,
+    down: "DROP SCHEMA plan CASCADE;",
+}];
+
 const CACHE: &[Step] = &[Step {
     version: 1,
     up: r#"
@@ -425,9 +529,60 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
             tx.commit().await.map_err(fail)?;
             done.push(((*component).to_owned(), step.version));
         }
+        if *component == "mi" {
+            ensure_mi_vectors(&mut client).await?;
+        }
         ensure_app_privileges(&mut client, component).await?;
     }
     Ok(done)
+}
+
+/// `mi.embedding` (CFA4-MEDIA-INTELLIGENCE-001 F1, PG-4): the vectors need the pgvector extension, so
+/// the table is created here and not in a numbered step. A cluster without pgvector skips it and
+/// the next `migrate` creates it once the extension is there; nothing else in `mi` depends on it.
+/// `cfa4-db-setup` creates the extension as superuser (it is not a trusted extension); in a
+/// throw-away superuser cluster the `CREATE EXTENSION` below does it.
+///
+/// A vector is stored at full precision; a `halfvec` model casts it in its index and in its
+/// queries (`mi.embedding_model.storage`), so the table needs one column only. The vector has no
+/// fixed dimension: models differ, and each model's partial HNSW index casts to its own.
+const MI_VECTORS: &str = r#"
+DO $do$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector')
+       AND EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'vector') THEN
+        BEGIN
+            CREATE EXTENSION vector SCHEMA public;
+        EXCEPTION WHEN insufficient_privilege THEN
+            NULL;
+        END;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector') THEN
+        CREATE TABLE IF NOT EXISTS mi.embedding (
+            segment_id uuid NOT NULL REFERENCES mi.segment (id) ON DELETE CASCADE,
+            model_id uuid NOT NULL REFERENCES mi.embedding_model (id) ON DELETE CASCADE,
+            vec public.vector NOT NULL,
+            created_at timestamptz NOT NULL DEFAULT now(),
+            PRIMARY KEY (segment_id, model_id)
+        );
+    END IF;
+END
+$do$;
+"#;
+
+async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_mi").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(MI_VECTORS).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
 }
 
 /// Table rights for `cfa4_app_<component>` once that role and the schema exist. Idempotent, and
@@ -461,6 +616,17 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         return Err(StoreError::Query { detail: "refusing an unexpected GRANT statement".into() });
     }
     tx.batch_execute(&sql).await.map_err(StoreError::postgres)?;
+    if component == "plan" {
+        // append-only tables: the app role may INSERT and SELECT only; the sightings column of the
+        // session reference is the one update it keeps (plan ch. 5.2). Fixed text, no input.
+        tx.batch_execute(
+            "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event FROM cfa4_app_plan; \
+             REVOKE UPDATE, DELETE ON plan.agent_session_ref FROM cfa4_app_plan; \
+             GRANT UPDATE (last_seen_at) ON plan.agent_session_ref TO cfa4_app_plan;",
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+    }
     tx.commit().await.map_err(StoreError::postgres)?;
     Ok(())
 }

@@ -31,18 +31,22 @@ pub mod dcp_package;
 pub mod dcp_repair;
 pub mod dcp_validation;
 mod dcpomatic;
+mod dcpomatic_export;
 pub mod delivery_check;
 pub mod demo;
 pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
+pub mod expr;
 mod eyedropper;
 mod fx_editor;
+pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+mod inspect_filter;
 pub mod interchange;
 mod kdm;
 pub mod keyboard;
@@ -54,12 +58,14 @@ mod marker_export;
 pub mod marker_exports;
 pub mod masks;
 pub mod media_browser;
+pub mod media_index;
 pub mod media_pool;
 pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
 pub mod narration;
+pub mod objects;
 pub mod objects_track;
 mod opatom;
 pub mod panels;
@@ -75,12 +81,15 @@ pub mod project_panel;
 pub mod project_tools;
 pub mod proxies;
 pub mod qc;
+pub mod quick_clip;
 mod raw_adapter;
+pub mod recipes;
 mod redline;
 pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+pub mod scene3d;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -102,6 +111,7 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod studio;
+pub mod styles;
 pub mod surface_feedback;
 pub mod surface_profile;
 pub mod surface_runtime;
@@ -180,6 +190,9 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
+    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
+    HumanOnlyRefused(String),
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -332,6 +345,13 @@ pub struct History {
     /// "before" snapshot at once instead of keeping a whole-project copy per edit (N edits would
     /// otherwise hold O(N²) memory).
     group_base: Option<usize>,
+    /// While a group runs with [`Session::edit_group`]: a later edit changes the working project in
+    /// place instead of copying it first, so it cannot be taken back alone. One that fails here sets
+    /// this, and the group then fails as a whole and rolls back. [`Session::edit_group_isolated`] keeps
+    /// every edit atomic for a group that carries on after a failed edit.
+    group_failed: bool,
+    /// The running group is isolated: each edit in it is atomic (see [`Session::edit_group_isolated`]).
+    group_isolated: bool,
 }
 
 impl History {
@@ -430,6 +450,10 @@ pub struct EditorState {
     /// and takes a sequence's view from here when it becomes the active one.
     #[serde(default)]
     pub timeline_views: std::collections::BTreeMap<ItemId, cfa4_project::SequenceView>,
+    /// The window is in quick mode (Quick Clip, CREATIVE-001 0.4 F1): `quickClip.open` sets it,
+    /// `quickClip.openInEditor` clears it. Which sequence is the quick clip is project data.
+    #[serde(default)]
+    pub quick_clip: bool,
     /// Timeline clipboard (serialized track items with their relative track index).
     #[serde(skip)]
     pub clipboard: Vec<(TrackKind, usize, cfa4_project::TrackItem)>,
@@ -546,6 +570,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
+    pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -565,6 +591,10 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// The recipe library the panel searches (`recipe.*` commands; F5).
+    pub recipes: cfa4_recipe::Registry,
+    /// The style library (`style.*` commands; F6c).
+    pub styles: Vec<cfa4_style::Style>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
@@ -592,6 +622,10 @@ pub struct Session {
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
+    /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
+    /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
+    /// unaffected.
+    pub media_index: Option<std::sync::Arc<dyn cfa4_mi::MediaIndex>>,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -684,6 +718,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -693,6 +728,8 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            recipes: Default::default(),
+            styles: Vec::new(),
             trim_play: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
@@ -706,6 +743,7 @@ impl Session {
             export_presets: Default::default(),
             export_queue: Default::default(),
             tasks: Default::default(),
+            media_index: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
@@ -831,6 +869,11 @@ impl Session {
     }
 
     /// Replace preferences (persisting them and updating the worker).
+    /// Install the media index the `mi.*` commands use (the application injects the PostgreSQL one).
+    pub fn set_media_index(&mut self, index: std::sync::Arc<dyn cfa4_mi::MediaIndex>) {
+        self.media_index = Some(index);
+    }
+
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
@@ -886,6 +929,22 @@ impl Session {
 
     /// Run a command by id.
     pub fn execute(&mut self, id: &str, params: Value) -> Result<Value> {
+        // the shared entry point of the UI, the CLI, the control channel and MCP refuses a human-only command
+        if commands::is_human_only(id) {
+            let e = EngineError::HumanOnlyRefused(id.to_string());
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        self.execute_unchecked(id, params)
+    }
+
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
+        self.execute_unchecked(id, params)
+    }
+
+    fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
@@ -1029,6 +1088,11 @@ impl Session {
 
     /// Apply an undoable project edit. The closure gets a mutable copy; on error nothing changes.
     pub fn edit<R>(&mut self, label: &str, f: impl FnOnce(&mut Project, &mut EditorState) -> Result<R>) -> Result<R> {
+        // later edits of a group: its undo step is already the state before the first one, so the
+        // working project is changed in place (no copy of it, and the sequence stays unshared)
+        if !self.history.group_isolated && self.history.group_base.is_some_and(|base| self.history.undo.len() > base) {
+            return self.edit_in_place(f);
+        }
         let mut p = (*self.project).clone();
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
@@ -1048,6 +1112,39 @@ impl Session {
         self.drop_stale_gap();
         self.bump();
         Ok(r)
+    }
+
+    /// [`Session::edit`] for a later edit of a group: no undo step, no copy. When `f` fails the project
+    /// may be half changed, so the group is marked failed and rolls back as a whole.
+    fn edit_in_place<R>(&mut self, f: impl FnOnce(&mut Project, &mut EditorState) -> Result<R>) -> Result<R> {
+        let mut st = self.state.clone();
+        let base = self.history.group_base.and_then(|b| self.history.undo.get(b)).map(|e| e.1.clone());
+        let p = Arc::make_mut(&mut self.project);
+        let r = match f(p, &mut st) {
+            Ok(r) => match p.nest_cycle() {
+                // a project that had such a sequence before the group can still be edited (and repaired)
+                Some(id) if base.as_ref().is_none_or(|b| b.nest_cycle().is_none()) => {
+                    let name = p.item(id).map(|i| i.name.as_str()).unwrap_or_default();
+                    Err(EngineError::Other(format!("a sequence cannot be nested inside itself (\u{201c}{name}\u{201d})")))
+                }
+                _ => Ok(r),
+            },
+            Err(e) => Err(e),
+        };
+        match r {
+            Ok(r) => {
+                self.history.redo.clear();
+                self.history.merge_key = None;
+                self.state = st;
+                self.drop_stale_gap();
+                self.bump();
+                Ok(r)
+            }
+            Err(e) => {
+                self.history.group_failed = true;
+                Err(e)
+            }
+        }
     }
 
     /// Like [`Session::edit`], but consecutive calls with the same `key` (and no other edit in
@@ -1072,7 +1169,22 @@ impl Session {
 
     /// Run several undoable edits as one undo step labelled `label`. If `f` fails, every edit it made
     /// is rolled back and the history is as before.
+    ///
+    /// After the first edit the group's edits change the working project in place: a later one that
+    /// fails is not taken back alone, so the whole group fails and rolls back, even when `f` ignores the
+    /// error. A group that carries on after a failed edit uses [`Session::edit_group_isolated`].
     pub fn edit_group<R>(&mut self, label: &str, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
+        self.edit_group_with(label, false, f)
+    }
+
+    /// [`Session::edit_group`] in which every edit stays atomic, as outside a group: a failed edit
+    /// changes nothing and the group may go on (an import that skips what it cannot read). Costs a copy
+    /// of the project per edit, so only for groups that need it.
+    pub fn edit_group_isolated<R>(&mut self, label: &str, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
+        self.edit_group_with(label, true, f)
+    }
+
+    fn edit_group_with<R>(&mut self, label: &str, isolated: bool, f: impl FnOnce(&mut Session) -> Result<R>) -> Result<R> {
         let (project, state, undo, redo, limit) =
             (self.project.clone(), self.state.clone(), self.history.undo.len(), self.history.redo.clone(), self.history.limit);
         // keep every step the group makes, however many, so the first one can be found afterwards
@@ -1080,10 +1192,20 @@ impl Session {
         // a group inside a group keeps the outer group's base: the outer step is the one that counts
         let outer_base = self.history.group_base;
         self.history.group_base = Some(outer_base.unwrap_or(undo));
+        let (outer_failed, outer_isolated) = (self.history.group_failed, self.history.group_isolated);
+        self.history.group_failed = false;
+        self.history.group_isolated = isolated;
         // a panic inside the group must not leave the history unlimited: restore, then let it go on
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(self)));
         self.history.limit = limit;
         self.history.group_base = outer_base;
+        let failed = std::mem::replace(&mut self.history.group_failed, outer_failed);
+        self.history.group_isolated = outer_isolated;
+        // an edit of the group failed half way: the group is not what its closure meant
+        let r = match r {
+            Ok(Ok(_)) if failed => Ok(Err(EngineError::Other(format!("{label}: an edit failed, so none of the group was applied")))),
+            other => other,
+        };
         let first = self.history.undo.get(undo).map(|e| e.1.clone());
         let rolled_back = |s: &mut Session| {
             s.history.undo.truncate(undo);
@@ -1161,18 +1283,7 @@ impl Session {
         let seq_id = self.state.active_sequence.ok_or(EngineError::NoSequence)?;
         let media = self.media.clone();
         let body = move |p: &mut Project, st: &mut EditorState| {
-            let project_snapshot = std::sync::Arc::new(p.clone());
-            let snap = project_snapshot.clone();
-            let durations = move |id: ItemId| -> Option<Tick> { media_duration(&project_snapshot, &media, id) };
-            let starts = move |id: ItemId| media_start(&snap, id);
-            let min = p.sequence(seq_id).map(|s| s.settings.frame_rate.frame_duration()).unwrap_or(Tick(1));
-            let mut next = p.next_id;
-            let r = {
-                let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-                let mut ctx = EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
-                f(seq, &mut ctx, st)?
-            };
-            p.next_id = next;
+            let r = with_edit_ctx(p, seq_id, &media, |seq, ctx| f(seq, ctx, st))?;
             if let Some(s) = p.sequence(seq_id) {
                 s.check().map_err(EngineError::Other)?;
             }
@@ -1425,12 +1536,48 @@ pub fn media_start(p: &Project, id: ItemId) -> Tick {
     }
 }
 
+/// Run `f` on sequence `seq_id` of `p` with an edit context (new ids, media durations and starts,
+/// the minimum item length). The context reads the project's other items directly: no copy of the
+/// project is made, and nothing else holds the sequence, so editing it does not copy it (this cost
+/// every edit a clone of the project and of the whole sequence). The edited sequence is taken out of
+/// the project while `f` runs and put back whatever `f` returns; as media, it counts with the length
+/// it had before the edit, as it did when the project was copied.
+pub(crate) fn with_edit_ctx<R>(p: &mut Project, seq_id: ItemId, pool: &MediaPool, f: impl FnOnce(&mut Sequence, &mut EditCtx<'_>) -> Result<R>) -> Result<R> {
+    let mut item = p.items.remove(&seq_id).ok_or(EngineError::NoSequence)?;
+    let Some(seq) = item.as_sequence_mut() else {
+        p.items.insert(seq_id, item);
+        return Err(EngineError::NoSequence);
+    };
+    let (own, min) = (seq.duration(), seq.settings.frame_rate.frame_duration());
+    let mut next = p.next_id;
+    let r = {
+        let project: &Project = p;
+        let durations = |id: ItemId| -> Option<Tick> { media_duration_beside(project, pool, id, Some((seq_id, own))) };
+        let starts = |id: ItemId| media_start(project, id);
+        let mut ctx = EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
+        f(seq, &mut ctx)
+    };
+    p.next_id = next;
+    p.items.insert(seq_id, item);
+    r
+}
+
 /// Media duration of an item (None for stills/adjustment layers = unlimited handles).
-pub fn media_duration(p: &Project, _pool: &MediaPool, id: ItemId) -> Option<Tick> {
+pub fn media_duration(p: &Project, pool: &MediaPool, id: ItemId) -> Option<Tick> {
+    media_duration_beside(p, pool, id, None)
+}
+
+/// [`media_duration`] when one sequence is out of `p` (being edited): `taken` is its id and length.
+fn media_duration_beside(p: &Project, _pool: &MediaPool, id: ItemId, taken: Option<(ItemId, Tick)>) -> Option<Tick> {
     // a subclip's limit is its parent's: follow the chain, bounded (a damaged project file can make
     // it cyclic or arbitrarily deep)
     let mut id = id;
     for _ in 0..=MAX_SUBCLIP_CHAIN {
+        if let Some((own, len)) = taken
+            && id == own
+        {
+            return Some(len);
+        }
         let it = p.item(id)?;
         return match &it.kind {
             cfa4_project::ItemKind::Media(m) => match m.info.kind {
@@ -1496,11 +1643,17 @@ mod explicit_targets_tests;
 #[cfg(test)]
 mod export_tests;
 #[cfg(test)]
+mod expr_tests;
+#[cfg(test)]
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
 #[cfg(test)]
+mod group_in_place_tests;
+#[cfg(test)]
 mod history_tests;
+#[cfg(test)]
+mod human_only_tests;
 #[cfg(test)]
 mod image_sequence_tests;
 #[cfg(test)]
@@ -1509,6 +1662,8 @@ mod individual_selection_tests;
 mod interchange_auto_points_tests;
 #[cfg(test)]
 mod keyboard_tests;
+#[cfg(test)]
+mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]
@@ -1523,6 +1678,8 @@ mod marker_exports_tests;
 pub(crate) mod masks_tests;
 #[cfg(test)]
 mod media_browser_tests;
+#[cfg(test)]
+mod media_index_tests;
 #[cfg(test)]
 mod media_test_util;
 #[cfg(test)]
@@ -1541,6 +1698,8 @@ mod nest_editing_tests;
 mod nest_fidelity_tests;
 #[cfg(test)]
 mod nesting_tests;
+#[cfg(test)]
+mod objects_tests;
 #[cfg(test)]
 mod objects_track_tests;
 #[cfg(test)]
@@ -1572,6 +1731,10 @@ mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
 #[cfg(test)]
+mod quick_clip_tests;
+#[cfg(test)]
+mod recipes_tests;
+#[cfg(test)]
 mod relink_tests;
 #[cfg(test)]
 mod remix_tests;
@@ -1581,6 +1744,8 @@ mod ripple_delete_tests;
 mod ripple_head_tests;
 #[cfg(test)]
 mod roll_linked_tests;
+#[cfg(test)]
+mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
 #[cfg(test)]
@@ -1619,6 +1784,8 @@ mod social_tests;
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]
 mod stored_paths_tests;
+#[cfg(test)]
+mod styles_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

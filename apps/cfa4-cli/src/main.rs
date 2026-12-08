@@ -31,6 +31,7 @@ macro_rules! out {
 }
 
 mod args;
+mod binaural;
 mod codecs_cmd;
 mod probe;
 mod qc;
@@ -46,6 +47,7 @@ mod serve_scopes;
 mod serve_shm;
 mod serve_shuttle;
 mod serve_surface;
+mod serve_system;
 mod serve_tcsync;
 mod serve_text;
 mod serve_tts;
@@ -123,6 +125,8 @@ SUBCOMMANDS
                                 optional render plan; prints the cfa4-qc-report/1 JSON, or saves
                                 it with --out; --contact-sheet writes the frame overview PNG.
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
+  binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
+                       the sound through the headphone monitor's renderer, as a binaural stereo WAV
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
@@ -138,7 +142,9 @@ SUBCOMMANDS
   codecs                        what this machine decodes and encodes (software, hardware, GStreamer)
   codecs --markdown             the codec capability catalog as the table in docs/codec-parity.md
   media-backends                engine + FFmpeg / GStreamer backends, status, restricted codecs
-  mcp                           MCP server on stdio (headless, or --bridge to the live app)
+  mcp                           MCP server on stdio (headless, or --bridge to the live app);
+                                --budget BYTES cuts a tool result larger than BYTES (1024 to
+                                67108864) to a summary with a ctx:// reference (docs/agents.md)
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -320,11 +326,46 @@ impl cfa4_export::FrameRenderer for GpuFrameRenderer {
     }
 }
 
+/// Set (to anything but `0` / empty) to let an export composite on a software rasteriser
+/// (llvmpipe, lavapipe), which is slower than the CPU renderer: the lavapipe CI checks of the GPU
+/// path, and nothing else.
+const GPU_SOFTWARE_ENV: &str = "CFA4_GPU_SOFTWARE";
+
+/// Whether an export may composite on the GPU: `Err` says why it renders on the CPU. The router
+/// sent the compositor to the CPU (`route`), or the adapter is a software rasteriser, slower than
+/// the CPU renderer (#632), unless [`GPU_SOFTWARE_ENV`] asks for it (`forced`).
+fn gpu_export_decision(route: Result<(), String>, software_adapter: bool, forced: bool) -> Result<(), String> {
+    route?;
+    if software_adapter && !forced {
+        return Err(format!("the GPU adapter is a software rasteriser, slower than the CPU renderer ({GPU_SOFTWARE_ENV}=1 forces it)"));
+    }
+    Ok(())
+}
+
+/// The export's GPU frame renderer, or `None` when the export renders on the CPU.
+fn gpu_export_renderer() -> Option<Box<dyn cfa4_export::FrameRenderer>> {
+    let route = cfa4_platform::routes::gpu_compositor_allowed();
+    if let Err(why) = &route {
+        log::info!("exports render on the CPU: {why}");
+        return None;
+    }
+    let renderer = cfa4_gpu::ExportRenderer::new()?;
+    let forced = std::env::var_os(GPU_SOFTWARE_ENV).is_some_and(|v| !v.is_empty() && v != "0");
+    match gpu_export_decision(route, renderer.is_software(), forced) {
+        Ok(()) => Some(Box::new(GpuFrameRenderer(renderer))),
+        Err(why) => {
+            log::info!("exports render on the CPU: {why}");
+            None
+        }
+    }
+}
+
 fn register_gpu_frame_renderer() {
-    // the compositor on the GPU NVDEC decodes on, where there is one (CFA4-GPU-INTEROP-001 M1)
+    // the compositor on the GPU the router chose: NVDEC's, else the `display` route's
+    // (CFA4-GPU-INTEROP-001 M1, CFA4-ACCEL-G5-IV1-001)
     #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
-    cfa4_gpu::register_adapter_selector(cfa4_platform::nvdec_gpu_adapter);
-    cfa4_export::register_frame_renderer(|| cfa4_gpu::ExportRenderer::new().map(|r| Box::new(GpuFrameRenderer(r)) as Box<dyn cfa4_export::FrameRenderer>));
+    cfa4_gpu::register_adapter_selector(cfa4_platform::routed_gpu_adapter);
+    cfa4_export::register_frame_renderer(gpu_export_renderer);
 }
 /// Make GStreamer the fallback media backend (ADR 0002) when this build has the `gstreamer`
 /// feature and the system has GStreamer; otherwise the built-in openers work alone, as before.
@@ -333,6 +374,7 @@ fn register_gpu_frame_renderer() {
 /// (and GStreamer) work as before. Its report is registered either way, for Settings ▸ Media
 /// Backends.
 fn register_ffmpeg() {
+    cfa4_codecs::vvc::register_status();
     cfa4_ffmpeg::register_status();
     match cfa4_ffmpeg::register() {
         Ok(status) => log::info!("FFmpeg {} ({}) is a fallback media backend", status.version, status.license),
@@ -482,6 +524,19 @@ async fn cli() {
             }
             let _ = std::io::Write::flush(&mut std::io::stdout());
             std::process::exit(qc::exit_code(report.summary.verdict));
+        }
+        "binaural" => {
+            let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
+                usage("binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]")
+            };
+            if !out.to_ascii_lowercase().ends_with(".wav") {
+                usage("binaural: the output must be a .wav file");
+            }
+            let Backend::Local(mut s) = Backend::open(&a) else { usage("binaural is headless; it cannot use --bridge") };
+            let monitor = binaural::monitor_params(a.opt("--hrtf"), finite_opt(&a, "--room"), finite_opt(&a, "--lfe-db"));
+            let t0 = std::time::Instant::now();
+            let note = binaural::run(&mut s, &absolute(input), out, monitor).unwrap_or_else(|e| fail(e));
+            diag(format_args!("wrote {out} ({note}) in {:.1}s", t0.elapsed().as_secs_f64()));
         }
         "bench-decode" => {
             let path = a.pos(1).unwrap_or_else(|| usage("bench-decode <media>"));
@@ -744,6 +799,11 @@ async fn cli() {
                     Ok(mirror) => s.tasks.set_journal(Box::new(mirror)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task record in PostgreSQL is off ({e}); tasks run as before")),
                 }
+                // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the media index is off ({e}); editing is not affected")),
+                }
             }
             serve::run(*s);
         }
@@ -766,7 +826,7 @@ async fn cli() {
             }
         }
         "mcp" => {
-            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir"]) {
+            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir", "--budget"]) {
                 usage(format!("unknown mcp option `{opt}`"));
             }
             let server = match a.opt("--bridge") {
@@ -775,6 +835,14 @@ async fn cli() {
                     Backend::Local(s) => cfa4_automation::Cfa4Mcp::headless(*s),
                     Backend::Bridge(_) => usage("mcp: use --bridge ADDR to drive a running app"),
                 },
+            };
+            let server = match a.opt("--budget") {
+                None if a.flag("--budget") => usage("--budget needs a size in bytes"),
+                None => server,
+                Some(b) => {
+                    let bytes: usize = b.parse().unwrap_or_else(|_| usage(format!("--budget: `{b}` is not a size in bytes")));
+                    server.with_budget(bytes).unwrap_or_else(|e| usage(format!("--budget: {e}")))
+                }
             };
             if let Err(e) = server.serve_stdio().await {
                 fail(format!("mcp: {e}"));
@@ -974,5 +1042,15 @@ mod format_tests {
         assert_eq!(super::format_for("noext"), None);
         assert_eq!(super::format_for("disc.mpg"), Some("mpeg2"));
         assert_eq!(super::format_for("broadcast.ts"), Some("mpeg2"));
+    }
+    #[test]
+    fn an_export_composites_on_a_software_rasteriser_only_when_forced() {
+        use super::gpu_export_decision as decide;
+        assert_eq!(decide(Ok(()), false, false), Ok(()), "a hardware GPU");
+        assert_eq!(decide(Ok(()), false, true), Ok(()));
+        assert!(decide(Ok(()), true, false).is_err_and(|e| e.contains("software rasteriser")), "#632: the CPU renderer is faster");
+        assert_eq!(decide(Ok(()), true, true), Ok(()), "CFA4_GPU_SOFTWARE=1 keeps the lavapipe checks of the GPU path");
+        // the router's decision comes first, forced or not
+        assert_eq!(decide(Err("cpu".into()), false, true), Err("cpu".into()));
     }
 }

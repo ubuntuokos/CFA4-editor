@@ -182,9 +182,17 @@ pub struct Preferences {
     pub media_analysis: settings::MediaAnalysisPrefs,
     pub media_cache: settings::MediaCachePrefs,
     pub memory: settings::MemoryPrefs,
+    /// Hardware & Devices ▸ Displays (Qt editor; CFA4-SETTINGS-HW-004).
+    pub displays: settings::DisplayPrefs,
+    /// Hardware & Devices ▸ Storage Devices (Qt editor; CFA4-SETTINGS-HW-004).
+    pub storage: settings::StoragePrefs,
+    /// Hardware & Devices ▸ Cameras & Card Readers (Qt editor; CFA4-SETTINGS-HW-005).
+    pub cameras: settings::CameraPrefs,
     pub playback: PlaybackPrefs,
     pub plugins: settings::PluginPrefs,
     pub project_defaults: settings::ProjectDefaultsPrefs,
+    pub proxy: settings::ProxyPrefs,
+    pub transcode: settings::TranscodePrefs,
     pub timeline: settings::TimelinePrefs,
     pub trim: TrimPrefs,
     pub essential_sound: EssentialSoundPrefs,
@@ -199,6 +207,8 @@ pub struct Preferences {
     pub project_panel: crate::project_panel::ProjectPanelPrefs,
     /// Media Browser: Favorites, recent directories, file types, view, columns.
     pub media_browser: crate::media_browser::MediaBrowserPrefs,
+    /// Credits templates: the user's own film genres and the hidden built-in ones (F10-C17).
+    pub credits_genres: cfa4_credits::genre::GenrePrefs,
 }
 
 impl Default for Preferences {
@@ -220,9 +230,14 @@ impl Default for Preferences {
             media_analysis: Default::default(),
             media_cache: Default::default(),
             memory: Default::default(),
+            displays: Default::default(),
+            storage: Default::default(),
+            cameras: Default::default(),
             playback: Default::default(),
             plugins: Default::default(),
             project_defaults: Default::default(),
+            proxy: Default::default(),
+            transcode: Default::default(),
             timeline: Default::default(),
             trim: Default::default(),
             essential_sound: Default::default(),
@@ -232,6 +247,7 @@ impl Default for Preferences {
             control_surfaces: Default::default(),
             project_panel: Default::default(),
             media_browser: Default::default(),
+            credits_genres: Default::default(),
         }
     }
 }
@@ -428,6 +444,9 @@ impl Preferences {
         self.playback.preroll_seconds = secs(self.playback.preroll_seconds);
         self.playback.postroll_seconds = secs(self.playback.postroll_seconds);
         self.trim.large_trim_offset = self.trim.large_trim_offset.clamp(1, 1000);
+        self.displays.clamp();
+        self.storage.clamp();
+        self.cameras.clamp();
         self.labels.sanitize_labels();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;

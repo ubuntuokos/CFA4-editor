@@ -291,9 +291,9 @@ pub const STILL_EXTENSIONS: &[&str] =
 /// as image-sequence frames, which the built-in raster decoder reads.
 pub const BACKEND_STILL_EXTENSIONS: &[&str] = &["rw2"];
 pub const AUDIO_EXTENSIONS: &[&str] = &[
-    "wav", "wave", "bwf", "aif", "aiff", "mp3", "mp2", "m4a", "aac", "dts", "dtshd", "flac", "ogg", "opus", "spx", "amr", "awb", "tta", "at3", "at9", "oma",
-    "omg", "aa3", "aea", "tak", "acm", "g729", "lbc", "mpc", "shn", "adx", "hca", "vqf", "vql", "vqe", "omg", "aa3", "aea", "tak", "acm", "g729", "lbc", "mpc",
-    "shn", "adx", "hca", "qcp", "brstm", "bfstm", "bcstm", "dsf", "dff",
+    "wav", "wave", "bwf", "aif", "aiff", "mp3", "mp2", "m4a", "aac", "dts", "dtshd", "flac", "ogg", "opus", "spx", "amr", "awb", "tta", "wv", "ape", "at3",
+    "at9", "oma", "omg", "aa3", "aea", "tak", "acm", "g729", "lbc", "mpc", "shn", "adx", "hca", "vqf", "vql", "vqe", "omg", "aa3", "aea", "tak", "acm", "g729",
+    "lbc", "mpc", "shn", "adx", "hca", "qcp", "brstm", "bfstm", "bcstm", "dsf", "dff", "aob",
 ];
 pub const VIDEO_EXTENSIONS: &[&str] = &[
     "mp4", "m4v", "mov", "mkv", "webm", "avi", "mxf", "mts", "m2ts", "m2t", "ts", "mpg", "mpeg", "vob", "mod", "tod", "m2v", "m1v", "mpv", "3gp", "y4m", "apv",
@@ -302,8 +302,8 @@ pub const VIDEO_EXTENSIONS: &[&str] = &[
 
 pub use backends::{BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, register_backend, set_backend_enabled};
 pub use fallback::{
-    Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, register_fallback, registered_fallbacks,
-    set_fallback_order, video_extensions,
+    Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, opened_by_fallback, register_fallback,
+    registered_fallbacks, set_fallback_order, video_extensions,
 };
 
 /// Whether `path` has an extension we import: the built-in lists plus those of registered

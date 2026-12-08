@@ -173,12 +173,6 @@ impl Encoder {
         let source = [0x60, 0xff, 0xff, 0xc0 | (u8::from(fifty) << 5), 0xff];
         let disp = if cfg.aspect == Aspect::Ratio16x9 { 2 } else { 0 };
         let control = [0x61, 0x3f, 0xc8 | disp, 0xfc, 0xff];
-        let tc = input.timecode.map(timecode_pack);
-        // AAUX source pack: samples above the minimum, two channels, 50/60, 48 kHz 16-bit, no
-        // emphasis
-        let min = if fifty { 1896 } else { 1580 };
-        let af = (samples.saturating_sub(min)).min(63) as u8;
-        let aaux_source = [0x50, 0xc0 | af, 0x00, 0xc0 | (u8::from(fifty) << 5), 0xc0];
         for s in 0..seqs {
             let base = s * SEQUENCE_SIZE;
             // header
@@ -192,9 +186,6 @@ impl Encoder {
                     let syb = (b * 6 + k) as u8;
                     let fr = u8::from(s >= half);
                     put(frame, at + 3 + 8 * k, &[(fr << 7) | (apt << 4) | 0x0f, 0xf0 | syb, 0xff]);
-                    if let Some(p) = tc.filter(|_| k % 3 == 0) {
-                        put(frame, at + 6 + 8 * k, &p);
-                    }
                 }
             }
             // VAUX: source and source control packs in the first and third block
@@ -210,23 +201,60 @@ impl Encoder {
                     put(frame, at + 3 + 5 * 10, &control);
                 }
             }
-            // audio
-            let (chan, ds) = if s < half { (0, s) } else { (1, s - half) };
-            let pcm = input.audio.and_then(|a| a.get(chan).copied()).unwrap_or(&[]);
-            let first_pack = if s.is_multiple_of(2) { 3 } else { 0 };
-            for b in 0..9 {
-                let at = base + (6 + b * 16) * BLOCK_SIZE;
-                id(frame, at, s, sct::AUDIO, b as u8);
-                if b == first_pack {
-                    put(frame, at + 3, &aaux_source);
+        }
+        if let Some(tc) = input.timecode {
+            put_timecode(frame, cfg.system, tc);
+        }
+        put_audio(frame, cfg.system, samples, input.audio.unwrap_or([&[], &[]]));
+    }
+}
+
+/// Write the SMPTE time code pack into the subcode of an encoded frame (sync blocks 0 and 3 of
+/// both subcode blocks in every sequence): a container that knows the start time code (a raw
+/// `.dv` file) fills it in after encoding.
+pub fn put_timecode(frame: &mut [u8], system: System, tc: Timecode) {
+    let seqs = if system == System::Lines625 { 12 } else { 10 };
+    let pack = timecode_pack(tc);
+    for s in 0..seqs {
+        for b in 0..2 {
+            for k in [0, 3] {
+                let at = s * SEQUENCE_SIZE + (1 + b) * BLOCK_SIZE + 6 + 8 * k;
+                if let Some(d) = frame.get_mut(at..at + pack.len()) {
+                    d.copy_from_slice(&pack);
                 }
-                let Some(base_pos) = crate::audio::unshuffle(fifty, ds, b) else { continue };
-                let stride = if fifty { 54 } else { 45 };
-                for k in 0..36 {
-                    let n = base_pos + k * stride;
-                    let v = if n < samples { pcm.get(n).copied().unwrap_or(0) } else { 0 };
-                    put(frame, at + 8 + 2 * k, &v.to_be_bytes());
-                }
+            }
+        }
+    }
+}
+
+/// Write the AAUX source pack and two channels of 16-bit 48 kHz PCM (`samples` per channel;
+/// missing samples are silence) into the audio blocks of an encoded frame: a container that
+/// carries the sound beside the pictures (a raw `.dv` file) fills it in after encoding.
+pub fn put_audio(frame: &mut [u8], system: System, samples: usize, audio: [&[i16]; 2]) {
+    let fifty = system == System::Lines625;
+    let seqs = if fifty { 12 } else { 10 };
+    let half = seqs / 2;
+    let min = if fifty { 1896 } else { 1580 };
+    let af = (samples.saturating_sub(min)).min(63) as u8;
+    let aaux_source = [0x50, 0xc0 | af, 0x00, 0xc0 | (u8::from(fifty) << 5), 0xc0];
+    let stride = if fifty { 54 } else { 45 };
+    for s in 0..seqs {
+        let base = s * SEQUENCE_SIZE;
+        let (chan, ds) = if s < half { (0, s) } else { (1, s - half) };
+        let pcm = audio.get(chan).copied().unwrap_or(&[]);
+        let first_pack = if s.is_multiple_of(2) { 3 } else { 0 };
+        for b in 0..9 {
+            let at = base + (6 + b * 16) * BLOCK_SIZE;
+            let Some(block) = frame.get_mut(at..at + BLOCK_SIZE) else { continue };
+            block[..3].copy_from_slice(&[(sct::AUDIO << 5) | 0x1f, ((s as u8) << 4) | 0x07, b as u8]);
+            if b == first_pack {
+                block[3..8].copy_from_slice(&aaux_source);
+            }
+            let Some(base_pos) = crate::audio::unshuffle(fifty, ds, b) else { continue };
+            for k in 0..36 {
+                let n = base_pos + k * stride;
+                let v = if n < samples { pcm.get(n).copied().unwrap_or(0) } else { 0 };
+                block[8 + 2 * k..10 + 2 * k].copy_from_slice(&v.to_be_bytes());
             }
         }
     }

@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see vi.tsv.attribution.
 
+	Inner/Outer Matte	Mặt nạ trong/ngoài
+	Inner Matte	Mặt nạ trong
+	Outer Matte	Mặt nạ ngoài
+	Sample Radius	Bán kính lấy mẫu
 	'{name}' already exists. Replace it?	'{name}' đã tồn tại. Thay thế?
 	AAC	AAC
 	AAF…	AAF…
@@ -5201,6 +5205,8 @@ export.summary	Low	thấp
 	{count} segments written and verified	Phân đoạn đã ghi và xác minh: {count}
 	{count} subclips made from the segments	Clip con tạo từ các phân đoạn: {count}
 	{name} ({frames} frames)	{name} ({frames} khung hình)
+	Difference Matte	Mặt nạ chênh lệch
+	Clean Plate	Nền sạch
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, DSD 1 bit stereo ở 2,8224 MHz (tần số SACD)
@@ -5268,3 +5274,588 @@ export.summary	Low	thấp
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Công thức
+	Opening	Mở đầu
+	Outro	Kết thúc
+	Transition	Chuyển cảnh
+	Typography	Kiểu chữ
+	Camera	Máy quay
+	Rhythm	Nhịp điệu
+	Interaction	Tương tác
+	UI entrance	Giao diện xuất hiện
+	Data	Dữ liệu
+	Position X	Vị trí X
+	Position Y	Vị trí Y
+	Scale width	Chiều rộng tỷ lệ
+	Scale height	Chiều cao tỷ lệ
+	Draft	Bản nháp
+	In review	Đang xem xét
+	Approved	Đã duyệt
+	Nothing to preview	Không có gì để xem trước
+	No recipe folder	Không có thư mục công thức
+	Open folder…	Mở thư mục…
+	Search recipes	Tìm công thức
+	Apply to selected clips	Áp dụng cho các clip đã chọn
+	{n} recipes loaded.	Đã tải {n} công thức.
+	{n} files were refused (first: {file}: {code}).	Đã từ chối {n} tệp (đầu tiên: {file}: {code}).
+	All categories	Tất cả danh mục
+	All tags	Tất cả thẻ
+	{shown} of {total} recipes	{shown} trên {total} công thức
+	Select a recipe	Chọn một công thức
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Công thức này tạo hoạt ảnh cho {n} clip theo thứ tự: {names}. Hãy chọn đúng số clip đó.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Văn bản nguồn hợp lệ; đây là bản xem trước. Áp dụng dùng công thức trong thư viện.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Cài đặt hệ thống (root)
+	System Settings (root)…	Cài đặt hệ thống (root)…
+	GPU access	Truy cập GPU
+	VA-API drivers	Trình điều khiển VA-API
+	NPU driver	Trình điều khiển NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Bạn có mở được mọi nút thiết bị GPU và NPU không. Bản sửa thêm bạn vào nhóm còn thiếu (render, video); sau đó hãy đăng xuất và đăng nhập lại.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Trình điều khiển giải mã video phần cứng của GPU Intel và AMD (gói Ubuntu). Không cần trên NVIDIA, vốn giải mã bằng NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Mô-đun nhân và firmware của NPU có hay không. Chỉ kiểm tra: CFA4 cho biết cần cài gì.
+	Not needed	Không cần
+	Waiting for logout	Đang chờ đăng xuất
+	Undo: {command}	Hoàn tác: {command}
+	The engine sent no plan.	Bộ máy không gửi kế hoạch nào.
+	Plan failed: {error}	Lập kế hoạch thất bại: {error}
+	Waiting for the administrator password…	Đang chờ mật khẩu quản trị…
+	Done.	Xong.
+	Log out and in again for the change to take effect.	Hãy đăng xuất và đăng nhập lại để thay đổi có hiệu lực.
+	Cancelled: nothing was changed.	Đã hủy: không có gì thay đổi.
+	Failed: {error}	Thất bại: {error}
+	Rolled back: {steps}	Đã khôi phục: {steps}
+	unknown error	lỗi không xác định
+	The actions here ask for an administrator password and change the system outside CFA4.	Các thao tác ở đây yêu cầu mật khẩu quản trị và thay đổi hệ thống bên ngoài CFA4.
+	Check All	Kiểm tra tất cả
+	Check failed: {error}	Kiểm tra thất bại: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Bản dựng này không thể thay đổi (thiếu: {missing}). Việc kiểm tra vẫn chạy.
+	Components	Thành phần
+	Log	Nhật ký
+	No system change was made by CFA4 yet.	CFA4 chưa thay đổi hệ thống.
+	State: {state}	Trạng thái: {state}
+	Plan…	Kế hoạch…
+	Run Undo…	Chạy hoàn tác…
+	Apply…	Áp dụng…
+	Undo…	Hoàn tác…
+	Undo plan	Kế hoạch hoàn tác
+	Plan	Kế hoạch
+	Nothing to do.	Không có gì để làm.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Một GPU hoặc NPU cần nhóm hoặc trình điều khiển: mở Cài đặt hệ thống (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Cài trình điều khiển VA-API hoặc sửa quyền truy cập GPU: Cài đặt hệ thống (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Không mở được GPU hoặc NPU: thiếu tư cách thành viên nhóm (Cài đặt hệ thống (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 không cài trình điều khiển của hãng GPU. Tư cách thành viên nhóm và trình điều khiển VA-API được sửa ở Cài đặt hệ thống (root).
+	CPU	CPU
+	Decoded frames: {budget}	Khung hình đã giải mã: {budget}
+	Diagnostics	Chẩn đoán
+	Drivers	Trình điều khiển
+	Every job runs here	Mọi công việc chạy ở đây
+	Hardware Overview…	Tổng quan phần cứng…
+	Kernel driver: {driver}	Trình điều khiển nhân: {driver}
+	Log out and in again for the GPU group to take effect.	Hãy đăng xuất và đăng nhập lại để nhóm GPU có hiệu lực.
+	No GPU or NPU: everything runs on the CPU.	Không có GPU hay NPU: mọi thứ chạy trên CPU.
+	No audio output: playback is silent.	Không có đầu ra âm thanh: phát lại sẽ im lặng.
+	No component.	Không có thành phần.
+	No control surface connected.	Không có bề mặt điều khiển nào được kết nối.
+	No device found.	Không tìm thấy thiết bị.
+	No hardware decoder ({reason}).	Không có bộ giải mã phần cứng ({reason}).
+	No kernel driver is bound to this device.	Không có trình điều khiển nhân nào gắn với thiết bị này.
+	Nothing to report.	Không có gì để báo cáo.
+	Open…	Mở…
+	Overview	Tổng quan
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Chỉ đọc: trạng thái phần cứng của máy này trong nháy mắt. Mỗi hàng mở trang riêng của nó.
+	Software decoding only	Chỉ giải mã bằng phần mềm
+	The processor	Bộ xử lý
+	{count} device(s) connected	{count} thiết bị đã kết nối
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} đầu ra, {inputs} đầu vào
+	no driver	không có trình điều khiển
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 điểm ảnh màn hình theo dõi = {n} điểm ảnh màn hình
+	Auto-save	Tự động lưu
+	CFA4 keeps none of its files here.	CFA4 không lưu tệp nào của mình ở đây.
+	CFA4 warns below {size} free.	CFA4 cảnh báo khi còn trống dưới {size}.
+	CFA4's own display settings are on the Color page.	Cài đặt hiển thị riêng của CFA4 nằm ở trang Màu.
+	Color management	Quản lý màu
+	Display {n}	Màn hình {n}
+	Displays	Màn hình
+	Displays…	Màn hình…
+	File system	Hệ thống tệp
+	Free	Còn trống
+	Full-screen playback	Phát toàn màn hình
+	Low on space: {free} free on {root}.	Sắp hết dung lượng: còn trống {free} trên {root}.
+	Manufacturer	Nhà sản xuất
+	Media cache	Bộ nhớ đệm phương tiện
+	Media cache database	Cơ sở dữ liệu bộ nhớ đệm phương tiện
+	Monitor pixels	Điểm ảnh màn hình theo dõi
+	Mount point	Điểm gắn kết
+	No file system found.	Không tìm thấy hệ thống tệp.
+	Not known	Không rõ
+	Open project	Dự án đang mở
+	Physical size	Kích thước vật lý
+	Pixel density	Mật độ điểm ảnh
+	Primary	Chính
+	Read-only	Chỉ đọc
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Chỉ đọc: các màn hình hệ thống báo cáo. CFA4 không thay đổi cài đặt hiển thị nào ở đây.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Chỉ đọc: các hệ thống tệp đã gắn kết và nơi CFA4 lưu tệp. CFA4 không thay đổi gì trên đĩa ở đây.
+	Reading the displays failed: {error}	Không đọc được danh sách màn hình: {error}
+	Reading the mounted file systems failed: {error}	Không đọc được các hệ thống tệp đã gắn kết: {error}
+	Refresh rate	Tần số làm mới
+	Resolution	Độ phân giải
+	Serial number	Số sê-ri
+	Smaller than {w} × {h}	Nhỏ hơn {w} × {h}
+	Storage Devices	Thiết bị lưu trữ
+	Storage Devices…	Thiết bị lưu trữ…
+	Suitable	Phù hợp
+	The display is gone.	Màn hình không còn được kết nối.
+	The file system is gone.	Hệ thống tệp không còn được gắn kết.
+	The media cache disk is read-only.	Đĩa của bộ nhớ đệm phương tiện chỉ đọc.
+	The system reports no display.	Hệ thống không báo cáo màn hình nào.
+	This file system is read-only: CFA4 cannot write its files here.	Hệ thống tệp này chỉ đọc: CFA4 không thể ghi tệp vào đây.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Vị trí bộ nhớ đệm phương tiện và dung lượng tối đa được đặt ở trang Bộ nhớ đệm phương tiện.
+	read-only	chỉ đọc
+	{count} display(s) found	Tìm thấy {count} màn hình
+	{count} display(s), primary: {name}	{count} màn hình, chính: {name}
+	{count} file system(s)	{count} hệ thống tệp
+	{count} file system(s) found	Tìm thấy {count} hệ thống tệp
+	{free} free on the media cache disk	Còn trống {free} trên đĩa bộ nhớ đệm phương tiện
+	{size} free	Còn trống {size}
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Tự động: màn hình đang chứa cửa sổ. Màn hình không kết nối được coi là Tự động.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Tự động: {gb} GB hoặc {percent}% dung lượng đĩa, lấy giá trị lớn hơn.
+	Full-screen playback display:	Màn hình phát toàn màn hình:
+	Warn when free space is below:	Cảnh báo khi dung lượng trống dưới:
+	{name} (not connected)	{name} (không kết nối)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Sau
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 chưa ghi hình từ máy quay: tính năng ghi sẽ có cùng Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 không tự nhập gì: hãy chọn clip trong Trình duyệt phương tiện.
+	Camera clips (CLIP)	Clip máy quay (CLIP)
+	Camera folders	Thư mục máy quay
+	Cameras & Card Readers	Máy quay và đầu đọc thẻ
+	Cameras & Card Readers…	Máy quay và đầu đọc thẻ…
+	External	Bên ngoài
+	Front	Trước
+	No camera, capture card or camera card found.	Không tìm thấy máy quay, thẻ thu hình hay thẻ nhớ máy quay.
+	Open in Media Browser	Mở trong Trình duyệt phương tiện
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Máy ảnh và máy quay (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Chỉ đọc: các máy quay và thẻ thu hình hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không mở máy quay nào ở đây.
+	Reading the cameras failed: {error}	Không đọc được danh sách máy quay: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Thiết bị không còn được kết nối.
+	The system reports no format.	Hệ thống không báo cáo định dạng nào.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} máy quay, {cards} thẻ máy quay
+	{cameras} camera(s), {cards} camera card(s) found	Tìm thấy {cameras} máy quay, {cards} thẻ máy quay
+	{cards} camera card(s) found	Tìm thấy {cards} thẻ máy quay
+	{count} clip or photo file(s), {size}	{count} tệp clip hoặc ảnh, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Bút phun
+	Buttons	Nút
+	Drawing Tablets	Bảng vẽ
+	Drawing Tablets…	Bảng vẽ…
+	Eraser	Tẩy
+	Hover	Di lơ lửng
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Thiết bị MIDI và điều khiển
+	MIDI & Control Devices…	Thiết bị MIDI và điều khiển…
+	MIDI Timecode input	Đầu vào mã thời gian MIDI
+	MIDI Timecode output	Đầu ra mã thời gian MIDI
+	MIDI controller	Bộ điều khiển MIDI
+	No MIDI or control device found.	Không tìm thấy thiết bị MIDI hay thiết bị điều khiển.
+	No drawing tablet found.	Không tìm thấy bảng vẽ.
+	Pen	Bút
+	Pressure	Lực nhấn
+	Puck (tablet mouse)	Puck (chuột bảng vẽ)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Chỉ đọc: các bộ điều khiển MIDI, thiết bị jog/shuttle và cổng mã thời gian MIDI mà CFA4 tìm thấy. Chúng được thiết lập ở trang Bề mặt điều khiển và Đồng bộ mã thời gian.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Chỉ đọc: bút, bút phun và chuột bảng vẽ mà hệ thống báo cáo. Trên Wayland, bảng vẽ đôi khi chỉ xuất hiện sau khi bút chạm vào lần đầu.
+	Reading the input devices failed: {error}	Không đọc được các thiết bị nhập: {error}
+	Receives	Nhận
+	Seat	Chỗ ngồi
+	Sends	Gửi
+	System ID	ID hệ thống
+	Tangential pressure	Lực nhấn tiếp tuyến
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Đường cong lực nhấn và các nút bút là cài đặt hệ thống. Chưa có tính năng CFA4 nào dùng bút nên ở đây không có gì để đặt.
+	This device is set up on its own page.	Thiết bị này được thiết lập ở trang riêng.
+	Tilt (X/Y)	Độ nghiêng (X/Y)
+	Timecode Sync…	Đồng bộ mã thời gian…
+	USB ID	ID USB
+	{count} control device(s) found	Tìm thấy {count} thiết bị điều khiển
+	{count} tablet device(s)	{count} thiết bị bảng vẽ
+	{count} tablet device(s) found	Tìm thấy {count} thiết bị bảng vẽ
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Đã lắp thẻ máy quay: {name}
+	Nothing	Không làm gì
+	Notify	Thông báo
+	Open the Media Browser	Mở Trình duyệt phương tiện
+	When a camera card is inserted:	Khi lắp thẻ máy quay:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Có sẵn dưới dạng tệp
+	No access	Không có quyền truy cập
+	No access to {name}	Không có quyền truy cập {name}
+	Product	Sản phẩm
+	Protocol	Giao thức
+	Reading the USB devices failed: {error}	Không đọc được thiết bị USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	USB camera / phone (PTP/MTP)	Máy ảnh / điện thoại USB (PTP/MTP)
+	USB device {id}	Thiết bị USB {id}
+	USB ids	Mã USB
+	User access	Quyền truy cập của người dùng
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Bạn không có quyền truy cập {node}. Quy tắc udev cấp quyền này đi kèm gói {package} của bản phân phối; sau khi cài đặt, hãy rút thiết bị ra và cắm lại.
+	{count} USB camera(s) or phone(s) found	Tìm thấy {count} máy ảnh hoặc điện thoại USB
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Dựa trên báo cáo của người dùng, không phải phép đo chính thẻ này.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 không cài đặt thứ này. Đây là mô-đun nhân GPL-2.0-only chỉ dành cho NVIDIA, làm thay đổi quá trình khởi động.
+	Experimental	Thử nghiệm
+	GPU Unlock (information)	GPU Unlock (thông tin)
+	GPU Unlock datasheet on System Settings (root)…	Bảng dữ liệu GPU Unlock trong Cài đặt hệ thống (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bị phần cứng chặn
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU máy xách tay: việc mở khóa có thể mất khi máy tắt GPU lúc nhàn rỗi.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Không tìm thấy GPU NVIDIA.
+	Not supported	Không được hỗ trợ
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Không có trong danh sách nào của dự án gốc. Thẻ chuyên nghiệp (dòng RTX A, trung tâm dữ liệu) đã chạy ở tốc độ tensor tối đa: không có gì để mở khóa.
+	Partly works, not installable	Hoạt động một phần, không thể cài đặt
+	Reported	Đã được báo cáo
+	Snapshot of {date}: {sources}	Ảnh chụp ngày {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Nguồn: {project} {version}, commit {commit}, giấy phép {license}
+	The module accepts this card, but there is no measurement or report.	Mô-đun chấp nhận thẻ này, nhưng không có phép đo hay báo cáo nào.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Dự án gốc chỉ cho phép khi dùng công tắc riêng ({switch}) và địa chỉ PCI chính xác của thẻ.
+	The upstream measured this exact card, stock and unlocked.	Dự án gốc đã đo chính thẻ này, ở trạng thái gốc và đã mở khóa.
+	Untested	Chưa kiểm thử
+	Upstream installation guides:	Hướng dẫn cài đặt của dự án gốc:
+	Upstream measurement	Phép đo của dự án gốc
+	Watch list (not installable):	Danh sách theo dõi (không thể cài đặt):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Cấu hình kênh
+	Default Input {name} is not connected: recording from the system default.	Đầu vào mặc định {name} chưa được kết nối: đang ghi từ đầu vào mặc định của hệ thống.
+	Input	Đầu vào
+	Input level: peak {peak}, RMS {rms}	Mức đầu vào: đỉnh {peak}, RMS {rms}
+	Last detected: {time}	Phát hiện lần cuối: {time}
+	Measuring {name} for 3 seconds…	Đang đo {name} trong 3 giây…
+	More than two output channels	Hơn hai kênh đầu ra
+	No audio device found: playback is silent.	Không tìm thấy thiết bị âm thanh: phát lại bị im lặng.
+	No connected device to test.	Không có thiết bị nào được kết nối để kiểm tra.
+	None found	Không tìm thấy
+	Not connected now. The setting is kept; the system default plays until it is back.	Hiện chưa kết nối. Thiết lập được giữ lại; thiết bị mặc định của hệ thống phát cho đến khi nó quay lại.
+	Playback at 48 kHz, stereo, float	Phát ở 48 kHz, stereo, dấu phẩy động
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Phát lại theo tần số lấy mẫu của nội dung; bộ đệm theo máy chủ âm thanh.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Âm 1 kHz ở −18 dBFS trên {name}: trái ở đầu ra {l}, sau đó phải ở đầu ra {r}.
+	Preferred format	Định dạng ưu tiên
+	PulseAudio fallback (PipeWire cannot start here)	Dự phòng PulseAudio (PipeWire không thể khởi động ở đây)
+	Reading the audio devices failed: {error}	Đọc thiết bị âm thanh thất bại: {error}
+	Recording	Ghi âm
+	Sample formats	Định dạng mẫu
+	Sample rate	Tần số lấy mẫu
+	Sound server: {server}	Máy chủ âm thanh: {server}
+	Stop playback to test a device.	Dừng phát để kiểm tra thiết bị.
+	Test Audio Device	Kiểm tra thiết bị âm thanh
+	The device could not be opened.	Không thể mở thiết bị.
+	The device does not record float samples.	Thiết bị không ghi mẫu dấu phẩy động.
+	The device does not take 48 kHz float.	Thiết bị không nhận 48 kHz dấu phẩy động.
+	The test failed: {error}	Kiểm tra thất bại: {error}
+	offline	chưa kết nối
+	system default	mặc định của hệ thống
+	used by CFA4	CFA4 đang dùng
+	{name} is not connected: the system default is used.	{name} chưa được kết nối: dùng thiết bị mặc định của hệ thống.
+	{outputs} output(s), {inputs} input(s) found	Tìm thấy {outputs} đầu ra, {inputs} đầu vào
+# CFA4-SETTINGS-HW-008 N
+	Available	Khả dụng
+	Compressed RAM (zram)	RAM nén (zram)
+	Could not be read	Không thể đọc
+	Decoded frames held by CFA4	Khung hình đã giải mã CFA4 đang giữ
+	Memory limit (control group)	Giới hạn bộ nhớ (nhóm điều khiển)
+	Reading the memory failed: {error}	Đọc bộ nhớ thất bại: {error}
+	System memory	Bộ nhớ hệ thống
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Bộ đệm khung hình ({budget}) lớn hơn giới hạn bộ nhớ của nhóm điều khiển CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Bộ đệm khung hình ({budget}) lớn hơn một nửa bộ nhớ khả dụng ({available}).
+	Total	Tổng
+	{free} free of {total}	{free} trống trên {total}
+	{stored} stored	{stored} đã lưu
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} khả dụng; bộ đệm khung hình {budget}
+	{used} of {budget}	{used} trên {budget}
+	3D Assets	Tài nguyên 3D
+	3D Assets…	Tài nguyên 3D…
+	3D Tools	Công cụ 3D
+	Route:	Tuyến:
+	Check Files	Kiểm tra tệp
+	Relink…	Liên kết lại…
+	Import 3D Asset	Nhập tài nguyên 3D
+	Relink 3D Asset	Liên kết lại tài nguyên 3D
+	Up to date	Mới nhất
+	Changed since import	Đã thay đổi sau khi nhập
+	File not found	Không tìm thấy tệp
+	A dependency is missing	Thiếu một phụ thuộc
+	Path not allowed	Đường dẫn không được phép
+	Cannot be read	Không đọc được
+	missing	thiếu
+	The 3D asset was removed.	Đã xóa tài nguyên 3D.
+	The 3D asset was imported.	Đã nhập tài nguyên 3D.
+	Clip Black	Cắt đen
+	Clip White	Cắt trắng
+	Foreground Level	Mức tiền cảnh
+	Foreground Recovery	Khôi phục tiền cảnh
+	Spill Compensation	Bù tràn màu
+	Translucent Screen Key	Khóa màn hình bán trong suốt
+	Proxy and Preview	Proxy và xem trước
+	Transcoding	Chuyển mã
+	New projects start with proxy creation on import	Dự án mới tạo proxy khi nhập
+	Proxy preset	Cài đặt sẵn proxy
+	Make proxies only of clips wider than	Chỉ tạo proxy cho clip rộng hơn
+	Proxy folder	Thư mục proxy
+	Look for the proxies a camera wrote when importing	Khi nhập, tìm proxy do máy quay ghi
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Thư mục trống nghĩa là thư mục Proxies cạnh phương tiện. Công tắc bật proxy nằm ở trang Phương tiện. Các dự án hiện có giữ nguyên cài đặt nhập liệu.
+	Transcode preset	Cài đặt sẵn chuyển mã
+	Offer a transcode for files only a supplementary backend opens	Đề nghị chuyển mã cho tệp chỉ một backend bổ sung mở được
+	Use the transcoded file in the project (the original stays on disk)	Dùng tệp đã chuyển mã trong dự án (bản gốc vẫn ở trên đĩa)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 không bao giờ tự chuyển mã: đề nghị chỉ là một dòng bạn có thể bỏ qua.
+	Transcode…	Chuyển mã…
+	Interface	Giao diện
+	Simple	Đơn giản
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Đơn giản chỉ hiện bảng Dự án, các màn hình và dòng thời gian; các bảng khác vẫn nằm trong menu Cửa sổ, và mọi menu, lệnh hoạt động như ở chế độ Đầy đủ.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: tệp ở trên là mắt trái, mắt phải là một tệp thứ hai
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Kênh âm thanh
+	Choose the film folder, the projector certificate and the KDM folder.	Chọn thư mục phim, chứng chỉ máy chiếu và thư mục KDM.
+	Choose the location and the film name.	Chọn vị trí và tên phim.
+	Choose the right-eye file.	Chọn tệp mắt phải.
+	Choose the video file.	Chọn tệp video.
+	Cinema	Rạp chiếu phim
+	Create KDM	Tạo KDM
+	Create KDM…	Tạo KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Bộ máy DCP
+	DCP made: {path}	Đã tạo DCP: {path}
+	DCP standard	Chuẩn DCP
+	DCP with DCP-o-matic	DCP bằng DCP-o-matic
+	DCP with DCP-o-matic…	DCP bằng DCP-o-matic…
+	DCP-o-matic film folder	Thư mục phim DCP-o-matic
+	DCP-o-matic status is not known yet.	Chưa biết trạng thái của DCP-o-matic.
+	Disk space needed: about {size} (intermediate master and DCP)	Dung lượng đĩa cần: khoảng {size} (bản master trung gian và DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Mã hóa DCP (cần KDM để phát)
+	Film name	Tên phim
+	Formulation	Công thức
+	Frame rate	Tốc độ khung hình
+	From the content	Từ nội dung
+	Interop is the older packaging some cinema servers still need	Interop là kiểu đóng gói cũ mà một số máy chủ rạp chiếu vẫn cần
+	KDM folder	Thư mục KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Hãy giữ thư mục phim DCP-o-matic: khóa nội dung chỉ có ở đó và mọi KDM đều được tạo từ đó.
+	Looked in: {dir}	Đã tìm trong: {dir}
+	Make DCP	Tạo DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Không đủ dung lượng đĩa cho bản master trung gian và DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Tùy chọn: .srt, .ssa, .ass hoặc phụ đề DCP .xml
+	Optional: certificate files, separated by ;	Tùy chọn: các tệp chứng chỉ, phân tách bằng ;
+	Projector certificate	Chứng chỉ máy chiếu
+	Publish	Xuất bản
+	Right eye	Mắt phải
+	Starting DCP-o-matic…	Đang khởi động DCP-o-matic…
+	The DCP is made by DCP-o-matic	DCP do DCP-o-matic tạo
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	DCP-o-matic đi kèm CFA4 không có công cụ KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	DCP-o-matic đi kèm CFA4 bị thiếu hoặc hỏng.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Khóa nội dung nằm lại trong thư mục phim; CFA4 không bao giờ sao chép hay hiển thị chúng.
+	The engine did not start a job.	Bộ máy đã không bắt đầu tác vụ.
+	The film name; the DCP folder gets its ISDCF name	Tên phim; thư mục DCP nhận tên ISDCF của nó
+	This engine has no DCP-o-matic support.	Bộ máy này không hỗ trợ DCP-o-matic.
+	Trusted devices	Thiết bị tin cậy
+	Turn off forensic marking of the picture	Tắt đánh dấu pháp y cho hình ảnh
+	Turn off forensic marking of the sound	Tắt đánh dấu pháp y cho âm thanh
+	Valid for	Có hiệu lực trong
+	Valid from	Có hiệu lực từ
+	Valid from now	Có hiệu lực từ bây giờ
+	Video bit rate	Tốc độ bit video
+	Video file	Tệp video
+	Video files	Tệp video
+	hours	giờ
+	not enough	không đủ
+	weeks	tuần
+	years	năm
+	{count} KDMs made	Đã tạo {count} KDM
+	Cinema screen	Phòng chiếu
+	The 3D asset was relinked.	Đã liên kết lại tài nguyên 3D.
+	All files are as imported.	Mọi tệp đều như khi nhập.
+	Some files changed or are missing.	Một số tệp đã thay đổi hoặc bị thiếu.
+	Files the asset needs:	Các tệp mà tài nguyên cần:
+	Not carried over from the file:	Không được mang từ tệp sang:
+	A: external EXR exchange	A: trao đổi EXR bên ngoài
+	B: native import	B: nhập gốc
+	H.264 (full size)	H.264 (kích thước đầy đủ)
+	H.264, ¼ size	H.264, kích thước ¼
+	H.264, ½ size	H.264, kích thước ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (kích thước đầy đủ)
+	ProRes 422 LT (full size)	ProRes 422 LT (kích thước đầy đủ)
+	ProRes 422 LT, ½ size	ProRes 422 LT, kích thước ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, kích thước ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, kích thước ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Hành động
+	Add Genre…	Thêm thể loại…
+	Add…	Thêm…
+	All genres	Mọi thể loại
+	All kinds	Mọi loại
+	Animated Text	Chữ chuyển động
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Duyệt mẫu danh đề và mẫu đồ họa theo loại và thể loại, kèm hình của từng mẫu
+	Cast Introductions	Giới thiệu nhân vật
+	Chapter Titles	Tiêu đề chương
+	Classic Credits	Danh đề cổ điển
+	Comedy	Hài
+	Credits template (*.cfa4credtpl)	Mẫu danh đề (*.cfa4credtpl)
+	Dance	Phim vũ đạo
+	Documentary	Tài liệu
+	Documentary Titles	Tiêu đề phim tài liệu
+	Drama	Chính kịch
+	Everywhere	Mọi nơi
+	Family and Children	Gia đình và thiếu nhi
+	Fantasy	Giả tưởng
+	Film Endings	Kết phim
+	Film Openings	Mở đầu phim
+	Genre	Thể loại
+	Genres	Thể loại
+	Genres: {genres}	Thể loại: {genres}
+	Genres…	Thể loại…
+	Graphics template (*.fcgt)	Mẫu đồ họa (*.fcgt)
+	Graphics templates inside: {names}	Mẫu đồ họa đi kèm: {names}
+	Graphics templates too	Cả mẫu đồ họa
+	Hide	Ẩn
+	Historical and Costume	Lịch sử và cổ trang
+	Horror	Kinh dị
+	Live Show and Broadcast	Chương trình trực tiếp và phát sóng
+	Made for	Dành cho
+	Made for: {kinds}	Dành cho: {kinds}
+	Music and Musical	Âm nhạc và nhạc kịch
+	My templates	Mẫu của tôi
+	Name of the genre:	Tên thể loại:
+	News	Tin tức
+	No template matches.	Không có mẫu phù hợp.
+	Parody	Nhại
+	Reality Show	Truyền hình thực tế
+	Rename Genre…	Đổi tên thể loại…
+	Rolling Credits	Danh đề cuộn
+	Romance	Lãng mạn
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Lưu bản sao với tên mới, kèm loại và thể loại; mẫu có sẵn giữ nguyên
+	Save as…	Lưu thành…
+	Save in	Lưu vào
+	Science Fiction	Khoa học viễn tưởng
+	Short and Festival Film	Phim ngắn và phim liên hoan
+	Show and Broadcast Graphics	Đồ họa chương trình và phát sóng
+	Templates…	Mẫu…
+	This project	Dự án này
+	Thriller and Crime	Giật gân và hình sự
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Dùng mẫu này trong cửa sổ Danh đề (mẫu đồ họa được đặt tại đầu phát)
+	War	Chiến tranh
+	Western	Viễn Tây
+	{name} (graphics template)	{name} (mẫu đồ họa)
+	{name} (hidden)	{name} (đã ẩn)
+	Edge Contrast	Độ tương phản cạnh
+	Matte Refine	Tinh chỉnh matte
+	Refine Amount	Mức tinh chỉnh
+	Refine Detail	Chi tiết tinh chỉnh
+	Refine Radius	Bán kính tinh chỉnh
+# F10-C18: text warp and glow
+	Arc	Vòng cung
+	Glow Blur	Làm mờ phát sáng
+	Glow Opacity	Độ mờ đục phát sáng
+	Glow Size	Kích thước phát sáng
+	Perspective Distance	Khoảng cách phối cảnh
+	Perspective Tilt	Độ nghiêng phối cảnh
+	Perspective Turn	Độ xoay phối cảnh
+	Text Warp	Uốn cong văn bản
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Thư mục Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chương lấy từ các điểm đánh dấu Chương của chuỗi
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Tinh chỉnh chất lượng
+	Lookahead	Lookahead
+	Unidirectional B-frames	B-frame một chiều
+	High quality	Chất lượng cao
+	Ultra high quality	Chất lượng siêu cao
+	Headphone monitor	Giám sát tai nghe
+	Monitor	Giám sát
+	Speakers (stereo)	Loa (âm thanh nổi)
+	Headphones (binaural)	Tai nghe (nhị phân)
+	HRTF set (builtin or a .maudhrtf file)	Bộ HRTF (tích hợp hoặc tệp .maudhrtf)
+	Room	Phòng
+	LFE level cut	Giảm LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Dưới lên trên
+	From Center	Từ giữa
+	Invert Mask	Đảo mặt nạ
+	Mask and Reveal	Mặt nạ và hiện dần
+	Mask with Layer	Tạo mặt nạ bằng lớp
+	Reveal	Hiện dần
+	Reveal Progress	Tiến trình hiện dần
+	Reveal Softness	Độ mềm hiện dần
+	Right to Left	Phải sang trái
+	Top to Bottom	Trên xuống dưới
+	Expr	Biểu thức
+	Save Expression	Lưu biểu thức
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(tắt)
+	All mice	Tất cả chuột
+	Calibrate left/right	Hiệu chỉnh trái/phải
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Hiệu chỉnh: nhấn nút trái, rồi nút phải trên chuột đã chọn, sau đó nhấn Dừng.
+	Evdev devices	Thiết bị evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev chỉ đọc các thiết bị được bật ở đây, và chỉ khi một cửa sổ CFA4 đang hoạt động.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak không có quyền truy cập thiết bị nhập: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 trở lên).
+	Left/right swap	Đổi trái/phải
+	Middle-button emulation is on for this mouse.	Giả lập nút giữa đang bật cho chuột này.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Không có quyền đọc thiết bị này: cài quy tắc udev của CFA4 (uaccess) rồi cắm lại thiết bị.
+	Not swapped	Không đổi
+	Old single-device setting (read-only): {device}	Thiết lập cũ một thiết bị (chỉ đọc): {device}
+	Refresh devices	Làm mới thiết bị
+	Swapped	Đã đổi
+	Take over	Tiếp nhận
+	The device list is not available.	Danh sách thiết bị không khả dụng.
+	The same device in another port? It was {device}.	Cùng thiết bị ở cổng khác? Trước đây là {device}.
+	The two paths would give different roles.	Hai đường sẽ cho vai trò khác nhau.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Thiết bị này cũng tự báo là bàn phím và có thể gửi phím bấm. CFA4 chỉ xử lý các mã nút đã học, nhưng quyền hệ thống áp dụng cho toàn bộ thiết bị.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Hai chuột đang cắm ghép cùng nút Qt {code}; trong một cửa sổ không thể phân biệt bản sao Qt của chúng.
+	keyboard interface	giao diện bàn phím
+	mouse	chuột
+	unplugged	đã rút
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Không có khung hình chính dưới con trỏ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Không có gì để nhảy tới dưới con trỏ
+	No effect under the pointer	Không có hiệu ứng dưới con trỏ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Không có mục dự án dưới con trỏ
+# F10-C18c: character animation
+	Animate	Tạo chuyển động
+	Backward	Ngược lại
+	Character Animation	Hoạt ảnh ký tự
+	Forward	Tiến tới
+	Letters	Chữ cái
+	Lines	Dòng
+	Overlap	Chồng lấn
+	Start Offset	Độ lệch ban đầu
+	Start Opacity	Độ mờ đục ban đầu
+	Start Rotation	Góc xoay ban đầu
+	Start Scale	Tỉ lệ ban đầu
+	Words	Từ
+	Binaural stereo (for headphones)	Âm thanh nổi nhị phân (cho tai nghe)
+	Quick Clip	Clip nhanh
+	QuickClip	Clip nhanh
+	Open in Quick Clip	Mở trong Clip nhanh
+	Open in Quick Mode	Mở ở chế độ nhanh
+	Open in Full Editor	Mở trong trình chỉnh sửa đầy đủ
+	Drag video files here, or click Open	Kéo tệp video vào đây hoặc bấm Mở
+	Cut at Playhead	Cắt tại đầu phát
+	Move Earlier	Chuyển lên trước
+	Move Later	Chuyển ra sau
+	Check and Export…	Kiểm tra và xuất…
+	Comes in a later version of the quick mode	Sẽ có trong phiên bản sau của chế độ nhanh
+	No problems found.	Không tìm thấy vấn đề.
+	{count} problems marked on the timeline.	Đã đánh dấu {count} vấn đề trên dòng thời gian.
+	No quick clip yet	Chưa có clip nhanh
+	Move the playhead over a clip to cut it	Đưa đầu phát lên một clip để cắt
+	Some files were not imported: {errors}	Một số tệp không được nhập: {errors}

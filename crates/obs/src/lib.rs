@@ -33,6 +33,7 @@ pub use cfa4_io_core::ptp;
 pub mod ring;
 pub mod scene;
 pub mod software;
+pub mod sources;
 
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
@@ -215,6 +216,45 @@ pub trait StudioBackend: Send {
     /// Replaces the picture of layer `index` of the shown scene (a feed's new frame, S1b). The
     /// picture has the layer's size; an index the scene does not have is ignored.
     fn update_layer(&mut self, index: usize, picture: &scene::Picture) -> Result<()>;
+    /// Starts, keeps and stops the sound sources of the shown scene (S2b) so they are `audio`:
+    /// a source that is unchanged keeps running (no gap in its sound), one that is gone stops.
+    /// Returns the state of each source that is new or changed. The default says that the
+    /// backend cannot capture.
+    fn set_audio(&mut self, audio: &[sources::AudioRef]) -> Vec<sources::SourceEvent> {
+        audio
+            .iter()
+            .map(|a| sources::SourceEvent::Status {
+                id: a.id,
+                state: sources::SourceState::Error,
+                message: format!("the {} backend cannot capture sound; start the host with the libobs backend", self.name()),
+            })
+            .collect()
+    }
+    /// Starts, keeps and stops the cameras of `scene` (S2c), after [`StudioBackend::set_scene`]
+    /// showed it: a camera that is unchanged keeps running. Returns the state of each camera that
+    /// is new or changed. The default says that the backend cannot capture.
+    fn set_cameras(&mut self, scene: &scene::LoadedScene) -> Vec<sources::SourceEvent> {
+        scene
+            .layers
+            .iter()
+            .filter_map(|l| l.camera.as_ref())
+            .map(|c| sources::SourceEvent::Status {
+                id: c.id,
+                state: sources::SourceState::Error,
+                message: format!("the {} backend cannot capture a camera; start the host with the libobs backend", self.name()),
+            })
+            .collect()
+    }
+    /// What the capture sources report since the last call: levels (at most every 50 ms per
+    /// source) and changes of state (a device that went or came back).
+    fn poll_sources(&mut self) -> Vec<sources::SourceEvent> {
+        Vec::new()
+    }
+    /// The capture devices of `kind` the sound server offers now.
+    fn list_devices(&mut self, kind: sources::DeviceKind) -> Result<Vec<sources::Device>> {
+        let _ = kind;
+        Err(StudioError::Unavailable(format!("the {} backend cannot list capture devices", self.name())))
+    }
     /// Waits up to `timeout` for the next program frame. `Ok(None)` when none arrived in time.
     fn next_frame(&mut self, timeout: Duration) -> Result<Option<Frame>>;
     /// Stops the backend and frees what it holds. Called once; also done on drop.

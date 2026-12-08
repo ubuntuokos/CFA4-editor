@@ -18,6 +18,10 @@
 # dissolve = dissolução, scopes = escopos, highlights = realces, offline = offline, legacy = legado,
 # preferences = Preferências, settings = configurações.
 
+	Inner/Outer Matte	Matte interno/externo
+	Inner Matte	Matte interno
+	Outer Matte	Matte externo
+	Sample Radius	Raio da amostra
 	About CFA4	Sobre o CFA4
 	Add Audio Submix Track	Adicionar faixa de submixagem de áudio
 	Add Caption at Playhead	Adicionar legenda no cursor de reprodução
@@ -5211,6 +5215,8 @@
 	{count} segments written and verified	Segmentos gravados e verificados: {count}
 	{count} subclips made from the segments	Subclipes criados a partir dos segmentos: {count}
 	{name} ({frames} frames)	{name} ({frames} quadros)
+	Difference Matte	Matte de diferença
+	Clean Plate	Plano limpo
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, estéreo, DSD de 1 bit a 2,8224 MHz (taxa do SACD)
@@ -5278,3 +5284,588 @@
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receitas
+	Opening	Abertura
+	Outro	Encerramento
+	Transition	Transição
+	Typography	Tipografia
+	Camera	Câmera
+	Rhythm	Ritmo
+	Interaction	Interação
+	UI entrance	Entrada da interface
+	Data	Dados
+	Position X	Posição X
+	Position Y	Posição Y
+	Scale width	Largura da escala
+	Scale height	Altura da escala
+	Draft	Rascunho
+	In review	Em revisão
+	Approved	Aprovado
+	Nothing to preview	Nada para pré-visualizar
+	No recipe folder	Nenhuma pasta de receitas
+	Open folder…	Abrir pasta…
+	Search recipes	Pesquisar receitas
+	Apply to selected clips	Aplicar aos clipes selecionados
+	{n} recipes loaded.	{n} receitas carregadas.
+	{n} files were refused (first: {file}: {code}).	{n} arquivos foram recusados (primeiro: {file}: {code}).
+	All categories	Todas as categorias
+	All tags	Todas as etiquetas
+	{shown} of {total} recipes	{shown} de {total} receitas
+	Select a recipe	Selecione uma receita
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Esta receita anima {n} clipes nesta ordem: {names}. Selecione essa quantidade de clipes.
+	The source text is valid; this is its preview. Apply uses the library recipe.	O texto-fonte é válido; esta é a sua pré-visualização. Aplicar usa a receita da biblioteca.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Configurações do sistema (root)
+	System Settings (root)…	Configurações do sistema (root)…
+	GPU access	Acesso à GPU
+	VA-API drivers	Drivers VA-API
+	NPU driver	Driver da NPU
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Se você consegue abrir todos os nós de dispositivo de GPU e NPU. A correção adiciona você ao grupo que falta (render, video); depois saia e entre de novo na sessão.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	O driver de decodificação de vídeo por hardware das GPUs Intel e AMD (pacotes do Ubuntu). Não é necessário na NVIDIA, que decodifica com NVDEC.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Se o módulo do kernel e o firmware da NPU estão presentes. Só verificação: o CFA4 mostra o que instalar.
+	Not needed	Não necessário
+	Waiting for logout	Aguardando sair da sessão
+	Undo: {command}	Desfazer: {command}
+	The engine sent no plan.	O mecanismo não enviou nenhum plano.
+	Plan failed: {error}	O plano falhou: {error}
+	Waiting for the administrator password…	Aguardando a senha de administrador…
+	Done.	Concluído.
+	Log out and in again for the change to take effect.	Saia e entre de novo na sessão para a alteração valer.
+	Cancelled: nothing was changed.	Cancelado: nada foi alterado.
+	Failed: {error}	Falhou: {error}
+	Rolled back: {steps}	Revertido: {steps}
+	unknown error	erro desconhecido
+	The actions here ask for an administrator password and change the system outside CFA4.	As ações aqui pedem uma senha de administrador e alteram o sistema fora do CFA4.
+	Check All	Verificar tudo
+	Check failed: {error}	A verificação falhou: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Esta compilação não pode fazer alterações (falta: {missing}). As verificações continuam funcionando.
+	Components	Componentes
+	Log	Registro
+	No system change was made by CFA4 yet.	O CFA4 ainda não alterou o sistema.
+	State: {state}	Estado: {state}
+	Plan…	Plano…
+	Run Undo…	Executar desfazer…
+	Apply…	Aplicar…
+	Undo…	Desfazer…
+	Undo plan	Plano de desfazer
+	Plan	Plano
+	Nothing to do.	Nada a fazer.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Uma GPU ou NPU precisa de um grupo ou driver: abrir Configurações do sistema (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Instale o driver VA-API ou corrija o acesso à GPU: Configurações do sistema (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Uma GPU ou NPU não pode ser aberta: falta participar de um grupo (Configurações do sistema (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	O CFA4 não instala drivers de fabricantes de GPU. A participação em grupos e o driver VA-API são corrigidos em Configurações do sistema (root).
+	CPU	CPU
+	Decoded frames: {budget}	Quadros decodificados: {budget}
+	Diagnostics	Diagnóstico
+	Drivers	Drivers
+	Every job runs here	Todo trabalho roda aqui
+	Hardware Overview…	Visão geral do hardware…
+	Kernel driver: {driver}	Driver do kernel: {driver}
+	Log out and in again for the GPU group to take effect.	Saia e entre de novo na sessão para o grupo da GPU valer.
+	No GPU or NPU: everything runs on the CPU.	Sem GPU nem NPU: tudo roda na CPU.
+	No audio output: playback is silent.	Sem saída de áudio: a reprodução fica muda.
+	No component.	Nenhum componente.
+	No control surface connected.	Nenhuma superfície de controle conectada.
+	No device found.	Nenhum dispositivo encontrado.
+	No hardware decoder ({reason}).	Sem decodificador por hardware ({reason}).
+	No kernel driver is bound to this device.	Nenhum driver do kernel está vinculado a este dispositivo.
+	Nothing to report.	Nada a relatar.
+	Open…	Abrir…
+	Overview	Visão geral
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Somente leitura: o estado do hardware desta máquina num relance. Cada linha abre sua própria página.
+	Software decoding only	Somente decodificação por software
+	The processor	O processador
+	{count} device(s) connected	{count} dispositivo(s) conectado(s)
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} saída(s), {inputs} entrada(s)
+	no driver	sem driver
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 pixel do monitor = {n} pixel(s) da tela
+	Auto-save	Salvamento automático
+	CFA4 keeps none of its files here.	O CFA4 não guarda nenhum de seus arquivos aqui.
+	CFA4 warns below {size} free.	O CFA4 avisa abaixo de {size} livres.
+	CFA4's own display settings are on the Color page.	As configurações de exibição próprias do CFA4 ficam na página Cor.
+	Color management	Gerenciamento de cores
+	Display {n}	Tela {n}
+	Displays	Telas
+	Displays…	Telas…
+	File system	Sistema de arquivos
+	Free	Livre
+	Full-screen playback	Reprodução em tela cheia
+	Low on space: {free} free on {root}.	Pouco espaço: {free} livres em {root}.
+	Manufacturer	Fabricante
+	Media cache	Cache de mídia
+	Media cache database	Banco de dados do cache de mídia
+	Monitor pixels	Pixels do monitor
+	Mount point	Ponto de montagem
+	No file system found.	Nenhum sistema de arquivos encontrado.
+	Not known	Desconhecido
+	Open project	Projeto aberto
+	Physical size	Tamanho físico
+	Pixel density	Densidade de pixels
+	Primary	Principal
+	Read-only	Somente leitura
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Somente leitura: as telas informadas pelo sistema. O CFA4 não altera nenhuma configuração de exibição aqui.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Somente leitura: os sistemas de arquivos montados e onde o CFA4 guarda seus arquivos. O CFA4 não altera nada nos discos aqui.
+	Reading the displays failed: {error}	Falha ao ler as telas: {error}
+	Reading the mounted file systems failed: {error}	Falha ao ler os sistemas de arquivos montados: {error}
+	Refresh rate	Taxa de atualização
+	Resolution	Resolução
+	Serial number	Número de série
+	Smaller than {w} × {h}	Menor que {w} × {h}
+	Storage Devices	Dispositivos de armazenamento
+	Storage Devices…	Dispositivos de armazenamento…
+	Suitable	Adequada
+	The display is gone.	A tela não está mais conectada.
+	The file system is gone.	O sistema de arquivos não está mais montado.
+	The media cache disk is read-only.	O disco do cache de mídia é somente leitura.
+	The system reports no display.	O sistema não informa nenhuma tela.
+	This file system is read-only: CFA4 cannot write its files here.	Este sistema de arquivos é somente leitura: o CFA4 não pode gravar seus arquivos aqui.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Onde fica o cache de mídia e quanto ele pode crescer é definido na página Cache de mídia.
+	read-only	somente leitura
+	{count} display(s) found	{count} tela(s) encontrada(s)
+	{count} display(s), primary: {name}	{count} tela(s), principal: {name}
+	{count} file system(s)	{count} sistema(s) de arquivos
+	{count} file system(s) found	{count} sistema(s) de arquivos encontrado(s)
+	{free} free on the media cache disk	{free} livres no disco do cache de mídia
+	{size} free	{size} livres
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: a tela em que a janela está. Uma tela não conectada conta como Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB ou {percent} % do disco, o que for maior.
+	Full-screen playback display:	Tela para reprodução em tela cheia:
+	Warn when free space is below:	Avisar quando o espaço livre for menor que:
+	{name} (not connected)	{name} (não conectada)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Traseira
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	O CFA4 ainda não grava a partir de câmeras: a gravação virá com o Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	O CFA4 não importa nada sozinho: escolha os clipes no Navegador de mídia.
+	Camera clips (CLIP)	Clipes de câmera (CLIP)
+	Camera folders	Pastas de câmera
+	Cameras & Card Readers	Câmeras e leitores de cartão
+	Cameras & Card Readers…	Câmeras e leitores de cartão…
+	External	Externa
+	Front	Frontal
+	No camera, capture card or camera card found.	Nenhuma câmera, placa de captura ou cartão de câmera encontrado.
+	Open in Media Browser	Abrir no Navegador de mídia
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Câmera de foto e vídeo (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Somente leitura: as câmeras e placas de captura informadas pelo sistema e os cartões de câmera conectados. O CFA4 não abre nenhuma câmera aqui.
+	Reading the cameras failed: {error}	Falha ao ler as câmeras: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	O dispositivo não está mais conectado.
+	The system reports no format.	O sistema não informa nenhum formato.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} câmera(s), {cards} cartão(ões) de câmera
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} câmera(s), {cards} cartão(ões) de câmera encontrado(s)
+	{cards} camera card(s) found	{cards} cartão(ões) de câmera encontrado(s)
+	{count} clip or photo file(s), {size}	{count} arquivo(s) de clipe ou foto, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Aerógrafo
+	Buttons	Botões
+	Drawing Tablets	Mesas digitalizadoras
+	Drawing Tablets…	Mesas digitalizadoras…
+	Eraser	Borracha
+	Hover	Flutuação
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	Dispositivos MIDI e de controle
+	MIDI & Control Devices…	Dispositivos MIDI e de controle…
+	MIDI Timecode input	Entrada de timecode MIDI
+	MIDI Timecode output	Saída de timecode MIDI
+	MIDI controller	Controlador MIDI
+	No MIDI or control device found.	Nenhum dispositivo MIDI ou de controle encontrado.
+	No drawing tablet found.	Nenhuma mesa digitalizadora encontrada.
+	Pen	Caneta
+	Pressure	Pressão
+	Puck (tablet mouse)	Puck (mouse da mesa)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Somente leitura: os controladores MIDI, dispositivos jog/shuttle e portas de timecode MIDI encontrados pelo CFA4. Eles são configurados nas páginas Superfícies de controle e Sincronização de timecode.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Somente leitura: as canetas, aerógrafos e pucks informados pelo sistema. No Wayland, às vezes uma mesa só aparece depois que a caneta a toca pela primeira vez.
+	Reading the input devices failed: {error}	Falha ao ler os dispositivos de entrada: {error}
+	Receives	Recebe
+	Seat	Assento
+	Sends	Envia
+	System ID	ID do sistema
+	Tangential pressure	Pressão tangencial
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A curva de pressão e os botões da caneta são configurações do sistema. Nenhum recurso do CFA4 usa caneta ainda, então não há nada a configurar aqui.
+	This device is set up on its own page.	Este dispositivo é configurado na própria página.
+	Tilt (X/Y)	Inclinação (X/Y)
+	Timecode Sync…	Sincronização de timecode…
+	USB ID	ID USB
+	{count} control device(s) found	{count} dispositivo(s) de controle encontrado(s)
+	{count} tablet device(s)	{count} dispositivo(s) de mesa
+	{count} tablet device(s) found	{count} dispositivo(s) de mesa encontrado(s)
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Cartão de câmera inserido: {name}
+	Nothing	Nada
+	Notify	Notificar
+	Open the Media Browser	Abrir o navegador de mídia
+	When a camera card is inserted:	Quando um cartão de câmera for inserido:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Disponível como arquivos
+	No access	Sem acesso
+	No access to {name}	Sem acesso a {name}
+	Product	Produto
+	Protocol	Protocolo
+	Reading the USB devices failed: {error}	Falha ao ler os dispositivos USB: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	O sistema não o montou como arquivos; em ambientes baseados no GNOME, abrir o gerenciador de arquivos o monta.
+	USB camera / phone (PTP/MTP)	Câmera / telefone USB (PTP/MTP)
+	USB device {id}	Dispositivo USB {id}
+	USB ids	IDs USB
+	User access	Acesso do usuário
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Você não tem acesso a {node}. A regra udev que o concede vem com o pacote {package} da distribuição; depois de instalá-lo, desconecte o dispositivo e conecte-o novamente.
+	{count} USB camera(s) or phone(s) found	{count} câmera(s) ou telefone(s) USB encontrados
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Com base em relatos de usuários, não em uma medição desta placa específica.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	O CFA4 não instala isto. É um módulo de kernel GPL-2.0-only, somente para NVIDIA, que altera a inicialização.
+	Experimental	Experimental
+	GPU Unlock (information)	GPU Unlock (informação)
+	GPU Unlock datasheet on System Settings (root)…	Ficha do GPU Unlock em Configurações do sistema (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Bloqueado por hardware
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	GPU de notebook: o desbloqueio pode se perder quando o computador desliga a GPU em repouso.
+	NVIDIA GPU	GPU NVIDIA
+	No NVIDIA GPU found.	Nenhuma GPU NVIDIA encontrada.
+	Not supported	Sem suporte
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Não está em nenhuma lista do projeto original. Placas profissionais (série RTX A, data center) já funcionam com taxa tensorial total: não há nada a desbloquear.
+	Partly works, not installable	Funciona em parte, não instalável
+	Reported	Relatado
+	Snapshot of {date}: {sources}	Retrato de {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Fonte: {project} {version}, commit {commit}, licença {license}
+	The module accepts this card, but there is no measurement or report.	O módulo aceita esta placa, mas não há medição nem relato.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	O projeto original só permite com sua própria chave ({switch}) e o endereço PCI exato da placa.
+	The upstream measured this exact card, stock and unlocked.	O projeto original mediu exatamente esta placa, de fábrica e desbloqueada.
+	Untested	Não testado
+	Upstream installation guides:	Guias de instalação do projeto original:
+	Upstream measurement	Medição do projeto original
+	Watch list (not installable):	Lista de observação (não instalável):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Configuração de canais
+	Default Input {name} is not connected: recording from the system default.	A entrada padrão {name} não está conectada: gravando pelo padrão do sistema.
+	Input	Entrada
+	Input level: peak {peak}, RMS {rms}	Nível de entrada: pico {peak}, RMS {rms}
+	Last detected: {time}	Última detecção: {time}
+	Measuring {name} for 3 seconds…	Medindo {name} por 3 segundos…
+	More than two output channels	Mais de dois canais de saída
+	No audio device found: playback is silent.	Nenhum dispositivo de áudio encontrado: a reprodução está muda.
+	No connected device to test.	Nenhum dispositivo conectado para testar.
+	None found	Nenhum encontrado
+	Not connected now. The setting is kept; the system default plays until it is back.	Não conectado agora. A configuração é mantida; o padrão do sistema toca até que ele volte.
+	Playback at 48 kHz, stereo, float	Reprodução a 48 kHz, estéreo, ponto flutuante
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	A reprodução segue a taxa de amostragem da mídia; o buffer segue o servidor de som.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Tom de 1 kHz a −18 dBFS em {name}: esquerdo na saída {l}, depois direito na saída {r}.
+	Preferred format	Formato preferido
+	PulseAudio fallback (PipeWire cannot start here)	Alternativa PulseAudio (o PipeWire não pode iniciar aqui)
+	Reading the audio devices failed: {error}	Falha ao ler os dispositivos de áudio: {error}
+	Recording	Gravação
+	Sample formats	Formatos de amostra
+	Sample rate	Taxa de amostragem
+	Sound server: {server}	Servidor de som: {server}
+	Stop playback to test a device.	Pare a reprodução para testar um dispositivo.
+	Test Audio Device	Testar dispositivo de áudio
+	The device could not be opened.	Não foi possível abrir o dispositivo.
+	The device does not record float samples.	O dispositivo não grava amostras em ponto flutuante.
+	The device does not take 48 kHz float.	O dispositivo não aceita 48 kHz em ponto flutuante.
+	The test failed: {error}	O teste falhou: {error}
+	offline	desconectado
+	system default	padrão do sistema
+	used by CFA4	usado pelo CFA4
+	{name} is not connected: the system default is used.	{name} não está conectado: o padrão do sistema é usado.
+	{outputs} output(s), {inputs} input(s) found	{outputs} saída(s), {inputs} entrada(s) encontradas
+# CFA4-SETTINGS-HW-008 N
+	Available	Disponível
+	Compressed RAM (zram)	RAM comprimida (zram)
+	Could not be read	Não foi possível ler
+	Decoded frames held by CFA4	Quadros decodificados mantidos pelo CFA4
+	Memory limit (control group)	Limite de memória (grupo de controle)
+	Reading the memory failed: {error}	Falha ao ler a memória: {error}
+	System memory	Memória do sistema
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	O cache de quadros ({budget}) é maior que o limite de memória do grupo de controle do CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	O cache de quadros ({budget}) é mais da metade da memória disponível ({available}).
+	Total	Total
+	{free} free of {total}	{free} livres de {total}
+	{stored} stored	{stored} armazenados
+	{total} RAM	{total} de RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} de RAM, {available} disponíveis; cache de quadros {budget}
+	{used} of {budget}	{used} de {budget}
+	3D Assets	Ativos 3D
+	3D Assets…	Ativos 3D…
+	3D Tools	Ferramentas 3D
+	Route:	Rota:
+	Check Files	Verificar arquivos
+	Relink…	Revincular…
+	Import 3D Asset	Importar ativo 3D
+	Relink 3D Asset	Revincular ativo 3D
+	Up to date	Atualizado
+	Changed since import	Alterado desde a importação
+	File not found	Arquivo não encontrado
+	A dependency is missing	Falta uma dependência
+	Path not allowed	Caminho não permitido
+	Cannot be read	Não é possível ler
+	missing	ausente
+	The 3D asset was removed.	O ativo 3D foi removido.
+	The 3D asset was imported.	O ativo 3D foi importado.
+	Clip Black	Cortar preto
+	Clip White	Cortar branco
+	Foreground Level	Nível do primeiro plano
+	Foreground Recovery	Recuperação do primeiro plano
+	Spill Compensation	Compensação de vazamento
+	Translucent Screen Key	Chave de tela translúcida
+	Proxy and Preview	Proxy e pré-visualização
+	Transcoding	Transcodificação
+	New projects start with proxy creation on import	Novos projetos criam proxies ao importar
+	Proxy preset	Predefinição de proxy
+	Make proxies only of clips wider than	Criar proxies só de clipes mais largos que
+	Proxy folder	Pasta de proxies
+	Look for the proxies a camera wrote when importing	Procurar os proxies gravados pela câmera ao importar
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Uma pasta vazia significa a pasta Proxies ao lado da mídia. A chave que liga os proxies fica na página Mídia. Projetos existentes mantêm suas configurações de ingestão.
+	Transcode preset	Predefinição de transcodificação
+	Offer a transcode for files only a supplementary backend opens	Oferecer transcodificação para arquivos que só um backend complementar abre
+	Use the transcoded file in the project (the original stays on disk)	Usar o arquivo transcodificado no projeto (o original continua no disco)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	O CFA4 nunca transcodifica sozinho: uma oferta é uma linha que você pode ignorar.
+	Transcode…	Transcodificar…
+	Interface	Interface
+	Simple	Simples
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Simples mostra só o painel Projeto, os monitores e a linha do tempo; os outros painéis ficam no menu Janela, e todos os menus e comandos funcionam como em Completa.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: o arquivo acima é o olho esquerdo; o olho direito é um segundo arquivo
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Canais de áudio
+	Choose the film folder, the projector certificate and the KDM folder.	Escolha a pasta do filme, o certificado do projetor e a pasta de KDM.
+	Choose the location and the film name.	Escolha o local e o nome do filme.
+	Choose the right-eye file.	Escolha o arquivo do olho direito.
+	Choose the video file.	Escolha o arquivo de vídeo.
+	Cinema	Cinema
+	Create KDM	Criar KDM
+	Create KDM…	Criar KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	Mecanismo DCP
+	DCP made: {path}	DCP criado: {path}
+	DCP standard	Padrão DCP
+	DCP with DCP-o-matic	DCP com DCP-o-matic
+	DCP with DCP-o-matic…	DCP com DCP-o-matic…
+	DCP-o-matic film folder	Pasta de filme do DCP-o-matic
+	DCP-o-matic status is not known yet.	O estado do DCP-o-matic ainda não é conhecido.
+	Disk space needed: about {size} (intermediate master and DCP)	Espaço em disco necessário: cerca de {size} (master intermediário e DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Criptografar o DCP (são necessários KDMs para reproduzi-lo)
+	Film name	Nome do filme
+	Formulation	Formulação
+	Frame rate	Taxa de quadros
+	From the content	Do conteúdo
+	Interop is the older packaging some cinema servers still need	Interop é a embalagem mais antiga de que alguns servidores de cinema ainda precisam
+	KDM folder	Pasta de KDM
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Mantenha a pasta de filme do DCP-o-matic: as chaves de conteúdo estão somente nela, e todo KDM é criado a partir dela.
+	Looked in: {dir}	Pesquisado em: {dir}
+	Make DCP	Criar DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Não há espaço em disco suficiente para o master intermediário e o DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Opcional: .srt, .ssa, .ass ou legendas DCP em .xml
+	Optional: certificate files, separated by ;	Opcional: arquivos de certificado, separados por ;
+	Projector certificate	Certificado do projetor
+	Publish	Publicar
+	Right eye	Olho direito
+	Starting DCP-o-matic…	Iniciando o DCP-o-matic…
+	The DCP is made by DCP-o-matic	O DCP é criado pelo DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	O DCP-o-matic que acompanha o CFA4 não tem ferramenta de KDM.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	O DCP-o-matic que acompanha o CFA4 está ausente ou danificado.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	As chaves de conteúdo ficam na pasta do filme; o CFA4 nunca as copia nem as mostra.
+	The engine did not start a job.	O mecanismo não iniciou um trabalho.
+	The film name; the DCP folder gets its ISDCF name	O nome do filme; a pasta do DCP recebe o nome ISDCF
+	This engine has no DCP-o-matic support.	Este mecanismo não oferece suporte ao DCP-o-matic.
+	Trusted devices	Dispositivos confiáveis
+	Turn off forensic marking of the picture	Desativar a marcação forense da imagem
+	Turn off forensic marking of the sound	Desativar a marcação forense do som
+	Valid for	Válido por
+	Valid from	Válido a partir de
+	Valid from now	Válido a partir de agora
+	Video bit rate	Taxa de bits do vídeo
+	Video file	Arquivo de vídeo
+	Video files	Arquivos de vídeo
+	hours	horas
+	not enough	insuficiente
+	weeks	semanas
+	years	anos
+	{count} KDMs made	{count} KDMs criados
+	Cinema screen	Sala de cinema
+	The 3D asset was relinked.	O ativo 3D foi revinculado.
+	All files are as imported.	Todos os arquivos estão como foram importados.
+	Some files changed or are missing.	Alguns arquivos mudaram ou estão ausentes.
+	Files the asset needs:	Arquivos de que o ativo precisa:
+	Not carried over from the file:	Não trazido do arquivo:
+	A: external EXR exchange	A: troca externa de EXR
+	B: native import	B: importação nativa
+	H.264 (full size)	H.264 (tamanho total)
+	H.264, ¼ size	H.264, tamanho ¼
+	H.264, ½ size	H.264, tamanho ½
+	ProRes 422 HQ (full size)	ProRes 422 HQ (tamanho total)
+	ProRes 422 LT (full size)	ProRes 422 LT (tamanho total)
+	ProRes 422 LT, ½ size	ProRes 422 LT, tamanho ½
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, tamanho ¼
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, tamanho ½
+# F10-C17: credits template browser (kinds, genres)
+	Action	Ação
+	Add Genre…	Adicionar gênero…
+	Add…	Adicionar…
+	All genres	Todos os gêneros
+	All kinds	Todos os tipos
+	Animated Text	Texto animado
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Navegar pelos modelos de créditos e de gráficos por tipo e gênero, com uma imagem de cada um
+	Cast Introductions	Apresentações de personagens
+	Chapter Titles	Títulos de capítulo
+	Classic Credits	Créditos clássicos
+	Comedy	Comédia
+	Credits template (*.cfa4credtpl)	Modelo de créditos (*.cfa4credtpl)
+	Dance	Dança
+	Documentary	Documentário
+	Documentary Titles	Títulos de documentário
+	Drama	Drama
+	Everywhere	Em todo lugar
+	Family and Children	Família e infantil
+	Fantasy	Fantasia
+	Film Endings	Finais de filme
+	Film Openings	Aberturas de filme
+	Genre	Gênero
+	Genres	Gêneros
+	Genres: {genres}	Gêneros: {genres}
+	Genres…	Gêneros…
+	Graphics template (*.fcgt)	Modelo de gráficos (*.fcgt)
+	Graphics templates inside: {names}	Modelos de gráficos incluídos: {names}
+	Graphics templates too	Modelos de gráficos também
+	Hide	Ocultar
+	Historical and Costume	Histórico e de época
+	Horror	Terror
+	Live Show and Broadcast	Programa ao vivo e transmissão
+	Made for	Feito para
+	Made for: {kinds}	Feito para: {kinds}
+	Music and Musical	Música e musical
+	My templates	Meus modelos
+	Name of the genre:	Nome do gênero:
+	News	Telejornal
+	No template matches.	Nenhum modelo corresponde.
+	Parody	Paródia
+	Reality Show	Reality show
+	Rename Genre…	Renomear gênero…
+	Rolling Credits	Créditos rolantes
+	Romance	Romance
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Salvar uma cópia com um novo nome, com seus tipos e gêneros; um modelo integrado permanece inalterado
+	Save as…	Salvar como…
+	Save in	Salvar em
+	Science Fiction	Ficção científica
+	Short and Festival Film	Curta-metragem e filme de festival
+	Show and Broadcast Graphics	Gráficos de programa e transmissão
+	Templates…	Modelos…
+	This project	Este projeto
+	Thriller and Crime	Suspense e policial
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Usar este modelo na janela Créditos (um modelo de gráficos é colocado na agulha de reprodução)
+	War	Guerra
+	Western	Faroeste
+	{name} (graphics template)	{name} (modelo de gráficos)
+	{name} (hidden)	{name} (oculto)
+	Edge Contrast	Contraste das bordas
+	Matte Refine	Refinar matte
+	Refine Amount	Quantidade de refinamento
+	Refine Detail	Detalhe do refinamento
+	Refine Radius	Raio do refinamento
+# F10-C18: text warp and glow
+	Arc	Arco
+	Glow Blur	Desfoque do brilho difuso
+	Glow Opacity	Opacidade do brilho difuso
+	Glow Size	Tamanho do brilho difuso
+	Perspective Distance	Distância da perspectiva
+	Perspective Tilt	Inclinação da perspectiva
+	Perspective Turn	Giro da perspectiva
+	Text Warp	Deformação do texto
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Pasta Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, capítulos a partir dos marcadores de capítulo da sequência
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Ajuste de qualidade
+	Lookahead	Lookahead
+	Unidirectional B-frames	Quadros B unidirecionais
+	High quality	Qualidade alta
+	Ultra high quality	Qualidade ultra alta
+	Headphone monitor	Monitor de fones de ouvido
+	Monitor	Monitor
+	Speakers (stereo)	Alto-falantes (estéreo)
+	Headphones (binaural)	Fones de ouvido (binaural)
+	HRTF set (builtin or a .maudhrtf file)	Conjunto HRTF (integrado ou um arquivo .maudhrtf)
+	Room	Sala
+	LFE level cut	Redução do LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	De baixo para cima
+	From Center	Do centro
+	Invert Mask	Inverter máscara
+	Mask and Reveal	Máscara e revelação
+	Mask with Layer	Mascarar com a camada
+	Reveal	Revelação
+	Reveal Progress	Progresso da revelação
+	Reveal Softness	Suavidade da revelação
+	Right to Left	Da direita para a esquerda
+	Top to Bottom	De cima para baixo
+	Expr	Expr.
+	Save Expression	Salvar expressão
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(desligado)
+	All mice	Todos os mouses
+	Calibrate left/right	Calibrar esquerda/direita
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibração: pressione o botão esquerdo e depois o direito no mouse selecionado; em seguida, Parar.
+	Evdev devices	Dispositivos evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	O evdev lê apenas os dispositivos ligados aqui, e só enquanto uma janela do CFA4 está ativa.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	O Flatpak não tem acesso aos dispositivos de entrada: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ou mais recente).
+	Left/right swap	Troca esquerda/direita
+	Middle-button emulation is on for this mouse.	A emulação do botão do meio está ligada neste mouse.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Sem permissão para ler este dispositivo: instale a regra udev do CFA4 (uaccess) e conecte-o de novo.
+	Not swapped	Sem troca
+	Old single-device setting (read-only): {device}	Configuração antiga de dispositivo único (somente leitura): {device}
+	Refresh devices	Atualizar dispositivos
+	Swapped	Trocado
+	Take over	Assumir
+	The device list is not available.	A lista de dispositivos não está disponível.
+	The same device in another port? It was {device}.	O mesmo dispositivo em outra porta? Era {device}.
+	The two paths would give different roles.	Os dois caminhos dariam funções diferentes.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Este dispositivo também se apresenta como teclado e pode enviar teclas. O CFA4 processa apenas os códigos de botão aprendidos, mas a permissão do sistema vale para o dispositivo inteiro.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dois mouses conectados pareiam o mesmo botão Qt {code}; numa mesma janela, a cópia Qt deles não pode ser distinguida.
+	keyboard interface	interface de teclado
+	mouse	mouse
+	unplugged	desconectado
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Nenhum quadro-chave sob o ponteiro
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Nada para onde pular sob o ponteiro
+	No effect under the pointer	Nenhum efeito sob o ponteiro
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Nenhum item do projeto sob o ponteiro
+# F10-C18c: character animation
+	Animate	Animar
+	Backward	Para trás
+	Character Animation	Animação de caracteres
+	Forward	Para frente
+	Letters	Letras
+	Lines	Linhas
+	Overlap	Sobreposição
+	Start Offset	Deslocamento inicial
+	Start Opacity	Opacidade inicial
+	Start Rotation	Rotação inicial
+	Start Scale	Escala inicial
+	Words	Palavras
+	Binaural stereo (for headphones)	Estéreo binaural (para fones de ouvido)
+	Quick Clip	Clipe rápido
+	QuickClip	Clipe rápido
+	Open in Quick Clip	Abrir no Clipe rápido
+	Open in Quick Mode	Abrir no modo rápido
+	Open in Full Editor	Abrir no editor completo
+	Drag video files here, or click Open	Arraste arquivos de vídeo para cá ou clique em Abrir
+	Cut at Playhead	Cortar no indicador de reprodução
+	Move Earlier	Mover para antes
+	Move Later	Mover para depois
+	Check and Export…	Verificar e exportar…
+	Comes in a later version of the quick mode	Disponível em uma versão futura do modo rápido
+	No problems found.	Nenhum problema encontrado.
+	{count} problems marked on the timeline.	{count} problemas marcados na linha do tempo.
+	No quick clip yet	Ainda não há clipe rápido
+	Move the playhead over a clip to cut it	Posicione o indicador de reprodução sobre um clipe para cortá-lo
+	Some files were not imported: {errors}	Alguns arquivos não foram importados: {errors}

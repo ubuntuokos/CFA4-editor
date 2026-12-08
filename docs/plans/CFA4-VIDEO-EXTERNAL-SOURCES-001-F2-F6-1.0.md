@@ -1,0 +1,60 @@
+# CFA4-VIDEO-EXTERNAL-SOURCES-001 – F2–F6 megvalósítási terv
+
+> **Állapot:** JÓVÁHAGYVA – végleges (F2–F6-1.0). Horváth István 2026-12-07-én 04:45-kor (Europe/Budapest) jóváhagyta: „F2–F6 megvalósítási terv jóváhagyom és véglegesítsd azután mehet a fejlesztés”. A tervezet 0.1 tartalma változatlan; csak ez az állapotsor, a 9. fejezet és a fájlnév változott.
+> **A jóváhagyás hatálya:** a tervre és a 2. fejezet sorrendjére szól. Az F2 szolgáltatóválasztása (K-1) **nincs eldöntve**, ezért az F2 csak az István által megnevezett szolgáltatókkal indul; az F6 a PG-4 kapujáig blokkolt.
+> **Miért van rá szükség:** István 2026-12-07-én az F2–F6 fázisokat engedélyezte („f2-f5 mehet”, „f6 is”). Az engedély a fázisok indítására szól. Az F1 mintájára (F1 terv, E-1–E-3) minden fázis kódja előtt van egy jóváhagyott, a valós tárolóállapotra írt terv, és a fő terv E-2 pontja kifejezetten előírja az F3 újraírását. Ez a fájl ezt a tervet adja; **amíg nem hagyod jóvá, kódot nem írok** (R1.2a).
+> **Forrás:** `docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md` (8. fejezet, 5. fejezet, 10. fejezet) és a tároló mai állapota (`main`, 2026-12-07). Amit nem néztem meg, azt „[ellenőrizendő]” jelöli.
+
+## 1. Ami már megvan (tények)
+- **F0** (#37) és **F1 terv** beolvasztva. **F1 kód: PR #172**, Ready for review, Gazda: #223; a blokkoló teljes validáció zöld volt, a `main`-nel kétszer is ütközött (render-leltár), mindkétszer beolvasztottam. **Amíg a #172 nincs a `main`-en, az F2-n kívül egyik fázis sem indulhat** (R1.5: új ág friss `main`-ből; nyitott PR ágára nem építek; az F4–F6 az F1 típusait használja).
+- **`cfa4-fetch` és `crates/fetch-client` (L3) létezik** (`apps/cfa4-fetch/src/main.rs` 309 sor, `crates/fetch-client/src/lib.rs` 409 sor, README: a motor nem nyit hálózatot, a letöltés `ureq`+rustls-szel csak a `cfa4-fetch`-ben, a `fetch` sandbox-profillal önlezárva; `Request`/`FileSpec`: https, méret, SHA-256). A fő terv 5.1–5.7 ezt még „új programnak” írja: ezért kell az F3 újraírása.
+- **`crates/sandbox`** (`linux.rs`, `profile.rs`, `probe.rs`) létezik; hogy a `fetch` profilt a `cfa4-fetch` ma már alkalmazza-e: [ellenőrizendő] (a fő terv szerint az F3 belépési kapuja).
+- **PG-4 belépési kapuja** (DATA-PG terv, 457. sor): „Qt 6 átállás és egui-eltávolítás kész (P2); PG-3 kész”. Az egui ma még a tárolóban van (CLAUDE.md), tehát **az F6 kapuja nem teljesül**.
+
+## 2. Javasolt sorrend és kapuk
+| Fázis | Mi | Kapu (fő terv 8. fejezet) | Ebben a tervben |
+|---|---|---|---|
+| F2 | Jogi kapu | F0 ✓ | Indítható most, kód nélkül; **a döntés a tiéd** (3. fejezet) |
+| F3 | `cfa4-fetch` bővítés, KDN-18-mag | F1 beolvasztva; SECURITY B-fázisok | Az újraírt terv a 4. fejezet; kód csak jóváhagyás után |
+| F4 | S0 Qt6-import (SRT/VTT/átirat/oEmbed-JSON fájlból) | F1 beolvasztva | 5. fejezet; hálózat nélkül, ezért ez az első kódos fázis |
+| F5 | S1 és engedélyes letöltés | F2 ≥1 leíróval, F3, F4 | 6. fejezet; **nulla leírónál nem indul** |
+| F6 | `mi.external_ref` | PG-4 kész | **Blokkolt**, 7. fejezet |
+
+Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → F4 kód → F3 kód → F2 döntések → F5 → (PG-4 után) F6. Az F2 a kód-fázisokkal párhuzamosan haladhat, mert nem kód.
+
+## 3. F2 – Jogi kapu (nem kód)
+- Szolgáltatónként (oEmbed-metaadat és/vagy letöltés) egy leíró jelölt, a fő terv 4.5 mezőivel: `tos_source`, `tos_date`, `tos_quote`, `tos_permits`, `legal_gate`, GDPR-értékelés (`author_name`, napló), licencszöveg.
+- **Én nem döntök jogi kérdésben.** Elvégezhetem az ÁSZF-szövegek begyűjtését és idézését (forrás, dátum, szó szerinti idézet), de a „megengedi-e” és a `legal_gate` bejegyzés a tulajdonosé. YouTube-letöltés nincs (1.3). A tiltólista (6. fejezet) és az S2-kizárás érvényes.
+- Kimenet: döntési bejegyzés szolgáltatónként; **nulla leíró is érvényes kimenet**, és az F5-öt akkor nem indítjuk.
+- **Kérdés (K-1):** melyik szolgáltatókat vizsgáljam meg elsőként? Javaslatom: a nyílt, kifejezetten oEmbed-et kínáló szolgáltatók közül kettőt-hármat, a te listád szerint; én nem nevezek meg olyat, amelynek az ÁSZF-jét nem olvastam el.
+
+## 4. F3 – újraírt terv (E-2)
+- **Cél:** a meglévő `cfa4-fetch`-et és `fetch-client`-et bővíteni, nem újat írni: szolgáltatóleíró-alapú host-engedélylista (5.2), három kapcsolószint és kill-switch (5.4), korlátok (5.5), titokkezelés (5.6), napló (5.7), jóváhagyó ablak (5.3, Qt6).
+- **Első lépés (felmérés, kód nélkül):** a valós `cfa4-fetch` és `fetch-client` összevetése az 5.1–5.7 pontokkal: mi van meg, mi hiányzik (host-lista, kapcsolók, napló, a `fetch` profil tényleges alkalmazása). Az eredmény egy eltérési táblázat; a fő terv 5. fejezete csak ennek alapján módosul, külön jóváhagyással.
+- **Speech-letöltés (V-12):** a fő terv szerint át kell költöztetni; a README szerint már a `cfa4-fetch`-en megy. Ellenőrizendő, hogy a motor crate-jeiben nincs-e `ureq`.
+- **Nyitott tény:** a Hugging Face átirányítási hostjai (fő terv 12.): valódi szolgáltatással futó, kézi, jelölt teszt állapítja meg.
+- **Átvételi feltétel:** a fő terv 8. fejezetének F3 sora, a valós állapotra igazítva.
+
+## 5. F4 – S0 Qt6-import
+- Importpanel a `python/cfa4_qt/`-ban (R5.7), SRT, VTT, átirat-JSON, oEmbed-JSON **fájlból**; `ExternalRecord` `UserFile` eredettel, az F1 `repair_external` szabályaival (csak engedélyezett mezők, https-URL).
+- Parancsok a motorban (minden parancs; id, címke, menüút, paraméterek), `cfa4-cli serve` felett, automation-id minden widgethez; fordítások az `i18n/*.tsv`-be (R5.8, R1.10: csak a saját sorok).
+- Tesztek: Qt6 valódi motoros teszt, hálózat nélkül; hibás/ellenséges bemenet (R2.4) regressziós tesztekkel.
+- **Ütközés-jelzés:** a Qt GUI nem blokkoló tesztjei ma pirosak (egui-paritás); az F4 új tesztjei ezektől függetlenek legyenek.
+
+## 6. F5 – S1 és engedélyes letöltés
+- Az F2 leírói élesben a három kapcsolóval és jóváhagyó ablakkal; a letöltés a KDN-18-on át, hash-ellenőrzéssel, helyi importtal. AC-1–AC-16 PASS, plusz kézi futás valódi szolgáltatással (jelölt, nem CI).
+- **Nem indul**, amíg nincs F2-leíró. Ha az F2 nulla leírót ad, az F5 üres kimenettel zárul, és ezt jelentem.
+
+## 7. F6 – `mi.external_ref`
+- Belépési kapu: PG-4 (Qt6-átállás, egui-eltávolítás, PG-3 kész). **Ma nem teljesül, ezért az F6 nem indul.** Ha a kapu más sorrendet engedne, az a DATA-PG terv módosítása, nem ez a projekt dönti el (R1.3).
+- Tartalom a fő terv 4.7 és 7. fejezete szerint; ezt a tervet a kapu teljesülésekor frissítem.
+
+## 8. Kockázatok és ütközések
+- A #172 ütközik a `main`-nel, ha mások render-leltárat érintő PR-ja beolvad; mindig a `main` beolvasztásával oldom meg (átírás nélkül).
+- `xtask/src/main.rs` LAYERS: lehetséges ütközés a nyitott PR #20-szal [ellenőrizendő]; ütközésnél nem dolgozom az érintett soron (R1.4).
+- A szolgáltatói ÁSZF-ek változnak: 365 napos elévülés (4.5).
+
+## 9. Döntések (István, 2026-12-07)
+1. A terv és a sorrend (#172 → F4 → F3 → F2 döntések → F5; F6 a PG-4 után) jóváhagyva.
+2. **K-1 nyitott:** a szolgáltatók listáját István még nem adta meg; nélküle az F2 nem indul, és az F5 sem.
+3. Az F3 kód nélküli felmérése (4. fejezet, első lépés) a jóváhagyással indítható; a felmérés eredménye (eltérési táblázat) külön md-fájl, és a fő terv 5. fejezete csak külön jóváhagyással módosul.

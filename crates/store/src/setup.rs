@@ -6,7 +6,9 @@
 //! the setup can run again), and the assigned port is written to `<config dir>/cfa4/db.toml`.
 //! A second run with the same arguments leaves the files, the roles and the port as they were.
 //!
-//! `CREATE EXTENSION vector` is PG-4 and is not done here.
+//! pgvector (PG-4): `CREATE EXTENSION vector` in the `cfa4` database when the package is installed
+//! (it is not a trusted extension, so only the superuser here can); without the package the setup
+//! succeeds and vector search reports `DB_VECTOR_UNAVAILABLE`.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -22,10 +24,10 @@ pub const MAP_NAME: &str = "cfa4map";
 const SOCKET_DIR: &str = "/var/run/postgresql";
 
 /// Schemas from the plan's map (§4.2). PG-1 creates the roles only; other phases own the DDL.
-const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store"];
+const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan"];
 
 /// Owners that create objects from this crate's migrations, so they need CREATE on the database.
-const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store"];
+const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan"];
 
 pub struct SetupOptions {
     /// Config home. The file is `<config_dir>/cfa4/db.toml`.
@@ -291,7 +293,24 @@ fn ensure_roles(port: u16) -> Result<bool, SetupError> {
             changed = true;
         }
     }
+    if ensure_vector_extension(port)? {
+        changed = true;
+    }
     Ok(changed)
+}
+
+/// `CREATE EXTENSION vector` when the system package is there and the extension is not yet.
+fn ensure_vector_extension(port: u16) -> Result<bool, SetupError> {
+    let available = psql(port, "SELECT count(*) FROM pg_available_extensions WHERE name = 'vector'")?;
+    if available != "1" {
+        return Ok(false);
+    }
+    let have = psql_in(port, DATABASE, "SELECT count(*) FROM pg_extension WHERE extname = 'vector'")?;
+    if have == "1" {
+        return Ok(false);
+    }
+    psql_in(port, DATABASE, "CREATE EXTENSION IF NOT EXISTS vector SCHEMA public")?;
+    Ok(true)
 }
 
 fn checked_ident(name: &str) -> Result<&str, SetupError> {
@@ -299,9 +318,13 @@ fn checked_ident(name: &str) -> Result<&str, SetupError> {
 }
 
 fn psql(port: u16, sql: &str) -> Result<String, SetupError> {
+    psql_in(port, "postgres", sql)
+}
+
+fn psql_in(port: u16, database: &str, sql: &str) -> Result<String, SetupError> {
     let port = port.to_string();
     let mut cmd = Command::new("runuser");
-    cmd.args(["-u", "postgres", "--", "psql", "-X", "-v", "ON_ERROR_STOP=1", "-At", "-h", SOCKET_DIR, "-p", &port, "-d", "postgres", "-c", sql]);
+    cmd.args(["-u", "postgres", "--", "psql", "-X", "-v", "ON_ERROR_STOP=1", "-At", "-h", SOCKET_DIR, "-p", &port, "-d", database, "-c", sql]);
     cmd.env("LC_ALL", "C");
     let out = output(&mut cmd)?;
     if !out.status.success() {

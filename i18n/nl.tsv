@@ -17,6 +17,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see nl.tsv.attribution.
 
+	Inner/Outer Matte	Binnen-/buitenmasker
+	Inner Matte	Binnenmasker
+	Outer Matte	Buitenmasker
+	Sample Radius	Steekproefstraal
 	'{name}' already exists. Replace it?	'{name}' bestaat al. Vervangen?
 	AAC	AAC
 	AAF…	AAF…
@@ -5201,6 +5205,8 @@ export.summary	Low	laag
 	{count} segments written and verified	Segmenten geschreven en gecontroleerd: {count}
 	{count} subclips made from the segments	Subclips gemaakt van de segmenten: {count}
 	{name} ({frames} frames)	{name} ({frames} frames)
+	Difference Matte	Verschilmasker
+	Clean Plate	Schone achtergrond
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bit DSD op 2,8224 MHz (SACD-frequentie)
@@ -5268,3 +5274,588 @@ export.summary	Low	laag
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Recepten
+	Opening	Opening
+	Outro	Slot
+	Transition	Overgang
+	Typography	Typografie
+	Camera	Camera
+	Rhythm	Ritme
+	Interaction	Interactie
+	UI entrance	UI-intrede
+	Data	Gegevens
+	Position X	Positie X
+	Position Y	Positie Y
+	Scale width	Schaalbreedte
+	Scale height	Schaalhoogte
+	Draft	Concept
+	In review	In beoordeling
+	Approved	Goedgekeurd
+	Nothing to preview	Niets om te bekijken
+	No recipe folder	Geen receptenmap
+	Open folder…	Map openen…
+	Search recipes	Recepten zoeken
+	Apply to selected clips	Toepassen op geselecteerde clips
+	{n} recipes loaded.	{n} recepten geladen.
+	{n} files were refused (first: {file}: {code}).	{n} bestanden zijn geweigerd (eerste: {file}: {code}).
+	All categories	Alle categorieën
+	All tags	Alle labels
+	{shown} of {total} recipes	{shown} van {total} recepten
+	Select a recipe	Kies een recept
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Dit recept animeert {n} clips in deze volgorde: {names}. Selecteer evenveel clips.
+	The source text is valid; this is its preview. Apply uses the library recipe.	De brontekst is geldig; dit is de voorvertoning. Toepassen gebruikt het recept uit de bibliotheek.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Systeeminstellingen (root)
+	System Settings (root)…	Systeeminstellingen (root)…
+	GPU access	GPU-toegang
+	VA-API drivers	VA-API-stuurprogramma's
+	NPU driver	NPU-stuurprogramma
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Of u elk GPU- en NPU-apparaatknooppunt kunt openen. De oplossing voegt u toe aan de ontbrekende groep (render, video); meld u daarna af en weer aan.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Het stuurprogramma voor hardwarematige videodecodering van Intel- en AMD-GPU's (Ubuntu-pakketten). Niet nodig op NVIDIA, dat met NVDEC decodeert.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Of de kernelmodule en firmware van de NPU aanwezig zijn. Alleen controle: CFA4 toont wat u moet installeren.
+	Not needed	Niet nodig
+	Waiting for logout	Wacht op afmelden
+	Undo: {command}	Ongedaan maken: {command}
+	The engine sent no plan.	De engine stuurde geen plan.
+	Plan failed: {error}	Plan mislukt: {error}
+	Waiting for the administrator password…	Wachten op het beheerderswachtwoord…
+	Done.	Klaar.
+	Log out and in again for the change to take effect.	Meld u af en weer aan om de wijziging te laten werken.
+	Cancelled: nothing was changed.	Geannuleerd: er is niets gewijzigd.
+	Failed: {error}	Mislukt: {error}
+	Rolled back: {steps}	Teruggedraaid: {steps}
+	unknown error	onbekende fout
+	The actions here ask for an administrator password and change the system outside CFA4.	De acties hier vragen om een beheerderswachtwoord en wijzigen het systeem buiten CFA4.
+	Check All	Alles controleren
+	Check failed: {error}	Controle mislukt: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Deze build kan geen wijzigingen maken (ontbreekt: {missing}). De controles werken wel.
+	Components	Onderdelen
+	Log	Logboek
+	No system change was made by CFA4 yet.	CFA4 heeft het systeem nog niet gewijzigd.
+	State: {state}	Status: {state}
+	Plan…	Plan…
+	Run Undo…	Ongedaan maken uitvoeren…
+	Apply…	Toepassen…
+	Undo…	Ongedaan maken…
+	Undo plan	Plan voor ongedaan maken
+	Plan	Plan
+	Nothing to do.	Niets te doen.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Een GPU of NPU heeft een groep of stuurprogramma nodig: Systeeminstellingen (root) openen…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Installeer het VA-API-stuurprogramma of herstel GPU-toegang: Systeeminstellingen (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Een GPU of NPU kan niet worden geopend: een groepslidmaatschap ontbreekt (Systeeminstellingen (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 installeert geen stuurprogramma's van GPU-fabrikanten. Groepslidmaatschap en het VA-API-stuurprogramma worden hersteld in Systeeminstellingen (root).
+	CPU	CPU
+	Decoded frames: {budget}	Gedecodeerde beelden: {budget}
+	Diagnostics	Diagnose
+	Drivers	Stuurprogramma's
+	Every job runs here	Elke taak draait hier
+	Hardware Overview…	Hardwareoverzicht…
+	Kernel driver: {driver}	Kernelstuurprogramma: {driver}
+	Log out and in again for the GPU group to take effect.	Meld u af en weer aan om de GPU-groep te laten werken.
+	No GPU or NPU: everything runs on the CPU.	Geen GPU of NPU: alles draait op de CPU.
+	No audio output: playback is silent.	Geen audio-uitgang: afspelen is stil.
+	No component.	Geen onderdeel.
+	No control surface connected.	Geen bedieningsoppervlak aangesloten.
+	No device found.	Geen apparaat gevonden.
+	No hardware decoder ({reason}).	Geen hardwaredecoder ({reason}).
+	No kernel driver is bound to this device.	Aan dit apparaat is geen kernelstuurprogramma gekoppeld.
+	Nothing to report.	Niets te melden.
+	Open…	Openen…
+	Overview	Overzicht
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Alleen-lezen: de staat van de hardware van deze computer in één oogopslag. Elke rij opent zijn eigen pagina.
+	Software decoding only	Alleen softwaredecodering
+	The processor	De processor
+	{count} device(s) connected	{count} apparaat/apparaten aangesloten
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} uitgang(en), {inputs} ingang(en)
+	no driver	geen stuurprogramma
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorpixel = {n} schermpixel(s)
+	Auto-save	Automatisch opslaan
+	CFA4 keeps none of its files here.	CFA4 bewaart hier geen van zijn bestanden.
+	CFA4 warns below {size} free.	CFA4 waarschuwt onder {size} vrij.
+	CFA4's own display settings are on the Color page.	De eigen weergave-instellingen van CFA4 staan op de pagina Kleur.
+	Color management	Kleurbeheer
+	Display {n}	Scherm {n}
+	Displays	Schermen
+	Displays…	Schermen…
+	File system	Bestandssysteem
+	Free	Vrij
+	Full-screen playback	Afspelen op volledig scherm
+	Low on space: {free} free on {root}.	Weinig ruimte: {free} vrij op {root}.
+	Manufacturer	Fabrikant
+	Media cache	Mediacache
+	Media cache database	Database van de mediacache
+	Monitor pixels	Monitorpixels
+	Mount point	Koppelpunt
+	No file system found.	Geen bestandssysteem gevonden.
+	Not known	Onbekend
+	Open project	Geopend project
+	Physical size	Fysieke grootte
+	Pixel density	Pixeldichtheid
+	Primary	Primair
+	Read-only	Alleen-lezen
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Alleen-lezen: de schermen die het systeem meldt. CFA4 wijzigt hier geen weergave-instelling.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Alleen-lezen: de gekoppelde bestandssystemen en waar CFA4 zijn bestanden bewaart. CFA4 wijzigt hier niets aan de schijven.
+	Reading the displays failed: {error}	Lezen van de schermen mislukt: {error}
+	Reading the mounted file systems failed: {error}	Lezen van de gekoppelde bestandssystemen mislukt: {error}
+	Refresh rate	Verversingsfrequentie
+	Resolution	Resolutie
+	Serial number	Serienummer
+	Smaller than {w} × {h}	Kleiner dan {w} × {h}
+	Storage Devices	Opslagapparaten
+	Storage Devices…	Opslagapparaten…
+	Suitable	Geschikt
+	The display is gone.	Het scherm is niet meer aangesloten.
+	The file system is gone.	Het bestandssysteem is niet meer gekoppeld.
+	The media cache disk is read-only.	De schijf van de mediacache is alleen-lezen.
+	The system reports no display.	Het systeem meldt geen scherm.
+	This file system is read-only: CFA4 cannot write its files here.	Dit bestandssysteem is alleen-lezen: CFA4 kan hier geen bestanden schrijven.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Waar de mediacache staat en hoe groot hij mag worden, stel je in op de pagina Mediacache.
+	read-only	alleen-lezen
+	{count} display(s) found	{count} scherm(en) gevonden
+	{count} display(s), primary: {name}	{count} scherm(en), primair: {name}
+	{count} file system(s)	{count} bestandssyste(e)m(en)
+	{count} file system(s) found	{count} bestandssyste(e)m(en) gevonden
+	{free} free on the media cache disk	{free} vrij op de schijf van de mediacache
+	{size} free	{size} vrij
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: het scherm waarop het venster staat. Een niet-aangesloten scherm telt als Auto.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} GB of {percent} % van de schijf, wat groter is.
+	Full-screen playback display:	Scherm voor afspelen op volledig scherm:
+	Warn when free space is below:	Waarschuwen als de vrije ruimte kleiner is dan:
+	{name} (not connected)	{name} (niet aangesloten)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Achter
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 neemt nog niet op van camera's: opnemen komt met Live Studio.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 importeert niets uit zichzelf: kies de clips in de Mediabrowser.
+	Camera clips (CLIP)	Cameraclips (CLIP)
+	Camera folders	Cameramappen
+	Cameras & Card Readers	Camera's en kaartlezers
+	Cameras & Card Readers…	Camera's en kaartlezers…
+	External	Extern
+	Front	Voor
+	No camera, capture card or camera card found.	Geen camera, capturekaart of camerakaart gevonden.
+	Open in Media Browser	Openen in de Mediabrowser
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Foto- en videocamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Alleen-lezen: de camera's en capturekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 opent hier geen camera.
+	Reading the cameras failed: {error}	Lezen van de camera's mislukt: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Het apparaat is niet meer aangesloten.
+	The system reports no format.	Het systeem meldt geen formaat.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} camera('s), {cards} camerakaart(en)
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} camera('s), {cards} camerakaart(en) gevonden
+	{cards} camera card(s) found	{cards} camerakaart(en) gevonden
+	{count} clip or photo file(s), {size}	{count} clip- of fotobestand(en), {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Knoppen
+	Drawing Tablets	Tekentabletten
+	Drawing Tablets…	Tekentabletten…
+	Eraser	Gum
+	Hover	Zweven
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- en bedieningsapparaten
+	MIDI & Control Devices…	MIDI- en bedieningsapparaten…
+	MIDI Timecode input	MIDI-tijdcode-ingang
+	MIDI Timecode output	MIDI-tijdcode-uitgang
+	MIDI controller	MIDI-controller
+	No MIDI or control device found.	Geen MIDI- of bedieningsapparaat gevonden.
+	No drawing tablet found.	Geen tekentablet gevonden.
+	Pen	Pen
+	Pressure	Druk
+	Puck (tablet mouse)	Puck (tabletmuis)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Alleen-lezen: de MIDI-controllers, jog/shuttle-apparaten en MIDI-tijdcodepoorten die CFA4 vond. Ze worden ingesteld op de pagina's Bedieningsoppervlakken en Tijdcodesynchronisatie.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Alleen-lezen: de pennen, airbrushes en tabletpucks die het systeem meldt. Onder Wayland verschijnt een tablet soms pas nadat de pen het voor het eerst aanraakt.
+	Reading the input devices failed: {error}	Lezen van de invoerapparaten mislukt: {error}
+	Receives	Ontvangt
+	Seat	Seat
+	Sends	Verzendt
+	System ID	Systeem-ID
+	Tangential pressure	Tangentiële druk
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	De drukcurve en de penknoppen zijn systeeminstellingen. Nog geen enkele CFA4-functie gebruikt een pen, dus hier valt niets in te stellen.
+	This device is set up on its own page.	Dit apparaat wordt op zijn eigen pagina ingesteld.
+	Tilt (X/Y)	Kanteling (X/Y)
+	Timecode Sync…	Tijdcodesynchronisatie…
+	USB ID	USB-ID
+	{count} control device(s) found	{count} bedieningsapparaat/-apparaten gevonden
+	{count} tablet device(s)	{count} tabletapparaat/-apparaten
+	{count} tablet device(s) found	{count} tabletapparaat/-apparaten gevonden
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Camerakaart geplaatst: {name}
+	Nothing	Niets
+	Notify	Melden
+	Open the Media Browser	De mediabrowser openen
+	When a camera card is inserted:	Als een camerakaart wordt geplaatst:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Beschikbaar als bestanden
+	No access	Geen toegang
+	No access to {name}	Geen toegang tot {name}
+	Product	Product
+	Protocol	Protocol
+	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
+	USB device {id}	USB-apparaat {id}
+	USB ids	USB-id's
+	User access	Gebruikerstoegang
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Je hebt geen toegang tot {node}. De udev-regel die toegang geeft, komt met het pakket {package} van de distributie; koppel het apparaat na de installatie los en sluit het opnieuw aan.
+	{count} USB camera(s) or phone(s) found	{count} USB-camera('s) of telefoon(s) gevonden
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Op basis van gebruikersmeldingen, niet van een meting van precies deze kaart.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 installeert dit niet. Het is een kernelmodule die het opstarten wijzigt, alleen voor NVIDIA, onder GPL-2.0-only.
+	Experimental	Experimenteel
+	GPU Unlock (information)	GPU Unlock (informatie)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock-gegevensblad bij Systeeminstellingen (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Door hardware geblokkeerd
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: de ontgrendeling kan verloren gaan als de computer de GPU bij inactiviteit uitschakelt.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	Geen NVIDIA-GPU gevonden.
+	Not supported	Niet ondersteund
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Op geen enkele upstreamlijst. Professionele kaarten (RTX A-serie, datacenter) draaien al op volle tensorsnelheid: er valt niets te ontgrendelen.
+	Partly works, not installable	Werkt gedeeltelijk, niet installeerbaar
+	Reported	Gemeld
+	Snapshot of {date}: {sources}	Momentopname van {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Bron: {project} {version}, commit {commit}, licentie {license}
+	The module accepts this card, but there is no measurement or report.	De module accepteert deze kaart, maar er is geen meting of melding.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream staat het alleen toe met een eigen schakelaar ({switch}) en het exacte PCI-adres van de kaart.
+	The upstream measured this exact card, stock and unlocked.	Upstream heeft precies deze kaart gemeten, standaard en ontgrendeld.
+	Untested	Niet getest
+	Upstream installation guides:	Upstream-installatiehandleidingen:
+	Upstream measurement	Upstream-meting
+	Watch list (not installable):	Volglijst (niet installeerbaar):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanaalconfiguratie
+	Default Input {name} is not connected: recording from the system default.	Standaardinvoer {name} is niet verbonden: opname via de systeemstandaard.
+	Input	Invoer
+	Input level: peak {peak}, RMS {rms}	Invoerniveau: piek {peak}, RMS {rms}
+	Last detected: {time}	Laatst gedetecteerd: {time}
+	Measuring {name} for 3 seconds…	{name} wordt 3 seconden gemeten…
+	More than two output channels	Meer dan twee uitvoerkanalen
+	No audio device found: playback is silent.	Geen audioapparaat gevonden: afspelen is stil.
+	No connected device to test.	Geen verbonden apparaat om te testen.
+	None found	Geen gevonden
+	Not connected now. The setting is kept; the system default plays until it is back.	Nu niet verbonden. De instelling blijft bewaard; de systeemstandaard speelt tot het apparaat terug is.
+	Playback at 48 kHz, stereo, float	Afspelen op 48 kHz, stereo, drijvende komma
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Afspelen volgt de samplefrequentie van de media; de buffer volgt de geluidsserver.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	Toon van 1 kHz op −18 dBFS op {name}: links op uitgang {l}, daarna rechts op uitgang {r}.
+	Preferred format	Voorkeursformaat
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-terugval (PipeWire kan hier niet starten)
+	Reading the audio devices failed: {error}	Lezen van de audioapparaten mislukt: {error}
+	Recording	Opname
+	Sample formats	Sampleformaten
+	Sample rate	Samplefrequentie
+	Sound server: {server}	Geluidsserver: {server}
+	Stop playback to test a device.	Stop het afspelen om een apparaat te testen.
+	Test Audio Device	Audioapparaat testen
+	The device could not be opened.	Het apparaat kon niet worden geopend.
+	The device does not record float samples.	Het apparaat neemt geen samples met drijvende komma op.
+	The device does not take 48 kHz float.	Het apparaat accepteert geen 48 kHz met drijvende komma.
+	The test failed: {error}	De test is mislukt: {error}
+	offline	niet verbonden
+	system default	systeemstandaard
+	used by CFA4	gebruikt door CFA4
+	{name} is not connected: the system default is used.	{name} is niet verbonden: de systeemstandaard wordt gebruikt.
+	{outputs} output(s), {inputs} input(s) found	{outputs} uitgang(en), {inputs} ingang(en) gevonden
+# CFA4-SETTINGS-HW-008 N
+	Available	Beschikbaar
+	Compressed RAM (zram)	Gecomprimeerd RAM (zram)
+	Could not be read	Kon niet worden gelezen
+	Decoded frames held by CFA4	Gedecodeerde beelden die CFA4 vasthoudt
+	Memory limit (control group)	Geheugenlimiet (controlegroep)
+	Reading the memory failed: {error}	Lezen van het geheugen mislukt: {error}
+	System memory	Systeemgeheugen
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	De beeldcache ({budget}) is groter dan de geheugenlimiet van de controlegroep van CFA4 ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	De beeldcache ({budget}) is meer dan de helft van het beschikbare geheugen ({available}).
+	Total	Totaal
+	{free} free of {total}	{free} vrij van {total}
+	{stored} stored	{stored} opgeslagen
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} beschikbaar; beeldcache {budget}
+	{used} of {budget}	{used} van {budget}
+	3D Assets	3D-assets
+	3D Assets…	3D-assets…
+	3D Tools	3D-hulpmiddelen
+	Route:	Route:
+	Check Files	Bestanden controleren
+	Relink…	Opnieuw koppelen…
+	Import 3D Asset	3D-asset importeren
+	Relink 3D Asset	3D-asset opnieuw koppelen
+	Up to date	Actueel
+	Changed since import	Gewijzigd sinds import
+	File not found	Bestand niet gevonden
+	A dependency is missing	Een afhankelijkheid ontbreekt
+	Path not allowed	Pad niet toegestaan
+	Cannot be read	Kan niet worden gelezen
+	missing	ontbreekt
+	The 3D asset was removed.	De 3D-asset is verwijderd.
+	The 3D asset was imported.	De 3D-asset is geïmporteerd.
+	Clip Black	Zwart afkappen
+	Clip White	Wit afkappen
+	Foreground Level	Voorgrondniveau
+	Foreground Recovery	Voorgrondherstel
+	Spill Compensation	Spillcompensatie
+	Translucent Screen Key	Doorschijnende schermkey
+	Proxy and Preview	Proxy en voorbeeld
+	Transcoding	Transcoderen
+	New projects start with proxy creation on import	Nieuwe projecten maken bij importeren proxy’s
+	Proxy preset	Proxy-voorinstelling
+	Make proxies only of clips wider than	Proxy’s alleen maken van clips breder dan
+	Proxy folder	Proxymap
+	Look for the proxies a camera wrote when importing	Bij importeren zoeken naar de proxy’s van de camera
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Een lege map betekent de map Proxies naast de media. De schakelaar die proxy’s inschakelt staat op de pagina Media. Bestaande projecten behouden hun ingest-instellingen.
+	Transcode preset	Transcodeer-voorinstelling
+	Offer a transcode for files only a supplementary backend opens	Transcoderen aanbieden voor bestanden die alleen een aanvullende backend opent
+	Use the transcoded file in the project (the original stays on disk)	Het getranscodeerde bestand in het project gebruiken (het origineel blijft op schijf)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 transcodeert nooit uit zichzelf: een aanbod is een regel die u kunt negeren.
+	Transcode…	Transcoderen…
+	Interface	Interface
+	Simple	Eenvoudig
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Eenvoudig toont alleen het Projectpaneel, de monitors en de tijdlijn; alle andere panelen blijven in het menu Venster, en elk menu en elke opdracht werkt zoals in Volledig.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: het bestand hierboven is het linkeroog, het rechteroog is een tweede bestand
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Audiokanalen
+	Choose the film folder, the projector certificate and the KDM folder.	Kies de filmmap, het projectorcertificaat en de KDM-map.
+	Choose the location and the film name.	Kies de locatie en de filmnaam.
+	Choose the right-eye file.	Kies het bestand voor het rechteroog.
+	Choose the video file.	Kies het videobestand.
+	Cinema	Bioscoop
+	Create KDM	KDM maken
+	Create KDM…	KDM maken…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-engine
+	DCP made: {path}	DCP gemaakt: {path}
+	DCP standard	DCP-standaard
+	DCP with DCP-o-matic	DCP met DCP-o-matic
+	DCP with DCP-o-matic…	DCP met DCP-o-matic…
+	DCP-o-matic film folder	DCP-o-matic-filmmap
+	DCP-o-matic status is not known yet.	De status van DCP-o-matic is nog niet bekend.
+	Disk space needed: about {size} (intermediate master and DCP)	Benodigde schijfruimte: ongeveer {size} (tussenmaster en DCP)
+	Encrypt the DCP (KDMs are needed to play it)	De DCP versleutelen (voor afspelen zijn KDM’s nodig)
+	Film name	Filmnaam
+	Formulation	Formulering
+	Frame rate	Framesnelheid
+	From the content	Uit de inhoud
+	Interop is the older packaging some cinema servers still need	Interop is de oudere verpakking die sommige bioscoopservers nog nodig hebben
+	KDM folder	KDM-map
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Bewaar de DCP-o-matic-filmmap: de inhoudssleutels staan alleen daar en elke KDM wordt ervan gemaakt.
+	Looked in: {dir}	Gezocht in: {dir}
+	Make DCP	DCP maken
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Onvoldoende schijfruimte voor de tussenmaster en de DCP.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Optioneel: .srt, .ssa, .ass of DCP-ondertitels als .xml
+	Optional: certificate files, separated by ;	Optioneel: certificaatbestanden, gescheiden door ;
+	Projector certificate	Projectorcertificaat
+	Publish	Publiceren
+	Right eye	Rechteroog
+	Starting DCP-o-matic…	DCP-o-matic wordt gestart…
+	The DCP is made by DCP-o-matic	De DCP wordt gemaakt door DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	De DCP-o-matic die bij CFA4 wordt geleverd, heeft geen KDM-hulpmiddel.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	De DCP-o-matic die bij CFA4 wordt geleverd, ontbreekt of is beschadigd.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	De inhoudssleutels blijven in de filmmap; CFA4 kopieert of toont ze nooit.
+	The engine did not start a job.	De engine heeft geen taak gestart.
+	The film name; the DCP folder gets its ISDCF name	De filmnaam; de DCP-map krijgt zijn ISDCF-naam
+	This engine has no DCP-o-matic support.	Deze engine ondersteunt DCP-o-matic niet.
+	Trusted devices	Vertrouwde apparaten
+	Turn off forensic marking of the picture	Forensische markering van het beeld uitschakelen
+	Turn off forensic marking of the sound	Forensische markering van het geluid uitschakelen
+	Valid for	Geldig gedurende
+	Valid from	Geldig vanaf
+	Valid from now	Geldig vanaf nu
+	Video bit rate	Videobitrate
+	Video file	Videobestand
+	Video files	Videobestanden
+	hours	uur
+	not enough	niet genoeg
+	weeks	weken
+	years	jaar
+	{count} KDMs made	{count} KDM’s gemaakt
+	Cinema screen	Bioscoopzaal
+	The 3D asset was relinked.	De 3D-asset is opnieuw gekoppeld.
+	All files are as imported.	Alle bestanden zijn zoals geïmporteerd.
+	Some files changed or are missing.	Sommige bestanden zijn gewijzigd of ontbreken.
+	Files the asset needs:	Bestanden die de asset nodig heeft:
+	Not carried over from the file:	Niet overgenomen uit het bestand:
+	A: external EXR exchange	A: externe EXR-uitwisseling
+	B: native import	B: native import
+	H.264 (full size)	H.264 (volledige grootte)
+	H.264, ¼ size	H.264, ¼ grootte
+	H.264, ½ size	H.264, ½ grootte
+	ProRes 422 HQ (full size)	ProRes 422 HQ (volledige grootte)
+	ProRes 422 LT (full size)	ProRes 422 LT (volledige grootte)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ grootte
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ grootte
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ grootte
+# F10-C17: credits template browser (kinds, genres)
+	Action	Actie
+	Add Genre…	Genre toevoegen…
+	Add…	Toevoegen…
+	All genres	Alle genres
+	All kinds	Alle soorten
+	Animated Text	Geanimeerde tekst
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Aftiteling- en grafische sjablonen bekijken op soort en genre, met een afbeelding van elk
+	Cast Introductions	Personagevoorstellingen
+	Chapter Titles	Hoofdstuktitels
+	Classic Credits	Klassieke aftiteling
+	Comedy	Komedie
+	Credits template (*.cfa4credtpl)	Aftitelingsjabloon (*.cfa4credtpl)
+	Dance	Dansfilm
+	Documentary	Documentaire
+	Documentary Titles	Documentairetitels
+	Drama	Drama
+	Everywhere	Overal
+	Family and Children	Familie en kinderen
+	Fantasy	Fantasy
+	Film Endings	Filmafsluitingen
+	Film Openings	Filmopeningen
+	Genre	Genre
+	Genres	Genres
+	Genres: {genres}	Genres: {genres}
+	Genres…	Genres…
+	Graphics template (*.fcgt)	Grafisch sjabloon (*.fcgt)
+	Graphics templates inside: {names}	Ingesloten grafische sjablonen: {names}
+	Graphics templates too	Ook grafische sjablonen
+	Hide	Verbergen
+	Historical and Costume	Historisch en kostuumfilm
+	Horror	Horror
+	Live Show and Broadcast	Liveshow en uitzending
+	Made for	Bedoeld voor
+	Made for: {kinds}	Bedoeld voor: {kinds}
+	Music and Musical	Muziek en musical
+	My templates	Mijn sjablonen
+	Name of the genre:	Naam van het genre:
+	News	Nieuws
+	No template matches.	Geen sjabloon komt overeen.
+	Parody	Parodie
+	Reality Show	Realityshow
+	Rename Genre…	Genre hernoemen…
+	Rolling Credits	Rollende aftiteling
+	Romance	Romantiek
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Een kopie onder een nieuwe naam opslaan, met de soorten en genres; een ingebouwd sjabloon blijft ongewijzigd
+	Save as…	Opslaan als…
+	Save in	Opslaan in
+	Science Fiction	Sciencefiction
+	Short and Festival Film	Korte film en festivalfilm
+	Show and Broadcast Graphics	Programma- en uitzendgraphics
+	Templates…	Sjablonen…
+	This project	Dit project
+	Thriller and Crime	Thriller en misdaad
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Dit sjabloon gebruiken in het venster Aftiteling (een grafisch sjabloon wordt bij de afspeelkop geplaatst)
+	War	Oorlog
+	Western	Western
+	{name} (graphics template)	{name} (grafisch sjabloon)
+	{name} (hidden)	{name} (verborgen)
+	Edge Contrast	Randcontrast
+	Matte Refine	Matte verfijnen
+	Refine Amount	Verfijningshoeveelheid
+	Refine Detail	Verfijningsdetail
+	Refine Radius	Verfijningsstraal
+# F10-C18: text warp and glow
+	Arc	Boog
+	Glow Blur	Gloedvervaging
+	Glow Opacity	Gloeddekking
+	Glow Size	Gloedgrootte
+	Perspective Distance	Perspectiefafstand
+	Perspective Tilt	Perspectiefkanteling
+	Perspective Turn	Perspectiefdraaiing
+	Text Warp	Tekstvervorming
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-map (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, hoofdstukken uit de hoofdstukmarkeringen van de sequentie
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Kwaliteitsafstemming
+	Lookahead	Lookahead
+	Unidirectional B-frames	Unidirectionele B-frames
+	High quality	Hoge kwaliteit
+	Ultra high quality	Ultrahoge kwaliteit
+	Headphone monitor	Hoofdtelefoonmonitor
+	Monitor	Monitor
+	Speakers (stereo)	Luidsprekers (stereo)
+	Headphones (binaural)	Hoofdtelefoon (binauraal)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-set (ingebouwd of een .maudhrtf-bestand)
+	Room	Ruimte
+	LFE level cut	LFE-verlaging
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Onder naar boven
+	From Center	Vanuit het midden
+	Invert Mask	Masker omkeren
+	Mask and Reveal	Masker en onthulling
+	Mask with Layer	Maskeren met laag
+	Reveal	Onthulling
+	Reveal Progress	Voortgang van onthulling
+	Reveal Softness	Zachtheid van onthulling
+	Right to Left	Rechts naar links
+	Top to Bottom	Boven naar onder
+	Expr	Expressie
+	Save Expression	Expressie opslaan
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(uit)
+	All mice	Alle muizen
+	Calibrate left/right	Links/rechts kalibreren
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibratie: druk op de gekozen muis op de linkerknop, dan op de rechterknop, daarna op Stoppen.
+	Evdev devices	Evdev-apparaten
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev leest alleen de hier ingeschakelde apparaten, en alleen zolang een CFA4-venster actief is.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak heeft geen toegang tot invoerapparaten: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 of nieuwer).
+	Left/right swap	Links/rechts wisselen
+	Middle-button emulation is on for this mouse.	Middelste-knopemulatie staat aan voor deze muis.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Geen toestemming om dit apparaat te lezen: installeer de udev-regel van CFA4 (uaccess) en sluit het opnieuw aan.
+	Not swapped	Niet gewisseld
+	Old single-device setting (read-only): {device}	Oude instelling voor één apparaat (alleen-lezen): {device}
+	Refresh devices	Apparaten vernieuwen
+	Swapped	Gewisseld
+	Take over	Overnemen
+	The device list is not available.	De apparatenlijst is niet beschikbaar.
+	The same device in another port? It was {device}.	Hetzelfde apparaat in een andere poort? Het was {device}.
+	The two paths would give different roles.	De twee wegen zouden verschillende rollen geven.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Dit apparaat meldt zich ook als toetsenbord en kan toetsaanslagen sturen. CFA4 verwerkt alleen de geleerde knopcodes, maar de systeemtoestemming geldt voor het hele apparaat.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Twee aangesloten muizen koppelen dezelfde Qt-knop {code}; in één venster is hun Qt-kopie niet te onderscheiden.
+	keyboard interface	toetsenbordinterface
+	mouse	muis
+	unplugged	losgekoppeld
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Geen keyframe onder de aanwijzer
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Niets om naartoe te springen onder de aanwijzer
+	No effect under the pointer	Geen effect onder de aanwijzer
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Geen projectitem onder de aanwijzer
+# F10-C18c: character animation
+	Animate	Animeren
+	Backward	Achterwaarts
+	Character Animation	Tekenanimatie
+	Forward	Voorwaarts
+	Letters	Letters
+	Lines	Regels
+	Overlap	Overlap
+	Start Offset	Beginverschuiving
+	Start Opacity	Begindekking
+	Start Rotation	Beginrotatie
+	Start Scale	Beginschaal
+	Words	Woorden
+	Binaural stereo (for headphones)	Binaurale stereo (voor hoofdtelefoon)
+	Quick Clip	Snelle clip
+	QuickClip	Snelle clip
+	Open in Quick Clip	Openen in Snelle clip
+	Open in Quick Mode	Openen in snelle modus
+	Open in Full Editor	Openen in de volledige editor
+	Drag video files here, or click Open	Sleep videobestanden hierheen of klik op Openen
+	Cut at Playhead	Knippen bij afspeelkop
+	Move Earlier	Naar voren
+	Move Later	Naar achteren
+	Check and Export…	Controleren en exporteren…
+	Comes in a later version of the quick mode	Komt in een latere versie van de snelle modus
+	No problems found.	Geen problemen gevonden.
+	{count} problems marked on the timeline.	{count} problemen gemarkeerd op de tijdlijn.
+	No quick clip yet	Nog geen snelle clip
+	Move the playhead over a clip to cut it	Zet de afspeelkop op een clip om die te knippen
+	Some files were not imported: {errors}	Sommige bestanden zijn niet geïmporteerd: {errors}

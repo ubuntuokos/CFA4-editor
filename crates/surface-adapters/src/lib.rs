@@ -165,6 +165,8 @@ where
             adapter: MIRABOX_FAMILY.into(),
             adapter_version: adapter_version.into(),
             models,
+            family: MIRABOX_FAMILY.into(),
+            kind: wire::AdapterKind::Surface,
         },
     );
 

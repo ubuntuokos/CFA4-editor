@@ -19,6 +19,10 @@
 # Licence: GPL-3.0-or-later (CFA4 contributors), except the section imported from craft-i18n at
 # the end (MIT OR Apache-2.0); see fi.tsv.attribution.
 
+	Inner/Outer Matte	Sisä-/ulkomaski
+	Inner Matte	Sisämaski
+	Outer Matte	Ulkomaski
+	Sample Radius	Näytteen säde
 	'{name}' already exists. Replace it?	”{name}” on jo olemassa. Korvataanko se?
 	AAC	AAC
 	AAF…	AAF…
@@ -5203,6 +5207,8 @@ export.summary	Low	matala
 	{count} segments written and verified	Segmenttejä kirjoitettu ja tarkistettu: {count}
 	{count} subclips made from the segments	Aliklippejä luotu segmenteistä: {count}
 	{name} ({frames} frames)	{name} ({frames} ruutua)
+	Difference Matte	Erotusmaski
+	Clean Plate	Puhdas tausta
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, stereo 1-bittinen DSD 2,8224 MHz:llä (SACD-taajuus)
@@ -5270,3 +5276,588 @@ export.summary	Low	matala
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Reseptit
+	Opening	Alku
+	Outro	Loppu
+	Transition	Siirtymä
+	Typography	Typografia
+	Camera	Kamera
+	Rhythm	Rytmi
+	Interaction	Vuorovaikutus
+	UI entrance	Käyttöliittymän sisääntulo
+	Data	Data
+	Position X	Sijainti X
+	Position Y	Sijainti Y
+	Scale width	Skaalauksen leveys
+	Scale height	Skaalauksen korkeus
+	Draft	Luonnos
+	In review	Tarkistettavana
+	Approved	Hyväksytty
+	Nothing to preview	Ei esikatseltavaa
+	No recipe folder	Ei reseptikansiota
+	Open folder…	Avaa kansio…
+	Search recipes	Hae reseptejä
+	Apply to selected clips	Käytä valittuihin klippeihin
+	{n} recipes loaded.	{n} reseptiä ladattu.
+	{n} files were refused (first: {file}: {code}).	{n} tiedostoa hylättiin (ensimmäinen: {file}: {code}).
+	All categories	Kaikki luokat
+	All tags	Kaikki tunnisteet
+	{shown} of {total} recipes	{shown} / {total} reseptiä
+	Select a recipe	Valitse resepti
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Tämä resepti animoi {n} klippiä tässä järjestyksessä: {names}. Valitse niin monta klippiä.
+	The source text is valid; this is its preview. Apply uses the library recipe.	Lähdeteksti on kelvollinen; tämä on sen esikatselu. Käytä-toiminto käyttää kirjaston reseptiä.
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Järjestelmäasetukset (root)
+	System Settings (root)…	Järjestelmäasetukset (root)…
+	GPU access	GPU-käyttöoikeus
+	VA-API drivers	VA-API-ajurit
+	NPU driver	NPU-ajuri
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Voitko avata jokaisen GPU- ja NPU-laitesolmun. Korjaus lisää sinut puuttuvaan ryhmään (render, video); kirjaudu sen jälkeen ulos ja takaisin sisään.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Intelin ja AMD:n GPU:iden laitteistovideodekoodauksen ajuri (Ubuntu-paketit). Ei tarvita NVIDIAlla, joka dekoodaa NVDEC:llä.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Ovatko NPU:n ydinmoduuli ja laiteohjelmisto paikalla. Vain tarkistus: CFA4 näyttää, mitä asentaa.
+	Not needed	Ei tarvita
+	Waiting for logout	Odottaa uloskirjautumista
+	Undo: {command}	Kumoa: {command}
+	The engine sent no plan.	Moottori ei lähettänyt suunnitelmaa.
+	Plan failed: {error}	Suunnitelma epäonnistui: {error}
+	Waiting for the administrator password…	Odotetaan ylläpitäjän salasanaa…
+	Done.	Valmis.
+	Log out and in again for the change to take effect.	Kirjaudu ulos ja takaisin sisään, jotta muutos tulee voimaan.
+	Cancelled: nothing was changed.	Peruttu: mitään ei muutettu.
+	Failed: {error}	Epäonnistui: {error}
+	Rolled back: {steps}	Palautettu: {steps}
+	unknown error	tuntematon virhe
+	The actions here ask for an administrator password and change the system outside CFA4.	Täällä olevat toiminnot pyytävät ylläpitäjän salasanaa ja muuttavat järjestelmää CFA4:n ulkopuolella.
+	Check All	Tarkista kaikki
+	Check failed: {error}	Tarkistus epäonnistui: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Tämä versio ei voi tehdä muutoksia (puuttuu: {missing}). Tarkistukset toimivat silti.
+	Components	Osat
+	Log	Loki
+	No system change was made by CFA4 yet.	CFA4 ei ole vielä muuttanut järjestelmää.
+	State: {state}	Tila: {state}
+	Plan…	Suunnitelma…
+	Run Undo…	Suorita kumoaminen…
+	Apply…	Käytä…
+	Undo…	Kumoa…
+	Undo plan	Kumoamissuunnitelma
+	Plan	Suunnitelma
+	Nothing to do.	Ei tehtävää.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	GPU tai NPU tarvitsee ryhmän tai ajurin: avaa Järjestelmäasetukset (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	Asenna VA-API-ajuri tai korjaa GPU-käyttöoikeus: Järjestelmäasetukset (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	GPU:ta tai NPU:ta ei voi avata: ryhmän jäsenyys puuttuu (Järjestelmäasetukset (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	CFA4 ei asenna GPU-valmistajien ajureita. Ryhmäjäsenyys ja VA-API-ajuri korjataan Järjestelmäasetuksissa (root).
+	CPU	CPU
+	Decoded frames: {budget}	Dekoodatut kuvat: {budget}
+	Diagnostics	Diagnostiikka
+	Drivers	Ajurit
+	Every job runs here	Jokainen työ ajetaan tässä
+	Hardware Overview…	Laitteiston yleiskatsaus…
+	Kernel driver: {driver}	Ydinajuri: {driver}
+	Log out and in again for the GPU group to take effect.	Kirjaudu ulos ja takaisin, jotta GPU-ryhmä tulee voimaan.
+	No GPU or NPU: everything runs on the CPU.	Ei GPU:ta eikä NPU:ta: kaikki ajetaan suorittimella.
+	No audio output: playback is silent.	Ei äänilähtöä: toisto on äänetön.
+	No component.	Ei osia.
+	No control surface connected.	Ohjauspintaa ei ole kytketty.
+	No device found.	Laitetta ei löytynyt.
+	No hardware decoder ({reason}).	Ei laitteistodekooderia ({reason}).
+	No kernel driver is bound to this device.	Tähän laitteeseen ei ole sidottu ydinajuria.
+	Nothing to report.	Ei raportoitavaa.
+	Open…	Avaa…
+	Overview	Yleiskatsaus
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Vain luku: tämän koneen laitteiston tila yhdellä silmäyksellä. Jokainen rivi avaa oman sivunsa.
+	Software decoding only	Vain ohjelmistodekoodaus
+	The processor	Suoritin
+	{count} device(s) connected	{count} laitetta kytketty
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} lähtöä, {inputs} tuloa
+	no driver	ei ajuria
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorin kuvapiste = {n} näytön kuvapistettä
+	Auto-save	Automaattinen tallennus
+	CFA4 keeps none of its files here.	CFA4 ei säilytä täällä tiedostojaan.
+	CFA4 warns below {size} free.	CFA4 varoittaa, kun vapaata tilaa on alle {size}.
+	CFA4's own display settings are on the Color page.	CFA4:n omat näyttöasetukset ovat Väri-sivulla.
+	Color management	Värinhallinta
+	Display {n}	Näyttö {n}
+	Displays	Näytöt
+	Displays…	Näytöt…
+	File system	Tiedostojärjestelmä
+	Free	Vapaana
+	Full-screen playback	Koko näytön toisto
+	Low on space: {free} free on {root}.	Tila vähissä: {free} vapaana kohteessa {root}.
+	Manufacturer	Valmistaja
+	Media cache	Mediavälimuisti
+	Media cache database	Mediavälimuistin tietokanta
+	Monitor pixels	Monitorin kuvapisteet
+	Mount point	Liitoskohta
+	No file system found.	Tiedostojärjestelmää ei löytynyt.
+	Not known	Ei tiedossa
+	Open project	Avoin projekti
+	Physical size	Fyysinen koko
+	Pixel density	Pikselitiheys
+	Primary	Ensisijainen
+	Read-only	Vain luku
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Vain luku: järjestelmän ilmoittamat näytöt. CFA4 ei muuta täällä näyttöasetuksia.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Vain luku: liitetyt tiedostojärjestelmät ja se, missä CFA4 säilyttää tiedostojaan. CFA4 ei muuta täällä levyillä mitään.
+	Reading the displays failed: {error}	Näyttöjen lukeminen epäonnistui: {error}
+	Reading the mounted file systems failed: {error}	Liitettyjen tiedostojärjestelmien lukeminen epäonnistui: {error}
+	Refresh rate	Virkistystaajuus
+	Resolution	Tarkkuus
+	Serial number	Sarjanumero
+	Smaller than {w} × {h}	Pienempi kuin {w} × {h}
+	Storage Devices	Tallennuslaitteet
+	Storage Devices…	Tallennuslaitteet…
+	Suitable	Sopiva
+	The display is gone.	Näyttö ei ole enää kytkettynä.
+	The file system is gone.	Tiedostojärjestelmä ei ole enää liitettynä.
+	The media cache disk is read-only.	Mediavälimuistin levy on vain luku -tilassa.
+	The system reports no display.	Järjestelmä ei ilmoita yhtään näyttöä.
+	This file system is read-only: CFA4 cannot write its files here.	Tämä tiedostojärjestelmä on vain luku -tilassa: CFA4 ei voi kirjoittaa tiedostojaan tänne.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Mediavälimuistin sijainti ja enimmäiskoko asetetaan Mediavälimuisti-sivulla.
+	read-only	vain luku
+	{count} display(s) found	Näyttöjä löytyi: {count}
+	{count} display(s), primary: {name}	Näyttöjä: {count}, ensisijainen: {name}
+	{count} file system(s)	Tiedostojärjestelmiä: {count}
+	{count} file system(s) found	Tiedostojärjestelmiä löytyi: {count}
+	{free} free on the media cache disk	{free} vapaana mediavälimuistin levyllä
+	{size} free	{size} vapaana
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Auto: näyttö, jolla ikkuna on. Kytkemätön näyttö lasketaan Autoksi.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Auto: {gb} Gt tai {percent} % levystä, kumpi on suurempi.
+	Full-screen playback display:	Koko näytön toiston näyttö:
+	Warn when free space is below:	Varoita, kun vapaata tilaa on alle:
+	{name} (not connected)	{name} (ei kytketty)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Takana
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	CFA4 ei vielä tallenna kameroista: tallennus tulee Live Studion mukana.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	CFA4 ei tuo mitään itsestään: valitse leikkeet mediaselaimessa.
+	Camera clips (CLIP)	Kameraleikkeet (CLIP)
+	Camera folders	Kamerakansiot
+	Cameras & Card Readers	Kamerat ja kortinlukijat
+	Cameras & Card Readers…	Kamerat ja kortinlukijat…
+	External	Ulkoinen
+	Front	Edessä
+	No camera, capture card or camera card found.	Kameraa, kaappauskorttia tai kamerakorttia ei löytynyt.
+	Open in Media Browser	Avaa mediaselaimessa
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Valokuva- ja videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Vain luku: järjestelmän ilmoittamat kamerat ja kaappauskortit sekä kytketyt kamerakortit. CFA4 ei avaa täällä kameraa.
+	Reading the cameras failed: {error}	Kameroiden lukeminen epäonnistui: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Laite ei ole enää kytkettynä.
+	The system reports no format.	Järjestelmä ei ilmoita yhtään muotoa.
+	{cameras} camera(s), {cards} camera card(s)	Kameroita: {cameras}, kamerakortteja: {cards}
+	{cameras} camera(s), {cards} camera card(s) found	Kameroita löytyi: {cameras}, kamerakortteja: {cards}
+	{cards} camera card(s) found	Kamerakortteja löytyi: {cards}
+	{count} clip or photo file(s), {size}	Leike- tai kuvatiedostoja: {count}, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Painikkeet
+	Drawing Tablets	Piirtopöydät
+	Drawing Tablets…	Piirtopöydät…
+	Eraser	Pyyhekumi
+	Hover	Leijunta
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI- ja ohjauslaitteet
+	MIDI & Control Devices…	MIDI- ja ohjauslaitteet…
+	MIDI Timecode input	MIDI-aikakoodin tulo
+	MIDI Timecode output	MIDI-aikakoodin lähtö
+	MIDI controller	MIDI-ohjain
+	No MIDI or control device found.	MIDI- tai ohjauslaitetta ei löytynyt.
+	No drawing tablet found.	Piirtopöytää ei löytynyt.
+	Pen	Kynä
+	Pressure	Paine
+	Puck (tablet mouse)	Puck (piirtopöydän hiiri)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Vain luku: CFA4:n löytämät MIDI-ohjaimet, jog/shuttle-laitteet ja MIDI-aikakoodiportit. Ne asetetaan Ohjauspinnat- ja Aikakoodin synkronointi -sivuilla.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Vain luku: järjestelmän ilmoittamat kynät, airbrushit ja pöytähiiret. Waylandissa piirtopöytä näkyy joskus vasta, kun kynä koskettaa sitä ensimmäisen kerran.
+	Reading the input devices failed: {error}	Syötelaitteiden lukeminen epäonnistui: {error}
+	Receives	Vastaanottaa
+	Seat	Istuin
+	Sends	Lähettää
+	System ID	Järjestelmätunniste
+	Tangential pressure	Tangentiaalinen paine
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	Painekäyrä ja kynän painikkeet ovat järjestelmän asetuksia. Mikään CFA4-toiminto ei vielä käytä kynää, joten täällä ei ole mitään asetettavaa.
+	This device is set up on its own page.	Tämä laite asetetaan sen omalla sivulla.
+	Tilt (X/Y)	Kallistus (X/Y)
+	Timecode Sync…	Aikakoodin synkronointi…
+	USB ID	USB-tunniste
+	{count} control device(s) found	Ohjauslaitteita löytyi: {count}
+	{count} tablet device(s)	Piirtopöytälaitteita: {count}
+	{count} tablet device(s) found	Piirtopöytälaitteita löytyi: {count}
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakortti asetettu: {name}
+	Nothing	Ei mitään
+	Notify	Ilmoita
+	Open the Media Browser	Avaa mediaselain
+	When a camera card is inserted:	Kun kamerakortti asetetaan:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Käytettävissä tiedostoina
+	No access	Ei käyttöoikeutta
+	No access to {name}	Ei käyttöoikeutta: {name}
+	Product	Tuote
+	Protocol	Protokolla
+	Reading the USB devices failed: {error}	USB-laitteiden lukeminen epäonnistui: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Järjestelmä ei ole liittänyt sitä tiedostoina; GNOME-pohjaisilla työpöydillä tiedostonhallinnan avaaminen liittää sen.
+	USB camera / phone (PTP/MTP)	USB-kamera / puhelin (PTP/MTP)
+	USB device {id}	USB-laite {id}
+	USB ids	USB-tunnisteet
+	User access	Käyttäjän käyttöoikeus
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Sinulla ei ole käyttöoikeutta kohteeseen {node}. Sen antava udev-sääntö tulee jakelun {package}-paketin mukana; irrota laite asennuksen jälkeen ja kytke se uudelleen.
+	{count} USB camera(s) or phone(s) found	USB-kameroita tai puhelimia löytyi: {count}
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Käyttäjäraporttien perusteella, ei juuri tämän kortin mittauksen.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	CFA4 ei asenna tätä. Se on käynnistystä muuttava, vain NVIDIAlle tarkoitettu GPL-2.0-only-ydinmoduuli.
+	Experimental	Kokeellinen
+	GPU Unlock (information)	GPU Unlock (tiedot)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock -tietolehti Järjestelmäasetuksissa (root)…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Laitteiston estämä
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Kannettavan GPU: avaus voi kadota, kun kone sammuttaa GPU:n joutokäynnillä.
+	NVIDIA GPU	NVIDIA-GPU
+	No NVIDIA GPU found.	NVIDIA-GPU:ta ei löytynyt.
+	Not supported	Ei tuettu
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Ei millään upstream-listalla. Ammattikortit (RTX A -sarja, datakeskukset) toimivat jo täydellä tensorinopeudella: avattavaa ei ole.
+	Partly works, not installable	Toimii osittain, ei asennettavissa
+	Reported	Raportoitu
+	Snapshot of {date}: {sources}	Tilannekuva {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Lähde: {project} {version}, commit {commit}, lisenssi {license}
+	The module accepts this card, but there is no measurement or report.	Moduuli hyväksyy tämän kortin, mutta mittausta tai raporttia ei ole.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Upstream sallii sen vain omalla kytkimellään ({switch}) ja kortin tarkalla PCI-osoitteella.
+	The upstream measured this exact card, stock and unlocked.	Upstream mittasi juuri tämän kortin, vakiona ja avattuna.
+	Untested	Testaamaton
+	Upstream installation guides:	Upstreamin asennusohjeet:
+	Upstream measurement	Upstream-mittaus
+	Watch list (not installable):	Seurantalista (ei asennettavissa):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Kanavakokoonpano
+	Default Input {name} is not connected: recording from the system default.	Oletussisääntulo {name} ei ole kytketty: tallennetaan järjestelmän oletuksesta.
+	Input	Sisääntulo
+	Input level: peak {peak}, RMS {rms}	Sisääntulon taso: huippu {peak}, RMS {rms}
+	Last detected: {time}	Viimeksi havaittu: {time}
+	Measuring {name} for 3 seconds…	Mitataan laitetta {name} 3 sekuntia…
+	More than two output channels	Yli kaksi ulostulokanavaa
+	No audio device found: playback is silent.	Äänilaitetta ei löytynyt: toisto on äänetön.
+	No connected device to test.	Ei kytkettyä laitetta testattavaksi.
+	None found	Ei löytynyt
+	Not connected now. The setting is kept; the system default plays until it is back.	Ei nyt kytketty. Asetus säilyy; järjestelmän oletus soi, kunnes laite palaa.
+	Playback at 48 kHz, stereo, float	Toisto 48 kHz, stereo, liukuluku
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	Toisto noudattaa median näytteenottotaajuutta; puskuri noudattaa äänipalvelinta.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz:n ääni −18 dBFS:llä laitteessa {name}: vasen ulostulossa {l}, sitten oikea ulostulossa {r}.
+	Preferred format	Ensisijainen muoto
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-varajärjestelmä (PipeWire ei käynnisty tässä)
+	Reading the audio devices failed: {error}	Äänilaitteiden lukeminen epäonnistui: {error}
+	Recording	Tallennus
+	Sample formats	Näytemuodot
+	Sample rate	Näytteenottotaajuus
+	Sound server: {server}	Äänipalvelin: {server}
+	Stop playback to test a device.	Pysäytä toisto testataksesi laitetta.
+	Test Audio Device	Testaa äänilaite
+	The device could not be opened.	Laitetta ei voitu avata.
+	The device does not record float samples.	Laite ei tallenna liukulukunäytteitä.
+	The device does not take 48 kHz float.	Laite ei hyväksy 48 kHz:n liukulukua.
+	The test failed: {error}	Testi epäonnistui: {error}
+	offline	ei kytketty
+	system default	järjestelmän oletus
+	used by CFA4	CFA4 käyttää
+	{name} is not connected: the system default is used.	{name} ei ole kytketty: käytetään järjestelmän oletusta.
+	{outputs} output(s), {inputs} input(s) found	Löytyi {outputs} ulostuloa, {inputs} sisääntuloa
+# CFA4-SETTINGS-HW-008 N
+	Available	Käytettävissä
+	Compressed RAM (zram)	Pakattu RAM (zram)
+	Could not be read	Ei voitu lukea
+	Decoded frames held by CFA4	CFA4:n pitämät puretut kuvat
+	Memory limit (control group)	Muistiraja (ohjausryhmä)
+	Reading the memory failed: {error}	Muistin lukeminen epäonnistui: {error}
+	System memory	Järjestelmämuisti
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	Kuvavälimuisti ({budget}) on suurempi kuin CFA4:n ohjausryhmän muistiraja ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	Kuvavälimuisti ({budget}) on yli puolet käytettävissä olevasta muistista ({available}).
+	Total	Yhteensä
+	{free} free of {total}	{free} vapaana / {total}
+	{stored} stored	{stored} tallennettu
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} käytettävissä; kuvavälimuisti {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-aineistot
+	3D Assets…	3D-aineistot…
+	3D Tools	3D-työkalut
+	Route:	Reitti:
+	Check Files	Tarkista tiedostot
+	Relink…	Yhdistä uudelleen…
+	Import 3D Asset	Tuo 3D-aineisto
+	Relink 3D Asset	Yhdistä 3D-aineisto uudelleen
+	Up to date	Ajan tasalla
+	Changed since import	Muuttunut tuonnin jälkeen
+	File not found	Tiedostoa ei löytynyt
+	A dependency is missing	Riippuvuus puuttuu
+	Path not allowed	Polku ei ole sallittu
+	Cannot be read	Ei voi lukea
+	missing	puuttuu
+	The 3D asset was removed.	3D-aineisto poistettiin.
+	The 3D asset was imported.	3D-aineisto tuotiin.
+	Clip Black	Mustan leikkaus
+	Clip White	Valkoisen leikkaus
+	Foreground Level	Etualan taso
+	Foreground Recovery	Etualan palautus
+	Spill Compensation	Heijastuksen kompensointi
+	Translucent Screen Key	Läpikuultava ruutuavain
+	Proxy and Preview	Välityspalvelin ja esikatselu
+	Transcoding	Uudelleenkoodaus
+	New projects start with proxy creation on import	Uudet projektit luovat proxyt tuonnissa
+	Proxy preset	Proxy-esiasetus
+	Make proxies only of clips wider than	Luo proxyt vain leveämmistä leikkeistä kuin
+	Proxy folder	Proxy-kansio
+	Look for the proxies a camera wrote when importing	Etsi tuonnissa kameran kirjoittamat proxyt
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Tyhjä kansio tarkoittaa median vieressä olevaa Proxies-kansiota. Proxyt käynnistävä kytkin on Media-sivulla. Olemassa olevat projektit säilyttävät tuontiasetuksensa.
+	Transcode preset	Uudelleenkoodauksen esiasetus
+	Offer a transcode for files only a supplementary backend opens	Tarjoa uudelleenkoodausta tiedostoille, jotka vain lisätaustajärjestelmä avaa
+	Use the transcoded file in the project (the original stays on disk)	Käytä projektissa uudelleenkoodattua tiedostoa (alkuperäinen jää levylle)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	CFA4 ei koskaan koodaa uudelleen itsestään: tarjous on rivi, jonka voi ohittaa.
+	Transcode…	Koodaa uudelleen…
+	Interface	Käyttöliittymä
+	Simple	Yksinkertainen
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Yksinkertainen näyttää vain Projekti-paneelin, monitorit ja aikajanan; muut paneelit pysyvät Ikkuna-valikossa, ja jokainen valikko ja komento toimii kuten Täydessä.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: yllä oleva tiedosto on vasen silmä, oikea silmä on toinen tiedosto
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Äänikanavat
+	Choose the film folder, the projector certificate and the KDM folder.	Valitse elokuvan kansio, projektorin varmenne ja KDM-kansio.
+	Choose the location and the film name.	Valitse sijainti ja elokuvan nimi.
+	Choose the right-eye file.	Valitse oikean silmän tiedosto.
+	Choose the video file.	Valitse videotiedosto.
+	Cinema	Elokuvateatteri
+	Create KDM	Luo KDM
+	Create KDM…	Luo KDM…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-moottori
+	DCP made: {path}	DCP luotu: {path}
+	DCP standard	DCP-standardi
+	DCP with DCP-o-matic	DCP DCP-o-maticilla
+	DCP with DCP-o-matic…	DCP DCP-o-maticilla…
+	DCP-o-matic film folder	DCP-o-maticin elokuvakansio
+	DCP-o-matic status is not known yet.	DCP-o-maticin tilaa ei vielä tiedetä.
+	Disk space needed: about {size} (intermediate master and DCP)	Tarvittava levytila: noin {size} (välimaster ja DCP)
+	Encrypt the DCP (KDMs are needed to play it)	Salaa DCP (toistoon tarvitaan KDM:t)
+	Film name	Elokuvan nimi
+	Formulation	Muotoilu
+	Frame rate	Kuvataajuus
+	From the content	Sisällöstä
+	Interop is the older packaging some cinema servers still need	Interop on vanhempi pakkaustapa, jota jotkin elokuvateatterien palvelimet vielä tarvitsevat
+	KDM folder	KDM-kansio
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Säilytä DCP-o-maticin elokuvakansio: sisältöavaimet ovat vain siellä, ja jokainen KDM tehdään siitä.
+	Looked in: {dir}	Haettu kansiosta: {dir}
+	Make DCP	Luo DCP
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Levytila ei riitä välimasteriin ja DCP:hen.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Valinnainen: .srt, .ssa, .ass tai DCP-tekstitys .xml-tiedostona
+	Optional: certificate files, separated by ;	Valinnainen: varmennetiedostot, eroteltuna merkillä ;
+	Projector certificate	Projektorin varmenne
+	Publish	Julkaise
+	Right eye	Oikea silmä
+	Starting DCP-o-matic…	DCP-o-matic käynnistyy…
+	The DCP is made by DCP-o-matic	DCP:n tekee DCP-o-matic
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	CFA4:n mukana tuleva DCP-o-matic ei sisällä KDM-työkalua.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	CFA4:n mukana tuleva DCP-o-matic puuttuu tai on vioittunut.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	Sisältöavaimet pysyvät elokuvakansiossa; CFA4 ei koskaan kopioi tai näytä niitä.
+	The engine did not start a job.	Moottori ei käynnistänyt työtä.
+	The film name; the DCP folder gets its ISDCF name	Elokuvan nimi; DCP-kansio saa ISDCF-nimensä
+	This engine has no DCP-o-matic support.	Tämä moottori ei tue DCP-o-maticia.
+	Trusted devices	Luotetut laitteet
+	Turn off forensic marking of the picture	Poista kuvan forensinen merkintä käytöstä
+	Turn off forensic marking of the sound	Poista äänen forensinen merkintä käytöstä
+	Valid for	Voimassa
+	Valid from	Voimassa alkaen
+	Valid from now	Voimassa nyt alkaen
+	Video bit rate	Videon bittinopeus
+	Video file	Videotiedosto
+	Video files	Videotiedostot
+	hours	tuntia
+	not enough	ei riitä
+	weeks	viikkoa
+	years	vuotta
+	{count} KDMs made	{count} KDM:ää luotu
+	Cinema screen	Elokuvasali
+	The 3D asset was relinked.	3D-aineisto yhdistettiin uudelleen.
+	All files are as imported.	Kaikki tiedostot ovat tuonnin mukaisia.
+	Some files changed or are missing.	Joitakin tiedostoja on muutettu tai ne puuttuvat.
+	Files the asset needs:	Aineiston tarvitsemat tiedostot:
+	Not carried over from the file:	Ei siirretty tiedostosta:
+	A: external EXR exchange	A: ulkoinen EXR-vaihto
+	B: native import	B: natiivituonti
+	H.264 (full size)	H.264 (täysi koko)
+	H.264, ¼ size	H.264, ¼ koko
+	H.264, ½ size	H.264, ½ koko
+	ProRes 422 HQ (full size)	ProRes 422 HQ (täysi koko)
+	ProRes 422 LT (full size)	ProRes 422 LT (täysi koko)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ koko
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ koko
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ koko
+# F10-C17: credits template browser (kinds, genres)
+	Action	Toiminta
+	Add Genre…	Lisää lajityyppi…
+	Add…	Lisää…
+	All genres	Kaikki lajityypit
+	All kinds	Kaikki lajit
+	Animated Text	Animoitu teksti
+	Browse the credits and graphics templates by kind and genre, with a picture of each	Selaa tekijätieto- ja grafiikkamalleja lajin ja lajityypin mukaan, kustakin kuva
+	Cast Introductions	Henkilöesittelyt
+	Chapter Titles	Lukujen otsikot
+	Classic Credits	Perinteiset lopputekstit
+	Comedy	Komedia
+	Credits template (*.cfa4credtpl)	Tekijätietomalli (*.cfa4credtpl)
+	Dance	Tanssielokuva
+	Documentary	Dokumentti
+	Documentary Titles	Dokumentin otsikot
+	Drama	Draama
+	Everywhere	Kaikkialla
+	Family and Children	Perhe- ja lastenelokuva
+	Fantasy	Fantasia
+	Film Endings	Elokuvien lopetukset
+	Film Openings	Elokuvien avaukset
+	Genre	Lajityyppi
+	Genres	Lajityypit
+	Genres: {genres}	Lajityypit: {genres}
+	Genres…	Lajityypit…
+	Graphics template (*.fcgt)	Grafiikkamalli (*.fcgt)
+	Graphics templates inside: {names}	Sisältyvät grafiikkamallit: {names}
+	Graphics templates too	Myös grafiikkamallit
+	Hide	Piilota
+	Historical and Costume	Historiallinen ja pukudraama
+	Horror	Kauhu
+	Live Show and Broadcast	Suora lähetys ja ohjelma
+	Made for	Tarkoitettu
+	Made for: {kinds}	Tarkoitettu: {kinds}
+	Music and Musical	Musiikki ja musikaali
+	My templates	Omat mallit
+	Name of the genre:	Lajityypin nimi:
+	News	Uutiset
+	No template matches.	Mikään malli ei vastaa.
+	Parody	Parodia
+	Reality Show	Tositv
+	Rename Genre…	Nimeä lajityyppi uudelleen…
+	Rolling Credits	Rullaavat lopputekstit
+	Romance	Romantiikka
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Tallenna kopio uudella nimellä lajeineen ja lajityyppeineen; sisäänrakennettu malli pysyy ennallaan
+	Save as…	Tallenna nimellä…
+	Save in	Tallenna kohteeseen
+	Science Fiction	Tieteiselokuva
+	Short and Festival Film	Lyhytelokuva ja festivaalielokuva
+	Show and Broadcast Graphics	Ohjelma- ja lähetysgrafiikka
+	Templates…	Mallit…
+	This project	Tämä projekti
+	Thriller and Crime	Trilleri ja rikos
+	Use this template in the Credits window (a graphics template is placed at the playhead)	Käytä mallia Tekijätiedot-ikkunassa (grafiikkamalli sijoitetaan toistokohtaan)
+	War	Sota
+	Western	Lännenelokuva
+	{name} (graphics template)	{name} (grafiikkamalli)
+	{name} (hidden)	{name} (piilotettu)
+	Edge Contrast	Reunakontrasti
+	Matte Refine	Maskin tarkennus
+	Refine Amount	Tarkennuksen määrä
+	Refine Detail	Tarkennuksen yksityiskohdat
+	Refine Radius	Tarkennuksen säde
+# F10-C18: text warp and glow
+	Arc	Kaari
+	Glow Blur	Hehkun sumennus
+	Glow Opacity	Hehkun peittävyys
+	Glow Size	Hehkun koko
+	Perspective Distance	Perspektiivin etäisyys
+	Perspective Tilt	Perspektiivin kallistus
+	Perspective Turn	Perspektiivin kääntö
+	Text Warp	Tekstin vääristys
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-kansio (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, luvut sekvenssin lukumerkeistä
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Laadun viritys
+	Lookahead	Lookahead
+	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	High quality	Korkea laatu
+	Ultra high quality	Erittäin korkea laatu
+	Headphone monitor	Kuulokevalvonta
+	Monitor	Valvonta
+	Speakers (stereo)	Kaiuttimet (stereo)
+	Headphones (binaural)	Kuulokkeet (binauraalinen)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-sarja (sisäänrakennettu tai .maudhrtf-tiedosto)
+	Room	Tila
+	LFE level cut	LFE-vaimennus
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alhaalta ylös
+	From Center	Keskeltä
+	Invert Mask	Käänteinen maski
+	Mask and Reveal	Maski ja paljastus
+	Mask with Layer	Maskaa tasolla
+	Reveal	Paljastus
+	Reveal Progress	Paljastuksen edistyminen
+	Reveal Softness	Paljastuksen pehmeys
+	Right to Left	Oikealta vasemmalle
+	Top to Bottom	Ylhäältä alas
+	Expr	Lauseke
+	Save Expression	Tallenna lauseke
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(pois)
+	All mice	Kaikki hiiret
+	Calibrate left/right	Kalibroi vasen/oikea
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrointi: paina valitun hiiren vasenta ja sitten oikeaa painiketta, ja sitten Pysäytä.
+	Evdev devices	Evdev-laitteet
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev lukee vain tässä päälle kytketyt laitteet ja vain, kun jokin CFA4-ikkuna on aktiivinen.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakilla ei ole pääsyä syöttölaitteisiin: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 tai uudempi).
+	Left/right swap	Vasemman/oikean vaihto
+	Middle-button emulation is on for this mouse.	Keskipainikkeen emulointi on päällä tässä hiiressä.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ei oikeutta lukea laitetta: asenna CFA4:n udev-sääntö (uaccess) ja kytke laite uudelleen.
+	Not swapped	Ei vaihdettu
+	Old single-device setting (read-only): {device}	Vanha yhden laitteen asetus (vain luku): {device}
+	Refresh devices	Päivitä laitteet
+	Swapped	Vaihdettu
+	Take over	Ota käyttöön
+	The device list is not available.	Laiteluettelo ei ole käytettävissä.
+	The same device in another port? It was {device}.	Sama laite toisessa portissa? Se oli {device}.
+	The two paths would give different roles.	Kaksi reittiä antaisi eri roolit.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Laite ilmoittaa itsensä myös näppäimistöksi ja voi lähettää näppäinpainalluksia. CFA4 käsittelee vain opitut painikekoodit, mutta järjestelmän oikeus koskee koko laitetta.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Kaksi kytkettyä hiirtä parittaa saman Qt-painikkeen {code}; samassa ikkunassa niiden Qt-kopiota ei voi erottaa.
+	keyboard interface	näppäimistöliitäntä
+	mouse	hiiri
+	unplugged	irrotettu
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Osoittimen alla ei ole avainkehystä
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Osoittimen alla ei ole mitään, mihin siirtyä
+	No effect under the pointer	Osoittimen alla ei ole tehostetta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Osoittimen alla ei ole projektin kohdetta
+# F10-C18c: character animation
+	Animate	Animoi
+	Backward	Taaksepäin
+	Character Animation	Merkkianimaatio
+	Forward	Eteenpäin
+	Letters	Kirjaimet
+	Lines	Rivit
+	Overlap	Limitys
+	Start Offset	Alkusiirtymä
+	Start Opacity	Alkupeittävyys
+	Start Rotation	Alkukierto
+	Start Scale	Alkuskaala
+	Words	Sanat
+	Binaural stereo (for headphones)	Binauraalinen stereo (kuulokkeille)
+	Quick Clip	Pikaleike
+	QuickClip	Pikaleike
+	Open in Quick Clip	Avaa Pikaleikkeessä
+	Open in Quick Mode	Avaa pikatilassa
+	Open in Full Editor	Avaa täydessä editorissa
+	Drag video files here, or click Open	Vedä videotiedostoja tähän tai napsauta Avaa
+	Cut at Playhead	Leikkaa toistopään kohdalta
+	Move Earlier	Siirrä aiemmaksi
+	Move Later	Siirrä myöhemmäksi
+	Check and Export…	Tarkista ja vie…
+	Comes in a later version of the quick mode	Tulossa pikatilan myöhempään versioon
+	No problems found.	Ongelmia ei löytynyt.
+	{count} problems marked on the timeline.	{count} ongelmaa merkitty aikajanalle.
+	No quick clip yet	Ei vielä pikaleikettä
+	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
+	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}

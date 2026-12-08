@@ -75,6 +75,7 @@ decoder does not support) makes `integrity.decode` NOT_RUN, never PASS.
 | `probe.video` | codec, size, frame rate, time base, pixel format, pixel aspect; against the plan |
 | `probe.color` | primaries, transfer, matrix, range, HDR metadata (PQ without mastering metadata warns) |
 | `probe.audio` | sample rate, channels, codec per stream; against the plan |
+| `probe.timecode` | the MP4 / MOV `tmcd` track: present (WARN when missing), start timecode in the detail, and a counter that runs on from sample to sample (a jump is an event; the day wrap is not a jump). Other containers: NOT_RUN (TV-F1, TV-02) |
 | `probe.consistency` | duration present, empty tracks, codec setup changes, variable frame rate (warn), broken timestamps |
 | `integrity.decode` | every sample decodes (errors with frame / time code) |
 | `integrity.frameCount` | decoded pictures minus the planned frame count |
@@ -99,6 +100,8 @@ every track.
 | `audio.silence` | stretches of 2 s or more below −60 dBFS (WARN, with start and end); a whole track below −60 dBFS (FAIL) |
 | `audio.layout` | decoded channel count against the plan (FAIL); a channel below −60 dBFS while another carries signal (WARN). Per-channel peaks and dual mono are in the detail |
 | `video.black` | black pictures: 98 % of the luma at most 10 % above black (as `ffmpeg blackdetect`). Runs inside the programme WARN with start and end; black at the very start or end (fades, slates) is counted in the detail only; an all-black file FAILs |
+| `video.scan` | declared field order against measured combing (a line differs from both neighbours in the same direction by more than 24 of 255 levels at 0.5 % of the sampled pixels). A stream declared progressive with combing in at least 10 % of the pictures, or declared interlaced without any combing, WARNs; 16-bit pictures are not measured (NOT_RUN when none can be) (TV-F1, TV-02) |
+| `video.frozen` | a frozen picture: consecutive pictures whose mean luma difference (64×36 grid) is at most 0.5 of 255 levels, held for 2 s or more (50 pictures when there are no presentation times). Black pictures are left to `video.black`. Each run WARNs with start and end; a pre-screen to look at, not a verdict (stills and slates are legitimate). Not in a built-in profile yet: name it in a profile (TV-F1) |
 | `video.clipBlack`, `video.clipWhite` | share of luma samples beyond the EBU R 103 limits, −1 % and 103 % (8-bit limited range: below 13.8, above 241.6; full range: the first and last code), %. The worst picture is an event |
 | `video.contactSheet` | 12 evenly spaced pictures in a 4-column PNG for the human review; the detail lists their frames and time codes and the PNG's SHA-256 (`--contact-sheet` writes it, and the path goes in the detail) |
 | `video.referenceSsim` | NOT_RUN: needs the preview reference frames the engine supplies (stage E) |
@@ -116,10 +119,14 @@ or time code). Ids are part of the report format and are never renamed.
 
 | Group | Ids |
 |---|---|
-| input | `probe.open`, `probe.video`, `probe.color`, `probe.audio`, `probe.consistency` |
+| input | `probe.open`, `probe.video`, `probe.color`, `probe.audio`, `probe.timecode`, `probe.consistency` |
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
-| picture | `video.contactSheet`, `video.black`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+| picture | `video.contactSheet`, `video.black`, `video.scan`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+
+### Caption QC (module `cfa4_qc::captions`, TV-F1d)
+
+Timing and layout rules on a parsed caption document (`cfa4-captions`), rule-based: `captions.empty`, `captions.order`, `captions.overlap`, `captions.duration` (default 833 ms to 7 s on screen), `captions.readingSpeed` (17 characters per second), `captions.lineLength` (42 characters) and `captions.lineCount` (2 lines). Every limit is a field of `CaptionLimits`. Inline tags do not count as characters. The module only reads; wiring it into a QC run (how the caption file reaches the run) is a separate step.
 
 `integrity.frameCount` and `integrity.duration` are the difference from the render plan
 (0 = as planned).

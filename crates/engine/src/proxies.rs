@@ -409,7 +409,9 @@ pub fn proxy_dir(media: &str, dest: Option<&str>) -> PathBuf {
 
 /// `media.createProxies {items?, preset?, destination?, wait?}`.
 pub fn create(s: &mut Session, p: &Value) -> Result<Value> {
-    let pr = preset(str_p(p, "preset").unwrap_or(DEFAULT_PROXY_PRESET)).ok_or_else(|| bad("media.createProxies", "unknown preset (see media.proxyPresets)"))?;
+    let pr = preset(str_p(p, "preset").unwrap_or(&s.prefs.proxy.preset))
+        .filter(|x| x.proxy)
+        .ok_or_else(|| bad("media.createProxies", "unknown preset (see media.proxyPresets)"))?;
     let items = items_param(s, p);
     // default: Project Settings ▸ Scratch Disks ▸ Captured and Generated, else next to the media
     let dest = str_p(p, "destination").map(str::to_string).or_else(|| {
@@ -510,11 +512,12 @@ pub fn ingest(s: &mut Session, items: &[ItemId]) -> Result<Value> {
     }
     // Ingest settings travel in a project file. A destination only becomes active after this
     // machine has chosen it, or when it is safely inside the project folder.
-    let destination = ing
-        .destination
-        .as_deref()
-        .filter(|d| !d.is_empty())
-        .and_then(|d| crate::project_tools::trusted_scratch(Some(d), s.path.as_deref(), &s.prefs.auto_save.scratch_folders));
+    // (the folder Settings ▸ Proxy and Preview names is this machine's own choice)
+    let own = Some(s.prefs.proxy.destination.as_str()).filter(|d| !d.is_empty() && ing.destination.as_deref() == Some(*d));
+    let destination = ing.destination.as_deref().filter(|d| !d.is_empty()).and_then(|d| match own {
+        Some(own) => crate::doc_path::resolve(own, s.path.as_deref().map(Path::new)).ok().map(PathBuf::from),
+        None => crate::project_tools::trusted_scratch(Some(d), s.path.as_deref(), &s.prefs.auto_save.scratch_folders),
+    });
     if ing.destination.as_deref().is_some_and(|d| !d.is_empty()) && destination.is_none() {
         s.toast("Ingest: ignoring an untrusted project destination; choose it locally in Ingest Settings to enable copying.");
         return Ok(json!({"skipped": "untrusted ingest destination"}));
@@ -538,14 +541,27 @@ pub fn ingest(s: &mut Session, items: &[ItemId]) -> Result<Value> {
     let mut job = Value::Null;
     match ing.action {
         IngestAction::CreateProxies | IngestAction::CopyAndCreateProxies => {
-            let p = json!({"items": items.iter().map(|i| i.0).collect::<Vec<_>>(), "preset": if ing.preset.is_empty() { DEFAULT_PROXY_PRESET } else { ing.preset.as_str() }, "destination": destination.as_ref().map(|d| d.to_string_lossy().into_owned())});
-            if items.iter().any(|i| s.project.item(*i).and_then(|x| x.as_media()).is_some_and(|m| m.info.video.is_some() && m.info.kind == MediaKind::Movie)) {
+            // Settings ▸ Proxy and Preview ▸ only clips wider than `minWidth` get a proxy
+            let min_width = s.prefs.proxy.min_width;
+            let wide: Vec<u64> = items
+                .iter()
+                .filter(|i| {
+                    s.project
+                        .item(**i)
+                        .and_then(|x| x.as_media())
+                        .is_some_and(|m| m.info.kind == MediaKind::Movie && m.info.video.as_ref().is_some_and(|v| v.width > min_width))
+                })
+                .map(|i| i.0)
+                .collect();
+            if !wide.is_empty() {
+                let preset = if ing.preset.is_empty() { s.prefs.proxy.preset.clone() } else { ing.preset.clone() };
+                let p = json!({"items": wide, "preset": preset, "destination": destination.as_ref().map(|d| d.to_string_lossy().into_owned())});
                 job = create(s, &p)?;
             }
         }
         IngestAction::Transcode => {
-            let pr =
-                preset(if ing.preset.is_empty() { DEFAULT_TRANSCODE_PRESET } else { ing.preset.as_str() }).ok_or_else(|| bad("ingest", "unknown preset"))?;
+            let pr = preset(if ing.preset.is_empty() { s.prefs.transcode.preset.as_str() } else { ing.preset.as_str() })
+                .ok_or_else(|| bad("ingest", "unknown preset"))?;
             let mut work = Vec::new();
             let mut taken = Vec::new();
             for &i in items {
@@ -564,7 +580,8 @@ pub fn ingest(s: &mut Session, items: &[ItemId]) -> Result<Value> {
                 work.push((i, output, pr));
             }
             if !work.is_empty() {
-                let id = start_job(s, format!("Ingest: transcode {} clip(s)", work.len()), work, OnDone::ReplaceMedia, false)?;
+                let on_done = if s.prefs.transcode.replace_in_project { OnDone::ReplaceMedia } else { OnDone::Nothing };
+                let id = start_job(s, format!("Ingest: transcode {} clip(s)", work.len()), work, on_done, false)?;
                 job = json!({"job": id});
             }
         }
@@ -573,8 +590,79 @@ pub fn ingest(s: &mut Session, items: &[ItemId]) -> Result<Value> {
     Ok(json!({"copied": copied, "job": job}))
 }
 
+/// `media.transcode {items?, preset?, destination?, replace?, wait?}`: a background transcode of
+/// the clips with our own encoders (Settings ▸ Transcoding gives the defaults). The originals stay
+/// on disk; with `replace` the project points at the transcodes.
+pub fn transcode_command(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "media.transcode";
+    let pr = preset(str_p(p, "preset").unwrap_or(&s.prefs.transcode.preset))
+        .filter(|x| !x.proxy)
+        .ok_or_else(|| bad(CMD, "unknown transcode preset (see media.proxyPresets)"))?;
+    let replace = bool_p(p, "replace").unwrap_or(s.prefs.transcode.replace_in_project);
+    let dest = str_p(p, "destination").filter(|d| !d.is_empty()).map(PathBuf::from);
+    let mut work = Vec::new();
+    let mut taken = Vec::new();
+    let mut skipped = Vec::new();
+    for i in items_param(s, p) {
+        let Some((clip, path, name)) = media_path(&s.project, i) else {
+            skipped.push(json!({"item": i.0, "reason": "not file media"}));
+            continue;
+        };
+        if clip.info.video.is_none() || !matches!(clip.info.kind, MediaKind::Movie) {
+            skipped.push(json!({"item": i.0, "reason": format!("{name} has no video to transcode")}));
+            continue;
+        }
+        let dir = dest.clone().unwrap_or_else(|| Path::new(&path).parent().unwrap_or(Path::new(".")).join("Transcoded"));
+        let stem = Path::new(&path).file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or(name);
+        let output = reserve_unique_path(&dir, &stem, "", pr.extension, &taken)?;
+        taken.push(output.path().to_string_lossy().into_owned());
+        work.push((i, output, pr));
+    }
+    if work.is_empty() {
+        return Err(EngineError::Other(format!(
+            "nothing to transcode: {}",
+            skipped.iter().filter_map(|v| v["reason"].as_str()).collect::<Vec<_>>().join("; ")
+        )));
+    }
+    let outputs: Vec<Value> = work.iter().map(|(i, o, _)| json!({"item": i.0, "path": o.path()})).collect();
+    let label = format!("Transcode ({} clip{})", work.len(), if work.len() == 1 { "" } else { "s" });
+    let job = start_job(s, label, work, if replace { OnDone::ReplaceMedia } else { OnDone::Nothing }, bool_p(p, "wait").unwrap_or(false))?;
+    Ok(json!({"job": job, "preset": pr.id, "outputs": outputs, "skipped": skipped}))
+}
+
+/// The imported clips only a supplementary backend opens, when Settings ▸ Transcoding asks for an
+/// offer. The offer is a toast; nothing is transcoded.
+pub fn offer_transcodes(s: &mut Session, items: &[ItemId]) -> Vec<u64> {
+    if !s.prefs.transcode.offer_for_backend_media {
+        return Vec::new();
+    }
+    let ids: Vec<u64> = items
+        .iter()
+        .filter(|i| media_path(&s.project, **i).is_some_and(|(clip, path, _)| clip.info.video.is_some() && cfa4_media::opened_by_fallback(Path::new(&path))))
+        .map(|i| i.0)
+        .collect();
+    if !ids.is_empty() {
+        s.toast(format!(
+            "{} file{} opened by a supplementary backend: a transcode is recommended (Clip ▸ Transcode…)",
+            ids.len(),
+            if ids.len() == 1 { "" } else { "s" }
+        ));
+    }
+    ids
+}
+
 pub fn commands() -> Vec<CommandSpec> {
     vec![
+        CommandSpec {
+            id: "media.transcode",
+            label: "Transcode…",
+            menu: &["Clip", "Proxy"],
+            shortcut: None,
+            params: r#"{"items":[id]?,"preset":"prores_lt|prores_hq|h264"?,"destination":str?,"replace":bool?,"wait":bool=false}"#,
+            enabled: has_file_media,
+            run: transcode_command,
+            journal: true,
+        },
         CommandSpec {
             id: "media.createProxies",
             label: "Create Proxies…",

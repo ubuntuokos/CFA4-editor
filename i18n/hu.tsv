@@ -7,6 +7,10 @@
 # copied; add entries the same way. Product and format names (CFA4, AAF, EDL…) keep
 # their spelling.
 
+	Inner/Outer Matte	Belső/külső matte
+	Inner Matte	Belső matte
+	Outer Matte	Külső matte
+	Sample Radius	Mintavételi sugár
 	'{name}' already exists. Replace it?	A(z) „{name}” már létezik. Lecseréli?
 	AAC	AAC
 	AAF…	AAF…
@@ -5210,6 +5214,8 @@ export.summary	Low	alacsony
 	Import Markers from CSV…	Jelölők importálása CSV-ből…
 	Import EDL as Segments…	EDL importálása szegmensként…
 	Export Segments as EDL…	Szegmensek exportálása EDL-ként…
+	Difference Matte	Különbségi matte
+	Clean Plate	Tiszta háttér
 	DSD (DSF)	DSD (DSF)
 	DSD64 (DSF)	DSD64 (DSF)
 	DSF, stereo 1-bit DSD at 2.8224 MHz (SACD rate)	DSF, sztereó 1 bites DSD 2,8224 MHz-en (SACD-frekvencia)
@@ -5277,3 +5283,621 @@ export.summary	Low	alacsony
 	UHD 2160p 59.94 fps	UHD 2160p 59.94 fps
 	UHD 2160p 60 fps	UHD 2160p 60 fps
 	Vertical HD 1080x1920 30 fps	Vertical HD 1080x1920 30 fps
+	Recipes	Receptek
+	Opening	Nyitány
+	Outro	Zárás
+	Transition	Átmenet
+	Typography	Tipográfia
+	Camera	Kamera
+	Rhythm	Ritmus
+	Interaction	Interakció
+	UI entrance	Felület-belépő
+	Data	Adat
+	Position X	Pozíció X
+	Position Y	Pozíció Y
+	Scale width	Méret (szélesség)
+	Scale height	Méret (magasság)
+	Draft	Vázlat
+	In review	Átnézés alatt
+	Approved	Jóváhagyva
+	Nothing to preview	Nincs mit előnézni
+	No recipe folder	Nincs recept-mappa
+	Open folder…	Mappa megnyitása…
+	Search recipes	Receptek keresése
+	Apply to selected clips	Alkalmazás a kijelölt klipekre
+	{n} recipes loaded.	{n} recept betöltve.
+	{n} files were refused (first: {file}: {code}).	{n} fájlt elutasítottunk (az első: {file}: {code}).
+	All categories	Minden kategória
+	All tags	Minden címke
+	{shown} of {total} recipes	{shown} / {total} recept
+	Select a recipe	Válasszon egy receptet
+	This recipe animates {n} clips, in this order: {names}. Select that many clips.	Ez a recept {n} klipet animál, ebben a sorrendben: {names}. Jelöljön ki ennyi klipet.
+	The source text is valid; this is its preview. Apply uses the library recipe.	A forrásszöveg érvényes; ez az előnézete. Az alkalmazás a könyvtár receptjét használja.
+	Tip	Tipp
+	Important	Fontos
+	Caution	Vigyázat
+	HTML (shown as text, not run):	HTML (szövegként látható, nem fut le):
+	Changes requested	Módosítást kért
+	Execution authorized	Végrehajtás engedélyezve
+	Executing	Végrehajtás folyamatban
+	Completed	Befejezve
+	Goal	Cél
+	Exclusions	Kizárások
+	Dependencies	Függőségek
+	Risks	Kockázatok
+	Acceptance criteria	Átvételi feltételek
+	Expected output	Elvárt kimenet
+	Agent	Ügynök
+	Session	Munkamenet
+	Plan Review	Terv-átnézés
+	No plans yet.	Még nincs terv.
+	Plans are not available: {why}	A tervek nem érhetők el: {why}
+	{n} plans	{n} terv
+	(start of the plan)	(a terv eleje)
+	Content hash: {hash}	Tartalom kivonata: {hash}
+	Plan scope	A terv hatóköre
+# CFA4-SETTINGS-HW-003: System Settings (root) page
+	System Settings (root)	Rendszerszintű beállítások (root)
+	System Settings (root)…	Rendszerszintű beállítások (root)…
+	GPU access	GPU-hozzáférés
+	VA-API drivers	VA-API-meghajtók
+	NPU driver	NPU-meghajtó
+	Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards.	Megnyithatja-e az összes GPU- és NPU-eszközcsomópontot. A javítás felveszi a hiányzó csoportba (render, video); utána ki- és be kell jelentkezni.
+	The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC.	Az Intel és AMD GPU-k hardveres videodekódoló meghajtója (Ubuntu-csomagok). NVIDIA-n nem kell, ott az NVDEC dekódol.
+	Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install.	Megvan-e az NPU kernelmodulja és firmware-e. Csak ellenőrzés: a CFA4 megmutatja, mit kell telepíteni.
+	Not needed	Nem kell
+	Waiting for logout	Kijelentkezésre vár
+	Undo: {command}	Visszavonás: {command}
+	The engine sent no plan.	A motor nem küldött tervezetet.
+	Plan failed: {error}	A tervezet nem készült el: {error}
+	Waiting for the administrator password…	Várakozás a rendszergazdai jelszóra…
+	Done.	Kész.
+	Log out and in again for the change to take effect.	A változás ki- és bejelentkezés után lép életbe.
+	Cancelled: nothing was changed.	Megszakítva: semmi nem változott.
+	Failed: {error}	Nem sikerült: {error}
+	Rolled back: {steps}	Visszagördítve: {steps}
+	unknown error	ismeretlen hiba
+	The actions here ask for an administrator password and change the system outside CFA4.	Az itt lévő műveletek rendszergazdai jelszót kérnek, és a CFA4-en kívül módosítják a rendszert.
+	Check All	Összes ellenőrzése
+	Check failed: {error}	Az ellenőrzés nem sikerült: {error}
+	Changes cannot be made from this build (missing: {missing}). The checks still run.	Ebből a buildből nem lehet módosítani (hiányzik: {missing}). Az ellenőrzések futnak.
+	Components	Komponensek
+	Log	Napló
+	No system change was made by CFA4 yet.	A CFA4 még nem módosította a rendszert.
+	State: {state}	Állapot: {state}
+	Plan…	Tervezet…
+	Run Undo…	Visszavonás futtatása…
+	Apply…	Alkalmazás…
+	Undo…	Visszavonás…
+	Undo plan	Visszavonási tervezet
+	Plan	Tervezet
+	Nothing to do.	Nincs teendő.
+	A GPU or NPU needs a group or a driver: open System Settings (root)…	Egy GPU-hoz vagy NPU-hoz csoporttagság vagy meghajtó kell: Rendszerszintű beállítások (root)…
+	Install the VA-API driver or fix GPU access: System Settings (root)…	VA-API-meghajtó telepítése vagy a GPU-hozzáférés javítása: Rendszerszintű beállítások (root)…
+# CFA4-SETTINGS-HW-003: Hardware Overview and the device page
+	A GPU or NPU cannot be opened: a group membership is missing (System Settings (root)).	Egy GPU vagy NPU nem nyitható meg: hiányzik egy csoporttagság (Rendszerszintű beállítások (root)).
+	CFA4 does not install GPU vendor drivers. Group membership and the VA-API driver are fixed on System Settings (root).	A CFA4 nem telepít gyártói GPU-meghajtót. A csoporttagság és a VA-API-meghajtó a Rendszerszintű beállítások (root) oldalon javítható.
+	CPU	CPU
+	Decoded frames: {budget}	Dekódolt képek: {budget}
+	Diagnostics	Diagnosztika
+	Drivers	Meghajtók
+	Every job runs here	Minden feladat itt fut
+	Hardware Overview…	Hardveráttekintés…
+	Kernel driver: {driver}	Kernelmeghajtó: {driver}
+	Log out and in again for the GPU group to take effect.	A GPU-csoport ki- és bejelentkezés után lép életbe.
+	No GPU or NPU: everything runs on the CPU.	Nincs GPU vagy NPU: minden a CPU-n fut.
+	No audio output: playback is silent.	Nincs hangkimenet: a lejátszás néma.
+	No component.	Nincs komponens.
+	No control surface connected.	Nincs vezérlőfelület csatlakoztatva.
+	No device found.	Nem található eszköz.
+	No hardware decoder ({reason}).	Nincs hardveres dekóder ({reason}).
+	No kernel driver is bound to this device.	Ehhez az eszközhöz nem tartozik kernelmeghajtó.
+	Nothing to report.	Nincs jelentenivaló.
+	Open…	Megnyitás…
+	Overview	Áttekintés
+	Read-only: the state of this machine's hardware at a glance. Each row opens its own page.	Csak olvasható: a gép hardverének állapota egy pillantásra. Minden sor a saját oldalát nyitja meg.
+	Software decoding only	Csak szoftveres dekódolás
+	The processor	A processzor
+	{count} device(s) connected	{count} eszköz csatlakoztatva
+	{gpus} GPU, {npus} NPU	{gpus} GPU, {npus} NPU
+	{outputs} output(s), {inputs} input(s)	{outputs} kimenet, {inputs} bemenet
+	no driver	nincs meghajtó
+# CFA4-SETTINGS-HW-004 E: Displays, Storage Devices
+	1 monitor pixel = {n} display pixel(s)	1 monitorképpont = {n} kijelzőképpont
+	Auto-save	Automatikus mentés
+	CFA4 keeps none of its files here.	A CFA4 itt nem tárol fájlt.
+	CFA4 warns below {size} free.	A CFA4 {size} szabad hely alatt figyelmeztet.
+	CFA4's own display settings are on the Color page.	A CFA4 saját kijelzőbeállításai a Szín oldalon vannak.
+	Color management	Színkezelés
+	Display {n}	{n}. kijelző
+	Displays	Kijelzők
+	Displays…	Kijelzők…
+	File system	Fájlrendszer
+	Free	Szabad
+	Full-screen playback	Teljes képernyős lejátszás
+	Low on space: {free} free on {root}.	Kevés a hely: {free} szabad ezen: {root}.
+	Manufacturer	Gyártó
+	Media cache	Média-gyorsítótár
+	Media cache database	Média-gyorsítótár adatbázisa
+	Monitor pixels	Monitorképpontok
+	Mount point	Csatolási pont
+	No file system found.	Nem található fájlrendszer.
+	Not known	Nem ismert
+	Open project	Nyitott projekt
+	Physical size	Fizikai méret
+	Pixel density	Képpontsűrűség
+	Primary	Elsődleges
+	Read-only	Csak olvasható
+	Read-only: the displays the system reports. CFA4 changes no display setting here.	Csak olvasható: a rendszer által jelentett kijelzők. A CFA4 itt semmit sem módosít a kijelzőbeállításokon.
+	Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here.	Csak olvasható: a csatolt fájlrendszerek, és hogy a CFA4 hol tartja a fájljait. A CFA4 itt semmit sem módosít a lemezeken.
+	Reading the displays failed: {error}	A kijelzők beolvasása nem sikerült: {error}
+	Reading the mounted file systems failed: {error}	A csatolt fájlrendszerek beolvasása nem sikerült: {error}
+	Refresh rate	Frissítési frekvencia
+	Resolution	Felbontás
+	Serial number	Sorozatszám
+	Smaller than {w} × {h}	Kisebb, mint {w} × {h}
+	Storage Devices	Tárolóeszközök
+	Storage Devices…	Tárolóeszközök…
+	Suitable	Alkalmas
+	The display is gone.	A kijelző már nincs csatlakoztatva.
+	The file system is gone.	A fájlrendszer már nincs csatolva.
+	The media cache disk is read-only.	A média-gyorsítótár lemeze csak olvasható.
+	The system reports no display.	A rendszer nem jelent kijelzőt.
+	This file system is read-only: CFA4 cannot write its files here.	Ez a fájlrendszer csak olvasható: a CFA4 nem tud ide írni.
+	Where the media cache lives and how large it may grow is set on the Media Cache page.	Hogy hol van a média-gyorsítótár, és mekkorára nőhet, a Média-gyorsítótár oldalon állítható.
+	read-only	csak olvasható
+	{count} display(s) found	{count} kijelző található
+	{count} display(s), primary: {name}	{count} kijelző, elsődleges: {name}
+	{count} file system(s)	{count} fájlrendszer
+	{count} file system(s) found	{count} fájlrendszer található
+	{free} free on the media cache disk	{free} szabad a média-gyorsítótár lemezén
+	{size} free	{size} szabad
+# CFA4-SETTINGS-HW-004 F: full-screen display, low-space threshold
+	Auto: the display the window is on. A display that is not connected counts as Auto.	Automatikus: az a kijelző, amelyen az ablak van. A nem csatlakoztatott kijelző Automatikusnak számít.
+	Auto: {gb} GB or {percent} % of the disk, whichever is more.	Automatikus: {gb} GB vagy a lemez {percent}%-a, amelyik nagyobb.
+	Full-screen playback display:	Teljes képernyős lejátszás kijelzője:
+	Warn when free space is below:	Figyelmeztetés, ha a szabad hely kevesebb, mint:
+	{name} (not connected)	{name} (nincs csatlakoztatva)
+# CFA4-SETTINGS-HW-005 G: Cameras & Card Readers
+	AVCHD	AVCHD
+	Back	Hátsó
+	Blackmagic RAW	Blackmagic RAW
+	CFA4 does not record from cameras yet: recording comes with Live Studio.	A CFA4 még nem rögzít kamerákról: a rögzítés a Live Studióval érkezik.
+	CFA4 imports nothing by itself: choose the clips in the Media Browser.	A CFA4 magától semmit sem importál: a klipeket a Médiaböngészőben válaszd ki.
+	Camera clips (CLIP)	Kameraklipek (CLIP)
+	Camera folders	Kameramappák
+	Cameras & Card Readers	Kamerák és kártyaolvasók
+	Cameras & Card Readers…	Kamerák és kártyaolvasók…
+	External	Külső
+	Front	Elülső
+	No camera, capture card or camera card found.	Nem található kamera, rögzítőkártya vagy kamerakártya.
+	Open in Media Browser	Megnyitás a Médiaböngészőben
+	Panasonic P2	Panasonic P2
+	Photo and video camera (DCIM)	Fénykép- és videokamera (DCIM)
+	Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here.	Csak olvasható: a rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerakártyák. A CFA4 itt egyetlen kamerát sem nyit meg.
+	Reading the cameras failed: {error}	A kamerák beolvasása nem sikerült: {error}
+	Sony XAVC	Sony XAVC
+	Sony XDCAM	Sony XDCAM
+	The device is gone.	Az eszköz már nincs csatlakoztatva.
+	The system reports no format.	A rendszer nem jelent formátumot.
+	{cameras} camera(s), {cards} camera card(s)	{cameras} kamera, {cards} kamerakártya
+	{cameras} camera(s), {cards} camera card(s) found	{cameras} kamera, {cards} kamerakártya található
+	{cards} camera card(s) found	{cards} kamerakártya található
+	{count} clip or photo file(s), {size}	{count} klip- vagy fényképfájl, {size}
+# CFA4-SETTINGS-HW-005 H: Drawing Tablets, MIDI & Control Devices
+	Airbrush	Airbrush
+	Buttons	Gombok
+	Drawing Tablets	Rajztáblák
+	Drawing Tablets…	Rajztáblák…
+	Eraser	Radír
+	Hover	Lebegés
+	Jog/shuttle (HID)	Jog/shuttle (HID)
+	MIDI & Control Devices	MIDI és vezérlőeszközök
+	MIDI & Control Devices…	MIDI és vezérlőeszközök…
+	MIDI Timecode input	MIDI-időkód bemenet
+	MIDI Timecode output	MIDI-időkód kimenet
+	MIDI controller	MIDI-vezérlő
+	No MIDI or control device found.	Nem található MIDI- vagy vezérlőeszköz.
+	No drawing tablet found.	Nem található rajztábla.
+	Pen	Toll
+	Pressure	Nyomás
+	Puck (tablet mouse)	Puck (táblaegér)
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
+	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
+	Receives	Fogad
+	Seat	Munkahely (seat)
+	Sends	Küld
+	System ID	Rendszer-azonosító
+	Tangential pressure	Érintőnyomás
+	The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here.	A nyomásgörbe és a toll gombjai rendszerbeállítások. A CFA4-ben még nincs tollat használó funkció, ezért itt nincs mit beállítani.
+	This device is set up on its own page.	Ez az eszköz a saját oldalán állítható be.
+	Tilt (X/Y)	Dőlés (X/Y)
+	Timecode Sync…	Időkód-szinkron…
+	USB ID	USB-azonosító
+	{count} control device(s) found	{count} vezérlőeszköz található
+	{count} tablet device(s)	{count} táblaeszköz
+	{count} tablet device(s) found	{count} táblaeszköz található
+# CFA4-SETTINGS-HW-005 I
+	Camera card inserted: {name}	Kamerakártya behelyezve: {name}
+	Nothing	Semmi
+	Notify	Értesítés
+	Open the Media Browser	A Médiaböngésző megnyitása
+	When a camera card is inserted:	Kamerakártya behelyezésekor:
+# CFA4-SETTINGS-HW-006 K
+	Available as files	Fájlként elérhető
+	No access	Nincs hozzáférés
+	No access to {name}	Nincs hozzáférés: {name}
+	Product	Termék
+	Protocol	Protokoll
+	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
+	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
+	USB device {id}	USB-eszköz: {id}
+	USB ids	USB-azonosítók
+	User access	Felhasználói hozzáférés
+	You have no access to {node}. The udev rule that grants it comes with the distribution's {package} package; after installing it, unplug the device and plug it in again.	Nincs hozzáférésed ehhez: {node}. A hozzáférést adó udev-szabályt a terjesztés {package} csomagja adja; telepítése után húzd ki, majd dugd vissza az eszközt.
+	{count} USB camera(s) or phone(s) found	{count} USB-fényképezőgép vagy telefon található
+# CFA4-SETTINGS-HW-007 L2
+	Based on user reports, not on a measurement of this exact card.	Felhasználói jelentések alapján, nem ennek a kártyának a mérése szerint.
+	CFA4 does not install this. It is a boot-changing, NVIDIA-only, GPL-2.0-only kernel module.	A CFA4 ezt nem telepíti. Rendszerindítást módosító, csak NVIDIA-s, GPL-2.0-only kernelmodul.
+	Experimental	Kísérleti
+	GPU Unlock (information)	GPU Unlock (tájékoztatás)
+	GPU Unlock datasheet on System Settings (root)…	GPU Unlock adatlap a Rendszerbeállítások (root) oldalon…
+	GPU Unlock: {status}	GPU Unlock: {status}
+	Hardware-blocked	Hardveresen blokkolt
+	Laptop GPU: the unlock may be lost when the machine powers the GPU down while idle.	Laptop-GPU: a feloldás elveszhet, ha a gép üresjáratban lekapcsolja a GPU-t.
+	NVIDIA GPU	NVIDIA GPU
+	No NVIDIA GPU found.	Nem található NVIDIA GPU.
+	Not supported	Nem támogatott
+	On no upstream list. Professional cards (RTX A-series, data centre) already run at full tensor rate: there is nothing to unlock.	Egyik upstream listán sem szerepel. A professzionális kártyák (RTX A-sorozat, adatközponti kártyák) gyárilag teljes tensor-sebességgel futnak: nincs mit feloldani.
+	Partly works, not installable	Részben működik, nem telepíthető
+	Reported	Jelentett
+	Snapshot of {date}: {sources}	Pillanatkép, {date}: {sources}
+	Source: {project} {version}, commit {commit}, licence {license}	Forrás: {project} {version}, commit {commit}, licenc {license}
+	The module accepts this card, but there is no measurement or report.	A modul elfogadja ezt a kártyát, de nincs rá mérés vagy jelentés.
+	The upstream allows it only with its own switch ({switch}) and the card's exact PCI address.	Az upstream csak a saját kapcsolójával ({switch}) és a kártya pontos PCI-címével engedi.
+	The upstream measured this exact card, stock and unlocked.	Az upstream pontosan ezt a kártyát mérte, gyári és feloldott állapotban.
+	Untested	Teszteletlen
+	Upstream installation guides:	Upstream telepítési leírások:
+	Upstream measurement	Upstream mérés
+	Watch list (not installable):	Figyelőlista (nem telepíthető):
+	{project} (10de:{device}): {state}	{project} (10de:{device}): {state}
+# CFA4-SETTINGS-HW-008 M
+	96 kHz	96 kHz
+	Channel configuration	Csatornakiosztás
+	Default Input {name} is not connected: recording from the system default.	A(z) {name} alapértelmezett bemenet nincs csatlakoztatva: a rendszer alapértelmezettjéről veszünk fel.
+	Input	Bemenet
+	Input level: peak {peak}, RMS {rms}	Bemeneti szint: csúcs {peak}, RMS {rms}
+	Last detected: {time}	Utolsó felismerés: {time}
+	Measuring {name} for 3 seconds…	{name} mérése 3 másodpercig…
+	More than two output channels	Kettőnél több kimeneti csatorna
+	No audio device found: playback is silent.	Nincs hangeszköz: a lejátszás néma.
+	No connected device to test.	Nincs csatlakoztatott eszköz a teszteléshez.
+	None found	Nem található
+	Not connected now. The setting is kept; the system default plays until it is back.	Most nincs csatlakoztatva. A beállítás megmarad; amíg vissza nem tér, a rendszer alapértelmezettje szól.
+	Playback at 48 kHz, stereo, float	Lejátszás 48 kHz-en, sztereó, lebegőpontos
+	Playback runs at the sample rate of the media; the buffer follows the sound server.	A lejátszás a média mintavételi frekvenciáján fut; a puffer a hangszervert követi.
+	Playing a 1 kHz tone at −18 dBFS on {name}: left on output {l}, then right on output {r}.	1 kHz-es hang −18 dBFS-en ezen: {name}: bal a(z) {l}. kimeneten, majd jobb a(z) {r}. kimeneten.
+	Preferred format	Előnyben részesített formátum
+	PulseAudio fallback (PipeWire cannot start here)	PulseAudio-tartalék (a PipeWire itt nem indul)
+	Reading the audio devices failed: {error}	A hangeszközök beolvasása nem sikerült: {error}
+	Recording	Felvétel
+	Sample formats	Mintaformátumok
+	Sample rate	Mintavételi frekvencia
+	Sound server: {server}	Hangszerver: {server}
+	Stop playback to test a device.	Egy eszköz teszteléséhez állítsa le a lejátszást.
+	Test Audio Device	Hangeszköz tesztelése
+	The device could not be opened.	Az eszköz nem nyitható meg.
+	The device does not record float samples.	Az eszköz nem vesz fel lebegőpontos mintákat.
+	The device does not take 48 kHz float.	Az eszköz nem fogad 48 kHz-es lebegőpontos jelet.
+	The test failed: {error}	A teszt nem sikerült: {error}
+	offline	nincs csatlakoztatva
+	system default	rendszer alapértelmezett
+	used by CFA4	a CFA4 ezt használja
+	{name} is not connected: the system default is used.	{name} nincs csatlakoztatva: a rendszer alapértelmezettje szól.
+	{outputs} output(s), {inputs} input(s) found	{outputs} kimenet, {inputs} bemenet található
+# CFA4-SETTINGS-HW-008 N
+	Available	Elérhető
+	Compressed RAM (zram)	Tömörített RAM (zram)
+	Could not be read	Nem olvasható
+	Decoded frames held by CFA4	A CFA4 által tárolt dekódolt képkockák
+	Memory limit (control group)	Memóriakorlát (vezérlőcsoport)
+	Reading the memory failed: {error}	A memória beolvasása nem sikerült: {error}
+	System memory	Rendszermemória
+	The frame cache ({budget}) is larger than the memory limit of CFA4's control group ({limit}).	A képkocka-gyorsítótár ({budget}) nagyobb a CFA4 vezérlőcsoportjának memóriakorlátjánál ({limit}).
+	The frame cache ({budget}) is more than half of the available memory ({available}).	A képkocka-gyorsítótár ({budget}) több, mint az elérhető memória ({available}) fele.
+	Total	Összesen
+	{free} free of {total}	{free} szabad / {total}
+	{stored} stored	{stored} tárolva
+	{total} RAM	{total} RAM
+	{total} RAM, {available} available; frame cache {budget}	{total} RAM, {available} elérhető; képkocka-gyorsítótár {budget}
+	{used} of {budget}	{used} / {budget}
+	3D Assets	3D-eszközök
+	3D Assets…	3D-eszközök…
+	3D Tools	3D-eszközök
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Ebben a projektben nincs 3D-eszköz. Importálj egy glTF, GLB, OBJ vagy STL fájlt.
+	Route:	Útvonal:
+	A: external EXR exchange	A: külső EXR-csere
+	B: native import	B: natív import
+	Not carried over from the file:	A fájlból nem vett át elemek:
+	Files the asset needs:	Az eszköz által igényelt fájlok:
+	Check Files	Fájlok ellenőrzése
+	Relink…	Újrakötés…
+	Import 3D Asset	3D-eszköz importálása
+	Relink 3D Asset	3D-eszköz újrakötése
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} háromszög, útvonal: {route}
+	Up to date	Naprakész
+	Changed since import	Az importálás óta megváltozott
+	File not found	A fájl nem található
+	A dependency is missing	Egy függőség hiányzik
+	Path not allowed	Nem engedélyezett útvonal
+	Cannot be read	Nem olvasható
+	missing	hiányzik
+	The 3D asset was imported.	A 3D-eszköz importálva.
+	The 3D asset was relinked.	A 3D-eszköz újrakötve.
+	The 3D asset was removed.	A 3D-eszköz eltávolítva.
+	All files are as imported.	Minden fájl az importáltnak megfelelő.
+	Some files changed or are missing.	Néhány fájl megváltozott vagy hiányzik.
+	Clip Black	Fekete vágása
+	Clip White	Fehér vágása
+	Foreground Level	Előtér szintje
+	Foreground Recovery	Előtér helyreállítása
+	Spill Compensation	Szóródás kompenzálása
+	Translucent Screen Key	Áttetsző képernyőkulcs
+	Folder…	Mappa…
+	File name:	Fájlnév:
+	Replace files that exist	Meglévő fájlok cseréje
+	Show report	Jelentés megjelenítése
+	Not carried into the exported file:	A kiírt fájlba nem kerül át:
+	Nothing is lost.	Nem vész el semmi.
+	Read the report, then press Export.	Olvasd el a jelentést, majd nyomd meg az Exportálás gombot.
+	Written: {files}	Kiírva: {files}
+	Proxy and Preview	Proxy és előnézet
+	Transcoding	Átkódolás
+	New projects start with proxy creation on import	Az új projektek importáláskor proxyt készítenek
+	Proxy preset	Proxy-előbeállítás
+	Make proxies only of clips wider than	Proxy csak az ennél szélesebb klipekről
+	Proxy folder	Proxy mappa
+	Look for the proxies a camera wrote when importing	Importáláskor a kamera saját proxyinak keresése
+	An empty folder means the Proxies folder next to the media. The switch that turns proxies on is on the Media page. Projects that exist keep their Ingest Settings.	Az üres mappa a média melletti Proxies mappát jelenti. A proxyk bekapcsolásának kapcsolója a Média oldalon van. A meglévő projektek megtartják az Ingest-beállításaikat.
+	Transcode preset	Átkódolási előbeállítás
+	Offer a transcode for files only a supplementary backend opens	Átkódolás felajánlása a csak kiegészítő háttér által megnyitott fájloknál
+	Use the transcoded file in the project (the original stays on disk)	Az átkódolt fájl használata a projektben (az eredeti a lemezen marad)
+	CFA4 never transcodes by itself: an offer is a line you can ignore.	A CFA4 sosem kódol át magától: az ajánlat egy sor, amit figyelmen kívül hagyhat.
+	Transcode…	Átkódolás…
+	Interface	Felület
+	Simple	Egyszerű
+	Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.	Az Egyszerű mód csak a Project panelt, a monitorokat és az idővonalat mutatja; a többi panel az Ablak menüben marad, és minden menü és parancs úgy működik, mint Teljes módban.
+	16:9 (1.78:1)	16:9 (1,78:1)
+	3D: the file above is the left eye, the right eye is a second file	3D: a fenti fájl a bal szem, a jobb szem egy második fájl
+	4:3 (1.33:1)	4:3 (1,33:1)
+	Academy (1.37:1)	Academy (1,37:1)
+	Audio channels	Hangcsatornák
+	Choose the film folder, the projector certificate and the KDM folder.	Válaszd ki a filmmappát, a projektor tanúsítványát és a KDM-mappát.
+	Choose the location and the film name.	Válaszd ki a helyet és a film nevét.
+	Choose the right-eye file.	Válaszd ki a jobb szem fájlját.
+	Choose the video file.	Válaszd ki a videofájlt.
+	Cinema	Mozi
+	Create KDM	KDM készítése
+	Create KDM…	KDM készítése…
+	DCI Any	DCI Any
+	DCI Specific	DCI Specific
+	DCP engine	DCP-motor
+	DCP made: {path}	A DCP elkészült: {path}
+	DCP standard	DCP-szabvány
+	DCP with DCP-o-matic	DCP a DCP-o-matic-kal
+	DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
+	DCP-o-matic film folder	DCP-o-matic filmmappa
+	DCP-o-matic status is not known yet.	A DCP-o-matic állapota még nem ismert.
+	Disk space needed: about {size} (intermediate master and DCP)	Szükséges lemezhely: kb. {size} (köztes mester és DCP)
+	Encrypt the DCP (KDMs are needed to play it)	A DCP titkosítása (lejátszásához KDM kell)
+	Film name	Film neve
+	Formulation	Formuláció
+	Frame rate	Képkockasebesség
+	From the content	A tartalomból
+	Interop is the older packaging some cinema servers still need	Az Interop a régebbi csomagolás, amelyet néhány moziszerver még igényel
+	KDM folder	KDM-mappa
+	Keep the DCP-o-matic film folder: the content keys are only there, and every KDM is made from it.	Őrizd meg a DCP-o-matic filmmappát: a tartalomkulcsok csak ott vannak, és minden KDM abból készül.
+	Looked in: {dir}	Keresési hely: {dir}
+	Make DCP	DCP készítése
+	Modified Transitional 1	Modified Transitional 1
+	Multiple Modified Transitional 1	Multiple Modified Transitional 1
+	Not enough disk space for the intermediate master and the DCP.	Nincs elég lemezhely a köztes mesterhez és a DCP-hez.
+	Optional: .srt, .ssa, .ass or DCP subtitle .xml	Nem kötelező: .srt, .ssa, .ass vagy DCP-felirat .xml
+	Optional: certificate files, separated by ;	Nem kötelező: tanúsítványfájlok, pontosvesszővel elválasztva
+	Projector certificate	Projektor tanúsítványa
+	Publish	Publikálás
+	Right eye	Jobb szem
+	Starting DCP-o-matic…	A DCP-o-matic indul…
+	The DCP is made by DCP-o-matic	A DCP-t a DCP-o-matic készíti
+	The DCP-o-matic that comes with CFA4 has no KDM tool.	A CFA4-gyel szállított DCP-o-matic-ban nincs KDM-eszköz.
+	The DCP-o-matic that comes with CFA4 is missing or damaged.	A CFA4-gyel szállított DCP-o-matic hiányzik vagy sérült.
+	The content keys stay in the film folder; CFA4 never copies or shows them.	A tartalomkulcsok a filmmappában maradnak; a CFA4 soha nem másolja és nem mutatja meg őket.
+	The engine did not start a job.	Az engine nem indított feladatot.
+	The film name; the DCP folder gets its ISDCF name	A film neve; a DCP mappája ebből kapja az ISDCF-nevét
+	This engine has no DCP-o-matic support.	Ez az engine nem támogatja a DCP-o-matic-ot.
+	Trusted devices	Megbízható eszközök
+	Turn off forensic marking of the picture	A kép igazságügyi jelölésének kikapcsolása
+	Turn off forensic marking of the sound	A hang igazságügyi jelölésének kikapcsolása
+	Valid for	Érvényesség hossza
+	Valid from	Érvényesség kezdete
+	Valid from now	Mostantól érvényes
+	Video bit rate	Videó bitsebessége
+	Video file	Videofájl
+	Video files	Videofájlok
+	hours	óra
+	not enough	nem elég
+	weeks	hét
+	years	év
+	{count} KDMs made	{count} KDM elkészült
+	Cinema screen	Vetítőterem
+	H.264 (full size)	H.264 (teljes méret)
+	H.264, ¼ size	H.264, ¼ méret
+	H.264, ½ size	H.264, ½ méret
+	ProRes 422 HQ (full size)	ProRes 422 HQ (teljes méret)
+	ProRes 422 LT (full size)	ProRes 422 LT (teljes méret)
+	ProRes 422 LT, ½ size	ProRes 422 LT, ½ méret
+	ProRes 422 Proxy, ¼ size	ProRes 422 Proxy, ¼ méret
+	ProRes 422 Proxy, ½ size	ProRes 422 Proxy, ½ méret
+# F10-C17: credits template browser (kinds, genres)
+	Action	Akció
+	Add Genre…	Műfaj hozzáadása…
+	Add…	Hozzáadás…
+	All genres	Minden műfaj
+	All kinds	Minden fajta
+	Animated Text	Animált szöveg
+	Browse the credits and graphics templates by kind and genre, with a picture of each	A stáblista- és grafikai sablonok böngészése fajta és műfaj szerint, mindegyikről képpel
+	Cast Introductions	Szereplőbemutatók
+	Chapter Titles	Fejezetcímek
+	Classic Credits	Hagyományos stáblisták
+	Comedy	Vígjáték
+	Credits template (*.cfa4credtpl)	Stáblista-sablon (*.cfa4credtpl)
+	Dance	Táncfilm
+	Documentary	Dokumentumfilm
+	Documentary Titles	Dokumentumfilmes címek
+	Drama	Dráma
+	Everywhere	Mindenhol
+	Family and Children	Családi és gyerekfilm
+	Fantasy	Fantasy
+	Film Endings	Filmzárók
+	Film Openings	Filmnyitók
+	Genre	Műfaj
+	Genres	Műfajok
+	Genres: {genres}	Műfajok: {genres}
+	Genres…	Műfajok…
+	Graphics template (*.fcgt)	Grafikai sablon (*.fcgt)
+	Graphics templates inside: {names}	Benne lévő grafikai sablonok: {names}
+	Graphics templates too	Grafikai sablonok is
+	Hide	Elrejtés
+	Historical and Costume	Történelmi és kosztümös
+	Horror	Horror
+	Live Show and Broadcast	Élő műsor és közvetítés
+	Made for	Mire készült
+	Made for: {kinds}	Mire készült: {kinds}
+	Music and Musical	Zenés és musical
+	My templates	Saját sablonok
+	Name of the genre:	A műfaj neve:
+	News	Híradó
+	No template matches.	Nincs ilyen sablon.
+	Parody	Paródia
+	Reality Show	Valóságshow
+	Rename Genre…	Műfaj átnevezése…
+	Rolling Credits	Görgetett stáblisták
+	Romance	Romantikus
+	Save a copy under a new name, with its kinds and genres; a built-in template stays as it is	Másolat mentése új néven, fajtáival és műfajaival; a beépített sablon változatlan marad
+	Save as…	Mentés másként…
+	Save in	Mentés helye
+	Science Fiction	Sci-fi
+	Short and Festival Film	Rövidfilm és fesztiválfilm
+	Show and Broadcast Graphics	Műsor- és közvetítési grafikák
+	Templates…	Sablonok…
+	This project	Ez a projekt
+	Thriller and Crime	Thriller és krimi
+	Use this template in the Credits window (a graphics template is placed at the playhead)	A sablon használata a Stáblista ablakban (a grafikai sablon a lejátszófejhez kerül)
+	War	Háborús
+	Western	Western
+	{name} (graphics template)	{name} (grafikai sablon)
+	{name} (hidden)	{name} (rejtett)
+	Edge Contrast	Élkontraszt
+	Matte Refine	Maszk finomítása
+	Refine Amount	Finomítás mértéke
+	Refine Detail	Finomítás részletessége
+	Refine Radius	Finomítás sugara
+# F10-C18: text warp and glow
+	Arc	Körív
+	Glow Blur	Izzás elmosása
+	Glow Opacity	Izzás átlátszatlansága
+	Glow Size	Izzás mérete
+	Perspective Distance	Perspektíva távolsága
+	Perspective Tilt	Perspektíva dőlése
+	Perspective Turn	Perspektíva elfordulása
+	Text Warp	Szöveg torzítása
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray mappa (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, fejezetek a szekvencia Fejezet jelölőiből
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Minőségi hangolás
+	Lookahead	Előreolvasás
+	Unidirectional B-frames	Egyirányú B-képkockák
+	High quality	Magas minőség
+	Ultra high quality	Ultramagas minőség
+	Headphone monitor	Fejhallgató-monitor
+	Monitor	Monitor
+	Speakers (stereo)	Hangszórók (sztereó)
+	Headphones (binaural)	Fejhallgató (binaurális)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-készlet (beépített vagy .maudhrtf fájl)
+	Room	Szoba
+	LFE level cut	LFE-csökkentés
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Lentről felfelé
+	From Center	Középről
+	Invert Mask	Maszk invertálása
+	Mask and Reveal	Maszk és felfedés
+	Mask with Layer	Maszkolás a réteggel
+	Reveal	Felfedés
+	Reveal Progress	Felfedés haladása
+	Reveal Softness	Felfedés lágysága
+	Right to Left	Jobbról balra
+	Top to Bottom	Fentről lefelé
+	Expr	Kifejezés
+	Save Expression	Kifejezés mentése
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(ki)
+	All mice	Minden egér
+	Calibrate left/right	Bal/jobb kalibrálása
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrálás: nyomja meg a kiválasztott egéren a bal, majd a jobb gombot, aztán a Leállítást.
+	Evdev devices	Evdev-eszközök
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Az evdev csak az itt bekapcsolt eszközöket olvassa, és csak akkor, ha egy CFA4-ablak aktív.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	A Flatpak nem adott hozzáférést a beviteli eszközökhöz: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 vagy újabb kell).
+	Left/right swap	Bal/jobb csere
+	Middle-button emulation is on for this mouse.	Ezen az egéren be van kapcsolva a középsőgomb-emuláció.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nincs jog az eszköz olvasásához: telepítse a CFA4 udev-szabályát (uaccess), és csatlakoztassa újra az eszközt.
+	Not swapped	Nincs csere
+	Old single-device setting (read-only): {device}	Régi egyeszközös beállítás (csak olvasható): {device}
+	Refresh devices	Eszközök frissítése
+	Swapped	Felcserélve
+	Take over	Átvétel
+	The device list is not available.	Az eszközlista nem érhető el.
+	The same device in another port? It was {device}.	Ugyanez az eszköz egy másik portban? Korábban: {device}.
+	The two paths would give different roles.	A két út eltérő szerepet adna.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ez az eszköz billentyűzetként is jelentkezik, és billentyűleütéseket is küldhet. A CFA4 csak a megtanult gombkódokat dolgozza fel, de a rendszerjog az egész eszközre szól.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Két csatlakoztatott egér ugyanazt a Qt-gombot ({code}) párosítja; egy ablakban a Qt-másolatuk nem különböztethető meg.
+	keyboard interface	billentyűzet-interfész
+	mouse	egér
+	unplugged	nincs csatlakoztatva
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Nincs kulcskocka a mutató alatt
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Nincs hova ugrani a mutató alatt
+	No effect under the pointer	Nincs effekt a mutató alatt
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Nincs projektelem a mutató alatt
+# F10-C18c: character animation
+	Animate	Animálás
+	Backward	Visszafelé
+	Character Animation	Betűnkénti animáció
+	Forward	Előre
+	Letters	Betűk
+	Lines	Sorok
+	Overlap	Átfedés
+	Start Offset	Kezdő eltolás
+	Start Opacity	Kezdő átlátszatlanság
+	Start Rotation	Kezdő elforgatás
+	Start Scale	Kezdő méretarány
+	Words	Szavak
+	Binaural stereo (for headphones)	Binaurális sztereó (fejhallgatóhoz)
+	Quick Clip	Gyors klip
+	QuickClip	Gyors klip
+	Open in Quick Clip	Megnyitás Gyors klipben
+	Open in Quick Mode	Megnyitás gyors módban
+	Open in Full Editor	Megnyitás a teljes szerkesztőben
+	Drag video files here, or click Open	Húzz ide videófájlokat, vagy kattints a Megnyitás… gombra
+	Cut at Playhead	Vágás a lejátszófejnél
+	Move Earlier	Előrébb
+	Move Later	Hátrébb
+	Check and Export…	Ellenőrzés és exportálás…
+	Comes in a later version of the quick mode	A gyors mód egy későbbi változatában érkezik
+	No problems found.	Nem találtam hibát.
+	{count} problems marked on the timeline.	{count} hibát jelöltem az idővonalon.
+	No quick clip yet	Még nincs gyors klip
+	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
+	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}

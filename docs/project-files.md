@@ -53,6 +53,7 @@ writing them is `crates/format` (`cfa4-format`); the engine's `file.*` commands 
 | 11 | M3.11 | search bins (`project.search_bins`), Flash Cue markers, Project Settings safe areas, capture format and scratch disks; no-op step |
 | 12 | M10.7 | graphics design data: `TrackItem::graphic` (roll / crawl, responsive time, template link), `EffectInstance::layer` (layer uid, per-character styles, responsive pins), `project.source_graphics`; no-op step |
 | 13 | Multi-stream audio | `MediaInfo::audio_streams` and `TrackItem::audio_stream`; older `audio` objects load as stream zero, missing clip indices default to zero; no-op step |
+| 18 | CFA4-VIDEO-EXTERNAL-SOURCES-001 F1 | external-source records (`project.external`: where imported data came from, per project item; `ExternalRecord` in `cfa4-project`, repaired on load); no-op step. The table stops at v13 (rows 14–17 are missing: a separate documentation fix, plan V-14) |
 
 ### Migrations
 
@@ -336,6 +337,7 @@ badge (`project.item.<id>.proxy`).
 | Command | Menu | |
 |---|---|---|
 | `media.createProxies {items?, preset?, destination?, attach?=true, wait?}` | Clip ▸ Proxy ▸ Create Proxies… | background job; attaches when done |
+| `media.transcode {items?, preset?, destination?, replace?, wait?}` | Clip ▸ Proxy | A background transcode with the CFA4 encoders (preset `prores_lt` / `prores_hq` / `h264`, from Settings ▸ Transcoding); output in `<media folder>/Transcoded` unless `destination`; the original stays on disk; with `replace` (default Settings ▸ Transcoding ▸ replace in project) the clip points at the transcode afterwards. `file.import` answers `transcodeOffer: [item]` for clips only a supplementary backend opened, when the setting asks for an offer. |
 | `media.attachProxies {item, path}` / `{items, paths}` | Attach Proxies… | duration within one frame and the same frame rate are required; size and aspect may differ |
 | `media.detachProxies {items?}` | Detach Proxies | |
 | `media.reconnectFullRes {item, path}` | Reconnect Full Resolution Media… | link the full-resolution file of a clip that has a proxy |

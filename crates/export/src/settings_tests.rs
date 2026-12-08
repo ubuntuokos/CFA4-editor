@@ -1502,7 +1502,7 @@ fn h265_is_a_format_with_a_built_in_encoder() {
     }
     assert_eq!(Format::from_name(Format::Hevc.id()), Some(Format::Hevc));
     assert_eq!((Format::Hevc.extension(), Format::Hevc.label()), ("mp4", "H.265 (HEVC)"));
-    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 29);
+    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 30);
     let s: ExportSettings = serde_json::from_value(serde_json::json!({"format": "hevc"})).unwrap();
     assert_eq!(s.format, Format::Hevc);
     assert_eq!(serde_json::to_value(&s).unwrap()["format"], "hevc");
@@ -2262,4 +2262,34 @@ fn mxf_op1a_mixes_eight_channels_when_asked() {
     assert_eq!(audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().channels, 8, "XDCAM / D-10 take 8 channels");
     settings.format = Format::H264;
     assert_eq!(audio_out::AudioOut::new(p, seq, &settings, range).unwrap().channels, 6, "other formats keep the 5.1 cap");
+}
+
+/// A binaural export (B-05): two ears whatever `channels` says, different from the speaker mix,
+/// the same every time, and the same in one piece or in blocks (the monitor keeps its history).
+#[test]
+fn binaural_audio_is_two_ears_deterministic_and_block_independent() {
+    let (p, seq, mut sources) = matte([0.0, 0.0, 0.0, 1.0], 64, 36, Some(-6.0));
+    for source in sources.0.values_mut() {
+        *source = Arc::new(CrestSource(source.clone(), Arc::new(std::sync::atomic::AtomicUsize::new(0))));
+    }
+    let range = TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND));
+    let mut settings = ExportSettings::default();
+    settings.audio.channels = 6;
+    let plain = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(plain.len(), 6);
+    settings.audio.binaural = Some(BinauralOut::default());
+    let whole = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(whole.len(), 2, "two ears");
+    assert_eq!(whole[0].len(), 48_000);
+    assert!(whole[0].iter().any(|x| x.abs() > 1e-4) && whole[1].iter().any(|x| x.abs() > 1e-4), "both ears hear it");
+    let again = audio_out::AudioOut::new(p.clone(), seq, &settings, range).unwrap().rest(&sources).unwrap();
+    assert_eq!(whole, again, "the same settings, the same sound");
+    let mut blocks = audio_out::AudioOut::new(p, seq, &settings, range).unwrap();
+    let mut joined: Vec<Vec<f32>> = vec![Vec::new(), Vec::new()];
+    for step in [10_000_i64, 25_000, 48_000] {
+        for (j, c) in joined.iter_mut().zip(blocks.pull(step, &sources).unwrap()) {
+            j.extend(c);
+        }
+    }
+    assert_eq!(whole, joined, "blocks give the same file as one piece");
 }

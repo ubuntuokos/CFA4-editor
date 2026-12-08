@@ -45,6 +45,7 @@ from ..engine import EngineClient
 from ..i18n import N_, TR, tr
 from ..timecode import TICKS_PER_SECOND
 from .credits_messages import note_text
+from .credits_templates import TemplateBrowser
 from .credits_workspace import PropertiesPanel, TimelineStrip, block_label
 
 SHEET_FILTER = N_("Spreadsheets, credits files and Cinecred projects (*.ods *.xlsx *.csv *.tsv *.txt *.cfa4credits Styling.toml)")
@@ -224,8 +225,14 @@ class CreditsDialog(QDialog):
         self.save_template_button = QPushButton(tr("Save as Template…"), self)
         self.save_template_button.setObjectName("credits.template.save")
         self.save_template_button.clicked.connect(self._save_template)
+        # F10-C17: the template manager (kinds, genres, preview, import / export)
+        self.browse_templates_button = QPushButton(tr("Templates…"), self)
+        self.browse_templates_button.setObjectName("credits.template.browse")
+        self.browse_templates_button.setToolTip(tr("Browse the credits and graphics templates by kind and genre, with a picture of each"))
+        self.browse_templates_button.clicked.connect(self.browse_templates)
         tpl_row = QHBoxLayout()
         tpl_row.addWidget(self.template, 1)
+        tpl_row.addWidget(self.browse_templates_button)
         tpl_row.addWidget(self.new_sheet_button)
         tpl_row.addWidget(self.save_template_button)
         self.templates: list[dict[str, Any]] = []
@@ -480,8 +487,9 @@ class CreditsDialog(QDialog):
         return p
 
     # ----- templates -----
-    def load_templates(self, select: str | None = None) -> None:
-        """Ask the engine for the templates (built in, the user's, the project's)."""
+    def load_templates(self, select: str | None = None, refresh: bool = False) -> None:
+        """Ask the engine for the templates (built in, the user's, the project's); with `refresh`,
+        lay the spreadsheet out again with the chosen one."""
 
         def done(result: Any, _b: bytes | None) -> None:
             items = result.get("templates") if isinstance(result, dict) else None
@@ -505,8 +513,25 @@ class CreditsDialog(QDialog):
                 self.template.setCurrentIndex(max(0, idx))
             finally:
                 self._loading = False
+            if refresh and self.path.text().strip():
+                self.refresh()
 
         self.engine.execute("graphics.credits.templates", {}, on_reply=done, on_error=lambda _m: None)
+
+    def browse_templates(self) -> TemplateBrowser:
+        """Open the template manager; a template chosen there becomes this window's template."""
+        dlg = TemplateBrowser(self.engine, self)
+        dlg.template_chosen.connect(self.choose_template)
+        dlg.finished.connect(lambda _r: self.load_templates())
+        dlg.show()
+        return dlg
+
+    def choose_template(self, tid: str) -> None:
+        """Make template `tid` (an id, or a `.cfa4credtpl` path) this window's template."""
+        if tid.lower().endswith(".cfa4credtpl"):
+            self.use_template_file(tid)
+            return
+        self.load_templates(select=tid, refresh=True)
 
     def use_template_file(self, path: str) -> None:
         """Choose a template file (a `.cfa4credtpl` from elsewhere) as this window's template; with

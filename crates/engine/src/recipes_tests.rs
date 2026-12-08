@@ -1,0 +1,377 @@
+//! F5: the `recipe.*` commands: load, search, details, preview curves and apply (native keyframes,
+//! one undo step, nothing changes when a request is refused).
+
+use cfa4_project::{ClipId, Interpolation, ParamValue, TrackItem};
+use serde_json::{Value, json};
+
+use crate::Session;
+use crate::media_test_util::tmp_dir;
+
+const SEC: i64 = cfa4_time::TICKS_PER_SECOND;
+
+fn rise() -> Value {
+    json!({
+        "schema_version": 1, "id": "soft-title-rise", "name": "Soft title rise", "category": "typography",
+        "summary": "A title rises into place while it fades in.", "tags": ["title", "rise"], "duration": 2 * SEC,
+        "parameters": [{ "name": "distance", "label": "Rise distance", "kind": { "type": "number", "min": 0.0, "max": 500.0, "default": 80.0 } }],
+        "steps": [
+            { "target": "title", "start": 0, "duration": SEC, "property": "position_y",
+              "keys": [ { "at": 0, "value": { "param": "distance" } }, { "at": SEC, "value": 0.0, "easing": "ease_out" } ] },
+            { "target": "title", "start": 0, "duration": SEC, "property": "opacity",
+              "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "ease_in" } ] },
+            { "target": "title", "start": 0, "duration": SEC, "property": "scale_x",
+              "keys": [ { "at": 0, "value": 0.5 }, { "at": SEC, "value": 1.0, "easing": "hold" } ] }
+        ],
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+fn pop() -> Value {
+    json!({
+        "schema_version": 1, "id": "blur-in", "name": "Blur in", "category": "effects",
+        "summary": "Two slots: the first blurs in, the second rotates.", "tags": ["blur"], "duration": SEC,
+        "steps": [
+            { "target": "a", "start": 0, "duration": SEC, "property": "blur", "keys": [ { "at": 0, "value": 40.0 }, { "at": SEC, "value": 0.0, "easing": "ease_in_out" } ] },
+            { "target": "b", "start": 0, "duration": SEC, "property": "rotation", "keys": [ { "at": 0, "value": -10.0 }, { "at": SEC, "value": 0.0 } ] }
+        ],
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+fn library() -> (Session, std::path::PathBuf) {
+    let dir = tmp_dir("recipes");
+    std::fs::write(dir.join("rise.json"), serde_json::to_vec(&rise()).unwrap()).unwrap();
+    std::fs::write(dir.join("blur-in.json"), serde_json::to_vec(&pop()).unwrap()).unwrap();
+    std::fs::write(dir.join("broken.json"), b"{ not json").unwrap();
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["accepted"], json!(2), "{r}");
+    assert_eq!(r["rejected"].as_array().unwrap().len(), 1, "a broken file is reported, the rest loads: {r}");
+    (s, dir)
+}
+
+fn clips(s: &Session, n: usize) -> Vec<u64> {
+    s.active_sequence().unwrap().video_tracks[0].items.iter().take(n).map(|i| i.id.0).collect()
+}
+
+fn clip(s: &Session, id: u64) -> TrackItem {
+    s.active_sequence().unwrap().find_item(ClipId(id)).unwrap().1.clone()
+}
+
+fn param(s: &Session, id: u64, effect: &str, name: &str) -> cfa4_project::Param {
+    clip(s, id).effects.iter().find(|e| e.effect == effect).unwrap().params.get(name).unwrap().clone()
+}
+
+#[test]
+fn search_lists_filters_and_counts() {
+    let (mut s, _d) = library();
+    let all = s.execute("recipe.search", json!({})).unwrap();
+    assert_eq!(all["recipes"].as_array().unwrap().len(), 2, "{all}");
+    assert_eq!(all["recipes"][0]["name"], json!("Blur in"), "an empty query lists by name: {all}");
+    assert_eq!(all["categories"]["typography"], json!(1));
+    let q = s.execute("recipe.search", json!({"query": "title"})).unwrap();
+    assert_eq!(q["recipes"].as_array().unwrap().len(), 1, "{q}");
+    let c = s.execute("recipe.search", json!({"category": "effects"})).unwrap();
+    assert_eq!(c["recipes"][0]["id"], json!("blur-in"));
+    let t = s.execute("recipe.search", json!({"tag": "RISE"})).unwrap();
+    assert_eq!(t["recipes"][0]["id"], json!("soft-title-rise"));
+    assert!(s.execute("recipe.search", json!({"category": "nonsense"})).is_err());
+    assert_eq!(s.execute("recipe.search", json!({"query": "zzzz"})).unwrap()["recipes"].as_array().unwrap().len(), 0);
+}
+
+#[test]
+fn a_failed_load_keeps_the_previous_library() {
+    let (mut s, d) = library();
+    assert!(s.execute("recipe.loadDir", json!({"path": d.join("missing").to_string_lossy()})).is_err());
+    assert_eq!(s.execute("recipe.search", json!({})).unwrap()["recipes"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn details_name_the_slots_and_parameters() {
+    let (mut s, _d) = library();
+    let g = s.execute("recipe.get", json!({"recipe": "soft-title-rise"})).unwrap();
+    assert_eq!(g["slots"], json!(["title"]));
+    assert_eq!(g["recipe"]["parameters"][0]["name"], json!("distance"));
+    assert!(s.execute("recipe.get", json!({"recipe": "nope"})).is_err());
+}
+
+#[test]
+fn curves_follow_the_native_evaluation_and_the_parameters() {
+    let (mut s, _d) = library();
+    let c = s.execute("recipe.curves", json!({"recipe": "soft-title-rise", "samples": 5})).unwrap();
+    let tracks = c["tracks"].as_array().unwrap();
+    assert_eq!(tracks.len(), 3, "{c}");
+    let y = tracks.iter().find(|t| t["property"] == json!("position_y")).unwrap();
+    assert_eq!(y["points"][0][1], json!(80.0), "{y}");
+    // the step ends at 1 s: the last of 5 samples over 2 s is past it and holds the end value
+    assert_eq!(y["points"][4][1], json!(0.0), "{y}");
+    let o = tracks.iter().find(|t| t["property"] == json!("opacity")).unwrap();
+    assert_eq!(o["unit"], json!("%"));
+    assert_eq!(o["max"], json!(100.0), "opacity is shown in percent: {o}");
+    let c2 = s.execute("recipe.curves", json!({"recipe": "soft-title-rise", "params": {"distance": 200}, "samples": 5})).unwrap();
+    assert_eq!(c2["tracks"][0]["points"][0][1], json!(200.0), "{c2}");
+    // a value outside its range, an unknown parameter and a bad sample count are refused
+    assert!(s.execute("recipe.curves", json!({"recipe": "soft-title-rise", "params": {"distance": 501}})).is_err());
+    assert!(s.execute("recipe.curves", json!({"recipe": "soft-title-rise", "params": {"nope": 1}})).is_err());
+    assert!(s.execute("recipe.curves", json!({"recipe": "soft-title-rise", "samples": 1})).is_err());
+}
+
+#[test]
+fn apply_writes_native_keyframes_in_one_undo_step() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    let start = clip(&s, id).start;
+    let steps_before = s.history.undo.len();
+    let before = s.project.clone();
+    let r = s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
+    assert_eq!(r["applied"][0]["clip"], json!(id), "{r}");
+    assert_eq!(s.history.undo.len(), steps_before + 1, "one undo step");
+
+    let pos = param(&s, id, "motion", "position");
+    assert_eq!(pos.keyframes.len(), 2);
+    let ParamValue::Vec2(a) = pos.keyframes[0].value.clone() else { panic!("a point") };
+    let ParamValue::Vec2(b) = pos.keyframes[1].value.clone() else { panic!("a point") };
+    assert_eq!(a.y, 80.0);
+    assert_eq!(b.y, 0.0);
+    assert!(a.x.is_finite() && (a.x - b.x).abs() < 1e-9, "the x axis keeps one value (the frame centre)");
+    // ease_out arriving at the second key: that key gets EaseIn, the first stays linear
+    assert_eq!(pos.keyframes[0].interp, Interpolation::Linear);
+    assert_eq!(pos.keyframes[1].interp, Interpolation::EaseIn);
+    // key times are the clip start plus the step times, in media time
+    let it = clip(&s, id);
+    assert_eq!(pos.keyframes[0].time, it.source_time_at(start));
+    assert_eq!(pos.keyframes[1].time, it.source_time_at(cfa4_time::Tick(start.0 + SEC)));
+
+    // opacity: recipe 0..1 → 0..100 %, ease_in = slow start = the leaving key eases out
+    let op = param(&s, id, "opacity", "opacity");
+    assert_eq!(op.keyframes.iter().map(|k| k.value.as_f64().unwrap()).collect::<Vec<_>>(), vec![0.0, 100.0]);
+    assert_eq!(op.keyframes[0].interp, Interpolation::EaseOut);
+    // scale_x → scale_width (×100) with uniform scale off; hold on the first key
+    let sw = param(&s, id, "motion", "scale_width");
+    assert_eq!(sw.keyframes[0].value.as_f64(), Some(50.0));
+    assert_eq!(sw.keyframes[0].interp, Interpolation::Hold);
+    assert_eq!(param(&s, id, "motion", "uniform_scale").value, ParamValue::Bool(false));
+
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(*s.project, *before, "undo restores the project exactly");
+}
+
+#[test]
+fn apply_follows_the_parameters_and_the_time() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    let at = clip(&s, id).start.0 + 3 * SEC;
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "params": {"distance": 120}, "time": at})).unwrap();
+    let pos = param(&s, id, "motion", "position");
+    let it = clip(&s, id);
+    assert_eq!(pos.keyframes[0].time, it.source_time_at(cfa4_time::Tick(at)));
+    let ParamValue::Vec2(a) = pos.keyframes[0].value.clone() else { panic!("a point") };
+    assert_eq!(a.y, 120.0);
+}
+
+#[test]
+fn two_slots_need_two_clips_or_a_binding() {
+    let (mut s, _d) = library();
+    let ids = clips(&s, 2);
+    assert!(ids.len() == 2);
+    let before = s.project.clone();
+    let e = s.execute("recipe.apply", json!({"recipe": "blur-in", "clips": [ids[0]]})).unwrap_err().to_string();
+    assert!(e.contains("slots"), "{e}");
+    assert!(std::sync::Arc::ptr_eq(&before, &s.project), "a refused apply changes nothing");
+    s.execute("recipe.apply", json!({"recipe": "blur-in", "clips": ids})).unwrap();
+    let blur = param(&s, ids[0], "gaussian_blur", "blurriness");
+    assert_eq!(blur.keyframes.len(), 2);
+    // ease_in_out: the first key eases out, the second eases in
+    assert_eq!(blur.keyframes[0].interp, Interpolation::EaseOut);
+    assert_eq!(blur.keyframes[1].interp, Interpolation::EaseIn);
+    assert_eq!(param(&s, ids[1], "motion", "rotation").keyframes.len(), 2);
+    // `bind` swaps them
+    s.execute("recipe.apply", json!({"recipe": "blur-in", "clips": ids, "bind": {"a": ids[1], "b": ids[0]}})).unwrap();
+    assert_eq!(param(&s, ids[1], "gaussian_blur", "blurriness").keyframes.len(), 2);
+    assert!(s.execute("recipe.apply", json!({"recipe": "blur-in", "bind": {"a": ids[1]}, "clips": ids})).is_err());
+    assert!(s.execute("recipe.apply", json!({"recipe": "blur-in", "bind": {"a": ids[1], "b": ids[0], "c": ids[0]}, "clips": ids})).is_err());
+}
+
+#[test]
+fn refused_applies_change_nothing() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    let before = s.project.clone();
+    for p in [
+        json!({"recipe": "soft-title-rise"}),
+        json!({"recipe": "soft-title-rise", "clips": [999_999]}),
+        json!({"recipe": "nope", "clips": [id]}),
+        json!({"recipe": "soft-title-rise", "clips": [id], "params": {"distance": -1}}),
+        json!({"recipe": "soft-title-rise", "clips": [id], "params": 3}),
+    ] {
+        s.state.selection.clear();
+        assert!(s.execute("recipe.apply", p.clone()).is_err(), "{p}");
+    }
+    assert!(std::sync::Arc::ptr_eq(&before, &s.project));
+}
+
+#[test]
+fn applying_twice_needs_replace_and_then_replaces_not_adds() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
+    let before = s.project.clone();
+    // J-1: the clip's own keyframes inside the recipe's range are protected
+    let e = s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap_err().to_string();
+    assert!(e.contains("replace"), "{e}");
+    assert_eq!(s.project, before, "a refused apply changes nothing");
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": true})).unwrap();
+    assert_eq!(param(&s, id, "motion", "position").keyframes.len(), 2);
+    assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 2);
+    assert!(s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": "yes"})).is_err());
+}
+
+#[test]
+fn keyframes_outside_the_recipe_range_stay() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    // the recipe covers 0..1 s of the clip; a key at 5 s is the user's own
+    let t0 = clip(&s, id).start;
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0 + 5 * SEC})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0})).unwrap();
+    assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 4, "the two ranges do not touch: both stay");
+}
+
+#[test]
+fn a_saved_project_keeps_the_recipe_keyframes() {
+    let (mut s, d) = library();
+    let id = clips(&s, 1)[0];
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
+    let path = d.join("p.fcproj");
+    s.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
+    let mut t = Session::default();
+    t.execute("file.open", json!({"path": path.to_string_lossy()})).unwrap();
+    assert_eq!(param(&t, id, "motion", "position"), param(&s, id, "motion", "position"));
+}
+
+#[test]
+fn a_source_text_previews_like_an_import_and_is_stored_nowhere() {
+    let (mut s, _d) = library();
+    let text = serde_json::to_string(&pop()).unwrap().replace("blur-in", "my-draft");
+    let c = s.execute("recipe.curves", json!({"source": text, "samples": 4})).unwrap();
+    assert_eq!(c["id"], json!("my-draft"));
+    assert_eq!(c["tracks"].as_array().unwrap().len(), 2, "{c}");
+    assert_eq!(s.execute("recipe.search", json!({})).unwrap()["total"], json!(2), "the library is untouched");
+    // the same checks as an import: bad JSON and a rule break come back as errors with their code
+    let e = s.execute("recipe.curves", json!({"source": "{ nope"})).unwrap_err().to_string();
+    assert!(e.contains("RECIPE_"), "{e}");
+    let mut bad = pop();
+    bad["steps"][0]["keys"][0]["value"] = json!(9999.0);
+    assert!(s.execute("recipe.curves", json!({"source": serde_json::to_string(&bad).unwrap()})).is_err());
+    assert!(s.execute("recipe.curves", json!({"source": 5})).is_err());
+}
+
+// ---------- F6a: transition recipes ----------
+
+fn dip() -> Value {
+    json!({
+        "schema_version": 1, "id": "dip-fade", "name": "Dip fade", "category": "transition",
+        "summary": "The outgoing clip fades out, the incoming one fades in.", "tags": ["fade", "dip"], "duration": SEC,
+        "steps": [
+            { "target": "from", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 1.0 }, { "at": SEC, "value": 0.0, "easing": "ease_in_out" } ] },
+            { "target": "to", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "ease_in_out" } ] }
+        ],
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+fn transition_library() -> (Session, Vec<u64>) {
+    let (mut s, d) = library();
+    std::fs::write(d.join("dip.json"), serde_json::to_vec(&dip()).unwrap()).unwrap();
+    s.execute("recipe.loadDir", json!({"path": d.to_string_lossy()})).unwrap();
+    let c = clips(&s, 2);
+    let (a, b) = (clip(&s, c[0]), clip(&s, c[1]));
+    assert_eq!(a.end(), b.start, "the demo clips touch");
+    (s, c)
+}
+
+#[test]
+fn a_transition_recipe_is_cut_to_what_each_clip_shows() {
+    let (mut s, c) = transition_library();
+    let cut = clip(&s, c[0]).end();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1]})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0 - SEC / 2), "centred on the cut: {r}");
+    let (pa, pb) = (param(&s, c[0], "opacity", "opacity"), param(&s, c[1], "opacity", "opacity"));
+    // the outgoing clip keeps the first half of the fade and ends at the cut, half way down
+    let last = pa.keyframes.last().unwrap();
+    assert_eq!(last.time.0, clip(&s, c[0]).source_time_at(cut).0);
+    assert!((pa.f64_at(last.time) - 50.0).abs() < 1.0, "half way at the cut: {}", pa.f64_at(last.time));
+    assert_eq!(pa.keyframes.len(), 2, "{:?}", pa.keyframes);
+    // the incoming clip starts half way up and ends at the full value
+    assert_eq!(pb.keyframes.len(), 2, "{:?}", pb.keyframes);
+    assert!((pb.f64_at(pb.keyframes[0].time) - 50.0).abs() < 1.0);
+    assert!((pb.f64_at(pb.keyframes[1].time) - 100.0).abs() < 1e-9);
+    // one undo step
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(param(&s, c[0], "opacity", "opacity").keyframes.is_empty());
+    assert!(param(&s, c[1], "opacity", "opacity").keyframes.is_empty());
+}
+
+#[test]
+fn a_transition_can_start_or_end_at_the_cut() {
+    let (mut s, c) = transition_library();
+    let cut = clip(&s, c[0]).end();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "start"})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0));
+    // starting at the cut, the outgoing clip shows none of the fade: nothing is written to it
+    assert!(param(&s, c[0], "opacity", "opacity").keyframes.is_empty());
+    s.execute("edit.undo", json!({})).unwrap();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "end"})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0 - SEC));
+    assert_eq!(param(&s, c[0], "opacity", "opacity").keyframes.len(), 2, "the whole fade-out lies in the outgoing clip");
+    assert!(param(&s, c[1], "opacity", "opacity").keyframes.is_empty(), "and none of the fade-in in the incoming one");
+}
+
+#[test]
+fn refused_transitions_change_nothing() {
+    let (mut s, c) = transition_library();
+    let before = s.project.clone();
+    let mut bad = |p: Value| s.execute("recipe.applyTransition", p).is_err();
+    assert!(bad(json!({"recipe": "blur-in", "from": c[0], "to": c[1]})), "an effects recipe is not a transition");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0]})), "needs both clips");
+    assert!(bad(json!({"recipe": "dip-fade"})), "no selection, no clips");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0], "to": c[0]})));
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[1], "to": c[0]})), "the incoming clip must come after");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "left"})));
+    assert!(bad(json!({"recipe": "dip-fade", "from": 999_999, "to": c[1]})));
+    assert!(bad(json!({"recipe": "nothing", "from": c[0], "to": c[1]})));
+    assert_eq!(s.project, before, "a refused request leaves the project as it was");
+}
+
+#[test]
+fn every_shipped_transition_loads_and_applies() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("recipes/transitions");
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["rejected"].as_array().unwrap().len(), 0, "{r}");
+    let list = s.execute("recipe.search", json!({"category": "transition"})).unwrap();
+    let ids: Vec<String> = list["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(ids.len(), 6, "{ids:?}");
+    let c = clips(&s, 2);
+    for id in ids {
+        let r = s.execute("recipe.applyTransition", json!({"recipe": id, "from": c[0], "to": c[1]})).unwrap_or_else(|e| panic!("{id}: {e}"));
+        assert!(!r["applied"].as_array().unwrap().is_empty(), "{id}: {r}");
+        s.execute("edit.undo", json!({})).unwrap();
+    }
+}
+
+#[test]
+fn a_transition_takes_the_two_selected_clips_in_time_order() {
+    let (mut s, c) = transition_library();
+    s.state.selection = vec![ClipId(c[1]), ClipId(c[0])];
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).unwrap();
+    let applied = r["applied"].as_array().unwrap();
+    assert_eq!(applied.iter().find(|a| a["slot"] == "from").unwrap()["clip"], json!(c[0]), "{r}");
+    s.state.selection = vec![ClipId(c[0])];
+    assert!(s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).is_err(), "one clip is not an edit");
+}

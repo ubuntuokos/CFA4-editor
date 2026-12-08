@@ -25,3 +25,12 @@ Without the worker the real-worker tests return early and the engine works as be
 | N1-8 sandbox profile | done: `cfa4-vdb-launch` confines itself (Landlock + seccomp, strict) and `exec`s the worker: reads only the granted file, writes only the granted output, no network, no other program; tested with a probe worker and the real worker (skips on a kernel without Landlock). The engine uses it when the launcher is found next to the worker, in `CFA4_VDB_LAUNCHER` or in `/opt/cfa4/bin` |
 | N1-9 frame-time reference | **open**: needs the reference-machine measurement before/after (docs/development/reference-machine.md); not measurable in this container |
 | N1-10 Qt6 panel | **open** |
+
+## X2 tile commands (CFA4-AX-INTERPRETER-001)
+`read-tiles <vdb> <tiles> [max-bytes]` writes every float and vec3 grid as raw 8³ blocks (`CFXTILE1`, `crates/vdb/src/volume.rs`),
+skips other grid types (listed in the answer) and refuses when the data would exceed `max-bytes` (default 1 GiB).
+`write-tiles <tiles> <vdb> [base.vdb]` writes the blocks back; with a base, grids take the base transform of the same name
+(else of its first grid), the file metadata is kept and base grids that the tile file lacks are copied unchanged.
+A voxel is active when it differs bitwise from the grid's background; the active mask is not exchanged (documented deviation).
+Both are covered by `crates/vdb/tests/tiles.rs` (needs `CFA4_VDB_WORKER`; skips without it). Measured here (4-core cloud machine,
+OpenVDB 10.0.1 from apt, not the reference machine): a dense 400³ float grid (2.6·10⁸ bytes of tiles) reads in 1.6 s and writes in 1.3 s.

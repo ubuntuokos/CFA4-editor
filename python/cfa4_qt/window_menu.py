@@ -68,6 +68,8 @@ PANELS = (
     PanelEntry(N_("Events")),
     PanelEntry(N_("Progress")),
     PanelEntry(N_("Task Manager")),
+    PanelEntry(N_("Plan Review")),
+    PanelEntry(N_("Recipes")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),
@@ -84,7 +86,9 @@ EGUI_WORKSPACES = (
     (N_("Captions and Graphics"), "Alt+Shift+6"),
 )
 ALL_PANELS = N_("All Panels")
-BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS])
+# Settings ▸ General ▸ Interface ▸ Simple: its own built-in workspace, not on the Window menu
+SIMPLE_WORKSPACE = N_("Simple")
+BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, SIMPLE_WORKSPACE])
 NOT_YET = N_("Not yet in the Qt GUI (see docs/qt-parity.md)")
 
 
@@ -313,6 +317,14 @@ def build_window_menu(
             a.triggered.connect(lambda _c=False, n=name: workspaces.switch(n, restore))
             group.addAction(a)
             ws.addAction(a)
+    # Quick Clip (CREATIVE-001 0.4 F1): the quick-mode window, not a dock layout
+    enter_quick = getattr(window, "enter_quick_clip", None)
+    if callable(enter_quick):
+        ws.addSeparator()
+        quick = QAction(tr("Quick Clip"), window)
+        quick.setObjectName("window.workspace.quickClip")
+        quick.triggered.connect(lambda _c=False: enter_quick())
+        ws.addAction(quick)
     ws.addSeparator()
     reset_action.setText(tr("Reset to Saved Layout"))
     ws.addAction(reset_action)

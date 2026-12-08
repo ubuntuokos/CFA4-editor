@@ -311,7 +311,7 @@ pub(crate) fn cpl_assets_in_pkl(cpls: &[(String, Composition)], pkls: &[(String,
 }
 
 /// The played duration of a reel asset: `Duration`, or `IntrinsicDuration` − `EntryPoint`.
-fn played(a: &ReelAsset) -> Option<u64> {
+pub(crate) fn played(a: &ReelAsset) -> Option<u64> {
     a.duration.or_else(|| a.intrinsic_duration.map(|d| d.saturating_sub(a.entry_point.unwrap_or(0))))
 }
 

@@ -835,6 +835,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "encode",
+   "module": "still_gainmap.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "encode_sequence_audio",
    "module": "timeline_audio.rs"
   },
@@ -842,6 +847,11 @@
    "crate": "cfa4-media",
    "fn": "render",
    "module": "generators.rs"
+  },
+  {
+   "crate": "cfa4-media",
+   "fn": "encode",
+   "module": "still/gainmap/write.rs"
   },
   {
    "crate": "cfa4-media",
@@ -1106,6 +1116,20 @@
    "kind": "struct",
    "module": "settings.rs",
    "name": "AudioHardwarePrefs"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "studio.rs",
+   "name": "AudioDirection"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "studio.rs",
+   "name": "ProgramAudio"
   },
   {
    "class": "audio",
@@ -1811,6 +1835,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "dcpomatic_export.rs",
+   "name": "QueueDcpomatic"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportQueue"
   },
@@ -1960,6 +1991,13 @@
    "kind": "struct",
    "module": "track.rs",
    "name": "Step"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Status"
   },
   {
    "class": "job",
@@ -2875,6 +2913,83 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "expr.rs",
+   "name": "Trust"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Dedup"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "DesktopInfo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "EvdevDevice"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Hand"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "HeldQt"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "LrProbe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "MiddleEmulation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "PairWindow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "QtPress"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "Role"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "gesture_runtime.rs",
    "name": "ButtonView"
   },
@@ -3408,6 +3523,13 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "CameraPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "Category"
   },
   {
@@ -3416,6 +3538,13 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "DeviceList"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "DisplayPrefs"
   },
   {
    "class": "other",
@@ -3548,7 +3677,21 @@
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "settings.rs",
+   "name": "StoragePrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
    "name": "TimelinePrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "TranscodePrefs"
   },
   {
    "class": "other",
@@ -4010,6 +4153,13 @@
    "crate": "cfa4-export",
    "kind": "enum",
    "module": "dcp_out.rs",
+   "name": "DcpClosedText"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "dcp_out.rs",
    "name": "DcpResolution"
   },
   {
@@ -4218,6 +4368,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "BinauralOut"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "BitrateMode"
@@ -4253,9 +4410,37 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "HardwareCaps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "HardwareEncoding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareLookahead"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "settings.rs",
+   "name": "HardwareQualityTuning"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "HardwareTuning"
   },
   {
    "class": "other",
@@ -4599,6 +4784,13 @@
    "kind": "struct",
    "module": "mask.rs",
    "name": "GpuMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "objmask.rs",
+   "name": "GpuObjectMask"
   },
   {
    "class": "other",
@@ -5093,6 +5285,48 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expression"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expressions"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "ExternalRecord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Produced"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "external.rs",
+   "name": "Retrieval"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "external.rs",
+   "name": "TosRef"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "find.rs",
    "name": "FindOp"
@@ -5128,6 +5362,20 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "CharAnimProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "Glow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "graphic.rs",
    "name": "LayerContent"
@@ -5152,6 +5400,13 @@
    "kind": "struct",
    "module": "graphic.rs",
    "name": "LinearGradient"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "Reveal"
   },
   {
    "class": "other",
@@ -5703,6 +5958,55 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "AssetDependency"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "AssetSummary"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "NodeOverride"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "scene3d.rs",
+   "name": "Route"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Scene3d"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Scene3dAsset"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "UnsupportedItem"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "studio.rs",
    "name": "LiveStudio"
   },
@@ -5733,6 +6037,34 @@
    "kind": "struct",
    "module": "transcript.rs",
    "name": "Word"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionFinding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionLimits"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "captions.rs",
+   "name": "CaptionReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "captions.rs",
+   "name": "Rule"
   },
   {
    "class": "other",
@@ -5838,6 +6170,13 @@
    "kind": "struct",
    "module": "picture.rs",
    "name": "ContactSheet"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "picture.rs",
+   "name": "FrozenRun"
   },
   {
    "class": "other",
@@ -6041,6 +6380,20 @@
    "kind": "struct",
    "module": "cftrack.rs",
    "name": "CorrTracker"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "cftrack.rs",
+   "name": "Follow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "cftrack.rs",
+   "name": "Follower"
   },
   {
    "class": "other",
@@ -6340,6 +6693,48 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Card"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Snapshot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Upstream"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "gpu_unlock.rs",
+   "name": "Watch"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "WatchState"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "Device"
   },
@@ -6391,6 +6786,20 @@
    "kind": "enum",
    "module": "lib.rs",
    "name": "Vendor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Memory"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "Zram"
   },
   {
    "class": "other",
@@ -6454,6 +6863,27 @@
    "kind": "struct",
    "module": "table.rs",
    "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCamera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "usb.rs",
+   "name": "UsbCameras"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "usb.rs",
+   "name": "UsbProtocol"
   },
   {
    "class": "other",
@@ -6871,6 +7301,13 @@
   {
    "class": "render",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "HandSource"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
    "kind": "trait",
    "module": "lib.rs",
    "name": "DisplayRenderer"
@@ -6916,6 +7353,13 @@
    "kind": "enum",
    "module": "previews.rs",
    "name": "RenderMode"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "ProxyPrefs"
   },
   {
    "class": "render",
@@ -7227,6 +7671,13 @@
   },
   {
    "class": "render",
+   "crate": "cfa4-route",
+   "kind": "enum",
+   "module": "gpu_unlock.rs",
+   "name": "Source"
+  },
+  {
+   "class": "render",
    "crate": "cfa4-smart-edit",
    "kind": "struct",
    "module": "capabilities.rs",
@@ -7325,6 +7776,13 @@
   },
   {
    "class": "time",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "inspect.rs",
+   "name": "TimecodeFacts"
+  },
+  {
+   "class": "time",
    "crate": "cfa4-render",
    "kind": "struct",
    "module": "remix.rs",
@@ -7360,6 +7818,26 @@
   }
  ],
  "use_edges": [
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "SampleFormat",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "write_wav",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
   {
    "from": "cfa4-cli/codecs_cmd.rs",
    "item": "Format",
@@ -7892,7 +8370,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_runtime",
+   "item": "gesture_evdev",
    "to": "cfa4-engine"
   },
   {
@@ -7987,7 +8465,22 @@
   },
   {
    "from": "cfa4-cli/settings_cmd.rs",
+   "item": "gpu_unlock",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "memory",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
    "item": "probe",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "usb",
    "to": "cfa4-route"
   },
   {
@@ -8467,6 +8960,16 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "IngestAction",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "IngestSettings",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "Interpolation",
    "to": "cfa4-project"
   },
@@ -8886,6 +9389,66 @@
    "to": "cfa4-export"
   },
   {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpAspect",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpImmersive",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpResolution",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "dcp_content_kind",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "export_range",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "format_bytes",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/delivery_check.rs",
    "item": "Rect",
    "to": "cfa4-geom"
@@ -9082,6 +9645,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "DcpClosedText",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "DcpImmersive",
    "to": "cfa4-export"
   },
@@ -9098,6 +9666,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "Exporter",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "HardwareQualityTuning",
    "to": "cfa4-export"
   },
   {
@@ -9187,6 +9760,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "hardware_caps",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "imf_content_kind",
    "to": "cfa4-export"
   },
@@ -9239,6 +9817,16 @@
    "from": "cfa4-engine/export_tools.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/expr.rs",
+   "item": "expr",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/expr.rs",
+   "item": "hash",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-engine/eyedropper.rs",
@@ -9317,6 +9905,31 @@
   },
   {
    "from": "cfa4-engine/fx_editor.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "TransitionId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -10306,6 +10919,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/objects.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/objects.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/objects_track.rs",
    "item": "Report",
    "to": "cfa4-export"
@@ -10752,6 +11390,11 @@
   },
   {
    "from": "cfa4-engine/proxies.rs",
+   "item": "opened_by_fallback",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/proxies.rs",
    "item": "IngestAction",
    "to": "cfa4-project"
   },
@@ -10809,6 +11452,46 @@
    "from": "cfa4-engine/qc.rs",
    "item": "report",
    "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/quick_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TrackKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/redline.rs",
@@ -10899,6 +11582,11 @@
    "from": "cfa4-engine/render_job.rs",
    "item": "Report",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/scene_detect.rs",
@@ -11736,6 +12424,36 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "ffprobe_or_skip",
+   "to": "cfa4-testkit"
+  },
+  {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "fields_to_frames",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dv_out.rs",
+   "item": "frames_to_fields",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/hls_out.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
@@ -12156,6 +12874,56 @@
    "to": "cfa4-testkit"
   },
   {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "REFERENCE_WHITE_NITS",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "ToneMap",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "linear_to_srgb",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "open_bytes",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/timeline_audio.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -12562,6 +13330,11 @@
   },
   {
    "from": "cfa4-gpu/mask.rs",
+   "item": "mask",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/objmask.rs",
    "item": "mask",
    "to": "cfa4-render"
   },
@@ -13166,6 +13939,11 @@
    "to": "cfa4-audio-dsp"
   },
   {
+   "from": "cfa4-qc/captions.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-qc/checks.rs",
    "item": "Transfer",
    "to": "cfa4-color"
@@ -13238,6 +14016,11 @@
   {
    "from": "cfa4-qc/picture.rs",
    "item": "Chroma",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-qc/picture.rs",
+   "item": "FieldOrder",
    "to": "cfa4-frame"
   },
   {
@@ -13807,6 +14590,11 @@
   },
   {
    "from": "cfa4-render/mask.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
   },
@@ -13828,6 +14616,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "object",
    "to": "cfa4-project"
   },
   {

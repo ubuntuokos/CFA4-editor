@@ -362,6 +362,15 @@ jobs:
         with:
           shared-key: cfa4-release-oracle
           save-if: "false"
+      - name: Restore the Monkey's Audio (APE) samples
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/fixtures/fate/ape
+          key: cfa4-ape-samples-${{ hashFiles('scripts/dev/fetch-ape-samples.sh') }}
+      # ffmpeg has no APE encoder: the cfa4-ape oracle tests need these real files (names and
+      # SHA-256 pinned in the script; never committed). CFA4_REQUIRE_ORACLES stays 1 below.
+      - name: Fetch the Monkey's Audio (APE) samples (FFmpeg sample archive, SHA-256 pinned)
+        run: bash scripts/dev/fetch-ape-samples.sh target/fixtures/fate/ape
       - name: Run optimized Rust workspace release tests with FFmpeg oracles
         env:
           CFA4_REQUIRE_ORACLES: "1"

@@ -28,6 +28,7 @@ pub mod cinecred;
 pub mod diff;
 pub mod doc;
 pub mod fit;
+pub mod genre;
 pub mod layout;
 pub mod markup;
 pub mod office;
@@ -42,7 +43,8 @@ pub mod zip;
 pub use layout::{Frame, Laid, Measure, PageOut, PicturePlace, layout};
 pub use sheet::{Block, CardAnchor, CardPoint, Credits, Gap, Page, Picture, TimeSpec, Warning, read_sheet};
 pub use style::{
-    Align, Background, BackgroundFit, BackgroundKind, Behaviour, BodyLayout, ContentStyle, Entrance, LetterStyle, Orientation, PageStyle, PortraitSide, Styling,
+    Align, AnimOrder, AnimUnit, Background, BackgroundFit, BackgroundKind, Behaviour, BodyLayout, ContentStyle, Entrance, GlowStyle, LetterAnimation,
+    LetterStyle, Orientation, PageStyle, PortraitSide, RevealDirection, RevealStyle, Styling,
 };
 
 /// Why credits could not be read or laid out.
@@ -140,3 +142,6 @@ mod scene_tests;
 
 #[cfg(test)]
 mod voice_tests;
+
+#[cfg(test)]
+mod typography_tests;

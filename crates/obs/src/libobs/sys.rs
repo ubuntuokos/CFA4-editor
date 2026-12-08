@@ -9,6 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
+use crate::sources::{AudioKind, CameraSpec, Device};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -69,6 +70,23 @@ pub struct Api {
     sceneitem_set_scale: ffi::FnSceneitemSetVec2,
     sceneitem_set_rot: ffi::FnSceneitemSetRot,
     sceneitem_set_crop: ffi::FnSceneitemSetCrop,
+    data_create: ffi::FnDataCreate,
+    data_set_string: ffi::FnDataSetString,
+    data_set_int: ffi::FnDataSetInt,
+    source_update: ffi::FnSourceUpdate,
+    data_release: ffi::FnDataRelease,
+    volmeter_create: ffi::FnVolmeterCreate,
+    volmeter_destroy: ffi::FnVolmeterDestroy,
+    volmeter_attach: ffi::FnVolmeterAttach,
+    volmeter_detach: ffi::FnVolmeterDetach,
+    volmeter_add_callback: ffi::FnVolmeterCallback,
+    volmeter_remove_callback: ffi::FnVolmeterCallback,
+    get_source_properties: ffi::FnGetSourceProperties,
+    properties_destroy: ffi::FnPropertiesDestroy,
+    properties_get: ffi::FnPropertiesGet,
+    list_item_count: ffi::FnListItemCount,
+    list_item_name: ffi::FnListItemText,
+    list_item_string: ffi::FnListItemText,
     // last: dropped after nothing can call the pointers above any more
     _lib: Library,
 }
@@ -117,6 +135,23 @@ impl Api {
                 sceneitem_set_scale: symbol(&lib, b"obs_sceneitem_set_scale\0")?,
                 sceneitem_set_rot: symbol(&lib, b"obs_sceneitem_set_rot\0")?,
                 sceneitem_set_crop: symbol(&lib, b"obs_sceneitem_set_crop\0")?,
+                data_create: symbol(&lib, b"obs_data_create\0")?,
+                data_set_string: symbol(&lib, b"obs_data_set_string\0")?,
+                data_set_int: symbol(&lib, b"obs_data_set_int\0")?,
+                source_update: symbol(&lib, b"obs_source_update\0")?,
+                data_release: symbol(&lib, b"obs_data_release\0")?,
+                volmeter_create: symbol(&lib, b"obs_volmeter_create\0")?,
+                volmeter_destroy: symbol(&lib, b"obs_volmeter_destroy\0")?,
+                volmeter_attach: symbol(&lib, b"obs_volmeter_attach_source\0")?,
+                volmeter_detach: symbol(&lib, b"obs_volmeter_detach_source\0")?,
+                volmeter_add_callback: symbol(&lib, b"obs_volmeter_add_callback\0")?,
+                volmeter_remove_callback: symbol(&lib, b"obs_volmeter_remove_callback\0")?,
+                get_source_properties: symbol(&lib, b"obs_get_source_properties\0")?,
+                properties_destroy: symbol(&lib, b"obs_properties_destroy\0")?,
+                properties_get: symbol(&lib, b"obs_properties_get\0")?,
+                list_item_count: symbol(&lib, b"obs_property_list_item_count\0")?,
+                list_item_name: symbol(&lib, b"obs_property_list_item_name\0")?,
+                list_item_string: symbol(&lib, b"obs_property_list_item_string\0")?,
                 _lib: lib,
             })
         }
@@ -326,7 +361,7 @@ impl Api {
     /// Builds a private scene of `layers` (bottom first), each a CFA4 picture source placed as
     /// an OBS scene item, and puts it on output channel 0. The scene shown before stays the
     /// caller's to release.
-    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer]) -> Result<Scene> {
+    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer], cameras: &[Camera]) -> Result<Scene> {
         let name = CString::new(name).map_err(|_| StudioError::Invalid("scene name contains NUL".into()))?;
         // SAFETY: NUL-terminated name, copied by libobs.
         let scene = unsafe { (self.scene_create)(name.as_ptr()) };
@@ -335,7 +370,7 @@ impl Api {
         }
         let mut scene = Scene { ptr: scene, sources: Vec::with_capacity(layers.len()) };
         for layer in layers {
-            if let Err(e) = self.add_layer(&mut scene, layer) {
+            if let Err(e) = self.add_layer(&mut scene, layer, cameras) {
                 // SAFETY: the reference `obs_scene_create_private` gave us, released once; the sources
                 // added so far go with it.
                 unsafe { (self.scene_release)(scene.ptr) };
@@ -355,26 +390,37 @@ impl Api {
         Ok(scene)
     }
 
-    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer) -> Result<()> {
+    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer, cameras: &[Camera]) -> Result<()> {
         let pic = &layer.picture;
         if pic.rgba.len() != pic.width as usize * pic.height as usize * 4 {
             return Err(StudioError::Invalid(format!("layer {}: picture data does not match its size", layer.id)));
         }
-        let name = CString::new(format!("CFA4 layer {}", layer.id)).map_err(|_| StudioError::Invalid("layer name".into()))?;
-        // SAFETY: the id is the type registered by `register_picture_source`; NULL settings make
-        // libobs create empty ones. We own the returned reference.
-        let source = unsafe { (self.source_create_private)(PICTURE_SOURCE_ID.as_ptr(), name.as_ptr(), std::ptr::null_mut()) };
-        if source.is_null() {
-            return Err(StudioError::Backend("obs_source_create_private failed (is the CFA4 picture source registered?)".into()));
-        }
-        // SAFETY: `source` is alive; unbuffered shows each frame as soon as it arrives.
-        unsafe { (self.source_set_async_unbuffered)(source, true) };
-        self.output_picture(source, pic);
+        // a camera layer shows the pooled camera source (kept across scenes, so the device is
+        // never opened twice); one whose camera could not start shows the placeholder instead
+        let camera = layer.camera.as_ref().and_then(|spec| cameras.iter().find(|c| c.spec.id == spec.id));
+        let source = match camera {
+            Some(c) => c.source,
+            None => {
+                let name = CString::new(format!("CFA4 layer {}", layer.id)).map_err(|_| StudioError::Invalid("layer name".into()))?;
+                // SAFETY: the id is the type registered by `register_picture_source`; NULL settings make
+                // libobs create empty ones. We own the returned reference.
+                let source = unsafe { (self.source_create_private)(PICTURE_SOURCE_ID.as_ptr(), name.as_ptr(), std::ptr::null_mut()) };
+                if source.is_null() {
+                    return Err(StudioError::Backend("obs_source_create_private failed (is the CFA4 picture source registered?)".into()));
+                }
+                // SAFETY: `source` is alive; unbuffered shows each frame as soon as it arrives.
+                unsafe { (self.source_set_async_unbuffered)(source, true) };
+                self.output_picture(source, pic);
+                source
+            }
+        };
         // SAFETY: both are alive; the scene takes its own reference to the source.
         let item = unsafe { (self.scene_add)(scene.ptr, source) };
-        // SAFETY: our reference from `obs_source_create_private`, released once; the scene item
-        // keeps the source alive.
-        unsafe { (self.source_release)(source) };
+        if camera.is_none() {
+            // SAFETY: our reference from `obs_source_create_private`, released once; the scene item
+            // keeps the source alive. (A camera source stays the pool's.)
+            unsafe { (self.source_release)(source) };
+        }
         if item.is_null() {
             return Err(StudioError::Backend(format!("obs_scene_add failed for layer {}", layer.id)));
         }
@@ -474,6 +520,257 @@ impl Api {
         // SAFETY: `param` came from `Arc::into_raw` in `add_raw_video` and is released once.
         drop(unsafe { Arc::from_raw(raw.param as *const FrameSink) });
     }
+}
+
+// ------------------------------------------------------------------------------ capture sources
+
+/// The libobs source type id of a sound source (the `linux-pulseaudio` module).
+fn audio_type(kind: AudioKind) -> &'static CStr {
+    match kind {
+        AudioKind::Input => c"pulse_input_capture",
+        AudioKind::Output => c"pulse_output_capture",
+    }
+}
+
+/// The newest level of a sound source, left by libobs's audio thread: the loudest peak and RMS
+/// since it was last taken.
+#[derive(Default)]
+pub struct LevelSlot {
+    slot: Mutex<Option<(f32, f32)>>,
+}
+
+impl LevelSlot {
+    /// The (peak, rms) in dB since the last call; `None` when libobs measured nothing.
+    pub fn take(&self) -> Option<(f32, f32)> {
+        self.slot.lock().unwrap_or_else(PoisonError::into_inner).take()
+    }
+
+    fn put(&self, peak: f32, rms: f32) {
+        let mut g = self.slot.lock().unwrap_or_else(PoisonError::into_inner);
+        *g = Some(match *g {
+            Some((p, r)) => (p.max(peak), r.max(rms)),
+            None => (peak, rms),
+        });
+    }
+}
+
+/// The loudest of the channels' dB values (unused channels are minus infinity).
+fn loudest(values: *const f32) -> f32 {
+    if values.is_null() {
+        return f32::NEG_INFINITY;
+    }
+    // SAFETY: libobs passes arrays of `MAX_AUDIO_CHANNELS` floats that live for the call.
+    let v = unsafe { std::slice::from_raw_parts(values, ffi::MAX_AUDIO_CHANNELS) };
+    v.iter().copied().filter(|x| !x.is_nan()).fold(f32::NEG_INFINITY, f32::max)
+}
+
+/// Runs on libobs's audio thread; a panic is caught here, so nothing unwinds into C.
+unsafe extern "C" fn on_volume(param: *mut c_void, magnitude: *const f32, peak: *const f32, _input_peak: *const f32) {
+    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        if param.is_null() {
+            return;
+        }
+        // SAFETY: `param` is the `Arc<LevelSlot>` pointer registered in `create_audio`, alive until
+        // the callback is removed in `destroy_audio` (which waits for running calls).
+        let slot = unsafe { &*(param as *const LevelSlot) };
+        slot.put(loudest(peak), loudest(magnitude));
+    }));
+}
+
+/// A running sound source: a libobs capture source on one output channel, with a volume meter.
+pub struct AudioCapture {
+    source: *mut ffi::obs_source_t,
+    volmeter: *mut ffi::obs_volmeter_t,
+    /// The output channel the source is mixed from (1..).
+    pub channel: u32,
+    param: *mut c_void,
+    pub level: Arc<LevelSlot>,
+}
+
+// SAFETY: the pointers are libobs objects owned by this value and used from one thread at a time;
+// libobs's own API is thread-safe.
+unsafe impl Send for AudioCapture {}
+
+impl Api {
+    /// Starts capturing `device` (empty: the default one) on output channel `channel` and measuring
+    /// its level.
+    pub fn create_audio(&self, id: u64, kind: AudioKind, device: &str, channel: u32) -> Result<AudioCapture> {
+        let device = if device.is_empty() { "default" } else { device };
+        let device = CString::new(device).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
+        let name = CString::new(format!("CFA4 sound {id}")).map_err(|_| StudioError::Invalid("source name".into()))?;
+        // SAFETY: no arguments; returns settings we own (released below).
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        // SAFETY: `settings` is live; both strings are NUL-terminated and copied by libobs.
+        unsafe { (self.data_set_string)(settings, c"device_id".as_ptr(), device.as_ptr()) };
+        // SAFETY: the id is a registered type when the module loaded (NULL is returned otherwise);
+        // the name and settings are valid for the call; we own the returned reference.
+        let source = unsafe { (self.source_create_private)(audio_type(kind).as_ptr(), name.as_ptr(), settings) };
+        // SAFETY: our reference to the settings; the source holds its own.
+        unsafe { (self.data_release)(settings) };
+        if source.is_null() {
+            return Err(StudioError::Backend(format!("{} is not available (the linux-pulseaudio module is not loaded)", audio_type(kind).to_string_lossy())));
+        }
+        // SAFETY: a valid fader type; returns a meter we own.
+        let volmeter = unsafe { (self.volmeter_create)(ffi::OBS_FADER_LOG) };
+        if volmeter.is_null() {
+            // SAFETY: our reference from `obs_source_create_private`, released once.
+            unsafe { (self.source_release)(source) };
+            return Err(StudioError::Backend("obs_volmeter_create failed".into()));
+        }
+        let level = Arc::new(LevelSlot::default());
+        let param = Arc::into_raw(level.clone()) as *mut c_void;
+        // SAFETY: both are live; `param` stays valid until `destroy_audio` removes the callback.
+        unsafe {
+            (self.volmeter_add_callback)(volmeter, on_volume, param);
+            (self.volmeter_attach)(volmeter, source);
+        }
+        // SAFETY: channel 1.. is a valid audio channel; libobs takes its own reference.
+        unsafe { (self.set_output_source)(channel, source) };
+        Ok(AudioCapture { source, volmeter, channel, param, level })
+    }
+
+    /// Stops a sound source and frees what it holds.
+    pub fn destroy_audio(&self, a: AudioCapture) {
+        // SAFETY: the channel holds libobs's reference; clearing it is always valid.
+        unsafe { (self.set_output_source)(a.channel, std::ptr::null_mut()) };
+        // SAFETY: the meter and callback pair registered in `create_audio`; once removed, no call
+        // runs or will run.
+        unsafe {
+            (self.volmeter_remove_callback)(a.volmeter, on_volume, a.param);
+            (self.volmeter_detach)(a.volmeter);
+            (self.volmeter_destroy)(a.volmeter);
+        }
+        // SAFETY: `param` came from `Arc::into_raw` in `create_audio` and is released once.
+        drop(unsafe { Arc::from_raw(a.param as *const LevelSlot) });
+        // SAFETY: our reference from `obs_source_create_private`, released once.
+        unsafe { (self.source_release)(a.source) };
+    }
+
+    /// The capture devices of the source type behind `kind`, from its `device_id` property list
+    /// (the entry "default" is left out: an empty device id means it).
+    pub fn audio_devices(&self, kind: AudioKind) -> Result<Vec<Device>> {
+        // SAFETY: a NUL-terminated id; returns a property list we own (NULL for an unknown type).
+        let props = unsafe { (self.get_source_properties)(audio_type(kind).as_ptr()) };
+        if props.is_null() {
+            return Err(StudioError::Unavailable(format!(
+                "{} is not available (the linux-pulseaudio module is not loaded)",
+                audio_type(kind).to_string_lossy()
+            )));
+        }
+        let mut out = Vec::new();
+        // SAFETY: `props` is live; a NUL-terminated name; the property belongs to the list.
+        let prop = unsafe { (self.properties_get)(props, c"device_id".as_ptr()) };
+        if !prop.is_null() {
+            // SAFETY: `prop` is live while `props` is.
+            let n = unsafe { (self.list_item_count)(prop) }.min(4096);
+            for i in 0..n {
+                // SAFETY: `i < count`; libobs returns NUL-terminated strings owned by the list (or NULL).
+                let (name, id) = unsafe { (text((self.list_item_name)(prop, i)), text((self.list_item_string)(prop, i))) };
+                if let Some(id) = id
+                    && id != "default"
+                    && !id.is_empty()
+                    && id.len() <= crate::sources::MAX_DEVICE_BYTES
+                {
+                    out.push(Device { name: name.unwrap_or_else(|| id.clone()), id });
+                }
+            }
+        }
+        // SAFETY: the list we own, destroyed once; the strings above were copied.
+        unsafe { (self.properties_destroy)(props) };
+        Ok(out)
+    }
+}
+
+// ------------------------------------------------------------------------------------- cameras
+
+/// A running V4L2 camera: a `v4l2_input` source the pool keeps across scenes (a device can be
+/// opened by one source only, so a scene change must not open it again).
+pub struct Camera {
+    source: *mut ffi::obs_source_t,
+    /// What the source runs with now.
+    pub spec: CameraSpec,
+}
+
+// SAFETY: the pointer is a libobs source reference owned by this value, used from one thread at a
+// time; libobs's own API is thread-safe.
+unsafe impl Send for Camera {}
+
+/// The `resolution` / `framerate` settings of the V4L2 source pack two numbers as `a << 16 | b`.
+fn pack_pair(a: u32, b: u32) -> i64 {
+    (i64::from(a) << 16) | i64::from(b & 0xffff)
+}
+
+impl Api {
+    /// Fills a settings object for a camera: the device, and the mode when one is asked for.
+    fn camera_settings(&self, spec: &CameraSpec) -> Result<*mut ffi::obs_data_t> {
+        spec.check()?;
+        let device = CString::new(spec.device.as_str()).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
+        // SAFETY: no arguments; returns settings we own (the caller releases them).
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        // SAFETY: `settings` is live; the strings are NUL-terminated and copied by libobs.
+        unsafe { (self.data_set_string)(settings, c"device_id".as_ptr(), device.as_ptr()) };
+        if spec.width > 0 && spec.height > 0 {
+            // SAFETY: as above; plain integers.
+            unsafe { (self.data_set_int)(settings, c"resolution".as_ptr(), pack_pair(spec.width, spec.height)) };
+            if spec.fps > 0 {
+                // SAFETY: as above.
+                unsafe { (self.data_set_int)(settings, c"framerate".as_ptr(), pack_pair(spec.fps, 1)) };
+            }
+        }
+        Ok(settings)
+    }
+
+    /// Starts a camera. A device that is not there is not an error: the source waits for it and
+    /// [`Api::update_camera`] opens it once it is. An error means the module is not loaded.
+    pub fn create_camera(&self, spec: &CameraSpec) -> Result<Camera> {
+        let name = CString::new(format!("CFA4 camera {}", spec.id)).map_err(|_| StudioError::Invalid("source name".into()))?;
+        let settings = self.camera_settings(spec)?;
+        // SAFETY: a NUL-terminated id (NULL comes back when the type is not registered); the name
+        // and settings are valid for the call; we own the returned reference.
+        let source = unsafe { (self.source_create_private)(c"v4l2_input".as_ptr(), name.as_ptr(), settings) };
+        // SAFETY: our reference to the settings; the source holds its own.
+        unsafe { (self.data_release)(settings) };
+        if source.is_null() {
+            return Err(StudioError::Backend("v4l2_input is not available (the linux-v4l2 module is not loaded)".into()));
+        }
+        Ok(Camera { source, spec: spec.clone() })
+    }
+
+    /// Gives a running camera a new device or mode, or opens its device again (after a replug).
+    pub fn update_camera(&self, cam: &mut Camera, spec: &CameraSpec) -> Result<()> {
+        let settings = self.camera_settings(spec)?;
+        // SAFETY: `cam.source` is a live source we own; `settings` is live for the call and copied.
+        unsafe { (self.source_update)(cam.source, settings) };
+        // SAFETY: our reference to the settings.
+        unsafe { (self.data_release)(settings) };
+        cam.spec = spec.clone();
+        Ok(())
+    }
+
+    /// Stops a camera. Call after the scenes that show it are released.
+    pub fn destroy_camera(&self, cam: Camera) {
+        // SAFETY: our reference from `obs_source_create_private`, released once; a scene that still
+        // shows the source keeps it alive until it is released.
+        unsafe { (self.source_release)(cam.source) };
+    }
+}
+
+/// Copies a C string (or `None` for NULL).
+///
+/// # Safety
+/// `p` is NULL or a NUL-terminated string valid for the call.
+unsafe fn text(p: *const c_char) -> Option<String> {
+    if p.is_null() {
+        return None;
+    }
+    // SAFETY: the caller guarantees a valid NUL-terminated string.
+    Some(unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned())
 }
 
 /// The id of CFA4's picture source type.

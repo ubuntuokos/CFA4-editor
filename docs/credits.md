@@ -138,6 +138,24 @@ the widest column's width, so multi-column grids stand on the same columns and t
 style) and `leaderGap` (space on either side of the dots, default 16); for portraits
 `portraitHeight`, `portraitSide` (`above`, `left`) and `portraitGap`.
 
+**Typography in letter styles.** Any letter style (`body`, `head`, `tail`, `voice`) can use the
+text layer's typography (F10-C18): `arc` (degrees of arc, positive arches upward),
+`perspectiveTilt` / `perspectiveTurn` (degrees, at most ±80) and `perspectiveDistance` (default
+1000), `glow` (`{ "color": "#ffe699", "opacity": 80, "size": 4, "blur": 24 }`), `animate`
+(letters, words or lines coming in one after another: `unit` `letters`/`words`/`lines`, `order`
+`forward`/`backward`/`fromCenter`/`random`, `overlap` %, `offset` [x, y] px, `scale` %,
+`rotation` degrees, `opacity` % of the start state, `frames`, default 24) and `reveal` (a wipe:
+`direction` `leftToRight`/`rightToLeft`/`topToBottom`/`bottomToTop`/`fromCenter`, `softness`
+px, `frames`). On a card the animation and the reveal play when the block comes in (after its
+stagger); on a scroll or crawl page, when the text comes into the frame. They are ordinary
+keyframes (*Progress*, *Reveal Progress*) on the layers, editable afterwards in Essential
+Graphics.
+
+```json
+"body": { "size": 48, "glow": { "size": 6 },
+          "animate": { "unit": "letters", "offset": [0, 40], "frames": 20 } }
+```
+
 **Card entrances.** A card page style can bring its content in: `entrance` (`slideLeft`,
 `slideRight`, `slideUp`, `slideDown`) moves it `entranceDistance` pixels (default 120) over
 `entranceFrames` (default 18, easing out) while it fades in, and `staggerFrames` brings each block
@@ -306,21 +324,51 @@ A credits template is a ready look: the styling (page and content styles, backgr
 transitions, entrances, inline styles), an optional fitting length and a sample sheet showing
 the pages it is made for. In the Credits window, *Template* picks one (a styling file, if given,
 wins); *New Spreadsheet from Template…* writes its sample as a CSV to start from; *Save as
-Template…* keeps the current look (styling or template, and the sheet's first rows as the sample)
-as your own (a background picture or video is then named by its full path, so the template finds
-it from any spreadsheet). **Graphics and Titles ▸ Apply Credits Template…** gives placed credits
+Template…* keeps the current look (styling or template, and the structure of the sheet's first
+rows as the sample: names, roles, notes and voices become placeholders, so a template never
+carries the credits' content) as your own (a background picture or video is then named by its
+full path, so the template finds it from any spreadsheet; a graphics template that a title,
+chapter or lower-third page fills goes inside the template). **Graphics and Titles ▸ Apply Credits Template…** gives placed credits
 another look, keeping their rows and hand edits (even when the template changes the blocks'
 default style), as one undo step. Template files over 8 MiB are skipped.
 
 | Kind | Where | Licence |
 |---|---|---|
-| built in | in CFA4: *Classic Roll*, *Cards and Roll*, *News Crawl*, *Cast Portraits*, *Documentary*, *Dubbed Version* (original designs) | MIT OR Apache-2.0 |
+| built in | in CFA4: *Classic Roll*, *Cards and Roll*, *News Crawl*, *Cast Portraits*, *Documentary*, *Dubbed Version*, and one design per film genre (*Drama*, *Comedy*, … *Reality Show*, see below) (original designs) | MIT OR Apache-2.0 |
 | user | `<data dir>/Credits Templates/*.cfa4credtpl` | what its `license` says |
 | project | kept in the project file | what its `license` says |
 
 A template file is versioned JSON: `format` (`"cfa4.credits-template"`), `version` (1), `id`,
 `name`, `description`, `category`, `source` (who made it), `license`, `styling`, `sample` (rows),
-`fit`. Newer versions are refused; unknown fields are ignored.
+`fit`, and (F10-C17) `kinds`, `genres`, `genreNames` (the names of the user's own genres it
+names) and `graphics` (the `.fcgt` graphics templates its pages fill, at most 32). Newer versions
+are refused; unknown fields are ignored.
+
+### The template manager (F10-C17)
+
+*Templates…* in the Credits window opens the template manager: the credits templates and the
+graphics templates (`.fcgt`) in one list, filtered by what they are made for, by film genre, by
+where they are kept and by text, with a picture of the chosen one (its sample laid out with it).
+*Use* makes it the Credits window's template (a graphics template is placed at the playhead);
+*Save as…* saves a copy under a new name with its kinds and genres, as your own or the project's
+(a built-in template stays as it is, so it can always be used again); *Import…* and *Export…*
+read and write `.cfa4credtpl` files (an imported template installs the graphics templates it
+carries where they are missing; an exported built-in template is a copy with a `user-` id, so it
+never hides the built-in one); *Delete* removes your own or the project's.
+
+What a template is made for, the ten kinds of the plan (CFA4-TITLE-CREDITS-001 3.2): film
+openings, film endings, classic credits, rolling credits, cast introductions, documentary titles,
+lower thirds, chapter titles, animated text, show and broadcast graphics. A template that names
+none is sorted by its page styles (a title or opening page: film openings; a roll: rolling credits
+and film endings; a card: classic credits; a crawl: broadcast graphics; faces or voices: cast
+introductions; blocks that come in one by one: animated text).
+
+Film genres: drama, comedy, action, thriller and crime, horror, science fiction, fantasy,
+romance, animation, family and children, documentary, historical and costume, war, western, music
+and musical, dance, parody, short and festival film, live show and broadcast, news, reality show.
+Each has at least one built-in template (`cfa4-genre-<genre>`), named after it in every language.
+*Genres…* adds, renames and deletes genres of your own (kept in the preferences, and carried by the
+templates that name them) and hides built-in ones (never deletes them).
 
 ## Checks
 
@@ -509,9 +557,14 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |
 | `graphics.credits.refresh` | Graphics and Titles ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
 | `graphics.credits.styles` | (query) | `styling` → style names, inline style names, column names and a starter styling |
-| `graphics.credits.templates` | (query) | → `{templates: [{id, name, description, category, source, license, path, pages, fit}]}` |
+| `graphics.credits.templates` | (query) | `kind`?, `genre`?, `category`? (`builtin`, `user`, `project`), `query`? → `{templates: [{id, name, description, category, source, license, path, pages, fit, kinds, genres, genreNames, graphics}]}` |
+| `graphics.credits.template.kinds` | (query) | → `{kinds: [{id, name}]}` (the ten content kinds) |
+| `graphics.credits.template.export` | Template manager: *Export…* | `id`, `to` (.cfa4credtpl) → `{id, path}` |
+| `graphics.credits.template.import` | Template manager: *Import…* | `path`, `where` (`user`, `project`) → `{id, category, path?}`; installs the graphics templates it carries |
+| `graphics.credits.genres` | (query) | → `{genres: [{id, name, builtin, hidden}]}` |
+| `graphics.credits.genre.add` / `.rename` / `.remove` | Template manager: *Genres…* | `name` / `id`, `name` / `id`, `show`? (your own genre is deleted, a built-in one hidden; `show: true` shows it again) |
 | `graphics.credits.template.get` | (query) | `id` (id, name or `.cfa4credtpl` path) → `{template, sampleCsv}` |
-| `graphics.credits.template.save` | Credits window: *Save as Template…* | `name`, `description`?, `license`?, `source`?, `where` (`user`, `project`, `file` with `to`), and `clip` (placed credits) or `from` {import parameters} or `styling` (+ `sample`) → `{id, category, path?}`; to the project: one undo step |
+| `graphics.credits.template.save` | Credits window: *Save as Template…*; template manager: *Save as…* | `name`, `description`?, `license`?, `source`?, `where` (`user`, `project`, `file` with `to`), and `clip` (placed credits) or `from` {import parameters} or `styling` (+ `sample`) or `basedOn` (another template), `kinds`?, `genres`? → `{id, category, path?}`; names from credits become placeholders; to the project: one undo step |
 | `graphics.credits.template.delete` | (query) | `id` (user or project templates) |
 | `graphics.credits.template.apply` | Graphics and Titles ▸ Apply Credits Template… | `id`, `clip`? → `{clips, group, end, template, warnings}`; one undo step |
 | `graphics.credits.template.newSheet` | Credits window: *New Spreadsheet from Template…* | `id`, `to` (.csv) → `{path, rows}` |

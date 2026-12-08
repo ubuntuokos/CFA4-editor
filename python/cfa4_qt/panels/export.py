@@ -50,6 +50,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
+from .export_dcpomatic import ExportDcpomatic
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
@@ -706,6 +707,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.imf_lossless)
         f.addRow(tr("Range"), range_row)
         f.addRow("", self.range_warning)
+        # DCPOM-4: the DCP engine (CFA4 / DCP-o-matic) and the DCP-o-matic rows
+        self.dcpomatic = ExportDcpomatic(self, f)
         video = Section("video", tr("Video"), self)
         video.setObjectName("export.video")
         fv = QFormLayout(video.body)
@@ -971,6 +974,7 @@ class ExportDialog(QDialog):
         self.metadata.changed.connect(lambda: self._touch("metadata"))
         self.preview.scaling.currentIndexChanged.connect(lambda _i: self._touch("scaling"))
         self.rows.changed.connect(lambda k: (self._touch(k), self._sync_rows()))
+        self.hardware.toggled.connect(lambda _on: self._sync_rows())
         self.bitrate_mode.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio_codec.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio.toggled.connect(lambda _on: self._sync_rows())
@@ -1032,6 +1036,7 @@ class ExportDialog(QDialog):
         self.refresh_queue()
         self._poll.start()
         self.refresh_preview()
+        self.dcpomatic.refresh_status()
 
     def sequence_updated(self, sequence: dict[str, Any] | None) -> None:
         """What the window shows of the open sequence: egui's placeholder while there is none, and
@@ -1085,6 +1090,11 @@ class ExportDialog(QDialog):
         self.engine.execute("export.formats", {}, on_reply=self._on_formats, on_error=self._error)
         self.engine.execute("export.presets.list", {}, on_reply=self._on_presets, on_error=self._error)
         self.engine.execute("sequenceProfiles.list", {}, on_reply=self._on_profiles, on_error=lambda _m: None)
+        self.engine.execute("export.hardwareCaps", {}, on_reply=self._on_hardware_caps, on_error=lambda _m: None)
+
+    def _on_hardware_caps(self, result: Any, _b: bytes | None) -> None:
+        self.rows.set_hardware_caps(result)
+        self._sync_rows()
 
     def _on_profiles(self, result: Any, _b: bytes | None) -> None:
         listed = result.get("profiles") if isinstance(result, dict) else None
@@ -1256,6 +1266,8 @@ class ExportDialog(QDialog):
             for w in (self.bitrate_mode, self.bitrate_box, self.audio_codec, self.audio_bitrate):
                 w.setEnabled(False)
         self._container_changed()
+        if hasattr(self, "dcpomatic"):
+            self.dcpomatic.sync()
 
     def _fill_kinds(self, kinds: tuple[tuple[str, str], ...]) -> None:
         """The content kind choices of a DCP or an IMF package, keeping the chosen kind when the
@@ -1364,6 +1376,11 @@ class ExportDialog(QDialog):
                 t.blockSignals(True)
                 t.setPlainText(settings[key])
                 t.blockSignals(False)
+        if "hardware" not in self.touched and settings.get("hardwareEncoding") in ("auto", "off"):
+            # a preset or an agent's patch may switch the hardware encoder on: the hardware rows follow it
+            self.hardware.blockSignals(True)
+            self.hardware.setChecked(settings["hardwareEncoding"] == "auto")
+            self.hardware.blockSignals(False)
         self.rows.show_settings(settings, self.touched)
         self._show_bitrate(settings)
         if "bitrateMode" not in self.touched and isinstance(settings.get("bitrateMode"), str):
@@ -1400,7 +1417,12 @@ class ExportDialog(QDialog):
         video = bool(info.get("video", True))
         audio = bool(info.get("audio", True)) and (self.audio.isChecked() or not video)
         shown = self.rows.visible_rows(fmt, encoder_format(fmt, self._choice("mxfVideoCodec")), video, audio,
-                                       str(self.bitrate_mode.currentData() or ""), str(self.audio_codec.currentData() or ""))
+                                       str(self.bitrate_mode.currentData() or ""), str(self.audio_codec.currentData() or ""),
+                                       self.hardware.isChecked())
+        if fmt not in ("h264", "hevc"):
+            # the engine takes the hardware options for these two formats only (HLS and MXF H.264 are other formats)
+            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB"):
+                shown[key] = False
         if self._dcp():
             # the DCI specifications fix the J2K data rate and the sound (5.1 24-bit 48 kHz PCM)
             for key in ("crf", "maxBitrate", "sampleRate", "channels", "bits", "flacLevel"):
@@ -1705,6 +1727,7 @@ class ExportDialog(QDialog):
             p["sequence"] = self.sequence["id"]
         if self.qc_after.isChecked():
             p["qc"] = QC_PROFILE
+        self.dcpomatic.patch_params(p)
         return p
 
     # ----- engine answers -----
@@ -1764,10 +1787,11 @@ class ExportDialog(QDialog):
             parts.append(fmt("{seconds} s", seconds=decimal(f"{float(rng['seconds']):.2f}")))
         if r.get("frames"):
             parts.append(f"{r['frames']} {tr('frames')}")
-        self.summary.setText(" · ".join(parts))
+        engine_line, engine_problem = self.dcpomatic.summary(r)
+        self.summary.setText(" · ".join(parts) + (f"\n{engine_line}" if engine_line else ""))
         self.summary.setStyleSheet("")
         self.range_warning.setVisible(bool(r.get("warnings")))
-        problem = str(r.get("problem") or "")
+        problem = str(r.get("problem") or "") or engine_problem
         self.problem.setText(problem)
         self.problem.setVisible(bool(problem))
         self.export_button.setEnabled(not problem)

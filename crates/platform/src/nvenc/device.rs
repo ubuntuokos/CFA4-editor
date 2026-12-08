@@ -64,6 +64,23 @@ mod cuda {
                 Ok(Self { context, ordinal, release, _library: library })
             }
         }
+        /// The device's CUDA compute capability (major, minor), or `None` when the driver cannot say.
+        pub fn compute_capability(&self) -> Option<(i32, i32)> {
+            type GetAttribute = unsafe extern "C" fn(*mut i32, i32, i32) -> i32;
+            const MAJOR: i32 = 75; // CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR
+            const MINOR: i32 = 76; // CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR
+            // SAFETY: `cuDeviceGetAttribute(int *pi, CUdevice_attribute attrib, CUdevice dev)` from the
+            // CUDA driver API; the library is held by `self` and the out-pointers are live locals.
+            unsafe {
+                let get: GetAttribute = *self._library.get(b"cuDeviceGetAttribute\0").ok()?;
+                let (mut major, mut minor) = (0, 0);
+                if get(&mut major, MAJOR, self.ordinal) != 0 || get(&mut minor, MINOR, self.ordinal) != 0 {
+                    return None;
+                }
+                Some((major, minor))
+            }
+        }
+
         pub fn as_raw(&self) -> *mut c_void {
             self.context
         }

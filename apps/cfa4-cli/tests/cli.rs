@@ -410,3 +410,44 @@ fn export_with_missing_media_fails_unless_allowed() {
     assert!(String::from_utf8_lossy(&render.stderr).contains("still.png"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn binaural_renders_a_surround_file_to_two_ears_deterministically() {
+    let Some(ffmpeg) = ["/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"].into_iter().find(|p| std::path::Path::new(p).exists()) else {
+        eprintln!("SKIPPED (binaural_renders_a_surround_file_to_two_ears_deterministically): ffmpeg not found");
+        return;
+    };
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/cli-tests").join(format!("binaural-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    // 5.1: a tone on the front left only, 1.5 s
+    let input = dir.join("surround.wav");
+    let st = Command::new(ffmpeg)
+        .args(["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=500:sample_rate=48000:duration=1.5"])
+        .args(["-af", "pan=5.1|FL=c0", "-c:a", "pcm_s16le"])
+        .arg(&input)
+        .status()
+        .unwrap();
+    assert!(st.success());
+    let (a, b) = (dir.join("a.wav"), dir.join("b.wav"));
+    for out in [&a, &b] {
+        let o = cli(&["binaural", input.to_str().unwrap(), out.to_str().unwrap(), "--room", "0.3"]);
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        assert!(String::from_utf8_lossy(&o.stderr).contains("binaural, HRTF:"));
+    }
+    let (wa, wb) = (std::fs::read(&a).unwrap(), std::fs::read(&b).unwrap());
+    assert_eq!(wa, wb, "the same settings must give the same file");
+    assert_eq!(&wa[..4], b"RIFF");
+    assert!(wa.windows(4).any(|w| w == b"ICMT"), "the file says it is binaural");
+    // two channels, float, 1.5 s, with sound in both ears (the left louder: the tone is on the left)
+    let ch = u16::from_le_bytes([wa[22], wa[23]]);
+    assert_eq!(ch, 2);
+    let data = wa.windows(4).position(|w| w == b"data").unwrap() + 8;
+    let samples: Vec<f32> = wa[data..data + 48_000 * 2 * 4 * 3 / 2].chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect();
+    let energy = |ear: usize| samples.iter().skip(ear).step_by(2).map(|x| f64::from(*x) * f64::from(*x)).sum::<f64>();
+    assert!(energy(0) > 0.0 && energy(1) > 0.0, "both ears hear it");
+    assert!(energy(0) > energy(1), "the left ear is louder");
+    // usage errors
+    assert_eq!(cli(&["binaural"]).status.code(), Some(2));
+    assert_eq!(cli(&["binaural", input.to_str().unwrap(), "out.flac"]).status.code(), Some(2));
+    let _ = std::fs::remove_dir_all(&dir);
+}

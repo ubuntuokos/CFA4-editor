@@ -198,7 +198,17 @@ fn config(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -
         level: if hevc { None } else { s.h264_level },
         sar: s.pixel_aspect,
         bframes: true,
+        tuning: tuning(s.hardware_tuning),
     })
+}
+
+/// The API 13.1 options of the export settings as the encoder's.
+fn tuning(t: cfa4_export::HardwareTuning) -> super::Tuning {
+    super::Tuning {
+        ultra_high_quality: t.quality == cfa4_export::HardwareQualityTuning::UltraHighQuality,
+        lookahead_level: t.lookahead.level(),
+        unidirectional_b: t.uni_directional_b,
+    }
 }
 
 /// The Export encoder factory (see the module documentation).

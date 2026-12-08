@@ -23,9 +23,51 @@ time.
 
 Errors are `RecipeError { class, code, message, path }` with stable `RECIPE_*` codes.
 
-**Not here yet:** mapping steps onto the existing effect and keyframe system (F2), preview and cache
-(F3), the shared transaction and approval core (F4), the Qt6 browser (F5). Loading a recipe does not
-touch a project.
+**Where it is used.** F2 (`cfa4-motion`) fixed how a recipe maps onto the clip's own parameters; F5 turned
+that into the `recipe.*` engine commands (`crates/engine/src/recipes.rs`, protocol in
+`docs/control-protocol.md`) and the Qt6 Recipes panel (`python/cfa4_qt/panels/recipes.py`). Loading and
+previewing a recipe never touches a project; `recipe.apply` writes the clip's keyframes in one undo step.
+
+## Registered open items (F5)
+
+| Item | Status | Reason |
+|---|---|---|
+| Saving a recipe edited in the Source tab into the library folder | open, needs an owner decision | the panel previews edited text but writes no file; a user-made recipe would have to enter the library through the same import checks and the approval flow |
+| Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
+| A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
+| Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
+| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
+| Protected keyframes (J-1) | engine done, panel open | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel shows the refusal text, a confirm-and-retry dialog is still to do |
+| Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
+| Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
 Tests: `cargo test -p cfa4-recipe` (acceptance tests, a deterministic mutation run of 4000 inputs
 and the folder-loading tests). Fuzz target: `recipe` in [`fuzz/`](../../fuzz/README.md).
+
+## F6a: transition recipes
+
+`recipe.applyTransition` (`crates/engine/src/recipes.rs`) applies a `transition` recipe across an edit.
+Open items registered with it:
+
+| Item | Status | Reason |
+|---|---|---|
+| Recipe duration is fixed by the recipe | open | the window is the recipe's `duration`; the default transition length of Settings is not used. A `duration` parameter that scales the steps would need a schema change (a plan change, needs the owner) |
+| Boundary keys are linear | accepted | where a curve is cut at a clip edge, the boundary key is linear, so an eased curve is slightly reshaped inside that clip |
+| Recipe transitions are clip keyframes, not `Transition` objects | by design | they appear as Motion/Opacity/Blur keyframes of the two clips, so they show no handle on the timeline edit point; the built-in transitions (`effects.applyTransition`) are unchanged |
+| Panel support (pick an edit point, bind from/to) | open | the Recipes panel binds `from` and `to` by the selected clips in slot order; an edit-point picker is not done |
+
+## Registered items from the F1–F5 line-by-line check (J-1…J-12, decided 2026-12-07)
+
+Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate or in the recipe commands are listed here.
+
+| Item | Status | Reason / decision |
+|---|---|---|
+| J-1 `recipe.apply` replaces a parameter's whole keyframe list | open (F4) | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
+| J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
+| J-3 `ApprovalStatus` exists twice | open | one small topic PR unifies it |
+| J-4 the schema is narrower than the F2 primitive list (no cubic Bézier, spline, bounce, elastic, back, custom easing, motion blur, anchor, path, mask) | open | schema v2; until then F2 is "partly" |
+| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | open | F5 open items |
+| J-6 F1 gaps: a compatibility field, archive-extraction checks | open | the archive check only if an archive import is ever built |
+| J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
+| J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |
+| J-11 the preview is a curve, not a picture | accepted | F3/F5 "preview" is met in that sense; a rendered frame is a separate open item (see F5 items above) |

@@ -32,6 +32,8 @@ enum Encode {
     /// An audio codec the export writes as a track inside other formats (the export's audio
     /// codec setting), with where it goes.
     AudioTrack(&'static str),
+    /// A still image format of File ▸ Export ▸ Frame, with its label.
+    Still(&'static str),
     /// Not encoded (yet).
     None,
 }
@@ -79,6 +81,10 @@ const fn video(codec: &'static str, crates: &'static [&'static str], origin: Ori
 
 const fn image(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode) -> Row {
     Row { codec, kind: "image", crates, origin, decode, hardware_decode: false, encode: Encode::None }
+}
+
+const fn image_still(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode, still: &'static str) -> Row {
+    Row { codec, kind: "image", crates, origin, decode, hardware_decode: false, encode: Encode::Still(still) }
 }
 
 const fn audio(codec: &'static str, crates: &'static [&'static str], origin: Origin, decode: Decode, encode: Encode) -> Row {
@@ -132,7 +138,14 @@ static ROWS: &[Row] = &[
     video("Ut Video", &["utvideo"], Own, Sw(""), false, NoEnc),
     video("Lagarith", &["lagarith"], Ported, Sw(""), false, NoEnc),
     video("Sorenson Video 1", &["svq1"], Ported, Sw(""), false, NoEnc),
-    video("Microsoft MPEG-4 v3", &["msmpeg4"], Ported, Sw("DIV3 / MP43 in AVI, V_MPEG4/MS/V3 in Matroska"), false, NoEnc),
+    video(
+        "Microsoft MPEG-4 v1 / v2 / v3",
+        &["msmpeg4"],
+        Ported,
+        Sw("MPG4 / MP41 (v1), MP42 / DIV2 (v2), DIV3 / MP43 (v3) in AVI, V_MPEG4/MS/V3 in Matroska"),
+        false,
+        NoEnc,
+    ),
     video("Indeo 4 / 5", &["indeo45"], Ported, Sw(""), false, NoEnc),
     video("Indeo 3", &["indeo3"], Ported, Sw(""), false, NoEnc),
     video("Autodesk FLIC", &["flic"], Ported, Sw("8-bit FLI / FLC files"), false, NoEnc),
@@ -164,7 +177,13 @@ static ROWS: &[Row] = &[
             "stills, through the optional FFmpeg backend (the mosaic), developed by `crates/dng` with a user-installed DNG camera profile; not the RawFormat 4 of older bodies",
         ),
     ),
-    image("JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO", &["media"], Ported, Sw("HDR rendition as linear float; .mpo: first picture")),
+    image_still(
+        "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO",
+        &["media"],
+        Ported,
+        Sw("HDR rendition as linear float; .mpo: first picture"),
+        "Export Frame, JPEG + gain map (Ultra HDR)",
+    ),
     audio("PCM (WAV, AIFF, BWF)", &[], Own, Sw(""), Fmt(Format::Wav)),
     audio("AAC", &["aac"], Ported, Sw("LC, HE core, LATM, USAC"), Fmt(Format::Aac)),
     audio("AC-3 / E-AC-3", &["ac3"], Own, Sw(""), AudioTrack("AC-3 audio in video exports")),
@@ -180,6 +199,8 @@ static ROWS: &[Row] = &[
     audio("QDesign Music 1", &["qdmc"], Ported, Sw("in QuickTime .mov and MP4 files (`QDMC`)"), NoEnc),
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
+    audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
+    audio("Monkey's Audio (APE)", &["ape"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
     audio(
@@ -214,6 +235,9 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "plan-review",
+    "vvc",
+    "style",
     "usd-probe",
     "approval",
     "motion",
@@ -245,10 +269,14 @@ const NOT_CODECS: &[&str] = &[
     "dvd",
     "bluray",
     "recipe",
+    "ingest",
+    "model3d",
+    "ctx",
     "redline",
     "edit",
     "engine",
     "export",
+    "external",
     "fetch-client",
     "ffmpeg",
     "format",
@@ -259,6 +287,8 @@ const NOT_CODECS: &[&str] = &[
     "gstreamer",
     "interchange",
     "io-core",
+    "anc",
+    "capture",
     "isobmff",
     "live",
     "matroska",
@@ -321,11 +351,12 @@ fn report(hardware: Value, gstreamer: Value, builtin: impl Fn(Format) -> bool, a
                 Decode::Detect(note) => ("none", "detect", note),
                 Decode::None => ("none", "none", ""),
             };
-            let (encode, export_format, audio_track) = match r.encode {
-                Encode::Format(f) if builtin(f) => ("software", Some(f.label()), None),
-                Encode::Format(f) if available(f) => ("hardware", Some(f.label()), None),
-                Encode::Format(_) | Encode::None => ("none", None, None),
-                Encode::AudioTrack(place) => ("software", None, Some(place)),
+            let (encode, export_format, audio_track, still) = match r.encode {
+                Encode::Format(f) if builtin(f) => ("software", Some(f.label()), None, None),
+                Encode::Format(f) if available(f) => ("hardware", Some(f.label()), None, None),
+                Encode::Format(_) | Encode::None => ("none", None, None, None),
+                Encode::AudioTrack(place) => ("software", None, Some(place), None),
+                Encode::Still(place) => ("software", None, None, Some(place)),
             };
             json!({
                 "codec": r.codec,
@@ -339,6 +370,7 @@ fn report(hardware: Value, gstreamer: Value, builtin: impl Fn(Format) -> bool, a
                 "encode": encode,
                 "exportFormat": export_format,
                 "exportAudioTrack": audio_track,
+                "exportStill": still,
             })
         })
         .collect();
@@ -369,7 +401,7 @@ pub fn markdown() -> String {
         };
         let encode = match r.encode {
             Encode::Format(f) => format!("yes: {}", f.label()),
-            Encode::AudioTrack(place) => format!("yes: {place}"),
+            Encode::AudioTrack(place) | Encode::Still(place) => format!("yes: {place}"),
             Encode::None => "no".to_string(),
         };
         s.push_str(&format!("| {} | {} | {} | {} | {} | {} |\n", r.codec, r.kind, crates, r.origin.label(), decode, encode));
@@ -438,6 +470,8 @@ mod tests {
         assert_eq!(row(&v, "DV / DVCPRO")["crates"], json!(["crates/dv"]));
         assert_eq!(row(&v, "DV / DVCPRO")["origin"], "ported");
         assert_eq!(row(&v, "MP3")["origin"], "dependency");
+        let uhdr = row(&v, "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO");
+        assert_eq!((uhdr["encode"].as_str(), uhdr["exportStill"].as_str()), (Some("software"), Some("Export Frame, JPEG + gain map (Ultra HDR)")));
     }
 
     #[test]

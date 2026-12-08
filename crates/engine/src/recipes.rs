@@ -1,0 +1,816 @@
+//! Recipe commands (phase F5): `recipe.loadDir`, `recipe.search`, `recipe.get`, `recipe.curves` and
+//! `recipe.apply`. The registry is `cfa4-recipe` (F1); here a recipe is turned into native
+//! keyframes of the clip's Motion, Scale, Opacity and Gaussian Blur parameters, by the mapping
+//! documented in `crates/motion/README.md` (recipe → native parameters).
+//!
+//! * Everything is validated before anything changes: a refused apply leaves the project as it was.
+//! * `recipe.apply` is one undo step, whatever number of clips and properties it touches.
+//! * The preview (`recipe.curves`) is computed with the same native `Param` evaluation as the
+//!   render uses, so what the panel draws is what the clip will do.
+//! * Nothing here reads a clock, a random source or a file other than the folder the user names.
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use cfa4_geom::Vec2;
+use cfa4_project::{ClipId, Interpolation, Keyframe, Param, ParamValue};
+use cfa4_recipe::schema::{Category, Easing, ParamKind, Property, Value as RValue};
+use cfa4_recipe::{ApprovalStatus, Recipe, RecipeUse, Registry};
+use cfa4_time::{TICKS_PER_SECOND, Tick};
+use serde_json::{Value, json};
+
+use crate::commands::{CommandSpec, always, bad, clips_p, has_seq, str_p, time_p, u64_p};
+use crate::{Result, Session};
+
+/// The most sample points one curve preview returns.
+pub const MAX_SAMPLES: usize = 480;
+/// The most clips one apply binds.
+const MAX_CLIPS: usize = 64;
+
+fn refuse(cmd: &str, e: &cfa4_recipe::RecipeError) -> crate::EngineError {
+    bad(cmd, e.to_string())
+}
+
+// ---------- pure core: recipe → native key lists ----------
+
+/// What a recipe step sequence becomes for one property of one slot: native value, native easing.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct PropTrack {
+    pub slot: String,
+    pub property: Property,
+    /// Timeline times (origin + step start + key time), sorted, one per time.
+    pub keys: Vec<(Tick, f64, Interpolation)>,
+}
+
+/// The native value of a recipe value (unit conversion of the mapping table).
+fn native(property: Property, v: f64) -> f64 {
+    match property {
+        Property::ScaleX | Property::ScaleY | Property::Opacity => v * 100.0,
+        _ => v,
+    }
+}
+
+/// Resolves the user's parameter values: each missing one takes its default, each given one must
+/// be of the right kind and inside its range. Unknown names are refused.
+pub(crate) fn resolve_params(cmd: &str, r: &Recipe, given: &Value) -> Result<BTreeMap<String, f64>> {
+    let obj = match given {
+        Value::Null => None,
+        Value::Object(o) => Some(o),
+        _ => return Err(bad(cmd, "`params` must be an object")),
+    };
+    if let Some(o) = obj {
+        for k in o.keys() {
+            if !r.parameters.iter().any(|p| &p.name == k) {
+                return Err(bad(cmd, format!("the recipe has no parameter `{k}`")));
+            }
+        }
+    }
+    let mut out = BTreeMap::new();
+    for p in &r.parameters {
+        let v = obj.and_then(|o| o.get(&p.name));
+        match &p.kind {
+            ParamKind::Number { min, max, default } => {
+                let x = match v {
+                    None | Some(Value::Null) => *default,
+                    Some(j) => j.as_f64().filter(|x| x.is_finite()).ok_or_else(|| bad(cmd, format!("`{}` must be a number", p.name)))?,
+                };
+                if !(*min..=*max).contains(&x) {
+                    return Err(bad(cmd, format!("`{}` must be between {min} and {max}, got {x}", p.name)));
+                }
+                out.insert(p.name.clone(), x);
+            }
+            ParamKind::Duration { min, max, default } => {
+                let t = match v {
+                    None | Some(Value::Null) => *default,
+                    Some(j) => Tick(j.as_i64().ok_or_else(|| bad(cmd, format!("`{}` must be a time in ticks", p.name)))?),
+                };
+                if t < *min || t > *max {
+                    return Err(bad(cmd, format!("`{}` must be between {} and {} ticks, got {}", p.name, min.0, max.0, t.0)));
+                }
+                out.insert(p.name.clone(), t.0 as f64);
+            }
+            ParamKind::Toggle { default } => {
+                let b = match v {
+                    None | Some(Value::Null) => *default,
+                    Some(j) => j.as_bool().ok_or_else(|| bad(cmd, format!("`{}` must be true or false", p.name)))?,
+                };
+                out.insert(p.name.clone(), if b { 1.0 } else { 0.0 });
+            }
+            ParamKind::Choice { options, default } => {
+                let c = match v {
+                    None | Some(Value::Null) => default.as_str(),
+                    Some(j) => j.as_str().ok_or_else(|| bad(cmd, format!("`{}` must be one of {options:?}", p.name)))?,
+                };
+                let i = options.iter().position(|o| o == c).ok_or_else(|| bad(cmd, format!("`{}` must be one of {options:?}", p.name)))?;
+                out.insert(p.name.clone(), i as f64);
+            }
+        }
+    }
+    Ok(out)
+}
+
+fn resolve_value(v: &RValue, params: &BTreeMap<String, f64>) -> Option<f64> {
+    match v {
+        RValue::Literal(x) => Some(*x),
+        RValue::Param { param } => params.get(param).copied(),
+    }
+}
+
+/// The slots of a recipe in order of first use.
+pub(crate) fn slots(r: &Recipe) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for s in &r.steps {
+        if !out.contains(&s.target) {
+            out.push(s.target.clone());
+        }
+    }
+    out
+}
+
+/// Turns the steps into one key list per (slot, property). Key easing is mapped onto the native
+/// interpolation of the key that leaves the segment, following the table in `crates/motion/README.md`:
+/// `ease_in` is a slow start (the key leaves with `EaseOut`), `ease_out` a slow end (the arriving key
+/// gets `EaseIn`), `ease_in_out` both, `hold` keeps the value. A key that has to ease out of one
+/// segment and ease into the previous one becomes `Bezier`.
+pub(crate) fn build_tracks(cmd: &str, r: &Recipe, params: &BTreeMap<String, f64>, origin: Tick) -> Result<Vec<PropTrack>> {
+    let mut order: Vec<(String, Property)> = Vec::new();
+    for s in &r.steps {
+        let k = (s.target.clone(), s.property);
+        if !order.contains(&k) {
+            order.push(k);
+        }
+    }
+    let mut tracks = Vec::new();
+    for (slot, property) in order {
+        // (time, value, easing arriving at the key); later steps win at the same time
+        let mut raw: Vec<(Tick, f64, Easing)> = Vec::new();
+        for s in r.steps.iter().filter(|s| s.target == slot && s.property == property) {
+            for k in &s.keys {
+                let t = Tick(origin.0.saturating_add(s.start.0).saturating_add(k.at.0));
+                let v = resolve_value(&k.value, params)
+                    .filter(|v| v.is_finite())
+                    .ok_or_else(|| bad(cmd, format!("`{slot}` {}: a key has no value", property.as_str())))?;
+                let (lo, hi) = property.range();
+                if !(lo..=hi).contains(&v) {
+                    return Err(bad(cmd, format!("`{slot}` {}: value {v} is outside {lo}..{hi}", property.as_str())));
+                }
+                let nv = native(property, v);
+                if matches!(property, Property::ScaleX | Property::ScaleY) && nv < 0.0 {
+                    return Err(bad(cmd, format!("`{slot}` {}: a negative scale cannot be applied (the clip scale starts at 0 %)", property.as_str())));
+                }
+                match raw.iter_mut().find(|e| e.0 == t) {
+                    Some(e) => *e = (t, nv, k.easing),
+                    None => raw.push((t, nv, k.easing)),
+                }
+            }
+        }
+        raw.sort_by_key(|e| e.0);
+        let n = raw.len();
+        let (mut out_ease, mut in_ease, mut hold) = (vec![false; n], vec![false; n], vec![false; n]);
+        for i in 1..n {
+            match raw[i].2 {
+                Easing::Linear => {}
+                Easing::EaseIn => out_ease[i - 1] = true,
+                Easing::EaseOut => in_ease[i] = true,
+                Easing::EaseInOut => {
+                    out_ease[i - 1] = true;
+                    in_ease[i] = true;
+                }
+                Easing::Hold => hold[i - 1] = true,
+            }
+        }
+        let keys = raw
+            .iter()
+            .enumerate()
+            .map(|(i, (t, v, _))| {
+                let interp = if hold[i] {
+                    Interpolation::Hold
+                } else {
+                    match (out_ease[i], in_ease[i]) {
+                        (false, false) => Interpolation::Linear,
+                        (true, false) => Interpolation::EaseOut,
+                        (false, true) => Interpolation::EaseIn,
+                        (true, true) => Interpolation::Bezier,
+                    }
+                };
+                (*t, *v, interp)
+            })
+            .collect();
+        tracks.push(PropTrack { slot, property, keys });
+    }
+    Ok(tracks)
+}
+
+/// A native float parameter holding a track, keys at `time_of(timeline time)`.
+fn float_param(track: &PropTrack, time_of: impl Fn(Tick) -> Tick) -> Param {
+    let mut p = Param::new(ParamValue::Float(track.keys.first().map(|k| k.1).unwrap_or(0.0)));
+    p.keyframes = track
+        .keys
+        .iter()
+        .map(|(t, v, i)| {
+            let mut k = Keyframe::new(time_of(*t), ParamValue::Float(*v));
+            k.interp = *i;
+            k
+        })
+        .collect();
+    p
+}
+
+fn unit(property: Property) -> &'static str {
+    match property {
+        Property::PositionX | Property::PositionY | Property::Blur => "px",
+        Property::ScaleX | Property::ScaleY | Property::Opacity => "%",
+        Property::Rotation => "°",
+    }
+}
+
+// ---------- the apply plan (one clip) ----------
+
+/// Writes the recipe's keyframes into the parameter `id` (J-1: protected keyframes). The keyframes
+/// the parameter already has *outside* the recipe's time span stay. A keyframe *inside* the span
+/// would be overwritten, so that needs `replace`; without it the whole apply is refused and nothing
+/// changes. Returns the keyframe count written.
+fn put_param(e: &mut cfa4_project::EffectInstance, id: &str, static_value: ParamValue, keys: Vec<Keyframe>, replace: bool) -> Result<usize> {
+    let n = keys.len();
+    let span = keys.first().zip(keys.last()).map(|(a, b)| (a.time, b.time));
+    match e.params.get_mut(id) {
+        Some(p) => {
+            let kept: Vec<Keyframe> = match span {
+                Some((lo, hi)) => {
+                    let inside = p.keyframes.iter().filter(|k| k.time >= lo && k.time <= hi).count();
+                    if inside > 0 && !replace {
+                        return Err(bad(
+                            "recipe.apply",
+                            format!(
+                                "`{id}` already has {inside} keyframe(s) inside the recipe's time range; give `replace: true` to overwrite them (keyframes outside the range always stay)"
+                            ),
+                        ));
+                    }
+                    p.keyframes.iter().filter(|k| k.time < lo || k.time > hi).cloned().collect()
+                }
+                None => Vec::new(),
+            };
+            if kept.is_empty() {
+                p.value = static_value;
+            }
+            let mut all = kept;
+            all.extend(keys);
+            all.sort_by_key(|k| k.time);
+            p.keyframes = all;
+        }
+        None => {
+            let mut p = Param::new(static_value);
+            p.keyframes = keys;
+            e.params.insert(id.to_string(), p);
+        }
+    }
+    Ok(n)
+}
+
+fn effect_mut<'a>(it: &'a mut cfa4_project::TrackItem, id: &str) -> Option<&'a mut cfa4_project::EffectInstance> {
+    it.effects.iter_mut().find(|e| e.effect == id)
+}
+
+/// Makes sure the clip has the effect: intrinsic ones are normally there, Gaussian Blur is added
+/// before the intrinsic effects, as `effects.apply` places it.
+fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
+    if it.effects.iter().any(|e| e.effect == id) {
+        return true;
+    }
+    let Some(def) = cfa4_project::find_effect(id) else { return false };
+    let inst = def.instance();
+    let pos = it.effects.iter().position(|e| e.def().is_some_and(|d| d.intrinsic)).unwrap_or(it.effects.len());
+    it.effects.insert(pos, inst);
+    true
+}
+
+/// Writes the tracks of one slot onto one clip. Returns how many keyframes were written.
+fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u32, u32), replace: bool) -> Result<usize> {
+    // the timeline → media times of every key, taken before the effects are borrowed
+    let map: BTreeMap<Tick, Tick> = tracks.iter().flat_map(|t| t.keys.iter().map(|k| (k.0, it.source_time_at(k.0)))).collect();
+    let to_media = |t: Tick| map.get(&t).copied().unwrap_or(t);
+    let mut written = 0usize;
+    let find = |p: Property| tracks.iter().find(|t| t.property == p).copied();
+    let mk = |t: &PropTrack, conv: &dyn Fn(f64) -> ParamValue| -> Vec<Keyframe> {
+        t.keys
+            .iter()
+            .map(|(time, v, i)| {
+                let mut k = Keyframe::new(to_media(*time), conv(*v));
+                k.interp = *i;
+                k
+            })
+            .collect()
+    };
+    // Motion: position, scale, rotation
+    let (px, py) = (find(Property::PositionX), find(Property::PositionY));
+    let (sx, sy) = (find(Property::ScaleX), find(Property::ScaleY));
+    let rot = find(Property::Rotation);
+    let op = find(Property::Opacity);
+    let blur = find(Property::Blur);
+    let mut missing = Vec::new();
+    if px.is_some() || py.is_some() || sx.is_some() || sy.is_some() || rot.is_some() {
+        // work on a copy so a missing effect cannot leave half an apply behind
+        if !ensure_effect(it, "motion") {
+            missing.push("motion");
+        }
+    }
+    if op.is_some() && !ensure_effect(it, "opacity") {
+        missing.push("opacity");
+    }
+    if blur.is_some() && !ensure_effect(it, "gaussian_blur") {
+        missing.push("gaussian_blur");
+    }
+    if let Some(m) = missing.first() {
+        return Err(bad("recipe.apply", format!("the effect `{m}` does not exist")));
+    }
+    let centre = Vec2::new(frame.0 as f64 / 2.0, frame.1 as f64 / 2.0);
+    let media_of = to_media;
+    if px.is_some() || py.is_some() {
+        let first = [px, py].into_iter().flatten().flat_map(|t| t.keys.first().map(|k| k.0)).min().unwrap_or(Tick::ZERO);
+        let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
+        let cur = e.params.get("position").map(|p| p.value_at(media_of(first))).and_then(|v| v.as_vec2()).unwrap_or(centre);
+        let cur = Vec2::new(if cur.x.is_nan() { centre.x } else { cur.x }, if cur.y.is_nan() { centre.y } else { cur.y });
+        // the union of both axes' key times; an axis with no track keeps the clip's current value
+        let xp = px.map(|t| float_param(t, media_of));
+        let yp = py.map(|t| float_param(t, media_of));
+        let mut at: Vec<Tick> = xp.iter().chain(yp.iter()).flat_map(|p| p.keyframes.iter().map(|k| k.time)).collect();
+        at.sort();
+        at.dedup();
+        let keys: Vec<Keyframe> = at
+            .iter()
+            .map(|t| {
+                let x = xp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.x);
+                let y = yp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.y);
+                let mut k = Keyframe::new(*t, ParamValue::Vec2(Vec2::new(x, y)));
+                // both axes ease together; a key that either axis eases keeps that easing
+                let ia = xp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t)).map(|k| k.interp);
+                let ib = yp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t)).map(|k| k.interp);
+                k.interp = match (ia, ib) {
+                    (Some(a), Some(b)) if a != b && a != Interpolation::Linear => a,
+                    (Some(a), Some(b)) if a != b => b,
+                    (Some(a), _) => a,
+                    (None, Some(b)) => b,
+                    (None, None) => Interpolation::Linear,
+                };
+                k
+            })
+            .collect();
+        written += put_param(e, "position", ParamValue::Vec2(cur), keys, replace)?;
+    }
+    if sx.is_some() || sy.is_some() {
+        let first = [sx, sy].into_iter().flatten().flat_map(|t| t.keys.first().map(|k| k.0)).min().unwrap_or(Tick::ZERO);
+        let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
+        let cur = |id: &str| e.params.get(id).map(|p| p.f64_at(media_of(first))).unwrap_or(100.0);
+        let (cw, ch) = (cur("scale_width"), cur("scale"));
+        // separate width and height from here on
+        put_param(e, "uniform_scale", ParamValue::Bool(false), Vec::new(), true)?;
+        if let Some(t) = sx {
+            written += put_param(e, "scale_width", ParamValue::Float(cw), mk(t, &ParamValue::Float), replace)?;
+        }
+        if let Some(t) = sy {
+            written += put_param(e, "scale", ParamValue::Float(ch), mk(t, &ParamValue::Float), replace)?;
+        }
+    }
+    if let Some(t) = rot {
+        let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
+        let cur = e.params.get("rotation").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(0.0));
+        written += put_param(e, "rotation", cur, mk(t, &ParamValue::Float), replace)?;
+    }
+    if let Some(t) = op {
+        let e = effect_mut(it, "opacity").ok_or_else(|| bad("recipe.apply", "no opacity effect"))?;
+        let cur = e.params.get("opacity").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(100.0));
+        written += put_param(e, "opacity", cur, mk(t, &ParamValue::Float), replace)?;
+    }
+    if let Some(t) = blur {
+        let e = effect_mut(it, "gaussian_blur").ok_or_else(|| bad("recipe.apply", "no blur effect"))?;
+        e.enabled = true;
+        let cur = e.params.get("blurriness").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(0.0));
+        written += put_param(e, "blurriness", cur, mk(t, &ParamValue::Float), replace)?;
+    }
+    Ok(written)
+}
+
+// ---------- commands ----------
+
+fn recipe_json(r: &Recipe) -> Value {
+    serde_json::to_value(r).unwrap_or(Value::Null)
+}
+
+fn status_name(a: ApprovalStatus) -> &'static str {
+    match a {
+        ApprovalStatus::Draft => "DRAFT",
+        ApprovalStatus::PendingReview => "PENDING_REVIEW",
+        ApprovalStatus::Approved => "APPROVED",
+        ApprovalStatus::Rejected => "REJECTED",
+        ApprovalStatus::Superseded => "SUPERSEDED",
+        ApprovalStatus::Quarantined => "QUARANTINED",
+    }
+}
+
+fn summary(reg: &Registry, id: &str) -> Option<Value> {
+    let e = reg.latest(id)?;
+    let r = &e.recipe;
+    Some(json!({
+        "id": r.id, "name": r.name, "category": r.category.as_str(), "summary": r.summary, "tags": r.tags,
+        "duration": r.duration.0, "version": e.meta.version, "status": status_name(e.meta.approval),
+        "parameters": r.parameters.len(), "slots": slots(r),
+    }))
+}
+
+fn load_dir(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.loadDir";
+    let path = str_p(p, "path").ok_or_else(|| bad(CMD, "need `path`"))?;
+    // the registry is replaced as a whole: a failed load leaves the previous one in place
+    let mut reg = Registry::new();
+    let report = cfa4_recipe::fsload::load_dir(Path::new(path), &mut reg).map_err(|e| refuse(CMD, &e))?;
+    s.recipes = reg;
+    Ok(json!({
+        "accepted": report.accepted.len(),
+        "rejected": report.rejected.iter().map(|(f, e)| json!({"file": f, "code": e.code, "message": e.to_string()})).collect::<Vec<_>>(),
+        "recipes": s.recipes.len(),
+    }))
+}
+
+fn search(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.search";
+    let query = str_p(p, "query").unwrap_or("").trim().to_string();
+    let limit = u64_p(p, "limit").map(|n| n as usize).unwrap_or(cfa4_recipe::limits::MAX_HITS).clamp(1, cfa4_recipe::limits::MAX_HITS);
+    let category = match str_p(p, "category") {
+        None | Some("") | Some("all") => None,
+        Some(c) => Some(c.to_string()),
+    };
+    if let Some(c) = &category
+        && ![
+            Category::Opening,
+            Category::Outro,
+            Category::Transition,
+            Category::Typography,
+            Category::Camera,
+            Category::Rhythm,
+            Category::Effects,
+            Category::Interaction,
+            Category::UiEntrance,
+            Category::Data,
+        ]
+        .iter()
+        .any(|k| k.as_str() == c)
+    {
+        return Err(bad(CMD, format!("unknown category `{c}`")));
+    }
+    let tag = str_p(p, "tag").filter(|t| !t.is_empty()).map(str::to_lowercase);
+    let ids: Vec<String> = if query.is_empty() {
+        // an empty query lists every offerable recipe by name
+        let mut v: Vec<(String, String)> = s
+            .recipes
+            .ids()
+            .filter_map(|id| s.recipes.latest(id).filter(|e| e.meta.approval.usable()).map(|e| (e.recipe.name.to_lowercase(), id.to_string())))
+            .collect();
+        v.sort();
+        v.into_iter().map(|(_, id)| id).collect()
+    } else {
+        s.recipes.search(&query, cfa4_recipe::limits::MAX_HITS).into_iter().map(|h| h.id).collect()
+    };
+    let mut out = Vec::new();
+    for id in ids {
+        let Some(j) = summary(&s.recipes, &id) else { continue };
+        if category.as_deref().is_some_and(|c| j["category"] != json!(c)) {
+            continue;
+        }
+        if tag.as_deref().is_some_and(|t| !j["tags"].as_array().is_some_and(|a| a.iter().any(|x| x.as_str().is_some_and(|x| x.to_lowercase() == t)))) {
+            continue;
+        }
+        out.push(j);
+        if out.len() >= limit {
+            break;
+        }
+    }
+    // the facets of the whole library, so a filter row can be drawn without a second query
+    let mut categories: BTreeMap<&str, u32> = BTreeMap::new();
+    let mut tags: BTreeMap<String, u32> = BTreeMap::new();
+    for id in s.recipes.ids() {
+        if let Some(e) = s.recipes.latest(id).filter(|e| e.meta.approval.usable()) {
+            *categories.entry(e.recipe.category.as_str()).or_default() += 1;
+            for t in &e.recipe.tags {
+                *tags.entry(t.to_lowercase()).or_default() += 1;
+            }
+        }
+    }
+    Ok(json!({"recipes": out, "categories": categories, "tags": tags, "total": s.recipes.len()}))
+}
+
+fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
+    let id = str_p(p, "recipe").or_else(|| str_p(p, "id")).ok_or_else(|| bad(cmd, "need `recipe` (the recipe id)"))?;
+    let e = s.recipes.latest(id).ok_or_else(|| bad(cmd, format!("no recipe `{id}` (load a folder with recipe.loadDir)")))?;
+    if !e.meta.approval.usable() {
+        return Err(bad(cmd, format!("`{id}` is {} and cannot be used", status_name(e.meta.approval))));
+    }
+    Ok(e)
+}
+
+fn get(s: &mut Session, p: &Value) -> Result<Value> {
+    let e = find_recipe(s, "recipe.get", p)?;
+    Ok(
+        json!({"recipe": recipe_json(&e.recipe), "version": e.meta.version, "status": status_name(e.meta.approval), "contentHash": e.meta.content_hash, "slots": slots(&e.recipe)}),
+    )
+}
+
+/// The recipe a preview is about: a library recipe by id, or `source` (the text the source view
+/// holds): parsed and validated by the same code as an import, and not stored anywhere.
+fn preview_recipe(s: &Session, cmd: &str, p: &Value) -> Result<Recipe> {
+    match p.get("source") {
+        None | Some(Value::Null) => Ok(find_recipe(s, cmd, p)?.recipe.clone()),
+        Some(Value::String(text)) => cfa4_recipe::parse_recipe(text.as_bytes()).map_err(|e| refuse(cmd, &e)),
+        Some(_) => Err(bad(cmd, "`source` must be the recipe text")),
+    }
+}
+
+/// Sampled native curves of every (slot, property): the panel's preview.
+fn curves(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.curves";
+    let r = preview_recipe(s, CMD, p)?;
+    let r = &r;
+    let params = resolve_params(CMD, r, p.get("params").unwrap_or(&Value::Null))?;
+    let n = match p.get("samples") {
+        None | Some(Value::Null) => 60,
+        Some(v) => {
+            v.as_u64().filter(|n| (2..=MAX_SAMPLES as u64).contains(n)).ok_or_else(|| bad(CMD, format!("`samples` must be 2 to {MAX_SAMPLES}")))? as usize
+        }
+    };
+    let tracks = build_tracks(CMD, r, &params, Tick::ZERO)?;
+    let end = r.duration.0.max(1);
+    let out: Vec<Value> = tracks
+        .iter()
+        .map(|t| {
+            let prm = float_param(t, |x| x);
+            let pts: Vec<Value> = (0..n)
+                .map(|i| {
+                    // exact ticks: the sample times are integers of the duration
+                    let at = Tick((end as i128 * i as i128 / (n as i128 - 1)) as i64);
+                    json!([at.0, prm.f64_at(at)])
+                })
+                .collect();
+            let vals: Vec<f64> = pts.iter().filter_map(|p| p[1].as_f64()).collect();
+            let (lo, hi) = vals.iter().fold((f64::MAX, f64::MIN), |(a, b), v| (a.min(*v), b.max(*v)));
+            json!({"slot": t.slot, "property": t.property.as_str(), "unit": unit(t.property), "min": lo, "max": hi,
+                   "keys": t.keys.iter().map(|k| json!([k.0 .0, k.1])).collect::<Vec<_>>(), "points": pts})
+        })
+        .collect();
+    Ok(json!({"id": r.id, "duration": r.duration.0, "ticksPerSecond": TICKS_PER_SECOND, "parameters": r.parameters, "slots": slots(r), "tracks": out}))
+}
+
+fn apply(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.apply";
+    // 1. everything that can be wrong is checked first
+    let e = find_recipe(s, CMD, p)?;
+    let r = e.recipe.clone();
+    let (given, notes) = crate::styles::merged_params(s, CMD, p, &r)?;
+    let params = resolve_params(CMD, &r, &given)?;
+    let slot_names = slots(&r);
+    let clips = clips_p(s, p);
+    if clips.is_empty() {
+        return Err(bad(CMD, "select a clip first (or give `clips`)"));
+    }
+    if clips.len() > MAX_CLIPS {
+        return Err(bad(CMD, format!("at most {MAX_CLIPS} clips")));
+    }
+    // slot → clip: `bind` names them, else the clips in order of the slots
+    let mut binding: BTreeMap<String, ClipId> = BTreeMap::new();
+    match p.get("bind") {
+        None | Some(Value::Null) => {
+            if slot_names.len() > clips.len() {
+                return Err(bad(
+                    CMD,
+                    format!("the recipe animates {} slots ({}); select that many clips or give `bind`", slot_names.len(), slot_names.join(", ")),
+                ));
+            }
+            for (name, c) in slot_names.iter().zip(&clips) {
+                binding.insert(name.clone(), *c);
+            }
+        }
+        Some(Value::Object(o)) => {
+            for name in &slot_names {
+                let c = o.get(name).and_then(Value::as_u64).ok_or_else(|| bad(CMD, format!("`bind` has no clip for the slot `{name}`")))?;
+                binding.insert(name.clone(), ClipId(c));
+            }
+            if let Some(k) = o.keys().find(|k| !slot_names.contains(k)) {
+                return Err(bad(CMD, format!("the recipe has no slot `{k}`")));
+            }
+        }
+        Some(_) => return Err(bad(CMD, "`bind` must be an object of slot → clip")),
+    }
+    let replace = match p.get("replace") {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(b)) => *b,
+        Some(_) => return Err(bad(CMD, "`replace` must be true or false")),
+    };
+    // where the recipe starts: `time` (timeline ticks), else the first bound clip's start
+    let origin = match p.get("time").filter(|v| !v.is_null()) {
+        Some(_) => time_p(s, p, "").ok_or_else(|| bad(CMD, "`time` must be a time"))?,
+        None => {
+            let first = binding.values().next().copied().ok_or_else(|| bad(CMD, "no clip"))?;
+            s.active_sequence().and_then(|q| q.find_item(first).map(|(_, it)| it.start)).unwrap_or(Tick::ZERO)
+        }
+    };
+    let mut out = apply_bound(s, CMD, &r, &params, &binding, origin, false, replace)?;
+    crate::styles::note(&mut out, notes);
+    Ok(out)
+}
+
+/// The shared tail of `recipe.apply` and `recipe.applyTransition`: checks that every bound clip is a
+/// video clip, builds the curves at `origin` and writes them in one undo step. With `clip_to_clip`
+/// the keys that fall outside a clip's own range are cut off (a boundary key keeps the curve's shape
+/// at the clip edge), so a transition window that straddles a cut writes only what each clip shows.
+fn apply_bound(
+    s: &mut Session,
+    cmd: &str,
+    r: &Recipe,
+    params: &BTreeMap<String, f64>,
+    binding: &BTreeMap<String, ClipId>,
+    origin: Tick,
+    clip_to_clip: bool,
+    replace: bool,
+) -> Result<Value> {
+    let rid = r.id.clone();
+    let (fw, fh) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
+    let mut ranges: BTreeMap<ClipId, (Tick, Tick)> = BTreeMap::new();
+    {
+        let q = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+        for c in binding.values() {
+            let it = q.all_tracks().filter(|t| t.kind == cfa4_project::TrackKind::Video).find_map(|t| t.item(*c));
+            let Some(it) = it else {
+                return Err(bad(cmd, format!("clip {} is not a clip on a video track", c.0)));
+            };
+            ranges.insert(*c, (it.start, it.end()));
+        }
+    }
+    let tracks = build_tracks(cmd, r, params, origin)?;
+    // 2. one undo step
+    let label = format!("Apply Recipe {}", r.name);
+    let written = s.edit_sequence_as(&label, None, |q, _, _| {
+        let mut written = Vec::new();
+        for (slot, c) in binding {
+            let mine: Vec<PropTrack> = tracks
+                .iter()
+                .filter(|t| &t.slot == slot)
+                .filter_map(|t| match ranges.get(c) {
+                    Some(&(lo, hi)) if clip_to_clip => cut_to_range(t, lo, hi),
+                    _ => Some(t.clone()),
+                })
+                .collect();
+            let mine: Vec<&PropTrack> = mine.iter().collect();
+            let (_, it) = q.find_item_mut(*c).ok_or(cfa4_edit::EditError::NoItem(*c))?;
+            let n = write_slot(it, &mine, (fw, fh), replace)?;
+            written.push(json!({"slot": slot, "clip": c.0, "keyframes": n}));
+        }
+        Ok(written)
+    })?;
+    Ok(json!({"recipe": rid, "applied": written, "origin": origin.0}))
+}
+
+/// The part of a track inside `lo..=hi`: the keys that lie there, plus a linear boundary key at each
+/// edge the curve crosses. `None` when the curve only touches the range at an edge or lies outside it.
+fn cut_to_range(t: &PropTrack, lo: Tick, hi: Tick) -> Option<PropTrack> {
+    let (first, last) = (t.keys.first()?.0, t.keys.last()?.0);
+    if last <= lo || first >= hi {
+        return None;
+    }
+    let prm = float_param(t, |x| x);
+    let mut keys: Vec<(Tick, f64, Interpolation)> = Vec::new();
+    if first < lo {
+        keys.push((lo, prm.f64_at(lo), Interpolation::Linear));
+    }
+    keys.extend(t.keys.iter().filter(|k| k.0 >= lo && k.0 <= hi).cloned());
+    if last > hi {
+        keys.push((hi, prm.f64_at(hi), Interpolation::Linear));
+    }
+    keys.dedup_by_key(|k| k.0);
+    Some(PropTrack { slot: t.slot.clone(), property: t.property, keys })
+}
+
+/// `recipe.applyTransition`: a recipe of the `transition` category laid over an edit. The recipe
+/// animates the two slots `from` (the clip that ends) and `to` (the clip that starts).
+fn apply_transition(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.applyTransition";
+    let e = find_recipe(s, CMD, p)?;
+    let r = e.recipe.clone();
+    if r.category != Category::Transition {
+        return Err(bad(CMD, format!("`{}` is a {} recipe, not a transition", r.id, r.category.as_str())));
+    }
+    let slot_names = slots(&r);
+    if let Some(x) = slot_names.iter().find(|n| !matches!(n.as_str(), "from" | "to")) {
+        return Err(bad(CMD, format!("a transition recipe animates `from` and `to`, this one has the slot `{x}`")));
+    }
+    let params = resolve_params(CMD, &r, p.get("params").unwrap_or(&Value::Null))?;
+    let (a, b) = match (p.get("from"), p.get("to")) {
+        (None, None) => {
+            // no clips named: the two selected clips, the earlier one first
+            let sel = clips_p(s, p);
+            let q = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+            let mut two: Vec<(Tick, ClipId)> = sel.iter().filter_map(|c| q.find_item(*c).map(|(_, it)| (it.start, *c))).collect();
+            two.sort();
+            two.dedup();
+            match two.as_slice() {
+                [x, y] => (x.1, y.1),
+                _ => return Err(bad(CMD, "select the two clips of the edit (or give `from` and `to`)")),
+            }
+        }
+        _ => {
+            let clip = |k: &str| p.get(k).and_then(Value::as_u64).map(ClipId).ok_or_else(|| bad(CMD, format!("need `{k}` (the clip id)")));
+            (clip("from")?, clip("to")?)
+        }
+    };
+    if a == b {
+        return Err(bad(CMD, "`from` and `to` must be two different clips"));
+    }
+    let (a_end, b_start) = {
+        let q = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+        let find = |c: ClipId| q.all_tracks().filter(|t| t.kind == cfa4_project::TrackKind::Video).find_map(|t| t.item(c).map(|it| (it.start, it.end())));
+        let ia = find(a).ok_or_else(|| bad(CMD, format!("clip {} is not a clip on a video track", a.0)))?;
+        let ib = find(b).ok_or_else(|| bad(CMD, format!("clip {} is not a clip on a video track", b.0)))?;
+        if ib.0 > ia.1 {
+            return Err(bad(CMD, "the clips do not touch: `to` starts after `from` ends"));
+        }
+        if ib.1 <= ia.1 || ib.0 < ia.0 {
+            return Err(bad(CMD, "`to` must start after `from` starts and end after it ends"));
+        }
+        (ia.1, ib.0)
+    };
+    // the middle of the shared edit: the cut itself, or the middle of an overlap
+    let mid = Tick(b_start.0 + (a_end.0 - b_start.0) / 2);
+    let origin = match str_p(p, "align").unwrap_or("center") {
+        "center" => mid - r.duration.mul_ratio(1, 2),
+        "start" => mid,
+        "end" => mid - r.duration,
+        other => return Err(bad(CMD, format!("`align` must be center, start or end, got `{other}`"))),
+    };
+    let mut binding = BTreeMap::new();
+    for n in &slot_names {
+        binding.insert(n.clone(), if n == "from" { a } else { b });
+    }
+    apply_bound(s, CMD, &r, &params, &binding, origin, true, false)
+}
+
+pub fn commands() -> Vec<CommandSpec> {
+    vec![
+        CommandSpec {
+            id: "recipe.loadDir",
+            label: "Load Recipe Folder",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"path":str (a folder of *.json recipes; no symbolic link)}"#,
+            enabled: always,
+            run: load_dir,
+            journal: false,
+        },
+        CommandSpec {
+            id: "recipe.search",
+            label: "Search Recipes",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"query":str? (empty lists all by name),"category":str?,"tag":str?,"limit":n?}"#,
+            enabled: always,
+            run: search,
+            journal: false,
+        },
+        CommandSpec {
+            id: "recipe.get",
+            label: "Recipe Details",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"recipe":id}"#,
+            enabled: always,
+            run: get,
+            journal: false,
+        },
+        CommandSpec {
+            id: "recipe.curves",
+            label: "Recipe Preview Curves",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"recipe":id|"source":str (recipe text, checked like an import, stored nowhere),"params":{name:value}?,"samples":n=60 (2-480)}"#,
+            enabled: always,
+            run: curves,
+            journal: false,
+        },
+        CommandSpec {
+            id: "recipe.applyTransition",
+            label: "Apply Transition Recipe",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"recipe":id (category transition),"from":clipId (the clip that ends)?,"to":clipId (the clip that starts)? (both default to the two selected clips, the earlier one first),"align":"center"|"start"|"end"="center","params":{name:value}?}"#,
+            enabled: has_seq,
+            run: apply_transition,
+            journal: true,
+        },
+        CommandSpec {
+            id: "recipe.apply",
+            label: "Apply Recipe",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"recipe":id,"params":{name:value}?,"style":"id"|"id@hash"? (its tokens `recipe-id.parameter` fill the parameters you did not give),"replace":bool=false (overwrite keyframes the clip already has inside the recipe's time range; outside it they always stay),"clips":[id]? (default: the selection),"bind":{slot:clipId}?,"time":ticks? (default: the first clip's start)}"#,
+            enabled: has_seq,
+            run: apply,
+            journal: true,
+        },
+    ]
+}

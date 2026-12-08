@@ -55,8 +55,8 @@ enum VCodec {
     Svq3(Vec<u8>),
     /// Sorenson Video 1.
     Svq1,
-    /// Microsoft MPEG-4 version 3.
-    Msmpeg4V3,
+    /// Microsoft MPEG-4 version 1, 2 or 3.
+    Msmpeg4(cfa4_msmpeg4::Version),
     /// Indeo 4 or 5 (the FourCC).
     Indeo45([u8; 4]),
     /// Indeo 3.
@@ -103,7 +103,10 @@ fn video_codec(b: &BitmapInfo) -> (VCodec, String) {
         b"HEVC" | b"H265" | b"HEV1" | b"HVC1" | b"X265" => (VCodec::Hevc, "HEVC".into()),
         _ if crate::utvideo::is_utvideo(&b.compression) => (VCodec::UtVideo(b.compression, b.extra.clone()), "Ut Video".into()),
         c if crate::svq1::is_svq1(c) => (VCodec::Svq1, "Sorenson Video 1".into()),
-        c if crate::msmpeg4::is_msmpeg4v3(c) => (VCodec::Msmpeg4V3, "Microsoft MPEG-4 v3".into()),
+        c if crate::msmpeg4::version_of(c).is_some() => {
+            let v = crate::msmpeg4::version_of(c).unwrap_or(cfa4_msmpeg4::Version::V3);
+            (VCodec::Msmpeg4(v), crate::msmpeg4::label(v).into())
+        }
         c if crate::indeo45::is_indeo45(c) => (VCodec::Indeo45(*c), crate::indeo45::label(c).into()),
         b"IV31" | b"IV32" => (VCodec::Indeo3, "Indeo 3".into()),
         b"RT21" => (VCodec::Indeo2, "Indeo 2".into()),
@@ -115,7 +118,7 @@ fn video_codec(b: &BitmapInfo) -> (VCodec, String) {
         b"HYMT" => (VCodec::HuffyuvMt(crate::huffyuv::bitmap_info_header(b.bit_count, &b.extra)), "Huffyuv MT".into()),
         b"FFV1" => (VCodec::Ffv1(b.extra.clone()), "FFV1".into()),
         b"DRAC" => (VCodec::Dirac, "VC-2 / Dirac".into()),
-        b"DIVX" | b"DX50" | b"XVID" | b"FMP4" | b"MP4V" | b"M4S2" | b"3IV2" | b"DIV3" | b"MP43" | b"MP42" => {
+        b"DIVX" | b"DX50" | b"XVID" | b"FMP4" | b"MP4V" | b"M4S2" | b"3IV2" | b"DIV3" | b"MP43" => {
             (VCodec::Unsupported("MPEG-4 Part 2 (DivX / Xvid)".into()), "MPEG-4 Part 2 (DivX / Xvid)".into())
         }
         _ if crate::hap::is_hap(&b.compression) => (VCodec::Hap(b.compression), "Hap".into()),
@@ -711,7 +714,7 @@ impl VideoSamples for AviVideo<'_> {
             VCodec::Huffyuv(bih) => make_video_decoder(&crate::huffyuv::sample_entry(bih, w, h)),
             VCodec::HuffyuvMt(bih) => make_video_decoder(&crate::huffyuv::sample_entry_mt(bih, w, h)),
             VCodec::Svq1 => make_video_decoder(&crate::svq1::sample_entry(w, h)),
-            VCodec::Msmpeg4V3 => make_video_decoder(&crate::msmpeg4::sample_entry(w, h)),
+            VCodec::Msmpeg4(v) => make_video_decoder(&crate::msmpeg4::sample_entry_version(*v, w, h)),
             VCodec::Indeo45(fourcc) => make_video_decoder(&crate::indeo45::sample_entry(fourcc, w, h)),
             VCodec::Indeo3 => make_video_decoder(&crate::indeo3::sample_entry(w, h)),
             VCodec::Indeo2 => make_video_decoder(&crate::indeo::sample_entry_indeo2(w, h)),

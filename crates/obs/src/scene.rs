@@ -18,6 +18,7 @@
 //! Everything in a [`HostScene`] comes from another process: [`HostScene::load`] checks every
 //! number and every file before anything is drawn, and a bad layer is an error, never a panic.
 
+use crate::sources::{AudioRef, CameraSpec, MAX_CAPTURES};
 use crate::{Frame, PixelFormat, Result, StudioError, VideoSettings};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -43,6 +44,9 @@ pub struct HostScene {
     /// The layers, bottom first.
     #[serde(default)]
     pub layers: Vec<Layer>,
+    /// The sound sources (S2b): captured and measured, no picture.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 /// One layer: a picture and where it goes.
@@ -66,11 +70,25 @@ pub enum PictureRef {
     Raw { path: String, width: u32, height: u32 },
     /// A moving picture: a frame ring of `width × height` RGBA8 frames the engine keeps writing.
     Feed { path: String, width: u32, height: u32 },
+    /// A V4L2 camera (S2c): the host captures it itself (libobs), so there is no picture file. The
+    /// mode is the one asked for (0: the camera's own); the layer is as big as the camera's picture.
+    Camera {
+        #[serde(default)]
+        device: String,
+        #[serde(default)]
+        width: u32,
+        #[serde(default)]
+        height: u32,
+        #[serde(default)]
+        fps: u32,
+    },
 }
 
 impl PictureRef {
     fn size(&self) -> (u32, u32) {
         match self {
+            // the placeholder picture; the camera's own frames have their own size
+            PictureRef::Camera { .. } => (1, 1),
             PictureRef::Color { width, height, .. } | PictureRef::Raw { width, height, .. } | PictureRef::Feed { width, height, .. } => (*width, *height),
         }
     }
@@ -124,6 +142,9 @@ pub struct LoadedLayer {
     pub transform: Transform,
     /// The frame ring of a moving picture ([`PictureRef::Feed`]).
     pub feed: Option<std::path::PathBuf>,
+    /// The camera behind the layer ([`PictureRef::Camera`]); `picture` is then a transparent
+    /// placeholder until the camera delivers frames.
+    pub camera: Option<CameraSpec>,
 }
 
 /// A scene whose pictures are loaded and checked.
@@ -131,6 +152,8 @@ pub struct LoadedLayer {
 pub struct LoadedScene {
     pub revision: u64,
     pub layers: Vec<LoadedLayer>,
+    /// The sound sources, checked.
+    pub audio: Vec<AudioRef>,
 }
 
 fn check_side(what: &str, w: u32, h: u32) -> Result<()> {
@@ -178,6 +201,16 @@ impl HostScene {
         if self.layers.len() > MAX_LAYERS {
             return Err(StudioError::Invalid(format!("{} layers; at most {MAX_LAYERS}", self.layers.len())));
         }
+        if self.audio.len() > MAX_CAPTURES {
+            return Err(StudioError::Invalid(format!("{} sound sources; at most {MAX_CAPTURES}", self.audio.len())));
+        }
+        for a in &self.audio {
+            a.check()?;
+        }
+        let cameras = self.layers.iter().filter(|l| matches!(l.picture, PictureRef::Camera { .. })).count();
+        if cameras > MAX_CAPTURES {
+            return Err(StudioError::Invalid(format!("{cameras} cameras; at most {MAX_CAPTURES}")));
+        }
         // every number first, so nothing is read or allocated for a scene that will be refused
         let mut total = 0u64;
         for l in &self.layers {
@@ -191,7 +224,14 @@ impl HostScene {
         }
         let mut layers = Vec::with_capacity(self.layers.len());
         for l in &self.layers {
+            let mut camera = None;
             let (picture, feed) = match &l.picture {
+                PictureRef::Camera { device, width, height, fps } => {
+                    let spec = CameraSpec { id: l.id, device: device.clone(), width: *width, height: *height, fps: *fps };
+                    spec.check()?;
+                    camera = Some(spec);
+                    (solid([0; 4], 1, 1), None)
+                }
                 PictureRef::Color { rgba, width, height } => (solid(*rgba, *width, *height), None),
                 PictureRef::Raw { path, width, height } => (read_raw(Path::new(path), *width, *height)?, None),
                 PictureRef::Feed { path, width, height } => {
@@ -200,9 +240,9 @@ impl HostScene {
                     (newest.map_or_else(|| solid([0; 4], *width, *height), |(_, p)| p), Some(std::path::PathBuf::from(path)))
                 }
             };
-            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed });
+            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed, camera });
         }
-        Ok(LoadedScene { revision: self.revision, layers })
+        Ok(LoadedScene { revision: self.revision, layers, audio: self.audio.clone() })
     }
 }
 
@@ -441,7 +481,7 @@ mod tests {
     }
 
     fn layer(id: u64, picture: Picture, transform: Transform) -> LoadedLayer {
-        LoadedLayer { id, picture, transform, feed: None }
+        LoadedLayer { id, picture, transform, feed: None, camera: None }
     }
 
     /// BGRA of the canvas pixel (x, y).
@@ -467,6 +507,7 @@ mod tests {
                 layer(1, red, Transform { x: 5.0, y: 5.0, ..Default::default() }),
                 layer(2, blue, Transform { x: 8.0, y: 8.0, scale_x: 2.0, scale_y: 2.0, crop: [1, 1, 1, 1], ..Default::default() }),
             ],
+            ..Default::default()
         };
         let f = compose(&scene, &video(32, 32), 0);
         assert_eq!(at(&f, 4, 4), [0, 0, 0, 255], "outside");
@@ -483,7 +524,8 @@ mod tests {
     fn rotation_is_clockwise_about_the_top_left_corner() {
         // a 10x2 bar rotated 90° clockwise at (10, 5) runs down from there, to the left of x = 10
         let bar = solid([255, 255, 255, 255], 10, 2);
-        let scene = LoadedScene { revision: 1, layers: vec![layer(1, bar, Transform { x: 10.0, y: 5.0, rotation: 90.0, ..Default::default() })] };
+        let scene =
+            LoadedScene { revision: 1, layers: vec![layer(1, bar, Transform { x: 10.0, y: 5.0, rotation: 90.0, ..Default::default() })], ..Default::default() };
         let f = compose(&scene, &video(32, 32), 0);
         assert_eq!(at(&f, 9, 6), [255, 255, 255, 255]);
         assert_eq!(at(&f, 8, 14), [255, 255, 255, 255]);
@@ -491,7 +533,8 @@ mod tests {
         assert_eq!(at(&f, 9, 16), [0, 0, 0, 255], "the bar is 10 long");
         // a negative scale flips about the corner too
         let bar = solid([255, 255, 255, 255], 4, 1);
-        let scene = LoadedScene { revision: 1, layers: vec![layer(1, bar, Transform { x: 10.0, y: 5.0, scale_x: -1.0, ..Default::default() })] };
+        let scene =
+            LoadedScene { revision: 1, layers: vec![layer(1, bar, Transform { x: 10.0, y: 5.0, scale_x: -1.0, ..Default::default() })], ..Default::default() };
         let f = compose(&scene, &video(32, 32), 0);
         assert_eq!(at(&f, 6, 5), [255, 255, 255, 255]);
         assert_eq!(at(&f, 10, 5), [0, 0, 0, 255]);
@@ -500,11 +543,11 @@ mod tests {
     #[test]
     fn translucent_layers_blend_over_what_is_below() {
         let half = solid([255, 255, 255, 128], 4, 4);
-        let scene = LoadedScene { revision: 1, layers: vec![layer(1, half, Transform::default())] };
+        let scene = LoadedScene { revision: 1, layers: vec![layer(1, half, Transform::default())], ..Default::default() };
         let f = compose(&scene, &video(16, 16), 0);
         assert_eq!(at(&f, 1, 1), [128, 128, 128, 255]);
         let clear = solid([255, 0, 0, 0], 4, 4);
-        let f = compose(&LoadedScene { revision: 1, layers: vec![layer(1, clear, Transform::default())] }, &video(16, 16), 0);
+        let f = compose(&LoadedScene { revision: 1, layers: vec![layer(1, clear, Transform::default())], ..Default::default() }, &video(16, 16), 0);
         assert_eq!(at(&f, 1, 1), [0, 0, 0, 255], "fully transparent leaves black");
     }
 
@@ -517,9 +560,37 @@ mod tests {
             Transform { crop: [2, 0, 2, 0], ..Default::default() },
             Transform { crop: [u32::MAX, 0, 0, 0], ..Default::default() },
         ] {
-            let f = compose(&LoadedScene { revision: 1, layers: vec![layer(1, p.clone(), t)] }, &video(16, 16), 0);
+            let f = compose(&LoadedScene { revision: 1, layers: vec![layer(1, p.clone(), t)], ..Default::default() }, &video(16, 16), 0);
             assert!(f.data.chunks_exact(4).all(|p| p == [0, 0, 0, 255]), "{t:?}");
         }
+    }
+
+    #[test]
+    fn cameras_are_layers_the_host_captures() {
+        let cam = |device: &str, width: u32, height: u32, fps: u32| HostScene {
+            revision: 1,
+            layers: vec![Layer { id: 4, picture: PictureRef::Camera { device: device.into(), width, height, fps }, transform: Transform::default() }],
+            ..Default::default()
+        };
+        let loaded = cam("/dev/video0", 1280, 720, 30).load().expect("load");
+        assert_eq!(loaded.layers[0].camera, Some(CameraSpec { id: 4, device: "/dev/video0".into(), width: 1280, height: 720, fps: 30 }));
+        assert_eq!((loaded.layers[0].picture.width, loaded.layers[0].picture.height), (1, 1), "a placeholder until frames come");
+        assert!(cam("", 0, 0, 0).load().is_ok(), "no device chosen yet");
+        assert!(cam("/etc/passwd\0", 0, 0, 0).load().is_err());
+        assert!(cam("video0", 0, 0, 0).load().is_err(), "only /dev paths");
+        assert!(cam("/dev/video0", 1280, 0, 0).load().is_err(), "half a mode");
+        assert!(cam("/dev/video0", 0, 0, 9999).load().is_err());
+        let wire = r#"{"revision":1,"layers":[{"id":4,"picture":{"type":"camera","device":"/dev/video2"}}]}"#;
+        let parsed: HostScene = serde_json::from_str(wire).expect("wire form");
+        assert!(matches!(&parsed.layers[0].picture, PictureRef::Camera { width: 0, .. }));
+        let many = HostScene {
+            revision: 1,
+            layers: (0..=MAX_CAPTURES as u64)
+                .map(|id| Layer { id, picture: PictureRef::Camera { device: String::new(), width: 0, height: 0, fps: 0 }, transform: Transform::default() })
+                .collect(),
+            ..Default::default()
+        };
+        assert!(many.load().is_err(), "too many cameras");
     }
 
     #[test]
@@ -534,6 +605,7 @@ mod tests {
                 Layer { id: 1, picture: PictureRef::Color { rgba: [9, 9, 9, 255], width: 2, height: 2 }, transform: Transform::default() },
                 Layer { id: 2, picture: PictureRef::Raw { path: file.to_string_lossy().into_owned(), width: 3, height: 2 }, transform: Transform::default() },
             ],
+            ..Default::default()
         };
         let loaded = ok.load().expect("load");
         assert_eq!(loaded.revision, 9);
@@ -549,9 +621,17 @@ mod tests {
             Layer { id: 1, picture: PictureRef::Color { rgba: [0; 4], width: 1, height: 1 }, transform: Transform { scale_x: 1e9, ..Default::default() } },
         ];
         for l in bad {
-            assert!(HostScene { revision: 1, layers: vec![l.clone()] }.load().is_err(), "{l:?}");
+            assert!(HostScene { revision: 1, layers: vec![l.clone()], ..Default::default() }.load().is_err(), "{l:?}");
         }
-        let too_many = HostScene { revision: 1, layers: vec![ok.layers[0].clone(); MAX_LAYERS + 1] };
+        // the sound sources (S2b): checked, and carried to the loaded scene
+        let sound = |n: usize, device: &str| HostScene {
+            audio: (0..n as u64).map(|id| AudioRef { id, kind: crate::sources::AudioKind::Input, device: device.into() }).collect(),
+            ..Default::default()
+        };
+        assert_eq!(sound(2, "mic").load().expect("load").audio.len(), 2);
+        assert!(sound(MAX_CAPTURES + 1, "").load().is_err(), "too many sound sources");
+        assert!(sound(1, "a\0b").load().is_err(), "a device id with a NUL");
+        let too_many = HostScene { revision: 1, layers: vec![ok.layers[0].clone(); MAX_LAYERS + 1], ..Default::default() };
         assert!(too_many.load().is_err());
         let too_big = HostScene {
             revision: 1,
@@ -563,6 +643,7 @@ mod tests {
                 };
                 5
             ],
+            ..Default::default()
         };
         assert!(too_big.load().is_err(), "more than 1 GiB of pictures");
         let _ = std::fs::remove_dir_all(&dir);
@@ -583,6 +664,7 @@ mod tests {
                 picture: PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: w, height: h },
                 transform: Transform::default(),
             }],
+            ..Default::default()
         };
         // before the first frame: transparent
         let loaded = feed(17, 16).load().expect("load");
@@ -599,7 +681,8 @@ mod tests {
                     id: 1,
                     picture: PictureRef::Feed { path: "/nonexistent".into(), width: 17, height: 16 },
                     transform: Transform::default()
-                }]
+                }],
+                ..Default::default()
             }
             .load()
             .is_err()
@@ -632,6 +715,7 @@ mod tests {
         let s = HostScene {
             revision: 2,
             layers: vec![Layer { id: 5, picture: PictureRef::Color { rgba: [1, 2, 3, 4], width: 8, height: 6 }, transform: Transform::default() }],
+            ..Default::default()
         };
         let json = serde_json::to_string(&s).expect("json");
         assert_eq!(

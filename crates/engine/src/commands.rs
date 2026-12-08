@@ -51,6 +51,22 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(build)
 }
 
+/// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
+/// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+pub const HUMAN_ONLY: &[&str] = &["expr.approve", "expr.revoke"];
+
+/// Whether `id` is a `human_only` command.
+pub fn is_human_only(id: &str) -> bool {
+    HUMAN_ONLY.contains(&id) || (cfg!(test) && id == TEST_HUMAN_ONLY)
+}
+
+/// A made-up id that only the unit tests treat as `human_only`.
+#[cfg(test)]
+pub(crate) const TEST_HUMAN_ONLY: &str = "test.human_only";
+#[cfg(not(test))]
+const TEST_HUMAN_ONLY: &str = "";
+
 pub fn find(id: &str) -> Option<&'static CommandSpec> {
     command_specs().iter().find(|c| c.id == id)
 }
@@ -982,10 +998,7 @@ pub(crate) fn audio_placement_specs(clips: &[Vec<u16>], streams: usize) -> Vec<A
 /// (channel format, volume, pan, inserts) without its clips, transitions, lock / mute / solo
 /// state or mixer routing. Returns the ids of all the sequence's audio tracks, in order.
 pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize, count: usize, label: &str) -> Result<Vec<TrackId>> {
-    let (have, template) = {
-        let q = p.sequence(seq_id).ok_or(EngineError::NoSequence)?;
-        (q.audio_tracks.len(), q.audio_tracks.get(first).or(q.audio_tracks.last()).cloned())
-    };
+    let have = p.sequence(seq_id).ok_or(EngineError::NoSequence)?.audio_tracks.len();
     let need = first.saturating_add(count);
     if need > crate::sequence_tools::MAX_TRACKS {
         return Err(bad(label, format!("a sequence has at most {} audio tracks", crate::sequence_tools::MAX_TRACKS)));
@@ -993,6 +1006,16 @@ pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize,
     if need > have {
         let ids: Vec<(usize, TrackId)> = (have..need).map(|k| (k, TrackId(p.alloc_id()))).collect();
         let q = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        // the new tracks are made like the destination track (or the last one), without its clips:
+        // only now, and with the clips set aside while it is copied (a copy of a whole track with its
+        // clips on every call was most of the time of placing many items)
+        let at = if first < have { first } else { have.saturating_sub(1) };
+        let template = q.audio_tracks.get_mut(at).map(|t| {
+            let (items, transitions) = (std::mem::take(&mut t.items), std::mem::take(&mut t.transitions));
+            let copy = t.clone();
+            (t.items, t.transitions) = (items, transitions);
+            copy
+        });
         for (k, id) in ids {
             let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()));
             t.id = id;
@@ -1242,23 +1265,17 @@ pub(crate) fn place_item(
                 placements.push((*tid, b));
             }
         }
-        let snapshot = std::sync::Arc::new(p.clone());
-        let snap = snapshot.clone();
-        let durations = move |id: ItemId| crate::media_duration(&snapshot, &media, id);
-        let starts = move |id: ItemId| crate::media_start(&snap, id);
-        let min = rate.frame_duration();
-        let mut next = p.next_id;
-        let seq = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-        let mut ctx = edit::EditCtx { next_id: &mut next, media_duration: &durations, media_start: &starts, min_duration: min };
         let span = placements.iter().map(|x| x.1.start).min().zip(placements.iter().map(|x| x.1.end()).max());
-        let ids = if insert { edit::insert(seq, placements, &mut ctx)? } else { edit::overwrite(seq, placements, &mut ctx)? };
-        if insert
-            && st.ripple_sequence_markers
-            && let Some((a, b)) = span
-        {
-            crate::sequence_tools::ripple_markers(&mut seq.markers, a, b - a);
-        }
-        p.next_id = next;
+        let ids = crate::with_edit_ctx(p, seq_id, &media, |seq, ctx| {
+            let ids = if insert { edit::insert(seq, placements, ctx)? } else { edit::overwrite(seq, placements, ctx)? };
+            if insert
+                && st.ripple_sequence_markers
+                && let Some((a, b)) = span
+            {
+                crate::sequence_tools::ripple_markers(&mut seq.markers, a, b - a);
+            }
+            Ok(ids)
+        })?;
         st.selection = ids.clone();
         Ok(ids)
     })
@@ -1332,7 +1349,18 @@ fn build() -> Vec<CommandSpec> {
         // ================= File =================
         cmd!("file.newProject", "Project…", ["File", "New"], Some("Cmd+Alt+N"), r#"{"name":str}"#, always, |s, p| {
             let name = str_p(p, "name").unwrap_or("Untitled").to_string();
-            s.project = std::sync::Arc::new(cfa4_project::Project::new(&name));
+            let mut project = cfa4_project::Project::new(&name);
+            // Settings ▸ Proxy and Preview: a new project's Ingest Settings
+            let px = &s.prefs.proxy;
+            if px.new_project_ingest {
+                project.settings.ingest = cfa4_project::IngestSettings {
+                    enabled: true,
+                    action: cfa4_project::IngestAction::CreateProxies,
+                    destination: Some(px.destination.clone()).filter(|d| !d.is_empty()),
+                    preset: px.preset.clone(),
+                };
+            }
+            s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
             s.history.limit = 200;
@@ -1670,6 +1698,14 @@ fn build() -> Vec<CommandSpec> {
                     Value::Null
                 }
             };
+            // Settings ▸ Proxy and Preview ▸ the proxies a camera wrote next to its clips
+            if s.prefs.proxy.find_camera_proxies && !item_ids.is_empty() {
+                let ids: Vec<u64> = item_ids.iter().map(|i| i.0).collect();
+                if let Err(e) = s.execute("media.findCameraProxies", json!({"items": ids, "attach": true})) {
+                    errors.push(format!("camera proxies: {e}"));
+                }
+            }
+            let transcode_offer = crate::proxies::offer_transcodes(s, &item_ids);
             let mut out = if !ingest.is_null() {
                 json!({"items": ids, "sequences": sequences, "documents": reports, "errors": errors, "ingest": ingest})
             } else if reports.is_empty() {
@@ -1679,6 +1715,9 @@ fn build() -> Vec<CommandSpec> {
             };
             if !image_sequences.is_empty() {
                 out["imageSequences"] = json!(image_sequences);
+            }
+            if !transcode_offer.is_empty() {
+                out["transcodeOffer"] = json!(transcode_offer);
             }
             // Newly imported files may resolve paths the project already listed as offline
             // (issue #110): rebuild s.offline.missing so the "Media missing" badge clears, and drop
@@ -1890,7 +1929,7 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","language":"en","chapterMenu":bool}|null?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","language":"en","chapterMenu":bool}|null?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
@@ -1923,6 +1962,20 @@ fn build() -> Vec<CommandSpec> {
                 Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead}))
             }
         ),
+        // MI-F1: the Media Intelligence index (CFA4-MEDIA-INTELLIGENCE-001); behind `cfa4_mi::MediaIndex`
+        query!("mi.status", "Media Index Status", r#"{"path":str?}"#, crate::media_index::status),
+        // not a project edit: it queues background work, so it stays out of the command journal
+        CommandSpec {
+            id: "mi.index",
+            label: "Index Media",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"path":str,"priority":"idle|requested"=requested}"#,
+            enabled: always,
+            run: crate::media_index::index_media,
+            journal: false,
+        },
+        query!("mi.search", "Search Media", r#"{"text":str,"limit":u64=20,"path":str?}"#, crate::media_index::search),
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
         query!("security.status", "Security Status", "{}", |s, _| Ok(crate::security::status(s))),
         cmd!("jobs.cancel", "Cancel Job", [], None, r#"{"job":id}"#, always, |s, p| {
@@ -2961,6 +3014,9 @@ fn build() -> Vec<CommandSpec> {
         // Up / Down: edit points on the targeted tracks (Shift+Up / Shift+Down: any track)
         cmd!("playhead.nextEdit", "Go to Next Edit Point", [], Some("Down"), "{}", has_seq, |s, _| crate::keyboard::go_to_edit(s, true, false)),
         cmd!("playhead.prevEdit", "Go to Previous Edit Point", [], Some("Up"), "{}", has_seq, |s, _| crate::keyboard::go_to_edit(s, false, false)),
+        // CFA4-CONTROL-SURFACE-GESTURE-001 MG8 [DÖNTÉS 7, t155u]: no default key, no undo step
+        cmd!("playhead.nextKeyframe", "Go to Next Keyframe", ["Sequence"], None, r#"{"clip":id?}"#, has_seq, |s, p| go_to_keyframe(s, p, true)),
+        cmd!("playhead.prevKeyframe", "Go to Previous Keyframe", ["Sequence"], None, r#"{"clip":id?}"#, has_seq, |s, p| go_to_keyframe(s, p, false)),
         cmd!("playhead.start", "Go to Sequence Start", [], Some("Home"), "{}", has_seq, |s, _| {
             s.set_playhead(Tick::ZERO);
             Ok(Value::Null)
@@ -3994,17 +4050,22 @@ fn build() -> Vec<CommandSpec> {
                         // bindings that only apply with one panel focused (History ▸ Left = Undo):
                         // a frontend without panel-scoped dispatch must not bind them window-wide
                         let panel: Vec<Value> = bindings.iter().filter_map(|b| b.panel.as_ref().map(|p| json!({"keys": b.keys, "panel": p}))).collect();
-                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "params": c.params, "enabled": (c.enabled)(s).is_ok()})
+                        json!({"id": c.id, "label": c.label, "menu": c.menu, "shortcut": s.shortcuts.primary(c.id), "shortcuts": all, "panelShortcuts": panel, "defaultShortcut": c.shortcut, "humanOnly": is_human_only(c.id), "params": c.params, "enabled": (c.enabled)(s).is_ok()})
                     })
                     .collect(),
             ))
         }),
         query!("project.inspect", "Inspect Project", "{}", |s, _| Ok(crate::commands::inspect_project(s))),
-        query!("sequence.inspect", "Inspect Sequence", r#"{"item":id?}"#, |s, p| {
-            let id = item_p(p, "item").or(s.state.active_sequence).ok_or(EngineError::NoSequence)?;
-            let q = s.project.sequence(id).ok_or(EngineError::NoSequence)?;
-            Ok(inspect_sequence(s, id, q))
-        }),
+        query!(
+            "sequence.inspect",
+            "Inspect Sequence",
+            r#"{"item":id?,"fields":[string]?,"itemFields":[string]?,"track":id|"V1"|"A2"|[..]?,"range":{"start":ticks,"end":ticks}?,"limit":n?,"offset":n?}"#,
+            |s, p| {
+                let id = item_p(p, "item").or(s.state.active_sequence).ok_or(EngineError::NoSequence)?;
+                let q = s.project.sequence(id).ok_or(EngineError::NoSequence)?;
+                crate::inspect_filter::apply(inspect_sequence(s, id, q), p)
+            }
+        ),
         query!("state.inspect", "Inspect Editor State", "{}", |s, _| Ok(serde_json::to_value(&s.state).unwrap_or_default())),
         query!(
             "effects.list",
@@ -4027,6 +4088,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::multicam::commands());
     v.extend(crate::essential_sound::commands());
     v.extend(crate::vdb::commands());
+    v.extend(crate::expr::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
@@ -4045,12 +4107,17 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::raw_adapter::commands());
     v.extend(crate::redline::commands());
     v.extend(crate::short_clips::commands());
+    v.extend(crate::quick_clip::commands());
     v.extend(crate::marker_exports::commands());
     v.extend(crate::captions_titles::commands());
     v.extend(crate::contact_sheet::commands());
+    v.extend(crate::recipes::commands());
+    v.extend(crate::styles::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
+    v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::scene3d::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::fx_editor::commands());
@@ -4690,6 +4757,43 @@ fn interpolation_id(i: cfa4_project::Interpolation) -> &'static str {
         I::Elastic => "elastic",
         I::Bounce => "bounce",
     }
+}
+
+/// `playhead.nextKeyframe` / `playhead.prevKeyframe` (MG8 [DÖNTÉS 7, t155u]): the playhead goes to
+/// the nearest keyframe after (before) it on `clip`, else on the selected clips: every animated
+/// effect and mask parameter, Volume included, at the timeline time the clip shows it (speed,
+/// reverse; a frame hold shows none). Only keys inside the clip count, compared by frame so a key
+/// inside the playhead's frame is not "next". The playhead stays when there is none. Not an edit.
+fn go_to_keyframe(s: &mut Session, p: &Value, forward: bool) -> Result<Value> {
+    let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    let rate = q.settings.frame_rate;
+    let clips: Vec<ClipId> = match p.get("clip") {
+        Some(v) => vec![ClipId(v.as_u64().ok_or_else(|| bad("playhead.nextKeyframe", "`clip` is a clip id"))?)],
+        None => s.state.selection.clone(),
+    };
+    let here = s.playhead();
+    let mut best: Option<Tick> = None;
+    for c in clips {
+        let Some((_, it)) = q.find_item(c) else { continue };
+        let last = (it.end() - Tick(1)).max(it.start);
+        for e in &it.effects {
+            let params = e.params.values().chain(e.masks.iter().flat_map(|m| cfa4_project::mask::MASK_PARAMS.iter().filter_map(|id| m.param(id))));
+            for prm in params.filter(|prm| prm.is_animated()) {
+                for k in &prm.keyframes {
+                    let Some(t) = timeline_time_of(it, k.time).filter(|t| (it.start..=last).contains(t)) else { continue };
+                    let t = rate.snap(t);
+                    let better = if forward { t > here && best.is_none_or(|b| t < b) } else { t < here && best.is_none_or(|b| t > b) };
+                    if better {
+                        best = Some(t);
+                    }
+                }
+            }
+        }
+    }
+    if let Some(t) = best {
+        s.set_playhead(t);
+    }
+    Ok(json!({"time": s.playhead().0, "moved": best.is_some()}))
 }
 
 /// Timeline time at which `it` shows media time `m` (the inverse of `moving_source_time_at`),
