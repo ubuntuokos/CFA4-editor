@@ -114,3 +114,4 @@ Repó-specifikus megjegyzések (nem a magba, hanem a `CLAUDE.md`-be, a `@AGENTS.
 
 - 2026-12-08 07:36: István jóváhagyta a tervet a javaslatok szerint (FINAL 1.0).
 - 2026-12-08 16:34: István jóváhagyta az 1. módosítást ([FINAL 1.1](CFA4-DEV-RULES-SYNC-001-FINAL-1.1-MODOSITAS.md)). Ebben a fájlban ennek alapján csak a fájlnév, az állapotsor, az áttekintés linkje (a fájl most a `docs/plans/` alatt van), a döntési tábla és ez a napló változott; a terv szövege változatlan.
+- 2026-12-08 17:05 UTC: István jóváhagyta a 2. módosítást ([FINAL 1.2](CFA4-DEV-RULES-SYNC-001-FINAL-1.2-MODOSITAS.md)): az R0.7 [CI]-jelölése pontosabb lett (a mag hash-e emiatt új), és a `cfa4-branch-ownership` nélküli 4 repó saját szakaszába került egy R1.8/R1.9/R1.16-sor. Ebben a fájlban csak ez a naplósor változott.
