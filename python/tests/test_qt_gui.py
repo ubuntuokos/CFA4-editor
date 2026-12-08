@@ -117,6 +117,23 @@ def app():
 
 
 @pytest.fixture(autouse=True)
+def free_top_level_widgets():
+    """Windows a test leaves behind stay alive for the whole module, and every theme switch
+    re-polishes all of them: late in the run one ``setStyleSheet`` took minutes and the job hit
+    its timeout. Delete what the test created once it is done."""
+    instance = QtWidgets.QApplication.instance()
+    before = set(instance.topLevelWidgets()) if instance else set()
+    yield
+    if instance is None:
+        return
+    for widget in instance.topLevelWidgets():
+        if widget not in before:
+            widget.close()
+            widget.deleteLater()
+    instance.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
+@pytest.fixture(autouse=True)
 def no_modal_dialogs(monkeypatch):
     """A modal dialog in a test would wait for a click forever: fail fast and name it instead."""
 
