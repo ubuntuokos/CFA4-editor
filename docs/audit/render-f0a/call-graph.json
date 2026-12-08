@@ -7791,6 +7791,26 @@
  ],
  "use_edges": [
   {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "SampleFormat",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "write_wav",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/binaural.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-cli/codecs_cmd.rs",
    "item": "Format",
    "to": "cfa4-export"
