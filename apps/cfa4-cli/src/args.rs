@@ -28,6 +28,9 @@ const VALUED: &[&str] = &[
     "--contact-sheet",
     "--adapter",
     "--budget",
+    "--hrtf",
+    "--room",
+    "--lfe-db",
 ];
 
 #[derive(Debug, Default)]
