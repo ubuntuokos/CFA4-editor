@@ -190,8 +190,13 @@ struct UiState {
     pending_chord: Option<Combo>,
     last_gesture: Option<(String, u64)>,
     wheel_acc: (i32, i32),
-    /// MG5 (plan §12): the object under the pointer when the sequence started.
+    /// MG5 (plan §12): the object under the pointer when the sequence started. MG8: a keyframe
+    /// target carries `at`, its timeline time as the engine found it in the project.
     target: Value,
+    /// MG8: the sequence began on an evdev press without a target; its Qt copy may give one.
+    target_open: bool,
+    /// MG8 [DÖNTÉS 9, t155u]: the HUD error of the open sequence (empty: none).
+    hud_error: String,
     /// MG5 §2.10 exception (István, 2026-12-01): a window primary press that only waits. The
     /// runtime does not see it until a press that completes a combination claims it.
     pending_primary: Option<PendingPress>,
@@ -315,6 +320,8 @@ impl Default for UiState {
             last_gesture: None,
             wheel_acc: (0, 0),
             target: Value::Null,
+            target_open: false,
+            hud_error: String::new(),
             pending_primary: None,
             gui_owned: Vec::new(),
             clock: 1_000_000_000,
@@ -379,7 +386,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec(
             "surface.gesture.sample",
             "Mouse Gesture Sample",
-            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}}"#,
+            r#"{"op":"press"|"move"|"release"|"cancel"|"focus"|"activate"|"tick"|"wheel","code?":int,"x?":int,"y?":int,"dx?":int,"dy?":int,"tNs?":int,"modifiers?":int,"from?":"editor"|"window","context?":str,"widget?":str,"conflict?":bool,"target?":{"kind":"mediaAsset","path":str}|{"kind":"timelineClip","clip":int}|{"kind":"keyframe","clip":int,"effect":int|str,"param":str,"mask?":int,"mediaTime":int}|{"kind":"trackKeyframe","strip":str,"lane":str,"time":int}}"#,
             sample,
         ),
         spec(
@@ -544,7 +551,7 @@ fn sample(s: &mut Session, p: &Value) -> Result<Value> {
     let claimed = p.get("claimed").and_then(Value::as_bool).unwrap_or(false);
     let dx = wheel_delta(p, "dx")?;
     let dy = wheel_delta(p, "dy")?;
-    let target = read_target(p.get("target"))?;
+    let target = resolve_target(s, read_target(p.get("target"))?);
     let prefs = s.prefs.control_surfaces.clone();
     let reply = with_ui(|ui| {
         ui.runtime.set_enabled(pointer_enabled(&prefs));
@@ -1123,6 +1130,11 @@ fn feed_qt(ui: &mut UiState, prefs: &ControlSurfacePrefs, sample: &PointerSample
         ("press", Some(q)) => match ui.dedup.qt_press(q, sample.t_ns, paired_window(ui, q), HeldSample::of(sample)) {
             QtPress::Plain => feed(ui, prefs, sample),
             QtPress::Absorbed { delta_ns } => {
+                // MG8: the evdev press that opened the sequence had no target; its copy has one
+                if ui.target_open && !sample.target.is_null() {
+                    ui.target = sample.target.clone();
+                    ui.target_open = false;
+                }
                 if let Some(mark) = ui.evdev_mark.as_mut().and_then(Value::as_object_mut) {
                     mark.insert("duplicate".into(), json!("absorbed"));
                     mark.insert("deltaMs".into(), json!(ns_ms(delta_ns)));
@@ -1451,17 +1463,20 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
             return Ok(Value::Null);
         }
         let q = d.qt_code(code, ui.wayland);
-        let delta = ui.dedup.evdev_press(q, at_ns, d.window.window_ns());
+        let taken = ui.dedup.evdev_press_taking(q, at_ns, d.window.window_ns());
+        let delta = taken.as_ref().map(|(delta, _)| *delta);
         if let Some(delta) = delta {
             note_delta(ui, q, delta);
         }
+        // MG8: only the Qt copy knows the object under the pointer (`target`, plan §12)
+        let target = taken.map(|(_, held)| held.target).unwrap_or(Value::Null);
+        let fresh = !ui.runtime.buttons().iter().any(|button| button.pressed);
         if ui.evdev_down.is_empty() {
             ui.active_device = device.to_string();
         }
         ui.evdev_down.insert(key, q);
         ui.clock = t;
         let used = device_prefs(&prefs, ui);
-        let target = Value::Null;
         let sample = PointerSampleIn {
             op: "press",
             code: Some(q),
@@ -1479,6 +1494,9 @@ pub fn evdev_button(s: &Session, device: &str, code: u16, down: bool, at_ns: u64
             claimed: false,
         };
         let body = feed(ui, &used, &sample)?;
+        if fresh {
+            ui.target_open = ui.target.is_null();
+        }
         let mark = evdev_mark(ui, device, &d, code, delta, read_lag_ns);
         ui.evdev_mark = Some(mark.clone());
         Ok(with_mark(body, &mark))
@@ -1604,6 +1622,9 @@ fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<
         value
     })?;
     let status = value.pointer("/feedback/status").and_then(Value::as_str).unwrap_or("");
+    if status == NO_TARGET {
+        ui.hud_error = value.pointer("/feedback/reason").and_then(Value::as_str).unwrap_or(NO_KEYFRAME).to_string();
+    }
     if status != "unbound" {
         return Ok(Some(value));
     }
@@ -1615,7 +1636,10 @@ fn deliver_if_live(ui: &mut UiState, prefs: &ControlSurfacePrefs, input: Option<
         return Ok(Some(value));
     }
     let control = ControlId::Gesture { id };
-    let params = target_params(command, Value::Null, &target);
+    let params = match target_params(command, Value::Null, &target) {
+        Ok(params) => params,
+        Err(reason) => return Ok(Some(no_target(ui, command, &context, reason))),
+    };
     let emitted = crate::surface_runtime::with(|surfaces| surfaces.emit_gesture_action(gesture::POINTER_SEAT, control, command, params, &context));
     ui.runtime.note_dispatched();
     Ok(Some(emitted))
@@ -1739,7 +1763,7 @@ fn hud_frame(ui: &UiState, device: &DeviceSetting) -> Value {
         "preview": outcome_json(outcome),
         "hint": hint.unwrap_or_default(),
         "cancelled": matches!(outcome, Some(Recognize::Cancelled)),
-        "error": "",
+        "error": if ui.hud.error { ui.hud_error.as_str() } else { "" },
         "reduced": ui.hud.reduced,
         "contrast": ui.hud.contrast,
         "hand": ui.hand,
@@ -2247,7 +2271,12 @@ fn command_rules() -> Value {
 
 /// Effects and VFX contexts (plan §19). No built-in map: an effect is applied only by a mapping the
 /// user made (`effects.apply` needs its `effect` parameter there).
-const EFFECTS_COMMANDS: &[&str] = &["effects.apply", "effects.remove", "window.panel.Effects", "window.panel.EffectControls"];
+/// MG8 [DÖNTÉS 3, 4, t155u]: `playhead.set` takes its time from a keyframe under the pointer.
+const EFFECTS_COMMANDS: &[&str] = &["effects.apply", "effects.remove", "window.panel.Effects", "window.panel.EffectControls", "playhead.set"];
+
+/// MG8: commands the Timeline offers beside its built-in map, for a target under the pointer
+/// (a Volume or track automation keyframe gives `playhead.set` its time).
+const TIMELINE_COMMANDS: &[&str] = &["playhead.set"];
 
 /// Audio context (plan §20). No built-in map. MIDI stays the main path for faders and knobs.
 const AUDIO_COMMANDS: &[&str] = &[
@@ -2256,6 +2285,7 @@ const AUDIO_COMMANDS: &[&str] = &[
     "audio.toggleScrubbing",
     "window.panel.AudioTrackMixer",
     "window.panel.AudioClipMixer",
+    "playhead.set",
 ];
 
 fn take_context(context: &str) -> Result<String> {
@@ -2473,7 +2503,7 @@ fn profiles_json(ui: &UiState, prefs: &ControlSurfacePrefs) -> Vec<Value> {
         })
         .collect();
     vec![
-        json!({"context": "Timeline", "panel": "Timeline", "builtin": true, "mappings": timeline}),
+        json!({"context": "Timeline", "panel": "Timeline", "builtin": true, "mappings": timeline, "commands": TIMELINE_COMMANDS}),
         json!({"context": "MediaBrowser", "panel": "Media Browser", "builtin": true, "mappings": [], "commands": MEDIA_BROWSER_COMMANDS}),
         json!({"context": "Effects", "panel": "Effects", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "VFX", "panel": "", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
@@ -2533,7 +2563,10 @@ fn emit_combo(ui: &mut UiState, combo: Combo) -> Value {
     let control = ControlId::Gesture { id: combo_control_id(&combo) };
     let context = combo.context.clone();
     let command = combo.command.clone();
-    let params = target_params(&command, combo.params.clone(), &ui.target);
+    let params = match target_params(&command, combo.params.clone(), &ui.target) {
+        Ok(params) => params,
+        Err(reason) => return no_target(ui, &command, &context, reason),
+    };
     let value = crate::surface_runtime::with(|surfaces| surfaces.emit_gesture_action(gesture::POINTER_SEAT, control, &command, params, &context));
     ui.runtime.note_dispatched();
     value
@@ -2573,6 +2606,8 @@ fn press_one(
         ui.pending_chord = None;
         ui.gui_owned.clear();
         ui.target = press.target.clone();
+        ui.target_open = false;
+        ui.hud_error.clear();
     }
     if let Some(role) = view.role.map(LogicalRole::index) {
         if gui && !ui.gui_owned.contains(&role) {
@@ -2904,19 +2939,52 @@ fn wheel_gui_use(context: &str, modifiers: u8) -> &'static str {
     }
 }
 
+/// MG8 [DÖNTÉS 9, t155u]: the HUD error when a binding needs a keyframe target and none is valid.
+pub(crate) const NO_KEYFRAME: &str = "No keyframe under the pointer";
+/// MG8: the feedback status of a gesture that ran nothing because its target is missing.
+pub(crate) const NO_TARGET: &str = "noTarget";
+/// MG8 [DÖNTÉS 4, t155u]: limits of a keyframe target (R2.4).
+const MAX_TARGET_ID: usize = 64;
+const MAX_TARGET_INDEX: u64 = 4_096;
+const MAX_TARGET_TIME: i64 = 1 << 62;
+/// `playhead.set` parameters that name a position; a binding with one runs unchanged.
+const PLAYHEAD_POSITION: [&str; 4] = ["time", "frame", "seconds", "timecode"];
+
 /// MG5 context-aware drag (plan §12): the object under the pointer when the sequence started
-/// fills the parameter the command needs, when the mapping does not set it. Only a media asset
-/// (Media Browser) and a timeline clip are targets so far.
-pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> Value {
+/// fills the parameter the command needs, when the mapping does not set it. A media asset (Media
+/// Browser), a timeline clip and, since MG8, a keyframe (`keyframe`, `trackKeyframe`).
+///
+/// MG8 [DÖNTÉS 4, 5, 9, t155u]: `playhead.set` without a position takes the keyframe's timeline
+/// time (`at`, found by [`resolve_target`]); without a valid keyframe it is `Err(NO_KEYFRAME)` and
+/// nothing is sent. A keyframe on a clip gives that clip to `effects.apply` / `effects.remove`.
+pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std::result::Result<Value, &'static str> {
     let kind = target.get("kind").and_then(Value::as_str).unwrap_or("");
+    if command == "playhead.set" {
+        let positioned = match &params {
+            Value::Null => false,
+            Value::Object(obj) => PLAYHEAD_POSITION.iter().any(|key| obj.contains_key(*key)),
+            _ => true,
+        };
+        if positioned {
+            return Ok(params);
+        }
+        return match (kind, target.get("at").and_then(Value::as_i64)) {
+            ("keyframe" | "trackKeyframe", Some(at)) => Ok(fill_param(params, "time", json!(at))),
+            _ => Err(NO_KEYFRAME),
+        };
+    }
     let (key, value) = match (kind, command) {
         ("mediaAsset", "mediaBrowser.openInSource" | "mediaBrowser.favorite") => ("path", target.get("path").cloned()),
         ("mediaAsset", "mediaBrowser.select" | "mediaBrowser.import") => ("paths", target.get("path").map(|path| json!([path]))),
-        ("timelineClip", "effects.apply") => ("clips", target.get("clip").map(|clip| json!([clip]))),
-        ("timelineClip", "effects.remove") => ("clip", target.get("clip").cloned()),
-        _ => return params,
+        ("timelineClip" | "keyframe", "effects.apply") => ("clips", target.get("clip").map(|clip| json!([clip]))),
+        ("timelineClip" | "keyframe", "effects.remove") => ("clip", target.get("clip").cloned()),
+        _ => return Ok(params),
     };
-    let Some(value) = value else { return params };
+    let Some(value) = value else { return Ok(params) };
+    Ok(fill_param(params, key, value))
+}
+
+fn fill_param(params: Value, key: &str, value: Value) -> Value {
     let mut params = match params {
         Value::Null => json!({}),
         Value::Object(_) => params,
@@ -2928,6 +2996,13 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> Val
         obj.insert(key.into(), value);
     }
     params
+}
+
+/// A gesture whose binding needs a keyframe target that is not there: no `surfaceAction`, the
+/// HUD names it (MG8 [DÖNTÉS 9, t155u]).
+fn no_target(ui: &mut UiState, command: &str, context: &str, reason: &str) -> Value {
+    ui.hud_error = reason.to_string();
+    json!({"feedback": {"status": NO_TARGET, "command": command, "context": gesture_context_key(context), "reason": reason}})
 }
 
 fn read_target(value: Option<&Value>) -> Result<Value> {
@@ -2944,8 +3019,105 @@ fn read_target(value: Option<&Value>) -> Result<Value> {
             let clip = value.get("clip").and_then(Value::as_u64).ok_or_else(|| bad("a timeline clip target needs clip"))?;
             Ok(json!({"kind": "timelineClip", "clip": clip}))
         }
-        _ => Err(bad("target kind is mediaAsset or timelineClip")),
+        Some("keyframe") => {
+            only_target_fields(value, &["kind", "clip", "effect", "param", "mask", "mediaTime"])?;
+            let clip = value.get("clip").and_then(Value::as_u64).ok_or_else(|| bad("a keyframe target needs clip"))?;
+            let effect = match value.get("effect") {
+                Some(Value::String(id)) => json!(target_id(id, "effect")?),
+                Some(index) => json!(target_index(index, "effect")?),
+                None => return Err(bad("a keyframe target needs effect")),
+            };
+            let param = target_id(value.get("param").and_then(Value::as_str).ok_or_else(|| bad("a keyframe target needs param"))?, "param")?;
+            let media_time = target_time(value, "mediaTime")?;
+            let mut out = json!({"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media_time});
+            if let Some(mask) = value.get("mask").filter(|mask| !mask.is_null())
+                && let Some(obj) = out.as_object_mut()
+            {
+                obj.insert("mask".into(), json!(target_index(mask, "mask")?));
+            }
+            Ok(out)
+        }
+        Some("trackKeyframe") => {
+            only_target_fields(value, &["kind", "strip", "lane", "time"])?;
+            let strip = target_id(value.get("strip").and_then(Value::as_str).ok_or_else(|| bad("a track keyframe target needs strip"))?, "strip")?;
+            let lane = target_id(value.get("lane").and_then(Value::as_str).ok_or_else(|| bad("a track keyframe target needs lane"))?, "lane")?;
+            let time = target_time(value, "time")?;
+            Ok(json!({"kind": "trackKeyframe", "strip": strip, "lane": lane, "time": time}))
+        }
+        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe or trackKeyframe")),
     }
+}
+
+/// MG8 [DÖNTÉS 4, t155u]: an unknown field in a keyframe target is an error.
+fn only_target_fields(value: &Value, allowed: &[&str]) -> Result<()> {
+    let obj = value.as_object().ok_or_else(|| bad("a target is an object"))?;
+    if obj.keys().any(|key| !allowed.contains(&key.as_str())) {
+        return Err(bad("a keyframe target has an unknown field"));
+    }
+    Ok(())
+}
+
+/// At most 64 bytes of `[A-Za-z0-9_.-]`.
+fn target_id<'a>(id: &'a str, what: &str) -> Result<&'a str> {
+    if id.is_empty() || id.len() > MAX_TARGET_ID || !id.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-')) {
+        return Err(bad(&format!("target {what} is not usable")));
+    }
+    Ok(id)
+}
+
+fn target_index(value: &Value, what: &str) -> Result<u64> {
+    value.as_u64().filter(|index| *index <= MAX_TARGET_INDEX).ok_or_else(|| bad(&format!("target {what} is an index of at most 4096")))
+}
+
+fn target_time(value: &Value, key: &str) -> Result<i64> {
+    value
+        .get(key)
+        .and_then(Value::as_i64)
+        .filter(|t| t.unsigned_abs() < MAX_TARGET_TIME.unsigned_abs())
+        .ok_or_else(|| bad(&format!("target {key} is a time below 2^62")))
+}
+
+/// MG8 [DÖNTÉS 4, t155u]: the engine, not Qt, finds where a keyframe target is on the timeline.
+/// `at` is the timeline time of the key, or `null` when it is not there (no such clip, effect,
+/// parameter or key, a frame hold or a zero speed; a track lane without a key at `time`).
+fn resolve_target(s: &Session, mut target: Value) -> Value {
+    let at = match target.get("kind").and_then(Value::as_str) {
+        Some("keyframe") => keyframe_time(s, &target),
+        Some("trackKeyframe") => track_keyframe_time(s, &target),
+        _ => return target,
+    };
+    if let Some(obj) = target.as_object_mut() {
+        obj.insert("at".into(), at.map_or(Value::Null, |at| json!(at)));
+    }
+    target
+}
+
+fn keyframe_time(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let (_, item) = q.find_item(cfa4_project::ClipId(target.get("clip")?.as_u64()?))?;
+    let effect = match target.get("effect")? {
+        Value::String(id) => item.effects.iter().find(|effect| &effect.effect == id),
+        index => item.effects.get(usize::try_from(index.as_u64()?).ok()?),
+    }?;
+    let param = target.get("param")?.as_str()?;
+    let param = match target.get("mask").and_then(Value::as_u64) {
+        Some(mask) => effect.masks.get(usize::try_from(mask).ok()?)?.param(param),
+        None => effect.params.get(param),
+    }?;
+    let media = cfa4_time::Tick(target.get("mediaTime")?.as_i64()?);
+    if !param.keyframes.iter().any(|key| key.time == media) {
+        return None;
+    }
+    crate::commands::timeline_time_of(item, media).map(|at| at.0)
+}
+
+fn track_keyframe_time(s: &Session, target: &Value) -> Option<i64> {
+    let q = s.active_sequence()?;
+    let strip = crate::mixer::strip_ref(q, target.get("strip")?)?;
+    let time = target.get("time")?.as_i64()?;
+    let track = q.strip(strip)?;
+    let lane = track.lane(target.get("lane")?.as_str()?)?;
+    lane.keyframes.iter().any(|key| key.time.0 == time).then_some(time)
 }
 
 fn wheel_delta(p: &Value, key: &str) -> Result<i32> {
@@ -3898,15 +4070,16 @@ mod tests {
         let drawn = line(&mut s, 8, 120, "timeline.canvas", false, "editor", t + 4_000_000_000);
         assert_eq!(drawn["injected"]["feedback"]["command"], "playhead.nextEdit");
         assert_eq!(taken()[0]["params"], json!({}));
+        // MG8 [DÖNTÉS 4, t155u]: an incomplete keyframe target is still an error
         assert!(s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": {"kind": "keyframe"}, "from": "editor"})).is_err());
         assert!(
             s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": {"kind": "mediaAsset", "path": "a\nb"}, "from": "editor"})).is_err()
         );
-        assert_eq!(target_params("playback.toggle", Value::Null, &clip), Value::Null);
-        assert_eq!(target_params("mediaBrowser.import", json!({"bin": 3}), &asset), json!({"bin": 3, "paths": ["/media/a.mov"]}));
-        assert_eq!(target_params("mediaBrowser.select", Value::Null, &asset), json!({"paths": ["/media/a.mov"]}));
-        assert_eq!(target_params("effects.remove", json!({"index": 0}), &clip), json!({"index": 0, "clip": 42}));
-        assert_eq!(target_params("mediaBrowser.navigate", Value::Null, &asset), Value::Null);
+        assert_eq!(target_params("playback.toggle", Value::Null, &clip), Ok(Value::Null));
+        assert_eq!(target_params("mediaBrowser.import", json!({"bin": 3}), &asset), Ok(json!({"bin": 3, "paths": ["/media/a.mov"]})));
+        assert_eq!(target_params("mediaBrowser.select", Value::Null, &asset), Ok(json!({"paths": ["/media/a.mov"]})));
+        assert_eq!(target_params("effects.remove", json!({"index": 0}), &clip), Ok(json!({"index": 0, "clip": 42})));
+        assert_eq!(target_params("mediaBrowser.navigate", Value::Null, &asset), Ok(Value::Null));
     }
 
     #[test]
@@ -4977,5 +5150,398 @@ mod mg7_tests {
         });
         assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": new})).is_err());
         assert!(s.execute("surface.gesture.evdevDevice", json!({"device": new, "takeOver": DEV})).is_err(), "nothing left to take");
+    }
+}
+
+/// MG8 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, F1): keyframe targets.
+#[cfg(test)]
+mod mg8_tests {
+    use super::*;
+
+    const DEV: &str = "evdev:3:046d:c08b:s:ABC:i0:mouse";
+    const SIDE: u16 = 0x113;
+
+    fn session() -> Session {
+        crate::surface_runtime::reset();
+        reset();
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        s.execute("surface.gesture.configure", json!({"enabled": true})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "tNs": 1_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "press", "code": 16, "tNs": 2_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "tNs": 3_000, "from": "editor"})).unwrap();
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 16, "tNs": 4_000, "from": "editor"})).unwrap();
+        let _ = taken();
+        s
+    }
+
+    fn taken() -> Vec<Value> {
+        crate::surface_runtime::with(|rt| rt.take_events())
+    }
+
+    fn actions(events: &[Value]) -> Vec<(String, Value)> {
+        events
+            .iter()
+            .filter(|event| event["event"] == "surfaceAction")
+            .map(|event| (event["command"].as_str().unwrap_or("").to_string(), event["params"].clone()))
+            .collect()
+    }
+
+    fn map(s: &mut Session, context: &str, command: &str, params: Value) {
+        let mut body = json!({"op": "set", "id": "direction.right", "command": command, "context": context});
+        if !params.is_null() {
+            body["params"] = params;
+        }
+        s.execute("surface.gesture.map", body).unwrap();
+    }
+
+    /// A rightward stroke of the first side button that starts over `target`; the release reply.
+    fn drag(s: &mut Session, t: u64, widget: &str, target: &Value) -> Value {
+        let mut press = json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t, "widget": widget, "from": "editor"});
+        if !target.is_null() {
+            press["target"] = target.clone();
+        }
+        s.execute("surface.gesture.sample", press).unwrap();
+        for step in 1..=3u64 {
+            s.execute(
+                "surface.gesture.sample",
+                json!({"op": "move", "x": 40 * step, "y": 0, "tNs": t + 40_000_000 * step, "widget": widget, "from": "editor"}),
+            )
+            .unwrap();
+        }
+        s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 200_000_000, "widget": widget, "from": "editor"}))
+            .unwrap()
+    }
+
+    /// The first audio clip with two Volume keys, at timeline `start + dur/4` and `start + dur/2`:
+    /// `(clip, [(media time, timeline time)])`.
+    fn volume_keys(s: &mut Session) -> (u64, Vec<(i64, i64)>) {
+        let (clip, start, dur) = {
+            let it = &s.active_sequence().unwrap().audio_tracks[0].items[0];
+            (it.id.0, it.start.0, it.duration.0)
+        };
+        let mut keys = Vec::new();
+        for at in [start + dur / 4, start + dur / 2] {
+            let reply = s.execute("effects.addKeyframe", json!({"clip": clip, "effect": "volume", "param": "level", "time": at})).unwrap();
+            assert_eq!(reply["added"], true);
+            keys.push((reply["mediaTime"].as_i64().unwrap(), at));
+        }
+        (clip, keys)
+    }
+
+    /// The first video clip with a Motion Scale key at timeline `start + dur/3`, after `prepare`.
+    fn scale_key(s: &mut Session) -> (u64, i64, i64) {
+        let (clip, start, dur) = {
+            let it = &s.active_sequence().unwrap().video_tracks[0].items[0];
+            (it.id.0, it.start.0, it.duration.0)
+        };
+        let at = start + dur / 3;
+        let reply = s.execute("effects.addKeyframe", json!({"clip": clip, "effect": 0, "param": "scale", "time": at})).unwrap();
+        assert_eq!(reply["added"], true);
+        (clip, reply["mediaTime"].as_i64().unwrap(), at)
+    }
+
+    fn key(clip: u64, effect: Value, param: &str, media: i64) -> Value {
+        json!({"kind": "keyframe", "clip": clip, "effect": effect, "param": param, "mediaTime": media})
+    }
+
+    #[test]
+    fn keyframe_target_fills_the_playhead_time_from_the_project() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        map(&mut s, "Effects", "playhead.set", Value::Null);
+        // a Volume key on the Timeline (the effect by its id, as the Timeline knows it)
+        let reply = drag(&mut s, 10_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(reply["injected"]["feedback"]["status"], "dispatched");
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": keys[1].1}))]);
+        // the same key in the Effect Controls lane, the effect by its index
+        let index = s.active_sequence().unwrap().audio_tracks[0].items[0].effects.iter().position(|e| e.effect == "volume").unwrap();
+        drag(&mut s, 11_000_000_000, "effectControls.lane", &key(clip, json!(index), "level", keys[0].0));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": keys[0].1}))]);
+        // the surfaceAction runs as any other: the playhead lands on the frame of the key
+        s.execute("playhead.set", json!({"time": keys[0].1})).unwrap();
+        assert_eq!(s.playhead(), s.sequence_rate().snap(cfa4_time::Tick(keys[0].1)));
+        // a binding with its own position runs unchanged
+        map(&mut s, "Timeline", "playhead.set", json!({"frame": 3}));
+        drag(&mut s, 12_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"frame": 3}))]);
+    }
+
+    #[test]
+    fn keyframe_target_follows_speed_and_reverse_and_refuses_a_frame_hold() {
+        let mut s = session();
+        map(&mut s, "Effects", "playhead.set", Value::Null);
+        let video = s.active_sequence().unwrap().video_tracks[0].items[0].id.0;
+        // sped up: the key drawn at `at` is reached at `at`, not at its media time
+        s.execute("clip.speedDuration", json!({"clips": [video], "speed": 200})).unwrap();
+        let (clip, media, at) = scale_key(&mut s);
+        assert_ne!(media, at, "a 200 % clip shows the key elsewhere than its media time");
+        drag(&mut s, 20_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": at}))]);
+        // reversed
+        s.execute("clip.speedDuration", json!({"clips": [video], "speed": 100, "reverse": true})).unwrap();
+        let (clip, media, at) = scale_key(&mut s);
+        drag(&mut s, 21_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": at}))]);
+        // a frame hold has no timeline time for a key: nothing is sent, the HUD says why
+        s.execute("timeline.select", json!({"clips": [clip]})).unwrap();
+        s.execute("clip.frameHoldOptions", json!({"holdOn": "in"})).unwrap();
+        assert!(s.active_sequence().unwrap().video_tracks[0].items[0].frame_hold.is_some());
+        let reply = drag(&mut s, 22_000_000_000, "effectControls.lane", &key(clip, json!(0), "scale", media));
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert_eq!(reply["hudFrame"]["error"], NO_KEYFRAME);
+        assert!(actions(&taken()).is_empty());
+    }
+
+    #[test]
+    fn track_keyframe_target_is_checked_against_the_lane() {
+        let mut s = session();
+        s.execute("mixer.setKeyframe", json!({"strip": "A1", "lane": "volume", "time": 1000, "value": -6.0})).unwrap();
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        let lane_key = |time: i64, lane: &str| json!({"kind": "trackKeyframe", "strip": "A1", "lane": lane, "time": time});
+        drag(&mut s, 30_000_000_000, "timeline.canvas", &lane_key(1000, "volume"));
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        for (i, target) in [lane_key(1001, "volume"), lane_key(1000, "pan"), json!({"kind": "trackKeyframe", "strip": "A9", "lane": "volume", "time": 1000})]
+            .into_iter()
+            .enumerate()
+        {
+            let reply = drag(&mut s, 31_000_000_000 + i as u64 * 1_000_000_000, "timeline.canvas", &target);
+            assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
+            assert!(actions(&taken()).is_empty(), "{target}");
+        }
+        // a track key has no clip: clip commands keep their own parameters
+        assert_eq!(target_params("effects.remove", json!({"index": 0}), &json!({"kind": "trackKeyframe", "at": 1000})), Ok(json!({"index": 0})));
+    }
+
+    #[test]
+    fn keyframe_target_gives_its_clip_to_clip_commands() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        s.execute(
+            "surface.gesture.combo",
+            json!({"op": "set", "roles": [3, 4], "command": "effects.apply", "context": "Timeline", "params": {"effect": "Gaussian Blur"}}),
+        )
+        .unwrap();
+        let _ = taken();
+        let target = key(clip, json!("volume"), "level", keys[0].0);
+        let t = 40_000_000_000u64;
+        sample(&mut s, json!({"op": "press", "code": 8, "tNs": t, "widget": "timeline.canvas", "target": target, "from": "editor"}));
+        sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": t + 30_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(actions(&taken()), [("effects.apply".to_string(), json!({"effect": "Gaussian Blur", "clips": [clip]}))]);
+        map(&mut s, "Effects", "effects.remove", json!({"index": 0}));
+        drag(&mut s, t + 1_000_000_000, "effectControls.lane", &target);
+        assert_eq!(actions(&taken()), [("effects.remove".to_string(), json!({"index": 0, "clip": clip}))]);
+        // a key that is not there still names its clip (the clip exists; the command checks it)
+        assert_eq!(target_params("effects.apply", Value::Null, &json!({"kind": "keyframe", "clip": 9, "at": null})), Ok(json!({"clips": [9]})));
+    }
+
+    #[test]
+    fn hostile_keyframe_targets_are_refused() {
+        let mut s = session();
+        let good = json!({"kind": "keyframe", "clip": 1, "effect": 0, "param": "scale", "mediaTime": 0});
+        let with = |key: &str, value: Value| {
+            let mut target = good.clone();
+            target[key] = value;
+            target
+        };
+        let track = json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume", "time": 0});
+        let track_with = |key: &str, value: Value| {
+            let mut target = track.clone();
+            target[key] = value;
+            target
+        };
+        let hostile = [
+            with("at", json!(0)),
+            with("extra", json!(true)),
+            with("clip", json!(-1)),
+            with("clip", json!("1")),
+            with("effect", json!(4097)),
+            with("effect", json!(1.5)),
+            with("effect", json!("a b")),
+            with("param", json!("")),
+            with("param", json!("x".repeat(65))),
+            with("param", json!("scale\n")),
+            with("param", json!("ünnep")),
+            with("mask", json!(4097)),
+            with("mask", json!(-1)),
+            with("mediaTime", json!(1i64 << 62)),
+            with("mediaTime", json!(-(1i64 << 62))),
+            with("mediaTime", json!(0.5)),
+            json!({"kind": "keyframe", "clip": 1, "effect": 0, "param": "scale"}),
+            track_with("at", json!(0)),
+            track_with("strip", json!("A1/../")),
+            track_with("strip", json!(1)),
+            track_with("lane", json!("")),
+            track_with("lane", json!("v".repeat(65))),
+            track_with("time", json!(u64::MAX)),
+            json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume"}),
+            json!({"kind": "vfxObject", "id": 1}),
+        ];
+        for target in hostile {
+            assert!(s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": target, "from": "editor"})).is_err(), "{target}");
+        }
+        // the limits themselves are accepted
+        for target in
+            [with("effect", json!(4096)), with("mask", json!(4096)), with("param", json!("a.b-c_9".repeat(9))), with("mediaTime", json!((1i64 << 62) - 1))]
+        {
+            let reply = s.execute("surface.gesture.sample", json!({"op": "press", "code": 8, "target": target, "from": "editor"}));
+            assert!(reply.is_ok(), "{target}");
+            s.execute("surface.gesture.sample", json!({"op": "release", "code": 8, "from": "editor"})).unwrap();
+        }
+        // Qt cannot hand in a time: `at` comes only from the project
+        assert_eq!(read_target(Some(&good)).unwrap().get("at"), None);
+    }
+
+    #[test]
+    fn a_missing_keyframe_dispatches_nothing() {
+        let mut s = session();
+        let (clip, keys) = volume_keys(&mut s);
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        // nothing under the pointer, a clip, a key that is not there, a key on a clip that is not there
+        let targets = [
+            Value::Null,
+            json!({"kind": "timelineClip", "clip": clip}),
+            key(clip, json!("volume"), "level", keys[0].0 + 1),
+            key(clip, json!("volume"), "nolevel", keys[0].0),
+            key(clip, json!(4096), "level", keys[0].0),
+            key(987_654, json!("volume"), "level", keys[0].0),
+        ];
+        for (i, target) in targets.iter().enumerate() {
+            let reply = drag(&mut s, 50_000_000_000 + i as u64 * 1_000_000_000, "timeline.canvas", target);
+            assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
+            assert_eq!(reply["injected"]["feedback"]["reason"], NO_KEYFRAME);
+            assert_eq!(reply["hudFrame"]["error"], NO_KEYFRAME, "{target}");
+            assert!(actions(&taken()).is_empty(), "{target}");
+        }
+        // the key vanished before the stroke started
+        s.execute("effects.deleteKeyframe", json!({"clip": clip, "effect": "volume", "param": "level", "mediaTime": keys[1].0})).unwrap();
+        let reply = drag(&mut s, 60_000_000_000, "timeline.canvas", &key(clip, json!("volume"), "level", keys[1].0));
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert!(actions(&taken()).is_empty());
+        // the next stroke clears the error; the same path through a combination
+        s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": "playhead.set", "context": "Timeline"})).unwrap();
+        let t = 61_000_000_000u64;
+        let first = sample(&mut s, json!({"op": "press", "code": 8, "tNs": t, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(first["hudFrame"]["error"], "");
+        sample(&mut s, json!({"op": "press", "code": 16, "tNs": t + 10_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        let up = sample(&mut s, json!({"op": "release", "code": 16, "tNs": t + 20_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": t + 30_000_000, "widget": "timeline.canvas", "from": "editor"}));
+        assert_eq!(up["hudFrame"]["error"], NO_KEYFRAME);
+        assert!(actions(&taken()).is_empty(), "no surfaceAction from a combination either");
+        // the HUD error switch hides it
+        s.execute("surface.gesture.configure", json!({"hud": {"error": false}})).unwrap();
+        let reply = drag(&mut s, 62_000_000_000, "timeline.canvas", &Value::Null);
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET);
+        assert_eq!(reply["hudFrame"]["error"], "");
+    }
+
+    #[test]
+    fn project_changing_keyframe_commands_are_not_bindable() {
+        let mut s = session();
+        for command in [
+            "effects.deleteKeyframe",
+            "effects.addKeyframe",
+            "effects.setInterpolation",
+            "effects.moveKeyframe",
+            "effects.setKeyframe",
+            "mixer.deleteKeyframe",
+            "mixer.setKeyframe",
+        ] {
+            assert!(!gesture_command_allowed(command), "{command}");
+            assert!(
+                s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": command, "context": "Effects"})).is_err(),
+                "{command}"
+            );
+            assert!(s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": command, "context": "Effects"})).is_err(), "{command}");
+        }
+        assert!(gesture_command_allowed("playhead.set"));
+        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (8, 5));
+        // the editor offers `playhead.set` where a key can be under the pointer
+        let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
+        let offered = |context: &str| {
+            view["profiles"].as_array().unwrap().iter().find(|p| p["context"] == context).unwrap()["commands"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|c| c == "playhead.set")
+        };
+        assert!(offered("Timeline") && offered("Effects") && offered("VFX") && offered("Audio"));
+    }
+
+    fn sample(s: &mut Session, body: Value) -> Value {
+        s.execute("surface.gesture.sample", body).unwrap()
+    }
+
+    fn ev(s: &Session, code: u16, down: bool, at: u64) -> Value {
+        evdev_button(s, DEV, code, down, at, Some(2_000_000)).unwrap()
+    }
+
+    /// Learn pairs BTN_SIDE with Qt 8 and arms, as `mg7_tests::paired`, with the demo project.
+    fn paired() -> Session {
+        let mut s = session();
+        assert!(evdev_set_device(DEV, true));
+        evdev_present(&[(DEV.to_string(), false)]);
+        s.execute("surface.gesture.learn", json!({"mode": "button", "phase": "begin"})).unwrap();
+        sample(&mut s, json!({"op": "press", "code": 8, "tNs": 1_000_000_000u64}));
+        ev(&s, SIDE, true, 1_003_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "tNs": 1_100_000_000u64}));
+        ev(&s, SIDE, false, 1_100_000_000);
+        s.execute("surface.gesture.learn", json!({"mode": "off", "phase": "end"})).unwrap();
+        s.execute("surface.gesture.configure", json!({"armed": true})).unwrap();
+        map(&mut s, "Timeline", "playhead.set", Value::Null);
+        let _ = taken();
+        sample(&mut s, json!({"op": "activate", "from": "window"}));
+        s
+    }
+
+    fn moves(s: &mut Session, t: u64) {
+        for step in 1..=8u64 {
+            sample(s, json!({"op": "move", "x": 15 * step, "y": 0, "tNs": t + 20_000_000 * step, "from": "window", "widget": "timeline.canvas"}));
+        }
+    }
+
+    /// MG7 path: the evdev press opens the sequence, but only its Qt copy knows the key under
+    /// the pointer. Both orders give the target (evdev first: absorbed copy; Qt first: held copy).
+    #[test]
+    fn an_evdev_press_takes_the_target_of_its_qt_copy() {
+        let mut s = paired();
+        s.execute("mixer.setKeyframe", json!({"strip": "A1", "lane": "volume", "time": 1000, "value": -6.0})).unwrap();
+        let target = json!({"kind": "trackKeyframe", "strip": "A1", "lane": "volume", "time": 1000});
+        let t = 70_000_000_000u64;
+        // evdev first
+        sample(&mut s, json!({"op": "move", "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, true, t + 1_000_000);
+        let copy = sample(
+            &mut s,
+            json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t + 4_000_000, "from": "window", "widget": "timeline.canvas", "target": target}),
+        );
+        assert_eq!(copy["duplicate"], "absorbed");
+        moves(&mut s, t + 4_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        // Qt first: the held copy's target goes with the evdev press
+        let t = t + 1_000_000_000;
+        let held = sample(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t, "from": "window", "widget": "timeline.canvas", "target": target}));
+        assert_eq!(held["held"], true);
+        ev(&s, SIDE, true, t + 5_000_000);
+        moves(&mut s, t + 5_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(actions(&taken()), [("playhead.set".to_string(), json!({"time": 1000}))]);
+        // an evdev press whose copy has no target stays without one
+        let t = t + 1_000_000_000;
+        ev(&s, SIDE, true, t);
+        sample(&mut s, json!({"op": "press", "code": 8, "x": 0, "y": 0, "tNs": t + 3_000_000, "from": "window", "widget": "timeline.canvas"}));
+        moves(&mut s, t + 3_000_000);
+        sample(&mut s, json!({"op": "release", "code": 8, "x": 120, "y": 0, "tNs": t + 199_000_000, "from": "window", "widget": "timeline.canvas"}));
+        let up = ev(&s, SIDE, false, t + 200_000_000);
+        assert_eq!(up["injected"]["feedback"]["status"], NO_TARGET);
+        assert!(actions(&taken()).is_empty());
     }
 }

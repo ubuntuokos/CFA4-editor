@@ -5792,3 +5792,5 @@ export.summary	Low	తక్కువ
 	keyboard interface	కీబోర్డ్ ఇంటర్‌ఫేస్
 	mouse	మౌస్
 	unplugged	ప్లగ్ తీసివేయబడింది
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	పాయింటర్ కింద కీఫ్రేమ్ లేదు

@@ -5791,3 +5791,5 @@ export.summary	Low	დაბალი
 	keyboard interface	კლავიატურის ინტერფეისი
 	mouse	მაუსი
 	unplugged	გამოერთებული
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	მაჩვენებლის ქვეშ საკვანძო კადრი არ არის

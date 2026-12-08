@@ -5790,3 +5790,5 @@ export.summary	Low	lav
 	keyboard interface	tastaturgrænseflade
 	mouse	mus
 	unplugged	frakoblet
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Intet nøglebillede under markøren

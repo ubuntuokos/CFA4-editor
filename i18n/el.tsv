@@ -5790,3 +5790,5 @@ export.summary	Low	χαμηλή
 	keyboard interface	διεπαφή πληκτρολογίου
 	mouse	ποντίκι
 	unplugged	αποσυνδεδεμένο
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Δεν υπάρχει καρέ-κλειδί κάτω από τον δείκτη

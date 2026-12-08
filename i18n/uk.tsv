@@ -5771,3 +5771,5 @@
 	keyboard interface	інтерфейс клавіатури
 	mouse	миша
 	unplugged	від'єднано
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Під вказівником немає ключового кадру

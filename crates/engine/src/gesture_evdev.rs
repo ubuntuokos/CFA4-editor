@@ -695,12 +695,18 @@ impl<T: Clone> Dedup<T> {
     /// An evdev press that the recogniser sees as `q`, at `t_ev`, with the device's window `w`.
     /// A held Qt press of `q` within `w` is a copy and is dropped (returns its `t_qt − t_ev`).
     pub fn evdev_press(&mut self, q: u32, t_ev: u64, w: u64) -> Option<i64> {
+        self.evdev_press_taking(q, t_ev, w).map(|(delta, _)| delta)
+    }
+
+    /// [`Self::evdev_press`] that also hands back the dropped Qt copy's payload (MG8: the object
+    /// under the pointer that only the Qt sample knows).
+    pub fn evdev_press_taking(&mut self, q: u32, t_ev: u64, w: u64) -> Option<(i64, T)> {
         if let Some(i) = self.held.iter().position(|h| h.q == q && h.t_qt.abs_diff(t_ev) <= w) {
             let h = self.held.remove(i);
             if h.release.is_none() {
                 self.absorbed.insert(q);
             }
-            return Some(signed(h.t_qt, t_ev));
+            return Some((signed(h.t_qt, t_ev), h.press));
         }
         self.recent.push_back(RecentEv { q, t_ev, w });
         while self.recent.len() > MAX_PENDING {

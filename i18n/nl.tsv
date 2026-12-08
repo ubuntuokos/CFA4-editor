@@ -5788,3 +5788,5 @@ export.summary	Low	laag
 	keyboard interface	toetsenbordinterface
 	mouse	muis
 	unplugged	losgekoppeld
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Geen keyframe onder de aanwijzer

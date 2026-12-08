@@ -5782,3 +5782,5 @@
 	keyboard interface	키보드 인터페이스
 	mouse	마우스
 	unplugged	연결 안 됨
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	포인터 아래에 키프레임이 없습니다
