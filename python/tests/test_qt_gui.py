@@ -2406,6 +2406,28 @@ def test_export_sends_the_audio_bitrate(app):
     assert dlg.audio_bitrate.objectName() == "export.audio.bitrate"
 
 
+def test_export_sends_binaural_stereo(app):
+    """The Audio section's Binaural stereo box sends audio.binaural (the monitor's renderer, B-05)."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    row = dlg.rows.rows["binaural"]
+    assert row.read() is None
+    dlg.rows.binaural.setChecked(True)
+    assert row.read() == {}
+    row.show({"hrtf": None, "room": 0.35, "lfe_db": -10.0})
+    assert dlg.rows.binaural.isChecked()
+    row.show(None)
+    assert not dlg.rows.binaural.isChecked()
+    assert dlg.rows.binaural.objectName() == "export.audio.binaural"
+
+
 # egui's Export ids the Qt window has no widget for yet, and why
 # Every widget id egui's Export mode registers (crates/ui-egui/src/panels/export_mode.rs), frozen
 # here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui

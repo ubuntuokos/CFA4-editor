@@ -369,11 +369,44 @@ pub struct AudioSettings {
     /// DSD rate as a multiple of 44.1 kHz: 64 (DSD64, 2.8224 MHz) or 128 (DSD128); other values
     /// round to the nearer of the two ([`dsd_multiple`]).
     pub dsd: u32,
+    /// Binaural stereo for headphones (CFA4-BINAURAL-MONITOR-001, B-05): the sequence's Mix is
+    /// rendered through the headphone monitor's renderer and the output is two channels whatever
+    /// `channels` says. `None` is the normal speaker mix.
+    pub binaural: Option<BinauralOut>,
+}
+
+/// The headphone rendering of an export ([`AudioSettings::binaural`]); the same settings as the
+/// monitor's `audio.render {monitor}`, so the file is the sound the monitor plays.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BinauralOut {
+    /// A `.maudhrtf` file; `None` is the built-in set.
+    pub hrtf: Option<String>,
+    /// The room, 0 (none) to 1.
+    pub room: f32,
+    /// The LFE's level in both ears, -30 to 0 dB.
+    pub lfe_db: f32,
+}
+
+impl Default for BinauralOut {
+    fn default() -> Self {
+        BinauralOut { hrtf: None, room: 0.35, lfe_db: -10.0 }
+    }
 }
 
 impl Default for AudioSettings {
     fn default() -> Self {
-        AudioSettings { codec: AudioCodec::Auto, sample_rate: None, channels: 2, bitrate_kbps: 320, bits: 16, float: false, flac_level: 5, dsd: 64 }
+        AudioSettings {
+            codec: AudioCodec::Auto,
+            sample_rate: None,
+            channels: 2,
+            bitrate_kbps: 320,
+            bits: 16,
+            float: false,
+            flac_level: 5,
+            dsd: 64,
+            binaural: None,
+        }
     }
 }
 
