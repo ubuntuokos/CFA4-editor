@@ -229,10 +229,35 @@ def _timeline_key(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | 
     return False, None
 
 
+def _timeline_caption(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG9 [DÖNTÉS 3, t159u]: the caption block under ``pos`` (the caption rows, the Timeline's own
+    ``caption_at``). The flag tells a block was hit: one with an unusable id names nothing."""
+    caption_at = getattr(canvas, "caption_at", None)
+    found = caption_at(pos) if callable(caption_at) else None
+    if not isinstance(found, tuple) or len(found) < 3:
+        return False, None
+    caption = found[2]
+    ident = _ident(caption.get("id")) if isinstance(caption, dict) else None
+    return True, None if ident is None else {"kind": "caption", "caption": ident}
+
+
+def _timeline_transition(canvas: QWidget, pos: QPoint) -> tuple[bool, dict[str, Any] | None]:
+    """MG9 [DÖNTÉS 3, 10, t159u]: the transition under ``pos`` (its band under the clip's name strip,
+    the Timeline's own ``transition_hit``), after the keys and before the clip, as the panel's press."""
+    transition_hit = getattr(canvas, "transition_hit", None)
+    found = transition_hit(pos) if callable(transition_hit) else None
+    if not isinstance(found, tuple) or len(found) < 2:
+        return False, None
+    transition = found[1]
+    ident = _ident(transition.get("id")) if isinstance(transition, dict) else None
+    return True, None if ident is None else {"kind": "transition", "transition": ident}
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
-    a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Only ids go
-    to the engine; it finds the key's time in the project (GDR-24)."""
+    a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
+    caption block and a transition on the Timeline (a title and an audio clip stay clips). Only ids
+    go to the engine; it finds the times in the project (GDR-24)."""
     view = _area_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -248,9 +273,16 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
         hit = getattr(widget, "hit", None)
         if widget.objectName() == "timeline.canvas" and callable(hit):
             pos = widget.mapFromGlobal(global_pos)
+            # MG9 [DÖNTÉS 10, t159u]: the caption rows are their own area, above the tracks
+            on_caption, caption = _timeline_caption(widget, pos)
+            if on_caption:
+                return caption
             on_key, key = _timeline_key(widget, pos)
             if on_key:
                 return key
+            on_transition, transition = _timeline_transition(widget, pos)
+            if on_transition:
+                return transition
             found = hit(pos)
             clip = found[1] if isinstance(found, tuple) and len(found) > 1 else None
             ident = _ident(clip.get("clip")) if isinstance(clip, dict) else None
