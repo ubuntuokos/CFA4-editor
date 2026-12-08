@@ -139,3 +139,58 @@ def test_commands_changed_listeners_hear_an_activation_and_a_retirement(engine: 
     assert _run(engine, "backlot.wf.definition.retire", {"id": d["id"]})["ok"]
     assert len(calls) >= 2
     generated._LISTENERS.clear()
+
+
+# ---------------------------------------------------------------- migration 0005 on existing data (G2-04 section 9)
+
+
+def test_the_migration_binds_existing_productions_and_elements(info: str) -> None:
+    from cfa4_backlothub import migrate
+    from cfa4_backlothub.db.engine import make_engine
+
+    eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
+    try:
+        migrate.upgrade(eng, "0004")
+        pid = _prod(eng)
+        shot = _shot(eng, pid)
+        assert _count_instances(eng) == 0
+        migrate.upgrade(eng)
+        assert _count_instances(eng) == 4  # the production, a sequence, a scene and a shot
+        assert _state(eng, "production_entity", shot) == "waiting"  # elements that had no status got the first one
+        with eng.connect() as conn:
+            entered = conn.execute(text("SELECT state_entered_at FROM backlot.workflow_instance WHERE subject_id = :p"), {"p": pid}).scalar_one()
+            created = conn.execute(text("SELECT max(occurred_at) FROM cfa4_audit.event WHERE subject_id = :p"), {"p": pid}).scalar_one()
+            periods = conn.execute(text("SELECT count(*) FROM backlot.workflow_state_period WHERE left_at IS NULL")).scalar_one()
+        assert entered == created and periods == 4  # from the audit event of the creation, not "now"
+        assert _run(eng, "backlot.production.start_pre_production", {"id": str(pid)})["ok"]  # works without a lazy bind
+        migrate.downgrade(eng, "0004")  # the revert removes the seeded flows and the status list again
+        assert migrate.current(eng) == "0004"
+    finally:
+        eng.dispose()
+
+
+def test_the_migration_stops_and_lists_a_status_the_base_flow_does_not_know(info: str) -> None:
+    from cfa4_backlothub import migrate
+    from cfa4_backlothub.db.engine import make_engine
+    from cfa4_backlothub.production import config as cfg
+
+    eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
+    try:
+        migrate.upgrade(eng, "0004")
+        cfg.create_status_list(eng, "doc_flow", ME)
+        cfg.add_status(eng, "doc_flow", {"code": "research", "label": "Research", "category": "planned"}, ME)
+        cfg.create_type(eng, {"code": "documentary", "label": "Documentary", "status_list": "doc_flow"}, ME)
+        svc.create_production(eng, _params(code="DOC-1", type="documentary"), ME)
+        with pytest.raises(Exception, match=r"WF_MIGRATION_UNMAPPED_STATE.*DOC-1 \(research\)"):
+            migrate.upgrade(eng)
+        assert migrate.current(eng) == "0004"  # nothing was changed (one transaction)
+        with eng.connect() as conn:
+            assert conn.execute(text("SELECT to_regclass('backlot.workflow_definition')")).scalar_one() is not None
+            assert conn.execute(text("SELECT count(*) FROM backlot.workflow_definition")).scalar_one() == 0
+    finally:
+        eng.dispose()
+
+
+def _count_instances(engine: Engine) -> int:
+    with engine.connect() as conn:
+        return int(conn.execute(text("SELECT count(*) FROM backlot.workflow_instance")).scalar_one())

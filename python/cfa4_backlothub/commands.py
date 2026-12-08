@@ -101,10 +101,6 @@ def _list(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
     )  # fmt: skip
 
 
-def _status_set(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
-    return prod.set_status(engine, p["id"], p["status"], p.get("row_version"), actor)
-
-
 def _members(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
     return prod.list_members(engine, p["id"], actor)
 
@@ -341,10 +337,6 @@ COMMANDS: dict[str, Command] = {
             "backlot.production.list", "command.backlot.production.list", ("Production", "List"),
             (Param("type", "str"), Param("status", "str"), Param("active", "bool"), Param("limit", "int"), Param("offset", "int")),
             _list, modifies=False,
-        ),
-        Command(
-            "backlot.production.status.set", "command.backlot.production.status.set", ("Production", "Status"),
-            (Param("id", "uuid", True), Param("status", "str", True), Param("row_version", "int")), _status_set,
         ),
         Command(
             "backlot.production.member.list", "command.backlot.production.member.list", ("Production", "Members"),

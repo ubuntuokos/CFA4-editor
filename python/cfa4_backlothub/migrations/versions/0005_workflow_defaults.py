@@ -114,15 +114,53 @@ def upgrade() -> None:
     op.execute(
         sa.text("UPDATE backlot.entity_type SET status_list_id = CAST(:sl AS uuid) WHERE kind = 'structural' AND status_list_id IS NULL").bindparams(sl=list_id)
     )
+    # Fail closed (G2-04 section 9): a production whose status the base flow does not know stops the migration, and is listed.
+    states = production_flow()["states"]
+    stuck = op.get_bind().execute(
+        sa.text("SELECT p.code, s.code FROM backlot.production p JOIN backlot.status s ON s.id = p.status_id WHERE s.code <> ALL(:states) ORDER BY p.code"),
+        {"states": states},
+    ).all()
+    if stuck:
+        listing = ", ".join(f"{p} ({s})" for p, s in stuck)
+        raise RuntimeError(f"WF_MIGRATION_UNMAPPED_STATE: productions with a status the production flow does not have: {listing}")
     _insert_definition("production_default", "production", None, production_flow())
     for type_code in _STRUCTURAL:
         _insert_definition(f"{type_code}_default", "entity", type_code, element_flow(type_code))
-    # Existing elements (created before this step) get the first status; the instances are bound lazily by the runner.
+    # Existing elements (created before this step) get the first status.
     op.execute(
         sa.text(
             "UPDATE backlot.production_entity e SET status_id = CAST(:st AS uuid) FROM backlot.entity_type et "
             "WHERE et.id = e.entity_type_id AND et.status_list_id = CAST(:sl AS uuid) AND e.status_id IS NULL"
         ).bindparams(st=_id("status", "structure_default", "waiting"), sl=list_id)
+    )
+    # Every existing production and element follows its base flow from now on. ``state_entered_at`` is the last status change in
+    # the audit trail, else the row's last update (never "now": a deadline must not restart because of the migration).
+    op.execute(
+        """
+        INSERT INTO backlot.workflow_instance (subject_kind, subject_id, production_id, definition_id, state_entered_at)
+        SELECT 'production', p.id, p.id, d.id, COALESCE((SELECT max(a.occurred_at) FROM cfa4_audit.event a
+                   WHERE a.subject_type = 'production' AND a.subject_id = p.id
+                     AND a.action IN ('production.created', 'production.status.changed')), p.updated_at)
+        FROM backlot.production p
+        JOIN backlot.workflow_definition d ON d.target_kind = 'production' AND d.state = 'active' AND d.production_id IS NULL
+        UNION ALL
+        SELECT 'entity', e.id, e.production_id, d.id, COALESCE((SELECT max(a.occurred_at) FROM cfa4_audit.event a
+                   WHERE a.subject_type = 'entity' AND a.subject_id = e.id AND a.action = 'structure.entity.created'), e.updated_at)
+        FROM backlot.production_entity e
+        JOIN backlot.workflow_definition d ON d.target_kind = 'entity' AND d.target_type_id = e.entity_type_id AND d.state = 'active'
+        WHERE e.status_id IS NOT NULL"""
+    )
+    op.execute(
+        """
+        INSERT INTO backlot.workflow_state_period (subject_kind, subject_id, status_code, entered_at)
+        SELECT i.subject_kind, i.subject_id, s.code, i.state_entered_at
+        FROM backlot.workflow_instance i
+        JOIN LATERAL (
+            SELECT status_id FROM backlot.production WHERE i.subject_kind = 'production' AND id = i.subject_id
+            UNION ALL
+            SELECT status_id FROM backlot.production_entity WHERE i.subject_kind = 'entity' AND id = i.subject_id
+        ) cur ON true
+        JOIN backlot.status s ON s.id = cur.status_id"""
     )
 
 
