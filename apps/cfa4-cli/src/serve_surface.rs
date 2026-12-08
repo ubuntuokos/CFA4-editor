@@ -1091,6 +1091,56 @@ mod tests {
         assert_eq!(commands, ["edit.undo", "playback.toggle"], "every event arrives, none shadows the other: {out:?}");
     }
 
+    /// AC-15: one feature of a device refused (here a key image without a ring), the
+    /// other controls of the same device still run their commands.
+    #[test]
+    fn ac15_a_refused_feature_leaves_the_other_controls_running() {
+        shutdown();
+        fresh();
+        let id = "hid:0300:1010:/dev/hidraw9";
+        let connected = format!(
+            r#"{{"type":"connected","device":"{id}","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{{"id":"keys","type":"lcd_key","count":15,"image":[85,85]}},{{"id":"buttons","type":"key","count":3}}]}}"#
+        );
+        let input = |control: &str, index: u32| format!(r#"{{"type":"input","device":"{id}","control":"{control}","index":{index},"action":"press"}}"#);
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; echo '{}'; echo '{}'; sleep 5", input("keys", 4), input("buttons", 1)));
+        let prefs = ControlSurfacePrefs {
+            adapters: true,
+            devices: vec![DeviceSetting {
+                device: id.into(),
+                bindings: vec![
+                    Binding { control: ControlId::hid_named("key5"), command: "playback.toggle".into(), params: Value::Null, context: String::new() },
+                    Binding { control: ControlId::hid_named("button2"), command: "edit.undo".into(), params: Value::Null, context: String::new() },
+                ],
+                ..Default::default()
+            }],
+            ..ControlSurfacePrefs::default()
+        };
+        let mut inputs = Vec::new();
+        for _ in 0..200 {
+            STATE.with(|st| inputs.extend(adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn)));
+            if inputs.len() >= 2 {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        // the refused feature: a key image that names no ring is refused with its own code
+        let refused = serde_json::to_value(cfa4_surface_model::SurfaceFeedback {
+            device: DeviceId(id.into()),
+            target: cfa4_surface_model::FeedbackTarget::KeyImage { control: ControlId::hid_named("button2") },
+            value: cfa4_surface_model::FeedbackValue::Image("none:0:1x1".into()),
+            priority: cfa4_surface_model::FeedbackPriority::Immediate,
+            at: cfa4_surface_model::MonoNs(0),
+        })
+        .expect("feedback json");
+        assert!(feedback(&refused).is_err());
+        let mut r = Router::default();
+        let out = r.route(&prefs, vec![], inputs, 0, Instant::now());
+        let mut commands: Vec<&str> = out.iter().filter(|e| e["event"] == "surfaceAction").filter_map(|e| e["command"].as_str()).collect();
+        commands.sort_unstable();
+        assert_eq!(commands, ["edit.undo", "playback.toggle"], "{out:?}");
+        shutdown();
+    }
+
     #[test]
     fn devices_carry_the_users_choices() {
         let mut s = Session::default();
