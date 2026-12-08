@@ -199,3 +199,45 @@ async fn annotation_tables_refuse_change() {
         assert!(err.to_string().contains("db error"), "{sql}: {err}");
     }
 }
+
+/// The privilege narrowing (not only the triggers) holds for the application role, a non-superuser
+/// role that does not own the tables (F2 plan Q-F2-5; the F1 gate did not run this).
+#[tokio::test]
+async fn the_application_role_can_only_insert_and_select() {
+    let Some((_db, store)) = setup().await else { return };
+    let plans = store.plan();
+    let v1 = plans.submit(&submit_ctx(), &plan(V1)).await.expect("submit");
+    plans.annotate(&annotate_ctx(1, &v1.version_id, 0, 3)).await.expect("a");
+    let mut client = store.client().await.expect("client");
+    let is_super: bool = client.query_one("SELECT rolsuper FROM pg_roles WHERE rolname = current_user", &[]).await.expect("q").get(0);
+    assert!(!is_super, "the test login must not be a superuser");
+    let tx = client.transaction().await.expect("tx");
+    tx.batch_execute("SET LOCAL ROLE cfa4_app_plan").await.expect("the login is a member of the application role");
+    let denied = |sql: &'static str| {
+        let tx = &tx;
+        async move {
+            tx.batch_execute("SAVEPOINT s").await.expect("sp");
+            let err = tx.batch_execute(sql).await.expect_err(sql);
+            tx.batch_execute("ROLLBACK TO s").await.expect("rollback");
+            err.to_string() + &format!("{:?}", err.as_db_error().map(|d| d.message().to_owned()))
+        }
+    };
+    for t in ["annotation", "annotation_revision", "annotation_event", "annotation_link", "plan_version", "audit_event"] {
+        let update = match t {
+            "annotation" => "UPDATE plan.annotation SET kind = 'risk'",
+            "annotation_revision" => "UPDATE plan.annotation_revision SET body = 'x'",
+            "annotation_event" => "UPDATE plan.annotation_event SET event = 'resolved'",
+            "annotation_link" => "UPDATE plan.annotation_link SET outcome = 'orphaned'",
+            "plan_version" => "UPDATE plan.plan_version SET title = 'x'",
+            _ => "UPDATE plan.audit_event SET kind = 'x'",
+        };
+        let msg = denied(update).await;
+        assert!(msg.contains("permission denied"), "{t}: the privilege, not only a trigger, must refuse: {msg}");
+    }
+    assert!(denied("DELETE FROM plan.annotation").await.contains("permission denied"));
+    assert!(denied("TRUNCATE plan.annotation_event").await.contains("permission denied"));
+    // reading and inserting work
+    let n: i64 = tx.query_one("SELECT count(*) FROM plan.annotation", &[]).await.expect("select").get(0);
+    assert_eq!(n, 1);
+    tx.rollback().await.expect("rollback");
+}

@@ -24,6 +24,7 @@ cfa4-auro = { path = "../crates/auro" }
 cfa4-av1 = { path = "../crates/av1" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
+cfa4-plan-review = { path = "../crates/plan-review" }
 cfa4-cfb = { path = "../crates/cfb" }
 cfa4-cineform = { path = "../crates/cineform" }
 cfa4-credits = { path = "../crates/credits" }
@@ -486,6 +487,13 @@ bench = false
 [[bin]]
 name = "captions"
 path = "fuzz_targets/captions.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "plan_review"
+path = "fuzz_targets/plan_review.rs"
 test = false
 doc = false
 bench = false
