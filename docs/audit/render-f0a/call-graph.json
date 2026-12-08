@@ -6083,6 +6083,41 @@
   {
    "class": "other",
    "crate": "cfa4-qc",
+   "kind": "trait",
+   "module": "crosscheck.rs",
+   "name": "CrossCheck"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "crosscheck.rs",
+   "name": "Foreign"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "crosscheck.rs",
+   "name": "ForeignFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "crosscheck.rs",
+   "name": "ForeignKind"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "crosscheck.rs",
+   "name": "ForeignStream"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
    "kind": "struct",
    "module": "expect.rs",
    "name": "Expectation"
@@ -13972,6 +14007,11 @@
    "from": "cfa4-qc/checks.rs",
    "item": "format_timecode_frames",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-qc/crosscheck.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-qc/hash.rs",
