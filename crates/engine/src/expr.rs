@@ -422,7 +422,7 @@ fn bake(s: &mut Session, p: &Json) -> Result<Json> {
         ..RunOptions::default()
     };
 
-    let started = std::time::Instant::now();
+    let started = web_time::Instant::now();
     let scratch = Scratch::new()?;
     let (t_in, t_out) = (scratch.0.join("in.tiles"), scratch.0.join("out.tiles"));
     let info = worker.read_tiles(&input, &t_in, opts.max_bytes).map_err(|e| EngineError::Other(e.to_string()))?;
