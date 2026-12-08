@@ -163,3 +163,17 @@ class StructureTemplateNotFound(BacklotError):
 
 class WorkflowDefinitionImmutable(BacklotError):
     code = "WF_DEFINITION_IMMUTABLE"
+
+
+class WorkflowDefinitionInvalid(BacklotError):
+    code = "WF_DEFINITION_INVALID"
+
+
+class WorkflowGuardError(BacklotError):
+    """A guard predicate failed internally (not "the condition is false"): the transition is refused."""
+
+    code = "WF_GUARD_ERROR"
+
+
+class WorkflowGuardFailed(BacklotError):
+    code = "WF_GUARD_FAILED"
