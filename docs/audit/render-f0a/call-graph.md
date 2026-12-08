@@ -726,8 +726,8 @@ graph LR
 | `cfa4-render/lumetri_presets.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/luts.rs` | `cfa4-color` | `ColorPipeline`, `ColorSpace`, `InputTransform`, `linear_to_srgb` |
 | `cfa4-render/luts.rs` | `cfa4-project` | `MAX_LUT_TEXT_BYTES`, `ParamKind`, `ProjectLut`, `find_effect` |
-| `cfa4-render/mask.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-render/mask.rs` | `cfa4-project` | `EffectInstance`, `MaskPath`, `ParamValue`, `TrackItem` |
+| `cfa4-render/mask.rs` | `cfa4-geom` | `Rect`, `Vec2` |
+| `cfa4-render/mask.rs` | `cfa4-project` | `EffectInstance`, `MaskPath`, `ParamValue`, `TrackItem`, `object` |
 | `cfa4-render/mask.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/mixer.rs` | `cfa4-audio-dsp` | `AudioEffect`, `channels`, `create_effect` |
 | `cfa4-render/mixer.rs` | `cfa4-frame` | `AudioBuffer` |
@@ -909,7 +909,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 748 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 750 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

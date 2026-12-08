@@ -186,6 +186,8 @@ struct Ctx<'a> {
     unknown_inline: Vec<String>,
     /// Where the last stacked page's hooked spines stand (frame x), for the guides.
     hooked_spines: Vec<f64>,
+    /// Length of one frame.
+    fd: Tick,
 }
 
 impl Ctx<'_> {
@@ -241,12 +243,150 @@ impl Ctx<'_> {
         if let Some(w) = wrap {
             set(&mut e, "box_width", ParamValue::Float(w.max(1.0)));
         }
+        self.typography(row, &mut e, ls);
         let b = self.measure.bounds(&e).filter(|b| b.iter().all(|v| v.is_finite()) && b[2] >= b[0] && b[3] >= b[1]);
         let Some(b) = b else {
             return Err(CreditsError::Layout(format!("row {row}: the text could not be measured (font `{}` {})", ls.font, ls.font_style)));
         };
+        // measured as it stands at the end; the animations play from the clip start until the
+        // page moves them to when the text comes in (`start_typography`)
+        let fd = self.fd;
+        let run = |n: u32| Tick(fd.0.saturating_mul(i64::from(n.clamp(1, 100_000))));
+        if let Some(a) = &ls.animate {
+            e.params.insert("char_progress".into(), progress_param(Tick::ZERO, run(a.frames)));
+        }
+        if let Some(r) = &ls.reveal {
+            e.params.insert("reveal_progress".into(), progress_param(Tick::ZERO, run(r.frames)));
+        }
         Ok((e, b))
     }
+}
+
+impl Ctx<'_> {
+    /// F10-C18d: a letter style's arc, perspective, glow, character animation and reveal on its
+    /// text layer (the C18 features of Essential Graphics).
+    fn typography(&mut self, row: usize, e: &mut EffectInstance, ls: &LetterStyle) {
+        let s = self.s;
+        let deg = |v: f64| finite_or(v, 0.0).clamp(-360.0, 360.0);
+        if ls.arc != 0.0 {
+            set(e, "arc", ParamValue::Float(deg(ls.arc)));
+        }
+        if ls.perspective_tilt != 0.0 || ls.perspective_turn != 0.0 {
+            set(e, "persp_tilt", ParamValue::Float(deg(ls.perspective_tilt).clamp(-80.0, 80.0)));
+            set(e, "persp_turn", ParamValue::Float(deg(ls.perspective_turn).clamp(-80.0, 80.0)));
+            let d = finite_or(ls.perspective_distance, crate::style::PERSPECTIVE_DISTANCE).clamp(50.0, 100_000.0);
+            set(e, "persp_distance", ParamValue::Float(d * s));
+        }
+        if let Some(g) = &ls.glow {
+            let color = match parse_color(&g.color) {
+                Some(c) => c,
+                None => {
+                    if !self.bad_colors.contains(&g.color) {
+                        self.bad_colors.push(g.color.clone());
+                        self.warn(row, format!("colour `{}` is not #rrggbb; white is used", g.color));
+                    }
+                    [1.0, 1.0, 1.0, 1.0]
+                }
+            };
+            set(e, "glow", ParamValue::Bool(true));
+            set(e, "glow_color", ParamValue::Color(color));
+            set(e, "glow_opacity", ParamValue::Float(finite_or(g.opacity, 80.0).clamp(0.0, 100.0)));
+            set(e, "glow_size", ParamValue::Float(finite_or(g.size, 0.0).clamp(0.0, 1000.0) * s));
+            set(e, "glow_blur", ParamValue::Float(finite_or(g.blur, 0.0).clamp(0.0, 1000.0) * s));
+        }
+        if let Some(a) = &ls.animate {
+            use crate::style::{AnimOrder, AnimUnit};
+            let unit = match a.unit {
+                AnimUnit::Letters => 1,
+                AnimUnit::Words => 2,
+                AnimUnit::Lines => 3,
+            };
+            let order = match a.order {
+                AnimOrder::Forward => 0,
+                AnimOrder::Backward => 1,
+                AnimOrder::FromCenter => 2,
+                AnimOrder::Random => 3,
+            };
+            let px = |v: f64| finite_or(v, 0.0).clamp(-100_000.0, 100_000.0) * s;
+            set(e, "char_anim", ParamValue::Choice(unit));
+            set(e, "char_order", ParamValue::Choice(order));
+            set(e, "char_overlap", ParamValue::Float(finite_or(a.overlap, 50.0).clamp(0.0, 100.0)));
+            set(e, "char_offset", ParamValue::Vec2(Vec2::new(px(a.offset[0]), px(a.offset[1]))));
+            set(e, "char_scale", ParamValue::Float(finite_or(a.scale, 100.0).clamp(0.0, 10_000.0)));
+            set(e, "char_rotation", ParamValue::Float(finite_or(a.rotation, 0.0).clamp(-36_000.0, 36_000.0)));
+            set(e, "char_opacity", ParamValue::Float(finite_or(a.opacity, 0.0).clamp(0.0, 100.0)));
+        }
+        if let Some(r) = &ls.reveal {
+            use crate::style::RevealDirection as D;
+            let dir = match r.direction {
+                D::LeftToRight => 1,
+                D::RightToLeft => 2,
+                D::TopToBottom => 3,
+                D::BottomToTop => 4,
+                D::FromCenter => 5,
+            };
+            set(e, "reveal", ParamValue::Choice(dir));
+            set(e, "reveal_softness", ParamValue::Float(finite_or(r.softness, 0.0).clamp(0.0, 10_000.0) * s));
+        }
+    }
+}
+
+/// A progress (percent) going from 0 at `at` to 100 `len` later, and staying there.
+fn progress_param(at: Tick, len: Tick) -> Param {
+    let kf =
+        |t: Tick, v: f64, interp: Interpolation| Keyframe { time: t, value: ParamValue::Float(v), interp, out_influence: 1.0 / 3.0, in_influence: 1.0 / 3.0 };
+    let mut kfs = Vec::with_capacity(3);
+    if at.0 > 0 {
+        kfs.push(kf(Tick::ZERO, 0.0, Interpolation::Hold));
+    }
+    kfs.push(kf(at, 0.0, Interpolation::Linear));
+    kfs.push(kf(Tick(at.0.saturating_add(len.0.max(1))), 100.0, Interpolation::Linear));
+    Param { value: ParamValue::Float(100.0), keyframes: kfs }
+}
+
+/// F10-C18d: move a text layer's character animation and reveal (laid out from the clip start)
+/// to start at `at`.
+fn start_typography(e: &mut EffectInstance, at: Tick) {
+    if at.0 <= 0 {
+        return;
+    }
+    for id in ["char_progress", "reveal_progress"] {
+        if let Some(p) = e.params.get_mut(id) {
+            let len = match (p.keyframes.first(), p.keyframes.last()) {
+                (Some(a), Some(b)) => Tick(b.time.0.saturating_sub(a.time.0)),
+                _ => continue,
+            };
+            *p = progress_param(at, len);
+        }
+    }
+}
+
+/// When something whose frame rectangle (before any roll) is `r` comes into the frame on a page
+/// that rolls or crawls with `roll` over `d`: the start of the clip if it is already in.
+fn comes_in(roll: &Roll, d: Tick, canvas: (u32, u32), content: [f64; 4], r: [f64; 4]) -> Tick {
+    let (w, h) = (f64::from(canvas.0), f64::from(canvas.1));
+    // past the edge it comes in at (the content moves one way, so this can be bisected)
+    let entered = |u: Tick| {
+        let (ox, oy) = cfa4_project::graphic_design::roll_offset(roll, u, d, canvas, content);
+        match roll.mode {
+            RollMode::Off => true,
+            RollMode::Roll => r[1] + oy < h,
+            RollMode::CrawlLeft => r[0] + ox < w,
+            RollMode::CrawlRight => r[2] + ox > 0.0,
+        }
+    };
+    let (mut lo, mut hi) = (0i64, d.0.max(0));
+    if entered(Tick::ZERO) || !entered(Tick(hi)) {
+        return Tick::ZERO;
+    }
+    for _ in 0..64 {
+        if hi - lo <= 1 {
+            break;
+        }
+        let mid = lo + (hi - lo) / 2;
+        if entered(Tick(mid)) { hi = mid } else { lo = mid }
+    }
+    Tick(hi)
 }
 
 fn finite_or(v: f64, d: f64) -> f64 {
@@ -1288,6 +1428,14 @@ fn lay_page(ctx: &mut Ctx<'_>, styling: &Styling, page: &Page, frame: Frame, ind
         }
     }
     block_tops.sort_by_key(|(r, _)| *r);
+    // where the page's content stands before any roll (as the renderer measures it), for when
+    // each text comes into the frame
+    let (frame_w, frame_h) = (frame.width, frame.height);
+    let content = pieces.iter().fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |c, p| {
+        let y = p.top + dy - p.b[1];
+        [c[0].min(p.x + p.b[0]), c[1].min(y + p.b[1]), c[2].max(p.x + p.b[2]), c[3].max(y + p.b[3])]
+    });
+    let content = if content.iter().all(|v| v.is_finite()) { content } else { [0.0; 4] };
     for p in pieces {
         let p_key = p.key;
         layer_rows.push(p.row);
@@ -1300,6 +1448,10 @@ fn lay_page(ctx: &mut Ctx<'_>, styling: &Styling, page: &Page, frame: Frame, ind
             pictures.push(PicturePlace { file, center: (p.x, y), size: (w, h), row, video, repeat, delay });
         } else if card {
             card_keys(&mut e, duration, delay, fade_in, fade_out, motion, (p.x, y));
+            start_typography(&mut e, delay);
+        } else if meta.roll.mode != RollMode::Off {
+            let r = [p.x + p.b[0], y + p.b[1], p.x + p.b[2], y + p.b[3]];
+            start_typography(&mut e, rate.snap_nearest(comes_in(&meta.roll, duration, (frame_w, frame_h), content, r)));
         }
         keys.push(p_key);
         layers.push(e);
@@ -1388,6 +1540,7 @@ pub fn layout(credits: &Credits, styling: &Styling, frame: Frame, measure: &dyn 
         inline: Vec::new(),
         unknown_inline: vec![],
         hooked_spines: vec![],
+        fd: frame.rate.frame_duration(),
     };
     let s = ctx.s;
     let mut inline: Vec<(String, CharStyle)> = Vec::new();

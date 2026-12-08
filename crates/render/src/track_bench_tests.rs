@@ -14,7 +14,7 @@
 use cfa4_geom::Vec2;
 use cfa4_project::TrackMethod;
 
-use crate::cftrack::CorrTracker;
+use crate::cftrack::{CorrTracker, Follow, Follower};
 use crate::track::{Gray, Prepared, track_step};
 
 const W: usize = 320;
@@ -58,9 +58,17 @@ struct Damage {
     noise: f64,
     /// Frames `[from, to)` during which a bar covers the right third of the object.
     occlude: Option<(usize, usize)>,
+    /// Frames `[from, to)` during which the object is not in the picture at all (hidden behind
+    /// something big): only the background is drawn.
+    hide: Option<(usize, usize)>,
+}
+
+fn nothing(_: Vec2) -> Option<f64> {
+    None
 }
 
 fn render(look: Look, pose: Pose, k: usize, dmg: Damage) -> Gray {
+    let look: Look = if dmg.hide.is_some_and(|(from, to)| (from..to).contains(&k)) { nothing } else { look };
     let (sn, cs) = pose.turn.sin_cos();
     let mut px = vec![0.0f32; W * H];
     for y in 0..H {
@@ -308,4 +316,89 @@ fn bench_frames_put_the_object_where_the_pose_says() {
     let c = (s.pose)(10).c;
     let inside = moved.px[c.y as usize * W + c.x as usize];
     assert!(inside > 0.4, "{inside}");
+}
+
+/// The correlation tracker through a [`Follower`] (the way the commands use it).
+fn run_follower(s: &Scenario, patience: usize) -> (Score, Follower) {
+    let f0 = render(s.look, (s.pose)(0), 0, s.dmg);
+    let mut f = Follower::new(CorrTracker::new(&f0, &circle((s.pose)(0).c, R), true).expect("tracker"), patience);
+    // where the object is, carried by the transforms the follower hands out
+    let mut probe = (s.pose)(0).c;
+    let mut errs = Vec::new();
+    for k in 1..s.frames {
+        match f.step(&render(s.look, (s.pose)(k), k, s.dmg)) {
+            Follow::Tracked { transform, .. } => {
+                probe = transform.apply(probe);
+                errs.push((probe - (s.pose)(k).c).length());
+            }
+            Follow::Coasting { .. } => {}
+            Follow::Lost => break,
+        }
+    }
+    (score(&errs, s.frames - 1), f)
+}
+
+fn hidden_scenario() -> Scenario {
+    // a steady walk, hidden completely for frames 8..16
+    Scenario {
+        name: "hidden object",
+        frames: 30,
+        look: textured,
+        pose: |k| at(Vec2::new(60.0 + 4.0 * k as f64, 130.0)),
+        dmg: Damage { hide: Some((8, 16)), ..Damage::default() },
+    }
+}
+
+/// Without patience a hidden object ends the track (as before); with it the follower waits where
+/// the object should be, finds it again, and the transforms it hands out still land on it.
+#[test]
+fn follower_finds_an_object_that_was_hidden_again() {
+    let s = hidden_scenario();
+    let (plain, f0) = run_follower(&s, 0);
+    assert!(plain.followed <= 8, "followed {} frames, the object is hidden from frame 8", plain.followed);
+    assert_eq!(f0.recovered, 0);
+    let (kept, f) = run_follower(&s, 12);
+    // 29 steps, 8 of them hidden: 21 tracked, one recovery
+    assert_eq!(kept.followed, 21, "{kept:?}");
+    assert_eq!(f.recovered, 1);
+    assert!(kept.max_err < 4.0, "worst error after recovery {:.2} px", kept.max_err);
+    println!(
+        "hidden object: patience 0 followed {}; patience 12 followed {}, mean {:.2}, max {:.2} px",
+        plain.followed, kept.followed, kept.mean_err, kept.max_err
+    );
+}
+
+/// An object that never comes back ends the track after the patience, not before and not never.
+#[test]
+fn follower_gives_up_after_its_patience() {
+    let s = Scenario { dmg: Damage { hide: Some((8, 30)), ..Damage::default() }, ..hidden_scenario() };
+    for patience in [0usize, 3, 7] {
+        let (r, f) = run_follower(&s, patience);
+        assert_eq!(f.recovered, 0);
+        assert!(r.followed <= 8, "patience {patience}: followed {}", r.followed);
+    }
+    // the safety bound on the patience parameter
+    let f0 = render(textured, at(Vec2::new(100.0, 100.0)), 0, Damage::default());
+    let big = Follower::new(CorrTracker::new(&f0, &circle(Vec2::new(100.0, 100.0), R), false).expect("tracker"), usize::MAX);
+    assert_eq!(big.patience(), crate::cftrack::MAX_PATIENCE);
+}
+
+/// Appearance tells a drift from a hold: the real object scores high, something else low.
+#[test]
+fn appearance_is_high_on_the_object_and_low_off_it() {
+    let at0 = at(Vec2::new(160.0, 130.0));
+    let f0 = render(textured, at0, 0, Damage::default());
+    let mut t = CorrTracker::new(&f0, &circle(at0.c, R), false).expect("tracker");
+    assert!(t.appearance(&f0) > 0.99, "{}", t.appearance(&f0));
+    // the same position with the object gone: the background there is nothing like it
+    let empty = render(nothing, at0, 0, Damage::default());
+    assert!(t.appearance(&empty) < crate::cftrack::DRIFT_NCC, "{}", t.appearance(&empty));
+    // a flat picture has no appearance at all
+    let flat = Gray::new(W, H, vec![0.5; W * H]);
+    assert_eq!(t.appearance(&flat), 0.0);
+    t.coast(Vec2::new(1e9, -1e9));
+    let c = t.center();
+    assert!(c.x <= W as f64 && c.y >= 0.0, "coasting stays inside the frame: {c:?}");
+    t.coast(Vec2::new(f64::NAN, 1.0));
+    assert_eq!(t.center(), c, "a non-finite move is ignored");
 }
