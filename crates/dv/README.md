@@ -108,7 +108,9 @@ frame of `frame_size()` bytes.
   blocks per sequence, VAUX source and source control packs (signal type, 50/60, 4:3 / 16:9),
   AAUX source pack and 16-bit 48 kHz PCM in the audio blocks (two channels; silence when no
   sound is given). `EncoderConfig::audio_samples` gives each frame's sample count (1920, or the
-  1600 / 1602 cycle of 525/60).
+  1600 / 1602 cycle of 525/60). `put_audio` and `put_timecode` write the sound and the time
+  code into a frame already encoded, for a writer that gets them after the pictures (the raw
+  `.dv` export of `cfa4-export`).
 - Written from the decoder's structure and the published DIF layout, reusing the crate's
   tables; no encoder source (libdv, FFmpeg) was read. `encode.rs` is GPL-3.0-or-later.
 - Speed: segments encode in parallel (feature `threads`).

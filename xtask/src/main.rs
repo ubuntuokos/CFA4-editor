@@ -173,6 +173,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("approval", 2),
     ("mi", 2),
     ("recipe", 2),
+    ("style", 2),
     ("ctx", 2),
     ("codecs", 2),
     ("keyframe", 2),
@@ -223,6 +224,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
     ("hrtf", "audio-dsp"),
+    ("recipe", "approval"),
     ("dcp-inspect", "dcp-validate"),
     ("vdb", "sandbox"),
     ("usd-probe", "sandbox"),

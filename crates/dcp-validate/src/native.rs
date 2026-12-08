@@ -47,6 +47,8 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_COMPOSITION,
     RDD52_PACKING_LIST,
     RDD52_ENCRYPTION,
+    RDD52_METADATA,
+    RDD52_MIC,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -194,6 +196,8 @@ impl Run<'_> {
             RDD52_COMPOSITION,
             RDD52_PACKING_LIST,
             RDD52_ENCRYPTION,
+            RDD52_METADATA,
+            RDD52_MIC,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -344,10 +348,10 @@ impl Run<'_> {
     /// the track files, and only one with `DCP.J2K.001` reads every frame.
     fn media(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM].iter().any(|r| profile.contains(r)) {
+        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM, RDD52_MIC].iter().any(|r| profile.contains(r)) {
             return;
         }
-        let rdd52 = (profile.contains(RDD52_PICTURE), profile.contains(RDD52_TLM));
+        let rdd52 = (profile.contains(RDD52_PICTURE), profile.contains(RDD52_TLM), profile.contains(RDD52_MIC));
         let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, self.control) else { return };
         if cpls.is_empty() {
             for r in [MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT] {
@@ -364,6 +368,9 @@ impl Run<'_> {
         }
         if let Some(r) = m.rdd52_tlm {
             self.rule(RDD52_TLM, r);
+        }
+        if let Some(r) = m.rdd52_mic {
+            self.rule(RDD52_MIC, r);
         }
     }
 
@@ -436,6 +443,9 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_ENCRYPTION) {
             self.rule(RDD52_ENCRYPTION, crate::rdd52::encryption(cpls));
+        }
+        if self.request.profile.contains(RDD52_METADATA) {
+            self.rule(RDD52_METADATA, crate::rdd52::metadata(cpls));
         }
     }
 

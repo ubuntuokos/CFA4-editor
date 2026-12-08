@@ -5748,3 +5748,10 @@ export.summary	Low	తక్కువ
 	Unidirectional B-frames	ఏకదిశ B-ఫ్రేమ్‌లు
 	High quality	అధిక నాణ్యత
 	Ultra high quality	అత్యధిక నాణ్యత
+	Headphone monitor	హెడ్‌ఫోన్ మానిటర్
+	Monitor	మానిటర్
+	Speakers (stereo)	స్పీకర్లు (స్టీరియో)
+	Headphones (binaural)	హెడ్‌ఫోన్లు (బైనారల్)
+	HRTF set (builtin or a .maudhrtf file)	HRTF సెట్ (అంతర్నిర్మిత లేదా .maudhrtf ఫైల్)
+	Room	గది
+	LFE level cut	LFE తగ్గింపు

@@ -80,6 +80,8 @@ struct Track {
     asset: Option<[u8; 16]>,
     /// Cryptographic key id, when encrypted.
     key: Option<[u8; 16]>,
+    /// The HMAC-SHA1 integrity codes are present (when encrypted).
+    mic: bool,
     warnings: Vec<String>,
     /// Picture size (stored) and frames as (offset, size).
     size: Option<(u32, u32)>,
@@ -111,6 +113,7 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
             duration: t.duration,
             asset,
             key: None,
+            mic: false,
             warnings: t.warnings,
             size: None,
             frames: Vec::new(),
@@ -135,6 +138,7 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
             duration: None,
             asset,
             key: None,
+            mic: false,
             warnings: f.warnings,
             size: None,
             frames: Vec::new(),
@@ -154,6 +158,7 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
         duration: t.duration,
         asset,
         key: t.encryption.as_ref().map(|e| e.key_id),
+        mic: t.encryption.as_ref().is_some_and(|e| e.mic),
         warnings: f.warnings.clone(),
         size: t.picture.as_ref().map(|p| (p.stored_width, p.stored_height)),
         frames: t.samples.iter().map(|s| (s.offset, s.size)).collect(),
@@ -206,6 +211,7 @@ pub(crate) struct Media {
     /// `DCP.RDD52.001` and `DCP.RDD52.002`; `None` when the profile does not have them.
     pub rdd52_pic: Option<(Vec<Finding>, String)>,
     pub rdd52_tlm: Option<(Vec<Finding>, String)>,
+    pub rdd52_mic: Option<(Vec<Finding>, String)>,
 }
 
 /// A picture track file to check frame by frame.
@@ -221,10 +227,12 @@ struct Picture<'a> {
 
 /// Checks the track files of `cpls`; `None` when cancelled.
 /// `rdd52` asks for the RDD 52 rules (`DCP.RDD52.001`, `DCP.RDD52.002`).
-pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: bool, rdd52: (bool, bool), control: &ValidationControl) -> Option<Media> {
+pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: bool, rdd52: (bool, bool, bool), control: &ValidationControl) -> Option<Media> {
     let mut mxf = Vec::new();
     let mut pic = Vec::new();
     let mut rdd52_pic = Vec::new();
+    let mut rdd52_mic: Vec<Finding> = Vec::new();
+    let mut mic_seen: Vec<Uuid> = Vec::new();
     let mut rdd52_files: Vec<(String, std::path::PathBuf, Vec<(u64, u32)>)> = Vec::new();
     let mut read: BTreeMap<Uuid, Result<Option<Track>, String>> = BTreeMap::new();
     let mut pictures: Vec<Picture<'_>> = Vec::new();
@@ -273,6 +281,11 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
             }
         };
         checked += 1;
+        if rdd52.2 && t.key.is_some() && !t.mic && matches!(t.essence, Essence::Picture | Essence::Sound) && !mic_seen.contains(&id) {
+            mic_seen.push(id);
+            let m = format!("'{file_path}' is encrypted without the HMAC-SHA1 message integrity code (RDD 52 10.1 requires the MIC)");
+            rdd52_mic.push(Finding::new(RDD52_MIC, Status::Fail, m).at(loc()));
+        }
         let mut fail = |m: String| mxf.push(Finding::new(MXF_TRACK_FILES, Status::Fail, m).at(u.at()));
         if !t.op_atom {
             fail(format!("'{file_path}' is not OP-Atom (ST 429-3)"));
@@ -378,6 +391,7 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
         pic: (pic, format!("{pictures_seen} picture track files in a cinema format")),
         rdd52_pic: rdd52.0.then(|| (rdd52_pic, format!("{pictures_seen} picture track files in an RDD 52 Table 1 format"))),
         rdd52_tlm,
+        rdd52_mic: rdd52.2.then(|| (rdd52_mic, "every encrypted picture and sound track file has its message integrity code".to_string())),
     })
 }
 

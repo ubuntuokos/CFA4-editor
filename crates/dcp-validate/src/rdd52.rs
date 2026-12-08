@@ -174,3 +174,19 @@ pub(crate) fn encryption(cpls: &[(String, Composition)]) -> (Vec<Finding>, Strin
     }
     (out, format!("{} compositions are encrypted completely or not at all", cpls.len()))
 }
+
+/// `DCP.RDD52.007` (section 8.6.1): the composition has a `CompositionMetadataAsset`. Its fields
+/// are not yet checked; the reader keeps only the element. (The standard says "the element", not
+/// one per reel, so one anywhere in the composition is enough.)
+pub(crate) fn metadata(cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        if !c.reels.iter().flat_map(|r| &r.assets).any(|a| a.kind == AssetKind::CompositionMetadata) {
+            out.push(
+                Finding::new(RDD52_METADATA, Status::Fail, "the composition has no CompositionMetadataAsset (RDD 52 8.6.1, ST 429-16)")
+                    .at(at(path, None, None, c.id)),
+            );
+        }
+    }
+    (out, format!("{} compositions have a CompositionMetadataAsset", cpls.len()))
+}

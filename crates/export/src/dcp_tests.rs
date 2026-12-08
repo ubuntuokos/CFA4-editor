@@ -341,7 +341,7 @@ fn two_k_flat_package() {
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
     assert_eq!((r.path.as_str(), r.frames), (dir.as_str(), 10));
-    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 5, "{:?}", r.extra_files);
     let total: u64 = r.extra_files.iter().map(|f| std::fs::metadata(f).unwrap().len()).sum();
     assert_eq!(r.bytes, total);
 
@@ -472,7 +472,7 @@ fn two_k_flat_package() {
         let name = Path::new(f).file_name().unwrap().to_string_lossy();
         assert!(am.contains(&format!("<Path>{name}</Path>")), "{name}");
     }
-    assert!(Path::new(&dir).join("VOLINDEX.xml").exists());
+    assert!(!Path::new(&dir).join("VOLINDEX.xml").exists(), "ST 429-9:2014 8: the volume index is not used");
     if Command::new("xmllint").arg("--version").output().is_ok() {
         for f in [&cpl_path, &pkl_path, &Path::new(&dir).join("ASSETMAP.xml").to_string_lossy().to_string()] {
             let out = Command::new("xmllint").args(["--noout", f]).output().unwrap();
@@ -529,7 +529,7 @@ fn four_k_scope_without_sound() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 5, "no sound file: {:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 4, "no sound file: {:?}", r.extra_files);
     let pic = std::fs::read(file(&dir, "j2c_")).unwrap();
     let mxf = cfa4_mxf::open(&pic).unwrap();
     assert_eq!(mxf.tracks[0].edit_rate, cfa4_mxf::Rational::new(24, 1));
@@ -566,7 +566,7 @@ fn sink_receives_every_file() {
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
     let got = got.lock().unwrap();
-    assert_eq!(got.len(), 6);
+    assert_eq!(got.len(), 5);
     assert!(got.iter().all(|(p, n)| p.starts_with("pkg") && *n > 0));
     assert_eq!(r.bytes, got.iter().map(|(_, n)| *n as u64).sum::<u64>());
     assert!(!Path::new("pkg").exists(), "nothing written to disk");
@@ -706,7 +706,7 @@ fn immersive_bed_package() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 7, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
     let (iab, pcm) = check_immersive_package(&dir, 6, 1920);
     let mi = cfa4_mxf::open(&iab).unwrap();
     for i in 0..6 {
@@ -1125,7 +1125,7 @@ fn subtitles_in_a_timed_text_track_file() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 7, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
     let sub_path = file(&dir, "sub_");
     let sub = std::fs::read(&sub_path).unwrap();
     assert!(cfa4_mxf::is_timed_text(&sub));
@@ -1307,7 +1307,7 @@ fn closed_text_in_its_own_track_file() {
             ..Default::default()
         };
         let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-        assert_eq!(r.extra_files.len(), 7, "{:?}: picture, sound, closed text, CPL, PKL, ASSETMAP, VOLINDEX", r.extra_files);
+        assert_eq!(r.extra_files.len(), 6, "{:?}: picture, sound, closed text, CPL, PKL, ASSETMAP (no VOLINDEX by default, SD-09)", r.extra_files);
         assert!(std::fs::read_dir(&dir).unwrap().all(|e| !e.unwrap().file_name().to_string_lossy().starts_with("sub_")), "no open subtitles");
         let cc = std::fs::read(file(&dir, "cc_")).unwrap();
         let tt = cfa4_mxf::open_timed_text(&cc).unwrap();
@@ -1321,5 +1321,32 @@ fn closed_text_in_its_own_track_file() {
         let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
         assert!(cpl.contains(&format!("<tt:{element} xmlns:tt=\"http://www.smpte-ra.org/schemas/429-12/2008/TT\">")), "{cpl}");
         assert!(!cpl.contains("<MainSubtitle>"), "{cpl}");
+    }
+}
+
+/// SD-09 (ST 429-9:2014 §8): no `VOLINDEX.xml` by default; `dcp_volindex` writes the legacy one
+/// (single volume, index 1) for older servers.
+#[test]
+fn volume_index_is_a_switch() {
+    let (p, seq, m) = project();
+    for (on, name) in [(false, "volindex-off"), (true, "volindex-on")] {
+        let dir = tmp(name);
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(3))),
+            dcp_volindex: on,
+            ..Default::default()
+        };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let vol = Path::new(&dir).join("VOLINDEX.xml");
+        assert_eq!(vol.exists(), on, "{name}");
+        assert_eq!(r.extra_files.iter().any(|f| f.ends_with("VOLINDEX.xml")), on, "{:?}", r.extra_files);
+        if on {
+            let x = std::fs::read_to_string(&vol).unwrap();
+            assert!(x.contains("<Index>1</Index>"), "{x}");
+        }
+        let am = std::fs::read_to_string(Path::new(&dir).join("ASSETMAP.xml")).unwrap();
+        assert!(am.contains("<VolumeCount>1</VolumeCount>"), "{am}");
     }
 }

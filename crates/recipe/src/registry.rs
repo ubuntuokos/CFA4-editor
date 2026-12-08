@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::artifact::{ApprovalStatus, ArtifactMeta};
+use crate::artifact::{ApprovalStatus, ArtifactMeta, RecipeUse};
 use crate::error::{ErrorClass, RecipeError};
 use crate::limits::*;
 use crate::parse::{content_hash, normalize, parse_recipe};

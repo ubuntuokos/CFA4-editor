@@ -1842,6 +1842,7 @@ dependencies = [
  "cfa4-scopes",
  "cfa4-smart-edit",
  "cfa4-speech",
+ "cfa4-style",
  "cfa4-surface-model",
  "cfa4-tasks",
  "cfa4-tcsync",
@@ -1884,6 +1885,7 @@ dependencies = [
  "cfa4-color",
  "cfa4-dnx",
  "cfa4-dsd",
+ "cfa4-dv",
  "cfa4-dvd",
  "cfa4-flac",
  "cfa4-frame",
@@ -2694,6 +2696,7 @@ dependencies = [
 name = "cfa4-recipe"
 version = "0.10.0"
 dependencies = [
+ "cfa4-approval",
  "cfa4-time",
  "serde",
  "serde_json",
@@ -2888,6 +2891,14 @@ dependencies = [
  "cfa4-obs",
  "rustix 1.1.6",
  "serde_json",
+]
+
+[[package]]
+name = "cfa4-style"
+version = "0.10.0"
+dependencies = [
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

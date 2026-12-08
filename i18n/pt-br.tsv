@@ -5754,3 +5754,10 @@
 	Unidirectional B-frames	Quadros B unidirecionais
 	High quality	Qualidade alta
 	Ultra high quality	Qualidade ultra alta
+	Headphone monitor	Monitor de fones de ouvido
+	Monitor	Monitor
+	Speakers (stereo)	Alto-falantes (estéreo)
+	Headphones (binaural)	Fones de ouvido (binaural)
+	HRTF set (builtin or a .maudhrtf file)	Conjunto HRTF (integrado ou um arquivo .maudhrtf)
+	Room	Sala
+	LFE level cut	Redução do LFE

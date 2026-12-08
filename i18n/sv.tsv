@@ -5746,3 +5746,10 @@ export.summary	Low	låg
 	Unidirectional B-frames	Enkelriktade B-bildrutor
 	High quality	Hög kvalitet
 	Ultra high quality	Ultrahög kvalitet
+	Headphone monitor	Hörlursmonitor
+	Monitor	Monitor
+	Speakers (stereo)	Högtalare (stereo)
+	Headphones (binaural)	Hörlurar (binaural)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-uppsättning (inbyggd eller en .maudhrtf-fil)
+	Room	Rum
+	LFE level cut	LFE-sänkning

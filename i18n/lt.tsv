@@ -5747,3 +5747,10 @@ export.summary	Low	žema
 	Unidirectional B-frames	Vienkrypčiai B kadrai
 	High quality	Aukšta kokybė
 	Ultra high quality	Itin aukšta kokybė
+	Headphone monitor	Ausinių monitorius
+	Monitor	Monitorius
+	Speakers (stereo)	Garsiakalbiai (stereo)
+	Headphones (binaural)	Ausinės (binaurinis)
+	HRTF set (builtin or a .maudhrtf file)	HRTF rinkinys (įmontuotas arba .maudhrtf failas)
+	Room	Patalpa
+	LFE level cut	LFE sumažinimas

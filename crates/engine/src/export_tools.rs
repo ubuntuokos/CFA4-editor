@@ -358,6 +358,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "cineformQuality") {
         settings.cineform_quality = v.to_string();
     }
+    if let Some(v) = str_p(p, "dvProfile") {
+        settings.dv_profile = v.to_string();
+    }
     if let Some(v) = str_p(p, "audioCodec") {
         settings.audio.codec = serde_json::from_value(json!(v)).map_err(|_| bad(cmd, "audioCodec: auto | aac | pcm | flac | opus | ac3 | mp2"))?;
     }
@@ -473,6 +476,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = str_p(p, "dcpClosedText") {
         let k = cfa4_export::DcpClosedText::from_name(v).ok_or_else(|| bad(cmd, "dcpClosedText: off | caption | subtitle"))?;
         settings.dcp_closed_text = k.id().to_string();
+    }
+    if let Some(v) = p.get("dcpVolindex") {
+        settings.dcp_volindex = v.as_bool().ok_or_else(|| bad(cmd, "dcpVolindex: true | false"))?;
     }
     if let Some(v) = p.get("dcpSubtitleDepth") {
         // a number from -100 to 100 (percent of the picture width), or null for none
@@ -1566,6 +1572,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dcpSubtitleLanguage": pr.settings.dcp_subtitle_language,
         "dcpSubtitleDepth": pr.settings.dcp_subtitle_depth,
         "dcpClosedText": pr.settings.dcp_closed_text,
+        "dcpVolindex": pr.settings.dcp_volindex,
         "imfTimedTextKind": pr.settings.imf_timed_text_kind,
     });
     if full {

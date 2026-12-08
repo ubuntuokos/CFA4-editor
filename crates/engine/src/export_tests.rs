@@ -392,11 +392,12 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
             continue;
         }
         if fmt == "dcp" {
-            // a folder: the track files, playlist, packing list, asset map and volume index
+            // a folder: the track files, playlist, packing list and asset map (no volume index:
+            // ST 429-9:2014 does not use it)
             assert_eq!(out, path, "{name}: the folder keeps its name");
             let files = files_in(Path::new(&out));
-            assert_eq!(files.len(), 6, "{name}: {files:?}");
-            assert!(files.contains(&"ASSETMAP.xml".to_string()) && files.contains(&"VOLINDEX.xml".to_string()), "{name}: {files:?}");
+            assert_eq!(files.len(), 5, "{name}: {files:?}");
+            assert!(files.contains(&"ASSETMAP.xml".to_string()) && !files.contains(&"VOLINDEX.xml".to_string()), "{name}: {files:?}");
             let pic = files.iter().find(|f| f.starts_with("j2c_")).unwrap();
             let snd = files.iter().find(|f| f.starts_with("pcm_")).unwrap();
             let size = match (settings["dcpResolution"].as_str(), settings["dcpAspect"].as_str()) {

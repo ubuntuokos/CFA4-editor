@@ -5747,3 +5747,10 @@ export.summary	Low	ниско
 	Unidirectional B-frames	Еднопосочни B-кадри
 	High quality	Високо качество
 	Ultra high quality	Ултрависоко качество
+	Headphone monitor	Мониторинг със слушалки
+	Monitor	Мониторинг
+	Speakers (stereo)	Колони (стерео)
+	Headphones (binaural)	Слушалки (бинаурално)
+	HRTF set (builtin or a .maudhrtf file)	HRTF набор (вграден или файл .maudhrtf)
+	Room	Помещение
+	LFE level cut	Намаляване на LFE

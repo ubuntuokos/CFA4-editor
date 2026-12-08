@@ -484,6 +484,9 @@ graph LR
 | `cfa4-export/dsd_out.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/dsd_out.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/dsd_out.rs` | `cfa4-time` | `TimeRange` |
+| `cfa4-export/dv_out.rs` | `cfa4-media` | `FrameRequest` |
+| `cfa4-export/dv_out.rs` | `cfa4-testkit` | `ffprobe_or_skip` |
+| `cfa4-export/dv_out.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `fields_to_frames`, `frames_to_fields` |
 | `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/imf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/job.rs` | `cfa4-color` | `WorkingSpace` |

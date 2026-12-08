@@ -5746,3 +5746,10 @@ export.summary	Low	matala
 	Unidirectional B-frames	Yksisuuntaiset B-kuvat
 	High quality	Korkea laatu
 	Ultra high quality	Erittäin korkea laatu
+	Headphone monitor	Kuulokevalvonta
+	Monitor	Valvonta
+	Speakers (stereo)	Kaiuttimet (stereo)
+	Headphones (binaural)	Kuulokkeet (binauraalinen)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-sarja (sisäänrakennettu tai .maudhrtf-tiedosto)
+	Room	Tila
+	LFE level cut	LFE-vaimennus

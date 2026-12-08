@@ -214,14 +214,30 @@ fn refused_applies_change_nothing() {
 }
 
 #[test]
-fn applying_twice_replaces_the_animation_not_adds_to_it() {
+fn applying_twice_needs_replace_and_then_replaces_not_adds() {
     let (mut s, _d) = library();
     let id = clips(&s, 1)[0];
-    for _ in 0..2 {
-        s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
-    }
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
+    let before = s.project.clone();
+    // J-1: the clip's own keyframes inside the recipe's range are protected
+    let e = s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap_err().to_string();
+    assert!(e.contains("replace"), "{e}");
+    assert_eq!(s.project, before, "a refused apply changes nothing");
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": true})).unwrap();
     assert_eq!(param(&s, id, "motion", "position").keyframes.len(), 2);
     assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 2);
+    assert!(s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": "yes"})).is_err());
+}
+
+#[test]
+fn keyframes_outside_the_recipe_range_stay() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    // the recipe covers 0..1 s of the clip; a key at 5 s is the user's own
+    let t0 = clip(&s, id).start;
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0 + 5 * SEC})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0})).unwrap();
+    assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 4, "the two ranges do not touch: both stay");
 }
 
 #[test]

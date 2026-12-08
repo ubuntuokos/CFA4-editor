@@ -203,6 +203,15 @@ pub struct AudioHardwarePrefs {
     /// Output Mapping: the device channels (0-based) the programme's left and right go to.
     pub map_left: u32,
     pub map_right: u32,
+    /// Headphone monitor (CFA4-BINAURAL-MONITOR-001, B-04): `speakers` (the stereo fold) or
+    /// `binaural` (virtual loudspeakers through an HRTF set, `audio.render` `monitor`).
+    pub monitor_mode: String,
+    /// The HRTF set: `builtin` (SADIE II KU100) or the path of a `.maudhrtf` file.
+    pub monitor_hrtf: String,
+    /// The headphone room, 0 (dry) to 100 %.
+    pub monitor_room: u32,
+    /// How far the LFE is turned down in the headphone monitor (dB, 0 to 30; the monitor's `lfe_db` is its negative).
+    pub monitor_lfe_cut_db: u32,
 }
 
 impl Default for AudioHardwarePrefs {
@@ -216,6 +225,10 @@ impl Default for AudioHardwarePrefs {
             force_document_rate: false,
             map_left: 0,
             map_right: 1,
+            monitor_mode: "speakers".into(),
+            monitor_hrtf: "builtin".into(),
+            monitor_room: 35,
+            monitor_lfe_cut_db: 10,
         }
     }
 }
@@ -1220,6 +1233,7 @@ pub const UI_SCALES: &[(&str, &str)] = &[
 pub const DARK_THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark")];
 pub const LIGHT_THEMES: &[(&str, &str)] = &[("light", "Light")];
 const MIXDOWN: &[(&str, &str)] = &[("front", "Front Only"), ("frontRear", "Front + Rear"), ("frontLfe", "Front + LFE"), ("frontRearLfe", "Front + Rear + LFE")];
+const MONITOR_MODES: &[(&str, &str)] = &[("speakers", "Speakers (stereo)"), ("binaural", "Headphones (binaural)")];
 const AUDITION: &[(&str, &str)] = &[("scratch", "Scratch disk location for Captured Audio"), ("nextToMedia", "Next to original media files")];
 const BUFFERS: &[(&str, &str)] = &[("64", "64"), ("128", "128"), ("256", "256"), ("512", "512"), ("1024", "1024"), ("2048", "2048"), ("4096", "4096")];
 const RATES: &[(&str, &str)] = &[("44100", "44100"), ("48000", "48000"), ("88200", "88200"), ("96000", "96000")];
@@ -1510,6 +1524,15 @@ static CATEGORIES: &[Category] = &[
                     f("audioHardware.mapLeft", "Left channel to device output", int(0.0, 63.0, ""), true),
                     f("audioHardware.mapRight", "Right channel to device output", int(0.0, 63.0, ""), true),
                     Row::Custom("outputMapping"),
+                ],
+            ),
+            Row::Group(
+                "Headphone monitor",
+                &[
+                    f("audioHardware.monitorMode", "Monitor", Kind::Choice(MONITOR_MODES), false),
+                    f("audioHardware.monitorHrtf", "HRTF set (builtin or a .maudhrtf file)", Kind::Text, false),
+                    f("audioHardware.monitorRoom", "Room", int(0.0, 100.0, "%"), false),
+                    f("audioHardware.monitorLfeCutDb", "LFE level cut", int(0.0, 30.0, "dB"), false),
                 ],
             ),
         ],

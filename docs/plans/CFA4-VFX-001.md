@@ -174,7 +174,7 @@ D-1 egy katalógus (a `G-xx` mátrix; a VFX-CATALOG-001 szűkül); D-2 egy kifej
 3. Az elágazási pont SHA az EC- és a Gaffer-donornál (a szülő története nem ellenőrzött; a VFX-0a és VFX-0b dokumentum jelzi).
 4. A WP-k indítása a render-terv megfelelő fázisai után, külön engedéllyel (`coordination.md` §2.10).
 
-**Lezárt:** a terv repóba vitele és jóváhagyása (X-2, PR #1531), a donor-pillanatkép (VFX-0a, PR #1538), az egyeztetési döntések D-1…D-9 (8a. fejezet).
+**Lezárt:** a terv repóba vitele és jóváhagyása (X-2), a donor-pillanatkép (VFX-0a, `CFA4-VFX-001-VFX-0A-DONOR-SNAPSHOT.md`), az egyeztetési döntések D-1…D-9 (8a. fejezet). A korábbi PR-számok (#1531, #1538, #1532, #1550) a megszűnt tárolóra vonatkoztak; a tartalmuk a `main`-en van (2026-12-07).
 
 ## 10. Mit nem állít ez a terv
 
