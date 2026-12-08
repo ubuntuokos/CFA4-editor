@@ -254,6 +254,9 @@ pub(crate) const GESTURE_TARGETED_COMMANDS: &[&str] = &[
     "view.zoomOut",
     "view.zoomToSequence",
     "audio.toggleScrubbing",
+    // MG10 [DÖNTÉS 3, t163u]: the Project panel item under the pointer opens in the Source
+    // Monitor (session state, no project change, no undo step)
+    "source.open",
 ];
 
 /// V-19 option C: bindable without a warning. They change the project but are undoable.
@@ -1025,11 +1028,29 @@ mod tests {
         for id in GESTURE_TARGETED_COMMANDS.iter().chain(GESTURE_FREE_COMMANDS) {
             assert!(gesture_command_allowed(id), "{id}");
         }
-        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (8, 5));
+        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (9, 5));
         for id in ["playback.toggle", "playhead.nextEdit", "window.panel.Effects"] {
             assert!(gesture_command_allowed(id), "{id}");
         }
         for id in ["file.save", "edit.undo", "clip.delete", "mediaBrowser.settings", "mediaBrowser", "view.zoomIn.x", "effects.setParam", ""] {
+            assert!(!gesture_command_allowed(id), "{id}");
+        }
+        // MG10 [DÖNTÉS 4, 6, t163u]: source.open only; the project-changing Project panel commands,
+        // sequence.open, file.reveal and project.select stay refused
+        assert!(gesture_command_allowed("source.open"));
+        for id in [
+            "project.delete",
+            "project.moveToBin",
+            "file.newSequence",
+            "clip.rename",
+            "project.renameBin",
+            "project.matteColor",
+            "project.setMarks",
+            "sequence.open",
+            "file.reveal",
+            "project.select",
+            "source.close",
+        ] {
             assert!(!gesture_command_allowed(id), "{id}");
         }
         assert_eq!(GESTURE_COMMAND_REFUSAL, "command is not playback, playhead, window or a V-19 gesture command");

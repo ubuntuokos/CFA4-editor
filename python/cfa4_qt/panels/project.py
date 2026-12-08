@@ -2737,6 +2737,14 @@ class ProjectPanel(QWidget):
         item("newBinFromSelection", N_("New Bin From Selection"), lambda: self.command.emit("file.newBinFromSelection", {}), bool(view.selected_items()))
         item("newSearchBin", N_("New Search Bin"), lambda: self.invoke.emit("file.newSearchBin"))
         item("newProjectShortcut", N_("New Project Shortcut"), None, False)
+        # MG10 [DÖNTÉS 5, t163u] (AC-17): source.open, a V-19 gesture command, has this menu item
+        # and the Project-scoped default Shift+O (the Premiere table); the key is a hint only, as in the Media
+        # Browser's menu (Shift+O is Go to Out everywhere else)
+        picked = view.selected_items()
+        opener = m.addAction(tr(N_("Open in Source Monitor")) + "\tShift+O")
+        opener.setObjectName("project.menu.openInSource")
+        opener.setEnabled(bool(picked))
+        opener.triggered.connect(lambda _c=False, ids=picked: self.command.emit("source.open", {"item": ids[0]}) if ids else None)
         item("rename", N_("Rename"), lambda: view.rename(), has_sel)
         item("delete", N_("Delete"), lambda: self.clear(view), has_sel)
         m.addSeparator()

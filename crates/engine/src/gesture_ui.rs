@@ -2959,6 +2959,9 @@ pub(crate) const NOTHING_TO_JUMP: &str = "Nothing to jump to under the pointer";
 /// MG9 [DÖNTÉS 6, 11, t159u]: `effects.apply` without an `effect` and no catalog effect under the
 /// pointer.
 pub(crate) const NO_EFFECT: &str = "No effect under the pointer";
+/// MG10 [DÖNTÉS 8, t163u]: `source.open` without an `item` (or `clip`) and no project item under
+/// the pointer (nothing there, a bin, empty space, or the item is gone).
+pub(crate) const NO_PROJECT_ITEM: &str = "No project item under the pointer";
 /// MG8: the feedback status of a gesture that ran nothing because its target is missing.
 pub(crate) const NO_TARGET: &str = "noTarget";
 /// MG8 [DÖNTÉS 4, t155u]: limits of a keyframe target (R2.4).
@@ -2983,6 +2986,11 @@ const PLAYHEAD_POSITION: [&str; 4] = ["time", "frame", "seconds", "timecode"];
 /// menu. `effects.apply` without an `effect` and without a known effect under the pointer is
 /// `Err(NO_EFFECT)`, except over a clip or a key on a clip, which keep their MG5 / MG8 behaviour
 /// (the clip is filled and the command reports what it lacks).
+///
+/// MG10 [DÖNTÉS 2, 3, 8, t163u]: a project item (`projectItem`, a Project panel row or card)
+/// fills `source.open`'s `item`, when the binding names neither an `item` nor a `clip`; without a
+/// project item that is there it is `Err(NO_PROJECT_ITEM)`. `playhead.set` over a project item has
+/// no time (`Err(NOTHING_TO_JUMP)`).
 pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std::result::Result<Value, &'static str> {
     let kind = target.get("kind").and_then(Value::as_str).unwrap_or("");
     if command == "playhead.set" {
@@ -2999,6 +3007,13 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std
             ("keyframe" | "trackKeyframe", None) => Err(NO_KEYFRAME),
             _ => Err(NOTHING_TO_JUMP),
         };
+    }
+    if command == "source.open" && params.get("item").is_none() && params.get("clip").is_none() {
+        if kind == "projectItem" && target.get("known").and_then(Value::as_bool) == Some(true) {
+            let Some(item) = target.get("item").cloned() else { return Err(NO_PROJECT_ITEM) };
+            return Ok(fill_param(params, "item", item));
+        }
+        return Err(NO_PROJECT_ITEM);
     }
     if command == "effects.apply" && params.get("effect").is_none() {
         match kind {
@@ -3099,12 +3114,18 @@ fn read_target(value: Option<&Value>) -> Result<Value> {
             let effect = target_id(value.get("effect").and_then(Value::as_str).ok_or_else(|| bad("an effect target needs effect"))?, "effect")?;
             Ok(json!({"kind": "effect", "effect": effect}))
         }
-        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption or effect")),
+        // MG10 [DÖNTÉS 2, t163u]: a Project panel item by its id
+        Some("projectItem") => {
+            only_target_fields(value, &["kind", "item"])?;
+            let item = value.get("item").and_then(Value::as_u64).ok_or_else(|| bad("a project item target needs item"))?;
+            Ok(json!({"kind": "projectItem", "item": item}))
+        }
+        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect or projectItem")),
     }
 }
 
 /// MG8 [DÖNTÉS 4, t155u]: an unknown field in a keyframe target is an error (MG9: in a transition,
-/// caption or effect target too).
+/// caption or effect target too; MG10: in a project item target).
 fn only_target_fields(value: &Value, allowed: &[&str]) -> Result<()> {
     let obj = value.as_object().ok_or_else(|| bad("a target is an object"))?;
     if obj.keys().any(|key| !allowed.contains(&key.as_str())) {
@@ -3140,6 +3161,9 @@ fn target_time(value: &Value, key: &str) -> Result<i64> {
 /// MG9 [DÖNTÉS 3, 4, 5, t159u]: a transition, a caption and a timeline clip get their timeline
 /// start as `at` (`null` when the object is gone); a catalog effect gets `known` (whether the
 /// catalog has that id).
+///
+/// MG10 [DÖNTÉS 2, t163u]: a project item gets `known` (whether the project has that item; a bin
+/// id or a deleted item is not one).
 fn resolve_target(s: &Session, mut target: Value) -> Value {
     let at = match target.get("kind").and_then(Value::as_str) {
         Some("keyframe") => keyframe_time(s, &target),
@@ -3149,6 +3173,13 @@ fn resolve_target(s: &Session, mut target: Value) -> Value {
         Some("timelineClip") => clip_start(s, &target),
         Some("effect") => {
             let known = target.get("effect").and_then(Value::as_str).is_some_and(|id| cfa4_project::find_effect(id).is_some());
+            if let Some(obj) = target.as_object_mut() {
+                obj.insert("known".into(), json!(known));
+            }
+            return target;
+        }
+        Some("projectItem") => {
+            let known = target.get("item").and_then(Value::as_u64).is_some_and(|id| s.project.item(cfa4_project::ItemId(id)).is_some());
             if let Some(obj) = target.as_object_mut() {
                 obj.insert("known".into(), json!(known));
             }
@@ -3737,7 +3768,8 @@ mod tests {
         assert_eq!(view["profiles"][1]["context"], "MediaBrowser");
         assert_eq!(view["profiles"][1]["panel"], "Media Browser");
         assert!(view["profiles"][1]["commands"].as_array().unwrap().iter().any(|row| row == "mediaBrowser.navigate"));
-        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 8);
+        // MG10 [DÖNTÉS 3, t163u]: `source.open` joined the targeted list (8 → 9)
+        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
         assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
         let contexts: Vec<&str> = view["profiles"].as_array().unwrap().iter().filter_map(|row| row["context"].as_str()).collect();
         assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio"]);
@@ -5243,6 +5275,10 @@ mod mg7_tests {
     }
 }
 
+/// MG10 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, F1): the Project panel item target.
+#[cfg(test)]
+#[path = "gesture_ui_mg10_tests.rs"]
+mod mg10_tests;
 /// MG9 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, F1): transition, caption and catalog
 /// effect targets, in their own file (plan 5.2/6: no existing code is moved).
 #[cfg(test)]
@@ -5562,7 +5598,8 @@ mod mg8_tests {
             assert!(s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": command, "context": "Effects"})).is_err(), "{command}");
         }
         assert!(gesture_command_allowed("playhead.set"));
-        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (8, 5));
+        // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9); the free list is the same
+        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
         // the editor offers `playhead.set` where a key can be under the pointer
         let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
         let offered = |context: &str, command: &str| {

@@ -5792,3 +5792,5 @@ export.summary	Low	低
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
 	Nothing to jump to under the pointer	指標下沒有可跳轉的對象
 	No effect under the pointer	指標下沒有效果
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	指標下沒有專案項目

@@ -5800,3 +5800,5 @@
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
 	Nothing to jump to under the pointer	No hay nada a lo que saltar bajo el puntero
 	No effect under the pointer	No hay ningún efecto bajo el puntero
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	No hay ningún elemento del proyecto bajo el puntero

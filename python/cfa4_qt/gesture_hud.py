@@ -43,6 +43,8 @@ HUD_ERRORS = (
     N_("No keyframe under the pointer"),
     N_("Nothing to jump to under the pointer"),
     N_("No effect under the pointer"),
+    # MG10 [DÖNTÉS 8, t163u]: a bound source.open and no project item under the pointer
+    N_("No project item under the pointer"),
 )
 
 

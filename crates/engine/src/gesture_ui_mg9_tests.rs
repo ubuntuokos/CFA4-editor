@@ -233,7 +233,8 @@ fn hostile_object_targets_are_refused() {
         json!({"kind": "effect", "effect": 3}),
         json!({"kind": "effect", "effect": "tint", "known": true}),
         json!({"kind": "effect", "effect": "tint", "clips": [1]}),
-        json!({"kind": "projectItem", "item": 1}),
+        // MG10 [DÖNTÉS 2, t163u]: `projectItem` is a target kind now (gesture_ui_mg10_tests)
+        json!({"kind": "projectObject", "item": 1}),
         json!({"kind": "title", "clip": 1}),
     ];
     for target in hostile {
@@ -340,7 +341,7 @@ fn object_targets_do_not_change_the_project() {
         "captions.delete",
         "captions.goTo",
         "transitions.inspect",
-        "source.open",
+        // MG10 [DÖNTÉS 3, t163u]: `source.open` became a V-19 command (gesture_ui_mg10_tests)
         "project.select",
     ] {
         assert!(!gesture_command_allowed(command), "{command}");
@@ -349,7 +350,8 @@ fn object_targets_do_not_change_the_project() {
             "{command}"
         );
     }
-    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (8, 5));
+    // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9); the free list is the same
+    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
 }
 
 #[test]

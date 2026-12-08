@@ -11,6 +11,7 @@
 - 2026-12-07 — első változat (tervezet). Előző változat nem volt.
 - 2026-12-07 06:42 — t163u, szó szerint: „a tervet jóváhagyom véglegesitsd kezdheted”. Ez a 14 pont elfogadása is: a 14 javaslati tétel a helyén [DÖNTÉS n, t163u] döntések (mentve előtte: `MG10-TERV.v2-before-dontesek.md`), a szöveg a döntött viselkedésre igazítva, az alternatívák „elvetett alternatíva” jelöléssel; új döntésfejezet a végére nem került.
 - 2026-12-07 06:42 — a terv jóváhagyva (t163u; mentve előtte: `MG10-TERV.v3-dontesek.md`). Az állapotsor és a forráslista a jóváhagyott állapotra frissítve; a technikai tartalom nem változott.
+- 2026-12-07 — F0 pusholva: `cursor/gesture-mg10-f0` @ `7f20a9b41` (alap: `cursor/gesture-mg9-f4` `68ee2460f`), PR #273, `mg10-f0.bundle` (verify: okay). A repóbeli másolat a v4 jóváhagyott változattal bájtra azonos.
 
 ## 1. Cél, és miért ez a következő lépés
 
