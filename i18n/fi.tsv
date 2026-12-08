@@ -5070,6 +5070,7 @@ export.summary	Low	matala
 	Hardware decode	Laitteistopurku
 	Hardware decoder: {name}	Laitteistopurkain: {name}
 	Hardware only	Vain laitteisto
+	FFmpeg backend	FFmpeg-taustaosa
 	Local AI	Paikallinen tekoäly
 	Local AI (speech, voices)	Paikallinen tekoäly (puhe, äänet)
 	Media & Playback	Media ja toisto

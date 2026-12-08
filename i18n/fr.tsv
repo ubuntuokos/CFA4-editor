@@ -5073,6 +5073,7 @@
 	Hardware decode	Décodage matériel
 	Hardware decoder: {name}	Décodeur matériel : {name}
 	Hardware only	Matériel uniquement
+	FFmpeg backend	Moteur FFmpeg
 	Local AI	IA locale
 	Local AI (speech, voices)	IA locale (parole, voix)
 	Media & Playback	Médias et lecture

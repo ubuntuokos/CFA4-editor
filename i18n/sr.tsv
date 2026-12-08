@@ -5068,6 +5068,7 @@ export.summary	Low	низак
 	Hardware decode	Хардверско декодирање
 	Hardware decoder: {name}	Хардверски декодер: {name}
 	Hardware only	Само хардверски
+	FFmpeg backend	FFmpeg позадина
 	Local AI	Локална ВИ
 	Local AI (speech, voices)	Локална ВИ (говор, гласови)
 	Media & Playback	Медији и репродукција

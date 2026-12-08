@@ -5062,6 +5062,7 @@
 	Hardware decode	하드웨어 디코딩
 	Hardware decoder: {name}	하드웨어 디코더: {name}
 	Hardware only	하드웨어 전용
+	FFmpeg backend	FFmpeg 백엔드
 	Local AI	로컬 AI
 	Local AI (speech, voices)	로컬 AI (음성, 목소리)
 	Media & Playback	미디어 및 재생

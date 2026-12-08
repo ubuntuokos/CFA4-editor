@@ -5070,6 +5070,7 @@ export.summary	Low	nizak
 	Hardware decode	Hardversko dekodiranje
 	Hardware decoder: {name}	Hardverski dekoder: {name}
 	Hardware only	Samo hardverski
+	FFmpeg backend	FFmpeg pozadina
 	Local AI	Lokalna VI
 	Local AI (speech, voices)	Lokalna VI (govor, glasovi)
 	Media & Playback	Mediji i reprodukcija

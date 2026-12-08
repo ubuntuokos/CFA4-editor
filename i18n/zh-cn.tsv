@@ -5066,6 +5066,7 @@
 	Hardware decode	硬件解码
 	Hardware decoder: {name}	硬件解码器：{name}
 	Hardware only	仅硬件
+	FFmpeg backend	FFmpeg 后端
 	Local AI	本地 AI
 	Local AI (speech, voices)	本地 AI（语音识别、语音合成）
 	Media & Playback	媒体与播放

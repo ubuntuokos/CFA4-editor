@@ -5124,6 +5124,7 @@ export.summary	Low	alacsony
 	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Hardveres dekóder: nincs ({reason}). A H.264 és a HEVC hardveres dekódolásához telepítsd a GPU gyártójának meghajtóját (NVIDIA: a saját meghajtója; AMD / Intel: a VA-API meghajtó).
 	Hardware decoder: {name}	Hardveres dekóder: {name}
 	Hardware only	Csak hardveresen
+	FFmpeg backend	FFmpeg-háttér
 	Local AI	Helyi MI
 	Local AI (speech, voices)	Helyi MI (beszéd, hangok)
 	Media & Playback	Média és lejátszás

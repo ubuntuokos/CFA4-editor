@@ -5070,6 +5070,7 @@ export.summary	Low	lav
 	Hardware decode	Hardwareafkodning
 	Hardware decoder: {name}	Hardwareafkoder: {name}
 	Hardware only	Kun hardware
+	FFmpeg backend	FFmpeg-backend
 	Local AI	Lokal AI
 	Local AI (speech, voices)	Lokal AI (tale, stemmer)
 	Media & Playback	Medier og afspilning

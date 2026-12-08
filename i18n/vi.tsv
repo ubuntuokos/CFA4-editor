@@ -5068,6 +5068,7 @@ export.summary	Low	thấp
 	Hardware decode	Giải mã phần cứng
 	Hardware decoder: {name}	Bộ giải mã phần cứng: {name}
 	Hardware only	Chỉ phần cứng
+	FFmpeg backend	Phần nền FFmpeg
 	Local AI	AI cục bộ
 	Local AI (speech, voices)	AI cục bộ (giọng nói, lời đọc)
 	Media & Playback	Phương tiện và phát lại

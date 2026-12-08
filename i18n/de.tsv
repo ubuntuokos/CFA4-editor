@@ -5075,6 +5075,7 @@
 	Hardware decode	Hardware-Dekodierung
 	Hardware decoder: {name}	Hardware-Decoder: {name}
 	Hardware only	Nur Hardware
+	FFmpeg backend	FFmpeg-Backend
 	Local AI	Lokale KI
 	Local AI (speech, voices)	Lokale KI (Sprache, Stimmen)
 	Media & Playback	Medien und Wiedergabe

@@ -5071,6 +5071,7 @@ export.summary	Low	ниско
 	Hardware decode	Хардуерно декодиране
 	Hardware decoder: {name}	Хардуерен декодер: {name}
 	Hardware only	Само хардуерно
+	FFmpeg backend	Модул FFmpeg
 	Local AI	Локален ИИ
 	Local AI (speech, voices)	Локален ИИ (реч, гласове)
 	Media & Playback	Медия и възпроизвеждане

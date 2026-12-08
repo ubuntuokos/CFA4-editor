@@ -5076,6 +5076,7 @@
 	Hardware decode	Dekode perangkat keras
 	Hardware decoder: {name}	Dekoder perangkat keras: {name}
 	Hardware only	Hanya perangkat keras
+	FFmpeg backend	Backend FFmpeg
 	Local AI	AI lokal
 	Local AI (speech, voices)	AI lokal (ucapan, suara)
 	Media & Playback	Media dan pemutaran

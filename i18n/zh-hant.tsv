@@ -5067,6 +5067,7 @@ export.summary	Low	低
 	Hardware decode	硬體解碼
 	Hardware decoder: {name}	硬體解碼器：{name}
 	Hardware only	僅硬體
+	FFmpeg backend	FFmpeg 後端
 	Local AI	本機 AI
 	Local AI (speech, voices)	本機 AI（語音辨識、語音合成）
 	Media & Playback	媒體與播放

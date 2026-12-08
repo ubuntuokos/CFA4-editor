@@ -79,6 +79,7 @@ CODECS = {
         {"codec": "H.264", "kind": "video", "decode": "software", "decodeNote": "10-bit 4:2:2 in hardware only",
          "hardwareDecode": None, "encode": "software", "exportFormat": "MP4 (H.264)"},
         {"codec": "HEVC", "kind": "video", "decode": "software", "hardwareDecode": None, "encode": "none"},
+        {"codec": "Rhetorex ADPCM", "kind": "audio", "decode": "ffmpeg", "decodeNote": "in WAV files", "encode": "none"},
     ],
 }
 
@@ -171,6 +172,7 @@ def test_reports_parse_odd_answers() -> None:
     c = Codecs.parse(CODECS)
     assert c.hardware_decoder.name is None and c.gstreamer.name is None and c.gstreamer_compiled_in
     assert c.rows[1].decode_note == "" and c.rows[1].export_format is None
+    assert c.rows[2].decode == "ffmpeg"
     bad: Any
     for bad in (None, [], {"inventory": []}):
         with pytest.raises(ReportError):
@@ -246,7 +248,9 @@ def test_decoding_page_edits_the_playback_keys_and_shows_this_machine(app: Any) 
     assert "VA-API" in find(d, QtWidgets.QLabel, "settings.codecs.hardwareDecoder").text()
     assert "not available" in find(d, QtWidgets.QLabel, "settings.codecs.gstreamer").text()
     table = find(d, QtWidgets.QTableWidget, "settings.codecs.table")
-    assert table.rowCount() == 2 and table.item(0, 0).text() == "H.264" and table.item(0, 1).text() == "Software"
+    assert table.rowCount() == 3 and table.item(0, 0).text() == "H.264" and table.item(0, 1).text() == "Software"
+    # a format only the FFmpeg backend opens says so
+    assert table.item(2, 1).text() == "FFmpeg backend"
     assert table.item(0, 3).toolTip() == "Export ▸ MP4 (H.264)" and table.item(1, 3).text() == "—"
     combo.setCurrentIndex(combo.findData("off"))
     find(d, QtWidgets.QPushButton, "settings.ok").click()

@@ -5071,6 +5071,7 @@ export.summary	Low	nizka
 	Hardware decode	Strojno dekodiranje
 	Hardware decoder: {name}	Strojni dekodirnik: {name}
 	Hardware only	Samo strojno
+	FFmpeg backend	Zaledje FFmpeg
 	Local AI	Lokalna UI
 	Local AI (speech, voices)	Lokalna UI (govor, glasovi)
 	Media & Playback	Mediji in predvajanje

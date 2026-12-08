@@ -5047,6 +5047,7 @@
 	Hardware decode	Аппаратное декодирование
 	Hardware decoder: {name}	Аппаратный декодер: {name}
 	Hardware only	Только аппаратно
+	FFmpeg backend	Модуль FFmpeg
 	Local AI	Локальный ИИ
 	Local AI (speech, voices)	Локальный ИИ (речь, голоса)
 	Media & Playback	Медиа и воспроизведение

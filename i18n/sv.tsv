@@ -5070,6 +5070,7 @@ export.summary	Low	låg
 	Hardware decode	Maskinvaruavkodning
 	Hardware decoder: {name}	Maskinvaruavkodare: {name}
 	Hardware only	Endast maskinvara
+	FFmpeg backend	FFmpeg-motor
 	Local AI	Lokal AI
 	Local AI (speech, voices)	Lokal AI (tal, röster)
 	Media & Playback	Media och uppspelning
