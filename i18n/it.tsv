@@ -5796,9 +5796,11 @@
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Nessun elemento del progetto sotto il puntatore
 	Quick Clip	Clip rapida
+	QuickClip	Clip rapida
+	Open in Quick Clip	Apri in Clip rapida
 	Open in Quick Mode	Apri in modalità rapida
 	Open in Full Editor	Apri nell'editor completo
-	Drag video files here, or click Open…	Trascina qui i file video o fai clic su Apri…
+	Drag video files here, or click Open	Trascina qui i file video o fai clic su Apri
 	Cut at Playhead	Taglia alla testina
 	Move Earlier	Sposta prima
 	Move Later	Sposta dopo

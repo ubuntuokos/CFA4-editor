@@ -5794,9 +5794,11 @@
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	指针下没有项目条目
 	Quick Clip	快速剪辑
+	QuickClip	快速剪辑
+	Open in Quick Clip	在快速剪辑中打开
 	Open in Quick Mode	在快速模式中打开
 	Open in Full Editor	在完整编辑器中打开
-	Drag video files here, or click Open…	将视频文件拖到此处，或点击“打开…”
+	Drag video files here, or click Open	将视频文件拖到此处，或点击“打开…”
 	Cut at Playhead	在播放头处剪切
 	Move Earlier	前移
 	Move Later	后移

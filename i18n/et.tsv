@@ -5798,9 +5798,11 @@ export.summary	Low	madal
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Kursori all pole projekti üksust
 	Quick Clip	Kiirklipp
+	QuickClip	Kiirklipp
+	Open in Quick Clip	Ava Kiirklipis
 	Open in Quick Mode	Ava kiirrežiimis
 	Open in Full Editor	Ava täisredaktoris
-	Drag video files here, or click Open…	Lohista videofailid siia või klõpsa Ava…
+	Drag video files here, or click Open	Lohista videofailid siia või klõpsa Ava
 	Cut at Playhead	Lõika esituspea kohalt
 	Move Earlier	Liiguta varasemaks
 	Move Later	Liiguta hilisemaks

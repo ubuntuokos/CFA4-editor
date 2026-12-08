@@ -117,7 +117,7 @@ class QuickClipWindow(QWidget):
         self.preview.setObjectName("quickClip.preview")
         self.preview_layout = QVBoxLayout(self.preview)
         self.preview_layout.setContentsMargins(0, 0, 0, 0)
-        self.drop_hint = QLabel(tr("Drag video files here, or click Open…"), self.preview)
+        self.drop_hint = QLabel(tr("Drag video files here, or click Open"), self.preview)
         self.drop_hint.setObjectName("quickClip.dropHint")
         self.drop_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.drop_hint.setWordWrap(True)

@@ -5796,9 +5796,11 @@ export.summary	Low	низак
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Испод показивача нема ставке пројекта
 	Quick Clip	Брзи клип
+	QuickClip	Брзи клип
+	Open in Quick Clip	Отвори у Брзом клипу
 	Open in Quick Mode	Отвори у брзом режиму
 	Open in Full Editor	Отвори у пуном уређивачу
-	Drag video files here, or click Open…	Превуците видео-датотеке овде или кликните Отвори…
+	Drag video files here, or click Open	Превуците видео-датотеке овде или кликните Отвори
 	Cut at Playhead	Сеци код главе репродукције
 	Move Earlier	Помери раније
 	Move Later	Помери касније

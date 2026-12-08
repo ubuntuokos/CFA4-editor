@@ -5805,9 +5805,11 @@
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	ポインターの下にプロジェクト項目がありません
 	Quick Clip	クイッククリップ
+	QuickClip	クイッククリップ
+	Open in Quick Clip	クイッククリップで開く
 	Open in Quick Mode	クイックモードで開く
 	Open in Full Editor	フルエディターで開く
-	Drag video files here, or click Open…	ビデオファイルをここにドラッグするか、「開く…」をクリック
+	Drag video files here, or click Open	ビデオファイルをここにドラッグするか、「開く…」をクリック
 	Cut at Playhead	再生ヘッドでカット
 	Move Earlier	前へ移動
 	Move Later	後ろへ移動

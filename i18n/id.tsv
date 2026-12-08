@@ -5804,9 +5804,11 @@
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Tidak ada item proyek di bawah penunjuk
 	Quick Clip	Klip cepat
+	QuickClip	Klip cepat
+	Open in Quick Clip	Buka di Klip cepat
 	Open in Quick Mode	Buka dalam mode cepat
 	Open in Full Editor	Buka di editor lengkap
-	Drag video files here, or click Open…	Seret file video ke sini, atau klik Buka…
+	Drag video files here, or click Open	Seret file video ke sini, atau klik Buka
 	Cut at Playhead	Potong di playhead
 	Move Earlier	Pindah lebih awal
 	Move Later	Pindah lebih akhir

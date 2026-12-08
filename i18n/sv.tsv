@@ -5798,9 +5798,11 @@ export.summary	Low	låg
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Inget projektobjekt under pekaren
 	Quick Clip	Snabbklipp
+	QuickClip	Snabbklipp
+	Open in Quick Clip	Öppna i Snabbklipp
 	Open in Quick Mode	Öppna i snabbläge
 	Open in Full Editor	Öppna i hela redigeraren
-	Drag video files here, or click Open…	Dra videofiler hit eller klicka på Öppna…
+	Drag video files here, or click Open	Dra videofiler hit eller klicka på Öppna
 	Cut at Playhead	Klipp vid uppspelningshuvudet
 	Move Earlier	Flytta tidigare
 	Move Later	Flytta senare

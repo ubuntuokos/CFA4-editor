@@ -5800,9 +5800,11 @@ export.summary	Low	తక్కువ
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	పాయింటర్ కింద ప్రాజెక్ట్ అంశం లేదు
 	Quick Clip	త్వరిత క్లిప్
+	QuickClip	త్వరిత క్లిప్
+	Open in Quick Clip	త్వరిత క్లిప్‌లో తెరువు
 	Open in Quick Mode	త్వరిత మోడ్‌లో తెరువు
 	Open in Full Editor	పూర్తి ఎడిటర్‌లో తెరువు
-	Drag video files here, or click Open…	వీడియో ఫైళ్లను ఇక్కడికి లాగండి, లేదా తెరువు… నొక్కండి
+	Drag video files here, or click Open	వీడియో ఫైళ్లను ఇక్కడికి లాగండి, లేదా తెరువు… నొక్కండి
 	Cut at Playhead	ప్లేహెడ్ వద్ద కత్తిరించు
 	Move Earlier	ముందుకు జరుపు
 	Move Later	వెనక్కి జరుపు

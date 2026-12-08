@@ -5796,9 +5796,11 @@ export.summary	Low	laag
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Geen projectitem onder de aanwijzer
 	Quick Clip	Snelle clip
+	QuickClip	Snelle clip
+	Open in Quick Clip	Openen in Snelle clip
 	Open in Quick Mode	Openen in snelle modus
 	Open in Full Editor	Openen in de volledige editor
-	Drag video files here, or click Open…	Sleep videobestanden hierheen of klik op Openen…
+	Drag video files here, or click Open	Sleep videobestanden hierheen of klik op Openen
 	Cut at Playhead	Knippen bij afspeelkop
 	Move Earlier	Naar voren
 	Move Later	Naar achteren
