@@ -125,10 +125,21 @@ fn ffmpeg_encode(ff: &Path, src: &Frame, profile: Profile, raw: &Path, apv: &Pat
         let again = encode_command(ff, src, profile, raw, apv, "verbose").output().expect("run ffmpeg");
         let log = String::from_utf8_lossy(&again.stderr);
         let tail: Vec<&str> = log.lines().rev().take(40).collect::<Vec<_>>().into_iter().rev().collect();
+        // Which driver settings avoid the failure (diagnostic, CFA4-FFMPEG-9.1-001 F2b CI crash).
+        let probes: Vec<String> = [("LP_NATIVE_VECTOR_WIDTH", "128"), ("LP_NUM_THREADS", "0"), ("LP_PERF", "no_filter_hacks")]
+            .iter()
+            .map(|(k, v)| {
+                let st = encode_command(ff, src, profile, raw, apv, "error").env(k, v).output().map(|o| o.status.to_string()).unwrap_or_else(|e| e.to_string());
+                format!("{k}={v}: {st}")
+            })
+            .collect();
+        let cpu =
+            std::fs::read_to_string("/proc/cpuinfo").ok().and_then(|c| c.lines().find(|l| l.starts_with("model name")).map(str::to_owned)).unwrap_or_default();
         panic!(
-            "{profile:?}: apv_vulkan encode failed ({}): {}\nverbose rerun ({}):\n{}",
+            "{profile:?}: apv_vulkan encode failed ({}): {}\nprobes: {}\n{cpu}\nverbose rerun ({}):\n{}",
             out.status,
             String::from_utf8_lossy(&out.stderr).trim(),
+            probes.join("; "),
             again.status,
             tail.join("\n")
         );
