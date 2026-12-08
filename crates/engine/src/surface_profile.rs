@@ -574,6 +574,41 @@ mod tests {
         ControlId::Midi { channel: 0, kind: MidiKind::Cc, number: 41 }
     }
 
+    /// AC-10: a profile with a command this version does not have is loaded without loss, shown
+    /// as unavailable, and written back byte for byte.
+    #[test]
+    fn ac10_an_unknown_command_survives_import_and_export_byte_for_byte() {
+        let base = std::env::temp_dir().join(format!("cfa4-surface-ac10-{}", std::process::id()));
+        let (first, second) = (base.join("a"), base.join("b"));
+        let _ = fs::remove_dir_all(&base);
+        let device = || DeviceSetting {
+            device: "midi:k:p".into(),
+            bindings: vec![
+                Binding { control: cc(), command: "future.doesNotExist".into(), params: json!({"x": 1}), context: String::new() },
+                Binding {
+                    control: ControlId::Midi { channel: 0, kind: MidiKind::Cc, number: 42 },
+                    command: "edit.undo".into(),
+                    params: Value::Null,
+                    context: String::new(),
+                },
+            ],
+            ..DeviceSetting::default()
+        };
+        let prefs = ControlSurfacePrefs { enabled: true, devices: vec![device()], ..ControlSurfacePrefs::default() };
+        assert!(save_all(&prefs, &first).is_empty());
+        let written = fs::read(active_path(&first, "midi:k:p")).expect("file");
+        // import into a session that has never seen the device, then export again
+        let mut loaded = ControlSurfacePrefs::default();
+        assert!(load_into(&mut loaded, &first).is_empty());
+        assert_eq!(loaded.devices[0].bindings.len(), 2, "no assignment is dropped");
+        let unavailable = loaded.unavailable();
+        assert_eq!(unavailable.len(), 1, "only the unknown one: {unavailable:?}");
+        assert_eq!(unavailable[0].2, "future.doesNotExist");
+        assert!(save_all(&loaded, &second).is_empty());
+        assert_eq!(fs::read(active_path(&second, "midi:k:p")).expect("file"), written, "the file stays byte for byte the same");
+        let _ = fs::remove_dir_all(&base);
+    }
+
     #[test]
     fn a_valid_file_wins_and_a_broken_file_keeps_preferences() {
         let dir = std::env::temp_dir().join(format!("cfa4-surface-profile-{}", std::process::id()));
