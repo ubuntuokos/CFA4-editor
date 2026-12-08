@@ -115,7 +115,7 @@ pub fn show(app: &mut Cfa4App, ctx: &egui::Context) {
                 let combo = egui::ComboBox::from_id_salt("frame-export-format").width(292.0).selected_text(d.format.label()).show_ui(ui, |ui| {
                     for format in StillFormat::ALL {
                         let r = ui.selectable_value(&mut d.format, format, format.label());
-                        elems.push((format!("exportFrame.format.{}", format.extension()), r.rect, format.label().into()));
+                        elems.push((format!("exportFrame.format.{}", format.id()), r.rect, format.label().into()));
                     }
                     ui.min_rect()
                 });

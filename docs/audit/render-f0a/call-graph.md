@@ -525,6 +525,11 @@ graph LR
 | `cfa4-export/still.rs` | `cfa4-project` | `validate_frame_size` |
 | `cfa4-export/still.rs` | `cfa4-render` | `Image` |
 | `cfa4-export/still.rs` | `cfa4-testkit` | `oracle` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-color` | `REFERENCE_WHITE_NITS`, `ToneMap`, `linear_to_srgb`, `srgb_to_linear` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-frame` | `PixelData` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-media` | `FrameRequest`, `open_bytes`, `still` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-render` | `Image` |
+| `cfa4-export/still_gainmap.rs` | `cfa4-time` | `Tick` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/timeline_audio.rs` | `cfa4-time` | `TimeRange` |
@@ -860,8 +865,10 @@ graph LR
 | `cfa4-export` | `lib.rs` | `reset_export_lock_wait` |
 | `cfa4-export` | `pcm.rs` | `encode` |
 | `cfa4-export` | `still.rs` | `encode` |
+| `cfa4-export` | `still_gainmap.rs` | `encode` |
 | `cfa4-export` | `timeline_audio.rs` | `encode_sequence_audio` |
 | `cfa4-media` | `generators.rs` | `render` |
+| `cfa4-media` | `still/gainmap/write.rs` | `encode` |
 | `cfa4-media` | `still/heif.rs` | `encode_png` |
 | `cfa4-project` | `gtemplate.rs` | `base64_encode` |
 | `cfa4-render` | `audio.rs` | `mix_sequence` |

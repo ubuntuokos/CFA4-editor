@@ -106,8 +106,7 @@ pub fn parse(xmp: &[u8]) -> Result<Info, String> {
     Ok(info)
 }
 
-/// An XMP packet holding `params` (used by the tests to build Ultra HDR files from FFmpeg's output).
-#[cfg(test)]
+/// The XMP packet of a gain map picture holding `p` (Adobe Gain Map Specification 1.0).
 pub fn write(p: &GainMapParams) -> String {
     let seq = |f: &dyn Fn(&Channel) -> f32| {
         let v: Vec<String> = p.channels.iter().map(|c| format!("<rdf:li>{}</rdf:li>", f(c))).collect();
@@ -126,6 +125,19 @@ pub fn write(p: &GainMapParams) -> String {
         seq(&|c| c.gamma),
         seq(&|c| c.base_offset),
         seq(&|c| c.alternate_offset),
+    )
+}
+
+/// The XMP packet of the primary picture of an Ultra HDR file (Ultra HDR v1.1: `hdrgm:Version` and
+/// the GContainer directory naming the gain map item and its length in bytes).
+pub fn write_primary(gain_map_len: usize) -> String {
+    format!(
+        "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\
+         <rdf:Description xmlns:hdrgm=\"{HDRGM}\" xmlns:Container=\"http://ns.google.com/photos/1.0/container/\" \
+         xmlns:Item=\"http://ns.google.com/photos/1.0/container/item/\" hdrgm:Version=\"1.0\"><Container:Directory><rdf:Seq>\
+         <rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Semantic=\"Primary\" Item:Mime=\"image/jpeg\"/></rdf:li>\
+         <rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Semantic=\"GainMap\" Item:Mime=\"image/jpeg\" Item:Length=\"{gain_map_len}\"/></rdf:li>\
+         </rdf:Seq></Container:Directory></rdf:Description></rdf:RDF></x:xmpmeta>"
     )
 }
 

@@ -835,6 +835,11 @@
   },
   {
    "crate": "cfa4-export",
+   "fn": "encode",
+   "module": "still_gainmap.rs"
+  },
+  {
+   "crate": "cfa4-export",
    "fn": "encode_sequence_audio",
    "module": "timeline_audio.rs"
   },
@@ -842,6 +847,11 @@
    "crate": "cfa4-media",
    "fn": "render",
    "module": "generators.rs"
+  },
+  {
+   "crate": "cfa4-media",
+   "fn": "encode",
+   "module": "still/gainmap/write.rs"
   },
   {
    "crate": "cfa4-media",
@@ -12669,6 +12679,56 @@
    "from": "cfa4-export/still.rs",
    "item": "oracle",
    "to": "cfa4-testkit"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "REFERENCE_WHITE_NITS",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "ToneMap",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "linear_to_srgb",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "open_bytes",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/still_gainmap.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-export/timeline_audio.rs",
