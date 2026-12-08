@@ -41,6 +41,7 @@ pub mod export_tools;
 pub mod expr;
 mod eyedropper;
 mod fx_editor;
+pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
@@ -1649,6 +1650,8 @@ mod individual_selection_tests;
 mod interchange_auto_points_tests;
 #[cfg(test)]
 mod keyboard_tests;
+#[cfg(test)]
+mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]

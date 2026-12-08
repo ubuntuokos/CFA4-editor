@@ -464,14 +464,14 @@ Támogatandó CFA4 objektumok:
 
 - Media Asset
 - Timeline Clip
-- Effect
-- Transition
-- Title
-- Subtitle
-- Audio Asset
-- Project Object
-- Keyframe – későbbi fázis
-- VFX Object – későbbi fázis
+- Effect (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az Effects fa effekt- és átmenet-sora `effect` célpont, `effects.apply`; a klipen alkalmazott effekt nem, [DÖNTÉS 6, 8, t159u])
+- Transition (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `transition` célpont, Preview = `playhead.set` az átmenet kezdetére)
+- Title (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: grafikus klip, `timelineClip` célpont, Preview = a klip eleje, [DÖNTÉS 2, 5, t159u])
+- Subtitle (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `caption` célpont, Preview = `playhead.set` a felirat kezdetére)
+- Audio Asset (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az idővonalon hangsávi klip, `timelineClip` célpont; a Project panel eleme a Project Object esete, [DÖNTÉS 2, 7, t159u]; a Project panel eleme az MG10-ben `projectItem`)
+- Project Object (MG9 [DÖNTÉS 7, t159u]: nem az MG9-ben, nincs köthető elemfogadó parancs; külön terv (MG10) csak a tulajdonos kérésére); MG10: `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, jóváhagyva 2026-12-07: a Project panel tétele a három nézetben és a bin-füleken `projectItem` célpont, Open = `source.open` (V-19, a panel ≡ menüje és `Shift+O`), Project kontextus; a bin és a projektet módosító parancsok nem, [DÖNTÉS 1–7, t163u]
+- Keyframe – későbbi fázis (MG8: `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, jóváhagyva 2026-12-06)
+- VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak)
 
 Lehetséges műveletek:
 
@@ -929,7 +929,7 @@ Nem cél:
 - Második mapping engine
 - Saját automation engine
 - [ÚJ: V-04] A Qt beépített `QGestureRecognizer` keretrendszere a felismerésre: azzal a felismerés a Qt-ban (Pythonban) futna, ami ütközik az ADR 0012 1. döntésével
-- [ÚJ: V-10] `uinput`-os eseménykeltés és EVIOCGRAB
+- [ÚJ: V-10] `uinput`-os eseménykeltés és EVIOCGRAB. Kivétel: helyi, opcionális tesztsegéd, D12 (MG7 [DÖNTÉS 6/13]: a segéd csak `tests/`/`scripts/` alatt él, a termékforrás nem használ `uinput`-ot; `CFA4-CONTROL-SURFACE-GESTURE-001-MG7-EVDEV-TERV.md` 3.11).
 - [ÚJ: V-08] Gyártói protokollok (HID++, libratbag) az első kiadásban
 
 A konkrét crate-ek, API-k és input backendek kiválasztása az MG0 audit feladata. [ÚJ: V-27] Kötöttségek: evdev csak L5-ben, `unsafe` nélkül; az `evdev`/`udev` crate L5 alatt tiltott (ADR 0012, 78–79. sor); új függőség csak `deny.toml`-megfelelőséggel.
@@ -979,7 +979,7 @@ Az első fejlesztési kiadásban nem tartozik a tervbe:
 - Telemetria.
 - Destruktív műveletek véletlen gesture alapján.
 - [ÚJ: V-06] Többparancsos lánc (a közös makródöntésig).
-- [ÚJ: V-10] Eseménykeltés `uinput`-tal; az eszköz kizárólagos lefoglalása.
+- [ÚJ: V-10] Eseménykeltés `uinput`-tal; az eszköz kizárólagos lefoglalása. Kivétel: helyi, opcionális tesztsegéd, D12 (MG7 [DÖNTÉS 6/13]: a segéd csak `tests/`/`scripts/` alatt él, a termékforrás nem használ `uinput`-ot; `CFA4-CONTROL-SURFACE-GESTURE-001-MG7-EVDEV-TERV.md` 3.11).
 - [ÚJ: V-08] Gyártói protokollok (HID++, libratbag).
 
 28. CFA4 ROADMAP INTEGRATION
@@ -1024,7 +1024,7 @@ GDR-19 – A tényleges támogatást az input stack által elérhető képesség
 GDR-20 – [JAVÍTVA: V-08] A cél a választott bemeneti út által átadott összes gomb támogatása, CFA4-oldali mesterséges limit nélkül; a „felismerhető legmagasabb gombszám” útvonalfüggő.
 [ÚJ: V-30] GDR-21 – Kezesség: a bal/jobb gomb logikai (elsődleges/másodlagos), a gombcsere mindig a rendszert követi, és a CFA4 nem cseréli meg még egyszer; a fizikai kód mellette tárolódik; a kéz (jobb/bal) csak a tükrözésre és a feliratokra hat; az idővonal időiránya nem tükrözhető; balkezes beépített tükörkészlet van.
 [ÚJ: V-07; átszámozva: V-37] GDR-22 – A gesztusesemények nem kerülnek az Event Fabricre.
-[ÚJ: V-10; átszámozva: V-37] GDR-23 – Nincs `uinput`-os eseménykeltés és nincs kizárólagos lefoglalás (grab).
+[ÚJ: V-10; átszámozva: V-37] GDR-23 – Nincs `uinput`-os eseménykeltés és nincs kizárólagos lefoglalás (grab). Kivétel: helyi, opcionális tesztsegéd, D12 (MG7 [DÖNTÉS 6/13]: a segéd csak `tests/`/`scripts/` alatt él, a termékforrás nem használ `uinput`-ot; `CFA4-CONTROL-SURFACE-GESTURE-001-MG7-EVDEV-TERV.md` 3.11).
 [ÚJ: V-04; átszámozva: V-37] GDR-24 – A Qt-ban nincs felismerési vagy leképezési logika (ADR 0012, 1. döntés).
 [ÚJ: V-24; átszámozva: V-37] GDR-25 – Gesztus soha nem az egyetlen út egy parancshoz.
 
