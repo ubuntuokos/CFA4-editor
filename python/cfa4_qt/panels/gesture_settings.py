@@ -948,7 +948,13 @@ def _pair_warning(devices: list[dict[str, Any]]) -> str:
     for device in devices:
         if not device.get("connected") or not device.get("enabled"):
             continue
-        for qt in {pair.get("qt") for pair in device.get("pairs") or [] if isinstance(pair, dict) and isinstance(pair.get("qt"), int)}:
+        codes: set[int] = set()
+        for pair in device.get("pairs") or []:
+            if isinstance(pair, dict):
+                qt = pair.get("qt")
+                if isinstance(qt, int):
+                    codes.add(qt)
+        for qt in codes:
             owners[qt] = owners.get(qt, 0) + 1
     shared = sorted(code for code, count in owners.items() if count > 1)
     return tr("Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.").format(code=", ".join(str(c) for c in shared)) if shared else ""
