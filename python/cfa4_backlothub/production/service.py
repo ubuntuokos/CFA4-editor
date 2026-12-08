@@ -1,4 +1,4 @@
-"""Production management (G2-02): create, update, read, list, status change, members.
+"""Production management (G2-02): create, update, read, list, members. The status changes only through the workflow (step 4).
 
 Every function is one transaction through :func:`cfa4_backlothub.db.uow.uow`: the change and its single audit event
 commit together. Input is validated first and fails with an English error code (never an unhandled exception).
@@ -43,7 +43,7 @@ CODE_RE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{1,31}$")
 TIMECODE_RE = re.compile(r"^[0-9]{2}:[0-5][0-9]:[0-5][0-9][:;][0-9]{2}$")
 _INT_MAX = 2_000_000_000
 _WRITE_ROLES = ("owner", "producer", "coordinator")  # who may change the basic data
-_STATUS_ROLES = ("owner", "producer")  # who may change the status
+_STATUS_ROLES = ("owner", "producer")  # who may do the heavier changes (used by the structure configuration)
 REFERENCE_CURRENCIES = ("EUR", "USD")
 
 # The columns a caller may set on create; on update every one except ``code`` (the code is the stable handle).
@@ -346,42 +346,6 @@ def _update(u: Uow, production_id: uuid.UUID, row_version: int, changes: Mapping
 def _from_view(view: Mapping[str, Any], key: str) -> Any:
     value = view[key]
     return date.fromisoformat(value) if key in ("planned_start", "planned_end") and value is not None else value
-
-
-def set_status(
-    engine: Engine, production_id: uuid.UUID, status: str, row_version: int | None = None, actor: Actor | None = None
-) -> dict[str, Any]:
-    """``backlot.production.status.set``: any status of the type's list (M1; the Workflow Engine checks transitions
-    from the 4th step on). Audit ``production.status.changed``."""
-    actor = actor or os_actor()
-    try:
-        with uow(engine, actor) as u:
-            conn = u.conn
-            _require_member(conn, production_id, u.actor, _STATUS_ROLES)
-            before = _load(conn, production_id)
-            if row_version is not None and before["row_version"] != _int("row_version", row_version, low=1):
-                raise ConflictStaleVersion(f"current version is {before['row_version']}")
-            list_id = conn.execute(
-                select(t.production_type.c.status_list_id).where(t.production_type.c.id == select(t.production.c.type_id).where(t.production.c.id == production_id).scalar_subquery())
-            ).scalar_one()
-            new_id = _status_id(conn, list_id, str(status))
-            if before["status"] == status:
-                return before
-            result = conn.execute(
-                update(t.production)
-                .where(and_(t.production.c.id == production_id, t.production.c.row_version == before["row_version"]))
-                .values(status_id=new_id, updated_at=func.now(), updated_by=u.actor.ref, row_version=before["row_version"] + 1)
-            )
-            if result.rowcount != 1:
-                raise ConflictStaleVersion("changed by someone else")
-            after = _load(conn, production_id)
-            u.audit(
-                "production.status.changed", "production", production_id, production_id=production_id,
-                change={"status": {"old": before["status"], "new": after["status"]}}, command_id="backlot.production.status.set",
-            )
-            return after
-    except (IntegrityError, DBAPIError) as exc:
-        raise _guard_db(exc) from exc
 
 
 def get_production(engine: Engine, production_id: uuid.UUID, actor: Actor | None = None) -> dict[str, Any]:

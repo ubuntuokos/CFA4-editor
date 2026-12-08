@@ -207,9 +207,14 @@ def _create(u: Uow, production_id: uuid.UUID, params: Mapping[str, Any], code: s
     ).scalar_one()
     eid, now = uuid7(), func.now()
     path = label(eid) if parent is None else f"{parent['path']}.{label(eid)}"
+    first_status = None  # a type with a status list starts in the first status (the workflow's initial state, G2-04 section 9)
+    if etype["status_list_id"] is not None:
+        first_status = conn.execute(
+            select(t.status.c.id).where(t.status.c.status_list_id == etype["status_list_id"]).order_by(t.status.c.ordinal).limit(1)
+        ).scalar_one_or_none()
     conn.execute(
         insert(t.production_entity).values(
-            id=eid, production_id=production_id, entity_type_id=etype["id"], parent_id=parent_id, path=path, code=code, name=name,
+            id=eid, production_id=production_id, entity_type_id=etype["id"], parent_id=parent_id, path=path, code=code, name=name, status_id=first_status,
             ordinal=ordinal, description=description, metadata=metadata, created_at=now, updated_at=now, created_by=u.actor.ref,
             updated_by=u.actor.ref, row_version=1,
         )
