@@ -152,8 +152,10 @@ def transition(
     row_version: int | None = None,
     actor: Actor | None = None,
     channel: str = "api",
+    command_id: str | None = None,
 ) -> dict[str, Any]:
-    """Run transition ``code`` on a subject. Errors are ``BacklotError`` subclasses; refusals are audited."""
+    """Run transition ``code`` (or the one whose command is ``command_id``) on a subject. Errors are ``BacklotError``
+    subclasses; refusals are audited."""
     adapter = ADAPTERS.get(kind)
     if adapter is None:
         raise InvalidInput(f"unsupported subject kind {kind!r}")
@@ -167,7 +169,7 @@ def transition(
             context: dict[str, Any] = {"transition": code, "from": subject.status_code}
             sp = conn.begin_nested()
             try:
-                result = _run(u, adapter, subject, code, comment, row_version, channel)
+                result = _run(u, adapter, subject, code, comment, row_version, channel, command_id)
                 sp.commit()
                 return result
             except _REJECTIONS as err:
@@ -184,12 +186,14 @@ def transition(
     raise InvalidInput("unreachable")  # pragma: no cover - the block either returned or set ``refused``
 
 
-def _run(u: Uow, adapter: Any, subject: Subject, code: str, comment: str | None, row_version: int | None, channel: str) -> dict[str, Any]:
+def _run(
+    u: Uow, adapter: Any, subject: Subject, code: str, comment: str | None, row_version: int | None, channel: str, command_id: str | None = None
+) -> dict[str, Any]:
     conn = u.conn
     row, defn = _definition_of(conn, subject)
     if row_version is not None and subject.row_version != row_version:
         raise ConflictStaleVersion(f"current version is {subject.row_version}")
-    tr = next((x for x in defn.transitions if x.code == code), None)
+    tr = next((x for x in defn.transitions if (x.command == command_id if command_id else x.code == code)), None)
     if tr is None or subject.status_code not in tr.sources:
         raise WorkflowTransitionNotAllowed(f"{code!r} from {subject.status_code!r}")
     if tr.human_only and channel != GUI_CHANNEL:

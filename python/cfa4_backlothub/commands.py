@@ -26,6 +26,7 @@ from .production import service as prod
 from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
+from .workflow import generated as wf_generated
 from .workflow import service as wf
 
 Result = dict[str, Any]
@@ -582,16 +583,19 @@ def _coerce(param: Param, raw: Any) -> Any:
         raise InvalidInput(f"parameter {param.name!r}: {exc}") from exc
 
 
-def list_commands() -> list[dict[str, Any]]:
-    """The ``commands.list`` answer: every descriptor."""
-    return [c.describe() for c in COMMANDS.values()]
+def list_commands(engine: Engine | None = None) -> list[dict[str, Any]]:
+    """The ``commands.list`` answer: every descriptor; with an ``engine``, also the transition commands of the active workflows."""
+    out = [c.describe() for c in COMMANDS.values()]
+    if engine is not None:
+        out.extend(wf_generated.describe(engine))
+    return out
 
 
 def run_command(engine: Engine, command_id: str, params: Mapping[str, Any] | None = None, actor: Actor | None = None) -> Result:
     """Run one command by id. Never raises a BacklotHub or audit error; it returns ``{"ok": false, "code": …}``."""
     command = COMMANDS.get(command_id)
     if command is None:
-        return {"ok": False, "code": "BACKLOT_UNKNOWN_COMMAND", "detail": command_id}
+        return _run_generated(engine, command_id, params, actor)
     try:
         known = {p.name: p for p in command.params}
         given = dict(params or {})
@@ -610,6 +614,24 @@ def run_command(engine: Engine, command_id: str, params: Mapping[str, Any] | Non
     except Exception as exc:  # never crash the service on a bug; report it with a stable code (AGENTS.md R2.5)
         error = DatabaseUnavailable(str(exc).splitlines()[0] if str(exc) else type(exc).__name__)
         return {"ok": False, "code": "INTERNAL_ERROR" if not _is_db(exc) else error.code, "detail": type(exc).__name__}
+
+
+def _run_generated(engine: Engine, command_id: str, params: Mapping[str, Any] | None, actor: Actor | None) -> Result:
+    """The transition commands of the active workflows (G2-04 section 8); anything else is an unknown command."""
+    try:
+        given = dict(params or {})
+        if isinstance(given.get("id"), str):
+            given["id"] = _coerce(Param("id", "uuid"), given["id"])
+        result = wf_generated.run(engine, command_id, given, actor)
+        if result is None:
+            return {"ok": False, "code": "BACKLOT_UNKNOWN_COMMAND", "detail": command_id}
+        return {"ok": True, "result": result}
+    except BacklotError as exc:
+        return {"ok": False, "code": exc.code, "detail": exc.detail}
+    except AuditError as exc:
+        return {"ok": False, "code": exc.code, "detail": exc.detail}
+    except Exception as exc:  # noqa: BLE001 - never crash the service (R2.5)
+        return {"ok": False, "code": "INTERNAL_ERROR" if not _is_db(exc) else DatabaseUnavailable.code, "detail": type(exc).__name__}
 
 
 def _is_db(exc: Exception) -> bool:

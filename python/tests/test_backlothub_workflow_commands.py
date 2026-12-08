@@ -37,7 +37,7 @@ def _prod(engine: Engine, code: str = "FILM-1") -> uuid.UUID:
     return uuid.UUID(svc.create_production(engine, _params(code=code), ME)["id"])
 
 
-def _activate(engine: Engine, flow: dict[str, Any], code: str = "production_default") -> dict[str, Any]:
+def _activate(engine: Engine, flow: dict[str, Any], code: str = "pd_test") -> dict[str, Any]:
     d = _ok(engine, "backlot.wf.definition.create", {"code": code, "definition": flow})
     return _ok(engine, "backlot.wf.definition.activate", {"id": d["id"]})  # type: ignore[no-any-return]
 
@@ -50,7 +50,7 @@ def test_the_commands_are_in_the_registry() -> None:
 
 
 def test_create_validate_activate_and_the_digest(engine: Engine) -> None:
-    d = _ok(engine, "backlot.wf.definition.create", {"code": "production_default", "definition": PRODUCTION_FLOW})
+    d = _ok(engine, "backlot.wf.definition.create", {"code": "pd_test", "definition": PRODUCTION_FLOW})
     assert (d["state"], d["version"], d["digest"]) == ("draft", 1, None)
     assert _ok(engine, "backlot.wf.definition.validate", {"id": d["id"]})["valid"]
     act = _ok(engine, "backlot.wf.definition.activate", {"id": d["id"]})
@@ -61,7 +61,7 @@ def test_create_validate_activate_and_the_digest(engine: Engine) -> None:
     assert (out["ok"], out["code"]) == (False, "WF_DEFINITION_IMMUTABLE")
     assert _run(engine, "backlot.wf.definition.activate", {"id": d["id"]})["code"] == "WF_DEFINITION_IMMUTABLE"
     actions = [e["action"] for e in _events(engine) if e["action"].startswith("workflow.definition")]
-    assert actions == ["workflow.definition.created", "workflow.definition.activated"]
+    assert actions == ["workflow.definition.created", "workflow.definition.retired", "workflow.definition.activated"]  # the seeded flow steps aside
 
 
 def test_bad_definitions_are_refused_with_the_stable_code(engine: Engine) -> None:
@@ -79,7 +79,7 @@ def test_bad_definitions_are_refused_with_the_stable_code(engine: Engine) -> Non
 
 
 def test_draft_update_and_stale_version(engine: Engine) -> None:
-    d = _ok(engine, "backlot.wf.definition.create", {"code": "production_default", "definition": PRODUCTION_FLOW})
+    d = _ok(engine, "backlot.wf.definition.create", {"code": "pd_test", "definition": PRODUCTION_FLOW})
     changed = copy.deepcopy(PRODUCTION_FLOW)
     changed["deadlines"] = [{"state": "pre_production", "max_days": 10}]
     up = _ok(engine, "backlot.wf.definition.update", {"id": d["id"], "row_version": 1, "definition": changed})
@@ -95,7 +95,7 @@ def test_a_new_version_retires_the_old_and_running_subjects_keep_their_version(e
     v2_flow["transitions"].append({"code": "reopen", "command": "backlot.production.reopen", "from": ["on_hold"], "to": "development"})
     v2 = _activate(engine, v2_flow)
     assert v2["version"] == 2
-    assert {d["version"]: d["state"] for d in _ok(engine, "backlot.wf.definition.list", {"code": "production_default"})} == {1: "retired", 2: "active"}
+    assert {d["version"]: d["state"] for d in _ok(engine, "backlot.wf.definition.list", {"code": "pd_test"})} == {1: "retired", 2: "active"}
     # the production that started under v1 does not see v2's new transition; a new one does
     assert "reopen" not in {t["transition"] for t in _ok(engine, "backlot.wf.available", {"subject_kind": "production", "subject_id": str(pid)})["transitions"]}
     other = _prod(engine, "FILM-2")

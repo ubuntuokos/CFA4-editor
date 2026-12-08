@@ -34,6 +34,10 @@ def _insert_def(engine: Engine, *, state: str = "draft", code: str = "wf_a", ver
     did = uuid.uuid4()
     active = state != "draft"
     with engine.begin() as conn:
+        if state == "active":  # migration 0005 seeded an active shared definition for the production target: step aside
+            conn.execute(
+                text("UPDATE backlot.workflow_definition SET state = 'retired' WHERE state = 'active' AND target_kind = :k "
+                     "AND target_type_id IS NULL AND production_id IS NOT DISTINCT FROM :p"), {"k": kind, "p": production_id})  # fmt: skip
         conn.execute(
             text(
                 "INSERT INTO backlot.workflow_definition (id, code, version, production_id, target_kind, state, definition, digest, "
@@ -58,13 +62,18 @@ def test_migration_up_down_up(info: str) -> None:
     eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
     try:
         migrate.upgrade(eng)
-        assert migrate.current(eng) == "0004" == migrate.head()
+        assert migrate.current(eng) == migrate.head() == "0005"
         migrate.downgrade(eng, "0003")
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.workflow_definition')")).scalar_one() is None
             assert conn.execute(text("SELECT to_regclass('backlot.workflow_overdue')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert migrate.current(eng) == "0004"
+        assert migrate.current(eng) == "0005"
+        with eng.connect() as conn:  # the seeded base flows: the production and the seven structural element types
+            rows = conn.execute(text("SELECT code, state FROM backlot.workflow_definition ORDER BY code")).all()
+        assert [r[0] for r in rows] == ["episode_default", "production_default", "scene_default", "season_default", "sequence_default",
+                                        "shot_default", "spot_default", "unit_default"]  # fmt: skip
+        assert {r[1] for r in rows} == {"active"}
     finally:
         eng.dispose()
 

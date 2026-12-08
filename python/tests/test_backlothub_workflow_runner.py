@@ -56,11 +56,16 @@ PRODUCTION_FLOW: dict[str, Any] = {
 }  # fmt: skip
 
 
-def activate(engine: Engine, raw: dict[str, Any], *, code: str = "production_default", production_id: uuid.UUID | None = None,
+def activate(engine: Engine, raw: dict[str, Any], *, code: str = "pd_test", production_id: uuid.UUID | None = None,
              type_id: uuid.UUID | None = None) -> uuid.UUID:
     defn = wd.parse(raw)
     did = uuid.uuid4()
     with engine.begin() as conn:
+        conn.execute(  # step aside the flow migration 0005 seeded for the same target
+            text("UPDATE backlot.workflow_definition SET state = 'retired' WHERE state = 'active' AND target_kind = :k "
+                 "AND target_type_id IS NOT DISTINCT FROM :t AND production_id IS NOT DISTINCT FROM :p"),
+            {"k": defn.target_kind, "t": type_id, "p": production_id},
+        )  # fmt: skip
         conn.execute(
             text("INSERT INTO backlot.workflow_definition (id, code, version, production_id, target_kind, target_type_id, state, definition, "
                  "digest, activated_at, created_by, updated_by) VALUES (:id, :c, 1, :p, :k, :t, 'active', CAST(:d AS jsonb), :dg, now(), 'x', 'x')"),
@@ -103,7 +108,7 @@ def test_a_transition_writes_status_instance_period_and_audit_together(engine: E
     (ev,) = _wf_events(engine)
     assert ev["outcome"] == "success" and ev["command_id"] == "backlot.production.start_pre"
     assert ev["change"]["status"] == {"old": "development", "new": "pre_production"}
-    assert ev["change"]["workflow"] == {"code": "production_default", "version": 1}
+    assert ev["change"]["workflow"] == {"code": "pd_test", "version": 1}
 
 
 def test_a_refusal_changes_nothing_but_is_audited(engine: Engine) -> None:
@@ -160,6 +165,8 @@ def test_comment_role_channel_and_stale_version(engine: Engine) -> None:
 
 def test_no_active_definition_and_override_precedence(engine: Engine) -> None:
     pid = _prod(engine)
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE backlot.workflow_definition SET state = 'retired' WHERE target_kind = 'production' AND state = 'active'"))
     with pytest.raises(WorkflowNoActiveDefinition):
         runner.transition(engine, "production", pid, "hold", actor=ME)
     activate(engine, PRODUCTION_FLOW)
@@ -169,7 +176,7 @@ def test_no_active_definition_and_override_precedence(engine: Engine) -> None:
     runner.transition(engine, "production", pid, "hold", actor=ME)
     runner.transition(engine, "production", other, "hold", actor=ME)
     (a, b) = [e for e in _wf_events(engine) if e["outcome"] == "success"]
-    assert a["change"]["workflow"]["code"] == "film_special" and b["change"]["workflow"]["code"] == "production_default"
+    assert a["change"]["workflow"]["code"] == "film_special" and b["change"]["workflow"]["code"] == "pd_test"
 
 
 def test_two_concurrent_transitions_exactly_one_wins(engine: Engine) -> None:

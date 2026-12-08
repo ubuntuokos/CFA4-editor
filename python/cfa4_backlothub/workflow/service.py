@@ -28,7 +28,7 @@ from ..errors import (
 )
 from ..production.service import _guard_db, _jsonable, _require_member
 from . import definition as wd
-from . import runner
+from . import generated, runner
 from .subjects import ADAPTERS, status_codes, status_id_of
 
 _OVERRIDE_ROLES = ("owner", "producer")
@@ -171,9 +171,11 @@ def activate_definition(engine: Engine, definition_id: uuid.UUID, actor: Actor |
             u.conn.execute(update(d).where(d.c.id == definition_id).values(state="active", digest=digest, activated_at=func.now(), updated_at=func.now(), updated_by=actor.ref, row_version=row["row_version"] + 1))  # fmt: skip
             u.audit("workflow.definition.activated", "workflow_definition", definition_id, production_id=row["production_id"],
                     change={"state": {"old": "draft", "new": "active"}, "digest": {"old": None, "new": digest.hex()}}, command_id="backlot.wf.definition.activate")  # fmt: skip
-            return _view(_row(u.conn, definition_id))
+            view = _view(_row(u.conn, definition_id))
     except (IntegrityError, DBAPIError) as exc:
         raise _guard_db(exc) from exc
+    generated.notify_commands_changed()  # after the commit: the set of transition commands changed
+    return view
 
 
 def retire_definition(engine: Engine, definition_id: uuid.UUID, actor: Actor | None = None) -> dict[str, Any]:
@@ -189,9 +191,11 @@ def retire_definition(engine: Engine, definition_id: uuid.UUID, actor: Actor | N
             u.conn.execute(update(d).where(d.c.id == definition_id).values(state="retired", updated_at=func.now(), updated_by=actor.ref, row_version=row["row_version"] + 1))
             u.audit("workflow.definition.retired", "workflow_definition", definition_id, production_id=row["production_id"],
                     change={"state": {"old": "active", "new": "retired"}}, command_id="backlot.wf.definition.retire")  # fmt: skip
-            return _view(_row(u.conn, definition_id))
+            view = _view(_row(u.conn, definition_id))
     except (IntegrityError, DBAPIError) as exc:
         raise _guard_db(exc) from exc
+    generated.notify_commands_changed()
+    return view
 
 
 def list_definitions(engine: Engine, code: str | None = None, state: str | None = None) -> list[dict[str, Any]]:

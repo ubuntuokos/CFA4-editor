@@ -144,5 +144,5 @@ def test_the_config_commands_run_through_the_registry(engine: Engine) -> None:
     assert made["ok"]
     assert commands.run_command(engine, "backlot.production.type.update", {"code": "talk", "row_version": 1, "retired": "true"}, ME)["result"]["retired"]
     assert [t["code"] for t in commands.run_command(engine, "backlot.production.type.list", {}, ME)["result"]] == ["animation", "commercial", "film", "series", "vfx"]
-    assert len(commands.run_command(engine, "backlot.status_list.list", {}, ME)["result"]) == 2
+    assert len(commands.run_command(engine, "backlot.status_list.list", {}, ME)["result"]) == 3  # production_default, structure_default (migration 0005) and flow
     assert commands.run_command(engine, "backlot.status_list.create", {"code": "flow"}, ME)["code"] == "CONFIG_CODE_TAKEN"
