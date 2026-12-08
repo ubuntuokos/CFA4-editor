@@ -2913,6 +2913,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "expr.rs",
+   "name": "Trust"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "gesture_runtime.rs",
    "name": "ButtonView"
   },
@@ -5197,6 +5204,20 @@
    "kind": "struct",
    "module": "essential.rs",
    "name": "Slot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expression"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "expr.rs",
+   "name": "Expressions"
   },
   {
    "class": "other",
@@ -9671,6 +9692,16 @@
    "from": "cfa4-engine/export_tools.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/expr.rs",
+   "item": "expr",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/expr.rs",
+   "item": "hash",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-engine/eyedropper.rs",
