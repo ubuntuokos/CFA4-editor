@@ -9,6 +9,7 @@
 //! [`Result`]; a provider never panics (`docs/rules/never-crash.md` §0).
 
 pub mod pixel;
+pub mod protocol;
 
 use std::time::Duration;
 
@@ -310,7 +311,8 @@ pub struct OutputConfig {
     pub format: PixelFormat,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct CaptureStats {
     pub received: u64,
     pub dropped: u64,
@@ -318,7 +320,8 @@ pub struct CaptureStats {
     pub buffer_depth: u32,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PlayoutStats {
     pub scheduled: u64,
     pub late: u64,
@@ -327,7 +330,8 @@ pub struct PlayoutStats {
 }
 
 /// A device event (hot-plug, signal changes).
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub enum DeviceEvent {
     Added(DeviceId),
     Removed(DeviceId),
