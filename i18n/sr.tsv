@@ -5764,3 +5764,17 @@ export.summary	Low	низак
 	Top to Bottom	Одозго надоле
 	Expr	Израз
 	Save Expression	Сачувај израз
+	Quick Clip	Брзи клип
+	Open in Quick Mode	Отвори у брзом режиму
+	Open in Full Editor	Отвори у пуном уређивачу
+	Drag video files here, or click Open…	Превуците видео-датотеке овде или кликните Отвори…
+	Cut at Playhead	Сеци код главе репродукције
+	Move Earlier	Помери раније
+	Move Later	Помери касније
+	Check and Export…	Провери и извези…
+	Comes in a later version of the quick mode	Стиже у каснијој верзији брзог режима
+	No problems found.	Нису пронађени проблеми.
+	{count} problems marked on the timeline.	Број проблема означених на временској линији: {count}.
+	No quick clip yet	Још нема брзог клипа
+	Move the playhead over a clip to cut it	За сечење поставите главу репродукције изнад клипа
+	Some files were not imported: {errors}	Неке датотеке нису увезене: {errors}

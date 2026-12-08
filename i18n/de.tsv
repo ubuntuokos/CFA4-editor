@@ -5771,3 +5771,17 @@
 	Top to Bottom	Von oben nach unten
 	Expr	Ausdruck
 	Save Expression	Ausdruck speichern
+	Quick Clip	Schnellclip
+	Open in Quick Mode	Im Schnellmodus öffnen
+	Open in Full Editor	Im vollständigen Editor öffnen
+	Drag video files here, or click Open…	Videodateien hierher ziehen oder auf Öffnen… klicken
+	Cut at Playhead	Am Abspielkopf schneiden
+	Move Earlier	Nach vorne
+	Move Later	Nach hinten
+	Check and Export…	Prüfen und exportieren…
+	Comes in a later version of the quick mode	Kommt in einer späteren Version des Schnellmodus
+	No problems found.	Keine Probleme gefunden.
+	{count} problems marked on the timeline.	{count} Probleme in der Zeitleiste markiert.
+	No quick clip yet	Noch kein Schnellclip
+	Move the playhead over a clip to cut it	Setzen Sie den Abspielkopf auf einen Clip, um ihn zu schneiden
+	Some files were not imported: {errors}	Einige Dateien wurden nicht importiert: {errors}

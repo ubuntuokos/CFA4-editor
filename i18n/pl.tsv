@@ -5764,3 +5764,17 @@ export.summary	Low	niska
 	Top to Bottom	Od góry do dołu
 	Expr	Wyrażenie
 	Save Expression	Zapisz wyrażenie
+	Quick Clip	Szybki klip
+	Open in Quick Mode	Otwórz w trybie szybkim
+	Open in Full Editor	Otwórz w pełnym edytorze
+	Drag video files here, or click Open…	Przeciągnij tu pliki wideo lub kliknij Otwórz…
+	Cut at Playhead	Przytnij na głowicy odtwarzania
+	Move Earlier	Przesuń wcześniej
+	Move Later	Przesuń później
+	Check and Export…	Sprawdź i eksportuj…
+	Comes in a later version of the quick mode	Pojawi się w późniejszej wersji trybu szybkiego
+	No problems found.	Nie znaleziono problemów.
+	{count} problems marked on the timeline.	Liczba problemów oznaczonych na osi czasu: {count}.
+	No quick clip yet	Nie ma jeszcze szybkiego klipu
+	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
+	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}

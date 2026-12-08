@@ -1,0 +1,426 @@
+"""The quick-mode window (Quick Clip F1, CFA4-CFA3-CREATIVE-001 0.4 §2): a short vertical video
+in one window, without the full editor.
+
+The window borrows the full editor's Program monitor while it is open (the same widget, with its
+playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
+user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
+quick clip's clips (cut, delete, order), the step list (Trim → Captions → Audio → Export; F1 enables
+Trim and Export) and the way to the full editor. Every edit is an existing engine command; the
+window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
+Every interactive widget has an automation id (``quickClip.*``).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any, Protocol
+
+from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
+from PySide6.QtWidgets import (
+    QComboBox,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QSplitter,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..engine import EngineClient
+from ..i18n import N_, fmt, tr
+from .model import ASPECTS, DEFAULT_ZONE, STEP_LABELS, QuickState, clip_at, parse_state, seconds_label, swap_moves
+
+MEDIA_FILTER = (
+    "Video and audio (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.m4v *.mts *.m2ts *.wav *.mp3 *.flac *.m4a);;All files (*)"
+)
+CLIP_ROLE = Qt.ItemDataRole.UserRole
+ZONES: tuple[tuple[str, str], ...] = (
+    ("tiktok", "TikTok"),
+    ("reels", "Instagram Reels"),
+    ("shorts", "YouTube Shorts"),
+    ("", N_("Off")),
+)
+
+
+class Host(Protocol):
+    """What the window needs from the full editor's window (``MainWindow``)."""
+
+    engine: EngineClient
+
+    def borrow_program_monitor(self) -> QWidget | None: ...
+
+    def return_program_monitor(self, monitor: QWidget) -> None: ...
+
+    def set_program_safe_zone(self, zone: str) -> None: ...
+
+    def program_playhead(self) -> int: ...
+
+    def open_quick_export_at(self, at: QPoint) -> None: ...
+
+    def place_files(self, paths: list[str], time: int, track: Any) -> None: ...
+
+    def leave_quick_clip(self) -> None: ...
+
+    def schedule_refresh(self) -> None: ...
+
+    def quit_from_quick_clip(self) -> None: ...
+
+
+class QuickClipWindow(QWidget):
+    """Load, preview, cut and export a short vertical clip."""
+
+    message = Signal(str)
+
+    def __init__(self, host: Host, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.host = host
+        self.engine = host.engine
+        self.setObjectName("quickClip.window")
+        self.setWindowTitle(f"CFA4 — {tr('Quick Clip')}")
+        self.setAcceptDrops(True)
+        self.state = QuickState()
+        self.monitor: QWidget | None = None
+        self._quitting = False
+        self._refresh_due = False
+
+        # ----- top bar -----
+        self.open_button = self._button("quickClip.openMedia", tr("Open…"), self.choose_media)
+        self.title = QLabel(self)
+        self.title.setObjectName("quickClip.title")
+        self.aspect = QComboBox(self)
+        self.aspect.setObjectName("quickClip.aspect")
+        for a in ASPECTS:
+            self.aspect.addItem(a, a)
+        self.aspect.activated.connect(self._aspect_chosen)
+        self.zone = QComboBox(self)
+        self.zone.setObjectName("quickClip.safeZone")
+        for key, label in ZONES:
+            self.zone.addItem(tr(label) if not key else label, key)
+        self.zone.activated.connect(lambda _i: self.host.set_program_safe_zone(str(self.zone.currentData() or "")))
+        self.editor_button = self._button("quickClip.openInEditor", tr("Open in Full Editor"), self.open_in_editor)
+        top = QHBoxLayout()
+        top.addWidget(self.open_button)
+        top.addWidget(self.title, 1)
+        top.addWidget(QLabel(tr("Aspect"), self))
+        top.addWidget(self.aspect)
+        top.addWidget(QLabel(tr("Social Safe Zones"), self))
+        top.addWidget(self.zone)
+        top.addWidget(self.editor_button)
+
+        # ----- preview (the borrowed Program monitor) -----
+        self.preview = QWidget(self)
+        self.preview.setObjectName("quickClip.preview")
+        self.preview_layout = QVBoxLayout(self.preview)
+        self.preview_layout.setContentsMargins(0, 0, 0, 0)
+        self.drop_hint = QLabel(tr("Drag video files here, or click Open…"), self.preview)
+        self.drop_hint.setObjectName("quickClip.dropHint")
+        self.drop_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.drop_hint.setWordWrap(True)
+        self.preview_layout.addWidget(self.drop_hint)
+
+        # ----- steps -----
+        self.steps = QListWidget(self)
+        self.steps.setObjectName("quickClip.steps")
+        self.steps.setMaximumHeight(120)
+        for sid, label in STEP_LABELS.items():
+            item = QListWidgetItem(tr(label))
+            item.setData(CLIP_ROLE, sid)
+            self.steps.addItem(item)
+        self.steps.currentRowChanged.connect(self._step_chosen)
+        self.pages = QStackedWidget(self)
+        self.pages.setObjectName("quickClip.stepPages")
+        self.pages.addWidget(self._trim_page())
+        self.pages.addWidget(
+            self._later_page(
+                "quickClip.captionsPage",
+                tr("Comes in a later version of the quick mode"),
+            )
+        )
+        self.pages.addWidget(self._later_page("quickClip.audioPage", tr("Comes in a later version of the quick mode")))
+        self.pages.addWidget(self._export_page())
+        side = QWidget(self)
+        side_layout = QVBoxLayout(side)
+        side_layout.setContentsMargins(0, 0, 0, 0)
+        side_layout.addWidget(self.steps)
+        side_layout.addWidget(self.pages, 1)
+
+        # ----- one-track timeline -----
+        self.clips = QListWidget(self)
+        self.clips.setObjectName("quickClip.timeline")
+        self.clips.setFlow(QListWidget.Flow.LeftToRight)
+        self.clips.setWrapping(False)
+        self.clips.setMaximumHeight(72)
+        self.clips.currentRowChanged.connect(self._clip_chosen)
+        self.length = QLabel(self)
+        self.length.setObjectName("quickClip.length")
+        self.status = QLabel(self)
+        self.status.setObjectName("quickClip.status")
+        self.status.setWordWrap(True)
+
+        split = QSplitter(Qt.Orientation.Horizontal, self)
+        split.setObjectName("quickClip.split")
+        split.addWidget(self.preview)
+        split.addWidget(side)
+        split.setStretchFactor(0, 3)
+        split.setStretchFactor(1, 1)
+        layout = QVBoxLayout(self)
+        layout.addLayout(top)
+        layout.addWidget(split, 1)
+        bottom = QHBoxLayout()
+        bottom.addWidget(self.clips, 1)
+        bottom.addWidget(self.length)
+        layout.addLayout(bottom)
+        layout.addWidget(self.status)
+        self.steps.setCurrentRow(0)
+        self._refresh_timer = QTimer(self, singleShot=True, interval=40)
+        self._refresh_timer.timeout.connect(self.refresh)
+        self.show_state(self.state)
+
+    # ----- building -----
+    def _button(self, oid: str, text: str, slot: Callable[[], None]) -> QPushButton:
+        b = QPushButton(text, self)
+        b.setObjectName(oid)
+        b.clicked.connect(lambda _c=False: slot())
+        return b
+
+    def _trim_page(self) -> QWidget:
+        page = QWidget(self)
+        page.setObjectName("quickClip.trimPage")
+        self.cut_button = self._button("quickClip.cut", tr("Cut at Playhead"), self.cut)
+        self.delete_button = self._button("quickClip.delete", tr("Delete"), self.delete_clip)
+        self.earlier_button = self._button("quickClip.moveEarlier", tr("Move Earlier"), lambda: self.move_clip(-1))
+        self.later_button = self._button("quickClip.moveLater", tr("Move Later"), lambda: self.move_clip(1))
+        v = QVBoxLayout(page)
+        for b in (self.cut_button, self.delete_button, self.earlier_button, self.later_button):
+            v.addWidget(b)
+        v.addStretch(1)
+        return page
+
+    def _later_page(self, oid: str, text: str) -> QWidget:
+        page = QLabel(text, self)
+        page.setObjectName(oid)
+        page.setWordWrap(True)
+        page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        return page
+
+    def _export_page(self) -> QWidget:
+        page = QWidget(self)
+        page.setObjectName("quickClip.exportPage")
+        self.check_button = self._button("quickClip.export", tr("Check and Export…"), self.check_and_export)
+        self.check_result = QLabel(page)
+        self.check_result.setObjectName("quickClip.checkResult")
+        self.check_result.setWordWrap(True)
+        v = QVBoxLayout(page)
+        v.addWidget(self.check_button)
+        v.addWidget(self.check_result)
+        v.addStretch(1)
+        return page
+
+    # ----- entering and leaving -----
+    def enter(self, request: tuple[str, dict[str, Any]] = ("quickClip.open", {})) -> None:
+        """Show the window with the Program monitor in it, and run ``request`` (open the quick
+        clip, or make one from files)."""
+        if self.monitor is None:
+            self.monitor = self.host.borrow_program_monitor()
+            if self.monitor is not None:
+                self.preview_layout.insertWidget(0, self.monitor, 1)
+                self.monitor.show()
+        zone = str(self.zone.currentData() or "")
+        if not zone and self.zone.currentIndex() == 0:
+            zone = DEFAULT_ZONE
+        self.host.set_program_safe_zone(zone)
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        command, params = request
+        self.run(command, params)
+
+    def give_back_monitor(self) -> None:
+        if self.monitor is not None:
+            self.preview_layout.removeWidget(self.monitor)
+            self.host.return_program_monitor(self.monitor)
+            self.monitor = None
+
+    def open_in_editor(self) -> None:
+        self.engine.execute(
+            "quickClip.openInEditor", {}, on_reply=lambda _r, _b: self.host.leave_quick_clip(), on_error=self._failed
+        )
+
+    def close_for_quit(self) -> None:
+        """The application is quitting: close without asking again."""
+        self._quitting = True
+        self.close()
+
+    def closeEvent(self, e: QCloseEvent) -> None:
+        if self._quitting:
+            e.accept()
+            return
+        # closing the quick-mode window quits CFA4, through the editor's unsaved-changes question
+        e.ignore()
+        self.host.quit_from_quick_clip()
+
+    # ----- engine -----
+    def run(self, command: str, params: dict[str, Any]) -> None:
+        """An engine command, then the quick clip's state again; errors go to the window's status."""
+        self.engine.execute(command, params, on_reply=lambda r, _b: self._done(command, r), on_error=self._failed)
+
+    def _done(self, command: str, result: Any) -> None:
+        if command == "quickClip.newFromMedia" and isinstance(result, dict):
+            errors = [e for e in result.get("importErrors") or [] if isinstance(e, str)]
+            if errors:
+                self._say(fmt("Some files were not imported: {errors}", errors="; ".join(errors)))
+        if command.startswith("quickClip.") and isinstance(result, dict) and "steps" in result:
+            self.show_state(parse_state(result))
+        self.host.schedule_refresh()  # the editor's panels (Timeline, monitor) follow the edit
+        self.schedule_refresh()
+
+    def _failed(self, message: str) -> None:
+        self._say(str(message))
+        self.host.schedule_refresh()
+        self.schedule_refresh()
+
+    def _say(self, text: str) -> None:
+        self.status.setText(text)
+        self.message.emit(text)
+
+    def schedule_refresh(self) -> None:
+        if self.isVisible():
+            self._refresh_timer.start()
+
+    def refresh(self) -> None:
+        if self.engine.running:
+            self.engine.execute(
+                "quickClip.state", {}, on_reply=lambda r, _b: self.show_state(parse_state(r)), on_error=lambda _m: None
+            )
+
+    # ----- showing -----
+    def show_state(self, state: QuickState) -> None:
+        self.state = state
+        has = state.sequence is not None
+        if has:
+            self.title.setText(f"{state.name} · {state.width}×{state.height}")
+        else:
+            self.title.setText(tr("No quick clip yet"))
+        if state.aspect is not None:
+            i = self.aspect.findData(state.aspect)
+            if i >= 0:
+                self.aspect.setCurrentIndex(i)
+        self.aspect.setEnabled(has)
+        self.drop_hint.setVisible(not state.clips)
+        selected = self.selected_clip()
+        self.clips.blockSignals(True)
+        self.clips.clear()
+        for c in state.clips:
+            item = QListWidgetItem(f"{c.name or tr('Clip')}\n{seconds_label(c.duration)}")
+            item.setData(CLIP_ROLE, c.clip)
+            self.clips.addItem(item)
+            if c.clip == selected:
+                self.clips.setCurrentItem(item)
+        self.clips.blockSignals(False)
+        self.length.setText(f"{tr('Duration')}: {seconds_label(state.duration)}")
+        for row in range(self.steps.count()):
+            item = self.steps.item(row)
+            sid = str(item.data(CLIP_ROLE))
+            on = state.step_enabled(sid)
+            flags = item.flags()
+            item.setFlags(flags | Qt.ItemFlag.ItemIsEnabled if on else flags & ~Qt.ItemFlag.ItemIsEnabled)
+            item.setToolTip("" if on else tr("Comes in a later version of the quick mode"))
+        self._update_buttons()
+
+    def _update_buttons(self) -> None:
+        index = self.clips.currentRow()
+        n = len(self.state.clips)
+        chosen = 0 <= index < n
+        self.cut_button.setEnabled(n > 0)
+        self.delete_button.setEnabled(chosen)
+        self.earlier_button.setEnabled(chosen and index > 0)
+        self.later_button.setEnabled(chosen and index < n - 1)
+        self.check_button.setEnabled(n > 0)
+        self.editor_button.setEnabled(self.state.sequence is not None)
+
+    def selected_clip(self) -> int | None:
+        item = self.clips.currentItem()
+        value = item.data(CLIP_ROLE) if item is not None else None
+        return value if isinstance(value, int) else None
+
+    # ----- user actions -----
+    def choose_media(self) -> None:
+        paths, _f = QFileDialog.getOpenFileNames(self, tr("Import…"), "", MEDIA_FILTER)
+        if paths:
+            self.load(paths)
+
+    def load(self, paths: list[str]) -> None:
+        """Files opened or dropped: a new quick clip from them when there is none with clips yet,
+        else added at its end."""
+        aspect = str(self.aspect.currentData() or ASPECTS[0])
+        if not self.state.clips:
+            self.run("quickClip.newFromMedia", {"paths": paths, "aspect": aspect})
+        else:
+            self.host.place_files(paths, self.state.duration, "V1")
+            self.schedule_refresh()
+
+    def dragEnterEvent(self, e: QDragEnterEvent) -> None:
+        if e.mimeData().hasUrls() and any(u.isLocalFile() for u in e.mimeData().urls()):
+            e.acceptProposedAction()
+
+    def dropEvent(self, e: QDropEvent) -> None:
+        paths = [u.toLocalFile() for u in e.mimeData().urls() if u.isLocalFile()]
+        if paths:
+            e.acceptProposedAction()
+            self.load(paths)
+
+    def _aspect_chosen(self, _index: int) -> None:
+        aspect = str(self.aspect.currentData() or "")
+        if aspect and aspect != self.state.aspect:
+            self.run("quickClip.open", {"aspect": aspect})
+
+    def _step_chosen(self, row: int) -> None:
+        if 0 <= row < self.pages.count():
+            self.pages.setCurrentIndex(row)
+
+    def _clip_chosen(self, row: int) -> None:
+        self._update_buttons()
+        if 0 <= row < len(self.state.clips):
+            c = self.state.clips[row]
+            self.run("timeline.select", {"clips": [c.clip]})
+            self.run("playhead.set", {"time": c.start})
+
+    def cut(self) -> None:
+        """Cut at the Program monitor's playhead (Add Edit)."""
+        playhead = self.host.program_playhead()
+        if clip_at(self.state.clips, playhead) is None:
+            self._say(tr("Move the playhead over a clip to cut it"))
+            return
+        self.run("timeline.select", {"clips": []})
+        self.run("sequence.addEdit", {"time": playhead})
+
+    def delete_clip(self) -> None:
+        clip = self.selected_clip()
+        if clip is not None:
+            self.run("edit.rippleDelete", {"clips": [clip]})
+
+    def move_clip(self, direction: int) -> None:
+        moves = swap_moves(self.state.clips, self.clips.currentRow(), direction)
+        if moves is not None:
+            self.run("timeline.move", {"moves": moves})
+
+    def check_and_export(self) -> None:
+        """Check Before Export for the chosen platform, then the Quick Export popup."""
+        zone = str(self.zone.currentData() or "") or "none"
+
+        def checked(result: Any, _b: bytes | None) -> None:
+            issues = result.get("issues") if isinstance(result, dict) else None
+            count = len(issues) if isinstance(issues, list) else 0
+            self.check_result.setText(
+                tr("No problems found.") if count == 0 else fmt("{count} problems marked on the timeline.", count=count)
+            )
+            b = self.check_button
+            self.host.open_quick_export_at(b.mapToGlobal(b.rect().bottomRight()) + QPoint(0, 4))
+            self.schedule_refresh()
+
+        self.engine.execute("sequence.checkDelivery", {"zone": zone}, on_reply=checked, on_error=self._failed)

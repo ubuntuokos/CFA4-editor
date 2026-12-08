@@ -5766,3 +5766,17 @@ export.summary	Low	niska
 	Top to Bottom	Odozgo prema dolje
 	Expr	Izraz
 	Save Expression	Spremi izraz
+	Quick Clip	Brzi isječak
+	Open in Quick Mode	Otvori u brzom načinu
+	Open in Full Editor	Otvori u punom uređivaču
+	Drag video files here, or click Open…	Povucite videodatoteke ovamo ili kliknite Otvori…
+	Cut at Playhead	Reži na glavi reprodukcije
+	Move Earlier	Pomakni ranije
+	Move Later	Pomakni kasnije
+	Check and Export…	Provjeri i izvezi…
+	Comes in a later version of the quick mode	Dolazi u kasnijoj verziji brzog načina
+	No problems found.	Nisu pronađeni problemi.
+	{count} problems marked on the timeline.	Broj problema označenih na vremenskoj crti: {count}.
+	No quick clip yet	Još nema brzog isječka
+	Move the playhead over a clip to cut it	Za rez postavite glavu reprodukcije iznad isječka
+	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}

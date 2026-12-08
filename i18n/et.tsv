@@ -5766,3 +5766,17 @@ export.summary	Low	madal
 	Top to Bottom	Ülalt alla
 	Expr	Avaldis
 	Save Expression	Salvesta avaldis
+	Quick Clip	Kiirklipp
+	Open in Quick Mode	Ava kiirrežiimis
+	Open in Full Editor	Ava täisredaktoris
+	Drag video files here, or click Open…	Lohista videofailid siia või klõpsa Ava…
+	Cut at Playhead	Lõika esituspea kohalt
+	Move Earlier	Liiguta varasemaks
+	Move Later	Liiguta hilisemaks
+	Check and Export…	Kontrolli ja ekspordi…
+	Comes in a later version of the quick mode	Tuleb kiirrežiimi hilisemas versioonis
+	No problems found.	Probleeme ei leitud.
+	{count} problems marked on the timeline.	Ajajoonel on märgitud {count} probleemi.
+	No quick clip yet	Kiirklippi veel pole
+	Move the playhead over a clip to cut it	Klipi lõikamiseks vii esituspea klipi kohale
+	Some files were not imported: {errors}	Mõnda faili ei imporditud: {errors}

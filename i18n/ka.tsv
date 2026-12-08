@@ -5767,3 +5767,17 @@ export.summary	Low	დაბალი
 	Top to Bottom	ზემოდან ქვემოთ
 	Expr	გამოსახულება
 	Save Expression	გამოსახულების შენახვა
+	Quick Clip	სწრაფი კლიპი
+	Open in Quick Mode	სწრაფ რეჟიმში გახსნა
+	Open in Full Editor	სრულ რედაქტორში გახსნა
+	Drag video files here, or click Open…	ჩამოიტანეთ ვიდეოფაილები აქ ან დააწკაპუნეთ „გახსნა…“
+	Cut at Playhead	ჭრა დაკვრის მაჩვენებელთან
+	Move Earlier	უფრო ადრე გადატანა
+	Move Later	უფრო გვიან გადატანა
+	Check and Export…	შემოწმება და ექსპორტი…
+	Comes in a later version of the quick mode	გამოჩნდება სწრაფი რეჟიმის მომდევნო ვერსიაში
+	No problems found.	პრობლემები ვერ მოიძებნა.
+	{count} problems marked on the timeline.	დროის ხაზზე მონიშნული პრობლემები: {count}.
+	No quick clip yet	სწრაფი კლიპი ჯერ არ არის
+	Move the playhead over a clip to cut it	კლიპის გასაჭრელად დაკვრის მაჩვენებელი მასზე დააყენეთ
+	Some files were not imported: {errors}	ზოგიერთი ფაილი არ შემოიტანა: {errors}

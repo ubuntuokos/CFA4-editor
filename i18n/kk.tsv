@@ -5766,3 +5766,17 @@ export.summary	Low	төмен
 	Top to Bottom	Жоғарыдан төмен
 	Expr	Өрнек
 	Save Expression	Өрнекті сақтау
+	Quick Clip	Жылдам клип
+	Open in Quick Mode	Жылдам режимде ашу
+	Open in Full Editor	Толық редакторда ашу
+	Drag video files here, or click Open…	Бейне файлдарды осында сүйреңіз немесе «Ашу…» түймесін басыңыз
+	Cut at Playhead	Ойнату көрсеткішінде кесу
+	Move Earlier	Ертерек жылжыту
+	Move Later	Кейінірек жылжыту
+	Check and Export…	Тексеру және экспорттау…
+	Comes in a later version of the quick mode	Жылдам режимнің кейінгі нұсқасында келеді
+	No problems found.	Ешқандай мәселе табылмады.
+	{count} problems marked on the timeline.	Уақыт сызығында белгіленген мәселелер: {count}.
+	No quick clip yet	Әзірге жылдам клип жоқ
+	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
+	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}

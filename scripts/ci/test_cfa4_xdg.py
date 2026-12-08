@@ -160,6 +160,7 @@ class XDGDesktopMetadataTests(unittest.TestCase):
             "dest-filename: LGPL-3",
             "dest-filename: LGPL-2.1",
             f"packaging/linux/{APP}.credits.desktop",
+            f"packaging/linux/{APP}.quickclip.desktop",
         ):
             self.assertIn(step, source)
         pins = (ROOT / "requirements" / "linux-amd64.txt").read_text(encoding="utf-8")

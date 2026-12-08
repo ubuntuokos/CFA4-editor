@@ -5767,3 +5767,17 @@ export.summary	Low	žema
 	Top to Bottom	Iš viršaus į apačią
 	Expr	Išraiška
 	Save Expression	Įrašyti išraišką
+	Quick Clip	Greitasis klipas
+	Open in Quick Mode	Atidaryti greituoju režimu
+	Open in Full Editor	Atidaryti visame redaktoriuje
+	Drag video files here, or click Open…	Vilkite vaizdo failus čia arba spustelėkite Atidaryti…
+	Cut at Playhead	Kirpti ties grojimo galvute
+	Move Earlier	Perkelti anksčiau
+	Move Later	Perkelti vėliau
+	Check and Export…	Patikrinti ir eksportuoti…
+	Comes in a later version of the quick mode	Bus vėlesnėje greitojo režimo versijoje
+	No problems found.	Problemų nerasta.
+	{count} problems marked on the timeline.	Laiko juostoje pažymėta problemų: {count}.
+	No quick clip yet	Greitojo klipo dar nėra
+	Move the playhead over a clip to cut it	Norėdami kirpti, perkelkite grojimo galvutę ant klipo
+	Some files were not imported: {errors}	Kai kurie failai neimportuoti: {errors}

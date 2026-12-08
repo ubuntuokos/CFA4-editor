@@ -5747,3 +5747,17 @@
 	Top to Bottom	Згори вниз
 	Expr	Вираз
 	Save Expression	Зберегти вираз
+	Quick Clip	Швидкий кліп
+	Open in Quick Mode	Відкрити у швидкому режимі
+	Open in Full Editor	Відкрити в повному редакторі
+	Drag video files here, or click Open…	Перетягніть сюди відеофайли або натисніть «Відкрити…»
+	Cut at Playhead	Розрізати за вказівником відтворення
+	Move Earlier	Перемістити раніше
+	Move Later	Перемістити пізніше
+	Check and Export…	Перевірити й експортувати…
+	Comes in a later version of the quick mode	З'явиться в наступній версії швидкого режиму
+	No problems found.	Проблем не знайдено.
+	{count} problems marked on the timeline.	Позначено проблем на таймлайні: {count}.
+	No quick clip yet	Швидкого кліпу ще немає
+	Move the playhead over a clip to cut it	Щоб розрізати кліп, поставте над ним вказівник відтворення
+	Some files were not imported: {errors}	Деякі файли не імпортовано: {errors}

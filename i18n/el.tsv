@@ -5766,3 +5766,17 @@ export.summary	Low	χαμηλή
 	Top to Bottom	Πάνω προς κάτω
 	Expr	Έκφραση
 	Save Expression	Αποθήκευση έκφρασης
+	Quick Clip	Γρήγορο κλιπ
+	Open in Quick Mode	Άνοιγμα σε γρήγορη λειτουργία
+	Open in Full Editor	Άνοιγμα στον πλήρη επεξεργαστή
+	Drag video files here, or click Open…	Σύρετε αρχεία βίντεο εδώ ή πατήστε Άνοιγμα…
+	Cut at Playhead	Κοπή στην κεφαλή αναπαραγωγής
+	Move Earlier	Μετακίνηση νωρίτερα
+	Move Later	Μετακίνηση αργότερα
+	Check and Export…	Έλεγχος και εξαγωγή…
+	Comes in a later version of the quick mode	Έρχεται σε επόμενη έκδοση της γρήγορης λειτουργίας
+	No problems found.	Δεν βρέθηκαν προβλήματα.
+	{count} problems marked on the timeline.	Επισημάνθηκαν προβλήματα στη γραμμή χρόνου: {count}.
+	No quick clip yet	Δεν υπάρχει ακόμη γρήγορο κλιπ
+	Move the playhead over a clip to cut it	Τοποθετήστε την κεφαλή αναπαραγωγής πάνω σε ένα κλιπ για να το κόψετε
+	Some files were not imported: {errors}	Ορισμένα αρχεία δεν εισήχθησαν: {errors}

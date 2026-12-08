@@ -5762,3 +5762,17 @@
 	Top to Bottom	从上到下
 	Expr	表达式
 	Save Expression	保存表达式
+	Quick Clip	快速剪辑
+	Open in Quick Mode	在快速模式中打开
+	Open in Full Editor	在完整编辑器中打开
+	Drag video files here, or click Open…	将视频文件拖到此处，或点击“打开…”
+	Cut at Playhead	在播放头处剪切
+	Move Earlier	前移
+	Move Later	后移
+	Check and Export…	检查并导出…
+	Comes in a later version of the quick mode	将在快速模式的后续版本中提供
+	No problems found.	未发现问题。
+	{count} problems marked on the timeline.	已在时间线上标记 {count} 个问题。
+	No quick clip yet	尚无快速剪辑
+	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
+	Some files were not imported: {errors}	部分文件未能导入：{errors}

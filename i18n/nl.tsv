@@ -5764,3 +5764,17 @@ export.summary	Low	laag
 	Top to Bottom	Boven naar onder
 	Expr	Expressie
 	Save Expression	Expressie opslaan
+	Quick Clip	Snelle clip
+	Open in Quick Mode	Openen in snelle modus
+	Open in Full Editor	Openen in de volledige editor
+	Drag video files here, or click Open…	Sleep videobestanden hierheen of klik op Openen…
+	Cut at Playhead	Knippen bij afspeelkop
+	Move Earlier	Naar voren
+	Move Later	Naar achteren
+	Check and Export…	Controleren en exporteren…
+	Comes in a later version of the quick mode	Komt in een latere versie van de snelle modus
+	No problems found.	Geen problemen gevonden.
+	{count} problems marked on the timeline.	{count} problemen gemarkeerd op de tijdlijn.
+	No quick clip yet	Nog geen snelle clip
+	Move the playhead over a clip to cut it	Zet de afspeelkop op een clip om die te knippen
+	Some files were not imported: {errors}	Sommige bestanden zijn niet geïmporteerd: {errors}

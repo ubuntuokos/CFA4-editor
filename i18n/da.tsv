@@ -5766,3 +5766,17 @@ export.summary	Low	lav
 	Top to Bottom	Top til bund
 	Expr	Udtryk
 	Save Expression	Gem udtryk
+	Quick Clip	Hurtigklip
+	Open in Quick Mode	Åbn i hurtig tilstand
+	Open in Full Editor	Åbn i den fulde editor
+	Drag video files here, or click Open…	Træk videofiler hertil, eller klik på Åbn…
+	Cut at Playhead	Klip ved afspilningshovedet
+	Move Earlier	Flyt tidligere
+	Move Later	Flyt senere
+	Check and Export…	Kontrollér og eksportér…
+	Comes in a later version of the quick mode	Kommer i en senere version af hurtig tilstand
+	No problems found.	Ingen problemer fundet.
+	{count} problems marked on the timeline.	{count} problemer markeret på tidslinjen.
+	No quick clip yet	Intet hurtigklip endnu
+	Move the playhead over a clip to cut it	Flyt afspilningshovedet over et klip for at klippe det
+	Some files were not imported: {errors}	Nogle filer blev ikke importeret: {errors}

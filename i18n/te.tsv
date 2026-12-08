@@ -5768,3 +5768,17 @@ export.summary	Low	తక్కువ
 	Top to Bottom	పై నుండి కిందికి
 	Expr	వ్యక్తీకరణ
 	Save Expression	వ్యక్తీకరణను సేవ్ చేయండి
+	Quick Clip	త్వరిత క్లిప్
+	Open in Quick Mode	త్వరిత మోడ్‌లో తెరువు
+	Open in Full Editor	పూర్తి ఎడిటర్‌లో తెరువు
+	Drag video files here, or click Open…	వీడియో ఫైళ్లను ఇక్కడికి లాగండి, లేదా తెరువు… నొక్కండి
+	Cut at Playhead	ప్లేహెడ్ వద్ద కత్తిరించు
+	Move Earlier	ముందుకు జరుపు
+	Move Later	వెనక్కి జరుపు
+	Check and Export…	తనిఖీ చేసి ఎగుమతి చేయి…
+	Comes in a later version of the quick mode	త్వరిత మోడ్ యొక్క తరువాతి వెర్షన్‌లో వస్తుంది
+	No problems found.	సమస్యలేమీ కనబడలేదు.
+	{count} problems marked on the timeline.	టైమ్‌లైన్‌పై {count} సమస్యలు గుర్తించబడ్డాయి.
+	No quick clip yet	ఇంకా త్వరిత క్లిప్ లేదు
+	Move the playhead over a clip to cut it	కత్తిరించడానికి ప్లేహెడ్‌ను క్లిప్ పైకి తీసుకెళ్లండి
+	Some files were not imported: {errors}	కొన్ని ఫైళ్లు దిగుమతి కాలేదు: {errors}

@@ -5803,3 +5803,17 @@ export.summary	Low	alacsony
 	Top to Bottom	Fentről lefelé
 	Expr	Kifejezés
 	Save Expression	Kifejezés mentése
+	Quick Clip	Gyors klip
+	Open in Quick Mode	Megnyitás gyors módban
+	Open in Full Editor	Megnyitás a teljes szerkesztőben
+	Drag video files here, or click Open…	Húzz ide videófájlokat, vagy kattints a Megnyitás… gombra
+	Cut at Playhead	Vágás a lejátszófejnél
+	Move Earlier	Előrébb
+	Move Later	Hátrébb
+	Check and Export…	Ellenőrzés és exportálás…
+	Comes in a later version of the quick mode	A gyors mód egy későbbi változatában érkezik
+	No problems found.	Nem találtam hibát.
+	{count} problems marked on the timeline.	{count} hibát jelöltem az idővonalon.
+	No quick clip yet	Még nincs gyors klip
+	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
+	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
