@@ -10530,6 +10530,11 @@
   },
   {
    "from": "cfa4-engine/masks.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/masks.rs",
    "item": "cftrack",
    "to": "cfa4-render"
   },
