@@ -13,6 +13,8 @@
 - 2026-12-07 06:42 — a terv jóváhagyva (t163u; mentve előtte: `MG10-TERV.v3-dontesek.md`). Az állapotsor és a forráslista a jóváhagyott állapotra frissítve; a technikai tartalom nem változott.
 - 2026-12-07 — F0 pusholva: `cursor/gesture-mg10-f0` @ `7f20a9b41` (alap: `cursor/gesture-mg9-f4` `68ee2460f`), PR #273, `mg10-f0.bundle` (verify: okay). A repóbeli másolat a v4 jóváhagyott változattal bájtra azonos.
 - 2026-12-07 — F1 pusholva: `cursor/gesture-mg10-f1` @ `1dd87b52a` (alap: `cursor/gesture-mg10-f0`), PR #278, `mg10-f1.bundle` (verify: okay). Szükséges, jelölt eltérés: meglévő MG8/MG9-tesztállítások (V-19 hossza 8 → 9, `source.open` már nem tiltott, `projectItem` már nem ellenséges); a Project-hatókörű `Shift+O` a PREMIERE táblában van, nem a `CFA4_PANEL`-ben (forráspontosítás).
+- 2026-12-07 — F2 pusholva: `cursor/gesture-mg10-f2` @ `3929f807a` (alap: `cursor/gesture-mg10-f1`), PR #280, `mg10-f2.bundle` (verify: okay). Szükséges, jelölt eltérés: az F1 motortesztjeinek kötései `global` helyett `Project` kontextusban (a modulkontextus nem esik vissza `global`-ra); a [DÖNTÉS 7] következménye, hogy egy `global` kötés a Project panel fölött már nem fut (mint az MG9 F3 óta az Effects fán).
+- 2026-12-07 — F3 (`cursor/gesture-mg10-f3`, alap: F2): validációs jelentés (`…-MG10-VALIDACIO.md`), `deferred-physical-tests.md` P-MG10-1…6, `qt-parity.md` 6.23 frissítés és új 6.33, `hardware-parity.md` gesztussor és naplósor. Az MG10 kapuja a P-MG10-1…6 méréséig részben teljesül. Utána új Gazda-issue a #228 (MG9), #162 (MG8) és #29 (MG7) után ([DÖNTÉS 12, t163u]).
 
 ## 1. Cél, és miért ez a következő lépés
 
