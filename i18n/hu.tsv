@@ -5875,6 +5875,92 @@ gesture.warning	V-14: the system's middle-button emulation can turn a primary + 
 gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	A(z) {id} gesztus hozzárendelése le van tiltva: a parancs nem lejátszás, lejátszófej, ablak vagy V-19 gesztusparancs.
 gesture.warning	gesture template {id} is disabled: more than {n} points	A(z) {id} gesztussablon le van tiltva: több mint {n} pont.
 gesture.warning	evdev is stored and is not opened; the Qt path stays	Az evdev tárolva van, de nincs megnyitva; a Qt-út marad.
+# GESZTUS-HU-MOTORHIBAK: the engine refusals of surface.gesture (context "gesture.error", source = the engine template; python/cfa4_qt/gesture_errors.py)
+gesture.error	invalid parameters for `{cmd}`: {msg}	érvénytelen paraméterek a(z) `{cmd}` parancsnál: {msg}
+gesture.error	a caption target needs caption	a feliratcélhoz kell a caption mező
+gesture.error	a combination needs 2 roles	a kombinációhoz 2 szerep kell
+gesture.error	a combination needs 2 to 8 roles	a kombinációhoz 2–8 szerep kell
+gesture.error	a hold needs one role	a tartáshoz egy szerep kell
+gesture.error	a keyframe target needs clip	a kulcskockacélhoz kell a clip mező
+gesture.error	a keyframe target needs effect	a kulcskockacélhoz kell az effect mező
+gesture.error	a keyframe target needs param	a kulcskockacélhoz kell a param mező
+gesture.error	a media asset target needs path	a médiaelem-célhoz kell a path mező
+gesture.error	a multi-button gesture needs a gesture id	a többgombos gesztushoz gesztusazonosító kell
+gesture.error	a point is not a pair	egy pont nem számpár
+gesture.error	a point is not an integer	egy pont nem egész szám
+gesture.error	a point is out of range	egy pont a megengedett tartományon kívül van
+gesture.error	a project item target needs item	a projektelem-célhoz kell az item mező
+gesture.error	a rocker needs two different roles, first then second	a billentéshez két különböző szerep kell, előbb az első, majd a második
+gesture.error	a role is not a number	egy szerep nem szám
+gesture.error	a target has an unknown field	a cél ismeretlen mezőt tartalmaz
+gesture.error	a target is an object	a célnak objektumnak kell lennie
+gesture.error	a threshold is out of range	egy küszöb a megengedett tartományon kívül van
+gesture.error	a timeline clip target needs clip	az idővonal-klipcélhoz kell a clip mező
+gesture.error	a track keyframe target needs lane	a sávkulcskocka-célhoz kell a lane mező
+gesture.error	a track keyframe target needs strip	a sávkulcskocka-célhoz kell a strip mező
+gesture.error	a transition target needs transition	az átmenetcélhoz kell a transition mező
+gesture.error	a wheel delta is an integer of at most 100000	a görgetés mértéke legfeljebb 100000 abszolút értékű egész szám
+gesture.error	a wheel takes 0 to 8 roles	a görgős indító 0–8 szerepet fogad el
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	a görgős indítóhoz a wheel értéke up, down, left vagy right kell, és csak a görgős indító kaphat ilyet
+gesture.error	activation is press or release	az activation értéke press vagy release
+gesture.error	activation on release is for a rocker	a felengedéskori aktiválás csak billentéshez való
+gesture.error	an area selection runs no command; the panel applies it to its own selection	a területkijelölés nem futtat parancsot; a panel a saját kijelölésére alkalmazza
+gesture.error	an area selection takes 1 to 8 roles	a területkijelölés 1–8 szerepet fogad el
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	a területindítóhoz az area értéke select, add vagy deselect kell, és csak a területindító kaphat ilyet
+gesture.error	an effect target needs effect	az effektcélhoz kell az effect mező
+gesture.error	area is select, add or deselect	az area értéke select, add vagy deselect
+gesture.error	button name is not usable	a gomb neve nem használható
+gesture.error	code is required	a code megadása kötelező
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	a parancs nem lejátszás, lejátszófej, ablak vagy V-19 gesztusparancs
+gesture.error	context is not usable	a környezet nem használható
+gesture.error	device is an evdev device id	a device egy evdev-eszközazonosító
+gesture.error	device is pointer:seat or an evdev device id	a device pointer:seat vagy evdev-eszközazonosító
+gesture.error	document format is not a gesture profile	a dokumentum formátuma nem gesztusprofil
+gesture.error	document is required	a document megadása kötelező
+gesture.error	draw a gesture first	előbb rajzoljon egy gesztust
+gesture.error	enabled, swap or takeOver is required	az enabled, a swap vagy a takeOver megadása kötelező
+gesture.error	from is editor or window	a from értéke editor vagy window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	a gesztus görgős, billentéses vagy gesztusindítóhoz tartozik
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	a gesztusnak {samples} mintája van; a határ {MAX_SAMPLES}
+gesture.error	gesture id is not usable	a gesztusazonosító nem használható
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	a(z) `{id}` gesztussablonnak {points} pontja van; a határ {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	a gesztussablon nem használható
+gesture.error	hand is follow, right or left	a hand értéke follow, right vagy left
+gesture.error	hud is not an object	a hud nem objektum
+gesture.error	learn mode or phase is not usable	a tanulási mód vagy szakasz nem használható
+gesture.error	op is export, import, save, load or delete	az op értéke export, import, save, load vagy delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	az op értéke press, move, release, cancel, focus, activate, tick vagy wheel
+gesture.error	op is set or remove	az op értéke set vagy remove
+gesture.error	params are too long	a params túl hosszú
+gesture.error	params is an object	a params értéke objektum
+gesture.error	points are empty or too long	a pontok listája üres vagy túl hosszú
+gesture.error	points are required	a points megadása kötelező
+gesture.error	profile is missing	hiányzik a profile
+gesture.error	roles are a list	a roles értéke lista
+gesture.error	roles are required	a roles megadása kötelező
+gesture.error	spatial is required	a spatial megadása kötelező
+gesture.error	state is required	a state megadása kötelező
+gesture.error	swap is auto, swaps or keeps	a swap értéke auto, swaps vagy keeps
+gesture.error	takeOver is another evdev device id	a takeOver egy másik evdev-eszközazonosító
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect or projectItem	a cél fajtája mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect vagy projectItem
+gesture.error	target path is not usable	a cél útvonala nem használható
+gesture.error	target {key} is a time below 2^62	a cél {key} mezőjének 2^62 alatti időnek kell lennie
+gesture.error	target {what} is an index of at most 4096	a cél {what} mezőjének legfeljebb 4096-os indexnek kell lennie
+gesture.error	target {what} is not usable	a cél {what} mezője nem használható
+gesture.error	the file is not a pointer profile	a fájl nem mutatóprofil
+gesture.error	the old device is still plugged in	a régi eszköz még csatlakoztatva van
+gesture.error	thresholds are out of range	a küszöbök a megengedett tartományon kívül vannak
+gesture.error	timeoutMs is at most 10000	a timeoutMs legfeljebb 10000 lehet
+gesture.error	too many bindings on this device	túl sok hozzárendelés ezen az eszközön
+gesture.error	too many button names	túl sok gombnév
+gesture.error	too many combinations	túl sok kombináció
+gesture.error	too many evdev devices	túl sok evdev-eszköz
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	a trigger értéke chord, hold, wheel, rocker, gesture vagy area
+gesture.error	unknown evdev device	ismeretlen evdev-eszköz
+gesture.error	wheel is up, down, left or right	a wheel értéke up, down, left vagy right
+gesture.error	widget is not usable	a vezérlőelem nem használható
+gesture.error	{key} is out of range	{key} a megengedett tartományon kívül van
+gesture.error	{key} is required	{key} megadása kötelező
 # F10-C18c: character animation
 	Animate	Animálás
 	Backward	Visszafelé
