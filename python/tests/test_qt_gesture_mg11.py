@@ -9,6 +9,11 @@ carries the selection, once for the rectangle. The Media Browser area (MG5) is u
 F2 ([DÖNTÉS 8]): on the Freeform canvas the area goes to the canvas's own selection by the marquee's
 rule (the cards whose card rectangle the rectangle meets, a stacked card included): ``select`` /
 ``add`` / ``deselect`` = hit / selected | hit / selected - hit, one ``project.select``.
+
+F3 ([DÖNTÉS 10, 11, 12]): a Text panel Captions row is a ``caption`` target (the cell's caption id),
+a Graphics row a ``timelineClip`` target (the row's clip; the layer does not count). The Transcript,
+the header row, empty space and a cell being edited send none. The panel's widgets are the Text
+context (``_panel_widget``; gesture_ui.rs module_of).
 """
 
 from __future__ import annotations
@@ -30,11 +35,15 @@ from cfa4_qt.gesture_hud import (  # noqa: E402
     GestureLayer,
     _area_view,
     _conflicts,
+    _panel_widget,
+    _widget_name,
     apply_area,
     apply_freeform_area,
     target_at,
 )
 from cfa4_qt.panels.project import BIN_ROLE, ITEM_ROLE, BinView, ProjectPanel  # noqa: E402
+from cfa4_qt.panels.text import ID_ROLE, TextPanel  # noqa: E402
+from cfa4_qt.window_menu import PANELS  # noqa: E402
 
 PRESS = QtCore.QEvent.Type.MouseButtonPress
 RELEASE = QtCore.QEvent.Type.MouseButtonRelease
@@ -471,3 +480,131 @@ def test_an_area_stroke_over_the_freeform_canvas_selects_once(app: Any) -> None:
     finally:
         layer.deleteLater()
         _close(host)
+
+
+# F3: a caption track with two captions, and two graphics rows (a title's two layers, another clip)
+CAPTIONS = {
+    "tracks": [
+        {
+            "id": 1,
+            "label": "C1",
+            "name": "Subtitles",
+            "captions": [
+                {"id": 11, "start": 0, "end": 1000, "in": "00:00:00:00", "out": "00:00:01:00", "text": "Hello"},
+                {"id": 12, "start": 2000, "end": 3000, "in": "00:00:02:00", "out": "00:00:03:00", "text": "World"},
+            ],
+        }
+    ],
+    "selection": [],
+}
+GRAPHICS = [
+    {"clip": 21, "layer": 0, "timecode": "00:00:04:00", "track": "V2", "name": "Title", "text": "HELLO", "at": 0},
+    {"clip": 21, "layer": 1, "timecode": "00:00:04:00", "track": "V2", "name": "Title", "text": "SUB", "at": 0},
+    {"clip": 22, "layer": 0, "timecode": "00:00:09:00", "track": "V3", "name": "Lower third", "text": "Name", "at": 0},
+]
+# (a Qt item role cannot hold more than 64 signed bits; a Graphics row's (clip, layer) is a Python
+# tuple and also tries 2**64)
+BAD_IDS: tuple[Any, ...] = (-1, "11", True, 1.5, None)
+
+
+def _text_panel(tab: str) -> TextPanel:
+    panel = TextPanel(None)
+    panel.resize(600, 400)
+    panel.set_sequence({"playhead": 5000})
+    panel.set_tab(tab)
+    panel.captions.set_data(CAPTIONS)
+    panel.graphics.set_rows(GRAPHICS)
+    panel.show()
+    QtWidgets.QApplication.processEvents()
+    return panel
+
+
+def _cell_at(table: QtWidgets.QTableWidget, row: int, col: int) -> QtCore.QPoint:
+    cell = table.item(row, col)
+    assert cell is not None
+    return table.viewport().mapToGlobal(table.visualItemRect(cell).center())
+
+
+def test_a_captions_row_is_a_caption_target(app: Any) -> None:
+    panel = _text_panel("Captions")
+    table = panel.captions.table
+    viewport = table.viewport()
+    try:
+        assert table.objectName() == "text.captions.list" and table.isVisible()
+        assert table.rowCount() == 2
+        for row, ident in ((0, 11), (1, 12)):
+            for col in range(table.columnCount()):
+                assert target_at(viewport, _cell_at(table, row, col)) == {"kind": "caption", "caption": ident}
+        assert _widget_name(viewport) == "text.captions.list"
+        # the header row and the empty space under the rows are no target
+        header = table.horizontalHeader()
+        assert target_at(header.viewport(), header.viewport().mapToGlobal(QtCore.QPoint(10, 5))) is None
+        assert target_at(viewport, viewport.mapToGlobal(QtCore.QPoint(10, viewport.height() - 3))) is None
+        # an id the engine would refuse names nothing
+        cell = table.item(0, 4)
+        assert cell is not None
+        at = _cell_at(table, 0, 4)
+        for bad in BAD_IDS:
+            cell.setData(ID_ROLE, bad)
+            assert target_at(viewport, at) is None, bad
+        # the search field is no target and wins over a stroke (a QLineEdit)
+        search = panel.captions.search
+        assert target_at(search, search.mapToGlobal(QtCore.QPoint(2, 2))) is None
+    finally:
+        _close(panel)
+
+
+def test_a_graphics_row_is_its_clip(app: Any) -> None:
+    panel = _text_panel("Graphics")
+    table = panel.graphics.table
+    viewport = table.viewport()
+    try:
+        assert table.objectName() == "text.graphics.list" and table.isVisible()
+        assert table.rowCount() == 3
+        # both layers of the title are the title clip; the layer does not count
+        for row, clip in ((0, 21), (1, 21), (2, 22)):
+            for col in range(table.columnCount()):
+                assert target_at(viewport, _cell_at(table, row, col)) == {"kind": "timelineClip", "clip": clip}
+        assert _widget_name(viewport) == "text.graphics.list"
+        cell = table.item(2, 0)
+        assert cell is not None
+        at = _cell_at(table, 2, 0)
+        for bad in (*((value, 0) for value in BAD_IDS), (2**64, 0), 22, (22,), (22, 0, 1), "22"):
+            cell.setData(ID_ROLE, bad)
+            assert target_at(viewport, at) is None, bad
+    finally:
+        _close(panel)
+
+
+def test_the_transcript_and_the_editor_are_no_target(app: Any) -> None:
+    panel = _text_panel("Transcript")
+    try:
+        words = panel.findChild(QtWidgets.QWidget, "text.transcript.words")
+        assert words is not None
+        assert target_at(words, words.mapToGlobal(QtCore.QPoint(5, 5))) is None
+        assert _widget_name(words) == "text.transcript.words"
+        panel.set_tab("Captions")
+        app.processEvents()
+        table = panel.captions.table
+        cell = table.item(0, 4)
+        assert cell is not None and cell.flags() & QtCore.Qt.ItemFlag.ItemIsEditable
+        table.editItem(cell)
+        app.processEvents()
+        editor = table.findChild(QtWidgets.QLineEdit)
+        assert editor is not None and editor.isVisible()
+        event = QtGui.QMouseEvent(
+            PRESS, QtCore.QPointF(2, 2), QtCore.QPointF(2, 2), SIDE, SIDE, QtCore.Qt.KeyboardModifier.NoModifier
+        )
+        assert _conflicts(editor, event, 8), "a cell being edited is protected"
+        assert not _conflicts(table.viewport(), event, 8)
+    finally:
+        _close(panel)
+
+
+def test_the_text_panel_is_the_text_context(app: Any) -> None:
+    for name in ("panel.Text", "text.captions.list", "text.graphics.list", "text.transcript.words", "text.tabs"):
+        assert _panel_widget(name), name
+    for name in ("panel.TextToSpeech", "textToSpeech.voice", "texts.list"):
+        assert not _panel_widget(name), name
+    # the Text profile row's window command is a Window menu entry
+    assert "Text" in [entry.title for entry in PANELS]

@@ -2304,6 +2304,11 @@ const AUDIO_COMMANDS: &[&str] = &[
 /// built-in map: `source.open` takes the project item under the pointer (`projectItem`).
 const PROJECT_COMMANDS: &[&str] = &["source.open", "window.panel.Project"];
 
+/// MG11 [DÖNTÉS 12] (István, 2026-12-10): the Text context (the Text panel). No built-in map:
+/// `playhead.set` takes the caption (`caption`) or graphics clip (`timelineClip`) under the
+/// pointer ([DÖNTÉS 10, 11]). No new V-19 command.
+const TEXT_COMMANDS: &[&str] = &["playhead.set", "window.panel.Text"];
+
 fn take_context(context: &str) -> Result<String> {
     let canonical = canonical_context(context);
     if canonical != "global" && !gesture_id_ok(&canonical) {
@@ -2322,6 +2327,8 @@ fn canonical_context(context: &str) -> String {
         "audio" => "Audio".into(),
         // MG10 [DÖNTÉS 7, t163u]
         "project" => "Project".into(),
+        // MG11 [DÖNTÉS 12]
+        "text" => "Text".into(),
         _ => key.to_string(),
     }
 }
@@ -2454,6 +2461,10 @@ fn module_of(widget: &str) -> Option<&'static str> {
     if widget == "panel.Project" || widget.starts_with("project.") || widget.starts_with("projectBin.") {
         return Some("Project");
     }
+    // MG11 [DÖNTÉS 12]: the Text panel and its tabs, lists and fields (`text.*`).
+    if widget == "panel.Text" || widget.starts_with("text.") {
+        return Some("Text");
+    }
     None
 }
 
@@ -2532,6 +2543,7 @@ fn profiles_json(ui: &UiState, prefs: &ControlSurfacePrefs) -> Vec<Value> {
         json!({"context": "VFX", "panel": "", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "Audio", "panel": "Audio Track Mixer", "builtin": true, "mappings": [], "commands": AUDIO_COMMANDS}),
         json!({"context": "Project", "panel": "Project", "builtin": true, "mappings": [], "commands": PROJECT_COMMANDS}),
+        json!({"context": "Text", "panel": "Text", "builtin": true, "mappings": [], "commands": TEXT_COMMANDS}),
     ]
 }
 
@@ -3784,8 +3796,9 @@ mod tests {
         assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
         assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
         let contexts: Vec<&str> = view["profiles"].as_array().unwrap().iter().filter_map(|row| row["context"].as_str()).collect();
-        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row
-        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project"]);
+        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row; MG11 [DÖNTÉS 12]:
+        // the Text context the seventh
+        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project", "Text"]);
         assert_eq!(module_of("panel.EffectControls"), Some("Effects"));
         assert_eq!(module_of("mixer.strip.A1"), Some("Audio"));
         assert_eq!(canonical_context("vfx"), "VFX");
@@ -5293,7 +5306,8 @@ mod mg7_tests {
 #[path = "gesture_ui_mg10_tests.rs"]
 mod mg10_tests;
 /// MG11 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`): the area trigger over the Project
-/// panel (F1), in its own file.
+/// panel (F1) and the Text context with its caption and graphics clip targets (F3), in their own
+/// file.
 #[cfg(test)]
 #[path = "gesture_ui_mg11_tests.rs"]
 mod mg11_tests;
