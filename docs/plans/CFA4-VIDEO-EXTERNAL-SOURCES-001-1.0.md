@@ -3,7 +3,7 @@
 > **Állapot:** JÓVÁHAGYVA – végleges (FINAL-1.0). Horváth István 2026-11-15-én 23:40-kor (Europe/Budapest) jóváhagyta. A V-1–V-14 döntéseket István 2026-11-15-én meghozta (11. fejezet). A jóváhagyás a tervre szól, nem megvalósítási engedély: minden fázis (F0–F6) külön engedélyt igényel, automatikus merge vagy kiadás nincs. A dokumentum a `main`-en van.
 > **Döntés (2026-12-10, István, D-1):** a jóváhagyott eredeti azonosítója `b48d7eb2…` marad (`b48d7eb25f2b8fa57a3df1f08cd1cb1551ce93e597827a9cdd5ebe273cbc4e9e`). A tárolóbeli szöveg ennek a későbbi, jóváhagyott módosítása: a 2026-12-06-i pontosítás, a 2026-12-07-i 5.1 szabály és a 2026-12-10-i átvezetés. A döntéslista: [CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md).
 > **Megerősítés (2026-12-10, István, D-2):** az 5.1 keresési szabálya marad. A `CFA4_FETCH` környezeti változó, ha nem üres, a futtatható fájl útja; különben a futó program melletti `cfa4-fetch`.
-> **Átvezetés (2026-12-10, D-3, D-4, D-5, D-12):** a törzs sémahivatkozásai az external mezőnél v18 és `v17_to_v18` (F1 terv E-1). A `fn v16_to_v17` azonosító a mintában megmaradt: a kódban ez az OM-A1b objektum-migrációja, nem az external lépés. A 4.5, az 5.6 és a 6. fejezet tiltólistájának 3. sora a FIOK-1.0 szerint módosult: a titokhely a Secret Broker, a belépés a Broker elkészültéig blokkolt. A VISION és a SECURITY aktuális sorszámai a `main` `a2385623` állapotára vonatkoznak; a régi számok előzménye: [ELOZMENY](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md) 4. fejezete.
+> **Átvezetés (2026-12-10, D-3, D-4, D-5, D-12):** a törzs sémahivatkozásai az external mezőnél v18 és `v17_to_v18` (F1 terv E-1). A 4.2 minta függvénye `fn v17_to_v18` (István, 2026-12-10 22:13): ez az `external` mező lépése. A kódbeli `fn v16_to_v17` az OM-A1b objektum-migrációja marad. A 4.5, az 5.6 és a 6. fejezet tiltólistájának 3. sora a FIOK-1.0 szerint módosult: a titokhely a Secret Broker, a belépés a Broker elkészültéig blokkolt. A VISION és a SECURITY aktuális sorszámai a `main` `a2385623` állapotára vonatkoznak; a régi számok előzménye: [ELOZMENY](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md) 4. fejezete.
 > **Pontosítás (2026-12-06, István jóváhagyásával):** (1) a `.fcproj` séma **v18** a v17 helyett, mert a v17 az OM-A1b-é (`Project::objects`): a törzsben és az AC-10-ben minden „v17” és a sémalépést jelölő „`v16_to_v17`” a 2026-12-10-i D-3 szerint „v18”, „`v17_to_v18`” ([F1 terv](CFA4-VIDEO-EXTERNAL-SOURCES-001-F1-1.0.md) E-1); (2) a „A dokumentum a `main`-re nem került fel” mondat elavult volt, a 2026-12-10-i D-3 javította, a dokumentum a `main`-en van; (3) a `VISION.md:186` 2026-12-06-án a 187. sor volt, a `CFA4-SECURITY-001.md:122` (D5) a 128. sor; 2026-12-10-én (`a2385623`) a külső videóforrás bejegyzése a 188. sor, a D5 a 131. sor; (4) az F0 ebben a tárolóban a #37, az F3 tervét az F3 előtt újra kell írni (a `cfa4-fetch` már létezik; F1 terv E-2). Részletek: [eltérések jegyzéke](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELTERESEK-2026-12-06.md).
 > **Pontosítás (2026-11-15, Europe/Budapest):** a korábban csak részben olvasott `lib.rs`, `request.rs`, `real_dcpomatic.rs` és `docs/agents.md` teljes olvasása után a 5.1, 5.3, 5.4, 7., 9., 12. és 13. fejezet frissült. Ezt követően a tulajdonos a dokumentumot jóváhagyta (lásd Állapot).
 > **Kiinduló `main`:** `ce8057bb53fdee862a91633608af58d97a5a71c4` (#1385, 2026-11-15 20:59 CET). Ellenőrizve a `git fetch` után: a `main` nem változott. A négy fájl teljes olvasásakor a HEAD ugyanaz volt, fetch, pull és módosítás nélkül.
@@ -194,7 +194,7 @@ pub external: BTreeMap<ItemId, Vec<ExternalRecord>>,
 
 ```rust
 // crates/format/src/lib.rs (a MIGRATIONS a 64–66. sorban, a SCHEMA_VERSION a 69–70. sorban)
-fn v16_to_v17(doc: Value) -> Result<Value, String> {
+fn v17_to_v18(doc: Value) -> Result<Value, String> {
     Ok(doc) // no-op bump: egy régebbi build mentéskor elhagyná az `external` mezőt
 }
 ```
@@ -202,7 +202,7 @@ fn v16_to_v17(doc: Value) -> Result<Value, String> {
 - **Miért no-op lépés:** a docs/project-files.md:69–73 szabálya szerint akkor kell sémaverziót emelni, ha egy régebbi build csendben eldobná az új mezőt. A minta a `v15_to_v16` (format/lib.rs:401–403).
 - **Tesztek:**
   - kézi v16-os fixture a `crates/format/tests/fixtures/` alá (project-files.md:63–66)
-  - `schema_version_matches_table` → 17 (format/lib.rs:410–412)
+  - `schema_version_matches_table` → 18 (format/lib.rs:410–412)
 - **V-14:** a docs/project-files.md:55 táblázata csak v13-ig tart, a kód v16-on áll. Ezt külön dokumentációs javítás rendezi, ennek a tervnek nem része.
 
 ### 4.3 Repair-határok (a studio.rs:236–275 mintájára)
@@ -460,7 +460,7 @@ Ezért csak piaci jelzés (V-1).
 | Szint | Teszt |
 |---|---|
 | `cfa4-project` | A `repair_external()` minden 4.3-szabályra kap ellenséges bemenetet; oda-vissza szerializálás; üres `external` esetén nincs kimenet (`skip_serializing_if`) |
-| `cfa4-format` | v16-os fixture betöltése; `SCHEMA_VERSION == 17`; egy régebbi build v18-at olvasva verzióhibát ad (project-files.md:69–73) |
+| `cfa4-format` | v16-os fixture betöltése; `SCHEMA_VERSION == 18`; egy régebbi build v18-at olvasva verzióhibát ad (project-files.md:69–73) |
 | `cfa4-external` | Validátor: minden 4.5-elutasítás, a 365 napos elévülés, a tiltólista. oEmbed-parser fixture-ökkel: `html` eldobva, nem https URL eldobva, ismeretlen kulcs eldobva, 1 MiB fölött hiba, nem JSON típus hiba. A `kinds ⊄ tos_permits` eset hiba |
 | Folyamatvezérlés (motor) | Hamis `cfa4-fetch` shell-szkripttel, a dcpomatic és dcp-inspect tesztjeinek mintájára (CFA4-DCPOMATIC-001:76; dcpomatic README.md:60–63; dcp-inspect README.md:108–116): pontos argumentumtömb; kiürített környezet; privát könyvtár törlése; a `PATH` soha nem keresett; üres `CFA4_FETCH_BIN` a privát útra esik vissza (lib.rs:181); hiányzó program esetén `external.status` „nem elérhető”; megszakítás, amely a csoport háttérben indított gyermekét is leállítja; időtúllépés; folyamatosan olvasott stdout nagy kimenetnél sem akad el |
 | `cfa4-fetch` | Helyi TLS-tesztszerverrel (hálózat nélküli CI): host nincs a listán; IP-literál; privát cím a DNS-ben; átirányítás nem engedélyezett hostra; 4. átirányítás; nincs `Content-Length`; túlméret; időtúllépés; SIGINT/SIGKILL; `.part` takarítása; SHA-egyezés. Az önlezárás után a `security.status` a `fetch` profilt mutatja (control-protocol.md:65) |

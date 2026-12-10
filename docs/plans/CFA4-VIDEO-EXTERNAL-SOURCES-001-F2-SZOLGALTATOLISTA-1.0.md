@@ -4,7 +4,7 @@
 > **A jóváhagyás hatálya:** a jelöltlistára és az előszűrésre (1.C), valamint arra, hogy az ÁSZF-ellenőrzés a „valódi jelöltmaggal” ABC-sorrendben haladjon. **Szolgáltatóleíró továbbra sem készülhet** a szolgáltatónkénti `legal_gate` bejegyzés előtt.
 > **Mi ez:** az F2 jogi kapu (F2–F6 terv, 3. fejezet) jelöltlistája. **Nem engedély és nem leíró**: egy sor sem kerülhet szolgáltatóleíróba, amíg az ÁSZF-ellenőrzés (`tos_source`, `tos_date`, `tos_quote`, `tos_permits`) és István `legal_gate` bejegyzése nincs meg (fő terv 4.5, 11. fejezet V-9). A fő terv nem nevez meg szolgáltatót (csak a YouTube-ot zárja ki), ezért a lista **az én javaslatom**; az „oEmbed van?” oszlopok ellenőrizetlenek, ahol nem írtam mást.
 > **Szűrőszabályok** (fő terv 1.3, 6., 4.5; FIOK-1.0, D-13, 2026-12-10): a host csak a tartalom saját platformja lehet (nem aggregátor, nem Apify-jellegű S2); felnőtt tartalmú platform nem jelölt; YouTube-letöltés nincs; letöltés csak ott, ahol az ÁSZF kifejezetten engedi; a leíró https, rögzített hostokkal, saját fizetős kulcs és süti nélkül. A fiók követelmény nem kizáró ok: a felhasználó a saját fiókjával léphet be. A belépés a Secret Broker elkészültéig blokkolt (FIOK C-2, D-5).
-> **Kiegészítés (2026-12-10, István):** D-7 a Dailymotiont kizárja; D-8 a CollegeHumor, a SproutVideo és a Ustream http végpontját kizárja, amíg a https nincs igazolva; az „összegzésből” sorok használat előtt ellenőrizendők. Részletek az 5. fejezetben. A döntéslista: [CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md).
+> **Kiegészítés (2026-12-10, István):** D-7 a Dailymotiont kizárja; D-8 a CollegeHumor, a SproutVideo és a Ustream http végpontját kizárja, amíg a https nincs igazolva. István 2026-12-10 22:13-kor ugyanígy kizárta a Coub http végpontját is. Az „összegzésből” sorok használat előtt ellenőrizendők. Részletek az 5. fejezetben. A döntéslista: [CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md).
 
 ## 1. Jelöltek
 
@@ -27,7 +27,7 @@
 | 12 | Clipland | http://www.clipland.com/ | https://www.clipland.com/api/oembed | szó szerint |
 | 13 | Clueso | https://clueso.io | https://clueso.site/api/oembed | szó szerint |
 | 14 | CollegeHumor | http://www.collegehumor.com/ | http://www.collegehumor.com/oembed.{format} | szó szerint; http végpont, kizárva amíg a https nincs igazolva (D-8) |
-| 15 | Coub | http://coub.com/ | http://coub.com/api/oembed.{format} | szó szerint |
+| 15 | Coub | http://coub.com/ | http://coub.com/api/oembed.{format} | szó szerint; http végpont, kizárva amíg a https nincs igazolva (D-8) |
 | 16 | Dailymotion | https://www.dailymotion.com | https://www.dailymotion.com/services/oembed | szó szerint |
 | 17 | Digiteka | https://www.ultimedia.com/ | https://www.ultimedia.com/api/search/oembed | összegzésből, ellenőrizendő |
 | 18 | DTube | https://d.tube/ | https://api.d.tube/oembed | összegzésből, ellenőrizendő |
@@ -96,8 +96,8 @@
 ### 1.C Előszűrés (javaslat, nem döntés)
 - **Nem „saját platform” (vállalati videóhosting: az ügyfelek tartalma):** pl. Brightcove, bunny.net, Gumlet, Vidyard, Wistia, SproutVideo, Streamio, uStudio, Viostream, VidMount, Wave.video, Spotlightr, Synthesia, Tella, Clueso, Supercut, Clipform, Adilo, 3Q, Ignite, HippoVideo, Videobot, Videfit, wecandeo. A fő terv 6. fejezete szerint a host csak a tartalom saját platformja lehet; ezeknél az ügyfél, nem a szolgáltató dönt a licencről. Kihagyásra javasolt.
 - **Közösségi/Meta-, X- és TikTok-jellegű (fiók, alkalmazás-token vagy szigorú automatizálási tilalom várható):** Facebook, Instagram, Threads, TikTok, Tumblr, Twitter/X, Bluesky: F és GDPR-kockázat; az F2-ben külön mérlegelendő.
-- **Valódi jelöltmag (saját platform, nyilvános videó):** Bitchute, Coub, Streamable, TED, Vimeo, YouTube (csak metaadat), Internet Archive, Wikimedia Commons, PeerTube, Odysee, Rumble, Bilibili, Niconico, afreecaTV/SOOP, DTube, 3Speak, GloriaTV, FITE, VEVO, VLIVE (halott lehet). A Dailymotion, a CollegeHumor és az Ustream kikerült (D-7, D-8).
-- **Kizárt:** felnőtt platformok (6. fejezet); Apify és scraperek (S2, V-2); süti vagy saját fizetős kulcs (V-3, V-10). A fiók követelmény nem kizáró ok (FIOK-1.0, D-13). A Dailymotion kizárt (D-7): csak írásos engedély vagy jogi tisztázás után vehető elő. A CollegeHumor, a SproutVideo és a Ustream http végpontja kizárt, amíg a https nincs igazolva (D-8).
+- **Valódi jelöltmag (saját platform, nyilvános videó):** Bitchute, Streamable, TED, Vimeo, YouTube (csak metaadat), Internet Archive, Wikimedia Commons, PeerTube, Odysee, Rumble, Bilibili, Niconico, afreecaTV/SOOP, DTube, 3Speak, GloriaTV, FITE, VEVO, VLIVE (halott lehet). A Dailymotion, a CollegeHumor, a Coub és az Ustream kikerült (D-7, D-8).
+- **Kizárt:** felnőtt platformok (6. fejezet); Apify és scraperek (S2, V-2); süti vagy saját fizetős kulcs (V-3, V-10). A fiók követelmény nem kizáró ok (FIOK-1.0, D-13). A Dailymotion kizárt (D-7): csak írásos engedély vagy jogi tisztázás után vehető elő. A CollegeHumor, a Coub, a SproutVideo és a Ustream http végpontja kizárt, amíg a https nincs igazolva (D-8; a Coub: István, 2026-12-10 22:13).
 
 ## 2. Dailymotion – ellenőrzés eredménye (2026-12-07)
 Forrás: `https://legal.dailymotion.com/en/terms-of-use/` („Last update: June 30, 2026”, hatályba lép 2026. július 7-én) és `https://developers.dailymotion.com/docs/embed-with-oembed` („updatedAt: 2026-09-28”). A szakaszok **közepe (6.7–8.5) nem volt szó szerint beolvasható**, ezeket nem idézem.
@@ -120,5 +120,5 @@ Az F2 többi sorát ugyanígy, szolgáltatónként egy ellenőrzéssel haladok (
 ## 5. Döntések (István, 2026-12-10)
 
 1. **D-7.** A Dailymotion kizárt. Az ÁSZF 4.3, 2.6 és 6.1(ix) miatt most nem kerül leíróba; csak írásos engedély vagy jogi tisztázás után vehető elő.
-2. **D-8.** A CollegeHumor, a SproutVideo és a Ustream http végpontja kizárt, amíg a https nincs igazolva. Az „összegzésből” sorok használat előtt ellenőrizendők.
+2. **D-8.** A CollegeHumor, a SproutVideo és a Ustream http végpontja kizárt, amíg a https nincs igazolva. István 2026-12-10 22:13-kor a Coub http végpontját ugyanígy kizárta, és a Coub kikerült a jelöltmagból. Az „összegzésből” sorok használat előtt ellenőrizendők.
 3. **D-13.** A FIOK-1.0 felülírja az 1.C „bejelentkezés kizár” előszűrését. A fiók követelmény nem kizáró ok. A süti és a saját fizetős kulcs továbbra is kizár (V-3, V-10). A belépés a Secret Broker elkészültéig blokkolt (FIOK C-2, D-5).
