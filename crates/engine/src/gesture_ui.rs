@@ -5292,6 +5292,11 @@ mod mg7_tests {
 #[cfg(test)]
 #[path = "gesture_ui_mg10_tests.rs"]
 mod mg10_tests;
+/// MG11 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`): the area trigger over the Project
+/// panel (F1), in its own file.
+#[cfg(test)]
+#[path = "gesture_ui_mg11_tests.rs"]
+mod mg11_tests;
 /// MG9 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, F1): transition, caption and catalog
 /// effect targets, in their own file (plan 5.2/6: no existing code is moved).
 #[cfg(test)]
