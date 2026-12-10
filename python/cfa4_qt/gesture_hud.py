@@ -26,6 +26,7 @@ from PySide6.QtCore import (
     QPoint,
     QPointF,
     QRect,
+    QRectF,
     Qt,
 )
 from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPen, QWheelEvent
@@ -93,6 +94,8 @@ _PROJECT_VIEW = re.compile(r"(?:project|projectBin\.\d+)\.(tree|list|icons|freef
 _PROJECT_ITEM_ROLE = _PATH_ROLE
 # MG11 [DÖNTÉS 7]: the Project views an area selection walks through their selection model.
 _PROJECT_AREA_VIEWS = ("tree", "list", "icons")
+# MG11 [DÖNTÉS 8]: the Freeform canvas (or its scroll area) applies an area to its own selection.
+_FREEFORM_VIEWS = ("freeform", "freeformScroll")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -232,12 +235,27 @@ def _media_view(watched: QObject) -> QAbstractItemView | None:
     return None
 
 
-def _area_view(watched: QObject) -> QAbstractItemView | None:
+def _freeform_canvas(widget: QWidget) -> QWidget | None:
+    """MG11 [DÖNTÉS 8]: the Project Freeform canvas for a stroke over the canvas or its scroll area
+    (`….freeform` / `….freeformScroll`), when it takes an area selection (`select_area`)."""
+    match = _PROJECT_VIEW.fullmatch(widget.objectName())
+    if match is None or match.group(1) not in _FREEFORM_VIEWS:
+        return None
+    canvas = widget.widget() if isinstance(widget, QScrollArea) else widget
+    return canvas if canvas is not None and callable(getattr(canvas, "select_area", None)) else None
+
+
+def _area_view(watched: QObject) -> QWidget | None:
+    """The view an area selection goes to: a Media Browser view (MG5), a Project List or Icon view
+    (MG11 F1) or the Project Freeform canvas (MG11 F2)."""
     for widget in _views(watched):
         if isinstance(widget, QAbstractItemView) and (
             widget.objectName() in _AREA_VIEWS or _project_area_view(widget.objectName())
         ):
             return widget
+        canvas = _freeform_canvas(widget)
+        if canvas is not None:
+            return canvas
     return None
 
 
@@ -426,6 +444,14 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     return None
 
 
+def apply_freeform_area(canvas: QWidget, start: QPoint, end: QPoint, op: str) -> None:
+    """MG11 [DÖNTÉS 8]: the rectangle in the canvas's coordinates to its own selection (the
+    marquee's card rule; one ``project.select``)."""
+    select_area = getattr(canvas, "select_area", None)
+    if callable(select_area):
+        select_area(QRectF(QPointF(canvas.mapFromGlobal(start)), QPointF(canvas.mapFromGlobal(end))), op)
+
+
 def apply_area(view: QAbstractItemView, start: QPoint, end: QPoint, op: str) -> None:
     """Select the rows under the rectangle through the view's own selection model, so the
     panel's selection logic (its ``mediaBrowser.select`` / ``project.select``) runs as for a rubber
@@ -481,7 +507,7 @@ class GestureLayer(QObject):
         self._armed = False
         self._down: set[int] = set()
         self._claims: set[int] = set()
-        self._area: tuple[QAbstractItemView, QPoint] | None = None
+        self._area: tuple[QWidget, QPoint] | None = None
         self._release_at = QPoint()
         # MG5 §2.10 exception (István, 2026-12-01; V-12): GUI buttons in window combinations.
         self._probe_codes: set[int] = set()
@@ -836,6 +862,10 @@ class GestureLayer(QObject):
             if isinstance(area, dict) and self._area is not None:
                 view, start = self._area
                 self._area = None
-                apply_area(view, start, self._release_at, str(area.get("op") or ""))
+                op = str(area.get("op") or "")
+                if isinstance(view, QAbstractItemView):
+                    apply_area(view, start, self._release_at, op)
+                else:
+                    apply_freeform_area(view, start, self._release_at, op)
             frame = state.get("hudFrame")
             self.show_frame(frame if isinstance(frame, dict) else None)

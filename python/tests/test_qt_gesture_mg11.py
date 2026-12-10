@@ -5,6 +5,10 @@ views, on the panel and on a bin tab or window (``projectBin.<k>``). The rows un
 taken through the view's own selection model, the ones under an expanded bin included, but only
 items: a bin row is never taken. The panel's own route (``itemSelectionChanged`` → ``project.select``)
 carries the selection, once for the rectangle. The Media Browser area (MG5) is unchanged.
+
+F2 ([DÖNTÉS 8]): on the Freeform canvas the area goes to the canvas's own selection by the marquee's
+rule (the cards whose card rectangle the rectangle meets, a stacked card included): ``select`` /
+``add`` / ``deselect`` = hit / selected | hit / selected - hit, one ``project.select``.
 """
 
 from __future__ import annotations
@@ -22,7 +26,14 @@ else:
     QtGui = pytest.importorskip("PySide6.QtGui", exc_type=ImportError)
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.gesture_hud import GestureLayer, _area_view, _conflicts, apply_area, target_at  # noqa: E402
+from cfa4_qt.gesture_hud import (  # noqa: E402
+    GestureLayer,
+    _area_view,
+    _conflicts,
+    apply_area,
+    apply_freeform_area,
+    target_at,
+)
 from cfa4_qt.panels.project import BIN_ROLE, ITEM_ROLE, BinView, ProjectPanel  # noqa: E402
 
 PRESS = QtCore.QEvent.Type.MouseButtonPress
@@ -186,16 +197,12 @@ def test_project_bin_tab_views_are_area_views(app: Any) -> None:
         tab.set_data({"rows": FLAT[1:], "selection": []})
         app.processEvents()
         assert _area_view(tab.icons.viewport()) is tab.icons
-        # the Freeform canvas, its scroll area, the Preview Area, the breadcrumb and the search
-        # field are no area view (the Freeform canvas is F2's)
-        for other in (
-            panel.main.canvas,
-            panel.main.free_scroll,
-            panel.main.preview,
-            panel.main.crumb,
-            panel.main.filter,
-        ):
+        # the Preview Area, the breadcrumb and the search field are no area view; the Freeform
+        # canvas is (F2), through itself or its scroll area
+        for other in (panel.main.preview, panel.main.crumb, panel.main.filter):
             assert _area_view(other) is None, other.objectName()
+        assert _area_view(panel.main.canvas) is panel.main.canvas
+        assert _area_view(panel.main.free_scroll.viewport()) is panel.main.canvas
     finally:
         for window in list(panel.windows):
             _close(window)
@@ -323,6 +330,144 @@ def test_an_area_stroke_over_the_project_list_selects_through_the_panel(app: Any
         assert sorted(panel.main.selected_items()) == [5, 6, 7, 8]
         assert [sorted(items) for items in _selects(emitted)] == [[5, 6, 7, 8]]
         assert not [c for c, _p in emitted if c.startswith("surface.gesture")]
+    finally:
+        layer.deleteLater()
+        _close(host)
+
+
+# F2: two loose cards and a stack of two (item 7 leads, item 8 is behind it)
+CARDS = [
+    {"item": 5, "x": 0, "y": 0, "size": 120},
+    {"item": 6, "x": 200, "y": 0, "size": 120},
+    {"item": 7, "x": 0, "y": 200, "size": 120, "stack": 7},
+    {"item": 8, "x": 8, "y": 208, "size": 120, "stack": 7},
+]
+FREE_ROWS = [
+    {"item": 5, "name": "a.mov", "type": "Movie", "depth": 0},
+    {"item": 6, "name": "Sequence 01", "type": "Sequence", "sequence": True, "depth": 0},
+    {"item": 7, "name": "b.mov", "type": "Movie", "depth": 0},
+    {"item": 8, "name": "c.mov", "type": "Movie", "depth": 0},
+]
+
+
+def _freeform() -> tuple[ProjectPanel, list[tuple[str, dict[str, Any]]]]:
+    panel = ProjectPanel()
+    panel.resize(700, 600)
+    panel.view = {"view": {"mode": "freeform"}}
+    panel.main.set_data({"rows": FREE_ROWS, "cards": CARDS, "freeform": {}, "selection": []})
+    panel.show()
+    QtWidgets.QApplication.processEvents()
+    emitted: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: emitted.append((c, dict(p))))
+    return panel, emitted
+
+
+def _card(canvas: Any, item: int) -> QtCore.QRectF:
+    return QtCore.QRectF(canvas.card_rect(next(c for c in canvas.cards if c["item"] == item)))
+
+
+def _canvas_span(canvas: Any, *items: int) -> tuple[QtCore.QPoint, QtCore.QPoint]:
+    """A rectangle (global) just inside the union of the cards' rectangles."""
+    union = QtCore.QRectF(_card(canvas, items[0]))
+    for item in items[1:]:
+        union = union.united(_card(canvas, item))
+    inner = union.adjusted(2, 2, -2, -2).toRect()
+    return canvas.mapToGlobal(inner.topLeft()), canvas.mapToGlobal(inner.bottomRight())
+
+
+def test_freeform_area_selects_cards_in_the_rectangle(app: Any) -> None:
+    panel, emitted = _freeform()
+    canvas = panel.main.canvas
+    try:
+        assert canvas.objectName() == "project.freeform" and canvas.isVisible()
+        assert sorted(c["item"] for c in canvas.cards) == [5, 6, 7, 8]
+        start, end = _canvas_span(canvas, 5, 6)
+        apply_freeform_area(canvas, start, end, "select")
+        assert canvas.selected == {5, 6}
+        assert panel.main.selected_items() == [5, 6]
+        assert _selects(emitted) == [[5, 6]], "once, through the canvas's own route"
+        # a rectangle over empty canvas selects nothing (select = hit)
+        emitted.clear()
+        empty = canvas.mapToGlobal(QtCore.QPoint(500, 450))
+        apply_freeform_area(canvas, empty, empty + QtCore.QPoint(30, 30), "select")
+        assert canvas.selected == set() and _selects(emitted) == [[]]
+    finally:
+        _close(panel)
+
+
+def test_freeform_area_takes_a_stack_by_the_marquee_rule(app: Any) -> None:
+    panel, emitted = _freeform()
+    canvas = panel.main.canvas
+    try:
+        assert canvas.stack_of(8) == 7
+        # a rectangle over the stack's lead card also meets the card behind it, as the marquee does
+        lead = _card(canvas, 7).toRect()
+        start = canvas.mapToGlobal(lead.topLeft() + QtCore.QPoint(2, 2))
+        end = canvas.mapToGlobal(lead.topLeft() + QtCore.QPoint(40, 40))
+        apply_freeform_area(canvas, start, end, "select")
+        assert canvas.selected == {7, 8}
+        assert _selects(emitted) == [[7, 8]]
+    finally:
+        _close(panel)
+
+
+def test_freeform_area_add_and_deselect(app: Any) -> None:
+    panel, emitted = _freeform()
+    canvas = panel.main.canvas
+    try:
+        apply_freeform_area(canvas, *_canvas_span(canvas, 5), "select")
+        apply_freeform_area(canvas, *_canvas_span(canvas, 6), "add")
+        assert canvas.selected == {5, 6}
+        apply_freeform_area(canvas, *_canvas_span(canvas, 5), "deselect")
+        assert canvas.selected == {6}
+        assert _selects(emitted) == [[5], [5, 6], [6]]
+        emitted.clear()
+        apply_freeform_area(canvas, *_canvas_span(canvas, 6), "toggle")
+        assert canvas.selected == {6} and emitted == []
+        # the panel's own marquee still works (the same card rule)
+        canvas._marquee = QtCore.QRectF(_card(canvas, 5).topLeft(), _card(canvas, 6).bottomRight())
+        release = QtGui.QMouseEvent(
+            RELEASE,
+            QtCore.QPointF(0, 0),
+            QtCore.QPointF(0, 0),
+            QtCore.Qt.MouseButton.LeftButton,
+            NONE,
+            QtCore.Qt.KeyboardModifier.NoModifier,
+        )
+        canvas.mouseReleaseEvent(release)
+        assert canvas.selected == {5, 6} and _selects(emitted) == [[5, 6]]
+    finally:
+        _close(panel)
+
+
+def test_an_area_stroke_over_the_freeform_canvas_selects_once(app: Any) -> None:
+    """The whole path: a side-button stroke from empty canvas, the engine's area reply, one
+    ``project.select``. The canvas keeps its cards where they are (no move)."""
+    host = QtWidgets.QMainWindow()
+    panel, emitted = _freeform()
+    host.setCentralWidget(panel)
+    host.resize(700, 600)
+    host.show()
+    engine = _AreaEngine("add")
+    layer = GestureLayer(host, engine)
+    canvas = panel.main.canvas
+    try:
+        app.processEvents()
+        before = [dict(c) for c in canvas.cards]
+        union = _card(canvas, 5).united(_card(canvas, 6))
+        start = (union.topLeft() - QtCore.QPointF(4, 4)).toPoint()
+        end = union.bottomRight().toPoint() - QtCore.QPoint(2, 2)
+        assert canvas.card_at(QtCore.QPointF(start)) is None
+        layer.eventFilter(canvas, _mouse(canvas, PRESS, start, SIDE, SIDE, 10))
+        layer.eventFilter(canvas, _mouse(canvas, MOVE, (start + end) / 2, NONE, SIDE, 20))
+        layer.eventFilter(canvas, _mouse(canvas, RELEASE, end, SIDE, NONE, 30))
+        app.processEvents()
+        presses = [p for c, p in engine.sent if c == "surface.gesture.sample" and p.get("op") == "press"]
+        assert [p.get("widget") for p in presses] == ["project.freeform"]
+        assert canvas.selected == {5, 6}
+        assert _selects(emitted) == [[5, 6]]
+        assert [c for c, _p in emitted if c != "project.select"] == [], "no move, no other command"
+        assert canvas.cards == before
     finally:
         layer.deleteLater()
         _close(host)

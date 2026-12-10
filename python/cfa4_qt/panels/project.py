@@ -920,7 +920,7 @@ class FreeformCanvas(QWidget):
         if self._marquee is not None:
             r = self._marquee.normalized()
             self._marquee = None
-            hit = {c["item"] for c in self.cards if r.intersects(self.card_rect(c))}
+            hit = self._hits(r)
             ctrl = bool(e.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier))
             if hit or r.width() > 2 or r.height() > 2:
                 self._select(self.selected | hit if ctrl else hit)
@@ -983,6 +983,28 @@ class FreeformCanvas(QWidget):
         self.selected = set(items)
         self.update()
         self.view.panel.command.emit("project.select", {"items": sorted(self.selected)})
+
+    def _hits(self, rect: QRectF) -> set[int]:
+        """The cards a rectangle takes: the ones whose card rectangle it meets (the marquee's rule,
+        a stacked card included)."""
+        return {c["item"] for c in self.cards if rect.intersects(self.card_rect(c))}
+
+    def select_area(self, rect: QRectF, op: str) -> bool:
+        """MG11 [DÖNTÉS 8] (István, 2026-12-10): a mouse gesture's area selection over the canvas,
+        by the marquee's rule. ``select`` takes the cards under the rectangle, ``add`` adds them
+        to the selection, ``deselect`` takes them out; one ``project.select``. An unknown op
+        changes nothing (False)."""
+        hit = self._hits(rect.normalized())
+        if op == "select":
+            items = hit
+        elif op == "add":
+            items = self.selected | hit
+        elif op == "deselect":
+            items = self.selected - hit
+        else:
+            return False
+        self._select(items)
+        return True
 
     # ----- rename -----
     def edit(self, item: int) -> bool:
