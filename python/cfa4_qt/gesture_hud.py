@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .i18n import N_, tr
+from .i18n import N_, TR, tr
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -48,6 +48,70 @@ HUD_ERRORS = (
     # MG10 [DÖNTÉS 8, t163u]: a bound source.open and no project item under the pointer
     N_("No project item under the pointer"),
 )
+
+
+# Engine values the user reads (a direction, a role, a warning…) are English words the engine
+# sends. They are translated through the catalog's contextual rows ("gesture.<group>" ▸ the exact
+# value), so a plain English source such as "left" or "hold" is not shared with other panels, and a
+# value without a row shows unchanged.
+def gesture_word(group: str, value: str) -> str:
+    """``value`` of ``group`` (direction, role, hand, activation, combo, button, state) in the language."""
+    return TR.tr_ctx(f"gesture.{group}", value)
+
+
+_BUTTON_LEARNED = re.compile(r"learned button (?P<n>\d+)")
+
+
+def button_label(label: str) -> str:
+    """The engine's name of a button ("left button", "learned button 2"); a name the user typed stays."""
+    learned = _BUTTON_LEARNED.fullmatch(label)
+    if learned is not None:
+        return gesture_word("button", "learned button {n}").replace("{n}", learned.group("n"))
+    return gesture_word("button", label)
+
+
+# Warnings the engine writes as English sentences (combination conflicts V-12 and V-14, profile
+# warnings). ``{name}`` is a value the engine filled in; the same template is the catalog source.
+_WARNING_TEMPLATES = (
+    "V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button",
+    "V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window",
+    "V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel",
+    "a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI",
+    "V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker",
+    "assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command",
+    "gesture template {id} is disabled: more than {n} points",
+)
+_PLACEHOLDER = re.compile(r"\{(\w+)\}")
+
+
+def _template_pattern(template: str) -> re.Pattern[str]:
+    out: list[str] = []
+    last = 0
+    for m in _PLACEHOLDER.finditer(template):
+        out.append(re.escape(template[last : m.start()]))
+        out.append(f"(?P<{m.group(1)}>.*)")
+        last = m.end()
+    out.append(re.escape(template[last:]))
+    return re.compile("".join(out), re.DOTALL)
+
+
+_WARNING_PATTERNS = tuple((_template_pattern(t), t) for t in _WARNING_TEMPLATES)
+
+
+def warning_text(text: str) -> str:
+    """An engine warning in the language: its template translated, the filled-in values put back."""
+    for pattern, template in _WARNING_PATTERNS:
+        m = pattern.fullmatch(text)
+        if m is None:
+            continue
+        out = gesture_word("warning", template)
+        if out == template:
+            return text
+        for name, value in m.groupdict().items():
+            # a phrase the engine chose (what the wheel does) has its own row
+            out = out.replace("{" + name + "}", gesture_word("warning", value) if name == "use" else value)
+        return out
+    return gesture_word("warning", text)
 
 
 def qt_int(value: object) -> int:
@@ -396,7 +460,7 @@ def _lines(frame: dict[str, Any]) -> list[str]:
         lines.append(tr("Cancelled"))
     direction = frame.get("direction")
     if isinstance(direction, str) and direction:
-        lines.append(direction)
+        lines.append(gesture_word("direction", direction))
     hint = frame.get("hint")
     if isinstance(hint, str) and hint:
         lines.append(hint)
@@ -417,6 +481,8 @@ class GestureLayer(QObject):
         super().__init__(window)
         self._window = window
         self._engine = engine
+        self._labels: dict[str, str] = {}
+        self._labels_language = ""
         self._hud = GestureHud(window)
         self._armed = False
         self._down: set[int] = set()
@@ -453,7 +519,28 @@ class GestureLayer(QObject):
         self._engine.execute("surface.gesture.inspect", {}, on_reply=self._inspected, on_error=lambda _m: None)
 
     def show_frame(self, frame: dict[str, Any] | None) -> None:
-        self._hud.set_frame(frame)
+        self._hud.set_frame(self._named(frame))
+
+    def _command_labels(self) -> dict[str, str]:
+        """Command id → its translated name, from the window's own command list (the one the
+        Control Surfaces page offers); kept until the language changes."""
+        if self._labels_language != TR.language:
+            source = getattr(self._window, "surface_commands", None)
+            try:
+                rows = source() if callable(source) else []
+            except Exception:  # a window still being built: the ids show
+                rows = []
+            self._labels = {str(row[0]): str(row[1]) for row in rows if isinstance(row, (tuple, list)) and len(row) >= 2}
+            self._labels_language = TR.language if self._labels else ""
+        return self._labels
+
+    def _named(self, frame: dict[str, Any] | None) -> dict[str, Any] | None:
+        """The frame with the action hint shown as the command's name, not its id."""
+        hint = frame.get("hint") if isinstance(frame, dict) else None
+        if not isinstance(frame, dict) or not isinstance(hint, str) or not hint:
+            return frame
+        label = self._command_labels().get(hint)
+        return {**frame, "hint": label} if label else frame
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         # Qt can deliver this while the object is being constructed or destroyed.

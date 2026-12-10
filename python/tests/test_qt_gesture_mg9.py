@@ -60,7 +60,7 @@ def test_the_new_hud_errors_are_shown_in_the_users_language() -> None:
     assert _lines({"error": NOTHING_TO_JUMP}) == [NOTHING_TO_JUMP]
     TR.set_language("hu")
     try:
-        assert _lines({"error": NOTHING_TO_JUMP}) == ["Nincs hova ugrani a mutató alatt"]
+        assert _lines({"error": NOTHING_TO_JUMP}) == ["Nincs ugrási cél a mutató alatt"]
         assert _lines({"error": NO_EFFECT}) == ["Nincs effekt a mutató alatt"]
     finally:
         TR.set_language("en")

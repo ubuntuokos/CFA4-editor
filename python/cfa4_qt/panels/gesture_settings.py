@@ -28,8 +28,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..gesture_hud import engine_modifiers
-from ..i18n import tr
+from ..gesture_hud import button_label, engine_modifiers, gesture_word, warning_text
+from ..i18n import fmt, tr
 
 
 def qt_int(value: object) -> int:
@@ -322,7 +322,7 @@ class GesturePage(QGroupBox):
         for key, label in (("select", tr("Select")), ("add", tr("Add to selection")), ("deselect", tr("Deselect"))):
             self._combo_area.addItem(label, key)
         self._combo_modifiers: dict[int, QCheckBox] = {}
-        for bit, label, name in ((1, tr("Ctrl"), "Ctrl"), (2, tr("Shift"), "Shift"), (4, tr("Alt"), "Alt"), (8, tr("Meta"), "Meta")):
+        for bit, label, name in ((1, gesture_word("modifier", "Ctrl"), "Ctrl"), (2, gesture_word("modifier", "Shift"), "Shift"), (4, gesture_word("modifier", "Alt"), "Alt"), (8, gesture_word("modifier", "Meta"), "Meta")):
             check = QCheckBox(label, box)
             check.setObjectName(f"settings.controlSurfaces.gesture.combo{name}")
             self._combo_modifiers[bit] = check
@@ -669,19 +669,20 @@ class GesturePage(QGroupBox):
                     target = combo.get("command") or tr("selection")
                     self._combo_list.addItem(f"{combo.get('key')} → {target}{_combo_suffix(combo)} [{context}]")
             warnings = [row for row in state.get("comboWarnings") or [] if isinstance(row, dict)]
-            self._combo_warnings.setText("\n".join(f"{row.get('key')} [{row.get('context')}]: {row.get('warning')}" for row in warnings))
+            self._combo_warnings.setText("\n".join(f"{row.get('key')} [{row.get('context')}]: {warning_text(str(row.get('warning')))}" for row in warnings))
             self._button_list.clear()
             buttons = [row for row in state.get("buttons") or [] if isinstance(row, dict)]
             for button in buttons:
-                self._button_list.addItem(f"{button.get('label') or button.get('role') or 'button'}  {button.get('code')}  {button.get('path')}")
+                shown = button_label(str(button.get("label") or button.get("role") or "button"))
+                self._button_list.addItem(f"{shown}  {button.get('code')}  {button.get('path')}")
             self._empty.setVisible(not buttons)
             status = str(state.get("status") or "idle")
-            words = {"idle": tr("Idle"), "learning": tr("Learning"), "press": tr("Press"), "release": tr("Release"), "cancelled": tr("Cancelled"), "test": tr("Test")}
+            words = {"idle": tr("Idle"), "learning": tr("Learning"), "press": tr("Press"), "release": gesture_word("state", "Release"), "cancelled": tr("Cancelled"), "test": tr("Test")}
             self._test_status.setText(words.get(status, status))
             mark = state.get("evdevButton")
             self._test_evdev.setText(_evdev_mark_text(mark) if isinstance(mark, dict) else "")
             warning = state.get("warning")
-            self._status.setText(str(warning or ""))
+            self._status.setText(warning_text(str(warning)) if warning else "")
         finally:
             self._filling = False
 
@@ -825,7 +826,7 @@ class GesturePage(QGroupBox):
         key = text.split(" ", 1)[0]
         roles: list[int] = []
         modifiers = 0
-        trigger = "hold" if "· hold" in text else "chord"
+        trigger = "hold" if f"· {gesture_word('combo', 'hold')}" in text or "· hold" in text else "chord"
         context = "global"
         if "[" in text and text.endswith("]"):
             context = text[text.rfind("[") + 1 : -1] or "global"
@@ -914,20 +915,30 @@ class GesturePage(QGroupBox):
         return label
 
 
+def _wheel_label(direction: object) -> str:
+    labels = {"up": tr("Wheel up"), "down": tr("Wheel down"), "left": tr("Wheel left"), "right": tr("Wheel right")}
+    return labels.get(str(direction), str(direction))
+
+
+def _area_label(area: object) -> str:
+    labels = {"select": tr("Select"), "add": tr("Add to selection"), "deselect": tr("Deselect")}
+    return labels.get(str(area), str(area))
+
+
 def _combo_suffix(combo: dict[str, Any]) -> str:
     trigger = combo.get("trigger")
     if trigger == "hold":
-        return " · hold"
+        return f" · {gesture_word('combo', 'hold')}"
     if trigger == "wheel":
-        after = f" {tr('after')} {combo.get('gesture')}" if combo.get("gesture") else ""
-        return f" · {tr('wheel')} {combo.get('wheel')}{after}"
+        after = f" {fmt('after {gesture}', gesture=combo.get('gesture'))}" if combo.get("gesture") else ""
+        return f" · {_wheel_label(combo.get('wheel'))}{after}"
     if trigger == "rocker":
         drawn = f" {combo.get('gesture')}" if combo.get("gesture") else ""
-        return f" · {tr('rocker')}{drawn} ({combo.get('activation') or 'press'})"
+        return f" · {tr('rocker')}{drawn} ({gesture_word('activation', str(combo.get('activation') or 'press'))})"
     if trigger == "gesture":
         return f" · {tr('gesture')} {combo.get('gesture')}"
     if trigger == "area":
-        return f" · {tr('area')} {combo.get('area')}"
+        return f" · {tr('area')} {_area_label(combo.get('area'))}"
     return ""
 
 
@@ -962,7 +973,9 @@ def _pair_warning(devices: list[dict[str, Any]]) -> str:
 
 def _evdev_mark_text(mark: dict[str, Any]) -> str:
     """MG7 E7 (decision 6/9, V-30): the Button Test line of an evdev-related button."""
-    text = f"evdev {mark.get('evdevName')} → Qt {mark.get('pairedQt') if mark.get('pairedQt') is not None else '—'} · {mark.get('logicalRole')} · {mark.get('handSource')}"
+    role = gesture_word("role", str(mark.get("logicalRole")))
+    source = gesture_word("hand", str(mark.get("handSource")))
+    text = f"evdev {mark.get('evdevName')} → Qt {mark.get('pairedQt') if mark.get('pairedQt') is not None else '—'} · {role} · {source}"
     if mark.get("duplicate") == "absorbed":
         text += f" · Δ {mark.get('deltaMs')} ms"
     if mark.get("handConflict"):
