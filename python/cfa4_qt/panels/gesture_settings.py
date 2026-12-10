@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..gesture_errors import engine_error_text
 from ..gesture_hud import button_label, engine_modifiers, gesture_word, warning_text
 from ..i18n import fmt, tr
 
@@ -870,7 +871,7 @@ class GesturePage(QGroupBox):
         engine.execute(command, params, on_reply=reply, on_error=self._failed)
 
     def _failed(self, message: str) -> None:
-        self._status.setText(message)
+        self._status.setText(engine_error_text(message))
 
     def _commands(self, parent: QWidget, name: str) -> QComboBox:
         combo = QComboBox(parent)
