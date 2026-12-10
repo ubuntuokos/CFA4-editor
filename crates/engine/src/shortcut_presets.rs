@@ -383,6 +383,8 @@ pub const QT_ONLY: &[&str] = &[
     // AC-17: the Qt GUI's menu and key forms of V-19 commands that need parameters the panels supply
     "effects.applySelected",
     "effects.removeSelected",
+    // MG11 [DÖNTÉS 6] (István, 2026-12-10): Clip ▸ Toggle Effect (effects.toggleEnabled)
+    "effects.toggleSelected",
     "mediaBrowser.goBack",
     "mediaBrowser.goForward",
     "mediaBrowser.goUp",

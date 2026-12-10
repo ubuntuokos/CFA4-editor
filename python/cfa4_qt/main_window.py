@@ -144,6 +144,9 @@ AC17_COMMANDS = {
     "mediaBrowser.toggleFavorite": (N_("Add to Favorites"), ["File", "Media Browser"]),
     "effects.applySelected": (N_("Apply Effect"), ["Clip"]),
     "effects.removeSelected": (N_("Remove Effect"), ["Clip"]),
+    # MG11 [DÖNTÉS 6] (István, 2026-12-10): the menu form of effects.toggleEnabled (V-19 since MG11), on
+    # the effect selected in Effect Controls
+    "effects.toggleSelected": (N_("Toggle Effect"), ["Clip"]),
 }
 
 GUIDE_COMMANDS = {
@@ -1271,7 +1274,7 @@ class MainWindow(QMainWindow):
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
             clip_menu.menu().addSeparator()
-            for cid in ("effects.applySelected", "effects.removeSelected"):
+            for cid in ("effects.applySelected", "effects.removeSelected", "effects.toggleSelected"):
                 clip_menu.menu().addAction(hinted(cid))
 
     def _enable_media_browser_menu(self) -> None:
@@ -2529,6 +2532,14 @@ class MainWindow(QMainWindow):
             # Clip ▸ Remove Effect: the effect selected in Effect Controls; with none, the engine's "need `clip`"
             sel = self.effect_controls.selected_effect()
             self.execute("effects.remove", {"clip": sel[0], "index": sel[1]} if sel else {})
+            return True
+        if cid == "effects.toggleSelected" and not params:
+            # Clip ▸ Toggle Effect (MG11 [DÖNTÉS 6]): the effect selected in Effect Controls on or off, as
+            # its "fx" switch. With none selected nothing is switched: the engine's own default (the
+            # first effect of the selected clips) would not be what the item names.
+            sel = self.effect_controls.selected_effect()
+            if sel:
+                self.execute("effects.toggleEnabled", {"clip": sel[0], "index": sel[1]})
             return True
         if cid in dock_commands.COMMANDS:
             try:

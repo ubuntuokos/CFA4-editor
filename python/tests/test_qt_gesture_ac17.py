@@ -56,7 +56,14 @@ V19 = [
     "timeline.toggleSoloTargetedAudio",
     # MG10 [DÖNTÉS 3, 5, t163u]: the Project panel item under the pointer opens in the Source Monitor
     "source.open",
+    # MG11 [DÖNTÉS 5, 6] (István, 2026-12-10): the applied effect under the pointer on or off; Clip ▸ Toggle Effect
+    "effects.toggleEnabled",
 ]
+# MG11 [DÖNTÉS 6]: the key of Clip ▸ Toggle Effect is István's decision (the conflict check lists the free
+# candidates). Until he names it the item has no key: it is the one V-19 command whose key is pending, and
+# test_the_toggle_effect_key_is_decided is a strict expected failure (it must be flipped with the key).
+TOGGLE_EFFECT_KEY: str | None = None
+KEY_PENDING = ("effects.toggleEnabled",) if TOGGLE_EFFECT_KEY is None else ()
 EXCEPTION = "mediaBrowser.select"
 # reached from a panel's ≡ menu and a panel-scoped key, not from a window menu
 PANEL_MENU_ONLY = ("mediaBrowser.openInSource", "source.open")
@@ -72,6 +79,7 @@ ENGINE_COMMANDS = [
     ("timeline.toggleSoloTargetedAudio", "Toggle Solo for All Targeted Audio Tracks", [], ["Alt+Shift+S"]),
     ("effects.apply", "Apply Effect", [], []),
     ("effects.remove", "Remove Effect", [], []),
+    ("effects.toggleEnabled", "Toggle Effect", [], []),
     ("mediaBrowser.navigate", "Navigate", [], []),
     ("mediaBrowser.select", "Select", [], []),
     ("mediaBrowser.favorite", "Favorite", [], []),
@@ -168,6 +176,7 @@ def win(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
 
 
 RUNS = {
+    "effects.toggleEnabled",
     "audio.toggleScrubbing",
     "timeline.toggleMuteTargetedAudio",
     "timeline.toggleSoloTargetedAudio",
@@ -220,13 +229,15 @@ def keys_of(win: Any, cid: str) -> list[str]:
 def test_ac17_table_matches_the_engines_key_table() -> None:
     """The Qt-only ids, their keys and scopes are the engine's CFA4_PANEL entries (the Rust test pins how they resolve)."""
     table = {cid: (keys, panel) for cid, keys, panel in cfa4_panel_table()}
-    assert {cid: table[cid] for cid in AC17_COMMANDS} == {
+    assert {cid: table.get(cid) for cid in AC17_COMMANDS} == {
         "mediaBrowser.goBack": ("Alt+Left", "Media Browser"),
         "mediaBrowser.goForward": ("Alt+Right", "Media Browser"),
         "mediaBrowser.goUp": ("Alt+Up", "Media Browser"),
         "mediaBrowser.toggleFavorite": ("Alt+Shift+F", "Media Browser"),
         "effects.applySelected": ("Alt+Shift+E", ""),
         "effects.removeSelected": ("Cmd+Alt+Shift+E", ""),
+        # no key until István decides (MG11 [DÖNTÉS 6]): the table has no row for it
+        "effects.toggleSelected": (TOGGLE_EFFECT_KEY, "") if TOGGLE_EFFECT_KEY else None,
     }
     # mute / solo: Alt+Shift+U / Alt+Shift+S on every platform (István, 2026-12-05)
     assert table["timeline.toggleMuteTargetedAudio"] == ("Alt+Shift+U", "")
@@ -235,6 +246,18 @@ def test_ac17_table_matches_the_engines_key_table() -> None:
     assert qt_only is not None
     listed = set(re.findall(r'"([^"]+)"', re.sub(r"//[^\n]*", "", qt_only.group(1))))
     assert set(AC17_COMMANDS) <= listed, "the engine's QT_ONLY list names every Qt-only AC-17 id"
+
+
+@pytest.mark.xfail(
+    TOGGLE_EFFECT_KEY is None,
+    reason="AC-17: the key of Clip > Toggle Effect awaits István's decision (MG11 [DÖNTÉS 6])",
+    strict=True,
+)
+def test_the_toggle_effect_key_is_decided() -> None:
+    """AC-17 holds for effects.toggleEnabled only with a key: Clip > Toggle Effect has one in CFA4_PANEL."""
+    table = {cid: (keys, panel) for cid, keys, panel in cfa4_panel_table()}
+    assert TOGGLE_EFFECT_KEY is not None
+    assert table.get("effects.toggleSelected") == (TOGGLE_EFFECT_KEY, "")
 
 
 def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception(app: Any, win: Any) -> None:
@@ -264,6 +287,9 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
         "audio.toggleScrubbing": [(action_in(sequence, "command.audio.toggleScrubbing"), ["Shift+S"], None)],
         "effects.apply": [(action_in(clip, "shortcut.effects.applySelected"), ["Alt+Shift+E"], None)],
         "effects.remove": [(action_in(clip, "shortcut.effects.removeSelected"), ["Ctrl+Alt+Shift+E"], None)],
+        "effects.toggleEnabled": [
+            (action_in(clip, "shortcut.effects.toggleSelected"), [TOGGLE_EFFECT_KEY] if TOGGLE_EFFECT_KEY else [], None)
+        ],
         "timeline.toggleMuteTargetedAudio": [
             (action_in(sequence, "command.timeline.toggleMuteTargetedAudio"), ["Alt+Shift+U"], None)
         ],
@@ -277,6 +303,7 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
         assert cid in reached, f"{cid} has no menu item"
         for action, keys, scoped in reached[cid]:
             assert action.text(), cid
+            assert keys or scoped or cid in KEY_PENDING, f"{cid} has no key"
             for k in keys:
                 assert QtGui.QKeySequence(qt_shortcut(k)) in action.shortcuts(), (
                     cid,
@@ -441,11 +468,32 @@ def test_the_effect_items_and_keys(app: Any, win: Any) -> None:
     assert key is apply_action
 
 
+def test_the_toggle_effect_item(app: Any, win: Any) -> None:
+    """MG11 [DÖNTÉS 6] (István, 2026-12-10): Clip ▸ Toggle Effect switches the effect selected in Effect
+    Controls (its "fx" switch: effects.toggleEnabled with its clip and index); with none selected it
+    switches nothing."""
+    clip = menu_named(win, "menu.Clip")
+    toggle_action = action_in(clip, "shortcut.effects.toggleSelected")
+    assert toggle_action.text().startswith("Toggle Effect")
+    win.effect_controls.headers = {}
+    toggle_action.trigger()
+    wait_until(app, lambda: False, 150)
+    assert ran(win) == []
+    win.effect_controls.headers = {
+        (100, 3): SimpleNamespace(highlight=True),
+        (100, 4): SimpleNamespace(highlight=False),
+    }
+    toggle_action.trigger()
+    assert wait_until(app, lambda: len(ran(win)) >= 1, 3_000), ran(win)
+    assert ran(win) == [("effects.toggleEnabled", {"clip": 100, "index": 3})]
+
+
 def test_the_hungarian_labels_exist() -> None:
     tsv = (ROOT / "i18n/hu.tsv").read_text(encoding="utf-8")
     for source, hu in (
         ("Apply Effect", "Effekt alkalmazása"),
         ("Remove Effect", "Effekt eltávolítása"),
+        ("Toggle Effect", "Effekt be/ki"),
         ("Go Back", "Vissza"),
         ("Go Forward", "Előre"),
         ("Up One Level", "Egy szinttel feljebb"),

@@ -62,6 +62,9 @@ HUD_ERRORS = (
     N_("No effect under the pointer"),
     # MG10 [DÖNTÉS 8, t163u]: a bound source.open and no project item under the pointer
     N_("No project item under the pointer"),
+    # MG11 [DÖNTÉS 4, 5] (István, 2026-12-10): a bound effects.toggleEnabled and no applied effect under
+    # the pointer (or the header is stale)
+    N_("No applied effect under the pointer"),
 )
 
 
@@ -102,6 +105,9 @@ _FREEFORM_VIEWS = ("freeform", "freeformScroll")
 # cell holds the caption id, a Graphics cell (clip, layer); the Transcript has no ids.
 _TEXT_ID_ROLE = _PATH_ROLE
 _TEXT_LISTS = ("text.captions.list", "text.graphics.list")
+# MG11 [DÖNTÉS 4]: an Effect Controls effect header (panels/effect_controls.py EffectHeader), named
+# `effectControls.<index>` (the linked audio clip's `effectControls.audio.<index>`); its buttons too.
+_EFFECT_HEADER = re.compile(r"effectControls(?:\.audio)?\.\d+")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -411,6 +417,22 @@ def _project_item(widget: QWidget, kind: str, global_pos: QPoint) -> dict[str, A
     return {"kind": "projectItem", "item": item} if item is not None else None
 
 
+def _applied_effect(header: QWidget) -> dict[str, Any] | None:
+    """MG11 [DÖNTÉS 4] (István, 2026-12-10): the effect an Effect Controls header shows, as an
+    `appliedEffect` target: its clip, its index on the clip and its effect id (the engine's guard
+    against a header that went stale). The whole row is the target, its "fx", twirl and reset
+    buttons too (a gesture starts with a side button; their left click stays the panel's). An
+    intrinsic effect (Motion, Opacity …) is a target as well: the engine switches it as its "fx"
+    switch does."""
+    clip = _u64(getattr(header, "clip", None))
+    index = getattr(header, "index", None)
+    index = index if isinstance(index, int) and not isinstance(index, bool) and 0 <= index <= 4096 else None
+    effect = getattr(header, "effect_id", None)
+    if clip is None or index is None or not isinstance(effect, str) or _EFFECT_ID.fullmatch(effect) is None:
+        return None
+    return {"kind": "appliedEffect", "clip": clip, "index": index, "effect": effect}
+
+
 def _text_row(table: QTableWidget, global_pos: QPoint) -> dict[str, Any] | None:
     """MG11 [DÖNTÉS 10, 11]: the row under the pointer in the Text panel's Captions list (a
     `caption` target) or Graphics list (the row's clip as a `timelineClip` target; the layer does not
@@ -429,7 +451,8 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
     caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
     Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
-    Freeform view; since MG11 a Text panel Captions row (caption) or Graphics row (its clip). Only
+    Freeform view; since MG11 a Text panel Captions row (caption) or Graphics row (its clip) and an
+    Effect Controls effect header (appliedEffect). Only
     ids go to the engine; it finds the times in the project (GDR-24)."""
     view = _media_view(watched)
     if view is not None:
@@ -451,6 +474,8 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
         project_view = _PROJECT_VIEW.fullmatch(widget.objectName())
         if project_view is not None:
             return _project_item(widget, project_view.group(1), global_pos)
+        if _EFFECT_HEADER.fullmatch(widget.objectName()) and hasattr(widget, "effect_id"):
+            return _applied_effect(widget)
         if widget.objectName() == "effectControls.lane":
             return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)
