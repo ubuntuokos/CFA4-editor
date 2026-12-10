@@ -25,7 +25,7 @@
 - **Cél:** a szülőterv 12. fejezetének („CONTEXT-AWARE DRAG”) első kiadásos objektumai közül azok, amelyek ma nem célpontjai a gesztusnak, legyenek azok — **a már érvényes V-19 és GDR-13 korlátok között**, projektet módosító új parancs nélkül.
 - A szülőterv 12. fejezete nyolc első kiadásos objektumot sorol (`docs/plans/CFA4-CONTROL-SURFACE-GESTURE-001-1.1.md` 463–472. sor: Media Asset, Timeline Clip, Effect, Transition, Title, Subtitle, Audio Asset, Project Object), mellé a Keyframe-et (MG8, kész a láncban) és a VFX Object-et (halasztva, MG8 [DÖNTÉS 2]). **[FORRÁS]**
 - Az MG8 [DÖNTÉS 1, t155u] a hat hiányzót külön tervbe tette, és azt írta, hogy mindegyik „V-19-módosítást, AC-17 menüt és billentyűt, valamint öt panel geometriáját kérné”. **Az audit ezt pontosítja** (3. fejezet): a `playhead.*` névtér ma is köthető, ezért a „Preview” (a lejátszófej az objektumra ugrik) **új V-19-azonosító nélkül** megoldható négy objektumra; V-19-módosítás csak a Project Object-hez kellene. Ez az MG8 becslésének javítása, nem a döntés újranyitása (R0.2): a döntés (külön terv) érvényes marad.
-- Ami **nem** ez a fázis: gyártói protokoll (HID++, libratbag), globális asztali gesztus (GDR-06), parancslánc (GDR-08), a VFX Object (CFA4-VFX-001 VFX-2 után), bármi, ami más projektet érint (R1.3), a CFA4-VIDEO-EXTERNAL-SOURCES-001 (#2088/#2089) soha.
+- Ami **nem** ez a fázis: gyártói protokoll (HID++, libratbag), globális asztali gesztus (GDR-06), parancslánc (GDR-08), a VFX Object (CFA4-VFX-001 VFX-2 után), bármi, ami más projektet érint (R1.3), a CFA4-VIDEO-EXTERNAL-SOURCES-001 soha (a #2088 és a #2089 a régi tároló számai; ebben a tárolóban az F0 a #37, a Gazda-issue a #38, lásd az [előzményjegyzetet](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md)).
 
 ---
 
