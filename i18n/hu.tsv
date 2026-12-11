@@ -5942,6 +5942,9 @@ gesture.error	a wheel takes 0 to 8 roles	a görgős indító 0–8 szerepet foga
 gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	a görgős indítóhoz a wheel értéke up, down, left vagy right kell, és csak a görgős indító kaphat ilyet
 gesture.error	activation is press or release	az activation értéke press vagy release
 gesture.error	activation on release is for a rocker	a felengedéskori aktiválás csak billentéshez való
+gesture.error	an applied effect target needs clip	alkalmazott-effektcélhoz kell a clip mező
+gesture.error	an applied effect target needs effect	alkalmazott-effektcélhoz kell az effect mező
+gesture.error	an applied effect target needs index	alkalmazott-effektcélhoz kell az index mező
 gesture.error	an area selection runs no command; the panel applies it to its own selection	a területkijelölés nem futtat parancsot; a panel a saját kijelölésére alkalmazza
 gesture.error	an area selection takes 1 to 8 roles	a területkijelölés 1–8 szerepet fogad el
 gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	a területindítóhoz az area értéke select, add vagy deselect kell, és csak a területindító kaphat ilyet
@@ -5980,7 +5983,7 @@ gesture.error	spatial is required	a spatial megadása kötelező
 gesture.error	state is required	a state megadása kötelező
 gesture.error	swap is auto, swaps or keeps	a swap értéke auto, swaps vagy keeps
 gesture.error	takeOver is another evdev device id	a takeOver egy másik evdev-eszközazonosító
-gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect or projectItem	a cél fajtája mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect vagy projectItem
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	a cél fajtája mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem vagy appliedEffect
 gesture.error	target path is not usable	a cél útvonala nem használható
 gesture.error	target {key} is a time below 2^62	a cél {key} mezőjének 2^62 alatti időnek kell lennie
 gesture.error	target {what} is an index of at most 4096	a cél {what} mezőjének legfeljebb 4096-os indexnek kell lennie
