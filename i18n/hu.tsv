@@ -5781,6 +5781,8 @@ export.summary	Low	alacsony
 	Quality tuning	Minőségi hangolás
 	Lookahead	Előreolvasás
 	Unidirectional B-frames	Egyirányú B-képkockák
+	Hierarchical B-frames	Hierarchikus B-képkockák
+	Temporal filter	Időbeli szűrő
 	High quality	Magas minőség
 	Ultra high quality	Ultramagas minőség
 	Headphone monitor	Fejhallgató-monitor

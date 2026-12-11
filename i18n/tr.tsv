@@ -5743,6 +5743,8 @@ export.summary	Low	düşük
 	Quality tuning	Kalite ayarı
 	Lookahead	Lookahead
 	Unidirectional B-frames	Tek yönlü B kareleri
+	Hierarchical B-frames	Hiyerarşik B kareleri
+	Temporal filter	Zamansal filtre
 	High quality	Yüksek kalite
 	Ultra high quality	Ultra yüksek kalite
 	Headphone monitor	Kulaklık monitörü

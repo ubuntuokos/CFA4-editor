@@ -5736,6 +5736,8 @@
 	Quality tuning	화질 튜닝
 	Lookahead	룩어헤드
 	Unidirectional B-frames	단방향 B 프레임
+	Hierarchical B-frames	계층형 B 프레임
+	Temporal filter	시간 필터
 	High quality	고화질
 	Ultra high quality	초고화질
 	Headphone monitor	헤드폰 모니터

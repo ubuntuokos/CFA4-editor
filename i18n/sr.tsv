@@ -5742,6 +5742,8 @@ export.summary	Low	низак
 	Quality tuning	Подешавање квалитета
 	Lookahead	Lookahead
 	Unidirectional B-frames	Једносмерни B-кадрови
+	Hierarchical B-frames	Хијерархијски B-кадрови
+	Temporal filter	Временски филтер
 	High quality	Висок квалитет
 	Ultra high quality	Ултра висок квалитет
 	Headphone monitor	Праћење на слушалицама

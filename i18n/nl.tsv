@@ -5742,6 +5742,8 @@ export.summary	Low	laag
 	Quality tuning	Kwaliteitsafstemming
 	Lookahead	Lookahead
 	Unidirectional B-frames	Unidirectionele B-frames
+	Hierarchical B-frames	Hiërarchische B-frames
+	Temporal filter	Temporeel filter
 	High quality	Hoge kwaliteit
 	Ultra high quality	Ultrahoge kwaliteit
 	Headphone monitor	Hoofdtelefoonmonitor

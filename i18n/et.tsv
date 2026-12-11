@@ -5744,6 +5744,8 @@ export.summary	Low	madal
 	Quality tuning	Kvaliteedi häälestus
 	Lookahead	Lookahead
 	Unidirectional B-frames	Ühesuunalised B-kaadrid
+	Hierarchical B-frames	Hierarhilised B-kaadrid
+	Temporal filter	Ajafilter
 	High quality	Kõrge kvaliteet
 	Ultra high quality	Ülikõrge kvaliteet
 	Headphone monitor	Kõrvaklappide monitor

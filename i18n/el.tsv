@@ -5744,6 +5744,8 @@ export.summary	Low	χαμηλή
 	Quality tuning	Ρύθμιση ποιότητας
 	Lookahead	Lookahead
 	Unidirectional B-frames	Μονοκατευθυντικά B-frames
+	Hierarchical B-frames	Ιεραρχικά B-καρέ
+	Temporal filter	Χρονικό φίλτρο
 	High quality	Υψηλή ποιότητα
 	Ultra high quality	Εξαιρετικά υψηλή ποιότητα
 	Headphone monitor	Παρακολούθηση ακουστικών

@@ -217,6 +217,9 @@ fn check_hardware_tuning(settings: &ExportSettings, cmd: &str) -> Result<()> {
     if t.is_default() {
         return Ok(());
     }
+    if t.uni_directional_b && (t.hierarchical_b || t.temporal_filter) {
+        return Err(bad(cmd, "hwUniDirectionalB excludes hwBFrameRefs and hwTemporalFilter (those need regular B-frames)"));
+    }
     match settings.format {
         Format::Hevc => {}
         Format::H264 => {
@@ -320,6 +323,12 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = bool_p(p, "hwUniDirectionalB") {
         settings.hardware_tuning.uni_directional_b = v;
+    }
+    if let Some(v) = bool_p(p, "hwBFrameRefs") {
+        settings.hardware_tuning.hierarchical_b = v;
+    }
+    if let Some(v) = bool_p(p, "hwTemporalFilter") {
+        settings.hardware_tuning.temporal_filter = v;
     }
     check_hardware_tuning(&settings, cmd)?;
     if let Some(v) = p.get("gpuRendering") {
@@ -1781,7 +1790,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.hardwareCaps",
             "Hardware Encoder Options",
-            r#"{} → {api131: bool, ultraHighQuality: bool, maxLookaheadLevel: 0..3, uniDirectionalB: bool} (all false / 0 without an NVIDIA GPU or driver)"#,
+            r#"{} → {api131: bool, ultraHighQuality: bool, maxLookaheadLevel: 0..3, uniDirectionalB: bool, bFrameRefs: bool, temporalFilter: bool} (all false / 0 without an NVIDIA GPU or driver)"#,
             always,
             hardware_caps,
             false,
