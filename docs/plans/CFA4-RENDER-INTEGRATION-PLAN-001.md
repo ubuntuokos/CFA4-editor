@@ -9,7 +9,7 @@
 > **Végrehajtási állapot:** az F0a eredménye és a tervet érintő helyesbítések:
 > [`docs/audit/RENDER-F0a-BASELINE-2026-11-14.md`](../audit/RENDER-F0a-BASELINE-2026-11-14.md).
 
-Videórenderelési alrendszer célzott fejlesztési és integrációs terve. Célplatform: Ubuntu 26.04 LTS, amd64. Állapot: FINAL 1.1, JÓVÁHAGYVA (Horváth H. István, 2026-11-21; a kritika javaslataival, az ADR 0003 §14-gyel és az ST 428 csomaggal kiegészített végleges változat jóváhagyva 2026-11-22). A 2b szakasz (2026-11-23: S1, F0V, F1 és C0 leltár hatása) is jóváhagyva (István, 2026-11-23); a végleges, egységesített változat (rev 102: az S1 szerinti 3 F2-jelölt mindenhol, AC-14 PASS-definíció, kritikai hiányzárás) jóváhagyva 2026-11-23; ugyanezen a napon jóváhagyva: az EC-jelölt marad MQ-kapuval, a VapourSynth Python ≥ 3.13 igenénye a külön workerben, a GEGL csak feltételes összehasonlítási pont (rev 110); a GEGL és a babl 2026-11-23-án továbbépült tényleges F2 POC-jelöltté (rev 117); a GEGL+babl-lel bővített végleges terv, 4 F2-jelölttel (OpenImageIO, VapourSynth, EC-jelölt, GEGL+babl), jóváhagyva 2026-11-23 (végső rev 119). A repo-ban lévő másolat szinkronizálása a végrehajtó szál feladata (PR, "Gazda: …" issue). A végrehajtás az F0b/F0V és F1 fázissal indul, külön végrehajtó szálakban, a repo szabályai szerint (PR, "Gazda: …" issue, nincs merge). Kizárva: OxiMedia, Vercel, HandBrake.
+Videórenderelési alrendszer célzott fejlesztési és integrációs terve. Célplatform: Ubuntu 26.04 LTS, amd64. Állapot: FINAL 1.1, JÓVÁHAGYVA (Horváth H. István, 2026-11-21; a kritika javaslataival, az ADR 0003 §14-gyel és az ST 428 csomaggal kiegészített végleges változat jóváhagyva 2026-11-22). A 2b szakasz (2026-11-23: S1, F0V, F1 és C0 leltár hatása) is jóváhagyva (István, 2026-11-23); a végleges, egységesített változat (rev 102: az S1 szerinti 3 F2-jelölt mindenhol, AC-14 PASS-definíció, kritikai hiányzárás) jóváhagyva 2026-11-23; ugyanezen a napon jóváhagyva: az EC-jelölt marad MQ-kapuval, a VapourSynth Python ≥ 3.13 igenénye a külön workerben, a GEGL csak feltételes összehasonlítási pont (rev 110); a GEGL és a babl 2026-11-23-án továbbépült tényleges F2 POC-jelöltté (rev 117); a GEGL+babl-lel bővített végleges terv, 4 F2-jelölttel (OpenImageIO, VapourSynth, EC-jelölt, GEGL+babl), jóváhagyva 2026-11-23 (végső rev 119). A repó-példány a `ubuntuokos/CFA4-editor` tárolóban van (a korábbi `CinemaFundArchitecture4` tároló megszűnt, a története átkerült); a rev 119-cel szinkronban van. A végrehajtás az F0b/F0V és F1 fázissal indul, külön végrehajtó szálakban, a repo szabályai szerint (PR, "Gazda: …" issue, nincs merge). Kizárva: OxiMedia, Vercel, HandBrake.
 
 ## 1. Vezetői összefoglaló
 
@@ -70,11 +70,11 @@ Forrás: a `ubuntuokos/CinemaFundArchitecture4` `main` ága, `5d5cd4c` (#1422 be
 | Media QC | `cfa4-qc`, `MEDIA-QC-2026-10-27` | RÉSZBEN | – |
 | VapourSynth, ReelForge, rust-motion | semmilyen említés a repóban (a render-terven kívül) | NINCS | valóban új jelöltek |
 
-A leltár `F0-existing-plans-inventory.md` formában az F0a feladata marad; ez a táblázat az első, kézi ellenőrzésen alapuló változata. A capture, a DeckLink és az élő stúdió terveit (`CFA4-LIVE-STUDIO-001`, `CFA4-DECKLINK-001`) nem néztem át részletesen: PENDING.
+A leltár `F0-existing-plans-inventory.md` formában az F0a feladata marad; ez a táblázat az első, kézi ellenőrzésen alapuló változata. Az F0a „F0-existing-plans-inventory.md" önálló fájlja nincs; a leltárat ez a táblázat és a `docs/audit/RENDER-F0a-BASELINE-2026-11-14.md` helyettesíti. A capture, a DeckLink és az élő stúdió terveit (`CFA4-LIVE-STUDIO-001`, `CFA4-DECKLINK-001`) nem néztem át részletesen: PENDING.
 
 ### 2b. Végrehajtási állapot és tervmódosítások (2026-11-23)
 
-Forrás: a `main` ág `e493e95` (#1640 beolvasztása) és a #1650 PR (C0 leltár, még nincs beolvasztva), csak olvasással. A FINAL 1.1 szerkezete és az A12 megmarad; az alábbi pontok a végrehajtás bizonyítékából adódó módosítások.
+Forrás: a korábbi tároló `main` ága 2026-11-23-án (a #1650 akkor még nyitott volt); a PR-számok a régi tárolóra vonatkoznak, a beolvasztott tartalom a CFA4-editor történetében megvan. A FINAL 1.1 szerkezete és az A12 megmarad; az alábbi pontok a végrehajtás bizonyítékából adódó módosítások.
 
 - **F0V kész (mérő és küszöb):** a Küszöb@F0 a mért zajból származik (CPU-út, egy gép, Ubuntu 24.04 konténer): RGB és alfa eltérés 0, PSNR ≥ 96 dB, SSIM ≥ 0,9999, ΔE2000 0, PTS-hiba 0 tick, hang null-teszt ≤ −200 dBFS, A/V drift ≤ 0,1 ms. Gép- és GPU-közötti zaj, AC-07, AC-09 és AC-16 küszöbe PENDING a referenciagépig. Az ismert eltérések (KD-01–KD-08) és a CI-szintek (smoke, nightly, hardware) definiálva vannak, bekapcsolásuk nincs. A J2K orákulum (KD-01) továbbra is blokkoló mozi kiadáshoz.
 - **F1 kész, S1 javaslat jóváhagyva (István, 2026-11-22):** F2-be 4 jelölt megy (a negyedik a GEGL és babl, 2026-11-23): OpenImageIO, VapourSynth (csak külön workerként), EC-jelölt (feltételesen, MQ-1: 32 bites réteg-kvantálás nélkül). A ReelForge, az avio/ff-\* és a rust-motion F1 REFERENCE\_ONLY (egyetlen karbantartó), ezért csak minták. Következmény: a D1-ben nincs ReelForge-döntés, az F3 render graph a CFA4 sajátja. Az S1 teljes aláírása még nincs meg.
@@ -665,7 +665,7 @@ Javaslat: a célarchitektúra, az A1–A12 szabályok és az MQ kapu elfogadása
 
 ### Források
 
-- CFA4: [github.com/ubuntuokos/CinemaFundArchitecture4](https://github.com/ubuntuokos/CinemaFundArchitecture4)
+- CFA4: [github.com/ubuntuokos/CFA4-editor](https://github.com/ubuntuokos/CFA4-editor)
 - [avio](https://github.com/itsakeyfut/avio) · [ReelForge](https://github.com/sergii-ziborov/ReelForge) · EC-jelölt (#11)((tároló: lásd az élő terv)) · [rust-motion](https://github.com/sjkim1127/rust-motion)
 - [OpenImageIO](https://github.com/AcademySoftwareFoundation/OpenImageIO) · [VapourSynth](https://github.com/vapoursynth/vapoursynth) · [Blender](https://www.blender.org/) · [Natron](https://natrongithub.github.io/)
 - [GStreamer](https://gstreamer.freedesktop.org/) · [MLT](https://www.mltframework.org/) · [Lumen](https://docs.lumiscia.com/open-source) · [Gausian](https://github.com/gausian-AI/Gausian_native_editor) · [Dioxuscut renderer](https://docs.rs/crate/dioxuscut-renderer/latest)
