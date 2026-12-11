@@ -46,7 +46,7 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         {
             "packaging/ffmpeg-version.env": "CFA4_FFMPEG_PREBUILT_REPO=ubuntuokos/CFA--ffmpeg\n",
             "scripts/dev/fetch-ffmpeg.sh": 'base_url="https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/download/${tag}"\n'
-            + "curl -LO https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz\n",
+            + "curl -LO https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2\n",
             "README.md": 'gh release download "$TAG" -R ubuntuokos/CFA--ffmpeg\n',
             ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-26.04\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, ubuntu-24.04]\n",
             "docs/x.md": "We never use conda install here.\n",
