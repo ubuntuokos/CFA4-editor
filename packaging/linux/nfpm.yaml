@@ -95,6 +95,10 @@ contents:
   - src: ${STAGE}/usr/bin/cfa4-cli
     dst: /usr/bin/cfa4-cli
     file_info: { mode: 0755 }
+  # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
+  - src: ${STAGE}/usr/bin/cfa4-fetch
+    dst: /usr/bin/cfa4-fetch
+    file_info: { mode: 0755 }
   - src: ${STAGE}/usr/bin/cfa4-qt
     dst: /usr/bin/cfa4-qt
     file_info: { mode: 0755 }
