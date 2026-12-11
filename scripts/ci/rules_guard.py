@@ -39,15 +39,9 @@ FFMPEG_REPO_VARS = ("${CFA4_FFMPEG_PREBUILT_REPO}", "$CFA4_FFMPEG_PREBUILT_REPO"
 FFMPEG_ENV = "packaging/ffmpeg-version.env"
 # Hosts from which FFmpeg source code (not a prebuilt build) may be fetched, and GitHub itself
 # (GitHub release URLs are checked by RELEASE_URL).
-FETCH_OK_HOSTS = (
-    "ffmpeg.org",
-    "www.ffmpeg.org",
-    "git.ffmpeg.org",
-    "code.ffmpeg.org",
-    "github.com",
-    "api.github.com",
-    "objects.githubusercontent.com",
-)
+# Hosts that publish only FFmpeg source code (no prebuilt binaries).
+FFMPEG_SOURCE_HOSTS = ("ffmpeg.org", "www.ffmpeg.org", "git.ffmpeg.org", "code.ffmpeg.org")
+GITHUB_HOSTS = ("github.com", "api.github.com", "objects.githubusercontent.com", "codeload.github.com")
 FONT_SUFFIXES = (".ttf", ".otf", ".ttc", ".woff", ".woff2")
 TEXT_SUFFIXES = (".sh", ".bash", ".py", ".yml", ".yaml", ".toml", ".md", ".txt", ".env", ".cfg", ".ini", ".json")
 SCRIPT_SUFFIXES = (".sh", ".bash", ".py", ".yml", ".yaml", ".toml", ".cfg", ".ini")
@@ -173,6 +167,18 @@ def describe_repo(repo: str, configured: str | None) -> str:
     return repo or "the current repository (no -R)"
 
 
+def github_url_checked_or_source(host: str, url_path: str) -> bool:
+    """A GitHub URL that RELEASE_URL already checks (a release) or that fetches source code.
+
+    Source code is a repository archive (`/archive/`, codeload.github.com) or a git clone (`.git`).
+    Everything else on GitHub (raw files, other paths) can carry a prebuilt build and is checked here.
+    """
+    lower = url_path.lower()
+    if host == "codeload.github.com" or "/archive/" in lower or lower.rstrip("/").endswith(".git"):
+        return True
+    return host == "github.com" and "/releases/" in lower
+
+
 def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Finding]:
     findings: list[Finding] = []
     name = path.rsplit("/", 1)[-1].lower()
@@ -202,9 +208,12 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
         if script:
             for m in FETCH_URL.finditer(line):
                 host = m.group(1).lower()
-                if host in FETCH_OK_HOSTS:
+                url_path = m.group(2)
+                if host in FFMPEG_SOURCE_HOSTS or (
+                    host in GITHUB_HOSTS and github_url_checked_or_source(host, url_path)
+                ):
                     continue
-                if "ffmpeg" in (host + m.group(2) + line + path).lower():
+                if "ffmpeg" in (host + url_path + line + path).lower():
                     findings.append(Finding("R5.11", where, f"FFmpeg downloaded from {host}, not {FFMPEG_HOME}"))
     return findings
 
@@ -238,9 +247,11 @@ def block_labels(lines: list[str], start: int) -> list[str] | None:
         code = raw.split("#", 1)[0]
         if not code.strip():
             continue
-        if len(code) - len(code.lstrip()) <= indent:
-            break
         item = code.strip()
+        depth = len(code) - len(code.lstrip())
+        # YAML allows a block list at the key's own indentation (`runs-on:` then `- label`).
+        if depth < indent or (depth == indent and not item.startswith("- ")):
+            break
         if item.startswith("labels:"):
             value = item[len("labels:") :].strip()
             if value.startswith("["):

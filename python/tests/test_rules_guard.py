@@ -46,7 +46,8 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         {
             "packaging/ffmpeg-version.env": "CFA4_FFMPEG_PREBUILT_REPO=ubuntuokos/CFA--ffmpeg\n",
             "scripts/dev/fetch-ffmpeg.sh": 'base_url="https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/download/${tag}"\n'
-            + "curl -LO https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2\n",
+            + "curl -LO https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2\n"
+            + "curl -LO https://github.com/FFmpeg/FFmpeg/archive/refs/heads/master.tar.gz\n",
             "README.md": 'gh release download "$TAG" -R ubuntuokos/CFA--ffmpeg\n',
             ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-26.04\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, ubuntu-24.04]\n",
             "docs/x.md": "We never use conda install here.\n",
@@ -70,6 +71,7 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         "gh release download latest -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'",
         "curl -LO https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/latest/download/cfa4-ffmpeg.tar.xz",
         "curl -LO https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
+        "curl -LO https://github.com/other/ffmpeg-builds/raw/main/ffmpeg-linux.tar.xz",
     ],
 )
 def test_ffmpeg_from_another_source_fails(tmp_path: Path, line: str) -> None:
@@ -143,6 +145,7 @@ def test_foreign_platform_workflow_fails(tmp_path: Path, content: str) -> None:
         "jobs:\n  a:\n    runs-on: [self-hosted, Linux, X64, cfa4-ubuntu-26-04]\n",
         "jobs:\n  a:\n    runs-on:\n      - self-hosted\n      - Linux\n      - X64\n    steps: []\n",
         "jobs:\n  a:\n    runs-on:\n      group: big\n      labels: [self-hosted, Linux, X64]\n",
+        "jobs:\n  a:\n    runs-on:\n    - self-hosted\n    - Linux\n    - X64\n    steps: []\n",
     ],
 )
 def test_self_hosted_x64_linux_runner_passes(tmp_path: Path, content: str) -> None:
