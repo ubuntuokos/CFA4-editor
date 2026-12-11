@@ -140,7 +140,7 @@ graph LR
 | `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `audio`, `mixer`, `render_item` |
 | `cfa4-cli/serve.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `parse_timecode` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-engine` | `Session` |
-| `cfa4-cli/serve_graphics.rs` | `cfa4-project` | `ClipId`, `graphic`, `gtemplate` |
+| `cfa4-cli/serve_graphics.rs` | `cfa4-project` | `ClipId`, `effect`, `graphic`, `gtemplate` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_live.rs` | `cfa4-engine` | `Session`, `live`, `studio` |
 | `cfa4-cli/serve_live.rs` | `cfa4-project` | `SourceKind` |
@@ -276,7 +276,7 @@ graph LR
 | `cfa4-engine/graphic_templates.rs` | `cfa4-render` | `graphic_clip`, `image` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `TimeRange` |
 | `cfa4-engine/graphics.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `find_effect`, `graphic`, `graphic_design`, `resolve_auto_points`, `text_animator` |
+| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
@@ -704,8 +704,9 @@ graph LR
 | `cfa4-render/gpufx.rs` | `cfa4-geom` | `Affine`, `Rect` |
 | `cfa4-render/gpufx.rs` | `cfa4-project` | `EffectInstance`, `ParamValue` |
 | `cfa4-render/gpufx.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/graphic_clip.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemKind`, `Label`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `graphic`, `graphic_design` |
+| `cfa4-render/graphic_clip.rs` | `cfa4-project` | `EffectInstance`, `ItemKind`, `Label`, `ParamValue`, `Project`, `RollMode`, `TrackKind`, `effect`, `graphic`, `graphic_design` |
 | `cfa4-render/graphic_clip.rs` | `cfa4-time` | `FrameRate`, `Tick`, `TimeRange` |
 | `cfa4-render/graphics.rs` | `cfa4-color` | `srgb_to_linear` |
 | `cfa4-render/graphics.rs` | `cfa4-geom` | `Vec2` |
@@ -883,7 +884,9 @@ graph LR
 | `cfa4-render` | `audio.rs` | `mix_sequence_layout` |
 | `cfa4-render` | `blend.rs` | `composite` |
 | `cfa4-render` | `blend.rs` | `composite_at` |
+| `cfa4-render` | `blend.rs` | `mix_px` |
 | `cfa4-render` | `graphic_clip.rs` | `composite_raster` |
+| `cfa4-render` | `graphic_clip.rs` | `composite_raster_blend` |
 | `cfa4-render` | `graphic_clip.rs` | `render_graphic` |
 | `cfa4-render` | `graphic_clip.rs` | `render_graphic_layers` |
 | `cfa4-render` | `graphic_clip.rs` | `render_graphic_tight` |

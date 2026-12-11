@@ -11,6 +11,7 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
 
+use crate::blend::Blend;
 use cfa4_geom::{Affine, Vec2};
 use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
@@ -619,15 +620,47 @@ pub fn apply_layer_mask(img: &mut Image, r: &LayerRaster, dx: i32, dy: i32, inve
     });
 }
 
+/// A layer raster on its way into the graphic: `mask` is `Some(invert)` for a mask layer, and
+/// `blend` its blend mode with the layers below it (F10-C19a).
+struct Placed {
+    r: Arc<LayerRaster>,
+    mask: Option<bool>,
+    blend: Blend,
+}
+
 /// Composite layer rasters in paint order into `img` (offset `dx`, `dy`); a mask layer keeps or
 /// cuts away what is below it instead of being drawn.
-fn compose_rasters(img: &mut Image, rasters: &[(Arc<LayerRaster>, Option<bool>)], dx: i32, dy: i32) {
-    for (r, mask) in rasters {
-        match mask {
-            Some(invert) => apply_layer_mask(img, r, dx, dy, *invert),
-            None => composite_raster(img, r, dx, dy),
+fn compose_rasters(img: &mut Image, rasters: &[Placed], dx: i32, dy: i32) {
+    for p in rasters {
+        match p.mask {
+            Some(invert) => apply_layer_mask(img, &p.r, dx, dy, invert),
+            None => composite_raster_blend(img, &p.r, dx, dy, p.blend),
         }
     }
+}
+
+/// [`composite_raster`] with a blend mode (F10-C19a).
+pub fn composite_raster_blend(img: &mut Image, r: &LayerRaster, dx: i32, dy: i32, mode: Blend) {
+    if mode == Blend::Normal {
+        return composite_raster(img, r, dx, dy);
+    }
+    let (rx, ry) = (r.x + dx, r.y + dy);
+    let (w, h) = (img.w as i32, img.h as i32);
+    let ys = ry.max(0)..(ry + r.img.h as i32).min(h);
+    let xs = rx.max(0)..(rx + r.img.w as i32).min(w);
+    if ys.is_empty() || xs.is_empty() || r.img.px.len() != r.img.w * r.img.h * 4 {
+        return;
+    }
+    let iw = img.w;
+    img.px[ys.start as usize * iw * 4..ys.end as usize * iw * 4].par_chunks_mut(iw * 4).enumerate().for_each(|(row_i, row)| {
+        let y = ys.start + row_i as i32;
+        let sy = (y - ry) as usize;
+        for x in xs.clone() {
+            let si = (sy * r.img.w + (x - rx) as usize) * 4;
+            let (Some(s), Some(d)) = (r.img.px.get(si..si + 4), row.get_mut(x as usize * 4..x as usize * 4 + 4)) else { continue };
+            crate::blend::mix_px(d, [s[0], s[1], s[2], s[3]], x as usize, y as usize, mode);
+        }
+    });
 }
 
 type Cache = Mutex<HashMap<u64, (u64, Option<Arc<LayerRaster>>)>>;
@@ -829,40 +862,43 @@ pub fn render_graphic_layers(effects: &[EffectInstance], t: Tick, canvas: (u32, 
 }
 
 fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
-    let masked = specs.iter().any(|s| s.enabled && s.mask.is_some());
+    // masks and blend modes act only on the layers below them in the graphic, so the graphic is
+    // then put together on its own and never reaches what is under the clip
+    let own = specs.iter().any(|s| s.enabled && (s.mask.is_some() || s.blend != 0));
     let mut rasters = Vec::new();
     for spec in specs {
         let lm = xform(&m.then_apply(&layer_matrix(spec)));
         match raster_layer_cached(spec, &lm, out.w, out.h) {
-            Some(r) if masked => rasters.push((r, spec.mask)),
+            Some(r) if own => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             Some(r) => composite_raster(out, &r, 0, 0),
             // a mask with no ink keeps nothing (an inverted one cuts nothing)
-            None if spec.enabled && spec.mask == Some(false) => rasters.push((Arc::new(LayerRaster { x: 0, y: 0, img: Image::new(0, 0) }), Some(false))),
+            None if spec.enabled && spec.mask == Some(false) => {
+                rasters.push(Placed { r: Arc::new(LayerRaster { x: 0, y: 0, img: Image::new(0, 0) }), mask: Some(false), blend: Blend::Normal })
+            }
             None => {}
         }
     }
-    if masked {
-        // the graphic is put together on its own, so a mask never reaches what is under the clip
-        let mut own = Image::new(out.w, out.h);
-        compose_rasters(&mut own, &rasters, 0, 0);
-        let whole = LayerRaster { x: 0, y: 0, img: own };
+    if own {
+        let mut img = Image::new(out.w, out.h);
+        compose_rasters(&mut img, &rasters, 0, 0);
+        let whole = LayerRaster { x: 0, y: 0, img };
         composite_raster(out, &whole, 0, 0);
     }
 }
 
 /// All layers composed into one tight image (for the GPU plan): `(image, x, y)` in output pixels.
 pub fn render_graphic_tight(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, w: usize, h: usize) -> Option<(Image, i32, i32)> {
-    let mut rasters: Vec<(Arc<LayerRaster>, Option<bool>)> = Vec::new();
+    let mut rasters: Vec<Placed> = Vec::new();
     for (_, spec) in item_layer_specs(item, mt, canvas) {
         match raster_layer_cached(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h) {
-            Some(r) => rasters.push((r, spec.mask)),
+            Some(r) => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             // a mask with no ink keeps nothing below it
             None if spec.enabled && spec.mask == Some(false) => rasters.clear(),
             None => {}
         }
     }
     // only drawn layers decide the extent: a mask can only take away
-    let drawn = || rasters.iter().filter(|(_, mk)| mk.is_none()).map(|(r, _)| r);
+    let drawn = || rasters.iter().filter(|p| p.mask.is_none()).map(|p| &p.r);
     let x0 = drawn().map(|r| r.x).min()?.max(0);
     let y0 = drawn().map(|r| r.y).min()?.max(0);
     let x1 = drawn().map(|r| r.x + r.img.w as i32).max()?.min(w as i32);
@@ -993,6 +1029,50 @@ mod tests {
         let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
         let at = |px: usize, py: usize| tight.get(px - x as usize, py - y as usize);
         assert!(red(at(200, 150)) && at(30, 280)[3] == 0.0);
+    }
+
+    #[test]
+    fn a_layer_blends_with_the_layers_below_it_in_the_graphic() {
+        // grey backdrop over the left half, then a full-frame half-red layer in Multiply
+        let backdrop = || {
+            let mut e = new_shape_layer(0, Vec2::new(100.0, 150.0), Vec2::new(200.0, 300.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([0.5, 0.5, 0.5, 1.0]));
+            e
+        };
+        let top = |blend: u32| {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(400.0, 300.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([1.0, 0.5, 0.5, 1.0]));
+            set(&mut e, "blend", ParamValue::Choice(blend));
+            e
+        };
+        let multiply = cfa4_project::effect::BLEND_MODES.iter().position(|m| *m == "Multiply").unwrap() as u32;
+        assert_eq!(Blend::from_index(multiply), Blend::Multiply);
+        let draw = |layers: Vec<EffectInstance>| {
+            // what is under the clip (blue) is never blended with: the graphic is put together first
+            let mut img = Image::new(400, 300);
+            img.px.chunks_mut(4).for_each(|p| p.copy_from_slice(&[0.0, 0.0, 1.0, 1.0]));
+            render_graphic_layers(&layers, Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let normal = draw(vec![backdrop(), top(0)]);
+        let mixed = draw(vec![backdrop(), top(multiply)]);
+        let (n, m) = (normal.get(100, 150), mixed.get(100, 150));
+        assert!((n[0] - 1.0).abs() < 1e-3, "normal covers the grey: {n:?}");
+        // multiply (on display values: grey 0.5 × 1 and × 0.5): red keeps the grey, green and
+        // blue darken it; stored in linear light
+        let lin = |v: f32| cfa4_color::srgb_to_linear(v);
+        assert!((m[0] - lin(0.5)).abs() < 1e-3 && (m[1] - lin(0.25)).abs() < 1e-3 && (m[2] - m[1]).abs() < 1e-5, "{m:?}");
+        // where only the clip's picture is below, the layer is drawn as it is
+        assert_eq!(mixed.get(300, 150), normal.get(300, 150));
+        // the GPU path's tight image agrees
+        let it = graphic_item(vec![backdrop(), top(multiply)]);
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        let t = tight.get(100 - x as usize, 150 - y as usize);
+        assert!(t.iter().zip(m).all(|(a, b)| (a - b).abs() < 1e-5), "{t:?} {m:?}");
+        // an unknown mode (hostile file) is Normal
+        let mut e = top(0);
+        e.params.get_mut("blend").unwrap().value = ParamValue::Choice(9_999);
+        assert_eq!(draw(vec![backdrop(), e]).get(100, 150), n);
     }
 
     #[test]
