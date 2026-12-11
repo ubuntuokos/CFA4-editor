@@ -32,7 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
-from ..hardware_report import WORKLOAD_TITLES, Codecs, Hardware, ReportError, pci_name
+from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
@@ -154,6 +154,12 @@ def _label(parent: QWidget, text: str, name: str = "", dim: bool = False, bold: 
     return label
 
 
+def tr_reason(text: str) -> str:
+    """``backend@device: why`` with the reason translated."""
+    head, sep, why = text.partition(": ")
+    return f"{head}: {tr(why)}" if sep else text
+
+
 def _fit(table: QTableWidget) -> None:
     """Tall enough for every row: the page scrolls, not the table."""
     height = table.horizontalHeader().height() + 4 + sum(table.rowHeight(r) for r in range(table.rowCount()))
@@ -172,6 +178,8 @@ class HardwarePages:
         self.hardware_error = ""
         self.codecs: Codecs | None = None
         self.codecs_error = ""
+        # the routes the running engine chose (perf.stats), None until they arrive
+        self.live: tuple[LiveRoute, ...] | None = None
         self._asked: set[str] = set()
         # the device chosen on each device page, kept across rebuilds
         self.selected: dict[str, str] = {}
@@ -186,6 +194,8 @@ class HardwarePages:
         if page not in (ACCELERATORS_PAGE, DECODING_PAGE) or (page in self._asked and not refresh):
             return
         self._asked.add(page)
+        if page == ACCELERATORS_PAGE:
+            self._load_live()
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
         if refresh:
             if page == ACCELERATORS_PAGE:
@@ -199,6 +209,22 @@ class HardwarePages:
             return
         call(method, {"refresh": True} if refresh else {},
              lambda r, _b=None, p=page: self._loaded(p, r), lambda m, p=page: self._failed(p, str(m)))
+
+    def _load_live(self) -> None:
+        """Ask for the routes in use (``perf.stats`` ``route``); an engine without them leaves the table empty."""
+        call = getattr(self.engine, "call", None)
+        if call is None:
+            return
+
+        def got(result: Any, _b: Any = None) -> None:
+            self.live = LiveRoute.parse_all(result)
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(_m: Any) -> None:
+            self.live = ()
+            self.changed(ACCELERATORS_PAGE)
+
+        call("perf.stats", {}, got, failed)
 
     def _loaded(self, page: str, result: Any) -> None:
         try:
@@ -303,6 +329,7 @@ class HardwarePages:
             _read_only(plans)
             _fit(plans)
             col.addWidget(plans)
+            col.addWidget(self._live_routes(box))
             return box
         if key == "drivers":
             box = QWidget(parent)
@@ -315,6 +342,32 @@ class HardwarePages:
             return box
         notes = "\n".join(hw.notes) or tr("Nothing to report.")
         return _label(parent, notes, "settings.accelerators.notes")
+
+    def _live_routes(self, box: QWidget) -> QWidget:
+        """The routes the engine runs now: job, the route that runs first, its fallbacks, what was passed over."""
+        wrap = QWidget(box)
+        col = QVBoxLayout(wrap)
+        col.setContentsMargins(0, 8, 0, 0)
+        col.addWidget(_label(wrap, tr("Routes in use"), bold=True))
+        live = self.live or ()
+        if not live:
+            col.addWidget(_label(wrap, tr("No job has chosen a route yet.") if self.live is not None else tr("Detecting…"),
+                                 "settings.accelerators.routes.status", dim=True))
+            return wrap
+        table = QTableWidget(len(live), 4, wrap)
+        table.setObjectName("settings.accelerators.routes")
+        table.setHorizontalHeaderLabels([tr("Job"), tr("Runs on"), tr("Then"), tr("Not used")])
+        for row, r in enumerate(live):
+            table.setItem(row, 0, QTableWidgetItem(tr(TASK_TITLES[r.task]) if r.task in TASK_TITLES else r.task))
+            table.setItem(row, 1, QTableWidgetItem(f"{r.backend}@{r.device}" if r.device else r.backend))
+            table.setItem(row, 2, QTableWidgetItem(" → ".join(r.fallbacks) or "—"))
+            skipped = QTableWidgetItem(str(len(r.declined)) if r.declined else "—")
+            skipped.setToolTip("\n".join(tr_reason(d) for d in r.declined))
+            table.setItem(row, 3, skipped)
+        _read_only(table)
+        _fit(table)
+        col.addWidget(table)
+        return wrap
 
     @staticmethod
     def _devices(box: QWidget, hw: Hardware) -> QTableWidget:

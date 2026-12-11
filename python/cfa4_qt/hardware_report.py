@@ -27,6 +27,8 @@ SKIP_REASONS = {
     "vendor_locked": N_("vendor-locked backends are switched off"),
     "disabled": N_("switched off in the settings"),
     "failed": N_("failed while running"),
+    "not_enough_memory": N_("not enough free memory"),
+    "declined": N_("the backend does not take this job here"),
 }
 
 # cfa4_route::Family: the jobs the routing table plans
@@ -144,6 +146,61 @@ class Plan:
     workload: str
     chain: tuple[str, ...]
     skipped: tuple[tuple[str, str], ...] = ()
+
+
+# cfa4_route::TaskId: the jobs the engine routes while it runs (``perf.stats`` ``route.chains``)
+TASK_TITLES = {
+    "display.composite": N_("Compositing (preview and export)"),
+    "video.decode": N_("Video decoding"),
+    "video.encode.h264": N_("H.264 export encoding"),
+    "video.encode.hevc": N_("H.265 export encoding"),
+}
+MAX_LIVE_ROUTES = 256
+MAX_LIVE_DECLINED = 64
+
+
+def _declined_text(entry: dict[str, Any]) -> str:
+    """One passed-over route as words: ``backend@device: why``."""
+    reason = _obj(entry.get("reason"))
+    kind = _str(reason.get("kind"))
+    why = _str(reason.get("why")) if kind == "declined" else ""
+    if not why:
+        why = SKIP_REASONS.get(kind, kind or "?")
+    if kind == "not_enough_memory":
+        why = f"{why} ({_ident(reason.get('free_mb'))} / {_ident(reason.get('need_mb'))} MB)"
+    device = _str(entry.get("device"))
+    return f"{_str(entry.get('backend'))}{'@' + device if device else ''}: {why}"
+
+
+@dataclass(frozen=True)
+class LiveRoute:
+    """A routed task of the running engine: the route that runs first, its fallbacks and the routes
+    passed over (``perf.stats`` ``route.chains``)."""
+
+    task: str
+    backend: str
+    device: str
+    fallbacks: tuple[str, ...]
+    declined: tuple[str, ...]
+
+    @staticmethod
+    def parse_all(raw: Any) -> tuple[LiveRoute, ...]:
+        """The routes of a ``perf.stats`` answer; anything else (an older engine) is no routes."""
+        chains = _obj(_obj(raw).get("route")).get("chains")
+        routes: list[LiveRoute] = []
+        for c in chains if isinstance(chains, list) else []:
+            if not isinstance(c, dict) or not isinstance(c.get("task"), str) or len(routes) >= MAX_LIVE_ROUTES:
+                continue
+            hops = [
+                (_str(r.get("backend")), _str(r.get("device")))
+                for r in c.get("routes") or [] if isinstance(r, dict) and isinstance(r.get("backend"), str)
+            ]
+            declined = tuple(
+                _declined_text(d) for d in (c.get("declined") or [])[:MAX_LIVE_DECLINED] if isinstance(d, dict)
+            )
+            first = hops[0] if hops else ("none", "")
+            routes.append(LiveRoute(c["task"], first[0], first[1], tuple(f"{b}@{d}" for b, d in hops[1:]), declined))
+        return tuple(sorted(routes, key=lambda r: r.task))
 
 
 @dataclass(frozen=True)
