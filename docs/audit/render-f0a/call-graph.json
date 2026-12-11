@@ -138,6 +138,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-color"
   },
   {
@@ -147,6 +151,10 @@
   {
    "from": "cfa4-ffmpeg",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-ffmpeg",
@@ -4624,6 +4632,13 @@
    "kind": "struct",
    "module": "timeline_render.rs",
    "name": "TimelineReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "crosscheck.rs",
+   "name": "FfmpegCrossCheck"
   },
   {
    "class": "other",
@@ -13150,6 +13165,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "loudness",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "reader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "crosscheck",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-ffmpeg/lib.rs",
    "item": "BackendEntry",
    "to": "cfa4-media"
@@ -13208,6 +13248,11 @@
    "from": "cfa4-ffmpeg/lib.rs",
    "item": "set_backend_enabled",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/lib.rs",
+   "item": "crosscheck",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-ffmpeg/lib.rs",

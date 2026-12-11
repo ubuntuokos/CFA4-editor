@@ -25,8 +25,9 @@ impl Backend for FfmpegRoute {
     }
 
     fn accepts(&self, task: &Task, _device: &Device) -> Result<(), String> {
-        if task.family != Family::CodecDecode {
-            return Err("FFmpeg only decodes in this version of CFA4".into());
+        let crosscheck = task.family == Family::Compute && task.id.as_str() == crate::CROSSCHECK_TASK_ID;
+        if task.family != Family::CodecDecode && !crosscheck {
+            return Err("FFmpeg only decodes, and reads files for Media QC's second opinion, in this version of CFA4".into());
         }
         if !crate::compiled_in() {
             return Err("this build of CFA4 was made without the FFmpeg backend".into());
@@ -72,6 +73,25 @@ mod tests {
         // nothing registered FFmpeg in this test process: declined with a reason, never a panic
         let reason = backend.accepts(&decode, &cpu).err().unwrap_or_default();
         assert!(!reason.is_empty());
+    }
+
+    #[test]
+    fn takes_the_qc_second_opinion_when_it_is_usable_and_says_why_when_it_is_not() {
+        let Some(backend) = route_backend() else { panic!("route id must be valid") };
+        let cpu = Device::cpu();
+        let task = Task::new(crate::CROSSCHECK_TASK_ID, Family::Compute).unwrap_or_else(|e| panic!("{e}"));
+        let reason = backend.accepts(&task, &cpu).err().unwrap_or_default();
+        assert!(!reason.is_empty(), "nothing registered FFmpeg here: declined with a reason");
+        let other = Task::new("audio.denoise", Family::Compute).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&other, &cpu).is_err(), "other compute work stays off FFmpeg");
+    }
+
+    #[test]
+    fn the_shipped_table_routes_the_second_opinion_to_ffmpeg_only() {
+        let table = Table::builtin().unwrap_or_else(|e| panic!("{e}"));
+        let task = Task::new(crate::CROSSCHECK_TASK_ID, Family::Compute).unwrap_or_else(|e| panic!("{e}"));
+        let order: Vec<&str> = table.order(&task.id, Family::Compute).iter().map(|b| b.as_str()).collect();
+        assert_eq!(order, ["ffmpeg"]);
     }
 
     #[test]

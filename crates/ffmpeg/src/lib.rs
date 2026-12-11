@@ -17,6 +17,8 @@
 //!   before GStreamer; [`set_enabled`] switches it off and on at run time (Settings ▸ Media
 //!   Backends).
 //! - [`route_backend`]: the `ffmpeg` backend of the compute router (`cfa4-route`, ADR 0004).
+//! - [`FfmpegCrossCheck`]: FFmpeg as Media QC's second opinion (`cfa4_qc::crosscheck`); [`register`]
+//!   hands it to QC together with the media fallback, the router names the work `qc.crosscheck`.
 //!
 //! The crate builds and its API exists without FFmpeg: the `ffmpeg` Cargo feature is off by
 //! default, and then every entry point returns [`Error::Unavailable`]. The crate contains no
@@ -34,11 +36,13 @@ use serde::Serialize;
 
 #[cfg(feature = "ffmpeg")]
 mod backend;
+mod crosscheck;
 mod route;
 mod rw2;
 #[cfg(feature = "ffmpeg")]
 mod source;
 
+pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
 pub use route::{ROUTE_ID, route_backend};
 
 /// Errors of the FFmpeg backend. Every failure is reported, never a panic.
@@ -314,6 +318,8 @@ pub fn register() -> Result<Status, Error> {
         open: fallback_open,
     });
     REGISTERED.store(true, Ordering::Relaxed);
+    // the same FFmpeg is Media QC's second opinion (`qc.crosscheck`, plan MEDIA-QC-FFMPEG X2)
+    cfa4_qc::crosscheck::register(std::sync::Arc::new(FfmpegCrossCheck));
     log::info!("FFmpeg {} ({}) registered as a fallback media backend", status.version, status.license);
     Ok(status)
 }
