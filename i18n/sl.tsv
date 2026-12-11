@@ -5174,6 +5174,40 @@ export.summary	Low	nizka
 	{n} regions removed	Odstranjenih območij: {n}
 	{n} silent regions, {s} s in all	Tihih območij: {n}, skupaj {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dolžina {dur} s
+	(only the first ones are listed)	(prikazani so le prvi)
+	Add as Segments	Dodaj kot segmente
+	Analyzing… {percent}%	Analiziranje… {percent} %
+	Black level (%):	Raven črne (%):
+	Black pictures	Črne slike
+	Black share of the picture (%):	Delež črne v sliki (%):
+	Check at least one segment.	Označite vsaj en segment.
+	Find Segments	Poišči segmente
+	Find Segments…	Poišči segmente…
+	First frame	Prva sličica
+	Last frame	Zadnja sličica
+	Make Subclips	Ustvari podposnetke
+	Marked range	Označeno območje
+	Range:	Območje:
+	Row {n}: the first and last frame must be whole numbers	Vrstica {n}: prva in zadnja sličica morata biti celi števili
+	Scene changes	Menjave prizorov
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenti (označevalci območja)
+	Shortest black (s):	Najkrajša črnina (s):
+	Shortest shot (frames):	Najkrajši kader (sličice):
+	Shortest silence (s):	Najkrajša tišina (s):
+	Silence below (dBFS):	Tišina pod (dBFS):
+	The analysis stopped.	Analiza se je ustavila.
+	The engine did not start the analysis.	Pogon ni zagnal analize.
+	This clip has no segments: add range markers in the Source monitor first.	Ta posnetek nima segmentov: najprej dodajte označevalce območja v izvornem monitorju.
+	To Timeline	Na časovnico
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Datotek: {count}, kopiranih sličic: {copied}, znova kodiranih sličic: {reencoded}
+	{count} segments added to the clip	Segmentov dodanih posnetku: {count}
+	{count} segments found	Najdenih segmentov: {count}
+	{count} segments placed on the timeline	Segmentov na časovnici: {count}
+	{count} segments written and verified	Segmentov zapisanih in preverjenih: {count}
+	{count} subclips made from the segments	Podposnetkov iz segmentov: {count}
+	{name} ({frames} frames)	{name} (sličic: {frames})
 	Difference Matte	Maska razlike
 	Clean Plate	Čisto ozadje
 	DSD (DSF)	DSD (DSF)

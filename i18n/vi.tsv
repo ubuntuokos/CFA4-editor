@@ -5171,6 +5171,40 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	(only the first ones are listed)	(chỉ hiển thị những mục đầu tiên)
+	Add as Segments	Thêm làm phân đoạn
+	Analyzing… {percent}%	Đang phân tích… {percent}%
+	Black level (%):	Mức đen (%):
+	Black pictures	Hình ảnh đen
+	Black share of the picture (%):	Tỷ lệ màu đen của hình ảnh (%):
+	Check at least one segment.	Hãy chọn ít nhất một phân đoạn.
+	Find Segments	Tìm phân đoạn
+	Find Segments…	Tìm phân đoạn…
+	First frame	Khung hình đầu
+	Last frame	Khung hình cuối
+	Make Subclips	Tạo clip con
+	Marked range	Phạm vi đã đánh dấu
+	Range:	Phạm vi:
+	Row {n}: the first and last frame must be whole numbers	Dòng {n}: khung hình đầu và cuối phải là số nguyên
+	Scene changes	Chuyển cảnh
+	Segment	Phân đoạn
+	Segment {n}: {why}	Phân đoạn {n}: {why}
+	Segments (range markers)	Phân đoạn (dấu phạm vi)
+	Shortest black (s):	Đoạn đen ngắn nhất (giây):
+	Shortest shot (frames):	Cảnh quay ngắn nhất (khung hình):
+	Shortest silence (s):	Đoạn im lặng ngắn nhất (giây):
+	Silence below (dBFS):	Im lặng dưới (dBFS):
+	The analysis stopped.	Phân tích đã dừng.
+	The engine did not start the analysis.	Bộ máy chưa bắt đầu phân tích.
+	This clip has no segments: add range markers in the Source monitor first.	Clip này chưa có phân đoạn: hãy thêm dấu phạm vi trong màn hình nguồn trước.
+	To Timeline	Đưa lên dòng thời gian
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Số tệp: {count}, khung hình đã sao chép: {copied}, khung hình đã mã hóa lại: {reencoded}
+	{count} segments added to the clip	Phân đoạn đã thêm vào clip: {count}
+	{count} segments found	Phân đoạn tìm thấy: {count}
+	{count} segments placed on the timeline	Phân đoạn đã đặt lên dòng thời gian: {count}
+	{count} segments written and verified	Phân đoạn đã ghi và xác minh: {count}
+	{count} subclips made from the segments	Clip con tạo từ các phân đoạn: {count}
+	{name} ({frames} frames)	{name} ({frames} khung hình)
 	Difference Matte	Mặt nạ chênh lệch
 	Clean Plate	Nền sạch
 	DSD (DSF)	DSD (DSF)

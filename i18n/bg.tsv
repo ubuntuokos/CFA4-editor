@@ -5174,6 +5174,40 @@ export.summary	Low	ниско
 	{n} regions removed	Премахнати области: {n}
 	{n} silent regions, {s} s in all	Тихи области: {n}, общо {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, дължина {dur} s
+	(only the first ones are listed)	(показани са само първите)
+	Add as Segments	Добави като сегменти
+	Analyzing… {percent}%	Анализиране… {percent} %
+	Black level (%):	Ниво на черното (%):
+	Black pictures	Черни кадри
+	Black share of the picture (%):	Дял на черното в кадъра (%):
+	Check at least one segment.	Отбележете поне един сегмент.
+	Find Segments	Намери сегменти
+	Find Segments…	Намери сегменти…
+	First frame	Първи кадър
+	Last frame	Последен кадър
+	Make Subclips	Създай подклипове
+	Marked range	Маркиран диапазон
+	Range:	Диапазон:
+	Row {n}: the first and last frame must be whole numbers	Ред {n}: първият и последният кадър трябва да са цели числа
+	Scene changes	Смени на сцената
+	Segment	Сегмент
+	Segment {n}: {why}	Сегмент {n}: {why}
+	Segments (range markers)	Сегменти (маркери на диапазон)
+	Shortest black (s):	Най-кратко черно (s):
+	Shortest shot (frames):	Най-кратък план (кадри):
+	Shortest silence (s):	Най-кратка тишина (s):
+	Silence below (dBFS):	Тишина под (dBFS):
+	The analysis stopped.	Анализът спря.
+	The engine did not start the analysis.	Модулът не стартира анализа.
+	This clip has no segments: add range markers in the Source monitor first.	Този клип няма сегменти: първо добавете маркери на диапазон в изходния монитор.
+	To Timeline	Към времевата линия
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Файлове: {count}, копирани кадри: {copied}, прекодирани кадри: {reencoded}
+	{count} segments added to the clip	Сегменти, добавени към клипа: {count}
+	{count} segments found	Намерени сегменти: {count}
+	{count} segments placed on the timeline	Сегменти, поставени на времевата линия: {count}
+	{count} segments written and verified	Сегменти, записани и проверени: {count}
+	{count} subclips made from the segments	Подклипове, създадени от сегментите: {count}
+	{name} ({frames} frames)	{name} (кадри: {frames})
 	Difference Matte	Матрица по разлика
 	Clean Plate	Чиста плоча
 	DSD (DSF)	DSD (DSF)

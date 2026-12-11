@@ -5176,6 +5176,40 @@
 	{n} regions removed	{n} régions supprimées
 	{n} silent regions, {s} s in all	{n} régions silencieuses, {s} s au total
 	{n}: {start} s, {dur} s long	{n} : {start} s, {dur} s de long
+	(only the first ones are listed)	(seuls les premiers sont affichés)
+	Add as Segments	Ajouter comme segments
+	Analyzing… {percent}%	Analyse… {percent} %
+	Black level (%):	Niveau de noir (%) :
+	Black pictures	Images noires
+	Black share of the picture (%):	Part de noir de l’image (%) :
+	Check at least one segment.	Cochez au moins un segment.
+	Find Segments	Trouver des segments
+	Find Segments…	Trouver des segments…
+	First frame	Première image
+	Last frame	Dernière image
+	Make Subclips	Créer des sous-clips
+	Marked range	Plage marquée
+	Range:	Plage :
+	Row {n}: the first and last frame must be whole numbers	Ligne {n} : la première et la dernière image doivent être des nombres entiers
+	Scene changes	Changements de scène
+	Segment	Segment
+	Segment {n}: {why}	Segment {n} : {why}
+	Segments (range markers)	Segments (marqueurs de plage)
+	Shortest black (s):	Noir le plus court (s) :
+	Shortest shot (frames):	Plan le plus court (images) :
+	Shortest silence (s):	Silence le plus court (s) :
+	Silence below (dBFS):	Silence sous (dBFS) :
+	The analysis stopped.	L’analyse s’est arrêtée.
+	The engine did not start the analysis.	Le moteur n’a pas lancé l’analyse.
+	This clip has no segments: add range markers in the Source monitor first.	Ce clip n’a aucun segment : ajoutez d’abord des marqueurs de plage dans le moniteur source.
+	To Timeline	Vers la timeline
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} fichiers : {copied} images copiées, {reencoded} images réencodées
+	{count} segments added to the clip	Segments ajoutés au clip : {count}
+	{count} segments found	Segments trouvés : {count}
+	{count} segments placed on the timeline	Segments placés sur la timeline : {count}
+	{count} segments written and verified	Segments écrits et vérifiés : {count}
+	{count} subclips made from the segments	Sous-clips créés à partir des segments : {count}
+	{name} ({frames} frames)	{name} ({frames} images)
 	Difference Matte	Masque de différence
 	Clean Plate	Plan propre
 	DSD (DSF)	DSD (DSF)

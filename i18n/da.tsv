@@ -5173,6 +5173,40 @@ export.summary	Low	lav
 	{n} regions removed	{n} områder fjernet
 	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	(only the first ones are listed)	(kun de første vises)
+	Add as Segments	Tilføj som segmenter
+	Analyzing… {percent}%	Analyserer… {percent} %
+	Black level (%):	Sortniveau (%):
+	Black pictures	Sorte billeder
+	Black share of the picture (%):	Sort andel af billedet (%):
+	Check at least one segment.	Vælg mindst ét segment.
+	Find Segments	Find segmenter
+	Find Segments…	Find segmenter…
+	First frame	Første billede
+	Last frame	Sidste billede
+	Make Subclips	Opret underklip
+	Marked range	Markeret område
+	Range:	Område:
+	Row {n}: the first and last frame must be whole numbers	Række {n}: første og sidste billede skal være heltal
+	Scene changes	Scenskift
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenter (områdemarkører)
+	Shortest black (s):	Korteste sort (s):
+	Shortest shot (frames):	Korteste optagelse (billeder):
+	Shortest silence (s):	Korteste stilhed (s):
+	Silence below (dBFS):	Stilhed under (dBFS):
+	The analysis stopped.	Analysen blev stoppet.
+	The engine did not start the analysis.	Motoren startede ikke analysen.
+	This clip has no segments: add range markers in the Source monitor first.	Dette klip har ingen segmenter: tilføj først områdemarkører i kildemonitoren.
+	To Timeline	Til tidslinjen
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} filer: {copied} billeder kopieret, {reencoded} billeder omkodet
+	{count} segments added to the clip	Segmenter tilføjet til klippet: {count}
+	{count} segments found	Fundne segmenter: {count}
+	{count} segments placed on the timeline	Segmenter placeret på tidslinjen: {count}
+	{count} segments written and verified	Segmenter skrevet og kontrolleret: {count}
+	{count} subclips made from the segments	Underklip oprettet fra segmenterne: {count}
+	{name} ({frames} frames)	{name} ({frames} billeder)
 	Difference Matte	Forskelsmaske
 	Clean Plate	Ren plade
 	DSD (DSF)	DSD (DSF)

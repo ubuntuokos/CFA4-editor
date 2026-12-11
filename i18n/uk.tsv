@@ -5150,6 +5150,40 @@
 	{n} regions removed	Видалено областей: {n}
 	{n} silent regions, {s} s in all	Областей тиші: {n}, усього {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, тривалість {dur} с
+	(only the first ones are listed)	(показано лише перші)
+	Add as Segments	Додати як сегменти
+	Analyzing… {percent}%	Аналіз… {percent}%
+	Black level (%):	Рівень чорного (%):
+	Black pictures	Чорні кадри
+	Black share of the picture (%):	Частка чорного в кадрі (%):
+	Check at least one segment.	Позначте принаймні один сегмент.
+	Find Segments	Знайти сегменти
+	Find Segments…	Знайти сегменти…
+	First frame	Перший кадр
+	Last frame	Останній кадр
+	Make Subclips	Створити підкліпи
+	Marked range	Позначений діапазон
+	Range:	Діапазон:
+	Row {n}: the first and last frame must be whole numbers	Рядок {n}: перший і останній кадр мають бути цілими числами
+	Scene changes	Зміни сцен
+	Segment	Сегмент
+	Segment {n}: {why}	Сегмент {n}: {why}
+	Segments (range markers)	Сегменти (маркери діапазону)
+	Shortest black (s):	Найкоротше чорне (с):
+	Shortest shot (frames):	Найкоротший план (кадри):
+	Shortest silence (s):	Найкоротша тиша (с):
+	Silence below (dBFS):	Тиша нижче (дБFS):
+	The analysis stopped.	Аналіз зупинено.
+	The engine did not start the analysis.	Рушій не запустив аналіз.
+	This clip has no segments: add range markers in the Source monitor first.	У цьому кліпі немає сегментів: спершу додайте маркери діапазону в моніторі джерела.
+	To Timeline	На монтажну стрічку
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Файлів: {count}, скопійовано кадрів: {copied}, перекодовано кадрів: {reencoded}
+	{count} segments added to the clip	Сегментів додано до кліпу: {count}
+	{count} segments found	Знайдено сегментів: {count}
+	{count} segments placed on the timeline	Сегментів розміщено на монтажній стрічці: {count}
+	{count} segments written and verified	Сегментів записано та перевірено: {count}
+	{count} subclips made from the segments	Підкліпів створено із сегментів: {count}
+	{name} ({frames} frames)	{name} (кадрів: {frames})
 	Difference Matte	Маска різниці
 	Clean Plate	Чистий фон
 	DSD (DSF)	DSD (DSF)

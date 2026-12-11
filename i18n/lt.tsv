@@ -5174,6 +5174,40 @@ export.summary	Low	žema
 	{n} regions removed	Pašalinta sričių: {n}
 	{n} silent regions, {s} s in all	Tylos sričių: {n}, iš viso {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, trukmė {dur} s
+	(only the first ones are listed)	(rodomi tik pirmieji)
+	Add as Segments	Pridėti kaip segmentus
+	Analyzing… {percent}%	Analizuojama… {percent} %
+	Black level (%):	Juodos lygis (%):
+	Black pictures	Juodi vaizdai
+	Black share of the picture (%):	Juodos dalis vaizde (%):
+	Check at least one segment.	Pažymėkite bent vieną segmentą.
+	Find Segments	Rasti segmentus
+	Find Segments…	Rasti segmentus…
+	First frame	Pirmas kadras
+	Last frame	Paskutinis kadras
+	Make Subclips	Sukurti dalinius klipus
+	Marked range	Pažymėtas intervalas
+	Range:	Intervalas:
+	Row {n}: the first and last frame must be whole numbers	{n} eilutė: pirmas ir paskutinis kadrai turi būti sveikieji skaičiai
+	Scene changes	Scenų keitimai
+	Segment	Segmentas
+	Segment {n}: {why}	Segmentas {n}: {why}
+	Segments (range markers)	Segmentai (intervalo žymekliai)
+	Shortest black (s):	Trumpiausia juoda (s):
+	Shortest shot (frames):	Trumpiausias kadras (kadrai):
+	Shortest silence (s):	Trumpiausia tyla (s):
+	Silence below (dBFS):	Tyla žemiau (dBFS):
+	The analysis stopped.	Analizė sustojo.
+	The engine did not start the analysis.	Variklis nepradėjo analizės.
+	This clip has no segments: add range markers in the Source monitor first.	Šis klipas neturi segmentų: pirmiausia pridėkite intervalo žymeklius šaltinio monitoriuje.
+	To Timeline	Į laiko juostą
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Failų: {count}, nukopijuota kadrų: {copied}, perkoduota kadrų: {reencoded}
+	{count} segments added to the clip	Segmentų pridėta prie klipo: {count}
+	{count} segments found	Rasta segmentų: {count}
+	{count} segments placed on the timeline	Segmentų padėta į laiko juostą: {count}
+	{count} segments written and verified	Segmentų įrašyta ir patikrinta: {count}
+	{count} subclips made from the segments	Dalinių klipų sukurta iš segmentų: {count}
+	{name} ({frames} frames)	{name} (kadrų: {frames})
 	Difference Matte	Skirtumo kaukė
 	Clean Plate	Švarus fonas
 	DSD (DSF)	DSD (DSF)

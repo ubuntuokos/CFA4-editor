@@ -5165,6 +5165,40 @@
 	{n} regions removed	{n}개 구간을 제거했습니다
 	{n} silent regions, {s} s in all	무음 구간 {n}개, 총 {s}초
 	{n}: {start} s, {dur} s long	{n}: {start}초, 길이 {dur}초
+	(only the first ones are listed)	(처음 항목만 표시됩니다)
+	Add as Segments	세그먼트로 추가
+	Analyzing… {percent}%	분석 중… {percent}%
+	Black level (%):	검정 레벨(%):
+	Black pictures	검정 화면
+	Black share of the picture (%):	화면의 검정 비율(%):
+	Check at least one segment.	세그먼트를 하나 이상 선택하세요.
+	Find Segments	세그먼트 찾기
+	Find Segments…	세그먼트 찾기…
+	First frame	첫 프레임
+	Last frame	마지막 프레임
+	Make Subclips	서브클립 만들기
+	Marked range	표시한 범위
+	Range:	범위:
+	Row {n}: the first and last frame must be whole numbers	{n}행: 첫 프레임과 마지막 프레임은 정수여야 합니다
+	Scene changes	장면 전환
+	Segment	세그먼트
+	Segment {n}: {why}	세그먼트 {n}: {why}
+	Segments (range markers)	세그먼트(범위 마커)
+	Shortest black (s):	가장 짧은 검정(초):
+	Shortest shot (frames):	가장 짧은 샷(프레임):
+	Shortest silence (s):	가장 짧은 무음(초):
+	Silence below (dBFS):	무음 기준(dBFS):
+	The analysis stopped.	분석이 중지되었습니다.
+	The engine did not start the analysis.	엔진이 분석을 시작하지 않았습니다.
+	This clip has no segments: add range markers in the Source monitor first.	이 클립에는 세그먼트가 없습니다. 먼저 소스 모니터에서 범위 마커를 추가하세요.
+	To Timeline	타임라인으로
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	파일 수: {count}, 복사한 프레임: {copied}, 다시 인코딩한 프레임: {reencoded}
+	{count} segments added to the clip	클립에 추가한 세그먼트: {count}
+	{count} segments found	찾은 세그먼트: {count}
+	{count} segments placed on the timeline	타임라인에 배치한 세그먼트: {count}
+	{count} segments written and verified	기록 및 검증한 세그먼트: {count}
+	{count} subclips made from the segments	세그먼트에서 만든 서브클립: {count}
+	{name} ({frames} frames)	{name}({frames} 프레임)
 	Difference Matte	차이 매트
 	Clean Plate	클린 플레이트
 	DSD (DSF)	DSD (DSF)

@@ -368,6 +368,49 @@ fn poster_frame_and_export_frame() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// K7 of CFA4-LOSSLESS-MEDIA-TOOLS-001: WebP, JPEG quality and output size of Export Frame.
+#[test]
+fn export_frame_picks_format_quality_and_size() {
+    let mut s = demo();
+    let dir = std::env::temp_dir().join(format!("fc-export-frame-k7-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let seq = s.active_sequence().unwrap();
+    let (sw, sh) = (seq.settings.width as u64, seq.settings.height as u64);
+    let run = |s: &mut Session, name: &str, extra: serde_json::Value| {
+        let mut p = json!({"path": dir.join(name).to_string_lossy()});
+        for (k, v) in extra.as_object().unwrap() {
+            p[k] = v.clone();
+        }
+        s.execute("file.exportFrame", p)
+    };
+    // WebP is a real WebP file the editor's own reader decodes
+    let r = run(&mut s, "f.webp", json!({"format": "webp"})).unwrap();
+    let webp = std::fs::read(dir.join("f.webp")).unwrap();
+    assert_eq!((&webp[..4], &webp[8..12]), (&b"RIFF"[..], &b"WEBP"[..]));
+    assert_eq!(r["format"], "WebP");
+    assert_eq!(image::load_from_memory(&webp).unwrap().width() as u64, sw);
+    // JPEG quality changes the file, 1 to 100 only
+    run(&mut s, "hi.jpg", json!({"format": "jpeg", "quality": 98})).unwrap();
+    run(&mut s, "lo.jpg", json!({"format": "jpeg", "quality": 10})).unwrap();
+    assert!(std::fs::metadata(dir.join("lo.jpg")).unwrap().len() < std::fs::metadata(dir.join("hi.jpg")).unwrap().len());
+    assert!(run(&mut s, "bad.jpg", json!({"format": "jpeg", "quality": 0})).is_err());
+    assert!(run(&mut s, "bad2.jpg", json!({"format": "jpeg", "quality": 101})).is_err());
+    // quality is refused where it does nothing, never ignored
+    assert!(run(&mut s, "q.png", json!({"quality": 80})).is_err());
+    assert!(!dir.join("q.png").exists());
+    // size: one side keeps the shape, both sides set it; the file has that size
+    let r = run(&mut s, "half.png", json!({"width": sw / 2})).unwrap();
+    assert_eq!(r["width"].as_u64().unwrap(), sw / 2);
+    assert_eq!(r["height"].as_u64().unwrap(), (sh * (sw / 2) + sw / 2) / sw);
+    let img = image::open(dir.join("half.png")).unwrap();
+    assert_eq!((img.width() as u64, img.height() as u64), (r["width"].as_u64().unwrap(), r["height"].as_u64().unwrap()));
+    let r = run(&mut s, "exact.webp", json!({"format": "webp", "width": 64, "height": 36})).unwrap();
+    assert_eq!((r["width"].as_u64().unwrap(), r["height"].as_u64().unwrap()), (64, 36));
+    assert!(run(&mut s, "zero.png", json!({"width": 0})).is_err());
+    assert!(run(&mut s, "w16.webp", json!({"format": "webp", "depth": 16})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn reveal_nested_sequence_opens_it_at_the_matching_frame() {
     let mut s = demo();

@@ -5171,6 +5171,40 @@
 	{n} regions removed	{n} regioni rimosse
 	{n} silent regions, {s} s in all	{n} regioni silenziose, {s} s in tutto
 	{n}: {start} s, {dur} s long	{n}: {start} s, durata {dur} s
+	(only the first ones are listed)	(vengono mostrati solo i primi)
+	Add as Segments	Aggiungi come segmenti
+	Analyzing… {percent}%	Analisi… {percent}%
+	Black level (%):	Livello del nero (%):
+	Black pictures	Immagini nere
+	Black share of the picture (%):	Quota di nero dell’immagine (%):
+	Check at least one segment.	Seleziona almeno un segmento.
+	Find Segments	Trova segmenti
+	Find Segments…	Trova segmenti…
+	First frame	Primo fotogramma
+	Last frame	Ultimo fotogramma
+	Make Subclips	Crea subclip
+	Marked range	Intervallo contrassegnato
+	Range:	Intervallo:
+	Row {n}: the first and last frame must be whole numbers	Riga {n}: il primo e l’ultimo fotogramma devono essere numeri interi
+	Scene changes	Cambi di scena
+	Segment	Segmento
+	Segment {n}: {why}	Segmento {n}: {why}
+	Segments (range markers)	Segmenti (marcatori di intervallo)
+	Shortest black (s):	Nero più breve (s):
+	Shortest shot (frames):	Inquadratura più breve (fotogrammi):
+	Shortest silence (s):	Silenzio più breve (s):
+	Silence below (dBFS):	Silenzio sotto (dBFS):
+	The analysis stopped.	L’analisi si è interrotta.
+	The engine did not start the analysis.	Il motore non ha avviato l’analisi.
+	This clip has no segments: add range markers in the Source monitor first.	Questa clip non ha segmenti: aggiungi prima marcatori di intervallo nel monitor sorgente.
+	To Timeline	Sulla timeline
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} file: {copied} fotogrammi copiati, {reencoded} fotogrammi ricodificati
+	{count} segments added to the clip	Segmenti aggiunti alla clip: {count}
+	{count} segments found	Segmenti trovati: {count}
+	{count} segments placed on the timeline	Segmenti posizionati sulla timeline: {count}
+	{count} segments written and verified	Segmenti scritti e verificati: {count}
+	{count} subclips made from the segments	Subclip creati dai segmenti: {count}
+	{name} ({frames} frames)	{name} ({frames} fotogrammi)
 	Difference Matte	Matte per differenza
 	Clean Plate	Sfondo pulito
 	DSD (DSF)	DSD (DSF)

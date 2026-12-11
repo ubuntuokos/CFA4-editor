@@ -5172,6 +5172,40 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	(only the first ones are listed)	(yalnızca ilkler gösterilir)
+	Add as Segments	Bölümler olarak ekle
+	Analyzing… {percent}%	Çözümleniyor… %{percent}
+	Black level (%):	Siyah düzeyi (%):
+	Black pictures	Siyah görüntüler
+	Black share of the picture (%):	Görüntüdeki siyah payı (%):
+	Check at least one segment.	En az bir bölüm işaretleyin.
+	Find Segments	Bölümleri bul
+	Find Segments…	Bölümleri bul…
+	First frame	İlk kare
+	Last frame	Son kare
+	Make Subclips	Alt klipler oluştur
+	Marked range	İşaretli aralık
+	Range:	Aralık:
+	Row {n}: the first and last frame must be whole numbers	{n}. satır: ilk ve son kare tam sayı olmalıdır
+	Scene changes	Sahne değişimleri
+	Segment	Bölüm
+	Segment {n}: {why}	Bölüm {n}: {why}
+	Segments (range markers)	Bölümler (aralık işaretçileri)
+	Shortest black (s):	En kısa siyah (sn):
+	Shortest shot (frames):	En kısa çekim (kare):
+	Shortest silence (s):	En kısa sessizlik (sn):
+	Silence below (dBFS):	Sessizlik eşiği (dBFS):
+	The analysis stopped.	Çözümleme durdu.
+	The engine did not start the analysis.	Motor çözümlemeyi başlatmadı.
+	This clip has no segments: add range markers in the Source monitor first.	Bu klibin bölümü yok: önce kaynak monitöründe aralık işaretçileri ekleyin.
+	To Timeline	Zaman çizelgesine
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Dosya sayısı: {count}, kopyalanan kare: {copied}, yeniden kodlanan kare: {reencoded}
+	{count} segments added to the clip	Klibe eklenen bölümler: {count}
+	{count} segments found	Bulunan bölümler: {count}
+	{count} segments placed on the timeline	Zaman çizelgesine yerleştirilen bölümler: {count}
+	{count} segments written and verified	Yazılan ve doğrulanan bölümler: {count}
+	{count} subclips made from the segments	Bölümlerden oluşturulan alt klipler: {count}
+	{name} ({frames} frames)	{name} ({frames} kare)
 	Difference Matte	Fark Matı
 	Clean Plate	Temiz Plaka
 	DSD (DSF)	DSD (DSF)

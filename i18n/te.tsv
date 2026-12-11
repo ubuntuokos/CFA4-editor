@@ -5175,6 +5175,40 @@ export.summary	Low	తక్కువ
 	{n}: {start} s, {dur} s long	{n}: {start} సె, {dur} సె నిడివి
 	Sequence Profile	సీక్వెన్స్ ప్రొఫైల్
 	Sequence Profile:	సీక్వెన్స్ ప్రొఫైల్:
+	(only the first ones are listed)	(మొదటివి మాత్రమే చూపబడ్డాయి)
+	Add as Segments	విభాగాలుగా జోడించు
+	Analyzing… {percent}%	విశ్లేషిస్తోంది… {percent}%
+	Black level (%):	నలుపు స్థాయి (%):
+	Black pictures	నలుపు చిత్రాలు
+	Black share of the picture (%):	చిత్రంలో నలుపు వాటా (%):
+	Check at least one segment.	కనీసం ఒక విభాగాన్ని ఎంచుకోండి.
+	Find Segments	విభాగాలను కనుగొను
+	Find Segments…	విభాగాలను కనుగొను…
+	First frame	మొదటి ఫ్రేమ్
+	Last frame	చివరి ఫ్రేమ్
+	Make Subclips	ఉప-క్లిప్‌లను సృష్టించు
+	Marked range	గుర్తించిన పరిధి
+	Range:	పరిధి:
+	Row {n}: the first and last frame must be whole numbers	అడ్డువరుస {n}: మొదటి మరియు చివరి ఫ్రేమ్ పూర్ణ సంఖ్యలు కావాలి
+	Scene changes	సన్నివేశ మార్పులు
+	Segment	విభాగం
+	Segment {n}: {why}	విభాగం {n}: {why}
+	Segments (range markers)	విభాగాలు (పరిధి గుర్తులు)
+	Shortest black (s):	తక్కువ నిడివి నలుపు (సె):
+	Shortest shot (frames):	తక్కువ నిడివి షాట్ (ఫ్రేమ్‌లు):
+	Shortest silence (s):	తక్కువ నిడివి నిశ్శబ్దం (సె):
+	Silence below (dBFS):	నిశ్శబ్దం దిగువన (dBFS):
+	The analysis stopped.	విశ్లేషణ ఆగిపోయింది.
+	The engine did not start the analysis.	ఇంజిన్ విశ్లేషణను ప్రారంభించలేదు.
+	This clip has no segments: add range markers in the Source monitor first.	ఈ క్లిప్‌లో విభాగాలు లేవు: ముందు సోర్స్ మానిటర్‌లో పరిధి గుర్తులను జోడించండి.
+	To Timeline	టైమ్‌లైన్‌కు
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	ఫైళ్లు: {count}, కాపీ చేసిన ఫ్రేమ్‌లు: {copied}, మళ్లీ ఎన్‌కోడ్ చేసిన ఫ్రేమ్‌లు: {reencoded}
+	{count} segments added to the clip	క్లిప్‌కు జోడించిన విభాగాలు: {count}
+	{count} segments found	కనుగొన్న విభాగాలు: {count}
+	{count} segments placed on the timeline	టైమ్‌లైన్‌లో ఉంచిన విభాగాలు: {count}
+	{count} segments written and verified	వ్రాసి ధృవీకరించిన విభాగాలు: {count}
+	{count} subclips made from the segments	విభాగాల నుండి సృష్టించిన ఉప-క్లిప్‌లు: {count}
+	{name} ({frames} frames)	{name} ({frames} ఫ్రేమ్‌లు)
 	Difference Matte	తేడా మ్యాట్
 	Clean Plate	శుభ్రమైన నేపథ్యం
 	DSD (DSF)	DSD (DSF)

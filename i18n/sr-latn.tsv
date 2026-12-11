@@ -5173,6 +5173,40 @@ export.summary	Low	nizak
 	{n} regions removed	Uklonjeno oblasti: {n}
 	{n} silent regions, {s} s in all	Tihih oblasti: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dužina {dur} s
+	(only the first ones are listed)	(prikazani su samo prvi)
+	Add as Segments	Dodaj kao segmente
+	Analyzing… {percent}%	Analiziranje… {percent}%
+	Black level (%):	Nivo crne (%):
+	Black pictures	Crne slike
+	Black share of the picture (%):	Udeo crne u slici (%):
+	Check at least one segment.	Označite bar jedan segment.
+	Find Segments	Pronađi segmente
+	Find Segments…	Pronađi segmente…
+	First frame	Prvi kadar
+	Last frame	Poslednji kadar
+	Make Subclips	Napravi podklipove
+	Marked range	Označeni opseg
+	Range:	Opseg:
+	Row {n}: the first and last frame must be whole numbers	Red {n}: prvi i poslednji kadar moraju biti celi brojevi
+	Scene changes	Promene scene
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenti (oznake opsega)
+	Shortest black (s):	Najkraća crnina (s):
+	Shortest shot (frames):	Najkraći kadar (okvira):
+	Shortest silence (s):	Najkraća tišina (s):
+	Silence below (dBFS):	Tišina ispod (dBFS):
+	The analysis stopped.	Analiza je zaustavljena.
+	The engine did not start the analysis.	Motor nije pokrenuo analizu.
+	This clip has no segments: add range markers in the Source monitor first.	Ovaj klip nema segmente: prvo dodajte oznake opsega u izvornom monitoru.
+	To Timeline	Na vremensku liniju
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Datoteka: {count}, kopiranih okvira: {copied}, ponovo kodiranih okvira: {reencoded}
+	{count} segments added to the clip	Segmenata dodato klipu: {count}
+	{count} segments found	Pronađenih segmenata: {count}
+	{count} segments placed on the timeline	Segmenata postavljeno na vremensku liniju: {count}
+	{count} segments written and verified	Segmenata zapisano i provereno: {count}
+	{count} subclips made from the segments	Podklipova napravljeno iz segmenata: {count}
+	{name} ({frames} frames)	{name} (okvira: {frames})
 	Difference Matte	Maska razlike
 	Clean Plate	Čista pozadina
 	DSD (DSF)	DSD (DSF)

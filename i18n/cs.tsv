@@ -5171,6 +5171,40 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	(only the first ones are listed)	(zobrazeno jen prvních)
+	Add as Segments	Přidat jako segmenty
+	Analyzing… {percent}%	Analyzuji… {percent} %
+	Black level (%):	Úroveň černé (%):
+	Black pictures	Černé obrazy
+	Black share of the picture (%):	Podíl černé v obraze (%):
+	Check at least one segment.	Zaškrtněte alespoň jeden segment.
+	Find Segments	Najít segmenty
+	Find Segments…	Najít segmenty…
+	First frame	První políčko
+	Last frame	Poslední políčko
+	Make Subclips	Vytvořit podklipy
+	Marked range	Označený rozsah
+	Range:	Rozsah:
+	Row {n}: the first and last frame must be whole numbers	Řádek {n}: první a poslední políčko musí být celá čísla
+	Scene changes	Střihy scén
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenty (značky rozsahu)
+	Shortest black (s):	Nejkratší černá (s):
+	Shortest shot (frames):	Nejkratší záběr (políčka):
+	Shortest silence (s):	Nejkratší ticho (s):
+	Silence below (dBFS):	Ticho pod (dBFS):
+	The analysis stopped.	Analýza se zastavila.
+	The engine did not start the analysis.	Modul analýzu nespustil.
+	This clip has no segments: add range markers in the Source monitor first.	Tento klip nemá žádné segmenty: nejprve přidejte značky rozsahu ve zdrojovém monitoru.
+	To Timeline	Na časovou osu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Souborů: {count}, zkopírovaných políček: {copied}, překódovaných políček: {reencoded}
+	{count} segments added to the clip	Segmentů přidáno do klipu: {count}
+	{count} segments found	Nalezených segmentů: {count}
+	{count} segments placed on the timeline	Segmentů umístěno na časovou osu: {count}
+	{count} segments written and verified	Segmentů zapsáno a ověřeno: {count}
+	{count} subclips made from the segments	Podklipů vytvořeno ze segmentů: {count}
+	{name} ({frames} frames)	{name} (políček: {frames})
 	Difference Matte	Maska rozdílu
 	Clean Plate	Čistá plata
 	DSD (DSF)	DSD (DSF)
