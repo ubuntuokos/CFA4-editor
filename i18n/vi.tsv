@@ -5642,6 +5642,7 @@ export.summary	Low	thấp
 	DCP with DCP-o-matic…	DCP bằng DCP-o-matic…
 	DCP-o-matic film folder	Thư mục phim DCP-o-matic
 	DCP-o-matic status is not known yet.	Chưa biết trạng thái của DCP-o-matic.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tạo DCP này ở {dcp} fps, bỏ mỗi khung hình thứ hai; bộ máy DCP riêng của CFA4 giữ {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Dung lượng đĩa cần: khoảng {size} (bản master trung gian và DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Mã hóa DCP (cần KDM để phát)
 	Film name	Tên phim

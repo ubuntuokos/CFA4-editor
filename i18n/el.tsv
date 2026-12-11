@@ -5644,6 +5644,7 @@ export.summary	Low	χαμηλή
 	DCP with DCP-o-matic…	DCP με το DCP-o-matic…
 	DCP-o-matic film folder	Φάκελος ταινίας του DCP-o-matic
 	DCP-o-matic status is not known yet.	Η κατάσταση του DCP-o-matic δεν είναι ακόμη γνωστή.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	Το DCP-o-matic φτιάχνει αυτό το DCP στα {dcp} fps, παραλείποντας κάθε δεύτερο καρέ· η μηχανή DCP του CFA4 διατηρεί τα {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Απαιτούμενος χώρος στον δίσκο: περίπου {size} (ενδιάμεσο master και DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Κρυπτογράφηση του DCP (απαιτούνται KDM για την αναπαραγωγή)
 	Film name	Όνομα ταινίας

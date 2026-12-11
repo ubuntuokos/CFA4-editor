@@ -14,7 +14,9 @@ ships is there; otherwise its item is greyed and the row's tooltip says why. Wit
   (plan CFA4-DCPOMATIC-002 K1);
 - the Summary says that DCP-o-matic makes the DCP and how much disk space the intermediate master
   and the DCP need (``export.resolve``'s ``dcpomatic.space``); too little space, or a missing
-  DCP-o-matic, is the window's red problem line, so Export and Send to Queue stay off;
+  DCP-o-matic, is the window's red problem line, so Export and Send to Queue stay off; a 96, 100
+  or 120 fps export says that DCP-o-matic makes the DCP at half that rate (``dcpomatic.frameRate``,
+  plan CFA4-DCPOMATIC-002 K2);
 - the export goes to the queue like any other, with its progress and cancel (the engine renders
   the master, runs DCP-o-matic and removes the master).
 
@@ -30,7 +32,7 @@ from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import QComboBox, QFormLayout
 
 from ..i18n import tr
-from .dcpomatic_rows import DcpomaticRows, space_text, unavailable_reason
+from .dcpomatic_rows import DcpomaticRows, frame_rate_text, space_text, unavailable_reason
 
 if TYPE_CHECKING:
     from .export import ExportDialog
@@ -188,6 +190,9 @@ class ExportDcpomatic(QObject):
         space = space_text(info.get("space"))
         if space:
             line += ". " + space
+        rate = frame_rate_text(info.get("frameRate"))
+        if rate:
+            line += ". " + rate
         problem = ""
         if info.get("available") is False:
             problem = unavailable_reason(info)

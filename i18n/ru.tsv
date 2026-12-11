@@ -5625,6 +5625,7 @@
 	DCP with DCP-o-matic…	DCP через DCP-o-matic…
 	DCP-o-matic film folder	Папка фильма DCP-o-matic
 	DCP-o-matic status is not known yet.	Состояние DCP-o-matic пока неизвестно.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic создаёт этот DCP с частотой {dcp} кадр/с, отбрасывая каждый второй кадр; собственный DCP-движок CFA4 сохраняет {source} кадр/с
 	Disk space needed: about {size} (intermediate master and DCP)	Требуется места на диске: около {size} (промежуточный мастер и DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Зашифровать DCP (для воспроизведения нужны KDM)
 	Film name	Название фильма

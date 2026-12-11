@@ -5645,6 +5645,7 @@ export.summary	Low	დაბალი
 	DCP with DCP-o-matic…	DCP DCP-o-matic-ით…
 	DCP-o-matic film folder	DCP-o-matic-ის ფილმის საქაღალდე
 	DCP-o-matic status is not known yet.	DCP-o-matic-ის მდგომარეობა ჯერ უცნობია.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic ამ DCP-ს {dcp} fps-ით ქმნის და ყოველ მეორე კადრს ტოვებს; CFA4-ის საკუთარი DCP ძრავა {source} fps-ს ინარჩუნებს
 	Disk space needed: about {size} (intermediate master and DCP)	საჭირო ადგილი დისკზე: დაახლოებით {size} (შუალედური მასტერი და DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCP-ის დაშიფვრა (მის დასაკრავად საჭიროა KDM-ები)
 	Film name	ფილმის სახელი

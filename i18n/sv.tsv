@@ -5644,6 +5644,7 @@ export.summary	Low	låg
 	DCP with DCP-o-matic…	DCP med DCP-o-matic…
 	DCP-o-matic film folder	DCP-o-matic-filmmapp
 	DCP-o-matic status is not known yet.	Statusen för DCP-o-matic är ännu inte känd.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic gör denna DCP i {dcp} fps och hoppar över varannan bildruta; CFA4:s egen DCP-motor behåller {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Diskutrymme som behövs: cirka {size} (mellanmaster och DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Kryptera DCP:n (KDM:er behövs för att spela upp den)
 	Film name	Filmnamn

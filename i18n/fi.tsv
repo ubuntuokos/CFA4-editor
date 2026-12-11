@@ -5644,6 +5644,7 @@ export.summary	Low	matala
 	DCP with DCP-o-matic…	DCP DCP-o-maticilla…
 	DCP-o-matic film folder	DCP-o-maticin elokuvakansio
 	DCP-o-matic status is not known yet.	DCP-o-maticin tilaa ei vielä tiedetä.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tekee tämän DCP:n nopeudella {dcp} fps ja jättää joka toisen ruudun pois; CFA4:n oma DCP-moottori säilyttää {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Tarvittava levytila: noin {size} (välimaster ja DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Salaa DCP (toistoon tarvitaan KDM:t)
 	Film name	Elokuvan nimi

@@ -5643,6 +5643,7 @@ export.summary	Low	düşük
 	DCP with DCP-o-matic…	DCP-o-matic ile DCP…
 	DCP-o-matic film folder	DCP-o-matic film klasörü
 	DCP-o-matic status is not known yet.	DCP-o-matic durumu henüz bilinmiyor.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic bu DCP'yi {dcp} fps ile yapar ve her ikinci kareyi atlar; CFA4'ün kendi DCP motoru {source} fps'yi korur
 	Disk space needed: about {size} (intermediate master and DCP)	Gereken disk alanı: yaklaşık {size} (ara master ve DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCP’yi şifrele (oynatmak için KDM gerekir)
 	Film name	Film adı

@@ -5642,6 +5642,7 @@ export.summary	Low	nízká
 	DCP with DCP-o-matic…	DCP pomocí DCP-o-matic…
 	DCP-o-matic film folder	Složka filmu DCP-o-matic
 	DCP-o-matic status is not known yet.	Stav DCP-o-matic zatím není znám.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic vytvoří tento DCP s {dcp} fps a vynechá každý druhý snímek; vlastní DCP engine CFA4 zachová {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potřebné místo na disku: asi {size} (mezilehlý master a DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Zašifrovat DCP (k přehrání jsou potřeba KDM)
 	Film name	Název filmu

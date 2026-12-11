@@ -5641,6 +5641,7 @@ export.summary	Low	低
 	DCP with DCP-o-matic…	使用 DCP-o-matic 製作 DCP…
 	DCP-o-matic film folder	DCP-o-matic 影片資料夾
 	DCP-o-matic status is not known yet.	DCP-o-matic 的狀態尚不清楚。
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic 以 {dcp} fps 製作此 DCP，每隔一格捨棄一格；CFA4 自身的 DCP 引擎保持 {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	所需磁碟空間：約 {size}（中間母帶和 DCP）
 	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
 	Film name	影片名稱
