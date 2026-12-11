@@ -3642,6 +3642,10 @@ class MainWindow(QMainWindow):
             self.settings.setValue("quickClip/geometry", self.quick_clip_window.saveGeometry())
         self.close()
 
+    def play_tts_preview(self) -> None:
+        """Play the last ``tts.preview`` (the quick mode's Listen) through the Text to Speech panel."""
+        self.tts.play_preview()
+
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""
         if self.centralWidget() is not self.monitor:

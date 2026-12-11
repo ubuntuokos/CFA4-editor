@@ -5851,3 +5851,18 @@
 	Import EDL as Segments…	Імпортувати EDL як сегменти…
 	Import Markers from CSV…	Імпортувати маркери з CSV…
 	Segments to Subclips	Сегменти в субкліпи
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Підібрати темп мовлення (0,85–1,15×)
+	Suggest a shorter text	Запропонувати коротший текст
+	Stretch the video	Розтягнути відео
+	Original timing	Початковий таймінг
+	What the narrator says	Що каже диктор
+	Add Narration	Додати закадровий текст
+	Narration	Закадровий текст
+	Fit to Clip	Підігнати під кліп
+	Listen	Прослухати
+	Suggested text ({length}), fits. Check it, then Apply.	Запропонований текст ({length}) вміщується. Перевірте його, потім Застосувати.
+	Even the shortest suggestion ({length}) is too long.	Навіть найкоротший варіант ({length}) задовгий.
+	Narration fitted to the clip.	Закадровий текст підігнано під кліп.
+	Write what the narrator says first	Спершу напишіть, що каже диктор
+	Fit Narration to Clip	Підігнати закадровий текст під кліп

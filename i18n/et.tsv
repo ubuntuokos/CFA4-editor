@@ -5870,3 +5870,18 @@ export.summary	Low	madal
 	Import EDL as Segments…	Impordi EDL segmentidena…
 	Import Markers from CSV…	Impordi markerid CSV-st…
 	Segments to Subclips	Segmendid alamklippideks
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Kohanda kõnetempot (0,85–1,15×)
+	Suggest a shorter text	Soovita lühemat teksti
+	Stretch the video	Venita videot
+	Original timing	Algne ajastus
+	What the narrator says	Mida jutustaja ütleb
+	Add Narration	Lisa diktoritekst
+	Narration	Diktoritekst
+	Fit to Clip	Sobita klipiga
+	Listen	Kuula
+	Suggested text ({length}), fits. Check it, then Apply.	Soovitatud tekst ({length}) mahub. Vaata üle ja vali siis Rakenda.
+	Even the shortest suggestion ({length}) is too long.	Isegi lühim soovitus ({length}) on liiga pikk.
+	Narration fitted to the clip.	Diktoritekst sobitatud klipiga.
+	Write what the narrator says first	Kirjuta esmalt, mida jutustaja ütleb
+	Fit Narration to Clip	Sobita diktoritekst klipiga

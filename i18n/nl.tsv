@@ -5868,3 +5868,18 @@ export.summary	Low	laag
 	Import EDL as Segments…	EDL importeren als segmenten…
 	Import Markers from CSV…	Markers importeren uit CSV…
 	Segments to Subclips	Segmenten naar subclips
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Spreektempo aanpassen (0,85–1,15×)
+	Suggest a shorter text	Kortere tekst voorstellen
+	Stretch the video	Video uitrekken
+	Original timing	Oorspronkelijke timing
+	What the narrator says	Wat de verteller zegt
+	Add Narration	Voice-over toevoegen
+	Narration	Voice-over
+	Fit to Clip	Passend maken voor clip
+	Listen	Beluisteren
+	Suggested text ({length}), fits. Check it, then Apply.	Voorgestelde tekst ({length}) past. Controleer hem en kies dan Toepassen.
+	Even the shortest suggestion ({length}) is too long.	Zelfs het kortste voorstel ({length}) is te lang.
+	Narration fitted to the clip.	Voice-over passend gemaakt voor de clip.
+	Write what the narrator says first	Schrijf eerst wat de verteller zegt
+	Fit Narration to Clip	Voice-over passend maken voor clip

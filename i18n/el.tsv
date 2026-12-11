@@ -5870,3 +5870,18 @@ export.summary	Low	χαμηλή
 	Import EDL as Segments…	Εισαγωγή EDL ως τμημάτων…
 	Import Markers from CSV…	Εισαγωγή δεικτών από CSV…
 	Segments to Subclips	Τμήματα σε υποκλιπ
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Προσαρμογή ρυθμού ομιλίας (0,85–1,15×)
+	Suggest a shorter text	Πρόταση συντομότερου κειμένου
+	Stretch the video	Επιμήκυνση του βίντεο
+	Original timing	Αρχικός συγχρονισμός
+	What the narrator says	Τι λέει ο αφηγητής
+	Add Narration	Προσθήκη αφήγησης
+	Narration	Αφήγηση
+	Fit to Clip	Προσαρμογή στο κλιπ
+	Listen	Ακρόαση
+	Suggested text ({length}), fits. Check it, then Apply.	Προτεινόμενο κείμενο ({length}), χωράει. Ελέγξτε το και μετά Εφαρμογή.
+	Even the shortest suggestion ({length}) is too long.	Ακόμη και η συντομότερη πρόταση ({length}) είναι πολύ μεγάλη.
+	Narration fitted to the clip.	Η αφήγηση προσαρμόστηκε στο κλιπ.
+	Write what the narrator says first	Γράψτε πρώτα τι λέει ο αφηγητής
+	Fit Narration to Clip	Προσαρμογή αφήγησης στο κλιπ

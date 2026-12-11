@@ -5868,3 +5868,18 @@ export.summary	Low	thấp
 	Import EDL as Segments…	Nhập EDL dưới dạng phân đoạn…
 	Import Markers from CSV…	Nhập điểm đánh dấu từ CSV…
 	Segments to Subclips	Phân đoạn thành clip con
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Điều chỉnh tốc độ nói (0,85–1,15×)
+	Suggest a shorter text	Gợi ý văn bản ngắn hơn
+	Stretch the video	Kéo giãn video
+	Original timing	Thời gian gốc
+	What the narrator says	Lời người dẫn chuyện
+	Add Narration	Thêm lời dẫn
+	Narration	Lời dẫn
+	Fit to Clip	Khớp với clip
+	Listen	Nghe thử
+	Suggested text ({length}), fits. Check it, then Apply.	Văn bản gợi ý ({length}) vừa. Hãy xem lại rồi Áp dụng.
+	Even the shortest suggestion ({length}) is too long.	Ngay cả gợi ý ngắn nhất ({length}) cũng quá dài.
+	Narration fitted to the clip.	Đã khớp lời dẫn với clip.
+	Write what the narrator says first	Hãy viết lời người dẫn chuyện trước
+	Fit Narration to Clip	Khớp lời dẫn với clip

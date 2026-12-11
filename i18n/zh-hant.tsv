@@ -5867,3 +5867,18 @@ export.summary	Low	低
 	Import EDL as Segments…	將 EDL 匯入為片段…
 	Import Markers from CSV…	從 CSV 匯入標記…
 	Segments to Subclips	將片段轉為子片段
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	調整語速 (0.85–1.15×)
+	Suggest a shorter text	建議較短的文字
+	Stretch the video	延展影片
+	Original timing	原始時間
+	What the narrator says	旁白內容
+	Add Narration	新增旁白
+	Narration	旁白
+	Fit to Clip	配合剪輯
+	Listen	試聽
+	Suggested text ({length}), fits. Check it, then Apply.	建議文字（{length}）放得下。請檢查後套用。
+	Even the shortest suggestion ({length}) is too long.	即使最短的建議（{length}）也太長。
+	Narration fitted to the clip.	旁白已配合剪輯。
+	Write what the narrator says first	請先輸入旁白內容
+	Fit Narration to Clip	讓旁白配合剪輯

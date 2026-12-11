@@ -5862,3 +5862,18 @@
 	Import EDL as Segments…	EDL을 세그먼트로 가져오기…
 	Import Markers from CSV…	CSV에서 마커 가져오기…
 	Segments to Subclips	세그먼트를 서브클립으로
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	말하기 속도 조정 (0.85–1.15×)
+	Suggest a shorter text	더 짧은 텍스트 제안
+	Stretch the video	비디오 늘이기
+	Original timing	원래 타이밍
+	What the narrator says	내레이터가 말할 내용
+	Add Narration	내레이션 추가
+	Narration	내레이션
+	Fit to Clip	클립에 맞추기
+	Listen	듣기
+	Suggested text ({length}), fits. Check it, then Apply.	제안된 텍스트({length})가 맞습니다. 확인한 다음 적용을 누르세요.
+	Even the shortest suggestion ({length}) is too long.	가장 짧은 제안({length})도 너무 깁니다.
+	Narration fitted to the clip.	내레이션을 클립에 맞췄습니다.
+	Write what the narrator says first	먼저 내레이터가 말할 내용을 입력하세요
+	Fit Narration to Clip	내레이션을 클립에 맞추기

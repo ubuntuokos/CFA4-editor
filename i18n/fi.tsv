@@ -5870,3 +5870,18 @@ export.summary	Low	matala
 	Import EDL as Segments…	Tuo EDL segmentteinä…
 	Import Markers from CSV…	Tuo merkit CSV-tiedostosta…
 	Segments to Subclips	Segmentit alaleikkeiksi
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Säädä puhetempoa (0,85–1,15×)
+	Suggest a shorter text	Ehdota lyhyempää tekstiä
+	Stretch the video	Venytä videota
+	Original timing	Alkuperäinen ajoitus
+	What the narrator says	Mitä kertoja sanoo
+	Add Narration	Lisää kertojaääni
+	Narration	Kertojaääni
+	Fit to Clip	Sovita leikkeeseen
+	Listen	Kuuntele
+	Suggested text ({length}), fits. Check it, then Apply.	Ehdotettu teksti ({length}) mahtuu. Tarkista se ja valitse sitten Käytä.
+	Even the shortest suggestion ({length}) is too long.	Lyhyinkin ehdotus ({length}) on liian pitkä.
+	Narration fitted to the clip.	Kertojaääni sovitettu leikkeeseen.
+	Write what the narrator says first	Kirjoita ensin, mitä kertoja sanoo
+	Fit Narration to Clip	Sovita kertojaääni leikkeeseen

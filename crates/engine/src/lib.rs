@@ -83,6 +83,7 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 pub mod quick_clip;
+pub mod quick_clip_fit;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -1731,6 +1732,8 @@ mod project_panel_tests;
 mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
+#[cfg(test)]
+mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]

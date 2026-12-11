@@ -5870,3 +5870,18 @@ export.summary	Low	låg
 	Import EDL as Segments…	Importera EDL som segment…
 	Import Markers from CSV…	Importera markörer från CSV…
 	Segments to Subclips	Segment till underklipp
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Justera taltempo (0,85–1,15×)
+	Suggest a shorter text	Föreslå en kortare text
+	Stretch the video	Sträck ut videon
+	Original timing	Ursprunglig tidsättning
+	What the narrator says	Det berättaren säger
+	Add Narration	Lägg till berättarröst
+	Narration	Berättarröst
+	Fit to Clip	Anpassa till klipp
+	Listen	Lyssna
+	Suggested text ({length}), fits. Check it, then Apply.	Föreslagen text ({length}) får plats. Granska den och välj sedan Använd.
+	Even the shortest suggestion ({length}) is too long.	Även det kortaste förslaget ({length}) är för långt.
+	Narration fitted to the clip.	Berättarrösten anpassad till klippet.
+	Write what the narrator says first	Skriv först vad berättaren säger
+	Fit Narration to Clip	Anpassa berättarröst till klipp

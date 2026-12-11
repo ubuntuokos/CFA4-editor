@@ -5875,3 +5875,18 @@
 	Import EDL as Segments…	EDL als Segmente importieren…
 	Import Markers from CSV…	Marker aus CSV importieren…
 	Segments to Subclips	Segmente zu Subclips
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Sprechtempo anpassen (0,85–1,15×)
+	Suggest a shorter text	Kürzeren Text vorschlagen
+	Stretch the video	Video strecken
+	Original timing	Ursprüngliches Timing
+	What the narrator says	Was der Sprecher sagt
+	Add Narration	Sprechertext hinzufügen
+	Narration	Sprechertext
+	Fit to Clip	An Clip anpassen
+	Listen	Anhören
+	Suggested text ({length}), fits. Check it, then Apply.	Vorgeschlagener Text ({length}), passt. Prüfen, dann Anwenden.
+	Even the shortest suggestion ({length}) is too long.	Selbst der kürzeste Vorschlag ({length}) ist zu lang.
+	Narration fitted to the clip.	Sprechertext an den Clip angepasst.
+	Write what the narrator says first	Schreiben Sie zuerst, was der Sprecher sagt
+	Fit Narration to Clip	Sprechertext an Clip anpassen

@@ -5870,3 +5870,18 @@ export.summary	Low	төмен
 	Import EDL as Segments…	EDL файлын сегменттер ретінде импорттау…
 	Import Markers from CSV…	Маркерлерді CSV файлынан импорттау…
 	Segments to Subclips	Сегменттерден қосалқы клиптер
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Сөйлеу қарқынын реттеу (0,85–1,15×)
+	Suggest a shorter text	Қысқарақ мәтін ұсыну
+	Stretch the video	Бейнені созу
+	Original timing	Бастапқы уақыт
+	What the narrator says	Диктор не айтады
+	Add Narration	Дикторлық мәтін қосу
+	Narration	Дикторлық мәтін
+	Fit to Clip	Клипке сәйкестендіру
+	Listen	Тыңдау
+	Suggested text ({length}), fits. Check it, then Apply.	Ұсынылған мәтін ({length}) сыяды. Тексеріп, кейін Қолдану.
+	Even the shortest suggestion ({length}) is too long.	Ең қысқа ұсыныстың өзі ({length}) тым ұзын.
+	Narration fitted to the clip.	Дикторлық мәтін клипке сәйкестендірілді.
+	Write what the narrator says first	Алдымен диктор не айтатынын жазыңыз
+	Fit Narration to Clip	Дикторлық мәтінді клипке сәйкестендіру
