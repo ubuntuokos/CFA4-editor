@@ -10,7 +10,7 @@ use std::sync::{OnceLock, PoisonError, RwLock};
 
 use serde::Serialize;
 
-use crate::{Chain, Inventory, TaskId};
+use crate::{Chain, Inventory, Preferences, TaskId};
 
 /// Most tasks the report keeps.
 pub const MAX_TASKS: usize = 256;
@@ -19,6 +19,7 @@ pub const MAX_TASKS: usize = 256;
 struct State {
     chains: BTreeMap<TaskId, Chain>,
     inventory: Option<Inventory>,
+    preferences: Option<Preferences>,
 }
 
 fn state() -> &'static RwLock<State> {
@@ -40,6 +41,12 @@ pub fn publish_inventory(inventory: Inventory) {
     state().write().unwrap_or_else(PoisonError::into_inner).inventory = Some(inventory);
 }
 
+/// Records the user's device choices the routes were made with (they apply from the start of the
+/// process; Settings shows when the saved ones differ).
+pub fn publish_preferences(preferences: Preferences) {
+    state().write().unwrap_or_else(PoisonError::into_inner).preferences = Some(preferences);
+}
+
 /// What `perf.stats` shows under `route`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Snapshot {
@@ -49,12 +56,14 @@ pub struct Snapshot {
     pub inventory: Option<Inventory>,
     /// The vendor-neutrality report of the workspace.
     pub coverage: Vec<crate::Coverage>,
+    /// The device choices the routes were made with, `None` before anything was routed.
+    pub preferences: Option<Preferences>,
 }
 
 /// The published chains and inventory, with the coverage report.
 pub fn snapshot() -> Snapshot {
     let s = state().read().unwrap_or_else(PoisonError::into_inner);
-    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage() }
+    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage(), preferences: s.preferences.clone() }
 }
 
 #[cfg(test)]

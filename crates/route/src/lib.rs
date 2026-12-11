@@ -40,6 +40,7 @@ use serde::{Deserialize, Serialize};
 pub mod catalog;
 pub mod gpu_unlock;
 pub mod memory;
+mod preferences_file;
 pub mod probe;
 pub mod report;
 mod router;
@@ -62,6 +63,9 @@ pub enum Error {
     /// The routing table could not be read.
     #[error("routing table: {0}")]
     Table(String),
+    /// The routing preferences could not be written.
+    #[error("routing preferences: {0}")]
+    Preferences(String),
     /// No route in the order could take the task. `declined` says why each one was passed over.
     #[error("no route for task {task}")]
     NoRoute { task: TaskId, declined: Vec<Declined> },
