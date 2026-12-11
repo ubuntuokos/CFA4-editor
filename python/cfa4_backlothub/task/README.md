@@ -25,4 +25,4 @@ BL202 elemtípus-eltérés, BL203 részfeladat-mélység (legfeljebb 3) és kör
 - Az elemválasztó az új feladat párbeszédben későbbre marad.
 
 ## Mérés
-`scripts/dev/task-measure.py --profile S|L`. A jegyzőkönyv jóváhagyásra vár, a CFA4-MIN végső mérés nyitva.
+`scripts/dev/task-measure.py --profile S|L`. A jegyzőkönyv jóváhagyva (`docs/plans/backlothub/`), a CFA4-MIN végső mérés nyitva.
