@@ -5609,6 +5609,7 @@ export.summary	Low	lav
 	DCP with DCP-o-matic…	DCP med DCP-o-matic…
 	DCP-o-matic film folder	DCP-o-matic-filmmappe
 	DCP-o-matic status is not known yet.	DCP-o-matic-status kendes endnu ikke.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic laver denne DCP ved {dcp} fps og springer hvert andet billede over; CFA4's egen DCP-motor beholder {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Nødvendig diskplads: ca. {size} (mellemmaster og DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Kryptér DCP’en (der skal bruges KDM’er for at afspille den)
 	Film name	Filmens navn
@@ -5827,4 +5828,3 @@ export.summary	Low	lav
 	No quick clip yet	Intet hurtigklip endnu
 	Move the playhead over a clip to cut it	Flyt afspilningshovedet over et klip for at klippe det
 	Some files were not imported: {errors}	Nogle filer blev ikke importeret: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic laver denne DCP ved {dcp} fps og springer hvert andet billede over; CFA4's egen DCP-motor beholder {source} fps

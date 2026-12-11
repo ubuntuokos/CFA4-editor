@@ -5607,6 +5607,7 @@ export.summary	Low	низак
 	DCP with DCP-o-matic…	DCP помоћу DCP-o-matic-а…
 	DCP-o-matic film folder	Фасцикла филма DCP-o-matic-а
 	DCP-o-matic status is not known yet.	Стање DCP-o-matic-а још није познато.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic прави овај DCP при {dcp} fps и изоставља сваки други кадар; сопствени DCP погон CFA4 задржава {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Потребан простор на диску: око {size} (међумастер и DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Шифруј DCP (за репродукцију су потребни KDM-ови)
 	Film name	Назив филма
@@ -5825,4 +5826,3 @@ export.summary	Low	низак
 	No quick clip yet	Још нема брзог клипа
 	Move the playhead over a clip to cut it	За сечење поставите главу репродукције изнад клипа
 	Some files were not imported: {errors}	Неке датотеке нису увезене: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic прави овај DCP при {dcp} fps и изоставља сваки други кадар; сопствени DCP погон CFA4 задржава {source} fps

@@ -5609,6 +5609,7 @@ export.summary	Low	madal
 	DCP with DCP-o-matic…	DCP DCP-o-maticuga…
 	DCP-o-matic film folder	DCP-o-matic filmikaust
 	DCP-o-matic status is not known yet.	DCP-o-matic oleku kohta pole veel teavet.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic teeb selle DCP {dcp} fps-iga ja jätab iga teise kaadri välja; CFA4 enda DCP-mootor säilitab {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Vajalik kettaruum: umbes {size} (vahemaster ja DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Krüpti DCP (esitamiseks on vaja KDM-e)
 	Film name	Filmi nimi
@@ -5827,4 +5828,3 @@ export.summary	Low	madal
 	No quick clip yet	Kiirklippi veel pole
 	Move the playhead over a clip to cut it	Klipi lõikamiseks vii esituspea klipi kohale
 	Some files were not imported: {errors}	Mõnda faili ei imporditud: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic teeb selle DCP {dcp} fps-iga ja jätab iga teise kaadri välja; CFA4 enda DCP-mootor säilitab {source} fps

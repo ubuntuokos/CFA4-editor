@@ -5616,6 +5616,7 @@
 	DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
 	DCP-o-matic film folder	DCP-o-matic の映画フォルダー
 	DCP-o-matic status is not known yet.	DCP-o-matic の状態はまだ分かっていません。
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic はこの DCP を {dcp} fps で作成し、1 フレームおきに間引きます。CFA4 独自の DCP エンジンは {source} fps を保ちます
 	Disk space needed: about {size} (intermediate master and DCP)	必要なディスク容量: 約 {size}（中間マスターと DCP）
 	Encrypt the DCP (KDMs are needed to play it)	DCP を暗号化する（再生には KDM が必要です）
 	Film name	映画名
@@ -5834,4 +5835,3 @@
 	No quick clip yet	クイッククリップはまだありません
 	Move the playhead over a clip to cut it	カットするには再生ヘッドをクリップの上に置いてください
 	Some files were not imported: {errors}	一部のファイルを読み込めませんでした: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic はこの DCP を {dcp} fps で作成し、1 フレームおきに間引きます。CFA4 独自の DCP エンジンは {source} fps を保ちます

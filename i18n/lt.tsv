@@ -5610,6 +5610,7 @@ export.summary	Low	žema
 	DCP with DCP-o-matic…	DCP su DCP-o-matic…
 	DCP-o-matic film folder	DCP-o-matic filmo aplankas
 	DCP-o-matic status is not known yet.	DCP-o-matic būsena dar nežinoma.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic sukuria šį DCP {dcp} fps dažniu, praleisdamas kas antrą kadrą; CFA4 nuosavas DCP variklis išlaiko {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Reikalinga disko vieta: apie {size} (tarpinis meisteris ir DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Šifruoti DCP (jam paleisti reikia KDM)
 	Film name	Filmo pavadinimas
@@ -5828,4 +5829,3 @@ export.summary	Low	žema
 	No quick clip yet	Greitojo klipo dar nėra
 	Move the playhead over a clip to cut it	Norėdami kirpti, perkelkite grojimo galvutę ant klipo
 	Some files were not imported: {errors}	Kai kurie failai neimportuoti: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic sukuria šį DCP {dcp} fps dažniu, praleisdamas kas antrą kadrą; CFA4 nuosavas DCP variklis išlaiko {source} fps

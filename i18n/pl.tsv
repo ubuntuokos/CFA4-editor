@@ -5607,6 +5607,7 @@ export.summary	Low	niska
 	DCP with DCP-o-matic…	DCP z DCP-o-matic…
 	DCP-o-matic film folder	Folder filmu DCP-o-matic
 	DCP-o-matic status is not known yet.	Stan DCP-o-matic nie jest jeszcze znany.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tworzy ten DCP w {dcp} fps, pomijając co drugą klatkę; własny silnik DCP CFA4 zachowuje {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potrzebne miejsce na dysku: około {size} (master pośredni i DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Zaszyfruj DCP (do odtwarzania potrzebne są KDM)
 	Film name	Nazwa filmu
@@ -5825,4 +5826,3 @@ export.summary	Low	niska
 	No quick clip yet	Nie ma jeszcze szybkiego klipu
 	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
 	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tworzy ten DCP w {dcp} fps, pomijając co drugą klatkę; własny silnik DCP CFA4 zachowuje {source} fps

@@ -5615,6 +5615,7 @@
 	DCP with DCP-o-matic…	DCP dengan DCP-o-matic…
 	DCP-o-matic film folder	Folder film DCP-o-matic
 	DCP-o-matic status is not known yet.	Status DCP-o-matic belum diketahui.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic membuat DCP ini pada {dcp} fps dengan membuang setiap frame kedua; mesin DCP milik CFA4 mempertahankan {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Ruang disk yang dibutuhkan: sekitar {size} (master perantara dan DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Enkripsi DCP (KDM diperlukan untuk memutarnya)
 	Film name	Nama film
@@ -5833,4 +5834,3 @@
 	No quick clip yet	Belum ada klip cepat
 	Move the playhead over a clip to cut it	Pindahkan playhead ke atas klip untuk memotongnya
 	Some files were not imported: {errors}	Beberapa file tidak diimpor: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic membuat DCP ini pada {dcp} fps dengan membuang setiap frame kedua; mesin DCP milik CFA4 mempertahankan {source} fps

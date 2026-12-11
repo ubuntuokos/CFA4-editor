@@ -5617,6 +5617,7 @@
 	DCP with DCP-o-matic…	DCP com DCP-o-matic…
 	DCP-o-matic film folder	Pasta de filme do DCP-o-matic
 	DCP-o-matic status is not known yet.	O estado do DCP-o-matic ainda não é conhecido.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	O DCP-o-matic cria este DCP a {dcp} fps, descartando um quadro a cada dois; o mecanismo DCP próprio do CFA4 mantém {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Espaço em disco necessário: cerca de {size} (master intermediário e DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Criptografar o DCP (são necessários KDMs para reproduzi-lo)
 	Film name	Nome do filme
@@ -5835,4 +5836,3 @@
 	No quick clip yet	Ainda não há clipe rápido
 	Move the playhead over a clip to cut it	Posicione o indicador de reprodução sobre um clipe para cortá-lo
 	Some files were not imported: {errors}	Alguns arquivos não foram importados: {errors}
-	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	O DCP-o-matic cria este DCP a {dcp} fps, descartando um quadro a cada dois; o mecanismo DCP próprio do CFA4 mantém {source} fps
