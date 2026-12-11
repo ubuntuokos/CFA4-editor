@@ -201,7 +201,7 @@ fn v17_to_v18(doc: Value) -> Result<Value, String> {
 
 - **Miért no-op lépés:** a docs/project-files.md:69–73 szabálya szerint akkor kell sémaverziót emelni, ha egy régebbi build csendben eldobná az új mezőt. A minta a `v15_to_v16` (format/lib.rs:401–403).
 - **Tesztek:**
-  - kézi v16-os fixture a `crates/format/tests/fixtures/` alá (project-files.md:63–66)
+  - kézi v17-es fixture a `crates/format/tests/fixtures/` alá (project-files.md:63–66)
   - `schema_version_matches_table` → 18 (format/lib.rs:410–412)
 - **V-14:** a docs/project-files.md:55 táblázata csak v13-ig tart, a kód v16-on áll. Ezt külön dokumentációs javítás rendezi, ennek a tervnek nem része.
 
@@ -460,7 +460,7 @@ Ezért csak piaci jelzés (V-1).
 | Szint | Teszt |
 |---|---|
 | `cfa4-project` | A `repair_external()` minden 4.3-szabályra kap ellenséges bemenetet; oda-vissza szerializálás; üres `external` esetén nincs kimenet (`skip_serializing_if`) |
-| `cfa4-format` | v16-os fixture betöltése; `SCHEMA_VERSION == 18`; egy régebbi build v18-at olvasva verzióhibát ad (project-files.md:69–73) |
+| `cfa4-format` | v17-es fixture betöltése; `SCHEMA_VERSION == 18`; egy régebbi build v18-at olvasva verzióhibát ad (project-files.md:69–73) |
 | `cfa4-external` | Validátor: minden 4.5-elutasítás, a 365 napos elévülés, a tiltólista. oEmbed-parser fixture-ökkel: `html` eldobva, nem https URL eldobva, ismeretlen kulcs eldobva, 1 MiB fölött hiba, nem JSON típus hiba. A `kinds ⊄ tos_permits` eset hiba |
 | Folyamatvezérlés (motor) | Hamis `cfa4-fetch` shell-szkripttel, a dcpomatic és dcp-inspect tesztjeinek mintájára (CFA4-DCPOMATIC-001:76; dcpomatic README.md:60–63; dcp-inspect README.md:108–116): pontos argumentumtömb; kiürített környezet; privát könyvtár törlése; a `PATH` soha nem keresett; üres `CFA4_FETCH_BIN` a privát útra esik vissza (lib.rs:181); hiányzó program esetén `external.status` „nem elérhető”; megszakítás, amely a csoport háttérben indított gyermekét is leállítja; időtúllépés; folyamatosan olvasott stdout nagy kimenetnél sem akad el |
 | `cfa4-fetch` | Helyi TLS-tesztszerverrel (hálózat nélküli CI): host nincs a listán; IP-literál; privát cím a DNS-ben; átirányítás nem engedélyezett hostra; 4. átirányítás; nincs `Content-Length`; túlméret; időtúllépés; SIGINT/SIGKILL; `.part` takarítása; SHA-egyezés. Az önlezárás után a `security.status` a `fetch` profilt mutatja (control-protocol.md:65) |
