@@ -2919,6 +2919,34 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "external_prefs.rs",
+   "name": "Disabled"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_prefs.rs",
+   "name": "ExternalPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "external_prefs.rs",
+   "name": "Need"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_prefs.rs",
+   "name": "Switch"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "gesture_evdev.rs",
    "name": "Dedup"

@@ -238,7 +238,9 @@ fn check_host(field: &str, host: &str) -> Result<(), DescriptorError> {
     if ok { Ok(()) } else { Err(DescriptorError::BadHost(field.into())) }
 }
 
-fn valid_id(id: &str) -> bool {
+/// Whether `id` is a provider id: `<kind>:<name>`, the kind one of the known kinds, the name 1 to 48
+/// lower-case letters, digits, `.`, `_` or `-`.
+pub fn valid_id(id: &str) -> bool {
     let Some((kind, name)) = id.split_once(':') else { return false };
     KINDS.contains(&kind)
         && (1..=48).contains(&name.len())

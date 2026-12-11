@@ -39,6 +39,7 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_evdev;
