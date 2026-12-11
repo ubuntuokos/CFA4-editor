@@ -5865,3 +5865,6 @@ export.summary	Low	alacsony
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
 	Certificates	Tanúsítványok
+	Nothing was changed: the clip keeps its keyframes.	Semmi sem változott: a klip megtartja a kulcskockáit.
+	Replace keyframes	Kulcskockák cseréje
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.

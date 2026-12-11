@@ -248,3 +248,38 @@ def test_the_panel_is_listed_in_the_window_menu(app: Any) -> None:
     from cfa4_qt.window_menu import PANELS
 
     assert "Recipes" in [x.title for x in PANELS]
+
+
+class AskingPanel(rp.RecipeBrowserPanel):
+    """The panel with the question answered ahead of time."""
+
+    answer = False
+
+    def __init__(self, engine: FakeEngine) -> None:
+        super().__init__(engine)
+        self.asked: list[str] = []
+
+    def confirm_replace(self, message: str) -> bool:
+        self.asked.append(message)
+        return self.answer
+
+
+def test_keyframes_in_the_way_are_confirmed_and_the_call_sent_again_with_replace(app: Any) -> None:
+    p = AskingPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, params: sent.append((c, params)))
+    refusal = "recipe.apply: `position` already has 3 keyframe(s) inside the recipe's time range; give `replace: true` to overwrite them"
+    call = {"recipe": "soft-title-rise", "params": {}}
+    assert p.apply_refused("recipe.apply", call, refusal) is False
+    assert sent == [] and p.asked == [refusal]
+    assert "keeps its keyframes" in p.note.text()
+    p.answer = True
+    assert p.apply_refused("recipe.apply", call, refusal) is True
+    assert sent == [("recipe.apply", {**call, "replace": True})]
+    # other refusals, other commands and a call that already said replace are not asked again
+    sent.clear()
+    p.asked.clear()
+    assert p.apply_refused("recipe.apply", call, "recipe.apply: unknown recipe") is False
+    assert p.apply_refused("recipe.curves", call, refusal) is False
+    assert p.apply_refused("recipe.apply", {**call, "replace": True}, refusal) is False
+    assert sent == [] and p.asked == []

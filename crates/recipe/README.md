@@ -37,7 +37,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
 | A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
-| Protected keyframes (J-1) | engine done, panel open | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel shows the refusal text, a confirm-and-retry dialog is still to do |
+| Protected keyframes (J-1) | done | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel asks ("Replace keyframes", No by default, automation id `recipes.confirmReplace`) and on Yes sends the same call again with `replace: true`, one undo step. The E1 approval gate (F4) is still separate |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
@@ -62,7 +62,7 @@ Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate 
 
 | Item | Status | Reason / decision |
 |---|---|---|
-| J-1 `recipe.apply` replaces a parameter's whole keyframe list | open (F4) | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
+| J-1 `recipe.apply` replaces a parameter's whole keyframe list | done in the engine and the panel; F4 stays partly open for E1 | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
 | J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
 | J-3 `ApprovalStatus` exists twice | open | one small topic PR unifies it |
 | J-4 the schema is narrower than the F2 primitive list (no cubic Bézier, spline, bounce, elastic, back, custom easing, motion blur, anchor, path, mask) | open | schema v2; until then F2 is "partly" |
