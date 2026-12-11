@@ -582,6 +582,8 @@ COMMANDS: dict[str, Command] = {
                  Param("top_level", "bool"), Param("status", "str"), Param("status_category", "str"), Param("task_type", "str"),
                  Param("assignee_person_id", "uuid"), Param("mine", "bool", help="assigned to the acting user"), Param("due_before", "date"),
                  Param("overdue", "bool"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), th.task_list, modifies=False),
+        Command("backlot.task.history", "command.backlot.task.history", ("Task", "History"),
+                (Param("id", "uuid", True), Param("limit", "int", help="the latest entries, at most 5000")), th.task_history, modifies=False),
         Command("backlot.task.type.list", "command.backlot.task.type.list", ("Settings", "Task types", "List"),
                 (Param("include_retired", "bool"),), th.task_type_list, modifies=False),
         Command("backlot.task.assign", "command.backlot.task.assign", ("Task", "Assign"),

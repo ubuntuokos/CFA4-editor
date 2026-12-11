@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Engine
 
 from ..db.uow import Actor
-from . import comment, person, recurrence, tasks
+from . import comment, history, person, recurrence, tasks
 
 Params = Mapping[str, Any]
 
@@ -118,3 +118,7 @@ def recurrence_materialize(engine: Engine, actor: Actor | None, p: Params) -> An
 
 def recurrence_list(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return recurrence.list_recurrences(engine, p["production_id"], actor)
+
+
+def task_history(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return history.history(engine, p["id"], p, actor)

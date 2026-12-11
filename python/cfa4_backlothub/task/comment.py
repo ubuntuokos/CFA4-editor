@@ -35,7 +35,7 @@ from . import person as persons
 BODY_MAX = 20_000
 WITH_TRANSITION_MAX = 2_000  # the workflow keeps the transition comment in its audit event, which is shorter
 SUBJECT_KINDS = ("task", "entity", "production")  # the later steps add version, document, ... with their own subjects
-_PAGE_MAX = 500
+PAGE_MAX = 500
 
 
 def _body(value: Any) -> str:
@@ -205,8 +205,8 @@ def list_comments(engine: Engine, kind: str, subject_id: uuid.UUID, params: Mapp
     p = dict(params or {})
     limit = _int("limit", p.get("limit", 200), low=1)
     offset = _int("offset", p.get("offset", 0), low=0)
-    if limit > _PAGE_MAX:
-        raise InvalidInput(f"limit is at most {_PAGE_MAX}")
+    if limit > PAGE_MAX:
+        raise InvalidInput(f"limit is at most {PAGE_MAX}")
     try:
         with engine.connect() as conn:
             production_id, _path, _task = subject_scope(conn, kind, subject_id)
