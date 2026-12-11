@@ -5828,3 +5828,4 @@ export.summary	Low	დაბალი
 	No quick clip yet	სწრაფი კლიპი ჯერ არ არის
 	Move the playhead over a clip to cut it	კლიპის გასაჭრელად დაკვრის მაჩვენებელი მასზე დააყენეთ
 	Some files were not imported: {errors}	ზოგიერთი ფაილი არ შემოიტანა: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic ამ DCP-ს {dcp} fps-ით ქმნის და ყოველ მეორე კადრს ტოვებს; CFA4-ის საკუთარი DCP ძრავა {source} fps-ს ინარჩუნებს

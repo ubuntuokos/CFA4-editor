@@ -5827,3 +5827,4 @@ export.summary	Low	lav
 	No quick clip yet	Intet hurtigklip endnu
 	Move the playhead over a clip to cut it	Flyt afspilningshovedet over et klip for at klippe det
 	Some files were not imported: {errors}	Nogle filer blev ikke importeret: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic laver denne DCP ved {dcp} fps og springer hvert andet billede over; CFA4's egen DCP-motor beholder {source} fps

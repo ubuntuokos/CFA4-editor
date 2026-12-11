@@ -5819,3 +5819,4 @@
 	No quick clip yet	아직 빠른 클립이 없습니다
 	Move the playhead over a clip to cut it	자르려면 재생 헤드를 클립 위에 두세요
 	Some files were not imported: {errors}	일부 파일을 가져오지 못했습니다: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic은 이 DCP를 {dcp} fps로 만들며 프레임을 하나씩 건너뜁니다. CFA4 자체 DCP 엔진은 {source} fps를 유지합니다

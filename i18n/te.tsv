@@ -5829,3 +5829,4 @@ export.summary	Low	తక్కువ
 	No quick clip yet	ఇంకా త్వరిత క్లిప్ లేదు
 	Move the playhead over a clip to cut it	కత్తిరించడానికి ప్లేహెడ్‌ను క్లిప్ పైకి తీసుకెళ్లండి
 	Some files were not imported: {errors}	కొన్ని ఫైళ్లు దిగుమతి కాలేదు: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic ఈ DCPని {dcp} fps వద్ద చేస్తుంది, ప్రతి రెండవ ఫ్రేమ్‌ను వదిలేస్తుంది; CFA4 స్వంత DCP ఇంజిన్ {source} fps ఉంచుతుంది

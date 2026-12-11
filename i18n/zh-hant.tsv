@@ -5824,3 +5824,4 @@ export.summary	Low	低
 	No quick clip yet	尚無快速剪輯
 	Move the playhead over a clip to cut it	將播放頭移到剪輯上方即可剪下
 	Some files were not imported: {errors}	部分檔案未能匯入：{errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic 以 {dcp} fps 製作此 DCP，每隔一格捨棄一格；CFA4 自身的 DCP 引擎保持 {source} fps

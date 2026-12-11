@@ -5828,3 +5828,4 @@ export.summary	Low	nizka
 	No quick clip yet	Hitrega posnetka še ni
 	Move the playhead over a clip to cut it	Za rez postavite predvajalno glavo nad posnetek
 	Some files were not imported: {errors}	Nekatere datoteke niso bile uvožene: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic izdela ta DCP pri {dcp} fps in izpusti vsako drugo sličico; lastni DCP pogon CFA4 ohrani {source} fps

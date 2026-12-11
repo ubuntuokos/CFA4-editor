@@ -5834,3 +5834,4 @@
 	No quick clip yet	クイッククリップはまだありません
 	Move the playhead over a clip to cut it	カットするには再生ヘッドをクリップの上に置いてください
 	Some files were not imported: {errors}	一部のファイルを読み込めませんでした: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic はこの DCP を {dcp} fps で作成し、1 フレームおきに間引きます。CFA4 独自の DCP エンジンは {source} fps を保ちます

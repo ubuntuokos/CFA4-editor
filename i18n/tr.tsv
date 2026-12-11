@@ -5826,3 +5826,4 @@ export.summary	Low	düşük
 	No quick clip yet	Henüz hızlı klip yok
 	Move the playhead over a clip to cut it	Kesmek için oynatma kafasını bir klibin üzerine getirin
 	Some files were not imported: {errors}	Bazı dosyalar içe aktarılamadı: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic bu DCP'yi {dcp} fps ile yapar ve her ikinci kareyi atlar; CFA4'ün kendi DCP motoru {source} fps'yi korur

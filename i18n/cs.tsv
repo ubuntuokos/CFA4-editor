@@ -5825,3 +5825,4 @@ export.summary	Low	nízká
 	No quick clip yet	Zatím žádný rychlý klip
 	Move the playhead over a clip to cut it	Pro střih přesuňte přehrávací hlavu nad klip
 	Some files were not imported: {errors}	Některé soubory nebyly importovány: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic vytvoří tento DCP s {dcp} fps a vynechá každý druhý snímek; vlastní DCP engine CFA4 zachová {source} fps

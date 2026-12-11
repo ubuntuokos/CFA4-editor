@@ -5825,3 +5825,4 @@ export.summary	Low	laag
 	No quick clip yet	Nog geen snelle clip
 	Move the playhead over a clip to cut it	Zet de afspeelkop op een clip om die te knippen
 	Some files were not imported: {errors}	Sommige bestanden zijn niet geïmporteerd: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic maakt deze DCP met {dcp} fps en laat elk tweede beeld weg; de eigen DCP-engine van CFA4 behoudt {source} fps

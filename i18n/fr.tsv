@@ -5830,3 +5830,4 @@
 	No quick clip yet	Pas encore de clip rapide
 	Move the playhead over a clip to cut it	Placez la tête de lecture sur un clip pour le couper
 	Some files were not imported: {errors}	Certains fichiers n'ont pas été importés : {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic crée ce DCP à {dcp} i/s en supprimant une image sur deux ; le moteur DCP propre à CFA4 conserve {source} i/s

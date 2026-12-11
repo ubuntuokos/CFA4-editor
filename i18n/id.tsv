@@ -5833,3 +5833,4 @@
 	No quick clip yet	Belum ada klip cepat
 	Move the playhead over a clip to cut it	Pindahkan playhead ke atas klip untuk memotongnya
 	Some files were not imported: {errors}	Beberapa file tidak diimpor: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic membuat DCP ini pada {dcp} fps dengan membuang setiap frame kedua; mesin DCP milik CFA4 mempertahankan {source} fps

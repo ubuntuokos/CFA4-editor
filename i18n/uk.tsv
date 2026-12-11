@@ -5808,3 +5808,4 @@
 	No quick clip yet	Швидкого кліпу ще немає
 	Move the playhead over a clip to cut it	Щоб розрізати кліп, поставте над ним вказівник відтворення
 	Some files were not imported: {errors}	Деякі файли не імпортовано: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic створює цей DCP з частотою {dcp} кадр/с, відкидаючи кожен другий кадр; власний DCP-рушій CFA4 зберігає {source} кадр/с

@@ -5827,3 +5827,4 @@ export.summary	Low	төмен
 	No quick clip yet	Әзірге жылдам клип жоқ
 	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
 	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic бұл DCP-ні {dcp} fps жылдамдықпен жасайды, әр екінші кадрды тастайды; CFA4-тің өз DCP қозғалтқышы {source} fps сақтайды

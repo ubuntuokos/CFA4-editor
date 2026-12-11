@@ -131,6 +131,13 @@ fn resolve_reports_availability_and_disk_space() {
     let (master, dcp, needed) = (sp["masterBytes"].as_u64().unwrap(), sp["dcpBytes"].as_u64().unwrap(), sp["neededBytes"].as_u64().unwrap());
     assert!(master > 0 && dcp > 0 && needed == master + dcp, "{sp}");
     assert!(sp["freeBytes"].as_u64().is_some() && sp["enough"].is_boolean(), "{sp}");
+    // CFA4-DCPOMATIC-002 K2: the DCP rate DCP-o-matic will pick; 120 fps becomes 60
+    let fr = &d["frameRate"];
+    assert!(fr["source"].as_f64().unwrap() > 0.0 && fr["dcp"].as_u64().is_some(), "{fr}");
+    let r =
+        s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string(), "dcpEngine": "dcpomatic", "fps": 120})).unwrap();
+    let fr = &r["dcpomatic"]["frameRate"];
+    assert_eq!((fr["source"].as_f64(), fr["dcp"].as_u64()), (Some(120.0), Some(60)), "{fr}");
     // CFA4's own DCP export says nothing about DCP-o-matic
     let r = s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string()})).unwrap();
     assert!(r["dcpomatic"].is_null(), "{r}");

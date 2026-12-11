@@ -5827,3 +5827,4 @@ export.summary	Low	matala
 	No quick clip yet	Ei vielä pikaleikettä
 	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
 	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tekee tämän DCP:n nopeudella {dcp} fps ja jättää joka toisen ruudun pois; CFA4:n oma DCP-moottori säilyttää {source} fps

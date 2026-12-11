@@ -5865,3 +5865,4 @@ export.summary	Low	alacsony
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
 	Certificates	Tanúsítványok
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	A DCP-o-matic ezt a DCP-t {dcp} fps-sel készíti, minden második képkockát elhagyva; a CFA4 saját DCP-motorja megtartja a {source} fps-t
