@@ -22,7 +22,8 @@ helyen vannak. (A háttérmotor szerepe: [ADR 0005](adr/ADR-0005-media-backends.
 A hash-ek **egyetlen** forrása a [`packaging/ffmpeg-version.env`](../packaging/ffmpeg-version.env)
 (`CFA4_FFMPEG_PREBUILT_REPO`, `CFA4_FFMPEG_PREBUILT_TAG`, `CFA4_FFMPEG_PREBUILT_SHA256_UBUNTU_*`); ha ez a
 táblázat eltér tőle, a `.env` fájl az érvényes. A régi `CFA4-video-editor/CinemaFundArchitecture4` tároló
-kiadásai nem elérhetők, nem használjuk.
+kiadásai nem elérhetők, nem használjuk. A CFA4-editor saját `ffmpeg-9.1-cfa4-1` előkiadása történeti
+másolat (bájtra azonos archívumokkal), nem forrás: ne hivatkozz rá (R5.11).
 
 ## Használat egy CFA4-projektben
 
@@ -53,7 +54,5 @@ projektre:
    (`.github/workflows/cfa4-ffmpeg-prebuilt.yml`). A feltöltéshez kell a `CFA4_FFMPEG_RELEASE_TOKEN` titok
    (Contents: write a CFA--ffmpeg-n).
 3. A kiadás hash-eit írd be a `.env`-be, és frissítsd a fenti táblázatot.
-4. A CFA--ffmpeg tárolóban a „Release FFmpeg” workflow is másolhatja a kiadást a CFA4-editor azonos című
-   kiadásából, hash-ellenőrzéssel.
-5. Új verziónál a tervet ([`plans/CFA4-FFMPEG-9.1-001.md`](plans/CFA4-FFMPEG-9.1-001.md) mintájára) a
+4. Új verziónál a tervet ([`plans/CFA4-FFMPEG-9.1-001.md`](plans/CFA4-FFMPEG-9.1-001.md) mintájára) a
    tulajdonos hagyja jóvá (R1.1).
