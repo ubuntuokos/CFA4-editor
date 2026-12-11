@@ -5864,3 +5864,12 @@ export.summary	Low	alacsony
 	No quick clip yet	Még nincs gyors klip
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
+	Routes in use	Használt útvonalak
+	Runs on	Ezen fut
+	Then	Utána
+	No job has chosen a route yet.	Még egyetlen feladat sem választott útvonalat.
+	Compositing (preview and export)	Kompozitálás (előnézet és exportálás)
+	H.264 export encoding	H.264 exportkódolás
+	H.265 export encoding	H.265 exportkódolás
+	not enough free memory	nincs elég szabad memória
+	the backend does not take this job here	a háttér itt nem vállalja ezt a feladatot

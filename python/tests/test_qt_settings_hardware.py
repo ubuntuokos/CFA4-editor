@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.hardware_report import Codecs, Hardware, ReportError, pci_name  # noqa: E402
+from cfa4_qt.hardware_report import Codecs, Hardware, LiveRoute, ReportError, pci_name  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
 from cfa4_qt.panels.settings_hardware import arrange  # noqa: E402
 
@@ -72,6 +72,18 @@ HARDWARE = {
         {"workload": "ai", "chain": [], "skipped": []},
     ],
 }
+PERF = {
+    "route": {
+        "chains": [
+            {"task": "video.decode", "routes": [{"backend": "vaapi", "device": "gpu:renderd128"}, {"backend": "software", "device": "cpu"}],
+             "declined": [{"backend": "nvdec", "device": None, "reason": {"kind": "no_device"}},
+                          {"backend": "ffmpeg", "device": "cpu", "reason": {"kind": "declined", "why": "cannot open"}},
+                          {"backend": "burn", "device": "gpu:renderd129", "reason": {"kind": "not_enough_memory", "need_mb": 2048, "free_mb": 512}}]},
+            {"task": "display.composite", "routes": [{"backend": "cpu-compositor", "device": "cpu"}], "declined": []},
+            {"task": "x.unknown", "routes": [], "declined": []},
+        ],
+    },
+}
 CODECS = {
     "hardwareDecoder": {"backend": None, "reason": "no VA-API driver"},
     "gstreamer": {"compiledIn": True, "available": False, "version": None, "reason": "libgstreamer not found"},
@@ -96,7 +108,7 @@ class StubEngine:
 
     def call(self, method: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         self.sent.append((method, params or {}))
-        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS}
+        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS, "perf.stats": PERF}
         if method in self.fail:
             on_error(f"{method} failed")
         elif method in self.hold:
@@ -303,3 +315,43 @@ def test_real_engine_reports_the_hardware_pages(app: Any, tmp_path: Path) -> Non
         d.close()
     finally:
         engine.stop()
+
+
+def test_live_routes_parse_odd_answers() -> None:
+    routes = LiveRoute.parse_all(PERF)
+    assert [r.task for r in routes] == ["display.composite", "video.decode", "x.unknown"]
+    decode = routes[1]
+    assert (decode.backend, decode.device, decode.fallbacks) == ("vaapi", "gpu:renderd128", ("software@cpu",))
+    assert decode.declined == ("nvdec: no suitable device", "ffmpeg@cpu: cannot open",
+                               "burn@gpu:renderd129: not enough free memory (512 / 2048 MB)")
+    assert (routes[2].backend, routes[2].device) == ("none", "")
+    # an older engine, odd shapes and too many chains never raise
+    odd_answers: list[Any] = [None, [], {}, {"route": 3}, {"route": {"chains": "x"}},
+                              {"route": {"chains": [1, {"task": 2}, {"task": "a", "routes": [5], "declined": [None]}]}}]
+    for odd in odd_answers:
+        LiveRoute.parse_all(odd)
+    many = {"route": {"chains": [{"task": f"t{i}", "routes": [], "declined": []} for i in range(1000)]}}
+    assert len(LiveRoute.parse_all(many)) == 256
+
+
+def test_accelerators_page_shows_the_routes_in_use(app: Any) -> None:
+    engine = StubEngine()
+    d = PreferencesDialog(None, engine, "accelerators")
+    table = find(d, QtWidgets.QTableWidget, "settings.accelerators.routes")
+    assert table.rowCount() == 3
+    assert table.item(0, 0).text() == "Compositing (preview and export)" and table.item(0, 1).text() == "cpu-compositor@cpu"
+    assert table.item(1, 0).text() == "Video decoding" and table.item(1, 1).text() == "vaapi@gpu:renderd128"
+    assert table.item(1, 2).text() == "software@cpu" and table.item(1, 3).text() == "3"
+    assert "nvdec: no suitable device" in table.item(1, 3).toolTip()
+    assert table.item(2, 0).text() == "x.unknown" and table.item(2, 3).text() == "—"
+    assert engine.sent.count(("perf.stats", {})) == 1
+    find(d, QtWidgets.QPushButton, "settings.accelerators.refresh").click()
+    assert engine.sent.count(("perf.stats", {})) == 2
+    d.close()
+
+
+def test_accelerators_page_without_routes_or_when_perf_stats_fails(app: Any) -> None:
+    d = PreferencesDialog(None, StubEngine(fail=frozenset({"perf.stats"})), "accelerators")
+    assert "No job" in find(d, QtWidgets.QLabel, "settings.accelerators.routes.status").text()
+    assert find(d, QtWidgets.QTableWidget, "settings.accelerators.plans").rowCount() == 2  # the rest of the page stays
+    d.close()
