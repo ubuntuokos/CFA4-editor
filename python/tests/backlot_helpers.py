@@ -86,3 +86,12 @@ def sql_task(engine: Engine, production_id: uuid.UUID, title: str = "T", *, pare
              "sd": cols.get("start_date"), "dd": cols.get("due_date")},
         )  # fmt: skip
     return tid
+
+
+def add_member(engine: Engine, production_id: uuid.UUID, actor: Actor, role: str) -> None:
+    """Make ``actor`` a member of the production (test set-up)."""
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO backlot.production_member (production_id, actor_kind, actor_ref, role, created_by) VALUES (:p, :k, :r, :role, 'x')"),
+            {"p": production_id, "k": actor.kind, "r": actor.ref, "role": role},
+        )

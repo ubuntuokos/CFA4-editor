@@ -26,6 +26,7 @@ from .production import service as prod
 from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
+from .task import handlers as th
 from .workflow import generated as wf_generated
 from .workflow import service as wf
 
@@ -40,7 +41,7 @@ class Param:
     help: str = ""
 
 
-_JSON_TYPES = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}}
+_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
 
 
 @dataclass(frozen=True)
@@ -318,6 +319,14 @@ def _wf_migrate(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> An
     return wf.migrate_instances(engine, p["from_definition_id"], p["to_definition_id"], p.get("state_map"), p.get("subject_id"), actor)
 
 
+_TASK_FIELDS = (
+    Param("description", "str"), Param("task_type", "str", help="a task type code; default general"), Param("priority", "str", help="low, normal, high, urgent"),
+    Param("estimate_minutes", "int"), Param("start_date", "date"), Param("due_date", "date"),
+    Param("entity_id", "uuid", help="the element the task belongs to"), Param("parent_task_id", "uuid", help="makes it a subtask"),
+)
+# `title` is required on create and optional on update, so each command lists it itself.
+_TASK_FIELDS_UPDATE = (Param("title", "str"), *_TASK_FIELDS)
+
 COMMANDS: dict[str, Command] = {
     c.id: c
     for c in (
@@ -546,6 +555,53 @@ COMMANDS: dict[str, Command] = {
             (Param("from_definition_id", "uuid", True), Param("to_definition_id", "uuid", True), Param("state_map", "json"), Param("subject_id", "uuid")),
             _wf_migrate,
         ),
+        # ---- Task Management (step 5, G2-05 section 7)
+        Command("backlot.person.create", "command.backlot.person.create", ("Settings", "Persons", "New"),
+                (Param("display_name", "str", True), Param("os_user_ref", "str", help="bind an operating-system user, e.g. uid:1000/istvan")), th.person_create),
+        Command("backlot.person.update", "command.backlot.person.update", ("Settings", "Persons", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("display_name", "str"), Param("os_user_ref", "str")), th.person_update),
+        Command("backlot.person.retire", "command.backlot.person.retire", ("Settings", "Persons", "Retire"),
+                (Param("id", "uuid", True), Param("retired", "bool", help="false brings the person back")), th.person_retire),
+        Command("backlot.person.list", "command.backlot.person.list", ("Settings", "Persons", "List"),
+                (Param("query", "str"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), th.person_list, modifies=False),
+        Command("backlot.task.create", "command.backlot.task.create", ("Task", "New"),
+                (Param("production_id", "uuid", True), Param("title", "str", True), *_TASK_FIELDS), th.task_create),
+        Command("backlot.task.bulk_create", "command.backlot.task.bulk_create", ("Task", "New for many elements"),
+                (Param("production_id", "uuid", True), Param("task_type", "str", True), Param("entity_ids", "uuids"), Param("under_entity_id", "uuid"),
+                 Param("entity_type", "str", help="with under_entity_id: the element type to give a task to"), Param("title", "str", help="may contain {code} and {name}"),
+                 Param("description", "str"), Param("priority", "str"), Param("estimate_minutes", "int"), Param("start_date", "date"), Param("due_date", "date")),
+                th.task_bulk_create),
+        Command("backlot.task.update", "command.backlot.task.update", ("Task", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), *_TASK_FIELDS_UPDATE), th.task_update),
+        Command("backlot.task.retire", "command.backlot.task.retire", ("Task", "Retire"),
+                (Param("id", "uuid", True), Param("retired", "bool", help="false brings the task back")), th.task_retire),
+        Command("backlot.task.delete", "command.backlot.task.delete", ("Task", "Delete"), (Param("id", "uuid", True),), th.task_delete),
+        Command("backlot.task.get", "command.backlot.task.get", ("Task", "Open"), (Param("id", "uuid", True),), th.task_get, modifies=False),
+        Command("backlot.task.list", "command.backlot.task.list", ("Task", "List"),
+                (Param("production_id", "uuid"), Param("entity_id", "uuid"), Param("under_entity_id", "uuid"), Param("parent_task_id", "uuid"),
+                 Param("top_level", "bool"), Param("status", "str"), Param("status_category", "str"), Param("task_type", "str"),
+                 Param("assignee_person_id", "uuid"), Param("mine", "bool", help="assigned to the acting user"), Param("due_before", "date"),
+                 Param("overdue", "bool"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), th.task_list, modifies=False),
+        Command("backlot.task.type.list", "command.backlot.task.type.list", ("Settings", "Task types", "List"),
+                (Param("include_retired", "bool"),), th.task_type_list, modifies=False),
+        Command("backlot.task.assign", "command.backlot.task.assign", ("Task", "Assign"),
+                (Param("task_id", "uuid", True), Param("person_id", "uuid", True), Param("role", "str", help="assignee, contributor, reviewer")), th.task_assign),
+        Command("backlot.task.unassign", "command.backlot.task.unassign", ("Task", "Unassign"),
+                (Param("task_id", "uuid", True), Param("person_id", "uuid", True), Param("role", "str")), th.task_unassign),
+        Command("backlot.task.dependency.add", "command.backlot.task.dependency.add", ("Task", "Dependencies", "Add"),
+                (Param("predecessor_id", "uuid", True), Param("successor_id", "uuid", True), Param("kind", "str", help="finish_to_start, start_to_start"),
+                 Param("lag_days", "int")), th.dependency_add),
+        Command("backlot.task.dependency.remove", "command.backlot.task.dependency.remove", ("Task", "Dependencies", "Remove"),
+                (Param("predecessor_id", "uuid", True), Param("successor_id", "uuid", True)), th.dependency_remove),
+        Command("backlot.comment.add", "command.backlot.comment.add", ("Comment", "Add"),
+                (Param("subject_kind", "str", True, "task, entity, production"), Param("subject_id", "uuid", True), Param("body", "str", True),
+                 Param("reply_to_id", "uuid"), Param("transition", "str", help="a transition code of the subject's workflow, run together with the comment")),
+                th.comment_add),
+        Command("backlot.comment.edit", "command.backlot.comment.edit", ("Comment", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("body", "str", True)), th.comment_edit),
+        Command("backlot.comment.retire", "command.backlot.comment.retire", ("Comment", "Delete"), (Param("id", "uuid", True),), th.comment_retire),
+        Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),
+                (Param("subject_kind", "str", True), Param("subject_id", "uuid", True), Param("limit", "int"), Param("offset", "int")), th.comment_list, modifies=False),
     )
 }
 
@@ -566,6 +622,10 @@ def _coerce(param: Param, raw: Any) -> Any:
             raise ValueError(str(raw))
         if param.kind == "uuid":
             return raw if isinstance(raw, uuid.UUID) else uuid.UUID(str(raw))
+        if param.kind == "uuids":
+            if not isinstance(raw, list):
+                raise ValueError("a list of uuids is expected")
+            return [x if isinstance(x, uuid.UUID) else uuid.UUID(str(x)) for x in raw]
         if param.kind == "json":
             if not isinstance(raw, dict):
                 raise ValueError("an object is expected")

@@ -155,9 +155,11 @@ def transition(
     actor: Actor | None = None,
     channel: str = "api",
     command_id: str | None = None,
+    after: Callable[[Uow, dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Run transition ``code`` (or the one whose command is ``command_id``) on a subject. Errors are ``BacklotError``
-    subclasses; refusals are audited."""
+    subclasses; refusals are audited. ``after`` runs in the same transaction once the transition has succeeded (a comment that
+    travels with it, G2-05 section 5): if it raises, the transition is rolled back too."""
     adapter = ADAPTERS.get(kind)
     if adapter is None:
         raise InvalidInput(f"unsupported subject kind {kind!r}")
@@ -172,6 +174,8 @@ def transition(
             sp = conn.begin_nested()
             try:
                 result = _run(u, adapter, subject, code, comment, row_version, channel, command_id)
+                if after is not None:
+                    after(u, result)
                 sp.commit()
                 return result
             except _REJECTIONS as err:
