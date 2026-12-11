@@ -85,6 +85,7 @@ from .panels.multicam import EditCamerasDialog, MulticamController, SyncDialog
 from .panels.project import ProjectPanel
 from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
+from .quick_clip.window import QuickClipWindow
 from .panels.readouts import ProgressPanel, TimecodePanel
 from .panels.plan_review import PlanReviewPanel
 from .panels.tasks import TaskManagerPanel
@@ -952,6 +953,11 @@ class MainWindow(QMainWindow):
         # DCPOM-4: Publish ▸ DCP with DCP-o-matic… and Create KDM… (dcpomatic_menu.py)
         self.dcpomatic_publish: QDialog | None = None
         self.dcpomatic_kdm: QDialog | None = None
+        # Quick Clip (CREATIVE-001 0.4 F1): File ▸ Open in Quick Mode, the quick-mode window
+        self.quick_clip_window: QuickClipWindow | None = None
+        self.quick_mode_action = QAction(tr("Open in Quick Mode"), self)
+        self.quick_mode_action.setObjectName("qt.file.openInQuickMode")
+        self.quick_mode_action.triggered.connect(lambda _c=False: self.enter_quick_clip())
         self.load_kdm_action = QAction(tr("Load KDM…"), self)
         self.load_kdm_action.setObjectName("qt.file.loadKdm")
         self.load_kdm_action.triggered.connect(self.open_kdm)
@@ -1119,7 +1125,7 @@ class MainWindow(QMainWindow):
     def _build_menus(self) -> None:
         self.registry.build_menus(
             self.menuBar(), self, {
-                "File": [self.load_kdm_action, self.validate_dcp_action, self.forget_keys_action, self.quit_action],
+                "File": [self.quick_mode_action, self.load_kdm_action, self.validate_dcp_action, self.forget_keys_action, self.quit_action],
                 "Sequence": [self.play_action, *(a for a, _k in self.shuttle_actions), *self._ac17_engine_actions()],
                 "Edit": [self.shortcuts_action, self.preferences_menu.menuAction()],
                 "View": [self.zoom_in_action, self.zoom_out_action, self.fit_action, self.multicam_actions[0][0], self.dynamic_waveforms_action],
@@ -2405,6 +2411,8 @@ class MainWindow(QMainWindow):
         self.media_browser.refresh()
         self.text_panel.set_sequence(self.sequence, self.monitor.playhead)
         self.update_inspectors()
+        if self.quick_clip_window is not None:
+            self.quick_clip_window.schedule_refresh()
 
     def _on_source(self, result: Any, _b: bytes | None) -> None:
         self.source_state = result if isinstance(result, dict) else None
@@ -3587,6 +3595,67 @@ class MainWindow(QMainWindow):
         self.live_studio.raise_()
         self.live_studio.activateWindow()
 
+    # ----- Quick Clip (CREATIVE-001 0.4 F1) -----
+    def enter_quick_clip(self, request: tuple[str, dict[str, Any]] = ("quickClip.open", {})) -> None:
+        """Window ▸ Workspaces ▸ Quick Clip, File ▸ Open in Quick Mode and ``--quick-clip``: the
+        quick-mode window, with the Program monitor in it; the full editor's window hides."""
+        if self.quick_clip_window is None:
+            self.quick_clip_window = QuickClipWindow(self, self)
+            self.quick_clip_window.setWindowFlag(Qt.WindowType.Window, True)
+            self.quick_clip_window.message.connect(lambda text: self.events.log(text, source="quickClip"))
+            geometry = self.settings.value("quickClip/geometry")
+            if isinstance(geometry, QByteArray) and not geometry.isEmpty():
+                self.quick_clip_window.restoreGeometry(geometry)
+            else:
+                self.quick_clip_window.resize(1100, 820)
+        self.quick_clip_window.enter(request)
+        self.hide()
+
+    def leave_quick_clip(self) -> None:
+        """Open in Full Editor: the Program monitor goes back, the full editor's window shows
+        the same sequence."""
+        win = self.quick_clip_window
+        if win is None:
+            return
+        self.settings.setValue("quickClip/geometry", win.saveGeometry())
+        win.give_back_monitor()
+        win.hide()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self.schedule_refresh()
+
+    def quit_from_quick_clip(self) -> None:
+        """The quick-mode window was closed: quit CFA4 (unsaved changes asked about first)."""
+        if self.quick_clip_window is not None:
+            self.settings.setValue("quickClip/geometry", self.quick_clip_window.saveGeometry())
+        self.close()
+
+    def borrow_program_monitor(self) -> QWidget | None:
+        """The Program monitor out of the central area, for the quick-mode window."""
+        if self.centralWidget() is not self.monitor:
+            return None
+        return self.takeCentralWidget()
+
+    def return_program_monitor(self, monitor: QWidget) -> None:
+        if monitor is self.monitor and self.centralWidget() is None:
+            self.setCentralWidget(monitor)
+
+    def set_program_safe_zone(self, zone: str) -> None:
+        """View ▸ Social Safe Zones on the Program monitor (`` = off)."""
+        self.monitor.set_view(social_zone=zone)
+
+    def program_playhead(self) -> int:
+        return int(self.monitor.playhead)
+
+    def open_quick_export_at(self, at: QPoint) -> None:
+        """The Quick Export popup at ``at`` for the active sequence (Web & Social presets)."""
+        popup = getattr(self, "quick_export", None)
+        if popup is None:
+            popup = self.quick_export = QuickExport(self.engine, self)
+            popup.status.connect(lambda text: (self.events.log(text), self.statusBar().showMessage(text, 6000)))
+        popup.open_at(at, self.sequence)
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""
@@ -3794,6 +3863,8 @@ class MainWindow(QMainWindow):
             self.confirm_unsaved(close_now, discard_and_close, "Save changes to '{name}' before closing?")
             return
         self._closing = True
+        if self.quick_clip_window is not None:
+            self.quick_clip_window.close_for_quit()
         self.monitor.stop(notify=False)
         self.source_monitor.stop(notify=False)
         self.settings.setValue("geometry", self.saveGeometry())

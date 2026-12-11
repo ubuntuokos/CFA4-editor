@@ -55,14 +55,68 @@ fn av_project_keeps_the_profile_and_the_track_layout() {
 }
 
 #[test]
-fn mix_project_places_clips_with_blanks_and_reports_the_mix() {
+fn mix_project_cuts_the_clips_in_the_middle_of_each_mix() {
     let (imp, rep) = load("test-mix.kdenlive");
     let s = seq(&imp);
     assert_eq!((s.settings.width, s.settings.height), (720, 576));
-    // video track: blank 5.08 s, 5.44 s + 0.04 s = 137 frames, blank 4 s, 3.96 s + 0.04 s = 100 frames
+    // Document (25 fps): A1 at 127 for 137 frames, A2 at 364 for 100, the partner B at 127 for 337.
+    // Mix 1 (127..264, not reversed): A1 out, B in. Mix 2 (364..464, reversed): B out, A2 in. Each cut
+    // is the middle of its mix (196 and 414), so one track holds A1, B, A2 one after the other.
     let video: Vec<Vec<(i64, i64)>> = s.video_tracks.iter().map(spans).collect();
-    assert!(video.iter().any(|t| t == &vec![(127, 137), (364, 100)]), "{video:?}");
-    assert!(rep.mentions("luma"), "{rep}");
+    assert!(video.iter().any(|t| t == &vec![(127, 69), (196, 218), (414, 50)]), "{video:?}");
+    let track = s.video_tracks.iter().find(|t| t.items.len() == 3).expect("the mixed track");
+    let r = FrameRate::new(25, 1);
+    let (a1, b, a2) = (&track.items[0], &track.items[1], &track.items[2]);
+    // the later clip of each mix starts further into its source, by what was cut off its start
+    assert_eq!(r.frame_at(b.source_in), 196 - 127);
+    assert_eq!(r.frame_at(a2.source_in), 414 - 364);
+    assert_eq!(r.frame_at(a1.source_in), 0);
+    // two cross dissolves around the cuts, over the whole mixes
+    assert_eq!(track.transitions.len(), 2);
+    let (x1, x2) = (&track.transitions[0], &track.transitions[1]);
+    assert_eq!((r.frame_at(x1.start), r.frame_at(x1.duration)), (127, 137));
+    assert_eq!((x1.from, x1.to), (Some(a1.id), Some(b.id)));
+    assert_eq!((r.frame_at(x2.start), r.frame_at(x2.duration)), (364, 100));
+    assert_eq!((x2.from, x2.to), (Some(b.id), Some(a2.id)));
+    assert_eq!(x1.effect.effect, "cross_dissolve");
+    // the other video track has the third mix (536..860, reversed): B out, A in, cut at 698
+    assert!(video.iter().any(|t| t == &vec![(536, 162), (698, 275)]), "{video:?}");
+    // nothing is left on an extra track and no mix is reported as missing
+    assert_eq!(non_empty(&s.video_tracks).len(), 2, "{video:?}");
+    assert!(!rep.mentions("transition \"luma\""), "{rep}");
+}
+
+#[test]
+fn an_audio_mix_is_a_constant_power_crossfade() {
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p"><property name="resource">/a.wav</property><property name="mlt_service">avformat</property><property name="length">500</property></producer>
+ <playlist id="pl0"><property name="kdenlive:audio_track">1</property><entry producer="p" in="0" out="99"/></playlist>
+ <playlist id="pl1"><property name="kdenlive:audio_track">1</property><blank length="50"/><entry producer="p" in="0" out="99"/></playlist>
+ <tractor id="t0"><property name="kdenlive:audio_track">1</property><track producer="pl0"/><track producer="pl1"/>
+  <transition in="50" out="100"><property name="mlt_service">mix</property><property name="kdenlive_id">mix</property><property name="reverse">0</property></transition></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    let s = seq(&imp);
+    let a = non_empty(&s.audio_tracks);
+    assert_eq!(a.len(), 1, "{rep}");
+    assert_eq!(spans(a[0]), vec![(0, 75), (75, 75)]);
+    assert_eq!(a[0].transitions.len(), 1);
+    assert_eq!(a[0].transitions[0].effect.effect, "constant_power");
+}
+
+#[test]
+fn a_mix_laid_out_unlike_kdenlive_is_reported_and_left_alone() {
+    // the second clip starts after the mix starts: not a mix we can map
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p"><property name="resource">/a.wav</property><property name="mlt_service">avformat</property><property name="length">500</property></producer>
+ <playlist id="pl0"><property name="kdenlive:audio_track">1</property><entry producer="p" in="0" out="99"/></playlist>
+ <playlist id="pl1"><property name="kdenlive:audio_track">1</property><blank length="80"/><entry producer="p" in="0" out="99"/></playlist>
+ <tractor id="t0"><property name="kdenlive:audio_track">1</property><track producer="pl0"/><track producer="pl1"/>
+  <transition in="50" out="100"><property name="mlt_service">mix</property></transition></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#;
+    let (imp, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    assert!(rep.mentions("not laid out like a Kdenlive mix"), "{rep}");
+    assert!(seq(&imp).audio_tracks.iter().all(|t| t.transitions.is_empty()));
 }
 
 #[test]
@@ -246,4 +300,98 @@ fn network_resource_is_reported_once_and_kept_verbatim() {
     assert!(keys.iter().any(|k| k.ends_with("/proj/b.mp4")), "{keys:?}");
     assert!(rep.mentions("network resource"), "{rep}");
     assert_eq!(format!("{rep}").matches("network resource").count(), 1, "reported once: {rep}");
+}
+
+/// A 1920×1080, 25 fps Kdenlive document with one clip on a video (or audio) track carrying `filters`.
+fn with_filters(audio: bool, filters: &str) -> String {
+    let (res, svc, track) = if audio { ("/a.wav", "avformat", r#"<property name="kdenlive:audio_track">1</property>"#) } else { ("0xff0000ff", "color", "") };
+    format!(
+        r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p" in="0" out="99"><property name="resource">{res}</property><property name="mlt_service">{svc}</property><property name="length">100</property><property name="kdenlive:clipname">c</property></producer>
+ <playlist id="pl0">{track}<entry producer="p" in="0" out="99">{filters}</entry></playlist>
+ <playlist id="pl1">{track}</playlist>
+ <tractor id="t0">{track}<track producer="pl0"/><track producer="pl1"/></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#
+    )
+}
+
+fn filter(id: &str, props: &[(&str, &str)]) -> String {
+    let p: String = props.iter().map(|(k, v)| format!(r#"<property name="{k}">{v}</property>"#)).collect();
+    format!(r#"<filter><property name="mlt_service">{id}</property><property name="kdenlive_id">{id}</property>{p}</filter>"#)
+}
+
+/// The single clip of the single non-empty track, and the import report.
+fn one_clip(audio: bool, filters: &str) -> (cfa4_project::TrackItem, Report) {
+    let (imp, rep) = import(with_filters(audio, filters).as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    let s = seq(&imp);
+    let tracks = if audio { &s.audio_tracks } else { &s.video_tracks };
+    let clip = non_empty(tracks).first().and_then(|t| t.items.first()).cloned().expect("a clip");
+    (clip, rep)
+}
+
+fn value(c: &cfa4_project::TrackItem, effect: &str, param: &str) -> f64 {
+    c.effect(effect).unwrap_or_else(|| panic!("no {effect}")).params[param].value.as_f64().unwrap_or_else(|| panic!("{effect}.{param} is not a number"))
+}
+
+#[test]
+fn brightness_and_equalizer_parameters_are_imported() {
+    let f = filter("brightness", &[("level", "1.5")])
+        + &filter("avfilter.eq", &[("av.contrast", "1.5"), ("av.brightness", "0.2"), ("av.saturation", "2.5"), ("av.gamma", "1.2")]);
+    let (c, rep) = one_clip(false, &f);
+    assert_eq!(value(&c, "brightness_contrast", "brightness"), 50.0);
+    assert_eq!(value(&c, "proc_amp", "brightness"), 20.0);
+    assert_eq!(value(&c, "proc_amp", "contrast"), 150.0);
+    // 250 % is past the ProcAmp range and is limited to it
+    assert_eq!(value(&c, "proc_amp", "saturation"), 200.0);
+    assert!(rep.mentions("gamma settings are not imported"), "{rep}");
+    assert!(rep.mentions("approximate"), "{rep}");
+}
+
+#[test]
+fn crop_blur_and_transform_parameters_are_imported() {
+    let f = filter("crop", &[("top", "108"), ("left", "192"), ("bottom", "0"), ("right", "96"), ("center", "0"), ("use_profile", "1")])
+        + &filter("avfilter.gblur", &[("av.sigma", "12"), ("av.sigmaV", "12")])
+        + &filter("qtblend", &[("rect", "480/270:960x540:100"), ("rotation", "90"), ("compositing", "0"), ("distort", "0")]);
+    let (c, rep) = one_clip(false, &f);
+    assert_eq!(value(&c, "crop", "top"), 10.0);
+    assert_eq!(value(&c, "crop", "left"), 10.0);
+    assert_eq!(value(&c, "crop", "right"), 5.0);
+    assert_eq!(value(&c, "crop", "bottom"), 0.0);
+    assert_eq!(value(&c, "gaussian_blur", "blurriness"), 12.0);
+    assert_eq!(value(&c, "gaussian_blur", "dimensions"), 0.0);
+    // a half-size rectangle at 480/270: its centre is (960, 540), half the frame
+    let pos = c.effect("transform").expect("transform").params["position"].value.as_vec2().expect("point");
+    assert_eq!((pos.x, pos.y), (960.0, 540.0));
+    assert_eq!(value(&c, "transform", "scale_height"), 50.0);
+    assert_eq!(value(&c, "transform", "rotation"), 90.0);
+    assert!(rep.mentions("assume the clip fills the frame"), "{rep}");
+}
+
+#[test]
+fn a_keyframed_rectangle_becomes_keyframes() {
+    let f = filter("qtblend", &[("rect", "0=0/0:1920x1080:100;25=960/540:960x540:100"), ("distort", "0")]);
+    let (c, _) = one_clip(false, &f);
+    let scale = &c.effect("transform").expect("transform").params["scale_height"];
+    assert_eq!(scale.keyframes.len(), 2);
+    assert_eq!(scale.keyframes[0].value.as_f64(), Some(100.0));
+    assert_eq!(scale.keyframes[1].value.as_f64(), Some(50.0));
+    assert_eq!(FrameRate::new(25, 1).frame_at(scale.keyframes[1].time), 25);
+}
+
+#[test]
+fn audio_pan_is_the_panner_balance() {
+    let (c, _) = one_clip(true, &filter("audiopan", &[("start", "0.25"), ("channel", "0")]));
+    assert_eq!(value(&c, "panner", "balance"), -50.0);
+}
+
+#[test]
+fn effects_that_cannot_be_mapped_fall_back_to_the_table() {
+    // centre crop, a percentage rectangle and an unequal blur are not mapped: the table's defaults and its report remain
+    let f = filter("crop", &[("center", "1"), ("top", "0"), ("left", "0"), ("bottom", "0"), ("right", "0")])
+        + &filter("qtblend", &[("rect", "0%/0%:50%x50%:100")])
+        + &filter("avfilter.gblur", &[("av.sigma", "3"), ("av.sigmaV", "9")]);
+    let (c, rep) = one_clip(false, &f);
+    assert_eq!(value(&c, "crop", "top"), 0.0);
+    assert_eq!(value(&c, "gaussian_blur", "blurriness"), 0.0, "defaults, not a guess");
+    assert!(rep.mentions("with default settings"), "{rep}");
 }

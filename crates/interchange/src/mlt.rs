@@ -22,11 +22,16 @@
 use std::collections::{HashMap, HashSet};
 
 use cfa4_media::Generator;
-use cfa4_project::{ClipId, Interpolation, ItemId, Keyframe, Label, Marker, MarkerId, MarkerKind, Param, ParamValue, Sequence, TrackItem, TrackKind};
+use cfa4_project::{
+    ClipId, Interpolation, ItemId, Keyframe, Label, Marker, MarkerId, MarkerKind, Param, ParamValue, Sequence, TrackItem, TrackKind, Transition,
+    TransitionAlign, TransitionId,
+};
 use cfa4_time::{FrameRate, Tick};
 use roxmltree::Node;
 
-use crate::common::{Builder, MediaSpec, file_name, resolve_path, settings_for};
+mod params;
+
+use crate::common::{Builder, MediaSpec, file_name, resolve_path, settings_for, transition_effect};
 use crate::xml::{child, children, elements, parse, text};
 use crate::{Error, Format, ImportOptions, Imported, Report, Result};
 
@@ -78,6 +83,26 @@ fn prop<'a>(n: Node<'a, '_>, name: &str) -> Option<&'a str> {
     children(n, "property").find(|p| p.attribute("name") == Some(name)).map(text).or_else(|| n.attribute(name))
 }
 
+/// The `hide` attribute of a `<track>`: `(picture hidden, sound hidden)`. Shotcut writes the words
+/// `video`, `audio`, `both`; MLT's own numbers are 1 (video), 2 (audio), 3 (both).
+fn hide_flags(hide: Option<&str>) -> (bool, bool) {
+    match hide.map(str::trim) {
+        Some("video" | "1") => (true, false),
+        Some("audio" | "2") => (false, true),
+        Some("both" | "3") => (true, true),
+        _ => (false, false),
+    }
+}
+
+/// Whether a playlist entry's producer is a Shotcut clip transition: a small tractor of two tracks
+/// with a `luma` (or `movit.luma_mix`) transition, or marked `shotcut:transition` (C1).
+fn is_mix(prod: Node<'_, '_>) -> bool {
+    prod.tag_name().name() == "tractor"
+        && (prop(prod, "shotcut:transition").is_some()
+            || (children(prod, "track").count() == 2
+                && children(prod, "transition").any(|t| matches!(prop(t, "mlt_service"), Some("luma" | "movit.luma_mix" | "mix")))))
+}
+
 /// Whether any element below `n` has a property whose name starts with `prefix`.
 fn has_prefixed_property(n: Node<'_, '_>, prefix: &str) -> bool {
     n.descendants().any(|d| d.is_element() && d.tag_name().name() == "property" && d.attribute("name").is_some_and(|k| k.starts_with(prefix)))
@@ -101,8 +126,12 @@ struct Imp<'a, 'd, 'r> {
     entries: usize,
     /// The MLT track (index in the sequence tractor, the background track being 0) being read.
     cur_mlt: usize,
+    /// Where the track being read is, for the report ("track V1").
+    cur_track: String,
     /// Clips placed so far in the sequence being read, to resolve Kdenlive's groups.
     placed: Vec<Placed>,
+    /// Width and height of the sequence being read, in pixels.
+    dim: (f64, f64),
 }
 
 /// A clip placed on the sequence: where Kdenlive's group data finds it.
@@ -112,6 +141,15 @@ struct Placed {
     kind: TrackKind,
     track: usize,
     clip: ClipId,
+}
+
+/// A clip read from a playlist, not yet placed: the frames it covered in the document stay the same
+/// when a mix later trims it.
+struct Laid {
+    ti: TrackItem,
+    /// First frame and one past the last frame in the document.
+    start: i64,
+    end: i64,
 }
 
 pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> Result<Imported> {
@@ -130,10 +168,12 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
     let size = |name: &str| profile.attribute(name).and_then(|v| v.trim().parse::<u32>().ok()).filter(|v| *v > 0);
     let (width, height) = (size("width").unwrap_or(1920), size("height").unwrap_or(1080));
 
-    let dialect = if has_prefixed_property(root, "kdenlive:") {
-        Dialect::Kdenlive
-    } else if has_prefixed_property(root, "shotcut") {
+    // Shotcut first: its tractor carries `shotcut=1`; a Kdenlive file never has a `shotcut*` property,
+    // while a file edited by hand may carry stray `kdenlive:` ones (SC-5.1)
+    let dialect = if has_prefixed_property(root, "shotcut") || root.attribute("title").is_some_and(|t| t.starts_with("Shotcut version")) {
         Dialect::Shotcut
+    } else if has_prefixed_property(root, "kdenlive:") {
+        Dialect::Kdenlive
     } else {
         Dialect::Plain
     };
@@ -145,10 +185,11 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
             ids.insert(id, n);
         }
     }
+    // Shotcut writes its own version string as the title: that is not the project's name
     let name = root
         .attribute("title")
         .map(str::trim)
-        .filter(|t| !t.is_empty())
+        .filter(|t| !t.is_empty() && !(dialect == Dialect::Shotcut && t.starts_with("Shotcut version")))
         .map(str::to_string)
         .or_else(|| opts.name.clone())
         .unwrap_or_else(|| "Imported MLT".into());
@@ -165,7 +206,9 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         remote_seen: HashSet::new(),
         entries: 0,
         cur_mlt: 0,
+        cur_track: String::new(),
         placed: Vec::new(),
+        dim: (f64::from(width), f64::from(height)),
     };
     imp.report.info(match dialect {
         Dialect::Kdenlive => format!("Kdenlive project (MLT {})", root.attribute("version").unwrap_or("?")),
@@ -272,22 +315,45 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     let kind = if prop(node, "kdenlive:audio_track") == Some("1") { TrackKind::Audio } else { TrackKind::Video };
                     let track_name = prop(node, "kdenlive:track_name").filter(|n| !n.is_empty()).map(str::to_string);
                     let at = self.next_track(&mut seq, kind, &mut index, track_name);
+                    let mut lists: Vec<Vec<Laid>> = Vec::new();
                     for inner in children(node, "track") {
                         let Some(inner_id) = inner.attribute("producer") else { continue };
                         match self.ids.get(inner_id) {
-                            Some(&p) if p.tag_name().name() == "playlist" => self.playlist(p, &mut seq, kind, at),
+                            Some(&p) if p.tag_name().name() == "playlist" => lists.push(self.lay(p, kind)),
                             _ => self.report.warn(format!("a track refers to the missing playlist {inner_id:?}")),
                         }
                     }
                     // a mix between two clips of one track lives in the track's own tractor
-                    self.transitions(node);
+                    let mixes = self.kdenlive_mixes(node, &mut lists, kind);
+                    let mut placed = Vec::new();
+                    for list in lists {
+                        placed.extend(self.put(list, &mut seq, kind, at));
+                    }
+                    for x in mixes {
+                        let on = |id: Option<ClipId>| id.is_some_and(|c| placed.iter().any(|(p, t)| *p == c && *t == at));
+                        if on(x.from) && on(x.to) {
+                            if let Some(tr) = seq.tracks_mut(kind).get_mut(at) {
+                                tr.transitions.push(x);
+                                tr.sort();
+                            }
+                        } else {
+                            self.report.warn(format!("{}: a mix could not be kept: its clips are not on one track", self.cur_track));
+                        }
+                    }
+                    self.transitions(node, true);
                 }
                 // a Shotcut track, or any plain MLT track: one playlist
                 "playlist" => {
                     if pid == "main_bin" {
                         continue;
                     }
-                    let hidden_picture = t.attribute("hide").is_some_and(|h| h == "video" || h == "both") && prop(node, "shotcut:video") != Some("1");
+                    let typed = prop(node, "shotcut:video") == Some("1") || prop(node, "shotcut:audio") == Some("1");
+                    // Shotcut's background track (the first one, a black producer) is not a timeline track (C3)
+                    if self.dialect == Dialect::Shotcut && !typed && (mlt == 0 || pid == "background") {
+                        continue;
+                    }
+                    let (hide_video, hide_audio) = hide_flags(t.attribute("hide"));
+                    let hidden_picture = hide_video && prop(node, "shotcut:video") != Some("1");
                     let kind = if prop(node, "shotcut:audio") == Some("1") || prop(node, "kdenlive:audio_track") == Some("1") || hidden_picture {
                         TrackKind::Audio
                     } else {
@@ -295,13 +361,21 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     };
                     let track_name = prop(node, "shotcut:name").filter(|n| !n.is_empty()).map(str::to_string);
                     let at = self.next_track(&mut seq, kind, &mut index, track_name);
+                    if let Some(tr) = seq.tracks_mut(kind).get_mut(at) {
+                        tr.locked = prop(node, "shotcut:lock") == Some("1");
+                        match kind {
+                            // a video track whose picture is hidden is switched off; an audio track whose sound is hidden is muted
+                            TrackKind::Video => tr.enabled = !hide_video,
+                            TrackKind::Audio => tr.muted = hide_audio && !hidden_picture,
+                        }
+                    }
                     self.playlist(node, &mut seq, kind, at);
                 }
                 // the black background track of both programs
                 _ => {}
             }
         }
-        self.transitions(tractor);
+        self.transitions(tractor, false);
         self.guides(tractor, &mut seq);
         self.groups(tractor, &mut seq);
         self.b.put_sequence(id, seq);
@@ -382,11 +456,20 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         if let (Some(name), Some(t)) = (name, seq.tracks_mut(kind).get_mut(at)) {
             t.name = name;
         }
+        let label = seq.tracks(kind).get(at).map(|t| t.name.clone()).unwrap_or_default();
+        self.cur_track = if kind == TrackKind::Video { format!("video track {} {label:?}", at + 1) } else { format!("audio track {} {label:?}", at + 1) };
         at
     }
 
     /// Lay the entries of a playlist on track `at` of `kind`.
     fn playlist(&mut self, playlist: Node<'a, 'd>, seq: &mut Sequence, kind: TrackKind, at: usize) {
+        let list = self.lay(playlist, kind);
+        self.put(list, seq, kind, at);
+    }
+
+    /// Read the entries of a playlist as clips, without placing them.
+    fn lay(&mut self, playlist: Node<'a, 'd>, kind: TrackKind) -> Vec<Laid> {
+        let mut out = Vec::new();
         let mut cursor: i64 = 0;
         for e in elements(playlist) {
             match e.tag_name().name() {
@@ -398,13 +481,26 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     self.entries += 1;
                     if self.entries > MAX_ENTRIES {
                         self.report.warn(format!("more than {MAX_ENTRIES} playlist entries: the rest was not imported"));
-                        return;
+                        return out;
                     }
                     let Some(pid) = e.attribute("producer") else { continue };
                     let Some(&prod) = self.ids.get(pid) else {
                         self.report.warn(format!("an entry refers to the missing producer {pid:?}"));
                         continue;
                     };
+                    if self.dialect != Dialect::Kdenlive && is_mix(prod) {
+                        // a clip transition: the neighbours are already shortened by its length, so it only
+                        // moves the cursor; turning it into a CFA4 transition is SC-5.2
+                        let first = self.frames_attr(e, "in").unwrap_or(0).max(0);
+                        let last = self.frames_attr(e, "out").or_else(|| self.frames_attr(prod, "out")).unwrap_or(first - 1);
+                        let frames = last.saturating_sub(first).saturating_add(1).max(0);
+                        self.report.warn_at(
+                            format!("{}, frame {cursor}", self.cur_track),
+                            format!("the {frames}-frame transition between two clips is not imported yet: the media under it is missing"),
+                        );
+                        cursor = cursor.saturating_add(frames);
+                        continue;
+                    }
                     let first = self.frames_attr(e, "in").unwrap_or(0).max(0);
                     let last = match self.frames_attr(e, "out") {
                         Some(o) => Some(o),
@@ -414,7 +510,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         self.report.warn(format!("the entry of {pid:?} has no usable in/out range"));
                         continue;
                     };
-                    let frames = last - first + 1;
+                    let frames = last.saturating_sub(first).saturating_add(1);
                     let start = cursor;
                     cursor = cursor.saturating_add(frames);
                     let Some((item, speed)) = self.media_of(pid, prod, kind, 0) else { continue };
@@ -425,21 +521,32 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         ti.speed = speed;
                     }
                     self.effects(e, prod, kind, &mut ti);
-                    let clip = ti.id;
-                    match self.b.place(seq, kind, at, ti) {
-                        None => self.report.warn("a clip past the supported track count was not imported"),
-                        Some(placed) => {
-                            if placed != at {
-                                self.report.warn("clips that overlap on one track (a mix) were placed on an extra track");
-                            }
-                            self.placed.push(Placed { mlt: self.cur_mlt, start, kind, track: placed, clip });
-                        }
-                    }
+                    out.push(Laid { ti, start, end: cursor });
                 }
                 // nested playlists are not mixes, only the entry and blank elements place clips
                 _ => {}
             }
         }
+        out
+    }
+
+    /// Place laid clips on track `at` (or the next free one); the track each clip got.
+    fn put(&mut self, list: Vec<Laid>, seq: &mut Sequence, kind: TrackKind, at: usize) -> Vec<(ClipId, usize)> {
+        let mut done = Vec::new();
+        for Laid { ti, start, .. } in list {
+            let clip = ti.id;
+            match self.b.place(seq, kind, at, ti) {
+                None => self.report.warn("a clip past the supported track count was not imported"),
+                Some(placed) => {
+                    if placed != at {
+                        self.report.warn("clips that overlap on one track (a mix) were placed on an extra track");
+                    }
+                    self.placed.push(Placed { mlt: self.cur_mlt, start, kind, track: placed, clip });
+                    done.push((clip, placed));
+                }
+            }
+        }
+        done
     }
 
     fn clip_name(&self, prod: Node<'a, 'd>, item: ItemId) -> String {
@@ -468,7 +575,8 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         }
         let service = prop(prod, "mlt_service").unwrap_or("").to_string();
         let resource = prop(prod, "resource").unwrap_or("").to_string();
-        let length = self.frames_attr(prod, "out").map(|o| o + 1).or_else(|| prop(prod, "length").and_then(|l| l.parse::<i64>().ok())).unwrap_or(0).max(0);
+        let length =
+            self.frames_attr(prod, "out").map(|o| o.saturating_add(1)).or_else(|| prop(prod, "length").and_then(|l| l.parse::<i64>().ok())).unwrap_or(0).max(0);
         let spec = MediaSpec { duration: Some(self.rate.tick_of(length)), ..Default::default() };
         match service.as_str() {
             "avformat" | "avformat-novalidate" | "qimage" | "pixbuf" | "" if !resource.is_empty() => {
@@ -543,10 +651,13 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 continue;
             }
             let service = prop(f, "kdenlive_id").or_else(|| prop(f, "shotcut:filter")).or_else(|| prop(f, "mlt_service")).unwrap_or("?");
-            if self.dialect == Dialect::Kdenlive && ((service == "volume" && self.volume(f, ti)) || self.table_effect(service, kind, ti)) {
+            if self.dialect == Dialect::Kdenlive
+                && ((service == "volume" && self.volume(f, ti)) || self.mapped_effect(service, f, kind, ti) || self.table_effect(service, kind, ti))
+            {
                 continue;
             }
-            self.report.warn(format!("the effect {service:?} is not imported yet"));
+            let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
+            self.report.warn_at(at, format!("the effect {service:?} is not imported yet"));
         }
     }
 
@@ -643,8 +754,9 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         (!out.is_empty()).then_some(out)
     }
 
-    /// Report the compositions and transitions of a sequence: none are mapped yet.
-    fn transitions(&mut self, tractor: Node<'a, 'd>) {
+    /// Report the compositions and transitions of a sequence that are not mapped. `mixes_done`: the
+    /// `luma` and `mix` transitions of a Kdenlive track were read by [`Self::kdenlive_mixes`].
+    fn transitions(&mut self, tractor: Node<'a, 'd>, mixes_done: bool) {
         for t in children(tractor, "transition") {
             if prop(t, "internal_added").is_some() || prop(t, "disable") == Some("1") {
                 continue;
@@ -653,8 +765,90 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             if matches!(service, "mix" | "qtblend" | "frei0r.cairoblend" | "movit.overlay" | "composite") && self.dialect != Dialect::Kdenlive {
                 continue;
             }
+            if mixes_done && matches!(prop(t, "mlt_service"), Some("luma" | "mix")) {
+                continue;
+            }
             self.report.warn(format!("the transition {service:?} is not imported yet"));
         }
+    }
+
+    /// The mixes (`luma` for the picture, `mix` for the sound) of a Kdenlive track tractor as CFA4
+    /// transitions. Kdenlive keeps the two clips of a mix overlapped, the first on the track's first
+    /// playlist and the second on the other (`reverse` swaps them); CFA4 keeps them one after the other
+    /// with the transition around the cut. Both clips are cut in the middle of the mix and the later
+    /// clip's source start moves with its start, so every frame of the mix shows the same source
+    /// frames as in Kdenlive (where the cut lies does not change the picture). A mix whose clips do not
+    /// have the expected geometry is reported and left as it is.
+    fn kdenlive_mixes(&mut self, tractor: Node<'a, 'd>, lists: &mut [Vec<Laid>], kind: TrackKind) -> Vec<Transition> {
+        let mut out = Vec::new();
+        for t in children(tractor, "transition") {
+            if prop(t, "internal_added").is_some() || prop(t, "disable") == Some("1") || !matches!(prop(t, "mlt_service"), Some("luma" | "mix")) {
+                continue;
+            }
+            if let Some(x) = self.one_mix(t, lists, kind) {
+                out.push(x);
+            }
+        }
+        out
+    }
+
+    fn one_mix(&mut self, t: Node<'a, 'd>, lists: &mut [Vec<Laid>], kind: TrackKind) -> Option<Transition> {
+        let (Some(m0), Some(m1)) = (self.frames_attr(t, "in"), self.frames_attr(t, "out")) else {
+            self.report.warn(format!("{}: a mix has no usable range and was not imported", self.cur_track));
+            return None;
+        };
+        let at = format!("{}, frame {m0}", self.cur_track);
+        if lists.len() < 2 || m1.saturating_sub(m0) < 2 {
+            self.report.warn_at(at, "a mix that is not between two playlists, or shorter than two frames, was not imported");
+            return None;
+        }
+        let swap = prop(t, "reverse") == Some("1");
+        let (oi, ii) = if swap { (1, 0) } else { (0, 1) };
+        // the clip of a playlist that the mix covers most
+        let pick = |list: &Vec<Laid>| -> Option<usize> {
+            let cover = |l: &Laid| l.end.min(m1).saturating_sub(l.start.max(m0));
+            list.iter().enumerate().filter(|(_, l)| cover(l) > 0).max_by_key(|(_, l)| cover(l)).map(|(i, _)| i)
+        };
+        let (Some(o), Some(i)) = (lists.get(oi).and_then(pick), lists.get(ii).and_then(pick)) else {
+            self.report.warn_at(at, "a mix has no clip on both of its sides and was not imported");
+            return None;
+        };
+        let (os, oe) = (lists[oi][o].start, lists[oi][o].end);
+        let (is, ie) = (lists[ii][i].start, lists[ii][i].end);
+        // the outgoing clip is there from before the mix to its end, the incoming one from its start on
+        if !(os <= is && is <= m0 && m1 <= oe && oe <= ie) {
+            self.report.warn_at(at, "a mix between clips that are not laid out like a Kdenlive mix was not imported");
+            return None;
+        }
+        let cut = m0 + (m1 - m0 + 1) / 2;
+        let cut_t = self.rate.tick_of(cut);
+        let (out_start, in_end) = (lists[oi][o].ti.start, lists[ii][i].ti.end());
+        if cut_t <= out_start || cut_t >= in_end {
+            self.report.warn_at(at, "a mix whose clips another mix already trimmed too short was not imported");
+            return None;
+        }
+        let (out_id, in_id) = (lists[oi][o].ti.id, lists[ii][i].ti.id);
+        lists[oi][o].ti.duration = cut_t - out_start;
+        let inc = &mut lists[ii][i].ti;
+        let moved = cut_t - inc.start;
+        inc.source_in += crate::common::scaled(moved, inc.speed);
+        inc.duration = in_end - cut_t;
+        inc.start = cut_t;
+        let audio = kind == TrackKind::Audio;
+        if prop(t, "mlt_service") == Some("luma") && prop(t, "resource").is_some_and(|r| !r.is_empty()) {
+            self.report.warn_at(at, "a luma wipe shape is not imported: the transition is a cross dissolve");
+        }
+        Some(Transition {
+            id: TransitionId(self.b.alloc()),
+            effect: transition_effect("dissolve", audio, self.report),
+            start: self.rate.tick_of(m0),
+            duration: self.rate.tick_of(m1 - m0),
+            from: Some(out_id),
+            to: Some(in_id),
+            align: TransitionAlign::CenterAtCut,
+            reverse: false,
+            interchange: Default::default(),
+        })
     }
 }
 
@@ -756,7 +950,9 @@ mod tests {
             remote_seen: HashSet::new(),
             entries: 0,
             cur_mlt: 0,
+            cur_track: String::new(),
             placed: Vec::new(),
+            dim: (1920.0, 1080.0),
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));
         assert_eq!(imp.frames("00:01:00.000"), Some(1798));

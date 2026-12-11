@@ -5733,3 +5733,100 @@
 	Refine Amount	Intensité d’affinage
 	Refine Detail	Détail d’affinage
 	Refine Radius	Rayon d’affinage
+# F10-C18: text warp and glow
+	Arc	Arc
+	Glow Blur	Flou de la lueur
+	Glow Opacity	Opacité de la lueur
+	Glow Size	Taille de la lueur
+	Perspective Distance	Distance de la perspective
+	Perspective Tilt	Inclinaison de la perspective
+	Perspective Turn	Rotation de la perspective
+	Text Warp	Déformation du texte
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Dossier Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapitres issus des marqueurs de chapitre de la séquence
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Réglage de la qualité
+	Lookahead	Lookahead
+	Unidirectional B-frames	Images B unidirectionnelles
+	High quality	Haute qualité
+	Ultra high quality	Qualité ultra haute
+	Headphone monitor	Écoute au casque
+	Monitor	Écoute
+	Speakers (stereo)	Haut-parleurs (stéréo)
+	Headphones (binaural)	Casque (binaural)
+	HRTF set (builtin or a .maudhrtf file)	Jeu HRTF (intégré ou fichier .maudhrtf)
+	Room	Salle
+	LFE level cut	Réduction du LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	De bas en haut
+	From Center	Depuis le centre
+	Invert Mask	Inverser le masque
+	Mask and Reveal	Masque et révélation
+	Mask with Layer	Masquer avec le calque
+	Reveal	Révélation
+	Reveal Progress	Progression de la révélation
+	Reveal Softness	Adoucissement de la révélation
+	Right to Left	De droite à gauche
+	Top to Bottom	De haut en bas
+	Expr	Expr.
+	Save Expression	Enregistrer l’expression
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(désactivé)
+	All mice	Toutes les souris
+	Calibrate left/right	Calibrer gauche/droite
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibrage : appuyez sur le bouton gauche puis sur le bouton droit de la souris choisie, puis sur Arrêter.
+	Evdev devices	Périphériques evdev
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev ne lit que les périphériques activés ici, et seulement quand une fenêtre CFA4 est active.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak n'a pas accès aux périphériques d'entrée : flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ou plus récent).
+	Left/right swap	Inversion gauche/droite
+	Middle-button emulation is on for this mouse.	L'émulation du bouton central est activée pour cette souris.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pas d'autorisation de lire ce périphérique : installez la règle udev de CFA4 (uaccess) et rebranchez-le.
+	Not swapped	Non inversé
+	Old single-device setting (read-only): {device}	Ancien réglage à périphérique unique (lecture seule) : {device}
+	Refresh devices	Actualiser les périphériques
+	Swapped	Inversé
+	Take over	Reprendre
+	The device list is not available.	La liste des périphériques n'est pas disponible.
+	The same device in another port? It was {device}.	Le même périphérique sur un autre port ? C'était {device}.
+	The two paths would give different roles.	Les deux voies donneraient des rôles différents.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ce périphérique se présente aussi comme un clavier et peut envoyer des frappes. CFA4 ne traite que les codes de bouton appris, mais l'autorisation système couvre tout le périphérique.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Deux souris branchées associent le même bouton Qt {code} ; dans une même fenêtre, leur copie Qt ne peut pas être distinguée.
+	keyboard interface	interface clavier
+	mouse	souris
+	unplugged	débranché
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Aucune image clé sous le pointeur
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Rien vers quoi sauter sous le pointeur
+	No effect under the pointer	Aucun effet sous le pointeur
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Aucun élément de projet sous le pointeur
+# F10-C18c: character animation
+	Animate	Animer
+	Backward	En arrière
+	Character Animation	Animation des caractères
+	Forward	En avant
+	Letters	Lettres
+	Lines	Lignes
+	Overlap	Chevauchement
+	Start Offset	Décalage initial
+	Start Opacity	Opacité initiale
+	Start Rotation	Rotation initiale
+	Start Scale	Échelle initiale
+	Words	Mots
+	Binaural stereo (for headphones)	Stéréo binaurale (pour casque)
+	Quick Clip	Clip rapide
+	QuickClip	Clip rapide
+	Open in Quick Clip	Ouvrir dans Clip rapide
+	Open in Quick Mode	Ouvrir en mode rapide
+	Open in Full Editor	Ouvrir dans l'éditeur complet
+	Drag video files here, or click Open	Faites glisser des fichiers vidéo ici ou cliquez sur Ouvrir
+	Cut at Playhead	Couper à la tête de lecture
+	Move Earlier	Déplacer avant
+	Move Later	Déplacer après
+	Check and Export…	Vérifier et exporter…
+	Comes in a later version of the quick mode	Disponible dans une version ultérieure du mode rapide
+	No problems found.	Aucun problème trouvé.
+	{count} problems marked on the timeline.	{count} problèmes signalés sur la timeline.
+	No quick clip yet	Pas encore de clip rapide
+	Move the playhead over a clip to cut it	Placez la tête de lecture sur un clip pour le couper
+	Some files were not imported: {errors}	Certains fichiers n'ont pas été importés : {errors}

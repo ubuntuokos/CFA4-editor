@@ -31,7 +31,7 @@ from cfa4_backlothub.errors import (  # noqa: E402
 from cfa4_backlothub.production import milestones as ms  # noqa: E402
 from cfa4_backlothub.production import organizations as orgs  # noqa: E402
 from cfa4_backlothub.production import service as svc  # noqa: E402
-from backlot_helpers import ME, OTHER  # noqa: E402
+from backlot_helpers import ME, OTHER, force_status  # noqa: E402
 from backlot_helpers import backlot_events as _backlot_events  # noqa: E402
 from backlot_helpers import count as _count  # noqa: E402
 from backlot_helpers import params as _params  # noqa: E402
@@ -168,7 +168,7 @@ def test_link_unlink_and_the_retire_rules(engine: Engine) -> None:
     assert ev["action"] == "production.organization.linked" and ev["scope"] == {"production_id": str(pid)}
     with pytest.raises(OrganizationInUse, match="FILM-1"):
         orgs.update_organization(engine, oid, 1, {"retired": True}, ME)
-    svc.set_status(engine, pid, "closed", None, ME)  # a closed production no longer needs it
+    force_status(engine, pid, "closed")  # a closed production no longer needs it
     retired = orgs.update_organization(engine, oid, 1, {"retired": True}, ME)
     assert retired["retired"] and retired["retired_at"] is not None
     assert orgs.list_organizations(engine) == [] and len(orgs.list_organizations(engine, include_retired=True)) == 1

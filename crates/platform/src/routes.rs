@@ -1,6 +1,6 @@
 //! The compute router's decisions for this crate (ADR 0004, phase 1): which hardware video decoder
-//! [`crate::register`] puts in front of CFA4's own decoders, and whether the NVENC export encoder
-//! may act.
+//! [`crate::register`] puts in front of CFA4's own decoders, whether the NVENC export encoder
+//! may act, and which GPU the compositor runs on (the `display` family, CFA4-ACCEL-G5-IV1-001).
 //!
 //! The order comes from the routing table (`cfa4_route::Table`, the shipped `routing.toml` with the
 //! user's `~/.config/cfa4/routing.toml` on top) and the `/sys` device probe. The shipped order is
@@ -16,7 +16,7 @@
 use std::path::Path;
 use std::sync::{Arc, OnceLock};
 
-use cfa4_route::{Backend, BackendId, Chain, Decision, Device, DeviceKind, Error, Family, Inventory, Preference, Preferences, Router, Table, Task};
+use cfa4_route::{Backend, BackendId, Chain, Decision, Device, DeviceKind, Error, Family, Inventory, Preference, Preferences, Router, Table, Task, Vendor};
 
 /// The task the hardware decoder registration routes (H.264 and HEVC streams).
 pub const DECODE_TASK: &str = "video.decode";
@@ -25,6 +25,8 @@ pub const ENCODE_TASK: &str = "video.encode.h264";
 /// The task the hardware H.265 export encoder routes (Export ▸ H.265 is offered where it routes to
 /// a hardware encoder: CFA4 has no software HEVC encoder).
 pub const ENCODE_HEVC_TASK: &str = "video.encode.hevc";
+/// The task the GPU compositor (preview and export rendering) routes: the `display` family.
+pub const DISPLAY_TASK: &str = "display.composite";
 
 /// A driver probe: `Ok(description)` when the backend works here, `Err(why)` otherwise.
 pub type Probe = Box<dyn Fn() -> Result<String, String> + Send + Sync>;
@@ -139,6 +141,8 @@ pub struct Routes {
     pub encode: TaskRoute,
     /// The H.265 encoder: `nvenc` where the format can be offered.
     pub encode_hevc: TaskRoute,
+    /// The compositor: `wgpu` on a GPU of this machine, or `cpu-compositor`.
+    pub display: TaskRoute,
 }
 
 impl Routes {
@@ -152,6 +156,11 @@ impl Routes {
 
     pub fn hevc_encoder(&self) -> &str {
         self.encode_hevc.backend()
+    }
+
+    /// The compositor: `wgpu`, `cpu-compositor`, or `none`.
+    pub fn compositor(&self) -> &str {
+        self.display.backend()
     }
 }
 
@@ -173,11 +182,17 @@ pub fn route(table: Table, inventory: Inventory, probes: Probes) -> Result<Route
     // proprietary driver is here is all the route needs
     router.register(Arc::new(Hardware { id: id("nvenc")?, family: Family::CodecEncode, select: nvidia_proprietary, probe: Box::new(|| Ok("NVENC".into())) }));
     router.register(Arc::new(Software(id("software")?)));
+    // The compositor: wgpu runs on any GPU render node of the machine (the adapter itself is opened,
+    // and a software rasteriser refused, by `cfa4-gpu` when the first frame is rendered; the router
+    // only decides), the CPU compositor is the reference renderer.
+    router.register(Arc::new(Hardware { id: id("wgpu")?, family: Family::Display, select: any_gpu, probe: Box::new(|| Ok("wgpu".into())) }));
+    router.register(Arc::new(Software(id("cpu-compositor")?)));
 
     Ok(Routes {
         decode: TaskRoute::of(&router, &Task::new(DECODE_TASK, Family::CodecDecode)?),
         encode: TaskRoute::of(&router, &Task::new(ENCODE_TASK, Family::CodecEncode)?),
         encode_hevc: TaskRoute::of(&router, &Task::new(ENCODE_HEVC_TASK, Family::CodecEncode)?),
+        display: TaskRoute::of(&router, &Task::new(DISPLAY_TASK, Family::Display)?),
     })
 }
 
@@ -234,7 +249,7 @@ pub fn current() -> Option<&'static Routes> {
             let routes = table().and_then(|t| route(t, inventory, real_probes()));
             match routes {
                 Ok(r) => {
-                    for t in [&r.decode, &r.encode, &r.encode_hevc] {
+                    for t in [&r.decode, &r.encode, &r.encode_hevc, &r.display] {
                         log::info!("route {}: {} on {}", t.chain.task, t.backend(), t.device());
                         for x in &t.chain.declined {
                             log::info!("route {}: passed over {} ({:?})", t.chain.task, x.backend, x.reason);
@@ -260,6 +275,56 @@ pub fn nvenc_allowed() -> Result<(), String> {
         Some(r) if r.encoder() == "nvenc" => Ok(()),
         Some(r) => Err(format!("the compute router chose {} for H.264 encoding (NVENC: {})", r.encoder(), r.encode.why_not("nvenc"))),
     }
+}
+
+/// Whether the router lets the GPU compositor act (`Err` says why not): the `display` task routes
+/// to `wgpu` on a GPU of this machine. Without routes the compositor decides alone, as before.
+pub fn gpu_compositor_allowed() -> Result<(), String> {
+    match current() {
+        None => Ok(()),
+        Some(r) if r.compositor() == "wgpu" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for compositing (wgpu: {})", r.compositor(), r.display.why_not("wgpu"))),
+    }
+}
+
+/// What a wgpu adapter is, as far as matching it to a router device needs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AdapterId {
+    /// PCI vendor id (0 where the adapter has none).
+    pub vendor: u32,
+    /// PCI device id.
+    pub device: u32,
+    /// A software rasteriser (llvmpipe, lavapipe, SwiftShader): never a hardware GPU of the inventory.
+    pub software: bool,
+}
+
+/// The index of the adapter that is `device` of the inventory: the same PCI vendor and, where the
+/// inventory knows it, the same PCI device id; software rasterisers never match. Of several equal
+/// matches (two identical cards) the first, in the order of both lists.
+pub fn match_adapter(adapters: &[AdapterId], device: &Device) -> Option<usize> {
+    adapters.iter().position(|a| {
+        !a.software
+            && u16::try_from(a.vendor).is_ok_and(|v| Vendor::from_pci(v) == device.vendor && device.vendor != Vendor::Other)
+            && device.pci_device.is_none_or(|d| u32::from(d) == a.device)
+    })
+}
+
+/// The adapter of the `display` route's device (`None` unless the compositor routes to `wgpu`), for
+/// `cfa4_gpu::register_adapter_selector`.
+pub fn display_adapter(adapters: &[AdapterId]) -> Option<usize> {
+    let r = current()?;
+    if r.compositor() != "wgpu" {
+        return None;
+    }
+    let device = r.display.decision.as_ref()?.device.as_str().to_string();
+    let inventory = cfa4_route::report::snapshot().inventory?;
+    let found = inventory.devices().iter().find(|d| d.id.as_str() == device)?;
+    let index = match_adapter(adapters, found);
+    match index {
+        Some(i) => log::info!("GPU compositor follows the route onto {} (adapter {i})", found.name),
+        None => log::info!("GPU compositor: no adapter matches route device {}; using the default adapter", found.name),
+    }
+    index
 }
 
 #[cfg(test)]
@@ -378,11 +443,69 @@ mod tests {
     }
 
     #[test]
+    fn the_compositor_routes_to_wgpu_on_any_gpu_and_to_the_cpu_without_one() {
+        for (vendor, driver) in [(Vendor::Nvidia, "nvidia"), (Vendor::Amd, "amdgpu"), (Vendor::Intel, "xe"), (Vendor::Nvidia, "nouveau")] {
+            let (r, _) = routes(Inventory::new([gpu("renderd128", vendor, driver)]), Err("no nvdec"), Err("no libva"));
+            assert_eq!((r.compositor(), r.display.device()), ("wgpu", "gpu:renderd128"), "{driver}");
+            assert_eq!(chain(&r.display.chain), vec!["wgpu", "cpu-compositor"], "{driver}");
+        }
+        // a hybrid laptop: the first GPU of the inventory
+        let hybrid = Inventory::new([gpu("renderd128", Vendor::Intel, "i915"), gpu("renderd129", Vendor::Nvidia, "nvidia")]);
+        let (r, _) = routes(hybrid, Ok("NVDEC"), Ok("VA-API"));
+        assert_eq!((r.compositor(), r.display.device()), ("wgpu", "gpu:renderd128"));
+        // no render node (a virtual machine, a container): only a software rasteriser could answer,
+        // and the CPU compositor is the better one (#632)
+        let (r, _) = routes(Inventory::default(), Ok("NVDEC"), Ok("VA-API"));
+        assert_eq!((r.compositor(), r.display.device()), ("cpu-compositor", "cpu"));
+        assert_eq!(r.display.why_not("wgpu"), format!("{:?}", Reason::NoDevice));
+    }
+
+    #[test]
+    fn a_user_table_can_send_the_compositor_to_the_cpu() {
+        let user = Table::parse("[compute.default]\ndisplay = [\"cpu-compositor\"]\n").unwrap();
+        let inv = Inventory::new([gpu("renderd128", Vendor::Nvidia, "nvidia")]);
+        let r = route(Table::builtin().unwrap().merged(user), inv, probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0)))).unwrap();
+        assert_eq!(r.compositor(), "cpu-compositor");
+        assert_eq!(r.decoder(), "nvdec", "the other families are not touched");
+    }
+
+    fn adapter(vendor: u32, device: u32, software: bool) -> AdapterId {
+        AdapterId { vendor, device, software }
+    }
+
+    fn with_pci(mut d: Device, pci: u16) -> Device {
+        d.pci_device = Some(pci);
+        d
+    }
+
+    #[test]
+    fn adapters_match_the_route_device_by_pci_ids_and_never_by_software_rasterisers() {
+        let nvidia = with_pci(gpu("renderd129", Vendor::Nvidia, "nvidia"), 0x24b0);
+        let adapters = [adapter(0x10005, 0, true), adapter(0x8086, 0x7d55, false), adapter(0x10de, 0x2504, false), adapter(0x10de, 0x24b0, false)];
+        assert_eq!(match_adapter(&adapters, &nvidia), Some(3), "the A1000 and the A4000 are told apart by the device id");
+        assert_eq!(match_adapter(&adapters, &with_pci(gpu("renderd128", Vendor::Intel, "i915"), 0x7d55)), Some(1));
+        // the inventory has no device id: the first adapter of the vendor
+        assert_eq!(match_adapter(&adapters, &gpu("renderd129", Vendor::Nvidia, "nvidia")), Some(2));
+        // no such GPU among the adapters, or nothing but software rasterisers
+        assert_eq!(match_adapter(&adapters, &gpu("renderd130", Vendor::Amd, "amdgpu")), None);
+        assert_eq!(match_adapter(&[adapter(0x10005, 0, true)], &gpu("renderd128", Vendor::Amd, "amdgpu")), None);
+        // a software adapter that reports a real vendor id is still refused
+        assert_eq!(match_adapter(&[adapter(0x10de, 0x1, true)], &gpu("renderd128", Vendor::Nvidia, "nvidia")), None);
+        // an unknown vendor never matches (Other == Other would pick any odd adapter)
+        assert_eq!(match_adapter(&[adapter(0x1af4, 0, false)], &gpu("renderd128", Vendor::Other, "virtio_gpu")), None);
+        // hostile ids: a vendor id that is no PCI id does not match
+        assert_eq!(match_adapter(&[adapter(u32::MAX, 0, false)], &nvidia), None);
+        assert_eq!(match_adapter(&[], &nvidia), None);
+    }
+
+    #[test]
     fn the_real_machine_routes_without_panicking() {
         // whatever this machine has, there is a decision and the software path closes both chains
         if let Some(r) = current() {
             assert_eq!(r.decode.chain.routes.last().map(|x| x.backend.as_str()), Some("software"));
             assert!(["nvenc", "software"].contains(&r.hevc_encoder()));
+            assert!(["wgpu", "cpu-compositor"].contains(&r.compositor()));
+            assert_eq!(r.display.chain.routes.last().map(|x| x.backend.as_str()), Some("cpu-compositor"));
             assert_eq!(r.encode.chain.routes.last().map(|x| x.backend.as_str()), Some("software"));
         }
         let _ = nvenc_allowed();

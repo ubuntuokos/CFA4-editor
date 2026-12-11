@@ -11,7 +11,11 @@
 //! [`Discovery::problems`].
 //!
 //! [`midi_in::MidiReader`] reads the MIDI controllers, [`hid_in::HidReader`] a jog/shuttle
-//! device. Feedback comes in a later step.
+//! device. Feedback comes in a later step. [`pointer_in::PointerDecoder`] decodes a generic evdev
+//! mouse node's buttons (CFA4-CONTROL-SURFACE-GESTURE-001 MG7); [`pointer_scan::scan`] lists those
+//! nodes from sysfs without opening them, and [`pointer_reader::PointerReader`] reads a node the
+//! user switched on. [`pointer_desktop`] reads the desktop's left-handed and middle-emulation
+//! settings for those nodes (MG7 E5).
 
 pub mod hid;
 pub mod hid_in;
@@ -19,6 +23,10 @@ pub mod hid_watch;
 pub mod lane;
 pub mod midi;
 pub mod midi_in;
+pub mod pointer_desktop;
+pub mod pointer_in;
+pub mod pointer_reader;
+pub mod pointer_scan;
 pub mod supervisor;
 
 use cfa4_surface_model::{DeviceId, DeviceState, SurfaceProtocol};

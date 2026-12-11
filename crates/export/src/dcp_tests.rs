@@ -65,7 +65,11 @@ fn rates_containers_and_names() {
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(30000, 1001)), r(30, 1));
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(60000, 1001)), r(60, 1));
     assert_eq!(dcp_rate(DcpResolution::TwoK, r(50, 1)), r(50, 1));
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(120, 1)), r(120, 1), "ST 428-11 AFR level 9");
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(97, 1)), r(96, 1));
+    assert_eq!(dcp_rate(DcpResolution::TwoK, r(110, 1)), r(100, 1), "the lower one on a tie");
     assert_eq!(dcp_rate(DcpResolution::FourK, r(60, 1)), r(30, 1));
+    assert_eq!(dcp_rate(DcpResolution::FourK, r(120, 1)), r(30, 1), "no 4K high frame rate in ST 428-11");
     assert_eq!(dcp_rate(DcpResolution::FourK, r(0, 0)), r(24, 1), "a broken rate falls back to the default (24)");
     for res in DcpResolution::ALL {
         assert_eq!(DcpResolution::from_name(res.id()), Some(res));
@@ -341,7 +345,7 @@ fn two_k_flat_package() {
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
     assert_eq!((r.path.as_str(), r.frames), (dir.as_str(), 10));
-    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 5, "{:?}", r.extra_files);
     let total: u64 = r.extra_files.iter().map(|f| std::fs::metadata(f).unwrap().len()).sum();
     assert_eq!(r.bytes, total);
 
@@ -472,7 +476,7 @@ fn two_k_flat_package() {
         let name = Path::new(f).file_name().unwrap().to_string_lossy();
         assert!(am.contains(&format!("<Path>{name}</Path>")), "{name}");
     }
-    assert!(Path::new(&dir).join("VOLINDEX.xml").exists());
+    assert!(!Path::new(&dir).join("VOLINDEX.xml").exists(), "ST 429-9:2014 8: the volume index is not used");
     if Command::new("xmllint").arg("--version").output().is_ok() {
         for f in [&cpl_path, &pkl_path, &Path::new(&dir).join("ASSETMAP.xml").to_string_lossy().to_string()] {
             let out = Command::new("xmllint").args(["--noout", f]).output().unwrap();
@@ -529,7 +533,7 @@ fn four_k_scope_without_sound() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 5, "no sound file: {:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 4, "no sound file: {:?}", r.extra_files);
     let pic = std::fs::read(file(&dir, "j2c_")).unwrap();
     let mxf = cfa4_mxf::open(&pic).unwrap();
     assert_eq!(mxf.tracks[0].edit_rate, cfa4_mxf::Rational::new(24, 1));
@@ -566,7 +570,7 @@ fn sink_receives_every_file() {
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
     let got = got.lock().unwrap();
-    assert_eq!(got.len(), 6);
+    assert_eq!(got.len(), 5);
     assert!(got.iter().all(|(p, n)| p.starts_with("pkg") && *n > 0));
     assert_eq!(r.bytes, got.iter().map(|(_, n)| *n as u64).sum::<u64>());
     assert!(!Path::new("pkg").exists(), "nothing written to disk");
@@ -706,7 +710,7 @@ fn immersive_bed_package() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 7, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
     let (iab, pcm) = check_immersive_package(&dir, 6, 1920);
     let mi = cfa4_mxf::open(&iab).unwrap();
     for i in 0..6 {
@@ -1125,7 +1129,7 @@ fn subtitles_in_a_timed_text_track_file() {
         ..Default::default()
     };
     let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
-    assert_eq!(r.extra_files.len(), 7, "{:?}", r.extra_files);
+    assert_eq!(r.extra_files.len(), 6, "{:?}", r.extra_files);
     let sub_path = file(&dir, "sub_");
     let sub = std::fs::read(&sub_path).unwrap();
     assert!(cfa4_mxf::is_timed_text(&sub));
@@ -1284,5 +1288,107 @@ fn subtitle_depth_of_a_stereoscopic_package() {
         assert!(xml.contains(&format!("xmlns=\"{namespace}\"")), "{xml}");
         assert_eq!(xml.contains("Zposition=\"-1.5\""), depth.is_some(), "{xml}");
         assert_eq!(cfa4_captions::dcst::parse_reel(&xml).unwrap().document.cues.len(), 1);
+    }
+}
+
+/// SD-05 (ST 428-10, ST 429-12): closed caption / closed subtitle in their own track file with
+/// the CPL's `ClosedCaption` / `ClosedSubtitle` element (ST 429-12 namespace) and a language;
+/// the open subtitles stay out unless asked for.
+#[test]
+fn closed_text_in_its_own_track_file() {
+    assert!(ExportSettings { format: Format::Dcp, dcp_closed_text: "braille".into(), ..Default::default() }.validate().is_err());
+    assert!(ExportSettings { format: Format::Dcp, dcp_closed_text: "caption".into(), ..Default::default() }.validate().is_err(), "needs a language");
+    for (kind, element) in [("caption", "ClosedCaption"), ("subtitle", "ClosedSubtitle")] {
+        let (p, seq, m) = project_with_captions();
+        let dir = tmp(&format!("closed-{kind}"));
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(10))),
+            dcp_language: "en-US".into(),
+            dcp_subtitle_language: "hu-HU".into(),
+            dcp_closed_text: kind.into(),
+            ..Default::default()
+        };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(r.extra_files.len(), 6, "{:?}: picture, sound, closed text, CPL, PKL, ASSETMAP (no VOLINDEX by default, SD-09)", r.extra_files);
+        assert!(std::fs::read_dir(&dir).unwrap().all(|e| !e.unwrap().file_name().to_string_lossy().starts_with("sub_")), "no open subtitles");
+        let cc = std::fs::read(file(&dir, "cc_")).unwrap();
+        let tt = cfa4_mxf::open_timed_text(&cc).unwrap();
+        assert!(tt.warnings.is_empty(), "{:?}", tt.warnings);
+        assert!(tt.resources.is_empty(), "no font in a closed text track file");
+        let xml = String::from_utf8(tt.read_document(&cc).unwrap()).unwrap();
+        let reel = cfa4_captions::dcst::parse_reel(&xml).unwrap();
+        assert_eq!(reel.language.as_deref(), Some("hu-HU"));
+        assert_eq!(reel.document.cues.len(), 2, "the third cue starts after the range");
+        assert!(xml.contains("Vposition=\"20\"") && xml.contains("Vposition=\"10\""), "{xml}");
+        let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+        assert!(cpl.contains(&format!("<tt:{element} xmlns:tt=\"http://www.smpte-ra.org/schemas/429-12/2008/TT\">")), "{cpl}");
+        assert!(!cpl.contains("<MainSubtitle>"), "{cpl}");
+    }
+}
+
+/// SD-09 (ST 429-9:2014 §8): no `VOLINDEX.xml` by default; `dcp_volindex` writes the legacy one
+/// (single volume, index 1) for older servers.
+#[test]
+fn volume_index_is_a_switch() {
+    let (p, seq, m) = project();
+    for (on, name) in [(false, "volindex-off"), (true, "volindex-on")] {
+        let dir = tmp(name);
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(25, 1).tick_of(3))),
+            dcp_volindex: on,
+            ..Default::default()
+        };
+        let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let vol = Path::new(&dir).join("VOLINDEX.xml");
+        assert_eq!(vol.exists(), on, "{name}");
+        assert_eq!(r.extra_files.iter().any(|f| f.ends_with("VOLINDEX.xml")), on, "{:?}", r.extra_files);
+        if on {
+            let x = std::fs::read_to_string(&vol).unwrap();
+            assert!(x.contains("<Index>1</Index>"), "{x}");
+        }
+        let am = std::fs::read_to_string(Path::new(&dir).join("ASSETMAP.xml")).unwrap();
+        assert!(am.contains("<VolumeCount>1</VolumeCount>"), "{am}");
+    }
+}
+
+/// SD-08 (ST 428-11:2013): 2K high frame rates 96, 100 and 120 fps export with the audio edit
+/// units of table 2 (500, 480 and 400 samples at 48 kHz) and the per-image DCI cap scaled to the
+/// rate; the picture and sound track files carry the rate as their edit rate.
+#[test]
+fn high_frame_rates_96_100_120() {
+    let (p, seq, m) = project();
+    for (fps, spu) in [(96i64, 500usize), (100, 480), (120, 400)] {
+        let dir = tmp(&format!("hfr-{fps}"));
+        let r = FrameRate::new(fps, 1);
+        let s = ExportSettings {
+            format: Format::Dcp,
+            path: dir.clone(),
+            frame_rate: Some(r),
+            range: Some(TimeRange::new(Tick::ZERO, r.tick_of(6))),
+            ..Default::default()
+        };
+        let res = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        assert_eq!(res.frames, 6, "{fps}");
+        let pic = std::fs::read(file(&dir, "j2c_")).unwrap();
+        let mxf = cfa4_mxf::open(&pic).unwrap();
+        assert!(mxf.warnings.is_empty(), "{:?}", mxf.warnings);
+        assert_eq!(mxf.tracks[0].edit_rate, cfa4_mxf::Rational::new(fps as i32, 1), "{fps}");
+        assert_eq!(mxf.tracks[0].samples.len(), 6);
+        for i in 0..6 {
+            let len = mxf.read_sample(&pic, 0, i).unwrap().len();
+            assert!(len <= 250_000_000 / 8 / fps as usize, "{fps}: frame {i} has {len} bytes");
+        }
+        let snd = std::fs::read(file(&dir, "pcm_")).unwrap();
+        let sm = cfa4_mxf::open(&snd).unwrap();
+        assert_eq!(sm.tracks[0].edit_rate, cfa4_mxf::Rational::new(fps as i32, 1), "{fps}");
+        // table 2: the audio samples per edit unit
+        assert_eq!(sm.tracks[0].duration, Some(6), "{fps}");
+        assert_eq!(sm.tracks[0].stored_sample_frames(), (6 * spu) as u64, "{fps}: {spu} samples per edit unit");
+        let cpl = std::fs::read_to_string(file(&dir, "cpl_")).unwrap();
+        assert!(cpl.contains(&format!("<EditRate>{fps} 1</EditRate>")), "{cpl}");
     }
 }

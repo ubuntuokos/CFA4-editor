@@ -31,6 +31,7 @@ cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-model3d = { workspace = true }
 cfa4-recipe = { workspace = true }
+cfa4-style = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
 cfa4-scopes = { workspace = true }
@@ -63,6 +64,7 @@ cfa4-tcsync = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-sandbox = { workspace = true }
 cfa4-vdb = { workspace = true }
+cfa4-cfx = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

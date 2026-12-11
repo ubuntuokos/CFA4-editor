@@ -29,7 +29,7 @@ Magyar nyelv prioritású, helyi fordítási szolgáltatás a CFA4 közös infra
 
 | Függőség | Állapot (2026-11-27) | Hatás |
 |---|---|---|
-| AI-F1: `cfa4-ai-models`, `cfa4-ai-jobs` (ADR 0008) | `cfa4-ai-models` **megvan** a `CFA4-AI_modules` tárolóban (MM-F1…F3 első része, 2026-12-07); `cfa4-ai-jobs` **nincs meg** | A Model Manager-integráció (P1.4) és AC-06 erre vár; előtte csak interfész, job-típus, TM-séma |
+| AI-réteg: `CFA4-AI_modules` tároló (ADR 0008; modellnyilvántartás: `cfa4-ai-models`, MM-F1…F3 első része) | **megvan**; önálló `cfa4-ai-jobs` crate **nincs és nem függőség** (helyesbítve 2026-12-07, István) | A HTE a feladatait a közös `cfa4-tasks` sorba adja fel, a modellkezelést az AI_modules `cfa4-ai-models`-éből veszi; a Model Manager-integráció (P1.4) és AC-06 a `cfa4-ai-models` állapotától (MM-F2/F3) függ; előtte csak interfész, job-típus, TM-séma |
 | `cfa4-store` `ai` séma (`ai.model`, `ai.license_acceptance`) | megvan | A licencadatok forrása |
 | `cfa4-tasks` + ACS | megvan / terv | Sor, prioritás, erőforrás, megszakítás, becslés |
 | `cfa4-route` / ADR 0004 | megvan | Gyártófüggetlen CPU/GPU-választás |
@@ -131,7 +131,7 @@ AC-01 a HTE a CFA4 része, nem külön alkalmazás · AC-02 Rust backend + Qt6 U
 | Fázis | Tartalom | Kapu |
 |---|---|---|
 | **P0 – Előkészítés** | Licenc- és formátumellenőrzés a repók licencfájljaiból; runtime-mérés (CTranslate2/ONNX/candle/worker) a referenciagépen; port-vs-keep indoklás; HU→EN és nyelvfelismerő jelölt; korpusz-licenc; glossary-seed eredete; a projekthatár rögzítése (D3) | Jelentés jóváhagyva; D1–D5 eldőlt |
-| P1 – Mag | Interfész, parancsok, Orchestrator, adapter-architektúra, `tasks`-integráció, TM-séma váz; Model Manager-integráció **AI-F1 után** | Modellfüggetlen mag validált |
+| P1 – Mag | Interfész, parancsok, Orchestrator, adapter-architektúra, `tasks`-integráció, TM-séma váz; Model Manager-integráció **az AI_modules `cfa4-ai-models` (MM-F2/F3) után** | Modellfüggetlen mag validált |
 | P2 – Modellek (első kapu) | Marian EN→HU, M2M100, HU→EN, nyelvfelismerő; licencstátusz; benchmark | Működő, validált motorok (AC-04/05/05b/14) |
 | P3 – TM | `hte` séma + migrációk (up/down), match-típusok, projekt/globális hatókör, jóváhagyás, history, TMX | Jóváhagyott fordítások újrahasznosítása |
 | P4 – Terminológia | Glossary, szabályok, projekt/globális, import/export (TBX/CSV), alap-szószedet eredettel | Integrált terminológia |
@@ -144,7 +144,7 @@ AC-01 a HTE a CFA4 része, nem külön alkalmazás · AC-02 Rust backend + Qt6 U
 
 | Kockázat | Kezelés |
 |---|---|
-| AI-F1 késik | P1 interfész/TM-vel indul; Model Manager-integráció később |
+| AI_modules `cfa4-ai-models` késik | P1 interfész/TM-vel indul; Model Manager-integráció később |
 | Modelllicenc/formátum nem megfelelő | P0 vizsgálat; nincs csendes helyettesítés, dokumentálni |
 | Runtime lassítja a CFA4-et | külön folyamat, mérés a referenciagépen (AC-26) |
 | Nagy modell lassú / VRAM-hiány | ACS-becslés, CPU-út vagy kisebb modell, felhasználói döntés |

@@ -73,10 +73,11 @@ newest. Layout version 2 (little-endian), magic `CFA4RNG2`:
 | 44 | 4 | `audio_len` bytes (0 = none) |
 | 48 / 50 | 2 each | audio channels / audio format code (1 = s32) |
 | 52 | 4 | flags: bit 0 interlaced, bit 1 bottom field first |
-| 56..64 | 8 | reserved |
-| slot 64 | picture | then the audio block |
+| 56 | 4 | `anc_len` (ancillary block bytes, 0 = none; additive, F1a.3) |
+| 60..64 | 4 | reserved |
+| slot 64 | picture | then the audio block, then the ancillary block |
 
-Slots are `64 +` the picture bytes of the ring's format `+` the audio bytes the ring was created
+Slots are `64 +` the picture bytes of the ring's format `+` the audio bytes `+` the ancillary data bytes (`create_full`, at most `MAX_ANC` per frame; the block is opaque here, `cfa4-anc` encodes it; F1a.3) the ring was created
 for (`create_format`), 3 slots, at most 1 GiB. The writer marks a slot (`seq = 0`), writes
 picture and audio, the slot header, then `latest`; a reader that sees a different `seq` after
 reading drops the frame (never a torn one). Never crash: a version 1 file (`CFA4LIV1`) is the

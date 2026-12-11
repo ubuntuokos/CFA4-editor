@@ -5731,3 +5731,100 @@ export.summary	Low	ниско
 	Refine Amount	Количество прецизиране
 	Refine Detail	Детайл на прецизирането
 	Refine Radius	Радиус на прецизирането
+# F10-C18: text warp and glow
+	Arc	Дъга
+	Glow Blur	Размазване на сиянието
+	Glow Opacity	Непрозрачност на сиянието
+	Glow Size	Размер на сиянието
+	Perspective Distance	Разстояние на перспективата
+	Perspective Tilt	Наклон на перспективата
+	Perspective Turn	Завъртане на перспективата
+	Text Warp	Изкривяване на текста
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Папка Blu-ray (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, глави от маркерите за глави на последователността
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Настройка на качеството
+	Lookahead	Предварителен преглед на кадрите
+	Unidirectional B-frames	Еднопосочни B-кадри
+	High quality	Високо качество
+	Ultra high quality	Ултрависоко качество
+	Headphone monitor	Мониторинг със слушалки
+	Monitor	Мониторинг
+	Speakers (stereo)	Колони (стерео)
+	Headphones (binaural)	Слушалки (бинаурално)
+	HRTF set (builtin or a .maudhrtf file)	HRTF набор (вграден или файл .maudhrtf)
+	Room	Помещение
+	LFE level cut	Намаляване на LFE
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Отдолу нагоре
+	From Center	От центъра
+	Invert Mask	Инвертиране на маската
+	Mask and Reveal	Маска и разкриване
+	Mask with Layer	Маскиране със слоя
+	Reveal	Разкриване
+	Reveal Progress	Напредък на разкриването
+	Reveal Softness	Мекота на разкриването
+	Right to Left	Отдясно наляво
+	Top to Bottom	Отгоре надолу
+	Expr	Израз
+	Save Expression	Запазване на израз
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(изкл.)
+	All mice	Всички мишки
+	Calibrate left/right	Калибриране ляво/дясно
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибриране: натиснете левия, после десния бутон на избраната мишка, след това Стоп.
+	Evdev devices	Evdev устройства
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чете само включените тук устройства и само докато прозорец на CFA4 е активен.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak няма достъп до входните устройства: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или по-нов).
+	Left/right swap	Размяна ляво/дясно
+	Middle-button emulation is on for this mouse.	Емулацията на средния бутон е включена за тази мишка.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Няма разрешение за четене на устройството: инсталирайте udev правилото на CFA4 (uaccess) и го включете отново.
+	Not swapped	Без размяна
+	Old single-device setting (read-only): {device}	Стара настройка за едно устройство (само за четене): {device}
+	Refresh devices	Обновяване на устройствата
+	Swapped	Разменени
+	Take over	Поемане
+	The device list is not available.	Списъкът с устройства не е достъпен.
+	The same device in another port? It was {device}.	Същото устройство на друг порт? Беше {device}.
+	The two paths would give different roles.	Двата пътя биха дали различни роли.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Това устройство се представя и като клавиатура и може да изпраща натискания на клавиши. CFA4 обработва само научените кодове на бутони, но системното разрешение важи за цялото устройство.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Две свързани мишки сдвояват един и същ Qt бутон {code}; в един прозорец Qt копието им не може да се различи.
+	keyboard interface	клавиатурен интерфейс
+	mouse	мишка
+	unplugged	изключено
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Няма ключов кадър под показалеца
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Няма към какво да се премине под показалеца
+	No effect under the pointer	Няма ефект под показалеца
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Няма елемент на проекта под показалеца
+# F10-C18c: character animation
+	Animate	Анимиране
+	Backward	Назад
+	Character Animation	Анимация на символи
+	Forward	Напред
+	Letters	Букви
+	Lines	Редове
+	Overlap	Припокриване
+	Start Offset	Начално отместване
+	Start Opacity	Начална непрозрачност
+	Start Rotation	Начално завъртане
+	Start Scale	Начален мащаб
+	Words	Думи
+	Binaural stereo (for headphones)	Бинаурално стерео (за слушалки)
+	Quick Clip	Бърз клип
+	QuickClip	Бърз клип
+	Open in Quick Clip	Отваряне в Бърз клип
+	Open in Quick Mode	Отваряне в бърз режим
+	Open in Full Editor	Отваряне в пълния редактор
+	Drag video files here, or click Open	Плъзнете видеофайлове тук или щракнете върху Отваряне
+	Cut at Playhead	Срязване при главата за възпроизвеждане
+	Move Earlier	Преместване по-рано
+	Move Later	Преместване по-късно
+	Check and Export…	Проверка и експортиране…
+	Comes in a later version of the quick mode	Предстои в по-късна версия на бързия режим
+	No problems found.	Не са открити проблеми.
+	{count} problems marked on the timeline.	Отбелязани проблеми на времевата линия: {count}.
+	No quick clip yet	Все още няма бърз клип
+	Move the playhead over a clip to cut it	Поставете главата за възпроизвеждане върху клип, за да го срежете
+	Some files were not imported: {errors}	Някои файлове не бяха импортирани: {errors}

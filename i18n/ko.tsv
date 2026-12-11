@@ -5722,3 +5722,100 @@
 	Refine Amount	다듬기 양
 	Refine Detail	다듬기 디테일
 	Refine Radius	다듬기 반경
+# F10-C18: text warp and glow
+	Arc	호
+	Glow Blur	광선 흐림
+	Glow Opacity	광선 불투명도
+	Glow Size	광선 크기
+	Perspective Distance	원근 거리
+	Perspective Tilt	원근 기울기
+	Perspective Turn	원근 회전
+	Text Warp	텍스트 왜곡
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray 폴더 (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, 시퀀스의 챕터 마커로 챕터 생성
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	화질 튜닝
+	Lookahead	룩어헤드
+	Unidirectional B-frames	단방향 B 프레임
+	High quality	고화질
+	Ultra high quality	초고화질
+	Headphone monitor	헤드폰 모니터
+	Monitor	모니터
+	Speakers (stereo)	스피커(스테레오)
+	Headphones (binaural)	헤드폰(바이노럴)
+	HRTF set (builtin or a .maudhrtf file)	HRTF 세트(내장 또는 .maudhrtf 파일)
+	Room	룸
+	LFE level cut	LFE 감쇠
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	아래에서 위
+	From Center	가운데에서
+	Invert Mask	마스크 반전
+	Mask and Reveal	마스크 및 드러내기
+	Mask with Layer	레이어로 마스크
+	Reveal	드러내기
+	Reveal Progress	드러내기 진행 상황
+	Reveal Softness	드러내기 부드러움
+	Right to Left	오른쪽에서 왼쪽
+	Top to Bottom	위에서 아래
+	Expr	수식
+	Save Expression	수식 저장
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(꺼짐)
+	All mice	모든 마우스
+	Calibrate left/right	왼쪽/오른쪽 보정
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	보정: 선택한 마우스에서 왼쪽 버튼, 이어서 오른쪽 버튼을 누른 다음 중지를 누르세요.
+	Evdev devices	evdev 장치
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev는 여기서 켠 장치만, CFA4 창이 활성 상태일 때만 읽습니다.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak에 입력 장치 접근 권한이 없습니다: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 이상).
+	Left/right swap	왼쪽/오른쪽 바꾸기
+	Middle-button emulation is on for this mouse.	이 마우스는 가운데 버튼 에뮬레이션이 켜져 있습니다.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	이 장치를 읽을 권한이 없습니다: CFA4의 udev 규칙(uaccess)을 설치하고 장치를 다시 연결하세요.
+	Not swapped	바꾸지 않음
+	Old single-device setting (read-only): {device}	이전 단일 장치 설정(읽기 전용): {device}
+	Refresh devices	장치 새로 고침
+	Swapped	바뀜
+	Take over	이어받기
+	The device list is not available.	장치 목록을 사용할 수 없습니다.
+	The same device in another port? It was {device}.	다른 포트에 연결된 같은 장치인가요? 이전에는 {device}였습니다.
+	The two paths would give different roles.	두 경로가 서로 다른 역할을 줍니다.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	이 장치는 키보드로도 인식되며 키 입력을 보낼 수 있습니다. CFA4는 학습한 버튼 코드만 처리하지만 시스템 권한은 장치 전체에 적용됩니다.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	연결된 두 마우스가 같은 Qt 버튼 {code}을(를) 짝지었습니다. 한 창에서는 그 Qt 사본을 구별할 수 없습니다.
+	keyboard interface	키보드 인터페이스
+	mouse	마우스
+	unplugged	연결 안 됨
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	포인터 아래에 키프레임이 없습니다
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	포인터 아래에 이동할 대상이 없습니다
+	No effect under the pointer	포인터 아래에 효과가 없습니다
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	포인터 아래에 프로젝트 항목이 없습니다
+# F10-C18c: character animation
+	Animate	애니메이션
+	Backward	역방향
+	Character Animation	문자 애니메이션
+	Forward	정방향
+	Letters	글자
+	Lines	줄
+	Overlap	겹침
+	Start Offset	시작 오프셋
+	Start Opacity	시작 불투명도
+	Start Rotation	시작 회전
+	Start Scale	시작 비율
+	Words	단어
+	Binaural stereo (for headphones)	바이노럴 스테레오(헤드폰용)
+	Quick Clip	빠른 클립
+	QuickClip	빠른 클립
+	Open in Quick Clip	빠른 클립에서 열기
+	Open in Quick Mode	빠른 모드로 열기
+	Open in Full Editor	전체 편집기에서 열기
+	Drag video files here, or click Open	비디오 파일을 여기로 끌어오거나 열기…를 클릭하세요
+	Cut at Playhead	재생 헤드에서 자르기
+	Move Earlier	앞으로 이동
+	Move Later	뒤로 이동
+	Check and Export…	검사 후 내보내기…
+	Comes in a later version of the quick mode	빠른 모드의 이후 버전에서 제공 예정
+	No problems found.	문제가 없습니다.
+	{count} problems marked on the timeline.	타임라인에 문제 {count}개를 표시했습니다.
+	No quick clip yet	아직 빠른 클립이 없습니다
+	Move the playhead over a clip to cut it	자르려면 재생 헤드를 클립 위에 두세요
+	Some files were not imported: {errors}	일부 파일을 가져오지 못했습니다: {errors}

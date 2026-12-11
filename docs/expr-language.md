@@ -177,3 +177,17 @@ open("/etc/passwd");        // E-TYPE: nincs ilyen függvény
 ## 12. Nem cél (v1)
 
 Szomszéd-hozzáférés (v2, Q-X1), felhasználói függvények, stringek, tömbök, GPU-futtatás, AX-szkript importja (Q-X4).
+
+## 13. Parancsok és jóváhagyás (X3)
+
+| Parancs | Feladat |
+|---|---|
+| `expr.check` | forrás (vagy mentett kifejezés) fordítása a megadott attribútumokkal (`attrs`, vagy egy `.vdb` rácsai az `input`-ból); a hiba adat (`ok:false`, kód, sor:oszlop), nem a parancs hibája |
+| `expr.save` / `expr.list` / `expr.remove` | kifejezés mentése (név, forrás, paraméterértékek), listázása, törlése; egy visszavonási lépés; nem futtat semmit |
+| `expr.approve` / `expr.revoke` | **`human_only`** (R5.12): a forrás SHA-256 hash-ének bizalmi listára tétele/levétele ezen a gépen |
+| `expr.bake` | a kifejezés lefuttatása egy `.vdb` kötetén, az eredmény **új** `.vdb` (a bemenetet soha nem írja át; nincs felülírás `overwrite` nélkül) |
+
+A projekt a forrást, a nevet, a hash-t és a paramétereket tárolja (séma **v20**), a jóváhagyást **soha**. A projekt betöltése nem futtat kifejezést.
+A bizalmi lista gépi állapot (`expr-approved.json` a beállításfájl mellett). Ezen a gépen `expr.save`-vel írt forrás megbízott; a projektfájllal érkező forrás nem, amíg
+ember jóvá nem hagyja. A hash-t mindig a forrásszövegből számoljuk újra, a fájlban tárolt hash csak tájékoztató. Az `expr.run_preview` az előnézeti útvonallal (X4),
+az `expr.cancel` a háttérsorral (ACS-6) érkezik; az `expr.bake` most egy szinkron futás a 30 s / 1 GiB határokon belül.

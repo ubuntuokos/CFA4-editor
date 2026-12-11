@@ -43,6 +43,8 @@ cfa4-dvd = { path = "crates/dvd" }
 cfa4-bluray = { path = "crates/bluray" }
 cfa4-st2110 = { path = "crates/st2110" }
 cfa4-io-core = { path = "crates/io-core" }
+cfa4-anc = { path = "crates/anc" }
+cfa4-capture = { path = "crates/capture" }
 cfa4-mpeg2v = { path = "crates/mpeg2v" }
 cfa4-dv = { path = "crates/dv" }
 cfa4-lcevc = { path = "crates/lcevc" }
@@ -116,6 +118,7 @@ cfa4-thp = { path = "crates/thp" }
 cfa4-mobiclip = { path = "crates/mobiclip" }
 cfa4-tta = { path = "crates/tta" }
 cfa4-wavpack = { path = "crates/wavpack" }
+cfa4-ape = { path = "crates/ape" }
 cfa4-twinvq = { path = "crates/twinvq" }
 cfa4-yamaha-oki = { path = "crates/yamaha-oki" }
 cfa4-nstream = { path = "crates/nstream" }
@@ -166,6 +169,7 @@ cfa4-scopes = { path = "crates/scopes" }
 cfa4-objtrack = { path = "crates/objtrack" }
 cfa4-mi = { path = "crates/mi" }
 cfa4-recipe = { path = "crates/recipe" }
+cfa4-style = { path = "crates/style" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
 cfa4-ingest = { path = "crates/ingest" }
@@ -269,6 +273,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.cfa4-wavpack]
+opt-level = 3
+
+[profile.dev.package.cfa4-ape]
 opt-level = 3
 
 [profile.dev.package.cfa4-twinvq]

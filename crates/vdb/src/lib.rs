@@ -98,6 +98,18 @@ pub struct Inspection {
     pub peak_rss_kb: u64,
 }
 
+/// What `read-tiles` reports (X2).
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+pub struct TilesInfo {
+    /// Number of float / vec3 grids written to the tile file.
+    pub grids: u32,
+    /// Size of the tile file in bytes.
+    pub bytes: u64,
+    /// Names of the grids of other types, which are not exchanged.
+    #[serde(default)]
+    pub skipped: Vec<String>,
+}
+
 #[derive(Deserialize)]
 struct Ack {
     ok: bool,
@@ -181,6 +193,38 @@ impl Worker {
             Ok(a) if a.ok => Ok(()),
             Ok(_) => Err(Error::BadAnswer("ok is false".into())),
             Err(e) => Err(Error::BadAnswer(e.to_string())),
+        }
+    }
+
+    /// `read-tiles` (X2): writes the float and vec3 grids of `vdb` as raw 8³ blocks to `tiles` (the `CFXTILE1`
+    /// exchange format of [`volume::decode_grids`]). The worker refuses when the data would exceed `max_bytes`.
+    ///
+    /// # Errors
+    /// Any [`Error`].
+    pub fn read_tiles(&self, vdb: &Path, tiles: &Path, max_bytes: u64) -> Result<TilesInfo, Error> {
+        let max = max_bytes.to_string();
+        let out = self.run(&["read-tiles".as_ref(), vdb.as_os_str(), tiles.as_os_str(), max.as_ref()], &[vdb], &[tiles])?;
+        serde_json::from_str(&out).map_err(|e| Error::BadAnswer(e.to_string()))
+    }
+
+    /// `write-tiles` (X2): writes the grids of the tile file `tiles` to `vdb`. With `base`, a grid takes the
+    /// transform of the base grid of the same name (else of its first grid), the file metadata is kept, and
+    /// base grids that `tiles` does not hold are copied unchanged. A voxel is active when it differs bitwise
+    /// from the grid's background; the active mask is not exchanged.
+    ///
+    /// # Errors
+    /// Any [`Error`].
+    pub fn write_tiles(&self, tiles: &Path, vdb: &Path, base: Option<&Path>) -> Result<(), Error> {
+        let mut args: Vec<&std::ffi::OsStr> = vec!["write-tiles".as_ref(), tiles.as_os_str(), vdb.as_os_str()];
+        let mut reads = vec![tiles];
+        if let Some(b) = base {
+            args.push(b.as_os_str());
+            reads.push(b);
+        }
+        let out = self.run(&args, &reads, &[vdb])?;
+        match serde_json::from_str::<Ack>(&out) {
+            Ok(a) if a.ok => Ok(()),
+            _ => Err(Error::BadAnswer(out)),
         }
     }
 

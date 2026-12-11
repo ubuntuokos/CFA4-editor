@@ -5729,3 +5729,100 @@ export.summary	Low	düşük
 	Refine Amount	İnceltme miktarı
 	Refine Detail	İnceltme ayrıntısı
 	Refine Radius	İnceltme yarıçapı
+# F10-C18: text warp and glow
+	Arc	Yay
+	Glow Blur	Parıltı Bulanıklığı
+	Glow Opacity	Parıltı Opaklığı
+	Glow Size	Parıltı Boyutu
+	Perspective Distance	Perspektif Uzaklığı
+	Perspective Tilt	Perspektif Eğimi
+	Perspective Turn	Perspektif Dönüşü
+	Text Warp	Metin Bükme
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray klasörü (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, bölümler dizinin Bölüm işaretçilerinden
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Kalite ayarı
+	Lookahead	Lookahead
+	Unidirectional B-frames	Tek yönlü B kareleri
+	High quality	Yüksek kalite
+	Ultra high quality	Ultra yüksek kalite
+	Headphone monitor	Kulaklık monitörü
+	Monitor	Monitör
+	Speakers (stereo)	Hoparlörler (stereo)
+	Headphones (binaural)	Kulaklık (binaural)
+	HRTF set (builtin or a .maudhrtf file)	HRTF seti (yerleşik veya bir .maudhrtf dosyası)
+	Room	Oda
+	LFE level cut	LFE azaltma
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Aşağıdan Yukarıya
+	From Center	Merkezden
+	Invert Mask	Maskeyi Tersine Çevir
+	Mask and Reveal	Maske ve Açığa Çıkarma
+	Mask with Layer	Katmanla Maskele
+	Reveal	Açığa Çıkarma
+	Reveal Progress	Açığa Çıkarma İlerlemesi
+	Reveal Softness	Açığa Çıkarma Yumuşaklığı
+	Right to Left	Sağdan Sola
+	Top to Bottom	Yukarıdan Aşağıya
+	Expr	İfade
+	Save Expression	İfadeyi kaydet
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(kapalı)
+	All mice	Tüm fareler
+	Calibrate left/right	Sol/sağ kalibre et
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrasyon: seçili farede önce sol, sonra sağ düğmeye basın, ardından Durdur.
+	Evdev devices	Evdev aygıtları
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev yalnızca burada açılan aygıtları ve yalnızca bir CFA4 penceresi etkinken okur.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak'in giriş aygıtlarına erişimi yok: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 veya daha yenisi).
+	Left/right swap	Sol/sağ değişimi
+	Middle-button emulation is on for this mouse.	Bu farede orta düğme öykünmesi açık.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Bu aygıtı okuma izni yok: CFA4'ün udev kuralını (uaccess) kurun ve aygıtı yeniden takın.
+	Not swapped	Değiştirilmedi
+	Old single-device setting (read-only): {device}	Eski tek aygıt ayarı (salt okunur): {device}
+	Refresh devices	Aygıtları yenile
+	Swapped	Değiştirildi
+	Take over	Devral
+	The device list is not available.	Aygıt listesi kullanılamıyor.
+	The same device in another port? It was {device}.	Aynı aygıt başka bir bağlantı noktasında mı? Önceden {device} idi.
+	The two paths would give different roles.	İki yol farklı roller verirdi.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Bu aygıt kendini klavye olarak da bildirir ve tuş vuruşu gönderebilir. CFA4 yalnızca öğrenilen düğme kodlarını işler, ancak sistem izni aygıtın tamamını kapsar.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Takılı iki fare aynı Qt düğmesini ({code}) eşliyor; tek bir pencerede Qt kopyaları ayırt edilemez.
+	keyboard interface	klavye arabirimi
+	mouse	fare
+	unplugged	takılı değil
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	İşaretçinin altında anahtar kare yok
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	İşaretçinin altında atlanacak bir şey yok
+	No effect under the pointer	İşaretçinin altında efekt yok
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	İşaretçinin altında proje öğesi yok
+# F10-C18c: character animation
+	Animate	Canlandır
+	Backward	Geriye
+	Character Animation	Karakter Animasyonu
+	Forward	İleriye
+	Letters	Harfler
+	Lines	Satırlar
+	Overlap	Örtüşme
+	Start Offset	Başlangıç Kayması
+	Start Opacity	Başlangıç Opaklığı
+	Start Rotation	Başlangıç Dönüşü
+	Start Scale	Başlangıç Ölçeği
+	Words	Sözcükler
+	Binaural stereo (for headphones)	Binaural stereo (kulaklık için)
+	Quick Clip	Hızlı klip
+	QuickClip	Hızlı klip
+	Open in Quick Clip	Hızlı klipte aç
+	Open in Quick Mode	Hızlı modda aç
+	Open in Full Editor	Tam düzenleyicide aç
+	Drag video files here, or click Open	Video dosyalarını buraya sürükleyin veya Aç… düğmesine tıklayın
+	Cut at Playhead	Oynatma kafasında kes
+	Move Earlier	Öne al
+	Move Later	Arkaya al
+	Check and Export…	Denetle ve dışa aktar…
+	Comes in a later version of the quick mode	Hızlı modun sonraki bir sürümünde gelecek
+	No problems found.	Sorun bulunamadı.
+	{count} problems marked on the timeline.	Zaman çizelgesinde işaretlenen sorun: {count}.
+	No quick clip yet	Henüz hızlı klip yok
+	Move the playhead over a clip to cut it	Kesmek için oynatma kafasını bir klibin üzerine getirin
+	Some files were not imported: {errors}	Bazı dosyalar içe aktarılamadı: {errors}

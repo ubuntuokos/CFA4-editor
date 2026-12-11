@@ -21,6 +21,7 @@ serde = { workspace = true }
 alsa = "0.10"
 # poll() on the hidraw node, so the reading thread can stop (already in the lockfile)
 # `event` is poll(); `fs` is inotify on /dev (D5). Same rustix already in the lockfile.
-rustix = { version = "1", default-features = false, features = ["std", "event", "fs"] }
+# `time` is clock_gettime for the evdev mouse stamps (MG7 plan 3.4, decision 6/3; no new crate).
+rustix = { version = "1", default-features = false, features = ["std", "event", "fs", "time"] }
 
 [dev-dependencies]

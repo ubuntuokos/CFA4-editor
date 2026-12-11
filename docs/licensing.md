@@ -30,8 +30,9 @@
   használati korlát, és a CFA4-nek nincs kereskedelmi része. A fejlesztés **önkéntes adománnyal**
   támogatható; az adomány semmilyen funkciót nem nyit meg. Zárt (nem GPL) kódmodul – sem a CFA4
   folyamatába betöltődő, sem külön folyamatként futó – nem készül. Részletek: 4. pont.
-  Egyetlen kivétel (tulajdonosi döntés, 2026-11-11): a GPL-3 BRAW-adapter a GPL-3 7. pontja
-  szerinti kiegészítő engedéllyel linkelheti a felhasználó által telepített Blackmagic RAW SDK-t.
+  Két kivétel (tulajdonosi döntés, 2026-11-11 és 2026-11-14): a GPL-3 BRAW-adapter és a GPL-3
+  DeckLink-I/O-gazda a GPL-3 7. pontja szerinti kiegészítő engedéllyel linkelheti a felhasználó által
+  telepített Blackmagic RAW SDK-t, illetve a Blackmagic Desktop Video futtatókönyvtárát.
 - **Szabadalmilag korlátozott komponensek – Ubuntu-modell (tulajdonosi döntés, 2026-10-25):**
   az alapcsomag nélkülük épül és működik; a felhasználó kifejezett kérésére a
   `cfa4-restricted-extras` kiegészítő csomag telepíti őket (pl. x264, x265). Ez minden jövőbeli
@@ -133,6 +134,32 @@ through files, pipes or command-line arguments are not part of CFA4's code and d
 licence. If such a program is bundled in a package, its own licence text and source offer must
 ship with it.
 
+**Bundled program: DCP-o-matic** (plan [CFA4-DCPOMATIC-001](plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) D2/D9,
+phase DCPOM-5). The CFA4 `.deb` carries CFA4's own build of the DCP-o-matic 2.18.51 command-line tools in
+`/usr/lib/cfa4/dcpomatic/` (off `PATH`, no menu entry, `.desktop` file, icon or man page, no GUI), started
+by CFA4 only, as separate processes. The other package formats carry no DCP-o-matic.
+
+| Component | Version / commit | Licence |
+|---|---|---|
+| DCP-o-matic (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `libdcpomatic2*`) | 2.18.51, `920fb9b` | GPL-2.0-or-later |
+| libdcp | 1.10.64, `891facc` | GPL-2.0-or-later (its `LICENSE.OpenSSL`, `LICENSE.SMPTE` ship too) |
+| libsub | 1.6.65, `60c9a08` | GPL-2.0-or-later (stated in its file headers) |
+| libcxml | 0.17.17, `efde22c` | GPL-2.0-or-later |
+| libttf | 0.0.7, `6d830c6` | GPL-2.0-or-later |
+| leqm-nrt | `3913040` | GPL-3.0-or-later (stated in its file headers) |
+| asdcplib (DCP-o-matic's branch) | 1.0.10, `98aa300` | BSD-3-Clause (John Hurst) |
+| OpenSSL, patched by the DCP-o-matic project (`dcpomatic2_openssl`) | 3.2.0, `5429836` | Apache-2.0 |
+| fast_float (build only, headers) | 8.0.2, `50a80a7` | MIT / Apache-2.0 / BSL-1.0 |
+
+All are compatible with GPL-3.0-or-later; the combination is distributed under GPL-3.0-or-later
+(DCP-o-matic's "or later" allows it). The pinned commits are in
+[`scripts/dev/build-dcpomatic.sh`](../scripts/dev/build-dcpomatic.sh), the one place they are set.
+`packaging/linux/stage-dcpomatic.sh` puts the licence file of every component and a `BUILDINFO` in
+`/usr/lib/cfa4/dcpomatic/share/doc/`, and writes the exact source of every component, with both scripts,
+as `cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz`, which is published next to each release that ships the
+`.deb`. CFA4 does not modify their source. The system libraries the tools load (Boost, FFmpeg, xmlsec,
+xerces-c, …) come from Ubuntu's archive as `.deb` dependencies and are not bundled.
+
 **Developer-only tools (not shipped)** (owner decision 2026-11-28, CFA4-DEV-CONTEXT-MODE-001, D-CM1): a
 source-available or otherwise non-free program (for example Context Mode, Elastic License 2.0) may be run by a
 developer or an agent session as a separate process, only as a pilot or aid for development, and only if all of
@@ -164,16 +191,31 @@ the donation link is published is listed in [`README.md`](../README.md#support-c
 process (dynamic libraries, Rust crates, Python modules) or shipped as separate programs.
 Third-party proprietary plug-ins are not loaded either (ADR 0003 §4).
 
-**The one exception: the Blackmagic RAW adapter** (owner decision 2026-10-31, confirmed for this
+**The exceptions: the Blackmagic RAW adapter and the DeckLink I/O host** (two, and no others; the second is described after this paragraph).
+
+**The Blackmagic RAW adapter** (owner decision 2026-10-31, confirmed for this
 section on 2026-11-11, [CFA4-PROCODEC-002](plans/CFA4-PROCODEC-002-2026-11-11.md) work package
 11). The BRAW adapter is CFA4 code under `GPL-3.0-or-later` with an additional permission under
 GPL-3 section 7 to link the Blackmagic RAW SDK. CFA4 never ships, downloads or installs the SDK:
 the user installs it from Blackmagic Design, and without it the adapter reports BRAW as
 unsupported. The adapter runs as a separate process, so an SDK crash is an error and never a
 CFA4 crash (`docs/rules/never-crash.md` §0). The exact permission text goes into the adapter's source headers and
-`LICENSE` note when the adapter is written. No other proprietary library gets this exception;
-R3D and ARRIRAW are handled by calling the vendors' own command-line programs (REDline,
+`LICENSE` note when the adapter is written. R3D and ARRIRAW are handled by calling the vendors' own command-line programs (REDline,
 `art-cmd`) as external processes.
+
+**The DeckLink I/O host** (owner decision 2026-11-14, decision D1 of
+[CFA4-DECKLINK-001](plans/CFA4-DECKLINK-001-FINAL-1.0.md), same model as BRAW). The DeckLink I/O host
+(`cfa4-io-host`) is CFA4 code under `GPL-3.0-or-later` with an additional permission under GPL-3
+section 7 to link the runtime library of Blackmagic Desktop Video (`libDeckLinkAPI.so`). CFA4 never
+ships, downloads or installs Desktop Video: the user installs it from Blackmagic Design, and without
+it CFA4 reports DeckLink devices as unavailable and everything else works (including ST 2110, which
+needs no Blackmagic software). The host is a separate process, so a driver or library crash is an
+error and never a CFA4 crash (`docs/rules/never-crash.md` §0). The DeckLink SDK headers are used under
+the Blackmagic DeckLink SDK EULA; whether they may be vendored into the repository is decided in
+F0.2 after the EULA review (until then `CFA4_DECKLINK_SDK_DIR` points at a local SDK and the
+workspace builds without the `decklink` feature). The exact permission text goes into the host's
+source headers and `LICENSE` note when the host is written (F1b). No other proprietary library gets
+this exception.
 
 ## 5. Reused code register
 
@@ -235,6 +277,7 @@ that adds them names the source and revision.
 | `crates/msvideo/src/` (the Microsoft Video 1 and Microsoft RLE decoders re-expressed in Rust) | FFmpeg n9.0.2, <https://ffmpeg.org/>, tag `n9.0.2`, `libavcodec/msvideo1.c`, `msrle.c`, `msrledec.c` | Mike Melanson, Alex Beregszaszi, Roberto Togni and the FFmpeg developers | LGPL-2.1-or-later (`crates/msvideo/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code, an owner-approved exception to the FFmpeg-only-in-tests rule (CB-35.1; as the Dirac core, CB-8.1, and Shorten, CB-9.2) |
 | `crates/tta/src/lib.rs` (the TTA1 decoder re-expressed in Rust) | libtta-c 2.3, <https://sourceforge.net/projects/tta/files/tta/libtta/>, `libtta-c-2.3.tar.gz` (sha256 `68ba6db2d494dcd4aa6832a40952b88a3d50ca1174ab0ef1e091db16992303c7`), `libtta.c`, `filter.h` | Aleksander Djuric | LGPL-3.0 (`crates/tta/COPYING.LGPL-3.0`); CFA4 changes GPL-3.0-or-later. The 8-bit predictor shift was checked against ffmpeg's decoder (an oracle), not copied |
 | `crates/wavpack/src/` (`lib.rs` re-expressed in Rust; `tables.rs` generated from the data file) | FFmpeg n7.1.1, <https://ffmpeg.org/>, tag `n7.1.1`, `libavcodec/wavpack.c`, `wavpack.h`, `wavpackdata.c`, `libavformat/matroskadec.c` (`matroska_parse_wavpack`) | Konstantin Shishkov and the FFmpeg developers | LGPL-2.1-or-later (`crates/wavpack/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code, an owner-approved exception as above (codec backlog CB-5.1, general approval 2026-11-14) |
+| `crates/ape/src/lib.rs` (the Monkey's Audio decoder and file parser re-expressed in Rust) | FFmpeg n7.1.1, <https://ffmpeg.org/>, tag `n7.1.1`, `libavcodec/apedec.c`, `libavformat/ape.c` | Benjamin Zores, Jason Jordan, Konstantin Shishkov and the FFmpeg developers | LGPL-2.1-or-later (`crates/ape/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code, an owner-approved exception as above (codec backlog CB-5.2, general approval 2026-11-14) |
 | `crates/shorten/src/lib.rs` (the Shorten decoder re-expressed in Rust) | FFmpeg n7.1.1, <https://ffmpeg.org/>, tag `n7.1.1`, `libavcodec/shorten.c`, the Shorten Rice codes of `libavcodec/golomb.h` | Jeff Muizelaar and the FFmpeg developers | LGPL-2.1-or-later (`crates/shorten/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code, an owner-approved exception to the FFmpeg-only-in-tests rule (owner decision 2026-11-14, CB-9.2; as the Dirac core, CB-8.1) |
 | `crates/twinvq/src/` (the VQF demuxer and TwinVQ decoder re-expressed in Rust; `tables.rs` and `ms_tables.rs` are converted from the codebooks) | FFmpeg n7.1.1, <https://ffmpeg.org/>, tag `n7.1.1`, `libavformat/vqf.c`, `libavcodec/twinvq.c`, `twinvqdec.c`, `twinvq.h`, `twinvq_data.h`, `metasound_twinvq_data.h`, `lsp.c`, `sinewin.c`, `float_dsp.c` | Vitor Sessak and the FFmpeg developers | LGPL-2.1-or-later (`crates/twinvq/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code under the owner's general permission for FFmpeg ports (2026-11-14; codec backlog CB-31.2, CB-37.1). The inverse MDCT is re-derived (a DCT-IV through an FFT, checked against ffmpeg's `av_tx`) |
 | `crates/twinvq/src/` (the VQF demuxer and TwinVQ decoder re-expressed in Rust; `tables.rs` is converted from the codebooks) | FFmpeg n7.1.1, <https://ffmpeg.org/>, tag `n7.1.1`, `libavformat/vqf.c`, `libavcodec/twinvq.c`, `twinvqdec.c`, `twinvq.h`, `twinvq_data.h`, `metasound_twinvq_data.h`, `lsp.c`, `sinewin.c`, `float_dsp.c` | Vitor Sessak and the FFmpeg developers | LGPL-2.1-or-later (`crates/twinvq/COPYING.LGPL-2.1`); CFA4 changes GPL-3.0-or-later. FFmpeg-derived code under the owner's general permission for FFmpeg ports (2026-11-14; codec backlog CB-31.2). The inverse MDCT is re-derived (a DCT-IV through an FFT, checked against ffmpeg's `av_tx`) |

@@ -67,6 +67,8 @@ pub enum AssetKind {
     MainSubtitle,
     MainCaption,
     MainClosedCaption,
+    /// ST 429-12 `ClosedSubtitle`.
+    ClosedSubtitle,
     MainMarkers,
     /// An auxiliary data track (immersive audio, D-BOX, …), any namespace.
     AuxData,
@@ -85,6 +87,7 @@ impl AssetKind {
             "MainSubtitle" => AssetKind::MainSubtitle,
             "MainCaption" => AssetKind::MainCaption,
             "MainClosedCaption" | "ClosedCaption" => AssetKind::MainClosedCaption,
+            "ClosedSubtitle" => AssetKind::ClosedSubtitle,
             "MainMarkers" => AssetKind::MainMarkers,
             "AuxData" => AssetKind::AuxData,
             "CompositionMetadataAsset" => AssetKind::CompositionMetadata,

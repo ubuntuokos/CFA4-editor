@@ -151,6 +151,7 @@ fn options() -> ReelOptions {
         size: DEFAULT_SIZE,
         edition: Edition::V2010,
         depth: None,
+        closed: false,
     }
 }
 
@@ -248,4 +249,42 @@ fn variable_depth_writes_load_variable_z() {
     assert!(x.contains("Zposition=\"0\""), "{x}");
     let x = write_reel(&two_cues(), &ReelOptions { edition: Edition::V2014, depth: Some(Depth::Fixed(1e300)), ..options() });
     assert!(x.contains("Zposition=\"100\""), "{x}");
+}
+
+/// SD-05 (ST 428-10 §7): a closed reel has at most three Text lines per subtitle with distinct
+/// descending `Vposition` order values and one `Valign`, non-overlapping windows, no depth.
+#[test]
+fn closed_reels_follow_the_428_10_constraints() {
+    let cue = |s: Tick, e: Tick, t: &str| Cue { start: s, end: e, text: t.into(), ..Cue::default() };
+    let doc = Document { cues: vec![cue(secs(1, 0), secs(4, 0), "a\nb\nc\nd\ne"), cue(secs(3, 0), secs(6, 0), "<i>x</i>\ny")], ..Document::default() };
+    let o = ReelOptions { closed: true, font: None, edition: Edition::V2014, depth: Some(Depth::Fixed(2.0)), ..options() };
+    let x = write_reel(&doc, &o);
+    let xml = roxmltree::Document::parse(&x).unwrap();
+    let subs: Vec<_> = xml.descendants().filter(|n| n.tag_name().name() == "Subtitle").collect();
+    assert_eq!(subs.len(), 2);
+    for s in &subs {
+        let texts: Vec<_> = s.children().filter(|n| n.tag_name().name() == "Text").collect();
+        assert!(texts.len() <= CLOSED_MAX_LINES && !texts.is_empty());
+        let mut v: Vec<i64> = texts.iter().map(|t| t.attribute("Vposition").unwrap().parse().unwrap()).collect();
+        let sorted = {
+            let mut w = v.clone();
+            w.sort_by(|a, b| b.cmp(a));
+            w.dedup();
+            w
+        };
+        assert_eq!(v, sorted, "distinct and descending in document order");
+        v.clear();
+        assert!(texts.iter().all(|t| t.attribute("Valign") == Some("bottom")));
+        assert!(s.descendants().all(|n| n.tag_name().name() != "Image"));
+    }
+    assert!(!x.contains("Zposition") && !x.contains("LoadFont"), "{x}");
+    let texts: Vec<_> = subs[0].children().filter(|n| n.tag_name().name() == "Text").collect();
+    assert_eq!(texts.len(), 3);
+    assert_eq!(texts[2].text().map(str::trim), Some("c d e"), "the overflow runs on in the third line");
+    // the first subtitle is cut where the second starts
+    let r = parse_reel(&x).unwrap();
+    assert!(r.document.cues[0].end <= r.document.cues[1].start, "{:?}", r.document.cues);
+    // an open reel keeps its percentage positions
+    let x = write_reel(&doc, &ReelOptions { closed: false, ..options() });
+    assert!(x.contains("Vposition=\"8.0\""), "{x}");
 }

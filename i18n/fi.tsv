@@ -5730,3 +5730,100 @@ export.summary	Low	matala
 	Refine Amount	Tarkennuksen määrä
 	Refine Detail	Tarkennuksen yksityiskohdat
 	Refine Radius	Tarkennuksen säde
+# F10-C18: text warp and glow
+	Arc	Kaari
+	Glow Blur	Hehkun sumennus
+	Glow Opacity	Hehkun peittävyys
+	Glow Size	Hehkun koko
+	Perspective Distance	Perspektiivin etäisyys
+	Perspective Tilt	Perspektiivin kallistus
+	Perspective Turn	Perspektiivin kääntö
+	Text Warp	Tekstin vääristys
+	Blu-ray folder (BDMV): MPEG-2 1920×1080 at 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, chapters from the sequence's Chapter markers	Blu-ray-kansio (BDMV): MPEG-2 1920×1080, 24 fps, 16:9, 25 Mbps, GOP 12, AC-3 384 kbps, luvut sekvenssin lukumerkeistä
+	Blu-ray 1080p24	Blu-ray 1080p24
+	Quality tuning	Laadun viritys
+	Lookahead	Lookahead
+	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	High quality	Korkea laatu
+	Ultra high quality	Erittäin korkea laatu
+	Headphone monitor	Kuulokevalvonta
+	Monitor	Valvonta
+	Speakers (stereo)	Kaiuttimet (stereo)
+	Headphones (binaural)	Kuulokkeet (binauraalinen)
+	HRTF set (builtin or a .maudhrtf file)	HRTF-sarja (sisäänrakennettu tai .maudhrtf-tiedosto)
+	Room	Tila
+	LFE level cut	LFE-vaimennus
+# F10-C18b: mask with layer and reveal
+	Bottom to Top	Alhaalta ylös
+	From Center	Keskeltä
+	Invert Mask	Käänteinen maski
+	Mask and Reveal	Maski ja paljastus
+	Mask with Layer	Maskaa tasolla
+	Reveal	Paljastus
+	Reveal Progress	Paljastuksen edistyminen
+	Reveal Softness	Paljastuksen pehmeys
+	Right to Left	Oikealta vasemmalle
+	Top to Bottom	Ylhäältä alas
+	Expr	Lauseke
+	Save Expression	Tallenna lauseke
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(pois)
+	All mice	Kaikki hiiret
+	Calibrate left/right	Kalibroi vasen/oikea
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrointi: paina valitun hiiren vasenta ja sitten oikeaa painiketta, ja sitten Pysäytä.
+	Evdev devices	Evdev-laitteet
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev lukee vain tässä päälle kytketyt laitteet ja vain, kun jokin CFA4-ikkuna on aktiivinen.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakilla ei ole pääsyä syöttölaitteisiin: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 tai uudempi).
+	Left/right swap	Vasemman/oikean vaihto
+	Middle-button emulation is on for this mouse.	Keskipainikkeen emulointi on päällä tässä hiiressä.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ei oikeutta lukea laitetta: asenna CFA4:n udev-sääntö (uaccess) ja kytke laite uudelleen.
+	Not swapped	Ei vaihdettu
+	Old single-device setting (read-only): {device}	Vanha yhden laitteen asetus (vain luku): {device}
+	Refresh devices	Päivitä laitteet
+	Swapped	Vaihdettu
+	Take over	Ota käyttöön
+	The device list is not available.	Laiteluettelo ei ole käytettävissä.
+	The same device in another port? It was {device}.	Sama laite toisessa portissa? Se oli {device}.
+	The two paths would give different roles.	Kaksi reittiä antaisi eri roolit.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Laite ilmoittaa itsensä myös näppäimistöksi ja voi lähettää näppäinpainalluksia. CFA4 käsittelee vain opitut painikekoodit, mutta järjestelmän oikeus koskee koko laitetta.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Kaksi kytkettyä hiirtä parittaa saman Qt-painikkeen {code}; samassa ikkunassa niiden Qt-kopiota ei voi erottaa.
+	keyboard interface	näppäimistöliitäntä
+	mouse	hiiri
+	unplugged	irrotettu
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Osoittimen alla ei ole avainkehystä
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Osoittimen alla ei ole mitään, mihin siirtyä
+	No effect under the pointer	Osoittimen alla ei ole tehostetta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Osoittimen alla ei ole projektin kohdetta
+# F10-C18c: character animation
+	Animate	Animoi
+	Backward	Taaksepäin
+	Character Animation	Merkkianimaatio
+	Forward	Eteenpäin
+	Letters	Kirjaimet
+	Lines	Rivit
+	Overlap	Limitys
+	Start Offset	Alkusiirtymä
+	Start Opacity	Alkupeittävyys
+	Start Rotation	Alkukierto
+	Start Scale	Alkuskaala
+	Words	Sanat
+	Binaural stereo (for headphones)	Binauraalinen stereo (kuulokkeille)
+	Quick Clip	Pikaleike
+	QuickClip	Pikaleike
+	Open in Quick Clip	Avaa Pikaleikkeessä
+	Open in Quick Mode	Avaa pikatilassa
+	Open in Full Editor	Avaa täydessä editorissa
+	Drag video files here, or click Open	Vedä videotiedostoja tähän tai napsauta Avaa
+	Cut at Playhead	Leikkaa toistopään kohdalta
+	Move Earlier	Siirrä aiemmaksi
+	Move Later	Siirrä myöhemmäksi
+	Check and Export…	Tarkista ja vie…
+	Comes in a later version of the quick mode	Tulossa pikatilan myöhempään versioon
+	No problems found.	Ongelmia ei löytynyt.
+	{count} problems marked on the timeline.	{count} ongelmaa merkitty aikajanalle.
+	No quick clip yet	Ei vielä pikaleikettä
+	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
+	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}

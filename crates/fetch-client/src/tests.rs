@@ -7,7 +7,13 @@ fn file(name: &str, url: &str) -> FileSpec {
 }
 
 fn request(dir: &Path) -> Request {
-    Request { dir: dir.to_path_buf(), files: vec![file("model.safetensors", "https://example.org/model.safetensors")] }
+    Request {
+        dir: dir.to_path_buf(),
+        files: vec![file("model.safetensors", "https://example.org/model.safetensors")],
+        allowed_hosts: None,
+        kind: Kind::Download,
+        url: None,
+    }
 }
 
 #[test]
@@ -292,4 +298,97 @@ fn checking_existing_files_keeps_the_downloader_alive() {
     .unwrap();
     std::fs::set_permissions(&prog, std::fs::Permissions::from_mode(0o755)).unwrap();
     run_with(Path::new(SH_PATH), &[prog.to_str().unwrap()], &request(t.path()), &mut |_, _, _| true, Duration::from_secs(1)).unwrap();
+}
+
+#[test]
+fn a_host_list_pins_every_file_address() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut r = request(dir.path());
+    r.allowed_hosts = Some(vec!["example.org".into()]);
+    assert_eq!(r.validate(), Ok(()));
+    r.allowed_hosts = Some(vec!["other.example".into()]);
+    assert!(r.validate().unwrap_err().contains("not in the provider's allow-list"));
+    r.allowed_hosts = Some(vec![]);
+    assert!(r.validate().unwrap_err().starts_with("allowed_hosts:"));
+    r.allowed_hosts = Some(vec!["10.0.0.1".into()]);
+    assert!(r.validate().is_err(), "an IP address is no host");
+    // the list travels as JSON and an old request without it still reads
+    r.allowed_hosts = Some(vec!["example.org".into()]);
+    let line = serde_json::to_string(&r).unwrap();
+    assert_eq!(serde_json::from_str::<Request>(&line).unwrap(), r);
+    r.allowed_hosts = None;
+    assert!(!serde_json::to_string(&r).unwrap().contains("allowed_hosts"));
+    let old = r#"{"dir":"/tmp/x","files":[]}"#;
+    assert_eq!(serde_json::from_str::<Request>(old).unwrap().allowed_hosts, None);
+}
+
+fn ask(kind: Kind, dir: &Path) -> Request {
+    Request {
+        kind,
+        url: Some("https://example.org/oembed?url=x".into()),
+        dir: dir.to_path_buf(),
+        files: vec![],
+        allowed_hosts: Some(vec!["example.org".into()]),
+    }
+}
+
+#[test]
+fn an_oembed_or_probe_request_needs_one_allowed_url_and_no_files() {
+    let dir = tempfile::tempdir().unwrap();
+    for kind in [Kind::OEmbed, Kind::Probe] {
+        let ok = ask(kind, dir.path());
+        assert_eq!(ok.validate(), Ok(()));
+        let bad = |f: &dyn Fn(&mut Request)| {
+            let mut r = ok.clone();
+            f(&mut r);
+            r.validate().unwrap_err()
+        };
+        assert!(bad(&|r| r.url = None).contains("needs a url"));
+        assert!(bad(&|r| r.allowed_hosts = None).contains("needs a url"));
+        assert!(bad(&|r| r.files.push(file("a.bin", "https://example.org/a"))).contains("no files"));
+        assert!(bad(&|r| r.url = Some("https://other.example/x".into())).starts_with("url:"));
+        assert!(bad(&|r| r.url = Some("http://example.org/x".into())).starts_with("url:"));
+    }
+    // a download names files, not an address
+    let mut d = request(dir.path());
+    d.url = Some("https://example.org/x".into());
+    assert!(d.validate().unwrap_err().contains("not a url"));
+    // the kind travels as text; a request without it downloads
+    assert!(serde_json::to_string(&ask(Kind::OEmbed, dir.path())).unwrap().contains(r#""kind":"oEmbed""#));
+    assert_eq!(serde_json::from_str::<Request>(r#"{"dir":"/tmp/x","files":[]}"#).unwrap().kind, Kind::Download);
+}
+
+#[test]
+fn the_user_agent_is_fixed() {
+    assert!(USER_AGENT.starts_with("CFA4/") && USER_AGENT.len() > 5 && !USER_AGENT.contains(' '));
+}
+
+#[cfg(unix)]
+#[test]
+fn query_returns_the_one_answer() {
+    let t = tempfile::tempdir().unwrap();
+    let prog = fake(t.path(), &[r#"{"event":"oEmbed","fields":{"type":"video","title":"T"}}"#, r#"{"event":"done"}"#], 0, 0);
+    let r = query(Path::new(SH_PATH), &[prog.to_str().unwrap()], &ask(Kind::OEmbed, t.path())).unwrap();
+    assert_eq!(r, Reply::OEmbed([("type".to_string(), "video".to_string()), ("title".to_string(), "T".to_string())].into()));
+    let prog = fake(t.path(), &[r#"{"event":"probe","contentLength":42,"contentType":"video/mp4"}"#, r#"{"event":"done"}"#], 0, 0);
+    let r = query(Path::new(SH_PATH), &[prog.to_str().unwrap()], &ask(Kind::Probe, t.path())).unwrap();
+    assert_eq!(r, Reply::Probe { content_length: 42, content_type: "video/mp4".into() });
+}
+
+#[cfg(unix)]
+#[test]
+fn query_reports_errors_and_missing_answers_and_stops_a_silent_process() {
+    let t = tempfile::tempdir().unwrap();
+    let req = ask(Kind::OEmbed, t.path());
+    let prog = fake(t.path(), &[r#"{"event":"error","message":"not application/json"}"#], 0, 1);
+    assert!(query(Path::new(SH_PATH), &[prog.to_str().unwrap()], &req).unwrap_err().to_string().contains("not application/json"));
+    let prog = fake(t.path(), &[r#"{"event":"done"}"#], 0, 0);
+    assert!(query(Path::new(SH_PATH), &[prog.to_str().unwrap()], &req).unwrap_err().to_string().contains("no answer"));
+    let prog = fake(t.path(), &[], 30, 0);
+    let started = Instant::now();
+    let e = query_with(Path::new(SH_PATH), &[prog.to_str().unwrap()], &req, Duration::from_millis(500)).unwrap_err();
+    assert!(e.to_string().contains("no answer within"), "{e}");
+    assert!(started.elapsed() < Duration::from_secs(10));
+    // a download request is no query
+    assert!(matches!(query(Path::new(SH_PATH), &[], &request(t.path())), Err(FetchError::Invalid(_))));
 }

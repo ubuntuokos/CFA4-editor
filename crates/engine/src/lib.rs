@@ -38,8 +38,10 @@ pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
+pub mod expr;
 mod eyedropper;
 mod fx_editor;
+pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
@@ -79,6 +81,7 @@ pub mod project_panel;
 pub mod project_tools;
 pub mod proxies;
 pub mod qc;
+pub mod quick_clip;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -104,6 +107,7 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod studio;
+pub mod styles;
 pub mod surface_feedback;
 pub mod surface_profile;
 pub mod surface_runtime;
@@ -442,6 +446,10 @@ pub struct EditorState {
     /// and takes a sequence's view from here when it becomes the active one.
     #[serde(default)]
     pub timeline_views: std::collections::BTreeMap<ItemId, cfa4_project::SequenceView>,
+    /// The window is in quick mode (Quick Clip, CREATIVE-001 0.4 F1): `quickClip.open` sets it,
+    /// `quickClip.openInEditor` clears it. Which sequence is the quick clip is project data.
+    #[serde(default)]
+    pub quick_clip: bool,
     /// Timeline clipboard (serialized track items with their relative track index).
     #[serde(skip)]
     pub clipboard: Vec<(TrackKind, usize, cfa4_project::TrackItem)>,
@@ -558,6 +566,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
+    pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -579,6 +589,8 @@ pub struct Session {
     pub tts_cache: narration::SynthCache,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
+    /// The style library (`style.*` commands; F6c).
+    pub styles: Vec<cfa4_style::Style>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
@@ -700,6 +712,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -710,6 +723,7 @@ impl Session {
             tts_preview: None,
             tts_cache: Default::default(),
             recipes: Default::default(),
+            styles: Vec::new(),
             trim_play: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
@@ -1622,6 +1636,8 @@ mod explicit_targets_tests;
 #[cfg(test)]
 mod export_tests;
 #[cfg(test)]
+mod expr_tests;
+#[cfg(test)]
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
@@ -1639,6 +1655,8 @@ mod individual_selection_tests;
 mod interchange_auto_points_tests;
 #[cfg(test)]
 mod keyboard_tests;
+#[cfg(test)]
+mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]
@@ -1706,6 +1724,8 @@ mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
 #[cfg(test)]
+mod quick_clip_tests;
+#[cfg(test)]
 mod recipes_tests;
 #[cfg(test)]
 mod relink_tests;
@@ -1749,6 +1769,8 @@ mod social_tests;
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]
 mod stored_paths_tests;
+#[cfg(test)]
+mod styles_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

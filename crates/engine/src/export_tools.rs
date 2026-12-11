@@ -210,6 +210,28 @@ pub fn parse_rate(v: &Value) -> Option<FrameRate> {
 }
 
 /// The preset named in `p` (or None), and the settings: preset ⊕ `settings` ⊕ flat overrides.
+/// The hardware options belong to a hardware encode: H.265 always, H.264 when hardware encoding is on;
+/// the ultra high quality tuning is H.265 only.
+fn check_hardware_tuning(settings: &ExportSettings, cmd: &str) -> Result<()> {
+    let t = &settings.hardware_tuning;
+    if t.is_default() {
+        return Ok(());
+    }
+    match settings.format {
+        Format::Hevc => {}
+        Format::H264 => {
+            if settings.hardware_encoding != HardwareEncoding::Auto {
+                return Err(bad(cmd, "the hardware encoder options need `hardwareEncoding: auto`"));
+            }
+            if t.quality == cfa4_export::HardwareQualityTuning::UltraHighQuality {
+                return Err(bad(cmd, "hwTuning ultraHighQuality is for H.265 only"));
+            }
+        }
+        _ => return Err(bad(cmd, "the hardware encoder options are for H.264 and H.265 only")),
+    }
+    Ok(())
+}
+
 pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option<ExportPreset>, ExportSettings)> {
     let preset = match str_p(p, "preset") {
         Some(name) => Some(s.export_presets.find(name).ok_or_else(|| bad(cmd, format!("no export preset named `{name}` (see export.presets.list)")))?),
@@ -284,6 +306,22 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             other => serde_json::from_value(other.clone()).map_err(|_| bad(cmd, "hardwareEncoding: off | auto"))?,
         };
     }
+    // CFA4-NVENC-131-002: the hardware encoder's API 13.1 options
+    if let Some(v) = p.get("hwTuning") {
+        settings.hardware_tuning.quality = serde_json::from_value(v.clone()).map_err(|_| bad(cmd, "hwTuning: highQuality | ultraHighQuality"))?;
+    }
+    if let Some(v) = p.get("hwLookahead") {
+        // "off", "1", "2", "3", "auto"; a number is understood too
+        let v = match v {
+            Value::Number(n) => Value::String(n.to_string()),
+            other => other.clone(),
+        };
+        settings.hardware_tuning.lookahead = serde_json::from_value(v).map_err(|_| bad(cmd, "hwLookahead: off | 1 | 2 | 3 | auto"))?;
+    }
+    if let Some(v) = bool_p(p, "hwUniDirectionalB") {
+        settings.hardware_tuning.uni_directional_b = v;
+    }
+    check_hardware_tuning(&settings, cmd)?;
     if let Some(v) = p.get("gpuRendering") {
         settings.gpu_rendering = match v {
             Value::Bool(on) => {
@@ -319,6 +357,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = str_p(p, "cineformQuality") {
         settings.cineform_quality = v.to_string();
+    }
+    if let Some(v) = str_p(p, "dvProfile") {
+        settings.dv_profile = v.to_string();
     }
     if let Some(v) = str_p(p, "audioCodec") {
         settings.audio.codec = serde_json::from_value(json!(v)).map_err(|_| bad(cmd, "audioCodec: auto | aac | pcm | flac | opus | ac3 | mp2"))?;
@@ -431,6 +472,13 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = str_p(p, "dcpSubtitleFont") {
         settings.dcp_subtitle_font = v.trim().to_string();
+    }
+    if let Some(v) = str_p(p, "dcpClosedText") {
+        let k = cfa4_export::DcpClosedText::from_name(v).ok_or_else(|| bad(cmd, "dcpClosedText: off | caption | subtitle"))?;
+        settings.dcp_closed_text = k.id().to_string();
+    }
+    if let Some(v) = p.get("dcpVolindex") {
+        settings.dcp_volindex = v.as_bool().ok_or_else(|| bad(cmd, "dcpVolindex: true | false"))?;
     }
     if let Some(v) = p.get("dcpSubtitleDepth") {
         // a number from -100 to 100 (percent of the picture width), or null for none
@@ -1523,6 +1571,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dcpSubtitles": pr.settings.dcp_subtitles,
         "dcpSubtitleLanguage": pr.settings.dcp_subtitle_language,
         "dcpSubtitleDepth": pr.settings.dcp_subtitle_depth,
+        "dcpClosedText": pr.settings.dcp_closed_text,
+        "dcpVolindex": pr.settings.dcp_volindex,
         "imfTimedTextKind": pr.settings.imf_timed_text_kind,
     });
     if full {
@@ -1562,6 +1612,12 @@ fn presets_list(s: &mut Session, p: &Value) -> Result<Value> {
         .map(|x| preset_json(s, x, false))
         .collect();
     Ok(json!({"presets": v, "default": DEFAULT_PRESET, "quickPreset": s.export_queue.quick_preset}))
+}
+
+/// `export.hardwareCaps`: which of the hardware encoder's API 13.1 options this machine offers.
+fn hardware_caps(_s: &mut Session, _p: &Value) -> Result<Value> {
+    let c = cfa4_export::hardware_caps();
+    serde_json::to_value(c).map_err(|e| bad("export.hardwareCaps", e.to_string()))
 }
 
 fn presets_get(s: &mut Session, p: &Value) -> Result<Value> {
@@ -1720,6 +1776,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             r#"{"query":str?,"category":str?,"format":str?,"favorites":bool?} → {presets, default, quickPreset (the last Quick Export's, or null)}"#,
             always,
             presets_list,
+            false,
+        ),
+        spec(
+            "export.hardwareCaps",
+            "Hardware Encoder Options",
+            r#"{} → {api131: bool, ultraHighQuality: bool, maxLookaheadLevel: 0..3, uniDirectionalB: bool} (all false / 0 without an NVIDIA GPU or driver)"#,
+            always,
+            hardware_caps,
             false,
         ),
         spec("export.presets.get", "Get Export Preset", r#"{"name":str}"#, always, presets_get, false),

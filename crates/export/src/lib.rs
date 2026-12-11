@@ -38,6 +38,7 @@ mod dcp_iab;
 mod dcp_out;
 mod deflate;
 mod dsd_out;
+mod dv_out;
 pub mod dvd_menu;
 mod hls_out;
 mod imf_out;
@@ -58,12 +59,14 @@ pub mod smart_cut_cross;
 pub mod smart_cut_mkv;
 pub mod smart_cut_mpeg;
 pub mod still;
+mod still_gainmap;
 pub mod timeline_audio;
 pub mod timeline_render;
 mod webm_out;
 pub use audio_out::LoudnessReport;
 pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
+pub use dcp_out::DcpClosedText;
 pub use dcp_out::{
     DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
     dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
@@ -146,6 +149,10 @@ pub enum Format {
     /// QuickTime, Motion-JPEG + PCM.
     #[serde(rename = "mjpeg", alias = "Mjpeg")]
     Mjpeg,
+    /// QuickTime, DV / DVCAM or DVCPRO 25 ([`ExportSettings::dv_profile`]) by CFA4's own encoder
+    /// + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps.
+    #[serde(rename = "dv", alias = "Dv")]
+    Dv,
     /// Numbered PNG stills ([`image_sequence_path`]).
     #[serde(rename = "png", alias = "PngSequence")]
     PngSequence,
@@ -225,6 +232,7 @@ impl Format {
             "mxf" | "mxfop1a" | "op1a" => Format::MxfOp1a,
             "mxfopatom" | "opatom" | "mxfatom" | "avidmxf" => Format::MxfOpAtom,
             "mjpeg" | "motionjpeg" | "jpeg" => Format::Mjpeg,
+            "dv" | "dvcam" | "dv25" | "dvcpro" | "dvcpro25" | "dif" => Format::Dv,
             "png" | "pngsequence" => Format::PngSequence,
             "tif" | "tiff" | "tiffsequence" => Format::TiffSequence,
             "bmp" | "bmpsequence" => Format::BmpSequence,
@@ -259,6 +267,7 @@ impl Format {
             Format::Apv => "apv",
             Format::Cineform => "cineform",
             Format::Mjpeg => "mjpeg",
+            Format::Dv => "dv",
             Format::PngSequence => "png",
             Format::TiffSequence => "tiff",
             Format::BmpSequence => "bmp",
@@ -286,6 +295,7 @@ impl Format {
             Format::WebM => "webm",
             Format::Hls => "m3u8",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "mov",
+            Format::Dv => "mov",
             Format::PngSequence => "png",
             Format::TiffSequence => "tif",
             Format::BmpSequence => "bmp",
@@ -318,6 +328,7 @@ impl Format {
             Format::Apv => "APV",
             Format::Cineform => "GoPro CineForm",
             Format::Mjpeg => "QuickTime (Motion JPEG)",
+            Format::Dv => "DV / DVCAM",
             Format::PngSequence => "PNG",
             Format::TiffSequence => "TIFF",
             Format::BmpSequence => "BMP",
@@ -384,7 +395,7 @@ impl Format {
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
         self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 29] = [
+    pub const ALL: [Format; 30] = [
         Format::H264,
         Format::Hevc,
         Format::Av1,
@@ -395,6 +406,7 @@ impl Format {
         Format::Apv,
         Format::Cineform,
         Format::Mjpeg,
+        Format::Dv,
         Format::PngSequence,
         Format::TiffSequence,
         Format::BmpSequence,
@@ -476,6 +488,9 @@ pub struct ExportSettings {
     /// (empty = Film Scan 1).
     #[serde(default)]
     pub cineform_quality: String,
+    /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
+    #[serde(default)]
+    pub dv_profile: String,
     /// Video codec of the MXF formats (DNxHR unless set; the ProRes / DNxHR profile fields apply).
     #[serde(default)]
     pub mxf_video_codec: MxfVideoCodec,
@@ -620,6 +635,17 @@ pub struct ExportSettings {
     /// Needs `dcp_subtitles` and `dcp_stereo`.
     #[serde(default)]
     pub dcp_subtitle_depth: Option<f64>,
+    /// Closed text of a DCP ([`DcpClosedText`], SMPTE ST 428-10 / ST 429-12): `off` (also empty),
+    /// `caption` (CPL `ClosedCaption`) or `subtitle` (CPL `ClosedSubtitle`): the first caption
+    /// track again, in its own track file for closed-type displays, three lines per subtitle at
+    /// most and no overlapping windows. Independent of `dcp_subtitles`; needs a language.
+    #[serde(default)]
+    pub dcp_closed_text: String,
+    /// Write the legacy `VOLINDEX.xml` next to the DCP's `ASSETMAP.xml` (default `false`). SMPTE
+    /// ST 429-9:2014 §8 no longer uses the volume index (one volume, `VolumeCount` 1), so a
+    /// conforming package has none; older servers and the Interop layout still expect it.
+    #[serde(default)]
+    pub dcp_volindex: bool,
     /// IMF: reversible (lossless) JPEG 2000 instead of the lossy IMF profile.
     #[serde(default)]
     pub imf_lossless: bool,
@@ -673,6 +699,9 @@ pub struct ExportSettings {
     /// byte-reproducible like the built-in encoder's (`determinism_tests`).
     #[serde(default)]
     pub hardware_encoding: HardwareEncoding,
+    /// The hardware encoder's API 13.1 options (all off by default; see [`HardwareTuning`]).
+    #[serde(default)]
+    pub hardware_tuning: HardwareTuning,
     /// Composite the exported frames on the GPU instead of the CPU reference renderer (Export ▸
     /// GPU rendering: Auto / Off, Off by default). Off = the CPU reference renderer exactly.
     #[serde(default)]
@@ -938,6 +967,7 @@ impl Default for ExportSettings {
             apv_profile: String::new(),
             cineform_profile: String::new(),
             cineform_quality: String::new(),
+            dv_profile: String::new(),
             mxf_video_codec: MxfVideoCodec::default(),
             mxf_anc_captions: false,
             mxf_as11_core: String::new(),
@@ -971,6 +1001,8 @@ impl Default for ExportSettings {
             dcp_subtitle_language: String::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
+            dcp_closed_text: String::new(),
+            dcp_volindex: false,
             imf_lossless: false,
             imf_content_kind: String::new(),
             imf_timed_text_kind: String::new(),
@@ -988,6 +1020,7 @@ impl Default for ExportSettings {
             bitrate_mode: BitrateMode::default(),
             crf: DEFAULT_CRF,
             hardware_encoding: HardwareEncoding::default(),
+            hardware_tuning: HardwareTuning::default(),
             gpu_rendering: GpuRendering::Off,
             max_bitrate_kbps: None,
             adaptive_bitrate: None,
@@ -1419,6 +1452,7 @@ fn video_factories() -> &'static RwLock<Vec<EncoderFactory>> {
             apv_factory,
             cineform_factory,
             mjpeg_factory,
+            dv_out::dv_factory,
             mpeg2_factory,
             dcp_out::dcp_factory,
             imf_out::imf_factory,
@@ -1676,6 +1710,18 @@ pub fn register_hdr_probe(format: Format, probe: fn() -> bool) {
     }
 }
 
+static HARDWARE_CAPS: OnceLock<fn() -> HardwareCaps> = OnceLock::new();
+
+/// Say how to ask the hardware encoder what it offers ([`HardwareCaps`]); the first registration stays.
+pub fn register_hardware_caps(f: fn() -> HardwareCaps) {
+    let _ = HARDWARE_CAPS.set(f);
+}
+
+/// What the hardware encoder offers on this machine (nothing without a registered encoder).
+pub fn hardware_caps() -> HardwareCaps {
+    HARDWARE_CAPS.get().map_or_else(HardwareCaps::default, |f| f())
+}
+
 /// Whether a registered probe says the encoder of `format` writes HDR here (false without one).
 pub fn hdr_available(format: Format) -> bool {
     // the probes run outside the lock: one may take a while
@@ -1795,7 +1841,7 @@ impl Mpeg2Encoder {
 
 /// The display aspect ratio MPEG-2 signals for `w` x `h` pictures of pixel aspect `par`: 4:3, 16:9
 /// or 2.21:1 when the picture is within 1 % of one, square samples otherwise.
-fn mpeg2_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v::encode::AspectRatio {
+pub(crate) fn mpeg2_aspect(w: u32, h: u32, par: Option<(u32, u32)>) -> cfa4_mpeg2v::encode::AspectRatio {
     use cfa4_mpeg2v::encode::AspectRatio;
     let Some((n, d)) = par.filter(|(n, d)| *n > 0 && *d > 0 && n != d) else { return AspectRatio::Square };
     let dar = f64::from(w) * f64::from(n) / (f64::from(h.max(1)) * f64::from(d));
@@ -1847,7 +1893,7 @@ struct D10Encoder {
 
 /// ITU-R BT.601 limited-range 8-bit 4:2:2 of straight RGBA8, written into the 720-sample stored
 /// planes from line `top` on.
-fn rgba_to_yuv422_601(rgba: &[u8], w: usize, h: usize, top: usize, y: &mut [u8], u: &mut [u8], v: &mut [u8]) {
+pub(crate) fn rgba_to_yuv422_601(rgba: &[u8], w: usize, h: usize, top: usize, y: &mut [u8], u: &mut [u8], v: &mut [u8]) {
     let cw = w.div_ceil(2);
     for row in 0..h {
         let (Some(src), Some(yr), Some(ur), Some(vr)) = (

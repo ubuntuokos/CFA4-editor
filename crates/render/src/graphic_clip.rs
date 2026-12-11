@@ -12,11 +12,12 @@ use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use cfa4_geom::{Affine, Vec2};
-use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, ShapeProps, TextProps, eval_layer};
+use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
 use cfa4_project::{EffectInstance, TrackItem};
+use cfa4_text::charfx::{self, CharAnim, GlyphFx, Order, Unit};
 use cfa4_text::raster::{Xform, apply, fill_into, xform_scale};
-use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, layout_rich, mask, render};
+use cfa4_text::{Align, Caps, Layout, Mask, ParagraphStyle, StrokeKind, StyleRun, TextStyle, Warp, WarpFrame, layout_rich, mask, render, warp};
 use cfa4_time::Tick;
 use rayon::prelude::*;
 
@@ -106,6 +107,56 @@ pub fn text_layout(t: &TextProps) -> Arc<Layout> {
     layout_rich(&t.text, &st, &runs, &ps)
 }
 
+/// The arc / perspective warp of a text layer (F10-C18).
+pub fn text_warp(t: &TextProps) -> Warp {
+    Warp { arc: t.arc, tilt: t.persp_tilt, turn: t.persp_turn, distance: t.persp_distance }
+}
+
+/// The warp of a text layer fitted to its layout (None: straight text).
+pub fn text_warp_frame(t: &TextProps, l: &Layout) -> Option<WarpFrame> {
+    text_warp(t).frame(l)
+}
+
+/// The per-character animation of a text layer for the text engine (F10-C18c).
+pub fn char_anim(t: &TextProps) -> Option<CharAnim> {
+    let a = t.char_anim.as_ref()?;
+    Some(CharAnim {
+        unit: match a.unit {
+            2 => Unit::Word,
+            3 => Unit::Line,
+            _ => Unit::Letter,
+        },
+        order: match a.order {
+            1 => Order::Backward,
+            2 => Order::FromCenter,
+            3 => Order::Random,
+            _ => Order::Forward,
+        },
+        progress: a.progress,
+        overlap: a.overlap,
+        offset: a.offset,
+        scale: a.scale,
+        rotation: a.rotation,
+        opacity: a.opacity,
+    })
+}
+
+/// How a text layer's glyphs are drawn: warped (C18a) and per-glyph animated (C18c).
+#[derive(Default)]
+struct TextFx {
+    frame: Option<WarpFrame>,
+    glyphs: Option<Vec<GlyphFx>>,
+}
+
+/// Draw the glyphs of style `run` (all with None), warped and animated as `tfx` says.
+fn draw_text_run(l: &Layout, tfx: &TextFx, m: &Xform, out: &mut Mask, origin: (i32, i32), run: Option<u16>) {
+    match (&tfx.glyphs, &tfx.frame) {
+        (Some(fx), frame) => charfx::draw_run(l, fx, frame.as_ref(), m, out, origin, run),
+        (None, Some(f)) => warp::draw_run(l, f, m, out, origin, run),
+        (None, None) => render::draw_run(l, m, out, origin, run),
+    }
+}
+
 /// A shape layer's outline in layer pixels (centred on the layer origin).
 pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
     let (w, h) = (s.size.0 / 2.0, s.size.1 / 2.0);
@@ -129,7 +180,13 @@ pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
 /// Content bounds `[x0, y0, x1, y1]` of a layer in layer pixels (text box or shape box).
 pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
     match &spec.content {
-        LayerContent::Text(t) => text_layout(t).bounds,
+        LayerContent::Text(t) => {
+            let l = text_layout(t);
+            match text_warp_frame(t, &l) {
+                Some(f) => f.bounds(l.bounds, 0.0),
+                None => l.bounds,
+            }
+        }
         LayerContent::Shape(s) => match shape_path(s).bounds() {
             Some(b) => [b.0, b.1, b.2, b.3],
             None => [0.0; 4],
@@ -238,7 +295,16 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
 }
 
 /// Solid fill, one mask per distinct colour when text runs carry their own.
-fn paint_solid(px: &mut [f32], cover: &Mask, color: [f32; 4], text: Option<&Layout>, m: &Xform, run_fills: &[Option<[f32; 4]>], origin: (i32, i32)) {
+fn paint_solid(
+    px: &mut [f32],
+    cover: &Mask,
+    color: [f32; 4],
+    text: Option<&Layout>,
+    tfx: &TextFx,
+    m: &Xform,
+    run_fills: &[Option<[f32; 4]>],
+    origin: (i32, i32),
+) {
     let Some(layout) = text.filter(|_| run_fills.iter().any(Option::is_some)) else {
         over_mask(px, cover, premul_linear(color));
         return;
@@ -254,7 +320,7 @@ fn paint_solid(px: &mut [f32], cover: &Mask, color: [f32; 4], text: Option<&Layo
     for (col, runs) in groups {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            render::draw_run(layout, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, tfx, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -269,11 +335,12 @@ fn paint_mixed_gradient(
     inv: &Xform,
     origin: (i32, i32),
     layout: &Layout,
+    tfx: &TextFx,
     m: &Xform,
     run_fills: &[Option<[f32; 4]>],
 ) {
     let mut grad_mask = Mask::new(cover.w, cover.h);
-    render::draw_run(layout, m, &mut grad_mask, origin, Some(0));
+    draw_text_run(layout, tfx, m, &mut grad_mask, origin, Some(0));
     let mut solids: Vec<([f32; 4], Vec<u16>)> = Vec::new();
     for (i, fill) in run_fills.iter().enumerate() {
         let run = (i + 1) as u16;
@@ -283,14 +350,14 @@ fn paint_mixed_gradient(
                 None => solids.push((*col, vec![run])),
             }
         } else {
-            render::draw_run(layout, m, &mut grad_mask, origin, Some(run));
+            draw_text_run(layout, tfx, m, &mut grad_mask, origin, Some(run));
         }
     }
     over_linear_gradient(px, &grad_mask, grad, lb, inv, origin);
     for (col, runs) in solids {
         let mut m_run = Mask::new(cover.w, cover.h);
         for r in runs {
-            render::draw_run(layout, m, &mut m_run, origin, Some(r));
+            draw_text_run(layout, tfx, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
     }
@@ -313,9 +380,29 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         }
         LayerContent::Shape(_) => None,
     };
-    let lb = match &text {
-        Some(l) => l.bounds,
-        None => layer_local_bounds(spec),
+    let frame = match (&spec.content, &text) {
+        (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
+        _ => None,
+    };
+    let glyph_fx = match (&spec.content, &text) {
+        // a finished animation draws exactly like the plain text (glyph cache)
+        (LayerContent::Text(t), Some(l)) => char_anim(t).map(|a| charfx::glyph_fx(l, &t.text, &a)).filter(|fx| fx.iter().any(|f| *f != GlyphFx::NONE)),
+        _ => None,
+    };
+    // animated letters can move outside the laid-out text
+    let reach = match (&text, &glyph_fx) {
+        (Some(l), Some(fx)) => charfx::reach(l, fx),
+        _ => 0.0,
+    };
+    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35).max(reach);
+    // a warped text's box (background, gradient) is the box of the warped text
+    let (lb, ink) = match (&text, &frame) {
+        (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
+        (Some(l), None) => (l.bounds, l.bounds),
+        (None, _) => {
+            let b = layer_local_bounds(spec);
+            (b, b)
+        }
     };
     let shape = match &spec.content {
         LayerContent::Shape(sh) => Some(shape_path(sh).transformed(m)),
@@ -334,8 +421,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             }
         })
         .fold(0.0f32, f32::max);
-    let overhang = text.as_ref().map_or(0.0, |l| l.glyphs.iter().map(|g| g.size).fold(0.0f32, f32::max) * 0.35);
-    let mut bb = bbox_of(m, lb, overhang + stroke_out + 2.0 / s);
+    let mut bb = if frame.is_some() { bbox_of(m, ink, stroke_out + 2.0 / s) } else { bbox_of(m, lb, overhang + stroke_out + 2.0 / s) };
     if let Some((_, pad, _)) = ap.background {
         bb = union(bb, bbox_of(m, lb, pad + 1.0 / s));
     }
@@ -346,8 +432,13 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         let grow = (sh.size + sh.blur) * s + 2.0;
         bb = union(bb, [bb[0] + shadow_dev.0 - grow, bb[1] + shadow_dev.1 - grow, bb[2] + shadow_dev.0 + grow, bb[3] + shadow_dev.1 + grow]);
     }
+    if let Some(gl) = &ap.glow {
+        let grow = (gl.size + gl.blur) * s + 2.0;
+        bb = [bb[0] - grow, bb[1] - grow, bb[2] + grow, bb[3] + grow];
+    }
     // clip to the canvas, keeping enough margin for blur to read content just outside it
     let margin = ap.shadow.as_ref().map_or(2.0, |sh| (sh.blur + sh.size) * s + shadow_dev.0.abs().max(shadow_dev.1.abs()) + 2.0);
+    let margin = ap.glow.as_ref().map_or(margin, |gl| margin.max((gl.blur + gl.size) * s + 2.0));
     let x0 = bb[0].floor().max(-margin) as i32;
     let y0 = bb[1].floor().max(-margin) as i32;
     let x1 = bb[2].ceil().min(cw as f32 + margin) as i32;
@@ -359,9 +450,10 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     if w * h > 64 << 20 {
         return None;
     }
+    let tfx = TextFx { frame, glyphs: glyph_fx };
     let mut cover = Mask::new(w, h);
     if let Some(l) = &text {
-        render::draw(l, m, &mut cover, (x0, y0));
+        draw_text_run(l, &tfx, m, &mut cover, (x0, y0), None);
     }
     if let Some(p) = &shape {
         fill_into(p, &mut cover, -x0 as f32, -y0 as f32);
@@ -399,6 +491,21 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         let u = mask::blur(&u, sh.blur * s / 3.0);
         over_mask(&mut px, &u, premul_linear(sh.color));
     }
+    // the glow: the layer's ink spread and blurred, over the shadow and under everything else
+    if let Some(gl) = &ap.glow {
+        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        for (sm, _) in &strokes {
+            u.max_with(sm);
+        }
+        if let Some((bm, _)) = &bg {
+            u.max_with(bm);
+        }
+        if gl.size > 0.0 {
+            u = mask::stroke(&u, gl.size * s, StrokeKind::Outer);
+        }
+        let u = mask::blur(&u, gl.blur * s / 3.0);
+        over_mask(&mut px, &u, premul_linear(gl.color));
+    }
     if let Some((bm, c)) = &bg {
         over_mask(&mut px, bm, premul_linear(*c));
     }
@@ -418,23 +525,109 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         if run_fills.iter().any(Option::is_some)
             && let Some(layout) = &text
         {
-            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, m, &run_fills);
+            paint_mixed_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0), layout, &tfx, m, &run_fills);
         } else {
             over_linear_gradient(&mut px, &cover, grad, lb, &inv, (x0, y0));
         }
     } else if let Some(c) = ap.fill {
-        paint_solid(&mut px, &cover, c, text.as_deref(), m, &run_fills, (x0, y0));
+        paint_solid(&mut px, &cover, c, text.as_deref(), &tfx, m, &run_fills, (x0, y0));
     }
     for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
         if !outer(*k) {
             over_mask(&mut px, sm, premul_linear(*c));
         }
     }
+    if let Some(rv) = &spec.reveal
+        && let Some(inv) = invert_xform(m)
+    {
+        apply_reveal(&mut px, w, rv, lb, &inv, (x0, y0));
+    }
     let op = spec.transform.opacity;
     if op < 1.0 {
         px.iter_mut().for_each(|v| *v *= op);
     }
     Some(LayerRaster { x: x0, y: y0, img: Image { w, h, px } })
+}
+
+/// How much of a point at `(lx, ly)` (layer pixels) a reveal shows: 0 hidden … 1 shown. `lb` is
+/// the layer's box; the soft edge is `softness` layer pixels wide.
+pub fn reveal_factor(rv: &Reveal, lb: [f32; 4], lx: f32, ly: f32) -> f32 {
+    let (w, h) = ((lb[2] - lb[0]).max(1e-3), (lb[3] - lb[1]).max(1e-3));
+    // position along the wipe (0 where it starts, 1 where it ends) and the wipe's length
+    let (u, len) = match rv.kind {
+        1 => ((lx - lb[0]) / w, w),
+        2 => ((lb[2] - lx) / w, w),
+        3 => ((ly - lb[1]) / h, h),
+        4 => ((lb[3] - ly) / h, h),
+        5 => (((lx - (lb[0] + lb[2]) * 0.5) / (w * 0.5)).abs(), w * 0.5),
+        _ => return 1.0,
+    };
+    let soft = (rv.softness / len).max(0.0);
+    let p = rv.progress.clamp(0.0, 1.0);
+    if soft <= 1e-6 {
+        return if u < p || p >= 1.0 { 1.0 } else { 0.0 };
+    }
+    // the soft edge travels from before the start (nothing shown at 0 %) to past the end (all
+    // shown at 100 %)
+    ((p * (1.0 + soft) - u) / soft).clamp(0.0, 1.0)
+}
+
+/// Fade the premultiplied pixels `px` (`w` wide, device position `origin`) by the reveal.
+fn apply_reveal(px: &mut [f32], w: usize, rv: &Reveal, lb: [f32; 4], inv: &Xform, origin: (i32, i32)) {
+    if w == 0 {
+        return;
+    }
+    px.par_chunks_mut(4 * w).enumerate().for_each(|(row, dest)| {
+        let py = origin.1 as f32 + row as f32 + 0.5;
+        for (col, p) in dest.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            if p[3] <= 0.0 {
+                continue;
+            }
+            let (lx, ly) = apply(inv, origin.0 as f32 + col as f32 + 0.5, py);
+            let k = reveal_factor(rv, lb, lx, ly);
+            if k < 1.0 {
+                p.iter_mut().for_each(|v| *v *= k);
+            }
+        }
+    });
+}
+
+/// Keep (`invert` false) or cut away (`invert` true) the pixels of `img` by the coverage of mask
+/// raster `r` placed at offset (`dx`, `dy`): Mask with Layer (F10-C18b).
+pub fn apply_layer_mask(img: &mut Image, r: &LayerRaster, dx: i32, dy: i32, invert: bool) {
+    let (rx, ry) = (r.x + dx, r.y + dy);
+    let iw = img.w;
+    if iw == 0 {
+        return;
+    }
+    img.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
+        let sy = y as i32 - ry;
+        for x in 0..iw {
+            let sx = x as i32 - rx;
+            let cov = if sy >= 0 && sx >= 0 && (sy as usize) < r.img.h && (sx as usize) < r.img.w {
+                r.img.px.get((sy as usize * r.img.w + sx as usize) * 4 + 3).copied().unwrap_or(0.0).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            let k = if invert { 1.0 - cov } else { cov };
+            if k < 1.0
+                && let Some(d) = row.get_mut(x * 4..x * 4 + 4)
+            {
+                d.iter_mut().for_each(|v| *v *= k);
+            }
+        }
+    });
+}
+
+/// Composite layer rasters in paint order into `img` (offset `dx`, `dy`); a mask layer keeps or
+/// cuts away what is below it instead of being drawn.
+fn compose_rasters(img: &mut Image, rasters: &[(Arc<LayerRaster>, Option<bool>)], dx: i32, dy: i32) {
+    for (r, mask) in rasters {
+        match mask {
+            Some(invert) => apply_layer_mask(img, r, dx, dy, *invert),
+            None => composite_raster(img, r, dx, dy),
+        }
+    }
 }
 
 type Cache = Mutex<HashMap<u64, (u64, Option<Arc<LayerRaster>>)>>;
@@ -636,29 +829,49 @@ pub fn render_graphic_layers(effects: &[EffectInstance], t: Tick, canvas: (u32, 
 }
 
 fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
+    let masked = specs.iter().any(|s| s.enabled && s.mask.is_some());
+    let mut rasters = Vec::new();
     for spec in specs {
         let lm = xform(&m.then_apply(&layer_matrix(spec)));
-        if let Some(r) = raster_layer_cached(spec, &lm, out.w, out.h) {
-            composite_raster(out, &r, 0, 0);
+        match raster_layer_cached(spec, &lm, out.w, out.h) {
+            Some(r) if masked => rasters.push((r, spec.mask)),
+            Some(r) => composite_raster(out, &r, 0, 0),
+            // a mask with no ink keeps nothing (an inverted one cuts nothing)
+            None if spec.enabled && spec.mask == Some(false) => rasters.push((Arc::new(LayerRaster { x: 0, y: 0, img: Image::new(0, 0) }), Some(false))),
+            None => {}
         }
+    }
+    if masked {
+        // the graphic is put together on its own, so a mask never reaches what is under the clip
+        let mut own = Image::new(out.w, out.h);
+        compose_rasters(&mut own, &rasters, 0, 0);
+        let whole = LayerRaster { x: 0, y: 0, img: own };
+        composite_raster(out, &whole, 0, 0);
     }
 }
 
 /// All layers composed into one tight image (for the GPU plan): `(image, x, y)` in output pixels.
 pub fn render_graphic_tight(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, w: usize, h: usize) -> Option<(Image, i32, i32)> {
-    let rasters: Vec<Arc<LayerRaster>> =
-        item_layer_specs(item, mt, canvas).iter().filter_map(|(_, spec)| raster_layer_cached(spec, &xform(&m.then_apply(&layer_matrix(spec))), w, h)).collect();
-    let x0 = rasters.iter().map(|r| r.x).min()?.max(0);
-    let y0 = rasters.iter().map(|r| r.y).min()?.max(0);
-    let x1 = rasters.iter().map(|r| r.x + r.img.w as i32).max()?.min(w as i32);
-    let y1 = rasters.iter().map(|r| r.y + r.img.h as i32).max()?.min(h as i32);
+    let mut rasters: Vec<(Arc<LayerRaster>, Option<bool>)> = Vec::new();
+    for (_, spec) in item_layer_specs(item, mt, canvas) {
+        match raster_layer_cached(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h) {
+            Some(r) => rasters.push((r, spec.mask)),
+            // a mask with no ink keeps nothing below it
+            None if spec.enabled && spec.mask == Some(false) => rasters.clear(),
+            None => {}
+        }
+    }
+    // only drawn layers decide the extent: a mask can only take away
+    let drawn = || rasters.iter().filter(|(_, mk)| mk.is_none()).map(|(r, _)| r);
+    let x0 = drawn().map(|r| r.x).min()?.max(0);
+    let y0 = drawn().map(|r| r.y).min()?.max(0);
+    let x1 = drawn().map(|r| r.x + r.img.w as i32).max()?.min(w as i32);
+    let y1 = drawn().map(|r| r.y + r.img.h as i32).max()?.min(h as i32);
     if x1 <= x0 || y1 <= y0 {
         return None;
     }
     let mut img = Image::new((x1 - x0) as usize, (y1 - y0) as usize);
-    for r in &rasters {
-        composite_raster(&mut img, r, -x0, -y0);
-    }
+    compose_rasters(&mut img, &rasters, -x0, -y0);
     Some((img, x0, y0))
 }
 
@@ -696,6 +909,153 @@ mod tests {
             }
         }
         b
+    }
+
+    #[test]
+    fn arc_and_perspective_warp_the_text() {
+        let draw = |arc: f64, tilt: f64| {
+            let mut e = new_text_layer("CURVED TITLE", Vec2::new(40.0, 200.0), 48.0);
+            set(&mut e, "arc", ParamValue::Float(arc));
+            set(&mut e, "persp_tilt", ParamValue::Float(tilt));
+            let mut img = Image::new(600, 400);
+            render_graphic_layers(&[e.clone()], Tick::ZERO, (600, 400), &Affine::IDENTITY, &mut img);
+            let spec = eval_layer(&e, Tick::ZERO, (600, 400)).unwrap();
+            (ink_box(&img).expect("ink"), layer_local_bounds(&spec), img)
+        };
+        let (flat, flat_b, _) = draw(0.0, 0.0);
+        let (arched, arched_b, img) = draw(120.0, 0.0);
+        // the ends fall below the straight baseline, so the ink grows taller and narrower
+        assert!(arched[3] > flat[3] + 10, "{arched:?} vs {flat:?}");
+        assert!(arched[2] - arched[0] < flat[2] - flat[0], "{arched:?} vs {flat:?}");
+        assert!(arched_b[3] > flat_b[3] + 10.0, "the selection box follows the arc: {arched_b:?}");
+        // the middle letters stay up, the outer ones come down: no ink in the bottom centre
+        let mid = (arched[0] + arched[2]) / 2;
+        assert!((arched[3] - 5..=arched[3]).all(|y| img.get(mid, y)[3] < 0.5));
+        let (tilted, _, _) = draw(0.0, 60.0);
+        assert!(tilted[3] - tilted[1] < flat[3] - flat[1], "tilting back flattens the text: {tilted:?} vs {flat:?}");
+    }
+
+    #[test]
+    fn glow_lights_around_the_ink() {
+        let draw = |glow: bool| {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(100.0, 60.0), vec![]);
+            set(&mut e, "glow", ParamValue::Bool(glow));
+            set(&mut e, "glow_color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+            set(&mut e, "glow_opacity", ParamValue::Float(100.0));
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let (plain, lit) = (draw(false), draw(true));
+        // just outside the right edge (x 250): dark without the glow, green with it
+        assert_eq!(plain.get(256, 150)[3], 0.0);
+        let p = lit.get(256, 150);
+        assert!(p[3] > 0.2 && p[1] > p[0] && p[1] > p[2], "{p:?}");
+        // the fill itself is unchanged
+        assert_eq!(lit.get(200, 150), plain.get(200, 150));
+    }
+
+    #[test]
+    fn a_layer_masks_the_layers_below_it() {
+        let backdrop = || {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(400.0, 300.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([1.0, 0.0, 0.0, 1.0]));
+            e
+        };
+        let mask = |invert: bool| {
+            let mut e = new_shape_layer(1, Vec2::new(200.0, 150.0), Vec2::new(100.0, 100.0), vec![]);
+            set(&mut e, "mask", ParamValue::Bool(true));
+            set(&mut e, "mask_invert", ParamValue::Bool(invert));
+            e
+        };
+        let above = || {
+            let mut e = new_shape_layer(0, Vec2::new(20.0, 20.0), Vec2::new(20.0, 20.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+            e
+        };
+        let draw = |layers: Vec<EffectInstance>| {
+            // what is under the clip (blue) is never touched by a mask
+            let mut img = Image::new(400, 300);
+            img.px.chunks_mut(4).for_each(|p| p.copy_from_slice(&[0.0, 0.0, 1.0, 1.0]));
+            render_graphic_layers(&layers, Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let red = |p: [f32; 4]| p[0] > 0.9 && p[2] < 0.05;
+        let blue = |p: [f32; 4]| p[2] > 0.9 && p[0] < 0.05 && p[1] < 0.05;
+        let img = draw(vec![backdrop(), mask(false), above()]);
+        assert!(red(img.get(200, 150)), "kept inside the ellipse");
+        assert!(blue(img.get(30, 280)), "cut away outside it, showing what is under the clip");
+        assert!(img.get(20, 20)[1] > 0.9, "a layer above the mask is not masked");
+        let img = draw(vec![backdrop(), mask(true)]);
+        assert!(blue(img.get(200, 150)) && red(img.get(30, 280)), "an inverted mask cuts the ellipse out");
+        // the GPU path's tight image agrees
+        let it = graphic_item(vec![backdrop(), mask(false)]);
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        let at = |px: usize, py: usize| tight.get(px - x as usize, py - y as usize);
+        assert!(red(at(200, 150)) && at(30, 280)[3] == 0.0);
+    }
+
+    #[test]
+    fn a_reveal_uncovers_the_layer() {
+        let draw = |kind: u32, progress: f64| {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(200.0, 100.0), vec![]);
+            set(&mut e, "reveal", ParamValue::Choice(kind));
+            set(&mut e, "reveal_progress", ParamValue::Float(progress));
+            set(&mut e, "reveal_softness", ParamValue::Float(0.0));
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        // the box runs from x 100 to 300 and y 100 to 200
+        let half = draw(1, 50.0);
+        assert!(half.get(150, 150)[3] > 0.9 && half.get(250, 150)[3] == 0.0, "left to right, half way");
+        let half = draw(2, 50.0);
+        assert!(half.get(150, 150)[3] == 0.0 && half.get(250, 150)[3] > 0.9, "right to left");
+        let half = draw(3, 50.0);
+        assert!(half.get(200, 120)[3] > 0.9 && half.get(200, 180)[3] == 0.0, "top to bottom");
+        let half = draw(5, 50.0);
+        assert!(half.get(200, 150)[3] > 0.9 && half.get(110, 150)[3] == 0.0, "from the centre");
+        assert!(draw(1, 0.0).px.iter().all(|v| *v == 0.0), "nothing at 0 %");
+        assert!(draw(1, 100.0).get(299, 150)[3] > 0.9, "everything at 100 %");
+        // a soft edge fades
+        let rv = Reveal { kind: 1, progress: 0.5, softness: 40.0 };
+        let lb = [100.0, 100.0, 300.0, 200.0];
+        let (a, b, c) = (reveal_factor(&rv, lb, 120.0, 150.0), reveal_factor(&rv, lb, 200.0, 150.0), reveal_factor(&rv, lb, 290.0, 150.0));
+        assert!(a == 1.0 && b > 0.0 && b < 1.0 && c == 0.0, "{a} {b} {c}");
+        assert_eq!(reveal_factor(&Reveal { progress: 0.0, ..rv.clone() }, lb, 100.0, 150.0), 0.0);
+        assert_eq!(reveal_factor(&Reveal { progress: 1.0, ..rv }, lb, 300.0, 150.0), 1.0);
+    }
+
+    #[test]
+    fn letters_animate_in_one_after_another() {
+        let draw = |progress: f64, unit: u32| {
+            let mut e = new_text_layer("ABCDEF", Vec2::new(40.0, 150.0), 48.0);
+            set(&mut e, "char_anim", ParamValue::Choice(unit));
+            set(&mut e, "char_progress", ParamValue::Float(progress));
+            set(&mut e, "char_overlap", ParamValue::Float(0.0));
+            set(&mut e, "char_offset", ParamValue::Vec2(Vec2::new(0.0, 80.0)));
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let plain = {
+            let e = new_text_layer("ABCDEF", Vec2::new(40.0, 150.0), 48.0);
+            let mut img = Image::new(400, 300);
+            render_graphic_layers(&[e], Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        assert!(draw(0.0, 1).px.iter().all(|v| *v == 0.0), "every letter starts transparent");
+        assert!(draw(100.0, 1).px == plain.px, "at 100 % the text is as laid out");
+        // half way: the first letters are in place, the last ones not yet
+        let half = draw(50.0, 1);
+        let b = ink_box(&plain).unwrap();
+        let cols =
+            |img: &Image, x0: usize, x1: usize| (x0..x1).flat_map(|x| (b[1]..=b[3]).map(move |y| (x, y))).filter(|&(x, y)| img.get(x, y)[3] > 0.5).count();
+        let third = (b[2] - b[0]) / 3;
+        assert!(cols(&half, b[0], b[0] + third) > cols(&plain, b[0], b[0] + third) * 9 / 10, "the first letters are in");
+        assert_eq!(cols(&half, b[2] - third / 2, b[2] + 1), 0, "the last letter has not arrived");
+        // one word moves as one: at 0 % nothing, at 100 % everything
+        assert!(draw(0.0, 2).px.iter().all(|v| *v == 0.0));
     }
 
     #[test]

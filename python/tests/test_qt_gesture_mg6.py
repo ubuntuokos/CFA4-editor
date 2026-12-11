@@ -60,7 +60,19 @@ class _Engine:
         return 0
 
     def samples(self) -> list[dict[str, Any]]:
-        return [params for command, params in self.sent if command == "surface.gesture.sample"]
+        # MG7 E7: the window-active signal (``activate``/``focus`` with nothing armed) is not a
+        # mouse sample
+        return [
+            params
+            for command, params in self.sent
+            if command == "surface.gesture.sample" and not _window_signal(params)
+        ]
+
+
+def _window_signal(params: dict[str, Any]) -> bool:
+    return params.get("op") == "activate" or (
+        params.get("op") == "focus" and "widget" not in params and "x" not in params
+    )
 
 
 def _setup(app: Any, engine: _Engine) -> tuple[QtWidgets.QWidget, QtWidgets.QWidget, QtWidgets.QWidget, GestureLayer]:

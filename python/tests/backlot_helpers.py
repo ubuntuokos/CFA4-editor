@@ -50,3 +50,14 @@ def backlot_events(engine: Engine) -> list[dict[str, Any]]:
 def count(engine: Engine, table: str) -> int:
     with engine.connect() as conn:
         return int(conn.execute(text(f"SELECT count(*) FROM backlot.{table}")).scalar_one())  # noqa: S608
+
+
+def force_status(engine: Engine, production_id: uuid.UUID, code: str) -> None:
+    """Set a production's status straight in the database (test set-up only: since step 4 the status changes by workflow
+    transitions, and a test about something else just needs the production to be in a given state)."""
+    with engine.begin() as conn:
+        done = conn.execute(
+            text("UPDATE backlot.production SET status_id = (SELECT s.id FROM backlot.status s JOIN backlot.production_type pt "
+                 "ON pt.status_list_id = s.status_list_id JOIN backlot.production p ON p.type_id = pt.id "
+                 "WHERE p.id = :p AND s.code = :c) WHERE id = :p"), {"p": production_id, "c": code})  # fmt: skip
+        assert done.rowcount == 1

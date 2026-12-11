@@ -16,6 +16,11 @@
 # `restricted` (not a default format) builds cfa4-restricted-extras, the separate .deb with the same
 # FFmpeg plus x264/x265 (`--restricted` build) in /opt/cfa4/ffmpeg-VERSION-restricted (Ubuntu
 # model, docs/licensing.md §7). --without-ffmpeg is for local tests of the tarball only.
+# DCP-o-matic (plan CFA4-DCPOMATIC-001 D9, DCPOM-5): the .deb carries CFA4's own pinned build of
+# its command-line tools in /usr/lib/cfa4/dcpomatic (off PATH, no menu entry), built beforehand by
+#   DCPOM_DIR=$CFA4_DCPOMATIC_BUILD DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic scripts/dev/build-dcpomatic.sh
+# (CFA4_DCPOMATIC_BUILD, default /opt/cfa4/dcpomatic-build) and staged by stage-dcpomatic.sh, which
+# also writes the exact source next to the packages. The other formats carry no DCP-o-matic.
 set -euo pipefail
 # CFA4 LICENSE/IDENTITY GATE: packaging is developer-only until the CFA4 icons,
 # runtime identity and all third-party attribution have been audited.
@@ -88,6 +93,12 @@ else
   warn "--without-ffmpeg: a local test tarball without the FFmpeg backend, not a release package"
 fi
 
+DCPOMATIC_BUILD="${CFA4_DCPOMATIC_BUILD:-/opt/cfa4/dcpomatic-build}"
+if has deb && [[ ! -x "$DCPOMATIC_BUILD/prefix/bin/dcpomatic2_cli" ]]; then
+  echo "error: no DCP-o-matic build in $DCPOMATIC_BUILD (DCPOM_DIR=$DCPOMATIC_BUILD DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic scripts/dev/build-dcpomatic.sh; CFA4_DCPOMATIC_BUILD moves it)" >&2
+  exit 1
+fi
+
 if has appimage && [[ ! -d "${CFA4_PYSIDE6_WHEELS:-}" ]]; then
   echo "error: the AppImage carries the Qt GUI's PySide6: set CFA4_PYSIDE6_WHEELS to a local wheelhouse with the wheels pinned in requirements/linux-amd64.txt" >&2
   exit 1
@@ -153,9 +164,17 @@ if [[ "$WITH_FFMPEG" == 1 ]]; then
       --depends-out "$WORK/ffmpeg-depends.txt"
   fi
 fi
+# CFA4's DCP-o-matic, only in the .deb (D9): a tree of its own, like the .deb's FFmpeg.
+DCPOM_DEB="$WORK/deb-dcpomatic"
+if has deb; then
+  bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
+    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-2.18.51-source.tar.gz"
+fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)
 install -Dm644 "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
+# Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
+install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
 install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
@@ -176,6 +195,7 @@ bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
+  desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
 fi
 if command -v appstreamcli >/dev/null; then
   appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
@@ -194,9 +214,11 @@ fi
 if has deb; then
   export VERSION
   # nfpm.yaml pins arch=amd64; only VERSION is read from the environment. The FFmpeg libraries'
-  # Ubuntu packages replace the @FFMPEG_DEPENDS@ line. Only the pinned nfpm runs (check-nfpm.sh).
-  bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$WORK/ffmpeg-depends.txt" "$DIST/$BASENAME.deb" \
-    STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB"
+  # Ubuntu packages, with those of the DCP-o-matic tools, replace the @FFMPEG_DEPENDS@ line. Only
+  # the pinned nfpm runs (check-nfpm.sh).
+  sort -u "$WORK/ffmpeg-depends.txt" "$WORK/dcpomatic-depends.txt" >"$WORK/deb-depends.txt"
+  bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$WORK/deb-depends.txt" "$DIST/$BASENAME.deb" \
+    STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
 fi
 
 # ---- cfa4-restricted-extras .deb (only on request: --formats "... restricted") ---------------------

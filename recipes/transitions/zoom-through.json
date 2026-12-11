@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "transition-zoom-through",
+  "name": "Zoom through",
+  "category": "transition",
+  "summary": "The outgoing clip zooms in and fades away; the incoming one settles from a slight zoom.",
+  "tags": [
+    "zoom",
+    "scale",
+    "through"
+  ],
+  "duration": 254016000000,
+  "steps": [
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": 1.6,
+          "easing": "ease_in"
+        }
+      ]
+    },
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_y",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": 1.6,
+          "easing": "ease_in"
+        }
+      ]
+    },
+    {
+      "target": "from",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": 0.0,
+          "easing": "ease_in"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.4
+        },
+        {
+          "at": 254016000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_y",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.4
+        },
+        {
+          "at": 254016000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "target": "to",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 254016000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

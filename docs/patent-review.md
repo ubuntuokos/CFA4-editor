@@ -130,6 +130,7 @@ szabadalommal védett formátumot.
 | QCELP (QCELP-13K) | dekódolás; `.qcp` fájlok olvasása | `crates/qcelp` (az FFmpeg portja) | alap | függőben | | |
 | TTA (True Audio) | dekódolás; `.tta` és Matroska olvasása | `crates/tta` (a libtta portja) | alap | függőben | | |
 | WavPack | dekódolás; `.wv` és Matroska (`A_WAVPACK4`) olvasása | `crates/wavpack` (az FFmpeg portja) | alap | függőben | | |
+| Monkey's Audio (APE) | dekódolás; `.ape` fájlok olvasása | `crates/ape` (az FFmpeg portja) | alap | függőben | | |
 | NTT TwinVQ (VQF) | dekódolás; `.vqf`, `.vql`, `.vqe` fájlok olvasása | `crates/twinvq` (az FFmpeg vqf-demuxerének és TwinVQ-dekóderének portja) | alap | függőben | | |
 | Voxware MetaSound | dekódolás; WAV (0x0075) fájlok olvasása | `crates/twinvq` (az FFmpeg MetaSound-dekóderének portja) | alap | függőben | | |
 | Yamaha ADPCM, Dialogic OKI ADPCM | dekódolás; WAV (0x0020, 0x0010) olvasása | `crates/yamaha-oki` (az FFmpeg adpcm.c portja) | alap | függőben | | |

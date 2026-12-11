@@ -423,6 +423,46 @@ A melléklet 0.3 és 0.6 pontja szerint, friss main-ből (a 2026-11-15-i első i
 - Nyitott, a későbbi fázisokhoz kötve: a C18–C22 elemei (tipográfia, mozgás, átmenetek, narráció,
   a kézi módosításokból a stílus) a megvalósulásukkal kerülnek a sablonba.
 
+### C18 – Tipográfia (CFA4-TITLE-CREDITS-001 2.1 B, TC-F2) – **KÉSZ (2026-12-08)**
+
+A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), friss main-ből.
+
+- **C18a – körív, perspektíva, ragyogás – KÉSZ (2026-12-07):** a szövegréteg *Text Warp*
+  csoportja: `arc` (a szöveg szélessége ennyi fokos körívre hajlik; pozitív felfelé ível),
+  `persp_tilt` / `persp_turn` (döntés a vízszintes, fordítás a függőleges tengely körül),
+  `persp_distance` (nézőtávolság); mind kulcsképkockázható. A torzítás a kész elrendezés
+  körvonalain fut (`cfa4_text::warp`), így a tördelés, a karakterstílusok és a színátmenet
+  megmarad; a kijelölődoboz és a háttérdoboz a torzított szöveget követi. Függőleges szöveg nem
+  torzul. A Megjelenés csoportban *Glow* (ragyogás: szín, átlátszatlanság, méret, elmosás) minden
+  rétegen, az árnyék fölött, a kitöltés és a körvonalak alatt. Qt6: *Text Warp* szakasz és
+  *Glow* sor az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18b – maszkolás réteggel, felfedés – KÉSZ (2026-12-08):** a *Mask and Reveal* csoport
+  minden rétegen. `mask` (*Mask with Layer*): a réteg nem rajzolódik ki, hanem ahol tintája van,
+  ott megtartja (`mask_invert`: kivágja) az alatta lévő rétegeket a grafikán belül; a klip alatti
+  képhez nem nyúl. `reveal` (balról jobbra, jobbról balra, fentről le, lentről fel, középről) és a
+  kulcsképkockázható `reveal_progress` (0 % rejtett, 100 % látszik) és `reveal_softness` (lágy
+  él, px): szövegfelfedés törlő átmenettel. A GPU-terv szűk képe ugyanígy maszkol. Qt6: *Mask
+  and Reveal* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18c – betűnkénti animáció – KÉSZ (2026-12-08):** a szövegréteg *Character Animation*
+  csoportja: `char_anim` (betűk, szavak vagy sorok), `char_order` (előre, visszafelé, középről,
+  véletlen, de mindig ugyanabban a sorrendben), a kulcsképkockázható `char_progress` (0 % minden
+  egység a kezdőállapotában, 100 % a beírt szöveg) és `char_overlap` (0 % egymás után, 100 %
+  egyszerre), valamint a kezdőállapot: `char_offset`, `char_scale`, `char_rotation`,
+  `char_opacity`. Minden egység a saját közepe körül, lágyított görbével áll a helyére
+  (`cfa4_text::charfx`); a C18a torzítással együtt is működik, az aláhúzás nem animálódik. Qt6:
+  *Character Animation* szakasz az Essential Graphics szerkesztőjében, 32 nyelven.
+- **C18d – a stáblista-stílusok is elérik – KÉSZ (2026-12-08):** minden betűstílus (`body`,
+  `head`, `tail`, `voice`, így minden tartalomstílus) új, elhagyható mezői: `arc`,
+  `perspectiveTilt` / `perspectiveTurn` / `perspectiveDistance`, `glow`, `animate` (betűnkénti
+  animáció: egység, sorrend, átfedés, kezdőállapot, `frames`) és `reveal` (irány, lágy él,
+  `frames`); a szövegréteg C18a–C18c paramétereire képeződnek le, a képpontértékek a képmérettel
+  skálázódnak. Kártyán a blokk belépésekor (a lépcsőzéssel együtt), gördülő és futó oldalon
+  akkor indul, amikor a szöveg beér a képbe; közönséges kulcsképkockák, utólag szerkeszthetők.
+  A használatlan mezők nem kerülnek a mentett stílusba, így a régi fájlok változatlanok. A
+  stílusok JSON-ban élnek (külön Qt-szerkesztőjük nincs), új felületi szöveg nem kellett. A
+  *Mask with Layer* nem kapott stílusmezőt: egy stáblistaoldalon a szöveg maszkként a többi
+  blokkot takarná el.
+
 ## 5. Sorrend és függőségek
 
 ```text

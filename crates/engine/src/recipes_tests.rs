@@ -214,14 +214,30 @@ fn refused_applies_change_nothing() {
 }
 
 #[test]
-fn applying_twice_replaces_the_animation_not_adds_to_it() {
+fn applying_twice_needs_replace_and_then_replaces_not_adds() {
     let (mut s, _d) = library();
     let id = clips(&s, 1)[0];
-    for _ in 0..2 {
-        s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
-    }
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap();
+    let before = s.project.clone();
+    // J-1: the clip's own keyframes inside the recipe's range are protected
+    let e = s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id]})).unwrap_err().to_string();
+    assert!(e.contains("replace"), "{e}");
+    assert_eq!(s.project, before, "a refused apply changes nothing");
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": true})).unwrap();
     assert_eq!(param(&s, id, "motion", "position").keyframes.len(), 2);
     assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 2);
+    assert!(s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "replace": "yes"})).is_err());
+}
+
+#[test]
+fn keyframes_outside_the_recipe_range_stay() {
+    let (mut s, _d) = library();
+    let id = clips(&s, 1)[0];
+    // the recipe covers 0..1 s of the clip; a key at 5 s is the user's own
+    let t0 = clip(&s, id).start;
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0 + 5 * SEC})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "soft-title-rise", "clips": [id], "time": t0.0})).unwrap();
+    assert_eq!(param(&s, id, "opacity", "opacity").keyframes.len(), 4, "the two ranges do not touch: both stay");
 }
 
 #[test]
@@ -251,4 +267,111 @@ fn a_source_text_previews_like_an_import_and_is_stored_nowhere() {
     bad["steps"][0]["keys"][0]["value"] = json!(9999.0);
     assert!(s.execute("recipe.curves", json!({"source": serde_json::to_string(&bad).unwrap()})).is_err());
     assert!(s.execute("recipe.curves", json!({"source": 5})).is_err());
+}
+
+// ---------- F6a: transition recipes ----------
+
+fn dip() -> Value {
+    json!({
+        "schema_version": 1, "id": "dip-fade", "name": "Dip fade", "category": "transition",
+        "summary": "The outgoing clip fades out, the incoming one fades in.", "tags": ["fade", "dip"], "duration": SEC,
+        "steps": [
+            { "target": "from", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 1.0 }, { "at": SEC, "value": 0.0, "easing": "ease_in_out" } ] },
+            { "target": "to", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "ease_in_out" } ] }
+        ],
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+fn transition_library() -> (Session, Vec<u64>) {
+    let (mut s, d) = library();
+    std::fs::write(d.join("dip.json"), serde_json::to_vec(&dip()).unwrap()).unwrap();
+    s.execute("recipe.loadDir", json!({"path": d.to_string_lossy()})).unwrap();
+    let c = clips(&s, 2);
+    let (a, b) = (clip(&s, c[0]), clip(&s, c[1]));
+    assert_eq!(a.end(), b.start, "the demo clips touch");
+    (s, c)
+}
+
+#[test]
+fn a_transition_recipe_is_cut_to_what_each_clip_shows() {
+    let (mut s, c) = transition_library();
+    let cut = clip(&s, c[0]).end();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1]})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0 - SEC / 2), "centred on the cut: {r}");
+    let (pa, pb) = (param(&s, c[0], "opacity", "opacity"), param(&s, c[1], "opacity", "opacity"));
+    // the outgoing clip keeps the first half of the fade and ends at the cut, half way down
+    let last = pa.keyframes.last().unwrap();
+    assert_eq!(last.time.0, clip(&s, c[0]).source_time_at(cut).0);
+    assert!((pa.f64_at(last.time) - 50.0).abs() < 1.0, "half way at the cut: {}", pa.f64_at(last.time));
+    assert_eq!(pa.keyframes.len(), 2, "{:?}", pa.keyframes);
+    // the incoming clip starts half way up and ends at the full value
+    assert_eq!(pb.keyframes.len(), 2, "{:?}", pb.keyframes);
+    assert!((pb.f64_at(pb.keyframes[0].time) - 50.0).abs() < 1.0);
+    assert!((pb.f64_at(pb.keyframes[1].time) - 100.0).abs() < 1e-9);
+    // one undo step
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(param(&s, c[0], "opacity", "opacity").keyframes.is_empty());
+    assert!(param(&s, c[1], "opacity", "opacity").keyframes.is_empty());
+}
+
+#[test]
+fn a_transition_can_start_or_end_at_the_cut() {
+    let (mut s, c) = transition_library();
+    let cut = clip(&s, c[0]).end();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "start"})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0));
+    // starting at the cut, the outgoing clip shows none of the fade: nothing is written to it
+    assert!(param(&s, c[0], "opacity", "opacity").keyframes.is_empty());
+    s.execute("edit.undo", json!({})).unwrap();
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "end"})).unwrap();
+    assert_eq!(r["origin"], json!(cut.0 - SEC));
+    assert_eq!(param(&s, c[0], "opacity", "opacity").keyframes.len(), 2, "the whole fade-out lies in the outgoing clip");
+    assert!(param(&s, c[1], "opacity", "opacity").keyframes.is_empty(), "and none of the fade-in in the incoming one");
+}
+
+#[test]
+fn refused_transitions_change_nothing() {
+    let (mut s, c) = transition_library();
+    let before = s.project.clone();
+    let mut bad = |p: Value| s.execute("recipe.applyTransition", p).is_err();
+    assert!(bad(json!({"recipe": "blur-in", "from": c[0], "to": c[1]})), "an effects recipe is not a transition");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0]})), "needs both clips");
+    assert!(bad(json!({"recipe": "dip-fade"})), "no selection, no clips");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0], "to": c[0]})));
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[1], "to": c[0]})), "the incoming clip must come after");
+    assert!(bad(json!({"recipe": "dip-fade", "from": c[0], "to": c[1], "align": "left"})));
+    assert!(bad(json!({"recipe": "dip-fade", "from": 999_999, "to": c[1]})));
+    assert!(bad(json!({"recipe": "nothing", "from": c[0], "to": c[1]})));
+    assert_eq!(s.project, before, "a refused request leaves the project as it was");
+}
+
+#[test]
+fn every_shipped_transition_loads_and_applies() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("recipes/transitions");
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["rejected"].as_array().unwrap().len(), 0, "{r}");
+    let list = s.execute("recipe.search", json!({"category": "transition"})).unwrap();
+    let ids: Vec<String> = list["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(ids.len(), 6, "{ids:?}");
+    let c = clips(&s, 2);
+    for id in ids {
+        let r = s.execute("recipe.applyTransition", json!({"recipe": id, "from": c[0], "to": c[1]})).unwrap_or_else(|e| panic!("{id}: {e}"));
+        assert!(!r["applied"].as_array().unwrap().is_empty(), "{id}: {r}");
+        s.execute("edit.undo", json!({})).unwrap();
+    }
+}
+
+#[test]
+fn a_transition_takes_the_two_selected_clips_in_time_order() {
+    let (mut s, c) = transition_library();
+    s.state.selection = vec![ClipId(c[1]), ClipId(c[0])];
+    let r = s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).unwrap();
+    let applied = r["applied"].as_array().unwrap();
+    assert_eq!(applied.iter().find(|a| a["slot"] == "from").unwrap()["clip"], json!(c[0]), "{r}");
+    s.state.selection = vec![ClipId(c[0])];
+    assert!(s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).is_err(), "one clip is not an edit");
 }

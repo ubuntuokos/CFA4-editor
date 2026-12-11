@@ -12,20 +12,26 @@
 //! - [`render`]: glyph outlines and the glyph-mask cache (sub-pixel positioned), drawing layouts
 //!   under any affine transform.
 //! - [`mask`]: strokes (outer/centre/inner via a Euclidean distance transform), blur, offsets.
+//! - [`warp`]: text bent along an arc and tilted in perspective.
+//! - [`charfx`]: per-character animation (letters, words or lines one after another).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod charfx;
 pub mod fonts;
 pub mod layout;
 pub mod mask;
 pub mod raster;
 pub mod render;
 pub mod sfnt;
+pub mod warp;
 
+pub use charfx::{CharAnim, GlyphFx};
 pub use fonts::{FaceId, Resolved, families, resolve};
 pub use layout::{Align, Caps, Glyph, Layout, Line, ParagraphStyle, StyleRun, TextStyle, layout, layout_rich, measure};
 pub use mask::StrokeKind;
 pub use raster::{Mask, Path, Xform};
+pub use warp::{Warp, WarpFrame};
 
 #[cfg(test)]
 mod perf {

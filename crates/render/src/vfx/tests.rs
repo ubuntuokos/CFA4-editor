@@ -2045,3 +2045,74 @@ fn temporal_denoise_does_not_ghost_moving_things() {
     assert!(enc_px(&m, 50, 4)[0] > 0.9, "bar not marked: {:?}", enc_px(&m, 50, 4));
     assert!(enc_px(&m, 10, 4)[0] < 0.05, "still area marked: {:?}", enc_px(&m, 10, 4));
 }
+
+#[test]
+fn subspace_warp_trajectories_are_kept_on_disk_and_reused() {
+    let (w, h) = (192, 128);
+    let mk = |key: u64, pic: fn(f64, f64, f64) -> [f32; 3]| ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.25, key, seq: (w as u32, h as u32), pic };
+    let dir = Scratch::new("subspace-reuse");
+    let env = mk(0x5B11, parallax_shaky);
+    let (first, _) = subspace_warp::trajectories_in(&env, 0.25, false, Some(&dir.0)).expect("analysis");
+    assert!(!first.tracks.is_empty());
+    assert_eq!(dir.files().len(), 1, "one file, no leftover temporary: {:?}", dir.files());
+    // a fresh run (memory cleared) over a picture that would track nothing: the same media key
+    // brings back the stored trajectories, exactly
+    clear_stabilizer_cache();
+    let blank = mk(0x5B11, |_, _, _| [0.4, 0.4, 0.4]);
+    let (again, _) = subspace_warp::trajectories_in(&blank, 0.25, false, Some(&dir.0)).expect("loaded");
+    assert_eq!(*again, *first, "loaded exactly as stored");
+    // another setting, another file
+    clear_stabilizer_cache();
+    assert!(subspace_warp::trajectories_in(&env, 0.25, true, Some(&dir.0)).is_some());
+    assert_eq!(dir.files().len(), 2);
+    // without a folder nothing is written
+    clear_stabilizer_cache();
+    let none = Scratch::new("subspace-none");
+    assert!(subspace_warp::trajectories_in(&env, 0.25, false, None).is_some());
+    assert!(none.files().is_empty());
+}
+
+#[test]
+fn subspace_warp_ignores_damaged_or_foreign_trajectory_files() {
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.25, key: 0x5B12, seq: (w as u32, h as u32), pic: parallax_shaky };
+    let dir = Scratch::new("subspace-damaged");
+    let (good, _) = subspace_warp::trajectories_in(&env, 0.25, false, Some(&dir.0)).expect("analysis");
+    let file = dir.files().pop().expect("stored");
+    let bytes = std::fs::read(&file).unwrap();
+    let u32_at = |b: &[u8], o: usize| u32::from_le_bytes(b[o..o + 4].try_into().unwrap());
+    // header: magic 8, key 8, w, h, frames, tracks (4 each), then 8 bytes per track
+    let (frames, tracks) = (u32_at(&bytes, 24), u32_at(&bytes, 28) as usize);
+    assert!(tracks > 0 && frames > 0);
+    let mut cases: Vec<Vec<u8>> = vec![bytes[..bytes.len() - 5].to_vec(), Vec::new(), vec![7; 3]];
+    let mut longer = bytes.clone();
+    longer.extend_from_slice(&[0; 16]);
+    cases.push(longer);
+    let mut magic = bytes.clone();
+    magic[0] ^= 0xFF;
+    cases.push(magic);
+    let mut nan = bytes.clone();
+    let first_point = 32 + tracks * 8;
+    nan[first_point..first_point + 8].copy_from_slice(&f64::NAN.to_le_bytes());
+    cases.push(nan);
+    // a track claiming to run past the last frame, a huge track count, an absurd frame size
+    let mut past = bytes.clone();
+    past[32 + 4..32 + 8].copy_from_slice(&u32::MAX.to_le_bytes());
+    cases.push(past);
+    let mut many = bytes.clone();
+    many[28..32].copy_from_slice(&u32::MAX.to_le_bytes());
+    cases.push(many);
+    let mut wide = bytes.clone();
+    wide[16..20].copy_from_slice(&u32::MAX.to_le_bytes());
+    cases.push(wide);
+    for bad in cases {
+        std::fs::write(&file, &bad).unwrap();
+        clear_stabilizer_cache();
+        let (t, _) = subspace_warp::trajectories_in(&env, 0.25, false, Some(&dir.0)).expect("re-analysed");
+        assert_eq!(*t, *good, "the analysis is deterministic");
+        assert_eq!(std::fs::read(&file).unwrap(), bytes, "the damaged file was replaced by a good one");
+    }
+    // a file stored for another key is refused even under this name
+    assert!(subspace_warp::decode(1, &bytes).is_none());
+    assert!(subspace_warp::decode(u64::from_le_bytes(bytes[8..16].try_into().unwrap()), &bytes).is_some());
+}

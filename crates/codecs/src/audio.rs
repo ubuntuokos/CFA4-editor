@@ -1413,6 +1413,29 @@ impl AudioFileSource {
             };
             return Ok(Self { info, rate: tta.sample_rate, samples });
         }
+        if ext == "ape" {
+            let ape = cfa4_ape::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
+            let params = ape.params;
+            let samples: Vec<Vec<f32>> = ape.planes.into_iter().map(|p| p.into_iter().map(|v| params.to_f32(v)).collect()).collect();
+            let frames = samples.first().map_or(0, Vec::len);
+            let info = MediaInfo {
+                name: name.to_string(),
+                kind: MediaKind::AudioOnly,
+                duration: Tick::from_units(frames as i64, i64::from(params.sample_rate)),
+                video: None,
+                audio_streams: vec![AudioStreamInfo {
+                    sample_rate: params.sample_rate,
+                    channels: samples.len() as u32,
+                    codec: "Monkey's Audio".into(),
+                    bits_per_sample: Some(u32::from(params.bits)),
+                    ..AudioStreamInfo::default()
+                }],
+                container: "Monkey's Audio".into(),
+                start_timecode: None,
+                file_size: Some(bytes.len() as u64),
+            };
+            return Ok(Self { info, rate: params.sample_rate, samples });
+        }
         if ext == "wv" {
             let (wv, planes) = cfa4_wavpack::decode_file(&bytes).map_err(|e| CodecError::Decode(format!("{name}: {e}")))?;
             let samples = planes.to_f32();
@@ -1838,6 +1861,7 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<std::result::Result<Shared
             | "awb"
             | "tta"
             | "wv"
+            | "ape"
             | "tak"
             | "acm"
             | "g729"
@@ -1850,6 +1874,10 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<std::result::Result<Shared
             | "adx"
             | "hca"
     ) {
+        return None;
+    }
+    // Monkey's Audio before version 3.93 stays with the FFmpeg fallback
+    if ext == "ape" && cfa4_ape::parse_file(&bytes).is_ok_and(|f| f.params.version < cfa4_ape::MIN_DECODE_VERSION) {
         return None;
     }
     Some(AudioFileSource::decode(name, bytes).map(|s| Arc::new(s) as SharedSource).map_err(Into::into))

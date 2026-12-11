@@ -128,6 +128,25 @@ AUDIO_RETRY_S = 2.0
 SHUTTLE_SOUND = (0.5, 4.0)
 
 
+def headphone_monitor_params(prefs: dict[str, Any]) -> dict[str, Any] | None:
+    """The `monitor` field of `audio.render` for the headphone monitor prefs.
+
+    None while the mode is speakers (plain stereo).
+    """
+    if str(prefs.get("monitorMode", "speakers")) != "binaural":
+        return None
+    out: dict[str, Any] = {"mode": "binaural"}
+    hrtf = str(prefs.get("monitorHrtf", "builtin") or "").strip()
+    if hrtf:
+        out["hrtf"] = hrtf
+    try:
+        out["room"] = min(max(float(prefs.get("monitorRoom", 35)), 0.0), 100.0) / 100.0
+        out["lfe_db"] = -min(max(float(prefs.get("monitorLfeCutDb", 10)), 0.0), 30.0)
+    except (TypeError, ValueError):
+        pass
+    return out
+
+
 def shuttle_sounds(speed: float) -> bool:
     """Whether playback at ``speed`` is heard (1×, or shuttling at 0.5–4× forward)."""
     return SHUTTLE_SOUND[0] <= speed <= SHUTTLE_SOUND[1]
@@ -748,6 +767,8 @@ class Monitor(QWidget):
         self._shown: tuple[Any, ...] | None = None
         # Settings ▸ Playback ▸ Draft decoding, read when playback starts
         self.draft_decode = False
+        # Preferences ▸ Audio Hardware ▸ Headphone monitor: the `audio.render` monitor field, or None for speakers
+        self.headphone_monitor: dict[str, Any] | None = None
         self.view = new_frame_view(self.target, self.mv, self)
         self.view.view_changed.connect(self._view_changed)
         self.view.guides_changed.connect(self._guides_changed)
@@ -1260,6 +1281,21 @@ class Monitor(QWidget):
 
         self.engine.execute("prefs.get", {"key": "playback.draftDecode"}, on_reply=lambda r, _b: got(r), on_error=lambda _m: None)
 
+    def _read_headphone_monitor(self) -> None:
+        """Read the headphone monitor preferences (CFA4-BINAURAL-MONITOR-001, B-04): binaural mode
+        sends ``monitor`` with every ``audio.render`` of normal-speed playback."""
+        keys = ("monitorMode", "monitorHrtf", "monitorRoom", "monitorLfeCutDb")
+        got: dict[str, Any] = {}
+
+        def one(key: str, value: Any) -> None:
+            got[key] = value
+            if len(got) < len(keys):
+                return
+            self.headphone_monitor = headphone_monitor_params(got)
+
+        for key in keys:
+            self.engine.execute("prefs.get", {"key": f"audioHardware.{key}"}, on_reply=lambda r, _b, k=key: one(k, r), on_error=lambda _m, k=key: one(k, None))
+
     def grid_on(self) -> bool:
         """Transparency Grid on the composite picture: the frame comes with its alpha."""
         return bool(self.mv.transparency_grid) and self.mv.display == "composite"
@@ -1328,6 +1364,7 @@ class Monitor(QWidget):
         self.playing = True
         self.speed = float(speed)
         self._read_draft_decode()
+        self._read_headphone_monitor()
         self.dropped = 0
         self.view.dropped = 0
         if not self._loop_restart:
@@ -1698,6 +1735,8 @@ class Monitor(QWidget):
         start = self._audio_next
         self._audio_next += frames
         params = {**self.audio_params(start, frames), "meter": True}
+        if self.headphone_monitor is not None:
+            params["monitor"] = self.headphone_monitor
         if self.speed != 1.0:  # shuttling: no meters (egui's), the engine plays it faster
             params = {**self.audio_params(start, frames), "speed": self.speed}
         self.engine.call(

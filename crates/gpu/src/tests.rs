@@ -611,3 +611,97 @@ fn rgb16_frames_prepare_as_linear_float() {
     assert_eq!(p.planes.len(), 1);
     assert_eq!(p.planes[0], f32_to_f16_bytes(&f.to_linear_f32()));
 }
+
+/// A blobby binary mask of `w`×`h`: two discs, a bar and a hole, so there are inside and outside
+/// cells at every distance and a boundary that is not axis-aligned.
+fn blob_mask(w: usize, h: usize) -> Vec<u8> {
+    let (fw, fh) = (w as f32, h as f32);
+    (0..w * h)
+        .map(|i| {
+            let (x, y) = ((i % w) as f32 + 0.5, (i / w) as f32 + 0.5);
+            let disc = |cx: f32, cy: f32, r: f32| ((x - cx * fw).powi(2) + (y - cy * fh).powi(2)).sqrt() < r * fw;
+            let bar = x > 0.55 * fw && x < 0.9 * fw && y > 0.1 * fh && y < 0.2 * fh;
+            u8::from((disc(0.3, 0.45, 0.2) || disc(0.7, 0.7, 0.12) || bar) && !disc(0.3, 0.45, 0.06))
+        })
+        .collect()
+}
+
+#[test]
+fn gpu_object_coverage_matches_cpu() {
+    use cfa4_render::mask::{ObjectRaster, object_coverage};
+    let Some((dev, q)) = device() else {
+        eprintln!("no GPU adapter; skipping");
+        return;
+    };
+    let g = crate::GpuObjectMask::new(&dev, &q);
+    let src = blob_mask(160, 90);
+    // (working size, feather, expansion, opacity, inverted): same size, up- and down-scaling, odd ratios
+    for (w, h, feather, expansion, opacity, inverted) in [
+        (160, 90, 0.0, 0.0, 1.0, false),
+        (160, 90, 6.0, 0.0, 1.0, false),
+        (160, 90, 0.5, 4.0, 0.8, true),
+        (160, 90, 10.0, -5.0, 1.0, false),
+        (320, 180, 3.5, 2.0, 1.0, false),
+        (80, 45, 2.0, 0.0, 1.0, true),
+        (237, 131, 5.0, -3.0, 0.6, false),
+        (97, 211, 0.0, 1.5, 1.0, false),
+    ] {
+        let o = ObjectRaster { src: &src, src_w: 160, src_h: 90, feather, expansion, opacity, inverted };
+        let cpu = object_coverage(&o, w, h).unwrap();
+        let gpu = g.coverage(&o, w, h).expect("gpu object coverage");
+        assert_eq!(cpu.len(), gpu.len());
+        let worst = cpu.iter().zip(&gpu).map(|(a, b)| (a - b).abs()).fold(0f32, f32::max);
+        eprintln!("object coverage {w}x{h} feather {feather} exp {expansion} inv {inverted}: max |cpu − gpu| = {worst:e}");
+        assert!(worst < 2e-4, "{w}x{h}: {worst}");
+        assert!(cpu.iter().any(|v| *v > 0.9 * opacity) || inverted);
+    }
+}
+
+#[test]
+fn gpu_object_coverage_refuses_what_the_cpu_refuses() {
+    use cfa4_render::mask::ObjectRaster;
+    let Some((dev, q)) = device() else {
+        eprintln!("no GPU adapter; skipping");
+        return;
+    };
+    let g = crate::GpuObjectMask::new(&dev, &q);
+    let src = [1u8; 12];
+    let o = |src: &'static [u8], sw, sh| ObjectRaster { src, src_w: sw, src_h: sh, feather: 0.0, expansion: 0.0, opacity: 1.0, inverted: false };
+    let ok: &'static [u8] = &[1u8; 12];
+    assert!(g.coverage(&o(ok, 4, 3), 8, 8).is_some());
+    assert!(g.coverage(&o(ok, 4, 4), 8, 8).is_none(), "length mismatch");
+    assert!(g.coverage(&o(&[], 0, 0), 8, 8).is_none());
+    assert!(g.coverage(&o(ok, 4, 3), 0, 8).is_none());
+    assert!(g.coverage(&o(ok, 4, 3), usize::MAX, 2).is_none());
+    assert!(g.coverage(&o(ok, 4, 3), 1 << 20, 1 << 10).is_none(), "too large for the shader maths or the device");
+    // hostile floats are treated as the CPU does
+    let nan = ObjectRaster { feather: f32::NAN, expansion: f32::INFINITY, opacity: f32::NAN, ..o(ok, 4, 3) };
+    let cpu = cfa4_render::mask::object_coverage(&nan, 8, 8).unwrap();
+    let gpu = g.coverage(&nan, 8, 8).unwrap();
+    assert!(cpu.iter().zip(&gpu).all(|(a, b)| (a - b).abs() < 2e-4));
+    let _ = src;
+}
+
+/// Prints the CPU and GPU time of a 1080p object mask (the OM-A6 measurement; no assertion on speed).
+#[test]
+fn gpu_object_coverage_timing() {
+    use cfa4_render::mask::ObjectRaster;
+    let Some((dev, q)) = device() else {
+        eprintln!("no GPU adapter; skipping");
+        return;
+    };
+    let g = crate::GpuObjectMask::new(&dev, &q);
+    let (w, h) = (1920, 1080);
+    let src = blob_mask(w, h);
+    let o = ObjectRaster { src: &src, src_w: w, src_h: h, feather: 12.0, expansion: 3.0, opacity: 1.0, inverted: false };
+    let _ = g.coverage(&o, w, h);
+    let t = std::time::Instant::now();
+    let cpu = cfa4_render::mask::object_coverage(&o, w, h).unwrap();
+    let t_cpu = t.elapsed();
+    let t = std::time::Instant::now();
+    let gpu = g.coverage(&o, w, h).unwrap();
+    let t_gpu = t.elapsed();
+    let worst = cpu.iter().zip(&gpu).map(|(a, b)| (a - b).abs()).fold(0f32, f32::max);
+    eprintln!("object mask 1920x1080 feather 12: CPU {t_cpu:?}, GPU {t_gpu:?} (with upload and readback), max diff {worst:e}");
+    assert!(worst < 2e-4);
+}

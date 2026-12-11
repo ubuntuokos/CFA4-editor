@@ -552,3 +552,17 @@ fn the_api_level_follows_the_driver() {
     assert_eq!(ApiLevel::for_driver(0xe0), Some(ApiLevel::V13_1));
     assert_eq!((ApiLevel::V12_1.packed(), ApiLevel::V13_1.packed()), (0xc1, 0xd1));
 }
+
+/// API 13.1 tuning additions, against `nvEncodeAPI.h` 13.1 (the `NV_ENC_CAPS` enum counted from zero,
+/// the `lookaheadLevel` word at byte 112 of `NV_ENC_RC_PARAMS`, `enableUniDirectionalB` as bit 12 of
+/// the initialisation `flags`).
+#[test]
+fn api_13_1_tuning_constants_match_the_header() {
+    assert_eq!(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL, 56);
+    assert_eq!(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B, 57);
+    assert_eq!(NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY, 5);
+    assert_eq!((NV_ENC_LOOKAHEAD_LEVEL_0, NV_ENC_LOOKAHEAD_LEVEL_3, NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT), (0, 3, 15));
+    assert_eq!(INIT_ENABLE_UNIDIRECTIONAL_B, 0x1000);
+    // `set_lookahead_level` writes the first reserved word, which `layouts_match_the_header` puts at byte 112
+    assert_eq!(offset_of!(NV_ENC_RC_PARAMS, reserved), 112);
+}

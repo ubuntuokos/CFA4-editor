@@ -64,6 +64,15 @@ KEYFRAME_DEFAULT = 48  # egui's distance when Key Frame Distance is turned on
 AUDIO_ONLY_PCM = {"wav", "aiff"}
 
 
+HW_TUNINGS = ((N_("High quality"), "highQuality"), (N_("Ultra high quality"), "ultraHighQuality"))
+HW_LOOKAHEADS = ((N_("Off"), "off"), ("1", "1"), ("2", "2"), ("3", "3"), (N_("Auto"), "auto"))
+
+
+def _level(caps: dict[str, Any]) -> int:
+    v = caps.get("maxLookaheadLevel")
+    return v if isinstance(v, int) and not isinstance(v, bool) else 0
+
+
 def _get(settings: dict[str, Any], path: tuple[str, ...]) -> Any:
     v: Any = settings
     for k in path:
@@ -167,11 +176,19 @@ class ExportRows(QObject):
         self.dsd_rate = _combo(parent, "export.audio.dsdRate", DSD_RATES, translate=False)
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
+        self.binaural = QCheckBox(tr("Binaural stereo (for headphones)"), parent)
+        self.binaural.setObjectName("export.audio.binaural")
         self.flac_level = QSpinBox(parent)
         self.flac_level.setObjectName("export.audio.flacLevel")
         self.flac_level.setRange(0, 8)
         self.flac_level.setToolTip(tr("0 fastest, 8 smallest"))
         # H.265 / AV1: egui's Profile and Encoder rows are text
+        # NVENC API 13.1 options (CFA4-NVENC-131-002): shown only where the machine's GPU offers them
+        self.hw_tuning = _combo(parent, "export.video.hwTuning", HW_TUNINGS)
+        self.hw_lookahead = _combo(parent, "export.video.hwLookahead", HW_LOOKAHEADS)
+        self.hw_uni_b = QCheckBox(tr("Unidirectional B-frames"), parent)
+        self.hw_uni_b.setObjectName("export.video.hwUniDirectionalB")
+        self.hw_caps: dict[str, Any] = {}
         self.profile_info = QLabel(parent)
         self.profile_info.setObjectName("export.video.profileInfo")
         self.encoder_info = QLabel(tr("Software, or hardware where available"), parent)
@@ -199,6 +216,9 @@ class ExportRows(QObject):
                 lambda v: self.max_bitrate.setValue(v / 1000 if isinstance(v, int) and not isinstance(v, bool) else 0.0)),
             Row("keyframe", self.keyframe_box, ("keyframeDistance",),
                 lambda: self.keyframe.value() if self.keyframe_on.isChecked() else None, show_keyframe),
+            combo_row("hwTuning", self.hw_tuning, ("hardwareTuning", "quality")),
+            combo_row("hwLookahead", self.hw_lookahead, ("hardwareTuning", "lookahead")),
+            check_row("hwUniDirectionalB", self.hw_uni_b, ("hardwareTuning", "uniDirectionalB")),
             check_row("gpu", self.gpu, ("gpuRendering",), "auto", "off"),
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
@@ -206,6 +226,9 @@ class ExportRows(QObject):
             Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
                 lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
             combo_row("channels", self.channels, ("audio", "channels")),
+            # the headphone monitor's renderer with its default room and LFE (CFA4-BINAURAL-MONITOR-001, B-05)
+            Row("binaural", self.binaural, ("audio", "binaural"), lambda: {} if self.binaural.isChecked() else None,
+                lambda v: self.binaural.setChecked(isinstance(v, dict))),
             spin_row("flacLevel", self.flac_level, ("audio", "flac_level")),
         ):
             self.rows[row.key] = row
@@ -223,12 +246,16 @@ class ExportRows(QObject):
         video.addRow(tr("Quality (CRF)"), self.crf)
         video.addRow(tr("Maximum Bitrate"), self.max_bitrate)
         video.addRow(tr("Key Frame Distance"), self.keyframe_box)
+        video.addRow(tr("Quality tuning"), self.hw_tuning)
+        video.addRow(tr("Lookahead"), self.hw_lookahead)
+        video.addRow(self.hw_uni_b)
         video.addRow(tr("GPU Rendering"), self.gpu)
         video.addRow(self.max_depth)
         video.addRow(self.max_quality)
         audio.addRow(tr("Sample Rate"), self.sample_rate)
         audio.addRow(tr("Sample Rate"), self.dsd_rate)
         audio.addRow(tr("Channels"), self.channels)
+        audio.addRow(self.binaural)
         audio.addRow(tr("Sample Size"), self.bits)
         audio.addRow(tr("Compression Level"), self.flac_level)
 
@@ -308,15 +335,18 @@ class ExportRows(QObject):
             if key == "bits":
                 size = str(v or "16")
                 out.setdefault("audio", {}).update({"bits": int(size.rstrip("f")), "float": size.endswith("f")})
-            elif row.path[0] == "audio":
-                out.setdefault("audio", {})[row.path[1]] = v
+            elif len(row.path) == 2:
+                out.setdefault(row.path[0], {})[row.path[1]] = v
             else:
                 out[row.path[0]] = v
         return out
 
-    def visible_rows(self, fmt: str, enc: str, has_video: bool, has_audio: bool, bitrate_mode: str, audio_codec: str) -> dict[str, bool]:
+    def visible_rows(self, fmt: str, enc: str, has_video: bool, has_audio: bool, bitrate_mode: str, audio_codec: str, hardware: bool = False) -> dict[str, bool]:
         """Which rows the format shows (egui's rules)."""
         mp4_video = enc in MP4_VIDEO
+        caps = self.hw_caps
+        # H.265 is always a hardware encode; H.264 only with Use hardware encoding on
+        hw = has_video and caps.get("api131") is True and (enc == "hevc" or enc == "h264" and hardware)
         dsd = fmt == "dsf"  # 1-bit DSD: the DSD rate replaces the sample rate, no sample size
         pcm_or_flac = not dsd and (audio_codec in ("pcm", "flac") or fmt in AUDIO_ONLY_PCM | {"flac"} or fmt.startswith("mxf"))
         flac = not dsd and (audio_codec == "flac" or fmt == "flac")
@@ -327,10 +357,24 @@ class ExportRows(QObject):
             "crf": mp4_video and bitrate_mode == "crf",
             "maxBitrate": mp4_video and bitrate_mode not in ("cbr", "crf"),
             "keyframe": mp4_video,
+            "hwTuning": hw and caps.get("ultraHighQuality") is True and enc == "hevc",
+            "hwLookahead": hw and _level(caps) > 0,
+            "hwUniDirectionalB": hw and caps.get("uniDirectionalB") is True,
             "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
-            "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio,
+            "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio, "binaural": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,
         }
+
+    def set_hardware_caps(self, caps: Any) -> None:
+        """What ``export.hardwareCaps`` says; the lookahead choices stop at the highest level the GPU takes."""
+        self.hw_caps = caps if isinstance(caps, dict) else {}
+        top = _level(self.hw_caps)
+        model = self.hw_lookahead.model()
+        for i in range(self.hw_lookahead.count()):
+            item = model.item(i)  # type: ignore[attr-defined]
+            data = self.hw_lookahead.itemData(i)
+            if item is not None and data in ("1", "2", "3"):
+                item.setEnabled(int(data) <= top)
 
     def _match_rate_toggled(self, on: bool) -> None:
         _show_combo(self.fps, None if on else {"num": 30000, "den": 1001})
