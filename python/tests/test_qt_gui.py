@@ -117,6 +117,23 @@ def app():
 
 
 @pytest.fixture(autouse=True)
+def free_top_level_widgets():
+    """Windows a test leaves behind stay alive for the whole module, and every theme switch
+    re-polishes all of them: late in the run one ``setStyleSheet`` took minutes and the job hit
+    its timeout. Delete what the test created once it is done."""
+    instance = QtWidgets.QApplication.instance()
+    before = set(instance.topLevelWidgets()) if instance else set()
+    yield
+    if instance is None:
+        return
+    for widget in instance.topLevelWidgets():
+        if widget not in before:
+            widget.close()
+            widget.deleteLater()
+    instance.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
+@pytest.fixture(autouse=True)
 def no_modal_dialogs(monkeypatch):
     """A modal dialog in a test would wait for a click forever: fail fast and name it instead."""
 
@@ -1373,7 +1390,9 @@ def _qt_literals() -> set[str]:
     found: set[str] = set()
     for path in (ROOT / "python" / "cfa4_qt").rglob("*.py"):
         src = path.read_text(encoding="utf-8")
-        found.update(m.group(1) for m in re.finditer(r'\b(?:tr|fmt|N_)\(\s*"((?:[^"\\]|\\.)*)"', src))
+        # adjacent string literals are one string: a long message is split over several lines
+        for m in re.finditer(r'\b(?:tr|fmt|N_)\(\s*((?:"(?:[^"\\]|\\.)*"\s*)+)', src):
+            found.add("".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))))
         found.update(m.group(1) for m in re.finditer(r"\b(?:tr|fmt|N_)\(\s*'((?:[^'\\]|\\.)*)'", src))
     return found
 
@@ -1465,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 21  # every category of prefs.schema (Control Surfaces, ADR-0012, included) and the two Qt-only pages (CFA4-SETTINGS-HW-002)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 33  # every category of prefs.schema (Control Surfaces, ADR-0012, included) and the Qt-only pages (CFA4-SETTINGS-HW-002 onward)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -2269,8 +2288,9 @@ def test_real_engine_source_monitor(app, tmp_path: Path):
         # Overwrite puts the marked range into the sequence
         count = lambda: sum(len(t.get("items") or []) for t in (win.sequence or {}).get("video") or [])
         before = count()
+        events_before = win.events.text.toPlainText()  # start-up notices (no PostgreSQL, no ALSA) are already there
         src.buttons["overwrite"].click()
-        assert wait_until(app, lambda: count() > before or bool(win.events.text.toPlainText().strip()), 20_000)
+        assert wait_until(app, lambda: count() > before or win.events.text.toPlainText() != events_before, 20_000)
         assert count() > before, win.events.text.toPlainText()
         assert isinstance(win.registry.commands.get("source.overwrite"), Command)
         # egui's source drag: the marked span (In 2, Out 10: 9 frames), video only, to an empty
@@ -3206,7 +3226,7 @@ def test_real_engine_dcp_export_writes_a_package_folder(app, tmp_path: Path):
         assert wait_until(app, lambda: bool(done), 240_000), dlg.summary.text()
         assert done[0] == (str(out), True), dlg.summary.text()
         names = sorted(f.name for f in out.iterdir())
-        assert "ASSETMAP.xml" in names and "VOLINDEX.xml" in names, names
+        assert "ASSETMAP.xml" in names and "VOLINDEX.xml" not in names, names  # ST 429-9:2014: no volume index unless dcpVolindex asks for it (SD-09)
         assert sum(n.startswith("j2c_") for n in names) == 1 and sum(n.startswith("pcm_") for n in names) == 1, names
         cpl = next(out.glob("cpl_*.xml")).read_text()
         assert "<ContentKind>trailer</ContentKind>" in cpl
@@ -5518,6 +5538,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.controlSurfaces",
             "window.midiMonitor",
             "window.surfaceAssignments",
+            "window.mouseGestures",
         ]
         have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes"}
         for a, p in zip(panels, PANELS, strict=True):
@@ -5591,8 +5612,10 @@ def test_tools_menu_groups_video_audio_and_publication_tools(app, fake_engine: P
         assert [m.title() for m in subs] == ["Video Tools", "Audio Tools", "Publication Tools"]
         video, audio, publication = subs
         video.aboutToShow.emit()
-        ids = {a.objectName(): a for a in video.actions() if not a.isSeparator()}
+        ids = {a.objectName(): a for a in video.actions() if not a.isSeparator() and a.menu() is None}
         assert list(ids) == ["tools.video.smartCut", "tools.video.smartExport", "tools.video.showGopMarks"]
+        # the Publish submenu (DCP-o-matic, plan CFA4-DCPOMATIC-001 phase 4) follows the GOP toggle
+        assert [a.menu().objectName() for a in video.actions() if a.menu()] == ["menu.Tools.Video.Publish"]
         assert not ids["tools.video.smartCut"].isEnabled()  # no clip in the Source monitor
         ids["tools.video.smartCut"].trigger()  # says what to do instead of failing
         # the GOP boundary marks follow the timeline's own toggle both ways
@@ -8783,13 +8806,15 @@ def test_real_engine_export_per_format_settings_as_egui(app, tmp_path: Path):
         assert dlg.gop.isEnabled() and not dlg.chroma.isEnabled() and not dlg.container.isEnabled()
         assert dlg.params()["mxfVideoCodec"] == "xdcamHd422"
         assert resolved()["mxfVideoCodec"] == "xdcamHd422"
-        # MPEG-2 in MXF codes interlaced video (1080i, interlaced D-10): the field orders open;
-        # ProRes in MXF stays progressive
+        # MPEG-2 in MXF codes interlaced video (1080i, interlaced D-10) and so does ProRes
+        # (interlaced ProRes in MXF): the field orders open for both; uncompressed stays progressive
         fo = dlg.rows.field_order
         assert all(fo.model().item(i).isEnabled() for i in range(fo.count()))
         pick(c["mxfVideoCodec"], "d10")
         assert fo.model().item(1).isEnabled()
         pick(c["mxfVideoCodec"], "proRes")
+        assert fo.model().item(1).isEnabled()
+        pick(c["mxfVideoCodec"], "v210")
         assert not fo.model().item(1).isEnabled()
         pick(c["mxfVideoCodec"], "xdcamHd422")
         # uncompressed (#946): no encoder rows, the MPEG-2 settings off
@@ -15735,7 +15760,9 @@ def test_real_engine_check_text_legibility_reports_as_egui(app, tmp_path: Path):
         cmd = win.registry.commands.get("graphics.checkLegibility")
         assert cmd is not None and "Graphics and Titles" in cmd.menu, cmd
         win.statusBar().clearMessage()
-        win.run_menu_command("graphics.checkLegibility", {})
+        # the menu item asks for its thresholds in a dialog (every parameter has a default); run it
+        # with them given, as the dialog's OK would
+        win.execute("graphics.checkLegibility", {"minContrast": 4.5, "largeContrast": 3.0, "minSize": 2.5, "titleSafe": True, "markers": True})
         assert wait_until(app, lambda: win.statusBar().currentMessage().startswith("Text legibility: "), 20_000), win.statusBar().currentMessage()
         msg = win.statusBar().currentMessage()
         assert msg == "Text legibility: no problems found" or "problems marked on the timeline" in msg, msg
