@@ -1864,6 +1864,7 @@ dependencies = [
  "cfa4-route",
  "cfa4-sandbox",
  "cfa4-scopes",
+ "cfa4-sfx",
  "cfa4-smart-edit",
  "cfa4-speech",
  "cfa4-style",
@@ -2813,6 +2814,16 @@ dependencies = [
  "cfa4-color",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "cfa4-sfx"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

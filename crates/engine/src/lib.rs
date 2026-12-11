@@ -102,6 +102,7 @@ pub mod sequence_extras;
 pub mod sequence_profiles;
 pub mod sequence_tools;
 pub mod settings;
+pub mod sfx;
 pub mod short_clips;
 pub mod shortcut_presets;
 pub mod shortcuts;
@@ -597,6 +598,8 @@ pub struct Session {
     pub recipes: cfa4_recipe::Registry,
     /// The style library (`style.*` commands; F6c).
     pub styles: Vec<cfa4_style::Style>,
+    /// The sound-effect catalogue (`sfx.*` commands; F7).
+    pub sfx: Option<cfa4_sfx::Library>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
@@ -732,6 +735,7 @@ impl Session {
             tts_cache: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),
+            sfx: None,
             trim_play: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
@@ -1768,6 +1772,8 @@ mod sequence_tabs_tests;
 mod sequence_tools_tests;
 #[cfg(test)]
 mod settings_tests;
+#[cfg(test)]
+mod sfx_tests;
 #[cfg(test)]
 mod short_clips_tests;
 #[cfg(test)]
