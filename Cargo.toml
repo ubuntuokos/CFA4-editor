@@ -195,6 +195,7 @@ cfa4-usd-probe = { path = "crates/usd-probe" }
 cfa4-model3d = { path = "crates/model3d" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
+cfa4-account-client = { path = "crates/account-client" }
 cfa4-system-helper = { path = "apps/cfa4-system-helper" }
 cfa4-external = { path = "crates/external" }
 
