@@ -31,6 +31,7 @@ cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-model3d = { workspace = true }
 cfa4-recipe = { workspace = true }
+cfa4-motion = { workspace = true }
 cfa4-style = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }

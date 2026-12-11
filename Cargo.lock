@@ -1839,6 +1839,7 @@ dependencies = [
  "cfa4-media",
  "cfa4-mi",
  "cfa4-model3d",
+ "cfa4-motion",
  "cfa4-mpeg2v",
  "cfa4-mpegts",
  "cfa4-mxf",

@@ -14,7 +14,7 @@ use std::path::Path;
 
 use cfa4_geom::Vec2;
 use cfa4_project::{ClipId, Interpolation, Keyframe, Param, ParamValue};
-use cfa4_recipe::schema::{Category, Easing, ParamKind, Property, Value as RValue};
+use cfa4_recipe::schema::{Category, Easing, ParamKind, PathEase as RPathEase, Property, Step, Value as RValue};
 use cfa4_recipe::{ApprovalStatus, Recipe, RecipeUse, Registry};
 use cfa4_time::{TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
@@ -40,6 +40,9 @@ pub(crate) struct PropTrack {
     pub property: Property,
     /// Timeline times (origin + step start + key time), sorted, one per time.
     pub keys: Vec<(Tick, f64, Interpolation)>,
+    /// Custom ease handles (J-4) of the segment arriving at the key at this time: how far the
+    /// previous key's outgoing handle and this key's incoming handle reach.
+    pub influence: BTreeMap<Tick, [f64; 2]>,
 }
 
 /// The native value of a recipe value (unit conversion of the mapping table).
@@ -127,46 +130,100 @@ pub(crate) fn slots(r: &Recipe) -> Vec<String> {
     out
 }
 
+/// A key before the easing is mapped: time, native value, the easing arriving at it and its custom handles.
+type RawKey = (Tick, f64, Easing, Option<[f64; 2]>);
+
+/// The largest distance (pixels) a baked path may stray from the curve between two keys.
+const PATH_TOLERANCE_PX: f64 = 0.5;
+
+/// The keys one step writes, per property. A normal step writes its own property; a `position_path`
+/// step is baked into position x and y keys that follow the curve (`cfa4-motion`).
+fn step_keys(cmd: &str, s: &Step, params: &BTreeMap<String, f64>, origin: Tick) -> Result<Vec<(Property, Vec<RawKey>)>> {
+    let slot = &s.target;
+    if s.property == Property::PositionPath {
+        let spec = s.path.as_ref().ok_or_else(|| bad(cmd, format!("`{slot}`: a position_path step has no path")))?;
+        let pts: Vec<cfa4_motion::path::Waypoint> = spec.points.iter().map(|p| cfa4_motion::path::Waypoint::new(p[0], p[1])).collect();
+        let path = cfa4_motion::path::MotionPath::new(&pts).map_err(|e| bad(cmd, format!("`{slot}`: {e}")))?;
+        let ease = match spec.ease {
+            RPathEase::Linear => cfa4_motion::path::PathEase::Linear,
+            RPathEase::EaseIn => cfa4_motion::path::PathEase::EaseIn,
+            RPathEase::EaseOut => cfa4_motion::path::PathEase::EaseOut,
+            RPathEase::EaseInOut => cfa4_motion::path::PathEase::EaseInOut,
+        };
+        let start = Tick(origin.0.saturating_add(s.start.0));
+        let baked = path.bake_within(start, s.duration, ease, PATH_TOLERANCE_PX).map_err(|e| bad(cmd, format!("`{slot}`: {e}")))?;
+        let xs = baked.iter().map(|k| (k.time, k.value.x, Easing::Linear, None)).collect();
+        let ys = baked.iter().map(|k| (k.time, k.value.y, Easing::Linear, None)).collect();
+        return Ok(vec![(Property::PositionX, xs), (Property::PositionY, ys)]);
+    }
+    let (lo, hi) = s.property.range();
+    let mut keys = Vec::with_capacity(s.keys.len());
+    for k in &s.keys {
+        let t = Tick(origin.0.saturating_add(s.start.0).saturating_add(k.at.0));
+        let v = resolve_value(&k.value, params)
+            .filter(|v| v.is_finite())
+            .ok_or_else(|| bad(cmd, format!("`{slot}` {}: a key has no value", s.property.as_str())))?;
+        if !(lo..=hi).contains(&v) {
+            return Err(bad(cmd, format!("`{slot}` {}: value {v} is outside {lo}..{hi}", s.property.as_str())));
+        }
+        let nv = native(s.property, v);
+        if matches!(s.property, Property::ScaleX | Property::ScaleY) && nv < 0.0 {
+            return Err(bad(cmd, format!("`{slot}` {}: a negative scale cannot be applied (the clip scale starts at 0 %)", s.property.as_str())));
+        }
+        keys.push((t, nv, k.easing, k.influence));
+    }
+    Ok(vec![(s.property, keys)])
+}
+
+/// The native interpolation of a preset easing (schema 2): it shapes the whole segment, so it sits
+/// on the key the segment leaves.
+fn preset(e: Easing) -> Option<Interpolation> {
+    match e {
+        Easing::Sine => Some(Interpolation::Sine),
+        Easing::Expo => Some(Interpolation::Expo),
+        Easing::Circ => Some(Interpolation::Circ),
+        Easing::Back => Some(Interpolation::Overshoot),
+        Easing::Elastic => Some(Interpolation::Elastic),
+        Easing::Bounce => Some(Interpolation::Bounce),
+        _ => None,
+    }
+}
+
 /// Turns the steps into one key list per (slot, property). Key easing is mapped onto the native
 /// interpolation of the key that leaves the segment, following the table in `crates/motion/README.md`:
 /// `ease_in` is a slow start (the key leaves with `EaseOut`), `ease_out` a slow end (the arriving key
-/// gets `EaseIn`), `ease_in_out` both, `hold` keeps the value. A key that has to ease out of one
-/// segment and ease into the previous one becomes `Bezier`.
+/// gets `EaseIn`), `ease_in_out` both, `hold` keeps the value, and the schema-2 presets (`sine`,
+/// `expo`, `circ`, `back`, `elastic`, `bounce`) are the native preset of the leaving key. A key that
+/// has to ease out of one segment and ease into the previous one becomes `Bezier`; `influence`
+/// sets how far its handles reach.
 pub(crate) fn build_tracks(cmd: &str, r: &Recipe, params: &BTreeMap<String, f64>, origin: Tick) -> Result<Vec<PropTrack>> {
+    // (slot, property) in order of first use, with every step's keys
     let mut order: Vec<(String, Property)> = Vec::new();
+    let mut per: BTreeMap<(String, Property), Vec<RawKey>> = BTreeMap::new();
     for s in &r.steps {
-        let k = (s.target.clone(), s.property);
-        if !order.contains(&k) {
-            order.push(k);
+        for (property, keys) in step_keys(cmd, s, params, origin)? {
+            let k = (s.target.clone(), property);
+            if !order.contains(&k) {
+                order.push(k.clone());
+            }
+            // later steps win at the same time
+            let list = per.entry(k).or_default();
+            for key in keys {
+                match list.iter_mut().find(|e| e.0 == key.0) {
+                    Some(e) => *e = key,
+                    None => list.push(key),
+                }
+            }
         }
     }
     let mut tracks = Vec::new();
     for (slot, property) in order {
-        // (time, value, easing arriving at the key); later steps win at the same time
-        let mut raw: Vec<(Tick, f64, Easing)> = Vec::new();
-        for s in r.steps.iter().filter(|s| s.target == slot && s.property == property) {
-            for k in &s.keys {
-                let t = Tick(origin.0.saturating_add(s.start.0).saturating_add(k.at.0));
-                let v = resolve_value(&k.value, params)
-                    .filter(|v| v.is_finite())
-                    .ok_or_else(|| bad(cmd, format!("`{slot}` {}: a key has no value", property.as_str())))?;
-                let (lo, hi) = property.range();
-                if !(lo..=hi).contains(&v) {
-                    return Err(bad(cmd, format!("`{slot}` {}: value {v} is outside {lo}..{hi}", property.as_str())));
-                }
-                let nv = native(property, v);
-                if matches!(property, Property::ScaleX | Property::ScaleY) && nv < 0.0 {
-                    return Err(bad(cmd, format!("`{slot}` {}: a negative scale cannot be applied (the clip scale starts at 0 %)", property.as_str())));
-                }
-                match raw.iter_mut().find(|e| e.0 == t) {
-                    Some(e) => *e = (t, nv, k.easing),
-                    None => raw.push((t, nv, k.easing)),
-                }
-            }
-        }
+        let mut raw = per.remove(&(slot.clone(), property)).unwrap_or_default();
         raw.sort_by_key(|e| e.0);
         let n = raw.len();
         let (mut out_ease, mut in_ease, mut hold) = (vec![false; n], vec![false; n], vec![false; n]);
+        let mut shaped: Vec<Option<Interpolation>> = vec![None; n];
+        let mut influence = BTreeMap::new();
         for i in 1..n {
             match raw[i].2 {
                 Easing::Linear => {}
@@ -175,16 +232,22 @@ pub(crate) fn build_tracks(cmd: &str, r: &Recipe, params: &BTreeMap<String, f64>
                 Easing::EaseInOut => {
                     out_ease[i - 1] = true;
                     in_ease[i] = true;
+                    if let Some(inf) = raw[i].3 {
+                        influence.insert(raw[i].0, inf);
+                    }
                 }
                 Easing::Hold => hold[i - 1] = true,
+                other => shaped[i - 1] = preset(other),
             }
         }
         let keys = raw
             .iter()
             .enumerate()
-            .map(|(i, (t, v, _))| {
+            .map(|(i, (t, v, _, _))| {
                 let interp = if hold[i] {
                     Interpolation::Hold
+                } else if let Some(p) = shaped[i] {
+                    p
                 } else {
                     match (out_ease[i], in_ease[i]) {
                         (false, false) => Interpolation::Linear,
@@ -196,9 +259,22 @@ pub(crate) fn build_tracks(cmd: &str, r: &Recipe, params: &BTreeMap<String, f64>
                 (*t, *v, interp)
             })
             .collect();
-        tracks.push(PropTrack { slot, property, keys });
+        tracks.push(PropTrack { slot, property, keys, influence });
     }
     Ok(tracks)
+}
+
+/// Sets the custom handles of the segments that arrive at a key with `influence` (J-4).
+fn set_influence(keys: &mut [Keyframe], influence: &BTreeMap<Tick, [f64; 2]>, time_of: &dyn Fn(Tick) -> Tick) {
+    for (at, inf) in influence {
+        let at = time_of(*at);
+        if let Some(i) = keys.iter().position(|k| k.time == at)
+            && i > 0
+        {
+            keys[i - 1].out_influence = inf[0];
+            keys[i].in_influence = inf[1];
+        }
+    }
 }
 
 /// A native float parameter holding a track, keys at `time_of(timeline time)`.
@@ -213,14 +289,15 @@ fn float_param(track: &PropTrack, time_of: impl Fn(Tick) -> Tick) -> Param {
             k
         })
         .collect();
+    set_influence(&mut p.keyframes, &track.influence, &time_of);
     p
 }
 
 fn unit(property: Property) -> &'static str {
     match property {
-        Property::PositionX | Property::PositionY | Property::Blur => "px",
+        Property::PositionX | Property::PositionY | Property::PositionPath | Property::AnchorX | Property::AnchorY | Property::Blur => "px",
         Property::ScaleX | Property::ScaleY | Property::Opacity => "%",
-        Property::Rotation => "°",
+        Property::Rotation | Property::ShutterAngle => "°",
     }
 }
 
@@ -284,6 +361,40 @@ fn ensure_effect(it: &mut cfa4_project::TrackItem, id: &str) -> bool {
     true
 }
 
+/// The keys of a point parameter (position, anchor) made from its x and y tracks: the union of both
+/// axes' key times; an axis with no track keeps the value `cur` has.
+fn point_keys(xt: Option<&PropTrack>, yt: Option<&PropTrack>, cur: Vec2, media_of: &dyn Fn(Tick) -> Tick) -> Vec<Keyframe> {
+    let xp = xt.map(|t| float_param(t, media_of));
+    let yp = yt.map(|t| float_param(t, media_of));
+    let mut at: Vec<Tick> = xp.iter().chain(yp.iter()).flat_map(|p| p.keyframes.iter().map(|k| k.time)).collect();
+    at.sort();
+    at.dedup();
+    at.iter()
+        .map(|t| {
+            let kx = xp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t));
+            let ky = yp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t));
+            let x = xp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.x);
+            let y = yp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.y);
+            let mut k = Keyframe::new(*t, ParamValue::Vec2(Vec2::new(x, y)));
+            // both axes ease together; a key that either axis eases keeps that easing
+            let (ia, ib) = (kx.map(|k| k.interp), ky.map(|k| k.interp));
+            k.interp = match (ia, ib) {
+                (Some(a), Some(b)) if a != b && a != Interpolation::Linear => a,
+                (Some(a), Some(b)) if a != b => b,
+                (Some(a), _) => a,
+                (None, Some(b)) => b,
+                (None, None) => Interpolation::Linear,
+            };
+            // custom handles come along (the x axis' when both have them)
+            if let Some(src) = kx.or(ky) {
+                k.out_influence = src.out_influence;
+                k.in_influence = src.in_influence;
+            }
+            k
+        })
+        .collect()
+}
+
 /// Writes the tracks of one slot onto one clip. Returns how many keyframes were written.
 fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u32, u32), replace: bool) -> Result<usize> {
     // the timeline → media times of every key, taken before the effects are borrowed
@@ -292,14 +403,17 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     let mut written = 0usize;
     let find = |p: Property| tracks.iter().find(|t| t.property == p).copied();
     let mk = |t: &PropTrack, conv: &dyn Fn(f64) -> ParamValue| -> Vec<Keyframe> {
-        t.keys
+        let mut keys: Vec<Keyframe> = t
+            .keys
             .iter()
             .map(|(time, v, i)| {
                 let mut k = Keyframe::new(to_media(*time), conv(*v));
                 k.interp = *i;
                 k
             })
-            .collect()
+            .collect();
+        set_influence(&mut keys, &t.influence, &to_media);
+        keys
     };
     // Motion: position, scale, rotation
     let (px, py) = (find(Property::PositionX), find(Property::PositionY));
@@ -307,8 +421,10 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     let rot = find(Property::Rotation);
     let op = find(Property::Opacity);
     let blur = find(Property::Blur);
+    let (ax, ay) = (find(Property::AnchorX), find(Property::AnchorY));
+    let shutter = find(Property::ShutterAngle);
     let mut missing = Vec::new();
-    if px.is_some() || py.is_some() || sx.is_some() || sy.is_some() || rot.is_some() {
+    if px.is_some() || py.is_some() || ax.is_some() || ay.is_some() || sx.is_some() || sy.is_some() || rot.is_some() {
         // work on a copy so a missing effect cannot leave half an apply behind
         if !ensure_effect(it, "motion") {
             missing.push("motion");
@@ -320,6 +436,9 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     if blur.is_some() && !ensure_effect(it, "gaussian_blur") {
         missing.push("gaussian_blur");
     }
+    if shutter.is_some() && !ensure_effect(it, "transform") {
+        missing.push("transform");
+    }
     if let Some(m) = missing.first() {
         return Err(bad("recipe.apply", format!("the effect `{m}` does not exist")));
     }
@@ -330,32 +449,16 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
         let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
         let cur = e.params.get("position").map(|p| p.value_at(media_of(first))).and_then(|v| v.as_vec2()).unwrap_or(centre);
         let cur = Vec2::new(if cur.x.is_nan() { centre.x } else { cur.x }, if cur.y.is_nan() { centre.y } else { cur.y });
-        // the union of both axes' key times; an axis with no track keeps the clip's current value
-        let xp = px.map(|t| float_param(t, media_of));
-        let yp = py.map(|t| float_param(t, media_of));
-        let mut at: Vec<Tick> = xp.iter().chain(yp.iter()).flat_map(|p| p.keyframes.iter().map(|k| k.time)).collect();
-        at.sort();
-        at.dedup();
-        let keys: Vec<Keyframe> = at
-            .iter()
-            .map(|t| {
-                let x = xp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.x);
-                let y = yp.as_ref().map(|p| p.f64_at(*t)).unwrap_or(cur.y);
-                let mut k = Keyframe::new(*t, ParamValue::Vec2(Vec2::new(x, y)));
-                // both axes ease together; a key that either axis eases keeps that easing
-                let ia = xp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t)).map(|k| k.interp);
-                let ib = yp.as_ref().and_then(|p| p.keyframes.iter().find(|k| k.time == *t)).map(|k| k.interp);
-                k.interp = match (ia, ib) {
-                    (Some(a), Some(b)) if a != b && a != Interpolation::Linear => a,
-                    (Some(a), Some(b)) if a != b => b,
-                    (Some(a), _) => a,
-                    (None, Some(b)) => b,
-                    (None, None) => Interpolation::Linear,
-                };
-                k
-            })
-            .collect();
+        let keys = point_keys(px, py, cur, &media_of);
         written += put_param(e, "position", ParamValue::Vec2(cur), keys, replace)?;
+    }
+    if ax.is_some() || ay.is_some() {
+        // the anchor's "auto" (NaN) is the clip's own centre: an axis the recipe leaves alone stays auto
+        let first = [ax, ay].into_iter().flatten().flat_map(|t| t.keys.first().map(|k| k.0)).min().unwrap_or(Tick::ZERO);
+        let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
+        let cur = e.params.get("anchor").map(|p| p.value_at(media_of(first))).and_then(|v| v.as_vec2()).unwrap_or(Vec2::new(f64::NAN, f64::NAN));
+        let keys = point_keys(ax, ay, cur, &media_of);
+        written += put_param(e, "anchor", ParamValue::Vec2(cur), keys, replace)?;
     }
     if sx.is_some() || sy.is_some() {
         let first = [sx, sy].into_iter().flatten().flat_map(|t| t.keys.first().map(|k| k.0)).min().unwrap_or(Tick::ZERO);
@@ -380,6 +483,13 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
         let e = effect_mut(it, "opacity").ok_or_else(|| bad("recipe.apply", "no opacity effect"))?;
         let cur = e.params.get("opacity").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(100.0));
         written += put_param(e, "opacity", cur, mk(t, &ParamValue::Float), replace)?;
+    }
+    if let Some(t) = shutter {
+        // motion blur: the Transform effect's own shutter angle, switched on
+        let e = effect_mut(it, "transform").ok_or_else(|| bad("recipe.apply", "no transform effect"))?;
+        put_param(e, "shutter_override", ParamValue::Bool(true), Vec::new(), true)?;
+        let cur = e.params.get("shutter_angle").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(180.0));
+        written += put_param(e, "shutter_angle", cur, mk(t, &ParamValue::Float), replace)?;
     }
     if let Some(t) = blur {
         let e = effect_mut(it, "gaussian_blur").ok_or_else(|| bad("recipe.apply", "no blur effect"))?;
@@ -407,13 +517,35 @@ fn status_name(a: ApprovalStatus) -> &'static str {
     }
 }
 
+/// `major.minor.patch` as numbers; a pre-release or build suffix is ignored.
+fn version_parts(v: &str) -> Option<(u64, u64, u64)> {
+    let core = v.split(['-', '+']).next()?;
+    let mut it = core.split('.').map(|p| p.parse::<u64>().ok());
+    let parts = (it.next()??, it.next()??, it.next()??);
+    it.next().is_none().then_some(parts)
+}
+
+/// Why this CFA4 cannot apply the recipe (J-6: the `compat` record), or `None`.
+pub(crate) fn incompatible(r: &Recipe) -> Option<String> {
+    let c = r.compat.as_ref()?;
+    if let Some(min) = &c.min_app_version {
+        let have = version_parts(env!("CARGO_PKG_VERSION"));
+        if let (Some(need), Some(have)) = (version_parts(min), have)
+            && need > have
+        {
+            return Some(format!("needs CFA4 {min} or newer (this is {})", env!("CARGO_PKG_VERSION")));
+        }
+    }
+    c.requires.iter().find(|f| !cfa4_recipe::schema::FEATURES.contains(&f.as_str())).map(|f| format!("needs `{f}`, which this CFA4 does not have"))
+}
+
 fn summary(reg: &Registry, id: &str) -> Option<Value> {
     let e = reg.latest(id)?;
     let r = &e.recipe;
     Some(json!({
         "id": r.id, "name": r.name, "category": r.category.as_str(), "summary": r.summary, "tags": r.tags,
         "duration": r.duration.0, "version": e.meta.version, "status": status_name(e.meta.approval),
-        "parameters": r.parameters.len(), "slots": slots(r),
+        "parameters": r.parameters.len(), "slots": slots(r), "incompatible": incompatible(r),
     }))
 }
 
@@ -498,6 +630,13 @@ fn search(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"recipes": out, "categories": categories, "tags": tags, "total": s.recipes.len()}))
 }
 
+fn refuse_incompatible(cmd: &str, r: &Recipe) -> Result<()> {
+    match incompatible(r) {
+        Some(why) => Err(bad(cmd, format!("`{}` cannot be applied: it {why}", r.id))),
+        None => Ok(()),
+    }
+}
+
 fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
     let id = str_p(p, "recipe").or_else(|| str_p(p, "id")).ok_or_else(|| bad(cmd, "need `recipe` (the recipe id)"))?;
     let e = s.recipes.latest(id).ok_or_else(|| bad(cmd, format!("no recipe `{id}` (load a folder with recipe.loadDir)")))?;
@@ -563,6 +702,7 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     // 1. everything that can be wrong is checked first
     let e = find_recipe(s, CMD, p)?;
     let r = e.recipe.clone();
+    refuse_incompatible(CMD, &r)?;
     let (given, notes) = crate::styles::merged_params(s, CMD, p, &r)?;
     let params = resolve_params(CMD, &r, &given)?;
     let slot_names = slots(&r);
@@ -684,7 +824,8 @@ fn cut_to_range(t: &PropTrack, lo: Tick, hi: Tick) -> Option<PropTrack> {
         keys.push((hi, prm.f64_at(hi), Interpolation::Linear));
     }
     keys.dedup_by_key(|k| k.0);
-    Some(PropTrack { slot: t.slot.clone(), property: t.property, keys })
+    let influence = t.influence.iter().filter(|(at, _)| keys.iter().any(|k| k.0 == **at)).map(|(a, v)| (*a, *v)).collect();
+    Some(PropTrack { slot: t.slot.clone(), property: t.property, keys, influence })
 }
 
 /// `recipe.applyTransition`: a recipe of the `transition` category laid over an edit. The recipe
@@ -693,6 +834,7 @@ fn apply_transition(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "recipe.applyTransition";
     let e = find_recipe(s, CMD, p)?;
     let r = e.recipe.clone();
+    refuse_incompatible(CMD, &r)?;
     if r.category != Category::Transition {
         return Err(bad(CMD, format!("`{}` is a {} recipe, not a transition", r.id, r.category.as_str())));
     }
