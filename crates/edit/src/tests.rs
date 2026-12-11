@@ -1117,3 +1117,41 @@ fn trim_caption_shorter_than_min_duration_does_not_cross_bounds() {
         assert!(c.duration >= Tick(1000), "{edge:?}: caption shrank: {:?}", c.duration);
     }
 }
+
+/// `remove_orphan_transitions` keeps transitions whose named clips are all on the track and drops
+/// the rest, with and without transitions on the track (the no-transition case returns early).
+#[test]
+fn orphan_transitions_are_dropped_and_valid_ones_kept() {
+    let mut fx = Fx::new();
+    let v1 = fx.v(0);
+    let a = fx.put(v1, 0, 10, 0);
+    let b = fx.put(v1, 10, 10, 0);
+    let tr = |id, from: Option<ClipId>, to: Option<ClipId>| Transition {
+        id: TransitionId(id),
+        effect: cfa4_project::find_effect("cross_dissolve").unwrap().instance(),
+        start: f(8),
+        duration: f(4),
+        from,
+        to,
+        align: Default::default(),
+        reverse: false,
+        interchange: Default::default(),
+    };
+    let gone = ClipId(999_999);
+    let track = fx.seq.track_mut(v1).unwrap();
+    // no transitions: nothing happens, the clips stay
+    remove_orphan_transitions(track);
+    assert_eq!(track.items.len(), 2);
+    track.transitions = vec![
+        tr(1, Some(a), Some(b)),    // both clips present: kept
+        tr(2, None, Some(b)),       // fade in from nothing, clip present: kept
+        tr(3, Some(a), None),       // fade out to nothing, clip present: kept
+        tr(4, Some(a), Some(gone)), // incoming clip is gone: dropped
+        tr(5, Some(gone), Some(b)), // outgoing clip is gone: dropped
+        tr(6, None, None),          // names no clip at all: dropped
+        tr(7, None, Some(gone)),    // fade from nothing onto a missing clip: dropped
+    ];
+    remove_orphan_transitions(track);
+    let kept: Vec<u64> = track.transitions.iter().map(|t| t.id.0).collect();
+    assert_eq!(kept, vec![1, 2, 3]);
+}
