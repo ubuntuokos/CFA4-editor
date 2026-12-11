@@ -59,11 +59,9 @@ V19 = [
     # MG11 [DÖNTÉS 5, 6] (István, 2026-12-10): the applied effect under the pointer on or off; Clip ▸ Toggle Effect
     "effects.toggleEnabled",
 ]
-# MG11 [DÖNTÉS 6]: the key of Clip ▸ Toggle Effect is István's decision (the conflict check lists the free
-# candidates). Until he names it the item has no key: it is the one V-19 command whose key is pending, and
-# test_the_toggle_effect_key_is_decided is a strict expected failure (it must be flipped with the key).
-TOGGLE_EFFECT_KEY: str | None = None
-KEY_PENDING = ("effects.toggleEnabled",) if TOGGLE_EFFECT_KEY is None else ()
+# MG11 [DÖNTÉS 6] (István, 2026-12-11): Clip ▸ Toggle Effect is Alt+Shift+B, Linux; the conflict check found
+# it free in all four built-in presets.
+TOGGLE_EFFECT_KEY = "Alt+Shift+B"
 EXCEPTION = "mediaBrowser.select"
 # reached from a panel's ≡ menu and a panel-scoped key, not from a window menu
 PANEL_MENU_ONLY = ("mediaBrowser.openInSource", "source.open")
@@ -236,8 +234,8 @@ def test_ac17_table_matches_the_engines_key_table() -> None:
         "mediaBrowser.toggleFavorite": ("Alt+Shift+F", "Media Browser"),
         "effects.applySelected": ("Alt+Shift+E", ""),
         "effects.removeSelected": ("Cmd+Alt+Shift+E", ""),
-        # no key until István decides (MG11 [DÖNTÉS 6]): the table has no row for it
-        "effects.toggleSelected": (TOGGLE_EFFECT_KEY, "") if TOGGLE_EFFECT_KEY else None,
+        # MG11 [DÖNTÉS 6] (István, 2026-12-11)
+        "effects.toggleSelected": (TOGGLE_EFFECT_KEY, ""),
     }
     # mute / solo: Alt+Shift+U / Alt+Shift+S on every platform (István, 2026-12-05)
     assert table["timeline.toggleMuteTargetedAudio"] == ("Alt+Shift+U", "")
@@ -248,15 +246,9 @@ def test_ac17_table_matches_the_engines_key_table() -> None:
     assert set(AC17_COMMANDS) <= listed, "the engine's QT_ONLY list names every Qt-only AC-17 id"
 
 
-@pytest.mark.xfail(
-    TOGGLE_EFFECT_KEY is None,
-    reason="AC-17: the key of Clip > Toggle Effect awaits István's decision (MG11 [DÖNTÉS 6])",
-    strict=True,
-)
 def test_the_toggle_effect_key_is_decided() -> None:
     """AC-17 holds for effects.toggleEnabled only with a key: Clip > Toggle Effect has one in CFA4_PANEL."""
     table = {cid: (keys, panel) for cid, keys, panel in cfa4_panel_table()}
-    assert TOGGLE_EFFECT_KEY is not None
     assert table.get("effects.toggleSelected") == (TOGGLE_EFFECT_KEY, "")
 
 
@@ -288,7 +280,7 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
         "effects.apply": [(action_in(clip, "shortcut.effects.applySelected"), ["Alt+Shift+E"], None)],
         "effects.remove": [(action_in(clip, "shortcut.effects.removeSelected"), ["Ctrl+Alt+Shift+E"], None)],
         "effects.toggleEnabled": [
-            (action_in(clip, "shortcut.effects.toggleSelected"), [TOGGLE_EFFECT_KEY] if TOGGLE_EFFECT_KEY else [], None)
+            (action_in(clip, "shortcut.effects.toggleSelected"), [TOGGLE_EFFECT_KEY], None)
         ],
         "timeline.toggleMuteTargetedAudio": [
             (action_in(sequence, "command.timeline.toggleMuteTargetedAudio"), ["Alt+Shift+U"], None)
@@ -303,7 +295,7 @@ def test_every_v19_command_has_a_menu_item_and_a_key_except_the_select_exception
         assert cid in reached, f"{cid} has no menu item"
         for action, keys, scoped in reached[cid]:
             assert action.text(), cid
-            assert keys or scoped or cid in KEY_PENDING, f"{cid} has no key"
+            assert keys or scoped, f"{cid} has no key"
             for k in keys:
                 assert QtGui.QKeySequence(qt_shortcut(k)) in action.shortcuts(), (
                     cid,

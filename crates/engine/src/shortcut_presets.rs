@@ -27,6 +27,9 @@ pub const CFA4_PANEL: &[Entry] = &[
     // Clip ▸ Apply Effect / Remove Effect (the Qt GUI fills `effect` / `clip` + `index` from the panels)
     ("effects.applySelected", "Alt+Shift+E", ""),
     ("effects.removeSelected", "Cmd+Alt+Shift+E", ""),
+    // Clip ▸ Toggle Effect (effects.toggleEnabled, MG11 [DÖNTÉS 6]): István chose `Alt+Shift+B`, Linux
+    // (2026-12-11); the conflict check found it free in all four built-in presets
+    ("effects.toggleSelected", "Alt+Shift+B", ""),
     // File ▸ Media Browser: the keys act only while the Media Browser has focus
     ("mediaBrowser.goBack", "Alt+Left", "Media Browser"),
     ("mediaBrowser.goForward", "Alt+Right", "Media Browser"),
