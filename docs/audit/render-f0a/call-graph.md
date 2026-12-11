@@ -669,6 +669,7 @@ graph LR
 | `cfa4-qc/checks.rs` | `cfa4-color` | `Transfer` |
 | `cfa4-qc/checks.rs` | `cfa4-media` | `MediaInfo`, `MediaKind` |
 | `cfa4-qc/checks.rs` | `cfa4-time` | `FrameRate`, `Tick`, `format_timecode_frames` |
+| `cfa4-qc/crosscheck.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-qc/hash.rs` | `cfa4-media` | `ByteReader`, `reader` |
 | `cfa4-qc/inspect.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-qc/inspect.rs` | `cfa4-media` | `MediaInfo`, `reader` |
@@ -909,7 +910,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 750 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 755 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 
