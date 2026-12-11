@@ -175,6 +175,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("mi", 2),
     ("recipe", 2),
     ("style", 2),
+    ("sfx", 2),
     ("ctx", 2),
     ("codecs", 2),
     ("keyframe", 2),
