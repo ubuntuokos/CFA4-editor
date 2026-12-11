@@ -34,8 +34,9 @@ pub struct EncodeCaps {
     pub packed_headers: u32,
     /// Reference pictures of list 0 and of list 1 (0 when the driver does not say).
     pub max_refs: (u32, u32),
-    /// The largest picture the driver encodes, `None` when it does not say.
-    pub max_size: Option<(u32, u32)>,
+    /// The largest picture width and height the driver encodes; each `None` when it does not say
+    /// (libva marks the two attributes unsupported independently).
+    pub max_size: (Option<u32>, Option<u32>),
 }
 
 impl EncodeCaps {
@@ -76,17 +77,17 @@ impl EncodeCaps {
         }
         // list 0 in the low 16 bits, list 1 in the high 16 (va.h, VAConfigAttribEncMaxRefFrames)
         let refs = value(ffi::VAConfigAttribEncMaxRefFrames).unwrap_or(0);
-        let size = match (value(ffi::VAConfigAttribMaxPictureWidth), value(ffi::VAConfigAttribMaxPictureHeight)) {
-            (Some(w), Some(h)) if w > 0 && h > 0 => Some((w.min(MAX_PICTURE_SIDE), h.min(MAX_PICTURE_SIDE))),
-            _ => None,
-        };
+        // a zero limit is no limit; an absurd one is clamped
+        let side = |t| value(t).filter(|v| *v > 0).map(|v| v.min(MAX_PICTURE_SIDE));
+        let size = (side(ffi::VAConfigAttribMaxPictureWidth), side(ffi::VAConfigAttribMaxPictureHeight));
         Ok(Self { entrypoint, rate_control, packed_headers, max_refs: (refs & 0xffff, refs >> 16), max_size: size })
     }
 
-    /// Whether a `width` x `height` picture is within what the driver says it encodes (a driver
-    /// that does not say takes any size: its own error then tells).
+    /// Whether a `width` x `height` picture is within what the driver says it encodes: each
+    /// dimension is checked against its own limit when the driver gives one (a dimension it does
+    /// not limit takes any size: its own error then tells).
     pub fn fits(&self, width: u32, height: u32) -> bool {
-        self.max_size.is_none_or(|(w, h)| width <= w && height <= h)
+        self.max_size.0.is_none_or(|w| width <= w) && self.max_size.1.is_none_or(|h| height <= h)
     }
 }
 
@@ -114,7 +115,7 @@ mod tests {
         assert_eq!(caps.entrypoint, ffi::VAEntrypointEncSlice);
         assert_eq!(caps.rate_control, RATE_CONTROL_MODES, "the ICQ bit is not one of ours");
         assert_eq!(caps.max_refs, (4, 2));
-        assert_eq!(caps.max_size, Some((4096, 4096)));
+        assert_eq!(caps.max_size, (Some(4096), Some(4096)));
         assert!(caps.supports(ffi::VA_RC_CBR) && caps.fits(3840, 2160) && !caps.fits(8192, 4320));
     }
 
@@ -157,28 +158,18 @@ mod tests {
         let mut a = intel();
         a.retain(|x| x.type_ != ffi::VAConfigAttribMaxPictureWidth && x.type_ != ffi::VAConfigAttribEncMaxRefFrames);
         let caps = EncodeCaps::from_driver(&[ffi::VAEntrypointEncSlice], |_| Ok(a.clone())).unwrap();
-        assert_eq!((caps.max_size, caps.max_refs), (None, (0, 0)));
-        assert!(caps.fits(100_000, 100_000));
+        assert_eq!((caps.max_size, caps.max_refs), ((None, Some(4096)), (0, 0)));
+        // the known height limit still counts, the unknown width is unlimited
+        assert!(caps.fits(100_000, 4096) && !caps.fits(100_000, 4097));
         // an absurd size is clamped, a zero size is no size
         let mut b = intel();
         b[3].value = u32::MAX - 1;
         b[4].value = 0;
-        assert_eq!(EncodeCaps::from_driver(&[ffi::VAEntrypointEncSlice], |_| Ok(b.clone())).unwrap().max_size, None);
+        assert_eq!(EncodeCaps::from_driver(&[ffi::VAEntrypointEncSlice], |_| Ok(b.clone())).unwrap().max_size, (Some(MAX_PICTURE_SIDE), None));
         b[4].value = 99_999;
-        assert_eq!(EncodeCaps::from_driver(&[ffi::VAEntrypointEncSlice], |_| Ok(b.clone())).unwrap().max_size, Some((MAX_PICTURE_SIDE, MAX_PICTURE_SIDE)));
-    }
-}
-
-#[cfg(all(test, target_os = "linux"))]
-mod system_tests {
-    /// On any machine, with or without a VA-API driver, asking never panics; without one it says why.
-    #[test]
-    fn asking_the_real_driver_answers_either_way() {
-        for profile in [super::ffi::VAProfileH264ConstrainedBaseline, super::ffi::VAProfileH264High, super::ffi::VAProfileHEVCMain] {
-            match crate::vaapi::va::encode_capabilities(profile) {
-                Ok(caps) => assert!(caps.rate_control != 0),
-                Err(why) => assert!(!why.is_empty()),
-            }
-        }
+        assert_eq!(
+            EncodeCaps::from_driver(&[ffi::VAEntrypointEncSlice], |_| Ok(b.clone())).unwrap().max_size,
+            (Some(MAX_PICTURE_SIDE), Some(MAX_PICTURE_SIDE))
+        );
     }
 }

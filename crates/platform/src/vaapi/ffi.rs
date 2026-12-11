@@ -1,7 +1,8 @@
 // The declarations in this file are transcribed from libva's `va/va.h`, `va/va_dec_hevc.h`, `va/va_drm.h`
 // and (for the encoders) `va/va_enc_h264.h` (VA-API 1.23, libva 2.23), which carry this notice:
 //
-// Copyright (c) 2007-2009 Intel Corporation. All Rights Reserved.
+// Copyright (c) 2007-2009 Intel Corporation. All Rights Reserved.  (va.h, va_dec_hevc.h, va_drm.h)
+// Copyright (c) 2007-2011 Intel Corporation. All Rights Reserved.  (va_enc_h264.h)
 //
 // Permission is hereby granted, free of charge, to any person obtaining a
 // copy of this software and associated documentation files (the
