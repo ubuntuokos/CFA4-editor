@@ -382,6 +382,7 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
         CommandInfo::new("view.zoomToSequence", "Zoom to Sequence", &["View"], Some("\\")),
         CommandInfo::new("effects.applySelected", "Apply Effect", &["Clip"], None),
         CommandInfo::new("effects.removeSelected", "Remove Effect", &["Clip"], None),
+        CommandInfo::new("effects.toggleSelected", "Toggle Effect", &["Clip"], None),
         CommandInfo::new("mediaBrowser.goBack", "Go Back", &["File", "Media Browser"], None),
         CommandInfo::new("mediaBrowser.goForward", "Go Forward", &["File", "Media Browser"], None),
         CommandInfo::new("mediaBrowser.goUp", "Up One Level", &["File", "Media Browser"], None),
@@ -401,6 +402,7 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
             ("audio.toggleScrubbing", "Shift+S"),
             ("effects.applySelected", "Alt+Shift+E"),
             ("effects.removeSelected", "Cmd+Alt+Shift+E"),
+            ("effects.toggleSelected", "Alt+Shift+B"),
             ("timeline.toggleMuteTargetedAudio", "Alt+Shift+U"),
             ("timeline.toggleSoloTargetedAudio", "Alt+Shift+S"),
         ] {
@@ -426,5 +428,35 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
         assert!(keys(&sc, "timeline.toggleSoloTargetedAudio", None) != ["Ctrl+Alt+S"]);
         assert_eq!(keys(&sc, "markers.clearCurrent", None), ["Cmd+Alt+M"]);
         assert_eq!(keys(&sc, "file.saveCopy", None), ["Cmd+Alt+S"]);
+    }
+}
+
+/// MG11 [DÖNTÉS 6] (István Horváth, 2026-12-11): Clip ▸ Toggle Effect is `Alt+Shift+B` (Linux).
+/// In every built-in preset the key reaches only that command, in every context (no preset table
+/// takes it away, no panel shortcut shadows it), and it is in no conflict.
+#[test]
+fn mg11_toggle_effect_key_is_free_in_every_preset() {
+    let mut s = Session::default();
+    s.shortcuts.register_external(vec![
+        CommandInfo::new("effects.applySelected", "Apply Effect", &["Clip"], None),
+        CommandInfo::new("effects.removeSelected", "Remove Effect", &["Clip"], None),
+        CommandInfo::new("effects.toggleSelected", "Toggle Effect", &["Clip"], None),
+    ]);
+    let p = Platform::Linux;
+    let want = Chord::parse("Alt+Shift+B").unwrap();
+    for preset in crate::shortcuts::BUILTIN_PRESETS {
+        let mut sc = s.shortcuts.clone();
+        sc.bindings = sc.builtin_for(preset, p).unwrap();
+        let on_key: Vec<(String, Option<String>)> = sc
+            .bindings
+            .iter()
+            .filter(|b| Chord::parse(&b.keys).ok().is_some_and(|c| c.effective(p) == want.effective(p)))
+            .map(|b| (b.command.clone(), b.panel.clone()))
+            .collect();
+        assert_eq!(on_key, [("effects.toggleSelected".to_string(), None)], "{preset}");
+        for panel in [None, Some("Timeline"), Some("Effect Controls"), Some("Project"), Some("Text"), Some("Media Browser")] {
+            assert_eq!(sc.resolve(&want, panel, p).map(|b| b.command.as_str()), Some("effects.toggleSelected"), "{preset} {panel:?}");
+        }
+        assert!(!sc.conflicts(p).iter().any(|(_, _, ids)| ids.iter().any(|i| i == "effects.toggleSelected")), "{preset}: {:?}", sc.conflicts(p));
     }
 }

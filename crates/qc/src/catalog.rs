@@ -68,6 +68,11 @@ pub const CHECKS: &[CheckInfo] = &[
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),
+    // 4.5 second opinion (a second, independent media engine reads the file too)
+    findings("crosscheck.streams", "crosscheck", "Streams, codecs, picture size and audio layout against the second engine"),
+    value("crosscheck.duration", "crosscheck", "Duration minus the second engine's", "ms"),
+    value("crosscheck.frameCount", "crosscheck", "Decoded picture count minus the second engine's", "frames"),
+    value("crosscheck.loudness", "crosscheck", "Integrated loudness minus that of the second engine's decode", "LU"),
 ];
 
 /// The check with this id.

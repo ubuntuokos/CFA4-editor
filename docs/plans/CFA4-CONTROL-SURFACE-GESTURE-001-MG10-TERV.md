@@ -42,7 +42,7 @@ Az MG10 célja: a Project panel három nézetében (List / Icon / Freeform, bele
 - `file.reveal` és `project.select` V-19-kötése.
 - Területkijelölés a Project listán (szülőterv 13. fejezet; az MG5 csak a Media Browser nézeteket tette `_AREA_VIEWS`-be). Csak tájékoztatás, nem része az MG10-nek.
 - VFX Object, az Effect Controls fejlécén alkalmazott effekt, a Text panel mint célpont, HID++/libratbag, GDR-06 asztali gesztus, GDR-08 parancslánc (13. fejezet, csak tájékoztatás).
-- CFA4-VIDEO-EXTERNAL-SOURCES-001 (#2088 / #2089) — tilos.
+- CFA4-VIDEO-EXTERNAL-SOURCES-001 — tilos (a #2088 és a #2089 a régi tároló számai; ebben a tárolóban az F0 a #37, a Gazda-issue a #38, lásd az [előzményjegyzetet](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md)).
 - egui-viselkedés mint döntési alap — tilos (R5.7; István 2026-12-05). A kódban előforduló „egui's …” megjegyzések csak történeti elnevezések.
 
 ## 3. Audit — forrásokkal (kód olvasása, futtatás nélkül)

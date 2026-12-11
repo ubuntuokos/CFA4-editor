@@ -57,6 +57,7 @@ cfa4-live = { workspace = true }
 cfa4-speech = { workspace = true }
 cfa4-tasks = { workspace = true }
 cfa4-mi = { workspace = true }
+cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
 cfa4-tts = { workspace = true }
 cfa4-route = { workspace = true }
@@ -85,4 +86,4 @@ cfa4-iab = { workspace = true }
 cfa4-auro = { workspace = true, features = ["test-util"] }
 cfa4-mxf = { workspace = true, features = ["test-util"] }
 cfa4-dcp = { workspace = true, features = ["test-util"] }
-image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+image = { version = "0.25", default-features = false, features = ["png", "gif", "webp"] }

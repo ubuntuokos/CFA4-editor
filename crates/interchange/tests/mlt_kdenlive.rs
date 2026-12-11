@@ -4,7 +4,7 @@
 
 mod support;
 
-use cfa4_interchange::{Format, Imported, Report, detect, import};
+use cfa4_interchange::{Class, Format, Imported, Report, detect, import};
 use cfa4_project::{Project, Sequence, Track};
 use cfa4_time::{FrameRate, Tick};
 use support::*;
@@ -394,4 +394,38 @@ fn effects_that_cannot_be_mapped_fall_back_to_the_table() {
     assert_eq!(value(&c, "crop", "top"), 0.0);
     assert_eq!(value(&c, "gaussian_blur", "blurriness"), 0.0, "defaults, not a guess");
     assert!(rep.mentions("with default settings"), "{rep}");
+}
+
+/// The class of the first report entry that mentions `needle`.
+fn class_of(rep: &Report, needle: &str) -> Option<Class> {
+    rep.entries.iter().find(|e| e.message.contains(needle)).and_then(|e| e.class)
+}
+
+/// Every element that did not come through exactly is classified (SC-5 plan 4.1): an approximate
+/// mapping is "converted", a left-out element is "unsupported".
+#[test]
+fn report_entries_are_classified() {
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="remote" in="0" out="49"><property name="resource">https://example.com/a.mp4</property><property name="mlt_service">avformat</property></producer>
+ <playlist id="v1"><property name="kdenlive:track_name">V</property><entry producer="remote" in="0" out="49"/><entry producer="gone" in="0" out="9"/></playlist>
+ <tractor id="seq"><track producer="v1"/></tractor></mlt>"#;
+    let (_, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    assert_eq!(class_of(&rep, "network resource"), Some(Class::Converted), "{rep}");
+    assert_eq!(class_of(&rep, "missing producer"), Some(Class::Unsupported), "{rep}");
+    assert_eq!(rep.count_class(Class::Converted), 1, "{rep}");
+    assert_eq!(rep.count_class(Class::Unsupported), 1, "{rep}");
+    assert_eq!(rep.class_summary(), "1 converted, 1 unsupported");
+}
+
+#[test]
+fn a_mix_left_alone_is_unsupported() {
+    let doc = r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>
+ <producer id="p"><property name="resource">/a.wav</property><property name="mlt_service">avformat</property><property name="length">500</property></producer>
+ <playlist id="pl0"><property name="kdenlive:audio_track">1</property><entry producer="p" in="0" out="99"/></playlist>
+ <playlist id="pl1"><property name="kdenlive:audio_track">1</property><blank length="80"/><entry producer="p" in="0" out="99"/></playlist>
+ <tractor id="t0"><property name="kdenlive:audio_track">1</property><track producer="pl0"/><track producer="pl1"/>
+  <transition in="50" out="100"><property name="mlt_service">mix</property></transition></tractor>
+ <tractor id="seq"><track producer="t0"/></tractor></mlt>"#;
+    let (_, rep) = import(doc.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    assert_eq!(class_of(&rep, "not laid out like a Kdenlive mix"), Some(Class::Unsupported), "{rep}");
 }

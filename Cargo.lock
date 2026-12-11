@@ -1409,6 +1409,7 @@ name = "cfa4-capture"
 version = "0.10.0"
 dependencies = [
  "cfa4-anc",
+ "cfa4-color",
  "cfa4-frame",
  "cfa4-mxf",
  "cfa4-time",
@@ -1826,6 +1827,7 @@ dependencies = [
  "cfa4-docpath",
  "cfa4-edit",
  "cfa4-export",
+ "cfa4-external",
  "cfa4-fetch-client",
  "cfa4-format",
  "cfa4-frame",

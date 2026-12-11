@@ -350,8 +350,9 @@ fn object_targets_do_not_change_the_project() {
             "{command}"
         );
     }
-    // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9); the free list is the same
-    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
+    // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9), MG11 [DÖNTÉS 5]
+    // `effects.toggleEnabled` (9 → 10); the free list is the same
+    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (10, 5));
 }
 
 #[test]

@@ -27,6 +27,9 @@ pub const CFA4_PANEL: &[Entry] = &[
     // Clip ▸ Apply Effect / Remove Effect (the Qt GUI fills `effect` / `clip` + `index` from the panels)
     ("effects.applySelected", "Alt+Shift+E", ""),
     ("effects.removeSelected", "Cmd+Alt+Shift+E", ""),
+    // Clip ▸ Toggle Effect (effects.toggleEnabled, MG11 [DÖNTÉS 6]): István chose `Alt+Shift+B`, Linux
+    // (2026-12-11); the conflict check found it free in all four built-in presets
+    ("effects.toggleSelected", "Alt+Shift+B", ""),
     // File ▸ Media Browser: the keys act only while the Media Browser has focus
     ("mediaBrowser.goBack", "Alt+Left", "Media Browser"),
     ("mediaBrowser.goForward", "Alt+Right", "Media Browser"),
@@ -383,6 +386,8 @@ pub const QT_ONLY: &[&str] = &[
     // AC-17: the Qt GUI's menu and key forms of V-19 commands that need parameters the panels supply
     "effects.applySelected",
     "effects.removeSelected",
+    // MG11 [DÖNTÉS 6] (István, 2026-12-10): Clip ▸ Toggle Effect (effects.toggleEnabled)
+    "effects.toggleSelected",
     "mediaBrowser.goBack",
     "mediaBrowser.goForward",
     "mediaBrowser.goUp",

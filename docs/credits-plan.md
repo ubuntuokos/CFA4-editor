@@ -463,6 +463,18 @@ A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), fris
   *Mask with Layer* nem kapott stílusmezőt: egy stáblistaoldalon a szöveg maszkként a többi
   blokkot takarná el.
 
+### C19 – Mozgás és kompozíció (CFA4-TITLE-CREDITS-001 2.1 C, D, TC-F2) – **FOLYAMATBAN (2026-12-08)**
+
+A C18 mintájára egymás utáni PR-okban, friss main-ből: C19a keverési módok, C19b médiaréteg,
+C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
+
+- **C19a – rétegenkénti keverési módok – KÉSZ (2026-12-08):** a grafika minden rétegén *Blend
+  Mode* (a klip Opacity-jének 27 módja, Normaltól Luminosityig) a Transform csoportban. A réteg
+  az alatta lévő rétegekkel keveredik a grafikán belül; a grafika ilyenkor külön képben áll össze
+  (mint a C18b maszkjánál), így a CPU- és a GPU-út ugyanazt adja, a klip alatti képhez pedig a klip
+  saját Opacity › Blend Mode-ja ér. Ismeretlen mód (ellenséges fájl) = Normal. Qt6: *Blend Mode*
+  sor az *Align and Transform* szakaszban; a módok nevei már mind a 32 katalógusban megvannak.
+
 ## 5. Sorrend és függőségek
 
 ```text

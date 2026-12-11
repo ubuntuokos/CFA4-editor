@@ -5068,6 +5068,7 @@ export.summary	Low	laag
 	Hardware decode	Hardwaredecodering
 	Hardware decoder: {name}	Hardwaredecoder: {name}
 	Hardware only	Alleen hardware
+	FFmpeg backend	FFmpeg-backend
 	Local AI	Lokale AI
 	Local AI (speech, voices)	Lokale AI (spraak, stemmen)
 	Media & Playback	Media en afspelen
@@ -5171,6 +5172,40 @@ export.summary	Low	laag
 	{n} regions removed	{n} gebieden verwijderd
 	{n} silent regions, {s} s in all	{n} stille gebieden, {s} s in totaal
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	(only the first ones are listed)	(alleen de eerste worden getoond)
+	Add as Segments	Toevoegen als segmenten
+	Analyzing… {percent}%	Analyseren… {percent}%
+	Black level (%):	Zwartniveau (%):
+	Black pictures	Zwarte beelden
+	Black share of the picture (%):	Zwartaandeel van het beeld (%):
+	Check at least one segment.	Vink minstens één segment aan.
+	Find Segments	Segmenten zoeken
+	Find Segments…	Segmenten zoeken…
+	First frame	Eerste frame
+	Last frame	Laatste frame
+	Make Subclips	Subclips maken
+	Marked range	Gemarkeerd bereik
+	Range:	Bereik:
+	Row {n}: the first and last frame must be whole numbers	Rij {n}: het eerste en laatste frame moeten gehele getallen zijn
+	Scene changes	Scèneovergangen
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenten (bereikmarkeringen)
+	Shortest black (s):	Kortste zwart (s):
+	Shortest shot (frames):	Kortste shot (frames):
+	Shortest silence (s):	Kortste stilte (s):
+	Silence below (dBFS):	Stilte onder (dBFS):
+	The analysis stopped.	De analyse is gestopt.
+	The engine did not start the analysis.	De engine heeft de analyse niet gestart.
+	This clip has no segments: add range markers in the Source monitor first.	Deze clip heeft geen segmenten: voeg eerst bereikmarkeringen toe in de bronmonitor.
+	To Timeline	Naar tijdlijn
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} bestanden: {copied} frames gekopieerd, {reencoded} frames opnieuw gecodeerd
+	{count} segments added to the clip	Segmenten aan de clip toegevoegd: {count}
+	{count} segments found	Gevonden segmenten: {count}
+	{count} segments placed on the timeline	Segmenten op de tijdlijn geplaatst: {count}
+	{count} segments written and verified	Segmenten geschreven en gecontroleerd: {count}
+	{count} subclips made from the segments	Subclips gemaakt van de segmenten: {count}
+	{name} ({frames} frames)	{name} ({frames} frames)
 	Difference Matte	Verschilmasker
 	Clean Plate	Schone achtergrond
 	DSD (DSF)	DSD (DSF)
@@ -5795,6 +5830,10 @@ export.summary	Low	laag
 	No effect under the pointer	Geen effect onder de aanwijzer
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Geen projectitem onder de aanwijzer
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Geen toegepast effect onder de aanwijzer
+	Toggle Effect	Effect in-/uitschakelen
 # F10-C18c: character animation
 	Animate	Animeren
 	Backward	Achterwaarts
@@ -5825,3 +5864,7 @@ export.summary	Low	laag
 	No quick clip yet	Nog geen snelle clip
 	Move the playhead over a clip to cut it	Zet de afspeelkop op een clip om die te knippen
 	Some files were not imported: {errors}	Sommige bestanden zijn niet geïmporteerd: {errors}
+	Export Segments as EDL…	Segmenten exporteren als EDL…
+	Import EDL as Segments…	EDL importeren als segmenten…
+	Import Markers from CSV…	Markers importeren uit CSV…
+	Segments to Subclips	Segmenten naar subclips

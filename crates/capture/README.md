@@ -13,3 +13,7 @@ A provider only gives and takes pictures, sound, timecode, ancillary data, HDR m
 ## Control protocol (`protocol`, F1a.3)
 
 The JSON-lines vocabulary between the supervisor and a provider process (`cfa4-io-host`, ADR 0019): `Command` and `Event`, `encode_line` / `decode_line` (lines bounded to 1 MiB; unknown messages are `ProtocolError::Unknown` so an older peer can ignore them), `check_version`. Pictures go through the frame ring (`cfa4-io-core`), whose path `Event::InputOpened` reports. No socket and no process here: the transport is the supervisor's (`cfa4-io`, F1b).
+
+## Mock provider (`mock`, F1a.4)
+
+`MockProvider`: one deterministic device for the CI, no hardware and no clock. 10-bit 4:2:2 test pictures, running RP 188 time code (drop frame at 29.97 and 59.94 Hz), 1 to 16 channels of 24-bit PCM at 48 kHz in the exact cadence of the frame rate (1602/1601 samples at 29.97 Hz), one ancillary packet per frame; configurable dropped frames, signal loss and format change (`MockConfig`). `next` never sleeps, so a test pulls frames as fast as it wants. The same configuration always gives the same frames.

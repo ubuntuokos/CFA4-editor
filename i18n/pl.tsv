@@ -5068,6 +5068,7 @@ export.summary	Low	niska
 	Hardware decode	Dekodowanie sprzętowe
 	Hardware decoder: {name}	Dekoder sprzętowy: {name}
 	Hardware only	Tylko sprzętowo
+	FFmpeg backend	Zaplecze FFmpeg
 	Local AI	Lokalna SI
 	Local AI (speech, voices)	Lokalna SI (mowa, głosy)
 	Media & Playback	Multimedia i odtwarzanie
@@ -5171,6 +5172,40 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	(only the first ones are listed)	(wyświetlane są tylko pierwsze)
+	Add as Segments	Dodaj jako segmenty
+	Analyzing… {percent}%	Analizowanie… {percent}%
+	Black level (%):	Poziom czerni (%):
+	Black pictures	Czarne obrazy
+	Black share of the picture (%):	Udział czerni w obrazie (%):
+	Check at least one segment.	Zaznacz co najmniej jeden segment.
+	Find Segments	Znajdź segmenty
+	Find Segments…	Znajdź segmenty…
+	First frame	Pierwsza klatka
+	Last frame	Ostatnia klatka
+	Make Subclips	Utwórz podklipy
+	Marked range	Zaznaczony zakres
+	Range:	Zakres:
+	Row {n}: the first and last frame must be whole numbers	Wiersz {n}: pierwsza i ostatnia klatka muszą być liczbami całkowitymi
+	Scene changes	Zmiany sceny
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenty (znaczniki zakresu)
+	Shortest black (s):	Najkrótsza czerń (s):
+	Shortest shot (frames):	Najkrótsze ujęcie (klatki):
+	Shortest silence (s):	Najkrótsza cisza (s):
+	Silence below (dBFS):	Cisza poniżej (dBFS):
+	The analysis stopped.	Analiza została zatrzymana.
+	The engine did not start the analysis.	Silnik nie uruchomił analizy.
+	This clip has no segments: add range markers in the Source monitor first.	Ten klip nie ma segmentów: najpierw dodaj znaczniki zakresu w monitorze źródłowym.
+	To Timeline	Na oś czasu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Pliki: {count}, skopiowane klatki: {copied}, ponownie zakodowane klatki: {reencoded}
+	{count} segments added to the clip	Segmenty dodane do klipu: {count}
+	{count} segments found	Znalezione segmenty: {count}
+	{count} segments placed on the timeline	Segmenty umieszczone na osi czasu: {count}
+	{count} segments written and verified	Segmenty zapisane i sprawdzone: {count}
+	{count} subclips made from the segments	Podklipy utworzone z segmentów: {count}
+	{name} ({frames} frames)	{name} (klatki: {frames})
 	Difference Matte	Maska różnicowa
 	Clean Plate	Czyste tło
 	DSD (DSF)	DSD (DSF)
@@ -5795,6 +5830,10 @@ export.summary	Low	niska
 	No effect under the pointer	Brak efektu pod wskaźnikiem
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Brak elementu projektu pod wskaźnikiem
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Brak zastosowanego efektu pod wskaźnikiem
+	Toggle Effect	Włącz/wyłącz efekt
 # F10-C18c: character animation
 	Animate	Animuj
 	Backward	Wstecz
@@ -5825,3 +5864,7 @@ export.summary	Low	niska
 	No quick clip yet	Nie ma jeszcze szybkiego klipu
 	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
 	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}
+	Export Segments as EDL…	Eksportuj segmenty jako EDL…
+	Import EDL as Segments…	Importuj EDL jako segmenty…
+	Import Markers from CSV…	Importuj znaczniki z CSV…
+	Segments to Subclips	Segmenty na podklipy

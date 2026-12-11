@@ -15,12 +15,14 @@
 //! - [`audio`], [`picture`]: loudness, peaks, clipping, silence; black pictures, luma clipping
 //!   and the contact sheet, measured on the decoded samples.
 //! - [`checks`]: facts → results.
+//! - [`crosscheck`]: the second, independent reading of a file (a registered engine) and the
+//!   `crosscheck.*` checks that compare it with the own one.
 //! - [`run`]: hash, inspect, judge, assemble.
 //!
 //! QC only reads media and writes its own report: it never changes a project, a timeline or
-//! render settings, and it has no cloud service. Measurements use CFA4's own decoders; an
-//! FFmpeg cross-check stays NOT_RUN: `cfa4-ffmpeg` exists now (ADR 0005), but wiring it in
-//! (layers, router) needs its own owner-approved plan.
+//! render settings, and it has no cloud service. Measurements use CFA4's own decoders; the
+//! `crosscheck.*` checks compare them with a second engine that the application registers
+//! ([`crosscheck::register`]); without one they are NOT_RUN.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -28,6 +30,7 @@ pub mod audio;
 pub mod captions;
 pub mod catalog;
 pub mod checks;
+pub mod crosscheck;
 pub mod expect;
 pub mod hash;
 pub mod inspect;

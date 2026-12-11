@@ -257,6 +257,9 @@ pub(crate) const GESTURE_TARGETED_COMMANDS: &[&str] = &[
     // MG10 [DÖNTÉS 3, t163u]: the Project panel item under the pointer opens in the Source
     // Monitor (session state, no project change, no undo step)
     "source.open",
+    // MG11 [DÖNTÉS 5] (István, 2026-12-10): the applied effect under the pointer (an Effect Controls
+    // header) is switched on or off, as its "fx" switch does (one undo step, not destructive)
+    "effects.toggleEnabled",
 ];
 
 /// V-19 option C: bindable without a warning. They change the project but are undoable.
@@ -1028,7 +1031,9 @@ mod tests {
         for id in GESTURE_TARGETED_COMMANDS.iter().chain(GESTURE_FREE_COMMANDS) {
             assert!(gesture_command_allowed(id), "{id}");
         }
-        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (9, 5));
+        // MG11 [DÖNTÉS 5] (István, 2026-12-10): effects.toggleEnabled is the tenth targeted command
+        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (10, 5));
+        assert!(gesture_command_allowed("effects.toggleEnabled"));
         for id in ["playback.toggle", "playhead.nextEdit", "window.panel.Effects"] {
             assert!(gesture_command_allowed(id), "{id}");
         }

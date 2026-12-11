@@ -5078,6 +5078,7 @@
 	Hardware decode	Decodificação por hardware
 	Hardware decoder: {name}	Decodificador por hardware: {name}
 	Hardware only	Somente hardware
+	FFmpeg backend	Back-end FFmpeg
 	Local AI	IA local
 	Local AI (speech, voices)	IA local (fala, vozes)
 	Media & Playback	Mídia e reprodução
@@ -5181,6 +5182,40 @@
 	{n} regions removed	{n} regiões removidas
 	{n} silent regions, {s} s in all	{n} regiões silenciosas, {s} s no total
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s de duração
+	(only the first ones are listed)	(somente os primeiros são mostrados)
+	Add as Segments	Adicionar como segmentos
+	Analyzing… {percent}%	Analisando… {percent}%
+	Black level (%):	Nível de preto (%):
+	Black pictures	Imagens pretas
+	Black share of the picture (%):	Proporção de preto da imagem (%):
+	Check at least one segment.	Marque pelo menos um segmento.
+	Find Segments	Encontrar segmentos
+	Find Segments…	Encontrar segmentos…
+	First frame	Primeiro quadro
+	Last frame	Último quadro
+	Make Subclips	Criar subclipes
+	Marked range	Intervalo marcado
+	Range:	Intervalo:
+	Row {n}: the first and last frame must be whole numbers	Linha {n}: o primeiro e o último quadro devem ser números inteiros
+	Scene changes	Mudanças de cena
+	Segment	Segmento
+	Segment {n}: {why}	Segmento {n}: {why}
+	Segments (range markers)	Segmentos (marcadores de intervalo)
+	Shortest black (s):	Preto mais curto (s):
+	Shortest shot (frames):	Plano mais curto (quadros):
+	Shortest silence (s):	Silêncio mais curto (s):
+	Silence below (dBFS):	Silêncio abaixo de (dBFS):
+	The analysis stopped.	A análise foi interrompida.
+	The engine did not start the analysis.	O mecanismo não iniciou a análise.
+	This clip has no segments: add range markers in the Source monitor first.	Este clipe não tem segmentos: primeiro adicione marcadores de intervalo no monitor de origem.
+	To Timeline	Para a linha do tempo
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} arquivos: {copied} quadros copiados, {reencoded} quadros recodificados
+	{count} segments added to the clip	Segmentos adicionados ao clipe: {count}
+	{count} segments found	Segmentos encontrados: {count}
+	{count} segments placed on the timeline	Segmentos colocados na linha do tempo: {count}
+	{count} segments written and verified	Segmentos gravados e verificados: {count}
+	{count} subclips made from the segments	Subclipes criados a partir dos segmentos: {count}
+	{name} ({frames} frames)	{name} ({frames} quadros)
 	Difference Matte	Matte de diferença
 	Clean Plate	Plano limpo
 	DSD (DSF)	DSD (DSF)
@@ -5805,6 +5840,10 @@
 	No effect under the pointer	Nenhum efeito sob o ponteiro
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Nenhum item do projeto sob o ponteiro
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Nenhum efeito aplicado sob o ponteiro
+	Toggle Effect	Ativar/desativar efeito
 # F10-C18c: character animation
 	Animate	Animar
 	Backward	Para trás
@@ -5835,3 +5874,7 @@
 	No quick clip yet	Ainda não há clipe rápido
 	Move the playhead over a clip to cut it	Posicione o indicador de reprodução sobre um clipe para cortá-lo
 	Some files were not imported: {errors}	Alguns arquivos não foram importados: {errors}
+	Export Segments as EDL…	Exportar segmentos como EDL…
+	Import EDL as Segments…	Importar EDL como segmentos…
+	Import Markers from CSV…	Importar marcadores de CSV…
+	Segments to Subclips	Segmentos para subclipes

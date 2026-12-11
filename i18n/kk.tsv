@@ -5070,6 +5070,7 @@ export.summary	Low	төмен
 	Hardware decode	Аппараттық декодтау
 	Hardware decoder: {name}	Аппараттық декодер: {name}
 	Hardware only	Тек аппараттық
+	FFmpeg backend	FFmpeg модулі
 	Local AI	Жергілікті ЖИ
 	Local AI (speech, voices)	Жергілікті ЖИ (сөйлеу, дауыстар)
 	Media & Playback	Медиа және ойнату
@@ -5173,6 +5174,40 @@ export.summary	Low	төмен
 	{n} regions removed	Жойылған аймақтар: {n}
 	{n} silent regions, {s} s in all	Үнсіз аймақтар: {n}, барлығы {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, ұзақтығы {dur} с
+	(only the first ones are listed)	(тек алғашқылары көрсетілген)
+	Add as Segments	Сегменттер ретінде қосу
+	Analyzing… {percent}%	Талдау… {percent}%
+	Black level (%):	Қара деңгейі (%):
+	Black pictures	Қара кескіндер
+	Black share of the picture (%):	Кескіндегі қара үлесі (%):
+	Check at least one segment.	Кемінде бір сегментті белгілеңіз.
+	Find Segments	Сегменттерді табу
+	Find Segments…	Сегменттерді табу…
+	First frame	Бірінші кадр
+	Last frame	Соңғы кадр
+	Make Subclips	Қосалқы клиптер жасау
+	Marked range	Белгіленген ауқым
+	Range:	Ауқым:
+	Row {n}: the first and last frame must be whole numbers	{n}-жол: бірінші және соңғы кадр бүтін сандар болуы керек
+	Scene changes	Көрініс ауысулары
+	Segment	Сегмент
+	Segment {n}: {why}	Сегмент {n}: {why}
+	Segments (range markers)	Сегменттер (ауқым маркерлері)
+	Shortest black (s):	Ең қысқа қара (с):
+	Shortest shot (frames):	Ең қысқа план (кадр):
+	Shortest silence (s):	Ең қысқа тыныштық (с):
+	Silence below (dBFS):	Тыныштық деңгейі (dBFS):
+	The analysis stopped.	Талдау тоқтатылды.
+	The engine did not start the analysis.	Қозғалтқыш талдауды бастамады.
+	This clip has no segments: add range markers in the Source monitor first.	Бұл клипте сегменттер жоқ: алдымен бастапқы мониторда ауқым маркерлерін қосыңыз.
+	To Timeline	Таймлайнға
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Файлдар: {count}, көшірілген кадрлар: {copied}, қайта кодталған кадрлар: {reencoded}
+	{count} segments added to the clip	Клипке қосылған сегменттер: {count}
+	{count} segments found	Табылған сегменттер: {count}
+	{count} segments placed on the timeline	Таймлайнға орналастырылған сегменттер: {count}
+	{count} segments written and verified	Жазылған және тексерілген сегменттер: {count}
+	{count} subclips made from the segments	Сегменттерден жасалған қосалқы клиптер: {count}
+	{name} ({frames} frames)	{name} (кадрлар: {frames})
 	Difference Matte	Айырма маскасы
 	Clean Plate	Таза фон
 	DSD (DSF)	DSD (DSF)
@@ -5797,6 +5832,10 @@ export.summary	Low	төмен
 	No effect under the pointer	Көрсеткіштің астында эффект жоқ
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Көрсеткіштің астында жоба элементі жоқ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Көрсеткіштің астында қолданылған эффект жоқ
+	Toggle Effect	Эффектіні қосу/өшіру
 # F10-C18c: character animation
 	Animate	Анимациялау
 	Backward	Кері
@@ -5827,3 +5866,7 @@ export.summary	Low	төмен
 	No quick clip yet	Әзірге жылдам клип жоқ
 	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
 	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}
+	Export Segments as EDL…	Сегменттерді EDL ретінде экспорттау…
+	Import EDL as Segments…	EDL файлын сегменттер ретінде импорттау…
+	Import Markers from CSV…	Маркерлерді CSV файлынан импорттау…
+	Segments to Subclips	Сегменттерден қосалқы клиптер

@@ -5071,6 +5071,7 @@ export.summary	Low	დაბალი
 	Hardware decode	აპარატული დეკოდირება
 	Hardware decoder: {name}	აპარატული დეკოდერი: {name}
 	Hardware only	მხოლოდ აპარატულად
+	FFmpeg backend	FFmpeg-ის მოდული
 	Local AI	ლოკალური AI
 	Local AI (speech, voices)	ლოკალური AI (მეტყველება, ხმები)
 	Media & Playback	მედია და დაკვრა
@@ -5174,6 +5175,40 @@ export.summary	Low	დაბალი
 	{n} regions removed	წაიშალა უბანი: {n}
 	{n} silent regions, {s} s in all	მდუმარე უბანი: {n}, სულ {s} წმ
 	{n}: {start} s, {dur} s long	{n}: {start} წმ, ხანგრძლივობა {dur} წმ
+	(only the first ones are listed)	(ნაჩვენებია მხოლოდ პირველები)
+	Add as Segments	სეგმენტებად დამატება
+	Analyzing… {percent}%	ანალიზი… {percent}%
+	Black level (%):	შავის დონე (%):
+	Black pictures	შავი გამოსახულებები
+	Black share of the picture (%):	შავის წილი გამოსახულებაში (%):
+	Check at least one segment.	მონიშნეთ ერთი სეგმენტი მაინც.
+	Find Segments	სეგმენტების პოვნა
+	Find Segments…	სეგმენტების პოვნა…
+	First frame	პირველი კადრი
+	Last frame	ბოლო კადრი
+	Make Subclips	ქვეკლიპების შექმნა
+	Marked range	მონიშნული დიაპაზონი
+	Range:	დიაპაზონი:
+	Row {n}: the first and last frame must be whole numbers	მწკრივი {n}: პირველი და ბოლო კადრი უნდა იყოს მთელი რიცხვები
+	Scene changes	სცენის ცვლილებები
+	Segment	სეგმენტი
+	Segment {n}: {why}	სეგმენტი {n}: {why}
+	Segments (range markers)	სეგმენტები (დიაპაზონის მარკერები)
+	Shortest black (s):	უმოკლესი შავი (წმ):
+	Shortest shot (frames):	უმოკლესი კადრი (კადრები):
+	Shortest silence (s):	უმოკლესი სიჩუმე (წმ):
+	Silence below (dBFS):	სიჩუმე ქვემოთ (dBFS):
+	The analysis stopped.	ანალიზი შეჩერდა.
+	The engine did not start the analysis.	ძრავამ ანალიზი არ დაიწყო.
+	This clip has no segments: add range markers in the Source monitor first.	ამ კლიპს სეგმენტები არ აქვს: ჯერ დაამატეთ დიაპაზონის მარკერები წყაროს მონიტორში.
+	To Timeline	დროის ხაზზე
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	ფაილები: {count}, დაკოპირებული კადრები: {copied}, თავიდან დაკოდირებული კადრები: {reencoded}
+	{count} segments added to the clip	კლიპს დაემატა სეგმენტები: {count}
+	{count} segments found	ნაპოვნი სეგმენტები: {count}
+	{count} segments placed on the timeline	დროის ხაზზე განთავსებული სეგმენტები: {count}
+	{count} segments written and verified	ჩაწერილი და შემოწმებული სეგმენტები: {count}
+	{count} subclips made from the segments	სეგმენტებიდან შექმნილი ქვეკლიპები: {count}
+	{name} ({frames} frames)	{name} (კადრები: {frames})
 	Difference Matte	სხვაობის მატი
 	Clean Plate	სუფთა ფონი
 	DSD (DSF)	DSD (DSF)
@@ -5798,6 +5833,10 @@ export.summary	Low	დაბალი
 	No effect under the pointer	მაჩვენებლის ქვეშ ეფექტი არ არის
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	მაჩვენებლის ქვეშ პროექტის ელემენტი არ არის
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	მაჩვენებლის ქვეშ გამოყენებული ეფექტი არ არის
+	Toggle Effect	ეფექტის ჩართვა/გამორთვა
 # F10-C18c: character animation
 	Animate	ანიმაცია
 	Backward	უკუღმა
@@ -5828,3 +5867,7 @@ export.summary	Low	დაბალი
 	No quick clip yet	სწრაფი კლიპი ჯერ არ არის
 	Move the playhead over a clip to cut it	კლიპის გასაჭრელად დაკვრის მაჩვენებელი მასზე დააყენეთ
 	Some files were not imported: {errors}	ზოგიერთი ფაილი არ შემოიტანა: {errors}
+	Export Segments as EDL…	სეგმენტების ექსპორტი EDL-ად…
+	Import EDL as Segments…	EDL-ის იმპორტი სეგმენტებად…
+	Import Markers from CSV…	მარკერების იმპორტი CSV-დან…
+	Segments to Subclips	სეგმენტები ქვეკლიპებად

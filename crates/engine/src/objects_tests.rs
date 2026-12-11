@@ -131,3 +131,124 @@ fn removing_an_object_a_mask_uses_is_reported() {
     let rm = s.execute("objects.remove", json!({"id": id})).unwrap();
     assert_eq!(rm["wasUsedByMask"], true);
 }
+
+// ---- OM-A6b-2: `masks.setSource` and the render hookup ----
+
+use crate::masks_tests::truth;
+use cfa4_geom::Vec2;
+use cfa4_time::Tick;
+
+fn render(s: &mut Session, f: i64) -> cfa4_render::Image {
+    s.set_playhead(RATE.tick_of(f));
+    s.render_program(1.0).unwrap()
+}
+
+fn pixel(img: &cfa4_render::Image, x: f64, y: f64) -> [f32; 4] {
+    img.get((x.round() as usize).min(img.w - 1), (y.round() as usize).min(img.h - 1))
+}
+
+fn far(a: [f32; 4], b: [f32; 4]) -> f32 {
+    (0..3).map(|k| (a[k] - b[k]).abs()).fold(0.0, f32::max)
+}
+
+/// A tracked box around the moving disc, and an opacity mask of the clip cut from it.
+fn tracked_disc() -> (Session, u64) {
+    let (mut s, _) = tracking_session();
+    let c = truth(10.0).apply(Vec2::ZERO);
+    let r = s.execute("objects.createFromBox", json!({"box": [c.x - 40.0, c.y - 40.0, 80, 80], "mediaTime": RATE.tick_of(10).0})).unwrap();
+    let id = r["id"].as_u64().unwrap();
+    s.execute("objects.track", json!({"id": id, "frames": 12, "wait": true})).unwrap();
+    (s, id)
+}
+
+/// A small drawn square near the corner as an opacity mask of the clip.
+fn add_corner_mask(s: &mut Session) {
+    s.set_playhead(RATE.tick_of(10));
+    s.execute("masks.add", json!({"effect": "opacity", "shape": "rectangle", "center": [5, 5], "size": [4, 4]})).unwrap();
+}
+
+#[test]
+fn set_source_validates_lists_and_undoes() {
+    let (mut s, id) = tracked_disc();
+    add_corner_mask(&mut s);
+    let before = s.execute("masks.list", json!({})).unwrap()["masks"][0]["source"].clone();
+    assert_eq!(before, "path");
+    s.execute("masks.setSource", json!({"mask": 0, "source": {"object": id}})).unwrap();
+    assert_eq!(s.execute("masks.list", json!({})).unwrap()["masks"][0]["source"], json!({"object": id}));
+    s.undo();
+    assert_eq!(s.execute("masks.list", json!({})).unwrap()["masks"][0]["source"], "path");
+    s.redo();
+    s.execute("masks.setSource", json!({"source": "path"})).unwrap();
+    assert_eq!(s.execute("masks.list", json!({})).unwrap()["masks"][0]["source"], "path");
+    for p in [
+        json!({}),
+        json!({"source": "object"}),
+        json!({"source": 3}),
+        json!({"source": null}),
+        json!({"source": {}}),
+        json!({"source": {"object": "a"}}),
+        json!({"source": {"object": -1}}),
+        json!({"source": {"object": 1.5}}),
+        json!({"source": {"object": id + 1_000}}),
+        json!({"source": {"object": id, "x": 1}}),
+        json!({"source": {"object": id}, "mask": 7}),
+        json!({"source": {"object": id}, "effect": 99}),
+        json!({"source": {"object": id}, "clip": 999_999}),
+    ] {
+        assert!(s.execute("masks.setSource", p.clone()).is_err(), "must refuse {p}");
+    }
+    assert_eq!(s.execute("masks.list", json!({})).unwrap()["masks"][0]["source"], "path", "refusals change nothing");
+}
+
+#[test]
+fn an_object_of_another_media_item_is_refused() {
+    let (mut s, _) = tracked_disc();
+    add_corner_mask(&mut s);
+    // an object that exists, but under a different media item
+    let mut p = (*s.project).clone();
+    let other = p.alloc_id();
+    p.objects
+        .insert(cfa4_project::ItemId(other), vec![cfa4_project::object::ObjectTrack::new(cfa4_project::object::ObjectId(other + 1), "x", Default::default())]);
+    s.project = std::sync::Arc::new(p);
+    assert!(s.execute("masks.setSource", json!({"source": {"object": other + 1}})).is_err());
+}
+
+#[test]
+fn an_object_mask_follows_the_box_in_the_render() {
+    let (mut s, id) = tracked_disc();
+    let plain10 = render(&mut s, 10);
+    let plain16 = render(&mut s, 16);
+    add_corner_mask(&mut s);
+    s.execute("masks.setSource", json!({"source": {"object": id}})).unwrap();
+    for f in [10, 16] {
+        let plain = if f == 10 { &plain10 } else { &plain16 };
+        let img = render(&mut s, f);
+        let c = truth(f as f64).apply(Vec2::ZERO);
+        assert!(far(pixel(&img, c.x, c.y), pixel(plain, c.x, c.y)) < 0.02, "inside the box at frame {f}: the clip shows");
+        assert!(img.get(2, 2)[3] < 0.01 || far(img.get(2, 2), [0.0; 4]) < 0.02, "outside the box at frame {f}: the clip is cut away");
+    }
+    // preview and export see the same thing: a second render of the same time is identical
+    let a = render(&mut s, 13);
+    let b = render(&mut s, 13);
+    assert_eq!(a.px, b.px);
+    // switching back to the drawn path restores the drawn shape (4×4 px square near the corner)
+    s.execute("masks.setSource", json!({"source": "path"})).unwrap();
+    let back = render(&mut s, 10);
+    let c = truth(10.0).apply(Vec2::ZERO);
+    assert!(far(pixel(&back, c.x, c.y), [0.0; 4]) < 0.02, "the drawn square is not over the disc");
+    let _ = Tick::ZERO;
+}
+
+#[test]
+fn an_object_mask_survives_save_and_load() {
+    let (mut s, id) = tracked_disc();
+    add_corner_mask(&mut s);
+    s.execute("masks.setSource", json!({"source": {"object": id}})).unwrap();
+    let json = serde_json::to_string(&*s.project).unwrap();
+    let back: cfa4_project::Project = serde_json::from_str(&json).unwrap();
+    let q = back.sequences().filter_map(|i| back.sequence(i.id)).next().unwrap();
+    let m = &q.video_tracks[0].items[0].effects.iter().find(|e| e.effect == "opacity").unwrap().masks[0];
+    assert_eq!(m.source.object(), Some(cfa4_project::object::ObjectId(id)));
+    let n = |p: &cfa4_project::Project| p.objects.values().flatten().map(|t| t.samples().len()).sum::<usize>();
+    assert_eq!(n(&back), n(&s.project));
+}

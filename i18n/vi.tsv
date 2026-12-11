@@ -5068,6 +5068,7 @@ export.summary	Low	thấp
 	Hardware decode	Giải mã phần cứng
 	Hardware decoder: {name}	Bộ giải mã phần cứng: {name}
 	Hardware only	Chỉ phần cứng
+	FFmpeg backend	Phần nền FFmpeg
 	Local AI	AI cục bộ
 	Local AI (speech, voices)	AI cục bộ (giọng nói, lời đọc)
 	Media & Playback	Phương tiện và phát lại
@@ -5171,6 +5172,40 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	(only the first ones are listed)	(chỉ hiển thị những mục đầu tiên)
+	Add as Segments	Thêm làm phân đoạn
+	Analyzing… {percent}%	Đang phân tích… {percent}%
+	Black level (%):	Mức đen (%):
+	Black pictures	Hình ảnh đen
+	Black share of the picture (%):	Tỷ lệ màu đen của hình ảnh (%):
+	Check at least one segment.	Hãy chọn ít nhất một phân đoạn.
+	Find Segments	Tìm phân đoạn
+	Find Segments…	Tìm phân đoạn…
+	First frame	Khung hình đầu
+	Last frame	Khung hình cuối
+	Make Subclips	Tạo clip con
+	Marked range	Phạm vi đã đánh dấu
+	Range:	Phạm vi:
+	Row {n}: the first and last frame must be whole numbers	Dòng {n}: khung hình đầu và cuối phải là số nguyên
+	Scene changes	Chuyển cảnh
+	Segment	Phân đoạn
+	Segment {n}: {why}	Phân đoạn {n}: {why}
+	Segments (range markers)	Phân đoạn (dấu phạm vi)
+	Shortest black (s):	Đoạn đen ngắn nhất (giây):
+	Shortest shot (frames):	Cảnh quay ngắn nhất (khung hình):
+	Shortest silence (s):	Đoạn im lặng ngắn nhất (giây):
+	Silence below (dBFS):	Im lặng dưới (dBFS):
+	The analysis stopped.	Phân tích đã dừng.
+	The engine did not start the analysis.	Bộ máy chưa bắt đầu phân tích.
+	This clip has no segments: add range markers in the Source monitor first.	Clip này chưa có phân đoạn: hãy thêm dấu phạm vi trong màn hình nguồn trước.
+	To Timeline	Đưa lên dòng thời gian
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Số tệp: {count}, khung hình đã sao chép: {copied}, khung hình đã mã hóa lại: {reencoded}
+	{count} segments added to the clip	Phân đoạn đã thêm vào clip: {count}
+	{count} segments found	Phân đoạn tìm thấy: {count}
+	{count} segments placed on the timeline	Phân đoạn đã đặt lên dòng thời gian: {count}
+	{count} segments written and verified	Phân đoạn đã ghi và xác minh: {count}
+	{count} subclips made from the segments	Clip con tạo từ các phân đoạn: {count}
+	{name} ({frames} frames)	{name} ({frames} khung hình)
 	Difference Matte	Mặt nạ chênh lệch
 	Clean Plate	Nền sạch
 	DSD (DSF)	DSD (DSF)
@@ -5795,6 +5830,10 @@ export.summary	Low	thấp
 	No effect under the pointer	Không có hiệu ứng dưới con trỏ
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Không có mục dự án dưới con trỏ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Không có hiệu ứng đã áp dụng dưới con trỏ
+	Toggle Effect	Bật/tắt hiệu ứng
 # F10-C18c: character animation
 	Animate	Tạo chuyển động
 	Backward	Ngược lại
@@ -5825,3 +5864,7 @@ export.summary	Low	thấp
 	No quick clip yet	Chưa có clip nhanh
 	Move the playhead over a clip to cut it	Đưa đầu phát lên một clip để cắt
 	Some files were not imported: {errors}	Một số tệp không được nhập: {errors}
+	Export Segments as EDL…	Xuất các phân đoạn dưới dạng EDL…
+	Import EDL as Segments…	Nhập EDL dưới dạng phân đoạn…
+	Import Markers from CSV…	Nhập điểm đánh dấu từ CSV…
+	Segments to Subclips	Phân đoạn thành clip con
