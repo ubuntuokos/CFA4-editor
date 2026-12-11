@@ -28,7 +28,6 @@ class Subject:
     row_version: int
     updated_at: Any
     target_type_id: uuid.UUID | None  # entity type of an entity subject
-    definition_code: str | None = None  # the flow the subject's type asks for (a task type's ``default_workflow_code``)
 
 
 class Adapter(Protocol):
@@ -207,8 +206,7 @@ class TaskAdapter:
     def lock(self, conn: Connection, subject_id: uuid.UUID) -> Subject:
         row = (
             conn.execute(
-                select(t.task, t.task_type.c.default_workflow_code)
-                .join(t.task_type, t.task_type.c.id == t.task.c.task_type_id)
+                select(t.task)
                 .where(t.task.c.id == subject_id)
                 .with_for_update(of=t.task)
             )
@@ -222,7 +220,7 @@ class TaskAdapter:
             raise StatusNotInList(TASK_STATUS_LIST)
         return Subject(
             "task", subject_id, row["production_id"], row["status_id"], status_code_of(conn, row["status_id"]),
-            list_id, row["row_version"], row["updated_at"], None, row["default_workflow_code"],
+            list_id, row["row_version"], row["updated_at"], None,
         )  # fmt: skip
 
     def write_status(self, conn: Connection, subject: Subject, status_id: uuid.UUID, actor_ref: str) -> bool:

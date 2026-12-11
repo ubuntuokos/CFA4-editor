@@ -67,8 +67,6 @@ def find_active_definition(conn: Connection, subject: Subject) -> Mapping[Any, A
     d = t.workflow_definition
     where = [d.c.state == "active", d.c.target_kind == subject.kind]
     where.append(d.c.target_type_id == subject.target_type_id if subject.target_type_id is not None else d.c.target_type_id.is_(None))
-    if subject.definition_code is not None:
-        where.append(d.c.code == subject.definition_code)  # a task type may ask for its own flow
     rows = conn.execute(select(d).where(and_(*where, d.c.production_id.in_([subject.production_id]))).limit(1)).mappings().first()
     if rows is None:
         rows = conn.execute(select(d).where(and_(*where, d.c.production_id.is_(None))).limit(1)).mappings().first()

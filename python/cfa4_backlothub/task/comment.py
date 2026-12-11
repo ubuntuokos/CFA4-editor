@@ -88,7 +88,7 @@ def _load(conn: Connection, comment_id: uuid.UUID, *, lock: bool = False) -> Map
     return row
 
 
-def _insert(u: Uow, kind: str, subject_id: uuid.UUID, body: str, reply_to: uuid.UUID | None, transition: str | None) -> dict[str, Any]:
+def insert_in(u: Uow, kind: str, subject_id: uuid.UUID, body: str, reply_to: uuid.UUID | None, transition: str | None) -> dict[str, Any]:
     production_id, path, task_id = subject_scope(u.conn, kind, subject_id)
     _require_member(u.conn, production_id, u.actor, None)
     if reply_to is not None:
@@ -125,7 +125,7 @@ def add(engine: Engine, params: Mapping[str, Any], actor: Actor | None = None) -
     try:
         if transition is None:
             with uow(engine, actor) as u:
-                return _insert(u, str(kind), subject_id, body, reply_to, None)
+                return insert_in(u, str(kind), subject_id, body, reply_to, None)
         if not isinstance(transition, str) or not transition:
             raise InvalidInput("transition must be a transition code")
         if len(body) > WITH_TRANSITION_MAX:
@@ -133,7 +133,7 @@ def add(engine: Engine, params: Mapping[str, Any], actor: Actor | None = None) -
         made: dict[str, Any] = {}
 
         def after(u: Uow, _result: dict[str, Any]) -> None:
-            made.update(_insert(u, str(kind), subject_id, body, reply_to, transition))
+            made.update(insert_in(u, str(kind), subject_id, body, reply_to, transition))
 
         result = runner.transition(engine, str(kind), subject_id, transition, comment=body, actor=actor, after=after)
         return {**made, "transition": result}
