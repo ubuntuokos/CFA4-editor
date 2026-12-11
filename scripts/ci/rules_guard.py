@@ -31,19 +31,36 @@ from pathlib import Path
 ALLOW_FILE = Path("scripts/ci/rules_guard_allow.txt")
 RULES = ("R5.11", "R4.5", "R5.6", "R5.1", "R6.4")
 MAX_BYTES = 5 * 1024 * 1024
-# A file larger than this is not read as text (the size rule still applies to it).
-MAX_TEXT_BYTES = 2 * 1024 * 1024
+# Text is read up to the size limit, so every file the size rule lets through is also scanned.
+MAX_TEXT_BYTES = MAX_BYTES
 
 FFMPEG_HOME = "ubuntuokos/CFA--ffmpeg"
 FFMPEG_REPO_VARS = ("${CFA4_FFMPEG_PREBUILT_REPO}", "$CFA4_FFMPEG_PREBUILT_REPO")
+FFMPEG_ENV = "packaging/ffmpeg-version.env"
+# Hosts from which FFmpeg source code (not a prebuilt build) may be fetched, and GitHub itself
+# (GitHub release URLs are checked by RELEASE_URL).
+FETCH_OK_HOSTS = (
+    "ffmpeg.org",
+    "www.ffmpeg.org",
+    "git.ffmpeg.org",
+    "code.ffmpeg.org",
+    "github.com",
+    "api.github.com",
+    "objects.githubusercontent.com",
+)
 FONT_SUFFIXES = (".ttf", ".otf", ".ttc", ".woff", ".woff2")
 TEXT_SUFFIXES = (".sh", ".bash", ".py", ".yml", ".yaml", ".toml", ".md", ".txt", ".env", ".cfg", ".ini", ".json")
 SCRIPT_SUFFIXES = (".sh", ".bash", ".py", ".yml", ".yaml", ".toml", ".cfg", ".ini")
 CONDA_FILES = ("environment.yml", "environment.yaml", ".condarc", "conda-lock.yml", "conda-lock.yaml")
 
-RELEASE_URL = re.compile(r"github\.com/([^/\s\"'`]+/[^/\s\"'`]+)/releases/(download|latest)\b([^\s\"'`)]*)")
+RELEASE_URL = re.compile(
+    r"github\.com/(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|[^/\s\"'`$]+/[^/\s\"'`]+)/releases/(download|latest)\b([^\s\"'`)]*)"
+)
 GH_DOWNLOAD = re.compile(r"\bgh\s+release\s+download\b(.*)")
-GH_REPO_FLAG = re.compile(r"(?:-R|--repo)[\s=]+[\"']?([^\s\"'\\]+)")
+# `gh release download` options that take a value; every other option is a switch.
+GH_VALUE_FLAGS = ("-R", "--repo", "-p", "--pattern", "-D", "--dir", "-O", "--output", "-A", "--archive")
+GH_ARGS_END = (";", "&&", "||", "|", "\\", ")")
+FETCH_URL = re.compile(r"\b(?:curl|wget)\b.*?\bhttps?://([^/\s\"'`:]+)(\S*)")
 CONDA_CMD = re.compile(r"\b(?:conda|mamba|micromamba)\s+(?:install|create|env|activate|run|update)\b")
 CONDA_ACTION = re.compile(r"uses:\s*[\"']?(?:conda-incubator/setup-miniconda|mamba-org/)")
 RUNS_ON = re.compile(r"^\s*runs-on:\s*(.+)$")
@@ -102,33 +119,91 @@ def read_text(root: Path, path: str) -> str | None:
         return None
 
 
-def ffmpeg_repo_ok(repo: str) -> bool:
-    return repo == FFMPEG_HOME or repo in FFMPEG_REPO_VARS
+def configured_ffmpeg_repo(root: Path) -> str | None:
+    """The value of CFA4_FFMPEG_PREBUILT_REPO in packaging/ffmpeg-version.env, if the file sets it."""
+    text = read_text(root, FFMPEG_ENV)
+    if text is None:
+        return None
+    value: str | None = None
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        line = line.removeprefix("export ").strip()
+        if line.startswith("CFA4_FFMPEG_PREBUILT_REPO="):
+            value = line.split("=", 1)[1].strip().strip("\"'")
+    return value
 
 
-def check_ffmpeg_source(path: str, text: str) -> list[Finding]:
+def ffmpeg_repo_ok(repo: str, configured: str | None) -> bool:
+    """A literal repository must be the FFmpeg home; the variable must be set to it in the .env file."""
+    if repo in FFMPEG_REPO_VARS:
+        return configured == FFMPEG_HOME
+    return repo == FFMPEG_HOME
+
+
+def gh_download_args(args: str) -> tuple[str, str]:
+    """The repository (-R) and the release tag (first positional argument) of `gh release download`."""
+    tokens = [t.strip("\"'") for t in args.split()]
+    repo = ""
+    tag = ""
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token in GH_ARGS_END:
+            break
+        name, eq, value = token.partition("=")
+        if name in GH_VALUE_FLAGS:
+            if not eq:
+                i += 1
+                value = tokens[i] if i < len(tokens) else ""
+            if name in ("-R", "--repo"):
+                repo = value
+        elif token.startswith("-R") and len(token) > 2:
+            repo = token[2:]
+        elif token and not token.startswith("-") and not tag:
+            tag = token
+        i += 1
+    return repo, tag
+
+
+def describe_repo(repo: str, configured: str | None) -> str:
+    if repo in FFMPEG_REPO_VARS:
+        return f"{repo} (= {configured if configured is not None else 'not set in ' + FFMPEG_ENV})"
+    return repo or "the current repository (no -R)"
+
+
+def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Finding]:
     findings: list[Finding] = []
+    name = path.rsplit("/", 1)[-1].lower()
+    script = name.endswith(SCRIPT_SUFFIXES) or name in ("dockerfile", "makefile")
     for lineno, line in enumerate(text.splitlines(), start=1):
+        where = f"{path}:{lineno}"
         for m in RELEASE_URL.finditer(line):
             repo, kind, rest = m.group(1), m.group(2), m.group(3)
             # An FFmpeg download: the URL, the line or the file (e.g. fetch-ffmpeg.sh) names FFmpeg.
             if "ffmpeg" not in (repo + rest + line + path).lower():
                 continue
             if kind == "latest" or "/latest/" in rest:
-                findings.append(Finding("R5.11", f"{path}:{lineno}", "FFmpeg release pinned to `latest`"))
-            elif not ffmpeg_repo_ok(repo):
-                findings.append(
-                    Finding("R5.11", f"{path}:{lineno}", f"FFmpeg downloaded from {repo}, not {FFMPEG_HOME}")
-                )
+                findings.append(Finding("R5.11", where, "FFmpeg release pinned to `latest`"))
+            elif not ffmpeg_repo_ok(repo, configured):
+                shown = describe_repo(repo, configured)
+                findings.append(Finding("R5.11", where, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}"))
         dl = GH_DOWNLOAD.search(line)
         if dl and "ffmpeg" in (line + path).lower():
-            flag = GH_REPO_FLAG.search(dl.group(1))
-            repo = flag.group(1) if flag else ""
-            if not ffmpeg_repo_ok(repo):
-                where = repo or "the current repository (no -R)"
+            repo, tag = gh_download_args(dl.group(1))
+            if not ffmpeg_repo_ok(repo, configured):
+                shown = describe_repo(repo, configured)
+                findings.append(Finding("R5.11", where, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}"))
+            if not tag or tag.lower() == "latest":
                 findings.append(
-                    Finding("R5.11", f"{path}:{lineno}", f"FFmpeg downloaded from {where}, not {FFMPEG_HOME}")
+                    Finding("R5.11", where, "FFmpeg release without a pinned tag (gh falls back to latest)")
                 )
+        if script:
+            for m in FETCH_URL.finditer(line):
+                host = m.group(1).lower()
+                if host in FETCH_OK_HOSTS:
+                    continue
+                if "ffmpeg" in (host + m.group(2) + line + path).lower():
+                    findings.append(Finding("R5.11", where, f"FFmpeg downloaded from {host}, not {FFMPEG_HOME}"))
     return findings
 
 
@@ -148,15 +223,55 @@ def self_hosted_x64(value: str) -> bool:
     return {"self-hosted", "linux", "x64"} <= labels and not labels & {"arm", "arm64", "windows", "macos"}
 
 
+def block_labels(lines: list[str], start: int) -> list[str] | None:
+    """Labels of a `runs-on:` whose value is on the following, more indented lines.
+
+    Covers a block list (`- self-hosted`) and the mapping form (`labels: [..]` or a block list under
+    `labels:`). Returns None when no label can be read (for example `group:` only).
+    """
+    first = lines[start]
+    indent = len(first) - len(first.lstrip())
+    labels: list[str] = []
+    for raw in lines[start + 1 :]:
+        code = raw.split("#", 1)[0]
+        if not code.strip():
+            continue
+        if len(code) - len(code.lstrip()) <= indent:
+            break
+        item = code.strip()
+        if item.startswith("labels:"):
+            value = item[len("labels:") :].strip()
+            if value.startswith("["):
+                labels.extend(v.strip().strip("\"'") for v in value.strip("[]").split(","))
+            elif value:
+                labels.append(value.strip("\"'"))
+        elif item.startswith("- "):
+            labels.append(item[2:].strip().strip("\"'"))
+    labels = [label for label in labels if label]
+    return labels or None
+
+
+def runner_ok(value: str) -> bool:
+    return value.startswith("ubuntu-") or value.startswith("${{") or self_hosted_x64(value)
+
+
 def check_workflow(path: str, text: str) -> list[Finding]:
     findings: list[Finding] = []
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, start=1):
         code = line.split("#", 1)[0]
         runs_on = RUNS_ON.match(code)
-        if runs_on:
+        if runs_on and runs_on.group(1).strip():
             value = runs_on.group(1).strip().strip("\"'")
-            if not (value.startswith("ubuntu-") or value.startswith("${{") or self_hosted_x64(value)):
+            if not runner_ok(value):
                 findings.append(Finding("R5.1", f"{path}:{lineno}", f"runner `{value}` is not an Ubuntu x86_64 runner"))
+        elif code.strip() == "runs-on:":
+            labels = block_labels(lines, lineno - 1)
+            value = "[" + ", ".join(labels) + "]" if labels else ""
+            ok = labels is not None and ((len(labels) == 1 and runner_ok(labels[0])) or self_hosted_x64(value))
+            if not ok:
+                shown = value or "(no readable label)"
+                findings.append(Finding("R5.1", f"{path}:{lineno}", f"runner `{shown}` is not an Ubuntu x86_64 runner"))
         matrix_os = MATRIX_OS.match(code)
         if matrix_os:
             values = [v.strip().strip("\"'") for v in matrix_os.group(1).strip().strip("[]").split(",")]
@@ -173,6 +288,7 @@ def check_workflow(path: str, text: str) -> list[Finding]:
 
 def run(root: Path) -> list[Finding]:
     allow = load_allow(root)
+    configured = configured_ffmpeg_repo(root)
     findings: list[Finding] = []
     for path in tracked_files(root):
         file = root / path
@@ -193,7 +309,7 @@ def run(root: Path) -> list[Finding]:
         text = read_text(root, path)
         if text is None:
             continue
-        findings.extend(check_ffmpeg_source(path, text))
+        findings.extend(check_ffmpeg_source(path, text, configured))
         if lower.endswith(SCRIPT_SUFFIXES) or lower in ("dockerfile", "makefile"):
             findings.extend(check_conda(path, text))
         if path.startswith(".github/workflows/") and lower.endswith((".yml", ".yaml")):

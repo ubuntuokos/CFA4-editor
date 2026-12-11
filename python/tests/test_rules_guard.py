@@ -44,7 +44,9 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
     repo = _repo(
         tmp_path,
         {
-            "scripts/dev/fetch-ffmpeg.sh": 'base_url="https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/download/${tag}"\n',
+            "packaging/ffmpeg-version.env": "CFA4_FFMPEG_PREBUILT_REPO=ubuntuokos/CFA--ffmpeg\n",
+            "scripts/dev/fetch-ffmpeg.sh": 'base_url="https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/download/${tag}"\n'
+            + "curl -LO https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz\n",
             "README.md": 'gh release download "$TAG" -R ubuntuokos/CFA--ffmpeg\n',
             ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-26.04\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, ubuntu-24.04]\n",
             "docs/x.md": "We never use conda install here.\n",
@@ -61,11 +63,30 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         "curl -LO https://github.com/someone/ffmpeg-builds/releases/download/v1/ffmpeg.tar.xz",
         "curl -LO https://github.com/ubuntuokos/CFA--ffmpeg/releases/latest/download/cfa4-ffmpeg.tar.xz",
         'gh release download "$TAG" -R ubuntuokos/CFA4-editor -p "cfa4-ffmpeg-*"',
+        "gh release download -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'",
+        "gh release download latest -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'",
+        "curl -LO https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/latest/download/cfa4-ffmpeg.tar.xz",
+        "curl -LO https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
     ],
 )
 def test_ffmpeg_from_another_source_fails(tmp_path: Path, line: str) -> None:
     repo = _repo(tmp_path, {"scripts/dev/fetch-ffmpeg.sh": line + "\n"})
     assert _rules(repo) == ["R5.11"]
+
+
+@pytest.mark.parametrize("env", [None, "CFA4_FFMPEG_PREBUILT_REPO=ubuntuokos/CFA4-editor\n"])
+def test_repo_variable_must_point_to_the_ffmpeg_home(tmp_path: Path, env: str | None) -> None:
+    files: dict[str, str | bytes] = {
+        "scripts/dev/fetch-ffmpeg.sh": 'gh release download "$TAG" -R "$CFA4_FFMPEG_PREBUILT_REPO"\n'
+    }
+    if env is not None:
+        files["packaging/ffmpeg-version.env"] = env
+    assert _rules(_repo(tmp_path, files)) == ["R5.11"]
+
+
+def test_conda_in_a_text_file_between_2_and_5_mib_fails(tmp_path: Path) -> None:
+    script = "#" * (3 * 1024 * 1024) + "\nconda install numpy\n"
+    assert _rules(_repo(tmp_path, {"scripts/setup.sh": script})) == ["R5.6"]
 
 
 def test_other_release_downloads_are_not_ffmpeg(tmp_path: Path) -> None:
@@ -105,14 +126,23 @@ def test_conda_fails(tmp_path: Path, name: str, content: str) -> None:
         "jobs:\n  a:\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, macos-14]\n",
         "jobs:\n  a:\n    steps:\n      - run: rustup target add aarch64-unknown-linux-gnu\n",
         "jobs:\n  a:\n    runs-on: [self-hosted, Linux, ARM64]\n",
+        "jobs:\n  a:\n    runs-on:\n      - self-hosted\n      - Linux\n      - ARM64\n    steps: []\n",
+        "jobs:\n  a:\n    runs-on:\n      group: big\n    steps: []\n",
     ],
 )
 def test_foreign_platform_workflow_fails(tmp_path: Path, content: str) -> None:
     assert "R5.1" in _rules(_repo(tmp_path, {".github/workflows/x.yml": content}))
 
 
-def test_self_hosted_x64_linux_runner_passes(tmp_path: Path) -> None:
-    content = "jobs:\n  a:\n    runs-on: [self-hosted, Linux, X64, cfa4-ubuntu-26-04]\n"
+@pytest.mark.parametrize(
+    "content",
+    [
+        "jobs:\n  a:\n    runs-on: [self-hosted, Linux, X64, cfa4-ubuntu-26-04]\n",
+        "jobs:\n  a:\n    runs-on:\n      - self-hosted\n      - Linux\n      - X64\n    steps: []\n",
+        "jobs:\n  a:\n    runs-on:\n      group: big\n      labels: [self-hosted, Linux, X64]\n",
+    ],
+)
+def test_self_hosted_x64_linux_runner_passes(tmp_path: Path, content: str) -> None:
     assert _rules(_repo(tmp_path, {".github/workflows/x.yml": content})) == []
 
 
