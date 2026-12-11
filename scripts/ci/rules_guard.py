@@ -60,6 +60,8 @@ GH_DOWNLOAD = re.compile(r"\bgh\s+release\s+download\b(.*)")
 # `gh release download` options that take a value; every other option is a switch.
 GH_VALUE_FLAGS = ("-R", "--repo", "-p", "--pattern", "-D", "--dir", "-O", "--output", "-A", "--archive")
 GH_ARGS_END = (";", "&&", "||", "|", "\\", ")")
+# A shell redirection, background `&` or comment ends the gh arguments (`> log`, `2>&1`, `<in`, `&`, `#`).
+GH_REDIRECT = re.compile(r"^(?:\d*[<>]|&|#|\|)")
 FETCH_URL = re.compile(r"\b(?:curl|wget)\b.*?\bhttps?://([^/\s\"'`:]+)(\S*)")
 CONDA_CMD = re.compile(r"\b(?:conda|mamba|micromamba)\s+(?:install|create|env|activate|run|update)\b")
 CONDA_ACTION = re.compile(r"uses:\s*[\"']?(?:conda-incubator/setup-miniconda|mamba-org/)")
@@ -148,7 +150,7 @@ def gh_download_args(args: str) -> tuple[str, str]:
     i = 0
     while i < len(tokens):
         token = tokens[i]
-        if token in GH_ARGS_END:
+        if token in GH_ARGS_END or GH_REDIRECT.match(token):
             break
         name, eq, value = token.partition("=")
         if name in GH_VALUE_FLAGS:
