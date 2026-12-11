@@ -5832,3 +5832,18 @@
 	No quick clip yet	Todavía no hay clip rápido
 	Move the playhead over a clip to cut it	Coloca el cabezal sobre un clip para cortarlo
 	Some files were not imported: {errors}	Algunos archivos no se importaron: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Ajustar el ritmo de habla (0,85–1,15×)
+	Suggest a shorter text	Sugerir un texto más corto
+	Stretch the video	Estirar el vídeo
+	Original timing	Tiempo original
+	What the narrator says	Lo que dice el narrador
+	Add Narration	Añadir narración
+	Narration	Narración
+	Fit to Clip	Ajustar al clip
+	Listen	Escuchar
+	Suggested text ({length}), fits. Check it, then Apply.	Texto sugerido ({length}), cabe. Revísalo y luego Aplicar.
+	Even the shortest suggestion ({length}) is too long.	Incluso la sugerencia más corta ({length}) es demasiado larga.
+	Narration fitted to the clip.	Narración ajustada al clip.
+	Write what the narrator says first	Escribe primero lo que dice el narrador
+	Fit Narration to Clip	Ajustar narración al clip

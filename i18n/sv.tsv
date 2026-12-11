@@ -5827,3 +5827,18 @@ export.summary	Low	låg
 	No quick clip yet	Inget snabbklipp än
 	Move the playhead over a clip to cut it	Flytta uppspelningshuvudet över ett klipp för att klippa det
 	Some files were not imported: {errors}	Vissa filer importerades inte: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Justera taltempo (0,85–1,15×)
+	Suggest a shorter text	Föreslå en kortare text
+	Stretch the video	Sträck ut videon
+	Original timing	Ursprunglig tidsättning
+	What the narrator says	Det berättaren säger
+	Add Narration	Lägg till berättarröst
+	Narration	Berättarröst
+	Fit to Clip	Anpassa till klipp
+	Listen	Lyssna
+	Suggested text ({length}), fits. Check it, then Apply.	Föreslagen text ({length}) får plats. Granska den och välj sedan Använd.
+	Even the shortest suggestion ({length}) is too long.	Även det kortaste förslaget ({length}) är för långt.
+	Narration fitted to the clip.	Berättarrösten anpassad till klippet.
+	Write what the narrator says first	Skriv först vad berättaren säger
+	Fit Narration to Clip	Anpassa berättarröst till klipp

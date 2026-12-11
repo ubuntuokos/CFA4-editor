@@ -5829,3 +5829,18 @@ export.summary	Low	తక్కువ
 	No quick clip yet	ఇంకా త్వరిత క్లిప్ లేదు
 	Move the playhead over a clip to cut it	కత్తిరించడానికి ప్లేహెడ్‌ను క్లిప్ పైకి తీసుకెళ్లండి
 	Some files were not imported: {errors}	కొన్ని ఫైళ్లు దిగుమతి కాలేదు: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	మాట్లాడే వేగాన్ని సర్దుబాటు చేయి (0.85–1.15×)
+	Suggest a shorter text	చిన్న వచనాన్ని సూచించు
+	Stretch the video	వీడియోను సాగదీయి
+	Original timing	అసలు సమయం
+	What the narrator says	వ్యాఖ్యాత చెప్పేది
+	Add Narration	వ్యాఖ్యానం జోడించు
+	Narration	వ్యాఖ్యానం
+	Fit to Clip	క్లిప్‌కు సరిపెట్టు
+	Listen	విను
+	Suggested text ({length}), fits. Check it, then Apply.	సూచించిన వచనం ({length}) సరిపోతుంది. పరిశీలించి, ఆపై వర్తింపజేయి.
+	Even the shortest suggestion ({length}) is too long.	అతి చిన్న సూచన కూడా ({length}) చాలా పొడవుగా ఉంది.
+	Narration fitted to the clip.	వ్యాఖ్యానం క్లిప్‌కు సరిపెట్టబడింది.
+	Write what the narrator says first	ముందుగా వ్యాఖ్యాత చెప్పేది రాయండి
+	Fit Narration to Clip	వ్యాఖ్యానాన్ని క్లిప్‌కు సరిపెట్టు

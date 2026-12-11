@@ -5823,3 +5823,18 @@
 	No quick clip yet	尚无快速剪辑
 	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
 	Some files were not imported: {errors}	部分文件未能导入：{errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	调整语速 (0.85–1.15×)
+	Suggest a shorter text	建议更短的文本
+	Stretch the video	拉伸视频
+	Original timing	原始时间
+	What the narrator says	旁白内容
+	Add Narration	添加旁白
+	Narration	旁白
+	Fit to Clip	适配剪辑
+	Listen	试听
+	Suggested text ({length}), fits. Check it, then Apply.	建议文本（{length}）可以放下。请检查后应用。
+	Even the shortest suggestion ({length}) is too long.	即使最短的建议（{length}）也太长。
+	Narration fitted to the clip.	旁白已适配剪辑。
+	Write what the narrator says first	请先输入旁白内容
+	Fit Narration to Clip	使旁白适配剪辑

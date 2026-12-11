@@ -11459,6 +11459,21 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/recipes.rs",
    "item": "Vec2",
    "to": "cfa4-geom"

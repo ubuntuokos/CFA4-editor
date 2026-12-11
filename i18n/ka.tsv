@@ -5828,3 +5828,18 @@ export.summary	Low	დაბალი
 	No quick clip yet	სწრაფი კლიპი ჯერ არ არის
 	Move the playhead over a clip to cut it	კლიპის გასაჭრელად დაკვრის მაჩვენებელი მასზე დააყენეთ
 	Some files were not imported: {errors}	ზოგიერთი ფაილი არ შემოიტანა: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	მეტყველების ტემპის მორგება (0,85–1,15×)
+	Suggest a shorter text	უფრო მოკლე ტექსტის შეთავაზება
+	Stretch the video	ვიდეოს გაჭიმვა
+	Original timing	საწყისი დრო
+	What the narrator says	რას ამბობს მთხრობელი
+	Add Narration	ნარაციის დამატება
+	Narration	ნარაცია
+	Fit to Clip	კლიპზე მორგება
+	Listen	მოსმენა
+	Suggested text ({length}), fits. Check it, then Apply.	შემოთავაზებული ტექსტი ({length}) ეტევა. გადახედეთ და შემდეგ — გამოყენება.
+	Even the shortest suggestion ({length}) is too long.	ყველაზე მოკლე შეთავაზებაც კი ({length}) ზედმეტად გრძელია.
+	Narration fitted to the clip.	ნარაცია კლიპზე მორგებულია.
+	Write what the narrator says first	ჯერ დაწერეთ, რას ამბობს მთხრობელი
+	Fit Narration to Clip	ნარაციის კლიპზე მორგება

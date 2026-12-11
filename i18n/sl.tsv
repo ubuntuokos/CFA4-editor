@@ -5828,3 +5828,18 @@ export.summary	Low	nizka
 	No quick clip yet	Hitrega posnetka še ni
 	Move the playhead over a clip to cut it	Za rez postavite predvajalno glavo nad posnetek
 	Some files were not imported: {errors}	Nekatere datoteke niso bile uvožene: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Prilagodi tempo govora (0,85–1,15×)
+	Suggest a shorter text	Predlagaj krajše besedilo
+	Stretch the video	Raztegni video
+	Original timing	Izvirni časovni potek
+	What the narrator says	Kar pove pripovedovalec
+	Add Narration	Dodaj pripoved
+	Narration	Pripoved
+	Fit to Clip	Prilagodi posnetku
+	Listen	Poslušaj
+	Suggested text ({length}), fits. Check it, then Apply.	Predlagano besedilo ({length}) se prilega. Preglejte ga, nato Uporabi.
+	Even the shortest suggestion ({length}) is too long.	Tudi najkrajši predlog ({length}) je predolg.
+	Narration fitted to the clip.	Pripoved prilagojena posnetku.
+	Write what the narrator says first	Najprej napišite, kaj pove pripovedovalec
+	Fit Narration to Clip	Prilagodi pripoved posnetku

@@ -5864,3 +5864,18 @@ export.summary	Low	alacsony
 	No quick clip yet	Még nincs gyors klip
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Beszédtempó igazítása (0,85–1,15×)
+	Suggest a shorter text	Rövidebb szöveg javaslata
+	Stretch the video	Videó nyújtása
+	Original timing	Eredeti időzítés
+	What the narrator says	Amit a narrátor mond
+	Add Narration	Narráció hozzáadása
+	Narration	Narráció
+	Fit to Clip	Illesztés a kliphez
+	Listen	Meghallgatás
+	Suggested text ({length}), fits. Check it, then Apply.	Javasolt szöveg ({length}), belefér. Nézd át, majd kattints az Alkalmaz gombra.
+	Even the shortest suggestion ({length}) is too long.	Még a legrövidebb javaslat ({length}) is túl hosszú.
+	Narration fitted to the clip.	A narráció a klip hosszához illesztve.
+	Write what the narrator says first	Előbb írd meg, mit mond a narrátor
+	Fit Narration to Clip	Narráció illesztése a klip hosszához

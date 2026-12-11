@@ -5825,3 +5825,18 @@ export.summary	Low	niska
 	No quick clip yet	Nie ma jeszcze szybkiego klipu
 	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
 	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Dostosuj tempo mowy (0,85–1,15×)
+	Suggest a shorter text	Zaproponuj krótszy tekst
+	Stretch the video	Rozciągnij wideo
+	Original timing	Oryginalne tempo
+	What the narrator says	Co mówi lektor
+	Add Narration	Dodaj narrację
+	Narration	Narracja
+	Fit to Clip	Dopasuj do klipu
+	Listen	Odsłuchaj
+	Suggested text ({length}), fits. Check it, then Apply.	Proponowany tekst ({length}) się mieści. Sprawdź go, a potem Zastosuj.
+	Even the shortest suggestion ({length}) is too long.	Nawet najkrótsza propozycja ({length}) jest za długa.
+	Narration fitted to the clip.	Narracja dopasowana do klipu.
+	Write what the narrator says first	Najpierw napisz, co mówi lektor
+	Fit Narration to Clip	Dopasuj narrację do klipu

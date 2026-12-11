@@ -5827,3 +5827,18 @@ export.summary	Low	χαμηλή
 	No quick clip yet	Δεν υπάρχει ακόμη γρήγορο κλιπ
 	Move the playhead over a clip to cut it	Τοποθετήστε την κεφαλή αναπαραγωγής πάνω σε ένα κλιπ για να το κόψετε
 	Some files were not imported: {errors}	Ορισμένα αρχεία δεν εισήχθησαν: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Προσαρμογή ρυθμού ομιλίας (0,85–1,15×)
+	Suggest a shorter text	Πρόταση συντομότερου κειμένου
+	Stretch the video	Επιμήκυνση του βίντεο
+	Original timing	Αρχικός συγχρονισμός
+	What the narrator says	Τι λέει ο αφηγητής
+	Add Narration	Προσθήκη αφήγησης
+	Narration	Αφήγηση
+	Fit to Clip	Προσαρμογή στο κλιπ
+	Listen	Ακρόαση
+	Suggested text ({length}), fits. Check it, then Apply.	Προτεινόμενο κείμενο ({length}), χωράει. Ελέγξτε το και μετά Εφαρμογή.
+	Even the shortest suggestion ({length}) is too long.	Ακόμη και η συντομότερη πρόταση ({length}) είναι πολύ μεγάλη.
+	Narration fitted to the clip.	Η αφήγηση προσαρμόστηκε στο κλιπ.
+	Write what the narrator says first	Γράψτε πρώτα τι λέει ο αφηγητής
+	Fit Narration to Clip	Προσαρμογή αφήγησης στο κλιπ
