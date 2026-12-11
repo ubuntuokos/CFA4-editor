@@ -5768,6 +5768,35 @@ export.summary	Low	తక్కువ
 	Top to Bottom	పై నుండి కిందికి
 	Expr	వ్యక్తీకరణ
 	Save Expression	వ్యక్తీకరణను సేవ్ చేయండి
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	లేని అవసరం
+	Scope violation	పరిధి ఉల్లంఘన
+	Risk	ప్రమాదం
+	Question	ప్రశ్న
+	Blocking issue	అడ్డుకునే సమస్య
+	Acceptance change	అంగీకార ప్రమాణం మార్పు
+	Dependency	ఆధారపడటం
+	Decision	నిర్ణయం
+	Addressed	సమాధానం ఇచ్చారు
+	Resolved	పరిష్కరించబడింది
+	Withdrawn	ఉపసంహరించబడింది
+	Annotate selection	ఎంపికపై వ్యాఖ్యానించండి
+	Resolve	పరిష్కరించు
+	Annotations	వ్యాఖ్యలు
+	Annotation	వ్యాఖ్య
+	Your note:	మీ గమనిక:
+	Compare versions	వెర్షన్లను పోల్చండి
+	Agent context	ఏజెంట్ సందర్భం
+	unchanged	మార్పు లేదు
+	changed	మార్చబడింది
+	added	జోడించబడింది
+	removed	తొలగించబడింది
+	moved	తరలించబడింది
+	renamed	పేరు మార్చబడింది
+	needs a new place	కొత్త స్థానం కావాలి
+	text is gone	వచనం కనిపించడం లేదు
+	The scope did not change.	పరిధి మారలేదు.
+	No differences in the text.	వచనంలో తేడాలు లేవు.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(ఆఫ్)
 	All mice	అన్ని మౌస్‌లు

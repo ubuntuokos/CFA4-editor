@@ -1177,6 +1177,28 @@ pub fn recipe(data: &[u8]) {
     }
 }
 
+/// Plan Review (F2): two plans split at the first NUL byte go through intake, and the first one's
+/// anchors, re-anchoring in the second and the diff of the pair must never panic.
+pub fn plan_review(data: &[u8]) {
+    let mut i = Input::new(data);
+    let (a, b) = (usize::from(i.byte()), usize::from(i.byte()));
+    let rest = i.rest();
+    let (old, new) = rest.split_at(rest.iter().position(|&c| c == 0).unwrap_or(rest.len()));
+    let intake = |bytes: &[u8]| {
+        let content = String::from_utf8_lossy(bytes).into_owned();
+        cfa4_plan_review::validate_submission(&cfa4_plan_review::PlanSubmission { content, fields: Default::default() })
+    };
+    let (Ok(o), Ok(n)) = (intake(old), intake(new.get(1..).unwrap_or(&[]))) else { return };
+    for sec in &o.model.sections {
+        let len = cfa4_plan_review::section_text(sec).chars().count();
+        let (start, end) = (a.saturating_mul(7) % (len + 1), b.saturating_mul(13) % (len + 3));
+        if let Ok(anchor) = cfa4_plan_review::make_anchor(sec, start.min(end), start.max(end)) {
+            let _ = cfa4_plan_review::reanchor(&anchor, &n.model);
+        }
+    }
+    let _ = cfa4_plan_review::diff_plans(&o, &n);
+}
+
 pub fn credits(data: &[u8]) {
     let _ = cfa4_credits::read(data, &cfa4_credits::Styling::default());
 }
@@ -1287,6 +1309,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("project", "cfa4-project", project),
     ("interchange", "cfa4-interchange", interchange),
     ("captions", "cfa4-captions", captions),
+    ("plan_review", "cfa4-plan-review", plan_review),
     ("credits", "cfa4-credits", credits),
     ("recipe", "cfa4-recipe", recipe),
     ("graphics_template", "cfa4-project", graphics_template),

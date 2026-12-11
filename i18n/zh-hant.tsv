@@ -5763,6 +5763,35 @@ export.summary	Low	低
 	Top to Bottom	由上至下
 	Expr	運算式
 	Save Expression	儲存運算式
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	缺少的需求
+	Scope violation	超出範圍
+	Risk	風險
+	Question	問題
+	Blocking issue	阻擋問題
+	Acceptance change	驗收標準變更
+	Dependency	相依性
+	Decision	決定
+	Addressed	已回覆
+	Resolved	已解決
+	Withdrawn	已撤回
+	Annotate selection	為所選內容加上註解
+	Resolve	解決
+	Annotations	註解
+	Annotation	註解
+	Your note:	你的備註：
+	Compare versions	比較版本
+	Agent context	代理程式內容
+	unchanged	未變更
+	changed	已變更
+	added	已新增
+	removed	已移除
+	moved	已移動
+	renamed	已重新命名
+	needs a new place	需要新位置
+	text is gone	文字已消失
+	The scope did not change.	範圍沒有變動。
+	No differences in the text.	文字中沒有差異。
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(關)
 	All mice	所有滑鼠

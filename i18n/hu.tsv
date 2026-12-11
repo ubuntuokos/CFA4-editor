@@ -5299,6 +5299,43 @@ export.summary	Low	alacsony
 	(start of the plan)	(a terv eleje)
 	Content hash: {hash}	Tartalom kivonata: {hash}
 	Plan scope	A terv hatóköre
+	Missing requirement	Hiányzó követelmény
+	Scope violation	Hatókör-sértés
+	Risk	Kockázat
+	Question	Kérdés
+	Blocking issue	Blokkoló hiba
+	Acceptance change	Átvételi feltétel módosítása
+	Dependency	Függőség
+	Decision	Döntés
+	Addressed	Megválaszolva
+	Resolved	Lezárva
+	Withdrawn	Visszavonva
+	moved with the text	a szöveggel együtt mozdult
+	place confirmed	a helyet megerősítették
+	needs a new place	új helyet kér
+	text is gone	a szöveg eltűnt
+	Annotate selection	A kijelölés megjegyzése
+	Resolve	Lezárás
+	Use the first candidate place	Az első javasolt hely
+	Compare with this version	Összevetés ezzel a verzióval
+	Agent context	Ügynök-környezet
+	Annotations	Megjegyzések
+	Compare versions	Verziók összevetése
+	Select some text inside one section first.	Előbb jelölj ki szöveget egyetlen szakaszon belül.
+	Annotation	Megjegyzés
+	Your note:	A megjegyzésed:
+	This annotation has no candidate place.	Ennek a megjegyzésnek nincs javasolt helye.
+	unchanged	változatlan
+	changed	módosult
+	added	új
+	removed	törölt
+	moved	áthelyezett
+	renamed	átnevezett
+	Sections: {added} added, {removed} removed, {changed} changed, {moved} moved	Szakaszok: {added} új, {removed} törölt, {changed} módosult, {moved} áthelyezett
+	The scope changed ({fields}): an earlier approval does not cover this version.	A hatókör változott ({fields}): egy korábbi jóváhagyás nem vonatkozik erre a verzióra.
+	The scope did not change.	A hatókör nem változott.
+	Too many blocks: word level skipped.	Túl sok blokk: a szó szintű összevetés kimaradt.
+	No differences in the text.	A szövegben nincs különbség.
 # CFA4-SETTINGS-HW-003: System Settings (root) page
 	System Settings (root)	Rendszerszintű beállítások (root)
 	System Settings (root)…	Rendszerszintű beállítások (root)…

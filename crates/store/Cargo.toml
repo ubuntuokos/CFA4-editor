@@ -13,6 +13,7 @@ workspace = true
 cfa4-tasks = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-plan-review = { workspace = true }
+sha2 = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-captions = { workspace = true }

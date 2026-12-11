@@ -5767,6 +5767,35 @@ export.summary	Low	žema
 	Top to Bottom	Iš viršaus į apačią
 	Expr	Išraiška
 	Save Expression	Įrašyti išraišką
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Trūkstamas reikalavimas
+	Scope violation	Apimties pažeidimas
+	Risk	Rizika
+	Question	Klausimas
+	Blocking issue	Blokuojanti problema
+	Acceptance change	Priėmimo kriterijaus pakeitimas
+	Dependency	Priklausomybė
+	Decision	Sprendimas
+	Addressed	Atsakyta
+	Resolved	Išspręsta
+	Withdrawn	Atsiimta
+	Annotate selection	Komentuoti pažymėtą
+	Resolve	Išspręsti
+	Annotations	Pastabos
+	Annotation	Pastaba
+	Your note:	Jūsų pastaba:
+	Compare versions	Palyginti versijas
+	Agent context	Agento kontekstas
+	unchanged	nepakeista
+	changed	pakeista
+	added	pridėta
+	removed	pašalinta
+	moved	perkelta
+	renamed	pervardyta
+	needs a new place	reikia naujos vietos
+	text is gone	teksto nebėra
+	The scope did not change.	Apimtis nepasikeitė.
+	No differences in the text.	Tekste skirtumų nėra.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(išj.)
 	All mice	Visos pelės

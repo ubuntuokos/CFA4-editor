@@ -5766,6 +5766,35 @@ export.summary	Low	låg
 	Top to Bottom	Uppifrån och ned
 	Expr	Uttryck
 	Save Expression	Spara uttryck
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Saknat krav
+	Scope violation	Överskridet omfång
+	Risk	Risk
+	Question	Fråga
+	Blocking issue	Blockerande problem
+	Acceptance change	Ändring av acceptanskriterium
+	Dependency	Beroende
+	Decision	Beslut
+	Addressed	Besvarad
+	Resolved	Löst
+	Withdrawn	Återkallad
+	Annotate selection	Kommentera markeringen
+	Resolve	Lös
+	Annotations	Anteckningar
+	Annotation	Anteckning
+	Your note:	Din anteckning:
+	Compare versions	Jämför versioner
+	Agent context	Agentens kontext
+	unchanged	oförändrad
+	changed	ändrad
+	added	tillagd
+	removed	borttagen
+	moved	flyttad
+	renamed	omdöpt
+	needs a new place	behöver ny plats
+	text is gone	texten finns inte kvar
+	The scope did not change.	Omfånget har inte ändrats.
+	No differences in the text.	Inga skillnader i texten.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(av)
 	All mice	Alla möss

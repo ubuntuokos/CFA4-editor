@@ -5766,6 +5766,35 @@ export.summary	Low	niska
 	Top to Bottom	Odozgo prema dolje
 	Expr	Izraz
 	Save Expression	Spremi izraz
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Nedostajući zahtjev
+	Scope violation	Kršenje opsega
+	Risk	Rizik
+	Question	Pitanje
+	Blocking issue	Blokirajući problem
+	Acceptance change	Promjena kriterija prihvaćanja
+	Dependency	Ovisnost
+	Decision	Odluka
+	Addressed	Odgovoreno
+	Resolved	Riješeno
+	Withdrawn	Povučeno
+	Annotate selection	Komentiraj odabir
+	Resolve	Riješi
+	Annotations	Bilješke
+	Annotation	Bilješka
+	Your note:	Vaša bilješka:
+	Compare versions	Usporedi verzije
+	Agent context	Kontekst agenta
+	unchanged	nepromijenjeno
+	changed	promijenjeno
+	added	dodano
+	removed	uklonjeno
+	moved	premješteno
+	renamed	preimenovano
+	needs a new place	treba novo mjesto
+	text is gone	tekst je nestao
+	The scope did not change.	Opseg se nije promijenio.
+	No differences in the text.	Nema razlika u tekstu.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(isklj.)
 	All mice	Svi miševi

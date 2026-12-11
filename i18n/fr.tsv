@@ -5769,6 +5769,35 @@
 	Top to Bottom	De haut en bas
 	Expr	Expr.
 	Save Expression	Enregistrer l’expression
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Exigence manquante
+	Scope violation	Dépassement du périmètre
+	Risk	Risque
+	Question	Question
+	Blocking issue	Problème bloquant
+	Acceptance change	Changement du critère d’acceptation
+	Dependency	Dépendance
+	Decision	Décision
+	Addressed	Traité
+	Resolved	Résolu
+	Withdrawn	Retiré
+	Annotate selection	Annoter la sélection
+	Resolve	Résoudre
+	Annotations	Annotations
+	Annotation	Annotation
+	Your note:	Votre note :
+	Compare versions	Comparer les versions
+	Agent context	Contexte de l’agent
+	unchanged	inchangé
+	changed	modifié
+	added	ajouté
+	removed	supprimé
+	moved	déplacé
+	renamed	renommé
+	needs a new place	demande un nouvel emplacement
+	text is gone	le texte a disparu
+	The scope did not change.	Le périmètre n’a pas changé.
+	No differences in the text.	Aucune différence dans le texte.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(désactivé)
 	All mice	Toutes les souris

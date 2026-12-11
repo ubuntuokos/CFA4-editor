@@ -5764,6 +5764,35 @@
 	Top to Bottom	Dall'alto verso il basso
 	Expr	Espr.
 	Save Expression	Salva espressione
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Requisito mancante
+	Scope violation	Violazione dell’ambito
+	Risk	Rischio
+	Question	Domanda
+	Blocking issue	Problema bloccante
+	Acceptance change	Modifica del criterio di accettazione
+	Dependency	Dipendenza
+	Decision	Decisione
+	Addressed	Risposto
+	Resolved	Risolto
+	Withdrawn	Ritirato
+	Annotate selection	Annota la selezione
+	Resolve	Risolvi
+	Annotations	Annotazioni
+	Annotation	Annotazione
+	Your note:	La tua nota:
+	Compare versions	Confronta le versioni
+	Agent context	Contesto dell’agente
+	unchanged	invariato
+	changed	modificato
+	added	aggiunto
+	removed	rimosso
+	moved	spostato
+	renamed	rinominato
+	needs a new place	serve una nuova posizione
+	text is gone	il testo non c’è più
+	The scope did not change.	L’ambito non è cambiato.
+	No differences in the text.	Nessuna differenza nel testo.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(spento)
 	All mice	Tutti i mouse

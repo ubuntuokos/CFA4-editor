@@ -5772,6 +5772,35 @@
 	Top to Bottom	Atas ke Bawah
 	Expr	Ekspr.
 	Save Expression	Simpan Ekspresi
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Persyaratan yang hilang
+	Scope violation	Pelanggaran cakupan
+	Risk	Risiko
+	Question	Pertanyaan
+	Blocking issue	Masalah penghambat
+	Acceptance change	Perubahan kriteria penerimaan
+	Dependency	Ketergantungan
+	Decision	Keputusan
+	Addressed	Sudah dijawab
+	Resolved	Selesai
+	Withdrawn	Ditarik
+	Annotate selection	Beri catatan pada pilihan
+	Resolve	Selesaikan
+	Annotations	Anotasi
+	Annotation	Anotasi
+	Your note:	Catatan Anda:
+	Compare versions	Bandingkan versi
+	Agent context	Konteks agen
+	unchanged	tidak berubah
+	changed	diubah
+	added	ditambahkan
+	removed	dihapus
+	moved	dipindahkan
+	renamed	diganti nama
+	needs a new place	perlu tempat baru
+	text is gone	teks hilang
+	The scope did not change.	Cakupan tidak berubah.
+	No differences in the text.	Tidak ada perbedaan pada teks.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(mati)
 	All mice	Semua mouse

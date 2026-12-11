@@ -5764,6 +5764,35 @@ export.summary	Low	laag
 	Top to Bottom	Boven naar onder
 	Expr	Expressie
 	Save Expression	Expressie opslaan
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Ontbrekende eis
+	Scope violation	Overschrijding van scope
+	Risk	Risico
+	Question	Vraag
+	Blocking issue	Blokkerend probleem
+	Acceptance change	Wijziging van acceptatiecriterium
+	Dependency	Afhankelijkheid
+	Decision	Besluit
+	Addressed	Beantwoord
+	Resolved	Opgelost
+	Withdrawn	Ingetrokken
+	Annotate selection	Selectie van commentaar voorzien
+	Resolve	Oplossen
+	Annotations	Aantekeningen
+	Annotation	Aantekening
+	Your note:	Uw notitie:
+	Compare versions	Versies vergelijken
+	Agent context	Context van de agent
+	unchanged	ongewijzigd
+	changed	gewijzigd
+	added	toegevoegd
+	removed	verwijderd
+	moved	verplaatst
+	renamed	hernoemd
+	needs a new place	heeft een nieuwe plek nodig
+	text is gone	tekst is weg
+	The scope did not change.	De scope is niet gewijzigd.
+	No differences in the text.	Geen verschillen in de tekst.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(uit)
 	All mice	Alle muizen

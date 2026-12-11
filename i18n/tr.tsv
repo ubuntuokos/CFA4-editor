@@ -5765,6 +5765,35 @@ export.summary	Low	düşük
 	Top to Bottom	Yukarıdan Aşağıya
 	Expr	İfade
 	Save Expression	İfadeyi kaydet
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Eksik gereksinim
+	Scope violation	Kapsam ihlali
+	Risk	Risk
+	Question	Soru
+	Blocking issue	Engelleyici sorun
+	Acceptance change	Kabul ölçütü değişikliği
+	Dependency	Bağımlılık
+	Decision	Karar
+	Addressed	Yanıtlandı
+	Resolved	Çözüldü
+	Withdrawn	Geri çekildi
+	Annotate selection	Seçimi yorumla
+	Resolve	Çöz
+	Annotations	Notlar
+	Annotation	Not
+	Your note:	Notunuz:
+	Compare versions	Sürümleri karşılaştır
+	Agent context	Ajan bağlamı
+	unchanged	değişmedi
+	changed	değişti
+	added	eklendi
+	removed	kaldırıldı
+	moved	taşındı
+	renamed	yeniden adlandırıldı
+	needs a new place	yeni yer gerekli
+	text is gone	metin kayboldu
+	The scope did not change.	Kapsam değişmedi.
+	No differences in the text.	Metinde fark yok.
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
 	(off)	(kapalı)
 	All mice	Tüm fareler
