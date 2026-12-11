@@ -1978,6 +1978,7 @@ fn build() -> Vec<CommandSpec> {
         query!("mi.search", "Search Media", r#"{"text":str,"limit":u64=20,"path":str?}"#, crate::media_index::search),
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
         query!("external.status", "External Sources Status", "{}", |s, _| Ok(crate::external_prefs::status(s))),
+        query!("external.log", "External Request Log", r#"{"limit":int?}"#, |s, p| Ok(crate::external_log::read(s, p))),
         query!("security.status", "Security Status", "{}", |s, _| Ok(crate::security::status(s))),
         cmd!("jobs.cancel", "Cancel Job", [], None, r#"{"job":id}"#, always, |s, p| {
             let id = u64_p(p, "job").ok_or_else(|| bad("jobs.cancel", "need `job`"))?;
