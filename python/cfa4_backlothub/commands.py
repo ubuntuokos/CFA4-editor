@@ -307,6 +307,20 @@ def _wf_list(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
     return wf.list_definitions(engine, p.get("code"), p.get("state"))
 
 
+def _open_ui(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
+    """``backlot.open``: start the BacklotHub window as its own process (never inside the caller's); the connection string is inherited
+    from the environment (``CFA4_DB_CONNINFO``), so no password appears on a command line."""
+    import subprocess
+    import sys
+
+    argv = [sys.executable, "-m", "cfa4_backlothub.ui.app"]
+    for key in ("production_id", "task_id"):
+        if p.get(key) is not None:
+            argv += [f"--{key.removesuffix('_id')}", str(p[key])]
+    proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)  # noqa: S603
+    return {"started": True, "pid": proc.pid}
+
+
 def _wf_available(engine: Engine, actor: Actor | None, p: Mapping[str, Any]) -> Any:
     return wf.available(engine, p["subject_kind"], p["subject_id"], actor)  # a command call is never the GUI's own gesture path
 
@@ -614,6 +628,8 @@ COMMANDS: dict[str, Command] = {
         Command("backlot.comment.edit", "command.backlot.comment.edit", ("Comment", "Edit"),
                 (Param("id", "uuid", True), Param("row_version", "int", True), Param("body", "str", True)), th.comment_edit),
         Command("backlot.comment.retire", "command.backlot.comment.retire", ("Comment", "Delete"), (Param("id", "uuid", True),), th.comment_retire),
+        Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
+                (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),
                 (Param("subject_kind", "str", True), Param("subject_id", "uuid", True), Param("limit", "int"), Param("offset", "int")), th.comment_list, modifies=False),
     )
