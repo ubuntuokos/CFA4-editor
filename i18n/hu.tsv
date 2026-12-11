@@ -5295,6 +5295,9 @@ export.summary	Low	alacsony
 	Data	Adat
 	Position X	Pozíció X
 	Position Y	Pozíció Y
+	Anchor X	Horgony X
+	Anchor Y	Horgony Y
+	Motion blur angle	Mozgási elmosás szöge
 	Scale width	Méret (szélesség)
 	Scale height	Méret (magasság)
 	Draft	Vázlat

@@ -77,6 +77,9 @@ PROPERTIES = {
     "rotation": N_("Rotation"),
     "opacity": N_("Opacity"),
     "blur": N_("Blur"),
+    "anchor_x": N_("Anchor X"),
+    "anchor_y": N_("Anchor Y"),
+    "shutter_angle": N_("Motion blur angle"),
 }
 STATUSES = {
     "DRAFT": N_("Draft"),

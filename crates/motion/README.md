@@ -43,6 +43,9 @@ an easing "from the previous key to this one". The native target is a clip effec
 | `rotation` | `rotation` | degrees, unchanged |
 | `opacity` | `opacity` | recipe 0–1 → 0–100 % (×100) |
 | `blur` | `gaussian_blur`, `blurriness` | unchanged |
+| `anchor_x`, `anchor_y` (schema 2) | `motion`, `anchor` (one point) | pixels, unchanged; an axis with no track stays "auto" |
+| `shutter_angle` (schema 2) | `transform`, `shutter_angle` (with `shutter_override` on) | degrees, unchanged |
+| `position_path` (schema 2) | `motion`, `position`, baked keys | `MotionPath::bake_within`, 0.5 px |
 | key time | keyframe time | `step.start + key.at`, ticks, exact; clip time = recipe time + placement offset |
 | curved path (new) | `position`, baked keys | `MotionPath::bake_within` |
 
@@ -56,6 +59,9 @@ the CSS reading; the F1 schema names the curves but does not define the directio
 | `ease_out` (slow end) | *a* = `Linear`, *b* = `EaseIn` (the key arrives slowly) |
 | `ease_in_out` | *a* = `Bezier` (smooth both ends; verified symmetric in the golden file) |
 | `hold` | *a* = `Hold` |
+| `sine`, `expo`, `circ` (schema 2) | *a* = `Sine`, `Expo`, `Circ` (shapes the whole segment) |
+| `back`, `elastic`, `bounce` (schema 2) | *a* = `Overshoot`, `Elastic`, `Bounce` (leave the value range on purpose) |
+| `ease_in_out` with `influence [o, i]` (schema 2) | as `ease_in_out`, with *a* `out_influence` = o and *b* `in_influence` = i |
 
 The mapping rule is documented here and checked on the native side by the easing golden; the executable
 adapter that applies a recipe to a clip is an F4/F5 step (it needs the Timeline Adapter and the approval core

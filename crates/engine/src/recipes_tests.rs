@@ -2,6 +2,7 @@
 //! one undo step, nothing changes when a request is refused).
 
 use cfa4_project::{ClipId, Interpolation, ParamValue, TrackItem};
+use cfa4_time::Tick;
 use serde_json::{Value, json};
 
 use crate::Session;
@@ -374,4 +375,142 @@ fn a_transition_takes_the_two_selected_clips_in_time_order() {
     assert_eq!(applied.iter().find(|a| a["slot"] == "from").unwrap()["clip"], json!(c[0]), "{r}");
     s.state.selection = vec![ClipId(c[0])];
     assert!(s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).is_err(), "one clip is not an edit");
+}
+
+// ---------- schema 2 (J-4, J-6) ----------
+
+fn recipe_of(id: &str, steps: Value) -> Value {
+    json!({
+        "schema_version": 2, "id": id, "name": id, "category": "effects", "summary": "A test recipe.", "tags": ["test"], "duration": SEC,
+        "steps": steps,
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+fn session_with(recipes: Vec<Value>) -> (Session, Vec<u64>) {
+    let dir = tmp_dir("recipes-v2");
+    for r in &recipes {
+        std::fs::write(dir.join(format!("{}.json", r["id"].as_str().unwrap_or("x"))), serde_json::to_vec(r).unwrap()).unwrap();
+    }
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["accepted"], json!(recipes.len()), "{r}");
+    let c = clips(&s, 2);
+    (s, c)
+}
+
+#[test]
+fn preset_easings_become_the_native_presets_of_the_leaving_key() {
+    use cfa4_project::Interpolation as I;
+    let table = [("sine", I::Sine), ("expo", I::Expo), ("circ", I::Circ), ("back", I::Overshoot), ("elastic", I::Elastic), ("bounce", I::Bounce)];
+    for (name, native) in table {
+        let step = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity",
+                            "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": name } ] }]);
+        let (mut s, c) = session_with(vec![recipe_of("pre", step)]);
+        s.execute("recipe.apply", json!({"recipe": "pre", "clips": [c[0]]})).unwrap();
+        let p = param(&s, c[0], "opacity", "opacity");
+        assert_eq!(p.keyframes[0].interp, native, "{name}");
+        assert_eq!(p.keyframes.len(), 2);
+        // the native curve really moves: half way through is not half the value for a shaped curve
+        let quarter = Tick(p.keyframes[0].time.0 + (p.keyframes[1].time.0 - p.keyframes[0].time.0) / 4);
+        assert!((p.f64_at(quarter) - 25.0).abs() > 1e-3, "{name}: {}", p.f64_at(quarter));
+    }
+}
+
+#[test]
+fn custom_handles_reach_the_native_keyframes() {
+    let step = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity",
+                        "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "ease_in_out", "influence": [0.7, 0.2] } ] }]);
+    let (mut s, c) = session_with(vec![recipe_of("infl", step)]);
+    s.execute("recipe.apply", json!({"recipe": "infl", "clips": [c[0]]})).unwrap();
+    let p = param(&s, c[0], "opacity", "opacity");
+    assert_eq!((p.keyframes[0].out_influence, p.keyframes[1].in_influence), (0.7, 0.2));
+    // ease in and out: the first key leaves slowly, the last arrives slowly (native EaseOut / EaseIn evaluate as a bezier)
+    assert_eq!((p.keyframes[0].interp, p.keyframes[1].interp), (cfa4_project::Interpolation::EaseOut, cfa4_project::Interpolation::EaseIn));
+    // the curve differs from the default ease (handles one third)
+    let step2 = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity",
+                         "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "ease_in_out" } ] }]);
+    let (mut s2, c2) = session_with(vec![recipe_of("plain", step2)]);
+    s2.execute("recipe.apply", json!({"recipe": "plain", "clips": [c2[0]]})).unwrap();
+    let q = param(&s2, c2[0], "opacity", "opacity");
+    let at = Tick(p.keyframes[0].time.0 + SEC / 4);
+    assert!((p.f64_at(at) - q.f64_at(at)).abs() > 1.0, "{} vs {}", p.f64_at(at), q.f64_at(at));
+}
+
+#[test]
+fn the_anchor_and_the_shutter_angle_are_native_parameters() {
+    let steps = json!([
+        { "target": "a", "start": 0, "duration": SEC, "property": "anchor_x", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 200.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "anchor_y", "keys": [ { "at": 0, "value": 10.0 }, { "at": SEC, "value": 50.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "shutter_angle", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 270.0 } ] }
+    ]);
+    let (mut s, c) = session_with(vec![recipe_of("anc", steps)]);
+    let r = s.execute("recipe.curves", json!({"recipe": "anc"})).unwrap();
+    let units: Vec<(String, String)> =
+        r["tracks"].as_array().unwrap().iter().map(|t| (t["property"].as_str().unwrap().into(), t["unit"].as_str().unwrap().into())).collect();
+    assert_eq!(units, [("anchor_x".to_string(), "px".to_string()), ("anchor_y".into(), "px".into()), ("shutter_angle".into(), "°".into())]);
+    s.execute("recipe.apply", json!({"recipe": "anc", "clips": [c[0]]})).unwrap();
+    let a = param(&s, c[0], "motion", "anchor");
+    let (first, last) = (a.keyframes.first().unwrap(), a.keyframes.last().unwrap());
+    assert_eq!(a.value_at(first.time).as_vec2().map(|v| (v.x, v.y)), Some((0.0, 10.0)));
+    assert_eq!(a.value_at(last.time).as_vec2().map(|v| (v.x, v.y)), Some((200.0, 50.0)));
+    let sh = param(&s, c[0], "transform", "shutter_angle");
+    assert_eq!(sh.keyframes.len(), 2);
+    assert!((sh.f64_at(sh.keyframes[1].time) - 270.0).abs() < 1e-9);
+    assert_eq!(param(&s, c[0], "transform", "shutter_override").value.as_bool(), Some(true));
+    // one undo step takes all of it back
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(param(&s, c[0], "motion", "anchor").keyframes.is_empty());
+}
+
+#[test]
+fn a_position_path_is_baked_into_native_position_keys() {
+    let steps = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
+                         "path": { "points": [[100.0, 100.0], [400.0, 300.0], [700.0, 100.0]], "ease": "linear" } }]);
+    let (mut s, c) = session_with(vec![recipe_of("arc", steps)]);
+    s.execute("recipe.apply", json!({"recipe": "arc", "clips": [c[0]]})).unwrap();
+    let p = param(&s, c[0], "motion", "position");
+    assert!(p.keyframes.len() >= 3, "a curve needs more than its two ends: {}", p.keyframes.len());
+    let first = p.value_at(p.keyframes.first().unwrap().time).as_vec2().unwrap();
+    let last = p.value_at(p.keyframes.last().unwrap().time).as_vec2().unwrap();
+    assert!((first.x - 100.0).abs() < 1e-6 && (first.y - 100.0).abs() < 1e-6, "{first:?}");
+    assert!((last.x - 700.0).abs() < 1e-6 && (last.y - 100.0).abs() < 1e-6, "{last:?}");
+    // it really curves: a key sits well off the straight line between the two ends
+    assert!(p.keyframes.iter().any(|k| p.value_at(k.time).as_vec2().is_some_and(|v| (v.y - 100.0).abs() > 20.0)));
+    // the same recipe gives the same keys again (determinism, G-8)
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "arc", "clips": [c[0]]})).unwrap();
+    assert_eq!(param(&s, c[0], "motion", "position"), p);
+    // the preview shows the two axes
+    let r = s.execute("recipe.curves", json!({"recipe": "arc"})).unwrap();
+    assert_eq!(r["tracks"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn a_recipe_that_needs_more_than_this_cfa4_has_is_listed_but_not_applied() {
+    let mut newer = recipe_of("newer", json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 1.0 } ] }]));
+    newer["compat"] = json!({ "min_app_version": "99.0.0" });
+    let mut lacking = newer.clone();
+    lacking["id"] = json!("lacking");
+    lacking["name"] = json!("lacking");
+    lacking["compat"] = json!({ "requires": ["easing.elastic", "time.travel"] });
+    let mut fine = newer.clone();
+    fine["id"] = json!("fine");
+    fine["name"] = json!("fine");
+    fine["compat"] = json!({ "min_app_version": "0.1.0", "requires": ["easing.elastic", "property.position_path"] });
+    let (mut s, c) = session_with(vec![newer, lacking, fine]);
+    let l = s.execute("recipe.search", json!({})).unwrap();
+    let why = |id: &str| l["recipes"].as_array().unwrap().iter().find(|r| r["id"] == id).unwrap()["incompatible"].clone();
+    assert!(why("newer").as_str().unwrap().contains("99.0.0"), "{l}");
+    assert!(why("lacking").as_str().unwrap().contains("time.travel"), "{l}");
+    assert!(why("fine").is_null());
+    let before = s.project.clone();
+    for id in ["newer", "lacking"] {
+        let e = s.execute("recipe.apply", json!({"recipe": id, "clips": [c[0]]})).unwrap_err().to_string();
+        assert!(e.contains("cannot be applied"), "{e}");
+    }
+    assert_eq!(s.project, before, "a refused apply changes nothing");
+    s.execute("recipe.apply", json!({"recipe": "fine", "clips": [c[0]]})).unwrap();
 }
