@@ -5070,6 +5070,7 @@ export.summary	Low	madal
 	Hardware decode	Riistvaraline dekodeerimine
 	Hardware decoder: {name}	Riistvaraline dekooder: {name}
 	Hardware only	Ainult riistvaraliselt
+	FFmpeg backend	FFmpegi taustaprogramm
 	Local AI	Kohalik tehisaru
 	Local AI (speech, voices)	Kohalik tehisaru (kõne, hääled)
 	Media & Playback	Meedia ja taasesitus

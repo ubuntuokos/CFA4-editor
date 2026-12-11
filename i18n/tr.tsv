@@ -5069,6 +5069,7 @@ export.summary	Low	düşük
 	Hardware decode	Donanımla kod çözme
 	Hardware decoder: {name}	Donanım kod çözücü: {name}
 	Hardware only	Yalnızca donanımla
+	FFmpeg backend	FFmpeg arka ucu
 	Local AI	Yerel yapay zekâ
 	Local AI (speech, voices)	Yerel yapay zekâ (konuşma, sesler)
 	Media & Playback	Medya ve oynatma

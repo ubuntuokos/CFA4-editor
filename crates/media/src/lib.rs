@@ -13,6 +13,7 @@ pub mod aea;
 pub mod animated;
 mod animated_webp;
 pub mod auro;
+pub mod backend_only;
 pub mod backends;
 pub mod cache;
 pub mod cancel;
@@ -362,6 +363,9 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
     }
     if still::rw2::sniff(&bytes) {
         return Err(still::rw2::needs_ffmpeg(name));
+    }
+    if let Some(what) = backend_only::extension(name) {
+        return Err(MediaError::Unsupported(backend_only::refusal(name, what)));
     }
     Err(MediaError::Unsupported(format!("{name}: unrecognised format")))
 }

@@ -5070,6 +5070,7 @@ export.summary	Low	χαμηλή
 	Hardware decode	Αποκωδικοποίηση υλικού
 	Hardware decoder: {name}	Αποκωδικοποιητής υλικού: {name}
 	Hardware only	Μόνο με υλικό
+	FFmpeg backend	Υποσύστημα FFmpeg
 	Local AI	Τοπική ΤΝ
 	Local AI (speech, voices)	Τοπική ΤΝ (ομιλία, φωνές)
 	Media & Playback	Πολυμέσα και αναπαραγωγή

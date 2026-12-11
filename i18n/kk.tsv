@@ -5070,6 +5070,7 @@ export.summary	Low	төмен
 	Hardware decode	Аппараттық декодтау
 	Hardware decoder: {name}	Аппараттық декодер: {name}
 	Hardware only	Тек аппараттық
+	FFmpeg backend	FFmpeg модулі
 	Local AI	Жергілікті ЖИ
 	Local AI (speech, voices)	Жергілікті ЖИ (сөйлеу, дауыстар)
 	Media & Playback	Медиа және ойнату

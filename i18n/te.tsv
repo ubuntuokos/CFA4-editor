@@ -5070,6 +5070,7 @@ export.summary	Low	తక్కువ
 	Hardware decode	హార్డ్‌వేర్ డీకోడ్
 	Hardware decoder: {name}	హార్డ్‌వేర్ డీకోడర్: {name}
 	Hardware only	హార్డ్‌వేర్ మాత్రమే
+	FFmpeg backend	FFmpeg బ్యాకెండ్
 	Local AI	స్థానిక AI
 	Local AI (speech, voices)	స్థానిక AI (ప్రసంగం, స్వరాలు)
 	Media & Playback	మీడియా మరియు ప్లేబ్యాక్

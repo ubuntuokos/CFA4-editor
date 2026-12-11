@@ -5071,6 +5071,7 @@ export.summary	Low	დაბალი
 	Hardware decode	აპარატული დეკოდირება
 	Hardware decoder: {name}	აპარატული დეკოდერი: {name}
 	Hardware only	მხოლოდ აპარატულად
+	FFmpeg backend	FFmpeg-ის მოდული
 	Local AI	ლოკალური AI
 	Local AI (speech, voices)	ლოკალური AI (მეტყველება, ხმები)
 	Media & Playback	მედია და დაკვრა

@@ -291,7 +291,7 @@ pub fn open(path: &Path) -> Result<cfa4_media::SharedSource, Error> {
 }
 
 /// Video file extensions the FFmpeg fallback makes importable, beyond the engine's own.
-pub const EXTRA_VIDEO_EXTENSIONS: &[&str] = &["dv", "dif", "wmv", "asf", "flv", "f4v", "ogv", "divx", "xvid", "rm", "rmvb", "3g2", "mpe", "nut", "vob"];
+pub const EXTRA_VIDEO_EXTENSIONS: &[&str] = &["dv", "dif", "wmv", "asf", "flv", "f4v", "ogv", "divx", "xvid", "rm", "rmvb", "3g2", "mpe", "nut", "vob", "mvr"];
 /// Audio file extensions the FFmpeg fallback makes importable, beyond the engine's own.
 pub const EXTRA_AUDIO_EXTENSIONS: &[&str] = &["wma", "ape", "wv", "amr", "au", "caf", "spx", "mka", "oga", "tta", "dts", "ac3", "eac3", "mlp", "thd"];
 

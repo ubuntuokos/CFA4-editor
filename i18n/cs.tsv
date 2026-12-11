@@ -5068,6 +5068,7 @@ export.summary	Low	nízká
 	Hardware decode	Hardwarové dekódování
 	Hardware decoder: {name}	Hardwarový dekodér: {name}
 	Hardware only	Pouze hardwarově
+	FFmpeg backend	Podpůrná vrstva FFmpeg
 	Local AI	Místní AI
 	Local AI (speech, voices)	Místní AI (řeč, hlasy)
 	Media & Playback	Média a přehrávání

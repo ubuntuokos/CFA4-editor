@@ -5077,6 +5077,7 @@
 	Hardware decode	ハードウェアデコード
 	Hardware decoder: {name}	ハードウェアデコーダー: {name}
 	Hardware only	ハードウェアのみ
+	FFmpeg backend	FFmpeg バックエンド
 	Local AI	ローカル AI
 	Local AI (speech, voices)	ローカル AI (音声認識、音声合成)
 	Media & Playback	メディアと再生

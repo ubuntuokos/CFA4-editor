@@ -5071,6 +5071,7 @@ export.summary	Low	žema
 	Hardware decode	Aparatinis dekodavimas
 	Hardware decoder: {name}	Aparatinis dekoderis: {name}
 	Hardware only	Tik aparatiškai
+	FFmpeg backend	FFmpeg posistemė
 	Local AI	Vietinis DI
 	Local AI (speech, voices)	Vietinis DI (kalba, balsai)
 	Media & Playback	Medija ir atkūrimas

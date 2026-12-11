@@ -286,6 +286,8 @@ impl WavSource {
                 Encoding::Units { codec, unit: unit as u64, unit_frames: unit_frames.max(1) as u64 }
             };
             (encoding, frames, label, None)
+        } else if let Some(what) = crate::backend_only::wave_tag(tag) {
+            return Err(MediaError::Unsupported(crate::backend_only::refusal(name, &format!("{what} audio (WAV format tag 0x{tag:04x})"))));
         } else {
             return Err(MediaError::Unsupported(format!("{name}: WAV format tag {tag}, {bits} bits")));
         };

@@ -5068,6 +5068,7 @@ export.summary	Low	niska
 	Hardware decode	Dekodowanie sprzętowe
 	Hardware decoder: {name}	Dekoder sprzętowy: {name}
 	Hardware only	Tylko sprzętowo
+	FFmpeg backend	Zaplecze FFmpeg
 	Local AI	Lokalna SI
 	Local AI (speech, voices)	Lokalna SI (mowa, głosy)
 	Media & Playback	Multimedia i odtwarzanie

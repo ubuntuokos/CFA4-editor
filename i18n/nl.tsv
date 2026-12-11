@@ -5068,6 +5068,7 @@ export.summary	Low	laag
 	Hardware decode	Hardwaredecodering
 	Hardware decoder: {name}	Hardwaredecoder: {name}
 	Hardware only	Alleen hardware
+	FFmpeg backend	FFmpeg-backend
 	Local AI	Lokale AI
 	Local AI (speech, voices)	Lokale AI (spraak, stemmen)
 	Media & Playback	Media en afspelen
