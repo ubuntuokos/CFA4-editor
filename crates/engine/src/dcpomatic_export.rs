@@ -114,6 +114,9 @@ pub(crate) fn master_settings(settings: &ExportSettings, path: &Path) -> ExportS
     m.prores_profile = "4444".into();
     m.path = path.display().to_string();
     m.include_audio = true;
+    // a cinema plays speakers: the master is the sequence's speaker mix, never the headphone
+    // (binaural) rendering of an export (plan CFA4-DCPOMATIC-002 K1)
+    m.audio.binaural = None;
     m.caption_sidecar = None;
     m.sink = None;
     m
