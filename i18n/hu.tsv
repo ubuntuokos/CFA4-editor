@@ -5999,6 +5999,10 @@ gesture.error	wheel is up, down, left or right	a wheel értéke up, down, left v
 gesture.error	widget is not usable	a vezérlőelem nem használható
 gesture.error	{key} is out of range	{key} a megengedett tartományon kívül van
 gesture.error	{key} is required	{key} megadása kötelező
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Nincs alkalmazott effekt a mutató alatt
+	Toggle Effect	Effekt be/ki
 # F10-C18c: character animation
 	Animate	Animálás
 	Backward	Visszafelé

@@ -5832,6 +5832,10 @@ export.summary	Low	matala
 	No effect under the pointer	Osoittimen alla ei ole tehostetta
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Osoittimen alla ei ole projektin kohdetta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Osoittimen alla ei ole käytettyä tehostetta
+	Toggle Effect	Kytke tehoste päälle/pois
 # F10-C18c: character animation
 	Animate	Animoi
 	Backward	Taaksepäin
