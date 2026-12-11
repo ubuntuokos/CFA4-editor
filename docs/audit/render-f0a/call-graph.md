@@ -311,7 +311,7 @@ graph LR
 | `cfa4-engine/masks.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/masks.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/masks.rs` | `cfa4-media` | `FrameRequest` |
-| `cfa4-engine/masks.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project` |
+| `cfa4-engine/masks.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project`, `object` |
 | `cfa4-engine/masks.rs` | `cfa4-render` | `cftrack`, `source_size`, `track` |
 | `cfa4-engine/masks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/media_browser.rs` | `cfa4-media` | `MediaInfo`, `STILL_EXTENSIONS`, `audio_extensions`, `importable_extensions`, `sequence`, `video_extensions` |
