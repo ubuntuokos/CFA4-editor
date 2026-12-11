@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
     QAbstractSpinBox,
     QApplication,
     QDialog,
+    QHeaderView,
     QLineEdit,
     QListView,
     QListWidget,
@@ -43,6 +44,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QScrollBar,
     QSplitterHandle,
+    QTableWidget,
     QTextEdit,
     QTreeView,
     QTreeWidget,
@@ -160,6 +162,10 @@ _PROJECT_ITEM_ROLE = _PATH_ROLE
 _PROJECT_AREA_VIEWS = ("tree", "list", "icons")
 # MG11 [DÖNTÉS 8]: the Freeform canvas (or its scroll area) applies an area to its own selection.
 _FREEFORM_VIEWS = ("freeform", "freeformScroll")
+# MG11 [DÖNTÉS 10, 11]: the Text panel's lists (panels/text.py ID_ROLE = Qt.UserRole): a Captions
+# cell holds the caption id, a Graphics cell (clip, layer); the Transcript has no ids.
+_TEXT_ID_ROLE = _PATH_ROLE
+_TEXT_LISTS = ("text.captions.list", "text.graphics.list")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -225,7 +231,7 @@ class GestureHud(QWidget):
 
 
 def _panel_widget(name: str) -> bool:
-    if _project_widget(name):
+    if _project_widget(name) or _text_widget(name):
         return True
     return name.startswith(("timeline.", "mediaBrowser.", "panel.menu.Timeline", "panel.menu.MediaBrowser")) or name in {
         "panel.Timeline",
@@ -241,6 +247,12 @@ def _project_widget(name: str) -> bool:
     (gesture_ui.rs module_of: `panel.Project`, `project.*`, `projectBin.*`); `panel.ProjectNotes`
     is not."""
     return name == "panel.Project" or name.startswith(("project.", "projectBin."))
+
+
+def _text_widget(name: str) -> bool:
+    """MG11 [DÖNTÉS 12] (István, 2026-12-10): the Text panel and its tabs, lists and fields are the
+    Text context (gesture_ui.rs module_of: `panel.Text`, `text.*`); `panel.TextToSpeech` is not."""
+    return name == "panel.Text" or name.startswith("text.")
 
 
 def _widget_name(watched: QObject) -> str:
@@ -463,12 +475,26 @@ def _project_item(widget: QWidget, kind: str, global_pos: QPoint) -> dict[str, A
     return {"kind": "projectItem", "item": item} if item is not None else None
 
 
+def _text_row(table: QTableWidget, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG11 [DÖNTÉS 10, 11]: the row under the pointer in the Text panel's Captions list (a
+    `caption` target) or Graphics list (the row's clip as a `timelineClip` target; the layer does not
+    count). The header and empty space are no target; the engine checks that the object exists."""
+    cell = table.itemAt(table.viewport().mapFromGlobal(global_pos))
+    value = cell.data(_TEXT_ID_ROLE) if cell is not None else None
+    if table.objectName() == "text.captions.list":
+        caption = _u64(value)
+        return {"kind": "caption", "caption": caption} if caption is not None else None
+    clip = _u64(value[0]) if isinstance(value, (tuple, list)) and len(value) == 2 else None
+    return {"kind": "timelineClip", "clip": clip} if clip is not None else None
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
     a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
     caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
     Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
-    Freeform view. Only ids go to the engine; it finds the times in the project (GDR-24)."""
+    Freeform view; since MG11 a Text panel Captions row (caption) or Graphics row (its clip). Only
+    ids go to the engine; it finds the times in the project (GDR-24)."""
     view = _media_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
@@ -478,7 +504,12 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
         if isinstance(path, str) and path and not is_dir:
             return {"kind": "mediaAsset", "path": path}
         return None
+    header = False
     for widget in _views(watched):
+        header = header or isinstance(widget, QHeaderView)
+        if widget.objectName() in _TEXT_LISTS and isinstance(widget, QTableWidget):
+            # a list's header row is no target (MG11 [DÖNTÉS 10])
+            return None if header else _text_row(widget, global_pos)
         if widget.objectName() == "effects.tree" and isinstance(widget, QTreeWidget):
             return _effects_row(widget, global_pos)
         project_view = _PROJECT_VIEW.fullmatch(widget.objectName())
