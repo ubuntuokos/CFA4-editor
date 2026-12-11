@@ -72,6 +72,8 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         "curl -LO https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/latest/download/cfa4-ffmpeg.tar.xz",
         "curl -LO https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
         "curl -LO https://github.com/other/ffmpeg-builds/raw/main/ffmpeg-linux.tar.xz",
+        "curl -L -O https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2"
+        " -O https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
     ],
 )
 def test_ffmpeg_from_another_source_fails(tmp_path: Path, line: str) -> None:

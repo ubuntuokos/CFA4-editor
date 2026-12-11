@@ -56,7 +56,9 @@ GH_VALUE_FLAGS = ("-R", "--repo", "-p", "--pattern", "-D", "--dir", "-O", "--out
 GH_ARGS_END = (";", "&&", "||", "|", "\\", ")")
 # A shell redirection, background `&` or comment ends the gh arguments (`> log`, `2>&1`, `<in`, `&`, `#`).
 GH_REDIRECT = re.compile(r"^(?:\d*[<>]|&|#|\|)")
-FETCH_URL = re.compile(r"\b(?:curl|wget)\b.*?\bhttps?://([^/\s\"'`:]+)(\S*)")
+FETCH_CMD = re.compile(r"\b(?:curl|wget)\b")
+# Every URL on a curl/wget line is checked (one command can download several files).
+ANY_URL = re.compile(r"\bhttps?://([^/\s\"'`:]+)(\S*)")
 CONDA_CMD = re.compile(r"\b(?:conda|mamba|micromamba)\s+(?:install|create|env|activate|run|update)\b")
 CONDA_ACTION = re.compile(r"uses:\s*[\"']?(?:conda-incubator/setup-miniconda|mamba-org/)")
 RUNS_ON = re.compile(r"^\s*runs-on:\s*(.+)$")
@@ -206,7 +208,7 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
                     Finding("R5.11", where, "FFmpeg release without a pinned tag (gh falls back to latest)")
                 )
         if script:
-            for m in FETCH_URL.finditer(line):
+            for m in ANY_URL.finditer(line) if FETCH_CMD.search(line) else ():
                 host = m.group(1).lower()
                 url_path = m.group(2)
                 if host in FFMPEG_SOURCE_HOSTS or (
