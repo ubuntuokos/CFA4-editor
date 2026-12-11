@@ -67,6 +67,8 @@ def find_active_definition(conn: Connection, subject: Subject) -> Mapping[Any, A
     d = t.workflow_definition
     where = [d.c.state == "active", d.c.target_kind == subject.kind]
     where.append(d.c.target_type_id == subject.target_type_id if subject.target_type_id is not None else d.c.target_type_id.is_(None))
+    if subject.definition_code is not None:
+        where.append(d.c.code == subject.definition_code)  # a task type may ask for its own flow
     rows = conn.execute(select(d).where(and_(*where, d.c.production_id.in_([subject.production_id]))).limit(1)).mappings().first()
     if rows is None:
         rows = conn.execute(select(d).where(and_(*where, d.c.production_id.is_(None))).limit(1)).mappings().first()
@@ -175,7 +177,7 @@ def transition(
             except _REJECTIONS as err:
                 sp.rollback()
                 u.audit(
-                    "workflow.transition", kind, subject_id, production_id=subject.production_id,
+                    "workflow.transition", kind, subject_id, production_id=subject.production_id, task_id=subject_id if kind == "task" else None,
                     change={**context, "reason": err.detail[:200]}, command_id=None, outcome=Outcome.REJECTED, reason_code=err.code,
                 )  # fmt: skip
                 refused = err
@@ -229,7 +231,8 @@ def _run(
     }  # fmt: skip
     if comment:
         change["comment"] = comment
-    u.audit("workflow.transition", subject.kind, subject.id, production_id=subject.production_id, change=change, command_id=tr.command)
+    u.audit("workflow.transition", subject.kind, subject.id, production_id=subject.production_id,
+            task_id=subject.id if subject.kind == "task" else None, change=change, command_id=tr.command)  # fmt: skip
     event = TransitionEvent(subject.kind, subject.id, subject.production_id, tr.code, str(subject.status_code), tr.to, row["code"], row["version"])
     for hook in AFTER_TRANSITION:
         hook(u, event)
