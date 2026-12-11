@@ -1,0 +1,132 @@
+"""CFA4-DEV-RULES-BEFEJEZES-001, 3rd stage: scripts/ci/rules_guard.py (R5.11, R4.5, R5.6, R5.1, R6.4)."""
+
+from __future__ import annotations
+
+import importlib.util
+import subprocess
+import sys
+from pathlib import Path
+from types import ModuleType
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts" / "ci" / "rules_guard.py"
+
+
+def _mod() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("rules_guard", SCRIPT)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _repo(path: Path, files: dict[str, str | bytes]) -> Path:
+    subprocess.run(["git", "init", "-q", str(path)], check=True)
+    for name, content in files.items():
+        file = path / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(content, bytes):
+            file.write_bytes(content)
+        else:
+            file.write_text(content, encoding="utf-8")
+    subprocess.run(["git", "-C", str(path), "add", "-A"], check=True)
+    return path
+
+
+def _rules(path: Path) -> list[str]:
+    return [f.rule for f in _mod().run(path)]
+
+
+def test_clean_repository_passes(tmp_path: Path) -> None:
+    repo = _repo(
+        tmp_path,
+        {
+            "scripts/dev/fetch-ffmpeg.sh": 'base_url="https://github.com/${CFA4_FFMPEG_PREBUILT_REPO}/releases/download/${tag}"\n',
+            "README.md": 'gh release download "$TAG" -R ubuntuokos/CFA--ffmpeg\n',
+            ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-26.04\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, ubuntu-24.04]\n",
+            "docs/x.md": "We never use conda install here.\n",
+        },
+    )
+    assert _rules(repo) == []
+    assert _mod().main(["rules_guard.py", str(repo)]) == 0
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        'base_url="https://github.com/ubuntuokos/CFA4-editor/releases/download/${tag}"',
+        "curl -LO https://github.com/someone/ffmpeg-builds/releases/download/v1/ffmpeg.tar.xz",
+        "curl -LO https://github.com/ubuntuokos/CFA--ffmpeg/releases/latest/download/cfa4-ffmpeg.tar.xz",
+        'gh release download "$TAG" -R ubuntuokos/CFA4-editor -p "cfa4-ffmpeg-*"',
+    ],
+)
+def test_ffmpeg_from_another_source_fails(tmp_path: Path, line: str) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/fetch-ffmpeg.sh": line + "\n"})
+    assert _rules(repo) == ["R5.11"]
+
+
+def test_other_release_downloads_are_not_ffmpeg(tmp_path: Path) -> None:
+    repo = _repo(
+        tmp_path, {"ci.sh": "curl -LO https://github.com/EmbarkStudios/cargo-deny/releases/download/0.20.2/x.tar.gz\n"}
+    )
+    assert _rules(repo) == []
+
+
+def test_new_font_file_fails_unless_allowed(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"assets/fonts/Old.ttf": b"\0font", "assets/New.otf": b"\0font"})
+    assert sorted(_rules(repo)) == ["R4.5", "R4.5"]
+    (repo / "scripts/ci").mkdir(parents=True)
+    (repo / "scripts/ci/rules_guard_allow.txt").write_text("R4.5 assets/fonts/*.ttf  # inherited\n", encoding="utf-8")
+    assert [f.path for f in _mod().run(repo)] == ["assets/New.otf"]
+
+
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("environment.yml", "name: x\n"),
+        ("scripts/setup.sh", "conda create -n cfa4 python=3.12\n"),
+        (".github/workflows/x.yml", "      - uses: conda-incubator/setup-miniconda@v3\n"),
+        ("Dockerfile", "RUN micromamba install -y numpy\n"),
+    ],
+)
+def test_conda_fails(tmp_path: Path, name: str, content: str) -> None:
+    assert "R5.6" in _rules(_repo(tmp_path, {name: content}))
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "jobs:\n  a:\n    runs-on: windows-latest\n",
+        "jobs:\n  a:\n    runs-on: macos-15\n",
+        "jobs:\n  a:\n    runs-on: ubuntu-24.04-arm\n",
+        "jobs:\n  a:\n    strategy:\n      matrix:\n        os: [ubuntu-26.04, macos-14]\n",
+        "jobs:\n  a:\n    steps:\n      - run: rustup target add aarch64-unknown-linux-gnu\n",
+        "jobs:\n  a:\n    runs-on: [self-hosted, Linux, ARM64]\n",
+    ],
+)
+def test_foreign_platform_workflow_fails(tmp_path: Path, content: str) -> None:
+    assert "R5.1" in _rules(_repo(tmp_path, {".github/workflows/x.yml": content}))
+
+
+def test_self_hosted_x64_linux_runner_passes(tmp_path: Path) -> None:
+    content = "jobs:\n  a:\n    runs-on: [self-hosted, Linux, X64, cfa4-ubuntu-26-04]\n"
+    assert _rules(_repo(tmp_path, {".github/workflows/x.yml": content})) == []
+
+
+def test_large_file_fails(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"big.bin": b"\0" * (5 * 1024 * 1024 + 1), "ok.bin": b"\0" * 1024})
+    assert _rules(repo) == ["R6.4"]
+
+
+def test_bad_allow_line_is_a_usage_error(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"scripts/ci/rules_guard_allow.txt": "R9.9 *\n"})
+    assert _mod().main(["rules_guard.py", str(repo)]) == 2
+
+
+def test_untracked_files_are_ignored(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"a.txt": "x\n"})
+    (repo / "Untracked.ttf").write_bytes(b"\0")
+    assert _rules(repo) == []
