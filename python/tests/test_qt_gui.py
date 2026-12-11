@@ -1373,7 +1373,9 @@ def _qt_literals() -> set[str]:
     found: set[str] = set()
     for path in (ROOT / "python" / "cfa4_qt").rglob("*.py"):
         src = path.read_text(encoding="utf-8")
-        found.update(m.group(1) for m in re.finditer(r'\b(?:tr|fmt|N_)\(\s*"((?:[^"\\]|\\.)*)"', src))
+        # adjacent string literals are one string: a long message is split over several lines
+        for m in re.finditer(r'\b(?:tr|fmt|N_)\(\s*((?:"(?:[^"\\]|\\.)*"\s*)+)', src):
+            found.add("".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))))
         found.update(m.group(1) for m in re.finditer(r"\b(?:tr|fmt|N_)\(\s*'((?:[^'\\]|\\.)*)'", src))
     return found
 
@@ -5518,6 +5520,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.controlSurfaces",
             "window.midiMonitor",
             "window.surfaceAssignments",
+            "window.mouseGestures",
         ]
         have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes"}
         for a, p in zip(panels, PANELS, strict=True):
@@ -5591,8 +5594,10 @@ def test_tools_menu_groups_video_audio_and_publication_tools(app, fake_engine: P
         assert [m.title() for m in subs] == ["Video Tools", "Audio Tools", "Publication Tools"]
         video, audio, publication = subs
         video.aboutToShow.emit()
-        ids = {a.objectName(): a for a in video.actions() if not a.isSeparator()}
+        ids = {a.objectName(): a for a in video.actions() if not a.isSeparator() and a.menu() is None}
         assert list(ids) == ["tools.video.smartCut", "tools.video.smartExport", "tools.video.showGopMarks"]
+        # the Publish submenu (DCP-o-matic, plan CFA4-DCPOMATIC-001 phase 4) follows the GOP toggle
+        assert [a.menu().objectName() for a in video.actions() if a.menu()] == ["menu.Tools.Video.Publish"]
         assert not ids["tools.video.smartCut"].isEnabled()  # no clip in the Source monitor
         ids["tools.video.smartCut"].trigger()  # says what to do instead of failing
         # the GOP boundary marks follow the timeline's own toggle both ways
