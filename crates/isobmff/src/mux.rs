@@ -604,6 +604,91 @@ fn write_chpl(b: &mut BoxBuf, chapters: &[Chapter]) {
     b.end(m);
 }
 
+/// One box header at `at` in `data`: (kind, header length, box length). A size of 0 runs to the end
+/// of `data`; a size of 1 reads the 64-bit length that follows the kind.
+fn box_at(data: &[u8], at: usize) -> Result<([u8; 4], usize, usize)> {
+    let head = data.get(at..).filter(|h| h.len() >= 8).ok_or(Error::Truncated("box header"))?;
+    let size = u32::from_be_bytes([head[0], head[1], head[2], head[3]]);
+    let kind = [head[4], head[5], head[6], head[7]];
+    let (header, total) = match size {
+        0 => (8, head.len()),
+        1 => {
+            let big = head.get(8..16).ok_or(Error::Truncated("box large size"))?;
+            let n = u64::from_be_bytes([big[0], big[1], big[2], big[3], big[4], big[5], big[6], big[7]]);
+            (16, usize::try_from(n).map_err(|_| Error::TooLarge("box"))?)
+        }
+        n => (8, n as usize),
+    };
+    if total < header || total > head.len() {
+        return Err(Error::Invalid(format!("box `{}` has a length of {total} bytes inside {} bytes", String::from_utf8_lossy(&kind), head.len())));
+    }
+    Ok((kind, header, total))
+}
+
+/// The chapters of a finished progressive file replaced (CFA4-LOSSLESS-MEDIA-TOOLS-001 K14): the
+/// `chpl` box in `moov/udta` is dropped and, when `chapters` is not empty, a new one is written;
+/// every other byte is kept. `moov` must be the last box of the file (what [`Mp4Writer::finish`]
+/// writes), so no media offset moves; a file with `moov` in front of `mdat` is refused.
+pub fn replace_chapters(file: &[u8], chapters: &[Chapter]) -> Result<Vec<u8>> {
+    let mut at = 0usize;
+    let mut moov: Option<(usize, usize, usize)> = None;
+    while at < file.len() {
+        let (kind, header, total) = box_at(file, at)?;
+        if &kind == b"moov" {
+            if moov.is_some() {
+                return Err(Error::Invalid("more than one moov box".into()));
+            }
+            moov = Some((at, header, total));
+        } else if moov.is_some() {
+            return Err(Error::Unsupported("chapters can only be replaced in a file whose moov box is last".into()));
+        }
+        at = at.checked_add(total).ok_or(Error::TooLarge("file"))?;
+    }
+    let (moov_at, moov_header, moov_total) = moov.ok_or(Error::NoMoov)?;
+    let body = file.get(moov_at + moov_header..moov_at + moov_total).ok_or(Error::Truncated("moov"))?;
+    // the moov children, with the udta found and its chpl taken out
+    let mut kept: Vec<u8> = Vec::with_capacity(body.len() + 64);
+    let mut udta_children: Vec<u8> = Vec::new();
+    let mut saw_udta = false;
+    let mut at = 0usize;
+    while at < body.len() {
+        let (kind, header, total) = box_at(body, at)?;
+        let whole = body.get(at..at + total).ok_or(Error::Truncated("moov child"))?;
+        if &kind == b"udta" && !saw_udta {
+            saw_udta = true;
+            let inner = whole.get(header..).ok_or(Error::Truncated("udta"))?;
+            let mut i = 0usize;
+            while i < inner.len() {
+                let (k, _, t) = box_at(inner, i)?;
+                if &k != b"chpl" {
+                    udta_children.extend_from_slice(inner.get(i..i + t).ok_or(Error::Truncated("udta child"))?);
+                }
+                i += t;
+            }
+        } else {
+            kept.extend_from_slice(whole);
+        }
+        at += total;
+    }
+    let mut chpl = BoxBuf::new();
+    write_chpl(&mut chpl, chapters);
+    udta_children.extend_from_slice(&chpl.buf);
+    if !udta_children.is_empty() {
+        let mut u = BoxBuf::new();
+        u.leaf(b"udta", &udta_children);
+        kept.extend_from_slice(&u.buf);
+    }
+    let mut m = BoxBuf::new();
+    if u32::try_from(kept.len() + 8).is_err() {
+        return Err(Error::TooLarge("moov"));
+    }
+    m.leaf(b"moov", &kept);
+    let mut out = Vec::with_capacity(moov_at + m.buf.len());
+    out.extend_from_slice(file.get(..moov_at).ok_or(Error::Truncated("file"))?);
+    out.extend_from_slice(&m.buf);
+    Ok(out)
+}
+
 fn validate_track(cfg: &TrackConfig) -> Result<Option<u32>> {
     if cfg.timescale == 0 {
         return Err(Error::Mux("timescale must be non-zero".into()));

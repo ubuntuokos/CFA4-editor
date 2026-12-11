@@ -5073,6 +5073,7 @@
 	Hardware decode	Décodage matériel
 	Hardware decoder: {name}	Décodeur matériel : {name}
 	Hardware only	Matériel uniquement
+	FFmpeg backend	Moteur FFmpeg
 	Local AI	IA locale
 	Local AI (speech, voices)	IA locale (parole, voix)
 	Media & Playback	Médias et lecture
@@ -5176,6 +5177,40 @@
 	{n} regions removed	{n} régions supprimées
 	{n} silent regions, {s} s in all	{n} régions silencieuses, {s} s au total
 	{n}: {start} s, {dur} s long	{n} : {start} s, {dur} s de long
+	(only the first ones are listed)	(seuls les premiers sont affichés)
+	Add as Segments	Ajouter comme segments
+	Analyzing… {percent}%	Analyse… {percent} %
+	Black level (%):	Niveau de noir (%) :
+	Black pictures	Images noires
+	Black share of the picture (%):	Part de noir de l’image (%) :
+	Check at least one segment.	Cochez au moins un segment.
+	Find Segments	Trouver des segments
+	Find Segments…	Trouver des segments…
+	First frame	Première image
+	Last frame	Dernière image
+	Make Subclips	Créer des sous-clips
+	Marked range	Plage marquée
+	Range:	Plage :
+	Row {n}: the first and last frame must be whole numbers	Ligne {n} : la première et la dernière image doivent être des nombres entiers
+	Scene changes	Changements de scène
+	Segment	Segment
+	Segment {n}: {why}	Segment {n} : {why}
+	Segments (range markers)	Segments (marqueurs de plage)
+	Shortest black (s):	Noir le plus court (s) :
+	Shortest shot (frames):	Plan le plus court (images) :
+	Shortest silence (s):	Silence le plus court (s) :
+	Silence below (dBFS):	Silence sous (dBFS) :
+	The analysis stopped.	L’analyse s’est arrêtée.
+	The engine did not start the analysis.	Le moteur n’a pas lancé l’analyse.
+	This clip has no segments: add range markers in the Source monitor first.	Ce clip n’a aucun segment : ajoutez d’abord des marqueurs de plage dans le moniteur source.
+	To Timeline	Vers la timeline
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} fichiers : {copied} images copiées, {reencoded} images réencodées
+	{count} segments added to the clip	Segments ajoutés au clip : {count}
+	{count} segments found	Segments trouvés : {count}
+	{count} segments placed on the timeline	Segments placés sur la timeline : {count}
+	{count} segments written and verified	Segments écrits et vérifiés : {count}
+	{count} subclips made from the segments	Sous-clips créés à partir des segments : {count}
+	{name} ({frames} frames)	{name} ({frames} images)
 	Difference Matte	Masque de différence
 	Clean Plate	Plan propre
 	DSD (DSF)	DSD (DSF)
@@ -5800,6 +5835,10 @@
 	No effect under the pointer	Aucun effet sous le pointeur
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Aucun élément de projet sous le pointeur
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Aucun effet appliqué sous le pointeur
+	Toggle Effect	Activer/désactiver l'effet
 # F10-C18c: character animation
 	Animate	Animer
 	Backward	En arrière
@@ -5830,3 +5869,7 @@
 	No quick clip yet	Pas encore de clip rapide
 	Move the playhead over a clip to cut it	Placez la tête de lecture sur un clip pour le couper
 	Some files were not imported: {errors}	Certains fichiers n'ont pas été importés : {errors}
+	Export Segments as EDL…	Exporter les segments en EDL…
+	Import EDL as Segments…	Importer un EDL comme segments…
+	Import Markers from CSV…	Importer des marqueurs depuis un CSV…
+	Segments to Subclips	Segments en sous-clips

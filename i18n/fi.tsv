@@ -5070,6 +5070,7 @@ export.summary	Low	matala
 	Hardware decode	Laitteistopurku
 	Hardware decoder: {name}	Laitteistopurkain: {name}
 	Hardware only	Vain laitteisto
+	FFmpeg backend	FFmpeg-taustaosa
 	Local AI	Paikallinen tekoäly
 	Local AI (speech, voices)	Paikallinen tekoäly (puhe, äänet)
 	Media & Playback	Media ja toisto
@@ -5173,6 +5174,40 @@ export.summary	Low	matala
 	{n} regions removed	{n} aluetta poistettu
 	{n} silent regions, {s} s in all	{n} hiljaista aluetta, yhteensä {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pituus {dur} s
+	(only the first ones are listed)	(vain ensimmäiset näytetään)
+	Add as Segments	Lisää segmentteinä
+	Analyzing… {percent}%	Analysoidaan… {percent} %
+	Black level (%):	Mustan taso (%):
+	Black pictures	Mustat kuvat
+	Black share of the picture (%):	Mustan osuus kuvasta (%):
+	Check at least one segment.	Valitse vähintään yksi segmentti.
+	Find Segments	Etsi segmenttejä
+	Find Segments…	Etsi segmenttejä…
+	First frame	Ensimmäinen ruutu
+	Last frame	Viimeinen ruutu
+	Make Subclips	Luo aliklippejä
+	Marked range	Merkitty alue
+	Range:	Alue:
+	Row {n}: the first and last frame must be whole numbers	Rivi {n}: ensimmäisen ja viimeisen ruudun on oltava kokonaislukuja
+	Scene changes	Kohtauksenvaihdot
+	Segment	Segmentti
+	Segment {n}: {why}	Segmentti {n}: {why}
+	Segments (range markers)	Segmentit (aluemerkit)
+	Shortest black (s):	Lyhin musta (s):
+	Shortest shot (frames):	Lyhin otos (ruutua):
+	Shortest silence (s):	Lyhin hiljaisuus (s):
+	Silence below (dBFS):	Hiljaisuus alle (dBFS):
+	The analysis stopped.	Analyysi pysähtyi.
+	The engine did not start the analysis.	Moottori ei käynnistänyt analyysia.
+	This clip has no segments: add range markers in the Source monitor first.	Tässä klipissä ei ole segmenttejä: lisää ensin aluemerkkejä lähdenäytössä.
+	To Timeline	Aikajanalle
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} tiedostoa: {copied} ruutua kopioitu, {reencoded} ruutua koodattu uudelleen
+	{count} segments added to the clip	Segmenttejä lisätty klippiin: {count}
+	{count} segments found	Löydettyjä segmenttejä: {count}
+	{count} segments placed on the timeline	Segmenttejä sijoitettu aikajanalle: {count}
+	{count} segments written and verified	Segmenttejä kirjoitettu ja tarkistettu: {count}
+	{count} subclips made from the segments	Aliklippejä luotu segmenteistä: {count}
+	{name} ({frames} frames)	{name} ({frames} ruutua)
 	Difference Matte	Erotusmaski
 	Clean Plate	Puhdas tausta
 	DSD (DSF)	DSD (DSF)
@@ -5797,6 +5832,10 @@ export.summary	Low	matala
 	No effect under the pointer	Osoittimen alla ei ole tehostetta
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Osoittimen alla ei ole projektin kohdetta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Osoittimen alla ei ole käytettyä tehostetta
+	Toggle Effect	Kytke tehoste päälle/pois
 # F10-C18c: character animation
 	Animate	Animoi
 	Backward	Taaksepäin
@@ -5827,3 +5866,7 @@ export.summary	Low	matala
 	No quick clip yet	Ei vielä pikaleikettä
 	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
 	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}
+	Export Segments as EDL…	Vie segmentit EDL-tiedostona…
+	Import EDL as Segments…	Tuo EDL segmentteinä…
+	Import Markers from CSV…	Tuo merkit CSV-tiedostosta…
+	Segments to Subclips	Segmentit alaleikkeiksi

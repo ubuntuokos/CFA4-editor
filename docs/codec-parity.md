@@ -123,6 +123,10 @@ fidelity and the remaining work.
 | IAB (SMPTE ST 2098-2) | audio | `crates/iab` | own | yes: decode and render | yes: IAB track in DCP exports |
 | Auro-3D | audio | `crates/auro` | ported | yes: side channel in 24-bit PCM | no |
 | WMA | audio | — | none | no | no |
+| Rhetorex ADPCM | audio | — | FFmpeg backend | through the FFmpeg backend: mono, in WAV files (tag 0x0100) | no |
+| ADPCM IMA Citrix | audio | — | FFmpeg backend | through the FFmpeg backend: in WAV files (tag 0x0400); FFmpeg's decoder still refuses them (it wants a channel layout the WAV reader does not set) | no |
+| Infinity IMM6 | video | — | FFmpeg backend | through the FFmpeg backend: CCTV video, in MVR files | no |
+| Infinity MVR (container) | video | — | FFmpeg backend | through the FFmpeg backend: CCTV recordings (.mvr), with IMM6 / IMM5 video | no |
 <!-- END GENERATED: cfa4-cli codecs --markdown -->
 
 ## Video
@@ -259,6 +263,7 @@ fidelity and the remaining work.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-08 | minor | Catalog rows for formats only the FFmpeg backend decodes: Rhetorex ADPCM, ADPCM IMA Citrix, Infinity IMM6, Infinity MVR (FFmpeg upgrade plan, part F2i; codec backlog: FFmpeg only) |
 | 2026-12-06 | minor | Microsoft MPEG-4 v1 and v2 decode (`cfa4-msmpeg4`, codec backlog CB-M.9) |
 | 2026-11-21 | minor | QCELP decode and QCP files (`cfa4-qcelp`, codec backlog CB-38.2) |
 | 2026-11-29 | minor | DSD import (`.dsf`, `.dff`) and DSD (DSF) export (`cfa4-dsd`, FFmpeg 9.1 part F2h-2) |

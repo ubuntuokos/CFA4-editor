@@ -17,26 +17,41 @@ import re
 import time
 from typing import Any
 
-from PySide6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QObject, QPoint, QPointF, QRect, Qt
+from PySide6.QtCore import (
+    QEvent,
+    QItemSelection,
+    QItemSelectionModel,
+    QModelIndex,
+    QObject,
+    QPoint,
+    QPointF,
+    QRect,
+    QRectF,
+    Qt,
+)
 from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPen, QWheelEvent
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSpinBox,
     QApplication,
     QDialog,
+    QHeaderView,
     QLineEdit,
+    QListView,
     QListWidget,
     QMenu,
     QPlainTextEdit,
     QScrollArea,
     QScrollBar,
     QSplitterHandle,
+    QTableWidget,
     QTextEdit,
+    QTreeView,
     QTreeWidget,
     QWidget,
 )
 
-from .i18n import N_, tr
+from .i18n import N_, TR, tr
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -47,7 +62,74 @@ HUD_ERRORS = (
     N_("No effect under the pointer"),
     # MG10 [DÖNTÉS 8, t163u]: a bound source.open and no project item under the pointer
     N_("No project item under the pointer"),
+    # MG11 [DÖNTÉS 4, 5] (István, 2026-12-10): a bound effects.toggleEnabled and no applied effect under
+    # the pointer (or the header is stale)
+    N_("No applied effect under the pointer"),
 )
+
+
+# Engine values the user reads (a direction, a role, a warning…) are English words the engine
+# sends. They are translated through the catalog's contextual rows ("gesture.<group>" ▸ the exact
+# value), so a plain English source such as "left" or "hold" is not shared with other panels, and a
+# value without a row shows unchanged.
+def gesture_word(group: str, value: str) -> str:
+    """``value`` of ``group`` (direction, role, hand, activation, combo, button, state) in the language."""
+    return TR.tr_ctx(f"gesture.{group}", value)
+
+
+_BUTTON_LEARNED = re.compile(r"learned button (?P<n>\d+)")
+
+
+def button_label(label: str) -> str:
+    """The engine's name of a button ("left button", "learned button 2"); a name the user typed stays."""
+    learned = _BUTTON_LEARNED.fullmatch(label)
+    if learned is not None:
+        return gesture_word("button", "learned button {n}").replace("{n}", learned.group("n"))
+    return gesture_word("button", label)
+
+
+# Warnings the engine writes as English sentences (combination conflicts V-12 and V-14, profile
+# warnings). ``{name}`` is a value the engine filled in; the same template is the catalog source.
+_WARNING_TEMPLATES = (
+    "V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button",
+    "V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window",
+    "V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel",
+    "a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI",
+    "V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker",
+    "assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command",
+    "gesture template {id} is disabled: more than {n} points",
+)
+_PLACEHOLDER = re.compile(r"\{(\w+)\}")
+
+
+def _template_pattern(template: str) -> re.Pattern[str]:
+    out: list[str] = []
+    last = 0
+    for m in _PLACEHOLDER.finditer(template):
+        out.append(re.escape(template[last : m.start()]))
+        out.append(f"(?P<{m.group(1)}>.*)")
+        last = m.end()
+    out.append(re.escape(template[last:]))
+    return re.compile("".join(out), re.DOTALL)
+
+
+_WARNING_PATTERNS = tuple((_template_pattern(t), t) for t in _WARNING_TEMPLATES)
+
+
+def warning_text(text: str) -> str:
+    """An engine warning in the language: its template translated, the filled-in values put back."""
+    for pattern, template in _WARNING_PATTERNS:
+        m = pattern.fullmatch(text)
+        if m is None:
+            continue
+        out = gesture_word("warning", template)
+        if out == template:
+            return text
+        for name, value in m.groupdict().items():
+            # a phrase the engine chose (what the wheel does) has its own row
+            out = out.replace("{" + name + "}", gesture_word("warning", value) if name == "use" else value)
+        return out
+    return gesture_word("warning", text)
 
 
 def qt_int(value: object) -> int:
@@ -62,8 +144,9 @@ _MODIFIER_BITS = (
     (Qt.KeyboardModifier.AltModifier, 4),
     (Qt.KeyboardModifier.MetaModifier, 8),
 )
-# MG5 area selection: the Media Browser views only (plan §13). The VFX catalog, the Effect
-# library and the Project list come later.
+# MG5 area selection: the Media Browser views (plan §13). MG11 [DÖNTÉS 7] adds the Project panel's
+# List and Icon views (_PROJECT_AREA_VIEWS, on the panel and on a bin tab or window); the Effects tree,
+# the Effect library and the timeline take no area ([DÖNTÉS 9]).
 _AREA_VIEWS = ("mediaBrowser.list", "mediaBrowser.thumbnails")
 _PATH_ROLE = qt_int(Qt.ItemDataRole.UserRole)
 _ENTRY_ROLE = _PATH_ROLE + 1
@@ -78,6 +161,17 @@ _EFFECT_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 # panels/project.py keeps an item's id in ITEM_ROLE (Qt.UserRole; a bin row has BIN_ROLE instead).
 _PROJECT_VIEW = re.compile(r"(?:project|projectBin\.\d+)\.(tree|list|icons|freeform|freeformScroll)")
 _PROJECT_ITEM_ROLE = _PATH_ROLE
+# MG11 [DÖNTÉS 7]: the Project views an area selection walks through their selection model.
+_PROJECT_AREA_VIEWS = ("tree", "list", "icons")
+# MG11 [DÖNTÉS 8]: the Freeform canvas (or its scroll area) applies an area to its own selection.
+_FREEFORM_VIEWS = ("freeform", "freeformScroll")
+# MG11 [DÖNTÉS 10, 11]: the Text panel's lists (panels/text.py ID_ROLE = Qt.UserRole): a Captions
+# cell holds the caption id, a Graphics cell (clip, layer); the Transcript has no ids.
+_TEXT_ID_ROLE = _PATH_ROLE
+_TEXT_LISTS = ("text.captions.list", "text.graphics.list")
+# MG11 [DÖNTÉS 4]: an Effect Controls effect header (panels/effect_controls.py EffectHeader), named
+# `effectControls.<index>` (the linked audio clip's `effectControls.audio.<index>`); its buttons too.
+_EFFECT_HEADER = re.compile(r"effectControls(?:\.audio)?\.\d+")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -143,7 +237,7 @@ class GestureHud(QWidget):
 
 
 def _panel_widget(name: str) -> bool:
-    if _project_widget(name):
+    if _project_widget(name) or _text_widget(name):
         return True
     return name.startswith(("timeline.", "mediaBrowser.", "panel.menu.Timeline", "panel.menu.MediaBrowser")) or name in {
         "panel.Timeline",
@@ -159,6 +253,12 @@ def _project_widget(name: str) -> bool:
     (gesture_ui.rs module_of: `panel.Project`, `project.*`, `projectBin.*`); `panel.ProjectNotes`
     is not."""
     return name == "panel.Project" or name.startswith(("project.", "projectBin."))
+
+
+def _text_widget(name: str) -> bool:
+    """MG11 [DÖNTÉS 12] (István, 2026-12-10): the Text panel and its tabs, lists and fields are the
+    Text context (gesture_ui.rs module_of: `panel.Text`, `text.*`); `panel.TextToSpeech` is not."""
+    return name == "panel.Text" or name.startswith("text.")
 
 
 def _widget_name(watched: QObject) -> str:
@@ -201,11 +301,71 @@ def _views(watched: QObject) -> list[QWidget]:
     return chain
 
 
-def _area_view(watched: QObject) -> QAbstractItemView | None:
+def _project_area_view(name: str) -> bool:
+    """MG11 [DÖNTÉS 7]: the Project panel's List (`project.tree` / `projectBin.<k>.list`) and Icon
+    (`….icons`) views take an area selection; the Freeform canvas is not an item view."""
+    match = _PROJECT_VIEW.fullmatch(name)
+    return match is not None and match.group(1) in _PROJECT_AREA_VIEWS
+
+
+def _media_view(watched: QObject) -> QAbstractItemView | None:
+    """The Media Browser list or thumbnail view under the pointer (MG5): an area view, and its rows
+    are `mediaAsset` targets."""
     for widget in _views(watched):
         if isinstance(widget, QAbstractItemView) and widget.objectName() in _AREA_VIEWS:
             return widget
     return None
+
+
+def _freeform_canvas(widget: QWidget) -> QWidget | None:
+    """MG11 [DÖNTÉS 8]: the Project Freeform canvas for a stroke over the canvas or its scroll area
+    (`….freeform` / `….freeformScroll`), when it takes an area selection (`select_area`)."""
+    match = _PROJECT_VIEW.fullmatch(widget.objectName())
+    if match is None or match.group(1) not in _FREEFORM_VIEWS:
+        return None
+    canvas = widget.widget() if isinstance(widget, QScrollArea) else widget
+    return canvas if canvas is not None and callable(getattr(canvas, "select_area", None)) else None
+
+
+def _area_view(watched: QObject) -> QWidget | None:
+    """The view an area selection goes to: a Media Browser view (MG5), a Project List or Icon view
+    (MG11 F1) or the Project Freeform canvas (MG11 F2)."""
+    for widget in _views(watched):
+        if isinstance(widget, QAbstractItemView) and (
+            widget.objectName() in _AREA_VIEWS or _project_area_view(widget.objectName())
+        ):
+            return widget
+        canvas = _freeform_canvas(widget)
+        if canvas is not None:
+            return canvas
+    return None
+
+
+def _area_rows(view: QAbstractItemView) -> list[QModelIndex]:
+    """The rows an area selection can take. The Media Browser views: the top-level rows (MG5).
+    The Project views (MG11 [DÖNTÉS 7]): every shown row, the ones under an expanded bin included,
+    but only items: a bin row is never taken (the panel's `project.select` carries items, and a
+    selected bin is the panel's `selected_bin` state)."""
+    model = view.model()
+    if model is None:
+        return []
+    if not _project_area_view(view.objectName()):
+        return [model.index(row, 0) for row in range(model.rowCount())]
+    rows: list[QModelIndex] = []
+    pending = [QModelIndex()]
+    while pending:
+        parent = pending.pop()
+        for row in range(model.rowCount(parent)):
+            if isinstance(view, (QTreeView, QListView)) and (
+                view.isRowHidden(row, parent) if isinstance(view, QTreeView) else view.isRowHidden(row)
+            ):
+                continue
+            index = model.index(row, 0, parent)
+            if _ident(index.data(_PROJECT_ITEM_ROLE)) is not None:
+                rows.append(index)
+            if isinstance(view, QTreeView) and view.isExpanded(index):
+                pending.append(index)
+    return rows
 
 
 def _ident(value: object) -> int | None:
@@ -321,13 +481,44 @@ def _project_item(widget: QWidget, kind: str, global_pos: QPoint) -> dict[str, A
     return {"kind": "projectItem", "item": item} if item is not None else None
 
 
+def _applied_effect(header: QWidget) -> dict[str, Any] | None:
+    """MG11 [DÖNTÉS 4] (István, 2026-12-10): the effect an Effect Controls header shows, as an
+    `appliedEffect` target: its clip, its index on the clip and its effect id (the engine's guard
+    against a header that went stale). The whole row is the target, its "fx", twirl and reset
+    buttons too (a gesture starts with a side button; their left click stays the panel's). An
+    intrinsic effect (Motion, Opacity …) is a target as well: the engine switches it as its "fx"
+    switch does."""
+    clip = _u64(getattr(header, "clip", None))
+    index = getattr(header, "index", None)
+    index = index if isinstance(index, int) and not isinstance(index, bool) and 0 <= index <= 4096 else None
+    effect = getattr(header, "effect_id", None)
+    if clip is None or index is None or not isinstance(effect, str) or _EFFECT_ID.fullmatch(effect) is None:
+        return None
+    return {"kind": "appliedEffect", "clip": clip, "index": index, "effect": effect}
+
+
+def _text_row(table: QTableWidget, global_pos: QPoint) -> dict[str, Any] | None:
+    """MG11 [DÖNTÉS 10, 11]: the row under the pointer in the Text panel's Captions list (a
+    `caption` target) or Graphics list (the row's clip as a `timelineClip` target; the layer does not
+    count). The header and empty space are no target; the engine checks that the object exists."""
+    cell = table.itemAt(table.viewport().mapFromGlobal(global_pos))
+    value = cell.data(_TEXT_ID_ROLE) if cell is not None else None
+    if table.objectName() == "text.captions.list":
+        caption = _u64(value)
+        return {"kind": "caption", "caption": caption} if caption is not None else None
+    clip = _u64(value[0]) if isinstance(value, (tuple, list)) and len(value) == 2 else None
+    return {"kind": "timelineClip", "clip": clip} if clip is not None else None
+
+
 def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     """The object under the pointer (plan §12): a Media Browser file, a Timeline clip, and since MG8
     a keyframe: an Effect Controls key, a track automation key or a clip's Volume key. Since MG9 a
     caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
     Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
-    Freeform view. Only ids go to the engine; it finds the times in the project (GDR-24)."""
-    view = _area_view(watched)
+    Freeform view; since MG11 a Text panel Captions row (caption) or Graphics row (its clip) and an
+    Effect Controls effect header (appliedEffect). Only
+    ids go to the engine; it finds the times in the project (GDR-24)."""
+    view = _media_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
         path = index.data(_PATH_ROLE) if index.isValid() else None
@@ -336,12 +527,19 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
         if isinstance(path, str) and path and not is_dir:
             return {"kind": "mediaAsset", "path": path}
         return None
+    header = False
     for widget in _views(watched):
+        header = header or isinstance(widget, QHeaderView)
+        if widget.objectName() in _TEXT_LISTS and isinstance(widget, QTableWidget):
+            # a list's header row is no target (MG11 [DÖNTÉS 10])
+            return None if header else _text_row(widget, global_pos)
         if widget.objectName() == "effects.tree" and isinstance(widget, QTreeWidget):
             return _effects_row(widget, global_pos)
         project_view = _PROJECT_VIEW.fullmatch(widget.objectName())
         if project_view is not None:
             return _project_item(widget, project_view.group(1), global_pos)
+        if _EFFECT_HEADER.fullmatch(widget.objectName()) and hasattr(widget, "effect_id"):
+            return _applied_effect(widget)
         if widget.objectName() == "effectControls.lane":
             return _lane_key(widget, widget.mapFromGlobal(global_pos))
         hit = getattr(widget, "hit", None)
@@ -366,9 +564,18 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     return None
 
 
+def apply_freeform_area(canvas: QWidget, start: QPoint, end: QPoint, op: str) -> None:
+    """MG11 [DÖNTÉS 8]: the rectangle in the canvas's coordinates to its own selection (the
+    marquee's card rule; one ``project.select``)."""
+    select_area = getattr(canvas, "select_area", None)
+    if callable(select_area):
+        select_area(QRectF(QPointF(canvas.mapFromGlobal(start)), QPointF(canvas.mapFromGlobal(end))), op)
+
+
 def apply_area(view: QAbstractItemView, start: QPoint, end: QPoint, op: str) -> None:
     """Select the rows under the rectangle through the view's own selection model, so the
-    panel's selection logic (and its ``mediaBrowser.select``) runs as for a rubber band."""
+    panel's selection logic (its ``mediaBrowser.select`` / ``project.select``) runs as for a rubber
+    band, once for the whole rectangle."""
     model = view.model()
     selection_model = view.selectionModel()
     if model is None or selection_model is None:
@@ -376,8 +583,7 @@ def apply_area(view: QAbstractItemView, start: QPoint, end: QPoint, op: str) -> 
     viewport = view.viewport()
     rect = QRect(viewport.mapFromGlobal(start), viewport.mapFromGlobal(end)).normalized()
     selection = QItemSelection()
-    for row in range(model.rowCount()):
-        index = model.index(row, 0)
+    for index in _area_rows(view):
         if view.visualRect(index).intersects(rect):
             selection.select(index, index)
     flags = {
@@ -396,7 +602,7 @@ def _lines(frame: dict[str, Any]) -> list[str]:
         lines.append(tr("Cancelled"))
     direction = frame.get("direction")
     if isinstance(direction, str) and direction:
-        lines.append(direction)
+        lines.append(gesture_word("direction", direction))
     hint = frame.get("hint")
     if isinstance(hint, str) and hint:
         lines.append(hint)
@@ -417,11 +623,13 @@ class GestureLayer(QObject):
         super().__init__(window)
         self._window = window
         self._engine = engine
+        self._labels: dict[str, str] = {}
+        self._labels_language = ""
         self._hud = GestureHud(window)
         self._armed = False
         self._down: set[int] = set()
         self._claims: set[int] = set()
-        self._area: tuple[QAbstractItemView, QPoint] | None = None
+        self._area: tuple[QWidget, QPoint] | None = None
         self._release_at = QPoint()
         # MG5 §2.10 exception (István, 2026-12-01; V-12): GUI buttons in window combinations.
         self._probe_codes: set[int] = set()
@@ -453,7 +661,28 @@ class GestureLayer(QObject):
         self._engine.execute("surface.gesture.inspect", {}, on_reply=self._inspected, on_error=lambda _m: None)
 
     def show_frame(self, frame: dict[str, Any] | None) -> None:
-        self._hud.set_frame(frame)
+        self._hud.set_frame(self._named(frame))
+
+    def _command_labels(self) -> dict[str, str]:
+        """Command id → its translated name, from the window's own command list (the one the
+        Control Surfaces page offers); kept until the language changes."""
+        if self._labels_language != TR.language:
+            source = getattr(self._window, "surface_commands", None)
+            try:
+                rows = source() if callable(source) else []
+            except Exception:  # a window still being built: the ids show
+                rows = []
+            self._labels = {str(row[0]): str(row[1]) for row in rows if isinstance(row, (tuple, list)) and len(row) >= 2}
+            self._labels_language = TR.language if self._labels else ""
+        return self._labels
+
+    def _named(self, frame: dict[str, Any] | None) -> dict[str, Any] | None:
+        """The frame with the action hint shown as the command's name, not its id."""
+        hint = frame.get("hint") if isinstance(frame, dict) else None
+        if not isinstance(frame, dict) or not isinstance(hint, str) or not hint:
+            return frame
+        label = self._command_labels().get(hint)
+        return {**frame, "hint": label} if label else frame
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         # Qt can deliver this while the object is being constructed or destroyed.
@@ -776,6 +1005,10 @@ class GestureLayer(QObject):
             if isinstance(area, dict) and self._area is not None:
                 view, start = self._area
                 self._area = None
-                apply_area(view, start, self._release_at, str(area.get("op") or ""))
+                op = str(area.get("op") or "")
+                if isinstance(view, QAbstractItemView):
+                    apply_area(view, start, self._release_at, op)
+                else:
+                    apply_freeform_area(view, start, self._release_at, op)
             frame = state.get("hudFrame")
             self.show_frame(frame if isinstance(frame, dict) else None)

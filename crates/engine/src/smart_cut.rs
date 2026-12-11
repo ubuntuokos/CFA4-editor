@@ -201,6 +201,30 @@ pub(crate) fn with_streams(s: &Session, path: &str, mut analysis: Value) -> Valu
     analysis
 }
 
+/// The chapters of the cut (Media Cutter K14): those of the source that start inside the cut,
+/// moved so the cut's first frame is time 0. A chapter that starts before the cut is not carried.
+pub(crate) fn cut_chapters(s: &Session, path: &str, src: &Source, plan: &SmartCutPlan) -> Vec<cfa4_isobmff::Chapter> {
+    let reader: Option<cfa4_media::SharedReader> = match s.services.reader(path) {
+        Some(r) => r.ok(),
+        None => s.services.read_file(path).ok().map(|b| std::sync::Arc::new(cfa4_media::reader::MemReader(b.into())) as cfa4_media::SharedReader),
+    };
+    let Some(Ok(list)) = reader.as_deref().and_then(cfa4_codecs::streams::stream_list) else { return Vec::new() };
+    let Some(first) = plan.plan.segments.first() else { return Vec::new() };
+    let (Some(from), Some(len)) = (first.source_in.to_tick(), plan.plan.expected_duration.to_tick()) else { return Vec::new() };
+    let to = Tick(from.0.saturating_add(len.0));
+    list.chapters
+        .iter()
+        .filter_map(|c| {
+            let at = src.stream_time(c.start)?;
+            if at < from || at >= to {
+                return None;
+            }
+            let hundred_ns = (i128::from(at.0 - from.0) * 10_000_000) / 254_016_000_000;
+            Some(cfa4_isobmff::Chapter { start_100ns: u64::try_from(hundred_ns).ok()?, title: c.title.clone() })
+        })
+        .collect()
+}
+
 fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.analyze";
     let (path, view) = source_p(s, p, cmd)?;
@@ -368,6 +392,14 @@ fn audio_json(audio: &Option<(CutInterval, AudioPlan)>) -> Value {
 }
 
 fn plan(s: &mut Session, p: &Value) -> Result<Value> {
+    if crate::smart_cut_ranges::has_ranges(p) {
+        return crate::smart_cut_ranges::plan(s, p, plan_single);
+    }
+    plan_single(s, p)
+}
+
+/// `export.plan` of one range (or of the timeline).
+fn plan_single(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.plan";
     if timeline_scope(p, cmd)? {
         return crate::smart_render::plan(s, p);
@@ -390,6 +422,14 @@ fn plan(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn start(s: &mut Session, p: &Value) -> Result<Value> {
+    if crate::smart_cut_ranges::has_ranges(p) {
+        return crate::smart_cut_ranges::start(s, p, plan_single, start_single);
+    }
+    start_single(s, p)
+}
+
+/// `export.start` of one range (or of the timeline).
+fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.start";
     if timeline_scope(p, cmd)? {
         return crate::smart_render::start(s, p);
@@ -404,6 +444,7 @@ fn start(s: &mut Session, p: &Value) -> Result<Value> {
     if output == src.path {
         return Err(bad(cmd, "the output must not be the source file"));
     }
+    crate::smart_cut_ranges::check_overwrite(s, &output, p, cmd)?;
     let reencodes = plan.plan.requires_confirmation();
     if reencodes && !bool_p(p, "confirm").unwrap_or(false) {
         return Err(bad(
@@ -450,11 +491,18 @@ fn start(s: &mut Session, p: &Value) -> Result<Value> {
         }
         _ => bytes,
     };
+    // the source's chapters inside the cut, shifted, in the output's `chpl` box
+    let chapters = cut_chapters(s, &src.path, &src, &plan);
+    let bytes = if chapters.is_empty() {
+        bytes
+    } else {
+        cfa4_isobmff::replace_chapters(&bytes, &chapters).map_err(|e| EngineError::Other(format!("chapters: {e}")))?
+    };
     s.services.write_file(&output, &bytes).map_err(|e| EngineError::Other(format!("{output}: {e}")))?;
     let summary = summary(&plan);
     let mut audio = audio_json(&audio);
     audio["verified"] = json!(audio_reports);
-    Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary, "audio": audio}))
+    Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary, "audio": audio, "chapters": chapters.len()}))
 }
 
 fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run, journal: bool) -> CommandSpec {
@@ -473,14 +521,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.plan",
             "Plan Smart Cut",
-            r#"{"path":str,"in":time,"out":time (exclusive)}|{"item":id,"in":media time?,"out":media time? (default: the marked range)},"mode":"gop-boundary"|"frame-accurate"="gop-boundary","guarantee":"bit-exact"|"compatible"="bit-exact","output":str?,"scope":"source"|"timeline"="source","crf":number=16,"audio":bool=true}; timeline: {"scope":"timeline","sequence":id?,"output":str?,"guarantee":…,"crf":…} → {plan, summary, audio?:{tracks:[{trackId,codec}],dropped:[{trackId,reason}]}, boundaryReencode?:{ready,problem}, timelineRender?:{ready,problem}}"#,
+            r#"{"path":str,"in":time,"out":time (exclusive)}|{"item":id,"in":media time?,"out":media time? (default: the marked range)},"mode":"gop-boundary"|"frame-accurate"="gop-boundary","guarantee":"bit-exact"|"compatible"="bit-exact","output":str?,"scope":"source"|"timeline"="source","crf":number=16,"audio":bool=true}; several ranges: {"path"|"item",…,"ranges":[{"in":time,"out":time,"output":str?,"name":str?}],"output":"pattern with {n} and {name}"?} → {ranges:[plan…], summary (totals), problems:[{range,problem}]}; timeline: {"scope":"timeline","sequence":id?,"output":str?,"guarantee":…,"crf":…} → {plan, summary, audio?:{tracks:[{trackId,codec}],dropped:[{trackId,reason}]}, boundaryReencode?:{ready,problem}, timelineRender?:{ready,problem}}"#,
             plan,
             false,
         ),
         spec(
             "export.start",
             "Run Smart Cut",
-            r#"{"path":str,"in":time,"out":time}|{"item":id,"in":media time?,"out":media time?},"output":str,"mode":…,"guarantee":…,"confirm":bool (required when the plan re-encodes),"crf":number=16,"audio":bool=true}; timeline: {"scope":"timeline","sequence":id?,"output":str,"confirm":bool,…} → {output, bytes, report, verified, audio?:{tracks,dropped,verified:[{trackId,codec,samples,payloadBytes,syncErrorNs}]}}"#,
+            r#"{"path":str,"in":time,"out":time}|{"item":id,"in":media time?,"out":media time?},"output":str,"mode":…,"guarantee":…,"confirm":bool (required when the plan re-encodes),"crf":number=16,"audio":bool=true}; several ranges: {…,"ranges":[{"in","out","output"?,"name"?}],"output":"pattern with {n}"?,"confirm":bool (once for the batch)} → {ranges:[result…], summary, verified}: every range is planned before anything is written; timeline: {"scope":"timeline","sequence":id?,"output":str,"confirm":bool,…} → {output, bytes, report, verified, chapters (the source chapters that start inside the cut, shifted to its start, in the output's `chpl`), audio?:{tracks,dropped,verified:[{trackId,codec,samples,payloadBytes,syncErrorNs}]}}"#,
             start,
             true,
         ),

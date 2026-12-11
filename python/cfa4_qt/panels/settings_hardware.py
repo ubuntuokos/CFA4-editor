@@ -362,7 +362,7 @@ class HardwarePages:
         table = QTableWidget(len(c.rows), 5, box)
         table.setObjectName("settings.codecs.table")
         table.setHorizontalHeaderLabels([tr("Codec"), tr("Decode"), tr("Hardware decode"), tr("Encode"), tr("Notes")])
-        words = {"software": tr("Software"), "hardware": tr("Hardware only"), "none": "—"}
+        words = {"software": tr("Software"), "hardware": tr("Hardware only"), "ffmpeg": tr("FFmpeg backend"), "none": "—"}
         for row, r in enumerate(c.rows):
             cells = [r.codec, words.get(r.decode, r.decode), r.hardware_decode or "—", words.get(r.encode, r.encode), r.decode_note]
             for col_i, text in enumerate(cells):

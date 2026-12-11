@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QImage, QPainter
+from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen
 
 MIN_SIDE = 1
 MAX_SIDE = 1024
@@ -28,12 +28,18 @@ class KeyState(Enum):
     DISABLED = "disabled"
 
 
-_COLOURS: dict[KeyState, tuple[QColor, QColor]] = {
-    # (background, foreground)
-    KeyState.NORMAL: (QColor(32, 34, 38), QColor(235, 237, 240)),
-    KeyState.ACTIVE: (QColor(0, 120, 215), QColor(255, 255, 255)),
-    KeyState.DISABLED: (QColor(20, 21, 23), QColor(110, 113, 118)),
-}
+DISABLED_OPACITY = 0.4
+
+
+@dataclass(frozen=True)
+class KeyStyle:
+    """Colours of a key as ``#rrggbb`` strings. A value that is not a colour falls back to the
+    default. The state is never shown by colour alone: an active key gets an ``accent`` frame, a
+    disabled one a dimmed label and icon."""
+
+    background: str = "#202226"
+    foreground: str = "#ebedf0"
+    accent: str = "#4f9dff"
 
 
 @dataclass(frozen=True)
@@ -43,6 +49,12 @@ class KeySpec:
     label: str = ""
     state: KeyState = KeyState.NORMAL
     icon: QImage | None = None  # an openly licensed or CFA4-own picture (AGENTS.md R4)
+    style: KeyStyle | None = None
+
+
+def _colour(value: object, fallback: str) -> QColor:
+    colour = QColor(value) if isinstance(value, str) else QColor()
+    return colour if colour.isValid() else QColor(fallback)
 
 
 def clamp_side(value: object) -> int:
@@ -57,7 +69,14 @@ def render_key_image(spec: KeySpec, width: int, height: int) -> QImage:
     (each clamped to 1..1024)."""
     w, h = clamp_side(width), clamp_side(height)
     canvas = QImage(w, h, QImage.Format.Format_ARGB32_Premultiplied)
-    background, foreground = _COLOURS.get(spec.state, _COLOURS[KeyState.NORMAL])
+    default = KeyStyle()
+    style = spec.style if isinstance(spec.style, KeyStyle) else default
+    background = _colour(style.background, default.background)
+    foreground = _colour(style.foreground, default.foreground)
+    accent = _colour(style.accent, default.accent)
+    disabled = spec.state is KeyState.DISABLED
+    if disabled:
+        foreground.setAlphaF(DISABLED_OPACITY)
     canvas.fill(background)
     painter = QPainter(canvas)
     try:
@@ -75,7 +94,10 @@ def render_key_image(spec: KeySpec, width: int, height: int) -> QImage:
             icon_area = QRectF(area.x(), area.y(), area.width(), area.height() - text_h)
             side = max(1.0, min(icon_area.width(), icon_area.height()))
             target = QRectF(icon_area.center().x() - side / 2, icon_area.center().y() - side / 2, side, side)
+            if disabled:
+                painter.setOpacity(DISABLED_OPACITY)
             painter.drawImage(target, icon)
+            painter.setOpacity(1.0)
         if label:
             text_area = QRectF(area.x(), area.bottom() - text_h, area.width(), text_h)
             font = QFont()
@@ -88,6 +110,12 @@ def render_key_image(spec: KeySpec, width: int, height: int) -> QImage:
                 int(Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap),
                 label,
             )
+        if spec.state is KeyState.ACTIVE:
+            pen = QPen(accent)
+            pen.setWidth(max(2, min(w, h) // 24))
+            painter.setPen(pen)
+            half = pen.width() / 2
+            painter.drawRect(QRectF(half, half, w - pen.width(), h - pen.width()))
     finally:
         painter.end()
     return canvas.convertToFormat(QImage.Format.Format_RGBA8888)

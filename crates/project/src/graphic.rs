@@ -108,6 +108,8 @@ fn transform() -> Vec<ParamDef> {
         bo("uniform_scale", "Uniform Scale", true, T),
         p("rotation", "Rotation", ParamKind::Angle, ParamValue::Float(0.0), true, T),
         fl("opacity", "Opacity", 100.0, (0.0, 100.0), (0.0, 100.0), "%", T),
+        // F10-C19a: how the layer mixes with the layers below it in the graphic
+        chc("blend", "Blend Mode", crate::effect::BLEND_MODES, 0, T),
     ]
 }
 
@@ -368,6 +370,9 @@ pub struct LayerSpec {
     pub mask: Option<bool>,
     /// Set when the layer is revealed with a wipe (F10-C18b).
     pub reveal: Option<Reveal>,
+    /// Blend mode with the layers below it in the graphic (F10-C19a): index into
+    /// [`crate::effect::BLEND_MODES`], 0 = Normal.
+    pub blend: u32,
 }
 
 fn val(e: &EffectInstance, id: &str, t: Tick) -> ParamValue {
@@ -544,6 +549,10 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 Some(Reveal { kind: k, progress: (ff(e, "reveal_progress", t) / 100.0).clamp(0.0, 1.0), softness: ff(e, "reveal_softness", t).max(0.0) })
             }
             _ => None,
+        },
+        blend: {
+            let b = ch(e, "blend", t);
+            if (b as usize) < crate::effect::BLEND_MODES.len() { b } else { 0 }
         },
     })
 }

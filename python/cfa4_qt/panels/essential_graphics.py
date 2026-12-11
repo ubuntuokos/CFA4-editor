@@ -1004,6 +1004,10 @@ class GraphicEditor(QWidget):
         self.number(tr("Scale"), "scale", 0.5, 0, 100_000, 0, " %")
         self.number(tr("Rotation"), "rotation", 0.5, -36_000, 36_000, 1, " °")
         self.number(tr("Opacity"), "opacity", 0.5, 0, 100, 0, " %")
+        # F10-C19a: mixes with the layers below it in the graphic
+        row = self._row(tr("Blend Mode"))
+        self.choice(row, "blend", [str(x) for x in self.data.get("blendModes") or []], 150)
+        row.addStretch(1)
 
     def _text(self) -> None:
         clip, layer = self.clip, self.layer

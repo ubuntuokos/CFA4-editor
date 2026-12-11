@@ -5,7 +5,7 @@
 # `version` whenever a bound changes: reports record id, version and the file's SHA-256.
 schema = "cfa4-qc-profile/1"
 id = "delivery-web"
-version = 1
+version = 2
 title = "Web delivery"
 description = "Online platforms: full decode, frame count and duration against the render plan, loudness around -14 LUFS, true peak at most -1 dBTP, and a human review."
 human_review = "mandatory"
@@ -63,3 +63,20 @@ accept = { max = 5.0 }
 requirement = "optional"
 pass = { max = 1.0 }
 accept = { max = 5.0 }
+
+# Second opinion: a second media engine reads the file too (NOT_RUN when the build has none).
+# Optional, so a failing cross-check is a WARN and a build without the engine stays complete.
+[checks."crosscheck.streams"]
+requirement = "optional"
+[checks."crosscheck.duration"]
+requirement = "optional"
+# one frame at 23.976 fps is ~41.7 ms
+pass = { min = -42.0, max = 42.0 }
+accept = { min = -84.0, max = 84.0 }
+[checks."crosscheck.frameCount"]
+requirement = "optional"
+pass = { min = 0.0, max = 0.0 }
+[checks."crosscheck.loudness"]
+requirement = "optional"
+pass = { min = -0.1, max = 0.1 }
+accept = { min = -0.5, max = 0.5 }

@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
@@ -1325,7 +1326,7 @@ class PreferencesDialog(QDialog):
             for row in rows or []:
                 if isinstance(row, dict):
                     for warning in row.get("warnings") or []:
-                        lines.append(f"{row.get('device')}: {warning}")
+                        lines.append(f"{row.get('device')}: {warning_text(str(warning))}")
             self.profile_warnings = lines
             self._paint_text("settings.controlSurfaces.warnings.text", "\n".join(lines) if lines else tr("No profile warnings."))
 

@@ -464,14 +464,14 @@ Támogatandó CFA4 objektumok:
 
 - Media Asset
 - Timeline Clip
-- Effect (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az Effects fa effekt- és átmenet-sora `effect` célpont, `effects.apply`; a klipen alkalmazott effekt nem, [DÖNTÉS 6, 8, t159u])
+- Effect (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az Effects fa effekt- és átmenet-sora `effect` célpont, `effects.apply`; a klipen alkalmazott effekt nem, [DÖNTÉS 6, 8, t159u]); MG11: `CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`, jóváhagyva 2026-12-10: a klipen alkalmazott effekt (Effect Controls fejléc) `appliedEffect` célpont, köthető parancs: `effects.toggleEnabled` (V-19); az `effects.remove` nem kap indexet a célpontból, [DÖNTÉS 4–6]
 - Transition (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `transition` célpont, Preview = `playhead.set` az átmenet kezdetére)
-- Title (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: grafikus klip, `timelineClip` célpont, Preview = a klip eleje, [DÖNTÉS 2, 5, t159u])
-- Subtitle (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `caption` célpont, Preview = `playhead.set` a felirat kezdetére)
+- Title (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: grafikus klip, `timelineClip` célpont, Preview = a klip eleje, [DÖNTÉS 2, 5, t159u]); MG11: a Text panel Graphics-listájának sora is `timelineClip` célpont, `Text` kontextus, [DÖNTÉS 11, 12]
+- Subtitle (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: `caption` célpont, Preview = `playhead.set` a felirat kezdetére); MG11: a Text panel Captions-listájának sora is `caption` célpont, `Text` kontextus, [DÖNTÉS 10, 12]
 - Audio Asset (MG9: `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, jóváhagyva 2026-12-07: az idővonalon hangsávi klip, `timelineClip` célpont; a Project panel eleme a Project Object esete, [DÖNTÉS 2, 7, t159u]; a Project panel eleme az MG10-ben `projectItem`)
 - Project Object (MG9 [DÖNTÉS 7, t159u]: nem az MG9-ben, nincs köthető elemfogadó parancs; külön terv (MG10) csak a tulajdonos kérésére); MG10: `CFA4-CONTROL-SURFACE-GESTURE-001-MG10-TERV.md`, jóváhagyva 2026-12-07: a Project panel tétele a három nézetben és a bin-füleken `projectItem` célpont, Open = `source.open` (V-19, a panel ≡ menüje és `Shift+O`), Project kontextus; a bin és a projektet módosító parancsok nem, [DÖNTÉS 1–7, t163u]
 - Keyframe – későbbi fázis (MG8: `CFA4-CONTROL-SURFACE-GESTURE-001-MG8-TERV.md`, jóváhagyva 2026-12-06)
-- VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak)
+- VFX Object – későbbi fázis (MG8 [DÖNTÉS 2, t155u]: a CFA4-VFX-001 VFX-2 után; addig a VFX-effektek az „Effect” objektumhoz tartoznak); MG11 [DÖNTÉS 3]: továbbra is halasztva, a `VfxGraph` (VFX-2) a mainen még nincs
 
 Lehetséges műveletek:
 
@@ -479,7 +479,7 @@ Lehetséges műveletek:
 - Open
 - Import
 - Favorite
-- Details
+- Details (MG11 [DÖNTÉS 13]: nincs célpontot fogadó Details-parancs; külön olvasó audit után)
 - Context-specific action
 
 Destruktív műveletek nem rendelhetők véletlen gesztushoz megerősítés és a meglévő biztonsági mechanizmusok nélkül.
@@ -493,9 +493,9 @@ A natív CFA4 objektumokra alkalmazott area selection.
 Elsődleges célterületek:
 
 - Media Browser grid/list
-- VFX catalog
-- Effect library
-- Project object list
+- VFX catalog (MG11 [DÖNTÉS 9]: nincs önálló VFX-katalógus panel; nem célterület)
+- Effect library (MG11 [DÖNTÉS 9]: az Effects fa és a preset-rács egyes kijelölésű; nem célterület)
+- Project object list (MG11: `CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`, jóváhagyva 2026-12-10: List, Icon és Freeform nézet, csak tételek, bin nem, [DÖNTÉS 7, 8])
 
 Timeline area selection csak külön konfliktusvizsgálat után engedélyezhető.
 

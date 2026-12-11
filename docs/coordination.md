@@ -141,6 +141,12 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     - Amikor a PR-t „Kész”-nek jelölöd, átadod a gazdának. A gazda az első írása (ághoz igazítás,
       ütközésfeloldás) előtt a PR leírásába és egy PR-megjegyzésbe beírja:
       `Gazda átvette: session_<gazda>, ÉÉÉÉ-HH-NN`. Ehhez nem kell külön tulajdonosi jóváhagyás.
+    - Az `Átadva:`, `Gazda átvette:` és `Gazda visszaadta:` sorokban ember vagy más ügynök (R1.9) a
+      `session_<…>` helyén a `Munkamenet:` sorának `<eszköz> – <név>` értékét írja. Az `Átadva:` sorban a
+      régi tulajdonos után a `→` jön, vessző csak az új tulajdonos után áll (például
+      `Átadva: Codex – István → session_<új>, tulajdonosi jóváhagyással, ÉÉÉÉ-HH-NN` és
+      `Átadva: session_<régi> → Codex – István, tulajdonosi jóváhagyással, ÉÉÉÉ-HH-NN`); a gazda-sorokban a
+      név után vessző és a dátum jön.
     - Átvétel után a PR ágára a gazda pushol, te nem. Ha javítást látsz szükségesnek,
       PR-megjegyzésben jelzed.
     - Hibát a gazda nem javít: visszaadja a PR-t (`Gazda visszaadta: session_<fejlesztő>,

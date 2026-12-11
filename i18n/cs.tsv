@@ -5068,6 +5068,7 @@ export.summary	Low	nízká
 	Hardware decode	Hardwarové dekódování
 	Hardware decoder: {name}	Hardwarový dekodér: {name}
 	Hardware only	Pouze hardwarově
+	FFmpeg backend	Podpůrná vrstva FFmpeg
 	Local AI	Místní AI
 	Local AI (speech, voices)	Místní AI (řeč, hlasy)
 	Media & Playback	Média a přehrávání
@@ -5171,6 +5172,40 @@ export.summary	Low	nízká
 	{n} regions removed	Odstraněno oblastí: {n}
 	{n} silent regions, {s} s in all	Tichých oblastí: {n}, celkem {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, délka {dur} s
+	(only the first ones are listed)	(zobrazeno jen prvních)
+	Add as Segments	Přidat jako segmenty
+	Analyzing… {percent}%	Analyzuji… {percent} %
+	Black level (%):	Úroveň černé (%):
+	Black pictures	Černé obrazy
+	Black share of the picture (%):	Podíl černé v obraze (%):
+	Check at least one segment.	Zaškrtněte alespoň jeden segment.
+	Find Segments	Najít segmenty
+	Find Segments…	Najít segmenty…
+	First frame	První políčko
+	Last frame	Poslední políčko
+	Make Subclips	Vytvořit podklipy
+	Marked range	Označený rozsah
+	Range:	Rozsah:
+	Row {n}: the first and last frame must be whole numbers	Řádek {n}: první a poslední políčko musí být celá čísla
+	Scene changes	Střihy scén
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenty (značky rozsahu)
+	Shortest black (s):	Nejkratší černá (s):
+	Shortest shot (frames):	Nejkratší záběr (políčka):
+	Shortest silence (s):	Nejkratší ticho (s):
+	Silence below (dBFS):	Ticho pod (dBFS):
+	The analysis stopped.	Analýza se zastavila.
+	The engine did not start the analysis.	Modul analýzu nespustil.
+	This clip has no segments: add range markers in the Source monitor first.	Tento klip nemá žádné segmenty: nejprve přidejte značky rozsahu ve zdrojovém monitoru.
+	To Timeline	Na časovou osu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Souborů: {count}, zkopírovaných políček: {copied}, překódovaných políček: {reencoded}
+	{count} segments added to the clip	Segmentů přidáno do klipu: {count}
+	{count} segments found	Nalezených segmentů: {count}
+	{count} segments placed on the timeline	Segmentů umístěno na časovou osu: {count}
+	{count} segments written and verified	Segmentů zapsáno a ověřeno: {count}
+	{count} subclips made from the segments	Podklipů vytvořeno ze segmentů: {count}
+	{name} ({frames} frames)	{name} (políček: {frames})
 	Difference Matte	Maska rozdílu
 	Clean Plate	Čistá plata
 	DSD (DSF)	DSD (DSF)
@@ -5795,6 +5830,10 @@ export.summary	Low	nízká
 	No effect under the pointer	Pod ukazatelem není efekt
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Pod ukazatelem není položka projektu
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Pod ukazatelem není použitý efekt
+	Toggle Effect	Přepnout efekt
 # F10-C18c: character animation
 	Animate	Animovat
 	Backward	Pozpátku
@@ -5825,3 +5864,7 @@ export.summary	Low	nízká
 	No quick clip yet	Zatím žádný rychlý klip
 	Move the playhead over a clip to cut it	Pro střih přesuňte přehrávací hlavu nad klip
 	Some files were not imported: {errors}	Některé soubory nebyly importovány: {errors}
+	Export Segments as EDL…	Exportovat segmenty jako EDL…
+	Import EDL as Segments…	Importovat EDL jako segmenty…
+	Import Markers from CSV…	Importovat značky z CSV…
+	Segments to Subclips	Segmenty na podklipy
