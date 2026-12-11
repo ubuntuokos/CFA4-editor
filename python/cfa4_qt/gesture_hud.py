@@ -17,7 +17,17 @@ import re
 import time
 from typing import Any
 
-from PySide6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QObject, QPoint, QPointF, QRect, Qt
+from PySide6.QtCore import (
+    QEvent,
+    QItemSelection,
+    QItemSelectionModel,
+    QModelIndex,
+    QObject,
+    QPoint,
+    QPointF,
+    QRect,
+    Qt,
+)
 from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPen, QWheelEvent
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -25,6 +35,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QLineEdit,
+    QListView,
     QListWidget,
     QMenu,
     QPlainTextEdit,
@@ -32,6 +43,7 @@ from PySide6.QtWidgets import (
     QScrollBar,
     QSplitterHandle,
     QTextEdit,
+    QTreeView,
     QTreeWidget,
     QWidget,
 )
@@ -126,8 +138,9 @@ _MODIFIER_BITS = (
     (Qt.KeyboardModifier.AltModifier, 4),
     (Qt.KeyboardModifier.MetaModifier, 8),
 )
-# MG5 area selection: the Media Browser views only (plan §13). The VFX catalog, the Effect
-# library and the Project list come later.
+# MG5 area selection: the Media Browser views (plan §13). MG11 [DÖNTÉS 7] adds the Project panel's
+# List and Icon views (_PROJECT_AREA_VIEWS, on the panel and on a bin tab or window); the Effects tree,
+# the Effect library and the timeline take no area ([DÖNTÉS 9]).
 _AREA_VIEWS = ("mediaBrowser.list", "mediaBrowser.thumbnails")
 _PATH_ROLE = qt_int(Qt.ItemDataRole.UserRole)
 _ENTRY_ROLE = _PATH_ROLE + 1
@@ -142,6 +155,8 @@ _EFFECT_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 # panels/project.py keeps an item's id in ITEM_ROLE (Qt.UserRole; a bin row has BIN_ROLE instead).
 _PROJECT_VIEW = re.compile(r"(?:project|projectBin\.\d+)\.(tree|list|icons|freeform|freeformScroll)")
 _PROJECT_ITEM_ROLE = _PATH_ROLE
+# MG11 [DÖNTÉS 7]: the Project views an area selection walks through their selection model.
+_PROJECT_AREA_VIEWS = ("tree", "list", "icons")
 
 
 def engine_modifiers(modifiers: object) -> int:
@@ -265,11 +280,56 @@ def _views(watched: QObject) -> list[QWidget]:
     return chain
 
 
-def _area_view(watched: QObject) -> QAbstractItemView | None:
+def _project_area_view(name: str) -> bool:
+    """MG11 [DÖNTÉS 7]: the Project panel's List (`project.tree` / `projectBin.<k>.list`) and Icon
+    (`….icons`) views take an area selection; the Freeform canvas is not an item view."""
+    match = _PROJECT_VIEW.fullmatch(name)
+    return match is not None and match.group(1) in _PROJECT_AREA_VIEWS
+
+
+def _media_view(watched: QObject) -> QAbstractItemView | None:
+    """The Media Browser list or thumbnail view under the pointer (MG5): an area view, and its rows
+    are `mediaAsset` targets."""
     for widget in _views(watched):
         if isinstance(widget, QAbstractItemView) and widget.objectName() in _AREA_VIEWS:
             return widget
     return None
+
+
+def _area_view(watched: QObject) -> QAbstractItemView | None:
+    for widget in _views(watched):
+        if isinstance(widget, QAbstractItemView) and (
+            widget.objectName() in _AREA_VIEWS or _project_area_view(widget.objectName())
+        ):
+            return widget
+    return None
+
+
+def _area_rows(view: QAbstractItemView) -> list[QModelIndex]:
+    """The rows an area selection can take. The Media Browser views: the top-level rows (MG5).
+    The Project views (MG11 [DÖNTÉS 7]): every shown row, the ones under an expanded bin included,
+    but only items: a bin row is never taken (the panel's `project.select` carries items, and a
+    selected bin is the panel's `selected_bin` state)."""
+    model = view.model()
+    if model is None:
+        return []
+    if not _project_area_view(view.objectName()):
+        return [model.index(row, 0) for row in range(model.rowCount())]
+    rows: list[QModelIndex] = []
+    pending = [QModelIndex()]
+    while pending:
+        parent = pending.pop()
+        for row in range(model.rowCount(parent)):
+            if isinstance(view, (QTreeView, QListView)) and (
+                view.isRowHidden(row, parent) if isinstance(view, QTreeView) else view.isRowHidden(row)
+            ):
+                continue
+            index = model.index(row, 0, parent)
+            if _ident(index.data(_PROJECT_ITEM_ROLE)) is not None:
+                rows.append(index)
+            if isinstance(view, QTreeView) and view.isExpanded(index):
+                pending.append(index)
+    return rows
 
 
 def _ident(value: object) -> int | None:
@@ -391,7 +451,7 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
     caption block and a transition on the Timeline (a title and an audio clip stay clips) and an
     Effects tree effect or transition row; since MG10 a Project panel item in its List, Icon or
     Freeform view. Only ids go to the engine; it finds the times in the project (GDR-24)."""
-    view = _area_view(watched)
+    view = _media_view(watched)
     if view is not None:
         index = view.indexAt(view.viewport().mapFromGlobal(global_pos)).siblingAtColumn(0)
         path = index.data(_PATH_ROLE) if index.isValid() else None
@@ -432,7 +492,8 @@ def target_at(watched: QObject, global_pos: QPoint) -> dict[str, Any] | None:
 
 def apply_area(view: QAbstractItemView, start: QPoint, end: QPoint, op: str) -> None:
     """Select the rows under the rectangle through the view's own selection model, so the
-    panel's selection logic (and its ``mediaBrowser.select``) runs as for a rubber band."""
+    panel's selection logic (its ``mediaBrowser.select`` / ``project.select``) runs as for a rubber
+    band, once for the whole rectangle."""
     model = view.model()
     selection_model = view.selectionModel()
     if model is None or selection_model is None:
@@ -440,8 +501,7 @@ def apply_area(view: QAbstractItemView, start: QPoint, end: QPoint, op: str) -> 
     viewport = view.viewport()
     rect = QRect(viewport.mapFromGlobal(start), viewport.mapFromGlobal(end)).normalized()
     selection = QItemSelection()
-    for row in range(model.rowCount()):
-        index = model.index(row, 0)
+    for index in _area_rows(view):
         if view.visualRect(index).intersects(rect):
             selection.select(index, index)
     flags = {
