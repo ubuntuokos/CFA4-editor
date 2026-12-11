@@ -700,7 +700,13 @@ fn apply_transition(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(x) = slot_names.iter().find(|n| !matches!(n.as_str(), "from" | "to")) {
         return Err(bad(CMD, format!("a transition recipe animates `from` and `to`, this one has the slot `{x}`")));
     }
-    let params = resolve_params(CMD, &r, p.get("params").unwrap_or(&Value::Null))?;
+    let (given, notes) = crate::styles::merged_params(s, CMD, p, &r)?;
+    let params = resolve_params(CMD, &r, &given)?;
+    let replace = match p.get("replace") {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(b)) => *b,
+        Some(_) => return Err(bad(CMD, "`replace` must be true or false")),
+    };
     let (a, b) = match (p.get("from"), p.get("to")) {
         (None, None) => {
             // no clips named: the two selected clips, the earlier one first
@@ -747,7 +753,9 @@ fn apply_transition(s: &mut Session, p: &Value) -> Result<Value> {
     for n in &slot_names {
         binding.insert(n.clone(), if n == "from" { a } else { b });
     }
-    apply_bound(s, CMD, &r, &params, &binding, origin, true, false)
+    let mut out = apply_bound(s, CMD, &r, &params, &binding, origin, true, replace)?;
+    crate::styles::note(&mut out, notes);
+    Ok(out)
 }
 
 pub fn commands() -> Vec<CommandSpec> {
@@ -797,7 +805,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Apply Transition Recipe",
             menu: &[],
             shortcut: None,
-            params: r#"{"recipe":id (category transition),"from":clipId (the clip that ends)?,"to":clipId (the clip that starts)? (both default to the two selected clips, the earlier one first),"align":"center"|"start"|"end"="center","params":{name:value}?}"#,
+            params: r#"{"recipe":id (category transition),"from":clipId (the clip that ends)?,"to":clipId (the clip that starts)? (both default to the two selected clips, the earlier one first),"align":"center"|"start"|"end"="center","params":{name:value}?,"style":"id"|"id@hash"? (its tokens fill the parameters you did not give),"replace":bool=false (overwrite keyframes inside the window)}"#,
             enabled: has_seq,
             run: apply_transition,
             journal: true,
