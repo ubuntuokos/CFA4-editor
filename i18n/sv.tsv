@@ -5744,6 +5744,8 @@ export.summary	Low	låg
 	Quality tuning	Kvalitetsinställning
 	Lookahead	Lookahead
 	Unidirectional B-frames	Enkelriktade B-bildrutor
+	Hierarchical B-frames	Hierarkiska B-bilder
+	Temporal filter	Temporalt filter
 	High quality	Hög kvalitet
 	Ultra high quality	Ultrahög kvalitet
 	Headphone monitor	Hörlursmonitor

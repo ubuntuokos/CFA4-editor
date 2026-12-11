@@ -5751,6 +5751,8 @@
 	Quality tuning	画質チューニング
 	Lookahead	先読み
 	Unidirectional B-frames	単方向Bフレーム
+	Hierarchical B-frames	階層Bフレーム
+	Temporal filter	時間フィルター
 	High quality	高画質
 	Ultra high quality	超高画質
 	Headphone monitor	ヘッドホンモニター

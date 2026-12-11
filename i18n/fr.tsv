@@ -5747,6 +5747,8 @@
 	Quality tuning	Réglage de la qualité
 	Lookahead	Lookahead
 	Unidirectional B-frames	Images B unidirectionnelles
+	Hierarchical B-frames	Images B hiérarchiques
+	Temporal filter	Filtre temporel
 	High quality	Haute qualité
 	Ultra high quality	Qualité ultra haute
 	Headphone monitor	Écoute au casque

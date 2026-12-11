@@ -5725,6 +5725,8 @@
 	Quality tuning	Настройка качества
 	Lookahead	Упреждающий анализ
 	Unidirectional B-frames	Однонаправленные B-кадры
+	Hierarchical B-frames	Иерархические B-кадры
+	Temporal filter	Временной фильтр
 	High quality	Высокое качество
 	Ultra high quality	Сверхвысокое качество
 	Headphone monitor	Мониторинг в наушниках

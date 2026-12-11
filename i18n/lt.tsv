@@ -5745,6 +5745,8 @@ export.summary	Low	žema
 	Quality tuning	Kokybės derinimas
 	Lookahead	Lookahead
 	Unidirectional B-frames	Vienkrypčiai B kadrai
+	Hierarchical B-frames	Hierarchiniai B kadrai
+	Temporal filter	Laiko filtras
 	High quality	Aukšta kokybė
 	Ultra high quality	Itin aukšta kokybė
 	Headphone monitor	Ausinių monitorius

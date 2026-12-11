@@ -1755,6 +1755,14 @@ fn hardware_tuning_params_are_checked_and_default_to_nothing() {
     assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwLookahead": "1"})).is_ok());
     // other formats have none
     assert!(tuning(json!({"path": "x.mov", "format": "prores", "hwUniDirectionalB": true})).is_err());
+    // step (b): hierarchical B-frames and the temporal filter; they exclude the unidirectional B-frames
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "hwBFrameRefs": true, "hwTemporalFilter": true})).unwrap();
+    assert!(t.hierarchical_b && t.temporal_filter && !t.uni_directional_b);
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwBFrameRefs": true, "hwUniDirectionalB": true})).unwrap_err().to_string();
+    assert!(e.contains("excludes"), "{e}");
+    assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hwTemporalFilter": true})).is_err());
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "settings": {"hardwareTuning": {"hierarchicalB": true}}})).unwrap();
+    assert!(t.hierarchical_b);
     // bad values name the choices
     let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "9"})).unwrap_err().to_string();
     assert!(e.contains("off | 1 | 2 | 3 | auto"), "{e}");
@@ -1769,6 +1777,7 @@ fn hardware_tuning_params_are_checked_and_default_to_nothing() {
     let caps = s_caps();
     assert_eq!(caps["ultraHighQuality"], false);
     assert_eq!(caps["maxLookaheadLevel"], 0);
+    assert_eq!((caps["bFrameRefs"].clone(), caps["temporalFilter"].clone()), (json!(false), json!(false)));
 }
 
 fn s_caps() -> Value {

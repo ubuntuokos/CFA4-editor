@@ -246,10 +246,18 @@ pub const NV_ENC_VUI_MATRIX_COEFFS_BT2020_NCL: u32 = 9;
 pub const NV_ENC_CAPS_NUM_MAX_BFRAMES: u32 = 0;
 pub const NV_ENC_CAPS_SUPPORTED_RATECONTROL_MODES: u32 = 1;
 pub const NV_ENC_CAPS_SUPPORT_10BIT_ENCODE: u32 = 39;
+/// B-frames as references (`useBFramesAsRef`).
+pub const NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE: u32 = 43;
+/// The temporal filter (`tfLevel`).
+pub const NV_ENC_CAPS_SUPPORT_TEMPORAL_FILTER: u32 = 55;
 /// API 13.1: the highest `NV_ENC_LOOKAHEAD_LEVEL` the encoder takes (0 when none).
 pub const NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL: u32 = 56;
 /// API 13.1: unidirectional B-frames.
 pub const NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B: u32 = 57;
+/// API 13.1 `NV_ENC_BFRAME_REF_MODE_HIERARCHICAL`: hierarchical B-frames used as references.
+pub const NV_ENC_BFRAME_REF_MODE_HIERARCHICAL: u32 = 4;
+/// `NV_ENC_TEMPORAL_FILTER_LEVEL_4` (the strongest; 0 is off).
+pub const NV_ENC_TEMPORAL_FILTER_LEVEL_4: u32 = 4;
 pub const NV_ENC_CAPS_WIDTH_MAX: u32 = 16;
 pub const NV_ENC_CAPS_HEIGHT_MAX: u32 = 17;
 pub const NV_ENC_CAPS_WIDTH_MIN: u32 = 45;

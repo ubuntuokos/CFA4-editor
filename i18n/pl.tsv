@@ -5742,6 +5742,8 @@ export.summary	Low	niska
 	Quality tuning	Strojenie jakości
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednokierunkowe klatki B
+	Hierarchical B-frames	Hierarchiczne klatki B
+	Temporal filter	Filtr czasowy
 	High quality	Wysoka jakość
 	Ultra high quality	Najwyższa jakość
 	Headphone monitor	Odsłuch na słuchawkach

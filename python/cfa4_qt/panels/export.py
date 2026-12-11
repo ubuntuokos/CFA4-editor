@@ -1421,7 +1421,7 @@ class ExportDialog(QDialog):
                                        self.hardware.isChecked())
         if fmt not in ("h264", "hevc"):
             # the engine takes the hardware options for these two formats only (HLS and MXF H.264 are other formats)
-            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB"):
+            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB", "hwBFrameRefs", "hwTemporalFilter"):
                 shown[key] = False
         if self._dcp():
             # the DCI specifications fix the J2K data rate and the sound (5.1 24-bit 48 kHz PCM)

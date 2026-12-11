@@ -5745,6 +5745,8 @@ export.summary	Low	დაბალი
 	Quality tuning	ხარისხის რეგულირება
 	Lookahead	წინასწარი ნახვა
 	Unidirectional B-frames	ცალმხრივი B-კადრები
+	Hierarchical B-frames	იერარქიული B-კადრები
+	Temporal filter	დროითი ფილტრი
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
 	Headphone monitor	ყურსასმენის მონიტორი

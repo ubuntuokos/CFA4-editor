@@ -5742,6 +5742,8 @@ export.summary	Low	thấp
 	Quality tuning	Tinh chỉnh chất lượng
 	Lookahead	Lookahead
 	Unidirectional B-frames	B-frame một chiều
+	Hierarchical B-frames	B-frame phân cấp
+	Temporal filter	Bộ lọc thời gian
 	High quality	Chất lượng cao
 	Ultra high quality	Chất lượng siêu cao
 	Headphone monitor	Giám sát tai nghe

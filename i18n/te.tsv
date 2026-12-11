@@ -5746,6 +5746,8 @@ export.summary	Low	తక్కువ
 	Quality tuning	నాణ్యత ట్యూనింగ్
 	Lookahead	లుక్‌అహెడ్
 	Unidirectional B-frames	ఏకదిశ B-ఫ్రేమ్‌లు
+	Hierarchical B-frames	శ్రేణి B-ఫ్రేమ్‌లు
+	Temporal filter	కాలిక ఫిల్టర్
 	High quality	అధిక నాణ్యత
 	Ultra high quality	అత్యధిక నాణ్యత
 	Headphone monitor	హెడ్‌ఫోన్ మానిటర్

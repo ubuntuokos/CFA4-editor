@@ -5744,6 +5744,8 @@ export.summary	Low	matala
 	Quality tuning	Laadun viritys
 	Lookahead	Lookahead
 	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	Hierarchical B-frames	Hierarkkiset B-kuvat
+	Temporal filter	Ajallinen suodatin
 	High quality	Korkea laatu
 	Ultra high quality	Erittäin korkea laatu
 	Headphone monitor	Kuulokevalvonta

@@ -130,6 +130,10 @@ pub struct HardwareTuning {
     pub lookahead: HardwareLookahead,
     /// Unidirectional B-frames (both references from the past).
     pub uni_directional_b: bool,
+    /// Hierarchical B-frames used as references (four B-frames between references).
+    pub hierarchical_b: bool,
+    /// The temporal filter (four B-frames between references).
+    pub temporal_filter: bool,
 }
 
 impl HardwareTuning {
@@ -150,6 +154,10 @@ pub struct HardwareCaps {
     /// The highest lookahead level (0 = no lookahead option).
     pub max_lookahead_level: u32,
     pub uni_directional_b: bool,
+    /// Hierarchical B-frames as references (also needs four B-frames).
+    pub b_frame_refs: bool,
+    /// The temporal filter (also needs four B-frames).
+    pub temporal_filter: bool,
 }
 
 /// Whether the picture of an export may be composited on the GPU (`cfa4-gpu`'s off-screen

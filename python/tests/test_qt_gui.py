@@ -16205,7 +16205,7 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
 
     dlg = ExportDialog(Engine())  # type: ignore[arg-type]
     rows = dlg.rows
-    names = ("hwTuning", "hwLookahead", "hwUniDirectionalB")
+    names = ("hwTuning", "hwLookahead", "hwUniDirectionalB", "hwBFrameRefs", "hwTemporalFilter")
     shown = lambda enc, hardware=False: rows.visible_rows("hevc", enc, True, False, "vbr1Pass", "", hardware)  # noqa: E731
     # no caps (no NVIDIA GPU or an older driver): nothing is offered
     assert not any(shown("hevc")[k] for k in names)
@@ -16225,4 +16225,15 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     patch = rows.patch({"hwLookahead", "hwUniDirectionalB"}, {"hwLookahead": True, "hwUniDirectionalB": True})
     assert patch == {"hardwareTuning": {"lookahead": "2", "uniDirectionalB": True}}
     assert rows.hw_tuning.objectName() == "export.video.hwTuning"
+    # step (b): the hierarchical B-frames and the temporal filter follow their own capabilities
+    assert not shown("hevc")["hwBFrameRefs"] and not shown("hevc")["hwTemporalFilter"]
+    rows.set_hardware_caps({"api131": True, "ultraHighQuality": False, "maxLookaheadLevel": 0, "uniDirectionalB": False, "bFrameRefs": True, "temporalFilter": False})
+    s = shown("hevc")
+    assert (s["hwBFrameRefs"], s["hwTemporalFilter"]) == (True, False)
+    assert rows.hw_b_refs.objectName() == "export.video.hwBFrameRefs"
+    assert rows.hw_tf.objectName() == "export.video.hwTemporalFilter"
+    rows.hw_b_refs.setChecked(True)
+    rows.hw_tf.setChecked(True)
+    patch = rows.patch({"hwBFrameRefs", "hwTemporalFilter"}, {"hwBFrameRefs": True, "hwTemporalFilter": True})
+    assert patch == {"hardwareTuning": {"hierarchicalB": True, "temporalFilter": True}}
     dlg.deleteLater()

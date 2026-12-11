@@ -5741,6 +5741,8 @@ export.summary	Low	低
 	Quality tuning	畫質調校
 	Lookahead	預讀
 	Unidirectional B-frames	單向 B 影格
+	Hierarchical B-frames	階層式 B 影格
+	Temporal filter	時間濾波
 	High quality	高品質
 	Ultra high quality	超高品質
 	Headphone monitor	耳機監聽

@@ -5740,6 +5740,8 @@
 	Quality tuning	画质调优
 	Lookahead	预读
 	Unidirectional B-frames	单向 B 帧
+	Hierarchical B-frames	分层 B 帧
+	Temporal filter	时间滤波
 	High quality	高质量
 	Ultra high quality	超高质量
 	Headphone monitor	耳机监听

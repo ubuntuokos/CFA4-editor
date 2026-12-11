@@ -5742,6 +5742,8 @@ export.summary	Low	nízká
 	Quality tuning	Ladění kvality
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosměrné B-snímky
+	Hierarchical B-frames	Hierarchické B-snímky
+	Temporal filter	Časový filtr
 	High quality	Vysoká kvalita
 	Ultra high quality	Ultra vysoká kvalita
 	Headphone monitor	Monitorování na sluchátkách

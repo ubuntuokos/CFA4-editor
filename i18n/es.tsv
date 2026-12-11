@@ -5749,6 +5749,8 @@
 	Quality tuning	Ajuste de calidad
 	Lookahead	Lookahead
 	Unidirectional B-frames	Fotogramas B unidireccionales
+	Hierarchical B-frames	Fotogramas B jerárquicos
+	Temporal filter	Filtro temporal
 	High quality	Calidad alta
 	Ultra high quality	Calidad ultra alta
 	Headphone monitor	Monitor de auriculares
