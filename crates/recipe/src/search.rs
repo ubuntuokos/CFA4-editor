@@ -75,6 +75,11 @@ impl SearchIndex {
         add(&recipe.id, W_OTHER);
         add(recipe.category.as_str(), W_OTHER);
         add(&recipe.summary, W_OTHER);
+        // what moves and what it moves (J-5): the property names and the slot names
+        for s in &recipe.steps {
+            add(s.property.as_str(), W_OTHER);
+            add(&s.target, W_OTHER);
+        }
         let mut toks = Vec::with_capacity(weights.len());
         for (t, w) in weights {
             self.postings.entry(t.clone()).or_default().insert(recipe.id.clone(), w);

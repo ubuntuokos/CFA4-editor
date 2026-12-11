@@ -291,3 +291,13 @@ pub enum Origin {
     /// Made by the user.
     UserMade,
 }
+
+impl Origin {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Origin::Own => "own",
+            Origin::Imported => "imported",
+            Origin::UserMade => "user_made",
+        }
+    }
+}

@@ -40,6 +40,8 @@ LIST = {
     ],
     "categories": {"effects": 1, "typography": 1},
     "tags": {"blur": 1, "title": 1},
+    "origins": {"own": 1, "user_made": 1},
+    "motions": {"position": 1, "blur": 1},
     "total": 2,
 }
 
@@ -283,3 +285,74 @@ def test_keyframes_in_the_way_are_confirmed_and_the_call_sent_again_with_replace
     assert p.apply_refused("recipe.curves", call, refusal) is False
     assert p.apply_refused("recipe.apply", {**call, "replace": True}, refusal) is False
     assert sent == [] and p.asked == []
+
+
+def test_origin_and_motion_filters_go_to_the_engine(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    assert [p.origin.itemText(i) for i in range(p.origin.count())] == ["All origins", "Mine (1)", "Own (1)"]
+    assert [p.motion.itemText(i) for i in range(p.motion.count())] == ["All motion", "Blur (1)", "Position (1)"]
+    p.origin.setCurrentIndex(p.origin.findData("user_made"))
+    assert e.last("recipe.search")["origin"] == "user_made"
+    p.motion.setCurrentIndex(p.motion.findData("position"))
+    assert e.last("recipe.search")["property"] == "position"
+    p.origin.setCurrentIndex(0)
+    p.motion.setCurrentIndex(0)
+    last = e.last("recipe.search")
+    assert "origin" not in last and "property" not in last
+
+
+def test_favourites_are_kept_and_filter_the_list(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    assert not p.favourite.isEnabled(), "nothing chosen yet"
+    p.select("soft-title-rise")
+    assert p.favourite.isEnabled() and p.favourite.text() == "Add to favourites"
+    p.favourite.click()
+    assert p.is_favourite("soft-title-rise") and p.favourite.isChecked() and p.favourite.text() == "Remove from favourites"
+    p.show_set.setCurrentIndex(p.show_set.findData("favourites"))
+    assert e.last("recipe.search")["ids"] == ["soft-title-rise"]
+    p.favourite.click()  # off again; the list asks again
+    assert not p.is_favourite("soft-title-rise")
+    assert e.last("recipe.search")["ids"] == []
+    p.show_set.setCurrentIndex(0)
+    assert "ids" not in e.last("recipe.search")
+
+
+def test_recently_used_follows_apply_and_stays_short(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.command.connect(lambda c, params: None)
+    p.load_folder("/lib")
+    p.select("soft-title-rise")
+    p.apply()
+    p.select("blur-in")
+    p.apply()
+    p.select("soft-title-rise")
+    p.apply()
+    p.show_set.setCurrentIndex(p.show_set.findData("recent"))
+    assert e.last("recipe.search")["ids"] == ["soft-title-rise", "blur-in"], "the latest first, each once"
+    for i in range(30):
+        p.remember_used(f"r{i}")
+    assert len(p._ids(rp.RECENT_KEY)) == rp.MAX_RECENT
+
+
+def test_favourites_survive_in_the_settings(app: Any) -> None:
+    from PySide6.QtCore import QSettings
+
+    path = str(__import__("pathlib").Path(__import__("tempfile").mkdtemp()) / "s.ini")
+    s = QSettings(path, QSettings.Format.IniFormat)
+    p = panel(FakeEngine())
+    p.attach_settings(s)
+    p.load_folder("/lib")
+    p.select("blur-in")
+    p.favourite.click()
+    s.sync()
+    q = panel(FakeEngine())
+    q.attach_settings(QSettings(path, QSettings.Format.IniFormat))
+    assert q.is_favourite("blur-in")
+    # a damaged value is not a list of ids: it reads as none, never raises
+    s.setValue(rp.FAVOURITES_KEY, 7)
+    assert q._ids(rp.FAVOURITES_KEY) == []
