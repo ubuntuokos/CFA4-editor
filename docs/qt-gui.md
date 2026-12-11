@@ -57,6 +57,10 @@ and is scaled on the GPU). Where no GL context can be made the monitors stay on 
 both with `perf.stats` (`playback.present`: `path`, `meanMs`, `maxMs`) while playing 1080p and 4K on the
 reference machine; it becomes the default only after that measurement (qt-parity 5.5).
 
+**Look at the result.** For UI work, check what you changed: `cfa4-qt --smoke --screenshot out.png` (or
+`ui_screenshot` over the control channel, [agents.md](agents.md) §3), and compare with `plan/premiere/screenshots/`
+(maintainer-local). The egui app's control server needs `CFA4_CONTROL_TOKEN` ([control-protocol.md](control-protocol.md)).
+
 **Agents.** `cfa4-qt --control 9876` serves egui's control channel ([control-protocol.md](control-protocol.md)),
 and `cfa4-cli mcp --bridge 127.0.0.1:9876` (the `cfa4` server in `.mcp.json`) drives the Qt window over
 MCP as it drives egui's: commands, the document, the `ui_*` tools, `ui_screenshot`, `render_preview`
