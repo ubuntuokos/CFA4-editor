@@ -1,0 +1,90 @@
+name: CFA4 melt oracle (manual)
+
+# KDN-25 / SC-5: builds the pinned `melt` (packaging/melt-version.env: MLT 7.42.0 from the pinned commit,
+# core + xml + kdenlive modules only) and runs the importer's melt comparison
+# (crates/interchange/tests/melt_oracle.rs). melt is a test oracle, never a product dependency (E11).
+# Runs ONLY on workflow_dispatch or on a `cfa4-full-validation` label event of a PR that touches the
+# MLT importer or this workflow; never on ordinary commits, never on a schedule (AGENTS.md R6.2).
+# Not a required check.
+
+on:
+  pull_request:
+    types: [labeled]
+    paths:
+      - "crates/interchange/src/mlt.rs"
+      - "crates/interchange/src/kdenlive_map.rs"
+      - "crates/interchange/tests/melt_oracle.rs"
+      - "crates/interchange/tests/data/**"
+      - "packaging/melt-version.env"
+      - ".github/workflows/cfa4-melt-oracle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfa4-melt-oracle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  melt-oracle:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.label.name == 'cfa4-full-validation')
+    name: MLT importer vs melt (pinned MLT 7.42.0)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    continue-on-error: true
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config git libxml2-dev
+      - name: Fetch the pinned MLT and check its commit
+        run: |
+          . packaging/melt-version.env
+          mkdir -p "$RUNNER_TEMP/mlt-src"
+          cd "$RUNNER_TEMP/mlt-src"
+          git init -q
+          git fetch -q --depth 1 "$CFA4_MELT_REPO" "refs/tags/$CFA4_MELT_TAG"
+          got="$(git rev-parse FETCH_HEAD)"
+          if [ "$got" != "$CFA4_MELT_COMMIT" ]; then
+            echo "::error::$CFA4_MELT_TAG resolves to $got, not the pinned $CFA4_MELT_COMMIT (packaging/melt-version.env)"
+            exit 1
+          fi
+          git checkout -q FETCH_HEAD
+      - name: Build melt (core, xml and kdenlive modules only)
+        run: |
+          cd "$RUNNER_TEMP/mlt-src"
+          args=""
+          for o in $(grep -ohE 'option\(MOD_[A-Z0-9_]+' CMakeLists.txt src/modules/CMakeLists.txt | sed 's/option(//' | sort -u); do
+            case "$o" in MOD_XML|MOD_KDENLIVE) ;; *) args="$args -D$o=OFF" ;; esac
+          done
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/melt" \
+            -DGPL=OFF -DGPL3=OFF -DSWIG_PYTHON=OFF $args
+          cmake --build build
+          cmake --install build
+      - name: melt reports the pinned version
+        run: |
+          . packaging/melt-version.env
+          export LD_LIBRARY_PATH="$RUNNER_TEMP/melt/lib" MLT_REPOSITORY="$RUNNER_TEMP/melt/lib/mlt-7" MLT_DATA="$RUNNER_TEMP/melt/share/mlt-7"
+          "$RUNNER_TEMP/melt/bin/melt" -version 2>&1 | head -3
+          "$RUNNER_TEMP/melt/bin/melt" -version 2>&1 | grep -q "$CFA4_MELT_VERSION"
+      - name: Rust toolchain from rust-toolchain.toml
+        run: |
+          rustup show
+          cargo --version
+      - name: Importer comparison against melt
+        env:
+          CFA4_REQUIRE_ORACLES: "1"
+        run: |
+          export CFA4_MELT="$RUNNER_TEMP/melt/bin/melt" LD_LIBRARY_PATH="$RUNNER_TEMP/melt/lib" \
+            MLT_REPOSITORY="$RUNNER_TEMP/melt/lib/mlt-7" MLT_DATA="$RUNNER_TEMP/melt/share/mlt-7" \
+            MLT_PROFILES_PATH="$RUNNER_TEMP/melt/share/mlt-7/profiles"
+          cargo test --locked --release -p cfa4-interchange --test melt_oracle -- --nocapture
