@@ -5795,3 +5795,64 @@ export.summary	Low	төмен
 	text is gone	мәтін жоқ
 	The scope did not change.	Көлем өзгерген жоқ.
 	No differences in the text.	Мәтінде айырмашылық жоқ.
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(өшір.)
+	All mice	Барлық тінтуірлер
+	Calibrate left/right	Сол/оңды калибрлеу
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибрлеу: таңдалған тінтуірдің сол, содан кейін оң түймесін басып, соңынан «Тоқтату» басыңыз.
+	Evdev devices	Evdev құрылғылары
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev тек осында қосылған құрылғыларды және тек CFA4 терезесі белсенді кезде оқиды.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak-тың енгізу құрылғыларына қолжетімділігі жоқ: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 немесе жаңасы керек).
+	Left/right swap	Сол/оң алмастыру
+	Middle-button emulation is on for this mouse.	Бұл тінтуір үшін орта түйме эмуляциясы қосулы.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Құрылғыны оқуға рұқсат жоқ: CFA4 udev ережесін (uaccess) орнатып, құрылғыны қайта қосыңыз.
+	Not swapped	Алмастырылмаған
+	Old single-device setting (read-only): {device}	Ескі бір құрылғылық баптау (тек оқу үшін): {device}
+	Refresh devices	Құрылғыларды жаңарту
+	Swapped	Алмастырылған
+	Take over	Қабылдап алу
+	The device list is not available.	Құрылғылар тізімі қолжетімсіз.
+	The same device in another port? It was {device}.	Сол құрылғы басқа портта ма? Бұрын {device} еді.
+	The two paths would give different roles.	Екі жол әртүрлі рөл берер еді.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Бұл құрылғы пернетақта ретінде де танылады және перне басуларын жібере алады. CFA4 тек үйретілген түйме кодтарын өңдейді, бірақ жүйелік рұқсат бүкіл құрылғыға қатысты.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Қосылған екі тінтуір бір Qt түймесін ({code}) жұптайды; бір терезеде олардың Qt көшірмесін ажырату мүмкін емес.
+	keyboard interface	пернетақта интерфейсі
+	mouse	тінтуір
+	unplugged	ажыратылған
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Көрсеткіштің астында кілттік кадр жоқ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Көрсеткіштің астында өтетін ештеңе жоқ
+	No effect under the pointer	Көрсеткіштің астында эффект жоқ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Көрсеткіштің астында жоба элементі жоқ
+# F10-C18c: character animation
+	Animate	Анимациялау
+	Backward	Кері
+	Character Animation	Таңбалар анимациясы
+	Forward	Алға
+	Letters	Әріптер
+	Lines	Жолдар
+	Overlap	Қабаттасу
+	Start Offset	Бастапқы ығысу
+	Start Opacity	Бастапқы мөлдірсіздік
+	Start Rotation	Бастапқы бұрылу
+	Start Scale	Бастапқы масштаб
+	Words	Сөздер
+	Binaural stereo (for headphones)	Бинауралды стерео (құлаққап үшін)
+	Quick Clip	Жылдам клип
+	QuickClip	Жылдам клип
+	Open in Quick Clip	Жылдам клипте ашу
+	Open in Quick Mode	Жылдам режимде ашу
+	Open in Full Editor	Толық редакторда ашу
+	Drag video files here, or click Open	Бейне файлдарды осында сүйреңіз немесе «Ашу…» түймесін басыңыз
+	Cut at Playhead	Ойнату көрсеткішінде кесу
+	Move Earlier	Ертерек жылжыту
+	Move Later	Кейінірек жылжыту
+	Check and Export…	Тексеру және экспорттау…
+	Comes in a later version of the quick mode	Жылдам режимнің кейінгі нұсқасында келеді
+	No problems found.	Ешқандай мәселе табылмады.
+	{count} problems marked on the timeline.	Уақыт сызығында белгіленген мәселелер: {count}.
+	No quick clip yet	Әзірге жылдам клип жоқ
+	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
+	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}

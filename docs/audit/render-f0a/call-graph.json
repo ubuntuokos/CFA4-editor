@@ -2920,6 +2920,76 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Dedup"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "DesktopInfo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "EvdevDevice"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "Hand"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "HeldQt"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "LrProbe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "MiddleEmulation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "gesture_evdev.rs",
+   "name": "PairWindow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "QtPress"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "Role"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "gesture_runtime.rs",
    "name": "ButtonView"
   },
@@ -4298,6 +4368,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "BinauralOut"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "settings.rs",
    "name": "BitrateMode"
@@ -5281,6 +5358,13 @@
    "kind": "struct",
    "module": "graphic.rs",
    "name": "Appearance"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "CharAnimProps"
   },
   {
    "class": "other",
@@ -6300,6 +6384,20 @@
   {
    "class": "other",
    "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "cftrack.rs",
+   "name": "Follow"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "cftrack.rs",
+   "name": "Follower"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
    "kind": "struct",
    "module": "color_match.rs",
    "name": "Match"
@@ -7199,6 +7297,13 @@
    "kind": "struct",
    "module": "clip_ops.rs",
    "name": "SourceView"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "gesture_evdev.rs",
+   "name": "HandSource"
   },
   {
    "class": "render",
@@ -8265,7 +8370,7 @@
   },
   {
    "from": "cfa4-cli/serve_surface.rs",
-   "item": "surface_runtime",
+   "item": "gesture_evdev",
    "to": "cfa4-engine"
   },
   {
@@ -9804,6 +9909,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "TransitionId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gesture_ui.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"
@@ -11322,6 +11452,11 @@
    "from": "cfa4-engine/qc.rs",
    "item": "report",
    "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/quick_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/recipes.rs",
@@ -14455,6 +14590,11 @@
   },
   {
    "from": "cfa4-render/mask.rs",
+   "item": "Rect",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
   },
@@ -14476,6 +14616,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "object",
    "to": "cfa4-project"
   },
   {

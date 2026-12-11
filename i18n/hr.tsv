@@ -5795,3 +5795,64 @@ export.summary	Low	niska
 	text is gone	tekst je nestao
 	The scope did not change.	Opseg se nije promijenio.
 	No differences in the text.	Nema razlika u tekstu.
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(isklj.)
+	All mice	Svi miševi
+	Calibrate left/right	Kalibriraj lijevo/desno
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibracija: na odabranom mišu pritisnite lijevu, zatim desnu tipku, a onda Zaustavi.
+	Evdev devices	Evdev uređaji
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev čita samo ovdje uključene uređaje i samo dok je prozor CFA4 aktivan.
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nema pristup ulaznim uređajima: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ili noviji).
+	Left/right swap	Zamjena lijevo/desno
+	Middle-button emulation is on for this mouse.	Emulacija srednje tipke uključena je za ovaj miš.
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nema dopuštenja za čitanje uređaja: instalirajte udev pravilo CFA4 (uaccess) i ponovno priključite uređaj.
+	Not swapped	Nije zamijenjeno
+	Old single-device setting (read-only): {device}	Stara postavka jednog uređaja (samo za čitanje): {device}
+	Refresh devices	Osvježi uređaje
+	Swapped	Zamijenjeno
+	Take over	Preuzmi
+	The device list is not available.	Popis uređaja nije dostupan.
+	The same device in another port? It was {device}.	Isti uređaj na drugom priključku? Bio je {device}.
+	The two paths would give different roles.	Dva puta dala bi različite uloge.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ovaj se uređaj javlja i kao tipkovnica te može slati pritiske tipki. CFA4 obrađuje samo naučene kodove tipki, ali dopuštenje sustava odnosi se na cijeli uređaj.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Dva priključena miša uparuju istu Qt tipku {code}; u jednom prozoru njihova se Qt kopija ne može razlikovati.
+	keyboard interface	sučelje tipkovnice
+	mouse	miš
+	unplugged	isključen
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	Ispod pokazivača nema ključnog kadra
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	Ispod pokazivača nema ničega na što se može skočiti
+	No effect under the pointer	Ispod pokazivača nema efekta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	Ispod pokazivača nema stavke projekta
+# F10-C18c: character animation
+	Animate	Animiraj
+	Backward	Unatrag
+	Character Animation	Animacija znakova
+	Forward	Naprijed
+	Letters	Slova
+	Lines	Retci
+	Overlap	Preklapanje
+	Start Offset	Početni pomak
+	Start Opacity	Početna neprozirnost
+	Start Rotation	Početna rotacija
+	Start Scale	Početno mjerilo
+	Words	Riječi
+	Binaural stereo (for headphones)	Binauralni stereo (za slušalice)
+	Quick Clip	Brzi isječak
+	QuickClip	Brzi isječak
+	Open in Quick Clip	Otvori u Brzom isječku
+	Open in Quick Mode	Otvori u brzom načinu
+	Open in Full Editor	Otvori u punom uređivaču
+	Drag video files here, or click Open	Povucite videodatoteke ovamo ili kliknite Otvori
+	Cut at Playhead	Reži na glavi reprodukcije
+	Move Earlier	Pomakni ranije
+	Move Later	Pomakni kasnije
+	Check and Export…	Provjeri i izvezi…
+	Comes in a later version of the quick mode	Dolazi u kasnijoj verziji brzog načina
+	No problems found.	Nisu pronađeni problemi.
+	{count} problems marked on the timeline.	Broj problema označenih na vremenskoj crti: {count}.
+	No quick clip yet	Još nema brzog isječka
+	Move the playhead over a clip to cut it	Za rez postavite glavu reprodukcije iznad isječka
+	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}

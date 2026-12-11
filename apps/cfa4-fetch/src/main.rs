@@ -22,7 +22,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use cfa4_fetch_client::policy::HostPolicy;
-use cfa4_fetch_client::{Event, FileSpec, MAX_REQUEST, Request};
+use cfa4_fetch_client::{Event, FileSpec, Kind, MAX_REQUEST, Request};
 use sha2::Digest;
 
 /// TCP ports the downloader may connect to.
@@ -79,7 +79,11 @@ fn main() -> ExitCode {
     if let Err(e) = confine(&req.dir, proxy.as_ref(), unprotected) {
         return fail(e, 3);
     }
-    match download(&req, proxy, &tag) {
+    let result = match req.kind {
+        Kind::Download => download(&req, proxy, &tag),
+        Kind::OEmbed | Kind::Probe => ask(&req, proxy),
+    };
+    match result {
         Ok(()) => {
             emit(&Event::Done);
             ExitCode::SUCCESS
@@ -187,6 +191,8 @@ fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
         )
         // redirects (model hosts send downloads to their CDN) stay on HTTPS
         .https_only(true)
+        // the one header CFA4 sets (plan §5.2); ureq keeps no cookies and sends no Referer
+        .user_agent(cfa4_fetch_client::USER_AGENT)
         .timeout_connect(Some(std::time::Duration::from_secs(30)))
         .timeout_recv_response(Some(std::time::Duration::from_secs(60)))
         .timeout_recv_body(Some(BODY_TIMEOUT));
@@ -207,13 +213,19 @@ fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
 /// `GET url`, following at most [`cfa4_fetch_client::policy::MAX_REDIRECTS`] redirects when a host
 /// policy is set, each target checked like the first address (no downgrade, no other host).
 fn get(agent: &ureq::Agent, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
+    send(agent, false, url, policy)
+}
+
+/// `GET` or (`head`) `HEAD`, see [`get`].
+fn send(agent: &ureq::Agent, head: bool, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
+    let call = |u: &str| if head { agent.head(u).call() } else { agent.get(u).call() };
     let Some(policy) = policy else {
-        return agent.get(url).call().map_err(|e| format!("{url}: {e}"));
+        return call(url).map_err(|e| format!("{url}: {e}"));
     };
     let mut current = url.to_string();
     let mut target = policy.check_url(&current).map_err(|e| format!("{current}: {e}"))?;
     for hop in 0..=cfa4_fetch_client::policy::MAX_REDIRECTS {
-        let resp = agent.get(&current).call().map_err(|e| format!("{current}: {e}"))?;
+        let resp = call(&current).map_err(|e| format!("{current}: {e}"))?;
         let status = resp.status().as_u16();
         if !matches!(status, 301 | 302 | 303 | 307 | 308) {
             return if resp.status().is_success() { Ok(resp) } else { Err(format!("{current}: HTTP status {status}")) };
@@ -225,6 +237,37 @@ fn get(agent: &ureq::Agent, url: &str, policy: Option<&HostPolicy>) -> Result<ur
         current = next;
     }
     Err(format!("{url}: {}", cfa4_fetch_client::policy::PolicyError::TooManyRedirects))
+}
+
+/// An oEmbed or probe request: one call, one answer line.
+fn ask(req: &Request, proxy: Option<ureq::Proxy>) -> Result<(), String> {
+    let (Some(url), Some(hosts)) = (&req.url, &req.allowed_hosts) else {
+        return Err("an oEmbed or probe request needs a url and allowed_hosts".into());
+    };
+    let policy = HostPolicy::new(hosts).map_err(|e| e.to_string())?;
+    let agent = agent(proxy, true);
+    let event = if req.kind == Kind::Probe {
+        let resp = send(&agent, true, url, Some(&policy))?;
+        // the size is required (plan §5.5): without it there is nothing to bound a download by
+        let length = resp
+            .headers()
+            .get("content-length")
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.trim().parse::<u64>().ok())
+            .ok_or_else(|| format!("{url}: the server did not announce a Content-Length"))?;
+        let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default();
+        Event::Probe { content_length: length, content_type: kind.chars().filter(|c| !c.is_control()).take(200).collect() }
+    } else {
+        let resp = get(&agent, url, Some(&policy))?;
+        let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default().to_ascii_lowercase();
+        if !(kind == "application/json" || kind.starts_with("application/json;")) {
+            return Err(format!("{url}: the answer is not application/json ({kind:?})"));
+        }
+        let mut body = Vec::new();
+        resp.into_body().as_reader().take(cfa4_fetch_client::MAX_OEMBED + 1).read_to_end(&mut body).map_err(|e| format!("{url}: {e}"))?;
+        Event::OEmbed { fields: cfa4_fetch_client::oembed::normalize(&body)? }
+    };
+    if emit(&event) { Ok(()) } else { Err("the engine stopped listening".into()) }
 }
 
 fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), String> {
@@ -353,7 +396,14 @@ mod tests {
         assert!(!valid_file(&p, &FileSpec { sha256: sha.replace('b', "c"), ..f.clone() }));
         assert!(!valid_file(&t.path().join("missing"), &f));
         // nothing missing: no network needed
-        assert_eq!(download(&Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None }, None, "t"), Ok(()));
+        assert_eq!(
+            download(
+                &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+                None,
+                "t"
+            ),
+            Ok(())
+        );
     }
 
     #[test]
@@ -363,7 +413,12 @@ mod tests {
         let part = t.path().join(cfa4_fetch_client::part_name("m.bin", "t"));
         std::fs::write(&part, b"theirs").unwrap();
         // the partial file is created before any connection, so this needs no network
-        let e = download(&Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None }, None, "t").unwrap_err();
+        let e = download(
+            &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+            None,
+            "t",
+        )
+        .unwrap_err();
         assert!(e.contains("same tag"), "{e}");
         assert_eq!(std::fs::read(&part).unwrap(), b"theirs");
         assert!(!t.path().join("m.bin").exists());

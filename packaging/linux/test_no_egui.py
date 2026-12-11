@@ -30,7 +30,7 @@ class NoEguiInPackagesTests(unittest.TestCase):
         self.assertIn('install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"', script)
 
     def test_menu_entries_start_the_qt_gui(self):
-        for name in (f"{APP_ID}.desktop", f"{APP_ID}.credits.desktop"):
+        for name in (f"{APP_ID}.desktop", f"{APP_ID}.credits.desktop", f"{APP_ID}.quickclip.desktop"):
             entry = (HERE / name).read_text()
             self.assertRegex(entry, r"(?m)^Exec=cfa4-qt ", name)
             self.assertRegex(entry, r"(?m)^TryExec=cfa4-qt$", name)

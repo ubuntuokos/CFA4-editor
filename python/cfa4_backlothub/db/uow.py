@@ -52,8 +52,13 @@ class Uow:
         entity_path: str | None = None,
         change: Mapping[str, Any] | None = None,
         command_id: str | None = None,
+        outcome: Outcome = Outcome.SUCCESS,
+        reason_code: str | None = None,
     ) -> None:
-        """Queue one audit event (``scope = {"production_id": ...}``); it is written when the block ends."""
+        """Queue one audit event (``scope = {"production_id": ...}``); it is written when the block ends.
+
+        ``outcome = REJECTED`` records a refused operation (``reason_code`` = the error code): the business part was rolled
+        back, the event is committed (G2-04 section 7)."""
         scope: dict[str, Any] = {"production_id": str(production_id)} if production_id is not None else {}
         if entity_path is not None:
             scope["entity_path"] = entity_path  # a whole sequence's history can be filtered by path
@@ -65,11 +70,12 @@ class Uow:
                 actor_ref=self.actor.ref,
                 subject_type=subject_type,
                 subject_id=subject_id,
-                outcome=Outcome.SUCCESS,
+                outcome=outcome,
                 occurred_at=datetime.now(UTC),
                 scope=scope,
                 change=dict(change) if change is not None else None,
                 command_id=command_id,
+                reason_code=reason_code,
             )
         )
 

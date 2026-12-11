@@ -89,7 +89,7 @@ pub fn strictest_safe_rect(w: f64, h: f64) -> [f64; 4] {
 /// Aspect names the commands accept and their ratio (width, height).
 pub const ASPECTS: [(&str, u32, u32); 4] = [("16:9", 16, 9), ("9:16", 9, 16), ("1:1", 1, 1), ("4:5", 4, 5)];
 
-fn aspect_p(v: &str) -> Option<(&'static str, u32, u32)> {
+pub(crate) fn aspect_p(v: &str) -> Option<(&'static str, u32, u32)> {
     let v = v.trim().replace(['x', 'X', '×', '/'], ":");
     ASPECTS.iter().copied().find(|(n, _, _)| *n == v)
 }
@@ -263,12 +263,12 @@ pub fn reframe_sequence(s: &mut Session, seq: ItemId, (name, aw, ah): (&str, u32
 }
 
 /// Metadata of a reframed copy: the source sequence's id…
-const REFRAMED_FROM: &str = "Reframed From";
+pub(crate) const REFRAMED_FROM: &str = "Reframed From";
 /// …and the aspect it was reframed to.
 const REFRAMED_ASPECT: &str = "Reframed Aspect";
 
 /// The reframed copy of `seq` at aspect `name` an earlier run made, if it still exists.
-fn reframed_copy(s: &Session, seq: ItemId, name: &str) -> Option<ItemId> {
+pub(crate) fn reframed_copy(s: &Session, seq: ItemId, name: &str) -> Option<ItemId> {
     let from = seq.0.to_string();
     s.project
         .items

@@ -6,6 +6,7 @@
 //! past the end of the range) and drops the first ones, so the exported audio stays aligned with
 //! the picture and exactly as long as the range.
 
+use std::cell::RefCell;
 use std::sync::Arc;
 
 use cfa4_audio_dsp::AudioEffect;
@@ -40,6 +41,8 @@ pub(crate) struct AudioOut {
     /// End of the range (samples); input past it is silence.
     end: i64,
     pub loudness: Option<LoudnessReport>,
+    /// The headphone renderer of a binaural export (B-05); it keeps its history across blocks.
+    binaural: Option<RefCell<cfa4_hrtf::ChannelMonitor>>,
 }
 
 impl AudioOut {
@@ -57,8 +60,11 @@ impl AudioOut {
             (crate::Format::Dcp, crate::dcp_iab::DcpImmersive::Bed, Some(n @ (8 | 10))) => n,
             // MXF OP1a (XDCAM HD422, D-10) carries up to eight channels: a 7.1 mix when 8 are set
             (crate::Format::MxfOp1a, _, _) if settings.audio.channels == 8 => 8,
+            // a binaural export is two ears
+            _ if settings.audio.binaural.is_some() => 2,
             _ => r.channels as usize,
         };
+        let binaural = settings.audio.binaural.as_ref().map(|b| binaural_monitor(b, sr)).transpose()?.map(RefCell::new);
         let ln = &settings.effects.loudness;
         let limiter = ln.enabled.then(|| {
             let mut l = Limiter::new(sr as f32, channels);
@@ -69,7 +75,7 @@ impl AudioOut {
             l
         });
         let latency = limiter.as_ref().map(|l| l.latency() as i64).unwrap_or(0);
-        Ok(AudioOut { project, seq, sr, channels, gain: 1.0, limiter, latency, next_in: start, out: start, end, loudness: None })
+        Ok(AudioOut { project, seq, sr, channels, gain: 1.0, limiter, latency, next_in: start, out: start, end, loudness: None, binaural })
     }
 
     /// The loudness pass: measure the integrated loudness of the whole range and set the gain
@@ -155,6 +161,9 @@ impl AudioOut {
     /// LFE, Lss, Rss, Lrs, Rrs (, Lts, Rts) order.
     fn mix(&self, pos: i64, n: usize, sources: &dyn SourceProvider) -> Vec<Vec<f32>> {
         let real = (self.end - pos).clamp(0, n as i64) as usize;
+        if let Some(monitor) = &self.binaural {
+            return self.mix_binaural(monitor, pos, n, real, sources);
+        }
         let out_ch = if matches!(self.channels, 6 | 8 | 10) { self.channels } else { 2 };
         let mut st = if real > 0 {
             let layout = cfa4_audio_dsp::channels::Layout::from_channels(out_ch);
@@ -167,6 +176,23 @@ impl AudioOut {
             c.resize(n, 0.0);
         }
         if self.channels == 1 { vec![st[0].iter().zip(&st[1]).map(|(l, r)| 0.5 * (l + r)).collect()] } else { st }
+    }
+
+    /// The Mix in its own layout through the headphone renderer: two ears (silence past the end).
+    fn mix_binaural(&self, monitor: &RefCell<cfa4_hrtf::ChannelMonitor>, pos: i64, n: usize, real: usize, sources: &dyn SourceProvider) -> Vec<Vec<f32>> {
+        let mut ears = vec![vec![0.0_f32; n], vec![0.0_f32; n]];
+        if real == 0 {
+            return ears;
+        }
+        let layout = cfa4_render::audio::master_layout(&self.seq);
+        let mix = cfa4_render::audio::mix_sequence_layout(&self.project, &self.seq, pos, real, sources, layout, cfa4_audio_dsp::channels::Mixdown::FrontRear);
+        let inputs: Vec<&[f32]> = mix.channels.iter().map(Vec::as_slice).collect();
+        let [l, r] = &mut ears[..] else { return Vec::new() };
+        let (l, r) = (&mut l[..real], &mut r[..real]);
+        let Ok(mut monitor) = monitor.try_borrow_mut() else { return vec![vec![0.0; n]; 2] };
+        // the Mix layouts are all ones the monitor plays; a refusal leaves the ears silent
+        let _ = monitor.process(pos, &inputs, l, r);
+        ears
     }
 
     /// Output samples up to `until` (exclusive), planar; None when there is nothing new.
@@ -218,6 +244,20 @@ pub(crate) fn interleave(planar: &[Vec<f32>]) -> Vec<f32> {
         }
     }
     out
+}
+
+/// The headphone renderer for a binaural export at `sr`.
+fn binaural_monitor(b: &crate::BinauralOut, sr: u32) -> Result<cfa4_hrtf::ChannelMonitor> {
+    let set = match &b.hrtf {
+        None => cfa4_hrtf::HrtfSet::builtin(sr),
+        Some(path) => {
+            let bytes = std::fs::read(path).map_err(|e| ExportError::Io(format!("{path}: {e}")))?;
+            cfa4_hrtf::HrtfSet::from_maudhrtf(&bytes, Some(sr))
+        }
+    }
+    .map_err(|e| ExportError::Unsupported(format!("binaural: {e}")))?;
+    let config = cfa4_hrtf::MonitorConfig { room: b.room.clamp(0.0, 1.0), lfe_db: b.lfe_db.clamp(-30.0, 0.0) };
+    cfa4_hrtf::ChannelMonitor::new(Arc::new(set), config).map_err(|e| ExportError::Unsupported(format!("binaural: {e}")))
 }
 
 #[cfg(test)]

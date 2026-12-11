@@ -138,6 +138,24 @@ the widest column's width, so multi-column grids stand on the same columns and t
 style) and `leaderGap` (space on either side of the dots, default 16); for portraits
 `portraitHeight`, `portraitSide` (`above`, `left`) and `portraitGap`.
 
+**Typography in letter styles.** Any letter style (`body`, `head`, `tail`, `voice`) can use the
+text layer's typography (F10-C18): `arc` (degrees of arc, positive arches upward),
+`perspectiveTilt` / `perspectiveTurn` (degrees, at most ±80) and `perspectiveDistance` (default
+1000), `glow` (`{ "color": "#ffe699", "opacity": 80, "size": 4, "blur": 24 }`), `animate`
+(letters, words or lines coming in one after another: `unit` `letters`/`words`/`lines`, `order`
+`forward`/`backward`/`fromCenter`/`random`, `overlap` %, `offset` [x, y] px, `scale` %,
+`rotation` degrees, `opacity` % of the start state, `frames`, default 24) and `reveal` (a wipe:
+`direction` `leftToRight`/`rightToLeft`/`topToBottom`/`bottomToTop`/`fromCenter`, `softness`
+px, `frames`). On a card the animation and the reveal play when the block comes in (after its
+stagger); on a scroll or crawl page, when the text comes into the frame. They are ordinary
+keyframes (*Progress*, *Reveal Progress*) on the layers, editable afterwards in Essential
+Graphics.
+
+```json
+"body": { "size": 48, "glow": { "size": 6 },
+          "animate": { "unit": "letters", "offset": [0, 40], "frames": 20 } }
+```
+
 **Card entrances.** A card page style can bring its content in: `entrance` (`slideLeft`,
 `slideRight`, `slideUp`, `slideDown`) moves it `entranceDistance` pixels (default 120) over
 `entranceFrames` (default 18, easing out) while it fades in, and `staggerFrames` brings each block

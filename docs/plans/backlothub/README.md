@@ -9,6 +9,7 @@ implementáció nincs. A G1 (funkcionális követelmények) jelentései, a nyito
 - `CFA4-BACKLOTHUB-G3-FUGGOSEG-ES-LICENCNYILVANTARTAS-2026-11-21.md`: függőségek és licencek lépcsőnként.
 - `CFA4-BACKLOTHUB-V1-PROXY-MERES-2026-11-21.md`: CPU-only proxy-mérés (előzetes), a proxyszabvány alapja.
 - Kapcsolódó ADR-ek: [ADR-0006](../../adr/ADR-0006-backlothub-postgresql.md), [ADR-0007](../../adr/ADR-0007-media-services.md), [ADR-0009](../../adr/ADR-0009-cfa4-file-services.md), [ADR-0016](../../adr/ADR-0016-backlothub-konfliktuskezeles.md).
+- 4. lépcső (Workflow Engine mag): megvalósítási terv jóváhagyva 2026-12-08 (`CFA4-BACKLOTHUB-4-LEPCSO-WF-MAG-MEGVALOSITASI-TERV-2026-12-08.md`); modul: `python/cfa4_backlothub/workflow/README.md`.
 - Hátravan a 8. lépcső G4 kapuja előtt: REV-05 A/V-szinkron mérés és a CFA4-MIN gépen végzett mérés.
 
 - `CFA4-BACKLOTHUB-G1-*.md`: funkcionális követelmények (27 jelentés + összefoglaló); `CFA4-BACKLOTHUB-NYITOTT-KERDESEK.md`, `…-NFR-JAVASLAT-…`, `…-SQL-OFFLINE-ELEMZES-…`, `CFA4-EVENT-FABRIC-001-ILLESZKEDES-…`: háttéranyagok; `v1-bench.sh`: a V1 mérés szkriptje.

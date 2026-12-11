@@ -41,6 +41,7 @@ pub mod export_tools;
 pub mod expr;
 mod eyedropper;
 mod fx_editor;
+pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
@@ -80,6 +81,7 @@ pub mod project_panel;
 pub mod project_tools;
 pub mod proxies;
 pub mod qc;
+pub mod quick_clip;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -444,6 +446,10 @@ pub struct EditorState {
     /// and takes a sequence's view from here when it becomes the active one.
     #[serde(default)]
     pub timeline_views: std::collections::BTreeMap<ItemId, cfa4_project::SequenceView>,
+    /// The window is in quick mode (Quick Clip, CREATIVE-001 0.4 F1): `quickClip.open` sets it,
+    /// `quickClip.openInEditor` clears it. Which sequence is the quick clip is project data.
+    #[serde(default)]
+    pub quick_clip: bool,
     /// Timeline clipboard (serialized track items with their relative track index).
     #[serde(skip)]
     pub clipboard: Vec<(TrackKind, usize, cfa4_project::TrackItem)>,
@@ -1650,6 +1656,8 @@ mod interchange_auto_points_tests;
 #[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]
+mod keyframe_nav_tests;
+#[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]
 mod linked_speed_tests;
@@ -1715,6 +1723,8 @@ mod project_panel_tests;
 mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
+#[cfg(test)]
+mod quick_clip_tests;
 #[cfg(test)]
 mod recipes_tests;
 #[cfg(test)]

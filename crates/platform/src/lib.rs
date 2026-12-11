@@ -222,6 +222,36 @@ pub fn nvdec_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
     Some(index)
 }
 
+/// The adapter the GPU compositor opens (CFA4-ACCEL-G5-IV1-001), for
+/// `cfa4_gpu::register_adapter_selector`: the GPU NVDEC decodes on when the router chose NVDEC
+/// (decoded pictures and compositor then share a device), else the GPU of the router's `display`
+/// route, matched by PCI ids; `None` (the default adapter) when neither applies. Software
+/// rasterisers are never chosen.
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+pub fn routed_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
+    if routes::current().is_some_and(|r| r.decoder() == "nvdec")
+        && let Some(i) = nvdec_gpu_adapter(adapters)
+    {
+        return Some(i);
+    }
+    let ids: Vec<routes::AdapterId> = adapters
+        .iter()
+        .map(|a| {
+            let info = a.get_info();
+            routes::AdapterId { vendor: info.vendor, device: info.device, software: is_software_adapter(&info) }
+        })
+        .collect();
+    routes::display_adapter(&ids)
+}
+
+/// Whether a wgpu adapter is a software rasteriser (llvmpipe, lavapipe, SwiftShader), by device
+/// type or by name, as `cfa4_gpu::is_software_rasterizer` decides.
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+fn is_software_adapter(info: &wgpu::AdapterInfo) -> bool {
+    let name = info.name.to_ascii_lowercase();
+    info.device_type == wgpu::DeviceType::Cpu || ["llvmpipe", "swiftshader", "softpipe"].iter().any(|s| name.contains(s))
+}
+
 /// The GPU-interop feasibility probe (CFA4-GPU-INTEROP-001 M0) on the first video track of an
 /// MP4 / MOV: the Markdown report, and whether a decoded picture reached a wgpu buffer bit for bit
 /// through a GPU-internal copy. An error where there is no NVIDIA driver or no NVDEC.

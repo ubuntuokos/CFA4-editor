@@ -11,7 +11,7 @@ pytest.importorskip("sqlalchemy")
 
 from sqlalchemy import Engine  # noqa: E402
 
-from backlot_helpers import ME  # noqa: E402
+from backlot_helpers import ME, force_status  # noqa: E402
 from backlot_helpers import backlot_events as _backlot_events  # noqa: E402
 from backlot_helpers import params as _params  # noqa: E402
 from cfa4_audit import verify  # noqa: E402
@@ -22,7 +22,6 @@ from cfa4_backlothub.errors import (  # noqa: E402
     InvalidInput,
     StatusListNotFound,
     StatusNotFound,
-    StatusNotInList,
     TypeInUse,
     TypeUnknown,
 )
@@ -46,9 +45,8 @@ def test_a_custom_status_list_and_type_drive_a_production(engine: Engine) -> Non
     assert [s["ordinal"] for s in lists["doc_flow"]["statuses"]] == [1, 2, 3]
     p = svc.create_production(engine, _params(type="documentary"), ME)
     assert p["status"] == "research", "a new production starts at the first status of its list"
-    assert svc.set_status(engine, uuid.UUID(p["id"]), "shooting", None, ME)["status_category"] == "active"
-    with pytest.raises(StatusNotInList):
-        svc.set_status(engine, uuid.UUID(p["id"]), "production", None, ME)  # a status of the default list
+    force_status(engine, uuid.UUID(p["id"]), "shooting")  # the status changes by workflow since step 4; this list has no flow
+    assert svc.get_production(engine, uuid.UUID(p["id"]), ME)["status_category"] == "active"
     actions = [e["action"] for e in _backlot_events(engine)]
     assert actions[:6] == [
         "config.status_list.created", "config.status.added", "config.status.added", "config.status.added",
@@ -144,5 +142,5 @@ def test_the_config_commands_run_through_the_registry(engine: Engine) -> None:
     assert made["ok"]
     assert commands.run_command(engine, "backlot.production.type.update", {"code": "talk", "row_version": 1, "retired": "true"}, ME)["result"]["retired"]
     assert [t["code"] for t in commands.run_command(engine, "backlot.production.type.list", {}, ME)["result"]] == ["animation", "commercial", "film", "series", "vfx"]
-    assert len(commands.run_command(engine, "backlot.status_list.list", {}, ME)["result"]) == 2
+    assert len(commands.run_command(engine, "backlot.status_list.list", {}, ME)["result"]) == 3  # production_default, structure_default (migration 0005) and flow
     assert commands.run_command(engine, "backlot.status_list.create", {"code": "flow"}, ME)["code"] == "CONFIG_CODE_TAKEN"

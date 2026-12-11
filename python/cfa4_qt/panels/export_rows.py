@@ -176,6 +176,8 @@ class ExportRows(QObject):
         self.dsd_rate = _combo(parent, "export.audio.dsdRate", DSD_RATES, translate=False)
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
+        self.binaural = QCheckBox(tr("Binaural stereo (for headphones)"), parent)
+        self.binaural.setObjectName("export.audio.binaural")
         self.flac_level = QSpinBox(parent)
         self.flac_level.setObjectName("export.audio.flacLevel")
         self.flac_level.setRange(0, 8)
@@ -224,6 +226,9 @@ class ExportRows(QObject):
             Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
                 lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
             combo_row("channels", self.channels, ("audio", "channels")),
+            # the headphone monitor's renderer with its default room and LFE (CFA4-BINAURAL-MONITOR-001, B-05)
+            Row("binaural", self.binaural, ("audio", "binaural"), lambda: {} if self.binaural.isChecked() else None,
+                lambda v: self.binaural.setChecked(isinstance(v, dict))),
             spin_row("flacLevel", self.flac_level, ("audio", "flac_level")),
         ):
             self.rows[row.key] = row
@@ -250,6 +255,7 @@ class ExportRows(QObject):
         audio.addRow(tr("Sample Rate"), self.sample_rate)
         audio.addRow(tr("Sample Rate"), self.dsd_rate)
         audio.addRow(tr("Channels"), self.channels)
+        audio.addRow(self.binaural)
         audio.addRow(tr("Sample Size"), self.bits)
         audio.addRow(tr("Compression Level"), self.flac_level)
 
@@ -355,7 +361,7 @@ class ExportRows(QObject):
             "hwLookahead": hw and _level(caps) > 0,
             "hwUniDirectionalB": hw and caps.get("uniDirectionalB") is True,
             "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
-            "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio,
+            "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio, "binaural": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,
         }
 

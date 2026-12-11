@@ -5791,3 +5791,64 @@
 	text is gone	文本已消失
 	The scope did not change.	范围没有变化。
 	No differences in the text.	文本中没有差异。
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG7 E7: evdev devices in Settings ▸ Control Surfaces ▸ Mouse Gestures
+	(off)	(关)
+	All mice	所有鼠标
+	Calibrate left/right	校准左/右
+	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校准：在所选鼠标上先按左键，再按右键，然后按停止。
+	Evdev devices	evdev 设备
+	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev 只读取在此处打开的设备，并且只在 CFA4 窗口处于活动状态时读取。
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak 无权访问输入设备：flatpak override --user --device=input io.github.ubuntuokos.cfa4（需要 Flatpak 1.15.6 或更高版本）。
+	Left/right swap	左右互换
+	Middle-button emulation is on for this mouse.	此鼠标已开启中键模拟。
+	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	无权读取此设备：请安装 CFA4 的 udev 规则（uaccess）并重新插入设备。
+	Not swapped	未互换
+	Old single-device setting (read-only): {device}	旧的单设备设置（只读）：{device}
+	Refresh devices	刷新设备
+	Swapped	已互换
+	Take over	接管
+	The device list is not available.	设备列表不可用。
+	The same device in another port? It was {device}.	同一设备换了端口？之前是 {device}。
+	The two paths would give different roles.	两条路径会给出不同的角色。
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	此设备也会报告为键盘，可能发送按键。CFA4 只处理学习过的按钮代码，但系统权限覆盖整个设备。
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	两个已连接的鼠标配对了同一个 Qt 按钮 {code}；在同一窗口中无法区分它们的 Qt 副本。
+	keyboard interface	键盘接口
+	mouse	鼠标
+	unplugged	已拔出
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
+	No keyframe under the pointer	指针下没有关键帧
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
+	Nothing to jump to under the pointer	指针下没有可跳转的对象
+	No effect under the pointer	指针下没有效果
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
+	No project item under the pointer	指针下没有项目条目
+# F10-C18c: character animation
+	Animate	动画
+	Backward	反向
+	Character Animation	字符动画
+	Forward	正向
+	Letters	字母
+	Lines	行
+	Overlap	重叠
+	Start Offset	起始偏移
+	Start Opacity	起始不透明度
+	Start Rotation	起始旋转
+	Start Scale	起始缩放
+	Words	单词
+	Binaural stereo (for headphones)	双耳立体声（用于耳机）
+	Quick Clip	快速剪辑
+	QuickClip	快速剪辑
+	Open in Quick Clip	在快速剪辑中打开
+	Open in Quick Mode	在快速模式中打开
+	Open in Full Editor	在完整编辑器中打开
+	Drag video files here, or click Open	将视频文件拖到此处，或点击“打开…”
+	Cut at Playhead	在播放头处剪切
+	Move Earlier	前移
+	Move Later	后移
+	Check and Export…	检查并导出…
+	Comes in a later version of the quick mode	将在快速模式的后续版本中提供
+	No problems found.	未发现问题。
+	{count} problems marked on the timeline.	已在时间线上标记 {count} 个问题。
+	No quick clip yet	尚无快速剪辑
+	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
+	Some files were not imported: {errors}	部分文件未能导入：{errors}

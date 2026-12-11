@@ -11,6 +11,7 @@ from sqlalchemy import (
     Column,
     Date,
     Integer,
+    LargeBinary,
     MetaData,
     SmallInteger,
     Table,
@@ -248,4 +249,43 @@ entity_link = Table(
     Column("link_type", Text, nullable=False),
     Column("metadata", JSONB, nullable=False),
     *_common(),
+)
+
+# ---- Workflow Engine core (G2-04 section 6, migration 0004)
+
+workflow_definition = Table(
+    "workflow_definition",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("version", Integer, nullable=False),
+    Column("production_id", Uuid),
+    Column("target_kind", Text, nullable=False),
+    Column("target_type_id", Uuid),
+    Column("state", Text, nullable=False),
+    Column("definition", JSONB, nullable=False),
+    Column("digest", LargeBinary),
+    Column("activated_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+workflow_instance = Table(
+    "workflow_instance",
+    metadata,
+    Column("subject_kind", Text, primary_key=True),
+    Column("subject_id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("definition_id", Uuid, nullable=False),
+    Column("state_entered_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("row_version", Integer, nullable=False),
+)
+
+workflow_state_period = Table(
+    "workflow_state_period",
+    metadata,
+    Column("subject_kind", Text, primary_key=True),
+    Column("subject_id", Uuid, primary_key=True),
+    Column("status_code", Text, nullable=False),
+    Column("entered_at", TIMESTAMP(timezone=True), primary_key=True),
+    Column("left_at", TIMESTAMP(timezone=True)),
 )
