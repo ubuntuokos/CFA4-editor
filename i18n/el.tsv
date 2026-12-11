@@ -5766,3 +5766,32 @@ export.summary	Low	χαμηλή
 	Top to Bottom	Πάνω προς κάτω
 	Expr	Έκφραση
 	Save Expression	Αποθήκευση έκφρασης
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Λείπουσα απαίτηση
+	Scope violation	Παραβίαση εύρους
+	Risk	Κίνδυνος
+	Question	Ερώτηση
+	Blocking issue	Εμποδιστικό πρόβλημα
+	Acceptance change	Αλλαγή κριτηρίου αποδοχής
+	Dependency	Εξάρτηση
+	Decision	Απόφαση
+	Addressed	Απαντήθηκε
+	Resolved	Επιλύθηκε
+	Withdrawn	Αποσύρθηκε
+	Annotate selection	Σχολιασμός επιλογής
+	Resolve	Επίλυση
+	Annotations	Σχόλια
+	Annotation	Σχόλιο
+	Your note:	Η σημείωσή σας:
+	Compare versions	Σύγκριση εκδόσεων
+	Agent context	Συμφραζόμενα πράκτορα
+	unchanged	αμετάβλητο
+	changed	τροποποιήθηκε
+	added	προστέθηκε
+	removed	αφαιρέθηκε
+	moved	μετακινήθηκε
+	renamed	μετονομάστηκε
+	needs a new place	χρειάζεται νέα θέση
+	text is gone	το κείμενο χάθηκε
+	The scope did not change.	Το εύρος δεν άλλαξε.
+	No differences in the text.	Δεν υπάρχουν διαφορές στο κείμενο.

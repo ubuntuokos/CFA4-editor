@@ -5758,3 +5758,32 @@
 	Top to Bottom	위에서 아래
 	Expr	수식
 	Save Expression	수식 저장
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	누락된 요구사항
+	Scope violation	범위 위반
+	Risk	위험
+	Question	질문
+	Blocking issue	차단 문제
+	Acceptance change	인수 기준 변경
+	Dependency	의존성
+	Decision	결정
+	Addressed	답변됨
+	Resolved	해결됨
+	Withdrawn	철회됨
+	Annotate selection	선택 영역에 주석 달기
+	Resolve	해결
+	Annotations	주석
+	Annotation	주석
+	Your note:	내 메모:
+	Compare versions	버전 비교
+	Agent context	에이전트 컨텍스트
+	unchanged	변경 없음
+	changed	변경됨
+	added	추가됨
+	removed	제거됨
+	moved	이동됨
+	renamed	이름 변경됨
+	needs a new place	새 위치 필요
+	text is gone	텍스트가 사라짐
+	The scope did not change.	범위가 바뀌지 않았습니다.
+	No differences in the text.	텍스트에 차이가 없습니다.

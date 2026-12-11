@@ -5747,3 +5747,32 @@
 	Top to Bottom	Згори вниз
 	Expr	Вираз
 	Save Expression	Зберегти вираз
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Відсутня вимога
+	Scope violation	Порушення обсягу
+	Risk	Ризик
+	Question	Питання
+	Blocking issue	Блокуюча проблема
+	Acceptance change	Зміна критерію приймання
+	Dependency	Залежність
+	Decision	Рішення
+	Addressed	Відповіли
+	Resolved	Вирішено
+	Withdrawn	Відкликано
+	Annotate selection	Коментувати виділене
+	Resolve	Вирішити
+	Annotations	Нотатки
+	Annotation	Нотатка
+	Your note:	Ваша нотатка:
+	Compare versions	Порівняти версії
+	Agent context	Контекст агента
+	unchanged	без змін
+	changed	змінено
+	added	додано
+	removed	видалено
+	moved	переміщено
+	renamed	перейменовано
+	needs a new place	потрібне нове місце
+	text is gone	текст зник
+	The scope did not change.	Обсяг не змінився.
+	No differences in the text.	У тексті немає відмінностей.

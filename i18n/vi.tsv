@@ -5764,3 +5764,32 @@ export.summary	Low	thấp
 	Top to Bottom	Trên xuống dưới
 	Expr	Biểu thức
 	Save Expression	Lưu biểu thức
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Yêu cầu còn thiếu
+	Scope violation	Vi phạm phạm vi
+	Risk	Rủi ro
+	Question	Câu hỏi
+	Blocking issue	Vấn đề chặn
+	Acceptance change	Thay đổi tiêu chí chấp nhận
+	Dependency	Phụ thuộc
+	Decision	Quyết định
+	Addressed	Đã trả lời
+	Resolved	Đã giải quyết
+	Withdrawn	Đã rút lại
+	Annotate selection	Ghi chú vùng chọn
+	Resolve	Giải quyết
+	Annotations	Chú thích
+	Annotation	Chú thích
+	Your note:	Ghi chú của bạn:
+	Compare versions	So sánh phiên bản
+	Agent context	Ngữ cảnh tác nhân
+	unchanged	không đổi
+	changed	đã đổi
+	added	đã thêm
+	removed	đã xóa
+	moved	đã chuyển
+	renamed	đã đổi tên
+	needs a new place	cần vị trí mới
+	text is gone	văn bản đã mất
+	The scope did not change.	Phạm vi không thay đổi.
+	No differences in the text.	Không có khác biệt trong văn bản.

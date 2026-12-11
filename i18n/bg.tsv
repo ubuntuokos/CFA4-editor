@@ -5767,3 +5767,32 @@ export.summary	Low	ниско
 	Top to Bottom	Отгоре надолу
 	Expr	Израз
 	Save Expression	Запазване на израз
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Липсващо изискване
+	Scope violation	Нарушение на обхвата
+	Risk	Риск
+	Question	Въпрос
+	Blocking issue	Блокиращ проблем
+	Acceptance change	Промяна в критерия за приемане
+	Dependency	Зависимост
+	Decision	Решение
+	Addressed	Отговорено
+	Resolved	Решено
+	Withdrawn	Оттеглено
+	Annotate selection	Коментирай селекцията
+	Resolve	Реши
+	Annotations	Коментари
+	Annotation	Коментар
+	Your note:	Вашата бележка:
+	Compare versions	Сравняване на версии
+	Agent context	Контекст на агента
+	unchanged	непроменено
+	changed	променено
+	added	добавено
+	removed	премахнато
+	moved	преместено
+	renamed	преименувано
+	needs a new place	иска ново място
+	text is gone	текстът липсва
+	The scope did not change.	Обхватът не се е променил.
+	No differences in the text.	Няма разлики в текста.

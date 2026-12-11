@@ -5774,3 +5774,32 @@
 	Top to Bottom	De cima para baixo
 	Expr	Expr.
 	Save Expression	Salvar expressão
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Requisito ausente
+	Scope violation	Violação de escopo
+	Risk	Risco
+	Question	Pergunta
+	Blocking issue	Problema bloqueante
+	Acceptance change	Mudança no critério de aceitação
+	Dependency	Dependência
+	Decision	Decisão
+	Addressed	Respondido
+	Resolved	Resolvido
+	Withdrawn	Retirado
+	Annotate selection	Comentar a seleção
+	Resolve	Resolver
+	Annotations	Anotações
+	Annotation	Anotação
+	Your note:	Sua nota:
+	Compare versions	Comparar versões
+	Agent context	Contexto do agente
+	unchanged	sem alteração
+	changed	alterado
+	added	adicionado
+	removed	removido
+	moved	movido
+	renamed	renomeado
+	needs a new place	precisa de novo lugar
+	text is gone	o texto sumiu
+	The scope did not change.	O escopo não mudou.
+	No differences in the text.	Sem diferenças no texto.

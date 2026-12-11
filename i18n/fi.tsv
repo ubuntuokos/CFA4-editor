@@ -5766,3 +5766,32 @@ export.summary	Low	matala
 	Top to Bottom	Ylhäältä alas
 	Expr	Lauseke
 	Save Expression	Tallenna lauseke
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Puuttuva vaatimus
+	Scope violation	Laajuuden rikkomus
+	Risk	Riski
+	Question	Kysymys
+	Blocking issue	Estävä ongelma
+	Acceptance change	Hyväksymiskriteerin muutos
+	Dependency	Riippuvuus
+	Decision	Päätös
+	Addressed	Vastattu
+	Resolved	Ratkaistu
+	Withdrawn	Peruttu
+	Annotate selection	Kommentoi valintaa
+	Resolve	Ratkaise
+	Annotations	Huomautukset
+	Annotation	Huomautus
+	Your note:	Muistiinpanosi:
+	Compare versions	Vertaa versioita
+	Agent context	Agentin konteksti
+	unchanged	muuttumaton
+	changed	muutettu
+	added	lisätty
+	removed	poistettu
+	moved	siirretty
+	renamed	nimetty uudelleen
+	needs a new place	tarvitsee uuden paikan
+	text is gone	teksti on poissa
+	The scope did not change.	Laajuus ei muuttunut.
+	No differences in the text.	Tekstissä ei ole eroja.

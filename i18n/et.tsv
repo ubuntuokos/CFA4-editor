@@ -5766,3 +5766,32 @@ export.summary	Low	madal
 	Top to Bottom	Ülalt alla
 	Expr	Avaldis
 	Save Expression	Salvesta avaldis
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Puuduv nõue
+	Scope violation	Ulatuse rikkumine
+	Risk	Risk
+	Question	Küsimus
+	Blocking issue	Blokeeriv probleem
+	Acceptance change	Vastuvõtukriteeriumi muutus
+	Dependency	Sõltuvus
+	Decision	Otsus
+	Addressed	Vastatud
+	Resolved	Lahendatud
+	Withdrawn	Tagasi võetud
+	Annotate selection	Kommenteeri valikut
+	Resolve	Lahenda
+	Annotations	Märkused
+	Annotation	Märkus
+	Your note:	Sinu märge:
+	Compare versions	Võrdle versioone
+	Agent context	Agendi kontekst
+	unchanged	muutmata
+	changed	muudetud
+	added	lisatud
+	removed	eemaldatud
+	moved	teisaldatud
+	renamed	ümber nimetatud
+	needs a new place	vajab uut kohta
+	text is gone	tekst on kadunud
+	The scope did not change.	Ulatus ei muutunud.
+	No differences in the text.	Tekstis pole erinevusi.

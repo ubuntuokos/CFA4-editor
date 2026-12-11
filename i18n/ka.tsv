@@ -5767,3 +5767,32 @@ export.summary	Low	დაბალი
 	Top to Bottom	ზემოდან ქვემოთ
 	Expr	გამოსახულება
 	Save Expression	გამოსახულების შენახვა
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	აკლია მოთხოვნა
+	Scope violation	მოქმედების არეალის დარღვევა
+	Risk	რისკი
+	Question	კითხვა
+	Blocking issue	დამბლოკავი პრობლემა
+	Acceptance change	მიღების კრიტერიუმის ცვლილება
+	Dependency	დამოკიდებულება
+	Decision	გადაწყვეტილება
+	Addressed	პასუხგაცემულია
+	Resolved	გადაჭრილია
+	Withdrawn	გაუქმებულია
+	Annotate selection	მონიშნულზე კომენტარი
+	Resolve	გადაჭრა
+	Annotations	კომენტარები
+	Annotation	კომენტარი
+	Your note:	თქვენი შენიშვნა:
+	Compare versions	ვერსიების შედარება
+	Agent context	აგენტის კონტექსტი
+	unchanged	უცვლელი
+	changed	შეცვლილი
+	added	დამატებული
+	removed	წაშლილი
+	moved	გადატანილი
+	renamed	გადარქმეული
+	needs a new place	ახალი ადგილი სჭირდება
+	text is gone	ტექსტი გაქრა
+	The scope did not change.	არეალი არ შეცვლილა.
+	No differences in the text.	ტექსტში განსხვავება არ არის.

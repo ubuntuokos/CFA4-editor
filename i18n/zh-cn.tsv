@@ -5762,3 +5762,32 @@
 	Top to Bottom	从上到下
 	Expr	表达式
 	Save Expression	保存表达式
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	缺失的需求
+	Scope violation	超出范围
+	Risk	风险
+	Question	问题
+	Blocking issue	阻塞问题
+	Acceptance change	验收标准变更
+	Dependency	依赖
+	Decision	决定
+	Addressed	已答复
+	Resolved	已解决
+	Withdrawn	已撤回
+	Annotate selection	为所选内容添加批注
+	Resolve	解决
+	Annotations	批注
+	Annotation	批注
+	Your note:	你的备注：
+	Compare versions	比较版本
+	Agent context	代理上下文
+	unchanged	未更改
+	changed	已更改
+	added	已添加
+	removed	已删除
+	moved	已移动
+	renamed	已重命名
+	needs a new place	需要新位置
+	text is gone	文本已消失
+	The scope did not change.	范围没有变化。
+	No differences in the text.	文本中没有差异。

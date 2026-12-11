@@ -5773,3 +5773,32 @@
 	Top to Bottom	上から下へ
 	Expr	式
 	Save Expression	式を保存
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	不足している要件
+	Scope violation	スコープ違反
+	Risk	リスク
+	Question	質問
+	Blocking issue	ブロッカー
+	Acceptance change	受け入れ基準の変更
+	Dependency	依存関係
+	Decision	決定
+	Addressed	対応済み
+	Resolved	解決済み
+	Withdrawn	取り下げ
+	Annotate selection	選択範囲にコメント
+	Resolve	解決
+	Annotations	注釈
+	Annotation	注釈
+	Your note:	メモ:
+	Compare versions	バージョンを比較
+	Agent context	エージェントのコンテキスト
+	unchanged	変更なし
+	changed	変更あり
+	added	追加
+	removed	削除
+	moved	移動
+	renamed	名前変更
+	needs a new place	新しい位置が必要
+	text is gone	テキストが消えました
+	The scope did not change.	スコープは変わっていません。
+	No differences in the text.	テキストに差異はありません。

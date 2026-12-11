@@ -5747,3 +5747,32 @@
 	Top to Bottom	Сверху вниз
 	Expr	Выражение
 	Save Expression	Сохранить выражение
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Отсутствующее требование
+	Scope violation	Нарушение объёма работ
+	Risk	Риск
+	Question	Вопрос
+	Blocking issue	Блокирующая проблема
+	Acceptance change	Изменение критерия приёмки
+	Dependency	Зависимость
+	Decision	Решение
+	Addressed	Отвечено
+	Resolved	Решено
+	Withdrawn	Отозвано
+	Annotate selection	Комментировать выделение
+	Resolve	Решить
+	Annotations	Заметки
+	Annotation	Заметка
+	Your note:	Ваша заметка:
+	Compare versions	Сравнить версии
+	Agent context	Контекст агента
+	unchanged	без изменений
+	changed	изменено
+	added	добавлено
+	removed	удалено
+	moved	перемещено
+	renamed	переименовано
+	needs a new place	нужно новое место
+	text is gone	текст исчез
+	The scope did not change.	Объём работ не изменился.
+	No differences in the text.	В тексте нет различий.

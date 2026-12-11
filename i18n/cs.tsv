@@ -5764,3 +5764,32 @@ export.summary	Low	nízká
 	Top to Bottom	Shora dolů
 	Expr	Výraz
 	Save Expression	Uložit výraz
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Chybějící požadavek
+	Scope violation	Porušení rozsahu
+	Risk	Riziko
+	Question	Otázka
+	Blocking issue	Blokující problém
+	Acceptance change	Změna přejímacího kritéria
+	Dependency	Závislost
+	Decision	Rozhodnutí
+	Addressed	Zodpovězeno
+	Resolved	Vyřešeno
+	Withdrawn	Staženo
+	Annotate selection	Okomentovat výběr
+	Resolve	Vyřešit
+	Annotations	Poznámky
+	Annotation	Poznámka
+	Your note:	Vaše poznámka:
+	Compare versions	Porovnání verzí
+	Agent context	Kontext agenta
+	unchanged	beze změny
+	changed	změněno
+	added	přidáno
+	removed	odstraněno
+	moved	přesunuto
+	renamed	přejmenováno
+	needs a new place	potřebuje nové místo
+	text is gone	text zmizel
+	The scope did not change.	Rozsah se nezměnil.
+	No differences in the text.	V textu nejsou rozdíly.

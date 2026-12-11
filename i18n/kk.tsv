@@ -5766,3 +5766,32 @@ export.summary	Low	төмен
 	Top to Bottom	Жоғарыдан төмен
 	Expr	Өрнек
 	Save Expression	Өрнекті сақтау
+# CFA4-DEV-PLANNOTATOR-001 F2: Plan Review annotation and compare labels
+	Missing requirement	Жетіспейтін талап
+	Scope violation	Көлемді бұзу
+	Risk	Тәуекел
+	Question	Сұрақ
+	Blocking issue	Бөгейтін мәселе
+	Acceptance change	Қабылдау өлшемінің өзгерісі
+	Dependency	Тәуелділік
+	Decision	Шешім
+	Addressed	Жауап берілді
+	Resolved	Шешілді
+	Withdrawn	Қайтарып алынды
+	Annotate selection	Таңдауға пікір қалдыру
+	Resolve	Шешу
+	Annotations	Ескертпелер
+	Annotation	Ескертпе
+	Your note:	Сіздің жазбаңыз:
+	Compare versions	Нұсқаларды салыстыру
+	Agent context	Агент контексті
+	unchanged	өзгермеген
+	changed	өзгерген
+	added	қосылған
+	removed	жойылған
+	moved	жылжытылған
+	renamed	қайта аталған
+	needs a new place	жаңа орын керек
+	text is gone	мәтін жоқ
+	The scope did not change.	Көлем өзгерген жоқ.
+	No differences in the text.	Мәтінде айырмашылық жоқ.
