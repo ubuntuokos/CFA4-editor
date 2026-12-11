@@ -272,7 +272,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         let v = n.attribute(name)?;
         let f = self.frames(v);
         if f.is_none() {
-            self.report.warn(format!("a time value {v:?} could not be read"));
+            self.report.unsupported(format!("a time value {v:?} could not be read"));
         }
         f
     }
@@ -306,7 +306,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             self.cur_mlt = mlt;
             let Some(pid) = t.attribute("producer") else { continue };
             let Some(&node) = self.ids.get(pid) else {
-                self.report.warn(format!("a track refers to the missing producer {pid:?}"));
+                self.report.unsupported(format!("a track refers to the missing producer {pid:?}"));
                 continue;
             };
             match node.tag_name().name() {
@@ -320,7 +320,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         let Some(inner_id) = inner.attribute("producer") else { continue };
                         match self.ids.get(inner_id) {
                             Some(&p) if p.tag_name().name() == "playlist" => lists.push(self.lay(p, kind)),
-                            _ => self.report.warn(format!("a track refers to the missing playlist {inner_id:?}")),
+                            _ => self.report.unsupported(format!("a track refers to the missing playlist {inner_id:?}")),
                         }
                     }
                     // a mix between two clips of one track lives in the track's own tractor
@@ -337,7 +337,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                                 tr.sort();
                             }
                         } else {
-                            self.report.warn(format!("{}: a mix could not be kept: its clips are not on one track", self.cur_track));
+                            self.report.unsupported(format!("{}: a mix could not be kept: its clips are not on one track", self.cur_track));
                         }
                     }
                     self.transitions(node, true);
@@ -389,7 +389,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             prop(tractor, "kdenlive:sequenceproperties.guides").or_else(|| self.ids.get("main_bin").and_then(|b| prop(*b, "kdenlive:docproperties.guides")));
         let Some(json) = json.map(str::trim).filter(|j| !j.is_empty()) else { return };
         let Ok(serde_json::Value::Array(list)) = serde_json::from_str::<serde_json::Value>(json) else {
-            self.report.warn("the guides could not be read");
+            self.report.unsupported("the guides could not be read");
             return;
         };
         for g in list.iter().take(MAX_GUIDES) {
@@ -417,7 +417,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             prop(tractor, "kdenlive:sequenceproperties.groups").or_else(|| self.ids.get("main_bin").and_then(|b| prop(*b, "kdenlive:docproperties.groups")));
         let Some(json) = json.map(str::trim).filter(|j| !j.is_empty()) else { return };
         let Ok(serde_json::Value::Array(list)) = serde_json::from_str::<serde_json::Value>(json) else {
-            self.report.warn("the clip groups could not be read");
+            self.report.unsupported("the clip groups could not be read");
             return;
         };
         for g in list.iter().take(MAX_GUIDES) {
@@ -451,7 +451,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             *c += 1;
         }
         if !self.b.ensure_tracks(seq, kind, at + 1) {
-            self.report.warn("tracks past the supported track count were not imported");
+            self.report.unsupported("tracks past the supported track count were not imported");
         }
         if let (Some(name), Some(t)) = (name, seq.tracks_mut(kind).get_mut(at)) {
             t.name = name;
@@ -480,12 +480,12 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 "entry" => {
                     self.entries += 1;
                     if self.entries > MAX_ENTRIES {
-                        self.report.warn(format!("more than {MAX_ENTRIES} playlist entries: the rest was not imported"));
+                        self.report.unsupported(format!("more than {MAX_ENTRIES} playlist entries: the rest was not imported"));
                         return out;
                     }
                     let Some(pid) = e.attribute("producer") else { continue };
                     let Some(&prod) = self.ids.get(pid) else {
-                        self.report.warn(format!("an entry refers to the missing producer {pid:?}"));
+                        self.report.unsupported(format!("an entry refers to the missing producer {pid:?}"));
                         continue;
                     };
                     if self.dialect != Dialect::Kdenlive && is_mix(prod) {
@@ -494,7 +494,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         let first = self.frames_attr(e, "in").unwrap_or(0).max(0);
                         let last = self.frames_attr(e, "out").or_else(|| self.frames_attr(prod, "out")).unwrap_or(first - 1);
                         let frames = last.saturating_sub(first).saturating_add(1).max(0);
-                        self.report.warn_at(
+                        self.report.unsupported_at(
                             format!("{}, frame {cursor}", self.cur_track),
                             format!("the {frames}-frame transition between two clips is not imported yet: the media under it is missing"),
                         );
@@ -507,7 +507,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         None => self.frames_attr(prod, "out"),
                     };
                     let Some(last) = last.filter(|l| *l >= first) else {
-                        self.report.warn(format!("the entry of {pid:?} has no usable in/out range"));
+                        self.report.unsupported(format!("the entry of {pid:?} has no usable in/out range"));
                         continue;
                     };
                     let frames = last.saturating_sub(first).saturating_add(1);
@@ -536,10 +536,10 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         for Laid { ti, start, .. } in list {
             let clip = ti.id;
             match self.b.place(seq, kind, at, ti) {
-                None => self.report.warn("a clip past the supported track count was not imported"),
+                None => self.report.unsupported("a clip past the supported track count was not imported"),
                 Some(placed) => {
                     if placed != at {
-                        self.report.warn("clips that overlap on one track (a mix) were placed on an extra track");
+                        self.report.converted("clips that overlap on one track (a mix) were placed on an extra track");
                     }
                     self.placed.push(Placed { mlt: self.cur_mlt, start, kind, track: placed, clip });
                     done.push((clip, placed));
@@ -570,7 +570,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
 
     fn make_media(&mut self, pid: &str, prod: Node<'a, 'd>, kind: TrackKind, depth: usize) -> Option<(ItemId, f64)> {
         if depth > MAX_DEPTH {
-            self.report.warn("producers nested too deeply: a clip was not imported");
+            self.report.unsupported("producers nested too deeply: a clip was not imported");
             return None;
         }
         let service = prop(prod, "mlt_service").unwrap_or("").to_string();
@@ -596,7 +596,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         Some((self.b.file_media(&path, &name, &path, &full, None), speed.abs()))
                     }
                     _ => {
-                        self.report.warn(format!("the speed clip {pid:?} has no usable speed or source"));
+                        self.report.unsupported(format!("the speed clip {pid:?} has no usable speed or source"));
                         None
                     }
                 }
@@ -609,10 +609,10 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             other => {
                 let label = if other.is_empty() { "an unknown producer".to_string() } else { format!("the producer service {other:?}") };
                 if kind == TrackKind::Audio {
-                    self.report.warn(format!("{label} is not supported: its clip was left out"));
+                    self.report.unsupported(format!("{label} is not supported: its clip was left out"));
                     return None;
                 }
-                self.report.warn(format!("{label} is not supported: a transparent placeholder was used"));
+                self.report.converted(format!("{label} is not supported: a transparent placeholder was used"));
                 let g = Generator::TransparentVideo;
                 let name = format!("{} (unsupported)", if other.is_empty() { "Producer" } else { other });
                 Some((self.b.generator_media(&format!("unsupported:{pid}"), &name, g, &spec, None), 1.0))
@@ -627,7 +627,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         if is_remote(resource) {
             let url = resource.trim().to_string();
             if self.remote_seen.insert(url.clone()) {
-                self.report.warn(format!(
+                self.report.converted(format!(
                     "the media {url:?} is a network resource that CFA4 does not open: its clip stays offline until it is relinked to a local file"
                 ));
             }
@@ -657,7 +657,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 continue;
             }
             let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
-            self.report.warn_at(at, format!("the effect {service:?} is not imported yet"));
+            self.report.unsupported_at(at, format!("the effect {service:?} is not imported yet"));
         }
     }
 
@@ -669,7 +669,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
     fn table_effect(&mut self, service: &str, kind: TrackKind, ti: &mut TrackItem) -> bool {
         let Some(entry) = crate::kdenlive_map::effect(service) else { return false };
         if entry.fit == crate::kdenlive_map::Fit::Missing {
-            self.report.warn(format!("the Kdenlive effect {service:?} has no CFA4 equivalent and was not imported"));
+            self.report.unsupported(format!("the Kdenlive effect {service:?} has no CFA4 equivalent and was not imported"));
             return true;
         }
         let Some(def) = cfa4_project::effect::find_effect(&entry.cfa4) else { return false };
@@ -683,7 +683,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         }
         ti.effects.push(def.instance());
         let approx = if entry.fit == crate::kdenlive_map::Fit::Close { " (a similar effect, not an identical one)" } else { "" };
-        self.report.warn(format!(
+        self.report.converted(format!(
             "the Kdenlive effect {service:?} was imported as CFA4's {:?}{approx} with default settings: its parameters are not imported yet",
             def.name
         ));
@@ -702,7 +702,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         // CFA4's Volume level runs from -287.5 to +15 dB
         let clamp = |v: f64| v.clamp(-287.5, 15.0);
         if keys.iter().any(|(_, v, _)| *v > 15.0) {
-            self.report.warn("a Volume gain above +15 dB was limited to +15 dB");
+            self.report.converted("a Volume gain above +15 dB was limited to +15 dB");
         }
         let first = keys.first().map(|k| clamp(k.1)).unwrap_or(0.0);
         let mut param = Param::new(ParamValue::Float(first));
@@ -768,7 +768,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             if mixes_done && matches!(prop(t, "mlt_service"), Some("luma" | "mix")) {
                 continue;
             }
-            self.report.warn(format!("the transition {service:?} is not imported yet"));
+            self.report.unsupported(format!("the transition {service:?} is not imported yet"));
         }
     }
 
@@ -794,12 +794,12 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
 
     fn one_mix(&mut self, t: Node<'a, 'd>, lists: &mut [Vec<Laid>], kind: TrackKind) -> Option<Transition> {
         let (Some(m0), Some(m1)) = (self.frames_attr(t, "in"), self.frames_attr(t, "out")) else {
-            self.report.warn(format!("{}: a mix has no usable range and was not imported", self.cur_track));
+            self.report.unsupported(format!("{}: a mix has no usable range and was not imported", self.cur_track));
             return None;
         };
         let at = format!("{}, frame {m0}", self.cur_track);
         if lists.len() < 2 || m1.saturating_sub(m0) < 2 {
-            self.report.warn_at(at, "a mix that is not between two playlists, or shorter than two frames, was not imported");
+            self.report.unsupported_at(at, "a mix that is not between two playlists, or shorter than two frames, was not imported");
             return None;
         }
         let swap = prop(t, "reverse") == Some("1");
@@ -810,21 +810,21 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             list.iter().enumerate().filter(|(_, l)| cover(l) > 0).max_by_key(|(_, l)| cover(l)).map(|(i, _)| i)
         };
         let (Some(o), Some(i)) = (lists.get(oi).and_then(pick), lists.get(ii).and_then(pick)) else {
-            self.report.warn_at(at, "a mix has no clip on both of its sides and was not imported");
+            self.report.unsupported_at(at, "a mix has no clip on both of its sides and was not imported");
             return None;
         };
         let (os, oe) = (lists[oi][o].start, lists[oi][o].end);
         let (is, ie) = (lists[ii][i].start, lists[ii][i].end);
         // the outgoing clip is there from before the mix to its end, the incoming one from its start on
         if !(os <= is && is <= m0 && m1 <= oe && oe <= ie) {
-            self.report.warn_at(at, "a mix between clips that are not laid out like a Kdenlive mix was not imported");
+            self.report.unsupported_at(at, "a mix between clips that are not laid out like a Kdenlive mix was not imported");
             return None;
         }
         let cut = m0 + (m1 - m0 + 1) / 2;
         let cut_t = self.rate.tick_of(cut);
         let (out_start, in_end) = (lists[oi][o].ti.start, lists[ii][i].ti.end());
         if cut_t <= out_start || cut_t >= in_end {
-            self.report.warn_at(at, "a mix whose clips another mix already trimmed too short was not imported");
+            self.report.unsupported_at(at, "a mix whose clips another mix already trimmed too short was not imported");
             return None;
         }
         let (out_id, in_id) = (lists[oi][o].ti.id, lists[ii][i].ti.id);
@@ -836,7 +836,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         inc.start = cut_t;
         let audio = kind == TrackKind::Audio;
         if prop(t, "mlt_service") == Some("luma") && prop(t, "resource").is_some_and(|r| !r.is_empty()) {
-            self.report.warn_at(at, "a luma wipe shape is not imported: the transition is a cross dissolve");
+            self.report.converted_at(at, "a luma wipe shape is not imported: the transition is a cross dissolve");
         }
         Some(Transition {
             id: TransitionId(self.b.alloc()),
