@@ -62,12 +62,12 @@ jobs:
       - name: Build melt (core, xml and kdenlive modules only)
         run: |
           cd "$RUNNER_TEMP/mlt-src"
-          args=""
-          for o in $(grep -ohE 'option\(MOD_[A-Z0-9_]+' CMakeLists.txt src/modules/CMakeLists.txt | sed 's/option(//' | sort -u); do
-            case "$o" in MOD_XML|MOD_KDENLIVE) ;; *) args="$args -D$o=OFF" ;; esac
-          done
+          args=()
+          while read -r o; do
+            case "$o" in MOD_XML|MOD_KDENLIVE) ;; *) args+=("-D$o=OFF") ;; esac
+          done < <(grep -ohE 'option\(MOD_[A-Z0-9_]+' CMakeLists.txt src/modules/CMakeLists.txt | sed 's/option(//' | sort -u)
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/melt" \
-            -DGPL=OFF -DGPL3=OFF -DSWIG_PYTHON=OFF $args
+            -DGPL=OFF -DGPL3=OFF -DSWIG_PYTHON=OFF "${args[@]}"
           cmake --build build
           cmake --install build
       - name: melt reports the pinned version
