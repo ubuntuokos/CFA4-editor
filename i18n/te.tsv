@@ -5829,3 +5829,4 @@ export.summary	Low	తక్కువ
 	No quick clip yet	ఇంకా త్వరిత క్లిప్ లేదు
 	Move the playhead over a clip to cut it	కత్తిరించడానికి ప్లేహెడ్‌ను క్లిప్ పైకి తీసుకెళ్లండి
 	Some files were not imported: {errors}	కొన్ని ఫైళ్లు దిగుమతి కాలేదు: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.

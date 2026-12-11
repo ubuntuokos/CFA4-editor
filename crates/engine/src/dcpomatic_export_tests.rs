@@ -101,11 +101,13 @@ fn the_master_is_prores_4444_with_sound_in_the_working_folder() {
     let mut st = dcp("flat");
     st.include_audio = false;
     st.caption_sidecar = Some("srt".into());
+    st.audio.binaural = Some(cfa4_export::BinauralOut::default());
     let m = master_settings(&st, Path::new("/w/master.mov"));
     assert_eq!(
         (m.format, m.prores_profile.as_str(), m.path.as_str(), m.include_audio, m.caption_sidecar),
         (Format::ProRes, "4444", "/w/master.mov", true, None)
     );
+    assert_eq!(m.audio.binaural, None, "the DCP gets the speaker mix, never the headphone rendering (DCPOMATIC-002 K1)");
     let w = work_dir(Path::new("/out/My Film"), 7);
     assert_eq!(w.parent(), Some(Path::new("/out")), "beside the film folder, on the same disk");
     let name = w.file_name().unwrap().to_string_lossy().into_owned();

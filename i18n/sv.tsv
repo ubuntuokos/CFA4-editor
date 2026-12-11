@@ -5827,3 +5827,4 @@ export.summary	Low	låg
 	No quick clip yet	Inget snabbklipp än
 	Move the playhead over a clip to cut it	Flytta uppspelningshuvudet över ett klipp för att klippa det
 	Some files were not imported: {errors}	Vissa filer importerades inte: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.

@@ -5828,3 +5828,4 @@ export.summary	Low	დაბალი
 	No quick clip yet	სწრაფი კლიპი ჯერ არ არის
 	Move the playhead over a clip to cut it	კლიპის გასაჭრელად დაკვრის მაჩვენებელი მასზე დააყენეთ
 	Some files were not imported: {errors}	ზოგიერთი ფაილი არ შემოიტანა: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP კინოთეატრის დინამიკებზე ჟღერს: DCP-o-matic იღებს დინამიკების მიქსს.

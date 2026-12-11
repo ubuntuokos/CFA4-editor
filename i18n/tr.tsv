@@ -5826,3 +5826,4 @@ export.summary	Low	düşük
 	No quick clip yet	Henüz hızlı klip yok
 	Move the playhead over a clip to cut it	Kesmek için oynatma kafasını bir klibin üzerine getirin
 	Some files were not imported: {errors}	Bazı dosyalar içe aktarılamadı: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.

@@ -5834,3 +5834,4 @@
 	No quick clip yet	クイッククリップはまだありません
 	Move the playhead over a clip to cut it	カットするには再生ヘッドをクリップの上に置いてください
 	Some files were not imported: {errors}	一部のファイルを読み込めませんでした: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。

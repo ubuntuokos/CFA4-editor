@@ -5827,3 +5827,4 @@ export.summary	Low	χαμηλή
 	No quick clip yet	Δεν υπάρχει ακόμη γρήγορο κλιπ
 	Move the playhead over a clip to cut it	Τοποθετήστε την κεφαλή αναπαραγωγής πάνω σε ένα κλιπ για να το κόψετε
 	Some files were not imported: {errors}	Ορισμένα αρχεία δεν εισήχθησαν: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.

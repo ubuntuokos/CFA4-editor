@@ -5828,3 +5828,4 @@ export.summary	Low	žema
 	No quick clip yet	Greitojo klipo dar nėra
 	Move the playhead over a clip to cut it	Norėdami kirpti, perkelkite grojimo galvutę ant klipo
 	Some files were not imported: {errors}	Kai kurie failai neimportuoti: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.

@@ -5827,3 +5827,4 @@ export.summary	Low	төмен
 	No quick clip yet	Әзірге жылдам клип жоқ
 	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
 	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.

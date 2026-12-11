@@ -5825,3 +5825,4 @@ export.summary	Low	низак
 	No quick clip yet	Још нема брзог клипа
 	Move the playhead over a clip to cut it	За сечење поставите главу репродукције изнад клипа
 	Some files were not imported: {errors}	Неке датотеке нису увезене: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се репродукује на биоскопским звучницима: DCP-o-matic добија микс за звучнике.

@@ -5865,3 +5865,4 @@ export.summary	Low	alacsony
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
 	Certificates	Tanúsítványok
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.

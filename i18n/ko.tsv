@@ -5819,3 +5819,4 @@
 	No quick clip yet	아직 빠른 클립이 없습니다
 	Move the playhead over a clip to cut it	자르려면 재생 헤드를 클립 위에 두세요
 	Some files were not imported: {errors}	일부 파일을 가져오지 못했습니다: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP는 극장 스피커로 재생됩니다. DCP-o-matic에는 스피커용 믹스가 전달됩니다.

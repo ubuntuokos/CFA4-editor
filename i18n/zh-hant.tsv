@@ -5824,3 +5824,4 @@ export.summary	Low	低
 	No quick clip yet	尚無快速剪輯
 	Move the playhead over a clip to cut it	將播放頭移到剪輯上方即可剪下
 	Some files were not imported: {errors}	部分檔案未能匯入：{errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。

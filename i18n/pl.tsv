@@ -5825,3 +5825,4 @@ export.summary	Low	niska
 	No quick clip yet	Nie ma jeszcze szybkiego klipu
 	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
 	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP jest odtwarzany przez głośniki kinowe: DCP-o-matic otrzymuje miks głośnikowy.

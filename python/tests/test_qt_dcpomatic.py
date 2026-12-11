@@ -244,6 +244,12 @@ def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app: Any, tmp_pat
         rows = dlg.dcpomatic.rows
         assert not rows.standard.isHidden() and rows.standard.objectName() == "export.dcpomatic.standard"
         assert not dlg.dcp_stereo.isEnabled() and not dlg.dcp_immersive.isEnabled(), "CFA4-only DCP rows are greyed"
+        # CFA4-DCPOMATIC-002 K1: no headphone (binaural) mix for a cinema, whatever the row said
+        assert not dlg.rows.binaural.isEnabled()
+        dlg.rows.binaural.setChecked(True)
+        dlg._touch("binaural")
+        assert dlg.params()["settings"]["audio"]["binaural"] is None
+        dlg.rows.binaural.setChecked(False)
         rows.standard.setCurrentIndex(rows.standard.findData("interop"))
         dlg.range.setCurrentIndex(dlg.range.findData("custom"))
         dlg.start.setValue(0.0)

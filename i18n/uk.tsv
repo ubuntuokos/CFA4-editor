@@ -5808,3 +5808,4 @@
 	No quick clip yet	Швидкого кліпу ще немає
 	Move the playhead over a clip to cut it	Щоб розрізати кліп, поставте над ним вказівник відтворення
 	Some files were not imported: {errors}	Деякі файли не імпортовано: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.

@@ -5828,3 +5828,4 @@ export.summary	Low	ниско
 	No quick clip yet	Все още няма бърз клип
 	Move the playhead over a clip to cut it	Поставете главата за възпроизвеждане върху клип, за да го срежете
 	Some files were not imported: {errors}	Някои файлове не бяха импортирани: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се възпроизвежда през кино тонколони: DCP-o-matic получава микса за тонколони.

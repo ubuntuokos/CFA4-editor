@@ -5827,3 +5827,4 @@ export.summary	Low	matala
 	No quick clip yet	Ei vielä pikaleikettä
 	Move the playhead over a clip to cut it	Siirrä toistopää leikkeen päälle leikataksesi sen
 	Some files were not imported: {errors}	Joitakin tiedostoja ei tuotu: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP soi elokuvateatterin kaiuttimista: DCP-o-matic saa kaiutinmiksauksen.

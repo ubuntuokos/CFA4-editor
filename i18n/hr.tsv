@@ -5827,3 +5827,4 @@ export.summary	Low	niska
 	No quick clip yet	Još nema brzog isječka
 	Move the playhead over a clip to cut it	Za rez postavite glavu reprodukcije iznad isječka
 	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reproducira na kino zvučnicima: DCP-o-matic dobiva miks za zvučnike.
