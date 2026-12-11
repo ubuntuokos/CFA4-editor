@@ -6052,4 +6052,50 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Write what the narrator says first	Előbb írd meg, mit mond a narrátor
 	Fit Narration to Clip	Narráció illesztése a klip hosszához
 	Certificates	Tanúsítványok
+<<<<<<< HEAD
 	Segments to Subclips	Szegmensek alklipekké
+=======
+	(deleted)	(törölt)
+	Add comment	Megjegyzés hozzáadása
+	All states	Minden állapot
+	Approve	Jóváhagyás
+	Assign	Hozzárendelés
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Megjegyzés (egyes lépésekhez kötelező)
+	Comments	Megjegyzések
+	Due date	Határidő
+	Estimate	Becslés
+	Flow	Folyamat
+	Make ready	Előkészítés
+	Mine	Az enyémek
+	New person	Új személy
+	New subtask	Új részfeladat
+	New task	Új feladat
+	Omit	Elhagyás
+	Overdue	Lejárt
+	People	Személyek
+	Person	Személy
+	Priority	Prioritás
+	Request changes	Módosítás kérése
+	Retire	Visszavonás
+	Select the parent task first.	Előbb válaszd ki a szülő feladatot.
+	Someone else changed this meanwhile. Refresh and try again.	Közben valaki más módosította. Frissíts, és próbáld újra.
+	Submit for review	Beküldés felülvizsgálatra
+	Subtasks can be nested at most three levels deep.	A részfeladatok legfeljebb három szintig ágyazhatók.
+	The command was refused:	A parancsot elutasították:
+	The comment is too long.	A megjegyzés túl hosszú.
+	The database is not reachable.	Az adatbázis nem érhető el.
+	The due date is before the start date.	A határidő a kezdés előtt van.
+	The element does not accept this kind of task.	Az elem nem fogad ilyen típusú feladatot.
+	The task has subtasks or history and cannot be deleted; retire it instead.	A feladatnak vannak részfeladatai vagy előzményei, ezért nem törölhető; vond vissza helyette.
+	The task no longer exists.	A feladat már nem létezik.
+	The two tasks belong to different productions.	A két feladat különböző produkcióhoz tartozik.
+	This dependency would make the tasks wait for each other.	Ez a függőség kölcsönös várakozást okozna a feladatok között.
+	This step is not allowed yet.	Ez a lépés még nem engedélyezett.
+	This step needs a comment.	Ehhez a lépéshez megjegyzés kell.
+	Urgent	Sürgős
+	You are not allowed to do this.	Ehhez nincs jogosultságod.
+	min	perc
+	waits for {id} ({kind})	várakozik erre: {id} ({kind})
+	{id} waits for this ({kind})	{id} erre vár ({kind})
+>>>>>>> pr523

@@ -29,6 +29,7 @@ _OPS = {
 ALLOWED_FIELDS: dict[str, frozenset[str]] = {
     "production": frozenset({"description", "planned_start", "planned_end", "episode_count", "width", "height", "start_timecode"}),
     "entity": frozenset({"description", "frame_in", "frame_out", "handle_in", "handle_out"}),
+    "task": frozenset({"description", "start_date", "due_date", "estimate_minutes", "priority"}),
 }
 
 
@@ -39,6 +40,7 @@ class GuardContext(Protocol):
     def link_count(self, link_type: str) -> int: ...
     def field(self, name: str) -> Any: ...
     def today(self) -> date: ...
+    def open_predecessors(self) -> int: ...
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,16 @@ def _linked(params: Mapping[str, Any], _kind: str) -> None:
         raise WorkflowDefinitionInvalid("linked_count link_type is empty or too long")
 
 
+def _task_only(_params: Mapping[str, Any], kind: str) -> None:
+    if kind != "task":
+        raise WorkflowDefinitionInvalid(f"this predicate is for tasks, not {kind!r}")
+
+
+def _task_category(params: Mapping[str, Any], kind: str) -> None:
+    _task_only(params, kind)
+    _category(params, kind)
+
+
 def _is_set(value: Any) -> bool:
     return value is not None and value != ""
 
@@ -90,6 +102,11 @@ PREDICATES: dict[str, Predicate] = {
     "all_children_in_state": Predicate(
         {"category": str}, _category, lambda c, p: all(x == p["category"] for x in c.child_categories())
     ),
+    # step 5 (G2-05 section 5): the subtasks and the dependencies of a task
+    "all_subtasks_in_state": Predicate(
+        {"category": str}, _task_category, lambda c, p: all(x == p["category"] for x in c.child_categories())
+    ),
+    "predecessors_done": Predicate({}, _task_only, lambda c, p: c.open_predecessors() == 0),
     "linked_count": Predicate(
         {"link_type": str, "op": str, "value": int}, _linked, lambda c, p: _OPS[p["op"]](c.link_count(p["link_type"]), p["value"])
     ),

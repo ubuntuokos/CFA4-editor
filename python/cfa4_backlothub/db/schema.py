@@ -289,3 +289,104 @@ workflow_state_period = Table(
     Column("entered_at", TIMESTAMP(timezone=True), primary_key=True),
     Column("left_at", TIMESTAMP(timezone=True)),
 )
+
+# ---- Task Management (G2-05 section 4, migration 0006)
+
+person = Table(
+    "person",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("display_name", Text, nullable=False),
+    Column("anonymized_at", TIMESTAMP(timezone=True)),
+    Column("os_user_ref", Text),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+task_type = Table(
+    "task_type",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("label_key", Text, nullable=False),
+    Column("applies_to_entity_type_id", Uuid),
+    Column("default_workflow_code", Text, nullable=False),
+    Column("color", Text),
+    Column("ordinal", SmallInteger, nullable=False),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+task_recurrence = Table(
+    "task_recurrence",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("template", JSONB, nullable=False),
+    Column("rrule", Text, nullable=False),
+    Column("dtstart", Date, nullable=False),
+    Column("until", Date),
+    Column("materialized_until", Date),
+    Column("active", Boolean, nullable=False),
+    *_common(),
+)
+
+task = Table(
+    "task",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("entity_id", Uuid),
+    Column("parent_task_id", Uuid),
+    Column("task_type_id", Uuid, nullable=False),
+    Column("title", Text, nullable=False),
+    Column("description", Text),
+    Column("status_id", Uuid, nullable=False),
+    Column("priority", Text, nullable=False),
+    Column("estimate_minutes", Integer),
+    Column("start_date", Date),
+    Column("due_date", Date),
+    Column("actual_start_at", TIMESTAMP(timezone=True)),
+    Column("actual_end_at", TIMESTAMP(timezone=True)),
+    Column("recurrence_id", Uuid),
+    Column("occurrence_date", Date),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+task_assignment = Table(
+    "task_assignment",
+    metadata,
+    Column("task_id", Uuid, primary_key=True),
+    Column("person_id", Uuid, primary_key=True),
+    Column("role", Text, primary_key=True),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+task_dependency = Table(
+    "task_dependency",
+    metadata,
+    Column("predecessor_id", Uuid, primary_key=True),
+    Column("successor_id", Uuid, primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("lag_days", Integer, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+comment = Table(
+    "comment",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("subject_kind", Text, nullable=False),
+    Column("subject_id", Uuid, nullable=False),
+    Column("author_person_id", Uuid, nullable=False),
+    Column("body", Text, nullable=False),
+    Column("reply_to_id", Uuid),
+    Column("transition_code", Text),
+    Column("edited_at", TIMESTAMP(timezone=True)),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)

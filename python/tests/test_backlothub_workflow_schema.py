@@ -62,17 +62,17 @@ def test_migration_up_down_up(info: str) -> None:
     eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
     try:
         migrate.upgrade(eng)
-        assert migrate.current(eng) == migrate.head() == "0005"
+        assert migrate.current(eng) == migrate.head() == "0006"
         migrate.downgrade(eng, "0003")
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.workflow_definition')")).scalar_one() is None
             assert conn.execute(text("SELECT to_regclass('backlot.workflow_overdue')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert migrate.current(eng) == "0005"
-        with eng.connect() as conn:  # the seeded base flows: the production and the seven structural element types
+        assert migrate.current(eng) == "0006"
+        with eng.connect() as conn:  # the seeded base flows: the production, the seven structural element types and the task
             rows = conn.execute(text("SELECT code, state FROM backlot.workflow_definition ORDER BY code")).all()
         assert [r[0] for r in rows] == ["episode_default", "production_default", "scene_default", "season_default", "sequence_default",
-                                        "shot_default", "spot_default", "unit_default"]  # fmt: skip
+                                        "shot_default", "spot_default", "task_default", "unit_default"]  # fmt: skip
         assert {r[1] for r in rows} == {"active"}
     finally:
         eng.dispose()
