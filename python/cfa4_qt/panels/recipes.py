@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QMessageBox,
     QPlainTextEdit,
     QPushButton,
     QSizePolicy,
@@ -88,6 +89,7 @@ MAX_TRACKS = 64
 MAX_POINTS = 600
 SETTINGS_KEY = "panels/recipes/folder"
 SAMPLES = 120
+REPLACE_HINT = "give `replace: true`"  # the engine's refusal text when keyframes would be overwritten (J-1)
 # one colour per curve, from the theme's chart-safe accents (cycled)
 PALETTE = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")
 
@@ -651,6 +653,31 @@ class RecipeBrowserPanel(QWidget):
         # a transition recipe goes across the edit of the two selected clips
         transition = any(r.get("id") == self.current and r.get("category") == "transition" for r in self.recipes)
         self.command.emit("recipe.applyTransition" if transition else "recipe.apply", {"recipe": self.current, "params": dict(self.params)})
+
+    def apply_refused(self, command: str, params: dict[str, Any], message: str) -> bool:
+        """The engine refused an Apply because the clip already has keyframes inside the recipe's
+        time range (J-1). Ask once; on yes, send the same call again with ``replace`` (one undo
+        step). True when it was sent again."""
+        if command not in ("recipe.apply", "recipe.applyTransition") or params.get("replace") or REPLACE_HINT not in message:
+            return False
+        if not self.confirm_replace(message):
+            self._say(tr("Nothing was changed: the clip keeps its keyframes."))
+            return False
+        self.command.emit(command, {**params, "replace": True})
+        return True
+
+    def confirm_replace(self, message: str) -> bool:
+        """The question (No by default); automation id ``recipes.confirmReplace``."""
+        box = QMessageBox(
+            QMessageBox.Icon.Question,
+            tr("Replace keyframes"),
+            tr("The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.") + "\n\n" + message,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            self,
+        )
+        box.setObjectName("recipes.confirmReplace")
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        return box.exec() == QMessageBox.StandardButton.Yes
 
     # ----- control channel -----
     def automation_parts(self) -> list[tuple[str, QRect, str]]:
