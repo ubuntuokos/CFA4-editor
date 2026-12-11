@@ -43,7 +43,7 @@ CONDA_FILES = ("environment.yml", "environment.yaml", ".condarc", "conda-lock.ym
 
 RELEASE_URL = re.compile(r"github\.com/([^/\s\"'`]+/[^/\s\"'`]+)/releases/(download|latest)\b([^\s\"'`)]*)")
 GH_DOWNLOAD = re.compile(r"\bgh\s+release\s+download\b(.*)")
-GH_REPO_FLAG = re.compile(r"(?:-R|--repo)[\s=]+[\"']?([^\s\"']+)")
+GH_REPO_FLAG = re.compile(r"(?:-R|--repo)[\s=]+[\"']?([^\s\"'\\]+)")
 CONDA_CMD = re.compile(r"\b(?:conda|mamba|micromamba)\s+(?:install|create|env|activate|run|update)\b")
 CONDA_ACTION = re.compile(r"uses:\s*[\"']?(?:conda-incubator/setup-miniconda|mamba-org/)")
 RUNS_ON = re.compile(r"^\s*runs-on:\s*(.+)$")
