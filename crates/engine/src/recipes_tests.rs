@@ -375,3 +375,55 @@ fn a_transition_takes_the_two_selected_clips_in_time_order() {
     s.state.selection = vec![ClipId(c[0])];
     assert!(s.execute("recipe.applyTransition", json!({"recipe": "dip-fade"})).is_err(), "one clip is not an edit");
 }
+
+// ---------- the browser's gaps (J-5) ----------
+
+#[test]
+fn search_finds_recipes_by_what_moves_and_what_it_moves() {
+    let (mut s, _d) = library();
+    // free text reaches the property names and the slot names
+    let by_property = s.execute("recipe.search", json!({"query": "rotation"})).unwrap();
+    assert_eq!(by_property["recipes"][0]["id"], json!("blur-in"), "{by_property}");
+    let by_slot = s.execute("recipe.search", json!({"query": "title"})).unwrap();
+    assert_eq!(by_slot["recipes"].as_array().unwrap().len(), 1);
+    // the filters: a family, one property, a slot
+    let family = s.execute("recipe.search", json!({"property": "position"})).unwrap();
+    assert_eq!(family["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap()).collect::<Vec<_>>(), ["soft-title-rise"]);
+    assert_eq!(s.execute("recipe.search", json!({"property": "position_x"})).unwrap()["recipes"].as_array().unwrap().len(), 0);
+    assert_eq!(s.execute("recipe.search", json!({"property": "position_y"})).unwrap()["recipes"].as_array().unwrap().len(), 1);
+    let slot = s.execute("recipe.search", json!({"target": "B"})).unwrap();
+    assert_eq!(slot["recipes"][0]["id"], json!("blur-in"), "a slot name matches whatever its case: {slot}");
+    // every row names its properties and where it comes from
+    assert_eq!(family["recipes"][0]["origin"], json!("own"));
+    assert_eq!(family["recipes"][0]["properties"], json!(["opacity", "position_y", "scale_x"]));
+    // the facets of the whole library, for the filter rows
+    assert_eq!(family["origins"], json!({"own": 2}));
+    assert_eq!(family["motions"]["position"], json!(1));
+    assert_eq!(family["motions"]["blur"], json!(1));
+}
+
+#[test]
+fn search_filters_by_origin_and_by_a_list_of_ids() {
+    let mut mine = rise();
+    mine["id"] = json!("my-rise");
+    mine["name"] = json!("My rise");
+    mine["provenance"] = json!({"origin": "user_made", "author": "István"});
+    let dir = tmp_dir("recipes-origin");
+    std::fs::write(dir.join("rise.json"), serde_json::to_vec(&rise()).unwrap()).unwrap();
+    std::fs::write(dir.join("mine.json"), serde_json::to_vec(&mine).unwrap()).unwrap();
+    let mut s = Session::default();
+    s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    let all = s.execute("recipe.search", json!({})).unwrap();
+    assert_eq!(all["recipes"].as_array().unwrap().len(), 2, "{all}");
+    assert_eq!(all["origins"], json!({"own": 1, "user_made": 1}));
+    let own = s.execute("recipe.search", json!({"origin": "own"})).unwrap();
+    assert_eq!(own["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap()).collect::<Vec<_>>(), ["soft-title-rise"]);
+    let user = s.execute("recipe.search", json!({"origin": "user_made"})).unwrap();
+    assert_eq!(user["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap()).collect::<Vec<_>>(), ["my-rise"]);
+    assert!(s.execute("recipe.search", json!({"origin": "donor"})).is_err(), "an unknown origin is refused");
+    // ids: only those; an empty list is none, not all
+    let some = s.execute("recipe.search", json!({"ids": ["soft-title-rise"]})).unwrap();
+    assert_eq!(some["recipes"].as_array().unwrap().len(), 1);
+    assert_eq!(s.execute("recipe.search", json!({"ids": []})).unwrap()["recipes"].as_array().unwrap().len(), 0);
+    assert!(s.execute("recipe.search", json!({"ids": "soft-title-rise"})).is_err());
+}

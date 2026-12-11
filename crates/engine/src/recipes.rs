@@ -458,6 +458,22 @@ fn search(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(CMD, format!("unknown category `{c}`")));
     }
     let tag = str_p(p, "tag").filter(|t| !t.is_empty()).map(str::to_lowercase);
+    // where the recipe comes from (J-5): own work, taken from a donor with an open licence, or made by the user
+    let origin = match str_p(p, "origin") {
+        None | Some("") | Some("all") => None,
+        Some(o @ ("own" | "imported" | "user_made")) => Some(o.to_string()),
+        Some(o) => return Err(bad(CMD, format!("unknown origin `{o}` (own, imported, user_made)"))),
+    };
+    // the kind of motion: a family (`position`) or one property (`position_x`)
+    let motion = str_p(p, "property").filter(|m| !m.is_empty() && *m != "all").map(str::to_lowercase);
+    // a slot name the recipe animates
+    let target = str_p(p, "target").filter(|m| !m.is_empty()).map(str::to_lowercase);
+    // only these ids (the panel's favourites and recently used)
+    let only: Option<Vec<String>> = match p.get("ids") {
+        None | Some(Value::Null) => None,
+        Some(Value::Array(a)) => Some(a.iter().filter_map(|v| v.as_str().map(str::to_string)).take(1000).collect()),
+        Some(_) => return Err(bad(CMD, "`ids` must be a list of recipe ids")),
+    };
     let ids: Vec<String> = if query.is_empty() {
         // an empty query lists every offerable recipe by name
         let mut v: Vec<(String, String)> = s
@@ -472,7 +488,24 @@ fn search(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let mut out = Vec::new();
     for id in ids {
-        let Some(j) = summary(&s.recipes, &id) else { continue };
+        if only.as_ref().is_some_and(|o| !o.contains(&id)) {
+            continue;
+        }
+        let Some(mut j) = summary(&s.recipes, &id) else { continue };
+        let Some(e) = s.recipes.latest(&id) else { continue };
+        let props = motion_properties(&e.recipe);
+        let org = e.recipe.provenance.origin.as_str();
+        if origin.as_deref().is_some_and(|o| o != org) {
+            continue;
+        }
+        if motion.as_deref().is_some_and(|m| !props.iter().any(|p| p == m || p.split('_').next() == Some(m))) {
+            continue;
+        }
+        if target.as_deref().is_some_and(|t| !slots(&e.recipe).iter().any(|s| s.to_lowercase() == t)) {
+            continue;
+        }
+        j["origin"] = json!(org);
+        j["properties"] = json!(props);
         if category.as_deref().is_some_and(|c| j["category"] != json!(c)) {
             continue;
         }
@@ -487,15 +520,32 @@ fn search(s: &mut Session, p: &Value) -> Result<Value> {
     // the facets of the whole library, so a filter row can be drawn without a second query
     let mut categories: BTreeMap<&str, u32> = BTreeMap::new();
     let mut tags: BTreeMap<String, u32> = BTreeMap::new();
+    let mut origins: BTreeMap<&str, u32> = BTreeMap::new();
+    let mut motions: BTreeMap<String, u32> = BTreeMap::new();
     for id in s.recipes.ids() {
         if let Some(e) = s.recipes.latest(id).filter(|e| e.meta.approval.usable()) {
             *categories.entry(e.recipe.category.as_str()).or_default() += 1;
+            *origins.entry(e.recipe.provenance.origin.as_str()).or_default() += 1;
+            let mut families: Vec<String> = motion_properties(&e.recipe).iter().filter_map(|p| p.split('_').next().map(str::to_string)).collect();
+            families.sort();
+            families.dedup();
+            for f in families {
+                *motions.entry(f).or_default() += 1;
+            }
             for t in &e.recipe.tags {
                 *tags.entry(t.to_lowercase()).or_default() += 1;
             }
         }
     }
-    Ok(json!({"recipes": out, "categories": categories, "tags": tags, "total": s.recipes.len()}))
+    Ok(json!({"recipes": out, "categories": categories, "tags": tags, "origins": origins, "motions": motions, "total": s.recipes.len()}))
+}
+
+/// The properties a recipe moves, sorted and unique (`position_y`, `opacity`, …).
+fn motion_properties(r: &Recipe) -> Vec<String> {
+    let mut v: Vec<String> = r.steps.iter().map(|s| s.property.as_str().to_string()).collect();
+    v.sort();
+    v.dedup();
+    v
 }
 
 fn find_recipe<'a>(s: &'a Session, cmd: &str, p: &Value) -> Result<&'a cfa4_recipe::registry::Entry> {
@@ -767,7 +817,7 @@ pub fn commands() -> Vec<CommandSpec> {
             label: "Search Recipes",
             menu: &[],
             shortcut: None,
-            params: r#"{"query":str? (empty lists all by name),"category":str?,"tag":str?,"limit":n?}"#,
+            params: r#"{"query":str? (empty lists all by name),"category":str?,"tag":str?,"origin":"own"|"imported"|"user_made"?,"property":str? (a family such as position, or one property such as position_x),"target":str? (a slot name),"ids":[id]? (only these),"limit":n?}"#,
             enabled: always,
             run: search,
             journal: false,

@@ -66,7 +66,7 @@ Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate 
 | J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
 | J-3 `ApprovalStatus` exists twice | open | one small topic PR unifies it |
 | J-4 the schema is narrower than the F2 primitive list (no cubic Bézier, spline, bounce, elastic, back, custom easing, motion blur, anchor, path, mask) | open | schema v2; until then F2 is "partly" |
-| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | open | F5 open items |
+| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | done | `recipe.search` takes `origin`, `property`, `target` and `ids`, the free text reaches property and slot names, and the panel has the Show (all, favourites, recently used), Origin and Motion filters and a favourite button. Favourites and the 12 most recent recipes are the user's own lists in the Qt settings (`panels/recipes/favourites`, `panels/recipes/recent`), not part of a project |
 | J-6 F1 gaps: a compatibility field, archive-extraction checks | open | the archive check only if an archive import is ever built |
 | J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
 | J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |

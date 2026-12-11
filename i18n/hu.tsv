@@ -5256,6 +5256,17 @@ export.summary	Low	alacsony
 	Interaction	Interakció
 	UI entrance	Felület-belépő
 	Data	Adat
+	Own	Saját
+	Imported	Átvett
+	Mine	Én készítettem
+	Motion blur	Mozgási elmosás
+	All recipes	Összes recept
+	Favourites	Kedvencek
+	Recently used	Legutóbb használt
+	All origins	Minden eredet
+	All motion	Minden mozgás
+	Add to favourites	Hozzáadás a kedvencekhez
+	Remove from favourites	Eltávolítás a kedvencekből
 	Position X	Pozíció X
 	Position Y	Pozíció Y
 	Scale width	Méret (szélesség)

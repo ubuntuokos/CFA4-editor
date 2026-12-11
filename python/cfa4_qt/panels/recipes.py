@@ -87,6 +87,21 @@ MAX_ROWS = 500  # what an engine sends is untrusted
 MAX_TRACKS = 64
 MAX_POINTS = 600
 SETTINGS_KEY = "panels/recipes/folder"
+FAVOURITES_KEY = "panels/recipes/favourites"
+RECENT_KEY = "panels/recipes/recent"
+MAX_FAVOURITES = 500
+MAX_RECENT = 12
+ORIGINS = {"own": N_("Own"), "imported": N_("Imported"), "user_made": N_("Mine")}
+MOTIONS = {
+    "position": N_("Position"),
+    "scale": N_("Scale"),
+    "rotation": N_("Rotation"),
+    "opacity": N_("Opacity"),
+    "blur": N_("Blur"),
+    "anchor": N_("Anchor"),
+    "shutter": N_("Motion blur"),
+}
+SHOW_ALL, SHOW_FAVOURITES, SHOW_RECENT = "all", "favourites", "recent"
 SAMPLES = 120
 # one colour per curve, from the theme's chart-safe accents (cycled)
 PALETTE = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")
@@ -219,6 +234,7 @@ class RecipeBrowserPanel(QWidget):
         self.folder = ""
         self.recipes: list[dict[str, Any]] = []
         self.current: str | None = None  # the recipe id shown
+        self._memory: dict[str, list[str]] = {}  # favourites and recent when there are no settings
         self.detail: dict[str, Any] | None = None
         self.params: dict[str, Any] = {}  # name → value as the engine takes it
         self.editors: dict[str, QWidget] = {}
@@ -265,6 +281,22 @@ class RecipeBrowserPanel(QWidget):
         filters.addWidget(self.category, 1)
         filters.addWidget(self.tag, 1)
         ll.addLayout(filters)
+        more = QHBoxLayout()
+        self.show_set = QComboBox(left)
+        self.show_set.setObjectName("recipes.show")
+        for key, label in ((SHOW_ALL, N_("All recipes")), (SHOW_FAVOURITES, N_("Favourites")), (SHOW_RECENT, N_("Recently used"))):
+            self.show_set.addItem(tr(label), key)
+        self.show_set.currentIndexChanged.connect(lambda _i: self._filters_changed())
+        self.origin = QComboBox(left)
+        self.origin.setObjectName("recipes.origin")
+        self.origin.currentIndexChanged.connect(lambda _i: self._filters_changed())
+        self.motion = QComboBox(left)
+        self.motion.setObjectName("recipes.motion")
+        self.motion.currentIndexChanged.connect(lambda _i: self._filters_changed())
+        more.addWidget(self.show_set, 1)
+        more.addWidget(self.origin, 1)
+        more.addWidget(self.motion, 1)
+        ll.addLayout(more)
         self.list = QListWidget(left)
         self.list.setObjectName("recipes.list")
         self.list.currentItemChanged.connect(self._row_changed)
@@ -331,7 +363,15 @@ class RecipeBrowserPanel(QWidget):
         self.apply_button.setObjectName("recipes.apply")
         self.apply_button.setEnabled(False)
         self.apply_button.clicked.connect(self.apply)
-        rl.addWidget(self.apply_button)
+        self.favourite = QPushButton(tr("Add to favourites"), right)
+        self.favourite.setObjectName("recipes.favourite")
+        self.favourite.setCheckable(True)
+        self.favourite.setEnabled(False)
+        self.favourite.clicked.connect(self.toggle_favourite)
+        buttons = QHBoxLayout()
+        buttons.addWidget(self.apply_button, 1)
+        buttons.addWidget(self.favourite)
+        rl.addLayout(buttons)
         self.note = QLabel("", right)
         self.note.setObjectName("recipes.message")
         self.note.setWordWrap(True)
@@ -406,18 +446,31 @@ class RecipeBrowserPanel(QWidget):
         tag = self.tag.currentData()
         if isinstance(tag, str) and tag != ALL:
             params["tag"] = tag
+        origin = self.origin.currentData()
+        if isinstance(origin, str) and origin != ALL:
+            params["origin"] = origin
+        motion = self.motion.currentData()
+        if isinstance(motion, str) and motion != ALL:
+            params["property"] = motion
+        show = self.show_set.currentData()
+        if show == SHOW_FAVOURITES:
+            params["ids"] = self._ids(FAVOURITES_KEY)
+        elif show == SHOW_RECENT:
+            params["ids"] = self._ids(RECENT_KEY)
         self.engine.execute("recipe.search", params, on_reply=self._searched, on_error=lambda m: self._say(str(m)))
 
     def _filters_changed(self) -> None:
         if not self._loading:
             self.refresh()
 
-    def _fill_filters(self, categories: dict[str, Any], tags: dict[str, Any]) -> None:
+    def _fill_filters(self, categories: dict[str, Any], tags: dict[str, Any], origins: dict[str, Any] | None = None, motions: dict[str, Any] | None = None) -> None:
         self._loading = True
         try:
             sets: list[tuple[QComboBox, str, dict[str, Any], dict[str, str]]] = [
                 (self.category, tr("All categories"), categories, dict(CATEGORIES)),
                 (self.tag, tr("All tags"), tags, {}),
+                (self.origin, tr("All origins"), origins or {}, dict(ORIGINS)),
+                (self.motion, tr("All motion"), motions or {}, dict(MOTIONS)),
             ]
             for combo, label, facets, names in sets:
                 keep = combo.currentData()
@@ -436,7 +489,10 @@ class RecipeBrowserPanel(QWidget):
             return
         rows = [r for r in _list(result.get("recipes"))[:MAX_ROWS] if isinstance(r, dict) and isinstance(r.get("id"), str)]
         self.recipes = rows
-        self._fill_filters(_dict(result.get("categories")), _dict(result.get("tags")))
+        self._fill_filters(_dict(result.get("categories")), _dict(result.get("tags")), _dict(result.get("origins")), _dict(result.get("motions")))
+        if self.show_set.currentData() == SHOW_RECENT:
+            order = self._ids(RECENT_KEY)
+            rows.sort(key=lambda r: order.index(r["id"]) if r["id"] in order else len(order))
         self._loading = True
         try:
             self.list.clear()
@@ -493,6 +549,7 @@ class RecipeBrowserPanel(QWidget):
         self.detail = result
         enabled = result is not None
         self.apply_button.setEnabled(enabled)
+        self._sync_favourite()
         self.source.setEnabled(enabled)
         if result is None:
             self.name.setText(tr("Select a recipe"))
@@ -644,10 +701,50 @@ class RecipeBrowserPanel(QWidget):
             self._draw(result)
             self._say(tr("The source text is valid; this is its preview. Apply uses the library recipe."))
 
+    # ----- favourites and recently used (J-5): the user's own lists, kept in the settings -----
+    def _ids(self, key: str) -> list[str]:
+        raw: Any = self.settings.value(key, []) if self.settings is not None else self._memory.get(key, [])
+        if isinstance(raw, str):
+            raw = [raw] if raw else []
+        return [x for x in raw if isinstance(x, str)][:MAX_FAVOURITES] if isinstance(raw, (list, tuple)) else []
+
+    def _store_ids(self, key: str, ids: list[str]) -> None:
+        if self.settings is not None:
+            self.settings.setValue(key, ids)
+        else:
+            self._memory[key] = ids
+
+    def is_favourite(self, rid: str) -> bool:
+        return rid in self._ids(FAVOURITES_KEY)
+
+    def toggle_favourite(self) -> None:
+        if self.current is None:
+            return
+        ids = self._ids(FAVOURITES_KEY)
+        if self.current in ids:
+            ids.remove(self.current)
+        else:
+            ids.insert(0, self.current)
+        self._store_ids(FAVOURITES_KEY, ids[:MAX_FAVOURITES])
+        self._sync_favourite()
+        if self.show_set.currentData() == SHOW_FAVOURITES:
+            self.refresh()
+
+    def _sync_favourite(self) -> None:
+        on = self.current is not None and self.is_favourite(self.current)
+        self.favourite.setChecked(on)
+        self.favourite.setText(tr("Remove from favourites") if on else tr("Add to favourites"))
+        self.favourite.setEnabled(self.current is not None and self.detail is not None)
+
+    def remember_used(self, rid: str) -> None:
+        ids = [x for x in self._ids(RECENT_KEY) if x != rid]
+        self._store_ids(RECENT_KEY, ([rid] + ids)[:MAX_RECENT])
+
     # ----- apply -----
     def apply(self) -> None:
         if self.current is None:
             return
+        self.remember_used(self.current)
         # a transition recipe goes across the edit of the two selected clips
         transition = any(r.get("id") == self.current and r.get("category") == "transition" for r in self.recipes)
         self.command.emit("recipe.applyTransition" if transition else "recipe.apply", {"recipe": self.current, "params": dict(self.params)})
