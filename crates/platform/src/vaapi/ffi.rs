@@ -1,5 +1,5 @@
-// The declarations in this file are transcribed from libva's `va/va.h`, `va/va_dec_hevc.h` and `va/va_drm.h`
-// (VA-API 1.23, libva 2.23), which carry this notice:
+// The declarations in this file are transcribed from libva's `va/va.h`, `va/va_dec_hevc.h`, `va/va_drm.h`
+// and (for the encoders) `va/va_enc_h264.h` (VA-API 1.23, libva 2.23), which carry this notice:
 //
 // Copyright (c) 2007-2009 Intel Corporation. All Rights Reserved.
 //
@@ -517,3 +517,236 @@ pub type vaMapBuffer = unsafe extern "C" fn(dpy: VADisplay, buf_id: VABufferID, 
 pub type vaUnmapBuffer = unsafe extern "C" fn(dpy: VADisplay, buf_id: VABufferID) -> VAStatus;
 /// `libva-drm.so.2`: the display of a DRM device (render node) file descriptor.
 pub type vaGetDisplayDRM = unsafe extern "C" fn(fd: c_int) -> VADisplay;
+
+// ----- encoding (ADR 0004 phase 3, CFA4-ACCEL-G5-REMAINING-001 R2): H.264 -----
+
+pub const VAProfileH264High10: VAProfile = 36;
+pub const VAEntrypointEncSlice: VAEntrypoint = 6;
+/// The low-power (fixed-function) encoder: `VAEntrypointEncSliceLP`.
+pub const VAEntrypointEncSliceLP: VAEntrypoint = 8;
+
+pub const VAConfigAttribRateControl: VAConfigAttribType = 5;
+pub const VAConfigAttribEncPackedHeaders: VAConfigAttribType = 10;
+pub const VAConfigAttribEncMaxRefFrames: VAConfigAttribType = 13;
+pub const VAConfigAttribMaxPictureWidth: VAConfigAttribType = 18;
+pub const VAConfigAttribMaxPictureHeight: VAConfigAttribType = 19;
+/// A `vaGetConfigAttributes` value the driver does not support.
+pub const VA_ATTRIB_NOT_SUPPORTED: u32 = 0x8000_0000;
+
+pub const VA_RC_CBR: u32 = 0x0000_0002;
+pub const VA_RC_VBR: u32 = 0x0000_0004;
+pub const VA_RC_CQP: u32 = 0x0000_0010;
+
+pub const VA_ENC_PACKED_HEADER_SEQUENCE: u32 = 0x0000_0001;
+pub const VA_ENC_PACKED_HEADER_PICTURE: u32 = 0x0000_0002;
+pub const VA_ENC_PACKED_HEADER_SLICE: u32 = 0x0000_0004;
+
+pub const VAEncCodedBufferType: VABufferType = 21;
+pub const VAEncSequenceParameterBufferType: VABufferType = 22;
+pub const VAEncPictureParameterBufferType: VABufferType = 23;
+pub const VAEncSliceParameterBufferType: VABufferType = 24;
+pub const VAEncPackedHeaderParameterBufferType: VABufferType = 25;
+pub const VAEncPackedHeaderDataBufferType: VABufferType = 26;
+pub const VAEncMiscParameterBufferType: VABufferType = 27;
+
+/// `VAEncPackedHeaderType` of `VAEncPackedHeaderParameterBuffer.type`.
+pub const VAEncPackedHeaderSequence: u32 = 1;
+pub const VAEncPackedHeaderPicture: u32 = 2;
+pub const VAEncPackedHeaderSlice: u32 = 3;
+
+/// `VAEncMiscParameterType`.
+pub const VAEncMiscParameterTypeFrameRate: u32 = 0;
+pub const VAEncMiscParameterTypeRateControl: u32 = 1;
+pub const VAEncMiscParameterTypeHRD: u32 = 5;
+
+/// `VACodedBufferSegment.status` bits.
+pub const VA_CODED_BUF_STATUS_SLICE_OVERFLOW_MASK: u32 = 0x200;
+pub const VA_CODED_BUF_STATUS_FRAME_SIZE_OVERFLOW: u32 = 0x1000;
+pub const VA_CODED_BUF_STATUS_BAD_BITSTREAM: u32 = 0x8000;
+
+/// `VAEncSequenceParameterBufferH264`. `seq_fields` and `vui_fields` are the C bit-field unions as
+/// their `value` word (see [`VAPictureParameterBufferH264`]).
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncSequenceParameterBufferH264 {
+    pub seq_parameter_set_id: u8,
+    pub level_idc: u8,
+    pub intra_period: u32,
+    pub intra_idr_period: u32,
+    pub ip_period: u32,
+    pub bits_per_second: u32,
+    pub max_num_ref_frames: u32,
+    pub picture_width_in_mbs: u16,
+    pub picture_height_in_mbs: u16,
+    pub seq_fields: u32,
+    pub bit_depth_luma_minus8: u8,
+    pub bit_depth_chroma_minus8: u8,
+    pub num_ref_frames_in_pic_order_cnt_cycle: u8,
+    pub offset_for_non_ref_pic: i32,
+    pub offset_for_top_to_bottom_field: i32,
+    pub offset_for_ref_frame: [i32; 256],
+    pub frame_cropping_flag: u8,
+    pub frame_crop_left_offset: u32,
+    pub frame_crop_right_offset: u32,
+    pub frame_crop_top_offset: u32,
+    pub frame_crop_bottom_offset: u32,
+    pub vui_parameters_present_flag: u8,
+    pub vui_fields: u32,
+    pub aspect_ratio_idc: u8,
+    pub sar_width: u32,
+    pub sar_height: u32,
+    pub num_units_in_tick: u32,
+    pub time_scale: u32,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// `VAEncSequenceParameterBufferH264.seq_fields` bit positions.
+pub mod enc_seq_bits {
+    pub const CHROMA_FORMAT_IDC: u32 = 0;
+    pub const FRAME_MBS_ONLY_FLAG: u32 = 2;
+    pub const DIRECT_8X8_INFERENCE_FLAG: u32 = 5;
+    pub const LOG2_MAX_FRAME_NUM_MINUS4: u32 = 6;
+    pub const PIC_ORDER_CNT_TYPE: u32 = 10;
+    pub const LOG2_MAX_PIC_ORDER_CNT_LSB_MINUS4: u32 = 12;
+}
+
+/// `VAEncPictureParameterBufferH264`.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncPictureParameterBufferH264 {
+    pub CurrPic: VAPictureH264,
+    pub ReferenceFrames: [VAPictureH264; 16],
+    pub coded_buf: VABufferID,
+    pub pic_parameter_set_id: u8,
+    pub seq_parameter_set_id: u8,
+    pub last_picture: u8,
+    pub frame_num: u16,
+    pub pic_init_qp: u8,
+    pub num_ref_idx_l0_active_minus1: u8,
+    pub num_ref_idx_l1_active_minus1: u8,
+    pub chroma_qp_index_offset: i8,
+    pub second_chroma_qp_index_offset: i8,
+    pub pic_fields: u32,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// `VAEncPictureParameterBufferH264.pic_fields` bit positions (`reference_pic_flag` is 2 bits).
+pub mod enc_pic_bits {
+    pub const IDR_PIC_FLAG: u32 = 0;
+    pub const REFERENCE_PIC_FLAG: u32 = 1;
+    pub const ENTROPY_CODING_MODE_FLAG: u32 = 3;
+    pub const WEIGHTED_PRED_FLAG: u32 = 4;
+    pub const WEIGHTED_BIPRED_IDC: u32 = 5;
+    pub const CONSTRAINED_INTRA_PRED_FLAG: u32 = 7;
+    pub const TRANSFORM_8X8_MODE_FLAG: u32 = 8;
+    pub const DEBLOCKING_FILTER_CONTROL_PRESENT_FLAG: u32 = 9;
+}
+
+/// `VAEncSliceParameterBufferH264`.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncSliceParameterBufferH264 {
+    pub macroblock_address: u32,
+    pub num_macroblocks: u32,
+    pub macroblock_info: VABufferID,
+    pub slice_type: u8,
+    pub pic_parameter_set_id: u8,
+    pub idr_pic_id: u16,
+    pub pic_order_cnt_lsb: u16,
+    pub delta_pic_order_cnt_bottom: i32,
+    pub delta_pic_order_cnt: [i32; 2],
+    pub direct_spatial_mv_pred_flag: u8,
+    pub num_ref_idx_active_override_flag: u8,
+    pub num_ref_idx_l0_active_minus1: u8,
+    pub num_ref_idx_l1_active_minus1: u8,
+    pub RefPicList0: [VAPictureH264; 32],
+    pub RefPicList1: [VAPictureH264; 32],
+    pub luma_log2_weight_denom: u8,
+    pub chroma_log2_weight_denom: u8,
+    pub luma_weight_l0_flag: u8,
+    pub luma_weight_l0: [i16; 32],
+    pub luma_offset_l0: [i16; 32],
+    pub chroma_weight_l0_flag: u8,
+    pub chroma_weight_l0: [[i16; 2]; 32],
+    pub chroma_offset_l0: [[i16; 2]; 32],
+    pub luma_weight_l1_flag: u8,
+    pub luma_weight_l1: [i16; 32],
+    pub luma_offset_l1: [i16; 32],
+    pub chroma_weight_l1_flag: u8,
+    pub chroma_weight_l1: [[i16; 2]; 32],
+    pub chroma_offset_l1: [[i16; 2]; 32],
+    pub cabac_init_idc: u8,
+    pub slice_qp_delta: i8,
+    pub disable_deblocking_filter_idc: u8,
+    pub slice_alpha_c0_offset_div2: i8,
+    pub slice_beta_offset_div2: i8,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// `VAEncPackedHeaderParameterBuffer`: describes the packed header data buffer that follows it.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VAEncPackedHeaderParameterBuffer {
+    pub type_: u32,
+    pub bit_length: u32,
+    pub has_emulation_bytes: u8,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// The fixed head of `VAEncMiscParameterBuffer`; the parameter structure follows it in the buffer.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VAEncMiscParameterBuffer {
+    pub type_: u32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VAEncMiscParameterRateControl {
+    pub bits_per_second: u32,
+    pub target_percentage: u32,
+    pub window_size: u32,
+    pub initial_qp: u32,
+    pub min_qp: u32,
+    pub basic_unit_size: u32,
+    pub rc_flags: u32,
+    pub ICQ_quality_factor: u32,
+    pub max_qp: u32,
+    pub quality_factor: u32,
+    pub target_frame_size: u32,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VAEncMiscParameterFrameRate {
+    /// Frames per second as `numerator | denominator << 16` (denominator 0 means 1).
+    pub framerate: u32,
+    pub framerate_flags: u32,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VAEncMiscParameterHRD {
+    pub initial_buffer_fullness: u32,
+    pub buffer_size: u32,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// `VACodedBufferSegment`: one element of the list `vaMapBuffer` gives for a coded buffer.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VACodedBufferSegment {
+    pub size: u32,
+    pub bit_offset: u32,
+    pub status: u32,
+    pub reserved: u32,
+    pub buf: *mut c_void,
+    pub next: *mut c_void,
+    pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+pub type vaQueryConfigEntrypoints =
+    unsafe extern "C" fn(dpy: VADisplay, profile: VAProfile, entrypoint_list: *mut VAEntrypoint, num_entrypoints: *mut c_int) -> VAStatus;
+pub type vaMaxNumEntrypoints = unsafe extern "C" fn(dpy: VADisplay) -> c_int;
