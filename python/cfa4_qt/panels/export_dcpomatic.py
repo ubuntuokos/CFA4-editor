@@ -137,8 +137,10 @@ class ExportDcpomatic(QObject):
         on = self.chosen()
         self.rows.set_shown(self.form, on)
         # the headphone (binaural) mix is not for a cinema: greyed with DCP-o-matic (CFA4-DCPOMATIC-002 K1)
-        d.rows.binaural.setEnabled(not on)
-        d.rows.binaural.setToolTip(tr("A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.") if on else "")
+        export_rows = getattr(d, "rows", None)  # built after this part; the window syncs again then
+        if export_rows is not None:
+            export_rows.binaural.setEnabled(not on)
+            export_rows.binaural.setToolTip(tr("A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.") if on else "")
         if dcp:
             for w in (d.dcp_stereo, d.dcp_immersive, d.dcp_language, d.dcp_subtitle_language, d.dcp_subtitle_font, d.dcp_subtitle_font_browse):
                 if on:
