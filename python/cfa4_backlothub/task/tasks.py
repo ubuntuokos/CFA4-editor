@@ -413,6 +413,16 @@ def _person(conn: Connection, person_id: Any) -> uuid.UUID:
     return person_id
 
 
+def _assign_in(u: Uow, task_id: uuid.UUID, person_id: uuid.UUID, role: str) -> None:
+    row = load_row(u.conn, task_id)
+    _person(u.conn, person_id)
+    a = t.task_assignment
+    if u.conn.execute(select(a.c.task_id).where(and_(a.c.task_id == task_id, a.c.person_id == person_id, a.c.role == role))).first() is None:
+        u.conn.execute(insert(a).values(task_id=task_id, person_id=person_id, role=role, created_at=func.now(), created_by=u.actor.ref))
+        u.audit("task.assigned", "task", task_id, production_id=row["production_id"], entity_path=row["entity_path"], task_id=task_id,
+                change={"assignment": {"old": None, "new": {"person_id": str(person_id), "role": role}}}, command_id="backlot.task.assign")  # fmt: skip
+
+
 def assign(engine: Engine, task_id: uuid.UUID, person_id: uuid.UUID, role: str = "assignee", actor: Actor | None = None) -> dict[str, Any]:
     """``backlot.task.assign``: give a task to a person with a role (assignee, contributor, reviewer)."""
     actor = actor or os_actor()
@@ -422,12 +432,7 @@ def assign(engine: Engine, task_id: uuid.UUID, person_id: uuid.UUID, role: str =
         with uow(engine, actor) as u:
             row = load_row(u.conn, task_id)
             _require_member(u.conn, row["production_id"], actor, WRITE_ROLES)
-            _person(u.conn, person_id)
-            a = t.task_assignment
-            if u.conn.execute(select(a.c.task_id).where(and_(a.c.task_id == task_id, a.c.person_id == person_id, a.c.role == role))).first() is None:
-                u.conn.execute(insert(a).values(task_id=task_id, person_id=person_id, role=role, created_at=func.now(), created_by=actor.ref))
-                u.audit("task.assigned", "task", task_id, production_id=row["production_id"], entity_path=row["entity_path"], task_id=task_id,
-                        change={"assignment": {"old": None, "new": {"person_id": str(person_id), "role": role}}}, command_id="backlot.task.assign")  # fmt: skip
+            _assign_in(u, task_id, person_id, role)
             return _detail(u.conn, task_id)
     except (IntegrityError, DBAPIError) as exc:
         raise _guard_db(exc) from exc

@@ -78,6 +78,11 @@ warn_redundant_casts = true
 disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
+# python-dateutil ships no type information (the RFC 5545 rules of the task recurrence, G2-05 section 6).
+module = ["dateutil.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 # CFA4-PY-TYPING-001 (docs/plans/CFA4-PY-TYPING-001.md, IV.1): the files that still fail strict mode.
 # This list only ever shrinks: a PR that fixes a file removes it here, and a new file is never added
 # (scripts/ci/check-mypy-ratchet.py checks it against the base branch). Empty at T6, then deleted.

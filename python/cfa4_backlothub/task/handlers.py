@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Engine
 
 from ..db.uow import Actor
-from . import comment, person, tasks
+from . import comment, person, recurrence, tasks
 
 Params = Mapping[str, Any]
 
@@ -60,6 +60,7 @@ def task_get(engine: Engine, actor: Actor | None, p: Params) -> Any:
 
 
 def task_list(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    recurrence.materialize_due(engine, p.get("production_id"), None, actor)  # the instances that are due exist before the list is read
     return tasks.list_tasks(engine, p, actor)
 
 
@@ -97,3 +98,23 @@ def comment_retire(engine: Engine, actor: Actor | None, p: Params) -> Any:
 
 def comment_list(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return comment.list_comments(engine, p["subject_kind"], p["subject_id"], p, actor)
+
+
+def recurrence_create(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return recurrence.create(engine, p["production_id"], _rest(p, "production_id"), actor)
+
+
+def recurrence_update(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return recurrence.update_recurrence(engine, p["id"], p["row_version"], _rest(p, "id", "row_version"), actor)
+
+
+def recurrence_stop(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return recurrence.stop(engine, p["id"], actor)
+
+
+def recurrence_materialize(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return recurrence.materialize(engine, p["id"], None, actor)
+
+
+def recurrence_list(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return recurrence.list_recurrences(engine, p["production_id"], actor)
