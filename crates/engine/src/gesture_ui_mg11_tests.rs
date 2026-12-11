@@ -4,7 +4,8 @@
 //! Project context is handed to the panel over the Project panel's List and Icon views (on the
 //! panel and on a bin tab), and runs no command; the Qt side applies it to the view's selection. A
 //! child of `gesture_ui`; the helpers mirror `mg10_tests`. F3 ([DÖNTÉS 10, 11, 12]): the Text panel
-//! is the Text context, and its caption and graphics rows are `caption` / `timelineClip` targets.
+//! is the Text context, and its caption and graphics rows are `caption` / `timelineClip` targets. F4
+//! ([DÖNTÉS 4, 5]): an Effect Controls header is an `appliedEffect` target for `effects.toggleEnabled`.
 
 use super::*;
 
@@ -128,8 +129,8 @@ fn the_text_panel_is_the_text_context() {
     for command in TEXT_COMMANDS {
         assert!(gesture_command_allowed(command), "{command}");
     }
-    // the V-19 lists are unchanged by F3
-    assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
+    // F3 adds no V-19 command; F4 [DÖNTÉS 5] adds `effects.toggleEnabled` (9 → 10)
+    assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 10);
     assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
     // a mapping made with the lower-case name lands in the Text context
     s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "playhead.set", "context": "text"})).unwrap();
@@ -182,4 +183,165 @@ fn a_global_binding_does_not_run_over_the_text_panel() {
     let elsewhere = stroke(&mut s, 41_000_000_000, "program.monitor", &Value::Null);
     assert_eq!(elsewhere["activeContext"], "global");
     assert_eq!(surface_actions(&taken()).len(), 1);
+}
+
+// ---- F4 ([DÖNTÉS 4, 5], István, 2026-12-10): the applied effect (Effect Controls header) ----
+
+/// The first video clip of the demo project with Gaussian Blur applied: (clip, the blur's index,
+/// the index of an intrinsic effect on it).
+fn clip_with_blur(s: &mut Session) -> (u64, usize, Option<usize>) {
+    let clip = s.active_sequence().unwrap().video_tracks[0].items[0].id.0;
+    s.execute("effects.apply", json!({"clips": [clip], "effect": "gaussian_blur"})).unwrap();
+    let (_, item) = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap();
+    let blur = item.effects.iter().position(|e| e.effect == "gaussian_blur").unwrap();
+    let intrinsic = item.effects.iter().position(|e| e.def().is_some_and(|d| d.intrinsic));
+    (clip, blur, intrinsic)
+}
+
+fn effect_id(s: &Session, clip: u64, index: usize) -> String {
+    s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.effects[index].effect.clone()
+}
+
+fn enabled(s: &Session, clip: u64, index: usize) -> bool {
+    s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.effects[index].enabled
+}
+
+fn applied(clip: u64, index: usize, effect: &str) -> Value {
+    json!({"kind": "appliedEffect", "clip": clip, "index": index, "effect": effect})
+}
+
+#[test]
+fn hostile_applied_effect_targets_are_refused() {
+    for target in [
+        json!({"kind": "appliedEffect"}),
+        json!({"kind": "appliedEffect", "index": 0, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0}),
+        json!({"kind": "appliedEffect", "clip": -1, "index": 0, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": "1", "index": 0, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 4_097, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": -1, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 1.5, "effect": "gaussian_blur"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": 7}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": ""}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": "a b"}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": "x".repeat(65)}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": "gaussian_blur", "at": 0}),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 0, "effect": "gaussian_blur", "enabled": true}),
+    ] {
+        assert!(read_target(Some(&target)).is_err(), "{target}");
+    }
+    assert_eq!(
+        read_target(Some(&json!({"kind": "appliedEffect", "clip": 1, "index": 4_096, "effect": "gaussian_blur"}))).unwrap(),
+        json!({"kind": "appliedEffect", "clip": 1, "index": 4_096, "effect": "gaussian_blur"})
+    );
+}
+
+#[test]
+fn an_applied_effect_fills_toggle_enabled_and_is_one_undo_step() {
+    let mut s = session();
+    let (clip, blur, intrinsic) = clip_with_blur(&mut s);
+    s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "effects.toggleEnabled", "context": "Effects"})).unwrap();
+    let _ = taken();
+    assert!(enabled(&s, clip, blur));
+    let reply = stroke(&mut s, 50_000_000_000, &format!("effectControls.{blur}"), &applied(clip, blur, "gaussian_blur"));
+    assert_eq!(reply["activeContext"], "Effects");
+    let sent = surface_actions(&taken());
+    assert_eq!(sent, [("effects.toggleEnabled".to_string(), json!({"clip": clip, "index": blur}))]);
+    // the gesture itself changes nothing; the command it hands over is one undo step
+    assert!(enabled(&s, clip, blur));
+    let before = s.history.undo.len();
+    s.execute(&sent[0].0, sent[0].1.clone()).unwrap();
+    assert!(!enabled(&s, clip, blur));
+    let after = s.history.undo.len();
+    assert_eq!(after, before + 1, "one undo step");
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(enabled(&s, clip, blur));
+    // an intrinsic effect (Motion, Opacity …) has its "fx" switch too, and the engine toggles it
+    let fixed = intrinsic.expect("the demo clip has its intrinsic effects");
+    let id = effect_id(&s, clip, fixed);
+    stroke(&mut s, 51_000_000_000, &format!("effectControls.{fixed}"), &applied(clip, fixed, &id));
+    let sent = surface_actions(&taken());
+    assert_eq!(sent, [("effects.toggleEnabled".to_string(), json!({"clip": clip, "index": fixed}))]);
+    let was = enabled(&s, clip, fixed);
+    s.execute(&sent[0].0, sent[0].1.clone()).unwrap();
+    assert_eq!(enabled(&s, clip, fixed), !was, "the engine switches an intrinsic effect");
+}
+
+#[test]
+fn a_stale_or_missing_applied_effect_dispatches_nothing() {
+    let mut s = session();
+    let (clip, blur, _) = clip_with_blur(&mut s);
+    s.execute("effects.apply", json!({"clips": [clip], "effect": "gaussian_blur"})).unwrap();
+    s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": "effects.toggleEnabled", "context": "Effects"})).unwrap();
+    let _ = taken();
+    let len = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.effects.len();
+    let mut t = 60_000_000_000u64;
+    for target in [
+        // the effect id does not match the effect at the index
+        applied(clip, blur, "no_such_effect"),
+        // no such index, no such clip
+        applied(clip, len, "gaussian_blur"),
+        applied(clip, 4_096, "gaussian_blur"),
+        applied(987_654, 0, "gaussian_blur"),
+        // nothing under the pointer, another object
+        Value::Null,
+        json!({"kind": "timelineClip", "clip": clip}),
+        json!({"kind": "effect", "effect": "gaussian_blur"}),
+    ] {
+        let reply = stroke(&mut s, t, "effectControls.0", &target);
+        assert_eq!(reply["injected"]["feedback"]["status"], NO_TARGET, "{target}");
+        assert_eq!(reply["injected"]["feedback"]["reason"], NO_APPLIED_EFFECT, "{target}");
+        assert_eq!(reply["hudFrame"]["error"], NO_APPLIED_EFFECT, "{target}");
+        assert!(surface_actions(&taken()).is_empty(), "{target}");
+        t += 1_000_000_000;
+    }
+    // an effect removed before the stroke shifts the next one down: the old header is stale
+    let second =
+        s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.effects.iter().rposition(|e| e.effect == "gaussian_blur").unwrap();
+    assert_ne!(second, blur);
+    s.execute("effects.remove", json!({"clip": clip, "index": blur})).unwrap();
+    let id_now = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.effects.get(second).map(|e| e.effect.clone());
+    if id_now.as_deref() != Some("gaussian_blur") {
+        let reply = stroke(&mut s, t, "effectControls.0", &applied(clip, second, "gaussian_blur"));
+        assert_eq!(reply["hudFrame"]["error"], NO_APPLIED_EFFECT);
+        assert!(surface_actions(&taken()).is_empty());
+    }
+}
+
+#[test]
+fn target_params_for_applied_effects() {
+    let known = json!({"kind": "appliedEffect", "clip": 42, "index": 2, "effect": "gaussian_blur", "known": true});
+    let stale = json!({"kind": "appliedEffect", "clip": 42, "index": 2, "effect": "gaussian_blur", "known": false});
+    assert_eq!(target_params("effects.toggleEnabled", Value::Null, &known), Ok(json!({"clip": 42, "index": 2})));
+    assert_eq!(target_params("effects.toggleEnabled", json!({"enabled": false}), &known), Ok(json!({"enabled": false, "clip": 42, "index": 2})));
+    // a binding that names its effects keeps them; one that names its clip runs unchanged
+    assert_eq!(target_params("effects.toggleEnabled", json!({"effect": "gaussian_blur"}), &known), Ok(json!({"effect": "gaussian_blur", "clip": 42})));
+    assert_eq!(target_params("effects.toggleEnabled", json!({"clip": 7, "index": 0}), &known), Ok(json!({"clip": 7, "index": 0})));
+    assert_eq!(target_params("effects.toggleEnabled", json!({"clip": 7}), &Value::Null), Ok(json!({"clip": 7})));
+    assert_eq!(target_params("effects.toggleEnabled", Value::Null, &stale), Err(NO_APPLIED_EFFECT));
+    assert_eq!(target_params("effects.toggleEnabled", Value::Null, &Value::Null), Err(NO_APPLIED_EFFECT));
+    assert_eq!(target_params("effects.toggleEnabled", Value::Null, &json!({"kind": "timelineClip", "clip": 42})), Err(NO_APPLIED_EFFECT));
+    // [DÖNTÉS 5]: effects.remove takes nothing from an applied effect (no index for the destructive path)
+    assert_eq!(target_params("effects.remove", Value::Null, &known), Ok(Value::Null));
+    assert_eq!(target_params("effects.remove", json!({"clip": 42}), &known), Ok(json!({"clip": 42})));
+    assert_eq!(target_params("effects.apply", Value::Null, &known), Err(NO_EFFECT));
+    assert_eq!(target_params("playhead.set", Value::Null, &known), Err(NOTHING_TO_JUMP));
+}
+
+#[test]
+fn toggle_enabled_is_the_one_new_v19_command() {
+    let mut s = session();
+    assert!(gesture_command_allowed("effects.toggleEnabled"));
+    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (10, 5));
+    assert!(crate::control_surfaces::GESTURE_TARGETED_COMMANDS.contains(&"effects.toggleEnabled"));
+    let rules = s.execute("surface.gesture.inspect", json!({})).unwrap()["commandRules"].clone();
+    assert!(rules["targeted"].as_array().unwrap().iter().any(|c| c == "effects.toggleEnabled"));
+    for command in ["effects.reset", "effects.setParam", "effects.select", "effects.resetParam", "project.delete"] {
+        assert!(!gesture_command_allowed(command), "{command}");
+        assert!(
+            s.execute("surface.gesture.map", json!({"op": "set", "id": "direction.right", "command": command, "context": "Effects"})).is_err(),
+            "{command}"
+        );
+    }
 }

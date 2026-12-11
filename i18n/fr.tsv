@@ -5800,6 +5800,10 @@
 	No effect under the pointer	Aucun effet sous le pointeur
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Aucun élément de projet sous le pointeur
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Aucun effet appliqué sous le pointeur
+	Toggle Effect	Activer/désactiver l'effet
 # F10-C18c: character animation
 	Animate	Animer
 	Backward	En arrière

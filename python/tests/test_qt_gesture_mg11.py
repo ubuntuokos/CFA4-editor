@@ -608,3 +608,161 @@ def test_the_text_panel_is_the_text_context(app: Any) -> None:
         assert not _panel_widget(name), name
     # the Text profile row's window command is a Window menu entry
     assert "Text" in [entry.title for entry in PANELS]
+
+
+# F4 ([DÖNTÉS 4, 5]): an Effect Controls effect header is an applied-effect target
+def _effect_controls() -> tuple[QtWidgets.QMainWindow, Any, list[tuple[str, dict[str, Any]]]]:
+    from cfa4_qt.panels.effect_controls import EffectControlsPanel
+
+    class Monitor:
+        playing = False
+        playhead = 2000
+
+        def stop(self) -> None:
+            self.playing = False
+
+        def frame(self) -> int:
+            return 50
+
+    host = QtWidgets.QMainWindow()
+    host.monitor = Monitor()  # type: ignore[attr-defined]
+    panel = EffectControlsPanel(host)
+    host.setCentralWidget(panel)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, dict(p))))
+    host.resize(1000, 600)
+    host.show()
+    panel._show(
+        {
+            "clip": 3,
+            "name": "C",
+            "start": 1000,
+            "end": 9000,
+            "frame": 100,
+            "playhead": 2000,
+            "mediaTimeAtPlayhead": 1000,
+            "effects": [
+                {"index": 0, "effect": "motion", "name": "Motion", "enabled": True, "params": []},
+                {"index": 1, "effect": "gaussian_blur", "name": "Gaussian Blur", "enabled": True, "params": []},
+            ],
+        }
+    )
+    QtWidgets.QApplication.processEvents()
+    return host, panel, sent
+
+
+def _header(panel: Any, name: str) -> Any:
+    header = panel.findChild(QtWidgets.QWidget, name)
+    assert header is not None and hasattr(header, "effect_id"), name
+    return header
+
+
+def _centre(widget: QtWidgets.QWidget) -> QtCore.QPoint:
+    return widget.mapToGlobal(widget.rect().center())
+
+
+def test_an_effect_header_is_an_applied_effect_target(app: Any) -> None:
+    host, panel, _sent = _effect_controls()
+    try:
+        blur = _header(panel, "effectControls.1")
+        motion = _header(panel, "effectControls.0")
+        expected = {"kind": "appliedEffect", "clip": 3, "index": 1, "effect": "gaussian_blur"}
+        assert target_at(blur, _centre(blur)) == expected
+        # its buttons are the same row
+        for button in (blur.fx, blur.twirl):
+            assert target_at(button, _centre(button)) == expected
+        # an intrinsic effect is a target too
+        assert target_at(motion, _centre(motion)) == {
+            "kind": "appliedEffect",
+            "clip": 3,
+            "index": 0,
+            "effect": "motion",
+        }
+        # the press names the header (gesture_ui.rs module_of: effectControls.* is the Effects context)
+        assert _widget_name(blur) == "effectControls.1"
+    finally:
+        _close(host)
+
+
+def test_a_linked_audio_header_and_bad_header_values(app: Any) -> None:
+    host, panel, _sent = _effect_controls()
+    try:
+        blur = _header(panel, "effectControls.1")
+        blur.setObjectName("effectControls.audio.1")
+        blur.clip = 4
+        assert target_at(blur, _centre(blur)) == {
+            "kind": "appliedEffect",
+            "clip": 4,
+            "index": 1,
+            "effect": "gaussian_blur",
+        }
+        for attr, value in (
+            ("clip", -1),
+            ("clip", None),
+            ("clip", True),
+            ("index", -1),
+            ("index", 4097),
+            ("index", "1"),
+            ("effect_id", ""),
+            ("effect_id", "a b"),
+            ("effect_id", "x" * 65),
+        ):
+            saved = getattr(blur, attr)
+            setattr(blur, attr, value)
+            try:
+                assert target_at(blur, _centre(blur)) is None, (attr, value)
+            finally:
+                setattr(blur, attr, saved)
+        # a widget named like a header without the header's attributes is no target
+        stray = QtWidgets.QLabel("x", panel)
+        stray.setObjectName("effectControls.7")
+        stray.show()
+        assert target_at(stray, _centre(stray)) is None
+    finally:
+        _close(host)
+
+
+def test_the_fx_switch_keeps_its_left_button(app: Any) -> None:
+    host, panel, sent = _effect_controls()
+    engine = _AreaEngine("select")
+    layer = GestureLayer(host, engine)
+    try:
+        blur = _header(panel, "effectControls.1")
+        fx = blur.fx
+        at = fx.rect().center()
+        left = QtCore.Qt.MouseButton.LeftButton
+        assert layer.eventFilter(fx, _mouse(fx, PRESS, at, left, left, 10)) is False
+        assert layer.eventFilter(fx, _mouse(fx, RELEASE, at, left, NONE, 11)) is False
+        assert not [p for c, p in engine.sent if c == "surface.gesture.sample" and "target" in p]
+        fx.click()
+        app.processEvents()
+        assert ("effects.toggleEnabled", {"clip": 3, "index": 1}) in sent, sent
+        # the extra button over the switch sends the header's target
+        layer.eventFilter(fx, _mouse(fx, PRESS, at, SIDE, SIDE, 20))
+        layer.eventFilter(fx, _mouse(fx, RELEASE, at, SIDE, NONE, 21))
+        presses = [p for c, p in engine.sent if c == "surface.gesture.sample" and p.get("op") == "press"]
+        assert presses and presses[-1].get("target") == {
+            "kind": "appliedEffect",
+            "clip": 3,
+            "index": 1,
+            "effect": "gaussian_blur",
+        }
+    finally:
+        layer.deleteLater()
+        _close(host)
+
+
+def test_the_applied_effect_error_is_shown_in_the_users_language() -> None:
+    from cfa4_qt.gesture_hud import HUD_ERRORS, _lines
+    from cfa4_qt.i18n import TR, Translator
+
+    error = "No applied effect under the pointer"
+    assert error in HUD_ERRORS
+    TR.set_language("hu")
+    try:
+        assert _lines({"error": error}) == ["Nincs alkalmazott effekt a mutató alatt"]
+    finally:
+        TR.set_language("en")
+    for code in ("de", "fr", "ja", "ru", "uk", "zh-cn", "zh-hant", "te", "ka", "hu"):
+        tr = Translator(code)
+        assert tr.has(error) and tr.has("Toggle Effect"), code
