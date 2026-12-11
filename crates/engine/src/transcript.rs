@@ -430,8 +430,15 @@ fn models(_: &mut Session, _: &Value) -> Result<Value> {
 }
 
 /// Download a catalogue model into `<data dir>/models` (feature `speech-download`). Hosts show
-/// the size, source and licence (`transcript.models`) and ask before running this.
+/// the size, source and licence (`transcript.models`) and ask before running this; the command
+/// refuses without `licenseAccepted: true`, so no model is fetched without the user's yes (G19,
+/// VISION §5), as `speech.downloadVadModel`.
 fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
+    if bool_p(p, "licenseAccepted") != Some(true) {
+        return Err(EngineError::Other(
+            "the model's licence must be shown and accepted first: pass `licenseAccepted: true` after the user accepted it (see `transcript.models`)".into(),
+        ));
+    }
     let id = str_p(p, "model").unwrap_or(cfa4_speech::models::DEFAULT_MODEL);
     let m = cfa4_speech::models::find(id).ok_or_else(|| speech_err(SpeechError::UnknownModel(id.into())))?;
     let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
@@ -472,7 +479,15 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("transcript.inspect", "Inspect Transcript", &[], r#"{"paragraphGapSeconds":f?}"#, always, inspect, false),
         spec("transcript.search", "Search Transcript", &[], r#"{"query":str}"#, always, search, false),
         spec("transcript.models", "List Speech Models", &[], "{}", always, models, false),
-        spec("transcript.downloadModel", "Download Speech Model", &[], r#"{"model":"whisper-base"?}"#, can_download, download_model, true),
+        spec(
+            "transcript.downloadModel",
+            "Download Speech Model",
+            &[],
+            r#"{"model":"whisper-base"?,"licenseAccepted":bool}"#,
+            can_download,
+            download_model,
+            true,
+        ),
         spec("transcript.select", "Mark Selected Text", &[], r#"{"from":word,"to":word?}"#, has_transcript, select, true),
         spec("transcript.extract", "Extract Selected Text", &[], r#"{"from":word,"to":word?}"#, has_transcript, |s, p| extract_or_lift(s, p, true), true),
         spec("transcript.lift", "Lift Selected Text", &[], r#"{"from":word,"to":word?}"#, has_transcript, |s, p| extract_or_lift(s, p, false), true),
