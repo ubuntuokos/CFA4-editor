@@ -56,4 +56,8 @@ projektre:
    verziót/címkét, és ott futtasd a „CFA4 prebuilt FFmpeg” workflow-t (`.github/workflows/cfa4-ffmpeg-prebuilt.yml`;
    a build job csak a `ubuntuokos/CFA4-editor` tárolóban fut). A feltöltéshez kell a `CFA4_FFMPEG_RELEASE_TOKEN`
    titok (Contents: write a CFA--ffmpeg-n).
-4. A sikeres kiadás után a hash-eket írd be a `.env`-be, és frissítsd a fenti táblázatot.
+4. A sikeres kiadás után a hash-eket a CFA--ffmpeg kiadás `<archívum>.sha256` fájljaiból írd be a `.env`-be, és
+   frissítsd a fenti táblázatot.
+5. Azonos FFmpeg-verziójú új build (például `ffmpeg-9.1-cfa4-2`) esetén a `fetch-ffmpeg.sh` a már telepített
+   `/opt/cfa4/ffmpeg-VERSION`-t elfogadja, és nem tölt le. Az új buildhez töröld a régit
+   (`sudo rm -rf /opt/cfa4/ffmpeg-VERSION`), majd futtasd újra a `scripts/dev/fetch-ffmpeg.sh`-t.
