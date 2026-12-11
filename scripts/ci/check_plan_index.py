@@ -6,12 +6,14 @@ The project register is `docs/plans/README.md`. This check fails when:
   1. a file or folder at the top of `docs/plans/` belongs to no registered project: it is neither
      `<PROJECT-ID>.md` (the project's plan file), nor `<PROJECT-ID>/` (its folder for machine data),
      nor on the list of files still to be merged;
-  2. a project folder `<PROJECT-ID>/` holds a Markdown file (text goes into the plan file);
+  2. a project folder `<PROJECT-ID>/` holds a Markdown file (text goes into the plan file), or, with
+     `--base REF`, a folder still to be merged gained a Markdown file that the base did not have;
   3. the register is malformed: unknown state, duplicate project, a plan file that is missing
      although the project is not marked as still to be merged, a to-be-merged entry of an unknown
      project or of a path that does not exist;
   4. with `--base REF`: the list of files still to be merged gained a path that the base did not
-     list (the list only shrinks; a project merges its files and removes their lines).
+     list (the list only shrinks; a project merges its files and removes their lines). A `--base`
+     that names no commit is an error; a base commit without a register is the first rollout.
 
     python3 scripts/ci/check_plan_index.py [--root DIR] [--base GIT-REF]
 """
@@ -31,7 +33,7 @@ REGISTER = PLANS / "README.md"
 STATES = {"fut", "vár", "lezárt", "összevonandó", "nincs megadva"}
 ID_FORMAT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ROW = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$")
-PENDING = re.compile(r"^- `([^`]+)` → `?([^`\s]+)`?\s*$")
+PENDING = re.compile(r"^- \[`([^`]+)`\]\(([^)\s]+)\) → `?([^`\s]+)`?\s*$")
 PROJECTS_HEADING = "## Projektek"
 PENDING_HEADING = "## Összevonandó fájlok"
 
@@ -68,9 +70,11 @@ def parse(text: str) -> Register:
         elif section == PENDING_HEADING and line.startswith("- "):
             found = PENDING.match(line)
             if not found:
-                reg.errors.append(f"README.md:{number}: expected - `path` → PROJECT-ID: {line.strip()}")
+                reg.errors.append(f"README.md:{number}: expected - [`path`](path) → PROJECT-ID: {line.strip()}")
                 continue
-            path, pid = found.group(1), found.group(2)
+            path, target, pid = found.group(1), found.group(2), found.group(3)
+            if target != path:
+                reg.errors.append(f"README.md:{number}: the link of {path} points to {target}")
             if path in reg.pending:
                 reg.errors.append(f"README.md:{number}: {path} is listed twice")
             reg.pending[path] = pid
@@ -81,7 +85,13 @@ def _covered(rel: str, pending: dict[str, str]) -> bool:
     return rel in pending or any(p.endswith("/") and rel.startswith(p) for p in pending)
 
 
-def check(root: Path, base_text: str | None = None) -> list[str]:
+@dataclass
+class Base:
+    register: str | None  # the base's register text; None when the base has none (first rollout)
+    files: set[str]  # paths under docs/plans in the base commit, relative to docs/plans
+
+
+def check(root: Path, base: Base | None = None) -> list[str]:
     plans = root / PLANS
     register_file = root / REGISTER
     if not register_file.is_file():
@@ -105,6 +115,14 @@ def check(root: Path, base_text: str | None = None) -> list[str]:
             continue
         rel = name + "/" if entry.is_dir() else name
         if _covered(rel, reg.pending):
+            if entry.is_dir() and base is not None:
+                for inner in sorted(entry.rglob("*.md")):
+                    inner_rel = inner.relative_to(plans).as_posix()
+                    if inner_rel not in base.files and inner_rel not in reg.pending:
+                        errors.append(
+                            f"{inner_rel}: new text in a folder still to be merged; it goes into the plan file "
+                            "of its project as a chapter (R1.14b)"
+                        )
             continue
         if entry.is_file() and name.endswith(".md") and name[: -len(".md")] in reg.projects:
             continue
@@ -122,21 +140,34 @@ def check(root: Path, base_text: str | None = None) -> list[str]:
             "a new stage, report, validation or change is a chapter of it, not a new file (R1.14b)"
         )
 
-    if base_text is not None:
-        base = parse(base_text)
-        for path in sorted(set(reg.pending) - set(base.pending)):
+    if base is not None and base.register is not None:
+        base_reg = parse(base.register)
+        for path in sorted(set(reg.pending) - set(base_reg.pending)):
             errors.append(f"to be merged: {path} is new on the list; the list only shrinks (R1.14b)")
     return errors
 
 
-def _base_register(root: Path, ref: str) -> str | None:
-    result = subprocess.run(
-        ["git", "-C", str(root), "show", f"{ref}:{REGISTER.as_posix()}"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return result.stdout if result.returncode == 0 else None
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False)
+
+
+def load_base(root: Path, ref: str) -> Base | str:
+    """The base commit's register and file list, or an error message when `ref` names no commit."""
+    commit = _git(root, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    if commit.returncode != 0:
+        return f"--base {ref}: no such commit"
+    sha = commit.stdout.strip()
+    listing = _git(root, "ls-tree", "-r", "--name-only", sha, "--", PLANS.as_posix())
+    if listing.returncode != 0:
+        return f"--base {ref}: cannot list {PLANS}: {listing.stderr.strip()}"
+    prefix = PLANS.as_posix() + "/"
+    files = {line[len(prefix) :] for line in listing.stdout.splitlines() if line.startswith(prefix)}
+    if REGISTER.relative_to(PLANS).as_posix() not in files:
+        return Base(register=None, files=files)
+    shown = _git(root, "show", f"{sha}:{REGISTER.as_posix()}")
+    if shown.returncode != 0:
+        return f"--base {ref}: cannot read {REGISTER}: {shown.stderr.strip()}"
+    return Base(register=shown.stdout, files=files)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -144,8 +175,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--base", help="git ref of the PR base; enables the shrink-only check")
     args = parser.parse_args(argv)
-    base_text = _base_register(args.root, args.base) if args.base else None
-    errors = check(args.root, base_text)
+    base: Base | None = None
+    if args.base:
+        loaded = load_base(args.root, args.base)
+        if isinstance(loaded, str):
+            print(f"::error::{loaded}" if "GITHUB_ACTIONS" in os.environ else loaded)
+            return 2
+        base = loaded
+    errors = check(args.root, base)
     for error in errors:
         print(f"::error::{error}" if "GITHUB_ACTIONS" in os.environ else error)
     if errors:
