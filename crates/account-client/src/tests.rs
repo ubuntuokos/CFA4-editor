@@ -120,13 +120,13 @@ fn names_scopes_and_times_are_bounded() {
 fn the_request_carries_no_secret_and_unknown_fields_are_refused() {
     let line = serde_json::to_string(&login()).unwrap();
     assert_eq!(serde_json::from_str::<Request>(&line).unwrap(), login());
-    for secret in ["token", "access_token", "refresh_token", "client_secret", "password", "cookie", "code_verifier"] {
+    for (n, field) in ["token", "access_token", "refresh_token", "client_secret", "password", "cookie", "code_verifier"].into_iter().enumerate() {
         let mut v: serde_json::Value = serde_json::from_str(&line).unwrap();
-        v[secret] = "x".into();
-        assert!(serde_json::from_value::<Request>(v).is_err(), "{secret}");
+        v[field] = "x".into();
+        assert!(serde_json::from_value::<Request>(v).is_err(), "extra top-level field no. {n}");
         let mut v: serde_json::Value = serde_json::from_str(&line).unwrap();
-        v["endpoints"][secret] = "x".into();
-        assert!(serde_json::from_value::<Request>(v).is_err(), "endpoints.{secret}");
+        v["endpoints"][field] = "x".into();
+        assert!(serde_json::from_value::<Request>(v).is_err(), "extra endpoints field no. {n}");
     }
 }
 
