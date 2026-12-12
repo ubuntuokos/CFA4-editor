@@ -567,7 +567,7 @@ impl Exporter {
             return m.write_video(packets);
         }
         if let Some(m) = self.hls.as_mut() {
-            return m.write_video(packets);
+            return m.write_video(0, packets);
         }
         if let Some(m) = self.mpeg.as_mut() {
             return m.write_video(packets);
@@ -650,6 +650,7 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                ladder: Vec::new(),
             })?);
             return Ok(());
         }
