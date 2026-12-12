@@ -1845,6 +1845,13 @@
   },
   {
    "class": "job",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "ff_args.rs",
+   "name": "FfJob"
+  },
+  {
+   "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "autosave.rs",
@@ -8032,6 +8039,21 @@
    "to": "cfa4-gstreamer"
   },
   {
+   "from": "cfa4-cli/ff_args.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/ff_cmd.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/ff_cmd.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-cli/main.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -8135,6 +8157,11 @@
    "from": "cfa4-cli/main.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/media_ops.rs",
+   "item": "MIN_VERSION",
+   "to": "cfa4-ffmpeg"
   },
   {
    "from": "cfa4-cli/probe.rs",
@@ -12734,6 +12761,21 @@
   {
    "from": "cfa4-export/dv_out.rs",
    "item": "frames_to_fields",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "Caption",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
