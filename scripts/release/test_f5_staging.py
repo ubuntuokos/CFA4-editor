@@ -165,7 +165,7 @@ class F5StagingTests(unittest.TestCase):
             f"cases = json.load(open({str(spec)!r}))\n"
             "args = sys.argv[1:]\n"
             "out = args[args.index('--out') + 1]\n"
-            "kind = 'mismatch' if '--expect' in args else 'truncated' if 'truncated' in args[1] else 'sound'\n"
+            "kind = 'off' if '--data-dir' in args else 'mismatch' if '--expect' in args else 'truncated' if 'truncated' in args[1] else 'sound'\n"
             "case = cases[kind]\n"
             "if case.get('report') is not None:\n"
             "    open(out, 'w').write(json.dumps(case['report']))\n"
@@ -176,11 +176,12 @@ class F5StagingTests(unittest.TestCase):
         return cli
 
     @staticmethod
-    def qc_report(verdict: str, **checks: str) -> dict:
+    def qc_report(verdict: str, ffmpeg: str | None = None, **checks: str) -> dict:
         statuses = {"probe.open": "PASS", "integrity.decode": "PASS",
                     "integrity.frameCount": "NOT_RUN"}
         statuses.update({k.replace("_", "."): v for k, v in checks.items()})
         return {
+            "tools": {"ffmpeg": ffmpeg},
             "schema": "cfa4-qc-report/1",
             "profile": {"id": "delivery-web", "version": 1, "sha256": "ab" * 32},
             "checks": [{"id": k, "status": v} for k, v in statuses.items()],
@@ -189,7 +190,13 @@ class F5StagingTests(unittest.TestCase):
 
     def good_qc_cases(self) -> dict:
         return {
-            "sound": {"report": self.qc_report("INCOMPLETE")},
+            "sound": {"report": self.qc_report(
+                "INCOMPLETE", ffmpeg=f"{f5.pinned_ffmpeg_version()}",
+                crosscheck_streams="PASS", crosscheck_duration="PASS", crosscheck_frameCount="WARN",
+                crosscheck_loudness="PASS")},
+            "off": {"report": self.qc_report(
+                "INCOMPLETE", crosscheck_streams="NOT_RUN", crosscheck_duration="NOT_RUN",
+                crosscheck_frameCount="NOT_RUN", crosscheck_loudness="NOT_RUN")},
             "mismatch": {"report": self.qc_report("FAIL", integrity_frameCount="FAIL")},
             "truncated": {"report": self.qc_report("FAIL", integrity_decode="FAIL")},
         }
@@ -203,6 +210,10 @@ class F5StagingTests(unittest.TestCase):
             result = f5.qc_smoke(cli, source, tmp / "work", os.environ)
             self.assertEqual(result["verdicts"], {"sound": "INCOMPLETE", "frame_count_mismatch": "FAIL",
                                                   "truncated": "FAIL"})
+            self.assertEqual(result["crosscheck"]["ffmpeg_off"], "NOT_RUN")
+            self.assertEqual(result["crosscheck"]["with_ffmpeg"]["crosscheck.frameCount"], "WARN")
+            prefs = json.loads((tmp / "work" / "ffmpeg-off" / "preferences.json").read_text())
+            self.assertEqual(prefs, {"mediaBackends": {"ffmpeg": False}})
             plan = json.loads((tmp / "work" / "plan.json").read_text())
             self.assertEqual(plan, {"frames": f5.QC_FRAMES + 1})
             self.assertEqual((tmp / "work" / "truncated.mp4").stat().st_size, 600)
@@ -220,6 +231,12 @@ class F5StagingTests(unittest.TestCase):
                 "but exit code": lambda c: c["sound"].update(exit=0),
                 "did not read the fixture": lambda c: c["sound"]["report"]["checks"][1].update(status="FAIL"),
                 "without a human review PASSed": lambda c: c["sound"]["report"]["summary"].update(verdict="PASS"),
+                "names no packaged FFmpeg": lambda c: c["sound"]["report"]["tools"].update(ffmpeg=None),
+                "did not make crosscheck.streams run": lambda c: c["sound"]["report"]["checks"][3].update(status="NOT_RUN"),
+                "did not make crosscheck.duration run and agree": lambda c: c["sound"]["report"]["checks"][4].update(status="FAIL"),
+                "with FFmpeg off these rows still ran": lambda c: c["off"]["report"]["checks"][4].update(status="PASS"),
+                "off the report still names": lambda c: c["off"]["report"]["tools"].update(ffmpeg=f5.pinned_ffmpeg_version()),
+                "second opinion and a human review": lambda c: c["off"]["report"]["summary"].update(verdict="PASS"),
                 "misses the render plan": lambda c: c["mismatch"]["report"]["checks"][2].update(status="NOT_RUN"),
                 "truncated file did not FAIL": lambda c: c["truncated"]["report"].update(
                     self.qc_report("INCOMPLETE", integrity_decode="NOT_RUN")),

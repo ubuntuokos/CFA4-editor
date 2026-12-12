@@ -7,7 +7,10 @@ reads the result back; no package carries or depends on GOPchop.
 
 Media QC (stage G, docs/plans/MEDIA-QC-2026-10-27.md): every format's packaged CLI checks an MP4
 with the built-in `delivery-web` profile (`cfa4-cli qc`). A sound file decodes, a truncated one
-and one that misses its render plan FAIL, and no file passes without a human review.
+and one that misses its render plan FAIL, and no file passes without a human review. The packaged
+FFmpeg makes the second-opinion reading (`crosscheck.*`) run and the report names its version;
+with Settings > Media Backends > FFmpeg off every `crosscheck.*` row is NOT_RUN and the file still
+does not pass (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md, X3).
 
 Does NOT certify actual system .deb install, Flatpak sandbox launch, GPU/GUI,
 AppImage AppRun, legal redistribution, or complete dlopen dependency inventory.
@@ -232,11 +235,14 @@ def make_qc_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> Path:
 
 
 def run_qc(cli: Path, media: Path, out: Path, env: dict[str, str],
-           expect: Path | None = None) -> dict:
-    """`cfa4-cli qc media --out out`: the report, checked against the exit code."""
+           expect: Path | None = None, data_dir: Path | None = None) -> dict:
+    """`cfa4-cli qc media --out out`: the report, checked against the exit code. `data_dir`: the
+    preferences (Media Backends switches) to read instead of the isolated default."""
     args = [str(cli), "qc", str(media), "--profile", "delivery-web", "--out", str(out)]
     if expect is not None:
         args += ["--expect", str(expect)]
+    if data_dir is not None:
+        args += ["--data-dir", str(data_dir)]
     try:
         result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=180,
                                 check=False)
@@ -272,6 +278,39 @@ def qc_status(report: dict, check: str) -> str:
     return "MISSING"
 
 
+CROSSCHECK = ("crosscheck.streams", "crosscheck.duration", "crosscheck.frameCount", "crosscheck.loudness")
+
+
+def crosscheck_smoke(cli: Path, source: Path, sound: dict, work: Path, env: dict[str, str]) -> dict:
+    """X3: the packaged FFmpeg makes the second reading run, and the switch turns it off."""
+    version = (sound.get("tools") or {}).get("ffmpeg")
+    major = pinned_ffmpeg_version().split(".")[0]
+    if not isinstance(version, str) or version.split(".")[0] != major:
+        raise AuditError(f"QC smoke: the report names no packaged FFmpeg {major}.x (tools.ffmpeg={version!r})")
+    # The fixture's MPEG-2 video in MP4 is a codec CFA4's own MP4 reader does not name yet, so
+    # `crosscheck.streams` may legitimately FAIL there: what X3 proves is that the second reading
+    # ran (not NOT_RUN) and that the picture and sound comparisons agree.
+    for check in CROSSCHECK:
+        status = qc_status(sound, check)
+        agrees = status in ("PASS", "WARN")
+        if status == "NOT_RUN" or (check != "crosscheck.streams" and not agrees):
+            raise AuditError(f"QC smoke: the packaged FFmpeg did not make {check} run and agree: {status}")
+    prefs = work / "ffmpeg-off"
+    prefs.mkdir(parents=True, exist_ok=True)
+    (prefs / "preferences.json").write_text(json.dumps({"mediaBackends": {"ffmpeg": False}}),
+                                            encoding="utf-8")
+    off = run_qc(cli, source, work / "ffmpeg-off.cfa4qc.json", env, data_dir=prefs)
+    not_run = [c for c in CROSSCHECK if qc_status(off, c) != "NOT_RUN"]
+    if not_run:
+        raise AuditError(f"QC smoke: with FFmpeg off these rows still ran: {not_run}")
+    if (off.get("tools") or {}).get("ffmpeg"):
+        raise AuditError("QC smoke: with FFmpeg off the report still names an FFmpeg version")
+    if off["summary"]["verdict"] == "PASS":
+        raise AuditError("QC smoke: a file PASSed without its second opinion and a human review")
+    return {"ffmpeg": version, "with_ffmpeg": {c: qc_status(sound, c) for c in CROSSCHECK},
+            "ffmpeg_off": "NOT_RUN"}
+
+
 def qc_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
     """The packaged CLI's QC: the profile is built in, the decoders run, a broken file and a
     render-plan mismatch FAIL, and nothing PASSes without a human review."""
@@ -282,6 +321,7 @@ def qc_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
                          f"{(sound.get('summary') or {}).get('reasons')}")
     if sound["summary"]["verdict"] == "PASS":
         raise AuditError("QC smoke: a file without a human review PASSed")
+    second_opinion = crosscheck_smoke(cli, source, sound, work, env)
     plan = work / "plan.json"
     plan.write_text(json.dumps({"frames": QC_FRAMES + 1}), encoding="utf-8")
     mismatch = run_qc(cli, source, work / "mismatch.cfa4qc.json", env, expect=plan)
@@ -298,6 +338,7 @@ def qc_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
         "profile_sha256": sound["profile"]["sha256"],
         "verdicts": {"sound": sound["summary"]["verdict"], "frame_count_mismatch": "FAIL",
                      "truncated": "FAIL"},
+        "crosscheck": second_opinion,
     }
 
 
