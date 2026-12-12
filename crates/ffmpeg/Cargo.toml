@@ -19,6 +19,7 @@ ffmpeg = ["dep:rsmedia", "dep:rsmpeg"]
 
 [dependencies]
 cfa4-audio-dsp = { workspace = true }
+cfa4-codecs = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-dng = { workspace = true }
 cfa4-frame = { workspace = true }

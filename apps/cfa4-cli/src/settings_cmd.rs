@@ -322,8 +322,9 @@ mod tests {
         let v = hardware_from(Inventory::new([gpu]), Table::builtin().map(|t| (t, None)));
         let decode = v["plans"].as_array().unwrap().iter().find(|p| p["workload"] == "codec_decode").unwrap();
         let chain: Vec<&str> = decode["chain"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
-        // our engine (VA-API, then the software decoders) first, then the supplementary backends
-        assert_eq!(chain, ["vaapi", "software", "ffmpeg", "gstreamer"]);
+        // our engine (VA-API, then the software decoders) first, then the supplementary backends;
+        // on an AMD GPU the FFmpeg backend's AMF decoders come before its software decoders
+        assert_eq!(chain, ["vaapi", "software", "ffmpeg-amf", "ffmpeg", "gstreamer"]);
         assert!(decode["skipped"].as_array().unwrap().iter().any(|s| s["backend"] == "nvdec"), "{decode}");
         assert_eq!(v["inventory"]["devices"][0]["driver"], "amdgpu");
         assert_eq!(v["inventory"]["devices"][0]["pci_vendor"], 0x1002);
