@@ -1,10 +1,49 @@
-# CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.0)
+# CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.1)
 
-> **Állapot:** **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
-> felvétele a projektjegyzékbe ugyanezzel a jóváhagyással történt (R1.14b). A D-DS1–D-DS5 döntések nyitottak (§6, §9).
+> **Állapot:** az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
+> felvétele a projektjegyzékbe ugyanezzel a jóváhagyással történt (R1.14b). Az **1.1** (közérthető összefoglaló a terv
+> elején, és a D-DS1–D-DS5 döntések rögzítése) **jóváhagyva** – István, 2026-12-12: „jóváhagyva, véglegesítsd mehet”. A D-DS1–D-DS5 döntéseket István 2026-12-12-én
+> meghozta: „1a, 2a, 3a, 4a, 5a” (mind a javaslat szerint, §6).
 > **Dátum:** 2026-12-12 · **Kérte:** István (ubuntuokos) · **Alap:** CFA4 `main` @ `fc879c54`.
 > **Olvasott források:** `VISION.md`, `docs/coordination.md`, `AGENTS.md`, `CLAUDE.md`, `docs/qt-gui.md`, `docs/ui-parity.md`,
 > `docs/plans/README.md`, `docs/plans/CFA4-QT6-UI-ELEMZES-001-0.1.md`, `python/cfa4_qt/theme.py`, `crates/ui-egui/src/theme.rs`, `assets/fonts/`.
+
+## Röviden, a tulajdonosnak
+
+**Miről szól?** A program kinézetének értékei (színek, betűméretek, térközök, lekerekítések) ma szét vannak szórva:
+kb. 40 fájlban, 321 helyen vannak beírva (DS0-leltár, §9.2). A projekt ezeket **egy helyre gyűjti**, és erre építve
+egy **saját CFA4-kinézetet** ad.
+
+**Mit látsz belőle a képernyőn?**
+
+| Szakasz | Mi történik | Látható változás |
+|---|---|---|
+| DS0 | Leltár: hol vannak beírt színek, méretek | nincs |
+| DS1 | A színek és méretek egy helyre kerülnek | nincs (ellenőrizve: a képernyőkép bájtra azonos) |
+| DS2 | A gombok, mezők, menük stílusa is innen jön | nincs |
+| DS3 | A panelek (idővonal, mixer, monitorok…) is innen veszik a színeiket | nincs, vagy alig (pl. két majdnem azonos piros eggyé válik; a PR-ban listázva) |
+| DS4 | Gépi őr: új beírt szín nem kerülhet a kódba; olvashatósági (kontraszt-) teszt | nincs |
+| DS5 | **Új, saját CFA4-kinézet** | **igen**, de csak ha a menüben kiválasztod (D-DS1) |
+
+**Miért jó ez?** Ma egy új téma csak részben tudná átszínezni a felületet, mert a panelek harmada saját színeket
+használ. Az átrendezés után egy téma mindent egységesen átszínez, és a gép figyeli, hogy ez így is maradjon.
+
+**Mi nem változik?** Az egui-szerkesztő, a betűtípusok (Inter, JetBrains Mono, Noto Serif), a CFA4-logó, az ikonok,
+a funkciók.
+
+**A döntéseid** (2026-12-12, „1a, 2a, 3a, 4a, 5a”; részletesen: §6):
+
+| # | Kérdés | Döntés |
+|---|---|---|
+| D-DS1 | Az új CFA4-kinézet csak **választható** legyen a menüben, vagy ez legyen az **alapértelmezett**? | **választható**; a mai marad az alap |
+| D-DS2 | **Maradhatnak-e a mai témák színei?** Ezeket a Premiere képernyőképeiről mérték. Az R4.1 tiltja az Adobe-anyagok „ihletett” másolatát; a szín nincs a felsorolt anyagok között, de a szigorúbb olvasat szerint kérdéses. | **maradhatnak**; az új CFA4-kinézet semmit nem vesz át belőlük |
+| D-DS3 | Ha egy mai színpár nehezen olvasható, **javítsuk** (a mai kinézet is változik), vagy csak az „akadálymentes kontraszt” kapcsolót tegyük jobbá? | **a kapcsolót javítjuk**, a mai témák maradnak |
+| D-DS4 | Kell-e a színeket **más programnak** (pl. Figma) kiadni? | **most nem** |
+| D-DS5 | Kell-e **„kényelmes”** változat (nagyobb gombok, érintőképernyő)? | **most nem** |
+
+A döntésekkel egyik szakasz sem vár már döntésre; a DS2–DS5 sorrendje a beolvasztásokon múlik (§9.1).
+
+A terv további része a fejlesztőknek szól.
 
 ## 1. Cél és hatókör
 
@@ -100,13 +139,13 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 
 ## 6. Döntési pontok (a tulajdonos dönt)
 
-| # | Kérdés | Javaslat |
-|---|---|---|
-| **D-DS1** | Az új CFA4-téma (a) csak választható negyedik téma, vagy (b) az új alapértelmezés? | **(a)**: a Premiere-paritás (VISION, `docs/ui-parity.md`) miatt a mai témák maradnak; az alapértelmezés váltása később, képernyőképek alapján. |
-| **D-DS2** | A mai értékek Premiere-képernyőképekből mért színek. Az R4.1 az Adobe-asseteket és azok „ihletett másolatát” tiltja; a színérték nincs a felsorolt asset-fajták között, de az R0.1 szerint a szigorúbb olvasat érvényes. Megmaradhatnak-e a mért értékek a Darkest/Dark/Light témákban? | Megtartani (meglévő, beolvasztott döntés eredménye, R0.2), de a docstringekben „Premiere-paritás” megnevezéssel; az új CFA4-téma semmilyen mért értéket nem használ. **Ezt nem én döntöm el: kérem a kifejezett választ.** |
-| **D-DS3** | Ha a kontrasztteszt a mai témákban hibás párt talál (pl. `text_faint` a `panel_bg`-n), javítsuk-e (látható változás a paritástémákban), vagy csak dokumentáljuk, és a javítást az „akadálymentes kontraszt” kapcsolóra bízzuk? | Dokumentálni + az akadálymentes kontraszt réteget javítani; a paritástémák értéke nem változik. |
-| **D-DS4** | Kell-e gépi export (`design-tokens.json`) más eszközöknek (pl. Figma, dokumentáció)? | Most nem; csak ha konkrét felhasználó van. |
-| **D-DS5** | Legyen-e „kényelmes” sűrűségű változat (nagyobb vezérlők, érintőképernyő/HiDPI)? | Most nem; a tokenrendszer lehetővé teszi később. |
+| # | Kérdés | Javaslat | Döntés (István, 2026-12-12) |
+|---|---|---|---|
+| **D-DS1** | Az új CFA4-téma (a) csak választható negyedik téma, vagy (b) az új alapértelmezés? | **(a)**: a Premiere-paritás (VISION, `docs/ui-parity.md`) miatt a mai témák maradnak; az alapértelmezés váltása később, képernyőképek alapján. | **(a)** – választható negyedik téma |
+| **D-DS2** | A mai értékek Premiere-képernyőképekből mért színek. Az R4.1 az Adobe-asseteket és azok „ihletett másolatát” tiltja; a színérték nincs a felsorolt asset-fajták között, de az R0.1 szerint a szigorúbb olvasat érvényes. Megmaradhatnak-e a mért értékek a Darkest/Dark/Light témákban? | Megtartani (meglévő, beolvasztott döntés eredménye, R0.2), de a docstringekben „Premiere-paritás” megnevezéssel; az új CFA4-téma semmilyen mért értéket nem használ. | **(a)** – a mért értékek maradnak, „Premiere-paritás” megnevezéssel; az új téma nem használ mért értéket |
+| **D-DS3** | Ha a kontrasztteszt a mai témákban hibás párt talál (pl. `text_faint` a `panel_bg`-n), javítsuk-e (látható változás a paritástémákban), vagy csak dokumentáljuk, és a javítást az „akadálymentes kontraszt” kapcsolóra bízzuk? | Dokumentálni + az akadálymentes kontraszt réteget javítani; a paritástémák értéke nem változik. | **(a)** – dokumentálni + az akadálymentes kontraszt réteget javítani |
+| **D-DS4** | Kell-e gépi export (`design-tokens.json`) más eszközöknek (pl. Figma, dokumentáció)? | Most nem; csak ha konkrét felhasználó van. | **(a)** – most nem |
+| **D-DS5** | Legyen-e „kényelmes” sűrűségű változat (nagyobb vezérlők, érintőképernyő/HiDPI)? | Most nem; a tokenrendszer lehetővé teszi később. | **(a)** – most nem |
 
 ## 7. Ütközések, függőségek
 
@@ -115,8 +154,8 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 - **Közös fájlok:** `i18n/*.tsv` (csak saját sorok, R1.10); `docs/qt-parity.md`-hez nem nyúlunk; a `scripts/ci/` bővítése a DS4-ben.
 - **Párhuzamos panelmunka:** a DS3 kötegei nagy paneleket érintenek (`timeline.py`, `project.py`). Ha ezekben nyitott PR van,
   az adott köteg megvárja a beolvasztást, és ezt a PR-ban jelzem (R1.4).
-- **R1.11 (30-nál kevesebb nyitott PR):** ebben a munkamenetben a GitHub API nem érhető el a repóhoz, a nyitott PR-ok számát
-  nem tudtam ellenőrizni. A DS0 indítása előtt ellenőrzöm.
+- **R1.11 (30-nál kevesebb nyitott PR):** a DS0 indításakor 67 nyitott PR volt; a projektet a tulajdonos
+  kifejezetten kérte („mehet a fejlesztés”), ezért indult.
 - **VISION:** nem mond ellent; a Qt6-felület az első prioritás (VISION 1.), új felület csak Qt6-ba kerül (R5.7).
 
 ## 8. Mi kell a jóváhagyáshoz
@@ -127,17 +166,17 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 
 ## 9. Végrehajtás állapota
 
-### 9.1 A nyitott döntések hatása
+### 9.1 A döntések hatása
 
-A jóváhagyás a D-DS1–D-DS5 kérdésekre nem adott választ. Ezért a végrehajtás csak a tőlük független részeken halad:
+Az 1.0 jóváhagyása a D-DS1–D-DS5 kérdésekre még nem adott választ; ezért indult először csak a tőlük független DS0 és DS1. A döntések 2026-12-12-én megszülettek (§6):
 
 | Szakasz | Függ | Állapot |
 |---|---|---|
-| DS0 | – | kész (§9.2) |
-| DS1 | – (a mai értékek változatlanok, D-DS2-től függetlenül) | fut |
+| DS0 | – | kész (§9.2), PR: #645 |
+| DS1 | – (a mai értékek változatlanok, D-DS2-től függetlenül) | kész, PR: #646 |
 | DS2, DS3 | DS1 beolvasztása (coordination §2.1: nyitott PR-ra nem építünk) | vár |
-| DS4 | DS3; a kontraszthibák kezelése D-DS3 | vár |
-| DS5 | D-DS1, D-DS2 | vár, döntésre |
+| DS4 | DS3 (a kontraszthibák kezelése: D-DS3 = (a)) | vár |
+| DS5 | DS2 (a QSS a tokenekből); D-DS1 = (a), D-DS2 = (a) | vár |
 
 ### 9.2 DS0 – a leltár eredménye
 
@@ -169,3 +208,4 @@ javasolt token.
 |---|---|---|
 | 2026-12-12 | 0.1 | Első változat jóváhagyásra: felmérés a `fc879c54`-en, háromszintű tokenrendszer, DS0–DS5 szakaszok, D-DS1–D-DS5 döntési pontok. |
 | 2026-12-12 | 1.0 | Tulajdonosi jóváhagyás („jóváhagyom véglegesítsd mehet a fejlesztés”); §9: végrehajtási állapot, DS0-leltár (`inventory.json`). A 0.1 többi fejezete változatlan. |
+| 2026-12-12 | 1.1 | „Röviden, a tulajdonosnak” fejezet a terv elején: közérthető összefoglaló, mit és mikor látni a képernyőn, a D-DS1–D-DS5 kérdések egyszerűen. Tartalmi változás nincs. A D-DS1–D-DS5 döntések rögzítése (István: „1a, 2a, 3a, 4a, 5a”): §6 új oszlop, §9.1; §7: az R1.11 ellenőrzésének eredménye (67 nyitott PR). Jóváhagyva: „jóváhagyva, véglegesítsd mehet”. |
