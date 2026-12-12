@@ -1,4 +1,4 @@
-use serde_json::json;
+use serde_json::{Value, json};
 
 use crate::Session;
 use cfa4_project::graphic::{LayerContent, eval_layer, layer_indices};
@@ -770,4 +770,55 @@ fn a_media_layer_shows_a_project_picture_inside_the_graphic() {
     s2.execute("file.open", json!({"path": saved.to_string_lossy()})).unwrap();
     assert_eq!(s2.project.items, s.project.items);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// F10-C19c: the selected layers go in a group that moves them together and staggers them;
+/// Ungroup puts them back, and both are one undo step.
+#[test]
+fn group_and_ungroup_layers() {
+    let mut s = demo();
+    let r = s.execute("graphics.newText", json!({"text": "One", "position": [200, 300], "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    s.execute("graphics.newText", json!({"clip": clip, "text": "Two", "position": [200, 500]})).unwrap();
+    s.execute("graphics.newShape", json!({"clip": clip, "shape": "rectangle", "position": [900, 500]})).unwrap();
+    let r = s.execute("graphics.group", json!({"clip": clip, "layers": [0, 1]})).unwrap();
+    let g = r["layer"].as_u64().unwrap() as usize;
+    assert_eq!(s.state.graphic_layers, vec![g], "the new group is selected");
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let layers = list["layers"].as_array().unwrap();
+    assert_eq!(layers.len(), 4);
+    assert_eq!(layers[g]["kind"], json!("group"));
+    assert_eq!(layers[0]["group"], json!(g));
+    assert_eq!(layers[1]["group"], json!(g));
+    assert!(layers[3]["group"].is_null() && layers[g]["group"].is_null(), "{layers:?}");
+    // the group sits just in front of its front-most member, at the middle of the two texts
+    assert_eq!(g, 2);
+    let before: Vec<Value> = layers.iter().map(|l| l["quad"].clone()).collect();
+    // moving the group moves its layers, not the rectangle
+    s.execute(
+        "graphics.set",
+        json!({"clip": clip, "layer": g, "props": {"position": [layers[g]["position"][0].as_f64().unwrap() + 100.0, layers[g]["position"][1]]}}),
+    )
+    .unwrap();
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let after = list["layers"].as_array().unwrap();
+    let x0 = |q: &Value| q[0][0].as_f64().unwrap();
+    assert!((x0(&after[0]["quad"]) - x0(&before[0]) - 100.0).abs() < 1e-6);
+    assert!((x0(&after[1]["quad"]) - x0(&before[1]) - 100.0).abs() < 1e-6);
+    assert_eq!(after[3]["quad"], before[3]);
+    // stagger and order by their friendly names
+    s.execute("graphics.set", json!({"clip": clip, "layer": g, "props": {"stagger": 0.5, "stagger_order": "backward"}})).unwrap();
+    // a group cannot go in a group
+    assert!(s.execute("graphics.group", json!({"clip": clip, "layers": [g]})).is_err());
+    // Ungroup from one of its layers: the group goes, its layers stay, selected
+    s.execute("graphics.ungroup", json!({"clip": clip, "layer": 0})).unwrap();
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let layers = list["layers"].as_array().unwrap();
+    assert_eq!(layers.len(), 3);
+    assert!(layers.iter().all(|l| l["group"].is_null() && l["kind"] != json!("group")));
+    assert_eq!(s.state.graphic_layers, vec![0, 1]);
+    assert!(s.execute("graphics.ungroup", json!({"clip": clip, "layer": 0})).is_err(), "not in a group");
+    // one undo step each
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"].as_array().unwrap().len(), 4);
 }

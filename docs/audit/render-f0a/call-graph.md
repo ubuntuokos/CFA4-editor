@@ -278,7 +278,7 @@ graph LR
 | `cfa4-engine/graphic_templates.rs` | `cfa4-render` | `graphic_clip`, `image` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `TimeRange` |
 | `cfa4-engine/graphics.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `resolve_auto_points`, `text_animator` |
+| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
@@ -664,7 +664,7 @@ graph LR
 | `cfa4-project/effect.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/essential.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/find.rs` | `cfa4-time` | `format_timecode_frames` |
-| `cfa4-project/graphic.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-project/graphic.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-project/graphic.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/graphic_design.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-project/gtemplate.rs` | `cfa4-geom` | `Vec2` |
@@ -934,7 +934,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 767 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 768 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

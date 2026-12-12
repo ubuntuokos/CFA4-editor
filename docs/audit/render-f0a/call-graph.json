@@ -5472,6 +5472,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "GroupProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "graphic.rs",
    "name": "LayerContent"
@@ -10247,6 +10254,11 @@
   },
   {
    "from": "cfa4-engine/graphics.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphics.rs",
    "item": "resolve_auto_points",
    "to": "cfa4-project"
   },
@@ -14089,6 +14101,11 @@
    "from": "cfa4-project/find.rs",
    "item": "format_timecode_frames",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/graphic.rs",
+   "item": "Affine",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-project/graphic.rs",
