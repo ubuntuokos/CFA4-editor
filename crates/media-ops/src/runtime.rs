@@ -109,7 +109,7 @@ pub struct Doctor {
     pub checks: Vec<Check>,
 }
 
-/// The first `MAJOR.MINOR[.PATCH]` in `text` after `marker` (`ffmpeg version 9.1 …`, `Python 3.13.1`).
+/// The first `MAJOR.MINOR[.PATCH]` in `text` after `marker` (`ffmpeg version 4.2 …`, `Python 3.13.1`).
 pub fn parse_version(text: &str, marker: &str) -> Option<(u32, u32, u32)> {
     let rest = text.split_once(marker)?.1.trim_start().trim_start_matches('n');
     let number: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();

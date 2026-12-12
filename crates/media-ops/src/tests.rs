@@ -35,7 +35,7 @@ impl Drop for Dir {
 }
 
 fn rt() -> Runtime {
-    Runtime { skill_dir: "/skill".into(), ffmpeg_bin: "/opt/cfa4/ffmpeg/bin".into(), python: "/usr/bin/python3".into(), min_ffmpeg: (9, 1, 0) }
+    Runtime { skill_dir: "/skill".into(), ffmpeg_bin: "/opt/cfa4/ffmpeg/bin".into(), python: "/usr/bin/python3".into(), min_ffmpeg: (4, 2, 0) }
 }
 
 fn request(v: serde_json::Value) -> Request {
@@ -317,8 +317,8 @@ fn the_nonce_is_checked() {
 
 #[test]
 fn versions_are_parsed() {
-    assert_eq!(runtime::parse_version("ffmpeg version 9.1 Copyright", "ffmpeg version"), Some((9, 1, 0)));
-    assert_eq!(runtime::parse_version("ffmpeg version n9.1.2-5-gabc", "ffmpeg version"), Some((9, 1, 2)));
+    assert_eq!(runtime::parse_version("ffmpeg version 4.2 Copyright", "ffmpeg version"), Some((4, 2, 0)));
+    assert_eq!(runtime::parse_version("ffmpeg version n4.2.7-5-gabc", "ffmpeg version"), Some((4, 2, 7)));
     assert_eq!(runtime::parse_version("Python 3.13.17\n", "Python"), Some((3, 13, 17)));
     assert_eq!(runtime::parse_version("ffmpeg version N-1234-gabc", "ffmpeg version"), None);
     assert_eq!(runtime::parse_version("nothing", "Python"), None);
@@ -327,7 +327,7 @@ fn versions_are_parsed() {
 #[test]
 fn doctor_reports_a_missing_installation_without_crashing() {
     let missing =
-        Runtime { skill_dir: "/nonexistent/skill".into(), ffmpeg_bin: "/usr/bin".into(), python: "/nonexistent/python3".into(), min_ffmpeg: (9, 1, 0) };
+        Runtime { skill_dir: "/nonexistent/skill".into(), ffmpeg_bin: "/usr/bin".into(), python: "/nonexistent/python3".into(), min_ffmpeg: (99, 0, 0) };
     let d = runtime::doctor(&missing);
     assert!(!d.ok);
     for id in ["skill.dir", "skill.pin", "skill.scripts", "ffmpeg.own", "ffmpeg.version", "python.version"] {
@@ -348,7 +348,7 @@ fn doctor_accepts_a_complete_fake_installation() {
     }
     let bin = root.0.join("bin");
     std::fs::create_dir_all(&bin).unwrap();
-    let fake = "#!/bin/sh\necho 'ffmpeg version 9.1 configuration: --enable-gpl --enable-version3'\n";
+    let fake = "#!/bin/sh\necho 'ffmpeg version 4.2 configuration: --enable-gpl --enable-version3'\n";
     std::fs::write(bin.join("ffprobe"), "").unwrap();
     std::fs::write(bin.join("ffmpeg"), fake).unwrap();
     use std::os::unix::fs::PermissionsExt;
@@ -356,7 +356,7 @@ fn doctor_accepts_a_complete_fake_installation() {
     let py = bin.join("python3");
     std::fs::write(&py, "#!/bin/sh\necho 'Python 3.13.1'\n").unwrap();
     std::fs::set_permissions(&py, std::fs::Permissions::from_mode(0o755)).unwrap();
-    let rt = Runtime { skill_dir: skill, ffmpeg_bin: bin, python: py, min_ffmpeg: (9, 1, 0) };
+    let rt = Runtime { skill_dir: skill, ffmpeg_bin: bin, python: py, min_ffmpeg: (4, 2, 0) };
     let d = runtime::doctor(&rt);
     let failed: Vec<_> = d.checks.iter().filter(|c| c.status == runtime::Status::Fail).collect();
     assert!(d.ok, "{failed:?}");
