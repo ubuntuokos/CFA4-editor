@@ -304,8 +304,9 @@ impl MediaSource for FfSource {
                 *guard = Some(guarded(|| VideoState::new(&self.path, meta, amf))?);
             }
             let Some(state) = guard.as_mut() else { return Err(MediaError::Decode("FFmpeg video decoder missing".into())) };
-            let hw = state.hw.is_some();
             let result = guarded(|| state.frame_at(target, meta));
+            // after the call: a seek may already have switched to the software decoder (and counted it)
+            let hw = state.hw.is_some();
             match result {
                 Ok(frame) => return Ok(frame),
                 Err(e) => {
