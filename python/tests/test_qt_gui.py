@@ -2630,6 +2630,43 @@ def test_export_dash_manifest_switch_only_for_hls(app):
     dlg.deleteLater()
 
 
+def test_export_hls_ladder_and_segment_length_rows(app):
+    """HLS-ABR A4: the renditions and the segment length show for HLS only, are sent once changed
+    (``hlsLadder`` heights, ``hlsSegmentSeconds``), and a rendition taller than the sequence is off."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.sequence = {"settings": {"width": 1280, "height": 720}}
+    boxes = {h: dlg.findChild(QtWidgets.QCheckBox, f"export.video.hlsLadder.{h}") for h in (1080, 720, 480, 360)}
+    spin = dlg.findChild(QtWidgets.QSpinBox, "export.video.hlsSegmentSeconds")
+    assert all(boxes.values()) and spin is dlg.hls_segment and (spin.minimum(), spin.maximum(), spin.value()) == (1, 30, 6)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not dlg.hls_ladder_row.isHidden() and not spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsLadder": [{"height": 720, "bitrateKbps": 3000}, {"height": 360, "bitrateKbps": 800}], "hlsSegmentSeconds": 4})
+    assert [h for h, b in boxes.items() if b.isChecked()] == [720, 360] and spin.value() == 4
+    assert not boxes[1080].isEnabled() and boxes[720].isEnabled(), "no enlarging"
+    boxes[480].setChecked(True)
+    spin.setValue(2)
+    p = dlg.params()
+    assert p["hlsLadder"] == [720, 480, 360] and p["hlsSegmentSeconds"] == 2
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert dlg.hls_ladder_row.isHidden() and spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""
