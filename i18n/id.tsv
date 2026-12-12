@@ -4261,6 +4261,17 @@
 	Tiles	Petak
 	Band Direction	Arah Pita
 	Jitter Direction	Arah Getaran
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Lompatan Layar
+	Jumps per Second	Lompatan per Detik
+	Wave Jitter	Getaran Gelombang
+	Line Block	Blok Garis
+	Band Height	Tinggi Pita
+	Analog Noise	Derau Analog
+	Digital Stripe	Garis Digital
+	Density	Kepadatan
+	Stripe Height	Tinggi Garis
+	Color Intensity	Intensitas Warna
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftone
 	Dither	Dither

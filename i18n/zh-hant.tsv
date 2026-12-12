@@ -4252,6 +4252,17 @@ export.summary	Low	低
 	Tiles	拼貼
 	Band Direction	條帶方向
 	Jitter Direction	抖動方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	畫面跳動
+	Jumps per Second	每秒跳動次數
+	Wave Jitter	波形抖動
+	Line Block	行區塊
+	Band Height	條帶高度
+	Analog Noise	類比雜訊
+	Digital Stripe	數位條紋
+	Density	密度
+	Stripe Height	條紋高度
+	Color Intensity	色彩強度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色調
 	Dither	遞色

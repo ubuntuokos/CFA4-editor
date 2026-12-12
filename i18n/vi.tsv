@@ -4253,6 +4253,17 @@ export.summary	Low	thấp
 	Tiles	Ô
 	Band Direction	Hướng dải
 	Jitter Direction	Hướng rung
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Nhảy màn hình
+	Jumps per Second	Số lần nhảy mỗi giây
+	Wave Jitter	Rung dạng sóng
+	Line Block	Khối dòng
+	Band Height	Chiều cao dải
+	Analog Noise	Nhiễu analog
+	Digital Stripe	Sọc kỹ thuật số
+	Density	Mật độ
+	Stripe Height	Chiều cao sọc
+	Color Intensity	Cường độ màu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Bán sắc
 	Dither	Dither

@@ -4255,6 +4255,17 @@ export.summary	Low	nizak
 	Tiles	Pločice
 	Band Direction	Smer traka
 	Jitter Direction	Smer podrhtavanja
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok slike
+	Jumps per Second	Skokova u sekundi
+	Wave Jitter	Talasasto podrhtavanje
+	Line Block	Blokovi redova
+	Band Height	Visina pojasa
+	Analog Noise	Analogni šum
+	Digital Stripe	Digitalna pruga
+	Density	Gustina
+	Stripe Height	Visina pruge
+	Color Intensity	Intenzitet boje
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Poluton
 	Dither	Raspršivanje

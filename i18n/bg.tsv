@@ -4256,6 +4256,17 @@ export.summary	Low	ниско
 	Tiles	Плочки
 	Band Direction	Посока на лентите
 	Jitter Direction	Посока на трептенето
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скок на екрана
+	Jumps per Second	Скокове в секунда
+	Wave Jitter	Вълнова нестабилност
+	Line Block	Блокове от редове
+	Band Height	Височина на лентата
+	Analog Noise	Аналогов шум
+	Digital Stripe	Цифрова ивица
+	Density	Плътност
+	Stripe Height	Височина на ивицата
+	Color Intensity	Интензитет на цвета
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Разсейване

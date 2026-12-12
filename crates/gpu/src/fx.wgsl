@@ -76,6 +76,11 @@ const OP_GLITCH_SCAN: u32 = 52u;
 const OP_GLITCH_TILE: u32 = 53u;
 const OP_CRT: u32 = 54u;
 const OP_OIL_PAINT: u32 = 55u;
+const OP_GLITCH_SCREEN_JUMP: u32 = 56u;
+const OP_GLITCH_WAVE: u32 = 57u;
+const OP_GLITCH_LINE_BLOCK: u32 = 58u;
+const OP_GLITCH_NOISE: u32 = 59u;
+const OP_GLITCH_STRIPE: u32 = 60u;
 
 fn size() -> vec2<i32> {
     return vec2<i32>(i32(u.i0.y), i32(u.i0.z));
@@ -525,6 +530,42 @@ fn glitch_range(st: ptr<function, u32>, lo: i32, hi: i32) -> i32 {
 }
 
 var<private> GLITCH_BAYER: array<u32, 16> = array<u32, 16>(0u, 8u, 2u, 10u, 12u, 4u, 14u, 6u, 3u, 11u, 1u, 9u, 15u, 7u, 13u, 5u);
+
+// `glitch::clamped`: a linear sample along row `p.y` (or column `p.x` when `vertical`) at `pos`,
+// held at the ends
+fn glitch_clamped_line(p: vec2<i32>, vertical: bool, pos: f32) -> vec4<f32> {
+    let s = size();
+    let n = select(s.x, s.y, vertical);
+    let f = pos - 0.5;
+    let i0f = floor(f);
+    let t = f - i0f;
+    let a0 = clamp(i32(i0f), 0, n - 1);
+    let a1 = clamp(i32(i0f) + 1, 0, n - 1);
+    var a = vec4(0.0);
+    var b = vec4(0.0);
+    if vertical {
+        a = ld(vec2(p.x, a0));
+        b = ld(vec2(p.x, a1));
+    } else {
+        a = ld(vec2(a0, p.y));
+        b = ld(vec2(a1, p.y));
+    }
+    return a + (b - a) * t;
+}
+
+// `glitch::damage`
+fn glitch_damage(c: vec3<f32>, mode: u32) -> vec3<f32> {
+    if mode == 0u {
+        return vec3(1.0) - c;
+    }
+    if mode == 1u {
+        return vec3(luma709(c));
+    }
+    return vec3(c.z, c.x, c.y);
+}
+
+var<private> GLITCH_STRIPE_COLORS: array<vec3<f32>, 4> = array<vec3<f32>, 4>(
+    vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0), vec3(1.0, 1.0, 1.0));
 
 fn rem_euclid_i(a: i32, n: i32) -> i32 {
     let r = a % n;
@@ -1485,6 +1526,94 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
                 return sample_clamped(pc.x + u.p0.x, pc.y + u.p0.y);
             }
             return ld(p);
+        }
+        case OP_GLITCH_SCREEN_JUMP: {
+            // `glitch::screen_jump`: a wrapped linear sample along the axis, `off` of the frame on
+            let vertical = u.i1.z != 0u;
+            let n = select(s.x, s.y, vertical);
+            let pos = f32(select(p.x, p.y, vertical)) + 0.5 + u.p0.x * f32(n);
+            let f = pos - 0.5;
+            let i0f = floor(f);
+            let t = f - i0f;
+            let i0 = rem_euclid_i(i32(i0f), n);
+            let i1 = (i0 + 1) % n;
+            var a = vec4(0.0);
+            var b = vec4(0.0);
+            if vertical {
+                a = ld(vec2(p.x, i0));
+                b = ld(vec2(p.x, i1));
+            } else {
+                a = ld(vec2(i0, p.y));
+                b = ld(vec2(i1, p.y));
+            }
+            return a + (b - a) * t;
+        }
+        case OP_GLITCH_WAVE: {
+            // `glitch::wave_jitter`
+            let vertical = u.i1.z != 0u;
+            let line = u32(select(p.y, p.x, vertical));
+            let along = f32(select(p.x, p.y, vertical));
+            let pos = along + 0.5 - u.p0.x * sin(f32(line) * u.p0.y - u.p0.z);
+            let r = glitch_clamped_line(p, vertical, pos - u.p0.w);
+            let g = glitch_clamped_line(p, vertical, pos);
+            let b = glitch_clamped_line(p, vertical, pos + u.p0.w);
+            return vec4(r.r, g.g, b.b, max(max(r.a, g.a), b.a));
+        }
+        case OP_GLITCH_LINE_BLOCK: {
+            // `glitch::line_block_band` and `glitch::line_block`
+            let band = max(u.i1.y, 1u);
+            var st = glitch_state(u.i1.x, u32(p.y) / band);
+            if glitch_f(&st) >= u.p0.x {
+                return ld(p);
+            }
+            let maxd = i32(u.i1.z);
+            let shift = glitch_range(&st, -maxd, maxd);
+            let damaged = glitch_f(&st) < u.p0.y;
+            let mode = glitch_next(&st) % 3u;
+            let o = ld(vec2(rem_euclid_i(p.x - shift, s.x), p.y));
+            if !damaged || o.a <= 1e-6 {
+                return o;
+            }
+            return vec4(dec(glitch_damage(enc(o.rgb / o.a), mode)) * o.a, o.a);
+        }
+        case OP_GLITCH_NOISE: {
+            // `glitch::analog_noise`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            var st = glitch_state(u.i1.x, u32(p.y) * u32(s.x) + u32(p.x));
+            let n0 = glitch_f(&st) * 2.0 - 1.0;
+            var n = vec3(n0);
+            if u.i1.y == 0u {
+                let n1 = glitch_f(&st) * 2.0 - 1.0;
+                let n2 = glitch_f(&st) * 2.0 - 1.0;
+                n = vec3(n0, n1, n2);
+            }
+            let e = enc(o.rgb / o.a);
+            return vec4(dec(e * u.p0.y + n * (u.p0.x * 0.5)) * o.a, o.a);
+        }
+        case OP_GLITCH_STRIPE: {
+            // `glitch::stripe_band` and `glitch::digital_stripe`
+            let band = max(u.i1.y, 1u);
+            var st = glitch_state(u.i1.x, u32(p.y) / band);
+            if glitch_f(&st) >= u.p0.x {
+                return ld(p);
+            }
+            let x0 = glitch_range(&st, 0, s.x - 1);
+            let len = glitch_range(&st, max(s.x / 16, 1), s.x);
+            let maxd = i32(u.i1.z);
+            let shift = glitch_range(&st, -maxd, maxd);
+            let ci = glitch_next(&st) % 4u;
+            if p.x < x0 || p.x >= x0 + len {
+                return ld(p);
+            }
+            let o = ld(vec2(rem_euclid_i(p.x - shift, s.x), p.y));
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let e = enc(o.rgb / o.a);
+            return vec4(dec(e + (GLITCH_STRIPE_COLORS[ci] - e) * u.p0.y) * o.a, o.a);
         }
         case OP_DITHER: {
             let block = i32(max(u.i1.y, 1u));

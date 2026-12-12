@@ -4259,6 +4259,17 @@ export.summary	Low	తక్కువ
 	Tiles	టైల్‌లు
 	Band Direction	పట్టీల దిశ
 	Jitter Direction	కంపనం దిశ
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	స్క్రీన్ జంప్
+	Jumps per Second	సెకనుకు జంప్‌లు
+	Wave Jitter	తరంగ కంపనం
+	Line Block	లైన్ బ్లాక్‌లు
+	Band Height	పట్టీ ఎత్తు
+	Analog Noise	అనలాగ్ శబ్దం
+	Digital Stripe	డిజిటల్ చార
+	Density	సాంద్రత
+	Stripe Height	చార ఎత్తు
+	Color Intensity	రంగు తీవ్రత
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	హాఫ్‌టోన్
 	Dither	డిథర్

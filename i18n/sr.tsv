@@ -4253,6 +4253,17 @@ export.summary	Low	низак
 	Tiles	Плочице
 	Band Direction	Смер трака
 	Jitter Direction	Смер подрхтавања
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скок слике
+	Jumps per Second	Скокова у секунди
+	Wave Jitter	Таласасто подрхтавање
+	Line Block	Блокови редова
+	Band Height	Висина појаса
+	Analog Noise	Аналогни шум
+	Digital Stripe	Дигитална пруга
+	Density	Густина
+	Stripe Height	Висина пруге
+	Color Intensity	Интензитет боје
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Распршивање

@@ -53,7 +53,19 @@ fn row(img: &Image, y: usize) -> Vec<[f32; 4]> {
     (0..img.w).map(|x| img.get(x, y)).collect()
 }
 
-const IDS: &[&str] = &["bit_crush", "block_glitch", "databend", "vhs", "scan_line_jitter", "tile_jitter"];
+const IDS: &[&str] = &[
+    "bit_crush",
+    "block_glitch",
+    "databend",
+    "vhs",
+    "scan_line_jitter",
+    "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
+];
 
 #[test]
 fn glitch_effects_sit_in_the_glitch_folder() {
@@ -262,5 +274,136 @@ fn hostile_parameters_and_tiny_frames_stay_finite() {
                 }
             }
         }
+    }
+}
+
+// ------------------------------------------------------------------ Glitch II
+
+#[test]
+fn screen_jump_rolls_the_whole_frame() {
+    let img = picture(12, 8);
+    let mut e = inst("screen_jump");
+    setf(&mut e, "amount", 50.0);
+    setf(&mut e, "rate", 0.0);
+    // no jump clock: the full Amount, half the frame down, wrapping
+    let o = run(&e, &img, 0.0);
+    for y in 0..8 {
+        assert_eq!(row(&o, y), row(&img, (y + 4) % 8), "row {y}");
+    }
+    set(&mut e, "direction", ParamValue::Choice(0));
+    let o = run(&e, &img, 0.0);
+    for x in 0..12 {
+        assert_eq!(o.get(x, 3), img.get((x + 6) % 12, 3), "x {x}");
+    }
+    // the jump clock: a quarter of the way through a jump, a quarter of the Amount
+    setf(&mut e, "rate", 1.0);
+    setf(&mut e, "amount", 100.0);
+    let o = run(&e, &img, 0.25);
+    assert_eq!(o.get(0, 2), img.get(3, 2));
+}
+
+#[test]
+fn wave_jitter_sways_rows_and_splits_channels() {
+    let img = picture(40, 10);
+    let mut e = inst("wave_jitter");
+    setf(&mut e, "amplitude", 0.0);
+    setf(&mut e, "split", 2.0);
+    let o = run(&e, &img, 0.0);
+    // red from two pixels left, blue from two right, green in place
+    for x in 2..38 {
+        let (p, l, r) = (o.get(x, 5), img.get(x - 2, 5), img.get(x + 2, 5));
+        assert!((p[0] - l[0]).abs() < 1e-6 && (p[1] - img.get(x, 5)[1]).abs() < 1e-6 && (p[2] - r[2]).abs() < 1e-6, "x {x}");
+    }
+    // a row on the crest of the wave moves by the amplitude
+    setf(&mut e, "split", 0.0);
+    setf(&mut e, "amplitude", 3.0);
+    setf(&mut e, "wavelength", 4.0);
+    setf(&mut e, "speed", 0.0);
+    let o = run(&e, &img, 0.0);
+    // row 1: sin(2π / 4) = 1, the row is pushed right by 3
+    for x in 3..40 {
+        let (a, b) = (o.get(x, 1), img.get(x - 3, 1));
+        assert!(a.iter().zip(b).all(|(p, q)| (p - q).abs() < 1e-5), "x {x}");
+    }
+    assert_eq!(row(&o, 0), row(&img, 0), "sin(0) = 0");
+}
+
+#[test]
+fn line_block_moves_whole_bands_and_keeps_the_rest() {
+    let img = picture(24, 32);
+    let mut e = inst("line_block");
+    setf(&mut e, "amount", 50.0);
+    setf(&mut e, "height", 4.0);
+    setf(&mut e, "distance", 6.0);
+    setf(&mut e, "color", 0.0);
+    let o = run(&e, &img, 0.3);
+    let mut moved = 0;
+    for band in 0..8 {
+        let rows: Vec<usize> = (band * 4..band * 4 + 4).collect();
+        // every row of a band takes the same shift: find it on the first row
+        let shift = (0..24i64).find(|s| (0..24).all(|x| o.get(x, rows[0]) == img.get((x as i64 - s).rem_euclid(24) as usize, rows[0])));
+        let shift = shift.unwrap_or_else(|| panic!("band {band}: not a wrapped copy of its row"));
+        for &y in &rows {
+            assert!((0..24).all(|x| o.get(x, y) == img.get((x as i64 - shift).rem_euclid(24) as usize, y)), "band {band} row {y}");
+        }
+        moved += usize::from(shift != 0);
+    }
+    assert!(moved > 0, "some band moves");
+    // Color Damage 100: a moved band is inverted, grey or rotated, never left as it was
+    setf(&mut e, "color", 100.0);
+    setf(&mut e, "distance", 0.0);
+    let o = run(&e, &img, 0.3);
+    let changed = (0..32).filter(|&y| row(&o, y) != row(&img, y)).count();
+    assert!(changed >= 4 && changed % 4 == 0, "{changed}");
+}
+
+#[test]
+fn analog_noise_is_bounded_and_mono_keeps_grey_grey() {
+    let mut img = Image::new(16, 16);
+    for p in img.px.as_chunks_mut::<4>().0 {
+        *p = [0.2, 0.2, 0.2, 1.0];
+    }
+    let mut e = inst("analog_noise");
+    setf(&mut e, "amount", 20.0);
+    setf(&mut e, "flicker", 0.0);
+    set(&mut e, "mono", ParamValue::Bool(true));
+    let o = run(&e, &img, 0.0);
+    let e0 = enc([0.2; 3])[0];
+    let mut differ = 0;
+    for p in o.px.as_chunks::<4>().0 {
+        assert!((p[0] - p[1]).abs() < 1e-6 && (p[1] - p[2]).abs() < 1e-6, "{p:?}");
+        assert!((enc([p[0]; 3])[0] - e0).abs() <= 0.1 + 1e-5, "{p:?}");
+        differ += usize::from((p[0] - 0.2).abs() > 1e-4);
+    }
+    assert!(differ > 128, "{differ}");
+    // a new frame, new noise
+    assert_ne!(run(&e, &img, 1.0 / 24.0).px, o.px);
+    // transparent pixels stay transparent
+    let clear = Image::new(4, 4);
+    assert_eq!(run(&e, &clear, 0.0).px, clear.px);
+}
+
+#[test]
+fn digital_stripe_tints_runs_inside_lit_bands() {
+    let img = picture(40, 30);
+    let mut e = inst("digital_stripe");
+    setf(&mut e, "density", 100.0);
+    setf(&mut e, "height", 3.0);
+    setf(&mut e, "distance", 0.0);
+    setf(&mut e, "intensity", 100.0);
+    let o = run(&e, &img, 0.0);
+    let primaries: Vec<[f32; 3]> = STRIPE_COLORS.iter().map(|c| dec(*c)).collect();
+    let mut tinted = 0;
+    for p in o.px.as_chunks::<4>().0 {
+        if primaries.iter().any(|c| (c[0] - p[0]).abs() < 1e-5 && (c[1] - p[1]).abs() < 1e-5 && (c[2] - p[2]).abs() < 1e-5) {
+            tinted += 1;
+        }
+    }
+    assert!(tinted >= 30 * 40 / 16, "{tinted}");
+    // every row of a band has its stripe over the same columns
+    let changed = |y: usize| -> Vec<bool> { (0..40).map(|x| o.get(x, y) != img.get(x, y)).collect() };
+    for y in (0..30).step_by(3) {
+        assert_eq!(changed(y), changed(y + 1), "row {y}");
+        assert_eq!(changed(y), changed(y + 2), "row {y}");
     }
 }

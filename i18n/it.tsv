@@ -4253,6 +4253,17 @@
 	Tiles	Fasce
 	Band Direction	Direzione fasce
 	Jitter Direction	Direzione tremolio
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Salto dell’immagine
+	Jumps per Second	Salti al secondo
+	Wave Jitter	Tremolio ondulato
+	Line Block	Blocchi di righe
+	Band Height	Altezza della fascia
+	Analog Noise	Rumore analogico
+	Digital Stripe	Striscia digitale
+	Density	Densità
+	Stripe Height	Altezza della striscia
+	Color Intensity	Intensità del colore
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Retino
 	Dither	Dithering

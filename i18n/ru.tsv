@@ -4234,6 +4234,17 @@
 	Tiles	Плитки
 	Band Direction	Направление полос
 	Jitter Direction	Направление дрожания
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скачок кадра
+	Jumps per Second	Скачков в секунду
+	Wave Jitter	Волновое дрожание
+	Line Block	Блоки строк
+	Band Height	Высота полосы
+	Analog Noise	Аналоговый шум
+	Digital Stripe	Цифровая полоса
+	Density	Плотность
+	Stripe Height	Высота цифровой полосы
+	Color Intensity	Интенсивность цвета
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Дизеринг

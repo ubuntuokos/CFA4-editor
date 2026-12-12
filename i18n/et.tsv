@@ -4255,6 +4255,17 @@ export.summary	Low	madal
 	Tiles	Paanid
 	Band Direction	Ribade suund
 	Jitter Direction	Värina suund
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Pildihüpe
+	Jumps per Second	Hüppeid sekundis
+	Wave Jitter	Lainevärin
+	Line Block	Ridade plokid
+	Band Height	Riba kõrgus
+	Analog Noise	Analoogmüra
+	Digital Stripe	Digitaalne triip
+	Density	Tihedus
+	Stripe Height	Triibu kõrgus
+	Color Intensity	Värvi intensiivsus
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pooltoon
 	Dither	Ditherdus

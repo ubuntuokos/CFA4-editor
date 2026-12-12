@@ -4256,6 +4256,17 @@ export.summary	Low	žema
 	Tiles	Plytelės
 	Band Direction	Juostų kryptis
 	Jitter Direction	Drebėjimo kryptis
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Vaizdo šuolis
+	Jumps per Second	Šuoliai per sekundę
+	Wave Jitter	Banguotas drebėjimas
+	Line Block	Eilučių blokai
+	Band Height	Juostos aukštis
+	Analog Noise	Analoginis triukšmas
+	Digital Stripe	Skaitmeninė juosta
+	Density	Tankis
+	Stripe Height	Skaitmeninės juostos aukštis
+	Color Intensity	Spalvos intensyvumas
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pustonis
 	Dither	Taškavimas

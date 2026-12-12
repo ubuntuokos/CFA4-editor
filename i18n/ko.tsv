@@ -4247,6 +4247,17 @@
 	Tiles	타일 수
 	Band Direction	띠 방향
 	Jitter Direction	지터 방향
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	화면 점프
+	Jumps per Second	초당 점프 수
+	Wave Jitter	물결 지터
+	Line Block	라인 블록
+	Band Height	띠 높이
+	Analog Noise	아날로그 노이즈
+	Digital Stripe	디지털 줄무늬
+	Density	밀도
+	Stripe Height	줄무늬 높이
+	Color Intensity	색상 강도
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	하프톤
 	Dither	디더

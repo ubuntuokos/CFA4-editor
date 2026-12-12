@@ -4260,6 +4260,17 @@
 	Tiles	Kacheln
 	Band Direction	Streifenrichtung
 	Jitter Direction	Jitter-Richtung
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Bildsprung
+	Jumps per Second	Sprünge pro Sekunde
+	Wave Jitter	Wellen-Jitter
+	Line Block	Zeilenblöcke
+	Band Height	Bandhöhe
+	Analog Noise	Analoges Rauschen
+	Digital Stripe	Digitale Streifen
+	Density	Dichte
+	Stripe Height	Streifenhöhe
+	Color Intensity	Farbintensität
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Rasterdruck
 	Dither	Dithering

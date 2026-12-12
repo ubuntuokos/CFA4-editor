@@ -267,6 +267,42 @@ pub enum FxOp {
         tiles: f32,
         across: bool,
     },
+    /// Screen Jump ([`crate::vfx::glitch::screen_jump`]): `off` of the frame, 0..1.
+    ScreenJump {
+        vertical: bool,
+        off: f32,
+    },
+    /// Wave Jitter ([`crate::vfx::glitch::wave_jitter`]).
+    WaveJitter {
+        vertical: bool,
+        amp: f32,
+        inv_len: f32,
+        phase: f32,
+        split: f32,
+    },
+    /// Line Block ([`crate::vfx::glitch::line_block`]): `base` is the time step's [`stream_base`].
+    LineBlock {
+        base: u32,
+        amount: f32,
+        band: u32,
+        maxd: i32,
+        color: f32,
+    },
+    /// Analog Noise ([`crate::vfx::glitch::analog_noise`]).
+    AnalogNoise {
+        base: u32,
+        amount: f32,
+        mono: bool,
+        gain: f32,
+    },
+    /// Digital Stripe ([`crate::vfx::glitch::digital_stripe`]).
+    DigitalStripe {
+        base: u32,
+        density: f32,
+        band: u32,
+        maxd: i32,
+        intensity: f32,
+    },
     FilmGrain {
         amount: f32,
         inv_cell: f32,
@@ -393,6 +429,11 @@ pub const GPU_EFFECTS: &[&str] = &[
     "vhs",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "crt",
     "oil_paint",
     "mirror",
@@ -1448,6 +1489,11 @@ impl FxOp {
             FxOp::Vhs(v) => fin(&[v.alpha, v.wobble, v.inv_len, v.phase, v.snow, v.dim]),
             FxOp::ScanLineJitter { disp, thr, .. } => fin(&[*disp, *thr]),
             FxOp::TileJitter { dx, dy, tiles, .. } => fin(&[*dx, *dy, *tiles]),
+            FxOp::ScreenJump { off, .. } => off.is_finite(),
+            FxOp::WaveJitter { amp, inv_len, phase, split, .. } => fin(&[*amp, *inv_len, *phase, *split]),
+            FxOp::LineBlock { amount, color, .. } => fin(&[*amount, *color]),
+            FxOp::AnalogNoise { amount, gain, .. } => fin(&[*amount, *gain]),
+            FxOp::DigitalStripe { density, intensity, .. } => fin(&[*density, *intensity]),
             FxOp::Crt { scan, lines, mask_amt, pitch, curve, corner, gain, .. } => fin(&[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]),
             FxOp::OilPaint { q, texture, .. } => fin(&[*q, *texture]),
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, .. } => {
@@ -1478,6 +1524,11 @@ impl FxOp {
             FxOp::Vhs(v) => glitch::vhs(img, v),
             FxOp::ScanLineJitter { vertical, disp, thr, seed, tick } => glitch::scan_line_jitter(img, *vertical, *disp, *thr, *seed, *tick),
             FxOp::TileJitter { dx, dy, tiles, across } => glitch::tile_jitter(img, *dx, *dy, *tiles, *across),
+            FxOp::ScreenJump { vertical, off } => glitch::screen_jump(img, *vertical, *off),
+            FxOp::WaveJitter { vertical, amp, inv_len, phase, split } => glitch::wave_jitter(img, *vertical, *amp, *inv_len, *phase, *split),
+            FxOp::LineBlock { base, amount, band, maxd, color } => glitch::line_block(img, *base, *amount, *band, *maxd, *color),
+            FxOp::AnalogNoise { base, amount, mono, gain } => glitch::analog_noise(img, *base, *amount, *mono, *gain),
+            FxOp::DigitalStripe { base, density, band, maxd, intensity } => glitch::digital_stripe(img, *base, *density, *band, *maxd, *intensity),
             FxOp::BrightnessContrast { br, co } => {
                 let (br, co) = (*br, *co);
                 img.map_rgb(|c, _, _| {

@@ -4254,6 +4254,17 @@ export.summary	Low	düşük
 	Tiles	Döşemeler
 	Band Direction	Bant Yönü
 	Jitter Direction	Titreme Yönü
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Ekran Sıçraması
+	Jumps per Second	Saniyedeki Sıçrama
+	Wave Jitter	Dalgalı Titreme
+	Line Block	Satır Blokları
+	Band Height	Bant Yüksekliği
+	Analog Noise	Analog Gürültü
+	Digital Stripe	Dijital Şerit
+	Density	Yoğunluk
+	Stripe Height	Şerit Yüksekliği
+	Color Intensity	Renk Yoğunluğu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Yarım Ton
 	Dither	Titreklik

@@ -4256,6 +4256,17 @@ export.summary	Low	დაბალი
 	Tiles	ფილები
 	Band Direction	ზოლების მიმართულება
 	Jitter Direction	კანკალის მიმართულება
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	ეკრანის ნახტომი
+	Jumps per Second	ნახტომები წამში
+	Wave Jitter	ტალღოვანი კანკალი
+	Line Block	ხაზების ბლოკები
+	Band Height	ზოლის სიმაღლე
+	Analog Noise	ანალოგური ხმაური
+	Digital Stripe	ციფრული ზოლი
+	Density	სიმკვრივე
+	Stripe Height	ციფრული ზოლის სიმაღლე
+	Color Intensity	ფერის ინტენსივობა
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	ნახევარტონი
 	Dither	დიზერინგი
