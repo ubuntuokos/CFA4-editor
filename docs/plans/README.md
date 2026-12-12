@@ -63,6 +63,7 @@ fájlok listája bővül.
 | `CFA4-DCSS151-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DECKLINK-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DECKLINK-READY-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DESIGN-SYSTEM-001` | [CFA4-DESIGN-SYSTEM-001.md](CFA4-DESIGN-SYSTEM-001.md) | fut | 2026-12-12 |
 | `CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN` | [CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN.md](CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN.md) | nincs megadva | – |
 | `CFA4-DEV-CONTEXT-MODE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-NVIDIA-SKILLEVALUATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
