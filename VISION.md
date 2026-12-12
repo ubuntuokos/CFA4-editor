@@ -181,7 +181,7 @@ A dokumentumok és a hozzájuk tartozó kód a `main`-ben vannak (#35, 2026-10-2
 
 ## 8. Nyitott döntések
 
-- A 3D animáció és VFX mélysége (egyszerű 3D címek vagy teljes 3D jelenetszerkesztés).
+- A 3D és a VFX mélysége: **eldöntve.** A 3D videó-projekt-függő: a projektben akkor van 3D, ha a felhasználó 3D-tartalmat importált bele, a 3D-tartalom nélküli projekteket nem érinti. Az első lépés a render-terv szerinti külső EXR-csere, a natív 3D-szerkesztés később jön. A kódot érintő fázisok (VFX-8, OpenUSD U1/U2, ARF-2, pontfelhő) egyenként külön tulajdonosi engedéllyel indulnak. Részletek: [CFA4-VFX-001](docs/plans/CFA4-VFX-001.md), [CFA4-OPENUSD-3D-001](docs/plans/CFA4-OPENUSD-3D-001-1.1.md).
 - Mely videómegosztókra lehessen publikálni.
 - Mennyi MI-modell kerüljön a csomagba, és melyik legyen külön letölthető (a felhasználó jóváhagyásával).
 - Az „alapvetően helyi” MI mellett megengedett-e kivételesen, kifejezett felhasználói engedéllyel felhős szolgáltatás.
