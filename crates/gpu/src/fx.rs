@@ -68,6 +68,9 @@ const OP_SKIN_APPLY: u32 = 44;
 const OP_SKIN_MASK: u32 = 45;
 const OP_HALFTONE: u32 = 46;
 const OP_DITHER: u32 = 47;
+const OP_STARBURST: u32 = 64;
+const OP_NEON: u32 = 65;
+const OP_HUE_DRIFT: u32 = 66;
 const OP_GLITCH_BIT_CRUSH: u32 = 48;
 const OP_GLITCH_BLOCKS: u32 = 49;
 const OP_GLITCH_DATABEND: u32 = 50;
@@ -76,9 +79,6 @@ const OP_GLITCH_SCAN: u32 = 52;
 const OP_GLITCH_TILE: u32 = 53;
 const OP_CRT: u32 = 54;
 const OP_OIL_PAINT: u32 = 55;
-const OP_STARBURST: u32 = 64;
-const OP_NEON: u32 = 65;
-const OP_HUE_DRIFT: u32 = 66;
 
 /// Working textures an op with explicit routing ([`Step::slots`]) may use: its input and four more.
 const SLOTS: usize = 5;

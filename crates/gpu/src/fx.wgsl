@@ -68,6 +68,9 @@ const OP_SKIN_APPLY: u32 = 44u;
 const OP_SKIN_MASK: u32 = 45u;
 const OP_HALFTONE: u32 = 46u;
 const OP_DITHER: u32 = 47u;
+const OP_STARBURST: u32 = 64u;
+const OP_NEON: u32 = 65u;
+const OP_HUE_DRIFT: u32 = 66u;
 const OP_GLITCH_BIT_CRUSH: u32 = 48u;
 const OP_GLITCH_BLOCKS: u32 = 49u;
 const OP_GLITCH_DATABEND: u32 = 50u;
@@ -76,9 +79,6 @@ const OP_GLITCH_SCAN: u32 = 52u;
 const OP_GLITCH_TILE: u32 = 53u;
 const OP_CRT: u32 = 54u;
 const OP_OIL_PAINT: u32 = 55u;
-const OP_STARBURST: u32 = 64u;
-const OP_NEON: u32 = 65u;
-const OP_HUE_DRIFT: u32 = 66u;
 
 fn size() -> vec2<i32> {
     return vec2<i32>(i32(u.i0.y), i32(u.i0.z));
@@ -487,48 +487,6 @@ fn dither_px(e: vec3<f32>, d: f32, off: u32, len: u32, levels: f32, spread: f32)
     return out;
 }
 
-// ---- Glitch folder (`cfa4_render::vfx::glitch`): glitchESP's hash and xorshift32 generator
-
-fn glitch_hash32(x0: u32) -> u32 {
-    var x = x0;
-    x ^= x >> 16u;
-    x *= 0x7feb352du;
-    x ^= x >> 15u;
-    x *= 0x846ca68bu;
-    return x ^ (x >> 16u);
-}
-
-// `glitch::state_at`
-fn glitch_state(base: u32, index: u32) -> u32 {
-    let s = glitch_hash32(base ^ (index * 0x85ebca6bu));
-    return select(s, 0x01234567u, s == 0u);
-}
-
-fn glitch_next(st: ptr<function, u32>) -> u32 {
-    var x = *st;
-    x ^= x << 13u;
-    x ^= x >> 17u;
-    x ^= x << 5u;
-    *st = x;
-    return x;
-}
-
-// uniform in [0, 1)
-fn glitch_f(st: ptr<function, u32>) -> f32 {
-    return f32(glitch_next(st) >> 8u) * (1.0 / 16777216.0);
-}
-
-// uniform integer in [lo, hi] (no draw when hi <= lo)
-fn glitch_range(st: ptr<function, u32>, lo: i32, hi: i32) -> i32 {
-    if hi <= lo {
-        return lo;
-    }
-    let span = u32(hi - lo) + 1u;
-    return lo + i32(glitch_next(st) % span);
-}
-
-var<private> GLITCH_BAYER: array<u32, 16> = array<u32, 16>(0u, 8u, 2u, 10u, 12u, 4u, 14u, 6u, 3u, 11u, 1u, 9u, 15u, 7u, 13u, 5u);
-
 // ---- Light looks (`cfa4_render::vfx::light_looks`)
 
 // Starburst ray `r`'s direction (floats 4.. of the step: two per ray)
@@ -575,6 +533,48 @@ fn hue_turn(e: vec3<f32>, theta: f32) -> vec3<f32> {
     let d = k * k * (e.x + e.y + e.z) * (1.0 - cs);
     return e * cs + cr * sn + vec3(d);
 }
+
+// ---- Glitch folder (`cfa4_render::vfx::glitch`): glitchESP's hash and xorshift32 generator
+
+fn glitch_hash32(x0: u32) -> u32 {
+    var x = x0;
+    x ^= x >> 16u;
+    x *= 0x7feb352du;
+    x ^= x >> 15u;
+    x *= 0x846ca68bu;
+    return x ^ (x >> 16u);
+}
+
+// `glitch::state_at`
+fn glitch_state(base: u32, index: u32) -> u32 {
+    let s = glitch_hash32(base ^ (index * 0x85ebca6bu));
+    return select(s, 0x01234567u, s == 0u);
+}
+
+fn glitch_next(st: ptr<function, u32>) -> u32 {
+    var x = *st;
+    x ^= x << 13u;
+    x ^= x >> 17u;
+    x ^= x << 5u;
+    *st = x;
+    return x;
+}
+
+// uniform in [0, 1)
+fn glitch_f(st: ptr<function, u32>) -> f32 {
+    return f32(glitch_next(st) >> 8u) * (1.0 / 16777216.0);
+}
+
+// uniform integer in [lo, hi] (no draw when hi <= lo)
+fn glitch_range(st: ptr<function, u32>, lo: i32, hi: i32) -> i32 {
+    if hi <= lo {
+        return lo;
+    }
+    let span = u32(hi - lo) + 1u;
+    return lo + i32(glitch_next(st) % span);
+}
+
+var<private> GLITCH_BAYER: array<u32, 16> = array<u32, 16>(0u, 8u, 2u, 10u, 12u, 4u, 14u, 6u, 3u, 11u, 1u, 9u, 15u, 7u, 13u, 5u);
 
 fn rem_euclid_i(a: i32, n: i32) -> i32 {
     let r = a % n;
