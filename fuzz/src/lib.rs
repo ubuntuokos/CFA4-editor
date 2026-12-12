@@ -520,6 +520,39 @@ pub fn auro(data: &[u8]) {
     let _ = cfa4_auro::cfa4::unfold(&refs);
 }
 
+// ---------------------------------------------------------------- CineCert package tools (CC-8f)
+
+pub fn cinema_digest(data: &[u8]) {
+    // the whole input, and the same bytes in small reads (the digest must not depend on the read size)
+    let whole = cfa4_cinema_pkg::mxf_digest(data);
+    let chunked = cfa4_cinema_pkg::mxf_digest(std::io::BufReader::with_capacity(7, data));
+    if let (Ok(a), Ok(b)) = (whole, chunked) {
+        assert_eq!(a, b, "the digest depends on how the input is read");
+    }
+}
+
+pub fn cinema_vtfp(data: &[u8]) {
+    let text = String::from_utf8_lossy(data);
+    if let Ok(tracks) = cfa4_cinema_pkg::virtual_tracks(&text) {
+        for t in tracks.iter().take(8) {
+            let _ = cfa4_cinema_pkg::fingerprint(&text, &t.track_id);
+        }
+    }
+    let _ = cfa4_cinema_pkg::fingerprint(&text, "11111111-2222-3333-4444-555555555555");
+}
+
+pub fn cinema_dcnc(data: &[u8]) {
+    let text = String::from_utf8_lossy(data);
+    let _ = cfa4_cinema_pkg::isdcf::dcnc::Name::parse(&text);
+    if let Ok(reg) = cfa4_cinema_pkg::isdcf::Registry::builtin() {
+        let _ = cfa4_cinema_pkg::isdcf::dcnc::check(&text, reg);
+    }
+}
+
+pub fn cinema_drive(data: &[u8]) {
+    let _ = cfa4_cinema_pkg::drive::inspect(std::io::Cursor::new(data));
+}
+
 // ---------------------------------------------------------------- RealMedia, MPEG-4 SStP, EVC, AVS and lossless
 
 /// RealMedia: the header and every data packet (at most 256), with each audio stream's
@@ -1240,6 +1273,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("opus", "cfa4-opus", opus),
     ("adpcm", "cfa4-adpcm", adpcm),
     ("auro", "cfa4-auro", auro),
+    ("cinema_digest", "cfa4-cinema-pkg", cinema_digest),
+    ("cinema_vtfp", "cfa4-cinema-pkg", cinema_vtfp),
+    ("cinema_dcnc", "cfa4-cinema-pkg", cinema_dcnc),
+    ("cinema_drive", "cfa4-cinema-pkg", cinema_drive),
     ("realmedia", "cfa4-realmedia", realmedia),
     ("realaudio", "cfa4-realaudio", realaudio),
     ("realvideo", "cfa4-realvideo", realvideo),

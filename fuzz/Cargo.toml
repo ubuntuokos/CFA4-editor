@@ -25,6 +25,7 @@ cfa4-av1 = { path = "../crates/av1" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
 cfa4-cfb = { path = "../crates/cfb" }
+cfa4-cinema-pkg = { path = "../crates/cinema-pkg" }
 cfa4-cineform = { path = "../crates/cineform" }
 cfa4-credits = { path = "../crates/credits" }
 cfa4-dcp = { path = "../crates/dcp" }
@@ -829,6 +830,34 @@ bench = false
 [[bin]]
 name = "recipe"
 path = "fuzz_targets/recipe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_digest"
+path = "fuzz_targets/cinema_digest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_vtfp"
+path = "fuzz_targets/cinema_vtfp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_dcnc"
+path = "fuzz_targets/cinema_dcnc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_drive"
+path = "fuzz_targets/cinema_drive.rs"
 test = false
 doc = false
 bench = false
