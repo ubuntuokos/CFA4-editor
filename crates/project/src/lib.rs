@@ -10,6 +10,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod caption;
+pub mod caption_model;
 pub mod effect;
 pub mod essential;
 pub mod expr;
@@ -40,6 +41,10 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
+pub use caption_model::{
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
+    is_valid_language_tag,
+};
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
@@ -2302,6 +2307,7 @@ mod tests {
             speaker: Some("Ann".into()),
             cue_id: Some("1".into()),
             settings: "line:90%".into(),
+            ext: Default::default(),
         });
         p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
         let q = Project::from_json(&p.to_json()).unwrap();

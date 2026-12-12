@@ -1107,6 +1107,7 @@ fn project_with_captions() -> (Arc<Project>, ItemId, SourceMap) {
             speaker: None,
             cue_id: None,
             settings: String::new(),
+            ext: Default::default(),
         });
     }
     p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
@@ -1263,6 +1264,7 @@ fn subtitle_depth_of_a_stereoscopic_package() {
         speaker: None,
         cue_id: None,
         settings: String::new(),
+        ext: Default::default(),
     });
     p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
     let p = Arc::new(p);

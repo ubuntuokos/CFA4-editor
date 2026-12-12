@@ -404,6 +404,7 @@ fn subtitles_as_imsc1() {
             speaker: None,
             cue_id: None,
             settings: String::new(),
+            ext: Default::default(),
         });
     }
     p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
