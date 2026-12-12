@@ -170,7 +170,7 @@ async fn annotations_are_append_only_by_trigger_and_by_privilege() {
     }
     // 4. the checks of the schema
     client.batch_execute("RESET ROLE").await.expect("reset");
-    for bad in [
+    for (n, bad) in [
         // a carried link needs its new place
         format!("INSERT INTO plan.annotation_link (annotation_id, to_version_id, seq, outcome, audit_seq) VALUES ('{ann}', '{}', 2, 'carried', 1)", ids.1),
         // an orphaned link has none
@@ -197,8 +197,12 @@ async fn annotations_are_append_only_by_trigger_and_by_privilege() {
         ),
         // a second revision with the same number
         format!("INSERT INTO plan.annotation_revision (annotation_id, rev_no, body, editor_ref) VALUES ('{ann}', 1, 'again', 'user')"),
-    ] {
-        assert!(client.batch_execute(&bad).await.is_err(), "{bad}");
+    ]
+    .iter()
+    .enumerate()
+    {
+        // the message names the case by number: the statements carry ids
+        assert!(client.batch_execute(bad).await.is_err(), "schema check number {n} did not refuse the row");
     }
     assert_eq!(count(&store, "SELECT count(*) FROM plan.annotation").await, 1);
     // 5. the schema now holds the six F1 tables and the four annotation tables
