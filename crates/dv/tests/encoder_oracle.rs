@@ -17,6 +17,8 @@ struct Spec {
     cfg: EncoderConfig,
     /// ffmpeg's `dvvideo` options for the same format (reference quality).
     ff_enc: &'static [&'static str],
+    /// Whether the encoder writes the sound (DVCPRO 50 frames carry silence for now).
+    audio: bool,
 }
 
 const FRAMES: usize = 5;
@@ -28,6 +30,7 @@ const SPECS: &[Spec] = &[
         pix_fmt: "yuv411p",
         cfg: EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3 },
         ff_enc: &[],
+        audio: true,
     },
     Spec {
         name: "enc_dv25_625_420_wide_interlaced",
@@ -35,6 +38,7 @@ const SPECS: &[Spec] = &[
         pix_fmt: "yuv420p",
         cfg: EncoderConfig { system: System::Lines625, format: Format::Dv25, aspect: Aspect::Ratio16x9 },
         ff_enc: &["-flags", "+ildct", "-aspect", "16:9"],
+        audio: true,
     },
     Spec {
         name: "enc_dvcpro25_625_411",
@@ -42,6 +46,23 @@ const SPECS: &[Spec] = &[
         pix_fmt: "yuv411p",
         cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3 },
         ff_enc: &[],
+        audio: true,
+    },
+    Spec {
+        name: "enc_dvcpro50_525_422",
+        lavfi: "testsrc2=size=720x480:rate=30000/1001",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines525, format: Format::Dvcpro50, aspect: Aspect::Ratio4x3 },
+        ff_enc: &["-b:v", "50M"],
+        audio: false,
+    },
+    Spec {
+        name: "enc_dvcpro50_625_422_wide_interlaced",
+        lavfi: "mandelbrot=size=720x576:rate=25,tinterlace=mode=interleave_top",
+        pix_fmt: "yuv422p",
+        cfg: EncoderConfig { system: System::Lines625, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9 },
+        ff_enc: &["-b:v", "50M", "-flags", "+ildct", "-aspect", "16:9"],
+        audio: false,
     },
 ];
 
@@ -139,7 +160,12 @@ fn check(spec: &Spec) {
     if !probe.is_empty() {
         let want = if ntsc { "timecode=10:00:00;00" } else { "timecode=10:00:00:00" };
         assert!(probe.contains(want), "{}: ffprobe says {probe}", spec.name);
-        assert!(probe.contains("sample_rate=48000") && probe.contains("channels=2"), "{}: ffprobe says {probe}", spec.name);
+        if spec.audio {
+            assert!(probe.contains("sample_rate=48000") && probe.contains("channels=2"), "{}: ffprobe says {probe}", spec.name);
+        }
+    }
+    if !spec.audio {
+        return;
     }
     let audio = ffmpeg(&ff, &["-i", file_s, "-f", "s16le", "-ac", "2", "-"], None);
     let got: Vec<i16> = audio.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])).collect();
@@ -160,4 +186,14 @@ fn enc_dv25_625_420_wide_interlaced() {
 #[test]
 fn enc_dvcpro25_625_411() {
     check(&SPECS[2]);
+}
+
+#[test]
+fn enc_dvcpro50_525_422() {
+    check(&SPECS[3]);
+}
+
+#[test]
+fn enc_dvcpro50_625_422_wide_interlaced() {
+    check(&SPECS[4]);
 }
