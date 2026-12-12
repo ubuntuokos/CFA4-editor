@@ -3,7 +3,7 @@
 **Specifikáció:** `CFA4-SMART-CUT-RENDER-R2`
 **Dátum:** 2026-11-27
 **Állapot:** Jóváhagyva 2026-11-27 (István, a projektszálban): a terv ebben a formában, sorrend: előbb a hang MP4-ben (5. fejezet, 2. döntés).
-**Előzmény:** `docs/plans/CFA4-SMART-CUT-RENDER-R1.md` (WP-00…WP-10 kész, 2026-11-11), `docs/plans/CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md` P6 (kodek- és konténerbővítés).
+**Előzmény:** `docs/plans/CFA4-SMART-CUT-RENDER-R1.md` (WP-00…WP-10 kész, 2026-11-11), `docs/plans/CFA4-SCE-001.md` P6 (kodek- és konténerbővítés).
 
 ---
 

@@ -2,11 +2,11 @@
 
 **Dátum:** 2026-10-27  
 **Státusz:** a terv tulajdonos által jóváhagyva (2026-10-27); a natív CFA4-integráció irányát a korábbi tulajdonosi döntés rögzíti  
-**Kapcsolódó tervek:** [Smart Render](SMART-RENDER-2026-10-27.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md) (a végleges, egyesített terv), `CFA4-SMART-CUT-RENDER-R1.md` munkacsomag-terv (ág: `feature/native-smart-cut-render`)
+**Kapcsolódó tervek:** [Smart Render](SMART-RENDER-2026-10-27.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001.md) (a végleges, egyesített terv), `CFA4-SMART-CUT-RENDER-R1.md` munkacsomag-terv (ág: `feature/native-smart-cut-render`)
 
 ## Igazítás a CFA4-SCE-001 v1.5 döntéseihez (2026-10-27)
 
-A tulajdonos 2026-10-27-én véglegesítette a [CFA4-SCE-001 v1.5](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md) tervet. Ahol ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
+A tulajdonos 2026-10-27-én véglegesítette a [CFA4-SCE-001 v1.5](CFA4-SCE-001.md) tervet. Ahol ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
 
 - **A GOP Smart Cut a Smart Render egyklipes esete.** Ugyanazt az `ExportExecutionPlan` tervtípust és ugyanazt a végrehajtót használja, egy forrástartományra szűkítve. A Qt6-ban a forrásmonitor „Forrás vágása” művelete indítja, nem külön exportüzemmód. A lenti `SmartCutPlan`/`SmartCutRequest` típusnevek ezért logikai nevek; a megvalósításban a közös tervtípus egyklipes hatókörét jelentik.
 - **Munkacsomagok.** A fázisok az R1 terv munkacsomagjaihoz kötődnek: 1. fázis = WP-01/WP-02, 2. fázis = WP-03, 3. fázis = WP-04, 4. fázis = WP-08, 5. fázis = WP-07. A tervezés (capability, index, planner) a `cfa4-smart-edit` crate-ben, a végrehajtás a `cfa4-export`-ban (`smart_render/`) készül.
