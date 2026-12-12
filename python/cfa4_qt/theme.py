@@ -1,6 +1,7 @@
-"""The editor's look: egui's design tokens (crates/ui-egui/src/theme.rs, measured from Premiere's
-"Darkest" UI) for the Darkest, Dark and Light themes, applied to Qt as the Fusion style, an
-application palette and a small style sheet. Panels that paint themselves read ``current()``.
+"""The editor's look: the design system's tokens (``cfa4_qt.design``; for the Darkest, Dark and Light
+themes egui's values, crates/ui-egui/src/theme.rs, measured from Premiere's "Darkest" UI), applied to
+Qt as the Fusion style, an application palette and a small style sheet. Panels that paint themselves
+read ``current()``.
 
 The theme is chosen as egui chooses it, from the engine's Settings ▸ Appearance preferences
 (shared with the egui editor): the Appearance Mode (``auto`` follows the system, ``light``,
@@ -10,208 +11,38 @@ on top (egui's ``with_appearance``).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from typing import Any
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
 from PySide6.QtWidgets import QApplication, QProxyStyle, QStyle
 
+from .design import primitives as P
+from .design.tokens import BY_KIND, DARK, DARKEST, LIGHT, Tokens
 from .i18n import N_
 
 # (pref value, label): egui's Color Theme choices (View ▸ Appearance)
 THEMES: tuple[tuple[str, str], ...] = (("darkest", N_("Darkest")), ("dark", N_("Dark")), ("light", N_("Light")))
 APPEARANCE_MODES = ("auto", "light", "dark")
 
-
-@dataclass(frozen=True)
-class Tokens:
-    kind: str
-    app_bg: str
-    header_bg: str
-    panel_bg: str
-    tab_bg: str
-    tab_text: str
-    tab_text_active: str
-    focus: str
-    accent: str
-    accent_hover: str
-    text: str
-    text_dim: str
-    text_faint: str
-    icon: str
-    hover: str
-    pressed: str
-    field_bg: str
-    field_border: str
-    separator: str
-    row_alt: str
-    row_selected: str
-    hot_text: str
-    control_surface: str
-    button_hover: str
-    button_border: str
-    scroll_thumb: str
-    scroll_thumb_hover: str
-    tl_bg: str
-    tl_track_bg: str
-    tl_track_bg_alt: str
-    tl_header_bg: str
-    tl_ruler_bg: str
-    tl_ruler_tick: str
-    tl_ruler_text: str
-    playhead: str
-    track_target: str
-    in_out_shade: str
-    clip_selected_border: str
-    clip_bar_bg: str  # a clip's bar in Effect Controls' lane (egui's)
-    caption_track_bg: str  # the Timeline's caption rows (egui's)
-    plot_bg: str  # Fx Editor plots (egui's)
-    plot_grid: str
-    plot_axis: str
-    eq_track: str
-    eq_tick: str
-    eq_knob: str
-    eq_knob_active: str
-    eq_node: str
-    eq_node_off: str
-    crossover_handle: str
-    monitor_bg: str
-    timecode: str
-    meter_bg: str
-    meter_readout_bg: str
-    danger: str
-
-    def c(self, name: str) -> QColor:
-        return QColor(getattr(self, name))
-
-    @property
-    def dark(self) -> bool:
-        return self.kind != "light"
-
-
-DARKEST = Tokens(
-    kind="darkest",
-    app_bg="#000000",
-    header_bg="#1d1d1d",
-    panel_bg="#1d1d1d",
-    tab_bg="#1d1d1d",
-    tab_text="#b0b0b0",
-    tab_text_active="#d1d1d1",
-    focus="#5794ec",
-    accent="#2f6bdf",
-    accent_hover="#3f7ce8",
-    text="#d1d1d1",
-    text_dim="#b0b0b0",
-    text_faint="#6e6e6e",
-    icon="#b0b0b0",
-    hover="#2c2c2c",
-    pressed="#4b4b4b",
-    field_bg="#0e0e0e",
-    field_border="#303030",
-    separator="#303030",
-    row_alt="#212121",
-    row_selected="#333333",
-    hot_text="#4096f3",
-    control_surface="#242424",
-    button_hover="#2a2a2a",
-    button_border="#4b4b4b",
-    scroll_thumb="#4b4b4b",
-    scroll_thumb_hover="#6a6a6a",
-    tl_bg="#1d1d1d",
-    tl_track_bg="#1d1d1d",
-    tl_track_bg_alt="#1d1d1d",
-    tl_header_bg="#1d1d1d",
-    tl_ruler_bg="#1d1d1d",
-    tl_ruler_tick="#8d8d8d",
-    tl_ruler_text="#b0b0b0",
-    playhead="#5895ec",
-    track_target="#265bc1",
-    in_out_shade="#3f3f3f",
-    clip_selected_border="#ebebeb",
-    clip_bar_bg="#3a3a46",
-    caption_track_bg="#23202a",
-    plot_bg="#181818",
-    plot_grid="#2c2c2c",
-    plot_axis="#444444",
-    eq_track="#303030",
-    eq_tick="#606060",
-    eq_knob="#c0c0c0",
-    eq_knob_active="#f0f0f0",
-    eq_node="#e8e8e8",
-    eq_node_off="#707070",
-    crossover_handle="#ffffff",
-    monitor_bg="#1d1d1d",
-    timecode="#4096f3",
-    meter_bg="#000000",
-    meter_readout_bg="#141414",
-    danger="#dc513d",
-)
-DARK = replace(
-    DARKEST,
-    kind="dark",
-    app_bg="#141414",
-    header_bg="#323232",
-    panel_bg="#323232",
-    tab_bg="#323232",
-    field_bg="#222222",
-    tl_bg="#323232",
-    tl_track_bg="#323232",
-    tl_track_bg_alt="#323232",
-    tl_header_bg="#323232",
-    tl_ruler_bg="#323232",
-    monitor_bg="#323232",
-    row_alt="#323232",
-    hover="#404040",
-)
-LIGHT = replace(
-    DARKEST,
-    kind="light",
-    clip_bar_bg="#becbe0",
-    caption_track_bg="#ded7e9",
-    plot_bg="#f5f5f5",
-    plot_grid="#d2d2d2",
-    plot_axis="#aaaaaa",
-    eq_track="#c4c4c4",
-    eq_tick="#969696",
-    eq_knob="#555555",
-    eq_knob_active="#222222",
-    eq_node="#323232",
-    eq_node_off="#8c8c8c",
-    crossover_handle="#323232",
-    app_bg="#b4b4b4",
-    header_bg="#d6d6d6",
-    panel_bg="#e8e8e8",
-    tab_bg="#e8e8e8",
-    tab_text="#5a5a5a",
-    tab_text_active="#141414",
-    text="#222222",
-    text_dim="#5a5a5a",
-    text_faint="#8c8c8c",
-    icon="#3c3c3c",
-    hover="#d2d2d2",
-    pressed="#c4c4c4",
-    field_bg="#fafafa",
-    field_border="#aaaaaa",
-    separator="#c8c8c8",
-    row_alt="#e0e0e0",
-    row_selected="#aac8f0",
-    control_surface="#dadada",
-    button_hover="#d2d2d2",
-    button_border="#aaaaaa",
-    scroll_thumb="#969696",
-    scroll_thumb_hover="#828282",
-    in_out_shade="#b9b9b9",
-    tl_bg="#d2d2d2",
-    tl_track_bg="#dedede",
-    tl_track_bg_alt="#e4e4e4",
-    tl_header_bg="#d6d6d6",
-    tl_ruler_bg="#e2e2e2",
-    tl_ruler_text="#505050",
-    meter_bg="#cdcdcd",
-    meter_readout_bg="#dadada",
-)
-BY_KIND = {"darkest": DARKEST, "dark": DARK, "light": LIGHT}
+__all__ = [
+    "APPEARANCE_MODES",
+    "BY_KIND",
+    "DARK",
+    "DARKEST",
+    "LIGHT",
+    "THEMES",
+    "MenuScrollStyle",
+    "Tokens",
+    "apply",
+    "current",
+    "palette",
+    "style_sheet",
+    "system_is_light",
+    "tokens_from_prefs",
+    "with_appearance",
+]
 
 _current: Tokens = DARKEST
 
@@ -241,9 +72,9 @@ def with_appearance(t: Tokens, highlight: str | None, accessible_contrast: bool)
         changes.update(accent=_hex(c), accent_hover=_hex(QColor(min(255, c.red() + 16), min(255, c.green() + 16), min(255, c.blue() + 16))))
     if accessible_contrast:
         if t.kind == "light":
-            changes.update(text_dim="#282828", text_faint="#505050", field_border="#6e6e6e")
+            changes.update(text_dim=P.GREY_157, text_faint=P.GREY_314, field_border=P.GREY_431)
         else:
-            changes.update(text_dim=t.text, text_faint="#a8a8a8", tab_text=t.tab_text_active, field_border="#6a6a6a", separator="#505050")
+            changes.update(text_dim=t.text, text_faint=P.GREY_659, tab_text=t.tab_text_active, field_border=P.GREY_416, separator=P.GREY_314)
     return replace(t, **changes)
 
 
