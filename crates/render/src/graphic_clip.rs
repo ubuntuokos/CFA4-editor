@@ -192,7 +192,28 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
             Some(b) => [b.0, b.1, b.2, b.3],
             None => [0.0; 4],
         },
+        LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
     }
+}
+
+/// Pictures for media layers (F10-C19b): the renderer that has the project's media asks for the
+/// frame of `item` at media time `time` (from the start again when `looped` and the video is
+/// shorter), about `want` pixels wide and high on the output. Linear-light premultiplied RGBA in
+/// the sequence's working space, at the source's pixel aspect already.
+pub trait LayerMedia: Sync {
+    fn picture(&self, item: cfa4_project::ItemId, time: Tick, looped: bool, want: (u32, u32)) -> Option<Arc<Image>>;
+}
+
+/// Where a media layer's picture goes in layer pixels (`[x0, y0, x1, y1]`) for a `pw`×`ph`
+/// picture: whole inside the box (Fit), covering it (Fill) or stretched to it.
+pub fn media_rect(md: &cfa4_project::graphic::MediaProps, pw: f32, ph: f32) -> [f32; 4] {
+    let (bw, bh) = md.size;
+    if pw <= 0.0 || ph <= 0.0 || md.fit == 2 {
+        return [-bw / 2.0, -bh / 2.0, bw / 2.0, bh / 2.0];
+    }
+    let k = if md.fit == 1 { (bw / pw).max(bh / ph) } else { (bw / pw).min(bh / ph) };
+    let (w, h) = (pw * k, ph * k);
+    [-w / 2.0, -h / 2.0, w / 2.0, h / 2.0]
 }
 
 /// The four corners of a layer's content box in graphic canvas pixels (selection boxes, hit
@@ -366,9 +387,29 @@ fn paint_mixed_gradient(
 
 /// Rasterise one layer with layer→device transform `m`, clipped to a `cw`×`ch` canvas.
 pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    raster_layer_with(spec, m, cw, ch, None)
+}
+
+/// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
+/// nothing.
+pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
         return None;
     }
+    // a media layer: where its picture goes, and the part of it its box shows
+    let media = match (&spec.content, pic) {
+        (LayerContent::Media(md), Some(pic)) if pic.w > 0 && pic.h > 0 => {
+            let r = media_rect(md, pic.w as f32, pic.h as f32);
+            let (bw, bh) = (md.size.0 / 2.0, md.size.1 / 2.0);
+            let shown = [r[0].max(-bw), r[1].max(-bh), r[2].min(bw), r[3].min(bh)];
+            if shown[2] <= shown[0] || shown[3] <= shown[1] {
+                return None;
+            }
+            Some((pic, r, shown, md.corner_radius))
+        }
+        (LayerContent::Media(_), _) => return None,
+        _ => None,
+    };
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
@@ -379,7 +420,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             }
             Some(l)
         }
-        LayerContent::Shape(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -405,10 +446,12 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             (b, b)
         }
     };
-    let shape = match &spec.content {
-        LayerContent::Shape(sh) => Some(shape_path(sh).transformed(m)),
+    let shape = match (&spec.content, &media) {
+        (LayerContent::Shape(sh), _) => Some(shape_path(sh).transformed(m)),
+        (_, Some((_, _, b, r))) => Some(cfa4_text::Path::round_rect(b[0], b[1], b[2], b[3], *r).transformed(m)),
         _ => None,
     };
+    let solid = ap.fill.is_some() || media.is_some();
     let stroke_out = ap
         .strokes
         .iter()
@@ -463,7 +506,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     let outer = |k: u32| k != 1 && k != 2;
     // an outer stroke mask includes the shape so the fill sits on it without a seam; with the
     // fill off only the ring outside the edge shows (as in Premiere)
-    if ap.fill.is_none() {
+    if !solid {
         for ((sm, _), (_, _, k)) in strokes.iter_mut().zip(&ap.strokes) {
             if outer(*k) {
                 sm.a.iter_mut().zip(&cover.a).for_each(|(v, c)| *v = v.min(1.0 - c));
@@ -478,7 +521,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     });
     let mut px = vec![0.0f32; w * h * 4];
     if let Some(sh) = &ap.shadow {
-        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
         for (sm, _) in &strokes {
             u.max_with(sm);
         }
@@ -494,7 +537,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     }
     // the glow: the layer's ink spread and blurred, over the shadow and under everything else
     if let Some(gl) = &ap.glow {
-        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
         for (sm, _) in &strokes {
             u.max_with(sm);
         }
@@ -520,7 +563,21 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         LayerContent::Text(t) => t.runs.iter().map(|(_, s)| s.fill).collect(),
         _ => Vec::new(),
     };
-    if let Some(grad) = &ap.gradient
+    if let Some((pic, r, _, _)) = &media {
+        // picture pixels → layer pixels → raster pixels
+        let (sx, sy) = ((r[2] - r[0]) / pic.w as f32, (r[3] - r[1]) / pic.h as f32);
+        let to_layer = Affine { a: f64::from(sx), b: 0.0, c: 0.0, d: f64::from(sy), e: f64::from(r[0]), f: f64::from(r[1]) };
+        let lm = Affine {
+            a: f64::from(m[0]),
+            b: f64::from(m[1]),
+            c: f64::from(m[2]),
+            d: f64::from(m[3]),
+            e: f64::from(m[4] - x0 as f32),
+            f: f64::from(m[5] - y0 as f32),
+        };
+        let placed = pic.transformed(w, h, &lm.then_apply(&to_layer));
+        over_image_masked(&mut px, &placed, &cover);
+    } else if let Some(grad) = &ap.gradient
         && let Some(inv) = invert_xform(m)
     {
         if run_fills.iter().any(Option::is_some)
@@ -548,6 +605,24 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         px.iter_mut().for_each(|v| *v *= op);
     }
     Some(LayerRaster { x: x0, y: y0, img: Image { w, h, px } })
+}
+
+/// Over-composite premultiplied `img` (same size as `px`) through coverage `m`.
+fn over_image_masked(px: &mut [f32], img: &Image, m: &Mask) {
+    if m.w == 0 || img.w != m.w || img.px.len() != px.len() {
+        return;
+    }
+    px.par_chunks_mut(4 * m.w).zip(img.px.par_chunks(4 * m.w)).zip(m.a.par_chunks(m.w)).for_each(|((row, irow), mrow)| {
+        for ((p, s), &a) in row.as_chunks_mut::<4>().0.iter_mut().zip(irow.as_chunks::<4>().0).zip(mrow) {
+            if a <= 0.0 || s[3] <= 0.0 {
+                continue;
+            }
+            let k = 1.0 - s[3] * a;
+            for c in 0..4 {
+                p[c] = s[c] * a + p[c] * k;
+            }
+        }
+    });
 }
 
 /// How much of a point at `(lx, ly)` (layer pixels) a reveal shows: 0 hidden … 1 shown. `lb` is
@@ -739,7 +814,12 @@ pub fn apply_pins(specs: &mut [LayerSpec], canvas: (u32, u32)) {
     }
     let nodes: Vec<PinNode> = specs
         .iter()
-        .map(|s| PinNode { uid: s.uid, pin: s.pin.clone(), bounds: layer_bounds(s), resizable: matches!(s.content, LayerContent::Shape(_)) })
+        .map(|s| PinNode {
+            uid: s.uid,
+            pin: s.pin.clone(),
+            bounds: layer_bounds(s),
+            resizable: matches!(s.content, LayerContent::Shape(_) | LayerContent::Media(_)),
+        })
         .collect();
     let out = resolve_pins(&nodes, [0.0, 0.0, canvas.0 as f64, canvas.1 as f64]);
     for ((s, n), b) in specs.iter_mut().zip(&nodes).zip(out) {
@@ -755,6 +835,11 @@ pub fn apply_pins(specs: &mut [LayerSpec], canvas: (u32, u32)) {
                 sh.size = ((sh.size.0 as f64 * kx) as f32, (sh.size.1 as f64 * ky) as f32);
                 sh.points.iter_mut().for_each(|p| *p = [(p[0] as f64 * kx) as f32, (p[1] as f64 * ky) as f32]);
             }
+        }
+        if let LayerContent::Media(md) = &mut s.content {
+            let kx = if ow > 1e-9 { nw / ow } else { 1.0 };
+            let ky = if oh > 1e-9 { nh / oh } else { 1.0 };
+            md.size = ((md.size.0 as f64 * kx) as f32, (md.size.1 as f64 * ky) as f32);
         }
         let now = layer_bounds(s);
         s.transform.position = Vec2::new(s.transform.position.x + b[0] - now[0], s.transform.position.y + b[1] - now[1]);
@@ -852,23 +937,44 @@ pub fn apply_roll(meta: &GraphicMeta, specs: &mut [LayerSpec], u: Tick, d: Tick,
 /// Draw all layers of a graphic clip at media time `mt` onto `out`; `m` maps graphic canvas
 /// pixels to `out` pixels.
 pub fn render_graphic(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image) {
+    render_graphic_with(item, mt, canvas, m, out, None);
+}
+
+/// [`render_graphic`] with the pictures of media layers from `media` (F10-C19b).
+pub fn render_graphic_with(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image, media: Option<&dyn LayerMedia>) {
     let specs: Vec<LayerSpec> = item_layer_specs(item, mt, canvas).into_iter().map(|(_, s)| s).collect();
-    draw_specs(&specs, m, out);
+    draw_specs(&specs, m, out, media);
 }
 
 /// Draw a graphic's layers (an effect list, without clip settings) at time `t` onto `out`.
 pub fn render_graphic_layers(effects: &[EffectInstance], t: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image) {
-    draw_specs(&graphic_specs(effects, t, canvas), m, out);
+    draw_specs(&graphic_specs(effects, t, canvas), m, out, None);
 }
 
-fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
+/// A layer's raster: through the cache, or for a media layer with its picture from `media`.
+fn layer_raster(spec: &LayerSpec, lm: &Xform, cw: usize, ch: usize, media: Option<&dyn LayerMedia>) -> Option<Arc<LayerRaster>> {
+    let LayerContent::Media(md) = &spec.content else { return raster_layer_cached(spec, lm, cw, ch) };
+    if !spec.enabled || spec.transform.opacity <= 0.0 {
+        return None;
+    }
+    let (media, item) = (media?, md.item?);
+    // about as many pixels as the box covers on the output (a covering picture is cut, so a
+    // little more is asked for)
+    let s = xform_scale(lm).max(1e-6);
+    let k = if md.fit == 1 { 1.5 } else { 1.0 };
+    let want = ((md.size.0 * s * k).clamp(1.0, 16_384.0) as u32, (md.size.1 * s * k).clamp(1.0, 16_384.0) as u32);
+    let pic = media.picture(item, md.time, md.looped, want)?;
+    raster_layer_with(spec, lm, cw, ch, Some(&pic)).map(Arc::new)
+}
+
+fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image, media: Option<&dyn LayerMedia>) {
     // masks and blend modes act only on the layers below them in the graphic, so the graphic is
     // then put together on its own and never reaches what is under the clip
     let own = specs.iter().any(|s| s.enabled && (s.mask.is_some() || s.blend != 0));
     let mut rasters = Vec::new();
     for spec in specs {
         let lm = xform(&m.then_apply(&layer_matrix(spec)));
-        match raster_layer_cached(spec, &lm, out.w, out.h) {
+        match layer_raster(spec, &lm, out.w, out.h, media) {
             Some(r) if own => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             Some(r) => composite_raster(out, &r, 0, 0),
             // a mask with no ink keeps nothing (an inverted one cuts nothing)
@@ -888,9 +994,22 @@ fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
 
 /// All layers composed into one tight image (for the GPU plan): `(image, x, y)` in output pixels.
 pub fn render_graphic_tight(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, w: usize, h: usize) -> Option<(Image, i32, i32)> {
+    render_graphic_tight_with(item, mt, canvas, m, w, h, None)
+}
+
+/// [`render_graphic_tight`] with the pictures of media layers from `media` (F10-C19b).
+pub fn render_graphic_tight_with(
+    item: &TrackItem,
+    mt: Tick,
+    canvas: (u32, u32),
+    m: &Affine,
+    w: usize,
+    h: usize,
+    media: Option<&dyn LayerMedia>,
+) -> Option<(Image, i32, i32)> {
     let mut rasters: Vec<Placed> = Vec::new();
     for (_, spec) in item_layer_specs(item, mt, canvas) {
-        match raster_layer_cached(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h) {
+        match layer_raster(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h, media) {
             Some(r) => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             // a mask with no ink keeps nothing below it
             None if spec.enabled && spec.mask == Some(false) => rasters.clear(),
@@ -1430,6 +1549,108 @@ mod tests {
                 let (p, q) = (tight.get(xx, yy), full.get(xx + x as usize, yy + y as usize));
                 assert!((p[3] - q[3]).abs() < 1e-5);
             }
+        }
+    }
+
+    /// A 200×100 picture: red on the left half, green on the right; records what was asked.
+    struct Pic(std::sync::Mutex<Vec<(cfa4_project::ItemId, Tick, bool)>>);
+
+    impl LayerMedia for Pic {
+        fn picture(&self, item: cfa4_project::ItemId, time: Tick, looped: bool, _want: (u32, u32)) -> Option<Arc<Image>> {
+            self.0.lock().unwrap().push((item, time, looped));
+            let mut img = Image::new(200, 100);
+            for (i, p) in img.px.chunks_mut(4).enumerate() {
+                p.copy_from_slice(if i % 200 < 100 { &[1.0, 0.0, 0.0, 1.0] } else { &[0.0, 1.0, 0.0, 1.0] });
+            }
+            Some(Arc::new(img))
+        }
+    }
+
+    fn media_layer(fit: u32) -> EffectInstance {
+        // a 100×100 box centred at (200, 150): x 150..250, y 100..200
+        let mut e = cfa4_project::graphic::new_media_layer(cfa4_project::ItemId(7), Vec2::new(200.0, 150.0), Vec2::new(100.0, 100.0));
+        set(&mut e, "fit", ParamValue::Choice(fit));
+        e
+    }
+
+    fn draw_media(layers: Vec<EffectInstance>, t: Tick, media: Option<&dyn LayerMedia>) -> Image {
+        let it = graphic_item(layers);
+        let mut img = Image::new(400, 300);
+        render_graphic_with(&it, t, (400, 300), &Affine::IDENTITY, &mut img, media);
+        img
+    }
+
+    #[test]
+    fn a_media_layer_fits_fills_or_stretches_its_picture_in_the_box() {
+        let pic = Pic(Default::default());
+        let red = |p: [f32; 4]| p[3] > 0.9 && p[0] > 0.9 && p[1] < 0.05;
+        let green = |p: [f32; 4]| p[3] > 0.9 && p[1] > 0.9 && p[0] < 0.05;
+        // Fit: the whole 2:1 picture, 100×50, letterboxed in the box (y 125..175)
+        let img = draw_media(vec![media_layer(0)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(170, 150)) && green(img.get(230, 150)));
+        assert_eq!(img.get(200, 110)[3], 0.0, "above the picture the box stays empty");
+        assert_eq!(img.get(140, 150)[3], 0.0, "nothing outside the box");
+        // Fill: 200×100, cropped to the box: the box is covered, the middle of the picture shows
+        let img = draw_media(vec![media_layer(1)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(155, 110)) && green(img.get(245, 190)));
+        assert_eq!(img.get(140, 150)[3], 0.0, "the picture is cut at the box");
+        assert_eq!(img.get(260, 150)[3], 0.0);
+        // Stretch: the picture is squeezed into the box
+        let img = draw_media(vec![media_layer(2)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(155, 105)) && green(img.get(245, 195)));
+        // a corner radius rounds the picture's corners
+        let mut e = media_layer(2);
+        set(&mut e, "corner_radius", ParamValue::Float(50.0));
+        let img = draw_media(vec![e], Tick::ZERO, Some(&pic));
+        assert_eq!(img.get(152, 102)[3], 0.0, "the corner is cut away");
+        assert!(red(img.get(160, 150)));
+        // the GPU path's tight image agrees
+        let it = graphic_item(vec![media_layer(1)]);
+        let (tight, x, y) = render_graphic_tight_with(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300, Some(&pic)).unwrap();
+        assert!(red(tight.get(155 - x as usize, 110 - y as usize)));
+    }
+
+    #[test]
+    fn a_media_layer_asks_for_its_item_at_its_own_time() {
+        let pic = Pic(Default::default());
+        let mut e = media_layer(0);
+        set(&mut e, "media_start", ParamValue::Float(2.0));
+        set(&mut e, "media_loop", ParamValue::Bool(true));
+        draw_media(vec![e], Tick::from_seconds_f64(1.0), Some(&pic));
+        let asked = pic.0.lock().unwrap().clone();
+        assert!(!asked.is_empty());
+        assert!(asked.iter().all(|a| *a == (cfa4_project::ItemId(7), Tick::from_seconds_f64(3.0), true)), "{asked:?}");
+        assert_eq!(cfa4_project::graphic::media_items(&graphic_item(vec![media_layer(0)]).effects), vec![cfa4_project::ItemId(7)]);
+    }
+
+    #[test]
+    fn a_media_layer_without_a_picture_or_with_hostile_values_draws_nothing_and_never_panics() {
+        let pic = Pic(Default::default());
+        let empty = |img: &Image| img.px.chunks(4).all(|p| p[3] == 0.0);
+        // no media source (a template preview) or a missing item: nothing, not a grey box
+        assert!(empty(&draw_media(vec![media_layer(0)], Tick::ZERO, None)));
+        struct NoPic;
+        impl LayerMedia for NoPic {
+            fn picture(&self, _: cfa4_project::ItemId, _: Tick, _: bool, _: (u32, u32)) -> Option<Arc<Image>> {
+                None
+            }
+        }
+        assert!(empty(&draw_media(vec![media_layer(1)], Tick::ZERO, Some(&NoPic))));
+        // hostile sizes, fit, start and radius from a damaged file
+        for (size, fit, start, radius) in [
+            (Vec2::new(0.0, 0.0), 0, 0.0, 0.0),
+            (Vec2::new(-50.0, 1e9), 9_999, -1e12, f64::NAN),
+            (Vec2::new(f64::NAN, f64::INFINITY), 1, f64::INFINITY, 1e30),
+            (Vec2::new(1e7, 1e7), 2, f64::NAN, -5.0),
+        ] {
+            let mut e = media_layer(0);
+            set(&mut e, "size", ParamValue::Vec2(size));
+            e.params.get_mut("fit").unwrap().value = ParamValue::Choice(fit);
+            set(&mut e, "media_start", ParamValue::Float(start));
+            set(&mut e, "corner_radius", ParamValue::Float(radius));
+            let _ = draw_media(vec![e.clone()], Tick(i64::MAX), Some(&pic));
+            let it = graphic_item(vec![e]);
+            let _ = render_graphic_tight_with(&it, Tick(i64::MIN), (400, 300), &Affine::IDENTITY, 400, 300, Some(&pic));
         }
     }
 }
