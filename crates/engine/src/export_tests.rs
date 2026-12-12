@@ -1563,6 +1563,28 @@ fn hls_segment_seconds_is_a_parameter() {
     assert!(s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":"6"})).is_err());
 }
 
+#[test]
+fn hls_ladder_is_a_parameter() {
+    let mut s = demo();
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([]), "one rendition by default");
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":"auto"})).unwrap();
+    let heights: Vec<u64> = r["settings"]["hlsLadder"].as_array().unwrap().iter().map(|r| r["height"].as_u64().unwrap()).collect();
+    assert_eq!(heights, [1080, 720, 480, 360]);
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[720, 360]})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([{"height":720,"bitrateKbps":3000},{"height":360,"bitrateKbps":800}]));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[{"height":540,"bitrateKbps":2000}]})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([{"height":540,"bitrateKbps":2000}]));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":null})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([]));
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsLadder":"many"})).is_err());
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[-1]})).is_err());
+    // the preset
+    let r = s.execute("export.resolve", json!({"preset":"HLS ABR ladder"})).unwrap();
+    assert_eq!(r["settings"]["format"], "hls");
+    assert_eq!(r["settings"]["hlsLadder"].as_array().map(Vec::len), Some(4));
+}
+
 /// #1004: MXF OP1a with `mxfAncCaptions` carries the caption track as ST 436-1 ANC data (one CDP
 /// per frame on VANC line 9): our reader gives the cues back, ffprobe sees the data stream next
 /// to the picture, the other ST 334-2 rates (#1065) work too, and other rates, OP-Atom and D-10 are

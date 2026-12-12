@@ -4302,6 +4302,13 @@
    "crate": "cfa4-export",
    "kind": "struct",
    "module": "lib.rs",
+   "name": "HlsRung"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
    "name": "HwEncodeStats"
   },
   {
@@ -9801,6 +9808,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "HlsRung",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "IMF_CONTENT_KINDS",
    "to": "cfa4-export"
   },
@@ -9871,6 +9883,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "default_hls_ladder",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "export",
    "to": "cfa4-export"
   },
@@ -9887,6 +9904,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "hardware_caps",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "hls_rung_kbps",
    "to": "cfa4-export"
   },
   {

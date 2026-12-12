@@ -99,7 +99,7 @@ SUBCOMMANDS
   import <file>...              import media into the project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
-         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--segment-seconds N] [--queue] [--allow-offline]
+         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N] [--queue] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -108,7 +108,9 @@ SUBCOMMANDS
                                 preset; --scale renders at a fraction of the frame size (0.5 =
                                 half); --quality 0-100 for the formats that take one; --no-audio
                                 leaves the sound out; --dash also writes a DASH manifest (.mpd)
-                                next to an HLS export; --segment-seconds N sets the HLS segment
+                                next to an HLS export; --hls-ladder writes several picture renditions
+                                (auto: 1080p, 720p, 480p, 360p, or a list of heights; taller ones than the
+                                sequence are left out); --segment-seconds N sets the HLS segment
                                 length in seconds (1-30, default 6); --queue adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
@@ -732,6 +734,18 @@ async fn cli() {
             }
             if a.flag("--dash") {
                 p["dashManifest"] = json!(true);
+            }
+            if let Some(v) = a.opt("--hls-ladder") {
+                // auto | 1080,720,480
+                p["hlsLadder"] = if v == "auto" {
+                    json!("auto")
+                } else {
+                    let heights: Vec<u32> = v
+                        .split(',')
+                        .map(|h| h.trim().parse().unwrap_or_else(|_| usage(format!("--hls-ladder: auto or heights like 1080,720,480, not {v:?}"))))
+                        .collect();
+                    json!(heights)
+                };
             }
             if let Some(v) = a.opt("--segment-seconds") {
                 let n: u32 = v.parse().unwrap_or_else(|_| usage(format!("--segment-seconds: whole seconds, 1 to 30, not {v:?}")));
