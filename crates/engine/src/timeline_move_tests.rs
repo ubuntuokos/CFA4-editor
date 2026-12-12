@@ -715,7 +715,7 @@ fn new_track_moves_respect_the_track_limit() {
     let (_, v, _, _) = last_pair(&s);
     s.edit_sequence("Limit fixture", |q, ctx, _| {
         while q.video_tracks.len() < crate::sequence_tools::MAX_TRACKS {
-            q.video_tracks.push(cfa4_project::Track::new(TrackId(ctx.alloc()), cfa4_project::TrackKind::Video, "Limit".into()));
+            q.video_tracks.push(cfa4_project::Track::new(TrackId(ctx.alloc()), cfa4_project::TrackKind::Video, "Limit".into()).into());
         }
         Ok(())
     })

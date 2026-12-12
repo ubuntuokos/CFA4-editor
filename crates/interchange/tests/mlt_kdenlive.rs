@@ -27,8 +27,8 @@ fn spans(t: &Track) -> Vec<(i64, i64)> {
     t.items.iter().map(|i| (r.frame_at(i.start), r.frame_at(i.duration))).collect()
 }
 
-fn non_empty(tracks: &[Track]) -> Vec<&Track> {
-    tracks.iter().filter(|t| !t.items.is_empty()).collect()
+fn non_empty(tracks: &[cfa4_project::Shared<Track>]) -> Vec<&Track> {
+    tracks.iter().map(|t| &**t).filter(|t| !t.items.is_empty()).collect()
 }
 
 #[allow(dead_code)]
@@ -62,7 +62,7 @@ fn mix_project_cuts_the_clips_in_the_middle_of_each_mix() {
     // Document (25 fps): A1 at 127 for 137 frames, A2 at 364 for 100, the partner B at 127 for 337.
     // Mix 1 (127..264, not reversed): A1 out, B in. Mix 2 (364..464, reversed): B out, A2 in. Each cut
     // is the middle of its mix (196 and 414), so one track holds A1, B, A2 one after the other.
-    let video: Vec<Vec<(i64, i64)>> = s.video_tracks.iter().map(spans).collect();
+    let video: Vec<Vec<(i64, i64)>> = s.video_tracks.iter().map(|t| spans(t)).collect();
     assert!(video.iter().any(|t| t == &vec![(127, 69), (196, 218), (414, 50)]), "{video:?}");
     let track = s.video_tracks.iter().find(|t| t.items.len() == 3).expect("the mixed track");
     let r = FrameRate::new(25, 1);
