@@ -38,3 +38,8 @@ Mivel a régi PR-ok kódja nem él máshol, újra kell készíteni őket, friss 
 1. B-04a SOFA, 2. B-04b Qt, 3. B-03b, 4. B-05a–b (CLI + export), 5. B-05c–d, 6. B-06, 7. B-08, 8. B-09.
 Az R2-05c/06/07 a gazda-sor végén, ahogy korábban döntöttél.
 Ha a régi ágak/PR-ok kódja valahol megvan (helyi klón, git bundle), azt vesszük alapul, az gyorsabb.
+
+## 5. Javítás (2026-12-12, friss `main` alapján)
+A 2026-12-06-i vizsgálat óta a `main` megkapta: **B-04** (headphone monitor beállítások, `audio.render` `monitor` mező a Qt-ban, 2acc3455) és **B-05** (`cfa4-cli binaural`, `audio.binaural` export és az Export ablak „Binaural stereo” doboza, e7501ed6, 368adedd). Ezek tehát nem hiányoznak.
+Pótolva: **B-04a/B-05d** SOFA betöltés (a monitor, a CLI és az export is elfogadja a `.sofa`-t), PR #607.
+Továbbra is hiányzik: B-03b (7.1.4 szekvencia a keverőben), B-06 (DTS:X objektumok), B-08, B-09, R2-05c, R2-06, R2-07.
