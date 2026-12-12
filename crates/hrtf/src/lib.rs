@@ -37,6 +37,7 @@ mod near_field_table;
 mod resample;
 pub mod scene;
 mod set;
+pub mod sofa;
 mod speakers;
 
 pub use binaural::{Binaural, BinauralConfig};
@@ -44,6 +45,7 @@ pub use monitor::{ChannelMonitor, MonitorConfig, ObjectMonitor};
 pub use near_field::{NearFieldFilter, ear_direction, near_field};
 pub use scene::{HeadphoneMode, Placement, SceneConfig, SceneRenderer, SceneState};
 pub use set::{HrtfSet, Neighbours};
+pub use sofa::{SofaInfo, sofa_to_maudhrtf};
 pub use speakers::{Speaker, SpeakerLayout, VirtualSpeakers, VirtualSpeakersConfig, position_of};
 
 /// Errors from loading an HRTF set or making a renderer.

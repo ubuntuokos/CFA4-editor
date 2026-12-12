@@ -64,6 +64,7 @@ pub fn master_layout(seq: &Sequence) -> Layout {
         AudioChannels::Surround51 => Layout::Surround51,
         AudioChannels::Surround71 => Layout::Surround71,
         AudioChannels::Surround712 => Layout::Surround712,
+        AudioChannels::Surround714 => Layout::Surround714,
         _ => Layout::Stereo,
     }
 }

@@ -4755,8 +4755,8 @@ export.summary	Low	alacsony
 	{name}: {error}	{name}: {error}
 	Looking for devices…	Eszközök keresése…
 	No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.	Nem található MIDI-vezérlő vagy jog/shuttle eszköz. Csatlakoztasson egyet, majd nyomja meg a Frissítés gombot.
-	Control Surfaces	Vezérlőfelületek
-	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlőfelületek használata (MIDI-vezérlők, jog/shuttle eszközök)
+	Control Surfaces	Vezérlők
+	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlők használata (MIDI-vezérlők, jog/shuttle eszközök)
 	Mapping controls to commands, MIDI Learn and the MIDI Monitor come in a later version; the choices here are remembered until then.	A vezérlők parancsokhoz rendelése, a MIDI Learn és a MIDI-monitor egy későbbi változatban érkezik; az itt megadott beállításokat addig is megjegyzi a program.
 	CFA4 ShuttlePRO	CFA4 ShuttlePRO
 	Kdenlive-style ShuttlePRO	Kdenlive-szerű ShuttlePRO
@@ -4870,7 +4870,7 @@ export.summary	Low	alacsony
 	Confirmed	Megerősítve
 	Conflict	Ütközés
 	Connect a MIDI controller or a ShuttlePRO to edit its profile.	A profil szerkesztéséhez csatlakoztasson MIDI-vezérlőt vagy ShuttlePRO-t.
-	Control Surfaces…	Vezérlőfelületek…
+	Control Surfaces…	Vezérlők…
 	Filter messages	Üzenetek szűrése
 	Idle	Tétlen
 	Kernel dropped: {count}	Kernel eldobott: {count}
@@ -5516,7 +5516,7 @@ export.summary	Low	alacsony
 	Pen	Toll
 	Pressure	Nyomás
 	Puck (tablet mouse)	Puck (táblaegér)
-	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlők és az Időkód-szinkron oldalon lehet beállítani.
 	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
 	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
 	Receives	Fogad
@@ -6116,3 +6116,87 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+	Import External File…	Külső fájl importálása…
+	Import External File	Külső fájl importálása
+	File:	Fájl:
+	Choose…	Kiválasztás…
+	Item:	Elem:
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	A feliratok az aktív szekvenciába kerülnek. Az átirat vagy oEmbed fájlhoz elem kell.
+	Show origins	Eredet megjelenítése
+	Importing…	Importálás…
+	Imported ({provider}).	Importálva ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elem: {item}): {provider}, {revision}. változat, {file}
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-s egér
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Minden állapot
+	All types	Minden típus
+	All vendors	Minden gyártó
+	Best effort	Lehetőség szerint
+	Blocked: see the reason above.	Letiltva: l. a fenti okot.
+	Blocked: {reason}	Letiltva: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitás
+	Connection	Kapcsolat
+	Control surface	Vezérlőfelület
+	Controller Devices	Vezérlőeszközök
+	Controller Devices…	Vezérlőeszközök…
+	Dial / key pad	Tárcsás / gombos pult
+	In use by another program	Másik program használja
+	Indirect (system driver)	Közvetett (rendszerillesztő)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-gombos pult
+	Last test	Utolsó teszt
+	Loading the device catalogue…	Az eszközkatalógus betöltése…
+	Model dependent	Modellfüggő
+	Network controller	Hálózati vezérlő
+	No feature is listed for this model yet.	Ehhez a modellhez még nincs funkció felsorolva.
+	No hardware test report yet.	Még nincs hardverteszt-riport.
+	Only part of it is verified by a hardware test report.	Csak egy részét igazolja hardverteszt-riport.
+	Partial	Részleges
+	Partially verified	Részben igazolt
+	Pedal	Pedál
+	Phase	Fázis
+	Planned	Tervezett
+	Re-verification needed: the report is for another adapter version.	Újraigazolás szükséges: a riport az adapter másik változatára szól.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Csak olvasható: minden eszköz, amelyet a CFA4 támogat vagy tervez, csatlakoztatva vagy sem. Az állapot a hardverteszt-riportokból számolódik.
+	Reason	Ok
+	Search by name…	Keresés név szerint…
+	Status: {status} · Goal: {goal}	Állapot: {status} · Cél: {goal}
+	The adapter does not offer this feature.	Az adapter nem kínálja ezt a funkciót.
+	The device catalogue could not be read: {error}	Az eszközkatalógus nem olvasható: {error}
+	This engine does not offer the device catalogue.	Ez a motor nem kínálja az eszközkatalógust.
+	USB	USB
+	Unavailable	Nem elérhető
+	Unsupported	Nem támogatott
+	Verified	Igazolt
+	Verified with firmware {firmware}.	Igazolva a(z) {firmware} firmware-rel.
+	Virtual device	Virtuális eszköz
+	none yet	még nincs
+	{shown} of {total} device(s)	{shown} / {total} eszköz
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Tanúsítványláncok
+	Signer	Aláíró
+	Intermediate	Közbenső
+	Root	Gyökér
+	Valid until	Érvényes eddig
+	Thumbprint	Ujjlenyomat
+	Edit rate	Szerkesztési ráta
+	Aspect ratio	Képarány
+	Encrypted	Titkosított
+	Signature verifies	Az aláírás érvényes
+	Signature does not verify: {error}	Az aláírás nem érvényes: {error}
+	Chain problem: {error}	Láncprobléma: {error}
+	Issuer	Kibocsátó
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Következtetési futtatókörnyezet
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Kísérleti, csak szakértőknek. Ez egy helyi, harmadik féltől származó következtetési motort indít el ezen a számítógépen. Csak akkor használja, ha érti, mit jelent ez a memóriára, a lemezterületre és a biztonságra nézve.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva, és innen még nem kapcsolható be.
+	Enable the local inference runtime	A helyi következtetési futtatókörnyezet engedélyezése
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Kísérleti, nem ellenőrzött: szöveggenerálás, csevegés, képértés, strukturált kinyerés.
+	Not available: embeddings, audio and video.	Nem érhető el: beágyazások, hang és videó.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	A motor külön folyamatként fut, amelyet ezen a számítógépen csak ez az alkalmazás ér el. Futás közben nincs hálózati hozzáférése, nem küld telemetriát, és nem tölt le modelleket. Csak az Ön által megadott modellfájlok használhatók.
+	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
+# F10-C19c: layer groups
+	Stagger	Lépcsőzés

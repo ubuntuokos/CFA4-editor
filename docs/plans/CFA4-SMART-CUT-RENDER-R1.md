@@ -20,7 +20,7 @@
 
 ## 0. Igazítás a CFA4-SCE-001 v1.5 döntéseihez (2026-10-27)
 
-A végleges, egyesített terv: `docs/plans/CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md` (main). Ahol
+A végleges, egyesített terv: `docs/plans/CFA4-SCE-001.md` (main). Ahol
 ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
 
 1. **GOP Smart Cut** = a Smart Render egyklipes esete; ugyanaz a tervtípus és végrehajtó. A Qt6-ban a

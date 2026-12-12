@@ -5885,3 +5885,84 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院扬声器上播放：DCP-o-matic 获得扬声器混音。
 # F10-C19b: media layer
 	New Media Layer	新建媒体图层
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 鼠标
+	Adapter: {adapter}	适配器：{adapter}
+	All statuses	所有状态
+	All types	所有类型
+	All vendors	所有厂商
+	Best effort	尽力支持
+	Blocked: see the reason above.	已阻止：请参见上方原因。
+	Blocked: {reason}	已阻止：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	兼容性
+	Connection	连接
+	Control surface	控制面板
+	Controller Devices	控制器设备
+	Controller Devices…	控制器设备…
+	Dial / key pad	旋钮 / 按键面板
+	In use by another program	被其他程序占用
+	Indirect (system driver)	间接（系统驱动程序）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按键面板
+	Last test	上次测试
+	Loading the device catalogue…	正在加载设备目录…
+	Model dependent	取决于型号
+	Network controller	网络控制器
+	No feature is listed for this model yet.	此型号尚未列出任何功能。
+	No hardware test report yet.	暂无硬件测试报告。
+	Only part of it is verified by a hardware test report.	仅有部分内容经硬件测试报告验证。
+	Partial	部分
+	Partially verified	部分已验证
+	Pedal	踏板
+	Phase	阶段
+	Planned	计划中
+	Re-verification needed: the report is for another adapter version.	需要重新验证：该报告对应的是另一个适配器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	只读：CFA4 计划或支持的所有设备，无论是否已连接。状态根据硬件测试报告计算。
+	Reason	原因
+	Search by name…	按名称搜索…
+	Status: {status} · Goal: {goal}	状态：{status} · 目标：{goal}
+	The adapter does not offer this feature.	适配器不提供此功能。
+	The device catalogue could not be read: {error}	无法读取设备目录：{error}
+	This engine does not offer the device catalogue.	此引擎不提供设备目录。
+	USB	USB
+	Unavailable	不可用
+	Unsupported	不支持
+	Verified	已验证
+	Verified with firmware {firmware}.	已通过固件 {firmware} 验证。
+	Virtual device	虚拟设备
+	none yet	暂无
+	{shown} of {total} device(s)	第 {shown} 项，共 {total} 台设备
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	证书链
+	Signer	签名者
+	Intermediate	中间
+	Root	根
+	Valid until	有效期至
+	Thumbprint	指纹
+	Edit rate	编辑速率
+	Aspect ratio	宽高比
+	Encrypted	已加密
+	Signature verifies	签名有效
+	Signature does not verify: {error}	签名无效：{error}
+	Chain problem: {error}	证书链问题：{error}
+	Issuer	颁发者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推理运行时
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	实验性功能，仅供专业人士使用。这会在本计算机上启动第三方本地推理引擎。仅当您了解这对内存、磁盘空间和安全意味着什么时才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状态：未安装。运行时已关闭，暂时无法从此处开启。
+	Enable the local inference runtime	启用本地推理运行时
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	实验性，未经验证：文本生成、聊天、图像理解、结构化提取。
+	Not available: embeddings, audio and video.	不可用：嵌入、音频和视频。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎作为独立进程运行，在本计算机上只有此应用程序可以访问。运行期间它没有网络访问权限，不发送遥测数据，也不下载模型。只使用您自己提供的模型文件。
+	Models are managed in the Model Manager, not here.	模型在模型管理器中管理，而不是在这里。
+# F10-C19c: layer groups
+	Stagger	错开
+	Choose…	选择…
+	File:	文件：
+	Item:	项目：
+	Importing…	正在导入…
+	Import External File	导入外部文件
+	Import External File…	导入外部文件…
+	Show origins	显示来源

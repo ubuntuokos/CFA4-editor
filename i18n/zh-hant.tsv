@@ -5886,3 +5886,84 @@ export.summary	Low	低
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
 # F10-C19b: media layer
 	New Media Layer	新增媒體圖層
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 滑鼠
+	Adapter: {adapter}	轉接器：{adapter}
+	All statuses	所有狀態
+	All types	所有類型
+	All vendors	所有廠商
+	Best effort	盡力支援
+	Blocked: see the reason above.	已封鎖：請參閱上方原因。
+	Blocked: {reason}	已封鎖：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	相容性
+	Connection	連線
+	Control surface	控制面板
+	Controller Devices	控制器裝置
+	Controller Devices…	控制器裝置…
+	Dial / key pad	旋鈕 / 按鍵面板
+	In use by another program	被其他程式使用中
+	Indirect (system driver)	間接（系統驅動程式）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按鍵面板
+	Last test	上次測試
+	Loading the device catalogue…	正在載入裝置目錄…
+	Model dependent	視型號而定
+	Network controller	網路控制器
+	No feature is listed for this model yet.	此型號尚未列出任何功能。
+	No hardware test report yet.	尚無硬體測試報告。
+	Only part of it is verified by a hardware test report.	僅有部分內容經硬體測試報告驗證。
+	Partial	部分
+	Partially verified	部分已驗證
+	Pedal	踏板
+	Phase	階段
+	Planned	規劃中
+	Re-verification needed: the report is for another adapter version.	需要重新驗證：該報告對應的是另一個轉接器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	唯讀：CFA4 規劃或支援的所有裝置，無論是否已連線。狀態依據硬體測試報告計算。
+	Reason	原因
+	Search by name…	依名稱搜尋…
+	Status: {status} · Goal: {goal}	狀態：{status} · 目標：{goal}
+	The adapter does not offer this feature.	轉接器不提供此功能。
+	The device catalogue could not be read: {error}	無法讀取裝置目錄：{error}
+	This engine does not offer the device catalogue.	此引擎不提供裝置目錄。
+	USB	USB
+	Unavailable	無法使用
+	Unsupported	不支援
+	Verified	已驗證
+	Verified with firmware {firmware}.	已透過韌體 {firmware} 驗證。
+	Virtual device	虛擬裝置
+	none yet	尚無
+	{shown} of {total} device(s)	共 {total} 台裝置，顯示 {shown} 台
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	憑證鏈
+	Signer	簽署者
+	Intermediate	中繼
+	Root	根
+	Valid until	有效期限
+	Thumbprint	指紋
+	Edit rate	剪輯速率
+	Aspect ratio	長寬比
+	Encrypted	已加密
+	Signature verifies	簽章有效
+	Signature does not verify: {error}	簽章無效：{error}
+	Chain problem: {error}	憑證鏈問題：{error}
+	Issuer	簽發者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推論執行環境
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	實驗性功能，僅供專業人士使用。這會在本電腦上啟動第三方本機推論引擎。僅在您了解這對記憶體、磁碟空間與安全性的意義時才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	狀態：未安裝。執行環境已關閉，目前無法從此處開啟。
+	Enable the local inference runtime	啟用本機推論執行環境
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	實驗性，未經驗證：文字生成、聊天、影像理解、結構化擷取。
+	Not available: embeddings, audio and video.	無法使用：嵌入、音訊與影片。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎以獨立處理程序執行，在本電腦上只有此應用程式可以存取。執行期間它沒有網路存取權限，不傳送遙測資料，也不下載模型。只使用您自己提供的模型檔案。
+	Models are managed in the Model Manager, not here.	模型在模型管理員中管理，而不是在這裡。
+# F10-C19c: layer groups
+	Stagger	錯開
+	Choose…	選擇…
+	File:	檔案：
+	Item:	項目：
+	Importing…	正在匯入…
+	Import External File	匯入外部檔案
+	Import External File…	匯入外部檔案…
+	Show origins	顯示來源

@@ -121,13 +121,18 @@ that CFA4 writes complete DCPs (encryption, signing and KDMs are other projects)
 size), the packing lists (each asset with `inAssetMap`), the compositions with their reels, assets, markers and
 the file of every reel asset, and `security` (signed documents; encrypted assets by `KeyId` only, never key
 material). It reads only the XML documents under the `cfa4-dcp` limits, opens no track file, writes nothing and
-runs no program, so it answers at once and is not a job. Not in it yet: the certificate chain of the
-signatures (DCP-23 follows with the Qt tabs; the chain view needs its own step).
+runs no program, so it answers at once and is not a job. DCP-27 adds `security.certificateChains`: for every signed
+packing list or composition the certificates of its `KeyInfo`, signer first, root last (subject, issuer, serial,
+validity, thumbprints, ST 430-2 problem), whether the signature verifies (`signatureVerifies`, `signatureProblem`)
+and why the chain does not keep ST 430-2 6.2 (`chainProblem`). A document whose chain cannot be read gets an
+`error` and no certificates. Whether the root is trusted is not decided (`DCP.SIG.002` is the check).
 
 Qt6 (DCP-23): after a check the window reads `dcp.package.info` and fills the **Package** (asset map, files with
 their state), **Composition** (reels, assets, markers) and **Security** (signed documents, encrypted assets by
-KeyId) tabs; double-clicking a finding that names a file shows it in the Package tree; **Save HTML…** writes the
-HTML report. The window only shows what the engine sends; it never reads the package itself.
+KeyId) tabs; double-clicking (or Enter on) a finding that names a file or an asset id shows it in the Package tree;
+**Save HTML…** writes the HTML report. DCP-27 adds the **Details** tab (picture, sound and subtitle assets of every
+composition with edit rate, frame rate, aspect ratio, duration, language and whether encrypted, all as the CPL says;
+no track file is opened) and the certificate chains on the **Security** tab. The window only shows what the engine sends; it never reads the package itself.
 
 ## Snapshot, manifest and repair log (DCP-24)
 

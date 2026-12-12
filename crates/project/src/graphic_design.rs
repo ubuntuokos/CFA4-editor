@@ -45,11 +45,15 @@ pub struct LayerExtra {
     /// clip's, so the project tools that follow item references find it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub item: Option<crate::ItemId>,
+    /// The uid of the group layer this layer belongs to (F10-C19c; 0 = none): the group's
+    /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub group: u64,
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none()
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
     }
 }
 

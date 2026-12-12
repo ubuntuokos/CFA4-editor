@@ -8,7 +8,7 @@
 //!
 //! [`sdt_section`] builds the SDT section and [`sdt_packets`] splits it into 188-byte packets
 //! on PID 0x0011. The muxer takes them with [`crate::Muxer::with_params`] and writes the SDT
-//! itself (second slice of P2a, `docs/plans/CFA4-SCE-001-P2A-MUXER-WIRING-2026-11-28.md`).
+//! itself (second slice of P2a, `docs/plans/CFA4-SCE-001.md`).
 
 use crate::ts::crc32_mpeg;
 

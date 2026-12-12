@@ -5895,3 +5895,84 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP diputar pada speaker bioskop: DCP-o-matic menerima mix speaker.
 # F10-C19b: media layer
 	New Media Layer	Lapisan Media Baru
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mouse 3D
+	Adapter: {adapter}	Adaptor: {adapter}
+	All statuses	Semua status
+	All types	Semua jenis
+	All vendors	Semua vendor
+	Best effort	Upaya terbaik
+	Blocked: see the reason above.	Diblokir: lihat alasan di atas.
+	Blocked: {reason}	Diblokir: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitas
+	Connection	Koneksi
+	Control surface	Permukaan kontrol
+	Controller Devices	Perangkat Kontroler
+	Controller Devices…	Perangkat Kontroler…
+	Dial / key pad	Dial / panel tombol
+	In use by another program	Digunakan oleh program lain
+	Indirect (system driver)	Tidak langsung (driver sistem)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Panel tombol LCD
+	Last test	Pengujian terakhir
+	Loading the device catalogue…	Memuat katalog perangkat…
+	Model dependent	Tergantung model
+	Network controller	Kontroler jaringan
+	No feature is listed for this model yet.	Belum ada fitur yang tercantum untuk model ini.
+	No hardware test report yet.	Belum ada laporan uji perangkat keras.
+	Only part of it is verified by a hardware test report.	Hanya sebagian yang diverifikasi oleh laporan uji perangkat keras.
+	Partial	Sebagian
+	Partially verified	Diverifikasi sebagian
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Direncanakan
+	Re-verification needed: the report is for another adapter version.	Perlu verifikasi ulang: laporan ini untuk versi adaptor lain.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Hanya baca: setiap perangkat yang direncanakan atau didukung CFA4, terhubung atau tidak. Status dihitung dari laporan uji perangkat keras.
+	Reason	Alasan
+	Search by name…	Cari berdasarkan nama…
+	Status: {status} · Goal: {goal}	Status: {status} · Tujuan: {goal}
+	The adapter does not offer this feature.	Adaptor tidak menyediakan fitur ini.
+	The device catalogue could not be read: {error}	Katalog perangkat tidak dapat dibaca: {error}
+	This engine does not offer the device catalogue.	Mesin ini tidak menyediakan katalog perangkat.
+	USB	USB
+	Unavailable	Tidak tersedia
+	Unsupported	Tidak didukung
+	Verified	Terverifikasi
+	Verified with firmware {firmware}.	Terverifikasi dengan firmware {firmware}.
+	Virtual device	Perangkat virtual
+	none yet	belum ada
+	{shown} of {total} device(s)	{shown} dari {total} perangkat
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Rantai sertifikat
+	Signer	Penandatangan
+	Intermediate	Perantara
+	Root	Akar
+	Valid until	Berlaku hingga
+	Thumbprint	Sidik jari
+	Edit rate	Kecepatan penyuntingan
+	Aspect ratio	Rasio aspek
+	Encrypted	Terenkripsi
+	Signature verifies	Tanda tangan valid
+	Signature does not verify: {error}	Tanda tangan tidak valid: {error}
+	Chain problem: {error}	Masalah rantai: {error}
+	Issuer	Penerbit
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Runtime inferensi
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimental, hanya untuk ahli. Ini menjalankan mesin inferensi lokal pihak ketiga di komputer ini. Gunakan hanya jika Anda memahami artinya bagi memori, ruang disk, dan keamanan.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: belum terpasang. Runtime nonaktif dan belum dapat diaktifkan dari sini.
+	Enable the local inference runtime	Aktifkan runtime inferensi lokal
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimental, belum diverifikasi: pembuatan teks, obrolan, pemahaman gambar, ekstraksi terstruktur.
+	Not available: embeddings, audio and video.	Tidak tersedia: embedding, audio, dan video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mesin berjalan sebagai proses terpisah yang di komputer ini hanya dapat dijangkau oleh aplikasi ini. Saat berjalan, mesin tidak memiliki akses jaringan, tidak mengirim telemetri, dan tidak mengunduh model. Hanya berkas model yang Anda sediakan sendiri yang digunakan.
+	Models are managed in the Model Manager, not here.	Model dikelola di Pengelola Model, bukan di sini.
+# F10-C19c: layer groups
+	Stagger	Bertahap
+	Choose…	Pilih…
+	File:	File:
+	Item:	Item:
+	Importing…	Mengimpor…
+	Import External File	Impor File Eksternal
+	Import External File…	Impor File Eksternal…
+	Show origins	Tampilkan asal

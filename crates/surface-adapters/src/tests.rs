@@ -14,7 +14,7 @@ use crate::{RunOptions, run};
 
 #[test]
 fn events_use_the_documented_json_shape() {
-    let e = Event::Input { device: "hid:0300:1010:/dev/hidraw3".into(), control: "keys".into(), index: 4, action: InputAction::Press };
+    let e = Event::Input { device: "hid:0300:1010:/dev/hidraw3".into(), control: "keys".into(), index: 4, action: InputAction::Press, ts_ns: None };
     let v = serde_json::to_value(&e).unwrap();
     assert_eq!(v, serde_json::json!({"type": "input", "device": "hid:0300:1010:/dev/hidraw3", "control": "keys", "index": 4, "action": "press"}));
     let e = Event::Error { device: None, seq: Some(3), code: ErrorCode::PermissionDenied, message: "x".into() };
@@ -204,6 +204,15 @@ impl Harness {
     }
 
     async fn next(&mut self) -> Event {
+        let mut e = self.next_raw().await;
+        if let Event::Input { ts_ns, .. } = &mut e {
+            // The stamp is checked by its own test; here an input compares by what it says.
+            *ts_ns = None;
+        }
+        e
+    }
+
+    async fn next_raw(&mut self) -> Event {
         let line = tokio::time::timeout(Duration::from_secs(5), self.events.next_line()).await.expect("no event in time").unwrap().expect("events ended");
         serde_json::from_str(&line).unwrap_or_else(|e| panic!("{e}: {line}"))
     }
@@ -263,7 +272,7 @@ async fn a_plugged_deck_connects_and_reports_keys() {
     h.fake.press(A, 0, true);
     h.fake.press(A, 0, false);
     h.fake.press(A, 17, true);
-    let input = |control: &str, index: u32, action: InputAction| Event::Input { device: ID_A.into(), control: control.into(), index, action };
+    let input = |control: &str, index: u32, action: InputAction| Event::Input { device: ID_A.into(), control: control.into(), index, action, ts_ns: None };
     assert_eq!(h.next().await, input("keys", 4, InputAction::Press));
     assert_eq!(h.next().await, input("keys", 4, InputAction::Release));
     assert_eq!(h.next().await, input("buttons", 2, InputAction::Press));
@@ -273,6 +282,27 @@ async fn a_plugged_deck_connects_and_reports_keys() {
     // device 1 sits at display 10 (row 1, column 4)
     assert_eq!(h.next().await, input("keys", 9, InputAction::Press));
     h.quit().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn an_input_carries_the_monotonic_stamp_of_its_reading() {
+    let mut h = Harness::start();
+    h.hello_and_connect(A).await;
+    let before = wire::monotonic_ns();
+    h.fake.press(A, 0, true);
+    let Event::Input { ts_ns: Some(ts), .. } = h.next_raw().await else { panic!("an input without a stamp") };
+    let after = wire::monotonic_ns();
+    assert!((before..=after).contains(&ts), "{before} <= {ts} <= {after}");
+    h.quit().await;
+}
+
+#[test]
+fn an_input_line_without_a_stamp_still_parses_and_one_with_it_round_trips() {
+    let old = r#"{"type":"input","device":"d","control":"keys","index":1,"action":"press"}"#;
+    assert!(matches!(serde_json::from_str::<Event>(old), Ok(Event::Input { ts_ns: None, .. })));
+    let new = r#"{"type":"input","device":"d","control":"keys","index":1,"action":"press","tsNs":42}"#;
+    let Ok(e @ Event::Input { ts_ns: Some(42), .. }) = serde_json::from_str::<Event>(new) else { panic!("tsNs lost") };
+    assert_eq!(serde_json::to_string(&e).unwrap(), new);
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -433,4 +463,33 @@ fn a_hello_the_supervisor_cannot_serve_is_a_protocol_mismatch() {
     }
     let not_hello = Event::Error { code: wire::ErrorCode::Internal, message: "m".into(), device: None, seq: None };
     assert!(wire::check_hello(&not_hello).is_err());
+}
+
+/// AC-13: every error code has a name that matches the wire form and a message with something to do.
+#[test]
+fn every_error_code_has_a_message_and_an_action() {
+    let wire_names: Vec<String> =
+        ErrorCode::ALL.iter().map(|c| serde_json::to_value(c).ok().and_then(|v| v.as_str().map(str::to_owned)).unwrap_or_default()).collect();
+    for (code, wire_name) in ErrorCode::ALL.iter().zip(&wire_names) {
+        assert_eq!(code.as_str(), wire_name, "as_str must match the serde name");
+        let (what, action) = code.hint();
+        assert!(what.ends_with('.') && action.len() > 15, "{code:?} needs a sentence and an action");
+    }
+    let mut unique = wire_names.clone();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(unique.len(), ErrorCode::ALL.len());
+    // a new variant must be added to ALL: this match stops compiling until it is
+    let _exhaustive = |c: ErrorCode| match c {
+        ErrorCode::PermissionDenied
+        | ErrorCode::DeviceBusy
+        | ErrorCode::FirmwareUnknown
+        | ErrorCode::ProtocolMismatch
+        | ErrorCode::IoTimeout
+        | ErrorCode::IoError
+        | ErrorCode::BadRequest
+        | ErrorCode::DeviceNotFound
+        | ErrorCode::Unsupported
+        | ErrorCode::Internal => (),
+    };
 }

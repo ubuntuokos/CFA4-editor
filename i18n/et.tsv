@@ -5889,3 +5889,84 @@ export.summary	Low	madal
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP mängib kinokõlarites: DCP-o-matic saab kõlarimiksi.
 # F10-C19b: media layer
 	New Media Layer	Uus meediakiht
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiir
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Kõik olekud
+	All types	Kõik tüübid
+	All vendors	Kõik tootjad
+	Best effort	Parim võimalik
+	Blocked: see the reason above.	Blokeeritud: vaata põhjust ülal.
+	Blocked: {reason}	Blokeeritud: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Ühilduvus
+	Connection	Ühendus
+	Control surface	Juhtpind
+	Controller Devices	Kontrollerid
+	Controller Devices…	Kontrollerid…
+	Dial / key pad	Pöördnupp / klahvistik
+	In use by another program	Kasutusel teises programmis
+	Indirect (system driver)	Kaudne (süsteemidraiver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-klahvistik
+	Last test	Viimane test
+	Loading the device catalogue…	Seadmekataloogi laadimine…
+	Model dependent	Sõltub mudelist
+	Network controller	Võrgukontroller
+	No feature is listed for this model yet.	Selle mudeli jaoks pole veel ühtegi funktsiooni loetletud.
+	No hardware test report yet.	Riistvaratesti aruannet pole veel.
+	Only part of it is verified by a hardware test report.	Riistvaratesti aruanne kinnitab vaid osa.
+	Partial	Osaline
+	Partially verified	Osaliselt kinnitatud
+	Pedal	Pedaal
+	Phase	Faas
+	Planned	Kavandatud
+	Re-verification needed: the report is for another adapter version.	Vajalik on uuesti kinnitamine: aruanne on adapteri teise versiooni kohta.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Kirjutuskaitstud: iga seade, mida CFA4 kavandab või toetab, ühendatud või mitte. Olek arvutatakse riistvaratesti aruannetest.
+	Reason	Põhjus
+	Search by name…	Otsi nime järgi…
+	Status: {status} · Goal: {goal}	Olek: {status} · Eesmärk: {goal}
+	The adapter does not offer this feature.	Adapter ei paku seda funktsiooni.
+	The device catalogue could not be read: {error}	Seadmekataloogi ei õnnestunud lugeda: {error}
+	This engine does not offer the device catalogue.	See mootor ei paku seadmekataloogi.
+	USB	USB
+	Unavailable	Pole saadaval
+	Unsupported	Ei toetata
+	Verified	Kinnitatud
+	Verified with firmware {firmware}.	Kinnitatud püsivaraga {firmware}.
+	Virtual device	Virtuaalne seade
+	none yet	veel pole
+	{shown} of {total} device(s)	{shown} / {total} seadet
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikaadiahelad
+	Signer	Allkirjastaja
+	Intermediate	Vahesertifikaat
+	Root	Juur
+	Valid until	Kehtib kuni
+	Thumbprint	Sõrmejälg
+	Edit rate	Monteerimiskiirus
+	Aspect ratio	Kuvasuhe
+	Encrypted	Krüpteeritud
+	Signature verifies	Allkiri on kehtiv
+	Signature does not verify: {error}	Allkiri ei ole kehtiv: {error}
+	Chain problem: {error}	Ahela probleem: {error}
+	Issuer	Väljaandja
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Järeldusmootori käituskeskkond
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Katseline, ainult asjatundjatele. See käivitab sellel arvutil kolmanda osapoole kohaliku järeldusmootori. Kasutage seda ainult siis, kui mõistate, mida see tähendab mälule, kettaruumile ja turvalisusele.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Olek: pole installitud. Käituskeskkond on välja lülitatud ja seda ei saa siit veel sisse lülitada.
+	Enable the local inference runtime	Luba kohalik järeldusmootori käituskeskkond
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Katseline, kontrollimata: teksti genereerimine, vestlus, pildi mõistmine, struktureeritud eraldamine.
+	Not available: embeddings, audio and video.	Pole saadaval: manused, heli ja video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mootor töötab eraldi protsessina, millele pääseb sellel arvutil ligi ainult see rakendus. Töö ajal pole sellel võrgupääsu, see ei saada telemeetriat ega laadi alla mudeleid. Kasutatakse ainult teie enda antud mudelifaile.
+	Models are managed in the Model Manager, not here.	Mudeleid hallatakse mudelihalduris, mitte siin.
+# F10-C19c: layer groups
+	Stagger	Astmeline nihe
+	Choose…	Vali…
+	File:	Fail:
+	Item:	Üksus:
+	Importing…	Importimine…
+	Import External File	Impordi väline fail
+	Import External File…	Impordi väline fail…
+	Show origins	Näita päritolu

@@ -5890,3 +5890,84 @@ export.summary	Low	დაბალი
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP კინოთეატრის დინამიკებზე ჟღერს: DCP-o-matic იღებს დინამიკების მიქსს.
 # F10-C19b: media layer
 	New Media Layer	ახალი მედიაშრე
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D მაუსი
+	Adapter: {adapter}	ადაპტერი: {adapter}
+	All statuses	ყველა სტატუსი
+	All types	ყველა ტიპი
+	All vendors	ყველა მწარმოებელი
+	Best effort	შეძლებისდაგვარად
+	Blocked: see the reason above.	დაბლოკილია: იხილეთ მიზეზი ზემოთ.
+	Blocked: {reason}	დაბლოკილია: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	თავსებადობა
+	Connection	კავშირი
+	Control surface	მართვის ზედაპირი
+	Controller Devices	კონტროლერის მოწყობილობები
+	Controller Devices…	კონტროლერის მოწყობილობები…
+	Dial / key pad	ციფერბლატი / ღილაკების პანელი
+	In use by another program	გამოიყენება სხვა პროგრამის მიერ
+	Indirect (system driver)	არაპირდაპირი (სისტემური დრაივერი)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD ღილაკების პანელი
+	Last test	ბოლო ტესტი
+	Loading the device catalogue…	მოწყობილობების კატალოგი იტვირთება…
+	Model dependent	დამოკიდებულია მოდელზე
+	Network controller	ქსელური კონტროლერი
+	No feature is listed for this model yet.	ამ მოდელისთვის ფუნქცია ჯერ არ არის მითითებული.
+	No hardware test report yet.	აპარატურის ტესტის ანგარიში ჯერ არ არის.
+	Only part of it is verified by a hardware test report.	მხოლოდ ნაწილია დადასტურებული აპარატურის ტესტის ანგარიშით.
+	Partial	ნაწილობრივი
+	Partially verified	ნაწილობრივ დადასტურებული
+	Pedal	პედალი
+	Phase	ფაზა
+	Planned	დაგეგმილი
+	Re-verification needed: the report is for another adapter version.	საჭიროა ხელახალი დადასტურება: ანგარიში ადაპტერის სხვა ვერსიას ეხება.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	მხოლოდ წასაკითხი: ყველა მოწყობილობა, რომელსაც CFA4 გეგმავს ან მხარს უჭერს, დაკავშირებული თუ არა. სტატუსი გამოითვლება აპარატურის ტესტის ანგარიშებიდან.
+	Reason	მიზეზი
+	Search by name…	ძიება სახელით…
+	Status: {status} · Goal: {goal}	სტატუსი: {status} · მიზანი: {goal}
+	The adapter does not offer this feature.	ადაპტერს ეს ფუნქცია არ აქვს.
+	The device catalogue could not be read: {error}	მოწყობილობების კატალოგის წაკითხვა ვერ მოხერხდა: {error}
+	This engine does not offer the device catalogue.	ამ ძრავას მოწყობილობების კატალოგი არ აქვს.
+	USB	USB
+	Unavailable	მიუწვდომელია
+	Unsupported	მხარდაუჭერელია
+	Verified	დადასტურებულია
+	Verified with firmware {firmware}.	დადასტურებულია ფირმვერით {firmware}.
+	Virtual device	ვირტუალური მოწყობილობა
+	none yet	ჯერ არ არის
+	{shown} of {total} device(s)	{shown} / {total} მოწყობილობა
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	სერტიფიკატების ჯაჭვები
+	Signer	ხელმომწერი
+	Intermediate	შუალედური
+	Root	ძირითადი
+	Valid until	მოქმედებს მდე
+	Thumbprint	ანაბეჭდი
+	Edit rate	მონტაჟის სიხშირე
+	Aspect ratio	ფორმატის თანაფარდობა
+	Encrypted	დაშიფრული
+	Signature verifies	ხელმოწერა ვალიდურია
+	Signature does not verify: {error}	ხელმოწერა არავალიდურია: {error}
+	Chain problem: {error}	ჯაჭვის პრობლემა: {error}
+	Issuer	გამცემი
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	დასკვნის გაშვების გარემო
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	ექსპერიმენტული, მხოლოდ ექსპერტებისთვის. ეს ამ კომპიუტერზე უშვებს მესამე მხარის ლოკალურ დასკვნის ძრავას. გამოიყენეთ მხოლოდ თუ გესმით, რას ნიშნავს ეს მეხსიერებისთვის, დისკის სივრცისა და უსაფრთხოებისთვის.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	სტატუსი: დაყენებული არ არის. გაშვების გარემო გამორთულია და აქედან ჯერ ვერ ჩაირთვება.
+	Enable the local inference runtime	ლოკალური დასკვნის გაშვების გარემოს ჩართვა
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	ექსპერიმენტული, გადაუმოწმებელი: ტექსტის გენერაცია, ჩატი, გამოსახულების გაგება, სტრუქტურირებული ამოღება.
+	Not available: embeddings, audio and video.	მიუწვდომელია: ჩაშენებები, აუდიო და ვიდეო.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ძრავა მუშაობს ცალკე პროცესად, რომელსაც ამ კომპიუტერზე მხოლოდ ეს აპლიკაცია წვდება. მუშაობისას მას ქსელზე წვდომა არ აქვს, ტელემეტრიას არ აგზავნის და მოდელებს არ ჩამოტვირთავს. გამოიყენება მხოლოდ თქვენ მიერ მოწოდებული მოდელის ფაილები.
+	Models are managed in the Model Manager, not here.	მოდელები იმართება მოდელების მმართველში და არა აქ.
+# F10-C19c: layer groups
+	Stagger	საფეხურებრივი დაყოვნება
+	Choose…	არჩევა…
+	File:	ფაილი:
+	Item:	ელემენტი:
+	Importing…	იმპორტი…
+	Import External File	გარე ფაილის იმპორტი
+	Import External File…	გარე ფაილის იმპორტი…
+	Show origins	წარმოშობის ჩვენება

@@ -5889,3 +5889,84 @@ export.summary	Low	matala
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP soi elokuvateatterin kaiuttimista: DCP-o-matic saa kaiutinmiksauksen.
 # F10-C19b: media layer
 	New Media Layer	Uusi mediataso
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiiri
+	Adapter: {adapter}	Sovitin: {adapter}
+	All statuses	Kaikki tilat
+	All types	Kaikki tyypit
+	All vendors	Kaikki valmistajat
+	Best effort	Parhaan kyvyn mukaan
+	Blocked: see the reason above.	Estetty: katso syy yltä.
+	Blocked: {reason}	Estetty: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Yhteensopivuus
+	Connection	Yhteys
+	Control surface	Ohjauspinta
+	Controller Devices	Ohjainlaitteet
+	Controller Devices…	Ohjainlaitteet…
+	Dial / key pad	Pyörivä säädin / näppäimistö
+	In use by another program	Toisen ohjelman käytössä
+	Indirect (system driver)	Epäsuora (järjestelmäajuri)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-näppäimistö
+	Last test	Viimeisin testi
+	Loading the device catalogue…	Ladataan laiteluetteloa…
+	Model dependent	Mallista riippuva
+	Network controller	Verkko-ohjain
+	No feature is listed for this model yet.	Tälle mallille ei ole vielä lueteltu ominaisuuksia.
+	No hardware test report yet.	Laitteistotestiraporttia ei ole vielä.
+	Only part of it is verified by a hardware test report.	Vain osa on vahvistettu laitteistotestiraportilla.
+	Partial	Osittainen
+	Partially verified	Osittain vahvistettu
+	Pedal	Poljin
+	Phase	Vaihe
+	Planned	Suunniteltu
+	Re-verification needed: the report is for another adapter version.	Uusi vahvistus tarvitaan: raportti koskee sovittimen toista versiota.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Vain luku: kaikki laitteet, joita CFA4 suunnittelee tai tukee, kytkettynä tai ei. Tila lasketaan laitteistotestiraporteista.
+	Reason	Syy
+	Search by name…	Hae nimellä…
+	Status: {status} · Goal: {goal}	Tila: {status} · Tavoite: {goal}
+	The adapter does not offer this feature.	Sovitin ei tarjoa tätä ominaisuutta.
+	The device catalogue could not be read: {error}	Laiteluetteloa ei voitu lukea: {error}
+	This engine does not offer the device catalogue.	Tämä moottori ei tarjoa laiteluetteloa.
+	USB	USB
+	Unavailable	Ei saatavilla
+	Unsupported	Ei tuettu
+	Verified	Vahvistettu
+	Verified with firmware {firmware}.	Vahvistettu laiteohjelmistolla {firmware}.
+	Virtual device	Virtuaalilaite
+	none yet	ei vielä
+	{shown} of {total} device(s)	{shown} / {total} laitetta
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Varmenneketjut
+	Signer	Allekirjoittaja
+	Intermediate	Välivarmenne
+	Root	Juuri
+	Valid until	Voimassa asti
+	Thumbprint	Sormenjälki
+	Edit rate	Leikkausnopeus
+	Aspect ratio	Kuvasuhde
+	Encrypted	Salattu
+	Signature verifies	Allekirjoitus on kelvollinen
+	Signature does not verify: {error}	Allekirjoitus ei ole kelvollinen: {error}
+	Chain problem: {error}	Ketjun ongelma: {error}
+	Issuer	Myöntäjä
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Päättelyajoympäristö
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Kokeellinen, vain asiantuntijoille. Tämä käynnistää paikallisen kolmannen osapuolen päättelymoottorin tällä tietokoneella. Käytä sitä vain, jos ymmärrät, mitä se tarkoittaa muistille, levytilalle ja tietoturvalle.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Tila: ei asennettu. Ajoympäristö on pois päältä, eikä sitä voi vielä kytkeä päälle täältä.
+	Enable the local inference runtime	Ota paikallinen päättelyajoympäristö käyttöön
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Kokeellinen, vahvistamaton: tekstin tuottaminen, keskustelu, kuvan ymmärtäminen, jäsennelty poiminta.
+	Not available: embeddings, audio and video.	Ei saatavilla: upotukset, ääni ja video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Moottori toimii erillisenä prosessina, jonka vain tämä sovellus tavoittaa tällä tietokoneella. Sillä ei ole verkkoyhteyttä ajon aikana, se ei lähetä telemetriaa eikä lataa malleja. Käytetään vain itse toimittamiasi mallitiedostoja.
+	Models are managed in the Model Manager, not here.	Malleja hallitaan Mallienhallinnassa, ei täällä.
+# F10-C19c: layer groups
+	Stagger	Porrastus
+	Choose…	Valitse…
+	File:	Tiedosto:
+	Item:	Kohde:
+	Importing…	Tuodaan…
+	Import External File	Tuo ulkoinen tiedosto
+	Import External File…	Tuo ulkoinen tiedosto…
+	Show origins	Näytä alkuperä

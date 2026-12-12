@@ -60,7 +60,7 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](plans/CFA4-SETT
 | Editing | Color, Graphics, **Project Defaults** (the preset, sample rate, master channels, track counts and preview codec a new sequence starts with), Timeline, Trim |
 | Media & Playback | Audio, Media, **Proxy and Preview** (the proxy defaults of new projects: preset, minimum clip width, folder, camera proxies), **Transcoding** (preset, offer for backend-only files, replace in project), **Decoding & Encoding** (Qt only), **Media Backends** (switches + live status and restricted codecs), Media Cache, Playback |
 | Hardware & Devices | **Accelerators (GPU / NPU)** (read-only, Qt only), Audio Hardware, Memory |
-| Local AI | Media Analysis & Transcription |
+| Local AI | Media Analysis & Transcription, **Inference Runtime** (Qt only, read only: a prominent expert-only warning that cannot be dismissed, the runtime shown as off with its enable switch disabled until the engine commands exist, the Experimental and unavailable capabilities, the isolation notice; models stay in the Model Manager) |
 | System | **Locations** (where Projects, Import, Export and Capture start; the temporary-files folder), **External Programs** (the image, audio, animation editors and Blender that Edit Original opens; empty = the system's default program) |
 
 Removed from the schema in phase 1 (keys still load from old files): `media.hardwareDecoding`

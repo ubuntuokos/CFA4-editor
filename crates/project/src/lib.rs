@@ -10,6 +10,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod caption;
+pub mod caption_model;
 pub mod effect;
 pub mod essential;
 pub mod expr;
@@ -40,6 +41,10 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
+pub use caption_model::{
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
+    is_valid_language_tag,
+};
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
@@ -244,7 +249,9 @@ impl AudioChannelMap {
         let clips = match format {
             AudioChannels::Mono => (0..n).map(|c| vec![c]).collect(),
             AudioChannels::Stereo => (0..n).step_by(2).map(|c| if c + 1 < n { vec![c, c + 1] } else { vec![c] }).collect(),
-            AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Adaptive => vec![(0..n).collect()],
+            AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Surround714 | AudioChannels::Adaptive => {
+                vec![(0..n).collect()]
+            }
         };
         Self { format, clips }
     }
@@ -594,10 +601,12 @@ pub enum AudioChannels {
     Surround71,
     /// 7.1.2 (9.1OH): 7.1 DS and the overhead Lts, Rts.
     Surround712,
+    /// 7.1.4: 7.1 DS and the top front and top rear pairs Ltf, Rtf, Ltr, Rtr.
+    Surround714,
 }
 
 impl AudioChannels {
-    /// The channel count of a fixed format (5.1: 6, 7.1: 8, 7.1.2: 10, stereo: 2, mono: 1);
+    /// The channel count of a fixed format (5.1: 6, 7.1: 8, 7.1.2: 10, 7.1.4: 12, stereo: 2, mono: 1);
     /// `None` for adaptive.
     pub fn fixed_channels(self) -> Option<usize> {
         match self {
@@ -606,12 +615,13 @@ impl AudioChannels {
             AudioChannels::Surround51 => Some(6),
             AudioChannels::Surround71 => Some(8),
             AudioChannels::Surround712 => Some(10),
+            AudioChannels::Surround714 => Some(12),
             AudioChannels::Adaptive => None,
         }
     }
-    /// Whether this is a surround format (5.1, 7.1 or 7.1.2), panned with the surround panner.
+    /// Whether this is a surround format (5.1, 7.1, 7.1.2 or 7.1.4), panned with the surround panner.
     pub fn is_surround(self) -> bool {
-        matches!(self, AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712)
+        matches!(self, AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Surround714)
     }
 }
 
@@ -2302,6 +2312,7 @@ mod tests {
             speaker: Some("Ann".into()),
             cue_id: Some("1".into()),
             settings: "line:90%".into(),
+            ext: Default::default(),
         });
         p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
         let q = Project::from_json(&p.to_json()).unwrap();

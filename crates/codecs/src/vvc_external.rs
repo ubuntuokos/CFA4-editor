@@ -13,8 +13,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use cfa4_bitstream::{annexb_nals, length_prefixed_nals};
-use cfa4_frame::VideoFrame;
+use cfa4_frame::{Chroma, FieldOrder, PixelData, VideoFrame};
 use cfa4_media::{FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedReader, VideoStreamInfo};
+use cfa4_vvc::Parity;
 
 use crate::external_decoder::{ExternalDecoder, Protocol};
 use crate::video::{DecodedFrame, VideoDecoder};
@@ -46,44 +47,179 @@ fn annexb_disposable(sample: &[u8]) -> bool {
 const PROTOCOL: Protocol =
     Protocol { hello: b"CFA4VVCD", codec: "VVC", decoder: "VVdeC", env: DECODER_ENV, random_access: annexb_random_access, disposable: annexb_disposable };
 
+/// The most pictures a field's pts is remembered for (a hostile stream cannot grow it further).
+const MAX_PENDING_PARITY: usize = 4096;
+
+/// Field-coded video (`sps_field_seq_flag` = 1) comes out of the decoder as one picture per field,
+/// each of half the frame height. The weaver pairs a top and a bottom field that follow each
+/// other in output order and returns them woven into one frame (the top field's rows are the even
+/// rows), as the reference decoder writes them. A field without a partner (the first or last of a
+/// stream, or two of the same parity in a row) is returned as it is. The parity of each field
+/// comes from the frame-field information SEI message of its access unit ([`cfa4_vvc::field_parity`]).
+#[derive(Default)]
+struct FieldWeaver {
+    /// Parity of the fields sent in, by the pts they were sent with.
+    parity: std::collections::HashMap<i64, Parity>,
+    /// The first field of a pair, waiting for its partner.
+    held: Option<(Parity, DecodedFrame)>,
+}
+
+impl FieldWeaver {
+    fn note(&mut self, sample: &[u8], pts: i64) {
+        if let Some(p) = cfa4_vvc::field_parity(&annexb_nals(sample)) {
+            if self.parity.len() >= MAX_PENDING_PARITY {
+                self.parity.clear();
+            }
+            self.parity.insert(pts, p);
+        }
+    }
+
+    fn feed(&mut self, frames: Vec<DecodedFrame>) -> Vec<DecodedFrame> {
+        let mut out = Vec::with_capacity(frames.len());
+        for f in frames {
+            let Some(p) = self.parity.remove(&f.pts) else {
+                out.extend(self.held.take().map(|(_, h)| h));
+                out.push(f);
+                continue;
+            };
+            match self.held.take() {
+                Some((hp, h)) if hp != p => match weave(&h, &f, hp) {
+                    Some(w) => out.push(w),
+                    None => {
+                        out.push(h);
+                        out.push(f);
+                    }
+                },
+                Some((_, h)) => {
+                    out.push(h);
+                    self.held = Some((p, f));
+                }
+                None => self.held = Some((p, f)),
+            }
+        }
+        out
+    }
+
+    /// Returns the held field that never got a partner.
+    fn drain(&mut self) -> Option<DecodedFrame> {
+        self.parity.clear();
+        self.held.take().map(|(_, h)| h)
+    }
+}
+
+/// Two rows at a time from `first` and `second` (same plane layout), `first`'s rows the even ones.
+fn weave_plane<T: Copy>(first: &[T], second: &[T], width: usize) -> Option<Vec<T>> {
+    if width == 0 || first.len() != second.len() || !first.len().is_multiple_of(width) {
+        return None;
+    }
+    let mut out = Vec::with_capacity(first.len().checked_mul(2)?);
+    for (a, b) in first.chunks_exact(width).zip(second.chunks_exact(width)) {
+        out.extend_from_slice(a);
+        out.extend_from_slice(b);
+    }
+    Some(out)
+}
+
+/// The two fields woven into one frame; `first_parity` is the parity of `first`. `None` when the
+/// fields do not match in size or format (they are then returned as they are).
+fn weave(first: &DecodedFrame, second: &DecodedFrame, first_parity: Parity) -> Option<DecodedFrame> {
+    let (a, b) = (&first.frame, &second.frame);
+    if (a.width, a.height) != (b.width, b.height) || a.par != b.par {
+        return None;
+    }
+    // the top field is the even rows, whichever came first in time
+    let (top, bottom) = if first_parity == Parity::Top { (a, b) } else { (b, a) };
+    let width = a.width as usize;
+    let data = match (&top.data, &bottom.data) {
+        (PixelData::Yuv8 { planes: t, chroma, alpha: None }, PixelData::Yuv8 { planes: u, chroma: c2, alpha: None }) if chroma == c2 => {
+            let widths = plane_widths(width, *chroma);
+            PixelData::Yuv8 {
+                planes: [
+                    Arc::new(weave_plane(&t[0], &u[0], widths[0])?),
+                    Arc::new(weave_plane(&t[1], &u[1], widths[1])?),
+                    Arc::new(weave_plane(&t[2], &u[2], widths[2])?),
+                ],
+                chroma: *chroma,
+                alpha: None,
+            }
+        }
+        (PixelData::Yuv16 { planes: t, chroma, bits, alpha: None }, PixelData::Yuv16 { planes: u, chroma: c2, bits: b2, alpha: None })
+            if chroma == c2 && bits == b2 =>
+        {
+            let widths = plane_widths(width, *chroma);
+            PixelData::Yuv16 {
+                planes: [
+                    Arc::new(weave_plane(&t[0], &u[0], widths[0])?),
+                    Arc::new(weave_plane(&t[1], &u[1], widths[1])?),
+                    Arc::new(weave_plane(&t[2], &u[2], widths[2])?),
+                ],
+                chroma: *chroma,
+                bits: *bits,
+                alpha: None,
+            }
+        }
+        _ => return None,
+    };
+    let mut layout = a.layout;
+    layout.field_order = if first_parity == Parity::Top { FieldOrder::TopFirst } else { FieldOrder::BottomFirst };
+    let frame = VideoFrame { width: a.width, height: a.height.checked_mul(2)?, data, color: a.color, par: a.par, pts: a.pts, layout };
+    Some(DecodedFrame { pts: first.pts, frame, draft: first.draft && second.draft })
+}
+
+/// Row widths of the three planes of a picture `width` luma samples wide.
+fn plane_widths(width: usize, chroma: Chroma) -> [usize; 3] {
+    let (sx, _) = chroma.shifts();
+    let cw = width.div_ceil(1 << sx);
+    [width, cw, cw]
+}
+
 /// VVC decoding through `cfa4-vvc-decode`. Samples are access units in Annex B form.
-pub struct ExternalVvcDecoder(ExternalDecoder);
+pub struct ExternalVvcDecoder {
+    inner: ExternalDecoder,
+    fields: FieldWeaver,
+}
 
 impl ExternalVvcDecoder {
     /// Start the helper at `path` (`threads` 0 = the decoder's choice).
     pub fn new(path: &Path, threads: usize) -> Result<ExternalVvcDecoder> {
-        Ok(ExternalVvcDecoder(ExternalDecoder::new(PROTOCOL, path, threads)?))
+        Ok(ExternalVvcDecoder { inner: ExternalDecoder::new(PROTOCOL, path, threads)?, fields: FieldWeaver::default() })
     }
 
     /// The helper configured in [`DECODER_ENV`].
     pub fn from_env() -> Result<ExternalVvcDecoder> {
-        Ok(ExternalVvcDecoder(ExternalDecoder::from_env(PROTOCOL)?))
+        Ok(ExternalVvcDecoder { inner: ExternalDecoder::from_env(PROTOCOL)?, fields: FieldWeaver::default() })
     }
 
     /// Time the helper gets to answer one request (default one minute).
     pub fn set_request_timeout(&mut self, timeout: std::time::Duration) {
-        self.0.set_request_timeout(timeout);
+        self.inner.set_request_timeout(timeout);
     }
 }
 
 impl VideoDecoder for ExternalVvcDecoder {
     fn decode(&mut self, sample: &[u8], pts: i64) -> Result<Vec<DecodedFrame>> {
-        self.0.decode(sample, pts)
+        self.fields.note(sample, pts);
+        let frames = self.inner.decode(sample, pts)?;
+        Ok(self.fields.feed(frames))
     }
     fn flush(&mut self) -> Vec<DecodedFrame> {
-        self.0.flush()
+        let frames = self.inner.flush();
+        let mut out = self.fields.feed(frames);
+        out.extend(self.fields.drain());
+        out
     }
     fn reset(&mut self) {
-        self.0.reset();
+        self.inner.reset();
+        self.fields = FieldWeaver::default();
     }
     fn name(&self) -> &str {
-        self.0.name()
+        self.inner.name()
     }
     fn is_random_access(&self, sample: &[u8]) -> Option<bool> {
-        self.0.is_random_access(sample)
+        self.inner.is_random_access(sample)
     }
     fn is_disposable(&self, sample: &[u8]) -> bool {
-        self.0.is_disposable(sample)
+        self.inner.is_disposable(sample)
     }
 }
 
@@ -407,6 +543,79 @@ mod tests {
         assert!(ExternalVvcDecoder::new(Path::new("/nonexistent/cfa4-vvc-decode"), 0).is_err());
         assert!(ExternalVvcDecoder::new(Path::new("/bin/true"), 0).is_err());
         assert!(Mp4VvcDecoder::new(Path::new("/bin/true"), &[]).is_err());
+    }
+
+    /// A field of `rows` rows of 4 samples (chroma 2 samples wide), every sample `v`.
+    fn field(pts: i64, rows: usize, v: u8) -> DecodedFrame {
+        let plane = |w: usize, h: usize| Arc::new(vec![v; w * h]);
+        let data = PixelData::Yuv8 { planes: [plane(4, rows), plane(2, rows / 2), plane(2, rows / 2)], chroma: Chroma::C420, alpha: None };
+        let frame = VideoFrame {
+            width: 4,
+            height: rows as u32,
+            data,
+            color: cfa4_color::ColorInfo::SRGB_FULL,
+            par: (1, 1),
+            pts: cfa4_time::Tick::ZERO,
+            layout: Default::default(),
+        };
+        DecodedFrame { pts, frame, draft: false }
+    }
+
+    fn luma(f: &DecodedFrame) -> Vec<u8> {
+        match &f.frame.data {
+            PixelData::Yuv8 { planes, .. } => planes[0].to_vec(),
+            _ => Vec::new(),
+        }
+    }
+
+    fn weaver(parities: &[(i64, Parity)]) -> FieldWeaver {
+        let mut w = FieldWeaver::default();
+        w.parity.extend(parities.iter().copied());
+        w
+    }
+
+    #[test]
+    fn a_top_and_a_bottom_field_become_one_frame_with_the_top_rows_first() {
+        for (first, second) in [(Parity::Top, Parity::Bottom), (Parity::Bottom, Parity::Top)] {
+            let mut w = weaver(&[(1, first), (2, second)]);
+            let (a, b) = (field(1, 4, 10), field(2, 4, 20));
+            let out = w.feed(vec![a, b]);
+            assert_eq!(out.len(), 1);
+            assert_eq!((out[0].pts, out[0].frame.height), (1, 8));
+            let (top, bottom) = if first == Parity::Top { (10, 20) } else { (20, 10) };
+            let rows: Vec<u8> = luma(&out[0]).chunks(4).map(|r| r[0]).collect();
+            assert_eq!(rows, [top, bottom, top, bottom, top, bottom, top, bottom]);
+            let order = if first == Parity::Top { FieldOrder::TopFirst } else { FieldOrder::BottomFirst };
+            assert_eq!(out[0].frame.layout.field_order, order);
+        }
+    }
+
+    #[test]
+    fn frames_pass_through_and_an_unpaired_field_comes_out_unchanged() {
+        // a frame (no parity noted) between fields, a lone field at the end
+        let mut w = weaver(&[(1, Parity::Top), (3, Parity::Top), (4, Parity::Top)]);
+        let out = w.feed(vec![field(1, 4, 1), field(2, 8, 2), field(3, 4, 3), field(4, 4, 4)]);
+        // field 1 is released by the frame, field 3 by the same-parity field 4 after it
+        assert_eq!(out.iter().map(|f| f.pts).collect::<Vec<_>>(), [1, 2, 3]);
+        assert_eq!(w.drain().map(|f| f.pts), Some(4));
+        assert!(w.drain().is_none());
+    }
+
+    #[test]
+    fn fields_of_different_sizes_are_not_woven() {
+        let mut w = weaver(&[(1, Parity::Top), (2, Parity::Bottom)]);
+        let out = w.feed(vec![field(1, 4, 1), field(2, 2, 2)]);
+        assert_eq!(out.iter().map(|f| f.pts).collect::<Vec<_>>(), [1, 2]);
+    }
+
+    #[test]
+    fn the_remembered_parities_are_bounded() {
+        let mut w = FieldWeaver::default();
+        let sei = [0u8, 0, 0, 1, 0x00, 23 << 3 | 1, 168, 1, 0x82, 0x80];
+        for pts in 0..(MAX_PENDING_PARITY as i64 * 2) {
+            w.note(&sei, pts);
+        }
+        assert!(w.parity.len() <= MAX_PENDING_PARITY);
     }
 
     #[test]

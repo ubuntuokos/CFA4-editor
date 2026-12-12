@@ -1518,6 +1518,7 @@ dependencies = [
  "cfa4-store",
  "cfa4-surface",
  "cfa4-surface-adapters",
+ "cfa4-surface-catalog",
  "cfa4-surface-model",
  "cfa4-tcsync",
  "cfa4-tcsync-io",
@@ -1525,6 +1526,7 @@ dependencies = [
  "cfa4-time",
  "cfa4-tts",
  "log",
+ "serde",
  "serde_json",
  "sha2",
  "tokio",
@@ -1640,6 +1642,7 @@ name = "cfa4-color"
 version = "0.10.0"
 dependencies = [
  "proptest",
+ "roxmltree",
  "serde",
 ]
 
@@ -1848,6 +1851,7 @@ dependencies = [
  "cfa4-interchange",
  "cfa4-isobmff",
  "cfa4-live",
+ "cfa4-matroska",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-model3d",
@@ -1881,6 +1885,7 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
  "web-time",
 ]
@@ -2050,6 +2055,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "thiserror 2.0.21",
+ "uuid",
 ]
 
 [[package]]
@@ -2201,6 +2207,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-iab",
  "cfa4-truehd",
+ "sofar",
  "thiserror 2.0.21",
 ]
 
@@ -2945,10 +2952,13 @@ name = "cfa4-surface"
 version = "0.10.0"
 dependencies = [
  "alsa",
+ "base64 0.22.1",
+ "cfa4-surface-adapters",
  "cfa4-surface-model",
  "rustix 1.1.6",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -2960,6 +2970,7 @@ dependencies = [
  "futures-lite",
  "image",
  "mirajazz",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2",
@@ -8519,6 +8530,20 @@ checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "sofar"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ba07a7507e4ff68a059effe66c2a4efffbb45092d4a6885ae1b989a41ef94cb"
+dependencies = [
+ "arrayvec",
+ "bitflags 2.13.2",
+ "log",
+ "miniz_oxide 0.9.1",
+ "thiserror 2.0.21",
+ "winnow",
 ]
 
 [[package]]

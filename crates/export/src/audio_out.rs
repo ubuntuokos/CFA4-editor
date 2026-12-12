@@ -62,6 +62,8 @@ impl AudioOut {
             (crate::Format::MxfOp1a, _, _) if settings.audio.channels == 8 => 8,
             // a binaural export is two ears
             _ if settings.audio.binaural.is_some() => 2,
+            // a PCM or FLAC file of a 7.1 / 7.1.2 / 7.1.4 Mix keeps all its channels when the settings ask for them
+            (crate::Format::Wav | crate::Format::Flac, _, Some(n @ (8 | 10 | 12))) if settings.audio.channels as usize == n => n,
             _ => r.channels as usize,
         };
         let binaural = settings.audio.binaural.as_ref().map(|b| binaural_monitor(b, sr)).transpose()?.map(RefCell::new);
@@ -157,14 +159,14 @@ impl AudioOut {
 
     /// Mix `n` samples from `pos`, folded to the output channels (silence past the range end).
     /// Stereo output of a 5.1 Mix is the ITU-R BS.775 downmix; 5.1 output of a stereo Mix places it
-    /// on L and R; 5.1 is in L, R, C, LFE, Ls, Rs order, 7.1 / 7.1.2 (a DCP's IAB bed) in L, R, C,
-    /// LFE, Lss, Rss, Lrs, Rrs (, Lts, Rts) order.
+    /// on L and R; 5.1 is in L, R, C, LFE, Ls, Rs order, 7.1 / 7.1.2 / 7.1.4 (a DCP's IAB bed) in L, R, C,
+    /// LFE, Lss, Rss, Lrs, Rrs (, Lts, Rts | Ltf, Rtf, Ltr, Rtr) order.
     fn mix(&self, pos: i64, n: usize, sources: &dyn SourceProvider) -> Vec<Vec<f32>> {
         let real = (self.end - pos).clamp(0, n as i64) as usize;
         if let Some(monitor) = &self.binaural {
             return self.mix_binaural(monitor, pos, n, real, sources);
         }
-        let out_ch = if matches!(self.channels, 6 | 8 | 10) { self.channels } else { 2 };
+        let out_ch = if matches!(self.channels, 6 | 8 | 10 | 12) { self.channels } else { 2 };
         let mut st = if real > 0 {
             let layout = cfa4_audio_dsp::channels::Layout::from_channels(out_ch);
             cfa4_render::audio::mix_sequence_layout(&self.project, &self.seq, pos, real, sources, layout, cfa4_audio_dsp::channels::Mixdown::FrontRear).channels
@@ -252,7 +254,7 @@ fn binaural_monitor(b: &crate::BinauralOut, sr: u32) -> Result<cfa4_hrtf::Channe
         None => cfa4_hrtf::HrtfSet::builtin(sr),
         Some(path) => {
             let bytes = std::fs::read(path).map_err(|e| ExportError::Io(format!("{path}: {e}")))?;
-            cfa4_hrtf::HrtfSet::from_maudhrtf(&bytes, Some(sr))
+            cfa4_hrtf::HrtfSet::from_file_bytes(path, &bytes, Some(sr))
         }
     }
     .map_err(|e| ExportError::Unsupported(format!("binaural: {e}")))?;

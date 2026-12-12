@@ -5889,3 +5889,84 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reproducira na kino zvučnicima: DCP-o-matic dobiva miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi medijski sloj
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D miš
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Sva stanja
+	All types	Sve vrste
+	All vendors	Svi proizvođači
+	Best effort	Najbolji pokušaj
+	Blocked: see the reason above.	Blokirano: vidi razlog gore.
+	Blocked: {reason}	Blokirano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilnost
+	Connection	Veza
+	Control surface	Upravljačka površina
+	Controller Devices	Kontrolerski uređaji
+	Controller Devices…	Kontrolerski uređaji…
+	Dial / key pad	Kotačić / tipkovnica
+	In use by another program	Koristi ga drugi program
+	Indirect (system driver)	Neizravno (sistemski upravljački program)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tipkovnica
+	Last test	Zadnji test
+	Loading the device catalogue…	Učitavanje kataloga uređaja…
+	Model dependent	Ovisi o modelu
+	Network controller	Mrežni kontroler
+	No feature is listed for this model yet.	Za ovaj model još nije navedena nijedna značajka.
+	No hardware test report yet.	Još nema izvješća o hardverskom testu.
+	Only part of it is verified by a hardware test report.	Samo dio je potvrđen izvješćem o hardverskom testu.
+	Partial	Djelomično
+	Partially verified	Djelomično potvrđeno
+	Pedal	Pedala
+	Phase	Faza
+	Planned	Planirano
+	Re-verification needed: the report is for another adapter version.	Potrebna je ponovna provjera: izvješće se odnosi na drugu verziju adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Samo za čitanje: svaki uređaj koji CFA4 planira ili podržava, spojen ili ne. Stanje se izračunava iz izvješća o hardverskim testovima.
+	Reason	Razlog
+	Search by name…	Traži po nazivu…
+	Status: {status} · Goal: {goal}	Stanje: {status} · Cilj: {goal}
+	The adapter does not offer this feature.	Adapter ne nudi ovu značajku.
+	The device catalogue could not be read: {error}	Katalog uređaja nije moguće pročitati: {error}
+	This engine does not offer the device catalogue.	Ovaj mehanizam ne nudi katalog uređaja.
+	USB	USB
+	Unavailable	Nedostupno
+	Unsupported	Nije podržano
+	Verified	Potvrđeno
+	Verified with firmware {firmware}.	Potvrđeno s firmwareom {firmware}.
+	Virtual device	Virtualni uređaj
+	none yet	još nema
+	{shown} of {total} device(s)	{shown} od {total} uređaja
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Lanci certifikata
+	Signer	Potpisnik
+	Intermediate	Posredni
+	Root	Korijenski
+	Valid until	Vrijedi do
+	Thumbprint	Otisak
+	Edit rate	Brzina montaže
+	Aspect ratio	Omjer slike
+	Encrypted	Šifrirano
+	Signature verifies	Potpis je valjan
+	Signature does not verify: {error}	Potpis nije valjan: {error}
+	Chain problem: {error}	Problem s lancem: {error}
+	Issuer	Izdavatelj
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Okruženje za zaključivanje
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentalno, samo za stručnjake. Ovo na ovom računalu pokreće lokalni mehanizam za zaključivanje treće strane. Koristite ga samo ako razumijete što to znači za memoriju, prostor na disku i sigurnost.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stanje: nije instalirano. Okruženje je isključeno i odavde ga još nije moguće uključiti.
+	Enable the local inference runtime	Omogući lokalno okruženje za zaključivanje
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentalno, neprovjereno: generiranje teksta, chat, razumijevanje slika, strukturirano izdvajanje.
+	Not available: embeddings, audio and video.	Nedostupno: ugradnje, zvuk i video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizam radi kao zaseban proces kojem na ovom računalu može pristupiti samo ova aplikacija. Tijekom rada nema pristup mreži, ne šalje telemetriju i ne preuzima modele. Koriste se samo datoteke modela koje sami navedete.
+	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravitelju modela, ne ovdje.
+# F10-C19c: layer groups
+	Stagger	Postupni pomak
+	Choose…	Odaberi…
+	File:	Datoteka:
+	Item:	Stavka:
+	Importing…	Uvoz…
+	Import External File	Uvezi vanjsku datoteku
+	Import External File…	Uvezi vanjsku datoteku…
+	Show origins	Prikaži podrijetlo

@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 pub const PROTOCOL: &str = "cfa4-surface-adapter";
 /// The protocol version this crate speaks, sent in [`Event::Hello`] (version 2 adds `family`
 /// and `kind`; READY-V4.4).
-pub const PROTOCOL_VERSION: u32 = 2;
+pub const PROTOCOL_VERSION: u32 = 3;
 /// The oldest adapter protocol version the supervisor still accepts (version 1 has no `family`
 /// or `kind`; it is a surface adapter).
 pub const MIN_PROTOCOL_VERSION: u32 = 1;
@@ -42,6 +42,70 @@ pub enum ErrorCode {
     Unsupported,
     /// A caught panic or another unexpected failure inside the adapter.
     Internal,
+}
+
+impl ErrorCode {
+    /// Every code, for tests and for tables that must cover all of them (AC-13).
+    pub const ALL: [ErrorCode; 10] = [
+        ErrorCode::PermissionDenied,
+        ErrorCode::DeviceBusy,
+        ErrorCode::FirmwareUnknown,
+        ErrorCode::ProtocolMismatch,
+        ErrorCode::IoTimeout,
+        ErrorCode::IoError,
+        ErrorCode::BadRequest,
+        ErrorCode::DeviceNotFound,
+        ErrorCode::Unsupported,
+        ErrorCode::Internal,
+    ];
+
+    /// The code as it is written on the wire and in `surfaceError` events.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ErrorCode::PermissionDenied => "permission_denied",
+            ErrorCode::DeviceBusy => "device_busy",
+            ErrorCode::FirmwareUnknown => "firmware_unknown",
+            ErrorCode::ProtocolMismatch => "protocol_mismatch",
+            ErrorCode::IoTimeout => "io_timeout",
+            ErrorCode::IoError => "io_error",
+            ErrorCode::BadRequest => "bad_request",
+            ErrorCode::DeviceNotFound => "device_not_found",
+            ErrorCode::Unsupported => "unsupported",
+            ErrorCode::Internal => "internal",
+        }
+    }
+
+    /// What happened and what the user can do (English source strings; the clients translate them
+    /// through `i18n/<lang>.tsv`, plan §5.3, AC-13).
+    pub fn hint(self) -> (&'static str, &'static str) {
+        match self {
+            ErrorCode::PermissionDenied => {
+                ("CFA4 may not open the device.", "Install the udev rule (packaging/linux/70-cfa4-surfaces.rules), then plug the device in again.")
+            }
+            ErrorCode::DeviceBusy => (
+                "Another program is using the device.",
+                "Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.",
+            ),
+            ErrorCode::FirmwareUnknown => (
+                "The device's firmware does not answer as expected.",
+                "Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.",
+            ),
+            ErrorCode::ProtocolMismatch => (
+                "The device or the adapter speaks a protocol this CFA4 does not know.",
+                "Update CFA4 and its adapters to the same version, then restart the adapter.",
+            ),
+            ErrorCode::IoTimeout => ("The device stopped answering.", "Check the cable and the USB port, then plug the device in again."),
+            ErrorCode::IoError => ("Reading or writing the device failed.", "Plug the device in again; if it repeats, save the Diagnostics data."),
+            ErrorCode::BadRequest => {
+                ("The adapter received a command it could not read.", "Restart the adapter; if it repeats, report it with the Diagnostics data.")
+            }
+            ErrorCode::DeviceNotFound => ("The device is no longer connected.", "Connect the device again."),
+            ErrorCode::Unsupported => ("The device has no such key or output.", "Choose a control the device has (see the Compatibility tab)."),
+            ErrorCode::Internal => {
+                ("The adapter failed unexpectedly.", "Restart the adapter; the other devices keep working. Report it with the Diagnostics data.")
+            }
+        }
+    }
 }
 
 /// A group of controls of a connected device.
@@ -159,6 +223,11 @@ pub enum Event {
         control: String,
         index: u32,
         action: InputAction,
+        /// Protocol 3: the adapter's `CLOCK_MONOTONIC` in nanoseconds when it read the input.
+        /// Linux has one such clock for every process, so the supervisor compares it with its
+        /// own reading (AC-05). Absent from an older adapter: the latency is then unknown.
+        #[serde(default, rename = "tsNs", skip_serializing_if = "Option::is_none")]
+        ts_ns: Option<u64>,
     },
     /// The answer to a command that carried a `seq`.
     Ack {
@@ -269,4 +338,11 @@ pub fn serial_hash(serial: &str) -> String {
         out.push_str(&format!("{b:02x}"));
     }
     out
+}
+
+/// The system monotonic clock (`CLOCK_MONOTONIC`) in nanoseconds; the same value in every process
+/// of the machine, which is what the `tsNs` of an `input` event needs.
+pub fn monotonic_ns() -> u64 {
+    let t = rustix::time::clock_gettime(rustix::time::ClockId::Monotonic);
+    u64::try_from(t.tv_sec).unwrap_or(0).saturating_mul(1_000_000_000).saturating_add(u64::try_from(t.tv_nsec).unwrap_or(0))
 }
