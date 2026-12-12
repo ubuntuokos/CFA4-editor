@@ -202,6 +202,10 @@ fn search_ranks_filters_and_handles_odd_queries() {
         v["name"] = json!(name);
         v["tags"] = json!(tags);
         v["summary"] = json!(format!("{name} summary"));
+        // the free text also finds the slot names (J-5): keep them out of the ranking this test checks
+        for step in v["steps"].as_array_mut().unwrap() {
+            step["target"] = json!("layer");
+        }
         reg.import_bytes(&bytes(&v)).unwrap();
     }
     let ids = |q: &str| reg.search(q, 10).into_iter().map(|h| h.id).collect::<Vec<_>>();
