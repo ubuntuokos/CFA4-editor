@@ -162,7 +162,7 @@ pub(crate) fn place_video_clip(
                 }
             }
         };
-        q.video_tracks[idx].items.push(ti);
+        q.video_tracks[idx].items.push(ti.into());
         q.video_tracks[idx].sort();
         q.check().map_err(EngineError::Other)?;
         st.selection = vec![id];

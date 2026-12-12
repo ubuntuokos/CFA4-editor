@@ -64,7 +64,7 @@ fn project(width: u32, height: u32) -> (Arc<cfa4_project::Project>, cfa4_project
             cfa4_time::FrameRate::FPS_24,
         )
         .unwrap();
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
     let mut m = SourceMap::default();
     m.0.insert(red, Arc::new(g));
     (Arc::new(p), seq, m)

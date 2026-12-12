@@ -754,7 +754,7 @@ impl Imp<'_, '_> {
                     match item {
                         Some(ti) => {
                             let (s, e, id) = (ti.start, ti.end(), ti.id);
-                            track.items.push(ti);
+                            track.items.push(ti.into());
                             slots.push((Some(id), s, e));
                             pos = e;
                         }

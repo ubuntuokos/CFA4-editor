@@ -260,7 +260,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
             let seq = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
             let t = seq.audio_tracks.iter_mut().find(|t| t.id == track).ok_or_else(|| bad(cmd, "the narration track was deleted"))?;
             let pos = t.items.partition_point(|x| x.start <= at);
-            t.items.insert(pos, it);
+            t.items.insert(pos, it.into());
             seq.check().map_err(EngineError::Other)?;
             pr.narrations.insert(item, narration);
             st.selection = vec![id];

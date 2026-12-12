@@ -385,7 +385,7 @@ impl<'a, 'i> Imp<'a, 'i, '_> {
                                 self.report.warn(format!("FCP7 {kind:?} track exceeds the {MAX_IMPORTED_TRACKS}-track import limit; clip was skipped"));
                             }
                         } else {
-                            t.items.push(ti_item);
+                            t.items.push(ti_item.into());
                         }
                     }
                 }

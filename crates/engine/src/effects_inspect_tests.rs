@@ -11,7 +11,7 @@ fn demo() -> Session {
 }
 
 fn v1_clip(s: &Session) -> cfa4_project::TrackItem {
-    s.active_sequence().unwrap().video_tracks[0].items[1].clone()
+    (*s.active_sequence().unwrap().video_tracks[0].items[1]).clone()
 }
 
 fn param<'a>(v: &'a Value, effect: &str, param: &str) -> &'a Value {

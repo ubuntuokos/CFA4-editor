@@ -85,7 +85,7 @@ impl Rig {
             );
             map.0.insert(id, Arc::new(FnSource { info, f: *f, ch }));
             let ti = p.make_track_item(id, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, Tick(10 * TICKS_PER_SECOND)), FrameRate::FPS_24).unwrap();
-            p.sequence_mut(seq).unwrap().audio_tracks[k].items.push(ti);
+            p.sequence_mut(seq).unwrap().audio_tracks[k].items.push(ti.into());
         }
         Rig { p, seq, map }
     }
