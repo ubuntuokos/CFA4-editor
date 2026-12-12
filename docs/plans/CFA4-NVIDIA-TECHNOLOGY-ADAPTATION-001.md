@@ -80,3 +80,9 @@ Never crash (R2): meghajtó-, CUDA- vagy FFI-hiba soha nem állítja le az alkal
 - A régi tároló #1830–#1834 issue-i nem érhetők el ebből a környezetből; a leírásuk az NVENC-131-002 §6 egy mondatából való.
 - Nem futtattam GPU-s tesztet (a felhő-konténerben nincs NVIDIA GPU); az állapot a repóban lévő jelentésekből és a kódból következik.
 - A #83 issue tényleges állapotát a GitHubon láttam (nyitott), de a miértjét nem.
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-12-12 | 1.0: a jóváhagyott terv (István: „jóváhagyom véglegesítsd és mehet”); a projekt egy tervfájlja (R1.14b). |
