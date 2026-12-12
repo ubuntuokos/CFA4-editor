@@ -33,7 +33,7 @@ fn a_714_mix_exports_twelve_wav_channels() {
     let seq = p.new_sequence("7.1.4", SequenceSettings { width: 64, height: 36, frame_rate: r, ..Default::default() }, 0, 1, None);
     let ai = p.make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(25)), r).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.audio_tracks[0].items.push(ai);
+    q.audio_tracks[0].items.push(ai.into());
     q.settings.audio_master = AudioChannels::Surround714;
     let mut m = SourceMap::default();
     m.0.insert(a, Arc::new(tone));
