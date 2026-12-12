@@ -2183,6 +2183,53 @@ fn hls_writes_a_dash_manifest_when_asked() {
     assert!(x.contains("width=\"64\" height=\"36\" frameRate=\"24\"") && x.contains("codecs=\"mp4a.40.2\""), "{x}");
 }
 
+#[test]
+fn hls_segment_length_fits_the_keyframe_distance() {
+    use crate::hls_out::segment_keyint;
+    // a distance that divides the segment stays; one that does not (or is longer) becomes the segment
+    assert_eq!(segment_keyint(48, 6, 24.0), 48);
+    assert_eq!(segment_keyint(24, 6, 24.0), 24);
+    assert_eq!(segment_keyint(50, 6, 24.0), 144);
+    assert_eq!(segment_keyint(300, 2, 24.0), 48);
+    assert_eq!(segment_keyint(0, 2, 24.0), 48);
+    // an odd rate: 29.97 fps, 4 s are 120 pictures
+    assert_eq!(segment_keyint(60, 4, 30000.0 / 1001.0), 60);
+    assert_eq!(segment_keyint(u32::MAX, 30, 1000.0), 30_000);
+    // the length is 1 to 30 seconds
+    for bad in [0, 31, u32::MAX] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(bad), ..Default::default() };
+        assert!(s.validate().is_err(), "{bad}");
+    }
+    for ok in [1, 6, 30] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(ok), ..Default::default() };
+        assert!(s.validate().is_ok(), "{ok}");
+    }
+}
+
+#[test]
+fn hls_cuts_segments_at_the_requested_length() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
+    let dir = Scratch::new("hls-segment-seconds");
+    let path = dir.path("Demo.m3u8");
+    // 2 s segments; the 100-picture distance asked for is cut down to the 48-picture segment
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        bitrate_kbps: 300,
+        keyframe_distance: Some(100),
+        hls_segment_seconds: Some(2),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    let video = extinf(&std::fs::read_to_string(&files.media).unwrap());
+    assert!(video.len() >= 4, "{video:?}");
+    for d in &video[..video.len() - 1] {
+        assert!((d - 2.0).abs() < 1e-3, "{video:?}");
+    }
+    assert!(video.last().is_some_and(|d| *d <= 2.0 + 1e-3), "{video:?}");
+}
+
 /// The segment durations (seconds) of each `SegmentTimeline` in an MPD, in document order.
 fn mpd_timelines(mpd: &str) -> Vec<Vec<f64>> {
     let attr = |tag: &str, name: &str| -> Option<u64> {

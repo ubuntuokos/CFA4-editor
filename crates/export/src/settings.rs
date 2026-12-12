@@ -766,6 +766,11 @@ impl ExportSettings {
                 (fps * 2.0).round().max(1.0) as u32
             }
         });
+        // HLS with a segment length: the keyframe distance divides it, so each segment starts on a keyframe
+        let keyint = match self.hls_segment_seconds.filter(|_| self.format == Format::Hls) {
+            Some(seconds) => crate::hls_out::segment_keyint(keyint, seconds, fps),
+            None => keyint,
+        };
         // the Opus encoder codes 48 kHz mono or stereo only; the DSD modulator takes 88.2 kHz
         let opus = self.audio_codec() == AudioCodec::Opus;
         let dsd = self.audio_codec() == AudioCodec::Dsd;

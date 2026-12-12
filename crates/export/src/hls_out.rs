@@ -22,6 +22,13 @@ use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 /// Target segment length (Apple's HLS authoring guidance).
 pub const SEGMENT_SECONDS: u64 = 6;
 
+/// The keyframe distance (pictures) for segments of `seconds` at `fps`: `keyint` when it divides the
+/// segment length in pictures, else the whole segment, so every segment starts on a keyframe.
+pub(crate) fn segment_keyint(keyint: u32, seconds: u32, fps: f64) -> u32 {
+    let segment = (fps * f64::from(seconds)).round().clamp(1.0, f64::from(u32::MAX)) as u32;
+    if keyint >= 1 && keyint <= segment && segment.is_multiple_of(keyint) { keyint } else { segment }
+}
+
 /// The files of an HLS export to `path` with a `height`-line rendition.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HlsFiles {
@@ -208,7 +215,7 @@ impl HlsMux {
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
-        let target = SEGMENT_SECONDS.saturating_mul(self.v_ts);
+        let target = u64::from(self.settings.hls_segment_seconds.unwrap_or(SEGMENT_SECONDS as u32)).saturating_mul(self.v_ts);
         for p in packets {
             if p.key && self.v_end > self.last_cut && self.v_end - self.last_cut >= target {
                 self.cuts.push_back(self.v_end);
