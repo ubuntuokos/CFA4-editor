@@ -4263,6 +4263,16 @@ export.summary	Low	alacsony
 	Clear Legibility Markers	Olvashatósági jelölők törlése
 	Text legibility: no problems found	Szöveg olvashatósága: nincs probléma
 	Text legibility: {count} problems marked on the timeline (orange markers)	Szöveg olvashatósága: {count} probléma megjelölve az idővonalon (narancssárga jelölők)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Függőleges képfutás
+	Rolls per Second	Képfutás másodpercenként
+	Bar Height	Szinkroncsík magassága
+	Tear	Szakadás
+	TV Reception	TV-vétel
+	Ghost Offset	Szellemkép eltolása
+	Ghost Strength	Szellemkép erőssége
+	Interference	Interferencia
+	Old TV	Régi tévé
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitmélység-csökkentés
 	Bits per Channel	Bit csatornánként

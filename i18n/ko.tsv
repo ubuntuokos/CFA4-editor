@@ -4217,6 +4217,16 @@
 	Clear Legibility Markers	가독성 마커 지우기
 	Text legibility: no problems found	텍스트 가독성: 문제가 없습니다
 	Text legibility: {count} problems marked on the timeline (orange markers)	텍스트 가독성: 타임라인에 문제 {count}개를 표시했습니다(주황색 마커)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	수직 동기 롤
+	Rolls per Second	초당 롤 수
+	Bar Height	동기 막대 높이
+	Tear	찢어짐
+	TV Reception	TV 수신
+	Ghost Offset	고스트 오프셋
+	Ghost Strength	고스트 강도
+	Interference	간섭
+	Old TV	오래된 TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	비트 크러시
 	Bits per Channel	채널당 비트

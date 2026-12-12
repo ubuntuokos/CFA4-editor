@@ -4225,6 +4225,16 @@ export.summary	Low	lav
 	Clear Legibility Markers	Ryd læsbarhedsmarkører
 	Text legibility: no problems found	Tekstens læsbarhed: ingen problemer fundet
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstens læsbarhed: {count} problemer markeret på tidslinjen (orange markører)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Lodret billedrul
+	Rolls per Second	Rul pr. sekund
+	Bar Height	Højde på synkbjælke
+	Tear	Flænge
+	TV Reception	Tv-modtagelse
+	Ghost Offset	Spøgelsesforskydning
+	Ghost Strength	Spøgelsesstyrke
+	Interference	Interferens
+	Old TV	Gammelt tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreduktion
 	Bits per Channel	Bit pr. kanal

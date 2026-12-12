@@ -74,6 +74,9 @@ const OP_GLITCH_DATABEND: u32 = 50u;
 const OP_GLITCH_VHS: u32 = 51u;
 const OP_GLITCH_SCAN: u32 = 52u;
 const OP_GLITCH_TILE: u32 = 53u;
+const OP_SYNC_ROLL: u32 = 61u;
+const OP_TV_RECEPTION: u32 = 62u;
+const OP_OLD_TV: u32 = 63u;
 const OP_CRT: u32 = 54u;
 const OP_OIL_PAINT: u32 = 55u;
 
@@ -1444,6 +1447,48 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
                 }
             }
             return ld(q);
+        }
+        case OP_SYNC_ROLL: {
+            // `glitch::tv::sync_roll` and `tear_shift`
+            let bar = min(i32(u.i1.y), s.y);
+            let total = s.y + bar;
+            let q = (p.y + i32(u.i1.x % u32(total))) % total;
+            if q >= s.y {
+                return vec4(0.0, 0.0, 0.0, 1.0);
+            }
+            var shift = 0;
+            if bar > 0 && q < bar {
+                shift = i32(round_away(u.p0.x * (1.0 - f32(q) / f32(bar))));
+            }
+            return ld(vec2(clamp(p.x - shift, 0, s.x - 1), q));
+        }
+        case OP_TV_RECEPTION: {
+            // `glitch::tv::tv_reception`
+            let o = ld(p);
+            let g = sample_clamped(pc.x - u.p0.x, pc.y);
+            let m = o + (g - o) * u.p0.y;
+            if m.a <= 1e-6 {
+                return m;
+            }
+            var st = glitch_state(u.i1.x, u32(p.y) * u32(s.x) + u32(p.x));
+            let n = glitch_f(&st);
+            let band = u.p0.w * 0.12 * sin(f32(p.y) * 0.9 + f32(p.x) * 0.05 - u.p1.x);
+            let e = enc(m.rgb / m.a);
+            return vec4(dec(e + (vec3(n) - e) * (u.p0.z * 0.8) + vec3(band)) * m.a, m.a);
+        }
+        case OP_OLD_TV: {
+            // `glitch::tv::old_tv`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let e = enc(o.rgb / o.a);
+            let l = luma709(e);
+            var st = glitch_state(u.i1.x, u32(p.y) * u32(s.x) + u32(p.x));
+            let n = (glitch_f(&st) * 2.0 - 1.0) * u.p0.y * 0.5;
+            let uv = pc / vec2<f32>(s) * 2.0 - 1.0;
+            let vf = 1.0 - u.p0.x * dot(uv, uv) * 0.5;
+            return vec4(dec(((vec3(l) + (e - vec3(l)) * u.p0.w) * u.p0.z + vec3(n)) * vf) * o.a, o.a);
         }
         case OP_GLITCH_SCAN: {
             // `glitch::scan_line_jitter`: a wrapped linear sample along the jittered line

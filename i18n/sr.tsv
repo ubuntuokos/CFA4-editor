@@ -4223,6 +4223,16 @@ export.summary	Low	низак
 	Clear Legibility Markers	Уклони ознаке читљивости
 	Text legibility: no problems found	Читљивост текста: нису пронађени проблеми
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читљивост текста: проблема означено на временској линији: {count} (наранџасте ознаке)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикално клизање синхронизације
+	Rolls per Second	Клизања у секунди
+	Bar Height	Висина синхро траке
+	Tear	Цепање
+	TV Reception	ТВ пријем
+	Ghost Offset	Помак духа
+	Ghost Strength	Јачина духа
+	Interference	Сметње
+	Old TV	Стари телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Смањење битова
 	Bits per Channel	Битова по каналу

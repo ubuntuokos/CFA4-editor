@@ -26,6 +26,8 @@ use crate::gpufx::FxOp;
 use crate::image::Image;
 use cfa4_project::EffectInstance;
 
+pub(crate) mod tv;
+
 /// glitchESP sizes its look for a 720-pixel-wide frame; this scales it to the working width.
 const REF_W: f32 = 720.0;
 
@@ -126,6 +128,9 @@ fn strength(e: &EffectInstance, cx: &FxCtx<'_>) -> f32 {
 /// them). Every number is clamped here, so [`FxOp::apply`] and the GPU get the same finite,
 /// bounded values.
 pub(crate) fn eval(e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Option<FxOp> {
+    if let Some(op) = tv::eval(e, cx, w, h) {
+        return Some(op);
+    }
     let (wf, hf) = (w.max(1) as f32, h.max(1) as f32);
     Some(match e.effect.as_str() {
         "bit_crush" => {

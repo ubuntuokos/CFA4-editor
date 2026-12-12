@@ -74,6 +74,9 @@ const OP_GLITCH_DATABEND: u32 = 50;
 const OP_GLITCH_VHS: u32 = 51;
 const OP_GLITCH_SCAN: u32 = 52;
 const OP_GLITCH_TILE: u32 = 53;
+const OP_SYNC_ROLL: u32 = 61;
+const OP_TV_RECEPTION: u32 = 62;
+const OP_OLD_TV: u32 = 63;
 const OP_CRT: u32 = 54;
 const OP_OIL_PAINT: u32 = 55;
 
@@ -335,6 +338,21 @@ fn steps(op: &FxOp) -> Vec<Step> {
             );
             s.run = true;
             out.push(s);
+        }
+        FxOp::SyncRoll { off, bar, tear } => {
+            if *off != 0 || *bar != 0 {
+                out.push(step(OP_SYNC_ROLL, [*off, *bar, 0, 0], &[*tear]));
+            }
+        }
+        FxOp::TvReception { base, ghost_dx, ghost, snow, interference, phase } => {
+            if *ghost > 0.0 || *snow > 0.0 || *interference > 0.0 {
+                out.push(step(OP_TV_RECEPTION, [*base, 0, 0, 0], &[*ghost_dx, *ghost, *snow, *interference, *phase]));
+            }
+        }
+        FxOp::OldTv { base, vignette, noise, gain, sat } => {
+            if *vignette > 0.0 || *noise > 0.0 || *gain != 1.0 || *sat != 1.0 {
+                out.push(step(OP_OLD_TV, [*base, 0, 0, 0], &[*vignette, *noise, *gain, *sat]));
+            }
         }
         FxOp::ScanLineJitter { vertical, disp, thr, seed, tick } => {
             if *disp > 0.0 {

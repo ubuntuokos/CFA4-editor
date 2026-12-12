@@ -252,6 +252,29 @@ pub enum FxOp {
     },
     /// VHS ([`crate::vfx::glitch::vhs`]).
     Vhs(Vhs),
+    /// Vertical Sync Roll ([`crate::vfx::glitch::tv::sync_roll`]).
+    SyncRoll {
+        off: u32,
+        bar: u32,
+        tear: f32,
+    },
+    /// TV Reception ([`crate::vfx::glitch::tv::tv_reception`]).
+    TvReception {
+        base: u32,
+        ghost_dx: f32,
+        ghost: f32,
+        snow: f32,
+        interference: f32,
+        phase: f32,
+    },
+    /// Old TV ([`crate::vfx::glitch::tv::old_tv`]).
+    OldTv {
+        base: u32,
+        vignette: f32,
+        noise: f32,
+        gain: f32,
+        sat: f32,
+    },
     /// Scan Line Jitter ([`crate::vfx::glitch::scan_line_jitter`]).
     ScanLineJitter {
         vertical: bool,
@@ -391,6 +414,9 @@ pub const GPU_EFFECTS: &[&str] = &[
     "block_glitch",
     "databend",
     "vhs",
+    "vertical_sync_roll",
+    "tv_reception",
+    "old_tv",
     "scan_line_jitter",
     "tile_jitter",
     "crt",
@@ -1446,6 +1472,9 @@ impl FxOp {
             FxOp::BlockGlitch { .. } => true,
             FxOp::Databend { shift, color, .. } => fin(&[*shift, *color]),
             FxOp::Vhs(v) => fin(&[v.alpha, v.wobble, v.inv_len, v.phase, v.snow, v.dim]),
+            FxOp::SyncRoll { tear, .. } => tear.is_finite(),
+            FxOp::TvReception { ghost_dx, ghost, snow, interference, phase, .. } => fin(&[*ghost_dx, *ghost, *snow, *interference, *phase]),
+            FxOp::OldTv { vignette, noise, gain, sat, .. } => fin(&[*vignette, *noise, *gain, *sat]),
             FxOp::ScanLineJitter { disp, thr, .. } => fin(&[*disp, *thr]),
             FxOp::TileJitter { dx, dy, tiles, .. } => fin(&[*dx, *dy, *tiles]),
             FxOp::Crt { scan, lines, mask_amt, pitch, curve, corner, gain, .. } => fin(&[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]),
@@ -1476,6 +1505,11 @@ impl FxOp {
             FxOp::BlockGlitch { count, tw, th, maxd, snap, swap, rng } => glitch::block_glitch(img, *count, *tw, *th, *maxd, *snap, *swap, *rng),
             FxOp::Databend { rng, breaks, shift, color, block } => glitch::databend(img, *rng, *breaks, *shift, *color, *block),
             FxOp::Vhs(v) => glitch::vhs(img, v),
+            FxOp::SyncRoll { off, bar, tear } => glitch::tv::sync_roll(img, *off, *bar, *tear),
+            FxOp::TvReception { base, ghost_dx, ghost, snow, interference, phase } => {
+                glitch::tv::tv_reception(img, *base, *ghost_dx, *ghost, *snow, *interference, *phase)
+            }
+            FxOp::OldTv { base, vignette, noise, gain, sat } => glitch::tv::old_tv(img, *base, *vignette, *noise, *gain, *sat),
             FxOp::ScanLineJitter { vertical, disp, thr, seed, tick } => glitch::scan_line_jitter(img, *vertical, *disp, *thr, *seed, *tick),
             FxOp::TileJitter { dx, dy, tiles, across } => glitch::tile_jitter(img, *dx, *dy, *tiles, *across),
             FxOp::BrightnessContrast { br, co } => {

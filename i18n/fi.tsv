@@ -4225,6 +4225,16 @@ export.summary	Low	matala
 	Clear Legibility Markers	Poista luettavuusmerkit
 	Text legibility: no problems found	Tekstin luettavuus: ongelmia ei löytynyt
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstin luettavuus: {count} ongelmaa merkitty aikajanalle (oranssit merkit)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Pystytahdistuksen vieritys
+	Rolls per Second	Vierityksiä sekunnissa
+	Bar Height	Tahdistuspalkin korkeus
+	Tear	Repeämä
+	TV Reception	TV-vastaanotto
+	Ghost Offset	Haamukuvan siirtymä
+	Ghost Strength	Haamukuvan voimakkuus
+	Interference	Häiriö
+	Old TV	Vanha televisio
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bittimäärän vähennys
 	Bits per Channel	Bittiä kanavaa kohden

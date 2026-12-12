@@ -4225,6 +4225,16 @@ export.summary	Low	χαμηλή
 	Clear Legibility Markers	Απαλοιφή δεικτών αναγνωσιμότητας
 	Text legibility: no problems found	Αναγνωσιμότητα κειμένου: δεν βρέθηκαν προβλήματα
 	Text legibility: {count} problems marked on the timeline (orange markers)	Αναγνωσιμότητα κειμένου: {count} προβλήματα σημειώθηκαν στη λωρίδα χρόνου (πορτοκαλί δείκτες)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Κατακόρυφη κύλιση συγχρονισμού
+	Rolls per Second	Κυλίσεις ανά δευτερόλεπτο
+	Bar Height	Ύψος μπάρας συγχρονισμού
+	Tear	Σκίσιμο
+	TV Reception	Τηλεοπτική λήψη
+	Ghost Offset	Μετατόπιση ειδώλου
+	Ghost Strength	Ένταση ειδώλου
+	Interference	Παρεμβολές
+	Old TV	Παλιά τηλεόραση
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Μείωση bit
 	Bits per Channel	Bit ανά κανάλι
