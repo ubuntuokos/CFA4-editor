@@ -115,6 +115,42 @@ const ENCODED: &[Enc] = &[
         tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,ats=0,ibc=0,dra=0",
         args: &["-b", "3", "-I", "8", "-q", "30"],
     },
+    // CB-17.2b: context model initialisation (cm_init) and advanced coefficient coding (adcc)
+    Enc {
+        name: "m_cm_ra_b7",
+        size: (192, 128),
+        frames: 17,
+        tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
+        args: &["-b", "7"],
+    },
+    Enc {
+        name: "m_cm_adcc_ra_b7",
+        size: (192, 128),
+        frames: 17,
+        tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
+        args: &["-b", "7"],
+    },
+    Enc {
+        name: "m_cm_adcc_ld_q22",
+        size: (160, 96),
+        frames: 10,
+        tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
+        args: &["-b", "0", "-q", "22"],
+    },
+    Enc {
+        name: "m_cm_adcc_intra_q18",
+        size: (128, 96),
+        frames: 3,
+        tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
+        args: &["-I", "1", "-b", "0", "-q", "18"],
+    },
+    Enc {
+        name: "m_cm_adcc_odd_q40",
+        size: (198, 110),
+        frames: 12,
+        tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
+        args: &["-b", "3", "-I", "8", "-q", "40"],
+    },
 ];
 
 fn xeve_cases(cases: &[Enc]) {

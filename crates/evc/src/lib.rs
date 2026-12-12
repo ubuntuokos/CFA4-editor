@@ -14,6 +14,7 @@
 //! and FFmpeg; the same layout as MP4 `evc1` samples with 4-byte lengths).
 
 mod bits;
+mod ctx_init;
 mod dpb;
 mod dsp;
 mod params;
@@ -123,7 +124,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.suco, "split unit coding order"),
         (t.admvp, "advanced motion vector prediction"),
         (t.eipd, "extended intra prediction"),
-        (t.cm_init, "context model initialisation"),
         (t.iqt, "improved quantisation and transforms"),
         (t.addb, "advanced deblocking"),
         (t.alf, "adaptive loop filter"),
