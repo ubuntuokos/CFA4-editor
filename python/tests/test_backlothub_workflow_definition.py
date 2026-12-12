@@ -128,6 +128,9 @@ class Ctx:
     def today(self) -> date:
         return date(2026, 12, 8)
 
+    def open_predecessors(self) -> int:
+        return 0
+
 
 def _run(guard: Any, ctx: Ctx, kind: str = "production") -> tuple[bool, str | None]:
     return guards.evaluate(guards.parse(guard, kind), ctx)

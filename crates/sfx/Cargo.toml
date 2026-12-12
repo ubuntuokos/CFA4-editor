@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-sfx"
+description = "CFA4 sound-effect catalogue (layer L2): sfx.json manifest, licence and source per sound, SHA-256 per file, search; reads only, no audio is shipped; pure logic, no UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }

@@ -5625,6 +5625,7 @@
 	DCP with DCP-o-matic…	DCP через DCP-o-matic…
 	DCP-o-matic film folder	Тека фільму DCP-o-matic
 	DCP-o-matic status is not known yet.	Стан DCP-o-matic поки невідомий.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic створює цей DCP з частотою {dcp} кадр/с, відкидаючи кожен другий кадр; власний DCP-рушій CFA4 зберігає {source} кадр/с
 	Disk space needed: about {size} (intermediate master and DCP)	Потрібно місця на диску: близько {size} (проміжний майстер і DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Зашифрувати DCP (для відтворення потрібні KDM)
 	Film name	Назва фільму
@@ -5851,3 +5852,21 @@
 	Import EDL as Segments…	Імпортувати EDL як сегменти…
 	Import Markers from CSV…	Імпортувати маркери з CSV…
 	Segments to Subclips	Сегменти в субкліпи
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Підібрати темп мовлення (0,85–1,15×)
+	Suggest a shorter text	Запропонувати коротший текст
+	Stretch the video	Розтягнути відео
+	Original timing	Початковий таймінг
+	What the narrator says	Що каже диктор
+	Add Narration	Додати закадровий текст
+	Narration	Закадровий текст
+	Fit to Clip	Підігнати під кліп
+	Listen	Прослухати
+	Suggested text ({length}), fits. Check it, then Apply.	Запропонований текст ({length}) вміщується. Перевірте його, потім Застосувати.
+	Even the shortest suggestion ({length}) is too long.	Навіть найкоротший варіант ({length}) задовгий.
+	Narration fitted to the clip.	Закадровий текст підігнано під кліп.
+	Write what the narrator says first	Спершу напишіть, що каже диктор
+	Fit Narration to Clip	Підігнати закадровий текст під кліп
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.
+# F10-C19b: media layer
+	New Media Layer	Новий медіашар

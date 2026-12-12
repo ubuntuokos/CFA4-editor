@@ -268,6 +268,7 @@ const NOT_CODECS: &[&str] = &[
     "cfx",
     "audio-dsp",
     "hrtf",
+    "account-client",
     "audit",
     "automation",
     "avi",
@@ -342,6 +343,7 @@ const NOT_CODECS: &[&str] = &[
     "tts",
     "tts-text",
     "ui-egui",
+    "sfx",
 ];
 
 /// The report: the hardware decoder found, the GStreamer backend, and one row per codec.

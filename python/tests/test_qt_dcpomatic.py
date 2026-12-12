@@ -78,6 +78,19 @@ def test_space_line_and_sizes_as_the_engine_writes_them() -> None:
     assert space_text(None) == "" and space_text({"neededBytes": True}) == ""
 
 
+def test_frame_rate_warning_only_when_dcpomatic_drops_frames() -> None:
+    # CFA4-DCPOMATIC-002 K2: DCP-o-matic makes 24..60 fps DCPs; 96/100/120 fps lose every second frame
+    from cfa4_qt.panels.dcpomatic_rows import frame_rate_text
+
+    line = frame_rate_text({"source": 120.0, "dcp": 60})
+    assert "60 fps" in line and "120 fps" in line
+    assert "100 fps" in frame_rate_text({"source": 100, "dcp": 50})
+    for same in ({"source": 24.0, "dcp": 24}, {"source": 23.976, "dcp": 24}, {"source": 59.94, "dcp": 60}):
+        assert frame_rate_text(same) == "", same
+    for broken in (None, "x", {"source": True, "dcp": 24}, {"source": 120.0, "dcp": 0}, {"source": 120.0}):
+        assert frame_rate_text(broken) == "", broken
+
+
 def test_kdm_reply_lists_the_files_never_a_key() -> None:
     text = describe({"kdms": ["/k/a.xml", "/k/b.xml"]})
     assert text.splitlines()[1:] == ["/k/a.xml", "/k/b.xml"]
@@ -244,6 +257,12 @@ def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app: Any, tmp_pat
         rows = dlg.dcpomatic.rows
         assert not rows.standard.isHidden() and rows.standard.objectName() == "export.dcpomatic.standard"
         assert not dlg.dcp_stereo.isEnabled() and not dlg.dcp_immersive.isEnabled(), "CFA4-only DCP rows are greyed"
+        # CFA4-DCPOMATIC-002 K1: no headphone (binaural) mix for a cinema, whatever the row said
+        assert not dlg.rows.binaural.isEnabled()
+        dlg.rows.binaural.setChecked(True)
+        dlg._touch("binaural")
+        assert dlg.params()["settings"]["audio"]["binaural"] is None
+        dlg.rows.binaural.setChecked(False)
         rows.standard.setCurrentIndex(rows.standard.findData("interop"))
         dlg.range.setCurrentIndex(dlg.range.findData("custom"))
         dlg.start.setValue(0.0)

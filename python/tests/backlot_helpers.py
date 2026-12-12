@@ -61,3 +61,37 @@ def force_status(engine: Engine, production_id: uuid.UUID, code: str) -> None:
                  "ON pt.status_list_id = s.status_list_id JOIN backlot.production p ON p.type_id = pt.id "
                  "WHERE p.id = :p AND s.code = :c) WHERE id = :p"), {"p": production_id, "c": code})  # fmt: skip
         assert done.rowcount == 1
+
+
+def make_production(engine: Engine, code: str = "FILM-1", **changes: Any) -> uuid.UUID:
+    """A production with its creator as owner (test set-up)."""
+    from cfa4_backlothub.production import service as svc
+
+    return uuid.UUID(svc.create_production(engine, params(code=code, **changes), ME)["id"])
+
+
+def sql_task(engine: Engine, production_id: uuid.UUID, title: str = "T", *, parent: uuid.UUID | None = None, entity: uuid.UUID | None = None,
+             task_type: str = "general", **cols: Any) -> uuid.UUID:
+    """Insert a task straight in SQL (schema tests: the rules under test are the database's)."""
+    tid = uuid.uuid4()
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "INSERT INTO backlot.task (id, production_id, entity_id, parent_task_id, task_type_id, title, status_id, created_by, updated_by, "
+                "start_date, due_date) SELECT :id, :p, :e, :pt, tt.id, :title, "
+                "(SELECT s.id FROM backlot.status s JOIN backlot.status_list sl ON sl.id = s.status_list_id "
+                "WHERE sl.code = 'task_default' AND s.code = 'waiting'), 'x', 'x', :sd, :dd FROM backlot.task_type tt WHERE tt.code = :tt"
+            ),
+            {"id": tid, "p": production_id, "e": entity, "pt": parent, "title": title, "tt": task_type,
+             "sd": cols.get("start_date"), "dd": cols.get("due_date")},
+        )  # fmt: skip
+    return tid
+
+
+def add_member(engine: Engine, production_id: uuid.UUID, actor: Actor, role: str) -> None:
+    """Make ``actor`` a member of the production (test set-up)."""
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO backlot.production_member (production_id, actor_kind, actor_ref, role, created_by) VALUES (:p, :k, :r, :role, 'x')"),
+            {"p": production_id, "k": actor.kind, "r": actor.ref, "role": role},
+        )

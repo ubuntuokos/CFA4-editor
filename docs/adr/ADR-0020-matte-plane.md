@@ -1,6 +1,6 @@
-# ADR-JAVASLAT – Matte-sík a C0 szerződésben (CFA4-GREENSCREEN-MATTING-INTEGRATION-001, Z1b)
+# ADR-0020 – Matte-sík a C0 szerződésben (CFA4-GREENSCREEN-MATTING-INTEGRATION-001, Z1b)
 
-**Dátum:** 2026-11-24 · **Állapot:** JAVASLAT, nem elfogadott; sorszámot a C0 gazdája ad az elfogadáskor ·
+**Dátum:** 2026-11-24 (javaslat) · 2026-12-11 (elfogadva) · **Állapot:** ELFOGADVA (István, 2026-12-11, „jóváhagyom, véglegesítsd”); a megvalósítás (Z1b/C2) a render F3 után indul ·
 **Terv:** [`CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1`](../plans/CFA4-GREENSCREEN-MATTING-INTEGRATION-001-0.1.md) 7. pont (Z1b), S3–S6 ·
 **Igazítva:** a C0 v0.1 szerződés- és job API specifikáció javaslat 4. pontjához (jóváhagyásra vár; a szöveg a tulajdonos projektfájljai között van, a jóváhagyás után kerül a repóba); eltérés esetén a jóváhagyott C0-spec az érvényes ·
 **Címzett:** a `cfa4-render-contracts` (C0) gazdája, [`CFA4-RENDER-INTEGRATION-PLAN-001`](../plans/CFA4-RENDER-INTEGRATION-PLAN-001.md) A2 és C0 ·
@@ -43,8 +43,8 @@ A `MaskRef` (bináris RLE) **változatlan marad**; a matte-sík és a maszk kül
 - Régi-projekt teszt: a meglévő projektek (matte nélkül) változatlanul megnyílnak, a golden változatlan.
 - `cargo xtask layers` zöld (a matte-típus a megfelelő rétegben van, nincs fordított függőség).
 
-## 5. Döntésre vár
+## 5. Döntés (elfogadva, 2026-12-11)
 
-A három nyitott kérdésre a C0 v0.1 specifikáció javaslata: (1) a matte-sík a v0 Frame ABI része, a típus a `cfa4-render-contracts` vékony crate-ben (újraexportál, amit a `cfa4-frame` már tartalmaz); (2) mindhárom elemtípus (`u8`/`u16`/`f32`) szerepel; (3) a matte-tár kulcsa a tartalom-hash, a módszer és a paraméter-hash az eredet-mezőben utazik, így a verziózott matte-ek (Z3) nem ütköznek. A döntés a tulajdonosé a C0-spec jóváhagyásakor (D2, D3).
+A három nyitott kérdést a C0-spec elfogadása eldöntötte, a szöveg tartalmilag változatlan: (1) a matte-sík a v0 Frame ABI része, a típus a `cfa4-render-contracts` vékony crate-ben (újraexportál, amit a `cfa4-frame` már tartalmaz); (2) `u8`, `u16` és `f32` is szerepel; (3) a matte-tár kulcsa a tartalom-hash, a módszer és a paraméter-hash az eredet-mezőben utazik, így a verziózott matte-ek (Z3) nem ütköznek.
 
 **Nem része:** AI-modellek, licenc, a Model Manager szerződése (külső tároló), a kulcsolók kódja.

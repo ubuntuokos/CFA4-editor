@@ -1,4 +1,4 @@
-"""Quick Clip F1 (CFA4-CFA3-CREATIVE-001 0.4 §2): the quick mode of the Qt GUI.
+"""Quick Clip F1 and F4 Fit-to-Clip (CFA4-CFA3-CREATIVE-001 0.4 §2, §5): the quick mode of the Qt GUI.
 
 The model tests need no Qt (they run in the plain Python job): a hostile ``quickClip.state`` reply
 gives an empty state, the clip swap keeps the pair's span, and ``--quick-clip`` files become the
@@ -17,12 +17,15 @@ import pytest
 from cfa4_qt.__main__ import main
 from cfa4_qt.quick_clip.model import (
     ASPECTS,
+    FIT_MODES,
     STEP_LABELS,
     TICKS_PER_SECOND,
     Clip,
     QuickState,
     clip_at,
+    fit_request,
     launch_request,
+    parse_narrations,
     parse_state,
     seconds_label,
     swap_moves,
@@ -136,6 +139,52 @@ def test_the_quick_clip_flag_is_a_launch_option(capsys: pytest.CaptureFixture[st
     assert "--quick-clip" in capsys.readouterr().out
 
 
+NARRATION: dict[str, Any] = {
+    "clip": 40,
+    "track": "A2",
+    "start": 0,
+    "duration": 3 * S,
+    "speechDuration": 3 * S,
+    "text": "Hello there. And more.",
+    "pace": 1.0,
+    "target": 20,
+    "targetDuration": 2 * S,
+}
+
+
+def test_narrations_are_read_and_hostile_entries_left_out() -> None:
+    ns = parse_narrations(
+        [
+            NARRATION,
+            {**NARRATION, "clip": 41, "start": -1, "target": None, "targetDuration": None},
+            {**NARRATION, "clip": "x"},
+            {**NARRATION, "pace": float("nan")},
+            {**NARRATION, "pace": True},
+            {**NARRATION, "duration": -3},
+            "rm -rf",
+            None,
+        ]
+    )
+    assert [n.clip for n in ns] == [41, 40]
+    assert not ns[1].fits, "3 s of speech does not fit a 2 s clip"
+    assert not ns[0].fits and ns[0].target is None
+    assert parse_narrations("x") == () and parse_narrations(None) == ()
+    assert parse_state(reply(narrations=[NARRATION])).narrations[0].text == "Hello there. And more."
+
+
+def test_fit_requests_never_carry_a_text_except_on_apply() -> None:
+    (n,) = parse_narrations([NARRATION])
+    assert list(FIT_MODES) == ["pace", "text", "video", "original"]
+    for mode in FIT_MODES:
+        assert fit_request(n, mode) == ("quickClip.fitToClip", {"clip": 40, "mode": mode, "target": 20})
+    assert fit_request(n, "pace", "sneaky") == ("quickClip.fitToClip", {"clip": 40, "mode": "pace", "target": 20})
+    assert fit_request(n, "text", "Hello there.") == (
+        "quickClip.fitToClip",
+        {"clip": 40, "mode": "text", "target": 20, "text": "Hello there."},
+    )
+    assert fit_request(n, "shout") is None
+
+
 # ----- the window (offscreen Qt) -----
 class FakeEngine:
     running = True
@@ -188,6 +237,9 @@ class FakeHost:
 
     def quit_from_quick_clip(self) -> None:
         self.calls.append("quit")
+
+    def play_tts_preview(self) -> None:
+        self.calls.append("playPreview")
 
 
 def last(host: FakeHost) -> Any:
@@ -315,4 +367,56 @@ def test_every_interactive_widget_has_a_quick_clip_automation_id(qt: Any) -> Non
     assert len(widgets) >= 10
     for x in widgets:
         assert x.objectName().startswith("quickClip."), (type(x).__name__, x.objectName())
+    w.close_for_quit()
+
+
+def test_the_audio_step_fits_a_narration_and_applies_a_suggestion_only_on_apply(qt: Any) -> None:
+    w, host = window(qt)
+    state = reply(narrations=[NARRATION], steps=[{"id": x, "enabled": x != "captions"} for x in STEP_LABELS])
+    host.engine.replies["quickClip.open"] = state
+    host.engine.replies["quickClip.state"] = state
+    w.enter()
+    assert w.narration.count() == 1 and w.fit_button.isEnabled()
+    assert w.suggestion.isHidden() and w.apply_button.isHidden()
+    # pace mode: one request, applied by the engine
+    host.engine.replies["quickClip.fitToClip"] = {"applied": True, "mode": "pace"}
+    w.fit_button.click()
+    assert last(host) == ("quickClip.fitToClip", {"clip": 40, "mode": "pace", "target": 20})
+    # text mode: a suggestion is shown, nothing is applied until Apply
+    w.fit_mode.setCurrentIndex(w.fit_mode.findData("text"))
+    host.engine.replies["quickClip.fitToClip"] = {
+        "applied": False,
+        "fits": True,
+        "suggestion": "Hello there.",
+        "speechDuration": S,
+    }
+    w.fit_button.click()
+    assert last(host) == ("quickClip.fitToClip", {"clip": 40, "mode": "text", "target": 20})
+    assert not w.suggestion.isHidden() and w.suggestion.toPlainText() == "Hello there."
+    sent = len(host.engine.sent)
+    # the user edits the suggestion, listens, then applies exactly what is in the box
+    w.suggestion.setPlainText("Hello there, friend.")
+    w.listen_button.click()
+    assert host.engine.sent[sent] == ("tts.preview", {"clip": 40, "text": "Hello there, friend."})
+    host.engine.replies["tts.preview"] = {"seconds": 1.0}
+    w.listen_button.click()
+    assert "playPreview" in host.calls
+    host.engine.replies["quickClip.fitToClip"] = {"applied": True, "mode": "text"}
+    w.apply_button.click()
+    assert ("quickClip.fitToClip", {"clip": 40, "mode": "text", "target": 20, "text": "Hello there, friend."}) in (
+        host.engine.sent
+    )
+    assert w.suggestion.isHidden()
+    w.close_for_quit()
+
+
+def test_add_narration_speaks_at_the_chosen_clip(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    w.add_narration_button.click()
+    assert all(c != "tts.create" for c, _p in host.engine.sent), "no text: nothing sent"
+    w.script.setPlainText("  Hello.  ")
+    w.clips.setCurrentRow(1)
+    w.add_narration_button.click()
+    assert last(host) == ("tts.create", {"text": "Hello.", "time": 2 * S})
     w.close_for_quit()

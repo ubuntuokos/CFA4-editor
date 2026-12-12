@@ -138,6 +138,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-color"
   },
   {
@@ -147,6 +151,10 @@
   {
    "from": "cfa4-ffmpeg",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-ffmpeg",
@@ -916,6 +924,16 @@
   {
    "crate": "cfa4-render",
    "fn": "render_graphic_tight",
+   "module": "graphic_clip.rs"
+  },
+  {
+   "crate": "cfa4-render",
+   "fn": "render_graphic_tight_with",
+   "module": "graphic_clip.rs"
+  },
+  {
+   "crate": "cfa4-render",
+   "fn": "render_graphic_with",
    "module": "graphic_clip.rs"
   },
   {
@@ -4656,6 +4674,13 @@
   {
    "class": "other",
    "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "crosscheck.rs",
+   "name": "FfmpegCrossCheck"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
    "kind": "enum",
    "module": "lib.rs",
    "name": "Error"
@@ -5505,6 +5530,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "MediaProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "Reveal"
   },
   {
@@ -6106,6 +6138,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "shared.rs",
+   "name": "Shared"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "studio.rs",
    "name": "LiveStudio"
   },
@@ -6570,6 +6609,13 @@
    "kind": "struct",
    "module": "gpufx.rs",
    "name": "SkinMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "trait",
+   "module": "graphic_clip.rs",
+   "name": "LayerMedia"
   },
   {
    "class": "other",
@@ -8285,6 +8331,11 @@
   {
    "from": "cfa4-cli/serve_graphics.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
+   "item": "EffectInstance",
    "to": "cfa4-project"
   },
   {
@@ -11514,6 +11565,11 @@
   },
   {
    "from": "cfa4-engine/project_tools.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/project_tools.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -11606,6 +11662,21 @@
    "from": "cfa4-engine/quick_clip.rs",
    "item": "ItemId",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_fit.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/recipes.rs",
@@ -11895,6 +11966,11 @@
   {
    "from": "cfa4-engine/sequence_tools.rs",
    "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
+   "item": "Shared",
    "to": "cfa4-project"
   },
   {
@@ -13178,6 +13254,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "loudness",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "reader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "crosscheck",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-ffmpeg/crosscheck.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-ffmpeg/lib.rs",
    "item": "BackendEntry",
    "to": "cfa4-media"
@@ -13236,6 +13337,11 @@
    "from": "cfa4-ffmpeg/lib.rs",
    "item": "set_backend_enabled",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-ffmpeg/lib.rs",
+   "item": "crosscheck",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-ffmpeg/lib.rs",
@@ -14564,6 +14670,11 @@
   },
   {
    "from": "cfa4-render/graphic_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
   },
@@ -14680,6 +14791,11 @@
   {
    "from": "cfa4-render/lib.rs",
    "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-render/lib.rs",
+   "item": "MediaKind",
    "to": "cfa4-media"
   },
   {

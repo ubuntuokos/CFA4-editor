@@ -5645,6 +5645,7 @@ export.summary	Low	nizka
 	DCP with DCP-o-matic…	DCP z DCP-o-matic…
 	DCP-o-matic film folder	Mapa filma DCP-o-matic
 	DCP-o-matic status is not known yet.	Stanje DCP-o-matic še ni znano.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic izdela ta DCP pri {dcp} fps in izpusti vsako drugo sličico; lastni DCP pogon CFA4 ohrani {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potreben prostor na disku: približno {size} (vmesni master in DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Šifriraj DCP (za predvajanje so potrebni KDM-ji)
 	Film name	Ime filma
@@ -5871,3 +5872,21 @@ export.summary	Low	nizka
 	Import EDL as Segments…	Uvozi EDL kot segmente…
 	Import Markers from CSV…	Uvozi označbe iz CSV…
 	Segments to Subclips	Segmenti v podposnetke
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Prilagodi tempo govora (0,85–1,15×)
+	Suggest a shorter text	Predlagaj krajše besedilo
+	Stretch the video	Raztegni video
+	Original timing	Izvirni časovni potek
+	What the narrator says	Kar pove pripovedovalec
+	Add Narration	Dodaj pripoved
+	Narration	Pripoved
+	Fit to Clip	Prilagodi posnetku
+	Listen	Poslušaj
+	Suggested text ({length}), fits. Check it, then Apply.	Predlagano besedilo ({length}) se prilega. Preglejte ga, nato Uporabi.
+	Even the shortest suggestion ({length}) is too long.	Tudi najkrajši predlog ({length}) je predolg.
+	Narration fitted to the clip.	Pripoved prilagojena posnetku.
+	Write what the narrator says first	Najprej napišite, kaj pove pripovedovalec
+	Fit Narration to Clip	Prilagodi pripoved posnetku
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se predvaja na kinodvoranskih zvočnikih: DCP-o-matic dobi miks za zvočnike.
+# F10-C19b: media layer
+	New Media Layer	Nova plast predstavnosti

@@ -9,10 +9,14 @@ ships is there; otherwise its item is greyed and the row's tooltip says why. Wit
   the DCP rows DCP-o-matic uses stay on: resolution, the Flat and Scope containers (DCP-o-matic
   2.18.51 has no 1.90 container), content kind and subtitles from the first caption track;
   Stereoscopic 3D (DCP-o-matic takes the eyes as two files: Tools ▸ Video Tools ▸ Publish),
-  immersive audio and the languages are CFA4's own export and are greyed;
+  immersive audio and the languages are CFA4's own export and are greyed; the Binaural stereo
+  (headphone) audio row is greyed too, and the request always asks for the speaker mix
+  (plan CFA4-DCPOMATIC-002 K1);
 - the Summary says that DCP-o-matic makes the DCP and how much disk space the intermediate master
   and the DCP need (``export.resolve``'s ``dcpomatic.space``); too little space, or a missing
-  DCP-o-matic, is the window's red problem line, so Export and Send to Queue stay off;
+  DCP-o-matic, is the window's red problem line, so Export and Send to Queue stay off; a 96, 100
+  or 120 fps export says that DCP-o-matic makes the DCP at half that rate (``dcpomatic.frameRate``,
+  plan CFA4-DCPOMATIC-002 K2);
 - the export goes to the queue like any other, with its progress and cancel (the engine renders
   the master, runs DCP-o-matic and removes the master).
 
@@ -28,7 +32,7 @@ from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import QComboBox, QFormLayout
 
 from ..i18n import tr
-from .dcpomatic_rows import DcpomaticRows, space_text, unavailable_reason
+from .dcpomatic_rows import DcpomaticRows, frame_rate_text, space_text, unavailable_reason
 
 if TYPE_CHECKING:
     from .export import ExportDialog
@@ -134,6 +138,11 @@ class ExportDcpomatic(QObject):
         self.engine.setEnabled(dcp)
         on = self.chosen()
         self.rows.set_shown(self.form, on)
+        # the headphone (binaural) mix is not for a cinema: greyed with DCP-o-matic (CFA4-DCPOMATIC-002 K1)
+        export_rows = getattr(d, "rows", None)  # built after this part; the window syncs again then
+        if export_rows is not None:
+            export_rows.binaural.setEnabled(not on)
+            export_rows.binaural.setToolTip(tr("A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.") if on else "")
         if dcp:
             for w in (d.dcp_stereo, d.dcp_immersive, d.dcp_language, d.dcp_subtitle_language, d.dcp_subtitle_font, d.dcp_subtitle_font_browse):
                 if on:
@@ -163,6 +172,12 @@ class ExportDcpomatic(QObject):
         p["dcpomatic"] = self.rows.params()
         p["dcpStereo"] = "off"
         p["dcpImmersive"] = "off"
+        # a cinema plays speakers: never the headphone (binaural) rendering (CFA4-DCPOMATIC-002 K1)
+        settings = p.get("settings")
+        settings = settings if isinstance(settings, dict) else p.setdefault("settings", {})
+        audio = settings.get("audio")
+        audio = audio if isinstance(audio, dict) else settings.setdefault("audio", {})
+        audio["binaural"] = None
         p.pop("dcpIabSource", None)
         p.pop("dcpIabFallback", None)
 
@@ -175,6 +190,9 @@ class ExportDcpomatic(QObject):
         space = space_text(info.get("space"))
         if space:
             line += ". " + space
+        rate = frame_rate_text(info.get("frameRate"))
+        if rate:
+            line += ". " + rate
         problem = ""
         if info.get("available") is False:
             problem = unavailable_reason(info)

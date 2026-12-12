@@ -260,7 +260,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
             let seq = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
             let t = seq.audio_tracks.iter_mut().find(|t| t.id == track).ok_or_else(|| bad(cmd, "the narration track was deleted"))?;
             let pos = t.items.partition_point(|x| x.start <= at);
-            t.items.insert(pos, it);
+            t.items.insert(pos, it.into());
             seq.check().map_err(EngineError::Other)?;
             pr.narrations.insert(item, narration);
             st.selection = vec![id];
@@ -305,7 +305,22 @@ fn needed_samples(duration: Tick, speed: f64, rate: u32) -> usize {
 }
 
 fn edit(s: &mut Session, p: &Value) -> Result<Value> {
-    let cmd = "tts.edit";
+    regenerate(s, "tts.edit", p, None)
+}
+
+/// The spoken length of `n` (synthesized once, then cached): what Quick Clip's Fit-to-Clip
+/// measures pace and text candidates with.
+pub(crate) fn speech_length(s: &Session, cmd: &str, n: &Narration) -> Result<Tick> {
+    n.check().map_err(|e| bad(cmd, e))?;
+    let audio = synthesize(s, cmd, n)?;
+    Ok(Tick::from_units(audio.samples.len() as i64, i64::from(audio.sample_rate.max(1))))
+}
+
+/// `tts.edit`, and with `duration` also a new clip length (Quick Clip's Fit-to-Clip): the clip
+/// keeps its start, takes `duration`, and the file is padded with silence to what it plays. One
+/// undo step; nothing changes when it fails (a longer clip that would overlap the next clip on
+/// its track fails the sequence check).
+pub(crate) fn regenerate(s: &mut Session, cmd: &str, p: &Value, duration: Option<Tick>) -> Result<Value> {
     let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
     let clip = target_clip(s, p).ok_or_else(|| bad(cmd, "select a narration clip (or pass `clip`)"))?;
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
@@ -313,7 +328,11 @@ fn edit(s: &mut Session, p: &Value) -> Result<Value> {
     if seq.audio_tracks.iter().any(|t| t.id == track && t.locked) {
         return Err(bad(cmd, "the clip's track is locked"));
     }
-    let (old_item, clip_dur, speed) = (it.item, it.duration, it.speed);
+    let (old_item, speed) = (it.item, it.speed);
+    let clip_dur = duration.unwrap_or(it.duration);
+    if clip_dur <= Tick::ZERO {
+        return Err(bad(cmd, "the clip length must be positive"));
+    }
     let base = s.project.narrations.get(&old_item).cloned().ok_or_else(|| bad(cmd, "the clip is not a narration"))?;
     let mut n = settings(cmd, p, Some(&base))?;
     let audio = synthesize(s, cmd, &n)?;
@@ -339,6 +358,7 @@ fn edit(s: &mut Session, p: &Value) -> Result<Value> {
             it.item = item;
             it.name = name;
             it.source_in = Tick::ZERO;
+            it.duration = clip_dur;
             seq.check().map_err(EngineError::Other)?;
             pr.narrations.insert(item, narration);
             Ok(())

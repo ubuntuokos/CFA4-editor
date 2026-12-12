@@ -107,7 +107,9 @@ echo "==> CFA4 $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   # Only the engine: the packages carry no egui editor (docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
-  features=cfa4-cli/gstreamer
+  # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
+  # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
+  features=cfa4-cli/gstreamer,cfa4-cli/whisper
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
@@ -118,6 +120,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   fi
   # the root helper of the Settings root page (ADR-0018)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
+  # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -134,6 +138,9 @@ fi
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
 install -Dm755 "$BIN/cfa4-cli" "$STAGE/usr/bin/cfa4-cli"
 strip "$STAGE/usr/bin/cfa4-cli" 2>/dev/null || true
+# next to cfa4-cli, where the engine looks for it: the only program that downloads a model (G19)
+install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
+strip "$STAGE/usr/bin/cfa4-fetch" 2>/dev/null || true
 # The Qt 6 GUI (ADR F8 phase 7): its Python package and the cfa4-qt launcher. In the .deb and the
 # tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0); the AppImage (below) and
 # the Flatpak (flatpak-bundle.sh) carry their own (stage-pyside6.py). The top-level i18n/

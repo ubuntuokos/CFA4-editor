@@ -1,4 +1,4 @@
-"""The quick mode's data, without Qt (Quick Clip F1, CFA4-CFA3-CREATIVE-001 0.4 §2).
+"""The quick mode's data, without Qt (Quick Clip F1 and F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §5).
 
 Everything shown in the quick-mode window comes from the engine's ``quickClip.state``; this module
 turns that reply into plain values (a malformed or hostile reply gives an empty state, never an
@@ -15,7 +15,7 @@ from typing import Any
 from ..i18n import N_
 
 TICKS_PER_SECOND = 254_016_000_000
-# the step list on the right, in order (the engine's quick_clip::STEPS); F2 and F4 enable the rest
+# the step list on the right, in order (the engine's quick_clip::STEPS); F2 enables Captions
 STEP_LABELS: dict[str, str] = {
     "trim": N_("Trim"),
     "captions": N_("Captions"),
@@ -23,6 +23,13 @@ STEP_LABELS: dict[str, str] = {
     "export": N_("Export"),
 }
 ASPECTS: tuple[str, ...] = ("9:16", "1:1", "4:5", "16:9")
+# the Fit-to-Clip modes (the engine's quick_clip_fit::MODES), the default first
+FIT_MODES: dict[str, str] = {
+    "pace": N_("Adjust speaking pace (0.85–1.15×)"),
+    "text": N_("Suggest a shorter text"),
+    "video": N_("Stretch the video"),
+    "original": N_("Original timing"),
+}
 DEFAULT_ZONE = "tiktok"
 # files the window takes from a drop or the Open dialog; anything else is left to the engine,
 # which says what it cannot read
@@ -53,6 +60,25 @@ class Clip:
 
 
 @dataclass(frozen=True)
+class Narration:
+    """One narration clip of the quick clip, with the video clip under its start."""
+
+    clip: int
+    start: int
+    duration: int
+    speech: int
+    text: str
+    pace: float
+    target: int | None
+    target_duration: int | None
+
+    @property
+    def fits(self) -> bool:
+        """Whether the speech ends inside the clip under it (no clip under it: unknown, False)."""
+        return self.target_duration is not None and self.speech <= self.target_duration
+
+
+@dataclass(frozen=True)
 class QuickState:
     """A ``quickClip.state`` reply."""
 
@@ -64,8 +90,9 @@ class QuickState:
     aspect: str | None = None
     duration: int = 0
     clips: tuple[Clip, ...] = ()
+    narrations: tuple[Narration, ...] = ()
     steps: tuple[tuple[str, bool], ...] = field(
-        default_factory=lambda: tuple((s, s in ("trim", "export")) for s in STEP_LABELS)
+        default_factory=lambda: tuple((s, s in ("trim", "audio", "export")) for s in STEP_LABELS)
     )
 
     def step_enabled(self, step: str) -> bool:
@@ -87,6 +114,7 @@ def parse_state(result: Any) -> QuickState:
         name = c.get("name")
         clips.append(Clip(clip, item, name if isinstance(name, str) else "", start, duration))
     clips.sort(key=lambda c: (c.start, c.clip))
+    narrations = parse_narrations(result.get("narrations"))
     steps: list[tuple[str, bool]] = []
     for s in _list(result.get("steps")):
         if isinstance(s, dict) and s.get("id") in STEP_LABELS:
@@ -103,8 +131,59 @@ def parse_state(result: Any) -> QuickState:
         aspect=aspect if isinstance(aspect, str) and aspect in ASPECTS else None,
         duration=max(_int(result.get("duration")) or 0, 0),
         clips=tuple(clips),
+        narrations=narrations,
         steps=tuple(steps) if steps else QuickState().steps,
     )
+
+
+def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    f = float(value)
+    return f if f == f and abs(f) != float("inf") else None
+
+
+def parse_narrations(value: Any) -> tuple[Narration, ...]:
+    """The ``narrations`` of a ``quickClip.state`` reply; malformed entries are left out."""
+    out: list[Narration] = []
+    for n in _list(value):
+        if not isinstance(n, dict):
+            continue
+        clip, start, duration, speech = (_int(n.get(k)) for k in ("clip", "start", "duration", "speechDuration"))
+        pace = _number(n.get("pace"))
+        if clip is None or start is None or duration is None or speech is None or pace is None:
+            continue
+        if duration < 0 or speech < 0:
+            continue
+        text = n.get("text")
+        target_duration = _int(n.get("targetDuration"))
+        out.append(
+            Narration(
+                clip,
+                start,
+                duration,
+                speech,
+                text if isinstance(text, str) else "",
+                pace,
+                _int(n.get("target")),
+                target_duration if target_duration is not None and target_duration >= 0 else None,
+            )
+        )
+    out.sort(key=lambda n: (n.start, n.clip))
+    return tuple(out)
+
+
+def fit_request(narration: Narration, mode: str, text: str | None = None) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.fitToClip`` request for ``narration`` in ``mode``; ``text`` only for the
+    text mode's Apply (the suggestion as the user confirmed it). None for an unknown mode."""
+    if mode not in FIT_MODES:
+        return None
+    params: dict[str, Any] = {"clip": narration.clip, "mode": mode}
+    if narration.target is not None:
+        params["target"] = narration.target
+    if mode == "text" and text is not None:
+        params["text"] = text
+    return "quickClip.fitToClip", params
 
 
 def seconds_label(ticks: int) -> str:

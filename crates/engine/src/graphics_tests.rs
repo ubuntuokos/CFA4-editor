@@ -689,3 +689,85 @@ fn align_to_frame_moves_selected_video_clips_by_position_only() {
     s.execute("edit.undo", json!({})).unwrap();
     assert!((pos(&s).0.y - 200.0).abs() < 1e-6, "one undo step per alignment");
 }
+
+/// A `w`×`h` 24-bit BMP of one BGR colour in `dir`.
+fn write_bmp(dir: &std::path::Path, name: &str, w: u32, h: u32, bgr: [u8; 3]) -> std::path::PathBuf {
+    let row = (w * 3).div_ceil(4) * 4;
+    let mut b = Vec::new();
+    b.extend(b"BM");
+    b.extend((54 + row * h).to_le_bytes());
+    b.extend([0u8; 4]);
+    b.extend(54u32.to_le_bytes());
+    b.extend(40u32.to_le_bytes());
+    b.extend((w as i32).to_le_bytes());
+    b.extend((h as i32).to_le_bytes());
+    b.extend(1u16.to_le_bytes());
+    b.extend(24u16.to_le_bytes());
+    b.extend([0u8; 24]);
+    for _ in 0..h {
+        for _ in 0..w {
+            b.extend(bgr);
+        }
+        b.resize(b.len() + (row - w * 3) as usize, 0);
+    }
+    let path = dir.join(name);
+    std::fs::write(&path, &b).unwrap();
+    path
+}
+
+/// F10-C19b: a picture from the project shown in a media layer of a graphic: added from the
+/// Project panel's selection, drawn in the program, kept by Remove Unused and in a saved project.
+#[test]
+fn a_media_layer_shows_a_project_picture_inside_the_graphic() {
+    let mut s = demo();
+    let dir = crate::media_test_util::tmp_dir("gfx-media");
+    let path = write_bmp(&dir, "green.bmp", 40, 20, [0, 255, 0]);
+    let r = s.execute("file.import", json!({"paths": [path.to_string_lossy()]})).unwrap();
+    let item = r["items"][0].as_u64().unwrap();
+    let r = s.execute("graphics.newText", json!({"text": "Title", "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    let green = |s: &mut Session| {
+        let img = s.render_program(0.25).unwrap();
+        img.px.chunks(4).filter(|p| p[1] > 0.9 && p[0] < 0.05 && p[2] < 0.05).count()
+    };
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let before = green(&mut s);
+    // nothing chosen in the Project panel and no item: an error, not a blank layer
+    s.state.project_selection.clear();
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip})).is_err());
+    s.state.project_selection = vec![cfa4_project::ItemId(item)];
+    let r = s.execute("graphics.newMedia", json!({"clip": clip, "position": [600, 400], "size": [800, 400]})).unwrap();
+    assert_eq!(r["clip"].as_u64(), Some(clip));
+    let layer = r["layer"].as_u64().unwrap();
+    let q = s.active_sequence().unwrap();
+    let it = q.find_item(ClipId(clip)).unwrap().1;
+    let e = &it.effects[layer_indices(&it.effects)[layer as usize]];
+    assert_eq!(cfa4_project::graphic::media_items(std::slice::from_ref(e)), vec![cfa4_project::ItemId(item)]);
+    // 800×400 at a quarter: about 200×100 green pixels (the edges are soft) on top of the frame
+    let after = green(&mut s);
+    assert!(after >= before + 18_000, "the picture is drawn: {before} → {after}");
+    // Fill/Fit/Stretch by name, the start and loop by their friendly names
+    s.execute("graphics.set", json!({"clip": clip, "layer": layer, "props": {"fit": "stretch", "mediaStart": 1.5, "mediaLoop": true}})).unwrap();
+    let q = s.active_sequence().unwrap();
+    let it = q.find_item(ClipId(clip)).unwrap().1;
+    let e = &it.effects[layer_indices(&it.effects)[layer as usize]];
+    assert_eq!(e.params["fit"].value, cfa4_project::ParamValue::Choice(2));
+    assert_eq!(e.params["media_loop"].value, cfa4_project::ParamValue::Bool(true));
+    // the picture is in use: Remove Unused keeps it
+    s.execute("edit.removeUnused", json!({})).ok();
+    assert!(s.project.item(cfa4_project::ItemId(item)).is_some(), "Remove Unused keeps the picture of a media layer");
+    // a sequence or a graphic cannot go inside a graphic (it could contain itself)
+    let seq = s.state.active_sequence.unwrap();
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip, "item": seq.0})).is_err());
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip, "item": 999_999})).is_err());
+    // without `clip` it makes a new graphic of its own
+    let r = s.execute("graphics.newMedia", json!({"item": item})).unwrap();
+    assert_ne!(r["clip"].as_u64(), Some(clip));
+    // saved and opened again, the layer still names its picture
+    let saved = dir.join("m.fcproj");
+    s.execute("file.saveAs", json!({"path": saved.to_string_lossy()})).unwrap();
+    let mut s2 = Session::default();
+    s2.execute("file.open", json!({"path": saved.to_string_lossy()})).unwrap();
+    assert_eq!(s2.project.items, s.project.items);
+    let _ = std::fs::remove_dir_all(&dir);
+}

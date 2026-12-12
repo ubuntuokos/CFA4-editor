@@ -7,8 +7,8 @@
 //! PMT on 0x1000, elementary streams from 0x100, no SDT).
 //!
 //! [`sdt_section`] builds the SDT section and [`sdt_packets`] splits it into 188-byte packets
-//! on PID 0x0011. Nothing here touches the muxer yet; it is wired in by the second slice of P2a
-//! ([`docs/plans/CFA4-SCE-001-P2A-PROFILE-SDT-2026-11-27.md`]).
+//! on PID 0x0011. The muxer takes them with [`crate::Muxer::with_params`] and writes the SDT
+//! itself (second slice of P2a, `docs/plans/CFA4-SCE-001-P2A-MUXER-WIRING-2026-11-28.md`).
 
 use crate::ts::crc32_mpeg;
 
@@ -64,6 +64,25 @@ pub struct TsParams {
     pub sdt: bool,
     /// version_number of the PAT, PMT and SDT (0-31).
     pub tables_version: u8,
+    /// Longest gap between two PCRs, ms (the muxer sends one at three quarters of it at the
+    /// latest when it is at a packet boundary, and breaks up longer waits with PCR-only packets).
+    pub pcr_period_ms: u32,
+    /// Longest gap between two PAT / PMT pairs, ms (they also go out before every video
+    /// random-access unit). The muxer keeps this at packet-boundary granularity.
+    pub psi_period_ms: u32,
+    /// Longest gap between two SDTs, ms (only with [`TsParams::sdt`]).
+    pub sdt_period_ms: u32,
+    /// Constant bit rate: the muxer runs its clock at the multiplex rate and fills every gap
+    /// with null packets (PID 0x1FFF). Content that does not fit is an error.
+    pub cbr: bool,
+    /// Keep the source PTS / DTS instead of adding [`crate::Muxer::DELAY`]. The source must then
+    /// start at least that late, so the PCR can lead the decode time.
+    pub preserve_timestamps: bool,
+    /// Put a `HEVC` registration descriptor on HEVC streams in the PMT.
+    pub hevc_registration: bool,
+    /// ISO 639-2 language of each elementary stream in order (`[0; 3]`: none), written as an
+    /// ISO 639 language descriptor. May be shorter than the stream list.
+    pub languages: Vec<[u8; 3]>,
 }
 
 impl Default for TsParams {
@@ -81,6 +100,13 @@ impl Default for TsParams {
             service_type: ServiceType::DigitalTelevision,
             sdt: false,
             tables_version: 0,
+            pcr_period_ms: 40,
+            psi_period_ms: 100,
+            sdt_period_ms: 1000,
+            cbr: false,
+            preserve_timestamps: false,
+            hevc_registration: false,
+            languages: Vec::new(),
         }
     }
 }
@@ -102,6 +128,12 @@ pub enum SiError {
     NamesTooLong(usize),
     #[error("the {what} contains a control character")]
     NameControl { what: &'static str },
+    #[error("the {what} period must be 1 to 60000 ms, not {ms}")]
+    Period { what: &'static str, ms: u32 },
+    #[error("a language code must be three lower-case ASCII letters, or none")]
+    Language,
+    #[error("{0} languages for {1} elementary streams")]
+    LanguageCount(usize, usize),
 }
 
 impl TsParams {
@@ -115,6 +147,17 @@ impl TsParams {
         }
         if self.tables_version > 31 {
             return Err(SiError::Version(self.tables_version));
+        }
+        for (what, ms) in [("PCR", self.pcr_period_ms), ("PSI", self.psi_period_ms), ("SDT", self.sdt_period_ms)] {
+            if !(1..=60_000).contains(&ms) {
+                return Err(SiError::Period { what, ms });
+            }
+        }
+        if self.languages.len() > streams {
+            return Err(SiError::LanguageCount(self.languages.len(), streams));
+        }
+        if self.languages.iter().any(|l| *l != [0; 3] && !l.iter().all(u8::is_ascii_lowercase)) {
+            return Err(SiError::Language);
         }
         let free = FIRST_FREE_PID..=LAST_FREE_PID;
         if !free.contains(&self.pmt_pid) {

@@ -12,7 +12,7 @@ time.
 
 | Module | What it does |
 |---|---|
-| `schema` | The version-1 types (`Recipe`, `Parameter`, `Step`, `Key`, `LicenseRecord`, `Provenance`). Unknown fields are rejected. |
+| `schema` | The types of schema 2 (`Recipe`, `Parameter`, `Step`, `Key`, `PathSpec`, `Compat`, `LicenseRecord`, `Provenance`); schema 1 files are still read. Unknown fields are rejected. |
 | `parse` | `parse_recipe(bytes)`: size, nesting depth, UTF-8, JSON, schema, then `validate`. `content_hash` is the SHA-256 of the canonical content without the id. |
 | `validate` | Ranges, key order, parameter references, licence (open list only, attribution where required), determinism. |
 | `registry` | Versions per id (`Draft` on import, `Superseded` when a newer version replaces an approved one), duplicate detection, approval transitions, search. A rejected import never changes the registry. |
@@ -37,7 +37,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
 | A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
-| Protected keyframes (J-1) | engine done, panel open | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel shows the refusal text, a confirm-and-retry dialog is still to do |
+| Protected keyframes (J-1) | done | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel asks ("Replace keyframes", No by default, automation id `recipes.confirmReplace`) and on Yes sends the same call again with `replace: true`, one undo step. The E1 approval gate (F4) is still separate |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
 
@@ -56,18 +56,32 @@ Open items registered with it:
 | Recipe transitions are clip keyframes, not `Transition` objects | by design | they appear as Motion/Opacity/Blur keyframes of the two clips, so they show no handle on the timeline edit point; the built-in transitions (`effects.applyTransition`) are unchanged |
 | Panel support (pick an edit point, bind from/to) | open | the Recipes panel binds `from` and `to` by the selected clips in slot order; an edit-point picker is not done |
 
+## Schema 2 (J-4, J-6)
+
+`schema_version: 2` adds optional parts; a version 1 recipe reads, serialises and hashes exactly as before, and
+a recipe that uses a version 2 part but says `schema_version: 1` is refused (`RECIPE_NEEDS_SCHEMA_2`).
+
+| Part | Meaning | Native result (`crates/motion/README.md`) |
+|---|---|---|
+| easing `sine`, `expo`, `circ`, `back`, `elastic`, `bounce` | a preset curve for the segment arriving at the key | the native preset of the key that leaves (`Sine`, `Expo`, `Circ`, `Overshoot`, `Elastic`, `Bounce`) |
+| `influence: [out, in]` on an `ease_in_out` key | how far the handles reach (0.01…1, default one third) | `out_influence` of the previous key, `in_influence` of this key |
+| properties `anchor_x`, `anchor_y` | the anchor point in pixels | `motion` effect, `anchor` (an axis the recipe leaves alone stays "auto") |
+| property `shutter_angle` | motion blur, 0…360° | `transform` effect, `shutter_angle`, with `shutter_override` switched on |
+| property `position_path` with `path: {points, ease}` | a curved path through 2–64 points | baked into position keys (`cfa4-motion`, 0.5 px tolerance); no `keys` |
+| `compat: {min_app_version, requires}` | the oldest CFA4 and the engine features the recipe needs (`schema::FEATURES`) | `recipe.search` lists `incompatible` (the reason, or null); `recipe.apply` and `recipe.applyTransition` refuse it |
+
 ## Registered items from the F1–F5 line-by-line check (J-1…J-12, decided 2026-12-07)
 
 Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate or in the recipe commands are listed here.
 
 | Item | Status | Reason / decision |
 |---|---|---|
-| J-1 `recipe.apply` replaces a parameter's whole keyframe list | open (F4) | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
+| J-1 `recipe.apply` replaces a parameter's whole keyframe list | done in the engine and the panel; F4 stays partly open for E1 | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
 | J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
-| J-3 `ApprovalStatus` exists twice | open | one small topic PR unifies it |
-| J-4 the schema is narrower than the F2 primitive list (no cubic Bézier, spline, bounce, elastic, back, custom easing, motion blur, anchor, path, mask) | open | schema v2; until then F2 is "partly" |
-| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | open | F5 open items |
-| J-6 F1 gaps: a compatibility field, archive-extraction checks | open | the archive check only if an archive import is ever built |
+| J-3 `ApprovalStatus` exists twice | done | one `ApprovalStatus` in `cfa4-approval`; the recipe-specific `usable()` is the `RecipeUse` trait (PR #373) |
+| J-4 the schema is narrower than the F2 primitive list | partly done, schema 2 | done: preset easings (sine, expo, circ, back, elastic, bounce), custom handles (`influence`), anchor, motion blur (`shutter_angle`), curved path (`position_path`). Open: an arbitrary four-point cubic Bézier (the native keyframe has influence handles only, a new handle model is a project-format change), spline and mask recipes (a mask recipe needs a mask-shape vocabulary in the schema), the 2.5D depth (J-8). See "Schema 2" below |
+| J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | done | `recipe.search` takes `origin`, `property`, `target` and `ids`, the free text reaches property and slot names, and the panel has the Show (all, favourites, recently used), Origin and Motion filters and a favourite button. Favourites and the 12 most recent recipes are the user's own lists in the Qt settings (`panels/recipes/favourites`, `panels/recipes/recent`), not part of a project |
+| J-6 F1 gaps: a compatibility field, archive-extraction checks | compatibility field done; archive check stays open | `compat` (`min_app_version`, `requires`) is checked on apply and shown in `recipe.search`; the archive-extraction check is built only if an archive import is ever built (decision 2026-12-07), there is none today |
 | J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
 | J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |
 | J-11 the preview is a curve, not a picture | accepted | F3/F5 "preview" is met in that sense; a rendered frame is a separate open item (see F5 items above) |

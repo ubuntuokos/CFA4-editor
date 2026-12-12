@@ -24,7 +24,7 @@ pub mod through;
 pub mod transcript;
 pub mod transitions;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use cfa4_project::{ClipId, ItemId, Sequence, Track, TrackId, TrackItem, Transition, TransitionAlign, TransitionId};
 use cfa4_time::{Tick, TimeRange};
@@ -95,7 +95,7 @@ pub enum TrimMode {
 pub fn split_track_at(track: &mut Track, t: Tick, ctx: &mut EditCtx<'_>, links: &mut HashMap<u64, u64>) -> Option<ClipId> {
     let idx = track.items.iter().position(|i| i.start < t && t < i.end())?;
     let left = &mut track.items[idx];
-    let mut right = left.clone();
+    let mut right: TrackItem = (**left).clone();
     let cut = t - left.start;
     left.duration = cut;
     let new_id = ClipId(ctx.alloc());
@@ -127,7 +127,7 @@ pub fn split_track_at(track: &mut Track, t: Tick, ctx: &mut EditCtx<'_>, links: 
             tr.from = Some(new_id);
         }
     }
-    track.items.insert(idx + 1, right);
+    track.items.insert(idx + 1, right.into());
     Some(new_id)
 }
 
@@ -178,10 +178,21 @@ pub fn track_range_empty(track: &Track, range: TimeRange) -> bool {
 
 /// Drop transitions whose clips no longer exist or are no longer adjacent to them.
 pub fn remove_orphan_transitions(track: &mut Track) {
-    let ids: HashMap<ClipId, (Tick, Tick)> = track.items.iter().map(|i| (i.id, (i.start, i.end()))).collect();
+    // Most tracks have no transitions: nothing to check, and no per-clip work. This runs on every
+    // overwrite/insert, so building a map of all clips here made N placements O(N²).
+    if track.transitions.is_empty() {
+        return;
+    }
+    // Only the clips the transitions name matter: look those up, instead of indexing every clip.
+    let mut wanted: HashSet<ClipId> = HashSet::new();
+    for tr in &track.transitions {
+        wanted.extend(tr.from);
+        wanted.extend(tr.to);
+    }
+    let present: HashSet<ClipId> = track.items.iter().map(|i| i.id).filter(|id| wanted.contains(id)).collect();
     track.transitions.retain(|tr| {
-        let from_ok = tr.from.is_none_or(|f| ids.contains_key(&f));
-        let to_ok = tr.to.is_none_or(|t| ids.contains_key(&t));
+        let from_ok = tr.from.is_none_or(|f| present.contains(&f));
+        let to_ok = tr.to.is_none_or(|t| present.contains(&t));
         from_ok && to_ok && (tr.from.is_some() || tr.to.is_some())
     });
 }
@@ -287,7 +298,7 @@ fn transitions_stay_within_clips(track: &mut Track, clip: ClipId, frame: Tick) {
 
 fn place(track: &mut Track, item: TrackItem) {
     let idx = track.items.partition_point(|i| i.start <= item.start);
-    track.items.insert(idx, item);
+    track.items.insert(idx, item.into());
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -560,7 +571,7 @@ pub fn close_gap(seq: &mut Sequence, track: TrackId, t: Tick) -> Result<()> {
 /// Move items by (track, time) offsets with overwrite (default drag) or insert (Cmd-drag) semantics.
 /// `moves`: (item, destination track, new start).
 pub fn move_items(seq: &mut Sequence, moves: &[(ClipId, TrackId, Tick)], insert_mode: bool, ctx: &mut EditCtx<'_>) -> Result<()> {
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = HashSet::new();
     for (clip, _, _) in moves {
         if !seen.insert(*clip) {
             return Err(EditError::Other(format!("clip {} is listed more than once in this move", clip.0)));

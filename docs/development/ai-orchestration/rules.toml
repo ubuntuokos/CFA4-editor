@@ -162,13 +162,26 @@ status = "active"
 claude_md = ["Python / Qt"]
 note = "The Python/Qt checks of the same CLAUDE.md bullet are part of the gates in CFA4-RULE-013."
 
+[[rule]]
+id = "CFA4-RULE-036"
+title = "One project, one plan file, registered in docs/plans/README.md"
+source = "AGENTS.md"
+anchor = "**R1.14b** Egy projektnek **egy tervfájlja** van"
+level = "ci"
+coverage = "partial"
+enforced_by = ["scripts/ci/check_plan_index.py", ".github/workflows/pr-check.yml"]
+scope = ["claude-code"]
+pi = []
+status = "active"
+note = "The check catches unregistered files, Markdown in project folders and a growing to-be-merged list; that a new project row was approved by the owner is checked by the gazda from the PR description."
+
 # ---------------------------------------------------------------- CLAUDE.md
 
 [[rule]]
 id = "CFA4-RULE-009"
 title = "Layering: nothing below L5 depends on the UI toolkit"
-source = "CLAUDE.md"
-anchor = "enforced by `cargo xtask layers`"
+source = "docs/rules/platform.md"
+anchor = "**Layering** (R5.9, [docs/architecture.md](../architecture.md) §1, `cargo xtask layers`)"
 level = "ci"
 coverage = "full"
 enforced_by = ["xtask/src/main.rs"]
@@ -180,24 +193,24 @@ claude_md = ["Layering"]
 [[rule]]
 id = "CFA4-RULE-010"
 title = "Exact time: Tick only, no f64 seconds in edit math"
-source = "CLAUDE.md"
+source = "docs/rules/platform.md"
 anchor = "Never use f64 seconds for edit math"
 level = "text"
 scope = ["claude-code"]
 pi = []
 status = "active"
-claude_md = ["Exact time"]
+claude_md = ["Layering, exact time, calendar time"]
 
 [[rule]]
 id = "CFA4-RULE-011"
 title = "Calendar time goes through chrono"
-source = "CLAUDE.md"
+source = "docs/rules/platform.md"
 anchor = "**Calendar time goes through `chrono`**"
 level = "text"
 scope = ["claude-code"]
 pi = []
 status = "active"
-claude_md = ["Calendar time goes through"]
+claude_md = ["Layering, exact time, calendar time"]
 
 [[rule]]
 id = "CFA4-RULE-012"

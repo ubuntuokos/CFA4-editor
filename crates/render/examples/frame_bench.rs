@@ -111,7 +111,7 @@ fn project(layers: &[Arc<VideoFrame>]) -> (Project, cfa4_project::ItemId, Source
         let mut clip = p.make_track_item(item, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, FPS.tick_of(2000)), FPS).expect("clip");
         clip.scale_to_frame = true;
         if let Some(t) = p.sequence_mut(seq).and_then(|s| s.video_tracks.get_mut(track)) {
-            t.items.push(clip);
+            t.items.push(clip.into());
         }
         map.0.insert(item, Arc::new(Still { info, frame: frame.clone() }));
     }

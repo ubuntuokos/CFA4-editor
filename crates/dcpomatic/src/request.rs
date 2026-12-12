@@ -186,6 +186,28 @@ impl Content {
 /// The frame rates DCP-o-matic offers for DCPs.
 pub const FRAME_RATES: &[u32] = &[24, 25, 30, 48, 50, 60];
 
+/// The DCP frame rate DCP-o-matic 2.18.51 picks for video at `source` frames per second when the
+/// request sets none (`Playlist::best_video_frame_rate` with one content): a rate of
+/// [`FRAME_RATES`] as it is, then each at half the source rate (every frame twice) or double it
+/// (every second frame dropped); the smallest error wins, the first one on a tie. So 96, 100 and
+/// 120 fps become 48, 50 and 60 (plan CFA4-DCPOMATIC-002 K2). A rate that is not a number gives 24.
+pub fn guessed_frame_rate(source: f64) -> u32 {
+    if !source.is_finite() || source <= 0.0 {
+        return 24;
+    }
+    let s = source as f32;
+    let same = FRAME_RATES.iter().map(|&r| (r as f32, r));
+    let skip_repeat = FRAME_RATES.iter().flat_map(|&r| [(r as f32 / 2.0, r), (r as f32 * 2.0, r)]);
+    let mut best: Option<(f32, u32)> = None;
+    for (candidate, dcp) in same.chain(skip_repeat) {
+        let error = (candidate - s).abs().min((candidate - s * 2.0).abs());
+        if best.is_none_or(|(e, _)| error < e) {
+            best = Some((error, dcp));
+        }
+    }
+    best.map(|(_, dcp)| dcp).unwrap_or(24)
+}
+
 /// A DCP to make.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

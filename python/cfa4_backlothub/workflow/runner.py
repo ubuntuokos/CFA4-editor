@@ -153,9 +153,11 @@ def transition(
     actor: Actor | None = None,
     channel: str = "api",
     command_id: str | None = None,
+    after: Callable[[Uow, dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Run transition ``code`` (or the one whose command is ``command_id``) on a subject. Errors are ``BacklotError``
-    subclasses; refusals are audited."""
+    subclasses; refusals are audited. ``after`` runs in the same transaction once the transition has succeeded (a comment that
+    travels with it, G2-05 section 5): if it raises, the transition is rolled back too."""
     adapter = ADAPTERS.get(kind)
     if adapter is None:
         raise InvalidInput(f"unsupported subject kind {kind!r}")
@@ -170,12 +172,14 @@ def transition(
             sp = conn.begin_nested()
             try:
                 result = _run(u, adapter, subject, code, comment, row_version, channel, command_id)
+                if after is not None:
+                    after(u, result)
                 sp.commit()
                 return result
             except _REJECTIONS as err:
                 sp.rollback()
                 u.audit(
-                    "workflow.transition", kind, subject_id, production_id=subject.production_id,
+                    "workflow.transition", kind, subject_id, production_id=subject.production_id, task_id=subject_id if kind == "task" else None,
                     change={**context, "reason": err.detail[:200]}, command_id=None, outcome=Outcome.REJECTED, reason_code=err.code,
                 )  # fmt: skip
                 refused = err
@@ -229,7 +233,8 @@ def _run(
     }  # fmt: skip
     if comment:
         change["comment"] = comment
-    u.audit("workflow.transition", subject.kind, subject.id, production_id=subject.production_id, change=change, command_id=tr.command)
+    u.audit("workflow.transition", subject.kind, subject.id, production_id=subject.production_id,
+            task_id=subject.id if subject.kind == "task" else None, change=change, command_id=tr.command)  # fmt: skip
     event = TransitionEvent(subject.kind, subject.id, subject.production_id, tr.code, str(subject.status_code), tr.to, row["code"], row["version"])
     for hook in AFTER_TRANSITION:
         hook(u, event)
