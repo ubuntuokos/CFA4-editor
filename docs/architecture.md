@@ -305,8 +305,14 @@ pub struct CommandSpec {
 - **Undo.** Edits go through `Session::edit(label, |project, state| …)` or
   `Session::edit_sequence(label, |seq, ctx, state| …)`. These clone the project, apply the closure,
   and on success push the old `Arc<Project>` with the label onto the undo stack (200 entries).
-  On error nothing changes. `edit.undo` and `edit.redo` swap snapshots. Thanks to structural sharing
-  a snapshot costs little.
+  On error nothing changes. `edit.undo` and `edit.redo` swap snapshots. A snapshot costs little
+  because the tracks of a sequence (`Sequence::{video,audio,submix}_tracks`) and the clips of a
+  track (`Track::items`) are `cfa4_project::Shared` values (an `Arc` with copy-on-write, serde
+  transparent): an edit copies only the track and the clips it changes through `&mut`, everything
+  else is shared with the previous snapshot. The undo history stays a stack of whole-project
+  snapshots, not deltas. Measured (release, 10 000 clips on one track): one edit 0.4 ms, about
+  44 KB per history entry (plan CFA4-UNDO-STRUCTURE-SHARING-001, S5/S7).
+  Keep in mind that any `&mut` access to a `Shared` value copies it if it is shared.
 - **Editor state** (`EditorState`: active sequence, playheads, selection, targeting, edit points…)
   is serde, so agents can read it with `state.inspect`.
 - **Events** (`ProjectChanged`, `Toast`, `OpenSequence`, `OpenSource`) are drained by frontends
