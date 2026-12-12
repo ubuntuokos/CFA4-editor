@@ -51,7 +51,11 @@ borrows the Program monitor (social safe zone on), and every edit is an existing
 is an ordinary sequence marked in its metadata (`quickClip.*`, [control-protocol.md](control-protocol.md)), so
 there is no own file format. F1 enables the Trim and Export steps; F4's Fit-to-Clip enables Audio (add a
 narration, then fit it to the clip under it: speaking pace 0.85–1.15×, a shorter text applied only after the user
-checks it, the video stretched, or the original timing; `quickClip.fitToClip`). Captions come with F2.
+checks it, the video stretched, or the original timing; `quickClip.fitToClip`). F2 enables Captions: Make Captions
+transcribes the quick clip's sound (after the speech model's licence and download, as Transcribe) and makes
+captions in a phone-readable style (white or yellow with an outline, or white on a dark box), sized so a full line
+fits and placed above every platform's covered bottom; the style can be changed later and a caption's text
+edited (`quickClip.captions`, `quickClip.captionStyle`, `captions.setText`).
 
 **OpenGL monitors (trial).** `CFA4_QT_MONITOR_GL=1 cfa4-qt` draws the Program and Source monitors' picture
 through OpenGL (a QOpenGLWidget: the frame goes up as a texture straight from the engine's shared memory

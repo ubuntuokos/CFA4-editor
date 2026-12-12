@@ -5887,3 +5887,13 @@ export.summary	Low	thấp
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP phát trên loa rạp chiếu phim: DCP-o-matic nhận bản mix cho loa.
 # F10-C19b: media layer
 	New Media Layer	Lớp phương tiện mới
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Trắng, có viền
+	White on a dark box	Trắng trên nền tối
+	Yellow, outlined	Vàng, có viền
+	Make Captions	Tạo phụ đề
+	Transcribing…	Đang chép lời…
+	{count} captions	{count} phụ đề
+	No captions yet	Chưa có phụ đề
+	Make Quick Clip Captions	Tạo phụ đề cho clip nhanh
+	Quick Clip Caption Style	Kiểu phụ đề của clip nhanh

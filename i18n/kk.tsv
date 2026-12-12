@@ -5889,3 +5889,13 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Ақ, контурлы
+	White on a dark box	Қараңғы аядағы ақ
+	Yellow, outlined	Сары, контурлы
+	Make Captions	Субтитрлер жасау
+	Transcribing…	Транскрипциялануда…
+	{count} captions	Субтитрлер: {count}
+	No captions yet	Әзірге субтитр жоқ
+	Make Quick Clip Captions	Жылдам клип субтитрлерін жасау
+	Quick Clip Caption Style	Жылдам клип субтитрлерінің стилі

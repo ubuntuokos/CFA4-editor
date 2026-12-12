@@ -5890,3 +5890,13 @@ export.summary	Low	დაბალი
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP კინოთეატრის დინამიკებზე ჟღერს: DCP-o-matic იღებს დინამიკების მიქსს.
 # F10-C19b: media layer
 	New Media Layer	ახალი მედიაშრე
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	თეთრი, კონტურით
+	White on a dark box	თეთრი მუქ ფონზე
+	Yellow, outlined	ყვითელი, კონტურით
+	Make Captions	სუბტიტრების შექმნა
+	Transcribing…	ტრანსკრიბირება…
+	{count} captions	სუბტიტრები: {count}
+	No captions yet	სუბტიტრები ჯერ არ არის
+	Make Quick Clip Captions	სწრაფი კლიპის სუბტიტრების შექმნა
+	Quick Clip Caption Style	სწრაფი კლიპის სუბტიტრების სტილი

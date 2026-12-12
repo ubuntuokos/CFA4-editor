@@ -5886,3 +5886,13 @@ export.summary	Low	低
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
 # F10-C19b: media layer
 	New Media Layer	新增媒體圖層
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白色，描邊
+	White on a dark box	深色底框上的白色
+	Yellow, outlined	黃色，描邊
+	Make Captions	建立字幕
+	Transcribing…	正在轉錄…
+	{count} captions	{count} 則字幕
+	No captions yet	尚無字幕
+	Make Quick Clip Captions	建立快速剪輯字幕
+	Quick Clip Caption Style	快速剪輯字幕樣式

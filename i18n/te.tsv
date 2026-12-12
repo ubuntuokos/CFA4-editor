@@ -5891,3 +5891,13 @@ export.summary	Low	తక్కువ
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
 # F10-C19b: media layer
 	New Media Layer	కొత్త మీడియా లేయర్
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	తెలుపు, అంచుతో
+	White on a dark box	ముదురు పెట్టెపై తెలుపు
+	Yellow, outlined	పసుపు, అంచుతో
+	Make Captions	క్యాప్షన్‌లు సృష్టించు
+	Transcribing…	ట్రాన్స్‌క్రైబ్ చేస్తోంది…
+	{count} captions	క్యాప్షన్‌లు: {count}
+	No captions yet	ఇంకా క్యాప్షన్‌లు లేవు
+	Make Quick Clip Captions	త్వరిత క్లిప్ క్యాప్షన్‌లు సృష్టించు
+	Quick Clip Caption Style	త్వరిత క్లిప్ క్యాప్షన్ శైలి

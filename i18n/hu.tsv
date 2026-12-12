@@ -6116,3 +6116,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Fehér, körvonalas
+	White on a dark box	Fehér, sötét dobozon
+	Yellow, outlined	Sárga, körvonalas
+	Make Captions	Feliratok készítése
+	Transcribing…	Átírás…
+	{count} captions	{count} felirat
+	No captions yet	Még nincs felirat
+	Make Quick Clip Captions	Gyors klip feliratainak készítése
+	Quick Clip Caption Style	Gyors klip feliratstílusa

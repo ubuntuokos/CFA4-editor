@@ -5890,3 +5890,13 @@ export.summary	Low	ниско
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се възпроизвежда през кино тонколони: DCP-o-matic получава микса за тонколони.
 # F10-C19b: media layer
 	New Media Layer	Нов медиен слой
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Бяло, с контур
+	White on a dark box	Бяло върху тъмно поле
+	Yellow, outlined	Жълто, с контур
+	Make Captions	Създаване на субтитри
+	Transcribing…	Транскрибиране…
+	{count} captions	Субтитри: {count}
+	No captions yet	Все още няма субтитри
+	Make Quick Clip Captions	Създаване на субтитри за бърз клип
+	Quick Clip Caption Style	Стил на субтитрите на бързия клип

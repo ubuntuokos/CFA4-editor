@@ -5892,3 +5892,13 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP est diffusé sur des enceintes de cinéma : DCP-o-matic reçoit le mixage pour enceintes.
 # F10-C19b: media layer
 	New Media Layer	Nouveau calque de média
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Blanc, avec contour
+	White on a dark box	Blanc sur fond sombre
+	Yellow, outlined	Jaune, avec contour
+	Make Captions	Créer les sous-titres
+	Transcribing…	Transcription…
+	{count} captions	Sous-titres : {count}
+	No captions yet	Pas encore de sous-titres
+	Make Quick Clip Captions	Créer les sous-titres du clip rapide
+	Quick Clip Caption Style	Style des sous-titres du clip rapide

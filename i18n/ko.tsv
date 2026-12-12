@@ -5881,3 +5881,13 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP는 극장 스피커로 재생됩니다. DCP-o-matic에는 스피커용 믹스가 전달됩니다.
 # F10-C19b: media layer
 	New Media Layer	새 미디어 레이어
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	흰색, 윤곽선
+	White on a dark box	어두운 상자 위 흰색
+	Yellow, outlined	노란색, 윤곽선
+	Make Captions	자막 만들기
+	Transcribing…	기록하는 중…
+	{count} captions	자막 {count}개
+	No captions yet	아직 자막이 없습니다
+	Make Quick Clip Captions	빠른 클립 자막 만들기
+	Quick Clip Caption Style	빠른 클립 자막 스타일

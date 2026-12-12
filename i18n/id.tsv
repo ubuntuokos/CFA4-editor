@@ -5895,3 +5895,13 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP diputar pada speaker bioskop: DCP-o-matic menerima mix speaker.
 # F10-C19b: media layer
 	New Media Layer	Lapisan Media Baru
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Putih, bergaris tepi
+	White on a dark box	Putih di atas kotak gelap
+	Yellow, outlined	Kuning, bergaris tepi
+	Make Captions	Buat takarir
+	Transcribing…	Mentranskripsikan…
+	{count} captions	{count} takarir
+	No captions yet	Belum ada takarir
+	Make Quick Clip Captions	Buat takarir klip cepat
+	Quick Clip Caption Style	Gaya takarir klip cepat

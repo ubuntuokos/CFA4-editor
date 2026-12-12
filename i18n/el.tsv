@@ -5889,3 +5889,13 @@ export.summary	Low	χαμηλή
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.
 # F10-C19b: media layer
 	New Media Layer	Νέο επίπεδο πολυμέσων
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Λευκό, με περίγραμμα
+	White on a dark box	Λευκό σε σκούρο πλαίσιο
+	Yellow, outlined	Κίτρινο, με περίγραμμα
+	Make Captions	Δημιουργία υποτίτλων
+	Transcribing…	Απομαγνητοφώνηση…
+	{count} captions	Υπότιτλοι: {count}
+	No captions yet	Δεν υπάρχουν ακόμη υπότιτλοι
+	Make Quick Clip Captions	Δημιουργία υποτίτλων γρήγορου κλιπ
+	Quick Clip Caption Style	Στυλ υποτίτλων γρήγορου κλιπ

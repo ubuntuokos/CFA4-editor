@@ -5887,3 +5887,13 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP jest odtwarzany przez głośniki kinowe: DCP-o-matic otrzymuje miks głośnikowy.
 # F10-C19b: media layer
 	New Media Layer	Nowa warstwa multimediów
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Białe z obrysem
+	White on a dark box	Białe na ciemnym tle
+	Yellow, outlined	Żółte z obrysem
+	Make Captions	Utwórz napisy
+	Transcribing…	Transkrypcja…
+	{count} captions	Napisy: {count}
+	No captions yet	Brak napisów
+	Make Quick Clip Captions	Utwórz napisy szybkiego klipu
+	Quick Clip Caption Style	Styl napisów szybkiego klipu

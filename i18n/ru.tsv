@@ -5870,3 +5870,13 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
 # F10-C19b: media layer
 	New Media Layer	Новый медиаслой
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Белый, с обводкой
+	White on a dark box	Белый на тёмной плашке
+	Yellow, outlined	Жёлтый, с обводкой
+	Make Captions	Создать субтитры
+	Transcribing…	Расшифровка…
+	{count} captions	Субтитров: {count}
+	No captions yet	Субтитров пока нет
+	Make Quick Clip Captions	Создать субтитры быстрого клипа
+	Quick Clip Caption Style	Стиль субтитров быстрого клипа

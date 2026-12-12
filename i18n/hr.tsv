@@ -5889,3 +5889,13 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reproducira na kino zvučnicima: DCP-o-matic dobiva miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi medijski sloj
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Bijelo, s obrubom
+	White on a dark box	Bijelo na tamnom okviru
+	Yellow, outlined	Žuto, s obrubom
+	Make Captions	Izradi titlove
+	Transcribing…	Transkribiranje…
+	{count} captions	Titlova: {count}
+	No captions yet	Još nema titlova
+	Make Quick Clip Captions	Izradi titlove brzog isječka
+	Quick Clip Caption Style	Stil titlova brzog isječka

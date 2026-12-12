@@ -5888,3 +5888,13 @@ export.summary	Low	düşük
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
 # F10-C19b: media layer
 	New Media Layer	Yeni Medya Katmanı
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Beyaz, dış çizgili
+	White on a dark box	Koyu kutu üzerinde beyaz
+	Yellow, outlined	Sarı, dış çizgili
+	Make Captions	Altyazı oluştur
+	Transcribing…	Yazıya dökülüyor…
+	{count} captions	Altyazı: {count}
+	No captions yet	Henüz altyazı yok
+	Make Quick Clip Captions	Hızlı klip altyazılarını oluştur
+	Quick Clip Caption Style	Hızlı klip altyazı stili

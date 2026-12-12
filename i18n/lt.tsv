@@ -5890,3 +5890,13 @@ export.summary	Low	žema
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
 # F10-C19b: media layer
 	New Media Layer	Naujas medijos sluoksnis
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Balta, su kontūru
+	White on a dark box	Balta ant tamsaus fono
+	Yellow, outlined	Geltona, su kontūru
+	Make Captions	Kurti subtitrus
+	Transcribing…	Transkribuojama…
+	{count} captions	Subtitrų: {count}
+	No captions yet	Subtitrų dar nėra
+	Make Quick Clip Captions	Kurti greitojo klipo subtitrus
+	Quick Clip Caption Style	Greitojo klipo subtitrų stilius
