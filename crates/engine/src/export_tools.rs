@@ -340,6 +340,12 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
+    if let Some(v) = p.get("hlsSegmentSeconds") {
+        settings.hls_segment_seconds = match v {
+            Value::Null => None,
+            other => Some(other.as_u64().and_then(|n| u32::try_from(n).ok()).ok_or_else(|| bad(cmd, "hlsSegmentSeconds: whole seconds, 1 to 30"))?),
+        };
+    }
     if let Some(v) = str_p(p, "proresProfile") {
         settings.prores_profile = v.to_string();
     }

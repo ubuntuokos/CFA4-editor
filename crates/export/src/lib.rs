@@ -731,6 +731,10 @@ pub struct ExportSettings {
     /// HLS only: also write a DASH manifest (`<stem>.mpd`, see [`dash_files`]) over the same CMAF
     /// segments, so the export plays in DASH players too. Off by default.
     pub dash_manifest: bool,
+    /// HLS only: the target segment length in seconds, 1 to 30. `None` is [`HLS_SEGMENT_SECONDS`].
+    /// The keyframe distance is cut down to fit it, so every segment starts on a keyframe and has
+    /// the target length (the last one may be shorter).
+    pub hls_segment_seconds: Option<u32>,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -1034,6 +1038,7 @@ impl Default for ExportSettings {
             metadata: ExportMetadata::default(),
             chapters: true,
             dash_manifest: false,
+            hls_segment_seconds: None,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1065,6 +1070,11 @@ impl ExportSettings {
         }
         if let Some((width, height)) = self.frame_size {
             cfa4_project::validate_frame_size(width, height).map_err(ExportError::Unsupported)?;
+        }
+        if let Some(seconds) = self.hls_segment_seconds
+            && !(1..=30).contains(&seconds)
+        {
+            return Err(ExportError::Unsupported(format!("the HLS segment length is 1 to 30 seconds, not {seconds}")));
         }
         if self.format == Format::DpxSequence && !matches!(self.dpx_bit_depth, 10 | 12 | 16) {
             return Err(ExportError::Unsupported(format!("DPX has 10, 12 or 16 bits per component, not {}", self.dpx_bit_depth)));
