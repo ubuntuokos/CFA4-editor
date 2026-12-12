@@ -90,6 +90,7 @@ pub struct RestrictedSpec {
 pub const RESTRICTED: &[RestrictedSpec] = &[
     RestrictedSpec { encoder: "libx264", purpose: "H.264 software encoding (x264)" },
     RestrictedSpec { encoder: "libx265", purpose: "HEVC software encoding (x265)" },
+    RestrictedSpec { encoder: "libvvenc", purpose: "H.266/VVC software encoding (VVenC)" },
 ];
 
 /// Name of the package that brings the [`RESTRICTED`] components (Ubuntu model).
@@ -482,7 +483,7 @@ mod tests {
     #[test]
     fn restricted_list_is_the_ubuntu_model() {
         let names: Vec<_> = RESTRICTED.iter().map(|r| r.encoder).collect();
-        assert_eq!(names, ["libx264", "libx265"]);
+        assert_eq!(names, ["libx264", "libx265", "libvvenc"]);
         assert_eq!(RESTRICTED_PACKAGE, "cfa4-restricted-extras");
     }
 
