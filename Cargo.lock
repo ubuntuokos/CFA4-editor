@@ -1505,6 +1505,7 @@ dependencies = [
  "cfa4-gstreamer",
  "cfa4-hrtf",
  "cfa4-media",
+ "cfa4-media-ops",
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-obs",
@@ -2397,6 +2398,16 @@ dependencies = [
  "rayon",
  "roxmltree",
  "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-media-ops"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 

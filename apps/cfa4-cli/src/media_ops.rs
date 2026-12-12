@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! `cfa4-cli media-ops`: the allow-listed ffmpeg-skill operations (CFA4-FFMPEG-SKILL-PLAN-001).
+//!
+//! Exit code: 0 done, 1 failed, 2 rejected (nothing ran). Phase F1 has `list`, `doctor` and `plan`;
+//! `run` validates the request and then says it cannot execute yet (the runner is phase F2).
+
+use cfa4_media_ops::catalog::{Kind, OPERATIONS, Output};
+use cfa4_media_ops::plan;
+use cfa4_media_ops::request::Request;
+use cfa4_media_ops::runtime::{self, Runtime};
+use serde_json::{Value, json};
+
+use crate::args::Args;
+
+const USAGE: &str = "media-ops list | doctor | plan '<request json>' | run '<request json>'";
+
+fn runtime() -> Runtime {
+    Runtime::discover(cfa4_ffmpeg::MIN_VERSION)
+}
+
+fn kind_text(k: &Kind) -> Value {
+    match k {
+        Kind::Flag => json!("flag"),
+        Kind::Int { min, max } => json!({"integer": [min, max]}),
+        Kind::Num { min, max } => json!({"number": [min, max]}),
+        Kind::Choice(list) => json!({"oneOf": list}),
+        Kind::Time => json!("time"),
+        Kind::Segments => json!("segments"),
+        Kind::Tiles => json!("COLSxROWS"),
+        Kind::OutFile { exts } => json!({"newFile": exts}),
+    }
+}
+
+fn list() -> Value {
+    let ops: Vec<Value> = OPERATIONS
+        .iter()
+        .map(|o| {
+            let output = match o.output {
+                Output::None => json!("none"),
+                Output::Required => json!("required"),
+                Output::RequiredUnless(k) => json!({"requiredUnless": k}),
+            };
+            let params: Vec<Value> = o.params.iter().map(|p| json!({"key": p.key, "flag": p.flag, "type": kind_text(&p.kind)})).collect();
+            json!({"operation": o.name, "role": o.role, "inputs": [o.min_inputs, o.max_inputs], "output": output, "outputExtensions": o.out_exts, "params": params, "note": o.note})
+        })
+        .collect();
+    json!({"pin": {"version": runtime::PINNED_VERSION, "commit": runtime::PINNED_COMMIT}, "operations": ops})
+}
+
+/// A fresh name part for staging files: the process id and the clock, in hex.
+fn nonce() -> String {
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
+    format!("{:x}{:x}", std::process::id(), nanos)
+}
+
+fn rejected(e: &cfa4_media_ops::Reject) -> ! {
+    let v = json!({"status": "rejected", "error": {"kind": e.kind(), "message": e.to_string()}});
+    println!("{}", serde_json::to_string_pretty(&v).unwrap_or_default());
+    std::process::exit(2)
+}
+
+pub fn run(a: &Args) {
+    let print = |v: &Value| println!("{}", serde_json::to_string_pretty(v).unwrap_or_default());
+    match a.pos(1) {
+        Some("list") => print(&list()),
+        Some("doctor") => {
+            let d = runtime::doctor(&runtime());
+            print(&serde_json::to_value(&d).unwrap_or_default());
+            if !d.ok {
+                std::process::exit(1);
+            }
+        }
+        Some(sub @ ("plan" | "run")) => {
+            let Some(text) = a.pos(2) else { crate::usage(USAGE) };
+            let built = Request::parse(text).and_then(|req| plan::build(&req, &runtime(), &nonce()));
+            let p = match built {
+                Ok(p) => p,
+                Err(e) => rejected(&e),
+            };
+            if sub == "plan" {
+                print(&json!({"status": "planned", "plan": p}));
+            } else {
+                print(
+                    &json!({"status": "failed", "error": {"kind": "not_available", "message": "running an operation is phase F2 of CFA4-FFMPEG-SKILL-PLAN-001; `plan` shows what would run"}, "plan": p}),
+                );
+                std::process::exit(1);
+            }
+        }
+        _ => crate::usage(USAGE),
+    }
+}
