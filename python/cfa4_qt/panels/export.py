@@ -413,7 +413,14 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters = QCheckBox(tr("Chapter menu"), self)
         self.dvd_menu_chapters.setObjectName("export.dvdMenuChapters")
         self.dvd_menu_chapters.setChecked(True)
-        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters):
+        # DVD-Video only: the sequence's caption track as a switchable subtitle stream
+        self.dvd_subtitles = QCheckBox(tr("DVD subtitles"), self)
+        self.dvd_subtitles.setObjectName("export.dvdSubtitles")
+        self.dvd_subtitle_language = QLineEdit(self)
+        self.dvd_subtitle_language.setObjectName("export.dvdSubtitleLanguage")
+        self.dvd_subtitle_language.setPlaceholderText(tr("Subtitle language (en)"))
+        self.dvd_subtitle_language.setMaxLength(2)
+        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
@@ -695,6 +702,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu)
         f.addRow("", self.dvd_menu_title)
         f.addRow("", self.dvd_menu_chapters)
+        f.addRow("", self.dvd_subtitles)
+        f.addRow("", self.dvd_subtitle_language)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
@@ -938,6 +947,8 @@ class ExportDialog(QDialog):
         self.dvd_menu.toggled.connect(self._container_changed)
         self.dvd_menu_title.textChanged.connect(self._changed)
         self.dvd_menu_chapters.toggled.connect(self._changed)
+        self.dvd_subtitles.toggled.connect(self._container_changed)
+        self.dvd_subtitle_language.textChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -1208,6 +1219,8 @@ class ExportDialog(QDialog):
         menu = menu if isinstance(menu, dict) else {}
         self.dvd_menu_title.setText(str(menu.get("title") or ""))
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
+        self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
+        self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
@@ -1314,6 +1327,8 @@ class ExportDialog(QDialog):
         self.dvd_menu.setEnabled(dvd)
         self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_subtitles.setEnabled(dvd)
+        self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1579,6 +1594,8 @@ class ExportDialog(QDialog):
         self.dvd_menu.setEnabled(dvd)
         self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_subtitles.setEnabled(dvd)
+        self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1688,6 +1705,10 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_subtitles.isEnabled():
+            p["dvdSubtitles"] = self.dvd_subtitles.isChecked()
+            if self.dvd_subtitles.isChecked() and self.dvd_subtitle_language.text().strip():
+                p["dvdSubtitleLanguage"] = self.dvd_subtitle_language.text().strip().lower()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()

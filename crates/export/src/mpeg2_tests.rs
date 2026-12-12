@@ -849,3 +849,83 @@ fn the_blu_ray_preset_is_inside_the_bd_profile() {
     assert_eq!(fmt, cfa4_bluray::VideoFormat::P1080);
     assert!(cfa4_bluray::profile::allowed_rates(fmt).contains(&rate));
 }
+
+/// The project with a caption track: a cue at 0.2-0.6 s and one at 0.8-0.95 s.
+fn project_with_cues() -> (Arc<Project>, ItemId, SourceMap) {
+    let (p, seq, m) = project();
+    let mut p = Arc::unwrap_or_clone(p);
+    let r = FrameRate::new(25, 1);
+    let tid = cfa4_project::TrackId(p.alloc_id());
+    let mut ct = cfa4_project::CaptionTrack::new(tid, "Feliratok".into(), cfa4_project::CaptionFormat::Subtitle);
+    for (from, to, text) in [(5, 15, "Hello world"), (20, 24, "Second line\nof text")] {
+        let id = cfa4_project::ClipId(p.alloc_id());
+        ct.captions.push(cfa4_project::Caption {
+            id,
+            start: r.tick_of(from),
+            duration: r.tick_of(to - from),
+            text: text.into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+        });
+    }
+    p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
+    (Arc::new(p), seq, m)
+}
+
+/// CFA4-DVD-MENU-001 chapter 7 (D2): the caption track becomes a switchable DVD subtitle stream.
+#[test]
+fn a_dvd_with_subtitles_carries_a_subpicture_stream_the_ifo_names_and_ffprobe_reads() {
+    let (p, seq, m) = project_with_cues();
+    let dir = tmp("disc-subs");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings { dvd_subtitles: true, dvd_subtitle_language: "en".into(), ..dvd_settings(&dir) };
+    s.validate().unwrap();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let video_ts = Path::new(&dir).join("VIDEO_TS");
+    let ifo = std::fs::read(video_ts.join("VTS_01_0.IFO")).unwrap();
+    assert_eq!(u16::from_be_bytes([ifo[0x254], ifo[0x255]]), 1, "one subpicture stream");
+    assert_eq!(&ifo[0x256..0x25C], &[1, 0, b'e', b'n', 0, 1]);
+    // the navigation packs: some VOBU names a subpicture unit, and the unused streams say none
+    let vob = std::fs::read(video_ts.join("VTS_01_1.VOB")).unwrap();
+    let be32 = |s: &[u8], at: usize| u32::from_be_bytes([s[at], s[at + 1], s[at + 2], s[at + 3]]);
+    let (mut named, mut navs) = (0, 0);
+    for s in vob.chunks(2048) {
+        if s[0x26..0x2C] == [0, 0, 1, 0xBF, 3, 0xD4] {
+            navs += 1;
+            let w = be32(s, 0x5A9);
+            named += usize::from(w != 0x3FFF_FFFF);
+            assert_eq!(be32(s, 0x5AD), 0x3FFF_FFFF, "no second stream");
+        }
+    }
+    assert!(navs >= 2 && named >= 1, "{named} of {navs} VOBUs name a subpicture unit");
+    // ffprobe: a dvd_subtitle stream with the two cues as packets
+    let out = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "s", "-show_entries", "stream=codec_name:packet=pts_time", "-of", "csv=p=0"])
+        .arg(video_ts.join("VTS_01_1.VOB"))
+        .output();
+    let Ok(out) = out else { return };
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+    assert!(text.contains("dvd_subtitle"), "{text}");
+    let packets = text.lines().filter(|l| l.parse::<f64>().is_ok()).count();
+    assert_eq!(packets, 2, "{text}");
+}
+
+#[test]
+fn dvd_subtitles_are_off_by_default_and_need_the_dvd_container_and_a_caption_track() {
+    let (p, seq, m) = project();
+    let dir = tmp("disc-nosubs");
+    let _ = std::fs::remove_dir_all(&dir);
+    let plain = dvd_settings(&dir);
+    assert!(!plain.dvd_subtitles);
+    // without a caption track the export refuses
+    let s = ExportSettings { dvd_subtitles: true, ..dvd_settings(&dir) };
+    s.validate().unwrap();
+    assert!(matches!(export(&p, seq, &s, &m, &Progress::default()), Err(e) if e.to_string().contains("no caption track")));
+    // another container, a bad language
+    let other = ExportSettings { dvd_subtitles: true, mpeg2_container: "ps".into(), ..dvd_settings(&dir) };
+    assert!(other.validate().unwrap_err().to_string().contains("DVD-Video container"));
+    let bad = ExportSettings { dvd_subtitles: true, dvd_subtitle_language: "English".into(), ..dvd_settings(&dir) };
+    assert!(bad.validate().unwrap_err().to_string().contains("ISO 639-1"));
+}

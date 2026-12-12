@@ -154,7 +154,7 @@ pub(crate) fn author_vob<F: Read + Write + Seek>(vob: &mut F, hli: &Hli, timing:
     // the whole menu is one cell
     let whole = 0..scan.vobus.len();
     let cells = vec![whole];
-    nav::fill(vob, &scan, &cells, vob_id, 0, timing)?;
+    nav::fill(vob, &scan, &cells, vob_id, 0, 0, timing)?;
     let first_ptm = scan.vobus.first().map_or(0, |v| v.s_ptm);
     let mut sector = vec![0u8; SECTOR];
     for (i, v) in scan.vobus.iter().enumerate() {
