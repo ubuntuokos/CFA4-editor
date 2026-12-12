@@ -16,7 +16,8 @@ use std::fmt::Write as _;
 use cfa4_isobmff::{Brand, CodecConfig, FragmentedWriter, SampleEntry, TrackConfig, WriteSample, WriterOptions};
 use cfa4_time::FrameRate;
 
-use crate::dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
+use crate::dash_out::{DashMedia, DashRepresentation, DashText, dash_files, dash_mpd_with_text};
+use crate::hls_vtt::{SubtitleTrack, segment_text, subtitle_files, whole_text};
 use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 
 /// Target segment length (Apple's HLS authoring guidance).
@@ -132,6 +133,8 @@ pub(crate) struct HlsSetup<'a> {
     pub audio: Option<(SampleEntry, u32, u32)>,
     /// The renditions after the first (the largest), smaller ones; empty for one rendition.
     pub ladder: Vec<HlsVariantSetup>,
+    /// The WebVTT subtitle renditions.
+    pub subtitles: Vec<SubtitleTrack>,
 }
 
 /// One more picture rendition of a ladder.
@@ -265,6 +268,9 @@ pub(crate) struct HlsMux {
     /// Bytes written (playlists included at the end).
     bytes: u64,
     rate: FrameRate,
+    subtitles: Vec<SubtitleTrack>,
+    /// The subtitle renditions written: (name, language, playlist file), for the multivariant playlist.
+    subtitle_playlists: Vec<(String, String, String)>,
 }
 
 impl HlsMux {
@@ -308,6 +314,8 @@ impl HlsMux {
             a_end: 0,
             bytes,
             rate: s.rate,
+            subtitles: s.subtitles,
+            subtitle_playlists: Vec::new(),
         })
     }
 
@@ -409,20 +417,21 @@ impl HlsMux {
         }
         let mut extra = Vec::new();
         for r in &self.renditions {
-            let media = media_playlist(&r.segments, &r.files.init);
+            let media = media_playlist(&r.segments, Some(&r.files.init));
             self.bytes = self.bytes.saturating_add(write_output(&self.settings, &r.files.media, media.into_bytes())?);
             extra.extend([r.files.media.clone(), r.files.init.clone()]);
             extra.extend((0..r.segments.len()).map(|n| r.files.segment(n)));
         }
         let files = self.renditions[0].files.clone();
         if let Some(a) = &self.audio {
-            let media = media_playlist(&a.segments, &files.audio_init);
+            let media = media_playlist(&a.segments, Some(&files.audio_init));
             self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.audio_media, media.into_bytes())?);
             extra.extend([files.audio_media.clone(), files.audio_init.clone()]);
             extra.extend((0..a.segments.len()).map(|n| files.audio_segment(n)));
         }
+        let subtitle_texts = self.write_subtitles(&mut extra)?;
         if self.settings.dash_manifest {
-            let mpd = self.dash_manifest();
+            let mpd = self.dash_manifest(&subtitle_texts);
             let path = dash_files(&files.multivariant);
             self.bytes = self.bytes.saturating_add(write_output(&self.settings, &path, mpd.into_bytes())?);
             extra.push(path);
@@ -432,8 +441,52 @@ impl HlsMux {
         Ok((self.bytes, extra))
     }
 
+    /// Cut the subtitle tracks at the picture's segment boundaries and write their segments and
+    /// playlists (and, for DASH, the whole files); returns the DASH text entries.
+    fn write_subtitles(&mut self, extra: &mut Vec<String>) -> Result<Vec<DashText>> {
+        let mut texts = Vec::new();
+        let tracks = std::mem::take(&mut self.subtitles);
+        // the boundaries are the first rendition's, in ticks
+        let mut bounds = Vec::new();
+        let mut at = 0u64;
+        for s in &self.renditions[0].segments {
+            let next = at.saturating_add(s.duration);
+            let tick = |units: u64| {
+                cfa4_time::Tick(i64::try_from(u128::from(units) * cfa4_time::TICKS_PER_SECOND as u128 / u128::from(self.v_ts.max(1))).unwrap_or(i64::MAX))
+            };
+            bounds.push((tick(at), tick(next), s.seconds, s.duration));
+            at = next;
+        }
+        let seconds_total: f64 = self.renditions[0].segments.iter().map(|s| s.seconds).sum();
+        for (n, t) in tracks.iter().enumerate() {
+            let (media, prefix, whole) = subtitle_files(&self.settings.path, n);
+            let mut segments = Vec::new();
+            for (k, (from, to, seconds, duration)) in bounds.iter().enumerate() {
+                // the last segment holds the cues up to the end of the export
+                let to = if k + 1 == bounds.len() { cfa4_time::Tick(i64::MAX) } else { *to };
+                let path = format!("{prefix}{k:05}.vtt");
+                let n_bytes = write_output(&self.settings, &path, segment_text(&t.doc, *from, to).into_bytes())?;
+                self.bytes = self.bytes.saturating_add(n_bytes);
+                segments.push(Segment { name: file_name(&path), seconds: *seconds, duration: *duration, bytes: n_bytes });
+                extra.push(path);
+            }
+            let playlist = media_playlist(&segments, None);
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &media, playlist.into_bytes())?);
+            extra.push(media.clone());
+            if self.settings.dash_manifest {
+                let text = whole_text(&t.doc);
+                let bits = if seconds_total > 0.0 { (text.len() as f64 * 8.0 / seconds_total).ceil() as u64 } else { 0 };
+                self.bytes = self.bytes.saturating_add(write_output(&self.settings, &whole, text.into_bytes())?);
+                texts.push(DashText { id: format!("sub_{n}"), language: t.language.clone(), file: file_name(&whole), bandwidth: bits });
+                extra.push(whole);
+            }
+            self.subtitle_playlists.push((t.name.clone(), t.language.clone(), media));
+        }
+        Ok(texts)
+    }
+
     /// The DASH manifest over the same init and media segments as the playlists.
-    fn dash_manifest(&self) -> String {
+    fn dash_manifest(&self, texts: &[DashText]) -> String {
         let segments = |s: &[Segment]| s.iter().map(|s| s.duration).collect::<Vec<u64>>();
         let ladder = self.renditions.len() > 1;
         let mut reps: Vec<DashRepresentation> = self
@@ -466,7 +519,7 @@ impl HlsMux {
             });
         }
         let seconds: f64 = self.renditions[0].segments.iter().map(|s| s.seconds).sum();
-        dash_mpd(seconds, &reps)
+        dash_mpd_with_text(seconds, &reps, texts)
     }
 
     fn multivariant_playlist(&self) -> String {
@@ -481,6 +534,17 @@ impl HlsMux {
                 file_name(&self.renditions[0].files.audio_media)
             );
         }
+        for (i, (name, language, file)) in self.subtitle_playlists.iter().enumerate() {
+            let lang = if language.is_empty() { String::new() } else { format!(",LANGUAGE=\"{}\"", quoted(language)) };
+            let default = if i == 0 { "YES" } else { "NO" };
+            let _ = writeln!(
+                m,
+                "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"{SUBTITLE_GROUP}\",NAME=\"{}\"{lang},DEFAULT={default},AUTOSELECT=YES,URI=\"{}\"",
+                quoted(name),
+                file_name(file)
+            );
+        }
+        let subs = !self.subtitle_playlists.is_empty();
         // one variant per rendition, the highest bandwidth first
         let mut order: Vec<(&VideoRendition, u64, u64)> = self
             .renditions
@@ -496,7 +560,16 @@ impl HlsMux {
             let _ = write!(
                 m,
                 "#EXT-X-STREAM-INF:BANDWIDTH={peak},AVERAGE-BANDWIDTH={avg},CODECS=\"{}\",RESOLUTION={}x{},FRAME-RATE={:.3}",
-                if self.audio.is_some() { format!("{},{AUDIO_CODECS}", r.codecs) } else { r.codecs.clone() },
+                {
+                    let mut codecs = r.codecs.clone();
+                    if self.audio.is_some() {
+                        codecs = format!("{codecs},{AUDIO_CODECS}");
+                    }
+                    if subs {
+                        codecs.push_str(",wvtt");
+                    }
+                    codecs
+                },
                 r.width,
                 r.height,
                 if fps.is_finite() { fps } else { 0.0 },
@@ -504,10 +577,21 @@ impl HlsMux {
             if self.audio.is_some() {
                 let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
             }
+            if subs {
+                let _ = write!(m, ",SUBTITLES=\"{SUBTITLE_GROUP}\"");
+            }
             let _ = writeln!(m, "\n{}", file_name(&r.files.media));
         }
         m
     }
+}
+
+/// `GROUP-ID` of the subtitle renditions.
+const SUBTITLE_GROUP: &str = "subs";
+
+/// An attribute value without the quote and the line breaks that would end it.
+fn quoted(s: &str) -> String {
+    s.chars().filter(|c| !matches!(c, '"' | '\n' | '\r')).collect()
 }
 
 /// `GROUP-ID` of the sound rendition.
@@ -527,13 +611,14 @@ fn rates(segments: &[Segment]) -> (u64, u64) {
 }
 
 /// A VOD media playlist of `segments` after the init segment `init`.
-fn media_playlist(segments: &[Segment], init: &str) -> String {
+fn media_playlist(segments: &[Segment], init: Option<&str>) -> String {
     // EXTINF durations rounded to the nearest second never exceed the target (RFC 8216 §4.3.3.1)
     let target = segments.iter().map(|s| s.seconds.round() as u64).max().unwrap_or(0).max(1);
-    let mut m = format!(
-        "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:{target}\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MAP:URI=\"{}\"\n",
-        file_name(init)
-    );
+    let mut m =
+        format!("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:{target}\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXT-X-INDEPENDENT-SEGMENTS\n");
+    if let Some(init) = init {
+        let _ = writeln!(m, "#EXT-X-MAP:URI=\"{}\"", file_name(init));
+    }
     for s in segments {
         let _ = write!(m, "#EXTINF:{:.5},\n{}\n", s.seconds, s.name);
     }
@@ -628,6 +713,7 @@ mod tests {
             chapters: Vec::new(),
             audio: None,
             ladder: heights[1..].iter().map(|h| variant(*h)).collect(),
+            subtitles: Vec::new(),
         })
         .unwrap();
         (mux, files)
@@ -710,6 +796,7 @@ mod tests {
             chapters: Vec::new(),
             audio: None,
             ladder: vec![HlsVariantSetup { width: 1280, height: 720, video: entry(1280, 720), video_delay: 0 }],
+            subtitles: Vec::new(),
         });
         assert!(r.is_err());
     }

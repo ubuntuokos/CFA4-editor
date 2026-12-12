@@ -41,6 +41,7 @@ mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
 mod hls_out;
+mod hls_vtt;
 mod imf_out;
 mod job;
 pub mod mkv_source;
@@ -72,6 +73,7 @@ pub use dcp_out::{
     dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
+pub use hls_vtt::SubtitleTrack;
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -748,6 +750,9 @@ pub struct ExportSettings {
     /// Empty is one rendition at the sequence size. Renditions taller than the sequence are left
     /// out (no enlarging); the sequence is rendered once and scaled down for the smaller ones.
     pub hls_ladder: Vec<HlsRung>,
+    /// HLS only: every enabled caption track of the sequence with cues becomes a WebVTT subtitle
+    /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`; a text AdaptationSet in the DASH manifest). On by default.
+    pub hls_subtitles: bool,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -1053,6 +1058,7 @@ impl Default for ExportSettings {
             dash_manifest: false,
             hls_segment_seconds: None,
             hls_ladder: Vec::new(),
+            hls_subtitles: true,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
