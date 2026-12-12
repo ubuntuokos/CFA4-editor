@@ -99,26 +99,79 @@ fn unmapped_filters_are_named_with_their_place_and_the_disabled_one_is_skipped()
     assert!(at.contains("video track 1") && at.contains("b.mp4") && at.contains("55"), "{at}");
 }
 
-#[test]
-fn clip_transition_entry_keeps_the_timeline_length_and_is_reported() {
-    // Shotcut: a mix is its own playlist entry (a tractor of two tracks with a luma transition);
-    // the clips around it are already shortened by its length
-    let extra = r#"<tractor id="mix0" in="0" out="9"><property name="shotcut:transition">lumaMix</property>
+const MIX: &str = r#"<tractor id="mix0" in="0" out="9"><property name="shotcut:transition">lumaMix</property>
 <track producer="c0" in="40" out="49"/><track producer="c1" in="0" out="9"/>
 <transition><property name="mlt_service">luma</property><property name="a_track">0</property><property name="b_track">1</property></transition>
 <transition><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property></transition></tractor>"#;
-    let pl = r#"<playlist id="playlist0"><property name="shotcut:video">1</property><property name="shotcut:name">V1</property>
-<entry producer="c0" in="0" out="39"/><entry producer="mix0" in="0" out="9"/><entry producer="c1" in="10" out="49"/></playlist>"#;
-    let (imp, rep) = open(doc(pl, r#"<track producer="playlist0"/>"#, extra).as_bytes());
+
+fn one_mix(extra: &str, entries: &str) -> (Imported, Report) {
+    let pl = format!(r#"<playlist id="playlist0"><property name="shotcut:video">1</property><property name="shotcut:name">V1</property>{entries}</playlist>"#);
+    open(doc(&pl, r#"<track producer="playlist0"/>"#, extra).as_bytes())
+}
+
+#[test]
+fn clip_transition_entry_becomes_one_transition_around_the_cut() {
+    // Shotcut: a mix is its own playlist entry; the clips around it are already shortened by its length
+    // (checked with melt 7.22: 40 + 10 + 40 frames, the mix shows A frames 40..49 and B frames 0..9)
+    let (imp, rep) = one_mix(MIX, r#"<entry producer="c0" in="0" out="39"/><entry producer="mix0" in="0" out="9"/><entry producer="c1" in="10" out="49"/>"#);
     let s = seq(&imp);
-    assert_eq!(s.video_tracks.len(), 1);
-    // 40 frames, the 10-frame mix as a gap, 40 frames: the second clip starts where it does in Shotcut
-    assert_eq!(spans(&s.video_tracks[0], 25), vec![(0, 40), (50, 40)]);
-    let e = rep.entries.iter().find(|e| e.message.contains("transition")).expect("transition reported");
-    assert!(e.message.contains("10-frame"), "{rep}");
-    assert!(e.location.as_deref().is_some_and(|l| l.contains("frame 40")), "{rep}");
-    // no transparent placeholder stands in for the mix
+    let t = &s.video_tracks[0];
+    // the cut lies in the middle of the mix (frame 45); the total length is unchanged (90 frames)
+    assert_eq!(spans(t, 25), vec![(0, 45), (45, 45)], "{rep}");
+    let r = FrameRate::new(25, 1);
+    // A keeps its source start; B starts 5 frames before its entry's `in` (10), so frames 40..49 of the
+    // timeline show the same source frames as in Shotcut
+    assert_eq!(r.frame_at(t.items[0].source_in), 0);
+    assert_eq!(r.frame_at(t.items[1].source_in), 5);
+    assert_eq!(t.transitions.len(), 1, "{rep}");
+    let x = &t.transitions[0];
+    assert_eq!((r.frame_at(x.start), r.frame_at(x.duration)), (40, 10));
+    assert_eq!(x.from, Some(t.items[0].id));
+    assert_eq!(x.to, Some(t.items[1].id));
+    assert_eq!(x.effect.effect, "cross_dissolve");
     assert!(!rep.mentions("placeholder"), "{rep}");
+    assert!(!rep.mentions("not imported yet"), "{rep}");
+}
+
+#[test]
+fn clip_transition_without_source_before_the_second_clip_stays_a_reported_gap() {
+    // the second clip starts at source frame 2: it cannot be extended 5 frames back
+    let (imp, rep) = one_mix(MIX, r#"<entry producer="c0" in="0" out="39"/><entry producer="mix0" in="0" out="9"/><entry producer="c1" in="2" out="41"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    assert_eq!(spans(t, 25), vec![(0, 40), (50, 40)]);
+    assert!(t.transitions.is_empty());
+    let e = rep.entries.iter().find(|e| e.message.contains("10-frame transition")).expect("reported");
+    assert!(e.location.as_deref().is_some_and(|l| l.contains("frame 40")), "{rep}");
+}
+
+#[test]
+fn clip_transition_at_the_edge_of_a_track_is_reported() {
+    let (imp, rep) = one_mix(MIX, r#"<entry producer="c0" in="0" out="39"/><entry producer="mix0" in="0" out="9"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    assert_eq!(spans(t, 25), vec![(0, 40)]);
+    assert!(t.transitions.is_empty());
+    assert!(rep.mentions("not between two clips"), "{rep}");
+}
+
+#[test]
+fn consecutive_clip_transitions_and_a_wipe_shape() {
+    let extra = r#"<tractor id="mix0"><property name="shotcut:transition">lumaMix</property>
+<track producer="c0" in="30" out="39"/><track producer="c1" in="0" out="9"/>
+<transition><property name="mlt_service">luma</property></transition></tractor>
+<tractor id="mix1"><property name="shotcut:transition">bar</property>
+<track producer="c1" in="40" out="49"/><track producer="c0" in="0" out="9"/>
+<transition><property name="mlt_service">luma</property><property name="resource">%luma01.pgm</property></transition></tractor>"#;
+    let (imp, rep) = one_mix(
+        extra,
+        r#"<entry producer="c0" in="0" out="29"/><entry producer="mix0" in="0" out="9"/><entry producer="c1" in="10" out="39"/><entry producer="mix1" in="0" out="9"/><entry producer="c0" in="10" out="29"/>"#,
+    );
+    let t = &seq(&imp).video_tracks[0];
+    // cuts at 35 and 75; the 100 frames of the document stay 100
+    assert_eq!(spans(t, 25), vec![(0, 35), (35, 40), (75, 25)], "{rep}");
+    assert_eq!(t.transitions.len(), 2, "{rep}");
+    assert_eq!(t.transitions[0].effect.effect, "cross_dissolve");
+    assert_ne!(t.transitions[1].effect.effect, "cross_dissolve", "{rep}");
+    assert!(rep.mentions("wipe shape"), "{rep}");
 }
 
 #[test]

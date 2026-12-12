@@ -130,6 +130,8 @@ struct Imp<'a, 'd, 'r> {
     cur_track: String,
     /// Clips placed so far in the sequence being read, to resolve Kdenlive's groups.
     placed: Vec<Placed>,
+    /// The clip transitions (mix entries) met while laying out a Shotcut playlist (SC-5.2).
+    pending: Vec<PendingMix<'a, 'd>>,
     /// Width and height of the sequence being read, in pixels.
     dim: (f64, f64),
 }
@@ -141,6 +143,14 @@ struct Placed {
     kind: TrackKind,
     track: usize,
     clip: ClipId,
+}
+
+/// A Shotcut clip transition: an entry of the track playlist whose frames lie between the two clips
+/// (the clips are already shortened by `frames`, so the mix occupies `start..start + frames`).
+struct PendingMix<'a, 'd> {
+    start: i64,
+    frames: i64,
+    prod: Node<'a, 'd>,
 }
 
 /// A clip read from a playlist, not yet placed: the frames it covered in the document stay the same
@@ -208,6 +218,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         cur_mlt: 0,
         cur_track: String::new(),
         placed: Vec::new(),
+        pending: Vec::new(),
         dim: (f64::from(width), f64::from(height)),
     };
     imp.report.info(match dialect {
@@ -463,8 +474,86 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
 
     /// Lay the entries of a playlist on track `at` of `kind`.
     fn playlist(&mut self, playlist: Node<'a, 'd>, seq: &mut Sequence, kind: TrackKind, at: usize) {
-        let list = self.lay(playlist, kind);
-        self.put(list, seq, kind, at);
+        let mut list = self.lay(playlist, kind);
+        let mixes = std::mem::take(&mut self.pending);
+        let made = self.mixes(&mut list, mixes, kind);
+        let placed = self.put(list, seq, kind, at);
+        for (x, o, i) in made {
+            let on = |id: ClipId| placed.iter().any(|(p, t)| *p == id && *t == at);
+            if on(o) && on(i) {
+                if let Some(tr) = seq.tracks_mut(kind).get_mut(at) {
+                    tr.transitions.push(x);
+                    tr.sort();
+                }
+            } else {
+                self.report.unsupported(format!("{}: a transition could not be kept: its clips are not on one track", self.cur_track));
+            }
+        }
+    }
+
+    /// Shotcut's clip transitions as CFA4 transitions (SC-5.2). The playlist holds the first clip
+    /// shortened by the mix, the mix, and the second clip shortened by the mix; the mix shows the frames
+    /// after the first clip's last frame and the frames before the second clip's `in` (checked against
+    /// `melt`: the clip resumes at `in`, the mix covers the `frames` source frames before it). CFA4
+    /// keeps the clips one after the other with the transition around the cut, so the first clip is
+    /// extended to the middle of the mix and the second one starts there with an earlier source start:
+    /// every frame of the mix shows the same source frames as in Shotcut.
+    /// A transition with no clip on both sides, or without the source frames to extend into, is reported
+    /// and left as a gap. Returns each transition with its outgoing and incoming clip.
+    fn mixes(&mut self, list: &mut [Laid], mixes: Vec<PendingMix<'a, 'd>>, kind: TrackKind) -> Vec<(Transition, ClipId, ClipId)> {
+        let mut out = Vec::new();
+        for m in mixes {
+            let at = format!("{}, frame {}", self.cur_track, m.start);
+            let end = m.start.saturating_add(m.frames);
+            let o = list.iter().position(|l| l.end == m.start);
+            let i = list.iter().position(|l| l.start == end);
+            let (Some(o), Some(i)) = (o, i) else {
+                self.report.unsupported_at(at, format!("the {}-frame transition is not between two clips and was not imported", m.frames));
+                continue;
+            };
+            if m.frames < 2 {
+                self.report.unsupported_at(at, "a transition shorter than two frames was not imported");
+                continue;
+            }
+            let cut = m.start.saturating_add(m.frames.saturating_add(1) / 2);
+            let cut_t = self.rate.tick_of(cut);
+            let back = list[i].ti.start - cut_t;
+            let need = crate::common::scaled(back, list[i].ti.speed);
+            if list[i].ti.source_in < need {
+                self.report
+                    .unsupported_at(at, format!("the {}-frame transition was not imported: the clip after it has no source frames before its start", m.frames));
+                continue;
+            }
+            let (out_id, in_id) = (list[o].ti.id, list[i].ti.id);
+            list[o].ti.duration = cut_t - list[o].ti.start;
+            let inc = &mut list[i].ti;
+            inc.source_in -= need;
+            inc.duration = inc.end() - cut_t;
+            inc.start = cut_t;
+            let audio = kind == TrackKind::Audio;
+            let luma = children(m.prod, "transition").find(|t| matches!(prop(t.to_owned(), "mlt_service"), Some("luma" | "movit.luma_mix")));
+            let shaped = luma.is_some_and(|t| prop(t, "resource").is_some_and(|r| !r.is_empty()));
+            let name = if shaped && !audio { "wipe" } else { "dissolve" };
+            if shaped {
+                self.report.converted_at(at, "a luma wipe shape is not imported: the transition is the nearest CFA4 transition");
+            }
+            out.push((
+                Transition {
+                    id: TransitionId(self.b.alloc()),
+                    effect: transition_effect(name, audio, self.report),
+                    start: self.rate.tick_of(m.start),
+                    duration: self.rate.tick_of(m.frames),
+                    from: Some(out_id),
+                    to: Some(in_id),
+                    align: TransitionAlign::CenterAtCut,
+                    reverse: false,
+                    interchange: Default::default(),
+                },
+                out_id,
+                in_id,
+            ));
+        }
+        out
     }
 
     /// Read the entries of a playlist as clips, without placing them.
@@ -489,15 +578,12 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                         continue;
                     };
                     if self.dialect != Dialect::Kdenlive && is_mix(prod) {
-                        // a clip transition: the neighbours are already shortened by its length, so it only
-                        // moves the cursor; turning it into a CFA4 transition is SC-5.2
+                        // a clip transition: the neighbours are already shortened by its length, so it
+                        // moves the cursor; `mixes` turns it into a CFA4 transition once the clips are laid
                         let first = self.frames_attr(e, "in").unwrap_or(0).max(0);
                         let last = self.frames_attr(e, "out").or_else(|| self.frames_attr(prod, "out")).unwrap_or(first - 1);
                         let frames = last.saturating_sub(first).saturating_add(1).max(0);
-                        self.report.unsupported_at(
-                            format!("{}, frame {cursor}", self.cur_track),
-                            format!("the {frames}-frame transition between two clips is not imported yet: the media under it is missing"),
-                        );
+                        self.pending.push(PendingMix { start: cursor, frames, prod });
                         cursor = cursor.saturating_add(frames);
                         continue;
                     }
@@ -952,6 +1038,7 @@ mod tests {
             cur_mlt: 0,
             cur_track: String::new(),
             placed: Vec::new(),
+            pending: Vec::new(),
             dim: (1920.0, 1080.0),
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));
