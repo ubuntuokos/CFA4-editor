@@ -52,6 +52,8 @@ pub(crate) struct Seq {
     map_scu: Vec<u32>,
     cod_eco: Vec<u8>,
     map_ipm: Vec<i8>,
+    /// `ats_inter_info` of every 4x4 unit.
+    map_ats: Vec<u8>,
     /// Scan tables `[log2_w - 1][log2_h - 1]`.
     scan: Vec<Vec<Vec<u16>>>,
     /// Their inverses (raster position to scan position).
@@ -96,6 +98,7 @@ impl Seq {
             map_scu: vec![0; f_scu],
             cod_eco: vec![0; f_scu],
             map_ipm: vec![-1; f_scu],
+            map_ats: vec![0; f_scu],
             scan,
             scan_inv,
         }
@@ -218,6 +221,9 @@ struct Ctx<'a> {
     ats: bool,
     eipd: bool,
     htdf: bool,
+    addb: bool,
+    deblock_alpha: i32,
+    deblock_beta: i32,
     cu_qp_delta: bool,
     slice_type: u32,
     sh_qp: i32,
@@ -317,6 +323,9 @@ impl Decoder {
             ats: sps.tools.ats,
             eipd: sps.tools.eipd,
             htdf: sps.tools.htdf,
+            addb: sps.tools.addb,
+            deblock_alpha: self.sh.deblock_alpha_offset,
+            deblock_beta: self.sh.deblock_beta_offset,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
             slice_type,
             sh_qp: self.sh.qp,
@@ -1497,6 +1506,9 @@ impl Ctx<'_> {
                 if let Some(mv) = self.cur.map_mv.get_mut(k) {
                     *mv = c.mv;
                 }
+                if let Some(a) = self.seq.map_ats.get_mut(k) {
+                    *a = c.ats_inter;
+                }
                 if let Some(ipm) = self.seq.map_ipm.get_mut(k) {
                     *ipm = c.ipm[0] as i8;
                 }
@@ -1595,8 +1607,185 @@ impl Ctx<'_> {
         }
     }
 
+    /// `get_bs` of the advanced deblocking filter.
+    fn addb_bs(&self, a: usize, b: usize, xa: usize, ya: usize, xb: usize, yb: usize) -> u8 {
+        let m0 = self.seq.map_scu.get(a).copied().unwrap_or(0);
+        let m1 = self.seq.map_scu.get(b).copied().unwrap_or(0);
+        let ats = self.seq.map_ats.get(a).copied().unwrap_or(0) != 0 || self.seq.map_ats.get(b).copied().unwrap_or(0) != 0;
+        if m0 & IF != 0 || m1 & IF != 0 {
+            let same = (xa >> CTU_LOG2) == (xb >> CTU_LOG2) && (ya >> CTU_LOG2) == (yb >> CTU_LOG2);
+            return if same { 3 } else { 4 };
+        }
+        if m0 & CBFL != 0 || m1 & CBFL != 0 || ats {
+            return 2;
+        }
+        let r0 = self.cur.map_refi.get(a).copied().unwrap_or([-1, -1]);
+        let r1 = self.cur.map_refi.get(b).copied().unwrap_or([-1, -1]);
+        let v0 = self.cur.map_mv.get(a).copied().unwrap_or_default();
+        let v1 = self.cur.map_mv.get(b).copied().unwrap_or_default();
+        let pic = |r: [i8; 2], l: usize| -> Option<usize> { usize::try_from(r[l]).ok().and_then(|i| self.refp.get(i)).and_then(|p| p[l].pic) };
+        let (p0, p1) = ([pic(r0, 0), pic(r0, 1)], [pic(r1, 0), pic(r1, 1)]);
+        let mv = |r: [i8; 2], v: [[i16; 2]; 2], l: usize| -> [i32; 2] { if r[l] >= 0 { [i32::from(v[l][0]), i32::from(v[l][1])] } else { [0, 0] } };
+        let (a0, a1, b0, b1) = (mv(r0, v0, 0), mv(r0, v0, 1), mv(r1, v1, 0), mv(r1, v1, 1));
+        let same = |p: [i32; 2], q: [i32; 2]| (p[0] - q[0]).abs() < 4 && (p[1] - q[1]).abs() < 4;
+        if (p0[0] == p1[0] && p0[1] == p1[1]) || (p0[0] == p1[1] && p0[1] == p1[0]) {
+            if p0[0] == p0[1] {
+                if same(a0, b0) && same(a1, b1) && same(a0, b1) && same(a1, b0) { 0 } else { 1 }
+            } else if p0[0] == p1[0] && p0[1] == p1[1] {
+                if same(a0, b0) && same(a1, b1) { 0 } else { 1 }
+            } else if same(a0, b1) && same(a1, b0) {
+                0
+            } else {
+                1
+            }
+        } else {
+            1
+        }
+    }
+
+    /// The luma and chroma lines across one 4-sample edge segment (`deblock_scu_addb_*`).
+    /// `vertical` edges filter horizontally; `(ex, ey)` is the first luma sample right of / below the edge.
+    fn addb_segment(&mut self, vertical: bool, ex: usize, ey: usize, a: usize, bs: u8) {
+        const ALPHA: [u16; 52] = [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 17, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 71, 80, 90,
+            101, 113, 127, 144, 162, 182, 203, 226, 255, 255,
+        ];
+        const BETA: [u8; 52] = [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15,
+            15, 16, 16, 17, 17, 18, 18,
+        ];
+        const CLIP: [[u8; 5]; 52] = [
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 1],
+            [0, 0, 0, 1, 1],
+            [0, 0, 0, 1, 1],
+            [0, 0, 0, 1, 1],
+            [0, 0, 1, 1, 1],
+            [0, 0, 1, 1, 1],
+            [0, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1],
+            [0, 1, 1, 2, 2],
+            [0, 1, 1, 2, 2],
+            [0, 1, 1, 2, 2],
+            [0, 1, 1, 2, 2],
+            [0, 1, 2, 3, 3],
+            [0, 1, 2, 3, 3],
+            [0, 2, 2, 3, 3],
+            [0, 2, 2, 4, 4],
+            [0, 2, 3, 4, 4],
+            [0, 2, 3, 4, 4],
+            [0, 3, 3, 5, 5],
+            [0, 3, 4, 6, 6],
+            [0, 3, 4, 6, 6],
+            [0, 4, 5, 7, 7],
+            [0, 4, 5, 8, 8],
+            [0, 4, 6, 9, 9],
+            [0, 5, 7, 10, 10],
+            [0, 6, 8, 11, 11],
+            [0, 6, 8, 13, 13],
+            [0, 7, 10, 14, 14],
+            [0, 8, 11, 16, 16],
+            [0, 9, 12, 18, 18],
+            [0, 10, 13, 20, 20],
+            [0, 11, 15, 23, 23],
+            [0, 13, 17, 25, 25],
+        ];
+        let qp = {
+            let q0 = (self.seq.map_scu.get(a).copied().unwrap_or(0) >> 16) & 0x7F;
+            let other = if vertical { a - 1 } else { a - self.seq.w_scu };
+            let q1 = (self.seq.map_scu.get(other).copied().unwrap_or(0) >> 16) & 0x7F;
+            ((q0 + q1 + 1) >> 1) as i32
+        };
+        let (bdl, bdc) = (self.bdl() as i32, self.bdc() as i32);
+        let idx = |q: i32, off: i32| (q + off).clamp(0, 51) as usize;
+        let ia = idx(qp, self.deblock_alpha);
+        let ib = idx(qp, self.deblock_beta);
+        let alpha = ALPHA[ia] << (bdl - 8);
+        let beta = BETA[ib] << (bdl - 8);
+        let c1 = CLIP[ia][usize::from(bs)] << (bdl - 9).max(0);
+        let mut comps: Vec<(usize, usize, usize, u16, u8, u8, i32, usize)> = Vec::new();
+        // (plane, x, y, alpha, beta, c, bit depth, lines) — luma first.
+        comps.push((0, ex, ey, alpha, beta, c1, bdl, 4));
+        if self.seq.chroma {
+            let (cx, cy) = (ex / 2, ey / 2);
+            for (comp, off) in [(1usize, self.qp_u_offset), (2usize, self.qp_v_offset)] {
+                let qc = (qp + off).clamp(-6 * (bdc - 8), 57);
+                let m = (self.chroma_qp)(comp - 1, qc);
+                let (ia, ib) = (idx(m, self.deblock_alpha), idx(m, self.deblock_beta));
+                let c = CLIP[ia][usize::from(bs)];
+                let c0 = (c + 1) << (bdc - 9).max(0);
+                comps.push((comp, cx, cy, ALPHA[ia] << (bdl - 8), BETA[ib] << (bdl - 8), c0, bdc, 2));
+            }
+        }
+        for (comp, px, py, alpha, beta, c, bd, lines) in comps {
+            let Some(pl) = self.cur.planes.get_mut(comp) else { continue };
+            let stride = pl.stride;
+            for l in 0..lines {
+                let (step, base) = if vertical { (1isize, (py + l) * stride + px) } else { (stride as isize, py * stride + px + l) };
+                addb_line(&mut pl.data, base as isize, step, bs, alpha, beta, c, bd, comp == 0);
+            }
+        }
+    }
+
+    /// `deblock_addb_cu_hor`.
+    fn addb_cu_hor(&mut self, x: usize, y: usize, size: usize) {
+        let w_scu = self.seq.w_scu;
+        let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
+        if y.is_multiple_of(8) && y > 0 {
+            for i in 0..size >> MIN_CU_LOG2 {
+                let bs = self.addb_bs(t + i, t + i - w_scu, x + 4 * i, y, x + 4 * i, y - 1);
+                self.addb_segment(false, x + 4 * i, y, t + i, bs);
+            }
+        }
+        self.set_cod(x, y, size);
+    }
+
+    /// `deblock_addb_cu_ver`.
+    fn addb_cu_ver(&mut self, x: usize, y: usize, size: usize) {
+        let w_scu = self.seq.w_scu;
+        let n = size >> MIN_CU_LOG2;
+        let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
+        let cod = |s: &Self, k: usize| s.seq.map_scu.get(k).is_some_and(|m| m & COD != 0);
+        let mut edges = Vec::new();
+        if x.is_multiple_of(8) && x > 0 && cod(self, t - 1) {
+            edges.push((x, 0usize));
+        }
+        if (x + size).is_multiple_of(8) && x + size < self.seq.w && cod(self, t + n) {
+            edges.push((x + size, n));
+        }
+        for (ex, off) in edges {
+            for i in 0..n {
+                let cur = t + off + i * w_scu;
+                let bs = self.addb_bs(cur, cur - 1, ex, y + 4 * i, ex - 1, y + 4 * i);
+                self.addb_segment(true, ex, y + 4 * i, cur, bs);
+            }
+        }
+        self.set_cod(x, y, size);
+    }
+
     /// `xevd_deblock_cu_hor`.
     fn deblock_cu_hor(&mut self, x: usize, y: usize, size: usize) {
+        if self.addb {
+            return self.addb_cu_hor(x, y, size);
+        }
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         if y > 0 {
@@ -1632,6 +1821,9 @@ impl Ctx<'_> {
 
     /// `xevd_deblock_cu_ver`.
     fn deblock_cu_ver(&mut self, x: usize, y: usize, size: usize) {
+        if self.addb {
+            return self.addb_cu_ver(x, y, size);
+        }
         let w_scu = self.seq.w_scu;
         let n = size >> MIN_CU_LOG2;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
@@ -1678,4 +1870,73 @@ impl Ctx<'_> {
 fn df_st(row: usize, i: i32) -> i32 {
     let flat = (row as i64) * 52 + i64::from(i);
     usize::try_from(flat).ok().and_then(|f| DF_ST.get(f / 52).and_then(|r| r.get(f % 52))).map_or(0, |&v| i32::from(v))
+}
+
+/// `deblock_scu_line_luma` / `deblock_scu_line_chroma` for the line through `base` (the first sample
+/// after the edge); `step` is the distance of samples across the edge.
+#[allow(clippy::too_many_arguments)]
+fn addb_line(data: &mut [u16], base: isize, step: isize, bs: u8, alpha: u16, beta: u8, c: u8, bd: i32, luma: bool) {
+    let n = if luma { 4 } else { 2 };
+    let at = |d: &[u16], k: isize| -> i32 { usize::try_from(base + k * step).ok().and_then(|i| d.get(i)).map_or(0, |&v| i32::from(v)) };
+    let mut p = [0i32; 4];
+    let mut q = [0i32; 4];
+    for i in 0..n {
+        q[i] = at(data, i as isize);
+        p[i] = at(data, -(i as isize) - 1);
+    }
+    let (alpha, beta, c) = (i32::from(alpha), i32::from(beta), i32::from(c));
+    if bs == 0 || !((p[0] - q[0]).abs() < alpha && (p[1] - p[0]).abs() < beta && (q[1] - q[0]).abs() < beta) {
+        return;
+    }
+    let maxv = (1i32 << bd) - 1;
+    let (mut po, mut qo) = (p, q);
+    let strong_c = |x: &[i32; 4], y: &[i32; 4]| (2 * x[1] + x[0] + y[1] + 2) >> 2;
+    if luma {
+        let ap = (p[0] - p[2]).abs() < beta;
+        let aq = (q[0] - q[2]).abs() < beta;
+        if bs == 4 {
+            let strong = |x: &[i32; 4], y: &[i32; 4], o: &mut [i32; 4]| {
+                o[0] = (x[2] + 2 * (x[1] + x[0] + y[0]) + y[1] + 4) >> 3;
+                o[1] = (x[2] + x[1] + x[0] + y[0] + 2) >> 2;
+                o[2] = (2 * x[3] + 3 * x[2] + x[1] + x[0] + y[0] + 4) >> 3;
+            };
+            let near = (p[0] - q[0]).abs() < ((alpha >> 2) + 2);
+            if ap && near {
+                strong(&p, &q, &mut po);
+            } else {
+                po[0] = strong_c(&p, &q);
+            }
+            if aq && near {
+                strong(&q, &p, &mut qo);
+            } else {
+                qo[0] = strong_c(&q, &p);
+            }
+        } else {
+            let c0 = c + ((i32::from(ap) + i32::from(aq)) << (bd - 9).max(0));
+            let d0 = ((4 * (q[0] - p[0]) + p[1] - q[1] + 4) >> 3).clamp(-c0, c0);
+            po[0] = (p[0] + d0).clamp(0, maxv);
+            qo[0] = (q[0] - d0).clamp(0, maxv);
+            let d1 = |x: &[i32; 4], y: &[i32; 4]| ((3 * (x[2] + x[0] + y[0]) - 8 * x[1] - y[1]) >> 4).clamp(-c, c);
+            if ap {
+                po[1] = p[1] + d1(&p, &q);
+            }
+            if aq {
+                qo[1] = q[1] + d1(&q, &p);
+            }
+        }
+    } else if bs == 4 {
+        po[0] = strong_c(&p, &q);
+        qo[0] = strong_c(&q, &p);
+    } else {
+        let d0 = ((4 * (q[0] - p[0]) + p[1] - q[1] + 4) >> 3).clamp(-c, c);
+        po[0] = (p[0] + d0).clamp(0, maxv);
+        qo[0] = (q[0] - d0).clamp(0, maxv);
+    }
+    for i in 0..n {
+        for (k, v) in [(i as isize, qo[i]), (-(i as isize) - 1, po[i])] {
+            if let Some(d) = usize::try_from(base + k * step).ok().and_then(|ix| data.get_mut(ix)) {
+                *d = v.clamp(0, maxv) as u16;
+            }
+        }
+    }
 }
