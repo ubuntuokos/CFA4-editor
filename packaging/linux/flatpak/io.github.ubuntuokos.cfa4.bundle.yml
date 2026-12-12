@@ -83,6 +83,8 @@ modules:
       # the tarball's bin/cfa4 is a copy of the Qt GUI's launcher, not the egui editor (Q4.3)
       - install -Dm755 bin/cfa4 /app/bin/cfa4
       - install -Dm755 bin/cfa4-cli /app/bin/cfa4-cli
+      # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
+      - install -Dm755 bin/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 share/applications/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
       # The same MIME file the .deb installs: it defines the .fcproj project type (the
       # runtime's shared-mime-info already knows the video and audio formats).

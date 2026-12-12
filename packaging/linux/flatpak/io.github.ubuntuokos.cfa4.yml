@@ -93,11 +93,15 @@ modules:
         CARGO_NET_OFFLINE: 'true'
     build-commands:
       - test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64
-      - cargo --offline build --release --locked -p cfa4-cli
+      # whisper: speech-to-text as in the release packages (gaps.md G19); the model is downloaded by the user
+      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper
+      - cargo --offline build --release --locked -p cfa4-fetch
       # `cfa4` starts the Qt GUI, as in the release packages (Q4.3)
       - install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4
       # The headless CLI and its stdio MCP server, as in the release bundle (#346).
       - install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli
+      # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
+      - install -Dm755 target/release/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
       # credits files open in the Qt GUI's Credits workspace (hidden from the menus), as in package.sh
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop

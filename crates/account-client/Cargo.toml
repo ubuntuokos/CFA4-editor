@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-account-client"
+description = "CFA4 account sign-in through the cfa4-account process: the request and event protocol and its validation (CFA4-ACCOUNT-001; no network code)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-external = { workspace = true }
+cfa4-fetch-client = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
