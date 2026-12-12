@@ -223,3 +223,44 @@ fn render_qc_review_gate_the_quality_checked_state() {
     assert!(m.try_run("qc.review.save", json!({"path": cut, "review": clean_review()})).is_err(), "a forged report was signed off");
     assert_eq!(m.states(item).1, "failed", "refusing the forged report leaves the state as it was");
 }
+
+/// The `crosscheck.*` rows of a report and the FFmpeg version it names (`tools.ffmpeg`).
+fn second_reading(report_path: &str) -> (Vec<(String, String)>, Value) {
+    let report: Value = serde_json::from_str(&std::fs::read_to_string(report_path).unwrap()).unwrap();
+    let rows = report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| c["id"].as_str().is_some_and(|id| id.starts_with("crosscheck.")))
+        .map(|c| (c["id"].as_str().unwrap().to_string(), c["status"].as_str().unwrap_or_default().to_string()))
+        .collect();
+    (rows, report["tools"]["ffmpeg"].clone())
+}
+
+/// X3 (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES): the built-in profile's second-opinion rows
+/// follow the build. With the `ffmpeg` feature (and the FFmpeg it links) the reading runs and the
+/// report names the FFmpeg version; without it every row is NOT_RUN, the tool is absent, and the
+/// verdict is still never PASS on its own. Run it both ways: `--features ffmpeg` and plain.
+#[test]
+fn second_opinion_runs_with_ffmpeg_and_is_not_run_without() {
+    let dir = Scratch::new("crosscheck");
+    let mut m = Mcp::start(&dir.path("data"));
+    m.run("file.newSequence", json!({"name": "QC X3", "fps": 25, "width": 64, "height": 36}));
+    let web = dir.path("web.mp4");
+    let item = export(&mut m, &web, json!("delivery-web"));
+    let (rows, tool) = second_reading(&format!("{web}.cfa4qc.json"));
+    let ids: Vec<&str> = rows.iter().map(|(id, _)| id.as_str()).collect();
+    assert_eq!(ids, ["crosscheck.streams", "crosscheck.duration", "crosscheck.frameCount", "crosscheck.loudness"], "{rows:?}");
+    if cfg!(feature = "ffmpeg") {
+        assert!(tool.as_str().is_some_and(|v| !v.is_empty()), "the report names no FFmpeg version: {tool}");
+        for (id, status) in rows.iter().filter(|(id, _)| id != "crosscheck.loudness") {
+            assert!(status == "PASS" || status == "WARN", "{id} should have run: {status}");
+        }
+        // a silent mix has no loudness to compare: whatever that row says, it is not a crash
+        assert!(rows.iter().any(|(id, _)| id == "crosscheck.loudness"), "{rows:?}");
+    } else {
+        assert!(tool.is_null(), "no FFmpeg, yet the report names one: {tool}");
+        assert!(rows.iter().all(|(_, s)| s == "NOT_RUN"), "{rows:?}");
+    }
+    assert_ne!(m.states(item).1, "passed", "no human review, no PASS");
+}

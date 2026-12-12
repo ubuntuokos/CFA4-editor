@@ -262,3 +262,19 @@ class PersonNotFound(BacklotError):
 
 class PersonInUse(BacklotError):
     code = "PERSON_IN_USE"
+
+
+class DashboardTileUnknown(BacklotError):
+    code = "DASHBOARD_TILE_UNKNOWN"
+
+
+class DashboardTileFailed(BacklotError):
+    code = "DASHBOARD_TILE_FAILED"
+
+
+class DashboardLayoutInvalid(BacklotError):
+    code = "DASHBOARD_LAYOUT_INVALID"
+
+
+class DashboardLayoutNotFound(BacklotError):
+    code = "DASHBOARD_LAYOUT_NOT_FOUND"

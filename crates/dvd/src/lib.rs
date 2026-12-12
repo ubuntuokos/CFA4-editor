@@ -18,8 +18,10 @@
 //! Soft 3:2 pulldown (D4): the scan reads `repeat_first_field` of every picture, so the VOBU, cell
 //! and title times count the displayed fields (a repeated one adds half a frame time); a cell that
 //! does not continue the system clock of the one before it is marked in its category, and DTS
-//! (sub-stream 0x88 + n) has its audio attributes like AC-3 and LPCM. The audio gap of the DSI
-//! (`vob_a_stp_ptm`) is not written.
+//! (sub-stream 0x88 + n) has its audio attributes like AC-3 and LPCM. The audio stop times and gap
+//! lengths of the DSI (`vob_a_stp_ptm1/2`, `vob_a_gap_len1/2`, libdvdread's `sml_pbi_t.vob_a`) are
+//! only for seamless connections between VOBs (interleaved units, angles, a cell that continues
+//! another VOB); a one-VOB title has none, so they stay zero.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
