@@ -177,10 +177,22 @@ impl Decoder {
         }
         let nut = hdr.nal_type;
         let is_idr = nut == NUT_IDR;
-        crate::params::slice_header(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        if sps.main {
+            if !pps.single_tile_in_pic_flag {
+                return Err(Error::Unsupported("several tiles or slices per picture"));
+            }
+            if sps.tools.dquant && pps.cu_qp_delta_enabled_flag {
+                return Err(Error::Unsupported("improved delta QP signalling"));
+            }
+            crate::params::slice_header_main(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        } else {
+            crate::params::slice_header(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        }
         let tid = hdr.temporal_id;
-        let slice_ref_flag = tid == 0 || u32::from(tid) < sps.log2_sub_gop_length;
-        if is_idr {
+        let slice_ref_flag = if sps.tools.pocs { true } else { tid == 0 || u32::from(tid) < sps.log2_sub_gop_length };
+        if sps.main {
+            self.poc.derive_main(&sps, &self.sh, tid, is_idr)?;
+        } else if is_idr {
             self.poc.prev_doc_offset = -1;
             self.poc.prev_poc_val = 0;
             self.poc.poc_val = 0;
@@ -201,7 +213,12 @@ impl Decoder {
         if slice_type == SLICE_I {
             self.last_intra_poc = poc;
         }
-        self.dpb.refp_init(&mut self.refp, sps.max_num_ref_pics as usize, slice_type, poc, tid, self.last_intra_poc)?;
+        if sps.tools.rpl {
+            self.dpb.refpic_marking(&self.sh.rpl, slice_type, poc)?;
+            self.dpb.refp_rpl_init(&mut self.refp, &self.sh.rpl, slice_type, poc)?;
+        } else {
+            self.dpb.refp_init(&mut self.refp, sps.max_num_ref_pics as usize, slice_type, poc, tid, self.last_intra_poc)?;
+        }
         let Some(seq) = self.seq.as_mut() else {
             return Err(Error::Malformed("slice before the parameter sets"));
         };
@@ -270,7 +287,7 @@ impl Decoder {
             p.expand();
         }
         let is_rap = is_idr || self.cra_start_poc == poc;
-        self.dpb.put(id, is_rap, poc, tid, &self.refp, slice_ref_flag, self.ref_pic_gap_length);
+        self.dpb.put(id, is_rap, poc, tid, &self.refp, slice_ref_flag, self.ref_pic_gap_length, sps.tools.rpl);
         if self.cra_start_poc == poc {
             self.dpb.set_next_output(poc);
         }
