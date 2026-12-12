@@ -1659,6 +1659,7 @@ mod explicit_targets_tests;
 mod export_tests;
 #[cfg(test)]
 mod expr_tests;
+#[cfg(test)]
 mod external_import_tests;
 #[cfg(test)]
 mod file_tests;
