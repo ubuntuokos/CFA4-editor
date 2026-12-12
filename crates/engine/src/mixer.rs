@@ -122,7 +122,7 @@ impl Recorder {
 fn write_lanes(seq: &Sequence, strip: TrackId) -> &'static [&'static str] {
     if strip == MASTER_STRIP {
         &[LANE_VOLUME]
-    } else if seq.output_channels(strip) == cfa4_project::AudioChannels::Surround712 {
+    } else if matches!(seq.output_channels(strip), cfa4_project::AudioChannels::Surround712 | cfa4_project::AudioChannels::Surround714) {
         // a 7.1.2 bus: the height too (#406)
         &[LANE_VOLUME, LANE_PAN51_X, LANE_PAN51_Y, cfa4_project::mixer::LANE_PAN51_HEIGHT, LANE_MUTE]
     } else if seq.pans_51(strip) {
@@ -610,6 +610,7 @@ pub(crate) fn channels_name(c: AudioChannels) -> &'static str {
         AudioChannels::Surround51 => "5.1",
         AudioChannels::Surround71 => "7.1",
         AudioChannels::Surround712 => "7.1.2",
+        AudioChannels::Surround714 => "7.1.4",
         AudioChannels::Adaptive => "Adaptive",
     }
 }
@@ -623,6 +624,7 @@ pub(crate) fn channels_from(s: &str) -> Option<AudioChannels> {
         "5.1" | "surround51" => Some(AudioChannels::Surround51),
         "7.1" | "surround71" => Some(AudioChannels::Surround71),
         "7.1.2" | "surround712" => Some(AudioChannels::Surround712),
+        "7.1.4" | "surround714" => Some(AudioChannels::Surround714),
         "adaptive" => Some(AudioChannels::Adaptive),
         _ => None,
     }
@@ -670,7 +672,7 @@ pub fn strip_json(s: &Session, seq: &Sequence, id: TrackId, t: Tick) -> Value {
         "pans51": seq.pans_51(id),
         "pan51": {"x": shown(LANE_PAN51_X), "y": shown(LANE_PAN51_Y), "center": shown(pm::LANE_PAN51_CENTER), "lfeDb": shown(pm::LANE_PAN51_LFE), "height": shown(pm::LANE_PAN51_HEIGHT)},
         // a strip feeding a 7.1.2 bus also pans up to the top surrounds (#406)
-        "panHeight": id != MASTER_STRIP && seq.output_channels(id) == cfa4_project::AudioChannels::Surround712,
+        "panHeight": id != MASTER_STRIP && matches!(seq.output_channels(id), cfa4_project::AudioChannels::Surround712 | cfa4_project::AudioChannels::Surround714),
         "lanes": lanes,
     })
 }
@@ -1247,7 +1249,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Track Mixer Settings",
             &[],
             None,
-            r#"{"strip":"A1"|"S1"|"Mix"|id,"name":str?,"volumeDb":f64?,"pan":f64?,"muted":bool?,"solo":bool?,"recordArm":bool?,"soloSafe":bool?,"mode":"Off|Read|Latch|Touch|Write"?,"output":"Mix"|"S1"?,"inputMap":"Stereo|Left|Right|Swap|Mono"?,"channels":"Mono|Stereo|5.1|7.1|7.1.2"?}"#,
+            r#"{"strip":"A1"|"S1"|"Mix"|id,"name":str?,"volumeDb":f64?,"pan":f64?,"muted":bool?,"solo":bool?,"recordArm":bool?,"soloSafe":bool?,"mode":"Off|Read|Latch|Touch|Write"?,"output":"Mix"|"S1"?,"inputMap":"Stereo|Left|Right|Swap|Mono"?,"channels":"Mono|Stereo|5.1|7.1|7.1.2|7.1.4"?}"#,
             has_seq,
             set_strip,
             true,
@@ -1401,7 +1403,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Add Audio Submix Track",
             &["Sequence"],
             None,
-            r#"{"name":str?,"channels":"Mono|Stereo|5.1|7.1|7.1.2"?}"#,
+            r#"{"name":str?,"channels":"Mono|Stereo|5.1|7.1|7.1.2|7.1.4"?}"#,
             has_seq,
             add_submix,
             true,
