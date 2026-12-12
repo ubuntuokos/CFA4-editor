@@ -91,6 +91,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+mod route_cmd;
 pub mod scene3d;
 pub mod scene_detect;
 pub mod scopes;
