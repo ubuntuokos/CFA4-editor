@@ -366,6 +366,28 @@ fn every_shipped_transition_loads_and_applies() {
     }
 }
 
+/// F6b: the shipped typography recipes are own work (no new font file), load without a rejection and
+/// apply to a clip as native keyframes in one undo step.
+#[test]
+fn every_shipped_typography_recipe_loads_and_applies() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("recipes/typography");
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["rejected"].as_array().unwrap().len(), 0, "{r}");
+    let list = s.execute("recipe.search", json!({"category": "typography"})).unwrap();
+    let ids: Vec<String> = list["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(ids.len(), 9, "{ids:?}");
+    let c = clips(&s, 1);
+    let before = s.project.clone();
+    for id in ids {
+        let r = s.execute("recipe.apply", json!({"recipe": id, "clips": [c[0]]})).unwrap_or_else(|e| panic!("{id}: {e}"));
+        assert!(!r["applied"].as_array().unwrap().is_empty(), "{id}: {r}");
+        s.execute("edit.undo", json!({})).unwrap();
+        assert_eq!(s.project, before, "{id}: one undo step takes it all back");
+    }
+}
+
 #[test]
 fn a_transition_takes_the_two_selected_clips_in_time_order() {
     let (mut s, c) = transition_library();

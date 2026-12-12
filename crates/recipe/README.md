@@ -36,7 +36,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
-| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
+| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; F6b ships nine own-work typography recipes in `recipes/typography/` (clip-level motion of a title: fade, rise, slide, pop, bounce, blur, spin, zoom-out; no font file, no new asset). Style recipes (F6c) live in `styles/`, and the panel opens a folder the user picks (no "built-in library" entry yet) |
 | Protected keyframes (J-1) | done | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel asks ("Replace keyframes", No by default, automation id `recipes.confirmReplace`) and on Yes sends the same call again with `replace: true`, one undo step. The E1 approval gate (F4) is still separate |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
@@ -85,3 +85,14 @@ Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate 
 | J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
 | J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |
 | J-11 the preview is a curve, not a picture | accepted | F3/F5 "preview" is met in that sense; a rendered frame is a separate open item (see F5 items above) |
+
+## F6b typography recipes (2026-12-12)
+
+`recipes/typography/` holds nine own-work recipes that animate a title clip's own properties (position, scale, rotation,
+opacity, blur) with the schema-2 easings, so a title made with the Titles tools gets native keyframes. Position
+values are absolute pixels of the frame (a parameter has the 1080p default: change it for another size); scale is a factor.
+
+Registered open (belongs to TITLE-CREDITS C18, R1.4, not built here): recipes that drive the C18a–d text-layer
+features (text along an arc, perspective, glow, mask/reveal, per-character animation, credits letter styles) need
+a recipe property vocabulary for those layer parameters. That is a schema addition to be agreed with the
+TITLE-CREDITS owner; the clip-level recipes above work on every title today.
