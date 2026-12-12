@@ -1,5 +1,5 @@
 """Hardware & Devices ▸ Displays, Storage Devices, Cameras & Card Readers as prefs.schema categories
-(CFA4-SETTINGS-HW-009, docs/plans/CFA4-SETTINGS-HW-009.md): the pages come from the schema, keep
+(CFA4-SETTINGS-HW-009, docs/plans/CFA4-SETTINGS-HW-004.md chapter 10): the pages come from the schema, keep
 their place in the list, draw the schema's fields on the device's Settings tab, and Reset works.
 """
 
