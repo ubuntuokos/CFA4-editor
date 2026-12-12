@@ -501,7 +501,7 @@ fn place_images(
         let q = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
         for mut t in tracks {
             t.sort();
-            q.video_tracks.push(t);
+            q.video_tracks.push(t.into());
         }
         q.check().map_err(EngineError::Other)?;
         Ok((placed, added, skipped))

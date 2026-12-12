@@ -708,7 +708,7 @@ fn gpu_hook_scenarios() {
     let over = p.make_track_item(adj, TrackKind::Video, r.tick_of(12), TimeRange::new(Tick::ZERO, r.tick_of(12)), r).unwrap();
     let v2 = cfa4_project::TrackId(p.alloc_id());
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks.push(cfa4_project::Track::new(v2, TrackKind::Video, "Video 2".into()));
+    q.video_tracks.push(cfa4_project::Track::new(v2, TrackKind::Video, "Video 2".into()).into());
     q.video_tracks[1].items.push(over);
     let p = Arc::new(p);
     let mk24 = |path: &String, gpu: crate::GpuRendering| {
