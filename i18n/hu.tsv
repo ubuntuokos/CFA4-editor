@@ -6114,3 +6114,22 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Replace keyframes	Kulcskockák cseréje
 	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
+	(late)	(késik)
+	Clear filter	Szűrő törlése
+	Dashboard	Műszerfal
+	Due soon	Hamarosan esedékes
+	Filter from the dashboard:	Szűrő a műszerfalról:
+	Milestones	Mérföldkövek
+	My tasks	Saját feladataim
+	On hold	Felfüggesztve
+	Overdue tasks	Lejárt feladatok
+	Planned	Tervezett
+	Production	Produkció
+	Productions	Produkciók
+	Recent changes	Legutóbbi változások
+	Tasks	Feladatok
+	Tasks by type and state	Feladatok típus és állapot szerint
+	This tile failed: {code}	Ez a csempe hibás: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, következő: {next}, {late} késő mérföldkő, {over} lejárt feladat
+	{n} active productions	{n} aktív produkció
+	{n} tasks	{n} feladat
