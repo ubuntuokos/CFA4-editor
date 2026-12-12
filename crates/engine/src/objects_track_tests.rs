@@ -39,6 +39,30 @@ fn samples(s: &Session, id: u64) -> Vec<ObjectSample> {
     s.project.objects.values().flatten().find(|t| t.id.0 == id).unwrap().samples().to_vec()
 }
 
+/// The template tracker follows position only: the disc here also turns, so it is followed for
+/// the first frames and then the job ends with a "lost track" message (and keeps what it found).
+#[test]
+fn the_template_tracker_follows_until_the_picture_no_longer_matches() {
+    let (mut s, _) = tracking_session();
+    let (_, id) = with_object(&mut s, 10, 40.0);
+    let r = s.execute("objects.track", json!({"id": id, "frames": 10, "wait": true, "tracker": "template"})).unwrap();
+    assert_eq!(r["frames"], 10);
+    assert!(s.object_jobs.is_empty());
+    let v = samples(&s, id);
+    assert!(v.len() >= 3, "followed at least two frames, got {}", v.len() - 1);
+    for x in &v {
+        let f = RATE.frame_at(x.time) as f64;
+        let err = (centre(&x.bbox) - truth(f).apply(Vec2::ZERO)).length();
+        assert!(err < 3.0, "frame {f}: centre error {err} px");
+    }
+    let status = r["status"].to_string();
+    assert!(status.contains("lost track") || v.len() == 11, "{status}");
+    // masks accept the name too, and an unknown one is an error that lists the choices
+    s.execute("masks.set", json!({"tracker": "template"})).ok();
+    let e = s.execute("objects.track", json!({"id": id, "tracker": "sideways"})).unwrap_err().to_string();
+    assert!(e.contains("template"), "{e}");
+}
+
 #[test]
 fn a_box_follows_known_motion_forward_and_backward() {
     for tracker in ["points", "correlation"] {

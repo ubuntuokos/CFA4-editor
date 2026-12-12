@@ -35,6 +35,7 @@ pub mod preview;
 pub mod remix;
 pub mod scene;
 pub mod subspace;
+pub mod template;
 pub mod track;
 pub mod trajectories;
 pub mod transitions;
