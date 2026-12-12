@@ -90,7 +90,7 @@ fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String
     if text.len() > cfa4_project::MAX_LUT_TEXT_BYTES {
         return Err(bad("lut.import", format!("{path}: LUT source exceeds the {} byte limit", cfa4_project::MAX_LUT_TEXT_BYTES)));
     }
-    let fmt = LutFormat::from_path(path).ok_or_else(|| bad("lut.import", "expected a .cube or .3dl file"))?;
+    let fmt = LutFormat::from_path(path).ok_or_else(|| bad("lut.import", "expected a .cube, .3dl or .clf file"))?;
     let lut = Lut::parse(&text, Some(fmt)).map_err(|e| bad("lut.import", format!("{path}: {e}")))?;
     let stem = std::path::Path::new(path).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "LUT".into());
     let name = name.map(str::to_string).unwrap_or(stem);
@@ -156,12 +156,14 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     let fmt = match str_p(p, "format") {
         Some("3dl") => LutFormat::ThreeDl,
         Some("cube") => LutFormat::Cube,
+        Some("clf") => LutFormat::Clf,
         Some(o) => return Err(bad("lut.export", format!("unknown format `{o}`"))),
         None => LutFormat::from_path(path).unwrap_or(LutFormat::Cube),
     };
     let text = match fmt {
         LutFormat::Cube => lut.to_cube(),
         LutFormat::ThreeDl => lut.to_3dl().map_err(|e| bad("lut.export", e))?,
+        LutFormat::Clf => lut.to_clf().map_err(|e| bad("lut.export", e))?,
     };
     std::fs::write(path, &text).map_err(|e| bad("lut.export", format!("{path}: {e}")))?;
     Ok(json!({"path": path, "bytes": text.len()}))
