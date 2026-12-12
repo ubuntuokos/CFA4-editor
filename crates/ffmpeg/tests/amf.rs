@@ -21,6 +21,12 @@ use cfa4_time::{TICKS_PER_SECOND, Tick};
 
 const FPS: i64 = 25;
 
+/// The physical acceptance run on an AMD machine (`CFA4_AMF_ACCEPTANCE=1`, see
+/// docs/development/deferred-physical-tests.md): every clip must be made and decoded by AMF.
+fn acceptance() -> bool {
+    std::env::var_os("CFA4_AMF_ACCEPTANCE").is_some_and(|v| v == "1")
+}
+
 /// An oracle-made clip of `codec` (8-bit 4:2:0), or `None` after a skip.
 fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
     let ff = cfa4_testkit::oracle::ffmpeg_or_skip("cfa4-ffmpeg AMF fixture")?;
@@ -74,7 +80,10 @@ fn amf_pictures_equal_the_software_pictures() {
     eprintln!("{}", status.summary());
     let clips = [("h264.mp4", "h264_amf", ["-c:v", "libx264"]), ("vp9.webm", "vp9_amf", ["-c:v", "libvpx-vp9"])];
     for (name, decoder, args) in clips {
-        let Some(path) = fixture(name, &args) else { continue };
+        let Some(path) = fixture(name, &args) else {
+            assert!(!acceptance(), "{name}: CFA4_AMF_ACCEPTANCE=1 needs this clip (an ffmpeg with {} via CFA4_FFMPEG)", args[1]);
+            continue;
+        };
         // the reference: FFmpeg's software decoder (Hardware decoding Off: no AMF attempt)
         cfa4_ffmpeg::amf::force_attempt(false);
         cfa4_codecs::hw::set_hardware_decoding(false);
@@ -91,6 +100,7 @@ fn amf_pictures_equal_the_software_pictures() {
         let after = cfa4_codecs::hw::hw_stats();
         assert!(tried == software, "{name}: the same pictures with and without the AMF attempt");
         let opened = after.sessions > before.sessions;
+        assert!(opened || !acceptance(), "{name}: CFA4_AMF_ACCEPTANCE=1: {decoder} did not start ({})", status.summary());
         if opened {
             // this clip's AMF decoder started (an AMD machine): its pictures were counted
             assert!(after.frames > before.frames, "{name}: AMF pictures are counted");
