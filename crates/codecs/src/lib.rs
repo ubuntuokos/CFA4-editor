@@ -54,7 +54,6 @@ pub mod cinepak;
 mod ckpt;
 pub mod dif;
 pub mod dirac;
-pub mod dts_objects;
 pub mod dvda;
 pub mod evc;
 #[cfg(any(feature = "av2-external", feature = "vvc-external"))]

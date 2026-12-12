@@ -22,7 +22,6 @@ pub mod cfa4;
 mod dcadec;
 pub mod extract;
 pub mod hd;
-pub mod objects;
 pub mod parser;
 mod pcm;
 pub mod spatial;
