@@ -20,6 +20,7 @@ pub mod seq;
 pub mod seq_tools;
 pub mod symbol;
 pub mod tile;
+pub mod tx_size;
 
 use obu::{GLOBAL_XLAYER_ID, ObuType, annexb_obus};
 use seq::SequenceHeader;
