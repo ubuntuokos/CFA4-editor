@@ -79,13 +79,16 @@ fn the_longest_track_decides_the_length() {
 }
 
 #[test]
-fn a_kdenlive_track_with_a_trailing_blank_has_the_same_length() {
+fn a_trailing_blank_is_not_content_for_the_importer_but_is_for_melt() {
     let doc = format!(
         r#"<mlt LC_NUMERIC="C" version="7.0.0">{PROFILE}
  <producer id="c1" in="0" out="249"><property name="mlt_service">color</property><property name="resource">green</property></producer>
  <playlist id="v1"><property name="kdenlive:track_name">V1</property><entry producer="c1" in="0" out="74"/><blank length="40"/></playlist>
  <tractor id="seq"><track producer="v1"/></tractor></mlt>"#
     );
-    // the trailing blank is not content: both melt and the importer stop at the last clip
-    compare("kdenlive-blank", &doc);
+    // A trailing blank is not content (owner decision 2026-12-12): the importer stops at the last clip, while
+    // melt counts the whole playlist, blank included. The two differ by exactly the blank (40 frames).
+    let Some(melt) = melt() else { return };
+    assert_eq!(cfa4_frames("kdenlive-blank", &doc), 75, "the importer stops at the last clip");
+    assert_eq!(melt_frames(&melt, "kdenlive-blank", &doc), 75 + 40, "melt counts the trailing blank");
 }
