@@ -3935,6 +3935,8 @@ mod smart_cut_mpeg_tests;
 #[cfg(test)]
 mod smart_cut_tests;
 #[cfg(test)]
+mod surround714_tests;
+#[cfg(test)]
 mod timeline_render_tests;
 
 #[cfg(test)]
