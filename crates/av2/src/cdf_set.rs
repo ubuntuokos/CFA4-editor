@@ -69,6 +69,23 @@ impl CdfSet {
         CdfSet { arrays }
     }
 
+    /// Select the transform partition type CDF of the sequence: with `reduced_tx_part_set` equal
+    /// to 1, `TxPartitionTypeCdf` is a copy of `Default_Tx_Partition_Type_Reduced_Cdf` instead of
+    /// `Default_Tx_Partition_Type_Cdf` (spec §7.20, `init_non_coeff_cdfs`). The array keeps the
+    /// position of the full table, so [`crate::tx_size`] reads it from there either way.
+    pub fn with_reduced_tx_part_set(mut self, reduced_tx_part_set: bool) -> Self {
+        if reduced_tx_part_set {
+            let full = ALL.iter().position(|t| t.name == "Default_Tx_Partition_Type_Cdf");
+            let reduced = ALL.iter().find(|t| t.name == "Default_Tx_Partition_Type_Reduced_Cdf");
+            if let (Some(full), Some(reduced)) = (full, reduced)
+                && let Some(arr) = self.arrays.get_mut(full)
+            {
+                *arr = reduced.data.to_vec();
+            }
+        }
+        self
+    }
+
     /// Number of arrays (always the number of default tables).
     pub fn len(&self) -> usize {
         self.arrays.len()
@@ -202,6 +219,14 @@ mod tests {
         let plain = ALL.iter().position(|t| t.name == "Default_Skip_Cdf").unwrap();
         assert_eq!(CdfSet::new(0).array(plain), CdfSet::new(255).array(plain));
         assert_eq!(CdfSet::new(0).len(), 180);
+    }
+
+    #[test]
+    fn reduced_tx_part_set_swaps_the_partition_type_cdf() {
+        let pos = ALL.iter().position(|t| t.name == "Default_Tx_Partition_Type_Cdf").unwrap();
+        let red = ALL.iter().find(|t| t.name == "Default_Tx_Partition_Type_Reduced_Cdf").unwrap();
+        assert_eq!(CdfSet::new(0).with_reduced_tx_part_set(false).array(pos).unwrap(), ALL[pos].data);
+        assert_eq!(CdfSet::new(0).with_reduced_tx_part_set(true).array(pos).unwrap(), red.data);
     }
 
     #[test]
