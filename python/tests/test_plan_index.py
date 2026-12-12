@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import subprocess
 from pathlib import Path
 from types import ModuleType
 
@@ -37,6 +38,11 @@ def _repo(tmp_path: Path, rows: str, pending: str = "", files: dict[str, str] | 
 
 
 ROW_A = "| `CFA4-A-001` | [CFA4-A-001.md](CFA4-A-001.md) | fut | 2026-12-11 |\n"
+ROW_B = "| `CFA4-B-001` | még nincs | összevonandó | – |\n"
+
+
+def _pending(*paths: str, pid: str = "CFA4-B-001") -> str:
+    return "".join(f"- [`{p}`]({p}) → `{pid}`\n" for p in paths)
 
 
 def test_the_repository_register_is_valid() -> None:
@@ -62,23 +68,67 @@ def test_markdown_in_a_project_folder_fails(tmp_path: Path) -> None:
 
 def test_a_missing_plan_file_fails_unless_the_project_is_still_to_be_merged(tmp_path: Path) -> None:
     assert CHECK.check(_repo(tmp_path / "a", ROW_A)) != []
-    row = "| `CFA4-B-001` | [CFA4-B-001.md](CFA4-B-001.md) | összevonandó | – |\n"
-    root = _repo(tmp_path / "b", row, "- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n", {"CFA4-B-001-1.0.md": "x"})
+    root = _repo(tmp_path / "b", ROW_B, _pending("CFA4-B-001-1.0.md"), {"CFA4-B-001-1.0.md": "x"})
     assert CHECK.check(root) == []
 
 
 def test_unknown_state_and_unknown_project_fail(tmp_path: Path) -> None:
     row = "| `CFA4-A-001` | [CFA4-A-001.md](CFA4-A-001.md) | kész | – |\n"
-    root = _repo(tmp_path, row, "- `x.md` → `CFA4-Z-001`\n", {"CFA4-A-001.md": "x", "x.md": "x"})
+    root = _repo(tmp_path, row, _pending("x.md", pid="CFA4-Z-001"), {"CFA4-A-001.md": "x", "x.md": "x"})
     errors = " ".join(CHECK.check(root))
     assert "unknown state" in errors and "unregistered project CFA4-Z-001" in errors
 
 
+def test_a_pending_link_must_point_to_its_own_path(tmp_path: Path) -> None:
+    pending = "- [`CFA4-B-001-1.0.md`](masik.md) → `CFA4-B-001`\n"
+    root = _repo(tmp_path, ROW_B, pending, {"CFA4-B-001-1.0.md": "x"})
+    assert any("points to masik.md" in e for e in CHECK.check(root))
+
+
 def test_the_to_be_merged_list_only_shrinks(tmp_path: Path) -> None:
-    row = "| `CFA4-B-001` | [CFA4-B-001.md](CFA4-B-001.md) | összevonandó | – |\n"
     files = {"CFA4-B-001-1.0.md": "x", "CFA4-B-001-MG7-TERV.md": "x"}
-    base = HEADER + row + "\n## Összevonandó fájlok\n\n- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n"
-    grown = "- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n- `CFA4-B-001-MG7-TERV.md` → `CFA4-B-001`\n"
-    root = _repo(tmp_path, row, grown, files)
-    errors = CHECK.check(root, base)
+    base_text = HEADER + ROW_B + "\n## Összevonandó fájlok\n\n" + _pending("CFA4-B-001-1.0.md")
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001-1.0.md", "CFA4-B-001-MG7-TERV.md"), files)
+    errors = CHECK.check(root, CHECK.Base(register=base_text, files=set(files)))
     assert len(errors) == 1 and "only shrinks" in errors[0]
+
+
+def test_a_base_register_in_the_first_format_is_read(tmp_path: Path) -> None:
+    files = {"CFA4-B-001-1.0.md": "x"}
+    base_text = HEADER + ROW_B + "\n## Összevonandó fájlok\n\n- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n"
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001-1.0.md"), files)
+    assert CHECK.check(root, CHECK.Base(register=base_text, files=set(files))) == []
+    # The first format stays invalid in the register itself.
+    root = _repo(tmp_path / "new", ROW_B, "- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n", files)
+    assert any("expected" in e for e in CHECK.check(root))
+
+
+def test_a_single_file_project_may_be_regrouped_under_its_project(tmp_path: Path) -> None:
+    files = {"CFA4-B-001-1.0.md": "x", "CFA4-B-001-MG7-TERV.md": "x"}
+    lone = "| `CFA4-B-001-MG7-TERV` | [CFA4-B-001-MG7-TERV.md](CFA4-B-001-MG7-TERV.md) | nincs megadva | – |\n"
+    base_text = HEADER + ROW_B + lone + "\n## Összevonandó fájlok\n\n" + _pending("CFA4-B-001-1.0.md")
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001-1.0.md", "CFA4-B-001-MG7-TERV.md"), files)
+    assert CHECK.check(root, CHECK.Base(register=base_text, files=set(files))) == []
+
+
+def test_a_folder_still_to_be_merged_takes_no_new_text(tmp_path: Path) -> None:
+    files = {"CFA4-B-001/regi.md": "x", "CFA4-B-001/uj-validacio.md": "x", "CFA4-B-001/adat.json": "{}"}
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001/"), files)
+    base = CHECK.Base(register=None, files={"CFA4-B-001/regi.md"})
+    errors = CHECK.check(root, base)
+    assert len(errors) == 1 and "CFA4-B-001/uj-validacio.md" in errors[0]
+    assert CHECK.check(root) == []
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+
+def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _git(root, "init", "-q")
+    _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "base")
+    assert isinstance(CHECK.load_base(root, "nincs-ilyen-ref"), str)
+    first = CHECK.load_base(root, "HEAD")
+    assert isinstance(first, CHECK.Base) and first.register is None
+    assert CHECK.main(["--root", str(root), "--base", "nincs-ilyen-ref"]) == 2

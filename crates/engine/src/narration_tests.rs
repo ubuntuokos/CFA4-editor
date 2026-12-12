@@ -30,7 +30,7 @@ fn clip(s: &Session, id: u64) -> cfa4_project::TrackItem {
 }
 
 fn all_clips(s: &Session) -> Vec<cfa4_project::TrackItem> {
-    s.active_sequence().unwrap().all_tracks().flat_map(|t| t.items.clone()).collect()
+    s.active_sequence().unwrap().all_tracks().flat_map(|t| t.items.iter().map(|c| (**c).clone()).collect::<Vec<_>>()).collect()
 }
 
 #[test]

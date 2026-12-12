@@ -928,6 +928,16 @@
   },
   {
    "crate": "cfa4-render",
+   "fn": "render_graphic_tight_with",
+   "module": "graphic_clip.rs"
+  },
+  {
+   "crate": "cfa4-render",
+   "fn": "render_graphic_with",
+   "module": "graphic_clip.rs"
+  },
+  {
+   "crate": "cfa4-render",
    "fn": "render_clip",
    "module": "lib.rs"
   },
@@ -5499,6 +5509,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "MediaProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "Reveal"
   },
   {
@@ -6100,6 +6117,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "shared.rs",
+   "name": "Shared"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "studio.rs",
    "name": "LiveStudio"
   },
@@ -6564,6 +6588,13 @@
    "kind": "struct",
    "module": "gpufx.rs",
    "name": "SkinMask"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "trait",
+   "module": "graphic_clip.rs",
+   "name": "LayerMedia"
   },
   {
    "class": "other",
@@ -8279,6 +8310,11 @@
   {
    "from": "cfa4-cli/serve_graphics.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
+   "item": "EffectInstance",
    "to": "cfa4-project"
   },
   {
@@ -11508,6 +11544,11 @@
   },
   {
    "from": "cfa4-engine/project_tools.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/project_tools.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -11904,6 +11945,11 @@
   {
    "from": "cfa4-engine/sequence_tools.rs",
    "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
+   "item": "Shared",
    "to": "cfa4-project"
   },
   {
@@ -14643,6 +14689,11 @@
   },
   {
    "from": "cfa4-render/graphic_clip.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
   },
@@ -14759,6 +14810,11 @@
   {
    "from": "cfa4-render/lib.rs",
    "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-render/lib.rs",
+   "item": "MediaKind",
    "to": "cfa4-media"
   },
   {

@@ -267,6 +267,11 @@ impl FfSource {
                 Some(ts_to_tick(s.duration, time_base(s)?))
             })
             .filter(|d| *d > Tick::ZERO)
+            .or_else(|| {
+                // a raw elementary stream (H.266/VVC, H.265 or H.264 Annex B) says nothing: count its pictures
+                let s = probed.streams.iter().find(|s| s.media_type == MediaType::VIDEO && s.disposition & 0x400 == 0)?;
+                backend::scan_video_duration(path, s.index, backend::stream_rate(s)?)
+            })
             .ok_or_else(|| Error::Media("unknown duration".into()))?;
         let info = EngineInfo {
             name,
@@ -345,6 +350,7 @@ impl MediaSource for FfSource {
 }
 
 struct VideoState {
+    path: PathBuf,
     reader: StreamReader,
     decoder: Decoder,
     /// The hardware decoder in use (`h264_amf`…), `None` for FFmpeg's software decoder.
@@ -367,7 +373,7 @@ impl VideoState {
                 Ok(decoder) => {
                     cfa4_codecs::hw::note_hw_session();
                     log::debug!("FFmpeg decodes with {name}");
-                    return Ok(Self { reader, decoder, hw: Some(name), last: None, pending: None, ended: false });
+                    return Ok(Self { path: path.to_path_buf(), reader, decoder, hw: Some(name), last: None, pending: None, ended: false });
                 }
                 Err(e) => {
                     log::info!("{name} did not start ({e}); FFmpeg's software decoder is used");
@@ -376,7 +382,7 @@ impl VideoState {
             }
         }
         let decoder = DecoderBuilder::new(MediaType::VIDEO).with_pix_fmt(meta.pix_fmt).build_from_reader(&reader).map_err(|e| rs_err("video decoder", e))?;
-        Ok(Self { reader, decoder, hw: None, last: None, pending: None, ended: false })
+        Ok(Self { path: path.to_path_buf(), reader, decoder, hw: None, last: None, pending: None, ended: false })
     }
 
     fn frame_at(&mut self, target: i64, meta: &VideoMeta) -> cfa4_media::Result<Arc<VideoFrame>> {
@@ -445,10 +451,18 @@ impl VideoState {
         Ok(())
     }
 
-    fn seek(&mut self, target: i64, _meta: &VideoMeta) -> cfa4_media::Result<()> {
+    fn seek(&mut self, target: i64, meta: &VideoMeta) -> cfa4_media::Result<()> {
         let stream = self.decoder.stream_index();
-        self.reader.seek_to_frame(stream, target, AVSeekFlag::BACKWARD).map_err(|e| rs_err("seek", e))?;
-        self.decoder.reset().map_err(|e| rs_err("decoder reset", e))?;
+        if self.reader.seek_to_frame(stream, target, AVSeekFlag::BACKWARD).is_err() {
+            // A raw elementary stream (H.266/VVC, H.265 or H.264 Annex B) has no index to seek in:
+            // start again from the first picture and decode forward to the target.
+            let fresh = Self::new(&self.path, meta, self.hw.is_some())?;
+            self.reader = fresh.reader;
+            self.decoder = fresh.decoder;
+            self.hw = fresh.hw;
+        } else {
+            self.decoder.reset().map_err(|e| rs_err("decoder reset", e))?;
+        }
         self.last = None;
         self.pending = None;
         self.ended = false;

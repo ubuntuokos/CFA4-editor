@@ -19,6 +19,11 @@ use crate::keyframe::{Param, ParamValue};
 
 pub const TEXT_LAYER: &str = "graphic_text";
 pub const SHAPE_LAYER: &str = "graphic_shape";
+/// A picture or video from the project inside the graphic (F10-C19b).
+pub const MEDIA_LAYER: &str = "graphic_media";
+/// How a media layer's picture sits in its box: whole inside it, covering it (cut to the box),
+/// or stretched to it.
+pub const FIT_OPTS: &[&str] = &["Fit", "Fill", "Stretch"];
 
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
@@ -34,7 +39,12 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER
+}
+
+/// The project items the media layers of `effects` show (F10-C19b), so they count as used.
+pub fn media_items(effects: &[EffectInstance]) -> Vec<crate::ItemId> {
+    effects.iter().filter(|e| e.effect == MEDIA_LAYER).filter_map(|e| e.layer.as_ref()?.item).collect()
 }
 
 pub fn is_layer(e: &EffectInstance) -> bool {
@@ -139,6 +149,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
     const ANIM: &str = "Text Animator";
     const WARP: &str = "Text Warp";
     const CHAR: &str = "Character Animation";
+    const MEDIA: &str = "Media";
     vec![
         layer_def(
             TEXT_LAYER,
@@ -206,6 +217,25 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 fl("sides", "Polygon Sides", 6.0, (3.0, 64.0), (3.0, 16.0), "", S),
                 fl("corner_radius", "Corner Radius", 0.0, (0.0, 10_000.0), (0.0, 200.0), "", S),
                 p("points", "Path Points", ParamKind::Curve { hue: false }, ParamValue::Curve(vec![]), false, S),
+            ],
+        ),
+        layer_def(
+            MEDIA_LAYER,
+            "Media",
+            vec![
+                tx("name", "Layer Name", "", false, ""),
+                p("size", "Size", ParamKind::Point, ParamValue::Vec2(Vec2::new(640.0, 360.0)), true, MEDIA),
+                chc("fit", "Fit", FIT_OPTS, 0, MEDIA),
+                fl("corner_radius", "Corner Radius", 0.0, (0.0, 10_000.0), (0.0, 200.0), "", MEDIA),
+                p(
+                    "media_start",
+                    "Media Start",
+                    ParamKind::Float { min: 0.0, max: 86_400.0, soft_min: 0.0, soft_max: 60.0, unit: "s", decimals: 2 },
+                    ParamValue::Float(0.0),
+                    false,
+                    MEDIA,
+                ),
+                bo("media_loop", "Loop", false, MEDIA),
             ],
         ),
     ]
@@ -347,10 +377,27 @@ pub struct ShapeProps {
     pub points: Vec<[f32; 2]>,
 }
 
+/// A media layer (F10-C19b): a project item's picture in a box centred on the layer origin.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MediaProps {
+    /// The project item shown (`None` = not chosen yet, or the layer came from elsewhere).
+    pub item: Option<crate::ItemId>,
+    /// The box, in layer pixels.
+    pub size: (f32, f32),
+    /// Index into [`FIT_OPTS`].
+    pub fit: u32,
+    pub corner_radius: f32,
+    /// Media time shown: the clip time plus the layer's Media Start.
+    pub time: Tick,
+    /// A video shorter than the clip starts again from its beginning (else it holds its last frame).
+    pub looped: bool,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum LayerContent {
     Text(TextProps),
     Shape(ShapeProps),
+    Media(MediaProps),
 }
 
 /// A layer evaluated at one time.
@@ -486,6 +533,18 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 sides: ff(e, "sides", t).round().clamp(3.0, 64.0) as u32,
                 corner_radius: ff(e, "corner_radius", t).max(0.0),
                 points: val(e, "points", t).as_curve().map(<[_]>::to_vec).unwrap_or_default(),
+            })
+        }
+        MEDIA_LAYER => {
+            let sz = vv(e, "size", t);
+            let start = ff(e, "media_start", t).clamp(0.0, 86_400.0);
+            LayerContent::Media(MediaProps {
+                item: e.layer.as_ref().and_then(|x| x.item),
+                size: (sz.x.max(0.0) as f32, sz.y.max(0.0) as f32),
+                fit: ch(e, "fit", t).min(2),
+                corner_radius: ff(e, "corner_radius", t).max(0.0),
+                time: Tick(t.0.max(0).saturating_add(Tick::from_seconds_f64(f64::from(start)).0)),
+                looped: bb(e, "media_loop", t),
             })
         }
         _ => return None,
@@ -632,6 +691,16 @@ pub fn new_shape_layer(shape: u32, position: Vec2, size: Vec2, points: Vec<[f32;
     e
 }
 
+/// A new media layer showing project `item` in a `size` box at `position` (graphic canvas
+/// pixels) (F10-C19b).
+pub fn new_media_layer(item: crate::ItemId, position: Vec2, size: Vec2) -> EffectInstance {
+    let mut e = layer_instance(MEDIA_LAYER);
+    set(&mut e, "position", ParamValue::Vec2(position));
+    set(&mut e, "size", ParamValue::Vec2(size));
+    e.layer.get_or_insert_with(Default::default).item = Some(item);
+    e
+}
+
 /// Display name of a layer: its name, else the text (first line), else "Shape 01"-style.
 pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
     let name = ss(e, "name", Tick::ZERO);
@@ -642,6 +711,8 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         let t = ss(e, "text", Tick::ZERO);
         let first = t.lines().next().unwrap_or("").trim().to_string();
         if first.is_empty() { "Text".into() } else { first.chars().take(40).collect() }
+    } else if e.effect == MEDIA_LAYER {
+        format!("Media {:02}", index + 1)
     } else {
         format!("Shape {:02}", index + 1)
     }

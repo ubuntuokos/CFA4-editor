@@ -81,7 +81,7 @@ impl Driver {
     }
 
     fn v1(&mut self, i: usize) -> cfa4_engine::project::TrackItem {
-        self.app().session.active_sequence().unwrap().video_tracks[0].items[i].clone()
+        (*self.app().session.active_sequence().unwrap().video_tracks[0].items[i]).clone()
     }
 }
 

@@ -474,6 +474,15 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   (mint a C18b maszkjánál), így a CPU- és a GPU-út ugyanazt adja, a klip alatti képhez pedig a klip
   saját Opacity › Blend Mode-ja ér. Ismeretlen mód (ellenséges fájl) = Normal. Qt6: *Blend Mode*
   sor az *Align and Transform* szakaszban; a módok nevei már mind a 32 katalógusban megvannak.
+- **C19b – médiaréteg – KÉSZ (2026-12-11):** új rétegtípus (`graphic_media`): a projekt egy kép-
+  vagy videoeleme a grafikán belül, dobozban (*Fit* / *Fill* / *Stretch*, saroklekerekítés,
+  *Media Start*, *Loop*); árnyék, ragyogás, körvonal, maszk, felfedés és keverési mód a többi
+  rétegéhez hasonlóan. A réteg projektelemre hivatkozik, nem fájlútvonalra:
+  a *Remove Unused* és az *Export Selection as Project* megtartja; szekvencia és grafika nem
+  tehető bele (önmagát tartalmazhatná). Hiányzó elem, sablon-előnézet vagy más projektbe vitt
+  sablon esetén a réteg üres. Lejátszás, export és a GPU-út ugyanazt a képet kapja. Parancs:
+  `graphics.newMedia` (alapból a Project panelen kijelölt elem). Qt6: *Media* szakasz és
+  *New Media Layer* gomb az Essential Graphics panelen; az új szöveg mind a 32 katalógusban.
 
 ## 5. Sorrend és függőségek
 

@@ -200,7 +200,7 @@ fn insert_effects() -> Vec<&'static cfa4_project::EffectDef> {
 /// Submixes a strip may route to (all of them for tracks; only later ones for submixes).
 fn targets(seq: &Sequence, id: TrackId) -> Vec<&Track> {
     let me = seq.submix_tracks.iter().position(|t| t.id == id);
-    seq.submix_tracks.iter().enumerate().filter(|(i, _)| me.is_none_or(|m| *i > m)).map(|(_, t)| t).collect()
+    seq.submix_tracks.iter().enumerate().filter(|(i, _)| me.is_none_or(|m| *i > m)).map(|(_, t)| &**t).collect()
 }
 
 // ------------------------------------------------------------------------------------- track mixer
