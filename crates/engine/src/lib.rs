@@ -1639,6 +1639,8 @@ mod dcp_import_tests;
 #[cfg(test)]
 mod dnx_conventions_tests;
 #[cfg(test)]
+mod edit_latency_tests;
+#[cfg(test)]
 mod effect_toggle_tests;
 #[cfg(test)]
 mod effects_inspect_tests;
