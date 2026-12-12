@@ -692,7 +692,8 @@ pub fn multicam_clip_at(s: &Session, t: Tick) -> Option<(TrackId, TrackItem)> {
     let q = s.active_sequence()?;
     let tg = s.targeting().targeted;
     let at = |tr: &Track| tr.item_at(t).filter(|i| i.multicam.is_some_and(|m| m.enabled) && s.project.sequence(i.item).is_some()).cloned();
-    let order: Vec<&Track> = if s.state.multicam_view.top_down { q.video_tracks.iter().rev().collect() } else { q.video_tracks.iter().collect() };
+    let order: Vec<&Track> =
+        if s.state.multicam_view.top_down { q.video_tracks.iter().rev().map(|t| &**t).collect() } else { q.video_tracks.iter().map(|t| &**t).collect() };
     let targeted = order.iter().filter(|tr| tg.contains(&tr.id)).find_map(|tr| at(tr).map(|i| (tr.id, i)));
     targeted.or_else(|| order.iter().find_map(|tr| at(tr).map(|i| (tr.id, i))))
 }
@@ -833,7 +834,7 @@ fn flatten(s: &mut Session, p: &Value) -> Result<Value> {
         for k in have..need_a {
             let id = TrackId(pr.alloc_id());
             if let Some(q) = pr.sequence_mut(seq_id) {
-                q.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", k + 1)));
+                q.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", k + 1)).into());
             }
         }
         let new_ids = seq_edit(pr, seq_id, &media, |seq, ctx| {

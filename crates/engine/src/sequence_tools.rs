@@ -725,7 +725,7 @@ pub(crate) fn place_sequence_clips(
                 let id = TrackId(p.alloc_id());
                 let tracks = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?.tracks_mut(kind);
                 let (word, n) = (if kind == TrackKind::Video { "Video" } else { "Audio" }, tracks.len() + 1);
-                tracks.push(cfa4_project::Track::new(id, kind, format!("{word} {n}")));
+                tracks.push(cfa4_project::Track::new(id, kind, format!("{word} {n}")).into());
             }
             let id = p.sequence(seq_id).and_then(|q| q.tracks(kind).get(index)).map(|t| t.id).ok_or(EngineError::NoSequence)?;
             dest.insert((is_audio, lane), id);
@@ -791,7 +791,7 @@ fn placement(p: &Value, key: &str, letter: char, len: usize) -> Result<usize> {
 
 /// Give the tracks that still carry a default name (`<prefix> <number>`) the number of their
 /// place, as Premiere numbers its tracks; a track the user named keeps its name.
-fn renumber(tracks: &mut [cfa4_project::Track], prefix: &str) {
+fn renumber(tracks: &mut [cfa4_project::Shared<cfa4_project::Track>], prefix: &str) {
     for (i, t) in tracks.iter_mut().enumerate() {
         let default = t.name.strip_prefix(prefix).and_then(|r| r.strip_prefix(' ')).is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()));
         if default {
@@ -859,7 +859,7 @@ pub(crate) fn add_tracks(s: &mut Session, p: &Value) -> Result<Value> {
                 if let Some(slot) = ids.get_mut(k) {
                     slot.push(t.id.0);
                 }
-                tracks.insert(at + i, t);
+                tracks.insert(at + i, t.into());
             }
             if n > 0 {
                 renumber(tracks, prefix);

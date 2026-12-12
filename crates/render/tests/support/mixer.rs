@@ -94,7 +94,7 @@ impl Rig {
     }
     pub(crate) fn add_submix(&mut self, name: &str) -> TrackId {
         let id = TrackId(self.p.alloc_id());
-        self.p.sequence_mut(self.seq).unwrap().submix_tracks.push(Track::new(id, TrackKind::Audio, name.into()));
+        self.p.sequence_mut(self.seq).unwrap().submix_tracks.push(Track::new(id, TrackKind::Audio, name.into()).into());
         id
     }
     pub(crate) fn submix(&mut self, id: TrackId) -> &mut Track {

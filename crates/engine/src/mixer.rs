@@ -766,7 +766,7 @@ fn add_submix(s: &mut Session, p: &Value) -> Result<Value> {
         let n = seq.submix_tracks.len() + 1;
         let mut t = Track::new(id, TrackKind::Audio, name.unwrap_or_else(|| format!("Submix {n}")));
         t.channels = channels;
-        seq.submix_tracks.push(t);
+        seq.submix_tracks.push(t.into());
         Ok(id)
     })?;
     let seq = active_seq(s)?;

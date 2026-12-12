@@ -509,7 +509,7 @@ fn move_clips(s: &mut Session, p: &Value) -> Result<Value> {
             let id = TrackId(ctx.alloc());
             let mut track = Track::new(id, kind, format!("{prefix} {}", tracks.len() + 1));
             track.channels = channels;
-            tracks.push(track);
+            tracks.push(track.into());
             destinations.push((source, id));
         }
         Ok(moves
@@ -1017,7 +1017,7 @@ pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize,
             copy
         });
         for (k, id) in ids {
-            let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()));
+            let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()).into());
             t.id = id;
             t.name = format!("Audio {}", k + 1);
             t.items.clear();
@@ -4456,7 +4456,7 @@ fn cut_range(q: &cfa4_project::Sequence, tracks: &[TrackId], range: TimeRange, c
     let mut clips = Vec::new();
     for (kind, list) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
         for (ti, t) in list.iter().enumerate().filter(|(_, t)| !t.locked && tracks.contains(&t.id)) {
-            let mut t = t.clone();
+            let mut t: Track = (**t).clone();
             edit::split_track_at(&mut t, range.start, ctx, &mut links);
             edit::split_track_at(&mut t, range.end(), ctx, &mut links);
             clips.extend(t.items.into_iter().filter(|i| i.start >= range.start && i.end() <= range.end()).map(|i| (kind, ti, i)));
@@ -4676,7 +4676,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
                 Some(i) => i,
                 None => {
                     let (word, n) = (if kind == TrackKind::Video { "Video" } else { "Audio" }, tracks.len() + 1);
-                    tracks.push(cfa4_project::Track::new(TrackId(new_track), kind, format!("{word} {n}")));
+                    tracks.push(cfa4_project::Track::new(TrackId(new_track), kind, format!("{word} {n}")).into());
                     tracks.len() - 1
                 }
             };
@@ -5584,7 +5584,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
         "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name()})).collect::<Vec<_>>(),
-        "video": q.video_tracks.iter().map(tr).collect::<Vec<_>>(),
+        "video": q.video_tracks.iter().map(|t| tr(t)).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
         "audio": q.audio_tracks.iter().map(|t| {
             let mut v = tr(t);

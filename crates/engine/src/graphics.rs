@@ -156,7 +156,7 @@ pub(crate) fn place_video_clip(
                     Some(i) => i,
                     None => {
                         let n = q.video_tracks.len() + 1;
-                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")));
+                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")).into());
                         q.video_tracks.len() - 1
                     }
                 }

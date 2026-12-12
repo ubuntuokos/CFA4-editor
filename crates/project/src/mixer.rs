@@ -394,10 +394,10 @@ impl crate::Sequence {
 
     /// An audio or submix track (the strips that have a fader besides the Mix).
     pub fn mix_track(&self, id: TrackId) -> Option<&Track> {
-        self.audio_tracks.iter().chain(&self.submix_tracks).find(|t| t.id == id)
+        self.audio_tracks.iter().chain(&self.submix_tracks).find(|t| t.id == id).map(|t| &**t)
     }
     pub fn mix_track_mut(&mut self, id: TrackId) -> Option<&mut Track> {
-        self.audio_tracks.iter_mut().chain(self.submix_tracks.iter_mut()).find(|t| t.id == id)
+        self.audio_tracks.iter_mut().chain(self.submix_tracks.iter_mut()).find(|t| t.id == id).map(|t| &mut **t)
     }
     /// Channel format of the bus strip `id` feeds (its output submix, or the Mix).
     pub fn output_channels(&self, id: TrackId) -> crate::AudioChannels {

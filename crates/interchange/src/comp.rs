@@ -819,15 +819,15 @@ fn build_sequence(
             };
         }
         build_track(b, &mut track, kind, t, sources, item_of, report);
-        seq.tracks_mut(kind).push(track);
+        seq.tracks_mut(kind).push(track.into());
     }
     if seq.video_tracks.is_empty() {
         let t = b.track(TrackKind::Video, 0);
-        seq.video_tracks.push(t);
+        seq.video_tracks.push(t.into());
     }
     if seq.audio_tracks.is_empty() {
         let t = b.track(TrackKind::Audio, 0);
-        seq.audio_tracks.push(t);
+        seq.audio_tracks.push(t.into());
     }
     link_clips(b, &mut seq);
     seq
