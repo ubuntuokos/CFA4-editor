@@ -2546,6 +2546,76 @@
    "class": "other",
    "crate": "cfa4-color",
    "kind": "enum",
+   "module": "clf.rs",
+   "name": "BitDepth"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf.rs",
+   "name": "CdlStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf.rs",
+   "name": "Clf"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf.rs",
+   "name": "ClfNode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf.rs",
+   "name": "ClfOp"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf.rs",
+   "name": "ExponentStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf.rs",
+   "name": "HalfTable"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf.rs",
+   "name": "LogParams"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf.rs",
+   "name": "LogStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf.rs",
+   "name": "RangeStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
    "module": "grade.rs",
    "name": "GradeSpace"
   },
