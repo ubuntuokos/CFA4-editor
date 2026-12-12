@@ -225,6 +225,9 @@ pub struct Exporter {
     overlapped_steps: u64,
     brand: Brand,
     venc: Box<dyn VideoEncoder>,
+    /// The renditions after the first of an HLS ladder: each scales the rendered picture down and
+    /// has an encoder of its own.
+    ladder: Vec<Rung>,
     aenc: Option<Box<dyn AudioEncoder>>,
     audio: Option<AudioOut>,
     /// The loudness pass ran (or is not needed).
@@ -262,6 +265,15 @@ pub struct Exporter {
     t0: web_time::Instant,
 }
 
+/// A smaller picture rendition of an HLS ladder.
+struct Rung {
+    w: u32,
+    h: u32,
+    venc: Box<dyn VideoEncoder>,
+    /// Its encoded packets not handed to the muxer yet.
+    queued: Vec<EncodedPacket>,
+}
+
 /// Whether [`Exporter`] handles a format.
 pub fn stepped(format: Format) -> bool {
     matches!(
@@ -289,6 +301,14 @@ pub fn stepped(format: Format) -> bool {
 /// writes HDR.
 pub(crate) fn hdr_output(working_hdr: bool, sdr: bool, format: Format) -> bool {
     working_hdr && !sdr && matches!(format, Format::H264 | Format::Hevc | Format::Av1 | Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform)
+}
+
+/// The peak bitrate of a rendition with the target `kbps`: the target for CBR, else 1.5 times.
+fn rung_max_kbps(settings: &ExportSettings, kbps: u32) -> u32 {
+    match settings.bitrate_mode {
+        BitrateMode::Cbr => kbps,
+        _ => (u64::from(kbps) * 3 / 2).min(u64::from(u32::MAX)) as u32,
+    }
 }
 
 fn make_venc(settings: &ExportSettings, w: u32, h: u32, rate: FrameRate) -> Result<Box<dyn VideoEncoder>> {
@@ -350,6 +370,21 @@ impl Exporter {
         let two_pass = settings.video_format() == Format::H264 && settings.bitrate_mode == BitrateMode::Vbr2Pass;
         settings.h264_pass = if two_pass { H264Pass::First } else { H264Pass::Single };
         let range = export_range(&project, seq, &settings)?;
+        // an HLS ladder renders the sequence once, at the size of its largest rendition
+        let mut rungs = Vec::new();
+        if !settings.hls_ladder.is_empty() {
+            if hdr_out {
+                return Err(ExportError::Unsupported("an HLS ladder is SDR only for now".into()));
+            }
+            rungs = crate::hls_out::ladder_sizes(&settings.hls_ladder, r.width, r.height);
+            if let Some(&(w, h, kbps)) = rungs.first() {
+                settings.bitrate_kbps = kbps;
+                settings.max_bitrate_kbps = Some(rung_max_kbps(&settings, kbps));
+                if (w, h) != (r.width, r.height) {
+                    settings.frame_size = Some((w, h));
+                }
+            }
+        }
         let pipe = Arc::new(Pipeline::new(project.clone(), seq, &settings, hdr_out)?.with_deep_sdr(deep_sdr_output(settings.video_format())));
         let (f0, f1) = frame_span(pipe.rate, range);
         let nframes = (f1 - f0) as u64;
@@ -358,6 +393,17 @@ impl Exporter {
             progress.set_status(format!("Exporting {} frames ({})", nframes, settings.format.label()));
         }
         let venc = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        let mut ladder = Vec::new();
+        for &(w, h, kbps) in rungs.iter().skip(1) {
+            let mut rung_settings = settings.clone();
+            rung_settings.bitrate_kbps = kbps;
+            rung_settings.max_bitrate_kbps = Some(rung_max_kbps(&settings, kbps));
+            let rung = Rung { w, h, venc: make_venc(&rung_settings, w, h, pipe.rate)?, queued: Vec::new() };
+            if rung.venc.timescale() != venc.timescale() {
+                return Err(ExportError::Encode("internal: the HLS renditions have different timescales".into()));
+            }
+            ladder.push(rung);
+        }
         let brand = if settings.format.is_mp4_with(settings.multiplexer) { Brand::Mp4 } else { Brand::Mov };
         let audio = if settings.has_audio() { Some(AudioOut::new(project.clone(), seq, &settings, range)?) } else { None };
         let aenc: Option<Box<dyn AudioEncoder>> = match (&audio, settings.audio_codec()) {
@@ -389,6 +435,7 @@ impl Exporter {
             overlapped_steps: 0,
             brand,
             venc,
+            ladder,
             aenc,
             audio,
             measured,
@@ -567,7 +614,11 @@ impl Exporter {
             return m.write_video(packets);
         }
         if let Some(m) = self.hls.as_mut() {
-            return m.write_video(packets);
+            m.write_video(0, packets)?;
+            for (i, r) in self.ladder.iter_mut().enumerate() {
+                m.write_video(i + 1, std::mem::take(&mut r.queued))?;
+            }
+            return Ok(());
         }
         if let Some(m) = self.mpeg.as_mut() {
             return m.write_video(packets);
@@ -650,6 +701,16 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                ladder: self
+                    .ladder
+                    .iter()
+                    .map(|r| crate::hls_out::HlsVariantSetup {
+                        width: r.w,
+                        height: r.h,
+                        video: r.venc.sample_entry(),
+                        video_delay: r.venc.media_start().unwrap_or(0),
+                    })
+                    .collect(),
             })?);
             return Ok(());
         }
@@ -805,6 +866,10 @@ impl Exporter {
         }
         let mut tail = std::mem::take(&mut self.queued);
         tail.extend(self.venc.flush()?);
+        for r in &mut self.ladder {
+            let last = r.venc.flush()?;
+            r.queued.extend(last);
+        }
         self.write_video(tail)?;
         self.write_audio(mixed)?;
         if let (Some(m), Some(a)) = (self.hls.as_mut(), self.aenc.as_mut()) {
@@ -987,6 +1052,17 @@ impl Exporter {
                     index: ((f - self.f0) as u64 + k as u64) * n + e as u64,
                 };
                 packets.extend(self.venc.encode(&fr)?);
+                // the smaller renditions of an HLS ladder, scaled down from the same picture
+                if !self.ladder.is_empty() {
+                    let (w, h, index) = (self.pipe.w as usize, self.pipe.h as usize, fr.index);
+                    self.ladder.par_iter_mut().try_for_each(|r| -> Result<()> {
+                        let small = crate::pipeline::downscale_rgba8(rgba, w, h, r.w as usize, r.h as usize);
+                        let sf = EncoderFrame { width: r.w, height: r.h, rgba: &small, hdr: None, index };
+                        let p = r.venc.encode(&sf)?;
+                        r.queued.extend(p);
+                        Ok(())
+                    })?;
+                }
             }
         }
         Ok(packets)

@@ -22,6 +22,35 @@ use crate::{EncodedPacket, ExportError, ExportSettings, Result, write_output};
 /// Target segment length (Apple's HLS authoring guidance).
 pub const SEGMENT_SECONDS: u64 = 6;
 
+/// The keyframe distance (pictures) for segments of `seconds` at `fps`: `keyint` when it divides the
+/// segment length in pictures, else the whole segment, so every segment starts on a keyframe.
+pub(crate) fn segment_keyint(keyint: u32, seconds: u32, fps: f64) -> u32 {
+    let segment = (fps * f64::from(seconds)).round().clamp(1.0, f64::from(u32::MAX)) as u32;
+    if keyint >= 1 && keyint <= segment && segment.is_multiple_of(keyint) { keyint } else { segment }
+}
+
+/// The renditions of a ladder for a sequence of `width` by `height`: (width, height, kbit/s), largest
+/// first. Taller renditions are dropped; the width keeps the aspect ratio, cut down to an even
+/// number. When every rendition is taller, the largest is made at the sequence size.
+pub(crate) fn ladder_sizes(ladder: &[crate::HlsRung], width: u32, height: u32) -> Vec<(u32, u32, u32)> {
+    let mut rungs: Vec<crate::HlsRung> = ladder.iter().copied().filter(|r| r.height <= height).collect();
+    rungs.sort_by_key(|r| std::cmp::Reverse(r.height));
+    if rungs.is_empty() {
+        return ladder.iter().max_by_key(|r| r.height).map(|r| vec![(width, height, r.bitrate_kbps)]).unwrap_or_default();
+    }
+    rungs
+        .iter()
+        .map(|r| {
+            let w = if r.height == height {
+                width
+            } else {
+                ((u64::from(r.height) * u64::from(width) + u64::from(height.max(1)) / 2) / u64::from(height.max(1))) as u32 & !1
+            };
+            (w.max(2), r.height, r.bitrate_kbps)
+        })
+        .collect()
+}
+
 /// The files of an HLS export to `path` with a `height`-line rendition.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HlsFiles {
@@ -101,6 +130,16 @@ pub(crate) struct HlsSetup<'a> {
     pub chapters: Vec<cfa4_isobmff::Chapter>,
     /// The audio sample entry, sample rate and encoder delay (priming) in samples.
     pub audio: Option<(SampleEntry, u32, u32)>,
+    /// The renditions after the first (the largest), smaller ones; empty for one rendition.
+    pub ladder: Vec<HlsVariantSetup>,
+}
+
+/// One more picture rendition of a ladder.
+pub(crate) struct HlsVariantSetup {
+    pub width: u32,
+    pub height: u32,
+    pub video: SampleEntry,
+    pub video_delay: i64,
 }
 
 /// One written segment.
@@ -124,50 +163,127 @@ struct AudioRendition {
     seg_start: u64,
 }
 
-/// An HLS export in progress: picture and sound in separate segments (one track per fragmented
-/// MP4), each with a media playlist; the multivariant playlist declares the sound as an
-/// `EXT-X-MEDIA` audio group the picture's variant refers to.
-pub(crate) struct HlsMux {
-    settings: ExportSettings,
+/// One picture rendition (a ladder rung): its own fragmented MP4, segments and media playlist.
+struct VideoRendition {
     files: HlsFiles,
     frag: FragmentedWriter<Vec<u8>>,
     vt: usize,
-    audio: Option<AudioRendition>,
-    v_ts: u64,
-    a_ts: u64,
     video_delay: i64,
     /// Video packets not in a segment yet, with their decode times.
     vq: VecDeque<(u64, EncodedPacket)>,
     v_end: u64,
-    /// AAC access units not in a segment yet: decode time, data, duration.
-    aq: VecDeque<(u64, Vec<u8>, u32)>,
-    a_end: u64,
     /// Decode times of the key frames that start the next segments.
     cuts: VecDeque<u64>,
     last_cut: u64,
     seg_start: u64,
     segments: Vec<Segment>,
-    /// Bytes written (playlists included at the end).
-    bytes: u64,
     /// `CODECS` of the picture alone (the sound is `mp4a.40.2`).
-    video_codecs: String,
+    codecs: String,
     width: u32,
     height: u32,
+}
+
+impl VideoRendition {
+    fn new(settings: &ExportSettings, opts: &WriterOptions, v: HlsVariantSetup, video_timescale: u32) -> Result<(Self, u64)> {
+        let files = hls_files(&settings.path, v.height);
+        let mut frag = FragmentedWriter::new(Vec::new(), opts.clone());
+        let codecs = video_codecs(&v.video);
+        let vt = frag.add_track(TrackConfig::new(v.video, video_timescale)).map_err(mux_err)?;
+        frag.write_init_segment().map_err(mux_err)?;
+        let init = std::mem::take(frag.get_mut());
+        let bytes = write_output(settings, &files.init, init)?;
+        let r = VideoRendition {
+            files,
+            frag,
+            vt,
+            video_delay: v.video_delay,
+            vq: VecDeque::new(),
+            v_end: 0,
+            cuts: VecDeque::new(),
+            last_cut: 0,
+            seg_start: 0,
+            segments: Vec::new(),
+            codecs,
+            width: v.width,
+            height: v.height,
+        };
+        Ok((r, bytes))
+    }
+
+    /// Queue `packets`; a key frame after at least `target` since the last cut starts a segment.
+    fn push(&mut self, packets: Vec<EncodedPacket>, target: u64) {
+        for p in packets {
+            if p.key && self.v_end > self.last_cut && self.v_end - self.last_cut >= target {
+                self.cuts.push_back(self.v_end);
+                self.last_cut = self.v_end;
+            }
+            let dts = self.v_end;
+            self.v_end = self.v_end.saturating_add(u64::from(p.duration));
+            self.vq.push_back((dts, p));
+        }
+    }
+
+    /// Write the samples before video time `end` as the next segment; returns the bytes written.
+    fn cut(&mut self, settings: &ExportSettings, end: u64, v_ts: u64) -> Result<u64> {
+        let mut last = self.seg_start;
+        while self.vq.front().is_some_and(|(dts, _)| *dts < end) {
+            let Some((dts, p)) = self.vq.pop_front() else { break };
+            last = dts.saturating_add(u64::from(p.duration));
+            let cto = i64::from(p.composition_offset).saturating_sub(self.video_delay);
+            let cto = i32::try_from(cto).unwrap_or(0);
+            self.frag.write_sample(self.vt, WriteSample { data: &p.data, duration: p.duration, composition_offset: cto, is_sync: p.key }).map_err(mux_err)?;
+        }
+        self.frag.flush_fragment().map_err(mux_err)?;
+        let data = std::mem::take(self.frag.get_mut());
+        if data.is_empty() {
+            return Ok(0);
+        }
+        let path = self.files.segment(self.segments.len());
+        let n = write_output(settings, &path, data)?;
+        let duration = last.saturating_sub(self.seg_start);
+        let seconds = duration as f64 / v_ts as f64;
+        self.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
+        self.seg_start = last;
+        Ok(n)
+    }
+}
+
+/// An HLS export in progress: picture renditions and sound in separate segments (one track per
+/// fragmented MP4), each with a media playlist; the multivariant playlist lists every picture
+/// rendition and declares the sound as an `EXT-X-MEDIA` audio group they all refer to. The first
+/// rendition (the largest) decides where the sound is cut; all renditions must be cut at the same
+/// times, which [`HlsMux::finish`] checks.
+pub(crate) struct HlsMux {
+    settings: ExportSettings,
+    renditions: Vec<VideoRendition>,
+    audio: Option<AudioRendition>,
+    v_ts: u64,
+    a_ts: u64,
+    /// AAC access units not in a segment yet: decode time, data, duration.
+    aq: VecDeque<(u64, Vec<u8>, u32)>,
+    a_end: u64,
+    /// Bytes written (playlists included at the end).
+    bytes: u64,
     rate: FrameRate,
 }
 
 impl HlsMux {
     pub fn new(s: HlsSetup<'_>) -> Result<Self> {
-        let files = hls_files(&s.settings.path, s.height);
         let mut opts = WriterOptions::new(Brand::Mp4);
         opts.metadata = s.settings.metadata.udta();
         opts.chapters = s.chapters;
-        let mut frag = FragmentedWriter::new(Vec::new(), opts.clone());
-        let codecs = video_codecs(&s.video);
-        let vt = frag.add_track(TrackConfig::new(s.video, s.video_timescale)).map_err(mux_err)?;
-        frag.write_init_segment().map_err(mux_err)?;
-        let init = std::mem::take(frag.get_mut());
-        let mut bytes = write_output(s.settings, &files.init, init)?;
+        let first = HlsVariantSetup { width: s.width, height: s.height, video: s.video, video_delay: s.video_delay };
+        let (first, mut bytes) = VideoRendition::new(s.settings, &opts, first, s.video_timescale)?;
+        let mut renditions = vec![first];
+        for v in s.ladder {
+            if renditions.iter().any(|r| r.height == v.height) {
+                return Err(ExportError::Unsupported(format!("the HLS ladder has two {}-line renditions", v.height)));
+            }
+            let (r, n) = VideoRendition::new(s.settings, &opts, v, s.video_timescale)?;
+            bytes = bytes.saturating_add(n);
+            renditions.push(r);
+        }
+        let files = &renditions[0].files;
         let (audio, a_ts) = match s.audio {
             Some((entry, sr, priming)) => {
                 let channels = entry.audio.as_ref().map_or(2, |a| a.channels);
@@ -184,41 +300,33 @@ impl HlsMux {
         };
         Ok(HlsMux {
             settings: s.settings.clone(),
-            files,
-            frag,
-            vt,
+            renditions,
             audio,
             v_ts: u64::from(s.video_timescale.max(1)),
             a_ts,
-            video_delay: s.video_delay,
-            vq: VecDeque::new(),
-            v_end: 0,
             aq: VecDeque::new(),
             a_end: 0,
-            cuts: VecDeque::new(),
-            last_cut: 0,
-            seg_start: 0,
-            segments: Vec::new(),
             bytes,
-            video_codecs: codecs,
-            width: s.width,
-            height: s.height,
             rate: s.rate,
         })
     }
 
-    pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {
-        let target = SEGMENT_SECONDS.saturating_mul(self.v_ts);
-        for p in packets {
-            if p.key && self.v_end > self.last_cut && self.v_end - self.last_cut >= target {
-                self.cuts.push_back(self.v_end);
-                self.last_cut = self.v_end;
-            }
-            let dts = self.v_end;
-            self.v_end = self.v_end.saturating_add(u64::from(p.duration));
-            self.vq.push_back((dts, p));
+    /// Picture packets of rendition `variant` (0 = the first, largest one).
+    pub fn write_video(&mut self, variant: usize, packets: Vec<EncodedPacket>) -> Result<()> {
+        let target = u64::from(self.settings.hls_segment_seconds.unwrap_or(SEGMENT_SECONDS as u32)).saturating_mul(self.v_ts);
+        let Some(r) = self.renditions.get_mut(variant) else {
+            return Err(ExportError::Encode(format!("internal: HLS rendition {variant} does not exist")));
+        };
+        r.push(packets, target);
+        if variant == 0 {
+            return self.pump();
         }
-        self.pump()
+        // the other renditions do not wait for the sound
+        while let Some(t) = self.renditions[variant].cuts.pop_front() {
+            let n = self.renditions[variant].cut(&self.settings, t, self.v_ts)?;
+            self.bytes = self.bytes.saturating_add(n);
+        }
+        Ok(())
     }
 
     /// AAC access units with their durations (samples).
@@ -236,37 +344,20 @@ impl HlsMux {
     }
 
     fn pump(&mut self) -> Result<()> {
-        while let Some(&t) = self.cuts.front() {
+        while let Some(&t) = self.renditions[0].cuts.front() {
             if !self.audio_reached(t) {
                 break;
             }
-            self.cuts.pop_front();
+            self.renditions[0].cuts.pop_front();
             self.segment(t)?;
         }
         Ok(())
     }
 
-    /// Write the samples before video time `end` as the next segment.
+    /// Write the first rendition's samples before video time `end` as the next segment, and the sound.
     fn segment(&mut self, end: u64) -> Result<()> {
-        let mut last = self.seg_start;
-        while self.vq.front().is_some_and(|(dts, _)| *dts < end) {
-            let Some((dts, p)) = self.vq.pop_front() else { break };
-            last = dts.saturating_add(u64::from(p.duration));
-            let cto = i64::from(p.composition_offset).saturating_sub(self.video_delay);
-            let cto = i32::try_from(cto).unwrap_or(0);
-            self.frag.write_sample(self.vt, WriteSample { data: &p.data, duration: p.duration, composition_offset: cto, is_sync: p.key }).map_err(mux_err)?;
-        }
-        self.frag.flush_fragment().map_err(mux_err)?;
-        let data = std::mem::take(self.frag.get_mut());
-        if !data.is_empty() {
-            let path = self.files.segment(self.segments.len());
-            let n = write_output(&self.settings, &path, data)?;
-            self.bytes = self.bytes.saturating_add(n);
-            let duration = last.saturating_sub(self.seg_start);
-            let seconds = duration as f64 / self.v_ts as f64;
-            self.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
-            self.seg_start = last;
-        }
+        let n = self.renditions[0].cut(&self.settings, end, self.v_ts)?;
+        self.bytes = self.bytes.saturating_add(n);
         self.audio_segment(end)
     }
 
@@ -285,7 +376,7 @@ impl HlsMux {
         if data.is_empty() {
             return Ok(());
         }
-        let path = self.files.audio_segment(a.segments.len());
+        let path = self.renditions[0].files.audio_segment(a.segments.len());
         let n = write_output(&self.settings, &path, data)?;
         self.bytes = self.bytes.saturating_add(n);
         let duration = last.saturating_sub(a.seg_start);
@@ -295,48 +386,72 @@ impl HlsMux {
         Ok(())
     }
 
-    /// Write the last segment and the playlists; returns (total bytes, files besides the path).
+    /// Write the last segments and the playlists; returns (total bytes, files besides the path).
     pub fn finish(mut self) -> Result<(u64, Vec<String>)> {
         // every cut, then everything left
-        while let Some(t) = self.cuts.pop_front() {
+        while let Some(t) = self.renditions[0].cuts.pop_front() {
             self.segment(t)?;
         }
         self.segment(u64::MAX)?;
-        let media = media_playlist(&self.segments, &self.files.init);
-        let multivariant = self.multivariant_playlist();
-        self.bytes = self.bytes.saturating_add(write_output(&self.settings, &self.files.media, media.into_bytes())?);
-        let mut extra = vec![self.files.media.clone(), self.files.init.clone()];
-        extra.extend((0..self.segments.len()).map(|n| self.files.segment(n)));
+        for i in 1..self.renditions.len() {
+            while let Some(t) = self.renditions[i].cuts.pop_front() {
+                let n = self.renditions[i].cut(&self.settings, t, self.v_ts)?;
+                self.bytes = self.bytes.saturating_add(n);
+            }
+            let n = self.renditions[i].cut(&self.settings, u64::MAX, self.v_ts)?;
+            self.bytes = self.bytes.saturating_add(n);
+        }
+        // the renditions share their segment boundaries, or players cannot switch between them
+        let lengths = |r: &VideoRendition| r.segments.iter().map(|s| s.duration).collect::<Vec<u64>>();
+        let reference = lengths(&self.renditions[0]);
+        if self.renditions.iter().skip(1).any(|r| lengths(r) != reference) {
+            return Err(ExportError::Encode("internal: the HLS renditions are not cut at the same key frames".into()));
+        }
+        let mut extra = Vec::new();
+        for r in &self.renditions {
+            let media = media_playlist(&r.segments, &r.files.init);
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &r.files.media, media.into_bytes())?);
+            extra.extend([r.files.media.clone(), r.files.init.clone()]);
+            extra.extend((0..r.segments.len()).map(|n| r.files.segment(n)));
+        }
+        let files = self.renditions[0].files.clone();
         if let Some(a) = &self.audio {
-            let media = media_playlist(&a.segments, &self.files.audio_init);
-            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &self.files.audio_media, media.into_bytes())?);
-            extra.extend([self.files.audio_media.clone(), self.files.audio_init.clone()]);
-            extra.extend((0..a.segments.len()).map(|n| self.files.audio_segment(n)));
+            let media = media_playlist(&a.segments, &files.audio_init);
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.audio_media, media.into_bytes())?);
+            extra.extend([files.audio_media.clone(), files.audio_init.clone()]);
+            extra.extend((0..a.segments.len()).map(|n| files.audio_segment(n)));
         }
         if self.settings.dash_manifest {
             let mpd = self.dash_manifest();
-            let path = dash_files(&self.files.multivariant);
+            let path = dash_files(&files.multivariant);
             self.bytes = self.bytes.saturating_add(write_output(&self.settings, &path, mpd.into_bytes())?);
             extra.push(path);
         }
-        self.bytes = self.bytes.saturating_add(write_output(&self.settings, &self.files.multivariant, multivariant.into_bytes())?);
+        let multivariant = self.multivariant_playlist();
+        self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.multivariant, multivariant.into_bytes())?);
         Ok((self.bytes, extra))
     }
 
     /// The DASH manifest over the same init and media segments as the playlists.
     fn dash_manifest(&self) -> String {
         let segments = |s: &[Segment]| s.iter().map(|s| s.duration).collect::<Vec<u64>>();
-        let mut reps = vec![DashRepresentation {
-            id: "video".into(),
-            media: DashMedia::Video { width: self.width, height: self.height, frame_rate: (self.rate.num, self.rate.den) },
-            codecs: self.video_codecs.clone(),
-            bandwidth: rates(&self.segments).0,
-            timescale: u32::try_from(self.v_ts).unwrap_or(u32::MAX),
-            init: file_name(&self.files.init),
-            segment_prefix: file_name(&self.files.segment_prefix),
-            start: 0,
-            segments: segments(&self.segments),
-        }];
+        let ladder = self.renditions.len() > 1;
+        let mut reps: Vec<DashRepresentation> = self
+            .renditions
+            .iter()
+            .map(|r| DashRepresentation {
+                id: if ladder { format!("video_{}p", r.height) } else { "video".into() },
+                media: DashMedia::Video { width: r.width, height: r.height, frame_rate: (self.rate.num, self.rate.den) },
+                codecs: r.codecs.clone(),
+                bandwidth: rates(&r.segments).0,
+                timescale: u32::try_from(self.v_ts).unwrap_or(u32::MAX),
+                init: file_name(&r.files.init),
+                segment_prefix: file_name(&r.files.segment_prefix),
+                start: 0,
+                segments: segments(&r.segments),
+            })
+            .collect();
+        let files = &self.renditions[0].files;
         if let Some(a) = &self.audio {
             reps.push(DashRepresentation {
                 id: "audio".into(),
@@ -344,18 +459,17 @@ impl HlsMux {
                 codecs: AUDIO_CODECS.into(),
                 bandwidth: rates(&a.segments).0,
                 timescale: a.sample_rate.max(1),
-                init: file_name(&self.files.audio_init),
-                segment_prefix: file_name(&self.files.audio_segment_prefix),
+                init: file_name(&files.audio_init),
+                segment_prefix: file_name(&files.audio_segment_prefix),
                 start: 0,
                 segments: segments(&a.segments),
             });
         }
-        let seconds: f64 = self.segments.iter().map(|s| s.seconds).sum();
+        let seconds: f64 = self.renditions[0].segments.iter().map(|s| s.seconds).sum();
         dash_mpd(seconds, &reps)
     }
 
     fn multivariant_playlist(&self) -> String {
-        let (v_peak, v_avg) = rates(&self.segments);
         let (a_peak, a_avg) = self.audio.as_ref().map_or((0, 0), |a| rates(&a.segments));
         let fps = self.rate.as_f64();
         let mut m = String::from("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-INDEPENDENT-SEGMENTS\n");
@@ -364,24 +478,34 @@ impl HlsMux {
                 m,
                 "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"{AUDIO_GROUP}\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"{}\",URI=\"{}\"",
                 a.channels,
-                file_name(&self.files.audio_media)
+                file_name(&self.renditions[0].files.audio_media)
             );
         }
-        // the variant's bandwidth covers the picture plus the sound it plays with (RFC 8216 §4.3.4.2)
-        let _ = write!(
-            m,
-            "#EXT-X-STREAM-INF:BANDWIDTH={},AVERAGE-BANDWIDTH={},CODECS=\"{}\",RESOLUTION={}x{},FRAME-RATE={:.3}",
-            v_peak.saturating_add(a_peak).max(1),
-            v_avg.saturating_add(a_avg).max(1),
-            if self.audio.is_some() { format!("{},{AUDIO_CODECS}", self.video_codecs) } else { self.video_codecs.clone() },
-            self.width,
-            self.height,
-            if fps.is_finite() { fps } else { 0.0 },
-        );
-        if self.audio.is_some() {
-            let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
+        // one variant per rendition, the highest bandwidth first
+        let mut order: Vec<(&VideoRendition, u64, u64)> = self
+            .renditions
+            .iter()
+            .map(|r| {
+                let (peak, avg) = rates(&r.segments);
+                // the variant's bandwidth covers the picture plus the sound it plays with (RFC 8216 §4.3.4.2)
+                (r, peak.saturating_add(a_peak).max(1), avg.saturating_add(a_avg).max(1))
+            })
+            .collect();
+        order.sort_by_key(|(_, peak, _)| std::cmp::Reverse(*peak));
+        for (r, peak, avg) in order {
+            let _ = write!(
+                m,
+                "#EXT-X-STREAM-INF:BANDWIDTH={peak},AVERAGE-BANDWIDTH={avg},CODECS=\"{}\",RESOLUTION={}x{},FRAME-RATE={:.3}",
+                if self.audio.is_some() { format!("{},{AUDIO_CODECS}", r.codecs) } else { r.codecs.clone() },
+                r.width,
+                r.height,
+                if fps.is_finite() { fps } else { 0.0 },
+            );
+            if self.audio.is_some() {
+                let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
+            }
+            let _ = writeln!(m, "\n{}", file_name(&r.files.media));
         }
-        let _ = writeln!(m, "\n{}", file_name(&self.files.media));
         m
     }
 }
@@ -438,5 +562,155 @@ mod tests {
         let mut c = cfa4_isobmff::AvcConfig::new(vec![vec![0x67, 0x64, 0, 0x28]], vec![vec![0x68]], 4);
         (c.profile, c.compatibility, c.level) = (100, 0, 40);
         assert_eq!(video_codecs(&SampleEntry::avc(c, 64, 36)), "avc1.640028");
+    }
+
+    use std::sync::{Arc, Mutex};
+
+    #[test]
+    fn ladder_sizes_follow_the_sequence() {
+        use crate::HlsRung;
+        let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+        let l = [rung(360, 800), rung(1080, 6000), rung(480, 1500), rung(720, 3000)];
+        assert_eq!(ladder_sizes(&l, 1920, 1080), [(1920, 1080, 6000), (1280, 720, 3000), (852, 480, 1500), (640, 360, 800)]);
+        // no enlarging: a 720p sequence drops the 1080p rendition
+        assert_eq!(ladder_sizes(&l, 1280, 720)[0], (1280, 720, 3000));
+        // every rendition taller: the largest at the sequence size
+        assert_eq!(ladder_sizes(&[rung(720, 3000), rung(1080, 6000)], 640, 360), [(640, 360, 6000)]);
+        assert!(ladder_sizes(&[], 640, 360).is_empty());
+    }
+
+    use crate::OutputSink;
+
+    fn entry(w: u16, h: u16) -> SampleEntry {
+        let mut c = cfa4_isobmff::AvcConfig::new(vec![vec![0x67, 0x64, 0, 0x28]], vec![vec![0x68]], 4);
+        (c.profile, c.compatibility, c.level) = (100, 0, 40);
+        SampleEntry::avc(c, w, h)
+    }
+
+    /// `n` pictures of 1/24 s (timescale 24), a key frame every `gop`, `size` bytes each.
+    fn packets(n: usize, gop: usize, size: usize) -> Vec<EncodedPacket> {
+        (0..n)
+            .map(|i| EncodedPacket {
+                data: vec![0, 0, 0, 2, 0x65, i as u8].into_iter().chain(std::iter::repeat_n(0, size)).collect(),
+                key: i % gop == 0,
+                duration: 1,
+                composition_offset: 0,
+            })
+            .collect()
+    }
+
+    type Files = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
+
+    fn mux(heights: &[u32], dash: bool, seconds: Option<u32>) -> (HlsMux, Files) {
+        let files: Files = Arc::default();
+        let sink = files.clone();
+        let settings = ExportSettings {
+            format: crate::Format::Hls,
+            path: "/o/Demo.m3u8".into(),
+            dash_manifest: dash,
+            hls_segment_seconds: seconds,
+            sink: Some(OutputSink(Arc::new(move |p: &str, d: Vec<u8>| {
+                sink.lock().unwrap().push((p.to_string(), d));
+                Ok(())
+            }))),
+            ..Default::default()
+        };
+        let variant = |h: u32| HlsVariantSetup { width: h * 16 / 9, height: h, video: entry((h * 16 / 9) as u16, h as u16), video_delay: 0 };
+        let first = variant(heights[0]);
+        let mux = HlsMux::new(HlsSetup {
+            settings: &settings,
+            width: first.width,
+            height: first.height,
+            rate: FrameRate::FPS_24,
+            video: first.video,
+            video_timescale: 24,
+            video_delay: 0,
+            chapters: Vec::new(),
+            audio: None,
+            ladder: heights[1..].iter().map(|h| variant(*h)).collect(),
+        })
+        .unwrap();
+        (mux, files)
+    }
+
+    fn text(files: &Files, name: &str) -> String {
+        let f = files.lock().unwrap();
+        String::from_utf8(f.iter().find(|(p, _)| p == name).unwrap_or_else(|| panic!("no {name}")).1.clone()).unwrap()
+    }
+
+    #[test]
+    fn a_ladder_is_cut_at_the_same_key_frames_and_listed_by_bandwidth() {
+        let (mut m, files) = mux(&[1080, 720, 360], true, Some(2));
+        // 7 s at 24 fps, a key frame every 2 s: every rendition gets segments of 2, 2, 2 and 1 s
+        for (v, size) in [(0, 900), (1, 400), (2, 100)] {
+            m.write_video(v, packets(168, 48, size)).unwrap();
+        }
+        let (_, extra) = m.finish().unwrap();
+        for h in [1080, 720, 360] {
+            let media = text(&files, &format!("/o/Demo_{h}p.m3u8"));
+            assert_eq!(media.matches("#EXTINF:").count(), 4, "{media}");
+            assert!(media.contains("#EXTINF:2.00000,\nDemo_{h}p_00000.m4s".replace("{h}", &h.to_string()).as_str()), "{media}");
+            assert!(media.contains("#EXTINF:1.00000,"), "{media}");
+            assert!(extra.contains(&format!("/o/Demo_{h}p_init.mp4")) && extra.contains(&format!("/o/Demo_{h}p_00003.m4s")));
+        }
+        let m3u8 = text(&files, "/o/Demo.m3u8");
+        let order: Vec<&str> = m3u8.lines().filter(|l| l.ends_with(".m3u8")).collect();
+        assert_eq!(order, ["Demo_1080p.m3u8", "Demo_720p.m3u8", "Demo_360p.m3u8"], "{m3u8}");
+        assert!(m3u8.contains("RESOLUTION=1920x1080") && m3u8.contains("RESOLUTION=640x360"), "{m3u8}");
+        let bandwidth: Vec<u64> = m3u8.lines().filter_map(|l| l.split("BANDWIDTH=").nth(1)?.split(',').next()?.parse().ok()).collect();
+        assert!(bandwidth.windows(2).all(|w| w[0] > w[1]), "{bandwidth:?}");
+        // DASH: one Representation per rendition in one AdaptationSet, with the same segments
+        let mpd = text(&files, "/o/Demo.mpd");
+        for h in [1080, 720, 360] {
+            assert!(mpd.contains(&format!("<Representation id=\"video_{h}p\"")), "{mpd}");
+            assert!(mpd.contains(&format!("media=\"Demo_{h}p_$Number%05d$.m4s\"")), "{mpd}");
+        }
+        assert_eq!(mpd.matches("<AdaptationSet").count(), 1, "{mpd}");
+    }
+
+    #[test]
+    fn renditions_cut_elsewhere_are_an_error() {
+        let (mut m, _) = mux(&[720, 360], false, Some(2));
+        m.write_video(0, packets(168, 48, 100)).unwrap();
+        // the smaller rendition has its key frames every 3 s
+        m.write_video(1, packets(168, 72, 100)).unwrap();
+        let Err(e) = m.finish() else { panic!("segments that do not line up must be refused") };
+        assert!(e.to_string().contains("not cut at the same key frames"), "{e}");
+        // an unknown rendition is an error, not a panic
+        let (mut m, _) = mux(&[720], false, None);
+        assert!(m.write_video(1, packets(2, 1, 1)).is_err());
+    }
+
+    #[test]
+    fn one_rendition_keeps_the_single_variant_output() {
+        let (mut m, files) = mux(&[720], true, None);
+        m.write_video(0, packets(48, 24, 50)).unwrap();
+        m.finish().unwrap();
+        let m3u8 = text(&files, "/o/Demo.m3u8");
+        assert_eq!(m3u8.matches("#EXT-X-STREAM-INF").count(), 1, "{m3u8}");
+        assert!(text(&files, "/o/Demo.mpd").contains("<Representation id=\"video\""));
+    }
+
+    #[test]
+    fn two_renditions_of_one_height_are_refused() {
+        let settings = ExportSettings {
+            format: crate::Format::Hls,
+            path: "/o/Demo.m3u8".into(),
+            sink: Some(OutputSink(Arc::new(|_: &str, _: Vec<u8>| Ok(())))),
+            ..Default::default()
+        };
+        let r = HlsMux::new(HlsSetup {
+            settings: &settings,
+            width: 1280,
+            height: 720,
+            rate: FrameRate::FPS_24,
+            video: entry(1280, 720),
+            video_timescale: 24,
+            video_delay: 0,
+            chapters: Vec::new(),
+            audio: None,
+            ladder: vec![HlsVariantSetup { width: 1280, height: 720, video: entry(1280, 720), video_delay: 0 }],
+        });
+        assert!(r.is_err());
     }
 }

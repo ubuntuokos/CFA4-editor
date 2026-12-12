@@ -1550,6 +1550,19 @@ fn dash_manifest_is_a_parameter() {
     assert_eq!(r["settings"]["dashManifest"], true);
 }
 
+#[test]
+fn hls_segment_seconds_is_a_parameter() {
+    let mut s = demo();
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert!(r["settings"]["hlsSegmentSeconds"].is_null(), "the default is 6 s");
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":4})).unwrap();
+    assert_eq!(r["settings"]["hlsSegmentSeconds"], 4);
+    let r = s.execute("export.resolve", json!({"format":"hls", "settings":{"hlsSegmentSeconds":2}})).unwrap();
+    assert_eq!(r["settings"]["hlsSegmentSeconds"], 2);
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":-1})).is_err());
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":"6"})).is_err());
+}
+
 /// #1004: MXF OP1a with `mxfAncCaptions` carries the caption track as ST 436-1 ANC data (one CDP
 /// per frame on VANC line 9): our reader gives the cues back, ffprobe sees the data stream next
 /// to the picture, the other ST 334-2 rates (#1065) work too, and other rates, OP-Atom and D-10 are

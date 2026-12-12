@@ -2183,6 +2183,113 @@ fn hls_writes_a_dash_manifest_when_asked() {
     assert!(x.contains("width=\"64\" height=\"36\" frameRate=\"24\"") && x.contains("codecs=\"mp4a.40.2\""), "{x}");
 }
 
+#[test]
+fn hls_segment_length_fits_the_keyframe_distance() {
+    use crate::hls_out::segment_keyint;
+    // a distance that divides the segment stays; one that does not (or is longer) becomes the segment
+    assert_eq!(segment_keyint(48, 6, 24.0), 48);
+    assert_eq!(segment_keyint(24, 6, 24.0), 24);
+    assert_eq!(segment_keyint(50, 6, 24.0), 144);
+    assert_eq!(segment_keyint(300, 2, 24.0), 48);
+    assert_eq!(segment_keyint(0, 2, 24.0), 48);
+    // an odd rate: 29.97 fps, 4 s are 120 pictures
+    assert_eq!(segment_keyint(60, 4, 30000.0 / 1001.0), 60);
+    assert_eq!(segment_keyint(u32::MAX, 30, 1000.0), 30_000);
+    // the length is 1 to 30 seconds
+    for bad in [0, 31, u32::MAX] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(bad), ..Default::default() };
+        assert!(s.validate().is_err(), "{bad}");
+    }
+    for ok in [1, 6, 30] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(ok), ..Default::default() };
+        assert!(s.validate().is_ok(), "{ok}");
+    }
+}
+
+#[test]
+fn an_hls_ladder_is_validated() {
+    let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+    let with = |ladder: Vec<HlsRung>| ExportSettings { format: Format::Hls, hls_ladder: ladder, ..Default::default() };
+    assert!(with(vec![rung(720, 3000), rung(360, 800)]).validate().is_ok());
+    assert!(with(vec![rung(720, 3000), rung(720, 800)]).validate().is_err(), "a height twice");
+    assert!(with(vec![rung(721, 3000)]).validate().is_err(), "odd height");
+    assert!(with(vec![rung(720, 50)]).validate().is_err(), "too little bitrate");
+    assert!(with((1..=9).map(|n| rung(100 + 2 * n, 500)).collect()).validate().is_err(), "nine renditions");
+    let two_pass = ExportSettings { bitrate_mode: BitrateMode::Vbr2Pass, ..with(vec![rung(720, 3000)]) };
+    let e = two_pass.validate().unwrap_err().to_string();
+    assert!(e.contains("Two-pass VBR is not available with an HLS ladder yet"), "{e}");
+    let mp4 = ExportSettings { format: Format::H264, hls_ladder: vec![rung(720, 3000)], ..Default::default() };
+    assert!(mp4.validate().is_err(), "a ladder is HLS only");
+    let json = serde_json::to_value(with(vec![rung(720, 3000)])).unwrap();
+    assert_eq!(json["hlsLadder"], serde_json::json!([{"height": 720, "bitrateKbps": 3000}]));
+}
+
+#[test]
+fn an_hls_ladder_exports_every_rendition_at_the_same_key_frames() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 128, 72, Some(-6.0), 5);
+    let dir = Scratch::new("hls-ladder");
+    let path = dir.path("Demo.m3u8");
+    let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+    // 2 s segments; a rendition taller than the sequence (144) is left out
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        hls_segment_seconds: Some(2),
+        dash_manifest: true,
+        hls_ladder: vec![rung(36, 200), rung(144, 900), rung(72, 400), rung(18, 100)],
+        ..Default::default()
+    };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let lengths: Vec<Vec<f64>> =
+        [72, 36, 18].iter().map(|h| extinf(&std::fs::read_to_string(hls_files(&path, *h).media).unwrap_or_else(|e| panic!("{h}p: {e}")))).collect();
+    assert!(lengths[0].len() >= 3, "{lengths:?}");
+    assert_eq!(lengths[0], lengths[1], "{lengths:?}");
+    assert_eq!(lengths[0], lengths[2], "{lengths:?}");
+    assert!(!Path::new(&hls_files(&path, 144).media).exists(), "no enlarging");
+    for h in [72, 36, 18] {
+        assert!(r.extra_files.contains(&hls_files(&path, h).init), "{h}p");
+    }
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let streams: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-STREAM-INF")).collect();
+    assert_eq!(streams.len(), 3, "{m3u8}");
+    for (line, res) in streams.iter().zip(["RESOLUTION=128x72", "RESOLUTION=64x36", "RESOLUTION=32x18"]) {
+        assert!(line.contains(res), "{m3u8}");
+    }
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert_eq!(mpd.matches("<Representation id=\"video_").count(), 3, "{mpd}");
+    // the renditions are different pictures at different sizes
+    let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("export settings") else { return };
+    let _ = ffprobe;
+    for (h, w) in [(72u32, 128u64), (36, 64), (18, 32)] {
+        let Some(v) = ffprobe_json(&["-show_streams"], &hls_files(&path, h).media) else { return };
+        assert_eq!((v["streams"][0]["width"].as_u64(), v["streams"][0]["height"].as_u64()), (Some(w), Some(u64::from(h))), "{v}");
+    }
+}
+
+#[test]
+fn hls_cuts_segments_at_the_requested_length() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
+    let dir = Scratch::new("hls-segment-seconds");
+    let path = dir.path("Demo.m3u8");
+    // 2 s segments; the 100-picture distance asked for is cut down to the 48-picture segment
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        bitrate_kbps: 300,
+        keyframe_distance: Some(100),
+        hls_segment_seconds: Some(2),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    let video = extinf(&std::fs::read_to_string(&files.media).unwrap());
+    assert!(video.len() >= 4, "{video:?}");
+    for d in &video[..video.len() - 1] {
+        assert!((d - 2.0).abs() < 1e-3, "{video:?}");
+    }
+    assert!(video.last().is_some_and(|d| *d <= 2.0 + 1e-3), "{video:?}");
+}
+
 /// The segment durations (seconds) of each `SegmentTimeline` in an MPD, in document order.
 fn mpd_timelines(mpd: &str) -> Vec<Vec<f64>> {
     let attr = |tag: &str, name: &str| -> Option<u64> {
