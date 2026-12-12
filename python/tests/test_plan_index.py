@@ -58,6 +58,8 @@ def test_a_new_stage_file_of_an_existing_project_fails(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x", "CFA4-A-001-F2-TERV.md": "x"})
     errors = CHECK.check(root)
     assert len(errors) == 1 and "CFA4-A-001-F2-TERV.md" in errors[0]
+    # The message also says how a new, owner-approved project is registered.
+    assert "docs/plans/README.md" in errors[0] and "approval" in errors[0]
 
 
 def test_markdown_in_a_project_folder_fails(tmp_path: Path) -> None:
