@@ -76,7 +76,7 @@ pub enum Speaker {
 }
 
 /// The speaker of a DCA speaker index (ETSI TS 102 114 Table 7-9; FFmpeg's `DCA_SPEAKER_*`).
-fn dca_speaker(i: usize) -> Option<Speaker> {
+pub(crate) fn dca_speaker(i: usize) -> Option<Speaker> {
     use Speaker::*;
     Some(match i {
         0 => C,
