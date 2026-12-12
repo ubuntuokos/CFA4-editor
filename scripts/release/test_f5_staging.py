@@ -235,7 +235,7 @@ class F5StagingTests(unittest.TestCase):
                 "did not make crosscheck.streams run": lambda c: c["sound"]["report"]["checks"][3].update(status="NOT_RUN"),
                 "did not make crosscheck.duration run and agree": lambda c: c["sound"]["report"]["checks"][4].update(status="FAIL"),
                 "with FFmpeg off these rows still ran": lambda c: c["off"]["report"]["checks"][4].update(status="PASS"),
-                "off the report still names": lambda c: c["off"]["report"]["tools"].update(ffmpeg="9.1"),
+                "off the report still names": lambda c: c["off"]["report"]["tools"].update(ffmpeg="present"),
                 "second opinion and a human review": lambda c: c["off"]["report"]["summary"].update(verdict="PASS"),
                 "misses the render plan": lambda c: c["mismatch"]["report"]["checks"][2].update(status="NOT_RUN"),
                 "truncated file did not FAIL": lambda c: c["truncated"]["report"].update(
