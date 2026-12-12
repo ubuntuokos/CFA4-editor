@@ -29,6 +29,28 @@ pub(crate) fn segment_keyint(keyint: u32, seconds: u32, fps: f64) -> u32 {
     if keyint >= 1 && keyint <= segment && segment.is_multiple_of(keyint) { keyint } else { segment }
 }
 
+/// The renditions of a ladder for a sequence of `width` by `height`: (width, height, kbit/s), largest
+/// first. Taller renditions are dropped; the width keeps the aspect ratio, cut down to an even
+/// number. When every rendition is taller, the largest is made at the sequence size.
+pub(crate) fn ladder_sizes(ladder: &[crate::HlsRung], width: u32, height: u32) -> Vec<(u32, u32, u32)> {
+    let mut rungs: Vec<crate::HlsRung> = ladder.iter().copied().filter(|r| r.height <= height).collect();
+    rungs.sort_by_key(|r| std::cmp::Reverse(r.height));
+    if rungs.is_empty() {
+        return ladder.iter().max_by_key(|r| r.height).map(|r| vec![(width, height, r.bitrate_kbps)]).unwrap_or_default();
+    }
+    rungs
+        .iter()
+        .map(|r| {
+            let w = if r.height == height {
+                width
+            } else {
+                ((u64::from(r.height) * u64::from(width) + u64::from(height.max(1)) / 2) / u64::from(height.max(1))) as u32 & !1
+            };
+            (w.max(2), r.height, r.bitrate_kbps)
+        })
+        .collect()
+}
+
 /// The files of an HLS export to `path` with a `height`-line rendition.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HlsFiles {
@@ -543,6 +565,19 @@ mod tests {
     }
 
     use std::sync::{Arc, Mutex};
+
+    #[test]
+    fn ladder_sizes_follow_the_sequence() {
+        use crate::HlsRung;
+        let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+        let l = [rung(360, 800), rung(1080, 6000), rung(480, 1500), rung(720, 3000)];
+        assert_eq!(ladder_sizes(&l, 1920, 1080), [(1920, 1080, 6000), (1280, 720, 3000), (852, 480, 1500), (640, 360, 800)]);
+        // no enlarging: a 720p sequence drops the 1080p rendition
+        assert_eq!(ladder_sizes(&l, 1280, 720)[0], (1280, 720, 3000));
+        // every rendition taller: the largest at the sequence size
+        assert_eq!(ladder_sizes(&[rung(720, 3000), rung(1080, 6000)], 640, 360), [(640, 360, 6000)]);
+        assert!(ladder_sizes(&[], 640, 360).is_empty());
+    }
 
     use crate::OutputSink;
 

@@ -767,7 +767,11 @@ impl ExportSettings {
             }
         });
         // HLS with a segment length: the keyframe distance divides it, so each segment starts on a keyframe
-        let keyint = match self.hls_segment_seconds.filter(|_| self.format == Format::Hls) {
+        let keyint = match self
+            .hls_segment_seconds
+            .or((!self.hls_ladder.is_empty()).then_some(crate::hls_out::SEGMENT_SECONDS as u32))
+            .filter(|_| self.format == Format::Hls)
+        {
             Some(seconds) => crate::hls_out::segment_keyint(keyint, seconds, fps),
             None => keyint,
         };
