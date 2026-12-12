@@ -1318,6 +1318,22 @@ fn is_mpeg2_entry(fourcc: &[u8; 4], raw: &[u8]) -> bool {
     }
 }
 
+/// The name of an MPEG video sample entry that CFA4 keeps opaque (`CodecConfig::Unknown`), for the
+/// stream's codec label: `mp4v` is MPEG-4 Part 2 or, by its `esds` object type, MPEG-1/2 video
+/// (ffmpeg writes MPEG-2 into MP4 that way). `None`: not an MPEG video entry.
+pub(crate) fn mpeg_video_label(fourcc: &[u8; 4], raw: &[u8]) -> Option<&'static str> {
+    let oti = (fourcc == b"mp4v").then(|| esds_object_type(raw)).flatten();
+    if matches!(fourcc, b"mpg1" | b"m1v " | b"m1v1") || oti == Some(0x6A) {
+        Some("MPEG-1 video")
+    } else if is_mpeg2_entry(fourcc, raw) {
+        Some("MPEG-2 video")
+    } else if oti == Some(0x20) {
+        Some("MPEG-4 Part 2")
+    } else {
+        None
+    }
+}
+
 /// objectTypeIndication of the DecoderConfigDescriptor inside an `esds` box in `raw`.
 fn esds_object_type(raw: &[u8]) -> Option<u8> {
     let at = raw.windows(4).position(|w| w == b"esds")? + 8;
@@ -1373,6 +1389,31 @@ pub fn mpeg2_factory(e: &SampleEntry) -> Option<Result<Box<dyn VideoDecoder>>> {
             Some(Ok(Box::new(Mpeg2Decoder::new(header)) as Box<dyn VideoDecoder>))
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod mpeg_label_tests {
+    use super::mpeg_video_label;
+
+    /// The tail of an `mp4v` sample entry: an `esds` box whose object type is `oti`.
+    fn mp4v_esds(oti: u8) -> Vec<u8> {
+        let mut raw = vec![0u8; 78]; // the visual sample entry fields before the child boxes
+        raw.extend_from_slice(&[0, 0, 0, 0x20, b'e', b's', b'd', b's', 0, 0, 0, 0]);
+        raw.extend_from_slice(&[0x03, 0x12, 0, 1, 0]); // ES_Descriptor: ES_ID, no flags
+        raw.extend_from_slice(&[0x04, 0x0D, oti, 0x11, 0, 0, 0]); // DecoderConfigDescriptor
+        raw
+    }
+
+    #[test]
+    fn mp4v_is_named_by_its_object_type() {
+        assert_eq!(mpeg_video_label(b"mp4v", &mp4v_esds(0x61)), Some("MPEG-2 video"));
+        assert_eq!(mpeg_video_label(b"mp4v", &mp4v_esds(0x6A)), Some("MPEG-1 video"));
+        assert_eq!(mpeg_video_label(b"mp4v", &mp4v_esds(0x20)), Some("MPEG-4 Part 2"));
+        assert_eq!(mpeg_video_label(b"mp4v", &mp4v_esds(0x21)), None);
+        assert_eq!(mpeg_video_label(b"mp4v", b"no esds"), None);
+        assert_eq!(mpeg_video_label(b"xdv2", &[]), Some("MPEG-2 video"));
+        assert_eq!(mpeg_video_label(b"avc1", &mp4v_esds(0x61)), None);
     }
 }
 
