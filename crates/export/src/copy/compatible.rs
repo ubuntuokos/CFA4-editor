@@ -356,6 +356,11 @@ pub fn stream_copy_compatible(req: &StrictCopyRequest, progress: &Progress) -> R
 /// the allowlisted-adapter check (`BITSTREAM_EQUIVALENT`) for a transport stream. `req.output` is
 /// the existing file to check.
 pub fn validate_copy(req: &StrictCopyRequest, progress: &Progress) -> Result<StrictValidation, CopyError> {
+    if let (Ok(a), Ok(b)) = (req.source.canonicalize(), req.output.canonicalize())
+        && a == b
+    {
+        return Err(CopyError::new(Code::ContainerUnsupported, format!("{}: the copy to check is the source itself", req.output.display())));
+    }
     let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
     let f = cfa4_isobmff::open(&src)
         .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;

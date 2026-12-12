@@ -150,3 +150,24 @@ fn a_background_copy_is_a_job_that_can_be_cancelled() {
     }
     panic!("the copy job did not settle");
 }
+
+#[test]
+fn validate_refuses_a_guarantee_the_container_cannot_have_and_the_source_itself() {
+    let (mut s, src, dir) = setup("copy-validate-gate");
+    let ts = dir.join("c.ts");
+    s.execute("export.start", copy(&src, &ts, json!({"guarantee": "compatible"}))).unwrap();
+    let e = s.execute("export.validate", copy(&src, &ts, json!({"guarantee": "bit-exact"}))).unwrap_err().to_string();
+    assert!(e.contains("COPY_PAYLOAD_MODIFICATION_REQUIRED"), "{e}");
+    assert!(s.execute("export.validate", copy(&src, &src, json!({}))).is_err(), "the source is not a copy of itself");
+}
+
+#[test]
+fn an_explicit_track_list_is_checked_like_the_copy_checks_it() {
+    let (mut s, src, dir) = setup("copy-tracks");
+    let out = dir.join("t.mp4");
+    for list in [json!([0, 0]), json!([7])] {
+        assert!(s.execute("export.plan", copy(&src, &out, json!({"tracks": list.clone()}))).is_err(), "planned {list}");
+        assert!(s.execute("export.start", copy(&src, &out, json!({"tracks": list}))).is_err());
+    }
+    assert_eq!(s.execute("export.plan", copy(&src, &out, json!({"tracks": [0]}))).unwrap()["executable"], true);
+}

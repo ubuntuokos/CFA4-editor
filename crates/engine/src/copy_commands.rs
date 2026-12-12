@@ -158,6 +158,30 @@ fn request(s: &Session, p: &Value, cmd: &str, need_output: bool) -> Result<(Stri
     Ok((req, guarantee))
 }
 
+/// The tracks a copy takes by default: every video and audio track that has samples (as the
+/// copy itself selects them).
+fn copyable(f: &cfa4_isobmff::Mp4File) -> Vec<usize> {
+    (0..f.tracks.len()).filter(|&i| f.tracks.get(i).is_some_and(|t| matches!(t.kind, TrackKind::Video | TrackKind::Audio) && !t.samples.is_empty())).collect()
+}
+
+/// An explicit track list, checked the way the copy checks it: it exists, is video or audio, has
+/// samples, and is named once.
+fn check_tracks(f: &cfa4_isobmff::Mp4File, list: &[usize], cmd: &str) -> Result<()> {
+    for (n, &t) in list.iter().enumerate() {
+        let Some(tr) = f.tracks.get(t) else { return Err(bad(cmd, format!("the source has no track {t}"))) };
+        if !matches!(tr.kind, TrackKind::Video | TrackKind::Audio) {
+            return Err(bad(cmd, format!("track {t} is neither video nor audio")));
+        }
+        if tr.samples.is_empty() {
+            return Err(bad(cmd, format!("track {t} has no samples")));
+        }
+        if list.get(..n).is_some_and(|before| before.contains(&t)) {
+            return Err(bad(cmd, format!("track {t} is listed twice")));
+        }
+    }
+    Ok(())
+}
+
 /// What a guarantee does with `container` for the tracks of `f`: `Ok(adapters per track)` or the refusal.
 fn gate(
     f: &cfa4_isobmff::Mp4File,
@@ -191,7 +215,7 @@ fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
     let source = source_path(s, p, cmd)?;
     let file = std::fs::File::open(&source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", source.display())))?;
-    let all: Vec<usize> = (0..f.tracks.len()).collect();
+    let all = copyable(&f);
     let tracks: Vec<Value> = f
         .tracks
         .iter()
@@ -228,13 +252,12 @@ pub(crate) fn plan(s: &mut Session, p: &Value) -> Result<Value> {
     let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
     let chosen: Vec<usize> = match &req.tracks {
-        Some(t) => t.clone(),
-        None => (0..f.tracks.len()).filter(|&i| f.tracks.get(i).is_some_and(|t| matches!(t.kind, TrackKind::Video | TrackKind::Audio))).collect(),
+        Some(list) => {
+            check_tracks(&f, list, cmd)?;
+            list.clone()
+        }
+        None => copyable(&f),
     };
-    let missing: Vec<usize> = chosen.iter().copied().filter(|&i| i >= f.tracks.len()).collect();
-    if !missing.is_empty() {
-        return Err(bad(cmd, format!("the source has no track {missing:?}")));
-    }
     let mut out = json!({"scope": "copy", "guarantee": guarantee.id(), "container": container_id(req.container), "tracks": chosen});
     match gate(&f, &chosen, guarantee, req.container) {
         Ok(adapters) => {
@@ -323,6 +346,15 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
     let (req, guarantee) = request(s, p, cmd, true)?;
     if !req.output.is_file() {
         return Err(bad(cmd, format!("{}: no such file", req.output.display())));
+    }
+    // the guarantee and the container must go together, as for a copy
+    let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
+    let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
+    if let Err((code, why)) = gate(&f, &copyable(&f), guarantee, req.container) {
+        return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
+    }
+    if let Some(list) = &req.tracks {
+        check_tracks(&f, list, cmd)?;
     }
     let progress = Progress::default();
     match validate_copy(&req, &progress) {
