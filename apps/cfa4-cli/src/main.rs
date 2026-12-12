@@ -128,13 +128,14 @@ SUBCOMMANDS
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
-  media-ops list | doctor | plan '<request>' | run '<request>'
+  media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
                                 the allow-listed ffmpeg-skill operations (probe, check, scenes,
                                 cropdetect, look, loudness, cut, silence, export), run as a
                                 separate process with CFA4's FFmpeg (CFA4-FFMPEG-SKILL-PLAN-001):
                                 `list` the operations, `doctor` what is installed, `plan` checks a
                                 request and prints the process it would start (exit 2: rejected);
-                                `run` is not available before phase F2
+                                `run` executes it (needs the confining launcher
+                                CFA4_MEDIA_OPS_LAUNCHER; --unconfined for development)
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture

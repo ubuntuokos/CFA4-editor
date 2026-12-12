@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! `cfa4-cli media-ops`: the allow-listed ffmpeg-skill operations (CFA4-FFMPEG-SKILL-PLAN-001).
 //!
-//! Exit code: 0 done, 1 failed, 2 rejected (nothing ran). Phase F1 has `list`, `doctor` and `plan`;
-//! `run` validates the request and then says it cannot execute yet (the runner is phase F2).
+//! Exit code: 0 done, 1 failed (rolled back), 2 rejected (nothing ran). `run` needs the confining launcher
+//! (`CFA4_MEDIA_OPS_LAUNCHER`); `--unconfined` is for development only.
+//! A Ctrl-C ends this process but not the skill's process group; cancelling through the app (the
+//! runner's `cancel` flag) is phase F4.
 
 use cfa4_media_ops::catalog::{Kind, OPERATIONS, Output};
 use cfa4_media_ops::plan;
@@ -12,7 +14,7 @@ use serde_json::{Value, json};
 
 use crate::args::Args;
 
-const USAGE: &str = "media-ops list | doctor | plan '<request json>' | run '<request json>'";
+const USAGE: &str = "media-ops list | doctor | plan '<request json>' | run [--unconfined] '<request json>'";
 
 fn runtime() -> Runtime {
     Runtime::discover(cfa4_ffmpeg::MIN_VERSION)

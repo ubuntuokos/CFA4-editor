@@ -23,8 +23,12 @@ pub enum Kind {
     Cancelled,
     /// FFmpeg or ffprobe is missing on the child's `PATH`.
     MissingTool,
-    /// Unreadable, oversized or contradictory output of the skill.
+    /// Unreadable, oversized or contradictory output of the skill, or an output that is missing.
     MalformedOutput,
+    /// A source file changed during the run (AC-03): nothing is committed.
+    SourceChanged,
+    /// The memory budget was exceeded and the group was stopped.
+    ResourceLimit,
 }
 
 /// How the process ended, as the runner saw it.
@@ -37,6 +41,8 @@ pub enum Exit {
     TimedOut,
     /// The runner stopped it: the user cancelled.
     Cancelled,
+    /// The runner stopped it: the process group used more memory than its budget.
+    OverMemory,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -58,10 +64,12 @@ fn fail(kind: Kind, message: impl Into<String>) -> Outcome {
 }
 
 /// Map the end of a run and its stdout to an [`Outcome`].
-pub fn classify(exit: Exit, stdout: &[u8]) -> Outcome {
+/// `bare_ok`: the operation (`probe`) prints its measurement as a bare JSON object without `status`.
+pub fn classify(exit: Exit, stdout: &[u8], bare_ok: bool) -> Outcome {
     match exit {
         Exit::TimedOut => return fail(Kind::Timeout, "the time limit was reached and the process group was stopped"),
         Exit::Cancelled => return fail(Kind::Cancelled, "cancelled; the process group was stopped"),
+        Exit::OverMemory => return fail(Kind::ResourceLimit, "the memory budget was exceeded and the process group was stopped"),
         Exit::Signal => return fail(Kind::Cancelled, "the process was ended by a signal"),
         Exit::Code(_) => {}
     }
@@ -76,6 +84,9 @@ pub fn classify(exit: Exit, stdout: &[u8]) -> Outcome {
 
     match (code, status) {
         (0, Some("completed")) => Outcome { completed: true, kind: None, message: String::new(), skill_kind: None, skill_reason: None, result: doc },
+        (0, None) if bare_ok && doc.as_ref().is_some_and(Value::is_object) => {
+            Outcome { completed: true, kind: None, message: String::new(), skill_kind: None, skill_reason: None, result: doc }
+        }
         (0, _) => fail(Kind::MalformedOutput, "exit 0, but no `status: completed` document on stdout"),
         (_, Some("failed")) | (_, Some("completed")) => {
             let skill_kind = text(error, "kind");

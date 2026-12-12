@@ -415,7 +415,7 @@ mod outcomes {
 
     #[test]
     fn a_completed_run_may_be_committed() {
-        let o = classify(Exit::Code(0), br#"{"status":"completed","output":"/w/o.mov"}"#);
+        let o = classify(Exit::Code(0), br#"{"status":"completed","output":"/w/o.mov"}"#, false);
         assert!(o.completed && o.kind.is_none() && o.result.is_some());
     }
 
@@ -433,7 +433,7 @@ mod outcomes {
         ];
         for (skill, want) in cases {
             let doc = format!(r#"{{"status":"failed","error":{{"kind":"{skill}","message":"m","reason":"r"}}}}"#);
-            let o = classify(Exit::Code(1), doc.as_bytes());
+            let o = classify(Exit::Code(1), doc.as_bytes(), false);
             assert!(!o.completed, "{skill}");
             assert_eq!(o.kind, Some(want), "{skill}");
             assert_eq!(o.skill_kind.as_deref(), Some(skill));
@@ -443,32 +443,39 @@ mod outcomes {
 
     #[test]
     fn a_verification_failure_still_carries_its_rows() {
-        let o = classify(Exit::Code(1), br#"{"status":"failed","error":{"kind":"verification","message":"loudness"},"checks":[1]}"#);
+        let o = classify(Exit::Code(1), br#"{"status":"failed","error":{"kind":"verification","message":"loudness"},"checks":[1]}"#, false);
         assert_eq!(o.kind, Some(Kind::VerificationFailed));
         assert!(o.result.is_some_and(|r| r["checks"].is_array()));
     }
 
     #[test]
+    fn probe_prints_a_bare_measurement() {
+        assert!(classify(Exit::Code(0), br#"{"file":"a","duration":1.0}"#, true).completed);
+        assert!(!classify(Exit::Code(0), br#"{"file":"a"}"#, false).completed, "other operations must say status: completed");
+        assert!(!classify(Exit::Code(0), b"[1]", true).completed);
+    }
+
+    #[test]
     fn contradictions_and_garbage_are_never_completed() {
         // `completed` next to a non-zero code
-        assert!(!classify(Exit::Code(1), br#"{"status":"completed"}"#).completed);
+        assert!(!classify(Exit::Code(1), br#"{"status":"completed"}"#, false).completed);
         // exit 0 without a completed document
-        assert_eq!(classify(Exit::Code(0), b"").kind, Some(Kind::MalformedOutput));
-        assert_eq!(classify(Exit::Code(0), b"not json").kind, Some(Kind::MalformedOutput));
-        assert_eq!(classify(Exit::Code(0), br#"{"status":"failed"}"#).kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), b"", false).kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), b"not json", false).kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), br#"{"status":"failed"}"#, false).kind, Some(Kind::MalformedOutput));
         // oversized
-        assert_eq!(classify(Exit::Code(0), &vec![b' '; MAX_STDOUT_BYTES + 1]).kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), &vec![b' '; MAX_STDOUT_BYTES + 1], false).kind, Some(Kind::MalformedOutput));
     }
 
     #[test]
     fn exit_codes_without_a_document_and_runner_stops() {
-        assert_eq!(classify(Exit::Code(127), b"").kind, Some(Kind::MissingTool));
-        assert_eq!(classify(Exit::Code(124), b"").kind, Some(Kind::Timeout));
-        assert_eq!(classify(Exit::Code(130), b"").kind, Some(Kind::Cancelled));
-        assert_eq!(classify(Exit::Code(143), b"").kind, Some(Kind::Cancelled));
-        assert_eq!(classify(Exit::Code(2), b"").kind, Some(Kind::Failed));
-        assert_eq!(classify(Exit::TimedOut, b"").kind, Some(Kind::Timeout));
-        assert_eq!(classify(Exit::Cancelled, b"").kind, Some(Kind::Cancelled));
-        assert_eq!(classify(Exit::Signal, b"").kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Code(127), b"", false).kind, Some(Kind::MissingTool));
+        assert_eq!(classify(Exit::Code(124), b"", false).kind, Some(Kind::Timeout));
+        assert_eq!(classify(Exit::Code(130), b"", false).kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Code(143), b"", false).kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Code(2), b"", false).kind, Some(Kind::Failed));
+        assert_eq!(classify(Exit::TimedOut, b"", false).kind, Some(Kind::Timeout));
+        assert_eq!(classify(Exit::Cancelled, b"", false).kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Signal, b"", false).kind, Some(Kind::Cancelled));
     }
 }
