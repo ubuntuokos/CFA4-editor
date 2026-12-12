@@ -161,17 +161,17 @@ A legnagyobb kockázat a Flatpak-build és az x264 hiánya; ezeket az F3 előtt 
 
 ## Ellentmondások rendezése és hiányosságok pótlása (2026-11-29)
 
-A végleges 1.1-es tervet összevetettem az értékeléssel és a CFA4 repó `main` ágával (`dfe360329`). Kód nem készült, a repóhoz nem nyúlt senki. A már meghozott döntéseid nem változtak, kivéve az 1. pont (memória), amelynél egy későbbi döntésed felülírja a korábbit; ezt kérlek erősítsd meg.
+A végleges 1.1-es tervet összevetettem az értékeléssel és a CFA4 repó `main` ágával (`dfe360329`). Kód nem készült. A már meghozott döntések nem változtak, kivéve az 1. pont (memória), amelynél egy későbbi döntés felülírja a korábbit. **Állapot (2026-12-11):** ezt a fejezetet a tulajdonos 2026-11-29-én a tervvel együtt jóváhagyta, így az 1. pont és a lenti két kérdés eldőlt; a szöveg itt a jóváhagyott döntésekhez van igazítva.
 
 ### Ellentmondások
 
 | # | Ellentmondás | Rendezés |
 |---|---|---|
-| 1 | **Memória-minimum.** A terv a 2026-10-31-i szavad alapján 32 GB-ot írt minimumnak; a repóban a 2026-11-07-i döntésed szerint a RAM minimuma 16 GB, az ajánlott 32 GB (ADR 0006, CFA4-ADAPTIVE-CAPABILITY-001). | A későbbi döntés az irányadó: minimum 16 GB, ajánlott 32 GB. Az adapter memóriakorlátja a gépben lévő memóriából számolódik (két tesztprofil: 16 és 32 GB). **Megerősítésre vár.** |
+| 1 | **Memória-minimum.** A terv a 2026-10-31-i szavad alapján 32 GB-ot írt minimumnak; a repóban a 2026-11-07-i döntésed szerint a RAM minimuma 16 GB, az ajánlott 32 GB (ADR 0006, CFA4-ADAPTIVE-CAPABILITY-001). | A későbbi döntés az irányadó: minimum 16 GB, ajánlott 32 GB. Az adapter memóriakorlátja a gépben lévő memóriából számolódik (két tesztprofil: 16 és 32 GB). **Jóváhagyva** (2026-11-29). |
 | 2 | **„Nincs dokumentált minimális hardverkövetelmény.”** A repóban van: 8 mag, NVIDIA 12 GB VRAM, RAM 16/32 GB. | A teendő megszűnik: az adapter erre hivatkozik, nem újat ír. Egy apróság a repóban: az ADR 0006 mérési forgatókönyve „4 mag/8 szál vagy 8 mag”, ez nem követelmény; a 8 mag marad a minimum. A `run-minspec.sh` szkriptet a doksik említik, de a `scripts/dev` alatt nem találtam, ez ellenőrizendő. |
 | 3 | **FFmpeg-verzió.** A terv 9.0.2-t írt; a repó a CFA4-FFMPEG-9.1-001 szerint 9.1-re állt (`packaging/ffmpeg-version.env`, minimum 9.1, útvonal `/opt/cfa4/ffmpeg-9.1`). | A tervben a 9.0.2 hivatkozások javítva. A szabály: a verziószám egyetlen forrása a `packaging/ffmpeg-version.env`; az adapter ebből és a `CFA4_FFMPEG_MIN_VERSION`-ből értelmezi a `doctor --json` kimenetét, számot nem ír be. Ide értendő: az ffmpeg-skill upstream CI-ja Linuxon csak a 5.1.1 és 6.1 verziót futtatja, a 9.x-et csak Windowson; ezért az F0 szerződés-tesztje a 9.1-es CFA4-buildre is lefut (a 10 engedélyezett művelet kimenetének összevetése az orakulummal). |
 | 4 | **Védelem: „az engedélyezőlista elég” vs. CFA4-SECURITY-001** (D2–D5: külön folyamat, Landlock + seccomp, a médiafolyamat soha nem kap hálózatot, alapból szigorú). | Nincs valódi ütközés az AppArmorral és a hálózati névtérrel kapcsolatban: a SECURITY D3 is csak a stúdióhoz kér AppArmor-profilt, a bubblewrap pedig nem része a rétegnek. A rés más: az „engedélyezőlista a védelem” gyengébb a D4-nél. Rendezés: az adapterfolyam saját `cfa4-sandbox` profilt kap (Landlock + seccomp): olvas csak a jóváhagyott bemenetet, a skill könyvtárát és a CFA4 FFmpeg-jét, ír csak a staging mappába, hálózata nincs, programot csak a rögzített binárisokat indíthatja (python3, ffmpeg, ffprobe). Ez külön profil, mert a `cfa4-media-host` „nem indít programot” szabályával az adapter nem működne. Ha a Landlock hiányzik, az adapter nem indul (D4), a szerkesztő igen. |
-| 5 | **H.264/HEVC: „nincs x264/x265” vs. a repó ****`--restricted`**** buildje**, amely x264/x265-öt is tartalmaz. | A döntésed (AV1/ProRes az alapbuildben) érvényes marad. Kiegészítés: ha a felhasználó a restricted extrákat is telepíti, a `doctor` jelzi, hogy a H.264/HEVC újrakódolás elérhető. Külön döntést igényel, hogy ezt engedélyezzük-e az adapterben (lent). |
+| 5 | **H.264/HEVC: „nincs x264/x265” vs. a repó ****`--restricted`**** buildje**, amely x264/x265-öt is tartalmaz. | A döntésed (AV1/ProRes az alapbuildben) érvényes marad. Kiegészítés: ha a felhasználó a restricted extrákat is telepíti, a `doctor` jelzi, hogy a H.264/HEVC újrakódolás elérhető. Döntés (jóváhagyva 2026-11-29): az adapter újrakódoló ága a restricted extrákkal elérhető, de csak a `doctor` jelzése alapján, alapból kikapcsolva. Az alapbuildben az újrakódolás csak ProRes (az AV1 nincs benne, lásd a Döntések táblát). |
 | 6 | **Python: „gyértékű kezelés” és „hiány verzió”.** A skill csak a standard könyvtárat használja, ezért a hash-rögzített pip-szabály rá üres. | Lezárva: a CFA4 meglévő szabálya (`requires-python ≥ 3.12`, a CI 3.13-on fut) és az Ubuntu 26.04 alapértelmezettje; ennyin túl nem támogatunk továbbit. Csak akkor lesz rögzített függőség, ha az ASR-modul bejön. |
 | 7 | **A cím „Linux/Flatpak”**, a tartalom minden csomagot ír. | A cím javítva: „Linux megvalósítási terv”. |
 
@@ -189,10 +189,10 @@ A végleges 1.1-es tervet összevetettem az értékeléssel és a CFA4 repó `ma
 | Hibakezelés (never crash) | Az adapter kimenete rosszindulatú bemenetnek számít: méret- és mélységkorlát a JSON-ra, `error.kind` értékek a CFA4 hibamodelljére képezve, hibára nem összeomlás, hanem hibaeredmény. | AGENTS.md §0 | CLAUDE.md |
 | Erőforrás-verseny a GUI-val | Az adapter-feladatok a CFA4 meglévő erőforrás-foglalóján át futnak, nem mellette; a foglaló részleteit az F0 olvassa ki a megvalósításból. | CFA4-DEV-OPENSET-LLM-002, ACS | Csak említés a doksikban |
 
-### Amit kérek eldönteni
+### Eldöntött kérdések (jóváhagyva 2026-11-29)
 
-1. **Memória:** a 16 GB minimum / 32 GB ajánlott legyen az irányadó (javaslom), vagy marad a 32 GB-os minimum?
-2. **H.264/HEVC:** ha a restricted extrák telepítve vannak, engedélyezzük-e az adapter új­rakódoló ágát? Javaslom: igen, de csak a `doctor` jelzése alapján, alapból kikapcsolva.
+1. **Memória:** az irányadó a 16 GB minimum / 32 GB ajánlott; a 32 GB-os minimum érvényét vesztette.
+2. **H.264/HEVC:** ha a restricted extrák telepítve vannak, az adapter újrakódoló ága engedélyezett, de csak a `doctor` jelzése alapján, alapból kikapcsolva.
 
-A terv végrehajtása továbbra is csak a működő AI-réteg után indul. Ha a tervet a repó `docs/plans/` mappájába is be akarod vinni, az PR-t jelent; ezt csak kérésre csinálom.
+A fejlesztés a 2026-11-29-i jóváhagyással elindult; ez felülírja a korábbi „csak a működő AI-réteg után” feltételt. A terv a repó `docs/plans/` mappájában van.
 

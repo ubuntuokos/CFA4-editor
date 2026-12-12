@@ -63,7 +63,9 @@ Without `whisper`, and with no recogniser installed, `transcript.generate` and T
 are disabled, with "speech-to-text is not available in this build" as the reason (`describe`,
 `command_list {"enabled_only": true}` and the menus show it); with Automatically transcribe clips
 on, `file.import` reports the same reason as a `transcription: …` entry in its `errors`.
-Without `speech-download`, `transcript.downloadModel` is disabled the same way. Transcripts can
+Without `speech-download`, `transcript.downloadModel` is disabled the same way. `transcript.downloadModel` downloads only with `licenseAccepted: true`, which a host passes after the
+user accepted the licence shown by `transcript.models` (the Qt GUI asks on the first Transcribe; gaps.md G19). The release
+packages are built with `whisper` and ship `cfa4-fetch`. Transcripts can
 still be imported with `transcript.set` and edited with every other command. Hosts and tests can
 install any recogniser in `Session::transcriber`, which enables transcription in any build.
 

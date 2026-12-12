@@ -406,9 +406,12 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Missing:** the `whisper` feature is off by default and in releases, so Transcribe Sequence,
-  text-based editing and auto captions need a source build.
-- **Estimate:** 5–10 h (model download UX, licence check).
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
+  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+  downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
+  default model's size, licence and source and downloads it only after the user ticks the licence
+  acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.
+- **Still open:** a measured transcription time on the reference machine (CPU, candle).
 
 ## G20. The web app shell
 
@@ -431,3 +434,4 @@ distributions are not targets.
 | 2026-11-21 | minor | G18: real codec datamosh (Datamosh transition, Datamosh Bloom effect) |
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
 | 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |
+| 2026-12-11 | minor | G19: speech-to-text in the release packages, licence-gated model download (`cfa4-fetch` shipped) |
