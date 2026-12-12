@@ -120,7 +120,15 @@ const KEY: [f32; 4] = [0.05, 0.72, 0.18, 1.0];
 
 #[test]
 fn key_measure_synthetic_green_screens() {
-    let scenes = [(Scene::Disc, "disc"), (Scene::Uneven, "uneven"), (Scene::Noisy, "noisy"), (Scene::Hair, "hair"), (Scene::Smoke, "smoke")];
+    let scenes = [
+        (Scene::Disc, "disc"),
+        (Scene::Uneven, "uneven"),
+        (Scene::Noisy, "noisy"),
+        (Scene::Hair, "hair"),
+        (Scene::Smoke, "smoke"),
+        (Scene::Glass, "glass"),
+        (Scene::Vignette, "vignette"),
+    ];
     println!("scene   | keyer            |   MAE  | edgeMAE |  leak  |  hole  |  spill");
     for (sc, sn) in scenes {
         let (img, truth) = frame(sc, 0);
@@ -136,6 +144,12 @@ fn key_measure_synthetic_green_screens() {
 /// (mean absolute alpha change between consecutive frames, against the change in the truth).
 #[test]
 fn key_measure_motion_and_flicker() {
+    for (sc, sn) in [(Scene::Motion, "motion"), (Scene::MotionBlur, "blur")] {
+        motion_and_flicker(sc, sn);
+    }
+}
+
+fn motion_and_flicker(scene: Scene, label: &str) {
     const FRAMES: usize = 12;
     let names = ["ultra default", "ultra relaxed", "ultra aggressive", "color key tol 40"];
     let mut mae = [0.0f32; 4];
@@ -144,7 +158,7 @@ fn key_measure_motion_and_flicker() {
     let mut prev_truth: Option<Vec<f32>> = None;
     let mut truth_change = 0.0f32;
     for f in 0..FRAMES {
-        let (img, truth) = frame(Scene::Motion, f);
+        let (img, truth) = frame(scene, f);
         let alphas: Vec<Vec<f32>> = keyers(KEY, &img)
             .into_iter()
             .enumerate()
@@ -162,9 +176,9 @@ fn key_measure_motion_and_flicker() {
         prev = Some(alphas);
         prev_truth = Some(truth);
     }
-    println!("motion ({FRAMES} frames at {FPS} fps) | keyer            |  MAE  | mean |dAlpha| between frames (truth: {truth_change:.4})");
+    println!("{label} ({FRAMES} frames at {FPS} fps) | keyer            |  MAE  | mean |dAlpha| between frames (truth: {truth_change:.4})");
     for i in 0..4 {
         assert!(mae[i].is_finite() && flicker[i].is_finite());
-        println!("motion  | {:<16} | {:.4} | {:.4}", names[i], mae[i], flicker[i]);
+        println!("{label:<7} | {:<16} | {:.4} | {:.4}", names[i], mae[i], flicker[i]);
     }
 }
