@@ -92,7 +92,9 @@ type-1 and type-2 DV AVI files.
 ## Encoder
 
 `Encoder::new(EncoderConfig { system, format, aspect })` encodes 25 Mbit/s frames: DV / DVCAM
-(525/60 4:1:1, 625/50 4:2:0) and DVCPRO 25 (4:1:1). `encode(&EncoderInput { y, cb, cr, audio,
+(525/60 4:1:1, 625/50 4:2:0) and DVCPRO 25 (4:1:1), and 50 Mbit/s DVCPRO 50 (4:2:2, two DIF
+channels, 16x8 macroblocks whose slots 1 and 3 are unused blocks; DVCPRO 50 frames carry silence
+and no AAUX pack yet). `encode(&EncoderInput { y, cb, cr, audio,
 timecode })` takes planes in the format's chroma (`EncoderConfig::chroma`) and returns one DIF
 frame of `frame_size()` bytes.
 
@@ -112,7 +114,8 @@ frame of `frame_size()` bytes.
   code into a frame already encoded, for a writer that gets them after the pictures (the raw
   `.dv` export of `cfa4-export`).
 - Written from the decoder's structure and the published DIF layout, reusing the crate's
-  tables; no encoder source (libdv, FFmpeg) was read. `encode.rs` is GPL-3.0-or-later.
+  tables (the DVCPRO 50 macroblock positions come from the decoder's `pro.rs`); no encoder source
+  (libdv, FFmpeg) was read. `encode.rs` is GPL-3.0-or-later.
 - Speed: segments encode in parallel (feature `threads`).
 
 ## Tests
@@ -134,7 +137,7 @@ frame of `frame_size()` bytes.
   decoder for all three formats (no coding errors, PSNR > 38 dB on a textured picture, time
   code and audio exact), the 525/60 audio cycle, noise still fits.
 - `tests/encoder_oracle.rs`: lavfi patterns (525 4:1:1, 625 4:2:0 16:9 interlaced, DVCPRO 25
-  625) encoded by `Encoder`: ffmpeg reads the format, decodes the pictures within ±3 of our
+  625, DVCPRO 50 525 and 625 16:9 interlaced; no audio check for DVCPRO 50) encoded by `Encoder`: ffmpeg reads the format, decodes the pictures within ±3 of our
   decode, reads the time code and decodes the audio bit-exactly; PSNR against the source is
   compared with ffmpeg's `dvvideo` on the same frames (measured: 51.5 / 47.8 / 53.3 dB, ffmpeg
   50.1 / 47.0 / 51.6 dB).
