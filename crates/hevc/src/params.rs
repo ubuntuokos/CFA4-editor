@@ -579,9 +579,9 @@ impl Sps {
         }
         ensure!(dpb <= 16 && reorder <= 16, "sps_max_dec_pic_buffering out of range");
         let log2_min_cb = r.read_ue()?.saturating_add(3);
-        let log2_ctb = log2_min_cb + r.read_ue()?;
+        let log2_ctb = log2_min_cb.saturating_add(r.read_ue()?);
         let log2_min_tb = r.read_ue()?.saturating_add(2);
-        let log2_max_tb = log2_min_tb + r.read_ue()?;
+        let log2_max_tb = log2_min_tb.saturating_add(r.read_ue()?);
         ensure!((4..=6).contains(&log2_ctb) && log2_min_cb <= log2_ctb, "CTB size out of range");
         ensure!(log2_min_tb < log2_min_cb && log2_max_tb <= log2_ctb.min(5), "transform block sizes out of range");
         ensure!(width % (1 << log2_min_cb) == 0 && height % (1 << log2_min_cb) == 0, "picture size not a multiple of MinCbSizeY");
@@ -601,7 +601,7 @@ impl Sps {
             pcm_bit_depth_luma = r.read_bits(4)? + 1;
             pcm_bit_depth_chroma = r.read_bits(4)? + 1;
             log2_min_pcm = r.read_ue()?.saturating_add(3);
-            log2_max_pcm = log2_min_pcm + r.read_ue()?;
+            log2_max_pcm = log2_min_pcm.saturating_add(r.read_ue()?);
             pcm_loop_filter_disabled = r.read_flag()?;
             ensure!(pcm_bit_depth_luma <= bit_depth_luma && pcm_bit_depth_chroma <= bit_depth_chroma, "PCM bit depth out of range");
             ensure!(log2_max_pcm <= log2_ctb.min(5), "PCM size out of range");
