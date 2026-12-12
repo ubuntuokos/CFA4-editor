@@ -98,3 +98,40 @@ Egy fázis csak akkor indul, ha a függőségei **be vannak olvasztva a `main`-b
 
 ## 6. Nem tartozik ide
 Blu-ray (#245, utána külön terv), mozgó menühatter, DVD-Audio, másolásvédelem/CSS, ISO-lemezkép-írás (külön issue, ha kell).
+
+## 7. D2 — DVD-feliratok (alképsáv): részletes terv (új fejezet, 2026-12-12)
+
+Issue: #79. Függ: D1 (a `main`-ben van; az SPU 2 bites RLE kódoló és a menü-VOB megvan). Rövidítések: SPU = sub-picture unit, a DVD 2 bites bitképes felirat- és gombegysége; RLE = futamhossz-kódolás; PES = csomagolt elemi folyam; DSI = a NAV-csomag adatkereső része; PGC = program chain; IFO = a lemez információs fájlja; CLUT = színtábla (16 szín, YCbCr).
+
+### 1. Mit kap a felhasználó
+Az Export ▸ DVD alatt egy „Feliratok” kapcsoló és egy nyelvválasztó: a sorozat felirat-sávja (a projekt caption-sávja, ugyanaz az adat, amit a DCP/MXF export is használ) a lemezen **kapcsolható felirat** lesz (a lejátszó távirányítójával be/ki), nem beégetett kép. Alapértelmezés: ki; kikapcsolva a kimenet **bájtra azonos** a mostanival.
+
+### 2. Mi készül (rétegek)
+1. **`crates/dvd/src/spu.rs`**: időzített SPU: egy felirat = egy SPU két vezérlősorozattal (megjelenítés kezdete, vége: `STA_DSP`/`STP_DSP`), színek/kontrasztok (`SET_COLOR`, `SET_CONTR`), terület és mezők (`SET_DAREA`, `SET_DSPXA`). Eddig csak a menügomb-SPU van meg. A felirat színei: szöveg fehér, körvonal fekete, 2 bit: háttér/átlátszó, szöveg, körvonal, élsimítás.
+2. **Szövegrenderelés**: a meglévő `cfa4-text` (nem új betűkészlet-függőség), a felirat egy alsó, középre igazított sávba (a címbiztos terület alsó 10%-ában), 2 bitre kvantálva; többsoros felirat, soronként törés.
+3. **`cfa4-mpegts` mux** (`Muxer::new_dvd`): új `MuxCodec::DvdSubpicture { index }`, program stream private stream 1, sub-stream `0x20 + n` (PES: PTS-sel, az SPU saját időzítése a PTS-hez képest); a NAV-csomag elhelyezése változatlan.
+4. **NAV-csomag DSI `sp_synca`**: mezőnként (32 alképsáv) a VOBU-hoz tartozó első SPU-csomag eltolása (a hanghoz készült `a_synca` mintájára, a libdvdread leírása szerint).
+5. **IFO**: `VTS_SPST_ATR` (nyelvkód, kódolási mód: 2 bit RLE, 720×576/480), `nr_of_vts_subp_streams`, a PGC `PGC_SPST_CTL` (melyik alképsáv érhető el 4:3 / 16:9 / letterbox / pan-scan módban) és a PGC `CLUT` (a 16 színű tábla). A menü-PGC változatlan.
+6. **Export-bekötés**: `dvdSubtitles` (bool) és `dvdSubtitleLanguage` (ISO 639-1) motorparaméter, `ExportSettings` új mezői `#[serde(default)]`; az `export_captions` kiterjesztése a DVD-re; hibaüzenet, ha a sorozatnak nincs felirat-sávja.
+7. **Qt6** (`python/cfa4_qt/panels/export.py`): „Feliratok” kapcsoló + nyelv, automatizálási azonosítók, Qt-teszt, szövegek en/hu/es/ja és a többi „complete” katalógus. Az egui nem változik.
+
+### 3. Ellenőrzés
+- Bájtszintű tesztek: SPU (méret, vezérlősorozat-offsetek, RLE visszafejtés pixelre azonos), `sp_synca`, `VTS_SPST_ATR`, `PGC_SPST_CTL`, PES-fejléc.
+- `ffprobe`: a VOB-ban `dvd_subtitle` sáv (stream 0x20), a nyelv jelölése; `ffmpeg` az SPU-t dekódolja és a képet visszaadja (a szöveg befoglaló téglalapja egyezik).
+- `lsdvd -x`: „Subtitle: 1, Language: xx”.
+- Képernyőkép: a felirat képe a PR-hoz csatolva.
+- **Nem mérhető itt:** valódi lejátszó és színhelyesség; a PR leírása kimondja.
+
+### 4. Kockázat és méret
+Az alképsáv időzítése (SPU-lejárat, a PTS és a következő felirat átfedése) és az `sp_synca` a hibalehetőség; libdvdread/ffmpeg olvasja, a szabvány 3. része nincs meg, a mezők leírása a libdvdread-ból jön (ahogy a hanghézagnál elfogadtad). Méret: kb. 8 ügynökóra.
+
+### 5. Döntés (István, 2026-12-12: jóváhagyva)
+1. **Jóváhagyod ezt a tervet?** (különösen: kapcsolható felirat, nem beégetett; forrás a sorozat caption-sávja)
+2. **Egy nyelv elég az első PR-ban** (több felirat-nyelv D3-ban, a több sávval együtt)? *(ajánlott: igen)*
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-11-27 | 1.0: jóváhagyva. |
+| 2026-12-12 | Új 7. fejezet: D2 (feliratok), a korábbi külön CFA4-DVD-D2-FELIRAT-001 terv beolvasztva (R1.14b); jóváhagyva. |
