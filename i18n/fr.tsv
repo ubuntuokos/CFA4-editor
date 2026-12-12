@@ -4258,6 +4258,17 @@
 	Tiles	Bandes
 	Band Direction	Orientation des bandes
 	Jitter Direction	Direction de la gigue
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Saut d’image
+	Jumps per Second	Sauts par seconde
+	Wave Jitter	Gigue ondulée
+	Line Block	Blocs de lignes
+	Band Height	Hauteur de bande
+	Analog Noise	Bruit analogique
+	Digital Stripe	Bande numérique
+	Density	Densité
+	Stripe Height	Hauteur de bande numérique
+	Color Intensity	Intensité de la couleur
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Similigravure
 	Dither	Tramage

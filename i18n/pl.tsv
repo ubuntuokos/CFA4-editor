@@ -4253,6 +4253,17 @@ export.summary	Low	niska
 	Tiles	Kafelki
 	Band Direction	Kierunek pasów
 	Jitter Direction	Kierunek drgań
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok obrazu
+	Jumps per Second	Skoki na sekundę
+	Wave Jitter	Falowe drganie
+	Line Block	Bloki linii
+	Band Height	Wysokość pasma
+	Analog Noise	Szum analogowy
+	Digital Stripe	Cyfrowy pasek
+	Density	Gęstość
+	Stripe Height	Wysokość paska
+	Color Intensity	Intensywność koloru
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Półton
 	Dither	Dithering

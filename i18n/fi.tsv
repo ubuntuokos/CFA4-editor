@@ -4255,6 +4255,17 @@ export.summary	Low	matala
 	Tiles	Ruudut
 	Band Direction	Kaistojen suunta
 	Jitter Direction	Värinän suunta
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Kuvan hyppy
+	Jumps per Second	Hyppyjä sekunnissa
+	Wave Jitter	Aaltovärinä
+	Line Block	Rivilohkot
+	Band Height	Kaistan korkeus
+	Analog Noise	Analoginen kohina
+	Digital Stripe	Digitaalinen raita
+	Density	Tiheys
+	Stripe Height	Raidan korkeus
+	Color Intensity	Värin voimakkuus
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Rasteri
 	Dither	Rasterointi

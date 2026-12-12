@@ -4255,6 +4255,17 @@ export.summary	Low	төмен
 	Tiles	Плиткалар
 	Band Direction	Жолақтар бағыты
 	Jitter Direction	Діріл бағыты
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Экран секіруі
+	Jumps per Second	Секундтағы секірулер
+	Wave Jitter	Толқынды діріл
+	Line Block	Жол блоктары
+	Band Height	Жолақ биіктігі
+	Analog Noise	Аналогтық шу
+	Digital Stripe	Цифрлық жолақ
+	Density	Тығыздық
+	Stripe Height	Цифрлық жолақ биіктігі
+	Color Intensity	Түс қарқындылығы
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Жартылай тон
 	Dither	Дизеринг

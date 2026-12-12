@@ -4255,6 +4255,17 @@ export.summary	Low	χαμηλή
 	Tiles	Πλακίδια
 	Band Direction	Κατεύθυνση ζωνών
 	Jitter Direction	Κατεύθυνση τρεμοπαίγματος
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Άλμα οθόνης
+	Jumps per Second	Άλματα ανά δευτερόλεπτο
+	Wave Jitter	Κυματικό τρεμόπαιγμα
+	Line Block	Μπλοκ γραμμών
+	Band Height	Ύψος ζώνης
+	Analog Noise	Αναλογικός θόρυβος
+	Digital Stripe	Ψηφιακή λωρίδα
+	Density	Πυκνότητα
+	Stripe Height	Ύψος λωρίδας
+	Color Intensity	Ένταση χρώματος
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Ημιτόνιο
 	Dither	Διάχυση

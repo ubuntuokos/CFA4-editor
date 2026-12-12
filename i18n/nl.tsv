@@ -4253,6 +4253,17 @@ export.summary	Low	laag
 	Tiles	Tegels
 	Band Direction	Richting van banden
 	Jitter Direction	Richting van jitter
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Beeldsprong
+	Jumps per Second	Sprongen per seconde
+	Wave Jitter	Golfjitter
+	Line Block	Lijnblokken
+	Band Height	Bandhoogte
+	Analog Noise	Analoge ruis
+	Digital Stripe	Digitale streep
+	Density	Dichtheid
+	Stripe Height	Streephoogte
+	Color Intensity	Kleurintensiteit
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftoon
 	Dither	Dithering

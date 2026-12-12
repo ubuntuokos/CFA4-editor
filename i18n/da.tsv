@@ -4255,6 +4255,17 @@ export.summary	Low	lav
 	Tiles	Fliser
 	Band Direction	Båndretning
 	Jitter Direction	Rystelsesretning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Billedspring
+	Jumps per Second	Spring pr. sekund
+	Wave Jitter	Bølgerystelse
+	Line Block	Linjeblokke
+	Band Height	Båndhøjde
+	Analog Noise	Analog støj
+	Digital Stripe	Digital stribe
+	Density	Tæthed
+	Stripe Height	Stribehøjde
+	Color Intensity	Farveintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvtone
 	Dither	Dithering

@@ -4260,6 +4260,17 @@
 	Tiles	Mosaicos
 	Band Direction	Dirección de las bandas
 	Jitter Direction	Dirección de la vibración
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Salto de pantalla
+	Jumps per Second	Saltos por segundo
+	Wave Jitter	Vibración ondulada
+	Line Block	Bloques de líneas
+	Band Height	Altura de banda
+	Analog Noise	Ruido analógico
+	Digital Stripe	Franja digital
+	Density	Densidad
+	Stripe Height	Altura de franja
+	Color Intensity	Intensidad del color
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Semitono
 	Dither	Tramado

@@ -4253,6 +4253,17 @@ export.summary	Low	nízká
 	Tiles	Dlaždice
 	Band Direction	Směr pruhů
 	Jitter Direction	Směr chvění
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok obrazu
+	Jumps per Second	Skoky za sekundu
+	Wave Jitter	Vlnové chvění
+	Line Block	Blokové řádky
+	Band Height	Výška pásu
+	Analog Noise	Analogový šum
+	Digital Stripe	Digitální proužek
+	Density	Hustota
+	Stripe Height	Výška proužku
+	Color Intensity	Intenzita barvy
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Polotón
 	Dither	Rozptyl

@@ -4255,6 +4255,17 @@ export.summary	Low	låg
 	Tiles	Plattor
 	Band Direction	Bandriktning
 	Jitter Direction	Skakningsriktning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Bildhopp
+	Jumps per Second	Hopp per sekund
+	Wave Jitter	Vågskakning
+	Line Block	Radblock
+	Band Height	Bandhöjd
+	Analog Noise	Analogt brus
+	Digital Stripe	Digital rand
+	Density	Täthet
+	Stripe Height	Randhöjd
+	Color Intensity	Färgintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvton
 	Dither	Dithering

@@ -4293,6 +4293,17 @@ export.summary	Low	alacsony
 	Tiles	Csempék
 	Band Direction	Sávok iránya
 	Jitter Direction	Remegés iránya
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Képugrás
+	Jumps per Second	Ugrás másodpercenként
+	Wave Jitter	Hullámzó remegés
+	Line Block	Sorblokkok
+	Band Height	Sávmagasság
+	Analog Noise	Analóg zaj
+	Digital Stripe	Digitális csík
+	Density	Sűrűség
+	Stripe Height	Csíkmagasság
+	Color Intensity	Színerősség
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Féltónus
 	Dither	Dither

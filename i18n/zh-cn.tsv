@@ -4251,6 +4251,17 @@
 	Tiles	分块数
 	Band Direction	条带方向
 	Jitter Direction	抖动方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	画面跳动
+	Jumps per Second	每秒跳动次数
+	Wave Jitter	波形抖动
+	Line Block	行块
+	Band Height	条带高度
+	Analog Noise	模拟噪声
+	Digital Stripe	数字条纹
+	Density	密度
+	Stripe Height	条纹高度
+	Color Intensity	颜色强度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色调
 	Dither	抖动
