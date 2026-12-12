@@ -487,7 +487,7 @@ mod tests {
         let b = p.make_track_item(layer, TrackKind::Video, rate.tick_of(24), range, rate).unwrap();
         let mut c = p.make_track_item(layer, TrackKind::Video, rate.tick_of(200), range, rate).unwrap();
         c.duration = Tick::ZERO;
-        p.sequence_mut(seq).unwrap().video_tracks[0].items = vec![a, b, c];
+        p.sequence_mut(seq).unwrap().video_tracks[0].items = vec![a.into(), b.into(), c.into()];
         assert!(p.sequence(seq).unwrap().check().is_err(), "the sequence breaks the editor's invariants");
         let loaded = decode(&encode(&p, false)).unwrap_or_else(|e| panic!("a project that opened before is refused: {e}"));
         assert_eq!(loaded.project.sequence(seq).unwrap().video_tracks[0].items.len(), 3);
@@ -567,7 +567,7 @@ mod tests {
         );
         let seq = p.new_sequence("Sequence 01", SequenceSettings::default(), 1, 1, None);
         let ti = p.make_track_item(layer, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, FrameRate::FPS_24.tick_of(48)), FrameRate::FPS_24).unwrap();
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         for pretty in [true, false] {
             let bytes = encode(&p, pretty);
             let text = String::from_utf8(bytes.clone()).unwrap();

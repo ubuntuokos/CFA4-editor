@@ -148,7 +148,7 @@ fn scene(specs: &[Spec]) -> (Project, ItemId, SourceMap) {
             clip.effects.push(find_effect(id).expect("effect").instance());
         }
         if let Some(t) = p.sequence_mut(seq).and_then(|s| s.video_tracks.get_mut(track)) {
-            t.items.push(clip);
+            t.items.push(clip.into());
         }
         map.0.insert(item, Arc::new(Still { info, frame: spec.frame.clone() }));
     }

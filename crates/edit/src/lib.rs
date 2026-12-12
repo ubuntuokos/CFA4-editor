@@ -95,7 +95,7 @@ pub enum TrimMode {
 pub fn split_track_at(track: &mut Track, t: Tick, ctx: &mut EditCtx<'_>, links: &mut HashMap<u64, u64>) -> Option<ClipId> {
     let idx = track.items.iter().position(|i| i.start < t && t < i.end())?;
     let left = &mut track.items[idx];
-    let mut right = left.clone();
+    let mut right: TrackItem = (**left).clone();
     let cut = t - left.start;
     left.duration = cut;
     let new_id = ClipId(ctx.alloc());
@@ -127,7 +127,7 @@ pub fn split_track_at(track: &mut Track, t: Tick, ctx: &mut EditCtx<'_>, links: 
             tr.from = Some(new_id);
         }
     }
-    track.items.insert(idx + 1, right);
+    track.items.insert(idx + 1, right.into());
     Some(new_id)
 }
 
@@ -298,7 +298,7 @@ fn transitions_stay_within_clips(track: &mut Track, clip: ClipId, frame: Tick) {
 
 fn place(track: &mut Track, item: TrackItem) {
     let idx = track.items.partition_point(|i| i.start <= item.start);
-    track.items.insert(idx, item);
+    track.items.insert(idx, item.into());
 }
 
 // ---------------------------------------------------------------------------------------------

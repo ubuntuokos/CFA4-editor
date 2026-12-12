@@ -50,7 +50,7 @@ fn project() -> (Project, ItemId) {
     for (start, dur, src) in [(0, 50, 10), (50, 50, 300)] {
         let ti = p.make_track_item(a, TrackKind::Audio, r.tick_of(start), TimeRange::new(r.tick_of(src), r.tick_of(dur)), r).unwrap();
         ids.push(ti.id);
-        p.sequence_mut(s).unwrap().audio_tracks[0].items.push(ti);
+        p.sequence_mut(s).unwrap().audio_tracks[0].items.push(ti.into());
     }
     let id = TransitionId(p.alloc_id());
     let q = p.sequence_mut(s).unwrap();

@@ -241,7 +241,7 @@ pub(crate) fn tracking_session() -> (Session, ClipId) {
     let seq = p.new_sequence("s", cfa4_project::SequenceSettings { width: 320, height: 240, frame_rate: rate, ..Default::default() }, 1, 0, None);
     let ti = p.make_track_item(item, cfa4_project::TrackKind::Video, Tick::ZERO, cfa4_time::TimeRange::new(Tick::ZERO, rate.tick_of(48)), rate).unwrap();
     let clip = ti.id;
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
     let mut s = Session { project: std::sync::Arc::new(p), ..Default::default() };
     s.state.active_sequence = Some(seq);
     s.state.selection = vec![clip];

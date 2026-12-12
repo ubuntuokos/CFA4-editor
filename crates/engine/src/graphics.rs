@@ -8,7 +8,7 @@
 //! at the playhead.
 
 use cfa4_geom::Vec2;
-use cfa4_project::graphic::{self, LayerContent, SHAPE_OPTS, eval_layer, layer_display_name, layer_indices, new_shape_layer, new_text_layer};
+use cfa4_project::graphic::{self, LayerContent, SHAPE_OPTS, eval_layer, layer_display_name, layer_indices, new_media_layer, new_shape_layer, new_text_layer};
 use cfa4_project::{ClipId, EffectInstance, ItemId, ItemKind, Label, Param, ParamValue, Sequence, TrackKind};
 use cfa4_render::graphic_clip::{item_layer_specs, layer_local_bounds, layer_quad, text_layout};
 use cfa4_time::{Tick, TimeRange};
@@ -156,13 +156,13 @@ pub(crate) fn place_video_clip(
                     Some(i) => i,
                     None => {
                         let n = q.video_tracks.len() + 1;
-                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")));
+                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")).into());
                         q.video_tracks.len() - 1
                     }
                 }
             }
         };
-        q.video_tracks[idx].items.push(ti);
+        q.video_tracks[idx].items.push(ti.into());
         q.video_tracks[idx].sort();
         q.check().map_err(EngineError::Other)?;
         st.selection = vec![id];
@@ -219,6 +219,8 @@ fn param_id(k: &str) -> &str {
         "revealProgress" => "reveal_progress",
         "revealSoftness" => "reveal_softness",
         "blendMode" => "blend",
+        "mediaStart" => "media_start",
+        "mediaLoop" | "loop" => "media_loop",
         "charAnim" => "char_anim",
         "charOrder" => "char_order",
         "charProgress" => "char_progress",
@@ -245,6 +247,7 @@ pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<Par
             "char_order" => graphic::CHAR_ORDER_OPTS,
             "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
             "shape" => SHAPE_OPTS,
+            "fit" => graphic::FIT_OPTS,
             _ => &[],
         };
         let n = name.to_ascii_lowercase().replace('_', " ");
@@ -451,6 +454,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
             let (kind, text) = match &sp.content {
                 LayerContent::Text(t) => ("text", Some(t.text.clone())),
                 LayerContent::Shape(sh) => (SHAPE_OPTS.get(sh.shape as usize).copied().unwrap_or("Shape"), None),
+                LayerContent::Media(_) => ("media", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -458,7 +462,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -1141,6 +1145,46 @@ pub fn commands() -> Vec<CommandSpec> {
                 let (clip, layer_i) = match into {
                     Some(c) => (c, add_layer(s, c, layer)?),
                     None => (new_graphic_clip(s, "graphics.newShape", layer, "Shape", p)?, 0),
+                };
+                Ok(json!({"clip": clip.0, "layer": layer_i}))
+            },
+        ),
+        spec(
+            "graphics.newMedia",
+            "Media Layer",
+            &[],
+            None,
+            r#"{"item":id? (a picture or video project item; default: the one selected in the Project panel),"position":[x,y]? (the layer's centre),"size":[w,h]? (default: the item's frame, fitted in the sequence frame),"clip":id? (add the layer to this graphic),"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            has_seq,
+            |s, p| {
+                let item = u64_p(p, "item")
+                    .map(ItemId)
+                    .or_else(|| s.state.project_selection.first().copied())
+                    .ok_or_else(|| bad("graphics.newMedia", "select a picture or video in the Project panel"))?;
+                let pi = s.project.item(item).ok_or_else(|| bad("graphics.newMedia", "no such item"))?;
+                // only pictures and videos: a graphic or a sequence inside a graphic could contain itself
+                match &pi.kind {
+                    ItemKind::Media(m) if m.info.video.is_some() => {}
+                    ItemKind::Subclip { .. } => {}
+                    _ => return Err(bad("graphics.newMedia", "the item has no picture")),
+                }
+                let name = pi.name.clone();
+                let (w, h) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
+                let (fw, fh) = (f64::from(w.max(1)), f64::from(h.max(1)));
+                let pos = vec2_p(p, "position").unwrap_or(Vec2::new(fw / 2.0, fh / 2.0));
+                let size = vec2_p(p, "size").unwrap_or_else(|| {
+                    let (iw, ih) = s.project.source_size(item).map_or((fw, fh), |(a, b)| (f64::from(a.max(1)), f64::from(b.max(1))));
+                    let k = (fw / iw).min(fh / ih).min(1.0);
+                    Vec2::new(iw * k, ih * k)
+                });
+                if !(size.x.is_finite() && size.y.is_finite() && size.x > 0.0 && size.y > 0.0) {
+                    return Err(bad("graphics.newMedia", "`size` must be positive"));
+                }
+                let layer = new_media_layer(item, pos, size);
+                let into = u64_p(p, "clip").map(ClipId).filter(|c| s.active_sequence().is_some_and(|q| is_graphic(s, q, *c)));
+                let (clip, layer_i) = match into {
+                    Some(c) => (c, add_layer(s, c, layer)?),
+                    None => (new_graphic_clip(s, "graphics.newMedia", layer, &name, p)?, 0),
                 };
                 Ok(json!({"clip": clip.0, "layer": layer_i}))
             },

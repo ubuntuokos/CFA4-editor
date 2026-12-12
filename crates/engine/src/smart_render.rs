@@ -186,7 +186,7 @@ fn edit_list(s: &Session, seq_id: ItemId, cmd: &str) -> Result<(EditDecisionList
         return Err(bad(cmd, format!("the sequence frame rate {}/{} is not a whole number of ticks per frame", rate.num, rate.den)));
     }
     let tracks: Vec<_> = seq.video_tracks.iter().filter(|t| t.enabled).collect();
-    let end = tracks.iter().flat_map(|t| t.items.iter().filter(|i| i.enabled)).map(TrackItem::end).max().unwrap_or(Tick::ZERO);
+    let end = tracks.iter().flat_map(|t| t.items.iter().filter(|i| i.enabled)).map(|i| i.end()).max().unwrap_or(Tick::ZERO);
     let frames = rate.frame_at(end - Tick(1)).saturating_add(1);
     if end <= Tick::ZERO || frames <= 0 {
         return Err(bad(cmd, "the sequence has no video to export"));
@@ -213,7 +213,7 @@ fn edit_list(s: &Session, seq_id: ItemId, cmd: &str) -> Result<(EditDecisionList
     for w in cuts.windows(2) {
         let [fa, fb] = [w[0], w[1]];
         let (a, b) = (rate.tick_of(fa), rate.tick_of(fb));
-        let visible: Vec<&TrackItem> = tracks.iter().filter_map(|t| t.items.iter().find(|i| i.enabled && i.start <= a && a < i.end())).collect();
+        let visible: Vec<&TrackItem> = tracks.iter().filter_map(|t| t.items.iter().find(|i| i.enabled && i.start <= a && a < i.end()).map(|i| &**i)).collect();
         let Some(top) = visible.last() else {
             items.push(EditItem { output_in: a, duration: Tick(b.0 - a.0), content: EditContent::Gap, render_causes: Vec::new() });
             continue;

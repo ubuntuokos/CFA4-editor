@@ -70,10 +70,10 @@ fn matte_secs(color: [f32; 4], w: u32, h: u32, tone_db: Option<f32>, secs: i64) 
     let a = tone_db.map(|db| add(&mut p, GeneratorSource::new(Generator::Tone { hz: 440.0, db }, w, h, r, dur)));
     let seq = p.new_sequence("s", SequenceSettings { width: w, height: h, frame_rate: r, ..Default::default() }, 1, 1, None);
     let vi = p.make_track_item(v, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24 * secs)), r).unwrap();
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(vi);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(vi.into());
     if let Some(a) = a {
         let ai = p.make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24 * secs)), r).unwrap();
-        p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ai);
+        p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ai.into());
     }
     (Arc::new(p), seq, m)
 }

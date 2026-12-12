@@ -52,7 +52,7 @@ fn make_movie(path: &Path, scene: DemoScene, frames: i64) {
     for e in &mut v.effects {
         cfa4_engine::project::resolve_auto_points(e, (W, H), (W, H));
     }
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
     let settings = cfa4_engine::export::ExportSettings {
         format: cfa4_engine::export::Format::ProRes,
         path: path.to_string_lossy().into_owned(),
