@@ -13,12 +13,13 @@ fn fixtures() -> PathBuf {
 }
 
 fn have_ffmpeg() -> bool {
-    Command::new("ffmpeg").arg("-version").output().is_ok_and(|o| o.status.success())
+    cfa4_testkit::oracle::ffmpeg_or_skip("atrac9").is_some()
 }
 
 /// ffmpeg's decode as interleaved f32.
 fn ffmpeg_f32(path: &Path) -> Vec<f32> {
-    let o = Command::new("ffmpeg").args(["-v", "error", "-i"]).arg(path).args(["-f", "f32le", "-"]).output().unwrap();
+    let ff = cfa4_testkit::oracle::ffmpeg().expect("have_ffmpeg() checked");
+    let o = Command::new(ff).args(["-v", "error", "-i"]).arg(path).args(["-f", "f32le", "-"]).output().unwrap();
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     o.stdout.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect()
 }
