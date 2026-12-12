@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import fnmatch
 import re
+import shlex
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -53,9 +54,10 @@ RELEASE_URL = re.compile(
 GH_DOWNLOAD = re.compile(r"\bgh\s+release\s+download\b(.*)")
 # `gh release download` options that take a value; every other option is a switch.
 GH_VALUE_FLAGS = ("-R", "--repo", "-p", "--pattern", "-D", "--dir", "-O", "--output", "-A", "--archive")
-GH_ARGS_END = (";", "&&", "||", "|", "\\", ")")
-# A shell redirection, background `&` or comment ends the gh arguments (`> log`, `2>&1`, `<in`, `&`, `#`).
-GH_REDIRECT = re.compile(r"^(?:\d*[<>]|&|#|\|)")
+# A shell control operator ends the gh command (`;`, `&&`, `||`, `|`, `&`, `(`, `)`).
+GH_CONTROL = frozenset(";&|()")
+# A shell redirection and its target (`> log`, `2>&1`, `&>/dev/null`, `<in`): skipped, the arguments go on.
+GH_REDIRECT = re.compile(r"(?<!\S)(?:\d*(?:>>|>&|<&|<<|<>|>\||[<>])|&>>?)\s*(?:'[^']*'|\"[^\"]*\"|[^\s;&|()]+)")
 FETCH_CMD = re.compile(r"\b(?:curl|wget)\b")
 # Every URL on a curl/wget line is checked (one command can download several files).
 ANY_URL = re.compile(r"\bhttps?://([^/\s\"'`:]+)(\S*)")
@@ -138,16 +140,30 @@ def ffmpeg_repo_ok(repo: str, configured: str | None) -> bool:
     return repo == FFMPEG_HOME
 
 
+def gh_tokens(args: str) -> list[str]:
+    """Shell words of the gh arguments, quotes kept together, up to a control operator or comment."""
+    text = GH_REDIRECT.sub(" ", args)
+    lexer = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
+    lexer.whitespace_split = True
+    tokens: list[str] = []
+    try:
+        for token in lexer:
+            if token and set(token) <= GH_CONTROL:
+                break
+            tokens.append(token)
+    except ValueError:  # unbalanced quote: fall back to whitespace words
+        tokens = [t.strip("\"'") for t in text.split("#", 1)[0].split()]
+    return tokens
+
+
 def gh_download_args(args: str) -> tuple[str, str]:
     """The repository (-R) and the release tag (first positional argument) of `gh release download`."""
-    tokens = [t.strip("\"'") for t in args.split()]
+    tokens = gh_tokens(args)
     repo = ""
     tag = ""
     i = 0
     while i < len(tokens):
         token = tokens[i]
-        if token in GH_ARGS_END or GH_REDIRECT.match(token):
-            break
         name, eq, value = token.partition("=")
         if name in GH_VALUE_FLAGS:
             if not eq:
@@ -161,6 +177,26 @@ def gh_download_args(args: str) -> tuple[str, str]:
             tag = token
         i += 1
     return repo, tag
+
+
+def logical_lines(text: str) -> list[tuple[int, str]]:
+    """Lines with shell continuations (a trailing backslash) joined, numbered by their first line."""
+    joined: list[tuple[int, str]] = []
+    start = 0
+    parts: list[str] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if not parts:
+            start = lineno
+        stripped = line.rstrip()
+        if stripped.endswith("\\") and not stripped.endswith("\\\\"):
+            parts.append(stripped[:-1])
+            continue
+        parts.append(line)
+        joined.append((start, " ".join(parts)))
+        parts = []
+    if parts:
+        joined.append((start, " ".join(parts)))
+    return joined
 
 
 def describe_repo(repo: str, configured: str | None) -> str:
@@ -185,7 +221,7 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
     findings: list[Finding] = []
     name = path.rsplit("/", 1)[-1].lower()
     script = name.endswith(SCRIPT_SUFFIXES) or name in ("dockerfile", "makefile")
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    for lineno, line in logical_lines(text):
         where = f"{path}:{lineno}"
         for m in RELEASE_URL.finditer(line):
             repo, kind, rest = m.group(1), m.group(2), m.group(3)

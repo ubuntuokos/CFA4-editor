@@ -74,11 +74,28 @@ def test_clean_repository_passes(tmp_path: Path) -> None:
         "curl -LO https://github.com/other/ffmpeg-builds/raw/main/ffmpeg-linux.tar.xz",
         "curl -L -O https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2"
         " -O https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
+        "gh release download -R ubuntuokos/CFA--ffmpeg -D '/tmp/ffmpeg cache' -p 'cfa4-ffmpeg-*'",
+        "curl -LO \\\n  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
+        "gh release download \\\n  -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'",
     ],
 )
 def test_ffmpeg_from_another_source_fails(tmp_path: Path, line: str) -> None:
     repo = _repo(tmp_path, {"scripts/dev/fetch-ffmpeg.sh": line + "\n"})
     assert _rules(repo) == ["R5.11"]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "gh release download v1 > /tmp/ffmpeg.log -R ubuntuokos/CFA--ffmpeg",
+        "gh release download v1 2>&1 -R ubuntuokos/CFA--ffmpeg -D '/tmp/ffmpeg cache'",
+        "gh release download v1 \\\n  -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'",
+        "curl -LO \\\n  https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2",
+    ],
+)
+def test_pinned_ffmpeg_download_passes(tmp_path: Path, line: str) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/fetch-ffmpeg.sh": line + "\n"})
+    assert _rules(repo) == []
 
 
 @pytest.mark.parametrize("env", [None, "CFA4_FFMPEG_PREBUILT_REPO=ubuntuokos/CFA4-editor\n"])
