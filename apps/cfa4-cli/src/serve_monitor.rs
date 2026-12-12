@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 pub enum SetId {
     /// The built-in SADIE II KU100 set.
     Builtin,
-    /// A `.maudhrtf` file.
+    /// A `.maudhrtf` or `.sofa` file.
     File(String),
 }
 
@@ -52,8 +52,15 @@ pub fn parse(p: &Value) -> Result<Option<Binaural>, String> {
         None | Some(Value::Null) => SetId::Builtin,
         Some(v) => match v.as_str() {
             Some("builtin") => SetId::Builtin,
-            Some(path) if path.to_ascii_lowercase().ends_with(".maudhrtf") => SetId::File(path.to_owned()),
-            _ => return Err("`monitor.hrtf` must be \"builtin\" or a .maudhrtf file".into()),
+            Some(path)
+                if {
+                    let l = path.to_ascii_lowercase();
+                    l.ends_with(".maudhrtf") || l.ends_with(".sofa")
+                } =>
+            {
+                SetId::File(path.to_owned())
+            }
+            _ => return Err("`monitor.hrtf` must be \"builtin\" or a .maudhrtf or .sofa file".into()),
         },
     };
     let number = |key: &str, default: f32, lo: f32, hi: f32| -> Result<f32, String> {
@@ -87,7 +94,7 @@ fn make(set: &SetId, rate: u32) -> Result<HrtfSet, String> {
         SetId::Builtin => HrtfSet::builtin(rate).map_err(|e| e.to_string()),
         SetId::File(path) => {
             let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
-            HrtfSet::from_maudhrtf(&bytes, Some(rate)).map_err(|e| format!("{path}: {e}"))
+            HrtfSet::from_file_bytes(path, &bytes, Some(rate)).map_err(|e| format!("{path}: {e}"))
         }
     }
 }
@@ -251,7 +258,7 @@ mod tests {
             json!({"monitor": {}}),
             json!({"monitor": {"mode": "binaural", "room": 2}}),
             json!({"monitor": {"mode": "binaural", "lfe_db": "x"}}),
-            json!({"monitor": {"mode": "binaural", "hrtf": "a.sofa"}}),
+            json!({"monitor": {"mode": "binaural", "hrtf": "a.wav"}}),
         ] {
             assert!(parse(&bad).is_err(), "{bad} is refused");
         }

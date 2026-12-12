@@ -51,6 +51,25 @@ impl HrtfSet {
         Self::from_maudhrtf(BUILTIN, Some(sample_rate))
     }
 
+    /// Loads a SOFA file (`SimpleFreeFieldHRIR`), converted to rings of minimum-phase responses
+    /// at the file's rate or resampled to `sample_rate`.
+    pub fn from_sofa(bytes: &[u8], sample_rate: Option<u32>, info: crate::sofa::SofaInfo<'_>) -> Result<Self> {
+        let converted = crate::sofa::sofa_to_maudhrtf(bytes, info)?;
+        Self::from_maudhrtf(&converted, sample_rate)
+    }
+
+    /// Loads the set in a file read from `path`: SOFA when the name ends in `.sofa` (its name and
+    /// licence text say it is the user's own file), `.maudhrtf` otherwise.
+    pub fn from_file_bytes(path: &str, bytes: &[u8], sample_rate: Option<u32>) -> Result<Self> {
+        if path.to_ascii_lowercase().ends_with(".sofa") {
+            let name = std::path::Path::new(path).file_name().and_then(|n| n.to_str()).unwrap_or("SOFA");
+            let info = crate::sofa::SofaInfo { name, license: "User-supplied SOFA file; licence and attribution as given by its source." };
+            Self::from_sofa(bytes, sample_rate, info)
+        } else {
+            Self::from_maudhrtf(bytes, sample_rate)
+        }
+    }
+
     /// Loads a `.maudhrtf` file, at its own rate or resampled to `sample_rate`.
     pub fn from_maudhrtf(bytes: &[u8], sample_rate: Option<u32>) -> Result<Self> {
         let file = HrtfFile::read(bytes)?;

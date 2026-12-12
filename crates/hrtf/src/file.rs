@@ -219,3 +219,78 @@ impl<'a> HrtfFile<'a> {
         }
     }
 }
+
+/// What [`write`] needs of a set: its measured directions on rings, already minimum-phase.
+pub(crate) struct HrtfParts<'a> {
+    pub sample_rate: u32,
+    pub taps: u32,
+    pub distance: f32,
+    pub name: &'a str,
+    pub license: &'a str,
+    /// Per ring: elevation in degrees and azimuth count.
+    pub rings: &'a [(f32, u32)],
+    /// Per direction, left then right: the onset delay in samples (0 to 255).
+    pub delays: &'a [f32],
+    /// Per direction, left then right: `taps` floats, quantised to int16 with `scale`.
+    pub responses: &'a [f32],
+}
+
+fn put_field(out: &mut Vec<u8>, t: &[u8; 4], payload: &[u8]) {
+    out.extend_from_slice(t);
+    out.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+    out.extend_from_slice(payload);
+    let padded = payload.len().div_ceil(FIELD_ALIGN) * FIELD_ALIGN;
+    out.resize(out.len() + padded - payload.len(), 0);
+}
+
+/// Writes a `.maudhrtf` file (version 3) the reader above accepts. The counts are checked by
+/// reading the result back.
+pub(crate) fn write(parts: &HrtfParts<'_>) -> Result<Vec<u8>> {
+    let dirs: u64 = parts.rings.iter().map(|r| u64::from(r.1)).sum();
+    let taps = parts.taps as usize;
+    if dirs == 0 || dirs > u64::from(MAX_DIRS) || parts.delays.len() as u64 != 2 * dirs || parts.responses.len() as u64 != 2 * dirs * parts.taps as u64 {
+        return Err(Error::Invalid("HRTF parts do not add up"));
+    }
+    let peak = parts.responses.iter().fold(0.0f32, |m, v| if v.is_finite() { m.max(v.abs()) } else { m });
+    let scale = if peak > 0.0 { peak / 32767.0 } else { 1.0 / 32767.0 };
+    let mut head = Vec::with_capacity(HEAD_BYTES);
+    head.extend_from_slice(&parts.sample_rate.to_le_bytes());
+    head.extend_from_slice(&parts.taps.to_le_bytes());
+    head.extend_from_slice(&(parts.rings.len() as u32).to_le_bytes());
+    head.extend_from_slice(&(dirs as u32).to_le_bytes());
+    head.extend_from_slice(&scale.to_le_bytes());
+    head.extend_from_slice(&parts.distance.to_le_bytes());
+    let mut rings = Vec::with_capacity(8 * parts.rings.len());
+    for (elevation, count) in parts.rings {
+        rings.extend_from_slice(&elevation.to_le_bytes());
+        rings.extend_from_slice(&count.to_le_bytes());
+    }
+    let mut delays = Vec::with_capacity(2 * parts.delays.len());
+    for d in parts.delays {
+        let q = (d * 256.0).round();
+        if !(0.0..=65535.0).contains(&q) {
+            return Err(Error::Invalid("an onset delay is longer than 255 samples"));
+        }
+        delays.extend_from_slice(&(q as u16).to_le_bytes());
+    }
+    let mut samples = Vec::with_capacity(2 * parts.responses.len());
+    for v in parts.responses {
+        let q = if v.is_finite() { (v / scale).round().clamp(-32768.0, 32767.0) } else { 0.0 };
+        samples.extend_from_slice(&(q as i16).to_le_bytes());
+    }
+    debug_assert_eq!(samples.len(), 4 * dirs as usize * taps);
+    let mut body = Vec::new();
+    put_field(&mut body, b"head", &head);
+    put_field(&mut body, b"name", parts.name.as_bytes());
+    put_field(&mut body, b"lics", parts.license.as_bytes());
+    put_field(&mut body, b"ring", &rings);
+    put_field(&mut body, b"dlay", &delays);
+    put_field(&mut body, b"taps", &samples);
+    let mut out = Vec::with_capacity(HEADER_BYTES + body.len());
+    out.extend_from_slice(b"MAUDHRTF");
+    out.extend_from_slice(&VERSION.to_le_bytes());
+    out.extend_from_slice(&crc32(&body).to_le_bytes());
+    out.extend_from_slice(&body);
+    HrtfFile::read(&out)?;
+    Ok(out)
+}
