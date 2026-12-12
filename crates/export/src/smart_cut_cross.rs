@@ -757,6 +757,16 @@ pub fn plan_mp4_to_mkv_audio<S: cfa4_isobmff::ByteSource + ?Sized>(
                 .dropped
                 .push(crate::audio_copy::AudioDrop { track_id: t.track_id, reason: format!("WebM carries only Opus and Vorbis audio, not {}", t.codec) });
         }
+    } else if plan.output_container == Container::Matroska {
+        // a codec with no Matroska mapping yet (MP3, Opus, ALAC) is named, not a failure
+        let (keep, drop): (Vec<_>, Vec<_>) = std::mem::take(&mut audio.tracks)
+            .into_iter()
+            .partition(|t| source.file.tracks.get(t.track).and_then(|tr| tr.entries.first()).is_some_and(|e| mkv_codec(e).is_some()));
+        audio.tracks = keep;
+        audio.dropped.extend(
+            drop.into_iter()
+                .map(|t| crate::audio_copy::AudioDrop { track_id: t.track_id, reason: format!("{} audio is not copied into Matroska yet", t.codec) }),
+        );
     }
     Ok(audio)
 }
