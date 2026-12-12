@@ -74,6 +74,7 @@ thiserror = { workspace = true }
 chrono = { workspace = true }
 log = { workspace = true }
 cfa4-docpath = { workspace = true }
+sha2 = { workspace = true }
 web-time = "1"
 
 [dev-dependencies]

@@ -4141,6 +4141,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
     v.extend(crate::transcript::commands());
+    v.extend(crate::external_import::commands());
     v.extend(crate::panels::commands());
     v.extend(crate::render_job::commands());
     v.extend(crate::scopes::commands());

@@ -40,6 +40,7 @@ pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
 pub mod external_prefs;
+pub mod external_import;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_evdev;
@@ -1650,6 +1651,7 @@ mod explicit_targets_tests;
 mod export_tests;
 #[cfg(test)]
 mod expr_tests;
+mod external_import_tests;
 #[cfg(test)]
 mod file_tests;
 #[cfg(test)]

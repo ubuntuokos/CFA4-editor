@@ -6116,3 +6116,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+	Import External File…	Külső fájl importálása…
+	Import External File	Külső fájl importálása
+	File:	Fájl:
+	Choose…	Kiválasztás…
+	Item:	Elem:
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	A feliratok az aktív szekvenciába kerülnek. Az átirat vagy oEmbed fájlhoz elem kell.
+	Show origins	Eredet megjelenítése
+	Importing…	Importálás…
+	Imported ({provider}).	Importálva ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elem: {item}): {provider}, {revision}. változat, {file}
