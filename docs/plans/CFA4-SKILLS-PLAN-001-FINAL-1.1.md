@@ -142,7 +142,7 @@ Az átvétel (S0.2, S0.3) az editorba: ehhez az editor tárolóhoz írási hozz�
 
 ---
 
-## CFA4-SKILLS-PLAN-001 – FINAL 1.2: S3 termékintegráció (részletes terv)
+## 9. S3 – termékintegráció, részletes terv (FINAL 1.2, jóváhagyva 2026-12-12)
 
 **Állapot:** **FINAL 1.2 (S3), JÓVÁHAGYVA** (István, 2026-12-12, 04:16 Europe/Budapest: „a tervet jóváhagyom, véglegesítsd, a véglegesítés után indulhat a fejlesztés”; D10–D18 és E7–E9 a javaslatok szerint). A tartalom a jóváhagyott 0.1 tervezettel azonos, csak az állapotsor és a 7. fejezet döntéssora változott. A fejlesztés a 4. fejezet belépő kapui (S3-0) szerint indul; a beolvasztás a gazda dolga.
 **Munkamenet:** https://claude.ai/code/session_01NntqCGCZ4rpxG4GALzHcoB
