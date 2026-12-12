@@ -46,6 +46,7 @@ fájlok listája bővül.
 | `CFA4-CINECERT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CINEPEDIA-HIVATKOZASOK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CLASSIC-TRACKERS-001` | [CFA4-CLASSIC-TRACKERS-001.md](CFA4-CLASSIC-TRACKERS-001.md) | összevonandó | – |
+| `CFA4-CODEC-FELMERES-RUSTAV` | [CFA4-CODEC-FELMERES-RUSTAV.md](CFA4-CODEC-FELMERES-RUSTAV.md) | lezárt | 2026-12-12 |
 | `CFA4-CODERABBIT-001` | [CFA4-CODERABBIT-001.md](CFA4-CODERABBIT-001.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW` | [CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW.md](CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT` | [CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT.md](CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT.md) | nincs megadva | – |
@@ -74,6 +75,7 @@ fájlok listája bővül.
 | `CFA4-DNEG-TECHNOLOGY-ADAPTATION-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DNEG-VFX-EGYEZTETES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DNX-SPEC-001` | [CFA4-DNX-SPEC-001.md](CFA4-DNX-SPEC-001.md) | nincs megadva | – |
+| `CFA4-DV-001` | [CFA4-DV-001.md](CFA4-DV-001.md) | fut | 2026-12-12 |
 | `CFA4-DVD-MENU-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DVD-PULLDOWN-004` | [CFA4-DVD-PULLDOWN-004.md](CFA4-DVD-PULLDOWN-004.md) | nincs megadva | – |
 | `CFA4-EDITOR-ALLAPOT-ES-TERVPOTLAS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -113,6 +115,7 @@ fájlok listája bővül.
 | `CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001` | [CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md](CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md) | nincs megadva | – |
 | `CFA4-KDENLIVE-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KODEK-UTOLAGOS-001` | [CFA4-KODEK-UTOLAGOS-001.md](CFA4-KODEK-UTOLAGOS-001.md) | fut | 2026-12-12 |
+| `CFA4-LCEVC-001` | [CFA4-LCEVC-001.md](CFA4-LCEVC-001.md) | fut | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
 | `CFA4-LIVE-STUDIO-001` | [CFA4-LIVE-STUDIO-001.md](CFA4-LIVE-STUDIO-001.md) | összevonandó | – |
