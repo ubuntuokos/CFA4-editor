@@ -35,3 +35,9 @@ DV / DVCAM / DVCPRO 25 / 50 / HD beolvasás és DV25 kiírás a CFA4 saját Rust
 
 ## 6. Kockázatok
 Szabadalmi sor a `docs/patent-review.md`-ben crate-enként; DV-3 licenc-kivétel nyilvántartva; a teljes workspace-teszt nem fér a 4 magos gépen 2 órába (a PR-ok a `cfa4-full-validation` címkével futtatják).
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-12-12 | Újraírva a tényleges állapottal (az eredeti artifact a régi tárolóval elveszett); a tulajdonos jóváhagyta. |

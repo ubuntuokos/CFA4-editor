@@ -28,3 +28,9 @@ V-Nova LCEVC: alap-videó (H.264, HEVC, …) fölé javító réteg, T.35 SEI-be
 
 ## 5. Átvétel
 Bitpontos az LCEVCdec 4.3.1-gyel véletlen szintetikus folyamokon; ffmpeg-kódolt H.264/HEVC beszúrt SEI-vel három konténerben; sérült bemenet fuzz.
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-12-12 | Újraírva a tényleges állapottal (az eredeti artifact a régi tárolóval elveszett); a tulajdonos jóváhagyta. |

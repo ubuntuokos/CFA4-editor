@@ -19,3 +19,9 @@ DV: saját/libdv/FFmpeg-port, KÉSZ (CFA4-DV-001). LCEVC: KÉSZ (CFA4-LCEVC-001)
 
 ## 4. Nyitott
 WMV értékelés, rawler licenc, MPEG-4 ASP/DIV3 portolás: a backlog-terv szerint, külön jóváhagyással.
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-12-12 | Újraírva a tényleges állapottal (az eredeti artifact a régi tárolóval elveszett); a tulajdonos jóváhagyta. |
