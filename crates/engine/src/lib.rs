@@ -39,6 +39,7 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
@@ -573,6 +574,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// The external request log file (`None`: the default state directory path).
+    pub external_log_path: Option<std::path::PathBuf>,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -723,6 +726,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            external_log_path: None,
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
