@@ -6133,3 +6133,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, következő: {next}, {late} késő mérföldkő, {over} lejárt feladat
 	{n} active productions	{n} aktív produkció
 	{n} tasks	{n} feladat
+# F10-C19b: media layer
+	New Media Layer	Új médiaréteg
