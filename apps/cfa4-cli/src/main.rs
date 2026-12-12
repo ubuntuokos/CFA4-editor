@@ -151,7 +151,9 @@ SUBCOMMANDS
   surfaces --adapter mirabox-family
                                 control surface adapter child (AJAZZ / MiraBox decks): JSON
                                 lines on stdin/stdout, started by its supervisor; --probe lists
-                                the family's HID devices (vid, pid, usage, path) and exits
+                                the family's HID devices (vid, pid, usage, path) and exits;
+                                --udev-rules [--catalog DIR] prints the udev rule file generated
+                                from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
   help                          this text
   --version                     print the version
 
@@ -456,8 +458,19 @@ async fn main() {
 /// child process its supervisor starts, speaking `cfa4-surface-adapter` JSON lines on stdin /
 /// stdout; `--probe` lists the family's HID devices without opening them.
 async fn surfaces(a: &Args) {
-    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact"]) {
+    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact", "--udev-rules", "--catalog"]) {
         usage(format!("unknown surfaces option `{opt}`"));
+    }
+    if a.flag("--udev-rules") {
+        // AC-12: the udev rule file, generated from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
+        let dir = a
+            .opt("--catalog")
+            .map_or_else(|| std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/surface-catalog/catalog")), std::path::PathBuf::from);
+        match cfa4_surface_catalog::catalog::Catalog::load_dir(&dir) {
+            Ok(catalog) => out!("{}", cfa4_surface_catalog::udev::udev_rules(&catalog, &[cfa4_surface_adapters::MIRABOX_FAMILY])),
+            Err(e) => fail(e),
+        }
+        return;
     }
     let adapter = a.opt("--adapter").unwrap_or_else(|| usage("surfaces --adapter mirabox-family [--probe]"));
     if adapter != cfa4_surface_adapters::MIRABOX_FAMILY {
