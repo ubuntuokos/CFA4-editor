@@ -42,10 +42,8 @@ fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
         .arg(&tmp)
         .output()
         .unwrap_or_else(|e| panic!("{name}: starting {}: {e}", ff.display()));
-    if !out.status.success() {
-        cfa4_testkit::oracle::skip("cfa4-ffmpeg AMF fixture", &format!("{name}: {}", String::from_utf8_lossy(&out.stderr).trim()));
-        return None;
-    }
+    // the encoder is there (checked above): a failed run is a test failure, not a skip
+    assert!(out.status.success(), "{name}: ffmpeg failed: {}", String::from_utf8_lossy(&out.stderr).trim());
     std::fs::rename(&tmp, &path).unwrap_or_else(|e| panic!("{name}: rename {} -> {}: {e}", tmp.display(), path.display()));
     Some(path)
 }
