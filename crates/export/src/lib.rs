@@ -450,6 +450,24 @@ pub struct HlsRung {
     pub bitrate_kbps: u32,
 }
 
+/// An alternative sound of an HLS export (`ExportSettings::hls_audio_renditions`): the mix of the
+/// chosen audio tracks only, the other tracks silent, as a rendition of its own in the `audio` group.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HlsAudioRendition {
+    /// `NAME` of the rendition (for example "Commentary").
+    pub name: String,
+    /// BCP-47 language (`LANGUAGE`); empty leaves the attribute out.
+    #[serde(default)]
+    pub language: String,
+    /// The audio tracks of the sequence this rendition mixes (their own effects, submix routes and
+    /// automation apply).
+    pub tracks: Vec<cfa4_project::TrackId>,
+    /// This rendition is the one players start with (`DEFAULT=YES`); the main sound otherwise.
+    #[serde(default)]
+    pub default: bool,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ExportSettings {
@@ -753,6 +771,11 @@ pub struct ExportSettings {
     /// HLS only: every enabled caption track of the sequence with cues becomes a WebVTT subtitle
     /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`; a text AdaptationSet in the DASH manifest). On by default.
     pub hls_subtitles: bool,
+    /// HLS only: further sound renditions besides the main mix (other languages, commentary). Each
+    /// has its own AAC encoder and segments cut where the picture's are.
+    pub hls_audio_renditions: Vec<HlsAudioRendition>,
+    /// HLS only: the language of the main sound (`LANGUAGE`, DASH `lang`); empty leaves it out.
+    pub hls_audio_language: String,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -1059,6 +1082,8 @@ impl Default for ExportSettings {
             hls_segment_seconds: None,
             hls_ladder: Vec::new(),
             hls_subtitles: true,
+            hls_audio_renditions: Vec::new(),
+            hls_audio_language: String::new(),
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1081,6 +1106,38 @@ impl ExportSettings {
     }
 
     /// Reject settings the encoders cannot honour.
+    /// The rules of [`ExportSettings::hls_audio_renditions`].
+    fn validate_hls_audio(&self) -> Result<()> {
+        if self.hls_audio_renditions.is_empty() {
+            return Ok(());
+        }
+        let bad = |m: String| Err(ExportError::Unsupported(m));
+        if self.format != Format::Hls {
+            return bad("alternative sound renditions need the HLS format".into());
+        }
+        if !self.include_audio {
+            return bad("alternative sound renditions need the sound to be included".into());
+        }
+        if self.hls_audio_renditions.len() > 8 {
+            return bad(format!("an HLS export has at most 8 alternative sound renditions, not {}", self.hls_audio_renditions.len()));
+        }
+        for (i, r) in self.hls_audio_renditions.iter().enumerate() {
+            if r.name.trim().is_empty() {
+                return bad("an alternative sound rendition needs a name".into());
+            }
+            if r.tracks.is_empty() {
+                return bad(format!("the sound rendition {:?} mixes no audio track", r.name));
+            }
+            if self.hls_audio_renditions[..i].iter().any(|o| o.name == r.name) || r.name == "Main" {
+                return bad(format!("the sound rendition name {:?} is used twice", r.name));
+            }
+        }
+        if self.hls_audio_renditions.iter().filter(|r| r.default).count() > 1 {
+            return bad("only one sound rendition can be the default".into());
+        }
+        Ok(())
+    }
+
     /// The rules of [`ExportSettings::hls_ladder`].
     fn validate_hls_ladder(&self) -> Result<()> {
         if self.hls_ladder.is_empty() {
@@ -1126,6 +1183,7 @@ impl ExportSettings {
             return Err(ExportError::Unsupported(format!("the HLS segment length is 1 to 30 seconds, not {seconds}")));
         }
         self.validate_hls_ladder()?;
+        self.validate_hls_audio()?;
         if self.format == Format::DpxSequence && !matches!(self.dpx_bit_depth, 10 | 12 | 16) {
             return Err(ExportError::Unsupported(format!("DPX has 10, 12 or 16 bits per component, not {}", self.dpx_bit_depth)));
         }
