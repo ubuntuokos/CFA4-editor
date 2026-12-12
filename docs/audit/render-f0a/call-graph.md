@@ -508,11 +508,12 @@ graph LR
 | `cfa4-export/dv_out.rs` | `cfa4-media` | `FrameRequest` |
 | `cfa4-export/dv_out.rs` | `cfa4-testkit` | `ffprobe_or_skip` |
 | `cfa4-export/dv_out.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `fields_to_frames`, `frames_to_fields` |
-| `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-export/hls_vtt.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-export/imf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/job.rs` | `cfa4-color` | `WorkingSpace` |
 | `cfa4-export/job.rs` | `cfa4-media` | `pending` |
-| `cfa4-export/job.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-export/job.rs` | `cfa4-project` | `CaptionFormat`, `ItemId` |
 | `cfa4-export/job.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/job.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/lib.rs` | `cfa4-project` | `ItemId`, `Marker`, `MarkerKind`, `validate_frame_size` |
@@ -932,7 +933,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 765 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 767 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

@@ -2206,6 +2206,109 @@ fn hls_segment_length_fits_the_keyframe_distance() {
     }
 }
 
+/// A caption track `name` in `language` with cues (start s, end s, text) on sequence `seq`.
+fn add_caption_track(p: &mut Arc<Project>, seq: ItemId, name: &str, language: &str, enabled: bool, cues: &[(f64, f64, &str)]) {
+    let p = Arc::make_mut(p);
+    let tid = cfa4_project::TrackId(p.alloc_id());
+    let mut ct = cfa4_project::CaptionTrack::new(tid, name.into(), cfa4_project::CaptionFormat::Subtitle);
+    ct.language = language.into();
+    ct.enabled = enabled;
+    for (start, end, text) in cues {
+        let id = cfa4_project::ClipId(p.alloc_id());
+        let tick = |s: f64| cfa4_time::Tick((s * TICKS_PER_SECOND as f64) as i64);
+        ct.captions.push(cfa4_project::Caption {
+            id,
+            start: tick(*start),
+            duration: tick(*end - *start),
+            text: (*text).into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+        });
+    }
+    if let Some(q) = p.sequence_mut(seq) {
+        q.caption_tracks.push(ct);
+    }
+}
+
+#[test]
+fn hls_writes_the_caption_tracks_as_webvtt_renditions() {
+    let (mut p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
+    add_caption_track(&mut p, seq, "English", "en", true, &[(1.0, 2.0, "Hello"), (2.5, 4.0, "Crossing"), (7.0, 7.5, "Late")]);
+    add_caption_track(&mut p, seq, "Magyar", "hu", true, &[(0.5, 1.5, "Szia")]);
+    add_caption_track(&mut p, seq, "Hidden", "fr", false, &[(0.5, 1.5, "Salut")]);
+    add_caption_track(&mut p, seq, "Empty", "de", true, &[]);
+    let dir = Scratch::new("hls-subtitles");
+    let path = dir.path("Demo.m3u8");
+    let s =
+        ExportSettings { format: Format::Hls, path: path.clone(), bitrate_kbps: 300, hls_segment_seconds: Some(3), dash_manifest: true, ..Default::default() };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+
+    // two renditions (the hidden and the empty track are left out), the first the default one
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let media: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=SUBTITLES")).collect();
+    assert_eq!(media.len(), 2, "{m3u8}");
+    assert!(
+        media[0].contains("NAME=\"English\"")
+            && media[0].contains("LANGUAGE=\"en\"")
+            && media[0].contains("DEFAULT=YES")
+            && media[0].contains("URI=\"Demo_sub_0.m3u8\""),
+        "{m3u8}"
+    );
+    assert!(
+        media[1].contains("NAME=\"Magyar\"") && media[1].contains("LANGUAGE=\"hu\"") && media[1].contains("DEFAULT=NO") && media[1].contains("AUTOSELECT=YES"),
+        "{m3u8}"
+    );
+    assert!(m3u8.contains(",SUBTITLES=\"subs\"") && m3u8.contains(",wvtt\""), "{m3u8}");
+    assert!(!Path::new(&dir.path("Demo_sub_2.m3u8")).exists());
+
+    // the segments follow the picture's: 3 s, 3 s, 2 s; the crossing cue is in the first two
+    let video = extinf(&std::fs::read_to_string(hls_files(&path, 36).media).unwrap());
+    let subs = extinf(&std::fs::read_to_string(dir.path("Demo_sub_0.m3u8")).unwrap());
+    assert_eq!(video, subs);
+    assert_eq!(video.len(), 3, "{video:?}");
+    let seg = |n: usize| std::fs::read_to_string(dir.path(&format!("Demo_sub_0_{n:05}.vtt"))).unwrap();
+    for n in 0..3 {
+        assert!(seg(n).starts_with("WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000\n"), "{}", seg(n));
+        assert!(r.extra_files.contains(&dir.path(&format!("Demo_sub_0_{n:05}.vtt"))));
+    }
+    assert!(seg(0).contains("Hello") && seg(0).contains("Crossing") && !seg(0).contains("Late"));
+    assert!(seg(1).contains("Crossing") && !seg(1).contains("Hello") && !seg(1).contains("Late"));
+    assert!(seg(2).contains("Late") && !seg(2).contains("Crossing"));
+
+    // DASH: one text AdaptationSet per rendition with a whole file
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("contentType=\"text\" mimeType=\"text/vtt\" lang=\"en\"") && mpd.contains("lang=\"hu\""), "{mpd}");
+    assert!(mpd.contains("<BaseURL>Demo_sub_0.vtt</BaseURL>") && mpd.contains("<BaseURL>Demo_sub_1.vtt</BaseURL>"), "{mpd}");
+    let whole = cfa4_captions::vtt::parse(&std::fs::read_to_string(dir.path("Demo_sub_0.vtt")).unwrap()).unwrap();
+    assert_eq!(whole.cues.len(), 3);
+
+    // ffmpeg reads the media playlist back with the cue times of the export (it ignores the
+    // SUBTITLES renditions of a multivariant playlist, so the playlist is opened on its own)
+    if let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("export settings") {
+        let out = std::process::Command::new(ffmpeg)
+            .args(["-v", "error", "-allowed_extensions", "ALL", "-i", &dir.path("Demo_sub_0.m3u8"), "-f", "srt", "-"])
+            .output()
+            .unwrap();
+        let srt = String::from_utf8_lossy(&out.stdout);
+        if out.status.success() && !srt.trim().is_empty() {
+            let parsed = cfa4_captions::parse(srt.as_bytes(), cfa4_captions::Format::Srt).unwrap();
+            let times: Vec<(i64, &str)> =
+                parsed.cues.iter().map(|c| ((c.start.0 as f64 / TICKS_PER_SECOND as f64 * 10.0).round() as i64, c.text.as_str())).collect();
+            for (want, text) in [(10, "Hello"), (25, "Crossing"), (70, "Late")] {
+                assert!(times.iter().any(|(t, x)| *t == want && x.contains(text)), "{text} at {want}/10 s in {times:?}");
+            }
+        } else {
+            eprintln!("NOTE: ffmpeg could not read the WebVTT playlist back: {}", String::from_utf8_lossy(&out.stderr));
+        }
+    }
+
+    // switched off: no subtitle files and no group
+    let off = dir.path("Off.m3u8");
+    let r = export(&p, seq, &ExportSettings { path: off.clone(), hls_subtitles: false, ..s }, &m, &Progress::default()).unwrap();
+    assert!(!std::fs::read_to_string(&off).unwrap().contains("SUBTITLES") && !r.extra_files.iter().any(|f| f.contains("_sub_")));
+}
+
 #[test]
 fn an_hls_ladder_is_validated() {
     let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };

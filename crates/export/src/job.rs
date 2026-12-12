@@ -207,6 +207,36 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     Some(doc)
 }
 
+/// The enabled caption tracks of `seq` that have cues inside `range`, timed from the first exported
+/// frame, as the subtitle renditions of an HLS export (`ExportSettings::hls_subtitles`). The text of
+/// CEA-608/708 and Teletext tracks goes over without its styling.
+fn hls_subtitle_tracks(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Vec<crate::SubtitleTrack> {
+    if settings.format != Format::Hls || !settings.hls_subtitles {
+        return Vec::new();
+    }
+    let Some(q) = project.sequence(seq) else { return Vec::new() };
+    q.caption_tracks
+        .iter()
+        .filter(|t| t.enabled)
+        .filter_map(|t| {
+            let mut doc = cfa4_captions::document_from_track(t, range.start);
+            doc.cues.retain_mut(|cue| {
+                cue.end = cue.end.min(range.duration);
+                cue.start < cue.end
+            });
+            if t.format != cfa4_project::CaptionFormat::Subtitle {
+                doc.blocks.clear();
+                doc.cues.iter_mut().for_each(|c| c.settings.clear());
+            }
+            (!doc.cues.is_empty()).then(|| crate::SubtitleTrack {
+                name: if t.name.trim().is_empty() { "Subtitles".into() } else { t.name.clone() },
+                language: t.language.clone(),
+                doc,
+            })
+        })
+        .collect()
+}
+
 pub struct Exporter {
     pipe: Arc<Pipeline>,
     settings: ExportSettings,
@@ -225,6 +255,8 @@ pub struct Exporter {
     overlapped_steps: u64,
     brand: Brand,
     venc: Box<dyn VideoEncoder>,
+    /// The WebVTT subtitle renditions of an HLS export, handed to the muxer when it opens.
+    subtitles: Vec<crate::SubtitleTrack>,
     /// The renditions after the first of an HLS ladder: each scales the rendered picture down and
     /// has an encoder of its own.
     ladder: Vec<Rung>,
@@ -445,6 +477,7 @@ impl Exporter {
             brand,
             venc,
             ladder,
+            subtitles: hls_subtitle_tracks(&project, seq, &settings, range),
             aenc,
             audio,
             measured,
@@ -711,6 +744,7 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                subtitles: std::mem::take(&mut self.subtitles),
                 ladder: self
                     .ladder
                     .iter()
