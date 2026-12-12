@@ -165,6 +165,7 @@ struct Ctx<'a> {
     cip: bool,
     cm_init: bool,
     adcc: bool,
+    iqt: bool,
     cu_qp_delta: bool,
     slice_type: u32,
     sh_qp: i32,
@@ -260,6 +261,7 @@ impl Decoder {
             cip: pps.constrained_intra_pred_flag,
             cm_init: sps.tools.cm_init,
             adcc: sps.tools.adcc,
+            iqt: sps.tools.iqt,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
             slice_type,
             sh_qp: self.sh.qp,
@@ -472,7 +474,7 @@ impl Ctx<'_> {
             for comp in 0..n_c {
                 if self.core.is_coef_sub0[comp] {
                     let l = if comp == 0 { log2 } else { log2 - 1 };
-                    dsp::itdq(&mut coef[comp], l, l, qps[comp], self.bdl());
+                    dsp::itdq(&mut coef[comp], l, l, qps[comp], self.bdl(), self.iqt);
                 }
             }
         }

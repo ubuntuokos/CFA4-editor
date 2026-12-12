@@ -4,7 +4,7 @@
 //! compensation (`xevd_mc.c`), reconstruction (`xevd_recon.c`) and the
 //! deblocking filter kernels (`xevd_df.c`).
 
-use crate::tables::{DQ_SCALE_B, TM2, TM4, TM8, TM16, TM32, TM64};
+use crate::tables::{DQ_SCALE_B, DQ_SCALE_MAIN, TM2, TM4, TM8, TM16, TM32, TM64};
 
 /// Transform matrix entry `tm[row][col]` of the `n`-point DCT.
 fn tm(n: usize, row: usize, col: usize) -> i64 {
@@ -81,9 +81,9 @@ fn itrans(coef: &mut [i16], w: usize, h: usize, bit_depth: u32) {
 }
 
 /// `xevd_itdq`: dequantise and inverse-transform one `w × h` block in place.
-pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_depth: u32) {
+pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_depth: u32, iqt: bool) {
     let qp = qp.max(0);
-    let scale = i64::from(DQ_SCALE_B[(qp % 6) as usize]) << (qp / 6).min(20);
+    let scale = i64::from(if iqt { DQ_SCALE_MAIN } else { DQ_SCALE_B }[(qp % 6) as usize]) << (qp / 6).min(20);
     let log2_size = ((log2_w + log2_h) >> 1) as i64;
     let odd = (log2_w + log2_h) & 1 == 1;
     let tr_shift = 15 - bit_depth as i64 - log2_size;
@@ -95,7 +95,35 @@ pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_dept
         let lev = (i64::from(*c) * (scale * ns_scale) + offset) >> shift.max(0);
         *c = lev.clamp(-32768, 32767) as i16;
     }
-    itrans(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    if iqt {
+        itrans_iqt(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    } else {
+        itrans(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    }
+}
+
+/// `xevdm_itrans` with `tool_iqt`: both stages round and clip to 16 bits
+/// (`xevdm_itx_pb*`, shifts 7 and `12 - (bit_depth - 8)`).
+fn itrans_iqt(coef: &mut [i16], w: usize, h: usize, bit_depth: u32) {
+    let stage = |src: &[i16], dst: &mut [i16], n: usize, line: usize, shift: i64| {
+        let add = 1i64 << (shift - 1);
+        let mut s = vec![0i64; n];
+        let mut out = vec![0i64; n];
+        for j in 0..line {
+            for (k, v) in s.iter_mut().enumerate() {
+                *v = i64::from(src.get(k * line + j).copied().unwrap_or(0));
+            }
+            butterfly(n, n, 1, &s, &mut out);
+            for (k, o) in out.iter().enumerate() {
+                if let Some(d) = dst.get_mut(j * n + k) {
+                    *d = ((o + add) >> shift).clamp(-32768, 32767) as i16;
+                }
+            }
+        }
+    };
+    let mut t = vec![0i16; w * h];
+    stage(coef, &mut t, h, w, 7);
+    stage(&t, coef, w, h, 12 - (i64::from(bit_depth) - 8));
 }
 
 /// `xevd_recon`: adds the residual (16-bit wrap as in the reference) and clips.
@@ -400,7 +428,7 @@ mod tests {
     fn dc_only_block_is_flat() {
         let mut c = vec![0i16; 16];
         c[0] = 64;
-        itdq(&mut c, 2, 2, 22, 8);
+        itdq(&mut c, 2, 2, 22, 8, false);
         assert!(c.iter().all(|&v| v == c[0]));
     }
 }

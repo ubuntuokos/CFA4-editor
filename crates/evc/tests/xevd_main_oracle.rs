@@ -86,6 +86,9 @@ struct Enc {
 /// Every tool but the ones listed in `ON` switched off.
 const OFF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 
+/// Tools of the iqt group: iqt with the coefficient tools it builds on.
+const IQT: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
 /// coding). `-I` must be a multiple of the GOP (`-b` + 1).
 const ENCODED: &[Enc] = &[
@@ -151,6 +154,11 @@ const ENCODED: &[Enc] = &[
         tools: "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0",
         args: &["-b", "3", "-I", "8", "-q", "40"],
     },
+    // CB-17.2c: improved quantisation and transforms (iqt, ATS off).
+    Enc { name: "m_iqt_ra_b7", size: (192, 128), frames: 17, tools: IQT, args: &["-b", "7"] },
+    Enc { name: "m_iqt_ld_q22", size: (160, 96), frames: 10, tools: IQT, args: &["-b", "0", "-q", "22"] },
+    Enc { name: "m_iqt_intra_q16", size: (128, 96), frames: 3, tools: IQT, args: &["-I", "1", "-b", "0", "-q", "16"] },
+    Enc { name: "m_iqt_odd_q38", size: (198, 110), frames: 12, tools: IQT, args: &["-b", "3", "-I", "8", "-q", "38"] },
 ];
 
 fn xeve_cases(cases: &[Enc]) {
