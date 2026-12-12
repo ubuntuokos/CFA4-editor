@@ -8,11 +8,13 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod config;
+pub mod field;
 pub mod nal;
 pub mod poc;
 pub mod sps;
 
 pub use config::VvcConfig;
+pub use field::{Parity, field_parity};
 pub use nal::{
     AccessUnit, NalHeader, NalType, access_unit_ranges, annexb_access_units, is_disposable, is_random_access, length_prefixed_to_annexb, split_access_units,
 };
