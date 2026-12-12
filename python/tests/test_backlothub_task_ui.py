@@ -14,7 +14,7 @@ pytest.importorskip("psycopg")
 pytest.importorskip("sqlalchemy")
 pytest.importorskip("PySide6")
 
-from PySide6.QtWidgets import QApplication, QPushButton, QWidget  # noqa: E402
+from PySide6.QtWidgets import QApplication, QListWidget, QPushButton, QWidget  # noqa: E402
 from sqlalchemy import Engine  # noqa: E402
 
 import cfa4_backlothub.ui as ui_pkg  # noqa: E402
@@ -117,3 +117,56 @@ def test_the_smoke_run_saves_a_picture(engine: Engine, info: str, tmp_path: Path
     out = tmp_path / "shot.png"
     code = app.main(["--conninfo", info.replace("user=postgres", "user=cfa4_test_app"), "--smoke", "--screenshot", str(out), "--lang", "hu"])
     assert code == 0 and out.stat().st_size > 1000
+
+
+def test_the_dashboard_shows_tiles_refreshes_only_on_change_and_drills_into_the_list(engine: Engine, qapp: QApplication) -> None:
+    import datetime
+
+    from cfa4_backlothub.ui.dashboard import DashboardPage, TileView
+
+    pid = make_production(engine)
+    late = tk.create_task(engine, pid, {"title": "Late", "due_date": datetime.date.today() - datetime.timedelta(days=2)}, ME)
+    tk.create_task(engine, pid, {"title": "Fine"}, ME)
+    win = BacklotWindow(Backend(engine, ME), str(pid))
+    win.show()
+    qapp.processEvents()
+    page: DashboardPage = win.dashboard
+    assert set(page.tiles) >= {"production.status", "tasks.overdue", "tasks.matrix", "entities.progress", "changes.recent"}
+    overdue = page.tiles["tasks.overdue"]
+    assert isinstance(overdue, TileView) and overdue.summary.text() and overdue.list.count() == 1
+    assert win.overview.tiles["production.overview"].list.count() == 1  # the overview lists the production
+    assert win.overview.tiles["production.overview"].list.item(0).data(0x0100) == str(pid)
+
+    seq = page.ui_state()["seq"]
+    page.refresh(force=False)  # nothing changed: nothing recomputed
+    assert page.ui_state()["seq"] == seq
+    tk.create_task(engine, pid, {"title": "New", "due_date": datetime.date.today() - datetime.timedelta(days=1)}, ME)
+    page.refresh(force=False)
+    assert page.ui_state()["seq"] > seq and page.tiles["tasks.overdue"].list.count() == 2
+
+    overdue.list.itemDoubleClicked.emit(overdue.list.item(0))  # the drill-down: the task list shows exactly the overdue tasks
+    assert win.tabs.currentIndex() == win.tabs.count() - 1
+    assert win.drill_filter == {"overdue": True}
+    assert set(win.ui_state()["tasks"]) >= {late["id"]} and len(win.ui_state()["tasks"]) == 2
+    win.drill_clear.click()
+    assert win.drill_filter == {} and len(win.ui_state()["tasks"]) == 3
+
+    for w in _walk(win):
+        if isinstance(w, (QPushButton, QListWidget)) and w.parent() is not None and w.parent().objectName() != "qt_scrollarea_viewport":
+            assert w.objectName().startswith("backlot."), type(w).__name__  # every button and list of ours; Qt's inner tab scrollers are not
+    win.close()
+
+
+def test_a_failing_tile_shows_only_its_own_error(engine: Engine, qapp: QApplication, monkeypatch: pytest.MonkeyPatch) -> None:
+    from cfa4_backlothub.dashboard import tiles as tl
+
+    def boom(*_a: object, **_k: object) -> dict[str, object]:
+        raise RuntimeError("x")
+
+    pid = make_production(engine)
+    monkeypatch.setitem(tl.TILES, "tasks.mine", tl.Tile("tasks.mine", "x", "production", (), boom))
+    win = BacklotWindow(Backend(engine, ME), str(pid))
+    qapp.processEvents()
+    assert win.dashboard.tiles["tasks.mine"].error.text()
+    assert not win.dashboard.tiles["tasks.overdue"].error.text()
+    win.close()

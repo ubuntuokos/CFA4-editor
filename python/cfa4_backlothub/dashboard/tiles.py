@@ -193,7 +193,13 @@ def tasks_overdue(conn: Connection, actor: Actor, pid: uuid.UUID | None, p: Mapp
     pid = _need(pid)
     _require_member(conn, pid, actor, None)
     total = conn.execute(text("SELECT count(*) FROM backlot.task_overdue WHERE production_id = :p"), {"p": pid}).scalar_one()
-    rows = _task_rows(conn, "tk.id IN (SELECT id FROM backlot.task_overdue o WHERE o.production_id = :p)", pid, _limit(p, 20))
+    rows = _rows(
+        conn,
+        """SELECT o.id, o.title, o.due_date, o.status_code AS status, o.status_category AS category, tt.code AS task_type
+           FROM backlot.task_overdue o JOIN backlot.task_type tt ON tt.id = o.task_type_id
+           WHERE o.production_id = :p ORDER BY o.due_date, o.id LIMIT :lim""",
+        p=pid, lim=_limit(p, 20),
+    )  # fmt: skip
     return {"data": {"total": int(total), "tasks": [_task_item(r) for r in rows]},
             "drill": {"command": "backlot.task.list", "params": {"production_id": str(pid), "overdue": True}}}  # fmt: skip
 
