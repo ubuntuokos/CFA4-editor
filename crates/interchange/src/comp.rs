@@ -543,7 +543,7 @@ impl Exporter<'_> {
 
     fn track(&mut self, t: &Track, kind: TrackKind, sub: Option<u32>) -> Vec<CItem> {
         // exportable clips with their sources
-        let clips: Vec<(&TrackItem, usize)> = t.items.iter().filter_map(|c| self.source_of(c, kind, sub).map(|s| (c, s))).collect();
+        let clips: Vec<(&TrackItem, usize)> = t.items.iter().filter_map(|c| self.source_of(c, kind, sub).map(|s| (&**c, s))).collect();
         let idx_of: HashMap<ClipId, usize> = clips.iter().enumerate().map(|(i, (c, _))| (c.id, i)).collect();
         let mut tin: Vec<Option<(Side, &Transition)>> = vec![None; clips.len()];
         let mut tout: Vec<Option<(Side, &Transition)>> = vec![None; clips.len()];
@@ -819,15 +819,15 @@ fn build_sequence(
             };
         }
         build_track(b, &mut track, kind, t, sources, item_of, report);
-        seq.tracks_mut(kind).push(track);
+        seq.tracks_mut(kind).push(track.into());
     }
     if seq.video_tracks.is_empty() {
         let t = b.track(TrackKind::Video, 0);
-        seq.video_tracks.push(t);
+        seq.video_tracks.push(t.into());
     }
     if seq.audio_tracks.is_empty() {
         let t = b.track(TrackKind::Audio, 0);
-        seq.audio_tracks.push(t);
+        seq.audio_tracks.push(t.into());
     }
     link_clips(b, &mut seq);
     seq
@@ -938,7 +938,7 @@ fn build_track(b: &mut Builder, track: &mut Track, kind: TrackKind, t: &CTrack, 
         });
     }
     clips.retain(|c| c.duration > Tick::ZERO);
-    track.items = clips;
+    track.items = clips.into_iter().map(Into::into).collect();
     track.transitions = transitions;
     track.sort();
 }

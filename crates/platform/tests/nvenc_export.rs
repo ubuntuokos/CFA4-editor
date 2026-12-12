@@ -39,7 +39,7 @@ fn project(w: u32, h: u32, frames: i64) -> (Arc<Project>, cfa4_project::ItemId, 
     );
     let seq = p.new_sequence("s", SequenceSettings { width: w, height: h, frame_rate: rate, ..Default::default() }, 1, 1, None);
     let v = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(frames)), rate).unwrap();
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
     let mut m = SourceMap::default();
     m.0.insert(clip, Arc::new(g));
     (Arc::new(p), seq, m)

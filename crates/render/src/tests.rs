@@ -42,7 +42,7 @@ fn place(p: &mut Project, seq: ItemId, track: usize, item: ItemId, start_f: i64,
     let id = ti.id;
     let mut ti = ti;
     ti.scale_to_frame = true;
-    p.sequence_mut(seq).unwrap().video_tracks[track].items.push(ti);
+    p.sequence_mut(seq).unwrap().video_tracks[track].items.push(ti.into());
     p.sequence_mut(seq).unwrap().video_tracks[track].sort();
     id
 }
@@ -188,7 +188,7 @@ fn audio_mix_bars_tone() {
     let r = FrameRate::FPS_23_976;
     let mut ti = p.make_track_item(id, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND)), r).unwrap();
     ti.effect_mut("volume").unwrap().params.get_mut("level").unwrap().value = ParamValue::Float(-6.0);
-    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ti);
+    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ti.into());
     let s = p.sequence(seq).unwrap();
     let buf = audio::mix_sequence(&p, s, 0, 4800, &map);
     let peak = buf.peaks()[0];
@@ -363,7 +363,7 @@ fn tone_with(effects: &[(&str, &[(&str, f64)])]) -> (Project, ItemId, SourceMap)
         }
         ti.effects.push(e);
     }
-    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ti);
+    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(ti.into());
     (p, seq, map)
 }
 
@@ -484,7 +484,7 @@ fn a_multicam_clip_showing_itself_plans_and_renders_to_an_end() {
     let rate = FrameRate::default();
     let mut it = p.make_track_item(a, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND)), rate).unwrap();
     it.multicam = Some(cfa4_project::multicam::MulticamSel { enabled: true, angle: 0 });
-    p.sequence_mut(a).unwrap().video_tracks[0].items.push(it);
+    p.sequence_mut(a).unwrap().video_tracks[0].items.push(it.into());
     let opts = RenderOptions { scale: 0.1, ..Default::default() };
     let sources = SourceMap::default();
     let img = plan::execute_cpu(&plan::plan_frame(&p, a, Tick::ZERO, opts, &sources));
@@ -547,7 +547,7 @@ fn a_reversed_clip_shows_exactly_its_source_range() {
     let seq = p.new_sequence("s", SequenceSettings { width: 64, height: 64, frame_rate: r, ..Default::default() }, 1, 0, None);
     let ti = p.make_track_item(item, TrackKind::Video, Tick::ZERO, TimeRange::new(r.tick_of(10), r.tick_of(20)), r).unwrap();
     let id = ti.id;
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
     let opts = RenderOptions { scale: 1.0, ..Default::default() };
     let shown = |p: &Project, f: i64, planned: bool| -> Vec<i64> {
         src.asked.lock().unwrap().clear();

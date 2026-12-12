@@ -29,7 +29,7 @@ only as an external test oracle.
 
 ## Tests
 
-`tests/oracle.rs`, bit-exact against ffmpeg 9.0.2 (the CI oracle) and 6.1:
+`tests/oracle.rs`, bit-exact against ffmpeg 9.1 (the CI oracle) and 6.1:
 
 - 84 hand-built streams with random blocks: 1, 2, 3 and 6 channels, seven rate / cutoff pairs (down to a
   1 Hz rate and a 65535 Hz cutoff) and three scale ranges, so every nibble value and saturation occurs;

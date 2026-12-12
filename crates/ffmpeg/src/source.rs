@@ -251,6 +251,11 @@ impl FfSource {
                 Some(ts_to_tick(s.duration, time_base(s)?))
             })
             .filter(|d| *d > Tick::ZERO)
+            .or_else(|| {
+                // a raw elementary stream (H.266/VVC, H.265 or H.264 Annex B) says nothing: count its pictures
+                let s = probed.streams.iter().find(|s| s.media_type == MediaType::VIDEO && s.disposition & 0x400 == 0)?;
+                backend::scan_video_duration(path, s.index, backend::stream_rate(s)?)
+            })
             .ok_or_else(|| Error::Media("unknown duration".into()))?;
         let info = EngineInfo {
             name,
@@ -315,6 +320,7 @@ impl MediaSource for FfSource {
 }
 
 struct VideoState {
+    path: PathBuf,
     reader: StreamReader,
     decoder: Decoder,
     /// The newest frame at or before the last target, with its timestamp.
@@ -329,7 +335,7 @@ impl VideoState {
     fn new(path: &Path, meta: &VideoMeta) -> cfa4_media::Result<Self> {
         let reader = backend::open_reader(path).map_err(media_err)?;
         let decoder = DecoderBuilder::new(MediaType::VIDEO).with_pix_fmt(meta.pix_fmt).build_from_reader(&reader).map_err(|e| rs_err("video decoder", e))?;
-        Ok(Self { reader, decoder, last: None, pending: None, ended: false })
+        Ok(Self { path: path.to_path_buf(), reader, decoder, last: None, pending: None, ended: false })
     }
 
     fn frame_at(&mut self, target: i64, meta: &VideoMeta) -> cfa4_media::Result<Arc<VideoFrame>> {
@@ -398,10 +404,17 @@ impl VideoState {
         Ok(())
     }
 
-    fn seek(&mut self, target: i64, _meta: &VideoMeta) -> cfa4_media::Result<()> {
+    fn seek(&mut self, target: i64, meta: &VideoMeta) -> cfa4_media::Result<()> {
         let stream = self.decoder.stream_index();
-        self.reader.seek_to_frame(stream, target, AVSeekFlag::BACKWARD).map_err(|e| rs_err("seek", e))?;
-        self.decoder.reset().map_err(|e| rs_err("decoder reset", e))?;
+        if self.reader.seek_to_frame(stream, target, AVSeekFlag::BACKWARD).is_err() {
+            // A raw elementary stream (H.266/VVC, H.265 or H.264 Annex B) has no index to seek in:
+            // start again from the first picture and decode forward to the target.
+            let fresh = Self::new(&self.path, meta)?;
+            self.reader = fresh.reader;
+            self.decoder = fresh.decoder;
+        } else {
+            self.decoder.reset().map_err(|e| rs_err("decoder reset", e))?;
+        }
         self.last = None;
         self.pending = None;
         self.ended = false;

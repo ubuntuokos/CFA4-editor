@@ -946,7 +946,7 @@ fn roll_reversed_clips_keeps_media_mapping() {
     let mut b = fx.item(30, 30, 50);
     b.reverse = true;
     let (ia, ib) = (a.id, b.id);
-    fx.seq.track_mut(v).unwrap().items.extend([a, b]);
+    fx.seq.track_mut(v).unwrap().items.extend([a.into(), b.into()]);
     let mut n = 0;
     roll(&mut fx.seq, ia, ib, f(10), &mut Fx::ctx(&mut n)).unwrap();
     let (_, l) = fx.seq.find_item(ia).unwrap();

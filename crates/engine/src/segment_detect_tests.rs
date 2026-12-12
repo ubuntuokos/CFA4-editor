@@ -44,10 +44,10 @@ fn make_movie(path: &Path, shots: &[(Generator, i64, bool)]) {
             cfa4_project::resolve_auto_points(e, (w, h), (w, h));
         }
         let q = p.sequence_mut(seq).unwrap();
-        q.video_tracks[0].items.push(v);
+        q.video_tracks[0].items.push(v.into());
         if *sound {
             let a = p.make_track_item(item, TrackKind::Audio, at, r, RATE).unwrap();
-            p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a);
+            p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a.into());
         }
         sources.push((item, Arc::new(src)));
         at += dur;

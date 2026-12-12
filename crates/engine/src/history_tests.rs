@@ -75,3 +75,32 @@ fn history_commands_ignore_unexpected_parameters() {
         assert_eq!(s.execute("history.list", json!({})).unwrap(), json!({"undo": [], "redo": []}), "{p}");
     }
 }
+
+/// An edit copies only the track it changes: the undo step shares every other track of the
+/// sequence with the current project (the structure sharing the doc comment on the engine
+/// promises; before tracks were `Shared`, the first edit copied the whole sequence).
+#[test]
+fn an_edit_copies_only_the_track_it_changes() {
+    use cfa4_project::Shared;
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    s.execute("file.newSequence", json!({"name": "Shared", "video": 3, "audio": 2})).unwrap();
+    let id = s.state.active_sequence.unwrap();
+    let item = s.project.items.values().find(|i| i.has_video() && i.as_media().is_some()).map(|i| i.id).unwrap();
+    // an edit on V1 only
+    s.execute("timeline.place", json!({"item": item.0, "track": "V1", "time": 0, "video": true, "audio": false})).unwrap();
+    let after = s.project.sequence(id).unwrap();
+    let before = s.history.undo.last().map(|u| u.1.clone()).unwrap();
+    let before = before.sequence(id).unwrap();
+    assert!(!Shared::ptr_eq(&before.video_tracks[0], &after.video_tracks[0]), "V1 changed, so it is a new copy");
+    assert_eq!(before.video_tracks[0].items.len() + 1, after.video_tracks[0].items.len());
+    for i in 1..3 {
+        assert!(Shared::ptr_eq(&before.video_tracks[i], &after.video_tracks[i]), "video track {i} is shared with the undo step");
+    }
+    for i in 0..2 {
+        assert!(Shared::ptr_eq(&before.audio_tracks[i], &after.audio_tracks[i]), "audio track {i} is shared with the undo step");
+    }
+    // undo still restores the old state
+    s.undo();
+    assert_eq!(s.project.sequence(id).unwrap().video_tracks[0].items.len(), 0);
+}

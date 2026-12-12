@@ -750,6 +750,8 @@ pub fn closure(p: &Project, roots: &[ItemId]) -> BTreeSet<ItemId> {
             ItemKind::Sequence(q) => {
                 for t in q.all_tracks() {
                     todo.extend(t.items.iter().map(|i| i.item));
+                    // pictures and videos shown inside a graphic's media layers
+                    todo.extend(t.items.iter().flat_map(|i| cfa4_project::graphic::media_items(&i.effects)));
                 }
                 let mut ids = BTreeSet::new();
                 for v in [serde_json::to_value(&q.multicam).unwrap_or_default(), serde_json::to_value(&q.merged).unwrap_or_default()] {

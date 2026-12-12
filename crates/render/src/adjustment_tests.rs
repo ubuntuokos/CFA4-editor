@@ -49,7 +49,7 @@ fn place(p: &mut Project, seq: ItemId, track: usize, item: ItemId) -> ClipId {
     let mut ti = ti;
     ti.scale_to_frame = true;
     let s = p.sequence_mut(seq).unwrap();
-    s.video_tracks[track].items.push(ti);
+    s.video_tracks[track].items.push(ti.into());
     s.video_tracks[track].sort();
     id
 }
@@ -313,7 +313,7 @@ fn a_transition_with_an_adjustment_layer_is_not_planned_as_layers() {
     let mut ti = s.p.make_track_item(a, TrackKind::Video, R.tick_of(24), TimeRange::new(Tick::ZERO, R.tick_of(24)), R).unwrap();
     ti.effects.insert(0, find_effect("invert").unwrap().instance());
     let ac = ti.id;
-    s.p.sequence_mut(s.seq).unwrap().video_tracks[1].items.push(ti);
+    s.p.sequence_mut(s.seq).unwrap().video_tracks[1].items.push(ti.into());
     dissolve(&mut s, 1, Some(b), Some(ac), 18);
     let q = s.p.sequence(s.seq).unwrap();
     // frame 20 is still on the blue clip, but the dissolve into the adjustment layer shows

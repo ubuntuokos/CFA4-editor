@@ -116,13 +116,13 @@ pub fn join_through_edits_where(seq: &mut Sequence, wanted: impl Fn(ClipId, Clip
 /// Start times of the gaps on one track: empty time from 0 or from the end of an item up to the
 /// next item (trailing empty time after the last item is not a gap).
 pub fn track_gaps(track: &Track) -> Vec<TimeRange> {
-    gaps_of(track.items.iter().map(TrackItem::range))
+    gaps_of(track.items.iter().map(|i| i.range()))
 }
 
 /// Gaps of the whole sequence: time where no video or audio track has material, followed by
 /// material.
 pub fn sequence_gaps(seq: &Sequence) -> Vec<TimeRange> {
-    let mut spans: Vec<TimeRange> = seq.all_tracks().flat_map(|t| t.items.iter().map(TrackItem::range)).collect();
+    let mut spans: Vec<TimeRange> = seq.all_tracks().flat_map(|t| t.items.iter().map(|i| i.range())).collect();
     spans.sort_by_key(|r| r.start);
     gaps_of(spans.into_iter())
 }
@@ -206,7 +206,7 @@ mod tests {
         let mut p = cfa4_project::Project::new("t");
         let id = p.new_sequence("s", SequenceSettings::default(), 1, 1, None);
         let mut q = p.sequence(id).unwrap().clone();
-        q.video_tracks[0].items = items;
+        q.video_tracks[0].items = items.into_iter().map(Into::into).collect();
         q
     }
 
@@ -279,7 +279,7 @@ mod tests {
     #[test]
     fn gaps_on_tracks_and_sequence() {
         let mut q = seq_with(vec![item(10, 10, 20, 0), item(11, 50, 10, 0)]);
-        q.audio_tracks[0].items = vec![item(20, 0, 15, 0), item(21, 40, 15, 0)];
+        q.audio_tracks[0].items = vec![item(20, 0, 15, 0).into(), item(21, 40, 15, 0).into()];
         assert_eq!(track_gaps(&q.video_tracks[0]), vec![TimeRange::from_bounds(Tick(0), Tick(10)), TimeRange::from_bounds(Tick(30), Tick(50))]);
         assert_eq!(sequence_gaps(&q), vec![TimeRange::from_bounds(Tick(30), Tick(40))]);
         assert_eq!(q.audio_tracks[0].kind, TrackKind::Audio);

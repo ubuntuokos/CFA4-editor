@@ -88,6 +88,8 @@ fn an_ffmpeg_vob_gets_navigation_packs_and_ifo_files() {
             let (r1, r2, r3) = (be32(s, 0x413), be32(s, 0x417), be32(s, 0x41B));
             assert!(0 < r1 && r1 <= r2 && r2 <= r3 && r3 <= ea, "refs {r1} {r2} {r3} of {ea}");
             assert!(be32(s, 0x3D) > be32(s, 0x39), "PCI end time after start");
+            // no seamless connection, so no audio stop times or gaps (vob_a of the DSI's sml_pbi, 128 bytes)
+            assert!(s[0x43B..0x4BB].iter().all(|b| *b == 0), "vob_a_stp_ptm / gap_len are zero");
         }
     }
     assert_eq!(navs, a.vobus);

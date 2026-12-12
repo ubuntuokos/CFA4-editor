@@ -62,8 +62,8 @@ fn generated_fixture(secs: u32) -> Option<PathBuf> {
     }
     let a = p.make_track_item(item, TrackKind::Audio, Tick::ZERO, range, rate)?;
     let q = p.sequence_mut(seq)?;
-    q.video_tracks[0].items.push(v);
-    q.audio_tracks[0].items.push(a);
+    q.video_tracks[0].items.push(v.into());
+    q.audio_tracks[0].items.push(a.into());
     let settings = ExportSettings { format: Format::H264, path: tmp.to_string_lossy().into_owned(), bitrate_kbps: 20_000, ..Default::default() };
     let shared: SharedSource = Arc::new(src);
     let provider = move |id: ItemId| (id == item).then(|| shared.clone());
@@ -117,8 +117,8 @@ fn session(src: &Path) -> Session {
         }
         let ai = p.make_track_item(item, TrackKind::Audio, Tick::ZERO, range, rate).expect("audio item");
         let q = p.sequence_mut(seq).expect("sequence");
-        q.video_tracks[0].items.push(vi);
-        q.audio_tracks[0].items.push(ai);
+        q.video_tracks[0].items.push(vi.into());
+        q.audio_tracks[0].items.push(ai.into());
         st.active_sequence = Some(seq);
         st.open_sequences = vec![seq];
         Ok(())
