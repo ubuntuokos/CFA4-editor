@@ -5950,3 +5950,12 @@ export.summary	Low	thấp
 	Signature does not verify: {error}	Chữ ký không hợp lệ: {error}
 	Chain problem: {error}	Sự cố chuỗi: {error}
 	Issuer	Nơi cấp
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Môi trường chạy suy luận
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Thử nghiệm, chỉ dành cho chuyên gia. Thao tác này khởi động một công cụ suy luận cục bộ của bên thứ ba trên máy tính này. Chỉ dùng nếu bạn hiểu điều đó có ý nghĩa gì với bộ nhớ, dung lượng ổ đĩa và bảo mật.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt và chưa thể bật từ đây.
+	Enable the local inference runtime	Bật môi trường chạy suy luận cục bộ
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Thử nghiệm, chưa được xác minh: tạo văn bản, trò chuyện, hiểu hình ảnh, trích xuất có cấu trúc.
+	Not available: embeddings, audio and video.	Không khả dụng: nhúng vector, âm thanh và video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Công cụ chạy như một tiến trình riêng mà trên máy tính này chỉ ứng dụng này truy cập được. Khi chạy, nó không có quyền truy cập mạng, không gửi dữ liệu đo từ xa và không tải mô hình. Chỉ dùng các tệp mô hình do chính bạn cung cấp.
+	Models are managed in the Model Manager, not here.	Mô hình được quản lý trong Trình quản lý mô hình, không phải ở đây.

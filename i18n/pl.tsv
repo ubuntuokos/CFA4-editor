@@ -5950,3 +5950,12 @@ export.summary	Low	niska
 	Signature does not verify: {error}	Podpis jest nieprawidłowy: {error}
 	Chain problem: {error}	Problem z łańcuchem: {error}
 	Issuer	Wystawca
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Środowisko wnioskowania
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperymentalne, tylko dla ekspertów. Uruchamia lokalny silnik wnioskowania firmy trzeciej na tym komputerze. Używaj go tylko wtedy, gdy rozumiesz, co to oznacza dla pamięci, miejsca na dysku i bezpieczeństwa.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stan: niezainstalowane. Środowisko jest wyłączone i nie można go jeszcze włączyć stąd.
+	Enable the local inference runtime	Włącz lokalne środowisko wnioskowania
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperymentalne, niezweryfikowane: generowanie tekstu, czat, rozumienie obrazów, ustrukturyzowana ekstrakcja.
+	Not available: embeddings, audio and video.	Niedostępne: osadzenia, dźwięk i wideo.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Silnik działa jako osobny proces, do którego na tym komputerze ma dostęp tylko ta aplikacja. Podczas działania nie ma dostępu do sieci, nie wysyła telemetrii i nie pobiera modeli. Używane są tylko pliki modeli dostarczone przez Ciebie.
+	Models are managed in the Model Manager, not here.	Modelami zarządza się w Menedżerze modeli, nie tutaj.

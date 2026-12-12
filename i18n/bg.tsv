@@ -5953,3 +5953,12 @@ export.summary	Low	ниско
 	Signature does not verify: {error}	Подписът не е валиден: {error}
 	Chain problem: {error}	Проблем във веригата: {error}
 	Issuer	Издател
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Среда за извод
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Експериментално, само за специалисти. Това стартира локален външен механизъм за извод на този компютър. Използвайте го само ако разбирате какво означава това за паметта, дисковото пространство и сигурността.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Състояние: не е инсталирано. Средата е изключена и засега не може да се включи оттук.
+	Enable the local inference runtime	Включване на локалната среда за извод
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Експериментално, непроверено: генериране на текст, чат, разбиране на изображения, структурирано извличане.
+	Not available: embeddings, audio and video.	Недостъпно: вграждания, аудио и видео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Механизмът работи като отделен процес, достъпен на този компютър само за това приложение. По време на работа няма достъп до мрежата, не изпраща телеметрия и не изтегля модели. Използват се само файлове на модели, които сте предоставили сами.
+	Models are managed in the Model Manager, not here.	Моделите се управляват в Мениджъра на модели, не тук.

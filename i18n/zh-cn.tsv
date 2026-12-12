@@ -5948,3 +5948,12 @@
 	Signature does not verify: {error}	签名无效：{error}
 	Chain problem: {error}	证书链问题：{error}
 	Issuer	颁发者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推理运行时
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	实验性功能，仅供专业人士使用。这会在本计算机上启动第三方本地推理引擎。仅当您了解这对内存、磁盘空间和安全意味着什么时才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状态：未安装。运行时已关闭，暂时无法从此处开启。
+	Enable the local inference runtime	启用本地推理运行时
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	实验性，未经验证：文本生成、聊天、图像理解、结构化提取。
+	Not available: embeddings, audio and video.	不可用：嵌入、音频和视频。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎作为独立进程运行，在本计算机上只有此应用程序可以访问。运行期间它没有网络访问权限，不发送遥测数据，也不下载模型。只使用您自己提供的模型文件。
+	Models are managed in the Model Manager, not here.	模型在模型管理器中管理，而不是在这里。
