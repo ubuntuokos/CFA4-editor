@@ -152,7 +152,9 @@ def test_the_dashboard_shows_tiles_refreshes_only_on_change_and_drills_into_the_
     assert win.drill_filter == {} and len(win.ui_state()["tasks"]) == 3
 
     for w in _walk(win):
-        if isinstance(w, (QPushButton, QListWidget)) and w.parent() is not None and w.parent().objectName() != "qt_scrollarea_viewport":
+        parent = w.parent()
+        inner = w.objectName() == "" and parent is not None and parent.objectName().startswith("qt_")
+        if isinstance(w, (QPushButton, QListWidget)) and not inner:
             assert w.objectName().startswith("backlot."), type(w).__name__  # every button and list of ours; Qt's inner tab scrollers are not
     win.close()
 
