@@ -23,7 +23,7 @@ use std::collections::{HashMap, HashSet};
 
 use cfa4_media::Generator;
 use cfa4_project::{
-    ClipId, Interpolation, ItemId, Keyframe, Label, Marker, MarkerId, MarkerKind, Param, ParamValue, Sequence, TrackItem, TrackKind, Transition,
+    ClipId, Interpolation, ItemId, ItemKind, Keyframe, Label, Marker, MarkerId, MarkerKind, Param, ParamValue, Sequence, TrackItem, TrackKind, Transition,
     TransitionAlign, TransitionId,
 };
 use cfa4_time::{FrameRate, Tick};
@@ -42,6 +42,10 @@ const MAX_ENTRIES: usize = 200_000;
 const MAX_DEPTH: usize = 16;
 /// Most guides and groups read from one sequence.
 const MAX_GUIDES: usize = 100_000;
+/// Deepest nested timeline (Shotcut tractor used as a clip) followed.
+const MAX_NEST: usize = 8;
+/// Most clip markers read from one producer.
+const MAX_MARKERS: usize = 100_000;
 
 /// Whether `text` is an MLT XML document (root element `mlt`).
 pub(crate) fn sniff(head: &str) -> bool {
@@ -100,8 +104,10 @@ fn hide_flags(hide: Option<&str>) -> (bool, bool) {
 fn is_mix(prod: Node<'_, '_>) -> bool {
     prod.tag_name().name() == "tractor"
         && (prop(prod, "shotcut:transition").is_some()
-            || (children(prod, "track").count() == 2
-                && children(prod, "transition").any(|t| matches!(prop(t, "mlt_service"), Some("luma" | "movit.luma_mix" | "mix")))))
+            // a nested timeline (`shotcut`=1, `mix` transitions on its tracks) is not a clip transition
+            || (prop(prod, "shotcut").is_none()
+                && children(prod, "track").count() == 2
+                && children(prod, "transition").any(|t| matches!(prop(t, "mlt_service"), Some("luma" | "movit.luma_mix")))))
 }
 
 /// Whether any element below `n` has a property whose name starts with `prefix`.
@@ -136,6 +142,10 @@ struct Imp<'a, 'd, 'r> {
     /// Frames added to the key positions of the filter being read: Shotcut counts them from the
     /// filter's `in`, CFA4 from the start of the clip (SC-5.3). 0 for Kdenlive.
     key_shift: i64,
+    /// Nested timelines being read (their tractor ids), to stop a cycle and to bound the depth.
+    nest: Vec<String>,
+    /// Proxy copies by producer id (SC-5.4), set as the media's proxy once it exists.
+    proxies: HashMap<String, String>,
     /// Width and height of the sequence being read, in pixels.
     dim: (f64, f64),
 }
@@ -224,6 +234,8 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         placed: Vec::new(),
         pending: Vec::new(),
         key_shift: 0,
+        nest: Vec::new(),
+        proxies: HashMap::new(),
         dim: (f64::from(width), f64::from(height)),
     };
     imp.report.info(match dialect {
@@ -655,6 +667,11 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             return *found;
         }
         let made = self.make_media(pid, prod, kind, depth);
+        if let Some((item, speed)) = made
+            && self.dialect == Dialect::Shotcut
+        {
+            self.clip_markers(prod, item, speed);
+        }
         self.media.insert(pid.to_string(), made);
         made
     }
@@ -664,12 +681,29 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             self.report.unsupported("producers nested too deeply: a clip was not imported");
             return None;
         }
+        if prod.tag_name().name() == "tractor" && self.dialect == Dialect::Shotcut {
+            return self.nested(pid, prod);
+        }
         let service = prop(prod, "mlt_service").unwrap_or("").to_string();
-        let resource = prop(prod, "resource").unwrap_or("").to_string();
+        let mut resource = prop(prod, "resource").unwrap_or("").to_string();
+        // a Shotcut proxy clip plays a small copy: the project keeps the original (`shotcut:resource`)
+        // and the copy as the item's proxy, which CFA4 switches on by itself
+        let proxy = (self.dialect == Dialect::Shotcut && prop(prod, "shotcut:proxy").is_some())
+            .then(|| prop(prod, "shotcut:resource").filter(|r| !r.is_empty()).map(str::to_string))
+            .flatten()
+            .filter(|orig| *orig != resource && service != "timewarp");
+        if let Some(orig) = &proxy {
+            self.report.converted(format!("the proxy clip {pid:?} points back to its original {orig:?}"));
+            let copy = std::mem::replace(&mut resource, orig.clone());
+            self.proxies.insert(pid.to_string(), copy);
+        }
         let length =
             self.frames_attr(prod, "out").map(|o| o.saturating_add(1)).or_else(|| prop(prod, "length").and_then(|l| l.parse::<i64>().ok())).unwrap_or(0).max(0);
         let spec = MediaSpec { duration: Some(self.rate.tick_of(length)), ..Default::default() };
         match service.as_str() {
+            "avformat" | "avformat-novalidate" | "qimage" | "pixbuf" | "" if !resource.is_empty() && image_pattern(&resource).is_some() => {
+                self.image_sequence(pid, prod, &resource, length)
+            }
             "avformat" | "avformat-novalidate" | "qimage" | "pixbuf" | "" if !resource.is_empty() => {
                 let path = self.media_path(&resource);
                 let name = file_name(&path).to_string();
@@ -692,6 +726,11 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     }
                 }
             }
+            "count" if self.dialect == Dialect::Shotcut => {
+                let g = Generator::CountingLeader;
+                let name = g.label();
+                Some((self.b.generator_media("count", &name, g, &spec, None), 1.0))
+            }
             "color" | "colour" => {
                 let g = color_generator(&resource);
                 let name = g.label();
@@ -708,6 +747,76 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 let name = format!("{} (unsupported)", if other.is_empty() { "Producer" } else { other });
                 Some((self.b.generator_media(&format!("unsupported:{pid}"), &name, g, &spec, None), 1.0))
             }
+        }
+    }
+
+    /// A Shotcut clip that is itself a timeline (a tractor used as a clip): a nested sequence, up to
+    /// [`MAX_NEST`] deep; a cycle is reported and the clip left out.
+    fn nested(&mut self, pid: &str, prod: Node<'a, 'd>) -> Option<(ItemId, f64)> {
+        if self.nest.len() >= MAX_NEST || self.nest.iter().any(|n| n == pid) {
+            self.report.unsupported(format!("the nested timeline {pid:?} is too deep or contains itself: its clip was not imported"));
+            return None;
+        }
+        let name = prop(prod, "shotcut:caption").or_else(|| prop(prod, "shotcut:name")).filter(|n| !n.is_empty()).unwrap_or(pid).to_string();
+        // the nested timeline is read with its own track state; the outer one is put back afterwards
+        let (placed, mlt, track, pending, shift) =
+            (std::mem::take(&mut self.placed), self.cur_mlt, std::mem::take(&mut self.cur_track), std::mem::take(&mut self.pending), self.key_shift);
+        self.nest.push(pid.to_string());
+        let (w, h) = (self.dim.0 as u32, self.dim.1 as u32);
+        let id = self.sequence(prod, &name, w, h);
+        self.nest.pop();
+        (self.placed, self.cur_mlt, self.cur_track, self.pending, self.key_shift) = (placed, mlt, track, pending, shift);
+        self.report.info(format!("the nested timeline {name:?} was imported as a nested sequence"));
+        Some((id, 1.0))
+    }
+
+    /// A numbered image sequence (`img%04d.png`): the media is the first image, as CFA4 reads a
+    /// sequence; `ttl` (frames each image is held) is not imported.
+    fn image_sequence(&mut self, pid: &str, prod: Node<'a, 'd>, resource: &str, length: i64) -> Option<(ItemId, f64)> {
+        let begin = prop(prod, "begin").and_then(|b| b.trim().parse::<u64>().ok()).unwrap_or(0);
+        let first = image_pattern(resource).map(|(pre, width, post)| format!("{pre}{begin:0width$}{post}"))?;
+        if prop(prod, "ttl").and_then(|t| t.trim().parse::<i64>().ok()).is_some_and(|t| t > 1) {
+            self.report.converted(format!("each image of the sequence {pid:?} is held for several frames in Shotcut: that is not imported"));
+        }
+        let path = self.media_path(&first);
+        let name = file_name(&path).to_string();
+        let spec = MediaSpec {
+            duration: Some(self.rate.tick_of(length)),
+            kind: Some(cfa4_media::MediaKind::ImageSequence),
+            video: Some((self.dim.0 as u32, self.dim.1 as u32, self.rate)),
+            ..Default::default()
+        };
+        Some((self.b.file_media(&path, &name, &path, &spec, None), 1.0))
+    }
+
+    /// Shotcut's clip markers (`shotcut:markers`: a group per marker with `text`, `start`, `end`,
+    /// `color`) on the media item; a marker with `start` = `end` is a point. Times count in the
+    /// producer's own time, so a speed clip's are scaled to the media's.
+    fn clip_markers(&mut self, prod: Node<'a, 'd>, item: ItemId, speed: f64) {
+        let group = children(prod, "properties").find(|g| g.attribute("name") == Some("shotcut:markers"));
+        if let Some(copy) = self.proxies.remove(prod.attribute("id").unwrap_or("")) {
+            let path = self.media_path(&copy);
+            if let Some(ItemKind::Media(m)) = self.b.p.item_mut(item).map(|i| &mut i.kind) {
+                m.proxy = Some(cfa4_project::MediaRef::File { path });
+            }
+        }
+        let Some(group) = group else { return };
+        let mut found = Vec::new();
+        for g in children(group, "properties").take(MAX_MARKERS) {
+            let get = |n: &str| children(g, "property").find(|p| p.attribute("name") == Some(n)).map(|p| p.text().unwrap_or("").trim());
+            let Some(start) = get("start").and_then(|v| self.frames(v)).filter(|f| *f >= 0) else { continue };
+            let end = get("end").and_then(|v| self.frames(v)).filter(|e| *e >= start).unwrap_or(start);
+            let scale = |f: i64| crate::common::scaled(self.rate.tick_of(f), speed);
+            found.push((scale(start), scale(end) - scale(start), get("text").unwrap_or("").to_string(), nearest_label(get("color").unwrap_or(""))));
+        }
+        for (start, duration, name, color) in found {
+            let marker = Marker { id: MarkerId(self.b.alloc()), start, duration, name, comment: String::new(), kind: MarkerKind::Comment, color };
+            if let Some(ItemKind::Media(m)) = self.b.p.item_mut(item).map(|i| &mut i.kind) {
+                m.markers.push(marker);
+            }
+        }
+        if let Some(ItemKind::Media(m)) = self.b.p.item_mut(item).map(|i| &mut i.kind) {
+            m.markers.sort_by_key(|m| m.start);
         }
     }
 
@@ -995,6 +1104,30 @@ fn is_remote(resource: &str) -> bool {
         && !scheme.eq_ignore_ascii_case("file")
 }
 
+/// `(before, digit count, after)` of a printf-style frame number in a resource (`a/img%04d.png`);
+/// `%d` has no padding. `None` when the resource has no such pattern.
+fn image_pattern(resource: &str) -> Option<(String, usize, String)> {
+    let at = resource.find('%')?;
+    let rest = &resource[at + 1..];
+    let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+    let after = rest.get(digits.len()..)?.strip_prefix('d')?;
+    let width = digits.trim_start_matches('0').parse::<usize>().ok().filter(|_| digits.starts_with('0')).or(Some(0))?;
+    Some((resource[..at].to_string(), width.min(20), after.to_string()))
+}
+
+/// The label colour nearest to a `#rrggbb` marker colour; Violet when it cannot be read.
+fn nearest_label(color: &str) -> Label {
+    let hex = color.trim().trim_start_matches('#');
+    let byte = |i: usize| hex.get(i..i + 2).and_then(|h| u8::from_str_radix(h, 16).ok());
+    let (Some(r), Some(g), Some(b)) = (byte(0), byte(2), byte(4)) else { return Label::Violet };
+    let d = |l: &Label| {
+        let c = l.rgb();
+        let sq = |a: u8, b: u8| (i32::from(a) - i32::from(b)).pow(2);
+        sq(c[0], r) + sq(c[1], g) + sq(c[2], b)
+    };
+    Label::ALL.iter().copied().min_by_key(d).unwrap_or(Label::Violet)
+}
+
 fn color_generator(resource: &str) -> Generator {
     let r = resource.trim();
     let hex = r.strip_prefix('#').or_else(|| r.strip_prefix("0x")).or_else(|| r.strip_prefix("0X"));
@@ -1065,6 +1198,8 @@ mod tests {
             placed: Vec::new(),
             pending: Vec::new(),
             key_shift: 0,
+            nest: Vec::new(),
+            proxies: HashMap::new(),
             dim: (1920.0, 1080.0),
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));

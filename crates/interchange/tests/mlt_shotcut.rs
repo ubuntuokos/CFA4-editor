@@ -346,3 +346,63 @@ fn volume_filters_become_volume_level_keys_on_audio_tracks() {
     let t = &seq(&imp).audio_tracks[0];
     assert_eq!(param_keys(t, "volume", "level", 25), vec![(0, -60.0), (9, 0.0), (30, 0.0), (39, -60.0)], "{rep}");
 }
+
+fn media_of<'a>(imp: &'a Imported, name: &str) -> &'a cfa4_project::MediaClip {
+    imp.project
+        .items
+        .values()
+        .find_map(|i| match &i.kind {
+            cfa4_project::ItemKind::Media(m) if i.name == name => Some(m),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no media {name}"))
+}
+
+#[test]
+fn clip_markers_become_media_markers_with_their_times_and_text() {
+    let m = r#"<properties name="shotcut:markers">
+<properties name="0"><property name="text">Intro</property><property name="start">00:00:00.400</property><property name="end">00:00:00.400</property><property name="color">#ff0000</property></properties>
+<properties name="1"><property name="text">Span</property><property name="start">00:00:01.000</property><property name="end">00:00:02.000</property><property name="color">#00ff00</property></properties></properties>"#;
+    let (imp, rep) = filtered(m, r#"<entry producer="f0" in="0" out="39"/>"#);
+    let marks = &media_of(&imp, "a.mp4").markers;
+    let r = FrameRate::new(25, 1);
+    assert_eq!(marks.len(), 2, "{rep}");
+    assert_eq!((marks[0].name.as_str(), r.frame_at(marks[0].start), r.frame_at(marks[0].duration)), ("Intro", 10, 0));
+    assert_eq!((marks[1].name.as_str(), r.frame_at(marks[1].start), r.frame_at(marks[1].duration)), ("Span", 25, 25));
+}
+
+#[test]
+fn a_nested_timeline_is_a_nested_sequence_and_a_cycle_is_reported() {
+    let nested = r#"<playlist id="inner_pl"><property name="shotcut:video">1</property><property name="shotcut:name">V1</property><entry producer="c0" in="0" out="19"/></playlist>
+<tractor id="inner" in="0" out="19"><property name="shotcut">1</property><property name="shotcut:caption">Inner</property><track producer="background"/><track producer="inner_pl"/>
+<transition><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">1</property><property name="always_active">1</property></transition></tractor>"#;
+    let (imp, rep) = one_mix(nested, r#"<entry producer="c1" in="0" out="9"/><entry producer="inner" in="0" out="19"/>"#);
+    let s = seq(&imp);
+    assert_eq!(s.video_tracks[0].items.len(), 2, "{rep}");
+    assert!(s.video_tracks[0].transitions.is_empty(), "{rep}");
+    let nest = imp.project.item(s.video_tracks[0].items[1].item).expect("item");
+    match &nest.kind {
+        cfa4_project::ItemKind::Sequence(inner) => assert_eq!(inner.video_tracks[0].items.len(), 1),
+        other => panic!("not a sequence: {other:?}"),
+    }
+    // a timeline that contains itself
+    let cyc = r#"<playlist id="loop_pl"><property name="shotcut:video">1</property><entry producer="loop" in="0" out="9"/></playlist>
+<tractor id="loop"><property name="shotcut">1</property><track producer="background"/><track producer="loop_pl"/></tractor>"#;
+    let (_, rep) = one_mix(cyc, r#"<entry producer="loop" in="0" out="9"/>"#);
+    assert!(rep.mentions("contains itself"), "{rep}");
+}
+
+#[test]
+fn image_sequences_and_proxy_clips() {
+    let extra = r#"<chain id="seq" out="29"><property name="mlt_service">qimage</property><property name="resource">/imgs/shot%04d.png</property><property name="begin">5</property></chain>
+<chain id="px" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">/proxy/a.mp4</property><property name="shotcut:proxy">/proxy/a.mp4</property><property name="shotcut:resource">/orig/a.mp4</property></chain>"#;
+    let extra = format!("{extra}{}", r#"<producer id="cnt" out="49"><property name="mlt_service">count</property></producer>"#);
+    let (imp, rep) = one_mix(&extra, r#"<entry producer="seq" in="0" out="29"/><entry producer="px" in="0" out="9"/><entry producer="cnt" in="0" out="9"/>"#);
+    assert!(media_of(&imp, "Universal Counting Leader").info.duration > cfa4_time::Tick::ZERO, "{rep}");
+    let m = media_of(&imp, "shot0005.png");
+    assert_eq!(m.info.kind, cfa4_media::MediaKind::ImageSequence, "{rep}");
+    assert_eq!(m.info.duration, FrameRate::new(25, 1).tick_of(30));
+    let o = media_of(&imp, "a.mp4");
+    assert_eq!(o.media, cfa4_project::MediaRef::File { path: "/orig/a.mp4".into() }, "{rep}");
+    assert_eq!(o.proxy, Some(cfa4_project::MediaRef::File { path: "/proxy/a.mp4".into() }));
+}
