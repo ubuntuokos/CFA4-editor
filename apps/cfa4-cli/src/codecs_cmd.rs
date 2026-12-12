@@ -161,6 +161,7 @@ static ROWS: &[Row] = &[
     video("Bink video (Bink 1, with alpha) and Bink audio (RDFT, DCT)", &["bink"], Ported, Sw("in Bink (.bik)"), false, NoEnc),
     video("Nintendo THP", &["thp"], Ported, Sw("in .thp files, JPEG pictures, with the ADPCM sound"), false, NoEnc),
     video("Nintendo MobiClip", &["mobiclip"], Ported, Sw("in .moflex files, with the FastAudio, IMA ADPCM or PCM sound"), false, NoEnc),
+    video("Nintendo HVQM4", &["hvqm4"], Ported, Detect("decoder crate only (library API); the media source does not open .h4m files yet"), false, NoEnc),
     video("MagicYUV", &["magicyuv"], Ported, Sw(""), false, NoEnc),
     video("AMV video and IMA ADPCM audio", &["amv"], Ported, Sw("in .amv files"), false, NoEnc),
     video("Microsoft Video 1 and Microsoft RLE", &["msvideo"], Ported, Sw("in AVI and Matroska"), false, NoEnc),

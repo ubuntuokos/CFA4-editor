@@ -70,6 +70,7 @@ fidelity and the remaining work.
 | Bink video (Bink 1, with alpha) and Bink audio (RDFT, DCT) | video | `crates/bink` | ported | yes: in Bink (.bik) | no |
 | Nintendo THP | video | `crates/thp` | ported | yes: in .thp files, JPEG pictures, with the ADPCM sound | no |
 | Nintendo MobiClip | video | `crates/mobiclip` | ported | yes: in .moflex files, with the FastAudio, IMA ADPCM or PCM sound | no |
+| Nintendo HVQM4 | video | `crates/hvqm4` | ported | detect only: decoder crate only (library API); the media source does not open .h4m files yet | no |
 | MagicYUV | video | `crates/magicyuv` | ported | yes | no |
 | AMV video and IMA ADPCM audio | video | `crates/amv` | ported | yes: in .amv files | no |
 | Microsoft Video 1 and Microsoft RLE | video | `crates/msvideo` | ported | yes: in AVI and Matroska | no |
@@ -238,6 +239,7 @@ fidelity and the remaining work.
 | QCELP (QCELP-13K) | not checked | own decoder ([`cfa4-qcelp`](../crates/qcelp/README.md), backlog CB-38.2, ported from FFmpeg n7.1.1 `qcelpdec.c` and its CELP helpers): full, half, quarter and eighth rate, blank frames, erasure concealment, postfilter; QCP (RFC 3625) files with FFmpeg's demuxer rules | none | bit-exact (float bits) vs ffmpeg's `qcelp` decoder and `qcp` demuxer on synthetic streams: valid frames of every rate, erasures, packets without the rate byte, packets of an unknown size, fixed-size files; read through the media source also from the middle | — | — |
 | AMR-NB, AMR-WB | not checked | own decoders (`cfa4-amr`, CB-6.2), ported from opencore-amr: every mode, DTX comfort noise, lost frames; `.amr` / `.awb`, 3GP / MP4 / MOV (`samr`, `sawb`), Matroska | none | bit-exact vs opencore-amr in every container, also after a seek (decoder checkpoints) | 90% | — |
 | QDesign Music 1 | not checked | own decoder ([`cfa4-qdmc`](../crates/qdmc/README.md), backlog CB-M.8, ported from FFmpeg n7.1.1): mono and stereo, 11.025 to 48 kHz (FFT sizes 128 / 256 / 512); QuickTime and MP4 `QDMC` tracks | none | bit-exact against ffmpeg's portable FFT path (`-cpuflags 0`) on hand-built streams (mono and stereo, all band layouts), at most a few LSB from its SIMD path; the sample archive has no QDMC file and no encoder exists; damaged blocks without a panic | — | — |
+| Nintendo HVQM4 | — | own decoder ([`cfa4-hvqm4`](../crates/hvqm4/README.md), backlog CB-29.3, ported from the `h4m` crate 0.4.0): HVQM 1.3 and 1.5, I/P/B pictures, 4:2:0 / 4:2:2 / 4:4:4, dimensions that are multiples of 8; stereo IMA-ADPCM audio tracks; library only, the media source does not open `.h4m` yet | none | synthetic fixture corpus (every sampling layout, motion and block type), truncation and buffer tests, 100 damaged files per fixture without a panic; no HVQM4 sample in the ffmpeg archive and ffmpeg has no HVQM4 decoder, so no local oracle (the upstream author reports a bit-exact match with the C reference on 26,930 original frames) | — | — |
 | QDesign Music 2 | not checked | own decoder ([`cfa4-qdm2`](../crates/qdm2/README.md), backlog CB-36.2, ported from FFmpeg n7.1.1): mono and stereo, FFT sizes 128 / 256 / 512; QuickTime and MP4 `QDM2` tracks, read from the middle after one packet of pre-roll | none | sample for sample the FATE reference PCM (`qdm2/subpacket12.mov`, mono, 8 blocks), also through the media source; damaged blocks without a panic; no encoder exists, so stereo and the other FFT sizes have no oracle | — | — |
 | Musepack SV7, SV8 | not checked | own decoder (`cfa4-musepack`, CB-10.2), ported from libmpcdec r475 (float build): SV7 and SV8 streams, mid/side, noise substitution, gapless length, ID3v2-tagged files (`.mpc`) | none | exactly libmpcdec's float samples (reference r475 built from source in CI) on SV8 streams from the reference encoder (qualities 0–10, 32–48 kHz, mono and stereo) and on the 2 FATE samples (SV7 and SV8, local); within 1 LSB of ffmpeg (fixed-point) at 16 bits on the FATE samples; through the media source also from the middle; 2000 damaged files without a panic | — | — |
 
@@ -284,6 +286,7 @@ fidelity and the remaining work.
 | 2026-11-21 | minor | Interplay MVE video and sound decode (`cfa4-mve`, codec backlog CB-25.2) |
 | 2026-11-22 | minor | AMV video and IMA ADPCM sound decode (`cfa4-amv`, codec backlog CB-32.1) |
 | 2026-11-30 | minor | QDesign Music 1 decode in QuickTime / MP4 (`cfa4-qdmc`, codec backlog CB-M.8) |
+| 2026-12-12 | minor | Nintendo HVQM4 decoder crate (`cfa4-hvqm4`, codec backlog CB-29.3; not yet opened by the media source) |
 | 2026-11-22 | minor | QDesign Music 2 decode in QuickTime / MP4 (`cfa4-qdm2`, codec backlog CB-36.2) |
 | 2026-11-21 | minor | id RoQ video and DPCM sound decode (`cfa4-roq`, codec backlog CB-25.1) |
 | 2026-11-21 | minor | Interplay ACM decode (`cfa4-acm`, codec backlog CB-25.2) |

@@ -59,6 +59,7 @@ cfa4-dsd = { path = "../crates/dsd" }
 cfa4-twinvq = { path = "../crates/twinvq" }
 cfa4-qdm2 = { path = "../crates/qdm2" }
 cfa4-qdmc = { path = "../crates/qdmc" }
+cfa4-hvqm4 = { path = "../crates/hvqm4" }
 cfa4-amr = { path = "../crates/amr" }
 cfa4-amv = { path = "../crates/amv" }
 cfa4-av2 = { path = "../crates/av2" }
@@ -829,6 +830,13 @@ bench = false
 [[bin]]
 name = "recipe"
 path = "fuzz_targets/recipe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hvqm4"
+path = "fuzz_targets/hvqm4.rs"
 test = false
 doc = false
 bench = false
