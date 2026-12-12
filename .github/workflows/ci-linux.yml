@@ -233,6 +233,8 @@ jobs:
         run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --lib -- --nocapture
       - name: Source tests with the ffmpeg feature (x264 / x265 fixtures skip on the base build)
         run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --test source -- --nocapture
+      - name: Media QC second-opinion tests with the ffmpeg feature (the H.264 fixture skips on the base build)
+        run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --test crosscheck -- --nocapture
 
   vendored-docpath:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'cfa4-full-validation')

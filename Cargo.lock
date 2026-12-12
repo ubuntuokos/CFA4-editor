@@ -1993,11 +1993,13 @@ dependencies = [
 name = "cfa4-ffmpeg"
 version = "0.10.0"
 dependencies = [
+ "cfa4-audio-dsp",
  "cfa4-color",
  "cfa4-dng",
  "cfa4-frame",
  "cfa4-media",
  "cfa4-metrics",
+ "cfa4-qc",
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",

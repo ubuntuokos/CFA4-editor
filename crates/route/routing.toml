@@ -24,3 +24,9 @@ compute = ["wgpu-compute", "cpu"]
 [compute.task."ai.speech.whisper"]
 order = ["burn-cuda", "burn-vulkan", "candle-cpu"]
 min_free_vram_mb = 2048
+
+# Media QC's second opinion (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md, X2): a
+# second, independent reader of the file. Only FFmpeg does it; leaving it out of a user table
+# switches the cross-check off.
+[compute.task."qc.crosscheck"]
+order = ["ffmpeg"]

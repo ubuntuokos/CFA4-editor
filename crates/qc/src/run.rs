@@ -112,6 +112,9 @@ fn second_reading(
         return Foreign::none();
     }
     let Some(engine) = given.or_else(crate::crosscheck::registered) else { return Foreign::none() };
+    if let Some(why) = engine.unavailable() {
+        return Foreign::Absent(why);
+    }
     let version = engine.version();
     let run = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.analyse(path, reader.clone(), cancel)));
     match run {
