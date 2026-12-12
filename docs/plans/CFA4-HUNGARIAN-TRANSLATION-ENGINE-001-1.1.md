@@ -157,6 +157,49 @@ AC-01 a HTE a CFA4 része, nem külön alkalmazás · AC-02 Rust backend + Qt6 U
 
 Ez a dokumentum nem ad engedélyt kódra, ágra, commitra, PR-re, modell letöltésére vagy telepítésére, új függőségre, rendszerkonfigurációra, más modulok átalakítására vagy felhőre. A terv a `docs/plans/` mappában él (coordination §2.11); a tervmódosítás a fejlesztést megállítja a jóváhagyásig (§2.10).
 
+## P0 záró jelentés (4. rész: licencvizsgálatok, korpusz, runtime)
+
+> JÓVÁHAGYVA, VÉGLEGES (István, 2026-12-12; a runtime-döntés: A, CTranslate2 saját build MKL nélkül, felügyelt worker). Változatlan tartalommal, a projekt tervfájljának fejezeteként (R1.14b). Hatókör: csak a HTE-001 projekt.
+
+### 1. Nyelvfelismerés: Lingua-rs (jelölt)
+- crates.io `lingua` 1.8.0, **Apache-2.0**, tiszta Rust; a nyelvmodellek külön, opcionális crate-ek (`lingua-<nyelv>-language-model`), így csak a szükséges nyelvek kerülnek be.
+- A HTE összes nyelvére van modell: magyar, angol, német, cseh, szlovák, lengyel, román, szerb, horvát, szlovén, ukrán, orosz, bolgár.
+- Nem ellenőriztem: a közvetlen függőségei (`regex`, `rayon`, `fst`, `dashmap`, `serde`…) licencét a `cargo deny` szabályokkal, a pontosságot rövid (feliratsor-hosszú) szövegen, a modellcrate-ek licencét. Ezek a P1 első lépései (a CFA4 `deny.toml` szerint, csak akkor, ha jóváhagyott függőségként bekerül).
+- **Javaslat:** a Lingua-rs az alapértelmezett nyelvfelismerő jelölt (a fastText CC-BY-NC-4.0 miatt elvetve).
+
+### 2. CTranslate2: licencprobléma a PyPI-kerékkel
+- A CTranslate2 maga **MIT** (PyPI és a fejlesztő jelzése szerint), a Python-függőségei `numpy` és `pyyaml`.
+- **Lelet:** a letöltött Linux-kerék (`ctranslate2` 4.9.2) natív könyvtára a bináris karakterláncai alapján **Intel MKL**-t és oneDNN-t (`dnnl`) tartalmaz. Az MKL az Intel saját (ISSL) licence alatt áll, nem szabad szoftver; a CFA4 szabálya szerint nincs proprietary kód a csomagban, és a függőség csak GPL-3-kompatibilis lehet (AGENTS R3.3, R3.4). A kerék SBOM-ja üres, ezért a licenc forrásból nem igazolt; ez **nem végleges jogi megállapítás**, hanem kockázatjelzés.
+- **Következmény:** a PyPI-kerék nem terjeszthető a CFA4-csomagban. Megoldás: CTranslate2 saját fordítása MKL nélkül (OpenBLAS/ruy/oneDNN), a Phase 0 mérésnél lassabb is lehet; vagy másik futtató.
+- A mérés a konténerben a PyPI-kerékkel futott, a CFA4-be semmi nem került.
+
+### 3. Benchmark-korpusz (T2)
+| Forrás | Licenc | Megjegyzés |
+|---|---|---|
+| FLORES+ (`openlanguagedata/flores_plus`; `facebook/flores`) | CC-BY-SA-4.0 | többnyelvű, mondat-szintű; felhasználható, ha a letöltés rögzített revízión és sha256-on történik, a repóba nem kerül |
+| Tatoeba (`Helsinki-NLP/tatoeba_mt`) | CC-BY-2.0 | rövid mondatok, hasznos felirat-jellegű teszthez |
+| **CFA4 videó-szakmai mondatkészlet** | saját munka, GPL-3.0-or-later | a hiányzó terület (timeline, keyframe, color grading, proxy, VFX, kamera, hang) mondatai, kézzel írt angol forrás + emberi magyar referencia, a tulajdonos vagy általa kijelölt magyar anyanyelvű értékelő jóváhagyásával (N5) |
+**Javaslat:** az első kapu mérőkészlete = FLORES+ (en→hu, hu→en, multi12 nyelvpárok) + a saját videó-szakmai mondatkészlet; Tatoeba kiegészítő. A korpusz nagy része nem kerül a repóba (AGENTS R6.4), csak a rögzítés (revízió, sha256) és a letöltő parancs.
+
+### 4. DÖNTÉS: runtime a P1-hez (D5 kerete: felügyelt külső worker, Rust interfész mögött)
+A mérések szerint a CPU-s CTranslate2 int8 gyors és kis memóriájú (OPUS hu→en 0,12 s/mondat, 150 MiB; M2M100 0,55 s/mondat, 2,3 GiB csúcs). A kérdés a konkrét futtató.
+
+| Opció | Előny | Hátrány |
+|---|---|---|
+| **A. CTranslate2, saját fordítással MKL nélkül, felügyelt worker** (ajánlott) | mért, gyors; a három modell formátuma (CT2 int8) már kipróbált; GPU-n is fut | C++ komponens: R5.4 szerint port-vs-keep indoklás és referenciagépes lassulásmérés kell; saját build/csomagolás; az MKL nélküli sebesség mérendő |
+| B. Rust-natív (candle vagy ONNX Runtime) | pure Rust út, a hosszú távú cél | a három architektúra (Marian, BART, M2M100) beszállítása és validálása sok munka, nincs mérésünk |
+| C. PyTorch (transformers) worker | egyszerű, mind a három fut | nagy memória és függőség (torch), lassabb CPU-n, nehéz terjeszteni |
+
+**DÖNTÉS (István, 2026-12-12, döntéskártya): A. opció – CTranslate2 saját build (MKL nélkül), felügyelt worker Rust interfész mögött.** A B. opció későbbi Rust-port jelölt.
+
+**Ajánlás volt:** A. opció az első kapuhoz (CPU-s validált út, AC-04/05/14), a B. opció mint későbbi Rust-port jelölt (R5.4 „port step by step”). A döntés a tulajdonosé.
+
+### 5. P1 kapu feltételei (a döntés után)
+1. A választott futtató licencvizsgálata és (A esetén) MKL-mentes build mérése a referenciagépen vagy a deferred-sorral.
+2. A Lingua-rs `cargo deny` ellenőrzése bevételkor.
+3. FLORES+ revízió és sha256 rögzítése, a videó-szakmai mondatkészlet első változata (jóváhagyásra).
+4. A `cfa4-ai-models` állapota (MM-F2/F3) a Model Manager-integrációhoz.
+
 ## Duplikáció-mentesség: ki mit birtokol
 
 | Képesség | Egyetlen tulajdonos | A HTE szerepe |
