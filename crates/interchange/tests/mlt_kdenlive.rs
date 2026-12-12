@@ -325,7 +325,7 @@ fn one_clip(audio: bool, filters: &str) -> (cfa4_project::TrackItem, Report) {
     let (imp, rep) = import(with_filters(audio, filters).as_bytes(), Format::Mlt, Some(BASE)).expect("import");
     let s = seq(&imp);
     let tracks = if audio { &s.audio_tracks } else { &s.video_tracks };
-    let clip = non_empty(tracks).first().and_then(|t| t.items.first()).cloned().expect("a clip");
+    let clip = non_empty(tracks).first().and_then(|t| t.items.first()).map(|c| (**c).clone()).expect("a clip");
     (clip, rep)
 }
 

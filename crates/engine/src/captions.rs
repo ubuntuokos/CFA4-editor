@@ -493,7 +493,7 @@ fn place_images(
                 ti.name = format!("{} #{spot}", ti.name);
             }
             if let Some(t) = tracks.get_mut(at) {
-                t.items.push(ti);
+                t.items.push(ti.into());
                 placed += 1;
             }
         }

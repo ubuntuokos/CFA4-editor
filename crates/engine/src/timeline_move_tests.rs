@@ -20,8 +20,9 @@ fn state(s: &Session, c: ClipId) -> (TrackId, Tick) {
 /// The last picture clip of V1 and its linked sound: (V1, picture, sound's track, sound).
 fn last_pair(s: &Session) -> (TrackId, TrackItem, TrackId, TrackItem) {
     let q = s.active_sequence().unwrap();
-    let v = q.video_tracks[0].items.last().unwrap().clone();
-    let (a_track, a) = q.audio_tracks.iter().find_map(|t| t.items.iter().find(|i| i.link == v.link && v.link.is_some()).map(|i| (t.id, i.clone()))).unwrap();
+    let v = (**q.video_tracks[0].items.last().unwrap()).clone();
+    let (a_track, a) =
+        q.audio_tracks.iter().find_map(|t| t.items.iter().find(|i| i.link == v.link && v.link.is_some()).map(|i| (t.id, (**i).clone()))).unwrap();
     (q.video_tracks[0].id, v, a_track, a)
 }
 
@@ -33,7 +34,7 @@ fn pair_in_an_empty_sequence(s: &mut Session, seconds: f64) -> (TrackId, TrackIt
     let q = s.active_sequence().unwrap();
     let (v, a) = (q.video_tracks[0].items[0].clone(), q.audio_tracks[0].items[0].clone());
     assert!(v.link.is_some() && v.link == a.link, "a placed clip's picture and sound are linked");
-    (q.video_tracks[0].id, v, q.audio_tracks[0].id, a)
+    (q.video_tracks[0].id, (*v).clone(), q.audio_tracks[0].id, (*a).clone())
 }
 
 fn assert_selection_edit_matches_control(s: &mut Session, selection: Vec<ClipId>, command: &str, params: serde_json::Value) {

@@ -89,7 +89,7 @@ fn a_project_opened_with_a_cycle_can_still_be_edited_and_repaired() {
     let rate = p.sequence(a).unwrap().settings.frame_rate;
     let it = p.make_track_item(a, TrackKind::Video, Tick(900 * cfa4_time::TICKS_PER_SECOND), TimeRange::new(Tick::ZERO, rate.tick_of(24)), rate).unwrap();
     let bad = it.id;
-    p.sequence_mut(a).unwrap().video_tracks[0].items.push(it);
+    p.sequence_mut(a).unwrap().video_tracks[0].items.push(it.into());
     s.project = Arc::new(p);
     assert_eq!(s.project.nest_cycle(), Some(a));
     // unrelated edits still work
@@ -309,8 +309,8 @@ fn after_nest_nothing_is_selected_and_the_new_sequence_is_selected_in_the_projec
 /// Move the sound of V1 clip `n` alone to audio track `track` ("A3"), keeping its time.
 fn move_sound(s: &mut Session, n: usize, track: &str) -> (cfa4_project::TrackItem, cfa4_project::TrackItem) {
     let q = s.active_sequence().unwrap();
-    let picture = q.video_tracks[0].items[n].clone();
-    let sound = q.all_tracks().flat_map(|t| t.items.iter()).find(|i| i.id != picture.id && i.link == picture.link).unwrap().clone();
+    let picture = (*q.video_tracks[0].items[n]).clone();
+    let sound = q.all_tracks().flat_map(|t| t.items.iter()).find(|i| i.id != picture.id && i.link == picture.link).map(|i| (**i).clone()).unwrap();
     s.execute("timeline.move", json!({"moves": [{"clip": sound.id.0, "track": track, "time": sound.start.0}], "linked": false})).unwrap();
     let sound = s.active_sequence().unwrap().find_item(sound.id).unwrap().1.clone();
     (picture, sound)
@@ -356,8 +356,8 @@ fn clips_on_two_video_tracks_with_their_sound_on_one_track_nest_as_a_linked_pair
 fn clips_with_their_sound_on_several_tracks_nest_as_picture_only_and_the_sound_stays() {
     let mut s = demo();
     // two neighbouring V1 clips; the second one's sound goes to A3
-    let first = s.active_sequence().unwrap().video_tracks[0].items[3].clone();
-    let first_sound = s.active_sequence().unwrap().audio_tracks[0].items.iter().find(|i| i.link == first.link).unwrap().clone();
+    let first = (*s.active_sequence().unwrap().video_tracks[0].items[3]).clone();
+    let first_sound = s.active_sequence().unwrap().audio_tracks[0].items.iter().find(|i| i.link == first.link).map(|i| (**i).clone()).unwrap();
     let (second, second_sound) = move_sound(&mut s, 4, "A3");
     assert_eq!(track_index(&s, TrackKind::Audio, second_sound.id), 2);
     let (nested, clips) = nest_of(&mut s, &[first.id, second.id], "Picture");
@@ -395,7 +395,7 @@ fn a_nest_whose_sound_track_is_taken_is_picture_only_and_moves_up_a_video_track(
         (v1[0].clone(), v1[1].clone(), v1[2].clone())
     };
     let sounds: Vec<cfa4_project::TrackItem> =
-        s.active_sequence().unwrap().audio_tracks[0].items.iter().filter(|i| i.link == first.link || i.link == third.link).cloned().collect();
+        s.active_sequence().unwrap().audio_tracks[0].items.iter().filter(|i| i.link == first.link || i.link == third.link).map(|c| (**c).clone()).collect();
     let before = (*s.project).clone();
     let (nested, clips) = nest_of(&mut s, &[first.id, third.id], "Around");
     let q = s.active_sequence().unwrap();

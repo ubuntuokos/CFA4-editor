@@ -90,7 +90,7 @@ fn fixture(name: &str, bframes: u8, layout: &[(usize, i64, i64, i64)]) -> Fixtur
         v1.push(it);
     }
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items = v1;
+    q.video_tracks[0].items = v1.into_iter().map(Into::into).collect();
     q.audio_tracks[0].items.clear();
     s.project = Arc::new(p);
     Fixture { dir, s, items, seq }
@@ -229,7 +229,7 @@ fn hevc_clips_on_a_sequence_are_rendered() {
         cfa4_project::resolve_auto_points(e, (64, 48), (64, 48));
     }
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items = vec![it];
+    q.video_tracks[0].items = vec![it.into()];
     q.audio_tracks[0].items.clear();
     s.project = Arc::new(p);
     let out = dir.join("plan.mp4").to_string_lossy().into_owned();
@@ -291,8 +291,8 @@ fn the_sequence_audio_is_mixed_encoded_and_presented_with_the_video() {
     let v = p.make_track_item(items[0], TrackKind::Video, f(0), TimeRange::new(f(0), f(40)), RATE).unwrap();
     let au = p.make_track_item(items[0], TrackKind::Audio, f(0), TimeRange::new(f(0), f(40)), RATE).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items = vec![v];
-    q.audio_tracks[0].items = vec![au];
+    q.video_tracks[0].items = vec![v.into()];
+    q.audio_tracks[0].items = vec![au.into()];
     s.project = Arc::new(p);
     let out = |n: &str| dir.join(n).to_string_lossy().into_owned();
     let r = s.execute("export.start", json!({"scope": "timeline", "output": out("av.mp4")})).unwrap();
@@ -344,7 +344,7 @@ fn clips_in_other_timescales_at_one_frame_rate_are_copied() {
         v1.push(it);
     }
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items = v1;
+    q.video_tracks[0].items = v1.into_iter().map(Into::into).collect();
     q.audio_tracks[0].items.clear();
     s.project = Arc::new(p);
     let out = dir.join("mixed.mp4").to_string_lossy().into_owned();

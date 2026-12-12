@@ -82,8 +82,8 @@ fn render(path: &Path) -> Capture {
     let v = p.make_track_item(id, TrackKind::Video, Tick::ZERO, dur, RATE).expect("video clip");
     let a = p.make_track_item(id, TrackKind::Audio, Tick::ZERO, dur, RATE).expect("audio clip");
     let s = p.sequence_mut(seq).expect("sequence");
-    s.video_tracks[0].items.push(v);
-    s.audio_tracks[0].items.push(a);
+    s.video_tracks[0].items.push(v.into());
+    s.audio_tracks[0].items.push(a.into());
 
     let frames: Vec<FrameCapture> =
         (0..FRAMES).map(|f| frame_capture(&render_sequence(&p, seq, RATE.tick_of(f), RenderOptions::default(), &sources))).collect();
