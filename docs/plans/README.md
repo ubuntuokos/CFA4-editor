@@ -150,6 +150,7 @@ fájlok listája bővül.
 | `CFA4-SETTINGS-MENU-001` | [CFA4-SETTINGS-MENU-001.md](CFA4-SETTINGS-MENU-001.md) | nincs megadva | – |
 | `CFA4-SETTINGS-PAGES-001` | [CFA4-SETTINGS-PAGES-001.md](CFA4-SETTINGS-PAGES-001.md) | nincs megadva | – |
 | `CFA4-SETTINGS-ROOT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-SHADERS-001` | [CFA4-SHADERS-001.md](CFA4-SHADERS-001.md) | fut | 2026-12-12 |
 | `CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001` | [CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) | összevonandó | – |
 | `CFA4-SKILLS-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-SMART-CUT-RENDER-R1` | [CFA4-SMART-CUT-RENDER-R1.md](CFA4-SMART-CUT-RENDER-R1.md) | nincs megadva | – |
@@ -183,15 +184,12 @@ fájlok listája bővül.
 | `CFA4-VVC-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-Z2-Z3-ELOFELTETEL-FELMERES` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CHAPTERS-DASH` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CINEMA-SHADER-PACK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CODEC-BACKLOG` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CODEC-BACKLOG-PLAN` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `DATAMOSH` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `DCP-VALIDATION` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `DEV-RULES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `ffmpeg-f2-dontesi-anyag` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `ffmpeg-minta-tablazat` | [ffmpeg-minta-tablazat.md](ffmpeg-minta-tablazat.md) | nincs megadva | – |
-| `GLITCH-EFFECT-REVIEW` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `GOP-SMART-CUT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `HLS-ABR-WEBVTT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `kdenlive-bekotes-maradek-javaslat` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -204,7 +202,6 @@ fájlok listája bővül.
 | `pr-tervek-allapot` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `REPO-GAPS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `settings-menu` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `SHADERS-REPO-REVIEWS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `SMART-RENDER` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `SUBTITLE-STUDIO-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `TIMECODE-SYNC-LTC-MTC` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -381,14 +378,11 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-VVC-PLAN-001-2026-11-07.md`](CFA4-VVC-PLAN-001-2026-11-07.md) → `CFA4-VVC-PLAN-001`
 - [`CFA4-Z2-Z3-ELOFELTETEL-FELMERES-2026-11-27.md`](CFA4-Z2-Z3-ELOFELTETEL-FELMERES-2026-11-27.md) → `CFA4-Z2-Z3-ELOFELTETEL-FELMERES`
 - [`CHAPTERS-DASH-2026-10-30.md`](CHAPTERS-DASH-2026-10-30.md) → `CHAPTERS-DASH`
-- [`CINEMA-SHADER-PACK-2026-10-26.md`](CINEMA-SHADER-PACK-2026-10-26.md) → `CINEMA-SHADER-PACK`
 - [`CODEC-BACKLOG-2026-10-27.md`](CODEC-BACKLOG-2026-10-27.md) → `CODEC-BACKLOG`
 - [`CODEC-BACKLOG-PLAN-2026-10-27.md`](CODEC-BACKLOG-PLAN-2026-10-27.md) → `CODEC-BACKLOG-PLAN`
-- [`DATAMOSH-2026-11-15.md`](DATAMOSH-2026-11-15.md) → `DATAMOSH`
 - [`DCP-VALIDATION-2026-10-27.md`](DCP-VALIDATION-2026-10-27.md) → `DCP-VALIDATION`
 - [`DEV-RULES-001-review.md`](DEV-RULES-001-review.md) → `DEV-RULES-001`
 - [`ffmpeg-f2-dontesi-anyag-2026-12-08.md`](ffmpeg-f2-dontesi-anyag-2026-12-08.md) → `ffmpeg-f2-dontesi-anyag`
-- [`GLITCH-EFFECT-REVIEW-2026-10-26.md`](GLITCH-EFFECT-REVIEW-2026-10-26.md) → `GLITCH-EFFECT-REVIEW`
 - [`GOP-SMART-CUT-2026-10-27.md`](GOP-SMART-CUT-2026-10-27.md) → `GOP-SMART-CUT`
 - [`HLS-ABR-WEBVTT-2026-11-15.md`](HLS-ABR-WEBVTT-2026-11-15.md) → `HLS-ABR-WEBVTT`
 - [`kdenlive-bekotes-maradek-javaslat-2026-12-08.md`](kdenlive-bekotes-maradek-javaslat-2026-12-08.md) → `kdenlive-bekotes-maradek-javaslat`
@@ -401,7 +395,6 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`pr-tervek-allapot-2026-12-06.md`](pr-tervek-allapot-2026-12-06.md) → `pr-tervek-allapot`
 - [`REPO-GAPS-2026-12-06.md`](REPO-GAPS-2026-12-06.md) → `REPO-GAPS`
 - [`settings-menu/`](settings-menu/) → `settings-menu`
-- [`SHADERS-REPO-REVIEWS-2026-12-06.md`](SHADERS-REPO-REVIEWS-2026-12-06.md) → `SHADERS-REPO-REVIEWS`
 - [`SMART-RENDER-2026-10-27.md`](SMART-RENDER-2026-10-27.md) → `SMART-RENDER`
 - [`SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md`](SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md) → `SUBTITLE-STUDIO-PLAN-001`
 - [`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md`](SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md) → `SUBTITLE-STUDIO-PLAN-001`
