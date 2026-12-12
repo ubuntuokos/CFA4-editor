@@ -48,8 +48,8 @@ def test_migration_up_down_up_and_seed_data(info: str) -> None:
     try:
         assert migrate.current(eng) is None
         migrate.upgrade(eng)
-        assert migrate.current(eng) == migrate.head() == "0005"
-        assert (_count(eng, "production_type"), _count(eng, "status"), _count(eng, "status_list")) == (5, 14, 2)
+        assert migrate.current(eng) == migrate.head() == "0006"
+        assert (_count(eng, "production_type"), _count(eng, "status"), _count(eng, "status_list")) == (5, 21, 3)
         assert _count(eng, "country") == 249 and _count(eng, "currency") >= 150
         migrate.upgrade(eng)  # again: nothing is seeded twice
         assert _count(eng, "production_type") == 5
@@ -58,7 +58,7 @@ def test_migration_up_down_up_and_seed_data(info: str) -> None:
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.production')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 14)
+        assert (_count(eng, "production_type"), _count(eng, "status")) == (5, 21)
     finally:
         eng.dispose()
 

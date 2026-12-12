@@ -47,7 +47,8 @@ fn the_commands_are_registered_and_agent_drivable() {
     }
     assert_eq!(QUICK_ASPECTS[0], "9:16", "vertical is the default");
     assert_eq!(STEPS.map(|(id, _)| id), ["trim", "captions", "audio", "export"]);
-    assert_eq!(STEPS.iter().filter(|(_, on)| *on).count(), 2, "F1 enables Trim and Export only");
+    // F1 enabled Trim and Export, F4's Fit-to-Clip the Audio step; Captions waits for F2
+    assert_eq!(STEPS.iter().filter(|(_, on)| *on).map(|(id, _)| *id).collect::<Vec<_>>(), ["trim", "audio", "export"]);
 }
 
 #[test]

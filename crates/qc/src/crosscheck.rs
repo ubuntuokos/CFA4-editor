@@ -57,6 +57,11 @@ pub struct ForeignFacts {
 pub trait CrossCheck: Send + Sync + std::fmt::Debug {
     /// What the report shows as the tool version (`tools.ffmpeg`).
     fn version(&self) -> String;
+    /// Why this engine cannot be used right now (switched off, refused build): every `crosscheck.*`
+    /// result is then NOT_RUN with this text, and the file is not read. `None`: ready.
+    fn unavailable(&self) -> Option<String> {
+        None
+    }
     /// Read the file. `path` is the path the report shows (an engine that opens files by path
     /// uses it; `reader` is the same file for engines that read from memory). `Err` is why this
     /// engine could not read the file at all; the run then reports that, never a PASS.

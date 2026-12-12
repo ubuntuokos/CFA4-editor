@@ -15,7 +15,7 @@ A CFA4-editor repóban folyt: a `main` tartalmazza a render-terv F0V/F1/F2/C0 an
 | C0 jelölt-leképezés | `docs/audit/render-c0/C0-candidate-mapping.md` | megvan, kisebb eltérés |
 | Render-worker kimeneti index ADR | `docs/adr/ADR-RENDER-WORKER-OUTPUT-INDEX-2026-11-25.md` | megvan, elfogadott ADR |
 | F2 előregisztráció, F2-0 MQ-1 alapvonal | `docs/audit/render-f2/` | megvan |
-| Matte-plane ADR (vázlat) | `docs/adr/ADR-DRAFT-MATTE-PLANE-2026-11-24.md` | megvan |
+| Matte-plane ADR (vázlat) | `docs/adr/ADR-0020-matte-plane.md` | megvan |
 
 ## 3. Hiányzik a repóból (a projekt `plans/` mappájában megvan): DÖNTÉS: pótolandó
 | Hiányzó anyag | Forrás | Döntés |

@@ -44,9 +44,11 @@ graph LR
   cfa4_export --> cfa4_render
   cfa4_export --> cfa4_smart_edit
   cfa4_export --> cfa4_time
+  cfa4_ffmpeg --> cfa4_audio_dsp
   cfa4_ffmpeg --> cfa4_color
   cfa4_ffmpeg --> cfa4_frame
   cfa4_ffmpeg --> cfa4_media
+  cfa4_ffmpeg --> cfa4_qc
   cfa4_ffmpeg --> cfa4_route
   cfa4_ffmpeg --> cfa4_time
   cfa4_frame --> cfa4_color
@@ -394,6 +396,8 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
+| `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -554,7 +558,12 @@ graph LR
 | `cfa4-export/timeline_render.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-export/webm_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-ffmpeg/backend.rs` | `cfa4-time` | `Tick` |
+| `cfa4-ffmpeg/crosscheck.rs` | `cfa4-audio-dsp` | `loudness` |
+| `cfa4-ffmpeg/crosscheck.rs` | `cfa4-media` | `SharedReader`, `reader` |
+| `cfa4-ffmpeg/crosscheck.rs` | `cfa4-qc` | `crosscheck` |
+| `cfa4-ffmpeg/crosscheck.rs` | `cfa4-time` | `Tick` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-media` | `BackendEntry`, `BackendReport`, `Fallback`, `MediaError`, `RestrictedItem`, `Result`, `SharedSource`, `backend_enabled`, `backend_reports`, `register_backend`, `register_fallback`, `set_backend_enabled` |
+| `cfa4-ffmpeg/lib.rs` | `cfa4-qc` | `crosscheck` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-time` | `Tick` |
 | `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `Preferences` |
 | `cfa4-ffmpeg/rw2.rs` | `cfa4-media` | `FrameRequest`, `SharedSource`, `still` |
@@ -923,7 +932,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 763 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 764 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

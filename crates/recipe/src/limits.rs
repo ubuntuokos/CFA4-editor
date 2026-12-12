@@ -27,3 +27,6 @@ pub const MAX_DIR_DEPTH: usize = 4;
 pub const MAX_QUERY_CHARS: usize = 256;
 pub const MAX_QUERY_TOKENS: usize = 16;
 pub const MAX_HITS: usize = 200;
+/// Waypoints of one motion path and entries of `compat.requires`.
+pub const MAX_PATH_POINTS: usize = 64;
+pub const MAX_REQUIRES: usize = 16;

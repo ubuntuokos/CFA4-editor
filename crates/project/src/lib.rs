@@ -1713,9 +1713,13 @@ impl Project {
     pub fn nest_cycle(&self) -> Option<ItemId> {
         // each sequence's nested sequences
         let mut nests: BTreeMap<ItemId, Vec<ItemId>> = BTreeMap::new();
+        // the sequences (ascending ids: `items` is ordered), so a clip is tested against this short
+        // list instead of looked up in the whole project (this runs after every edit)
+        let sequence_ids: Vec<ItemId> = self.sequences().map(|i| i.id).collect();
         for it in self.items.values() {
             let ItemKind::Sequence(q) = &it.kind else { continue };
-            let mut inner: Vec<ItemId> = q.all_tracks().flat_map(|t| t.items.iter().map(|i| i.item)).filter(|i| self.sequence(*i).is_some()).collect();
+            let mut inner: Vec<ItemId> =
+                q.all_tracks().flat_map(|t| t.items.iter().map(|i| i.item)).filter(|i| sequence_ids.binary_search(i).is_ok()).collect();
             inner.sort_unstable();
             inner.dedup();
             if !inner.is_empty() {

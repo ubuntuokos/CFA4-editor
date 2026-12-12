@@ -5645,6 +5645,7 @@ export.summary	Low	žema
 	DCP with DCP-o-matic…	DCP su DCP-o-matic…
 	DCP-o-matic film folder	DCP-o-matic filmo aplankas
 	DCP-o-matic status is not known yet.	DCP-o-matic būsena dar nežinoma.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic sukuria šį DCP {dcp} fps dažniu, praleisdamas kas antrą kadrą; CFA4 nuosavas DCP variklis išlaiko {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Reikalinga disko vieta: apie {size} (tarpinis meisteris ir DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Šifruoti DCP (jam paleisti reikia KDM)
 	Film name	Filmo pavadinimas
@@ -5871,3 +5872,19 @@ export.summary	Low	žema
 	Import EDL as Segments…	Importuoti EDL kaip segmentus…
 	Import Markers from CSV…	Importuoti žymeklius iš CSV…
 	Segments to Subclips	Segmentai į poklipius
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Koreguoti kalbėjimo tempą (0,85–1,15×)
+	Suggest a shorter text	Pasiūlyti trumpesnį tekstą
+	Stretch the video	Ištempti vaizdo įrašą
+	Original timing	Pradinis laikas
+	What the narrator says	Ką sako pasakotojas
+	Add Narration	Pridėti įgarsinimą
+	Narration	Įgarsinimas
+	Fit to Clip	Pritaikyti klipui
+	Listen	Klausyti
+	Suggested text ({length}), fits. Check it, then Apply.	Siūlomas tekstas ({length}) telpa. Peržiūrėkite ir pasirinkite Taikyti.
+	Even the shortest suggestion ({length}) is too long.	Net trumpiausias pasiūlymas ({length}) per ilgas.
+	Narration fitted to the clip.	Įgarsinimas pritaikytas klipui.
+	Write what the narrator says first	Pirma parašykite, ką sako pasakotojas
+	Fit Narration to Clip	Pritaikyti įgarsinimą klipui
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.

@@ -5644,6 +5644,7 @@ export.summary	Low	madal
 	DCP with DCP-o-matic…	DCP DCP-o-maticuga…
 	DCP-o-matic film folder	DCP-o-matic filmikaust
 	DCP-o-matic status is not known yet.	DCP-o-matic oleku kohta pole veel teavet.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic teeb selle DCP {dcp} fps-iga ja jätab iga teise kaadri välja; CFA4 enda DCP-mootor säilitab {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Vajalik kettaruum: umbes {size} (vahemaster ja DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Krüpti DCP (esitamiseks on vaja KDM-e)
 	Film name	Filmi nimi
@@ -5870,3 +5871,19 @@ export.summary	Low	madal
 	Import EDL as Segments…	Impordi EDL segmentidena…
 	Import Markers from CSV…	Impordi markerid CSV-st…
 	Segments to Subclips	Segmendid alamklippideks
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Kohanda kõnetempot (0,85–1,15×)
+	Suggest a shorter text	Soovita lühemat teksti
+	Stretch the video	Venita videot
+	Original timing	Algne ajastus
+	What the narrator says	Mida jutustaja ütleb
+	Add Narration	Lisa diktoritekst
+	Narration	Diktoritekst
+	Fit to Clip	Sobita klipiga
+	Listen	Kuula
+	Suggested text ({length}), fits. Check it, then Apply.	Soovitatud tekst ({length}) mahub. Vaata üle ja vali siis Rakenda.
+	Even the shortest suggestion ({length}) is too long.	Isegi lühim soovitus ({length}) on liiga pikk.
+	Narration fitted to the clip.	Diktoritekst sobitatud klipiga.
+	Write what the narrator says first	Kirjuta esmalt, mida jutustaja ütleb
+	Fit Narration to Clip	Sobita diktoritekst klipiga
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP mängib kinokõlarites: DCP-o-matic saab kõlarimiksi.

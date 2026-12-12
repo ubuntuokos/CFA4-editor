@@ -30,6 +30,18 @@ jobs:
         with:
           persist-credentials: false
 
+      # R1.14b (CFA4-EGY-PROJEKT-EGY-TERV-001): one project, one plan file. No compilation.
+      - name: Plan index (cfa4-plan-index)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            python3 scripts/ci/check_plan_index.py --base "$BASE_SHA"
+          else
+            python3 scripts/ci/check_plan_index.py
+          fi
+
       - name: Native Linux build dependencies (Rust only, no Qt/Python)
         run: |
           sudo apt-get update

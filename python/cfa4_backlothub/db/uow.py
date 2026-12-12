@@ -50,6 +50,7 @@ class Uow:
         *,
         production_id: uuid.UUID | None = None,
         entity_path: str | None = None,
+        task_id: uuid.UUID | None = None,
         change: Mapping[str, Any] | None = None,
         command_id: str | None = None,
         outcome: Outcome = Outcome.SUCCESS,
@@ -62,6 +63,8 @@ class Uow:
         scope: dict[str, Any] = {"production_id": str(production_id)} if production_id is not None else {}
         if entity_path is not None:
             scope["entity_path"] = entity_path  # a whole sequence's history can be filtered by path
+        if task_id is not None:
+            scope["task_id"] = str(task_id)  # a task's history = its events and its comments' events (G2-05 section 4)
         self._events.append(
             AuditEvent(
                 app="backlot",

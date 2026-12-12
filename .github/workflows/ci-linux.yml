@@ -137,11 +137,12 @@ jobs:
       - name: Headless Qt runtime libraries
         run: |
           chmod +x target/release/cfa4-cli
-          # QtMultimedia (audio output choice) loads libpulse even with no sound server
+          # QtMultimedia (audio output choice) loads libpulse even with no sound server, and its FFmpeg
+          # plugin links libva / libva-drm (the mixer test imports QtMultimedia)
           sudo apt-get update
           # and the shared libraries cfa4-cli was linked against in rust-cli-smoke (same packages)
           sudo apt-get install -y --no-install-recommends \
-            libegl1 libgl1 libopengl0 libxkbcommon0 libxcb-cursor0 libpulse0 libpulse-mainloop-glib0 \
+            libegl1 libgl1 libopengl0 libxkbcommon0 libxcb-cursor0 libpulse0 libpulse-mainloop-glib0 libva2 libva-drm2 \
             libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev \
             libx11-dev libx11-xcb-dev libxi-dev libxcursor-dev libxrandr-dev \
             libvulkan-dev libegl1-mesa-dev libgl1-mesa-dev
@@ -233,6 +234,8 @@ jobs:
         run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --lib -- --nocapture
       - name: Source tests with the ffmpeg feature (x264 / x265 fixtures skip on the base build)
         run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --test source -- --nocapture
+      - name: Media QC second-opinion tests with the ffmpeg feature (the H.264 fixture skips on the base build)
+        run: cargo test --locked -p cfa4-ffmpeg --features ffmpeg --test crosscheck -- --nocapture
 
   vendored-docpath:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'cfa4-full-validation')
