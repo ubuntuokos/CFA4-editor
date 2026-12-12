@@ -110,6 +110,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod silence;
 pub mod smart_cut;
+mod smart_cut_mkv;
 mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
@@ -1785,6 +1786,8 @@ mod short_clips_tests;
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
+#[cfg(test)]
+mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
 #[cfg(test)]

@@ -234,6 +234,9 @@ fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::analyze(s, p, &path, view.as_ref());
     }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::analyze(s, p, &path, view.as_ref());
+    }
     let src = open_source(s, &path, cmd)?;
     let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{path}: no stream was indexed")))?;
     let tb = stream.timebase;
@@ -414,6 +417,9 @@ fn plan_single(s: &mut Session, p: &Value) -> Result<Value> {
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::plan(s, p);
     }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::plan(s, p);
+    }
     let encoding = encoding_p(p, cmd)?;
     let (src, plan) = plan_of(s, p, cmd)?;
     let summary = summary(&plan);
@@ -446,6 +452,9 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     let (path, _) = source_p(s, p, cmd)?;
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::start(s, p);
+    }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::start(s, p);
     }
     let output = str_p(p, "output").filter(|o| !o.is_empty()).map(str::to_string).ok_or_else(|| bad(cmd, "`output` (the file to write) is required"))?;
     let encoding = encoding_p(p, cmd)?;
