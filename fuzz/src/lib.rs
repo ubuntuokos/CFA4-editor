@@ -157,6 +157,39 @@ pub fn tta(data: &[u8]) {
     }
 }
 
+pub fn ape(data: &[u8]) {
+    if let Ok(d) = cfa4_ape::decode_file(data) {
+        std::hint::black_box(d);
+    }
+}
+
+pub fn wavpack(data: &[u8]) {
+    if let Ok(d) = cfa4_wavpack::decode_file(data) {
+        std::hint::black_box(d);
+    }
+}
+
+pub fn anc(data: &[u8]) {
+    if let Ok(p) = cfa4_anc::decode_block(data) {
+        std::hint::black_box(p);
+    }
+}
+
+/// The Blu-ray authoring scan of an untrusted M2TS clip (the clip is cut to whole aligned units,
+/// as `author` requires; the spec is fixed).
+pub fn bluray(data: &[u8]) {
+    use cfa4_bluray::{Aspect, AudioLayout, AudioSpec, BdSpec, FrameRate, SampleRate, VideoCoding, VideoFormat, VideoSpec};
+    let spec = BdSpec {
+        video: VideoSpec { coding: VideoCoding::H264, format: VideoFormat::P1080, rate: FrameRate::F24, aspect: Aspect::W16x9 },
+        audio: vec![AudioSpec { layout: AudioLayout::Stereo, rate: SampleRate::Hz48, language: *b"eng" }],
+        chapters: vec![0, 90_000],
+    };
+    let whole = data.len() - data.len() % cfa4_bluray::ALIGNED_UNIT;
+    if let Ok(a) = cfa4_bluray::author(&data[..whole], &spec) {
+        std::hint::black_box(a);
+    }
+}
+
 pub fn qcelp(data: &[u8]) {
     if let Ok(f) = cfa4_qcelp::decode_file(data) {
         std::hint::black_box(f);
@@ -1199,6 +1232,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("st2110", "cfa4-st2110", st2110),
     ("tta", "cfa4-tta", tta),
     ("qcelp", "cfa4-qcelp", qcelp),
+    ("ape", "cfa4-ape", ape),
+    ("wavpack", "cfa4-wavpack", wavpack),
+    ("anc", "cfa4-anc", anc),
+    ("bluray", "cfa4-bluray", bluray),
     ("dsd", "cfa4-dsd", dsd),
     ("twinvq", "cfa4-twinvq", twinvq),
     ("amr", "cfa4-amr", amr),

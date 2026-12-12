@@ -55,6 +55,10 @@ cfa4-ogg = { path = "../crates/ogg" }
 cfa4-st2110 = { path = "../crates/st2110" }
 cfa4-tta = { path = "../crates/tta" }
 cfa4-qcelp = { path = "../crates/qcelp" }
+cfa4-ape = { path = "../crates/ape" }
+cfa4-wavpack = { path = "../crates/wavpack" }
+cfa4-anc = { path = "../crates/anc" }
+cfa4-bluray = { path = "../crates/bluray" }
 cfa4-dsd = { path = "../crates/dsd" }
 cfa4-twinvq = { path = "../crates/twinvq" }
 cfa4-qdm2 = { path = "../crates/qdm2" }
@@ -829,6 +833,34 @@ bench = false
 [[bin]]
 name = "recipe"
 path = "fuzz_targets/recipe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ape"
+path = "fuzz_targets/ape.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wavpack"
+path = "fuzz_targets/wavpack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "anc"
+path = "fuzz_targets/anc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bluray"
+path = "fuzz_targets/bluray.rs"
 test = false
 doc = false
 bench = false
