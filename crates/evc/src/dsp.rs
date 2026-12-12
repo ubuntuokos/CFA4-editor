@@ -491,6 +491,221 @@ pub(crate) fn deblock_chroma(plane: &mut [u16], idx: impl Fn(isize, usize) -> Op
     }
 }
 
+// ------------------------------------------------- extended intra (EIPD)
+
+pub(crate) const MODE_DC: u8 = 0;
+pub(crate) const MODE_PLN: u8 = 1;
+pub(crate) const MODE_BI: u8 = 2;
+pub(crate) const MODE_VER: u8 = 12;
+pub(crate) const MODE_HOR: u8 = 24;
+
+const DXDY: [[i32; 2]; 33] = [
+    [0, 0],
+    [0, 0],
+    [0, 0],
+    [2816, 372],
+    [2048, 512],
+    [1408, 744],
+    [1024, 1024],
+    [744, 1408],
+    [512, 2048],
+    [372, 2816],
+    [256, 4096],
+    [128, 8192],
+    [0, 0],
+    [128, 8192],
+    [256, 4096],
+    [372, 2816],
+    [512, 2048],
+    [744, 1408],
+    [1024, 1024],
+    [1408, 744],
+    [2048, 512],
+    [2816, 372],
+    [4096, 256],
+    [8192, 128],
+    [0, 0],
+    [8192, 128],
+    [4096, 256],
+    [2816, 372],
+    [2048, 512],
+    [1408, 744],
+    [1024, 1024],
+    [744, 1408],
+    [512, 2048],
+];
+
+/// `xevd_get_dc`.
+fn get_dc(numerator: i32, w: usize, h: usize) -> i32 {
+    const LUT: [i32; 8] = [2048, 1365, 819, 455, 241, 124, 63, 32];
+    let (lw, lh) = (w.trailing_zeros() as i32, h.trailing_zeros() as i32);
+    let (basic, asp) = if lw > lh { (lh, lw - lh) } else { (lw, lh - lw) };
+    (numerator * LUT.get(asp as usize).copied().unwrap_or(32)) >> (basic + 12)
+}
+
+/// `xevdm_ipred` with `avail_lr == LR_10` (only the left neighbours exist).
+pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32, dst: &mut [i16]) {
+    let le = |k: isize| nb.left.get((k + 1) as usize).copied().unwrap_or(0);
+    let up = |k: isize| nb.up.get((k + 1) as usize).copied().unwrap_or(0);
+    let maxv = (1i32 << bit_depth) - 1;
+    let mut put = |i: usize, j: usize, v: i32| {
+        if let Some(d) = dst.get_mut(i * w + j) {
+            *d = v as i16;
+        }
+    };
+    let (lw, lh) = (w.trailing_zeros() as usize, h.trailing_zeros() as usize);
+    match mode {
+        MODE_VER => {
+            for i in 0..h {
+                for j in 0..w {
+                    put(i, j, up(j as isize));
+                }
+            }
+        }
+        MODE_HOR => {
+            for i in 0..h {
+                for j in 0..w {
+                    put(i, j, le(i as isize));
+                }
+            }
+        }
+        MODE_DC => {
+            let mut dc = 0i32;
+            for i in 0..h {
+                dc += le(i as isize);
+            }
+            for j in 0..w {
+                dc += up(j as isize);
+            }
+            let dc = get_dc(dc + ((w + h) >> 1) as i32, w, h);
+            for i in 0..h {
+                for j in 0..w {
+                    put(i, j, dc);
+                }
+            }
+        }
+        MODE_PLN => {
+            const IM: [i32; 6] = [13, 17, 5, 11, 23, 47];
+            const IS: [i32; 6] = [7, 10, 11, 15, 19, 23];
+            let (w2, h2) = ((w >> 1) as isize, (h >> 1) as isize);
+            let iw = lw.saturating_sub(2).min(5);
+            let ih = lh.saturating_sub(2).min(5);
+            let (mut coef_h, mut coef_v) = (0i32, 0i32);
+            for x in 1..=w2 {
+                coef_h += x as i32 * (up(w2 - 1 + x) - up(w2 - 1 - x));
+            }
+            for y in 1..=h2 {
+                coef_v += y as i32 * (le(h2 - 1 + y) - le(h2 - 1 - y));
+            }
+            let a = (le(h as isize - 1) + up(w as isize - 1)) << 4;
+            let b = ((coef_h << 5) * IM[iw] + (1 << (IS[iw] - 1))) >> IS[iw];
+            let c = ((coef_v << 5) * IM[ih] + (1 << (IS[ih] - 1))) >> IS[ih];
+            let mut temp = a - (h2 as i32 - 1) * c - (w2 as i32 - 1) * b + 16;
+            for y in 0..h {
+                let mut t2 = temp;
+                for x in 0..w {
+                    put(y, x, (t2 >> 5).clamp(0, maxv));
+                    t2 += b;
+                }
+                temp += c;
+            }
+        }
+        MODE_BI => {
+            const WC: [i32; 6] = [-1, 341, 205, 114, 60, 31];
+            let (ix, iy) = (lw as i32, lh as i32);
+            let ishift = ix.min(iy);
+            let ixy = ix + iy + 1;
+            let offset = 1i32 << (ix + iy);
+            let wc = WC.get((ix - iy).unsigned_abs() as usize).copied().unwrap_or(31);
+            let a = up(w as isize);
+            let b = le(h as isize);
+            let c = if w == h { (a + b + 1) >> 1 } else { (((a << ix) + (b << iy)) * wc + (1 << (ishift + 9))) >> (ishift + 10) };
+            let wt = (c << 1) - a - b;
+            let mut ref_up: Vec<i32> = (0..w).map(|x| up(x as isize)).collect();
+            let up_d: Vec<i32> = ref_up.iter().map(|&v| b - v).collect();
+            for v in &mut ref_up {
+                *v <<= iy;
+            }
+            for y in 0..h {
+                let l = le(y as isize);
+                let le_d = a - l;
+                let mut predx = l << ix;
+                let wy = y as i32 * wt;
+                let mut wxy = 0i32;
+                for x in 0..w {
+                    predx += le_d;
+                    ref_up[x] += up_d[x];
+                    put(y, x, (((predx << iy) + (ref_up[x] << ix) + wxy + offset) >> ixy).clamp(0, maxv));
+                    wxy += wy;
+                }
+            }
+        }
+        _ => {
+            let mt = DXDY.get(usize::from(mode)).copied().unwrap_or([0, 0]);
+            let (pos_min, pos_max) = (-1isize, (w + h) as isize - 1);
+            let dxy_neg = !(MODE_VER..=MODE_HOR).contains(&mode);
+            let adi = |off: i32| -> [i32; 4] {
+                let o = off;
+                [32 - o, 64 - o, 32 + o, o]
+            };
+            for j in 0..h as i32 {
+                for i in 0..w as i32 {
+                    let rp = |m: i32, d: i32| -> (i32, i32) {
+                        let o = (d * m) >> 10;
+                        (o, ((d * m) >> 5) - (o << 5))
+                    };
+                    // (position along the reference line, offset, reference is the up line)
+                    let (pos, off, use_up) = if mode < MODE_VER {
+                        let (t_dx, off) = rp(mt[0], j + 1);
+                        (i + t_dx, off, true)
+                    } else if mode > MODE_HOR {
+                        let (t_dy, off) = rp(mt[1], i + 1);
+                        (j + t_dy, off, false)
+                    } else {
+                        let (t_dy, off) = rp(mt[1], i + 1);
+                        if j < t_dy {
+                            let (t_dx, off) = rp(mt[0], j + 1);
+                            (i - t_dx, off, true)
+                        } else {
+                            (j - t_dy, off, false)
+                        }
+                    };
+                    let (n1, n, p2) = if dxy_neg { (pos - 1, pos + 1, pos + 2) } else { (pos + 1, pos - 1, pos - 2) };
+                    let cl = |v: i32| (v as isize).clamp(pos_min, pos_max);
+                    let s = |k: i32| if use_up { up(cl(k)) } else { le(cl(k)) };
+                    let f = adi(off);
+                    let v = (s(n1) * f[0] + s(pos) * f[1] + s(n) * f[2] + s(p2) * f[3] + 64) >> 7;
+                    put(j as usize, i as usize, v.clamp(0, maxv));
+                }
+            }
+        }
+    }
+}
+
+/// `xevdm_ipred_uv`: chroma modes 0 = DM, 1 = bilinear, 2 = DC, 3 = horizontal, 4 = vertical.
+pub(crate) fn ipred_uv_main(nb: &Nbr, mode_c: u8, mode_l: u8, w: usize, h: usize, bit_depth: u32, dst: &mut [i16]) {
+    let conv = matches!(mode_l, MODE_VER | MODE_HOR | MODE_DC | MODE_BI);
+    let mode_c = if mode_c == 0 && conv { l2c(mode_l) } else { mode_c };
+    let m = match mode_c {
+        0 => mode_l,
+        1 => MODE_BI,
+        2 => MODE_DC,
+        3 => MODE_HOR,
+        _ => MODE_VER,
+    };
+    ipred_main(nb, m, w, h, bit_depth, dst);
+}
+
+/// `XEVD_IPRED_CONV_L2C`.
+pub(crate) fn l2c(mode: u8) -> u8 {
+    match mode {
+        MODE_VER => 4,
+        MODE_HOR => 3,
+        MODE_DC => 2,
+        _ => 1,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

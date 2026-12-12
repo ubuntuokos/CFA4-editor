@@ -123,7 +123,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.btt, "binary and ternary splits"),
         (t.suco, "split unit coding order"),
         (t.admvp, "advanced motion vector prediction"),
-        (t.eipd, "extended intra prediction"),
         (t.addb, "advanced deblocking"),
         (t.alf, "adaptive loop filter"),
         (t.htdf, "hadamard transform domain filter"),

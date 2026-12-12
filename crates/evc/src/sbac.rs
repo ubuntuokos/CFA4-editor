@@ -44,6 +44,8 @@ pub(crate) struct Ctx {
     pub(crate) last_y: [u16; 21],
     /// ATS: `ats_mode` (0), `ats_cu_inter_flag` (1..3), `_quad_flag` (3), `_hor_flag` (4..7), `_pos_flag` (7).
     pub(crate) ats: [u16; 8],
+    /// EIPD: `intra_luma_pred_mpm_flag` (0), `_mpm_idx` (1), `intra_chroma_pred_mode` (2).
+    pub(crate) ipd: [u16; 3],
     /// `sps_cm_init_flag`: context selection and initial values of the Main profile.
     pub(crate) cm_init: bool,
 }
@@ -99,6 +101,7 @@ impl Ctx {
             last_x: [PROB_INIT; 21],
             last_y: [PROB_INIT; 21],
             ats: [PROB_INIT; 8],
+            ipd: [PROB_INIT; 3],
             cm_init,
         };
         if cm_init {
@@ -131,6 +134,13 @@ impl Ctx {
                     *d = m[0];
                 }
             };
+            for (k, tbl) in
+                [&init::INIT_INTRA_LUMA_PRED_MPM_FLAG, &init::INIT_INTRA_LUMA_PRED_MPM_IDX, &init::INIT_INTRA_CHROMA_PRED_MODE].into_iter().enumerate()
+            {
+                let mut m = [PROB_INIT; 1];
+                init_models(&mut m, tbl, t, q);
+                c.ipd[k] = m[0];
+            }
             part(0, &init::INIT_ATS_MODE);
             part(3, &init::INIT_ATS_CU_INTER_QUAD_FLAG);
             part(7, &init::INIT_ATS_CU_INTER_POS_FLAG);
@@ -365,6 +375,15 @@ impl<'a> Sbac<'a> {
     }
 
     /// A bin with a coefficient-coding model (`sig_coeff_flag` or `coeff_abs_level_greaterAB_flag`).
+    pub(crate) fn bin_ipd(&mut self, i: usize) -> u32 {
+        let mut m = self.ctx.ipd.get(i).copied().unwrap_or(PROB_INIT);
+        let b = self.bin(&mut m);
+        if let Some(d) = self.ctx.ipd.get_mut(i) {
+            *d = m;
+        }
+        b
+    }
+
     pub(crate) fn bin_ats(&mut self, i: usize) -> u32 {
         let mut m = self.ctx.ats.get(i).copied().unwrap_or(PROB_INIT);
         let b = self.bin(&mut m);

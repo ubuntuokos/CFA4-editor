@@ -26,8 +26,8 @@ GPL-3.0-or-later ([register](../../docs/licensing.md)).
 | Deblocking filter | done |
 | Reference structure from the temporal id (sub-GOPs, reference picture gap), IDR and CRA pictures, output in order count (bumping), cropping | done |
 | 4:0:0 and 4:2:0, 8 to 12 bits (equal luma and chroma depth) | done |
-| Main profile, done and bit-exact against xevd `src_main` (CB-17.2a–c): Main SPS / PPS / slice header, reference picture lists, POC LSB, context initialisation (`cm_init`), advanced coefficient coding (`adcc`), improved quantisation and transforms (`iqt`), adaptive transform selection (`ats`: intra DST-VII / DCT-VIII bit-exact; the inter sub-block form is implemented but xeve never emits it, so it is not oracle-checked) | decoded |
-| Main profile, not yet ported (a stream that switches one on is refused with `Unsupported`): binary / ternary splits, split unit coding order, extended intra prediction, advanced motion vector prediction (HMVP, AMVR, MMVD, DMVR, affine), advanced deblocking, HTDF, ALF, DRA, IBC, improved delta QP, several tiles or slices per picture | not in this crate yet (CB-17.2, remaining groups) |
+| Main profile, done and bit-exact against xevd `src_main` (CB-17.2a–c): Main SPS / PPS / slice header, reference picture lists, POC LSB, context initialisation (`cm_init`), advanced coefficient coding (`adcc`), improved quantisation and transforms (`iqt`), adaptive transform selection (`eipd` with 33 intra modes, MPM lists and chroma modes; `ats`: intra DST-VII / DCT-VIII bit-exact; the inter sub-block form is implemented but xeve never emits it, so it is not oracle-checked) | decoded |
+| Main profile, not yet ported (a stream that switches one on is refused with `Unsupported`): binary / ternary splits, split unit coding order, advanced motion vector prediction (HMVP, AMVR, MMVD, DMVR, affine), advanced deblocking, HTDF, ALF, DRA, IBC, improved delta QP, several tiles or slices per picture | not in this crate yet (CB-17.2, remaining groups) |
 | 4:2:2, 4:4:4, different luma and chroma depths | refused (`Error::Unsupported`) |
 | Damaged streams: an error, never a panic | done |
 

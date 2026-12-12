@@ -34,7 +34,7 @@ fidelity and the remaining work.
 |---|---|---|---|---|---|
 | H.264 / AVC | video | `crates/h264`, `crates/h264enc` | own | yes: 4:2:0 / 4:2:2 / 4:4:4, 8-14 bit, MBAFF / PAFF, lossless; encoder 8-bit 4:2:0 | yes: H.264 |
 | HEVC / H.265 | video | `crates/hevc` | own | yes: up to 16-bit 4:4:4, all range-extension coding tools (inter prediction up to 12 bits; no separate colour planes); encoder Main / Main 10 4:2:0 | yes: H.265 (HEVC) |
-| MPEG-5 EVC | video | `crates/evc` | ported | yes: Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats (other Main tools refused) | no |
+| MPEG-5 EVC | video | `crates/evc` | ported | yes: Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd (other Main tools refused) | no |
 | AVS1-P2 | video | `crates/cavs` | ported | yes: Jizhun profile (AVS1, not AVS+): raw .avs / .cavs streams | no |
 | AVS2-P2 | video | `crates/avs2` | ported | yes: Main / Main 10 profiles (8- and 10-bit): raw .avs2 streams | no |
 | AVS3-P2 | video | `crates/avs3` | ported | yes: baseline profiles (8- and 10-bit): raw .avs3 streams | no |
