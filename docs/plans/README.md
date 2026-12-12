@@ -204,6 +204,7 @@ fájlok listája bővül.
 | `OTIO-INTEGRATION` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `OXIMEDIA-FOLLOWUP` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `pr-tervek-allapot` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `PRPROJ-IMPORT` | [PRPROJ-IMPORT.md](PRPROJ-IMPORT.md) | vár | 2026-12-12 |
 | `REPO-GAPS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `settings-menu` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `SHADERS-REPO-REVIEWS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
