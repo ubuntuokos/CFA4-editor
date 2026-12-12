@@ -1225,6 +1225,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-alsa-announce"
+version = "0.10.0"
+dependencies = [
+ "alsa",
+]
+
+[[package]]
 name = "cfa4-amr"
 version = "0.10.0"
 dependencies = [
@@ -2945,6 +2952,7 @@ name = "cfa4-surface"
 version = "0.10.0"
 dependencies = [
  "alsa",
+ "cfa4-alsa-announce",
  "cfa4-surface-model",
  "rustix 1.1.6",
  "serde",

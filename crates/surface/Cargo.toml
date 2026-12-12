@@ -11,6 +11,7 @@ workspace = true
 
 [dependencies]
 cfa4-surface-model = { workspace = true }
+cfa4-alsa-announce = { workspace = true }
 serde = { workspace = true }
 # the ALSA sequencer; the same version cpal and cfa4-tcsync-io build on (alsa-sys `links = "alsa"`)
 alsa = "0.10"
