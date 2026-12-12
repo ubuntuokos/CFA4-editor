@@ -126,7 +126,7 @@ fn option_drag_preserves_an_already_selected_linked_group() {
         let delta = copied.iter().map(|id| after.find_item(*id).unwrap().1.start).min().unwrap();
         assert!(delta > q.duration(), "the copies land in empty time");
         for (track, original) in q.all_tracks().flat_map(|t| t.items.iter().map(move |i| (t.id, i))) {
-            assert_eq!(after.find_item(original.id).unwrap().1, original, "the originals stay put");
+            assert_eq!(after.find_item(original.id).unwrap().1, &**original, "the originals stay put");
             let copy = after.track(track).unwrap().items.iter().find(|i| copied.contains(&i.id) && i.start == original.start + delta).unwrap();
             assert_eq!((copy.item, copy.source_in, copy.duration), (original.item, original.source_in, original.duration));
             assert_ne!(copy.link, original.link, "the copies have a new link group");

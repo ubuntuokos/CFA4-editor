@@ -282,11 +282,11 @@ fn timeline_synchronize_by_audio_and_timecode() {
         if let Some(vt) = v {
             let mut vi = p.make_track_item(it, cfa4_project::TrackKind::Video, rate.tick_of(at), range, rate).unwrap();
             vi.link = Some(link);
-            p.sequence_mut(seq).unwrap().video_tracks[vt].items.push(vi);
+            p.sequence_mut(seq).unwrap().video_tracks[vt].items.push(vi.into());
         }
         let mut ai = p.make_track_item(it, cfa4_project::TrackKind::Audio, rate.tick_of(at), range, rate).unwrap();
         ai.link = Some(link);
-        p.sequence_mut(seq).unwrap().audio_tracks[a].items.push(ai);
+        p.sequence_mut(seq).unwrap().audio_tracks[a].items.push(ai.into());
     };
     place(&mut p, items[0], 120, Some(0), 0);
     place(&mut p, items[1], 480, Some(1), 1);
@@ -619,7 +619,7 @@ fn any_nest_can_be_multicam() {
         for e in &mut v.effects {
             cfa4_project::resolve_auto_points(e, (W, H), (W, H));
         }
-        p.sequence_mut(nest).unwrap().video_tracks[k].items.push(v);
+        p.sequence_mut(nest).unwrap().video_tracks[k].items.push(v.into());
     }
     let edit = s.state.active_sequence.unwrap();
     let mut v = p.make_track_item(nest, cfa4_project::TrackKind::Video, Tick::ZERO, cfa4_time::TimeRange::new(Tick::ZERO, rate.tick_of(48)), rate).unwrap();
@@ -629,7 +629,7 @@ fn any_nest_can_be_multicam() {
     }
     let clip = v.id;
     let q = p.sequence_mut(edit).unwrap();
-    q.video_tracks[1].items.push(v);
+    q.video_tracks[1].items.push(v.into());
     s.project = std::sync::Arc::new(p);
     assert!(psnr(&frame(&mut s, 3), &camera_frame(&s, items[1], 3)) > 40.0, "nest: top track");
     s.execute("timeline.select", json!({"clips": [clip.0]})).unwrap();

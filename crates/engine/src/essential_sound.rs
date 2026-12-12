@@ -385,7 +385,7 @@ fn generate_ducking(s: &mut Session, p: &Value) -> Result<Value> {
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let sr = seq.settings.sample_rate.max(1);
     let provider = s.media.provider(s.project.clone(), s.services.clone());
-    let all: Vec<&TrackItem> = seq.audio_tracks.iter().flat_map(|t| t.items.iter()).collect();
+    let all: Vec<&TrackItem> = seq.audio_tracks.iter().flat_map(|t| t.items.iter().map(|i| &**i)).collect();
     let mut plans: Vec<(ClipId, Vec<(Tick, f64)>, f64)> = Vec::new();
     let mut report = Vec::new();
     for it in all.iter().copied().filter(|i| clips.contains(&i.id)) {

@@ -357,7 +357,7 @@ mod tests {
                 }
             }
         }
-        p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a);
+        p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a.into());
         let mut m = SourceMap::default();
         m.0.insert(red, Arc::new(g));
         m.0.insert(t, Arc::new(tone));
