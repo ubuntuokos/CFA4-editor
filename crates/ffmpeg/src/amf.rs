@@ -90,15 +90,32 @@ pub fn status() -> AmfStatus {
 #[cfg(feature = "ffmpeg")]
 fn probe() -> AmfStatus {
     let decoders: Vec<&'static str> = DECODERS.iter().map(|(_, d)| *d).filter(|d| crate::backend::has_decoder(d)).collect();
-    // the start check opens one decoder the build has (not always h264_amf: a build may lack it);
-    // a codec whose own AMF decoder then fails to start falls back to software per source
-    let first = decoders.first().copied();
-    let starts = move || match first {
-        Some(d) => crate::guarded(|| crate::backend::open_decoder(d).map_err(crate::Error::Media)).map_err(|e| e.to_string()),
-        None => Err("no AMF decoder in this build".to_string()),
-    };
-    let status = judge(decoders, amd_gpu(), starts);
+    let open = |d: &str| crate::guarded(|| crate::backend::open_decoder(d).map_err(crate::Error::Media)).map_err(|e| e.to_string());
+    let status = judge_each(decoders, amd_gpu(), open);
     log::info!("{}", status.summary());
+    status
+}
+
+/// Judges every AMF decoder of the build on its own: the status keeps only the decoders that
+/// start, so one that fails (or is missing) leaves its codec in software and not the others.
+/// Not ready only when none starts. Decoders are opened only when an AMD GPU is present.
+#[cfg(any(feature = "ffmpeg", test))]
+fn judge_each(decoders: Vec<&'static str>, gpu: Option<String>, open: impl Fn(&str) -> Result<(), String>) -> AmfStatus {
+    let mut working = Vec::new();
+    let mut failed = Vec::new();
+    let starts = || {
+        for d in &decoders {
+            match open(d) {
+                Ok(()) => working.push(*d),
+                Err(e) => failed.push(format!("{d}: {e}")),
+            }
+        }
+        if working.is_empty() { Err(failed.join("; ")) } else { Ok(()) }
+    };
+    let mut status = judge(decoders.clone(), gpu, starts);
+    if status.ready() {
+        status.decoders = working;
+    }
     status
 }
 
@@ -218,6 +235,19 @@ mod tests {
         let s = judge(all, Some("Radeon RX 7600".into()), || Ok(()));
         assert!(s.ready());
         assert_eq!(s.summary(), "AMD AMF hardware decoding: ready on Radeon RX 7600 (h264_amf, hevc_amf)");
+    }
+
+    #[test]
+    fn one_decoder_failing_leaves_the_others_usable() {
+        let all = vec!["h264_amf", "hevc_amf", "av1_amf"];
+        let s = judge_each(all.clone(), Some("Radeon".into()), |d| if d == "h264_amf" { Err("no session".into()) } else { Ok(()) });
+        assert!(s.ready(), "{s:?}");
+        assert_eq!(s.decoders, ["hevc_amf", "av1_amf"]);
+        let s = judge_each(all.clone(), Some("Radeon".into()), |_| Err("no runtime".into()));
+        assert!(!s.ready());
+        assert!(s.problem.unwrap_or_default().contains("h264_amf: no runtime"));
+        let s = judge_each(all, None, |_| panic!("not opened without an AMD GPU"));
+        assert_eq!(s.problem.as_deref(), Some("no AMD GPU was found"));
     }
 
     #[test]
