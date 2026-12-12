@@ -1,6 +1,6 @@
 # CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.2)
 
-> **Állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyásra vár** (R1.2a). Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
+> **Állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd” (R1.2a); a **D-DS6** (legkisebb felirat 13 pt-on) a jóváhagyásban nem kapott választ, **döntésre vár**, a DS6 indulása előtt kell. Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
 > felvétele a projektjegyzékbe ugyanezzel a jóváhagyással történt (R1.14b). Az **1.1** (közérthető összefoglaló a terv
 > elején, és a D-DS1–D-DS5 döntések rögzítése) **jóváhagyva** – István, 2026-12-12: „jóváhagyva, véglegesítsd mehet”. A D-DS1–D-DS5 döntéseket István 2026-12-12-én
 > meghozta: „1a, 2a, 3a, 4a, 5a” (mind a javaslat szerint, §6).
@@ -217,3 +217,4 @@ javasolt token.
 | 2026-12-12 | 1.0 | Tulajdonosi jóváhagyás („jóváhagyom véglegesítsd mehet a fejlesztés”); §9: végrehajtási állapot, DS0-leltár (`inventory.json`). A 0.1 többi fejezete változatlan. |
 | 2026-12-12 | 1.1 | „Röviden, a tulajdonosnak” fejezet a terv elején: közérthető összefoglaló, mit és mikor látni a képernyőn, a D-DS1–D-DS5 kérdések egyszerűen. Tartalmi változás nincs. A D-DS1–D-DS5 döntések rögzítése (István: „1a, 2a, 3a, 4a, 5a”): §6 új oszlop, §9.1; §7: az R1.11 ellenőrzésének eredménye (67 nyitott PR). Jóváhagyva: „jóváhagyva, véglegesítsd mehet”. |
 | 2026-12-12 | 1.2 | Betűméret-egységek javítása (a kódban jórészt pont, nem px; §2, §3); D-DS5 módosítva: „Felület mérete” beállítás (István: „a felület mérete az inkább valós”; tartomány: 7–24 pt, mert 50 és 65 colos monitorokon használják, programonként állítva) → új DS6 szakasz (§4), becslés frissítve; új D-DS6 (legkisebb betűméret, döntésre vár); §5 sűrűség, §9.1 DS6 sor. |
+| 2026-12-12 | 1.2 (jóváhagyás) | Tulajdonosi jóváhagyás: „jóváhagyom véglegesítsd”. Az alapbetűméret tartománya 7–24 pt (István: 50 és 65 colos monitorokon használják, programonként állítva). A D-DS6 nyitott marad. |
