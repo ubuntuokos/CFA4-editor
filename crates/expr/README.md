@@ -11,10 +11,11 @@ properties only through the `Host` trait.
 - **Limits**: a fixed count of VM instructions per evaluation (no clock, so the result never depends
   on the machine), a loop limit, an expression-nesting limit, a source-nesting limit and a
   nested-value depth counter. A hostile expression fails with an error; it does not panic or hang.
-- **Known gap**: size-taking constructors (`Array(n)`, `repeat`, `padStart`) are capped, but a sparse array
-  grown through `a.length = 1e9` and then spread or iterated natively is not covered by the instruction
-  budget. Until the engine runs in a confined worker (`cfa4-sandbox`, memory and time limits), a host must
-  not evaluate expressions from untrusted projects in the editor process.
+- **Sparse arrays**: an array (or array-like) whose `length` exceeds 2^20 is refused by every native that
+  walks its elements (spread, `for…of`, `join`, `fill`, `map`, `sort`, `Array.from`, `apply`,
+  `JSON.stringify`, …) with a `RangeError`; the length itself can still be read. Memory and wall-clock
+  limits for a hostile project still belong to a confined worker (`cfa4-sandbox`, CFA4-SECURITY-001);
+  until then a host should not evaluate expressions from untrusted projects in the editor process.
 - **Not here yet**: the layer, comp and effect object model of After Effects, text and path values,
   and the `VfxGraph` binding (VFX-2); those need the `VfxGraph` edit model, which does not exist yet.
 
