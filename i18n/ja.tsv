@@ -5968,3 +5968,5 @@
 	Not available: embeddings, audio and video.	利用不可: 埋め込み、音声、動画。
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	エンジンは別プロセスとして動作し、このコンピューター上ではこのアプリケーションだけがアクセスできます。実行中はネットワークにアクセスせず、テレメトリーを送信せず、モデルをダウンロードしません。ご自身で用意したモデルファイルだけが使われます。
 	Models are managed in the Model Manager, not here.	モデルはここではなく、モデルマネージャーで管理します。
+# F10-C19c: layer groups
+	Stagger	時差

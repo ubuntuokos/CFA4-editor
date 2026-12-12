@@ -5969,3 +5969,5 @@
 	Not available: embeddings, audio and video.	Indisponível: embeddings, áudio e vídeo.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	O mecanismo roda como um processo separado que só este aplicativo consegue acessar neste computador. Ele não tem acesso à rede durante a execução, não envia telemetria e não baixa modelos. Só são usados os arquivos de modelo que você mesmo fornece.
 	Models are managed in the Model Manager, not here.	Os modelos são gerenciados no Gerenciador de modelos, não aqui.
+# F10-C19c: layer groups
+	Stagger	Escalonamento

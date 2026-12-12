@@ -5959,3 +5959,5 @@ export.summary	Low	thấp
 	Not available: embeddings, audio and video.	Không khả dụng: nhúng vector, âm thanh và video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Công cụ chạy như một tiến trình riêng mà trên máy tính này chỉ ứng dụng này truy cập được. Khi chạy, nó không có quyền truy cập mạng, không gửi dữ liệu đo từ xa và không tải mô hình. Chỉ dùng các tệp mô hình do chính bạn cung cấp.
 	Models are managed in the Model Manager, not here.	Mô hình được quản lý trong Trình quản lý mô hình, không phải ở đây.
+# F10-C19c: layer groups
+	Stagger	Lệch thời gian

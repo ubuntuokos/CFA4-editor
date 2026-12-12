@@ -5953,3 +5953,5 @@
 	Not available: embeddings, audio and video.	사용할 수 없음: 임베딩, 오디오, 비디오.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	엔진은 이 컴퓨터에서 이 응용 프로그램만 접근할 수 있는 별도 프로세스로 실행됩니다. 실행 중에는 네트워크에 접근하지 않고, 원격 측정을 보내지 않으며, 모델을 내려받지 않습니다. 직접 제공한 모델 파일만 사용합니다.
 	Models are managed in the Model Manager, not here.	모델은 여기가 아니라 모델 관리자에서 관리합니다.
+# F10-C19c: layer groups
+	Stagger	시차

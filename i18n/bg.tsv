@@ -5962,3 +5962,5 @@ export.summary	Low	ниско
 	Not available: embeddings, audio and video.	Недостъпно: вграждания, аудио и видео.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Механизмът работи като отделен процес, достъпен на този компютър само за това приложение. По време на работа няма достъп до мрежата, не изпраща телеметрия и не изтегля модели. Използват се само файлове на модели, които сте предоставили сами.
 	Models are managed in the Model Manager, not here.	Моделите се управляват в Мениджъра на модели, не тук.
+# F10-C19c: layer groups
+	Stagger	Разместване

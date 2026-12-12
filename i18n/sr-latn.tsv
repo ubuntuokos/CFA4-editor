@@ -5961,3 +5961,5 @@ export.summary	Low	nizak
 	Not available: embeddings, audio and video.	Nedostupno: ugradnje, zvuk i video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizam radi kao poseban proces kojem na ovom računaru može da pristupi samo ova aplikacija. Tokom rada nema pristup mreži, ne šalje telemetriju i ne preuzima modele. Koriste se samo datoteke modela koje sami navedete.
 	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravniku modela, ne ovde.
+# F10-C19c: layer groups
+	Stagger	Postepeno kašnjenje

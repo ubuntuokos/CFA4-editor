@@ -5958,3 +5958,5 @@ export.summary	Low	低
 	Not available: embeddings, audio and video.	無法使用：嵌入、音訊與影片。
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎以獨立處理程序執行，在本電腦上只有此應用程式可以存取。執行期間它沒有網路存取權限，不傳送遙測資料，也不下載模型。只使用您自己提供的模型檔案。
 	Models are managed in the Model Manager, not here.	模型在模型管理員中管理，而不是在這裡。
+# F10-C19c: layer groups
+	Stagger	錯開

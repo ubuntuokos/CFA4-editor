@@ -5960,3 +5960,5 @@ export.summary	Low	düşük
 	Not available: embeddings, audio and video.	Kullanılamıyor: gömmeler, ses ve video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motor, bu bilgisayarda yalnızca bu uygulamanın erişebildiği ayrı bir işlem olarak çalışır. Çalışırken ağ erişimi yoktur, telemetri göndermez ve model indirmez. Yalnızca sizin sağladığınız model dosyaları kullanılır.
 	Models are managed in the Model Manager, not here.	Modeller burada değil, Model Yöneticisi'nde yönetilir.
+# F10-C19c: layer groups
+	Stagger	Kademe

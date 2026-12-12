@@ -5957,3 +5957,5 @@
 	Not available: embeddings, audio and video.	不可用：嵌入、音频和视频。
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎作为独立进程运行，在本计算机上只有此应用程序可以访问。运行期间它没有网络访问权限，不发送遥测数据，也不下载模型。只使用您自己提供的模型文件。
 	Models are managed in the Model Manager, not here.	模型在模型管理器中管理，而不是在这里。
+# F10-C19c: layer groups
+	Stagger	错开

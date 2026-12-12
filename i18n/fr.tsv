@@ -5964,3 +5964,5 @@
 	Not available: embeddings, audio and video.	Non disponible : plongements, audio et vidéo.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Le moteur s'exécute comme un processus distinct que seule cette application peut atteindre sur cet ordinateur. Il n'a aucun accès réseau pendant l'exécution, n'envoie aucune télémétrie et ne télécharge aucun modèle. Seuls les fichiers de modèle que vous fournissez vous-même sont utilisés.
 	Models are managed in the Model Manager, not here.	Les modèles sont gérés dans le gestionnaire de modèles, pas ici.
+# F10-C19c: layer groups
+	Stagger	Décalage échelonné

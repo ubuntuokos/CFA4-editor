@@ -5942,3 +5942,5 @@
 	Not available: embeddings, audio and video.	Недоступно: эмбеддинги, звук и видео.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Движок работает как отдельный процесс, доступный на этом компьютере только этому приложению. Во время работы у него нет доступа к сети, он не отправляет телеметрию и не загружает модели. Используются только файлы моделей, которые вы предоставили сами.
 	Models are managed in the Model Manager, not here.	Моделями управляют в Менеджере моделей, а не здесь.
+# F10-C19c: layer groups
+	Stagger	Поочерёдность

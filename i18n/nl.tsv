@@ -5959,3 +5959,5 @@ export.summary	Low	laag
 	Not available: embeddings, audio and video.	Niet beschikbaar: embeddings, audio en video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	De engine draait als apart proces dat op deze computer alleen door deze toepassing bereikbaar is. Tijdens het draaien heeft hij geen netwerktoegang, stuurt hij geen telemetrie en downloadt hij geen modellen. Alleen modelbestanden die u zelf aanlevert worden gebruikt.
 	Models are managed in the Model Manager, not here.	Modellen worden beheerd in de Modelbeheerder, niet hier.
+# F10-C19c: layer groups
+	Stagger	Getrapt

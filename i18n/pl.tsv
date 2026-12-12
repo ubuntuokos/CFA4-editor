@@ -5959,3 +5959,5 @@ export.summary	Low	niska
 	Not available: embeddings, audio and video.	Niedostępne: osadzenia, dźwięk i wideo.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Silnik działa jako osobny proces, do którego na tym komputerze ma dostęp tylko ta aplikacja. Podczas działania nie ma dostępu do sieci, nie wysyła telemetrii i nie pobiera modeli. Używane są tylko pliki modeli dostarczone przez Ciebie.
 	Models are managed in the Model Manager, not here.	Modelami zarządza się w Menedżerze modeli, nie tutaj.
+# F10-C19c: layer groups
+	Stagger	Przesunięcie kolejnych

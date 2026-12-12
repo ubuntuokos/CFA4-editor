@@ -5961,3 +5961,5 @@ export.summary	Low	lav
 	Not available: embeddings, audio and video.	Ikke tilgængelig: indlejringer, lyd og video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motoren kører som en separat proces, som kun dette program kan nå på denne computer. Den har ingen netværksadgang under kørsel, sender ingen telemetri og henter ingen modeller. Kun modelfiler, du selv leverer, bruges.
 	Models are managed in the Model Manager, not here.	Modeller håndteres i Modelstyringen, ikke her.
+# F10-C19c: layer groups
+	Stagger	Forskydning

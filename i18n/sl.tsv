@@ -5962,3 +5962,5 @@ export.summary	Low	nizka
 	Not available: embeddings, audio and video.	Ni na voljo: vgradnje, zvok in video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizem teče kot ločen proces, do katerega lahko na tem računalniku dostopa samo ta program. Med delovanjem nima dostopa do omrežja, ne pošilja telemetrije in ne prenaša modelov. Uporabljajo se samo datoteke modelov, ki jih priskrbite sami.
 	Models are managed in the Model Manager, not here.	Modele upravljate v upravitelju modelov, ne tukaj.
+# F10-C19c: layer groups
+	Stagger	Zamik zaporedja

@@ -5963,3 +5963,5 @@ export.summary	Low	తక్కువ
 	Not available: embeddings, audio and video.	అందుబాటులో లేదు: ఎంబెడ్డింగ్‌లు, ఆడియో మరియు వీడియో.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ఇంజిన్ ప్రత్యేక ప్రక్రియగా నడుస్తుంది, ఈ కంప్యూటర్‌లో ఈ అప్లికేషన్ మాత్రమే దాన్ని చేరుకోగలదు. నడుస్తున్నప్పుడు దానికి నెట్‌వర్క్ యాక్సెస్ ఉండదు, టెలిమెట్రీ పంపదు, మోడళ్లను డౌన్‌లోడ్ చేయదు. మీరే అందించిన మోడల్ ఫైళ్లు మాత్రమే ఉపయోగించబడతాయి.
 	Models are managed in the Model Manager, not here.	మోడళ్లను ఇక్కడ కాకుండా మోడల్ మేనేజర్‌లో నిర్వహించండి.
+# F10-C19c: layer groups
+	Stagger	అంచెల ఆలస్యం

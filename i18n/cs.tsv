@@ -5959,3 +5959,5 @@ export.summary	Low	nízká
 	Not available: embeddings, audio and video.	Nedostupné: vektorové reprezentace, zvuk a video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Modul běží jako samostatný proces, ke kterému se na tomto počítači dostane jen tato aplikace. Za běhu nemá přístup k síti, neodesílá telemetrii a nestahuje modely. Používají se jen soubory modelů, které sami dodáte.
 	Models are managed in the Model Manager, not here.	Modely se spravují ve Správci modelů, ne zde.
+# F10-C19c: layer groups
+	Stagger	Rozestup v čase

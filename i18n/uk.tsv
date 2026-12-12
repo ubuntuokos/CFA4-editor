@@ -5942,3 +5942,5 @@
 	Not available: embeddings, audio and video.	Недоступно: вбудовування, звук і відео.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Рушій працює як окремий процес, доступний на цьому комп'ютері лише цьому застосунку. Під час роботи він не має доступу до мережі, не надсилає телеметрію й не завантажує моделі. Використовуються лише файли моделей, які ви надали самі.
 	Models are managed in the Model Manager, not here.	Моделями керують у Менеджері моделей, а не тут.
+# F10-C19c: layer groups
+	Stagger	Почерговість

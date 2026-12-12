@@ -5966,3 +5966,5 @@
 	Not available: embeddings, audio and video.	Nicht verfügbar: Einbettungen, Audio und Video.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Die Engine läuft als eigener Prozess, den nur diese Anwendung auf diesem Computer erreichen kann. Sie hat zur Laufzeit keinen Netzwerkzugriff, sendet keine Telemetrie und lädt keine Modelle herunter. Es werden nur Modelldateien verwendet, die Sie selbst bereitstellen.
 	Models are managed in the Model Manager, not here.	Modelle werden im Modellmanager verwaltet, nicht hier.
+# F10-C19c: layer groups
+	Stagger	Staffelung

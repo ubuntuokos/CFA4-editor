@@ -5961,3 +5961,5 @@ export.summary	Low	χαμηλή
 	Not available: embeddings, audio and video.	Μη διαθέσιμο: ενσωματώσεις, ήχος και βίντεο.
 	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Η μηχανή εκτελείται ως ξεχωριστή διεργασία στην οποία έχει πρόσβαση σε αυτόν τον υπολογιστή μόνο αυτή η εφαρμογή. Κατά την εκτέλεση δεν έχει πρόσβαση στο δίκτυο, δεν στέλνει τηλεμετρία και δεν κατεβάζει μοντέλα. Χρησιμοποιούνται μόνο αρχεία μοντέλων που παρέχετε εσείς.
 	Models are managed in the Model Manager, not here.	Τα μοντέλα διαχειρίζονται στον Διαχειριστή μοντέλων, όχι εδώ.
+# F10-C19c: layer groups
+	Stagger	Κλιμάκωση
