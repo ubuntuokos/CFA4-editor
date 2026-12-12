@@ -6110,6 +6110,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "shared.rs",
+   "name": "Shared"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "studio.rs",
    "name": "LiveStudio"
   },
@@ -11931,6 +11938,11 @@
   {
    "from": "cfa4-engine/sequence_tools.rs",
    "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
+   "item": "Shared",
    "to": "cfa4-project"
   },
   {
