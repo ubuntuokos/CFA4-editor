@@ -5895,3 +5895,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP diputar pada speaker bioskop: DCP-o-matic menerima mix speaker.
 # F10-C19b: media layer
 	New Media Layer	Lapisan Media Baru
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mouse 3D
+	Adapter: {adapter}	Adaptor: {adapter}
+	All statuses	Semua status
+	All types	Semua jenis
+	All vendors	Semua vendor
+	Best effort	Upaya terbaik
+	Blocked: see the reason above.	Diblokir: lihat alasan di atas.
+	Blocked: {reason}	Diblokir: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitas
+	Connection	Koneksi
+	Control surface	Permukaan kontrol
+	Controller Devices	Perangkat Kontroler
+	Controller Devices…	Perangkat Kontroler…
+	Dial / key pad	Dial / panel tombol
+	In use by another program	Digunakan oleh program lain
+	Indirect (system driver)	Tidak langsung (driver sistem)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Panel tombol LCD
+	Last test	Pengujian terakhir
+	Loading the device catalogue…	Memuat katalog perangkat…
+	Model dependent	Tergantung model
+	Network controller	Kontroler jaringan
+	No feature is listed for this model yet.	Belum ada fitur yang tercantum untuk model ini.
+	No hardware test report yet.	Belum ada laporan uji perangkat keras.
+	Only part of it is verified by a hardware test report.	Hanya sebagian yang diverifikasi oleh laporan uji perangkat keras.
+	Partial	Sebagian
+	Partially verified	Diverifikasi sebagian
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Direncanakan
+	Re-verification needed: the report is for another adapter version.	Perlu verifikasi ulang: laporan ini untuk versi adaptor lain.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Hanya baca: setiap perangkat yang direncanakan atau didukung CFA4, terhubung atau tidak. Status dihitung dari laporan uji perangkat keras.
+	Reason	Alasan
+	Search by name…	Cari berdasarkan nama…
+	Status: {status} · Goal: {goal}	Status: {status} · Tujuan: {goal}
+	The adapter does not offer this feature.	Adaptor tidak menyediakan fitur ini.
+	The device catalogue could not be read: {error}	Katalog perangkat tidak dapat dibaca: {error}
+	This engine does not offer the device catalogue.	Mesin ini tidak menyediakan katalog perangkat.
+	USB	USB
+	Unavailable	Tidak tersedia
+	Unsupported	Tidak didukung
+	Verified	Terverifikasi
+	Verified with firmware {firmware}.	Terverifikasi dengan firmware {firmware}.
+	Virtual device	Perangkat virtual
+	none yet	belum ada
+	{shown} of {total} device(s)	{shown} dari {total} perangkat

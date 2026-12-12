@@ -57,6 +57,7 @@ from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, au
 from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
 from .settings_memory import MEMORY_PAGE, MemoryPages
 from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
+from .settings_surfaces import SURFACES_PAGE, SurfacePagesHost
 from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
@@ -101,6 +102,7 @@ MENU = (
     (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
     (TABLETS_PAGE, N_("Drawing Tablets…")),
     (MIDI_PAGE, N_("MIDI & Control Devices…")),
+    (SURFACES_PAGE, N_("Controller Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     (SYSTEM_PAGE, N_("System Settings (root)…")),
 )
@@ -430,6 +432,8 @@ class PreferencesDialog(QDialog):
         self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
         self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
         self.midi.open_page = self.select_page
+        # Controller Devices: the device catalogue (CFA4-HW-CONTROL-SURFACES-001 §6.1)
+        self.surface_pages = SurfacePagesHost(self, engine, self._hardware_changed)
         # Audio Hardware on the device page pattern (CFA4-SETTINGS-HW-008 M)
         self.audio = AudioPages(self, self._hardware_changed, audio or audio_devices, lambda: self.values)
         self._audio_rows: list[dict[str, Any]] = []
@@ -626,6 +630,7 @@ class PreferencesDialog(QDialog):
         self.cameras.load(page)
         self.tablets.load(page)
         self.midi.load(page)
+        self.surface_pages.load(page)
         self.audio.load(page)
         self.memory_pages.load(page)
         if page in (SYSTEM_PAGE, ACCELERATORS_PAGE):
@@ -1050,6 +1055,8 @@ class PreferencesDialog(QDialog):
             return self.tablets.page(parent, _label)
         if name == MIDI_PAGE:
             return self.midi.page(parent, _label)
+        if name == SURFACES_PAGE:
+            return self.surface_pages.page(parent)
         if name == "labelPresets":
             return self._label_presets(parent)
         if name == "memoryInfo":

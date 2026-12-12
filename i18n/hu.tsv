@@ -6126,3 +6126,51 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Importing…	Importálás…
 	Imported ({provider}).	Importálva ({provider}).
 	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elem: {item}): {provider}, {revision}. változat, {file}
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-s egér
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Minden állapot
+	All types	Minden típus
+	All vendors	Minden gyártó
+	Best effort	Lehetőség szerint
+	Blocked: see the reason above.	Letiltva: l. a fenti okot.
+	Blocked: {reason}	Letiltva: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitás
+	Connection	Kapcsolat
+	Control surface	Vezérlőfelület
+	Controller Devices	Vezérlőeszközök
+	Controller Devices…	Vezérlőeszközök…
+	Dial / key pad	Tárcsás / gombos pult
+	In use by another program	Másik program használja
+	Indirect (system driver)	Közvetett (rendszerillesztő)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-gombos pult
+	Last test	Utolsó teszt
+	Loading the device catalogue…	Az eszközkatalógus betöltése…
+	Model dependent	Modellfüggő
+	Network controller	Hálózati vezérlő
+	No feature is listed for this model yet.	Ehhez a modellhez még nincs funkció felsorolva.
+	No hardware test report yet.	Még nincs hardverteszt-riport.
+	Only part of it is verified by a hardware test report.	Csak egy részét igazolja hardverteszt-riport.
+	Partial	Részleges
+	Partially verified	Részben igazolt
+	Pedal	Pedál
+	Phase	Fázis
+	Planned	Tervezett
+	Re-verification needed: the report is for another adapter version.	Újraigazolás szükséges: a riport az adapter másik változatára szól.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Csak olvasható: minden eszköz, amelyet a CFA4 támogat vagy tervez, csatlakoztatva vagy sem. Az állapot a hardverteszt-riportokból számolódik.
+	Reason	Ok
+	Search by name…	Keresés név szerint…
+	Status: {status} · Goal: {goal}	Állapot: {status} · Cél: {goal}
+	The adapter does not offer this feature.	Az adapter nem kínálja ezt a funkciót.
+	The device catalogue could not be read: {error}	Az eszközkatalógus nem olvasható: {error}
+	This engine does not offer the device catalogue.	Ez a motor nem kínálja az eszközkatalógust.
+	USB	USB
+	Unavailable	Nem elérhető
+	Unsupported	Nem támogatott
+	Verified	Igazolt
+	Verified with firmware {firmware}.	Igazolva a(z) {firmware} firmware-rel.
+	Virtual device	Virtuális eszköz
+	none yet	még nincs
+	{shown} of {total} device(s)	{shown} / {total} eszköz

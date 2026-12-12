@@ -5894,3 +5894,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ein DCP läuft über Kinolautsprecher: DCP-o-matic erhält die Lautsprechermischung.
 # F10-C19b: media layer
 	New Media Layer	Neue Medienebene
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-Maus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle Status
+	All types	Alle Typen
+	All vendors	Alle Hersteller
+	Best effort	Bestmöglich
+	Blocked: see the reason above.	Blockiert: siehe Grund oben.
+	Blocked: {reason}	Blockiert: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilität
+	Connection	Verbindung
+	Control surface	Bedienoberfläche
+	Controller Devices	Controller-Geräte
+	Controller Devices…	Controller-Geräte…
+	Dial / key pad	Drehregler / Tastenfeld
+	In use by another program	Von einem anderen Programm belegt
+	Indirect (system driver)	Indirekt (Systemtreiber)
+	Jog / shuttle	Jog / Shuttle
+	LCD key pad	LCD-Tastenfeld
+	Last test	Letzter Test
+	Loading the device catalogue…	Gerätekatalog wird geladen…
+	Model dependent	Modellabhängig
+	Network controller	Netzwerk-Controller
+	No feature is listed for this model yet.	Für dieses Modell ist noch keine Funktion aufgeführt.
+	No hardware test report yet.	Noch kein Hardware-Testbericht.
+	Only part of it is verified by a hardware test report.	Nur ein Teil ist durch einen Hardware-Testbericht belegt.
+	Partial	Teilweise
+	Partially verified	Teilweise geprüft
+	Pedal	Pedal
+	Phase	Phase
+	Planned	Geplant
+	Re-verification needed: the report is for another adapter version.	Neuprüfung nötig: Der Bericht gilt für eine andere Adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Schreibgeschützt: jedes Gerät, das CFA4 plant oder unterstützt, verbunden oder nicht. Der Status wird aus Hardware-Testberichten berechnet.
+	Reason	Grund
+	Search by name…	Nach Namen suchen…
+	Status: {status} · Goal: {goal}	Status: {status} · Ziel: {goal}
+	The adapter does not offer this feature.	Der Adapter bietet diese Funktion nicht an.
+	The device catalogue could not be read: {error}	Der Gerätekatalog konnte nicht gelesen werden: {error}
+	This engine does not offer the device catalogue.	Diese Engine bietet den Gerätekatalog nicht an.
+	USB	USB
+	Unavailable	Nicht verfügbar
+	Unsupported	Nicht unterstützt
+	Verified	Geprüft
+	Verified with firmware {firmware}.	Geprüft mit Firmware {firmware}.
+	Virtual device	Virtuelles Gerät
+	none yet	noch keine
+	{shown} of {total} device(s)	{shown} von {total} Gerät(en)

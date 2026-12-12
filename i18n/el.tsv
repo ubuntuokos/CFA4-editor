@@ -5889,3 +5889,51 @@ export.summary	Low	χαμηλή
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.
 # F10-C19b: media layer
 	New Media Layer	Νέο επίπεδο πολυμέσων
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Ποντίκι 3D
+	Adapter: {adapter}	Προσαρμογέας: {adapter}
+	All statuses	Όλες οι καταστάσεις
+	All types	Όλοι οι τύποι
+	All vendors	Όλοι οι κατασκευαστές
+	Best effort	Βέλτιστη προσπάθεια
+	Blocked: see the reason above.	Αποκλείστηκε: δείτε τον λόγο παραπάνω.
+	Blocked: {reason}	Αποκλείστηκε: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Συμβατότητα
+	Connection	Σύνδεση
+	Control surface	Επιφάνεια ελέγχου
+	Controller Devices	Συσκευές ελέγχου
+	Controller Devices…	Συσκευές ελέγχου…
+	Dial / key pad	Περιστροφικό / πληκτρολόγιο
+	In use by another program	Σε χρήση από άλλο πρόγραμμα
+	Indirect (system driver)	Έμμεση (πρόγραμμα οδήγησης συστήματος)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Πληκτρολόγιο με LCD
+	Last test	Τελευταία δοκιμή
+	Loading the device catalogue…	Φόρτωση του καταλόγου συσκευών…
+	Model dependent	Εξαρτάται από το μοντέλο
+	Network controller	Χειριστήριο δικτύου
+	No feature is listed for this model yet.	Δεν έχει καταχωριστεί ακόμη λειτουργία για αυτό το μοντέλο.
+	No hardware test report yet.	Δεν υπάρχει ακόμη αναφορά δοκιμής υλικού.
+	Only part of it is verified by a hardware test report.	Μόνο ένα μέρος επαληθεύεται από αναφορά δοκιμής υλικού.
+	Partial	Μερική
+	Partially verified	Μερικώς επαληθευμένο
+	Pedal	Πεντάλ
+	Phase	Φάση
+	Planned	Προγραμματισμένο
+	Re-verification needed: the report is for another adapter version.	Απαιτείται νέα επαλήθευση: η αναφορά αφορά άλλη έκδοση του προσαρμογέα.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Μόνο για ανάγνωση: κάθε συσκευή που σχεδιάζει ή υποστηρίζει το CFA4, συνδεδεμένη ή μη. Η κατάσταση υπολογίζεται από αναφορές δοκιμών υλικού.
+	Reason	Λόγος
+	Search by name…	Αναζήτηση με όνομα…
+	Status: {status} · Goal: {goal}	Κατάσταση: {status} · Στόχος: {goal}
+	The adapter does not offer this feature.	Ο προσαρμογέας δεν προσφέρει αυτή τη λειτουργία.
+	The device catalogue could not be read: {error}	Δεν ήταν δυνατή η ανάγνωση του καταλόγου συσκευών: {error}
+	This engine does not offer the device catalogue.	Αυτή η μηχανή δεν προσφέρει κατάλογο συσκευών.
+	USB	USB
+	Unavailable	Μη διαθέσιμο
+	Unsupported	Δεν υποστηρίζεται
+	Verified	Επαληθευμένο
+	Verified with firmware {firmware}.	Επαληθεύτηκε με υλικολογισμικό {firmware}.
+	Virtual device	Εικονική συσκευή
+	none yet	όχι ακόμη
+	{shown} of {total} device(s)	{shown} από {total} συσκευή/ές

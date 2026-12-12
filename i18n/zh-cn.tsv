@@ -5885,3 +5885,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院扬声器上播放：DCP-o-matic 获得扬声器混音。
 # F10-C19b: media layer
 	New Media Layer	新建媒体图层
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 鼠标
+	Adapter: {adapter}	适配器：{adapter}
+	All statuses	所有状态
+	All types	所有类型
+	All vendors	所有厂商
+	Best effort	尽力支持
+	Blocked: see the reason above.	已阻止：请参见上方原因。
+	Blocked: {reason}	已阻止：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	兼容性
+	Connection	连接
+	Control surface	控制面板
+	Controller Devices	控制器设备
+	Controller Devices…	控制器设备…
+	Dial / key pad	旋钮 / 按键面板
+	In use by another program	被其他程序占用
+	Indirect (system driver)	间接（系统驱动程序）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按键面板
+	Last test	上次测试
+	Loading the device catalogue…	正在加载设备目录…
+	Model dependent	取决于型号
+	Network controller	网络控制器
+	No feature is listed for this model yet.	此型号尚未列出任何功能。
+	No hardware test report yet.	暂无硬件测试报告。
+	Only part of it is verified by a hardware test report.	仅有部分内容经硬件测试报告验证。
+	Partial	部分
+	Partially verified	部分已验证
+	Pedal	踏板
+	Phase	阶段
+	Planned	计划中
+	Re-verification needed: the report is for another adapter version.	需要重新验证：该报告对应的是另一个适配器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	只读：CFA4 计划或支持的所有设备，无论是否已连接。状态根据硬件测试报告计算。
+	Reason	原因
+	Search by name…	按名称搜索…
+	Status: {status} · Goal: {goal}	状态：{status} · 目标：{goal}
+	The adapter does not offer this feature.	适配器不提供此功能。
+	The device catalogue could not be read: {error}	无法读取设备目录：{error}
+	This engine does not offer the device catalogue.	此引擎不提供设备目录。
+	USB	USB
+	Unavailable	不可用
+	Unsupported	不支持
+	Verified	已验证
+	Verified with firmware {firmware}.	已通过固件 {firmware} 验证。
+	Virtual device	虚拟设备
+	none yet	暂无
+	{shown} of {total} device(s)	第 {shown} 项，共 {total} 台设备

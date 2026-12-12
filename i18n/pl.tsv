@@ -5887,3 +5887,51 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP jest odtwarzany przez głośniki kinowe: DCP-o-matic otrzymuje miks głośnikowy.
 # F10-C19b: media layer
 	New Media Layer	Nowa warstwa multimediów
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mysz 3D
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Wszystkie stany
+	All types	Wszystkie typy
+	All vendors	Wszyscy producenci
+	Best effort	W miarę możliwości
+	Blocked: see the reason above.	Zablokowano: zobacz powód powyżej.
+	Blocked: {reason}	Zablokowano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Zgodność
+	Connection	Połączenie
+	Control surface	Panel sterujący
+	Controller Devices	Urządzenia sterujące
+	Controller Devices…	Urządzenia sterujące…
+	Dial / key pad	Pokrętło / klawiatura
+	In use by another program	Używane przez inny program
+	Indirect (system driver)	Pośrednio (sterownik systemowy)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Klawiatura LCD
+	Last test	Ostatni test
+	Loading the device catalogue…	Wczytywanie katalogu urządzeń…
+	Model dependent	Zależy od modelu
+	Network controller	Kontroler sieciowy
+	No feature is listed for this model yet.	Dla tego modelu nie wymieniono jeszcze żadnych funkcji.
+	No hardware test report yet.	Brak jeszcze raportu z testu sprzętu.
+	Only part of it is verified by a hardware test report.	Tylko część została potwierdzona raportem z testu sprzętu.
+	Partial	Częściowo
+	Partially verified	Częściowo potwierdzone
+	Pedal	Pedał
+	Phase	Faza
+	Planned	Planowane
+	Re-verification needed: the report is for another adapter version.	Wymagana ponowna weryfikacja: raport dotyczy innej wersji adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Tylko do odczytu: każde urządzenie, które CFA4 planuje lub obsługuje, podłączone lub nie. Stan jest obliczany na podstawie raportów z testów sprzętu.
+	Reason	Powód
+	Search by name…	Szukaj według nazwy…
+	Status: {status} · Goal: {goal}	Stan: {status} · Cel: {goal}
+	The adapter does not offer this feature.	Adapter nie oferuje tej funkcji.
+	The device catalogue could not be read: {error}	Nie można odczytać katalogu urządzeń: {error}
+	This engine does not offer the device catalogue.	Ten silnik nie oferuje katalogu urządzeń.
+	USB	USB
+	Unavailable	Niedostępne
+	Unsupported	Nieobsługiwane
+	Verified	Potwierdzone
+	Verified with firmware {firmware}.	Potwierdzone z oprogramowaniem sprzętowym {firmware}.
+	Virtual device	Urządzenie wirtualne
+	none yet	jeszcze brak
+	{shown} of {total} device(s)	{shown} z {total} urządzeń

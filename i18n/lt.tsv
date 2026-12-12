@@ -5890,3 +5890,51 @@ export.summary	Low	žema
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
 # F10-C19b: media layer
 	New Media Layer	Naujas medijos sluoksnis
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D pelė
+	Adapter: {adapter}	Adapteris: {adapter}
+	All statuses	Visos būsenos
+	All types	Visi tipai
+	All vendors	Visi gamintojai
+	Best effort	Pagal galimybes
+	Blocked: see the reason above.	Užblokuota: žr. aukščiau nurodytą priežastį.
+	Blocked: {reason}	Užblokuota: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Suderinamumas
+	Connection	Ryšys
+	Control surface	Valdymo pultas
+	Controller Devices	Valdiklių įrenginiai
+	Controller Devices…	Valdiklių įrenginiai…
+	Dial / key pad	Ratukas / klavišų pultas
+	In use by another program	Naudoja kita programa
+	Indirect (system driver)	Netiesioginis (sistemos tvarkyklė)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD klavišų pultas
+	Last test	Paskutinis testas
+	Loading the device catalogue…	Įkeliamas įrenginių katalogas…
+	Model dependent	Priklauso nuo modelio
+	Network controller	Tinklo valdiklis
+	No feature is listed for this model yet.	Šiam modeliui funkcijų dar nėra.
+	No hardware test report yet.	Aparatinės įrangos testo ataskaitos dar nėra.
+	Only part of it is verified by a hardware test report.	Tik dalį patvirtina aparatinės įrangos testo ataskaita.
+	Partial	Dalinis
+	Partially verified	Iš dalies patvirtinta
+	Pedal	Pedalas
+	Phase	Fazė
+	Planned	Planuojama
+	Re-verification needed: the report is for another adapter version.	Reikia patikrinti iš naujo: ataskaita skirta kitai adapterio versijai.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Tik skaitymui: visi įrenginiai, kuriuos CFA4 planuoja arba palaiko, prijungti ar ne. Būsena apskaičiuojama pagal aparatinės įrangos testo ataskaitas.
+	Reason	Priežastis
+	Search by name…	Ieškoti pagal pavadinimą…
+	Status: {status} · Goal: {goal}	Būsena: {status} · Tikslas: {goal}
+	The adapter does not offer this feature.	Adapteris šios funkcijos nesiūlo.
+	The device catalogue could not be read: {error}	Įrenginių katalogo nepavyko perskaityti: {error}
+	This engine does not offer the device catalogue.	Šis variklis įrenginių katalogo nesiūlo.
+	USB	USB
+	Unavailable	Nepasiekiama
+	Unsupported	Nepalaikoma
+	Verified	Patvirtinta
+	Verified with firmware {firmware}.	Patvirtinta su programine įranga {firmware}.
+	Virtual device	Virtualus įrenginys
+	none yet	dar nėra
+	{shown} of {total} device(s)	{shown} iš {total} įrenginių

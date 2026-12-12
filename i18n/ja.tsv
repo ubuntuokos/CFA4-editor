@@ -5896,3 +5896,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。
 # F10-C19b: media layer
 	New Media Layer	新規メディアレイヤー
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3Dマウス
+	Adapter: {adapter}	アダプター: {adapter}
+	All statuses	すべての状態
+	All types	すべての種類
+	All vendors	すべてのメーカー
+	Best effort	ベストエフォート
+	Blocked: see the reason above.	ブロック中: 上の理由を参照してください。
+	Blocked: {reason}	ブロック中: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	互換性
+	Connection	接続
+	Control surface	コントロールサーフェス
+	Controller Devices	コントローラーデバイス
+	Controller Devices…	コントローラーデバイス…
+	Dial / key pad	ダイヤル / キーパッド
+	In use by another program	別のプログラムが使用中
+	Indirect (system driver)	間接 (システムドライバー)
+	Jog / shuttle	ジョグ / シャトル
+	LCD key pad	LCDキーパッド
+	Last test	最終テスト
+	Loading the device catalogue…	デバイスカタログを読み込み中…
+	Model dependent	モデルによる
+	Network controller	ネットワークコントローラー
+	No feature is listed for this model yet.	このモデルの機能はまだ登録されていません。
+	No hardware test report yet.	ハードウェアテストレポートはまだありません。
+	Only part of it is verified by a hardware test report.	一部のみハードウェアテストレポートで検証されています。
+	Partial	一部
+	Partially verified	部分的に検証済み
+	Pedal	ペダル
+	Phase	フェーズ
+	Planned	計画中
+	Re-verification needed: the report is for another adapter version.	再検証が必要です: レポートは別のアダプターバージョンのものです。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	読み取り専用: CFA4が計画またはサポートするすべてのデバイス (接続の有無を問わず)。状態はハードウェアテストレポートから算出されます。
+	Reason	理由
+	Search by name…	名前で検索…
+	Status: {status} · Goal: {goal}	状態: {status} · 目標: {goal}
+	The adapter does not offer this feature.	このアダプターはこの機能を提供していません。
+	The device catalogue could not be read: {error}	デバイスカタログを読み込めませんでした: {error}
+	This engine does not offer the device catalogue.	このエンジンはデバイスカタログを提供していません。
+	USB	USB
+	Unavailable	利用不可
+	Unsupported	非対応
+	Verified	検証済み
+	Verified with firmware {firmware}.	ファームウェア {firmware} で検証済み。
+	Virtual device	仮想デバイス
+	none yet	まだありません
+	{shown} of {total} device(s)	{total} 台中 {shown} 台

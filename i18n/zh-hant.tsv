@@ -5886,3 +5886,51 @@ export.summary	Low	低
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
 # F10-C19b: media layer
 	New Media Layer	新增媒體圖層
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 滑鼠
+	Adapter: {adapter}	轉接器：{adapter}
+	All statuses	所有狀態
+	All types	所有類型
+	All vendors	所有廠商
+	Best effort	盡力支援
+	Blocked: see the reason above.	已封鎖：請參閱上方原因。
+	Blocked: {reason}	已封鎖：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	相容性
+	Connection	連線
+	Control surface	控制面板
+	Controller Devices	控制器裝置
+	Controller Devices…	控制器裝置…
+	Dial / key pad	旋鈕 / 按鍵面板
+	In use by another program	被其他程式使用中
+	Indirect (system driver)	間接（系統驅動程式）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按鍵面板
+	Last test	上次測試
+	Loading the device catalogue…	正在載入裝置目錄…
+	Model dependent	視型號而定
+	Network controller	網路控制器
+	No feature is listed for this model yet.	此型號尚未列出任何功能。
+	No hardware test report yet.	尚無硬體測試報告。
+	Only part of it is verified by a hardware test report.	僅有部分內容經硬體測試報告驗證。
+	Partial	部分
+	Partially verified	部分已驗證
+	Pedal	踏板
+	Phase	階段
+	Planned	規劃中
+	Re-verification needed: the report is for another adapter version.	需要重新驗證：該報告對應的是另一個轉接器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	唯讀：CFA4 規劃或支援的所有裝置，無論是否已連線。狀態依據硬體測試報告計算。
+	Reason	原因
+	Search by name…	依名稱搜尋…
+	Status: {status} · Goal: {goal}	狀態：{status} · 目標：{goal}
+	The adapter does not offer this feature.	轉接器不提供此功能。
+	The device catalogue could not be read: {error}	無法讀取裝置目錄：{error}
+	This engine does not offer the device catalogue.	此引擎不提供裝置目錄。
+	USB	USB
+	Unavailable	無法使用
+	Unsupported	不支援
+	Verified	已驗證
+	Verified with firmware {firmware}.	已透過韌體 {firmware} 驗證。
+	Virtual device	虛擬裝置
+	none yet	尚無
+	{shown} of {total} device(s)	共 {total} 台裝置，顯示 {shown} 台

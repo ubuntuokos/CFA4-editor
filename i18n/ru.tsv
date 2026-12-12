@@ -5870,3 +5870,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
 # F10-C19b: media layer
 	New Media Layer	Новый медиаслой
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-мышь
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Все состояния
+	All types	Все типы
+	All vendors	Все производители
+	Best effort	По возможности
+	Blocked: see the reason above.	Заблокировано: см. причину выше.
+	Blocked: {reason}	Заблокировано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Совместимость
+	Connection	Подключение
+	Control surface	Пульт управления
+	Controller Devices	Устройства управления
+	Controller Devices…	Устройства управления…
+	Dial / key pad	Диск / клавишная панель
+	In use by another program	Используется другой программой
+	Indirect (system driver)	Косвенно (системный драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Клавишная панель с ЖК-дисплеем
+	Last test	Последний тест
+	Loading the device catalogue…	Загрузка каталога устройств…
+	Model dependent	Зависит от модели
+	Network controller	Сетевой контроллер
+	No feature is listed for this model yet.	Для этой модели функции пока не указаны.
+	No hardware test report yet.	Отчёта об аппаратном тесте пока нет.
+	Only part of it is verified by a hardware test report.	Подтверждена лишь часть отчётом об аппаратном тесте.
+	Partial	Частично
+	Partially verified	Частично подтверждено
+	Pedal	Педаль
+	Phase	Этап
+	Planned	Запланировано
+	Re-verification needed: the report is for another adapter version.	Требуется повторная проверка: отчёт относится к другой версии адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Только чтение: все устройства, которые CFA4 планирует или поддерживает, подключённые и нет. Состояние вычисляется по отчётам об аппаратных тестах.
+	Reason	Причина
+	Search by name…	Поиск по названию…
+	Status: {status} · Goal: {goal}	Состояние: {status} · Цель: {goal}
+	The adapter does not offer this feature.	Адаптер не предоставляет эту функцию.
+	The device catalogue could not be read: {error}	Не удалось прочитать каталог устройств: {error}
+	This engine does not offer the device catalogue.	Этот движок не предоставляет каталог устройств.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Не поддерживается
+	Verified	Подтверждено
+	Verified with firmware {firmware}.	Подтверждено с прошивкой {firmware}.
+	Virtual device	Виртуальное устройство
+	none yet	пока нет
+	{shown} of {total} device(s)	{shown} из {total} устройств

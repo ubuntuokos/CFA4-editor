@@ -5889,3 +5889,51 @@ export.summary	Low	låg
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.
 # F10-C19b: media layer
 	New Media Layer	Nytt medielager
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-mus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alla statusar
+	All types	Alla typer
+	All vendors	Alla tillverkare
+	Best effort	Bästa möjliga
+	Blocked: see the reason above.	Blockerad: se orsaken ovan.
+	Blocked: {reason}	Blockerad: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitet
+	Connection	Anslutning
+	Control surface	Kontrollyta
+	Controller Devices	Kontrollenheter
+	Controller Devices…	Kontrollenheter…
+	Dial / key pad	Ratt / knappsats
+	In use by another program	Används av ett annat program
+	Indirect (system driver)	Indirekt (systemdrivrutin)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-knappsats
+	Last test	Senaste test
+	Loading the device catalogue…	Läser in enhetskatalogen…
+	Model dependent	Beror på modell
+	Network controller	Nätverkskontroll
+	No feature is listed for this model yet.	Inga funktioner är listade för den här modellen ännu.
+	No hardware test report yet.	Ingen hårdvarutestrapport ännu.
+	Only part of it is verified by a hardware test report.	Endast en del är verifierad av en hårdvarutestrapport.
+	Partial	Delvis
+	Partially verified	Delvis verifierad
+	Pedal	Pedal
+	Phase	Fas
+	Planned	Planerad
+	Re-verification needed: the report is for another adapter version.	Ny verifiering behövs: rapporten gäller en annan adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Skrivskyddad: alla enheter som CFA4 planerar eller stöder, anslutna eller inte. Statusen beräknas från hårdvarutestrapporter.
+	Reason	Orsak
+	Search by name…	Sök efter namn…
+	Status: {status} · Goal: {goal}	Status: {status} · Mål: {goal}
+	The adapter does not offer this feature.	Adaptern erbjuder inte den här funktionen.
+	The device catalogue could not be read: {error}	Enhetskatalogen kunde inte läsas: {error}
+	This engine does not offer the device catalogue.	Den här motorn erbjuder inte enhetskatalogen.
+	USB	USB
+	Unavailable	Inte tillgänglig
+	Unsupported	Stöds inte
+	Verified	Verifierad
+	Verified with firmware {firmware}.	Verifierad med firmware {firmware}.
+	Virtual device	Virtuell enhet
+	none yet	inte ännu
+	{shown} of {total} device(s)	{shown} av {total} enhet(er)

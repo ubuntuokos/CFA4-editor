@@ -5881,3 +5881,51 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP는 극장 스피커로 재생됩니다. DCP-o-matic에는 스피커용 믹스가 전달됩니다.
 # F10-C19b: media layer
 	New Media Layer	새 미디어 레이어
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 마우스
+	Adapter: {adapter}	어댑터: {adapter}
+	All statuses	모든 상태
+	All types	모든 유형
+	All vendors	모든 제조사
+	Best effort	최선 노력
+	Blocked: see the reason above.	차단됨: 위의 이유를 확인하세요.
+	Blocked: {reason}	차단됨: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	호환성
+	Connection	연결
+	Control surface	컨트롤 서피스
+	Controller Devices	컨트롤러 장치
+	Controller Devices…	컨트롤러 장치…
+	Dial / key pad	다이얼 / 키패드
+	In use by another program	다른 프로그램에서 사용 중
+	Indirect (system driver)	간접 (시스템 드라이버)
+	Jog / shuttle	조그 / 셔틀
+	LCD key pad	LCD 키패드
+	Last test	마지막 테스트
+	Loading the device catalogue…	장치 카탈로그 불러오는 중…
+	Model dependent	모델에 따라 다름
+	Network controller	네트워크 컨트롤러
+	No feature is listed for this model yet.	이 모델에 대해 등록된 기능이 아직 없습니다.
+	No hardware test report yet.	아직 하드웨어 테스트 보고서가 없습니다.
+	Only part of it is verified by a hardware test report.	일부만 하드웨어 테스트 보고서로 검증되었습니다.
+	Partial	부분
+	Partially verified	부분 검증됨
+	Pedal	페달
+	Phase	단계
+	Planned	계획됨
+	Re-verification needed: the report is for another adapter version.	재검증 필요: 보고서가 다른 어댑터 버전의 것입니다.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	읽기 전용: CFA4가 계획하거나 지원하는 모든 장치(연결 여부와 무관). 상태는 하드웨어 테스트 보고서로 계산됩니다.
+	Reason	이유
+	Search by name…	이름으로 검색…
+	Status: {status} · Goal: {goal}	상태: {status} · 목표: {goal}
+	The adapter does not offer this feature.	어댑터가 이 기능을 제공하지 않습니다.
+	The device catalogue could not be read: {error}	장치 카탈로그를 읽을 수 없습니다: {error}
+	This engine does not offer the device catalogue.	이 엔진은 장치 카탈로그를 제공하지 않습니다.
+	USB	USB
+	Unavailable	사용할 수 없음
+	Unsupported	지원되지 않음
+	Verified	검증됨
+	Verified with firmware {firmware}.	펌웨어 {firmware}(으)로 검증됨.
+	Virtual device	가상 장치
+	none yet	아직 없음
+	{shown} of {total} device(s)	장치 {total}개 중 {shown}개

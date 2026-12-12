@@ -5889,3 +5889,51 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reproducira na kino zvučnicima: DCP-o-matic dobiva miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi medijski sloj
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D miš
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Sva stanja
+	All types	Sve vrste
+	All vendors	Svi proizvođači
+	Best effort	Najbolji pokušaj
+	Blocked: see the reason above.	Blokirano: vidi razlog gore.
+	Blocked: {reason}	Blokirano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilnost
+	Connection	Veza
+	Control surface	Upravljačka površina
+	Controller Devices	Kontrolerski uređaji
+	Controller Devices…	Kontrolerski uređaji…
+	Dial / key pad	Kotačić / tipkovnica
+	In use by another program	Koristi ga drugi program
+	Indirect (system driver)	Neizravno (sistemski upravljački program)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tipkovnica
+	Last test	Zadnji test
+	Loading the device catalogue…	Učitavanje kataloga uređaja…
+	Model dependent	Ovisi o modelu
+	Network controller	Mrežni kontroler
+	No feature is listed for this model yet.	Za ovaj model još nije navedena nijedna značajka.
+	No hardware test report yet.	Još nema izvješća o hardverskom testu.
+	Only part of it is verified by a hardware test report.	Samo dio je potvrđen izvješćem o hardverskom testu.
+	Partial	Djelomično
+	Partially verified	Djelomično potvrđeno
+	Pedal	Pedala
+	Phase	Faza
+	Planned	Planirano
+	Re-verification needed: the report is for another adapter version.	Potrebna je ponovna provjera: izvješće se odnosi na drugu verziju adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Samo za čitanje: svaki uređaj koji CFA4 planira ili podržava, spojen ili ne. Stanje se izračunava iz izvješća o hardverskim testovima.
+	Reason	Razlog
+	Search by name…	Traži po nazivu…
+	Status: {status} · Goal: {goal}	Stanje: {status} · Cilj: {goal}
+	The adapter does not offer this feature.	Adapter ne nudi ovu značajku.
+	The device catalogue could not be read: {error}	Katalog uređaja nije moguće pročitati: {error}
+	This engine does not offer the device catalogue.	Ovaj mehanizam ne nudi katalog uređaja.
+	USB	USB
+	Unavailable	Nedostupno
+	Unsupported	Nije podržano
+	Verified	Potvrđeno
+	Verified with firmware {firmware}.	Potvrđeno s firmwareom {firmware}.
+	Virtual device	Virtualni uređaj
+	none yet	još nema
+	{shown} of {total} device(s)	{shown} od {total} uređaja

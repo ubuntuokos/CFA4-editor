@@ -5887,3 +5887,51 @@ export.summary	Low	laag
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
 # F10-C19b: media layer
 	New Media Layer	Nieuwe medialaag
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-muis
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statussen
+	All types	Alle typen
+	All vendors	Alle fabrikanten
+	Best effort	Naar beste vermogen
+	Blocked: see the reason above.	Geblokkeerd: zie de reden hierboven.
+	Blocked: {reason}	Geblokkeerd: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Compatibiliteit
+	Connection	Verbinding
+	Control surface	Bedieningspaneel
+	Controller Devices	Controllerapparaten
+	Controller Devices…	Controllerapparaten…
+	Dial / key pad	Draaiknop / toetsenblok
+	In use by another program	In gebruik door een ander programma
+	Indirect (system driver)	Indirect (systeemstuurprogramma)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-toetsenblok
+	Last test	Laatste test
+	Loading the device catalogue…	Apparaatcatalogus laden…
+	Model dependent	Afhankelijk van het model
+	Network controller	Netwerkcontroller
+	No feature is listed for this model yet.	Voor dit model is nog geen functie vermeld.
+	No hardware test report yet.	Nog geen hardwaretestrapport.
+	Only part of it is verified by a hardware test report.	Slechts een deel is geverifieerd door een hardwaretestrapport.
+	Partial	Gedeeltelijk
+	Partially verified	Gedeeltelijk geverifieerd
+	Pedal	Pedaal
+	Phase	Fase
+	Planned	Gepland
+	Re-verification needed: the report is for another adapter version.	Opnieuw verifiëren nodig: het rapport is voor een andere adapterversie.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Alleen-lezen: elk apparaat dat CFA4 plant of ondersteunt, aangesloten of niet. De status wordt berekend uit hardwaretestrapporten.
+	Reason	Reden
+	Search by name…	Zoeken op naam…
+	Status: {status} · Goal: {goal}	Status: {status} · Doel: {goal}
+	The adapter does not offer this feature.	De adapter biedt deze functie niet aan.
+	The device catalogue could not be read: {error}	De apparaatcatalogus kon niet worden gelezen: {error}
+	This engine does not offer the device catalogue.	Deze engine biedt de apparaatcatalogus niet aan.
+	USB	USB
+	Unavailable	Niet beschikbaar
+	Unsupported	Niet ondersteund
+	Verified	Geverifieerd
+	Verified with firmware {firmware}.	Geverifieerd met firmware {firmware}.
+	Virtual device	Virtueel apparaat
+	none yet	nog niet
+	{shown} of {total} device(s)	{shown} van {total} apparaat/apparaten
