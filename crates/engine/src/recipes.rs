@@ -295,9 +295,11 @@ fn float_param(track: &PropTrack, time_of: impl Fn(Tick) -> Tick) -> Param {
 
 fn unit(property: Property) -> &'static str {
     match property {
-        Property::PositionX | Property::PositionY | Property::PositionPath | Property::AnchorX | Property::AnchorY | Property::Blur => "px",
+        Property::PositionX | Property::PositionY | Property::PositionPath | Property::AnchorX | Property::AnchorY | Property::Blur | Property::Distance => {
+            "px"
+        }
         Property::ScaleX | Property::ScaleY | Property::Opacity => "%",
-        Property::Rotation | Property::ShutterAngle => "°",
+        Property::Rotation | Property::ShutterAngle | Property::Swivel | Property::Tilt => "°",
     }
 }
 
@@ -423,6 +425,7 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     let blur = find(Property::Blur);
     let (ax, ay) = (find(Property::AnchorX), find(Property::AnchorY));
     let shutter = find(Property::ShutterAngle);
+    let (swivel, tilt, dist) = (find(Property::Swivel), find(Property::Tilt), find(Property::Distance));
     let mut missing = Vec::new();
     if px.is_some() || py.is_some() || ax.is_some() || ay.is_some() || sx.is_some() || sy.is_some() || rot.is_some() {
         // work on a copy so a missing effect cannot leave half an apply behind
@@ -438,6 +441,9 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     }
     if shutter.is_some() && !ensure_effect(it, "transform") {
         missing.push("transform");
+    }
+    if (swivel.is_some() || tilt.is_some() || dist.is_some()) && !ensure_effect(it, "basic_3d") {
+        missing.push("basic_3d");
     }
     if let Some(m) = missing.first() {
         return Err(bad("recipe.apply", format!("the effect `{m}` does not exist")));
@@ -490,6 +496,15 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
         put_param(e, "shutter_override", ParamValue::Bool(true), Vec::new(), true)?;
         let cur = e.params.get("shutter_angle").map(|p| p.value.clone()).unwrap_or(ParamValue::Float(180.0));
         written += put_param(e, "shutter_angle", cur, mk(t, &ParamValue::Float), replace)?;
+    }
+    for (track, id) in [(swivel, "swivel"), (tilt, "tilt"), (dist, "distance")] {
+        if let Some(t) = track {
+            // the Basic 3D effect: one plane turned in space (the full camera is TITLE-CREDITS C19)
+            let e = effect_mut(it, "basic_3d").ok_or_else(|| bad("recipe.apply", "no basic_3d effect"))?;
+            e.enabled = true;
+            let cur = e.params.get(id).map(|p| p.value.clone()).unwrap_or(ParamValue::Float(0.0));
+            written += put_param(e, id, cur, mk(t, &ParamValue::Float), replace)?;
+        }
     }
     if let Some(t) = blur {
         let e = effect_mut(it, "gaussian_blur").ok_or_else(|| bad("recipe.apply", "no blur effect"))?;

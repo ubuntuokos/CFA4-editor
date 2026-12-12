@@ -466,6 +466,28 @@ fn the_anchor_and_the_shutter_angle_are_native_parameters() {
 }
 
 #[test]
+fn swivel_tilt_and_distance_drive_the_basic_3d_effect() {
+    let steps = json!([
+        { "target": "a", "start": 0, "duration": SEC, "property": "tilt", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 40.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "swivel", "keys": [ { "at": 0, "value": -20.0 }, { "at": SEC, "value": 20.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "distance", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 50.0 } ] }
+    ]);
+    let (mut s, c) = session_with(vec![recipe_of("tilty", steps)]);
+    let r = s.execute("recipe.curves", json!({"recipe": "tilty"})).unwrap();
+    let units: Vec<String> = r["tracks"].as_array().unwrap().iter().map(|t| t["unit"].as_str().unwrap().into()).collect();
+    assert_eq!(units, ["°", "°", "px"]);
+    s.execute("recipe.apply", json!({"recipe": "tilty", "clips": [c[0]]})).unwrap();
+    let t = param(&s, c[0], "basic_3d", "tilt");
+    assert!((t.f64_at(t.keyframes[1].time) - 40.0).abs() < 1e-9);
+    let w = param(&s, c[0], "basic_3d", "swivel");
+    assert!((w.f64_at(w.keyframes[0].time) + 20.0).abs() < 1e-9);
+    assert_eq!(param(&s, c[0], "basic_3d", "distance").keyframes.len(), 2);
+    s.execute("edit.undo", json!({})).unwrap();
+    // the effect the recipe added goes with it
+    assert!(clip(&s, c[0]).effects.iter().all(|e| e.effect != "basic_3d"));
+}
+
+#[test]
 fn a_position_path_is_baked_into_native_position_keys() {
     let steps = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
                          "path": { "points": [[100.0, 100.0], [400.0, 300.0], [700.0, 100.0]], "ease": "linear" } }]);
