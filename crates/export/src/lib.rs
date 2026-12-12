@@ -40,6 +40,7 @@ mod deflate;
 mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
+mod dvd_subtitle;
 mod hls_out;
 mod imf_out;
 mod job;
@@ -572,6 +573,13 @@ pub struct ExportSettings {
     /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
     /// for several chapters). `None`: no menu, the title plays at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video export: the sequence's first caption track as a switchable subtitle stream
+    /// (sub-pictures, not burned in). Off by default; the output is then unchanged.
+    #[serde(default)]
+    pub dvd_subtitles: bool,
+    /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
+    #[serde(default)]
+    pub dvd_subtitle_language: String,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -986,6 +994,8 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_menu: None,
+            dvd_subtitles: false,
+            dvd_subtitle_language: String::new(),
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1234,6 +1244,13 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
+                return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+            }
+            let lang = self.dvd_subtitle_language.trim();
+            if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("dvdSubtitleLanguage {lang:?}: two lowercase letters (ISO 639-1), for example en")));
             }
             if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
                 return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));

@@ -20,6 +20,7 @@ fn spec(chapters: Vec<u64>) -> TitleSetSpec {
         widescreen: false,
         width: 720,
         audio: vec![Audio { kind: AudioKind::Ac3, channels: 2, language: Some(*b"en"), lpcm_bits: 0, lpcm_rate: 0 }],
+        subtitles: Vec::new(),
         chapters,
     }
 }
@@ -451,4 +452,50 @@ fn impossible_menu_buttons_are_refused() {
     assert!(chapters(1025).is_err(), "does not wrap to chapter 1");
     assert!(chapters(2).is_ok());
     let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn subtitle_streams_are_named_in_the_ifo_and_the_program_chain() {
+    let mut s = spec(vec![0]);
+    s.subtitles = vec![*b"en", [0, 0]];
+    let a = write_disc_ifo(&s);
+    // VTS_01_0.IFO: number of subpicture streams at 0x254, attributes of 6 bytes at 0x256
+    assert_eq!(u16::from_be_bytes([a[0x254], a[0x255]]), 2);
+    assert_eq!(&a[0x256..0x25C], &[1, 0, b'e', b'n', 0, 1], "RLE coding, language present");
+    assert_eq!(&a[0x25C..0x262], &[0, 0, 0, 0, 0, 1], "no language");
+    // the program chain: stream available, the same stream number in all four display modes
+    let pgci = usize::try_from(be32(&a, 0xCC)).unwrap() * SECTOR;
+    let pgc = pgci + usize::try_from(be32(&a, pgci + 0x0C)).unwrap();
+    assert_eq!(be32(&a, pgc + 0x1C), 0x8000_0000);
+    assert_eq!(be32(&a, pgc + 0x20), 0x8101_0101);
+    assert_eq!(be32(&a, pgc + 0x24), 0, "the third stream is not there");
+}
+
+/// The VTS IFO of a title set without a VOB scan: one cell is enough for the tables we look at.
+fn write_disc_ifo(spec: &TitleSetSpec) -> Vec<u8> {
+    let d = dir("subs-ifo");
+    let vob = d.join("in.vob");
+    // one navigation pack, one pack with a picture start: a VOB of two sectors
+    let mut v = vec![0u8; 2 * SECTOR];
+    for (n, kind) in [(0usize, 0xBFu8), (1, 0xE0)] {
+        let s = &mut v[n * SECTOR..(n + 1) * SECTOR];
+        s[..14].copy_from_slice(&[0, 0, 1, 0xBA, 0x44, 0, 4, 0, 4, 1, 0x01, 0x89, 0xC3, 0xF8]);
+        if kind == 0xBF {
+            s[14..21].copy_from_slice(&[0, 0, 1, 0xBF, 3, 0xD4, 0]);
+            s[0x400..0x407].copy_from_slice(&[0, 0, 1, 0xBF, 3, 0xFA, 1]);
+        } else {
+            // a video packet: PTS 90000, a sequence header start and a picture start
+            let body = [0x84u8, 0x80, 5, 0x21, 0, 5, 0xBF, 0x21, 0, 0, 1, 0, 0, 0, 1, 0, 0x00, 0x0F, 0xFF, 0xF8];
+            s[14..17].copy_from_slice(&[0, 0, 1]);
+            s[17] = 0xE0;
+            s[18..20].copy_from_slice(&(body.len() as u16).to_be_bytes());
+            s[20..20 + body.len()].copy_from_slice(&body);
+            let end = 20 + body.len();
+            s[end..end + 6].copy_from_slice(&[0, 0, 1, 0xBE, 0x03, 0xD8]);
+        }
+    }
+    std::fs::write(&vob, &v).unwrap();
+    let a = write_disc(&d.join("disc"), &vob, spec).unwrap();
+    let _ = std::fs::remove_dir_all(&d);
+    a.vts_ifo
 }
