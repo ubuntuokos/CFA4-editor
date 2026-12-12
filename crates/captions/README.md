@@ -88,7 +88,7 @@ CFA4 does not offer continuous padding for consumers that require a packet on ev
 
 Regression tests cover sparse output, both caption streams individually and together, drop-frame
 and non-drop timecodes, exact cue round trips, and timestamps near the tick storage limit.
-An external FFmpeg 9.0.2 decode of the two-cue regression fixture preserved text and all four
+An external FFmpeg 9.1 decode of the two-cue regression fixture preserved text and all four
 timestamps (2.002–4.004 s and 120.120–122.122 s); the combined-stream export has 29 data lines,
 down from 3,614. No media fixtures are committed.
 
