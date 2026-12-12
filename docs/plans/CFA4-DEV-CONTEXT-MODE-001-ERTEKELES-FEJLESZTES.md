@@ -231,7 +231,7 @@ Minden fázis **külön jóváhagyást** igényel (§2.10). Terv-módosítás ut
 |---|---|
 | CM0 | Kész: döntések rögzítve, átfedés jelezve a koordinátornak, a Gazda issue (#1995) és a PR #1994 leírása tartalmazza; a koordinációs naplót a gazda vezeti |
 | CM1 | Részben kész, jegyzőkönyv: CM1-JEGYZOKONYV.md (titokszűrés FAIL a donorban; hook-, hálózat-, `ctx_execute` próbák NOT_RUN) |
-| CM2, CM3 | **Kihagyva István kérésére** (a CM1 titokszűrő-hiánya miatt); a mérés a saját megvalósításon későbbre marad, a token- és minőségi állítások addig nem igazoltak |
+| CM2, CM3 | Kész a saját megvalósításon (2026-12-12, jóváhagyva): [jegyzőkönyv](CFA4-DEV-CONTEXT-MODE-001-CM2-CM3-JEGYZOKONYV.md). Token 1,8 %, kulcs-tény a válaszban 67 %, egy fetch-csel 100 %; USD és lépésszám nem mért (élő A/B külön döntés) |
 | CM4 | Lezárva István jóváhagyásával: saját megvalósítás |
 | CM5, CM6, CM7 | Kész, PR #1994 (Ready for review, nincs beolvasztva); a policy `enabled=false` |
 | Nyitott | licenc-tisztaság (PR-ben közölt nyilatkozat), `docs/licensing.md` „fejlesztői eszköz” sor (CM-L4), a policy bekapcsolása, D-CM7 |
