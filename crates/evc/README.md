@@ -26,7 +26,8 @@ GPL-3.0-or-later ([register](../../docs/licensing.md)).
 | Deblocking filter | done |
 | Reference structure from the temporal id (sub-GOPs, reference picture gap), IDR and CRA pictures, output in order count (bumping), cropping | done |
 | 4:0:0 and 4:2:0, 8 to 12 bits (equal luma and chroma depth) | done |
-| Main profile tools (binary / ternary splits, split unit coding order, ALF, DRA, adaptive MVR, affine, …), reference picture lists, several tiles or slices per picture | not in this crate (the Main profile is not in the backlog item) |
+| Main profile, done and bit-exact against xevd `src_main` (CB-17.2a–c): Main SPS / PPS / slice header, reference picture lists, POC LSB, context initialisation (`cm_init`), advanced coefficient coding (`adcc`), improved quantisation and transforms (`iqt`) | decoded |
+| Main profile, not yet ported (a stream that switches one on is refused with `Unsupported`): binary / ternary splits, split unit coding order, ATS, extended intra prediction, advanced motion vector prediction (HMVP, AMVR, MMVD, DMVR, affine), advanced deblocking, HTDF, ALF, DRA, IBC, improved delta QP, several tiles or slices per picture | not in this crate yet (CB-17.2, remaining groups) |
 | 4:2:2, 4:4:4, different luma and chroma depths | refused (`Error::Unsupported`) |
 | Damaged streams: an error, never a panic | done |
 
@@ -46,6 +47,10 @@ unit at a time, which reads the same neighbour data.
   order, `evc1` samples with an `evcC` record through the MP4 decoder factory, and an MP4 that
   ffmpeg remuxed from a raw stream (ffmpeg has no EVC decoder of its own).
 
+- `tests/xevd_main_oracle.rs`: the same for the Main tool groups above, against xevd's Main build
+  (`xevdm_app`); the streams come from xeve's Main build with its tool flags set through a test-only
+  `XEVE_TOOLS` environment patch (`scripts/ci/xeve-tools-env.patch`, applied by
+  `scripts/ci/install-evc-oracle.sh`). Skipped when the oracle binaries are missing.
 - `tests/xevd_oracle.rs`: bit-exact against xevd v0.8.0 (`xevdb_app`, Baseline build), every
   output picture in the same order. Streams encoded by xeve v0.7.1 (`xeveb_app`) from ffmpeg's
   `testsrc2` (hierarchical B GOPs of 4, 8 and 16, low delay P, intra periods, intra only, an odd
