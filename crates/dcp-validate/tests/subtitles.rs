@@ -218,3 +218,41 @@ fn profiles_without_the_rule_do_not_read_subtitles() {
     let r = NativeValidator.validate(&req, &ValidationControl::new()).unwrap();
     assert!(findings(&r).is_empty());
 }
+
+/// ISDCF-03: `DCP.RDD52.010` on the `rdd52-bv21` profile.
+fn rdd52_findings(name: &str, xml: &str, element: &str) -> Vec<(Status, String)> {
+    use cfa4_dcp_validate::rules::RDD52_TIMED_TEXT;
+    let d = dir(name);
+    let asset = format!("<{element}><Id>urn:uuid:{SUB}</Id><EditRate>24 1</EditRate><IntrinsicDuration>240</IntrinsicDuration></{element}>");
+    package(&d, true, ("sub/subs.xml", xml.as_bytes()), &[("sub/font.ttf", b"\0\x01\0\0"), ("sub/sub2.png", PNG)], &asset);
+    let req = ValidationRequest::new(&d, Profile::builtin("rdd52-bv21").unwrap());
+    let r = NativeValidator.validate(&req, &ValidationControl::new()).unwrap();
+    r.findings.iter().filter(|f| f.rule == RDD52_TIMED_TEXT).map(|f| (f.status, f.message.clone())).collect()
+}
+
+fn has(f: &[(Status, String)], status: Status, part: &str) -> bool {
+    f.iter().any(|(s, m)| *s == status && m.contains(part))
+}
+
+#[test]
+fn rdd52_timed_text_warns_about_an_early_first_subtitle_and_a_short_spot() {
+    let body = r#"<Subtitle SpotNumber="1" TimeIn="00:00:01:000" TimeOut="00:00:01:100"><Text VPosition="10">Szia</Text></Subtitle>"#;
+    let f = rdd52_findings("rdd52-text-early", &dc_subtitle(SUB, "Font1", body), "MainSubtitle");
+    assert!(has(&f, Status::Warning, "starts before 4 s"), "{f:?}");
+    assert!(has(&f, Status::Warning, "shorter than 15 frames"), "{f:?}");
+    assert!(!f.iter().any(|(s, _)| *s == Status::Fail), "{f:?}");
+}
+
+#[test]
+fn rdd52_timed_text_forbids_images_fades_overlap_and_a_fourth_line_in_closed_captions() {
+    let body = r#"<Subtitle SpotNumber="1" TimeIn="00:00:05:000" TimeOut="00:00:08:000" FadeUpTime="20"><Text VPosition="10">a</Text><Text VPosition="20">b</Text><Text VPosition="30">c</Text><Text VPosition="40">d</Text></Subtitle>
+<Subtitle SpotNumber="2" TimeIn="00:00:07:000" TimeOut="00:00:09:000"><Image>sub2.png</Image></Subtitle>"#;
+    let f = rdd52_findings("rdd52-text-closed", &dc_subtitle(SUB, "Font1", body), "MainClosedCaption");
+    assert!(has(&f, Status::Fail, "has a fade"), "{f:?}");
+    assert!(has(&f, Status::Fail, "has 4 lines"), "{f:?}");
+    assert!(has(&f, Status::Fail, "have an image") || has(&f, Status::Fail, "has an image"), "{f:?}");
+    assert!(has(&f, Status::Fail, "overlap"), "{f:?}");
+    // the same document as a main subtitle is not held to the closed caption limits
+    let f = rdd52_findings("rdd52-text-main", &dc_subtitle(SUB, "Font1", body), "MainSubtitle");
+    assert!(!f.iter().any(|(s, _)| *s == Status::Fail), "{f:?}");
+}

@@ -25,14 +25,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use cfa4_dcp::subtitle::{self, SubtitleDocument};
-use cfa4_dcp::{AssetKind, Composition, IssueKind, ReelAsset, Standard, Uuid};
+use cfa4_dcp::{AssetKind, Composition, IssueKind, Rational, ReelAsset, Standard, Uuid};
 
 use crate::integrity::{Files, asset_element, at};
 use cfa4_mxf::ByteSource;
 
 use crate::media::FileSource;
 use crate::package::{self, Resolved};
-use crate::rules::SUB_DOCUMENTS;
+use crate::rules::{RDD52_TIMED_TEXT, SUB_DOCUMENTS};
 use crate::{Finding, Location, Status, ValidationControl};
 
 const PNG: &[u8] = b"\x89PNG\r\n\x1a\n";
@@ -41,13 +41,17 @@ const PNG: &[u8] = b"\x89PNG\r\n\x1a\n";
 const HEAD: u64 = 65_536;
 
 /// The findings of one document, the same problem once with the first place and a count.
-#[derive(Default)]
 struct Tally {
+    rule: &'static str,
     order: Vec<(Status, String)>,
     seen: BTreeMap<(Status, String), (Location, usize)>,
 }
 
 impl Tally {
+    fn new(rule: &'static str) -> Tally {
+        Tally { rule, order: Vec::new(), seen: BTreeMap::new() }
+    }
+
     fn add(&mut self, status: Status, message: String, at: Location) {
         let key = (status, message);
         if let Some(e) = self.seen.get_mut(&key) {
@@ -64,7 +68,7 @@ impl Tally {
             .filter_map(|k| {
                 let (at, n) = self.seen.remove(&k)?;
                 let more = if n > 1 { format!(" ({n} subtitles)") } else { String::new() };
-                Some(Finding::new(SUB_DOCUMENTS, k.0, format!("{}{more}", k.1)).at(at))
+                Some(Finding::new(self.rule, k.0, format!("{}{more}", k.1)).at(at))
             })
             .collect()
     }
@@ -174,15 +178,23 @@ fn resource(root: &Path, res: &Resources, name: &str) -> Option<bool> {
     }
 }
 
-/// `DCP.SUB.001`; `None` when cancelled.
+/// What the subtitle pass finds: `DCP.SUB.001` and, in a profile that has it, `DCP.RDD52.010`.
+pub(crate) struct Checked {
+    pub sub: (Vec<Finding>, String),
+    pub rdd52: (Vec<Finding>, String),
+}
+
+/// `DCP.SUB.001` and, with `rdd52`, `DCP.RDD52.010`; `None` when cancelled.
 pub(crate) fn check(
     root: &Path,
     cpls: &[(String, Composition)],
     files: &Files,
     limits: cfa4_dcp::Limits,
+    rdd52: bool,
     control: &ValidationControl,
-) -> Option<(Vec<Finding>, String)> {
+) -> Option<Checked> {
     let mut out = Vec::new();
+    let mut text_out = Vec::new();
     let mut cache: BTreeMap<Uuid, Read> = BTreeMap::new();
     let mut documents = BTreeSet::new();
     let mut subtitles = 0usize;
@@ -213,18 +225,99 @@ pub(crate) fn check(
                         continue;
                     }
                 };
-                let mut t = Tally::default();
+                let mut t = Tally::new(SUB_DOCUMENTS);
                 let first = documents.insert(id);
                 if first {
                     subtitles += doc.subtitles.len();
                     document(root, path, id, doc, resources, &mut t);
+                    if rdd52 {
+                        let mut x = Tally::new(RDD52_TIMED_TEXT);
+                        rdd52_text(path, id, a.kind, a.edit_rate, doc, &mut x);
+                        text_out.extend(x.findings());
+                    }
                 }
                 reel_checks(path, c.standard, a, doc, &loc, &mut t);
                 out.extend(t.findings());
             }
         }
     }
-    Some((out, format!("{} subtitle documents with {subtitles} subtitles", documents.len())))
+    let note = format!("{} subtitle documents with {subtitles} subtitles", documents.len());
+    let text_note = format!("{} subtitle documents follow the RDD 52 timed text rules", documents.len());
+    Some(Checked { sub: (out, note), rdd52: (text_out, text_note) })
+}
+
+/// Whether `units` time code units last at least `frames` frames at the document's edit rate (the
+/// reel asset's when it has none; an Interop document has none, its units are time code ticks).
+fn at_least(doc: &SubtitleDocument, rate: Option<Rational>, units: u64, frames: u64) -> bool {
+    let tcr = u128::from(doc.time_code_rate);
+    let (num, den) = match doc.edit_rate.or(rate) {
+        Some(r) if r.num > 0 && r.den > 0 => (r.num as u128, r.den as u128),
+        _ => (24, 1),
+    };
+    u128::from(units) * num >= u128::from(frames) * den * tcr
+}
+
+/// `DCP.RDD52.010`, once per document: RDD 52 7.2 and 10.4 for every timed text, and the closed
+/// caption limits of ISDCF Doc 9 for a `ClosedCaption`.
+///
+/// Not covered yet: characters per line (the reader keeps only the number of `Text` elements),
+/// the document size limits, `ISO 8859-1` plus the note sign, and the UUID v4 of the identifiers.
+fn rdd52_text(path: &str, id: Uuid, kind: AssetKind, rate: Option<Rational>, doc: &SubtitleDocument, t: &mut Tally) {
+    let at = |element: &str, pos: Option<cfa4_dcp::Pos>| Location {
+        file: Some(path.to_string()),
+        element: Some(element.to_string()),
+        line: pos.map(|p| p.line),
+        column: pos.map(|p| p.column),
+        asset: Some(id),
+    };
+    let closed = kind == AssetKind::MainClosedCaption;
+    match doc.language.as_deref() {
+        None | Some("") => t.add(Status::Fail, format!("'{path}' has no Language (RDD 52 7.2)"), at("Language", None)),
+        Some(_) => {}
+    }
+    if doc.start_time != 0 {
+        t.add(Status::Fail, format!("'{path}' has a StartTime other than 00:00:00:00 (RDD 52 7.2)"), at("StartTime", None));
+    }
+    let tcr = u64::from(doc.time_code_rate);
+    let mut first = true;
+    let mut last_out: Option<u64> = None;
+    for s in &doc.subtitles {
+        let here = at(&s.path, Some(s.pos));
+        if first && let Some(i) = s.time_in {
+            first = false;
+            if i.saturating_sub(doc.start_time) < tcr.saturating_mul(4) {
+                t.add(Status::Warning, format!("'{path}': the first subtitle starts before 4 s (RDD 52 7.2 says it should not)"), here.clone());
+            }
+        }
+        if let (Some(i), Some(o)) = (s.time_in, s.time_out) {
+            if o > i && !at_least(doc, rate, o - i, 15) {
+                t.add(Status::Warning, format!("'{path}': a subtitle is shorter than 15 frames (RDD 52 7.2 says it should not be)"), here.clone());
+            }
+            if let Some(l) = last_out {
+                if i >= l && !at_least(doc, rate, i - l, 2) {
+                    t.add(
+                        Status::Warning,
+                        format!("'{path}': less than 2 frames between two subtitles (RDD 52 7.2 says there should be at least 2)"),
+                        here.clone(),
+                    );
+                } else if i < l && closed {
+                    t.add(Status::Fail, format!("'{path}': closed caption subtitles overlap (ISDCF Doc 9)"), here.clone());
+                }
+            }
+            last_out = Some(last_out.map_or(o, |l| l.max(o)));
+        }
+        if closed {
+            if !s.images.is_empty() {
+                t.add(Status::Fail, format!("'{path}': a closed caption has an image (ISDCF Doc 9: no PNG)"), here.clone());
+            }
+            if s.fade_up.unwrap_or(0) > 0 || s.fade_down.unwrap_or(0) > 0 {
+                t.add(Status::Fail, format!("'{path}': a closed caption has a fade (ISDCF Doc 9: no FadeUp or FadeDown)"), here.clone());
+            }
+            if s.texts > 3 {
+                t.add(Status::Fail, format!("'{path}': a closed caption has {} lines; RDD 52 10.4 allows 3", s.texts), here.clone());
+            }
+        }
+    }
 }
 
 /// The checks of the document itself, once per file.
