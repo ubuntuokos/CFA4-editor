@@ -1,6 +1,6 @@
 # CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.2)
 
-> **Állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd” (R1.2a); a **D-DS6** (legkisebb felirat 13 pt-on) a jóváhagyásban nem kapott választ, **döntésre vár**, a DS6 indulása előtt kell. Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
+> **Állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd” (R1.2a); a **D-DS6** (legkisebb felirat 13 pt-on) döntése: **10 pt** (István, 2026-12-12: „D-DS6: 10 pt”). Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
 > felvétele a projektjegyzékbe ugyanezzel a jóváhagyással történt (R1.14b). Az **1.1** (közérthető összefoglaló a terv
 > elején, és a D-DS1–D-DS5 döntések rögzítése) **jóváhagyva** – István, 2026-12-12: „jóváhagyva, véglegesítsd mehet”. A D-DS1–D-DS5 döntéseket István 2026-12-12-én
 > meghozta: „1a, 2a, 3a, 4a, 5a” (mind a javaslat szerint, §6).
@@ -41,9 +41,9 @@ a funkciók.
 | D-DS3 | Ha egy mai színpár nehezen olvasható, **javítsuk** (a mai kinézet is változik), vagy csak az „akadálymentes kontraszt” kapcsolót tegyük jobbá? | **a kapcsolót javítjuk**, a mai témák maradnak |
 | D-DS4 | Kell-e a színeket **más programnak** (pl. Figma) kiadni? | **most nem** |
 | D-DS5 | Kell-e **„kényelmes”** változat (nagyobb gombok, érintőképernyő)? | ~~most nem~~ **megváltozott (2026-12-12, István, a 50 colos monitor miatt):** nem külön változat, hanem **„Felület mérete” beállítás** (DS6): alapbetűméret 7–24 pt. A „kényelmes” téma külön nem készül. |
-| D-DS6 | Mekkora legyen a **legkisebb betűméret az alapértéken (13 pt)**? Ma 7–9 pt-os feliratok is vannak (mérők, idővonal). | **10 pt** (a 7–9 pt-os feliratok 10 pt-ra emelkednek; ez látható változás a mai témákban is). Az alapbetűméret csökkentésekor semmilyen felirat nem lesz 7 pt-nál kisebb. *Döntésre vár.* |
+| D-DS6 | Mekkora legyen a **legkisebb betűméret az alapértéken (13 pt)**? Ma 7–9 pt-os feliratok is vannak (mérők, idővonal). | **10 pt** (a 7–9 pt-os feliratok 10 pt-ra emelkednek; ez látható változás a mai témákban is). Az alapbetűméret csökkentésekor semmilyen felirat nem lesz 7 pt-nál kisebb. **Döntés: 10 pt** (István, 2026-12-12). |
 
-A D-DS1–D-DS4 döntések megvannak. A D-DS5 megváltozott (DS6), a D-DS6 (legkisebb betűméret) **döntésre vár**; a DS2–DS5 sorrendje a beolvasztásokon múlik (§9.1).
+A D-DS1–D-DS4 döntések megvannak. A D-DS5 megváltozott (DS6), a D-DS6 (legkisebb betűméret) döntése: **10 pt**; a DS2–DS5 sorrendje a beolvasztásokon múlik (§9.1).
 
 A terv további része a fejlesztőknek szól.
 
@@ -151,7 +151,7 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 | **D-DS3** | Ha a kontrasztteszt a mai témákban hibás párt talál (pl. `text_faint` a `panel_bg`-n), javítsuk-e (látható változás a paritástémákban), vagy csak dokumentáljuk, és a javítást az „akadálymentes kontraszt” kapcsolóra bízzuk? | Dokumentálni + az akadálymentes kontraszt réteget javítani; a paritástémák értéke nem változik. | **(a)** – dokumentálni + az akadálymentes kontraszt réteget javítani |
 | **D-DS4** | Kell-e gépi export (`design-tokens.json`) más eszközöknek (pl. Figma, dokumentáció)? | Most nem; csak ha konkrét felhasználó van. | **(a)** – most nem |
 | **D-DS5** | Legyen-e „kényelmes” sűrűségű változat (nagyobb vezérlők, érintőképernyő/HiDPI)? | Most nem; a tokenrendszer lehetővé teszi később. | ~~(a) most nem~~ **módosítva (1.2, István: „a felület mérete az inkább valós”):** „Felület mérete” beállítás, alapbetűméret 7–24 pt (DS6) |
-| **D-DS6** | Legkisebb betűméret az alapértéken, 13 pt-on (ma 7–9 pt-os feliratok is vannak). | 10 pt; a 7–9 pt-os feliratok emelkednek (a DS3 köteg-PR-jaiban listázva). | *döntésre vár* |
+| **D-DS6** | Legkisebb betűméret az alapértéken, 13 pt-on (ma 7–9 pt-os feliratok is vannak). | 10 pt; a 7–9 pt-os feliratok emelkednek (a DS3 köteg-PR-jaiban listázva). | **(a) 10 pt** (István, 2026-12-12) |
 
 ## 7. Ütközések, függőségek
 
@@ -183,7 +183,7 @@ Az 1.0 jóváhagyása a D-DS1–D-DS5 kérdésekre még nem adott választ; ezé
 | DS2, DS3 | DS1 beolvasztása (coordination §2.1: nyitott PR-ra nem építünk) | vár |
 | DS4 | DS3 (a kontraszthibák kezelése: D-DS3 = (a)) | vár |
 | DS5 | DS2 (a QSS a tokenekből); D-DS1 = (a), D-DS2 = (a) | vár |
-| DS6 | DS3 (a panelek tokenekből méreteznek); D-DS6 | vár |
+| DS6 | DS3 (a panelek tokenekből méreteznek); D-DS6 = 10 pt | vár |
 
 ### 9.2 DS0 – a leltár eredménye
 
@@ -218,3 +218,4 @@ javasolt token.
 | 2026-12-12 | 1.1 | „Röviden, a tulajdonosnak” fejezet a terv elején: közérthető összefoglaló, mit és mikor látni a képernyőn, a D-DS1–D-DS5 kérdések egyszerűen. Tartalmi változás nincs. A D-DS1–D-DS5 döntések rögzítése (István: „1a, 2a, 3a, 4a, 5a”): §6 új oszlop, §9.1; §7: az R1.11 ellenőrzésének eredménye (67 nyitott PR). Jóváhagyva: „jóváhagyva, véglegesítsd mehet”. |
 | 2026-12-12 | 1.2 | Betűméret-egységek javítása (a kódban jórészt pont, nem px; §2, §3); D-DS5 módosítva: „Felület mérete” beállítás (István: „a felület mérete az inkább valós”; tartomány: 7–24 pt, mert 50 és 65 colos monitorokon használják, programonként állítva) → új DS6 szakasz (§4), becslés frissítve; új D-DS6 (legkisebb betűméret, döntésre vár); §5 sűrűség, §9.1 DS6 sor. |
 | 2026-12-12 | 1.2 (jóváhagyás) | Tulajdonosi jóváhagyás: „jóváhagyom véglegesítsd”. Az alapbetűméret tartománya 7–24 pt (István: 50 és 65 colos monitorokon használják, programonként állítva). A D-DS6 nyitott marad. |
+| 2026-12-12 | 1.2 (D-DS6) | A D-DS6 döntés rögzítése: legkisebb felirat az alapértéken (13 pt) **10 pt** (István: „D-DS6: 10 pt”); a 7–9 pt-os feliratok 10 pt-ra emelkednek (a DS3 köteg-PR-jaiban listázva); az alapbetűméret csökkentésekor sem lesz felirat 7 pt alatt. Más változás nincs. |
