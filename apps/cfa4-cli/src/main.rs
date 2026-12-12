@@ -99,7 +99,8 @@ SUBCOMMANDS
   import <file>...              import media into the project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
-         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N] [--queue] [--allow-offline]
+         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N]
+         [--hls-audio Name:lang:A3,A4] [--hls-audio-language l] [--no-hls-subtitles] [--queue] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -111,7 +112,10 @@ SUBCOMMANDS
                                 next to an HLS export; --hls-ladder writes several picture renditions
                                 (auto: 1080p, 720p, 480p, 360p, or a list of heights; taller ones than the
                                 sequence are left out); --segment-seconds N sets the HLS segment
-                                length in seconds (1-30, default 6); --queue adds to the export queue and runs it
+                                length in seconds (1-30, default 6); --hls-audio adds alternative
+                                sounds (name, language and the audio tracks mixed into it; several
+                                separated by `;`), --hls-audio-language is the main mix's language,
+                                --no-hls-subtitles leaves the caption tracks out; --queue adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
@@ -750,6 +754,27 @@ async fn cli() {
             if let Some(v) = a.opt("--segment-seconds") {
                 let n: u32 = v.parse().unwrap_or_else(|_| usage(format!("--segment-seconds: whole seconds, 1 to 30, not {v:?}")));
                 p["hlsSegmentSeconds"] = json!(n);
+            }
+            if let Some(v) = a.opt("--hls-audio") {
+                // Name:language:A3,A4 (language may be empty); several renditions are separated by `;`
+                let list: Vec<serde_json::Value> = v
+                    .split(';')
+                    .filter(|r| !r.trim().is_empty())
+                    .map(|r| {
+                        let mut f = r.splitn(3, ':');
+                        let (name, language, tracks) = (f.next().unwrap_or_default(), f.next(), f.next());
+                        let Some(tracks) = tracks else { usage(format!("--hls-audio: Name:language:A3,A4, not {r:?}")) };
+                        let tracks: Vec<&str> = tracks.split(',').map(str::trim).filter(|t| !t.is_empty()).collect();
+                        json!({"name": name.trim(), "language": language.unwrap_or_default().trim(), "tracks": tracks})
+                    })
+                    .collect();
+                p["hlsAudioRenditions"] = json!(list);
+            }
+            if let Some(v) = a.opt("--hls-audio-language") {
+                p["hlsAudioLanguage"] = json!(v);
+            }
+            if a.flag("--no-hls-subtitles") {
+                p["hlsSubtitles"] = json!(false);
             }
             if let Some(v) = a.opt("--gpu-rendering") {
                 p["gpuRendering"] = json!(v); // off | auto (validated by the export command)

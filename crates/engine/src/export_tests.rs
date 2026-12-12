@@ -1585,6 +1585,30 @@ fn hls_ladder_is_a_parameter() {
     assert_eq!(r["settings"]["hlsLadder"].as_array().map(Vec::len), Some(4));
 }
 
+#[test]
+fn hls_alternative_sounds_and_subtitles_are_parameters() {
+    let mut s = demo();
+    let id = s.active_sequence().unwrap().audio_tracks[0].id;
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([]));
+    assert_eq!(r["settings"]["hlsSubtitles"], true);
+    let r = s
+        .execute("export.resolve", json!({"format":"hls", "hlsAudioLanguage":"hu", "hlsSubtitles":false, "hlsAudioRenditions":[{"name":"Commentary","language":"en","tracks":["A1"]}]}))
+        .unwrap();
+    assert_eq!(r["settings"]["hlsAudioLanguage"], "hu");
+    assert_eq!(r["settings"]["hlsSubtitles"], false);
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([{"name":"Commentary","language":"en","tracks":[id.0],"default":false}]));
+    // a track by id, and cleared again
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":[{"name":"Dub","tracks":[id.0],"default":true}]})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"][0]["default"], true);
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":null})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([]));
+    // an unknown track, a missing name or tracks, and the wrong type are refused
+    for bad in [json!([{"name":"X","tracks":["A99"]}]), json!([{"tracks":["A1"]}]), json!([{"name":"X"}]), json!("A1")] {
+        assert!(s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":bad})).is_err());
+    }
+}
+
 /// #1004: MXF OP1a with `mxfAncCaptions` carries the caption track as ST 436-1 ANC data (one CDP
 /// per frame on VANC line 9): our reader gives the cues back, ffprobe sees the data stream next
 /// to the picture, the other ST 334-2 rates (#1065) work too, and other rates, OP-Atom and D-10 are

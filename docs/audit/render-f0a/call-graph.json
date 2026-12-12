@@ -9829,6 +9829,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "HlsAudioRendition",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "HlsRung",
    "to": "cfa4-export"
   },
