@@ -120,6 +120,7 @@ fájlok listája bővül.
 | `CFA4-MXF-ST429-SZABVANYOK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-NVDEC-CUARRAY-001` | [CFA4-NVDEC-CUARRAY-001.md](CFA4-NVDEC-CUARRAY-001.md) | nincs megadva | – |
 | `CFA4-NVENC-131` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-NYILT-TITKOSITAS-001` | [CFA4-NYILT-TITKOSITAS-001.md](CFA4-NYILT-TITKOSITAS-001.md) | fut | 2026-12-12 |
 | `CFA4-OPEN-EDITORS-PARITY-001` | [CFA4-OPEN-EDITORS-PARITY-001.md](CFA4-OPEN-EDITORS-PARITY-001.md) | nincs megadva | – |
 | `CFA4-OPENUSD-3D-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-OPENUSD-3D-EXPORT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
