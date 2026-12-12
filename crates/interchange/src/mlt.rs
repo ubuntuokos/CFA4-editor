@@ -30,6 +30,7 @@ use cfa4_time::{FrameRate, Tick};
 use roxmltree::Node;
 
 mod params;
+mod shotcut;
 
 use crate::common::{Builder, MediaSpec, file_name, resolve_path, settings_for, transition_effect};
 use crate::xml::{child, children, elements, parse, text};
@@ -132,6 +133,9 @@ struct Imp<'a, 'd, 'r> {
     placed: Vec<Placed>,
     /// The clip transitions (mix entries) met while laying out a Shotcut playlist (SC-5.2).
     pending: Vec<PendingMix<'a, 'd>>,
+    /// Frames added to the key positions of the filter being read: Shotcut counts them from the
+    /// filter's `in`, CFA4 from the start of the clip (SC-5.3). 0 for Kdenlive.
+    key_shift: i64,
     /// Width and height of the sequence being read, in pixels.
     dim: (f64, f64),
 }
@@ -219,6 +223,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         cur_track: String::new(),
         placed: Vec::new(),
         pending: Vec::new(),
+        key_shift: 0,
         dim: (f64::from(width), f64::from(height)),
     };
     imp.report.info(match dialect {
@@ -732,8 +737,22 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
     /// The effects of a clip: Kdenlive's Volume is mapped ([`Self::volume`]), the others through the
     /// KDN-20 table ([`Self::table_effect`]); what neither maps is reported.
     fn effects(&mut self, entry: Node<'a, 'd>, prod: Node<'a, 'd>, kind: TrackKind, ti: &mut TrackItem) {
-        for f in children(entry, "filter").chain(children(prod, "filter")) {
-            if prop(f, "disable") == Some("1") || prop(f, "internal_added").is_some() {
+        let first = self.frames_attr(entry, "in").unwrap_or(0).max(0);
+        for (on_entry, f) in children(entry, "filter").map(|f| (true, f)).chain(children(prod, "filter").map(|f| (false, f))) {
+            if prop(f, "internal_added").is_some() {
+                continue;
+            }
+            let disabled = prop(f, "disable") == Some("1");
+            if self.dialect == Dialect::Shotcut {
+                // Shotcut counts key positions from the filter's `in`; a filter of the producer starts
+                // at the producer's frame `in`, the clip at `first`
+                self.key_shift = if on_entry { 0 } else { self.frames_attr(f, "in").unwrap_or(first).saturating_sub(first) };
+                let done = self.shotcut_filter(f, kind, ti, disabled);
+                self.key_shift = 0;
+                if done {
+                    continue;
+                }
+            } else if disabled {
                 continue;
             }
             let service = prop(f, "kdenlive_id").or_else(|| prop(f, "shotcut:filter")).or_else(|| prop(f, "mlt_service")).unwrap_or("?");
@@ -743,7 +762,13 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 continue;
             }
             let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
-            self.report.unsupported_at(at, format!("the effect {service:?} is not imported yet"));
+            if self.dialect == Dialect::Shotcut {
+                let service = prop(f, "mlt_service").unwrap_or("?");
+                let named = prop(f, "shotcut:filter").map_or_else(|| format!("{service:?}"), |n| format!("{n:?} ({service})"));
+                self.report.unsupported_at(at, format!("the filter {named} has no CFA4 equivalent yet and was not imported"));
+            } else {
+                self.report.unsupported_at(at, format!("the effect {service:?} is not imported yet"));
+            }
         }
     }
 
@@ -794,7 +819,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         let mut param = Param::new(ParamValue::Float(first));
         if keys.len() > 1 {
             for (frame, v, interp) in &keys {
-                let mut kf = Keyframe::new(self.rate.tick_of(*frame), ParamValue::Float(clamp(*v)));
+                let mut kf = Keyframe::new(self.rate.tick_of(frame.saturating_add(self.key_shift)), ParamValue::Float(clamp(*v)));
                 kf.interp = *interp;
                 param.keyframes.push(kf);
             }
@@ -1039,6 +1064,7 @@ mod tests {
             cur_track: String::new(),
             placed: Vec::new(),
             pending: Vec::new(),
+            key_shift: 0,
             dim: (1920.0, 1080.0),
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));

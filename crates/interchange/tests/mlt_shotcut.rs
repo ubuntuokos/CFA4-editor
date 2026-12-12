@@ -90,7 +90,8 @@ fn timeline_keeps_blanks_trims_and_speed_frame_exact() {
 #[test]
 fn unmapped_filters_are_named_with_their_place_and_the_disabled_one_is_skipped() {
     let (_, rep) = load("timeline-shotcut-style.mlt");
-    assert!(rep.mentions("fadeInBrightness"), "{rep}");
+    // the fade is mapped (SC-5.3); the unknown filter is named and nothing similar stands in for it
+    assert!(!rep.mentions("fadeInBrightness"), "{rep}");
     assert!(rep.mentions("unsupportedTest"), "{rep}");
     // the disabled volume filter never reaches the report
     assert!(!rep.mentions("volume"), "{rep}");
@@ -242,4 +243,106 @@ fn report_entries_with_different_places_stay_apart_and_without_place_merge() {
     assert_eq!(r.entries.len(), 3);
     assert_eq!(r.entries.iter().map(|e| e.count).collect::<Vec<_>>(), vec![2, 1, 2]);
     assert!(r.to_string().contains("[track 1]"));
+}
+
+fn filtered(chain_filters: &str, entry: &str) -> (Imported, Report) {
+    // a clip on V1 with the filters inside its chain, as Shotcut writes them
+    let extra = format!(
+        r#"<chain id="f0" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">a.mp4</property>{chain_filters}</chain>"#
+    );
+    let pl = format!(r#"<playlist id="playlist0"><property name="shotcut:video">1</property><property name="shotcut:name">V1</property>{entry}</playlist>"#);
+    open(doc(&pl, r#"<track producer="playlist0"/>"#, &extra).as_bytes())
+}
+
+fn param_keys(t: &Track, effect: &str, param: &str, fps: i64) -> Vec<(i64, f64)> {
+    let p = t.items[0].effect(effect).and_then(|e| e.params.get(param)).expect("param");
+    let r = FrameRate::new(fps, 1);
+    p.keyframes
+        .iter()
+        .map(|k| {
+            (
+                r.frame_at(k.time),
+                match k.value {
+                    cfa4_project::ParamValue::Float(v) => v,
+                    _ => f64::NAN,
+                },
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn fade_in_and_out_become_opacity_keys_counted_from_the_clip_start() {
+    // the clip plays source frames 20..59; the fade filters start at the clip's first frame (`in` 20)
+    let fi = r#"<filter in="20" out="59"><property name="mlt_service">brightness</property><property name="shotcut:filter">fadeInBrightness</property><property name="alpha">1</property><property name="level">0=0;11=1</property></filter>"#;
+    let fo = r#"<filter in="20" out="59"><property name="mlt_service">movit.opacity</property><property name="shotcut:filter">fadeOutMovit</property><property name="opacity">28=1;39=0</property></filter>"#;
+    let (imp, rep) = filtered(&format!("{fi}{fo}"), r#"<entry producer="f0" in="20" out="59"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    // a fade in and a fade out on one clip join into one curve
+    assert_eq!(param_keys(t, "opacity", "opacity", 25), vec![(0, 0.0), (11, 100.0), (28, 100.0), (39, 0.0)], "{rep}");
+    assert!(!rep.mentions("overlapping"), "{rep}");
+    let (imp, rep) = filtered(fi, r#"<entry producer="f0" in="20" out="59"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    assert_eq!(param_keys(t, "opacity", "opacity", 25), vec![(0, 0.0), (11, 100.0)], "{rep}");
+    assert!(rep.mentions("fades to black"), "{rep}");
+}
+
+#[test]
+fn filter_keys_follow_the_filter_in_not_the_producer() {
+    // the filter starts 5 frames after the clip's first frame
+    let f = r#"<filter in="25" out="59"><property name="mlt_service">brightness</property><property name="shotcut:filter">fadeInBrightness</property><property name="level">0=0;9=1</property></filter>"#;
+    let (imp, rep) = filtered(f, r#"<entry producer="f0" in="20" out="59"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    assert_eq!(param_keys(t, "opacity", "opacity", 25), vec![(5, 0.0), (14, 100.0)], "{rep}");
+}
+
+#[test]
+fn brightness_crop_invert_and_saturation_are_mapped_and_unknown_filters_named() {
+    let fs = r#"<filter><property name="mlt_service">brightness</property><property name="shotcut:filter">brightnessOpacity</property><property name="level">1.5</property></filter>
+<filter><property name="mlt_service">crop</property><property name="left">32</property><property name="right">0</property><property name="top">0</property><property name="bottom">18</property></filter>
+<filter><property name="mlt_service">invert</property><property name="shotcut:filter">invert</property></filter>
+<filter><property name="mlt_service">avfilter.hue</property><property name="shotcut:filter">hue_lightness_saturation</property><property name="av.h">0</property><property name="av.b">0</property><property name="av.s">0.5</property></filter>
+<filter><property name="mlt_service">avfilter.hue</property><property name="shotcut:filter">hue_lightness_saturation</property><property name="av.h">30</property><property name="av.s">1</property></filter>
+<filter><property name="mlt_service">lift_gamma_gain</property><property name="shotcut:filter">contrast</property></filter>"#;
+    let (imp, rep) = filtered(fs, r#"<entry producer="f0" in="0" out="39"/>"#);
+    let item = &seq(&imp).video_tracks[0].items[0];
+    for id in ["brightness_contrast", "crop", "invert", "proc_amp"] {
+        assert!(item.effect(id).is_some(), "{id}: {rep}");
+    }
+    // 320x180 frame: 32 px = 10 %, 18 px = 10 %
+    let crop = item.effect("crop").expect("crop");
+    assert_eq!(crop.params.get("left").map(|p| p.value.clone()), Some(cfa4_project::ParamValue::Float(10.0)));
+    assert!(rep.mentions("\"contrast\""), "{rep}");
+    assert!(rep.mentions("hue_lightness_saturation"), "{rep}");
+}
+
+#[test]
+fn disabled_filters_come_in_disabled_or_are_reported() {
+    let fs = r#"<filter disable="1"><property name="mlt_service">invert</property></filter>
+<filter disable="1"><property name="mlt_service">brightness</property><property name="shotcut:filter">fadeInBrightness</property><property name="level">0=0;9=1</property></filter>"#;
+    let (imp, rep) = filtered(fs, r#"<entry producer="f0" in="0" out="39"/>"#);
+    let item = &seq(&imp).video_tracks[0].items[0];
+    assert!(item.effect("invert").is_some_and(|e| !e.enabled), "{rep}");
+    // Opacity is a built-in property: the disabled fade must not change the picture
+    assert!(item.effect("opacity").is_none_or(|e| e.params.get("opacity").is_none_or(|p| p.keyframes.is_empty())), "{rep}");
+    assert!(rep.mentions("disabled filter"), "{rep}");
+}
+
+#[test]
+fn volume_filters_become_volume_level_keys_on_audio_tracks() {
+    let pl = r#"<playlist id="playlist0"><property name="shotcut:audio">1</property><property name="shotcut:name">A1</property><entry producer="f0" in="0" out="39"/></playlist>"#;
+    let f = r#"<filter><property name="mlt_service">volume</property><property name="shotcut:filter">fadeInVolume</property><property name="level">0=-60;9=0</property></filter>"#;
+    let extra =
+        format!(r#"<chain id="f0" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">a.mp4</property>{f}</chain>"#);
+    let (imp, rep) = open(doc(pl, r#"<track producer="playlist0" hide="video"/>"#, &extra).as_bytes());
+    let t = &seq(&imp).audio_tracks[0];
+    assert_eq!(param_keys(t, "volume", "level", 25), vec![(0, -60.0), (9, 0.0)], "{rep}");
+    // with a fade out as well, both fades stay
+    let fo = r#"<filter><property name="mlt_service">volume</property><property name="shotcut:filter">fadeOutVolume</property><property name="level">30=0;39=-60</property></filter>"#;
+    let extra = format!(
+        r#"<chain id="f0" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">a.mp4</property>{f}{fo}</chain>"#
+    );
+    let (imp, rep) = open(doc(pl, r#"<track producer="playlist0" hide="video"/>"#, &extra).as_bytes());
+    let t = &seq(&imp).audio_tracks[0];
+    assert_eq!(param_keys(t, "volume", "level", 25), vec![(0, -60.0), (9, 0.0), (30, 0.0), (39, -60.0)], "{rep}");
 }
