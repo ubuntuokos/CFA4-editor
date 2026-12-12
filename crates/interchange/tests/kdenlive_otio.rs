@@ -33,8 +33,8 @@ fn track<'a>(s: &'a Sequence, kind: TrackKind, name: &str) -> &'a Track {
     tracks.iter().find(|t| t.name == name).unwrap_or_else(|| panic!("no {kind:?} track {name}: {:?}", tracks.iter().map(|t| &t.name).collect::<Vec<_>>()))
 }
 
-fn non_empty(tracks: &[Track]) -> Vec<&Track> {
-    tracks.iter().filter(|t| !t.items.is_empty()).collect()
+fn non_empty(tracks: &[cfa4_project::Shared<Track>]) -> Vec<&Track> {
+    tracks.iter().map(|t| &**t).filter(|t| !t.items.is_empty()).collect()
 }
 
 #[test]

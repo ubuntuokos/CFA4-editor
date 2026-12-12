@@ -442,7 +442,7 @@ fn copy_paste_duplicates_a_graphic_clip() {
     s.execute("playhead.set", json!({"seconds": 620})).unwrap();
     s.execute("edit.paste", json!({})).unwrap();
     let q = s.active_sequence().unwrap();
-    let pasted: Vec<&TrackItem> = q.all_tracks().flat_map(|t| t.items.iter()).filter(|i| i.id != c && i.item == item(&s, c).item).collect();
+    let pasted: Vec<&TrackItem> = q.all_tracks().flat_map(|t| t.items.iter().map(|i| &**i)).filter(|i| i.id != c && i.item == item(&s, c).item).collect();
     assert_eq!(pasted.len(), 1, "one copy");
     assert!((pasted[0].start.seconds() - 620.0).abs() < 0.05, "at the playhead: {:?}", pasted[0].start);
     assert_eq!(texts(&s, pasted[0].id), vec!["Lyric".to_string()]);

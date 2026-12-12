@@ -310,9 +310,9 @@ pub fn big_sequence(s: &mut Session, item: ItemId, name: &str, seed: u64) -> (It
             }
             let q = p.sequence_mut(seq).expect("seq");
             if t < 12 {
-                q.video_tracks[t].items = items;
+                q.video_tracks[t].items = items.into_iter().map(Into::into).collect();
             } else {
-                q.audio_tracks[t - 12].items = items;
+                q.audio_tracks[t - 12].items = items.into_iter().map(Into::into).collect();
             }
         }
         st.active_sequence = Some(seq);
@@ -491,7 +491,7 @@ pub fn export(o: &Opts) -> Vec<Value> {
                 let it = p
                     .make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.snap(Tick::from_seconds_f64(secs))), rate)
                     .expect("audio item");
-                p.sequence_mut(seq).expect("seq").audio_tracks[0].items.push(it);
+                p.sequence_mut(seq).expect("seq").audio_tracks[0].items.push(it.into());
                 Ok(())
             })
             .expect("audio");

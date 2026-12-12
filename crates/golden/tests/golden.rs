@@ -94,7 +94,7 @@ impl Builder {
         ti.scale_to_frame = true;
         let id = ti.id;
         let s = self.p.sequence_mut(self.seq).unwrap();
-        s.video_tracks[track].items.push(ti);
+        s.video_tracks[track].items.push(ti.into());
         s.video_tracks[track].sort();
         id
     }

@@ -81,7 +81,7 @@ fn project(src: (u32, u32), src_par: (u32, u32), seq: (u32, u32), seq_par: (u32,
         resolve_auto_points(e, seq, src);
     }
     ti.scale_to_frame = scale_to_frame;
-    p.sequence_mut(sid).unwrap().video_tracks[0].items.push(ti);
+    p.sequence_mut(sid).unwrap().video_tracks[0].items.push(ti.into());
     let mut map = SourceMap::default();
     map.0.insert(item, Arc::new(source) as SharedSource);
     (p, sid, item, map)

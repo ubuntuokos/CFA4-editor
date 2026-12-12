@@ -73,7 +73,7 @@ fn media_dur(_: ItemId) -> Option<Tick> {
 
 fn whole() -> Sequence {
     let mut q = seq();
-    q.audio_tracks[0].items.push(clip(100, 0.0, 10.0, 0.0));
+    q.audio_tracks[0].items.push(clip(100, 0.0, 10.0, 0.0).into());
     q
 }
 
@@ -81,7 +81,7 @@ fn whole() -> Sequence {
 fn words_map_through_the_clip() {
     let mut q = seq();
     // media 3.5 s – 6.5 s at timeline 2 s
-    q.audio_tracks[0].items.push(clip(100, 2.0, 3.0, 3.5));
+    q.audio_tracks[0].items.push(clip(100, 2.0, 3.0, 3.5).into());
     let w = sequence_words(&q, &transcripts());
     assert_eq!(texts(&w), ["Um,", "today", "we", "talk", "about", "rivers."]);
     assert_eq!(w[0].start, s(2.2));
@@ -96,7 +96,7 @@ fn words_map_through_the_clip() {
 fn a_cut_word_is_kept_by_its_midpoint_and_clamped() {
     let mut q = seq();
     // cut inside "show." (1.20–1.70, midpoint 1.45): the clip starts at media 1.4
-    q.audio_tracks[0].items.push(clip(100, 0.0, 1.0, 1.4));
+    q.audio_tracks[0].items.push(clip(100, 0.0, 1.0, 1.4).into());
     let w = sequence_words(&q, &transcripts());
     assert_eq!(texts(&w), ["show."]);
     assert_eq!(w[0].start, Tick::ZERO);
@@ -108,7 +108,7 @@ fn speed_scales_word_times() {
     let mut q = seq();
     let mut c = clip(100, 0.0, 5.0, 0.0);
     c.speed = 2.0;
-    q.audio_tracks[0].items.push(c);
+    q.audio_tracks[0].items.push(c.into());
     let w = sequence_words(&q, &transcripts());
     assert_eq!(w.len(), 20);
     assert_eq!((w[3].start, w[3].end), (s(0.6), s(0.85)));
@@ -117,7 +117,7 @@ fn speed_scales_word_times() {
 #[test]
 fn duplicate_tracks_read_once_and_disabled_or_reversed_clips_are_silent() {
     let mut q = whole();
-    q.audio_tracks[1].items.push(clip(101, 0.0, 10.0, 0.0));
+    q.audio_tracks[1].items.push(clip(101, 0.0, 10.0, 0.0).into());
     let w = sequence_words(&q, &transcripts());
     assert_eq!(w.len(), 20);
     assert!(w.iter().all(|x| x.track == 0));
@@ -133,8 +133,8 @@ fn duplicate_tracks_read_once_and_disabled_or_reversed_clips_are_silent() {
 fn two_clips_of_the_same_media_repeat_words_in_edit_order() {
     let mut q = seq();
     // "rivers." twice: media 5.3–5.9 at 0 s and again at 1 s
-    q.audio_tracks[0].items.push(clip(100, 0.0, 1.0, 5.2));
-    q.audio_tracks[0].items.push(clip(101, 1.0, 1.0, 5.2));
+    q.audio_tracks[0].items.push(clip(100, 0.0, 1.0, 5.2).into());
+    q.audio_tracks[0].items.push(clip(101, 1.0, 1.0, 5.2).into());
     let w = sequence_words(&q, &transcripts());
     assert_eq!(texts(&w), ["rivers.", "rivers."]);
     assert_eq!(w[1].start, s(1.1));
