@@ -16,7 +16,8 @@
 //! - [`register`]: makes FFmpeg the engine's first fallback backend (`cfa4_media::fallback`),
 //!   before GStreamer; [`set_enabled`] switches it off and on at run time (Settings ▸ Media
 //!   Backends).
-//! - [`route_backend`]: the `ffmpeg` backend of the compute router (`cfa4-route`, ADR 0004).
+//! - [`route_backend`]: the `ffmpeg` backend of the compute router (`cfa4-route`, ADR 0004);
+//!   [`amf_route_backend`]: its `ffmpeg-amf` route, AMD AMF hardware decoding ([`amf`]).
 //! - [`FfmpegCrossCheck`]: FFmpeg as Media QC's second opinion (`cfa4_qc::crosscheck`); [`register`]
 //!   hands it to QC together with the media fallback, the router names the work `qc.crosscheck`.
 //!
@@ -34,6 +35,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use cfa4_time::Tick;
 use serde::Serialize;
 
+pub mod amf;
 #[cfg(feature = "ffmpeg")]
 mod backend;
 mod crosscheck;
@@ -43,7 +45,7 @@ mod rw2;
 mod source;
 
 pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
-pub use route::{ROUTE_ID, route_backend};
+pub use route::{ROUTE_ID, amf_route_backend, route_backend};
 
 /// Errors of the FFmpeg backend. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -230,6 +232,7 @@ pub fn report() -> cfa4_media::BackendReport {
             r.license = Some(status.license);
             r.location = status.prefix;
             r.capabilities = status.hwaccels.iter().map(|h| format!("hwaccel: {h}")).collect();
+            r.capabilities.push(amf::status().summary());
             r.restricted =
                 status.restricted.into_iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder, purpose: x.purpose, available: x.available }).collect();
         }
