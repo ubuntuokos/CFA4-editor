@@ -24,8 +24,7 @@ const FPS: i64 = 25;
 /// An oracle-made clip of `codec` (8-bit 4:2:0), or `None` after a skip.
 fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
     let ff = cfa4_testkit::oracle::ffmpeg_or_skip("cfa4-ffmpeg AMF fixture")?;
-    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("cfa4-ffmpeg-amf");
-    std::fs::create_dir_all(&dir).ok()?;
+    let dir = cfa4_testkit::fixtures_dir("ffmpeg/amf");
     let path = dir.join(name);
     if path.exists() {
         return Some(path);
@@ -83,9 +82,9 @@ fn amf_pictures_equal_the_software_pictures() {
         let after = cfa4_codecs::hw::hw_stats();
         assert_eq!((after.declined, after.sessions), (before.declined, before.sessions), "{name}: Hardware decoding Off: no AMF attempt");
 
-        // with Hardware decoding Auto (and the attempt forced where AMF is not ready)
+        // with Hardware decoding Auto, the attempt forced: independent of the user's routing table
         cfa4_codecs::hw::set_hardware_decoding(true);
-        cfa4_ffmpeg::amf::force_attempt(!status.ready());
+        cfa4_ffmpeg::amf::force_attempt(true);
         let before = cfa4_codecs::hw::hw_stats();
         let tried = frames(&path);
         let after = cfa4_codecs::hw::hw_stats();
@@ -94,6 +93,7 @@ fn amf_pictures_equal_the_software_pictures() {
         if opened {
             // this clip's AMF decoder started (an AMD machine): its pictures were counted
             assert!(after.frames > before.frames, "{name}: AMF pictures are counted");
+            assert_eq!(after.fallbacks, before.fallbacks, "{name}: the AMF decoder made every picture (no fallback to software)");
         } else {
             assert!(after.declined > before.declined, "{name}: the AMF attempt is counted");
             assert!(!status.ready() || !status.decoders.contains(&decoder), "{name}: AMF is ready but {decoder} did not start");

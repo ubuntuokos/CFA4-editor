@@ -90,7 +90,13 @@ pub fn status() -> AmfStatus {
 #[cfg(feature = "ffmpeg")]
 fn probe() -> AmfStatus {
     let decoders: Vec<&'static str> = DECODERS.iter().map(|(_, d)| *d).filter(|d| crate::backend::has_decoder(d)).collect();
-    let starts = || crate::guarded(|| crate::backend::open_decoder("h264_amf").map_err(crate::Error::Media)).map_err(|e| e.to_string());
+    // the start check opens one decoder the build has (not always h264_amf: a build may lack it);
+    // a codec whose own AMF decoder then fails to start falls back to software per source
+    let first = decoders.first().copied();
+    let starts = move || match first {
+        Some(d) => crate::guarded(|| crate::backend::open_decoder(d).map_err(crate::Error::Media)).map_err(|e| e.to_string()),
+        None => Err("no AMF decoder in this build".to_string()),
+    };
     let status = judge(decoders, amd_gpu(), starts);
     log::info!("{}", status.summary());
     status
@@ -164,7 +170,9 @@ pub(crate) fn decoder_to_try(codec: &str) -> Option<&'static str> {
     }
     // the routing table decides whether AMF comes before FFmpeg's software decoders (ADR 0004)
     let routed = routing_table().is_some_and(|t| decode_routed_in(t, codec));
-    (routed && status().ready()).then_some(decoder)
+    // only a decoder this build has: a missing one keeps its codec in software, not the others
+    let status = status();
+    (routed && status.ready() && status.decoders.contains(&decoder)).then_some(decoder)
 }
 
 #[cfg(test)]
