@@ -24,6 +24,7 @@ pub mod color;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
+mod copy_commands;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -1635,6 +1636,8 @@ mod clip_ops_tests;
 mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
+#[cfg(test)]
+mod copy_commands_tests;
 #[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]

@@ -219,6 +219,7 @@ graph LR
 | `cfa4-engine/contact_sheet.rs` | `cfa4-qc` | `picture` |
 | `cfa4-engine/contact_sheet.rs` | `cfa4-render` | `RenderOptions`, `render_item`, `render_sequence` |
 | `cfa4-engine/contact_sheet.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/copy_commands.rs` | `cfa4-export` | `Progress`, `atomic`, `copy`, `mpegts_profile` |
 | `cfa4-engine/credits.rs` | `cfa4-audio-dsp` | `remix` |
 | `cfa4-engine/credits.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/credits.rs` | `cfa4-geom` | `Affine`, `Vec2` |
