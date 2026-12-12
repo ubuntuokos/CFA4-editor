@@ -62,17 +62,33 @@ pub struct Assessment {
     pub reason: String,
 }
 
+/// The exact library name, or the name with a numeric version suffix (`.so.7`, `.so.7.1.70100`).
 fn is_hip_name(name: &str) -> bool {
-    name.starts_with(HIP_LIB)
+    match name.strip_prefix(HIP_LIB) {
+        Some("") => true,
+        Some(rest) => {
+            rest.strip_prefix('.').is_some_and(|v| !v.is_empty() && v.split('.').all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit())))
+        }
+        None => false,
+    }
 }
 
+/// A library entry counts only when it resolves to an existing file (a valid symlink does, a
+/// broken one does not).
 fn has_hip_library(dir: &Path) -> bool {
-    fs::read_dir(dir).map(|rd| rd.flatten().take(MAX_ENTRIES).any(|e| e.file_name().to_str().is_some_and(is_hip_name))).unwrap_or(false)
+    fs::read_dir(dir)
+        .map(|rd| rd.flatten().take(MAX_ENTRIES).any(|e| e.file_name().to_str().is_some_and(is_hip_name) && fs::metadata(e.path()).is_ok_and(|m| m.is_file())))
+        .unwrap_or(false)
 }
 
 fn read_version(path: &Path) -> Option<String> {
     let mut buf = Vec::new();
-    fs::File::open(path).ok()?.take(MAX_VERSION_LEN as u64 + 1).read_to_end(&mut buf).ok()?;
+    // room for the version and a line ending; more than that means the file is not a version
+    let limit = MAX_VERSION_LEN + 2;
+    fs::File::open(path).ok()?.take(limit as u64 + 1).read_to_end(&mut buf).ok()?;
+    if buf.len() > limit {
+        return None;
+    }
     let text = String::from_utf8(buf).ok()?;
     let text = text.trim();
     let ok = !text.is_empty() && text.len() <= MAX_VERSION_LEN && text.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'+' | b'~'));
@@ -177,6 +193,37 @@ mod tests {
         assert_eq!(probe(&t.0).version, None);
         t.file("opt/rocm/.info/version", &"9".repeat(500));
         assert_eq!(probe(&t.0).version, None);
+        // a valid-looking prefix followed by whitespace and a forbidden tail is truncated input
+        t.file("opt/rocm/.info/version", &format!("7.1.0{};bad", " ".repeat(28)));
+        assert_eq!(probe(&t.0).version, None);
+        t.file("opt/rocm/.info/version", "7.1.0\r\n");
+        assert_eq!(probe(&t.0).version, Some("7.1.0".into()));
+    }
+
+    #[test]
+    fn only_real_hip_libraries_count() {
+        for (name, ok) in [
+            ("libamdhip64.so", true),
+            ("libamdhip64.so.7", true),
+            ("libamdhip64.so.7.1.70100", true),
+            ("libamdhip64.so.backup", false),
+            ("libamdhip64.so.", false),
+            ("libamdhip64.so.7..1", false),
+            ("xlibamdhip64.so", false),
+        ] {
+            assert_eq!(is_hip_name(name), ok, "{name}");
+        }
+        let t = Tree::new("hiplinks");
+        let dir = t.0.join("usr/lib/x86_64-linux-gnu");
+        fs::create_dir_all(&dir).unwrap();
+        std::os::unix::fs::symlink(dir.join("missing-target"), dir.join("libamdhip64.so.7")).unwrap();
+        assert!(!probe(&t.0).hip_library, "a broken symlink is not a library");
+        t.file("usr/lib/x86_64-linux-gnu/libamdhip64.so.7.1.0", "");
+        std::fs::remove_file(dir.join("libamdhip64.so.7")).unwrap();
+        std::os::unix::fs::symlink(dir.join("libamdhip64.so.7.1.0"), dir.join("libamdhip64.so.7")).unwrap();
+        assert!(probe(&t.0).hip_library, "a valid symlink and a real file count");
+        t.file("opt/rocm/lib/libamdhip64.so.backup", "");
+        assert!(has_hip_library(&dir));
     }
 
     #[test]
