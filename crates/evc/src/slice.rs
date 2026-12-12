@@ -217,6 +217,7 @@ struct Ctx<'a> {
     iqt: bool,
     ats: bool,
     eipd: bool,
+    htdf: bool,
     cu_qp_delta: bool,
     slice_type: u32,
     sh_qp: i32,
@@ -315,6 +316,7 @@ impl Decoder {
             iqt: sps.tools.iqt,
             ats: sps.tools.ats,
             eipd: sps.tools.eipd,
+            htdf: sps.tools.htdf,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
             slice_type,
             sh_qp: self.sh.qp,
@@ -633,6 +635,9 @@ impl Ctx<'_> {
                 Some(r) if self.core.ats_inter != 0 => dsp::recon_ats(r, &pred[comp], sz, dst, stride, bd, self.core.ats_inter),
                 _ => dsp::recon(res, &pred[comp], sz, sz, dst, stride, bd),
             }
+        }
+        if self.htdf && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
+            self.htdf_luma(x, y, size, scup);
         }
         self.set_dec_info(scup, size);
         // cod_eco and COD for the area of the coding unit.
@@ -1155,6 +1160,106 @@ impl Ctx<'_> {
             }
         }
         Ok(())
+    }
+
+    /// `xevdm_htdf` for the luma block of the coding unit just reconstructed.
+    fn htdf_luma(&mut self, x: usize, y: usize, size: usize, scup: usize) {
+        const TBL: [[u8; 16]; 5] = [
+            [0, 0, 2, 6, 10, 14, 19, 23, 28, 32, 36, 41, 45, 49, 53, 57],
+            [0, 0, 5, 12, 20, 29, 38, 47, 56, 65, 73, 82, 90, 98, 107, 115],
+            [0, 0, 1, 4, 9, 16, 24, 32, 41, 50, 59, 68, 77, 86, 94, 103],
+            [0, 0, 3, 9, 19, 32, 47, 64, 81, 99, 117, 135, 154, 179, 205, 230],
+            [0, 0, 0, 2, 6, 11, 18, 27, 38, 51, 64, 96, 128, 160, 192, 224],
+        ];
+        const THR_LOG2: [i32; 5] = [6, 7, 7, 8, 8];
+        let intra = self.core.pred_mode == MODE_INTRA;
+        let mut qp = self.sh_qp;
+        if qp <= 17 || size * size < 64 || (!intra && size >= 32) {
+            return;
+        }
+        if intra && size >= 32 {
+            qp -= 8;
+        }
+        let (w_scu, h_scu) = (self.seq.w_scu, self.seq.h_scu);
+        let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
+        let n = size >> MIN_CU_LOG2;
+        let s = &*self.seq;
+        let cod = |k: usize| s.map_scu.get(k).is_some_and(|m| m & COD != 0);
+        let ifm = |k: usize| s.map_scu.get(k).is_some_and(|m| m & IF != 0);
+        let av_le = x_scu > 0 && cod(scup - 1);
+        let av_lo_le = av_le && y_scu + n < h_scu && cod(scup + w_scu * n - 1);
+        let av_up = y_scu > 0;
+        let av_up_le = y_scu > 0 && x_scu > 0 && cod(scup - w_scu - 1);
+        let av_up_ri = y_scu > 0 && x_scu + n < w_scu && cod(scup - w_scu + n);
+        let av_ri = x_scu + n < w_scu && cod(scup + n);
+        let av_lo_ri = av_ri && y_scu + n < h_scu && cod(scup + w_scu * n + n);
+        let cip = self.cip && intra;
+        let maxv = (1i32 << self.bdl()) - 1;
+        let Some(pl) = self.cur.planes.get_mut(0) else { return };
+        let stride = pl.stride;
+        let at = |d: &Vec<u16>, px: isize, py: isize| -> i32 { i32::from(d.get((py * stride as isize + px) as usize).copied().unwrap_or(0)) };
+        let (xi, yi, sz) = (x as isize, y as isize, size);
+        let we = sz + 2;
+        let mut t = vec![0i32; we * we];
+        for i in 0..sz {
+            for j in 0..sz {
+                t[(i + 1) * we + j + 1] = at(&pl.data, xi + j as isize, yi + i as isize);
+            }
+        }
+        let rec = |t: &Vec<i32>, i: usize, j: usize| t[(i + 1) * we + j + 1];
+        for i in 1..we - 1 {
+            let k = (i - 1) >> MIN_CU_LOG2;
+            t[i * we] = if av_le && (!cip || ifm(scup - 1 + k * w_scu)) { at(&pl.data, xi - 1, yi + i as isize - 1) } else { rec(&t, i - 1, 0) };
+            t[i * we + we - 1] =
+                if av_ri && (!cip || ifm(scup + n + k * w_scu)) { at(&pl.data, xi + sz as isize, yi + i as isize - 1) } else { rec(&t, i - 1, sz - 1) };
+        }
+        for i in 1..we - 1 {
+            let k = (i - 1) >> MIN_CU_LOG2;
+            t[i] = if av_up && (!cip || ifm(scup - w_scu + k)) { at(&pl.data, xi + i as isize - 1, yi - 1) } else { rec(&t, 0, i - 1) };
+        }
+        for i in 1..we - 1 {
+            t[(we - 1) * we + i] = rec(&t, sz - 1, i - 1);
+        }
+        t[0] = if av_up_le { at(&pl.data, xi - 1, yi - 1) } else { rec(&t, 0, 0) };
+        t[we - 1] = if av_up_ri { at(&pl.data, xi + sz as isize, yi - 1) } else { rec(&t, 0, sz - 1) };
+        t[we * (we - 1)] = if av_lo_le { at(&pl.data, xi - 1, yi + sz as isize) } else { rec(&t, sz - 1, 0) };
+        t[we * we - 1] = if av_lo_ri { at(&pl.data, xi + sz as isize, yi + sz as isize) } else { rec(&t, sz - 1, sz - 1) };
+        let idx = ((qp - 20 + 4) >> 3).clamp(0, 4) as usize;
+        let tbl = &TBL[idx];
+        let log2 = THR_LOG2[idx];
+        let shift = log2 - 4;
+        let round = (1i32 << shift) >> 1;
+        let thr = (1i32 << log2) - (1 << shift);
+        let read = |z: i32| -> i32 {
+            let sg = z >> 31;
+            let v = (z + sg) ^ sg;
+            let i = (((v + round) & thr) >> shift) as usize;
+            let w0 = if v < thr { i32::from(tbl[i.min(15)]) } else { v };
+            (w0 + sg) ^ sg
+        };
+        let mut acc = vec![0i32; we * we];
+        for r in 0..we - 1 {
+            for c in 0..we - 1 {
+                let p = r * we + c;
+                let (x0, x1, x2, x3) = (t[p], t[p + 1], t[p + we], t[p + we + 1]);
+                let (y0, y1, y2, y3) = (x0 + x2, x1 + x3, x0 - x2, x1 - x3);
+                let (t0, t1, t2, t3) = (y0 + y1, y0 - y1, y2 + y3, y2 - y3);
+                let (z0, z1, z2, z3) = (t0, read(t1), read(t2), read(t3));
+                let (iy0, iy1, iy2, iy3) = (z0 + z2, z1 + z3, z0 - z2, z1 - z3);
+                acc[p] += (iy0 + iy1) >> 2;
+                acc[p + 1] += (iy0 - iy1) >> 2;
+                acc[p + we] += (iy2 + iy3) >> 2;
+                acc[p + we + 1] += (iy2 - iy3) >> 2;
+                t[p] = ((acc[p] + 2) >> 2).clamp(0, maxv);
+            }
+        }
+        for i in 0..sz {
+            for j in 0..sz {
+                if let Some(d) = pl.data.get_mut((yi as usize + i) * stride + xi as usize + j) {
+                    *d = t[(i + 1) * we + j + 1] as u16;
+                }
+            }
+        }
     }
 
     /// `xevdm_get_nbr` (left availability only): unavailable samples repeat the previous one.

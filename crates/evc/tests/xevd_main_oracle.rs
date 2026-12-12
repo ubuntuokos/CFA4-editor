@@ -95,6 +95,9 @@ const ATS: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=
 /// ATS plus extended intra prediction.
 const EIPD: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
+/// Extended intra prediction plus the Hadamard transform domain filter.
+const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
 /// coding). `-I` must be a multiple of the GOP (`-b` + 1).
 const ENCODED: &[Enc] = &[
@@ -176,6 +179,11 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_eipd_intra_q18", size: (128, 96), frames: 3, tools: EIPD, args: &["-I", "1", "-b", "0", "-q", "18"] },
     Enc { name: "m_eipd_intra_q34", size: (198, 110), frames: 3, tools: EIPD, args: &["-I", "1", "-b", "0", "-q", "34"] },
     Enc { name: "m_eipd_odd_q30", size: (198, 110), frames: 12, tools: EIPD, args: &["-b", "3", "-I", "8", "-q", "30"] },
+    // CB-17.2f: Hadamard transform domain filter.
+    Enc { name: "m_htdf_ra_b7", size: (192, 128), frames: 17, tools: HTDF, args: &["-b", "7"] },
+    Enc { name: "m_htdf_ld_q30", size: (160, 96), frames: 10, tools: HTDF, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_htdf_intra_q27", size: (128, 96), frames: 3, tools: HTDF, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_htdf_odd_q36", size: (198, 110), frames: 12, tools: HTDF, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 
 fn xeve_cases(cases: &[Enc]) {

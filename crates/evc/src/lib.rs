@@ -125,7 +125,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.admvp, "advanced motion vector prediction"),
         (t.addb, "advanced deblocking"),
         (t.alf, "adaptive loop filter"),
-        (t.htdf, "hadamard transform domain filter"),
         (t.dra, "dynamic range adjustment"),
     ];
     match unsupported.iter().find(|(on, _)| *on) {
