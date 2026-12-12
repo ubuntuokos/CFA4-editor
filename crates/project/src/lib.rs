@@ -863,7 +863,9 @@ pub struct Track {
     pub id: TrackId,
     pub kind: TrackKind,
     pub name: String,
-    pub items: Vec<TrackItem>,
+    /// Each clip is [`Shared`]: copying a track (an edit of the track, or an undo snapshot kept
+    /// across it) copies pointers, and only a clip that is changed is copied itself.
+    pub items: Vec<Shared<TrackItem>>,
     pub transitions: Vec<Transition>,
     pub locked: bool,
     pub sync_lock: bool,
@@ -920,13 +922,15 @@ impl Track {
     pub fn item_at(&self, t: Tick) -> Option<&TrackItem> {
         // items are sorted by start
         let idx = self.items.partition_point(|i| i.start <= t);
-        idx.checked_sub(1).map(|i| &self.items[i]).filter(|i| t < i.end())
+        idx.checked_sub(1).and_then(|i| self.items.get(i)).map(|i| &**i).filter(|i| t < i.end())
     }
     pub fn item(&self, id: ClipId) -> Option<&TrackItem> {
-        self.items.iter().find(|i| i.id == id)
+        self.items.iter().find(|i| i.id == id).map(|i| &**i)
     }
+    /// The clip for changing: found by reading, so only this clip is copied if it is shared.
     pub fn item_mut(&mut self, id: ClipId) -> Option<&mut TrackItem> {
-        self.items.iter_mut().find(|i| i.id == id)
+        let idx = self.items.iter().position(|i| i.id == id)?;
+        self.items.get_mut(idx).map(|i| &mut **i)
     }
     pub fn sort(&mut self) {
         self.items.sort_by_key(|i| i.start);
@@ -2073,7 +2077,7 @@ mod tests {
         let (mut p, clip, seq) = demo_project();
         let rate = p.sequence(seq).unwrap().settings.frame_rate;
         let ti = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(10)), rate).unwrap();
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         let text = serde_json::to_string(&p).unwrap();
         assert!(!text.contains("\"interchange\""), "empty maps are skipped");
         let back: Project = serde_json::from_str(&text).unwrap();
@@ -2122,7 +2126,7 @@ mod tests {
         for e in &mut ti.effects {
             resolve_auto_points(e, (1920, 1080), (1920, 1080));
         }
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         let s = p.to_json();
         let q = Project::from_json(&s).unwrap();
         assert_eq!(p, q);
@@ -2149,7 +2153,7 @@ mod tests {
         let range = TimeRange::new(Tick::ZERO, rate.tick_of(24));
         let first = project.make_track_item(media, TrackKind::Video, Tick::ZERO, range, rate).unwrap();
         let second = project.make_track_item(media, TrackKind::Video, rate.tick_of(24), range, rate).unwrap();
-        project.sequence_mut(seq).unwrap().video_tracks[0].items = vec![first, second];
+        project.sequence_mut(seq).unwrap().video_tracks[0].items = vec![first.into(), second.into()];
         for start in [Tick(i64::MAX), Tick(i64::MIN), Tick::MAX] {
             project.sequence_mut(seq).unwrap().video_tracks[0].items[0].start = start;
             let result = std::panic::catch_unwind(|| project.sequence(seq).unwrap().check());
@@ -2225,7 +2229,7 @@ mod tests {
             let ti = p.make_track_item(item, TrackKind::Video, Tick(n as i64 * TICKS_PER_SECOND), second, rate).unwrap();
             assert!(ti.effect("motion").unwrap().vec2_at("position", Tick::ZERO).x.is_nan());
             ids.push(ti.id);
-            p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+            p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         }
         let st = p.sequence(seq).unwrap().settings.clone();
         let point = |p: &Project, id: ClipId, k: &str| p.sequence(seq).unwrap().find_item(id).unwrap().1.effect("motion").unwrap().vec2_at(k, Tick::ZERO);
@@ -2264,7 +2268,7 @@ mod tests {
         let mut a = p.make_track_item(clip, TrackKind::Video, Tick(0), TimeRange::new(Tick(1000), rate.tick_of(48)), rate).unwrap();
         a.speed = 2.0;
         let t = &mut p.sequence_mut(seq).unwrap().video_tracks[0];
-        t.items.push(a.clone());
+        t.items.push(a.clone().into());
         assert_eq!(t.item_at(rate.tick_of(10)).unwrap().id, a.id);
         assert!(t.item_at(rate.tick_of(48)).is_none());
         assert_eq!(a.source_time_at(rate.tick_of(10)), Tick(1000) + rate.tick_of(20));
@@ -2371,7 +2375,7 @@ mod tests {
         let put = |p: &mut Project, outer: ItemId, inner: ItemId| {
             let it = p.make_track_item(inner, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(10)), rate).unwrap();
             let id = it.id;
-            p.sequence_mut(outer).unwrap().video_tracks[0].items.push(it);
+            p.sequence_mut(outer).unwrap().video_tracks[0].items.push(it.into());
             id
         };
         // media and a chain of nests (a in b in c, a twice in c) are sound
@@ -2400,7 +2404,7 @@ mod tests {
         // a holds 100 frames of media; b nests a for 150 frames starting at frame 10
         let media = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, f(100)), rate).unwrap();
         assert_eq!(p.nest_overhang(&media), None, "not a nest");
-        p.sequence_mut(a).unwrap().video_tracks[0].items.push(media);
+        p.sequence_mut(a).unwrap().video_tracks[0].items.push(media.into());
         let mut nest = p.make_track_item(a, TrackKind::Video, f(10), TimeRange::new(Tick::ZERO, f(150)), rate).unwrap();
         assert_eq!(p.nest_overhang(&nest), Some(TimeRange::new(f(110), f(50))));
         // within the contents, or exactly to their end: none

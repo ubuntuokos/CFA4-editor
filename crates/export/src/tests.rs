@@ -34,8 +34,8 @@ pub(crate) fn project() -> (Arc<Project>, ItemId, SourceMap) {
     let r = FrameRate::FPS_24;
     let v = p.make_track_item(red, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24)), r).unwrap();
     let a = p.make_track_item(t, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24)), r).unwrap();
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
-    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
+    p.sequence_mut(seq).unwrap().audio_tracks[0].items.push(a.into());
     let mut m = SourceMap::default();
     m.0.insert(red, Arc::new(g));
     m.0.insert(t, Arc::new(tone));
@@ -455,7 +455,7 @@ fn caption_burn_in_h264_ffmpeg_oracle() {
         settings: String::new(),
     });
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items.push(v);
+    q.video_tracks[0].items.push(v.into());
     q.caption_tracks.push(ct);
     let mut m = SourceMap::default();
     m.0.insert(matte, Arc::new(g));
@@ -658,7 +658,7 @@ fn gpu_hook_scenarios() {
         );
         let seq = p.new_sequence("s", SequenceSettings { width: w, height: h, frame_rate: FrameRate::FPS_24, ..Default::default() }, 1, 1, None);
         let v = p.make_track_item(red, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, FrameRate::FPS_24.tick_of(2)), FrameRate::FPS_24).unwrap();
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
         let mut m = SourceMap::default();
         m.0.insert(red, Arc::new(g));
         let mut s = ExportSettings { format: Format::PngSequence, path: tmp("hostile.png"), ..Default::default() };
@@ -709,7 +709,7 @@ fn gpu_hook_scenarios() {
     let v2 = cfa4_project::TrackId(p.alloc_id());
     let q = p.sequence_mut(seq).unwrap();
     q.video_tracks.push(cfa4_project::Track::new(v2, TrackKind::Video, "Video 2".into()).into());
-    q.video_tracks[1].items.push(over);
+    q.video_tracks[1].items.push(over.into());
     let p = Arc::new(p);
     let mk24 = |path: &String, gpu: crate::GpuRendering| {
         let mut s = ExportSettings { format: Format::PngSequence, path: path.clone(), ..Default::default() };

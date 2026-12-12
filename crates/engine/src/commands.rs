@@ -4419,7 +4419,7 @@ fn copy_selection(s: &mut Session) {
     for (kind, tracks) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
         for (ti, t) in tracks.iter().enumerate() {
             for i in t.items.iter().filter(|i| sel.contains(&i.id)) {
-                let mut c = i.clone();
+                let mut c = (**i).clone();
                 c.start -= min;
                 clip.push((kind, ti, c));
             }
@@ -4459,7 +4459,7 @@ fn cut_range(q: &cfa4_project::Sequence, tracks: &[TrackId], range: TimeRange, c
             let mut t: Track = (**t).clone();
             edit::split_track_at(&mut t, range.start, ctx, &mut links);
             edit::split_track_at(&mut t, range.end(), ctx, &mut links);
-            clips.extend(t.items.into_iter().filter(|i| i.start >= range.start && i.end() <= range.end()).map(|i| (kind, ti, i)));
+            clips.extend(t.items.into_iter().filter(|i| i.start >= range.start && i.end() <= range.end()).map(|i| (kind, ti, (*i).clone())));
         }
     }
     let min = clips.iter().map(|c| c.2.start).min()?;
@@ -4553,7 +4553,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
         // clips on a locked track stay where they are (they cannot be removed from it)
         for (ti, t) in ts.iter().enumerate().filter(|(_, t)| !t.locked) {
             for i in t.items.iter().filter(|i| sel.contains(&i.id)) {
-                items.push((k, ti, i.clone()));
+                items.push((k, ti, (**i).clone()));
             }
             let nested = |c: Option<ClipId>| c.is_none_or(|c| sel.contains(&c));
             for trn in t.transitions.iter().filter(|x| (x.from.is_some() || x.to.is_some()) && nested(x.from) && nested(x.to)) {
@@ -4616,7 +4616,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
                 let mut it = it.clone();
                 it.id = copy(it.id);
                 it.start -= start;
-                nq.tracks_mut(*k).get_mut(nested_track(*k, *ti)).ok_or(EngineError::NoSequence)?.items.push(it);
+                nq.tracks_mut(*k).get_mut(nested_track(*k, *ti)).ok_or(EngineError::NoSequence)?.items.push(it.into());
             }
             for ((k, ti, trn), fresh) in transitions.iter().zip(&fresh_transitions) {
                 let mut trn = trn.clone();
@@ -4683,7 +4683,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
             clip.link = (lowest_v.is_some() && lowest_a.is_some()).then_some(link);
             ids.push(clip.id);
             let t = tracks.get_mut(at).ok_or(EngineError::NoSequence)?;
-            t.items.push(clip);
+            t.items.push(clip.into());
             t.sort();
         }
         seq.check().map_err(EngineError::Other)?;

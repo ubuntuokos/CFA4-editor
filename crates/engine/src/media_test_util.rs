@@ -47,8 +47,8 @@ pub fn make_movie(path: &Path, scene: DemoScene, w: u32, h: u32, frames: i64) {
     }
     let a = p.make_track_item(item, TrackKind::Audio, Tick::ZERO, r, rate).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items.push(v);
-    q.audio_tracks[0].items.push(a);
+    q.video_tracks[0].items.push(v.into());
+    q.audio_tracks[0].items.push(a.into());
     let fmt = if path.extension().is_some_and(|e| e == "mp4") { cfa4_export::Format::H264 } else { cfa4_export::Format::ProRes };
     let settings = cfa4_export::ExportSettings { format: fmt, path: path.to_string_lossy().into_owned(), bitrate_kbps: 4000, ..Default::default() };
     let shared: cfa4_media::SharedSource = Arc::new(src);
@@ -79,8 +79,8 @@ pub fn session_with(files: &[&Path]) -> (Session, Vec<ItemId>, ItemId) {
         }
         let ai = p.make_track_item(it, TrackKind::Audio, at, range, rate).unwrap();
         let q = p.sequence_mut(seq).unwrap();
-        q.video_tracks[0].items.push(vi);
-        q.audio_tracks[0].items.push(ai);
+        q.video_tracks[0].items.push(vi.into());
+        q.audio_tracks[0].items.push(ai.into());
         at += d;
     }
     s.project = Arc::new(p);
