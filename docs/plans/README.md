@@ -190,6 +190,7 @@ fájlok listája bővül.
 | `OTIO-INTEGRATION` | [OTIO-INTEGRATION.md](OTIO-INTEGRATION.md) | összevonandó | – |
 | `OXIMEDIA-FOLLOWUP` | [OXIMEDIA-FOLLOWUP.md](OXIMEDIA-FOLLOWUP.md) | összevonandó | – |
 | `pr-tervek-allapot` | [pr-tervek-allapot.md](pr-tervek-allapot.md) | összevonandó | – |
+| `PRPROJ-IMPORT` | [PRPROJ-IMPORT.md](PRPROJ-IMPORT.md) | vár | 2026-12-12 |
 | `REPO-GAPS` | [REPO-GAPS.md](REPO-GAPS.md) | összevonandó | – |
 | `settings-menu` | [settings-menu.md](settings-menu.md) | összevonandó | – |
 | `SHADERS-REPO-REVIEWS` | [SHADERS-REPO-REVIEWS.md](SHADERS-REPO-REVIEWS.md) | összevonandó | – |
