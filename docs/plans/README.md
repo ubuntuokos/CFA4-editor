@@ -162,7 +162,6 @@ fájlok listája bővül.
 | `CFA4-SMART-CUT-RENDER-R2` | [CFA4-SMART-CUT-RENDER-R2.md](CFA4-SMART-CUT-RENDER-R2.md) | nincs megadva | – |
 | `CFA4-SMPTE-GAP-001` | [CFA4-SMPTE-GAP-001.md](CFA4-SMPTE-GAP-001.md) | összevonandó | – |
 | `CFA4-SMPTE-GAP-002` | [CFA4-SMPTE-GAP-002.md](CFA4-SMPTE-GAP-002.md) | nincs megadva | – |
-| `CFA4-SMPTE-GAP-003` | [CFA4-SMPTE-GAP-003.md](CFA4-SMPTE-GAP-003.md) | nincs megadva | – |
 | `CFA4-ST2098-IAB` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ST430-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-STABILIZER-001` | [CFA4-STABILIZER-001.md](CFA4-STABILIZER-001.md) | nincs megadva | – |
