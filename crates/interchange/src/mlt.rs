@@ -132,6 +132,11 @@ struct Imp<'a, 'd, 'r> {
     placed: Vec<Placed>,
     /// Width and height of the sequence being read, in pixels.
     dim: (f64, f64),
+    /// The sequences of a Kdenlive project (KDN-1): the sequence tractor's XML node, and the item
+    /// reserved for it, so a clip that uses another sequence finds it.
+    seqs: Vec<(roxmltree::NodeId, ItemId)>,
+    /// The sequence being read, for the nesting check.
+    cur_seq: Option<roxmltree::NodeId>,
 }
 
 /// A clip placed on the sequence: where Kdenlive's group data finds it.
@@ -209,6 +214,8 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         cur_track: String::new(),
         placed: Vec::new(),
         dim: (f64::from(width), f64::from(height)),
+        seqs: Vec::new(),
+        cur_seq: None,
     };
     imp.report.info(match dialect {
         Dialect::Kdenlive => format!("Kdenlive project (MLT {})", root.attribute("version").unwrap_or("?")),
@@ -227,18 +234,52 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
     }
     let roots: Vec<Node<'_, '_>> =
         elements(root).filter(|n| n.tag_name().name() == "tractor" && n.attribute("id").is_none_or(|id| !used.contains(&id))).collect();
+    // Kdenlive 22.12 and later wrap the timeline in a project tractor whose only track is the sequence
+    let mut roots: Vec<Node<'_, '_>> = roots.into_iter().map(|r| imp.unwrap_project_tractor(r)).collect();
+    // Kdenlive 25 and later keep several sequences; one that another sequence uses as a clip is no root
+    // (nothing uses the others), so the sequence tractors (`kdenlive:uuid`) are added too (KDN-1)
+    if dialect == Dialect::Kdenlive {
+        let all: Vec<Node<'_, '_>> = elements(root)
+            .filter(|n| n.tag_name().name() == "tractor" && prop(*n, "kdenlive:uuid").is_some() && prop(*n, "kdenlive:producer_type") == Some("17"))
+            .map(|n| imp.unwrap_project_tractor(n))
+            .collect();
+        for n in all {
+            if !roots.iter().any(|r| r.id() == n.id()) {
+                roots.push(n);
+            }
+        }
+        // the sequence open in the editor comes first
+        let active = root
+            .descendants()
+            .filter(|n| n.tag_name().name() == "property" && n.attribute("name") == Some("kdenlive:docproperties.activetimeline"))
+            .find_map(|n| n.text())
+            .map(str::trim)
+            .filter(|a| !a.is_empty());
+        if let Some(a) = active
+            && let Some(i) = roots.iter().position(|r| prop(*r, "kdenlive:uuid") == Some(a))
+        {
+            let first = roots.remove(i);
+            roots.insert(0, first);
+        }
+    }
     if roots.is_empty() {
         return Err(Error::Empty);
     }
-    // Kdenlive 22.12 and later wrap the timeline in a project tractor whose only track is the sequence
-    let roots: Vec<Node<'_, '_>> = roots.into_iter().map(|r| imp.unwrap_project_tractor(r)).collect();
+    let mut named: Vec<(Node<'_, '_>, String)> = Vec::new();
     for (i, tractor) in roots.iter().enumerate() {
         let seq_name = prop(*tractor, "kdenlive:sequenceproperties.sequencename")
             .or_else(|| prop(*tractor, "shotcut:name"))
             .filter(|n| !n.is_empty())
             .map(str::to_string)
+            .or_else(|| if roots.len() > 1 { prop(*tractor, "kdenlive:clipname").filter(|n| !n.is_empty()).map(str::to_string) } else { None })
             .unwrap_or_else(|| if i == 0 { name.clone() } else { format!("{name} {}", i + 1) });
-        let id = imp.sequence(*tractor, &seq_name, width, height);
+        let id = imp.b.reserve_sequence(&seq_name, settings_for(rate, width, height, false), None);
+        imp.seqs.push((tractor.id(), id));
+        named.push((*tractor, seq_name));
+    }
+    for ((tractor, seq_name), (_, id)) in named.iter().zip(imp.seqs.clone()) {
+        imp.cur_seq = Some(tractor.id());
+        imp.sequence(*tractor, seq_name, id, width, height);
         imp.b.top.push(id);
     }
     Ok(imp.b.finish())
@@ -297,8 +338,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         tractor
     }
 
-    fn sequence(&mut self, tractor: Node<'a, 'd>, name: &str, width: u32, height: u32) -> ItemId {
-        let id = self.b.reserve_sequence(name, settings_for(self.rate, width, height, false), None);
+    fn sequence(&mut self, tractor: Node<'a, 'd>, _name: &str, id: ItemId, width: u32, height: u32) {
         let mut seq = crate::common::empty_sequence(settings_for(self.rate, width, height, false));
         let mut index = [0usize; 2]; // video, audio
         self.placed.clear();
@@ -379,7 +419,6 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         self.guides(tractor, &mut seq);
         self.groups(tractor, &mut seq);
         self.b.put_sequence(id, seq);
-        id
     }
 
     /// Kdenlive's guides (`kdenlive:sequenceproperties.guides`, older: `kdenlive:docproperties.guides`
@@ -573,6 +612,16 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             self.report.unsupported("producers nested too deeply: a clip was not imported");
             return None;
         }
+        if let Some(&(_, item)) = self.seqs.iter().find(|(n, _)| prod.tag_name().name() == "tractor" && *n == prod.id()) {
+            // a clip that plays another sequence (Kdenlive 25: a sequence in the bin used on a track)
+            return match self.cur_seq {
+                Some(cur) if cur != prod.id() && !self.reaches(prod, cur) => Some((item, 1.0)),
+                _ => {
+                    self.report.unsupported(format!("the sequence {pid:?} contains itself: its clip was not imported"));
+                    None
+                }
+            };
+        }
         let service = prop(prod, "mlt_service").unwrap_or("").to_string();
         let resource = prop(prod, "resource").unwrap_or("").to_string();
         let length =
@@ -618,6 +667,36 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 Some((self.b.generator_media(&format!("unsupported:{pid}"), &name, g, &spec, None), 1.0))
             }
         }
+    }
+
+    /// Whether the sequence `from` plays the sequence `target`, however deep: a sequence must not contain
+    /// itself. The walk is bounded, and a document too deep or too wide to follow counts as a cycle.
+    fn reaches(&self, from: Node<'a, 'd>, target: roxmltree::NodeId) -> bool {
+        let mut seen: HashSet<roxmltree::NodeId> = HashSet::new();
+        let mut todo = vec![(from, 0usize)];
+        let mut budget = 100_000usize;
+        while let Some((n, depth)) = todo.pop() {
+            if depth > MAX_DEPTH || budget == 0 {
+                return true;
+            }
+            budget -= 1;
+            if !seen.insert(n.id()) {
+                continue;
+            }
+            let refs: Vec<&str> = match n.tag_name().name() {
+                "tractor" => children(n, "track").filter_map(|t| t.attribute("producer")).collect(),
+                "playlist" => children(n, "entry").filter_map(|e| e.attribute("producer")).collect(),
+                _ => Vec::new(),
+            };
+            for r in refs {
+                let Some(&next) = self.ids.get(r) else { continue };
+                if next.id() == target {
+                    return true;
+                }
+                todo.push((next, depth + 1));
+            }
+        }
+        false
     }
 
     /// The path of a producer's media (KDN-46): a network resource (`http://`, `rtsp://`, …) is never
@@ -953,6 +1032,8 @@ mod tests {
             cur_track: String::new(),
             placed: Vec::new(),
             dim: (1920.0, 1080.0),
+            seqs: Vec::new(),
+            cur_seq: None,
         };
         assert_eq!(imp.frames("00:00:01.000"), Some(30));
         assert_eq!(imp.frames("00:01:00.000"), Some(1798));
