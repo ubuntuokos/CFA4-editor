@@ -5895,3 +5895,7 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP diputar pada speaker bioskop: DCP-o-matic menerima mix speaker.
 # F10-C19b: media layer
 	New Media Layer	Lapisan Media Baru
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Akselerasi AMD: tersedia dengan GPU ini (eksperimental)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Akselerasi AMD: hanya CPU (runtime ROCm tidak dapat digunakan)
+	ROCm runtime: {version}	Runtime ROCm: {version}

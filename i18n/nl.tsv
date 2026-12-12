@@ -5887,3 +5887,7 @@ export.summary	Low	laag
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
 # F10-C19b: media layer
 	New Media Layer	Nieuwe medialaag
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-versnelling: beschikbaar met deze GPU (experimenteel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-versnelling: alleen CPU (ROCm-runtime niet bruikbaar)
+	ROCm runtime: {version}	ROCm-runtime: {version}

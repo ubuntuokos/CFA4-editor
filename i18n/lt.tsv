@@ -5890,3 +5890,7 @@ export.summary	Low	žema
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
 # F10-C19b: media layer
 	New Media Layer	Naujas medijos sluoksnis
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
+	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}

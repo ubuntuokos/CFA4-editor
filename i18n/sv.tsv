@@ -5889,3 +5889,7 @@ export.summary	Low	låg
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.
 # F10-C19b: media layer
 	New Media Layer	Nytt medielager
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tillgänglig med den här GPU:n (experimentell)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: endast CPU (ROCm-körmiljön kan inte användas)
+	ROCm runtime: {version}	ROCm-körmiljö: {version}

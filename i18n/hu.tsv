@@ -6135,3 +6135,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{n} tasks	{n} feladat
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+	AMD acceleration: available with this GPU (experimental)	AMD-gyorsítás: ezzel a GPU-val elérhető (kísérleti)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-gyorsítás: csak CPU-val (a ROCm-futásidő nem használható)
+	ROCm runtime: {version}	ROCm-futásidő: {version}

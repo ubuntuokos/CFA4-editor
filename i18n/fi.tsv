@@ -5889,3 +5889,7 @@ export.summary	Low	matala
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP soi elokuvateatterin kaiuttimista: DCP-o-matic saa kaiutinmiksauksen.
 # F10-C19b: media layer
 	New Media Layer	Uusi mediataso
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-kiihdytys: käytettävissä tällä GPU:lla (kokeellinen)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-kiihdytys: vain CPU (ROCm-ajonaikaista ympäristöä ei voi käyttää)
+	ROCm runtime: {version}	ROCm-ajonaikainen ympäristö: {version}

@@ -5892,3 +5892,7 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP est diffusé sur des enceintes de cinéma : DCP-o-matic reçoit le mixage pour enceintes.
 # F10-C19b: media layer
 	New Media Layer	Nouveau calque de média
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Accélération AMD : disponible avec ce GPU (expérimentale)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Accélération AMD : CPU uniquement (l'environnement d'exécution ROCm n'est pas utilisable)
+	ROCm runtime: {version}	Environnement d'exécution ROCm : {version}

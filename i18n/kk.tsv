@@ -5889,3 +5889,7 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD жеделдету: осы GPU-да қолжетімді (эксперименттік)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD жеделдету: тек CPU (ROCm орындау ортасы жарамсыз)
+	ROCm runtime: {version}	ROCm орындау ортасы: {version}

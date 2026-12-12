@@ -5887,3 +5887,7 @@ export.summary	Low	низак
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се репродукује на биоскопским звучницима: DCP-o-matic добија микс за звучнике.
 # F10-C19b: media layer
 	New Media Layer	Нови слој медија
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD убрзање: доступно са овим GPU-ом (експериментално)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD убрзање: само CPU (ROCm извршно окружење није употребљиво)
+	ROCm runtime: {version}	ROCm извршно окружење: {version}

@@ -273,15 +273,18 @@ class HardwarePages:
                                "settings.accelerators.details")
             # GPU Unlock datasheet line on NVIDIA GPUs (CFA4-SETTINGS-HW-007 L2)
             line = accelerator_line(parent, d, self.system_link)
-            if line is None:
+            amd = self._amd_line(parent, d, hw)
+            if line is None and amd is None:
                 return rows
             box = QWidget(parent)
             col = QVBoxLayout(box)
             col.setContentsMargins(0, 0, 0, 0)
             rows.setParent(box)
             col.addWidget(rows)
-            line.setParent(box)
-            col.addWidget(line)
+            for extra in (line, amd):
+                if extra is not None:
+                    extra.setParent(box)
+                    col.addWidget(extra)
             col.addStretch(1)
             return box
         if key == "capabilities":
@@ -315,6 +318,20 @@ class HardwarePages:
             return box
         notes = "\n".join(hw.notes) or tr("Nothing to report.")
         return _label(parent, notes, "settings.accelerators.notes")
+
+    @staticmethod
+    def _amd_line(parent: QWidget, d: Any, hw: Hardware) -> QLabel | None:
+        """The ROCm line of an AMD GPU (CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2): read-only, experimental, nothing installed."""
+        a = hw.amd
+        if a is None or d.vendor != "amd" or d.kind != "gpu" or a.availability == "unavailable":
+            return None
+        text = (tr("AMD acceleration: available with this GPU (experimental)") if a.availability == "gpu_experimental"
+                else tr("AMD acceleration: CPU only (ROCm runtime not usable)"))
+        if a.version:
+            text += "\n" + fmt("ROCm runtime: {version}", version=a.version)
+        label = _label(parent, text, "settings.accelerators.amd", dim=True)
+        label.setToolTip(a.reason)
+        return label
 
     @staticmethod
     def _devices(box: QWidget, hw: Hardware) -> QTableWidget:
