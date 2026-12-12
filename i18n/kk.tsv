@@ -5889,3 +5889,12 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Қорытынды шығару орындалу ортасы
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Эксперименттік, тек мамандарға арналған. Бұл осы компьютерде үшінші тараптың жергілікті қорытынды шығару қозғалтқышын іске қосады. Оны жад, диск орны және қауіпсіздік үшін мұның не білдіретінін түсінсеңіз ғана пайдаланыңыз.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Күйі: орнатылмаған. Орындалу ортасы өшірулі және оны әлі осы жерден қосу мүмкін емес.
+	Enable the local inference runtime	Жергілікті қорытынды шығару орындалу ортасын қосу
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Эксперименттік, тексерілмеген: мәтін жасау, чат, суретті түсіну, құрылымдалған алу.
+	Not available: embeddings, audio and video.	Қолжетімсіз: ендірулер, дыбыс және бейне.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Қозғалтқыш бөлек процесс ретінде жұмыс істейді, оған осы компьютерде тек осы қолданба қол жеткізе алады. Жұмыс кезінде желіге қолжетімділігі жоқ, телеметрия жібермейді және модельдерді жүктемейді. Тек өзіңіз берген модель файлдары пайдаланылады.
+	Models are managed in the Model Manager, not here.	Модельдер осында емес, Модель менеджерінде басқарылады.

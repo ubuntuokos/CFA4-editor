@@ -61,6 +61,7 @@ from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletP
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 
@@ -1020,6 +1021,8 @@ class PreferencesDialog(QDialog):
     def _custom(self, parent: QWidget, name: str) -> QWidget | None:
         if name == "appearanceModes":
             return self._appearance(parent)
+        if name == RUNTIME_PAGE:
+            return runtime_page(parent, _label)
         if name == "accelerators":
             return self.hardware.accelerators(parent)
         if name == "codecs":

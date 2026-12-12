@@ -40,11 +40,12 @@ from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
+from .settings_runtime import RUNTIME_PAGE, RUNTIME_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE})
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
@@ -97,6 +98,11 @@ def _system_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "system"}]}
 
 
+def _runtime_page() -> dict[str, Any]:
+    return {"id": RUNTIME_PAGE, "title": RUNTIME_TITLE, "group": "ai", "qtOnly": True,
+            "rows": [{"type": "custom", "id": RUNTIME_PAGE}]}
+
+
 def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any]]]]:
     """``[(group, pages)]`` in display order; ``group`` is None for the flat list of an engine
     without groups. A page of a group the schema does not list goes under General."""
@@ -123,6 +129,8 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
                             _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE),
                             _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE)]
             members.append(_system_page())
+        if g["id"] == "ai":
+            members.append(_runtime_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))
             members.insert(after, _decoding_page(playback))

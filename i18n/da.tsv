@@ -5889,3 +5889,12 @@ export.summary	Low	lav
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP afspilles på biografhøjttalere: DCP-o-matic får højttalermikset.
 # F10-C19b: media layer
 	New Media Layer	Nyt medielag
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenskørsel
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentel, kun for eksperter. Dette starter en lokal inferensmotor fra tredjepart på denne computer. Brug den kun, hvis du forstår, hvad det betyder for hukommelse, diskplads og sikkerhed.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: ikke installeret. Kørslen er slukket og kan endnu ikke tændes herfra.
+	Enable the local inference runtime	Aktivér den lokale inferenskørsel
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentel, ikke verificeret: tekstgenerering, chat, billedforståelse, struktureret udtræk.
+	Not available: embeddings, audio and video.	Ikke tilgængelig: indlejringer, lyd og video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motoren kører som en separat proces, som kun dette program kan nå på denne computer. Den har ingen netværksadgang under kørsel, sender ingen telemetri og henter ingen modeller. Kun modelfiler, du selv leverer, bruges.
+	Models are managed in the Model Manager, not here.	Modeller håndteres i Modelstyringen, ikke her.

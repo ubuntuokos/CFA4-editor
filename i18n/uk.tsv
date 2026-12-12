@@ -5870,3 +5870,12 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.
 # F10-C19b: media layer
 	New Media Layer	Новий медіашар
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Середовище виведення
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Експериментально, лише для фахівців. Це запускає на цьому комп'ютері локальний сторонній рушій виведення. Використовуйте його, лише якщо розумієте, що це означає для пам'яті, місця на диску та безпеки.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Стан: не встановлено. Середовище вимкнено, і поки що його не можна ввімкнути звідси.
+	Enable the local inference runtime	Увімкнути локальне середовище виведення
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Експериментально, не перевірено: генерація тексту, чат, розуміння зображень, структуроване вилучення.
+	Not available: embeddings, audio and video.	Недоступно: вбудовування, звук і відео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Рушій працює як окремий процес, доступний на цьому комп'ютері лише цьому застосунку. Під час роботи він не має доступу до мережі, не надсилає телеметрію й не завантажує моделі. Використовуються лише файли моделей, які ви надали самі.
+	Models are managed in the Model Manager, not here.	Моделями керують у Менеджері моделей, а не тут.
