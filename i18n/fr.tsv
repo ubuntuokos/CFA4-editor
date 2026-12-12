@@ -5890,3 +5890,7 @@
 	Write what the narrator says first	Écrivez d’abord ce que dit le narrateur
 	Fit Narration to Clip	Ajuster la narration au clip
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP est diffusé sur des enceintes de cinéma : DCP-o-matic reçoit le mixage pour enceintes.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Écran de lecture plein écran
+	Warn when free space is below	Avertir quand l'espace libre est inférieur à
+	When a camera card is inserted	Lorsqu’une carte de caméra est insérée

@@ -122,11 +122,13 @@ portal and snap mounts…): Details, Capabilities (which CFA4 locations are on t
 its database, auto-save, the open project's folder, from `mediaCache.info`, `file.autoSaveStatus`,
 `project.inspect` and `mediaCache.databaseLocation`; a warning below 10 GB or 5 % free, whichever
 is more, and when a CFA4 location is read-only), Settings (a link to Media Cache) and Diagnostics.
-The Overview gets a row for each. Their Settings tabs carry two Qt-only preferences (engine keys
-without a category of their own, so the egui window does not list them):
-`displays.fullscreenPlayback` (`auto` or a display's system name; the editor's Full screen goes to
-that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the warning
-threshold in GB, 0 = the automatic 10 GB / 5 %).
+The Overview gets a row for each. Their Settings tabs carry two preferences that act in the Qt
+editor: `displays.fullscreenPlayback` (`auto` or a display's system name; the editor's Full screen
+goes to that display, and one that is not connected counts as Auto) and `storage.lowSpaceGb` (the
+warning threshold in GB, 0 = the automatic 10 GB / 5 %). Since CFA4-SETTINGS-HW-009 both pages are
+`prefs.schema` categories in the Hardware group (`displays`, `storage`): the schema lists their
+fields (agents and MCP see them), Reset… puts their defaults back, and the Storage Devices tab draws
+the schema's field (0 reads as Auto). The display list of the Displays tab stays Qt's screens.
 
 ## Cameras & Card Readers (CFA4-SETTINGS-HW-005 R1)
 
@@ -154,7 +156,8 @@ Notify (the default: the editor's status bar says so with an **Open** button, `s
 Open the Media Browser (on the card's root). The editor's `CardWatcher` watches the same removable
 places (or their parent until the first mount creates them), reads them again 1.5 s after a change
 and announces each new card once; the cards present at start are not announced. Like `displays` and
-`storage`, the engine keeps `cameras` without a schema category, so egui shows no field for it.
+`storage`, `cameras` is a `prefs.schema` category since CFA4-SETTINGS-HW-009: the card's Settings tab
+draws the schema's choice, an unknown value is refused by `prefs.set`, and Reset… sets Notify.
 
 ## Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
 

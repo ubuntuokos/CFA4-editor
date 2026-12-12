@@ -5888,3 +5888,7 @@ export.summary	Low	žema
 	Write what the narrator says first	Pirma parašykite, ką sako pasakotojas
 	Fit Narration to Clip	Pritaikyti įgarsinimą klipui
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Atkūrimo visame ekrane ekranas
+	Warn when free space is below	Įspėti, kai laisvos vietos mažiau nei
+	When a camera card is inserted	Įdėjus kameros kortelę

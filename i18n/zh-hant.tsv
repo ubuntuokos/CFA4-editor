@@ -5884,3 +5884,7 @@ export.summary	Low	低
 	Write what the narrator says first	請先輸入旁白內容
 	Fit Narration to Clip	讓旁白配合剪輯
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	全螢幕播放顯示器
+	Warn when free space is below	可用空間低於此值時警告
+	When a camera card is inserted	插入相機記憶卡時

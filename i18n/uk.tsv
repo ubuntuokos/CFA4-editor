@@ -5868,3 +5868,7 @@
 	Write what the narrator says first	Спершу напишіть, що каже диктор
 	Fit Narration to Clip	Підігнати закадровий текст під кліп
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Екран для повноекранного відтворення
+	Warn when free space is below	Попереджати, коли вільно менше ніж
+	When a camera card is inserted	Коли вставлено картку камери

@@ -5887,3 +5887,7 @@ export.summary	Low	matala
 	Write what the narrator says first	Kirjoita ensin, mitä kertoja sanoo
 	Fit Narration to Clip	Sovita kertojaääni leikkeeseen
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP soi elokuvateatterin kaiuttimista: DCP-o-matic saa kaiutinmiksauksen.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Koko näytön toiston näyttö
+	Warn when free space is below	Varoita, kun vapaata tilaa on alle
+	When a camera card is inserted	Kun kamerakortti asetetaan

@@ -5885,3 +5885,7 @@ export.summary	Low	nízká
 	Write what the narrator says first	Nejdřív napište, co říká vypravěč
 	Fit Narration to Clip	Přizpůsobit komentář klipu
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP hraje na kinových reproduktorech: DCP-o-matic dostane mix pro reproduktory.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Displej pro přehrávání na celou obrazovku
+	Warn when free space is below	Upozornit, když je volného místa méně než
+	When a camera card is inserted	Po vložení karty kamery

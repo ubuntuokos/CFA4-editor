@@ -5885,3 +5885,7 @@ export.summary	Low	laag
 	Write what the narrator says first	Schrijf eerst wat de verteller zegt
 	Fit Narration to Clip	Voice-over passend maken voor clip
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Scherm voor afspelen op volledig scherm
+	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
+	When a camera card is inserted	Als een camerakaart wordt geplaatst

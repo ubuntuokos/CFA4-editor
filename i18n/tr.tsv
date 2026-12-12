@@ -5886,3 +5886,7 @@ export.summary	Low	düşük
 	Write what the narrator says first	Önce anlatıcının ne söylediğini yazın
 	Fit Narration to Clip	Anlatımı klibe sığdır
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Tam ekran oynatma ekranı
+	Warn when free space is below	Boş alan şunun altına düşünce uyar
+	When a camera card is inserted	Bir kamera kartı takıldığında

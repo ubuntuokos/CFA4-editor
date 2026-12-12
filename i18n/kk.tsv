@@ -5887,3 +5887,7 @@ export.summary	Low	төмен
 	Write what the narrator says first	Алдымен диктор не айтатынын жазыңыз
 	Fit Narration to Clip	Дикторлық мәтінді клипке сәйкестендіру
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Толық экранда ойнату экраны
+	Warn when free space is below	Бос орын мынадан аз болса, ескерту
+	When a camera card is inserted	Камера картасы салынғанда

@@ -59,7 +59,7 @@ from .settings_memory import MEMORY_PAGE, MemoryPages
 from .settings_cameras import CAMERAS_PAGE, Camera, CameraPages, cameras, removable_roots
 from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletPages, tablets
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
-from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, QT_ONLY_PAGES, HardwarePages, _label, arrange
+from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
@@ -420,11 +420,13 @@ class PreferencesDialog(QDialog):
         self.local = DevicePages(self, engine, self._hardware_changed, displays or screens, mounts or volumes, lambda: self.values)
         self.local.open_page = self.select_page
         self.local.set_value = lambda k, v: self.set_value(k, v)
+        self.local.field = self._schema_field
         # Cameras & Card Readers: Qt's video inputs and the camera cards (CFA4-SETTINGS-HW-005)
         self.cameras = CameraPages(self, self._hardware_changed, video_inputs or cameras, mounts or volumes, card_roots or removable_roots, engine,
                                    **({"gvfs_fn": gvfs} if gvfs is not None else {}))
         self.cameras.browse = browse
         self.cameras.set_value = lambda k, v: self.set_value(k, v)
+        self.cameras.field = self._schema_field
         self.cameras.value = self.local.value
         # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
         self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
@@ -620,7 +622,7 @@ class PreferencesDialog(QDialog):
         if b is not None:
             b.setChecked(True)
         # the Qt-only pages' keys belong to other categories (Playback), which reset them
-        self.reset_button.setEnabled(page not in QT_ONLY_PAGES)
+        self.reset_button.setEnabled(page not in QT_ONLY_PAGES and not self.category().get("qtOnly"))
         self.hardware.load(page)
         self.local.load(page)
         self.cameras.load(page)
@@ -719,6 +721,9 @@ class PreferencesDialog(QDialog):
             # the device page; the frame cache goes on its Settings tab, ramReservedGb acts nowhere (D7)
             self._memory_rows = [r for r in _without_keys(rows, MEMORY_HIDDEN_KEYS) if not (r.get("type") == "custom" and r.get("id") == "memoryInfo")]
             rows = [{"type": "custom", "id": "memoryDevice"}]
+        if any(r.get("type") == "custom" and r.get("id") in DEVICE_ROWS for r in rows):
+            # a device page (CFA4-SETTINGS-HW-009): its fields go on the device's Settings tab (_schema_field)
+            rows = [{"type": "custom", "id": DEVICE_ROWS[str(r.get("id"))]} for r in rows if r.get("type") == "custom" and r.get("id") in DEVICE_ROWS]
         self._rows(page, col, rows)
         if self.message:
             col.addWidget(self._note(page, self.message, "settings.message"))
@@ -729,6 +734,19 @@ class PreferencesDialog(QDialog):
         if self.page == "controlSurfaces":
             self._load_surface_extras()
         self._reveal_focus()
+
+    def _schema_field(self, parent: QWidget, key: str) -> QWidget | None:
+        """The prefs.schema field ``key`` of the page shown, for a device page's Settings tab
+        (CFA4-SETTINGS-HW-009); None when the engine's schema has no such field."""
+        found = field_rows(self.category().get("rows"), (key,))
+        f = found[0].get("field") if found else None
+        if not isinstance(f, dict):
+            return None
+        self.label_w = 150  # the tab sits beside the device list: a narrower label column
+        try:
+            return self._field(parent, f)
+        finally:
+            self.label_w = LABEL_W
 
     def _note(self, parent: QWidget, text: str, name: str = "") -> QLabel:
         label = QLabel(tr(text), parent)

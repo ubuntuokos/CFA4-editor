@@ -1171,7 +1171,7 @@ fn hostile_project_defaults_fall_back() {
 
 #[test]
 fn display_and_storage_prefs_are_settable_and_clamped() {
-    // CFA4-SETTINGS-HW-004 R4: Qt-only keys, no category of their own (the egui window has no such page)
+    // CFA4-SETTINGS-HW-004 R4; HW-009: the Displays and Storage Devices categories
     let mut s = Session::default();
     assert_eq!(s.execute("prefs.get", json!({"key": "displays.fullscreenPlayback"})).unwrap(), json!("auto"));
     assert_eq!(s.execute("prefs.get", json!({"key": "storage.lowSpaceGb"})).unwrap(), json!(0));
@@ -1188,24 +1188,35 @@ fn display_and_storage_prefs_are_settable_and_clamped() {
     // a hand-edited file is repaired on load
     let p = Preferences::from_value(json!({"displays": {"fullscreenPlayback": ""}, "storage": {"lowSpaceGb": 999_999}}));
     assert_eq!((p.displays.fullscreen_playback.as_str(), p.storage.low_space_gb), ("auto", settings::LOW_SPACE_GB_MAX));
-    assert!(settings::category("displays").is_none() && settings::category("storage").is_none());
+    // HW-009: both have a category in the Hardware group, so prefs.schema lists and resets them
+    for (id, key) in [("displays", "displays.fullscreenPlayback"), ("storage", "storage.lowSpaceGb")] {
+        assert_eq!(settings::category(id).map(|c| c.group), Some("hardware"), "{id}");
+        assert!(settings::field(key).is_some_and(|f| f.wired), "{key}");
+        let cat = s.execute("prefs.schema", json!({"category": id})).unwrap()["categories"][0].clone();
+        assert!(cat["fields"].as_array().unwrap().iter().any(|f| f["key"] == key), "{key}");
+    }
+    assert!(matches!(settings::field("storage.lowSpaceGb").map(|f| f.kind), Some(Kind::Int { max, .. }) if max == f64::from(settings::LOW_SPACE_GB_MAX)));
+    let defaults = s.execute("prefs.schema", json!({"category": "storage"})).unwrap()["categories"][0]["defaults"].clone();
+    assert_eq!(defaults, json!({"lowSpaceGb": 0}));
 }
 
 #[test]
 fn camera_card_action_is_settable_and_repaired() {
-    // CFA4-SETTINGS-HW-005 R5: Qt-only key, no category of its own (as displays / storage)
+    // CFA4-SETTINGS-HW-005 R5; HW-009: the Cameras & Card Readers category
     let mut s = Session::default();
     assert_eq!(s.execute("prefs.get", json!({"key": "cameras.onCardInserted"})).unwrap(), json!("notify"));
-    for v in settings::CARD_INSERTED {
+    for (v, _) in settings::CARD_INSERTED {
         s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": v})).unwrap();
         assert_eq!(s.prefs.cameras.on_card_inserted, *v);
     }
-    s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": "importEverything"})).unwrap();
-    assert_eq!(s.prefs.cameras.on_card_inserted, "notify");
+    // the schema's choice refuses an unknown action; the value stays as it was
+    assert!(s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": "importEverything"})).is_err());
+    assert_eq!(s.prefs.cameras.on_card_inserted, "openMediaBrowser");
     assert!(s.execute("prefs.set", json!({"key": "cameras.onCardInserted", "value": 3})).is_err());
     let p = Preferences::from_value(json!({"cameras": {"onCardInserted": ""}}));
     assert_eq!(p.cameras.on_card_inserted, "notify");
-    assert!(settings::category("cameras").is_none());
+    assert_eq!(settings::category("cameras").map(|c| c.group), Some("hardware"));
+    assert!(settings::field("cameras.onCardInserted").is_some_and(|f| f.wired && matches!(f.kind, Kind::Choice(c) if c == settings::CARD_INSERTED)));
 }
 
 #[test]

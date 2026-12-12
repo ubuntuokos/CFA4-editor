@@ -6114,3 +6114,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Replace keyframes	Kulcskockák cseréje
 	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Teljes képernyős lejátszás kijelzője
+	Warn when free space is below	Figyelmeztetés, ha a szabad hely kevesebb, mint
+	When a camera card is inserted	Kamerakártya behelyezésekor

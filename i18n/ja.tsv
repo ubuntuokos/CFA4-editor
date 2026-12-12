@@ -5894,3 +5894,7 @@
 	Write what the narrator says first	先にナレーターが話す内容を入力してください
 	Fit Narration to Clip	ナレーションをクリップに合わせる
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	フルスクリーン再生のディスプレイ
+	Warn when free space is below	空き容量がこれを下回ると警告
+	When a camera card is inserted	カメラカードが挿入されたとき

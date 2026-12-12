@@ -5888,3 +5888,7 @@ export.summary	Low	nizka
 	Write what the narrator says first	Najprej napišite, kaj pove pripovedovalec
 	Fit Narration to Clip	Prilagodi pripoved posnetku
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se predvaja na kinodvoranskih zvočnikih: DCP-o-matic dobi miks za zvočnike.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Zaslon za celozaslonsko predvajanje
+	Warn when free space is below	Opozori, ko je prostega prostora manj kot
+	When a camera card is inserted	Ko je vstavljena kartica kamere

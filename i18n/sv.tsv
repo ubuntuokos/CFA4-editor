@@ -5887,3 +5887,7 @@ export.summary	Low	låg
 	Write what the narrator says first	Skriv först vad berättaren säger
 	Fit Narration to Clip	Anpassa berättarröst till klipp
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skärm för uppspelning i helskärm
+	Warn when free space is below	Varna när ledigt utrymme är under
+	When a camera card is inserted	När ett kamerakort sätts i
