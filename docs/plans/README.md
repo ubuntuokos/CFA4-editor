@@ -139,6 +139,7 @@ fájlok listája bővül.
 | `CFA4-QT6-FINISH-001` | [CFA4-QT6-FINISH-001.md](CFA4-QT6-FINISH-001.md) | nincs megadva | – |
 | `CFA4-QT6-UI-ELEMZES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-RENDER-INTEGRATION-PLAN-001` | [CFA4-RENDER-INTEGRATION-PLAN-001.md](CFA4-RENDER-INTEGRATION-PLAN-001.md) | nincs megadva | – |
+| `CFA4-ROCM-TECHNOLOGY-ADAPTATION-001` | [CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md](CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md) | nincs megadva | 2026-12-12 |
 | `CFA4-RULE-PERF-GATE-001` | [CFA4-RULE-PERF-GATE-001.md](CFA4-RULE-PERF-GATE-001.md) | nincs megadva | – |
 | `CFA4-RULES-REFS-CLEANUP-001` | [CFA4-RULES-REFS-CLEANUP-001.md](CFA4-RULES-REFS-CLEANUP-001.md) | nincs megadva | – |
 | `CFA4-SCE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
