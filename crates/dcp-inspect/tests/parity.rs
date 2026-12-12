@@ -51,8 +51,8 @@ fn project() -> (Arc<Project>, ItemId, SourceMap) {
     let vi = p.make_track_item(v, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(50)), r).unwrap();
     let ai = p.make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(50)), r).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items.push(vi);
-    q.audio_tracks[0].items.push(ai);
+    q.video_tracks[0].items.push(vi.into());
+    q.audio_tracks[0].items.push(ai.into());
     let mut m = SourceMap::default();
     m.0.insert(v, Arc::new(white));
     m.0.insert(a, Arc::new(tone));

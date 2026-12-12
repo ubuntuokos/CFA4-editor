@@ -62,7 +62,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         .enumerate()
         .map(|(li, &ei)| {
             let e = &it.effects[ei];
-            json!({"layer": li, "effectIndex": ei, "kind": if e.effect == graphic::TEXT_LAYER { "text" } else { "shape" }, "name": layer_display_name(e, li), "enabled": e.enabled})
+            json!({"layer": li, "effectIndex": ei, "kind": layer_kind(e), "name": layer_display_name(e, li), "enabled": e.enabled})
         })
         .collect();
     let selected = s.state.graphic_layers.first().copied().filter(|l| *l < idx.len());
@@ -86,6 +86,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         },
         "rollModes": RollMode::ALL.iter().map(|r| json!([roll_name(*r), r.label()])).collect::<Vec<_>>(),
         "shapes": graphic::SHAPE_OPTS,
+        "fits": graphic::FIT_OPTS,
         "fillKinds": graphic::FILL_KIND_OPTS,
         "strokes": graphic::STROKE_OPTS,
         "reveals": graphic::REVEAL_OPTS,
@@ -110,7 +111,11 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
     }
     out["params"] = Value::Object(params);
     out["effectIndex"] = json!(idx[l]);
-    out["kind"] = json!(if e.effect == graphic::TEXT_LAYER { "text" } else { "shape" });
+    out["kind"] = json!(layer_kind(e));
+    if let Some(item) = e.layer.as_ref().and_then(|x| x.item) {
+        // the picture a media layer shows: its project item's name (empty when it was deleted)
+        out["media"] = json!({"item": item.0, "name": s.project.item(item).map(|p| p.name.clone()).unwrap_or_default()});
+    }
     if let Some(pin) = e.layer.as_ref().and_then(|x| x.pin.clone()) {
         let to = match pin.to {
             PinTarget::Frame => json!("frame"),
@@ -119,6 +124,15 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         out["pin"] = json!({"to": to, "left": pin.left, "top": pin.top, "right": pin.right, "bottom": pin.bottom});
     }
     Ok(out)
+}
+
+/// What a layer is, for the panel: its sections depend on it.
+fn layer_kind(e: &cfa4_project::EffectInstance) -> &'static str {
+    match e.effect.as_str() {
+        graphic::TEXT_LAYER => "text",
+        graphic::MEDIA_LAYER => "media",
+        _ => "shape",
+    }
 }
 
 #[cfg(test)]

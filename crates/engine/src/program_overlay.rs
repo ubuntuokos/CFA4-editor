@@ -229,6 +229,14 @@ fn graphics(s: &Session) -> Value {
                         "cornerRadius": num(f64::from(sh.corner_radius)),
                     });
                 }
+                LayerContent::Media(md) => {
+                    v["media"] = json!({
+                        "item": md.item.map(|i| i.0),
+                        "size": [num(f64::from(md.size.0)), num(f64::from(md.size.1))],
+                        "fit": md.fit,
+                        "cornerRadius": num(f64::from(md.corner_radius)),
+                    });
+                }
             }
             layers.push(v);
         }

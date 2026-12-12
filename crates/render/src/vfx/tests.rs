@@ -1642,7 +1642,7 @@ mod pipeline {
         for (i, e) in fx.into_iter().enumerate() {
             ti.effects.insert(i, e);
         }
-        p.sequence_mut(seq).unwrap().video_tracks[track].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[track].items.push(ti.into());
     }
 
     #[test]

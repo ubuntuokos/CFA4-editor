@@ -64,7 +64,7 @@ fn project() -> (Project, ItemId) {
         let ti = p.make_track_item(a, kind, r.tick_of(start), TimeRange::new(r.tick_of(src), r.tick_of(dur)), r).unwrap();
         ids.push(ti.id);
         let q = p.sequence_mut(s).unwrap();
-        q.tracks_mut(kind)[0].items.push(ti);
+        q.tracks_mut(kind)[0].items.push(ti.into());
     }
     for (kind, i, eff) in [(TrackKind::Video, 0, "cross_dissolve"), (TrackKind::Audio, 2, "constant_power")] {
         let id = TransitionId(p.alloc_id());
@@ -388,7 +388,7 @@ fn premiere_style_layers_and_nested_compositions_are_read() {
         (TrackKind::Video, 2, media, 60, 20, 100),
     ] {
         let ti = p.make_track_item(item, kind, r.tick_of(start), TimeRange::new(r.tick_of(src), r.tick_of(dur)), r).unwrap();
-        p.sequence_mut(outer).unwrap().tracks_mut(kind)[track].items.push(ti);
+        p.sequence_mut(outer).unwrap().tracks_mut(kind)[track].items.push(ti.into());
     }
     let (ours, report) = export(&p, outer, &AafOptions::default()).unwrap();
     assert!(!report.has_warnings(), "{report}");

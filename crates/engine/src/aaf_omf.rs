@@ -183,7 +183,7 @@ fn render_clip(s: &Session, seq: ItemId, need: &AudioNeed, sample_rate: u32, bit
     let channels = track.channels.fixed_channels().map_or(2, |n| n as u32);
     if let Some(t) = p.sequence_mut(rs).and_then(|r| r.audio_tracks.first_mut()) {
         t.channels = track.channels;
-        t.items = vec![c];
+        t.items = vec![c.into()];
     }
     let buf: Arc<Mutex<Vec<u8>>> = Arc::default();
     let sink_buf = buf.clone();

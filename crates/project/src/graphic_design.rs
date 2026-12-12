@@ -41,11 +41,15 @@ pub struct LayerExtra {
     /// Responsive Design – Position.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pin: Option<Pin>,
+    /// The project item (picture or video) a media layer shows (F10-C19b). Named `item`, like a
+    /// clip's, so the project tools that follow item references find it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub item: Option<crate::ItemId>,
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none()
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none()
     }
 }
 

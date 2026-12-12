@@ -328,7 +328,7 @@ fn reads_automation(s: &Session, strip: TrackId, lane: &str, t: Tick, clip: Opti
         let (eff, par) = clip_target(lane);
         let animated = seq
             .mix_track(strip)
-            .and_then(|tr| clip.and_then(|id| tr.items.iter().find(|c| c.id == id)).or_else(|| tr.item_at(t)))
+            .and_then(|tr| clip.and_then(|id| tr.items.iter().find(|c| c.id == id).map(|c| &**c)).or_else(|| tr.item_at(t)))
             .and_then(|c| c.effect(eff).and_then(|e| e.param(par)).map(Param::is_animated))
             .unwrap_or(false);
         return animated && clip_mode(s, strip).reads();
@@ -766,7 +766,7 @@ fn add_submix(s: &mut Session, p: &Value) -> Result<Value> {
         let n = seq.submix_tracks.len() + 1;
         let mut t = Track::new(id, TrackKind::Audio, name.unwrap_or_else(|| format!("Submix {n}")));
         t.channels = channels;
-        seq.submix_tracks.push(t);
+        seq.submix_tracks.push(t.into());
         Ok(id)
     })?;
     let seq = active_seq(s)?;
