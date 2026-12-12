@@ -2953,6 +2953,34 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "enum",
+   "module": "external_log.rs",
+   "name": "Decision"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_log.rs",
+   "name": "ExternalLog"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_log.rs",
+   "name": "LogEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "external_log.rs",
+   "name": "Purpose"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
    "module": "external_prefs.rs",
    "name": "Disabled"
   },
