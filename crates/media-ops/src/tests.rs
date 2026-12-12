@@ -309,7 +309,7 @@ fn input_count_is_checked() {
 
 #[test]
 fn the_nonce_is_checked() {
-    let (work, media) = setup("nonce");
+    let (work, media) = setup("run_tag");
     for bad in ["", "a/b", "..", "a b"] {
         assert!(matches!(rejected(plan::build(&request(base(&work, &media, "probe")), &rt(), bad)), Reject::Limit(_)), "{bad:?}");
     }

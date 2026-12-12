@@ -76,9 +76,9 @@ impl Env {
         std::fs::write(&p, mode).unwrap();
         p
     }
-    fn plan(&self, input: &Path, timeout: u64, nonce: &str) -> plan::Plan {
+    fn plan(&self, input: &Path, timeout: u64, run_tag: &str) -> plan::Plan {
         let req = json!({"operation": "loudness", "inputs": [input], "output": self.work().join("final.mov"), "readRoots": [self.root.join("media")], "workDir": self.work(), "timeoutSeconds": timeout});
-        plan::build(&Request::parse(&req.to_string()).unwrap(), &self.rt, nonce).unwrap()
+        plan::build(&Request::parse(&req.to_string()).unwrap(), &self.rt, run_tag).unwrap()
     }
     fn work_files(&self) -> Vec<String> {
         let mut v: Vec<String> = std::fs::read_dir(self.work()).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();

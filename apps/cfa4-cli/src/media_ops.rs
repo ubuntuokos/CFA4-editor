@@ -50,7 +50,7 @@ fn list() -> Value {
 }
 
 /// A fresh name part for staging files: the process id and the clock, in hex.
-fn nonce() -> String {
+fn run_tag() -> String {
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     format!("{:x}{:x}", std::process::id(), nanos)
 }
@@ -74,7 +74,7 @@ pub fn run(a: &Args) {
         }
         Some(sub @ ("plan" | "run")) => {
             let Some(text) = a.pos(2) else { crate::usage(USAGE) };
-            let built = Request::parse(text).and_then(|req| plan::build(&req, &runtime(), &nonce()));
+            let built = Request::parse(text).and_then(|req| plan::build(&req, &runtime(), &run_tag()));
             let p = match built {
                 Ok(p) => p,
                 Err(e) => rejected(&e),
