@@ -107,7 +107,7 @@ pub fn skip_hrd(r: &mut BitReader<'_>, common: bool, max_sub_layers_minus1: u32)
         }
         let mut cpb_cnt = 1;
         if !low_delay {
-            cpb_cnt = r.read_ue()? + 1;
+            cpb_cnt = r.read_ue()?.saturating_add(1);
             ensure!(cpb_cnt <= 32, "cpb_cnt_minus1 out of range");
         }
         if nal {
@@ -563,24 +563,24 @@ impl Sps {
         if r.read_flag()? {
             conf_win = (r.read_ue()?, r.read_ue()?, r.read_ue()?, r.read_ue()?);
         }
-        let bit_depth_luma = r.read_ue()? + 8;
-        let bit_depth_chroma = r.read_ue()? + 8;
+        let bit_depth_luma = r.read_ue()?.saturating_add(8);
+        let bit_depth_chroma = r.read_ue()?.saturating_add(8);
         ensure!(bit_depth_luma <= 16 && bit_depth_chroma <= 16, "bit depth out of range");
-        let log2_max_poc_lsb = r.read_ue()? + 4;
+        let log2_max_poc_lsb = r.read_ue()?.saturating_add(4);
         ensure!(log2_max_poc_lsb <= 16, "log2_max_pic_order_cnt_lsb_minus4 out of range");
         let ordering_all = r.read_flag()?;
         let (mut dpb, mut reorder, mut latency) = (1, 0, 0);
         let start = if ordering_all { 0 } else { max_sub_layers_minus1 };
         for _ in start..=max_sub_layers_minus1 {
             // the values of the highest sub-layer are used
-            dpb = r.read_ue()? + 1;
+            dpb = r.read_ue()?.saturating_add(1);
             reorder = r.read_ue()?;
             latency = r.read_ue()?;
         }
         ensure!(dpb <= 16 && reorder <= 16, "sps_max_dec_pic_buffering out of range");
-        let log2_min_cb = r.read_ue()? + 3;
+        let log2_min_cb = r.read_ue()?.saturating_add(3);
         let log2_ctb = log2_min_cb + r.read_ue()?;
-        let log2_min_tb = r.read_ue()? + 2;
+        let log2_min_tb = r.read_ue()?.saturating_add(2);
         let log2_max_tb = log2_min_tb + r.read_ue()?;
         ensure!((4..=6).contains(&log2_ctb) && log2_min_cb <= log2_ctb, "CTB size out of range");
         ensure!(log2_min_tb < log2_min_cb && log2_max_tb <= log2_ctb.min(5), "transform block sizes out of range");
@@ -600,7 +600,7 @@ impl Sps {
         if pcm {
             pcm_bit_depth_luma = r.read_bits(4)? + 1;
             pcm_bit_depth_chroma = r.read_bits(4)? + 1;
-            log2_min_pcm = r.read_ue()? + 3;
+            log2_min_pcm = r.read_ue()?.saturating_add(3);
             log2_max_pcm = log2_min_pcm + r.read_ue()?;
             pcm_loop_filter_disabled = r.read_flag()?;
             ensure!(pcm_bit_depth_luma <= bit_depth_luma && pcm_bit_depth_chroma <= bit_depth_chroma, "PCM bit depth out of range");
@@ -825,8 +825,8 @@ impl Pps {
         let num_extra_slice_header_bits = r.read_bits(3)?;
         let sign_data_hiding = r.read_flag()?;
         let cabac_init_present = r.read_flag()?;
-        let num_ref_idx_l0_default = r.read_ue()? + 1;
-        let num_ref_idx_l1_default = r.read_ue()? + 1;
+        let num_ref_idx_l0_default = r.read_ue()?.saturating_add(1);
+        let num_ref_idx_l1_default = r.read_ue()?.saturating_add(1);
         ensure!(num_ref_idx_l0_default <= 15 && num_ref_idx_l1_default <= 15, "num_ref_idx_default_active out of range");
         let init_qp = 26 + r.read_se()?;
         let constrained_intra_pred = r.read_flag()?;
@@ -847,8 +847,8 @@ impl Pps {
         let (mut column_widths, mut row_heights) = (Vec::new(), Vec::new());
         let mut loop_filter_across_tiles = true;
         if tiles_enabled {
-            num_tile_columns = r.read_ue()? + 1;
-            num_tile_rows = r.read_ue()? + 1;
+            num_tile_columns = r.read_ue()?.saturating_add(1);
+            num_tile_rows = r.read_ue()?.saturating_add(1);
             ensure!(num_tile_columns <= 64 && num_tile_rows <= 64, "too many tiles");
             uniform_spacing = r.read_flag()?;
             if !uniform_spacing {
@@ -875,7 +875,7 @@ impl Pps {
         }
         let scaling_list = if r.read_flag()? { Some(ScalingList::parse(&mut r)?) } else { None };
         let lists_modification_present = r.read_flag()?;
-        let log2_parallel_merge_level = r.read_ue()? + 2;
+        let log2_parallel_merge_level = r.read_ue()?.saturating_add(2);
         ensure!(log2_parallel_merge_level <= 6, "log2_parallel_merge_level out of range");
         let slice_header_extension_present = r.read_flag()?;
         let mut range_extension = false;
@@ -886,7 +886,7 @@ impl Pps {
             if extension_flags & 0x80 != 0 {
                 // pps_range_extension()
                 if transform_skip {
-                    let v = r.read_ue()? + 2;
+                    let v = r.read_ue()?.saturating_add(2);
                     ensure!(v <= 5, "log2_max_transform_skip_block_size_minus2 out of range");
                     rext.log2_max_transform_skip_size = v;
                 }
@@ -894,7 +894,7 @@ impl Pps {
                 rext.chroma_qp_offset_list_enabled = r.read_flag()?;
                 if rext.chroma_qp_offset_list_enabled {
                     rext.diff_cu_chroma_qp_offset_depth = r.read_ue()?;
-                    let n = r.read_ue()? + 1;
+                    let n = r.read_ue()?.saturating_add(1);
                     ensure!(n <= 6, "chroma_qp_offset_list_len_minus1 out of range");
                     for _ in 0..n {
                         let (cb, cr) = (r.read_se()?, r.read_se()?);
