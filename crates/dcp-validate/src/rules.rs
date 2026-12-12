@@ -54,6 +54,7 @@ pub const RDD52_PACKING_LIST: &str = "DCP.RDD52.005";
 pub const RDD52_ENCRYPTION: &str = "DCP.RDD52.006";
 pub const RDD52_METADATA: &str = "DCP.RDD52.007";
 pub const RDD52_MIC: &str = "DCP.RDD52.008";
+pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -104,6 +105,11 @@ pub const RULES: &[Rule] = &[
     r(RDD52_ENCRYPTION, "When any track file of a composition is encrypted, all are (RDD 52 section 10.1)", "ISDCF-01"),
     r(RDD52_METADATA, "The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)", "ISDCF-01"),
     r(RDD52_MIC, "Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)", "ISDCF-01"),
+    r(
+        RDD52_TRACKS,
+        "The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)",
+        "ISDCF-02",
+    ),
     r(REF_ENGINE, "Reference engine messages outside the catalogue rules", "DCP-04"),
 ];
 

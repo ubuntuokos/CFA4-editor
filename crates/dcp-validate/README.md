@@ -73,7 +73,7 @@ and version, so an earlier run can be repeated with the same rules.
 | `audio-quality` | 1 | |
 | `security` | 1 | |
 | `delivery-preflight` | 2 | requires `DCP.PIC.001` (DCP-06) |
-| `rdd52-bv21` | 1 | SMPTE RDD 52:2020 (Bv2.1): the SMPTE cinema rules plus `DCP.RDD52.001`…`008` (ISDCF-01) |
+| `rdd52-bv21` | 1 | SMPTE RDD 52:2020 (Bv2.1): the SMPTE cinema rules plus `DCP.RDD52.001`…`009` (ISDCF-01, ISDCF-02) |
 
 The history is `profile::HISTORY`. Changing a built-in profile's rules means adding a version there.
 
@@ -141,6 +141,7 @@ The native backend implements these rules:
 | `DCP.RDD52.001`…`003` | Picture formats of RDD 52 Table 1 (no Full container; 4K is 2D at 24), a TLM marker in every frame, 48 kHz sound. Only in `rdd52-bv21`. |
 | `DCP.RDD52.004`…`006` | RDD 52 composition rules (annotation, timed text `EntryPoint` 0, `Hash`, `FFEC`/`FFMC` of a feature, `FFOC`/`LFOC`, signature), packing list rules (annotation, signature) and all-or-nothing encryption. Only in `rdd52-bv21`. |
 | `DCP.RDD52.007` | The composition has a `CompositionMetadataAsset` (RDD 52 8.6.1); its fields and `VersionNumber` are not yet checked. Only in `rdd52-bv21`. |
+| `DCP.RDD52.009` | No `MainCaption` and no `ClosedSubtitle` (RDD 52 8.3.1); a subtitle track on every reel or none, the same number of `ClosedCaption` tracks on every reel (8.3.2). Profile version 3. Only in `rdd52-bv21`. |
 | `DCP.RDD52.008` | Encrypted picture and sound track files carry the HMAC-SHA1 message integrity code (RDD 52 10.1). Only in `rdd52-bv21`. One key per reel is not an RDD 52 rule and is left to the DCSS comparison. |
 
 `DCP.MARK.001` checks each composition's markers:
