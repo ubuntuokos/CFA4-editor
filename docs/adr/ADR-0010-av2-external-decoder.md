@@ -18,7 +18,7 @@ ADR-t ír elő. Az AV2-00 mérései (AVM v1.0.0 `966a7d7` orákulum, 8 vektoros 
 | dav2d HEAD `326a357` | 2026-11-05 | 7/8 | A 4:4:4 vektoron SIGSEGV (azóta javítva) |
 | dav2d 0.0.1 (egyetlen kiadás) | 2026-11-05 | 2/8 | AVM v15-alapú, elavult |
 | rav2d 0.4.2 (Rust, BSD-2-Clause) | 2026-11-11 | 4/8 | Intra-only, páratlan méret, 4:4:4, 4:0:0 hibás |
-| FFmpeg 9.0.2 / `master` | 2026-11-07 | – | Nincs AV2, nincs `libdav2d` wrapper |
+| FFmpeg 9.1 (`n9.1`) / `master` | 2026-11-07 | – | Nincs AV2, nincs `libdav2d` wrapper |
 | GStreamer | 2026-10-29 | – | Nincs AV2-elem |
 
 Tanulság: a legjobb jelölt (dav2d) C-kód, kiadása nincs, és egy hete még összeomlott konform
