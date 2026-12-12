@@ -363,3 +363,112 @@ fn doctor_accepts_a_complete_fake_installation() {
     let old = Runtime { min_ffmpeg: (99, 0, 0), ..rt };
     assert!(runtime::doctor(&old).checks.iter().any(|c| c.id == "ffmpeg.version" && c.status == runtime::Status::Fail));
 }
+
+mod contract {
+    use super::*;
+    use serde_json::Value;
+
+    fn snapshot() -> Value {
+        serde_json::from_str(include_str!("../../../docs/plans/CFA4-FFMPEG-SKILL-PLAN-001/contract-2.22.1.json")).unwrap()
+    }
+
+    #[test]
+    fn the_snapshot_is_the_pinned_release() {
+        let s = snapshot();
+        assert_eq!(s["skill"]["version"], runtime::PINNED_VERSION);
+        assert_eq!(s["tools"].as_array().unwrap().len(), OPERATIONS.len());
+    }
+
+    /// AC-02 / contract diff: every flag, every fixed argument and every choice of the catalog exists in
+    /// the pinned release's contract (the quarterly review runs this against the new snapshot).
+    #[test]
+    fn every_catalog_flag_and_choice_exists_in_the_contract() {
+        let s = snapshot();
+        for op in OPERATIONS {
+            let tool = s["tools"].as_array().unwrap().iter().find(|t| t["name"] == op.name).unwrap_or_else(|| panic!("{} missing in the contract", op.name));
+            assert_eq!(tool["script"], op.script, "{}", op.name);
+            let props = tool["properties"].as_object().unwrap();
+            let flag_known = |flag: &str| props.values().any(|p| p["cli"].as_array().is_some_and(|c| c.iter().any(|f| f == flag)));
+            for p in op.params {
+                assert!(flag_known(p.flag), "{}: {} is not in the contract", op.name, p.flag);
+                if let catalog::Kind::Choice(list) = p.kind {
+                    let prop = props.values().find(|v| v["cli"].as_array().is_some_and(|c| c.iter().any(|f| f == p.flag))).unwrap();
+                    let allowed: Vec<&str> = prop["enum"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+                    for choice in list {
+                        assert!(allowed.contains(choice), "{}: {choice} is not a choice of {}", op.name, p.flag);
+                    }
+                }
+            }
+            for fixed in op.fixed {
+                let flag = fixed.split('=').next().unwrap();
+                assert!(flag_known(flag), "{}: fixed {fixed} is not in the contract", op.name);
+            }
+            for common in ["--json", "--timeout"] {
+                assert!(flag_known(common), "{}: {common}", op.name);
+            }
+        }
+    }
+}
+
+mod outcomes {
+    use crate::outcome::{Exit, Kind, MAX_STDOUT_BYTES, classify};
+
+    #[test]
+    fn a_completed_run_may_be_committed() {
+        let o = classify(Exit::Code(0), br#"{"status":"completed","output":"/w/o.mov"}"#);
+        assert!(o.completed && o.kind.is_none() && o.result.is_some());
+    }
+
+    #[test]
+    fn skill_error_kinds_map_to_cfa4_kinds() {
+        let cases = [
+            ("input", Kind::Failed),
+            ("ffmpeg", Kind::Failed),
+            ("output", Kind::Failed),
+            ("verification", Kind::VerificationFailed),
+            ("timeout", Kind::Timeout),
+            ("interrupted", Kind::Cancelled),
+            ("missing_tool", Kind::MissingTool),
+            ("future-kind", Kind::Failed),
+        ];
+        for (skill, want) in cases {
+            let doc = format!(r#"{{"status":"failed","error":{{"kind":"{skill}","message":"m","reason":"r"}}}}"#);
+            let o = classify(Exit::Code(1), doc.as_bytes());
+            assert!(!o.completed, "{skill}");
+            assert_eq!(o.kind, Some(want), "{skill}");
+            assert_eq!(o.skill_kind.as_deref(), Some(skill));
+            assert_eq!(o.message, "m");
+        }
+    }
+
+    #[test]
+    fn a_verification_failure_still_carries_its_rows() {
+        let o = classify(Exit::Code(1), br#"{"status":"failed","error":{"kind":"verification","message":"loudness"},"checks":[1]}"#);
+        assert_eq!(o.kind, Some(Kind::VerificationFailed));
+        assert!(o.result.is_some_and(|r| r["checks"].is_array()));
+    }
+
+    #[test]
+    fn contradictions_and_garbage_are_never_completed() {
+        // `completed` next to a non-zero code
+        assert!(!classify(Exit::Code(1), br#"{"status":"completed"}"#).completed);
+        // exit 0 without a completed document
+        assert_eq!(classify(Exit::Code(0), b"").kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), b"not json").kind, Some(Kind::MalformedOutput));
+        assert_eq!(classify(Exit::Code(0), br#"{"status":"failed"}"#).kind, Some(Kind::MalformedOutput));
+        // oversized
+        assert_eq!(classify(Exit::Code(0), &vec![b' '; MAX_STDOUT_BYTES + 1]).kind, Some(Kind::MalformedOutput));
+    }
+
+    #[test]
+    fn exit_codes_without_a_document_and_runner_stops() {
+        assert_eq!(classify(Exit::Code(127), b"").kind, Some(Kind::MissingTool));
+        assert_eq!(classify(Exit::Code(124), b"").kind, Some(Kind::Timeout));
+        assert_eq!(classify(Exit::Code(130), b"").kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Code(143), b"").kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Code(2), b"").kind, Some(Kind::Failed));
+        assert_eq!(classify(Exit::TimedOut, b"").kind, Some(Kind::Timeout));
+        assert_eq!(classify(Exit::Cancelled, b"").kind, Some(Kind::Cancelled));
+        assert_eq!(classify(Exit::Signal, b"").kind, Some(Kind::Cancelled));
+    }
+}

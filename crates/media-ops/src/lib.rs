@@ -13,6 +13,7 @@
 //!   directly in the work directory).
 //! - [`plan`]: request → [`plan::Plan`] (the exact argument vector, the clean environment, the staging
 //!   names). Building a plan runs nothing.
+//! - [`outcome`]: the skill's stdout and exit → CFA4's error kinds (F2).
 //! - [`runtime`]: where the pinned skill, CFA4's FFmpeg and Python are, and the `doctor` report.
 //!
 //! Executing a plan (process group, sandbox, commit or roll-back, provenance) is phase F2; until then
@@ -22,6 +23,7 @@
 
 pub mod catalog;
 mod error;
+pub mod outcome;
 pub mod paths;
 pub mod plan;
 pub mod request;
