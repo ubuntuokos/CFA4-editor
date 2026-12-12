@@ -185,7 +185,7 @@ fn group_pages(s: &Session, group: u64) -> Vec<TrackItem> {
         .iter()
         .flat_map(|t| t.items.iter())
         .filter(|it| it.graphic.as_ref().and_then(|g| g.credits.as_ref()).is_some_and(|l| l.group == group))
-        .cloned()
+        .map(|c| (**c).clone())
         .collect();
     v.sort_by_key(|it| it.start);
     v

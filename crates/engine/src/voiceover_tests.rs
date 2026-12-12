@@ -34,7 +34,7 @@ fn mix(s: &Session, start: i64, n: usize) -> Vec<Vec<f32>> {
 }
 
 fn track_clips(s: &Session, i: usize) -> Vec<cfa4_project::TrackItem> {
-    s.active_sequence().unwrap().audio_tracks[i].items.clone()
+    s.active_sequence().unwrap().audio_tracks[i].items.iter().map(|c| (**c).clone()).collect()
 }
 
 #[test]
