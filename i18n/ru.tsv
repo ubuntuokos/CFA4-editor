@@ -4676,6 +4676,13 @@
 	Lower Threshold	Нижний порог
 	Upper Threshold	Верхний порог
 	Ascending	По возрастанию
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Звёздные лучи
+	Diffraction	Дифракция
+	Light Trails	Световые следы
+	Trail Length	Длина следа
+	Neon	Неон
+	Hue Drift	Дрейф оттенка
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Временное шумоподавление
 	Frames Each Side	Кадров с каждой стороны

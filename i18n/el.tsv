@@ -4695,6 +4695,13 @@ export.summary	Low	χαμηλή
 	Lower Threshold	Κάτω κατώφλι
 	Upper Threshold	Άνω κατώφλι
 	Ascending	Αύξουσα
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Αστρικές ακτίνες
+	Diffraction	Περίθλαση
+	Light Trails	Ίχνη φωτός
+	Trail Length	Μήκος ίχνους
+	Neon	Νέον
+	Hue Drift	Ολίσθηση απόχρωσης
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Χρονική αποθορυβοποίηση
 	Frames Each Side	Καρέ σε κάθε πλευρά

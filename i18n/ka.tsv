@@ -4696,6 +4696,13 @@ export.summary	Low	დაბალი
 	Lower Threshold	ქვედა ზღვარი
 	Upper Threshold	ზედა ზღვარი
 	Ascending	ზრდადობით
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	ვარსკვლავური სხივები
+	Diffraction	დიფრაქცია
+	Light Trails	სინათლის კვალი
+	Trail Length	კვალის სიგრძე
+	Neon	ნეონი
+	Hue Drift	ტონის დრეიფი
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	დროითი ხმაურის შემცირება
 	Frames Each Side	კადრები თითოეულ მხარეს

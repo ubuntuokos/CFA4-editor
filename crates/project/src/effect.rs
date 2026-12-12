@@ -273,6 +273,8 @@ const TRANSFORM: &[&str] = &["Video Effects", "Transform"];
 pub const STEREO_3D: &[&str] = &["Video Effects", "Stereoscopic 3D"];
 /// CFA4's own folder (not in Premiere's bin): stylized looks (film grain, print and screen looks).
 pub const CREATIVE_LOOKS: &[&str] = &["Video Effects", "Creative Looks"];
+/// Starburst: how many rays each highlight sends out.
+pub const STARBURST_RAYS: &[&str] = &["4", "6", "8"];
 /// CFA4's own folder (not in Premiere's bin): retouch and picture-enhancement effects.
 pub const ENHANCE: &[&str] = &["Video Effects", "Enhance"];
 /// CFA4's own folder (not in Premiere's bin): digital and analogue damage looks.
@@ -737,6 +739,62 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("lower", "Lower Threshold", 25.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
                 fs("upper", "Upper Threshold", 80.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
                 ch("order", "Order", PIXEL_SORT_ORDERS, 0),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        // Light looks (CFA4-SHADERS-001 H3)
+        video(
+            "starburst",
+            "Starburst",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 40.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ch("rays", "Rays", STARBURST_RAYS, 0),
+                ang("angle", "Angle", 45.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "diffraction",
+            "Diffraction",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 60.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ang("angle", "Angle", 0.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "light_trails",
+            "Light Trails",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 70.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("frames", "Trail Length", 8.0, (0.0, 30.0), (0.0, 30.0), "", 0),
+                fs("decay", "Decay", 80.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "neon",
+            "Neon",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 10.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 150.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+                fs("background", "Background", 20.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "hue_drift",
+            "Hue Drift",
+            CREATIVE_LOOKS,
+            vec![
+                ang("hue", "Hue Shift", 0.0),
+                fs("speed", "Speed", 0.1, (-10.0, 10.0), (-2.0, 2.0), "", 2),
+                fs("spread", "Spread", 60.0, (-3600.0, 3600.0), (-360.0, 360.0), "°", 0),
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
             ],
         ),

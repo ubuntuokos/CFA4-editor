@@ -4693,6 +4693,13 @@ export.summary	Low	nízká
 	Lower Threshold	Dolní práh
 	Upper Threshold	Horní práh
 	Ascending	Vzestupně
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Hvězdicové paprsky
+	Diffraction	Difrakce
+	Light Trails	Světelné stopy
+	Trail Length	Délka stopy
+	Neon	Neon
+	Hue Drift	Posun odstínu
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Časové odšumění
 	Frames Each Side	Snímků na každou stranu

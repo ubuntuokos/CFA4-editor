@@ -76,6 +76,9 @@ const OP_GLITCH_SCAN: u32 = 52u;
 const OP_GLITCH_TILE: u32 = 53u;
 const OP_CRT: u32 = 54u;
 const OP_OIL_PAINT: u32 = 55u;
+const OP_STARBURST: u32 = 64u;
+const OP_NEON: u32 = 65u;
+const OP_HUE_DRIFT: u32 = 66u;
 
 fn size() -> vec2<i32> {
     return vec2<i32>(i32(u.i0.y), i32(u.i0.z));
@@ -525,6 +528,53 @@ fn glitch_range(st: ptr<function, u32>, lo: i32, hi: i32) -> i32 {
 }
 
 var<private> GLITCH_BAYER: array<u32, 16> = array<u32, 16>(0u, 8u, 2u, 10u, 12u, 4u, 14u, 6u, 3u, 11u, 1u, 9u, 15u, 7u, 13u, 5u);
+
+// ---- Light looks (`cfa4_render::vfx::light_looks`)
+
+// Starburst ray `r`'s direction (floats 4.. of the step: two per ray)
+fn star_dir(r: u32) -> vec2<f32> {
+    switch r {
+        case 0u: { return u.p1.xy; }
+        case 1u: { return u.p1.zw; }
+        case 2u: { return u.p2.xy; }
+        case 3u: { return u.p2.zw; }
+        case 4u: { return u.p3.xy; }
+        case 5u: { return u.p3.zw; }
+        case 6u: { return u.p4.xy; }
+        default: { return u.p4.zw; }
+    }
+}
+
+// `light_looks::spectrum`
+fn spectrum(t0: f32) -> vec3<f32> {
+    let t = clamp(t0, 0.0, 1.0) * 0.8;
+    return clamp(vec3(abs(t * 6.0 - 3.0) - 1.0, 2.0 - abs(t * 6.0 - 2.0), 2.0 - abs(t * 6.0 - 4.0)), vec3(0.0), vec3(1.0));
+}
+
+// `light_looks::brightness_over`
+fn brightness_over(c: vec3<f32>, thr: f32) -> f32 {
+    return min(max(luma709(c) - thr, 0.0) / max(1.0 - thr, 1e-3), 1.0);
+}
+
+// `light_looks::enc_luma`
+fn enc_luma(q: vec2<i32>) -> f32 {
+    let s = size();
+    let o = ld(clamp(q, vec2(0), s - vec2(1)));
+    if o.a <= 1e-6 {
+        return 0.0;
+    }
+    return luma709(enc(o.rgb / o.a));
+}
+
+// `light_looks::hue_turn`
+fn hue_turn(e: vec3<f32>, theta: f32) -> vec3<f32> {
+    let k = 1.0 / sqrt(3.0);
+    let cs = cos(theta);
+    let sn = sin(theta);
+    let cr = k * vec3(e.z - e.y, e.x - e.z, e.y - e.x);
+    let d = k * k * (e.x + e.y + e.z) * (1.0 - cs);
+    return e * cs + cr * sn + vec3(d);
+}
 
 fn rem_euclid_i(a: i32, n: i32) -> i32 {
     let r = a % n;
@@ -1536,6 +1586,67 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             }
             let k = crt_shade(c, pc, u.p0.x, u.p0.y, u.i1.x, u.p0.z, u.p0.w, u.p1.y);
             return vec4(dec(enc(q.rgb / a) * k * u.p1.z) * a, a);
+        }
+        case OP_STARBURST: {
+            // `light_looks::starburst`
+            let len = min(u.i1.x, 200u);
+            let rays = min(u.i1.y, 8u);
+            let thr = u.p0.x;
+            var acc = vec3(0.0);
+            for (var r = 0u; r < rays; r++) {
+                let d = star_dir(r);
+                for (var k = 1u; k <= len; k++) {
+                    let qf = floor(pc - d * f32(k));
+                    if qf.x < 0.0 || qf.y < 0.0 || qf.x >= f32(s.x) || qf.y >= f32(s.y) {
+                        break;
+                    }
+                    let q = ld(vec2<i32>(qf));
+                    if q.a <= 1e-6 {
+                        continue;
+                    }
+                    let c = q.rgb / q.a;
+                    let b = brightness_over(c, thr);
+                    if b <= 0.0 {
+                        continue;
+                    }
+                    let f = 1.0 - f32(k) / f32(len + 1u);
+                    let wgt = f * f * b * q.a;
+                    var col = c;
+                    if u.p0.z != 0.0 {
+                        col = spectrum(f32(k) / f32(len)) * luma709(c);
+                    }
+                    acc += col * wgt;
+                }
+            }
+            let add = acc * (u.p0.y * 3.0 / f32(len));
+            let o = ld(p);
+            return vec4(o.rgb + add, max(o.a, min(max(max(add.x, add.y), add.z), 1.0)));
+        }
+        case OP_NEON: {
+            // `light_looks::neon`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let gx = enc_luma(p + vec2(1, -1)) + 2.0 * enc_luma(p + vec2(1, 0)) + enc_luma(p + vec2(1, 1))
+                - enc_luma(p + vec2(-1, -1)) - 2.0 * enc_luma(p + vec2(-1, 0)) - enc_luma(p + vec2(-1, 1));
+            let gy = enc_luma(p + vec2(-1, 1)) + 2.0 * enc_luma(p + vec2(0, 1)) + enc_luma(p + vec2(1, 1))
+                - enc_luma(p + vec2(-1, -1)) - 2.0 * enc_luma(p + vec2(0, -1)) - enc_luma(p + vec2(1, -1));
+            let g = sqrt(gx * gx + gy * gy) * 0.25;
+            let edge = smoothstep_fx(u.p0.x, u.p0.x + 0.1, g);
+            let e = enc(o.rgb / o.a);
+            let m = max(max(max(e.x, e.y), e.z), 0.05);
+            return vec4(dec(e * u.p0.z + e / m * edge * u.p0.y) * o.a, o.a);
+        }
+        case OP_HUE_DRIFT: {
+            // `light_looks::hue_drift`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let e = enc(o.rgb / o.a);
+            let r = hue_turn(e, 6.2831855 * (u.p0.x + u.p0.y * pc.x / f32(s.x)));
+            return vec4(dec(r + (e - r) * u.p0.z) * o.a, o.a);
         }
         case OP_OIL_PAINT: {
             let style = u.i1.x;

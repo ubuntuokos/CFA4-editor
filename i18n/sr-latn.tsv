@@ -4695,6 +4695,13 @@ export.summary	Low	nizak
 	Lower Threshold	Donji prag
 	Upper Threshold	Gornji prag
 	Ascending	Rastuće
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Zvezdani zraci
+	Diffraction	Difrakcija
+	Light Trails	Svetlosni tragovi
+	Trail Length	Dužina traga
+	Neon	Neon
+	Hue Drift	Pomeranje nijanse
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Vremensko uklanjanje šuma
 	Frames Each Side	Sličica sa svake strane

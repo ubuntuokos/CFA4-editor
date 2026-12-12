@@ -4692,6 +4692,13 @@ export.summary	Low	低
 	Lower Threshold	下限臨界值
 	Upper Threshold	上限臨界值
 	Ascending	遞增
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	星芒
+	Diffraction	繞射
+	Light Trails	光軌
+	Trail Length	光軌長度
+	Neon	霓虹
+	Hue Drift	色相漂移
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	時間降噪
 	Frames Each Side	每側影格數

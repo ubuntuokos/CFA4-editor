@@ -4695,6 +4695,13 @@ export.summary	Low	lav
 	Lower Threshold	Nedre tærskel
 	Upper Threshold	Øvre tærskel
 	Ascending	Stigende
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Stjernestråler
+	Diffraction	Diffraktion
+	Light Trails	Lysspor
+	Trail Length	Sporlængde
+	Neon	Neon
+	Hue Drift	Nuancedrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tidsbaseret støjreduktion
 	Frames Each Side	Billeder på hver side

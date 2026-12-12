@@ -4694,6 +4694,13 @@ export.summary	Low	düşük
 	Lower Threshold	Alt eşik
 	Upper Threshold	Üst eşik
 	Ascending	Artan
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Yıldız ışını
+	Diffraction	Kırınım
+	Light Trails	Işık izleri
+	Trail Length	İz uzunluğu
+	Neon	Neon
+	Hue Drift	Ton kayması
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zamansal Gürültü Azaltma
 	Frames Each Side	Her Yandaki Kare
