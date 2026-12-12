@@ -112,3 +112,71 @@ nyelvre lefordítva kerülnek be (a fordítási lefedettség-ellenőrzés miatt)
 | D2 | Kerüljön-e be már most a két új beállítás (teljes képernyős lejátszás kijelzője, szabadhely-küszöb)? | Igen, külön PR-ban (F), hogy az E csak olvasó maradjon. |
 | D3 | Rendben van-e, hogy a felderítés a Qt-ból jön (mint a Hangeszközöknél), nem a motorból? | Igen; a motornak ehhez nincs saját adata, és a Qt mindkét kijelzőszerveren működik. |
 | D4 | A Színkezelés és a Médiagyorsítótár beállításai maradjanak-e a mai helyükön (csak hivatkozással)? | Igen; az áthelyezés a megszokott Premiere-elrendezést bontaná meg. |
+
+
+## 10. Módosítás: saját séma-kategória a Kijelzőknek, a Tárolóeszközöknek és a Kameráknak (HW-009)
+
+**Állapot:** FINAL 1.0 – a tulajdonos 2026-12-12-én jóváhagyta („jóváhagyom véglegesítsd”). A módosítást
+jóváhagyásra `CFA4-SETTINGS-HW-009` néven, külön fájlként adtam be; az R1.14b szerint e terv fejezete,
+változatlan tartalommal. A Kamerák kulcsát (HW-005 R5) is ez a fejezet rendezi; a HW-005 változásnaplója
+ide mutat.
+
+### 10.1. Miért kell
+
+A HW-004 F és a HW-005 I három új motorkulcsot vett fel. Ezek eltérnek a tervtől, mert séma-kategória nélkül kerültek be:
+
+| Kulcs | Oldal | Értékek |
+| --- | --- | --- |
+| `displays.fullscreenPlayback` | Kijelzők | `auto` vagy egy kijelző rendszerneve |
+| `storage.lowSpaceGb` | Tárolóeszközök | 0–100 000 GB, 0 = automatikus |
+| `cameras.onCardInserted` | Kamerák és kártyaolvasók | `nothing` / `notify` / `openMediaBrowser` |
+
+Ennek a következményei:
+
+- A `prefs.schema` nem írja le ezeket a kulcsokat. Így a vezérlőcsatorna és az MCP nem látja őket mezőként. Ez ütközik az „Everything is agent-drivable” elvvel.
+- A három Qt-oldal szerepel a `QT_ONLY_PAGES` listában. Emiatt a „Visszaállítás alapértékre” gomb nem működik rajtuk.
+- A Qt-oldalak saját kódból építik a mezőket, nem a sémából. Ez eltér a Hangeszközök és a Memória oldal mintájától: ott séma-kategória van, és mellette egyedi sor (`Row::Custom`).
+
+István döntése (2026-12-08): a kategória nélküli megoldás **nincs rendben**.
+
+### 10.2. Javasolt megoldás
+
+A három oldal ugyanazt a mintát kapja, mint a Memória (`memory`) és a Hangeszközök (`audioHardware`).
+
+1. **Motor (`crates/engine/src/settings.rs`):** három új `Category` a `hardware` csoportban, a meglévő hardveroldalak után:
+   - `displays` („Displays”): `Row::Custom("displayDevices")` és `displays.fullscreenPlayback` (Choice; a lehetséges kijelzőket a Qt tölti fel).
+   - `storage` („Storage Devices”): `Row::Custom("storageDevices")` és `storage.lowSpaceGb` (int, 0–100 000 GB).
+   - `cameras` („Cameras & Card Readers”): `Row::Custom("cameraDevices")` és `cameras.onCardInserted` (Choice, három érték).
+
+   Mindhárom mező `wired: true`, mert a Qt GUI-ban hatnak.
+2. **Qt (`python/cfa4_qt/panels/`):**
+   - A `displays`, `storage` és `cameras` kikerül a `QT_ONLY_PAGES` listából, így a Visszaállítás gomb működik.
+   - Az eszközlistát és a Beállítások fület a Custom sor építi. A mező a sémából jön, ahogy a Memória oldalon (`memoryDevice`).
+   - A Kijelzők választómezőjének elemei továbbra is a QScreen-ből jönnek.
+   - A kategóriagombok száma nem változik, mert az oldalak eddig is megvoltak. Nem lesz dupla gomb.
+3. **Tesztek:**
+   - Az engine `display_and_storage_prefs_are_settable_and_clamped` tesztje és a kamerás párja azt ellenőrzi, hogy *van* kategória, a `group` értéke `hardware`, és a `prefs.schema` visszaadja a mezőket.
+   - A Qt beállítás-tesztekben új eset: Visszaállítás után a mező az alapértéket mutatja.
+4. **Dokumentáció:** `docs/settings-menu.md` és `docs/qt-parity.md` sor, továbbá a 32 nyelvű fordítás, ha új szöveg kell.
+
+### 10.3. Egui
+
+István korábbi döntése szerint a felület kizárólag Qt6, és az egui kódjához nem nyúlunk. Ezért ez a terv az egui-hoz nem ír kódot. A régi egui-ablak a kategórialistát automatikusan a sémából építi, így ott is megjelenhet a három oldal, de ennek a tervnek ez nem célja, és ehhez nem nyúl. Ugyanez a helyzet ma a Memória oldallal.
+
+### 10.4. Szállítás
+
+Egy PR, friss `main`-ből (`claude/project-thread-tk0q4d-hw009`), egy témával. Átvétel:
+
+- `cargo xtask ci`, valamint az engine és a cli tesztjei zöldek;
+- ruff, mypy és a Python-tesztek zöldek;
+- a három oldalról új Qt-képernyőkép.
+
+### 10.5. Jóváhagyás
+
+- [x] A terv jóváhagyva (FINAL 1.0, István, 2026-12-12)
+
+## Változásnapló
+
+- 2026-11-28: FINAL 1.0 (D1–D4 a javaslat szerint).
+- 2026-12-12: 10. fejezet (HW-009): a `displays`, `storage` és `cameras` kulcsok saját séma-kategóriát kapnak
+  a Hardver csoportban; a tulajdonos jóváhagyta.
