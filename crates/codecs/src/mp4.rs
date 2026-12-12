@@ -758,6 +758,11 @@ fn codec_label(c: &CodecConfig) -> String {
     if let Some(v) = qt_mace(c) {
         return v.name().into();
     }
+    if let CodecConfig::Unknown { fourcc, raw } = c
+        && let Some(name) = crate::video::mpeg_video_label(&fourcc.0, raw)
+    {
+        return name.into();
+    }
     match c {
         CodecConfig::Avc(a) => format!(
             "H.264 ({})",
