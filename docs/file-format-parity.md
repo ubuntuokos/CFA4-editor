@@ -22,6 +22,7 @@ only). "Tested" names the evidence.
 | EDL (CMX 3600) | read + write | yes | yes | tests | 85% |
 | OpenTimelineIO | read + write (26.0) | yes | yes | tests | 80% |
 | Avid Log Exchange (ALE) | write | no | yes | — | 70% |
+| Shotcut project `.mlt` (MLT XML; Kdenlive's `.mlt` too) | — | yes (import only, by content; export is not a goal) | no | interchange tests, `melt` frame-exact comparison, undo and save/reopen in the engine | — |
 | Marker CSV / text | write | — | yes (#454) | — | 80% |
 | Selection as project | Premiere project | — | `.fcproj` only | — | 50% |
 | Templates (`.prproj` templates) | yes | — | our templates | — | 70% |
