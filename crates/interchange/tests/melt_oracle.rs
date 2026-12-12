@@ -92,3 +92,22 @@ fn a_trailing_blank_is_not_content_for_the_importer_but_is_for_melt() {
     assert_eq!(cfa4_frames("kdenlive-blank", &doc), 75, "the importer stops at the last clip");
     assert_eq!(melt_frames(&melt, "kdenlive-blank", &doc), 75 + 40, "melt counts the trailing blank");
 }
+
+/// A Kdenlive sample project (CC0, Kdenlive's own dataset, `tests/data/kdenlive-mlt`) that melt and the
+/// importer measure alike. The other colour samples do not compare on length, each for a known reason, so they
+/// are not asserted here:
+/// - `test-mix`, `av`: melt counts Kdenlive's `black` background track (a producer as long as the project
+///   file's bin), which is not content;
+/// - `test-missing`: melt takes the top tractor's own `out` (16.2 s, 406 frames), the importer the end of the
+///   last clip (405);
+/// - `test-nesting`: the clips sit in a bin sequence that the importer does not take as the timeline.
+#[test]
+fn the_kdenlive_keyframes_sample_has_the_same_length() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/kdenlive-mlt");
+    let path = dir.join("test-keyframes.kdenlive");
+    let doc = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    let Some(melt) = melt() else { return };
+    let (imp, _rep) = import(doc.as_bytes(), Format::Mlt, Some("/proj")).unwrap_or_else(|e| panic!("keyframes: {e}"));
+    let seq = imp.sequences.first().and_then(|id| imp.project.sequence(*id)).expect("a sequence");
+    assert_eq!(FrameRate::new(25, 1).frame_at(seq.duration()), melt_frames(&melt, "keyframes", &doc), "CFA4 and melt disagree on the length");
+}
