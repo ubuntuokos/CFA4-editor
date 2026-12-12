@@ -126,7 +126,7 @@ SUBCOMMANDS
                                 optional render plan; prints the cfa4-qc-report/1 JSON, or saves
                                 it with --out; --contact-sheet writes the frame overview PNG.
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
-  binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
+  binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf|file.sofa] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
@@ -528,7 +528,7 @@ async fn cli() {
         }
         "binaural" => {
             let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
-                usage("binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]")
+                usage("binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf|file.sofa] [--room 0..1] [--lfe-db -30..0]")
             };
             if !out.to_ascii_lowercase().ends_with(".wav") {
                 usage("binaural: the output must be a .wav file");

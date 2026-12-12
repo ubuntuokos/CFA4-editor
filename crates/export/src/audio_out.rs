@@ -252,7 +252,7 @@ fn binaural_monitor(b: &crate::BinauralOut, sr: u32) -> Result<cfa4_hrtf::Channe
         None => cfa4_hrtf::HrtfSet::builtin(sr),
         Some(path) => {
             let bytes = std::fs::read(path).map_err(|e| ExportError::Io(format!("{path}: {e}")))?;
-            cfa4_hrtf::HrtfSet::from_maudhrtf(&bytes, Some(sr))
+            cfa4_hrtf::HrtfSet::from_file_bytes(path, &bytes, Some(sr))
         }
     }
     .map_err(|e| ExportError::Unsupported(format!("binaural: {e}")))?;
