@@ -5887,3 +5887,7 @@ export.summary	Low	laag
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
 # F10-C19b: media layer
 	New Media Layer	Nieuwe medialaag
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Scherm voor afspelen op volledig scherm
+	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
+	When a camera card is inserted	Als een camerakaart wordt geplaatst

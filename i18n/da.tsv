@@ -5889,3 +5889,7 @@ export.summary	Low	lav
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP afspilles på biografhøjttalere: DCP-o-matic får højttalermikset.
 # F10-C19b: media layer
 	New Media Layer	Nyt medielag
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skærm til afspilning i fuld skærm
+	Warn when free space is below	Advar, når ledig plads er under
+	When a camera card is inserted	Når et kamerakort indsættes

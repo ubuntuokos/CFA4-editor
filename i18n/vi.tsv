@@ -5887,3 +5887,7 @@ export.summary	Low	thấp
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP phát trên loa rạp chiếu phim: DCP-o-matic nhận bản mix cho loa.
 # F10-C19b: media layer
 	New Media Layer	Lớp phương tiện mới
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Màn hình phát toàn màn hình
+	Warn when free space is below	Cảnh báo khi dung lượng trống dưới
+	When a camera card is inserted	Khi lắp thẻ máy quay

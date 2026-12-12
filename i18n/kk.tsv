@@ -5889,3 +5889,7 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Толық экранда ойнату экраны
+	Warn when free space is below	Бос орын мынадан аз болса, ескерту
+	When a camera card is inserted	Камера картасы салынғанда

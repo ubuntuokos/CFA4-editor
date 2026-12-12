@@ -5894,3 +5894,7 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ein DCP läuft über Kinolautsprecher: DCP-o-matic erhält die Lautsprechermischung.
 # F10-C19b: media layer
 	New Media Layer	Neue Medienebene
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Bildschirm für Vollbildwiedergabe
+	Warn when free space is below	Warnen, wenn der freie Speicher unter
+	When a camera card is inserted	Wenn eine Kamerakarte eingelegt wird

@@ -5889,3 +5889,7 @@ export.summary	Low	niska
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reproducira na kino zvučnicima: DCP-o-matic dobiva miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi medijski sloj
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Zaslon za reprodukciju preko cijelog zaslona
+	Warn when free space is below	Upozori kad je slobodnog prostora manje od
+	When a camera card is inserted	Kad se umetne kartica kamere

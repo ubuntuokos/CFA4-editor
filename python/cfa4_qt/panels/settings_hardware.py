@@ -44,13 +44,17 @@ from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+# the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
+# since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+# the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
+DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
 
 
-def _field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+def field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
     """The field rows of ``keys`` anywhere in ``rows`` (groups included), in the order of ``keys``."""
     found: dict[str, dict[str, Any]] = {}
 
@@ -71,7 +75,7 @@ def _field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
 def _decoding_page(playback: dict[str, Any] | None) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     if playback is not None:
-        rows += _field_rows(playback.get("rows"), DECODING_FIELDS)
+        rows += field_rows(playback.get("rows"), DECODING_FIELDS)
         rows += [r for r in playback.get("rows") or [] if isinstance(r, dict) and r.get("type") == "note"
                  and str(r.get("text") or "").startswith("Hardware decoding")]
     rows.append({"type": "custom", "id": "codecs"})
@@ -119,8 +123,17 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
         if g["id"] == "hardware":
             # Overview, then Accelerators first; System Settings (root) last (CFA4-SETTINGS-HW-003 R3, R4);
             # Displays and Storage Devices after Accelerators (CFA4-SETTINGS-HW-004), then Cameras, Drawing Tablets, MIDI (HW-005)
-            members[0:0] = [_overview_page(), _accelerators_page(), _device_page(DISPLAYS_PAGE, DISPLAYS_TITLE),
-                            _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE),
+            # Displays, Storage Devices and Cameras are schema categories since HW-009 (their keys, defaults
+            # and Reset come from prefs.schema); an older engine without them gets the Qt-only page
+            def schema_or_qt(page: str, title: str, members: list[dict[str, Any]] = members) -> dict[str, Any]:
+                own = next((c for c in members if c.get("id") == page), None)
+                if own is None:
+                    return _device_page(page, title)
+                members.remove(own)
+                return own
+
+            members[0:0] = [_overview_page(), _accelerators_page(), schema_or_qt(DISPLAYS_PAGE, DISPLAYS_TITLE),
+                            schema_or_qt(STORAGE_PAGE, STORAGE_TITLE), schema_or_qt(CAMERAS_PAGE, CAMERAS_TITLE),
                             _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE)]
             members.append(_system_page())
         if g["id"] == "media" and playback is not None:
