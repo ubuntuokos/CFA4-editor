@@ -4755,8 +4755,8 @@ export.summary	Low	alacsony
 	{name}: {error}	{name}: {error}
 	Looking for devices…	Eszközök keresése…
 	No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.	Nem található MIDI-vezérlő vagy jog/shuttle eszköz. Csatlakoztasson egyet, majd nyomja meg a Frissítés gombot.
-	Control Surfaces	Vezérlőfelületek
-	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlőfelületek használata (MIDI-vezérlők, jog/shuttle eszközök)
+	Control Surfaces	Vezérlők
+	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlők használata (MIDI-vezérlők, jog/shuttle eszközök)
 	Mapping controls to commands, MIDI Learn and the MIDI Monitor come in a later version; the choices here are remembered until then.	A vezérlők parancsokhoz rendelése, a MIDI Learn és a MIDI-monitor egy későbbi változatban érkezik; az itt megadott beállításokat addig is megjegyzi a program.
 	CFA4 ShuttlePRO	CFA4 ShuttlePRO
 	Kdenlive-style ShuttlePRO	Kdenlive-szerű ShuttlePRO
@@ -4870,7 +4870,7 @@ export.summary	Low	alacsony
 	Confirmed	Megerősítve
 	Conflict	Ütközés
 	Connect a MIDI controller or a ShuttlePRO to edit its profile.	A profil szerkesztéséhez csatlakoztasson MIDI-vezérlőt vagy ShuttlePRO-t.
-	Control Surfaces…	Vezérlőfelületek…
+	Control Surfaces…	Vezérlők…
 	Filter messages	Üzenetek szűrése
 	Idle	Tétlen
 	Kernel dropped: {count}	Kernel eldobott: {count}
@@ -5516,7 +5516,7 @@ export.summary	Low	alacsony
 	Pen	Toll
 	Pressure	Nyomás
 	Puck (tablet mouse)	Puck (táblaegér)
-	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlők és az Időkód-szinkron oldalon lehet beállítani.
 	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
 	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
 	Receives	Fogad

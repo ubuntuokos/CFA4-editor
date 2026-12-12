@@ -25,9 +25,63 @@ use cfa4_surface::midi_in::{MidiMessage, MidiReader};
 use cfa4_surface::pointer_desktop::{DesktopReader, NodeDesktop};
 use cfa4_surface::pointer_reader::{self, AccessState, CodeFilter, PointerButton, PointerReader, StartError};
 use cfa4_surface::pointer_scan::{PointerKind, PointerScan, SavedDevice};
+use cfa4_surface::supervisor::{AdapterSupervisor, Bridge};
 use cfa4_surface_model::midi::{self, Chatter};
 use cfa4_surface_model::{DeviceId, DeviceKey, KeyAnchor};
 use serde_json::{Value, json};
+
+/// `surface.catalog`: the shipped device catalogue (plan §2). A catalogue that fails to parse is a
+/// build error caught by its own tests; here it is reported, never a panic.
+pub fn catalog() -> Value {
+    use cfa4_surface_catalog::status::{Adapters, evaluate};
+    match cfa4_surface_catalog::catalog::Catalog::shipped() {
+        Ok(c) => {
+            // The families this build can start, with their adapter major version (§4.3).
+            let adapters: Adapters = ADAPTER_FAMILIES.iter().map(|f| ((*f).to_string(), 1)).collect();
+            let models: Vec<Value> = c
+                .models
+                .iter()
+                .map(|m| {
+                    // No cfa4-hil / cfa4-ci reports are shipped yet: every feature is its declaration.
+                    let state = evaluate(m, &[], &adapters);
+                    let to = |x: &dyn erased::Ser| x.to_json();
+                    json!({
+                        "id": m.id, "vendor": m.vendor, "name": m.name, "kind": m.kind,
+                        "adapter": m.adapter, "family": c.families.get(&m.id),
+                        "goal": to(&m.goal), "phase": to(&m.phase), "status": to(&state.status),
+                        "connection": m.connection, "unavailable": m.unavailable,
+                        "usb": to(&m.usb), "controls": to(&m.controls), "features": to(&state.features),
+                        "blocked": state.blocked, "notes": m.notes,
+                    })
+                })
+                .collect();
+            json!({ "models": models })
+        }
+        Err(e) => json!({ "models": [], "error": e.to_string() }),
+    }
+}
+
+mod erased {
+    /// Serialises any serde value to JSON without a panic (an unserialisable value is `null`).
+    pub trait Ser {
+        fn to_json(&self) -> serde_json::Value;
+    }
+    impl<T: serde::Serialize> Ser for T {
+        fn to_json(&self) -> serde_json::Value {
+            serde_json::to_value(self).unwrap_or(serde_json::Value::Null)
+        }
+    }
+}
+
+/// `surface.adapters`: the adapter families this build can start as child processes, and the wire
+/// protocol they speak. No child is running until the supervisor is wired to the device lists.
+pub fn adapters() -> Value {
+    json!({
+        "protocol": cfa4_surface_adapters::wire::PROTOCOL,
+        "protocolVersion": cfa4_surface_adapters::wire::PROTOCOL_VERSION,
+        "families": [{ "family": "mirabox-family", "command": ["surfaces", "--adapter", "mirabox-family"], "running": false }],
+    })
+}
 
 /// Most messages in one `surfaceMonitor` event.
 pub const BATCH: usize = 200;
@@ -192,8 +246,135 @@ fn value_key(ev: &Value) -> Option<String> {
     Some(format!("{}|{}", ev.get("device").unwrap_or(&Value::Null), ev.get("control").unwrap_or(&Value::Null)))
 }
 
+fn grid_param(p: &Value, key: &str) -> Result<u32, SurfaceError> {
+    let n = p.get(key).and_then(Value::as_u64).ok_or_else(|| SurfaceError::new("bad_request", format!("surface.virtual.create needs a number `{key}`")))?;
+    u32::try_from(n).ok().filter(|n| (1..=MAX_GRID).contains(n)).ok_or_else(|| SurfaceError::new("bad_request", format!("`{key}` must be 1 to {MAX_GRID}")))
+}
+
+/// `surface.virtual.create {rows, columns}`: a new virtual deck, `virtual:<n>`.
+pub fn virtual_create(p: &Value) -> Result<Value, SurfaceError> {
+    let (rows, columns) = (grid_param(p, "rows")?, grid_param(p, "columns")?);
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        if st.virtuals.len() >= MAX_VIRTUAL {
+            return Err(SurfaceError::new("limit", format!("at most {MAX_VIRTUAL} virtual decks")));
+        }
+        st.virtual_next = st.virtual_next.saturating_add(1);
+        let id = format!("virtual:{}", st.virtual_next);
+        st.virtuals.insert(id.clone(), Virtual { rows, columns, seq: 0 });
+        Ok(json!({"device": id, "rows": rows, "columns": columns}))
+    })
+}
+
+/// `surface.virtual.press {device, index, pressed?}`: a key of a virtual deck. Without `pressed`
+/// it is a press and a release. The input goes through the same mapping as a real device's.
+pub fn virtual_press(p: &Value) -> Result<Value, SurfaceError> {
+    let device = p.get("device").and_then(Value::as_str).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.press needs a string `device`"))?;
+    let index = p.get("index").and_then(Value::as_u64).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.press needs a number `index`"))?;
+    let states: Vec<bool> = match p.get("pressed").and_then(Value::as_bool) {
+        Some(b) => vec![b],
+        None => vec![true, false],
+    };
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        let st = &mut *st;
+        let v = st.virtuals.get_mut(device).ok_or_else(|| SurfaceError::new("device_not_found", format!("no virtual deck {device}")))?;
+        let keys = u64::from(v.rows).saturating_mul(u64::from(v.columns));
+        if index >= keys {
+            return Err(SurfaceError::new("bad_request", format!("index must be below {keys}")));
+        }
+        let name = cfa4_surface::supervisor::control_name("keys", u32::try_from(index).unwrap_or(0));
+        for pressed in states {
+            v.seq = v.seq.saturating_add(1);
+            st.virtual_inbox.push(Queued {
+                device: cfa4_surface_model::DeviceId(device.to_string()),
+                seq: v.seq,
+                at: cfa4_surface_model::MonoNs(0),
+                input: cfa4_surface_model::SurfaceInput::Button { control: cfa4_surface_model::ControlId::hid_named(&name), pressed },
+                raw: Vec::new(),
+            });
+        }
+        Ok(json!({"device": device, "control": name}))
+    })
+}
+
+/// `surface.feedback <SurfaceFeedback>`: sends one feedback to the adapter that owns the device.
+/// Key images wait for the shared image ring (annex E4) and are refused with `image_ring_missing`.
+pub fn feedback(p: &Value) -> Result<Value, SurfaceError> {
+    use cfa4_surface::supervisor::FeedbackRefused;
+    let fb: cfa4_surface_model::SurfaceFeedback =
+        serde_json::from_value(p.clone()).map_err(|e| SurfaceError::new("bad_request", format!("not a feedback: {e}")))?;
+    // A key image names its pixels in the key image ring (annex E4, D2): read them first.
+    let image = match (&fb.target, &fb.value) {
+        (cfa4_surface_model::FeedbackTarget::KeyImage { .. }, cfa4_surface_model::FeedbackValue::Image(r)) => {
+            Some(crate::serve_keyimg::read_image(r).map_err(|e| SurfaceError::new(e.code, e.message))?)
+        }
+        _ => None,
+    };
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        let mut refused = FeedbackRefused::UnknownDevice;
+        for run in st.adapters.values_mut() {
+            let command = match &image {
+                Some((w, h, px)) => run.bridge.image_command(&fb, 0, *w, *h, px),
+                None => run.bridge.command_for(&fb, 0),
+            };
+            match command {
+                Ok(cmd) => {
+                    return run.sup.send(&cmd).map(|()| json!({"sent": true})).map_err(|e| SurfaceError::new("device_offline", e.to_string()));
+                }
+                Err(FeedbackRefused::UnknownDevice) => {}
+                Err(r) => refused = r,
+            }
+        }
+        Err(match refused {
+            FeedbackRefused::UnknownDevice => SurfaceError::new("device_not_found", format!("no adapter device {}", fb.device)),
+            FeedbackRefused::Unsupported => SurfaceError::new("unsupported", "the device has no such output"),
+            FeedbackRefused::ImageRingMissing => SurfaceError::new("image_ring_missing", "a key image needs a reference into the key image ring"),
+            FeedbackRefused::NoDisplay => SurfaceError::new("unsupported", "that control has no display"),
+        })
+    })
+}
+
+/// `surface.virtual.remove {device}`.
+pub fn virtual_remove(p: &Value) -> Result<Value, SurfaceError> {
+    let device = p.get("device").and_then(Value::as_str).ok_or_else(|| SurfaceError::new("bad_request", "surface.virtual.remove needs a string `device`"))?;
+    STATE.with(|st| {
+        let mut st = st.borrow_mut();
+        st.virtuals.remove(device).map(|_| json!({"device": device})).ok_or_else(|| SurfaceError::new("device_not_found", format!("no virtual deck {device}")))
+    })
+}
+
+/// How soon a family that ended is started again.
+const ADAPTER_RETRY: Duration = Duration::from_secs(10);
+
+/// Adapter families the session can start, with the argument of `cfa4-cli surfaces --adapter`.
+const ADAPTER_FAMILIES: &[&str] = &["mirabox-family"];
+
+/// One adapter child and what it reported.
+struct Running {
+    sup: AdapterSupervisor,
+    bridge: Bridge,
+}
+
+/// A software button panel (plan §2: virtual deck; several at once, each with its own profile).
+struct Virtual {
+    rows: u32,
+    columns: u32,
+    seq: u64,
+}
+
+/// Most virtual decks at one time, and the largest grid of one.
+const MAX_VIRTUAL: usize = 8;
+const MAX_GRID: u32 = 16;
+
 #[derive(Default)]
 struct State {
+    virtuals: std::collections::BTreeMap<String, Virtual>,
+    virtual_next: u32,
+    virtual_inbox: Vec<Queued>,
+    adapters: HashMap<String, Running>,
+    adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
     seen_lost: u64,
     router: Router,
@@ -204,6 +385,8 @@ struct State {
     hid_present: Vec<String>,
     last_error: Option<(String, Instant)>,
     disabled_reported: bool,
+    /// Button to action time of the adapter devices (AC-05), by device id.
+    latency: HashMap<String, Latency>,
     /// MG7: evdev pointer readers of switched-on devices, with the node's kind.
     pointers: HashMap<String, (PointerReader, PointerKind)>,
     pointer_scanned: Option<Instant>,
@@ -214,6 +397,48 @@ struct State {
     /// MG7 E5 (plan 4 (c), 9.6): the desktop's left-handed and middle-emulation settings,
     /// read at every pointer scan (made on the first one).
     pointer_desktop: Option<DesktopReader>,
+}
+
+/// Most samples kept per device; older ones fall out.
+const LATENCY_SAMPLES: usize = 1024;
+
+/// The time from an input's own stamp to the moment its action was issued, per device.
+#[derive(Default)]
+struct Latency {
+    ring: std::collections::VecDeque<u64>,
+    total: u64,
+    max_ns: u64,
+    since_ns: u64,
+}
+
+impl Latency {
+    fn record(&mut self, started_ns: u64, now_ns: u64) {
+        let d = now_ns.saturating_sub(started_ns);
+        if self.total == 0 {
+            self.since_ns = now_ns;
+        }
+        self.total = self.total.saturating_add(1);
+        self.max_ns = self.max_ns.max(d);
+        if self.ring.len() >= LATENCY_SAMPLES {
+            self.ring.pop_front();
+        }
+        self.ring.push_back(d);
+    }
+
+    /// The `latency` block of `surface.state`: milliseconds, nearest-rank percentiles.
+    fn json(&self) -> Value {
+        let mut v: Vec<u64> = self.ring.iter().copied().collect();
+        v.sort_unstable();
+        let pick = |p: usize| -> f64 {
+            let rank = (v.len().saturating_mul(p)).div_ceil(100).max(1);
+            v.get(rank.saturating_sub(1)).copied().map_or(0.0, ns_to_ms)
+        };
+        json!({"samples": self.total, "window": v.len(), "p50Ms": pick(50), "p95Ms": pick(95), "maxMs": ns_to_ms(self.max_ns), "since": self.since_ns})
+    }
+}
+
+fn ns_to_ms(ns: u64) -> f64 {
+    (ns as f64 / 1_000.0).round() / 1_000.0
 }
 
 impl State {
@@ -425,7 +650,12 @@ pub fn enable(s: &mut Session, p: &Value) -> Result<Value, SurfaceError> {
 /// `surface.state`.
 pub fn state(s: &Session) -> Value {
     publish_counters();
-    surface_runtime::with(|rt| surface_runtime::state(rt, &s.prefs.control_surfaces))
+    let mut v = surface_runtime::with(|rt| surface_runtime::state(rt, &s.prefs.control_surfaces));
+    let latency: serde_json::Map<String, Value> = STATE.with(|st| st.borrow().latency.iter().map(|(d, l)| (d.clone(), l.json())).collect());
+    if let Some(o) = v.as_object_mut() {
+        o.insert("latency".into(), Value::Object(latency));
+    }
+    v
 }
 
 /// `surface.audit`.
@@ -461,14 +691,81 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
         let now = Instant::now();
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
-        let inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
+        let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();
+        let adapter_inputs = adapter_upkeep(&mut st, prefs, now, &mut out);
+        let stamps: Vec<(String, u64)> = adapter_inputs.iter().map(|q| (q.device.0.clone(), q.at.0)).collect();
+        inputs.extend(adapter_inputs);
+        inputs.extend(std::mem::take(&mut st.virtual_inbox));
         out.extend(map_inputs(&mut st.router, prefs, inputs, now));
+        let issued = cfa4_surface_adapters::wire::monotonic_ns();
+        for (device, started) in stamps {
+            st.latency.entry(device).or_default().record(started, issued);
+        }
         let pointers = st.keep_pointers(now);
         drop(st);
         route_pointers(s, pointers);
         out.extend(surface_runtime::take_pending());
         out
     })
+}
+
+/// Starts the adapter families when allowed, stops them when not, and reads what they report.
+/// A family that ends is started again after [`ADAPTER_RETRY`]; one family failing never touches
+/// another (AC-06).
+fn adapter_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant, out: &mut Vec<Value>) -> Vec<Queued> {
+    adapter_upkeep_with(st, prefs, now, out, &|family| {
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        AdapterSupervisor::spawn(&exe.to_string_lossy(), &["surfaces", "--adapter", family]).map_err(|e| e.to_string())
+    })
+}
+
+fn adapter_upkeep_with(
+    st: &mut State,
+    prefs: &ControlSurfacePrefs,
+    now: Instant,
+    out: &mut Vec<Value>,
+    spawn: &dyn Fn(&str) -> Result<AdapterSupervisor, String>,
+) -> Vec<Queued> {
+    let mut inputs = Vec::new();
+    if !(prefs.enabled && prefs.adapters) {
+        st.adapters.clear();
+        return inputs;
+    }
+    for family in ADAPTER_FAMILIES {
+        let key = (*family).to_string();
+        if !st.adapters.contains_key(&key) && st.adapter_retry.get(&key).is_none_or(|t| now.saturating_duration_since(*t) >= ADAPTER_RETRY) {
+            st.adapter_retry.insert(key.clone(), now);
+            match spawn(family) {
+                Ok(sup) => {
+                    st.adapters.insert(key.clone(), Running { sup, bridge: Bridge::default() });
+                }
+                Err(e) => st.note_error("adapter_start", &format!("{family}: {e}"), now, out),
+            }
+        }
+        let Some(run) = st.adapters.get_mut(&key) else { continue };
+        let mut events = Vec::new();
+        while let Some(ev) = run.sup.recv_timeout(Duration::ZERO) {
+            events.push(ev);
+            if events.len() >= 512 {
+                break;
+            }
+        }
+        // The system monotonic clock, the one an adapter stamps its inputs with (AC-05).
+        let at = cfa4_surface_model::MonoNs(cfa4_surface_adapters::wire::monotonic_ns());
+        let mut problems = Vec::new();
+        for ev in events {
+            let o = run.bridge.apply(ev, at);
+            inputs.extend(o.inputs);
+            problems.extend(o.problems);
+        }
+        for p in problems {
+            out.push(json!({"event": "surfaceError", "code": "adapter", "error": format!("{family}: {p}")}));
+        }
+        if run.bridge.ended() {
+            st.adapters.remove(&key);
+        }
+    }
+    inputs
 }
 
 /// A reader that stopped (unplugged) or was switched off: its last changes (the releases of
@@ -606,7 +903,55 @@ pub fn shutdown() {
 
 /// The reply of `surface.devices`.
 pub fn devices(s: &Session) -> Value {
-    let mut out = with_settings(s, cfa4_surface::discover());
+    let mut found = cfa4_surface::discover();
+    STATE.with(|st| {
+        for (id, v) in &st.borrow().virtuals {
+            found.devices.push(cfa4_surface::DeviceInfo {
+                device: cfa4_surface_model::DeviceId(id.clone()),
+                name: format!("Virtual deck {}×{}", v.rows, v.columns),
+                protocol: cfa4_surface_model::SurfaceProtocol::Hid,
+                driver: "virtual".into(),
+                state: cfa4_surface_model::DeviceState::Online,
+                port: id.clone(),
+                vid: None,
+                pid: None,
+                error: None,
+            });
+        }
+        for run in st.borrow().adapters.values() {
+            for d in run.bridge.devices() {
+                found.devices.push(cfa4_surface::DeviceInfo {
+                    device: d.id.clone(),
+                    name: d.model.clone(),
+                    protocol: cfa4_surface_model::SurfaceProtocol::Hid,
+                    driver: "adapter".into(),
+                    state: cfa4_surface_model::DeviceState::Online,
+                    port: d.wire_id.clone(),
+                    vid: Some(d.vid),
+                    pid: Some(d.pid),
+                    error: None,
+                });
+            }
+        }
+    });
+    let mut reply = with_settings(s, found);
+    // What each adapter device has (key grid, key image size), so a client renders at the right size.
+    let controls: std::collections::HashMap<String, Value> = STATE.with(|st| {
+        st.borrow()
+            .adapters
+            .values()
+            .flat_map(|r| r.bridge.devices().map(|d| (d.id.0.clone(), serde_json::to_value(&d.controls).unwrap_or(Value::Null))))
+            .collect()
+    });
+    if let Some(list) = reply.get_mut("devices").and_then(Value::as_array_mut) {
+        for d in list {
+            let id = d.get("device").and_then(Value::as_str).unwrap_or_default().to_string();
+            if let (Some(c), Some(o)) = (controls.get(&id), d.as_object_mut()) {
+                o.insert("controls".into(), c.clone());
+            }
+        }
+    }
+    let mut out = reply;
     // MG7 E7 (t146u (4)): the evdev pointer nodes for the Preferences list, additive; only
     // sysfs is read, no node is opened (3.5, AC-16)
     gesture_ui::evdev_load(s);
@@ -706,6 +1051,33 @@ fn with_settings(s: &Session, found: cfa4_surface::Discovery) -> Value {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn latency_percentiles_count_the_samples_in_milliseconds() {
+        let mut l = Latency::default();
+        // 100 presses taking 1..=100 ms (AC-05 CI part: the p95 is computed, not guessed)
+        for i in 1..=100u64 {
+            l.record(1_000_000_000, 1_000_000_000 + i * 1_000_000);
+        }
+        let v = l.json();
+        assert_eq!(v["samples"], 100);
+        assert_eq!(v["p50Ms"], 50.0);
+        assert_eq!(v["p95Ms"], 95.0);
+        assert_eq!(v["maxMs"], 100.0);
+        // a stamp after the issue time (clock skew) counts as zero, never wraps
+        l.record(5, 1);
+        assert_eq!(Latency::default().json()["p95Ms"], 0.0);
+    }
+
+    #[test]
+    fn latency_keeps_only_the_newest_window() {
+        let mut l = Latency::default();
+        for i in 0..(LATENCY_SAMPLES as u64 + 10) {
+            l.record(0, i);
+        }
+        assert_eq!(l.json()["window"], LATENCY_SAMPLES);
+        assert_eq!(l.json()["samples"], LATENCY_SAMPLES as u64 + 10);
+    }
+
     use super::*;
     use cfa4_engine::control_surfaces::{Binding, DeviceSetting};
     use cfa4_surface::{DeviceInfo, Discovery};
@@ -727,6 +1099,251 @@ mod tests {
 
     fn fresh() {
         surface_runtime::reset();
+    }
+
+    const HELLO: &str = r#"{"type":"hello","protocol":"cfa4-surface-adapter","protocolVersion":2,"adapter":"mirabox-family","adapterVersion":"1","models":[]}"#;
+    const CONNECTED: &str =
+        r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[]}"#;
+
+    fn fake_adapter(script: String) -> impl Fn(&str) -> Result<AdapterSupervisor, String> {
+        move |_| AdapterSupervisor::spawn("sh", &["-c", &script]).map_err(|e| e.to_string())
+    }
+
+    fn pump(st: &mut State, prefs: &ControlSurfacePrefs, spawn: &dyn Fn(&str) -> Result<AdapterSupervisor, String>) -> (Vec<Queued>, Vec<Value>) {
+        let (mut inputs, mut out) = (Vec::new(), Vec::new());
+        for _ in 0..200 {
+            inputs.extend(adapter_upkeep_with(st, prefs, Instant::now(), &mut out, spawn));
+            if !inputs.is_empty() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        (inputs, out)
+    }
+
+    #[test]
+    fn an_adapter_child_feeds_inputs_only_when_the_switch_is_on() {
+        let script = format!(
+            "echo '{HELLO}'; echo '{CONNECTED}'; echo '{{\"type\":\"input\",\"device\":\"hid:0300:1010:/dev/hidraw9\",\"control\":\"keys\",\"index\":4,\"action\":\"press\"}}'; sleep 5"
+        );
+        let spawn = fake_adapter(script);
+        let mut off = State::default();
+        let mut prefs = ControlSurfacePrefs::default();
+        assert!(adapter_upkeep_with(&mut off, &prefs, Instant::now(), &mut Vec::new(), &spawn).is_empty() && off.adapters.is_empty());
+        prefs.adapters = true;
+        let mut st = State::default();
+        let (inputs, _) = pump(&mut st, &prefs, &spawn);
+        assert_eq!(inputs.len(), 1);
+        assert!(matches!(&inputs[0].input, SurfaceInput::Button { control, pressed: true } if *control == ControlId::hid_named("key5")));
+        prefs.adapters = false;
+        adapter_upkeep_with(&mut st, &prefs, Instant::now(), &mut Vec::new(), &spawn);
+        assert!(st.adapters.is_empty());
+    }
+
+    #[test]
+    fn adapter_devices_list_their_controls_and_key_image_size() {
+        shutdown();
+        let connected = r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{"id":"keys","type":"lcd_key","count":15,"rows":3,"columns":5,"image":[85,85]}]}"#;
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; sleep 5"));
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let mut ok = false;
+        for _ in 0..200 {
+            STATE.with(|st| {
+                adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn);
+            });
+            let listed = devices(&Session::default());
+            if let Some(d) = listed["devices"].as_array().and_then(|a| a.iter().find(|d| d["driver"] == "adapter")) {
+                assert_eq!(d["controls"][0]["image"], json!([85, 85]));
+                assert_eq!(d["controls"][0]["id"], "keys");
+                ok = true;
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        shutdown();
+        assert!(ok, "the adapter device never appeared");
+    }
+
+    #[test]
+    fn a_key_image_from_the_ring_reaches_the_adapter_as_set_image() {
+        shutdown();
+        let sink = std::env::temp_dir().join(format!("cfa4-keyimg-test-{}", std::process::id()));
+        let connected = r#"{"type":"connected","device":"hid:0300:1010:/dev/hidraw9","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{"id":"keys","type":"lcd_key","count":15,"rows":3,"columns":5,"image":[85,85]}]}"#;
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; read line; echo \"$line\" > {}; sleep 5", sink.display()));
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let ring = crate::serve_keyimg::image_ring(&json!({"name": "e2e", "maxSide": 4})).expect("ring");
+        let px: Vec<u8> = (0..2 * 2 * 4).map(|i| i as u8).collect();
+        {
+            use std::os::unix::fs::FileExt;
+            let f = std::fs::OpenOptions::new().write(true).open(ring["path"].as_str().unwrap_or_default()).expect("ring file");
+            f.write_all_at(&px, ring["slotSize"].as_u64().unwrap_or(0)).expect("write slot 1");
+        }
+        let fb = serde_json::to_value(cfa4_surface_model::SurfaceFeedback {
+            device: DeviceId("hid:0300:1010:/dev/hidraw9".into()),
+            target: cfa4_surface_model::FeedbackTarget::KeyImage { control: ControlId::hid_named("key3") },
+            value: cfa4_surface_model::FeedbackValue::Image("e2e:1:2x2".into()),
+            priority: cfa4_surface_model::FeedbackPriority::Immediate,
+            at: cfa4_surface_model::MonoNs(0),
+        })
+        .expect("feedback json");
+        let mut sent = None;
+        for _ in 0..200 {
+            STATE.with(|st| {
+                adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn);
+            });
+            match feedback(&fb) {
+                Ok(v) => {
+                    sent = Some(v);
+                    break;
+                }
+                Err(e) if e.code == "device_not_found" => std::thread::sleep(Duration::from_millis(20)),
+                Err(e) => panic!("{}: {}", e.code, e.message),
+            }
+        }
+        assert_eq!(sent, Some(json!({"sent": true})));
+        let mut line = String::new();
+        for _ in 0..200 {
+            line = std::fs::read_to_string(&sink).unwrap_or_default();
+            if line.ends_with('\n') {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        let v: Value = serde_json::from_str(line.trim()).expect("a command line");
+        assert_eq!((v["type"].as_str(), v["control"].as_str(), v["index"].as_u64(), v["width"].as_u64()), (Some("setImage"), Some("keys"), Some(2), Some(2)));
+        let rgba = cfa4_surface_adapters::wire::decode_rgba(2, 2, v["rgba"].as_str().unwrap_or_default()).expect("pixels");
+        assert_eq!(rgba.into_raw(), px);
+        // a reference to nothing is refused with its own code, and nothing is sent
+        let mut missing = fb.clone();
+        missing["value"]["value"] = json!("nope:0:2x2");
+        assert_eq!(feedback(&missing).err().map(|e| e.code), Some("image_ring_missing"));
+        let _ = std::fs::remove_file(&sink);
+        crate::serve_keyimg::cleanup();
+        shutdown();
+    }
+
+    #[test]
+    fn a_family_that_fails_to_start_is_reported_and_retried_later() {
+        let mut st = State::default();
+        let prefs = ControlSurfacePrefs { adapters: true, ..ControlSurfacePrefs::default() };
+        let bad = |_: &str| Err::<AdapterSupervisor, String>("no such program".into());
+        let mut out = Vec::new();
+        let now = Instant::now();
+        adapter_upkeep_with(&mut st, &prefs, now, &mut out, &bad);
+        assert!(out.iter().any(|v| v["code"] == "adapter_start"));
+        let mut again = Vec::new();
+        adapter_upkeep_with(&mut st, &prefs, now + Duration::from_secs(1), &mut again, &bad);
+        assert!(again.is_empty(), "no retry before the back-off");
+    }
+
+    #[test]
+    fn the_catalogue_reply_carries_goal_phase_status_and_features() {
+        let c = catalog();
+        let m = c["models"].as_array().and_then(|a| a.iter().find(|m| m["id"] == "ajazz.akp153e")).expect("akp153e").clone();
+        assert_eq!(m["adapter"], "mirabox-family");
+        assert_eq!(m["status"], "EXPERIMENTAL", "an adapter is built, no report verifies anything");
+        assert!(m["goal"].is_string() && m["phase"].is_string() && m["connection"].is_array());
+        assert_eq!(m["features"]["keys.image"]["status"], "UNTESTED");
+        let planned = c["models"].as_array().and_then(|a| a.iter().find(|m| m["adapter"].is_null() || m["status"] == "PLANNED")).expect("a planned model");
+        assert!(planned["status"] == "PLANNED" || planned["status"] == "UNAVAILABLE");
+    }
+
+    #[test]
+    fn virtual_decks_are_separate_devices_with_their_own_inputs() {
+        shutdown();
+        let a = virtual_create(&json!({"rows": 3, "columns": 5})).expect("a");
+        let b = virtual_create(&json!({"rows": 2, "columns": 2})).expect("b");
+        assert_ne!(a["device"], b["device"]);
+        assert!(virtual_create(&json!({"rows": 0, "columns": 5})).is_err());
+        assert!(virtual_create(&json!({"rows": 3, "columns": 99})).is_err());
+        assert!(virtual_press(&json!({"device": a["device"], "index": 15})).is_err());
+        assert!(virtual_press(&json!({"device": "virtual:99", "index": 0})).is_err());
+        virtual_press(&json!({"device": a["device"], "index": 14})).expect("press");
+        virtual_press(&json!({"device": b["device"], "index": 0, "pressed": true})).expect("press");
+        let inbox = STATE.with(|st| st.borrow().virtual_inbox.clone());
+        assert_eq!(inbox.len(), 3);
+        assert_eq!((inbox[0].seq, inbox[1].seq, inbox[2].seq), (1, 2, 1));
+        assert_ne!(inbox[0].device, inbox[2].device);
+        assert!(virtual_remove(&json!({"device": b["device"]})).is_ok() && virtual_remove(&json!({"device": b["device"]})).is_err());
+        for _ in 0..MAX_VIRTUAL {
+            let _ = virtual_create(&json!({"rows": 1, "columns": 1}));
+        }
+        assert!(virtual_create(&json!({"rows": 1, "columns": 1})).is_err());
+        shutdown();
+    }
+
+    #[test]
+    fn ac07_a_midi_controller_and_a_deck_run_their_commands_in_the_same_pass() {
+        fresh();
+        let cc41 = ControlId::Midi { channel: 0, kind: MidiKind::Cc, number: 41 };
+        let mut prefs = ControlSurfacePrefs::default();
+        prefs.devices.push(DeviceSetting {
+            device: "midi:k:p".into(),
+            bindings: vec![Binding { control: cc41.clone(), command: "playback.toggle".into(), params: Value::Null, context: String::new() }],
+            ..Default::default()
+        });
+        prefs.devices.push(DeviceSetting {
+            device: "virtual:1".into(),
+            bindings: vec![Binding { control: ControlId::hid_named("key1"), command: "edit.undo".into(), params: Value::Null, context: String::new() }],
+            ..Default::default()
+        });
+        let mut r = Router::default();
+        let midi = SurfaceInput::Absolute { control: cc41, value: 127, bits: 7 };
+        let deck = SurfaceInput::Button { control: ControlId::hid_named("key1"), pressed: true };
+        let out = r.route(&prefs, vec![], vec![queued("midi:k:p", 1, midi), queued("virtual:1", 1, deck)], 0, Instant::now());
+        let mut commands: Vec<&str> = out.iter().filter(|e| e["event"] == "surfaceAction").filter_map(|e| e["command"].as_str()).collect();
+        commands.sort_unstable();
+        assert_eq!(commands, ["edit.undo", "playback.toggle"], "every event arrives, none shadows the other: {out:?}");
+    }
+
+    /// AC-15: one feature of a device refused (here a key image without a ring), the
+    /// other controls of the same device still run their commands.
+    #[test]
+    fn ac15_a_refused_feature_leaves_the_other_controls_running() {
+        shutdown();
+        fresh();
+        let id = "hid:0300:1010:/dev/hidraw9";
+        let connected = format!(
+            r#"{{"type":"connected","device":"{id}","model":"ajazz.akp153e","vid":768,"pid":4112,"serialUnique":false,"controls":[{{"id":"keys","type":"lcd_key","count":15,"image":[85,85]}},{{"id":"buttons","type":"key","count":3}}]}}"#
+        );
+        let input = |control: &str, index: u32| format!(r#"{{"type":"input","device":"{id}","control":"{control}","index":{index},"action":"press"}}"#);
+        let spawn = fake_adapter(format!("echo '{HELLO}'; echo '{connected}'; echo '{}'; echo '{}'; sleep 5", input("keys", 4), input("buttons", 1)));
+        let prefs = ControlSurfacePrefs {
+            adapters: true,
+            devices: vec![DeviceSetting {
+                device: id.into(),
+                bindings: vec![
+                    Binding { control: ControlId::hid_named("key5"), command: "playback.toggle".into(), params: Value::Null, context: String::new() },
+                    Binding { control: ControlId::hid_named("button2"), command: "edit.undo".into(), params: Value::Null, context: String::new() },
+                ],
+                ..Default::default()
+            }],
+            ..ControlSurfacePrefs::default()
+        };
+        let mut inputs = Vec::new();
+        for _ in 0..200 {
+            STATE.with(|st| inputs.extend(adapter_upkeep_with(&mut st.borrow_mut(), &prefs, Instant::now(), &mut Vec::new(), &spawn)));
+            if inputs.len() >= 2 {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        // the refused feature: a key image that names no ring is refused with its own code
+        let refused = serde_json::to_value(cfa4_surface_model::SurfaceFeedback {
+            device: DeviceId(id.into()),
+            target: cfa4_surface_model::FeedbackTarget::KeyImage { control: ControlId::hid_named("button2") },
+            value: cfa4_surface_model::FeedbackValue::Image("none:0:1x1".into()),
+            priority: cfa4_surface_model::FeedbackPriority::Immediate,
+            at: cfa4_surface_model::MonoNs(0),
+        })
+        .expect("feedback json");
+        assert!(feedback(&refused).is_err());
+        let mut r = Router::default();
+        let out = r.route(&prefs, vec![], inputs, 0, Instant::now());
+        let mut commands: Vec<&str> = out.iter().filter(|e| e["event"] == "surfaceAction").filter_map(|e| e["command"].as_str()).collect();
+        commands.sort_unstable();
+        assert_eq!(commands, ["edit.undo", "playback.toggle"], "{out:?}");
+        shutdown();
     }
 
     #[test]
