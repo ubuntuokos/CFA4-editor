@@ -5963,3 +5963,10 @@ export.summary	Low	төмен
 	Models are managed in the Model Manager, not here.	Модельдер осында емес, Модель менеджерінде басқарылады.
 # F10-C19c: layer groups
 	Stagger	Сатылы кешігу
+	Choose…	Таңдау…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорттау…
+	Import External File	Сыртқы файлды импорттау
+	Import External File…	Сыртқы файлды импорттау…
+	Show origins	Шығу тегін көрсету

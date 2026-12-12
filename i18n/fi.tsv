@@ -5963,3 +5963,10 @@ export.summary	Low	matala
 	Models are managed in the Model Manager, not here.	Malleja hallitaan Mallienhallinnassa, ei täällä.
 # F10-C19c: layer groups
 	Stagger	Porrastus
+	Choose…	Valitse…
+	File:	Tiedosto:
+	Item:	Kohde:
+	Importing…	Tuodaan…
+	Import External File	Tuo ulkoinen tiedosto
+	Import External File…	Tuo ulkoinen tiedosto…
+	Show origins	Näytä alkuperä

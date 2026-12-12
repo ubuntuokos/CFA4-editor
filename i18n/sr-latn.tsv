@@ -5963,3 +5963,10 @@ export.summary	Low	nizak
 	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravniku modela, ne ovde.
 # F10-C19c: layer groups
 	Stagger	Postepeno kašnjenje
+	Choose…	Izaberi…
+	File:	Datoteka:
+	Item:	Stavka:
+	Importing…	Uvoz…
+	Import External File	Uvezi spoljnu datoteku
+	Import External File…	Uvezi spoljnu datoteku…
+	Show origins	Prikaži poreklo

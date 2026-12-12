@@ -5964,3 +5964,10 @@ export.summary	Low	დაბალი
 	Models are managed in the Model Manager, not here.	მოდელები იმართება მოდელების მმართველში და არა აქ.
 # F10-C19c: layer groups
 	Stagger	საფეხურებრივი დაყოვნება
+	Choose…	არჩევა…
+	File:	ფაილი:
+	Item:	ელემენტი:
+	Importing…	იმპორტი…
+	Import External File	გარე ფაილის იმპორტი
+	Import External File…	გარე ფაილის იმპორტი…
+	Show origins	წარმოშობის ჩვენება

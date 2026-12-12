@@ -8,7 +8,7 @@ Nem illik: nincs benne kodek (csak adattípusok, bitfolyam-olvasó, trait-ek), d
 ## 2. Crate-felmérés (2026-10-30)
 | Crate | Licenc | Megjegyzés |
 |---|---|---|
-| filmcraft-avi 0.9.0 | MIT/Apache | AVI már megvan a CFA4-ben (`crates/avi`); a #598 gaps-sor elavult |
+| az upstream AVI-crate 0.9.0 | MIT/Apache | AVI már megvan a CFA4-ben (`crates/avi`); a #598 gaps-sor elavult |
 | oxideav-mpeg4video, oxideav-msmpeg4 | MIT | MPEG-4 Part 2 / DIV3 jelölt |
 | wmv-decoder, wmvkit | MPL-2.0 | éretlen |
 | rawler | LGPL-2.1 | -only vs -or-later ellenőrizendő |

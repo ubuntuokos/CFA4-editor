@@ -5962,3 +5962,10 @@ export.summary	Low	düşük
 	Models are managed in the Model Manager, not here.	Modeller burada değil, Model Yöneticisi'nde yönetilir.
 # F10-C19c: layer groups
 	Stagger	Kademe
+	Choose…	Seç…
+	File:	Dosya:
+	Item:	Öğe:
+	Importing…	İçe aktarılıyor…
+	Import External File	Harici dosyayı içe aktar
+	Import External File…	Harici dosyayı içe aktar…
+	Show origins	Kaynakları göster

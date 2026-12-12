@@ -5961,3 +5961,10 @@ export.summary	Low	nízká
 	Models are managed in the Model Manager, not here.	Modely se spravují ve Správci modelů, ne zde.
 # F10-C19c: layer groups
 	Stagger	Rozestup v čase
+	Choose…	Vybrat…
+	File:	Soubor:
+	Item:	Položka:
+	Importing…	Importuje se…
+	Import External File	Importovat externí soubor
+	Import External File…	Importovat externí soubor…
+	Show origins	Zobrazit původ

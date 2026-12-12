@@ -216,7 +216,7 @@ után javasolhatja a bevonást, és arról is külön döntesz.
 - **Javaslat: A.** Az ellenőrzés egy licencvizsgálat, kód nem kell hozzá. Amíg nincs eredmény, a
   sor nem kerülhet a kapu alá.
 - **A licencvizsgálat eredménye (2026-11-29, az elfogadott A szerint):** az EC-donor
-  (`CFA4_effectcraft` @ `171e92b0`) `Cargo.lock`-ja a `storytold/craft-libs` gyűjteményre mutat; ott a
+  (a felsőbb projekt effektcsomagja, `171e92b0`) `Cargo.lock`-ja a a felsőbb projekt segédkönyvtár-gyűjteményére mutat; ott a
   `crates/dwg` (`craft-dwg`) az `acadrust` 0.6.6 crate-et használja változatlanul. Az `acadrust`
   (crates.io, `hakanaktt/acadrust`) tiszta Rust, licence MPL-2.0, „Incompatible With Secondary
   Licenses” (Exhibit B) jelölés nélkül, tehát GPL-3-kompatibilis; a DWG-olvasó részei a MIT licencű

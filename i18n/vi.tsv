@@ -5961,3 +5961,10 @@ export.summary	Low	thấp
 	Models are managed in the Model Manager, not here.	Mô hình được quản lý trong Trình quản lý mô hình, không phải ở đây.
 # F10-C19c: layer groups
 	Stagger	Lệch thời gian
+	Choose…	Chọn…
+	File:	Tệp:
+	Item:	Mục:
+	Importing…	Đang nhập…
+	Import External File	Nhập tệp bên ngoài
+	Import External File…	Nhập tệp bên ngoài…
+	Show origins	Hiện nguồn gốc

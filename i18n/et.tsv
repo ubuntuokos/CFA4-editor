@@ -5963,3 +5963,10 @@ export.summary	Low	madal
 	Models are managed in the Model Manager, not here.	Mudeleid hallatakse mudelihalduris, mitte siin.
 # F10-C19c: layer groups
 	Stagger	Astmeline nihe
+	Choose…	Vali…
+	File:	Fail:
+	Item:	Üksus:
+	Importing…	Importimine…
+	Import External File	Impordi väline fail
+	Import External File…	Impordi väline fail…
+	Show origins	Näita päritolu
