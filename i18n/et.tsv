@@ -5887,6 +5887,8 @@ export.summary	Low	madal
 	Write what the narrator says first	Kirjuta esmalt, mida jutustaja ütleb
 	Fit Narration to Clip	Sobita diktoritekst klipiga
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP mängib kinokõlarites: DCP-o-matic saab kõlarimiksi.
+# F10-C19b: media layer
+	New Media Layer	Uus meediakiht
 # CFA4-SETTINGS-HW-009: the device pages' schema field labels
 	Full-screen playback display	Täisekraanil esituse ekraan
 	Warn when free space is below	Hoiata, kui vaba ruumi on alla

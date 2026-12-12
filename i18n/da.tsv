@@ -5887,6 +5887,8 @@ export.summary	Low	lav
 	Write what the narrator says first	Skriv først, hvad fortælleren siger
 	Fit Narration to Clip	Tilpas speak til klip
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP afspilles på biografhøjttalere: DCP-o-matic får højttalermikset.
+# F10-C19b: media layer
+	New Media Layer	Nyt medielag
 # CFA4-SETTINGS-HW-009: the device pages' schema field labels
 	Full-screen playback display	Skærm til afspilning i fuld skærm
 	Warn when free space is below	Advar, når ledig plads er under

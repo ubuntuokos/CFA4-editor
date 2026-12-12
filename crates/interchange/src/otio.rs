@@ -754,7 +754,7 @@ impl Imp<'_, '_> {
                     match item {
                         Some(ti) => {
                             let (s, e, id) = (ti.start, ti.end(), ti.id);
-                            track.items.push(ti);
+                            track.items.push(ti.into());
                             slots.push((Some(id), s, e));
                             pos = e;
                         }
@@ -829,7 +829,7 @@ impl Imp<'_, '_> {
             });
         }
         track.sort();
-        seq.tracks_mut(kind).push(track);
+        seq.tracks_mut(kind).push(track.into());
     }
 
     fn apply_clip_meta(&mut self, ti: &mut TrackItem, c: &Value, meta: Option<&Value>, kind: TrackKind) -> Vec<Value> {

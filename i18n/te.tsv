@@ -5889,6 +5889,8 @@ export.summary	Low	తక్కువ
 	Write what the narrator says first	ముందుగా వ్యాఖ్యాత చెప్పేది రాయండి
 	Fit Narration to Clip	వ్యాఖ్యానాన్ని క్లిప్‌కు సరిపెట్టు
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
+# F10-C19b: media layer
+	New Media Layer	కొత్త మీడియా లేయర్
 # CFA4-SETTINGS-HW-009: the device pages' schema field labels
 	Full-screen playback display	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే
 	Warn when free space is below	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు

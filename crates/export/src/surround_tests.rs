@@ -74,7 +74,7 @@ fn surround() -> (Arc<Project>, ItemId, SourceMap) {
     let ai = p.make_track_item(id, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24)), r).unwrap();
     let q = p.sequence_mut(seq).unwrap();
     q.audio_tracks[0].channels = AudioChannels::Surround51;
-    q.audio_tracks[0].items.push(ai);
+    q.audio_tracks[0].items.push(ai.into());
     let mut m = SourceMap::default();
     m.0.insert(id, Arc::new(Tones6 { info }) as Arc<dyn MediaSource>);
     (Arc::new(p), seq, m)

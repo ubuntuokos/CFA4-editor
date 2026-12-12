@@ -5888,6 +5888,8 @@ export.summary	Low	ниско
 	Write what the narrator says first	Първо напишете какво казва разказвачът
 	Fit Narration to Clip	Напасване на разказа към клипа
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се възпроизвежда през кино тонколони: DCP-o-matic получава микса за тонколони.
+# F10-C19b: media layer
+	New Media Layer	Нов медиен слой
 # CFA4-SETTINGS-HW-009: the device pages' schema field labels
 	Full-screen playback display	Екран за възпроизвеждане на цял екран
 	Warn when free space is below	Предупреждение, когато свободното място е под

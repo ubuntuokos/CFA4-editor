@@ -46,7 +46,7 @@ fn place(p: &mut Project, seq: ItemId, track: usize, item: ItemId, start_f: i64,
     }
     let id = ti.id;
     let t = &mut p.sequence_mut(seq).unwrap().video_tracks[track];
-    t.items.push(ti);
+    t.items.push(ti.into());
     t.sort();
     id
 }
@@ -257,7 +257,7 @@ fn place_kind(p: &mut Project, seq: ItemId, kind: TrackKind, item: ItemId, start
     let ti = p.make_track_item(item, kind, r.tick_of(start_f), TimeRange::new(Tick::ZERO, r.tick_of(dur_f)), r).unwrap();
     let id = ti.id;
     let t = &mut p.sequence_mut(seq).unwrap().tracks_mut(kind)[0];
-    t.items.push(ti);
+    t.items.push(ti.into());
     t.sort();
     id
 }

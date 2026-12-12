@@ -5885,6 +5885,8 @@ export.summary	Low	niska
 	Write what the narrator says first	Najpierw napisz, co mówi lektor
 	Fit Narration to Clip	Dopasuj narrację do klipu
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP jest odtwarzany przez głośniki kinowe: DCP-o-matic otrzymuje miks głośnikowy.
+# F10-C19b: media layer
+	New Media Layer	Nowa warstwa multimediów
 # CFA4-SETTINGS-HW-009: the device pages' schema field labels
 	Full-screen playback display	Ekran odtwarzania pełnoekranowego
 	Warn when free space is below	Ostrzegaj, gdy wolnego miejsca jest mniej niż
