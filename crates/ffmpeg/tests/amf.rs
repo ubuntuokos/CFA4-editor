@@ -72,8 +72,15 @@ fn frames(path: &Path) -> Vec<[Vec<u8>; 3]> {
 fn amf_pictures_equal_the_software_pictures() {
     match cfa4_ffmpeg::probe() {
         Ok(s) if s.refusal().is_none() => {}
-        Ok(s) => return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &s.refusal().unwrap_or_default()),
-        Err(e) => return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &e.to_string()),
+        Ok(s) => {
+            let why = s.refusal().unwrap_or_default();
+            assert!(!acceptance(), "CFA4_AMF_ACCEPTANCE=1: the FFmpeg backend is not usable: {why}");
+            return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &why);
+        }
+        Err(e) => {
+            assert!(!acceptance(), "CFA4_AMF_ACCEPTANCE=1: the FFmpeg backend is not usable: {e}");
+            return cfa4_testkit::oracle::skip("cfa4-ffmpeg", &e.to_string());
+        }
     }
     let status = cfa4_ffmpeg::amf::status();
     assert!(!status.summary().is_empty());
