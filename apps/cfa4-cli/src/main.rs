@@ -33,6 +33,8 @@ macro_rules! out {
 mod args;
 mod binaural;
 mod codecs_cmd;
+mod ff_args;
+mod ff_cmd;
 mod probe;
 mod qc;
 mod serve;
@@ -707,6 +709,15 @@ async fn cli() {
                 Err(e) => fail(format!("import: {e}")),
             }
             b.finish(&a).await;
+        }
+        "ff" => {
+            // ffmpeg-style options are single-dash, so they arrive as positionals after `ff`
+            let rest: Vec<String> = a.positionals.iter().skip(1).cloned().collect();
+            let job = ff_args::parse(&rest).unwrap_or_else(|e| usage(format!("ff: {e}")));
+            if !a.flag("--dry-run") {
+                fail("ff: running is not available yet (FF-2); use --dry-run to see the engine calls");
+            }
+            print(&a, &ff_cmd::plan(&job));
         }
         "export" => {
             if a.flag("--list-presets") {
