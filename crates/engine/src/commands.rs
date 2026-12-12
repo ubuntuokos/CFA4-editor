@@ -4132,6 +4132,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::sequence_profiles::commands());
     v.extend(crate::export_tools::commands());
     v.extend(crate::smart_cut::commands());
+    v.extend(crate::copy_commands::commands());
     v.extend(crate::segments::commands());
     v.extend(crate::segment_detect::commands());
     v.extend(crate::segment_io::commands());
