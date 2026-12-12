@@ -5885,3 +5885,18 @@
 	Write what the narrator says first	Scrivi prima cosa dice il narratore
 	Fit Narration to Clip	Adatta la narrazione alla clip
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP suona sugli altoparlanti del cinema: DCP-o-matic riceve il mix per altoparlanti.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Catene di certificati
+	Signer	Firmatario
+	Intermediate	Intermedio
+	Root	Radice
+	Valid until	Valido fino al
+	Thumbprint	Impronta digitale
+	Edit rate	Frequenza di montaggio
+	Aspect ratio	Rapporto d’aspetto
+	Encrypted	Cifrato
+	Signature verifies	La firma è valida
+	Signature does not verify: {error}	La firma non è valida: {error}
+	Chain problem: {error}	Problema nella catena: {error}
+	Issuer	Emittente

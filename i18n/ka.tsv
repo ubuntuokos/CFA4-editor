@@ -5888,3 +5888,18 @@ export.summary	Low	დაბალი
 	Write what the narrator says first	ჯერ დაწერეთ, რას ამბობს მთხრობელი
 	Fit Narration to Clip	ნარაციის კლიპზე მორგება
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP კინოთეატრის დინამიკებზე ჟღერს: DCP-o-matic იღებს დინამიკების მიქსს.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	სერტიფიკატების ჯაჭვები
+	Signer	ხელმომწერი
+	Intermediate	შუალედური
+	Root	ძირითადი
+	Valid until	მოქმედებს მდე
+	Thumbprint	ანაბეჭდი
+	Edit rate	მონტაჟის სიხშირე
+	Aspect ratio	ფორმატის თანაფარდობა
+	Encrypted	დაშიფრული
+	Signature verifies	ხელმოწერა ვალიდურია
+	Signature does not verify: {error}	ხელმოწერა არავალიდურია: {error}
+	Chain problem: {error}	ჯაჭვის პრობლემა: {error}
+	Issuer	გამცემი

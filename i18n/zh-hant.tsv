@@ -5884,3 +5884,18 @@ export.summary	Low	低
 	Write what the narrator says first	請先輸入旁白內容
 	Fit Narration to Clip	讓旁白配合剪輯
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	憑證鏈
+	Signer	簽署者
+	Intermediate	中繼
+	Root	根
+	Valid until	有效期限
+	Thumbprint	指紋
+	Edit rate	剪輯速率
+	Aspect ratio	長寬比
+	Encrypted	已加密
+	Signature verifies	簽章有效
+	Signature does not verify: {error}	簽章無效：{error}
+	Chain problem: {error}	憑證鏈問題：{error}
+	Issuer	簽發者

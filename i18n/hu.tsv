@@ -6114,3 +6114,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Replace keyframes	Kulcskockák cseréje
 	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Tanúsítványláncok
+	Signer	Aláíró
+	Intermediate	Közbenső
+	Root	Gyökér
+	Valid until	Érvényes eddig
+	Thumbprint	Ujjlenyomat
+	Edit rate	Szerkesztési ráta
+	Aspect ratio	Képarány
+	Encrypted	Titkosított
+	Signature verifies	Az aláírás érvényes
+	Signature does not verify: {error}	Az aláírás nem érvényes: {error}
+	Chain problem: {error}	Láncprobléma: {error}
+	Issuer	Kibocsátó

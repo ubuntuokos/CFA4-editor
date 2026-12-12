@@ -5887,3 +5887,18 @@ export.summary	Low	madal
 	Write what the narrator says first	Kirjuta esmalt, mida jutustaja ütleb
 	Fit Narration to Clip	Sobita diktoritekst klipiga
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP mängib kinokõlarites: DCP-o-matic saab kõlarimiksi.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikaadiahelad
+	Signer	Allkirjastaja
+	Intermediate	Vahesertifikaat
+	Root	Juur
+	Valid until	Kehtib kuni
+	Thumbprint	Sõrmejälg
+	Edit rate	Monteerimiskiirus
+	Aspect ratio	Kuvasuhe
+	Encrypted	Krüpteeritud
+	Signature verifies	Allkiri on kehtiv
+	Signature does not verify: {error}	Allkiri ei ole kehtiv: {error}
+	Chain problem: {error}	Ahela probleem: {error}
+	Issuer	Väljaandja

@@ -5879,3 +5879,18 @@
 	Write what the narrator says first	먼저 내레이터가 말할 내용을 입력하세요
 	Fit Narration to Clip	내레이션을 클립에 맞추기
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP는 극장 스피커로 재생됩니다. DCP-o-matic에는 스피커용 믹스가 전달됩니다.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	인증서 체인
+	Signer	서명자
+	Intermediate	중간
+	Root	루트
+	Valid until	유효 기간
+	Thumbprint	지문
+	Edit rate	편집 속도
+	Aspect ratio	화면 비율
+	Encrypted	암호화됨
+	Signature verifies	서명이 유효합니다
+	Signature does not verify: {error}	서명이 유효하지 않습니다: {error}
+	Chain problem: {error}	체인 문제: {error}
+	Issuer	발급자

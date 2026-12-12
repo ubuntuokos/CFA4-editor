@@ -5868,3 +5868,18 @@
 	Write what the narrator says first	Сначала напишите, что говорит диктор
 	Fit Narration to Clip	Подогнать закадровый текст под клип
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Цепочки сертификатов
+	Signer	Подписант
+	Intermediate	Промежуточный
+	Root	Корневой
+	Valid until	Действителен до
+	Thumbprint	Отпечаток
+	Edit rate	Частота монтажа
+	Aspect ratio	Соотношение сторон
+	Encrypted	Зашифровано
+	Signature verifies	Подпись действительна
+	Signature does not verify: {error}	Подпись недействительна: {error}
+	Chain problem: {error}	Проблема в цепочке: {error}
+	Issuer	Издатель
