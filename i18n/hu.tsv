@@ -6116,3 +6116,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+# SC-5.5: Import Report window
+	Import Report	Importjelentés
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Az eredmény nem azonos a forrásprogram kimenetével: {unsupported} elem nem került át, {converted} elem közelítéssel alakult át.
