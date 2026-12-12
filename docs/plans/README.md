@@ -112,6 +112,7 @@ fájlok listája bővül.
 | `CFA4-KDENLIVE-KDN20-EFFECT-MAP-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001` | [CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md](CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md) | nincs megadva | – |
 | `CFA4-KDENLIVE-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-KODEK-UTOLAGOS-001` | [CFA4-KODEK-UTOLAGOS-001.md](CFA4-KODEK-UTOLAGOS-001.md) | fut | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
 | `CFA4-LIVE-STUDIO-001` | [CFA4-LIVE-STUDIO-001.md](CFA4-LIVE-STUDIO-001.md) | összevonandó | – |
@@ -193,6 +194,7 @@ fájlok listája bővül.
 | `ffmpeg-minta-tablazat` | [ffmpeg-minta-tablazat.md](ffmpeg-minta-tablazat.md) | nincs megadva | – |
 | `GLITCH-EFFECT-REVIEW` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `GOP-SMART-CUT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `HEVC-ENC-BFRAMES-171` | [HEVC-ENC-BFRAMES-171.md](HEVC-ENC-BFRAMES-171.md) | fut | 2026-12-12 |
 | `HLS-ABR-WEBVTT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `kdenlive-bekotes-maradek-javaslat` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `matroska-codec-hianylista` | [matroska-codec-hianylista.md](matroska-codec-hianylista.md) | nincs megadva | – |
