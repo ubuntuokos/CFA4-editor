@@ -5643,6 +5643,7 @@ export.summary	Low	düşük
 	DCP with DCP-o-matic…	DCP-o-matic ile DCP…
 	DCP-o-matic film folder	DCP-o-matic film klasörü
 	DCP-o-matic status is not known yet.	DCP-o-matic durumu henüz bilinmiyor.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic bu DCP'yi {dcp} fps ile yapar ve her ikinci kareyi atlar; CFA4'ün kendi DCP motoru {source} fps'yi korur
 	Disk space needed: about {size} (intermediate master and DCP)	Gereken disk alanı: yaklaşık {size} (ara master ve DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCP’yi şifrele (oynatmak için KDM gerekir)
 	Film name	Film adı
@@ -5869,3 +5870,21 @@ export.summary	Low	düşük
 	Import EDL as Segments…	EDL'yi segment olarak içe aktar…
 	Import Markers from CSV…	CSV'den işaretleri içe aktar…
 	Segments to Subclips	Segmentlerden alt klipler
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Konuşma hızını ayarla (0,85–1,15×)
+	Suggest a shorter text	Daha kısa metin öner
+	Stretch the video	Videoyu uzat
+	Original timing	Özgün zamanlama
+	What the narrator says	Anlatıcının söyledikleri
+	Add Narration	Anlatım ekle
+	Narration	Anlatım
+	Fit to Clip	Klibe sığdır
+	Listen	Dinle
+	Suggested text ({length}), fits. Check it, then Apply.	Önerilen metin ({length}) sığıyor. Gözden geçirin, sonra Uygula.
+	Even the shortest suggestion ({length}) is too long.	En kısa öneri bile ({length}) çok uzun.
+	Narration fitted to the clip.	Anlatım klibe sığdırıldı.
+	Write what the narrator says first	Önce anlatıcının ne söylediğini yazın
+	Fit Narration to Clip	Anlatımı klibe sığdır
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
+# F10-C19b: media layer
+	New Media Layer	Yeni Medya Katmanı

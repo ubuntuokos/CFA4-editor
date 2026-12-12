@@ -114,6 +114,9 @@ pub(crate) fn master_settings(settings: &ExportSettings, path: &Path) -> ExportS
     m.prores_profile = "4444".into();
     m.path = path.display().to_string();
     m.include_audio = true;
+    // a cinema plays speakers: the master is the sequence's speaker mix, never the headphone
+    // (binaural) rendering of an export (plan CFA4-DCPOMATIC-002 K1)
+    m.audio.binaural = None;
     m.caption_sidecar = None;
     m.sink = None;
     m
@@ -162,8 +165,19 @@ pub(crate) fn resolve_json(s: &Session, project: &Project, seq: ItemId, settings
         m.insert("available".into(), json!(available));
         m.insert("error".into(), json!(error));
         m.insert("space".into(), serde_json::to_value(space(s, project, seq, settings, o)?).map_err(|e| EngineError::Other(e.to_string()))?);
+        m.insert("frameRate".into(), frame_rate_json(project, seq, settings)?);
     }
     Ok(v)
+}
+
+/// The export's frame rate and the DCP frame rate DCP-o-matic will pick for its master (the
+/// request sets none): 96, 100 and 120 fps become 48, 50 and 60, every second frame dropped
+/// (plan CFA4-DCPOMATIC-002 K2; CFA4's own DCP writes them as they are).
+fn frame_rate_json(project: &Project, seq: ItemId, settings: &ExportSettings) -> Result<Value> {
+    let q = project.sequence(seq).ok_or(EngineError::NoSequence)?;
+    let rate = settings.frame_rate.filter(|r| r.num > 0 && r.den > 0).unwrap_or(q.settings.frame_rate);
+    let source = rate.as_f64();
+    Ok(json!({"source": source, "dcp": cfa4_dcpomatic::guessed_frame_rate(source)}))
 }
 
 /// Refuses a DCP-o-matic export that cannot start: the film folder exists already (DCP-o-matic

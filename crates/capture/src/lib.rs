@@ -11,6 +11,7 @@
 pub mod mock;
 pub mod pixel;
 pub mod protocol;
+pub mod replay;
 
 use std::time::Duration;
 

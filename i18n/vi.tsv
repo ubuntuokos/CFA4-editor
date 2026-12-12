@@ -5642,6 +5642,7 @@ export.summary	Low	thấp
 	DCP with DCP-o-matic…	DCP bằng DCP-o-matic…
 	DCP-o-matic film folder	Thư mục phim DCP-o-matic
 	DCP-o-matic status is not known yet.	Chưa biết trạng thái của DCP-o-matic.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tạo DCP này ở {dcp} fps, bỏ mỗi khung hình thứ hai; bộ máy DCP riêng của CFA4 giữ {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Dung lượng đĩa cần: khoảng {size} (bản master trung gian và DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Mã hóa DCP (cần KDM để phát)
 	Film name	Tên phim
@@ -5868,3 +5869,21 @@ export.summary	Low	thấp
 	Import EDL as Segments…	Nhập EDL dưới dạng phân đoạn…
 	Import Markers from CSV…	Nhập điểm đánh dấu từ CSV…
 	Segments to Subclips	Phân đoạn thành clip con
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Điều chỉnh tốc độ nói (0,85–1,15×)
+	Suggest a shorter text	Gợi ý văn bản ngắn hơn
+	Stretch the video	Kéo giãn video
+	Original timing	Thời gian gốc
+	What the narrator says	Lời người dẫn chuyện
+	Add Narration	Thêm lời dẫn
+	Narration	Lời dẫn
+	Fit to Clip	Khớp với clip
+	Listen	Nghe thử
+	Suggested text ({length}), fits. Check it, then Apply.	Văn bản gợi ý ({length}) vừa. Hãy xem lại rồi Áp dụng.
+	Even the shortest suggestion ({length}) is too long.	Ngay cả gợi ý ngắn nhất ({length}) cũng quá dài.
+	Narration fitted to the clip.	Đã khớp lời dẫn với clip.
+	Write what the narrator says first	Hãy viết lời người dẫn chuyện trước
+	Fit Narration to Clip	Khớp lời dẫn với clip
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP phát trên loa rạp chiếu phim: DCP-o-matic nhận bản mix cho loa.
+# F10-C19b: media layer
+	New Media Layer	Lớp phương tiện mới

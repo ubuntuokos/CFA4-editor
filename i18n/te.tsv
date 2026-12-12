@@ -5646,6 +5646,7 @@ export.summary	Low	తక్కువ
 	DCP with DCP-o-matic…	DCP-o-maticతో DCP…
 	DCP-o-matic film folder	DCP-o-matic సినిమా ఫోల్డర్
 	DCP-o-matic status is not known yet.	DCP-o-matic స్థితి ఇంకా తెలియదు.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic ఈ DCPని {dcp} fps వద్ద చేస్తుంది, ప్రతి రెండవ ఫ్రేమ్‌ను వదిలేస్తుంది; CFA4 స్వంత DCP ఇంజిన్ {source} fps ఉంచుతుంది
 	Disk space needed: about {size} (intermediate master and DCP)	అవసరమైన డిస్క్ స్థలం: సుమారు {size} (మధ్యంతర మాస్టర్ మరియు DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCPని ఎన్‌క్రిప్ట్ చేయండి (ప్లే చేయడానికి KDMలు అవసరం)
 	Film name	సినిమా పేరు
@@ -5872,3 +5873,21 @@ export.summary	Low	తక్కువ
 	Import EDL as Segments…	EDLను సెగ్మెంట్‌లుగా దిగుమతి చేయండి…
 	Import Markers from CSV…	CSV నుండి మార్కర్‌లను దిగుమతి చేయండి…
 	Segments to Subclips	సెగ్మెంట్‌ల నుండి సబ్‌క్లిప్‌లకు
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	మాట్లాడే వేగాన్ని సర్దుబాటు చేయి (0.85–1.15×)
+	Suggest a shorter text	చిన్న వచనాన్ని సూచించు
+	Stretch the video	వీడియోను సాగదీయి
+	Original timing	అసలు సమయం
+	What the narrator says	వ్యాఖ్యాత చెప్పేది
+	Add Narration	వ్యాఖ్యానం జోడించు
+	Narration	వ్యాఖ్యానం
+	Fit to Clip	క్లిప్‌కు సరిపెట్టు
+	Listen	విను
+	Suggested text ({length}), fits. Check it, then Apply.	సూచించిన వచనం ({length}) సరిపోతుంది. పరిశీలించి, ఆపై వర్తింపజేయి.
+	Even the shortest suggestion ({length}) is too long.	అతి చిన్న సూచన కూడా ({length}) చాలా పొడవుగా ఉంది.
+	Narration fitted to the clip.	వ్యాఖ్యానం క్లిప్‌కు సరిపెట్టబడింది.
+	Write what the narrator says first	ముందుగా వ్యాఖ్యాత చెప్పేది రాయండి
+	Fit Narration to Clip	వ్యాఖ్యానాన్ని క్లిప్‌కు సరిపెట్టు
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
+# F10-C19b: media layer
+	New Media Layer	కొత్త మీడియా లేయర్

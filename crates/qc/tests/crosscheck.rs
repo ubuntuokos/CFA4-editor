@@ -166,3 +166,32 @@ fn an_engine_without_audio_leaves_loudness_not_run() {
     assert_eq!(get(&r, "crosscheck.loudness").status, Status::NotRun);
     assert_eq!(get(&r, "crosscheck.frameCount").status, Status::Pass);
 }
+
+/// An engine that says it cannot be used (switched off, refused build): NOT_RUN with its reason,
+/// and the file is never handed to it.
+#[derive(Debug)]
+struct Unavailable;
+
+impl CrossCheck for Unavailable {
+    fn version(&self) -> String {
+        "off 1.0".into()
+    }
+    fn unavailable(&self) -> Option<String> {
+        Some("switched off for this test".into())
+    }
+    #[allow(clippy::panic)]
+    fn analyse(&self, _: &str, _: SharedReader, _: &AtomicBool) -> Result<ForeignFacts, String> {
+        panic!("an unavailable engine must not be asked to read the file")
+    }
+}
+
+#[test]
+fn an_unavailable_engine_is_not_run_with_its_reason() {
+    let r = run_with(Some(Arc::new(Unavailable)), false);
+    for id in IDS {
+        let c = get(&r, id);
+        assert_eq!(c.status, Status::NotRun, "{id}");
+        assert!(c.reason.as_deref().unwrap_or_default().contains("switched off for this test"), "{id}: {:?}", c.reason);
+    }
+    assert!(r.tools.ffmpeg.is_none());
+}

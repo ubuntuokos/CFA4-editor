@@ -203,3 +203,62 @@ class WorkflowDefinitionNotFound(BacklotError):
 
 class WorkflowMigrationUnmappedState(BacklotError):
     code = "WF_MIGRATION_UNMAPPED_STATE"
+
+
+# ---- Task Management (G2-05 section 8)
+
+
+class TaskNotFound(BacklotError):
+    code = "TASK_NOT_FOUND"
+
+
+class TaskTypeNotFound(BacklotError):
+    code = "TASK_TYPE_NOT_FOUND"
+
+
+class TaskCrossProduction(BacklotError):
+    code = "TASK_CROSS_PRODUCTION"
+
+
+class TaskTypeMismatch(BacklotError):
+    code = "TASK_TYPE_MISMATCH"
+
+
+class TaskSubtaskDepth(BacklotError):
+    code = "TASK_SUBTASK_DEPTH"
+
+
+class TaskDependencyCycle(BacklotError):
+    code = "TASK_DEPENDENCY_CYCLE"
+
+
+class TaskDatesInvalid(BacklotError):
+    code = "TASK_DATES_INVALID"
+
+
+class TaskInUse(BacklotError):
+    code = "TASK_IN_USE"
+
+
+class RecurrenceRuleInvalid(BacklotError):
+    code = "RECURRENCE_RULE_INVALID"
+
+
+class RecurrenceNotFound(BacklotError):
+    code = "RECURRENCE_NOT_FOUND"
+
+
+class CommentTooLong(BacklotError):
+    code = "COMMENT_TOO_LONG"
+
+
+class CommentNotFound(BacklotError):
+    code = "COMMENT_NOT_FOUND"
+
+
+class PersonNotFound(BacklotError):
+    code = "PERSON_NOT_FOUND"
+
+
+class PersonInUse(BacklotError):
+    code = "PERSON_IN_USE"

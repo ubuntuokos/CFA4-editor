@@ -5,7 +5,7 @@ The window borrows the full editor's Program monitor while it is open (the same 
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
 quick clip's clips (cut, delete, order), the step list (Trim → Captions → Audio → Export; F1 enables
-Trim and Export) and the way to the full editor. Every edit is an existing engine command; the
+Trim and Export, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
 Every interactive widget has an automation id (``quickClip.*``).
 """
@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QPlainTextEdit,
     QPushButton,
     QSplitter,
     QStackedWidget,
@@ -33,7 +34,19 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
-from .model import ASPECTS, DEFAULT_ZONE, STEP_LABELS, QuickState, clip_at, parse_state, seconds_label, swap_moves
+from .model import (
+    ASPECTS,
+    DEFAULT_ZONE,
+    FIT_MODES,
+    STEP_LABELS,
+    Narration,
+    QuickState,
+    clip_at,
+    fit_request,
+    parse_state,
+    seconds_label,
+    swap_moves,
+)
 
 MEDIA_FILTER = (
     "Video and audio (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.m4v *.mts *.m2ts *.wav *.mp3 *.flac *.m4a);;All files (*)"
@@ -69,6 +82,8 @@ class Host(Protocol):
     def schedule_refresh(self) -> None: ...
 
     def quit_from_quick_clip(self) -> None: ...
+
+    def play_tts_preview(self) -> None: ...
 
 
 class QuickClipWindow(QWidget):
@@ -141,7 +156,7 @@ class QuickClipWindow(QWidget):
                 tr("Comes in a later version of the quick mode"),
             )
         )
-        self.pages.addWidget(self._later_page("quickClip.audioPage", tr("Comes in a later version of the quick mode")))
+        self.pages.addWidget(self._audio_page())
         self.pages.addWidget(self._export_page())
         side = QWidget(self)
         side_layout = QVBoxLayout(side)
@@ -206,6 +221,49 @@ class QuickClipWindow(QWidget):
         page.setObjectName(oid)
         page.setWordWrap(True)
         page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        return page
+
+    def _audio_page(self) -> QWidget:
+        """Narration and Fit-to-Clip (F4): add a narration, pick one, fit it to the clip under it."""
+        page = QWidget(self)
+        page.setObjectName("quickClip.audioPage")
+        self.script = QPlainTextEdit(page)
+        self.script.setObjectName("quickClip.narrationText")
+        self.script.setPlaceholderText(tr("What the narrator says"))
+        self.script.setMaximumHeight(80)
+        self.add_narration_button = self._button("quickClip.addNarration", tr("Add Narration"), self.add_narration)
+        self.narration = QComboBox(page)
+        self.narration.setObjectName("quickClip.narration")
+        self.narration.activated.connect(lambda _i: self._update_buttons())
+        self.fit_mode = QComboBox(page)
+        self.fit_mode.setObjectName("quickClip.fitMode")
+        for mode, label in FIT_MODES.items():
+            self.fit_mode.addItem(tr(label), mode)
+        self.fit_button = self._button("quickClip.fitToClip", tr("Fit to Clip"), self.fit_to_clip)
+        self.fit_result = QLabel(page)
+        self.fit_result.setObjectName("quickClip.fitResult")
+        self.fit_result.setWordWrap(True)
+        self.suggestion = QPlainTextEdit(page)
+        self.suggestion.setObjectName("quickClip.suggestion")
+        self.suggestion.setMaximumHeight(80)
+        self.listen_button = self._button("quickClip.listen", tr("Listen"), self.listen)
+        self.apply_button = self._button("quickClip.applySuggestion", tr("Apply"), self.apply_suggestion)
+        self._suggesting_for: int | None = None
+        v = QVBoxLayout(page)
+        v.addWidget(self.script)
+        v.addWidget(self.add_narration_button)
+        v.addWidget(QLabel(tr("Narration"), page))
+        v.addWidget(self.narration)
+        v.addWidget(self.fit_mode)
+        v.addWidget(self.fit_button)
+        v.addWidget(self.fit_result)
+        v.addWidget(self.suggestion)
+        row = QHBoxLayout()
+        row.addWidget(self.listen_button)
+        row.addWidget(self.apply_button)
+        v.addLayout(row)
+        v.addStretch(1)
+        self._show_suggestion(None)
         return page
 
     def _export_page(self) -> QWidget:
@@ -323,6 +381,14 @@ class QuickClipWindow(QWidget):
                 self.clips.setCurrentItem(item)
         self.clips.blockSignals(False)
         self.length.setText(f"{tr('Duration')}: {seconds_label(state.duration)}")
+        chosen = self.chosen_narration()
+        self.narration.clear()
+        for n in state.narrations:
+            words = n.text if len(n.text) <= 40 else n.text[:39] + "…"
+            clip = seconds_label(n.target_duration) if n.target_duration is not None else "–"
+            self.narration.addItem(f"{words} · {seconds_label(n.speech)} / {clip}", n.clip)
+            if chosen is not None and n.clip == chosen.clip:
+                self.narration.setCurrentIndex(self.narration.count() - 1)
         for row in range(self.steps.count()):
             item = self.steps.item(row)
             sid = str(item.data(CLIP_ROLE))
@@ -341,12 +407,19 @@ class QuickClipWindow(QWidget):
         self.earlier_button.setEnabled(chosen and index > 0)
         self.later_button.setEnabled(chosen and index < n - 1)
         self.check_button.setEnabled(n > 0)
+        has_narration = self.chosen_narration() is not None
+        self.add_narration_button.setEnabled(self.state.sequence is not None)
+        self.fit_button.setEnabled(has_narration)
         self.editor_button.setEnabled(self.state.sequence is not None)
 
     def selected_clip(self) -> int | None:
         item = self.clips.currentItem()
         value = item.data(CLIP_ROLE) if item is not None else None
         return value if isinstance(value, int) else None
+
+    def chosen_narration(self) -> Narration | None:
+        clip = self.narration.currentData()
+        return next((n for n in self.state.narrations if n.clip == clip), None)
 
     # ----- user actions -----
     def choose_media(self) -> None:
@@ -424,3 +497,87 @@ class QuickClipWindow(QWidget):
             self.schedule_refresh()
 
         self.engine.execute("sequence.checkDelivery", {"zone": zone}, on_reply=checked, on_error=self._failed)
+
+    # ----- audio: narration and Fit-to-Clip (F4) -----
+    def add_narration(self) -> None:
+        """Text to Speech at the start of the chosen clip (else at 0), with the default voice."""
+        text = self.script.toPlainText().strip()
+        if not text:
+            self._say(tr("Write what the narrator says first"))
+            return
+        index = self.clips.currentRow()
+        at = self.state.clips[index].start if 0 <= index < len(self.state.clips) else 0
+        self.run("tts.create", {"text": text, "time": at})
+
+    def fit_to_clip(self) -> None:
+        n = self.chosen_narration()
+        mode = str(self.fit_mode.currentData() or "pace")
+        request = fit_request(n, mode) if n is not None else None
+        if n is None or request is None:
+            return
+        command, params = request
+
+        def fitted(result: Any, _b: bytes | None) -> None:
+            if not isinstance(result, dict):
+                return
+            if result.get("applied") is False:
+                suggestion = result.get("suggestion")
+                self._suggesting_for = n.clip
+                self._show_suggestion(suggestion if isinstance(suggestion, str) else None)
+                speech = result.get("speechDuration")
+                length = seconds_label(speech) if isinstance(speech, int) else "–"
+                if result.get("fits") is True:
+                    self.fit_result.setText(
+                        fmt("Suggested text ({length}), fits. Check it, then Apply.", length=length)
+                    )
+                else:
+                    self.fit_result.setText(fmt("Even the shortest suggestion ({length}) is too long.", length=length))
+                return
+            self._show_suggestion(None)
+            self.fit_result.setText(tr("Narration fitted to the clip."))
+            self._done(command, result)
+
+        self.engine.execute(command, params, on_reply=fitted, on_error=self._fit_failed)
+
+    def _fit_failed(self, message: str) -> None:
+        self.fit_result.setText(str(message))
+        self._failed(message)
+
+    def _show_suggestion(self, text: str | None) -> None:
+        """The shorter text to check: editable, never applied without Apply."""
+        on = text is not None
+        self.suggestion.setPlainText(text or "")
+        for w in (self.suggestion, self.listen_button, self.apply_button):
+            w.setVisible(on)
+        if not on:
+            self._suggesting_for = None
+
+    def listen(self) -> None:
+        """Hear the suggestion with the narration's voice before applying it."""
+        clip = self._suggesting_for
+        text = self.suggestion.toPlainText().strip()
+        if clip is None or not text:
+            return
+        self.engine.execute(
+            "tts.preview",
+            {"clip": clip, "text": text},
+            on_reply=lambda _r, _b: self.host.play_tts_preview(),
+            on_error=self._fit_failed,
+        )
+
+    def apply_suggestion(self) -> None:
+        """The text as it stands in the box, spoken and fitted to the clip (one undo step)."""
+        clip = self._suggesting_for
+        n = next((x for x in self.state.narrations if x.clip == clip), None)
+        text = self.suggestion.toPlainText().strip()
+        request = fit_request(n, "text", text) if n is not None and text else None
+        if request is None:
+            return
+        command, params = request
+
+        def applied(result: Any, _b: bytes | None) -> None:
+            self._show_suggestion(None)
+            self.fit_result.setText(tr("Narration fitted to the clip."))
+            self._done(command, result)
+
+        self.engine.execute(command, params, on_reply=applied, on_error=self._fit_failed)

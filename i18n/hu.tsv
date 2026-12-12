@@ -5293,8 +5293,22 @@ export.summary	Low	alacsony
 	Interaction	Interakció
 	UI entrance	Felület-belépő
 	Data	Adat
+	Own	Saját
+	Imported	Átvett
+	Mine	Én készítettem
+	Motion blur	Mozgási elmosás
+	All recipes	Összes recept
+	Favourites	Kedvencek
+	Recently used	Legutóbb használt
+	All origins	Minden eredet
+	All motion	Minden mozgás
+	Add to favourites	Hozzáadás a kedvencekhez
+	Remove from favourites	Eltávolítás a kedvencekből
 	Position X	Pozíció X
 	Position Y	Pozíció Y
+	Anchor X	Horgony X
+	Anchor Y	Horgony Y
+	Motion blur angle	Mozgási elmosás szöge
 	Scale width	Méret (szélesség)
 	Scale height	Méret (magasság)
 	Draft	Vázlat
@@ -5690,6 +5704,7 @@ export.summary	Low	alacsony
 	DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
 	DCP-o-matic film folder	DCP-o-matic filmmappa
 	DCP-o-matic status is not known yet.	A DCP-o-matic állapota még nem ismert.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	A DCP-o-matic ezt a DCP-t {dcp} fps-sel készíti, minden második képkockát elhagyva; a CFA4 saját DCP-motorja megtartja a {source} fps-t
 	Disk space needed: about {size} (intermediate master and DCP)	Szükséges lemezhely: kb. {size} (köztes mester és DCP)
 	Encrypt the DCP (KDMs are needed to play it)	A DCP titkosítása (lejátszásához KDM kell)
 	Film name	Film neve
@@ -6036,5 +6051,68 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No quick clip yet	Még nincs gyors klip
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Beszédtempó igazítása (0,85–1,15×)
+	Suggest a shorter text	Rövidebb szöveg javaslata
+	Stretch the video	Videó nyújtása
+	Original timing	Eredeti időzítés
+	What the narrator says	Amit a narrátor mond
+	Add Narration	Narráció hozzáadása
+	Narration	Narráció
+	Fit to Clip	Illesztés a kliphez
+	Listen	Meghallgatás
+	Suggested text ({length}), fits. Check it, then Apply.	Javasolt szöveg ({length}), belefér. Nézd át, majd kattints az Alkalmaz gombra.
+	Even the shortest suggestion ({length}) is too long.	Még a legrövidebb javaslat ({length}) is túl hosszú.
+	Narration fitted to the clip.	A narráció a klip hosszához illesztve.
+	Write what the narrator says first	Előbb írd meg, mit mond a narrátor
+	Fit Narration to Clip	Narráció illesztése a klip hosszához
 	Certificates	Tanúsítványok
 	Segments to Subclips	Szegmensek alklipekké
+	(deleted)	(törölt)
+	Add comment	Megjegyzés hozzáadása
+	All states	Minden állapot
+	Approve	Jóváhagyás
+	Assign	Hozzárendelés
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Megjegyzés (egyes lépésekhez kötelező)
+	Comments	Megjegyzések
+	Due date	Határidő
+	Estimate	Becslés
+	Flow	Folyamat
+	Make ready	Előkészítés
+	New person	Új személy
+	New subtask	Új részfeladat
+	New task	Új feladat
+	Omit	Elhagyás
+	Overdue	Lejárt
+	People	Személyek
+	Person	Személy
+	Priority	Prioritás
+	Request changes	Módosítás kérése
+	Retire	Visszavonás
+	Select the parent task first.	Előbb válaszd ki a szülő feladatot.
+	Someone else changed this meanwhile. Refresh and try again.	Közben valaki más módosította. Frissíts, és próbáld újra.
+	Submit for review	Beküldés felülvizsgálatra
+	Subtasks can be nested at most three levels deep.	A részfeladatok legfeljebb három szintig ágyazhatók.
+	The command was refused:	A parancsot elutasították:
+	The comment is too long.	A megjegyzés túl hosszú.
+	The database is not reachable.	Az adatbázis nem érhető el.
+	The due date is before the start date.	A határidő a kezdés előtt van.
+	The element does not accept this kind of task.	Az elem nem fogad ilyen típusú feladatot.
+	The task has subtasks or history and cannot be deleted; retire it instead.	A feladatnak vannak részfeladatai vagy előzményei, ezért nem törölhető; vond vissza helyette.
+	The task no longer exists.	A feladat már nem létezik.
+	The two tasks belong to different productions.	A két feladat különböző produkcióhoz tartozik.
+	This dependency would make the tasks wait for each other.	Ez a függőség kölcsönös várakozást okozna a feladatok között.
+	This step is not allowed yet.	Ez a lépés még nem engedélyezett.
+	This step needs a comment.	Ehhez a lépéshez megjegyzés kell.
+	Urgent	Sürgős
+	You are not allowed to do this.	Ehhez nincs jogosultságod.
+	min	perc
+	waits for {id} ({kind})	várakozik erre: {id} ({kind})
+	{id} waits for this ({kind})	{id} erre vár ({kind})
+	Nothing was changed: the clip keeps its keyframes.	Semmi sem változott: a klip megtartja a kulcskockáit.
+	Replace keyframes	Kulcskockák cseréje
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
+# F10-C19b: media layer
+	New Media Layer	Új médiaréteg

@@ -2443,7 +2443,7 @@ class MainWindow(QMainWindow):
             command,
             params or {},
             on_reply=lambda r, _b, c=command: self._command_done(c, r),
-            on_error=lambda m, c=command: self._command_failed(c, m),
+            on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
@@ -2467,10 +2467,13 @@ class MainWindow(QMainWindow):
         for media in (self.timeline.canvas.media, self.project_panel.media, self.source_monitor.media):
             media.clear()
 
-    def _command_failed(self, command: str, message: str) -> None:
+    def _command_failed(self, command: str, message: str, params: dict[str, Any] | None = None) -> None:
         text = f"{command}: {message}"
         self.events.log(text, error=True, source=command)
         self.statusBar().showMessage(text, 6000)
+        if command in ("recipe.apply", "recipe.applyTransition"):
+            # keyframes the recipe would overwrite: the panel asks, and on yes sends the call again
+            self.recipes.apply_refused(command, params or {}, message)
 
     def confirm_delete_redoable(self) -> bool:
         """Delete Redoable Actions' question (Cancel by default); automation id
@@ -3641,6 +3644,10 @@ class MainWindow(QMainWindow):
         if self.quick_clip_window is not None:
             self.settings.setValue("quickClip/geometry", self.quick_clip_window.saveGeometry())
         self.close()
+
+    def play_tts_preview(self) -> None:
+        """Play the last ``tts.preview`` (the quick mode's Listen) through the Text to Speech panel."""
+        self.tts.play_preview()
 
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""

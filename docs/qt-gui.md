@@ -49,13 +49,19 @@ Quick Clip") is the same `cfa4-qt` with `--quick-clip`. In the full editor, Wind
 File ▸ Open in Quick Mode enter it; its Open in Full Editor goes back with the same sequence open. The window
 borrows the Program monitor (social safe zone on), and every edit is an existing engine command; the quick clip
 is an ordinary sequence marked in its metadata (`quickClip.*`, [control-protocol.md](control-protocol.md)), so
-there is no own file format. F1 enables the Trim and Export steps; Captions and Audio come with F2 and F4.
+there is no own file format. F1 enables the Trim and Export steps; F4's Fit-to-Clip enables Audio (add a
+narration, then fit it to the clip under it: speaking pace 0.85–1.15×, a shorter text applied only after the user
+checks it, the video stretched, or the original timing; `quickClip.fitToClip`). Captions come with F2.
 
 **OpenGL monitors (trial).** `CFA4_QT_MONITOR_GL=1 cfa4-qt` draws the Program and Source monitors' picture
 through OpenGL (a QOpenGLWidget: the frame goes up as a texture straight from the engine's shared memory
 and is scaled on the GPU). Where no GL context can be made the monitors stay on Qt's raster drawing. Compare
 both with `perf.stats` (`playback.present`: `path`, `meanMs`, `maxMs`) while playing 1080p and 4K on the
 reference machine; it becomes the default only after that measurement (qt-parity 5.5).
+
+**Look at the result.** For UI work, check what you changed: `cfa4-qt --smoke --screenshot out.png` (or
+`ui_screenshot` over the control channel, [agents.md](agents.md) §3), and compare with `plan/premiere/screenshots/`
+(maintainer-local). The egui app's control server needs `CFA4_CONTROL_TOKEN` ([control-protocol.md](control-protocol.md)).
 
 **Agents.** `cfa4-qt --control 9876` serves egui's control channel ([control-protocol.md](control-protocol.md)),
 and `cfa4-cli mcp --bridge 127.0.0.1:9876` (the `cfa4` server in `.mcp.json`) drives the Qt window over
@@ -197,7 +203,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |
 | `python/cfa4_qt/panels/live_studio.py`, `live_studio_workspace.py` | Live Studio (CFA4-LIVE-STUDIO-001): the program preview of `cfa4-studio-host` (S0) and the Live Studio workspace (S1c): scene and source lists, properties and the preview in one window, opened by Graphics and Titles ▸ Live Studio… (`live.studio.window`); every edit is a `live.studio.scene.*` / `live.studio.source.*` command |
-| `python/cfa4_qt/quick_clip/` | Quick Clip (CREATIVE-001 0.4 F1): `model.py` reads `quickClip.state` and works out the timeline requests without Qt, `window.py` is the quick-mode window (`quickClip.*` automation ids) |
+| `python/cfa4_qt/quick_clip/` | Quick Clip (CREATIVE-001 0.4 F1, F4 Fit-to-Clip): `model.py` reads `quickClip.state` and works out the timeline and Fit-to-Clip requests without Qt, `window.py` is the quick-mode window (`quickClip.*` automation ids; the Audio step adds a narration and fits it to the clip, a shorter text only on Apply) |
 | `python/cfa4_qt/i18n.py`, top-level `i18n/*.tsv` | translations: one catalog per language shared with egui (full Hungarian; the Qt-only strings in a "Qt GUI" section of the other ten) |
 | `python/tests/test_qt_gui.py` | framing, registry, i18n, window against a fake and the real engine |
 | `python/tests/test_qt_translations.py` | every finished language covers the Qt strings, placeholders kept |

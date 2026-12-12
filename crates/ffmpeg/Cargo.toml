@@ -18,10 +18,12 @@ default = []
 ffmpeg = ["dep:rsmedia", "dep:rsmpeg"]
 
 [dependencies]
+cfa4-audio-dsp = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-dng = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-media = { workspace = true }
+cfa4-qc = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-time = { workspace = true }
 log = { workspace = true }

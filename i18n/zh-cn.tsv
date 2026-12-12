@@ -5640,6 +5640,7 @@
 	DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
 	DCP-o-matic film folder	DCP-o-matic 影片文件夹
 	DCP-o-matic status is not known yet.	DCP-o-matic 的状态尚不清楚。
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic 以 {dcp} fps 制作此 DCP，每隔一帧丢弃一帧；CFA4 自带的 DCP 引擎保持 {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	所需磁盘空间：约 {size}（中间母版和 DCP）
 	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
 	Film name	影片名称
@@ -5866,3 +5867,21 @@
 	Import EDL as Segments…	将 EDL 导入为片段…
 	Import Markers from CSV…	从 CSV 导入标记…
 	Segments to Subclips	将片段转为子片段
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	调整语速 (0.85–1.15×)
+	Suggest a shorter text	建议更短的文本
+	Stretch the video	拉伸视频
+	Original timing	原始时间
+	What the narrator says	旁白内容
+	Add Narration	添加旁白
+	Narration	旁白
+	Fit to Clip	适配剪辑
+	Listen	试听
+	Suggested text ({length}), fits. Check it, then Apply.	建议文本（{length}）可以放下。请检查后应用。
+	Even the shortest suggestion ({length}) is too long.	即使最短的建议（{length}）也太长。
+	Narration fitted to the clip.	旁白已适配剪辑。
+	Write what the narrator says first	请先输入旁白内容
+	Fit Narration to Clip	使旁白适配剪辑
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院扬声器上播放：DCP-o-matic 获得扬声器混音。
+# F10-C19b: media layer
+	New Media Layer	新建媒体图层

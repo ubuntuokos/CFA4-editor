@@ -62,10 +62,14 @@ SECTIONS = (
     N_("Text Warp"),
     N_("Character Animation"),
     N_("Shape"),
+    N_("Media"),
     N_("Appearance"),
     N_("Mask and Reveal"),
 )
 CHOICE_NAMES = (
+    N_("Fit"),
+    N_("Fill"),
+    N_("Stretch"),
     N_("Rectangle"),
     N_("Ellipse"),
     N_("Polygon"),
@@ -807,11 +811,31 @@ class GraphicEditor(QWidget):
             self.point(tr("Size"), "size")
             self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
             self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
+        if d.get("kind") == "media" and self._section("Media")[0]:
+            self._media()
         if self._section("Appearance")[0]:
             self._appearance()
         if self._section("Mask and Reveal")[0]:
             self._mask_reveal()
         self.lay.addStretch(1)
+
+    def _media(self) -> None:
+        """A picture or video from the project, shown in a box: how it fits, where it starts, loops."""
+        media = self.data.get("media") or {}
+        row = self._row(tr("Source"))
+        src = QLabel(str(media.get("name") or tr("Missing")), self.body)
+        src.setObjectName("graphics.media.source")
+        src.setToolTip(src.text())
+        row.addWidget(src, 1)
+        self.point(tr("Size"), "size")
+        row = self._row(tr("Fit"), "fit")
+        self.choice(row, "fit", [str(x) for x in self.data.get("fits") or []], 120)
+        row.addStretch(1)
+        self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
+        self.number(tr("Media Start"), "media_start", 0.05, 0, 86_400, 2, " s")
+        row = self._row("")
+        self.check(row, "media_loop", tr("Loop"))
+        row.addStretch(1)
 
     def _layers(self) -> None:
         d = self.data
@@ -840,6 +864,12 @@ class GraphicEditor(QWidget):
             "◯",
             tr("New Ellipse"),
             lambda: self.panel.send("graphics.newShape", {"clip": clip, "shape": "ellipse", "size": [200, 200]}),
+        )
+        tool(
+            "graphics.NewMediaLayer",
+            "▣",
+            tr("New Media Layer"),
+            lambda: self.panel.send("graphics.newMedia", {"clip": clip}),
         )
         bar.addSpacing(8)
         layer = self.layer
