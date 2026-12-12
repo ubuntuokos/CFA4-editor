@@ -530,7 +530,7 @@ fn move_existing_clip_to_a_new_track(audio: bool, linked: bool) {
     let other_count = other.len();
     let partner = linked.then(|| {
         assert!(original.link.is_some());
-        other.iter().flat_map(|t| &t.items).find(|i| i.link == original.link).unwrap().clone()
+        other.iter().flat_map(|t| &t.items).find(|i| i.link == original.link).map(|i| (**i).clone()).unwrap()
     });
     let layout = d.app().tl.layout.as_ref().unwrap();
     let row = layout.rows.iter().find(|r| r.track == tracks[0].id).unwrap();

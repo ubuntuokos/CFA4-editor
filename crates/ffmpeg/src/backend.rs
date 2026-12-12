@@ -58,6 +58,33 @@ pub(crate) fn open_reader(path: &Path) -> Result<StreamReader, Error> {
     StreamReader::new(text).map_err(|e| Error::Media(e.to_string()))
 }
 
+/// The most video packets [`scan_video_duration`] counts: a raw stream is scanned to its end,
+/// but a hostile file never makes the scan run on without bound.
+const MAX_SCANNED_PACKETS: u64 = 10_000_000;
+
+/// The duration of a stream whose container does not say (a raw H.264, H.265 or H.266 Annex B
+/// file): its video packets counted at the stream's frame rate, as the ffmpeg CLI does by
+/// decoding the whole file. `None` when the file cannot be read to its end within the limit.
+pub(crate) fn scan_video_duration(path: &Path, stream_index: usize, rate: (i64, i64)) -> Option<Tick> {
+    let mut reader = open_reader(path).ok()?;
+    let mut count = 0u64;
+    loop {
+        match reader.read_packet() {
+            Ok(Some((index, _))) if index == stream_index => {
+                count += 1;
+                if count > MAX_SCANNED_PACKETS {
+                    return None;
+                }
+            }
+            Ok(Some(_)) => {}
+            Ok(None) => break,
+            Err(_) => return None,
+        }
+    }
+    let units = i64::try_from(count).ok()?.checked_mul(rate.1)?;
+    (count > 0 && rate.0 > 0).then(|| Tick::from_units(units, rate.0))
+}
+
 pub(crate) fn probe_file(path: &Path) -> Result<(StreamReader, Probed), Error> {
     let reader = open_reader(path)?;
     let input = reader.input();

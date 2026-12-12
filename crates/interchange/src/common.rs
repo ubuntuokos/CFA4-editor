@@ -426,7 +426,7 @@ impl Builder {
         while seq.tracks(kind).len() < n {
             let i = seq.tracks(kind).len();
             let t = self.track(kind, i);
-            seq.tracks_mut(kind).push(t);
+            seq.tracks_mut(kind).push(t.into());
         }
         true
     }
@@ -487,7 +487,7 @@ impl Builder {
             }
             let t = &mut seq.tracks_mut(kind)[i];
             if !t.items.iter().any(|o| o.start < item.end() && item.start < o.end()) {
-                t.items.push(item);
+                t.items.push(item.into());
                 t.sort();
                 return Some(i);
             }
@@ -590,7 +590,7 @@ pub(crate) fn overwrite(track: &mut Track, item: TrackItem, alloc: &mut dyn FnMu
             out.push(r);
         }
     }
-    out.push(item);
+    out.push(item.into());
     track.items = out;
     track.sort();
 }
