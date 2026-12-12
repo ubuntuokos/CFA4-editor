@@ -599,10 +599,73 @@ A repó koordinációs szabálya (egy téma / PR, friss `main`, csak a merge-koo
 | D5 | Van-e konkrét szállítói (fesztivál, forgalmazó, streaming) delivery spec, amelyre QC-profil kell? | a tulajdonos nevezze meg; addig általános RDD 52 / App 2E profil |
 | 🆕 D6 | Kell-e Auro-3D támogatás (WP17), és van-e hozzáférés valódi Auro DCP mintához? | ✅ **ELDÖNTVE (2026-11-09, István):** igen, csak felismerés + bitpontosság-őr, M2 után, P2. ⏳ Indítási feltétel: valódi Auro DCP minta és jogi ellenőrzés (szabadalom, visszafejtett táblák) – ennek hiányában nem indul. |
 
+## 17. 🆕 [ÚJ, 2026-12-12] A 8. fejezet átvételi teszteinek összevetése és pótlása
+
+Állapot: **jóváhagyva (István, 2026-12-12)**.
+Alap: a jóváhagyott `CFA4_hianylista_es_potlasi_terv_2026-12-06.md` 6. lépése. Vizsgált állapot: `main` @ `fc879c5`; csak olvasás, a teszteket nem futtattuk.
+
+### 17.1 Hatókör
+
+A 8. fejezet 15 pontjából a CineCert saját része (2026-11-15-i döntés): a 6., a 8. egy része, a 10. és a 14. a CineCert által írt kódra. A többi más projekté (export, J2K, KDM, GUI, validálás), azokhoz nem nyúlok.
+
+| Pont | Tárgy | Kié |
+| --- | --- | --- |
+| 1, 2, 9 | telepítés, router, CLI/GUI | más projektek |
+| 3, 4 | DCP és IMF referencia | PROCODEC-002, DCP-VALIDATION |
+| 5 | J2K, színtesztek | PROCODEC-002 |
+| 7 | aláírás, KDM | G2 |
+| 11 | akadálymentesség | PROCODEC-002, Feliratozó |
+| 12, 13 | J2K sebesség, hosszú tartalom | PROCODEC-002 |
+| 6, 8, 10, 14, 15 | digest/VTFP, hostile input, külső validátor, determinizmus, fuzz | **CineCert** |
+
+### 17.2 Összevetés a CineCert-pontokra
+
+| Pont | Elvárás | Van | Hiányzik |
+| --- | --- | --- | --- |
+| 6 | Azonos tartalom, más felosztás: azonos VTFP; eltérő tartalom: eltérő | `cinema-acceptance`: felosztás megtartja, hosszváltozás megváltoztatja; `vtfp_vectors.rs`: referencia-CPL-ek | Eltérő *sztereó erőforrás* esete külön nincs; a hosszváltozás csak a hossz esetét fedi (TrackFileId csere nincs) |
+| 8, csonkolás/sérülés | Csonkolt és sérült bemenet | digest: csonkolás, nem MXF; `damaged_delivery_is_reported`; `bag_is_valid_and_damage_is_found` | – |
+| 8, XXE | Külső entitás | `vtfp_hostile`: DOCTYPE elutasítva (`allow_dtd: false`) | A bag/manifest és a DCNC nem XML, nem érinti |
+| 8, path traversal | `..`, abszolút út | `undeliverable_names_are_refused_before_copying`; a bag-ellenőrző javított (0ac091c) | Nincs külön teszt arra, hogy a **hamisított bag-manifest** (`data/../x`) a `validate_bag`-ban kimarad |
+| 8, túlméretes bemenet | Korlátos foglalás | VTFP: `MAX_NODES`; `MAX_NAME` | Nincs teszt a manifest/bag-info méretére (`validate_bag` egészben olvas be) |
+| 8, UUID-duplikáció | Ismétlődő azonosító | – | **Hiányzik:** két azonos `TrackId` vagy `TrackFileId` kezelése nincs tesztelve |
+| 8, megszakítás/folytatás | Cancel, resume | `interrupted_delivery_stays_incomplete_and_resumes`, `interrupted_bag_is_incomplete_and_resumes` | Versenyhelyzet (két párhuzamos átadás ugyanarra a célra) nincs tesztelve |
+| 8, tárhely betelte | Out-of-disk-space | – | **Hiányzik:** nincs teszt (a hiba `Result`-ként jön, de bizonyítva nincs) |
+| 10 | Külső validátor PASS, bizonyíték | asdcplib, Photon, Clairmeta; `CFA4_ACCEPTANCE_REQUIRE_ORACLES=1`; `*.provenance.json` | A bizonyíték csak helyi fájl; CI-artifaktként nem töltődik fel. Az SBOM és a reprodukálható csomag nem CineCert-kód |
+| 14 | Rögzített óra és UUID-mag: két futás bitazonos | A manifest és a bag dátuma paraméter, a hash determinisztikus | **Hiányzik:** nincs teszt, amely kétszer építi a bag-et és összeveti |
+| 15 | Mutációs fuzz `catch_unwind` alatt | digest, VTFP, DCNC, meghajtó-kép: hostile tesztek | `delivery`, `validate_bag`, `parse_manifest`, `Provenance::to_json` hostile tesztje nincs; cargo-fuzz célpont a `fuzz/` alatt nincs |
+
+### 17.3 Javasolt pótlás (kis, CineCert-hatókörű csomagok)
+
+Egy PR, egy téma; csak teszt, a kód csak ott változik, ahol a teszt hibát talál.
+
+1. **CC-8a, hostile bag és manifest:** hamisított és túlméretes manifest, `bag-info`; `validate_bag` és `parse_manifest` `catch_unwind` alatt. Ha hibát talál, javítom.
+2. **CC-8b, UUID-duplikáció és sztereó erőforrás:** VTFP teszt azonos `TrackId`/`TrackFileId`-re, és eltérő erőforrásra eltérő ujjlenyomat.
+3. **CC-8c, tárhely betelte és verseny:** `delivery` hibaútja (kis méretű tmpfs vagy a hiba szimulálása), két párhuzamos átadás ugyanarra a célra.
+4. **CC-8d, determinizmus:** a bag és az átadás-manifest kétszer építve bitazonos (rögzített dátum, azonos bemenet).
+5. **CC-8e, bizonyíték:** a `*.provenance.json` feltöltése CI-artifaktként a kiadási futásban; **ez CI-változtatás, külön jóváhagyást kér**, mert a CI más projekt területét is érinti (R1.4).
+6. **CC-8f, cargo-fuzz célpontok** a `cinema-pkg` parsereire (`mxf_digest`, `vtfp`, `dcnc`, `validate_bag`).
+
+Sorrend: CC-8a, CC-8b, CC-8d, CC-8c, CC-8f; CC-8e csak külön jóváhagyással.
+
+### 17.4 Szabályok
+
+- Új PR 30-nál több nyitott PR esetén (R1.11): István 2026-12-12-i általános utasítása („haladj a véglegesített terv szerint”) mellett csak a jóváhagyott terv lépéseire használom.
+- A PR-ok R1.12 szerint „Ready for review”, a „Gazda: …” issue-ban listázva; nem olvasztok be.
+- Más projekt kódjához nem nyúlok; ahol egy hiány más projekt területére esik, csak jelzem.
+
+### 17.5 Döntés
+
+István 2026-12-12-én jóváhagyta a CC-8a–CC-8d és CC-8f csomagokat ebben a sorrendben. A CC-8e (CI-változtatás) külön döntés, nem indul.
+
+### 17.6 WP17 (Auro-3D)
+
+Kapuzott marad: valódi Auro DCP-minta és jogi ellenőrzés nélkül nem indul.
+
 ---
 
 ## Változásnapló
 
+- **Ch.8 összevetés és pótlás (István, 2026-12-12):** új 17. fejezet: a 8. fejezet átvételi tesztjeinek soronkénti összevetése a CineCert-pontokra (6., 8., 10., 14., 15.); jóváhagyott pótló csomagok CC-8a–CC-8d és CC-8f; a CC-8e (CI-bizonyíték) külön döntés.
 - **Hatókör-szűkítés (István, 2026-11-15):** a WP00 gap matrix (6. pont) alapján a 15. fejezet PR-sorrendje helyett csak a más projektben nem szereplő részek: WP01-A, WP08, WP09, WP13 és a 8. fejezet elfogadási tesztjei. Az átfedő munkacsomagok a PROCODEC-002, a DCP-VALIDATION és a G2 projektnél maradnak.
 - **v2.3 jóváhagyás (2026-11-13):** István a tervet egészében jóváhagyta, és elrendelte a fejlesztés indítását a 15. fejezet szerinti PR-sorrendben (1. PR: WP00 `docs`).
 - **v2.3 (2026-11-09):** a v2.1 (WP17, D6) és v2.2 (OpenDCP mint legacy fixture-forrás) kiegészítéseket István jóváhagyta; D6 eldöntve.
