@@ -5889,3 +5889,12 @@ export.summary	Low	χαμηλή
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.
 # F10-C19b: media layer
 	New Media Layer	Νέο επίπεδο πολυμέσων
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Περιβάλλον εκτέλεσης συμπερασμού
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Πειραματικό, μόνο για ειδικούς. Εκκινεί μια τοπική μηχανή συμπερασμού τρίτου μέρους σε αυτόν τον υπολογιστή. Χρησιμοποιήστε την μόνο αν καταλαβαίνετε τι σημαίνει αυτό για τη μνήμη, τον χώρο στον δίσκο και την ασφάλεια.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Κατάσταση: δεν είναι εγκατεστημένο. Το περιβάλλον είναι απενεργοποιημένο και δεν μπορεί ακόμη να ενεργοποιηθεί από εδώ.
+	Enable the local inference runtime	Ενεργοποίηση του τοπικού περιβάλλοντος συμπερασμού
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Πειραματικό, μη επαληθευμένο: δημιουργία κειμένου, συνομιλία, κατανόηση εικόνας, δομημένη εξαγωγή.
+	Not available: embeddings, audio and video.	Μη διαθέσιμο: ενσωματώσεις, ήχος και βίντεο.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Η μηχανή εκτελείται ως ξεχωριστή διεργασία στην οποία έχει πρόσβαση σε αυτόν τον υπολογιστή μόνο αυτή η εφαρμογή. Κατά την εκτέλεση δεν έχει πρόσβαση στο δίκτυο, δεν στέλνει τηλεμετρία και δεν κατεβάζει μοντέλα. Χρησιμοποιούνται μόνο αρχεία μοντέλων που παρέχετε εσείς.
+	Models are managed in the Model Manager, not here.	Τα μοντέλα διαχειρίζονται στον Διαχειριστή μοντέλων, όχι εδώ.

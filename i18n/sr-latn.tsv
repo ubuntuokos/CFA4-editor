@@ -5889,3 +5889,12 @@ export.summary	Low	nizak
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reprodukuje na bioskopskim zvučnicima: DCP-o-matic dobija miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi sloj medija
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Okruženje za zaključivanje
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentalno, samo za stručnjake. Ovo na ovom računaru pokreće lokalni mehanizam za zaključivanje treće strane. Koristite ga samo ako razumete šta to znači za memoriju, prostor na disku i bezbednost.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stanje: nije instalirano. Okruženje je isključeno i odavde ga još nije moguće uključiti.
+	Enable the local inference runtime	Omogući lokalno okruženje za zaključivanje
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentalno, neprovereno: generisanje teksta, ćaskanje, razumevanje slika, strukturirano izdvajanje.
+	Not available: embeddings, audio and video.	Nedostupno: ugradnje, zvuk i video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizam radi kao poseban proces kojem na ovom računaru može da pristupi samo ova aplikacija. Tokom rada nema pristup mreži, ne šalje telemetriju i ne preuzima modele. Koriste se samo datoteke modela koje sami navedete.
+	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravniku modela, ne ovde.

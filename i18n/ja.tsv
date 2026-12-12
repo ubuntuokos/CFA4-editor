@@ -5896,3 +5896,12 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。
 # F10-C19b: media layer
 	New Media Layer	新規メディアレイヤー
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推論ランタイム
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	試験的機能です。専門知識のある方向けです。このコンピューター上で、サードパーティ製のローカル推論エンジンを起動します。メモリ、ディスク容量、セキュリティへの影響を理解している場合にのみ使用してください。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状態: 未インストール。ランタイムはオフで、ここからはまだオンにできません。
+	Enable the local inference runtime	ローカル推論ランタイムを有効にする
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	試験的、未検証: テキスト生成、チャット、画像理解、構造化抽出。
+	Not available: embeddings, audio and video.	利用不可: 埋め込み、音声、動画。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	エンジンは別プロセスとして動作し、このコンピューター上ではこのアプリケーションだけがアクセスできます。実行中はネットワークにアクセスせず、テレメトリーを送信せず、モデルをダウンロードしません。ご自身で用意したモデルファイルだけが使われます。
+	Models are managed in the Model Manager, not here.	モデルはここではなく、モデルマネージャーで管理します。
