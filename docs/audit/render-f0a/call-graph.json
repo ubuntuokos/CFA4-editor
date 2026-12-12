@@ -9300,6 +9300,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/copy_commands.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/copy_commands.rs",
+   "item": "atomic",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/copy_commands.rs",
+   "item": "copy",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/copy_commands.rs",
+   "item": "mpegts_profile",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/credits.rs",
    "item": "remix",
    "to": "cfa4-audio-dsp"
