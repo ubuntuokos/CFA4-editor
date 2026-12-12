@@ -29,6 +29,9 @@ fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
     if path.exists() {
         return Some(path);
     }
+    if !cfa4_testkit::oracle::fixture_encoders_or_skip("cfa4-ffmpeg AMF fixture", &ff, args) {
+        return None;
+    }
     let ext = Path::new(name).extension().and_then(|e| e.to_str()).unwrap_or("bin");
     let tmp = dir.join(format!("{name}.{}.part.{ext}", std::process::id()));
     let source = format!("testsrc2=size=320x240:rate={FPS}:duration=1");
@@ -38,12 +41,12 @@ fn fixture(name: &str, args: &[&str]) -> Option<PathBuf> {
         .args(["-pix_fmt", "yuv420p", "-an"])
         .arg(&tmp)
         .output()
-        .ok()?;
+        .unwrap_or_else(|e| panic!("{name}: starting {}: {e}", ff.display()));
     if !out.status.success() {
         cfa4_testkit::oracle::skip("cfa4-ffmpeg AMF fixture", &format!("{name}: {}", String::from_utf8_lossy(&out.stderr).trim()));
         return None;
     }
-    std::fs::rename(&tmp, &path).ok()?;
+    std::fs::rename(&tmp, &path).unwrap_or_else(|e| panic!("{name}: rename {} -> {}: {e}", tmp.display(), path.display()));
     Some(path)
 }
 

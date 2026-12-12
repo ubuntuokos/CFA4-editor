@@ -457,6 +457,10 @@ impl VideoState {
             // A raw elementary stream (H.266/VVC, H.265 or H.264 Annex B) has no index to seek in:
             // start again from the first picture and decode forward to the target.
             let fresh = Self::new(&self.path, meta, self.hw.is_some())?;
+            if self.hw.is_some() && fresh.hw.is_none() {
+                // the AMF decoder did not start again: the software decoder takes over
+                cfa4_codecs::hw::note_hw_fallback();
+            }
             self.reader = fresh.reader;
             self.decoder = fresh.decoder;
             self.hw = fresh.hw;
