@@ -6038,3 +6038,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
 	Certificates	Tanúsítványok
 	Segments to Subclips	Szegmensek alklipekké
+# F10-C19b: media layer
+	New Media Layer	Új médiaréteg
