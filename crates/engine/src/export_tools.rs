@@ -421,6 +421,16 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
+    if let Some(v) = bool_p(p, "dvdSubtitles") {
+        settings.dvd_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "dvdSubtitleLanguage") {
+        let v = v.trim();
+        if !v.is_empty() && !(v.len() == 2 && v.bytes().all(|b| b.is_ascii_lowercase())) {
+            return Err(bad(cmd, "dvdSubtitleLanguage: two lowercase letters (ISO 639-1), for example en"));
+        }
+        settings.dvd_subtitle_language = v.to_string();
+    }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
             "420" | "4:2:0" => false,
@@ -1561,6 +1571,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdSubtitles": pr.settings.dvd_subtitles,
+        "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,

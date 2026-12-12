@@ -1774,3 +1774,20 @@ fn hardware_tuning_params_are_checked_and_default_to_nothing() {
 fn s_caps() -> Value {
     demo().execute("export.hardwareCaps", json!({})).unwrap()
 }
+
+/// CFA4-DVD-MENU-001 chapter 7 (D2): `dvdSubtitles` and `dvdSubtitleLanguage` reach the settings; a
+/// language that is not two lowercase letters is refused by name.
+#[test]
+fn the_dvd_subtitle_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdSubtitles": true, "dvdSubtitleLanguage": v}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!("hu")).unwrap();
+    assert!(set.dvd_subtitles && set.dvd_subtitle_language == "hu");
+    assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
+}

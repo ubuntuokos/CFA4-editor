@@ -254,6 +254,8 @@ pub struct Exporter {
     chapters: Vec<cfa4_isobmff::Chapter>,
     /// MXF OP1a closed captions (ANC data) or DCP subtitles, timed from the first exported frame.
     captions: Option<cfa4_captions::Document>,
+    /// DVD-Video subtitles ([`ExportSettings::dvd_subtitles`]), coded.
+    dvd_subtitles: Vec<crate::dvd_subtitle::SubtitleUnit>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
     /// ([`crate::export_as11_parts`]).
     as11_parts: Vec<(i64, i64)>,
@@ -372,6 +374,13 @@ impl Exporter {
         let measured = !settings.effects.loudness.enabled || audio.is_none();
         let captions = export_captions(&project, seq, &settings, range);
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
+        // the DVD-Video subtitle units (the cue times are known up front)
+        let dvd_subtitles = if settings.dvd_subtitles && settings.format == Format::Mpeg2 {
+            let timing = crate::mpeg_out::dvd_picture(pipe.w, pipe.h, pipe.rate, settings.dvd_soft_pulldown())?;
+            crate::dvd_subtitle::units(&project, seq, range, timing)?
+        } else {
+            Vec::new()
+        };
         let closed = crate::DcpClosedText::of(&settings) != crate::DcpClosedText::Off;
         if matches!(settings.format, Format::Dcp | Format::Imf) && (settings.dcp_subtitles || closed) && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
@@ -406,6 +415,7 @@ impl Exporter {
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
             captions,
+            dvd_subtitles,
             as11_parts,
             vt: 0,
             at: None,
@@ -697,7 +707,9 @@ impl Exporter {
             };
             // the multiplex: the video peak and a tenth more (a Blu-ray clip stays within 48 Mbit/s)
             let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
-            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?);
+            let mut mpeg = MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?;
+            mpeg.write_subtitles(&self.dvd_subtitles)?;
+            self.mpeg = Some(mpeg);
             return Ok(());
         }
         if self.settings.format.is_mxf() {
