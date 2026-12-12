@@ -54,7 +54,7 @@ fn xml_with_a_scale_only_motion_filter() -> String {
 }
 
 fn first_clip(s: &Session, seq: ItemId) -> TrackItem {
-    s.project.sequence(seq).unwrap().video_tracks[0].items[0].clone()
+    (*s.project.sequence(seq).unwrap().video_tracks[0].items[0]).clone()
 }
 
 fn motion_point(c: &TrackItem, k: &str) -> Vec2 {

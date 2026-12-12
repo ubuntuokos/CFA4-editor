@@ -49,7 +49,7 @@ fn make_movie(path: &Path, scene: DemoScene, w: u32, h: u32, frames: i64) {
     for e in &mut v.effects {
         cfa4_engine::project::resolve_auto_points(e, (w, h), (w, h));
     }
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
     let settings = cfa4_engine::export::ExportSettings {
         format: cfa4_engine::export::Format::ProRes,
         path: path.to_string_lossy().into_owned(),
@@ -83,7 +83,7 @@ fn moved_project(root: &Path) -> String {
         for e in &mut v.effects {
             cfa4_engine::project::resolve_auto_points(e, (640, 360), (640, 360));
         }
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
         at += d;
     }
     s.project = Arc::new(p);

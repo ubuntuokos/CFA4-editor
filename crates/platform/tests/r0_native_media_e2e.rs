@@ -82,7 +82,7 @@ fn project_8_frames() -> (Arc<Project>, cfa4_project::ItemId, SourceMap) {
     );
     let seq = p.new_sequence("R0 Export", SequenceSettings { width: w, height: h, frame_rate: rate, ..Default::default() }, 1, 1, None);
     let timeline = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(8)), rate).expect("place generator");
-    p.sequence_mut(seq).expect("active sequence").video_tracks[0].items.push(timeline);
+    p.sequence_mut(seq).expect("active sequence").video_tracks[0].items.push(timeline.into());
     let mut sources = SourceMap::default();
     sources.0.insert(clip, Arc::new(g));
     (Arc::new(p), seq, sources)

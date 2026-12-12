@@ -124,8 +124,8 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
         let dur_t = v.duration;
         placed.push((v.id, a.id, t, dur_t));
         let s = p.sequence_mut(seq)?;
-        s.video_tracks[0].items.push(v);
-        s.audio_tracks[0].items.push(a);
+        s.video_tracks[0].items.push(v.into());
+        s.audio_tracks[0].items.push(a.into());
         t += dur_t;
     }
     // A lower-third-ish overlay on V2: the plasma clip scaled down in the corner with a drop shadow.
@@ -163,7 +163,7 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
         }
     }
     let s = p.sequence_mut(seq)?;
-    s.video_tracks[1].items.push(ov);
+    s.video_tracks[1].items.push(ov.into());
     // Transitions: cross dissolve between shots 1-2, dip to black 3-4, push 5-6, fade in at start.
     let tr_len = r.tick_of(24);
     let mk = |id: u64, eff: &str, from: Option<cfa4_project::ClipId>, to: Option<cfa4_project::ClipId>, start: Tick| Transition {
@@ -218,7 +218,7 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
     m.effect_mut("volume").map(|e| e.params.get_mut("level").map(|l| l.value = ParamValue::Float(-14.0)));
     m.label = Label::Caribbean;
     let s = p.sequence_mut(seq)?;
-    s.audio_tracks[1].items.push(m);
+    s.audio_tracks[1].items.push(m.into());
     for tr in s.all_tracks_mut() {
         tr.sort();
     }
