@@ -26,6 +26,7 @@ from .production import service as prod
 from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
+from .dashboard import handlers as dh
 from .task import handlers as th
 from .workflow import generated as wf_generated
 from .workflow import service as wf
@@ -41,7 +42,7 @@ class Param:
     help: str = ""
 
 
-_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
+_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "array": {"type": "array", "items": {"type": "object"}}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
 
 
 @dataclass(frozen=True)
@@ -595,7 +596,7 @@ COMMANDS: dict[str, Command] = {
                 (Param("production_id", "uuid"), Param("entity_id", "uuid"), Param("under_entity_id", "uuid"), Param("parent_task_id", "uuid"),
                  Param("top_level", "bool"), Param("status", "str"), Param("status_category", "str"), Param("task_type", "str"),
                  Param("assignee_person_id", "uuid"), Param("mine", "bool", help="assigned to the acting user"), Param("due_before", "date"),
-                 Param("overdue", "bool"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), th.task_list, modifies=False),
+                 Param("due_from", "date"), Param("open", "bool", help="not finished or cancelled"), Param("overdue", "bool"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), th.task_list, modifies=False),
         Command("backlot.task.history", "command.backlot.task.history", ("Task", "History"),
                 (Param("id", "uuid", True), Param("limit", "int", help="the latest entries, at most 5000")), th.task_history, modifies=False),
         Command("backlot.task.type.list", "command.backlot.task.type.list", ("Settings", "Task types", "List"),
@@ -628,6 +629,22 @@ COMMANDS: dict[str, Command] = {
         Command("backlot.comment.edit", "command.backlot.comment.edit", ("Comment", "Edit"),
                 (Param("id", "uuid", True), Param("row_version", "int", True), Param("body", "str", True)), th.comment_edit),
         Command("backlot.comment.retire", "command.backlot.comment.retire", ("Comment", "Delete"), (Param("id", "uuid", True),), th.comment_retire),
+        # ---- Production Dashboard (step 6, G2-06 section 7)
+        Command("backlot.dashboard.tiles", "command.backlot.dashboard.tiles", ("Dashboard", "Tiles"), (), dh.tiles, modifies=False),
+        Command("backlot.dashboard.tile", "command.backlot.dashboard.tile", ("Dashboard", "Tile"),
+                (Param("tile_id", "str", True), Param("production_id", "uuid"), Param("params", "json")), dh.tile, modifies=False),
+        Command("backlot.dashboard.summary", "command.backlot.dashboard.summary", ("Dashboard", "Summary"),
+                (Param("production_id", "uuid", True),), dh.summary, modifies=False),
+        Command("backlot.dashboard.changed", "command.backlot.dashboard.changed", ("Dashboard", "Changed"),
+                (Param("since_seq", "int"),), dh.changed, modifies=False),
+        Command("backlot.dashboard.layout.list", "command.backlot.dashboard.layout.list", ("Dashboard", "Views", "List"),
+                (Param("production_id", "uuid"),), dh.layout_list, modifies=False),
+        Command("backlot.dashboard.layout.save", "command.backlot.dashboard.layout.save", ("Dashboard", "Views", "Save"),
+                (Param("name", "str", True), Param("layout", "array", True), Param("production_id", "uuid"), Param("id", "uuid"), Param("row_version", "int")), dh.layout_save),
+        Command("backlot.dashboard.layout.delete", "command.backlot.dashboard.layout.delete", ("Dashboard", "Views", "Delete"),
+                (Param("id", "uuid", True),), dh.layout_delete),
+        Command("backlot.dashboard.layout.set_default", "command.backlot.dashboard.layout.set_default", ("Dashboard", "Views", "Default"),
+                (Param("id", "uuid", True),), dh.layout_set_default),
         Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
                 (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),
@@ -656,6 +673,10 @@ def _coerce(param: Param, raw: Any) -> Any:
             if not isinstance(raw, list):
                 raise ValueError("a list of uuids is expected")
             return [x if isinstance(x, uuid.UUID) else uuid.UUID(str(x)) for x in raw]
+        if param.kind == "array":
+            if not isinstance(raw, list):
+                raise ValueError("a list is expected")
+            return raw
         if param.kind == "json":
             if not isinstance(raw, dict):
                 raise ValueError("an object is expected")

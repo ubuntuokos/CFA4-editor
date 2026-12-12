@@ -6,12 +6,13 @@ from typing import Any
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QHBoxLayout, QMainWindow, QPushButton, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QHBoxLayout, QLabel, QMainWindow, QPushButton, QSplitter, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 from cfa4_qt.i18n import N_, tr
 
 from .backend import Backend, BackendError
+from .dashboard import DashboardPage
 from .detail import TaskPanel
 from .dialogs import AssignDialog, NewPersonDialog, NewTaskDialog
 
@@ -69,14 +70,37 @@ class BacklotWindow(QMainWindow):
         split.addWidget(left)
         split.addWidget(self.panel)
         split.setSizes([520, 480])
-        self.setCentralWidget(split)
+        self.overview = DashboardPage(backend, "overview")
+        self.dashboard = DashboardPage(backend, "production")
+        self.drill_filter: dict[str, Any] = {}
+        self.drill_label = QLabel()
+        self.drill_label.setObjectName("backlot.drill_label")
+        self.drill_clear = QPushButton(tr(N_("Clear filter")))
+        self.drill_clear.setObjectName("backlot.drill_clear")
+        self.drill_clear.clicked.connect(lambda: self.set_drill({}))
+        self.drill_row = QWidget()
+        row = QHBoxLayout(self.drill_row)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(self.drill_label, 1)
+        row.addWidget(self.drill_clear)
+        self.drill_row.hide()
+        lay.insertWidget(1, self.drill_row)
+        self.tabs = QTabWidget()
+        self.tabs.setObjectName("backlot.tabs")
+        for page, name in ((self.overview, N_("Overview")), (self.dashboard, N_("Dashboard")), (split, N_("Tasks"))):
+            self.tabs.addTab(page, tr(name))
+        self.setCentralWidget(self.tabs)
+        for page in (self.overview, self.dashboard):
+            page.drill.connect(self._drill)
+            page.failed.connect(self.say)
+        self.overview.open_production.connect(self._open_production)
         self.resize(1100, 640)
 
-        self.production.currentIndexChanged.connect(lambda _i: self.refresh())
+        self.production.currentIndexChanged.connect(lambda _i: self._production_changed())
         for box in (self.mine, self.overdue):
             box.toggled.connect(lambda _c: self.refresh())
         self.category.currentIndexChanged.connect(lambda _i: self.refresh())
-        self.refresh_btn.clicked.connect(lambda: self.refresh())
+        self.refresh_btn.clicked.connect(lambda: self._refresh_all())
         self.tree.currentItemChanged.connect(self._selected)
         self.new_task.clicked.connect(lambda: self._new(False))
         self.new_sub.clicked.connect(lambda: self._new(True))
@@ -87,8 +111,46 @@ class BacklotWindow(QMainWindow):
         self.panel.failed.connect(self.say)
 
         self._load_productions(production_id)
+        self.overview.set_production(None)
+        self.dashboard.set_production(self.production.currentData())
         if task_id:
+            self.tabs.setCurrentWidget(split)
             self.select(task_id)
+
+    # --- dashboard glue
+    def _production_changed(self) -> None:
+        self.set_drill({}, refresh=False)
+        self.dashboard.set_production(self.production.currentData())
+        self.refresh()
+
+    def _refresh_all(self) -> None:
+        self.overview.refresh(force=True)
+        self.dashboard.refresh(force=True)
+        self.refresh()
+
+    def _open_production(self, production_id: str) -> None:
+        index = self.production.findData(production_id)
+        if index >= 0:
+            self.production.setCurrentIndex(index)
+            self.tabs.setCurrentWidget(self.dashboard)
+
+    def _drill(self, drill: dict[str, Any]) -> None:
+        """A number of a tile was clicked: show the task list that makes exactly that number."""
+        if drill.get("command") != "backlot.task.list":
+            return
+        wanted = {k: v for k, v in drill.get("params", {}).items() if k not in ("production_id", "limit", "offset")}
+        production = drill.get("params", {}).get("production_id")
+        if production and self.production.currentData() != production:
+            self._open_production(str(production))
+        self.set_drill(wanted)
+        self.tabs.setCurrentIndex(self.tabs.count() - 1)
+
+    def set_drill(self, params: dict[str, Any], refresh: bool = True) -> None:
+        self.drill_filter = dict(params)
+        self.drill_row.setVisible(bool(params))
+        self.drill_label.setText(tr(N_("Filter from the dashboard:")) + " " + ", ".join(f"{k}={v}" for k, v in params.items()))
+        if refresh:
+            self.refresh()
 
     # --- helpers
     def say(self, text: str) -> None:
@@ -96,7 +158,8 @@ class BacklotWindow(QMainWindow):
 
     def ui_state(self) -> dict[str, Any]:
         return {"production_id": self.production.currentData(), "tasks": list(self._items), "mine": self.mine.isChecked(),
-                "overdue": self.overdue.isChecked(), "category": self.category.currentData(), "panel": self.panel.ui_state()}
+                "overdue": self.overdue.isChecked(), "category": self.category.currentData(), "panel": self.panel.ui_state(),
+                "drill": self.drill_filter, "dashboard": self.dashboard.ui_state(), "overview": self.overview.ui_state()}
 
     def _load_productions(self, wanted: str | None) -> None:
         try:
@@ -128,6 +191,7 @@ class BacklotWindow(QMainWindow):
             params["overdue"] = True
         if self.category.currentData():
             params["status_category"] = self.category.currentData()
+        params.update(self.drill_filter)  # a dashboard number's own filter wins over the boxes
         tasks: list[dict[str, Any]] = []
         try:
             for _page in range(MAX_PAGES):  # the service pages at 500; the list stays bounded
