@@ -5887,3 +5887,18 @@ export.summary	Low	төмен
 	Write what the narrator says first	Алдымен диктор не айтатынын жазыңыз
 	Fit Narration to Clip	Дикторлық мәтінді клипке сәйкестендіру
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Сертификат тізбектері
+	Signer	Қол қоюшы
+	Intermediate	Аралық
+	Root	Түбірлік
+	Valid until	Жарамдылық мерзімі
+	Thumbprint	Саусақ ізі
+	Edit rate	Монтаж жиілігі
+	Aspect ratio	Қатынас
+	Encrypted	Шифрланған
+	Signature verifies	Қол жарамды
+	Signature does not verify: {error}	Қол жарамсыз: {error}
+	Chain problem: {error}	Тізбек мәселесі: {error}
+	Issuer	Беруші

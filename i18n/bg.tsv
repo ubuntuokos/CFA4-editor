@@ -5888,3 +5888,18 @@ export.summary	Low	ниско
 	Write what the narrator says first	Първо напишете какво казва разказвачът
 	Fit Narration to Clip	Напасване на разказа към клипа
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се възпроизвежда през кино тонколони: DCP-o-matic получава микса за тонколони.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Вериги от сертификати
+	Signer	Подписващ
+	Intermediate	Междинен
+	Root	Корен
+	Valid until	Валиден до
+	Thumbprint	Отпечатък
+	Edit rate	Честота на монтаж
+	Aspect ratio	Съотношение на страните
+	Encrypted	Криптиран
+	Signature verifies	Подписът е валиден
+	Signature does not verify: {error}	Подписът не е валиден: {error}
+	Chain problem: {error}	Проблем във веригата: {error}
+	Issuer	Издател

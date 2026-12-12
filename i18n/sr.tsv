@@ -5885,3 +5885,18 @@ export.summary	Low	низак
 	Write what the narrator says first	Прво напишите шта наратор говори
 	Fit Narration to Clip	Прилагоди нарацију клипу
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се репродукује на биоскопским звучницима: DCP-o-matic добија микс за звучнике.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Ланци сертификата
+	Signer	Потписник
+	Intermediate	Посредни
+	Root	Корен
+	Valid until	Важи до
+	Thumbprint	Отисак
+	Edit rate	Брзина монтаже
+	Aspect ratio	Однос слике
+	Encrypted	Шифровано
+	Signature verifies	Потпис је исправан
+	Signature does not verify: {error}	Потпис није исправан: {error}
+	Chain problem: {error}	Проблем са ланцем: {error}
+	Issuer	Издавалац

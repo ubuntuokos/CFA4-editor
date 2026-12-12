@@ -5886,3 +5886,18 @@ export.summary	Low	düşük
 	Write what the narrator says first	Önce anlatıcının ne söylediğini yazın
 	Fit Narration to Clip	Anlatımı klibe sığdır
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifika zincirleri
+	Signer	İmzalayan
+	Intermediate	Ara
+	Root	Kök
+	Valid until	Geçerlilik sonu
+	Thumbprint	Parmak izi
+	Edit rate	Kurgu hızı
+	Aspect ratio	En boy oranı
+	Encrypted	Şifreli
+	Signature verifies	İmza geçerli
+	Signature does not verify: {error}	İmza geçerli değil: {error}
+	Chain problem: {error}	Zincir sorunu: {error}
+	Issuer	Veren

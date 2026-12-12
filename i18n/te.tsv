@@ -5889,3 +5889,18 @@ export.summary	Low	తక్కువ
 	Write what the narrator says first	ముందుగా వ్యాఖ్యాత చెప్పేది రాయండి
 	Fit Narration to Clip	వ్యాఖ్యానాన్ని క్లిప్‌కు సరిపెట్టు
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	సర్టిఫికెట్ గొలుసులు
+	Signer	సంతకందారు
+	Intermediate	మధ్యంతర
+	Root	మూలం
+	Valid until	చెల్లుబాటు వరకు
+	Thumbprint	వేలిముద్ర
+	Edit rate	ఎడిటింగ్ రేటు
+	Aspect ratio	కారక నిష్పత్తి
+	Encrypted	ఎన్‌క్రిప్ట్ చేయబడింది
+	Signature verifies	సంతకం చెల్లుతుంది
+	Signature does not verify: {error}	సంతకం చెల్లదు: {error}
+	Chain problem: {error}	గొలుసు సమస్య: {error}
+	Issuer	జారీ చేసినవారు

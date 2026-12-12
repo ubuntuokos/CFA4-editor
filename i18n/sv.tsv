@@ -5887,3 +5887,18 @@ export.summary	Low	låg
 	Write what the narrator says first	Skriv först vad berättaren säger
 	Fit Narration to Clip	Anpassa berättarröst till klipp
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certifikatkedjor
+	Signer	Undertecknare
+	Intermediate	Mellanliggande
+	Root	Rot
+	Valid until	Giltig till
+	Thumbprint	Fingeravtryck
+	Edit rate	Redigeringshastighet
+	Aspect ratio	Bildformat
+	Encrypted	Krypterad
+	Signature verifies	Signaturen är giltig
+	Signature does not verify: {error}	Signaturen är ogiltig: {error}
+	Chain problem: {error}	Kedjeproblem: {error}
+	Issuer	Utfärdare

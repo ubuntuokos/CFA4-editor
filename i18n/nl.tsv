@@ -5885,3 +5885,18 @@ export.summary	Low	laag
 	Write what the narrator says first	Schrijf eerst wat de verteller zegt
 	Fit Narration to Clip	Voice-over passend maken voor clip
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certificaatketens
+	Signer	Ondertekenaar
+	Intermediate	Tussenliggend
+	Root	Basis
+	Valid until	Geldig tot
+	Thumbprint	Vingerafdruk
+	Edit rate	Montagesnelheid
+	Aspect ratio	Beeldverhouding
+	Encrypted	Versleuteld
+	Signature verifies	Handtekening is geldig
+	Signature does not verify: {error}	Handtekening is ongeldig: {error}
+	Chain problem: {error}	Probleem in de keten: {error}
+	Issuer	Uitgever
