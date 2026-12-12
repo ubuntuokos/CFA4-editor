@@ -514,6 +514,8 @@ async fn cli() {
             let path = a.pos(1).unwrap_or_else(|| {
                 usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--no-decode]")
             });
+            // the media backend switches (Settings ▸ Media Backends) decide whether the second-opinion engine reads
+            settings_cmd::apply_media_backend_switches(a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir));
             let report = qc::run(path, a.opt("--profile"), a.opt("--expect"), !a.flag("--no-decode"), a.opt("--contact-sheet")).unwrap_or_else(|e| fail(e));
             match a.opt("--out") {
                 Some(out) => {
