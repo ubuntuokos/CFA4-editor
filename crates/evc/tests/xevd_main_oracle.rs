@@ -89,6 +89,9 @@ const OFF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=
 /// Tools of the iqt group: iqt with the coefficient tools it builds on.
 const IQT: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 
+/// iqt with ATS (intra and inter).
+const ATS: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
 /// coding). `-I` must be a multiple of the GOP (`-b` + 1).
 const ENCODED: &[Enc] = &[
@@ -159,6 +162,11 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_iqt_ld_q22", size: (160, 96), frames: 10, tools: IQT, args: &["-b", "0", "-q", "22"] },
     Enc { name: "m_iqt_intra_q16", size: (128, 96), frames: 3, tools: IQT, args: &["-I", "1", "-b", "0", "-q", "16"] },
     Enc { name: "m_iqt_odd_q38", size: (198, 110), frames: 12, tools: IQT, args: &["-b", "3", "-I", "8", "-q", "38"] },
+    // CB-17.2d: adaptive transform selection (intra DST-VII / DCT-VIII, inter sub-block transforms).
+    Enc { name: "m_ats_ra_b7", size: (192, 128), frames: 17, tools: ATS, args: &["-b", "7"] },
+    Enc { name: "m_ats_ld_q24", size: (160, 96), frames: 10, tools: ATS, args: &["-b", "0", "-q", "24"] },
+    Enc { name: "m_ats_intra_q18", size: (128, 96), frames: 3, tools: ATS, args: &["-I", "1", "-b", "0", "-q", "18"] },
+    Enc { name: "m_ats_odd_q34", size: (198, 110), frames: 12, tools: ATS, args: &["-b", "3", "-I", "8", "-q", "34"] },
 ];
 
 fn xeve_cases(cases: &[Enc]) {

@@ -42,6 +42,8 @@ pub(crate) struct Ctx {
     pub(crate) gt_ab: [u16; 18],
     pub(crate) last_x: [u16; 21],
     pub(crate) last_y: [u16; 21],
+    /// ATS: `ats_mode` (0), `ats_cu_inter_flag` (1..3), `_quad_flag` (3), `_hor_flag` (4..7), `_pos_flag` (7).
+    pub(crate) ats: [u16; 8],
     /// `sps_cm_init_flag`: context selection and initial values of the Main profile.
     pub(crate) cm_init: bool,
 }
@@ -96,6 +98,7 @@ impl Ctx {
             gt_ab: [PROB_INIT; 18],
             last_x: [PROB_INIT; 21],
             last_y: [PROB_INIT; 21],
+            ats: [PROB_INIT; 8],
             cm_init,
         };
         if cm_init {
@@ -121,6 +124,22 @@ impl Ctx {
             init_models(&mut c.gt_ab, &init::INIT_COEFF_ABS_LEVEL_GREATERAB_FLAG, t, q);
             init_models(&mut c.last_x, &init::INIT_LAST_SIG_COEFF_X_PREFIX, t, q);
             init_models(&mut c.last_y, &init::INIT_LAST_SIG_COEFF_Y_PREFIX, t, q);
+            let mut part = |off: usize, tbl: &[[i16; 1]; 2]| {
+                let mut m = [PROB_INIT; 1];
+                init_models(&mut m, tbl, t, q);
+                if let Some(d) = c.ats.get_mut(off) {
+                    *d = m[0];
+                }
+            };
+            part(0, &init::INIT_ATS_MODE);
+            part(3, &init::INIT_ATS_CU_INTER_QUAD_FLAG);
+            part(7, &init::INIT_ATS_CU_INTER_POS_FLAG);
+            let mut m2 = [PROB_INIT; 2];
+            init_models(&mut m2, &init::INIT_ATS_CU_INTER_FLAG, t, q);
+            c.ats[1..3].copy_from_slice(&m2);
+            let mut m3 = [PROB_INIT; 3];
+            init_models(&mut m3, &init::INIT_ATS_CU_INTER_HOR_FLAG, t, q);
+            c.ats[4..7].copy_from_slice(&m3);
         }
         c
     }
@@ -346,6 +365,15 @@ impl<'a> Sbac<'a> {
     }
 
     /// A bin with a coefficient-coding model (`sig_coeff_flag` or `coeff_abs_level_greaterAB_flag`).
+    pub(crate) fn bin_ats(&mut self, i: usize) -> u32 {
+        let mut m = self.ctx.ats.get(i).copied().unwrap_or(PROB_INIT);
+        let b = self.bin(&mut m);
+        if let Some(d) = self.ctx.ats.get_mut(i) {
+            *d = m;
+        }
+        b
+    }
+
     pub(crate) fn bin_model(&mut self, which: Cm) -> u32 {
         let (i, sig) = match which {
             Cm::Sig(i) => (i, true),

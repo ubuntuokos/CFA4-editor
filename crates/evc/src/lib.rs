@@ -124,7 +124,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.suco, "split unit coding order"),
         (t.admvp, "advanced motion vector prediction"),
         (t.eipd, "extended intra prediction"),
-        (t.iqt && t.ats, "adaptive transform selection"),
         (t.addb, "advanced deblocking"),
         (t.alf, "adaptive loop filter"),
         (t.htdf, "hadamard transform domain filter"),
