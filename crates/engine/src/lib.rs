@@ -1729,6 +1729,8 @@ mod project_archive_tests;
 #[cfg(test)]
 mod project_check_tests;
 #[cfg(test)]
+mod project_damage_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
