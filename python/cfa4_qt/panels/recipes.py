@@ -80,6 +80,9 @@ PROPERTIES = {
     "anchor_x": N_("Anchor X"),
     "anchor_y": N_("Anchor Y"),
     "shutter_angle": N_("Motion blur angle"),
+    "swivel": N_("Swivel"),
+    "tilt": N_("Tilt"),
+    "distance": N_("Distance to Image"),
 }
 STATUSES = {
     "DRAFT": N_("Draft"),

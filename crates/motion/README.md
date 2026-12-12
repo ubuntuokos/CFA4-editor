@@ -45,6 +45,7 @@ an easing "from the previous key to this one". The native target is a clip effec
 | `blur` | `gaussian_blur`, `blurriness` | unchanged |
 | `anchor_x`, `anchor_y` (schema 2) | `motion`, `anchor` (one point) | pixels, unchanged; an axis with no track stays "auto" |
 | `shutter_angle` (schema 2) | `transform`, `shutter_angle` (with `shutter_override` on) | degrees, unchanged |
+| `swivel`, `tilt`, `distance` (schema 2) | `basic_3d`, same names | degrees, degrees, pixels; unchanged |
 | `position_path` (schema 2) | `motion`, `position`, baked keys | `MotionPath::bake_within`, 0.5 px |
 | key time | keyframe time | `step.start + key.at`, ticks, exact; clip time = recipe time + placement offset |
 | curved path (new) | `position`, baked keys | `MotionPath::bake_within` |
