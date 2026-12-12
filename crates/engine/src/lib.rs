@@ -39,6 +39,7 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
 pub mod gesture_evdev;
@@ -93,6 +94,9 @@ pub mod scene3d;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
+pub mod segment_detect;
+mod segment_io;
+mod segments;
 pub mod sequence_extras;
 pub mod sequence_profiles;
 pub mod sequence_tools;
@@ -103,6 +107,7 @@ pub mod shortcuts;
 pub mod silence;
 pub mod smart_cut;
 mod smart_cut_mpeg;
+mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
@@ -607,6 +612,8 @@ pub struct Session {
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
+    /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
+    pub segment_scans: Vec<segment_detect::Scan>,
     /// Effect presets (built-in + the user's, persisted in the data directory).
     pub presets: presets::PresetLibrary,
     /// Export presets (built-in + the user's, persisted in the data directory) and favourites.
@@ -732,6 +739,7 @@ impl Session {
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
+            segment_scans: Vec::new(),
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
@@ -1742,6 +1750,12 @@ mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
 #[cfg(test)]
+mod segment_detect_tests;
+#[cfg(test)]
+mod segment_io_tests;
+#[cfg(test)]
+mod segments_tests;
+#[cfg(test)]
 mod sequence_inspect_tests;
 #[cfg(test)]
 mod sequence_profiles_tests;
@@ -1759,6 +1773,8 @@ mod shortcuts_tests;
 mod silence_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
+#[cfg(test)]
+mod smart_cut_ranges_tests;
 #[cfg(test)]
 mod smart_cut_tests;
 #[cfg(test)]

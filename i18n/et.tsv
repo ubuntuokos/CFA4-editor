@@ -5070,6 +5070,7 @@ export.summary	Low	madal
 	Hardware decode	Riistvaraline dekodeerimine
 	Hardware decoder: {name}	Riistvaraline dekooder: {name}
 	Hardware only	Ainult riistvaraliselt
+	FFmpeg backend	FFmpegi taustaprogramm
 	Local AI	Kohalik tehisaru
 	Local AI (speech, voices)	Kohalik tehisaru (kõne, hääled)
 	Media & Playback	Meedia ja taasesitus
@@ -5173,6 +5174,40 @@ export.summary	Low	madal
 	{n} regions removed	{n} piirkonda eemaldatud
 	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s
+	(only the first ones are listed)	(näidatakse ainult esimesi)
+	Add as Segments	Lisa lõikudena
+	Analyzing… {percent}%	Analüüsimine… {percent}%
+	Black level (%):	Musta tase (%):
+	Black pictures	Mustad kaadrid
+	Black share of the picture (%):	Musta osakaal pildis (%):
+	Check at least one segment.	Märgi vähemalt üks lõik.
+	Find Segments	Leia lõike
+	Find Segments…	Leia lõike…
+	First frame	Esimene kaader
+	Last frame	Viimane kaader
+	Make Subclips	Loo alamklipid
+	Marked range	Märgitud vahemik
+	Range:	Vahemik:
+	Row {n}: the first and last frame must be whole numbers	Rida {n}: esimene ja viimane kaader peavad olema täisarvud
+	Scene changes	Stseenivahetused
+	Segment	Lõik
+	Segment {n}: {why}	Lõik {n}: {why}
+	Segments (range markers)	Lõigud (vahemikumärgised)
+	Shortest black (s):	Lühim must (s):
+	Shortest shot (frames):	Lühim võte (kaadrit):
+	Shortest silence (s):	Lühim vaikus (s):
+	Silence below (dBFS):	Vaikus alla (dBFS):
+	The analysis stopped.	Analüüs peatus.
+	The engine did not start the analysis.	Mootor ei käivitanud analüüsi.
+	This clip has no segments: add range markers in the Source monitor first.	Selles klipis pole lõike: lisa kõigepealt vahemikumärgised allikamonitoris.
+	To Timeline	Ajajoonele
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Faile: {count}, kopeeritud kaadreid: {copied}, ümber kodeeritud kaadreid: {reencoded}
+	{count} segments added to the clip	Klippi lisatud lõike: {count}
+	{count} segments found	Leitud lõike: {count}
+	{count} segments placed on the timeline	Ajajoonele paigutatud lõike: {count}
+	{count} segments written and verified	Kirjutatud ja kontrollitud lõike: {count}
+	{count} subclips made from the segments	Lõikudest loodud alamklippe: {count}
+	{name} ({frames} frames)	{name} (kaadreid: {frames})
 	Difference Matte	Erinevusmask
 	Clean Plate	Puhas taust
 	DSD (DSF)	DSD (DSF)
@@ -5797,6 +5832,10 @@ export.summary	Low	madal
 	No effect under the pointer	Kursori all pole efekti
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Kursori all pole projekti üksust
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Kursori all pole rakendatud efekti
+	Toggle Effect	Lülita efekt sisse/välja
 # F10-C18c: character animation
 	Animate	Animeeri
 	Backward	Tagurpidi
@@ -5827,3 +5866,7 @@ export.summary	Low	madal
 	No quick clip yet	Kiirklippi veel pole
 	Move the playhead over a clip to cut it	Klipi lõikamiseks vii esituspea klipi kohale
 	Some files were not imported: {errors}	Mõnda faili ei imporditud: {errors}
+	Export Segments as EDL…	Ekspordi segmendid EDL-ina…
+	Import EDL as Segments…	Impordi EDL segmentidena…
+	Import Markers from CSV…	Impordi markerid CSV-st…
+	Segments to Subclips	Segmendid alamklippideks

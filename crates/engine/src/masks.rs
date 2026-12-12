@@ -10,7 +10,8 @@
 //! key folds a continuous drag into one step).
 
 use cfa4_geom::{Affine, Vec2};
-use cfa4_project::{ClipId, EffectInstance, Mask, MaskMode, MaskPath, MaskVertex, ParamValue, TrackKind, TrackMethod, Tracker};
+use cfa4_project::object::ObjectId;
+use cfa4_project::{ClipId, EffectInstance, Mask, MaskMode, MaskPath, MaskSource, MaskVertex, ParamValue, TrackKind, TrackMethod, Tracker};
 use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -41,6 +42,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             r#"{"clip":id?,"effect":index|id?="opacity","shape":"ellipse"|"polygon"|"rectangle"|"bezier","path":[[x,y]…]|{vertices}?,"center":[x,y]?,"size":[w,h]?,"cornerRadius":px?}"#,
             add,
         ),
+        spec("masks.setSource", "Set Mask Source", r#"{"clip":id?,"effect":index|id?,"mask":n?,"source":"path"|{"object":id}}"#, set_source),
         spec("masks.remove", "Delete Mask", r#"{"clip":id?,"effect":index|id?,"mask":n?}"#, remove),
         spec(
             "masks.set",
@@ -199,6 +201,26 @@ fn edit_mask<R>(s: &mut Session, p: &Value, label: &str, f: impl FnOnce(&mut Mas
     }
 }
 
+/// Like [`edit_mask`], but `f` also sees the project (for its objects) and the clip's media item.
+fn edit_mask_with_item(s: &mut Session, p: &Value, label: &str, f: impl FnOnce(&[ObjectId], &mut Mask) -> Result<()>) -> Result<()> {
+    let clip = target_clip(s, p)?;
+    let sel = s.state.selected_mask;
+    let eff = p.get("effect").cloned();
+    let mask_i = u64_p(p, "mask").map(|m| m as usize).or(sel.filter(|x| x.clip == clip).map(|x| x.mask));
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let label_s = label.to_string();
+    s.edit("Set Mask Source", move |pr, _| {
+        let item = pr.sequence(seq_id).and_then(|q| q.find_item(clip)).map(|(_, i)| i.item).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        let ids: Vec<ObjectId> = pr.objects.get(&item).map(|v| v.iter().map(|t| t.id).collect()).unwrap_or_default();
+        let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        let ei = effect_index(&it.effects, eff.as_ref(), sel, clip).ok_or_else(|| bad(&label_s, "no such effect on clip"))?;
+        let mi = mask_i.ok_or_else(|| bad(&label_s, "need `mask`"))?;
+        let m = it.effects[ei].masks.get_mut(mi).ok_or_else(|| bad(&label_s, format!("no mask {mi}")))?;
+        f(&ids, m)
+    })
+}
+
 fn set_path_at(m: &mut Mask, t: Tick, path: MaskPath) {
     m.path.set_at(t, ParamValue::Path(path));
 }
@@ -324,6 +346,31 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
         if let Some(path) = path {
             set_path_at(m, t, path);
         }
+        Ok(())
+    })?;
+    Ok(Value::Null)
+}
+
+/// `masks.setSource`: cut the mask from its Bézier path or from a tracked object of the clip's
+/// media item. An object-sourced mask ignores the path keyframes (it keeps them, so switching
+/// back restores the drawn shape) and keeps feather, expansion, opacity and inversion.
+fn set_source(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "masks.setSource";
+    let source = match p.get("source") {
+        Some(Value::String(x)) if x == "path" => MaskSource::Path,
+        Some(Value::Object(o)) if o.len() == 1 => {
+            let id = o.get("object").and_then(Value::as_u64).ok_or_else(|| bad(C, "`source.object` must be an object id"))?;
+            MaskSource::Object(ObjectId(id))
+        }
+        _ => return Err(bad(C, "`source` is \"path\" or {\"object\": id}")),
+    };
+    edit_mask_with_item(s, p, C, move |ids, m| {
+        if let MaskSource::Object(o) = source
+            && !ids.contains(&o)
+        {
+            return Err(bad(C, format!("object {} does not belong to this clip's media item", o.0)));
+        }
+        m.source = source;
         Ok(())
     })?;
     Ok(Value::Null)
@@ -572,6 +619,10 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
                         "effectId": e.effect,
                         "mask": mi,
                         "name": m.name,
+                        "source": match m.source.object() {
+                            Some(o) => json!({"object": o.0}),
+                            None => json!("path"),
+                        },
                         "mode": m.mode.label(),
                         "inverted": m.inverted,
                         "trackMethod": m.track_method.label(),

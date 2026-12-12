@@ -867,6 +867,8 @@ fn wave_format_entry(format_tag: u16, bits: u16, extra: &[u8]) -> StreamEntry {
         0x0022 => "truespeech".into(),
         0x0050 => "mp2".into(),
         0x0055 => "mp3".into(),
+        0x0100 => "adpcm_rhetorex".into(),
+        0x0400 => "adpcm_ima_citrix".into(),
         0x00FF | 0x1610 | 0x706D => "aac".into(),
         0x0160 => "wmav1".into(),
         0x0161 => "wmav2".into(),

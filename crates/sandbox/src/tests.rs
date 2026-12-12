@@ -58,6 +58,15 @@ fn profiles_follow_plan_table() {
     assert_eq!(fr.read, vec![PathBuf::from("/opt/cfa4"), PathBuf::from("/home/u/ca.pem")]);
     assert!(Profile::for_process(ProcessKind::Engine, &roots).read.iter().all(|r| r != &PathBuf::from("/home/u/ca.pem")));
 
+    // account sign-in: HTTPS out, writes only the secret store's socket, no program start
+    let ctx = Context { secret_socket: Some(PathBuf::from("/run/user/1000/cfa4/secrets.sock")), tls_roots: vec![PathBuf::from("/home/u/ca.pem")], ..c.clone() };
+    let a = Profile::for_process(ProcessKind::Account, &ctx);
+    assert_eq!(a.network, Network::Outbound { ports: vec![443] });
+    assert_eq!(a.write, vec![PathBuf::from("/run/user/1000/cfa4/secrets.sock")]);
+    assert_eq!(a.read, vec![PathBuf::from("/opt/cfa4"), PathBuf::from("/home/u/ca.pem")]);
+    assert!(a.exec.is_empty() && a.outputs.is_empty() && a.devices.is_empty() && !a.gpu);
+    assert!(Profile::for_process(ProcessKind::Account, &c).write.is_empty(), "no socket named, nothing granted");
+
     // plug-ins and the model converter: no network, no program start (D7)
     for k in [ProcessKind::PluginHost, ProcessKind::ModelConverter] {
         assert_eq!(p(k).network, Network::None, "{k:?}");

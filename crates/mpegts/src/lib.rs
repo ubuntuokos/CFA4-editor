@@ -402,6 +402,8 @@ impl Unwrap {
 }
 
 #[cfg(test)]
+mod mux_params_tests;
+#[cfg(test)]
 mod mux_tests;
 #[cfg(test)]
 mod si_tests;

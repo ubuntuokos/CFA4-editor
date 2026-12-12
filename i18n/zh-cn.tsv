@@ -5066,6 +5066,7 @@
 	Hardware decode	硬件解码
 	Hardware decoder: {name}	硬件解码器：{name}
 	Hardware only	仅硬件
+	FFmpeg backend	FFmpeg 后端
 	Local AI	本地 AI
 	Local AI (speech, voices)	本地 AI（语音识别、语音合成）
 	Media & Playback	媒体与播放
@@ -5169,6 +5170,40 @@
 	{n} regions removed	已移除 {n} 个区域
 	{n} silent regions, {s} s in all	{n} 个静音区域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,时长 {dur} 秒
+	(only the first ones are listed)	（仅显示前几项）
+	Add as Segments	添加为片段
+	Analyzing… {percent}%	正在分析… {percent}%
+	Black level (%):	黑电平（%）：
+	Black pictures	黑场画面
+	Black share of the picture (%):	画面中黑色所占比例（%）：
+	Check at least one segment.	请至少勾选一个片段。
+	Find Segments	查找片段
+	Find Segments…	查找片段…
+	First frame	第一帧
+	Last frame	最后一帧
+	Make Subclips	创建子剪辑
+	Marked range	已标记的范围
+	Range:	范围：
+	Row {n}: the first and last frame must be whole numbers	第 {n} 行：第一帧和最后一帧必须是整数
+	Scene changes	场景切换
+	Segment	片段
+	Segment {n}: {why}	片段 {n}：{why}
+	Segments (range markers)	片段（范围标记）
+	Shortest black (s):	最短黑场（秒）：
+	Shortest shot (frames):	最短镜头（帧）：
+	Shortest silence (s):	最短静音（秒）：
+	Silence below (dBFS):	静音低于（dBFS）：
+	The analysis stopped.	分析已停止。
+	The engine did not start the analysis.	引擎未启动分析。
+	This clip has no segments: add range markers in the Source monitor first.	此剪辑没有片段：请先在源监视器中添加范围标记。
+	To Timeline	到时间线
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	文件数：{count}，已复制帧：{copied}，已重新编码帧：{reencoded}
+	{count} segments added to the clip	已添加到剪辑的片段：{count}
+	{count} segments found	找到的片段：{count}
+	{count} segments placed on the timeline	已放置到时间线的片段：{count}
+	{count} segments written and verified	已写入并验证的片段：{count}
+	{count} subclips made from the segments	由片段创建的子剪辑：{count}
+	{name} ({frames} frames)	{name}（{frames} 帧）
 	Difference Matte	差值遮罩
 	Clean Plate	干净背板
 	DSD (DSF)	DSD (DSF)
@@ -5793,6 +5828,10 @@
 	No effect under the pointer	指针下没有效果
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	指针下没有项目条目
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	指针下没有已应用的效果
+	Toggle Effect	打开/关闭效果
 # F10-C18c: character animation
 	Animate	动画
 	Backward	反向
@@ -5823,3 +5862,7 @@
 	No quick clip yet	尚无快速剪辑
 	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
 	Some files were not imported: {errors}	部分文件未能导入：{errors}
+	Export Segments as EDL…	将片段导出为 EDL…
+	Import EDL as Segments…	将 EDL 导入为片段…
+	Import Markers from CSV…	从 CSV 导入标记…
+	Segments to Subclips	将片段转为子片段

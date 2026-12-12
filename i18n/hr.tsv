@@ -5070,6 +5070,7 @@ export.summary	Low	niska
 	Hardware decode	Hardversko dekodiranje
 	Hardware decoder: {name}	Hardverski dekoder: {name}
 	Hardware only	Samo hardverski
+	FFmpeg backend	FFmpeg pozadina
 	Local AI	Lokalna UI
 	Local AI (speech, voices)	Lokalna UI (govor, glasovi)
 	Media & Playback	Mediji i reprodukcija
@@ -5173,6 +5174,40 @@ export.summary	Low	niska
 	{n} regions removed	Uklonjeno područja: {n}
 	{n} silent regions, {s} s in all	Tihih područja: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, duljina {dur} s
+	(only the first ones are listed)	(prikazano je samo prvih nekoliko)
+	Add as Segments	Dodaj kao segmente
+	Analyzing… {percent}%	Analiziranje… {percent} %
+	Black level (%):	Razina crnog (%):
+	Black pictures	Crne slike
+	Black share of the picture (%):	Udio crnog u slici (%):
+	Check at least one segment.	Označite barem jedan segment.
+	Find Segments	Pronađi segmente
+	Find Segments…	Pronađi segmente…
+	First frame	Prvi kadar
+	Last frame	Posljednji kadar
+	Make Subclips	Izradi podklipove
+	Marked range	Označeni raspon
+	Range:	Raspon:
+	Row {n}: the first and last frame must be whole numbers	Redak {n}: prvi i posljednji kadar moraju biti cijeli brojevi
+	Scene changes	Promjene scene
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenti (oznake raspona)
+	Shortest black (s):	Najkraća crnina (s):
+	Shortest shot (frames):	Najkraći kadar (okviri):
+	Shortest silence (s):	Najkraća tišina (s):
+	Silence below (dBFS):	Tišina ispod (dBFS):
+	The analysis stopped.	Analiza je zaustavljena.
+	The engine did not start the analysis.	Pogon nije pokrenuo analizu.
+	This clip has no segments: add range markers in the Source monitor first.	Ovaj klip nema segmente: najprije dodajte oznake raspona u izvornom monitoru.
+	To Timeline	Na vremensku crtu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Datoteka: {count}, kopiranih okvira: {copied}, ponovno kodiranih okvira: {reencoded}
+	{count} segments added to the clip	Segmenata dodano u klip: {count}
+	{count} segments found	Pronađenih segmenata: {count}
+	{count} segments placed on the timeline	Segmenata postavljeno na vremensku crtu: {count}
+	{count} segments written and verified	Segmenata zapisano i provjereno: {count}
+	{count} subclips made from the segments	Podklipova izrađeno iz segmenata: {count}
+	{name} ({frames} frames)	{name} (okvira: {frames})
 	Difference Matte	Maska razlike
 	Clean Plate	Čista pozadina
 	DSD (DSF)	DSD (DSF)
@@ -5797,6 +5832,10 @@ export.summary	Low	niska
 	No effect under the pointer	Ispod pokazivača nema efekta
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Ispod pokazivača nema stavke projekta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Ispod pokazivača nema primijenjenog efekta
+	Toggle Effect	Uključi/isključi efekt
 # F10-C18c: character animation
 	Animate	Animiraj
 	Backward	Unatrag
@@ -5827,3 +5866,7 @@ export.summary	Low	niska
 	No quick clip yet	Još nema brzog isječka
 	Move the playhead over a clip to cut it	Za rez postavite glavu reprodukcije iznad isječka
 	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}
+	Export Segments as EDL…	Izvezi segmente kao EDL…
+	Import EDL as Segments…	Uvezi EDL kao segmente…
+	Import Markers from CSV…	Uvezi oznake iz CSV-a…
+	Segments to Subclips	Segmenti u podisječke

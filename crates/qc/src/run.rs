@@ -1,16 +1,18 @@
 //! Run a QC: hash the file, gather the facts, judge them by the profile, assemble the report.
 
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use cfa4_media::SharedReader;
 
+use crate::crosscheck::{CrossCheck, Foreign};
 use crate::expect::Expectation;
 use crate::profile::QcProfile;
 use crate::report::{FileRef, Links, Parts, QcReport, RenderOutcome, RunInfo, Tools};
 use crate::{Error, checks, hash, inspect};
 
 /// Checks measured on the full decode: a cancelled run reports them NOT_RUN.
-const DECODED: &[&str] = &["integrity.", "audio.", "video."];
+const DECODED: &[&str] = &["integrity.", "audio.", "video.", "crosscheck."];
 
 /// What the caller knows about the run besides the file.
 #[derive(Debug, Clone)]
@@ -23,11 +25,14 @@ pub struct Options {
     /// Start time, duration, executable, CPU/GPU: filled in by the caller (this crate reads no
     /// clock, so it runs the same everywhere).
     pub run: RunInfo,
+    /// The second engine for the `crosscheck.*` checks. `None`: the one registered with
+    /// [`crate::crosscheck::register`], if any.
+    pub crosscheck: Option<Arc<dyn CrossCheck>>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default() }
+        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default(), crosscheck: None }
     }
 }
 
@@ -64,9 +69,10 @@ pub fn check_with_outputs(
     let facts = if cancel.load(Ordering::Relaxed) {
         inspect::Facts { cancelled: true, ..inspect::Facts::default() }
     } else {
-        inspect::inspect(&name, reader, opts.decode, cancel)
+        inspect::inspect(&name, reader.clone(), opts.decode, cancel)
     };
-    let mut results = checks::evaluate(profile, &facts, expect);
+    let foreign = second_reading(path, &reader, profile, &facts, opts.crosscheck.clone(), cancel);
+    let mut results = checks::evaluate_with(profile, &facts, expect, &foreign);
     let cancelled = facts.cancelled || cancel.load(Ordering::Relaxed);
     if cancelled {
         // results built from a partial decode would claim more than was checked
@@ -84,8 +90,35 @@ pub fn check_with_outputs(
     let output = FileRef { path: path.to_string(), sha256, bytes };
     let mut run = opts.run;
     run.cancelled = cancelled;
-    let parts = Parts { input: opts.input, links: opts.links, render: opts.render, tools: Tools::default(), run, checks: results, human: None };
+    let mut tools = Tools::default();
+    if let Foreign::Facts { version, .. } = &foreign {
+        tools.ffmpeg = Some(version.clone());
+    }
+    let parts = Parts { input: opts.input, links: opts.links, render: opts.render, tools, run, checks: results, human: None };
     Ok(Checked { report: QcReport::assemble(profile, output, parts)?, contact_sheet })
+}
+
+/// The second engine's reading of the file, when the profile asks for one and the file opened.
+/// A crash of the second engine is an error text, never a crash of QC.
+fn second_reading(
+    path: &str,
+    reader: &SharedReader,
+    profile: &QcProfile,
+    facts: &inspect::Facts,
+    given: Option<Arc<dyn CrossCheck>>,
+    cancel: &AtomicBool,
+) -> Foreign {
+    if !profile.checks.keys().any(|id| id.starts_with("crosscheck.")) || facts.open_error.is_some() || facts.cancelled || cancel.load(Ordering::Relaxed) {
+        return Foreign::none();
+    }
+    let Some(engine) = given.or_else(crate::crosscheck::registered) else { return Foreign::none() };
+    let version = engine.version();
+    let run = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.analyse(path, reader.clone(), cancel)));
+    match run {
+        Ok(Ok(facts)) => Foreign::Facts { version, facts },
+        Ok(Err(error)) => Foreign::Unreadable { version, error },
+        Err(_) => Foreign::Unreadable { version, error: "the second engine failed unexpectedly".into() },
+    }
 }
 
 /// Check a file on disk (read in place, not loaded whole).

@@ -42,7 +42,7 @@ fn defaults_give_todays_muxer_parameters_with_an_sdt() {
     let p = MpegTsProfile::default();
     assert_eq!(p.validate(2), Ok(()));
     let params = p.to_params(2, true).unwrap();
-    assert_eq!(params, TsParams { sdt: true, ..TsParams::default() });
+    assert_eq!(params, TsParams { sdt: true, hevc_registration: true, ..TsParams::default() });
     assert_eq!(p.to_params(1, false).unwrap().service_type, ServiceType::DigitalRadio);
     let atsc = MpegTsProfile { system: TsSystem::SystemB, ..MpegTsProfile::default() };
     assert!(!atsc.to_params(1, true).unwrap().sdt);
@@ -90,12 +90,27 @@ fn out_of_range_values_are_refused() {
 }
 
 #[test]
-fn cbr_and_kept_timestamps_are_refused_until_the_muxer_has_them() {
+fn cbr_and_kept_timestamps_reach_the_muxer_parameters() {
     let cbr = MpegTsProfile { mux: TsMuxMode::Cbr { mux_rate: 10_000_000 }, ..MpegTsProfile::default() };
-    assert_eq!(cbr.validate(1), Ok(()));
-    assert!(matches!(cbr.to_params(1, true), Err(ProfileError::NotYetSupported(_))));
-    let keep = MpegTsProfile { timestamps: TsTimestamps::Preserve, ..MpegTsProfile::default() };
-    assert!(matches!(keep.to_params(1, true), Err(ProfileError::NotYetSupported(_))));
+    let t = cbr.to_params(1, true).unwrap();
+    assert!(t.cbr && !t.preserve_timestamps);
+    assert_eq!(cbr.mux_rate(1), 10_000_000);
+    let keep = MpegTsProfile { timestamps: TsTimestamps::Preserve, pcr_period_ms: 20, psi_period_ms: 50, sdt_period_ms: 500, ..MpegTsProfile::default() };
+    let t = keep.to_params(1, true).unwrap();
+    assert!(t.preserve_timestamps && !t.cbr);
+    assert_eq!((t.pcr_period_ms, t.psi_period_ms, t.sdt_period_ms), (20, 50, 500));
+    assert_eq!(keep.mux_rate(7), 7);
+}
+
+#[test]
+fn languages_are_checked() {
+    let ok = MpegTsProfile { languages: vec![String::new(), "hun".into()], ..MpegTsProfile::default() };
+    assert_eq!(ok.to_params(2, true).unwrap().languages, vec![[0; 3], *b"hun"]);
+    for bad in ["HU", "hungarian", "h\u{fa}n"] {
+        let p = MpegTsProfile { languages: vec![bad.into()], ..MpegTsProfile::default() };
+        assert!(p.validate(1).is_err(), "{bad}");
+    }
+    assert!(MpegTsProfile { languages: vec!["hun".into(); 3], ..MpegTsProfile::default() }.validate(2).is_err());
 }
 
 #[test]

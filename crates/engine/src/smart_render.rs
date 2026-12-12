@@ -370,6 +370,7 @@ pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
     if planned.sources.contains_key(&output) || planned.sources.values().any(|x| x.path == output) {
         return Err(bad(cmd, "the output must not be a source file of the sequence"));
     }
+    crate::smart_cut_ranges::check_overwrite(s, &output, p, cmd)?;
     let plan = &planned.plan;
     if plan.plan.requires_confirmation() && !bool_p(p, "confirm").unwrap_or(false) {
         return Err(bad(

@@ -485,7 +485,7 @@
 	Special	Különleges
 	Speed	Sebesség
 	Speed/Duration…	Sebesség/időtartam…
-	Start	Kezdet
+	Start	Indítás
 	Start Queue	Sor indítása
 	Starting engine…	A motor indul…
 	Status	Állapot
@@ -1484,7 +1484,7 @@
 	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	A médiaelemzések és átiratok a média-gyorsítótár mappájába kerülnek. Ha a médiát ezen a számítógépen másik projektbe importálja, nem kell újraelemezni.
 	Memory	Memória
 	Memory…	Memória…
-	Minimum time	Minimális idő
+	Minimum time	Legkisebb idő
 	Minimum time interval thinning	Ritkítás minimális időköz szerint
 	Missing font replacement	Hiányzó betűtípus helyettesítése
 	Miter join	Hegyes sarok
@@ -2539,6 +2539,20 @@ export.summary	Low	alacsony
 	{codec} in {container}: {gops} GOPs, {points} clean cut points	{codec}, {container}: {gops} GOP, {points} tiszta vágási pont
 	{copied} frames copied, {reencoded} frames re-encoded	{copied} képkocka másolva, {reencoded} képkocka újrakódolva
 	{frames} frames at the boundaries are re-encoded. Continue?	A határokon {frames} képkocka újrakódolódik. Folytatod?
+	Marked range	Kijelölt tartomány
+	Segments (range markers)	Szegmensek (tartományjelölők)
+	Segment	Szegmens
+	{name} ({frames} frames)	{name} ({frames} képkocka)
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} fájl: {copied} képkocka másolva, {reencoded} képkocka újrakódolva
+	Segment {n}: {why}	{n}. szegmens: {why}
+	Range:	Tartomány:
+	Make Subclips	Alklipek készítése
+	To Timeline	Az idővonalra
+	This clip has no segments: add range markers in the Source monitor first.	Ennek a klipnek nincsenek szegmensei: előbb adj hozzá tartományjelölőket a Forrásmonitorban.
+	Check at least one segment.	Jelölj be legalább egy szegmenst.
+	{count} segments placed on the timeline	{count} szegmens került az idővonalra
+	{count} subclips made from the segments	{count} alklip készült a szegmensekből
+	{count} segments written and verified	{count} szegmens kiírva és ellenőrizve
 # Timeline GOP overlay (WP-08)
 	Show GOP Boundaries	GOP-határok megjelenítése
 # Export window Smart Export (WP-08)
@@ -5015,7 +5029,7 @@ export.summary	Low	alacsony
 	Gesture Learn	Gesztustanulás
 	Gesture editor	Gesztusszerkesztő
 	Gesture profiles	Gesztusprofilok
-	Gestures stay off until you turn them on. Turning them on does not block the panel menu.	A gesztusok kikapcsolva maradnak, amíg be nem kapcsolja őket. A bekapcsolás nem tiltja a panelmenüt.
+	Gestures stay off until you turn them on. Turning them on does not block the panel menu.	A gesztusok kikapcsolva maradnak, amíg be nem kapcsolja őket. A bekapcsolásuk nem akadályozza a panelmenü használatát.
 	HUD	HUD
 	Hand	Kéz
 	High contrast	Nagy kontraszt
@@ -5039,7 +5053,7 @@ export.summary	Low	alacsony
 	Save gesture	Gesztus mentése
 	Save profile	Profil mentése
 	Show the gesture HUD	Gesztus-HUD megjelenítése
-	Slop	Holtjáték
+	Slop	Mozgástűrés
 	Spatial gesture	Térbeli gesztus
 	Thresholds	Küszöbök
 	Trail	Nyomvonal
@@ -5055,16 +5069,15 @@ export.summary	Low	alacsony
 	On release	Felengedéskor
 	Rocker	Billentés
 	Wheel	Görgő
-	Wheel down	Görgetés le
-	Wheel left	Görgetés balra
-	Wheel right	Görgetés jobbra
-	Wheel up	Görgetés fel
-	after	rajzolás után:
+	Wheel down	Görgő le
+	Wheel left	Görgő balra
+	Wheel right	Görgő jobbra
+	Wheel up	Görgő fel
+	after {gesture}	{gesture} után
 	area	terület
 	gesture	gesztus
 	rocker	billentés
 	selection	kijelölés
-	wheel	görgő
 	DVD-Video PAL 16:9	DVD-Video PAL 16:9
 	DVD-Video folder (VIDEO_TS): MPEG-2 720×576 at 25 fps, 16:9 anamorphic, 6 Mbps, GOP 15, AC-3 192 kbps, chapters from the sequence's Chapter markers	DVD-Video mappa (VIDEO_TS): MPEG-2 720×576, 25 fps, 16:9 anamorf, 6 Mbps, GOP 15, AC-3 192 kbps, fejezetek a szekvencia Fejezet jelölőiből
 	DVD-Video NTSC 16:9	DVD-Video NTSC 16:9
@@ -5124,6 +5137,7 @@ export.summary	Low	alacsony
 	Hardware decoder: none ({reason}). Install your GPU vendor's driver (NVIDIA: the proprietary driver; AMD / Intel: the VA-API driver) to decode H.264 and HEVC in hardware.	Hardveres dekóder: nincs ({reason}). A H.264 és a HEVC hardveres dekódolásához telepítsd a GPU gyártójának meghajtóját (NVIDIA: a saját meghajtója; AMD / Intel: a VA-API meghajtó).
 	Hardware decoder: {name}	Hardveres dekóder: {name}
 	Hardware only	Csak hardveresen
+	FFmpeg backend	FFmpeg-háttér
 	Local AI	Helyi MI
 	Local AI (speech, voices)	Helyi MI (beszéd, hangok)
 	Media & Playback	Média és lejátszás
@@ -5177,6 +5191,29 @@ export.summary	Low	alacsony
 	Repair started: {package} (exact copy: {snapshot})	A javítás elindult: {package} (pontos másolat: {snapshot})
 	Repair failed: {error}	A javítás nem sikerült: {error}
 	the engine sent no plan	a motor nem küldött tervet
+	Find Segments	Szegmensek keresése
+	Find Segments…	Szegmensek keresése…
+	Scene changes	Jelenetváltások
+	Black pictures	Fekete képek
+	Shortest shot (frames):	Legrövidebb snitt (képkocka):
+	Black level (%):	Feketeszint (%):
+	Black share of the picture (%):	Fekete aránya a képen (%):
+	Shortest black (s):	Legrövidebb fekete (mp):
+	Silence below (dBFS):	Csend e szint alatt (dBFS):
+	Shortest silence (s):	Legrövidebb csend (mp):
+	First frame	Első képkocka
+	Last frame	Utolsó képkocka
+	Add as Segments	Hozzáadás szegmensként
+	The engine did not start the analysis.	A motor nem indította el az elemzést.
+	Analyzing… {percent}%	Elemzés folyamatban… {percent}%
+	The analysis stopped.	Az elemzés leállt.
+	{count} segments found	{count} szegmens található
+	(only the first ones are listed)	(csak az elsők látszanak)
+	Row {n}: the first and last frame must be whole numbers	{n}. sor: az első és az utolsó képkocka csak egész szám lehet
+	{count} segments added to the clip	{count} szegmens hozzáadva a kliphez
+	Import Markers from CSV…	Jelölők importálása CSV-ből…
+	Import EDL as Segments…	EDL importálása szegmensként…
+	Export Segments as EDL…	Szegmensek exportálása EDL-ként…
 	Difference Matte	Különbségi matte
 	Clean Plate	Tiszta háttér
 	DSD (DSF)	DSD (DSF)
@@ -5810,30 +5847,165 @@ export.summary	Low	alacsony
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrálás: nyomja meg a kiválasztott egéren a bal, majd a jobb gombot, aztán a Leállítást.
 	Evdev devices	Evdev-eszközök
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Az evdev csak az itt bekapcsolt eszközöket olvassa, és csak akkor, ha egy CFA4-ablak aktív.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	A Flatpak nem adott hozzáférést a beviteli eszközökhöz: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 vagy újabb kell).
-	Left/right swap	Bal/jobb csere
+	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	A Flatpak nem fér hozzá a beviteli eszközökhöz: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 vagy újabb).
+	Left/right swap	Bal/jobb felcserélése
 	Middle-button emulation is on for this mouse.	Ezen az egéren be van kapcsolva a középsőgomb-emuláció.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nincs jog az eszköz olvasásához: telepítse a CFA4 udev-szabályát (uaccess), és csatlakoztassa újra az eszközt.
-	Not swapped	Nincs csere
-	Old single-device setting (read-only): {device}	Régi egyeszközös beállítás (csak olvasható): {device}
+	Not swapped	Nincs felcserélve
+	Old single-device setting (read-only): {device}	Régi, egy eszközre vonatkozó beállítás (csak olvasható): {device}
 	Refresh devices	Eszközök frissítése
 	Swapped	Felcserélve
 	Take over	Átvétel
 	The device list is not available.	Az eszközlista nem érhető el.
 	The same device in another port? It was {device}.	Ugyanez az eszköz egy másik portban? Korábban: {device}.
 	The two paths would give different roles.	A két út eltérő szerepet adna.
-	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ez az eszköz billentyűzetként is jelentkezik, és billentyűleütéseket is küldhet. A CFA4 csak a megtanult gombkódokat dolgozza fel, de a rendszerjog az egész eszközre szól.
-	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Két csatlakoztatott egér ugyanazt a Qt-gombot ({code}) párosítja; egy ablakban a Qt-másolatuk nem különböztethető meg.
+	This device also reports as a keyboard and may send keystrokes. CFA4 processes only the learned button codes, but the system permission covers the whole device.	Ez az eszköz billentyűzetként is jelentkezik, és billentyűleütéseket is küldhet. A CFA4 csak a megtanult gombkódokat dolgozza fel, de a rendszerjogosultság az egész eszközre vonatkozik.
+	Two connected mice pair the same Qt button {code}; in one window its Qt copy cannot be told apart.	Két csatlakoztatott egér ugyanahhoz a Qt-gombhoz ({code}) tartozik; egy ablakban a Qt-oldali másolatuk nem különböztethető meg.
 	keyboard interface	billentyűzet-interfész
 	mouse	egér
 	unplugged	nincs csatlakoztatva
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG8 F1: the gesture HUD error when no keyframe is under the pointer
 	No keyframe under the pointer	Nincs kulcskocka a mutató alatt
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG9 F1: the gesture HUD errors when nothing under the pointer gives a time or an effect
-	Nothing to jump to under the pointer	Nincs hova ugrani a mutató alatt
+	Nothing to jump to under the pointer	Nincs ugrási cél a mutató alatt
 	No effect under the pointer	Nincs effekt a mutató alatt
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Nincs projektelem a mutató alatt
+# GESZTUS-HU-FORDITAS-JAVITAS: contextual rows (an engine word or sentence shown in the gesture UI; context "gesture.<group>", source = the exact engine text)
+gesture.state	Release	Felengedés
+gesture.modifier	Shift	Shift
+gesture.direction	right	jobbra
+gesture.direction	left	balra
+gesture.direction	up	fel
+gesture.direction	down	le
+gesture.direction	up-left	balra fel
+gesture.direction	up-right	jobbra fel
+gesture.direction	down-left	balra le
+gesture.direction	down-right	jobbra le
+gesture.combo	hold	tartás
+gesture.activation	press	lenyomás
+gesture.activation	release	felengedés
+gesture.button	left button	bal gomb
+gesture.button	right button	jobb gomb
+gesture.button	middle button	középső gomb
+gesture.button	unknown button	ismeretlen gomb
+gesture.button	learned button {n}	tanult gomb {n}
+gesture.button	button	gomb
+gesture.role	primary	elsődleges
+gesture.role	secondary	másodlagos
+gesture.role	middle	középső
+gesture.role	learned	tanult
+gesture.role	unknown	ismeretlen
+gesture.hand	unknown	ismeretlen
+gesture.hand	manual	kézi
+gesture.hand	calibration	kalibrálás
+gesture.hand	desktop	rendszerbeállítás
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: a középső gomb emulációja be van kapcsolva ezen az egéren ({devices}): a rendszer az elsődleges + másodlagos gombos billentést vagy a kétgombos kombinációt középső kattintássá alakítja. Kapcsolja ki a Rendszerbeállítások ▸ Egér oldalán, vagy használjon külön gombot.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: az ablak ennek a gombnak a saját lenyomását a felületre hagyja (kattintás, menü, a lapfül bezárása a középső gombbal). Ez csak a gesztusszerkesztő rajzfelületén működik; az ablakban használjon megtanult gombot.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: a gesztusgomb nélküli görgő a felületen {use}. Csak a gesztusszerkesztő rajzfelülete küldi el; az ablak meghagyja a felület saját görgőjét.
+gesture.warning	scrolls the Timeline	az idővonalat görgeti
+gesture.warning	zooms the Timeline	az idővonalat nagyítja vagy kicsinyíti
+gesture.warning	scrolls the Timeline tracks	az idővonal sávjait görgeti
+gesture.warning	scrolls the panel under the pointer	a mutató alatti panelt görgeti
+gesture.warning	may be used by the panel under the pointer	a mutató alatti panel használhatja
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	Az elsődleges gombbal húzás a panel saját kijelölő kerete. Ez csak a gesztusszerkesztő rajzfelületén működik; az ablakban az elsődleges gombot a felületre hagyja.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: a rendszer középső gombos emulációja az elsődleges + másodlagos billentést középső kattintássá alakíthatja. Az ablakban (§2.10, 2026-12-01) az elsődleges gomb vár, a másodlagos lenyomást pedig csak ennél a billentésnél veszi át a felülettől.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	A(z) {id} gesztus hozzárendelése le van tiltva: a parancs nem lejátszás, lejátszófej, ablak vagy V-19 gesztusparancs.
+gesture.warning	gesture template {id} is disabled: more than {n} points	A(z) {id} gesztussablon le van tiltva: több mint {n} pont.
+gesture.warning	evdev is stored and is not opened; the Qt path stays	Az evdev tárolva van, de nincs megnyitva; a Qt-út marad.
+# GESZTUS-HU-MOTORHIBAK: the engine refusals of surface.gesture (context "gesture.error", source = the engine template; python/cfa4_qt/gesture_errors.py)
+gesture.error	invalid parameters for `{cmd}`: {msg}	érvénytelen paraméterek a(z) `{cmd}` parancsnál: {msg}
+gesture.error	a caption target needs caption	a feliratcélhoz kell a caption mező
+gesture.error	a combination needs 2 roles	a kombinációhoz 2 szerep kell
+gesture.error	a combination needs 2 to 8 roles	a kombinációhoz 2–8 szerep kell
+gesture.error	a hold needs one role	a tartáshoz egy szerep kell
+gesture.error	a keyframe target needs clip	a kulcskockacélhoz kell a clip mező
+gesture.error	a keyframe target needs effect	a kulcskockacélhoz kell az effect mező
+gesture.error	a keyframe target needs param	a kulcskockacélhoz kell a param mező
+gesture.error	a media asset target needs path	a médiaelem-célhoz kell a path mező
+gesture.error	a multi-button gesture needs a gesture id	a többgombos gesztushoz gesztusazonosító kell
+gesture.error	a point is not a pair	egy pont nem számpár
+gesture.error	a point is not an integer	egy pont nem egész szám
+gesture.error	a point is out of range	egy pont a megengedett tartományon kívül van
+gesture.error	a project item target needs item	a projektelem-célhoz kell az item mező
+gesture.error	a rocker needs two different roles, first then second	a billentéshez két különböző szerep kell, előbb az első, majd a második
+gesture.error	a role is not a number	egy szerep nem szám
+gesture.error	a target has an unknown field	a cél ismeretlen mezőt tartalmaz
+gesture.error	a target is an object	a célnak objektumnak kell lennie
+gesture.error	a threshold is out of range	egy küszöb a megengedett tartományon kívül van
+gesture.error	a timeline clip target needs clip	az idővonal-klipcélhoz kell a clip mező
+gesture.error	a track keyframe target needs lane	a sávkulcskocka-célhoz kell a lane mező
+gesture.error	a track keyframe target needs strip	a sávkulcskocka-célhoz kell a strip mező
+gesture.error	a transition target needs transition	az átmenetcélhoz kell a transition mező
+gesture.error	a wheel delta is an integer of at most 100000	a görgetés mértéke legfeljebb 100000 abszolút értékű egész szám
+gesture.error	a wheel takes 0 to 8 roles	a görgős indító 0–8 szerepet fogad el
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	a görgős indítóhoz a wheel értéke up, down, left vagy right kell, és csak a görgős indító kaphat ilyet
+gesture.error	activation is press or release	az activation értéke press vagy release
+gesture.error	activation on release is for a rocker	a felengedéskori aktiválás csak billentéshez való
+gesture.error	an applied effect target needs clip	alkalmazott-effektcélhoz kell a clip mező
+gesture.error	an applied effect target needs effect	alkalmazott-effektcélhoz kell az effect mező
+gesture.error	an applied effect target needs index	alkalmazott-effektcélhoz kell az index mező
+gesture.error	an area selection runs no command; the panel applies it to its own selection	a területkijelölés nem futtat parancsot; a panel a saját kijelölésére alkalmazza
+gesture.error	an area selection takes 1 to 8 roles	a területkijelölés 1–8 szerepet fogad el
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	a területindítóhoz az area értéke select, add vagy deselect kell, és csak a területindító kaphat ilyet
+gesture.error	an effect target needs effect	az effektcélhoz kell az effect mező
+gesture.error	area is select, add or deselect	az area értéke select, add vagy deselect
+gesture.error	button name is not usable	a gomb neve nem használható
+gesture.error	code is required	a code megadása kötelező
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	a parancs nem lejátszás, lejátszófej, ablak vagy V-19 gesztusparancs
+gesture.error	context is not usable	a környezet nem használható
+gesture.error	device is an evdev device id	a device egy evdev-eszközazonosító
+gesture.error	device is pointer:seat or an evdev device id	a device pointer:seat vagy evdev-eszközazonosító
+gesture.error	document format is not a gesture profile	a dokumentum formátuma nem gesztusprofil
+gesture.error	document is required	a document megadása kötelező
+gesture.error	draw a gesture first	előbb rajzoljon egy gesztust
+gesture.error	enabled, swap or takeOver is required	az enabled, a swap vagy a takeOver megadása kötelező
+gesture.error	from is editor or window	a from értéke editor vagy window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	a gesztus görgős, billentéses vagy gesztusindítóhoz tartozik
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	a gesztusnak {samples} mintája van; a határ {MAX_SAMPLES}
+gesture.error	gesture id is not usable	a gesztusazonosító nem használható
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	a(z) `{id}` gesztussablonnak {points} pontja van; a határ {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	a gesztussablon nem használható
+gesture.error	hand is follow, right or left	a hand értéke follow, right vagy left
+gesture.error	hud is not an object	a hud nem objektum
+gesture.error	learn mode or phase is not usable	a tanulási mód vagy szakasz nem használható
+gesture.error	op is export, import, save, load or delete	az op értéke export, import, save, load vagy delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	az op értéke press, move, release, cancel, focus, activate, tick vagy wheel
+gesture.error	op is set or remove	az op értéke set vagy remove
+gesture.error	params are too long	a params túl hosszú
+gesture.error	params is an object	a params értéke objektum
+gesture.error	points are empty or too long	a pontok listája üres vagy túl hosszú
+gesture.error	points are required	a points megadása kötelező
+gesture.error	profile is missing	hiányzik a profile
+gesture.error	roles are a list	a roles értéke lista
+gesture.error	roles are required	a roles megadása kötelező
+gesture.error	spatial is required	a spatial megadása kötelező
+gesture.error	state is required	a state megadása kötelező
+gesture.error	swap is auto, swaps or keeps	a swap értéke auto, swaps vagy keeps
+gesture.error	takeOver is another evdev device id	a takeOver egy másik evdev-eszközazonosító
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	a cél fajtája mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem vagy appliedEffect
+gesture.error	target path is not usable	a cél útvonala nem használható
+gesture.error	target {key} is a time below 2^62	a cél {key} mezőjének 2^62 alatti időnek kell lennie
+gesture.error	target {what} is an index of at most 4096	a cél {what} mezőjének legfeljebb 4096-os indexnek kell lennie
+gesture.error	target {what} is not usable	a cél {what} mezője nem használható
+gesture.error	the file is not a pointer profile	a fájl nem mutatóprofil
+gesture.error	the old device is still plugged in	a régi eszköz még csatlakoztatva van
+gesture.error	thresholds are out of range	a küszöbök a megengedett tartományon kívül vannak
+gesture.error	timeoutMs is at most 10000	a timeoutMs legfeljebb 10000 lehet
+gesture.error	too many bindings on this device	túl sok hozzárendelés ezen az eszközön
+gesture.error	too many button names	túl sok gombnév
+gesture.error	too many combinations	túl sok kombináció
+gesture.error	too many evdev devices	túl sok evdev-eszköz
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	a trigger értéke chord, hold, wheel, rocker, gesture vagy area
+gesture.error	unknown evdev device	ismeretlen evdev-eszköz
+gesture.error	wheel is up, down, left or right	a wheel értéke up, down, left vagy right
+gesture.error	widget is not usable	a vezérlőelem nem használható
+gesture.error	{key} is out of range	{key} a megengedett tartományon kívül van
+gesture.error	{key} is required	{key} megadása kötelező
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Nincs alkalmazott effekt a mutató alatt
+	Toggle Effect	Effekt be/ki
 # F10-C18c: character animation
 	Animate	Animálás
 	Backward	Visszafelé
@@ -5865,3 +6037,4 @@ export.summary	Low	alacsony
 	Move the playhead over a clip to cut it	A vágáshoz vidd a lejátszófejet egy klip fölé
 	Some files were not imported: {errors}	Néhány fájl importálása nem sikerült: {errors}
 	Certificates	Tanúsítványok
+	Segments to Subclips	Szegmensek alklipekké

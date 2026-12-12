@@ -28,7 +28,7 @@ fn true_peak_above_minus_1_dbtp_fails_and_there_is_no_warning_band() {
 #[test]
 fn mandatory_checks_and_human_review() {
     let p = QcProfile::builtin("broadcast-ebu-r128").unwrap();
-    assert_eq!(p.version, 1);
+    assert_eq!(p.version, 2);
     assert_eq!(p.human_review, Requirement::Mandatory);
     for id in ["integrity.decode", "integrity.frameCount", "audio.loudness", "audio.truePeak"] {
         assert!(p.mandatory().any(|m| m == id), "{id}");

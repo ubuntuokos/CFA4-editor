@@ -33,7 +33,7 @@ kerning and ligatures, bidi, line breaking, all drawn as vectors in linear light
 | Shape | `shape` (Rectangle/Ellipse/Polygon/Path), `size` [w, h], `sides`, `corner_radius` (one radius for all four corners, at most half the shorter side; on the Program monitor, drag one of the four small circles just inside a selected rectangle's corners), `points` (path vertices relative to the layer origin) |
 | Appearance | `fill`, `fill_color`; `stroke`, `stroke_color`, `stroke_width`, `stroke_type` (Outer/Center/Inner) and the same for `stroke2`; `background`, `background_color`, `background_opacity`, `background_size` (padding), `background_radius`; `shadow`, `shadow_color`, `shadow_opacity`, `shadow_angle` (135° = down-right), `shadow_distance`, `shadow_size`, `shadow_blur`; `glow`, `glow_color`, `glow_opacity`, `glow_size` (spread), `glow_blur`: a soft light around the ink, over the shadow and under the background, strokes and fill |
 | Mask and Reveal | `mask` (Mask with Layer: the layer is not drawn; where it has ink it keeps the layers below it in the graphic, or cuts them away with `mask_invert`; what is under the clip is never touched), `reveal` (None/Left to Right/Right to Left/Top to Bottom/Bottom to Top/From Center), `reveal_progress` (%, 0 hidden … 100 shown; keyframe it to wipe the layer on), `reveal_softness` (px of soft edge). F10-C18b |
-| Transform | `position` (graphic canvas px), `anchor` (layer px), `scale`, `scale_width`, `uniform_scale`, `rotation`, `opacity` |
+| Transform | `position` (graphic canvas px), `anchor` (layer px), `scale`, `scale_width`, `uniform_scale`, `rotation`, `opacity`, `blend` (Blend Mode: the 27 modes of the clip's Opacity, from Normal to Luminosity; the layer mixes with the layers below it in the graphic, which is put together on its own, so to blend the whole graphic with the video under it use the clip's Opacity › Blend Mode. F10-C19a) |
 
 Point text's origin is its alignment point on the first baseline (the click point of the Type
 tool); paragraph text's origin is the top-left corner of its box; a shape's origin is its centre.
@@ -299,5 +299,5 @@ counted. The check works on the graphic's canvas before the clip's Motion. Resul
 
 ## Not yet
 
-Per-layer blend modes, Bézier curves in the pen tool (paths are polygons), media
+Bézier curves in the pen tool (paths are polygons), media
 layers inside graphics, and template controls grouped into folders.

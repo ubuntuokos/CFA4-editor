@@ -34,6 +34,9 @@ rm -rf "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"
 install -d "$STAGE/usr/bin"
 printf '#!/bin/sh\necho "cfa4-cli %s (deb-contents-check stand-in)"\n' "$VERSION" >"$STAGE/usr/bin/cfa4-cli"
 chmod 755 "$STAGE/usr/bin/cfa4-cli"
+# stand-in for the sandboxed model downloader (gaps.md G19)
+printf '#!/bin/sh\necho "cfa4-fetch (deb-contents-check stand-in)"\n' >"$STAGE/usr/bin/cfa4-fetch"
+chmod 755 "$STAGE/usr/bin/cfa4-fetch"
 # stand-in for the root helper of the Settings root page (ADR-0018)
 install -d "$STAGE/usr/libexec/cfa4"
 printf '#!/bin/sh\necho "cfa4-system-helper (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-system-helper"
