@@ -5937,3 +5937,18 @@ export.summary	Low	matala
 	Virtual device	Virtuaalilaite
 	none yet	ei vielä
 	{shown} of {total} device(s)	{shown} / {total} laitetta
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Varmenneketjut
+	Signer	Allekirjoittaja
+	Intermediate	Välivarmenne
+	Root	Juuri
+	Valid until	Voimassa asti
+	Thumbprint	Sormenjälki
+	Edit rate	Leikkausnopeus
+	Aspect ratio	Kuvasuhde
+	Encrypted	Salattu
+	Signature verifies	Allekirjoitus on kelvollinen
+	Signature does not verify: {error}	Allekirjoitus ei ole kelvollinen: {error}
+	Chain problem: {error}	Ketjun ongelma: {error}
+	Issuer	Myöntäjä

@@ -5935,3 +5935,18 @@ export.summary	Low	niska
 	Virtual device	Urządzenie wirtualne
 	none yet	jeszcze brak
 	{shown} of {total} device(s)	{shown} z {total} urządzeń
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Łańcuchy certyfikatów
+	Signer	Podpisujący
+	Intermediate	Pośredni
+	Root	Główny
+	Valid until	Ważny do
+	Thumbprint	Odcisk palca
+	Edit rate	Częstotliwość montażu
+	Aspect ratio	Proporcje obrazu
+	Encrypted	Zaszyfrowany
+	Signature verifies	Podpis jest prawidłowy
+	Signature does not verify: {error}	Podpis jest nieprawidłowy: {error}
+	Chain problem: {error}	Problem z łańcuchem: {error}
+	Issuer	Wystawca

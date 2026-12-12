@@ -5935,3 +5935,18 @@ export.summary	Low	nízká
 	Virtual device	Virtuální zařízení
 	none yet	zatím žádné
 	{shown} of {total} device(s)	{shown} z {total} zařízení
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Řetězce certifikátů
+	Signer	Podepisující
+	Intermediate	Zprostředkující
+	Root	Kořenový
+	Valid until	Platné do
+	Thumbprint	Otisk
+	Edit rate	Střihová frekvence
+	Aspect ratio	Poměr stran
+	Encrypted	Šifrováno
+	Signature verifies	Podpis je platný
+	Signature does not verify: {error}	Podpis není platný: {error}
+	Chain problem: {error}	Problém s řetězcem: {error}
+	Issuer	Vydavatel

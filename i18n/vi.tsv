@@ -5935,3 +5935,18 @@ export.summary	Low	thấp
 	Virtual device	Thiết bị ảo
 	none yet	chưa có
 	{shown} of {total} device(s)	{shown} trên {total} thiết bị
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Chuỗi chứng chỉ
+	Signer	Người ký
+	Intermediate	Trung gian
+	Root	Gốc
+	Valid until	Có hiệu lực đến
+	Thumbprint	Dấu vân tay
+	Edit rate	Tốc độ dựng
+	Aspect ratio	Tỷ lệ khung hình
+	Encrypted	Đã mã hóa
+	Signature verifies	Chữ ký hợp lệ
+	Signature does not verify: {error}	Chữ ký không hợp lệ: {error}
+	Chain problem: {error}	Sự cố chuỗi: {error}
+	Issuer	Nơi cấp

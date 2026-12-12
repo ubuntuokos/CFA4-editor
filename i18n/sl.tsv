@@ -5938,3 +5938,18 @@ export.summary	Low	nizka
 	Virtual device	Navidezna naprava
 	none yet	še ne
 	{shown} of {total} device(s)	{shown} od {total} naprav
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Verige potrdil
+	Signer	Podpisnik
+	Intermediate	Vmesno
+	Root	Koren
+	Valid until	Veljavno do
+	Thumbprint	Prstni odtis
+	Edit rate	Hitrost montaže
+	Aspect ratio	Razmerje stranic
+	Encrypted	Šifrirano
+	Signature verifies	Podpis je veljaven
+	Signature does not verify: {error}	Podpis ni veljaven: {error}
+	Chain problem: {error}	Težava z verigo: {error}
+	Issuer	Izdajatelj

@@ -5937,3 +5937,18 @@ export.summary	Low	χαμηλή
 	Virtual device	Εικονική συσκευή
 	none yet	όχι ακόμη
 	{shown} of {total} device(s)	{shown} από {total} συσκευή/ές
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Αλυσίδες πιστοποιητικών
+	Signer	Υπογράφων
+	Intermediate	Ενδιάμεσο
+	Root	Ρίζα
+	Valid until	Ισχύει έως
+	Thumbprint	Αποτύπωμα
+	Edit rate	Ρυθμός μοντάζ
+	Aspect ratio	Λόγος διαστάσεων
+	Encrypted	Κρυπτογραφημένο
+	Signature verifies	Η υπογραφή είναι έγκυρη
+	Signature does not verify: {error}	Η υπογραφή δεν είναι έγκυρη: {error}
+	Chain problem: {error}	Πρόβλημα αλυσίδας: {error}
+	Issuer	Εκδότης

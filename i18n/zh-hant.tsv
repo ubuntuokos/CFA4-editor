@@ -5934,3 +5934,18 @@ export.summary	Low	低
 	Virtual device	虛擬裝置
 	none yet	尚無
 	{shown} of {total} device(s)	共 {total} 台裝置，顯示 {shown} 台
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	憑證鏈
+	Signer	簽署者
+	Intermediate	中繼
+	Root	根
+	Valid until	有效期限
+	Thumbprint	指紋
+	Edit rate	剪輯速率
+	Aspect ratio	長寬比
+	Encrypted	已加密
+	Signature verifies	簽章有效
+	Signature does not verify: {error}	簽章無效：{error}
+	Chain problem: {error}	憑證鏈問題：{error}
+	Issuer	簽發者

@@ -5935,3 +5935,18 @@ export.summary	Low	низак
 	Virtual device	Виртуелни уређај
 	none yet	још не
 	{shown} of {total} device(s)	{shown} од {total} уређаја
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Ланци сертификата
+	Signer	Потписник
+	Intermediate	Посредни
+	Root	Корен
+	Valid until	Важи до
+	Thumbprint	Отисак
+	Edit rate	Брзина монтаже
+	Aspect ratio	Однос слике
+	Encrypted	Шифровано
+	Signature verifies	Потпис је исправан
+	Signature does not verify: {error}	Потпис није исправан: {error}
+	Chain problem: {error}	Проблем са ланцем: {error}
+	Issuer	Издавалац

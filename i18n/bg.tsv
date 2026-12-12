@@ -5938,3 +5938,18 @@ export.summary	Low	ниско
 	Virtual device	Виртуално устройство
 	none yet	още няма
 	{shown} of {total} device(s)	{shown} от {total} устройства
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Вериги от сертификати
+	Signer	Подписващ
+	Intermediate	Междинен
+	Root	Корен
+	Valid until	Валиден до
+	Thumbprint	Отпечатък
+	Edit rate	Честота на монтаж
+	Aspect ratio	Съотношение на страните
+	Encrypted	Криптиран
+	Signature verifies	Подписът е валиден
+	Signature does not verify: {error}	Подписът не е валиден: {error}
+	Chain problem: {error}	Проблем във веригата: {error}
+	Issuer	Издател

@@ -5938,3 +5938,18 @@ export.summary	Low	žema
 	Virtual device	Virtualus įrenginys
 	none yet	dar nėra
 	{shown} of {total} device(s)	{shown} iš {total} įrenginių
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikatų grandinės
+	Signer	Pasirašantysis
+	Intermediate	Tarpinis
+	Root	Šakninis
+	Valid until	Galioja iki
+	Thumbprint	Kontrolinis kodas
+	Edit rate	Montavimo dažnis
+	Aspect ratio	Vaizdo formatas
+	Encrypted	Užšifruota
+	Signature verifies	Parašas galioja
+	Signature does not verify: {error}	Parašas negalioja: {error}
+	Chain problem: {error}	Grandinės problema: {error}
+	Issuer	Išdavėjas

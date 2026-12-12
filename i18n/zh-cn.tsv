@@ -5933,3 +5933,18 @@
 	Virtual device	虚拟设备
 	none yet	暂无
 	{shown} of {total} device(s)	第 {shown} 项，共 {total} 台设备
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	证书链
+	Signer	签名者
+	Intermediate	中间
+	Root	根
+	Valid until	有效期至
+	Thumbprint	指纹
+	Edit rate	编辑速率
+	Aspect ratio	宽高比
+	Encrypted	已加密
+	Signature verifies	签名有效
+	Signature does not verify: {error}	签名无效：{error}
+	Chain problem: {error}	证书链问题：{error}
+	Issuer	颁发者

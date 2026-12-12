@@ -5944,3 +5944,18 @@
 	Virtual device	仮想デバイス
 	none yet	まだありません
 	{shown} of {total} device(s)	{total} 台中 {shown} 台
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	証明書チェーン
+	Signer	署名者
+	Intermediate	中間
+	Root	ルート
+	Valid until	有効期限
+	Thumbprint	フィンガープリント
+	Edit rate	編集レート
+	Aspect ratio	アスペクト比
+	Encrypted	暗号化
+	Signature verifies	署名は有効です
+	Signature does not verify: {error}	署名は無効です: {error}
+	Chain problem: {error}	チェーンの問題: {error}
+	Issuer	発行者

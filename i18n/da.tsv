@@ -5937,3 +5937,18 @@ export.summary	Low	lav
 	Virtual device	Virtuel enhed
 	none yet	ingen endnu
 	{shown} of {total} device(s)	{shown} af {total} enhed(er)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certifikatkæder
+	Signer	Underskriver
+	Intermediate	Mellemliggende
+	Root	Rod
+	Valid until	Gyldig til
+	Thumbprint	Fingeraftryk
+	Edit rate	Redigeringshastighed
+	Aspect ratio	Billedformat
+	Encrypted	Krypteret
+	Signature verifies	Signaturen er gyldig
+	Signature does not verify: {error}	Signaturen er ugyldig: {error}
+	Chain problem: {error}	Kædeproblem: {error}
+	Issuer	Udsteder

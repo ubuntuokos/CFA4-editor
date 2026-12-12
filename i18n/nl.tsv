@@ -5935,3 +5935,18 @@ export.summary	Low	laag
 	Virtual device	Virtueel apparaat
 	none yet	nog niet
 	{shown} of {total} device(s)	{shown} van {total} apparaat/apparaten
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certificaatketens
+	Signer	Ondertekenaar
+	Intermediate	Tussenliggend
+	Root	Basis
+	Valid until	Geldig tot
+	Thumbprint	Vingerafdruk
+	Edit rate	Montagesnelheid
+	Aspect ratio	Beeldverhouding
+	Encrypted	Versleuteld
+	Signature verifies	Handtekening is geldig
+	Signature does not verify: {error}	Handtekening is ongeldig: {error}
+	Chain problem: {error}	Probleem in de keten: {error}
+	Issuer	Uitgever

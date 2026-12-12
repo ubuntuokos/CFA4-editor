@@ -5945,3 +5945,18 @@
 	Virtual device	Dispositivo virtual
 	none yet	ainda não
 	{shown} of {total} device(s)	{shown} de {total} dispositivo(s)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Cadeias de certificados
+	Signer	Signatário
+	Intermediate	Intermediário
+	Root	Raiz
+	Valid until	Válido até
+	Thumbprint	Impressão digital
+	Edit rate	Taxa de edição
+	Aspect ratio	Proporção da imagem
+	Encrypted	Criptografado
+	Signature verifies	A assinatura é válida
+	Signature does not verify: {error}	A assinatura não é válida: {error}
+	Chain problem: {error}	Problema na cadeia: {error}
+	Issuer	Emissor

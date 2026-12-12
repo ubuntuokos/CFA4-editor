@@ -5936,3 +5936,18 @@ export.summary	Low	düşük
 	Virtual device	Sanal aygıt
 	none yet	henüz yok
 	{shown} of {total} device(s)	{shown} / {total} aygıt
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifika zincirleri
+	Signer	İmzalayan
+	Intermediate	Ara
+	Root	Kök
+	Valid until	Geçerlilik sonu
+	Thumbprint	Parmak izi
+	Edit rate	Kurgu hızı
+	Aspect ratio	En boy oranı
+	Encrypted	Şifreli
+	Signature verifies	İmza geçerli
+	Signature does not verify: {error}	İmza geçerli değil: {error}
+	Chain problem: {error}	Zincir sorunu: {error}
+	Issuer	Veren

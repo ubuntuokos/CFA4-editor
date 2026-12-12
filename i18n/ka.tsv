@@ -5938,3 +5938,18 @@ export.summary	Low	დაბალი
 	Virtual device	ვირტუალური მოწყობილობა
 	none yet	ჯერ არ არის
 	{shown} of {total} device(s)	{shown} / {total} მოწყობილობა
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	სერტიფიკატების ჯაჭვები
+	Signer	ხელმომწერი
+	Intermediate	შუალედური
+	Root	ძირითადი
+	Valid until	მოქმედებს მდე
+	Thumbprint	ანაბეჭდი
+	Edit rate	მონტაჟის სიხშირე
+	Aspect ratio	ფორმატის თანაფარდობა
+	Encrypted	დაშიფრული
+	Signature verifies	ხელმოწერა ვალიდურია
+	Signature does not verify: {error}	ხელმოწერა არავალიდურია: {error}
+	Chain problem: {error}	ჯაჭვის პრობლემა: {error}
+	Issuer	გამცემი

@@ -5918,3 +5918,18 @@
 	Virtual device	Виртуальное устройство
 	none yet	пока нет
 	{shown} of {total} device(s)	{shown} из {total} устройств
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Цепочки сертификатов
+	Signer	Подписант
+	Intermediate	Промежуточный
+	Root	Корневой
+	Valid until	Действителен до
+	Thumbprint	Отпечаток
+	Edit rate	Частота монтажа
+	Aspect ratio	Соотношение сторон
+	Encrypted	Зашифровано
+	Signature verifies	Подпись действительна
+	Signature does not verify: {error}	Подпись недействительна: {error}
+	Chain problem: {error}	Проблема в цепочке: {error}
+	Issuer	Издатель

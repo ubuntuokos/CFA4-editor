@@ -5937,3 +5937,18 @@ export.summary	Low	madal
 	Virtual device	Virtuaalne seade
 	none yet	veel pole
 	{shown} of {total} device(s)	{shown} / {total} seadet
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikaadiahelad
+	Signer	Allkirjastaja
+	Intermediate	Vahesertifikaat
+	Root	Juur
+	Valid until	Kehtib kuni
+	Thumbprint	Sõrmejälg
+	Edit rate	Monteerimiskiirus
+	Aspect ratio	Kuvasuhe
+	Encrypted	Krüpteeritud
+	Signature verifies	Allkiri on kehtiv
+	Signature does not verify: {error}	Allkiri ei ole kehtiv: {error}
+	Chain problem: {error}	Ahela probleem: {error}
+	Issuer	Väljaandja

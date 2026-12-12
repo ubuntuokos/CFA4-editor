@@ -5939,3 +5939,18 @@ export.summary	Low	తక్కువ
 	Virtual device	వర్చువల్ పరికరం
 	none yet	ఇంకా లేదు
 	{shown} of {total} device(s)	{total}లో {shown} పరికరాలు
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	సర్టిఫికెట్ గొలుసులు
+	Signer	సంతకందారు
+	Intermediate	మధ్యంతర
+	Root	మూలం
+	Valid until	చెల్లుబాటు వరకు
+	Thumbprint	వేలిముద్ర
+	Edit rate	ఎడిటింగ్ రేటు
+	Aspect ratio	కారక నిష్పత్తి
+	Encrypted	ఎన్‌క్రిప్ట్ చేయబడింది
+	Signature verifies	సంతకం చెల్లుతుంది
+	Signature does not verify: {error}	సంతకం చెల్లదు: {error}
+	Chain problem: {error}	గొలుసు సమస్య: {error}
+	Issuer	జారీ చేసినవారు
