@@ -5870,3 +5870,5 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
 # F10-C19b: media layer
 	New Media Layer	Новый медиаслой
+# F10-C19c: layer groups
+	Stagger	Поочерёдность

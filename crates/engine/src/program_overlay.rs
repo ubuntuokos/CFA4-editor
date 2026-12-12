@@ -237,6 +237,9 @@ fn graphics(s: &Session) -> Value {
                         "cornerRadius": num(f64::from(md.corner_radius)),
                     });
                 }
+                LayerContent::Group(_) => {
+                    v["group"] = json!(true);
+                }
             }
             layers.push(v);
         }

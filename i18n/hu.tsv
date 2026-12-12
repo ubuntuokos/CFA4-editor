@@ -6116,3 +6116,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+# F10-C19c: layer groups
+	Stagger	Lépcsőzés

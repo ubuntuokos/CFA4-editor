@@ -5887,3 +5887,5 @@ export.summary	Low	низак
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP се репродукује на биоскопским звучницима: DCP-o-matic добија микс за звучнике.
 # F10-C19b: media layer
 	New Media Layer	Нови слој медија
+# F10-C19c: layer groups
+	Stagger	Постепено кашњење

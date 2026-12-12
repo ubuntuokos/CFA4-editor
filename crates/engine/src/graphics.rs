@@ -220,6 +220,7 @@ fn param_id(k: &str) -> &str {
         "revealSoftness" => "reveal_softness",
         "blendMode" => "blend",
         "mediaStart" => "media_start",
+        "staggerOrder" => "stagger_order",
         "mediaLoop" | "loop" => "media_loop",
         "charAnim" => "char_anim",
         "charOrder" => "char_order",
@@ -244,7 +245,7 @@ pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<Par
             "reveal" => graphic::REVEAL_OPTS,
             "blend" => cfa4_project::effect::BLEND_MODES,
             "char_anim" => graphic::CHAR_ANIM_OPTS,
-            "char_order" => graphic::CHAR_ORDER_OPTS,
+            "char_order" | "stagger_order" => graphic::CHAR_ORDER_OPTS,
             "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
             "shape" => SHAPE_OPTS,
             "fit" => graphic::FIT_OPTS,
@@ -451,10 +452,20 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
             let sp = shown.iter().find(|(x, _)| *x == ei).map(|(_, s)| s.clone()).or_else(|| eval_layer(e, mt, size))?;
             let q = layer_quad(&sp);
             let extra = e.layer.as_deref();
+            // the index of the group layer this layer belongs to (F10-C19c)
+            let gid = graphic::layer_group(e);
+            let group = (gid != 0)
+                .then(|| {
+                    layer_indices(&it.effects)
+                        .iter()
+                        .position(|&gi| it.effects.get(gi).is_some_and(|g| g.effect == graphic::GROUP_LAYER && cfa4_project::gtemplate::layer_uid(g) == gid))
+                })
+                .flatten();
             let (kind, text) = match &sp.content {
                 LayerContent::Text(t) => ("text", Some(t.text.clone())),
                 LayerContent::Shape(sh) => (SHAPE_OPTS.get(sh.shape as usize).copied().unwrap_or("Shape"), None),
                 LayerContent::Media(_) => ("media", None),
+                LayerContent::Group(_) => ("group", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -462,7 +473,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) | LayerContent::Media(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -479,6 +490,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 "scale": sp.transform.scale.y * 100.0,
                 "scaleWidth": sp.transform.scale.x * 100.0,
                 "uid": extra.map_or(0, |x| x.uid),
+                "group": group,
                 "pin": extra.and_then(|x| x.pin.as_ref()).map(|p| serde_json::to_value(p).unwrap_or_default()),
                 "styles": extra.map(|x| serde_json::to_value(&x.runs).unwrap_or_default()).unwrap_or(json!([])),
                 "localBounds": layer_local_bounds(&sp),
@@ -1265,6 +1277,106 @@ pub fn commands() -> Vec<CommandSpec> {
             })?;
             Ok(Value::Null)
         }),
+        spec(
+            "graphics.group",
+            "Group",
+            &[],
+            None,
+            r#"{"clip":id?,"layers":[n]? (default: the selected layers)} (puts the layers in a new group layer that moves, turns, scales, fades and staggers them together; returns the group's layer index)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.group", "no graphic clip"))?;
+                let want = layers_p(s, clip, p)?;
+                let (centre, members) = {
+                    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                    let (_, it) = seq.find_item(clip).ok_or_else(|| bad("graphics.group", "no such clip"))?;
+                    let size = match s.project.item(it.item).map(|p| &p.kind) {
+                        Some(ItemKind::Graphic { width, height, .. }) => (*width, *height),
+                        _ => (seq.settings.width, seq.settings.height),
+                    };
+                    let idx = layer_indices(&it.effects);
+                    // a group is never put in a group
+                    let members: Vec<usize> = want
+                        .iter()
+                        .filter_map(|l| idx.get(*l).copied())
+                        .filter(|&ei| it.effects.get(ei).is_some_and(|e| e.effect != graphic::GROUP_LAYER))
+                        .collect();
+                    let mt = it.source_time_at(s.playhead().clamp(it.start, it.end() - Tick(1)));
+                    let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+                    for (ei, sp) in item_layer_specs(it, mt, size) {
+                        if members.contains(&ei) {
+                            let q = quad_bounds(&layer_quad(&sp));
+                            b = [b[0].min(q[0]), b[1].min(q[1]), b[2].max(q[2]), b[3].max(q[3])];
+                        }
+                    }
+                    let c = if b[0] <= b[2] && b.iter().all(|v| v.is_finite()) {
+                        Vec2::new((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
+                    } else {
+                        Vec2::new(f64::from(size.0) / 2.0, f64::from(size.1) / 2.0)
+                    };
+                    (c, members)
+                };
+                if members.is_empty() {
+                    return Err(bad("graphics.group", "select the layers to group (a group cannot go in a group)"));
+                }
+                let n = s.edit_sequence("Group Layers", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let idx = layer_indices(&it.effects);
+                    let mut next = idx.iter().filter_map(|&ei| it.effects.get(ei)).map(cfa4_project::gtemplate::layer_uid).max().unwrap_or(0).saturating_add(1);
+                    let gid = next;
+                    next = next.saturating_add(1);
+                    for &ei in &members {
+                        let Some(x) = it.effects.get_mut(ei) else { continue };
+                        let extra = x.layer.get_or_insert_with(Default::default);
+                        if extra.uid == 0 {
+                            extra.uid = next;
+                            next = next.saturating_add(1);
+                        }
+                        extra.group = gid;
+                    }
+                    let mut g = graphic::new_group_layer(centre);
+                    g.layer.get_or_insert_with(Default::default).uid = gid;
+                    // just in front of its front-most member
+                    let at = members.iter().max().map_or(it.effects.len(), |m| m + 1).min(it.effects.len());
+                    it.effects.insert(at, g);
+                    let n = layer_indices(&it.effects).iter().position(|&ei| ei == at).unwrap_or(0);
+                    st.selection = vec![clip];
+                    st.graphic_layers = vec![n];
+                    Ok(n)
+                })?;
+                Ok(json!({"clip": clip.0, "layer": n}))
+            },
+        ),
+        spec(
+            "graphics.ungroup",
+            "Ungroup",
+            &[],
+            None,
+            r#"{"clip":id?,"layer":n? (the group, or one of its layers; default: the selected layer)} (removes the group layer; its layers stay where their own transforms put them)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.ungroup", "no graphic clip"))?;
+                let (_, ei) = layer_effect_index(s, clip, p)?;
+                s.edit_sequence("Ungroup Layers", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let e = it.effects.get(ei).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let gid = if e.effect == graphic::GROUP_LAYER { cfa4_project::gtemplate::layer_uid(e) } else { graphic::layer_group(e) };
+                    let gi = it.effects.iter().position(|g| g.effect == graphic::GROUP_LAYER && gid != 0 && cfa4_project::gtemplate::layer_uid(g) == gid);
+                    let Some(gi) = gi else { return Err(bad("graphics.ungroup", "the layer is not in a group")) };
+                    it.effects.remove(gi);
+                    let mut freed = Vec::new();
+                    for (l, ei) in layer_indices(&it.effects).into_iter().enumerate() {
+                        if let Some(x) = it.effects.get_mut(ei).and_then(|e| e.layer.as_mut()).filter(|x| x.group == gid) {
+                            x.group = 0;
+                            freed.push(l);
+                        }
+                    }
+                    st.graphic_layers = freed;
+                    Ok(())
+                })?;
+                Ok(Value::Null)
+            },
+        ),
         spec(
             "graphics.arrangeLayer",
             "Arrange Graphic Layer",

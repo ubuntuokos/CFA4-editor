@@ -483,6 +483,16 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   sablon esetén a réteg üres. Lejátszás, export és a GPU-út ugyanazt a képet kapja. Parancs:
   `graphics.newMedia` (alapból a Project panelen kijelölt elem). Qt6: *Media* szakasz és
   *New Media Layer* gomb az Essential Graphics panelen; az új szöveg mind a 32 katalógusban.
+- **C19c – rétegcsoportok közös animációja és szinkronja – KÉSZ (2026-12-12):** új rétegtípus
+  (`graphic_group`), amely maga nem rajzol: a tagjai (`layer.group` = a csoport uid-ja) vele
+  együtt mozognak, fordulnak, méreteződnek, halványulnak és rejtőznek. Szinkron: *Stagger*
+  (másodperc tagonként) és *Order* (Forward / Backward / From Center / Random): a `k`-adik tag
+  `k` × Stagger késéssel kapja a saját kulcsképkockáit és szövegeffektjét. Csoport nem kerül
+  csoportba; elveszett csoport tagja változatlanul látszik. A tagok saját sorrendje, maszkja és
+  keverési módja megmarad; gördülésnél a csoport a tagokkal együtt halad. Parancsok:
+  `graphics.group`, `graphics.ungroup` (egy-egy visszavonási lépés). Qt6: *Group* / *Ungroup*
+  gomb, behúzott tagok a rétegek listájában, *Group* szakasz (Stagger, Order); az új „Stagger”
+  szöveg mind a 32 katalógusban.
 
 ## 5. Sorrend és függőségek
 
