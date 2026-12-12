@@ -19,6 +19,9 @@ fájlok listája bővül.
 | `agtorles-lista` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `ape-orakulum-dontes` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `AV2-CODEC-PLAN` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-AI-MODULES-ATHELYEZES-001` | [CFA4-AI-MODULES-ATHELYEZES-001.md](CFA4-AI-MODULES-ATHELYEZES-001.md) | fut | 2026-12-12 |
+| `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
+| `CFA4-TERV-ELLENORZES-2026-12-06` | [CFA4-TERV-ELLENORZES-2026-12-06.md](CFA4-TERV-ELLENORZES-2026-12-06.md) | nincs megadva | – |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
 | `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-ACCEL-G5-IV1-001.md](CFA4-ACCEL-G5-IV1-001.md) | nincs megadva | – |
