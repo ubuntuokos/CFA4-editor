@@ -58,6 +58,7 @@ fájlok listája bővül.
 | `CFA4-DATA-PG-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCI-FIPS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCPOMATIC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DCPOMATIC-002-FINAL-1.0` | [CFA4-DCPOMATIC-002-FINAL-1.0.md](CFA4-DCPOMATIC-002-FINAL-1.0.md) | nincs megadva | – |
 | `CFA4-DCPVAL-LIBDCP-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCSS151-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DECKLINK-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -83,7 +84,7 @@ fájlok listája bővül.
 | `CFA4-EDITOR-REPO-ELLENORZES` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EDITOR-TERVELLENORZES` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EFFECTCHAIN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-EGY-PROJEKT-EGY-TERV-001` | [CFA4-EGY-PROJEKT-EGY-TERV-001.md](CFA4-EGY-PROJEKT-EGY-TERV-001.md) | fut | 2026-12-11 |
+| `CFA4-EGY-PROJEKT-EGY-TERV-001` | [CFA4-EGY-PROJEKT-EGY-TERV-001.md](CFA4-EGY-PROJEKT-EGY-TERV-001.md) | fut | 2026-12-12 |
 | `CFA4-ETSI-TS103491-DTS-UHD` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EVENT-FABRIC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EXCLUSION-REGISTER-001` | [CFA4-EXCLUSION-REGISTER-001.md](CFA4-EXCLUSION-REGISTER-001.md) | nincs megadva | – |
@@ -109,6 +110,7 @@ fájlok listája bővül.
 | `CFA4-KDENLIVE-EXECUTION-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-K37-COMPARISON-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-KDN20-EFFECT-MAP-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001` | [CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md](CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md) | nincs megadva | – |
 | `CFA4-KDENLIVE-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
@@ -118,6 +120,7 @@ fájlok listája bővül.
 | `CFA4-MXF-ST429-SZABVANYOK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-NVDEC-CUARRAY-001` | [CFA4-NVDEC-CUARRAY-001.md](CFA4-NVDEC-CUARRAY-001.md) | nincs megadva | – |
 | `CFA4-NVENC-131` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-OPEN-EDITORS-PARITY-001` | [CFA4-OPEN-EDITORS-PARITY-001.md](CFA4-OPEN-EDITORS-PARITY-001.md) | nincs megadva | – |
 | `CFA4-OPENUSD-3D-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-OPENUSD-3D-EXPORT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-OPENUSD-SOURCEBUILD-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -152,10 +155,13 @@ fájlok listája bővül.
 | `CFA4-SMART-CUT-RENDER-R1` | [CFA4-SMART-CUT-RENDER-R1.md](CFA4-SMART-CUT-RENDER-R1.md) | nincs megadva | – |
 | `CFA4-SMART-CUT-RENDER-R2` | [CFA4-SMART-CUT-RENDER-R2.md](CFA4-SMART-CUT-RENDER-R2.md) | nincs megadva | – |
 | `CFA4-SMPTE-GAP-001` | [CFA4-SMPTE-GAP-001.md](CFA4-SMPTE-GAP-001.md) | összevonandó | – |
+| `CFA4-SMPTE-GAP-002` | [CFA4-SMPTE-GAP-002.md](CFA4-SMPTE-GAP-002.md) | nincs megadva | – |
+| `CFA4-SMPTE-GAP-003` | [CFA4-SMPTE-GAP-003.md](CFA4-SMPTE-GAP-003.md) | nincs megadva | – |
 | `CFA4-ST2098-IAB` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ST430-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-STABILIZER-001` | [CFA4-STABILIZER-001.md](CFA4-STABILIZER-001.md) | nincs megadva | – |
 | `CFA4-SUPERPOWERS-COST-001` | [CFA4-SUPERPOWERS-COST-001.md](CFA4-SUPERPOWERS-COST-001.md) | nincs megadva | – |
+| `CFA4-SZABALY-MERES-2026-12-11` | [CFA4-SZABALY-MERES-2026-12-11.md](CFA4-SZABALY-MERES-2026-12-11.md) | nincs megadva | – |
 | `CFA4-TASKSTORE-PG-001` | [CFA4-TASKSTORE-PG-001.md](CFA4-TASKSTORE-PG-001.md) | nincs megadva | – |
 | `CFA4-TITLE-CREDITS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-TV-EDITING-STUDIO-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -164,6 +170,7 @@ fájlok listája bővül.
 | `CFA4-UNDO-STRUCTURE-SHARING-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-UPSTREAM-SYNC-001` | [CFA4-UPSTREAM-SYNC-001.md](CFA4-UPSTREAM-SYNC-001.md) | nincs megadva | – |
 | `CFA4-V1-SILENCE-REMOVAL-001` | [CFA4-V1-SILENCE-REMOVAL-001.md](CFA4-V1-SILENCE-REMOVAL-001.md) | nincs megadva | – |
+| `CFA4-VENTURI-PARITY-001` | [CFA4-VENTURI-PARITY-001.md](CFA4-VENTURI-PARITY-001.md) | nincs megadva | – |
 | `CFA4-VFX-001` | [CFA4-VFX-001.md](CFA4-VFX-001.md) | összevonandó | – |
 | `CFA4-VFX-CATALOG-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-VIDEO-EXTERNAL-SOURCES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |

@@ -155,3 +155,50 @@ fn the_shipped_styles_load_cleanly() {
         assert!(st["tokens"].as_u64().unwrap() >= 1, "{st}");
     }
 }
+
+fn level_dip() -> Value {
+    json!({
+        "schema_version": 1, "id": "level-dip", "name": "Level dip", "category": "transition",
+        "summary": "The outgoing clip dips to a level.", "tags": ["dip"], "duration": SEC,
+        "parameters": [{ "name": "depth", "label": "Level", "kind": { "type": "number", "min": 0.0, "max": 1.0, "default": 0.0 } }],
+        "steps": [ { "target": "from", "start": 0, "duration": SEC, "property": "opacity",
+                     "keys": [ { "at": 0, "value": 1.0 }, { "at": SEC, "value": { "param": "depth" } } ] } ],
+        "license": { "spdx": "LicenseRef-CFA4-Own", "source": "Written for CFA4" },
+        "provenance": { "origin": "own", "author": "CFA4 contributors" }
+    })
+}
+
+#[test]
+fn a_style_and_replace_work_on_a_transition_too() {
+    let (mut s, d, _h) = setup();
+    style(&d, "dipper", "---\nname: Dipper\nlicense: MIT\ntokens:\n  level-dip.depth: 0.5\n---\n");
+    s.execute("style.loadDir", json!({"path": d.to_string_lossy()})).unwrap();
+    let rdir = tmp_dir("styles-transition");
+    std::fs::write(rdir.join("dip.json"), serde_json::to_vec(&level_dip()).unwrap()).unwrap();
+    s.execute("recipe.loadDir", json!({"path": rdir.to_string_lossy()})).unwrap();
+    let ids: Vec<u64> = s.active_sequence().unwrap().video_tracks[0].items.iter().take(2).map(|i| i.id.0).collect();
+    let call = json!({"recipe": "level-dip", "from": ids[0], "to": ids[1], "align": "end", "style": "dipper"});
+    s.execute("recipe.applyTransition", call.clone()).unwrap();
+    let last_opacity = |s: &Session| {
+        let it = s.active_sequence().unwrap().find_item(ClipId(ids[0])).unwrap().1.clone();
+        let p = it.effects.iter().find(|e| e.effect == "opacity").unwrap().params.get("opacity").unwrap().clone();
+        p.f64_at(p.keyframes.last().unwrap().time)
+    };
+    assert!((last_opacity(&s) - 50.0).abs() < 1e-6, "the style's depth 0.5 reaches the keys");
+    // the clip now has keys inside the window: a second call is refused without `replace`
+    let before = s.project.clone();
+    assert!(s.execute("recipe.applyTransition", call.clone()).is_err());
+    assert_eq!(s.project, before);
+    let mut again = call;
+    again["replace"] = json!(true);
+    s.execute("recipe.applyTransition", again).unwrap();
+    assert!((last_opacity(&s) - 50.0).abs() < 1e-6);
+    // a stale style hash refuses the whole call
+    assert!(
+        s.execute(
+            "recipe.applyTransition",
+            json!({"recipe": "level-dip", "from": ids[0], "to": ids[1], "style": format!("dipper@{}", "1".repeat(64)), "replace": true})
+        )
+        .is_err()
+    );
+}

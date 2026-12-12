@@ -1,4 +1,4 @@
-//! The recipe schema (version 1).
+//! The recipe schema (version 2; version 1 files are still read).
 //!
 //! All times are exact [`Tick`]s. Parameter values are finite numbers, never times. A recipe is
 //! pure data: it names targets (slots such as `title` or `media` that the caller binds to real
@@ -8,8 +8,25 @@
 use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
 
-/// The only schema version this crate reads.
-pub const SCHEMA_VERSION: u32 = 1;
+/// The newest schema version this crate reads and writes.
+pub const SCHEMA_VERSION: u32 = 2;
+/// The oldest one it still reads. Version 2 only adds optional fields and variants (J-4, J-6); a
+/// recipe that uses one of them must say `schema_version: 2`.
+pub const MIN_SCHEMA_VERSION: u32 = 1;
+
+/// What this engine can apply, by name: the strings a recipe may list in `compat.requires`.
+pub const FEATURES: &[&str] = &[
+    "easing.sine",
+    "easing.expo",
+    "easing.circ",
+    "easing.back",
+    "easing.elastic",
+    "easing.bounce",
+    "easing.influence",
+    "property.anchor",
+    "property.shutter_angle",
+    "property.position_path",
+];
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -29,6 +46,22 @@ pub struct Recipe {
     pub steps: Vec<Step>,
     pub license: LicenseRecord,
     pub provenance: Provenance,
+    /// What a CFA4 needs in order to apply this recipe (schema 2, J-6). Absent = nothing special.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub compat: Option<Compat>,
+}
+
+/// The compatibility record of a recipe (J-6): the oldest CFA4 it works with and the engine
+/// features it uses. A CFA4 that lacks one lists the recipe but refuses to apply it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Compat {
+    /// `major.minor.patch` of the oldest CFA4 version that applies the recipe.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_app_version: Option<String>,
+    /// Names from [`FEATURES`].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub requires: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -91,8 +124,34 @@ pub struct Step {
     pub start: Tick,
     pub duration: Tick,
     pub property: Property,
-    /// At least one key; times are relative to the step start and strictly increasing.
+    /// At least one key (none for `position_path`); times are relative to the step start and strictly increasing.
+    #[serde(default)]
     pub keys: Vec<Key>,
+    /// The curve a `position_path` step walks along (schema 2, J-4); absent for every other property.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub path: Option<PathSpec>,
+}
+
+/// A curved motion path: waypoints joined by a smooth curve, walked from the step's start to its
+/// end. The engine bakes it into position keyframes (`cfa4-motion`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PathSpec {
+    /// 2 to [`crate::limits::MAX_PATH_POINTS`] points, `[x, y]` in pixels.
+    pub points: Vec<[f64; 2]>,
+    /// How the speed along the path changes over the step.
+    #[serde(default)]
+    pub ease: PathEase,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PathEase {
+    #[default]
+    Linear,
+    EaseIn,
+    EaseOut,
+    EaseInOut,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -105,6 +164,13 @@ pub enum Property {
     Rotation,
     Opacity,
     Blur,
+    /// The anchor point (schema 2, J-4), in pixels.
+    AnchorX,
+    AnchorY,
+    /// Motion-blur shutter angle in degrees (schema 2, J-4).
+    ShutterAngle,
+    /// A curved path for the position (schema 2, J-4); the step carries `path`, not keys.
+    PositionPath,
 }
 
 impl Property {
@@ -117,7 +183,16 @@ impl Property {
             Property::Rotation => "rotation",
             Property::Opacity => "opacity",
             Property::Blur => "blur",
+            Property::AnchorX => "anchor_x",
+            Property::AnchorY => "anchor_y",
+            Property::ShutterAngle => "shutter_angle",
+            Property::PositionPath => "position_path",
         }
+    }
+
+    /// Whether the property needs schema version 2.
+    pub fn needs_v2(self) -> bool {
+        matches!(self, Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath)
     }
 
     /// Inclusive range of values the property may take.
@@ -127,7 +202,8 @@ impl Property {
             Property::Blur => (0.0, 1000.0),
             Property::ScaleX | Property::ScaleY => (-100.0, 100.0),
             Property::Rotation => (-36_000.0, 36_000.0),
-            Property::PositionX | Property::PositionY => (-100_000.0, 100_000.0),
+            Property::PositionX | Property::PositionY | Property::AnchorX | Property::AnchorY | Property::PositionPath => (-100_000.0, 100_000.0),
+            Property::ShutterAngle => (0.0, 360.0),
         }
     }
 }
@@ -140,6 +216,11 @@ pub struct Key {
     pub value: Value,
     #[serde(default)]
     pub easing: Easing,
+    /// Custom ease (schema 2, J-4): how far the curve's handles reach, `[leaving the previous key,
+    /// arriving at this key]`, each in 0.01..=1 of the segment's length. Only with `ease_in_out`;
+    /// the default handles reach one third.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub influence: Option<[f64; 2]>,
 }
 
 /// A literal number or a reference to a [`Parameter`] resolved when the recipe is applied.
@@ -161,6 +242,21 @@ pub enum Easing {
     EaseInOut,
     /// Keep the previous value until this key, then jump.
     Hold,
+    // Presets of the native editor (schema 2, J-4); each shapes the whole segment arriving at the key.
+    Sine,
+    Expo,
+    Circ,
+    /// Passes the value by about 10 % and settles back (native `Overshoot`).
+    Back,
+    Elastic,
+    Bounce,
+}
+
+impl Easing {
+    /// Whether the easing needs schema version 2.
+    pub fn needs_v2(self) -> bool {
+        matches!(self, Easing::Sine | Easing::Expo | Easing::Circ | Easing::Back | Easing::Elastic | Easing::Bounce)
+    }
 }
 
 /// Where a recipe may come from and under what terms.
@@ -194,4 +290,14 @@ pub enum Origin {
     Imported,
     /// Made by the user.
     UserMade,
+}
+
+impl Origin {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Origin::Own => "own",
+            Origin::Imported => "imported",
+            Origin::UserMade => "user_made",
+        }
+    }
 }

@@ -34,6 +34,8 @@ STATES = {"fut", "vár", "lezárt", "összevonandó", "nincs megadva"}
 ID_FORMAT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ROW = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$")
 PENDING = re.compile(r"^- \[`([^`]+)`\]\(([^)\s]+)\) → `?([^`\s]+)`?\s*$")
+# The first register (plan 1.1) listed pending files without a link; accepted only when reading a base register.
+LEGACY_PENDING = re.compile(r"^- `([^`]+)` → `?([^`\s]+)`?\s*$")
 PROJECTS_HEADING = "## Projektek"
 PENDING_HEADING = "## Összevonandó fájlok"
 
@@ -45,7 +47,7 @@ class Register:
     errors: list[str] = field(default_factory=list)
 
 
-def parse(text: str) -> Register:
+def parse(text: str, *, legacy: bool = False) -> Register:
     reg = Register()
     section = ""
     for number, line in enumerate(text.splitlines(), start=1):
@@ -69,6 +71,10 @@ def parse(text: str) -> Register:
             reg.projects[pid] = state
         elif section == PENDING_HEADING and line.startswith("- "):
             found = PENDING.match(line)
+            old = LEGACY_PENDING.match(line) if legacy and not found else None
+            if old:
+                reg.pending[old.group(1)] = old.group(2)
+                continue
             if not found:
                 reg.errors.append(f"README.md:{number}: expected - [`path`](path) → PROJECT-ID: {line.strip()}")
                 continue
@@ -141,8 +147,12 @@ def check(root: Path, base: Base | None = None) -> list[str]:
         )
 
     if base is not None and base.register is not None:
-        base_reg = parse(base.register)
+        base_reg = parse(base.register, legacy=True)
         for path in sorted(set(reg.pending) - set(base_reg.pending)):
+            # A base project row whose own file moves under a larger project is a regrouping, not new text.
+            stem = path[: -len(".md")] if path.endswith(".md") else ""
+            if stem in base_reg.projects and stem not in reg.projects:
+                continue
             errors.append(f"to be merged: {path} is new on the list; the list only shrinks (R1.14b)")
     return errors
 

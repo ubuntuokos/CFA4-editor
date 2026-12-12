@@ -1,6 +1,6 @@
 # CFA4-EGY-PROJEKT-EGY-TERV-001 – egy projekt, egy terv
 
-**Állapot:** 1.2 – jóváhagyva, tulajdonos, 2026-12-12 (az 1.1-et a tulajdonos 2026-12-11-én jóváhagyta; az 1.2 a 6. pontot és a Változásnaplót adja hozzá, és a 3. pont CI-leírását a megvalósításhoz igazítja)
+**Állapot:** FINAL 1.2 – jóváhagyva, tulajdonos, 2026-12-12 (az 1.1-et a tulajdonos 2026-12-11-én jóváhagyta; az 1.2 a 6. pontot és a Változásnaplót adja hozzá, és a 3. pont CI-leírását a megvalósításhoz igazítja)
 **Tulajdonosi választás:** D3 = (b), 2026-12-11
 **Forrás:** `ubuntuokos/CFA4-editor`, `main` @ 8a8d5a2 (2026-12-11)
 

@@ -5644,6 +5644,7 @@ export.summary	Low	χαμηλή
 	DCP with DCP-o-matic…	DCP με το DCP-o-matic…
 	DCP-o-matic film folder	Φάκελος ταινίας του DCP-o-matic
 	DCP-o-matic status is not known yet.	Η κατάσταση του DCP-o-matic δεν είναι ακόμη γνωστή.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	Το DCP-o-matic φτιάχνει αυτό το DCP στα {dcp} fps, παραλείποντας κάθε δεύτερο καρέ· η μηχανή DCP του CFA4 διατηρεί τα {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Απαιτούμενος χώρος στον δίσκο: περίπου {size} (ενδιάμεσο master και DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Κρυπτογράφηση του DCP (απαιτούνται KDM για την αναπαραγωγή)
 	Film name	Όνομα ταινίας
@@ -5870,3 +5871,19 @@ export.summary	Low	χαμηλή
 	Import EDL as Segments…	Εισαγωγή EDL ως τμημάτων…
 	Import Markers from CSV…	Εισαγωγή δεικτών από CSV…
 	Segments to Subclips	Τμήματα σε υποκλιπ
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Προσαρμογή ρυθμού ομιλίας (0,85–1,15×)
+	Suggest a shorter text	Πρόταση συντομότερου κειμένου
+	Stretch the video	Επιμήκυνση του βίντεο
+	Original timing	Αρχικός συγχρονισμός
+	What the narrator says	Τι λέει ο αφηγητής
+	Add Narration	Προσθήκη αφήγησης
+	Narration	Αφήγηση
+	Fit to Clip	Προσαρμογή στο κλιπ
+	Listen	Ακρόαση
+	Suggested text ({length}), fits. Check it, then Apply.	Προτεινόμενο κείμενο ({length}), χωράει. Ελέγξτε το και μετά Εφαρμογή.
+	Even the shortest suggestion ({length}) is too long.	Ακόμη και η συντομότερη πρόταση ({length}) είναι πολύ μεγάλη.
+	Narration fitted to the clip.	Η αφήγηση προσαρμόστηκε στο κλιπ.
+	Write what the narrator says first	Γράψτε πρώτα τι λέει ο αφηγητής
+	Fit Narration to Clip	Προσαρμογή αφήγησης στο κλιπ
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.

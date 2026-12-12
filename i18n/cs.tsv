@@ -5642,6 +5642,7 @@ export.summary	Low	nízká
 	DCP with DCP-o-matic…	DCP pomocí DCP-o-matic…
 	DCP-o-matic film folder	Složka filmu DCP-o-matic
 	DCP-o-matic status is not known yet.	Stav DCP-o-matic zatím není znám.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic vytvoří tento DCP s {dcp} fps a vynechá každý druhý snímek; vlastní DCP engine CFA4 zachová {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potřebné místo na disku: asi {size} (mezilehlý master a DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Zašifrovat DCP (k přehrání jsou potřeba KDM)
 	Film name	Název filmu
@@ -5868,3 +5869,19 @@ export.summary	Low	nízká
 	Import EDL as Segments…	Importovat EDL jako segmenty…
 	Import Markers from CSV…	Importovat značky z CSV…
 	Segments to Subclips	Segmenty na podklipy
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Upravit tempo řeči (0,85–1,15×)
+	Suggest a shorter text	Navrhnout kratší text
+	Stretch the video	Natáhnout video
+	Original timing	Původní časování
+	What the narrator says	Co říká vypravěč
+	Add Narration	Přidat komentář
+	Narration	Komentář
+	Fit to Clip	Přizpůsobit klipu
+	Listen	Poslechnout
+	Suggested text ({length}), fits. Check it, then Apply.	Navržený text ({length}) se vejde. Zkontrolujte ho a pak Použít.
+	Even the shortest suggestion ({length}) is too long.	I nejkratší návrh ({length}) je příliš dlouhý.
+	Narration fitted to the clip.	Komentář přizpůsoben klipu.
+	Write what the narrator says first	Nejdřív napište, co říká vypravěč
+	Fit Narration to Clip	Přizpůsobit komentář klipu
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP hraje na kinových reproduktorech: DCP-o-matic dostane mix pro reproduktory.

@@ -5649,6 +5649,7 @@
 	DCP with DCP-o-matic…	DCP con DCP-o-matic…
 	DCP-o-matic film folder	Carpeta de película de DCP-o-matic
 	DCP-o-matic status is not known yet.	El estado de DCP-o-matic aún no se conoce.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic crea este DCP a {dcp} fps y descarta uno de cada dos fotogramas; el motor DCP propio de CFA4 mantiene {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Espacio en disco necesario: unos {size} (máster intermedio y DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Cifrar el DCP (se necesitan KDM para reproducirlo)
 	Film name	Nombre de la película
@@ -5875,3 +5876,19 @@
 	Import EDL as Segments…	Importar EDL como segmentos…
 	Import Markers from CSV…	Importar marcadores desde CSV…
 	Segments to Subclips	Segmentos a subclips
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Ajustar el ritmo de habla (0,85–1,15×)
+	Suggest a shorter text	Sugerir un texto más corto
+	Stretch the video	Estirar el vídeo
+	Original timing	Tiempo original
+	What the narrator says	Lo que dice el narrador
+	Add Narration	Añadir narración
+	Narration	Narración
+	Fit to Clip	Ajustar al clip
+	Listen	Escuchar
+	Suggested text ({length}), fits. Check it, then Apply.	Texto sugerido ({length}), cabe. Revísalo y luego Aplicar.
+	Even the shortest suggestion ({length}) is too long.	Incluso la sugerencia más corta ({length}) es demasiado larga.
+	Narration fitted to the clip.	Narración ajustada al clip.
+	Write what the narrator says first	Escribe primero lo que dice el narrador
+	Fit Narration to Clip	Ajustar narración al clip
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP suena en altavoces de cine: DCP-o-matic recibe la mezcla para altavoces.

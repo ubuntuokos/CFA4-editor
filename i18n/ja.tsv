@@ -5651,6 +5651,7 @@
 	DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
 	DCP-o-matic film folder	DCP-o-matic の映画フォルダー
 	DCP-o-matic status is not known yet.	DCP-o-matic の状態はまだ分かっていません。
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic はこの DCP を {dcp} fps で作成し、1 フレームおきに間引きます。CFA4 独自の DCP エンジンは {source} fps を保ちます
 	Disk space needed: about {size} (intermediate master and DCP)	必要なディスク容量: 約 {size}（中間マスターと DCP）
 	Encrypt the DCP (KDMs are needed to play it)	DCP を暗号化する（再生には KDM が必要です）
 	Film name	映画名
@@ -5877,3 +5878,19 @@
 	Import EDL as Segments…	EDLをセグメントとして読み込む…
 	Import Markers from CSV…	CSVからマーカーを読み込む…
 	Segments to Subclips	セグメントをサブクリップに
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	話す速さを調整 (0.85–1.15×)
+	Suggest a shorter text	短いテキストを提案
+	Stretch the video	ビデオを伸縮
+	Original timing	元のタイミング
+	What the narrator says	ナレーターが話す内容
+	Add Narration	ナレーションを追加
+	Narration	ナレーション
+	Fit to Clip	クリップに合わせる
+	Listen	試聴
+	Suggested text ({length}), fits. Check it, then Apply.	提案テキスト ({length}) は収まります。確認してから適用。
+	Even the shortest suggestion ({length}) is too long.	最も短い提案 ({length}) でも長すぎます。
+	Narration fitted to the clip.	ナレーションをクリップに合わせました。
+	Write what the narrator says first	先にナレーターが話す内容を入力してください
+	Fit Narration to Clip	ナレーションをクリップに合わせる
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。

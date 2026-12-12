@@ -1142,6 +1142,11 @@ fn place_items(s: &mut Session, p: &Value, items: &Value) -> Result<Value> {
         let mut placed = Vec::new();
         // "new" adds a track for the first item only; the rest follow it on that track
         let mut base = p.clone();
+        // the list of items is not needed in each placement's parameters; copying it per item made
+        // N items O(N²)
+        if let Some(o) = base.as_object_mut() {
+            o.remove("items");
+        }
         for item in ids {
             let mut one = base.clone();
             if let Some(o) = one.as_object_mut() {
@@ -4114,6 +4119,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::contact_sheet::commands());
     v.extend(crate::recipes::commands());
     v.extend(crate::styles::commands());
+    v.extend(crate::sfx::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::objects::commands());

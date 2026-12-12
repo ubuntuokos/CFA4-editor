@@ -93,6 +93,24 @@ def test_the_to_be_merged_list_only_shrinks(tmp_path: Path) -> None:
     assert len(errors) == 1 and "only shrinks" in errors[0]
 
 
+def test_a_base_register_in_the_first_format_is_read(tmp_path: Path) -> None:
+    files = {"CFA4-B-001-1.0.md": "x"}
+    base_text = HEADER + ROW_B + "\n## Összevonandó fájlok\n\n- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n"
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001-1.0.md"), files)
+    assert CHECK.check(root, CHECK.Base(register=base_text, files=set(files))) == []
+    # The first format stays invalid in the register itself.
+    root = _repo(tmp_path / "new", ROW_B, "- `CFA4-B-001-1.0.md` → `CFA4-B-001`\n", files)
+    assert any("expected" in e for e in CHECK.check(root))
+
+
+def test_a_single_file_project_may_be_regrouped_under_its_project(tmp_path: Path) -> None:
+    files = {"CFA4-B-001-1.0.md": "x", "CFA4-B-001-MG7-TERV.md": "x"}
+    lone = "| `CFA4-B-001-MG7-TERV` | [CFA4-B-001-MG7-TERV.md](CFA4-B-001-MG7-TERV.md) | nincs megadva | – |\n"
+    base_text = HEADER + ROW_B + lone + "\n## Összevonandó fájlok\n\n" + _pending("CFA4-B-001-1.0.md")
+    root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001-1.0.md", "CFA4-B-001-MG7-TERV.md"), files)
+    assert CHECK.check(root, CHECK.Base(register=base_text, files=set(files))) == []
+
+
 def test_a_folder_still_to_be_merged_takes_no_new_text(tmp_path: Path) -> None:
     files = {"CFA4-B-001/regi.md": "x", "CFA4-B-001/uj-validacio.md": "x", "CFA4-B-001/adat.json": "{}"}
     root = _repo(tmp_path, ROW_B, _pending("CFA4-B-001/"), files)
