@@ -50,6 +50,7 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_ENCRYPTION,
     RDD52_METADATA,
     RDD52_MIC,
+    RDD52_TRACKS,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -200,6 +201,7 @@ impl Run<'_> {
             RDD52_ENCRYPTION,
             RDD52_METADATA,
             RDD52_MIC,
+            RDD52_TRACKS,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -458,6 +460,9 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_ENCRYPTION) {
             self.rule(RDD52_ENCRYPTION, crate::rdd52::encryption(cpls));
+        }
+        if self.request.profile.contains(RDD52_TRACKS) {
+            self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
         }
         if self.request.profile.contains(RDD52_METADATA) {
             self.rule(RDD52_METADATA, crate::rdd52::metadata(cpls));
