@@ -87,7 +87,7 @@ fájlok listája bővül.
 | `CFA4-EGY-PROJEKT-EGY-TERV-001` | [CFA4-EGY-PROJEKT-EGY-TERV-001.md](CFA4-EGY-PROJEKT-EGY-TERV-001.md) | fut | 2026-12-12 |
 | `CFA4-ETSI-TS103491-DTS-UHD` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EVENT-FABRIC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-EXCLUSION-REGISTER-001` | [CFA4-EXCLUSION-REGISTER-001.md](CFA4-EXCLUSION-REGISTER-001.md) | nincs megadva | – |
+| `CFA4-EXCLUSION-REGISTER-001` | [CFA4-EXCLUSION-REGISTER-001.md](CFA4-EXCLUSION-REGISTER-001.md) | fut | 2026-12-12 |
 | `CFA4-FEJLESZTESI-ELLENOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-FFMPEG-9.1-001` | [CFA4-FFMPEG-9.1-001.md](CFA4-FFMPEG-9.1-001.md) | összevonandó | – |
 | `CFA4-FFMPEG-BACKEND-R1` | [CFA4-FFMPEG-BACKEND-R1.md](CFA4-FFMPEG-BACKEND-R1.md) | összevonandó | – |
