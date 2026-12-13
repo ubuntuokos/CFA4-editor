@@ -2630,6 +2630,43 @@ def test_export_dash_manifest_switch_only_for_hls(app):
     dlg.deleteLater()
 
 
+def test_export_hls_ladder_and_segment_length_rows(app):
+    """HLS-ABR A4: the renditions and the segment length show for HLS only, are sent once changed
+    (``hlsLadder`` heights, ``hlsSegmentSeconds``), and a rendition taller than the sequence is off."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.sequence = {"settings": {"width": 1280, "height": 720}}
+    boxes = {h: dlg.findChild(QtWidgets.QCheckBox, f"export.video.hlsLadder.{h}") for h in (1080, 720, 480, 360)}
+    spin = dlg.findChild(QtWidgets.QSpinBox, "export.video.hlsSegmentSeconds")
+    assert all(boxes.values()) and spin is dlg.hls_segment and (spin.minimum(), spin.maximum(), spin.value()) == (1, 30, 6)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not dlg.hls_ladder_row.isHidden() and not spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsLadder": [{"height": 720, "bitrateKbps": 3000}, {"height": 360, "bitrateKbps": 800}], "hlsSegmentSeconds": 4})
+    assert [h for h, b in boxes.items() if b.isChecked()] == [720, 360] and spin.value() == 4
+    assert not boxes[1080].isEnabled() and boxes[720].isEnabled(), "no enlarging"
+    boxes[480].setChecked(True)
+    spin.setValue(2)
+    p = dlg.params()
+    assert p["hlsLadder"] == [720, 480, 360] and p["hlsSegmentSeconds"] == 2
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert dlg.hls_ladder_row.isHidden() and spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""
@@ -3084,6 +3121,13 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
         dlg.dvd_menu_chapters.setChecked(False)
         assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # DVD subtitles (CFA4-DVD-MENU-001 chapter 7): only for a DVD-Video folder, off until ticked
+        assert dlg.dvd_subtitles.isEnabled() and not dlg.dvd_subtitle_language.isEnabled()
+        assert dlg.params()["dvdSubtitles"] is False and "dvdSubtitleLanguage" not in dlg.params()
+        dlg.dvd_subtitles.setChecked(True)
+        dlg.dvd_subtitle_language.setText("HU")
+        assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
+        assert dlg.params()["dvdSubtitleLanguage"] == "hu"
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
@@ -3091,6 +3135,7 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
+        assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)
         dlg.audio_codec.setCurrentIndex(dlg.audio_codec.findData("ac3"))

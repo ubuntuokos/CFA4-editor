@@ -4234,6 +4234,17 @@
 	Tiles	Плитки
 	Band Direction	Направление полос
 	Jitter Direction	Направление дрожания
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скачок кадра
+	Jumps per Second	Скачков в секунду
+	Wave Jitter	Волновое дрожание
+	Line Block	Блоки строк
+	Band Height	Высота полосы
+	Analog Noise	Аналоговый шум
+	Digital Stripe	Цифровая полоса
+	Density	Плотность
+	Stripe Height	Высота цифровой полосы
+	Color Intensity	Интенсивность цвета
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Дизеринг
@@ -5195,6 +5206,8 @@
 	DVD menu	Меню DVD
 	Menu title	Название меню
 	Chapter menu	Меню глав
+	DVD subtitles	Субтитры DVD
+	Subtitle language (en)	Язык субтитров (en)
 	System	Система
 	Locations	Расположения
 	External Programs	Внешние программы
@@ -5951,3 +5964,5 @@
 	Import External File	Импортировать внешний файл
 	Import External File…	Импортировать внешний файл…
 	Show origins	Показать источники
+	HLS ABR ladder	Лестница HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Лестница HTTP Live Streaming: H.264 в 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Мбит/с), AAC 160 кбит/с, сегменты по 6 секунд; версии выше разрешения последовательности пропускаются

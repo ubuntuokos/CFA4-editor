@@ -55,6 +55,7 @@ pub const RDD52_ENCRYPTION: &str = "DCP.RDD52.006";
 pub const RDD52_METADATA: &str = "DCP.RDD52.007";
 pub const RDD52_MIC: &str = "DCP.RDD52.008";
 pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
+pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -109,6 +110,11 @@ pub const RULES: &[Rule] = &[
         RDD52_TRACKS,
         "The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)",
         "ISDCF-02",
+    ),
+    r(
+        RDD52_TIMED_TEXT,
+        "Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)",
+        "ISDCF-03",
     ),
     r(REF_ENGINE, "Reference engine messages outside the catalogue rules", "DCP-04"),
 ];

@@ -154,6 +154,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-approval"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-apv"
 version = "0.10.0"
 dependencies = [
@@ -252,6 +261,19 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "rayon",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-cinema-pkg"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "roxmltree",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
  "thiserror",
 ]
 
@@ -414,6 +436,7 @@ dependencies = [
  "cfa4-cfb",
  "cfa4-cfx",
  "cfa4-cineform",
+ "cfa4-cinema-pkg",
  "cfa4-cinepak",
  "cfa4-credits",
  "cfa4-dcp",
@@ -857,6 +880,7 @@ dependencies = [
 name = "cfa4-recipe"
 version = "0.10.0"
 dependencies = [
+ "cfa4-approval",
  "cfa4-time",
  "serde",
  "serde_json",

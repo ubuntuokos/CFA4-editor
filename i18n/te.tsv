@@ -4259,6 +4259,17 @@ export.summary	Low	తక్కువ
 	Tiles	టైల్‌లు
 	Band Direction	పట్టీల దిశ
 	Jitter Direction	కంపనం దిశ
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	స్క్రీన్ జంప్
+	Jumps per Second	సెకనుకు జంప్‌లు
+	Wave Jitter	తరంగ కంపనం
+	Line Block	లైన్ బ్లాక్‌లు
+	Band Height	పట్టీ ఎత్తు
+	Analog Noise	అనలాగ్ శబ్దం
+	Digital Stripe	డిజిటల్ చార
+	Density	సాంద్రత
+	Stripe Height	చార ఎత్తు
+	Color Intensity	రంగు తీవ్రత
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	హాఫ్‌టోన్
 	Dither	డిథర్
@@ -5220,6 +5231,8 @@ export.summary	Low	తక్కువ
 	DVD menu	DVD మెనూ
 	Menu title	మెనూ శీర్షిక
 	Chapter menu	అధ్యాయాల మెనూ
+	DVD subtitles	DVD సబ్‌టైటిల్స్
+	Subtitle language (en)	సబ్‌టైటిల్ భాష (en)
 	System	సిస్టమ్
 	Locations	స్థానాలు
 	External Programs	బాహ్య ప్రోగ్రామ్‌లు
@@ -5972,3 +5985,5 @@ export.summary	Low	తక్కువ
 	Import External File	బాహ్య ఫైల్‌ను దిగుమతి చేయండి
 	Import External File…	బాహ్య ఫైల్‌ను దిగుమతి చేయండి…
 	Show origins	మూలాలను చూపించు
+	HLS ABR ladder	HLS ABR నిచ్చెన
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming నిచ్చెన: H.264 1080p, 720p, 480p మరియు 360p (6, 3, 1.5 మరియు 0.8 Mbps), AAC 160 kbps, 6 సెకన్ల సెగ్మెంట్లు; సీక్వెన్స్ కంటే ఎత్తైన వెర్షన్లు వదిలివేయబడతాయి

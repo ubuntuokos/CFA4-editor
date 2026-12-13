@@ -36,6 +36,7 @@ pub mod hash;
 pub mod inspect;
 pub mod patterns;
 pub mod picture;
+pub mod pink2095;
 pub mod profile;
 pub mod report;
 pub mod run;

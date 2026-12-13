@@ -4256,6 +4256,17 @@ export.summary	Low	nizka
 	Tiles	Ploščice
 	Band Direction	Smer pasov
 	Jitter Direction	Smer tresenja
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok slike
+	Jumps per Second	Skokov na sekundo
+	Wave Jitter	Valovito tresenje
+	Line Block	Bloki vrstic
+	Band Height	Višina pasu
+	Analog Noise	Analogni šum
+	Digital Stripe	Digitalna proga
+	Density	Gostota
+	Stripe Height	Višina proge
+	Color Intensity	Intenzivnost barve
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Polton
 	Dither	Razprševanje
@@ -5219,6 +5230,8 @@ export.summary	Low	nizka
 	DVD menu	Meni DVD
 	Menu title	Naslov menija
 	Chapter menu	Meni poglavij
+	DVD subtitles	Podnapisi DVD
+	Subtitle language (en)	Jezik podnapisov (en)
 	System	Sistem
 	Locations	Lokacije
 	External Programs	Zunanji programi
@@ -5971,3 +5984,5 @@ export.summary	Low	nizka
 	Import External File	Uvozi zunanjo datoteko
 	Import External File…	Uvozi zunanjo datoteko…
 	Show origins	Pokaži izvor
+	HLS ABR ladder	Lestvica HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Lestvica HTTP Live Streaming: H.264 v 1080p, 720p, 480p in 360p (6, 3, 1,5 in 0,8 Mbps), AAC 160 kbps, 6-sekundni segmenti; različice, višje od zaporedja, so izpuščene

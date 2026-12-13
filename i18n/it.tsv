@@ -4253,6 +4253,17 @@
 	Tiles	Fasce
 	Band Direction	Direzione fasce
 	Jitter Direction	Direzione tremolio
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Salto dell’immagine
+	Jumps per Second	Salti al secondo
+	Wave Jitter	Tremolio ondulato
+	Line Block	Blocchi di righe
+	Band Height	Altezza della fascia
+	Analog Noise	Rumore analogico
+	Digital Stripe	Striscia digitale
+	Density	Densità
+	Stripe Height	Altezza della striscia
+	Color Intensity	Intensità del colore
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Retino
 	Dither	Dithering
@@ -5216,6 +5227,8 @@
 	DVD menu	Menu DVD
 	Menu title	Titolo del menu
 	Chapter menu	Menu dei capitoli
+	DVD subtitles	Sottotitoli DVD
+	Subtitle language (en)	Lingua dei sottotitoli (en)
 	System	Sistema
 	Locations	Posizioni
 	External Programs	Programmi esterni
@@ -5968,3 +5981,5 @@
 	Import External File	Importa file esterno
 	Import External File…	Importa file esterno…
 	Show origins	Mostra origini
+	HLS ABR ladder	Scala HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Scala HTTP Live Streaming: H.264 a 1080p, 720p, 480p e 360p (6, 3, 1,5 e 0,8 Mbps), AAC 160 kbps, segmenti da 6 secondi; le versioni più alte della sequenza vengono omesse

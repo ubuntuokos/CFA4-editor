@@ -4256,6 +4256,17 @@ export.summary	Low	žema
 	Tiles	Plytelės
 	Band Direction	Juostų kryptis
 	Jitter Direction	Drebėjimo kryptis
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Vaizdo šuolis
+	Jumps per Second	Šuoliai per sekundę
+	Wave Jitter	Banguotas drebėjimas
+	Line Block	Eilučių blokai
+	Band Height	Juostos aukštis
+	Analog Noise	Analoginis triukšmas
+	Digital Stripe	Skaitmeninė juosta
+	Density	Tankis
+	Stripe Height	Skaitmeninės juostos aukštis
+	Color Intensity	Spalvos intensyvumas
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pustonis
 	Dither	Taškavimas
@@ -5219,6 +5230,8 @@ export.summary	Low	žema
 	DVD menu	DVD meniu
 	Menu title	Meniu pavadinimas
 	Chapter menu	Skyrių meniu
+	DVD subtitles	DVD subtitrai
+	Subtitle language (en)	Subtitrų kalba (en)
 	System	Sistema
 	Locations	Vietos
 	External Programs	Išorinės programos
@@ -5971,3 +5984,5 @@ export.summary	Low	žema
 	Import External File	Importuoti išorinį failą
 	Import External File…	Importuoti išorinį failą…
 	Show origins	Rodyti kilmę
+	HLS ABR ladder	HLS ABR kopėčios
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming kopėčios: H.264 1080p, 720p, 480p ir 360p (6, 3, 1,5 ir 0,8 Mbps), AAC 160 kbps, 6 sekundžių segmentai; už seką aukštesnės versijos praleidžiamos
