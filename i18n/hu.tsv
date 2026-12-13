@@ -6327,3 +6327,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Service name	Szolgáltatás neve
 	Service provider	Szolgáltató
 	Timestamps	Időbélyegek
+	HSL Qualifier	HSL-minősítő
+	Lightness Min	Fényesség alsó határa
+	Lightness Max	Fényesség felső határa
+	Keep Selection	Kijelölés megtartása
+	Remove Selection	Kijelölés eltávolítása
+	Matte View	Matte-nézet
