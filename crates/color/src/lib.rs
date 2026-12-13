@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
 pub mod clf;
+pub mod clf_broadcast;
 pub mod grade;
 pub mod log;
 pub mod lut;

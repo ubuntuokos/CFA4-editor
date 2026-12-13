@@ -948,7 +948,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 799 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 802 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -992,7 +992,7 @@ A többi 799 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (9)
+### Idő (8)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1000,7 +1000,6 @@ A többi 799 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
 | `cfa4-qc` | `inspect.rs` | struct | `TimecodeFacts` |
 | `cfa4-render` | `remix.rs` | struct | `TickPiece` |
-| `cfa4-time` | `hfr.rs` | struct | `HfrTimecode` |
 | `cfa4-time` | `lib.rs` | struct | `FrameRate` |
 | `cfa4-time` | `lib.rs` | struct | `Tick` |
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
