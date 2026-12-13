@@ -5993,3 +5993,7 @@
 	Show origins	Mostrar origens
 	HLS ABR ladder	Escada HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Escada de HTTP Live Streaming: H.264 em 1080p, 720p, 480p e 360p (6, 3, 1,5 e 0,8 Mbps), AAC 160 kbps, segmentos de 6 segundos; versões mais altas que a sequência são omitidas
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Tela para reprodução em tela cheia
+	Warn when free space is below	Avisar quando o espaço livre for menor que
+	When a camera card is inserted	Quando um cartão de câmera for inserido

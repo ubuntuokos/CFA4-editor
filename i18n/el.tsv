@@ -5985,3 +5985,7 @@ export.summary	Low	χαμηλή
 	Show origins	Εμφάνιση προέλευσης
 	HLS ABR ladder	Κλίμακα HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Κλίμακα HTTP Live Streaming: H.264 σε 1080p, 720p, 480p και 360p (6, 3, 1,5 και 0,8 Mbps), AAC 160 kbps, τμήματα 6 δευτερολέπτων· οι αναλύσεις μεγαλύτερες από την ακολουθία παραλείπονται
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Οθόνη αναπαραγωγής σε πλήρη οθόνη
+	Warn when free space is below	Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από
+	When a camera card is inserted	Όταν τοποθετείται κάρτα κάμερας

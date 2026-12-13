@@ -6233,3 +6233,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Stagger	Lépcsőzés
 	HLS ABR ladder	HLS ABR-létra
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming létra: H.264 1080p, 720p, 480p és 360p felbontásban (6, 3, 1,5 és 0,8 Mbps), AAC 160 kbps, 6 másodperces szegmensek; a szekvenciánál magasabb változatok kimaradnak
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Teljes képernyős lejátszás kijelzője
+	Warn when free space is below	Figyelmeztetés, ha a szabad hely kevesebb, mint
+	When a camera card is inserted	Kamerakártya behelyezésekor

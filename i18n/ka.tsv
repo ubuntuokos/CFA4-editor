@@ -5986,3 +5986,7 @@ export.summary	Low	დაბალი
 	Show origins	წარმოშობის ჩვენება
 	HLS ABR ladder	HLS ABR კიბე
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming კიბე: H.264 1080p, 720p, 480p და 360p (6, 3, 1,5 და 0,8 Mbps), AAC 160 kbps, 6-წამიანი სეგმენტები; მიმდევრობაზე მაღალი ვერსიები გამოტოვებულია
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	სრულეკრანიანი დაკვრის ეკრანი
+	Warn when free space is below	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია
+	When a camera card is inserted	კამერის ბარათის ჩადებისას

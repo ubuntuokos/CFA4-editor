@@ -5977,3 +5977,7 @@
 	Show origins	출처 표시
 	HLS ABR ladder	HLS ABR 래더
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 래더: H.264 1080p, 720p, 480p, 360p(6, 3, 1.5, 0.8 Mbps), AAC 160 kbps, 6초 세그먼트. 시퀀스보다 높은 해상도는 제외됩니다
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	전체 화면 재생 디스플레이
+	Warn when free space is below	여유 공간이 다음보다 적으면 경고
+	When a camera card is inserted	카메라 카드를 삽입하면

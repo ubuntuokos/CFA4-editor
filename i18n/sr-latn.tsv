@@ -5985,3 +5985,7 @@ export.summary	Low	nizak
 	Show origins	Prikaži poreklo
 	HLS ABR ladder	HLS ABR lestvica
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming lestvica: H.264 u 1080p, 720p, 480p i 360p (6, 3, 1,5 i 0,8 Mbps), AAC 160 kbps, segmenti od 6 sekundi; verzije više od sekvence se izostavljaju
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Ekran za reprodukciju preko celog ekrana
+	Warn when free space is below	Upozori kada je slobodnog prostora manje od
+	When a camera card is inserted	Kada se ubaci kartica kamere

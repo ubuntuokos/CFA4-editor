@@ -5966,3 +5966,7 @@
 	Show origins	Показать источники
 	HLS ABR ladder	Лестница HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Лестница HTTP Live Streaming: H.264 в 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Мбит/с), AAC 160 кбит/с, сегменты по 6 секунд; версии выше разрешения последовательности пропускаются
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Экран для полноэкранного воспроизведения
+	Warn when free space is below	Предупреждать, когда свободно меньше
+	When a camera card is inserted	При вставке карты камеры

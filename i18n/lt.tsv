@@ -5986,3 +5986,7 @@ export.summary	Low	žema
 	Show origins	Rodyti kilmę
 	HLS ABR ladder	HLS ABR kopėčios
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming kopėčios: H.264 1080p, 720p, 480p ir 360p (6, 3, 1,5 ir 0,8 Mbps), AAC 160 kbps, 6 sekundžių segmentai; už seką aukštesnės versijos praleidžiamos
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Atkūrimo visame ekrane ekranas
+	Warn when free space is below	Įspėti, kai laisvos vietos mažiau nei
+	When a camera card is inserted	Įdėjus kameros kortelę

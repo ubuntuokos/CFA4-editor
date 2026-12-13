@@ -5985,3 +5985,7 @@ export.summary	Low	låg
 	Show origins	Visa ursprung
 	HLS ABR ladder	HLS ABR-stege
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stege: H.264 i 1080p, 720p, 480p och 360p (6, 3, 1,5 och 0,8 Mbps), AAC 160 kbps, segment på 6 sekunder; versioner högre än sekvensen utelämnas
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skärm för uppspelning i helskärm
+	Warn when free space is below	Varna när ledigt utrymme är under
+	When a camera card is inserted	När ett kamerakort sätts i

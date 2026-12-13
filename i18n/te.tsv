@@ -5987,3 +5987,7 @@ export.summary	Low	తక్కువ
 	Show origins	మూలాలను చూపించు
 	HLS ABR ladder	HLS ABR నిచ్చెన
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming నిచ్చెన: H.264 1080p, 720p, 480p మరియు 360p (6, 3, 1.5 మరియు 0.8 Mbps), AAC 160 kbps, 6 సెకన్ల సెగ్మెంట్లు; సీక్వెన్స్ కంటే ఎత్తైన వెర్షన్లు వదిలివేయబడతాయి
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే
+	Warn when free space is below	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు
+	When a camera card is inserted	కెమెరా కార్డ్ చొప్పించినప్పుడు
