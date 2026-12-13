@@ -5981,3 +5981,5 @@ export.summary	Low	niska
 	Import External File	Importuj plik zewnętrzny
 	Import External File…	Importuj plik zewnętrzny…
 	Show origins	Pokaż pochodzenie
+	HLS ABR ladder	Drabinka HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Drabinka HTTP Live Streaming: H.264 w 1080p, 720p, 480p i 360p (6, 3, 1,5 i 0,8 Mb/s), AAC 160 kb/s, segmenty 6-sekundowe; wersje wyższe niż sekwencja są pomijane

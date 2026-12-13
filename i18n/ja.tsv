@@ -5990,3 +5990,5 @@
 	Import External File	外部ファイルを読み込む
 	Import External File…	外部ファイルを読み込む…
 	Show origins	出所を表示
+	HLS ABR ladder	HLS ABR ラダー
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming ラダー：H.264、1080p・720p・480p・360p（6、3、1.5、0.8 Mbps）、AAC 160 kbps、6 秒セグメント。シーケンスより高い解像度は除外されます

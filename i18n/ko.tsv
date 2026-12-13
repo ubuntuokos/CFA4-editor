@@ -5975,3 +5975,5 @@
 	Import External File	외부 파일 가져오기
 	Import External File…	외부 파일 가져오기…
 	Show origins	출처 표시
+	HLS ABR ladder	HLS ABR 래더
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 래더: H.264 1080p, 720p, 480p, 360p(6, 3, 1.5, 0.8 Mbps), AAC 160 kbps, 6초 세그먼트. 시퀀스보다 높은 해상도는 제외됩니다

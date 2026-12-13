@@ -5988,3 +5988,5 @@
 	Import External File	Importar archivo externo
 	Import External File…	Importar archivo externo…
 	Show origins	Mostrar orígenes
+	HLS ABR ladder	Escalera HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Escalera de HTTP Live Streaming: H.264 a 1080p, 720p, 480p y 360p (6, 3, 1,5 y 0,8 Mbps), AAC 160 kbps, segmentos de 6 segundos; se omiten las versiones más altas que la secuencia

@@ -5984,3 +5984,5 @@ export.summary	Low	ниско
 	Import External File	Импортиране на външен файл
 	Import External File…	Импортиране на външен файл…
 	Show origins	Показване на произхода
+	HLS ABR ladder	HLS ABR стълба
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming стълба: H.264 при 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Mbps), AAC 160 kbps, 6-секундни сегменти; версиите с по-голяма височина от секвенцията се пропускат

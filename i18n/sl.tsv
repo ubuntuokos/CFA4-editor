@@ -5984,3 +5984,5 @@ export.summary	Low	nizka
 	Import External File	Uvozi zunanjo datoteko
 	Import External File…	Uvozi zunanjo datoteko…
 	Show origins	Pokaži izvor
+	HLS ABR ladder	Lestvica HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Lestvica HTTP Live Streaming: H.264 v 1080p, 720p, 480p in 360p (6, 3, 1,5 in 0,8 Mbps), AAC 160 kbps, 6-sekundni segmenti; različice, višje od zaporedja, so izpuščene

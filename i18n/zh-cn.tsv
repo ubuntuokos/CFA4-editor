@@ -5979,3 +5979,5 @@
 	Import External File	导入外部文件
 	Import External File…	导入外部文件…
 	Show origins	显示来源
+	HLS ABR ladder	HLS ABR 阶梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 阶梯：H.264，1080p、720p、480p 和 360p（6、3、1.5 和 0.8 Mbps），AAC 160 kbps，6 秒分段；高于序列分辨率的档位将被省略
