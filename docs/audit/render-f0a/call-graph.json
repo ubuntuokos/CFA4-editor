@@ -2588,6 +2588,13 @@
   {
    "class": "other",
    "crate": "cfa4-cli",
+   "kind": "enum",
+   "module": "ff_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
    "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
@@ -6539,6 +6546,20 @@
    "kind": "struct",
    "module": "expect.rs",
    "name": "Expectation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "FlashRun"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "FlashTracker"
   },
   {
    "class": "other",
@@ -14916,7 +14937,17 @@
   },
   {
    "from": "cfa4-qc/inspect.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/inspect.rs",
    "item": "MediaInfo",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/inspect.rs",
+   "item": "MediaSource",
    "to": "cfa4-media"
   },
   {
