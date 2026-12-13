@@ -47,7 +47,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "masks.set",
             "Change Mask",
-            r#"{"clip":id?,"effect":index|id?,"mask":n?,"name":str?,"inverted":bool?,"mode":"none|add|subtract|intersect|lighten|darken|difference"?,"trackMethod":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation"?,"feather":px?,"opacity":pct?,"expansion":px?,"path":path?,"time":ticks?,"merge":key?}"#,
+            r#"{"clip":id?,"effect":index|id?,"mask":n?,"name":str?,"inverted":bool?,"mode":"none|add|subtract|intersect|lighten|darken|difference"?,"trackMethod":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation|template"?,"feather":px?,"opacity":pct?,"expansion":px?,"path":path?,"time":ticks?,"merge":key?}"#,
             set,
         ),
         spec(
@@ -62,7 +62,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "masks.track",
             "Track Selected Mask",
-            r#"{"clip":id?,"effect":index|id?,"mask":n?,"direction":"forward"|"backward"?,"frames":n?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation"?,"patience":frames?,"wait":bool?}"#,
+            r#"{"clip":id?,"effect":index|id?,"mask":n?,"direction":"forward"|"backward"?,"frames":n?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation|template"?,"patience":frames?,"wait":bool?}"#,
             track,
         ),
         spec("masks.toggleVertexSmooth", "Convert Mask Vertex", r#"{"clip":id?,"effect":index|id?,"mask":n?,"vertex":n}"#, toggle_smooth),
@@ -311,7 +311,7 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
         None => None,
     };
     let tracker = match str_p(p, "tracker") {
-        Some(t) => Some(Tracker::from_name(t).ok_or_else(|| bad("masks.set", format!("unknown tracker `{t}`: points or correlation")))?),
+        Some(t) => Some(Tracker::from_name(t).ok_or_else(|| bad("masks.set", format!("unknown tracker `{t}`: points, correlation or template")))?),
         None => None,
     };
     let name = str_p(p, "name").map(str::to_string);
@@ -689,7 +689,7 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
     // frames the object may stay hidden before tracking ends (correlation tracker only)
     let patience = u64_p(p, "patience").map_or(0, |n| n.min(cfa4_render::cftrack::MAX_PATIENCE as u64) as usize);
     let tracker = match str_p(p, "tracker") {
-        Some(t) => Tracker::from_name(t).ok_or_else(|| bad("masks.track", format!("unknown tracker `{t}`: points or correlation")))?,
+        Some(t) => Tracker::from_name(t).ok_or_else(|| bad("masks.track", format!("unknown tracker `{t}`: points, correlation or template")))?,
         None => mask.tracker,
     };
     let backward = match str_p(p, "direction").unwrap_or("forward") {
@@ -720,7 +720,11 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
         "Track {} ({}{})",
         mask.name,
         if backward { "backward" } else { "forward" },
-        if tracker == Tracker::Correlation { ", correlation" } else { "" }
+        match tracker {
+            Tracker::Points => "",
+            Tracker::Correlation => ", correlation",
+            Tracker::Template => ", template",
+        }
     );
     let job = crate::Job { id, label: label.clone(), progress: Default::default(), result: Default::default() };
     job.progress.total.store(steps as u64, std::sync::atomic::Ordering::Relaxed);
@@ -745,18 +749,17 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
                 lock(&out).push((mt0, path.clone()));
                 // The correlation tracker keeps a model across frames; it estimates position and,
                 // for Position, Scale & Rotation, scale (never rotation).
-                let mut corr = if tracker == Tracker::Correlation {
-                    let region: Vec<Vec2> = path.flatten(0.5).into_iter().map(|q| q * k_prev).collect();
-                    match cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation) {
-                        Some(c) => Some(cfa4_render::cftrack::Follower::new(c, patience)),
-                        None => {
-                            err = Some("can't track: the mask is empty or outside the picture".into());
-                            None
-                        }
-                    }
-                } else {
-                    None
+                let region: Vec<Vec2> = path.flatten(0.5).into_iter().map(|q| q * k_prev).collect();
+                let mut corr = match tracker {
+                    Tracker::Points => None,
+                    Tracker::Correlation => cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation)
+                        .map(|c| cfa4_render::cftrack::Seeker::correlation(c, patience)),
+                    // template matching follows position only
+                    Tracker::Template => cfa4_render::template::TemplateTracker::new(prev.base(), &region).map(cfa4_render::cftrack::Seeker::template),
                 };
+                if corr.is_none() && tracker != Tracker::Points {
+                    err = Some("can't track: the mask is empty, flat or outside the picture".into());
+                }
                 let steps = if err.is_some() { 0 } else { steps };
                 for step in 1..=steps {
                     if prog.cancel.load(Ordering::Relaxed) {
@@ -781,8 +784,8 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
                                 continue;
                             }
                             cfa4_render::cftrack::Follow::Lost => {
-                                err = Some(if patience > 0 {
-                                    format!("lost track after {} frame(s): the object did not come back within {patience} frame(s)", step - 1)
+                                err = Some(if c.patience() > 0 {
+                                    format!("lost track after {} frame(s): the object did not come back within {} frame(s)", step - 1, c.patience())
                                 } else {
                                     format!("lost track after {} frame(s): the object is hidden or left the picture", step - 1)
                                 });
@@ -847,16 +850,16 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// What the correlation follower met on the way, for the job status (empty when nothing notable).
-pub(crate) fn follow_summary(f: &cfa4_render::cftrack::Follower) -> String {
+pub(crate) fn follow_summary(f: &cfa4_render::cftrack::Seeker) -> String {
     let mut parts = Vec::new();
-    if f.recovered > 0 {
-        parts.push(format!("found again {}×", f.recovered));
+    if f.recovered() > 0 {
+        parts.push(format!("found again {}×", f.recovered()));
     }
-    if f.drifting > 0 {
-        parts.push(format!("{} frame(s) look unlike the start, check them", f.drifting));
+    if f.drifting() > 0 {
+        parts.push(format!("{} frame(s) look unlike the start, check them", f.drifting()));
     }
-    if f.weakest.is_finite() {
-        parts.push(format!("weakest confidence {:.0}", f.weakest));
+    if f.weakest().is_finite() {
+        parts.push(format!("weakest confidence {:.0}", f.weakest()));
     }
     if parts.is_empty() { String::new() } else { format!(" · {}", parts.join(", ")) }
 }
