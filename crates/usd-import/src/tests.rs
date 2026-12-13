@@ -201,10 +201,10 @@ fn real_worker_survives_hostile_files() {
         };
         for name in ["s.usdc", "s.usdz"] {
             let f = d.join(name);
-            if probe.write_selftest(&f).is_ok() {
-                if let Ok(b) = fs::read(&f) {
-                    seeds.push((name, b));
-                }
+            if probe.write_selftest(&f).is_ok()
+                && let Ok(b) = fs::read(&f)
+            {
+                seeds.push((name, b));
             }
         }
     }
