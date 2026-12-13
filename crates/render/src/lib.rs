@@ -892,6 +892,8 @@ mod par_tests;
 #[cfg(test)]
 mod difference_tests;
 #[cfg(test)]
+mod hsl_qualifier_tests;
+#[cfg(test)]
 mod inner_outer_tests;
 #[cfg(test)]
 mod key_measure_tests;

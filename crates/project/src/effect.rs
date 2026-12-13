@@ -283,6 +283,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "spill_suppress",
+    "hsl_qualifier",
     "difference_matte",
     "inner_outer_matte",
     "translucent_key",
@@ -914,6 +915,20 @@ fn build_effects() -> Vec<EffectDef> {
                 f("detail", "Refine Detail", 50.0, 0.0, 100.0, "%"),
                 f("contrast", "Edge Contrast", 0.0, 0.0, 100.0, "%"),
                 ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
+        video(
+            "hsl_qualifier",
+            "HSL Qualifier",
+            KEYING,
+            vec![
+                f("hue", "Hue", 120.0, 0.0, 360.0, "°"),
+                f("hue_range", "Hue Range", 60.0, 1.0, 360.0, "°"),
+                f("sat_min", "Saturation Min", 20.0, 0.0, 100.0, "%"),
+                f("luma_min", "Lightness Min", 0.0, 0.0, 100.0, "%"),
+                f("luma_max", "Lightness Max", 100.0, 0.0, 100.0, "%"),
+                f("soft", "Softness", 30.0, 0.0, 100.0, "%"),
+                ch("mode", "Output", &["Keep Selection", "Remove Selection", "Matte View"], 0),
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),
