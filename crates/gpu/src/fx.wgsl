@@ -41,6 +41,8 @@ const OP_CHANNEL_MIX: u32 = 16u;
 const OP_COLOR_REPLACE: u32 = 17u;
 const OP_ALPHA_ADJUST: u32 = 18u;
 const OP_VIGNETTE: u32 = 19u;
+const OP_QUICK_GLITCH: u32 = 67u;
+const OP_KALEIDOSCOPE: u32 = 68u;
 const OP_BOX: u32 = 20u;
 const OP_DIRECTIONAL: u32 = 22u;
 const OP_UNSHARP: u32 = 23u;
@@ -1450,6 +1452,38 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             let q = sample_clamped(uu, vv);
             let o = ld(p);
             return q + (o - q) * u.p0.z;
+        }
+        case OP_QUICK_GLITCH: {
+            // `quick_fx::quick_glitch`: wrapped band shift, red/blue split, scan lines
+            let maxs = i32(u.i1.z);
+            let cs = bitcast<i32>(u.i1.w);
+            var st = glitch_state(u.i1.x, u32(p.y) / max(u.i1.y, 1u));
+            var shift = 0;
+            if glitch_f(&st) < u.p0.x && maxs > 0 {
+                shift = glitch_range(&st, -maxs, maxs);
+            }
+            let sx = p.x - shift;
+            let g = ld(vec2(rem_euclid_i(sx, s.x), p.y));
+            let r = ld(vec2(rem_euclid_i(sx + cs, s.x), p.y));
+            let b = ld(vec2(rem_euclid_i(sx - cs, s.x), p.y));
+            var dim = 1.0;
+            if u.p0.y != 0.0 && (p.y % 2) == 1 {
+                dim = 0.5;
+            }
+            return vec4(r.r * dim, g.g * dim, b.b * dim, g.a);
+        }
+        case OP_KALEIDOSCOPE: {
+            // `quick_fx::kaleidoscope`
+            let c = u.p0.xy;
+            let seg = u.p0.z;
+            let rot = u.p0.w;
+            let rx = pc.x - c.x;
+            let ry = pc.y - c.y;
+            let r = sqrt(rx * rx + ry * ry) * u.p1.x;
+            let th = atan2(ry, rx) - rot;
+            let m = th - seg * floor(th / seg);
+            let a = abs(m - seg * 0.5) + rot;
+            return sample_clamped(c.x + r * cos(a), c.y + r * sin(a));
         }
         case OP_HALFTONE: {
             let o = ld(p);

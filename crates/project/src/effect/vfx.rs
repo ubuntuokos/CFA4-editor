@@ -775,6 +775,30 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 seed(),
             ],
         ),
+        // CFA4-SHADERS-001 H4: one-knob Glitch (glitch-this idea) and Kaleidoscope as an effect
+        video(
+            "quick_glitch",
+            "Quick Glitch",
+            GLITCH,
+            vec![
+                pct("amount", "Glitch Amount", 30.0),
+                pct("channel", "Channel Shift", 30.0),
+                b("scanlines", "Scan Lines", false),
+                fs("rate", "Changes per Second", 10.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
+        video(
+            "kaleidoscope_mirror",
+            "Kaleidoscope Mirror",
+            DISTORT,
+            vec![
+                fs("segments", "Segments", 6.0, (2.0, 32.0), (2.0, 32.0), "", 0),
+                ang("rotation", "Rotation", 0.0),
+                pt("center", "Center", f64::NAN, f64::NAN),
+                fs("zoom", "Zoom", 100.0, (25.0, 1000.0), (25.0, 400.0), "%", 0),
+            ],
+        ),
         video(
             "databend",
             "Databend",

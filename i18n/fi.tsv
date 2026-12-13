@@ -4882,6 +4882,11 @@ export.summary	Low	matala
 	Encode Resolution	Koodaustarkkuus
 	Half	Puolikas
 	Quarter	Neljännes
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Pikahäiriö
+	Kaleidoscope Mirror	Kaleidoskooppipeili
+	Glitch Amount	Häiriön määrä
+	Channel Shift	Kanavasiirto
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-kukinta
 	Start Time (seconds)	Aloitusaika (sekuntia)

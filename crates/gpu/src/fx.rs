@@ -41,6 +41,8 @@ const OP_CHANNEL_MIX: u32 = 16;
 const OP_COLOR_REPLACE: u32 = 17;
 const OP_ALPHA_ADJUST: u32 = 18;
 const OP_VIGNETTE: u32 = 19;
+const OP_QUICK_GLITCH: u32 = 67;
+const OP_KALEIDOSCOPE: u32 = 68;
 const OP_BOX: u32 = 20;
 const OP_DIRECTIONAL: u32 = 22;
 const OP_UNSHARP: u32 = 23;
@@ -424,6 +426,12 @@ fn steps(op: &FxOp) -> Vec<Step> {
         }
         FxOp::Mirror { cx, cy, nx, ny } => out.push(step(OP_MIRROR, [0; 4], &[*cx, *cy, *nx, *ny])),
         FxOp::Offset { dx, dy, blend } => out.push(step(OP_OFFSET, [0; 4], &[*dx, *dy, *blend])),
+        FxOp::QuickGlitch { base, bh, prob, maxs, cs, scan } => {
+            if (*prob > 0.0 && *maxs > 0) || *cs != 0 || *scan {
+                out.push(step(OP_QUICK_GLITCH, [*base, (*bh).max(1), (*maxs).max(0) as u32, *cs as u32], &[*prob, f32::from(u8::from(*scan))]));
+            }
+        }
+        FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => out.push(step(OP_KALEIDOSCOPE, [0; 4], &[c[0], c[1], *seg, *rot, *inv_zoom])),
         FxOp::AscCdl { slope: s, offset: o, power: p, sat } => {
             out.push(step(OP_ASC_CDL, [0; 4], &[s[0], s[1], s[2], *sat, o[0], o[1], o[2], 0.0, p[0], p[1], p[2]]));
         }

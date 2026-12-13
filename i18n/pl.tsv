@@ -4880,6 +4880,11 @@ export.summary	Low	niska
 	Encode Resolution	Rozdzielczość kodowania
 	Half	Połowa
 	Quarter	Ćwiartka
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Szybki glitch
+	Kaleidoscope Mirror	Lustro kalejdoskopu
+	Glitch Amount	Siła glitcha
+	Channel Shift	Przesunięcie kanałów
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Rozkwit datamosh
 	Start Time (seconds)	Czas rozpoczęcia (sekundy)

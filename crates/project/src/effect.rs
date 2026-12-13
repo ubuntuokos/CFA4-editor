@@ -308,6 +308,8 @@ pub const CFA4_OWN: &[&str] = &[
     "digital_stripe",
     "datamosh_bloom",
     "rack_focus",
+    "quick_glitch",
+    "kaleidoscope_mirror",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];

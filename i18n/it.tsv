@@ -4880,6 +4880,11 @@
 	Encode Resolution	Risoluzione di codifica
 	Half	Metà
 	Quarter	Un quarto
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch rapido
+	Kaleidoscope Mirror	Specchio caleidoscopio
+	Glitch Amount	Intensità glitch
+	Channel Shift	Spostamento canali
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Fioritura datamosh
 	Start Time (seconds)	Tempo di inizio (secondi)

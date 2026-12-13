@@ -4889,6 +4889,11 @@
 	Encode Resolution	エンコード解像度
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	クイックグリッチ
+	Kaleidoscope Mirror	万華鏡ミラー
+	Glitch Amount	グリッチ量
+	Channel Shift	チャンネルずらし
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	データモッシュブルーム
 	Start Time (seconds)	開始時間 (秒)
