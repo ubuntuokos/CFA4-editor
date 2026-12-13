@@ -352,8 +352,8 @@ fn parse_lut3d(n: Node<'_, '_>, out_max: f32) -> Result<ClfOp, String> {
 fn parse_matrix(n: Node<'_, '_>, out_max: f32) -> Result<ClfOp, String> {
     let (dim, v) = array(n, true)?;
     let (cols, has_offset) = match dim.as_slice() {
-        [3, 3, 3] => (3, false),
-        [3, 4, 3] => (4, true),
+        [3, 3, 3] | [3, 3] => (3, false),
+        [3, 4, 3] | [3, 4] => (4, true),
         _ => return Err(format!("Matrix: bad Array dim {dim:?}")),
     };
     let mut m = [[0.0f32; 3]; 3];
@@ -519,6 +519,11 @@ impl Clf {
             match t {
                 "Description" => clf.descriptions.push(text_of(c).trim().into()),
                 "InputDescriptor" | "OutputDescriptor" | "Info" => {}
+                "Id" => {
+                    if clf.id.is_empty() {
+                        clf.id = text_of(c).trim().into();
+                    }
+                }
                 "LUT1D" | "LUT3D" | "Matrix" | "Range" | "Exponent" | "Log" | "ASC_CDL" => {
                     if clf.nodes.len() >= MAX_NODES {
                         return Err(format!("CLF: more than {MAX_NODES} process nodes"));

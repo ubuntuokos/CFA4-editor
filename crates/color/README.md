@@ -169,3 +169,20 @@ an exact [`Lut`]; any other chain is sampled into a 33³ cube (lossy). `Lut::to_
 file (a `Range` node for a non-unit domain, `LUT1D` for the shaper, `LUT3D` with tetrahedral interpolation).
 Limits: 129³ cubes, 65 536-entry tables, 64 nodes, 128 MiB of XML, no DTDs. Written from the public
 Academy CLF specification; no SMPTE text, schema or sample file is in the repository.
+
+## CLF broadcast profiles (`clf_broadcast`)
+
+`clf_broadcast::check` validates a CLF against the three ST 2136-10 broadcast profiles
+(`Live_Broadcast_LUT33`, `Live_Broadcast_LUT65`, `Live_Broadcast_Advanced`) and names every rule it
+breaks (CFA4-SMPTE-GAP-002 SG-02): the ProcessList header, the required `Info` elements, the node
+chain of the declared profile (order, 32f depths, LUT3D size and `tetrahedral`, the two `Range`
+nodes with their scaling values, no half-domain tables), decimal precision and language
+attributes. `process_10bit` runs a profile chain the way the real-time hardware does on 10-bit
+R'G'B' codes (Range nodes skipped at a narrow-range end, `OutputVideoSignalClipping` applied).
+It is a check only: there is no profile export until the standard is published.
+
+Not checked: that a symbol is in the ST 2123 labels register (only its family prefix), blue-fastest
+order and "Type III" contents of a LUT3D, UUID uniqueness. The rules were written from the
+2026-03-31 committee draft (copyrighted, not in this repository); the draft's example files are an
+oracle run locally: `CFA4_CLF_BROADCAST_DIR=/path/to/elements cargo test -p cfa4-color --test clf_broadcast`
+(all three examples conform).
