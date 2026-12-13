@@ -5970,3 +5970,13 @@ export.summary	Low	låg
 	Import External File	Importera extern fil
 	Import External File…	Importera extern fil…
 	Show origins	Visa ursprung
+	No sound folder	Ingen ljudmapp
+	Search sounds	Sök ljud
+	Place at playhead	Placera vid uppspelningshuvudet
+	{n} sounds loaded.	{n} ljud lästes in.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ljud avvisades (första: {id}: {reason}).
+	{n} sounds	{n} ljud
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Källa: {source}
+	Credit: {credit}	Erkännande: {credit}
+	Sound Effects	Ljudeffekter

@@ -5967,3 +5967,13 @@ export.summary	Low	低
 	Import External File	匯入外部檔案
 	Import External File…	匯入外部檔案…
 	Show origins	顯示來源
+	No sound folder	沒有聲音資料夾
+	Search sounds	搜尋聲音
+	Place at playhead	放置到播放頭
+	{n} sounds loaded.	已載入 {n} 個聲音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒絕 {n} 個聲音（第一個：{id}：{reason}）。
+	{n} sounds	{n} 個聲音
+	Licence: {spdx}	授權：{spdx}
+	Source: {source}	來源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效

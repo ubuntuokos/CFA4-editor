@@ -5970,3 +5970,13 @@ export.summary	Low	matala
 	Import External File	Tuo ulkoinen tiedosto
 	Import External File…	Tuo ulkoinen tiedosto…
 	Show origins	Näytä alkuperä
+	No sound folder	Ei äänikansiota
+	Search sounds	Hae ääniä
+	Place at playhead	Aseta toistopäähän
+	{n} sounds loaded.	{n} ääntä ladattu.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ääntä hylättiin (ensimmäinen: {id}: {reason}).
+	{n} sounds	{n} ääntä
+	Licence: {spdx}	Lisenssi: {spdx}
+	Source: {source}	Lähde: {source}
+	Credit: {credit}	Tekijän maininta: {credit}
+	Sound Effects	Äänitehosteet

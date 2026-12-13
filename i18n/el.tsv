@@ -5970,3 +5970,13 @@ export.summary	Low	χαμηλή
 	Import External File	Εισαγωγή εξωτερικού αρχείου
 	Import External File…	Εισαγωγή εξωτερικού αρχείου…
 	Show origins	Εμφάνιση προέλευσης
+	No sound folder	Δεν υπάρχει φάκελος ήχων
+	Search sounds	Αναζήτηση ήχων
+	Place at playhead	Τοποθέτηση στην κεφαλή αναπαραγωγής
+	{n} sounds loaded.	Φορτώθηκαν {n} ήχοι.
+	{n} sounds were refused (first: {id}: {reason}).	Απορρίφθηκαν {n} ήχοι (πρώτος: {id}: {reason}).
+	{n} sounds	{n} ήχοι
+	Licence: {spdx}	Άδεια: {spdx}
+	Source: {source}	Πηγή: {source}
+	Credit: {credit}	Απόδοση: {credit}
+	Sound Effects	Ηχητικά εφέ

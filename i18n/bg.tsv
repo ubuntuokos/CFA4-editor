@@ -5971,3 +5971,13 @@ export.summary	Low	ниско
 	Import External File	Импортиране на външен файл
 	Import External File…	Импортиране на външен файл…
 	Show origins	Показване на произхода
+	No sound folder	Няма папка със звуци
+	Search sounds	Търсене на звуци
+	Place at playhead	Постави на курсора
+	{n} sounds loaded.	Заредени звуци: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отхвърлени звуци: {n} (първият: {id}: {reason}).
+	{n} sounds	Звуци: {n}
+	Licence: {spdx}	Лиценз: {spdx}
+	Source: {source}	Източник: {source}
+	Credit: {credit}	Авторство: {credit}
+	Sound Effects	Звукови ефекти

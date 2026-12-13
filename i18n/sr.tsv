@@ -5968,3 +5968,13 @@ export.summary	Low	низак
 	Import External File	Увези спољну датотеку
 	Import External File…	Увези спољну датотеку…
 	Show origins	Прикажи порекло
+	No sound folder	Нема фасцикле са звуцима
+	Search sounds	Тражи звукове
+	Place at playhead	Постави на главу репродукције
+	{n} sounds loaded.	Учитано звукова: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Одбијено звукова: {n} (први: {id}: {reason}).
+	{n} sounds	Звукова: {n}
+	Licence: {spdx}	Лиценца: {spdx}
+	Source: {source}	Извор: {source}
+	Credit: {credit}	Навођење аутора: {credit}
+	Sound Effects	Звучни ефекти

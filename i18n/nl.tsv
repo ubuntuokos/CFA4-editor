@@ -5968,3 +5968,13 @@ export.summary	Low	laag
 	Import External File	Extern bestand importeren
 	Import External File…	Extern bestand importeren…
 	Show origins	Herkomst tonen
+	No sound folder	Geen geluidenmap
+	Search sounds	Geluiden zoeken
+	Place at playhead	Op de afspeelkop plaatsen
+	{n} sounds loaded.	{n} geluiden geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} geluiden geweigerd (eerste: {id}: {reason}).
+	{n} sounds	{n} geluiden
+	Licence: {spdx}	Licentie: {spdx}
+	Source: {source}	Bron: {source}
+	Credit: {credit}	Naamsvermelding: {credit}
+	Sound Effects	Geluidseffecten

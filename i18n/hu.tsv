@@ -5316,6 +5316,16 @@ export.summary	Low	alacsony
 	Approved	Jóváhagyva
 	Nothing to preview	Nincs mit előnézni
 	No recipe folder	Nincs recept-mappa
+	No sound folder	Nincs hangmappa
+	Search sounds	Hangok keresése
+	Place at playhead	Lerakás a lejátszófejhez
+	{n} sounds loaded.	{n} hang betöltve.
+	{n} sounds were refused (first: {id}: {reason}).	{n} hangot elutasított a program (az első: {id}: {reason}).
+	{n} sounds	{n} hang
+	Licence: {spdx}	Licenc: {spdx}
+	Source: {source}	Forrás: {source}
+	Credit: {credit}	Jóváírás: {credit}
+	Sound Effects	Hanghatások
 	Open folder…	Mappa megnyitása…
 	Search recipes	Receptek keresése
 	Apply to selected clips	Alkalmazás a kijelölt klipekre

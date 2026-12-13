@@ -5973,3 +5973,13 @@
 	Import External File	Importer un fichier externe
 	Import External File…	Importer un fichier externe…
 	Show origins	Afficher les origines
+	No sound folder	Aucun dossier de sons
+	Search sounds	Rechercher des sons
+	Place at playhead	Placer sur la tête de lecture
+	{n} sounds loaded.	{n} sons chargés.
+	{n} sounds were refused (first: {id}: {reason}).	{n} sons ont été refusés (premier : {id} : {reason}).
+	{n} sounds	{n} sons
+	Licence: {spdx}	Licence : {spdx}
+	Source: {source}	Source : {source}
+	Credit: {credit}	Crédit : {credit}
+	Sound Effects	Effets sonores

@@ -5970,3 +5970,13 @@ export.summary	Low	madal
 	Import External File	Impordi väline fail
 	Import External File…	Impordi väline fail…
 	Show origins	Näita päritolu
+	No sound folder	Helikaust puudub
+	Search sounds	Otsi helisid
+	Place at playhead	Aseta esitusmärgile
+	{n} sounds loaded.	Helisid laaditud: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Helisid lükati tagasi: {n} (esimene: {id}: {reason}).
+	{n} sounds	Helisid: {n}
+	Licence: {spdx}	Litsents: {spdx}
+	Source: {source}	Allikas: {source}
+	Credit: {credit}	Viide autorile: {credit}
+	Sound Effects	Heliefektid

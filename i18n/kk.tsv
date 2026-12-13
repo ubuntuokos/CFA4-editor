@@ -5970,3 +5970,13 @@ export.summary	Low	төмен
 	Import External File	Сыртқы файлды импорттау
 	Import External File…	Сыртқы файлды импорттау…
 	Show origins	Шығу тегін көрсету
+	No sound folder	Дыбыс қалтасы жоқ
+	Search sounds	Дыбыстарды іздеу
+	Place at playhead	Ойнату басына орналастыру
+	{n} sounds loaded.	{n} дыбыс жүктелді.
+	{n} sounds were refused (first: {id}: {reason}).	{n} дыбыс қабылданбады (біріншісі: {id}: {reason}).
+	{n} sounds	{n} дыбыс
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Көзі: {source}
+	Credit: {credit}	Авторлық көрсету: {credit}
+	Sound Effects	Дыбыстық эффекттер

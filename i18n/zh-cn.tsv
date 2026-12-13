@@ -5966,3 +5966,13 @@
 	Import External File	导入外部文件
 	Import External File…	导入外部文件…
 	Show origins	显示来源
+	No sound folder	没有声音文件夹
+	Search sounds	搜索声音
+	Place at playhead	放置到播放头
+	{n} sounds loaded.	已加载 {n} 个声音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒绝 {n} 个声音（第一个：{id}：{reason}）。
+	{n} sounds	{n} 个声音
+	Licence: {spdx}	许可证：{spdx}
+	Source: {source}	来源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效

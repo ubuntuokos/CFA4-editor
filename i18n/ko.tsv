@@ -5962,3 +5962,13 @@
 	Import External File	외부 파일 가져오기
 	Import External File…	외부 파일 가져오기…
 	Show origins	출처 표시
+	No sound folder	소리 폴더 없음
+	Search sounds	소리 검색
+	Place at playhead	재생 헤드에 배치
+	{n} sounds loaded.	소리 {n}개를 불러왔습니다.
+	{n} sounds were refused (first: {id}: {reason}).	소리 {n}개가 거부되었습니다(첫 번째: {id}: {reason}).
+	{n} sounds	소리 {n}개
+	Licence: {spdx}	라이선스: {spdx}
+	Source: {source}	출처: {source}
+	Credit: {credit}	크레딧: {credit}
+	Sound Effects	사운드 효과

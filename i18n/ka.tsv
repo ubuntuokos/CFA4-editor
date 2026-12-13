@@ -5971,3 +5971,13 @@ export.summary	Low	დაბალი
 	Import External File	გარე ფაილის იმპორტი
 	Import External File…	გარე ფაილის იმპორტი…
 	Show origins	წარმოშობის ჩვენება
+	No sound folder	ხმების საქაღალდე არ არის
+	Search sounds	ხმების ძებნა
+	Place at playhead	განთავსება დაკვრის თავაკზე
+	{n} sounds loaded.	ჩაიტვირთა {n} ხმა.
+	{n} sounds were refused (first: {id}: {reason}).	უარყოფილია {n} ხმა (პირველი: {id}: {reason}).
+	{n} sounds	{n} ხმა
+	Licence: {spdx}	ლიცენზია: {spdx}
+	Source: {source}	წყარო: {source}
+	Credit: {credit}	ავტორობა: {credit}
+	Sound Effects	ხმოვანი ეფექტები

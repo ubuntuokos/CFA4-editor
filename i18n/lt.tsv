@@ -5971,3 +5971,13 @@ export.summary	Low	žema
 	Import External File	Importuoti išorinį failą
 	Import External File…	Importuoti išorinį failą…
 	Show origins	Rodyti kilmę
+	No sound folder	Nėra garsų aplanko
+	Search sounds	Ieškoti garsų
+	Place at playhead	Padėti ties grojimo galvute
+	{n} sounds loaded.	Įkelta garsų: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Atmesta garsų: {n} (pirmas: {id}: {reason}).
+	{n} sounds	Garsų: {n}
+	Licence: {spdx}	Licencija: {spdx}
+	Source: {source}	Šaltinis: {source}
+	Credit: {credit}	Autorystės nuoroda: {credit}
+	Sound Effects	Garso efektai

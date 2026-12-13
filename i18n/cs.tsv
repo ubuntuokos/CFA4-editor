@@ -5968,3 +5968,13 @@ export.summary	Low	nízká
 	Import External File	Importovat externí soubor
 	Import External File…	Importovat externí soubor…
 	Show origins	Zobrazit původ
+	No sound folder	Žádná složka se zvuky
+	Search sounds	Hledat zvuky
+	Place at playhead	Umístit na přehrávací hlavu
+	{n} sounds loaded.	Načteno zvuků: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odmítnuto zvuků: {n} (první: {id}: {reason}).
+	{n} sounds	Zvuků: {n}
+	Licence: {spdx}	Licence: {spdx}
+	Source: {source}	Zdroj: {source}
+	Credit: {credit}	Uvedení autorství: {credit}
+	Sound Effects	Zvukové efekty

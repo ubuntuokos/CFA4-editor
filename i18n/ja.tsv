@@ -5977,3 +5977,13 @@
 	Import External File	外部ファイルを読み込む
 	Import External File…	外部ファイルを読み込む…
 	Show origins	出所を表示
+	No sound folder	サウンドフォルダーがありません
+	Search sounds	サウンドを検索
+	Place at playhead	再生ヘッドの位置に配置
+	{n} sounds loaded.	{n} 件のサウンドを読み込みました。
+	{n} sounds were refused (first: {id}: {reason}).	{n} 件のサウンドを拒否しました（最初: {id}: {reason}）。
+	{n} sounds	{n} 件のサウンド
+	Licence: {spdx}	ライセンス: {spdx}
+	Source: {source}	出典: {source}
+	Credit: {credit}	クレジット: {credit}
+	Sound Effects	サウンドエフェクト

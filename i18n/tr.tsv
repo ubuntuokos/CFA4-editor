@@ -5969,3 +5969,13 @@ export.summary	Low	düşük
 	Import External File	Harici dosyayı içe aktar
 	Import External File…	Harici dosyayı içe aktar…
 	Show origins	Kaynakları göster
+	No sound folder	Ses klasörü yok
+	Search sounds	Ses ara
+	Place at playhead	Oynatma kafasına yerleştir
+	{n} sounds loaded.	{n} ses yüklendi.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ses reddedildi (ilki: {id}: {reason}).
+	{n} sounds	{n} ses
+	Licence: {spdx}	Lisans: {spdx}
+	Source: {source}	Kaynak: {source}
+	Credit: {credit}	Atıf: {credit}
+	Sound Effects	Ses Efektleri

@@ -5970,3 +5970,13 @@ export.summary	Low	niska
 	Import External File	Uvezi vanjsku datoteku
 	Import External File…	Uvezi vanjsku datoteku…
 	Show origins	Prikaži podrijetlo
+	No sound folder	Nema mape sa zvukovima
+	Search sounds	Traži zvukove
+	Place at playhead	Postavi na glavu reprodukcije
+	{n} sounds loaded.	Učitano zvukova: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odbijeno zvukova: {n} (prvi: {id}: {reason}).
+	{n} sounds	Zvukova: {n}
+	Licence: {spdx}	Licenca: {spdx}
+	Source: {source}	Izvor: {source}
+	Credit: {credit}	Navođenje autora: {credit}
+	Sound Effects	Zvučni efekti
