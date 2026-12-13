@@ -213,9 +213,47 @@ Az 1.0 hivatkozásait (ROCm GitHub, 7.2.3 mátrix, install guide, rocAL, TheRock
 
 ---
 
+## 11. F0 – upstream-, licenc- és hardveraudit (jóváhagyva: István, 2026-12-13)
+
+**Alap:** a terv 1.1 FINAL. Módszer: webes keresés; csak keresési kivonatokat láttam, teljes oldalszöveget nem. Ami így nem igazolt, [?] marad. Csak dokumentum, kód nem változott.
+
+### 11.1 A 8. pont (ellenőrizetlen állítások) lezárása
+
+| # | Eredmény | Állapot | Hatás a tervre |
+|---|---|---|---|
+| U-1 | Az Ubuntu 26.04 archívum ROCm 7.1-et szállít; a 7.2.4-re frissítés Stable Release Update-ként folyamatban van ("In Progress") | [W] | A viszonyítási alap 7.1 (D-R1 javaslat marad); az SRU állapota az ablak előtt újra nézendő |
+| U-2 | Az AMD 7.2.4 mátrixa Ubuntu 24.04.4 és 22.04.5-öt listáz, 26.04-et nem | [W] (a 7.2.4 táblázat OS-sorai; a részletes „Supported operating systems” oldalt nem olvastam) | SG-02 változatlan: 26.04 + ROCm = kísérleti |
+| U-3 | A Radeon Software 26.12 hivatalosan támogatja az Ubuntu 26.04-et | [?] csak másodlagos összefoglaló (DEV Community, Phoronix hivatkozással); AMD kiadási jegyzet nem látszott | Nem döntési alap; a *grafikus* meghajtóra vonatkozhat, nem a ROCm-számításra |
+| U-4 | rocDecode: Mesa VA-API-ra épül; HEVC 8/10 bit, AVC 8 bit, AV1 8/10 bit a dokumentáció szerint; gfx908+ | [W] részben (6.x dokumentációs oldalak; a 6.2 telepítési oldal csak HEVC-t említ) | P2 marad; az AV1-állítás verziófüggő, F6 előtt az aktuális oldalból igazolandó |
+| U-6 | ONNX Runtime 1.23.0-tól a ROCm EP kikerült a forrásfából; az AMD-nek a MIGraphX (vagy Vitis AI) EP ajánlott | **[W] igazolt** (kiadási jegyzet, törlő commit #25181) | **D-R4 alátámasztva:** az ONNX-kör AMD-ága a MIGraphX EP. Az ORT MIGraphX-szolgáltató külön wheelben jön, a MIGraphX-et pipből kell telepíteni; a MIGraphX 2.18 az MI300X/MI325X/MI350 sorozatot és „kiválasztott Radeon/Ryzen AI” típusokat támogatja: a konkrét Radeon-típus nem látszott [?] |
+| U-7 | Burn ROCm-háttér: a `burn-rocm` crate él (0.21.0), a CubeCL HIP-futtatóra épül; a dokumentáció ROCm 6.2.2-t vagy kompatibilisat kér | [W] | Lehetséges `burn-rocm` katalógussor (`Planned`). Operátorlefedettség, GPU-támogatás, 7.1-gyel való működés [?] |
+| U-8 | rocCV „korai hozzáférés” | **[?] nem igazolt** (a keresés rocCV-oldalt nem hozott, csak a ROCm 7.0 RC1 általános előnézeti megjegyzését) | A tiltás (P4) ettől még óvatosságból marad, de az indok „nem igazolt” |
+| U-9, U-11, U-13 | rocAL/MIVisionX/RPP állapot; rocm-cli JSON-kimenete; az előre fordított FFmpeg VAAPI-tartalma | [?] nem vizsgálva | Csak F7 / külön engedély esetén; U-13: a `docs/ffmpeg.md` és a `CFA--ffmpeg` `SOURCE.md` olvasása hátra van |
+
+### 11.2 Hardver-előkészítés a kártyacserés ablakhoz (D-R2)
+
+- Jelölt kártya feltételei (D-R2 f): szerepel az AMD hivatalos mátrixában *és* a MIGraphX-támogatási listán, ha az ONNX-utat is mérni akarjuk; legalább 12 GB VRAM; PCIe-kompatibilitás a Precision 7910-zel (Broadwell-EP) [?] nem vizsgálva.
+- Kérdés a tulajdonosnak: a keret ismeretében melyik kártyatípus jön szóba? Ezt a lista ellenőrzéséhez kérem; a gép adatait nem kérdezem (R0.4).
+
+### 11.3 Javasolt döntések (F0 után)
+
+- **D-R1:** viszonyítási alap ROCm 7.1 (Ubuntu-archívum); 7.2.x csak hivatalos mátrix-sorral vagy saját validációval.
+- **D-R4:** a MIGraphX előrehozása az ONNX-körbe: **indokolt** (U-6 igazolt).
+- **D-R3, D-R5, D-R6, D-R7:** változatlan javaslat.
+
+
+### 11.4 Források (F0)
+- [ONNX Runtime MIGraphX EP](https://onnxruntime.ai/docs/execution-providers/MIGraphX-ExecutionProvider.html), [AMD: Install MIGraphX](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/inference/migraphx.html), [ROCm EP törlése (commit)](https://github.com/microsoft/onnxruntime/commit/c2ec3b734bb1816421fbf5dc6d8e162671aa0cd8)
+- [burn-rocm 0.21.0](https://docs.rs/crate/burn-rocm/0.21.0)
+- [ROCm 7.2.4 compatibility matrix](https://rocm.docs.amd.com/en/docs-7.2.4/compatibility/compatibility-matrix.html), [Phoronix: Ubuntu 26.04 ROCm állapot](https://phoronix.com/news/Ubuntu-26.04-ROCm-State), [Phoronix: sudo apt install rocm](https://www.phoronix.com/news/Ubuntu-26.04-With-ROCm), [DEV Community összefoglaló (másodlagos)](https://dev.to/soytuber/amd-rocm-724-radeon-software-2612-fwupd-214-boost-linux-gpu-support-3c)
+- [rocDecode 6.3.0 támogatott kodekek](https://rocm.docs.amd.com/projects/rocDecode/en/docs-6.3.0/reference/rocDecode-formats-and-architectures.html), [rocDecode 6.2.0 telepítés](https://rocm.docs.amd.com/projects/rocDecode/en/docs-6.2.0/install/install.html)
+
+---
+
 ## Változásnapló
 
 | Verzió | Dátum | Változás |
 |---|---|---|
 | 1.0 | 2026-12-12 | Kiinduló terv (felhasználói bemenet). |
 | 1.1 FINAL | 2026-12-12 | A CFA4 `main` állapotához igazítva: duplikált infrastruktúra kivéve (4. pont), prioritás átrendezve (3., 5. pont), AMD-hardverhiány és VA-API-helyzet beépítve, szabályillesztés (R5.3, R5.4, R5.6, R5.12, R2.3, R1.15), ellenőrizetlen állítások jelölve (8. pont), tulajdonosi döntések (9. pont), AC-13/AC-14 új. Jóváhagyva és véglegesítve (1.1) István 2026-12-12-i jóváhagyásával; D-R2 (AMD tesztgép: kártyacserés ablak a referenciagépben) beírva. |
+| 1.2 | 2026-12-13 | F0 fejezet (11. pont): U-1, U-2, U-4, U-6, U-7 webes forrással lezárva/pontosítva; U-3, U-8, U-9, U-11, U-13 nyitva; D-R4 alátámasztva. Jóváhagyta István, 2026-12-13. |
