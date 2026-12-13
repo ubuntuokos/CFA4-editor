@@ -812,7 +812,8 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             (std::mem::take(&mut self.placed), self.cur_mlt, std::mem::take(&mut self.cur_track), std::mem::take(&mut self.pending), self.key_shift);
         self.nest.push(pid.to_string());
         let (w, h) = (self.dim.0 as u32, self.dim.1 as u32);
-        let id = self.sequence(prod, &name, w, h);
+        let id = self.b.reserve_sequence(&name, settings_for(self.rate, w, h, false), None);
+        self.sequence(prod, &name, id, w, h);
         self.nest.pop();
         (self.placed, self.cur_mlt, self.cur_track, self.pending, self.key_shift) = (placed, mlt, track, pending, shift);
         self.report.info(format!("the nested timeline {name:?} was imported as a nested sequence"));
