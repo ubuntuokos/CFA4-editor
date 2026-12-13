@@ -6037,3 +6037,13 @@ export.summary	Low	madal
 	Status: installed and off.	Olek: paigaldatud ja välja lülitatud.
 	Status: running.	Olek: töötab.
 	I understand the warning above and want to use the runtime.	Mõistan ülaltoodud hoiatust ja soovin käituskeskkonda kasutada.
+	No sound folder	Helikaust puudub
+	Search sounds	Otsi helisid
+	Place at playhead	Aseta esitusmärgile
+	{n} sounds loaded.	Helisid laaditud: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Helisid lükati tagasi: {n} (esimene: {id}: {reason}).
+	{n} sounds	Helisid: {n}
+	Licence: {spdx}	Litsents: {spdx}
+	Source: {source}	Allikas: {source}
+	Credit: {credit}	Viide autorile: {credit}
+	Sound Effects	Heliefektid

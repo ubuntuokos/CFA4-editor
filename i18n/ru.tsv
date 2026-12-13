@@ -6018,3 +6018,13 @@
 	Status: installed and off.	Состояние: установлено и выключено.
 	Status: running.	Состояние: работает.
 	I understand the warning above and want to use the runtime.	Я понимаю предупреждение выше и хочу использовать среду выполнения.
+	No sound folder	Нет папки со звуками
+	Search sounds	Поиск звуков
+	Place at playhead	Поместить на указатель воспроизведения
+	{n} sounds loaded.	Загружено звуков: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отклонено звуков: {n} (первый: {id}: {reason}).
+	{n} sounds	Звуков: {n}
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Источник: {source}
+	Credit: {credit}	Указание авторства: {credit}
+	Sound Effects	Звуковые эффекты

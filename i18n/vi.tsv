@@ -6035,3 +6035,13 @@ export.summary	Low	thấp
 	Status: installed and off.	Trạng thái: đã cài đặt và đang tắt.
 	Status: running.	Trạng thái: đang chạy.
 	I understand the warning above and want to use the runtime.	Tôi đã hiểu cảnh báo ở trên và muốn dùng môi trường chạy.
+	No sound folder	Chưa có thư mục âm thanh
+	Search sounds	Tìm âm thanh
+	Place at playhead	Đặt tại đầu phát
+	{n} sounds loaded.	Đã tải {n} âm thanh.
+	{n} sounds were refused (first: {id}: {reason}).	Đã từ chối {n} âm thanh (đầu tiên: {id}: {reason}).
+	{n} sounds	{n} âm thanh
+	Licence: {spdx}	Giấy phép: {spdx}
+	Source: {source}	Nguồn: {source}
+	Credit: {credit}	Ghi công: {credit}
+	Sound Effects	Hiệu ứng âm thanh

@@ -6038,3 +6038,13 @@ export.summary	Low	žema
 	Status: installed and off.	Būsena: įdiegta ir išjungta.
 	Status: running.	Būsena: veikia.
 	I understand the warning above and want to use the runtime.	Supratau aukščiau pateiktą įspėjimą ir noriu naudoti vykdymo aplinką.
+	No sound folder	Nėra garsų aplanko
+	Search sounds	Ieškoti garsų
+	Place at playhead	Padėti ties grojimo galvute
+	{n} sounds loaded.	Įkelta garsų: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Atmesta garsų: {n} (pirmas: {id}: {reason}).
+	{n} sounds	Garsų: {n}
+	Licence: {spdx}	Licencija: {spdx}
+	Source: {source}	Šaltinis: {source}
+	Credit: {credit}	Autorystės nuoroda: {credit}
+	Sound Effects	Garso efektai

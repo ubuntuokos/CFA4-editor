@@ -6042,3 +6042,13 @@
 	Status: installed and off.	Status: installiert und aus.
 	Status: running.	Status: läuft.
 	I understand the warning above and want to use the runtime.	Ich habe die obige Warnung verstanden und möchte die Laufzeit verwenden.
+	No sound folder	Kein Geräuschordner
+	Search sounds	Geräusche suchen
+	Place at playhead	An Abspielposition platzieren
+	{n} sounds loaded.	{n} Geräusche geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} Geräusche wurden abgelehnt (erstes: {id}: {reason}).
+	{n} sounds	{n} Geräusche
+	Licence: {spdx}	Lizenz: {spdx}
+	Source: {source}	Quelle: {source}
+	Credit: {credit}	Namensnennung: {credit}
+	Sound Effects	Soundeffekte

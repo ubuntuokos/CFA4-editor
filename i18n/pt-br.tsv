@@ -6045,3 +6045,13 @@
 	Status: installed and off.	Status: instalado e desligado.
 	Status: running.	Status: em execução.
 	I understand the warning above and want to use the runtime.	Entendi o aviso acima e quero usar o ambiente de execução.
+	No sound folder	Nenhuma pasta de sons
+	Search sounds	Pesquisar sons
+	Place at playhead	Posicionar no indicador de reprodução
+	{n} sounds loaded.	{n} sons carregados.
+	{n} sounds were refused (first: {id}: {reason}).	{n} sons foram recusados (primeiro: {id}: {reason}).
+	{n} sounds	{n} sons
+	Licence: {spdx}	Licença: {spdx}
+	Source: {source}	Fonte: {source}
+	Credit: {credit}	Crédito: {credit}
+	Sound Effects	Efeitos sonoros

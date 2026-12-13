@@ -6035,3 +6035,13 @@ export.summary	Low	niska
 	Status: installed and off.	Stan: zainstalowane i wyłączone.
 	Status: running.	Stan: działa.
 	I understand the warning above and want to use the runtime.	Rozumiem powyższe ostrzeżenie i chcę użyć środowiska uruchomieniowego.
+	No sound folder	Brak folderu z dźwiękami
+	Search sounds	Szukaj dźwięków
+	Place at playhead	Umieść na głowicy odtwarzania
+	{n} sounds loaded.	Wczytano dźwięków: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odrzucono dźwięków: {n} (pierwszy: {id}: {reason}).
+	{n} sounds	Dźwięków: {n}
+	Licence: {spdx}	Licencja: {spdx}
+	Source: {source}	Źródło: {source}
+	Credit: {credit}	Uznanie autorstwa: {credit}
+	Sound Effects	Efekty dźwiękowe

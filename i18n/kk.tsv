@@ -6037,3 +6037,13 @@ export.summary	Low	төмен
 	Status: installed and off.	Күйі: орнатылған, өшірулі.
 	Status: running.	Күйі: жұмыс істеп тұр.
 	I understand the warning above and want to use the runtime.	Жоғарыдағы ескертуді түсіндім және орындау ортасын пайдаланғым келеді.
+	No sound folder	Дыбыс қалтасы жоқ
+	Search sounds	Дыбыстарды іздеу
+	Place at playhead	Ойнату басына орналастыру
+	{n} sounds loaded.	{n} дыбыс жүктелді.
+	{n} sounds were refused (first: {id}: {reason}).	{n} дыбыс қабылданбады (біріншісі: {id}: {reason}).
+	{n} sounds	{n} дыбыс
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Көзі: {source}
+	Credit: {credit}	Авторлық көрсету: {credit}
+	Sound Effects	Дыбыстық эффекттер

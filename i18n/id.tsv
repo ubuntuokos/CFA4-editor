@@ -6043,3 +6043,13 @@
 	Status: installed and off.	Status: terpasang dan mati.
 	Status: running.	Status: berjalan.
 	I understand the warning above and want to use the runtime.	Saya memahami peringatan di atas dan ingin menggunakan runtime.
+	No sound folder	Tidak ada folder suara
+	Search sounds	Cari suara
+	Place at playhead	Tempatkan di kepala putar
+	{n} sounds loaded.	{n} suara dimuat.
+	{n} sounds were refused (first: {id}: {reason}).	{n} suara ditolak (pertama: {id}: {reason}).
+	{n} sounds	{n} suara
+	Licence: {spdx}	Lisensi: {spdx}
+	Source: {source}	Sumber: {source}
+	Credit: {credit}	Kredit: {credit}
+	Sound Effects	Efek Suara

@@ -6039,3 +6039,13 @@ export.summary	Low	తక్కువ
 	Status: installed and off.	స్థితి: ఇన్‌స్టాల్ చేయబడింది, ఆఫ్‌లో ఉంది.
 	Status: running.	స్థితి: నడుస్తోంది.
 	I understand the warning above and want to use the runtime.	పై హెచ్చరికను అర్థం చేసుకున్నాను, రన్‌టైమ్‌ను ఉపయోగించాలనుకుంటున్నాను.
+	No sound folder	ధ్వనుల ఫోల్డర్ లేదు
+	Search sounds	ధ్వనులను వెతకండి
+	Place at playhead	ప్లేహెడ్ వద్ద ఉంచండి
+	{n} sounds loaded.	{n} ధ్వనులు లోడ్ అయ్యాయి.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ధ్వనులు తిరస్కరించబడ్డాయి (మొదటిది: {id}: {reason}).
+	{n} sounds	{n} ధ్వనులు
+	Licence: {spdx}	లైసెన్స్: {spdx}
+	Source: {source}	మూలం: {source}
+	Credit: {credit}	క్రెడిట్: {credit}
+	Sound Effects	సౌండ్ ఎఫెక్ట్స్

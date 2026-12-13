@@ -6034,3 +6034,13 @@ export.summary	Low	低
 	Status: installed and off.	狀態：已安裝，已關閉。
 	Status: running.	狀態：執行中。
 	I understand the warning above and want to use the runtime.	我已了解上述警告，並希望使用執行階段。
+	No sound folder	沒有聲音資料夾
+	Search sounds	搜尋聲音
+	Place at playhead	放置到播放頭
+	{n} sounds loaded.	已載入 {n} 個聲音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒絕 {n} 個聲音（第一個：{id}：{reason}）。
+	{n} sounds	{n} 個聲音
+	Licence: {spdx}	授權：{spdx}
+	Source: {source}	來源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效

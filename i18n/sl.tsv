@@ -6038,3 +6038,13 @@ export.summary	Low	nizka
 	Status: installed and off.	Stanje: nameščeno in izklopljeno.
 	Status: running.	Stanje: deluje.
 	I understand the warning above and want to use the runtime.	Razumem zgornje opozorilo in želim uporabljati izvajalno okolje.
+	No sound folder	Ni mape z zvoki
+	Search sounds	Iskanje zvokov
+	Place at playhead	Postavi na predvajalno glavo
+	{n} sounds loaded.	Naloženih zvokov: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Zavrnjenih zvokov: {n} (prvi: {id}: {reason}).
+	{n} sounds	Zvokov: {n}
+	Licence: {spdx}	Licenca: {spdx}
+	Source: {source}	Vir: {source}
+	Credit: {credit}	Navedba avtorja: {credit}
+	Sound Effects	Zvočni učinki

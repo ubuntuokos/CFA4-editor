@@ -6038,3 +6038,13 @@ export.summary	Low	ниско
 	Status: installed and off.	Състояние: инсталирано и изключено.
 	Status: running.	Състояние: работи.
 	I understand the warning above and want to use the runtime.	Разбирам предупреждението по-горе и искам да използвам средата за изпълнение.
+	No sound folder	Няма папка със звуци
+	Search sounds	Търсене на звуци
+	Place at playhead	Постави на курсора
+	{n} sounds loaded.	Заредени звуци: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отхвърлени звуци: {n} (първият: {id}: {reason}).
+	{n} sounds	Звуци: {n}
+	Licence: {spdx}	Лиценз: {spdx}
+	Source: {source}	Източник: {source}
+	Credit: {credit}	Авторство: {credit}
+	Sound Effects	Звукови ефекти

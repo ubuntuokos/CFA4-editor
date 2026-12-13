@@ -6033,3 +6033,13 @@
 	Status: installed and off.	状态：已安装，已关闭。
 	Status: running.	状态：正在运行。
 	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。
+	No sound folder	没有声音文件夹
+	Search sounds	搜索声音
+	Place at playhead	放置到播放头
+	{n} sounds loaded.	已加载 {n} 个声音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒绝 {n} 个声音（第一个：{id}：{reason}）。
+	{n} sounds	{n} 个声音
+	Licence: {spdx}	许可证：{spdx}
+	Source: {source}	来源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效

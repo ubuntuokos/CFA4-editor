@@ -6035,3 +6035,13 @@ export.summary	Low	низак
 	Status: installed and off.	Стање: инсталирано и искључено.
 	Status: running.	Стање: ради.
 	I understand the warning above and want to use the runtime.	Разумем горње упозорење и желим да користим извршно окружење.
+	No sound folder	Нема фасцикле са звуцима
+	Search sounds	Тражи звукове
+	Place at playhead	Постави на главу репродукције
+	{n} sounds loaded.	Учитано звукова: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Одбијено звукова: {n} (први: {id}: {reason}).
+	{n} sounds	Звукова: {n}
+	Licence: {spdx}	Лиценца: {spdx}
+	Source: {source}	Извор: {source}
+	Credit: {credit}	Навођење аутора: {credit}
+	Sound Effects	Звучни ефекти

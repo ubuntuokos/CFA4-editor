@@ -6037,3 +6037,13 @@ export.summary	Low	matala
 	Status: installed and off.	Tila: asennettu ja pois päältä.
 	Status: running.	Tila: käynnissä.
 	I understand the warning above and want to use the runtime.	Ymmärrän yllä olevan varoituksen ja haluan käyttää suoritusympäristöä.
+	No sound folder	Ei äänikansiota
+	Search sounds	Hae ääniä
+	Place at playhead	Aseta toistopäähän
+	{n} sounds loaded.	{n} ääntä ladattu.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ääntä hylättiin (ensimmäinen: {id}: {reason}).
+	{n} sounds	{n} ääntä
+	Licence: {spdx}	Lisenssi: {spdx}
+	Source: {source}	Lähde: {source}
+	Credit: {credit}	Tekijän maininta: {credit}
+	Sound Effects	Äänitehosteet

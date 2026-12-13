@@ -6037,3 +6037,13 @@ export.summary	Low	lav
 	Status: installed and off.	Status: installeret og slukket.
 	Status: running.	Status: kører.
 	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.
+	No sound folder	Ingen lydmappe
+	Search sounds	Søg efter lyde
+	Place at playhead	Placer ved afspilningshovedet
+	{n} sounds loaded.	{n} lyde indlæst.
+	{n} sounds were refused (first: {id}: {reason}).	{n} lyde blev afvist (første: {id}: {reason}).
+	{n} sounds	{n} lyde
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Kilde: {source}
+	Credit: {credit}	Kreditering: {credit}
+	Sound Effects	Lydeffekter

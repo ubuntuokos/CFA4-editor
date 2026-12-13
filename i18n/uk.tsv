@@ -6018,3 +6018,13 @@
 	Status: installed and off.	Стан: встановлено й вимкнено.
 	Status: running.	Стан: працює.
 	I understand the warning above and want to use the runtime.	Я розумію попередження вище й хочу використовувати середовище виконання.
+	No sound folder	Немає теки зі звуками
+	Search sounds	Пошук звуків
+	Place at playhead	Розмістити на покажчику відтворення
+	{n} sounds loaded.	Завантажено звуків: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Відхилено звуків: {n} (перший: {id}: {reason}).
+	{n} sounds	Звуків: {n}
+	Licence: {spdx}	Ліцензія: {spdx}
+	Source: {source}	Джерело: {source}
+	Credit: {credit}	Зазначення авторства: {credit}
+	Sound Effects	Звукові ефекти

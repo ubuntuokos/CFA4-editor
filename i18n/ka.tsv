@@ -6038,3 +6038,13 @@ export.summary	Low	დაბალი
 	Status: installed and off.	სტატუსი: დაყენებულია და გამორთულია.
 	Status: running.	სტატუსი: მუშაობს.
 	I understand the warning above and want to use the runtime.	გავიგე ზემოთ მოცემული გაფრთხილება და მინდა გაშვების გარემოს გამოყენება.
+	No sound folder	ხმების საქაღალდე არ არის
+	Search sounds	ხმების ძებნა
+	Place at playhead	განთავსება დაკვრის თავაკზე
+	{n} sounds loaded.	ჩაიტვირთა {n} ხმა.
+	{n} sounds were refused (first: {id}: {reason}).	უარყოფილია {n} ხმა (პირველი: {id}: {reason}).
+	{n} sounds	{n} ხმა
+	Licence: {spdx}	ლიცენზია: {spdx}
+	Source: {source}	წყარო: {source}
+	Credit: {credit}	ავტორობა: {credit}
+	Sound Effects	ხმოვანი ეფექტები
