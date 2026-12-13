@@ -69,8 +69,27 @@ FILE_STATES = {
     "notAFile": N_("Not a file"),
     "unsafe": N_("Unsafe path"),
 }
+# the Details tab groups the track assets by what they carry: (group key, title)
+DETAIL_TITLES = {N_("Video"), N_("Audio"), N_("Subtitle")}
+DETAIL_GROUPS = {
+    "MainPicture": ("video", "Video"),
+    "MainStereoscopicPicture": ("video", "Video"),
+    "MainSound": ("audio", "Audio"),
+    "MainSubtitle": ("subtitle", "Subtitle"),
+    "MainCaption": ("subtitle", "Subtitle"),
+    "MainClosedCaption": ("subtitle", "Subtitle"),
+    "ClosedSubtitle": ("subtitle", "Subtitle"),
+}
+CERT_ROLES = {"signer": N_("Signer"), "intermediate": N_("Intermediate"), "root": N_("Root")}
 # worst first: the findings table lists what needs attention before what passed
 STATUS_ORDER = ("FAIL", "WARNING", "UNCHECKED", "INTERRUPTED", "SKIPPED", "NOT_APPLICABLE", "PASS")
+
+
+def _plain(value: Any) -> str:
+    """A CPL value for a cell: rationals are ``"24 1"``, aspect ratios ``{"Ratio": ...}`` or ``{"Decimal": ...}``."""
+    if isinstance(value, dict):
+        value = next(iter(value.values()), "")
+    return "" if value is None else str(value)
 
 
 def location_text(loc: Any) -> str:
@@ -169,9 +188,26 @@ class DcpValidationDialog(QDialog):
         self.composition = _tree(
             "dcpval.composition", [tr("Name"), tr("Type"), tr("Duration"), tr("Offset"), tr("Language")], self
         )
-        self.security = _tree("dcpval.security", [tr("Name"), tr("Type")], self)
+        self.security = _tree("dcpval.security", [tr("Name"), tr("Type"), tr("Valid until"), tr("Thumbprint")], self)
+        # DCP-27: the audio, picture and subtitle assets of every composition with what the CPL says about them
+        self.details = _tree(
+            "dcpval.details",
+            [
+                tr("Name"),
+                tr("Type"),
+                tr("Edit rate"),
+                tr("Frame rate"),
+                tr("Aspect ratio"),
+                tr("Duration"),
+                tr("Language"),
+                tr("Encrypted"),
+            ],
+            self,
+        )
         self._package_items: dict[str, QTreeWidgetItem] = {}
+        self._asset_paths: dict[str, str] = {}
         self.findings.cellDoubleClicked.connect(self._jump_to_finding)
+        self.findings.cellActivated.connect(self._jump_to_finding)  # Enter on a row does the same
 
         self.text = QPlainTextEdit(self)
         self.text.setObjectName("dcpval.markdown")
@@ -183,6 +219,7 @@ class DcpValidationDialog(QDialog):
         self.tabs.addTab(self.rules, tr("Rules"))
         self.tabs.addTab(self.package, tr("Package"))
         self.tabs.addTab(self.composition, tr("Composition"))
+        self.tabs.addTab(self.details, tr("Details"))
         self.tabs.addTab(self.security, tr("Security"))
         self.tabs.addTab(self.text, tr("Report"))
 
@@ -320,9 +357,10 @@ class DcpValidationDialog(QDialog):
         self.findings.setRowCount(0)
         self.repair_button.setEnabled(False)
         self.rules.setRowCount(0)
-        for tree in (self.package, self.composition, self.security):
+        for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._asset_paths = {}
         self.text.clear()
         self.message.setText("")
         self._set_saveable(False)
@@ -477,11 +515,15 @@ class DcpValidationDialog(QDialog):
     def _on_package(self, result: Any, _b: bytes | None) -> None:
         if not isinstance(result, dict):
             return
-        for tree in (self.package, self.composition, self.security):
+        for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._asset_paths = {
+            str(f["id"]): str(f["path"]) for f in result.get("files") or [] if isinstance(f, dict) and f.get("id") and f.get("path")
+        }
         self._show_package(result)
         self._show_compositions(result.get("compositions"))
+        self._show_details(result.get("compositions"))
         self._show_security(result.get("security"))
 
     def _show_package(self, info: dict[str, Any]) -> None:
@@ -531,6 +573,37 @@ class DcpValidationDialog(QDialog):
         self.composition.expandAll()
         self.composition.resizeColumnToContents(0)
 
+    def _show_details(self, compositions: Any) -> None:
+        """Audio, picture and subtitle assets of every composition, as the CPL describes them."""
+        for c in compositions or []:
+            if not isinstance(c, dict):
+                continue
+            doc = c.get("document") or {}
+            node = _node(self.details, doc.get("content_title") or c.get("file"), tr("Composition"))
+            groups: dict[str, QTreeWidgetItem] = {}
+            for n, reel in enumerate(doc.get("reels") or [], 1):
+                if not isinstance(reel, dict):
+                    continue
+                for a in reel.get("assets") or []:
+                    if not isinstance(a, dict) or not a.get("track"):
+                        continue
+                    group = DETAIL_GROUPS.get(str(a.get("kind")), (str(a.get("kind")), str(a.get("kind"))))
+                    if group[0] not in groups:
+                        groups[group[0]] = _node(node, tr(group[1]) if group[1] in DETAIL_TITLES else group[1])
+                    _node(
+                        groups[group[0]],
+                        a.get("file") or a.get("id"),
+                        fmt("Reel {n}", n=n),
+                        _plain(a.get("edit_rate")),
+                        _plain(a.get("frame_rate")),
+                        _plain(a.get("screen_aspect_ratio")),
+                        a.get("duration"),
+                        a.get("language"),
+                        tr("Yes") if a.get("encrypted") else tr("No"),
+                    )
+        self.details.expandAll()
+        self.details.resizeColumnToContents(0)
+
     def _show_security(self, security: Any) -> None:
         sec = security if isinstance(security, dict) else {}
         signed = _node(self.security, tr("Signed documents"))
@@ -538,21 +611,61 @@ class DcpValidationDialog(QDialog):
             if isinstance(d, dict):
                 kind = tr("Packing list") if d.get("kind") == "packingList" else tr("Composition")
                 _node(signed, d.get("document"), kind)
+        chains = _node(self.security, tr("Certificate chains"))
+        for c in sec.get("certificateChains") or []:
+            if isinstance(c, dict):
+                self._show_chain(chains, c)
         encrypted = _node(self.security, tr("Encrypted assets"))
         for e in sec.get("encryptedAssets") or []:
             if isinstance(e, dict):
                 _node(encrypted, e.get("composition"), fmt("Key ID: {id}", id=e.get("keyId", "")))
         signed.setExpanded(True)
+        chains.setExpanded(True)
         encrypted.setExpanded(True)
         self.security.resizeColumnToContents(0)
 
-    def _jump_to_finding(self, row: int, _column: int) -> None:
-        """Double-click a finding: show the file it names in the package tree."""
+    def _show_chain(self, parent: QTreeWidgetItem, c: dict[str, Any]) -> None:
+        """One signed document: whether its signature verifies, then the certificates signer first."""
+        if c.get("error"):
+            item = _node(parent, c.get("document"), fmt("Chain problem: {error}", error=c["error"]))
+            item.setForeground(1, QColor(COLORS["FAIL"]))
+            return
+        verifies = bool(c.get("signatureVerifies"))
+        text = tr("Signature verifies") if verifies else fmt("Signature does not verify: {error}", error=c.get("signatureProblem") or "")
+        doc = _node(parent, c.get("document"), text)
+        doc.setForeground(1, QColor(COLORS["PASS"] if verifies else COLORS["FAIL"]))
+        if c.get("chainProblem"):
+            problem = _node(doc, fmt("Chain problem: {error}", error=c["chainProblem"]))
+            problem.setForeground(0, QColor(COLORS["WARNING"]))
+        for cert in c.get("chain") or []:
+            if not isinstance(cert, dict):
+                continue
+            item = _node(
+                doc,
+                cert.get("subject"),
+                tr(CERT_ROLES.get(str(cert.get("role")), str(cert.get("role")))),
+                str(cert.get("notAfter") or "")[:10],
+                cert.get("thumbprint"),
+            )
+            if cert.get("validNow") is False:
+                item.setForeground(2, QColor(COLORS["FAIL"]))
+            _node(item, tr("Serial number"), cert.get("serial"))
+            if cert.get("issuer"):
+                _node(item, tr("Issuer"), cert.get("issuer"))
+            if cert.get("st430_2Problem"):
+                _node(item, fmt("Chain problem: {error}", error=cert["st430_2Problem"]))
+        doc.setExpanded(True)
+
+    def _jump_to_finding(self, row: int, _column: int = 0) -> None:
+        """Double-click (or Enter) on a finding: show the file or asset it names in the package tree."""
         item = self.findings.item(row, 2)
         if item is None:
             return
         path = item.text().split(" › ")[0].split(" (")[0]
         target = self._package_items.get(path)
+        if target is None:
+            # a finding that names only an asset id (``location.asset``): the asset map knows its file
+            target = self._package_items.get(self._asset_paths.get(path, ""))
         if target is None:
             return
         self.tabs.setCurrentWidget(self.package)

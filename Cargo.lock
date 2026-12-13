@@ -1505,6 +1505,7 @@ dependencies = [
  "cfa4-gstreamer",
  "cfa4-hrtf",
  "cfa4-media",
+ "cfa4-media-ops",
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-obs",
@@ -1518,6 +1519,7 @@ dependencies = [
  "cfa4-store",
  "cfa4-surface",
  "cfa4-surface-adapters",
+ "cfa4-surface-catalog",
  "cfa4-surface-model",
  "cfa4-tcsync",
  "cfa4-tcsync-io",
@@ -1525,6 +1527,7 @@ dependencies = [
  "cfa4-time",
  "cfa4-tts",
  "log",
+ "serde",
  "serde_json",
  "sha2",
  "tokio",
@@ -1640,6 +1643,7 @@ name = "cfa4-color"
 version = "0.10.0"
 dependencies = [
  "proptest",
+ "roxmltree",
  "serde",
 ]
 
@@ -1848,6 +1852,7 @@ dependencies = [
  "cfa4-interchange",
  "cfa4-isobmff",
  "cfa4-live",
+ "cfa4-matroska",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-model3d",
@@ -1875,12 +1880,14 @@ dependencies = [
  "cfa4-text",
  "cfa4-time",
  "cfa4-tts",
+ "cfa4-usd-import",
  "cfa4-vdb",
  "chrono",
  "image",
  "log",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
  "web-time",
 ]
@@ -2050,6 +2057,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "thiserror 2.0.21",
+ "uuid",
 ]
 
 [[package]]
@@ -2256,8 +2264,11 @@ dependencies = [
 name = "cfa4-ingest"
 version = "0.10.0"
 dependencies = [
+ "cfa4-frame",
+ "cfa4-media",
  "cfa4-time",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -2393,6 +2404,16 @@ dependencies = [
  "rayon",
  "roxmltree",
  "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-media-ops"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -2910,6 +2931,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audit",
  "cfa4-captions",
+ "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",
  "cfa4-route",
@@ -2945,10 +2967,13 @@ name = "cfa4-surface"
 version = "0.10.0"
 dependencies = [
  "alsa",
+ "base64 0.22.1",
+ "cfa4-surface-adapters",
  "cfa4-surface-model",
  "rustix 1.1.6",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -2960,6 +2985,7 @@ dependencies = [
  "futures-lite",
  "image",
  "mirajazz",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2",
@@ -3201,6 +3227,16 @@ dependencies = [
  "toml",
  "unicode-bidi",
  "web-time",
+]
+
+[[package]]
+name = "cfa4-usd-import"
+version = "0.10.0"
+dependencies = [
+ "cfa4-model3d",
+ "cfa4-usd-probe",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

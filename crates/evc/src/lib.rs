@@ -14,6 +14,7 @@
 //! and FFmpeg; the same layout as MP4 `evc1` samples with 4-byte lengths).
 
 mod bits;
+mod ctx_init;
 mod dpb;
 mod dsp;
 mod params;
@@ -114,6 +115,26 @@ fn output_size(sps: &Sps) -> (usize, usize) {
     }
 }
 
+/// The Main-profile tools this decoder implements; a stream that switches
+/// another one on is refused.
+fn check_supported(sps: &Sps) -> Result<(), Error> {
+    let t = &sps.tools;
+    let unsupported = [
+        (t.btt, "binary and ternary splits"),
+        (t.suco, "split unit coding order"),
+        (t.admvp, "advanced motion vector prediction"),
+        (t.eipd, "extended intra prediction"),
+        (t.addb, "advanced deblocking"),
+        (t.alf, "adaptive loop filter"),
+        (t.htdf, "hadamard transform domain filter"),
+        (t.dra, "dynamic range adjustment"),
+    ];
+    match unsupported.iter().find(|(on, _)| *on) {
+        Some((_, name)) => Err(Error::Unsupported(name)),
+        None => Ok(()),
+    }
+}
+
 /// Splits a raw `.evc` stream (4-byte big-endian length before every NAL
 /// unit) into NAL units. Stops at the first length that runs past the data.
 pub fn split_nal_units(data: &[u8]) -> impl Iterator<Item = &[u8]> {
@@ -195,19 +216,25 @@ impl Scanner {
                 Ok(None)
             }
             params::NUT_PPS => {
-                self.pps = Some(params::pps(&mut bs)?);
+                let main = self.sps.as_ref().is_some_and(|s| s.main);
+                self.pps = Some(params::pps(&mut bs, main)?);
                 Ok(None)
             }
             t if t < params::NUT_SPS => {
                 let (Some(sps), Some(pps)) = (&self.sps, &self.pps) else {
                     return Err(Error::Malformed("slice before the parameter sets"));
                 };
-                params::slice_header(&mut bs, sps, pps, &mut self.sh, t)?;
                 let idr = t == params::NUT_IDR;
-                if idr {
-                    self.poc = Poc { poc_val: 0, prev_poc_val: 0, prev_doc_offset: -1 };
+                if sps.main {
+                    params::slice_header_main(&mut bs, sps, pps, &mut self.sh, t)?;
+                    self.poc.derive_main(sps, &self.sh, hdr.temporal_id, idr)?;
                 } else {
-                    self.poc.derive(hdr.temporal_id, sps.log2_sub_gop_length)?;
+                    params::slice_header(&mut bs, sps, pps, &mut self.sh, t)?;
+                    if idr {
+                        self.poc = Poc { poc_val: 0, prev_poc_val: 0, prev_doc_offset: -1 };
+                    } else {
+                        self.poc.derive(hdr.temporal_id, sps.log2_sub_gop_length)?;
+                    }
                 }
                 Ok(Some(PicInfo { idr, intra: self.sh.slice_type == params::SLICE_I, temporal_id: hdr.temporal_id, poc: self.poc.poc_val }))
             }
@@ -225,6 +252,43 @@ struct Poc {
 }
 
 impl Poc {
+    /// The picture order count of a Main-profile slice (`xevd_dec_nalu`):
+    /// from the sub-GOP structure without `sps_pocs_flag`, else from the
+    /// signalled `slice_pic_order_cnt_lsb`.
+    fn derive_main(&mut self, sps: &Sps, sh: &Sh, tid: u8, idr: bool) -> Result<(), Error> {
+        if !sps.tools.pocs {
+            if idr {
+                self.prev_doc_offset = -1;
+                self.prev_poc_val = 0;
+                self.poc_val = 0;
+                Ok(())
+            } else {
+                self.derive(tid, sps.log2_sub_gop_length)
+            }
+        } else {
+            if idr {
+                self.poc_val = 0;
+                return Ok(());
+            }
+            let max_lsb = 1i32 << sps.log2_max_poc_lsb.min(30);
+            let lsb = sh.poc_lsb as i32;
+            let prev_lsb = self.prev_poc_val & (max_lsb - 1);
+            let prev_msb = self.prev_poc_val.wrapping_sub(prev_lsb);
+            let msb = if lsb < prev_lsb && prev_lsb - lsb >= max_lsb / 2 {
+                prev_msb.wrapping_add(max_lsb)
+            } else if lsb > prev_lsb && lsb - prev_lsb > max_lsb / 2 {
+                prev_msb.wrapping_sub(max_lsb)
+            } else {
+                prev_msb
+            };
+            self.poc_val = msb.wrapping_add(lsb);
+            if tid == 0 {
+                self.prev_poc_val = self.poc_val;
+            }
+            Ok(())
+        }
+    }
+
     /// `xevd_poc_derivation`.
     fn derive(&mut self, tid: u8, log2_sub_gop: u32) -> Result<(), Error> {
         let sub_gop = 1i32 << log2_sub_gop;
@@ -295,7 +359,7 @@ impl Decoder {
             pps: None,
             sh: Sh::default(),
             seq: None,
-            dpb: Dpb::new(),
+            dpb: Dpb::new(false),
             refp: [[Refp::default(); 2]; MAX_REFS],
             poc: Poc::default(),
             pic_cnt: 0,
@@ -336,7 +400,8 @@ impl Decoder {
                 if self.sps.is_none() {
                     return Err(Error::Malformed("PPS before any SPS"));
                 }
-                self.pps = Some(params::pps(&mut bs)?);
+                let main = self.sps.as_ref().is_some_and(|s| s.main);
+                self.pps = Some(params::pps(&mut bs, main)?);
                 Ok(None)
             }
             t if t < params::NUT_SPS => {
@@ -375,10 +440,12 @@ impl Decoder {
         if sps.bit_depth_luma != sps.bit_depth_chroma {
             return Err(Error::Unsupported("different luma and chroma bit depths"));
         }
+        check_supported(sps)?;
         let same = self.seq.as_ref().is_some_and(|s| s.matches(sps));
         if !same {
             self.seq = Some(slice::Seq::new(sps));
             self.reset();
+            self.dpb = Dpb::new(sps.main);
         }
         self.ref_pic_gap_length = 1i32 << sps.log2_ref_pic_gap_length.min(16);
         // xevd_set_chroma_qp_tbl_loc + the default or signalled mapping.
@@ -393,8 +460,9 @@ impl Decoder {
             self.derive_chroma_qp(sps)?;
         } else {
             let base = 6 * (sps.bit_depth_chroma as usize - 8);
+            let adjust = if sps.tools.iqt { &tables::QP_CHROMA_ADJUST_MAIN } else { &tables::QP_CHROMA_ADJUST_BASE };
             for t in &mut self.chroma_qp {
-                for (i, v) in tables::QP_CHROMA_ADJUST_BASE.iter().enumerate() {
+                for (i, v) in adjust.iter().enumerate() {
                     if let Some(d) = t.get_mut(base + i) {
                         *d = *v;
                     }

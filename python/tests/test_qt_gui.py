@@ -2630,6 +2630,43 @@ def test_export_dash_manifest_switch_only_for_hls(app):
     dlg.deleteLater()
 
 
+def test_export_hls_ladder_and_segment_length_rows(app):
+    """HLS-ABR A4: the renditions and the segment length show for HLS only, are sent once changed
+    (``hlsLadder`` heights, ``hlsSegmentSeconds``), and a rendition taller than the sequence is off."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.sequence = {"settings": {"width": 1280, "height": 720}}
+    boxes = {h: dlg.findChild(QtWidgets.QCheckBox, f"export.video.hlsLadder.{h}") for h in (1080, 720, 480, 360)}
+    spin = dlg.findChild(QtWidgets.QSpinBox, "export.video.hlsSegmentSeconds")
+    assert all(boxes.values()) and spin is dlg.hls_segment and (spin.minimum(), spin.maximum(), spin.value()) == (1, 30, 6)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not dlg.hls_ladder_row.isHidden() and not spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsLadder": [{"height": 720, "bitrateKbps": 3000}, {"height": 360, "bitrateKbps": 800}], "hlsSegmentSeconds": 4})
+    assert [h for h, b in boxes.items() if b.isChecked()] == [720, 360] and spin.value() == 4
+    assert not boxes[1080].isEnabled() and boxes[720].isEnabled(), "no enlarging"
+    boxes[480].setChecked(True)
+    spin.setValue(2)
+    p = dlg.params()
+    assert p["hlsLadder"] == [720, 480, 360] and p["hlsSegmentSeconds"] == 2
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert dlg.hls_ladder_row.isHidden() and spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""
@@ -3084,6 +3121,13 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
         dlg.dvd_menu_chapters.setChecked(False)
         assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # DVD subtitles (CFA4-DVD-MENU-001 chapter 7): only for a DVD-Video folder, off until ticked
+        assert dlg.dvd_subtitles.isEnabled() and not dlg.dvd_subtitle_language.isEnabled()
+        assert dlg.params()["dvdSubtitles"] is False and "dvdSubtitleLanguage" not in dlg.params()
+        dlg.dvd_subtitles.setChecked(True)
+        dlg.dvd_subtitle_language.setText("HU")
+        assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
+        assert dlg.params()["dvdSubtitleLanguage"] == "hu"
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
@@ -3091,6 +3135,7 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
+        assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)
         dlg.audio_codec.setCurrentIndex(dlg.audio_codec.findData("ac3"))
@@ -16155,6 +16200,7 @@ def test_dcp_validation_window_shows_package_structure(app):
             {"id": "u1", "path": "cpl.xml", "state": "file", "size": 120, "packingList": False},
             {"id": "u2", "path": "pcm_1.mxf", "state": "missing", "size": None, "packingList": False},
             {"id": "u3", "path": "pkl.xml", "state": "file", "size": 90, "packingList": True},
+            {"id": "u4", "path": "pic.mxf", "state": "file", "size": 5, "packingList": False},
         ],
         "compositions": [
             {
@@ -16170,7 +16216,21 @@ def test_dcp_validation_window_shows_package_structure(app):
                                     "duration": 5,
                                     "language": "en",
                                     "markers": [{"label": "FFOC", "offset": 1}],
-                                }
+                                    "track": True,
+                                    "edit_rate": "24 1",
+                                    "encrypted": False,
+                                },
+                                {
+                                    "kind": "MainPicture",
+                                    "file": "pic.mxf",
+                                    "duration": 5,
+                                    "track": True,
+                                    "edit_rate": "24 1",
+                                    "frame_rate": "24 1",
+                                    "screen_aspect_ratio": {"Decimal": "1.85"},
+                                    "encrypted": True,
+                                },
+                                {"kind": "MainMarkers", "track": False},
                             ]
                         }
                     ],
@@ -16180,6 +16240,20 @@ def test_dcp_validation_window_shows_package_structure(app):
         "security": {
             "signedDocuments": [{"document": "cpl.xml", "kind": "composition"}],
             "encryptedAssets": [{"composition": "cpl.xml", "keyId": "urn:uuid:k"}],
+            "certificateChains": [
+                {
+                    "document": "cpl.xml",
+                    "kind": "composition",
+                    "signatureVerifies": False,
+                    "signatureProblem": "digest differs",
+                    "chainProblem": "the issuer of CS.x is not in KeyInfo",
+                    "chain": [
+                        {"role": "signer", "subject": "CS.x", "issuer": ".ca", "serial": "7", "notAfter": "2031-01-02T00:00:00+00:00", "validNow": False, "thumbprint": "ab" * 20},
+                        {"role": "root", "subject": ".ca", "serial": "1", "notAfter": "2040-01-02T00:00:00+00:00", "validNow": True, "thumbprint": "cd" * 20},
+                    ],
+                },
+                {"document": "pkl.xml", "kind": "packingList", "error": "not XML", "chain": []},
+            ],
         },
     }
     engine = Engine()
@@ -16212,8 +16286,8 @@ def test_dcp_validation_window_shows_package_structure(app):
         ok(info, None)
 
         top = dlg.package.topLevelItem(0)
-        assert top.text(0) == "ASSETMAP.xml" and top.childCount() == 3
-        by_name = {top.child(i).text(0): top.child(i) for i in range(3)}
+        assert top.text(0) == "ASSETMAP.xml" and top.childCount() == 4
+        by_name = {top.child(i).text(0): top.child(i) for i in range(4)}
         assert by_name["pcm_1.mxf"].text(3) != by_name["cpl.xml"].text(3)
         assert by_name["pkl.xml"].text(1) != by_name["pcm_1.mxf"].text(1)
         assert by_name["cpl.xml"].text(1) != by_name["pcm_1.mxf"].text(1)  # a composition is no track file
@@ -16221,12 +16295,42 @@ def test_dcp_validation_window_shows_package_structure(app):
         assert comp.text(0) == "Short"
         asset = comp.child(0).child(0)
         assert asset.text(0) == "pcm_1.mxf" and asset.text(1) == "MainSound" and asset.child(0).text(0) == "FFOC"
-        assert dlg.security.topLevelItem(0).childCount() == 1 and dlg.security.topLevelItem(1).childCount() == 1
+        assert dlg.security.topLevelItem(0).childCount() == 1 and dlg.security.topLevelItem(2).childCount() == 1
+
+        # the Details tab: picture and sound assets with what the CPL says, not the markers asset
+        assert dlg.tabs.indexOf(dlg.details) >= 0 and dlg.details.objectName() == "dcpval.details"
+        dcomp = dlg.details.topLevelItem(0)
+        groups = {dcomp.child(i).text(0): dcomp.child(i) for i in range(dcomp.childCount())}
+        assert len(groups) == 2 and sum(g.childCount() for g in groups.values()) == 2
+        rows = {g.child(0).text(0): g.child(0) for g in groups.values()}
+        assert rows["pic.mxf"].text(3) == "24 1" and rows["pic.mxf"].text(4) == "1.85"
+        assert rows["pic.mxf"].text(7) != rows["pcm_1.mxf"].text(7)  # encrypted or not
+        assert rows["pcm_1.mxf"].text(6) == "en"
+
+        # the Security tab: the certificate chain, signer first, with what is wrong
+        chains = dlg.security.topLevelItem(1)
+        assert chains.childCount() == 2
+        doc = chains.child(0)
+        assert doc.text(0) == "cpl.xml" and "digest differs" in doc.text(1)
+        assert "KeyInfo" in doc.child(0).text(0)  # the chain problem comes first
+        signer, root = doc.child(1), doc.child(2)
+        assert signer.text(0) == "CS.x" and signer.text(2) == "2031-01-02" and signer.text(3) == "ab" * 20
+        assert root.text(0) == ".ca" and root.text(1) != signer.text(1)
+        assert signer.child(0).text(1) == "7"
+        assert "not XML" in chains.child(1).text(1)
 
         # double-click on the finding: the package tree shows the file it names
         dlg.tabs.setCurrentWidget(dlg.findings)
         dlg._jump_to_finding(0, 0)
         assert dlg.tabs.currentWidget() is dlg.package and dlg.package.currentItem().text(0) == "pcm_1.mxf"
+        # Enter does the same, and a finding that names only an asset id finds the asset's file
+        dlg.findings.setRowCount(2)
+        from PySide6.QtWidgets import QTableWidgetItem
+
+        dlg.findings.setItem(1, 2, QTableWidgetItem("u4"))
+        dlg.tabs.setCurrentWidget(dlg.findings)
+        dlg._jump_to_finding(1, 0)
+        assert dlg.tabs.currentWidget() is dlg.package and dlg.package.currentItem().text(0) == "pic.mxf"
 
         # a failed structure read only says so
         dlg._package_failed("boom")

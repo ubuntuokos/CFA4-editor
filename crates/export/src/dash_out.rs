@@ -44,10 +44,28 @@ pub struct DashRepresentation {
     pub segments: Vec<u64>,
 }
 
+/// A WebVTT subtitle file as a text AdaptationSet: one whole `.vtt` file (`BaseURL`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct DashText {
+    /// `Representation@id` (unique in the manifest).
+    pub id: String,
+    /// BCP-47 language (`lang`); empty leaves the attribute out.
+    pub language: String,
+    /// File name of the `.vtt` file.
+    pub file: String,
+    /// Bits per second.
+    pub bandwidth: u64,
+}
+
 /// The MPD for `reps`, lasting `duration_seconds`. Video and audio Representations go into separate
 /// AdaptationSets (video first). File names are XML-escaped, and `$` (the template marker) is
 /// doubled as the template syntax requires.
 pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
+    dash_mpd_with_text(duration_seconds, reps, &[])
+}
+
+/// [`dash_mpd`] with a text AdaptationSet (`text/vtt`) for each of `texts`, after the sound.
+pub fn dash_mpd_with_text(duration_seconds: f64, reps: &[DashRepresentation], texts: &[DashText]) -> String {
     let secs = if duration_seconds.is_finite() { duration_seconds.max(0.0) } else { 0.0 };
     let min_buffer = reps.iter().flat_map(|r| r.segments.iter().map(move |&d| d as f64 / f64::from(r.timescale.max(1)))).fold(0.0, f64::max).ceil().max(1.0);
     let mut m = String::new();
@@ -68,8 +86,24 @@ pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
         }
         m += "    </AdaptationSet>\n";
     }
+    let first_text = video_sets(reps);
+    for (n, t) in texts.iter().enumerate() {
+        let lang = if t.language.is_empty() { String::new() } else { format!(" lang=\"{}\"", xml(&t.language)) };
+        let _ = writeln!(m, "    <AdaptationSet id=\"{}\" contentType=\"text\" mimeType=\"text/vtt\"{lang}>", first_text + n);
+        let _ = writeln!(m, "      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"subtitle\"/>");
+        let _ = writeln!(m, "      <Representation id=\"{}\" bandwidth=\"{}\">", xml(&t.id), t.bandwidth.max(1));
+        let _ = writeln!(m, "        <BaseURL>{}</BaseURL>", xml(&t.file));
+        m += "      </Representation>\n    </AdaptationSet>\n";
+    }
     m += "  </Period>\n</MPD>\n";
     m
+}
+
+/// How many AdaptationSets the picture and the sound make.
+fn video_sets(reps: &[DashRepresentation]) -> usize {
+    let video = reps.iter().any(|r| matches!(r.media, DashMedia::Video { .. }));
+    let audio = reps.iter().any(|r| matches!(r.media, DashMedia::Audio { .. }));
+    usize::from(video) + usize::from(audio)
 }
 
 fn representation(m: &mut String, r: &DashRepresentation) {

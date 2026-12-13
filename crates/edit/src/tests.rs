@@ -1107,6 +1107,7 @@ fn trim_caption_shorter_than_min_duration_does_not_cross_bounds() {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                ext: Default::default(),
             });
         }
         fx.seq.caption_tracks.push(tr);

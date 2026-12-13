@@ -10,12 +10,14 @@
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
+pub mod clf;
 pub mod grade;
 pub mod log;
 pub mod lut;
 pub mod spaces;
 pub mod transform;
 
+pub use clf::Clf;
 pub use grade::GradeSpace;
 pub use log::LogCurve;
 pub use lut::{Lut, Lut1d, Lut3d, LutFormat};

@@ -50,6 +50,8 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_ENCRYPTION,
     RDD52_METADATA,
     RDD52_MIC,
+    RDD52_TRACKS,
+    RDD52_TIMED_TEXT,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -200,6 +202,8 @@ impl Run<'_> {
             RDD52_ENCRYPTION,
             RDD52_METADATA,
             RDD52_MIC,
+            RDD52_TRACKS,
+            RDD52_TIMED_TEXT,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -314,8 +318,12 @@ impl Run<'_> {
             self.done.insert(SUB_DOCUMENTS);
             return;
         }
-        let Some(r) = crate::subtitles::check(&self.root, cpls, files, self.request.limits.document, self.control) else { return };
-        self.rule(SUB_DOCUMENTS, r);
+        let rdd52 = self.request.profile.contains(RDD52_TIMED_TEXT);
+        let Some(r) = crate::subtitles::check(&self.root, cpls, files, self.request.limits.document, rdd52, self.control) else { return };
+        self.rule(SUB_DOCUMENTS, r.sub);
+        if rdd52 {
+            self.rule(RDD52_TIMED_TEXT, r.rdd52);
+        }
     }
 
     /// DCP-07: sound, loudness and immersive audio. Measuring loudness reads every sample and
@@ -458,6 +466,9 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_ENCRYPTION) {
             self.rule(RDD52_ENCRYPTION, crate::rdd52::encryption(cpls));
+        }
+        if self.request.profile.contains(RDD52_TRACKS) {
+            self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
         }
         if self.request.profile.contains(RDD52_METADATA) {
             self.rule(RDD52_METADATA, crate::rdd52::metadata(cpls));
