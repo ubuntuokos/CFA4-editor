@@ -1618,6 +1618,7 @@ dependencies = [
  "cfa4-realmedia",
  "cfa4-realvideo",
  "cfa4-roq",
+ "cfa4-route",
  "cfa4-shorten",
  "cfa4-smacker",
  "cfa4-speex",

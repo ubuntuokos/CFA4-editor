@@ -234,6 +234,9 @@ if has restricted; then
   RESTRICTED="$WORK/restricted"
   bash "$HERE/stage-ffmpeg.sh" --restricted --build "$FFMPEG_BUILD-restricted" \
     --dest "$RESTRICTED/opt/cfa4/ffmpeg-$FFMPEG_VERSION-restricted" --depends-out "$WORK/restricted-depends.txt"
+  # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
+  # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
+  bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"
