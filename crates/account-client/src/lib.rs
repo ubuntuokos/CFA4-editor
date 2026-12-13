@@ -275,6 +275,7 @@ fn valid_client_id(s: &str) -> bool {
 }
 
 pub mod pkce;
+pub mod device;
 
 #[cfg(test)]
 mod tests;
