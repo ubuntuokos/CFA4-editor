@@ -2693,6 +2693,41 @@
   {
    "class": "other",
    "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf_broadcast.rs",
+   "name": "Finding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "Profile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf_broadcast.rs",
+   "name": "Report"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "Severity"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "VideoRange"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
    "kind": "enum",
    "module": "grade.rs",
    "name": "GradeSpace"
