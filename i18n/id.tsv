@@ -4231,6 +4231,16 @@
 	Clear Legibility Markers	Hapus Penanda Keterbacaan
 	Text legibility: no problems found	Keterbacaan teks: tidak ada masalah
 	Text legibility: {count} problems marked on the timeline (orange markers)	Keterbacaan teks: {count} masalah ditandai di linimasa (penanda oranye)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Gulir Sinkron Vertikal
+	Rolls per Second	Guliran per Detik
+	Bar Height	Tinggi Bilah Sinkron
+	Tear	Sobekan
+	TV Reception	Penerimaan TV
+	Ghost Offset	Offset Bayangan
+	Ghost Strength	Kekuatan Bayangan
+	Interference	Interferensi
+	Old TV	TV Lama
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Pengurangan Bit
 	Bits per Channel	Bit per Kanal
@@ -4666,6 +4676,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	halaman {page}: templat grafis “{template}” tidak punya bidang untuk seluruh teks blok; sisanya dihilangkan
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	halaman {page}: bidang templat “{control}” → “{part}” tidak dipakai (tidak ada kontrol teks itu, atau bukan kepala, badan, atau ekor)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	halaman {page}: gambar dihilangkan pada halaman judul, kredit pembuka, bab, dan lower third
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Gagap
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Panjang Irisan
+	Probability	Probabilitas
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Warna Otomatis
 	Auto Contrast	Kontras Otomatis
@@ -4675,6 +4692,9 @@
 	Black Clip	Potong Hitam
 	White Clip	Potong Putih
 	Snap Neutral Midtones	Netralkan Nada Tengah
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Geser ke Bawah
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Memindahkan gambar 2,39:1 berbingkai hitam ke bagian bawah bingkai: kedua bilah hitam di atas, ruang untuk subtitle
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% Kiri Atas
 	Picture-in-picture: 35 % scale in the upper left	Gambar-dalam-gambar: skala 35 % di kiri atas
@@ -4686,6 +4706,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kiri bingkai
 	Split Screen Right	Layar Terbagi Kanan
 	Split screen: the middle half of the picture fills the right half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kanan bingkai
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Peta Gradien
+	Night Vision	Penglihatan Malam
+	Midtone Color	Warna Nada Tengah
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Kekuatan Garis Pindai
@@ -4712,6 +4737,13 @@
 	Lower Threshold	Ambang Bawah
 	Upper Threshold	Ambang Atas
 	Ascending	Naik
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Pancaran Bintang
+	Diffraction	Difraksi
+	Light Trails	Jejak Cahaya
+	Trail Length	Panjang Jejak
+	Neon	Neon
+	Hue Drift	Pergeseran Rona
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Pengurangan Derau Temporal
 	Frames Each Side	Bingkai di Tiap Sisi
@@ -4863,6 +4895,8 @@
 	24-bit	24-bit
 	32-bit float	32-bit float
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch Pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu
@@ -4871,6 +4905,11 @@
 	Encode Resolution	Resolusi Enkode
 	Half	Setengah
 	Quarter	Seperempat
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch Cepat
+	Kaleidoscope Mirror	Cermin Kaleidoskop
+	Glitch Amount	Jumlah Glitch
+	Channel Shift	Pergeseran Kanal
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Mekar
 	Start Time (seconds)	Waktu Mulai (detik)
@@ -5991,3 +6030,56 @@
 	Show origins	Tampilkan asal
 	HLS ABR ladder	Tangga HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Tangga HTTP Live Streaming: H.264 pada 1080p, 720p, 480p, dan 360p (6, 3, 1,5, dan 0,8 Mbps), AAC 160 kbps, segmen 6 detik; versi yang lebih tinggi dari sekuens dihilangkan
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Layar untuk pemutaran layar penuh
+	Warn when free space is below	Peringatkan jika ruang kosong di bawah
+	When a camera card is inserted	Saat kartu kamera dimasukkan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Putih, bergaris tepi
+	White on a dark box	Putih di atas kotak gelap
+	Yellow, outlined	Kuning, bergaris tepi
+	Make Captions	Buat takarir
+	Transcribing…	Mentranskripsikan…
+	{count} captions	{count} takarir
+	No captions yet	Belum ada takarir
+	Make Quick Clip Captions	Buat takarir klip cepat
+	Quick Clip Caption Style	Gaya takarir klip cepat
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Akselerasi AMD: tersedia dengan GPU ini (eksperimental)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Akselerasi AMD: hanya CPU (runtime ROCm tidak dapat digunakan)
+	ROCm runtime: {version}	Runtime ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: belum terpasang. Lingkungan runtime mati.
+	Status: installed and off.	Status: terpasang dan mati.
+	Status: running.	Status: berjalan.
+	I understand the warning above and want to use the runtime.	Saya memahami peringatan di atas dan ingin menggunakan runtime.
+	No sound folder	Tidak ada folder suara
+	Search sounds	Cari suara
+	Place at playhead	Tempatkan di kepala putar
+	{n} sounds loaded.	{n} suara dimuat.
+	{n} sounds were refused (first: {id}: {reason}).	{n} suara ditolak (pertama: {id}: {reason}).
+	{n} sounds	{n} suara
+	Licence: {spdx}	Lisensi: {spdx}
+	Source: {source}	Sumber: {source}
+	Credit: {credit}	Kredit: {credit}
+	Sound Effects	Efek Suara
+	No style folder	Tidak ada folder gaya
+	No style	Tanpa gaya
+	Open styles…	Buka gaya…
+	{n} styles loaded.	{n} gaya dimuat.
+	{n} styles were refused (first: {folder}: {message}).	{n} gaya ditolak (pertama: {folder}: {message}).
+	Roles: {roles}	Peran: {roles}
+	Stream Copy	Salin aliran
+	Stream Copy failed.	Penyalinan aliran gagal.
+	Bit-exact	Identik bit demi bit
+	Compatible	Kompatibel
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Pertahankan
+	Verify	Verifikasi
+	Copying…	Menyalin…
+	Cancelling…	Membatalkan…
+	Guarantee	Jaminan
+	Multiplex	Multipleks
+	Service name	Nama layanan
+	Service provider	Penyedia layanan
+	Timestamps	Stempel waktu

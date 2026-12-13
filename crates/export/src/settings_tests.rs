@@ -2233,6 +2233,52 @@ fn add_caption_track(p: &mut Arc<Project>, seq: ItemId, name: &str, language: &s
 }
 
 #[test]
+fn hls_writes_alternative_sounds_from_chosen_tracks() {
+    let (mut p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 7);
+    // a second sound track with the same clip, quieter
+    let second = {
+        let q = Arc::make_mut(&mut p);
+        let id = cfa4_project::TrackId(q.alloc_id());
+        let sq = q.sequence_mut(seq).unwrap();
+        let mut t = sq.audio_tracks[0].clone();
+        t.id = id;
+        t.volume_db = -30.0;
+        sq.audio_tracks.push(t);
+        id
+    };
+    let dir = Scratch::new("hls-alt-audio");
+    let path = dir.path("Demo.m3u8");
+    let mut s =
+        ExportSettings { format: Format::Hls, path: path.clone(), bitrate_kbps: 300, hls_segment_seconds: Some(3), dash_manifest: true, ..Default::default() };
+    s.hls_audio_language = "hu".into();
+    s.hls_audio_renditions = vec![crate::HlsAudioRendition { name: "Commentary".into(), language: "en".into(), tracks: vec![second], default: false }];
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let media: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=AUDIO")).collect();
+    assert_eq!(media.len(), 2, "{m3u8}");
+    assert!(media[0].contains("NAME=\"Main\"") && media[0].contains("LANGUAGE=\"hu\"") && media[0].contains("DEFAULT=YES"), "{}", media[0]);
+    assert!(media[1].contains("NAME=\"Commentary\"") && media[1].contains("LANGUAGE=\"en\"") && media[1].contains("URI=\"Demo_audio_1.m3u8\""), "{}", media[1]);
+    let main = extinf(&std::fs::read_to_string(dir.path("Demo_audio.m3u8")).unwrap());
+    let alt = extinf(&std::fs::read_to_string(dir.path("Demo_audio_1.m3u8")).unwrap());
+    assert_eq!(main, alt, "the sounds are cut at the same times");
+    assert_eq!(main.len(), 3, "{main:?}");
+    for n in 0..3 {
+        assert!(r.extra_files.contains(&dir.path(&format!("Demo_audio_1_{n:05}.m4s"))));
+    }
+    // the mixes differ: the main one has both tracks, the alternative only the quiet one
+    let a = std::fs::read(dir.path("Demo_audio_00000.m4s")).unwrap();
+    let b = std::fs::read(dir.path("Demo_audio_1_00000.m4s")).unwrap();
+    assert_ne!(a, b);
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("lang=\"en\"") && mpd.contains("value=\"commentary\"") && mpd.contains("value=\"main\""), "{mpd}");
+
+    // an unknown track is refused before anything is written
+    s.hls_audio_renditions[0].tracks = vec![cfa4_project::TrackId(987_654)];
+    assert!(export(&p, seq, &s, &m, &Progress::default()).is_err());
+}
+
+#[test]
 fn hls_writes_the_caption_tracks_as_webvtt_renditions() {
     let (mut p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
     add_caption_track(&mut p, seq, "English", "en", true, &[(1.0, 2.0, "Hello"), (2.5, 4.0, "Crossing"), (7.0, 7.5, "Late")]);

@@ -256,3 +256,23 @@ fn rdd52_timed_text_forbids_images_fades_overlap_and_a_fourth_line_in_closed_cap
     let f = rdd52_findings("rdd52-text-main", &dc_subtitle(SUB, "Font1", body), "MainSubtitle");
     assert!(!f.iter().any(|(s, _)| *s == Status::Fail), "{f:?}");
 }
+
+#[test]
+fn rdd52_timed_text_limits_the_length_of_a_line_and_the_character_set() {
+    let long = "x".repeat(33);
+    let body = format!(
+        r#"<Subtitle SpotNumber="1" TimeIn="00:00:05:000" TimeOut="00:00:08:000"><Text VPosition="10">{long}</Text><Text VPosition="20">日本語</Text><Text VPosition="30">♪ é</Text></Subtitle>"#
+    );
+    let f = rdd52_findings("rdd52-text-chars", &dc_subtitle(SUB, "Font1", &body), "MainClosedCaption");
+    assert!(has(&f, Status::Fail, "line has 33 characters; RDD 52 10.4 allows 32"), "{f:?}");
+    assert!(has(&f, Status::Warning, "outside ISO 8859-1"), "{f:?}");
+    // a main subtitle line: 60 characters is only a recommendation, 80 a failure
+    let body = format!(
+        r#"<Subtitle SpotNumber="1" TimeIn="00:00:05:000" TimeOut="00:00:08:000"><Text VPosition="10">{}</Text><Text VPosition="20">{}</Text></Subtitle>"#,
+        "y".repeat(60),
+        "z".repeat(80)
+    );
+    let f = rdd52_findings("rdd52-text-main-chars", &dc_subtitle(SUB, "Font1", &body), "MainSubtitle");
+    assert!(has(&f, Status::Warning, "60 characters; RDD 52 recommends 52"), "{f:?}");
+    assert!(has(&f, Status::Fail, "80 characters; RDD 52 allows at most 79"), "{f:?}");
+}

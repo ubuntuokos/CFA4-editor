@@ -2667,6 +2667,53 @@ def test_export_hls_ladder_and_segment_length_rows(app):
     dlg.deleteLater()
 
 
+def test_export_hls_subtitles_and_alternative_sound_rows(app):
+    """HLS-ABR B3: the subtitle switch and the alternative sounds show for HLS only and are sent once changed
+    (``hlsSubtitles``, ``hlsAudioRenditions`` with the tracks as typed)."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    box = dlg.findChild(QtWidgets.QCheckBox, "export.video.hlsSubtitles")
+    add = dlg.findChild(QtWidgets.QPushButton, "export.video.hlsAudioAdd")
+    assert box is dlg.hls_subtitles and box.isChecked() and add is dlg.hls_audio_add
+    assert not box.isHidden() and not dlg.hls_audio_row.isHidden()
+    p = dlg.params()
+    assert "hlsSubtitles" not in p and "hlsAudioRenditions" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsSubtitles": False, "hlsAudioRenditions": [{"name": "Commentary", "language": "en", "tracks": [7, 8], "default": True}]})
+    assert not box.isChecked() and len(dlg.hls_audio_rows) == 1
+    row = dlg.hls_audio_rows[0]
+    assert row.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.tracks").text() == "7, 8"
+    assert "hlsAudioRenditions" not in dlg.params()
+    add.click()
+    new = dlg.hls_audio_rows[1]
+    new.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.name").setText("Dub")
+    new.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.tracks").setText("A3, A4")
+    box.setChecked(True)
+    p = dlg.params()
+    assert p["hlsSubtitles"] is True
+    assert p["hlsAudioRenditions"] == [
+        {"name": "Commentary", "language": "en", "tracks": [7, 8], "default": True},
+        {"name": "Dub", "language": "", "tracks": ["A3", "A4"], "default": False},
+    ]
+    new.findChild(QtWidgets.QPushButton, "export.video.hlsAudio.remove").click()
+    assert len(dlg.hls_audio_rows) == 1 and len(dlg.params()["hlsAudioRenditions"]) == 1
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert box.isHidden() and dlg.hls_audio_row.isHidden()
+    p = dlg.params()
+    assert "hlsSubtitles" not in p and "hlsAudioRenditions" not in p
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""
@@ -5585,7 +5632,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -5658,7 +5705,7 @@ def test_tools_menu_groups_video_audio_and_publication_tools(app, fake_engine: P
         video, audio, publication = subs
         video.aboutToShow.emit()
         ids = {a.objectName(): a for a in video.actions() if not a.isSeparator() and a.menu() is None}
-        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.showGopMarks"]
+        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.streamCopy", "tools.video.showGopMarks"]
         # the Publish submenu (DCP-o-matic, plan CFA4-DCPOMATIC-001 phase 4) follows the GOP toggle
         assert [a.menu().objectName() for a in video.actions() if a.menu()] == ["menu.Tools.Video.Publish"]
         assert not ids["tools.video.smartCut"].isEnabled()  # no clip in the Source monitor

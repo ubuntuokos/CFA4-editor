@@ -30,7 +30,6 @@ fájlok listája bővül.
 | `CFA4-DEV-OPENSET-LLM-001-rekonstrukcio` | [CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md](CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md) | nincs megadva | – |
 | `CFA4-MODEL-MANAGER-001` | [CFA4-MODEL-MANAGER-001.md](CFA4-MODEL-MANAGER-001.md) | nincs megadva | – |
 | `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
-| `CFA4-TERV-ELLENORZES-2026-12-06` | [CFA4-TERV-ELLENORZES-2026-12-06.md](CFA4-TERV-ELLENORZES-2026-12-06.md) | nincs megadva | – |
 | `CFA4-AACS-001` | [CFA4-AACS-001.md](CFA4-AACS-001.md) | fut | 2026-12-12 |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
 | `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |

@@ -85,6 +85,15 @@ CFA4_THIRD_PARTY_LICENSES_FILE="$work/THIRD-PARTY-LICENSES.txt" CFA4_SBOM_FILE="
   copy_docs "$STAGE/usr/share/doc/cfa4"
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+# the adapter decks' rules are generated from the catalogue; a test compares this copy (AC-12 T1)
+install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
+# AC-12 T2/T3: both rule files are staged mode 0644, and their syntax is valid where udevadm exists
+for rule in 70-cfa4-surfaces.rules 71-cfa4-deck-adapters.rules; do
+  [ "$(stat -c %a "$STAGE/usr/lib/udev/rules.d/$rule")" = 644 ] || { echo "udev rule $rule is not mode 0644" >&2; exit 1; }
+done
+if command -v udevadm >/dev/null 2>&1 && udevadm verify --help >/dev/null 2>&1; then
+  udevadm verify "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
+fi
 install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 

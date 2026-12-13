@@ -13,7 +13,8 @@
 use crate::lane::{self, LaneIn, LaneOut, Queued};
 use crate::midi::{self, Port};
 use alsa::Direction;
-use alsa::seq::{Addr, EventType, MidiEvent, PortCap, PortSubscribe, PortType, Seq};
+use alsa::seq::{Addr, MidiEvent, PortCap, PortSubscribe, PortType, Seq};
+use cfa4_alsa_announce::Announce;
 use cfa4_surface_model::midi::is_timing;
 use cfa4_surface_model::{DeviceCounters, DeviceId, MAX_RAW, MonoNs};
 use std::collections::HashMap;
@@ -164,7 +165,7 @@ fn run(lane: LaneIn, monitor: &SyncSender<MidiMessage>, stop: &AtomicBool, monit
         }
     };
     // hot-plug: the System Announce port tells about ports that come and go
-    subscribe(&seq, Addr::system_announce(), me);
+    cfa4_alsa_announce::subscribe(&seq, me.into());
     let mut devices: HashMap<(i32, i32), DeviceId> = HashMap::new();
     for p in midi::all_ports(&seq) {
         let addr = Addr { client: p.client, port: p.port };
@@ -193,23 +194,26 @@ fn run(lane: LaneIn, monitor: &SyncSender<MidiMessage>, stop: &AtomicBool, monit
                 }
             };
             let source = ev.get_source();
-            match ev.get_type() {
-                EventType::PortStart => {
-                    if let Some(a) = ev.get_data::<Addr>()
-                        && let Some(id) = candidate(&seq, a, me.client)
-                        && subscribe(&seq, a, me)
-                    {
-                        devices.insert((a.client, a.port), id);
+            if let Some(announce) = cfa4_alsa_announce::from_event(&mut ev) {
+                match announce {
+                    Announce::PortStart(a) => {
+                        let a = Addr::from(a);
+                        if let Some(id) = candidate(&seq, a, me.client)
+                            && subscribe(&seq, a, me)
+                        {
+                            devices.insert((a.client, a.port), id);
+                        }
                     }
-                    continue;
-                }
-                EventType::PortExit => {
-                    if let Some(a) = ev.get_data::<Addr>() {
+                    Announce::PortExit(a) => {
                         devices.remove(&(a.client, a.port));
                     }
-                    continue;
+                    // a client that vanished takes its ports with it, even if a PortExit was lost
+                    Announce::ClientExit(client) => {
+                        cfa4_alsa_announce::forget_client(&mut devices, client);
+                    }
+                    Announce::ClientStart(_) => {} // its ports follow as PortStart
                 }
-                _ => {}
+                continue;
             }
             let Some(device) = devices.get(&(source.client, source.port)).cloned() else { continue };
             let Ok(n) = coder.decode(&mut buf, &mut ev) else { continue }; // not a MIDI message

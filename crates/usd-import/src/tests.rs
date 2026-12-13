@@ -177,3 +177,56 @@ fn real_worker_refuses_garbage_files() {
         assert!(import_file(&w, &file, &Limits::default()).is_err(), "{name}");
     }
 }
+
+/// U2-A2 (the fuzz gate of SB-G6, for `import`): truncations, byte flips and wrong sizes of a USDA seed and, when the
+/// probe worker (`CFA4_USD_PROBE`) is there to write them, USDC and USDZ seeds. Always `Ok` or `Err`, never a host
+/// panic, never a hang; a scene that comes back is valid. `CFA4_USD_FUZZ_ITERS=7500` for the long run.
+#[test]
+fn real_worker_survives_hostile_files() {
+    let Some(w) = real() else { return };
+    let w = w.with_timeout(Duration::from_secs(20));
+    let d = tmp("hostile");
+    assert!(import_file(&w, &d.join("missing.usda"), &Limits::default()).is_err());
+    let iters: u32 = std::env::var("CFA4_USD_FUZZ_ITERS").ok().and_then(|v| v.parse().ok()).unwrap_or(60);
+    let mut seed = 0x9e37_79b9_u32;
+    let mut next = || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        seed
+    };
+    let mut seeds = vec![("s.usda", SCENE.as_bytes().to_vec())];
+    if let Ok(probe) = cfa4_usd_probe::Worker::discover() {
+        let probe = match std::env::var_os("CFA4_USD_ROOT") {
+            Some(r) => probe.with_usd_root(r),
+            None => probe,
+        };
+        for name in ["s.usdc", "s.usdz"] {
+            let f = d.join(name);
+            if probe.write_selftest(&f).is_ok()
+                && let Ok(b) = fs::read(&f)
+            {
+                seeds.push((name, b));
+            }
+        }
+    }
+    for i in 0..iters {
+        let (name, good) = &seeds[(i as usize) % seeds.len()];
+        let mut bytes = good.clone();
+        match i % 3 {
+            0 => bytes.truncate((next() as usize) % bytes.len()),
+            1 => {
+                for _ in 0..8 {
+                    let at = (next() as usize) % bytes.len();
+                    bytes[at] ^= (next() >> 24) as u8 | 1;
+                }
+            }
+            _ => {
+                let at = (next() as usize) % bytes.len();
+                let end = (at + 8).min(bytes.len());
+                bytes[at..end].fill(0xff);
+            }
+        }
+        let f = d.join(format!("m-{name}"));
+        fs::write(&f, &bytes).unwrap();
+        let _ = import_file(&w, &f, &Limits::default());
+    }
+}

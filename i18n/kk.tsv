@@ -4225,6 +4225,16 @@ export.summary	Low	төмен
 	Clear Legibility Markers	Оқылу белгілерін тазалау
 	Text legibility: no problems found	Мәтіннің оқылуы: ақау табылмады
 	Text legibility: {count} problems marked on the timeline (orange markers)	Мәтіннің оқылуы: уақыт сызығында {count} ақау белгіленді (қызғылт сары белгілер)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Тік синхрондау айналымы
+	Rolls per Second	Секундтағы айналымдар
+	Bar Height	Синхрондау жолағының биіктігі
+	Tear	Жыртылу
+	TV Reception	ТД қабылдауы
+	Ghost Offset	Елес ығысуы
+	Ghost Strength	Елес күші
+	Interference	Кедергі
+	Old TV	Ескі теледидар
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Бит тереңдігін азайту
 	Bits per Channel	Арнаға бит
@@ -4660,6 +4670,13 @@ export.summary	Low	төмен
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}-бет: «{template}» графикалық үлгісінде блоктың барлық мәтініне өріс жоқ; қалғаны алынып тасталды
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}-бет: «{control}» → «{part}» үлгі өрісі қолданылмайды (мұндай мәтін басқару элементі жоқ немесе ол тақырып, негізгі мәтін не соңғы бөлік емес)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}-бет: тақырып, бастапқы титр, тарау және төменгі жолақ беттерінде суреттер алынып тасталады
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Бит ұсақтағыш
+	Stutter	Тұтығу
+	Downsample	Дискреттеуді азайту
+	Period	Кезең
+	Slice Length	Үзінді ұзындығы
+	Probability	Ықтималдық
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоматты түс
 	Auto Contrast	Автоматты контраст
@@ -4669,6 +4686,9 @@ export.summary	Low	төмен
 	Black Clip	Қараны кесу
 	White Clip	Ақты кесу
 	Snap Neutral Midtones	Бейтарап орта реңктер
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Төменге жылжыту
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Қара жолақты 2,39:1 кескінді кадрдың төменгі шетіне жылжытады: екі қара жолақ та жоғарыда, субтитрлерге орын қалады
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% жоғарғы солда
 	Picture-in-picture: 35 % scale in the upper left	Кескін ішіндегі кескін: жоғарғы солда 35% масштаб
@@ -4680,6 +4700,11 @@ export.summary	Low	төмен
 	Split screen: the middle half of the picture fills the left half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың сол жартысын толтырады
 	Split Screen Right	Бөлінген экран оң жақ
 	Split screen: the middle half of the picture fills the right half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың оң жартысын толтырады
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Екі реңкті
+	Gradient Map	Градиент картасы
+	Night Vision	Түнгі көру
+	Midtone Color	Орта реңктер түсі
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Жолақтар күші
@@ -4706,6 +4731,13 @@ export.summary	Low	төмен
 	Lower Threshold	Төменгі шек
 	Upper Threshold	Жоғарғы шек
 	Ascending	Өсу бойынша
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Жұлдыз сәулелері
+	Diffraction	Дифракция
+	Light Trails	Жарық іздері
+	Trail Length	Із ұзындығы
+	Neon	Неон
+	Hue Drift	Реңк ығысуы
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Уақыттық шуды азайту
 	Frames Each Side	Әр жақтағы кадрлар
@@ -4857,6 +4889,8 @@ export.summary	Low	төмен
 	24-bit	24 бит
 	32-bit float	32 бит қалқымалы нүкте
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Ақау серпілісі
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Қалдық
@@ -4865,6 +4899,11 @@ export.summary	Low	төмен
 	Encode Resolution	Кодтау ажыратымдылығы
 	Half	Жарты
 	Quarter	Ширек
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Жылдам ақау
+	Kaleidoscope Mirror	Калейдоскоп айнасы
+	Glitch Amount	Ақау күші
+	Channel Shift	Арналардың ығысуы
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh гүлденуі
 	Start Time (seconds)	Басталу уақыты (секунд)
@@ -5985,3 +6024,56 @@ export.summary	Low	төмен
 	Show origins	Шығу тегін көрсету
 	HLS ABR ladder	HLS ABR баспалдағы
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming баспалдағы: H.264 1080p, 720p, 480p және 360p (6, 3, 1,5 және 0,8 Мбит/с), AAC 160 кбит/с, 6 секундтық сегменттер; реттіліктен биік нұсқалар алынып тасталады
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Толық экранда ойнату экраны
+	Warn when free space is below	Бос орын мынадан аз болса, ескерту
+	When a camera card is inserted	Камера картасы салынғанда
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Ақ, контурлы
+	White on a dark box	Қараңғы аядағы ақ
+	Yellow, outlined	Сары, контурлы
+	Make Captions	Субтитрлер жасау
+	Transcribing…	Транскрипциялануда…
+	{count} captions	Субтитрлер: {count}
+	No captions yet	Әзірге субтитр жоқ
+	Make Quick Clip Captions	Жылдам клип субтитрлерін жасау
+	Quick Clip Caption Style	Жылдам клип субтитрлерінің стилі
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD жеделдету: осы GPU-да қолжетімді (эксперименттік)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD жеделдету: тек CPU (ROCm орындау ортасы жарамсыз)
+	ROCm runtime: {version}	ROCm орындау ортасы: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Күйі: орнатылмаған. Орындау ортасы өшірулі.
+	Status: installed and off.	Күйі: орнатылған, өшірулі.
+	Status: running.	Күйі: жұмыс істеп тұр.
+	I understand the warning above and want to use the runtime.	Жоғарыдағы ескертуді түсіндім және орындау ортасын пайдаланғым келеді.
+	No sound folder	Дыбыс қалтасы жоқ
+	Search sounds	Дыбыстарды іздеу
+	Place at playhead	Ойнату басына орналастыру
+	{n} sounds loaded.	{n} дыбыс жүктелді.
+	{n} sounds were refused (first: {id}: {reason}).	{n} дыбыс қабылданбады (біріншісі: {id}: {reason}).
+	{n} sounds	{n} дыбыс
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Көзі: {source}
+	Credit: {credit}	Авторлық көрсету: {credit}
+	Sound Effects	Дыбыстық эффекттер
+	No style folder	Стиль қалтасы жоқ
+	No style	Стильсіз
+	Open styles…	Стильдерді ашу…
+	{n} styles loaded.	{n} стиль жүктелді.
+	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
+	Roles: {roles}	Рөлдер: {roles}
+	Stream Copy	Ағынды көшіру
+	Stream Copy failed.	Ағынды көшіру сәтсіз аяқталды.
+	Bit-exact	Биттік дәл
+	Compatible	Үйлесімді
+	MPEG-TS profile	MPEG-TS профилі
+	Preserve	Сақтау
+	Verify	Тексеру
+	Copying…	Көшіру…
+	Cancelling…	Бас тарту…
+	Guarantee	Кепілдік
+	Multiplex	Мультиплекс
+	Service name	Қызмет атауы
+	Service provider	Қызмет жеткізушісі
+	Timestamps	Уақыт белгілері

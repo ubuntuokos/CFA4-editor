@@ -4223,6 +4223,16 @@ export.summary	Low	thấp
 	Clear Legibility Markers	Xóa điểm đánh dấu độ dễ đọc
 	Text legibility: no problems found	Độ dễ đọc của chữ: không có vấn đề
 	Text legibility: {count} problems marked on the timeline (orange markers)	Độ dễ đọc của chữ: {count} vấn đề được đánh dấu trên dòng thời gian (điểm đánh dấu màu cam)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Cuộn đồng bộ dọc
+	Rolls per Second	Số lần cuộn mỗi giây
+	Bar Height	Chiều cao thanh đồng bộ
+	Tear	Xé hình
+	TV Reception	Thu sóng TV
+	Ghost Offset	Độ lệch bóng ma
+	Ghost Strength	Cường độ bóng ma
+	Interference	Nhiễu sóng
+	Old TV	TV cũ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Giảm bit
 	Bits per Channel	Số bit mỗi kênh
@@ -4658,6 +4668,13 @@ export.summary	Low	thấp
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	trang {page}: mẫu đồ họa “{template}” không có trường cho toàn bộ văn bản của khối; phần còn lại bị bỏ
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	trang {page}: trường mẫu “{control}” → “{part}” không được dùng (không có điều khiển văn bản đó, hoặc không phải đầu, thân hay đuôi)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	trang {page}: hình ảnh bị bỏ trên các trang tiêu đề, phần mở đầu, chương và dải chữ dưới
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Lặp giật
+	Downsample	Giảm mẫu
+	Period	Chu kỳ
+	Slice Length	Độ dài lát cắt
+	Probability	Xác suất
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Màu tự động
 	Auto Contrast	Tương phản tự động
@@ -4667,6 +4684,9 @@ export.summary	Low	thấp
 	Black Clip	Cắt đen
 	White Clip	Cắt trắng
 	Snap Neutral Midtones	Trung hòa tông trung bình
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Đẩy xuống dưới
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Đẩy hình 2,39:1 có viền đen xuống đáy khung hình: cả hai viền đen ở trên, chừa chỗ cho phụ đề
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% trên trái
 	Picture-in-picture: 35 % scale in the upper left	Hình trong hình: tỷ lệ 35 % ở góc trên trái
@@ -4678,6 +4698,11 @@ export.summary	Low	thấp
 	Split screen: the middle half of the picture fills the left half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa trái khung hình
 	Split Screen Right	Chia màn hình phải
 	Split screen: the middle half of the picture fills the right half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa phải khung hình
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Hai tông màu
+	Gradient Map	Ánh xạ chuyển sắc
+	Night Vision	Nhìn đêm
+	Midtone Color	Màu tông trung
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Cường độ dòng quét
@@ -4704,6 +4729,13 @@ export.summary	Low	thấp
 	Lower Threshold	Ngưỡng dưới
 	Upper Threshold	Ngưỡng trên
 	Ascending	Tăng dần
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tia sao
+	Diffraction	Nhiễu xạ
+	Light Trails	Vệt sáng
+	Trail Length	Độ dài vệt
+	Neon	Neon
+	Hue Drift	Trôi sắc độ
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Khử nhiễu theo thời gian
 	Frames Each Side	Số khung mỗi bên
@@ -4855,6 +4887,8 @@ export.summary	Low	thấp
 	24-bit	24 bit
 	32-bit float	32 bit dấu phẩy động
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Giật glitch
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Phần dư
@@ -4863,6 +4897,11 @@ export.summary	Low	thấp
 	Encode Resolution	Độ phân giải mã hóa
 	Half	Một nửa
 	Quarter	Một phần tư
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch nhanh
+	Kaleidoscope Mirror	Gương vạn hoa
+	Glitch Amount	Mức glitch
+	Channel Shift	Dịch kênh
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh nở rộ
 	Start Time (seconds)	Thời gian bắt đầu (giây)
@@ -5983,3 +6022,56 @@ export.summary	Low	thấp
 	Show origins	Hiện nguồn gốc
 	HLS ABR ladder	Thang HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Thang HTTP Live Streaming: H.264 ở 1080p, 720p, 480p và 360p (6, 3, 1,5 và 0,8 Mbps), AAC 160 kbps, phân đoạn 6 giây; các phiên bản cao hơn chuỗi sẽ bị bỏ qua
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Màn hình phát toàn màn hình
+	Warn when free space is below	Cảnh báo khi dung lượng trống dưới
+	When a camera card is inserted	Khi lắp thẻ máy quay
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Trắng, có viền
+	White on a dark box	Trắng trên nền tối
+	Yellow, outlined	Vàng, có viền
+	Make Captions	Tạo phụ đề
+	Transcribing…	Đang chép lời…
+	{count} captions	{count} phụ đề
+	No captions yet	Chưa có phụ đề
+	Make Quick Clip Captions	Tạo phụ đề cho clip nhanh
+	Quick Clip Caption Style	Kiểu phụ đề của clip nhanh
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Tăng tốc AMD: có sẵn với GPU này (thử nghiệm)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Tăng tốc AMD: chỉ dùng CPU (không thể dùng môi trường chạy ROCm)
+	ROCm runtime: {version}	Môi trường chạy ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt.
+	Status: installed and off.	Trạng thái: đã cài đặt và đang tắt.
+	Status: running.	Trạng thái: đang chạy.
+	I understand the warning above and want to use the runtime.	Tôi đã hiểu cảnh báo ở trên và muốn dùng môi trường chạy.
+	No sound folder	Chưa có thư mục âm thanh
+	Search sounds	Tìm âm thanh
+	Place at playhead	Đặt tại đầu phát
+	{n} sounds loaded.	Đã tải {n} âm thanh.
+	{n} sounds were refused (first: {id}: {reason}).	Đã từ chối {n} âm thanh (đầu tiên: {id}: {reason}).
+	{n} sounds	{n} âm thanh
+	Licence: {spdx}	Giấy phép: {spdx}
+	Source: {source}	Nguồn: {source}
+	Credit: {credit}	Ghi công: {credit}
+	Sound Effects	Hiệu ứng âm thanh
+	No style folder	Chưa có thư mục kiểu
+	No style	Không có kiểu
+	Open styles…	Mở kiểu…
+	{n} styles loaded.	Đã tải {n} kiểu.
+	{n} styles were refused (first: {folder}: {message}).	Đã từ chối {n} kiểu (đầu tiên: {folder}: {message}).
+	Roles: {roles}	Vai trò: {roles}
+	Stream Copy	Sao chép luồng
+	Stream Copy failed.	Sao chép luồng không thành công.
+	Bit-exact	Giống hệt từng bit
+	Compatible	Tương thích
+	MPEG-TS profile	Hồ sơ MPEG-TS
+	Preserve	Giữ nguyên
+	Verify	Xác minh
+	Copying…	Đang sao chép…
+	Cancelling…	Đang hủy…
+	Guarantee	Bảo đảm
+	Multiplex	Ghép kênh
+	Service name	Tên dịch vụ
+	Service provider	Nhà cung cấp dịch vụ
+	Timestamps	Dấu thời gian

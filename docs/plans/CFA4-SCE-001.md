@@ -7,7 +7,9 @@
 1. [Alapterv: CFA4-SCE-001 v1.5](#cfa4-sce-001-v15-stream-copy-export-mpeg-ts-kimenet-gop-smart-cut-és-smart-render)
 2. [P2a, 1. szelet: MpegTsProfile és SDT](#cfa4-sce-001-p2a-1-szelet-mpegtsprofile-és-sdt)
 3. [P2a, 2. szelet: a profil bekötése a TS-muxerbe](#cfa4-sce-001-p2a-2-szelet-a-profil-bekötése-a-ts-muxerbe-cbr-periódusok-sdt-időbélyeg-mód)
-4. [Változásnapló](#változásnapló)
+4. [P7a: a Stream Copy motorparancsai](#cfa4-sce-001-p7a-a-stream-copy-motorparancsai-exportanalyze--plan--start--cancel--validate-copy-hatókör)
+5. [P7b: a Stream Copy Qt6 felülete](#cfa4-sce-001-p7b-a-stream-copy-qt6-felülete-eszközök--videoeszközök--stream-copy)
+6. [Változásnapló](#változásnapló)
 
 ---
 
@@ -978,6 +980,119 @@ Nincs nyitott döntés. Egyetlen megjegyzés: ha a #1857 a beolvasztás előtt a
 
 ---
 
+## CFA4-SCE-001 P7a: a Stream Copy motorparancsai (export.analyze / plan / start / cancel / validate, copy hatókör)
+
+**Dátum:** 2026-12-12
+**Státusz:** végleges, a tulajdonos jóváhagyta (2026-12-12)
+**Szülőterv:** CFA4-SCE-001 v1.5 (ez a fájl), 8. döntés (egységes `export.analyze/plan/start/cancel/validate` névtér), 22. fejezet P7 · **Előzmény:** P2 (Strict Copy), P3 (Compatible Copy), P2a.1–2 (TS-profil és muxer)
+
+### 1. Az ellenőrzés eredménye (friss `main`, 2026-12-12)
+
+Az első jelentésem (2026-12-06) elavult helyi `main`-en készült, és tévesen hiányolta a P2a.2-t. Friss `main`-en:
+
+| Elem | Állapot |
+|---|---|
+| Tervfájlok a `docs/plans/` alatt (SCE-001, P2a.1, P2a.2, FFmpeg backend R1, Smart Cut R1/R2, GOP Smart Cut, Smart Render) | megvan, újraírás nem kell |
+| P0 audit, P1 registry, P2 Strict Copy + atomikus író, P3 Compatible Copy | `main`-ben |
+| P2a.1 (`TsParams`, SDT, `MpegTsProfile`), P2a.2 (muxer-bekötés: CBR, periódusok, SDT, Preserve; `Muxer::with_params`) | `main`-ben (`4ae0e0e6`) |
+| P4/P5 (GOP Smart Cut, Smart Render, `export.analyze/plan/start` a forrás- és idővonal-hatókörre, `export.gopMarks`, Qt `smart_cut.py`, `smart_export.py`) | `main`-ben |
+| qt-parity | minden sor ✅ (Qt-kapu teljesült) |
+| **Teljes fájlos Stream Copy parancs** | **HIÁNYZIK**: a `copy::stream_copy_strict` és `stream_copy_compatible` függvényt egyetlen engine-parancs sem hívja |
+| **`export.cancel`, `export.validate`** | **HIÁNYZIK** (csak `export.queue.cancel` van) |
+| **`MpegTsProfile` elérése parancsból** | **HIÁNYZIK** (a profil csak könyvtári szinten él) |
+| **Qt: Stream Copy mód (Bit-exact / Compatible), TS-profil, kompatibilitási jelentés, validációs visszajelzés** | **HIÁNYZIK** (P7 felülete) |
+| P6 (AV1, VP9, Opus, FLAC, WebM; HEVC/ProRes/DNx/MPEG-2 egyesével) | részben; külön szelet |
+
+A Smart Cut / Smart Render (R1) és az R2 (MKV→MP4 DTS), valamint a binaurális terv más projekt: azokhoz nem nyúlok (R1.3).
+
+### 2. Hatókör (ez a szelet: P7a, csak motor és CLI/MCP, Qt nélkül)
+
+1. **`export.analyze` `"scope":"copy"`**: forrásfájl vizsgálata Stream Copyhoz: sávok, kodekek, konténer, és mindkét garancia (`bit-exact`, `compatible`) kapuja a kért célkonténerre (`mp4`, `mov`, `ts`, `m2ts`), a tiltás okával a SCE-001 §19 hibakódjaival (pl. `COPY_PAYLOAD_MODIFICATION_REQUIRED` H.264 MP4→TS Strictben) és az engedélyezett adapterekkel (Annex B, ADTS). A meglévő forrás-analízis kimenete változatlan marad.
+2. **`export.plan` `"scope":"copy"`**: fájlírás nélküli terv: másolt sávok, kihagyott sávok és okuk, szükséges átalakítások (`Transformation`), `ExportExecutionPlan` a közös típuson; `"tsProfile"` megadható (`MpegTsProfile` JSON), validálva `to_params`-szal.
+3. **`export.start` `"scope":"copy"`**: `stream_copy_strict` / `stream_copy_compatible` hívása a közös atomikus íróval; a háttérfuttatás a meglévő export-sor mintáját követi (`export.queue.*`), `catch_unwind` alatt (R2.5); a kimenet csak a validátor után lesz közzétéve. Nem engedett átalakítást nem hajt végre csendben: más módra nem vált át (SCE-001 2. döntés).
+4. **`export.cancel`**: a futó copy (és később a Smart Cut/Render) munka megszakítása a `Progress.cancel` jelzőn át; a megszakított munka ideiglenes fájlja törlődik, a célfájl érintetlen.
+5. **`export.validate`**: egy kész kimenet utóellenőrzése a forrással szemben (Strict: `PAYLOAD_BIT_EXACT`; Compatible: `BITSTREAM_EQUIVALENT`; TS: független validátor, PCR ≤ DTS), a jelentés a `CopyReport.validation` szerkezetével; `enabled()` indoklással.
+6. **CLI/MCP**: a parancsok `cfa4-cli serve`-ön át elérhetők (minden parancs id szerint, `AGENTS.md`); a paraméter- és kimenetleírás a `CommandSpec`-ben.
+
+### 3. Nem része ennek a szeletnek
+
+- Qt-felület (P7b külön terv: öt exportüzemmód, módválasztó, TS-profil űrlap, kompatibilitási jelentés, validációs visszajelzés, `docs/qt-parity.md` sorok).
+- P6 kodek- és konténerbővítés, Matroska cél (a P6 hatóköre).
+- Az R1 Smart Cut/Render parancsainak átírása; a meglévő `export.*` viselkedése bájtra és JSON-ra változatlan marad (`scope` alapértéke: `source`).
+- Csomagolás (WP-10), teljes regresszió (WP-09): P7c.
+
+### 4. Tesztek és elfogadás
+
+- A meglévő `smart_cut*_tests`, `smart_render_tests` és `smart_cut_ranges_tests` változatlanul zöldek.
+- Parancsszintű tesztek: Strict MP4→MP4 és MOV→MOV; Compatible MP4→TS és M2TS (H.264, HEVC, AAC); a tiltott kombináció (Strict MP4→TS) kódolt hibával elutasítva; nem létező, csonka, hibás forrás nem pánikol; a futó munka megszakítása nem hagy fájlt; `export.validate` szándékosan módosított kimeneten `FAIL`.
+- Regressziós teszt minden talált összeomlási útra (R2.6); hostile bemenet (R2.4): korlátos számok és méretek.
+- Orákulum (CI): az FFmpeg/ffprobe elfogadja a kimenetet, hiányában a teszt kihagyja magát.
+- Kapuk: `cargo xtask ci`, `cargo test --workspace --exclude cfa4-ui --release`; a Python-oldal nem változik.
+- Kilépési feltétel: `STREAM_COPY_COMMANDS_E2E: PASS` (Strict és Compatible, parancson át, a fenti mátrixon).
+
+### 5. PR és átadás
+
+Egy PR (`SCE-001 P7a`), friss `main`-ből, nyitott PR ágára építés nélkül. CodeRabbit-kérés a kockázatos terület miatt (`cfa4-export`, `engine`). Kész állapotban „Ready for review”, független Claude-ügynökös review, majd „Gazda: …” issue. A `main`-be nem olvasztok.
+
+### 6. Kérdés a tulajdonosnak
+
+Egyetlen döntés kell: a terv jóváhagyása („jóváhagyva” vagy „mehet”, R1.2a). Két részletet magam döntök el, ha nem szólsz: (a) a parancsnév-bővítés `"scope":"copy"` paraméterrel történik, nem új `export.copy.*` névtérrel (8. döntés: egységes névtér); (b) a Qt-felület külön szelet (P7b), külön tervvel.
+
+---
+
+## CFA4-SCE-001 P7b: a Stream Copy Qt6 felülete (Eszközök ▸ Videoeszközök ▸ Stream Copy…)
+
+**Dátum:** 2026-12-12
+**Státusz:** végleges, a tulajdonos jóváhagyta (2026-12-12)
+**Szülőterv:** [CFA4-SCE-001 v1.5](#cfa4-sce-001-v15), 22. fejezet P7 · **Előzmény:** P7a (ez a fájl) (motorparancsok, PR #620) · **Előfeltétel:** a #620 beolvasztása (a felület az `export.* scope:"copy"` parancsokat hívja)
+
+### 1. Mi van már a Qt-ben, és mi hiányzik
+
+| Van (a `main`-ben) | Hiányzik |
+|---|---|
+| Export ablak ▸ Smart Export: módválasztó (Full Render, Automatikus, Bit-exact, Compatible, Smart Render), szekvencia-terv sáv (`panels/smart_export.py`) | Egy **forrásfájl** (nem szekvencia) teljes másolása Stream Copyval |
+| Eszközök ▸ Videoeszközök ▸ Smart Cut Source…, Smart Export…, GOP-határok | Célkonténer-választó (MP4, MOV, TS, M2TS), MPEG-TS profil-űrlap |
+| – | Kompatibilitási jelentés (mit enged a Bit-exact és a Compatible a forráson, a tiltás kódjával) |
+| – | Háttérmunka haladása, megszakítás, utóellenőrzés (`PAYLOAD_BIT_EXACT` / `BITSTREAM_EQUIVALENT`) |
+
+### 2. Hatókör
+
+Egy új, nem moduláris-ablakos párbeszédpanel, `python/cfa4_qt/stream_copy_dialog.py`, a `tools_menu.py` Videoeszközök menüjében „Stream Copy…” elemmel (automation id: `tools.video.streamCopy`). A párbeszéd **nem számol semmit maga**: minden adatot és műveletet az `export.analyze/plan/start/cancel/validate` (`scope:"copy"`) és a `jobs.list` parancs ad.
+
+1. **Forrás:** a Source monitor megnyitott klipje, vagy fájlválasztó; a forrás sávjai táblában (típus, kodek, mintaszám), kijelölhetők (`tracks`).
+2. **Garancia:** Bit-exact / Compatible választó. A tiltott kombináció (Bit-exact → TS) szürke, a magyarázat az `export.analyze` `targets` mátrixának `code`/`reason` mezőjéből.
+3. **Célkonténer:** MP4, MOV, TS, M2TS; csak az engedett jelölhető. Kimeneti fájl választó, felülírás csak kifejezett jelölőnégyzettel (SCE-001 §20).
+4. **MPEG-TS profil** (csak TS/M2TS): szolgáltatásnév és -szolgáltató, VBR/CBR és CBR ráta, rendszer (DVB/ATSC), időbélyeg-mód (Shift/Preserve), PSI/PCR/SDT periódus, nyelvek; az űrlap mezői az `MpegTsProfile` tartományait követik, a hibát a `export.plan` `tsProfile.problem` mezője adja.
+5. **Terv előnézet** (`export.plan`): másolt sávok, átalakítások (adapter id, `Transformation`), tiltó okok; a „Másolás” gomb csak `executable:true` esetén aktív.
+6. **Futtatás:** `export.start` háttérmunkaként; folyamatjelző a `jobs.list` alapján, „Mégse” az `export.cancel`-lel; a kész jelentés (sávok, bájtok, validáció eredménye).
+7. **Utóellenőrzés:** „Ellenőrzés” gomb az `export.validate`-tel egy meglévő másolaton.
+8. Minden elem automation id-t kap (`streamCopy.*`), a felület állapota serde-barát (AGENTS.md); minden szöveg `tr()`/`N_()`, a fordítás az `i18n/<nyelv>.tsv`-ben (R5.8).
+
+### 3. Nem része ennek a szeletnek
+
+- Új motorlogika (az P7a-ban van); Matroska cél és P6 kodekbővítés.
+- A meglévő Smart Export (szekvencia) és Smart Cut ablakok átírása.
+- egui (befagyasztva, R5.7); csomagolás és teljes regresszió (P7c).
+
+### 4. Tesztek és elfogadás
+
+- `python/tests/` alatt egység- és modellszintű tesztek (a motor kamuparancsaival): a táblák és az engedélyezési logika a mátrixból; a Bit-exact → TS tiltás szürke; profil-űrlap érvénytelen értékre hibát mutat; „Mégse” és „Ellenőrzés” a megfelelő parancsot hívja.
+- Qt GUI-teszt a valódi motorral (`test_qt_gui.py`, nem blokkoló a Qt6 GUI végéig): MP4 → MP4 Bit-exact és MP4 → TS Compatible másolás egy kis fixture-en, ellenőrzéssel.
+- Képernyőkép a `--smoke --screenshot` móddal a PR-ban.
+- `docs/qt-parity.md`: új sor a Stream Copy felületre (R1.10: csak a saját sor).
+- Kapuk: `ruff`, `mypy` (új fájl átmegy), `pytest -q python/tests --ignore=python/tests/test_qt_gui.py`, `cargo xtask ci`.
+- Kilépési feltétel: `STREAM_COPY_QT_E2E: PASS` (Bit-exact és Compatible, a felületről indítva, a validáció `PASS`-szal).
+
+### 5. PR és átadás
+
+Egy PR (`SCE-001 P7b`), friss `main`-ből a #620 beolvadása után; nyitott PR ágára nem építek. „Ready for review”, független Claude-ügynökös review, majd „Gazda: …” issue.
+
+### 6. Kérdés a tulajdonosnak
+
+Egyetlen döntés: a terv jóváhagyása („jóváhagyva”). Magam döntök (szólj, ha mást akarsz): (a) a párbeszéd az Eszközök ▸ Videoeszközök menübe kerül, nem az Export ablakba (az Export ablak szekvenciát exportál, ez forrásfájlt másol); (b) a forrás a Source monitor klipje vagy fájlválasztó.
+
+---
+
 ## Változásnapló
 
 | Dátum | Változás |
@@ -985,3 +1100,4 @@ Nincs nyitott döntés. Egyetlen megjegyzés: ha a #1857 a beolvasztás előtt a
 | 2026-10-27 | v1.5 alapterv, tulajdonosi jóváhagyás (az alapterv fejezete). |
 | 2026-11-28 | P2a.1 és P2a.2 szeletterv, tulajdonosi jóváhagyás (a megfelelő fejezetek). |
 | 2026-12-12 | A három tervfájl összevonása egy tervfájlba (R1.14b), a tartalom változatlan. |
+| 2026-12-12 | Új fejezetek: P7a (Stream Copy motorparancsok, kész: #620) és P7b (Qt Stream Copy felület), tulajdonosi jóváhagyás. |

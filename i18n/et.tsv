@@ -4225,6 +4225,16 @@ export.summary	Low	madal
 	Clear Legibility Markers	Eemalda loetavuse markerid
 	Text legibility: no problems found	Teksti loetavus: probleeme ei leitud
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksti loetavus: {count} probleemi on ajateljel märgitud (oranžid markerid)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikaalne sünkroonirull
+	Rolls per Second	Rulle sekundis
+	Bar Height	Sünkroonriba kõrgus
+	Tear	Rebend
+	TV Reception	Telerivastuvõtt
+	Ghost Offset	Kummituse nihe
+	Ghost Strength	Kummituse tugevus
+	Interference	Häired
+	Old TV	Vana teler
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitisügavuse vähendus
 	Bits per Channel	Bitti kanali kohta
@@ -4660,6 +4670,13 @@ export.summary	Low	madal
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	lehekülg {page}: graafikamallis “{template}” pole välja kogu ploki tekstile; ülejäänu jäetakse välja
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	lehekülg {page}: malli välja “{control}” → “{part}” ei kasutata (sellist tekstijuhtelementi pole või see pole päis, sisu ega jalus)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	lehekülg {page}: pildid jäetakse välja pealkirja-, algustiitri-, peatüki- ja nimeribalehtedel
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitipurustaja
+	Stutter	Kogelemine
+	Downsample	Allavalimine
+	Period	Periood
+	Slice Length	Lõigu pikkus
+	Probability	Tõenäosus
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automaatne värv
 	Auto Contrast	Automaatne kontrast
@@ -4669,6 +4686,9 @@ export.summary	Low	madal
 	Black Clip	Musta kärpimine
 	White Clip	Valge kärpimine
 	Snap Neutral Midtones	Neutraalsed keskmised toonid
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alla nihutus
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Nihutab mustade ribadega 2,39:1 pildi kaadri alaserva: mõlemad mustad ribad üleval, ruumi subtiitritele
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% üleval vasakul
 	Picture-in-picture: 35 % scale in the upper left	Pilt pildis: 35 % skaala üleval vasakul
@@ -4680,6 +4700,11 @@ export.summary	Low	madal
 	Split screen: the middle half of the picture fills the left half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri vasaku poole
 	Split Screen Right	Jagatud ekraan paremal
 	Split screen: the middle half of the picture fills the right half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri parema poole
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kahetooniline
+	Gradient Map	Üleminekukaart
+	Night Vision	Öönägemine
+	Midtone Color	Keskmiste toonide värv
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skaneerimisjoonte tugevus
@@ -4706,6 +4731,13 @@ export.summary	Low	madal
 	Lower Threshold	Alumine lävi
 	Upper Threshold	Ülemine lävi
 	Ascending	Kasvav
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tähekiired
+	Diffraction	Difraktsioon
+	Light Trails	Valgusjäljed
+	Trail Length	Jälje pikkus
+	Neon	Neoon
+	Hue Drift	Tooni triiv
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Ajaline mürasummutus
 	Frames Each Side	Kaadreid kummalgi pool
@@ -4857,6 +4889,8 @@ export.summary	Low	madal
 	24-bit	24-bitine
 	32-bit float	32-bitine ujukoma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Tõrkehüpe
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jääk
@@ -4865,6 +4899,11 @@ export.summary	Low	madal
 	Encode Resolution	Kodeerimise eraldusvõime
 	Half	Pool
 	Quarter	Veerand
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Kiire tõrge
+	Kaleidoscope Mirror	Kaleidoskoobipeegel
+	Glitch Amount	Tõrke tugevus
+	Channel Shift	Kanalite nihe
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamoshi õitsemine
 	Start Time (seconds)	Algusaeg (sekundites)
@@ -5985,3 +6024,56 @@ export.summary	Low	madal
 	Show origins	Näita päritolu
 	HLS ABR ladder	HLS ABR-redel
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming redel: H.264 1080p, 720p, 480p ja 360p (6, 3, 1,5 ja 0,8 Mbit/s), AAC 160 kbit/s, 6-sekundilised segmendid; jadast kõrgemad variandid jäetakse välja
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Täisekraanil esituse ekraan
+	Warn when free space is below	Hoiata, kui vaba ruumi on alla
+	When a camera card is inserted	Kaamerakaardi sisestamisel
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valge, kontuuriga
+	White on a dark box	Valge tumedal taustal
+	Yellow, outlined	Kollane, kontuuriga
+	Make Captions	Loo pealdised
+	Transcribing…	Transkribeerin…
+	{count} captions	Pealdisi: {count}
+	No captions yet	Pealdisi veel pole
+	Make Quick Clip Captions	Loo kiirklipi pealdised
+	Quick Clip Caption Style	Kiirklipi pealdiste stiil
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD kiirendus: saadaval selle GPU-ga (katseline)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD kiirendus: ainult CPU (ROCm-i käitusaega ei saa kasutada)
+	ROCm runtime: {version}	ROCm-i käitusaeg: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Olek: pole paigaldatud. Käituskeskkond on välja lülitatud.
+	Status: installed and off.	Olek: paigaldatud ja välja lülitatud.
+	Status: running.	Olek: töötab.
+	I understand the warning above and want to use the runtime.	Mõistan ülaltoodud hoiatust ja soovin käituskeskkonda kasutada.
+	No sound folder	Helikaust puudub
+	Search sounds	Otsi helisid
+	Place at playhead	Aseta esitusmärgile
+	{n} sounds loaded.	Helisid laaditud: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Helisid lükati tagasi: {n} (esimene: {id}: {reason}).
+	{n} sounds	Helisid: {n}
+	Licence: {spdx}	Litsents: {spdx}
+	Source: {source}	Allikas: {source}
+	Credit: {credit}	Viide autorile: {credit}
+	Sound Effects	Heliefektid
+	No style folder	Stiilikaust puudub
+	No style	Stiil puudub
+	Open styles…	Ava stiilid…
+	{n} styles loaded.	Stiile laaditud: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Stiile lükati tagasi: {n} (esimene: {folder}: {message}).
+	Roles: {roles}	Rollid: {roles}
+	Stream Copy	Voo kopeerimine
+	Stream Copy failed.	Voo kopeerimine ebaõnnestus.
+	Bit-exact	Bititäpne
+	Compatible	Ühilduv
+	MPEG-TS profile	MPEG-TS-profiil
+	Preserve	Säilita
+	Verify	Kontrolli
+	Copying…	Kopeerimine…
+	Cancelling…	Tühistamine…
+	Guarantee	Garantii
+	Multiplex	Multipleks
+	Service name	Teenuse nimi
+	Service provider	Teenuse pakkuja
+	Timestamps	Ajatemplid

@@ -259,6 +259,6 @@ fn the_base_build_has_no_restricted_encoders_or_says_so() {
     let Ok(status) = cfa4_ffmpeg::probe() else { return };
     // the Ubuntu model: whatever this FFmpeg has, the report names both components
     let names: Vec<_> = status.restricted.iter().map(|r| r.encoder.as_str()).collect();
-    assert_eq!(names, ["libx264", "libx265"]);
+    assert_eq!(names, ["libx264", "libx265", "libvvenc"]);
     assert!(!status.nonfree);
 }

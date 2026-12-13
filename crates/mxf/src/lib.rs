@@ -36,6 +36,7 @@ mod essence;
 mod file;
 mod index;
 mod klv;
+pub mod mca;
 mod meta;
 mod peek;
 pub mod regxml;

@@ -41,6 +41,7 @@ mod qc;
 mod serve;
 mod serve_graphics;
 mod serve_keyimg;
+mod serve_keyring;
 mod serve_live;
 mod serve_lumetri;
 mod serve_media_browser;
@@ -103,7 +104,8 @@ SUBCOMMANDS
   import <file>...              import media into the project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
-         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N] [--queue] [--allow-offline]
+         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N]
+         [--hls-audio Name:lang:A3,A4] [--hls-audio-language l] [--no-hls-subtitles] [--queue] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -115,7 +117,10 @@ SUBCOMMANDS
                                 next to an HLS export; --hls-ladder writes several picture renditions
                                 (auto: 1080p, 720p, 480p, 360p, or a list of heights; taller ones than the
                                 sequence are left out); --segment-seconds N sets the HLS segment
-                                length in seconds (1-30, default 6); --queue adds to the export queue and runs it
+                                length in seconds (1-30, default 6); --hls-audio adds alternative
+                                sounds (name, language and the audio tracks mixed into it; several
+                                separated by `;`), --hls-audio-language is the main mix's language,
+                                --no-hls-subtitles leaves the caption tracks out; --queue adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
@@ -134,13 +139,14 @@ SUBCOMMANDS
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
-  media-ops list | doctor | plan '<request>' | run '<request>'
+  media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
                                 the allow-listed ffmpeg-skill operations (probe, check, scenes,
                                 cropdetect, look, loudness, cut, silence, export), run as a
                                 separate process with CFA4's FFmpeg (CFA4-FFMPEG-SKILL-PLAN-001):
                                 `list` the operations, `doctor` what is installed, `plan` checks a
                                 request and prints the process it would start (exit 2: rejected);
-                                `run` is not available before phase F2
+                                `run` executes it (needs the confining launcher
+                                CFA4_MEDIA_OPS_LAUNCHER; --unconfined for development)
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
@@ -790,6 +796,27 @@ async fn cli() {
             if let Some(v) = a.opt("--segment-seconds") {
                 let n: u32 = v.parse().unwrap_or_else(|_| usage(format!("--segment-seconds: whole seconds, 1 to 30, not {v:?}")));
                 p["hlsSegmentSeconds"] = json!(n);
+            }
+            if let Some(v) = a.opt("--hls-audio") {
+                // Name:language:A3,A4 (language may be empty); several renditions are separated by `;`
+                let list: Vec<serde_json::Value> = v
+                    .split(';')
+                    .filter(|r| !r.trim().is_empty())
+                    .map(|r| {
+                        let mut f = r.splitn(3, ':');
+                        let (name, language, tracks) = (f.next().unwrap_or_default(), f.next(), f.next());
+                        let Some(tracks) = tracks else { usage(format!("--hls-audio: Name:language:A3,A4, not {r:?}")) };
+                        let tracks: Vec<&str> = tracks.split(',').map(str::trim).filter(|t| !t.is_empty()).collect();
+                        json!({"name": name.trim(), "language": language.unwrap_or_default().trim(), "tracks": tracks})
+                    })
+                    .collect();
+                p["hlsAudioRenditions"] = json!(list);
+            }
+            if let Some(v) = a.opt("--hls-audio-language") {
+                p["hlsAudioLanguage"] = json!(v);
+            }
+            if a.flag("--no-hls-subtitles") {
+                p["hlsSubtitles"] = json!(false);
             }
             if let Some(v) = a.opt("--gpu-rendering") {
                 p["gpuRendering"] = json!(v); // off | auto (validated by the export command)

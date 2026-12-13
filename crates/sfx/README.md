@@ -24,7 +24,7 @@ of it is used. A person fills a folder from a source whose licence allows it and
 
 ## Open items (registered, not forgotten)
 
-- **SFX panel** in the Qt GUI (search, preview, place): not built; the commands exist (`docs/control-protocol.md`).
+- **SFX panel** in the Qt GUI: done (Window ▸ Sound Effects: open a folder, search, licence and credit, Place at playhead). Open: a preview (listen before placing) and a tag filter.
 - **Credits into the credits composer**: `sfx.attribution` returns the lines; wiring them into TITLE-CREDITS' credits
   roll belongs to that project (R1.4) and is reported to the merge host.
 - **Downloading**: nothing downloads a sound. A fetcher (Freesound or similar, with an API key the person holds) would
