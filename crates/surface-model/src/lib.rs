@@ -15,6 +15,7 @@
 
 pub mod gesture;
 pub mod midi;
+pub mod midi_out;
 
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -185,6 +186,8 @@ pub enum MidiKind {
     Note,
     Rpn,
     Nrpn,
+    /// Pitch bend on `channel`: the 14-bit fader position of Mackie-style motor faders (`number` is not used).
+    PitchBend,
 }
 
 /// The physical control an input belongs to.
