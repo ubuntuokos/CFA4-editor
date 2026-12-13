@@ -109,7 +109,6 @@ const LAYERS: &[(&str, u8)] = &[
     ("mve", 0),
     ("qdm2", 0),
     ("qdmc", 0),
-    ("hvqm4", 0),
     ("realvideo", 0),
     ("realmedia", 0),
     ("bink", 0),

@@ -122,7 +122,6 @@ cfa4-anc = { path = "../crates/anc" }
 cfa4-ape = { path = "../crates/ape" }
 cfa4-bluray = { path = "../crates/bluray" }
 cfa4-wavpack = { path = "../crates/wavpack" }
-cfa4-hvqm4 = { path = "../crates/hvqm4" }
 
 # Opt-level 3 and debug assertions (overflow checks) for every crate under test, as release fuzzing does.
 
@@ -893,13 +892,6 @@ bench = false
 [[bin]]
 name = "bluray"
 path = "fuzz_targets/bluray.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "hvqm4"
-path = "fuzz_targets/hvqm4.rs"
 test = false
 doc = false
 bench = false

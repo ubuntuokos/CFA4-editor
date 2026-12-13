@@ -147,7 +147,6 @@ szabadalommal védett formátumot.
 | id RoQ (video, DPCM-hang) | dekódolás; `.roq` fájlok olvasása | `crates/roq` (az FFmpeg id RoQ-dekódolóinak portja) | alap | függőben | | |
 | Interplay MVE (video, DPCM-hang) | dekódolás; `.mve` fájlok olvasása | `crates/mve` (az FFmpeg Interplay-dekódolóinak portja) | alap | függőben | | |
 | QDesign Music 1 (QDMC) | dekódolás; QuickTime-fájlok olvasása | `crates/qdmc` (az FFmpeg QDMC-dekódolójának portja) | alap | függőben | | |
-| Nintendo HVQM4 (`.h4m`: videó, IMA ADPCM-hang) | dekódolás; `.h4m` fájlok olvasása (csak könyvtár, a médiaforrás még nem nyitja meg) | `crates/hvqm4` (a `h4m` crate portja) | alap | függőben | | |
 | QDesign Music 2 (QDM2) | dekódolás; QuickTime-fájlok olvasása | `crates/qdm2` (az FFmpeg QDM2-dekódolójának portja) | alap | függőben | | |
 | AMR-NB, AMR-WB | dekódolás | `crates/amr` (az opencore-amr portja) | alap | függőben | | |
 | Musepack SV7, SV8 | dekódolás; `.mpc` fájlok olvasása | `crates/musepack` (a libmpcdec portja) | alap | függőben | | |
