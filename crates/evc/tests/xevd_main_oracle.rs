@@ -106,6 +106,10 @@ const SUCO: &str =
     "btt=1,suco=1,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0,cb_max=6";
 const SUCO_BARE: &str =
     "btt=1,suco=1,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0,cb_max=6";
+const CTU128: &str =
+    "btt=1,suco=1,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+const CTU128_BARE: &str =
+    "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -216,6 +220,10 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_suco_ld_q30", size: (160, 96), frames: 10, tools: SUCO, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_suco_intra_q27", size: (128, 96), frames: 3, tools: SUCO, args: &["-I", "1", "-b", "0", "-q", "27"] },
     Enc { name: "m_suco_odd_q36", size: (198, 110), frames: 12, tools: SUCO, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_ctu128_bare_intra_q51", size: (256, 192), frames: 3, tools: CTU128_BARE, args: &["-I", "1", "-b", "0", "-q", "51"] },
+    Enc { name: "m_ctu128_ld_q51", size: (256, 192), frames: 6, tools: CTU128_BARE, args: &["-b", "0", "-q", "51"] },
+    Enc { name: "m_ctu128_ra_b7", size: (320, 192), frames: 17, tools: CTU128, args: &["-b", "7", "-q", "42"] },
+    Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 
 fn xeve_cases(cases: &[Enc]) {

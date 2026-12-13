@@ -16,8 +16,6 @@ use crate::tables::{DF_ST, MPM};
 use crate::{Decoder, Error};
 
 const MIN_CU_LOG2: u32 = 2;
-const CTU_LOG2: u32 = 6;
-const CTU: usize = 1 << CTU_LOG2;
 
 // map_scu bits (MCU_*).
 const IF: u32 = 1 << 15;
@@ -55,6 +53,7 @@ pub(crate) struct Seq {
     h: usize,
     chroma: bool,
     bit_depth: u32,
+    log2_ctu: u32,
     w_lcu: usize,
     h_lcu: usize,
     w_scu: usize,
@@ -103,8 +102,9 @@ impl Seq {
             h,
             chroma: sps.chroma_format_idc != 0,
             bit_depth: sps.bit_depth_luma,
-            w_lcu: w.div_ceil(CTU),
-            h_lcu: h.div_ceil(CTU),
+            log2_ctu: sps.log2_ctu,
+            w_lcu: w.div_ceil(1 << sps.log2_ctu),
+            h_lcu: h.div_ceil(1 << sps.log2_ctu),
             w_scu,
             h_scu,
             map_scu: vec![0; f_scu],
@@ -218,6 +218,8 @@ struct Core {
     qp_v: i32,
     is_coef: [bool; 3],
     is_coef_sub0: [bool; 3],
+    /// Per 64x64 transform block of a coding unit larger than 64: coded flags `[comp][(j << 1) | i]`.
+    is_coef_sub: [[bool; 4]; 3],
     qp_prev_eco: i32,
     /// `cu_qp_delta_code` of the coding tree node and `cu_qp_delta_is_coded`.
     dq_code: u8,
@@ -389,9 +391,10 @@ impl Decoder {
             if self.sh.alf_on && self.sh.is_ctb_alf_on {
                 alf_flags[lcu] = sbac.bin_ctx(Model::AlfCtb) as u8;
             }
-            let x = (lcu % cx.seq.w_lcu) * CTU;
-            let y = (lcu / cx.seq.w_lcu) * CTU;
-            cx.tree(&mut sbac, x, y, CTU_LOG2, CTU_LOG2, 0, false, &mut cus)?;
+            let log2_ctu = cx.seq.log2_ctu;
+            let x = (lcu % cx.seq.w_lcu) << log2_ctu;
+            let y = (lcu / cx.seq.w_lcu) << log2_ctu;
+            cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, &mut cus)?;
             sbac.check()?;
         }
         if sbac.bin_trm()? != 1 {
@@ -424,7 +427,7 @@ impl Decoder {
                 luma,
                 chroma,
                 ctu_flags: &alf_flags,
-                ctu_log2: CTU_LOG2,
+                ctu_log2: sps.log2_ctu,
                 bit_depth: sps.bit_depth_luma,
                 across: pps.loop_filter_across_tiles_enabled_flag,
             };
@@ -740,6 +743,7 @@ impl Ctx<'_> {
             }
             self.core.is_coef = [false; 3];
             self.core.is_coef_sub0 = [false; 3];
+            self.core.is_coef_sub = [[false; 4]; 3];
             self.core.qp = if self.cu_qp_delta { self.core.qp_prev_eco } else { self.sh_qp };
             self.core.qp_y = self.core.qp + 6 * bd_m8;
             self.chroma_qps();
@@ -845,8 +849,40 @@ impl Ctx<'_> {
         if self.core.pred_mode != MODE_SKIP {
             let qps = [self.core.qp_y, self.core.qp_u, self.core.qp_v];
             for comp in 0..n_c {
-                if self.core.is_coef_sub0[comp] {
-                    let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
+                let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
+                let (lws, lhs) = (log2w.min(6), log2h.min(6));
+                let (loop_w, loop_h) = (1usize << (log2w - lws), 1usize << (log2h - lhs));
+                let sh = u32::from(comp != 0);
+                let (lws, lhs) = (lws - sh, lhs - sh);
+                if loop_w + loop_h > 2 {
+                    // Coding units larger than 64: one inverse transform per coded 64x64 block.
+                    let stride = 1usize << l_w;
+                    let sw = 1usize << lws;
+                    for j in 0..loop_h {
+                        for i in 0..loop_w {
+                            if !self.core.is_coef_sub[comp].get((j << 1) | i).copied().unwrap_or(false) {
+                                continue;
+                            }
+                            let (px, py) = (i * sw, j * (1usize << lhs) * stride);
+                            let mut tmp = vec![0i16; 1usize << (lws + lhs)];
+                            for r in 0..(1usize << lhs) {
+                                if let (Some(sr), Some(d)) =
+                                    (coef[comp].get(px + py + r * stride..px + py + r * stride + sw), tmp.get_mut(r * sw..(r + 1) * sw))
+                                {
+                                    d.copy_from_slice(sr);
+                                }
+                            }
+                            dsp::itdq(&mut tmp, lws, lhs, qps[comp], self.bdl(), self.iqt, None);
+                            for r in 0..(1usize << lhs) {
+                                if let (Some(d), Some(sr)) =
+                                    (coef[comp].get_mut(px + py + r * stride..px + py + r * stride + sw), tmp.get(r * sw..(r + 1) * sw))
+                                {
+                                    d.copy_from_slice(sr);
+                                }
+                            }
+                        }
+                    }
+                } else if self.core.is_coef_sub0[comp] {
                     let (lw, lh) = tu_size(self.core.ats_inter, l_w, l_h);
                     let ats = if comp != 0 {
                         None
@@ -966,60 +1002,92 @@ impl Ctx<'_> {
         let chroma = self.seq.chroma;
         let intra = self.core.pred_mode == MODE_INTRA;
         self.core.is_coef = [false; 3];
+        self.core.is_coef_sub = [[false; 4]; 3];
         self.core.is_coef_sub0 = [false; 3];
-        let mut cbf = [false; 3];
-        if !intra && sb.bin_ctx(Model::CbfAll) == 0 {
-            self.core.qp = self.core.qp_prev_eco.rem_euclid(52);
-            self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
-            return Ok(());
-        }
-        if chroma {
-            cbf[1] = sb.bin_ctx(Model::CbfCb) != 0;
-            cbf[2] = sb.bin_ctx(Model::CbfCr) != 0;
-        }
-        cbf[0] = if !intra && !cbf[1] && !cbf[2] { true } else { sb.bin_ctx(Model::CbfLuma) != 0 };
-        let any = cbf[0] || cbf[1] || cbf[2];
-        let (code, coded) = (self.core.dq_code, self.core.dq_coded);
-        if self.cu_qp_delta && (((!self.dquant || (code == 1 && !coded)) && any) || (code == 2 && !coded)) {
-            self.core.dq_coded = true;
-            let dqp = sb.dqp()?;
-            let qp = (self.core.qp_prev_eco + dqp + 52) % 52;
-            if qp < 0 {
-                return Err(Error::Malformed("QP delta out of range"));
-            }
-            self.core.qp = qp;
-            self.core.qp_prev_eco = qp;
-        } else {
-            self.core.qp = (self.core.qp_prev_eco + 52) % 52;
-        }
-        self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
-        self.chroma_qps();
-        if self.ats && intra && cbf[0] && log2w <= 5 && log2h <= 5 {
-            self.core.ats_intra = sb.bin_ep() != 0;
-            if self.core.ats_intra {
-                let h = sb.bin_ats(0);
-                let v = sb.bin_ats(0);
-                self.core.ats_mode = ((h << 1) | v) as u8;
-            }
-        }
-        let avail = ats_inter_avail(self.ats, self.core.pred_mode, 1 << log2w, 1 << log2h);
-        if avail != 0 && (cbf[0] || cbf[1] || cbf[2]) {
-            self.core.ats_inter = self.ats_inter_info(sb, log2w, log2h, avail);
-        }
-        for comp in 0..3 {
-            if cbf[comp] {
-                let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
-                let (lw, lh) = tu_size(self.core.ats_inter, l_w, l_h);
-                if self.adcc {
-                    self.adcc_coef(sb, &mut coef[comp], lw, lh, comp != 0)?;
-                } else {
-                    if lw != lh {
-                        return Err(Error::Unsupported("ATS inter transform without advanced coefficient coding"));
-                    }
-                    self.run_length(sb, &mut coef[comp], lw, comp != 0)?;
+        // Coding units wider or taller than 64 are coded as 64x64 transform blocks.
+        let (lws, lhs) = (log2w.min(6), log2h.min(6));
+        let (loop_w, loop_h) = (1usize << (log2w - lws), 1usize << (log2h - lhs));
+        let is_sub = loop_w + loop_h > 2;
+        let stride = 1usize << log2w;
+        for j in 0..loop_h {
+            for i in 0..loop_w {
+                let mut cbf = [false; 3];
+                if !intra && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
+                    self.core.qp = self.core.qp_prev_eco.rem_euclid(52);
+                    self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
+                    return Ok(());
                 }
-                self.core.is_coef_sub0[comp] = true;
-                self.core.is_coef[comp] = true;
+                if chroma {
+                    cbf[1] = sb.bin_ctx(Model::CbfCb) != 0;
+                    cbf[2] = sb.bin_ctx(Model::CbfCr) != 0;
+                }
+                cbf[0] = if !intra && !cbf[1] && !cbf[2] && !is_sub { true } else { sb.bin_ctx(Model::CbfLuma) != 0 };
+                let any = cbf[0] || cbf[1] || cbf[2];
+                let (code, coded) = (self.core.dq_code, self.core.dq_coded);
+                if self.cu_qp_delta && (((!self.dquant || (code == 1 && !coded)) && any) || (code == 2 && !coded)) {
+                    self.core.dq_coded = true;
+                    let dqp = sb.dqp()?;
+                    let qp = (self.core.qp_prev_eco + dqp + 52) % 52;
+                    if qp < 0 {
+                        return Err(Error::Malformed("QP delta out of range"));
+                    }
+                    self.core.qp = qp;
+                    self.core.qp_prev_eco = qp;
+                } else {
+                    self.core.qp = (self.core.qp_prev_eco + 52) % 52;
+                }
+                self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
+                self.chroma_qps();
+                if self.ats && intra && cbf[0] && log2w <= 5 && log2h <= 5 {
+                    self.core.ats_intra = sb.bin_ep() != 0;
+                    if self.core.ats_intra {
+                        let h = sb.bin_ats(0);
+                        let v = sb.bin_ats(0);
+                        self.core.ats_mode = ((h << 1) | v) as u8;
+                    }
+                }
+                let avail = ats_inter_avail(self.ats, self.core.pred_mode, 1 << log2w, 1 << log2h);
+                if avail != 0 && (cbf[0] || cbf[1] || cbf[2]) {
+                    self.core.ats_inter = self.ats_inter_info(sb, log2w, log2h, avail);
+                }
+                for comp in 0..3 {
+                    if !cbf[comp] {
+                        continue;
+                    }
+                    let (l_w, l_h) = if comp == 0 { (lws, lhs) } else { (lws - 1, lhs - 1) };
+                    let (lw, lh) = tu_size(self.core.ats_inter, l_w, l_h);
+                    let mut tmp = if is_sub { vec![0i16; 1usize << (lw + lh)] } else { Vec::new() };
+                    {
+                        let dst: &mut [i16] = if is_sub { &mut tmp } else { &mut coef[comp] };
+                        if self.adcc {
+                            self.adcc_coef(sb, dst, lw, lh, comp != 0)?;
+                        } else {
+                            if lw != lh {
+                                return Err(Error::Unsupported("ATS inter transform without advanced coefficient coding"));
+                            }
+                            self.run_length(sb, dst, lw, comp != 0)?;
+                        }
+                    }
+                    if is_sub {
+                        let (sw, cstride) = (1usize << lw, if comp == 0 { stride } else { stride / 2 });
+                        let (px, py) = (i * sw, j * (1usize << lh) * cstride);
+                        for r in 0..(1usize << lh) {
+                            if let (Some(d), Some(sr)) = (coef[comp].get_mut(px + py + r * cstride..px + py + r * cstride + sw), tmp.get(r * sw..(r + 1) * sw))
+                            {
+                                d.copy_from_slice(sr);
+                            }
+                        }
+                    }
+                    if let Some(f) = self.core.is_coef_sub[comp].get_mut((j << 1) | i) {
+                        *f = true;
+                    }
+                    self.core.is_coef[comp] = true;
+                }
+                if j + i == 0 {
+                    for comp in 0..3 {
+                        self.core.is_coef_sub0[comp] = self.core.is_coef_sub[comp][0];
+                    }
+                }
             }
         }
         Ok(())
@@ -1865,7 +1933,7 @@ impl Ctx<'_> {
     /// horizontal ones (`xevd_deblock`, one task).
     fn deblock(&mut self, cus: &[(usize, usize, usize, usize)], hor: bool) {
         let w_scu = self.seq.w_scu;
-        let rows_per_ctu = CTU >> MIN_CU_LOG2;
+        let rows_per_ctu = (1usize << self.seq.log2_ctu) >> MIN_CU_LOG2;
         let mut i = 0usize;
         for row in 0..self.seq.h_lcu {
             let t = row * rows_per_ctu;
@@ -1877,7 +1945,7 @@ impl Ctx<'_> {
             }
             // Coding units are stored in decoding order, CTU row by row.
             while let Some(&(x, y, cuw, cuh)) = cus.get(i) {
-                if y / CTU != row {
+                if y >> self.seq.log2_ctu != row {
                     break;
                 }
                 if hor {
@@ -1957,7 +2025,8 @@ impl Ctx<'_> {
         let m1 = self.seq.map_scu.get(b).copied().unwrap_or(0);
         let ats = self.seq.map_ats.get(a).copied().unwrap_or(0) != 0 || self.seq.map_ats.get(b).copied().unwrap_or(0) != 0;
         if m0 & IF != 0 || m1 & IF != 0 {
-            let same = (xa >> CTU_LOG2) == (xb >> CTU_LOG2) && (ya >> CTU_LOG2) == (yb >> CTU_LOG2);
+            let l = self.seq.log2_ctu;
+            let same = (xa >> l) == (xb >> l) && (ya >> l) == (yb >> l);
             return if same { 3 } else { 4 };
         }
         if m0 & CBFL != 0 || m1 & CBFL != 0 || ats {

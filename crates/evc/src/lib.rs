@@ -121,9 +121,11 @@ fn output_size(sps: &Sps) -> (usize, usize) {
 /// another one on is refused.
 fn check_supported(sps: &Sps) -> Result<(), Error> {
     let t = &sps.tools;
+    if !(5..=7).contains(&sps.log2_ctu) {
+        return Err(Error::Malformed("CTU size out of range"));
+    }
     let unsupported = [
         (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
-        (t.btt && sps.log2_ctu != 6, "binary and ternary splits with a 128x128 CTU"),
         (t.suco && !t.btt, "split unit coding order without btt"),
         (t.admvp, "advanced motion vector prediction"),
         (t.dra, "dynamic range adjustment"),
