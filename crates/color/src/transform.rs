@@ -430,6 +430,11 @@ mod tests {
         assert!(l.abs() < 1e-4, "encoded black decodes to {l}");
         let grey = t.table.lookup(LogCurve::AcesCc.encode(0.18) as f32);
         assert!((grey - 0.18).abs() < 1e-3, "{grey}");
+        // and through the public path (table, then the AP1 -> working-gamut matrix)
+        let out_black = t.convert([black; 3]);
+        assert!(out_black.iter().all(|v| v.abs() < 1e-3), "convert(black) = {out_black:?}");
+        let out_grey = t.convert([LogCurve::AcesCc.encode(0.18) as f32; 3]);
+        assert!(out_grey.iter().all(|v| (v - 0.18).abs() < 2e-3), "convert(grey) = {out_grey:?}");
     }
 
     #[test]
