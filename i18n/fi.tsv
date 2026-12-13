@@ -5970,3 +5970,9 @@ export.summary	Low	matala
 	Import External File	Tuo ulkoinen tiedosto
 	Import External File…	Tuo ulkoinen tiedosto…
 	Show origins	Näytä alkuperä
+	No style folder	Ei tyylikansiota
+	No style	Ei tyyliä
+	Open styles…	Avaa tyylit…
+	{n} styles loaded.	{n} tyyliä ladattu.
+	{n} styles were refused (first: {folder}: {message}).	{n} tyyliä hylättiin (ensimmäinen: {folder}: {message}).
+	Roles: {roles}	Roolit: {roles}

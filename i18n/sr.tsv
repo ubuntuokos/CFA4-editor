@@ -5968,3 +5968,9 @@ export.summary	Low	низак
 	Import External File	Увези спољну датотеку
 	Import External File…	Увези спољну датотеку…
 	Show origins	Прикажи порекло
+	No style folder	Нема фасцикле са стиловима
+	No style	Без стила
+	Open styles…	Отвори стилове…
+	{n} styles loaded.	Учитано стилова: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Одбијено стилова: {n} (први: {folder}: {message}).
+	Roles: {roles}	Улоге: {roles}

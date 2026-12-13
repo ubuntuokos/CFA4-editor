@@ -5968,3 +5968,9 @@ export.summary	Low	nízká
 	Import External File	Importovat externí soubor
 	Import External File…	Importovat externí soubor…
 	Show origins	Zobrazit původ
+	No style folder	Žádná složka stylů
+	No style	Bez stylu
+	Open styles…	Otevřít styly…
+	{n} styles loaded.	Načteno stylů: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odmítnuto stylů: {n} (první: {folder}: {message}).
+	Roles: {roles}	Role: {roles}

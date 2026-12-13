@@ -5970,3 +5970,9 @@ export.summary	Low	madal
 	Import External File	Impordi väline fail
 	Import External File…	Impordi väline fail…
 	Show origins	Näita päritolu
+	No style folder	Stiilikaust puudub
+	No style	Stiil puudub
+	Open styles…	Ava stiilid…
+	{n} styles loaded.	Stiile laaditud: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Stiile lükati tagasi: {n} (esimene: {folder}: {message}).
+	Roles: {roles}	Rollid: {roles}

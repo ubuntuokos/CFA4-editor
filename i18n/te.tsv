@@ -5972,3 +5972,9 @@ export.summary	Low	తక్కువ
 	Import External File	బాహ్య ఫైల్‌ను దిగుమతి చేయండి
 	Import External File…	బాహ్య ఫైల్‌ను దిగుమతి చేయండి…
 	Show origins	మూలాలను చూపించు
+	No style folder	శైలుల ఫోల్డర్ లేదు
+	No style	శైలి లేదు
+	Open styles…	శైలులను తెరవండి…
+	{n} styles loaded.	{n} శైలులు లోడ్ అయ్యాయి.
+	{n} styles were refused (first: {folder}: {message}).	{n} శైలులు తిరస్కరించబడ్డాయి (మొదటిది: {folder}: {message}).
+	Roles: {roles}	పాత్రలు: {roles}

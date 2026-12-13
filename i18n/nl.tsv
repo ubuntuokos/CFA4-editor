@@ -5968,3 +5968,9 @@ export.summary	Low	laag
 	Import External File	Extern bestand importeren
 	Import External File…	Extern bestand importeren…
 	Show origins	Herkomst tonen
+	No style folder	Geen stijlenmap
+	No style	Geen stijl
+	Open styles…	Stijlen openen…
+	{n} styles loaded.	{n} stijlen geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}

@@ -5971,3 +5971,9 @@ export.summary	Low	დაბალი
 	Import External File	გარე ფაილის იმპორტი
 	Import External File…	გარე ფაილის იმპორტი…
 	Show origins	წარმოშობის ჩვენება
+	No style folder	სტილების საქაღალდე არ არის
+	No style	სტილის გარეშე
+	Open styles…	სტილების გახსნა…
+	{n} styles loaded.	ჩაიტვირთა {n} სტილი.
+	{n} styles were refused (first: {folder}: {message}).	უარყოფილია {n} სტილი (პირველი: {folder}: {message}).
+	Roles: {roles}	როლები: {roles}

@@ -5970,3 +5970,9 @@ export.summary	Low	χαμηλή
 	Import External File	Εισαγωγή εξωτερικού αρχείου
 	Import External File…	Εισαγωγή εξωτερικού αρχείου…
 	Show origins	Εμφάνιση προέλευσης
+	No style folder	Δεν υπάρχει φάκελος στυλ
+	No style	Χωρίς στυλ
+	Open styles…	Άνοιγμα στυλ…
+	{n} styles loaded.	Φορτώθηκαν {n} στυλ.
+	{n} styles were refused (first: {folder}: {message}).	Απορρίφθηκαν {n} στυλ (πρώτο: {folder}: {message}).
+	Roles: {roles}	Ρόλοι: {roles}

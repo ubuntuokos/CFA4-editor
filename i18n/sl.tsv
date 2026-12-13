@@ -5971,3 +5971,9 @@ export.summary	Low	nizka
 	Import External File	Uvozi zunanjo datoteko
 	Import External File…	Uvozi zunanjo datoteko…
 	Show origins	Pokaži izvor
+	No style folder	Ni mape s slogi
+	No style	Brez sloga
+	Open styles…	Odpri sloge…
+	{n} styles loaded.	Naloženih slogov: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Zavrnjenih slogov: {n} (prvi: {folder}: {message}).
+	Roles: {roles}	Vloge: {roles}

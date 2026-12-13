@@ -5970,3 +5970,9 @@ export.summary	Low	төмен
 	Import External File	Сыртқы файлды импорттау
 	Import External File…	Сыртқы файлды импорттау…
 	Show origins	Шығу тегін көрсету
+	No style folder	Стиль қалтасы жоқ
+	No style	Стильсіз
+	Open styles…	Стильдерді ашу…
+	{n} styles loaded.	{n} стиль жүктелді.
+	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
+	Roles: {roles}	Рөлдер: {roles}

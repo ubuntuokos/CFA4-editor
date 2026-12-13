@@ -5971,3 +5971,9 @@ export.summary	Low	ниско
 	Import External File	Импортиране на външен файл
 	Import External File…	Импортиране на външен файл…
 	Show origins	Показване на произхода
+	No style folder	Няма папка със стилове
+	No style	Без стил
+	Open styles…	Отваряне на стилове…
+	{n} styles loaded.	Заредени стилове: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отхвърлени стилове: {n} (първият: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}

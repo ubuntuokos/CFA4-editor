@@ -5968,3 +5968,9 @@ export.summary	Low	niska
 	Import External File	Importuj plik zewnętrzny
 	Import External File…	Importuj plik zewnętrzny…
 	Show origins	Pokaż pochodzenie
+	No style folder	Brak folderu stylów
+	No style	Bez stylu
+	Open styles…	Otwórz style…
+	{n} styles loaded.	Wczytano stylów: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odrzucono stylów: {n} (pierwszy: {folder}: {message}).
+	Roles: {roles}	Role: {roles}

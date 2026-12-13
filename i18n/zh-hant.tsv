@@ -5967,3 +5967,9 @@ export.summary	Low	低
 	Import External File	匯入外部檔案
 	Import External File…	匯入外部檔案…
 	Show origins	顯示來源
+	No style folder	沒有樣式資料夾
+	No style	無樣式
+	Open styles…	開啟樣式…
+	{n} styles loaded.	已載入 {n} 個樣式。
+	{n} styles were refused (first: {folder}: {message}).	已拒絕 {n} 個樣式（第一個：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}

@@ -5970,3 +5970,9 @@ export.summary	Low	låg
 	Import External File	Importera extern fil
 	Import External File…	Importera extern fil…
 	Show origins	Visa ursprung
+	No style folder	Ingen stilmapp
+	No style	Ingen stil
+	Open styles…	Öppna stilar…
+	{n} styles loaded.	{n} stilar lästes in.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilar avvisades (första: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}

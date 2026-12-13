@@ -5962,3 +5962,9 @@
 	Import External File	외부 파일 가져오기
 	Import External File…	외부 파일 가져오기…
 	Show origins	출처 표시
+	No style folder	스타일 폴더 없음
+	No style	스타일 없음
+	Open styles…	스타일 열기…
+	{n} styles loaded.	스타일 {n}개를 불러왔습니다.
+	{n} styles were refused (first: {folder}: {message}).	스타일 {n}개가 거부되었습니다(첫 번째: {folder}: {message}).
+	Roles: {roles}	역할: {roles}

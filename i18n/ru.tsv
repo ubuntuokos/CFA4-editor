@@ -5951,3 +5951,9 @@
 	Import External File	Импортировать внешний файл
 	Import External File…	Импортировать внешний файл…
 	Show origins	Показать источники
+	No style folder	Нет папки со стилями
+	No style	Без стиля
+	Open styles…	Открыть стили…
+	{n} styles loaded.	Загружено стилей: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отклонено стилей: {n} (первый: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}

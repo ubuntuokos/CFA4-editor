@@ -6218,3 +6218,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
 # F10-C19c: layer groups
 	Stagger	Lépcsőzés
+	No style folder	Nincs stílusmappa
+	No style	Nincs stílus
+	Open styles…	Stílusok megnyitása…
+	{n} styles loaded.	{n} stílus betöltve.
+	{n} styles were refused (first: {folder}: {message}).	{n} stílust elutasított a program (az első: {folder}: {message}).
+	Roles: {roles}	Szerepek: {roles}

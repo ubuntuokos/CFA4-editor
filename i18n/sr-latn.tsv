@@ -5970,3 +5970,9 @@ export.summary	Low	nizak
 	Import External File	Uvezi spoljnu datoteku
 	Import External File…	Uvezi spoljnu datoteku…
 	Show origins	Prikaži poreklo
+	No style folder	Nema fascikle sa stilovima
+	No style	Bez stila
+	Open styles…	Otvori stilove…
+	{n} styles loaded.	Učitano stilova: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odbijeno stilova: {n} (prvi: {folder}: {message}).
+	Roles: {roles}	Uloge: {roles}

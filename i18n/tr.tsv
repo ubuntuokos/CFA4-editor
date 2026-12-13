@@ -5969,3 +5969,9 @@ export.summary	Low	düşük
 	Import External File	Harici dosyayı içe aktar
 	Import External File…	Harici dosyayı içe aktar…
 	Show origins	Kaynakları göster
+	No style folder	Stil klasörü yok
+	No style	Stil yok
+	Open styles…	Stilleri aç…
+	{n} styles loaded.	{n} stil yüklendi.
+	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}

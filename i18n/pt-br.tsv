@@ -5978,3 +5978,9 @@
 	Import External File	Importar arquivo externo
 	Import External File…	Importar arquivo externo…
 	Show origins	Mostrar origens
+	No style folder	Nenhuma pasta de estilos
+	No style	Sem estilo
+	Open styles…	Abrir estilos…
+	{n} styles loaded.	{n} estilos carregados.
+	{n} styles were refused (first: {folder}: {message}).	{n} estilos foram recusados (primeiro: {folder}: {message}).
+	Roles: {roles}	Funções: {roles}
