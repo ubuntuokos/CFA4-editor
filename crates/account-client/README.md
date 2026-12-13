@@ -20,3 +20,7 @@ network code and handles no secret.
 The `account` process kind of `cfa4-sandbox` (HTTPS out, write only the secret store's socket, no
 program start) is the profile the program confines itself with. Locating and starting the program
 come with the program itself (A2.5).
+
+## Device-code state machine (`device`, A2.3)
+
+`device` holds the logic of `device_code` (RFC 8628) without network or clock: the device authorization response is validated (64 KiB, `https` verification address, lifetime up to one day), the polling interval is kept (5 s by default, `slow_down` adds 5 s, at most 300 s), and the flow ends at `access_denied` (`denied`), `expired_token` or the earlier of the code's lifetime and `timeout_s` (`timeout`), any other error is `provider_error`. The caller passes the time in seconds. `device_code` prints as `<secret>`.
