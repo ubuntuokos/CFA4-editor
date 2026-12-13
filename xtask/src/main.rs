@@ -154,6 +154,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("tcsync", 1),
     ("surface-catalog", 1),
     ("tcsync-io", 5),
+    ("alsa-announce", 5),
     ("surface", 5),
     ("surface-adapters", 5),
     ("metrics", 1),
@@ -254,12 +255,14 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("tts", "tts-text"),
     // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)
     ("automation", "store"),
+    // the control surface MIDI reader takes its hot-plug from the shared System Announce crate (CONTROL-SURFACE-001 F1b-A, plan D-2)
+    ("surface", "alsa-announce"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).
 const UI_ONLY: &[&str] = &["cfa4-ui", "egui", "eframe", "egui-wgpu", "winit", "rfd", "cpal", "muda"];
 
-/// Device I/O crates: only L5 (`surface`, `tcsync-io`) may depend on them (ADR 0012,
+/// Device I/O crates: only L5 (`surface`, `alsa-announce`, `tcsync-io`) may depend on them (ADR 0012,
 /// Consequences; CFA4-CONTROL-SURFACE-GESTURE-001 MG7, decision D5).
 const L5_ONLY: &[&str] = &["alsa", "alsa-sys", "evdev", "udev", "inotify", "libudev-sys"];
 
