@@ -6361,6 +6361,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "studio.rs",
+   "name": "ScreenTarget"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "struct",
    "module": "studio.rs",
    "name": "StudioScene"
@@ -8627,6 +8634,11 @@
   {
    "from": "cfa4-cli/serve_live.rs",
    "item": "SourceKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-cli/serve_live.rs",
+   "item": "studio",
    "to": "cfa4-project"
   },
   {

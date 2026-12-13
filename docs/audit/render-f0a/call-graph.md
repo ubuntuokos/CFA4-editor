@@ -145,7 +145,7 @@ graph LR
 | `cfa4-cli/serve_graphics.rs` | `cfa4-project` | `ClipId`, `effect`, `graphic`, `gtemplate` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_live.rs` | `cfa4-engine` | `Session`, `live`, `studio` |
-| `cfa4-cli/serve_live.rs` | `cfa4-project` | `SourceKind` |
+| `cfa4-cli/serve_live.rs` | `cfa4-project` | `SourceKind`, `studio` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-project` | `ClipId`, `Param` |
 | `cfa4-cli/serve_lumetri.rs` | `cfa4-render` | `effects`, `lumetri_presets`, `luts` |
@@ -933,7 +933,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 767 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 768 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (36)
 

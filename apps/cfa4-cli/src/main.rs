@@ -41,6 +41,7 @@ mod qc;
 mod serve;
 mod serve_graphics;
 mod serve_keyimg;
+mod serve_keyring;
 mod serve_live;
 mod serve_lumetri;
 mod serve_media_browser;
