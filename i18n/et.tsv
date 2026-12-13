@@ -5970,3 +5970,8 @@ export.summary	Low	madal
 	Import External File	Impordi väline fail
 	Import External File…	Impordi väline fail…
 	Show origins	Näita päritolu
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Olek: pole paigaldatud. Käituskeskkond on välja lülitatud.
+	Status: installed and off.	Olek: paigaldatud ja välja lülitatud.
+	Status: running.	Olek: töötab.
+	I understand the warning above and want to use the runtime.	Mõistan ülaltoodud hoiatust ja soovin käituskeskkonda kasutada.

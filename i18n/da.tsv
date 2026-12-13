@@ -5970,3 +5970,8 @@ export.summary	Low	lav
 	Import External File	Importér ekstern fil
 	Import External File…	Importér ekstern fil…
 	Show origins	Vis oprindelse
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: ikke installeret. Kørselsmiljøet er slukket.
+	Status: installed and off.	Status: installeret og slukket.
+	Status: running.	Status: kører.
+	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.

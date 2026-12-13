@@ -6218,3 +6218,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
 # F10-C19c: layer groups
 	Stagger	Lépcsőzés
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva.
+	Status: installed and off.	Állapot: telepítve, kikapcsolva.
+	Status: running.	Állapot: fut.
+	I understand the warning above and want to use the runtime.	Megértettem a fenti figyelmeztetést, és használni szeretném a futtatókörnyezetet.

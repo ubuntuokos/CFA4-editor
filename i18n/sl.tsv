@@ -5971,3 +5971,8 @@ export.summary	Low	nizka
 	Import External File	Uvozi zunanjo datoteko
 	Import External File…	Uvozi zunanjo datoteko…
 	Show origins	Pokaži izvor
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stanje: ni nameščeno. Izvajalno okolje je izklopljeno.
+	Status: installed and off.	Stanje: nameščeno in izklopljeno.
+	Status: running.	Stanje: deluje.
+	I understand the warning above and want to use the runtime.	Razumem zgornje opozorilo in želim uporabljati izvajalno okolje.

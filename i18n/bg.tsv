@@ -5971,3 +5971,8 @@ export.summary	Low	ниско
 	Import External File	Импортиране на външен файл
 	Import External File…	Импортиране на външен файл…
 	Show origins	Показване на произхода
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Състояние: не е инсталирано. Средата за изпълнение е изключена.
+	Status: installed and off.	Състояние: инсталирано и изключено.
+	Status: running.	Състояние: работи.
+	I understand the warning above and want to use the runtime.	Разбирам предупреждението по-горе и искам да използвам средата за изпълнение.

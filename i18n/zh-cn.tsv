@@ -5966,3 +5966,8 @@
 	Import External File	导入外部文件
 	Import External File…	导入外部文件…
 	Show origins	显示来源
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状态：未安装。运行时已关闭。
+	Status: installed and off.	状态：已安装，已关闭。
+	Status: running.	状态：正在运行。
+	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。

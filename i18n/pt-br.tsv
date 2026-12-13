@@ -5978,3 +5978,8 @@
 	Import External File	Importar arquivo externo
 	Import External File…	Importar arquivo externo…
 	Show origins	Mostrar origens
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: não instalado. O ambiente de execução está desligado.
+	Status: installed and off.	Status: instalado e desligado.
+	Status: running.	Status: em execução.
+	I understand the warning above and want to use the runtime.	Entendi o aviso acima e quero usar o ambiente de execução.

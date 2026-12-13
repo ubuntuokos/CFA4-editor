@@ -5975,3 +5975,8 @@
 	Import External File	Externe Datei importieren
 	Import External File…	Externe Datei importieren…
 	Show origins	Herkunft anzeigen
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: nicht installiert. Die Laufzeit ist aus.
+	Status: installed and off.	Status: installiert und aus.
+	Status: running.	Status: läuft.
+	I understand the warning above and want to use the runtime.	Ich habe die obige Warnung verstanden und möchte die Laufzeit verwenden.

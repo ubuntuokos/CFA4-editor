@@ -5970,3 +5970,8 @@ export.summary	Low	matala
 	Import External File	Tuo ulkoinen tiedosto
 	Import External File…	Tuo ulkoinen tiedosto…
 	Show origins	Näytä alkuperä
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Tila: ei asennettu. Suoritusympäristö on pois päältä.
+	Status: installed and off.	Tila: asennettu ja pois päältä.
+	Status: running.	Tila: käynnissä.
+	I understand the warning above and want to use the runtime.	Ymmärrän yllä olevan varoituksen ja haluan käyttää suoritusympäristöä.

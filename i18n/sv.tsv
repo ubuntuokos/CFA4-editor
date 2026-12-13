@@ -5970,3 +5970,8 @@ export.summary	Low	låg
 	Import External File	Importera extern fil
 	Import External File…	Importera extern fil…
 	Show origins	Visa ursprung
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: inte installerad. Körmiljön är avstängd.
+	Status: installed and off.	Status: installerad och avstängd.
+	Status: running.	Status: körs.
+	I understand the warning above and want to use the runtime.	Jag har förstått varningen ovan och vill använda körmiljön.

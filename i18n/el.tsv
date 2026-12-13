@@ -5970,3 +5970,8 @@ export.summary	Low	χαμηλή
 	Import External File	Εισαγωγή εξωτερικού αρχείου
 	Import External File…	Εισαγωγή εξωτερικού αρχείου…
 	Show origins	Εμφάνιση προέλευσης
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Κατάσταση: δεν είναι εγκατεστημένο. Το περιβάλλον εκτέλεσης είναι απενεργοποιημένο.
+	Status: installed and off.	Κατάσταση: εγκατεστημένο και απενεργοποιημένο.
+	Status: running.	Κατάσταση: εκτελείται.
+	I understand the warning above and want to use the runtime.	Κατάλαβα την παραπάνω προειδοποίηση και θέλω να χρησιμοποιήσω το περιβάλλον εκτέλεσης.

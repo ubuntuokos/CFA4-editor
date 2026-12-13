@@ -5971,3 +5971,8 @@ export.summary	Low	დაბალი
 	Import External File	გარე ფაილის იმპორტი
 	Import External File…	გარე ფაილის იმპორტი…
 	Show origins	წარმოშობის ჩვენება
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	სტატუსი: არ არის დაყენებული. გაშვების გარემო გამორთულია.
+	Status: installed and off.	სტატუსი: დაყენებულია და გამორთულია.
+	Status: running.	სტატუსი: მუშაობს.
+	I understand the warning above and want to use the runtime.	გავიგე ზემოთ მოცემული გაფრთხილება და მინდა გაშვების გარემოს გამოყენება.

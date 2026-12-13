@@ -5967,3 +5967,8 @@ export.summary	Low	低
 	Import External File	匯入外部檔案
 	Import External File…	匯入外部檔案…
 	Show origins	顯示來源
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	狀態：未安裝。執行階段已關閉。
+	Status: installed and off.	狀態：已安裝，已關閉。
+	Status: running.	狀態：執行中。
+	I understand the warning above and want to use the runtime.	我已了解上述警告，並希望使用執行階段。

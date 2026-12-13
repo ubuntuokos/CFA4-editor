@@ -5968,3 +5968,8 @@ export.summary	Low	низак
 	Import External File	Увези спољну датотеку
 	Import External File…	Увези спољну датотеку…
 	Show origins	Прикажи порекло
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Стање: није инсталирано. Извршно окружење је искључено.
+	Status: installed and off.	Стање: инсталирано и искључено.
+	Status: running.	Стање: ради.
+	I understand the warning above and want to use the runtime.	Разумем горње упозорење и желим да користим извршно окружење.

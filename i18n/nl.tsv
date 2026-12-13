@@ -5968,3 +5968,8 @@ export.summary	Low	laag
 	Import External File	Extern bestand importeren
 	Import External File…	Extern bestand importeren…
 	Show origins	Herkomst tonen
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: niet geïnstalleerd. De runtime staat uit.
+	Status: installed and off.	Status: geïnstalleerd en uit.
+	Status: running.	Status: actief.
+	I understand the warning above and want to use the runtime.	Ik begrijp de waarschuwing hierboven en wil de runtime gebruiken.

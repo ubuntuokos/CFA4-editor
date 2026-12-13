@@ -5969,3 +5969,8 @@ export.summary	Low	düşük
 	Import External File	Harici dosyayı içe aktar
 	Import External File…	Harici dosyayı içe aktar…
 	Show origins	Kaynakları göster
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Durum: kurulu değil. Çalışma ortamı kapalı.
+	Status: installed and off.	Durum: kurulu ve kapalı.
+	Status: running.	Durum: çalışıyor.
+	I understand the warning above and want to use the runtime.	Yukarıdaki uyarıyı anladım ve çalışma ortamını kullanmak istiyorum.

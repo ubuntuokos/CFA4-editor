@@ -5977,3 +5977,8 @@
 	Import External File	外部ファイルを読み込む
 	Import External File…	外部ファイルを読み込む…
 	Show origins	出所を表示
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状態：未インストール。ランタイムはオフです。
+	Status: installed and off.	状態：インストール済み、オフ。
+	Status: running.	状態：実行中。
+	I understand the warning above and want to use the runtime.	上記の警告を理解したうえで、ランタイムを使用します。

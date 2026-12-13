@@ -5970,3 +5970,8 @@ export.summary	Low	төмен
 	Import External File	Сыртқы файлды импорттау
 	Import External File…	Сыртқы файлды импорттау…
 	Show origins	Шығу тегін көрсету
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Күйі: орнатылмаған. Орындау ортасы өшірулі.
+	Status: installed and off.	Күйі: орнатылған, өшірулі.
+	Status: running.	Күйі: жұмыс істеп тұр.
+	I understand the warning above and want to use the runtime.	Жоғарыдағы ескертуді түсіндім және орындау ортасын пайдаланғым келеді.

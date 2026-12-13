@@ -5962,3 +5962,8 @@
 	Import External File	외부 파일 가져오기
 	Import External File…	외부 파일 가져오기…
 	Show origins	출처 표시
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	상태: 설치되지 않음. 런타임이 꺼져 있습니다.
+	Status: installed and off.	상태: 설치됨, 꺼짐.
+	Status: running.	상태: 실행 중.
+	I understand the warning above and want to use the runtime.	위 경고를 이해했으며 런타임을 사용하겠습니다.
