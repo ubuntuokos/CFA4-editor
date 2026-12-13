@@ -217,6 +217,13 @@ workspace builds without the `decklink` feature). The exact permission text goes
 source headers and `LICENSE` note when the host is written (F1b). No other proprietary library gets
 this exception.
 
+**GPU driver runtimes are not part of CFA4 either.** NVIDIA's driver libraries (NVENC, NVDEC) and
+AMD's AMF runtime (`libamfrt64.so.1`, from AMD's proprietary driver package; FFmpeg upgrade plan
+D2, part F2e) belong to the graphics driver the user installs. CFA4 never ships, downloads or
+installs them and does not link them at build time: they are loaded at run time when present, and
+without them the vendor-neutral path (VA-API, Vulkan or the CPU) runs. The AMF SDK headers FFmpeg
+is built with are MIT-licensed (`packaging/ffmpeg-version.env`).
+
 ## 5. Reused code register
 
 Every piece of code taken from another project is listed here (one row per source, file or
