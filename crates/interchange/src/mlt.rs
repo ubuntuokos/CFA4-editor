@@ -144,6 +144,8 @@ struct Imp<'a, 'd, 'r> {
     key_shift: i64,
     /// Nested timelines being read (their tractor ids), to stop a cycle and to bound the depth.
     nest: Vec<String>,
+    /// Index of the top-level sequence being read, for the report's machine-readable places.
+    seq_no: usize,
     /// Proxy copies by producer id (SC-5.4), set as the media's proxy once it exists.
     proxies: HashMap<String, String>,
     /// Width and height of the sequence being read, in pixels.
@@ -235,6 +237,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         pending: Vec::new(),
         key_shift: 0,
         nest: Vec::new(),
+        seq_no: 0,
         proxies: HashMap::new(),
         dim: (f64::from(width), f64::from(height)),
     };
@@ -266,6 +269,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
             .filter(|n| !n.is_empty())
             .map(str::to_string)
             .unwrap_or_else(|| if i == 0 { name.clone() } else { format!("{name} {}", i + 1) });
+        imp.seq_no = i;
         let id = imp.sequence(*tractor, &seq_name, width, height);
         imp.b.top.push(id);
     }
@@ -343,6 +347,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     let kind = if prop(node, "kdenlive:audio_track") == Some("1") { TrackKind::Audio } else { TrackKind::Video };
                     let track_name = prop(node, "kdenlive:track_name").filter(|n| !n.is_empty()).map(str::to_string);
                     let at = self.next_track(&mut seq, kind, &mut index, track_name);
+                    self.at_track(kind, at);
                     let mut lists: Vec<Vec<Laid>> = Vec::new();
                     for inner in children(node, "track") {
                         let Some(inner_id) = inner.attribute("producer") else { continue };
@@ -389,6 +394,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     };
                     let track_name = prop(node, "shotcut:name").filter(|n| !n.is_empty()).map(str::to_string);
                     let at = self.next_track(&mut seq, kind, &mut index, track_name);
+                    self.at_track(kind, at);
                     if let Some(tr) = seq.tracks_mut(kind).get_mut(at) {
                         tr.locked = prop(node, "shotcut:lock") == Some("1");
                         match kind {
@@ -403,11 +409,28 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 _ => {}
             }
         }
+        self.report.context = None;
         self.transitions(tractor, false);
         self.guides(tractor, &mut seq);
         self.groups(tractor, &mut seq);
         self.b.put_sequence(id, seq);
         id
+    }
+
+    /// The report's machine-readable place is now track `at` of `kind` in the sequence being read
+    /// (not inside a nested timeline, which has no top-level index).
+    fn at_track(&mut self, kind: TrackKind, at: usize) {
+        self.report.context = if self.nest.is_empty() {
+            Some(crate::Target { sequence: self.seq_no, video: kind == TrackKind::Video, track: at, time: Tick::ZERO })
+        } else {
+            None
+        };
+    }
+
+    fn at_time(&mut self, time: Tick) {
+        if let Some(c) = &mut self.report.context {
+            c.time = time;
+        }
     }
 
     /// Kdenlive's guides (`kdenlive:sequenceproperties.guides`, older: `kdenlive:docproperties.guides`
@@ -521,6 +544,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         let mut out = Vec::new();
         for m in mixes {
             let at = format!("{}, frame {}", self.cur_track, m.start);
+            self.at_time(self.rate.tick_of(m.start));
             let end = m.start.saturating_add(m.frames);
             let o = list.iter().position(|l| l.end == m.start);
             let i = list.iter().position(|l| l.start == end);
@@ -761,10 +785,12 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         // the nested timeline is read with its own track state; the outer one is put back afterwards
         let (placed, mlt, track, pending, shift) =
             (std::mem::take(&mut self.placed), self.cur_mlt, std::mem::take(&mut self.cur_track), std::mem::take(&mut self.pending), self.key_shift);
+        let context = self.report.context.take();
         self.nest.push(pid.to_string());
         let (w, h) = (self.dim.0 as u32, self.dim.1 as u32);
         let id = self.sequence(prod, &name, w, h);
         self.nest.pop();
+        self.report.context = context;
         (self.placed, self.cur_mlt, self.cur_track, self.pending, self.key_shift) = (placed, mlt, track, pending, shift);
         self.report.info(format!("the nested timeline {name:?} was imported as a nested sequence"));
         Some((id, 1.0))
@@ -847,6 +873,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
     /// KDN-20 table ([`Self::table_effect`]); what neither maps is reported.
     fn effects(&mut self, entry: Node<'a, 'd>, prod: Node<'a, 'd>, kind: TrackKind, ti: &mut TrackItem) {
         let first = self.frames_attr(entry, "in").unwrap_or(0).max(0);
+        self.at_time(ti.start);
         for (on_entry, f) in children(entry, "filter").map(|f| (true, f)).chain(children(prod, "filter").map(|f| (false, f))) {
             if prop(f, "internal_added").is_some() {
                 continue;
@@ -1210,6 +1237,7 @@ mod tests {
             pending: Vec::new(),
             key_shift: 0,
             nest: Vec::new(),
+            seq_no: 0,
             proxies: HashMap::new(),
             dim: (1920.0, 1080.0),
         };
