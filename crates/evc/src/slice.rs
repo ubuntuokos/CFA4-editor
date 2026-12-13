@@ -23,6 +23,7 @@ const MIN_CU_LOG2: u32 = 2;
 const IF: u32 = 1 << 15;
 const SF: u32 = 1 << 23;
 const CBFL: u32 = 1 << 24;
+const IBC: u32 = 1 << 26;
 const COD: u32 = 1 << 31;
 
 const NO_SPLIT: u8 = 0;
@@ -47,11 +48,14 @@ const CONS_INTER: u8 = 2;
 const MODE_INTRA: u8 = 0;
 const MODE_INTER: u8 = 1;
 const MODE_SKIP: u8 = 2;
+/// Current-picture referencing (`MODE_IBC`).
+const MODE_IBC: u8 = 3;
 
 const PRED_L0: u8 = 0;
 const PRED_L1: u8 = 1;
 const PRED_BI: u8 = 2;
 const PRED_DIR: u8 = 4;
+const PRED_IBC: u8 = 7;
 
 const MVP_SCALING_PRECISION: u32 = 5;
 const MAX_CU_SIZE: usize = 128;
@@ -213,7 +217,7 @@ impl Seq {
 
 /// `xevdm_check_ats_inter_info_coded`.
 fn ats_inter_avail(tool_ats: bool, pred_mode: u8, cuw: usize, cuh: usize) -> u8 {
-    if !tool_ats || pred_mode == MODE_INTRA || cuw > 64 || cuh > 64 {
+    if !tool_ats || pred_mode == MODE_INTRA || pred_mode == MODE_IBC || cuw > 64 || cuh > 64 {
         return 0;
     }
     u8::from(cuw >= 8) | (u8::from(cuh >= 8) << 1) | (u8::from(cuw >= 16) << 2) | (u8::from(cuh >= 16) << 3)
@@ -376,6 +380,9 @@ struct Ctx<'a> {
     /// ADMVP: the tool flag and the collocated picture of the slice header.
     admvp: bool,
     amvr: bool,
+    /// IBC: the tool flag and the largest log2 unit size.
+    ibc: bool,
+    ibc_log2: u32,
     dmvr: bool,
     hmvp: bool,
     affine: bool,
@@ -503,6 +510,8 @@ impl Decoder {
             slice_type,
             admvp: sps.tools.admvp,
             amvr: sps.tools.amvr,
+            ibc: sps.tools.ibc,
+            ibc_log2: sps.ibc_log_max_size,
             dmvr: sps.tools.dmvr,
             mmvd: sps.tools.mmvd,
             mmvd_group: self.sh.mmvd_group_enable_flag,
@@ -922,7 +931,7 @@ impl Ctx<'_> {
         let comp_on = |comp: usize| if comp == 0 { do_luma } else { do_chroma };
         let (ccw, cch) = (cuw >> 1, cuh >> 1);
         let mut coef: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
-        let (skip_ctx, pm_ctx, aff_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
+        let (skip_ctx, pm_ctx, aff_ctx, ibc_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
         // Intra slices, 4x4 units with admvp and intra-constrained subtrees are intra only (`xevd_check_only_intra`).
         let only_intra = mode_cons == CONS_INTRA;
         if !only_intra && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
@@ -957,9 +966,30 @@ impl Ctx<'_> {
             self.core.qp_y = self.core.qp + 6 * bd_m8;
             self.chroma_qps();
         } else {
-            let intra = only_intra || (mode_cons == CONS_ALL && sb.bin_ctx(Model::PredMode(pm_ctx)) != 0);
-            self.core.pred_mode = if intra { MODE_INTRA } else { MODE_INTER };
-            if !intra {
+            // xevdm_eco_pred_mode: the intra flag, then the IBC flag where a current-picture unit is allowed.
+            let pred_intra = mode_cons == CONS_ALL && sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
+            let ibc_allowed = self.ibc
+                && log2w <= self.ibc_log2
+                && log2h <= self.ibc_log2
+                && tree != TREE_C
+                && mode_cons != CONS_INTER
+                && !(mode_cons == CONS_ALL && pred_intra);
+            let ibc = ibc_allowed && sb.bin_ctx(Model::IbcFlag(ibc_ctx)) != 0;
+            let intra = !ibc && (only_intra || pred_intra);
+            self.core.pred_mode = if ibc {
+                MODE_IBC
+            } else if intra {
+                MODE_INTRA
+            } else {
+                MODE_INTER
+            };
+            if ibc {
+                // The motion vector is coded as a difference to nothing: whole samples in the current picture.
+                self.core.inter_dir = PRED_IBC;
+                self.core.refi = [-1, -1];
+                self.core.mvd[0] = sb.mvd()?;
+                self.core.mv = [self.core.mvd[0], [0, 0]];
+            } else if !intra {
                 if self.amvr {
                     self.core.mvr_idx = sb.mvr_idx();
                 }
@@ -1177,7 +1207,9 @@ impl Ctx<'_> {
             }
         }
         self.core.dmvr = false;
-        if self.core.pred_mode != MODE_INTRA {
+        if self.core.pred_mode == MODE_IBC {
+            self.ibc_mc(x, y, cuw, cuh, do_luma, do_chroma, &mut pred)?;
+        } else if self.core.pred_mode != MODE_INTRA {
             let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
             if self.core.affine != 0 {
                 self.affine_motion(scup, cuw, cuh)?;
@@ -1247,7 +1279,7 @@ impl Ctx<'_> {
                 _ => dsp::recon(res, &pred[comp], szw, szh, dst, stride, bd),
             }
         }
-        if self.htdf && do_luma && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
+        if self.htdf && do_luma && self.core.pred_mode != MODE_IBC && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
             self.htdf_luma(x, y, cuw, cuh, scup);
         }
         if !do_luma {
@@ -1255,7 +1287,7 @@ impl Ctx<'_> {
             return Ok(());
         }
         self.set_dec_info(scup, cuw, cuh);
-        if self.hmvp && self.core.pred_mode != MODE_INTRA {
+        if self.hmvp && self.core.pred_mode != MODE_INTRA && self.core.pred_mode != MODE_IBC {
             // update_history_buffer_parse_affine: first in, first out, at most 23 entries.
             if self.history.len() >= 23 {
                 self.history.remove(0);
@@ -1322,6 +1354,8 @@ impl Ctx<'_> {
         let chroma = self.seq.chroma && tree != TREE_L;
         let luma = tree != TREE_C;
         let intra = self.core.pred_mode == MODE_INTRA;
+        // `xevdm_eco_cbf`: only a unit with both luma and chroma that is not intra codes `all_cbf` and may infer the luma flag.
+        let lc_inter = !intra && tree == TREE_LC;
         self.core.is_coef = [false; 3];
         self.core.is_coef_sub = [[false; 4]; 3];
         self.core.is_coef_sub0 = [false; 3];
@@ -1335,7 +1369,7 @@ impl Ctx<'_> {
                 let mut cbf = [false; 3];
                 // With admvp, a merge-coded unit has no `all_cbf` (`b_no_cbf`).
                 let no_cbf = self.admvp && (self.core.inter_dir == PRED_DIR || self.core.mmvd);
-                if !intra && !no_cbf && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
+                if lc_inter && !no_cbf && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
                     self.core.qp = self.core.qp_prev_eco.rem_euclid(52);
                     self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
                     return Ok(());
@@ -1344,7 +1378,7 @@ impl Ctx<'_> {
                     cbf[1] = sb.bin_ctx(Model::CbfCb) != 0;
                     cbf[2] = sb.bin_ctx(Model::CbfCr) != 0;
                 }
-                cbf[0] = if !intra && !cbf[1] && !cbf[2] && !is_sub { true } else { luma && sb.bin_ctx(Model::CbfLuma) != 0 };
+                cbf[0] = if lc_inter && !cbf[1] && !cbf[2] && !is_sub { true } else { luma && sb.bin_ctx(Model::CbfLuma) != 0 };
                 let any = cbf[0] || cbf[1] || cbf[2];
                 let (code, coded) = (self.core.dq_code, self.core.dq_coded);
                 if self.cu_qp_delta && (((!self.dquant || (code == 1 && !coded)) && any) || (code == 2 && !coded)) {
@@ -1418,25 +1452,32 @@ impl Ctx<'_> {
 
     /// `xevdm_get_ctx_some_flags`: the contexts of the skip flag and the
     /// prediction mode from the left-bottom, up and right-bottom neighbours.
-    fn ctx_flags(&self, x_scu: usize, y_scu: usize, cuw: usize, cuh: usize) -> (u8, u8, u8) {
-        if !self.cm_init || self.slice_type == SLICE_I {
-            return (0, 0, 0);
+    fn ctx_flags(&self, x_scu: usize, y_scu: usize, cuw: usize, cuh: usize) -> (u8, u8, u8, u8) {
+        let ibc_on = self.ibc && cuw <= 1usize << self.ibc_log2 && cuh <= 1usize << self.ibc_log2;
+        if self.slice_type == SLICE_I && !ibc_on {
+            return (0, 0, 0, 0);
         }
         let s = &*self.seq;
         let (w, n, nh) = (s.w_scu, cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let scup = y_scu * w + x_scu;
         let nb = [(y_scu > 0).then(|| scup - w), (x_scu > 0).then(|| scup - 1 + (nh - 1) * w), (x_scu + n < w).then(|| scup + n + (nh - 1) * w)];
-        let (mut skip, mut intra, mut aff, mut any) = (0u32, 0u32, 0u32, false);
+        let (mut skip, mut intra, mut aff, mut ibc, mut any) = (0u32, 0u32, 0u32, 0u32, false);
         for k in nb.into_iter().flatten() {
             if s.cod_eco.get(k).is_some_and(|&c| c != 0) {
                 any = true;
                 let m = s.scu(k as isize);
                 skip += u32::from(m & SF != 0);
                 intra += u32::from(m & IF != 0);
-                aff += (m >> 8) & 3;
+                if self.slice_type != SLICE_I {
+                    aff += (m >> 8) & 3;
+                }
+                ibc += u32::from(m & IBC != 0);
             }
         }
-        if any { (skip.min(1) as u8, intra.min(2) as u8, aff.min(1) as u8) } else { (0, 0, 0) }
+        if !any || !self.cm_init {
+            return (0, 0, 0, 0);
+        }
+        (skip.min(1) as u8, intra.min(2) as u8, aff.min(1) as u8, if self.ibc { ibc.min(1) as u8 } else { 0 })
     }
 
     /// `xevdm_eco_run_length_cc` (`xevd_eco_run_length_cc` without `sps_cm_init_flag`).
@@ -1669,11 +1710,12 @@ impl Ctx<'_> {
         let nif = |m: u32| m & IF == 0;
         let cod = |m: u32| m & COD != 0;
         let mut avail = 0u16;
-        if x_scu > 0 && nif(s.scu(p - 1)) && cod(s.scu(p - 1)) {
+        let not_ibc = |m: u32| m & IBC == 0;
+        if x_scu > 0 && nif(s.scu(p - 1)) && cod(s.scu(p - 1)) && not_ibc(s.scu(p - 1)) {
             avail |= AV_LE;
         }
         if y_scu > 0 {
-            if nif(s.scu(p - w)) {
+            if nif(s.scu(p - w)) && not_ibc(s.scu(p - w)) {
                 avail |= AV_UP;
             }
             let ur = s.scu(p - w + n);
@@ -1764,7 +1806,7 @@ impl Ctx<'_> {
                 return None;
             }
             let m = s.scu(a);
-            (m & COD != 0 && m & IF == 0).then_some(a as usize)
+            (m & COD != 0 && m & (IF | IBC) == 0).then_some(a as usize)
         };
         let right = x + scuw < w;
         let below = y + scuh < h;
@@ -2749,6 +2791,31 @@ impl Ctx<'_> {
         Nbr { left, up, right: Vec::new() }
     }
 
+    /// `xevdm_IBC_mc`: the prediction is a block of the picture being decoded, a whole-sample vector away.
+    fn ibc_mc(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, do_luma: bool, do_chroma: bool, pred: &mut [Vec<i16>; 3]) -> Result<(), Error> {
+        let [mx, my] = self.core.mv[0].map(i32::from);
+        for comp in 0..3 {
+            if (comp == 0 && !do_luma) || (comp != 0 && !do_chroma) {
+                continue;
+            }
+            let (bw, bh, px, py, dx, dy) = if comp == 0 { (cuw, cuh, x, y, mx, my) } else { (cuw >> 1, cuh >> 1, x >> 1, y >> 1, mx >> 1, my >> 1) };
+            let (Some(pl), Some(dst)) = (self.cur.planes.get(comp), pred.get_mut(comp)) else { continue };
+            let (sx, sy) = (px as i64 + i64::from(dx), py as i64 + i64::from(dy));
+            if sx < 0 || sy < 0 || sx as usize + bw > pl.aw || sy as usize + bh > pl.ah {
+                return Err(Error::Malformed("current-picture reference outside the picture"));
+            }
+            for r in 0..bh {
+                let off = (sy as usize + r) * pl.stride + sx as usize;
+                let src = pl.data.get(off..off + bw).ok_or(Error::Malformed("current-picture reference outside the picture"))?;
+                let out = dst.get_mut(r * bw..(r + 1) * bw).ok_or(Error::Malformed("current-picture block size"))?;
+                for (d, &v) in out.iter_mut().zip(src) {
+                    *d = v as i16;
+                }
+            }
+        }
+        Ok(())
+    }
+
     /// `xevd_set_dec_info`.
     fn set_dec_info(&mut self, scup: usize, cuw: usize, cuh: usize) {
         let c = &self.core;
@@ -2772,6 +2839,7 @@ impl Ctx<'_> {
                     }
                     v = (v & 0xFF80_7F80) | ((c.qp as u32 & 0x7F) << 16) | (u32::from(intra) << 15);
                     v = (v & !0x300) | (u32::from(c.affine & 3) << 8);
+                    v = if c.pred_mode == MODE_IBC { v | IBC } else { v & !IBC };
                     *m = v;
                 }
                 if let (true, Some(a)) = (c.affine != 0, self.seq.map_aff.get_mut(k)) {
@@ -2839,6 +2907,8 @@ impl Ctx<'_> {
             0
         } else if m0 & CBFL != 0 || m1 & CBFL != 0 {
             1
+        } else if m0 & IBC != 0 || m1 & IBC != 0 {
+            2
         } else {
             let r0 = self.cur.map_refi.get(a).copied().unwrap_or([-1, -1]);
             let r1 = self.cur.map_refi.get(b).copied().unwrap_or([-1, -1]);
@@ -2901,6 +2971,9 @@ impl Ctx<'_> {
             let l = self.seq.log2_ctu;
             let same = (xa >> l) == (xb >> l) && (ya >> l) == (yb >> l);
             return if same { 3 } else { 4 };
+        }
+        if m0 & IBC != 0 || m1 & IBC != 0 {
+            return 3;
         }
         if m0 & CBFL != 0 || m1 & CBFL != 0 || ats {
             return 2;

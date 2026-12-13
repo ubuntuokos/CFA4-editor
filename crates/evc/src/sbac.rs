@@ -30,6 +30,8 @@ pub(crate) struct Ctx {
     pub(crate) cbf_cr: [u16; 1],
     pub(crate) cbf_all: [u16; 1],
     pub(crate) pred_mode: [u16; 3],
+    /// `ibc_flag`: current-picture-referencing coding unit.
+    pub(crate) ibc_flag: [u16; 2],
     /// `mode_cons`: the mode constraint of a local dual tree (the context selection flag is always 0).
     pub(crate) mode_cons: [u16; 3],
     pub(crate) direct_mode_flag: [u16; 1],
@@ -114,6 +116,7 @@ impl Ctx {
             cbf_cr: [PROB_INIT; 1],
             cbf_all: [PROB_INIT; 1],
             pred_mode: [PROB_INIT; 3],
+            ibc_flag: [PROB_INIT; 2],
             mode_cons: [PROB_INIT; 3],
             direct_mode_flag: [PROB_INIT; 1],
             merge_mode_flag: [PROB_INIT; 1],
@@ -166,6 +169,7 @@ impl Ctx {
             init_models(&mut c.cbf_cr, &init::INIT_CBF_CR, t, q);
             init_models(&mut c.cbf_all, &init::INIT_CBF_ALL, t, q);
             init_models(&mut c.pred_mode, &init::INIT_PRED_MODE, t, q);
+            init_models(&mut c.ibc_flag, &init::INIT_IBC_FLAG, t, q);
             init_models(&mut c.mode_cons, &init::INIT_MODE_CONS, t, q);
             init_models(&mut c.direct_mode_flag, &init::INIT_DIRECT_MODE_FLAG, t, q);
             init_models(&mut c.merge_mode_flag, &init::INIT_MERGE_MODE_FLAG, t, q);
@@ -526,6 +530,7 @@ impl<'a> Sbac<'a> {
             Model::CbfCr => &mut c.cbf_cr[0],
             Model::CbfAll => &mut c.cbf_all[0],
             Model::PredMode(i) => &mut c.pred_mode[usize::from(i).min(2)],
+            Model::IbcFlag(i) => &mut c.ibc_flag[usize::from(i).min(1)],
             Model::ModeCons => &mut c.mode_cons[0],
             Model::DirectMode => &mut c.direct_mode_flag[0],
             Model::MergeMode => &mut c.merge_mode_flag[0],
@@ -769,6 +774,7 @@ pub(crate) enum Model {
     CbfCr,
     CbfAll,
     PredMode(u8),
+    IbcFlag(u8),
     ModeCons,
     DirectMode,
     MergeMode,

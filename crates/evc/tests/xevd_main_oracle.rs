@@ -156,6 +156,17 @@ const MODECONS_BARE: &str =
     "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0,cb_max=6";
 const MODECONS_ALL: &str =
     "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+/// Current-picture referencing (`ibc=1` needs eipd): without and with advanced motion vector prediction, and with every tool.
+const IBC_BASE: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=1,dra=0";
+const IBC_ADDB: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0";
+const IBC_NOCM: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=1,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=1,dra=0";
+const IBC_MODECONS: &str =
+    "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0,cb_max=6";
+const IBC_ALL: &str =
+    "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -319,6 +330,17 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_modecons_ra_q22", size: (192, 128), frames: 9, tools: MODECONS, args: &["-b", "7", "-q", "22"] },
     Enc { name: "m_modecons_odd_q36", size: (198, 110), frames: 12, tools: MODECONS, args: &["-b", "3", "-I", "8", "-q", "36"] },
     Enc { name: "m_modecons_all_ra_b7", size: (192, 128), frames: 17, tools: MODECONS_ALL, args: &["-b", "7"] },
+    // CB-17.2t: current-picture referencing (the `_sc` sources are screen-like: no noise, so blocks repeat)
+    Enc { name: "m_ibc_sc_intra_q27", size: (192, 128), frames: 3, tools: IBC_BASE, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_ibc_sc_ld_q30", size: (192, 128), frames: 8, tools: IBC_BASE, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_ibc_sc_addb_ld_q24", size: (192, 128), frames: 8, tools: IBC_ADDB, args: &["-b", "0", "-q", "24"] },
+    Enc { name: "m_ibc_sc_nocm_ld_q30", size: (192, 128), frames: 8, tools: IBC_NOCM, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_ibc_sc_modecons_intra_q27", size: (192, 128), frames: 3, tools: IBC_MODECONS, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_ibc_sc_modecons_ld_q30", size: (192, 128), frames: 8, tools: IBC_MODECONS, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_ibc_sc_modecons_ra_b7", size: (192, 128), frames: 17, tools: IBC_MODECONS, args: &["-b", "7"] },
+    Enc { name: "m_ibc_sc_all_ra_b7", size: (192, 128), frames: 17, tools: IBC_ALL, args: &["-b", "7"] },
+    Enc { name: "m_ibc_sc_odd_q36", size: (198, 110), frames: 12, tools: IBC_ALL, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_ibc_ra_b7", size: (192, 128), frames: 17, tools: IBC_ALL, args: &["-b", "7"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 
@@ -340,7 +362,8 @@ fn xeve_cases(cases: &[Enc]) {
         }
         let (w, h) = c.size;
         let src = d.join(format!("{}.yuv", c.name));
-        let lavfi = format!("testsrc2=size={w}x{h}:rate=25,noise=alls=12:allf=t");
+        let lavfi =
+            if c.name.contains("_sc_") { format!("testsrc2=size={w}x{h}:rate=25") } else { format!("testsrc2=size={w}x{h}:rate=25,noise=alls=12:allf=t") };
         let o = Command::new("ffmpeg")
             .args(["-v", "error", "-y", "-f", "lavfi", "-i", &lavfi, "-frames:v", &c.frames.to_string(), "-pix_fmt", "yuv420p", "-f", "rawvideo"])
             .arg(&src)

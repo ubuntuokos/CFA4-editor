@@ -123,7 +123,7 @@ static ROWS: &[Row] = &[
         &["evc"],
         Ported,
         Sw(
-            "Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd, htdf, addb, CU-level dquant, alf, btt, suco and CTU 128, admvp with hmvp, amvr, mmvd, dmvr and affine (merge / AMVP / temporal candidates, EIF), also together with btt (mode constraints, chroma-only units) (other Main tools refused)",
+            "Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd, htdf, addb, CU-level dquant, alf, btt, suco and CTU 128, admvp with hmvp, amvr, mmvd, dmvr and affine (merge / AMVP / temporal candidates, EIF), also together with btt (mode constraints, chroma-only units), ibc (other Main tools refused)",
         ),
         false,
         NoEnc,

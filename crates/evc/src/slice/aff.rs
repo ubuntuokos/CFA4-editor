@@ -5,7 +5,7 @@
 // with the enhanced interpolation filter (`xevdm_affine_mc`, `xevdm_eif_mc`).
 //! Affine motion compensation of the Main profile (admvp with `affine`).
 
-use super::{COD, Ctx, HistoryEntry, IF, MAX_CU_SIZE, MIN_CU_LOG2, MODE_SKIP, PRED_DIR, SLICE_B};
+use super::{COD, Ctx, HistoryEntry, IBC, IF, MAX_CU_SIZE, MIN_CU_LOG2, MODE_SKIP, PRED_DIR, SLICE_B};
 use crate::Error;
 use crate::dsp::{self, RefPlane};
 
@@ -127,7 +127,7 @@ impl Ctx<'_> {
             return None;
         }
         let m = self.scu_at(a);
-        (m & COD != 0 && m & IF == 0).then_some(a as usize)
+        (m & COD != 0 && m & (IF | IBC) == 0).then_some(a as usize)
     }
 
     fn refi_of(&self, k: usize) -> [i8; 2] {
