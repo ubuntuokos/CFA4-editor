@@ -100,6 +100,7 @@ pub(crate) fn units(project: &Project, seq: ItemId, range: TimeRange, timing: Ti
             speaker: cue.speaker.clone(),
             cue_id: cue.id.clone(),
             settings: cue.settings.clone(),
+            ext: Default::default(),
         };
         let Some(overlay) = cfa4_captions::burn::render_caption(&caption, &track.style, w, h) else { continue };
         let Some(sub) = subtitle_of(&overlay, w, h, u64::try_from(duration).unwrap_or(MIN_SHOW as u64)) else { continue };

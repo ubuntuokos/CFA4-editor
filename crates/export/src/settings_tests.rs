@@ -2224,6 +2224,7 @@ fn add_caption_track(p: &mut Arc<Project>, seq: ItemId, name: &str, language: &s
             speaker: None,
             cue_id: None,
             settings: String::new(),
+            ext: Default::default(),
         });
     }
     if let Some(q) = p.sequence_mut(seq) {

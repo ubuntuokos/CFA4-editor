@@ -867,6 +867,7 @@ fn project_with_cues() -> (Arc<Project>, ItemId, SourceMap) {
             speaker: None,
             cue_id: None,
             settings: String::new(),
+            ext: Default::default(),
         });
     }
     p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
