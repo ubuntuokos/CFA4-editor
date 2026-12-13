@@ -229,7 +229,11 @@ mod tests {
              print('CFA4_AI_SERVICE_READY {\"port\": %d}' % s.getsockname()[1], flush=True)\n\
              def serve():\n\
              \twhile True:\n\
-             \t\tc, _ = s.accept(); c.recv(4096)\n\
+             \t\tc, _ = s.accept(); d = b''\n\
+             \t\twhile b'\\r\\n\\r\\n' not in d:\n\
+             \t\t\tx = c.recv(4096)\n\
+             \t\t\tif not x: break\n\
+             \t\t\td += x\n\
              \t\tb = b'{\"state\":\"Ready\"}'\n\
              \t\tc.sendall(b'HTTP/1.1 200 OK\\r\\nContent-Length: %d\\r\\n\\r\\n' % len(b) + b); c.close()\n\
              threading.Thread(target=serve, daemon=True).start()\n\
