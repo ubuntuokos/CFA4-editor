@@ -4674,6 +4674,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Pantalla dividida: la mitad central de la imagen ocupa la mitad izquierda del cuadro
 	Split Screen Right	Pantalla dividida derecha
 	Split screen: the middle half of the picture fills the right half of the frame	Pantalla dividida: la mitad central de la imagen ocupa la mitad derecha del cuadro
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotono
+	Gradient Map	Mapa de degradado
+	Night Vision	Visión nocturna
+	Midtone Color	Color de medios tonos
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Intensidad de líneas

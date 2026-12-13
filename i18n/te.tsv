@@ -4673,6 +4673,11 @@ export.summary	Low	తక్కువ
 	Split screen: the middle half of the picture fills the left half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ ఎడమ సగాన్ని నింపుతుంది
 	Split Screen Right	విభజిత తెర కుడి
 	Split screen: the middle half of the picture fills the right half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ కుడి సగాన్ని నింపుతుంది
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ద్వితోన
+	Gradient Map	గ్రేడియంట్ మ్యాప్
+	Night Vision	రాత్రి దృష్టి
+	Midtone Color	మధ్యస్థ టోన్ రంగు
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	స్కాన్‌లైన్ తీవ్రత

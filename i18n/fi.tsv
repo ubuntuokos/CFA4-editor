@@ -4669,6 +4669,11 @@ export.summary	Low	matala
 	Split screen: the middle half of the picture fills the left half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun vasemman puolen
 	Split Screen Right	Jaettu näyttö oikea
 	Split screen: the middle half of the picture fills the right half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun oikean puolen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kaksisävy
+	Gradient Map	Liukuvärikartta
+	Night Vision	Pimeänäkö
+	Midtone Color	Keskisävyjen väri
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Juovien voimakkuus

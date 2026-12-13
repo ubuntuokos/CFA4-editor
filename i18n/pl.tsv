@@ -4667,6 +4667,11 @@ export.summary	Low	niska
 	Split screen: the middle half of the picture fills the left half of the frame	Podzielony ekran: środkowa połowa obrazu wypełnia lewą połowę kadru
 	Split Screen Right	Podzielony ekran z prawej
 	Split screen: the middle half of the picture fills the right half of the frame	Podzielony ekran: środkowa połowa obrazu wypełnia prawą połowę kadru
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dwutonowy
+	Gradient Map	Mapa gradientu
+	Night Vision	Noktowizor
+	Midtone Color	Kolor tonów średnich
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Siła linii

@@ -4670,6 +4670,11 @@ export.summary	Low	ниско
 	Split screen: the middle half of the picture fills the left half of the frame	Разделен екран: средната половина на картината запълва лявата половина на кадъра
 	Split Screen Right	Разделен екран вдясно
 	Split screen: the middle half of the picture fills the right half of the frame	Разделен екран: средната половина на картината запълва дясната половина на кадъра
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Двутонов
+	Gradient Map	Градиентна карта
+	Night Vision	Нощно виждане
+	Midtone Color	Цвят на средните тонове
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила на редовете

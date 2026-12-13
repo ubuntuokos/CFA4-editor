@@ -4672,6 +4672,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Écran partagé : la moitié centrale de l'image remplit la moitié gauche du cadre
 	Split Screen Right	Écran partagé à droite
 	Split screen: the middle half of the picture fills the right half of the frame	Écran partagé : la moitié centrale de l'image remplit la moitié droite du cadre
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Bichromie
+	Gradient Map	Courbe de transfert de dégradé
+	Night Vision	Vision nocturne
+	Midtone Color	Couleur des tons moyens
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Intensité des lignes

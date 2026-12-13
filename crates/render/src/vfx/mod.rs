@@ -14,6 +14,7 @@
 mod auto;
 mod blur;
 mod color;
+pub(crate) mod color_looks;
 mod denoise;
 pub(crate) use color::cdl;
 pub(crate) mod distort;

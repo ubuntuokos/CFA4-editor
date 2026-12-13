@@ -48,6 +48,30 @@ pub enum FxOp {
         white: [f32; 3],
         amount: f32,
     },
+    /// Duotone ([`crate::vfx::color_looks::duotone`]).
+    Duotone {
+        sh: [f32; 3],
+        hi: [f32; 3],
+        k: f32,
+        g: f32,
+        blend: f32,
+    },
+    /// Gradient Map ([`crate::vfx::color_looks::gradient_map`]).
+    GradientMap {
+        sh: [f32; 3],
+        mid: [f32; 3],
+        hi: [f32; 3],
+        m: f32,
+        blend: f32,
+    },
+    /// Night Vision ([`crate::vfx::color_looks::night_vision`]); `seed` changes every frame.
+    NightVision {
+        tint: [f32; 3],
+        gain: f32,
+        noise: f32,
+        vignette: f32,
+        seed: u32,
+    },
     BlackWhite,
     ColorBalance {
         sh: [f32; 3],
@@ -356,6 +380,9 @@ pub const GPU_EFFECTS: &[&str] = &[
     "brightness_contrast",
     "proc_amp",
     "tint",
+    "duotone",
+    "gradient_map",
+    "night_vision",
     "black_white",
     "color_balance",
     "leave_color",
@@ -922,6 +949,7 @@ impl FxOp {
                 let (bl, wh) = (color(e, "black", cx), color(e, "white", cx));
                 FxOp::Tint { black: [bl[0], bl[1], bl[2]], white: [wh[0], wh[1], wh[2]], amount: f(e, "amount", cx) / 100.0 }
             }
+            "duotone" | "gradient_map" | "night_vision" => return crate::vfx::color_looks::eval(e, cx),
             "black_white" => FxOp::BlackWhite,
             "color_balance" => {
                 let g = |k: &str| f(e, k, cx) / 100.0 * 0.25;
@@ -1407,6 +1435,9 @@ impl FxOp {
             FxOp::BrightnessContrast { br, co } => fin(&[*br, *co]),
             FxOp::ProcAmp { br, co, hue, sat } => fin(&[*br, *co, *hue, *sat]),
             FxOp::Tint { black, white, amount } => fin(black) && fin(white) && amount.is_finite(),
+            FxOp::Duotone { sh, hi, k, g, blend } => fin(sh) && fin(hi) && fin(&[*k, *g, *blend]),
+            FxOp::GradientMap { sh, mid, hi, m, blend } => fin(sh) && fin(mid) && fin(hi) && fin(&[*m, *blend]) && *m > 0.0 && *m < 1.0,
+            FxOp::NightVision { tint, gain, noise, vignette, .. } => fin(tint) && fin(&[*gain, *noise, *vignette]),
             FxOp::BlackWhite | FxOp::HFlip | FxOp::VFlip | FxOp::SwapEyes { .. } | FxOp::StereoTo2d { .. } => true,
             FxOp::StereoParallax { shift, .. } => shift.is_finite(),
             // f32 pixel positions keep sub-pixel precision far beyond any frame size
@@ -1505,6 +1536,9 @@ impl FxOp {
                     dec([e[0] + (t[0] - e[0]) * amt, e[1] + (t[1] - e[1]) * amt, e[2] + (t[2] - e[2]) * amt])
                 });
             }
+            FxOp::Duotone { sh, hi, k, g, blend } => crate::vfx::color_looks::duotone(img, *sh, *hi, *k, *g, *blend),
+            FxOp::GradientMap { sh, mid, hi, m, blend } => crate::vfx::color_looks::gradient_map(img, *sh, *mid, *hi, *m, *blend),
+            FxOp::NightVision { tint, gain, noise, vignette, seed } => crate::vfx::color_looks::night_vision(img, *tint, *gain, *noise, *vignette, *seed),
             FxOp::BlackWhite => img.map_rgb(|c, _, _| {
                 let l = luma709(c[0], c[1], c[2]);
                 [l, l, l]

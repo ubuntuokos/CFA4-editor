@@ -4661,6 +4661,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	분할 화면: 영상의 가운데 절반이 프레임의 왼쪽 절반을 채움
 	Split Screen Right	분할 화면 오른쪽
 	Split screen: the middle half of the picture fills the right half of the frame	분할 화면: 영상의 가운데 절반이 프레임의 오른쪽 절반을 채움
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	듀오톤
+	Gradient Map	그레이디언트 맵
+	Night Vision	야간 투시
+	Midtone Color	중간 톤 색상
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	주사선 강도

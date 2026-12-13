@@ -4667,6 +4667,11 @@ export.summary	Low	laag
 	Split screen: the middle half of the picture fills the left half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de linkerhelft van het frame
 	Split Screen Right	Gesplitst scherm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de rechterhelft van het frame
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotoon
+	Gradient Map	Verloop toewijzen
+	Night Vision	Nachtzicht
+	Midtone Color	Middentoonkleur
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Sterkte scanlijnen

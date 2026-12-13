@@ -687,6 +687,42 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
             ],
         ),
+        // CFA4-SHADERS-001 H5: colour looks (Duotone, Gradient Map, Night Vision)
+        video(
+            "duotone",
+            "Duotone",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.12, 0.05, 0.4, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.82, 0.35, 1.0]),
+                fs("contrast", "Contrast", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("balance", "Balance", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "gradient_map",
+            "Gradient Map",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.05, 0.02, 0.15, 1.0]),
+                col("midtone_color", "Midtone Color", [0.85, 0.2, 0.35, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.95, 0.6, 1.0]),
+                fs("midpoint", "Midpoint", 50.0, (1.0, 99.0), (1.0, 99.0), "%", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "night_vision",
+            "Night Vision",
+            CREATIVE_LOOKS,
+            vec![
+                col("color", "Color", [0.3, 1.0, 0.35, 1.0]),
+                fs("gain", "Gain", 200.0, (0.0, 800.0), (0.0, 400.0), "%", 0),
+                fs("noise", "Noise", 25.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("vignette", "Vignette", 50.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+            ],
+        ),
         video(
             "dither",
             "Dither",

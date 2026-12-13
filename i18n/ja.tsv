@@ -4676,6 +4676,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分割画面: 映像の中央半分をフレームの左半分に配置
 	Split Screen Right	分割画面 右
 	Split screen: the middle half of the picture fills the right half of the frame	分割画面: 映像の中央半分をフレームの右半分に配置
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ダブルトーン
+	Gradient Map	グラデーションマップ
+	Night Vision	暗視
+	Midtone Color	中間調の色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	走査線の強さ

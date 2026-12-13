@@ -4650,6 +4650,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Розділений екран: середня половина зображення заповнює ліву половину кадру
 	Split Screen Right	Розділений екран праворуч
 	Split screen: the middle half of the picture fills the right half of the frame	Розділений екран: середня половина зображення заповнює праву половину кадру
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Дуотон
+	Gradient Map	Карта градієнта
+	Night Vision	Нічне бачення
+	Midtone Color	Колір середніх тонів
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила рядків

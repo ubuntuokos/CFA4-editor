@@ -4791,6 +4791,11 @@ export.summary	Low	alacsony
 	Split screen: the middle half of the picture fills the left half of the frame	Osztott kép: a kép középső fele kitölti a képkocka bal felét
 	Split Screen Right	Osztott kép, jobb
 	Split screen: the middle half of the picture fills the right half of the frame	Osztott kép: a kép középső fele kitölti a képkocka jobb felét
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kéttónusú
+	Gradient Map	Színátmenet-leképezés
+	Night Vision	Éjjellátó
+	Midtone Color	Középtónus színe
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Pásztázósorok erőssége
