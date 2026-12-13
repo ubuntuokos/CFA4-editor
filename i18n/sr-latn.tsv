@@ -4690,6 +4690,11 @@ export.summary	Low	nizak
 	Split screen: the middle half of the picture fills the left half of the frame	Podeljeni ekran: srednja polovina slike ispunjava levu polovinu kadra
 	Split Screen Right	Podeljeni ekran desno
 	Split screen: the middle half of the picture fills the right half of the frame	Podeljeni ekran: srednja polovina slike ispunjava desnu polovinu kadra
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvotonski
+	Gradient Map	Mapa prelaza
+	Night Vision	Noćni vid
+	Midtone Color	Boja srednjih tonova
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Jačina linija

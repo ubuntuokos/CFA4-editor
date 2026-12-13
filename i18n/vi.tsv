@@ -4688,6 +4688,11 @@ export.summary	Low	thấp
 	Split screen: the middle half of the picture fills the left half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa trái khung hình
 	Split Screen Right	Chia màn hình phải
 	Split screen: the middle half of the picture fills the right half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa phải khung hình
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Hai tông màu
+	Gradient Map	Ánh xạ chuyển sắc
+	Night Vision	Nhìn đêm
+	Midtone Color	Màu tông trung
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Cường độ dòng quét

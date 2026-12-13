@@ -4689,6 +4689,11 @@ export.summary	Low	düşük
 	Split screen: the middle half of the picture fills the left half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sol yarısını doldurur
 	Split Screen Right	Bölünmüş Ekran Sağ
 	Split screen: the middle half of the picture fills the right half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sağ yarısını doldurur
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Çift ton
+	Gradient Map	Degrade eşleme
+	Night Vision	Gece görüşü
+	Midtone Color	Orta ton rengi
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Tarama çizgisi gücü

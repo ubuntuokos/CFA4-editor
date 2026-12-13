@@ -4686,6 +4686,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分屏：画面中间的一半填满画框的左半边
 	Split Screen Right	分屏 右
 	Split screen: the middle half of the picture fills the right half of the frame	分屏：画面中间的一半填满画框的右半边
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	双色调
+	Gradient Map	渐变映射
+	Night Vision	夜视
+	Midtone Color	中间调颜色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	扫描线强度

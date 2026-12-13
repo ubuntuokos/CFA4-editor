@@ -4690,6 +4690,11 @@ export.summary	Low	låg
 	Split screen: the middle half of the picture fills the left half of the frame	Delad skärm: bildens mittersta halva fyller rutans vänstra halva
 	Split Screen Right	Delad skärm höger
 	Split screen: the middle half of the picture fills the right half of the frame	Delad skärm: bildens mittersta halva fyller rutans högra halva
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duoton
+	Gradient Map	Övertoningskarta
+	Night Vision	Mörkerseende
+	Midtone Color	Mellantonsfärg
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Styrka på sveplinjer

@@ -25,6 +25,9 @@ pub const BOX_PER_PIXEL_MAX: u32 = 32;
 const OP_BRIGHTNESS_CONTRAST: u32 = 1;
 const OP_PROC_AMP: u32 = 2;
 const OP_TINT: u32 = 3;
+const OP_DUOTONE: u32 = 69;
+const OP_GRADIENT_MAP: u32 = 70;
+const OP_NIGHT_VISION: u32 = 71;
 const OP_BLACK_WHITE: u32 = 4;
 const OP_COLOR_BALANCE: u32 = 5;
 const OP_LEAVE_COLOR: u32 = 6;
@@ -188,6 +191,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::ProcAmp { br, co, hue, sat } => out.push(step(OP_PROC_AMP, [0; 4], &[*br, *co, *hue, *sat])),
         FxOp::Tint { black, white, amount } => {
             out.push(step(OP_TINT, [0; 4], &[black[0], black[1], black[2], *amount, white[0], white[1], white[2]]));
+        }
+        FxOp::Duotone { sh, hi, k, g, blend } => {
+            if *blend < 1.0 {
+                out.push(step(OP_DUOTONE, [0; 4], &[sh[0], sh[1], sh[2], *k, hi[0], hi[1], hi[2], *g, *blend]));
+            }
+        }
+        FxOp::GradientMap { sh, mid, hi, m, blend } => {
+            if *blend < 1.0 {
+                out.push(step(OP_GRADIENT_MAP, [0; 4], &[sh[0], sh[1], sh[2], *m, mid[0], mid[1], mid[2], *blend, hi[0], hi[1], hi[2]]));
+            }
+        }
+        FxOp::NightVision { tint, gain, noise, vignette, seed } => {
+            out.push(step(OP_NIGHT_VISION, [*seed, 0, 0, 0], &[tint[0], tint[1], tint[2], *gain, *noise, *vignette]));
         }
         FxOp::BlackWhite => out.push(step(OP_BLACK_WHITE, [0; 4], &[])),
         FxOp::ColorBalance { sh, md, hi, preserve } => {

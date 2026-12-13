@@ -25,6 +25,9 @@ struct U {
 const OP_BRIGHTNESS_CONTRAST: u32 = 1u;
 const OP_PROC_AMP: u32 = 2u;
 const OP_TINT: u32 = 3u;
+const OP_DUOTONE: u32 = 69u;
+const OP_GRADIENT_MAP: u32 = 70u;
+const OP_NIGHT_VISION: u32 = 71u;
 const OP_BLACK_WHITE: u32 = 4u;
 const OP_COLOR_BALANCE: u32 = 5u;
 const OP_LEAVE_COLOR: u32 = 6u;
@@ -990,6 +993,26 @@ fn color_op(op: u32, c: vec3<f32>) -> vec3<f32> {
             let e = enc(c);
             return dec(e + (t - e) * amt);
         }
+        case OP_DUOTONE: {
+            // `color_looks::duotone`
+            let l = linear_to_srgb1(max(luma709(c), 0.0));
+            let t0 = clamp((l - 0.5) * u.p0.w + 0.5, 0.0, 1.0);
+            let t = select(pow(t0, u.p1.w), 0.0, t0 <= 0.0);
+            let d = u.p0.xyz + (u.p1.xyz - u.p0.xyz) * t;
+            return dec(d + (enc(c) - d) * u.p2.x);
+        }
+        case OP_GRADIENT_MAP: {
+            // `color_looks::gradient_map`
+            let t = clamp(linear_to_srgb1(max(luma709(c), 0.0)), 0.0, 1.0);
+            let m = u.p0.w;
+            var g = vec3(0.0);
+            if t < m {
+                g = u.p0.xyz + (u.p1.xyz - u.p0.xyz) * (t / m);
+            } else {
+                g = u.p1.xyz + (u.p2.xyz - u.p1.xyz) * ((t - m) / (1.0 - m));
+            }
+            return dec(g + (enc(c) - g) * u.p1.w);
+        }
         case OP_BLACK_WHITE: {
             return vec3(luma709(c));
         }
@@ -1904,6 +1927,21 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             }
             let t = 1.0 + u.p0.y * oil_texture(style, p, u32(r), u.i1.z);
             return vec4(dec(enc(o.rgb / a) * t) * a, a);
+        }
+        case OP_NIGHT_VISION: {
+            // `color_looks::night_vision`
+            let o = ld(p);
+            let a = o.a;
+            if a <= 1e-6 {
+                return o;
+            }
+            let c = o.rgb / a;
+            let n = f32(pcg3d(u32(p.x), u32(p.y), u.i1.x) >> 8u) * (1.0 / 16777216.0) - 0.5;
+            var v = linear_to_srgb1(max(luma709(c), 0.0)) * u.p0.w + n * u.p1.x;
+            let dx = pc.x / f32(s.x) * 2.0 - 1.0;
+            let dy = pc.y / f32(s.y) * 2.0 - 1.0;
+            v *= 1.0 - u.p1.y * min((dx * dx + dy * dy) * 0.5, 1.0);
+            return vec4(dec(u.p0.xyz * max(v, 0.0)) * a, a);
         }
         case OP_FILM_GRAIN: {
             let o = ld(p);

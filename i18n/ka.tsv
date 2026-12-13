@@ -4691,6 +4691,11 @@ export.summary	Low	დაბალი
 	Split screen: the middle half of the picture fills the left half of the frame	გაყოფილი ეკრანი: სურათის შუა ნახევარი ავსებს კადრის მარცხენა ნახევარს
 	Split Screen Right	გაყოფილი ეკრანი მარჯვნივ
 	Split screen: the middle half of the picture fills the right half of the frame	გაყოფილი ეკრანი: სურათის შუა ნახევარი ავსებს კადრის მარჯვენა ნახევარს
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ორტონიანი
+	Gradient Map	გრადიენტის რუკა
+	Night Vision	ღამის ხედვა
+	Midtone Color	შუა ტონების ფერი
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	სკანირების ხაზების სიძლიერე

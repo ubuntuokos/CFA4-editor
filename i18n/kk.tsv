@@ -4690,6 +4690,11 @@ export.summary	Low	төмен
 	Split screen: the middle half of the picture fills the left half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың сол жартысын толтырады
 	Split Screen Right	Бөлінген экран оң жақ
 	Split screen: the middle half of the picture fills the right half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың оң жартысын толтырады
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Екі реңкті
+	Gradient Map	Градиент картасы
+	Night Vision	Түнгі көру
+	Midtone Color	Орта реңктер түсі
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Жолақтар күші

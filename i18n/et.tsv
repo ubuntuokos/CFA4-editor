@@ -4690,6 +4690,11 @@ export.summary	Low	madal
 	Split screen: the middle half of the picture fills the left half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri vasaku poole
 	Split Screen Right	Jagatud ekraan paremal
 	Split screen: the middle half of the picture fills the right half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri parema poole
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kahetooniline
+	Gradient Map	Üleminekukaart
+	Night Vision	Öönägemine
+	Midtone Color	Keskmiste toonide värv
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skaneerimisjoonte tugevus

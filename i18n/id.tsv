@@ -4696,6 +4696,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kiri bingkai
 	Split Screen Right	Layar Terbagi Kanan
 	Split screen: the middle half of the picture fills the right half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kanan bingkai
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Peta Gradien
+	Night Vision	Penglihatan Malam
+	Midtone Color	Warna Nada Tengah
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Kekuatan Garis Pindai

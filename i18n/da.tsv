@@ -4690,6 +4690,11 @@ export.summary	Low	lav
 	Split screen: the middle half of the picture fills the left half of the frame	Delt skærm: billedets midterste halvdel fylder venstre halvdel af rammen
 	Split Screen Right	Delt skærm højre
 	Split screen: the middle half of the picture fills the right half of the frame	Delt skærm: billedets midterste halvdel fylder højre halvdel af rammen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Gradientkort
+	Night Vision	Nattesyn
+	Midtone Color	Mellemtonefarve
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Scanlinjestyrke

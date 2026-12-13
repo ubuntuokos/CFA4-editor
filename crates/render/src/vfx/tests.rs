@@ -62,6 +62,9 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
     "lighting_effects",
+    "duotone",
+    "gradient_map",
+    "night_vision",
     "bokeh_blur",
     "channel_blur",
     "compound_blur",
@@ -259,6 +262,8 @@ fn neutral_parameters_are_identity() {
         ("alpha_adjust", vec![]),
         ("rounded_crop", vec![("radius", ParamValue::Float(0.0))]),
         ("block_dissolve", vec![]),
+        ("duotone", vec![("blend", ParamValue::Float(100.0))]),
+        ("gradient_map", vec![("blend", ParamValue::Float(100.0))]),
         ("gradient_wipe_legacy", vec![]),
         ("linear_wipe_legacy", vec![]),
         ("channel_blur", vec![]),

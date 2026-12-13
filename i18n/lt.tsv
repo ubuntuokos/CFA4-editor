@@ -4691,6 +4691,11 @@ export.summary	Low	žema
 	Split screen: the middle half of the picture fills the left half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo kairiąją kadro pusę
 	Split Screen Right	Padalytas ekranas dešinėje
 	Split screen: the middle half of the picture fills the right half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo dešiniąją kadro pusę
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvitonis
+	Gradient Map	Gradiento žemėlapis
+	Night Vision	Naktinis matymas
+	Midtone Color	Vidutinių tonų spalva
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skleidimo linijų stiprumas
