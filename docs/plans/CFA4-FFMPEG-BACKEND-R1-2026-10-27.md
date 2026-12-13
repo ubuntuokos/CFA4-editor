@@ -7,7 +7,7 @@
 **CFA4 repository:** https://github.com/ubuntuokos/CinemaFundArchitecture4  
 **Vizsgált main:** `2f0371fc2e45`  
 **Cél:** a CFA4 natív Rust médiamotorjának kiegészítése FFmpeg 9.0.2-alapú funkciókkal, a meglévő architektúra és fejlesztések megőrzésével.  
-**Kapcsolódó tervek:** [ADR 0005](../adr/ADR-0005-media-backends.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md), [GOP-alapú Smart Cut](GOP-SMART-CUT-2026-10-27.md), [Smart Render](SMART-RENDER-2026-10-27.md)
+**Kapcsolódó tervek:** [ADR 0005](../adr/ADR-0005-media-backends.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001.md), [GOP-alapú Smart Cut](GOP-SMART-CUT-2026-10-27.md), [Smart Render](SMART-RENDER-2026-10-27.md)
 
 > **Állapot-megjegyzés (2026-10-27, a repóba emeléskor):** a tulajdonos által megadott terv szövege
 > változatlan; e megjegyzésen kívül két módosítás történt: az upstream ős nevét a repository függetlenségi szabálya miatt

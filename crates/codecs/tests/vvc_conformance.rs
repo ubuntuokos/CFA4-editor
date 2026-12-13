@@ -10,9 +10,7 @@
 //! to `target/vvc-conformance/results.csv`.
 //!
 //! Outcomes: `PASS` (output bit-exact), `PASS(luma)` (4:0:0: the decoder writes no chroma planes, the
-//! luma MD5 matches), `PASS(fields)` (field-coded streams: VVdeC outputs each field as a picture of
-//! half height, the VTM output has the two fields of a frame interleaved; the interleaved output
-//! matches), `PASS(first)` (the Main 10 Still Picture streams, whose reference is the first picture
+//! luma MD5 matches), `PASS(first)` (the Main 10 Still Picture streams, whose reference is the first picture
 //! only: A.3.1 requires a still-picture decoder to decode just that), `UNSUPPORTED` (the decoder reports an error for a tool or profile it does not
 //! implement), `FAIL` (output differs without an error), `CRASH`. The test fails on `FAIL` and `CRASH`,
 //! and when fewer streams pass than the reference run (VVdeC v3.2.1: 252 of 283).
@@ -57,22 +55,6 @@ fn plane_bytes(f: &DecodedFrame) -> Vec<Vec<u8>> {
     }
 }
 
-/// Two fields of half height as one frame: the first field's lines are the even lines.
-fn interleave_fields(a: &DecodedFrame, b: &DecodedFrame) -> Vec<u8> {
-    let (pa, pb) = (plane_bytes(a), plane_bytes(b));
-    let sample = if matches!(a.frame.data, PixelData::Yuv16 { .. }) { 2 } else { 1 };
-    let mut out = Vec::new();
-    for (i, (x, y)) in pa.iter().zip(&pb).enumerate() {
-        let rows = if i == 0 { a.frame.height as usize } else { (a.frame.height as usize).div_ceil(2) };
-        let row = x.len().checked_div(rows).unwrap_or(0).max(sample);
-        for r in x.chunks(row).zip(y.chunks(row)) {
-            out.extend_from_slice(r.0);
-            out.extend_from_slice(r.1);
-        }
-    }
-    out
-}
-
 fn write_frames(frames: Vec<DecodedFrame>, all: &mut impl Write, luma: &mut impl Write, n: &mut usize) {
     for f in frames {
         *n += 1;
@@ -97,10 +79,7 @@ fn run_stream(helper: &Path, bit: &Path, want: &BTreeSet<String>, tmp: &Path) ->
     let (mut all, mut luma) = (std::io::BufWriter::new(f1), std::io::BufWriter::new(f2));
     let aus = cfa4_vvc::annexb_access_units(&data);
     let (mut frames, mut errors, mut first_error) = (0usize, 0usize, String::new());
-    let field_stream = bit.file_name().is_some_and(|n| n.to_string_lossy().starts_with("FIELD"));
-    let (first_path, fields_path) = (tmp.join("out.first"), tmp.join("out.fields"));
-    let mut fields = std::io::BufWriter::new(std::fs::File::create(&fields_path).unwrap_or_else(|_| std::fs::File::create("/dev/null").expect("a null file")));
-    let mut pending_field: Option<DecodedFrame> = None;
+    let first_path = tmp.join("out.first");
     let mut first_written = false;
     let mut handle = |f: Vec<DecodedFrame>, all: &mut std::io::BufWriter<std::fs::File>, luma: &mut std::io::BufWriter<std::fs::File>, frames: &mut usize| {
         for d in f {
@@ -108,14 +87,6 @@ fn run_stream(helper: &Path, bit: &Path, want: &BTreeSet<String>, tmp: &Path) ->
                 first_written = true;
                 let bytes: Vec<u8> = plane_bytes(&d).concat();
                 let _ = std::fs::write(&first_path, bytes);
-            }
-            if field_stream {
-                match pending_field.take() {
-                    Some(a) => {
-                        let _ = fields.write_all(&interleave_fields(&a, &d));
-                    }
-                    None => pending_field = Some(DecodedFrame { pts: d.pts, frame: d.frame.clone(), draft: false }),
-                }
             }
             write_frames(vec![d], all, luma, frames);
         }
@@ -133,13 +104,13 @@ fn run_stream(helper: &Path, bit: &Path, want: &BTreeSet<String>, tmp: &Path) ->
         }
     }
     handle(dec.flush(), &mut all, &mut luma, &mut frames);
-    let _ = (all.flush(), luma.flush(), fields.flush());
+    let _ = (all.flush(), luma.flush());
     drop((all, luma));
     let note =
         format!("{} AUs, {frames} frames, {errors} errors{}", aus.len(), if first_error.is_empty() { String::new() } else { format!(": {first_error}") });
     let (got, got_luma) = (md5_of(&all_path), md5_of(&luma_path));
-    let (got_first, got_fields) = (md5_of(&first_path), if field_stream { md5_of(&fields_path) } else { String::new() });
-    for p in [&all_path, &luma_path, &first_path, &fields_path] {
+    let got_first = md5_of(&first_path);
+    for p in [&all_path, &luma_path, &first_path] {
         let _ = std::fs::remove_file(p);
     }
     let still = bit.file_name().is_some_and(|n| n.to_string_lossy().starts_with("STILL"));
@@ -147,8 +118,6 @@ fn run_stream(helper: &Path, bit: &Path, want: &BTreeSet<String>, tmp: &Path) ->
         ("PASS".into(), note)
     } else if want.contains(&got_luma) {
         ("PASS(luma)".into(), note)
-    } else if field_stream && want.contains(&got_fields) {
-        ("PASS(fields)".into(), note)
     } else if still && want.contains(&got_first) {
         ("PASS(first)".into(), note)
     } else if errors > 0 || frames == 0 {
@@ -240,11 +209,10 @@ fn jvet_fdis_r1() {
     let count = |s: &str| rows.iter().filter(|r| r.1 == s).count();
     let passed = rows.iter().filter(|r| r.1.starts_with("PASS")).count();
     eprintln!(
-        "JVET FDIS_r1: {} streams: {} PASS, {} PASS(luma), {} PASS(fields), {} PASS(first), {} UNSUPPORTED, {} FAIL, {} CRASH, {} NOREF",
+        "JVET FDIS_r1: {} streams: {} PASS, {} PASS(luma), {} PASS(first), {} UNSUPPORTED, {} FAIL, {} CRASH, {} NOREF",
         rows.len(),
         count("PASS"),
         count("PASS(luma)"),
-        count("PASS(fields)"),
         count("PASS(first)"),
         count("UNSUPPORTED"),
         count("FAIL"),

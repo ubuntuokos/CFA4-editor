@@ -27,6 +27,7 @@ pub mod pointer_desktop;
 pub mod pointer_in;
 pub mod pointer_reader;
 pub mod pointer_scan;
+pub mod supervisor;
 
 use cfa4_surface_model::{DeviceId, DeviceState, SurfaceProtocol};
 use serde::{Deserialize, Serialize};

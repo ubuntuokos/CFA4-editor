@@ -26,6 +26,7 @@ pub const FEATURES: &[&str] = &[
     "property.anchor",
     "property.shutter_angle",
     "property.position_path",
+    "property.basic_3d",
 ];
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -171,6 +172,10 @@ pub enum Property {
     ShutterAngle,
     /// A curved path for the position (schema 2, J-4); the step carries `path`, not keys.
     PositionPath,
+    /// The Basic 3D effect (schema 2, J-8): swivel and tilt in degrees, distance to the image.
+    Swivel,
+    Tilt,
+    Distance,
 }
 
 impl Property {
@@ -187,12 +192,18 @@ impl Property {
             Property::AnchorY => "anchor_y",
             Property::ShutterAngle => "shutter_angle",
             Property::PositionPath => "position_path",
+            Property::Swivel => "swivel",
+            Property::Tilt => "tilt",
+            Property::Distance => "distance",
         }
     }
 
     /// Whether the property needs schema version 2.
     pub fn needs_v2(self) -> bool {
-        matches!(self, Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath)
+        matches!(
+            self,
+            Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath | Property::Swivel | Property::Tilt | Property::Distance
+        )
     }
 
     /// Inclusive range of values the property may take.
@@ -204,6 +215,8 @@ impl Property {
             Property::Rotation => (-36_000.0, 36_000.0),
             Property::PositionX | Property::PositionY | Property::AnchorX | Property::AnchorY | Property::PositionPath => (-100_000.0, 100_000.0),
             Property::ShutterAngle => (0.0, 360.0),
+            Property::Swivel | Property::Tilt => (-90.0, 90.0),
+            Property::Distance => (-10_000.0, 10_000.0),
         }
     }
 }

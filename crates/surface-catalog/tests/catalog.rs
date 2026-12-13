@@ -308,3 +308,10 @@ fn udev_ids_agree_with_the_adapter_profiles() {
         assert!(text.contains(&format!("vid = 0x{vid:04x}")) && text.contains(&format!("pid = 0x{pid:04x}")), "{vid:04x}:{pid:04x} not in a profile");
     }
 }
+
+#[test]
+fn the_embedded_catalogue_is_the_shipped_one_and_has_the_akp153e() {
+    let c = Catalog::shipped().expect("the embedded catalogue parses");
+    let m = c.model("ajazz.akp153e").expect("the first M2 model");
+    assert_eq!(c.families.get(&m.id).map(String::as_str), Some("mirabox-family"));
+}
