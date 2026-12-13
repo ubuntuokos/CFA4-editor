@@ -5995,3 +5995,7 @@
 	No captions yet	尚无字幕
 	Make Quick Clip Captions	创建快速剪辑字幕
 	Quick Clip Caption Style	快速剪辑字幕样式
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（实验性）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：仅 CPU（ROCm 运行时不可用）
+	ROCm runtime: {version}	ROCm 运行时：{version}

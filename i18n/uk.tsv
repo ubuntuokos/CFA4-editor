@@ -5980,3 +5980,7 @@
 	No captions yet	Субтитрів ще немає
 	Make Quick Clip Captions	Створити субтитри швидкого кліпу
 	Quick Clip Caption Style	Стиль субтитрів швидкого кліпу
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Прискорення AMD: доступне з цим GPU (експериментально)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Прискорення AMD: лише CPU (середовище виконання ROCm непридатне)
+	ROCm runtime: {version}	Середовище виконання ROCm: {version}

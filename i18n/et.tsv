@@ -5999,3 +5999,7 @@ export.summary	Low	madal
 	No captions yet	Pealdisi veel pole
 	Make Quick Clip Captions	Loo kiirklipi pealdised
 	Quick Clip Caption Style	Kiirklipi pealdiste stiil
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD kiirendus: saadaval selle GPU-ga (katseline)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD kiirendus: ainult CPU (ROCm-i käitusaega ei saa kasutada)
+	ROCm runtime: {version}	ROCm-i käitusaeg: {version}

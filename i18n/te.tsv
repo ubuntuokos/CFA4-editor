@@ -6001,3 +6001,7 @@ export.summary	Low	తక్కువ
 	No captions yet	ఇంకా క్యాప్షన్‌లు లేవు
 	Make Quick Clip Captions	త్వరిత క్లిప్ క్యాప్షన్‌లు సృష్టించు
 	Quick Clip Caption Style	త్వరిత క్లిప్ క్యాప్షన్ శైలి
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD వేగవంతం: ఈ GPUతో అందుబాటులో ఉంది (ప్రయోగాత్మకం)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD వేగవంతం: CPU మాత్రమే (ROCm రన్‌టైమ్ ఉపయోగించలేము)
+	ROCm runtime: {version}	ROCm రన్‌టైమ్: {version}

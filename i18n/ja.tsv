@@ -6006,3 +6006,7 @@
 	No captions yet	キャプションはまだありません
 	Make Quick Clip Captions	クイッククリップのキャプションを作成
 	Quick Clip Caption Style	クイッククリップのキャプションスタイル
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD アクセラレーション: この GPU で利用可能（試験的）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD アクセラレーション: CPU のみ（ROCm ランタイムを使用できません）
+	ROCm runtime: {version}	ROCm ランタイム: {version}

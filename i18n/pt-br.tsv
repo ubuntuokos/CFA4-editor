@@ -6007,3 +6007,7 @@
 	No captions yet	Ainda não há legendas
 	Make Quick Clip Captions	Criar legendas do clipe rápido
 	Quick Clip Caption Style	Estilo das legendas do clipe rápido
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Aceleração AMD: disponível com esta GPU (experimental)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Aceleração AMD: somente CPU (o ambiente de execução ROCm não é utilizável)
+	ROCm runtime: {version}	Ambiente de execução ROCm: {version}

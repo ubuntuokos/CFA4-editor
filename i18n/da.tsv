@@ -5999,3 +5999,7 @@ export.summary	Low	lav
 	No captions yet	Ingen undertekster endnu
 	Make Quick Clip Captions	Lav undertekster til hurtigklip
 	Quick Clip Caption Style	Undertekststil for hurtigklip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tilgængelig med denne GPU (eksperimentel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: kun CPU (ROCm-runtime kan ikke bruges)
+	ROCm runtime: {version}	ROCm-runtime: {version}

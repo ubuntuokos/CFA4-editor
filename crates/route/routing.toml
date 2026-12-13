@@ -16,7 +16,7 @@
 display = ["wgpu", "cpu-compositor"]
 codec_decode = ["nvdec", "vaapi", "software", "ffmpeg-amf", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
 codec_encode = ["nvenc", "vaapi", "software", "ffmpeg", "gstreamer-va"]
-ai = ["openvino-npu", "burn-cuda", "burn-vulkan", "candle-cpu"]
+ai = ["openvino-npu", "burn-cuda", "burn-rocm", "migraphx", "pytorch-rocm", "burn-vulkan", "candle-cpu"]
 compute = ["wgpu-compute", "cpu"]
 
 # Whisper shares video memory with the compositor and the decoder on an 8 GB card: it goes to the

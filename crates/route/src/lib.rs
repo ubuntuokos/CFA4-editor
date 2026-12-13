@@ -42,6 +42,7 @@ pub mod gpu_unlock;
 pub mod memory;
 pub mod probe;
 pub mod report;
+pub mod rocm;
 mod router;
 mod table;
 pub mod usb;

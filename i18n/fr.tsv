@@ -6002,3 +6002,7 @@
 	No captions yet	Pas encore de sous-titres
 	Make Quick Clip Captions	Créer les sous-titres du clip rapide
 	Quick Clip Caption Style	Style des sous-titres du clip rapide
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Accélération AMD : disponible avec ce GPU (expérimentale)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Accélération AMD : CPU uniquement (l'environnement d'exécution ROCm n'est pas utilisable)
+	ROCm runtime: {version}	Environnement d'exécution ROCm : {version}

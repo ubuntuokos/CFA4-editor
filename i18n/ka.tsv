@@ -6000,3 +6000,7 @@ export.summary	Low	დაბალი
 	No captions yet	სუბტიტრები ჯერ არ არის
 	Make Quick Clip Captions	სწრაფი კლიპის სუბტიტრების შექმნა
 	Quick Clip Caption Style	სწრაფი კლიპის სუბტიტრების სტილი
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD აჩქარება: ხელმისაწვდომია ამ GPU-ზე (ექსპერიმენტული)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD აჩქარება: მხოლოდ CPU (ROCm-ის გარემო გამოუსადეგარია)
+	ROCm runtime: {version}	ROCm-ის გარემო: {version}

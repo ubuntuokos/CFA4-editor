@@ -93,6 +93,17 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecEncode, "gstreamer-va", Planned, &[G], None, "crates/gstreamer", "VA encoders through GStreamer (ADR 0002)"),
     entry(F::Ai, "openvino-npu", Planned, &[N], INTEL, "crates/platform", "Intel NPU through OpenVINO (ADR 0004 phase 4)"),
     entry(F::Ai, "burn-cuda", Planned, &[G], NVIDIA, "crates/speech, crates/tts", "Burn on CUDA (ADR 0004 phase 2)"),
+    entry(
+        F::Ai,
+        "burn-rocm",
+        Planned,
+        &[G],
+        AMD,
+        "crates/speech, crates/tts",
+        "Burn on ROCm (HIP), AMD only, experimental (ADR 0004 D4, CFA4-ROCM-TECHNOLOGY-ADAPTATION-001)",
+    ),
+    entry(F::Ai, "migraphx", Planned, &[G], AMD, "CFA4-AI_modules", "ONNX Runtime MIGraphX provider on AMD, experimental (ROCM plan F4)"),
+    entry(F::Ai, "pytorch-rocm", Planned, &[G], AMD, "CFA4-AI_modules", "shared PyTorch worker, ROCm profile, experimental (ROCM plan F5)"),
     entry(F::Ai, "burn-vulkan", Planned, &[G], None, "crates/speech, crates/tts", "Burn on Vulkan, any GPU vendor (ADR 0004 phase 2)"),
     entry(F::Ai, "candle-cpu", Done, &[C], None, "crates/speech, crates/tts", "Whisper and Kokoro on candle"),
     entry(F::Compute, "wgpu-compute", Planned, &[G], None, "crates/gpu", "denoise, stabilisation, optical flow in compute shaders"),
@@ -208,7 +219,10 @@ mod tests {
         // local AI runs on the CPU (candle) everywhere
         let ai = get(Family::Ai);
         assert_eq!((ai.open.clone(), ai.locked.clone()), (vec![], vec![]));
-        assert_eq!((ai.planned_open.clone(), ai.planned_locked.clone()), (vec!["burn-vulkan"], vec!["openvino-npu", "burn-cuda"]));
+        assert_eq!(
+            (ai.planned_open.clone(), ai.planned_locked.clone()),
+            (vec!["burn-vulkan"], vec!["openvino-npu", "burn-cuda", "burn-rocm", "migraphx", "pytorch-rocm"])
+        );
 
         let compute = get(Family::Compute);
         assert_eq!((compute.open.clone(), compute.planned_open.clone()), (vec![], vec!["wgpu-compute"]));

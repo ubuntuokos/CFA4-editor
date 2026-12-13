@@ -6250,3 +6250,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No captions yet	Még nincs felirat
 	Make Quick Clip Captions	Gyors klip feliratainak készítése
 	Quick Clip Caption Style	Gyors klip feliratstílusa
+	AMD acceleration: available with this GPU (experimental)	AMD-gyorsítás: ezzel a GPU-val elérhető (kísérleti)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-gyorsítás: csak CPU-val (a ROCm-futásidő nem használható)
+	ROCm runtime: {version}	ROCm-futásidő: {version}

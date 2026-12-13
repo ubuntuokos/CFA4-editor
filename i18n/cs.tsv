@@ -5997,3 +5997,7 @@ export.summary	Low	nízká
 	No captions yet	Zatím žádné titulky
 	Make Quick Clip Captions	Vytvořit titulky rychlého klipu
 	Quick Clip Caption Style	Styl titulků rychlého klipu
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD akcelerace: dostupná s tímto GPU (experimentální)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD akcelerace: pouze CPU (běhové prostředí ROCm nelze použít)
+	ROCm runtime: {version}	Běhové prostředí ROCm: {version}

@@ -6000,3 +6000,7 @@ export.summary	Low	žema
 	No captions yet	Subtitrų dar nėra
 	Make Quick Clip Captions	Kurti greitojo klipo subtitrus
 	Quick Clip Caption Style	Greitojo klipo subtitrų stilius
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
+	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}

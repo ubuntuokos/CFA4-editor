@@ -5998,3 +5998,7 @@ export.summary	Low	düşük
 	No captions yet	Henüz altyazı yok
 	Make Quick Clip Captions	Hızlı klip altyazılarını oluştur
 	Quick Clip Caption Style	Hızlı klip altyazı stili
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD hızlandırma: bu GPU ile kullanılabilir (deneysel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD hızlandırma: yalnızca CPU (ROCm çalışma zamanı kullanılamıyor)
+	ROCm runtime: {version}	ROCm çalışma zamanı: {version}
