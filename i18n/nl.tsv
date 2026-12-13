@@ -4656,6 +4656,9 @@ export.summary	Low	laag
 	Black Clip	Zwart afkappen
 	White Clip	Wit afkappen
 	Snap Neutral Midtones	Neutrale middentonen
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Naar onderen
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verplaatst een 2,39:1-beeld met zwarte balken naar de onderkant van het frame: beide zwarte balken boven, ruimte voor ondertitels
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% linksboven
 	Picture-in-picture: 35 % scale in the upper left	Beeld-in-beeld: 35 % schaal linksboven

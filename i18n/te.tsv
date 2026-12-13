@@ -4662,6 +4662,9 @@ export.summary	Low	తక్కువ
 	Black Clip	నలుపు కత్తిరింపు
 	White Clip	తెలుపు కత్తిరింపు
 	Snap Neutral Midtones	మధ్య టోన్లను తటస్థం చేయి
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	కిందికి జరపడం
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	నల్ల పట్టీలు ఉన్న 2.39:1 చిత్రాన్ని ఫ్రేమ్ కిందికి జరుపుతుంది: రెండు నల్ల పట్టీలూ పైన, ఉపశీర్షికలకు చోటు
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% పైన ఎడమ
 	Picture-in-picture: 35 % scale in the upper left	చిత్రంలో చిత్రం: పైన ఎడమవైపు 35 % స్కేల్

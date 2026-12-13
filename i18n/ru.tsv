@@ -4639,6 +4639,9 @@
 	Black Clip	Отсечение чёрного
 	White Clip	Отсечение белого
 	Snap Neutral Midtones	Нейтральные средние тона
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Сдвиг вниз
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Сдвигает изображение 2,39:1 с чёрными полосами к нижнему краю кадра: обе чёрные полосы сверху, остаётся место для субтитров
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	«Картинка в картинке» 35% слева вверху
 	Picture-in-picture: 35 % scale in the upper left	«Картинка в картинке»: масштаб 35 % в левом верхнем углу

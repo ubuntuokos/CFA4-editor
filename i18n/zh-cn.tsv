@@ -4654,6 +4654,9 @@
 	Black Clip	黑色修剪
 	White Clip	白色修剪
 	Snap Neutral Midtones	中间调中性化
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下移画面
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	将带黑边的 2.39:1 画面移到画框底部：两条黑边都在上方，留出字幕空间
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	画中画 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	画中画：左上角 35% 缩放

@@ -4657,6 +4657,9 @@ export.summary	Low	düşük
 	Black Clip	Siyah Kırpma
 	White Clip	Beyaz Kırpma
 	Snap Neutral Midtones	Orta Tonları Nötrle
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alta Kaydır
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siyah bantlı 2,39:1 görüntüyü karenin altına taşır: iki siyah bant da üstte, altyazılar için yer kalır
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP %35 Sol Üst
 	Picture-in-picture: 35 % scale in the upper left	Resim içinde resim: sol üstte %35 ölçek

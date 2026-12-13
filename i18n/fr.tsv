@@ -4661,6 +4661,9 @@
 	Black Clip	Écrêtage du noir
 	White Clip	Écrêtage du blanc
 	Snap Neutral Midtones	Neutraliser les tons moyens
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Vers le bas
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Déplace une image 2,39:1 à bandes noires en bas du cadre : les deux bandes noires en haut, de la place pour les sous-titres
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35 % en haut à gauche
 	Picture-in-picture: 35 % scale in the upper left	Image dans l'image : échelle de 35 % en haut à gauche
