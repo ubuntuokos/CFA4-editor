@@ -391,7 +391,7 @@ impl Decoder {
             }
             let x = (lcu % cx.seq.w_lcu) * CTU;
             let y = (lcu / cx.seq.w_lcu) * CTU;
-            cx.tree(&mut sbac, x, y, CTU_LOG2, CTU_LOG2, 0, &mut cus)?;
+            cx.tree(&mut sbac, x, y, CTU_LOG2, CTU_LOG2, 0, false, &mut cus)?;
             sbac.check()?;
         }
         if sbac.bin_trm()? != 1 {
@@ -585,6 +585,27 @@ impl Ctx<'_> {
         if typ { tri } else { bi }
     }
 
+    /// `xevdm_eco_suco_flag` with `xevdm_check_suco_cond`.
+    fn eco_suco_flag(&self, sb: &mut Sbac<'_>, cuw: usize, cuh: usize, split: u8, bound: bool, parent: bool) -> bool {
+        if !self.sps.tools.suco || bound {
+            return parent;
+        }
+        let max = (self.sps.log2_ctu.saturating_sub(self.sps.log2_diff_ctu_max_suco_cb)).min(6);
+        let min = max.saturating_sub(self.sps.log2_diff_max_suco_min_suco_cb).max(4.max(self.sps.log2_min_cb));
+        if cuw.min(cuh) < (1usize << min) || cuw.max(cuh) > (1usize << max) {
+            return parent;
+        }
+        if split == NO_SPLIT || split == SPLIT_BI_HOR || split == SPLIT_TRI_HOR || (split != SPLIT_QUAD && cuw <= cuh) {
+            return parent;
+        }
+        let mut ctx = 0usize;
+        if self.cm_init {
+            let c = (cuw.max(cuh).trailing_zeros() as usize).saturating_sub(2);
+            ctx = if cuw == cuh { c * 2 } else { c * 2 + 1 };
+        }
+        sb.bin_ctx(Model::Suco(ctx.min(13) as u8)) != 0
+    }
+
     /// `xevd_entropy_decode_tree`.
     fn tree(
         &mut self,
@@ -594,6 +615,7 @@ impl Ctx<'_> {
         lw: u32,
         lh: u32,
         mut dq_code: u8,
+        parent_suco: bool,
         cus: &mut Vec<(usize, usize, usize, usize)>,
     ) -> Result<(), Error> {
         let (cuw, cuh) = (1usize << lw, 1usize << lh);
@@ -622,7 +644,7 @@ impl Ctx<'_> {
                 }
             }
         }
-        let _ = bound;
+        let suco = self.eco_suco_flag(sb, cuw, cuh, split, bound, parent_suco);
         if self.dquant && self.cu_qp_delta {
             let area = self.cu_qp_delta_area;
             let tri = split == SPLIT_TRI_VER || split == SPLIT_TRI_HOR;
@@ -667,9 +689,14 @@ impl Ctx<'_> {
                 }
             }
         }
+        // `xevdm_split_get_suco_order`: with the flag set, vertical splits run right to left.
+        let vertical = split == SPLIT_BI_VER || split == SPLIT_TRI_VER;
+        if suco && vertical {
+            parts.reverse();
+        }
         for (px, py, pw, ph) in parts {
             if px < w && py < h {
-                self.tree(sb, px, py, pw, ph, dq_code, cus)?;
+                self.tree(sb, px, py, pw, ph, dq_code, suco, cus)?;
             }
         }
         Ok(())
@@ -752,7 +779,7 @@ impl Ctx<'_> {
                     }
                 };
                 if self.eipd {
-                    let (mpm, ext, pims) = self.mpm_main(x_scu, y_scu, scup);
+                    let (mpm, ext, pims) = self.mpm_main(x_scu, y_scu, scup, cuw >> MIN_CU_LOG2);
                     let ipm = if sb.bin_ipd(0) != 0 {
                         mpm[sb.bin_ipd(1) as usize]
                     } else if sb.bin_ep() != 0 {
@@ -847,14 +874,20 @@ impl Ctx<'_> {
             }
             self.mc(x, y, cuw, cuh, &mut pred, &mut pred1)?;
         } else {
+            let lr = {
+                let s = &*self.seq;
+                let l = x_scu > 0 && s.scu(scup as isize - 1) & COD != 0;
+                let r = x_scu + (cuw >> MIN_CU_LOG2) < w_scu && s.scu((scup + (cuw >> MIN_CU_LOG2)) as isize) & COD != 0;
+                u8::from(l) + 2 * u8::from(r)
+            };
             for comp in 0..n_c {
                 let (px, l) = if comp == 0 { (cuw, cuh) } else { (ccw, cch) };
                 if self.eipd {
                     let nb = self.nbr_main(x, y, cuw, cuh, scup, comp);
                     if comp == 0 {
-                        dsp::ipred_main(&nb, self.core.ipm[0], px, l, self.bdl(), &mut pred[comp]);
+                        dsp::ipred_main(&nb, self.core.ipm[0], px, l, self.bdl(), lr, &mut pred[comp]);
                     } else {
-                        dsp::ipred_uv_main(&nb, self.core.ipm[1], self.core.ipm[0], px, l, self.bdc(), &mut pred[comp]);
+                        dsp::ipred_uv_main(&nb, self.core.ipm[1], self.core.ipm[0], px, l, self.bdc(), lr, &mut pred[comp]);
                     }
                 } else {
                     let nb = self.nbr(x, y, cuw, cuh, scup, comp);
@@ -1553,18 +1586,51 @@ impl Ctx<'_> {
                 left[k] = if avail { at(ox - 1, oy + (i * unit + j) as isize) } else { left[k - 1] };
             }
         }
-        Nbr { left, up }
+        let mut right = vec![dflt; 1 + n_left * unit + 1];
+        let (cw, scuw) = (if comp == 0 { cuw } else { cuw / 2 }, cuw >> MIN_CU_LOG2);
+        if let Some(v) = up.get(cw + 1) {
+            right[0] = *v;
+        }
+        for i in 0..n_left {
+            let avail = x_scu + scuw < s.w_scu && y_scu + i < s.h_scu && ok(s.scu(p + scuw as isize + i as isize * w_scu));
+            for j in 0..unit {
+                let k = 1 + i * unit + j;
+                right[k] = if avail { at(ox + cw as isize, oy + (i * unit + j) as isize) } else { right[k - 1] };
+            }
+        }
+        Nbr { left, up, right }
     }
 
-    /// `xevdm_get_mpm` without a right neighbour (no split unit coding order).
-    fn mpm_main(&self, x_scu: usize, y_scu: usize, scup: usize) -> ([u8; 2], [u8; 8], [u8; 33]) {
+    /// `xevdm_get_mpm`.
+    fn mpm_main(&self, x_scu: usize, y_scu: usize, scup: usize, scuw: usize) -> ([u8; 2], [u8; 8], [u8; 33]) {
         let s = &self.seq;
         let w_scu = s.w_scu;
         let nbr = |n: usize| -> Option<u8> {
             (s.map_scu.get(n).is_some_and(|m| m & IF != 0) && s.cod_eco.get(n).is_some_and(|&c| c != 0)).then(|| s.map_ipm.get(n).copied().unwrap_or(0) as u8)
         };
-        let ipm_l = if x_scu > 0 { nbr(scup - 1) } else { None }.unwrap_or(0);
-        let ipm_u = if y_scu > 0 { nbr(scup - w_scu) } else { None }.unwrap_or(0);
+        let l_opt = if x_scu > 0 { nbr(scup - 1) } else { None };
+        let u_opt = if y_scu > 0 { nbr(scup - w_scu) } else { None };
+        let r_opt = if x_scu + scuw < w_scu { nbr(scup + scuw) } else { None };
+        let (valid_l, valid_u) = (l_opt.is_some(), u_opt.is_some());
+        let (mut ipm_l, mut ipm_u) = (l_opt.unwrap_or(0), u_opt.unwrap_or(0));
+        let mut valid_r = false;
+        let ipm_r = r_opt.unwrap_or(0);
+        if r_opt.is_some() {
+            if valid_l && valid_u {
+                if ipm_l == ipm_u {
+                    ipm_u = ipm_r;
+                } else {
+                    valid_r = true;
+                }
+            } else if !valid_l {
+                ipm_l = ipm_r;
+            } else {
+                ipm_u = ipm_r;
+            }
+            if valid_r && (ipm_l == ipm_r || ipm_u == ipm_r) {
+                valid_r = false;
+            }
+        }
         let mut mpm = [ipm_l.min(ipm_u), ipm_l.max(ipm_u)];
         if mpm[0] == mpm[1] {
             mpm[0] = 0;
@@ -1591,6 +1657,13 @@ impl Ctx<'_> {
             }
         };
         let (m0, m1) = (mpm[0], mpm[1]);
+        // The shared neighbour-derived candidates (`list[0..2]`, `IPD_CNT` = 33).
+        let near = |m: u8| -> [u8; 2] {
+            let a = if m == 3 || m == 4 { m + 1 } else { m - 2 };
+            let b = if m >= 31 { m - 1 } else { m + 2 };
+            [a, b]
+        };
+        const TAIL: [u8; 8] = [12, 24, 18, 1, 6, 30, 16, 20];
         if m0 < 3 && m1 < 3 {
             if m0 == 0 {
                 ext[0] = if m1 == 2 { 1 } else { 2 };
@@ -1598,6 +1671,13 @@ impl Ctx<'_> {
                 ext[0] = 0;
             }
             ext[1..].copy_from_slice(&[12, 24, 18, 6, 30, 16, 20]);
+            if valid_r && ipm_r >= 3 {
+                const LIST: [u8; 10] = [12, 24, 18, 1, 6, 30, 16, 20, 8, 28];
+                ext[1] = ipm_r;
+                ext[2] = if ipm_r == 3 || ipm_r == 4 { ipm_r + 1 } else { ipm_r - 2 };
+                ext[3] = if ipm_r >= 31 { ipm_r - 1 } else { ipm_r + 2 };
+                fill(&mut ext, &LIST, 4);
+            }
         } else if m0 < 3 {
             if m0 == 1 {
                 ext[0] = 2;
@@ -1606,7 +1686,18 @@ impl Ctx<'_> {
                 ext[0] = if m0 == 2 { 0 } else { 2 };
                 ext[1] = 1;
             }
-            if m1 > 30 {
+            if valid_r && ipm_r >= 3 {
+                let [l0, l1] = near(ipm_r);
+                let [l2, l3] = near(m1);
+                let l4 = (ipm_r + m1 + 1) >> 1;
+                let l5 = (l4 + ipm_r + 1) >> 1;
+                let l6 = (l4 + m1 + 1) >> 1;
+                let mut list = vec![l0, l1, l2, l3, l4, l5, l6];
+                list.extend_from_slice(&TAIL[0..1]);
+                list.extend_from_slice(&[24, 18, 1, 6, 30, 16, 20]);
+                ext[2] = ipm_r;
+                fill(&mut ext, &list, 3);
+            } else if m1 > 30 {
                 ext[2] = if m1 == 32 { 31 } else { 32 };
                 ext[3..].copy_from_slice(&[30, 29, 28, 24, 18]);
             } else if m1 < 5 {
@@ -1629,24 +1720,37 @@ impl Ctx<'_> {
                 }
             }
         } else {
-            let l = [
-                if m0 == 3 || m0 == 4 { m0 + 1 } else { m0 - 2 },
-                if m0 == 31 { m0 - 1 } else { m0 + 2 },
-                if m1 == 4 { m1 + 1 } else { m1 - 2 },
-                if m1 == 32 || m1 == 31 { m1 - 1 } else { m1 + 2 },
-                0,
-                0,
-                0,
-            ];
-            let mut l = l;
-            l[4] = (m0 + m1 + 1) >> 1;
-            l[5] = (l[4] + m0 + 1) >> 1;
-            l[6] = (l[4] + m1 + 1) >> 1;
-            let mut list = l.to_vec();
-            list.extend_from_slice(&[12, 24, 18, 1, 6, 30, 16, 20]);
-            ext[0] = 2;
-            ext[1] = 0;
-            fill(&mut ext, &list, 2);
+            let a = if m0 == 3 || m0 == 4 { m0 + 1 } else { m0 - 2 };
+            let b = if m0 == 31 { m0 - 1 } else { m0 + 2 };
+            let c = if m1 == 4 { m1 + 1 } else { m1 - 2 };
+            let d = if m1 == 32 || m1 == 31 { m1 - 1 } else { m1 + 2 };
+            if valid_r && ipm_r >= 3 {
+                let e = if ipm_r == 3 || ipm_r == 4 { ipm_r + 1 } else { ipm_r - 2 };
+                let f = if ipm_r >= 31 { ipm_r - 1 } else { ipm_r + 2 };
+                let g = if ipm_r < m1 { (m0 + ipm_r + 1) >> 1 } else { (m0 + m1 + 1) >> 1 };
+                let h = if ipm_r < m0 { (m0 + m1 + 1) >> 1 } else { (m1 + ipm_r + 1) >> 1 };
+                let mut list = vec![a, b, c, d, e, f, g, h];
+                list.extend_from_slice(&TAIL);
+                ext[0] = 2;
+                ext[1] = 0;
+                ext[2] = ipm_r;
+                fill(&mut ext, &list, 3);
+            } else {
+                let l4 = (m0 + m1 + 1) >> 1;
+                let l5 = (l4 + m0 + 1) >> 1;
+                let l6 = (l4 + m1 + 1) >> 1;
+                let mut list = vec![a, b, c, d, l4, l5, l6];
+                list.extend_from_slice(&TAIL);
+                if valid_r {
+                    // `ipm_r < 3`: the right mode leads the list.
+                    ext[0] = ipm_r;
+                    ext[1] = if ipm_r == 2 { 0 } else { 2 };
+                } else {
+                    ext[0] = 2;
+                    ext[1] = 0;
+                }
+                fill(&mut ext, &list, 2);
+            }
         }
         let mut pims = [0u8; 33];
         let mut inc = [false; 33];
@@ -1714,7 +1818,7 @@ impl Ctx<'_> {
                 }
             }
         }
-        Nbr { left, up }
+        Nbr { left, up, right: Vec::new() }
     }
 
     /// `xevd_set_dec_info`.

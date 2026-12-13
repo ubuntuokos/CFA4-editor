@@ -569,7 +569,6 @@ pub(crate) enum Model {
     BttFlag(u8),
     BttDir(u8),
     BttType,
-    #[allow(dead_code)]
     Suco(u8),
     Last(bool),
     CbfLuma,

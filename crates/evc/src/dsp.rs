@@ -244,6 +244,8 @@ pub(crate) const IPD_UR: u8 = 4;
 pub(crate) struct Nbr {
     pub(crate) left: Vec<i32>,
     pub(crate) up: Vec<i32>,
+    /// Samples right of the block (`right[0]` is the corner `right[-1]`); empty without split unit coding order.
+    pub(crate) right: Vec<i32>,
 }
 
 /// `xevd_ipred_b` / `xevd_ipred_uv_b` for the five Baseline modes.
@@ -544,10 +546,12 @@ fn get_dc(numerator: i32, w: usize, h: usize) -> i32 {
     (numerator * LUT.get(asp as usize).copied().unwrap_or(32)) >> (basic + 12)
 }
 
-/// `xevdm_ipred` with `avail_lr == LR_10` (only the left neighbours exist).
-pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32, dst: &mut [i16]) {
+/// `xevdm_ipred`; `lr` is `avail_lr` (1 = left, 2 = right, 3 = both neighbours coded).
+pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32, lr: u8, dst: &mut [i16]) {
+    const MULTI_W: [i32; 8] = [2048, 1365, 819, 455, 241, 124, 63, 32];
     let le = |k: isize| nb.left.get((k + 1) as usize).copied().unwrap_or(0);
     let up = |k: isize| nb.up.get((k + 1) as usize).copied().unwrap_or(0);
+    let ri = |k: isize| nb.right.get((k + 1) as usize).copied().unwrap_or(0);
     let maxv = (1i32 << bit_depth) - 1;
     let mut put = |i: usize, j: usize, v: i32| {
         if let Some(d) = dst.get_mut(i * w + j) {
@@ -566,19 +570,37 @@ pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32,
         MODE_HOR => {
             for i in 0..h {
                 for j in 0..w {
-                    put(i, j, le(i as isize));
+                    let v = match lr {
+                        3 => ((le(i as isize) * (w - j) as i32 + ri(i as isize) * (j as i32 + 1) + (w >> 1) as i32) * MULTI_W[lw.min(7)]) >> 12,
+                        2 => ri(i as isize),
+                        _ => le(i as isize),
+                    };
+                    put(i, j, v);
                 }
             }
         }
         MODE_DC => {
             let mut dc = 0i32;
-            for i in 0..h {
-                dc += le(i as isize);
-            }
-            for j in 0..w {
-                dc += up(j as isize);
-            }
-            let dc = get_dc(dc + ((w + h) >> 1) as i32, w, h);
+            let dc = match lr {
+                3 => {
+                    for i in 0..h {
+                        dc += le(i as isize) + ri(i as isize);
+                    }
+                    for j in 0..w {
+                        dc += up(j as isize);
+                    }
+                    get_dc(dc + ((w + h + h) >> 1) as i32, w, h << 1)
+                }
+                _ => {
+                    for i in 0..h {
+                        dc += if lr == 2 { ri(i as isize) } else { le(i as isize) };
+                    }
+                    for j in 0..w {
+                        dc += up(j as isize);
+                    }
+                    get_dc(dc + ((w + h) >> 1) as i32, w, h)
+                }
+            };
             for i in 0..h {
                 for j in 0..w {
                     put(i, j, dc);
@@ -592,6 +614,27 @@ pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32,
             let iw = lw.saturating_sub(2).min(5);
             let ih = lh.saturating_sub(2).min(5);
             let (mut coef_h, mut coef_v) = (0i32, 0i32);
+            if lr & 2 != 0 {
+                for x in 1..=w2 {
+                    coef_h += x as i32 * (up(w2 - x) - up(w2 + x));
+                }
+                for y in 1..=h2 {
+                    coef_v += y as i32 * (ri(h2 - 1 + y) - ri(h2 - 1 - y));
+                }
+                let a = (ri(h as isize - 1) + up(0)) << 4;
+                let b = ((coef_h << 5) * IM[iw] + (1 << (IS[iw] - 1))) >> IS[iw];
+                let c = ((coef_v << 5) * IM[ih] + (1 << (IS[ih] - 1))) >> IS[ih];
+                let mut temp = a - (h2 as i32 - 1) * c - (w2 as i32 - 1) * b + 16;
+                for y in 0..h {
+                    let mut t2 = temp;
+                    for x in (0..w).rev() {
+                        put(y, x, (t2 >> 5).clamp(0, maxv));
+                        t2 += b;
+                    }
+                    temp += c;
+                }
+                return;
+            }
             for x in 1..=w2 {
                 coef_h += x as i32 * (up(w2 - 1 + x) - up(w2 - 1 - x));
             }
@@ -618,6 +661,47 @@ pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32,
             let ixy = ix + iy + 1;
             let offset = 1i32 << (ix + iy);
             let wc = WC.get((ix - iy).unsigned_abs() as usize).copied().unwrap_or(31);
+            if lr == 3 {
+                let multi_w = MULTI_W[lw.min(7)];
+                let mut tmp_row = vec![0i32; w * h];
+                for y in 0..h {
+                    for x in 0..w {
+                        tmp_row[y * w + x] = ((le(y as isize) * (w - x) as i32 + ri(y as isize) * (x as i32 + 1) + (w >> 1) as i32) * multi_w) >> 12;
+                    }
+                }
+                for x in 0..w {
+                    for y in 0..h {
+                        let tmp = (up(x as isize) * (h - 1 - y) as i32 + tmp_row[(h - 1) * w + x] * (y as i32 + 1) + (h >> 1) as i32) >> lh;
+                        put(y, x, (tmp_row[y * w + x] + tmp + 1) >> 1);
+                    }
+                }
+                return;
+            }
+            if lr == 2 {
+                let a = up(-1);
+                let b = ri(h as isize);
+                let c = if w == h { (a + b + 1) >> 1 } else { (((a << ix) + (b << iy)) * wc + (1 << (ishift + 9))) >> (ishift + 10) };
+                let wt = (c << 1) - a - b;
+                let mut ref_up: Vec<i32> = (0..w).map(|x| up(x as isize)).collect();
+                let up_d: Vec<i32> = ref_up.iter().map(|&v| b - v).collect();
+                for v in &mut ref_up {
+                    *v <<= iy;
+                }
+                for y in 0..h {
+                    let r = ri(y as isize);
+                    let ri_d = a - r;
+                    let mut predx = r << ix;
+                    let wy = y as i32 * wt;
+                    let mut wxy = 0i32;
+                    for x in (0..w).rev() {
+                        predx += ri_d;
+                        ref_up[x] += up_d[x];
+                        put(y, x, (((predx << iy) + (ref_up[x] << ix) + wxy + offset) >> ixy).clamp(0, maxv));
+                        wxy += wy;
+                    }
+                }
+                return;
+            }
             let a = up(w as isize);
             let b = le(h as isize);
             let c = if w == h { (a + b + 1) >> 1 } else { (((a << ix) + (b << iy)) * wc + (1 << (ishift + 9))) >> (ishift + 10) };
@@ -644,36 +728,61 @@ pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32,
         _ => {
             let mt = DXDY.get(usize::from(mode)).copied().unwrap_or([0, 0]);
             let (pos_min, pos_max) = (-1isize, (w + h) as isize - 1);
-            let dxy_neg = !(MODE_VER..=MODE_HOR).contains(&mode);
             let adi = |off: i32| -> [i32; 4] {
                 let o = off;
                 [32 - o, 64 - o, 32 + o, o]
             };
+            let dxy_pos = (MODE_VER..=MODE_HOR).contains(&mode);
+            let lr_r = lr & 2 != 0;
+            let wi = w as i32;
             for j in 0..h as i32 {
-                for i in 0..w as i32 {
+                for i in 0..wi {
                     let rp = |m: i32, d: i32| -> (i32, i32) {
                         let o = (d * m) >> 10;
                         (o, ((d * m) >> 5) - (o << 5))
                     };
-                    // (position along the reference line, offset, reference is the up line)
-                    let (pos, off, use_up) = if mode < MODE_VER {
+                    // (position along the reference line, offset, reference line: 0 up, 1 left, 2 right)
+                    let (pos, off, line) = if mode < MODE_VER {
                         let (t_dx, off) = rp(mt[0], j + 1);
-                        (i + t_dx, off, true)
+                        if lr_r && i >= wi - t_dx {
+                            let (t_dy, off2) = rp(mt[1], wi - i);
+                            (j - t_dy, off2, 2)
+                        } else {
+                            (i + t_dx, off, 0)
+                        }
                     } else if mode > MODE_HOR {
-                        let (t_dy, off) = rp(mt[1], i + 1);
-                        (j + t_dy, off, false)
+                        if lr_r {
+                            let (t_dy, off) = rp(mt[1], wi - i);
+                            if j < t_dy {
+                                let (t_dx, off2) = rp(mt[0], wi - i);
+                                (i + t_dx, off2, 0)
+                            } else {
+                                (j - t_dy, off, 2)
+                            }
+                        } else {
+                            let (t_dy, off) = rp(mt[1], i + 1);
+                            (j + t_dy, off, 1)
+                        }
                     } else {
                         let (t_dy, off) = rp(mt[1], i + 1);
                         if j < t_dy {
-                            let (t_dx, off) = rp(mt[0], j + 1);
-                            (i - t_dx, off, true)
+                            let (t_dx, off2) = rp(mt[0], j + 1);
+                            (i - t_dx, off2, 0)
+                        } else if lr == 2 {
+                            let (t_dy2, off2) = rp(mt[1], wi - i);
+                            (j + t_dy2, off2, 2)
                         } else {
-                            (j - t_dy, off, false)
+                            (j - t_dy, off, 1)
                         }
                     };
-                    let (n1, n, p2) = if dxy_neg { (pos - 1, pos + 1, pos + 2) } else { (pos + 1, pos - 1, pos - 2) };
+                    let fwd = if line == 2 { dxy_pos } else { !dxy_pos };
+                    let (n1, n, p2) = if fwd { (pos - 1, pos + 1, pos + 2) } else { (pos + 1, pos - 1, pos - 2) };
                     let cl = |v: i32| (v as isize).clamp(pos_min, pos_max);
-                    let s = |k: i32| if use_up { up(cl(k)) } else { le(cl(k)) };
+                    let s = |k: i32| match line {
+                        0 => up(cl(k)),
+                        1 => le(cl(k)),
+                        _ => ri(cl(k)),
+                    };
                     let f = adi(off);
                     let v = (s(n1) * f[0] + s(pos) * f[1] + s(n) * f[2] + s(p2) * f[3] + 64) >> 7;
                     put(j as usize, i as usize, v.clamp(0, maxv));
@@ -684,7 +793,7 @@ pub(crate) fn ipred_main(nb: &Nbr, mode: u8, w: usize, h: usize, bit_depth: u32,
 }
 
 /// `xevdm_ipred_uv`: chroma modes 0 = DM, 1 = bilinear, 2 = DC, 3 = horizontal, 4 = vertical.
-pub(crate) fn ipred_uv_main(nb: &Nbr, mode_c: u8, mode_l: u8, w: usize, h: usize, bit_depth: u32, dst: &mut [i16]) {
+pub(crate) fn ipred_uv_main(nb: &Nbr, mode_c: u8, mode_l: u8, w: usize, h: usize, bit_depth: u32, lr: u8, dst: &mut [i16]) {
     let conv = matches!(mode_l, MODE_VER | MODE_HOR | MODE_DC | MODE_BI);
     let mode_c = if mode_c == 0 && conv { l2c(mode_l) } else { mode_c };
     let m = match mode_c {
@@ -694,7 +803,7 @@ pub(crate) fn ipred_uv_main(nb: &Nbr, mode_c: u8, mode_l: u8, w: usize, h: usize
         3 => MODE_HOR,
         _ => MODE_VER,
     };
-    ipred_main(nb, m, w, h, bit_depth, dst);
+    ipred_main(nb, m, w, h, bit_depth, lr, dst);
 }
 
 /// `XEVD_IPRED_CONV_L2C`.
