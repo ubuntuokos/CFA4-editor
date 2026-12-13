@@ -728,10 +728,19 @@ async fn cli() {
             // ffmpeg-style options are single-dash, so they arrive as positionals after `ff`
             let rest: Vec<String> = a.positionals.iter().skip(1).cloned().collect();
             let job = ff_args::parse(&rest).unwrap_or_else(|e| usage(format!("ff: {e}")));
-            if !a.flag("--dry-run") {
-                fail("ff: running is not available yet (FF-2); use --dry-run to see the engine calls");
+            if a.flag("--dry-run") {
+                print(&a, &ff_cmd::plan(&job));
+                return;
             }
-            print(&a, &ff_cmd::plan(&job));
+            let t0 = std::time::Instant::now();
+            match ff_cmd::run(&a, &job).await {
+                Ok(v) => {
+                    check_offline(&a, &offline_media(&v), &format!("ff: {}", job.output));
+                    diag(format_args!("{} written in {:.1}s", written_paths(&v, &job.output).join(", "), t0.elapsed().as_secs_f64()));
+                }
+                Err(ff_cmd::Refusal::Usage(e)) => usage(format!("ff: {e}")),
+                Err(ff_cmd::Refusal::Failed(e)) => fail(format!("ff: {e}")),
+            }
         }
         "export" => {
             if a.flag("--list-presets") {
