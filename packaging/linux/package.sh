@@ -193,6 +193,8 @@ copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+# the adapter decks' rules are generated from the catalogue; a test compares this copy (AC-12 T1)
+install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
 # the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
