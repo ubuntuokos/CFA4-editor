@@ -13,9 +13,13 @@
 //! length as a 4-byte big-endian number (the raw `.evc` format of xeve/xevd
 //! and FFmpeg; the same layout as MP4 `evc1` samples with 4-byte lengths).
 
+mod alf;
+mod alf_tables;
 mod bits;
 mod ctx_init;
+mod dmvr;
 mod dpb;
+mod dra;
 mod dsp;
 mod params;
 mod sbac;
@@ -119,15 +123,12 @@ fn output_size(sps: &Sps) -> (usize, usize) {
 /// another one on is refused.
 fn check_supported(sps: &Sps) -> Result<(), Error> {
     let t = &sps.tools;
+    if !(5..=7).contains(&sps.log2_ctu) {
+        return Err(Error::Malformed("CTU size out of range"));
+    }
     let unsupported = [
-        (t.btt, "binary and ternary splits"),
-        (t.suco, "split unit coding order"),
-        (t.admvp, "advanced motion vector prediction"),
-        (t.eipd, "extended intra prediction"),
-        (t.addb, "advanced deblocking"),
-        (t.alf, "adaptive loop filter"),
-        (t.htdf, "hadamard transform domain filter"),
-        (t.dra, "dynamic range adjustment"),
+        (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
+        (t.suco && !t.btt, "split unit coding order without btt"),
     ];
     match unsupported.iter().find(|(on, _)| *on) {
         Some((_, name)) => Err(Error::Unsupported(name)),
@@ -342,8 +343,14 @@ pub struct Decoder {
     chroma_qp: [[i32; 94]; 2],
     chroma_qp_base: i32,
     ref_pic_gap_length: i32,
+    /// ALF parameter sets by `aps_id`.
+    aps_alf: Vec<Option<alf::AlfAps>>,
+    /// DRA parameter sets by `aps_id` (the first one received for an id stays, like xevd).
+    aps_dra: Vec<Option<dra::DraParams>>,
     /// Tag of the NAL unit being decoded.
     tag: i64,
+    /// The picture whose slices are being decoded.
+    prog: Option<slice::PicProg>,
 }
 
 impl Default for Decoder {
@@ -368,7 +375,10 @@ impl Decoder {
             chroma_qp: [[0; 94]; 2],
             chroma_qp_base: 0,
             ref_pic_gap_length: 1,
+            aps_alf: vec![None; 32],
+            aps_dra: vec![None; 32],
             tag: 0,
+            prog: None,
         }
     }
 
@@ -411,7 +421,25 @@ impl Decoder {
                     Ok(None)
                 }
             }
-            // SEI, APS and filler data carry nothing the Baseline decoder needs.
+            params::NUT_APS => {
+                let id = bs.bits(5) as usize;
+                let ty = bs.bits(3);
+                if ty == 0 {
+                    let a = alf::parse_alf_aps(&mut bs)?;
+                    if let Some(slot) = self.aps_alf.get_mut(id) {
+                        *slot = Some(a);
+                    }
+                }
+                if ty == 1 {
+                    let bd = self.sps.as_ref().map_or(10, |s| s.bit_depth_luma) as u8;
+                    let p = dra::parse_aps(&mut bs, bd)?;
+                    if let Some(slot) = self.aps_dra.get_mut(id).filter(|s| s.is_none()) {
+                        *slot = Some(p);
+                    }
+                }
+                Ok(None)
+            }
+            // SEI and filler data carry nothing the decoder needs.
             params::NUT_SEI => Ok(None),
             _ => Ok(None),
         }
@@ -550,6 +578,14 @@ impl Decoder {
                 }
             }
             planes.push(out);
+        }
+        if let Some(did) = pic.dra_id {
+            let p = self.aps_dra.get(did as usize).and_then(Option::as_ref)?;
+            let dra = dra::Dra::new(p, sps.bit_depth_luma as u8, &self.chroma_qp, self.chroma_qp_base).ok()?;
+            if sps.chroma_format_idc == 0 {
+                planes.truncate(1);
+            }
+            dra.apply(&mut planes, w, h);
         }
         Some(Frame {
             width: w as u32,
