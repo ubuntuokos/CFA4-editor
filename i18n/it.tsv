@@ -4684,6 +4684,9 @@
 	Black Clip	Taglio del nero
 	White Clip	Taglio del bianco
 	Snap Neutral Midtones	Neutralizza toni medi
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	In basso
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Sposta un'immagine 2,39:1 con bande nere in fondo al fotogramma: entrambe le bande nere in alto, spazio per i sottotitoli
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% in alto a sinistra
 	Picture-in-picture: 35 % scale in the upper left	Picture-in-picture: scala 35 % in alto a sinistra

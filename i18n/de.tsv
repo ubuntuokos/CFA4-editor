@@ -4691,6 +4691,9 @@
 	Black Clip	Schwarz beschneiden
 	White Clip	Weiß beschneiden
 	Snap Neutral Midtones	Neutrale Mitteltöne ausrichten
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nach unten
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verschiebt ein 2,39:1-Bild mit schwarzen Balken an den unteren Bildrand: beide schwarzen Balken oben, Platz für Untertitel
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Bild-im-Bild 35 % oben links
 	Picture-in-picture: 35 % scale in the upper left	Bild-im-Bild: 35 % Skalierung oben links

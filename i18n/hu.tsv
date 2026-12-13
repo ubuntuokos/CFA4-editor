@@ -4808,6 +4808,9 @@ export.summary	Low	alacsony
 	Black Clip	Fekete vágása
 	White Clip	Fehér vágása
 	Snap Neutral Midtones	Semleges középtónusok
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alulra igazítás
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Fekete sávos 2,39:1-es képet a képkocka aljára tol: mindkét fekete sáv felülre kerül, hely marad a feliratnak
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Kép a képben, 35%, bal felső
 	Picture-in-picture: 35 % scale in the upper left	Kép a képben: 35%-os méret bal felül

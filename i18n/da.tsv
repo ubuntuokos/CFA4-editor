@@ -4686,6 +4686,9 @@ export.summary	Low	lav
 	Black Clip	Sort klipning
 	White Clip	Hvid klipning
 	Snap Neutral Midtones	Neutraliser mellemtoner
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Flyt ned
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Flytter et 2,39:1-billede med sorte bjælker til bunden af billedet: begge sorte bjælker øverst, plads til undertekster
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% øverst til venstre
 	Picture-in-picture: 35 % scale in the upper left	Billede i billede: 35 % skalering øverst til venstre

@@ -4687,6 +4687,9 @@ export.summary	Low	nizka
 	Black Clip	Rezanje črne
 	White Clip	Rezanje bele
 	Snap Neutral Midtones	Nevtralni srednji toni
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Premik navzdol
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Premakne sliko 2,39:1 s črnimi pasovi na dno kadra: oba črna pasova zgoraj, prostor za podnapise
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	SvS 35 % zgoraj levo
 	Picture-in-picture: 35 % scale in the upper left	Slika v sliki: merilo 35 % zgoraj levo
