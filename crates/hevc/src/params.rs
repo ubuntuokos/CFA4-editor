@@ -543,6 +543,21 @@ pub struct Sps {
     pub extension_flags: u8,
 }
 
+/// `sps_max_dec_pic_buffering_minus1`, `sps_max_num_reorder_pics` and `sps_max_latency_increase_plus1`
+/// of the sub-layers; the values of the highest sub-layer are returned. Every sub-layer is range
+/// checked (a saturated value of a lower one must not be overwritten by a later one).
+fn parse_sub_layer_ordering(r: &mut BitReader<'_>, ordering_all: bool, max_sub_layers_minus1: u32) -> Result<(u32, u32, u32)> {
+    let (mut dpb, mut reorder, mut latency) = (1, 0, 0);
+    let start = if ordering_all { 0 } else { max_sub_layers_minus1 };
+    for _ in start..=max_sub_layers_minus1 {
+        dpb = r.read_ue()?.saturating_add(1);
+        reorder = r.read_ue()?;
+        latency = r.read_ue()?;
+        ensure!(dpb <= 16 && reorder <= 16, "sps_max_dec_pic_buffering out of range");
+    }
+    Ok((dpb, reorder, latency))
+}
+
 impl Sps {
     pub fn parse(rbsp: &[u8]) -> Result<Sps> {
         let mut r = BitReader::new(rbsp);
@@ -569,15 +584,7 @@ impl Sps {
         let log2_max_poc_lsb = r.read_ue()?.saturating_add(4);
         ensure!(log2_max_poc_lsb <= 16, "log2_max_pic_order_cnt_lsb_minus4 out of range");
         let ordering_all = r.read_flag()?;
-        let (mut dpb, mut reorder, mut latency) = (1, 0, 0);
-        let start = if ordering_all { 0 } else { max_sub_layers_minus1 };
-        for _ in start..=max_sub_layers_minus1 {
-            // the values of the highest sub-layer are used
-            dpb = r.read_ue()?.saturating_add(1);
-            reorder = r.read_ue()?;
-            latency = r.read_ue()?;
-        }
-        ensure!(dpb <= 16 && reorder <= 16, "sps_max_dec_pic_buffering out of range");
+        let (dpb, reorder, latency) = parse_sub_layer_ordering(&mut r, ordering_all, max_sub_layers_minus1)?;
         let log2_min_cb = r.read_ue()?.saturating_add(3);
         let log2_ctb = log2_min_cb.saturating_add(r.read_ue()?);
         let log2_min_tb = r.read_ue()?.saturating_add(2);
@@ -1125,5 +1132,33 @@ mod tests {
         check_picture_size(8192, 8192).unwrap();
         let err = check_picture_size(8192, 8193).unwrap_err();
         assert!(err.to_string().contains("decoded-frame budget"));
+    }
+    /// Two sub-layers: the first one's huge `sps_max_dec_pic_buffering_minus1` saturates and must be
+    /// rejected there, not overwritten by the second one's valid value (CodeRabbit finding, PR 735).
+    #[test]
+    fn sub_layer_ordering_rejects_a_saturated_lower_layer() {
+        let bad_then_good = |first: u64| {
+            let mut w = BitWriter::new();
+            // ue(v) of `first`, written by hand: 32 zeros, a one, then 32 value bits when first = 2^32 - 1
+            let n = 64 - (first + 1).leading_zeros();
+            w.write_bits(0, n - 1);
+            for i in (0..n).rev() {
+                w.write_bit(((first + 1) >> i) & 1 == 1);
+            }
+            for _ in 0..2 {
+                w.write_ue(0); // max_num_reorder_pics, max_latency_increase_plus1
+            }
+            for _ in 0..3 {
+                w.write_ue(0); // second sub-layer: dpb 1, reorder 0, latency 0
+            }
+            w.rbsp_trailing();
+            w.finish()
+        };
+        let ok = bad_then_good(3); // dpb 4 then dpb 1
+        let mut r = BitReader::new(&ok);
+        assert_eq!(parse_sub_layer_ordering(&mut r, true, 1).unwrap(), (1, 0, 0));
+        let bad = bad_then_good(u64::from(u32::MAX));
+        let mut r = BitReader::new(&bad);
+        assert!(parse_sub_layer_ordering(&mut r, true, 1).is_err());
     }
 }
