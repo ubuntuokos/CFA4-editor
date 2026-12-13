@@ -583,3 +583,18 @@ def test_ffmpeg_belongs_to_the_command_itself(tmp_path: Path, text: str, rules: 
 def test_redirection_before_the_command_word(tmp_path: Path, text: str, rules: list[str]) -> None:
     repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
     assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("conda>/tmp/log info --base\n", ["R5.6"]),
+        ("conda 2>/dev/null info\n", ["R5.6"]),
+        ("conda info --base >/tmp/log\n", ["R5.6"]),
+        ("echo conda 2 things\n", []),
+    ],
+    ids=["redirect-glued-to-conda", "fd-redirect-after-conda", "redirect-at-the-end", "prose"],
+)
+def test_redirection_after_the_conda_word(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
+    assert _rules(repo) == rules

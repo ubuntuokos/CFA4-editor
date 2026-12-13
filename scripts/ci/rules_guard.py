@@ -308,6 +308,21 @@ def command_words(text: str, depth: int = 0) -> str:
     return "".join(out)
 
 
+def has_argument(text: str, at: int) -> bool:
+    """Whether the command word ending at `at` is followed by a subcommand or option (a word starting with a
+    letter or `-`) or by a redirection (`tool>/tmp/log sub`, `tool 2>/dev/null sub`): a redirected word
+    is run as a command, not prose. Reads only the next word.
+    """
+    n = len(text)
+    j = at
+    while j < n and text[j].isspace():
+        j += 1
+    k = j
+    while k < n and text[k].isdigit():
+        k += 1  # the file descriptor of `2>`
+    return j < n and (text[j].isalpha() or text[j] == "-" or (k < n and text[k] in "<>"))
+
+
 @dataclass
 class _Scope:
     """What a `$(`, a backtick or a `(` interrupted, restored at its close."""
@@ -398,10 +413,7 @@ def command_segments(
         if name not in tools:
             return False
         if needs_argument:
-            j = at
-            while j < n and text[j].isspace():
-                j += 1
-            if not (j < n and (text[j].isalpha() or text[j] == "-")):
+            if not has_argument(text, at):
                 return False
         open_segments.append((word_start, len(stack)))
         return True
