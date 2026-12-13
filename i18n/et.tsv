@@ -5970,3 +5970,17 @@ export.summary	Low	madal
 	Import External File	Impordi väline fail
 	Import External File…	Impordi väline fail…
 	Show origins	Näita päritolu
+	Stream Copy	Voo kopeerimine
+	Stream Copy failed.	Voo kopeerimine ebaõnnestus.
+	Bit-exact	Bititäpne
+	Compatible	Ühilduv
+	MPEG-TS profile	MPEG-TS-profiil
+	Preserve	Säilita
+	Verify	Kontrolli
+	Copying…	Kopeerimine…
+	Cancelling…	Tühistamine…
+	Guarantee	Garantii
+	Multiplex	Multipleks
+	Service name	Teenuse nimi
+	Service provider	Teenuse pakkuja
+	Timestamps	Ajatemplid

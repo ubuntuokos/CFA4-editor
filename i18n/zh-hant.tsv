@@ -5967,3 +5967,17 @@ export.summary	Low	低
 	Import External File	匯入外部檔案
 	Import External File…	匯入外部檔案…
 	Show origins	顯示來源
+	Stream Copy	串流複製
+	Stream Copy failed.	串流複製失敗。
+	Bit-exact	位元完全一致
+	Compatible	相容
+	MPEG-TS profile	MPEG-TS 設定檔
+	Preserve	保留
+	Verify	驗證
+	Copying…	正在複製…
+	Cancelling…	正在取消…
+	Guarantee	保證
+	Multiplex	多工
+	Service name	服務名稱
+	Service provider	服務提供者
+	Timestamps	時間戳記

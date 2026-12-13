@@ -5971,3 +5971,17 @@ export.summary	Low	დაბალი
 	Import External File	გარე ფაილის იმპორტი
 	Import External File…	გარე ფაილის იმპორტი…
 	Show origins	წარმოშობის ჩვენება
+	Stream Copy	ნაკადის კოპირება
+	Stream Copy failed.	ნაკადის კოპირება ვერ მოხერხდა.
+	Bit-exact	ბიტ-იდენტური
+	Compatible	თავსებადი
+	MPEG-TS profile	MPEG-TS პროფილი
+	Preserve	შენარჩუნება
+	Verify	შემოწმება
+	Copying…	კოპირება…
+	Cancelling…	გაუქმება…
+	Guarantee	გარანტია
+	Multiplex	მულტიპლექსი
+	Service name	სერვისის სახელი
+	Service provider	სერვისის პროვაიდერი
+	Timestamps	დროის ნიშნულები

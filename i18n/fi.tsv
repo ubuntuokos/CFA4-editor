@@ -5970,3 +5970,17 @@ export.summary	Low	matala
 	Import External File	Tuo ulkoinen tiedosto
 	Import External File…	Tuo ulkoinen tiedosto…
 	Show origins	Näytä alkuperä
+	Stream Copy	Virran kopiointi
+	Stream Copy failed.	Virran kopiointi epäonnistui.
+	Bit-exact	Bittitarkka
+	Compatible	Yhteensopiva
+	MPEG-TS profile	MPEG-TS-profiili
+	Preserve	Säilytä
+	Verify	Tarkista
+	Copying…	Kopioidaan…
+	Cancelling…	Perutaan…
+	Guarantee	Takuu
+	Multiplex	Multipleksi
+	Service name	Palvelun nimi
+	Service provider	Palvelun tarjoaja
+	Timestamps	Aikaleimat

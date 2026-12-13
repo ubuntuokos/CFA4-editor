@@ -6218,3 +6218,17 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
 # F10-C19c: layer groups
 	Stagger	Lépcsőzés
+	Stream Copy	Stream másolása
+	Stream Copy failed.	A stream másolása nem sikerült.
+	Bit-exact	Bitazonos
+	Compatible	Kompatibilis
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Megtartás
+	Verify	Ellenőrzés
+	Copying…	Másolás…
+	Cancelling…	Megszakítás…
+	Guarantee	Garancia
+	Multiplex	Multiplex
+	Service name	Szolgáltatás neve
+	Service provider	Szolgáltató
+	Timestamps	Időbélyegek
