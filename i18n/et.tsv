@@ -4225,6 +4225,16 @@ export.summary	Low	madal
 	Clear Legibility Markers	Eemalda loetavuse markerid
 	Text legibility: no problems found	Teksti loetavus: probleeme ei leitud
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksti loetavus: {count} probleemi on ajateljel märgitud (oranžid markerid)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikaalne sünkroonirull
+	Rolls per Second	Rulle sekundis
+	Bar Height	Sünkroonriba kõrgus
+	Tear	Rebend
+	TV Reception	Telerivastuvõtt
+	Ghost Offset	Kummituse nihe
+	Ghost Strength	Kummituse tugevus
+	Interference	Häired
+	Old TV	Vana teler
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitisügavuse vähendus
 	Bits per Channel	Bitti kanali kohta

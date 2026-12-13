@@ -4222,6 +4222,16 @@ export.summary	Low	低
 	Clear Legibility Markers	清除易讀性標記
 	Text legibility: no problems found	文字易讀性：未發現問題
 	Text legibility: {count} problems marked on the timeline (orange markers)	文字易讀性：已在時間軸上標記 {count} 個問題 (橘色標記)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同步捲動
+	Rolls per Second	每秒捲動次數
+	Bar Height	同步條高度
+	Tear	撕裂
+	TV Reception	電視接收
+	Ghost Offset	鬼影偏移
+	Ghost Strength	鬼影強度
+	Interference	干擾
+	Old TV	老式電視
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	位元壓縮
 	Bits per Channel	每色版位元數

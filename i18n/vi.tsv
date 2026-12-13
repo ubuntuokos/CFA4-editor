@@ -4223,6 +4223,16 @@ export.summary	Low	thấp
 	Clear Legibility Markers	Xóa điểm đánh dấu độ dễ đọc
 	Text legibility: no problems found	Độ dễ đọc của chữ: không có vấn đề
 	Text legibility: {count} problems marked on the timeline (orange markers)	Độ dễ đọc của chữ: {count} vấn đề được đánh dấu trên dòng thời gian (điểm đánh dấu màu cam)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Cuộn đồng bộ dọc
+	Rolls per Second	Số lần cuộn mỗi giây
+	Bar Height	Chiều cao thanh đồng bộ
+	Tear	Xé hình
+	TV Reception	Thu sóng TV
+	Ghost Offset	Độ lệch bóng ma
+	Ghost Strength	Cường độ bóng ma
+	Interference	Nhiễu sóng
+	Old TV	TV cũ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Giảm bit
 	Bits per Channel	Số bit mỗi kênh

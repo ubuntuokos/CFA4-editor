@@ -4233,6 +4233,16 @@
 	Clear Legibility Markers	Limpar marcadores de legibilidade
 	Text legibility: no problems found	Legibilidade do texto: nenhum problema encontrado
 	Text legibility: {count} problems marked on the timeline (orange markers)	Legibilidade do texto: {count} problemas marcados na linha do tempo (marcadores laranja)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Rolagem vertical de sincronismo
+	Rolls per Second	Rolagens por segundo
+	Bar Height	Altura da barra de sincronismo
+	Tear	Rasgo
+	TV Reception	Recepção de TV
+	Ghost Offset	Deslocamento do fantasma
+	Ghost Strength	Intensidade do fantasma
+	Interference	Interferência
+	Old TV	TV antiga
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Redução de bits
 	Bits per Channel	Bits por canal

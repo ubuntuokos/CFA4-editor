@@ -4226,6 +4226,16 @@ export.summary	Low	žema
 	Clear Legibility Markers	Išvalyti įskaitomumo žymes
 	Text legibility: no problems found	Teksto įskaitomumas: problemų nerasta
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksto įskaitomumas: laiko juostoje pažymėta problemų: {count} (oranžinės žymės)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalus sinchronizacijos slinkimas
+	Rolls per Second	Slinkimai per sekundę
+	Bar Height	Sinchronizacijos juostos aukštis
+	Tear	Plyšys
+	TV Reception	TV priėmimas
+	Ghost Offset	Šmėklos poslinkis
+	Ghost Strength	Šmėklos stiprumas
+	Interference	Trukdžiai
+	Old TV	Senas televizorius
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitų mažinimas
 	Bits per Channel	Bitų kanalui

@@ -4204,6 +4204,16 @@
 	Clear Legibility Markers	Удалить маркеры читаемости
 	Text legibility: no problems found	Читаемость текста: проблем не найдено
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читаемость текста: проблем отмечено на таймлайне: {count} (оранжевые маркеры)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикальная прокрутка синхронизации
+	Rolls per Second	Прокруток в секунду
+	Bar Height	Высота синхрополосы
+	Tear	Разрыв
+	TV Reception	Телеприём
+	Ghost Offset	Смещение двоения
+	Ghost Strength	Сила двоения
+	Interference	Помехи
+	Old TV	Старый телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Снижение разрядности
 	Bits per Channel	Бит на канал

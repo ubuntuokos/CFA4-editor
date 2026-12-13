@@ -913,6 +913,41 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 pct("blend", "Blend With Original", 0.0),
             ],
         ),
+        // ---- Analog TV faults (CFA4-SHADERS-001 H2) ----
+        video(
+            "vertical_sync_roll",
+            "Vertical Sync Roll",
+            GLITCH,
+            vec![
+                fs("speed", "Rolls per Second", 0.5, (-30.0, 30.0), (-5.0, 5.0), "", 2),
+                pct("bar", "Bar Height", 8.0),
+                px("tear", "Tear", 8.0, 1000.0, 100.0),
+            ],
+        ),
+        video(
+            "tv_reception",
+            "TV Reception",
+            GLITCH,
+            vec![
+                px("ghost_offset", "Ghost Offset", 14.0, 2000.0, 200.0),
+                pct("ghost", "Ghost Strength", 30.0),
+                pct("snow", "Snow", 20.0),
+                pct("interference", "Interference", 20.0),
+                seed(),
+            ],
+        ),
+        video(
+            "old_tv",
+            "Old TV",
+            GLITCH,
+            vec![
+                pct("vignette", "Vignette", 50.0),
+                pct("noise", "Noise", 15.0),
+                pct("flicker", "Flicker", 20.0),
+                f("saturation", "Saturation", 60.0, 0.0, 200.0, "%"),
+                seed(),
+            ],
+        ),
         // ---- Time ----
         video("posterize_time", "Posterize Time", TIME, vec![fs("rate", "Frame Rate", 12.0, (0.1, 99.0), (1.0, 60.0), "", 2)]),
         // CFA4's own (not in Premiere's bin): time displacement along one axis of the frame.

@@ -4224,6 +4224,16 @@ export.summary	Low	düşük
 	Clear Legibility Markers	Okunabilirlik İşaretçilerini Temizle
 	Text legibility: no problems found	Metin okunabilirliği: sorun bulunamadı
 	Text legibility: {count} problems marked on the timeline (orange markers)	Metin okunabilirliği: zaman çizelgesinde {count} sorun işaretlendi (turuncu işaretçiler)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Dikey Senkron Kayması
+	Rolls per Second	Saniyedeki Kayma
+	Bar Height	Senkron Çubuğu Yüksekliği
+	Tear	Yırtılma
+	TV Reception	TV Alımı
+	Ghost Offset	Hayalet Kayması
+	Ghost Strength	Hayalet Gücü
+	Interference	Parazit
+	Old TV	Eski TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit Azaltma
 	Bits per Channel	Kanal Başına Bit
