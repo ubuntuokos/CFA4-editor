@@ -189,22 +189,6 @@ pub enum FxOp {
         corner: f32,
         gain: f32,
     },
-    /// Glitch ([`crate::vfx::quick_fx::quick_glitch`]): `base` is the time step's random stream.
-    QuickGlitch {
-        base: u32,
-        bh: u32,
-        prob: f32,
-        maxs: i32,
-        cs: i32,
-        scan: bool,
-    },
-    /// Kaleidoscope ([`crate::vfx::quick_fx::kaleidoscope`]).
-    Kaleidoscope {
-        c: [f32; 2],
-        seg: f32,
-        rot: f32,
-        inv_zoom: f32,
-    },
     /// Oil Paint: a generalized Kuwahara filter (the mean of each sector of a `radius` neighbourhood,
     /// weighted towards the calmest sectors with sharpness `q`; see [`oil_sectors`]) on the
     /// premultiplied image, then the style's canvas texture ([`oil_texture`]) scaled by `texture`.
@@ -303,6 +287,22 @@ pub enum FxOp {
         dx: f32,
         dy: f32,
         blend: f32,
+    },
+    /// Quick Glitch ([`crate::vfx::quick_fx::quick_glitch`]): `base` is the time step's random stream.
+    QuickGlitch {
+        base: u32,
+        bh: u32,
+        prob: f32,
+        maxs: i32,
+        cs: i32,
+        scan: bool,
+    },
+    /// Kaleidoscope Mirror ([`crate::vfx::quick_fx::kaleidoscope`]).
+    Kaleidoscope {
+        c: [f32; 2],
+        seg: f32,
+        rot: f32,
+        inv_zoom: f32,
     },
     /// ASC CDL on display-encoded colour (slope, offset, power, saturation).
     AscCdl {
