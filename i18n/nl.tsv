@@ -6045,3 +6045,9 @@ export.summary	Low	laag
 	Source: {source}	Bron: {source}
 	Credit: {credit}	Naamsvermelding: {credit}
 	Sound Effects	Geluidseffecten
+	No style folder	Geen stijlenmap
+	No style	Geen stijl
+	Open styles…	Stijlen openen…
+	{n} styles loaded.	{n} stijlen geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}

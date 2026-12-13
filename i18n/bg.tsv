@@ -6048,3 +6048,9 @@ export.summary	Low	ниско
 	Source: {source}	Източник: {source}
 	Credit: {credit}	Авторство: {credit}
 	Sound Effects	Звукови ефекти
+	No style folder	Няма папка със стилове
+	No style	Без стил
+	Open styles…	Отваряне на стилове…
+	{n} styles loaded.	Заредени стилове: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отхвърлени стилове: {n} (първият: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}

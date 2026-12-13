@@ -6048,3 +6048,9 @@ export.summary	Low	žema
 	Source: {source}	Šaltinis: {source}
 	Credit: {credit}	Autorystės nuoroda: {credit}
 	Sound Effects	Garso efektai
+	No style folder	Nėra stilių aplanko
+	No style	Be stiliaus
+	Open styles…	Atidaryti stilius…
+	{n} styles loaded.	Įkelta stilių: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Atmesta stilių: {n} (pirmas: {folder}: {message}).
+	Roles: {roles}	Vaidmenys: {roles}

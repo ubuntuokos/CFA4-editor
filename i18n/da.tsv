@@ -6047,3 +6047,9 @@ export.summary	Low	lav
 	Source: {source}	Kilde: {source}
 	Credit: {credit}	Kreditering: {credit}
 	Sound Effects	Lydeffekter
+	No style folder	Ingen stilmappe
+	No style	Ingen stil
+	Open styles…	Åbn stilarter…
+	{n} styles loaded.	{n} stilarter indlæst.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilarter blev afvist (første: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}

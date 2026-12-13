@@ -6045,3 +6045,9 @@ export.summary	Low	thấp
 	Source: {source}	Nguồn: {source}
 	Credit: {credit}	Ghi công: {credit}
 	Sound Effects	Hiệu ứng âm thanh
+	No style folder	Chưa có thư mục kiểu
+	No style	Không có kiểu
+	Open styles…	Mở kiểu…
+	{n} styles loaded.	Đã tải {n} kiểu.
+	{n} styles were refused (first: {folder}: {message}).	Đã từ chối {n} kiểu (đầu tiên: {folder}: {message}).
+	Roles: {roles}	Vai trò: {roles}

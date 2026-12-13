@@ -6046,3 +6046,9 @@ export.summary	Low	düşük
 	Source: {source}	Kaynak: {source}
 	Credit: {credit}	Atıf: {credit}
 	Sound Effects	Ses Efektleri
+	No style folder	Stil klasörü yok
+	No style	Stil yok
+	Open styles…	Stilleri aç…
+	{n} styles loaded.	{n} stil yüklendi.
+	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}

@@ -6028,3 +6028,9 @@
 	Source: {source}	Джерело: {source}
 	Credit: {credit}	Зазначення авторства: {credit}
 	Sound Effects	Звукові ефекти
+	No style folder	Немає теки зі стилями
+	No style	Без стилю
+	Open styles…	Відкрити стилі…
+	{n} styles loaded.	Завантажено стилів: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Відхилено стилів: {n} (перший: {folder}: {message}).
+	Roles: {roles}	Ролі: {roles}

@@ -6045,3 +6045,9 @@ export.summary	Low	низак
 	Source: {source}	Извор: {source}
 	Credit: {credit}	Навођење аутора: {credit}
 	Sound Effects	Звучни ефекти
+	No style folder	Нема фасцикле са стиловима
+	No style	Без стила
+	Open styles…	Отвори стилове…
+	{n} styles loaded.	Учитано стилова: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Одбијено стилова: {n} (први: {folder}: {message}).
+	Roles: {roles}	Улоге: {roles}

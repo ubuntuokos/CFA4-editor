@@ -6045,3 +6045,9 @@
 	Source: {source}	Fonte: {source}
 	Credit: {credit}	Crediti: {credit}
 	Sound Effects	Effetti sonori
+	No style folder	Nessuna cartella di stili
+	No style	Nessuno stile
+	Open styles…	Apri stili…
+	{n} styles loaded.	{n} stili caricati.
+	{n} styles were refused (first: {folder}: {message}).	{n} stili rifiutati (primo: {folder}: {message}).
+	Roles: {roles}	Ruoli: {roles}

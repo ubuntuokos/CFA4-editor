@@ -6047,3 +6047,9 @@ export.summary	Low	χαμηλή
 	Source: {source}	Πηγή: {source}
 	Credit: {credit}	Απόδοση: {credit}
 	Sound Effects	Ηχητικά εφέ
+	No style folder	Δεν υπάρχει φάκελος στυλ
+	No style	Χωρίς στυλ
+	Open styles…	Άνοιγμα στυλ…
+	{n} styles loaded.	Φορτώθηκαν {n} στυλ.
+	{n} styles were refused (first: {folder}: {message}).	Απορρίφθηκαν {n} στυλ (πρώτο: {folder}: {message}).
+	Roles: {roles}	Ρόλοι: {roles}

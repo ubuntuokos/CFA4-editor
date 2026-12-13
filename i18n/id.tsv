@@ -6053,3 +6053,9 @@
 	Source: {source}	Sumber: {source}
 	Credit: {credit}	Kredit: {credit}
 	Sound Effects	Efek Suara
+	No style folder	Tidak ada folder gaya
+	No style	Tanpa gaya
+	Open styles…	Buka gaya…
+	{n} styles loaded.	{n} gaya dimuat.
+	{n} styles were refused (first: {folder}: {message}).	{n} gaya ditolak (pertama: {folder}: {message}).
+	Roles: {roles}	Peran: {roles}

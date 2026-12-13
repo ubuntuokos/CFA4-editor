@@ -6297,3 +6297,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Status: installed and off.	Állapot: telepítve, kikapcsolva.
 	Status: running.	Állapot: fut.
 	I understand the warning above and want to use the runtime.	Megértettem a fenti figyelmeztetést, és használni szeretném a futtatókörnyezetet.
+	No style folder	Nincs stílusmappa
+	No style	Nincs stílus
+	Open styles…	Stílusok megnyitása…
+	{n} styles loaded.	{n} stílus betöltve.
+	{n} styles were refused (first: {folder}: {message}).	{n} stílust elutasított a program (az első: {folder}: {message}).
+	Roles: {roles}	Szerepek: {roles}

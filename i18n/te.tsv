@@ -6049,3 +6049,9 @@ export.summary	Low	తక్కువ
 	Source: {source}	మూలం: {source}
 	Credit: {credit}	క్రెడిట్: {credit}
 	Sound Effects	సౌండ్ ఎఫెక్ట్స్
+	No style folder	శైలుల ఫోల్డర్ లేదు
+	No style	శైలి లేదు
+	Open styles…	శైలులను తెరవండి…
+	{n} styles loaded.	{n} శైలులు లోడ్ అయ్యాయి.
+	{n} styles were refused (first: {folder}: {message}).	{n} శైలులు తిరస్కరించబడ్డాయి (మొదటిది: {folder}: {message}).
+	Roles: {roles}	పాత్రలు: {roles}

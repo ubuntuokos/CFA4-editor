@@ -6028,3 +6028,9 @@
 	Source: {source}	Источник: {source}
 	Credit: {credit}	Указание авторства: {credit}
 	Sound Effects	Звуковые эффекты
+	No style folder	Нет папки со стилями
+	No style	Без стиля
+	Open styles…	Открыть стили…
+	{n} styles loaded.	Загружено стилей: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отклонено стилей: {n} (первый: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}

@@ -6047,3 +6047,9 @@ export.summary	Low	төмен
 	Source: {source}	Көзі: {source}
 	Credit: {credit}	Авторлық көрсету: {credit}
 	Sound Effects	Дыбыстық эффекттер
+	No style folder	Стиль қалтасы жоқ
+	No style	Стильсіз
+	Open styles…	Стильдерді ашу…
+	{n} styles loaded.	{n} стиль жүктелді.
+	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
+	Roles: {roles}	Рөлдер: {roles}

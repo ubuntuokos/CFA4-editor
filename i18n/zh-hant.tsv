@@ -6044,3 +6044,9 @@ export.summary	Low	低
 	Source: {source}	來源：{source}
 	Credit: {credit}	署名：{credit}
 	Sound Effects	音效
+	No style folder	沒有樣式資料夾
+	No style	無樣式
+	Open styles…	開啟樣式…
+	{n} styles loaded.	已載入 {n} 個樣式。
+	{n} styles were refused (first: {folder}: {message}).	已拒絕 {n} 個樣式（第一個：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}

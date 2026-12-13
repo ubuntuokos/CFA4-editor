@@ -6043,3 +6043,9 @@
 	Source: {source}	来源：{source}
 	Credit: {credit}	署名：{credit}
 	Sound Effects	音效
+	No style folder	没有样式文件夹
+	No style	无样式
+	Open styles…	打开样式…
+	{n} styles loaded.	已加载 {n} 个样式。
+	{n} styles were refused (first: {folder}: {message}).	已拒绝 {n} 个样式（第一个：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}

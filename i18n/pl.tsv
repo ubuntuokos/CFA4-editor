@@ -6045,3 +6045,9 @@ export.summary	Low	niska
 	Source: {source}	Źródło: {source}
 	Credit: {credit}	Uznanie autorstwa: {credit}
 	Sound Effects	Efekty dźwiękowe
+	No style folder	Brak folderu stylów
+	No style	Bez stylu
+	Open styles…	Otwórz style…
+	{n} styles loaded.	Wczytano stylów: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odrzucono stylów: {n} (pierwszy: {folder}: {message}).
+	Roles: {roles}	Role: {roles}

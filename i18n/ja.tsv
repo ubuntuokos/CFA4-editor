@@ -6054,3 +6054,9 @@
 	Source: {source}	出典: {source}
 	Credit: {credit}	クレジット: {credit}
 	Sound Effects	サウンドエフェクト
+	No style folder	スタイルフォルダーがありません
+	No style	スタイルなし
+	Open styles…	スタイルを開く…
+	{n} styles loaded.	{n} 件のスタイルを読み込みました。
+	{n} styles were refused (first: {folder}: {message}).	{n} 件のスタイルを拒否しました（最初: {folder}: {message}）。
+	Roles: {roles}	役割: {roles}

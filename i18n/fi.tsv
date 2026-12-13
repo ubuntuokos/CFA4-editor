@@ -6047,3 +6047,9 @@ export.summary	Low	matala
 	Source: {source}	Lähde: {source}
 	Credit: {credit}	Tekijän maininta: {credit}
 	Sound Effects	Äänitehosteet
+	No style folder	Ei tyylikansiota
+	No style	Ei tyyliä
+	Open styles…	Avaa tyylit…
+	{n} styles loaded.	{n} tyyliä ladattu.
+	{n} styles were refused (first: {folder}: {message}).	{n} tyyliä hylättiin (ensimmäinen: {folder}: {message}).
+	Roles: {roles}	Roolit: {roles}

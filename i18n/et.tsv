@@ -6047,3 +6047,9 @@ export.summary	Low	madal
 	Source: {source}	Allikas: {source}
 	Credit: {credit}	Viide autorile: {credit}
 	Sound Effects	Heliefektid
+	No style folder	Stiilikaust puudub
+	No style	Stiil puudub
+	Open styles…	Ava stiilid…
+	{n} styles loaded.	Stiile laaditud: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Stiile lükati tagasi: {n} (esimene: {folder}: {message}).
+	Roles: {roles}	Rollid: {roles}

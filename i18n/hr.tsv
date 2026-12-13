@@ -6047,3 +6047,9 @@ export.summary	Low	niska
 	Source: {source}	Izvor: {source}
 	Credit: {credit}	Navođenje autora: {credit}
 	Sound Effects	Zvučni efekti
+	No style folder	Nema mape sa stilovima
+	No style	Bez stila
+	Open styles…	Otvori stilove…
+	{n} styles loaded.	Učitano stilova: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odbijeno stilova: {n} (prvi: {folder}: {message}).
+	Roles: {roles}	Uloge: {roles}

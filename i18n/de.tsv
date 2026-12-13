@@ -6052,3 +6052,9 @@
 	Source: {source}	Quelle: {source}
 	Credit: {credit}	Namensnennung: {credit}
 	Sound Effects	Soundeffekte
+	No style folder	Kein Stilordner
+	No style	Kein Stil
+	Open styles…	Stile öffnen…
+	{n} styles loaded.	{n} Stile geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} Stile wurden abgelehnt (erster: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
