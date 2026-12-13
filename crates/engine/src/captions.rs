@@ -784,6 +784,7 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
         "name": t.name,
         "format": t.format.label(),
         "language": t.language,
+        "revision": t.revision,
         "enabled": t.enabled,
         "locked": t.locked,
         "syncLock": t.sync_lock,
