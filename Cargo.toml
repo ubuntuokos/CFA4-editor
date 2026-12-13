@@ -33,6 +33,7 @@ cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
 cfa4-bitstream = { path = "crates/bitstream" }
+cfa4-crypt = { path = "crates/crypt" }
 cfa4-isobmff = { path = "crates/isobmff" }
 cfa4-avi = { path = "crates/avi" }
 cfa4-matroska = { path = "crates/matroska" }
@@ -216,6 +217,11 @@ proptest = "1"
 roxmltree = "0.21"
 # D-Cinema decryption (ST 429-6 encrypted triplets, ST 430-1 KDM; #933): RustCrypto, MIT OR Apache-2.0
 aes = "0.9"
+# Password-protected export files (CFA4-NYILT-TITKOSITAS-001, E1): RustCrypto, MIT OR Apache-2.0
+aes-gcm = "0.11"
+argon2 = "0.6"
+zeroize = "1"
+getrandom = "0.4"
 hmac = "0.13"
 sha1 = "0.11"
 sha2 = "0.11"
