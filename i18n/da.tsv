@@ -6060,3 +6060,17 @@ export.summary	Low	lav
 	{n} styles loaded.	{n} stilarter indlæst.
 	{n} styles were refused (first: {folder}: {message}).	{n} stilarter blev afvist (første: {folder}: {message}).
 	Roles: {roles}	Roller: {roles}
+	Stream Copy	Streamkopi
+	Stream Copy failed.	Streamkopiering mislykkedes.
+	Bit-exact	Bitidentisk
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-profil
+	Preserve	Bevar
+	Verify	Kontrollér
+	Copying…	Kopierer…
+	Cancelling…	Annullerer…
+	Guarantee	Garanti
+	Multiplex	Multiplex
+	Service name	Tjenestenavn
+	Service provider	Tjenesteudbyder
+	Timestamps	Tidsstempler

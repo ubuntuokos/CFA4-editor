@@ -6063,3 +6063,17 @@
 	{n} styles loaded.	{n} styles chargés.
 	{n} styles were refused (first: {folder}: {message}).	{n} styles ont été refusés (premier : {folder} : {message}).
 	Roles: {roles}	Rôles : {roles}
+	Stream Copy	Copie de flux
+	Stream Copy failed.	La copie de flux a échoué.
+	Bit-exact	Identique au bit près
+	Compatible	Compatible
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Conserver
+	Verify	Vérifier
+	Copying…	Copie en cours…
+	Cancelling…	Annulation…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Nom du service
+	Service provider	Fournisseur du service
+	Timestamps	Horodatages

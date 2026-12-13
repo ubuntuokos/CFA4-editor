@@ -6065,3 +6065,17 @@
 	{n} styles loaded.	{n} Stile geladen.
 	{n} styles were refused (first: {folder}: {message}).	{n} Stile wurden abgelehnt (erster: {folder}: {message}).
 	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Stream-Kopie
+	Stream Copy failed.	Stream-Kopie fehlgeschlagen.
+	Bit-exact	Bitgenau
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-Profil
+	Preserve	Beibehalten
+	Verify	Prüfen
+	Copying…	Kopieren…
+	Cancelling…	Wird abgebrochen…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Dienstname
+	Service provider	Dienstanbieter
+	Timestamps	Zeitstempel

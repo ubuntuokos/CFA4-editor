@@ -6310,3 +6310,17 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{n} styles loaded.	{n} stílus betöltve.
 	{n} styles were refused (first: {folder}: {message}).	{n} stílust elutasított a program (az első: {folder}: {message}).
 	Roles: {roles}	Szerepek: {roles}
+	Stream Copy	Stream másolása
+	Stream Copy failed.	A stream másolása nem sikerült.
+	Bit-exact	Bitazonos
+	Compatible	Kompatibilis
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Megtartás
+	Verify	Ellenőrzés
+	Copying…	Másolás…
+	Cancelling…	Megszakítás…
+	Guarantee	Garancia
+	Multiplex	Multiplex
+	Service name	Szolgáltatás neve
+	Service provider	Szolgáltató
+	Timestamps	Időbélyegek

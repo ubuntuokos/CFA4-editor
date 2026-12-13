@@ -6058,3 +6058,17 @@ export.summary	Low	laag
 	{n} styles loaded.	{n} stijlen geladen.
 	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
 	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Streamkopie
+	Stream Copy failed.	Streamkopie mislukt.
+	Bit-exact	Bitgetrouw
+	Compatible	Compatibel
+	MPEG-TS profile	MPEG-TS-profiel
+	Preserve	Behouden
+	Verify	Controleren
+	Copying…	Kopiëren…
+	Cancelling…	Annuleren…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Servicenaam
+	Service provider	Serviceprovider
+	Timestamps	Tijdstempels

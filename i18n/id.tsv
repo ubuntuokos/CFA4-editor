@@ -6066,3 +6066,17 @@
 	{n} styles loaded.	{n} gaya dimuat.
 	{n} styles were refused (first: {folder}: {message}).	{n} gaya ditolak (pertama: {folder}: {message}).
 	Roles: {roles}	Peran: {roles}
+	Stream Copy	Salin aliran
+	Stream Copy failed.	Penyalinan aliran gagal.
+	Bit-exact	Identik bit demi bit
+	Compatible	Kompatibel
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Pertahankan
+	Verify	Verifikasi
+	Copying…	Menyalin…
+	Cancelling…	Membatalkan…
+	Guarantee	Jaminan
+	Multiplex	Multipleks
+	Service name	Nama layanan
+	Service provider	Penyedia layanan
+	Timestamps	Stempel waktu

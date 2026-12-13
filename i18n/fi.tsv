@@ -6060,3 +6060,17 @@ export.summary	Low	matala
 	{n} styles loaded.	{n} tyyliä ladattu.
 	{n} styles were refused (first: {folder}: {message}).	{n} tyyliä hylättiin (ensimmäinen: {folder}: {message}).
 	Roles: {roles}	Roolit: {roles}
+	Stream Copy	Virran kopiointi
+	Stream Copy failed.	Virran kopiointi epäonnistui.
+	Bit-exact	Bittitarkka
+	Compatible	Yhteensopiva
+	MPEG-TS profile	MPEG-TS-profiili
+	Preserve	Säilytä
+	Verify	Tarkista
+	Copying…	Kopioidaan…
+	Cancelling…	Perutaan…
+	Guarantee	Takuu
+	Multiplex	Multipleksi
+	Service name	Palvelun nimi
+	Service provider	Palvelun tarjoaja
+	Timestamps	Aikaleimat

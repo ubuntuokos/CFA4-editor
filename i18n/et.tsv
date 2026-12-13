@@ -6060,3 +6060,17 @@ export.summary	Low	madal
 	{n} styles loaded.	Stiile laaditud: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Stiile lükati tagasi: {n} (esimene: {folder}: {message}).
 	Roles: {roles}	Rollid: {roles}
+	Stream Copy	Voo kopeerimine
+	Stream Copy failed.	Voo kopeerimine ebaõnnestus.
+	Bit-exact	Bititäpne
+	Compatible	Ühilduv
+	MPEG-TS profile	MPEG-TS-profiil
+	Preserve	Säilita
+	Verify	Kontrolli
+	Copying…	Kopeerimine…
+	Cancelling…	Tühistamine…
+	Guarantee	Garantii
+	Multiplex	Multipleks
+	Service name	Teenuse nimi
+	Service provider	Teenuse pakkuja
+	Timestamps	Ajatemplid

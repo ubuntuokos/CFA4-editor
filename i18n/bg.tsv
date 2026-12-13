@@ -6061,3 +6061,17 @@ export.summary	Low	ниско
 	{n} styles loaded.	Заредени стилове: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Отхвърлени стилове: {n} (първият: {folder}: {message}).
 	Roles: {roles}	Роли: {roles}
+	Stream Copy	Копиране на потока
+	Stream Copy failed.	Копирането на потока не успя.
+	Bit-exact	Битово идентично
+	Compatible	Съвместимо
+	MPEG-TS profile	MPEG-TS профил
+	Preserve	Запазване
+	Verify	Проверка
+	Copying…	Копиране…
+	Cancelling…	Отмяна…
+	Guarantee	Гаранция
+	Multiplex	Мултиплекс
+	Service name	Име на услугата
+	Service provider	Доставчик на услугата
+	Timestamps	Времеви отпечатъци

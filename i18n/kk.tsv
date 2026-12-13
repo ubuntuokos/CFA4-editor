@@ -6060,3 +6060,17 @@ export.summary	Low	төмен
 	{n} styles loaded.	{n} стиль жүктелді.
 	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
 	Roles: {roles}	Рөлдер: {roles}
+	Stream Copy	Ағынды көшіру
+	Stream Copy failed.	Ағынды көшіру сәтсіз аяқталды.
+	Bit-exact	Биттік дәл
+	Compatible	Үйлесімді
+	MPEG-TS profile	MPEG-TS профилі
+	Preserve	Сақтау
+	Verify	Тексеру
+	Copying…	Көшіру…
+	Cancelling…	Бас тарту…
+	Guarantee	Кепілдік
+	Multiplex	Мультиплекс
+	Service name	Қызмет атауы
+	Service provider	Қызмет жеткізушісі
+	Timestamps	Уақыт белгілері

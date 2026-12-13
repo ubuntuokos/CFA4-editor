@@ -6059,3 +6059,17 @@ export.summary	Low	düşük
 	{n} styles loaded.	{n} stil yüklendi.
 	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
 	Roles: {roles}	Roller: {roles}
+	Stream Copy	Akış kopyalama
+	Stream Copy failed.	Akış kopyalama başarısız oldu.
+	Bit-exact	Bit düzeyinde aynı
+	Compatible	Uyumlu
+	MPEG-TS profile	MPEG-TS profili
+	Preserve	Koru
+	Verify	Doğrula
+	Copying…	Kopyalanıyor…
+	Cancelling…	İptal ediliyor…
+	Guarantee	Garanti
+	Multiplex	Çoklama
+	Service name	Hizmet adı
+	Service provider	Hizmet sağlayıcı
+	Timestamps	Zaman damgaları

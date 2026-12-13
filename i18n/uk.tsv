@@ -6041,3 +6041,17 @@
 	{n} styles loaded.	Завантажено стилів: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Відхилено стилів: {n} (перший: {folder}: {message}).
 	Roles: {roles}	Ролі: {roles}
+	Stream Copy	Копіювання потоку
+	Stream Copy failed.	Не вдалося скопіювати потік.
+	Bit-exact	Побітово точно
+	Compatible	Сумісно
+	MPEG-TS profile	Профіль MPEG-TS
+	Preserve	Зберегти
+	Verify	Перевірити
+	Copying…	Копіювання…
+	Cancelling…	Скасування…
+	Guarantee	Гарантія
+	Multiplex	Мультиплекс
+	Service name	Назва служби
+	Service provider	Постачальник служби
+	Timestamps	Мітки часу

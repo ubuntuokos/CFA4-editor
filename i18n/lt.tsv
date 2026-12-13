@@ -6061,3 +6061,17 @@ export.summary	Low	žema
 	{n} styles loaded.	Įkelta stilių: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Atmesta stilių: {n} (pirmas: {folder}: {message}).
 	Roles: {roles}	Vaidmenys: {roles}
+	Stream Copy	Srauto kopijavimas
+	Stream Copy failed.	Srauto kopijavimas nepavyko.
+	Bit-exact	Bitas į bitą
+	Compatible	Suderinama
+	MPEG-TS profile	MPEG-TS profilis
+	Preserve	Išsaugoti
+	Verify	Patikrinti
+	Copying…	Kopijuojama…
+	Cancelling…	Atšaukiama…
+	Guarantee	Garantija
+	Multiplex	Multipleksas
+	Service name	Paslaugos pavadinimas
+	Service provider	Paslaugos teikėjas
+	Timestamps	Laiko žymos

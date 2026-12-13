@@ -6058,3 +6058,17 @@ export.summary	Low	nízká
 	{n} styles loaded.	Načteno stylů: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Odmítnuto stylů: {n} (první: {folder}: {message}).
 	Roles: {roles}	Role: {roles}
+	Stream Copy	Kopie streamu
+	Stream Copy failed.	Kopie streamu se nezdařila.
+	Bit-exact	Bitově shodné
+	Compatible	Kompatibilní
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Zachovat
+	Verify	Ověřit
+	Copying…	Kopírování…
+	Cancelling…	Rušení…
+	Guarantee	Záruka
+	Multiplex	Multiplex
+	Service name	Název služby
+	Service provider	Poskytovatel služby
+	Timestamps	Časové značky

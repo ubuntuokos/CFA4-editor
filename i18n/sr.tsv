@@ -6058,3 +6058,17 @@ export.summary	Low	низак
 	{n} styles loaded.	Учитано стилова: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Одбијено стилова: {n} (први: {folder}: {message}).
 	Roles: {roles}	Улоге: {roles}
+	Stream Copy	Копирање тока
+	Stream Copy failed.	Копирање тока није успело.
+	Bit-exact	Битно идентично
+	Compatible	Компатибилно
+	MPEG-TS profile	MPEG-TS профил
+	Preserve	Задржи
+	Verify	Провери
+	Copying…	Копирање…
+	Cancelling…	Отказивање…
+	Guarantee	Гаранција
+	Multiplex	Мултиплекс
+	Service name	Назив услуге
+	Service provider	Пружалац услуге
+	Timestamps	Временске ознаке

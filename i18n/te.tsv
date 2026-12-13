@@ -6062,3 +6062,17 @@ export.summary	Low	తక్కువ
 	{n} styles loaded.	{n} శైలులు లోడ్ అయ్యాయి.
 	{n} styles were refused (first: {folder}: {message}).	{n} శైలులు తిరస్కరించబడ్డాయి (మొదటిది: {folder}: {message}).
 	Roles: {roles}	పాత్రలు: {roles}
+	Stream Copy	స్ట్రీమ్ కాపీ
+	Stream Copy failed.	స్ట్రీమ్ కాపీ విఫలమైంది.
+	Bit-exact	బిట్-ఖచ్చితమైన
+	Compatible	అనుకూలమైన
+	MPEG-TS profile	MPEG-TS ప్రొఫైల్
+	Preserve	నిలుపు
+	Verify	ధృవీకరించు
+	Copying…	కాపీ చేస్తోంది…
+	Cancelling…	రద్దు చేస్తోంది…
+	Guarantee	హామీ
+	Multiplex	మల్టీప్లెక్స్
+	Service name	సేవ పేరు
+	Service provider	సేవ ప్రదాత
+	Timestamps	టైమ్‌స్టాంపులు

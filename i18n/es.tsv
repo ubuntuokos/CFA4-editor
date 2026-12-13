@@ -6065,3 +6065,17 @@
 	{n} styles loaded.	{n} estilos cargados.
 	{n} styles were refused (first: {folder}: {message}).	Se rechazaron {n} estilos (primero: {folder}: {message}).
 	Roles: {roles}	Funciones: {roles}
+	Stream Copy	Copia de flujo
+	Stream Copy failed.	La copia de flujo falló.
+	Bit-exact	Idéntico bit a bit
+	Compatible	Compatible
+	MPEG-TS profile	Perfil MPEG-TS
+	Preserve	Conservar
+	Verify	Verificar
+	Copying…	Copiando…
+	Cancelling…	Cancelando…
+	Guarantee	Garantía
+	Multiplex	Multiplexado
+	Service name	Nombre del servicio
+	Service provider	Proveedor del servicio
+	Timestamps	Marcas de tiempo

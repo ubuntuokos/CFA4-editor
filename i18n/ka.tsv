@@ -6061,3 +6061,17 @@ export.summary	Low	დაბალი
 	{n} styles loaded.	ჩაიტვირთა {n} სტილი.
 	{n} styles were refused (first: {folder}: {message}).	უარყოფილია {n} სტილი (პირველი: {folder}: {message}).
 	Roles: {roles}	როლები: {roles}
+	Stream Copy	ნაკადის კოპირება
+	Stream Copy failed.	ნაკადის კოპირება ვერ მოხერხდა.
+	Bit-exact	ბიტ-იდენტური
+	Compatible	თავსებადი
+	MPEG-TS profile	MPEG-TS პროფილი
+	Preserve	შენარჩუნება
+	Verify	შემოწმება
+	Copying…	კოპირება…
+	Cancelling…	გაუქმება…
+	Guarantee	გარანტია
+	Multiplex	მულტიპლექსი
+	Service name	სერვისის სახელი
+	Service provider	სერვისის პროვაიდერი
+	Timestamps	დროის ნიშნულები

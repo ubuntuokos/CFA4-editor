@@ -6058,3 +6058,17 @@ export.summary	Low	thấp
 	{n} styles loaded.	Đã tải {n} kiểu.
 	{n} styles were refused (first: {folder}: {message}).	Đã từ chối {n} kiểu (đầu tiên: {folder}: {message}).
 	Roles: {roles}	Vai trò: {roles}
+	Stream Copy	Sao chép luồng
+	Stream Copy failed.	Sao chép luồng không thành công.
+	Bit-exact	Giống hệt từng bit
+	Compatible	Tương thích
+	MPEG-TS profile	Hồ sơ MPEG-TS
+	Preserve	Giữ nguyên
+	Verify	Xác minh
+	Copying…	Đang sao chép…
+	Cancelling…	Đang hủy…
+	Guarantee	Bảo đảm
+	Multiplex	Ghép kênh
+	Service name	Tên dịch vụ
+	Service provider	Nhà cung cấp dịch vụ
+	Timestamps	Dấu thời gian

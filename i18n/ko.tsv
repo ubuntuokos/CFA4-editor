@@ -6052,3 +6052,17 @@
 	{n} styles loaded.	스타일 {n}개를 불러왔습니다.
 	{n} styles were refused (first: {folder}: {message}).	스타일 {n}개가 거부되었습니다(첫 번째: {folder}: {message}).
 	Roles: {roles}	역할: {roles}
+	Stream Copy	스트림 복사
+	Stream Copy failed.	스트림 복사에 실패했습니다.
+	Bit-exact	비트 단위 동일
+	Compatible	호환
+	MPEG-TS profile	MPEG-TS 프로필
+	Preserve	유지
+	Verify	확인
+	Copying…	복사 중…
+	Cancelling…	취소 중…
+	Guarantee	보장
+	Multiplex	멀티플렉스
+	Service name	서비스 이름
+	Service provider	서비스 제공자
+	Timestamps	타임스탬프

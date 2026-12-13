@@ -6061,3 +6061,17 @@ export.summary	Low	nizka
 	{n} styles loaded.	Naloženih slogov: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Zavrnjenih slogov: {n} (prvi: {folder}: {message}).
 	Roles: {roles}	Vloge: {roles}
+	Stream Copy	Kopiranje toka
+	Stream Copy failed.	Kopiranje toka ni uspelo.
+	Bit-exact	Bitno enako
+	Compatible	Združljivo
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Ohrani
+	Verify	Preveri
+	Copying…	Kopiranje…
+	Cancelling…	Preklicevanje…
+	Guarantee	Jamstvo
+	Multiplex	Multipleks
+	Service name	Ime storitve
+	Service provider	Ponudnik storitve
+	Timestamps	Časovne oznake

@@ -6041,3 +6041,17 @@
 	{n} styles loaded.	Загружено стилей: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Отклонено стилей: {n} (первый: {folder}: {message}).
 	Roles: {roles}	Роли: {roles}
+	Stream Copy	Копирование потока
+	Stream Copy failed.	Не удалось скопировать поток.
+	Bit-exact	Побитово точно
+	Compatible	Совместимо
+	MPEG-TS profile	Профиль MPEG-TS
+	Preserve	Сохранить
+	Verify	Проверить
+	Copying…	Копирование…
+	Cancelling…	Отмена…
+	Guarantee	Гарантия
+	Multiplex	Мультиплекс
+	Service name	Название службы
+	Service provider	Поставщик службы
+	Timestamps	Метки времени

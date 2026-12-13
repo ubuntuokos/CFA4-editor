@@ -6067,3 +6067,17 @@
 	{n} styles loaded.	{n} 件のスタイルを読み込みました。
 	{n} styles were refused (first: {folder}: {message}).	{n} 件のスタイルを拒否しました（最初: {folder}: {message}）。
 	Roles: {roles}	役割: {roles}
+	Stream Copy	ストリームコピー
+	Stream Copy failed.	ストリームコピーに失敗しました。
+	Bit-exact	ビット単位で同一
+	Compatible	互換
+	MPEG-TS profile	MPEG-TS プロファイル
+	Preserve	保持
+	Verify	検証
+	Copying…	コピー中…
+	Cancelling…	キャンセル中…
+	Guarantee	保証
+	Multiplex	多重化
+	Service name	サービス名
+	Service provider	サービスプロバイダー
+	Timestamps	タイムスタンプ

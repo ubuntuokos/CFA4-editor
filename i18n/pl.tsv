@@ -6058,3 +6058,17 @@ export.summary	Low	niska
 	{n} styles loaded.	Wczytano stylów: {n}.
 	{n} styles were refused (first: {folder}: {message}).	Odrzucono stylów: {n} (pierwszy: {folder}: {message}).
 	Roles: {roles}	Role: {roles}
+	Stream Copy	Kopia strumienia
+	Stream Copy failed.	Kopiowanie strumienia nie powiodło się.
+	Bit-exact	Bit w bit
+	Compatible	Zgodne
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Zachowaj
+	Verify	Zweryfikuj
+	Copying…	Kopiowanie…
+	Cancelling…	Anulowanie…
+	Guarantee	Gwarancja
+	Multiplex	Multipleks
+	Service name	Nazwa usługi
+	Service provider	Dostawca usługi
+	Timestamps	Znaczniki czasu

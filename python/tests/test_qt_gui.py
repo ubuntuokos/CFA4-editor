@@ -5705,7 +5705,7 @@ def test_tools_menu_groups_video_audio_and_publication_tools(app, fake_engine: P
         video, audio, publication = subs
         video.aboutToShow.emit()
         ids = {a.objectName(): a for a in video.actions() if not a.isSeparator() and a.menu() is None}
-        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.showGopMarks"]
+        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.streamCopy", "tools.video.showGopMarks"]
         # the Publish submenu (DCP-o-matic, plan CFA4-DCPOMATIC-001 phase 4) follows the GOP toggle
         assert [a.menu().objectName() for a in video.actions() if a.menu()] == ["menu.Tools.Video.Publish"]
         assert not ids["tools.video.smartCut"].isEnabled()  # no clip in the Source monitor
