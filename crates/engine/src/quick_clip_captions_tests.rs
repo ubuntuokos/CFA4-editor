@@ -39,8 +39,24 @@ fn setup(aspect: Option<&str>, words: bool) -> Session {
     s
 }
 
+/// The project as JSON without the caption-track `revision` counters: undo raises a revision on
+/// purpose (caption_revision.rs), so it is not part of "undo restores the state".
 fn project_json(s: &Session) -> Value {
-    serde_json::to_value(&s.project).unwrap()
+    fn strip(v: &mut Value) {
+        match v {
+            Value::Object(m) => {
+                if m.contains_key("captions") {
+                    m.remove("revision");
+                }
+                m.values_mut().for_each(strip);
+            }
+            Value::Array(a) => a.iter_mut().for_each(strip),
+            _ => {}
+        }
+    }
+    let mut v = serde_json::to_value(&s.project).unwrap();
+    strip(&mut v);
+    v
 }
 
 fn state(s: &mut Session) -> Value {
