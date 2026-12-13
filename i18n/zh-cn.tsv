@@ -4251,6 +4251,17 @@
 	Tiles	分块数
 	Band Direction	条带方向
 	Jitter Direction	抖动方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	画面跳动
+	Jumps per Second	每秒跳动次数
+	Wave Jitter	波形抖动
+	Line Block	行块
+	Band Height	条带高度
+	Analog Noise	模拟噪声
+	Digital Stripe	数字条纹
+	Density	密度
+	Stripe Height	条纹高度
+	Color Intensity	颜色强度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色调
 	Dither	抖动
@@ -5214,6 +5225,8 @@
 	DVD menu	DVD 菜单
 	Menu title	菜单标题
 	Chapter menu	章节菜单
+	DVD subtitles	DVD 字幕
+	Subtitle language (en)	字幕语言 (en)
 	System	系统
 	Locations	位置
 	External Programs	外部程序
@@ -5966,3 +5979,5 @@
 	Import External File	导入外部文件
 	Import External File…	导入外部文件…
 	Show origins	显示来源
+	HLS ABR ladder	HLS ABR 阶梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 阶梯：H.264，1080p、720p、480p 和 360p（6、3、1.5 和 0.8 Mbps），AAC 160 kbps，6 秒分段；高于序列分辨率的档位将被省略

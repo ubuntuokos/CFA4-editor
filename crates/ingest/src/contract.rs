@@ -85,3 +85,22 @@ impl ExtentView {
         }
     }
 }
+
+/// The extent as one writer (the recorder) and many readers (the editor) share it. Cloning shares
+/// the same boundary. A poisoned lock is not fatal: the value is still a valid boundary.
+#[derive(Clone, Debug, Default)]
+pub struct SharedExtent(std::sync::Arc<std::sync::Mutex<ExtentView>>);
+
+impl SharedExtent {
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// The boundary now.
+    pub fn view(&self) -> ExtentView {
+        *self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+    /// Advance the durable boundary (monotonic: a smaller value is ignored).
+    pub fn publish(&self, available: Tick, frames: u64) {
+        self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner).advance(available, frames);
+    }
+}

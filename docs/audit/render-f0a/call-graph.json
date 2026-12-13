@@ -1852,6 +1852,13 @@
   },
   {
    "class": "job",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "ff_args.rs",
+   "name": "FfJob"
+  },
+  {
+   "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
    "module": "autosave.rs",
@@ -4317,6 +4324,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "dash_out.rs",
+   "name": "DashText"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "dcp_iab.rs",
    "name": "DcpImmersive"
@@ -4374,6 +4388,13 @@
    "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "hls_vtt.rs",
+   "name": "SubtitleTrack"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "EncodedPacket"
   },
@@ -4411,6 +4432,13 @@
    "kind": "enum",
    "module": "lib.rs",
    "name": "H264Pass"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "HlsRung"
   },
   {
    "class": "other",
@@ -8207,6 +8235,21 @@
    "to": "cfa4-gstreamer"
   },
   {
+   "from": "cfa4-cli/ff_args.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/ff_cmd.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/ff_cmd.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-cli/main.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -8310,6 +8353,11 @@
    "from": "cfa4-cli/main.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/media_ops.rs",
+   "item": "MIN_VERSION",
+   "to": "cfa4-ffmpeg"
   },
   {
    "from": "cfa4-cli/probe.rs",
@@ -10053,6 +10101,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "HlsRung",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "IMF_CONTENT_KINDS",
    "to": "cfa4-export"
   },
@@ -10123,6 +10176,11 @@
   },
   {
    "from": "cfa4-engine/export_tools.rs",
+   "item": "default_hls_ladder",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
    "item": "export",
    "to": "cfa4-export"
   },
@@ -10139,6 +10197,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "hardware_caps",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "hls_rung_kbps",
    "to": "cfa4-export"
   },
   {
@@ -12997,8 +13060,43 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "Caption",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/dvd_subtitle.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/hls_out.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_out.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_out.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_vtt.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/hls_vtt.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -13015,6 +13113,11 @@
    "from": "cfa4-export/job.rs",
    "item": "pending",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-export/job.rs",
+   "item": "CaptionFormat",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-export/job.rs",

@@ -4247,6 +4247,17 @@
 	Tiles	타일 수
 	Band Direction	띠 방향
 	Jitter Direction	지터 방향
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	화면 점프
+	Jumps per Second	초당 점프 수
+	Wave Jitter	물결 지터
+	Line Block	라인 블록
+	Band Height	띠 높이
+	Analog Noise	아날로그 노이즈
+	Digital Stripe	디지털 줄무늬
+	Density	밀도
+	Stripe Height	줄무늬 높이
+	Color Intensity	색상 강도
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	하프톤
 	Dither	디더
@@ -5210,6 +5221,8 @@
 	DVD menu	DVD 메뉴
 	Menu title	메뉴 제목
 	Chapter menu	챕터 메뉴
+	DVD subtitles	DVD 자막
+	Subtitle language (en)	자막 언어 (en)
 	System	시스템
 	Locations	위치
 	External Programs	외부 프로그램
@@ -5962,3 +5975,5 @@
 	Import External File	외부 파일 가져오기
 	Import External File…	외부 파일 가져오기…
 	Show origins	출처 표시
+	HLS ABR ladder	HLS ABR 래더
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 래더: H.264 1080p, 720p, 480p, 360p(6, 3, 1.5, 0.8 Mbps), AAC 160 kbps, 6초 세그먼트. 시퀀스보다 높은 해상도는 제외됩니다

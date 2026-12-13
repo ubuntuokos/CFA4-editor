@@ -4253,6 +4253,17 @@ export.summary	Low	nízká
 	Tiles	Dlaždice
 	Band Direction	Směr pruhů
 	Jitter Direction	Směr chvění
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok obrazu
+	Jumps per Second	Skoky za sekundu
+	Wave Jitter	Vlnové chvění
+	Line Block	Blokové řádky
+	Band Height	Výška pásu
+	Analog Noise	Analogový šum
+	Digital Stripe	Digitální proužek
+	Density	Hustota
+	Stripe Height	Výška proužku
+	Color Intensity	Intenzita barvy
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Polotón
 	Dither	Rozptyl
@@ -5216,6 +5227,8 @@ export.summary	Low	nízká
 	DVD menu	DVD menu
 	Menu title	Název menu
 	Chapter menu	Menu kapitol
+	DVD subtitles	Titulky DVD
+	Subtitle language (en)	Jazyk titulků (en)
 	System	Systém
 	Locations	Umístění
 	External Programs	Externí programy
@@ -5968,3 +5981,5 @@ export.summary	Low	nízká
 	Import External File	Importovat externí soubor
 	Import External File…	Importovat externí soubor…
 	Show origins	Zobrazit původ
+	HLS ABR ladder	HLS ABR žebříček
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Žebříček HTTP Live Streaming: H.264 ve 1080p, 720p, 480p a 360p (6, 3, 1,5 a 0,8 Mbps), AAC 160 kbps, 6sekundové segmenty; varianty vyšší než sekvence se vynechají

@@ -33,6 +33,9 @@ macro_rules! out {
 mod args;
 mod binaural;
 mod codecs_cmd;
+mod ff_args;
+mod ff_cmd;
+mod media_ops;
 mod probe;
 mod qc;
 mod serve;
@@ -100,7 +103,7 @@ SUBCOMMANDS
   import <file>...              import media into the project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
-         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--queue] [--allow-offline]
+         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N] [--queue] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -109,7 +112,10 @@ SUBCOMMANDS
                                 preset; --scale renders at a fraction of the frame size (0.5 =
                                 half); --quality 0-100 for the formats that take one; --no-audio
                                 leaves the sound out; --dash also writes a DASH manifest (.mpd)
-                                next to an HLS export; --queue adds to the export queue and runs it
+                                next to an HLS export; --hls-ladder writes several picture renditions
+                                (auto: 1080p, 720p, 480p, 360p, or a list of heights; taller ones than the
+                                sequence are left out); --segment-seconds N sets the HLS segment
+                                length in seconds (1-30, default 6); --queue adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
@@ -128,6 +134,13 @@ SUBCOMMANDS
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
+  media-ops list | doctor | plan '<request>' | run '<request>'
+                                the allow-listed ffmpeg-skill operations (probe, check, scenes,
+                                cropdetect, look, loudness, cut, silence, export), run as a
+                                separate process with CFA4's FFmpeg (CFA4-FFMPEG-SKILL-PLAN-001):
+                                `list` the operations, `doctor` what is installed, `plan` checks a
+                                request and prints the process it would start (exit 2: rejected);
+                                `run` is not available before phase F2
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
@@ -152,7 +165,9 @@ SUBCOMMANDS
   surfaces --adapter mirabox-family
                                 control surface adapter child (AJAZZ / MiraBox decks): JSON
                                 lines on stdin/stdout, started by its supervisor; --probe lists
-                                the family's HID devices (vid, pid, usage, path) and exits
+                                the family's HID devices (vid, pid, usage, path) and exits;
+                                --udev-rules [--catalog DIR] prints the udev rule file generated
+                                from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
   help                          this text
   --version                     print the version
 
@@ -457,8 +472,19 @@ async fn main() {
 /// child process its supervisor starts, speaking `cfa4-surface-adapter` JSON lines on stdin /
 /// stdout; `--probe` lists the family's HID devices without opening them.
 async fn surfaces(a: &Args) {
-    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact"]) {
+    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact", "--udev-rules", "--catalog"]) {
         usage(format!("unknown surfaces option `{opt}`"));
+    }
+    if a.flag("--udev-rules") {
+        // AC-12: the udev rule file, generated from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
+        let dir = a
+            .opt("--catalog")
+            .map_or_else(|| std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/surface-catalog/catalog")), std::path::PathBuf::from);
+        match cfa4_surface_catalog::catalog::Catalog::load_dir(&dir) {
+            Ok(catalog) => out!("{}", cfa4_surface_catalog::udev::udev_rules(&catalog, &[cfa4_surface_adapters::MIRABOX_FAMILY])),
+            Err(e) => fail(e),
+        }
+        return;
     }
     let adapter = a.opt("--adapter").unwrap_or_else(|| usage("surfaces --adapter mirabox-family [--probe]"));
     if adapter != cfa4_surface_adapters::MIRABOX_FAMILY {
@@ -489,6 +515,11 @@ async fn cli() {
     // `--version` anywhere and `-V` as the subcommand, also after global options (`--demo --version`, #710).
     if a.wants_version() {
         outln!("CFA4 CLI {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
+    // allow-listed ffmpeg-skill operations: a separate process, loads nothing of the media stack
+    if a.pos(0) == Some("media-ops") {
+        media_ops::run(&a);
         return;
     }
     // a control surface adapter child process: it loads nothing of the media stack
@@ -693,6 +724,15 @@ async fn cli() {
             }
             b.finish(&a).await;
         }
+        "ff" => {
+            // ffmpeg-style options are single-dash, so they arrive as positionals after `ff`
+            let rest: Vec<String> = a.positionals.iter().skip(1).cloned().collect();
+            let job = ff_args::parse(&rest).unwrap_or_else(|e| usage(format!("ff: {e}")));
+            if !a.flag("--dry-run") {
+                fail("ff: running is not available yet (FF-2); use --dry-run to see the engine calls");
+            }
+            print(&a, &ff_cmd::plan(&job));
+        }
         "export" => {
             if a.flag("--list-presets") {
                 let mut b = Backend::open(&a);
@@ -734,6 +774,22 @@ async fn cli() {
             }
             if a.flag("--dash") {
                 p["dashManifest"] = json!(true);
+            }
+            if let Some(v) = a.opt("--hls-ladder") {
+                // auto | 1080,720,480
+                p["hlsLadder"] = if v == "auto" {
+                    json!("auto")
+                } else {
+                    let heights: Vec<u32> = v
+                        .split(',')
+                        .map(|h| h.trim().parse().unwrap_or_else(|_| usage(format!("--hls-ladder: auto or heights like 1080,720,480, not {v:?}"))))
+                        .collect();
+                    json!(heights)
+                };
+            }
+            if let Some(v) = a.opt("--segment-seconds") {
+                let n: u32 = v.parse().unwrap_or_else(|_| usage(format!("--segment-seconds: whole seconds, 1 to 30, not {v:?}")));
+                p["hlsSegmentSeconds"] = json!(n);
             }
             if let Some(v) = a.opt("--gpu-rendering") {
                 p["gpuRendering"] = json!(v); // off | auto (validated by the export command)

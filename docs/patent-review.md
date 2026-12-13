@@ -37,7 +37,7 @@ szabadalommal védett formátumot.
 | H.265 / HEVC (Main, Main 10, RExt 4:2:2 / 4:4:4, 12 bit) | dekódolás | `crates/hevc`; `crates/platform` (VA-API, NVDEC); FFmpeg-háttér | alap | függőben | | |
 | H.265 / HEVC | kódolás | `crates/hevc` (szoftveres, Main / Main 10); `crates/platform` (NVENC); x265 (FFmpeg-háttér) | alap; x265: kiegészítő | függőben | | |
 | LCEVC (MPEG-5 Part 2, ISO/IEC 23094-2) | dekódolás (H.264 / HEVC T.35 SEI); felismerés (MP4 `lvc1`, TS 0x36) | `crates/lcevc` (az LCEVCdec 4.3.1 portja; a BSD-3-Clause-Clear licenc kifejezetten nem ad szabadalmi jogot) | alap | függőben | | |
-| MPEG-5 EVC Baseline (ISO/IEC 23094-1) | dekódolás | `crates/evc` (a xevd portja) | alap | függőben | | |
+| MPEG-5 EVC Baseline és Main (ISO/IEC 23094-1; a Main-ből csak a magas szintű szintaxis, RPL, cm_init, adcc, iqt – a Main további eszközei, pl. BTT, ATS, affin, ALF, DRA, még nincsenek) | dekódolás | `crates/evc` (a xevd portja; a Main eszközök a Baseline-tól eltérő szabadalmi helyzetűek lehetnek, a Main nyitott eszközei külön átvizsgálandók) | alap | függőben | | |
 | DTS-UHD (ACE, XLL, objektumhang; ETSI TS 103 491) | felismerés és átengedés | `crates/isobmff`, `crates/mpegts`, `crates/smart-edit` | alap | függőben | | |
 | AVS1-P2 Jizhun (GB/T 20090.2) | dekódolás | `crates/cavs` (az FFmpeg portja) | alap | függőben | | |
 | AVS2-P2 Main / Main 10 (IEEE 1857.4, GB/T 33475.2) | dekódolás | `crates/avs2` (a davs2 1.7 portja; a GPL-2.0-or-later licenc kifejezett szabadalmi engedélyt nem ad) | alap | függőben | | |

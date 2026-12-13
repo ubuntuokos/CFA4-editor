@@ -120,13 +120,13 @@ fn profile_files_are_read_with_a_size_limit() {
 #[test]
 fn auxiliary_data_rule_is_optional_from_the_next_versions() {
     use cfa4_dcp_validate::rules::AUX_DATA;
-    for (id, old, new, added) in [("smpte-cinema", 3, 4, 1), ("delivery-preflight", 3, 4, 1), ("rdd52-bv21", 1, 3, 2)] {
+    for (id, old, new, added) in [("smpte-cinema", 3, 4, 1), ("delivery-preflight", 3, 4, 1), ("rdd52-bv21", 1, 4, 3)] {
         let before = Profile::builtin_version(id, old).unwrap();
         let after = Profile::builtin(id).unwrap();
         assert_eq!(after.version, new, "{id}");
         assert!(!before.contains(AUX_DATA) && after.contains(AUX_DATA), "{id}");
         assert!(after.rules.iter().any(|r| r.rule == AUX_DATA && !r.required), "{id}");
-        // rdd52-bv21 also got DCP.RDD52.009 with version 3 (ISDCF-02)
+        // rdd52-bv21 also got DCP.RDD52.009 and .010 with versions 3 and 4 (ISDCF-02, ISDCF-03)
         assert_eq!(before.rules.len() + added, after.rules.len(), "{id}");
     }
     for id in ["quick-scan", "full-integrity", "interop-cinema", "audio-quality", "security", "subtitle-accessibility"] {

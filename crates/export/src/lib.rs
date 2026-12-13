@@ -40,7 +40,9 @@ mod deflate;
 mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
+mod dvd_subtitle;
 mod hls_out;
+mod hls_vtt;
 mod imf_out;
 mod job;
 pub mod mkv_source;
@@ -72,6 +74,7 @@ pub use dcp_out::{
     dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
+pub use hls_vtt::SubtitleTrack;
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -81,6 +84,7 @@ pub use mxf_out::opatom_audio_paths;
 pub use pcm::{image_sequence_path, write_aiff, write_wav};
 pub use pipeline::{Pipeline, limit_rgba8};
 pub use presets::{ExportPreset, builtin_presets};
+pub use presets::{default_hls_ladder, hls_rung_kbps};
 pub use raster::StillTiming;
 pub use settings::*;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -439,6 +443,14 @@ pub enum H264Pass {
 }
 
 /// Every Export-mode setting. Serialized in camelCase; every field is optional on input.
+/// One picture rendition of an HLS ladder: its height in lines and its target bitrate.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HlsRung {
+    pub height: u32,
+    pub bitrate_kbps: u32,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ExportSettings {
@@ -572,6 +584,13 @@ pub struct ExportSettings {
     /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
     /// for several chapters). `None`: no menu, the title plays at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video export: the sequence's first caption track as a switchable subtitle stream
+    /// (sub-pictures, not burned in). Off by default; the output is then unchanged.
+    #[serde(default)]
+    pub dvd_subtitles: bool,
+    /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
+    #[serde(default)]
+    pub dvd_subtitle_language: String,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -731,6 +750,17 @@ pub struct ExportSettings {
     /// HLS only: also write a DASH manifest (`<stem>.mpd`, see [`dash_files`]) over the same CMAF
     /// segments, so the export plays in DASH players too. Off by default.
     pub dash_manifest: bool,
+    /// HLS only: the target segment length in seconds, 1 to 30. `None` is [`HLS_SEGMENT_SECONDS`].
+    /// The keyframe distance is cut down to fit it, so every segment starts on a keyframe and has
+    /// the target length (the last one may be shorter).
+    pub hls_segment_seconds: Option<u32>,
+    /// HLS only: the picture renditions of an adaptive bitrate ladder, largest first once resolved.
+    /// Empty is one rendition at the sequence size. Renditions taller than the sequence are left
+    /// out (no enlarging); the sequence is rendered once and scaled down for the smaller ones.
+    pub hls_ladder: Vec<HlsRung>,
+    /// HLS only: every enabled caption track of the sequence with cues becomes a WebVTT subtitle
+    /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`; a text AdaptationSet in the DASH manifest). On by default.
+    pub hls_subtitles: bool,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -986,6 +1016,8 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_menu: None,
+            dvd_subtitles: false,
+            dvd_subtitle_language: String::new(),
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1034,6 +1066,9 @@ impl Default for ExportSettings {
             metadata: ExportMetadata::default(),
             chapters: true,
             dash_manifest: false,
+            hls_segment_seconds: None,
+            hls_ladder: Vec::new(),
+            hls_subtitles: true,
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1056,6 +1091,35 @@ impl ExportSettings {
     }
 
     /// Reject settings the encoders cannot honour.
+    /// The rules of [`ExportSettings::hls_ladder`].
+    fn validate_hls_ladder(&self) -> Result<()> {
+        if self.hls_ladder.is_empty() {
+            return Ok(());
+        }
+        let bad = |m: String| Err(ExportError::Unsupported(m));
+        if self.format != Format::Hls {
+            return bad("an HLS ladder needs the HLS format".into());
+        }
+        if self.hls_ladder.len() > 8 {
+            return bad(format!("an HLS ladder has at most 8 renditions, not {}", self.hls_ladder.len()));
+        }
+        for (i, r) in self.hls_ladder.iter().enumerate() {
+            if !(16..=8640).contains(&r.height) || r.height % 2 != 0 {
+                return bad(format!("an HLS rendition is an even 16 to 8640 lines high, not {}", r.height));
+            }
+            if !(100..=1_000_000).contains(&r.bitrate_kbps) {
+                return bad(format!("an HLS rendition has 100 to 1000000 kbit/s, not {}", r.bitrate_kbps));
+            }
+            if self.hls_ladder[..i].iter().any(|o| o.height == r.height) {
+                return bad(format!("the HLS ladder has two {}-line renditions", r.height));
+            }
+        }
+        if self.bitrate_mode == BitrateMode::Vbr2Pass {
+            return bad("Two-pass VBR is not available with an HLS ladder yet".into());
+        }
+        Ok(())
+    }
+
     pub fn validate(&self) -> Result<()> {
         if let Some(range) = self.range {
             validate_range(range)?;
@@ -1066,6 +1130,12 @@ impl ExportSettings {
         if let Some((width, height)) = self.frame_size {
             cfa4_project::validate_frame_size(width, height).map_err(ExportError::Unsupported)?;
         }
+        if let Some(seconds) = self.hls_segment_seconds
+            && !(1..=30).contains(&seconds)
+        {
+            return Err(ExportError::Unsupported(format!("the HLS segment length is 1 to 30 seconds, not {seconds}")));
+        }
+        self.validate_hls_ladder()?;
         if self.format == Format::DpxSequence && !matches!(self.dpx_bit_depth, 10 | 12 | 16) {
             return Err(ExportError::Unsupported(format!("DPX has 10, 12 or 16 bits per component, not {}", self.dpx_bit_depth)));
         }
@@ -1234,6 +1304,13 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
+                return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+            }
+            let lang = self.dvd_subtitle_language.trim();
+            if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("dvdSubtitleLanguage {lang:?}: two lowercase letters (ISO 639-1), for example en")));
             }
             if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
                 return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
@@ -3113,6 +3190,8 @@ fn h264_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetti
     cfg.aud = s.format.is_mxf();
     cfg.keyint = s.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| (rate.num as f64 / rate.den as f64 * 2.0).round().max(1.0) as u32);
     cfg.slices = h264_slices(h);
+    // an HLS ladder cuts every rendition at the same pictures: no scene cut key frames
+    cfg.scenecut = s.hls_ladder.is_empty();
     let kbps = s.bitrate_kbps.max(100);
     let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).unwrap_or_else(|| (u64::from(kbps) * 3 / 2).min(u64::from(u32::MAX)) as u32);
     cfg.rate = match s.bitrate_mode {

@@ -4252,6 +4252,17 @@ export.summary	Low	低
 	Tiles	拼貼
 	Band Direction	條帶方向
 	Jitter Direction	抖動方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	畫面跳動
+	Jumps per Second	每秒跳動次數
+	Wave Jitter	波形抖動
+	Line Block	行區塊
+	Band Height	條帶高度
+	Analog Noise	類比雜訊
+	Digital Stripe	數位條紋
+	Density	密度
+	Stripe Height	條紋高度
+	Color Intensity	色彩強度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色調
 	Dither	遞色
@@ -5215,6 +5226,8 @@ export.summary	Low	低
 	DVD menu	DVD 選單
 	Menu title	選單標題
 	Chapter menu	章節選單
+	DVD subtitles	DVD 字幕
+	Subtitle language (en)	字幕語言 (en)
 	System	系統
 	Locations	位置
 	External Programs	外部程式
@@ -5967,3 +5980,5 @@ export.summary	Low	低
 	Import External File	匯入外部檔案
 	Import External File…	匯入外部檔案…
 	Show origins	顯示來源
+	HLS ABR ladder	HLS ABR 階梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 階梯：H.264，1080p、720p、480p 與 360p（6、3、1.5 與 0.8 Mbps），AAC 160 kbps，6 秒分段；高於序列解析度的檔位將被省略

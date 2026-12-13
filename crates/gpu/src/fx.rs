@@ -76,6 +76,11 @@ const OP_GLITCH_SCAN: u32 = 52;
 const OP_GLITCH_TILE: u32 = 53;
 const OP_CRT: u32 = 54;
 const OP_OIL_PAINT: u32 = 55;
+const OP_GLITCH_SCREEN_JUMP: u32 = 56;
+const OP_GLITCH_WAVE: u32 = 57;
+const OP_GLITCH_LINE_BLOCK: u32 = 58;
+const OP_GLITCH_NOISE: u32 = 59;
+const OP_GLITCH_STRIPE: u32 = 60;
 
 /// Working textures an op with explicit routing ([`Step::slots`]) may use: its input and four more.
 const SLOTS: usize = 5;
@@ -345,6 +350,31 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::TileJitter { dx, dy, tiles, across } => {
             if *dx != 0.0 || *dy != 0.0 {
                 out.push(step(OP_GLITCH_TILE, [0; 4], &[*dx, *dy, *tiles, f32::from(u8::from(*across))]));
+            }
+        }
+        FxOp::ScreenJump { vertical, off } => {
+            if *off > 0.0 {
+                out.push(step(OP_GLITCH_SCREEN_JUMP, [0, 0, u32::from(*vertical), 0], &[*off]));
+            }
+        }
+        FxOp::WaveJitter { vertical, amp, inv_len, phase, split } => {
+            if *amp > 0.0 || *split > 0.0 {
+                out.push(step(OP_GLITCH_WAVE, [0, 0, u32::from(*vertical), 0], &[*amp, *inv_len, *phase, *split]));
+            }
+        }
+        FxOp::LineBlock { base, amount, band, maxd, color } => {
+            if *amount > 0.0 {
+                out.push(step(OP_GLITCH_LINE_BLOCK, [*base, (*band).max(1), (*maxd).max(0) as u32, 0], &[*amount, *color]));
+            }
+        }
+        FxOp::AnalogNoise { base, amount, mono, gain } => {
+            if *amount > 0.0 || *gain != 1.0 {
+                out.push(step(OP_GLITCH_NOISE, [*base, u32::from(*mono), 0, 0], &[*amount, *gain]));
+            }
+        }
+        FxOp::DigitalStripe { base, density, band, maxd, intensity } => {
+            if *density > 0.0 {
+                out.push(step(OP_GLITCH_STRIPE, [*base, (*band).max(1), (*maxd).max(0) as u32, 0], &[*density, *intensity]));
             }
         }
         FxOp::Crt { scan, lines, mask, mask_amt, pitch, curve, corner, gain } => {

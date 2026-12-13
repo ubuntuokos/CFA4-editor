@@ -244,3 +244,40 @@ fn size_taking_constructors_refuse_huge_sizes() {
     assert_eq!(run("'ab'.repeat(3)"), Ok(Value::Text("ababab".into())));
     assert_eq!(run("Array.isArray([1]) ? 1 : 0"), Ok(Value::Num(1.0)));
 }
+
+#[test]
+fn a_sparse_array_with_a_huge_length_is_refused_before_a_native_walks_it() {
+    // Each of these looped for ~10^9 native steps (or allocated gigabytes) outside the
+    // instruction budget before the length guard (README "Known gap").
+    let big = "var a = []; a.length = 1e9; ";
+    for body in [
+        "[...a].length",
+        "a.join().length",
+        "a.fill(1).length",
+        "a.map(function (x) { return x; }).length",
+        "a.indexOf(1)",
+        "a.slice().length",
+        "a.reverse().length",
+        "a.sort().length",
+        "JSON.stringify(a).length",
+        "String(a).length",
+        "Array.from(a).length",
+        "Math.max.apply(null, a)",
+        "[].concat(a).length",
+        "var s = 0; for (var x of a) s++; s",
+        "var [p] = a; 1",
+        "Array.prototype.map.call({ length: 1e9 }, function (x) { return x; }).length",
+    ] {
+        let src = format!("{big}{body}");
+        assert!(run(&src).is_err(), "{src}");
+    }
+    // Writing past the end makes the same huge array.
+    assert!(run("var a = []; a[4294967294] = 1; a.reverse().length").is_err());
+    // Ordinary arrays and the length itself are untouched.
+    assert_eq!(run("var a = []; a.length = 1e9; a.length"), Ok(Value::Num(1e9)));
+    assert_eq!(run("[1, 2, 3].map(function (x) { return x * 2; }).join()"), Ok(Value::Text("2,4,6".into())));
+    assert_eq!(run("var s = 0; for (var x of [1, 2, 3]) s += x; s"), Ok(Value::Num(6.0)));
+    assert_eq!(run("Math.max.apply(null, [1, 5, 2])"), Ok(Value::Num(5.0)));
+    assert_eq!(run("[...[1, 2], 3].length"), Ok(Value::Num(3.0)));
+    assert_eq!(run("var [p, q] = [4, 5]; p + q"), Ok(Value::Num(9.0)));
+}

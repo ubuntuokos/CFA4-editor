@@ -4253,6 +4253,17 @@ export.summary	Low	thấp
 	Tiles	Ô
 	Band Direction	Hướng dải
 	Jitter Direction	Hướng rung
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Nhảy màn hình
+	Jumps per Second	Số lần nhảy mỗi giây
+	Wave Jitter	Rung dạng sóng
+	Line Block	Khối dòng
+	Band Height	Chiều cao dải
+	Analog Noise	Nhiễu analog
+	Digital Stripe	Sọc kỹ thuật số
+	Density	Mật độ
+	Stripe Height	Chiều cao sọc
+	Color Intensity	Cường độ màu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Bán sắc
 	Dither	Dither
@@ -5216,6 +5227,8 @@ export.summary	Low	thấp
 	DVD menu	Menu DVD
 	Menu title	Tiêu đề menu
 	Chapter menu	Menu chương
+	DVD subtitles	Phụ đề DVD
+	Subtitle language (en)	Ngôn ngữ phụ đề (en)
 	System	Hệ thống
 	Locations	Vị trí
 	External Programs	Chương trình bên ngoài
@@ -5968,3 +5981,5 @@ export.summary	Low	thấp
 	Import External File	Nhập tệp bên ngoài
 	Import External File…	Nhập tệp bên ngoài…
 	Show origins	Hiện nguồn gốc
+	HLS ABR ladder	Thang HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Thang HTTP Live Streaming: H.264 ở 1080p, 720p, 480p và 360p (6, 3, 1,5 và 0,8 Mbps), AAC 160 kbps, phân đoạn 6 giây; các phiên bản cao hơn chuỗi sẽ bị bỏ qua

@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-atracenc"
-description = "Pure-Rust ATRAC3 and ATRAC3plus encoders and the AT3 (RIFF WAVE) writer"
+description = "Pure-Rust ATRAC3 encoder and the AT3 (RIFF WAVE) writer"
 version.workspace = true
 edition.workspace = true
 license = "GPL-3.0-or-later AND LGPL-2.1-or-later"

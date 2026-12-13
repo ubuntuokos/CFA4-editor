@@ -4255,6 +4255,17 @@ export.summary	Low	χαμηλή
 	Tiles	Πλακίδια
 	Band Direction	Κατεύθυνση ζωνών
 	Jitter Direction	Κατεύθυνση τρεμοπαίγματος
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Άλμα οθόνης
+	Jumps per Second	Άλματα ανά δευτερόλεπτο
+	Wave Jitter	Κυματικό τρεμόπαιγμα
+	Line Block	Μπλοκ γραμμών
+	Band Height	Ύψος ζώνης
+	Analog Noise	Αναλογικός θόρυβος
+	Digital Stripe	Ψηφιακή λωρίδα
+	Density	Πυκνότητα
+	Stripe Height	Ύψος λωρίδας
+	Color Intensity	Ένταση χρώματος
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Ημιτόνιο
 	Dither	Διάχυση
@@ -5218,6 +5229,8 @@ export.summary	Low	χαμηλή
 	DVD menu	Μενού DVD
 	Menu title	Τίτλος μενού
 	Chapter menu	Μενού κεφαλαίων
+	DVD subtitles	Υπότιτλοι DVD
+	Subtitle language (en)	Γλώσσα υποτίτλων (en)
 	System	Σύστημα
 	Locations	Τοποθεσίες
 	External Programs	Εξωτερικά προγράμματα
@@ -5970,3 +5983,5 @@ export.summary	Low	χαμηλή
 	Import External File	Εισαγωγή εξωτερικού αρχείου
 	Import External File…	Εισαγωγή εξωτερικού αρχείου…
 	Show origins	Εμφάνιση προέλευσης
+	HLS ABR ladder	Κλίμακα HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Κλίμακα HTTP Live Streaming: H.264 σε 1080p, 720p, 480p και 360p (6, 3, 1,5 και 0,8 Mbps), AAC 160 kbps, τμήματα 6 δευτερολέπτων· οι αναλύσεις μεγαλύτερες από την ακολουθία παραλείπονται

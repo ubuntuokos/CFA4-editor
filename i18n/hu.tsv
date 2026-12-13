@@ -4293,6 +4293,17 @@ export.summary	Low	alacsony
 	Tiles	Csempék
 	Band Direction	Sávok iránya
 	Jitter Direction	Remegés iránya
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Képugrás
+	Jumps per Second	Ugrás másodpercenként
+	Wave Jitter	Hullámzó remegés
+	Line Block	Sorblokkok
+	Band Height	Sávmagasság
+	Analog Noise	Analóg zaj
+	Digital Stripe	Digitális csík
+	Density	Sűrűség
+	Stripe Height	Csíkmagasság
+	Color Intensity	Színerősség
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Féltónus
 	Dither	Dither
@@ -5224,6 +5235,8 @@ export.summary	Low	alacsony
 	DVD menu	DVD-menü
 	Menu title	Menü címe
 	Chapter menu	Fejezetmenü
+	DVD subtitles	DVD-feliratok
+	Subtitle language (en)	Feliratok nyelve (en)
 	System	Rendszer
 	Locations	Helyek
 	External Programs	Külső programok
@@ -6218,3 +6231,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
 # F10-C19c: layer groups
 	Stagger	Lépcsőzés
+	HLS ABR ladder	HLS ABR-létra
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming létra: H.264 1080p, 720p, 480p és 360p felbontásban (6, 3, 1,5 és 0,8 Mbps), AAC 160 kbps, 6 másodperces szegmensek; a szekvenciánál magasabb változatok kimaradnak
