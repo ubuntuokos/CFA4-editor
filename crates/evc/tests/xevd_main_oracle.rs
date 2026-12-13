@@ -174,6 +174,10 @@ const TILE_ALL_NOACROSS: &str = "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb
 const TILE_NONUNI: &str = "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0,tile_cols=3,tile_rows=2,tile_uniform=0,col_w=1;2,row_h=1,slices=1,lf_across=1";
 /// (xeve v0.7.1 aborts on `alf=1` with several slices, so the slice case has no adaptive loop filter.)
 const TILE_SLICES: &str = "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=0,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=1,ats=1,ibc=0,dra=0,tile_cols=2,tile_rows=2,tile_uniform=1,slices=2,slice_tiles=0;1;2;3,lf_across=1";
+/// Dynamic range adjustment (the APS parameters are test-patch keys `dra_*`).
+const DRA_BARE: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=1,dra_n=4,dra_range=64;256;512;768,dra_scale=1.2;1.0;0.9;1.1,dra_cb=1.0,dra_cr=1.0,dra_qps=0.0,dra_qpo=0.0,dra_hist=1.0";
+const DRA_CHROMA: &str = "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=1,dra_n=3,dra_range=64;300;700,dra_scale=0.8;1.3;1.0,dra_cb=1.4,dra_cr=0.7,dra_qps=0.0,dra_qpo=0.0,dra_hist=1.0";
+const DRA_ONE: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=0,htdf=0,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=1,dra_n=1,dra_range=64,dra_scale=1.5,dra_cb=0.5,dra_cr=2.0,dra_qps=0.0,dra_qpo=0.0,dra_hist=1.0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -355,6 +359,12 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_tile_noacross_ra_b7", size: (192, 128), frames: 17, tools: TILE_ALL_NOACROSS, args: &["-b", "7"] },
     Enc { name: "m_tile_nonuni_ld_q30", size: (198, 110), frames: 8, tools: TILE_NONUNI, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_tile_slices_ld_q30", size: (192, 128), frames: 8, tools: TILE_SLICES, args: &["-b", "0", "-q", "30"] },
+    // CB-17.2v: dynamic range adjustment
+    Enc { name: "m_dra_bare_intra_q27", size: (192, 128), frames: 3, tools: DRA_BARE, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_dra_chroma_ra_b7", size: (192, 128), frames: 17, tools: DRA_CHROMA, args: &["-b", "7"] },
+    // (xevd drops the cropping of a DRA-mapped output picture, so the sizes here need none)
+    Enc { name: "m_dra_chroma_ld_q38", size: (200, 112), frames: 8, tools: DRA_CHROMA, args: &["-b", "0", "-q", "38"] },
+    Enc { name: "m_dra_one_ld_q22", size: (192, 128), frames: 8, tools: DRA_ONE, args: &["-b", "0", "-q", "22"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 

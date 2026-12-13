@@ -1,8 +1,8 @@
 diff --git a/src_main/xevem.c b/src_main/xevem.c
-index 77a219d..5730b7b 100644
+index 77a219d..32aa10e 100644
 --- a/src_main/xevem.c
 +++ b/src_main/xevem.c
-@@ -1108,6 +1108,44 @@ int xeve_param_default(XEVE_PARAM *param)
+@@ -1108,6 +1108,46 @@ int xeve_param_default(XEVE_PARAM *param)
      return xeve_param_init(param);
  }
  
@@ -36,10 +36,12 @@ index 77a219d..5730b7b 100644
 +#undef T
 +#define T(n, f) if(strcmp(tok, n) == 0) param->f = v;
 +        T("tile_cols", tile_columns) T("tile_rows", tile_rows) T("tile_uniform", tile_uniform_spacing_flag)
-+        T("slices", num_slice_in_pic) T("lf_across", loop_filter_across_tiles_enabled_flag) T("arbitrary", arbitrary_slice_flag)
++        T("slices", num_slice_in_pic) T("lf_across", loop_filter_across_tiles_enabled_flag) T("arbitrary", arbitrary_slice_flag) T("dra_n", dra_number_ranges)
 +#undef T
 +#define S(n, f) if(strcmp(tok, n) == 0) { char *q; strncpy(param->f, eq + 1, sizeof(param->f) - 1); param->f[sizeof(param->f) - 1] = 0; for(q = param->f; *q; q++) if(*q == ';') *q = ' '; }
 +        S("col_w", tile_column_width_array) S("row_h", tile_row_height_array) S("slice_tiles", num_remaining_tiles_in_slice_minus1)
++        S("dra_range", dra_range) S("dra_scale", dra_scale) S("dra_cb", dra_chroma_cb_scale) S("dra_cr", dra_chroma_cr_scale)
++        S("dra_qps", dra_chroma_qp_scale) S("dra_qpo", dra_chroma_qp_offset) S("dra_hist", dra_hist_norm)
 +#undef S
 +    }
 +}
@@ -47,7 +49,7 @@ index 77a219d..5730b7b 100644
  int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
  {
      if(preset == XEVE_PRESET_DEFAULT) {
-@@ -1281,6 +1319,7 @@ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
+@@ -1281,6 +1321,7 @@ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
          }
      }
  

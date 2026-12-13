@@ -646,6 +646,12 @@ impl Decoder {
             cur.map_umv.fill([[0; 2]; 2]);
         }
         cur.tag = self.tag;
+        if first_slice {
+            cur.dra_id = (sps.tools.dra && pps.pic_dra_enabled_flag).then_some(pps.pic_dra_aps_id as u8);
+            if cur.dra_id.is_some_and(|d| self.aps_dra.get(d as usize).is_none_or(Option::is_none)) {
+                return Err(Error::Malformed("DRA APS missing"));
+            }
+        }
         let base = self.chroma_qp_base;
         let table = self.chroma_qp;
         let chroma_map = move |i: usize, qp: i32| -> i32 {
@@ -834,6 +840,7 @@ fn new_pic(w: usize, h: usize, chroma: bool, f_scu: usize) -> Pic {
         map_umv: vec![[[0; 2]; 2]; f_scu],
         map_refi: vec![[-1; 2]; f_scu],
         tag: 0,
+        dra_id: None,
     }
 }
 

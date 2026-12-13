@@ -67,6 +67,8 @@ pub(crate) struct Pic {
     pub(crate) map_refi: Vec<[i8; 2]>,
     /// The caller's tag of the NAL unit the picture was decoded from.
     pub(crate) tag: i64,
+    /// The DRA APS id that maps this picture at output.
+    pub(crate) dra_id: Option<u8>,
 }
 
 #[derive(Clone, Copy, Default)]

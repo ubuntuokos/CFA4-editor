@@ -19,6 +19,7 @@ mod bits;
 mod ctx_init;
 mod dmvr;
 mod dpb;
+mod dra;
 mod dsp;
 mod params;
 mod sbac;
@@ -128,7 +129,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
     let unsupported = [
         (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
         (t.suco && !t.btt, "split unit coding order without btt"),
-        (t.dra, "dynamic range adjustment"),
     ];
     match unsupported.iter().find(|(on, _)| *on) {
         Some((_, name)) => Err(Error::Unsupported(name)),
@@ -345,6 +345,8 @@ pub struct Decoder {
     ref_pic_gap_length: i32,
     /// ALF parameter sets by `aps_id`.
     aps_alf: Vec<Option<alf::AlfAps>>,
+    /// DRA parameter sets by `aps_id` (the first one received for an id stays, like xevd).
+    aps_dra: Vec<Option<dra::DraParams>>,
     /// Tag of the NAL unit being decoded.
     tag: i64,
     /// The picture whose slices are being decoded.
@@ -374,6 +376,7 @@ impl Decoder {
             chroma_qp_base: 0,
             ref_pic_gap_length: 1,
             aps_alf: vec![None; 32],
+            aps_dra: vec![None; 32],
             tag: 0,
             prog: None,
         }
@@ -425,6 +428,13 @@ impl Decoder {
                     let a = alf::parse_alf_aps(&mut bs)?;
                     if let Some(slot) = self.aps_alf.get_mut(id) {
                         *slot = Some(a);
+                    }
+                }
+                if ty == 1 {
+                    let bd = self.sps.as_ref().map_or(10, |s| s.bit_depth_luma) as u8;
+                    let p = dra::parse_aps(&mut bs, bd)?;
+                    if let Some(slot) = self.aps_dra.get_mut(id).filter(|s| s.is_none()) {
+                        *slot = Some(p);
                     }
                 }
                 Ok(None)
@@ -568,6 +578,14 @@ impl Decoder {
                 }
             }
             planes.push(out);
+        }
+        if let Some(did) = pic.dra_id {
+            let p = self.aps_dra.get(did as usize).and_then(Option::as_ref)?;
+            let dra = dra::Dra::new(p, sps.bit_depth_luma as u8, &self.chroma_qp, self.chroma_qp_base).ok()?;
+            if sps.chroma_format_idc == 0 {
+                planes.truncate(1);
+            }
+            dra.apply(&mut planes, w, h);
         }
         Some(Frame {
             width: w as u32,
