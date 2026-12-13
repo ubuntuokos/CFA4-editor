@@ -978,6 +978,25 @@ pub fn qdmc(data: &[u8]) {
         }
     }
 }
+pub fn hvqm4(data: &[u8]) {
+    // a whole .h4m file through the video and the audio reader (bounded: a frame or two each)
+    let _ = cfa4_hvqm4::Header::parse(data);
+    if let Ok(mut d) = cfa4_hvqm4::VideoDecoder::new(data) {
+        for _ in 0..4 {
+            match d.next_frame() {
+                Ok(Some(f)) => drop(f.display_index()),
+                _ => break,
+            }
+        }
+    }
+    if let Ok(mut d) = cfa4_hvqm4::AudioDecoder::new(data, 1) {
+        for _ in 0..4 {
+            if !matches!(d.next_block(), Ok(Some(_))) {
+                break;
+            }
+        }
+    }
+}
 pub fn qdm2(data: &[u8]) {
     // a configuration, and blocks decoded with a valid one built from the first bytes
     let _ = cfa4_qdm2::Decoder::new(data);
@@ -1349,6 +1368,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("amv", "cfa4-amv", amv),
     ("qdm2", "cfa4-qdm2", qdm2),
     ("qdmc", "cfa4-qdmc", qdmc),
+    ("hvqm4", "cfa4-hvqm4", hvqm4),
     ("hca", "cfa4-hca", hca),
     ("tak", "cfa4-tak", tak),
     ("smacker", "cfa4-smacker", smacker),

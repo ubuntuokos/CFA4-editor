@@ -483,6 +483,7 @@ dependencies = [
  "cfa4-heif",
  "cfa4-hevc",
  "cfa4-huffyuv",
+ "cfa4-hvqm4",
  "cfa4-iab",
  "cfa4-ilbc",
  "cfa4-indeo",
@@ -604,6 +605,10 @@ version = "0.10.0"
 dependencies = [
  "thiserror",
 ]
+
+[[package]]
+name = "cfa4-hvqm4"
+version = "0.10.0"
 
 [[package]]
 name = "cfa4-iab"
