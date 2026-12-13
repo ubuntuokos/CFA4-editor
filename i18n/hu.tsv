@@ -6237,3 +6237,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Full-screen playback display	Teljes képernyős lejátszás kijelzője
 	Warn when free space is below	Figyelmeztetés, ha a szabad hely kevesebb, mint
 	When a camera card is inserted	Kamerakártya behelyezésekor
+# SC-5.5: Import Report window
+	Import Report	Importjelentés
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Az eredmény nem azonos a forrásprogram kimenetével: {unsupported} elem nem került át, {converted} elem közelítéssel alakult át.

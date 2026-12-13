@@ -44,6 +44,7 @@ from .dock_gutters import DockGutters
 from .engine import EngineClient, EngineError
 from .i18n import LANGUAGES, N_, TR, fmt, tr
 from .i18n import system_language as i18n_system_language
+from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
 from .panels.about import AboutDialog
@@ -2454,6 +2455,10 @@ class MainWindow(QMainWindow):
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
+        if command == "file.import":
+            # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
+            # through exactly (SC-5.5)
+            open_import_report(self, result)
         if command == "graphics.checkLegibility" and isinstance(result, dict):
             # egui's status line for Graphics and Titles ▸ Check Text Legibility
             count = result.get("count")

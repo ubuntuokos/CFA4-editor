@@ -875,6 +875,17 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 let service = prop(f, "mlt_service").unwrap_or("?");
                 let named = prop(f, "shotcut:filter").map_or_else(|| format!("{service:?}"), |n| format!("{n:?} ({service})"));
                 self.report.unsupported_at(at, format!("the filter {named} has no CFA4 equivalent yet and was not imported"));
+                // a marker on the clip shows on the timeline where something is missing (D3)
+                let label = prop(f, "shotcut:filter").unwrap_or(service);
+                ti.markers.push(Marker {
+                    id: MarkerId(self.b.alloc()),
+                    start: Tick::ZERO,
+                    duration: Tick::ZERO,
+                    name: format!("Shotcut filter not imported: {label}"),
+                    comment: String::new(),
+                    kind: MarkerKind::Comment,
+                    color: Label::Mango,
+                });
             } else {
                 self.report.unsupported_at(at, format!("the effect {service:?} is not imported yet"));
             }
