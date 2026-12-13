@@ -370,7 +370,7 @@ renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő gr
 - **Elem:** új grafikus réteg (vonalrajzos figura vagy jelenet paraméterekkel), a grafikus klipek
   közös renderelőjével; a stáblista oldalstílusa háttérként vagy rétegként használhatja.
 - **Vezérlés:** motorparancsok és Qt6-felület, mint minden grafikánál.
-- **Ütemezés:** a jövő évi kiadás.
+- **Ütemezés:** a jövő évi kiadás; az L0–L2 a tulajdonos döntésére előrehozva, 2026 decemberétől (a terv v1.3, D7).
 - **Részletes terv:** [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
   tulajdonos jóváhagyásával).
 
