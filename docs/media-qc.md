@@ -64,9 +64,13 @@ The file is opened with CFA4's own demuxers (`cfa4-media`, `cfa4-codecs`) and re
 For **MP4 / MOV** (the containers CFA4 exports H.264, HEVC and AV1 to) QC also reads the sample
 index and decodes every video and audio sample with CFA4's software decoders, sample by sample,
 so a damaged picture is reported at its frame and time code instead of being concealed as
-playback would. A decoder that crashes on a sample is reported as a decode error. Other
-containers get the stream checks; the sample-level checks report NOT_RUN ("sample-level analysis
-covers MP4 / MOV only"). A stream with no decoder in this build (for example an AV1 profile the
+playback would. A decoder that crashes on a sample is reported as a decode error. Every
+other container (MXF, Matroska, …) is decoded through the same playback reader the editor uses:
+each picture and each audio block is decoded and measured (picture and audio checks, `integrity.decode`,
+`integrity.frameCount`), so a damaged picture is reported at its frame. The checks that read the
+MP4 sample index itself (timestamps, container duration and A/V sync, `tmcd` timecode, subtitle
+counts) still report NOT_RUN there ("sample-level analysis covers MP4 / MOV only"); the
+format-specific MXF index and metadata checks (AS-11, MCA labels) are separate TV-F1 items. A stream with no decoder in this build (for example an AV1 profile the
 decoder does not support) makes `integrity.decode` NOT_RUN, never PASS.
 
 | Check | Looks at |
