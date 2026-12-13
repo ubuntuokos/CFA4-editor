@@ -4677,6 +4677,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	ページ {page}: グラフィックテンプレート“{template}”にはブロックの全テキスト用のフィールドがありません。残りは省略します
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	ページ {page}: テンプレートフィールド“{control}”→“{part}”は使用されません（そのテキストコントロールがないか、ヘッド・本文・テールではありません）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	ページ {page}: タイトル、オープニング、チャプター、ローワーサードのページでは画像を省略します
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	ビットクラッシャー
+	Stutter	スタッター
+	Downsample	ダウンサンプル
+	Period	周期
+	Slice Length	スライスの長さ
+	Probability	確率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自動カラー
 	Auto Contrast	自動コントラスト

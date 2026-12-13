@@ -4662,6 +4662,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}페이지: 그래픽 템플릿 “{template}”에 블록의 모든 텍스트를 넣을 필드가 없습니다. 나머지는 생략됩니다
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}페이지: 템플릿 필드 “{control}” → “{part}”은(는) 사용되지 않습니다(그런 텍스트 컨트롤이 없거나 머리, 본문, 꼬리가 아님)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}페이지: 제목, 오프닝, 챕터, 로어 서드 페이지에서는 그림이 생략됩니다
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	비트크러셔
+	Stutter	스터터
+	Downsample	다운샘플
+	Period	주기
+	Slice Length	슬라이스 길이
+	Probability	확률
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	자동 색상
 	Auto Contrast	자동 대비

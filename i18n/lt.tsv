@@ -4671,6 +4671,13 @@ export.summary	Low	žema
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page} puslapis: grafikos šablone „{template}“ nėra lauko visam bloko tekstui; likusi dalis praleidžiama
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page} puslapis: šablono laukas „{control}“ → „{part}“ nenaudojamas (tokio teksto valdiklio nėra arba tai ne antraštė, tekstas ar pabaiga)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page} puslapis: titulo, pradinių titrų, skyriaus ir apatinės juostos puslapiuose paveikslėliai praleidžiami
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitų trupintuvas
+	Stutter	Mikčiojimas
+	Downsample	Diskretizacijos mažinimas
+	Period	Periodas
+	Slice Length	Atkarpos ilgis
+	Probability	Tikimybė
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatinė spalva
 	Auto Contrast	Automatinis kontrastas

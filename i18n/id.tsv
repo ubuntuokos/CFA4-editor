@@ -4676,6 +4676,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	halaman {page}: templat grafis “{template}” tidak punya bidang untuk seluruh teks blok; sisanya dihilangkan
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	halaman {page}: bidang templat “{control}” → “{part}” tidak dipakai (tidak ada kontrol teks itu, atau bukan kepala, badan, atau ekor)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	halaman {page}: gambar dihilangkan pada halaman judul, kredit pembuka, bab, dan lower third
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Gagap
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Panjang Irisan
+	Probability	Probabilitas
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Warna Otomatis
 	Auto Contrast	Kontras Otomatis

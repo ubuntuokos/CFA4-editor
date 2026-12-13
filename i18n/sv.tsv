@@ -4670,6 +4670,13 @@ export.summary	Low	låg
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sida {page}: grafikmallen “{template}” har inte fält för all text i blocket; resten utelämnas
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sida {page}: mallfältet “{control}” → “{part}” används inte (ingen sådan textkontroll, eller inte huvud, brödtext eller svans)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sida {page}: bilder utelämnas på titel-, förtext-, kapitel- och namnskyltssidor
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stamning
+	Downsample	Nedsampling
+	Period	Period
+	Slice Length	Snittlängd
+	Probability	Sannolikhet
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatisk färg
 	Auto Contrast	Automatisk kontrast
