@@ -35,6 +35,15 @@ const SPLIT_QUAD: u8 = 5;
 /// `xevd_tbl_split_flag_ctx` (entries that are never reached are 0).
 const SPLIT_FLAG_CTX: [[u8; 6]; 6] = [[0, 4, 4, 0, 0, 0], [4, 4, 3, 3, 2, 2], [4, 3, 3, 2, 2, 1], [0, 3, 2, 2, 1, 1], [0, 2, 2, 1, 1, 0], [0, 2, 1, 1, 0, 0]];
 
+/// Tree types of a coding unit (`TREE_TYPE`): luma and chroma, luma only or chroma only (local dual tree).
+const TREE_LC: u8 = 0;
+const TREE_L: u8 = 1;
+const TREE_C: u8 = 2;
+/// Mode constraints (`MODE_CONS`).
+const CONS_ALL: u8 = 0;
+const CONS_INTRA: u8 = 1;
+const CONS_INTER: u8 = 2;
+
 const MODE_INTRA: u8 = 0;
 const MODE_INTER: u8 = 1;
 const MODE_SKIP: u8 = 2;
@@ -249,6 +258,31 @@ fn in_ats_tu(info: u8, cuw: usize, cuh: usize, i: usize, j: usize) -> bool {
 }
 
 /// `init_scan` (zig-zag).
+/// `xevd_is_chroma_split_allowed`: the luma blocks of the split cover at least 64 samples. A quad split has no
+/// such rule in xevd and counts as not allowed (the reference decoder's behaviour in release builds).
+fn chroma_split_allowed(w: usize, h: usize, split: u8) -> bool {
+    let (sw, sh) = match split {
+        SPLIT_BI_VER => (w >> 1, h),
+        SPLIT_BI_HOR => (w, h >> 1),
+        SPLIT_TRI_VER => (w >> 2, h),
+        SPLIT_TRI_HOR => (w, h >> 2),
+        _ => return false,
+    };
+    sw * sh >= 16 * 4
+}
+
+/// `xevdm_get_mode_cons_by_split`: 4x4 blocks only allow intra prediction.
+fn mode_cons_by_split(split: u8, w: usize, h: usize) -> u8 {
+    let (sw, sh) = match split {
+        SPLIT_BI_VER => (w >> 1, h),
+        SPLIT_BI_HOR => (w, h >> 1),
+        SPLIT_TRI_VER => (w >> 2, h),
+        SPLIT_TRI_HOR => (w, h >> 2),
+        _ => (w, h),
+    };
+    if sw == 4 && sh == 4 { CONS_INTRA } else { CONS_ALL }
+}
+
 fn zigzag(sx: usize, sy: usize) -> Vec<u16> {
     let mut scan = Vec::with_capacity(sx * sy);
     scan.push(0u16);
@@ -278,6 +312,9 @@ fn zigzag(sx: usize, sy: usize) -> Vec<u16> {
 /// their value from one coding unit to the next, as in the reference.
 #[derive(Default)]
 struct Core {
+    /// Tree type and mode constraint of the unit being decoded.
+    tree: u8,
+    mode_cons: u8,
     pred_mode: u8,
     inter_dir: u8,
     mvp_idx: [u8; 2],
@@ -499,7 +536,7 @@ impl Decoder {
             },
         };
         let mut sbac = Sbac::new(bs, slice_type, self.sh.qp, sps.tools.cm_init);
-        let mut cus: Vec<(usize, usize, usize, usize)> = Vec::new();
+        let mut cus: Vec<(usize, usize, usize, usize, u8)> = Vec::new();
         let n_ctu = cx.seq.w_lcu * cx.seq.h_lcu;
         let mut alf_flags = vec![1u8; n_ctu];
         for lcu in 0..n_ctu {
@@ -512,7 +549,7 @@ impl Decoder {
             }
             let x = (lcu % cx.seq.w_lcu) << log2_ctu;
             let y = (lcu / cx.seq.w_lcu) << log2_ctu;
-            cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, &mut cus)?;
+            cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, CONS_ALL, &mut cus)?;
             sbac.check()?;
         }
         if sbac.bin_trm()? != 1 {
@@ -608,7 +645,7 @@ impl Ctx<'_> {
     }
 
     /// `xevdm_check_split_mode`: which splits of a `lw` x `lh` block (log2) are allowed.
-    fn split_allow(&self, lw: u32, lh: u32, boundary: (bool, bool, bool), x: usize, y: usize) -> [bool; 6] {
+    fn split_allow(&self, lw: u32, lh: u32, boundary: (bool, bool, bool), x: usize, y: usize, mode_cons: u8) -> [bool; 6] {
         let mut a = [false; 6];
         if !self.sps.tools.btt {
             a[SPLIT_QUAD as usize] = true;
@@ -656,11 +693,16 @@ impl Ctx<'_> {
                 a[SPLIT_BI_VER as usize] = !a[SPLIT_BI_HOR as usize];
             }
         }
+        if mode_cons == CONS_INTER {
+            for m in SPLIT_BI_VER..SPLIT_QUAD {
+                a[usize::from(m)] &= mode_cons_by_split(m, 1 << lw, 1 << lh) == CONS_ALL;
+            }
+        }
         a
     }
 
     /// `xevdm_eco_split_mode`.
-    fn eco_split_mode(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, lw: u32, lh: u32) -> u8 {
+    fn eco_split_mode(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, lw: u32, lh: u32, mode_cons: u8) -> u8 {
         let (cuw, cuh) = (1usize << lw, 1usize << lh);
         if cuw < 8 && cuh < 8 {
             return NO_SPLIT;
@@ -668,7 +710,7 @@ impl Ctx<'_> {
         if !self.sps.tools.btt {
             return if sb.bin_ctx(Model::SplitCu) != 0 { SPLIT_QUAD } else { NO_SPLIT };
         }
-        let allow = self.split_allow(lw, lh, (false, false, false), x, y);
+        let allow = self.split_allow(lw, lh, (false, false, false), x, y, mode_cons);
         let any = |m: &[u8]| m.iter().any(|&k| allow[usize::from(k)]);
         if !any(&[SPLIT_BI_VER, SPLIT_BI_HOR, SPLIT_TRI_VER, SPLIT_TRI_HOR]) {
             return NO_SPLIT;
@@ -738,7 +780,8 @@ impl Ctx<'_> {
         lh: u32,
         mut dq_code: u8,
         parent_suco: bool,
-        cus: &mut Vec<(usize, usize, usize, usize)>,
+        mode_cons: u8,
+        cus: &mut Vec<(usize, usize, usize, usize, u8)>,
     ) -> Result<(), Error> {
         let (cuw, cuh) = (1usize << lw, 1usize << lh);
         let min_cuwh = 1usize << self.sps.log2_min_cb;
@@ -747,13 +790,13 @@ impl Ctx<'_> {
         let mut bound = false;
         if cuw > min_cuwh || cuh > min_cuwh {
             if x + cuw <= w && y + cuh <= h {
-                split = self.eco_split_mode(sb, x, y, lw, lh);
+                split = self.eco_split_mode(sb, x, y, lw, lh, mode_cons);
             } else {
                 bound = true;
                 if self.sps.tools.btt {
                     let b_b = y + cuh > h && x + cuw <= w;
                     let b_r = x + cuw > w && y + cuh <= h;
-                    let allow = self.split_allow(lw, lh, (true, b_r, b_b), x, y);
+                    let allow = self.split_allow(lw, lh, (true, b_r, b_b), x, y, mode_cons);
                     split = if allow[usize::from(SPLIT_BI_VER)] {
                         SPLIT_BI_VER
                     } else if allow[usize::from(SPLIT_BI_HOR)] {
@@ -762,7 +805,7 @@ impl Ctx<'_> {
                         return Err(Error::Malformed("no split allowed at the picture boundary"));
                     };
                 } else {
-                    split = self.eco_split_mode(sb, x, y, lw, lh);
+                    split = self.eco_split_mode(sb, x, y, lw, lh, mode_cons);
                 }
             }
         }
@@ -779,9 +822,21 @@ impl Ctx<'_> {
             }
         }
         if split == NO_SPLIT {
-            cus.push((x, y, cuw, cuh));
             self.core.dq_code = dq_code;
+            // The leaf's tree type is decided before 4x4 units and intra slices force intra only.
+            let tree = if mode_cons == CONS_INTRA { TREE_L } else { TREE_LC };
+            let mode_cons = if self.slice_type == SLICE_I || (self.admvp && lw == 2 && lh == 2) { CONS_INTRA } else { mode_cons };
+            (self.core.tree, self.core.mode_cons) = (tree, mode_cons);
+            cus.push((x, y, cuw, cuh, tree));
             return self.cu(sb, x, y, lw, lh);
+        }
+        // Local dual tree: a split whose chroma blocks would be too small fixes the prediction mode of its subtree.
+        let mut child_cons = mode_cons;
+        let changed = self.sps.tools.btt && self.admvp && self.seq.chroma && mode_cons == CONS_ALL && !chroma_split_allowed(cuw, cuh, split);
+        if changed {
+            // Signalled only when neither the slice type nor the block size decides it.
+            let decided = self.slice_type == SLICE_I || mode_cons_by_split(split, cuw, cuh) == CONS_INTRA;
+            child_cons = if decided || sb.bin_ctx(Model::ModeCons) != 0 { CONS_INTRA } else { CONS_INTER };
         }
         // Part structure (`xevd_split_get_part_structure`).
         let mut parts: Vec<(usize, usize, u32, u32)> = Vec::with_capacity(4);
@@ -818,8 +873,14 @@ impl Ctx<'_> {
         }
         for (px, py, pw, ph) in parts {
             if px < w && py < h {
-                self.tree(sb, px, py, pw, ph, dq_code, suco, cus)?;
+                self.tree(sb, px, py, pw, ph, dq_code, suco, child_cons, cus)?;
             }
+        }
+        if changed && child_cons == CONS_INTRA {
+            // The chroma blocks of the whole node are coded after its luma-only children.
+            (self.core.tree, self.core.mode_cons) = (TREE_C, CONS_INTRA);
+            cus.push((x, y, cuw, cuh, TREE_C));
+            self.cu(sb, x, y, lw, lh)?;
         }
         Ok(())
     }
@@ -855,11 +916,15 @@ impl Ctx<'_> {
         c.aff_mvd = [[[0; 2]; 3]; 2];
         let bd_m8 = self.sps.bit_depth_luma as i32 - 8;
         let n_c = if self.seq.chroma { 3 } else { 1 };
+        let (tree, mode_cons) = (self.core.tree, self.core.mode_cons);
+        // Which components this unit codes: a local dual tree splits the luma and chroma blocks into separate units.
+        let (do_luma, do_chroma) = (tree != TREE_C, tree != TREE_L && self.seq.chroma);
+        let comp_on = |comp: usize| if comp == 0 { do_luma } else { do_chroma };
         let (ccw, cch) = (cuw >> 1, cuh >> 1);
         let mut coef: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
         let (skip_ctx, pm_ctx, aff_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
-        // With admvp, 4x4 coding units are intra only (`xevd_check_only_intra`).
-        let only_intra = self.slice_type == SLICE_I || (self.admvp && log2w == 2 && log2h == 2);
+        // Intra slices, 4x4 units with admvp and intra-constrained subtrees are intra only (`xevd_check_only_intra`).
+        let only_intra = mode_cons == CONS_INTRA;
         if !only_intra && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
             self.core.pred_mode = MODE_SKIP;
         }
@@ -892,7 +957,7 @@ impl Ctx<'_> {
             self.core.qp_y = self.core.qp + 6 * bd_m8;
             self.chroma_qps();
         } else {
-            let intra = only_intra || sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
+            let intra = only_intra || (mode_cons == CONS_ALL && sb.bin_ctx(Model::PredMode(pm_ctx)) != 0);
             self.core.pred_mode = if intra { MODE_INTRA } else { MODE_INTER };
             if !intra {
                 if self.amvr {
@@ -985,9 +1050,16 @@ impl Ctx<'_> {
                         0
                     }
                 };
+                // A chroma-only unit takes the luma mode of the block in its middle (`xevd_get_luma_cup`).
+                let luma_cup = (y_scu + ((cuh >> MIN_CU_LOG2) >> 1)) * w_scu + x_scu + ((cuw >> MIN_CU_LOG2) >> 1);
+                let luma_ipm = |s: &Self, dc: u8| -> u8 {
+                    if s.seq.map_scu.get(luma_cup).is_some_and(|m| m & IF != 0) { s.seq.map_ipm.get(luma_cup).map_or(dc, |&v| v as u8) } else { dc }
+                };
                 if self.eipd {
-                    let (mpm, ext, pims) = self.mpm_main(x_scu, y_scu, scup, cuw >> MIN_CU_LOG2);
-                    let ipm = if sb.bin_ipd(0) != 0 {
+                    let (mpm, ext, pims) = if do_luma { self.mpm_main(x_scu, y_scu, scup, cuw >> MIN_CU_LOG2) } else { ([0; 2], [0; 8], [0; 33]) };
+                    let ipm = if !do_luma {
+                        luma_ipm(self, dsp::MODE_DC)
+                    } else if sb.bin_ipd(0) != 0 {
                         mpm[sb.bin_ipd(1) as usize]
                     } else if sb.bin_ep() != 0 {
                         ext[sb.bins_ep(3) as usize]
@@ -1000,7 +1072,7 @@ impl Ctx<'_> {
                         pims.get(10 + v as usize).copied().ok_or(Error::Malformed("intra mode out of range"))?
                     };
                     let mut ipm_c = 0u8;
-                    if self.seq.chroma {
+                    if do_chroma {
                         let conv = matches!(ipm, dsp::MODE_VER | dsp::MODE_HOR | dsp::MODE_DC | dsp::MODE_BI);
                         let l = if conv { dsp::l2c(ipm) } else { 0 };
                         if sb.bin_ipd(2) == 0 {
@@ -1028,15 +1100,19 @@ impl Ctx<'_> {
                     self.core.refi = [-1, -1];
                     self.core.mv = [[0; 2]; 2];
                 } else {
-                    let ipm_l = if x_scu > 0 { mode_of(self, scup - 1) } else { 0 };
-                    let ipm_u = if y_scu > 0 { mode_of(self, scup - w_scu) } else { 0 };
-                    let mpm = MPM[ipm_l][ipm_u];
-                    let t = sb.unary(Unary::IntraDir)?;
                     let mut ipm = 0u8;
-                    for (i, &m) in mpm.iter().enumerate() {
-                        if u32::from(m) == t {
-                            ipm = i as u8;
+                    if do_luma {
+                        let ipm_l = if x_scu > 0 { mode_of(self, scup - 1) } else { 0 };
+                        let ipm_u = if y_scu > 0 { mode_of(self, scup - w_scu) } else { 0 };
+                        let mpm = MPM[ipm_l][ipm_u];
+                        let t = sb.unary(Unary::IntraDir)?;
+                        for (i, &m) in mpm.iter().enumerate() {
+                            if u32::from(m) == t {
+                                ipm = i as u8;
+                            }
                         }
+                    } else {
+                        ipm = luma_ipm(self, 0);
                     }
                     self.core.ipm = [ipm, ipm];
                     self.core.refi = [-1, -1];
@@ -1051,7 +1127,7 @@ impl Ctx<'_> {
         let mut pred1: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
         if self.core.pred_mode != MODE_SKIP {
             let qps = [self.core.qp_y, self.core.qp_u, self.core.qp_v];
-            for comp in 0..n_c {
+            for comp in (0..n_c).filter(|&c| comp_on(c)) {
                 let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
                 let (lws, lhs) = (log2w.min(6), log2h.min(6));
                 let (loop_w, loop_h) = (1usize << (log2w - lws), 1usize << (log2h - lhs));
@@ -1141,7 +1217,7 @@ impl Ctx<'_> {
                 let r = x_scu + (cuw >> MIN_CU_LOG2) < w_scu && s.scu((scup + (cuw >> MIN_CU_LOG2)) as isize) & COD != 0;
                 u8::from(l) + 2 * u8::from(r)
             };
-            for comp in 0..n_c {
+            for comp in (0..n_c).filter(|&c| comp_on(c)) {
                 let (px, l) = if comp == 0 { (cuw, cuh) } else { (ccw, cch) };
                 if self.eipd {
                     let nb = self.nbr_main(x, y, cuw, cuh, scup, comp);
@@ -1156,7 +1232,7 @@ impl Ctx<'_> {
                 }
             }
         }
-        for comp in 0..n_c {
+        for comp in (0..n_c).filter(|&c| comp_on(c)) {
             let (szw, szh, ox, oy) = if comp == 0 { (cuw, cuh, x, y) } else { (ccw, cch, x >> 1, y >> 1) };
             let bd = if comp == 0 { self.bdl() } else { self.bdc() };
             let Some(plane) = self.cur.planes.get_mut(comp) else { continue };
@@ -1171,8 +1247,12 @@ impl Ctx<'_> {
                 _ => dsp::recon(res, &pred[comp], szw, szh, dst, stride, bd),
             }
         }
-        if self.htdf && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
+        if self.htdf && do_luma && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
             self.htdf_luma(x, y, cuw, cuh, scup);
+        }
+        if !do_luma {
+            // A chroma-only unit leaves the maps of its luma-only children untouched.
+            return Ok(());
         }
         self.set_dec_info(scup, cuw, cuh);
         if self.hmvp && self.core.pred_mode != MODE_INTRA {
@@ -1238,7 +1318,9 @@ impl Ctx<'_> {
 
     /// `xevd_eco_coef` for coding units up to 64×64 (one transform block).
     fn coefs(&mut self, sb: &mut Sbac<'_>, log2w: u32, log2h: u32, coef: &mut [Vec<i16>; 3]) -> Result<(), Error> {
-        let chroma = self.seq.chroma;
+        let tree = self.core.tree;
+        let chroma = self.seq.chroma && tree != TREE_L;
+        let luma = tree != TREE_C;
         let intra = self.core.pred_mode == MODE_INTRA;
         self.core.is_coef = [false; 3];
         self.core.is_coef_sub = [[false; 4]; 3];
@@ -1262,7 +1344,7 @@ impl Ctx<'_> {
                     cbf[1] = sb.bin_ctx(Model::CbfCb) != 0;
                     cbf[2] = sb.bin_ctx(Model::CbfCr) != 0;
                 }
-                cbf[0] = if !intra && !cbf[1] && !cbf[2] && !is_sub { true } else { sb.bin_ctx(Model::CbfLuma) != 0 };
+                cbf[0] = if !intra && !cbf[1] && !cbf[2] && !is_sub { true } else { luma && sb.bin_ctx(Model::CbfLuma) != 0 };
                 let any = cbf[0] || cbf[1] || cbf[2];
                 let (code, coded) = (self.core.dq_code, self.core.dq_coded);
                 if self.cu_qp_delta && (((!self.dquant || (code == 1 && !coded)) && any) || (code == 2 && !coded)) {
@@ -2722,7 +2804,7 @@ impl Ctx<'_> {
 
     /// The deblocking pass over the picture, vertical edges first, then
     /// horizontal ones (`xevd_deblock`, one task).
-    fn deblock(&mut self, cus: &[(usize, usize, usize, usize)], hor: bool) {
+    fn deblock(&mut self, cus: &[(usize, usize, usize, usize, u8)], hor: bool) {
         let w_scu = self.seq.w_scu;
         let rows_per_ctu = (1usize << self.seq.log2_ctu) >> MIN_CU_LOG2;
         let mut i = 0usize;
@@ -2735,14 +2817,14 @@ impl Ctx<'_> {
                 }
             }
             // Coding units are stored in decoding order, CTU row by row.
-            while let Some(&(x, y, cuw, cuh)) = cus.get(i) {
+            while let Some(&(x, y, cuw, cuh, tt)) = cus.get(i) {
                 if y >> self.seq.log2_ctu != row {
                     break;
                 }
                 if hor {
-                    self.deblock_cu_hor(x, y, cuw, cuh);
+                    self.deblock_cu_hor(x, y, cuw, cuh, tt);
                 } else {
-                    self.deblock_cu_ver(x, y, cuw, cuh);
+                    self.deblock_cu_ver(x, y, cuw, cuh, tt);
                 }
                 i += 1;
             }
@@ -2849,7 +2931,7 @@ impl Ctx<'_> {
 
     /// The luma and chroma lines across one 4-sample edge segment (`deblock_scu_addb_*`).
     /// `vertical` edges filter horizontally; `(ex, ey)` is the first luma sample right of / below the edge.
-    fn addb_segment(&mut self, vertical: bool, ex: usize, ey: usize, a: usize, bs: u8) {
+    fn addb_segment(&mut self, vertical: bool, ex: usize, ey: usize, a: usize, bs: u8, tt: u8) {
         const ALPHA: [u16; 52] = [
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 17, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 71, 80, 90,
             101, 113, 127, 144, 162, 182, 203, 226, 255, 255,
@@ -2927,8 +3009,10 @@ impl Ctx<'_> {
         let c1 = CLIP[ia][usize::from(bs)] << (bdl - 9).max(0);
         let mut comps: Vec<(usize, usize, usize, u16, u8, u8, i32, usize)> = Vec::new();
         // (plane, x, y, alpha, beta, c, bit depth, lines) — luma first.
-        comps.push((0, ex, ey, alpha, beta, c1, bdl, 4));
-        if self.seq.chroma {
+        if tt != TREE_C {
+            comps.push((0, ex, ey, alpha, beta, c1, bdl, 4));
+        }
+        if self.seq.chroma && tt != TREE_L {
             let (cx, cy) = (ex / 2, ey / 2);
             for (comp, off) in [(1usize, self.qp_u_offset), (2usize, self.qp_v_offset)] {
                 let qc = (qp + off).clamp(-6 * (bdc - 8), 57);
@@ -2950,20 +3034,20 @@ impl Ctx<'_> {
     }
 
     /// `deblock_addb_cu_hor`.
-    fn addb_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
+    fn addb_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, tt: u8) {
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         if y.is_multiple_of(8) && y > 0 {
             for i in 0..cuw >> MIN_CU_LOG2 {
                 let bs = self.addb_bs(t + i, t + i - w_scu, x + 4 * i, y, x + 4 * i, y - 1);
-                self.addb_segment(false, x + 4 * i, y, t + i, bs);
+                self.addb_segment(false, x + 4 * i, y, t + i, bs, tt);
             }
         }
         self.set_cod(x, y, cuw, cuh);
     }
 
     /// `deblock_addb_cu_ver`.
-    fn addb_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
+    fn addb_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, tt: u8) {
         let w_scu = self.seq.w_scu;
         let (n, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
@@ -2979,16 +3063,16 @@ impl Ctx<'_> {
             for i in 0..nh {
                 let cur = t + off + i * w_scu;
                 let bs = self.addb_bs(cur, cur - 1, ex, y + 4 * i, ex - 1, y + 4 * i);
-                self.addb_segment(true, ex, y + 4 * i, cur, bs);
+                self.addb_segment(true, ex, y + 4 * i, cur, bs, tt);
             }
         }
         self.set_cod(x, y, cuw, cuh);
     }
 
     /// `xevd_deblock_cu_hor`.
-    fn deblock_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
+    fn deblock_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, tt: u8) {
         if self.addb {
-            return self.addb_cu_hor(x, y, cuw, cuh);
+            return self.addb_cu_hor(x, y, cuw, cuh, tt);
         }
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
@@ -2997,9 +3081,10 @@ impl Ctx<'_> {
                 let tbl = self.edge_strength(t + i, t + i - w_scu);
                 let qp = ((self.seq.map_scu.get(t + i).copied().unwrap_or(0) >> 16) & 0x7F) as i32;
                 let st = df_st(tbl, qp) << (self.bdl() - 8);
-                let (st_u, st_v) = if self.seq.chroma { self.chroma_st(tbl, qp) } else { (0, 0) };
+                let (st_u, st_v) = if self.seq.chroma && tt != TREE_L { self.chroma_st(tbl, qp) } else { (0, 0) };
                 let (bdl, bdc) = (self.bdl(), self.bdc());
                 if st != 0
+                    && tt != TREE_C
                     && let Some(pl) = self.cur.planes.get_mut(0)
                 {
                     let s = pl.stride;
@@ -3024,9 +3109,9 @@ impl Ctx<'_> {
     }
 
     /// `xevd_deblock_cu_ver`.
-    fn deblock_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
+    fn deblock_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, tt: u8) {
         if self.addb {
-            return self.addb_cu_ver(x, y, cuw, cuh);
+            return self.addb_cu_ver(x, y, cuw, cuh, tt);
         }
         let w_scu = self.seq.w_scu;
         let (n, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
@@ -3045,9 +3130,10 @@ impl Ctx<'_> {
                 let tbl = self.edge_strength(cur, cur - 1);
                 let qp = ((self.seq.map_scu.get(cur).copied().unwrap_or(0) >> 16) & 0x7F) as i32;
                 let st = df_st(tbl, qp) << (self.bdl() - 8);
-                let (st_u, st_v) = if self.seq.chroma { self.chroma_st(tbl, qp) } else { (0, 0) };
+                let (st_u, st_v) = if self.seq.chroma && tt != TREE_L { self.chroma_st(tbl, qp) } else { (0, 0) };
                 let (bdl, bdc) = (self.bdl(), self.bdc());
                 if st != 0
+                    && tt != TREE_C
                     && let Some(pl) = self.cur.planes.get_mut(0)
                 {
                     let s = pl.stride;

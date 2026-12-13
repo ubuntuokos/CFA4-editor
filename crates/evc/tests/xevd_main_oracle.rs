@@ -149,6 +149,13 @@ const AFFINE: &str =
     "btt=0,suco=0,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 const AFFINE_BARE: &str =
     "btt=0,suco=0,amvr=0,mmvd=0,affine=1,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+/// Binary and ternary splits with advanced motion vector prediction: the local dual tree (mode constraints, chroma-only units).
+const MODECONS: &str =
+    "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0,cb_max=6";
+const MODECONS_BARE: &str =
+    "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=0,ibc=0,dra=0,cb_max=6";
+const MODECONS_ALL: &str =
+    "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -303,6 +310,15 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_affine_ra_b7", size: (192, 128), frames: 17, tools: AFFINE, args: &["-b", "7"] },
     Enc { name: "m_affine_ra_q20", size: (192, 128), frames: 17, tools: AFFINE, args: &["-b", "7", "-q", "20"] },
     Enc { name: "m_affine_odd_q36", size: (198, 110), frames: 12, tools: AFFINE, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    // CB-17.2s: mode constraints and the chroma-only units of the local dual tree (btt with admvp)
+    Enc { name: "m_modecons_bare_intra_q27", size: (128, 96), frames: 3, tools: MODECONS_BARE, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_modecons_bare_ld_q30", size: (160, 96), frames: 10, tools: MODECONS_BARE, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_modecons_bare_ra_b7", size: (192, 128), frames: 17, tools: MODECONS_BARE, args: &["-b", "7"] },
+    Enc { name: "m_modecons_ld_q30", size: (160, 96), frames: 10, tools: MODECONS, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_modecons_ra_b7", size: (192, 128), frames: 17, tools: MODECONS, args: &["-b", "7"] },
+    Enc { name: "m_modecons_ra_q22", size: (192, 128), frames: 9, tools: MODECONS, args: &["-b", "7", "-q", "22"] },
+    Enc { name: "m_modecons_odd_q36", size: (198, 110), frames: 12, tools: MODECONS, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_modecons_all_ra_b7", size: (192, 128), frames: 17, tools: MODECONS_ALL, args: &["-b", "7"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 
