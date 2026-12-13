@@ -23,7 +23,7 @@
 //! Compression (threshold 0.8, limit 1.25, power 1.2); colours inside 80 % of the gamut boundary
 //! are unchanged.
 
-use crate::log::{Domain, normalized_from_signal, signal_from_normalized};
+use crate::log::{Domain, LogCurve, normalized_from_signal, signal_from_normalized};
 use crate::spaces::{ColorPipeline, ColorSpace, Curve, Gamut, gamut_matrix, to_f32};
 use crate::{Range, hlg_inverse_oetf, hlg_oetf, linear_to_srgb, pq_eotf, pq_inverse_eotf, srgb_to_linear};
 
@@ -89,6 +89,8 @@ impl DecodeTable {
     /// The decode table for a colour space's curve.
     pub fn for_curve(curve: Curve, range: Range) -> Self {
         match curve {
+            // ACEScc's encoded black is -0.3584, below the usual -0.1 floor of the log tables
+            Curve::Log(LogCurve::AcesCc) => DecodeTable::new(-0.4, 1.1, 8192, |v| decode_channel(v, curve, range)),
             Curve::Log(_) => DecodeTable::new(-0.1, 1.1, 8192, |v| decode_channel(v, curve, range)),
             _ => DecodeTable::new(0.0, 1.0, 4096, |v| decode_channel(v, curve, range)),
         }
@@ -257,6 +259,11 @@ impl InputTransform {
 
     /// Signal → working linear for one RGB triple (table + pixel stage).
     pub fn convert(&self, rgb: [f32; 3]) -> [f32; 3] {
+        // linear sources (Linear709, ACES2065-1, ACEScg) are scene light already: no 0..1 table,
+        // so highlights above 1.0 survive
+        if self.source.curve() == Curve::Linear {
+            return self.apply(rgb);
+        }
         self.apply(rgb.map(|v| self.table.lookup(v)))
     }
 
@@ -412,6 +419,33 @@ mod tests {
 
     fn hdr(w: WorkingSpace) -> ColorPipeline {
         ColorPipeline { working: w, wide_gamut: false, auto_tone_map: true }
+    }
+
+    #[test]
+    fn acescc_black_and_grey_decode_through_the_input_transform() {
+        let t = InputTransform::new(ColorSpace::AcesCc, Range::Full, &ColorPipeline::REC709, None);
+        let black = LogCurve::AcesCc.encode(0.0) as f32;
+        assert!(black < -0.1, "premise: ACEScc black is below the usual log floor");
+        let l = t.table.lookup(black);
+        assert!(l.abs() < 1e-4, "encoded black decodes to {l}");
+        let grey = t.table.lookup(LogCurve::AcesCc.encode(0.18) as f32);
+        assert!((grey - 0.18).abs() < 1e-3, "{grey}");
+        // and through the public path (table, then the AP1 -> working-gamut matrix)
+        let out_black = t.convert([black; 3]);
+        assert!(out_black.iter().all(|v| v.abs() < 1e-3), "convert(black) = {out_black:?}");
+        let out_grey = t.convert([LogCurve::AcesCc.encode(0.18) as f32; 3]);
+        assert!(out_grey.iter().all(|v| (v - 0.18).abs() < 2e-3), "convert(grey) = {out_grey:?}");
+    }
+
+    #[test]
+    fn linear_sources_keep_their_highlights() {
+        for cs in [ColorSpace::Linear709, ColorSpace::Aces2065, ColorSpace::AcesCg] {
+            let t = InputTransform::new(cs, Range::Full, &ColorPipeline::REC709, None);
+            let out = t.convert([4.0, 4.0, 4.0]);
+            for v in out {
+                assert!(v > 3.0, "{cs:?} clipped a highlight: {out:?}");
+            }
+        }
     }
 
     #[test]
