@@ -351,6 +351,7 @@ const NOT_CODECS: &[&str] = &[
     "testkit",
     "text",
     "time",
+    "tlx",
     "tts",
     "tts-text",
     "ui-egui",
