@@ -205,6 +205,9 @@ struct Core {
     is_coef: [bool; 3],
     is_coef_sub0: [bool; 3],
     qp_prev_eco: i32,
+    /// `cu_qp_delta_code` of the coding tree node and `cu_qp_delta_is_coded`.
+    dq_code: u8,
+    dq_coded: bool,
     /// ATS: intra transform flag and mode `(hor << 1) | ver`, and `ats_inter_info`.
     ats_intra: bool,
     ats_mode: u8,
@@ -225,6 +228,8 @@ struct Ctx<'a> {
     deblock_alpha: i32,
     deblock_beta: i32,
     cu_qp_delta: bool,
+    cu_qp_delta_area: u32,
+    dquant: bool,
     slice_type: u32,
     sh_qp: i32,
     qp_u_offset: i32,
@@ -255,9 +260,6 @@ impl Decoder {
         if sps.main {
             if !pps.single_tile_in_pic_flag {
                 return Err(Error::Unsupported("several tiles or slices per picture"));
-            }
-            if sps.tools.dquant && pps.cu_qp_delta_enabled_flag {
-                return Err(Error::Unsupported("improved delta QP signalling"));
             }
             crate::params::slice_header_main(&mut bs, &sps, &pps, &mut self.sh, nut)?;
         } else {
@@ -327,6 +329,8 @@ impl Decoder {
             deblock_alpha: self.sh.deblock_alpha_offset,
             deblock_beta: self.sh.deblock_beta_offset,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
+            cu_qp_delta_area: pps.cu_qp_delta_area,
+            dquant: sps.main && sps.tools.dquant,
             slice_type,
             sh_qp: self.sh.qp,
             qp_u_offset: self.sh.qp_u_offset,
@@ -342,6 +346,8 @@ impl Decoder {
                 qp_u: chroma_map(0, self.sh.qp_u) + 6 * bdc_m8,
                 qp_v: chroma_map(1, self.sh.qp_v) + 6 * bdc_m8,
                 qp_prev_eco: self.sh.qp,
+                dq_code: 0,
+                dq_coded: false,
                 ats_intra: false,
                 ats_mode: 0,
                 ats_inter: 0,
@@ -354,7 +360,7 @@ impl Decoder {
         for lcu in 0..n_ctu {
             let x = (lcu % cx.seq.w_lcu) * CTU;
             let y = (lcu / cx.seq.w_lcu) * CTU;
-            cx.tree(&mut sbac, x, y, CTU_LOG2, &mut cus)?;
+            cx.tree(&mut sbac, x, y, CTU_LOG2, 0, &mut cus)?;
             sbac.check()?;
         }
         if sbac.bin_trm()? != 1 {
@@ -426,19 +432,30 @@ impl Ctx<'_> {
     }
 
     /// `xevd_entropy_decode_tree` (quad-tree only in Baseline).
-    fn tree(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32, cus: &mut Vec<(usize, usize, usize)>) -> Result<(), Error> {
+    fn tree(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32, mut dq_code: u8, cus: &mut Vec<(usize, usize, usize)>) -> Result<(), Error> {
         let size = 1usize << log2;
         let split = if size >= 8 { sb.bin_ctx(Model::SplitCu) != 0 } else { false };
+        if self.dquant && self.cu_qp_delta {
+            let area = self.cu_qp_delta_area;
+            if !split && 2 * log2 >= area && dq_code != 2 {
+                dq_code = if log2 == 7 { 2 } else { 1 };
+                self.core.dq_coded = false;
+            } else if 2 * log2 == area && dq_code != 2 {
+                dq_code = 2;
+                self.core.dq_coded = false;
+            }
+        }
         if split {
             let half = size / 2;
             for (dx, dy) in [(0, 0), (half, 0), (0, half), (half, half)] {
                 if x + dx < self.seq.w && y + dy < self.seq.h {
-                    self.tree(sb, x + dx, y + dy, log2 - 1, cus)?;
+                    self.tree(sb, x + dx, y + dy, log2 - 1, dq_code, cus)?;
                 }
             }
             Ok(())
         } else {
             cus.push((x, y, size));
+            self.core.dq_code = dq_code;
             self.cu(sb, x, y, log2)
         }
     }
@@ -711,7 +728,10 @@ impl Ctx<'_> {
             cbf[2] = sb.bin_ctx(Model::CbfCr) != 0;
         }
         cbf[0] = if !intra && !cbf[1] && !cbf[2] { true } else { sb.bin_ctx(Model::CbfLuma) != 0 };
-        if self.cu_qp_delta && (cbf[0] || cbf[1] || cbf[2]) {
+        let any = cbf[0] || cbf[1] || cbf[2];
+        let (code, coded) = (self.core.dq_code, self.core.dq_coded);
+        if self.cu_qp_delta && (((!self.dquant || (code == 1 && !coded)) && any) || (code == 2 && !coded)) {
+            self.core.dq_coded = true;
             let dqp = sb.dqp()?;
             let qp = (self.core.qp_prev_eco + dqp + 52) % 52;
             if qp < 0 {

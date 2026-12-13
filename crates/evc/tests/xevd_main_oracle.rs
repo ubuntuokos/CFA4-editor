@@ -189,6 +189,10 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_addb_ld_q30", size: (160, 96), frames: 10, tools: ADDB, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_addb_intra_q27", size: (128, 96), frames: 3, tools: ADDB, args: &["-I", "1", "-b", "0", "-q", "27"] },
     Enc { name: "m_addb_odd_q36", size: (198, 110), frames: 12, tools: ADDB, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_dq_ra_b7", size: (192, 128), frames: 17, tools: ADDB, args: &["-b", "7", "--aq-mode", "1"] },
+    Enc { name: "m_dq_ld_q30", size: (160, 96), frames: 10, tools: ADDB, args: &["-b", "0", "-q", "30", "--aq-mode", "1"] },
+    Enc { name: "m_dq_intra_q27", size: (128, 96), frames: 3, tools: ADDB, args: &["-I", "1", "-b", "0", "-q", "27", "--aq-mode", "1"] },
+    Enc { name: "m_dq_off_odd_q36", size: (198, 110), frames: 12, tools: OFF, args: &["-b", "3", "-I", "8", "-q", "36", "--aq-mode", "1"] },
 ];
 
 fn xeve_cases(cases: &[Enc]) {
