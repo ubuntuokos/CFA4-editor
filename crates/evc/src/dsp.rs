@@ -320,6 +320,61 @@ const MC_L: [[i32; 8]; 4] = [[0, 0, 0, 64, 0, 0, 0, 0], [0, 1, -5, 52, 20, -5, 1
 const MC_C: [[i32; 4]; 8] =
     [[0, 64, 0, 0], [-2, 58, 10, -2], [-4, 52, 20, -4], [-6, 46, 30, -6], [-8, 40, 40, -8], [-6, 30, 46, -6], [-4, 20, 52, -4], [-2, 10, 58, -2]];
 
+/// `tbl_mc_l_coeff_main` / `tbl_mc_c_coeff_main`: the interpolation filters of the Main profile with
+/// `admvp` (indexed by the 1/16 and 1/32 sample phase).
+const MC_L_MAIN: [[i32; 8]; 16] = [
+    [0, 0, 0, 64, 0, 0, 0, 0],
+    [0, 1, -3, 63, 4, -2, 1, 0],
+    [-1, 2, -5, 62, 8, -3, 1, 0],
+    [-1, 3, -8, 60, 13, -4, 1, 0],
+    [-1, 4, -10, 58, 17, -5, 1, 0],
+    [-1, 4, -11, 52, 26, -8, 3, -1],
+    [-1, 3, -9, 47, 31, -10, 4, -1],
+    [-1, 4, -11, 45, 34, -10, 4, -1],
+    [-1, 4, -11, 40, 40, -11, 4, -1],
+    [-1, 4, -10, 34, 45, -11, 4, -1],
+    [-1, 4, -10, 31, 47, -9, 3, -1],
+    [-1, 3, -8, 26, 52, -11, 4, -1],
+    [0, 1, -5, 17, 58, -10, 4, -1],
+    [0, 1, -4, 13, 60, -8, 3, -1],
+    [0, 1, -3, 8, 62, -5, 2, -1],
+    [0, 1, -2, 4, 63, -3, 1, 0],
+];
+const MC_C_MAIN: [[i32; 4]; 32] = [
+    [0, 64, 0, 0],
+    [-1, 63, 2, 0],
+    [-2, 62, 4, 0],
+    [-2, 60, 7, -1],
+    [-2, 58, 10, -2],
+    [-3, 57, 12, -2],
+    [-4, 56, 14, -2],
+    [-4, 55, 15, -2],
+    [-4, 54, 16, -2],
+    [-5, 53, 18, -2],
+    [-6, 52, 20, -2],
+    [-6, 49, 24, -3],
+    [-6, 46, 28, -4],
+    [-5, 44, 29, -4],
+    [-4, 42, 30, -4],
+    [-4, 39, 33, -4],
+    [-4, 36, 36, -4],
+    [-4, 33, 39, -4],
+    [-4, 30, 42, -4],
+    [-4, 29, 44, -5],
+    [-4, 28, 46, -6],
+    [-3, 24, 49, -6],
+    [-2, 20, 52, -6],
+    [-2, 18, 53, -5],
+    [-2, 16, 54, -4],
+    [-2, 15, 55, -4],
+    [-2, 14, 56, -4],
+    [-2, 12, 57, -3],
+    [-2, 10, 58, -2],
+    [-1, 7, 60, -2],
+    [0, 4, 62, -2],
+    [0, 2, 63, -1],
+];
+
 /// A reference plane: samples outside `w × h` repeat the edge, which is what
 /// the padded pictures of the reference decoder contain.
 pub(crate) struct RefPlane<'a> {
@@ -341,7 +396,7 @@ impl RefPlane<'_> {
 /// sample units; `fx`, `fy` select the filtered paths as the reference decoder
 /// does (from the unclipped motion vector).
 #[allow(clippy::too_many_arguments)]
-fn mc(rp: &RefPlane<'_>, gx: i64, gy: i64, frac_bits: u32, fx: bool, fy: bool, w: usize, h: usize, bit_depth: u32, pred: &mut [i16], luma: bool) {
+fn mc(rp: &RefPlane<'_>, gx: i64, gy: i64, frac_bits: u32, fx: bool, fy: bool, w: usize, h: usize, bit_depth: u32, pred: &mut [i16], luma: bool, main: bool) {
     let max = (1i32 << bit_depth) - 1;
     let mask = (1i64 << frac_bits) - 1;
     let (ix, iy) = (gx >> frac_bits, gy >> frac_bits);
@@ -351,10 +406,11 @@ fn mc(rp: &RefPlane<'_>, gx: i64, gy: i64, frac_bits: u32, fx: bool, fy: bool, w
     let coef = |d: usize| -> [i32; 8] {
         let mut c = [0i32; 8];
         if luma {
-            if let Some(r) = MC_L.get(d / 4) {
+            let r = if main { MC_L_MAIN.get(d) } else { MC_L.get(d / 4) };
+            if let Some(r) = r {
                 c = *r;
             }
-        } else if let Some(r) = MC_C.get(d / 4) {
+        } else if let Some(r) = if main { MC_C_MAIN.get(d) } else { MC_C.get(d / 4) } {
             c[..4].copy_from_slice(r);
         }
         c
@@ -429,18 +485,18 @@ fn mc(rp: &RefPlane<'_>, gx: i64, gy: i64, frac_bits: u32, fx: bool, fy: bool, w
 /// Luma motion compensation (`xevd_mc_l`): `qx`, `qy` is the clipped block
 /// position in quarter samples, `mv` the unclipped motion vector.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn mc_luma(rp: &RefPlane<'_>, qx: i64, qy: i64, mv: [i16; 2], w: usize, h: usize, bit_depth: u32, pred: &mut [i16]) {
+pub(crate) fn mc_luma(rp: &RefPlane<'_>, qx: i64, qy: i64, mv: [i16; 2], w: usize, h: usize, bit_depth: u32, main: bool, pred: &mut [i16]) {
     let fx = mv[0] & 3 != 0;
     let fy = mv[1] & 3 != 0;
-    mc(rp, qx << 2, qy << 2, 4, fx, fy, w, h, bit_depth, pred, true);
+    mc(rp, qx << 2, qy << 2, 4, fx, fy, w, h, bit_depth, pred, true, main);
 }
 
 /// 4:2:0 chroma motion compensation (`xevd_mc_c`).
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn mc_chroma(rp: &RefPlane<'_>, qx: i64, qy: i64, mv: [i16; 2], w: usize, h: usize, bit_depth: u32, pred: &mut [i16]) {
+pub(crate) fn mc_chroma(rp: &RefPlane<'_>, qx: i64, qy: i64, mv: [i16; 2], w: usize, h: usize, bit_depth: u32, main: bool, pred: &mut [i16]) {
     let fx = mv[0] & 7 != 0;
     let fy = mv[1] & 7 != 0;
-    mc(rp, qx << 2, qy << 2, 5, fx, fy, w, h, bit_depth, pred, false);
+    mc(rp, qx << 2, qy << 2, 5, fx, fy, w, h, bit_depth, pred, false, main);
 }
 
 // ---------------------------------------------------------------- deblocking

@@ -42,6 +42,67 @@ const PRED_L1: u8 = 1;
 const PRED_BI: u8 = 2;
 const PRED_DIR: u8 = 4;
 
+const MVP_SCALING_PRECISION: u32 = 5;
+const MAX_CU_SIZE: usize = 128;
+
+/// The merge candidate list of `xevdm_get_motion_merge_main`: reference indices and motion vectors.
+struct MergeList {
+    refi: [[i8; 6]; 2],
+    mv: [[[i16; 2]; 6]; 2],
+}
+
+impl MergeList {
+    /// `xevdm_get_merge_insert_mv` into slot `k`.
+    fn insert(&mut self, k: usize, refi: [i8; 2], mv: [[i16; 2]; 2], b: bool, bi_ok: bool) {
+        let valid = |r: i8| if r >= 0 { r } else { -1 };
+        let (Some(r0), Some(m0)) = (self.refi[0].get_mut(k), self.mv[0].get_mut(k)) else { return };
+        *r0 = valid(refi[0]);
+        *m0 = mv[0];
+        if b {
+            let (Some(r1), Some(m1)) = (self.refi[1].get_mut(k), self.mv[1].get_mut(k)) else { return };
+            if refi[0] < 0 || bi_ok {
+                *r1 = valid(refi[1]);
+                *m1 = mv[1];
+            } else {
+                *r1 = -1;
+                *m1 = [0, 0];
+            }
+        }
+    }
+
+    /// `check_redundancy`: drops the candidate at `*cnt` when an earlier one equals it.
+    fn redundancy(&self, b: bool, cnt: &mut usize) {
+        let c = *cnt;
+        for i in (0..c).rev() {
+            let same = |l: usize| self.refi[l].get(c) == self.refi[l].get(i) && self.mv[l].get(c) == self.mv[l].get(i);
+            if same(0) && (!b || same(1)) {
+                *cnt -= 1;
+                break;
+            }
+        }
+    }
+}
+
+/// `scaling_mv`.
+fn scaling_mv(ratio: i32, mv: [i16; 2]) -> [i16; 2] {
+    let f = |v: i16| -> i16 {
+        let t = i32::from(v).wrapping_mul(ratio);
+        let r = if t == 0 {
+            0
+        } else if t > 0 {
+            t.wrapping_add(1 << (MVP_SCALING_PRECISION - 1)) >> MVP_SCALING_PRECISION
+        } else {
+            -((t.wrapping_neg().wrapping_add(1 << (MVP_SCALING_PRECISION - 1))) >> MVP_SCALING_PRECISION)
+        };
+        r.clamp(-(1 << 15), (1 << 15) - 1) as i16
+    };
+    [f(mv[0]), f(mv[1])]
+}
+
+// `bi_idx` values.
+const BI_FL0: u8 = 2;
+const BI_FL1: u8 = 3;
+
 // Availability bits (AVAIL_*).
 const AV_UP: u16 = 1 << 0;
 const AV_LE: u16 = 1 << 1;
@@ -209,6 +270,8 @@ struct Core {
     inter_dir: u8,
     mvp_idx: [u8; 2],
     mvd: [[i16; 2]; 2],
+    /// ADMVP: `bi_idx` (0: none, 1: normal, 2 and 3: first reference list 0 or 1, no motion vector difference for it).
+    bi_idx: u8,
     refi: [i8; 2],
     mv: [[i16; 2]; 2],
     ipm: [u8; 2],
@@ -249,6 +312,12 @@ struct Ctx<'a> {
     split_tbl: [[u32; 2]; 4],
     dquant: bool,
     slice_type: u32,
+    /// ADMVP: the tool flag and the collocated picture of the slice header.
+    admvp: bool,
+    col_assigned: bool,
+    col_from_list: usize,
+    col_src_list: usize,
+    col_ref: usize,
     sh_qp: i32,
     qp_u_offset: i32,
     qp_v_offset: i32,
@@ -361,6 +430,11 @@ impl Decoder {
             },
             dquant: sps.main && sps.tools.dquant,
             slice_type,
+            admvp: sps.tools.admvp,
+            col_assigned: self.sh.temporal_mvp_assigned_flag,
+            col_from_list: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_from_list_idx as usize & 1 } else { usize::from(slice_type != SLICE_P) },
+            col_src_list: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_mvp_source_list_idx as usize & 1 } else { 0 },
+            col_ref: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_from_ref_idx as usize & 1 } else { 0 },
             sh_qp: self.sh.qp,
             qp_u_offset: self.sh.qp_u_offset,
             qp_v_offset: self.sh.qp_v_offset,
@@ -726,6 +800,7 @@ impl Ctx<'_> {
         c.ats_mode = 0;
         c.ats_inter = 0;
         c.mvp_idx = [0, 0];
+        c.bi_idx = 0;
         c.inter_dir = PRED_L0;
         c.mvd = [[0; 2]; 2];
         let bd_m8 = self.sps.bit_depth_luma as i32 - 8;
@@ -733,13 +808,20 @@ impl Ctx<'_> {
         let (ccw, cch) = (cuw >> 1, cuh >> 1);
         let mut coef: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
         let (skip_ctx, pm_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
-        if self.slice_type != SLICE_I && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
+        // With admvp, 4x4 coding units are intra only (`xevd_check_only_intra`).
+        let only_intra = self.slice_type == SLICE_I || (self.admvp && log2w == 2 && log2h == 2);
+        if !only_intra && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
             self.core.pred_mode = MODE_SKIP;
         }
         if self.core.pred_mode == MODE_SKIP {
-            self.core.mvp_idx[0] = sb.mvp_idx() as u8;
-            if self.slice_type == SLICE_B {
-                self.core.mvp_idx[1] = sb.mvp_idx() as u8;
+            if self.admvp {
+                let m = sb.merge_idx() as u8;
+                self.core.mvp_idx = [m, m];
+            } else {
+                self.core.mvp_idx[0] = sb.mvp_idx() as u8;
+                if self.slice_type == SLICE_B {
+                    self.core.mvp_idx[1] = sb.mvp_idx() as u8;
+                }
             }
             self.core.is_coef = [false; 3];
             self.core.is_coef_sub0 = [false; 3];
@@ -748,15 +830,24 @@ impl Ctx<'_> {
             self.core.qp_y = self.core.qp + 6 * bd_m8;
             self.chroma_qps();
         } else {
-            let intra = self.slice_type == SLICE_I || sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
+            let intra = only_intra || sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
             self.core.pred_mode = if intra { MODE_INTRA } else { MODE_INTER };
             if !intra {
-                if self.slice_type == SLICE_B && sb.bin_ctx(Model::DirectMode) != 0 {
+                if self.admvp {
+                    if sb.bin_ctx(Model::MergeMode) != 0 {
+                        self.core.inter_dir = PRED_DIR;
+                        let m = sb.merge_idx() as u8;
+                        self.core.mvp_idx = [m, m];
+                    }
+                } else if self.slice_type == SLICE_B && sb.bin_ctx(Model::DirectMode) != 0 {
                     self.core.inter_dir = PRED_DIR;
                 }
                 if self.core.inter_dir != PRED_DIR {
                     if self.slice_type == SLICE_B {
-                        self.core.inter_dir = if sb.bin_ctx(Model::InterDir(0)) == 0 {
+                        // xevdm_check_bi_applicability: with admvp, no bi-prediction for 8x4 and 4x8 units.
+                        let bi_ok = !self.admvp || cuw + cuh > 12;
+                        let t = if bi_ok { sb.bin_ctx(Model::InterDir(0)) } else { 1 };
+                        self.core.inter_dir = if t == 0 {
                             PRED_BI
                         } else if sb.bin_ctx(Model::InterDir(1)) != 0 {
                             PRED_L1
@@ -764,12 +855,25 @@ impl Ctx<'_> {
                             PRED_L0
                         };
                     }
+                    if self.admvp && self.core.inter_dir == PRED_BI {
+                        self.core.bi_idx = sb.bi_idx() + 1;
+                    }
                     for l in 0..2 {
                         if ((self.core.inter_dir + 1) >> l) & 1 == 1 {
                             let n = self.num_refp[l] as i32;
-                            self.core.refi[l] = sb.refi(n) as i8;
-                            self.core.mvp_idx[l] = sb.mvp_idx() as u8;
-                            self.core.mvd[l] = sb.mvd()?;
+                            if !self.admvp {
+                                self.core.refi[l] = sb.refi(n) as i8;
+                                self.core.mvp_idx[l] = sb.mvp_idx() as u8;
+                                self.core.mvd[l] = sb.mvd()?;
+                            } else {
+                                let bi = self.core.bi_idx;
+                                if bi != BI_FL0 && bi != BI_FL1 {
+                                    self.core.refi[l] = sb.refi(n) as i8;
+                                }
+                                if usize::from(bi) != usize::from(BI_FL0) + l {
+                                    self.core.mvd[l] = sb.mvd()?;
+                                }
+                            }
                         }
                     }
                 }
@@ -899,7 +1003,13 @@ impl Ctx<'_> {
         }
         if self.core.pred_mode != MODE_INTRA {
             let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
-            if self.core.pred_mode == MODE_SKIP {
+            if self.admvp {
+                if self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR {
+                    self.merge_motion(scup, cuw, cuh)?;
+                } else {
+                    self.amvp_motion(scup, cuw, cuh)?;
+                }
+            } else if self.core.pred_mode == MODE_SKIP {
                 self.skip_motion(scup, cuw, avail)?;
             } else if self.core.inter_dir == PRED_DIR {
                 let br = scup + (cuw / 4 - 1) + (cuh / 4 - 1) * w_scu;
@@ -1012,7 +1122,9 @@ impl Ctx<'_> {
         for j in 0..loop_h {
             for i in 0..loop_w {
                 let mut cbf = [false; 3];
-                if !intra && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
+                // With admvp, a merge-coded unit has no `all_cbf` (`b_no_cbf`).
+                let no_cbf = self.admvp && self.core.inter_dir == PRED_DIR;
+                if !intra && !no_cbf && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
                     self.core.qp = self.core.qp_prev_eco.rem_euclid(52);
                     self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
                     return Ok(());
@@ -1417,6 +1529,312 @@ impl Ctx<'_> {
         Ok(())
     }
 
+    /// `xevd_check_nev_avail`: bit 0 when the left neighbour of the unit is decoded, bit 1 for the right one.
+    fn nbr_lr(&self, x_scu: usize, y_scu: usize, scup: usize, scuw: usize) -> u8 {
+        let s = &*self.seq;
+        let _ = y_scu;
+        let l = x_scu > 0 && s.scu(scup as isize - 1) & COD != 0;
+        let r = x_scu + scuw < s.w_scu && s.scu((scup + scuw) as isize) & COD != 0;
+        u8::from(l) + 2 * u8::from(r)
+    }
+
+    /// `xevdm_check_motion_availability` (five candidates, no IBC): the neighbouring unit of every
+    /// candidate position when it is decoded, inter coded and inside the picture.
+    fn motion_nbrs(&self, scup: usize, cuw: usize, cuh: usize) -> [Option<usize>; 5] {
+        let s = &*self.seq;
+        let (w, h) = (s.w_scu, s.h_scu);
+        let (x, y) = (scup % w, scup / w);
+        let (scuw, scuh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
+        let lr = self.nbr_lr(x, y, scup, scuw);
+        let (p, wi, uw, uh) = (scup as isize, w as isize, scuw as isize, scuh as isize);
+        let pick = |a: isize, ok: bool| -> Option<usize> {
+            if !ok || a < 0 {
+                return None;
+            }
+            let m = s.scu(a);
+            (m & COD != 0 && m & IF == 0).then_some(a as usize)
+        };
+        let right = x + scuw < w;
+        let below = y + scuh < h;
+        let row = p + (uh - 1) * wi;
+        match lr {
+            3 => [pick(row - 1, x > 0), pick(row + uw, right), pick(p - wi, y > 0), pick(p - wi + uw, y > 0 && right), pick(p - wi - 1, x > 0 && y > 0)],
+            2 => [
+                pick(row + uw, right),
+                pick(p - wi, y > 0),
+                pick(p - wi - 1, y > 0 && x > 0),
+                pick(p + uh * wi + uw, below && right),
+                pick(p - wi + uw, y > 0 && right),
+            ],
+            _ => [
+                pick(row - 1, x > 0),
+                pick(p - wi + uw - 1, y > 0),
+                pick(p - wi + uw, y > 0 && right),
+                pick(p + uh * wi - 1, below && x > 0),
+                pick(p - wi - 1, y > 0 && x > 0),
+            ],
+        }
+    }
+
+    /// `xevd_get_right_below_scup_merge` and its `_suco` variant: the unit of the bottom or the
+    /// bottom-right (bottom-left with SUCO) temporal candidate, on the 8x8 grid.
+    fn tmvp_below(&self, scup: usize, cuw: usize, cuh: usize, right: bool, suco: bool) -> Option<usize> {
+        let s = &*self.seq;
+        let (w, h) = (s.w_scu as isize, s.h_scu as isize);
+        let (scuw, scuh) = ((cuw >> MIN_CU_LOG2) as isize, (cuh >> MIN_CU_LOG2) as isize);
+        let l = s.log2_ctu;
+        let x = (scup as isize % w) + if suco { -1 } else { scuw - 1 };
+        let y = (scup as isize / w) + scuh - 1;
+        let same = |a: isize, b: isize| ((a << MIN_CU_LOG2) >> l) == ((b << MIN_CU_LOG2) >> l);
+        let r = if !right {
+            if y + 1 >= h || !same(y + 1, y) {
+                return None;
+            }
+            ((y + 1) >> 1 << 1) * w + if suco { (x + 1) >> 1 << 1 } else { x >> 1 << 1 }
+        } else if suco {
+            if x < 0 || !same(x + 1, x) {
+                return None;
+            }
+            (y >> 1 << 1) * w + (x >> 1 << 1)
+        } else {
+            if x + 1 >= w || !same(x + 1, x) {
+                return None;
+            }
+            (y >> 1 << 1) * w + ((x + 1) >> 1 << 1)
+        };
+        usize::try_from(r).ok()
+    }
+
+    /// `xevdm_get_mv_collocated`: the temporal motion at unit `scu` of the collocated picture, scaled
+    /// to the current picture; the prediction flags (bit 0 list 0, bit 1 list 1) are 0 when unavailable.
+    fn mv_collocated(&self, scu: usize, scup: usize) -> Result<(u8, [[i16; 2]; 2]), Error> {
+        let rp = self.refp.get(self.col_ref).ok_or(Error::Malformed("collocated reference missing"))?[self.col_from_list];
+        let col = rp.pic.and_then(|i| self.refs.get(i).copied().flatten()).ok_or(Error::Malformed("collocated picture missing"))?;
+        let poc = self.poc as u32;
+        let dpoc = [poc.wrapping_sub(self.refp[0][0].poc) as i32, poc.wrapping_sub(self.refp[0][1].poc) as i32];
+        let (Some(&crefi), Some(&cmv)) = (col.map_refi.get(scu), col.map_mv.get(scu)) else {
+            return Ok((0, [[0; 2]; 2]));
+        };
+        let dco = |refi: i8| -> i32 { usize::try_from(refi).ok().and_then(|r| col.list_poc.get(r)).map_or(0, |&lp| rp.poc.wrapping_sub(lp) as i32) };
+        let ratio = |d: i32, c: i32| -> i32 { d.wrapping_mul(1 << MVP_SCALING_PRECISION).checked_div(c).unwrap_or(0) };
+        let mut mvp = [[0i16; 2]; 2];
+        let mut valid = [false; 2];
+        if !self.col_assigned {
+            for l in 0..2 {
+                let c = dco(crefi[l]);
+                if c != 0 && crefi[l] >= 0 {
+                    valid[l] = true;
+                    mvp[l] = scaling_mv(ratio(dpoc[l], c), cmv[l]);
+                }
+            }
+        } else {
+            let src = self.col_src_list;
+            let c = if crefi[src] >= 0 { dco(crefi[src]) } else { 0 };
+            if c != 0 {
+                valid = [true, true];
+                mvp[0] = scaling_mv(ratio(dpoc[0], c), cmv[src]);
+                mvp[1] = scaling_mv(ratio(dpoc[1], c), cmv[src]);
+            }
+        }
+        // xevdm_clip_mv_pic
+        let pad = (MAX_CU_SIZE + 16) as i32;
+        let w = self.seq.w_scu;
+        let (x, y) = (((scup % w) << MIN_CU_LOG2) as i32, ((scup / w) << MIN_CU_LOG2) as i32);
+        let max_x = pad + (w << MIN_CU_LOG2) as i32 - 1;
+        let max_y = pad + (self.seq.h_scu << MIN_CU_LOG2) as i32 - 1;
+        for m in &mut mvp {
+            if x + i32::from(m[0]) < -pad {
+                m[0] = (-(x - pad)) as i16;
+            }
+            if y + i32::from(m[1]) < -pad {
+                m[1] = (-(y - pad)) as i16;
+            }
+            if x + i32::from(m[0]) > max_x {
+                m[0] = (max_x - x) as i16;
+            }
+            if y + i32::from(m[1]) > max_y {
+                m[1] = (max_y - y) as i16;
+            }
+        }
+        Ok((u8::from(valid[0]) | (u8::from(valid[1]) << 1), mvp))
+    }
+
+    /// `xevdm_get_motion_merge_main` (without HMVP, MMVD and DMVR): the merge candidate lists.
+    fn merge_list(&self, scup: usize, cuw: usize, cuh: usize) -> Result<MergeList, Error> {
+        let w_scu = self.seq.w_scu;
+        let (x_scu, y_scu) = (scup % w_scu, scup / w_scu);
+        let lr = self.nbr_lr(x_scu, y_scu, scup, cuw >> MIN_CU_LOG2);
+        let b = self.slice_type == SLICE_B;
+        let bi_ok = b && cuw + cuh > 12;
+        let limit = if cuw * cuh <= 32 { 4 } else { 6 };
+        let mut l = MergeList { refi: [[-1; 6]; 2], mv: [[[0; 2]; 6]; 2] };
+        let mut cnt = 0usize;
+        for n in self.motion_nbrs(scup, cuw, cuh) {
+            if let Some(n) = n {
+                let r = self.cur.map_refi.get(n).copied().unwrap_or([-1, -1]);
+                let m = self.cur.map_mv.get(n).copied().unwrap_or([[0; 2]; 2]);
+                l.insert(cnt, r, m, b, bi_ok);
+                l.redundancy(b, &mut cnt);
+                cnt += 1;
+            }
+            if cnt == limit - 1 {
+                break;
+            }
+        }
+        // Temporal candidates: centre, then bottom and bottom-right (bottom-left with SUCO) of the unit.
+        let suco = lr == 2;
+        let mut added = false;
+        for attempt in 0..3 {
+            if added {
+                break;
+            }
+            let col = match attempt {
+                0 => Some(((x_scu + (cuw >> 1 >> MIN_CU_LOG2)) >> 1 << 1) + ((y_scu + (cuh >> 1 >> MIN_CU_LOG2)) >> 1 << 1) * w_scu),
+                1 => self.tmvp_below(scup, cuw, cuh, false, suco),
+                _ => self.tmvp_below(scup, cuw, cuh, true, suco),
+            };
+            let Some(col) = col else { continue };
+            let (pred, mv) = self.mv_collocated(col, scup)?;
+            if pred == 0 {
+                continue;
+            }
+            let src = [if pred & 1 != 0 { 0 } else { -1 }, if pred & 2 != 0 { 0 } else { -1 }];
+            let before = cnt;
+            l.insert(cnt, src, mv, b, bi_ok);
+            l.redundancy(b, &mut cnt);
+            cnt += 1;
+            added = cnt == before + 1;
+            if cnt >= limit {
+                return Ok(l);
+            }
+        }
+        if bi_ok {
+            const P0: [usize; 20] = [0, 1, 0, 2, 1, 2, 0, 3, 1, 3, 2, 3, 0, 4, 1, 4, 2, 4, 3, 4];
+            const P1: [usize; 20] = [1, 0, 2, 0, 2, 1, 3, 0, 3, 1, 3, 2, 4, 0, 4, 1, 4, 2, 4, 3];
+            let cur = cnt;
+            let mut i = 0;
+            while i < cur * cur.saturating_sub(1) && cnt != limit {
+                let (Some(&i0), Some(&i1)) = (P0.get(i), P1.get(i)) else { break };
+                if l.refi[0][i0] >= 0 && l.refi[1][i1] >= 0 && cnt < 6 {
+                    l.refi[0][cnt] = l.refi[0][i0];
+                    l.mv[0][cnt] = l.mv[0][i0];
+                    l.refi[1][cnt] = l.refi[1][i1];
+                    l.mv[1][cnt] = l.mv[1][i1];
+                    cnt += 1;
+                }
+                i += 1;
+            }
+            if cnt == limit {
+                return Ok(l);
+            }
+        }
+        for k in cnt..limit {
+            l.refi[0][k] = 0;
+            l.mv[0][k] = [0; 2];
+            l.refi[1][k] = if bi_ok { 0 } else { -1 };
+            l.mv[1][k] = [0; 2];
+        }
+        Ok(l)
+    }
+
+    /// Skip and merge-coded units with `admvp`: motion from the merge candidate `merge_idx`.
+    fn merge_motion(&mut self, scup: usize, cuw: usize, cuh: usize) -> Result<(), Error> {
+        let list = self.merge_list(scup, cuw, cuh)?;
+        let i = usize::from(self.core.mvp_idx[0]);
+        for l in 0..2 {
+            self.core.refi[l] = list.refi[l].get(i).copied().ok_or(Error::Malformed("merge index out of range"))?;
+            self.core.mv[l] = list.mv[l].get(i).copied().unwrap_or([0; 2]);
+        }
+        if self.slice_type == SLICE_P {
+            self.core.refi[1] = -1;
+            self.core.mv[1] = [0, 0];
+        }
+        if self.core.refi[0] < 0 && self.core.refi[1] < 0 {
+            return Err(Error::Malformed("merge candidate without motion"));
+        }
+        Ok(())
+    }
+
+    /// `xevdm_get_default_motion` (without HMVP): the first of the two nearest candidates with the
+    /// wanted reference index, else the first with any.
+    fn default_motion(&self, nb: &[Option<usize>; 5], cur_refi: i8, list: usize) -> (i8, [i16; 2]) {
+        let at = |n: usize| -> (i8, [i16; 2]) {
+            let r = self.cur.map_refi.get(n).map_or(-1, |r| r[list]);
+            (if r >= 0 { r } else { -1 }, self.cur.map_mv.get(n).map_or([0; 2], |m| m[list]))
+        };
+        for n in nb.iter().take(2).flatten() {
+            let (r, m) = at(*n);
+            if r == cur_refi {
+                return (r, m);
+            }
+        }
+        for n in nb.iter().take(2).flatten() {
+            let (r, m) = at(*n);
+            if r != -1 {
+                return (r, m);
+            }
+        }
+        (0, [0; 2])
+    }
+
+    /// `xevdm_get_motion_from_mvr` with `mvr_idx` 0: the motion vector predictor of a list.
+    fn amvp_pred(&self, nb: &[Option<usize>; 5], list: usize, cur_refi: i8) -> Result<[i16; 2], Error> {
+        let (def_refi, def_mv) = self.default_motion(nb, cur_refi, list);
+        let rp = |i: usize| self.refp.get(i).map(|r| r[list].poc);
+        let poc = self.poc as u32;
+        let cur_poc = usize::try_from(cur_refi).ok().and_then(rp).ok_or(Error::Malformed("reference index out of range"))?;
+        let ratio = |r: i8| -> i32 {
+            let Some(p) = usize::try_from(r).ok().and_then(rp) else { return 0 };
+            let t0 = poc.wrapping_sub(p) as i32;
+            (poc.wrapping_sub(cur_poc) as i32).wrapping_mul(1 << MVP_SCALING_PRECISION).checked_div(t0).unwrap_or(0)
+        };
+        let from_default = || if def_refi == cur_refi { def_mv } else { scaling_mv(ratio(def_refi), def_mv) };
+        Ok(match nb[0] {
+            Some(n) => {
+                let r = self.cur.map_refi.get(n).map_or(-1, |r| r[list]);
+                let m = self.cur.map_mv.get(n).map_or([0; 2], |m| m[list]);
+                if r == cur_refi {
+                    m
+                } else if r < 0 {
+                    from_default()
+                } else {
+                    scaling_mv(ratio(r), m)
+                }
+            }
+            None => from_default(),
+        })
+    }
+
+    /// Inter units with `admvp` and without a merge index: reference indices, predictors and
+    /// motion vector differences (`xevd_get_inter_motion`, `mvr_idx` 0).
+    fn amvp_motion(&mut self, scup: usize, cuw: usize, cuh: usize) -> Result<(), Error> {
+        let nb = self.motion_nbrs(scup, cuw, cuh);
+        for l in 0..2 {
+            if ((self.core.inter_dir + 1) >> l) & 1 == 0 {
+                self.core.refi[l] = -1;
+                self.core.mv[l] = [0, 0];
+                continue;
+            }
+            let bi = self.core.bi_idx;
+            if bi == BI_FL0 || bi == BI_FL1 {
+                // xevdm_get_first_refi
+                let (def_refi, _) = self.default_motion(&nb, 0, l);
+                self.core.refi[l] = match nb[0] {
+                    Some(n) => self.cur.map_refi.get(n).map_or(def_refi, |r| if r[l] >= 0 { r[l] } else { def_refi }),
+                    None => def_refi,
+                };
+            }
+            let p = self.amvp_pred(&nb, l, self.core.refi[l])?;
+            self.core.mvp_idx[l] = 0;
+            if usize::from(bi) == usize::from(BI_FL0) + l {
+                self.core.mvd[l] = [0, 0];
+            }
+            let d = self.core.mvd[l];
+            self.core.mv[l] = [p[0].wrapping_add(d[0]), p[1].wrapping_add(d[1])];
+        }
+        Ok(())
+    }
+
     /// `xevd_get_mv_dir`: temporal direct mode from the first backward
     /// reference, at the bottom-right 4×4 unit of the coding unit.
     fn mv_dir(&mut self, scu_br: usize) -> Result<(), Error> {
@@ -1473,9 +1891,9 @@ impl Ctx<'_> {
             for (comp, p) in pic.planes.iter().enumerate() {
                 let rp = RefPlane { data: &p.data, stride: p.stride, w: p.w, h: p.h };
                 if comp == 0 {
-                    dsp::mc_luma(&rp, qx, qy, mv[l], cuw, cuh, self.bdl(), &mut out[0]);
+                    dsp::mc_luma(&rp, qx, qy, mv[l], cuw, cuh, self.bdl(), self.admvp, &mut out[0]);
                 } else {
-                    dsp::mc_chroma(&rp, qx, qy, mv[l], cuw / 2, cuh / 2, self.bdc(), &mut out[comp]);
+                    dsp::mc_chroma(&rp, qx, qy, mv[l], cuw / 2, cuh / 2, self.bdc(), self.admvp, &mut out[comp]);
                 }
             }
         };

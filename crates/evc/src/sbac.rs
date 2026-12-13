@@ -31,6 +31,10 @@ pub(crate) struct Ctx {
     pub(crate) cbf_all: [u16; 1],
     pub(crate) pred_mode: [u16; 3],
     pub(crate) direct_mode_flag: [u16; 1],
+    /// ADMVP: `merge_mode_flag` (1), `merge_idx` (5) and `bi_idx` (2).
+    pub(crate) merge_mode_flag: [u16; 1],
+    pub(crate) merge_idx: [u16; 5],
+    pub(crate) bi_idx: [u16; 2],
     pub(crate) inter_dir: [u16; 2],
     pub(crate) intra_dir: [u16; 2],
     pub(crate) mvp_idx: [u16; 3],
@@ -96,6 +100,9 @@ impl Ctx {
             cbf_all: [PROB_INIT; 1],
             pred_mode: [PROB_INIT; 3],
             direct_mode_flag: [PROB_INIT; 1],
+            merge_mode_flag: [PROB_INIT; 1],
+            merge_idx: [PROB_INIT; 5],
+            bi_idx: [PROB_INIT; 2],
             inter_dir: [PROB_INIT; 2],
             intra_dir: [PROB_INIT; 2],
             mvp_idx: [PROB_INIT; 3],
@@ -133,6 +140,9 @@ impl Ctx {
             init_models(&mut c.cbf_all, &init::INIT_CBF_ALL, t, q);
             init_models(&mut c.pred_mode, &init::INIT_PRED_MODE, t, q);
             init_models(&mut c.direct_mode_flag, &init::INIT_DIRECT_MODE_FLAG, t, q);
+            init_models(&mut c.merge_mode_flag, &init::INIT_MERGE_MODE_FLAG, t, q);
+            init_models(&mut c.merge_idx, &init::INIT_MERGE_IDX, t, q);
+            init_models(&mut c.bi_idx, &init::INIT_BI_IDX, t, q);
             init_models(&mut c.inter_dir, &init::INIT_INTER_DIR, t, q);
             init_models(&mut c.intra_dir, &init::INIT_INTRA_DIR, t, q);
             init_models(&mut c.mvp_idx, &init::INIT_MVP_IDX, t, q);
@@ -314,6 +324,32 @@ impl<'a> Sbac<'a> {
         idx
     }
 
+    /// `xevdm_eco_merge_idx`: truncated unary, five models, at most 5 bins.
+    pub(crate) fn merge_idx(&mut self) -> u32 {
+        let mut idx = 0u32;
+        while idx < 5 {
+            let mut m = self.ctx.merge_idx[idx as usize];
+            let b = self.bin(&mut m);
+            self.ctx.merge_idx[idx as usize] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `xevd_eco_bi_idx`: 0, 1 or 2.
+    pub(crate) fn bi_idx(&mut self) -> u8 {
+        if self.bin_ctx(Model::BiIdx(0)) != 0 {
+            0
+        } else if self.bin_ctx(Model::BiIdx(1)) != 0 {
+            1
+        } else {
+            2
+        }
+    }
+
     pub(crate) fn bin_ctx(&mut self, sel: Model) -> u32 {
         let mut m = *self.ctx_ref(sel);
         let b = self.bin(&mut m);
@@ -337,6 +373,8 @@ impl<'a> Sbac<'a> {
             Model::CbfAll => &mut c.cbf_all[0],
             Model::PredMode(i) => &mut c.pred_mode[usize::from(i).min(2)],
             Model::DirectMode => &mut c.direct_mode_flag[0],
+            Model::MergeMode => &mut c.merge_mode_flag[0],
+            Model::BiIdx(i) => &mut c.bi_idx[usize::from(i).min(1)],
             Model::InterDir(i) => &mut c.inter_dir[usize::from(i)],
             Model::Refi(i) => &mut c.refi[usize::from(i)],
             Model::Mvd => &mut c.mvd[0],
@@ -577,6 +615,8 @@ pub(crate) enum Model {
     CbfAll,
     PredMode(u8),
     DirectMode,
+    MergeMode,
+    BiIdx(u8),
     InterDir(u8),
     Refi(u8),
     Mvd,
