@@ -132,6 +132,7 @@ fájlok listája bővül.
 | `CFA4-LCEVC-001` | [CFA4-LCEVC-001.md](CFA4-LCEVC-001.md) | fut | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
+| `CFA4-LINUX-ONLY-001` | [CFA4-LINUX-ONLY-001.md](CFA4-LINUX-ONLY-001.md) | fut | 2026-12-13 |
 | `CFA4-LIVE-STUDIO-001` | [CFA4-LIVE-STUDIO-001.md](CFA4-LIVE-STUDIO-001.md) | összevonandó | – |
 | `CFA4-LOSSLESS-MEDIA-TOOLS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-MEDIA-INTELLIGENCE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
